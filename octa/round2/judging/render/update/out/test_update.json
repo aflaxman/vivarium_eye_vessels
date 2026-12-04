@@ -1,0 +1,4514 @@
+{
+ "judging/units9001/angiovue_3mm@9f89df9f": {
+  "mode": "judging",
+  "network": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/render/units_ref/networks/9001_fovea3mm",
+  "device": "angiovue_3mm",
+  "seeds": [
+   1,
+   2
+  ],
+  "comparisons": {
+   "all/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 47,
+     "differing": {}
+    }
+   },
+   "loss/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 47,
+     "differing": {}
+    }
+   },
+   "all/s2": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "loss/s2": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no floor": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no tails": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no removal": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no speckle": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "loss/s1/dev=": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   }
+  },
+  "scene_seconds_old": {
+   "occupancy": 20.34,
+   "beam_and_law": 9.6
+  },
+  "scene_seconds_new": {
+   "occupancy": 20.77,
+   "beam_and_law": 11.58
+  },
+  "forms_new": [
+   "all",
+   "loss",
+   "vl"
+  ],
+  "vl_twice_same": true,
+  "vl_record": {
+   "plateau_gain": 1.959925006433268,
+   "white_v": 1.243,
+   "instrument": {
+    "looks": "one look per 5 um of the height of a lumen and at least one",
+    "look_law": "mean of Weibull variates",
+    "speckle_pairs": 1,
+    "speckle_cv": 0.6,
+    "trains": false,
+    "export": "rose1",
+    "note": "start values of an experiment that is not verified yet (continuity/model)"
+   },
+   "switches": {
+    "drawn_cut_um": null,
+    "nerve_fibre_bed": true,
+    "course_rule": null,
+    "drawn": null,
+    "left_out": {}
+   }
+  },
+  "vl_against_patch": {
+   "pictures": {
+    "superficial": 0,
+    "deep": 0,
+    "all": 0
+   },
+   "linear_max_difference": {
+    "superficial": 0.0,
+    "deep": 0.0,
+    "all": 0.0
+   },
+   "plateau_gain": [
+    1.959925006433268,
+    1.959925006433268
+   ],
+   "same": true
+  },
+  "all_old_forms_same": true,
+  "seconds": 106.5,
+  "peak_memory_mb": 1109,
+  "modules": {
+   "old": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/render_v1/octa_render.py",
+   "new": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/render/update/octa_render.py",
+   "new_md5": "9f89df9f3efae578052a81b7d606064f"
+  }
+ },
+ "judging/units9001/triton_3mm@9f89df9f": {
+  "mode": "judging",
+  "network": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/render/units_ref/networks/9001_fovea3mm",
+  "device": "triton_3mm",
+  "seeds": [
+   1,
+   2
+  ],
+  "comparisons": {
+   "all/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 48,
+     "differing": {}
+    }
+   },
+   "loss/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 48,
+     "differing": {}
+    }
+   },
+   "all/s2": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "loss/s2": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no floor": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no tails": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no removal": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no speckle": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "loss/s1/dev=": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   }
+  },
+  "scene_seconds_old": {
+   "occupancy": 17.33,
+   "beam_and_law": 4.98
+  },
+  "scene_seconds_new": {
+   "occupancy": 21.79,
+   "beam_and_law": 6.26
+  },
+  "forms_new": [
+   "all",
+   "loss",
+   "vl"
+  ],
+  "vl_twice_same": true,
+  "vl_record": {
+   "plateau_gain": 1.536300746908117,
+   "white_v": 1.0491703195041246,
+   "instrument": {
+    "looks": "one look per 5 um of the height of a lumen and at least one",
+    "look_law": "mean of Weibull variates",
+    "speckle_pairs": 3,
+    "speckle_cv": 0.35,
+    "trains": false,
+    "export": "octagon",
+    "note": "start values of an experiment that is not verified yet (continuity/model)"
+   },
+   "switches": {
+    "drawn_cut_um": null,
+    "nerve_fibre_bed": true,
+    "course_rule": null,
+    "drawn": null,
+    "left_out": {}
+   }
+  },
+  "vl_against_patch": {
+   "pictures": {
+    "superficial": 0,
+    "deep": 0,
+    "all": 0
+   },
+   "linear_max_difference": {
+    "superficial": 0.0,
+    "deep": 0.0,
+    "all": 0.0
+   },
+   "plateau_gain": [
+    1.536300746908117,
+    1.536300746908117
+   ],
+   "same": true
+  },
+  "all_old_forms_same": true,
+  "seconds": 83.3,
+  "peak_memory_mb": 1109,
+  "modules": {
+   "old": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/render_v1/octa_render.py",
+   "new": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/render/update/octa_render.py",
+   "new_md5": "9f89df9f3efae578052a81b7d606064f"
+  }
+ },
+ "judging/units9001/plex_3mm@9f89df9f": {
+  "mode": "judging",
+  "network": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/render/units_ref/networks/9001_fovea3mm",
+  "device": "plex_3mm",
+  "seeds": [
+   1,
+   2
+  ],
+  "comparisons": {
+   "all/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 48,
+     "differing": {}
+    }
+   },
+   "loss/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 48,
+     "differing": {}
+    }
+   },
+   "all/s2": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "loss/s2": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no floor": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no tails": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no removal": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no speckle": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "loss/s1/dev=": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   }
+  },
+  "scene_seconds_old": {
+   "occupancy": 15.64,
+   "beam_and_law": 2.79
+  },
+  "scene_seconds_new": {
+   "occupancy": 19.89,
+   "beam_and_law": 4.05
+  },
+  "forms_new": [
+   "all",
+   "loss",
+   "vl"
+  ],
+  "vl_twice_same": true,
+  "vl_record": {
+   "plateau_gain": 1.536300746908117,
+   "white_v": 0.8546,
+   "instrument": {
+    "looks": "one look per 5 um of the height of a lumen and at least one",
+    "look_law": "mean of Weibull variates",
+    "speckle_pairs": 3,
+    "speckle_cv": 0.35,
+    "trains": false,
+    "export": "aroma",
+    "note": "start values of an experiment that is not verified yet (continuity/model)"
+   },
+   "switches": {
+    "drawn_cut_um": null,
+    "nerve_fibre_bed": true,
+    "course_rule": null,
+    "drawn": null,
+    "left_out": {}
+   }
+  },
+  "vl_against_patch": {
+   "pictures": {
+    "superficial": 0,
+    "deep": 0,
+    "all": 0
+   },
+   "linear_max_difference": {
+    "superficial": 0.0,
+    "deep": 0.0,
+    "all": 0.0
+   },
+   "plateau_gain": [
+    1.536300746908117,
+    1.536300746908117
+   ],
+   "same": true
+  },
+  "all_old_forms_same": true,
+  "seconds": 73.1,
+  "peak_memory_mb": 1109,
+  "modules": {
+   "old": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/render_v1/octa_render.py",
+   "new": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/render/update/octa_render.py",
+   "new_md5": "9f89df9f3efae578052a81b7d606064f"
+  }
+ },
+ "judging/fitted6001/angiovue_3mm@9f89df9f": {
+  "mode": "judging",
+  "network": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/fitted/networks/6001_fovea3mm",
+  "device": "angiovue_3mm",
+  "seeds": [
+   1
+  ],
+  "comparisons": {
+   "all/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 40,
+     "differing": {}
+    }
+   },
+   "loss/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 40,
+     "differing": {}
+    }
+   },
+   "all/s1/no floor": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no tails": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no removal": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no speckle": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "loss/s1/dev=": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   }
+  },
+  "scene_seconds_old": {
+   "occupancy": 26.03,
+   "beam_and_law": 8.32
+  },
+  "scene_seconds_new": {
+   "occupancy": 32.32,
+   "beam_and_law": 11.11
+  },
+  "forms_new": [
+   "all",
+   "loss",
+   "vl"
+  ],
+  "vl_twice_same": true,
+  "vl_record": {
+   "plateau_gain": 1.959925006433268,
+   "white_v": 1.243,
+   "instrument": {
+    "looks": "one look per 5 um of the height of a lumen and at least one",
+    "look_law": "mean of Weibull variates",
+    "speckle_pairs": 1,
+    "speckle_cv": 0.6,
+    "trains": false,
+    "export": "rose1",
+    "note": "start values of an experiment that is not verified yet (continuity/model)"
+   },
+   "switches": {
+    "drawn_cut_um": null,
+    "nerve_fibre_bed": true,
+    "course_rule": null,
+    "drawn": null,
+    "left_out": {}
+   }
+  },
+  "vl_against_patch": {
+   "pictures": {
+    "superficial": 0,
+    "deep": 0,
+    "all": 0
+   },
+   "linear_max_difference": {
+    "superficial": 0.0,
+    "deep": 0.0,
+    "all": 0.0
+   },
+   "plateau_gain": [
+    1.959925006433268,
+    1.959925006433268
+   ],
+   "same": true
+  },
+  "all_old_forms_same": true,
+  "seconds": 125.3,
+  "peak_memory_mb": 1398,
+  "modules": {
+   "old": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/render_v1/octa_render.py",
+   "new": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/render/update/octa_render.py",
+   "new_md5": "9f89df9f3efae578052a81b7d606064f"
+  }
+ },
+ "judging/lobules6001/triton_3mm@9f89df9f": {
+  "mode": "judging",
+  "network": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/lobules/networks/6001_fovea3mm",
+  "device": "triton_3mm",
+  "seeds": [
+   1
+  ],
+  "comparisons": {
+   "all/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 42,
+     "differing": {}
+    }
+   },
+   "loss/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 42,
+     "differing": {}
+    }
+   },
+   "all/s1/no floor": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no tails": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no removal": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no speckle": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "loss/s1/dev=": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   }
+  },
+  "scene_seconds_old": {
+   "occupancy": 24.64,
+   "beam_and_law": 4.68
+  },
+  "scene_seconds_new": {
+   "occupancy": 28.63,
+   "beam_and_law": 6.18
+  },
+  "forms_new": [
+   "all",
+   "loss",
+   "vl"
+  ],
+  "vl_twice_same": true,
+  "vl_record": {
+   "plateau_gain": 1.536300746908117,
+   "white_v": 1.003950209936955,
+   "instrument": {
+    "looks": "one look per 5 um of the height of a lumen and at least one",
+    "look_law": "mean of Weibull variates",
+    "speckle_pairs": 3,
+    "speckle_cv": 0.35,
+    "trains": false,
+    "export": "octagon",
+    "note": "start values of an experiment that is not verified yet (continuity/model)"
+   },
+   "switches": {
+    "drawn_cut_um": null,
+    "nerve_fibre_bed": true,
+    "course_rule": null,
+    "drawn": null,
+    "left_out": {}
+   }
+  },
+  "vl_against_patch": {
+   "pictures": {
+    "superficial": 0,
+    "deep": 0,
+    "all": 0
+   },
+   "linear_max_difference": {
+    "superficial": 0.0,
+    "deep": 0.0,
+    "all": 0.0
+   },
+   "plateau_gain": [
+    1.536300746908117,
+    1.536300746908117
+   ],
+   "same": true
+  },
+  "all_old_forms_same": true,
+  "seconds": 98.9,
+  "peak_memory_mb": 1398,
+  "modules": {
+   "old": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/render_v1/octa_render.py",
+   "new": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/render/update/octa_render.py",
+   "new_md5": "9f89df9f3efae578052a81b7d606064f"
+  }
+ },
+ "judging/sprouts6001/plex_3mm@9f89df9f": {
+  "mode": "judging",
+  "network": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/sprouts/networks/eye6001_3mm_fovea",
+  "device": "plex_3mm",
+  "seeds": [
+   1
+  ],
+  "comparisons": {
+   "all/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 48,
+     "differing": {}
+    }
+   },
+   "loss/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 48,
+     "differing": {}
+    }
+   },
+   "all/s1/no floor": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no tails": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no removal": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no speckle": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "loss/s1/dev=": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   }
+  },
+  "scene_seconds_old": {
+   "occupancy": 17.3,
+   "beam_and_law": 2.69
+  },
+  "scene_seconds_new": {
+   "occupancy": 22.48,
+   "beam_and_law": 3.77
+  },
+  "forms_new": [
+   "all",
+   "loss",
+   "vl"
+  ],
+  "vl_twice_same": true,
+  "vl_record": {
+   "plateau_gain": 1.536300746908117,
+   "white_v": 0.8546,
+   "instrument": {
+    "looks": "one look per 5 um of the height of a lumen and at least one",
+    "look_law": "mean of Weibull variates",
+    "speckle_pairs": 3,
+    "speckle_cv": 0.35,
+    "trains": false,
+    "export": "aroma",
+    "note": "start values of an experiment that is not verified yet (continuity/model)"
+   },
+   "switches": {
+    "drawn_cut_um": null,
+    "nerve_fibre_bed": true,
+    "course_rule": null,
+    "drawn": null,
+    "left_out": {}
+   }
+  },
+  "vl_against_patch": {
+   "pictures": {
+    "superficial": 0,
+    "deep": 0,
+    "all": 0
+   },
+   "linear_max_difference": {
+    "superficial": 0.0,
+    "deep": 0.0,
+    "all": 0.0
+   },
+   "plateau_gain": [
+    1.536300746908117,
+    1.536300746908117
+   ],
+   "same": true
+  },
+  "all_old_forms_same": true,
+  "seconds": 76.9,
+  "peak_memory_mb": 1398,
+  "modules": {
+   "old": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/render_v1/octa_render.py",
+   "new": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/render/update/octa_render.py",
+   "new_md5": "9f89df9f3efae578052a81b7d606064f"
+  }
+ },
+ "experiment/units2001/angiovue_3mm@9f89df9f": {
+  "mode": "experiment",
+  "network": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging_instrument/work/nets/units_2001_3",
+  "device": "angiovue_3mm",
+  "seeds": [
+   1,
+   2
+  ],
+  "comparisons": {
+   "all/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {},
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 44,
+     "differing": {}
+    }
+   },
+   "flow/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {},
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 44,
+     "differing": {}
+    }
+   },
+   "all/s2": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {},
+    "same": true
+   },
+   "flow/s2": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {},
+    "same": true
+   }
+  },
+  "scene_seconds_old": {
+   "occupancy": 9.96,
+   "beam_and_law": 5.7
+  },
+  "scene_seconds_new": {
+   "occupancy": 8.85,
+   "beam_and_law": 6.9
+  },
+  "forms_new": [
+   "all",
+   "flow",
+   "loss"
+  ],
+  "all_old_forms_same": true,
+  "seconds": 35.9,
+  "peak_memory_mb": 1398,
+  "modules": {
+   "old": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/render_v1/octa_render.py",
+   "new": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/render/update/octa_render.py",
+   "new_md5": "9f89df9f3efae578052a81b7d606064f"
+  }
+ },
+ "experiment/units2001/triton_3mm@9f89df9f": {
+  "mode": "experiment",
+  "network": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging_instrument/work/nets/units_2001_3",
+  "device": "triton_3mm",
+  "seeds": [
+   1,
+   2
+  ],
+  "comparisons": {
+   "all/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {},
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 44,
+     "differing": {}
+    }
+   },
+   "flow/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {},
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 44,
+     "differing": {}
+    }
+   },
+   "all/s2": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {},
+    "same": true
+   },
+   "flow/s2": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {},
+    "same": true
+   }
+  },
+  "scene_seconds_old": {
+   "occupancy": 10.82,
+   "beam_and_law": 3.37
+  },
+  "scene_seconds_new": {
+   "occupancy": 9.08,
+   "beam_and_law": 3.6
+  },
+  "forms_new": [
+   "all",
+   "flow",
+   "loss"
+  ],
+  "all_old_forms_same": true,
+  "seconds": 29.8,
+  "peak_memory_mb": 1398,
+  "modules": {
+   "old": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/render_v1/octa_render.py",
+   "new": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/render/update/octa_render.py",
+   "new_md5": "9f89df9f3efae578052a81b7d606064f"
+  }
+ },
+ "experiment/units2001/plex_3mm@9f89df9f": {
+  "mode": "experiment",
+  "network": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging_instrument/work/nets/units_2001_3",
+  "device": "plex_3mm",
+  "seeds": [
+   1,
+   2
+  ],
+  "comparisons": {
+   "all/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {},
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 42,
+     "differing": {}
+    }
+   },
+   "flow/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {},
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 42,
+     "differing": {}
+    }
+   },
+   "all/s2": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {},
+    "same": true
+   },
+   "flow/s2": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {},
+    "same": true
+   }
+  },
+  "scene_seconds_old": {
+   "occupancy": 10.42,
+   "beam_and_law": 2.89
+  },
+  "scene_seconds_new": {
+   "occupancy": 9.88,
+   "beam_and_law": 3.09
+  },
+  "forms_new": [
+   "all",
+   "flow",
+   "loss"
+  ],
+  "all_old_forms_same": true,
+  "seconds": 28.7,
+  "peak_memory_mb": 1398,
+  "modules": {
+   "old": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/render_v1/octa_render.py",
+   "new": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/render/update/octa_render.py",
+   "new_md5": "9f89df9f3efae578052a81b7d606064f"
+  }
+ },
+ "judging/units9001/angiovue_3mm@07f75f0f": {
+  "mode": "judging",
+  "network": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/render/units_ref/networks/9001_fovea3mm",
+  "device": "angiovue_3mm",
+  "seeds": [
+   1,
+   2
+  ],
+  "comparisons": {
+   "all/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 47,
+     "differing": {}
+    }
+   },
+   "loss/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 47,
+     "differing": {}
+    }
+   },
+   "all/s2": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "loss/s2": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no floor": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no tails": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no removal": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no speckle": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "loss/s1/dev=": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   }
+  },
+  "scene_seconds_old": {
+   "occupancy": 32.1,
+   "beam_and_law": 18.42
+  },
+  "scene_seconds_new": {
+   "occupancy": 37.11,
+   "beam_and_law": 29.33
+  },
+  "forms_new": [
+   "all",
+   "loss",
+   "vl"
+  ],
+  "vl_twice_same": true,
+  "vl_numbers_of_the_module": {
+   "speckle_cv": 0.6,
+   "speckle_pairs": 1,
+   "overlap_b": 0.14
+  },
+  "vl_record": {
+   "plateau_gain": 1.959925006433268,
+   "white_v": 1.243,
+   "instrument": {
+    "looks": "one look per 5 um of the height of a lumen and at least one",
+    "look_law": "mean of Weibull variates",
+    "speckle_pairs": 1,
+    "speckle_cv": 0.6,
+    "overlap_b": 0.32,
+    "looks_max": 8.0,
+    "trains": false,
+    "export": null,
+    "note": "the instrument of the continuity experiment (continuity/model; I1, I2 and for vlb I3); after its verification speckle_cv and overlap_b are fitted numbers (render/update.md)"
+   },
+   "switches": {
+    "drawn_cut_um": null,
+    "nerve_fibre_bed": true,
+    "course_rule": null,
+    "drawn": null,
+    "left_out": {}
+   }
+  },
+  "vl_against_patch": {
+   "pictures": {
+    "superficial": 0,
+    "deep": 0,
+    "all": 0
+   },
+   "linear_max_difference": {
+    "superficial": 0.0,
+    "deep": 0.0,
+    "all": 0.0
+   },
+   "plateau_gain": [
+    1.959925006433268,
+    1.959925006433268
+   ],
+   "same": true
+  },
+  "all_old_forms_same": true,
+  "seconds": 303.0,
+  "peak_memory_mb": 1171,
+  "modules": {
+   "old": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/render_v1/octa_render.py",
+   "new": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/render/update/octa_render.py",
+   "new_md5": "07f75f0f16641738ce0800e6f97aa77b"
+  }
+ },
+ "judging/units9001/triton_3mm@07f75f0f": {
+  "mode": "judging",
+  "network": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/render/units_ref/networks/9001_fovea3mm",
+  "device": "triton_3mm",
+  "seeds": [
+   1,
+   2
+  ],
+  "comparisons": {
+   "all/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 48,
+     "differing": {}
+    }
+   },
+   "loss/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 48,
+     "differing": {}
+    }
+   },
+   "all/s2": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "loss/s2": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no floor": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no tails": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no removal": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no speckle": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "loss/s1/dev=": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   }
+  },
+  "scene_seconds_old": {
+   "occupancy": 36.85,
+   "beam_and_law": 10.71
+  },
+  "scene_seconds_new": {
+   "occupancy": 46.66,
+   "beam_and_law": 16.09
+  },
+  "forms_new": [
+   "all",
+   "loss",
+   "vl"
+  ],
+  "vl_twice_same": true,
+  "vl_numbers_of_the_module": {
+   "speckle_cv": 0.41,
+   "speckle_pairs": 3,
+   "overlap_b": 0.4
+  },
+  "vl_record": {
+   "plateau_gain": 1.536300746908117,
+   "white_v": 1.0491703195041246,
+   "instrument": {
+    "looks": "one look per 5 um of the height of a lumen and at least one",
+    "look_law": "mean of Weibull variates",
+    "speckle_pairs": 3,
+    "speckle_cv": 0.35,
+    "overlap_b": 0.5,
+    "looks_max": 8.0,
+    "trains": false,
+    "export": null,
+    "note": "the instrument of the continuity experiment (continuity/model; I1, I2 and for vlb I3); after its verification speckle_cv and overlap_b are fitted numbers (render/update.md)"
+   },
+   "switches": {
+    "drawn_cut_um": null,
+    "nerve_fibre_bed": true,
+    "course_rule": null,
+    "drawn": null,
+    "left_out": {}
+   }
+  },
+  "vl_against_patch": {
+   "pictures": {
+    "superficial": 0,
+    "deep": 0,
+    "all": 0
+   },
+   "linear_max_difference": {
+    "superficial": 0.0,
+    "deep": 0.0,
+    "all": 0.0
+   },
+   "plateau_gain": [
+    1.536300746908117,
+    1.536300746908117
+   ],
+   "same": true
+  },
+  "all_old_forms_same": true,
+  "seconds": 250.2,
+  "peak_memory_mb": 1228,
+  "modules": {
+   "old": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/render_v1/octa_render.py",
+   "new": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/render/update/octa_render.py",
+   "new_md5": "07f75f0f16641738ce0800e6f97aa77b"
+  }
+ },
+ "judging/units9001/plex_3mm@07f75f0f": {
+  "mode": "judging",
+  "network": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/render/units_ref/networks/9001_fovea3mm",
+  "device": "plex_3mm",
+  "seeds": [
+   1,
+   2
+  ],
+  "comparisons": {
+   "all/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 48,
+     "differing": {}
+    }
+   },
+   "loss/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 48,
+     "differing": {}
+    }
+   },
+   "all/s2": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "loss/s2": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no floor": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no tails": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no removal": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no speckle": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "loss/s1/dev=": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   }
+  },
+  "scene_seconds_old": {
+   "occupancy": 32.36,
+   "beam_and_law": 5.7
+  },
+  "scene_seconds_new": {
+   "occupancy": 37.82,
+   "beam_and_law": 8.33
+  },
+  "forms_new": [
+   "all",
+   "loss",
+   "vl"
+  ],
+  "vl_twice_same": true,
+  "vl_numbers_of_the_module": {
+   "speckle_cv": 0.3,
+   "speckle_pairs": 1,
+   "overlap_b": 0.44
+  },
+  "vl_record": {
+   "plateau_gain": 1.536300746908117,
+   "white_v": 0.8546,
+   "instrument": {
+    "looks": "one look per 5 um of the height of a lumen and at least one",
+    "look_law": "mean of Weibull variates",
+    "speckle_pairs": 3,
+    "speckle_cv": 0.35,
+    "overlap_b": 0.55,
+    "looks_max": 8.0,
+    "trains": false,
+    "export": null,
+    "note": "the instrument of the continuity experiment (continuity/model; I1, I2 and for vlb I3); after its verification speckle_cv and overlap_b are fitted numbers (render/update.md)"
+   },
+   "switches": {
+    "drawn_cut_um": null,
+    "nerve_fibre_bed": true,
+    "course_rule": null,
+    "drawn": null,
+    "left_out": {}
+   }
+  },
+  "vl_against_patch": {
+   "pictures": {
+    "superficial": 0,
+    "deep": 0,
+    "all": 0
+   },
+   "linear_max_difference": {
+    "superficial": 0.0,
+    "deep": 0.0,
+    "all": 0.0
+   },
+   "plateau_gain": [
+    1.536300746908117,
+    1.536300746908117
+   ],
+   "same": true
+  },
+  "all_old_forms_same": true,
+  "seconds": 205.0,
+  "peak_memory_mb": 1228,
+  "modules": {
+   "old": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/render_v1/octa_render.py",
+   "new": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/render/update/octa_render.py",
+   "new_md5": "07f75f0f16641738ce0800e6f97aa77b"
+  }
+ },
+ "judging/fitted6001/angiovue_3mm@07f75f0f": {
+  "mode": "judging",
+  "network": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/fitted/networks/6001_fovea3mm",
+  "device": "angiovue_3mm",
+  "seeds": [
+   1
+  ],
+  "comparisons": {
+   "all/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 40,
+     "differing": {}
+    }
+   },
+   "loss/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 40,
+     "differing": {}
+    }
+   },
+   "all/s1/no floor": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no tails": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no removal": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no speckle": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "loss/s1/dev=": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   }
+  },
+  "scene_seconds_old": {
+   "occupancy": 50.53,
+   "beam_and_law": 15.78
+  },
+  "scene_seconds_new": {
+   "occupancy": 60.51,
+   "beam_and_law": 23.17
+  },
+  "forms_new": [
+   "all",
+   "loss",
+   "vl"
+  ],
+  "vl_twice_same": true,
+  "vl_numbers_of_the_module": {
+   "speckle_cv": 0.6,
+   "speckle_pairs": 1,
+   "overlap_b": 0.14
+  },
+  "vl_record": {
+   "plateau_gain": 1.959925006433268,
+   "white_v": 1.243,
+   "instrument": {
+    "looks": "one look per 5 um of the height of a lumen and at least one",
+    "look_law": "mean of Weibull variates",
+    "speckle_pairs": 1,
+    "speckle_cv": 0.6,
+    "overlap_b": 0.32,
+    "looks_max": 8.0,
+    "trains": false,
+    "export": null,
+    "note": "the instrument of the continuity experiment (continuity/model; I1, I2 and for vlb I3); after its verification speckle_cv and overlap_b are fitted numbers (render/update.md)"
+   },
+   "switches": {
+    "drawn_cut_um": null,
+    "nerve_fibre_bed": true,
+    "course_rule": null,
+    "drawn": null,
+    "left_out": {}
+   }
+  },
+  "vl_against_patch": {
+   "pictures": {
+    "superficial": 0,
+    "deep": 0,
+    "all": 0
+   },
+   "linear_max_difference": {
+    "superficial": 0.0,
+    "deep": 0.0,
+    "all": 0.0
+   },
+   "plateau_gain": [
+    1.959925006433268,
+    1.959925006433268
+   ],
+   "same": true
+  },
+  "all_old_forms_same": true,
+  "seconds": 337.1,
+  "peak_memory_mb": 1351,
+  "modules": {
+   "old": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/render_v1/octa_render.py",
+   "new": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/render/update/octa_render.py",
+   "new_md5": "07f75f0f16641738ce0800e6f97aa77b"
+  }
+ },
+ "judging/lobules6001/triton_3mm@07f75f0f": {
+  "mode": "judging",
+  "network": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/lobules/networks/6001_fovea3mm",
+  "device": "triton_3mm",
+  "seeds": [
+   1
+  ],
+  "comparisons": {
+   "all/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 42,
+     "differing": {}
+    }
+   },
+   "loss/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 42,
+     "differing": {}
+    }
+   },
+   "all/s1/no floor": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no tails": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no removal": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no speckle": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "loss/s1/dev=": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   }
+  },
+  "scene_seconds_old": {
+   "occupancy": 52.02,
+   "beam_and_law": 11.54
+  },
+  "scene_seconds_new": {
+   "occupancy": 66.06,
+   "beam_and_law": 13.17
+  },
+  "forms_new": [
+   "all",
+   "loss",
+   "vl"
+  ],
+  "vl_twice_same": true,
+  "vl_numbers_of_the_module": {
+   "speckle_cv": 0.41,
+   "speckle_pairs": 3,
+   "overlap_b": 0.4
+  },
+  "vl_record": {
+   "plateau_gain": 1.536300746908117,
+   "white_v": 1.003950209936955,
+   "instrument": {
+    "looks": "one look per 5 um of the height of a lumen and at least one",
+    "look_law": "mean of Weibull variates",
+    "speckle_pairs": 3,
+    "speckle_cv": 0.35,
+    "overlap_b": 0.5,
+    "looks_max": 8.0,
+    "trains": false,
+    "export": null,
+    "note": "the instrument of the continuity experiment (continuity/model; I1, I2 and for vlb I3); after its verification speckle_cv and overlap_b are fitted numbers (render/update.md)"
+   },
+   "switches": {
+    "drawn_cut_um": null,
+    "nerve_fibre_bed": true,
+    "course_rule": null,
+    "drawn": null,
+    "left_out": {}
+   }
+  },
+  "vl_against_patch": {
+   "pictures": {
+    "superficial": 0,
+    "deep": 0,
+    "all": 0
+   },
+   "linear_max_difference": {
+    "superficial": 0.0,
+    "deep": 0.0,
+    "all": 0.0
+   },
+   "plateau_gain": [
+    1.536300746908117,
+    1.536300746908117
+   ],
+   "same": true
+  },
+  "all_old_forms_same": true,
+  "seconds": 320.4,
+  "peak_memory_mb": 1351,
+  "modules": {
+   "old": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/render_v1/octa_render.py",
+   "new": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/render/update/octa_render.py",
+   "new_md5": "07f75f0f16641738ce0800e6f97aa77b"
+  }
+ },
+ "judging/sprouts6001/plex_3mm@07f75f0f": {
+  "mode": "judging",
+  "network": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/sprouts/networks/eye6001_3mm_fovea",
+  "device": "plex_3mm",
+  "seeds": [
+   1
+  ],
+  "comparisons": {
+   "all/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 48,
+     "differing": {}
+    }
+   },
+   "loss/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 48,
+     "differing": {}
+    }
+   },
+   "all/s1/no floor": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no tails": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no removal": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "all/s1/no speckle": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   },
+   "loss/s1/dev=": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "same": true
+   }
+  },
+  "scene_seconds_old": {
+   "occupancy": 46.24,
+   "beam_and_law": 7.17
+  },
+  "scene_seconds_new": {
+   "occupancy": 58.42,
+   "beam_and_law": 11.67
+  },
+  "forms_new": [
+   "all",
+   "loss",
+   "vl"
+  ],
+  "vl_twice_same": true,
+  "vl_numbers_of_the_module": {
+   "speckle_cv": 0.3,
+   "speckle_pairs": 1,
+   "overlap_b": 0.44
+  },
+  "vl_record": {
+   "plateau_gain": 1.536300746908117,
+   "white_v": 0.8546,
+   "instrument": {
+    "looks": "one look per 5 um of the height of a lumen and at least one",
+    "look_law": "mean of Weibull variates",
+    "speckle_pairs": 3,
+    "speckle_cv": 0.35,
+    "overlap_b": 0.55,
+    "looks_max": 8.0,
+    "trains": false,
+    "export": null,
+    "note": "the instrument of the continuity experiment (continuity/model; I1, I2 and for vlb I3); after its verification speckle_cv and overlap_b are fitted numbers (render/update.md)"
+   },
+   "switches": {
+    "drawn_cut_um": null,
+    "nerve_fibre_bed": true,
+    "course_rule": null,
+    "drawn": null,
+    "left_out": {}
+   }
+  },
+  "vl_against_patch": {
+   "pictures": {
+    "superficial": 0,
+    "deep": 0,
+    "all": 0
+   },
+   "linear_max_difference": {
+    "superficial": 0.0,
+    "deep": 0.0,
+    "all": 0.0
+   },
+   "plateau_gain": [
+    1.536300746908117,
+    1.536300746908117
+   ],
+   "same": true
+  },
+  "all_old_forms_same": true,
+  "seconds": 280.1,
+  "peak_memory_mb": 1351,
+  "modules": {
+   "old": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/render_v1/octa_render.py",
+   "new": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/render/update/octa_render.py",
+   "new_md5": "07f75f0f16641738ce0800e6f97aa77b"
+  }
+ },
+ "experiment/units2001/angiovue_3mm@07f75f0f": {
+  "mode": "experiment",
+  "network": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging_instrument/work/nets/units_2001_3",
+  "device": "angiovue_3mm",
+  "seeds": [
+   1,
+   2
+  ],
+  "comparisons": {
+   "all/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {},
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 44,
+     "differing": {}
+    }
+   },
+   "flow/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {},
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 44,
+     "differing": {}
+    }
+   },
+   "all/s2": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {},
+    "same": true
+   },
+   "flow/s2": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {},
+    "same": true
+   }
+  },
+  "scene_seconds_old": {
+   "occupancy": 28.42,
+   "beam_and_law": 15.87
+  },
+  "scene_seconds_new": {
+   "occupancy": 25.28,
+   "beam_and_law": 15.92
+  },
+  "forms_new": [
+   "all",
+   "flow",
+   "loss"
+  ],
+  "all_old_forms_same": true,
+  "seconds": 96.6,
+  "peak_memory_mb": 1351,
+  "modules": {
+   "old": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/render_v1/octa_render.py",
+   "new": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/render/update/octa_render.py",
+   "new_md5": "07f75f0f16641738ce0800e6f97aa77b"
+  }
+ },
+ "experiment/units2001/triton_3mm@07f75f0f": {
+  "mode": "experiment",
+  "network": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging_instrument/work/nets/units_2001_3",
+  "device": "triton_3mm",
+  "seeds": [
+   1,
+   2
+  ],
+  "comparisons": {
+   "all/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {},
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 44,
+     "differing": {}
+    }
+   },
+   "flow/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {},
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 44,
+     "differing": {}
+    }
+   },
+   "all/s2": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {},
+    "same": true
+   },
+   "flow/s2": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {},
+    "same": true
+   }
+  },
+  "scene_seconds_old": {
+   "occupancy": 26.67,
+   "beam_and_law": 9.38
+  },
+  "scene_seconds_new": {
+   "occupancy": 24.56,
+   "beam_and_law": 6.11
+  },
+  "forms_new": [
+   "all",
+   "flow",
+   "loss"
+  ],
+  "all_old_forms_same": true,
+  "seconds": 72.1,
+  "peak_memory_mb": 1351,
+  "modules": {
+   "old": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/render_v1/octa_render.py",
+   "new": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/render/update/octa_render.py",
+   "new_md5": "07f75f0f16641738ce0800e6f97aa77b"
+  }
+ },
+ "experiment/units2001/plex_3mm@07f75f0f": {
+  "mode": "experiment",
+  "network": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging_instrument/work/nets/units_2001_3",
+  "device": "plex_3mm",
+  "seeds": [
+   1,
+   2
+  ],
+  "comparisons": {
+   "all/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {},
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 42,
+     "differing": {}
+    }
+   },
+   "flow/s1": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {},
+    "same": true,
+    "labels": {
+     "names_equal": true,
+     "arrays": 42,
+     "differing": {}
+    }
+   },
+   "all/s2": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {},
+    "same": true
+   },
+   "flow/s2": {
+    "pictures": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "linear": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "clean": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "expected": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "threshold": {},
+    "same": true
+   }
+  },
+  "scene_seconds_old": {
+   "occupancy": 24.39,
+   "beam_and_law": 7.28
+  },
+  "scene_seconds_new": {
+   "occupancy": 22.24,
+   "beam_and_law": 6.17
+  },
+  "forms_new": [
+   "all",
+   "flow",
+   "loss"
+  ],
+  "all_old_forms_same": true,
+  "seconds": 65.3,
+  "peak_memory_mb": 1351,
+  "modules": {
+   "old": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/render_v1/octa_render.py",
+   "new": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/render/update/octa_render.py",
+   "new_md5": "07f75f0f16641738ce0800e6f97aa77b"
+  }
+ }
+}

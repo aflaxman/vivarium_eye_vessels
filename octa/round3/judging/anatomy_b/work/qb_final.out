@@ -1,0 +1,4 @@
+19:49:42 combined 6004_fovea6 exit 0 load 3.58 "seconds_make": 21.59, "seconds_process": 22.14 "peak_memory_mb": 595.1
+19:50:16 combined 6201_fovea3 exit 0 load 4.01 "seconds_make": 9.5, "seconds_process": 17.3 "peak_memory_mb": 383.5
+19:51:04 combined 6202_fovea3 exit 0 load 4.61 "seconds_make": 12.64, "seconds_process": 23.89 "peak_memory_mb": 386.7
+19:51:41 final done

@@ -1,0 +1,198 @@
+
+**angiovue_3mm, units_2001_3** (stored: `c45_ind`; pixels that differ from the stored pictures of seeds 1 and 2: 0 of 554496)
+
+| statistic | experiment, stored (seeds 1, 2) | this renderer, mode experiment (seeds 1, 2) | SD between seeds (4 seeds) | difference in SD | mode judging, every capillary: mean (SD) | judging, network as written, every capillary | after the loss (0.652) |
+|---|---|---|---|---|---|---|---|
+| plateau V (grey) | 192 | 192 | 1.708 | +0.00 | 197 (0.0000) | 197 | 197 |
+| capillary ridges / V | 0.524 | 0.524 | 0.0079 | +0.00 | 0.547 (0.0069) | 0.546 | 0.502 |
+| dimmest tenth of ridges / V | 0.390 | 0.390 | 0.0041 | +0.00 | 0.412 (0.0051) | 0.411 | 0.340 |
+| beading, CV | 0.159 | 0.159 | 0.0027 | +0.00 | 0.159 (0.0016) | 0.160 | 0.161 |
+| grain of wide vessels, CV | 0.112 | 0.112 | 0.0080 | +0.00 | 0.113 (0.0084) | 0.113 | 0.111 |
+| median grey / V | 0.239 | 0.239 | 0.0039 | +0.00 | 0.249 (0.0000) | 0.249 | 0.188 |
+| density | 0.375 | 0.375 | 0.0029 | +0.00 | 0.403 (0.0006) | 0.403 | 0.313 |
+| skeleton (mm/mm2) | 17.8 | 17.8 | 0.205 | +0.00 | 19.4 (0.097) | 19.4 | 13.3 |
+| grey beside a ridge / V | 0.095 | 0.095 | 0.0023 | +0.00 | 0.120 (0.0027) | 0.119 | 0.105 |
+| wide vessels at half height (um) | 41.8 | 41.8 | 0.305 | +0.00 | 42.5 (0.542) | 42.5 | 42.4 |
+| ridge at half height (um) | 20.4 | 20.4 | 0.088 | +0.00 | 19.9 (0.188) | 19.9 | 19.6 |
+| deep: 99th percentile (grey) | 152 | 152 | 1.000 | +0.00 | 203 (0.0000) | 203 | 190 |
+| deep: capillary ridges / V | 0.517 | 0.517 | 0.0060 | +0.00 | 0.680 (0.0044) | 0.680 | 0.617 |
+| deep: density | 0.364 | 0.364 | 0.0036 | +0.00 | 0.499 (0.0005) | 0.499 | 0.374 |
+| deep: skeleton (mm/mm2) | 20.8 | 20.8 | 0.236 | +0.00 | 25.6 (0.050) | 25.6 | 19.5 |
+| deep: grey on wide superficial vessels | - | 48.7 | 0.561 | - | 63.5 (0.612) | 63.5 | 62.3 |
+| deep: grey beside them | - | 55.8 | 0.526 | - | 79.4 (0.676) | 79.4 | 66.2 |
+
+**angiovue_3mm, mesh_2001_3** (stored: `c45_ind`; pixels that differ from the stored pictures of seeds 1 and 2: 0 of 554496)
+
+| statistic | experiment, stored (seeds 1, 2) | this renderer, mode experiment (seeds 1, 2) | SD between seeds (4 seeds) | difference in SD | mode judging, every capillary: mean (SD) |
+|---|---|---|---|---|---|
+| plateau V (grey) | 192 | 192 | 1.732 | +0.00 | 198 (1.500) |
+| capillary ridges / V | 0.518 | 0.518 | 0.0059 | +0.00 | 0.544 (0.0038) |
+| dimmest tenth of ridges / V | 0.413 | 0.413 | 0.0050 | +0.00 | 0.435 (0.0038) |
+| beading, CV | 0.161 | 0.161 | 0.0028 | +0.00 | 0.157 (0.0012) |
+| grain of wide vessels, CV | 0.105 | 0.105 | 0.014 | +0.00 | 0.111 (0.0048) |
+| median grey / V | 0.270 | 0.270 | 0.0049 | +0.00 | 0.278 (0.0021) |
+| density | 0.403 | 0.403 | 0.0057 | +0.00 | 0.429 (0.0043) |
+| skeleton (mm/mm2) | 20.9 | 20.9 | 0.322 | +0.00 | 22.4 (0.270) |
+| grey beside a ridge / V | 0.099 | 0.099 | 0.0015 | +0.00 | 0.124 (0.0017) |
+| wide vessels at half height (um) | 43.1 | 43.1 | 0.255 | +0.00 | 42.8 (0.235) |
+| ridge at half height (um) | 19.3 | 19.3 | 0.098 | +0.00 | 18.8 (0.094) |
+| deep: 99th percentile (grey) | 142 | 142 | 0.0000 | - | 188 (1.732) |
+| deep: capillary ridges / V | 0.496 | 0.496 | 0.0040 | +0.00 | 0.651 (0.0041) |
+| deep: density | 0.311 | 0.311 | 0.0069 | +0.00 | 0.455 (0.0037) |
+| deep: skeleton (mm/mm2) | 20.4 | 20.4 | 0.520 | +0.00 | 26.5 (0.137) |
+| deep: grey on wide superficial vessels | - | 47.7 | 1.146 | - | 63.2 (0.232) |
+| deep: grey beside them | - | 48.9 | 0.345 | - | 72.6 (0.461) |
+
+**angiovue_3mm, growth_2001_3** (stored: `c45_ind`; pixels that differ from the stored pictures of seeds 1 and 2: 0 of 554496)
+
+| statistic | experiment, stored (seeds 1, 2) | this renderer, mode experiment (seeds 1, 2) | SD between seeds (4 seeds) | difference in SD | mode judging, every capillary: mean (SD) |
+|---|---|---|---|---|---|
+| plateau V (grey) | 191 | 191 | 1.155 | +0.00 | 197 (0.750) |
+| capillary ridges / V | 0.519 | 0.519 | 0.0015 | +0.00 | 0.546 (0.0027) |
+| dimmest tenth of ridges / V | 0.421 | 0.421 | 0.0029 | +0.00 | 0.443 (0.0008) |
+| beading, CV | 0.155 | 0.155 | 0.0020 | +0.00 | 0.151 (0.0029) |
+| grain of wide vessels, CV | 0.106 | 0.106 | 0.0040 | +0.00 | 0.109 (0.0062) |
+| median grey / V | 0.246 | 0.246 | 0.0015 | +0.00 | 0.264 (0.0010) |
+| density | 0.398 | 0.398 | 0.0032 | +0.00 | 0.422 (0.0018) |
+| skeleton (mm/mm2) | 20.6 | 20.6 | 0.225 | +0.00 | 22.1 (0.101) |
+| grey beside a ridge / V | 0.071 | 0.071 | 0.0015 | +0.00 | 0.102 (0.0013) |
+| wide vessels at half height (um) | 42.3 | 42.3 | 0.208 | +0.00 | 42.9 (0.389) |
+| ridge at half height (um) | 19.7 | 19.7 | 0.047 | +0.00 | 19.1 (0.097) |
+| deep: 99th percentile (grey) | 154 | 154 | 0.500 | +0.00 | 204 (1.500) |
+| deep: capillary ridges / V | 0.531 | 0.531 | 0.0031 | +0.00 | 0.700 (0.0058) |
+| deep: density | 0.383 | 0.383 | 0.0027 | +0.00 | 0.504 (0.0017) |
+| deep: skeleton (mm/mm2) | 23.5 | 23.5 | 0.205 | +0.00 | 27.0 (0.028) |
+| deep: grey on wide superficial vessels | - | 59.5 | 1.041 | - | 65.4 (0.447) |
+| deep: grey beside them | - | 53.9 | 0.846 | - | 79.1 (0.274) |
+
+**triton_3mm, units_2001_3** (stored: `c45_flow`; pixels that differ from the stored pictures of seeds 1 and 2: 0 of 614400)
+
+| statistic | experiment, stored (seeds 1, 2) | this renderer, mode experiment (seeds 1, 2) | SD between seeds (4 seeds) | difference in SD | mode judging, every capillary: mean (SD) | judging, network as written, every capillary | after the loss (0.286) |
+|---|---|---|---|---|---|---|---|
+| plateau V (grey) | 236 | 236 | 0.0000 | - | 224 (0.577) | 223 | 223 |
+| capillary ridges / V | 0.551 | 0.551 | 0.0091 | +0.00 | 0.524 (0.0038) | 0.525 | 0.511 |
+| dimmest tenth of ridges / V | 0.376 | 0.376 | 0.0037 | +0.00 | 0.395 (0.0017) | 0.392 | 0.367 |
+| beading, CV | 0.163 | 0.163 | 0.0021 | +0.00 | 0.140 (0.0045) | 0.140 | 0.140 |
+| grain of wide vessels, CV | 0.045 | 0.045 | 0.0064 | +0.00 | 0.083 (0.0049) | 0.082 | 0.082 |
+| median grey / V | 0.233 | 0.233 | 0.0021 | +0.00 | 0.255 (0.0007) | 0.253 | 0.233 |
+| density | 0.374 | 0.374 | 0.0014 | +0.00 | 0.368 (0.0026) | 0.368 | 0.331 |
+| skeleton (mm/mm2) | 16.6 | 16.6 | 0.178 | +0.00 | 17.4 (0.171) | 17.4 | 14.8 |
+| grey beside a ridge / V | 0.094 | 0.094 | 0.0027 | +0.00 | 0.149 (0.0019) | 0.147 | 0.144 |
+| wide vessels at half height (um) | 44.2 | 44.2 | 0.468 | +0.00 | 41.3 (0.574) | 41.0 | 41.0 |
+| ridge at half height (um) | 20.4 | 20.4 | 0.046 | +0.00 | 19.1 (0.069) | 19.2 | 19.0 |
+| deep: 99th percentile (grey) | 240 | 240 | 0.500 | +0.00 | 214 (1.291) | 215 | 209 |
+| deep: capillary ridges / V | 0.667 | 0.667 | 0.0038 | +0.00 | 0.629 (0.0055) | 0.630 | 0.604 |
+| deep: density | 0.454 | 0.454 | 0.0016 | +0.00 | 0.452 (0.0017) | 0.453 | 0.403 |
+| deep: skeleton (mm/mm2) | 22.9 | 22.9 | 0.012 | +0.00 | 24.2 (0.092) | 24.2 | 21.5 |
+| deep: grey on wide superficial vessels | - | 76.4 | 0.483 | - | 69.6 (0.395) | 69.6 | 69.1 |
+| deep: grey beside them | - | 81.4 | 0.453 | - | 82.8 (0.651) | 82.6 | 76.9 |
+
+**triton_3mm, mesh_2001_3** (stored: `c45_flow`; pixels that differ from the stored pictures of seeds 1 and 2: 0 of 614400)
+
+| statistic | experiment, stored (seeds 1, 2) | this renderer, mode experiment (seeds 1, 2) | SD between seeds (4 seeds) | difference in SD | mode judging, every capillary: mean (SD) |
+|---|---|---|---|---|---|
+| plateau V (grey) | 236 | 236 | 0.500 | +0.00 | 224 (0.957) |
+| capillary ridges / V | 0.525 | 0.525 | 0.0059 | +0.00 | 0.512 (0.0075) |
+| dimmest tenth of ridges / V | 0.388 | 0.388 | 0.0057 | +0.00 | 0.404 (0.0054) |
+| beading, CV | 0.170 | 0.170 | 0.0023 | +0.00 | 0.139 (0.0011) |
+| grain of wide vessels, CV | 0.058 | 0.058 | 0.0043 | +0.00 | 0.081 (0.0058) |
+| median grey / V | 0.233 | 0.233 | 0.0005 | +0.00 | 0.276 (0.0012) |
+| density | 0.368 | 0.368 | 0.0019 | +0.00 | 0.394 (0.0029) |
+| skeleton (mm/mm2) | 17.6 | 17.6 | 0.141 | +0.00 | 20.3 (0.117) |
+| grey beside a ridge / V | 0.091 | 0.091 | 0.0039 | +0.00 | 0.150 (0.0020) |
+| wide vessels at half height (um) | 43.1 | 43.1 | 0.422 | +0.00 | 41.2 (0.359) |
+| ridge at half height (um) | 19.5 | 19.5 | 0.050 | +0.00 | 18.3 (0.077) |
+| deep: 99th percentile (grey) | 232 | 232 | 0.500 | +0.00 | 196 (1.000) |
+| deep: capillary ridges / V | 0.632 | 0.632 | 0.0064 | +0.00 | 0.599 (0.0005) |
+| deep: density | 0.386 | 0.386 | 0.0009 | +0.00 | 0.410 (0.0030) |
+| deep: skeleton (mm/mm2) | 22.1 | 22.1 | 0.019 | +0.00 | 25.3 (0.106) |
+| deep: grey on wide superficial vessels | - | 71.2 | 1.031 | - | 69.4 (0.728) |
+| deep: grey beside them | - | 73.2 | 1.221 | - | 74.8 (0.580) |
+
+**triton_3mm, growth_2001_3** (stored: `c45_flow`; pixels that differ from the stored pictures of seeds 1 and 2: 0 of 614400)
+
+| statistic | experiment, stored (seeds 1, 2) | this renderer, mode experiment (seeds 1, 2) | SD between seeds (4 seeds) | difference in SD | mode judging, every capillary: mean (SD) |
+|---|---|---|---|---|---|
+| plateau V (grey) | 236 | 236 | 0.500 | +0.00 | 223 (0.957) |
+| capillary ridges / V | 0.531 | 0.531 | 0.0060 | +0.00 | 0.517 (0.0041) |
+| dimmest tenth of ridges / V | 0.370 | 0.370 | 0.0048 | +0.00 | 0.409 (0.0029) |
+| beading, CV | 0.166 | 0.166 | 0.0023 | +0.00 | 0.137 (0.0021) |
+| grain of wide vessels, CV | 0.057 | 0.057 | 0.0026 | +0.00 | 0.079 (0.0053) |
+| median grey / V | 0.210 | 0.210 | 0.0026 | +0.00 | 0.265 (0.0011) |
+| density | 0.357 | 0.357 | 0.0006 | +0.00 | 0.390 (0.0033) |
+| skeleton (mm/mm2) | 16.3 | 16.3 | 0.068 | +0.00 | 20.1 (0.190) |
+| grey beside a ridge / V | 0.067 | 0.067 | 0.0012 | +0.00 | 0.135 (0.0019) |
+| wide vessels at half height (um) | 43.9 | 43.9 | 0.559 | +0.00 | 40.9 (0.569) |
+| ridge at half height (um) | 19.9 | 19.9 | 0.122 | +0.00 | 18.5 (0.041) |
+| deep: 99th percentile (grey) | 237 | 237 | 0.577 | +0.00 | 218 (0.577) |
+| deep: capillary ridges / V | 0.651 | 0.651 | 0.0062 | +0.00 | 0.645 (0.0049) |
+| deep: density | 0.392 | 0.392 | 0.0020 | +0.00 | 0.468 (0.0024) |
+| deep: skeleton (mm/mm2) | 20.7 | 20.7 | 0.141 | +0.00 | 26.4 (0.232) |
+| deep: grey on wide superficial vessels | - | 82.4 | 0.392 | - | 72.1 (0.937) |
+| deep: grey beside them | - | 76.0 | 0.942 | - | 81.7 (0.294) |
+
+**plex_3mm, units_2001_3** (stored: `c45_flow`; pixels that differ from the stored pictures of seeds 1 and 2: 0 of 540000)
+
+| statistic | experiment, stored (seeds 1, 2) | this renderer, mode experiment (seeds 1, 2) | SD between seeds (4 seeds) | difference in SD | mode judging, every capillary: mean (SD) | judging, network as written, every capillary | after the loss (0) |
+|---|---|---|---|---|---|---|---|
+| plateau V (grey) | 196 | 196 | 1.893 | +0.00 | 197 (1.500) | 197 | 197 |
+| capillary ridges / V | 0.552 | 0.552 | 0.0086 | +0.00 | 0.546 (0.012) | 0.546 | 0.546 |
+| dimmest tenth of ridges / V | 0.362 | 0.362 | 0.0072 | +0.00 | 0.357 (0.0039) | 0.357 | 0.357 |
+| beading, CV | 0.184 | 0.184 | 0.0053 | +0.00 | 0.185 (0.0065) | 0.185 | 0.185 |
+| grain of wide vessels, CV | 0.135 | 0.135 | 0.0097 | +0.00 | 0.121 (0.0066) | 0.121 | 0.121 |
+| median grey / V | 0.240 | 0.240 | 0.0026 | +0.00 | 0.177 (0.0014) | 0.177 | 0.177 |
+| density | 0.344 | 0.344 | 0.0023 | +0.00 | 0.287 (0.0011) | 0.287 | 0.287 |
+| skeleton (mm/mm2) | 14.6 | 14.6 | 0.075 | +0.00 | 12.6 (0.066) | 12.6 | 12.6 |
+| grey beside a ridge / V | 0.095 | 0.095 | 0.0026 | +0.00 | 0.069 (0.0023) | 0.069 | 0.069 |
+| wide vessels at half height (um) | 41.7 | 41.7 | 1.050 | +0.00 | 40.4 (0.773) | 40.4 | 40.4 |
+| ridge at half height (um) | 22.6 | 22.6 | 0.140 | +0.00 | 20.5 (0.197) | 20.5 | 20.5 |
+| deep: 99th percentile (grey) | 138 | 138 | 0.957 | +0.00 | 150 (1.000) | 150 | 150 |
+| deep: capillary ridges / V | 0.414 | 0.414 | 0.0036 | +0.00 | 0.434 (0.0028) | 0.434 | 0.434 |
+| deep: density | 0.106 | 0.106 | 0.0018 | +0.00 | 0.110 (0.0016) | 0.110 | 0.110 |
+| deep: skeleton (mm/mm2) | 5.661 | 5.661 | 0.108 | +0.00 | 5.921 (0.103) | 5.921 | 5.921 |
+| deep: grey on wide superficial vessels | - | 20.7 | 0.674 | - | 16.9 (0.414) | 16.9 | 16.9 |
+| deep: grey beside them | - | 24.5 | 0.434 | - | 26.4 (0.431) | 26.4 | 26.4 |
+
+**plex_3mm, mesh_2001_3** (stored: `c45_flow`; pixels that differ from the stored pictures of seeds 1 and 2: 0 of 540000)
+
+| statistic | experiment, stored (seeds 1, 2) | this renderer, mode experiment (seeds 1, 2) | SD between seeds (4 seeds) | difference in SD | mode judging, every capillary: mean (SD) |
+|---|---|---|---|---|---|
+| plateau V (grey) | 198 | 198 | 1.291 | +0.00 | 200 (1.708) |
+| capillary ridges / V | 0.503 | 0.503 | 0.0022 | +0.00 | 0.502 (0.0098) |
+| dimmest tenth of ridges / V | 0.350 | 0.350 | 0.012 | +0.00 | 0.344 (0.0078) |
+| beading, CV | 0.187 | 0.187 | 0.0027 | +0.00 | 0.182 (0.0031) |
+| grain of wide vessels, CV | 0.141 | 0.141 | 0.0038 | +0.00 | 0.126 (0.0044) |
+| median grey / V | 0.223 | 0.223 | 0.0038 | +0.00 | 0.175 (0.0015) |
+| density | 0.308 | 0.308 | 0.0059 | +0.00 | 0.269 (0.0040) |
+| skeleton (mm/mm2) | 13.3 | 13.3 | 0.301 | +0.00 | 12.0 (0.211) |
+| grey beside a ridge / V | 0.080 | 0.080 | 0.0017 | +0.00 | 0.064 (0.0015) |
+| wide vessels at half height (um) | 42.0 | 42.0 | 1.053 | +0.00 | 39.9 (0.278) |
+| ridge at half height (um) | 21.5 | 21.5 | 0.124 | +0.00 | 19.9 (0.138) |
+| deep: 99th percentile (grey) | 124 | 124 | 1.414 | +0.00 | 131 (0.957) |
+| deep: capillary ridges / V | 0.395 | 0.395 | 0.0053 | +0.00 | 0.403 (0.0006) |
+| deep: density | 0.068 | 0.068 | 0.0034 | +0.00 | 0.071 (0.0028) |
+| deep: skeleton (mm/mm2) | 4.305 | 4.305 | 0.249 | +0.00 | 4.659 (0.207) |
+| deep: grey on wide superficial vessels | - | 23.9 | 0.574 | - | 16.7 (0.713) |
+| deep: grey beside them | - | 23.2 | 0.950 | - | 24.8 (0.487) |
+
+**plex_3mm, growth_2001_3** (stored: `c45_flow`; pixels that differ from the stored pictures of seeds 1 and 2: 0 of 540000)
+
+| statistic | experiment, stored (seeds 1, 2) | this renderer, mode experiment (seeds 1, 2) | SD between seeds (4 seeds) | difference in SD | mode judging, every capillary: mean (SD) |
+|---|---|---|---|---|---|
+| plateau V (grey) | 192 | 192 | 1.500 | +0.00 | 197 (2.839) |
+| capillary ridges / V | 0.528 | 0.528 | 0.011 | +0.00 | 0.526 (0.016) |
+| dimmest tenth of ridges / V | 0.342 | 0.342 | 0.0080 | +0.00 | 0.357 (0.014) |
+| beading, CV | 0.188 | 0.188 | 0.0027 | +0.00 | 0.179 (0.0010) |
+| grain of wide vessels, CV | 0.143 | 0.143 | 0.0075 | +0.00 | 0.130 (0.0100) |
+| median grey / V | 0.221 | 0.221 | 0.0038 | +0.00 | 0.188 (0.0027) |
+| density | 0.328 | 0.328 | 0.0038 | +0.00 | 0.293 (0.0058) |
+| skeleton (mm/mm2) | 14.0 | 14.0 | 0.170 | +0.00 | 13.1 (0.304) |
+| grey beside a ridge / V | 0.071 | 0.071 | 0.0041 | +0.00 | 0.062 (0.0019) |
+| wide vessels at half height (um) | 42.6 | 42.6 | 0.965 | +0.00 | 39.9 (0.714) |
+| ridge at half height (um) | 21.9 | 21.9 | 0.186 | +0.00 | 20.6 (0.089) |
+| deep: 99th percentile (grey) | 132 | 132 | 0.0000 | - | 149 (0.953) |
+| deep: capillary ridges / V | 0.413 | 0.413 | 0.0082 | +0.00 | 0.452 (0.0080) |
+| deep: density | 0.090 | 0.090 | 0.0025 | +0.00 | 0.116 (0.0041) |
+| deep: skeleton (mm/mm2) | 5.268 | 5.268 | 0.171 | +0.00 | 7.230 (0.278) |
+| deep: grey on wide superficial vessels | - | 24.3 | 0.959 | - | 15.8 (1.065) |
+| deep: grey beside them | - | 22.9 | 0.631 | - | 27.5 (0.244) |

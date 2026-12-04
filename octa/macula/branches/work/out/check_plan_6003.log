@@ -1,0 +1,325 @@
+{
+ "seed": 6003,
+ "seconds_branch_plan": 2.95,
+ "plan": {
+  "rows_of_the_node_table": 61550,
+  "kept_rows": 47399,
+  "rows_cut_by_a_branch": 1420,
+  "branch_nodes": {
+   "arterial": 40592,
+   "venous": 40637
+  },
+  "branches": {
+   "arterial": 1639,
+   "venous": 1636
+  },
+  "refused": {
+   "arterial": {
+    "zone": 0,
+    "beside_a_vessel": 72,
+    "beside_a_branch_of_its_band": 1
+   },
+   "venous": {
+    "zone": 0,
+    "beside_a_vessel": 72,
+    "beside_a_branch_of_its_band": 2
+   }
+  },
+  "joined_by_their_second_choice": {
+   "arterial": 140,
+   "venous": 133
+  },
+  "ends_asked": {
+   "arterial": 1712,
+   "venous": 1710
+  },
+  "tips": 5446,
+  "kept_tips_without_a_branch": 2171,
+  "places_where_the_waves_were_taken_back": {
+   "arterial": 0,
+   "venous": 4
+  },
+  "crossings_within_a_kind_left_by_the_waves": {
+   "arterial": 0,
+   "venous": 0
+  }
+ },
+ "fundus": {
+  "rows_of_the_node_table_of_23.5_um_average_lumen_and_more": 25737,
+  "of_them_not_in_the_plan": 0,
+  "kept_rows_have_x_y_radius_and_kind_of_the_node_table_to_the_last_bit": true,
+  "kept_rows_thinner_than_23.5_um_inside_the_domain (should be 0 but for rounding at the cut)": 743,
+  "thinnest_kept_row_inside_the_domain_um_average": 9.274820572805199,
+  "points_where_a_branch_cuts_a_kept_row": 1420,
+  "their_largest_distance_from_the_row_mm": 8.881784197001252e-16,
+  "all_between_the_two_nodes_of_the_row": true,
+  "all_with_the_radius_of_the_row": true
+ },
+ "crossings_within_a_kind": {
+  "arterial": {
+   "pieces_searched": 49857,
+   "crossings": 0,
+   "a_branch_with_a_branch": 0,
+   "a_branch_with_a_kept_vessel": 0,
+   "kept_with_kept (the node table's own)": 0
+  },
+  "venous": {
+   "pieces_searched": 49950,
+   "crossings": 0,
+   "a_branch_with_a_branch": 0,
+   "a_branch_with_a_kept_vessel": 0,
+   "kept_with_kept (the node table's own)": 0
+  }
+ },
+ "rows_wider_than_the_vessel_they_leave": 0,
+ "tips": {
+  "all": 5446,
+  "branch_tips": 3275,
+  "kept_tips_without_a_branch": 2171
+ },
+ "kept_rows_flow_and_pressure": {
+  "3 mm field at the fovea": {
+   "arterial": {
+    "kept_rows": 227,
+    "flow_now_over_flow_of_the_node_table: p5, p25, median, p75, p95": [
+     0.435,
+     0.966,
+     1.316,
+     1.531,
+     2.158
+    ],
+    "share_of_rows_within_25_percent": 0.3700440528634361,
+    "sum_of_flow_times_length_now_over_table": 1.2947555459994924,
+    "branches_that_leave_kept_vessels": 60,
+    "tree_pressure_where_they_leave_mmHg, weighted by their flow: with the flows of the node table; with the flows the kept rows carry now": [
+     47.22337197199254,
+     45.88764126579723
+    ],
+    "change_of_that_pressure_mmHg: p5, median, p95, largest fall or rise": [
+     -3.131397397246776,
+     -1.3682562279463113,
+     0.4963079583709247,
+     -3.2218804866870627
+    ]
+   },
+   "venous": {
+    "kept_rows": 233,
+    "flow_now_over_flow_of_the_node_table: p5, p25, median, p75, p95": [
+     0.304,
+     1.287,
+     1.478,
+     1.867,
+     2.393
+    ],
+    "share_of_rows_within_25_percent": 0.12446351931330472,
+    "sum_of_flow_times_length_now_over_table": 1.4910485402494156,
+    "branches_that_leave_kept_vessels": 71,
+    "tree_pressure_where_they_leave_mmHg, weighted by their flow: with the flows of the node table; with the flows the kept rows carry now": [
+     30.58983238768851,
+     32.64688990137265
+    ],
+    "change_of_that_pressure_mmHg: p5, median, p95, largest fall or rise": [
+     0.4741107181892765,
+     1.7172008726926187,
+     4.665724405700182,
+     5.025380438127673
+    ]
+   }
+  },
+  "6 mm field at the fovea": {
+   "arterial": {
+    "kept_rows": 1324,
+    "flow_now_over_flow_of_the_node_table: p5, p25, median, p75, p95": [
+     0.611,
+     1.0,
+     1.108,
+     1.338,
+     1.882
+    ],
+    "share_of_rows_within_25_percent": 0.5845921450151057,
+    "sum_of_flow_times_length_now_over_table": 1.0316774288985888,
+    "branches_that_leave_kept_vessels": 289,
+    "tree_pressure_where_they_leave_mmHg, weighted by their flow: with the flows of the node table; with the flows the kept rows carry now": [
+     47.2705025908064,
+     46.27023035533331
+    ],
+    "change_of_that_pressure_mmHg: p5, median, p95, largest fall or rise": [
+     -2.657991971318219,
+     -0.6235271569091054,
+     0.3763636830352145,
+     -3.762072088627221
+    ]
+   },
+   "venous": {
+    "kept_rows": 1175,
+    "flow_now_over_flow_of_the_node_table: p5, p25, median, p75, p95": [
+     0.462,
+     0.967,
+     1.124,
+     1.386,
+     2.0
+    ],
+    "share_of_rows_within_25_percent": 0.5378723404255319,
+    "sum_of_flow_times_length_now_over_table": 1.0697599091532852,
+    "branches_that_leave_kept_vessels": 276,
+    "tree_pressure_where_they_leave_mmHg, weighted by their flow: with the flows of the node table; with the flows the kept rows carry now": [
+     28.762073293735945,
+     29.820903653430346
+    ],
+    "change_of_that_pressure_mmHg: p5, median, p95, largest fall or rise": [
+     -0.42542095918815104,
+     0.5089301533746564,
+     3.0182207973853385,
+     5.025380438127673
+    ]
+   }
+  },
+  "inside the domain": {
+   "arterial": {
+    "kept_rows": 6040,
+    "flow_now_over_flow_of_the_node_table: p5, p25, median, p75, p95": [
+     0.584,
+     0.99,
+     1.024,
+     1.25,
+     2.267
+    ],
+    "share_of_rows_within_25_percent": 0.6630794701986755,
+    "sum_of_flow_times_length_now_over_table": 1.0120324171660395,
+    "branches_that_leave_kept_vessels": 1319,
+    "tree_pressure_where_they_leave_mmHg, weighted by their flow: with the flows of the node table; with the flows the kept rows carry now": [
+     46.75115446859328,
+     45.09821539533484
+    ],
+    "change_of_that_pressure_mmHg: p5, median, p95, largest fall or rise": [
+     -3.2218804866870627,
+     -0.3160467242956102,
+     0.4649029745487061,
+     -59.49159244595157
+    ]
+   },
+   "venous": {
+    "kept_rows": 6126,
+    "flow_now_over_flow_of_the_node_table: p5, p25, median, p75, p95": [
+     0.55,
+     0.99,
+     1.02,
+     1.245,
+     2.163
+    ],
+    "share_of_rows_within_25_percent": 0.6710741103493307,
+    "sum_of_flow_times_length_now_over_table": 1.0131582038824185,
+    "branches_that_leave_kept_vessels": 1319,
+    "tree_pressure_where_they_leave_mmHg, weighted by their flow: with the flows of the node table; with the flows the kept rows carry now": [
+     28.36039508853293,
+     30.24239452760361
+    ],
+    "change_of_that_pressure_mmHg: p5, median, p95, largest fall or rise": [
+     -0.2788441478993014,
+     0.140584833858874,
+     3.214133805450372,
+     80.30408713677338
+    ]
+   }
+  },
+  "the whole eye": {
+   "arterial": {
+    "kept_rows": 24385,
+    "flow_now_over_flow_of_the_node_table: p5, p25, median, p75, p95": [
+     0.199,
+     1.0,
+     1.0,
+     1.012,
+     1.571
+    ],
+    "share_of_rows_within_25_percent": 0.7780192741439409,
+    "sum_of_flow_times_length_now_over_table": 1.0071110566980723,
+    "branches_that_leave_kept_vessels": 1352,
+    "tree_pressure_where_they_leave_mmHg, weighted by their flow: with the flows of the node table; with the flows the kept rows carry now": [
+     46.030676500109784,
+     42.004080720475
+    ],
+    "change_of_that_pressure_mmHg: p5, median, p95, largest fall or rise": [
+     -4.47016366024961,
+     -0.3329718655757432,
+     0.4656681971499812,
+     -79.49208840047206
+    ]
+   },
+   "venous": {
+    "kept_rows": 24432,
+    "flow_now_over_flow_of_the_node_table: p5, p25, median, p75, p95": [
+     0.317,
+     1.0,
+     1.0,
+     1.014,
+     1.583
+    ],
+    "share_of_rows_within_25_percent": 0.785445317616241,
+    "sum_of_flow_times_length_now_over_table": 1.0080905133334075,
+    "branches_that_leave_kept_vessels": 1354,
+    "tree_pressure_where_they_leave_mmHg, weighted by their flow: with the flows of the node table; with the flows the kept rows carry now": [
+     29.133227936503943,
+     33.659302669329875
+    ],
+    "change_of_that_pressure_mmHg: p5, median, p95, largest fall or rise": [
+     -0.27444473571458744,
+     0.14497623280154137,
+     5.025380438127673,
+     105.12541528776876
+    ]
+   }
+  }
+ },
+ "roots_carry_the_blood_of_the_eye: arterial, venous, node table": [
+  572.6022496784908,
+  572.6022496784906,
+  572.6022496784908
+ ],
+ "branches_in_the_3_mm_field": {
+  "arterial": {
+   "tips_per_mm2": 9.666666666666666,
+   "last_unbranched_stretch_mm: median, p90, longest": [
+    0.17366404806454716,
+    0.35933546817463774,
+    0.6577873480705997
+   ],
+   "flow_of_a_tip_units: p10, median, p90": [
+    0.173,
+    0.242,
+    0.36
+   ],
+   "branch_length_mm_per_mm2": 2.1973802318434705,
+   "of_it_by_average_lumen: under 12, 12 to 15, 15 to 18.1 um": [
+    0.7265081814219554,
+    0.5983238349550333,
+    0.8725482154664819
+   ],
+   "widest_branch_piece_um_average": 17.991880751662183,
+   "thinnest": 10.562846337302847
+  },
+  "venous": {
+   "tips_per_mm2": 10.11111111111111,
+   "last_unbranched_stretch_mm: median, p90, longest": [
+    0.1747339039312157,
+    0.38254423343673327,
+    0.464661340102919
+   ],
+   "flow_of_a_tip_units: p10, median, p90": [
+    0.173,
+    0.242,
+    0.346
+   ],
+   "branch_length_mm_per_mm2": 2.3747449099838485,
+   "of_it_by_average_lumen: under 12, 12 to 15, 15 to 18.1 um": [
+    0.8454505905098866,
+    0.7041900182853453,
+    0.8251043011886166
+   ],
+   "widest_branch_piece_um_average": 17.991880751662183,
+   "thinnest": 10.562846337302846
+  }
+ },
+ "seconds_checks": 0.2
+}
+drawn sheets/plan_eye6003.png

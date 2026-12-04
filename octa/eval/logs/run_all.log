@@ -1,0 +1,4 @@
+00:40:08 8 runs queued; budget 0.6 h; threads 1; load 4.4
+01:04:20 sup__octa500_3m__frnet__s0: dice 0.9095 +- 0.0217  dice 0.9095 cldice 0.9292 clF1 0.9620 pred/label fraction 0.0638/0.0675 thr 0.45 train 1409 s eval 42 s
+01:25:57 sim__kreitner__octa500_3m__frnet__s0: dice 0.7948 +- 0.0247  dice 0.7948 cldice 0.8682 clF1 0.9107 pred/label fraction 0.0818/0.0675 thr 0.55 train 1224 s eval 63 s
+01:25:57 done in 45.8 min; not run: 4

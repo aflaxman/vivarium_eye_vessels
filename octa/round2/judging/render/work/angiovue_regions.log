@@ -1,0 +1,12 @@
+real sets measured
+eye 9001 rendered
+eye 9002 rendered
+eye 9003 rendered
+eye 9004 rendered
+real: Giarratano regions 1 to 30 | all regions: skeleton_mm_per_mm2 22.3 [18.7, 23.1], density 0.481 [0.408, 0.491], ridge_gap_rel 0.179 [0.163, 0.186]
+real: ROSE-1 training scans, regions cut the same way | all regions: skeleton_mm_per_mm2 14.4 [9.51, 16.7], density 0.327 [0.221, 0.37], ridge_gap_rel 0.139 [0.126, 0.151]
+real: ROSE-1 training scans, regions cut the same way | beside the zone: skeleton_mm_per_mm2 15.2 [13.7, 17.2], density 0.347 [0.314, 0.378], ridge_gap_rel 0.144 [0.133, 0.153]
+rendered: units, every capillary | all regions: skeleton_mm_per_mm2 20.7 [17.9, 21.8], density 0.399 [0.349, 0.439], ridge_gap_rel 0.123 [0.11, 0.142]
+rendered: units, every capillary | beside the zone: skeleton_mm_per_mm2 21.3 [20, 22.3], density 0.414 [0.392, 0.448], ridge_gap_rel 0.133 [0.117, 0.143]
+rendered: units, after the loss (number 0.6525) | all regions: skeleton_mm_per_mm2 14 [12.5, 15.4], density 0.302 [0.267, 0.338], ridge_gap_rel 0.109 [0.0973, 0.122]
+rendered: units, after the loss (number 0.6525) | beside the zone: skeleton_mm_per_mm2 14.4 [13.5, 15.8], density 0.315 [0.289, 0.344], ridge_gap_rel 0.114 [0.106, 0.123]

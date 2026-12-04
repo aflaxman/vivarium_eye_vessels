@@ -1,0 +1,4 @@
+
+==== started 2026-12-03 09:47:57, load average 5.16 ====
+train__giarratano__unet__s0.json: 1000 steps in 131 s, threshold 0.55, Dice on the validation part 0.8836; harness record sup__giarratano__unet__s0: threshold 0.55, 0.8844
+==== ended 2026-12-03 09:50:17, exit 0 ====

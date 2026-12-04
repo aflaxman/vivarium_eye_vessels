@@ -1,0 +1,5 @@
+# code/bench_threads.py, run four times in a row by the second session at 00:36 on 3 December (BENCH_THREADS = OMP_NUM_THREADS = 1, 2, 1, 2)
+threads=1 wait=- load=5.0: unet: median 130 ms, mean 137 ms; frnet: median 351 ms, mean 374 ms
+threads=2 wait=- load=7.0: unet: median 479 ms, mean 528 ms; frnet: median 1379 ms, mean 1507 ms
+threads=1 wait=- load=6.5: unet: median 128 ms, mean 143 ms; frnet: median 450 ms, mean 489 ms
+threads=2 wait=- load=6.8: unet: median 605 ms, mean 602 ms; frnet: median 1604 ms, mean 1559 ms

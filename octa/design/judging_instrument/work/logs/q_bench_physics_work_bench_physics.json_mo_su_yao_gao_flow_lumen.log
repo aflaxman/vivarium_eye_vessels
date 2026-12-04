@@ -1,0 +1,18 @@
+physics mo: 73 s
+physics su: 20 s
+physics yao: 128 s
+physics gao: 140 s
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging_instrument/measure_code/bench.py:177: RuntimeWarning: Mean of empty slice
+  row[key] = float(np.nanmean(values))
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging_instrument/measure_code/bench.py:177: RuntimeWarning: Mean of empty slice
+  row[key] = float(np.nanmean(values))
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging_instrument/measure_code/bench.py:177: RuntimeWarning: Mean of empty slice
+  row[key] = float(np.nanmean(values))
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging_instrument/measure_code/bench.py:177: RuntimeWarning: Mean of empty slice
+  row[key] = float(np.nanmean(values))
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging_instrument/measure_code/bench.py:177: RuntimeWarning: Mean of empty slice
+  row[key] = float(np.nanmean(values))
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging_instrument/measure_code/bench.py:177: RuntimeWarning: Mean of empty slice
+  row[key] = float(np.nanmean(values))
+physics flow: 95 s
+physics lumen: 95 s

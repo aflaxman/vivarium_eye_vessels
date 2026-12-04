@@ -1,0 +1,19 @@
+mesh fovea3_2001 done
+mesh fovea3_57 done
+mesh fovea6_2001 done
+mesh temporal_2001 done
+mesh disc_57 done
+units fovea3_2001 done
+units fovea3_57 done
+units fovea6_2001 done
+units temporal_2001 done
+units disc_57 done
+growth fovea3_2001 done
+growth fovea3_57 done
+growth fovea6_2001 done
+growth temporal_2001 done
+growth disc_57 done
+
+real	0m23.434s
+user	0m21.222s
+sys	0m1.121s

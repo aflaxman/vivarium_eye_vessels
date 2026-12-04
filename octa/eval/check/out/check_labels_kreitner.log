@@ -1,0 +1,29 @@
+== 6. The converted set of the earlier simulator (simsets/kreitner2024)
+   meta: pixel size 9.868 um, device optovue_rtvue_xr, slab inner_retina, 500 images
+   label all: every simulated vessel; pixel is vessel when >= 0.4375 of it is covered in the shipped 1216 px label
+   label large: vessels of radius > 9.9 um (the authors' cut for OCTA-500); own raster, cover >= 0.5
+   label thick: vessels of radius > 4.5 um (the authors' cut for ROSE-1); own raster, cover >= 0.5
+   label thin: centre lines, one pixel wide, of the vessels of radius > 4.5 um
+   500 identifiers; the same as the source's label files: True; training part 20230216_232653..20230217_052549, threshold part 20230217_052636..20230217_060539
+   graph 20230216_232653: header ['node1', 'node2', 'radius'], 13821 edges, coordinates -0.010 to 1.018; radius x 3 mm: smallest 2.50 um, median 2.50 um, largest 45.1 um; edges above 9.9 um 538, above 4.5 um 2843
+   orientation (share of my raster of the edges above 6 um that lies in the shipped label): best 'row = coordinate 0, column = coordinate 1' 0.969; next 'row = coordinate 0, column = coordinate 2 columns flipped' 0.456
+   12 graphs, evenly from the sorted list
+   images of the converted set equal the source images; image against label: shift of the correlation peak [(0, 0)] px, grey value on the label minus off it 65 of 255
+   'all': equals 'at least 7/16 of the shipped 1216 px label' in 12 of 12; fraction 0.4148 (any cover 0.633, half cover 0.371)
+   my raster of every edge at 1216 px against the shipped label: Dice 0.955 (the shipped label is wider than the lumens: the authors draw anti-aliased lines and cut at 0.1)
+   'large' (radius > 9.9 um): Dice with my raster of the same cut 0.974; fraction 0.0912, mine 0.0958; stroke width 3.50 px; skeleton px per px 0.0260; share outside 'all' 1.4 %
+   'thick' (radius > 4.5 um): Dice with my raster 0.954; fraction 0.1976, mine 0.2158
+   'thin': 99.6 % of its pixels within one pixel of an edge above 4.5 um; 99.2 % of the pixels those edges pass through within 1.5 px of it; thinning removes 0.00 %
+   fractions: all 0.415, large 0.091, thick | thin 0.227, thin grown by one pixel 0.382 (protocol: 0.416, 0.091, 0.227, 0.382)
+
+== 7. The stroke-label variant (simsets/kreitner2024_strokes)
+   500 images, the same files as the other set in 12 of 12 checked; label fraction 0.0665, skeleton px per px 0.0262, area / skeleton length 2.54 px (real OCTA-500 training labels: section 5 of the other part)
+
+== 8. Real training labels beside the converted labels (same estimators)
+   giarratano  training labels: fraction 0.4337, centre-line px per px 0.2164   (converted label 'all')
+   octa500_3m  training labels: fraction 0.0657, centre-line px per px 0.0240   (converted label 'large')
+   rose1_svc   training labels: fraction 0.1974, centre-line px per px 0.0822   (converted label 'thick|thin')
+   rose1_dvc   training labels: fraction 0.0360, centre-line px per px 0.0093   (converted label 'thin grown')
+   converted set: skeleton of 'all' 0.2646 px per px; 'thin' 0.1106 px per px
+
+no fault found by this part

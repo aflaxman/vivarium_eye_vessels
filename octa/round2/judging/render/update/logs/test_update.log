@@ -1,0 +1,11 @@
+=== 15:28:04 start (waited 15 s for the load; load 3.92 4.21 4.17): test_update.py
+judging/units9001/angiovue_3mm: old forms SAME (9 comparisons); vl against the patch: {'pictures': {'superficial': 0, 'deep': 0, 'all': 0}, 'linear_max_difference': {'superficial': 0.0, 'deep': 0.0, 'all': 0.0}, 'plateau_gain': [1.959925006433268, 1.959925006433268], 'same': True}; vl twice the same: True; 106.5 s, 1109 MB
+judging/units9001/triton_3mm: old forms SAME (9 comparisons); vl against the patch: {'pictures': {'superficial': 0, 'deep': 0, 'all': 0}, 'linear_max_difference': {'superficial': 0.0, 'deep': 0.0, 'all': 0.0}, 'plateau_gain': [1.536300746908117, 1.536300746908117], 'same': True}; vl twice the same: True; 83.3 s, 1109 MB
+judging/units9001/plex_3mm: old forms SAME (9 comparisons); vl against the patch: {'pictures': {'superficial': 0, 'deep': 0, 'all': 0}, 'linear_max_difference': {'superficial': 0.0, 'deep': 0.0, 'all': 0.0}, 'plateau_gain': [1.536300746908117, 1.536300746908117], 'same': True}; vl twice the same: True; 73.1 s, 1109 MB
+judging/fitted6001/angiovue_3mm: old forms SAME (7 comparisons); vl against the patch: {'pictures': {'superficial': 0, 'deep': 0, 'all': 0}, 'linear_max_difference': {'superficial': 0.0, 'deep': 0.0, 'all': 0.0}, 'plateau_gain': [1.959925006433268, 1.959925006433268], 'same': True}; vl twice the same: True; 125.3 s, 1398 MB
+judging/lobules6001/triton_3mm: old forms SAME (7 comparisons); vl against the patch: {'pictures': {'superficial': 0, 'deep': 0, 'all': 0}, 'linear_max_difference': {'superficial': 0.0, 'deep': 0.0, 'all': 0.0}, 'plateau_gain': [1.536300746908117, 1.536300746908117], 'same': True}; vl twice the same: True; 98.9 s, 1398 MB
+judging/sprouts6001/plex_3mm: old forms SAME (7 comparisons); vl against the patch: {'pictures': {'superficial': 0, 'deep': 0, 'all': 0}, 'linear_max_difference': {'superficial': 0.0, 'deep': 0.0, 'all': 0.0}, 'plateau_gain': [1.536300746908117, 1.536300746908117], 'same': True}; vl twice the same: True; 76.9 s, 1398 MB
+experiment/units2001/angiovue_3mm: old forms SAME (4 comparisons); 35.9 s, 1398 MB
+experiment/units2001/triton_3mm: old forms SAME (4 comparisons); 29.8 s, 1398 MB
+experiment/units2001/plex_3mm: old forms SAME (4 comparisons); 28.7 s, 1398 MB
+=== 15:39:05 end, exit code 0

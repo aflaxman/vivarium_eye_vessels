@@ -1,0 +1,130 @@
+{
+ "3 mm away from the fovea": {
+  "fields": 4,
+  "seconds": [
+   6.32,
+   7.875,
+   11.46
+  ],
+  "peak_memory_gb": [
+   0.3,
+   0.43
+  ],
+  "pieces": [
+   62441,
+   147732
+  ]
+ },
+ "4 mm away from the fovea": {
+  "fields": 4,
+  "seconds": [
+   8.44,
+   12.015,
+   15.41
+  ],
+  "peak_memory_gb": [
+   0.34,
+   0.48
+  ],
+  "pieces": [
+   98725,
+   221137
+  ]
+ },
+ "3 mm at the fovea": {
+  "fields": 15,
+  "seconds": [
+   9.49,
+   10.17,
+   12.39
+  ],
+  "peak_memory_gb": [
+   0.35,
+   0.43
+  ],
+  "pieces": [
+   115134,
+   155155
+  ]
+ },
+ "3 mm with flow=True": {
+  "fields": 2,
+  "seconds": [
+   12.51,
+   13.455,
+   14.4
+  ],
+  "peak_memory_gb": [
+   0.43,
+   0.52
+  ],
+  "pieces": [
+   117341,
+   155155
+  ]
+ },
+ "6 mm at the fovea": {
+  "fields": 14,
+  "seconds": [
+   19.41,
+   22.05,
+   26.01
+  ],
+  "peak_memory_gb": [
+   0.56,
+   0.64
+  ],
+  "pieces": [
+   331317,
+   434979
+  ]
+ },
+ "4 mm about (0.5, 0)": {
+  "fields": 14,
+  "seconds": [
+   12.62,
+   13.75,
+   15.03
+  ],
+  "peak_memory_gb": [
+   0.43,
+   0.49
+  ],
+  "pieces": [
+   183042,
+   246021
+  ]
+ },
+ "3 mm, odd centre": {
+  "fields": 14,
+  "seconds": [
+   9.52,
+   10.52,
+   12.96
+  ],
+  "peak_memory_gb": [
+   0.35,
+   0.44
+  ],
+  "pieces": [
+   114688,
+   155340
+  ]
+ },
+ "1 mm": {
+  "fields": 27,
+  "seconds": [
+   4.33,
+   4.91,
+   7.2
+  ],
+  "peak_memory_gb": [
+   0.26,
+   0.29
+  ],
+  "pieces": [
+   22809,
+   36078
+  ]
+ }
+}

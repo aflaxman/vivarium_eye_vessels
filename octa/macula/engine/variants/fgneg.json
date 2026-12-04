@@ -1,0 +1,8 @@
+{
+ "name": "fgneg",
+ "note": "template round the fovea turned: an edge round the fovea conducts better than one towards it",
+ "plexus": {
+  "foveal_gain": -0.45
+ },
+ "geometry": {}
+}

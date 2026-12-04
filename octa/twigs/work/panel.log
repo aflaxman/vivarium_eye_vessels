@@ -1,0 +1,52 @@
+6401 lobules T0 34.4 s
+grew eye 6402 in 8.2 s (60145 nodes)
+6402 fitted T0 39.3 s
+grew eye 6403 in 8.1 s (60405 nodes)
+6403 lobules T0 39.6 s
+grew eye 6404 in 9.4 s (61298 nodes)
+6404 fitted T0 38.3 s
+grew eye 6405 in 8.1 s (60673 nodes)
+6405 lobules T0 35.5 s
+grew eye 6406 in 7.7 s (60848 nodes)
+6406 fitted T0 37.6 s
+grew eye 6407 in 8.5 s (60404 nodes)
+6407 lobules T0 38.4 s
+grew eye 6408 in 8.0 s (60270 nodes)
+6408 fitted T0 37.5 s
+grew eye 6409 in 7.5 s (60944 nodes)
+6409 lobules T6+T3@20 35.6 s
+grew eye 6410 in 8.9 s (60684 nodes)
+6410 fitted T6+T3@20 39.7 s
+grew eye 6411 in 7.9 s (60827 nodes)
+6411 lobules T6+T3@20 37.8 s
+grew eye 6412 in 7.6 s (60740 nodes)
+6412 fitted T6+T3@20 36.6 s
+grew eye 6413 in 8.6 s (61815 nodes)
+6413 lobules T6+T3@20 43.2 s
+grew eye 6414 in 9.6 s (60803 nodes)
+6414 fitted T6+T3@20 35.0 s
+grew eye 6415 in 8.9 s (60778 nodes)
+6415 lobules T6+T3@20 34.0 s
+grew eye 6416 in 8.0 s (60369 nodes)
+6416 fitted T6+T3@20 50.3 s
+grew eye 6417 in 7.8 s (60708 nodes)
+6417 lobules T1+T6+T3@20 38.1 s
+grew eye 6418 in 7.4 s (59877 nodes)
+6418 fitted T1+T6+T3@20 41.5 s
+grew eye 6419 in 7.2 s (60863 nodes)
+6419 lobules T1+T6+T3@20 38.9 s
+grew eye 6420 in 6.6 s (59899 nodes)
+6420 fitted T1+T6+T3@20 36.1 s
+grew eye 6421 in 10.3 s (60854 nodes)
+6421 lobules T1+T6+T3@20 43.9 s
+grew eye 6422 in 8.1 s (61192 nodes)
+6422 fitted T1+T6+T3@20 36.6 s
+grew eye 6423 in 8.0 s (60899 nodes)
+6423 lobules T1+T6+T3@20 37.5 s
+grew eye 6424 in 8.9 s (60329 nodes)
+6424 fitted T1+T6+T3@20 44.0 s
+real    n 8 mean grey 75.1 ± 1.6, median 64.0, p99 239, black 0.017, white 0.0020, bytes 90576 ± 1531
+T0      n 8 mean grey 75.2 ± 2.5, median 62.1, p99 240, black 0.012, white 0.0030, bytes 89530 ± 368
+rule A  n 8 mean grey 75.0 ± 6.5, median 61.8, p99 239, black 0.013, white 0.0032, bytes 89573 ± 1049
+rule B  n 8 mean grey 74.9 ± 6.3, median 62.6, p99 239, black 0.012, white 0.0032, bytes 89624 ± 1151
+panel exit 0

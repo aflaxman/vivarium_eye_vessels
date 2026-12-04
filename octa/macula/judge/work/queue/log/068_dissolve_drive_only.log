@@ -1,0 +1,12 @@
+{"seed": 6001, "centre": [0.0, 0.0], "side": 3.0, "seconds_make": 28.2, "peak_memory_mb": 434.9, "pieces": 141697}
+21:50:31 dissolvedrive_6001: eye 6001, 141697 pieces (5866 drawn), field 3 mm about (0.0, 0.0)
+21:50:33 network: 2 s
+21:50:46 flow: 13 s
+21:50:46 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/dissolvedrive_6001.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/dissolvedrive_6001.md (16 s, peak 262 MB)
+{"seed": 6103, "centre": [0.0, 0.0], "side": 3.0, "seconds_make": 25.4, "peak_memory_mb": 358.6, "pieces": 110173}
+21:51:16 dissolvedrive_6103: eye 6103, 110173 pieces (5387 drawn), field 3 mm about (0.0, 0.0)
+21:51:17 network: 1 s
+21:51:28 flow: 11 s
+21:51:28 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/dissolvedrive_6103.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/dissolvedrive_6103.md (13 s, peak 241 MB)
+dissolvedrive_6001 done
+dissolvedrive_6103 done

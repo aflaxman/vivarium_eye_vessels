@@ -1,0 +1,101 @@
+"""Generator of retinal arteriole and venule trees: plexus first, then remodelling by flow.
+
+A primitive capillary plexus spreads over the retina from the vessels of the optic nerve
+head, fastest where it is fed best and last around the macula; arterial supply and
+venous drainage are routed through it and remodelled by flow into two trees, whose
+vessels are then given their calibers and their smooth courses. The package has no
+Vivarium dependency:
+
+- :mod:`~vivarium_eye_vessels.retina.plexus` is the growth engine. ``init_state(seed,
+  params)`` builds the anatomy of an eye, its tissue sites and the vessels on its nerve
+  head; ``step(state)`` advances development by one time step and returns False once it
+  is complete; ``run(seed, params)`` does both. ``PARAMS`` holds every parameter (mm,
+  days, flow in mm^2 of tissue supplied).
+- :mod:`~vivarium_eye_vessels.retina.geometry` turns a growth state, at any step, into
+  the node table of drawable vessels: ``vessel_nodes(state, params)``, with its
+  parameters in ``GEOMETRY_PARAMS``.
+- :mod:`~vivarium_eye_vessels.retina.network` works on that node table: one-call
+  generation, vessel segments, voxel volumes, files and a summary.
+
+A seed is a whole number from 0 up, and a parameter name that ``PARAMS`` or
+``GEOMETRY_PARAMS`` does not have is an error.
+
+The growth state is a dict. Code outside the engine relies on these entries only:
+
+``state["pts"]``
+    (n, 2) positions of the tissue sites in mm, those on the nerve head among them. The
+    fovea is the origin, the optic disc lies at about (+4.7, +0.5) and +y is superior.
+``state["trees"][ARTERY]``, ``state["trees"][VEIN]``
+    One object per vascular system with arrays over the n sites: ``par`` (the site
+    through which a site is perfused; -1 for the root and for sites not reached),
+    ``flow`` (demand downstream of the channel (par[i], i) in mm^2 of tissue supplied;
+    the whole retina is about 570), ``attached`` (bool) and the site index ``root``,
+    where the central vessel of the system surfaces on the disc. The sites of the
+    vessels on the nerve head are attached from the start and carry the demand of the
+    nerve head; the retina follows.
+``state["anat"]``
+    Landmarks of this eye: ``disc`` (2,), ``disc_radius`` (mm), ``fovea`` (2,) and
+    ``cup_radius`` (mm), the radius of the optic cup: the pit of the nerve head, beside
+    which the central vessels surface. Under ``eye`` it holds the traits of the
+    individual eye, drawn when the eye is made, as plain numbers. The geometry applies
+    two of them: ``caliber``, a factor on every lumen diameter, and ``vein_to_artery``,
+    a further factor on those of the veins. The others are the growth engine's own:
+    ``faz_radius`` (mm) and ``faz_oval`` (size and elongation of the foveal avascular
+    zone), ``h_macula`` (mm, spacing of the tissue sites at the centre of the macula),
+    ``couple_reach`` (mm from the centre of the disc, where trunks stop running as
+    couples), ``cup_rel`` (the cup radius in disc radii), ``vessel_origin_nasal_rel``
+    (how far nasal of the centre of the disc the central vessels surface, in disc
+    radii) and ``rim_vessels_planned`` (the number of vessels planned on the nerve
+    head).
+``state["params"]``
+    The parameters in force.
+``state["step"]``, ``state["time_days"]``, ``state["done"]``
+    Step counter, developmental time and the finished flag.
+``state["shared_edges_left"]``
+    Present once development is complete: the number of plexus edges in which a venous
+    vessel still lies with an arterial vessel, because it could not leave the edge when
+    development closed. It is 0 in nearly every eye; about one eye in a hundred keeps
+    one such edge, seldom two, as a rule on the nerve head, where a prescribed vessel
+    cannot move.
+
+The node table has one row per vessel node (index = node id): ``x``, ``y``, ``z`` (mm),
+``parent`` (upstream node, -1 for a root; (parent, node) is a vessel segment), ``radius``
+(lumen radius of that segment, mm), ``vtype`` (1 artery, 2 vein), ``layer``, ``link``,
+``flow`` (mm^2 of tissue supplied through the segment) and ``site`` (tissue site, -1 for
+the nodes that the geometry inserts between sites and where a side branch leaves its
+trunk). Arteries come first. Within an eye the radius is a function of the flow and the
+vessel type alone, and no vessel widens downstream. The root of a system is a row at
+every step, with the radius that its flow gives: until a vessel leaves it, it is a node
+without a segment. The ``attrs`` of the table hold the landmarks and the traits of the
+eye under ``"anat"`` (``disc``, ``disc_radius``, ``fovea``, ``cup_radius`` and ``eye``
+as plain numbers and lists) and, under ``"stats"``, what the geometry reports about its
+own work, for each system under its name.
+"""
+
+from typing import Any
+
+ARTERY, VEIN = 1, 2
+VESSEL_TYPES = (ARTERY, VEIN)
+VESSEL_TYPE_NAMES: dict[int, str] = {ARTERY: "artery", VEIN: "vein"}
+
+
+def check_lengths(
+    params: dict[str, Any], defaults: dict[str, Any], any_length: tuple[str, ...], owner: str
+) -> None:
+    """Refuse a parameter that is a list and was given as something else.
+
+    A parameter whose default is a tuple takes a tuple, a list or an array with as
+    many values, unless it is one of ``any_length``. A pair given as one number, or as
+    a list of one, would otherwise be misread without a word.
+    """
+    for name, value in params.items():
+        default = defaults[name]
+        if not isinstance(default, tuple):
+            continue
+        listed = hasattr(value, "__len__") and not isinstance(value, (str, bytes, dict))
+        if not listed or (name not in any_length and len(value) != len(default)):
+            count = "a list of values" if name in any_length else f"{len(default)} values"
+            raise ValueError(
+                f"Parameter {name!r} of {owner} takes {count}, like {default}; "
+                f"got {value!r}."
+            )

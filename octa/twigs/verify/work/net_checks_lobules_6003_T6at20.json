@@ -1,0 +1,201 @@
+{
+ "design": "lobules",
+ "eye": 6003,
+ "rule": "T6@20",
+ "drawn_pieces": 10256,
+ "largest_distance_of_a_drawn_piece_from_its_row_mm": 3.989315387821091e-16,
+ "treated_pieces": 6361,
+ "A": {
+  "nodes_moved_in_the_plane": 6136,
+  "largest_move_um": 19.404893770053867,
+  "rms_move_um": 7.381972182194761,
+  "nodes_moved_in_depth": 0,
+  "pieces_bed_changed": 0,
+  "pieces_lumen_changed": 0,
+  "role_pathway_pieces": 4169,
+  "pieces_below_15": 4169,
+  "treated_length_ratio": {
+   "total": 1.0260806935980977,
+   "median": 1.0135691281474943,
+   "p99": 1.2739613621507655,
+   "max": 2.2070125849369586,
+   "min": 0.29384829119371525,
+   "over_2": 2,
+   "under_half": 8
+  },
+  "treated_pieces_shorter_than_1um_before_after": [
+   0,
+   0
+  ],
+  "other_pieces_whose_length_changed": 591,
+  "other_pieces_shorter_than_1um_before_after": [
+   32,
+   32
+  ],
+  "other_pieces_stretched_over_2": 32,
+  "other_pieces_length_ratio_total": 1.2305839412300508,
+  "turns_before": {
+   "turn_between_two_pieces_deg": {
+    "median": 0.0,
+    "p99": 30.215700222017553,
+    "max": 158.69785914990567,
+    "over_45": 39,
+    "over_90": 26,
+    "n": 6126
+   }
+  },
+  "turns_after": {
+   "turn_between_two_pieces_deg": {
+    "median": 3.9645445383565634,
+    "p99": 44.89823925264554,
+    "max": 174.80200649122708,
+    "over_45": 62,
+    "over_90": 33,
+    "n": 6126
+   }
+  },
+  "rotation_of_treated_pieces_deg": {
+   "median": 9.2823545490636,
+   "p90": 20.28464462499459,
+   "p99": 27.42310477098192,
+   "max": 143.21299783379592,
+   "over_45": 14,
+   "over_90": 2,
+   "n": 6361,
+   "plane_length_ratio_max": 2.2070139794188637,
+   "plane_length_ratio_min": 0.29384595110746153
+  },
+  "t3": null
+ },
+ "B": {
+  "held_nodes": 3925,
+  "from_arteries_mm3_s": [
+   0.014700057214708889,
+   0.014485779863692736
+  ],
+  "into_veins_mm3_s": [
+   0.014700057214710599,
+   0.014485779863690547
+  ],
+  "ratio_from_arteries": 0.9854233661892318,
+  "unsolved_pieces": [
+   414,
+   414
+  ],
+  "beds": {
+   "1": {
+    "flow_ratio": 0.9939020954202373,
+    "mean_speed": [
+     0.2575813697489141,
+     0.2551858427426854
+    ],
+    "median_speed": [
+     0.13607046753059718,
+     0.1367363915106354
+    ],
+    "sd_over_mean": [
+     1.3341032236070964,
+     1.3302152206703646
+    ],
+    "slow_share": [
+     0.14723851329999607,
+     0.14713220431602558
+    ],
+    "tile_ratio_min_median_max": [
+     0.9709392286591042,
+     0.9959292897313732,
+     1.026861732892287
+    ]
+   },
+   "2": {
+    "flow_ratio": 0.9874186071714308,
+    "mean_speed": [
+     0.16314298204368333,
+     0.16114552275449445
+    ],
+    "median_speed": [
+     0.0882536471338154,
+     0.08735820500000754
+    ],
+    "sd_over_mean": [
+     1.2644706587976215,
+     1.263686672017911
+    ],
+    "slow_share": [
+     0.11330522219554451,
+     0.11697561052551686
+    ],
+    "tile_ratio_min_median_max": [
+     0.9639783071631652,
+     0.9902481853643395,
+     0.9981407789199603
+    ]
+   },
+   "3": {
+    "flow_ratio": 0.9867889311582694,
+    "mean_speed": [
+     0.1186534607275521,
+     0.11715661811932461
+    ],
+    "median_speed": [
+     0.06771306824387216,
+     0.06726595779880576
+    ],
+    "sd_over_mean": [
+     1.249288716578743,
+     1.2488895849003445
+    ],
+    "slow_share": [
+     0.1120638140499202,
+     0.11346348376205298
+    ],
+    "tile_ratio_min_median_max": [
+     0.9623503676052754,
+     0.9898249785120972,
+     1.0096342304871027
+    ]
+   }
+  }
+ },
+ "C": {
+  "before": {
+   "kept_length_superficial_mm_per_mm2": 4.090963528619504,
+   "kept_length_all_beds_mm_per_mm2": 4.090963528619504,
+   "below_cut_length_superficial_mm_per_mm2": 3.1755411515527356,
+   "drawn_length_not_superficial_mm_per_mm2": 0.0,
+   "kept_across_1.2mm_superficial_arterial": 15,
+   "kept_across_1.2mm_all_beds_arterial": 15,
+   "kept_across_1.2mm_superficial_venous": 14,
+   "kept_across_1.2mm_all_beds_venous": 14,
+   "twigs_below_cut_per_mm2_arterial": 6.444444444444445,
+   "twigs_below_cut_on_a_superficial_kept_vessel_per_mm2_arterial": 6.444444444444445,
+   "twigs_below_cut_themselves_superficial_per_mm2_arterial": 6.444444444444445,
+   "twigs_below_cut_per_mm2_venous": 7.777777777777778,
+   "twigs_below_cut_on_a_superficial_kept_vessel_per_mm2_venous": 7.777777777777778,
+   "twigs_below_cut_themselves_superficial_per_mm2_venous": 7.777777777777778,
+   "artery_vein_crossings_kept_superficial": 20,
+   "piece_pairs_crossing": 20,
+   "of_them_lumens_overlap_in_depth": 0
+  },
+  "after": {
+   "kept_length_superficial_mm_per_mm2": 4.128193831039751,
+   "kept_length_all_beds_mm_per_mm2": 4.128193831039751,
+   "below_cut_length_superficial_mm_per_mm2": 3.24913369280652,
+   "drawn_length_not_superficial_mm_per_mm2": 0.0,
+   "kept_across_1.2mm_superficial_arterial": 16,
+   "kept_across_1.2mm_all_beds_arterial": 16,
+   "kept_across_1.2mm_superficial_venous": 14,
+   "kept_across_1.2mm_all_beds_venous": 14,
+   "twigs_below_cut_per_mm2_arterial": 6.444444444444445,
+   "twigs_below_cut_on_a_superficial_kept_vessel_per_mm2_arterial": 6.444444444444445,
+   "twigs_below_cut_themselves_superficial_per_mm2_arterial": 6.444444444444445,
+   "twigs_below_cut_per_mm2_venous": 7.777777777777778,
+   "twigs_below_cut_on_a_superficial_kept_vessel_per_mm2_venous": 7.777777777777778,
+   "twigs_below_cut_themselves_superficial_per_mm2_venous": 7.777777777777778,
+   "artery_vein_crossings_kept_superficial": 22,
+   "piece_pairs_crossing": 22,
+   "of_them_lumens_overlap_in_depth": 0
+  }
+ },
+ "seconds": 1.8
+}

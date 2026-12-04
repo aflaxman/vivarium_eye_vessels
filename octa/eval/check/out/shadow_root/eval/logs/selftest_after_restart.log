@@ -1,0 +1,41 @@
+ok   identical masks score 1 everywhere
+ok   fractions of identical masks agree
+ok   empty prediction scores 0
+ok   empty against empty scores 1
+ok   dice of two overlapping blocks
+ok   shift of 2 px is a hit at tolerance 3
+ok   shift of 2 px is a miss at tolerance 1
+ok   pixel Dice of shifted 1 px lines is 0
+ok   extra far line: recall 1, precision 3/4
+ok   missing line: precision 1, recall 3/4
+ok   thicker prediction: centre-line F1 stays 1  [cl_f1 1.000]
+ok   thicker prediction: Dice falls to 2*1/(5+1)  [dice 0.3333]
+ok   thicker prediction: clDice stays near 1  [cldice 0.981]
+ok   clDice with one of three vessels missed  [tprec 1.000 tsens 0.667]
+ok   given centre lines are used
+ok   ROSE-code Dice of the dilated label is 1
+ok   ROSE-code Dice counts far pixels as false
+ok   valid mask: disagreement outside it does not count
+ok   zone precision ignores predictions far from the labelled zone  [zone 1.000 whole 0.514]
+ok   vesselness is high on bright lines and low off them
+ok   adaptive map is positive on bright lines
+ok   remove_small drops a 2 px speck
+ok   giarratano: parts are disjoint
+ok   octa500_3m: parts are disjoint
+ok   octa500_6m: parts are disjoint
+ok   giarratano: all 55 regions are in exactly one scan
+ok   giarratano: no scan is in two parts
+ok   few-label draws are reproducible
+ok   few-label draws differ between draws
+ok   giarratano test: 25 regions of 91 x 91
+ok   layout: policies found  [['all', 'thin']]
+ok   layout: nine training samples, resampled to half size  [(48, 48)]
+ok   layout: warnings name pixel size and device
+ok   layout: resampled mask keeps its fraction
+ok   layout: centre lines survive resampling as thin lines
+ok   layout: missing label policy is refused
+ok   layout: missing label file is refused
+ok   layout: missing pixel size is refused
+all checks passed
+exit status 0 | peak memory 71 MB
+wall 1.469287859 s

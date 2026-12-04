@@ -1,0 +1,10 @@
+10-19_1_R
+10-19_1_L
+10-19_2_R
+10-19_2_L
+20-29_1_R
+20-29_1_L
+real {'wide_edge_10_90_um': 18.41, 'wide_fwhm_um': 40.61, 'ridge_fwhm_um': 19.91, 'ridge_over_V': 0.53}
+base {'wide_edge_10_90_um': 16.34, 'wide_fwhm_um': 39.98, 'ridge_fwhm_um': 16.98, 'ridge_over_V': 0.43}
+blur+ (smooth_px + 0.2) {'wide_edge_10_90_um': 18.39, 'wide_fwhm_um': 39.9, 'ridge_fwhm_um': 19.44, 'ridge_over_V': 0.39}
+thin lines 9 um {'wide_edge_10_90_um': 15.97, 'wide_fwhm_um': 39.26, 'ridge_fwhm_um': 17.0, 'ridge_over_V': 0.53}

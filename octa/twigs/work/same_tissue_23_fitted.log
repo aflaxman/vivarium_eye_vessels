@@ -1,0 +1,3 @@
+fitted as delivered: {'small_in_large': {'drawn': {'pieces': 6456, 'not_there': 0, 'there_but_different': 0}, 'other': {'pieces': 125970, 'not_there': 0, 'there_but_different': 0}}, 'large_in_small': {'drawn': {'pieces': 6456, 'not_there': 0, 'there_but_different': 0}, 'other': {'pieces': 125970, 'not_there': 0, 'there_but_different': 0}}}
+  T6+T3@23.5     3 mm  0.7 s, 6 mm  0.7 s | small in large: drawn {'pieces': 6459, 'not_there': 0, 'there_but_different': 0} other {'pieces': 125968, 'not_there': 0, 'there_but_different': 0} | large in small: drawn {'pieces': 6459, 'not_there': 0, 'there_but_different': 0} other {'pieces': 125968, 'not_there': 0, 'there_but_different': 0}
+peak MB 594

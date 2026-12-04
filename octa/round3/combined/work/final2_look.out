@@ -1,0 +1,22 @@
+final 6001 triton_3mm 32.8 s
+final 6001 plex_3mm 23.8 s
+final 6002 triton_3mm 22.8 s
+final 6002 plex_3mm 20.4 s
+final 6003 triton_3mm 28.5 s
+final 6003 plex_3mm 21.9 s
+final 6004 triton_3mm 22.4 s
+final 6004 plex_3mm 21.1 s
+final     triton_3mm all  sup  n=4 | spread_V 0.079 | bed_brightness_V 0.398 | stand_out 10.500 | stand_out_thin 10.500 | closed_share_at_15 0.394 | largest_piece_at_15 0.204 | alignment_between_300_at_14 -0.190 | share_in_links_at_14 0.463
+final     triton_3mm all  deep n=4 | bright_centres_per_mm2 27.480 | deep_closed_share_at_15 0.228 | deep_largest_piece_at_15 0.057 | deep_alignment_between_300_at_14 -0.135 | deep_share_in_links_at_14 0.357
+final     triton_3mm loss sup  n=4 | spread_V 0.086 | bed_brightness_V 0.380 | stand_out 8.750 | stand_out_thin 8.750 | closed_share_at_15 0.398 | largest_piece_at_15 0.206 | alignment_between_300_at_14 -0.190 | share_in_links_at_14 0.479
+final     triton_3mm loss deep n=4 | bright_centres_per_mm2 28.524 | deep_closed_share_at_15 0.123 | deep_largest_piece_at_15 0.053 | deep_alignment_between_300_at_14 -0.166 | deep_share_in_links_at_14 0.272
+final     plex_3mm   all  sup  n=4 | spread_V 0.126 | bed_brightness_V 0.415 | stand_out 3.500 | stand_out_thin 3.500 | closed_share_at_15 0.308 | largest_piece_at_15 0.180 | alignment_between_300_at_14 -0.171 | share_in_links_at_14 0.422
+final     plex_3mm   all  deep n=4 | bright_centres_per_mm2 39.145 | deep_closed_share_at_15 0.153 | deep_largest_piece_at_15 0.045 | deep_alignment_between_300_at_14 0.137 | deep_share_in_links_at_14 0.205
+final     plex_3mm   loss sup  n=4 | spread_V 0.126 | bed_brightness_V 0.415 | stand_out 3.500 | stand_out_thin 3.500 | closed_share_at_15 0.308 | largest_piece_at_15 0.180 | alignment_between_300_at_14 -0.171 | share_in_links_at_14 0.422
+final     plex_3mm   loss deep n=4 | bright_centres_per_mm2 39.145 | deep_closed_share_at_15 0.153 | deep_largest_piece_at_15 0.045 | deep_alignment_between_300_at_14 0.137 | deep_share_in_links_at_14 0.205
+wrote sheets/look_final_triton_eyes6001_to_6004.png
+wrote sheets/look_final_plex_eyes6001_to_6004.png
+wrote sheets/v1_and_now_eye6001_triton.png
+wrote sheets/v1_and_now_eye6001_plex.png
+wrote sheets/v1_and_now_eye6001_beds_as_drawings_beside_tracings.png
+18:08:41 FINAL2 LOOK DONE

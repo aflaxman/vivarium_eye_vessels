@@ -1,0 +1,450 @@
+[
+ {
+  "tile": "tile_001.png",
+  "p_real": 8,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Even-width tubes with bright lumps along them, capillaries only as twig scraps, no perifoveal ring, blob noise; trunks pass close to the centre"
+ },
+ {
+  "tile": "tile_002.png",
+  "p_real": 95,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Grainy dotted capillaries on grey haze, vortex units with stems, zone with ragged gradual edge; black shadow band of a large superficial vessel; saturated white motion line"
+ },
+ {
+  "tile": "tile_003.png",
+  "p_real": 5,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Smooth white tubes on black with salt noise, dim capillary scraps, no ring, bright dots at junctions, thin grey line through the centre"
+ },
+ {
+  "tile": "tile_004.png",
+  "p_real": 72,
+  "anatomy": 7,
+  "instrument": 7,
+  "why": "Dim blunt broken capillary pieces, leaf-like units, large ragged dark zone, row-wise streaked noise"
+ },
+ {
+  "tile": "tile_005.png",
+  "p_real": 8,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Fine even polygon mesh from edge to edge, zone a small soft blob without border, blob noise"
+ },
+ {
+  "tile": "tile_006.png",
+  "p_real": 90,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Grainy dotted capillaries on grey haze, vortex units with stems, zone with ragged gradual edge; strong stellate stems"
+ },
+ {
+  "tile": "tile_007.png",
+  "p_real": 85,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Natural tapering trees with capillary-free strips, crisp grey zone ringed by terminal loops, smeared bed, row-wise streaks; thick vessel crossing a corner; small zone"
+ },
+ {
+  "tile": "tile_008.png",
+  "p_real": 94,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Grainy dotted capillaries on grey haze, vortex units with stems, zone with ragged gradual edge; two white dashed motion lines across the full width"
+ },
+ {
+  "tile": "tile_009.png",
+  "p_real": 85,
+  "anatomy": 8,
+  "instrument": 8,
+  "why": "Dim blunt broken capillary pieces, leaf-like units, large ragged dark zone, row-wise streaked noise; dark curved shadow band of a superficial vessel"
+ },
+ {
+  "tile": "tile_010.png",
+  "p_real": 80,
+  "anatomy": 8,
+  "instrument": 7,
+  "why": "Dim blunt broken capillary pieces, leaf-like units, large ragged dark zone, row-wise streaked noise; darker shadow band upper right"
+ },
+ {
+  "tile": "tile_011.png",
+  "p_real": 88,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Natural tapering trees with capillary-free strips, crisp grey zone ringed by terminal loops, smeared bed, row-wise streaks; concentric capillaries around the zone"
+ },
+ {
+  "tile": "tile_012.png",
+  "p_real": 90,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Natural tapering trees with capillary-free strips, crisp grey zone ringed by terminal loops, smeared bed, row-wise streaks; thick vessel along the bottom; double ring at the zone"
+ },
+ {
+  "tile": "tile_013.png",
+  "p_real": 70,
+  "anatomy": 7,
+  "instrument": 7,
+  "why": "Dim blunt broken capillary pieces, leaf-like units, large ragged dark zone, row-wise streaked noise; very large zone, noisier than the others of its look"
+ },
+ {
+  "tile": "tile_014.png",
+  "p_real": 8,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Lightly beaded smooth tubes, fine grey speckle ground, capillary scraps, zone only a soft darkening, trunk passes near the centre"
+ },
+ {
+  "tile": "tile_015.png",
+  "p_real": 95,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Natural tapering trees, dense capillary bed radial at the fovea, black zone ringed by terminal arcades, grainy with hard contrast; saturated wall of a big vessel cut by the top edge"
+ },
+ {
+  "tile": "tile_016.png",
+  "p_real": 10,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Dim net with asterisk nodes of straight spokes, zone a soft darkening without border, blob noise"
+ },
+ {
+  "tile": "tile_017.png",
+  "p_real": 88,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Natural tapering trees with capillary-free strips, crisp grey zone ringed by terminal loops, smeared bed, row-wise streaks; large star-shaped zone"
+ },
+ {
+  "tile": "tile_018.png",
+  "p_real": 93,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Natural tapering trees, dense capillary bed radial at the fovea, black zone ringed by terminal arcades, grainy with hard contrast; wide vessels at the edges"
+ },
+ {
+  "tile": "tile_019.png",
+  "p_real": 4,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Smooth tubes, even polygon foam in patches, centre dark without ring or border, thin grey line through the centre"
+ },
+ {
+  "tile": "tile_020.png",
+  "p_real": 93,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Natural tapering trees, dense capillary bed radial at the fovea, black zone ringed by terminal arcades, grainy with hard contrast; small zone, thick vessel lower left"
+ },
+ {
+  "tile": "tile_021.png",
+  "p_real": 4,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Smooth white tubes on black, tangle of thin twigs crossing each other and the trunks, no capillary bed, no ring"
+ },
+ {
+  "tile": "tile_022.png",
+  "p_real": 4,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Smooth tubes over a dim fine polygon mesh, salt noise, centre dark without border, thin line through the centre"
+ },
+ {
+  "tile": "tile_023.png",
+  "p_real": 10,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Tangle of glowing wiggly wires with saturated stretches, no lobules, round speckle disc in the zone, grey line and ghost bands"
+ },
+ {
+  "tile": "tile_024.png",
+  "p_real": 72,
+  "anatomy": 7,
+  "instrument": 7,
+  "why": "Dim blunt broken capillary pieces, leaf-like units, large ragged dark zone, row-wise streaked noise; hooked and curly pieces"
+ },
+ {
+  "tile": "tile_025.png",
+  "p_real": 95,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Natural tapering trees, dense capillary bed radial at the fovea, black zone ringed by terminal arcades, grainy with hard contrast; very wide vessel across the top; two white motion lines"
+ },
+ {
+  "tile": "tile_026.png",
+  "p_real": 2,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Even-width smooth tubes, polygon foam of even brightness, no perifoveal ring, zone only a soft blob, too clean; dot lattice inside the zone; trunk passes close above the centre"
+ },
+ {
+  "tile": "tile_027.png",
+  "p_real": 8,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Spider nodes with straight spokes and saturated hubs, zone bounded by a near-circular loop with a round speckle disc, ghost bands"
+ },
+ {
+  "tile": "tile_028.png",
+  "p_real": 8,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Even-width tubes with bright lumps along them, capillaries only as twig scraps, no perifoveal ring, blob noise; grey streaky ground"
+ },
+ {
+  "tile": "tile_029.png",
+  "p_real": 10,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Even glowing wire loops edge to edge with no lobules, round speckle disc inside the zone, faint grey ghost bands; thin line across the full width through the zone"
+ },
+ {
+  "tile": "tile_030.png",
+  "p_real": 80,
+  "anatomy": 8,
+  "instrument": 7,
+  "why": "Dim blunt broken capillary pieces, leaf-like units, large ragged dark zone, row-wise streaked noise; clear stem-and-rib units around the zone"
+ },
+ {
+  "tile": "tile_031.png",
+  "p_real": 87,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Natural tapering trees with capillary-free strips, crisp grey zone ringed by terminal loops, smeared bed, row-wise streaks; scalloped zone edge; thick vessel in a corner"
+ },
+ {
+  "tile": "tile_032.png",
+  "p_real": 87,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Natural tapering trees with capillary-free strips, crisp grey zone ringed by terminal loops, smeared bed, row-wise streaks; long artery and vein pairs; bright band at the bottom edge"
+ },
+ {
+  "tile": "tile_033.png",
+  "p_real": 8,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Even-width tubes with bright lumps along them, capillaries only as twig scraps, no perifoveal ring, blob noise; grey streaky ground"
+ },
+ {
+  "tile": "tile_034.png",
+  "p_real": 93,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Natural tapering trees, dense capillary bed radial at the fovea, black zone ringed by terminal arcades, grainy with hard contrast; polygonal zone outline"
+ },
+ {
+  "tile": "tile_035.png",
+  "p_real": 12,
+  "anatomy": 3,
+  "instrument": 5,
+  "why": "Thin unbroken closed cells of even dim brightness, no zone border, blob noise with bright dots; wiggly cells, bright blobs on the lines"
+ },
+ {
+  "tile": "tile_036.png",
+  "p_real": 90,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Grainy dotted capillaries on grey haze, vortex units with stems, zone with ragged gradual edge; wide zone"
+ },
+ {
+  "tile": "tile_037.png",
+  "p_real": 2,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Even-width smooth tubes, polygon foam of even brightness, no perifoveal ring, zone only a soft blob, too clean; twigs ending blind in the bed; faint line through the zone"
+ },
+ {
+  "tile": "tile_038.png",
+  "p_real": 8,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Asterisk nodes at regular spacing, round speckle disc in the zone, thin line across the full width, grey ghost band"
+ },
+ {
+  "tile": "tile_039.png",
+  "p_real": 93,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Natural tapering trees, dense capillary bed radial at the fovea, black zone ringed by terminal arcades, grainy with hard contrast; round zone; long paired vessels"
+ },
+ {
+  "tile": "tile_040.png",
+  "p_real": 8,
+  "anatomy": 2,
+  "instrument": 4,
+  "why": "Capillaries only in scattered clusters with star nodes, rest speckle; no zone border; pattern fits no real dropout"
+ },
+ {
+  "tile": "tile_041.png",
+  "p_real": 8,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Even fine polygon mesh from edge to edge, small soft central darkening without border, blob noise"
+ },
+ {
+  "tile": "tile_042.png",
+  "p_real": 2,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Perfectly even polygon foam, zone a sharp near-circle filled with speckle; cells of constant size and brightness"
+ },
+ {
+  "tile": "tile_043.png",
+  "p_real": 90,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Grainy dotted capillaries on grey haze, vortex units with stems, zone with ragged gradual edge; black zone"
+ },
+ {
+  "tile": "tile_044.png",
+  "p_real": 3,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Even-width smooth tubes, foam only in patches, twigs ending blind, no perifoveal ring, too clean"
+ },
+ {
+  "tile": "tile_045.png",
+  "p_real": 10,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Sparse thin lines with bright blobs, zone without border, blob noise"
+ },
+ {
+  "tile": "tile_046.png",
+  "p_real": 8,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Even-width tubes with bright lumps along them, capillaries only as twig scraps, no perifoveal ring, blob noise; grey streaky ground"
+ },
+ {
+  "tile": "tile_047.png",
+  "p_real": 10,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Even-width tubes with bright lumps along them, capillaries only as twig scraps, no perifoveal ring, blob noise; centre grey and ill-defined"
+ },
+ {
+  "tile": "tile_048.png",
+  "p_real": 8,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Even-width tubes with bright lumps along them, capillaries only as twig scraps, no perifoveal ring, blob noise; cleaner ground"
+ },
+ {
+  "tile": "tile_049.png",
+  "p_real": 90,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Grainy dotted capillaries on grey haze, vortex units with stems, zone with ragged gradual edge; big round zone"
+ },
+ {
+  "tile": "tile_050.png",
+  "p_real": 12,
+  "anatomy": 3,
+  "instrument": 5,
+  "why": "Thin unbroken closed cells of even dim brightness, no zone border, blob noise with bright dots; wiggly cells"
+ },
+ {
+  "tile": "tile_051.png",
+  "p_real": 12,
+  "anatomy": 3,
+  "instrument": 5,
+  "why": "Thin unbroken closed cells of even dim brightness, no zone border, blob noise with bright dots; brighter scraps"
+ },
+ {
+  "tile": "tile_052.png",
+  "p_real": 95,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Natural tapering trees, dense capillary bed radial at the fovea, black zone ringed by terminal arcades, grainy with hard contrast; two white motion lines across the full width"
+ },
+ {
+  "tile": "tile_053.png",
+  "p_real": 10,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Even glowing wire loops edge to edge with no lobules, round speckle disc inside the zone, faint grey ghost bands; grey line at mid height"
+ },
+ {
+  "tile": "tile_054.png",
+  "p_real": 72,
+  "anatomy": 7,
+  "instrument": 7,
+  "why": "Dim blunt broken capillary pieces, leaf-like units, large ragged dark zone, row-wise streaked noise"
+ },
+ {
+  "tile": "tile_055.png",
+  "p_real": 88,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Natural tapering trees with capillary-free strips, crisp grey zone ringed by terminal loops, smeared bed, row-wise streaks; thick vessel upper right; double ring at the zone"
+ },
+ {
+  "tile": "tile_056.png",
+  "p_real": 7,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Even-width tubes with bright lumps, no capillaries at all, small soft central blob, no perifoveal ring"
+ },
+ {
+  "tile": "tile_057.png",
+  "p_real": 10,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Even glowing wire loops edge to edge with no lobules, round speckle disc inside the zone, faint grey ghost bands; grey line near mid height"
+ },
+ {
+  "tile": "tile_058.png",
+  "p_real": 93,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Natural tapering trees, dense capillary bed radial at the fovea, black zone ringed by terminal arcades, grainy with hard contrast; thick vessel bottom right"
+ },
+ {
+  "tile": "tile_059.png",
+  "p_real": 92,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Grainy dotted capillaries on grey haze, vortex units with stems, zone with ragged gradual edge; dark shadow blob of a big vessel at the top edge"
+ },
+ {
+  "tile": "tile_060.png",
+  "p_real": 2,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Perfectly even polygon foam, zone a sharp near-circle filled with speckle; ghost bands and a faint line"
+ },
+ {
+  "tile": "tile_061.png",
+  "p_real": 90,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Grainy dotted capillaries on grey haze, vortex units with stems, zone with ragged gradual edge; wide oval zone"
+ },
+ {
+  "tile": "tile_062.png",
+  "p_real": 4,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Smooth even-width tubes, faint wiggly net in patches, no perifoveal ring, faint line through the centre"
+ },
+ {
+  "tile": "tile_063.png",
+  "p_real": 72,
+  "anatomy": 7,
+  "instrument": 7,
+  "why": "Dim blunt broken capillary pieces, leaf-like units, large ragged dark zone, row-wise streaked noise; soft zone edge"
+ },
+ {
+  "tile": "tile_064.png",
+  "p_real": 85,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Natural tapering trees with capillary-free strips, crisp grey zone ringed by terminal loops, smeared bed, row-wise streaks; thick tortuous vessel upper right"
+ }
+]

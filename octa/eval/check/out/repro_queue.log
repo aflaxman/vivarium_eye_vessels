@@ -1,0 +1,37 @@
+== 01:35:39 threads 2: sup giarratano unet
+01:43:07 sup__giarratano__unet__s0: dice 0.8987 +- 0.0109  dice 0.8987 cldice 0.9252 clF1 0.9976 pred/label fraction 0.3999/0.3886 thr 0.55 train 442 s eval 2 s
+REPRO sup__giarratano__unet__s0: stored dice 0.898726 thr 0.55 threads None | again 0.898726 thr 0.55 threads 2 | max per-image difference 0.000000; identical per image: True
+    dice           stored 0.8987  again 0.8987  difference +0.0000
+    cldice         stored 0.9252  again 0.9252  difference +0.0000
+    cl_f1          stored 0.9976  again 0.9976  difference +0.0000
+    cl_f1_t1       stored 0.9580  again 0.9580  difference +0.0000
+    pred_fraction  stored 0.3999  again 0.3999  difference +0.0000
+    loss_first stored 1.124162 again 1.124162; loss_last stored 0.386150 again 0.386150
+== 01:43:08 threads 1: sim giarratano unet
+01:48:56 sim__kreitner__giarratano__unet__s0: dice 0.8465 +- 0.0108  dice 0.8465 cldice 0.8788 clF1 0.9913 pred/label fraction 0.3800/0.3886 thr 0.5 train 332 s eval 6 s
+REPRO sim__kreitner__giarratano__unet__s0: stored dice 0.846500 thr 0.5 threads 1 | again 0.846500 thr 0.5 threads 1 | max per-image difference 0.000000; identical per image: True
+    dice           stored 0.8465  again 0.8465  difference +0.0000
+    cldice         stored 0.8788  again 0.8788  difference +0.0000
+    cl_f1          stored 0.9913  again 0.9913  difference +0.0000
+    cl_f1_t1       stored 0.9328  again 0.9328  difference +0.0000
+    pred_fraction  stored 0.3800  again 0.3800  difference +0.0000
+    loss_first stored 1.175547 again 1.175547; loss_last stored 0.536412 again 0.536412
+== 01:48:57 threads 1: sup octa500_3m unet
+01:55:18 sup__octa500_3m__unet__s0: dice 0.9063 +- 0.0222  dice 0.9063 cldice 0.9274 clF1 0.9606 pred/label fraction 0.0642/0.0675 thr 0.3 train 365 s eval 11 s
+REPRO sup__octa500_3m__unet__s0: stored dice 0.906345 thr 0.3 threads 1 | again 0.906345 thr 0.3 threads 1 | max per-image difference 0.000000; identical per image: True
+    dice           stored 0.9063  again 0.9063  difference +0.0000
+    cldice         stored 0.9274  again 0.9274  difference +0.0000
+    cl_f1          stored 0.9606  again 0.9606  difference +0.0000
+    cl_f1_t1       stored 0.9408  again 0.9408  difference +0.0000
+    pred_fraction  stored 0.0642  again 0.0642  difference +0.0000
+    loss_first stored 1.344539 again 1.344539; loss_last stored 0.174832 again 0.174832
+== 01:55:19 threads 1: sim octa500_3m unet
+02:00:19 sim__kreitner__octa500_3m__unet__s0: dice 0.7845 +- 0.0248  dice 0.7845 cldice 0.8616 clF1 0.9051 pred/label fraction 0.0830/0.0675 thr 0.55 train 282 s eval 11 s
+REPRO sim__kreitner__octa500_3m__unet__s0: stored dice 0.784503 thr 0.55 threads 1 | again 0.784503 thr 0.55 threads 1 | max per-image difference 0.000000; identical per image: True
+    dice           stored 0.7845  again 0.7845  difference +0.0000
+    cldice         stored 0.8616  again 0.8616  difference +0.0000
+    cl_f1          stored 0.9051  again 0.9051  difference +0.0000
+    cl_f1_t1       stored 0.8710  again 0.8710  difference +0.0000
+    pred_fraction  stored 0.0830  again 0.0830  difference +0.0000
+    loss_first stored 1.314823 again 1.314823; loss_last stored 0.325007 again 0.325007
+== 02:00:21 QUEUE DONE

@@ -1,0 +1,25 @@
+18:10:13 r1_c20: build (--set cut_um=20)
+18:10:26 r1_c20: quick
+18:11:05 r1_c20: flow
+18:11:14 r1_c20: done
+18:11:14 r1_id: build (--set cut_um=1)
+18:11:28 r1_id: quick
+18:12:08 r1_id: flow
+18:12:14 r1_id: done
+18:12:14 r1_c15: build (--set cut_um=15)
+18:12:27 r1_c15: quick
+18:13:18 r1_c15: flow
+18:13:24 r1_c15: done
+18:13:24 r1_c235: build (--set cut_um=23.5)
+18:13:37 r1_c235: quick
+18:14:17 r1_c235: flow
+18:14:25 r1_c235: done
+18:14:25 r1_c235_l06: build (--set cut_um=23.5 --set give_per_mm=0.6)
+18:14:40 r1_c235_l06: quick
+18:15:20 r1_c235_l06: flow
+18:15:27 r1_c235_l06: done
+18:15:27 r1_c235_t02: build (--set cut_um=23.5 --set tip_share=0.2)
+18:15:40 r1_c235_t02: quick
+18:16:21 r1_c235_t02: flow
+18:16:31 r1_c235_t02: done
+18:16:31 q1 finished

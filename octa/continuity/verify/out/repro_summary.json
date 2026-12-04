@@ -1,0 +1,166 @@
+{
+ "groups": {
+  "real OCTAGON": {
+   "n": 5,
+   "rater_mine": 0.01655252539745308,
+   "rater_stored": 0.01655252539745308,
+   "closed15_mine_direct": 0.13816472831917176,
+   "closed15_stored": 0.17313056677295427,
+   "ends04_mine": 38.003524445327606,
+   "ends04_stored": 36.72568263317479,
+   "ends04_threshold": 31.519206363128095,
+   "tracer_mine": 13.20695635984309,
+   "tracer_stored": 11.79396891906845,
+   "tracer_mine_my_ring": 13.558310627793558,
+   "specks_share": 0.4451476793248945
+  },
+  "real ROSE-1 training": {
+   "n": 5,
+   "rater_mine": 0.0055795849351206765,
+   "rater_stored": 0.005579584935120675,
+   "closed15_mine_direct": 0.05425724489962329,
+   "closed15_stored": 0.11657922138650358,
+   "ends04_mine": 30.443122837127934,
+   "ends04_stored": 28.8587072041847,
+   "ends04_threshold": 25.61711205120473,
+   "tracer_mine": 11.816175159354897,
+   "tracer_stored": 10.70965796470225,
+   "tracer_mine_my_ring": 12.411746920254247,
+   "specks_share": 0.43373493975903615
+  },
+  "rendered A0 triton": {
+   "n": 2,
+   "rater_mine": 0.38194664461858563,
+   "rater_stored": 0.38194664461858563,
+   "closed15_mine_direct": 0.2893970529240365,
+   "closed15_stored": 0.3510067554099836,
+   "ends04_mine": 24.43048808690301,
+   "ends04_stored": 22.271673446431663,
+   "ends04_threshold": 16.03480047484171,
+   "tracer_mine": 5.601482313320824,
+   "tracer_stored": 4.769160570205166,
+   "tracer_mine_my_ring": 5.829363025465855,
+   "specks_share": 0.3234504125363171
+  },
+  "rendered VLB triton": {
+   "n": 2,
+   "rater_mine": 0.1728348690357363,
+   "rater_stored": 0.1728348690357363,
+   "closed15_mine_direct": 0.2306040313122756,
+   "closed15_stored": 0.2630305394910273,
+   "ends04_mine": 28.852704920610172,
+   "ends04_stored": 27.534138013388336,
+   "ends04_threshold": 22.148675429724086,
+   "tracer_mine": 10.521987926447048,
+   "tracer_stored": 9.652574190051917,
+   "tracer_mine_my_ring": 11.563559737653607,
+   "specks_share": 0.41902398135936664
+  },
+  "rendered FD15_VLB triton": {
+   "n": 1,
+   "rater_mine": 0.012143243110477969,
+   "rater_stored": 0.012143243110477969,
+   "closed15_mine_direct": 0.05444811147781445,
+   "closed15_stored": 0.14217934701751456,
+   "ends04_mine": 38.5118022621416,
+   "ends04_stored": 37.78543046900621,
+   "ends04_threshold": 32.14343371011222,
+   "tracer_mine": 13.876153193153975,
+   "tracer_stored": 12.150209654405959,
+   "tracer_mine_my_ring": 14.210750116694756,
+   "specks_share": 0.4543462381300219
+  },
+  "rendered A0 angiovue": {
+   "n": 2,
+   "rater_mine": 0.49506574732589814,
+   "rater_stored": 0.49506574732589803,
+   "closed15_mine_direct": 0.3275151835987984,
+   "closed15_stored": 0.3816685366521273,
+   "ends04_mine": 18.96104831536914,
+   "ends04_stored": 17.0464228150796,
+   "ends04_threshold": 11.528093382202808,
+   "tracer_mine": 3.2345154816045696,
+   "tracer_stored": 2.656629582912518,
+   "tracer_mine_my_ring": 3.3057478484767455,
+   "specks_share": 0.22562853286087908
+  },
+  "rendered VLB angiovue": {
+   "n": 2,
+   "rater_mine": 0.1332567250121791,
+   "rater_stored": 0.1332567250121791,
+   "closed15_mine_direct": 0.23501231857609606,
+   "closed15_stored": 0.2721382033762768,
+   "ends04_mine": 28.763861450891113,
+   "ends04_stored": 27.277317289204117,
+   "ends04_threshold": 22.531858464979035,
+   "tracer_mine": 9.39211188005138,
+   "tracer_stored": 7.938661716351195,
+   "tracer_mine_my_ring": 10.226085531367897,
+   "specks_share": 0.39531697498063656
+  },
+  "rendered FD15_VLB angiovue": {
+   "n": 1,
+   "rater_mine": 0.011580210298317828,
+   "rater_stored": 0.011580210298317826,
+   "closed15_mine_direct": 0.05091876208897486,
+   "closed15_stored": 0.07936684360196272,
+   "ends04_mine": 45.57122771234794,
+   "ends04_stored": 44.63791954295628,
+   "ends04_threshold": 39.92654428456881,
+   "tracer_mine": 13.562880300243203,
+   "tracer_stored": 11.960748342871456,
+   "tracer_mine_my_ring": 13.656614683274796,
+   "specks_share": 0.3975806451612903
+  }
+ },
+ "agreement": {
+  "rater": {
+   "n": 20,
+   "r": 0.9999999999999999,
+   "median_ratio_mine_over_stored": 1.0,
+   "max_abs_diff": 1.1102230246251565e-16
+  },
+  "closed_native_0.4": {
+   "n": 20,
+   "r": 1.0,
+   "median_ratio_mine_over_stored": 1.0,
+   "max_abs_diff": 1.1102230246251565e-16
+  },
+  "cut15": {
+   "n": 20,
+   "r": 0.9994993568914707,
+   "median_ratio_mine_over_stored": 1.0332024327880398,
+   "max_abs_diff": 0.014689775451975029
+  },
+  "closed_at_cut15 (mine direct, stored interpolated)": {
+   "n": 20,
+   "r": 0.9786274453850571,
+   "median_ratio_mine_over_stored": 0.7016384764910424,
+   "max_abs_diff": 0.09358722337868798
+  },
+  "ends_per_mm_0.4": {
+   "n": 20,
+   "r": 0.9976816417341049,
+   "median_ratio_mine_over_stored": 1.045763242052268,
+   "max_abs_diff": 2.697065703145256
+  },
+  "tracer_ends_per_mm": {
+   "n": 20,
+   "r": 0.9961940518274522,
+   "median_ratio_mine_over_stored": 1.1550107517075894,
+   "max_abs_diff": 1.9406377239946284
+  },
+  "tracer_ends_per_mm (my ring against stored)": {
+   "n": 20,
+   "r": 0.9970098919815096,
+   "median_ratio_mine_over_stored": 1.1922410964015704,
+   "max_abs_diff": 3.0870510354824034
+  },
+  "threshold ends at 0.4 against stored ends at 0.4": {
+   "n": 20,
+   "r": 0.9897350888384405,
+   "median_ratio_mine_over_stored": 0.8513478386514177,
+   "max_abs_diff": 6.777396757382256
+  }
+ }
+}

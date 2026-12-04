@@ -1,0 +1,223 @@
+{
+ "design": "mesh",
+ "name": "4242_fovea3",
+ "seed": 4242,
+ "centre": [
+  0.0,
+  0.0
+ ],
+ "side": 3.0,
+ "nodes": 114527,
+ "segments": 119120,
+ "numbers": {
+  "node_index_is_0_to_n": true,
+  "ids_in_range": true,
+  "nonfinite_node_values": 0,
+  "nonfinite_radius": 0,
+  "radius_not_positive": 0,
+  "kinds": [
+   1,
+   2,
+   3
+  ],
+  "beds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "self_loops": 0,
+  "zero_length_segments": 0,
+  "duplicate_segments": 0,
+  "unused_nodes": 0,
+  "longest_capillary_piece_um": 70.05966199748093,
+  "median_capillary_piece_um": 7.061940343244787,
+  "capillary_lumen_um": {
+   "min": 4.2,
+   "p1": 4.5531093063746635,
+   "median": 6.996872774121547,
+   "p99": 10.525459179818043,
+   "max": 14.585498695780636
+  },
+  "segments_in_field": 72009,
+  "capillary_length_in_field_mm_per_mm2": 52.45557735717922,
+  "length_in_field_by_bed_mm_per_mm2": {
+   "0": 0.15240693705304736,
+   "1": 19.470605493559503,
+   "2": 16.484957272982214,
+   "3": 14.701575432487756,
+   "4": 1.6460322210967027
+  },
+  "vessel_length_in_field_by_kind_mm_per_mm2": {
+   "1": 7.662768668939405,
+   "2": 8.075707896612109,
+   "3": 52.45557735717922
+  },
+  "capillaries_wider_than_10um_share_of_length": 0.02031991349741035,
+  "arteries_veins_not_of_node_table_share_of_vessel_length": 0.1217012740726269
+ },
+ "drawn_vessels": {
+  "artery": {
+   "node_table_length_in_field_mm": 33.33596847906059,
+   "network_length_in_field_mm": 33.33596847906059,
+   "node_table_mean_radius_um": 8.562183379770103,
+   "network_mean_radius_um": 8.562183379770103,
+   "largest_distance_from_node_table_um": 2.220446049250313e-13,
+   "pieces_with_another_radius": 0,
+   "pieces": 1491
+  },
+  "vein": {
+   "node_table_length_in_field_mm": 33.16996475631481,
+   "network_length_in_field_mm": 33.16996475631481,
+   "node_table_mean_radius_um": 8.57219695708504,
+   "network_mean_radius_um": 8.57219695708504,
+   "largest_distance_from_node_table_um": 2.220446049250313e-13,
+   "pieces_with_another_radius": 0,
+   "pieces": 1513
+  }
+ },
+ "connection": {
+  "components": 30,
+  "components_holding_capillaries_of_the_field": 1,
+  "capillary_length_on_artery_and_vein_share": 1.0,
+  "capillary_length_on_one_system_only_share": 0.0,
+  "capillary_length_on_neither_share": 0.0,
+  "capillary_segments_on_neither": 0,
+  "capillary_segments_on_one_only": 0,
+  "the_same_well_inside_the_field": {
+   "on_one_system_only_share": 0.0,
+   "on_neither_share": 0.0
+  },
+  "blind_capillary_ends_in_field": 0,
+  "blind_capillary_ends_well_inside": 0,
+  "blind_ends_of_any_vessel_well_inside": 57,
+  "junction_degrees_of_capillary_nodes_in_field": {
+   "2": 58226,
+   "3": 4716,
+   "4": 403
+  }
+ },
+ "avascular_zone": {
+  "outline_area_mm2": 0.25976873690483027,
+  "outline_mean_radius_mm": 0.2868009581927159,
+  "nodes_more_than_2um_inside_own_outline": 76,
+  "deepest_inside_own_outline_um": 22.401030191963155,
+  "segments_inside_own_outline_by_kind": {
+   "1": 0,
+   "2": 0,
+   "3": 83
+  },
+  "segments_inside_own_outline_by_bed": {
+   "0": 0,
+   "1": 83,
+   "2": 0,
+   "3": 0,
+   "4": 0
+  },
+  "nearest_node_to_the_fovea_mm": 0.2591930432098771,
+  "innermost_vessel_beyond_own_outline_um_by_10deg": {
+   "median": 0.18431717685474247,
+   "largest": 23.868944467742516,
+   "smallest": -22.401030191963155
+  },
+  "engine_zone_mean_radius_mm": 0.4413826662191089,
+  "nodes_inside_engine_zone_by_what": {
+   "drawn": 0,
+   "other_arteries_veins": 25,
+   "capillary": 1054
+  }
+ },
+ "depth": {
+  "depth_range_um": [
+   6.245656898076789,
+   170.0659649042098
+  ],
+  "nodes_whose_lumen_is_above_the_inner_limiting_membrane": 0,
+  "capillary_depth_um_by_bed": {
+   "0": {
+    "p1": 14.229088260787476,
+    "median": 21.39776299214809,
+    "p99": 31.960573774177895
+   },
+   "1": {
+    "p1": 10.57321986754006,
+    "median": 68.22517327294655,
+    "p99": 84.70940521878018
+   },
+   "2": {
+    "p1": 64.7375277403149,
+    "median": 115.43193284507582,
+    "p99": 132.80301249642565
+   },
+   "3": {
+    "p1": 102.1949302966562,
+    "median": 152.72551563310245,
+    "p99": 169.46552396705613
+   },
+   "4": {
+    "p1": 20.50551998611391,
+    "median": 80.71112273306957,
+    "p99": 131.23337230243985
+   }
+  },
+  "drawn_vessel_depth_um": {
+   "p1": 14.460748383818794,
+   "median": 39.09651551038676,
+   "p99": 65.15384609408319
+  },
+  "artery_vein_crossings_in_field": {
+   "crossings": 83,
+   "between_two_vessels_of_15um_or_more": 9,
+   "artery_on_top_share": 0.8313253012048193,
+   "lumens_overlap": 22,
+   "lumens_overlap_share": 0.26506024096385544,
+   "lumens_overlap_between_two_of_15um_or_more": 1,
+   "gap_um": {
+    "min": -6.312133912833962,
+    "median": 2.2343934090640305
+   },
+   "deepest_lower_vessel_um": 83.44407994194805
+  }
+ },
+ "flow": {
+  "capillary_segments_in_field_without_flow_value": 0,
+  "capillary_length_in_field_without_flow_value_share": 0.0,
+  "capillary_length_in_field_with_zero_flow_share": 0.0005324699324907389,
+  "speed_is_flow_over_lumen_share": 1.0,
+  "junctions_checked": 49382,
+  "junction_imbalance_over_throughput": {
+   "median": 5.008781621108275e-14,
+   "p99": 1.560379664659318e-11,
+   "max": 2.0
+  },
+  "junctions_out_of_balance_by_more_than_1e_6": 272,
+  "capillary_bulk_speed_mm_s": {
+   "mean": 0.5625315321561235,
+   "sd_over_mean": 1.0503365419628656,
+   "median": 0.3809166218400396,
+   "p5": 0.021682271490735698,
+   "p95": 1.7636981852542386
+  },
+  "capillary_red_cell_speed_mm_s": {
+   "mean": 1.0352182938439642,
+   "sd_over_mean": 1.0629072246132256,
+   "median": 0.691039705084155,
+   "p5": 0.041755751742254,
+   "p95": 3.2351768089809467
+  },
+  "capillary_flow_pl_s": {
+   "mean": 23.52746134614373,
+   "sd_over_mean": 1.1724209592860424,
+   "median": 14.46321055530347,
+   "p5": 0.7761753743981719,
+   "p95": 78.39374745947588
+  },
+  "capillary_length_slower_than_0p05_mm_s_share": 0.059544326882771004,
+  "node_pressure_mmHg": {
+   "min": 20.204413536704642,
+   "median": 43.18484556604918,
+   "max": 118.08114219965512
+  }
+ }
+}

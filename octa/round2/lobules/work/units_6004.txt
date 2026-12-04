@@ -1,0 +1,2 @@
+grew eye 6004 in 7.0 s
+{"seed": 6004, "side": 3.0, "centre": [0.0, 0.0], "segments": 177679, "seconds": 9.83, "meta_seconds": {"geometry": 9.03, "courses": 0.22, "flow": 0.18}, "peak_mb": 324.0}

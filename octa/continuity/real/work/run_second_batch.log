@@ -1,0 +1,93 @@
+58 of 58 checks pass; 34 notes
+beads real giarratano: 30 pictures, 2 s
+beads real triton_3mm: 72 pictures, 36 s
+beads real plex_3mm: 327 pictures, 137 s
+beads real rose1: 231 pictures, 43 s
+beads real cardiff: 88 pictures, 44 s
+beads rendered triton_3mm: 108 pictures, 50 s
+beads rendered plex_3mm: 108 pictures, 39 s
+beads rendered angiovue_3mm: 288 pictures, 53 s
+octagon: 1 of 36, 13 s
+octagon: 6 of 36, 77 s
+octagon: 11 of 36, 145 s
+octagon: 16 of 36, 209 s
+octagon: 21 of 36, 279 s
+octagon: 26 of 36, 341 s
+octagon: 31 of 36, 397 s
+octagon: 36 of 36, 455 s
+octagon: done, 36 pairs, 455 s
+cardiff: 1 of 74, 6 s
+cardiff: 6 of 74, 38 s
+cardiff: 11 of 74, 67 s
+cardiff: 16 of 74, 97 s
+cardiff: 21 of 74, 122 s
+cardiff: 26 of 74, 152 s
+cardiff: 31 of 74, 181 s
+cardiff: 36 of 74, 213 s
+cardiff: 41 of 74, 253 s
+cardiff: 46 of 74, 289 s
+cardiff: 51 of 74, 321 s
+cardiff: 56 of 74, 354 s
+cardiff: 61 of 74, 386 s
+cardiff: 66 of 74, 417 s
+cardiff: 71 of 74, 450 s
+cardiff: done, 74 pairs, 468 s
+rendered_triton_3mm: 1 of 18, 19 s
+rendered_triton_3mm: 6 of 18, 119 s
+rendered_triton_3mm: 11 of 18, 232 s
+rendered_triton_3mm: 16 of 18, 346 s
+rendered_triton_3mm: done, 18 pairs, 387 s
+rendered_plex_3mm: 1 of 18, 26 s
+rendered_plex_3mm: 6 of 18, 159 s
+rendered_plex_3mm: 11 of 18, 280 s
+rendered_plex_3mm: 16 of 18, 406 s
+rendered_plex_3mm: done, 18 pairs, 448 s
+rendered_angiovue_3mm: 1 of 18, 21 s
+rendered_angiovue_3mm: 6 of 18, 106 s
+rendered_angiovue_3mm: 11 of 18, 192 s
+rendered_angiovue_3mm: 16 of 18, 293 s
+rendered_angiovue_3mm: done, 18 pairs, 316 s
+triton_3mm real: {'superficial': {'floor_level': 0.17759089639558384, 'floor_grain': 0.05513801652892562, 'black_share': 0.011354640279250438}, 'deep': {'floor_level': 0.24091735639007927, 'floor_grain': 0.06120825688073394, 'black_share': 0.00030985982895334694}}
+   superficial/max {'level': 0.05, 'shape': 2.0, 'floor_level': 0.24373060834979648, 'floor_grain': 0.051228048780487805, 'black_share': 0.007172387583793797, 'miss': 4.088979147398194}
+   superficial/add {'level': 0.03, 'shape': 1.0, 'floor_level': 0.2559325168261159, 'floor_grain': 0.051228048780487805, 'black_share': 0.006779790871539902, 'miss': 4.699074571214165}
+   deep/max {'level': 0.03, 'shape': 16.0, 'floor_level': 0.28068957329810673, 'floor_grain': 0.054119462822158584, 'black_share': 0.011499347336281536, 'miss': 3.4063696571164437}
+   deep/add {'level': 0.03, 'shape': 2.0, 'floor_level': 0.30569705233860356, 'floor_grain': 0.05402186234817813, 'black_share': 0.004205270689149573, 'miss': 4.6762637039373764}
+floored triton_3mm max: 1 of 18, 5 s
+floored triton_3mm max: 7 of 18, 35 s
+floored triton_3mm max: 13 of 18, 68 s
+floored triton_3mm add: 1 of 18, 109 s
+floored triton_3mm add: 7 of 18, 149 s
+floored triton_3mm add: 13 of 18, 192 s
+floored triton_3mm: done, 227 s
+plex_3mm real: {'superficial': {'floor_level': 0.072351943792932, 'floor_grain': 0.021383653846153847, 'black_share': 0.212902707479714}, 'deep': {'floor_level': 0.05168371844001171, 'floor_grain': 0.02030958904109589, 'black_share': 0.2684559873422606}}
+   superficial/max {'level': 0.2, 'shape': 16.0, 'floor_level': 0.23380170606468767, 'floor_grain': 0.04482279069767442, 'black_share': 0.0020709556482551095, 'miss': 12.760315483891898}
+   superficial/add {'level': 0.03, 'shape': 1.0, 'floor_level': 0.21965989085200255, 'floor_grain': 0.05516651162790698, 'black_share': 0.08850002356943795, 'miss': 14.121968909304154}
+   deep/max {'level': 0.08, 'shape': 4.0, 'floor_level': 0.06165093431323003, 'floor_grain': 0.01931910865874363, 'black_share': 0.16682104248444485, 'miss': 0.6964568701313678}
+   deep/add {'level': 0.08, 'shape': 2.0, 'floor_level': 0.0749191251205926, 'floor_grain': 0.018592239955971382, 'black_share': 0.16838454477890294, 'miss': 1.5052401510539457}
+floored plex_3mm max: 1 of 18, 3 s
+floored plex_3mm max: 7 of 18, 25 s
+floored plex_3mm max: 13 of 18, 47 s
+floored plex_3mm add: 1 of 18, 64 s
+floored plex_3mm add: 7 of 18, 82 s
+floored plex_3mm add: 13 of 18, 102 s
+floored plex_3mm: done, 119 s
+angiovue_3mm real: {'superficial': {'floor_level': 0.1409518370452375, 'floor_grain': 0.04217423787940201, 'black_share': 0.01003824046045857}, 'deep': {'floor_level': 0.18994968842411583, 'floor_grain': 0.05241515151515151, 'black_share': 0.006784729558862365}}
+   superficial/max {'level': 0.03, 'shape': 1.0, 'floor_level': 0.20896735944506606, 'floor_grain': 0.03901578947368421, 'black_share': 0.0, 'miss': 4.032465801134988}
+   superficial/add {'level': 0.03, 'shape': 1.0, 'floor_level': 0.23018085019204193, 'floor_grain': 0.03901578947368421, 'black_share': 0.0, 'miss': 5.0931403384837814}
+   deep/max {'level': 0.05, 'shape': 1.0, 'floor_level': 0.26219900163612386, 'floor_grain': 0.050452216538789424, 'black_share': 0.0, 'miss': 4.005052655872819}
+   deep/add {'level': 0.03, 'shape': 1.0, 'floor_level': 0.27047819497237324, 'floor_grain': 0.04636783806382682, 'black_share': 0.0, 'miss': 5.235888017677809}
+floored angiovue_3mm max: 1 of 18, 5 s
+floored angiovue_3mm max: 7 of 18, 32 s
+floored angiovue_3mm max: 13 of 18, 58 s
+floored angiovue_3mm add: 1 of 18, 86 s
+floored angiovue_3mm add: 7 of 18, 114 s
+floored angiovue_3mm add: 13 of 18, 148 s
+floored angiovue_3mm: done, 180 s
+aroma: 1 of 62, 16 s
+aroma: 6 of 62, 102 s
+aroma: 11 of 62, 203 s
+aroma: 16 of 62, 290 s
+aroma: 21 of 62, 383 s
+aroma: 26 of 62, 472 s
+Terminated
+FAILED pairs: aroma

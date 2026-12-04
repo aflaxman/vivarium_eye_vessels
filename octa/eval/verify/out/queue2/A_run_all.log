@@ -1,0 +1,5 @@
+05:50:18 19 runs queued; budget 0.5 h; threads 1; load 4.5
+05:53:36 sim__nullcurves__giarratano__unet__s0: dice 0.8515 +- 0.0166  dice 0.8515 cldice 0.8891 clF1 0.9902 pred/label fraction 0.4296/0.3886 thr 0.5 train 192 s eval 3 s
+05:54:00 few__giarratano__unet__k1__d0__nullcurves: dice 0.7186 +- 0.1099  dice 0.7186 cldice 0.7289 clF1 0.8893 pred/label fraction 0.2459/0.3886 thr 0.25 train 24 s eval 0 s
+05:54:30 few__giarratano__unet__k5__d2__nullcurves: dice 0.8653 +- 0.0457  dice 0.8653 cldice 0.8868 clF1 0.9684 pred/label fraction 0.4307/0.3886 thr 0.5 train 29 s eval 0 s
+05:54:30 done in 4.2 min; not run: 0 of this call, 4 of the whole plan

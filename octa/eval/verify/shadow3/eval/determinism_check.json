@@ -1,0 +1,9 @@
+{
+ "run": "few__giarratano__unet__k5__d0__scratch",
+ "threads_first": 1,
+ "threads_repeat": 1,
+ "identical_per_image_dice": true,
+ "max_abs_difference": 0.0,
+ "mean_dice_first": 0.8344287777918217,
+ "mean_dice_repeat": 0.8344287777918217
+}

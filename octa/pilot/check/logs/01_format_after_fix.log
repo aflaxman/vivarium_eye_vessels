@@ -1,0 +1,77 @@
+growth_export_dvc: 128 pictures, 257 files, 10.5 MB, split 116/12 (validation eyes [6030, 6031, 6032]), distinct pictures 128, distinct labels {'thin': 76}, empty {}, grey levels {'min': 71, 'median': 81.0, 'max': 84}, problems: none
+growth_export_svc: 128 pictures, 641 files, 14.1 MB, split 116/12 (validation eyes [6030, 6031, 6032]), distinct pictures 128, distinct labels {'all': 115, 'large': 83, 'thick': 91, 'thin': 83}, empty {}, grey levels {'min': 79, 'median': 84.0, 'max': 84}, problems: none
+growth_physics_dvc: 128 pictures, 257 files, 9.3 MB, split 116/12 (validation eyes [6030, 6031, 6032]), distinct pictures 125, distinct labels {'thin': 32}, empty {}, grey levels {'min': 134, 'median': 202.5, 'max': 256}, problems: none
+growth_physics_svc: 128 pictures, 641 files, 12.5 MB, split 116/12 (validation eyes [6030, 6031, 6032]), distinct pictures 125, distinct labels {'all': 125, 'large': 32, 'thick': 125, 'thin': 123}, empty {}, grey levels {'min': 157, 'median': 256.0, 'max': 256}, problems: none
+mesh_export_dvc: 128 pictures, 257 files, 10.6 MB, split 116/12 (validation eyes [6030, 6031, 6032]), distinct pictures 128, distinct labels {'thin': 77}, empty {}, grey levels {'min': 66, 'median': 79.0, 'max': 84}, problems: none
+mesh_export_svc: 128 pictures, 641 files, 14.4 MB, split 116/12 (validation eyes [6030, 6031, 6032]), distinct pictures 128, distinct labels {'all': 115, 'large': 83, 'thick': 91, 'thin': 83}, empty {}, grey levels {'min': 79, 'median': 84.0, 'max': 84}, problems: none
+mesh_physics_dvc: 128 pictures, 257 files, 9.4 MB, split 116/12 (validation eyes [6030, 6031, 6032]), distinct pictures 125, distinct labels {'thin': 32}, empty {}, grey levels {'min': 139, 'median': 204.5, 'max': 256}, problems: none
+mesh_physics_svc: 128 pictures, 641 files, 12.7 MB, split 116/12 (validation eyes [6030, 6031, 6032]), distinct pictures 125, distinct labels {'all': 125, 'large': 32, 'thick': 125, 'thin': 124}, empty {}, grey levels {'min': 158, 'median': 255.0, 'max': 256}, problems: none
+meshnotwigs_physics_dvc: 128 pictures, 257 files, 9.4 MB, split 116/12 (validation eyes [6030, 6031, 6032]), distinct pictures 125, distinct labels {'thin': 32}, empty {}, grey levels {'min': 139, 'median': 207.5, 'max': 256}, problems: none
+meshnotwigs_physics_svc: 128 pictures, 641 files, 12.6 MB, split 116/12 (validation eyes [6030, 6031, 6032]), distinct pictures 125, distinct labels {'all': 125, 'large': 32, 'thick': 125, 'thin': 123}, empty {}, grey levels {'min': 158, 'median': 255.0, 'max': 256}, problems: none
+trees_export_dvc: 128 pictures, 257 files, 8.6 MB, split 116/12 (validation eyes [6030, 6031, 6032]), distinct pictures 128, distinct labels {'thin': 1}, empty {'thin': 128}, grey levels {'min': 28, 'median': 46.0, 'max': 70}, problems: none
+trees_export_svc: 128 pictures, 641 files, 11.4 MB, split 116/12 (validation eyes [6030, 6031, 6032]), distinct pictures 128, distinct labels {'all': 115, 'large': 83, 'thick': 91, 'thin': 83}, empty {}, grey levels {'min': 78, 'median': 84.0, 'max': 84}, problems: none
+trees_physics_dvc: 128 pictures, 257 files, 7.9 MB, split 116/12 (validation eyes [6030, 6031, 6032]), distinct pictures 123, distinct labels {'thin': 1}, empty {'thin': 128}, grey levels {'min': 1, 'median': 147.0, 'max': 256}, problems: none
+trees_physics_svc: 128 pictures, 641 files, 9.3 MB, split 116/12 (validation eyes [6030, 6031, 6032]), distinct pictures 125, distinct labels {'all': 125, 'large': 32, 'thick': 125, 'thin': 32}, empty {}, grey levels {'min': 158, 'median': 255.0, 'max': 256}, problems: none
+units_export_dvc: 128 pictures, 257 files, 10.5 MB, split 116/12 (validation eyes [6030, 6031, 6032]), distinct pictures 128, distinct labels {'thin': 75}, empty {}, grey levels {'min': 67, 'median': 82.0, 'max': 84}, problems: none
+units_export_svc: 128 pictures, 641 files, 14.1 MB, split 116/12 (validation eyes [6030, 6031, 6032]), distinct pictures 128, distinct labels {'all': 116, 'large': 83, 'thick': 91, 'thin': 83}, empty {}, grey levels {'min': 78, 'median': 84.0, 'max': 84}, problems: none
+units_physics_dvc: 128 pictures, 257 files, 9.3 MB, split 116/12 (validation eyes [6030, 6031, 6032]), distinct pictures 125, distinct labels {'thin': 32}, empty {}, grey levels {'min': 129, 'median': 214.0, 'max': 256}, problems: none
+units_physics_svc: 128 pictures, 641 files, 12.5 MB, split 116/12 (validation eyes [6030, 6031, 6032]), distinct pictures 125, distinct labels {'all': 125, 'large': 32, 'thick': 125, 'thin': 124}, empty {}, grey levels {'min': 157, 'median': 254.0, 'max': 256}, problems: none
+
+all sets: 8082 files, 198.9 MB
+pairs of sets with identical pictures of the same name: none
+pictures stored under several names: [['growth_physics_dvc/e6019_a0', 'growth_physics_dvc/e6019_a2'], ['growth_physics_dvc/e6025_a0', 'growth_physics_dvc/e6025_a2'], ['growth_physics_dvc/e6031_a0', 'growth_physics_dvc/e6031_a3'], ['growth_physics_svc/e6019_a0', 'growth_physics_svc/e6019_a2'], ['growth_physics_svc/e6025_a0', 'growth_physics_svc/e6025_a2'], ['growth_physics_svc/e6031_a0', 'growth_physics_svc/e6031_a3'], ['mesh_physics_dvc/e6019_a0', 'mesh_physics_dvc/e6019_a2'], ['mesh_physics_dvc/e6025_a0', 'mesh_physics_dvc/e6025_a2'], ['mesh_physics_dvc/e6031_a0', 'mesh_physics_dvc/e6031_a3'], ['mesh_physics_svc/e6019_a0', 'mesh_physics_svc/e6019_a2'], ['mesh_physics_svc/e6025_a0', 'mesh_physics_svc/e6025_a2'], ['mesh_physics_svc/e6031_a0', 'mesh_physics_svc/e6031_a3'], ['meshnotwigs_physics_dvc/e6019_a0', 'meshnotwigs_physics_dvc/e6019_a2'], ['meshnotwigs_physics_dvc/e6025_a0', 'meshnotwigs_physics_dvc/e6025_a2'], ['meshnotwigs_physics_dvc/e6031_a0', 'meshnotwigs_physics_dvc/e6031_a3'], ['meshnotwigs_physics_svc/e6019_a0', 'meshnotwigs_physics_svc/e6019_a2'], ['meshnotwigs_physics_svc/e6025_a0', 'meshnotwigs_physics_svc/e6025_a2'], ['meshnotwigs_physics_svc/e6031_a0', 'meshnotwigs_physics_svc/e6031_a3'], ['trees_physics_dvc/e6007_a1', 'trees_physics_dvc/e6013_a1', 'trees_physics_dvc/e6019_a0', 'trees_physics_dvc/e6019_a2'], ['trees_physics_dvc/e6025_a0', 'trees_physics_dvc/e6025_a2']]
+identical labels of the same name (of 128):
+  large  growth_physics_svc         mesh_physics_svc           4
+  large  growth_physics_svc         meshnotwigs_physics_svc    4
+  large  growth_physics_svc         trees_physics_svc          4
+  large  growth_physics_svc         units_physics_svc          0
+  large  mesh_physics_svc           meshnotwigs_physics_svc    128
+  large  mesh_physics_svc           trees_physics_svc          128
+  large  mesh_physics_svc           units_physics_svc          0
+  large  meshnotwigs_physics_svc    trees_physics_svc          128
+  large  meshnotwigs_physics_svc    units_physics_svc          0
+  large  trees_physics_svc          units_physics_svc          0
+  thin   growth_physics_dvc         mesh_physics_dvc           0
+  thin   growth_physics_dvc         meshnotwigs_physics_dvc    0
+  thin   growth_physics_dvc         trees_physics_dvc          0
+  thin   growth_physics_dvc         units_physics_dvc          0
+  thin   mesh_physics_dvc           meshnotwigs_physics_dvc    0
+  thin   mesh_physics_dvc           trees_physics_dvc          0
+  thin   mesh_physics_dvc           units_physics_dvc          0
+  thin   meshnotwigs_physics_dvc    trees_physics_dvc          0
+  thin   meshnotwigs_physics_dvc    units_physics_dvc          0
+  thin   trees_physics_dvc          units_physics_dvc          0
+  large  growth_export_svc          mesh_export_svc            4
+  large  growth_export_svc          trees_export_svc           4
+  large  growth_export_svc          units_export_svc           0
+  large  mesh_export_svc            trees_export_svc           128
+  large  mesh_export_svc            units_export_svc           0
+  large  trees_export_svc           units_export_svc           0
+  thin   growth_export_dvc          mesh_export_dvc            0
+  thin   growth_export_dvc          trees_export_dvc           0
+  thin   growth_export_dvc          units_export_dvc           0
+  thin   mesh_export_dvc            trees_export_dvc           0
+  thin   mesh_export_dvc            units_export_dvc           0
+  thin   trees_export_dvc           units_export_dvc           0
+  large  mesh_physics_svc           mesh_export_svc            75
+  thin   mesh_physics_dvc           mesh_export_dvc            81
+  all    mesh_physics_svc           mesh_export_svc            0
+  thick  mesh_physics_svc           mesh_export_svc            0
+  thin   mesh_physics_svc           mesh_export_svc            0
+  large  units_physics_svc          units_export_svc           75
+  thin   units_physics_dvc          units_export_dvc           83
+  all    units_physics_svc          units_export_svc           0
+  thick  units_physics_svc          units_export_svc           0
+  thin   units_physics_svc          units_export_svc           0
+  large  growth_physics_svc         growth_export_svc          75
+  thin   growth_physics_dvc         growth_export_dvc          82
+  all    growth_physics_svc         growth_export_svc          0
+  thick  growth_physics_svc         growth_export_svc          0
+  thin   growth_physics_svc         growth_export_svc          0
+  large  trees_physics_svc          trees_export_svc           75
+  thin   trees_physics_dvc          trees_export_dvc           128
+  all    trees_physics_svc          trees_export_svc           0
+  thick  trees_physics_svc          trees_export_svc           0
+  thin   trees_physics_svc          trees_export_svc           0
+
+sets with problems: none

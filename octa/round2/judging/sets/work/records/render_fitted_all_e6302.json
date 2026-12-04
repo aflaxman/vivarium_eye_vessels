@@ -1,0 +1,295 @@
+{
+ "design": "fitted",
+ "form": "all",
+ "seed": 6302,
+ "device": "angiovue_3mm",
+ "mirrored": true,
+ "samples": [
+  "e6302_a0",
+  "e6302_a1",
+  "e6302_a2",
+  "e6302_a3"
+ ],
+ "acquisitions": [
+  {
+   "sample": "e6302_a0",
+   "acquisition": 0,
+   "noise_seed": 63020,
+   "renderer_record": {
+    "device": "angiovue_3mm",
+    "scene": "e6302",
+    "form": "all",
+    "seed": 63020,
+    "mode": "judging",
+    "plateau_gain": 1.7414123462057174,
+    "white_v": 1.243,
+    "floor": true,
+    "tails": true,
+    "removal": true,
+    "loss_rule": "graded",
+    "loss_number": 0.0,
+    "replica_left_share": 0.11225328947368421,
+    "seconds": 0.29
+   }
+  },
+  {
+   "sample": "e6302_a1",
+   "acquisition": 1,
+   "noise_seed": 63021,
+   "renderer_record": {
+    "device": "angiovue_3mm",
+    "scene": "e6302",
+    "form": "all",
+    "seed": 63021,
+    "mode": "judging",
+    "plateau_gain": 1.7414123462057174,
+    "white_v": 1.243,
+    "floor": true,
+    "tails": true,
+    "removal": true,
+    "loss_rule": "graded",
+    "loss_number": 0.0,
+    "replica_left_share": 0.11103055747922437,
+    "seconds": 0.43
+   }
+  },
+  {
+   "sample": "e6302_a2",
+   "acquisition": 2,
+   "noise_seed": 63022,
+   "renderer_record": {
+    "device": "angiovue_3mm",
+    "scene": "e6302",
+    "form": "all",
+    "seed": 63022,
+    "mode": "judging",
+    "plateau_gain": 1.7414123462057174,
+    "white_v": 1.243,
+    "floor": true,
+    "tails": true,
+    "removal": true,
+    "loss_rule": "graded",
+    "loss_number": 0.0,
+    "replica_left_share": 0.11307565789473684,
+    "seconds": 0.49
+   }
+  },
+  {
+   "sample": "e6302_a3",
+   "acquisition": 3,
+   "noise_seed": 63023,
+   "renderer_record": {
+    "device": "angiovue_3mm",
+    "scene": "e6302",
+    "form": "all",
+    "seed": 63023,
+    "mode": "judging",
+    "plateau_gain": 1.7414123462057174,
+    "white_v": 1.243,
+    "floor": true,
+    "tails": true,
+    "removal": true,
+    "loss_rule": "graded",
+    "loss_number": 0.0,
+    "replica_left_share": 0.11343273891966758,
+    "seconds": 0.36
+   }
+  }
+ ],
+ "forms_of_the_scene": [
+  "all",
+  "loss"
+ ],
+ "fractions": {
+  "all": 0.5052588296398892,
+  "large": 0.055163608033240996,
+  "thick": 0.21256059556786702,
+  "thin": 0.1453319771468144,
+  "thick_or_thin": 0.281726108033241,
+  "thin_off_thick": 0.06916551246537396,
+  "thin_mm_per_mm2": 16.807102974926803,
+  "inner_large": 0.055163608033240996,
+  "deep_thin": 0.025915425900277008,
+  "deep_thin_grown": 0.07319078947368421,
+  "deep_thin_mm_per_mm2": 3.351063420802302
+ },
+ "info": {
+  "pieces": 126841,
+  "pieces_by_slab": {
+   "0": 55961,
+   "1": 70880,
+   "2": 0
+  },
+  "capillary_mm_per_mm2_by_slab": {
+   "0": 29.78959404574328,
+   "1": 52.889147065902016
+  },
+  "capillary_mm_per_mm2_not_shown_by_slab": {
+   "0": 0.0,
+   "1": 0.0
+  },
+  "large_mm_per_mm2": {
+   "svc": 2.361042067239553,
+   "inner": 2.361042067239553
+  },
+  "thick_mm_per_mm2": 7.784826398317045,
+  "thin": {
+   "capillary_candidates_mm_per_mm2": 29.78959404574328,
+   "capillaries_chosen_mm_per_mm2": 9.899542333530901,
+   "thinnest_chosen_lumen_um": 7.039631360550309
+  },
+  "ring": {
+   "deep_segments": 70880,
+   "directions_with_vessels": 36,
+   "edge_radius_mm_median": 0.3427255620795787,
+   "traced_segments": 4438,
+   "edge_radius_mm_min": 0.28565302504141565,
+   "edge_radius_mm_max": 0.37819689868977174
+  },
+  "ring_mm_per_mm2_of_picture": 4.061089746140194
+ },
+ "grey": {
+  "svc": [
+   {
+    "sample": "e6302_a0",
+    "mean": 67.75285664819944,
+    "median": 61.0,
+    "p99": 206.0,
+    "black_share": 0.006092018698060942,
+    "levels": 84
+   },
+   {
+    "sample": "e6302_a1",
+    "mean": 67.7386166897507,
+    "median": 61.0,
+    "p99": 209.0,
+    "black_share": 0.006070377423822715,
+    "levels": 84
+   },
+   {
+    "sample": "e6302_a2",
+    "mean": 67.68777051592798,
+    "median": 61.0,
+    "p99": 206.0,
+    "black_share": 0.006243507617728532,
+    "levels": 84
+   },
+   {
+    "sample": "e6302_a3",
+    "mean": 67.59225675207756,
+    "median": 61.0,
+    "p99": 206.0,
+    "black_share": 0.006405817174515236,
+    "levels": 84
+   }
+  ],
+  "inner": [
+   {
+    "sample": "e6302_a0",
+    "mean": 105.68132141620498,
+    "median": 108.0,
+    "p99": 224.0,
+    "black_share": 0.00015148891966759002,
+    "levels": 84
+   },
+   {
+    "sample": "e6302_a1",
+    "mean": 105.64420663088643,
+    "median": 108.0,
+    "p99": 224.0,
+    "black_share": 5.4103185595567865e-05,
+    "levels": 84
+   },
+   {
+    "sample": "e6302_a2",
+    "mean": 105.65971260387812,
+    "median": 108.0,
+    "p99": 221.0,
+    "black_share": 9.738573407202217e-05,
+    "levels": 84
+   },
+   {
+    "sample": "e6302_a3",
+    "mean": 105.50602709487535,
+    "median": 108.0,
+    "p99": 221.0,
+    "black_share": 9.738573407202217e-05,
+    "levels": 84
+   }
+  ],
+  "dvc": [
+   {
+    "sample": "e6302_a0",
+    "mean": 88.13855825831025,
+    "median": 89.0,
+    "p99": 209.0,
+    "black_share": 0.0006708795013850415,
+    "levels": 84
+   },
+   {
+    "sample": "e6302_a1",
+    "mean": 88.09319814750693,
+    "median": 86.0,
+    "p99": 209.0,
+    "black_share": 0.0005410318559556787,
+    "levels": 84
+   },
+   {
+    "sample": "e6302_a2",
+    "mean": 88.15134825138504,
+    "median": 89.0,
+    "p99": 206.0,
+    "black_share": 0.0005734937673130194,
+    "levels": 84
+   },
+   {
+    "sample": "e6302_a3",
+    "mean": 88.12122359764543,
+    "median": 86.0,
+    "p99": 209.0,
+    "black_share": 0.0006492382271468144,
+    "levels": 84
+   }
+  ]
+ },
+ "scene_counts": {
+  "segments": 222952,
+  "segments_near_the_field": 126841,
+  "drawn": 126053,
+  "outside_depth_axis": 0,
+  "capillary_strands": 27648,
+  "capillary_pieces_under_half_weight": {
+   "loss": 42045
+  },
+  "lumen_area_fraction": {
+   "superficial": 0.3075677490234375,
+   "deep": 0.3206982421875,
+   "all": 0.5237255859375
+  },
+  "noise_thickness_from": "layer file",
+  "network_reaches_mm": 2.1,
+  "grid_reaches_mm": 1.5789473684210527,
+  "loss_rule": "graded",
+  "loss_number": 0.6525,
+  "pitch_um": 9.868421052631579
+ },
+ "scene_seconds": {
+  "occupancy": 23.1,
+  "beam_and_law": 11.3
+ },
+ "code_sha256": {
+  "render/octa_render.py": "07332c435e196d844f56576be59e9b77aa7d3f240ebcdabe7640368cc72d0b51",
+  "pilot/code/label_rules.py": "704e33e0b42edbdae1af3945affa48e5845e8865adcd15e8acae1e700f649f19",
+  "sets/code/policies.py": "089ed13c629f8d570f30f85a36137ee8caa50090ce80f008299a1024c614da5a",
+  "sets/code/forms.py": "1fab56d69f23ea196032442d05816b05d71ec72b1d945e5f95163e6e29c6560f"
+ },
+ "seconds": {
+  "scene_with_reading": 34.5,
+  "renders_all_forms": 8.6,
+  "labels_all_forms": 3.0,
+  "all": 49.9
+ },
+ "cpu_s": 44.7,
+ "peak_mb": 687,
+ "load_start": 2.8
+}

@@ -1,0 +1,517 @@
+=== 15:48:11 start (waited 0 s for the load; load 3.29 3.34 3.66): fit_vl.py triton_3mm
+[    25 s] triton_3mm: scene of eye 9001: {'occupancy': 18.49, 'beam_and_law': 6.6}, left out {'drawn_pieces': 6112, 'drawn_pieces_of': 16332, 'drawn_mm': 64.21206103017039, 'drawn_mm_of': 169.89336293634528, 'nerve_fibre_bed_pieces': 26882, 'nerve_fibre_bed_mm': 173.3499780145038}
+[    49 s] triton_3mm: scene of eye 9002: {'occupancy': 17.27, 'beam_and_law': 6.71}, left out {'drawn_pieces': 5727, 'drawn_pieces_of': 15295, 'drawn_mm': 59.86924803718229, 'drawn_mm_of': 159.1259668773626, 'nerve_fibre_bed_pieces': 31440, 'nerve_fibre_bed_mm': 202.0918377505484}
+[    69 s] triton_3mm: scene of eye 9003: {'occupancy': 14.24, 'beam_and_law': 5.63}, left out {'drawn_pieces': 5941, 'drawn_pieces_of': 15751, 'drawn_mm': 62.06758318860687, 'drawn_mm_of': 163.39170092594333, 'nerve_fibre_bed_pieces': 15921, 'nerve_fibre_bed_mm': 103.2120596340306}
+[    89 s] triton_3mm: scene of eye 9004: {'occupancy': 14.57, 'beam_and_law': 5.44}, left out {'drawn_pieces': 5912, 'drawn_pieces_of': 14467, 'drawn_mm': 62.15573158718969, 'drawn_mm_of': 150.7891714908281, 'nerve_fibre_bed_pieces': 33629, 'nerve_fibre_bed_mm': 217.09425681489353}
+[   106 s] triton_3mm: baseline: superficial.V 238 (real 239, -0.3 SD); superficial.cont_W 240 (real 239, +0.2 SD); superficial.cont_floor_level 0.136 (real 0.178, -2.9 SD); superficial.cont_floor_grain 0.0432 (real 0.0551, -2.7 SD); superficial.cont_black_share 0.00865 (real 0.0114, -0.6 SD); superficial.zone_mean_rel 0.0261 (real 0.0273, -0.1 SD); superficial.ring_mean_rel 0.0493 (real 0.0446, +0.5 SD); superficial.ridge_gap_rel 0.13 (real 0.159, -2.1 SD); superficial.ridge_brightness_rel 0.45 (real 0.513, -2.6 SD); deep.cont_W 216 (real 215, +0.5 SD); deep.cont_floor_level 0.183 (real 0.241, -2.7 SD); deep.cont_floor_grain 0.0479 (real 0.0612, -2.7 SD); deep.cont_black_share 0.00328 (real 0.00031, +1.0 SD); deep.ridge_brightness_rel 0.582 (real 0.624, -2.4 SD); deep.ridge_gap_rel 0.159 (real 0.216, -5.0 SD); deep.pair_copy_of_wide_vessels 0.0517 (real -0.00482, +0.5 SD); deep.pair_correlation 0.0724 (real 0.269, -4.1 SD); all.ridge_brightness_rel 0.607
+[   106 s] triton_3mm: white: None -> None
+[   113 s] triton_3mm:    inner.cells_per_um 0, inner.scale_per_um 0: cost 1188.79
+[   114 s] triton_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.004: cost 1079.50
+[   114 s] triton_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.008: cost 1048.99
+[   115 s] triton_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.012: cost 997.94
+[   115 s] triton_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.016: cost 989.74
+[   116 s] triton_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.02: cost 985.70
+[   116 s] triton_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.024: cost 970.38
+[   117 s] triton_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.032: cost 973.51
+[   117 s] triton_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0: cost 385.54
+[   118 s] triton_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.004: cost 298.40
+[   118 s] triton_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.008: cost 240.58
+[   119 s] triton_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.012: cost 213.33
+[   119 s] triton_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.016: cost 193.81
+[   120 s] triton_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.02: cost 180.85
+[   120 s] triton_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.024: cost 175.70
+[   121 s] triton_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.032: cost 171.94
+[   121 s] triton_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0: cost 144.17
+[   122 s] triton_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.004: cost 86.71
+[   122 s] triton_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.008: cost 55.91
+[   123 s] triton_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.012: cost 41.50
+[   123 s] triton_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.016: cost 34.62
+[   124 s] triton_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.02: cost 34.26
+[   124 s] triton_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.024: cost 37.17
+[   125 s] triton_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.032: cost 37.94
+[   125 s] triton_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0: cost 56.88
+[   126 s] triton_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.004: cost 18.64
+[   127 s] triton_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.008: cost 5.66
+[   127 s] triton_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.012: cost 4.38
+[   128 s] triton_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.016: cost 11.44
+[   128 s] triton_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.02: cost 19.19
+[   129 s] triton_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.024: cost 26.85
+[   129 s] triton_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.032: cost 22.61
+[   130 s] triton_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0: cost 28.41
+[   130 s] triton_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.004: cost 4.80
+[   131 s] triton_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.008: cost 1.77
+[   131 s] triton_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.012: cost 10.38
+[   132 s] triton_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.016: cost 25.77
+[   132 s] triton_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.02: cost 35.54
+[   133 s] triton_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.024: cost 40.22
+[   133 s] triton_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.032: cost 35.86
+[   134 s] triton_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0: cost 16.66
+[   134 s] triton_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.004: cost 5.43
+[   135 s] triton_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.008: cost 10.35
+[   135 s] triton_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.012: cost 28.79
+[   136 s] triton_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.016: cost 51.74
+[   136 s] triton_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.02: cost 64.28
+[   137 s] triton_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.024: cost 68.19
+[   137 s] triton_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.032: cost 61.29
+[   138 s] triton_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0: cost 17.22
+[   138 s] triton_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.004: cost 13.23
+[   139 s] triton_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.008: cost 29.60
+[   139 s] triton_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.012: cost 58.66
+[   140 s] triton_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.016: cost 92.85
+[   140 s] triton_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.02: cost 108.10
+[   141 s] triton_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.024: cost 107.99
+[   141 s] triton_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.032: cost 95.53
+[   142 s] triton_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0: cost 29.76
+[   142 s] triton_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.004: cost 44.36
+[   143 s] triton_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.008: cost 88.71
+[   143 s] triton_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.012: cost 145.99
+[   144 s] triton_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.016: cost 186.46
+[   144 s] triton_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.02: cost 197.47
+[   145 s] triton_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.024: cost 189.94
+[   145 s] triton_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.032: cost 181.22
+[   146 s] triton_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0: cost 68.55
+[   147 s] triton_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.004: cost 106.26
+[   147 s] triton_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.008: cost 192.11
+[   148 s] triton_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.012: cost 275.55
+[   148 s] triton_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.016: cost 315.92
+[   149 s] triton_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.02: cost 307.16
+[   149 s] triton_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.024: cost 297.77
+[   150 s] triton_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.032: cost 283.55
+[   150 s] triton_3mm: inner: {'inner.cells_per_um': 0.07, 'inner.scale_per_um': 0.008}, cost 1.77; in the family of the specification: {'inner.cells_per_um': 0.1, 'inner.scale_per_um': 0.0}, cost 16.66
+[   171 s] triton_3mm: deep gain: [{'gain': 1.25, 'ridges_over_V': 0.5777745394035412}, {'gain': 1.3496966446749281, 'ridges_over_V': 0.6228322353999143}] -> {'gain.deep': 1.3519157933780812}
+[   172 s] triton_3mm:    outer.cells_per_um 0, outer.scale_per_um 0: cost 32.51
+[   172 s] triton_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.004: cost 21.19
+[   173 s] triton_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.008: cost 14.18
+[   174 s] triton_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.012: cost 17.21
+[   175 s] triton_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.016: cost 25.77
+[   176 s] triton_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.02: cost 41.62
+[   177 s] triton_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.024: cost 63.23
+[   178 s] triton_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.032: cost 130.55
+[   178 s] triton_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0: cost 31.44
+[   179 s] triton_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.004: cost 19.60
+[   180 s] triton_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.008: cost 14.17
+[   181 s] triton_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.012: cost 18.23
+[   182 s] triton_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.016: cost 26.07
+[   183 s] triton_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.02: cost 43.42
+[   184 s] triton_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.024: cost 65.75
+[   185 s] triton_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.032: cost 131.12
+[   185 s] triton_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0: cost 30.44
+[   186 s] triton_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.004: cost 19.19
+[   187 s] triton_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.008: cost 13.71
+[   188 s] triton_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.012: cost 17.54
+[   189 s] triton_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.016: cost 27.43
+[   190 s] triton_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.02: cost 43.90
+[   191 s] triton_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.024: cost 68.64
+[   192 s] triton_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.032: cost 136.90
+[   193 s] triton_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0: cost 29.43
+[   193 s] triton_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.004: cost 16.43
+[   194 s] triton_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.008: cost 13.71
+[   195 s] triton_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.012: cost 17.58
+[   196 s] triton_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.016: cost 29.68
+[   197 s] triton_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.02: cost 44.85
+[   198 s] triton_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.024: cost 68.34
+[   198 s] triton_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.032: cost 141.81
+[   199 s] triton_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0: cost 28.36
+[   200 s] triton_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.004: cost 16.36
+[   201 s] triton_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.008: cost 12.32
+[   202 s] triton_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.012: cost 17.64
+[   203 s] triton_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.016: cost 29.34
+[   204 s] triton_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.02: cost 46.05
+[   205 s] triton_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.024: cost 72.45
+[   205 s] triton_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.032: cost 144.54
+[   206 s] triton_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0: cost 27.07
+[   207 s] triton_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.004: cost 15.90
+[   208 s] triton_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.008: cost 13.52
+[   209 s] triton_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.012: cost 18.57
+[   210 s] triton_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.016: cost 30.02
+[   211 s] triton_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.02: cost 50.05
+[   212 s] triton_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.024: cost 75.53
+[   212 s] triton_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.032: cost 150.61
+[   213 s] triton_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0: cost 25.46
+[   214 s] triton_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.004: cost 15.33
+[   215 s] triton_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.008: cost 14.42
+[   216 s] triton_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.012: cost 21.20
+[   217 s] triton_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.016: cost 32.33
+[   218 s] triton_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.02: cost 52.36
+[   218 s] triton_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.024: cost 81.09
+[   219 s] triton_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.032: cost 157.22
+[   220 s] triton_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0: cost 22.89
+[   221 s] triton_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.004: cost 14.92
+[   222 s] triton_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.008: cost 14.83
+[   223 s] triton_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.012: cost 24.25
+[   224 s] triton_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.016: cost 40.51
+[   225 s] triton_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.02: cost 64.58
+[   225 s] triton_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.024: cost 97.49
+[   226 s] triton_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.032: cost 186.94
+[   227 s] triton_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0: cost 20.94
+[   228 s] triton_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.004: cost 15.89
+[   229 s] triton_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.008: cost 19.72
+[   230 s] triton_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.012: cost 33.02
+[   231 s] triton_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.016: cost 53.80
+[   232 s] triton_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.02: cost 84.85
+[   233 s] triton_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.024: cost 125.67
+[   234 s] triton_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.032: cost 230.59
+[   234 s] triton_3mm: outer: {'outer.cells_per_um': 0.07, 'outer.scale_per_um': 0.008}, cost 12.32
+[   234 s] triton_3mm:    removal_residue 0.1: cost 10.64
+[   235 s] triton_3mm:    removal_residue 0.18: cost 10.29
+[   236 s] triton_3mm:    removal_residue 0.26: cost 9.13
+[   237 s] triton_3mm:    removal_residue 0.33: cost 7.83
+[   238 s] triton_3mm:    removal_residue 0.4: cost 6.62
+[   239 s] triton_3mm:    removal_residue 0.48: cost 5.61
+[   240 s] triton_3mm:    removal_residue 0.55: cost 5.21
+[   241 s] triton_3mm:    removal_residue 0.65: cost 5.60
+[   242 s] triton_3mm:    removal_residue 0.8: cost 9.29
+[   242 s] triton_3mm: residue: {'removal_residue': 0.55}, cost 5.21
+[   251 s] triton_3mm: gains: {'gain.deep': 1.332718970049905}
+[   268 s] triton_3mm: final: superficial.V 240 (real 239, +0.2 SD); superficial.cont_W 240 (real 239, +0.3 SD); superficial.cont_floor_level 0.187 (real 0.178, +0.6 SD); superficial.cont_floor_grain 0.0556 (real 0.0551, +0.1 SD); superficial.cont_black_share 0.00865 (real 0.0114, -0.6 SD); superficial.zone_mean_rel 0.0282 (real 0.0273, +0.1 SD); superficial.ring_mean_rel 0.05 (real 0.0446, +0.5 SD); superficial.ridge_gap_rel 0.174 (real 0.159, +1.0 SD); superficial.ridge_brightness_rel 0.494 (real 0.513, -0.8 SD); deep.cont_W 230 (real 215, +4.4 SD); deep.cont_floor_level 0.206 (real 0.241, -1.6 SD); deep.cont_floor_grain 0.0517 (real 0.0612, -1.9 SD); deep.cont_black_share 0.00137 (real 0.00031, +0.4 SD); deep.ridge_brightness_rel 0.624 (real 0.624, +0.0 SD); deep.ridge_gap_rel 0.186 (real 0.216, -2.6 SD); deep.pair_copy_of_wide_vessels 0.0606 (real -0.00482, +0.5 SD); deep.pair_correlation 0.0636 (real 0.269, -4.3 SD); all.ridge_brightness_rel 0.625
+[   270 s] triton_3mm: white x 0.7: W 250, share at 255 0.0065, cut for 15 mm/mm2 0.364558457247763, floor 0.204 / 0.0593
+[   271 s] triton_3mm: white x 0.85: W 250, share at 255 0.0065, cut for 15 mm/mm2 0.364558457247763, floor 0.204 / 0.0593
+[   273 s] triton_3mm: white x 1.0: W 240, share at 255 0.0032, cut for 15 mm/mm2 0.3568532074923956, floor 0.200 / 0.0556
+[   274 s] triton_3mm: white x 1.15: W 209, share at 255 0.0002, cut for 15 mm/mm2 0.3575988890546999, floor 0.201 / 0.0568
+[   276 s] triton_3mm: white x 1.3: W 185, share at 255 0.0000, cut for 15 mm/mm2 0.3550857125040563, floor 0.201 / 0.0561
+[   276 s] triton_3mm: done; peak memory 990 MB
+=== 15:52:48 end, exit code 0
+=== 16:18:38 start (waited 15 s for the load; load 3.91 3.81 3.64): fit_vl.py triton_3mm
+[    28 s] triton_3mm: scene of eye 9001: {'occupancy': 20.35, 'beam_and_law': 7.8}, left out {'drawn_pieces': 6112, 'drawn_pieces_of': 16332, 'drawn_mm': 64.21206103017039, 'drawn_mm_of': 169.89336293634528, 'nerve_fibre_bed_pieces': 26882, 'nerve_fibre_bed_mm': 173.3499780145038}
+[    53 s] triton_3mm: scene of eye 9002: {'occupancy': 19.01, 'beam_and_law': 5.67}, left out {'drawn_pieces': 5727, 'drawn_pieces_of': 15295, 'drawn_mm': 59.86924803718229, 'drawn_mm_of': 159.1259668773626, 'nerve_fibre_bed_pieces': 31440, 'nerve_fibre_bed_mm': 202.0918377505484}
+[    74 s] triton_3mm: scene of eye 9003: {'occupancy': 15.0, 'beam_and_law': 5.81}, left out {'drawn_pieces': 5941, 'drawn_pieces_of': 15751, 'drawn_mm': 62.06758318860687, 'drawn_mm_of': 163.39170092594333, 'nerve_fibre_bed_pieces': 15921, 'nerve_fibre_bed_mm': 103.2120596340306}
+[    94 s] triton_3mm: scene of eye 9004: {'occupancy': 14.58, 'beam_and_law': 5.56}, left out {'drawn_pieces': 5912, 'drawn_pieces_of': 14467, 'drawn_mm': 62.15573158718969, 'drawn_mm_of': 150.7891714908281, 'nerve_fibre_bed_pieces': 33629, 'nerve_fibre_bed_mm': 217.09425681489353}
+[   110 s] triton_3mm:    inner.cells_per_um 0, inner.scale_per_um 0: cost 1222.12
+[   111 s] triton_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.004: cost 1102.19
+[   112 s] triton_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.008: cost 1055.21
+[   112 s] triton_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.012: cost 1005.15
+[   113 s] triton_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.016: cost 985.84
+[   114 s] triton_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.02: cost 969.57
+[   114 s] triton_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.024: cost 954.55
+[   115 s] triton_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.032: cost 951.97
+[   115 s] triton_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0: cost 413.72
+[   116 s] triton_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.004: cost 305.52
+[   117 s] triton_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.008: cost 236.22
+[   118 s] triton_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.012: cost 207.85
+[   118 s] triton_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.016: cost 194.85
+[   119 s] triton_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.02: cost 193.00
+[   120 s] triton_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.024: cost 198.28
+[   121 s] triton_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.032: cost 205.94
+[   121 s] triton_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0: cost 170.91
+[   122 s] triton_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.004: cost 89.66
+[   123 s] triton_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.008: cost 53.68
+[   123 s] triton_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.012: cost 46.99
+[   124 s] triton_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.016: cost 53.31
+[   125 s] triton_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.02: cost 69.42
+[   125 s] triton_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.024: cost 85.46
+[   126 s] triton_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.032: cost 91.21
+[   127 s] triton_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0: cost 75.27
+[   127 s] triton_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.004: cost 20.98
+[   128 s] triton_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.008: cost 5.92
+[   129 s] triton_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.012: cost 16.51
+[   129 s] triton_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.016: cost 41.20
+[   130 s] triton_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.02: cost 67.30
+[   131 s] triton_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.024: cost 83.78
+[   132 s] triton_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.032: cost 77.25
+[   132 s] triton_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0: cost 47.00
+[   133 s] triton_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.004: cost 6.82
+[   134 s] triton_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.008: cost 3.44
+[   134 s] triton_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.012: cost 25.64
+[   135 s] triton_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.016: cost 54.48
+[   135 s] triton_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.02: cost 84.41
+[   136 s] triton_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.024: cost 96.85
+[   137 s] triton_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.032: cost 81.05
+[   137 s] triton_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0: cost 35.67
+[   138 s] triton_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.004: cost 7.58
+[   138 s] triton_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.008: cost 12.78
+[   139 s] triton_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.012: cost 43.91
+[   140 s] triton_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.016: cost 81.24
+[   140 s] triton_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.02: cost 108.45
+[   141 s] triton_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.024: cost 114.36
+[   142 s] triton_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.032: cost 99.12
+[   142 s] triton_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0: cost 36.27
+[   143 s] triton_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.004: cost 15.71
+[   144 s] triton_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.008: cost 32.42
+[   144 s] triton_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.012: cost 72.78
+[   145 s] triton_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.016: cost 118.69
+[   146 s] triton_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.02: cost 143.05
+[   147 s] triton_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.024: cost 142.04
+[   147 s] triton_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.032: cost 123.08
+[   148 s] triton_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0: cost 51.28
+[   148 s] triton_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.004: cost 49.12
+[   149 s] triton_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.008: cost 91.39
+[   150 s] triton_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.012: cost 155.99
+[   150 s] triton_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.016: cost 205.83
+[   151 s] triton_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.02: cost 220.74
+[   151 s] triton_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.024: cost 207.16
+[   152 s] triton_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.032: cost 194.54
+[   152 s] triton_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0: cost 88.76
+[   153 s] triton_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.004: cost 112.16
+[   154 s] triton_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.008: cost 194.98
+[   155 s] triton_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.012: cost 283.36
+[   155 s] triton_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.016: cost 324.64
+[   156 s] triton_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.02: cost 317.97
+[   157 s] triton_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.024: cost 305.17
+[   158 s] triton_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.032: cost 288.53
+[   158 s] triton_3mm: inner: {'inner.cells_per_um': 0.07, 'inner.scale_per_um': 0.008}, cost 3.44; in the family of the specification: {'inner.cells_per_um': 0.1, 'inner.scale_per_um': 0.0}, cost 35.67
+[   181 s] triton_3mm: deep gain: [{'gain': 1.333, 'ridges_over_V': 0.6208557528472782}, {'gain': 1.3394422538836832, 'ridges_over_V': 0.6234897966300981}] -> {'gain.deep': 1.3402295819862793}
+[   182 s] triton_3mm:    outer.cells_per_um 0, outer.scale_per_um 0: cost 23.88
+[   183 s] triton_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.004: cost 13.75
+[   184 s] triton_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.008: cost 11.38
+[   185 s] triton_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.012: cost 14.87
+[   186 s] triton_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.016: cost 25.24
+[   187 s] triton_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.02: cost 41.66
+[   188 s] triton_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.024: cost 63.80
+[   189 s] triton_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.032: cost 133.00
+[   190 s] triton_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0: cost 23.29
+[   191 s] triton_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.004: cost 13.30
+[   192 s] triton_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.008: cost 11.51
+[   193 s] triton_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.012: cost 15.87
+[   194 s] triton_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.016: cost 25.54
+[   195 s] triton_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.02: cost 43.78
+[   196 s] triton_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.024: cost 66.51
+[   197 s] triton_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.032: cost 133.61
+[   199 s] triton_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0: cost 22.43
+[   200 s] triton_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.004: cost 12.95
+[   201 s] triton_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.008: cost 11.32
+[   202 s] triton_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.012: cost 16.10
+[   203 s] triton_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.016: cost 26.86
+[   204 s] triton_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.02: cost 44.16
+[   205 s] triton_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.024: cost 69.26
+[   206 s] triton_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.032: cost 138.99
+[   207 s] triton_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0: cost 21.35
+[   208 s] triton_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.004: cost 11.91
+[   209 s] triton_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.008: cost 10.90
+[   211 s] triton_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.012: cost 16.21
+[   212 s] triton_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.016: cost 29.17
+[   213 s] triton_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.02: cost 45.19
+[   214 s] triton_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.024: cost 68.99
+[   215 s] triton_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.032: cost 143.79
+[   216 s] triton_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0: cost 20.62
+[   217 s] triton_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.004: cost 12.25
+[   218 s] triton_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.008: cost 10.99
+[   219 s] triton_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.012: cost 16.36
+[   220 s] triton_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.016: cost 28.91
+[   221 s] triton_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.02: cost 46.40
+[   222 s] triton_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.024: cost 72.94
+[   223 s] triton_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.032: cost 146.44
+[   224 s] triton_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0: cost 19.27
+[   225 s] triton_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.004: cost 11.95
+[   226 s] triton_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.008: cost 11.38
+[   227 s] triton_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.012: cost 17.33
+[   228 s] triton_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.016: cost 29.82
+[   229 s] triton_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.02: cost 50.42
+[   230 s] triton_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.024: cost 76.12
+[   231 s] triton_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.032: cost 153.06
+[   232 s] triton_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0: cost 18.28
+[   233 s] triton_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.004: cost 11.56
+[   234 s] triton_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.008: cost 12.13
+[   235 s] triton_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.012: cost 20.19
+[   236 s] triton_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.016: cost 32.37
+[   238 s] triton_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.02: cost 52.92
+[   239 s] triton_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.024: cost 81.72
+[   240 s] triton_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.032: cost 158.72
+[   241 s] triton_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0: cost 16.10
+[   242 s] triton_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.004: cost 11.85
+[   243 s] triton_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.008: cost 14.35
+[   244 s] triton_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.012: cost 23.51
+[   245 s] triton_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.016: cost 41.03
+[   246 s] triton_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.02: cost 64.84
+[   247 s] triton_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.024: cost 98.36
+[   248 s] triton_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.032: cost 188.67
+[   249 s] triton_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0: cost 14.85
+[   250 s] triton_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.004: cost 14.09
+[   251 s] triton_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.008: cost 19.26
+[   252 s] triton_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.012: cost 32.70
+[   253 s] triton_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.016: cost 54.89
+[   254 s] triton_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.02: cost 86.21
+[   255 s] triton_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.024: cost 126.51
+[   256 s] triton_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.032: cost 231.68
+[   256 s] triton_3mm: outer: {'outer.cells_per_um': 0.05, 'outer.scale_per_um': 0.008}, cost 10.90
+[   257 s] triton_3mm:    removal_residue 0.1: cost 10.69
+[   258 s] triton_3mm:    removal_residue 0.18: cost 10.31
+[   259 s] triton_3mm:    removal_residue 0.26: cost 9.14
+[   260 s] triton_3mm:    removal_residue 0.33: cost 7.82
+[   261 s] triton_3mm:    removal_residue 0.4: cost 6.56
+[   263 s] triton_3mm:    removal_residue 0.48: cost 5.54
+[   264 s] triton_3mm:    removal_residue 0.55: cost 5.11
+[   265 s] triton_3mm:    removal_residue 0.65: cost 5.56
+[   266 s] triton_3mm:    removal_residue 0.8: cost 9.28
+[   266 s] triton_3mm: residue: {'removal_residue': 0.55}, cost 5.11
+[   275 s] triton_3mm: gains: {'gain.deep': 1.3387428211965124}
+[   295 s] triton_3mm: final: superficial.V 240 (real 239, +0.2 SD); superficial.cont_W 240 (real 239, +0.3 SD); superficial.cont_floor_level 0.187 (real 0.178, +0.6 SD); superficial.cont_floor_grain 0.0556 (real 0.0551, +0.1 SD); superficial.cont_black_share 0.00865 (real 0.0114, -0.6 SD); superficial.zone_mean_rel 0.0282 (real 0.0273, +0.1 SD); superficial.ring_mean_rel 0.05 (real 0.0446, +0.5 SD); superficial.ridge_gap_rel 0.174 (real 0.159, +1.0 SD); superficial.ridge_brightness_rel 0.494 (real 0.513, -0.8 SD); deep.cont_W 231 (real 215, +4.8 SD); deep.cont_floor_level 0.204 (real 0.241, -1.7 SD); deep.cont_floor_grain 0.0506 (real 0.0612, -2.1 SD); deep.cont_black_share 0.00148 (real 0.00031, +0.4 SD); deep.ridge_brightness_rel 0.628 (real 0.624, +0.2 SD); deep.ridge_gap_rel 0.186 (real 0.216, -2.6 SD); deep.pair_copy_of_wide_vessels 0.0599 (real -0.00482, +0.5 SD); deep.pair_correlation 0.0638 (real 0.269, -4.3 SD); all.ridge_brightness_rel 0.623
+[   296 s] triton_3mm: white x 0.7: W 250, share at 255 0.0065, cut for 15 mm/mm2 0.364558457247763, floor 0.204 / 0.0593
+[   298 s] triton_3mm: white x 0.85: W 250, share at 255 0.0065, cut for 15 mm/mm2 0.364558457247763, floor 0.204 / 0.0593
+[   299 s] triton_3mm: white x 1.0: W 240, share at 255 0.0032, cut for 15 mm/mm2 0.3568532074923956, floor 0.200 / 0.0556
+[   301 s] triton_3mm: white x 1.15: W 209, share at 255 0.0002, cut for 15 mm/mm2 0.3575988890546999, floor 0.201 / 0.0568
+[   302 s] triton_3mm: white x 1.3: W 185, share at 255 0.0000, cut for 15 mm/mm2 0.3550857125040563, floor 0.201 / 0.0561
+[   302 s] triton_3mm: done; peak memory 1000 MB
+=== 16:23:42 end, exit code 0
+=== 18:06:07 start (waited 60 s for the load; load 4.00 4.91 5.42): fit_vl.py triton_3mm
+[    30 s] triton_3mm: scene of eye 9001: {'occupancy': 22.32, 'beam_and_law': 7.19}, left out {'drawn_pieces': 6112, 'drawn_pieces_of': 16332, 'drawn_mm': 64.21206103017039, 'drawn_mm_of': 169.89336293634528, 'nerve_fibre_bed_pieces': 26882, 'nerve_fibre_bed_mm': 173.3499780145038}
+[    53 s] triton_3mm: scene of eye 9002: {'occupancy': 16.1, 'beam_and_law': 7.07}, left out {'drawn_pieces': 5727, 'drawn_pieces_of': 15295, 'drawn_mm': 59.86924803718229, 'drawn_mm_of': 159.1259668773626, 'nerve_fibre_bed_pieces': 31440, 'nerve_fibre_bed_mm': 202.0918377505484}
+[    77 s] triton_3mm: scene of eye 9003: {'occupancy': 16.94, 'beam_and_law': 6.58}, left out {'drawn_pieces': 5941, 'drawn_pieces_of': 15751, 'drawn_mm': 62.06758318860687, 'drawn_mm_of': 163.39170092594333, 'nerve_fibre_bed_pieces': 15921, 'nerve_fibre_bed_mm': 103.2120596340306}
+[    98 s] triton_3mm: scene of eye 9004: {'occupancy': 14.93, 'beam_and_law': 6.6}, left out {'drawn_pieces': 5912, 'drawn_pieces_of': 14467, 'drawn_mm': 62.15573158718969, 'drawn_mm_of': 150.7891714908281, 'nerve_fibre_bed_pieces': 33629, 'nerve_fibre_bed_mm': 217.09425681489353}
+[   116 s] triton_3mm: baseline: superficial.V 236 (real 239, -0.8 SD); superficial.cont_W 240 (real 239, +0.3 SD); superficial.cont_floor_level 0.187 (real 0.178, +0.6 SD); superficial.cont_floor_grain 0.0556 (real 0.0551, +0.1 SD); superficial.cont_black_share 0.00922 (real 0.0114, -0.5 SD); superficial.zone_mean_rel 0.025 (real 0.0273, -0.2 SD); superficial.ring_mean_rel 0.047 (real 0.0446, +0.2 SD); superficial.ridge_gap_rel 0.175 (real 0.159, +1.2 SD); superficial.ridge_brightness_rel 0.505 (real 0.513, -0.3 SD); deep.cont_W 238 (real 215, +6.8 SD); deep.cont_floor_level 0.201 (real 0.241, -1.8 SD); deep.cont_floor_grain 0.05 (real 0.0612, -2.3 SD); deep.cont_black_share 0.00166 (real 0.00031, +0.5 SD); deep.ridge_brightness_rel 0.647 (real 0.624, +1.3 SD); deep.ridge_gap_rel 0.193 (real 0.216, -2.0 SD); deep.pair_copy_of_wide_vessels 0.0649 (real -0.00482, +0.6 SD); deep.pair_correlation 0.0634 (real 0.269, -4.3 SD); all.ridge_brightness_rel 0.646
+[   116 s] triton_3mm: white: None -> None
+[   123 s] triton_3mm:    inner.cells_per_um 0, inner.scale_per_um 0: cost 1182.75
+[   123 s] triton_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.004: cost 1077.41
+[   124 s] triton_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.008: cost 1008.73
+[   124 s] triton_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.012: cost 970.71
+[   125 s] triton_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.016: cost 932.68
+[   126 s] triton_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.02: cost 927.54
+[   126 s] triton_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.024: cost 905.96
+[   127 s] triton_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.032: cost 901.15
+[   127 s] triton_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0: cost 401.63
+[   128 s] triton_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.004: cost 291.53
+[   129 s] triton_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.008: cost 230.00
+[   129 s] triton_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.012: cost 202.49
+[   130 s] triton_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.016: cost 189.26
+[   131 s] triton_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.02: cost 184.87
+[   131 s] triton_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.024: cost 190.00
+[   132 s] triton_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.032: cost 200.13
+[   132 s] triton_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0: cost 164.45
+[   133 s] triton_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.004: cost 88.76
+[   134 s] triton_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.008: cost 52.76
+[   134 s] triton_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.012: cost 45.91
+[   135 s] triton_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.016: cost 51.41
+[   136 s] triton_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.02: cost 69.01
+[   136 s] triton_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.024: cost 84.01
+[   137 s] triton_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.032: cost 90.00
+[   138 s] triton_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0: cost 74.20
+[   138 s] triton_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.004: cost 20.86
+[   139 s] triton_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.008: cost 6.07
+[   140 s] triton_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.012: cost 16.52
+[   140 s] triton_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.016: cost 40.94
+[   141 s] triton_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.02: cost 66.24
+[   141 s] triton_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.024: cost 82.07
+[   142 s] triton_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.032: cost 77.59
+[   143 s] triton_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0: cost 42.45
+[   143 s] triton_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.004: cost 6.67
+[   144 s] triton_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.008: cost 3.31
+[   145 s] triton_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.012: cost 22.60
+[   146 s] triton_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.016: cost 54.70
+[   146 s] triton_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.02: cost 83.11
+[   147 s] triton_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.024: cost 95.12
+[   148 s] triton_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.032: cost 83.64
+[   149 s] triton_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0: cost 34.12
+[   149 s] triton_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.004: cost 6.95
+[   150 s] triton_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.008: cost 12.45
+[   150 s] triton_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.012: cost 42.62
+[   151 s] triton_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.016: cost 79.20
+[   152 s] triton_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.02: cost 106.71
+[   152 s] triton_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.024: cost 112.80
+[   153 s] triton_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.032: cost 101.22
+[   153 s] triton_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0: cost 34.23
+[   154 s] triton_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.004: cost 14.22
+[   155 s] triton_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.008: cost 31.14
+[   155 s] triton_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.012: cost 71.00
+[   156 s] triton_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.016: cost 114.57
+[   157 s] triton_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.02: cost 139.08
+[   157 s] triton_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.024: cost 141.81
+[   158 s] triton_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.032: cost 123.72
+[   159 s] triton_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0: cost 48.12
+[   159 s] triton_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.004: cost 47.14
+[   160 s] triton_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.008: cost 88.64
+[   161 s] triton_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.012: cost 151.44
+[   161 s] triton_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.016: cost 201.91
+[   162 s] triton_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.02: cost 216.60
+[   163 s] triton_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.024: cost 207.21
+[   163 s] triton_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.032: cost 192.25
+[   164 s] triton_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0: cost 79.96
+[   164 s] triton_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.004: cost 109.04
+[   165 s] triton_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.008: cost 187.09
+[   166 s] triton_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.012: cost 272.72
+[   166 s] triton_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.016: cost 315.98
+[   167 s] triton_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.02: cost 314.70
+[   168 s] triton_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.024: cost 303.37
+[   168 s] triton_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.032: cost 287.01
+[   168 s] triton_3mm: inner: {'inner.cells_per_um': 0.07, 'inner.scale_per_um': 0.008}, cost 3.31; in the family of the specification: {'inner.cells_per_um': 0.1, 'inner.scale_per_um': 0.0}, cost 34.12
+[   189 s] triton_3mm: deep gain: [{'gain': 1.339, 'ridges_over_V': 0.6465528133036897}, {'gain': 1.2919958732785823, 'ridges_over_V': 0.6235508690527292}] -> {'gain.deep': 1.2926286959670885}
+[   190 s] triton_3mm:    outer.cells_per_um 0, outer.scale_per_um 0: cost 24.48
+[   191 s] triton_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.004: cost 13.34
+[   192 s] triton_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.008: cost 10.62
+[   193 s] triton_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.012: cost 14.62
+[   194 s] triton_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.016: cost 23.77
+[   195 s] triton_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.02: cost 38.21
+[   196 s] triton_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.024: cost 58.26
+[   197 s] triton_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.032: cost 120.63
+[   198 s] triton_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0: cost 23.75
+[   199 s] triton_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.004: cost 13.16
+[   200 s] triton_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.008: cost 10.92
+[   201 s] triton_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.012: cost 14.97
+[   202 s] triton_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.016: cost 24.57
+[   203 s] triton_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.02: cost 38.41
+[   204 s] triton_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.024: cost 60.21
+[   205 s] triton_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.032: cost 124.51
+[   206 s] triton_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0: cost 22.86
+[   207 s] triton_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.004: cost 12.97
+[   208 s] triton_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.008: cost 11.33
+[   209 s] triton_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.012: cost 15.60
+[   210 s] triton_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.016: cost 24.53
+[   211 s] triton_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.02: cost 40.19
+[   212 s] triton_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.024: cost 60.80
+[   214 s] triton_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.032: cost 128.62
+[   215 s] triton_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0: cost 21.95
+[   216 s] triton_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.004: cost 12.44
+[   217 s] triton_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.008: cost 11.59
+[   218 s] triton_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.012: cost 15.40
+[   219 s] triton_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.016: cost 25.93
+[   220 s] triton_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.02: cost 42.63
+[   221 s] triton_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.024: cost 64.31
+[   222 s] triton_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.032: cost 132.61
+[   223 s] triton_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0: cost 21.10
+[   224 s] triton_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.004: cost 12.31
+[   225 s] triton_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.008: cost 11.18
+[   226 s] triton_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.012: cost 15.60
+[   227 s] triton_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.016: cost 27.80
+[   228 s] triton_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.02: cost 43.40
+[   229 s] triton_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.024: cost 65.10
+[   230 s] triton_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.032: cost 135.32
+[   231 s] triton_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0: cost 20.07
+[   232 s] triton_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.004: cost 12.11
+[   233 s] triton_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.008: cost 11.49
+[   234 s] triton_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.012: cost 15.95
+[   236 s] triton_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.016: cost 27.53
+[   237 s] triton_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.02: cost 44.64
+[   238 s] triton_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.024: cost 67.74
+[   239 s] triton_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.032: cost 141.04
+[   240 s] triton_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0: cost 18.45
+[   241 s] triton_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.004: cost 11.76
+[   242 s] triton_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.008: cost 12.17
+[   243 s] triton_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.012: cost 17.67
+[   244 s] triton_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.016: cost 30.30
+[   245 s] triton_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.02: cost 49.12
+[   246 s] triton_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.024: cost 75.69
+[   247 s] triton_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.032: cost 150.02
+[   248 s] triton_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0: cost 16.36
+[   249 s] triton_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.004: cost 11.48
+[   250 s] triton_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.008: cost 14.01
+[   251 s] triton_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.012: cost 22.39
+[   252 s] triton_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.016: cost 38.64
+[   253 s] triton_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.02: cost 59.09
+[   254 s] triton_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.024: cost 87.80
+[   255 s] triton_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.032: cost 174.25
+[   256 s] triton_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0: cost 15.38
+[   257 s] triton_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.004: cost 13.72
+[   258 s] triton_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.008: cost 18.61
+[   259 s] triton_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.012: cost 30.25
+[   260 s] triton_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.016: cost 52.38
+[   261 s] triton_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.02: cost 80.24
+[   262 s] triton_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.024: cost 116.55
+[   263 s] triton_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.032: cost 219.19
+[   263 s] triton_3mm: outer: {'outer.cells_per_um': 0.0, 'outer.scale_per_um': 0.008}, cost 10.62
+[   264 s] triton_3mm:    removal_residue 0.1: cost 10.46
+[   265 s] triton_3mm:    removal_residue 0.18: cost 9.96
+[   266 s] triton_3mm:    removal_residue 0.26: cost 8.73
+[   267 s] triton_3mm:    removal_residue 0.33: cost 7.40
+[   268 s] triton_3mm:    removal_residue 0.4: cost 6.20
+[   269 s] triton_3mm:    removal_residue 0.48: cost 5.27
+[   270 s] triton_3mm:    removal_residue 0.55: cost 4.90
+[   271 s] triton_3mm:    removal_residue 0.65: cost 5.37
+[   272 s] triton_3mm:    removal_residue 0.8: cost 9.06
+[   272 s] triton_3mm: residue: {'removal_residue': 0.55}, cost 4.90
+[   283 s] triton_3mm: gains: {'gain.deep': 1.2884218082534096}
+[   304 s] triton_3mm: final: superficial.V 236 (real 239, -0.8 SD); superficial.cont_W 240 (real 239, +0.2 SD); superficial.cont_floor_level 0.187 (real 0.178, +0.6 SD); superficial.cont_floor_grain 0.0556 (real 0.0551, +0.1 SD); superficial.cont_black_share 0.00885 (real 0.0114, -0.6 SD); superficial.zone_mean_rel 0.0274 (real 0.0273, +0.0 SD); superficial.ring_mean_rel 0.047 (real 0.0446, +0.2 SD); superficial.ridge_gap_rel 0.176 (real 0.159, +1.2 SD); superficial.ridge_brightness_rel 0.504 (real 0.513, -0.4 SD); deep.cont_W 228 (real 215, +3.9 SD); deep.cont_floor_level 0.202 (real 0.241, -1.8 SD); deep.cont_floor_grain 0.052 (real 0.0612, -1.8 SD); deep.cont_black_share 0.0021 (real 0.00031, +0.6 SD); deep.ridge_brightness_rel 0.621 (real 0.624, -0.1 SD); deep.ridge_gap_rel 0.184 (real 0.216, -2.7 SD); deep.pair_copy_of_wide_vessels 0.0627 (real -0.00482, +0.5 SD); deep.pair_correlation 0.0708 (real 0.269, -4.2 SD); all.ridge_brightness_rel 0.641
+[   305 s] triton_3mm: white x 0.7: W 250, share at 255 0.0066, cut for 15 mm/mm2 0.3660147639950827, floor 0.203 / 0.0593
+[   307 s] triton_3mm: white x 0.85: W 250, share at 255 0.0066, cut for 15 mm/mm2 0.3660147639950827, floor 0.203 / 0.0593
+[   308 s] triton_3mm: white x 1.0: W 240, share at 255 0.0034, cut for 15 mm/mm2 0.3558554329832919, floor 0.199 / 0.0556
+[   310 s] triton_3mm: white x 1.15: W 209, share at 255 0.0003, cut for 15 mm/mm2 0.35591544243058704, floor 0.199 / 0.0568
+[   312 s] triton_3mm: white x 1.3: W 185, share at 255 0.0000, cut for 15 mm/mm2 0.35482156054312475, floor 0.199 / 0.0561
+[   312 s] triton_3mm: done; peak memory 1117 MB
+=== 18:11:21 end, exit code 0

@@ -1,0 +1,26 @@
+2001 4.5 s
+57 4.5 s
+1 4.7 s
+2 5.0 s
+3 4.5 s
+4 4.7 s
+5 5.0 s
+6 4.9 s
+mesh rebuilt_fovea3_2001 exit 0
+units rebuilt_fovea3_2001 exit 0
+growth rebuilt_fovea3_2001 exit 0
+mesh macula4_1 exit 0
+units macula4_1 exit 0
+mesh macula4_2 exit 0
+units macula4_2 exit 0
+mesh macula4_3 exit 0
+units macula4_3 exit 0
+mesh macula4_4 exit 0
+units macula4_4 exit 0
+mesh macula4_5 exit 0
+units macula4_5 exit 0
+mesh macula4_6 exit 0
+units macula4_6 exit 0
+mesh macula4_57 exit 0
+units macula4_57 exit 0
+finished

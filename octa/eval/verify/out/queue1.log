@@ -1,0 +1,12 @@
+== 05:43:11 null set again
+exit 0; 154 s; peak 77 MB; log /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/out/make_null_set_again.log
+exit 0; 7 s; peak 40 MB; log /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/out/compare_null_set.log
+== 05:45:53 development records scored again
+exit 0; 245 s; peak 724 MB; log /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/out/rescore_dev_records.log
+== 05:49:57 the described sequence from a clean start (shadow)
+cache check code determinism_check.json giarratano_shared_lines.json logs pilot_finetune.json runs runs_dev runs_superseded sheets simsets splits.json weights 
+selftest: exit 0; 5 s; peak 262 MB; log /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/out/sequence_clean_start/selftest.log | all checks passed
+report: exit 0; 1 s; peak 61 MB; log /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/out/sequence_clean_start/report.log |   Giarratano, k = 20: 'kreitner' minus 'nullcurves' on the same 3 draws: Dice -0.001 +- 0.001
+fill_protocol: exit 0; 1 s; peak 72 MB; log /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/out/sequence_clean_start/fill_protocol.log | protocol.md filled; 643 values
+check_protocol --data: exit 0; 8 s; peak 435 MB; log /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/out/sequence_clean_start/check_protocol.log | 159 checks passed, 0 failed
+== 05:50:12 end of queue 1

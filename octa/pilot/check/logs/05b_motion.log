@@ -1,0 +1,11 @@
+thin-volume instrument, 128 acquisitions (the same draw for every network):
+  clean (no noise, no artifact): 12
+  no motion event at all: 62; some scan line displaced by 1 px or more: 62; by 3 px or more: 43; by 10 px (99 um) or more: 12
+  scan lines displaced by 1 px or more (of 608 = 2 volumes x 304): median 0, mean 12.1, 90th percentile 31, largest 132
+  acquisitions with 20 lines or more displaced by 3 px or more: 19: ['e6001_a1', 'e6003_a3', 'e6006_a0', 'e6006_a3', 'e6007_a0', 'e6008_a0', 'e6008_a2', 'e6010_a0', 'e6011_a1', 'e6012_a1', 'e6014_a3', 'e6015_a2', 'e6016_a2', 'e6017_a2', 'e6021_a0', 'e6021_a2', 'e6022_a2', 'e6026_a3', 'e6029_a0']
+  largest displacement: median of those with motion 40 um, 90th percentile 124 um, largest 351 um
+  share of all scan lines displaced by 1 px or more: 0.0200; by 3 px or more: 0.0143
+  second volume misregistered as a whole (doubling): 4; blinks: 2; projection removal none: 36; defocus: 22; shadows: 20
+picture-plane instrument, 128 acquisitions:
+  first volume displaced (labels follow): 53, by 1 px or more 16, largest 1.75 px; second volume displaced (labels do not follow): 69, by 1 px or more 31, largest 1.50 px
+  volumes that differ by 1 px or more somewhere (first or second displaced by 1 px or more): 42; white lines in 40; blinks in 6

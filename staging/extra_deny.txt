@@ -1,0 +1,27 @@
+# Paths and patterns that stage.py leaves out whatever they are (--extra-deny). Relative to octa/.
+# Lines that start with # are ignored.
+
+# From the review for data derived from real pictures.
+# The label tables of the AROMA set, one record per scan (the set's own tables, copied whole).
+design/judging/panel_work/aroma_table.json
+# Output computed from the raw OCT volume (class statistics), outside the folder rawlaw.
+continuity/verify/work/mgh_look.log
+# Log of the check of the raw-volume work: two sentences hold class-averaged profiles of 7 and 9 values.
+rawlaw/verify/log.md
+# A progress log that names scan folders of AROMA.
+twigs/verify/work/measure_pictures.log
+
+# From the review for third-party text and code, secrets and personal details.
+# Scratch notes and scripts of the filling of the literature log: they hold identifiers of a private document.
+research/_scripts/log/*
+
+# Added before the final staging.
+# The checked inventory as it was before the licence of the raw volume was corrected (superseded; it repeats the wrong entry).
+data/_logs/inventory_checked_before_licence_correction.md
+# Whole copies of the package repository that a check made for itself (the package is on the development branch;
+# what the check changed is in macula/engine/variants/engine_study.patch).
+macula/engine_verify/head_check/repo/*
+macula/engine_verify/head_check/repo_unpatched/*
+# Printed output of fetches from literature services.
+continuity/reading/notes/*.out
+continuity/reading_check/notes/*.out

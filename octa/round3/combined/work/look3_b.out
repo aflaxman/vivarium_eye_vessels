@@ -1,0 +1,7 @@
+real scans: 36 15
+eye6001_3mm_fovea triton_3mm 41.8 s {'alignment_150um': 0.211, 'alignment_300um': 0.149, 'radial_cos2': 0.469, 'density_cv_300um': 0.07, 'lobule_wave_um': 272.736, 'bright_node_per_mm2': 25.326}
+eye6001_3mm_fovea plex_3mm 25.0 s {'alignment_150um': 0.302, 'alignment_300um': 0.215, 'radial_cos2': 0.502, 'density_cv_300um': 0.085, 'lobule_wave_um': 236.813, 'bright_node_per_mm2': 39.211}
+eye6002_3mm_fovea triton_3mm 26.8 s {'alignment_150um': 0.23, 'alignment_300um': 0.152, 'radial_cos2': 0.437, 'density_cv_300um': 0.097, 'lobule_wave_um': 298.568, 'bright_node_per_mm2': 24.673}
+eye6002_3mm_fovea plex_3mm 20.7 s {'alignment_150um': 0.306, 'alignment_300um': 0.198, 'radial_cos2': 0.462, 'density_cv_300um': 0.112, 'lobule_wave_um': 245.291, 'bright_node_per_mm2': 40.391}
+{"OCTAGON deep slab, 3 mm, healthy": {"scans": 36, "median": 39.098668400487, "q1": 37.56474735305554, "q3": 40.73049930200983, "n": 36}, "AROMA deep slab with projections removed, 3 mm (first 60 training folders, every quality grade)": {"scans": 15, "median": 52.717854566913644, "q1": 51.996590387515575, "q3": 54.94721657596223, "n": 15}}
+wrote sheets/look3_rendered_eyes_6001_6002.png

@@ -1,0 +1,1885 @@
+{
+ "rows": {
+  "triton_3mm/superficial/cut that leaves 15 mm/mm2 (W)": {
+   "real_median": 0.3409456409405168,
+   "real_sd": 0.0245376118686657,
+   "asis": [
+    0.40577067110453513,
+    0.4087208918123433
+   ],
+   "patched": [
+    0.3711359415464618,
+    0.3747164052163961
+   ],
+   "probe_lobules": 0.31513507740027313,
+   "sd_distance_asis": 2.701980163056823,
+   "sd_distance_patched": 1.3033270153625245,
+   "verdict": "better"
+  },
+  "triton_3mm/superficial/length of line at 0.4 W (mm/mm2)": {
+   "real_median": 11.434110897560773,
+   "real_sd": 1.6368925125890688,
+   "asis": [
+    15.336566895120395,
+    15.543965859815435
+   ],
+   "patched": [
+    13.251391329309985,
+    13.38916729610217
+   ],
+   "probe_lobules": 9.514276236896372,
+   "sd_distance_asis": 2.44741511681217,
+   "sd_distance_patched": 1.1522860546059666,
+   "verdict": "better"
+  },
+  "triton_3mm/superficial/rater's closed share": {
+   "real_median": 0.01763644427227961,
+   "real_sd": 0.017865998304543742,
+   "asis": [
+    0.36814427260008814,
+    0.3461683041773339
+   ],
+   "patched": [
+    0.1494301075268817,
+    0.15676965678058732
+   ],
+   "probe_lobules": 0.011128555305452046,
+   "sd_distance_asis": 19.003687245961707,
+   "sd_distance_patched": 7.582192473789913,
+   "verdict": "better"
+  },
+  "triton_3mm/superficial/closed share at the cut for 15 mm/mm2": {
+   "real_median": 0.1581629682993569,
+   "real_sd": 0.04461612022901201,
+   "asis": [
+    0.34842830524644197,
+    0.3248974195371934
+   ],
+   "patched": [
+    0.2947540682935425,
+    0.2891749250458209
+   ],
+   "probe_lobules": 0.15406950173532435,
+   "sd_distance_asis": 4.000793730522308,
+   "sd_distance_patched": 2.998950327449567,
+   "verdict": "better"
+  },
+  "triton_3mm/superficial/largest piece at 15 mm/mm2": {
+   "real_median": 0.09577853611114451,
+   "real_sd": 0.04479013885713328,
+   "asis": [
+    0.3494045365873193,
+    0.16562447049175905
+   ],
+   "patched": [
+    0.17507408276663364,
+    0.18903727357713046
+   ],
+   "probe_lobules": 0.07606170696493414,
+   "sd_distance_asis": 3.610972672897543,
+   "sd_distance_patched": 1.9262530606554937,
+   "verdict": "better"
+  },
+  "triton_3mm/superficial/free ends per mm at 0.4 W": {
+   "real_median": 35.800246922002415,
+   "real_sd": 4.777242900459364,
+   "asis": [
+    19.062265726635815,
+    21.857915616480362
+   ],
+   "patched": [
+    24.663199305229078,
+    26.989287378030625
+   ],
+   "probe_lobules": 38.48158253069386,
+   "sd_distance_asis": 3.211089862935223,
+   "sd_distance_patched": 2.087815877943635,
+   "verdict": "better"
+  },
+  "triton_3mm/superficial/tracer: free ends per mm": {
+   "real_median": 10.391956625251161,
+   "real_sd": 2.1510730019903614,
+   "asis": [
+    3.3059293531721585,
+    4.196773036043446
+   ],
+   "patched": [
+    5.880187753015542,
+    7.043168933041573
+   ],
+   "probe_lobules": 8.960301967870981,
+   "sd_distance_asis": 3.0871130010459376,
+   "sd_distance_patched": 1.8271245460223644,
+   "verdict": "better"
+  },
+  "triton_3mm/superficial/tracer: share of length in links": {
+   "real_median": 0.5893691214588422,
+   "real_sd": 0.05982092705141488,
+   "asis": [
+    0.8506110681394503,
+    0.7848138999744158
+   ],
+   "patched": [
+    0.7476274800777363,
+    0.7013723105449372
+   ],
+   "probe_lobules": 0.61624026571167,
+   "sd_distance_asis": 3.8171150775017955,
+   "sd_distance_patched": 2.2589214262151494,
+   "verdict": "better"
+  },
+  "triton_3mm/superficial/floor level (W)": {
+   "real_median": 0.17759089639558384,
+   "real_sd": 0.013767765118876903,
+   "asis": [
+    0.17061908593975497,
+    0.20044340427533988
+   ],
+   "patched": [
+    0.16806053046968444,
+    0.19221831396751965
+   ],
+   "probe_lobules": 0.14081148693771242,
+   "sd_distance_asis": 1.0831212647103108,
+   "sd_distance_patched": 0.8773313347971272,
+   "verdict": "same"
+  },
+  "triton_3mm/superficial/grain of the floor (W)": {
+   "real_median": 0.05513801652892562,
+   "real_sd": 0.003488185623459674,
+   "asis": [
+    0.043242499999999996,
+    0.04942
+   ],
+   "patched": [
+    0.043242499999999996,
+    0.04942
+   ],
+   "probe_lobules": 0.04342343096234309,
+   "sd_distance_asis": 2.524741364019165,
+   "sd_distance_patched": 2.524741364019165,
+   "verdict": "same"
+  },
+  "triton_3mm/superficial/alignment between strands (0.3 W)": {
+   "real_median": 0.09402295901323002,
+   "real_sd": 0.1276793445022999,
+   "asis": [
+    0.03696255540378653,
+    0.13182293898864847
+   ],
+   "patched": [
+    0.0994954656459418,
+    0.1369900790709499
+   ],
+   "probe_lobules": 0.15411335323742917,
+   "sd_distance_asis": 0.37147897318329826,
+   "sd_distance_patched": 0.18969249442520095,
+   "verdict": "same"
+  },
+  "triton_3mm/superficial/judge: capillary ridges over V": {
+   "real_median": 0.5128764825893011,
+   "real_sd": 0.02088763359627135,
+   "asis": [
+    0.5477207977207976,
+    0.538135593220339
+   ],
+   "patched": [
+    0.5206826401446655,
+    0.5127847512784751
+   ],
+   "probe_lobules": 0.45951842275371685,
+   "sd_distance_asis": 1.4387322883063098,
+   "sd_distance_patched": 0.1890565733497023,
+   "verdict": "better"
+  },
+  "triton_3mm/superficial/judge: dimmest tenth of ridges over V": {
+   "real_median": 0.39018677030040666,
+   "real_sd": 0.019155932627349694,
+   "asis": [
+    0.4273148148148148,
+    0.423728813559322
+   ],
+   "patched": [
+    0.4020253164556962,
+    0.39400278940027894
+   ],
+   "probe_lobules": 0.37573529411764706,
+   "sd_distance_asis": 1.8446005513828387,
+   "sd_distance_patched": 0.40860879915633014,
+   "verdict": "better"
+  },
+  "triton_3mm/superficial/judge: beading of ridges": {
+   "real_median": 0.15860285208357455,
+   "real_sd": 0.0076150906947528695,
+   "asis": [
+    0.13707089537876066,
+    0.13706713992083222
+   ],
+   "patched": [
+    0.1456868263197346,
+    0.1503069708577108
+   ],
+   "probe_lobules": 0.16644623823370555,
+   "sd_distance_asis": 2.8277843688212227,
+   "sd_distance_patched": 1.3927547182280864,
+   "verdict": "better"
+  },
+  "triton_3mm/superficial/judge: grain of wide vessels": {
+   "real_median": 0.06210671453370618,
+   "real_sd": 0.013242131362901305,
+   "asis": [
+    0.07213745924264217,
+    null
+   ],
+   "patched": [
+    0.08105118379747901,
+    null
+   ],
+   "probe_lobules": 0.07705295294085632,
+   "sd_distance_asis": 0.7574871774069377,
+   "sd_distance_patched": 1.4306208528369535,
+   "verdict": "worse"
+  },
+  "triton_3mm/superficial/judge: median grey over V": {
+   "real_median": 0.2619553941908714,
+   "real_sd": 0.015914396048311692,
+   "asis": [
+    0.2905982905982906,
+    0.3220338983050847
+   ],
+   "patched": [
+    0.270042194092827,
+    0.2928870292887029
+   ],
+   "probe_lobules": 0.21008403361344538,
+   "sd_distance_asis": 2.7874573515796333,
+   "sd_distance_patched": 1.2258848806243727,
+   "verdict": "better"
+  },
+  "triton_3mm/superficial/judge: skeleton (mm/mm2)": {
+   "real_median": 15.725019006684176,
+   "real_sd": 1.6528101223037692,
+   "asis": [
+    22.67669619284759,
+    24.32865378909871
+   ],
+   "patched": [
+    19.00656902965676,
+    19.801413680986272
+   ],
+   "probe_lobules": 12.882380795231727,
+   "sd_distance_asis": 4.705716572843883,
+   "sd_distance_patched": 2.225889289393632,
+   "verdict": "better"
+  },
+  "triton_3mm/superficial/judge: width of ridges (um)": {
+   "real_median": 20.03422721403409,
+   "real_sd": 0.9728257478831538,
+   "asis": [
+    19.413416080063875,
+    18.91511084994644
+   ],
+   "patched": [
+    19.327809573117733,
+    18.635732090083387
+   ],
+   "probe_lobules": 18.24627894393719,
+   "sd_distance_asis": 0.8942647241008499,
+   "sd_distance_patched": 1.081854982481344,
+   "verdict": "same"
+  },
+  "triton_3mm/superficial/judge: width of wide vessels (um)": {
+   "real_median": 42.54267069666167,
+   "real_sd": 7.711230332889486,
+   "asis": [
+    37.387096718888465,
+    null
+   ],
+   "patched": [
+    37.72156351963473,
+    null
+   ],
+   "probe_lobules": 36.270754412068804,
+   "sd_distance_asis": 0.66857994836232,
+   "sd_distance_patched": 0.6252059618118581,
+   "verdict": "same"
+  },
+  "triton_3mm/deep/cut that leaves 15 mm/mm2 (W)": {
+   "real_median": 0.4583946492167991,
+   "real_sd": 0.04073328883260751,
+   "asis": [
+    0.5304971601748344,
+    0.5221821014686937
+   ],
+   "patched": [
+    0.49601319226292157,
+    0.4885657821193904
+   ],
+   "probe_lobules": 0.4964498815150556,
+   "sd_distance_asis": 1.668045560577817,
+   "sd_distance_patched": 0.8321164076303019,
+   "verdict": "better"
+  },
+  "triton_3mm/deep/length of line at 0.4 W (mm/mm2)": {
+   "real_median": 17.718430940790334,
+   "real_sd": 2.063107292510223,
+   "asis": [
+    21.886340581333545,
+    22.891140532202755
+   ],
+   "patched": [
+    20.21583266511855,
+    20.86831911673422
+   ],
+   "probe_lobules": 20.270744870912704,
+   "sd_distance_asis": 2.2637259986102602,
+   "sd_distance_patched": 1.3686369877062803,
+   "verdict": "better"
+  },
+  "triton_3mm/deep/rater's closed share": {
+   "real_median": 0.19194017945302902,
+   "real_sd": 0.08990616406068551,
+   "asis": [
+    0.8246798918338015,
+    0.7972585887148602
+   ],
+   "patched": [
+    0.7912545919884724,
+    0.6862421387036566
+   ],
+   "probe_lobules": 0.7938919788246331,
+   "sd_distance_asis": 6.88527941647544,
+   "sd_distance_patched": 6.081987721375222,
+   "verdict": "better"
+  },
+  "triton_3mm/deep/closed share at the cut for 15 mm/mm2": {
+   "real_median": 0.06465608752397523,
+   "real_sd": 0.03701804315377661,
+   "asis": [
+    0.36125261793855196,
+    0.2587792511707762
+   ],
+   "patched": [
+    0.20253693745768386,
+    0.1288854329549459
+   ],
+   "probe_lobules": 0.21000591484830117,
+   "sd_distance_asis": 6.628114998176424,
+   "sd_distance_patched": 2.7298876189253654,
+   "verdict": "better"
+  },
+  "triton_3mm/deep/largest piece at 15 mm/mm2": {
+   "real_median": 0.078262565632587,
+   "real_sd": 0.05255958621082207,
+   "asis": [
+    0.10316371108268196,
+    0.07895111066650005
+   ],
+   "patched": [
+    0.0669826894046725,
+    0.08441649682506824
+   ],
+   "probe_lobules": 0.06261402791594711,
+   "sd_distance_asis": 0.24343504514442954,
+   "sd_distance_patched": 0.1658480277077039,
+   "verdict": "same"
+  },
+  "triton_3mm/deep/free ends per mm at 0.4 W": {
+   "real_median": 18.479306220026206,
+   "real_sd": 6.465362116307105,
+   "asis": [
+    4.806472762990797,
+    6.3937704152403185
+   ],
+   "patched": [
+    7.618047226141957,
+    9.701008755020197
+   ],
+   "probe_lobules": 7.66380087036883,
+   "sd_distance_asis": 1.9920283503419605,
+   "sd_distance_patched": 1.51882880692443,
+   "verdict": "better"
+  },
+  "triton_3mm/deep/tracer: free ends per mm": {
+   "real_median": 6.071583058481271,
+   "real_sd": 2.4381766175581254,
+   "asis": [
+    1.8409971807473453,
+    1.7653169630224395
+   ],
+   "patched": [
+    2.3702439774704183,
+    2.0053824642983584
+   ],
+   "probe_lobules": 2.283719169698015,
+   "sd_distance_asis": 1.7506631619128883,
+   "sd_distance_patched": 1.5928993041884485,
+   "verdict": "same"
+  },
+  "triton_3mm/deep/tracer: share of length in links": {
+   "real_median": 0.7676488876946161,
+   "real_sd": 0.07537354903550178,
+   "asis": [
+    0.9079489906414715,
+    0.9106258112844179
+   ],
+   "patched": [
+    0.8802056434870403,
+    0.8914959639599325
+   ],
+   "probe_lobules": 0.8787866606939544,
+   "sd_distance_asis": 1.879154094251489,
+   "sd_distance_patched": 1.568214811978614,
+   "verdict": "better"
+  },
+  "triton_3mm/deep/floor level (W)": {
+   "real_median": 0.24091735639007927,
+   "real_sd": 0.01899666158842509,
+   "asis": [
+    0.194525362388687,
+    0.21281445236529092
+   ],
+   "patched": [
+    0.18867507223706348,
+    0.20394892804850426
+   ],
+   "probe_lobules": 0.18174905856634274,
+   "sd_distance_asis": 1.9607365662493907,
+   "sd_distance_patched": 2.3480628972447466,
+   "verdict": "worse"
+  },
+  "triton_3mm/deep/grain of the floor (W)": {
+   "real_median": 0.06120825688073394,
+   "real_sd": 0.0045600383390374455,
+   "asis": [
+    0.04612533333333333,
+    0.05134545454545454
+   ],
+   "patched": [
+    0.047606422018348624,
+    0.04612533333333333
+   ],
+   "probe_lobules": 0.047389041095890407,
+   "sd_distance_asis": 2.7352539636701465,
+   "sd_distance_patched": 3.145232153447293,
+   "verdict": "worse"
+  },
+  "triton_3mm/deep/alignment between strands (0.3 W)": {
+   "real_median": 0.11471959668917081,
+   "real_sd": 0.10492696002644893,
+   "asis": [
+    -0.18183773909142067,
+    -0.15671129450532342
+   ],
+   "patched": [
+    -0.20155805109412256,
+    -0.15435977579128368
+   ],
+   "probe_lobules": -0.18876276821176297,
+   "sd_distance_asis": 2.7065885966386194,
+   "sd_distance_patched": 2.7893547097723834,
+   "verdict": "same"
+  },
+  "triton_3mm/deep/judge: capillary ridges over V": {
+   "real_median": 0.6238562857692493,
+   "real_sd": 0.0168346502307166,
+   "asis": [
+    0.6574621959237343,
+    0.6483050847457628
+   ],
+   "patched": [
+    0.6170886075949367,
+    0.6019127316198446
+   ],
+   "probe_lobules": 0.6150210084033614,
+   "sd_distance_asis": 1.724262409238282,
+   "sd_distance_patched": 0.852742169579821,
+   "verdict": "better"
+  },
+  "triton_3mm/deep/judge: dimmest tenth of ridges over V": {
+   "real_median": 0.496384254946792,
+   "real_sd": 0.024299664557276748,
+   "asis": [
+    0.5461741961741963,
+    0.5346650524616626
+   ],
+   "patched": [
+    0.4986814345991561,
+    0.4895397489539749
+   ],
+   "probe_lobules": 0.5078631452581033,
+   "sd_distance_asis": 1.812180133900271,
+   "sd_distance_patched": 0.188103124296908,
+   "verdict": "better"
+  },
+  "triton_3mm/deep/judge: beading of ridges": {
+   "real_median": 0.1740811511110515,
+   "real_sd": 0.010240177920932673,
+   "asis": [
+    0.14988005112819397,
+    0.1468623726750737
+   ],
+   "patched": [
+    0.16217170856479107,
+    0.15831417998255706
+   ],
+   "probe_lobules": 0.16120616737675017,
+   "sd_distance_asis": 2.510692627406614,
+   "sd_distance_patched": 1.3513639063916814,
+   "verdict": "better"
+  },
+  "triton_3mm/deep/judge: median grey over V": {
+   "real_median": 0.28690465592450815,
+   "real_sd": 0.021973768593882878,
+   "asis": [
+    0.29914529914529914,
+    0.3389830508474576
+   ],
+   "patched": [
+    0.2742616033755274,
+    0.301255230125523
+   ],
+   "probe_lobules": 0.27310924369747897,
+   "sd_distance_asis": 1.4635413554333547,
+   "sd_distance_patched": 0.6142238786821068,
+   "verdict": "better"
+  },
+  "triton_3mm/deep/judge: skeleton (mm/mm2)": {
+   "real_median": 20.741161042438492,
+   "real_sd": 2.4234456597317053,
+   "asis": [
+    25.693297547381285,
+    28.350557647586182
+   ],
+   "patched": [
+    24.07921535706059,
+    25.848623274852336
+   ],
+   "probe_lobules": 24.07009310777634,
+   "sd_distance_asis": 2.5916679954526285,
+   "sd_distance_patched": 1.7424604742263807,
+   "verdict": "better"
+  },
+  "triton_3mm/deep/judge: width of ridges (um)": {
+   "real_median": 18.88125751150409,
+   "real_sd": 0.6180078143909165,
+   "asis": [
+    18.88914677736361,
+    19.36077419804591
+   ],
+   "patched": [
+    18.880872668486937,
+    18.918833355169497
+   ],
+   "probe_lobules": 19.012124467989366,
+   "sd_distance_asis": 0.3943363991940054,
+   "sd_distance_patched": 0.030712141334306765,
+   "verdict": "better"
+  },
+  "angiovue_3mm/superficial/cut that leaves 15 mm/mm2 (W)": {
+   "real_median": 0.3263341578947234,
+   "real_sd": 0.04189702656148514,
+   "asis": [
+    0.42306388631086805,
+    0.42453406276743494
+   ],
+   "patched": [
+    0.3540483762945909,
+    0.3657710603406185
+   ],
+   "probe_lobules": 0.2946666649395877,
+   "sd_distance_asis": 2.3262943612811173,
+   "sd_distance_patched": 0.8013828946454744,
+   "verdict": "better"
+  },
+  "angiovue_3mm/superficial/length of line at 0.4 W (mm/mm2)": {
+   "real_median": 11.551153454457232,
+   "real_sd": 1.9159355076122844,
+   "asis": [
+    16.41048850198578,
+    16.609934926367515
+   ],
+   "patched": [
+    12.444267049718244,
+    12.920679489396488
+   ],
+   "probe_lobules": 9.093190183712085,
+   "sd_distance_asis": 2.5883221225434627,
+   "sd_distance_patched": 0.5904790691572024,
+   "verdict": "better"
+  },
+  "angiovue_3mm/superficial/rater's closed share": {
+   "real_median": 0.007894482003633626,
+   "real_sd": 0.005690075211232525,
+   "asis": [
+    0.49743117487398214,
+    0.47401057056057266
+   ],
+   "patched": [
+    0.10780718558192268,
+    0.12735348265729315
+   ],
+   "probe_lobules": 0.003655003651542474,
+   "sd_distance_asis": 83.97540857990558,
+   "sd_distance_patched": 19.27669636061195,
+   "verdict": "better"
+  },
+  "angiovue_3mm/superficial/closed share at the cut for 15 mm/mm2": {
+   "real_median": 0.08860332380985432,
+   "real_sd": 0.034694682097075734,
+   "asis": [
+    0.3774347774876401,
+    0.32741954075338964
+   ],
+   "patched": [
+    0.31824098994253625,
+    0.29773881892209764
+   ],
+   "probe_lobules": 0.15652278166795586,
+   "sd_distance_asis": 7.604157737271706,
+   "sd_distance_patched": 6.323348921561491,
+   "verdict": "better"
+  },
+  "angiovue_3mm/superficial/largest piece at 15 mm/mm2": {
+   "real_median": 0.10955618176427985,
+   "real_sd": 0.04229201431441992,
+   "asis": [
+    0.16104190444422312,
+    0.14843256086288806
+   ],
+   "patched": [
+    0.1089928734050203,
+    0.14431649599081606
+   ],
+   "probe_lobules": 0.08854703559132016,
+   "sd_distance_asis": 1.0683116333352505,
+   "sd_distance_patched": 0.4176157503776284,
+   "verdict": "better"
+  },
+  "angiovue_3mm/superficial/free ends per mm at 0.4 W": {
+   "real_median": 29.65070463264771,
+   "real_sd": 4.205303681833631,
+   "asis": [
+    16.28573493951775,
+    19.370611264818248
+   ],
+   "patched": [
+    27.945281022547526,
+    29.67709374087571
+   ],
+   "probe_lobules": 43.25798724328853,
+   "sd_distance_asis": 2.8113383538866694,
+   "sd_distance_patched": 0.20590816375632867,
+   "verdict": "better"
+  },
+  "angiovue_3mm/superficial/tracer: free ends per mm": {
+   "real_median": 10.089269707476284,
+   "real_sd": 4.345947111378664,
+   "asis": [
+    1.8930486354712686,
+    2.948447539520585
+   ],
+   "patched": [
+    6.0256546010278,
+    7.0443310202998966
+   ],
+   "probe_lobules": 8.879123184729748,
+   "sd_distance_asis": 1.7645225363885464,
+   "sd_distance_patched": 0.8178371263438851,
+   "verdict": "better"
+  },
+  "angiovue_3mm/superficial/tracer: share of length in links": {
+   "real_median": 0.5339002407924525,
+   "real_sd": 0.0997680883353008,
+   "asis": [
+    0.8748284874484014,
+    0.8246325068384774
+   ],
+   "patched": [
+    0.7082441033258393,
+    0.6794787149957344
+   ],
+   "probe_lobules": 0.5118391731022778,
+   "sd_distance_asis": 3.1656440613509993,
+   "sd_distance_patched": 1.6033299929606406,
+   "verdict": "better"
+  },
+  "angiovue_3mm/superficial/floor level (W)": {
+   "real_median": 0.1409518370452375,
+   "real_sd": 0.015948736447010423,
+   "asis": [
+    0.1327942176449673,
+    0.18134846998906867
+   ],
+   "patched": [
+    0.1224905485915897,
+    0.1610769632692169
+   ],
+   "probe_lobules": 0.09283216503451477,
+   "sd_distance_asis": 1.5221974639001208,
+   "sd_distance_patched": 1.209701307869445,
+   "verdict": "better"
+  },
+  "angiovue_3mm/superficial/grain of the floor (W)": {
+   "real_median": 0.04217423787940201,
+   "real_sd": 0.005702534641470851,
+   "asis": [
+    0.021910344827586206,
+    0.029213793103448273
+   ],
+   "patched": [
+    0.022926804123711342,
+    0.023409473684210525
+   ],
+   "probe_lobules": 0.023409473684210525,
+   "sd_distance_asis": 2.9131202102789873,
+   "sd_distance_patched": 3.3329212657862697,
+   "verdict": "worse"
+  },
+  "angiovue_3mm/superficial/alignment between strands (0.3 W)": {
+   "real_median": 0.18682628289543568,
+   "real_sd": 0.10514434968815731,
+   "asis": [
+    0.1183871818509869,
+    0.169400456449698
+   ],
+   "patched": [
+    0.03738500848379326,
+    0.13469856050483042
+   ],
+   "probe_lobules": 0.19336812891748018,
+   "sd_distance_asis": 0.4083192665361915,
+   "sd_distance_patched": 0.9585346117032048,
+   "verdict": "worse"
+  },
+  "angiovue_3mm/superficial/judge: capillary ridges over V": {
+   "real_median": 0.5632905981524696,
+   "real_sd": 0.049634435416791765,
+   "asis": [
+    0.5878947368421052,
+    0.5897631779984721
+   ],
+   "patched": [
+    0.525103519668737,
+    0.5316778765313476
+   ],
+   "probe_lobules": 0.45302795031055904,
+   "sd_distance_asis": 0.5145290573644604,
+   "sd_distance_patched": 0.7031388542926869,
+   "verdict": "same"
+  },
+  "angiovue_3mm/superficial/judge: dimmest tenth of ridges over V": {
+   "real_median": 0.4099786111015282,
+   "real_sd": 0.04402668703026793,
+   "asis": [
+    0.47510964912280707,
+    0.47578304048892284
+   ],
+   "patched": [
+    0.4060758082497213,
+    0.4078531965272296
+   ],
+   "probe_lobules": 0.3741106719367589,
+   "sd_distance_asis": 1.487001137726495,
+   "sd_distance_patched": 0.06846094758346455,
+   "verdict": "better"
+  },
+  "angiovue_3mm/superficial/judge: beading of ridges": {
+   "real_median": 0.17552532718165387,
+   "real_sd": 0.0068770894991439695,
+   "asis": [
+    0.15902909800447232,
+    0.1534810407330041
+   ],
+   "patched": [
+    0.18340789102137503,
+    0.16983669349250646
+   ],
+   "probe_lobules": 0.20369910848769457,
+   "sd_distance_asis": 2.802094958239869,
+   "sd_distance_patched": 0.9866963001250639,
+   "verdict": "better"
+  },
+  "angiovue_3mm/superficial/judge: grain of wide vessels": {
+   "real_median": 0.09869114090220699,
+   "real_sd": 0.02504810433960741,
+   "asis": [
+    0.11925344896136342,
+    null
+   ],
+   "patched": [
+    null,
+    null
+   ],
+   "probe_lobules": null,
+   "sd_distance_asis": 0.8209127437497218,
+   "sd_distance_patched": null,
+   "verdict": "-"
+  },
+  "angiovue_3mm/superficial/judge: median grey over V": {
+   "real_median": 0.23930094425830034,
+   "real_sd": 0.029747408299644073,
+   "asis": [
+    0.30526315789473685,
+    0.36363636363636365
+   ],
+   "patched": [
+    0.25,
+    0.287292817679558
+   ],
+   "probe_lobules": 0.15217391304347827,
+   "sd_distance_asis": 3.198558191988388,
+   "sd_distance_patched": 0.9864881096828115,
+   "verdict": "better"
+  },
+  "angiovue_3mm/superficial/judge: skeleton (mm/mm2)": {
+   "real_median": 14.0450895317488,
+   "real_sd": 2.9826178063512296,
+   "asis": [
+    24.522571629309,
+    27.695681774722978
+   ],
+   "patched": [
+    18.42659439453672,
+    20.061401481444324
+   ],
+   "probe_lobules": 12.27531203942689,
+   "sd_distance_asis": 4.044781448222381,
+   "sd_distance_patched": 1.7430689225991647,
+   "verdict": "better"
+  },
+  "angiovue_3mm/superficial/judge: width of ridges (um)": {
+   "real_median": 20.857123641344927,
+   "real_sd": 0.6833499476555528,
+   "asis": [
+    20.2578757257402,
+    20.213103058838975
+   ],
+   "patched": [
+    19.98173370079575,
+    19.910292972264344
+   ],
+   "probe_lobules": 18.549044023932836,
+   "sd_distance_asis": 0.9096865393610583,
+   "sd_distance_patched": 1.3332997360148058,
+   "verdict": "worse"
+  },
+  "angiovue_3mm/superficial/judge: width of wide vessels (um)": {
+   "real_median": 42.695248124651684,
+   "real_sd": 5.45030246876432,
+   "asis": [
+    42.27279852658397,
+    35.356460954491055
+   ],
+   "patched": [
+    39.93307297957983,
+    null
+   ],
+   "probe_lobules": 35.99773222898369,
+   "sd_distance_asis": 0.712000555263491,
+   "sd_distance_patched": 0.5067930011044112,
+   "verdict": "same"
+  },
+  "angiovue_3mm/deep/cut that leaves 15 mm/mm2 (W)": {
+   "real_median": 0.4234169870885376,
+   "real_sd": 0.037757469764932175,
+   "asis": [
+    0.5179272887505764,
+    0.5258194226937494
+   ],
+   "patched": [
+    0.46378230077528654,
+    0.46733637484111623
+   ],
+   "probe_lobules": 0.46405356146562554,
+   "sd_distance_asis": 2.6075997477211286,
+   "sd_distance_patched": 1.1161328071512924,
+   "verdict": "better"
+  },
+  "angiovue_3mm/deep/length of line at 0.4 W (mm/mm2)": {
+   "real_median": 16.05696759295146,
+   "real_sd": 1.817882149882997,
+   "asis": [
+    21.85003009355827,
+    22.89207088127263
+   ],
+   "patched": [
+    18.715160195973663,
+    19.117741913430596
+   ],
+   "probe_lobules": 18.74670761178799,
+   "sd_distance_asis": 3.4733180557773675,
+   "sd_distance_patched": 1.5729751578971791,
+   "verdict": "better"
+  },
+  "angiovue_3mm/deep/rater's closed share": {
+   "real_median": 0.04853549986846356,
+   "real_sd": 0.03790580030040158,
+   "asis": [
+    0.8222923961673894,
+    0.803498466496855
+   ],
+   "patched": [
+    0.6641537779306226,
+    0.5414438875612546
+   ],
+   "probe_lobules": 0.6640050668415933,
+   "sd_distance_asis": 20.164722164052577,
+   "sd_distance_patched": 14.622124542549312,
+   "verdict": "better"
+  },
+  "angiovue_3mm/deep/closed share at the cut for 15 mm/mm2": {
+   "real_median": 0.04170896090667993,
+   "real_sd": 0.01238047365550143,
+   "asis": [
+    0.34104679765089213,
+    0.23053911095392254
+   ],
+   "patched": [
+    0.13151202949754318,
+    0.12280126621707518
+   ],
+   "probe_lobules": 0.1309167018608172,
+   "sd_distance_asis": 19.71523870472156,
+   "sd_distance_patched": 6.901810813406111,
+   "verdict": "better"
+  },
+  "angiovue_3mm/deep/largest piece at 15 mm/mm2": {
+   "real_median": 0.039344780289096666,
+   "real_sd": 0.025970013457608375,
+   "asis": [
+    0.0832254800313285,
+    0.06127114406506301
+   ],
+   "patched": [
+    0.07007574416403098,
+    0.053142070225239486
+   ],
+   "probe_lobules": 0.06585499760839404,
+   "sd_distance_asis": 1.266981698442648,
+   "sd_distance_patched": 0.857301323385179,
+   "verdict": "better"
+  },
+  "angiovue_3mm/deep/free ends per mm at 0.4 W": {
+   "real_median": 24.835103424160806,
+   "real_sd": 5.868976538032464,
+   "asis": [
+    5.080448192605246,
+    5.505841854939705
+   ],
+   "patched": [
+    11.002292236974624,
+    12.617797025314658
+   ],
+   "probe_lobules": 11.14938155146927,
+   "sd_distance_asis": 3.329704638236575,
+   "sd_distance_patched": 2.219306672741059,
+   "verdict": "better"
+  },
+  "angiovue_3mm/deep/tracer: free ends per mm": {
+   "real_median": 8.498393423139852,
+   "real_sd": 1.6822371558635176,
+   "asis": [
+    2.4933752924930888,
+    1.7880734374962457
+   ],
+   "patched": [
+    3.4109109196948033,
+    2.781805037944145
+   ],
+   "probe_lobules": 3.22634149537364,
+   "sd_distance_asis": 3.779294159557246,
+   "sd_distance_patched": 3.2112210965566454,
+   "verdict": "better"
+  },
+  "angiovue_3mm/deep/tracer: share of length in links": {
+   "real_median": 0.6372774577648732,
+   "real_sd": 0.06336445791722164,
+   "asis": [
+    0.9188175244411556,
+    0.9305580689536445
+   ],
+   "patched": [
+    0.8773197789154747,
+    0.8890854387234546
+   ],
+   "probe_lobules": 0.88229576217465,
+   "sd_distance_asis": 4.535828891773923,
+   "sd_distance_patched": 3.8811213594830134,
+   "verdict": "better"
+  },
+  "angiovue_3mm/deep/floor level (W)": {
+   "real_median": 0.18994968842411583,
+   "real_sd": 0.014423363643527438,
+   "asis": [
+    0.21152382409092182,
+    0.2284898990370471
+   ],
+   "patched": [
+    0.20877198402111985,
+    0.21914111906484163
+   ],
+   "probe_lobules": 0.20397057306659996,
+   "sd_distance_asis": 2.083922577474288,
+   "sd_distance_patched": 1.664442754976792,
+   "verdict": "better"
+  },
+  "angiovue_3mm/deep/grain of the floor (W)": {
+   "real_median": 0.05241515151515151,
+   "real_sd": 0.0071318765763190494,
+   "asis": [
+    0.044478,
+    0.04382068965517241
+   ],
+   "patched": [
+    0.0499752808988764,
+    0.04834565217391305
+   ],
+   "probe_lobules": 0.0499752808988764,
+   "sd_distance_asis": 1.1589946347377071,
+   "sd_distance_patched": 0.45635744588791205,
+   "verdict": "better"
+  },
+  "angiovue_3mm/deep/alignment between strands (0.3 W)": {
+   "real_median": 0.06048378664303458,
+   "real_sd": 0.10381496951802288,
+   "asis": [
+    -0.23335816863042275,
+    -0.16991154700228409
+   ],
+   "patched": [
+    -0.23046026191695232,
+    -0.20490373552181357
+   ],
+   "probe_lobules": -0.23671422117272864,
+   "sd_distance_asis": 2.524863665387704,
+   "sd_distance_patched": 2.679438106602982,
+   "verdict": "same"
+  },
+  "angiovue_3mm/deep/judge: capillary ridges over V": {
+   "real_median": 0.6765232526947276,
+   "real_sd": 0.06648739706690786,
+   "asis": [
+    0.7143796992481203,
+    0.7256684491978609
+   ],
+   "patched": [
+    0.64607976342711,
+    0.649171270718232
+   ],
+   "probe_lobules": 0.6451086956521739,
+   "sd_distance_asis": 0.6542716882793155,
+   "sd_distance_patched": 0.4346347863938194,
+   "verdict": "same"
+  },
+  "angiovue_3mm/deep/judge: dimmest tenth of ridges over V": {
+   "real_median": 0.5288821138211381,
+   "real_sd": 0.06077910392397595,
+   "asis": [
+    0.5973684210526315,
+    0.6046345811051693
+   ],
+   "patched": [
+    0.5227667984189723,
+    0.5387314343115448
+   ],
+   "probe_lobules": 0.5227626811594204,
+   "sd_distance_asis": 1.1865819434911553,
+   "sd_distance_patched": 0.13133326144904536,
+   "verdict": "better"
+  },
+  "angiovue_3mm/deep/judge: beading of ridges": {
+   "real_median": 0.1894256509189514,
+   "real_sd": 0.008637293286953531,
+   "asis": [
+    0.16377358622896437,
+    0.16288369913404882
+   ],
+   "patched": [
+    0.186533387687675,
+    0.18265225562599652
+   ],
+   "probe_lobules": 0.18466882937222218,
+   "sd_distance_asis": 3.0214336100944763,
+   "sd_distance_patched": 0.5595305267004802,
+   "verdict": "better"
+  },
+  "angiovue_3mm/deep/judge: median grey over V": {
+   "real_median": 0.27791734397320333,
+   "real_sd": 0.03945261355793601,
+   "asis": [
+    0.32105263157894737,
+    0.37967914438502676
+   ],
+   "patched": [
+    0.2826086956521739,
+    0.32044198895027626
+   ],
+   "probe_lobules": 0.2826086956521739,
+   "sd_distance_asis": 1.8363433363519333,
+   "sd_distance_patched": 0.5983887048028766,
+   "verdict": "better"
+  },
+  "angiovue_3mm/deep/judge: skeleton (mm/mm2)": {
+   "real_median": 21.69094075890455,
+   "real_sd": 4.211960494114811,
+   "asis": [
+    25.961752882830186,
+    28.335784912706664
+   ],
+   "patched": [
+    23.50804209068862,
+    25.74497167840998
+   ],
+   "probe_lobules": 23.475072915856146,
+   "sd_distance_asis": 1.2957928134629615,
+   "sd_distance_patched": 0.696959558321235,
+   "verdict": "better"
+  },
+  "angiovue_3mm/deep/judge: width of ridges (um)": {
+   "real_median": 19.87119179179458,
+   "real_sd": 0.5339027882129723,
+   "asis": [
+    19.51916370404981,
+    19.565968339958676
+   ],
+   "patched": [
+    19.509973446870312,
+    19.34657221720201
+   ],
+   "probe_lobules": 19.56037996565569,
+   "sd_distance_asis": 0.6155161146288097,
+   "sd_distance_patched": 0.8295872760674552,
+   "verdict": "same"
+  },
+  "plex_3mm/superficial/cut that leaves 15 mm/mm2 (W)": {
+   "real_median": 0.30226329314819417,
+   "real_sd": 0.026310282484506044,
+   "asis": [
+    0.3126206735258146,
+    0.309895599795475
+   ],
+   "patched": [
+    0.2807711506283272,
+    0.2794358613856945
+   ],
+   "probe_lobules": 0.23915385496019573,
+   "sd_distance_asis": 0.3418755962710631,
+   "sd_distance_patched": 0.8422481649230898,
+   "verdict": "worse"
+  },
+  "plex_3mm/superficial/length of line at 0.4 W (mm/mm2)": {
+   "real_median": 10.295511475039984,
+   "real_sd": 1.1809372845071011,
+   "asis": [
+    10.91312475723102,
+    10.546839988896844
+   ],
+   "patched": [
+    9.567200608040267,
+    9.196445057007013
+   ],
+   "probe_lobules": 7.828807247348203,
+   "sd_distance_asis": 0.3679034473073546,
+   "sd_distance_patched": 0.7736978538176128,
+   "verdict": "worse"
+  },
+  "plex_3mm/superficial/rater's closed share": {
+   "real_median": 0.0020807339449541284,
+   "real_sd": 0.0031772946183353887,
+   "asis": [
+    0.036514686753409395,
+    0.04215439379057213
+   ],
+   "patched": [
+    0.01266293162588612,
+    0.02188399078494308
+   ],
+   "probe_lobules": 0.0023540137294789194,
+   "sd_distance_asis": 11.725008474837065,
+   "sd_distance_patched": 4.78165517695053,
+   "verdict": "better"
+  },
+  "plex_3mm/superficial/closed share at the cut for 15 mm/mm2": {
+   "real_median": 0.08923223697953872,
+   "real_sd": 0.031703214546392064,
+   "asis": [
+    0.3696944927960277,
+    0.2646556599364352
+   ],
+   "patched": [
+    0.26643065706622016,
+    0.27524629872454975
+   ],
+   "probe_lobules": 0.20047763382802974,
+   "sd_distance_asis": 7.189896754890221,
+   "sd_distance_patched": 5.728322616941494,
+   "verdict": "better"
+  },
+  "plex_3mm/superficial/largest piece at 15 mm/mm2": {
+   "real_median": 0.11582437220157574,
+   "real_sd": 0.052176414030788605,
+   "asis": [
+    0.16742105217859288,
+    0.13446033162782595
+   ],
+   "patched": [
+    0.12258089789801462,
+    0.14038055413747794
+   ],
+   "probe_lobules": 0.07942791389611226,
+   "sd_distance_asis": 0.6730305321655874,
+   "sd_distance_patched": 0.3000657309820475,
+   "verdict": "better"
+  },
+  "plex_3mm/superficial/free ends per mm at 0.4 W": {
+   "real_median": 32.41867438321467,
+   "real_sd": 2.9983281503473798,
+   "asis": [
+    26.78410384436308,
+    29.09519970900276
+   ],
+   "patched": [
+    30.735547513610893,
+    32.390675696228264
+   ],
+   "probe_lobules": 36.4690195618638,
+   "sd_distance_asis": 1.4938400274875923,
+   "sd_distance_patched": 0.28534661164288155,
+   "verdict": "better"
+  },
+  "plex_3mm/superficial/tracer: free ends per mm": {
+   "real_median": 13.790606938795975,
+   "real_sd": 2.955176394850266,
+   "asis": [
+    12.286807012235846,
+    13.336837030480316
+   ],
+   "patched": [
+    16.091391310102473,
+    17.995324116740886
+   ],
+   "probe_lobules": 20.85096733809764,
+   "sd_distance_asis": 0.33121031933780287,
+   "sd_distance_patched": 1.1006959788573014,
+   "verdict": "worse"
+  },
+  "plex_3mm/superficial/tracer: share of length in links": {
+   "real_median": 0.43870328145918686,
+   "real_sd": 0.07028906393802178,
+   "asis": [
+    0.5716792279043655,
+    0.545891499408578
+   ],
+   "patched": [
+    0.46187087648607605,
+    0.4546647060832907
+   ],
+   "probe_lobules": 0.27141983969804234,
+   "sd_distance_asis": 1.7084034908071715,
+   "sd_distance_patched": 0.2783435819083855,
+   "verdict": "better"
+  },
+  "plex_3mm/superficial/floor level (W)": {
+   "real_median": 0.072351943792932,
+   "real_sd": 0.015723664010920242,
+   "asis": [
+    0.061339264676240804,
+    0.07974859595508905
+   ],
+   "patched": [
+    0.05905738673966408,
+    0.07174940636305317
+   ],
+   "probe_lobules": 0.052999525378824304,
+   "sd_distance_asis": 0.585402081412538,
+   "sd_distance_patched": 0.44191654290930765,
+   "verdict": "same"
+  },
+  "plex_3mm/superficial/grain of the floor (W)": {
+   "real_median": 0.021383653846153847,
+   "real_sd": 0.010178705437491975,
+   "asis": [
+    0.014606896551724136,
+    0.03688059701492537
+   ],
+   "patched": [
+    0.02257766497461929,
+    0.03782142857142857
+   ],
+   "probe_lobules": 0.022239,
+   "sd_distance_asis": 1.0941322843059624,
+   "sd_distance_patched": 0.866111410828125,
+   "verdict": "same"
+  },
+  "plex_3mm/superficial/alignment between strands (0.3 W)": {
+   "real_median": -0.06715336514370207,
+   "real_sd": 0.13034237024210313,
+   "asis": [
+    0.06767921867855993,
+    0.052510392729328434
+   ],
+   "patched": [
+    0.11103872518817735,
+    0.11893807159504187
+   ],
+   "probe_lobules": -0.11685584519529996,
+   "sd_distance_asis": 0.9762609856740398,
+   "sd_distance_patched": 1.3974102450108457,
+   "verdict": "worse"
+  },
+  "plex_3mm/superficial/judge: capillary ridges over V": {
+   "real_median": 0.5139573070607553,
+   "real_sd": 0.0367304352845946,
+   "asis": [
+    0.5004035512510089,
+    0.5063025210084033
+   ],
+   "patched": [
+    0.47131642512077293,
+    0.48294243070362475
+   ],
+   "probe_lobules": 0.4262440758293839,
+   "sd_distance_asis": 0.28870528892144043,
+   "sd_distance_patched": 1.0026529460706581,
+   "verdict": "worse"
+  },
+  "plex_3mm/superficial/judge: dimmest tenth of ridges over V": {
+   "real_median": 0.38549522373051787,
+   "real_sd": 0.03196049491596844,
+   "asis": [
+    0.35351089588377727,
+    0.35049019607843135
+   ],
+   "patched": [
+    0.3362472203051913,
+    0.32754086709310587
+   ],
+   "probe_lobules": 0.3048973143759873,
+   "sd_distance_asis": 1.0480024742257228,
+   "sd_distance_patched": 1.6771073217826957,
+   "verdict": "worse"
+  },
+  "plex_3mm/superficial/judge: beading of ridges": {
+   "real_median": 0.17096606977261003,
+   "real_sd": 0.007248869451223481,
+   "asis": [
+    0.17997617788439657,
+    0.1833101674473883
+   ],
+   "patched": [
+    0.19082599711980916,
+    0.18637806300063464
+   ],
+   "probe_lobules": 0.20528175927857445,
+   "sd_distance_asis": 1.4729335333084657,
+   "sd_distance_patched": 2.432925631545928,
+   "verdict": "worse"
+  },
+  "plex_3mm/superficial/judge: grain of wide vessels": {
+   "real_median": 0.07567140783489046,
+   "real_sd": 0.01581473039315194,
+   "asis": [
+    null,
+    null
+   ],
+   "patched": [
+    null,
+    null
+   ],
+   "probe_lobules": null,
+   "sd_distance_asis": null,
+   "sd_distance_patched": null,
+   "verdict": "-"
+  },
+  "plex_3mm/superficial/judge: median grey over V": {
+   "real_median": 0.20502092050209206,
+   "real_sd": 0.02842955952932478,
+   "asis": [
+    0.18886198547215496,
+    0.2107843137254902
+   ],
+   "patched": [
+    0.15458937198067632,
+    0.1791044776119403
+   ],
+   "probe_lobules": 0.11374407582938388,
+   "sd_distance_asis": 0.38555518650794773,
+   "sd_distance_patched": 1.3427571984155329,
+   "verdict": "worse"
+  },
+  "plex_3mm/superficial/judge: skeleton (mm/mm2)": {
+   "real_median": 12.023246666415462,
+   "real_sd": 2.006094403448626,
+   "asis": [
+    12.848263020444087,
+    12.377538794204522
+   ],
+   "patched": [
+    10.215309598512121,
+    10.030377820534332
+   ],
+   "probe_lobules": 7.635136760265648,
+   "sd_distance_asis": 0.29393145202697485,
+   "sd_distance_patched": 0.9473148190959013,
+   "verdict": "worse"
+  },
+  "plex_3mm/superficial/judge: width of ridges (um)": {
+   "real_median": 22.42905289760565,
+   "real_sd": 0.9081547192674888,
+   "asis": [
+    20.703644019448454,
+    20.90048640638421
+   ],
+   "patched": [
+    20.404202488854718,
+    20.522357749149414
+   ],
+   "probe_lobules": 19.430968488767867,
+   "sd_distance_asis": 1.7915313879573682,
+   "sd_distance_patched": 2.164579159142798,
+   "verdict": "worse"
+  },
+  "plex_3mm/superficial/judge: width of wide vessels (um)": {
+   "real_median": 43.95693319343785,
+   "real_sd": 6.91884756919232,
+   "asis": [
+    null,
+    null
+   ],
+   "patched": [
+    null,
+    null
+   ],
+   "probe_lobules": 38.39688275187905,
+   "sd_distance_asis": null,
+   "sd_distance_patched": null,
+   "verdict": "-"
+  },
+  "plex_3mm/deep/cut that leaves 15 mm/mm2 (W)": {
+   "real_median": 0.2599186947047284,
+   "real_sd": 0.03414020255673068,
+   "asis": [
+    0.28380951815689526,
+    0.25411311829907085
+   ],
+   "patched": [
+    0.22651664725699366,
+    0.2114627647401473
+   ],
+   "probe_lobules": 0.2260433436880433,
+   "sd_distance_asis": 0.4349183313789364,
+   "sd_distance_patched": 1.1988502012589506,
+   "verdict": "worse"
+  },
+  "plex_3mm/deep/length of line at 0.4 W (mm/mm2)": {
+   "real_median": 10.080467487902206,
+   "real_sd": 1.2537651828669802,
+   "asis": [
+    10.825265621432457,
+    9.510839072289862
+   ],
+   "patched": [
+    9.338567183258863,
+    8.323189164446168
+   ],
+   "probe_lobules": 9.358340014637006,
+   "sd_distance_asis": 0.5241916776381128,
+   "sd_distance_patched": 0.9966693373892066,
+   "verdict": "worse"
+  },
+  "plex_3mm/deep/rater's closed share": {
+   "real_median": 0.0007651827415198262,
+   "real_sd": 0.0008410520232383542,
+   "asis": [
+    0.062088425729493295,
+    0.007474724834357245
+   ],
+   "patched": [
+    0.0040751114841293115,
+    0.0008644702718278743
+   ],
+   "probe_lobules": 0.005181923616355594,
+   "sd_distance_asis": 40.44505167400946,
+   "sd_distance_patched": 2.0267570725237776,
+   "verdict": "better"
+  },
+  "plex_3mm/deep/closed share at the cut for 15 mm/mm2": {
+   "real_median": 0.05595118479659528,
+   "real_sd": 0.04023735006497656,
+   "asis": [
+    0.5490179236280313,
+    0.44467680078841537
+   ],
+   "patched": [
+    0.5416758759012708,
+    0.3629200035277752
+   ],
+   "probe_lobules": 0.5439646931288658,
+   "sd_distance_asis": 10.957386028146853,
+   "sd_distance_patched": 9.850220113349769,
+   "verdict": "better"
+  },
+  "plex_3mm/deep/largest piece at 15 mm/mm2": {
+   "real_median": 0.05989804820969645,
+   "real_sd": 0.0304323114022138,
+   "asis": [
+    0.42462465170094277,
+    0.35483305274645355
+   ],
+   "patched": [
+    0.7350355523079946,
+    0.48862777598017365
+   ],
+   "probe_lobules": 0.747188620307702,
+   "sd_distance_asis": 10.838177871366291,
+   "sd_distance_patched": 18.13643428656021,
+   "verdict": "worse"
+  },
+  "plex_3mm/deep/free ends per mm at 0.4 W": {
+   "real_median": 31.221753682594333,
+   "real_sd": 3.6066262394722783,
+   "asis": [
+    22.18174878960003,
+    30.519344848594322
+   ],
+   "patched": [
+    29.65212432084863,
+    37.760183425248194
+   ],
+   "probe_lobules": 29.505773936030938,
+   "sd_distance_asis": 1.3506270237222897,
+   "sd_distance_patched": 1.1240503681337848,
+   "verdict": "same"
+  },
+  "plex_3mm/deep/tracer: free ends per mm": {
+   "real_median": 16.09522790659808,
+   "real_sd": 3.1288482679081127,
+   "asis": [
+    4.029305173971422,
+    7.009105091556814
+   ],
+   "patched": [
+    7.695406447423048,
+    11.475373399907104
+   ],
+   "probe_lobules": 7.548678752090831,
+   "sd_distance_asis": 3.380164798117515,
+   "sd_distance_patched": 2.0805860257600015,
+   "verdict": "better"
+  },
+  "plex_3mm/deep/tracer: share of length in links": {
+   "real_median": 0.27292998785740663,
+   "real_sd": 0.07177854376227845,
+   "asis": [
+    0.7351463921690978,
+    0.5729814314191175
+   ],
+   "patched": [
+    0.5538405055809044,
+    0.3445498180817973
+   ],
+   "probe_lobules": 0.5622188358280485,
+   "sd_distance_asis": 5.309858684218628,
+   "sd_distance_patched": 2.455680552084093,
+   "verdict": "better"
+  },
+  "plex_3mm/deep/floor level (W)": {
+   "real_median": 0.05168371844001171,
+   "real_sd": 0.012947962848652109,
+   "asis": [
+    0.02253434943616731,
+    0.02147094193285083
+   ],
+   "patched": [
+    0.02903474694016575,
+    0.02756508002776511
+   ],
+   "probe_lobules": 0.02869279723548205,
+   "sd_distance_asis": 2.292335335098097,
+   "sd_distance_patched": 1.8059833218073027,
+   "verdict": "better"
+  },
+  "plex_3mm/deep/grain of the floor (W)": {
+   "real_median": 0.02030958904109589,
+   "real_sd": 0.010868243649910334,
+   "asis": [
+    0.0,
+    0.0
+   ],
+   "patched": [
+    0.010901470588235294,
+    0.010440845070422535
+   ],
+   "probe_lobules": 0.010901470588235294,
+   "sd_distance_asis": 1.8687093973333446,
+   "sd_distance_patched": 0.8868434976470643,
+   "verdict": "better"
+  },
+  "plex_3mm/deep/alignment between strands (0.3 W)": {
+   "real_median": 0.20900493100719866,
+   "real_sd": 0.08044787672056437,
+   "asis": [
+    -0.17849632019840136,
+    0.13893931535586476
+   ],
+   "patched": [
+    -0.17804396148130383,
+    0.01588161033879656
+   ],
+   "probe_lobules": -0.18341604290482236,
+   "sd_distance_asis": 2.8438716191745623,
+   "sd_distance_patched": 3.6058889109785475,
+   "verdict": "worse"
+  },
+  "plex_3mm/deep/judge: capillary ridges over V": {
+   "real_median": 0.3823643410852713,
+   "real_sd": 0.02973511858658077,
+   "asis": [
+    0.423728813559322,
+    0.42031910803537104
+   ],
+   "patched": [
+    0.38283413848631237,
+    0.38287728026533996
+   ],
+   "probe_lobules": 0.3756714060031595,
+   "sd_distance_asis": 1.3337636302541371,
+   "sd_distance_patched": 0.0165248471810914,
+   "verdict": "better"
+  },
+  "plex_3mm/deep/judge: dimmest tenth of ridges over V": {
+   "real_median": 0.2835115864527629,
+   "real_sd": 0.022116109504903683,
+   "asis": [
+    0.32566585956416466,
+    0.32290552584670235
+   ],
+   "patched": [
+    0.2968599033816425,
+    0.28938640132669985
+   ],
+   "probe_lobules": 0.2921208530805687,
+   "sd_distance_asis": 1.8436382874496966,
+   "sd_distance_patched": 0.4345956914021032,
+   "verdict": "better"
+  },
+  "plex_3mm/deep/judge: beading of ridges": {
+   "real_median": 0.21520134395585713,
+   "real_sd": 0.009939661181102405,
+   "asis": [
+    0.2292984788145719,
+    0.23595285040259312
+   ],
+   "patched": [
+    0.2460526331966887,
+    0.24629862046625792
+   ],
+   "probe_lobules": 0.2464676679666022,
+   "sd_distance_asis": 1.7530095176536848,
+   "sd_distance_patched": 3.116231258919113,
+   "verdict": "worse"
+  },
+  "plex_3mm/deep/judge: median grey over V": {
+   "real_median": 0.09251101321585903,
+   "real_sd": 0.017252610060158564,
+   "asis": [
+    0.0387409200968523,
+    0.0392156862745098
+   ],
+   "patched": [
+    0.043478260869565216,
+    0.04477611940298507
+   ],
+   "probe_lobules": 0.04265402843601896,
+   "sd_distance_asis": 3.102876019542168,
+   "sd_distance_patched": 2.8044349759759886,
+   "verdict": "better"
+  },
+  "plex_3mm/deep/judge: skeleton (mm/mm2)": {
+   "real_median": 2.9183342135704304,
+   "real_sd": 1.084578806219991,
+   "asis": [
+    5.687858502487377,
+    5.578430412071557
+   ],
+   "patched": [
+    3.5055096981968403,
+    3.7256947229094743
+   ],
+   "probe_lobules": 3.2770866584149028,
+   "sd_distance_asis": 2.503100953236198,
+   "sd_distance_patched": 0.6428928843012043,
+   "verdict": "better"
+  },
+  "plex_3mm/deep/judge: width of ridges (um)": {
+   "real_median": 21.284235977538767,
+   "real_sd": 0.7049040454764174,
+   "asis": [
+    16.925792676387527,
+    17.101503405496807
+   ],
+   "patched": [
+    16.821682491769145,
+    17.068581466536912
+   ],
+   "probe_lobules": 16.832896428411345,
+   "sd_distance_asis": 6.058396123560725,
+   "sd_distance_patched": 6.155595256164412,
+   "verdict": "same"
+  }
+ },
+ "tally": {
+  "triton_3mm/superficial": {
+   "better": [
+    "cut that leaves 15 mm/mm2 (W)",
+    "length of line at 0.4 W (mm/mm2)",
+    "rater's closed share",
+    "closed share at the cut for 15 mm/mm2",
+    "largest piece at 15 mm/mm2",
+    "free ends per mm at 0.4 W",
+    "tracer: free ends per mm",
+    "tracer: share of length in links",
+    "judge: capillary ridges over V",
+    "judge: dimmest tenth of ridges over V",
+    "judge: beading of ridges",
+    "judge: median grey over V",
+    "judge: skeleton (mm/mm2)"
+   ],
+   "same": [
+    "floor level (W)",
+    "grain of the floor (W)",
+    "alignment between strands (0.3 W)",
+    "judge: width of ridges (um)",
+    "judge: width of wide vessels (um)"
+   ],
+   "worse": [
+    "judge: grain of wide vessels"
+   ]
+  },
+  "triton_3mm/deep": {
+   "better": [
+    "cut that leaves 15 mm/mm2 (W)",
+    "length of line at 0.4 W (mm/mm2)",
+    "rater's closed share",
+    "closed share at the cut for 15 mm/mm2",
+    "free ends per mm at 0.4 W",
+    "tracer: share of length in links",
+    "judge: capillary ridges over V",
+    "judge: dimmest tenth of ridges over V",
+    "judge: beading of ridges",
+    "judge: median grey over V",
+    "judge: skeleton (mm/mm2)",
+    "judge: width of ridges (um)"
+   ],
+   "same": [
+    "largest piece at 15 mm/mm2",
+    "tracer: free ends per mm",
+    "alignment between strands (0.3 W)"
+   ],
+   "worse": [
+    "floor level (W)",
+    "grain of the floor (W)"
+   ]
+  },
+  "angiovue_3mm/superficial": {
+   "better": [
+    "cut that leaves 15 mm/mm2 (W)",
+    "length of line at 0.4 W (mm/mm2)",
+    "rater's closed share",
+    "closed share at the cut for 15 mm/mm2",
+    "largest piece at 15 mm/mm2",
+    "free ends per mm at 0.4 W",
+    "tracer: free ends per mm",
+    "tracer: share of length in links",
+    "floor level (W)",
+    "judge: dimmest tenth of ridges over V",
+    "judge: beading of ridges",
+    "judge: median grey over V",
+    "judge: skeleton (mm/mm2)"
+   ],
+   "worse": [
+    "grain of the floor (W)",
+    "alignment between strands (0.3 W)",
+    "judge: width of ridges (um)"
+   ],
+   "same": [
+    "judge: capillary ridges over V",
+    "judge: width of wide vessels (um)"
+   ]
+  },
+  "angiovue_3mm/deep": {
+   "better": [
+    "cut that leaves 15 mm/mm2 (W)",
+    "length of line at 0.4 W (mm/mm2)",
+    "rater's closed share",
+    "closed share at the cut for 15 mm/mm2",
+    "largest piece at 15 mm/mm2",
+    "free ends per mm at 0.4 W",
+    "tracer: free ends per mm",
+    "tracer: share of length in links",
+    "floor level (W)",
+    "grain of the floor (W)",
+    "judge: dimmest tenth of ridges over V",
+    "judge: beading of ridges",
+    "judge: median grey over V",
+    "judge: skeleton (mm/mm2)"
+   ],
+   "same": [
+    "alignment between strands (0.3 W)",
+    "judge: capillary ridges over V",
+    "judge: width of ridges (um)"
+   ]
+  },
+  "plex_3mm/superficial": {
+   "worse": [
+    "cut that leaves 15 mm/mm2 (W)",
+    "length of line at 0.4 W (mm/mm2)",
+    "tracer: free ends per mm",
+    "alignment between strands (0.3 W)",
+    "judge: capillary ridges over V",
+    "judge: dimmest tenth of ridges over V",
+    "judge: beading of ridges",
+    "judge: median grey over V",
+    "judge: skeleton (mm/mm2)",
+    "judge: width of ridges (um)"
+   ],
+   "better": [
+    "rater's closed share",
+    "closed share at the cut for 15 mm/mm2",
+    "largest piece at 15 mm/mm2",
+    "free ends per mm at 0.4 W",
+    "tracer: share of length in links"
+   ],
+   "same": [
+    "floor level (W)",
+    "grain of the floor (W)"
+   ]
+  },
+  "plex_3mm/deep": {
+   "worse": [
+    "cut that leaves 15 mm/mm2 (W)",
+    "length of line at 0.4 W (mm/mm2)",
+    "largest piece at 15 mm/mm2",
+    "alignment between strands (0.3 W)",
+    "judge: beading of ridges"
+   ],
+   "better": [
+    "rater's closed share",
+    "closed share at the cut for 15 mm/mm2",
+    "tracer: free ends per mm",
+    "tracer: share of length in links",
+    "floor level (W)",
+    "grain of the floor (W)",
+    "judge: capillary ridges over V",
+    "judge: dimmest tenth of ridges over V",
+    "judge: median grey over V",
+    "judge: skeleton (mm/mm2)"
+   ],
+   "same": [
+    "free ends per mm at 0.4 W",
+    "judge: width of ridges (um)"
+   ]
+  }
+ }
+}

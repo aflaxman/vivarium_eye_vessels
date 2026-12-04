@@ -1,0 +1,174 @@
+{
+ "seed": 4242,
+ "rows": 61733,
+ "caliber": 0.9629466730294448,
+ "pathways_a": {
+  "count_within_3_2_mm": 447,
+  "without_a_site_on_main_course": 0,
+  "arterial": 223,
+  "venous": 224,
+  "site_names_used_by_an_arterial_and_a_venous_pathway": 22,
+  "same_name_and_type_twice": 0
+ },
+ "lattice": {
+  "cells": 517,
+  "feeding": 260,
+  "bed1_exists": 513,
+  "bed2_exists": 511
+ },
+ "feeding_ties": {
+  "cells": 260,
+  "no_arterial_piece_within_reach": 0,
+  "share_failed": 0.0,
+  "on_pathway_vessel": 189,
+  "on_kept_vessel": 71,
+  "length_um_median_p90_max": [
+   77.05753163074797,
+   167.13052509321287,
+   292.9579101733356
+  ],
+  "share_of_cells_on_I_pathways": 0.2076923076923077,
+  "cells_per_pathway_a_mean_max": [
+   1.1595092024539877,
+   3
+  ],
+  "arterial_pathways_a_without_any_feeding_cell": 0.3228699551569507,
+  "I_cells_with_an_I_cell_among_4_nearest_feeding_cells": 0.7777777777777778,
+  "expected_if_independent": 0.605928080249291
+ },
+ "draining_ties_bed1": {
+  "places": 256,
+  "tied": 255,
+  "no_venous_piece_within_reach": 1,
+  "kind_widened": 1,
+  "on_kept_vein": 92,
+  "length_um_median_p90_max": [
+   79.63324301672907,
+   181.56304559255136,
+   286.85382455370967
+  ]
+ },
+ "draining_ties_bed2": {
+  "places": 255,
+  "tied": 254,
+  "no_venous_piece_within_reach": 1,
+  "kind_widened": 4,
+  "on_kept_vein": 113,
+  "length_um_median_p90_max": [
+   87.775056133853,
+   199.25814543868682,
+   284.4803841391591
+  ]
+ },
+ "collecting_venules": {
+  "venous_pathways_a_per_mm2_ring": 10.982621804002138,
+  "with_D_by_hash": 0.2542372881355932,
+  "given_one_by_kind_or_cover": 0.3389830508474576,
+  "feet_per_mm2_ring_0_5_to_1_4": 3.722922645424453,
+  "dropped_as_nearer_than_0_25": 22
+ },
+ "E6_feeding": {
+  "node_table_parts_with_a_tie_per_mm2": 4.467507174509344,
+  "ties_on_vessels_of_20_um_or_more_per_mm2": 1.3030229258985586
+ },
+ "E6_draining": {
+  "node_table_parts_with_a_tie_per_mm2": 5.58438396813668,
+  "ties_on_vessels_of_20_um_or_more_per_mm2": 2.0476074549834493
+ },
+ "demand": {
+  "blood_flow_ul_min": 44.97409085708988,
+  "pl_s_per_mm2_of_demand": 1302.5959999136585,
+  "per_feeding_cell_pl_s": {
+   "within 0.75 mm": 351.40034578368665,
+   "0.75 to 1.5 mm": 464.98395324907125,
+   "1.5 to 3 mm": 332.6996853584736
+  },
+  "per_area_ul_min_mm2": {
+   "within 0.75 mm": 0.1686721659761696,
+   "0.75 to 1.5 mm": 0.2231922975595542
+  }
+ },
+ "pressure": {
+  "arterial_tree_at_feeding_roots_mmHg_p5_median_p95": [
+   37.52070980172781,
+   48.426817455061254,
+   55.028747568381974
+  ],
+  "feeding_roots_below_30_mmHg": 0.0,
+  "feeding_roots_below_18_mmHg": 0.0,
+  "venous_tree_at_draining_roots_bed1_mmHg_p5_median_p95": [
+   21.81968136560312,
+   27.533545669159572,
+   33.52811668123365
+  ],
+  "bed1_difference_to_the_nearest_draining_root_mmHg_median_p75_p90": [
+   1.92578928158661,
+   3.671305045073776,
+   5.0852952343619995
+  ],
+  "bed1_range_over_a_root_and_its_4_nearest_mmHg_median_p90": [
+   5.361521646730722,
+   7.965326865790436
+  ],
+  "bed1_arterial_root_less_venous_root_for_neighbours_mmHg_p5_median_p95": [
+   5.901775291713334,
+   20.60896318458003,
+   31.14140968091512
+  ],
+  "bed1_share_of_neighbours_with_less_than_15_mmHg": 0.24313725490196078,
+  "bed1_share_negative": 0.0,
+  "venous_tree_at_draining_roots_bed2_mmHg_p5_median_p95": [
+   21.75388132877157,
+   27.20945835469258,
+   33.211084202066466
+  ],
+  "bed2_difference_to_the_nearest_draining_root_mmHg_median_p75_p90": [
+   1.6027265218778517,
+   3.131642916358391,
+   4.54727625971183
+  ],
+  "bed2_range_over_a_root_and_its_4_nearest_mmHg_median_p90": [
+   4.907451016822403,
+   7.8718587232120285
+  ],
+  "bed2_arterial_root_less_venous_root_for_neighbours_mmHg_p5_median_p95": [
+   6.466637502182881,
+   20.872600176477647,
+   31.25394608484404
+  ],
+  "bed2_share_of_neighbours_with_less_than_15_mmHg": 0.23622047244094488,
+  "bed2_share_negative": 0.0
+ },
+ "ties_as_vessels": {
+  "feeding_arterioles_mm_per_mm2": 0.6806092624821816,
+  "draining_bed1_mm_per_mm2": 0.7312355978838753,
+  "draining_bed2_mm_per_mm2": 0.7964513967232497,
+  "feeding_ties_through_the_avascular_zone": 0,
+  "draining_ties_bed1_through_the_avascular_zone": 0
+ },
+ "tips": {
+  "arterial": {
+   "tips": 206,
+   "per_mm2": 7.285759617095653,
+   "without_a_tie_within_30_um": 0.6310679611650486,
+   "of_these_no_place_within_reach": 0.0,
+   "extra_tie_length_um_median_p90": [
+    160.81358336720575,
+    215.94257897569295
+   ],
+   "extra_ties_mm_per_mm2": 0.7296986024950485
+  },
+  "venous": {
+   "tips": 213,
+   "per_mm2": 7.533333973016379,
+   "without_a_tie_within_30_um": 0.5352112676056338,
+   "of_these_no_place_within_reach": 0.0,
+   "extra_tie_length_um_median_p90": [
+    157.51057981145644,
+    209.05905729585237
+   ],
+   "extra_ties_mm_per_mm2": 0.6200416255604391
+  }
+ },
+ "seconds": 0.5
+}

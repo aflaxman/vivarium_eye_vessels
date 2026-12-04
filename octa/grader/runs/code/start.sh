@@ -1,0 +1,6 @@
+#!/bin/bash
+# The harness's check of every set of the list, and, only if every set passes without a warning, the queue.
+# Started with setsid, so that the queue leads a session of its own (see run_queue.py, AUTOGROUP_NICE).
+cd /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/runs
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/runs/code/run_queue.py --check-sets >> /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/runs/logs/check_sets.out 2>&1 || { echo "check failed or warned: the queue is NOT started" >> /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/runs/logs/check_sets.out; exit 1; }
+exec /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/runs/code/run_queue.py >> /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/runs/logs/queue.out 2>&1

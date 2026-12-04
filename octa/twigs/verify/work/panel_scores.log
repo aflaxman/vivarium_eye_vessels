@@ -1,0 +1,106 @@
+== Scores by group and rater: mean (SD) [range]; 8 tiles per group
+  rater_1 real    p_real  93.2 (1.4) [91 to 95]  vessels   8.9 (0.4) [8 to 9]  bed   8.4 (0.5) [8 to 9]
+  rater_1 T0      p_real   6.0 (2.0) [3 to 9]  vessels   3.1 (0.8) [2 to 4]  bed   3.4 (0.7) [2 to 4]
+  rater_1 rule A  p_real   6.5 (2.9) [3 to 12]  vessels   3.1 (0.8) [2 to 4]  bed   3.6 (0.7) [3 to 5]
+  rater_1 rule B  p_real   8.5 (3.1) [5 to 15]  vessels   3.9 (0.8) [3 to 5]  bed   3.6 (0.7) [3 to 5]
+  rater_2 real    p_real  93.4 (1.4) [92 to 96]  vessels   8.9 (0.4) [8 to 9]  bed   8.8 (0.5) [8 to 9]
+  rater_2 T0      p_real   6.8 (2.1) [4 to 10]  vessels   2.8 (0.7) [2 to 4]  bed   3.5 (0.5) [3 to 4]
+  rater_2 rule A  p_real   6.8 (4.1) [3 to 15]  vessels   2.6 (0.7) [2 to 4]  bed   3.4 (0.7) [2 to 4]
+  rater_2 rule B  p_real   9.2 (5.6) [4 to 20]  vessels   3.5 (0.8) [2 to 4]  bed   3.2 (0.9) [2 to 4]
+== Simulated groups by design (mean of 4 tiles): p_real / vessels / bed
+  rater_1 T0      lobules  7.25 / 3.00 / 4.00
+  rater_1 T0      fitted   4.75 / 3.25 / 2.75
+  rater_1 rule A  lobules  8.25 / 3.25 / 4.00
+  rater_1 rule A  fitted   4.75 / 3.00 / 3.25
+  rater_1 rule B  lobules  10.50 / 4.00 / 4.25
+  rater_1 rule B  fitted   6.50 / 3.75 / 3.00
+  rater_2 T0      lobules  8.50 / 2.50 / 4.00
+  rater_2 T0      fitted   5.00 / 3.00 / 3.00
+  rater_2 rule A  lobules  9.50 / 2.50 / 4.00
+  rater_2 rule A  fitted   4.00 / 2.75 / 2.75
+  rater_2 rule B  lobules  13.00 / 3.25 / 4.00
+  rater_2 rule B  fitted   5.50 / 3.75 / 2.50
+== Differences between simulated groups (mean of the first minus mean of the second), exact permutation p within design
+  rater_1 rule A - T0      p_real    +0.50   p = 0.717
+  rater_1 rule A - T0      vessels   +0.00   p = 1.000
+  rater_1 rule A - T0      bed       +0.25   p = 0.653
+  rater_1 rule B - T0      p_real    +2.50   p = 0.023
+  rater_1 rule B - T0      vessels   +0.75   p = 0.180
+  rater_1 rule B - T0      bed       +0.25   p = 0.500
+  rater_1 rule B - rule A  p_real    +2.00   p = 0.135
+  rater_1 rule B - rule A  vessels   +0.75   p = 0.177
+  rater_1 rule B - rule A  bed       +0.00   p = 1.000
+  rater_2 rule A - T0      p_real    +0.00   p = 1.000
+  rater_2 rule A - T0      vessels   -0.12   p = 1.000
+  rater_2 rule A - T0      bed       -0.12   p = 1.000
+  rater_2 rule B - T0      p_real    +2.50   p = 0.176
+  rater_2 rule B - T0      vessels   +0.75   p = 0.110
+  rater_2 rule B - T0      bed       -0.25   p = 0.429
+  rater_2 rule B - rule A  p_real    +2.50   p = 0.204
+  rater_2 rule B - rule A  vessels   +0.88   p = 0.077
+  rater_2 rule B - rule A  bed       -0.12   p = 1.000
+== Mean of the two raters per tile
+  pooled rule A - T0      p_real    +0.25   p = 0.874
+  pooled rule A - T0      vessels   -0.06   p = 1.000
+  pooled rule A - T0      bed       +0.06   p = 1.000
+  pooled rule B - T0      p_real    +2.50   p = 0.036
+  pooled rule B - T0      vessels   +0.75   p = 0.089
+  pooled rule B - T0      bed       +0.00   p = 1.000
+  pooled rule B - rule A  p_real    +2.25   p = 0.142
+  pooled rule B - rule A  vessels   +0.81   p = 0.058
+  pooled rule B - rule A  bed       -0.06   p = 1.000
+  pooled lobules - fitted p_real    +4.42  (9.50 against 5.08; 12 tiles each)
+  pooled lobules - fitted vessels   -0.17  (3.08 against 3.25; 12 tiles each)
+  pooled lobules - fitted bed       +1.17  (4.04 against 2.88; 12 tiles each)
+  agreement of the two raters on the 24 simulated tiles, p_real: r = 0.86, rank r = 0.73
+  agreement of the two raters on the 24 simulated tiles, vessels: r = 0.64, rank r = 0.51
+  agreement of the two raters on the 24 simulated tiles, bed: r = 0.69, rank r = 0.64
+  lowest p_real of a real tile 91, highest of a simulated tile 20
+== Words of the reasons, tiles of a group (of 8) in which a rater uses a word of the family
+  spokes, radial, from every side                         real: 0, 1   T0: 3, 0   rule A: 2, 2   rule B: 5, 1
+  too many, crowded, count of vessels                     real: 0, 0   T0: 2, 3   rule A: 0, 2   rule B: 2, 1
+  straight                                                real: 0, 0   T0: 3, 0   rule A: 1, 0   rule B: 0, 1
+  wavy, knobbly, tortuous, worm, wiry, root               real: 1, 0   T0: 3, 5   rule A: 3, 3   rule B: 3, 0
+  loop, ring of vessels, parallel pair, rejoin, hairpin   real: 0, 0   T0: 2, 3   rule A: 4, 4   rule B: 1, 1
+  wide vessel at or round the zone                        real: 1, 0   T0: 2, 2   rule A: 2, 1   rule B: 1, 1
+  taper, thin out (as a merit or its lack)                real: 5, 3   T0: 0, 1   rule A: 0, 1   rule B: 1, 2
+  closed mesh, honeycomb, foam, polygon                   real: 0, 0   T0: 4, 4   rule A: 4, 4   rule B: 3, 4
+  web, tangle, felt, filament, haze                       real: 0, 2   T0: 1, 4   rule A: 3, 4   rule B: 1, 4
+  no scan texture, clean                                  real: 0, 0   T0: 1, 1   rule A: 1, 1   rule B: 3, 2
+  scan lines, grain, motion (present)                     real: 8, 8   T0: 0, 1   rule A: 2, 1   rule B: 0, 1
+== The files, by group: mean (SD)
+  mean                     real: 75.08 (1.59) [71.89 to 76.76]   T0: 75.18 (2.52) [71.02 to 77.62]   rule A: 75.04 (6.54) [67.25 to 88.7]   rule B: 74.92 (6.3) [67.86 to 84.48]
+  sd                       real: 53.57 (0.972) [52.67 to 55.66]   T0: 55.51 (1.06) [53.98 to 56.7]   rule A: 55.09 (1.04) [53.01 to 56.24]   rule B: 54.15 (0.801) [53.07 to 55.37]
+  median                   real: 64 (1.85) [60 to 66]   T0: 62.12 (4.02) [56 to 67]   rule A: 61.81 (10.4) [48.5 to 83]   rule B: 62.62 (9.88) [52 to 78]
+  p01                      real: 0 (0) [0 to 0]   T0: 0.25 (0.463) [0 to 1]   rule A: 0.75 (1.75) [0 to 5]   rule B: 0.25 (0.463) [0 to 1]
+  p99                      real: 238.8 (1.98) [236 to 243]   T0: 239.5 (0.535) [239 to 240]   rule A: 239.2 (0.463) [239 to 240]   rule B: 239.3 (0.462) [239 to 240]
+  share_0                  real: 0.01691 (0.00263) [0.01364 to 0.02131]   T0: 0.01229 (0.00285) [0.009531 to 0.01839]   rule A: 0.01274 (0.00499) [0.004346 to 0.02069]   rule B: 0.01204 (0.00214) [0.009629 to 0.01599]
+  share_255                real: 0.002026 (0.000432) [0.001514 to 0.002881]   T0: 0.003016 (0.000212) [0.002754 to 0.003311]   rule A: 0.003152 (0.000195) [0.002861 to 0.003535]   rule B: 0.003242 (0.000117) [0.003076 to 0.003418]
+  max                      real: 255 (0) [255 to 255]   T0: 255 (0) [255 to 255]   rule A: 255 (0) [255 to 255]   rule B: 255 (0) [255 to 255]
+  min                      real: 0 (0) [0 to 0]   T0: 0 (0) [0 to 0]   rule A: 0 (0) [0 to 0]   rule B: 0 (0) [0 to 0]
+  empty_levels             real: 0 (0) [0 to 0]   T0: 0 (0) [0 to 0]   rule A: 0 (0) [0 to 0]   rule B: 0 (0) [0 to 0]
+  odd_over_even            real: 0.9741 (0.00873) [0.9662 to 0.9883]   T0: 0.989 (0.00971) [0.973 to 1.006]   rule A: 0.9816 (0.0104) [0.9706 to 1.001]   rule B: 0.9857 (0.00745) [0.9772 to 0.997]
+  laplacian_sd             real: 90.32 (6.79) [74.64 to 96.31]   T0: 83.22 (1.9) [79.96 to 85.93]   rule A: 83.84 (4.59) [77.11 to 91.14]   rule B: 84.59 (4.97) [77.39 to 92.59]
+  row_mean_sd              real: 14.26 (1.71) [11.69 to 17.09]   T0: 10.37 (1.38) [8.242 to 12.39]   rule A: 10.36 (2.2) [7.111 to 14.8]   rule B: 10.31 (1.26) [8.708 to 12.44]
+  col_mean_sd              real: 10.8 (1.99) [8.926 to 15.32]   T0: 9.613 (0.962) [7.972 to 11.24]   rule A: 10.19 (1.16) [8.907 to 11.6]   rule B: 9.455 (0.855) [8.771 to 11.2]
+  row_step_sd              real: 7.493 (1.95) [6.038 to 12.12]   T0: 3.732 (0.216) [3.491 to 4.186]   rule A: 3.563 (0.258) [3.25 to 3.937]   rule B: 3.914 (0.203) [3.558 to 4.252]
+  col_step_sd              real: 4.679 (0.274) [4.249 to 5.183]   T0: 3.476 (0.223) [3.13 to 3.733]   rule A: 3.825 (0.426) [3.232 to 4.456]   rule B: 3.418 (0.261) [2.923 to 3.738]
+  border_cols_over_next    real: 0.5754 (0.0232) [0.5528 to 0.6236]   T0: 0.9853 (0.0221) [0.9614 to 1.03]   rule A: 1.01 (0.0254) [0.9637 to 1.045]   rule B: 1.005 (0.0199) [0.9683 to 1.025]
+  border_rows_over_next    real: 0.9949 (0.0644) [0.9116 to 1.08]   T0: 1.004 (0.0205) [0.9727 to 1.036]   rule A: 1.012 (0.0327) [0.9454 to 1.046]   rule B: 1.015 (0.0277) [0.9843 to 1.06]
+  border_col_step          real: 1.519 (0.19) [1.297 to 1.925]   T0: 0.9787 (0.0776) [0.8658 to 1.098]   rule A: 0.9652 (0.0598) [0.8472 to 1.023]   rule B: 0.986 (0.0454) [0.9347 to 1.058]
+  border_row_step          real: 1.064 (0.093) [0.9494 to 1.167]   T0: 1.031 (0.079) [0.9634 to 1.191]   rule A: 1.061 (0.0758) [0.9677 to 1.17]   rule B: 1.076 (0.0869) [0.9643 to 1.192]
+  blockiness_rows          real: 1.002 (0.0275) [0.964 to 1.054]   T0: 1.022 (0.0137) [1.009 to 1.041]   rule A: 1.029 (0.0174) [1.001 to 1.057]   rule B: 1.028 (0.00959) [1.017 to 1.044]
+  blockiness_cols          real: 1.026 (0.0161) [1.006 to 1.053]   T0: 1.032 (0.0143) [1.008 to 1.05]   rule A: 1.036 (0.0186) [0.9972 to 1.056]   rule B: 1.041 (0.0117) [1.029 to 1.06]
+  bytes                    real: 9.058e+04 (1.53e+03) [8.702e+04 to 9.183e+04]   T0: 8.953e+04 (368) [8.894e+04 to 9.01e+04]   rule A: 8.957e+04 (1.05e+03) [8.801e+04 to 9.137e+04]   rule B: 8.962e+04 (1.15e+03) [8.806e+04 to 9.14e+04]
+  mode         the same in every group: True
+  size         the same in every group: True
+  chunks       the same in every group: False  {"real": "8 kinds", "T0": "8 kinds", "rule A": "8 kinds", "rule B": "8 kinds"}
+  info_keys    the same in every group: True
+  zlib_header  the same in every group: True
+  filters      the same in every group: False  {"real": "8 kinds", "T0": "5 kinds", "rule A": "3 kinds", "rule B": "4 kinds"}
+== Which file statistic separates two groups (AUC; 0.5 = none, 1 or 0 = fully)
+  real against T0: row_step_sd 1.00, col_step_sd 1.00, border_cols_over_next 0.00, border_col_step 1.00, row_mean_sd 0.98, share_255 0.05
+  rule A against T0: border_cols_over_next 0.77, col_step_sd 0.75, odd_over_even 0.30, share_255 0.70, row_step_sd 0.31, border_rows_over_next 0.67
+  rule B against T0: sd 0.16, share_255 0.82, row_step_sd 0.80, border_cols_over_next 0.73, blockiness_rows 0.72, blockiness_cols 0.70
+  rule B against rule A: row_step_sd 0.86, sd 0.20, col_step_sd 0.22, col_mean_sd 0.28, share_255 0.71, odd_over_even 0.62
+  order of the groups along the tile numbers: 24 runs in 32 tiles (random order of four groups of 8: about 24.6 expected)

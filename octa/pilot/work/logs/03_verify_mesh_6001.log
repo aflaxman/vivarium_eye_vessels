@@ -1,0 +1,23 @@
+01:02:22 verify mesh 6001 acquisition 1 {'strengths': {'noise': 1.007504372454786, 'speckle': 0.7218649043357108, 'line_noise': 2.803852958858585, 'replica': 0.3845432411887581, 'motion': 2.4288334204040893, 'blink': 1.8134780374160668, 'signal_offset': 250.0, 'vignetting': 66.65028914545968, 'tilt': -15.676625787522045, 'shadows': 0.0, 'defocus_um': 0.0, 'doubling_um': 0.0}, 'preset': {'beam_fwhm_um': 9.978275214015545, 'export_smooth_px': 0.649765542300688, 'display_hi': 1.5400573277113327, 'display_gamma': 0.8457857338732703, 'display_lo': 0.01831920243274222, 'removal': 'residual', 'removal_residual': 0.09143331215706843}, 'clean': False}
+01:05:57   (1) superficial picture: kept lumen, first render identical True, second identical True
+01:05:57   (1) superficial decorrelation: kept lumen, first render identical True, second identical True
+01:05:57   (1) superficial signal: kept lumen, first render identical True, second identical True
+01:05:57   (1) deep_complex picture: kept lumen, first render identical True, second identical True
+01:05:57   (1) deep_complex decorrelation: kept lumen, first render identical True, second identical True
+01:05:57   (1) deep_complex signal: kept lumen, first render identical True, second identical True
+01:05:57   (1) seconds: prototype alone 65.8, with the memo first 62.9, again 23.2; peak 1908 MB
+01:06:04   (2) giarratano_all: identical to labels.make True; fraction 0.6268
+01:06:04   (2) rose_thick: identical to labels.make True; fraction 0.1160
+01:06:04   (2) octa500_large: identical to labels.make True; fraction 0.0889
+01:06:05   (2) rose_thin: the chosen segments drawn by the prototype's centre_lines give labels.make's lines: True; fraction 0.1433, 14.8 mm/mm2; labels.make 6.1 s, the part used 0.9 s
+01:06:05   (3) superficial: 43118 segments by the prototype's rule, 0 differ from label_rules
+01:06:05   (3) deep_complex: 62267 segments by the prototype's rule, 0 differ from label_rules
+01:06:05   (3) below both slabs: 0 segments; by bed in the superficial slab: {0: 2206, 1: 40266, 2: 0, 3: 0, 4: 646} in the deep complex: {0: 0, 1: 0, 2: 33988, 3: 28104, 4: 175}
+01:06:06   fractions {'all': 0.6268, 'large': 0.0563, 'thick': 0.116, 'thin': 0.1682, 'thick_or_thin': 0.2435, 'thin_off_thick': 0.1276, 'thin_mm_per_mm2': 19.8715, 'deep_thin': 0.0352, 'deep_thin_grown': 0.0878, 'deep_thin_mm_per_mm2': 4.4436}
+01:06:06   info {'ring': {'deep_segments': 66079, 'directions_with_vessels': 36, 'edge_radius_mm_median': 0.42193455300461874, 'traced_segments': 4983, 'edge_radius_mm_min': 0.36009391392577333, 'edge_radius_mm_max': 0.5357980398907197}, 'segments_in_superficial_slab': 43118, 'segments_seen': 38995, 'thin_lines_of_capillary_policy_mm_per_mm2': 16.276827875222565, 'large_vessels_mm_per_mm2': 2.453231223329868, 'large_lumen_outside_superficial_slab_mm_per_mm2': 0.0, 'ring_vessels_mm_per_mm2_of_image': 3.9691241082243938, 'prototype_octa500_large_fraction': 0.08893481648199446}
+01:07:13   (4) svc all: grey under the label 58.9; highest at shift (rows, columns) (0, 0): 58.9; at (0,-1) 53.5 (0,1) 55.3 (-1,0) 53.5 (1,0) 55.2
+01:07:13   (4) svc large: grey under the label 136.2; highest at shift (rows, columns) (0, 0): 136.2; at (0,-1) 121.3 (0,1) 124.3 (-1,0) 122.8 (1,0) 125.2
+01:07:13   (4) svc thick: grey under the label 120.5; highest at shift (rows, columns) (0, 0): 120.5; at (0,-1) 106.9 (0,1) 111.8 (-1,0) 108.3 (1,0) 112.6
+01:07:13   (4) svc thin: grey under the label 81.7; highest at shift (rows, columns) (0, 0): 81.7; at (0,-1) 68.2 (0,1) 70.0 (-1,0) 68.0 (1,0) 69.8
+01:07:13   (4) dvc thin: grey under the label 52.9; highest at shift (rows, columns) (0, 0): 52.9; at (0,-1) 43.3 (0,1) 44.2 (-1,0) 42.1 (1,0) 43.6
+exit 0

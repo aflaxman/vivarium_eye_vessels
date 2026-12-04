@@ -1,0 +1,17 @@
+{"counts": {"nodes": 232349, "segments": 242943}, "seconds": {"eye": 0.01, "trees": 0.04, "meshes": 6.68, "wiring": 0.68, "crop": 0.07, "flow": 0.44, "network": 7.93, "eye_from_cache": 0.01}, "peak_memory_mb": 469.5, "wiring": {"svp_feeds": 290, "svp_drains": 385, "rpc_feeds": 110, "rpc_drains": 117, "rpc_sheet_links": 23, "rpc_svp_links": 235, "icp_dives": 534, "collecting_venules": 101, "icp_venules": 138, "dcp_feeders_from_icp": 450, "dcp_feeders_from_svp": 0, "svp_icp_links": 1192, "svp_cross_strands_removed_share": 0.06732611935109976, "icp_cross_strands_removed_share": 0.04414164813264118, "dcp_cross_strands_removed_share": 0.08741822418489714, "rpc0_cross_strands_removed_share": 0.0, "rpc1_cross_strands_removed_share": 0.0}, "flow": {"nodes_solved": 230143, "pieces": 1882, "arterial_inflow_mm3_per_s": 0.06425000582335391, "arterial_inflow_not_delivered_share": 0.0, "venous_outflow_mm3_per_s": -0.06425000582339022, "largest_residual_over_inflow": 1.1851668103725447e-13, "segments_not_solved": 2480, "demand_mm2": 50.54124234400001, "demand_without_a_port_in_reach_share": 0.0}, "crossings": {"places": 234, "artery_on_top": 173}}
+ bed  kind  mm_per_mm2
+   0     1        0.18
+   0     2        0.22
+   0     3        3.46
+   1     1        4.69
+   1     2        5.75
+   1     3       22.65
+   2     1        0.65
+   2     2        1.35
+   2     3       21.40
+   3     1        0.29
+   3     2        0.98
+   3     3       17.54
+   4     1        2.07
+   4     2        0.98
+   4     3        1.88

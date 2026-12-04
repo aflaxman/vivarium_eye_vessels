@@ -1,0 +1,168 @@
+[
+ [
+  "The same window in eight eyes",
+  "Capillary length per area at 2 mm nasal, superficial / intermediate / deep; nerve fibre bed (mm/mm2, eight eyes)",
+  "26.9 / 23.6 / 21.7, each ± 12 % (Chan 2012; spec A1); nerve fibre bed 21.0"
+ ],
+ [
+  "Lumen of the capillaries",
+  "Capillary lumen, mean; SD within the ring (um), three beds"
+ ],
+ [
+  "Loop area wall to wall at 2 mm nasal",
+  "Loop area wall to wall at 2 mm nasal, padded raster (um2): superficial with drawn vessels (alone) / intermediate / deep"
+ ],
+ [
+  "The same by round 1's rule",
+  "Loop area by round 1's rule, on which the designers calibrated (um2): superficial alone (with drawn vessels) / intermediate / deep",
+  "3,954 / 5,424 / 6,867 ± 25 % (Chan 2012; spec A3)"
+ ],
+ [
+  "Round 1's 'closedness'",
+  "Round 1's closedness: superficial with drawn vessels / intermediate / deep"
+ ],
+ [
+  "Capillary between two junctions",
+  "Capillary between two junctions: length mean (median), um, three beds"
+ ],
+ [
+  "How far it bends",
+  "Length over chord in space, three beds; farthest point from the chord over the chord"
+ ],
+ [
+  "The vessel the eye follows",
+  "Vessels followed straight through junctions, per bed: length a random place lies on (um); share of length in ones over 200 um; length over chord"
+ ],
+ [
+  "Junctions of four or more vessels",
+  "Junctions of four or more vessels, share: all; by bed; where labels meet"
+ ],
+ [
+  "Angles at junctions of three",
+  "Junctions of three: share with two branches straight on / share like a Y / smallest angle (degrees)"
+ ],
+ [
+  "Direction to the way from the nearest drawn artery",
+  "cos^2 to the way from the nearest artery to the nearest vein, three beds; superficial with the pair 60 to 250 um apart"
+ ],
+ [
+  "Rows: neighbours side by side",
+  "Rows: neighbours side by side 20 to 60 um apart, mean cos 2 (difference of directions), three beds"
+ ],
+ [
+  "Area, all vessels projected",
+  "Avascular zone: area, all vessels projected (mm2)"
+ ],
+ [
+  "Zone of the graph over the outline that the network declares",
+  "Zone of the graph over the declared outline (area ratio)"
+ ],
+ [
+  "Deepest point of a vessel inside the declared outline",
+  "Deepest point of a vessel inside the declared outline (um); vessel length more than 3 um inside (mm)"
+ ],
+ [
+  "Is the ring closed by junctions?",
+  "Ring closed by junctions: eyes with one chain of vessels touching the zone; within 30 um; within 60 um"
+ ],
+ [
+  "Behind the ring",
+  "Behind the ring: cos^2 of superficial capillaries to the radius at 10-30 / 30-60 / 60-100 / 100-150 um"
+ ],
+ [
+  "Density just outside",
+  "Superficial capillary length in the 45 um band outside the outline (mm/mm2)"
+ ],
+ [
+  "Beds 1 and 2 together: first 200 um",
+  "Beds 1 and 2: first 200 um outside the outline over the plateau"
+ ],
+ [
+  "Collecting venules of the deep bed",
+  "Collecting venules of the deep bed per mm2; their lumen (um)"
+ ],
+ [
+  "Do capillaries run to the collecting venule?",
+  "Deep capillaries: cos^2 to the nearest collecting venule at 15-50 / 50-100 / 100-150 / 150-250 um"
+ ],
+ [
+  "The same for the capillaries of the intermediate bed",
+  "Intermediate capillaries: cos^2 to the nearest deep collecting venule, 15-150 um / beyond; superficial"
+ ],
+ [
+  "Is the intermediate bed sparser?",
+  "Intermediate bed: capillary length over superficial / over deep (ring)"
+ ],
+ [
+  "Is it drained by the same venules?",
+  "Intermediate bed: draining places per mm2; over deep collecting venules; share of deep venules with one within 60 um"
+ ],
+ [
+  "Is it a plane?",
+  "Inclination to the plane (degrees) and SD of depth (um): superficial / intermediate / deep"
+ ],
+ [
+  "Beside drawn arteries of 15 to 20 / 20 to 30",
+  "Free zone beside arteries of 15-20 / 20-30 / 30-45 / 45-70 um: distance at which half the plateau is reached (um)"
+ ],
+ [
+  "The same arteries: width of the zone",
+  "Free zone beside the same arteries: width by the missing length (um a side)"
+ ],
+ [
+  "The same arteries: superficial capillary length within 20 um",
+  "Beside the same arteries: capillary length within 20 um of the wall over the plateau; under the lumen"
+ ],
+ [
+  "Beside drawn arteries under 12 um",
+  "Beside drawn twigs under 12 / of 12-15 um: half-plateau distance (um); density within 20 um over plateau"
+ ],
+ [
+  "Beside drawn veins",
+  "Beside drawn veins of 15-20 / 20-30 / 30-45 um: half-plateau distance (um); density within 20 um over plateau"
+ ],
+ [
+  "Blind ends of vessels that are not drawn",
+  "Blind ends (sum of eight eyes); islands"
+ ],
+ [
+  "Vessels on no way from a drawn artery to a drawn vein",
+  "Vessels on no way from an artery to a vein: per eye; mm per eye; share of length; loops on one node per eye"
+ ],
+ [
+  "Share of the superficial bed in its largest connected part",
+  "Share of a bed in its largest connected part: superficial / intermediate / deep"
+ ],
+ [
+  "Tips of drawn vessels with nothing at the tip",
+  "Tips of drawn vessels with nothing at the tip per eye; drawn vessel beyond its last junction (mm per eye; longest, um)"
+ ],
+ [
+  "Two vessels of one bed that cross without a junction",
+  "Same-bed crossings without a junction at one depth per mm2, three beds; per eye"
+ ],
+ [
+  "Two lumens in one place along their course",
+  "Vessel inside the lumen of another of its bed (mm per mm2, three beds); inside a drawn lumen; share of length inside any other lumen"
+ ],
+ [
+  "Speed of red cells in capillaries",
+  "Flow, eye 6001, ring: red-cell speed median (quartiles); mean (mm/s)"
+ ],
+ [
+  "The same within 0.75 mm of the fovea",
+  "Flow within 0.75 mm of the fovea: median; mean (mm/s); flow per capillary (pL/s)"
+ ],
+ [
+  "Spread: SD over mean of the speed per vessel",
+  "Flow: SD over mean of speed per vessel, three beds"
+ ],
+ [
+  "Nearly at rest",
+  "Flow: share of capillary length below a tenth of the mean speed, three beds; below 0.1 mm/s"
+ ],
+ [
+  "Speed in the deep bed over that in the two beds above",
+  "Flow: speed in the deep bed over the two beds above"
+ ]
+]

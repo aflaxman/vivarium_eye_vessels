@@ -1,0 +1,20 @@
+== weights of sim__kreitner__octa500_3m__unet__s0: stored Dice 0.7845 at threshold 0.55; again from the saved weights 0.7845
+   a. Dice on the test eyes by threshold: 0.3: 0.766, 0.4: 0.774, 0.5: 0.781, 0.55: 0.785, 0.6: 0.787, 0.7: 0.793, 0.8: 0.797, 0.9: 0.797, 0.95: 0.784
+      best threshold on the test eyes themselves 0.85: 0.7983 (+0.0138 against the threshold from the simulated images)
+   b. components under  5 px removed: 0.7847 (+0.0002)
+   b. components under 10 px removed: 0.7847 (+0.0002)
+   b. components under 20 px removed: 0.7839 (-0.0006)
+   b. components under 40 px removed: 0.7814 (-0.0031)
+   c. scored at 1216 px (probabilities and label interpolated, label cut at 0.5): 0.7843 (-0.0002); with components under 160 px removed 0.7841 (-0.0004)
+   d. predicted fraction 0.0830, labelled 0.0675; share of the label that is predicted 0.874; share of the label's skeleton that is predicted 0.822; share of the prediction's skeleton inside the label 0.908; Dice of the prediction eroded by one pixel 0.7032
+      if every labelled pixel were predicted, this predicted fraction would allow a Dice of at most 0.897
+== weights of sim__kreitnerstroke__octa500_3m__unet__s0: stored Dice 0.8302 at threshold 0.5; again from the saved weights 0.8302
+   a. Dice on the test eyes by threshold: 0.3: 0.834, 0.4: 0.833, 0.5: 0.830, 0.55: 0.828, 0.6: 0.826, 0.7: 0.819, 0.8: 0.807, 0.9: 0.780, 0.95: 0.727
+      best threshold on the test eyes themselves 0.3: 0.8338 (+0.0036 against the threshold from the simulated images)
+   b. components under  5 px removed: 0.8310 (+0.0008)
+   b. components under 10 px removed: 0.8315 (+0.0013)
+   b. components under 20 px removed: 0.8327 (+0.0025)
+   b. components under 40 px removed: 0.8326 (+0.0024)
+   c. scored at 1216 px (probabilities and label interpolated, label cut at 0.5): 0.8267 (-0.0035); with components under 160 px removed 0.8279 (-0.0023)
+   d. predicted fraction 0.0613, labelled 0.0675; share of the label that is predicted 0.794; share of the label's skeleton that is predicted 0.840; share of the prediction's skeleton inside the label 0.905; Dice of the prediction eroded by one pixel 0.4022
+      if every labelled pixel were predicted, this predicted fraction would allow a Dice of at most 1.048

@@ -1,0 +1,1454 @@
+[
+ {
+  "key": "Schmidt2019",
+  "citation": "Schmidt TG, Linderman RE, Strampe MR, Chui TYP, Rosen RB, Carroll J. 2019. The Utility of Frame Averaging for Automated Algorithms in Analyzing Retinal Vascular Biomarkers in AngioVue OCTA. Transl Vis Sci Technol 8(1):10",
+  "doi": "10.1167/tvst.8.1.10",
+  "pmid": "30687581",
+  "pmcid": "PMC6340247",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": true,
+  "read": "full text",
+  "read_class": "full text",
+  "questions": [
+   1
+  ],
+  "summary": "AngioVue 3x3 mm (304x304, software 2016.2), 19 subjects without retinal disease, ten volumes each, superficial slab from 3 um above the ILM to 16 um below the IPL; frames ranked by gradient magnitude, rigidly registered and averaged. Against one frame, the average of five has 32 % fewer skeleton end points and a 14 % longer mean skeleton branch (10 frames: 37 % and 17 %); both follow an exponential that is within 3 to 8 % of its asymptote at five frames; the longest branch does not change and the mean parafoveal intercapillary area within 500 um of the FAZ does not change (only its precision). The authors attribute the gain to eye motion sampling slightly different places along a vessel in each volume. Total skeleton length is not reported."
+ },
+ {
+  "key": "Mo2017",
+  "citation": "Mo S, Phillips E, Krawitz BD, Garg R, Salim S, Geyman LS, Efstathiadis E, Carroll J, Rosen RB, Chui TY. 2017. Visualization of Radial Peripapillary Capillaries Using Optical Coherence Tomography Angiography: The Effect of Image Averaging. PLoS One 12(1):e0169385",
+  "doi": "10.1371/journal.pone.0169385",
+  "pmid": "28068370",
+  "pmcid": "PMC5222511",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "full text and the supplementary data table (S1 Table, summarised here by scripts/mo2017_table.py)",
+  "read_class": "full text",
+  "questions": [
+   1,
+   5
+  ],
+  "summary": "AngioVue (70 kHz, 304x304 over 10 x 10 deg, two repeats, X-fast and Y-fast volumes merged), 22 healthy controls, ten scans of the disc each, slab of 50 um below the ILM, 99 regions of about 2 x 2 deg, adaptive threshold and skeleton. Means over the 99 regions from the data table, for 1, 2, 3, 5 and 10 averaged frames: end points per region 213, 177, 154, 129, 103 (-51 %); mean segment length 15.9, 18.5, 20.9, 24.9, 30.7 um (+91 %); skeleton length per area 22.6, 24.3, 24.8, 25.0, 25.0 mm-1 (+10.6 %, reached at two to three frames); intercapillary distance 34.5 to 36.1 um (unchanged); signal-to-noise ratio 0.72 to 1.04 (+44 %). Derived here (region taken as 0.35 mm2): 26.8, 14.8 and 11.7 end points per mm of skeleton at 1, 5 and 10 frames. In single frames the parallel capillaries are broken into pieces and noise is taken for vessel; after averaging the long parallel rows with few cross-links of histology appear."
+ },
+ {
+  "key": "Jung2020DR",
+  "citation": "Jung JJ, Yu DJG, Zeng A, Chen MH, Shi Y, Nassisi M, Marion KM, Sadda SR, Hoang QV. 2020. Correlation of Quantitative Measurements with Diabetic Disease Severity Using Multiple En Face OCT Angiography Image Averaging. Ophthalmol Retina 4(11):1069-1082",
+  "doi": "10.1016/j.oret.2020.04.029",
+  "pmid": "32389888",
+  "pmcid": "PMC7609623",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "full text (author manuscript)",
+  "read_class": "full text",
+  "questions": [
+   1,
+   5
+  ],
+  "summary": "Cirrus 5000 AngioPlex 3x3 mm (245x245, four repeats, signal strength 7 or more), five scans per eye registered and averaged, exported at 1024x1024, measured with the Zeiss algorithm. In the 28 control eyes (19 subjects, 55.6 +- 16.4 y) the skeleton length density of the superficial layer is 21.75 +- 1.21 mm-1 in one image and 19.48 +- 0.83 mm-1 in the average (inner ring; whole 3 mm field 20.66 and 18.22); deep layer 21.88 and 20.59 (inner ring). Perfusion density falls from about 0.40 to 0.36. So on this device averaging lowers the measured length by 10 to 12 %: single frames carry noise fragments and spines that the skeleton counts."
+ },
+ {
+  "key": "Kawai2021",
+  "citation": "Kawai K, Uji A, Miyazawa T, Yamada T, Amano Y, Miyagi S, Seo R, Miyata M, Kadomoto S, Tsujikawa A. 2021. Prevention of Image Quality Degradation in Wider Field Optical Coherence Tomography Angiography Images Via Image Averaging. Transl Vis Sci Technol 10(13):16",
+  "doi": "10.1167/tvst.10.13.16",
+  "pmid": "34767625",
+  "pmcid": "PMC8590158",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "full text (values only in a figure)",
+  "read_class": "full text",
+  "questions": [
+   1
+  ],
+  "summary": "PLEX Elite 9000 (100 kHz), 20 healthy eyes (29.8 +- 10.1 y), nine scans each of 3x3, 6x6 and 12x12 mm, exported at 1024x1024, superficial slab ILM to IPL (70 % rule); nine en face images registered and averaged. Vessel length density and fractal dimension are lower and contrast-to-noise ratio is higher in the averaged image than in a single image at every scan size; graders score vessel continuity and background noise better after averaging; a 6 mm average equals a 3 mm single scan, a 12 mm average does not reach it. Numbers are in Figure 5 only (not read)."
+ },
+ {
+  "key": "Yu2023",
+  "citation": "Yu DY, Mehnert A, Balaratnasingam C, Yu PK, Hein M, An D, Cringle SJ. 2023. An assessment of microvascular hemodynamics in human macula. Sci Rep 13(1):7550",
+  "doi": "10.1038/s41598-023-33490-8",
+  "pmid": "37160984",
+  "pmcid": "PMC10169832",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "full text",
+  "read_class": "full text",
+  "questions": [
+   1,
+   3,
+   4
+  ],
+  "summary": "AngioVue (software 2018.1.0.43, 70 kHz, 304x304 over 3x3 mm, two repeats, X and Y volumes merged, scan quality 8 or more), ten healthy subjects, 20 merged volumes each, full-retina slab, frames registered non-linearly; coefficient of variation of the OCTA intensity over the 20 frames at each centreline pixel, averaged per vessel segment. Median over segments: about 16 % in the major arterioles and venules (15 to 16 %, interquartile range 4 to 5 points) and about 33 % in every capillary region (32.1 to 34.8 %, interquartile range 9 to 12 points; about 500 segments per quadrant); no difference between quadrants or between capillaries near arterioles, near venules and at the FAZ. The authors read the capillary excess as intermittent perfusion ('vessels that blink'); the paper does not separate it from noise of a thin vessel, partial filling of the voxel or registration."
+ },
+ {
+  "key": "Yuan2024",
+  "citation": "Yuan PHS, Athwal A, Shalaby M, Mehnert A, Yu DY, Preti RC, Sarunic M, Navajas EV. 2024. Retinal capillary perfusion heterogeneity in diabetic retinopathy detected by optical coherence tomography angiography. Int J Retina Vitreous 10(1):12",
+  "doi": "10.1186/s40942-024-00528-6",
+  "pmid": "38273321",
+  "pmcid": "PMC10809479",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "full text (values of the variation only in a figure)",
+  "read_class": "full text",
+  "questions": [
+   1,
+   3
+  ],
+  "summary": "PLEX Elite 9000, 6x6 mm (500x500), ten serial scans per eye with tracking, signal strength 8 or more; 7 control eyes and 22 diabetic eyes; frames registered, vessels segmented by a network, pixel-wise coefficient of variation over the ten frames. The variation rises with retinopathy grade in both slabs and is higher in the temporal half. The text describes capillaries that are present in some frames and absent in others ('capillary shunting with a frequency on the order of 10s of seconds') at the inner ring of the FAZ of single eyes; no number for healthy capillaries is printed. Skeleton fraction of the superficial slab in controls 0.129, binary fraction 0.575."
+ },
+ {
+  "key": "Ishikura2023",
+  "citation": "Ishikura M, Muraoka Y, Nishigori N, Kadomoto S, Numa S, Murakami T, Hata M, Tsujikawa A. 2023. Macular retinal circulation in healthy eyes examined by optical coherence tomography angiography extended interscan time analysis. PLoS One 18(9):e0289896",
+  "doi": "10.1371/journal.pone.0289896",
+  "pmid": "37708195",
+  "pmcid": "PMC10501611",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "full text",
+  "read_class": "full text",
+  "questions": [
+   3
+  ],
+  "summary": "Canon OCT-A1 (spectral domain, 20 um spot), 4x4 mm (464x464), whole inner retina slab, interscan times 7.6 ms (default), 12.0 and 20.6 ms, ten scans averaged at each, 14 healthy eyes. Capillaries at the FAZ that are absent at 7.6 ms appear in 10 of 14 eyes at 12.0 ms and in 11 of 14 at 20.6 ms; FAZ area 0.334, 0.320, 0.319 mm2 (ratio to the default 0.96 +- 0.03 for both). So a few capillaries of the innermost ring stay below the detection limit of a default interscan time even after averaging ten scans; the paper counts eyes, not capillary length."
+ },
+ {
+  "key": "Kaizu2022",
+  "citation": "Kaizu Y, Nakao S, Soda T, Horie J, Wada I, Yamaguchi M, Takeda A, Sonoda KH. 2022. Longer Interscan Times in OCT Angiography Detect Slower Capillary Flow in Diabetic Retinopathy. Ophthalmol Sci 2(3):100181",
+  "doi": "10.1016/j.xops.2022.100181",
+  "pmid": "36245749",
+  "pmcid": "PMC9560536",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "full text",
+  "read_class": "full text",
+  "questions": [
+   3
+  ],
+  "summary": "Canon OCT-A1 (70 kHz, 855 nm, 20 um lateral), 3x3 mm, interscan times 4.3, 5.7 and 8.6 ms, five scans averaged at each; 9 healthy eyes and 36 diabetic eyes. In the healthy eyes the binary flow density of the superficial slab inside 1.5 mm is 0.413 +- 0.012, 0.415 +- 0.010 and 0.416 +- 0.010 (deep 0.420, 0.422, 0.422), no difference; single capillaries near the fovea are absent at 4.3 ms and present at 5.7 or 8.6 ms, more often in eyes with retinopathy than in healthy eyes (count per density in a figure). In healthy eyes, doubling the interscan time adds under 1 % of flow pixels once five scans are averaged."
+ },
+ {
+  "key": "Gao2025",
+  "citation": "Gao M, Guo Y, Hormel TT, Wang J, White E, Park DW, Hwang TS, Bailey ST, Jia Y. 2025. Nonperfused Retinal Capillaries-A New Method Developed on OCT and OCTA. Invest Ophthalmol Vis Sci 66(4):22",
+  "doi": "10.1167/iovs.66.4.22",
+  "pmid": "40202734",
+  "pmcid": "PMC11993128",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "full text",
+  "read_class": "full text",
+  "questions": [
+   2,
+   3
+  ],
+  "summary": "Solix (120 kHz, 3x3 mm, 400x400), six scans (twelve orthogonal volumes) registered and averaged, projection-resolved; capillaries are segmented on the structural en face image of the deep plexus slab (9 um above to 12 um below the outer INL border, ring 0.6 to 1.5 mm) and on the angiogram; a capillary on the structural image with no flow signal, at least 75 um long, counts as nonperfused. In 43 healthy controls (45.9 +- 17.5 y): 1.79 +- 1.42 such segments, total length 0.35 +- 0.40 mm; in age-related macular degeneration 17.5 segments and 3.30 mm, in mild to moderate diabetic retinopathy 19.8 and 5.63 mm; accuracy against graders 88 %. Over the ring of 5.9 mm2 that is 0.06 mm per mm2 in healthy eyes, well under 1 % of the capillary length of a deep slab [derived]: after averaging six scans nearly every capillary that the structure shows also shows flow."
+ },
+ {
+  "key": "Kaizu2017",
+  "citation": "Kaizu Y, Nakao S, Wada I, Yamaguchi M, Fujiwara K, Yoshida S, Hisatomi T, Ikeda Y, Hayami T, Ishibashi T, Sonoda KH. 2017. Imaging of Retinal Vascular Layers: Adaptive Optics Scanning Laser Ophthalmoscopy Versus Optical Coherence Tomography Angiography. Transl Vis Sci Technol 6(5):2",
+  "doi": "10.1167/tvst.6.5.2",
+  "pmid": "28875064",
+  "pmcid": "PMC5580501",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "full text (two tables are images, not read)",
+  "read_class": "full text",
+  "questions": [
+   2
+  ],
+  "summary": "16 healthy eyes (26.7 y); prototype adaptive optics SLO with motion contrast (lateral resolution 5 um, focus on the nerve fibre layer and on the photoreceptors) against AngioVue 3x3 mm (216x216, five repeats, best X and Y volumes merged) at 0.5 and 1.0 mm from the fovea; only 7 eyes gave usable adaptive optics images. Capillaries that run close together are separate on the adaptive optics image and one thick capillary on OCTA; small loops appear as plain branchings; some capillaries are on the adaptive optics image and not on OCTA, a few the other way round (score +2.5 of 8 for adaptive optics at both distances). The capillaries that OCTA missed are not thinner: 10.2 +- 2.8 um against 10.1 +- 2.4 um for the neighbouring vessels that both showed (15 each). 40.5 % of the vessels that adaptive optics put in the deep layer are in the superficial slab of the OCTA."
+ },
+ {
+  "key": "Zhu2020",
+  "citation": "Zhu J, Bernucci MT, Merkle CW, Srinivasan VJ. 2020. Visibility of microvessels in Optical Coherence Tomography angiography depends on angular orientation. J Biophotonics 13(10):e202000090",
+  "doi": "10.1002/jbio.202000090",
+  "pmid": "32468737",
+  "pmcid": "PMC7737355",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "full text (author manuscript)",
+  "read_class": "full text",
+  "questions": [
+   2,
+   3
+  ],
+  "summary": "ANIMAL (three rats, 1300 nm, 91 kHz, three repeats, complex subtraction, maximum projection of the inner retina). A plasma tracer whose scattering does not depend on direction (Intralipid) is injected and the gain of each microvessel is set against its angle to the beam. Vessels that connect the layers (20 to 30 deg from the beam) gain 2.3 to 5 times, vessels in the plane (about 80 deg) 1.5 to 2 times; the red-cell signal of in-plane vessels is 3.4 +- 0.6 times that of the connecting vessels. Some connecting vessels, and some in-plane segments, are below the noise before the injection and appear only after it. The authors put it down to elongated red cells that present a small cross-section along the beam and name haematocrit and sporadic red-cell flow as possible contributors. Vessels too dim before injection were left out, which biases the factor down."
+ },
+ {
+  "key": "ChenVY2024",
+  "citation": "Chen VY, Pottenburgh JA, Chen SE, Kim S, Mayo L, Damani A, Cruz M, Park A, Im L, Magder L, Saeedi OJ. 2024. Plexus-Specific Retinal Capillary Blood Flow Analysis Using Erythrocyte Mediated Angiography and Optical Coherence Tomography Angiography. Invest Ophthalmol Vis Sci 65(11):33",
+  "doi": "10.1167/iovs.65.11.33",
+  "pmid": "39302644",
+  "pmcid": "PMC11421673",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "full text",
+  "read_class": "full text",
+  "questions": [
+   3,
+   4
+  ],
+  "summary": "Fluorescently labelled autologous red cells tracked at 24.6 frames per second (Heidelberg HRA2) and laid over Spectralis OCTA slabs with projection removal; 11 human subjects and 2 macaques. Human capillary red-cell speed 1.55 +- 0.65 mm/s (0.46 to 4.50; 164 tracks in controls), and by plexus 1.46 +- 0.64 (superficial, 54 tracks), 1.59 +- 0.59 (intermediate, 84) and 1.59 +- 0.84 mm/s (deep, 26), no difference between plexuses; arteries 5.53, veins 4.70 mm/s. Macaques 0.64 +- 0.29 mm/s under anaesthesia. Repeat measurement of single macaque capillaries: CV 19 % within a session, 31 % between sessions. The paper gives no count of pauses or of capillaries without cells."
+ },
+ {
+  "key": "LeeJJ2022",
+  "citation": "Lee JJ, Lee JE, Sadda SR, Park SW, Byon I. 2022. Impact of signal strength on quantitative retinal and choriocapillaris flow measurement from optical coherence tomography angiography. Sci Rep 12(1):4692",
+  "doi": "10.1038/s41598-022-08781-1",
+  "pmid": "35304582",
+  "pmcid": "PMC8933462",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "full text",
+  "read_class": "full text",
+  "questions": [
+   3
+  ],
+  "summary": "20 healthy subjects (32 y), Cirrus 5000 and PLEX Elite 9000, 6x6 mm, neutral density filters of 0.3 and 0.6 (light cut to 50 % and 25 %). Cirrus: signal strength 10, 8.2, 4.0; superficial binary density 37.5, 35.2, 34.4 %; skeleton fraction 9.8, 9.2, 9.2 %; deep slab unchanged. PLEX Elite: signal strength 10, 9.5, 7.2; superficial density 38.1, 37.2, 36.0 %; skeleton fraction 11.6, 11.2, 10.8 %; deep 12.6, 12.3, 11.8 %. On the spectral-domain device 'the small vessels faded and disappeared' and the FAZ became brighter and blurred; on the swept-source device the picture darkened but stayed clear. Halving the light costs 6 % of the skeleton fraction of the superficial slab on Cirrus and 3 % on PLEX Elite; a quarter of the light 6 and 7 %."
+ },
+ {
+  "key": "Yang2017",
+  "citation": "Yang J, Su J, Wang J, Men S, Jia Y, Huang D, Liu G. 2017. Hematocrit dependence of flow signal in optical coherence tomography angiography. Biomed Opt Express 8(2):776-789",
+  "doi": "10.1364/BOE.8.000776",
+  "pmid": "28270984",
+  "pmcid": "PMC5330570",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "abstract (PubMed) and page extract of the PMC page through WebFetch; figures not read",
+  "read_class": "secondary",
+  "questions": [
+   3
+  ],
+  "summary": "Phantom on the commercial AngioVue hardware (70 kHz, 840 nm, two repeats, 304x304 over 3.5 mm, lateral resolution 14.6 um): human blood at haematocrit 45, 40 and 32 % in channels 8 to 96 um wide and 17 um high at about 1 mm/s. In wide channels the decorrelation is near saturation and haematocrit hardly matters (fitted plateaus 0.281, 0.293, 0.298 for 32, 40, 45 %). In the 8 um channel, where the blood fills about a fifth of the beam (effective haematocrit 6.7 to 9.5 %), the decorrelation rises from 0.05 to about 0.11 as haematocrit goes from 32 to 45 % (text of the page extract). Derived law: D = 1 - Ms - Mf g(HCT), saturating with haematocrit; saturation is reached at lower haematocrit when speed or interscan time is higher. Says nothing on red-cell spacing or single file."
+ },
+ {
+  "key": "Dholakia2022",
+  "citation": "Dholakia KY, Guevara-Torres A, Feng G, Power D, Schallek J. 2022. In Vivo Capillary Structure and Blood Cell Flux in the Normal and Diabetic Mouse Eye. Invest Ophthalmol Vis Sci 63(2):18",
+  "doi": "10.1167/iovs.63.2.18",
+  "pmid": "35138346",
+  "pmcid": "PMC8842443",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "full text",
+  "read_class": "full text",
+  "questions": [
+   4
+  ],
+  "summary": "ANIMAL (mouse, phase-contrast adaptive optics SLO with a 15 kHz line across single capillaries, weeks 5 to 18). In the nine normal mice: red-cell flux 102.8 +- 65.1 cells per s over 97 capillaries (550 measurements; SD over mean 0.63), range 0 to 410, lowest flux of a capillary that was not stalled 4.3 cells per s; lumen 4.1 +- 0.5 um; flux rises weakly with lumen (R2 0.16). Stalls (flux zero, one stuck cell stops a whole branch): 9 of 589 capillary observations (1.5 %), lasting seconds to minutes, always followed by reperfusion, repeated in the same capillary in two of nine cases; a stalled capillary vanishes from the motion-contrast map while phase contrast still shows it. Hyperglycaemic littermates do not differ."
+ },
+ {
+  "key": "Ding2026",
+  "citation": "Ding Y, Dierickx D, Metha A, Bedggood P. 2026. Flicker-Evoked Changes in Red Blood Cell Flow and Distribution in Human Retinal Capillaries. Invest Ophthalmol Vis Sci 67(13):2",
+  "doi": "10.1167/iovs.67.13.2",
+  "pmid": "42969568",
+  "pmcid": "PMC13743823",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": true,
+  "read": "full text (local copy of the earlier check, read again)",
+  "read_class": "full text",
+  "questions": [
+   4
+  ],
+  "summary": "Five healthy adults, parafovea within 2.5 deg, flood-illumination adaptive optics at 300 frames per s with an adaptive optics SLO map of structure; 439 traced capillary segments, 238 analysed. Read again for the spread between segments: red-cell flow 9.46 pL/s with SD across segments 6.14 pL/s (SD over mean 0.65), segment transit time 147.5 ms with SD 109.4 ms (0.74), mean speed 0.31 to 3.48 mm/s; neither spread changes with flicker. Eight tubes joined to perfused capillaries passed no red cell in any of at least five recordings at baseline and under flicker and took no net flow at their 13 connection points; the authors judge them not to be intermittently perfused capillaries. Segments had to give a velocity to be analysed, so the low end of the flux distribution is cut."
+ },
+ {
+  "key": "Tam2011",
+  "citation": "Tam J, Tiruveedhula P, Roorda A. 2011. Characterization of single-file flow through human retinal parafoveal capillaries using an adaptive optics scanning laser ophthalmoscope. Biomed Opt Express 2(4):781-793",
+  "doi": "10.1364/BOE.2.000781",
+  "pmid": "21483603",
+  "pmcid": "PMC3072121",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": true,
+  "read": "full text (local copy of the earlier check, read again)",
+  "read_class": "full text",
+  "questions": [
+   4
+  ],
+  "summary": "One healthy subject, 21 capillary segments next to the FAZ, 114 leukocyte traces and 1711 plasma-gap traces. Six connected segments carry nearly all leukocytes; they are the simplest and most direct paths from arteriole to venule (a subset of thoroughfare channels) and their plasma gaps move at 1.73 +- 0.28 mm/s against 1.30 +- 0.55 mm/s over all 21 segments. Two segments show plasma gaps steadily through the whole record with occasional reversal of the flow direction; they are short segments that serve as anastomoses between the more direct paths. No leukocyte was seen to pause in single-file capillaries. Frequencies are relative, not absolute."
+ },
+ {
+  "key": "Pinhas2014",
+  "citation": "Pinhas A, Razeen M, Dubow M, Gan A, Chui TY, Shah N, Mehta M, Gentile RC, Weitz R, Walsh JB, Sulai YN, Carroll J, Dubra A, Rosen RB. 2014. Assessment of perfused foveal microvascular density and identification of nonperfused capillaries in healthy and vasculopathic eyes. Invest Ophthalmol Vis Sci 55(12):8056-66",
+  "doi": "10.1167/iovs.14-15136",
+  "pmid": "25414179",
+  "pmcid": "PMC4266074",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": true,
+  "read": "full text (local copy of the earlier check, read again)",
+  "read_class": "full text",
+  "questions": [
+   2,
+   4,
+   5
+  ],
+  "summary": "Adaptive optics SLO with oral fluorescein and a simultaneous infrared reflectance channel, 16 healthy adults (21 to 29 y), superficial focus, within 800 um of the foveal centre. Capillaries seen on the reflectance image and not filled by fluorescein (nonperfused) were found next to the FAZ in 5 of the 16 healthy eyes (31 %), one to a few segments each, and in 4 of 6 eyes with vascular disease. Perfused capillary length per area 42.0 +- 4.2 mm-1 (33 to 50) over 300 to 800 um, 35 mm-1 at 300 to 400 um and 46 mm-1 at 400 to 800 um. The authors leave open whether the healthy nonperfused segments are a passing state or early disease."
+ },
+ {
+  "key": "Mo2016",
+  "citation": "Mo S, Krawitz B, Efstathiadis E, Geyman L, Weitz R, Chui TY, Carroll J, Dubra A, Rosen RB. 2016. Imaging Foveal Microvasculature: Optical Coherence Tomography Angiography Versus Adaptive Optics Scanning Light Ophthalmoscope Fluorescein Angiography. Invest Ophthalmol Vis Sci 57(9):OCT130-40",
+  "doi": "10.1167/iovs.15-18932",
+  "pmid": "27409463",
+  "pmcid": "PMC4968918",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": true,
+  "read": "full text (local copy of the earlier check, read again)",
+  "read_class": "full text",
+  "questions": [
+   2,
+   5
+  ],
+  "summary": "One AngioVue acquisition (3x3 mm, X and Y volumes merged, superficial and deep slabs superimposed) against adaptive optics SLO fluorescein angiography (5 to 100 frames averaged) in 15 subjects (4 healthy, 11 with vascular disease); both skeletonised by threshold with manual cleaning by one reader. Length per area in rings of 100, 200 and 300 um from the FAZ margin: 31.5, 32.3, 34.4 mm-1 with adaptive optics and 31.4, 31.7, 33.6 mm-1 with OCTA (mean absolute difference 4 to 6 %). Segments missing on OCTA are longer than those missing on the adaptive optics image, and some of them run very close to a vessel that OCTA does show (two capillaries drawn as one); others are put down to slow or intermittent flow, mainly in diseased eyes. OCTA vessels look beaded and 5.7 um wider."
+ },
+ {
+  "key": "YuPK2021",
+  "citation": "Yu PK, Mehnert A, Athwal A, Sarunic MV, Yu DY. 2021. Use of the Retinal Vascular Histology to Validate an Optical Coherence Tomography Angiography Technique. Transl Vis Sci Technol 10(1):29",
+  "doi": "10.1167/tvst.10.1.29",
+  "pmid": "33520424",
+  "pmcid": "PMC7817878",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "full text",
+  "read_class": "full text",
+  "questions": [
+   2,
+   3,
+   4
+  ],
+  "summary": "ANIMAL, EX VIVO (ten isolated pig eyes perfused through one artery with human red cells at haematocrit about 40 %; custom 200 kHz swept source at 1060 nm, 13 um spot, 1.5 mm field, 3 or 5 repeats, complex difference, TWENTY volumes averaged, no eye motion), then the same field perfusion-labelled and imaged by confocal microscopy. Grid intercepts per 100 um, confocal against OCTA: nerve fibre layer bed 1.02 / 0.47, superficial 1.62 / 0.93, intermediate 1.74 / 1.11, deep 1.73 / 1.11 (all layers 1.58 / 0.95, i.e. 60 %); matching centreline pixels 51 %, 44 %, 18 %, 22 %. 49 arteriolar branches tracked in 3-D: length 669 um on confocal, 440 um visible on OCTA; branch points 5.5 against 2.6; flat tracks (within 20 um of depth) 81.5 % of length and 47 % of branch points visible, tracks with a sharp dive (about 50 deg) 47 % and 38 %, gradual descent 60 % and 46 %; after a sharp dive 65 um of 369 um remain visible; the track is lost at a branch point in 25, 37 and 50 % of the three groups. Lumen where the OCTA track ends 7.4 um against 7.0 um at the true end: diameter does not decide visibility. The intermediate plexus is not seen at all, which is unlike human OCTA; the authors name the pig's venous deep beds, the unnatural perfusion and the speckle-variance method as possible reasons and state that the fractions may differ in man."
+ },
+ {
+  "key": "An2021",
+  "citation": "An D, Pulford R, Morgan WH, Yu DY, Balaratnasingam C. 2021. Associations Between Capillary Diameter, Capillary Density, and Microaneurysms in Diabetic Retinopathy: A High-Resolution Confocal Microscopy Study. Transl Vis Sci Technol 10(2):6",
+  "doi": "10.1167/tvst.10.2.6",
+  "pmid": "34003893",
+  "pmcid": "PMC7873504",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": true,
+  "read": "full text (local copy of the earlier check, read again; supplementary figure of the grid not seen)",
+  "read_class": "full text",
+  "questions": [
+   5
+  ],
+  "summary": "Perfusion-labelled donor retinas, confocal stacks of 1.24 x 1.24 mm; capillary density = number of capillaries cut by a 3 x 3 grid drawn on the projection of each plexus. Six control eyes, parafovea: superficial plexus (inner limiting membrane to the border of the inner nuclear layer) 41.4 +- 9.5, intermediate 47.1 +- 10.8, deep 38.8 +- 6.5, full thickness 127.6 +- 11.1 crossings; so the superficial slab holds about a third of the capillary crossings of the parafovea (32 / 37 / 30 %, derived). At 3 mm from the disc centre 45.5 / 45.3 / 26.4 (combined 119.8), at 6 mm 43.1 and 41.2 (88.4), at 9 mm one bed (57.1). Control capillary diameter 7.4 um (deep plexus of the parafovea thinner, 6.7 to 6.9 um). The number of grid lines is not stated in the text, so a length per area follows only under an assumption."
+ },
+ {
+  "key": "Szpernal2023",
+  "citation": "Szpernal J, Gaffney M, Linderman RE, Langlo CS, Hemsworth K, Walesa A, Higgins BP, Rosen RB, Chui TYP, Carroll J. 2023. Assessing the Sensitivity of OCT-A Retinal Vasculature Metrics. Transl Vis Sci Technol 12(8):2",
+  "doi": "10.1167/tvst.12.8.2",
+  "pmid": "37531114",
+  "pmcid": "PMC10405864",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "full text (methods and table 1)",
+  "read_class": "full text",
+  "questions": [
+   1,
+   5
+  ],
+  "summary": "AngioVue 3x3 mm, full retinal slab, 94 healthy participants, five frames registered and averaged, common field of 2.38 mm, dual threshold (below 20 of 255 black, above 35 white) and smoothing; intercapillary areas are the connected background regions of the binary image (regions under 51 px2 of the 1824 px image left out). Normative values: binary density 48.91 +- 2.01 %; mean intercapillary area 0.0012 +- 0.0001 mm2 without the FAZ, its SD within an image 0.0016 mm2; summed intercapillary area 2.895 +- 0.114 mm2 with the FAZ and 2.623 +- 0.096 mm2 without. The sum with the FAZ equals the whole background of the field (51.1 % of 5.66 mm2 = 2.89 mm2, derived here): by this published rule every background pixel of an averaged real image lies in a small cell (about 2200 cells per image, area-weighted mean about 3300 um2, derived). Removing capillary segments at random moves the binary density out of the normal range only at 16 % loss."
+ },
+ {
+  "key": "ZhangJ2020",
+  "citation": "Zhang J, Tang FY, Cheung CY, Chen H. 2020. Different Effect of Media Opacity on Vessel Density Measured by Different Optical Coherence Tomography Angiography Algorithms. Transl Vis Sci Technol 9(8):19",
+  "doi": "10.1167/tvst.9.8.19",
+  "pmid": "32855866",
+  "pmcid": "PMC7422875",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "full text",
+  "read_class": "full text",
+  "questions": [
+   3
+  ],
+  "summary": "22 healthy eyes, Cirrus 5000 (840 nm, OMAG) and Triton (1050 nm, OCTARA), 3x3 mm, neutral density filters of optical density 0.10 to 0.51. Device density of the superficial slab falls with the filter on Cirrus (rs -0.54; by 11.7 +- 2.5 % at optical density 0.38, a threshold near 0.22) and does not change on Triton (rs -0.14). The authors print the two flow formulas as they understand them: OMAG as the mean absolute difference of the complex signals of repeated B-scans, which scales with the reflected amplitude, and OCTARA as one minus the mean ratio of the smaller to the larger intensity over the pairs of repeats, which does not."
+ },
+ {
+  "key": "Raghavendra2026",
+  "citation": "Raghavendra AJ, Saeedi OJ, Hammer DX, Liu Z. 2026. Single-scan adaptive optics-enabled quantitative optical coherence tomography angiography for absolute three-dimensional retinal blood flow mapping. Optica 13(1):125-134",
+  "doi": "10.1364/optica.576768",
+  "pmid": "42164429",
+  "pmcid": "PMC13185136",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "full text (searched for capillaries only)",
+  "read_class": "full text",
+  "questions": [
+   3
+  ],
+  "summary": "Research adaptive optics swept-source OCT in which single red cells leave streaks; speed from 0.5 mm/s in single-file capillaries at the FAZ to 54 mm/s in large vessels, five healthy subjects. Of use here only for one statement: flow along a capillary cannot be followed continuously because each scan position samples the red cells sparsely, 'a consequence of single-file flow', with variable spacing between cells. No measurement of gaps in a clinical angiogram."
+ },
+ {
+  "key": "ZhouQ2021",
+  "citation": "Zhou Q, Perovic T, Fechner I, Edgar LT, Hoskins PR, Gerhardt H, Kruger T, Bernabeu MO. 2021. Association between erythrocyte dynamics and vessel remodelling in developmental vascular networks. J R Soc Interface 18(179):20210113",
+  "doi": "10.1098/rsif.2021.0113",
+  "pmid": "34157895",
+  "pmcid": "PMC8220266",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "full text (searched for depleted vessels only)",
+  "read_class": "full text",
+  "questions": [
+   4
+  ],
+  "summary": "MODEL and ANIMAL (cell-resolved simulation of flow in the developing plexus of the mouse retina, with live imaging in zebrafish). Red cells are spread very unevenly over the primitive plexus: some vessels, also wide ones, carry plasma with rare cell transit, and such depleted branches are the ones that regress. A developing plexus, not an adult bed; no share of depleted vessels that could be carried over."
+ },
+ {
+  "key": "Linderman2020",
+  "citation": "Linderman RE, Cava JA, Salmon AE, Chui TY, Marmorstein AD, Lujan BJ, Rosen RB, Carroll J. 2020. Visual Acuity and Foveal Structure in Eyes with Fragmented Foveal Avascular Zones. Ophthalmol Retina 4(5):535-544",
+  "doi": "10.1016/j.oret.2019.11.014",
+  "pmid": "31956075",
+  "pmcid": "PMC7211138",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "abstract in the full-text file",
+  "read_class": "abstract",
+  "questions": [
+   5
+  ],
+  "summary": "Normative AngioVue database of 250 participants: a fragmented FAZ (capillaries across the zone) in 4.8 % of individuals and 3.6 % of eyes, without loss of acuity. Opened in a search on intercapillary areas; nothing further taken."
+ },
+ {
+  "key": "Jeremic2025",
+  "citation": "Jeremic N, Esengönül M, Zarghami A, Pawloff M, Hasun M, Schreiner M, Windhager R, Niessner A, Pollreisz A, Bogunovic H, Schmidt-Erfurth U. 2025. Superficial Retinal Intercapillary Oxygen Diffusion and Perfusion Deficit Alterations in Patients With Coronary Artery Disease. Invest Ophthalmol Vis Sci 66(9):27",
+  "doi": "10.1167/iovs.66.9.27",
+  "pmid": "40637508",
+  "pmcid": "PMC12255177",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "abstract (in the full-text file)",
+  "read_class": "abstract",
+  "questions": [
+   5
+  ],
+  "summary": "6x6 mm superficial slabs of 382 eyes of cardiac patients and controls; intercapillary areas farther than 30 um from any vessel as a measure of deficit. Opened in a search on intercapillary areas; a disease study on 6 mm scans, nothing taken."
+ },
+ {
+  "key": "Nelson2020",
+  "citation": "Nelson AJ, Chu Z, Burkemper B, Chang BR, Xu B, Wang RK, Richter GM. 2020. Clinical Utility of Triplicate En Face Image Averaging for Optical Coherence Tomography Angiography in Glaucoma and Glaucoma Suspects. J Glaucoma 29(9):823-830",
+  "doi": "10.1097/ijg.0000000000001570",
+  "pmid": "32496464",
+  "pmcid": "PMC7483809",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "full text (author manuscript; results and tables 2 and 3)",
+  "read_class": "full text",
+  "questions": [
+   1
+  ],
+  "summary": "Cirrus 5000 AngioPlex, 6x6 mm scans of the optic nerve head, slab of the radial peripapillary capillaries, 70 glaucoma suspects and 63 glaucoma patients (no healthy group), three frames registered and averaged. Skeleton fraction 0.187 (one frame), 0.183 (two), 0.181 (three) in suspects and 0.176, 0.169, 0.163 in glaucoma; area fraction 0.479 to 0.467 and 0.447 to 0.416; edge-to-edge intercapillary distance 22.46 um in single frames and 25.11 um after averaging; fewer end points and less granular binary maps after averaging. On this device and pipeline averaging removes 3 to 7 % of the skeleton that a single frame shows."
+ },
+ {
+  "key": "Khan2020",
+  "citation": "Khan HM, Gentle A, Armitage JA, To CH, Lam AKC. 2020. Multiple scan averaging to yield accurate quantitative analysis of optical coherence tomography angiograms. Sci Rep 10(1):6194",
+  "doi": "10.1038/s41598-020-62956-2",
+  "pmid": "32277086",
+  "pmcid": "PMC7148293",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "full text",
+  "read_class": "full text",
+  "questions": [
+   1,
+   5
+  ],
+  "summary": "Cirrus 5000 AngioPlex 3x3 mm, 82 healthy right eyes, signal strength 8 or more, five successive acquisitions, superficial slab from the inner limiting membrane to the inner plexiform layer, values of the instrument software (the numbers are averaged, not the images). Skeleton length per area 22.4 +- 1.4 mm-1 in the parafoveal ring (1 to 3 mm), 21.3 +- 1.4 mm-1 over the 3 mm circle and 12.5 +- 3.1 mm-1 in the central 1 mm; perfusion density 39.6 +- 2.4 %, 37.6 % and 21.3 %. Between the five acquisitions the coefficient of variation is 3.0 to 3.1 % (ICC 0.86 to 0.88); one acquisition is within 2 mm-1 of the mean of five. Derived here: area over length gives a mean drawn width of 17.7 um."
+ },
+ {
+  "key": "Salas2017",
+  "citation": "Salas M, Augustin M, Ginner L, Kumar A, Baumann B, Leitgeb R, Drexler W, Prager S, Hafner J, Schmidt-Erfurth U, Pircher M. 2017. Visualization of micro-capillaries using optical coherence tomography angiography with and without adaptive optics. Biomed Opt Express 8(1):207-222",
+  "doi": "10.1364/boe.8.000207",
+  "pmid": "28101412",
+  "pmcid": "PMC5231293",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "abstract (PubMed) and a page extract of the PMC page through WebFetch; figures not seen",
+  "read_class": "secondary",
+  "questions": [
+   2
+  ],
+  "summary": "Research adaptive optics OCT angiography (about 4 um lateral resolution, 200 kHz, four repeats, 1.5 x 2 deg fields stitched to about 7 x 7 deg) beside commercial angiograms of the same healthy eyes (AngioPlex; AngioVue in patients; lateral resolution given as about 20 um). No numbers: in the commercial image small capillaries appear much larger, the network appears denser because other layers contribute, there are closed loops that are not present in the adaptive optics image of one layer, vessel junctions cannot be observed, and a small capillary beside a large vessel is merged with it. The authors state that the extent of every vessel below the transverse resolution is overestimated."
+ },
+ {
+  "key": "Abdolahi2021",
+  "citation": "Abdolahi F, Zhou X, Ashimatey BS, Chu Z, Jiang X, Wang RK, Kashani AH. 2021. Optical Coherence Tomography Angiography-Derived Flux As a Measure of Physiological Changes in Retinal Capillary Blood Flow. Transl Vis Sci Technol 10(9):5",
+  "doi": "10.1167/tvst.10.9.5",
+  "pmid": "34342607",
+  "pmcid": "PMC8340668",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "full text",
+  "read_class": "full text",
+  "questions": [
+   3,
+   4
+  ],
+  "summary": "PLEX Elite 9000 3x3 mm, 29 healthy subjects breathing room air, 5 % carbon dioxide and 100 % oxygen. Change against room air for capillaries only: skeleton density +2.01 +- 3.24 % (carbon dioxide) and -3.94 +- 4.38 % (oxygen); area density +1.51 % and -2.76 %; skeleton flux (mean flow signal on the skeleton) +4.5 +- 7.0 % and -6.18 +- 8.44 %. A large fall of retinal blood flow under oxygen removes only about 4 % of the capillary skeleton of a single acquisition and dims it by about 6 %."
+ },
+ {
+  "key": "Nesper2019",
+  "citation": "Nesper PL, Lee HE, Fayed AE, Schwartz GW, Yu F, Fawzi AA. 2019. Hemodynamic Response of the Three Macular Capillary Plexuses in Dark Adaptation and Flicker Stimulation Using Optical Coherence Tomography Angiography. Invest Ophthalmol Vis Sci 60(2):694-703",
+  "doi": "10.1167/iovs.18-25478",
+  "pmid": "30786274",
+  "pmcid": "PMC6383834",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "full text",
+  "read_class": "full text",
+  "questions": [
+   3,
+   5
+  ],
+  "summary": "AngioVue 3x3 mm with projection removal, 15 healthy subjects in the dark, in ambient light and under flicker; superficial plexus slab from the inner limiting membrane to 10 um above the inner plexiform layer. Parafoveal skeleton length per area of the superficial slab 14.35 +- 0.11 (dark), 14.01 +- 0.16 (light) and 13.81 +- 0.17 mm-1 (flicker; standard errors); device density 49.0, 50.0 and 50.3 %. A shift of flow between plexuses changes the skeleton length of one acquisition by 2 to 4 %."
+ },
+ {
+  "key": "Kadomoto2020",
+  "citation": "Kadomoto S, Uji A, Muraoka Y, Akagi T, Tsujikawa A. 2020. Enhanced Visualization of Retinal Microvasculature in Optical Coherence Tomography Angiography Imaging via Deep Learning. J Clin Med 9(5):E1322",
+  "doi": "10.3390/jcm9051322",
+  "pmid": "32370282",
+  "pmcid": "PMC7290309",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "full text (values only in a figure)",
+  "read_class": "full text",
+  "questions": [
+   1
+  ],
+  "summary": "Canon OCT-HS100 3x3 mm, 112 eyes with retinal disease; a single image, the average of ten registered images and a network-denoised single image compared. Vessel density does not differ, vessel length density, vessel diameter index and fractal dimension differ between the three; the values are in a figure and were not read. No healthy group."
+ },
+ {
+  "key": "WangRK2016",
+  "citation": "Wang RK, Zhang A, Choi WJ, Zhang Q, Chen CL, Miller A, Gregori G, Rosenfeld PJ. 2016. Wide-field optical coherence tomography angiography enabled by two repeated measurements of B-scans. Opt Lett 41(10):2330-2333",
+  "doi": "10.1364/ol.41.002330",
+  "pmid": "27176995",
+  "pmcid": "PMC5266531",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "full text (author manuscript)",
+  "read_class": "full text",
+  "questions": [
+   1,
+   3
+  ],
+  "summary": "ANIMAL for the measured part (mouse brain, complex OMAG with 2 to 12 repeated B-scans): vessel connectivity and contrast rise with the number of repeats, steepest from two to four, with a plateau beyond ten; with two repeats the connectivity is low. The text also states that the AngioVue protocol takes two repeats in each of two orthogonal volumes, four B-scans per place. No human count of capillaries by number of repeats."
+ },
+ {
+  "key": "Uji2017",
+  "citation": "Uji A, Balasubramanian S, Lei J, Baghdasaryan E, Al-Sheikh M, Sadda SR. 2017. Impact of Multiple En Face Image Averaging on Quantitative Assessment from Optical Coherence Tomography Angiography Images. Ophthalmology 124(7):944-952",
+  "doi": "10.1016/j.ophtha.2017.02.006",
+  "pmid": "28318637",
+  "pmcid": null,
+  "opened_in_this_task": true,
+  "held_in_verified_notes": true,
+  "read": "abstract only (publisher page refused, HTTP 403)",
+  "read_class": "abstract",
+  "questions": [
+   1
+  ],
+  "summary": "Cirrus 5000 AngioPlex, 18 healthy eyes analysed, nine scans registered and averaged, superficial and deep slabs. After averaging, vessel density, vessel length density and fractal dimension decrease and the vessel diameter index increases in both slabs; fragmented vessels become continuous and the binary and skeleton images hold fewer line fragments and dots in nonvascular areas. The abstract gives no values; the authors name removal of noise taken for flow and annealing of discontinuous segments as the two mechanisms."
+ },
+ {
+  "key": "Uji2018",
+  "citation": "Uji A, Balasubramanian S, Lei J, Baghdasaryan E, Al-Sheikh M, Borrelli E, Sadda SR. 2018. Multiple enface image averaging for enhanced optical coherence tomography angiography imaging. Acta Ophthalmol 96(7):e820-e827",
+  "doi": "10.1111/aos.13740",
+  "pmid": "29855147",
+  "pmcid": null,
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "abstract only (publisher page refused, HTTP 403)",
+  "read_class": "abstract",
+  "questions": [
+   1
+  ],
+  "summary": "Cirrus AngioPlex, 18 eyes at 3x3 mm and 14 at 6x6 mm of normal volunteers, up to nine frames averaged. Vessels become more continuous and the background less noisy as frames are added; contrast-to-noise ratio and graded quality rise, three frames already give a significant gain and the gain diminishes beyond five. No values in the abstract."
+ },
+ {
+  "key": "Arya2018",
+  "citation": "Arya M, Rebhun CB, Alibhai AY, Chen X, Moreira-Neto C, Baumal CR, Reichel E, Witkin AJ, Duker JS, Sadda SR, Waheed NK. 2018. Parafoveal Retinal Vessel Density Assessment by Optical Coherence Tomography Angiography in Healthy Eyes. Ophthalmic Surg Lasers Imaging Retina 49(10):S5-S17",
+  "doi": "10.3928/23258160-20180814-02",
+  "pmid": "30339262",
+  "pmcid": null,
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "abstract only",
+  "read_class": "abstract",
+  "questions": [
+   1,
+   5
+  ],
+  "summary": "Fifteen eyes of eight healthy individuals on three devices, repeated scans registered and averaged. Area and skeleton density differ between all three devices (P < .0001), also after averaging; the differences in skeleton density are systematic and put down to resolution, while a vessel length measure does not differ between devices (P > .107). After averaging the density differs significantly from that of single images but stays within 1 % of it. The abstract names neither the devices nor values."
+ },
+ {
+  "key": "Heisler2017",
+  "citation": "Heisler M, Lee S, Mammo Z, Jian Y, Ju M, Merkur A, Navajas E, Balaratnasingam C, Beg MF, Sarunic MV. 2017. Strip-based registration of serially acquired optical coherence tomography angiography. J Biomed Opt 22(3):36007",
+  "doi": "10.1117/1.JBO.22.3.036007",
+  "pmid": "28265647",
+  "pmcid": null,
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "abstract only",
+  "read_class": "abstract",
+  "questions": [
+   1
+  ],
+  "summary": "Prototype 1060 nm swept-source instrument, ten volumes of six normal subjects registered strip by strip and averaged. Contrast-to-noise ratio 0.52 +- 0.22 in one image and 0.77 +- 0.25 in the average; signal-to-noise ratio 19.6 +- 4.0 dB and 25.1 +- 4.7 dB. The abstract names the small size of capillaries, pulsatile flow and motion as what limits their visibility in one image."
+ },
+ {
+  "key": "Jung2020RVO",
+  "citation": "Jung JJ, Chen MH, Shi Y, Nassisi M, Marion K, Sadda SR, Hoang QV. 2020. Correlation of en face optical coherence tomography angiography averaging versus single-image quantitative measurements with retinal vein occlusion visual outcomes. Retina 40(4):786-794",
+  "doi": "10.1097/IAE.0000000000002453",
+  "pmid": "30676529",
+  "pmcid": "PMC6646103",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "abstract (the full-text file was fetched; only the abstract was used)",
+  "read_class": "abstract",
+  "questions": [
+   1
+  ],
+  "summary": "Cirrus AngioPlex 3x3 mm, ten patients with a vein occlusion in one eye, five scans averaged. In the eyes with occlusion the vessel length density is lower in the averaged image than in a single image: superficial 15.5 +- 2.5 against 17.8 +- 2.4 per mm, deep 16.2 +- 1.4 against 18.5 +- 1.6 per mm. Diseased eyes; the direction is the same as in the control eyes of the companion paper (Jung2020DR)."
+ },
+ {
+  "key": "Spaide2015",
+  "citation": "Spaide RF, Klancnik JM, Cooney MJ. 2015. Retinal vascular layers imaged by fluorescein angiography and optical coherence tomography angiography. JAMA Ophthalmol 133(1):45-50",
+  "doi": "10.1001/jamaophthalmol.2014.3616",
+  "pmid": "25317632",
+  "pmcid": null,
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "abstract only",
+  "read_class": "abstract",
+  "questions": [
+   2
+  ],
+  "summary": "Twelve eyes, SSADA angiograms of 216x216 A-scans with five repeats over about 2x2 mm against conventional fluorescein angiograms. The fluorescein image matches the inner vascular plexus (95.3 %) and hardly the outer capillary plexus (4.7 %), and in none of the eyes shows the radial peripapillary capillaries completely. Conventional fluorescein angiography is therefore no reference that shows every capillary."
+ },
+ {
+  "key": "Istvan2026",
+  "citation": "István L, Czakó C, Debreczeni R, Sótonyi P, Horváth A, Szentmáry N, Nagy ZZ, Kovács I. 2026. Image Quality as an Important Confounder in Quantitative OCT Angiography: A Review with Quantitative Synthesis. Med Sci (Basel) 14(4):498",
+  "doi": "10.3390/medsci14040498",
+  "pmid": "42646632",
+  "pmcid": "PMC13515158",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "abstract only",
+  "read_class": "abstract",
+  "questions": [
+   3
+  ],
+  "summary": "Review with pooled estimates of the effect of image quality on device densities. On the Optovue scan-quality scale the superficial macular vessel density rises by 3.46 % (95 % CI 1.85 to 5.07) per unit in controlled attenuation experiments and by 0.90 to 2.16 % per unit in adjusted observational estimates. Higher quality goes with higher density in every data set."
+ },
+ {
+  "key": "Flower2008",
+  "citation": "Flower R, Peiretti E, Magnani M, Rossi L, Serafini S, Gryczynski Z, Gryczynski I. 2008. Observation of erythrocyte dynamics in the retinal capillaries and choriocapillaris using ICG-loaded erythrocyte ghost cells. Invest Ophthalmol Vis Sci 49(12):5510-5516",
+  "doi": "10.1167/iovs.07-1504",
+  "pmid": "18708621",
+  "pmcid": null,
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "abstract only",
+  "read_class": "abstract",
+  "questions": [
+   4
+  ],
+  "summary": "ANIMAL (four monkeys, three rabbits; dye-loaded erythrocyte ghosts filmed for up to 30 s). In the perifoveal capillaries of the monkey numerous erythrocytes pause for as long as 20 s and then resume transit. Ghost cells and anaesthesia; no share of capillaries or of time is given in the abstract."
+ },
+ {
+  "key": "Erdener2019",
+  "citation": "Erdener ŞE, Tang J, Sajjadi A, Kılıç K, Kura S, Schaffer CB, Boas DA. 2019. Spatio-temporal dynamics of cerebral capillary segments with stalling red blood cells. J Cereb Blood Flow Metab 39(5):886-900",
+  "doi": "10.1177/0271678x17743877",
+  "pmid": "29168661",
+  "pmcid": "PMC6501506",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "abstract only",
+  "read_class": "abstract",
+  "questions": [
+   4
+  ],
+  "summary": "ANIMAL (awake mouse, brain cortex, time series of OCT angiograms). About 7.5 % of about 200 capillaries stall at least once in nine minutes, about 0.45 % are stalled at any instant, a stall lasts about 15 s on average and can exceed a minute; the same segments tend to stall again, and they lie far from the arteriolar side. Brain, not retina."
+ },
+ {
+  "key": "Lee2013",
+  "citation": "Lee J, Wu W, Lesage F, Boas DA. 2013. Multiple-capillary measurement of RBC speed, flux, and density with optical coherence tomography. J Cereb Blood Flow Metab 33(11):1707-1710",
+  "doi": "10.1038/jcbfm.2013.158",
+  "pmid": "24022621",
+  "pmcid": "PMC3824190",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "abstract only",
+  "read_class": "abstract",
+  "questions": [
+   3
+  ],
+  "summary": "ANIMAL (rodent brain). Shows that OCT captures the passage of single red cells through many capillaries at once and yields speed, flux and linear density per capillary. Method paper; opened for the principle that the capillary OCT signal is a train of single cells, no retinal numbers."
+ },
+ {
+  "key": "Li2016",
+  "citation": "Li B, Lee J, Boas DA, Lesage F. 2016. Contribution of low- and high-flux capillaries to slow hemodynamic fluctuations in the cerebral cortex of mice. J Cereb Blood Flow Metab 36(8):1351-1356",
+  "doi": "10.1177/0271678x16649195",
+  "pmid": "27165011",
+  "pmcid": "PMC4976754",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "abstract only",
+  "read_class": "abstract",
+  "questions": [
+   4
+  ],
+  "summary": "ANIMAL (mouse brain cortex, red-cell flux per capillary by OCT). Capillaries of low baseline flux gain most under hypercapnia while those of high flux saturate, so the flux becomes more even; capillaries of higher flux fluctuate more at 0.01 to 0.1 Hz. Brain, no retinal numbers."
+ },
+ {
+  "key": "GuevaraTorres2016",
+  "citation": "Guevara-Torres A, Joseph A, Schallek JB. 2016. Label free measurement of retinal blood cell flux, velocity, hematocrit and capillary width in the living mouse eye. Biomed Opt Express 7(10):4228-4249",
+  "doi": "10.1364/boe.7.004228",
+  "pmid": "27867728",
+  "pmcid": "PMC5102544",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "abstract only (no full-text file obtainable)",
+  "read_class": "abstract",
+  "questions": [
+   4
+  ],
+  "summary": "ANIMAL (mouse retina). Method paper for counting single blood cells in a capillary with a fast line scan under adaptive optics, without dye; the later paper of the same group (Dholakia2022) holds the distribution used here. Nothing taken beyond the method."
+ },
+ {
+  "key": "Ganesan2010",
+  "citation": "Ganesan P, He S, Xu H. 2010. Analysis of retinal circulation using an image-based network model of retinal vasculature. Microvasc Res 80(1):99-109",
+  "doi": "10.1016/j.mvr.2010.02.005",
+  "pmid": "20156460",
+  "pmcid": null,
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "abstract only",
+  "read_class": "abstract",
+  "questions": [
+   4
+  ],
+  "summary": "MODEL (mouse retina network built from confocal images, with plasma skimming at bifurcations and the diameter dependence of viscosity). Gives distributions of pressure, flow and haematocrit over the network. The abstract holds no share of capillaries with low haematocrit; nothing taken."
+ },
+ {
+  "key": "Song2019",
+  "citation": "Song W, Zhou L, Yi J, Yi J. 2019. Volumetric fluorescein angiography (vFA) by oblique scanning laser ophthalmoscopy in mouse retina at 200 B-scans per second. Biomed Opt Express 10(9):4907-4918",
+  "doi": "10.1364/boe.10.004907",
+  "pmid": "31565534",
+  "pmcid": "PMC6757486",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "abstract only (no full-text file obtainable)",
+  "read_class": "abstract",
+  "questions": [
+   2
+  ],
+  "summary": "ANIMAL (mouse retina). Depth-resolved fluorescein angiography at two volumes per second that shows flow in single capillaries by depth. Opened as a possible reference method; no comparison with OCT angiography, nothing taken."
+ },
+ {
+  "key": "Basaran2026",
+  "citation": "Başaran MD, Cakir-Aktas C, Sever-Bahcekapili M, Dalkara T, Erdener ŞE. 2026. Where and how do leukocytes stall in retinal microcirculation: A spatiotemporal analysis with a focus on junctions and pericytes. J Cereb Blood Flow Metab 46(5):1204-1218",
+  "doi": "10.1177/0271678x251399062",
+  "pmid": "41358419",
+  "pmcid": null,
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "abstract only",
+  "read_class": "abstract",
+  "questions": [
+   4
+  ],
+  "summary": "ANIMAL (anaesthetised mouse retina, labelled leukocytes). A significant number of leukocyte stalls occur at bifurcations and near pericyte somas and go with changes of the red-cell flow in the branch. The abstract gives no share of capillaries stalled at an instant."
+ },
+ {
+  "key": "BedggoodMetha2020",
+  "citation": "Bedggood P, Metha A. 2020. Adaptive optics imaging of the retinal microvasculature. Clin Exp Optom 103(1):112-122",
+  "doi": "10.1111/cxo.12988",
+  "pmid": "31797452",
+  "pmcid": null,
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "abstract only",
+  "read_class": "abstract",
+  "questions": [
+   2
+  ],
+  "summary": "Review of adaptive optics imaging of retinal vessels. Opened in the search for a comparison of capillaries seen with adaptive optics and with OCT angiography; the abstract holds none."
+ },
+ {
+  "key": "Mino2023",
+  "citation": "Mino T, Moriguchi Y, Tamura M, Matsumoto A, Kubota A, Akiba M, Hwang Y, Makita S, Yasuno Y, Enaida H, Fujimoto JG, Wang Z. 2023. Extended and adjustable field-of-view of variable interscan time analysis by ammonite-scanning swept-source optical coherence tomography angiography. Biomed Opt Express 14(8):4112-4125",
+  "doi": "10.1364/BOE.491611",
+  "pmid": "37799706",
+  "pmcid": "PMC10549733",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "abstract only (no full-text file obtainable)",
+  "read_class": "abstract",
+  "questions": [
+   3
+  ],
+  "summary": "Prototype swept-source scan pattern with an interscan time of 1.28 ms for relative flow speed maps of the superficial and deep layers. Method paper; no count of capillaries by interscan time, nothing taken."
+ },
+ {
+  "key": "Nishigori2022",
+  "citation": "Nishigori N, Muraoka Y, Ishikura M, Kadomoto S, Mori Y, Numa S, Murakami T, Ooto S, Tsujikawa A. 2022. Macular blood flow changes in branch retinal vein occlusion examined by optical coherence tomography angiography variable interscan time analysis. Retina 42(11):2210-2217",
+  "doi": "10.1097/IAE.0000000000003596",
+  "pmid": "35982475",
+  "pmcid": "PMC9584043",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "abstract (the full-text file was fetched; nothing on healthy eyes taken)",
+  "read_class": "abstract",
+  "questions": [
+   3
+  ],
+  "summary": "Canon OCT-A1 4x4 mm at interscan times 7.6 and 20.6 ms in eyes with branch vein occlusion: the parafoveal density is higher at the longer time in affected sectors. Diseased eyes only; the healthy counterpart is Ishikura2023."
+ },
+ {
+  "key": "Zhou2025",
+  "citation": "Zhou J, Chen W, Tang J. 2025. Dual acquisition scheme-based optical coherence tomography 3D angiography. J Biomed Opt 30(5):056004",
+  "doi": "10.1117/1.JBO.30.5.056004",
+  "pmid": "40342522",
+  "pmcid": "PMC12061512",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "abstract (the full-text file was fetched; brain, nothing taken)",
+  "read_class": "abstract",
+  "questions": [
+   3
+  ],
+  "summary": "ANIMAL (rodent brain). An acquisition scheme meant to remove projection tails and to detect more capillaries in three dimensions. Opened in the search on repeats and capillary detection; nothing that bears on a retinal slab."
+ },
+ {
+  "key": "Kurokawa2024",
+  "citation": "Kurokawa K, Nemeth M. 2024. Multifunctional adaptive optics optical coherence tomography allows cellular scale reflectometry, polarimetry, and angiography in the living human eye. Biomed Opt Express 15(2):1331-1354",
+  "doi": "10.1364/BOE.505395",
+  "pmid": "38404344",
+  "pmcid": "PMC10890865",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "full text (searched for capillaries and for a comparison with clinical angiograms)",
+  "read_class": "full text",
+  "questions": [
+   2
+  ],
+  "summary": "Research adaptive optics OCT with angiography at cellular resolution in human eyes. No comparison with a commercial angiogram and no count of capillaries; nothing taken."
+ },
+ {
+  "key": "RipollesGarcia2021",
+  "citation": "Ripolles-Garcia A, Ruthel G, Ying GS, Chen Y, Cuenca N, Aguirre GD, Beltran WA. 2021. Characterization of the Canine Retinal Vasculature With Optical Coherence Tomography Angiography: Comparisons With Histology and Fluorescein Angiography. Front Neuroanat 15:785249",
+  "doi": "10.3389/fnana.2021.785249",
+  "pmid": "34966262",
+  "pmcid": "PMC8710516",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "full text (searched for the comparison with histology)",
+  "read_class": "full text",
+  "questions": [
+   2
+  ],
+  "summary": "ANIMAL (dog, Spectralis angiograms beside confocal histology of the same regions). The agreement of the plexuses is described qualitatively; no share of capillaries seen or missed is given. Nothing quantitative taken."
+ },
+ {
+  "key": "TritonSearch",
+  "citation": "Four articles returned by the search for averaging on the Topcon Triton: Lin Y et al. 2021, BMC Ophthalmol 21(1):328; Pujari A et al. 2019, Indian J Ophthalmol 67(4):520-521; Xiong X et al. 2025, Sci Rep 16(1):1070; Shen R et al. 2021, Sci Rep 11(1):23136",
+  "doi": "10.1186/s12886-021-02093-0; 10.4103/ijo.IJO_1069_18; 10.1038/s41598-025-30721-y; 10.1038/s41598-021-02296-x",
+  "pmid": "34503457; 30900586; 41366008; 34848773",
+  "pmcid": null,
+  "opened_in_this_task": true,
+  "held_in_verified_notes": false,
+  "read": "abstracts only",
+  "read_class": "abstract",
+  "questions": [
+   1
+  ],
+  "summary": "Disease studies on the Triton (angle-closure glaucoma, amblyopia, diabetic macular ischaemia, normal-tension glaucoma). None compares a single acquisition with an average of several; recorded so that the empty result for this device can be checked."
+ },
+ {
+  "key": "Werkmeister2015",
+  "citation": "Werkmeister RM, Schmidl D, Aschinger G, Doblhoff-Dier V, Palkovits S, Wirth M, Garhofer G, Linsenmeier RA, Leitgeb RA, Schmetterer L. 2015. Retinal oxygen extraction in humans. Sci Rep 5:15763",
+  "doi": "10.1038/srep15763",
+  "pmid": "26503332",
+  "pmcid": "PMC4621499",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": true,
+  "read": "full text (local copy of the earlier check, read again)",
+  "read_class": "full text",
+  "questions": [
+   3
+  ],
+  "summary": "Eight healthy subjects, total retinal blood flow by Doppler OCT: 44.3 uL/min breathing air and 18.7 uL/min breathing 100 % oxygen (-58 %). Used here only to size the fall of flow behind the 4 % loss of capillary skeleton that Abdolahi2021 measured under oxygen; the two numbers come from different subjects."
+ },
+ {
+  "key": "Ebrahimi2024",
+  "citation": "Ebrahimi S, Bedggood P, Ding Y, Metha A, Bagchi P. 2024. A High-Fidelity Computational Model for Predicting Blood Cell Trafficking and 3D Capillary Hemodynamics in Retinal Microvascular Networks. Invest Ophthalmol Vis Sci 65(13):37",
+  "doi": "10.1167/iovs.65.13.37",
+  "pmid": "39546289",
+  "pmcid": "PMC11580294",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": true,
+  "read": "full text (local copy of the earlier check, read again)",
+  "read_class": "full text",
+  "questions": [
+   4
+  ],
+  "summary": "MODEL (cell-resolved simulation of red cells in parafoveal networks traced from adaptive optics images of human eyes). Haematocrit of the capillary segments 0.14 to 0.31; no segment is empty of cells. A simulation with imposed inflow, not a measurement."
+ },
+ {
+  "key": "Ding2025",
+  "citation": "Ding Y, Metha A, Bedggood P. 2025. Red Blood Cell Distribution and Volume Changes at Capillary Junctions in the Living Human Retina. Invest Ophthalmol Vis Sci 66(14):65",
+  "doi": "10.1167/iovs.66.14.65",
+  "pmid": "41294301",
+  "pmcid": "PMC12663880",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": true,
+  "read": "full text (local copy of the earlier check, read again for the selection of junctions)",
+  "read_class": "full text",
+  "questions": [
+   4
+  ],
+  "summary": "Human parafoveal capillary junctions under adaptive optics at high frame rate; the share of red cells that a daughter branch takes follows a logit law of its share of the flow, with flow shares of 0.14 to 0.86 among the junctions measured. A junction was analysed only when all three vessels showed at least one second of clear single-file flow, so branches that carry plasma only are left out by design: the paper cannot give the share of segments with few or no cells."
+ },
+ {
+  "key": "Bonnin2024",
+  "citation": "Bonnin S, Gocho K, Norberg N, Gofas E, Lejoyeux R, Chaumette C, Grieve K, Couturier A, Paques M. 2024. Spatially resolved imaging of human macular capillaries using adaptive optics-enhanced optical coherence tomography angiography. Sci Rep 14(1):15540",
+  "doi": "10.1038/s41598-024-65534-y",
+  "pmid": "38969668",
+  "pmcid": "PMC11226425",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": true,
+  "read": "full text (local copy of the earlier check, read again)",
+  "read_class": "full text",
+  "questions": [
+   2
+  ],
+  "summary": "Adaptive optics OCT angiography of the fovea of ten healthy subjects, layer by layer. The introduction states that the diameter of retinal capillaries is close to the resolution of conventional OCT angiography in all three directions, 'so many capillaries are displayed with discontinuities', and that the layers overlap; the paper gives no count against a commercial device. Venous confluences of different layers lie one above the other and are joined by vertical venules."
+ },
+ {
+  "key": "Hwang2023",
+  "citation": "Hwang Y, Won J, Yaghy A, Takahashi H, Girgis JM, Lam K, Chen S, Moult EM, Ploner SB, Maier A, Waheed NK, Fujimoto JG. 2023. Retinal blood flow speed quantification at the capillary level using temporal autocorrelation fitting OCTA [Invited]. Biomed Opt Express 14(6):2658-2677",
+  "doi": "10.1364/BOE.488103",
+  "pmid": "37342704",
+  "pmcid": "PMC10278638",
+  "opened_in_this_task": true,
+  "held_in_verified_notes": true,
+  "read": "page extract of the PMC page through WebFetch (third reading, for repeatability and exclusions)",
+  "read_class": "secondary",
+  "questions": [
+   1,
+   3
+  ],
+  "summary": "Prototype swept-source instrument at 600 kHz with interscan times of 1 to 5 ms; the flow signal of a capillary saturates as 1 - exp(-alpha t). Between two repeated acquisitions the decay constant of single capillary segments has a coefficient of variation of 0.194 and 0.164 in the superficial and intermediate layers and 0.160 and 0.154 in the deep layer. The page gives no threshold below which a segment was dropped and no distribution of the constant over capillaries."
+ },
+ {
+  "key": "Kraker2020",
+  "citation": "Kraker JA, Omoba BS, Cava JA, Gilat Schmidt T, Chui TY, Rosen RB, Kim JE, Carroll J, Linderman RE. 2020. Assessing the Influence of OCT-A Device and Scan Size on Retinal Vascular Metrics. Transl Vis Sci Technol 9(11):7",
+  "doi": "10.1167/tvst.9.11.7",
+  "pmid": "33101784",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (imaging.sources.json: full text)",
+  "read_class": "secondary",
+  "questions": [
+   1,
+   5
+  ],
+  "summary": "AngioVue, 15 healthy eyes, the five best of ten frames averaged (imaging_verified.md, rows 17 and 20): at 3 mm, 6 mm HD and 8 mm scan size the mean intercapillary area is 2003, 2612 and 7820 um2, the number of skeleton end points 1872, 1535 and 484 per image and the binary density 49.0, 49.3 and 42.8 %. Used here for the number of end points that an automatic skeleton of an averaged real image still has."
+ },
+ {
+  "key": "Iafe2016",
+  "citation": "Iafe NA, Phasukkijwatana N, Chen X, Sarraf D. 2016. Retinal Capillary Density and Foveal Avascular Zone Area Are Age-Dependent: Quantitative Analysis Using Optical Coherence Tomography Angiography. Invest Ophthalmol Vis Sci 57(13):5780-5787",
+  "doi": "10.1167/iovs.16-20045",
+  "pmid": "27792812",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (imaging.sources.json: abstract)",
+  "read_class": "secondary",
+  "questions": [
+   5
+  ],
+  "summary": "AngioVue superficial slab, 113 healthy eyes: skeleton length per area 13.43 mm-1 on 3 mm scans and 5.91 mm-1 on 6 mm scans (imaging_verified.md, row 20; abstract)."
+ },
+ {
+  "key": "Garrity2017",
+  "citation": "Garrity ST, Iafe NA, Phasukkijwatana N, Chen X, Sarraf D. 2017. Quantitative Analysis of Three Distinct Retinal Capillary Plexuses in Healthy Eyes Using Optical Coherence Tomography Angiography. Investigative Ophthalmology & Visual Science 58(12):5548-5555.",
+  "doi": "10.1167/iovs.17-22036",
+  "pmid": "29075766",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (depth_flow.sources.json: abstract)",
+  "read_class": "secondary",
+  "questions": [
+   5
+  ],
+  "summary": "AngioVue with projection removal, 152 healthy eyes: vessel length density 15.48, 15.28 and 16.33 per mm in the superficial, intermediate and deep plexus (imaging_verified.md, row 49; abstract)."
+ },
+ {
+  "key": "Durbin2017",
+  "citation": "Durbin MK, An L, Shemonski ND, Soares M, Santos T, Lopes M, Neves C, Cunha-Vaz J. 2017. Quantification of Retinal Microvascular Density in Optical Coherence Tomographic Angiography Images in Diabetic Retinopathy. JAMA Ophthalmol 135(4):370-376",
+  "doi": "10.1001/jamaophthalmol.2017.0080",
+  "pmid": "28301651",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (imaging.sources.json: full text)",
+  "read_class": "secondary",
+  "questions": [
+   5
+  ],
+  "summary": "Cirrus AngioPlex 3x3 mm superficial slab, 50 healthy eyes: perfusion density 0.419 and skeleton length per area 22.5 mm-1 (imaging_verified.md, row 19)."
+ },
+ {
+  "key": "Lim2018",
+  "citation": "Lim HB, Kim YW, Kim JM, Jo YJ, Kim JY. 2018. The Importance of Signal Strength in Quantitative Assessment of Retinal Vessel Density Using Optical Coherence Tomography Angiography. Sci Rep 8(1):12897",
+  "doi": "10.1038/s41598-018-31321-9",
+  "pmid": "30150636",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (imaging.sources.json: full text)",
+  "read_class": "secondary",
+  "questions": [
+   3,
+   5
+  ],
+  "summary": "Cirrus AngioPlex 6x6 mm superficial slab, healthy eyes by signal strength: skeleton length per area 12.71, 14.56, 16.18 and 17.17 mm-1 at signal strength 7, 8, 9 and 10 (imaging_verified.md, rows 19 and 21)."
+ },
+ {
+  "key": "Corvi2020",
+  "citation": "Corvi F, Corradetti G, Parrulli S, Pace L, Staurenghi G, Sadda SR. 2020. Comparison and repeatability of high resolution and high speed scans from Spectralis optical coherence tomography angiography. Transl Vis Sci Technol 9(10):29",
+  "doi": "10.1167/tvst.9.10.29",
+  "pmid": "33062392",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (imaging.sources.json: full text)",
+  "read_class": "secondary",
+  "questions": [
+   1,
+   5
+  ],
+  "summary": "Spectralis, 41 healthy eyes: skeleton length density of the superficial slab 8.30 with the high-resolution scan (5.7 um between A-scans) and 7.38 with the high-speed scan (11.5 um); area density 32.2 and 33.1 % (imaging_verified.md, row 35)."
+ },
+ {
+  "key": "Jia2012",
+  "citation": "Jia Y, Tan O, Tokayer J, Potsaid B, Wang Y, Liu JJ, Kraus MF, Subhash H, Fujimoto JG, Hornegger J, Huang D. 2012. Split-spectrum amplitude-decorrelation angiography with optical coherence tomography. Opt Express 20(4):4710-25",
+  "doi": "10.1364/OE.20.004710",
+  "pmid": "22418228",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (imaging.sources.json: full text)",
+  "read_class": "secondary",
+  "questions": [
+   3
+  ],
+  "summary": "Research swept-source SSADA, 6 eyes: connectivity of the skeleton (connected pixels over all skeleton pixels) 0.82 with split spectrum and 0.61 with the full spectrum; the flow signal is set to zero where the reflectance is below the background mean plus two standard deviations (imaging_verified.md, rows 10 and 11)."
+ },
+ {
+  "key": "WangJ2017",
+  "citation": "Wang J, Zhang M, Hwang TS, Bailey ST, Huang D, Wilson DJ, Jia Y. 2017. Reflectance-based projection-resolved optical coherence tomography angiography [Invited]. Biomed Opt Express 8(3):1536-1548",
+  "doi": "10.1364/BOE.8.001536",
+  "pmid": "28663848",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (imaging.sources.json: full text)",
+  "read_class": "secondary",
+  "questions": [
+   3
+  ],
+  "summary": "Commercial AngioVue volumes of 15 healthy eyes after projection-resolved processing: skeleton connectivity 0.96, 0.93 and 0.80 in the superficial, intermediate and deep plexus; 0.98, 0.98 and 0.95 after the reflectance-based variant (imaging_verified.md, row 11 and source table; page extract there)."
+ },
+ {
+  "key": "Gao2016",
+  "citation": "Gao SS, Jia Y, Liu L, Zhang M, Takusagawa HL, Morrison JC, Huang D. 2016. Compensation for Reflectance Variation in Vessel Density Quantification by Optical Coherence Tomography Angiography. Invest Ophthalmol Vis Sci 57(10):4485-92",
+  "doi": "10.1167/iovs.16-20080",
+  "pmid": "27571015",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (imaging.sources.json: full text)",
+  "read_class": "secondary",
+  "questions": [
+   3
+  ],
+  "summary": "AngioVue 6x6 mm: the decorrelation of the background inside the FAZ rises with the reflectance of the scan; a fixed threshold at the 97.5th percentile (0.0347) gives 73.2 % density, and a threshold that follows reflectance removes the dependence on signal strength (imaging_verified.md, rows 8 and 17)."
+ },
+ {
+  "key": "YuJJ2019",
+  "citation": "Yu JJ, Camino A, Liu L, Zhang X, Wang J, Gao SS, Jia Y, Huang D. 2019. Signal Strength Reduction Effects in OCT Angiography. Ophthalmol Retina 3(10):835-842",
+  "doi": "10.1016/j.oret.2019.04.029",
+  "pmid": "31257069",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (imaging.sources.json: full text)",
+  "read_class": "secondary",
+  "questions": [
+   3
+  ],
+  "summary": "AngioVue 3 mm, density against signal strength index: 0.509 % per unit with a filter, 0.442 % with defocus, 0.378 % between repeated scans (imaging_verified.md, row 21)."
+ },
+ {
+  "key": "Rabiolo2018",
+  "citation": "Rabiolo A, Gelormini F, Sacconi R, Cicinelli MV, Triolo G, Bettin P, Nouri-Mahdavi K, Bandello F, Querques G. 2018. Comparison of methods to quantify macular and peripapillary vessel density in optical coherence tomography angiography. PLoS One 13(10):e0205773",
+  "doi": "10.1371/journal.pone.0205773",
+  "pmid": "30335815",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (imaging.sources.json: full text)",
+  "read_class": "secondary",
+  "questions": [
+   3
+  ],
+  "summary": "PLEX Elite 6x6 mm, 44 healthy eyes: the density of the same superficial images is 35.1 to 51.6 % according to the threshold rule (multilevel, Otsu, default, mean, adaptive, fixed, manual) (imaging_verified.md, row 22)."
+ },
+ {
+  "key": "Su2016",
+  "citation": "Su JP, Chandwani R, Gao SS, Pechauer AD, Zhang M, Wang J, Jia Y, Huang D, Liu G. 2016. Calibration of optical coherence tomography angiography with a microfluidic chip. J Biomed Opt 21(8):86015",
+  "doi": "10.1117/1.JBO.21.8.086015",
+  "pmid": "27557344",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (imaging.sources.json: full text)",
+  "read_class": "secondary",
+  "questions": [
+   3
+  ],
+  "summary": "AngioVue phantom: decorrelation of static scatterers 0.030 to 0.036 on the en face maximum projection; source of the overlap law used in the instrument chain (imaging_verified.md, row 5)."
+ },
+ {
+  "key": "Tokayer2013",
+  "citation": "Tokayer J, Jia Y, Dhalla AH, Huang D. 2013. Blood flow velocity quantification using split-spectrum amplitude-decorrelation angiography with optical coherence tomography. Biomedical Optics Express 4(10):1909-1924.",
+  "doi": "10.1364/BOE.4.001909",
+  "pmid": "24156053",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (depth_flow.sources.json: full text)",
+  "read_class": "secondary",
+  "questions": [
+   3
+  ],
+  "summary": "Phantom with whole blood in a tube wider than the beam: decorrelation = 0.24 x interscan time x speed + 0.08 up to 0.18, saturating at 0.2 mm/s for 2 ms (depth_flow_verified.md, row 50)."
+ },
+ {
+  "key": "Hwang2025",
+  "citation": "Hwang Y, Takahashi H, Won J, Yaghy A, Marmalidou A, Kaiser SM, Jamil MU, Baumal CR, Waheed NK, Fujimoto JG. 2025. Quantification of capillary blood flow speeds in diabetic retinopathy using variable interscan time analysis optical coherence tomography angiography. Retina 45(1):35-43.",
+  "doi": "10.1097/IAE.0000000000004279",
+  "pmid": "39325827",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (depth_flow.sources.json: full text)",
+  "read_class": "secondary",
+  "questions": [
+   3
+  ],
+  "summary": "37 healthy eyes: decay constant of the capillary signal about 2 per ms in the superficial and intermediate capillaries and 0.7 to 0.85 of that in the deep plexus; two example capillaries 0.88 and 1.99 per ms; at 3 ms the superficial signal is more than 99 % saturated (imaging_verified.md, row 31)."
+ },
+ {
+  "key": "An2018",
+  "citation": "An D, Balaratnasingam C, Heisler M, Francke A, Ju M, McAllister IL, Sarunic M, Yu DY. 2018. Quantitative comparisons between optical coherence tomography angiography and matched histology in the human eye. Exp Eye Res 170:13-19",
+  "doi": "10.1016/j.exer.2018.02.006",
+  "pmid": "29448042",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (imaging.sources.json: abstract)",
+  "read_class": "secondary",
+  "questions": [
+   2
+  ],
+  "summary": "Human donor eyes perfused with red cells, custom OCT angiography against confocal histology of the same tissue, 23 image pairs of 4 eyes: capillary width 10.2 against 8.2 um, area density 40.2 against 52.1 % (plexuses_verified.md, row 30; abstract, full text not accessible)."
+ },
+ {
+  "key": "Balaratnasingam2018",
+  "citation": "Balaratnasingam C, An D, Sakurada Y, Lee CS, Lee AY, McAllister IL, Freund KB, Sarunic M, Yu DY. 2018. Comparisons Between Histology and Optical Coherence Tomography Angiography of the Periarterial Capillary-Free Zone. Am J Ophthalmol 189:55-64",
+  "doi": "10.1016/j.ajo.2018.02.007",
+  "pmid": "29470970",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (plexuses.sources.json: full text)",
+  "read_class": "secondary",
+  "questions": [
+   2
+  ],
+  "summary": "Intermediate and deep capillaries crossing under retinal arteries: 1.80 +- 0.33 in histology (11 images, donors) against 0.60 +- 0.19 in OCT angiograms of four devices (16 images, other people), in the unit printed by the paper; OCT angiography shows one third of them (plexuses_verified.md, row 32)."
+ },
+ {
+  "key": "Mammo2015",
+  "citation": "Mammo Z, Balaratnasingam C, Yu P, Xu J, Heisler M, Mackenzie P, Merkur A, Kirker A, Albiani D, Freund KB, Sarunic MV, Yu DY. 2015. Quantitative Noninvasive Angiography of the Fovea Centralis Using Speckle Variance Optical Coherence Tomography. Invest Ophthalmol Vis Sci 56(9):5074-5086",
+  "doi": "10.1167/iovs.15-16773",
+  "pmid": "26237197",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (plexuses.sources.json: abstract)",
+  "read_class": "secondary",
+  "questions": [
+   2
+  ],
+  "summary": "Fovea: capillary density 31.2 % on speckle-variance OCT angiograms against 19.3 % on fluorescein angiograms of the same eyes (abstract; held in the verified notes)."
+ },
+ {
+  "key": "Tan2015",
+  "citation": "Tan PE, Balaratnasingam C, Xu J, Mammo Z, Han SX, Mackenzie P, Kirker AW, Albiani D, Merkur AB, Sarunic MV, Yu DY. 2015. Quantitative Comparison of Retinal Capillary Images Derived By Speckle Variance Optical Coherence Tomography With Histology. Invest Ophthalmol Vis Sci 56(6):3989-96",
+  "doi": "10.1167/iovs.14-15879",
+  "pmid": "26098464",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (imaging.sources.json: abstract)",
+  "read_class": "secondary",
+  "questions": [
+   2
+  ],
+  "summary": "Speckle-variance OCT angiography against histology of other eyes; abstract only in the verified notes, the publisher page refused again in this task (HTTP 403). No number taken."
+ },
+ {
+  "key": "Chan2015",
+  "citation": "Chan G, Balaratnasingam C, Xu J, Mammo Z, Han S, Mackenzie P, Merkur A, Kirker A, Albiani D, Sarunic MV, Yu DY. 2015. In vivo optical imaging of human retinal capillary networks using speckle variance optical coherence tomography with quantitative clinico-histological correlation. Microvasc Res 100:32-39",
+  "doi": "10.1016/j.mvr.2015.04.006",
+  "pmid": "25917012",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (plexuses.sources.json: abstract)",
+  "read_class": "secondary",
+  "questions": [
+   2
+  ],
+  "summary": "Speckle-variance OCT angiography against histology of other eyes, four networks; abstract only in the verified notes. No number taken."
+ },
+ {
+  "key": "Chan2012",
+  "citation": "Chan G, Balaratnasingam C, Yu PK, Morgan WH, McAllister IL, Cringle SJ, Yu DY. 2012. Quantitative morphometry of perifoveal capillary networks in the human retina. Investigative Ophthalmology & Visual Science 53(9):5502-5514. (author manuscript, full text)",
+  "doi": "10.1167/iovs.12-10265",
+  "pmid": "22815351",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (depth_flow.sources.json: full text)",
+  "read_class": "secondary",
+  "questions": [
+   5
+  ],
+  "summary": "Perfusion-labelled donor retinas 2 mm nasal of the fovea, 11 specimens: projected area fraction of the four networks 17.4 % (nerve fibre layer), 22.3 % (ganglion cell layer and superficial inner plexiform layer), 19.6 % and 18.0 %; area of enclosed loops 4940, 3954, 5424 and 6867 um2 (plexuses_verified.md, rows 8 and 11)."
+ },
+ {
+  "key": "Jia2017",
+  "citation": "Jia Y, Simonett JM, Wang J, Hua X, Liu L, Hwang TS, Huang D. 2017. Wide-Field OCT Angiography Investigation of the Relationship Between Radial Peripapillary Capillary Plexus Density and Nerve Fiber Layer Thickness. Investigative Ophthalmology & Visual Science 58(12):5188-5194.",
+  "doi": "10.1167/iovs.17-22593",
+  "pmid": "29049718",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (depth_flow.sources.json: full text)",
+  "read_class": "secondary",
+  "questions": [
+   5
+  ],
+  "summary": "AngioVue montage of 10 eyes: radial peripapillary capillaries are present where the nerve fibre layer is thicker than 17.9 um; device density = 0.84 x (1 - 0.81^k) with k = (thickness - 17.9 um) / 9 um, half of the ceiling at 48 um (plexuses_verified.md, row 47)."
+ },
+ {
+  "key": "Mase2016",
+  "citation": "Mase T, Ishibazawa A, Nagaoka T, Yokota H, Yoshida A. 2016. Radial Peripapillary Capillary Network Visualized Using Wide-Field Montage Optical Coherence Tomography Angiography. Invest Ophthalmol Vis Sci 57(9):OCT504-10",
+  "doi": "10.1167/iovs.15-18877",
+  "pmid": "27454659",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (plexuses.sources.json: abstract)",
+  "read_class": "secondary",
+  "questions": [
+   5
+  ],
+  "summary": "AngioVue montage, 20 eyes: no radial peripapillary capillary within 0.9 mm of the fovea; skeleton density of the bed 13.6, 11.9 and 10.4 mm-1 at 0.5, 2.5 and 5 mm from the disc edge (plexuses_verified.md, rows 13 and 14; abstract)."
+ },
+ {
+  "key": "Najeeb2022",
+  "citation": "Najeeb S, Ganne P, Damagatla M, Chaitanya G, Krishnappa NC. 2022. Mapping the thickness of retinal layers using Spectralis spectral domain optical coherence tomography in Indian eyes. Indian Journal of Ophthalmology 70(8):2990-2997.",
+  "doi": "10.4103/ijo.IJO_81_22",
+  "pmid": "35918959",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (depth_flow.sources.json: full text)",
+  "read_class": "secondary",
+  "questions": [
+   5
+  ],
+  "summary": "Spectralis segmentation, 50 eyes under 30 years: nerve fibre layer thickness in the inner ring (1 to 3 mm) 22.6 um superior, 20.1 nasal, 24.4 inferior and 16.3 temporal; in the outer ring (3 to 6 mm) 35.9, 46.8, 39.5 and 17.5 um (table A1 of the earlier report, checked in depth_flow_verified.md, row 6)."
+ },
+ {
+  "key": "Campbell2017",
+  "citation": "Campbell JP, Zhang M, Hwang TS, Bailey ST, Wilson DJ, Jia Y, Huang D. 2017. Detailed Vascular Anatomy of the Human Retina by Projection-Resolved Optical Coherence Tomography Angiography. Scientific Reports 7:42201.",
+  "doi": "10.1038/srep42201",
+  "pmid": "28186181",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (depth_flow.sources.json: full text)",
+  "read_class": "secondary",
+  "questions": [
+   5
+  ],
+  "summary": "Projection-resolved AngioVue, 9 eyes: peak single-plane capillary density of the macula 0.28 to 0.31 (superficial), 0.21 to 0.22 (intermediate) and 0.13 to 0.15 (deep) (depth_flow_verified.md, row 47)."
+ },
+ {
+  "key": "Lavia2020",
+  "citation": "Lavia C, Mece P, Nassisi M, Bonnin S, Marie-Louise J, Couturier A, Erginay A, Tadayoni R, Gaudric A. 2020. Retinal Capillary Plexus Pattern and Density from Fovea to Periphery Measured in Healthy Eyes with Swept-Source Optical Coherence Tomography Angiography. Scientific Reports 10:1474.",
+  "doi": "10.1038/s41598-020-58359-y",
+  "pmid": "32001769",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (depth_flow.sources.json: full text)",
+  "read_class": "secondary",
+  "questions": [
+   5
+  ],
+  "summary": "PLEX Elite, 10 eyes, large vessels masked: flow pixel fraction at 1 mm temporal 33.0 % (superficial), 17.2 % (intermediate) and 18.7 % (deep); at 2 mm 32.7, 19.0 and 18.4 % (plexuses_verified.md, row 17)."
+ },
+ {
+  "key": "An2020",
+  "citation": "An D, Yu P, Freund KB, Yu DY, Balaratnasingam C. 2020. Three-Dimensional Characterization of the Normal Human Parafoveal Microvasculature Using Structural Criteria and High-Resolution Confocal Microscopy. Investigative Ophthalmology & Visual Science 61(10):3.",
+  "doi": "10.1167/iovs.61.10.3",
+  "pmid": "32749461",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (depth_flow.sources.json: full text)",
+  "read_class": "secondary",
+  "questions": [
+   4,
+   5
+  ],
+  "summary": "Confocal histology of the parafovea (0.5 to 1.4 mm), 16 eyes: about 11 arteriolar inflow and 11 venular outflow pathways per mm2 between the plexuses; third-order arterioles 17.9 um and venules 18.8 um; 34 % of the venous outflow pathways drain the superficial plexus alone (depth_flow_verified.md, rows 23, 33 and 36)."
+ },
+ {
+  "key": "Cabral2022",
+  "citation": "Cabral D, Fradinho AC, Pereira T, Ramakrishnan MS, Bacci T, An D, Tenreiro S, Seabra MC, Balaratnasingam C, Freund KB. 2022. Macular Vascular Imaging and Connectivity Analysis Using High-Resolution Optical Coherence Tomography. Translational Vision Science & Technology 11(6):2.",
+  "doi": "10.1167/tvst.11.6.2",
+  "pmid": "35648637",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (depth_flow.sources.json: full text)",
+  "read_class": "secondary",
+  "questions": [
+   4,
+   5
+  ],
+  "summary": "High-resolution OCT, 8 eyes: 9 +- 3 inflow and 10 +- 3 outflow connections per mm2 between the plexuses (depth_flow_verified.md, row 23)."
+ },
+ {
+  "key": "Tam2010",
+  "citation": "Tam J, Martin JA, Roorda A. 2010. Noninvasive visualization and analysis of parafoveal capillaries in humans. Invest Ophthalmol Vis Sci 51(3):1691-1698",
+  "doi": "10.1167/iovs.09-4483",
+  "pmid": "19907024",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (plexuses.sources.json: full text)",
+  "read_class": "secondary",
+  "questions": [
+   5
+  ],
+  "summary": "Adaptive optics SLO motion contrast, 7 healthy subjects: capillary length per area 30.3 to 34.0 mm-1 in a band at the edge of the FAZ, a single layer (plexuses_verified.md, row 10)."
+ },
+ {
+  "key": "Popovic2011",
+  "citation": "Popovic Z, Knutsson P, Thaung J, Owner-Petersen M, Sjöstrand J. 2011. Noninvasive imaging of human foveal capillary network using dual-conjugate adaptive optics. Invest Ophthalmol Vis Sci 52(5):2649-55",
+  "doi": "10.1167/iovs.10-6054",
+  "pmid": "21228372",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (plexuses.sources.json: abstract)",
+  "read_class": "secondary",
+  "questions": [
+   5
+  ],
+  "summary": "Dual-conjugate adaptive optics, 5 subjects: capillary length per area 38.0 and 36.4 mm-1 from the FAZ edge to 500 and 750 um from the centre (plexuses_verified.md, row 10; abstract)."
+ },
+ {
+  "key": "Gu2018",
+  "citation": "Gu B, Wang X, Twa MD, Tam J, Girkin CA, Zhang Y. 2018. Noninvasive in vivo characterization of erythrocyte motion in human retinal capillaries using high-speed adaptive optics near-confocal imaging. Biomedical Optics Express 9(8):3653-3677.",
+  "doi": "10.1364/BOE.9.003653",
+  "pmid": "30338146",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (depth_flow.sources.json: full text)",
+  "read_class": "secondary",
+  "questions": [
+   4
+  ],
+  "summary": "High-speed adaptive optics imaging of 92 human parafoveal capillaries: one arrest of red-cell motion of 0.25 s was seen (held in the verified notes)."
+ },
+ {
+  "key": "Bedggood2012",
+  "citation": "Bedggood P, Metha A. 2012. Direct visualization and characterization of erythrocyte flow in human retinal capillaries. Biomedical Optics Express 3(12):3264-3277.",
+  "doi": "10.1364/boe.3.003264",
+  "pmid": "23243576",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (depth_flow.sources.json: abstract)",
+  "read_class": "secondary",
+  "questions": [
+   4
+  ],
+  "summary": "Spread of red-cell velocity over a human capillary network at one instant: SD over mean 0.50 +- 0.056 (depth_flow_verified.md, row 33; abstract)."
+ },
+ {
+  "key": "Giarratano2020",
+  "citation": "Giarratano Y, Bianchi E, Gray C, Morris A, MacGillivray T, Dhillon B, Bernabeu MO, 2020, Automated segmentation of optical coherence tomography angiography images: benchmark data and clinically relevant metrics, Transl Vis Sci Technol, 9(13), 5",
+  "doi": "10.1167/tvst.9.13.5",
+  "pmid": "33344049",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (prior_work.sources.json: full text)",
+  "read_class": "secondary",
+  "questions": [
+   1
+  ],
+  "summary": "The Edinburgh set of 55 regions of about 0.9 mm (91 x 91 px at 9.9 um) of AngioVue superficial slabs with manual tracings; every region is a single acquisition (prior work notes). Its tracings are the source of the 1.46 free ends per mm named in the task."
+ },
+ {
+  "key": "Bedggood2024",
+  "citation": "Bedggood P, Ding Y, Metha A. 2024. Changes to the shape, orientation and packing of red cells as a function of retinal capillary size. Biomedical Optics Express 15(2):558-578.",
+  "doi": "10.1364/BOE.511093",
+  "pmid": "38404337",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (depth_flow.sources.json: full text)",
+  "read_class": "secondary",
+  "questions": [
+   3,
+   4
+  ],
+  "summary": "Flood-illumination adaptive optics of human parafoveal capillaries: red cells are spaced about 20 um apart and occupy 0.46 to 0.48 of the capillary length (depth_flow_verified.md, row 37)."
+ },
+ {
+  "key": "Neriyanuri2023",
+  "citation": "Neriyanuri S, Bedggood P, Symons RCA, Metha AB. 2023. Flow heterogeneity and factors contributing to the variability in retinal capillary blood flow. Investigative Ophthalmology & Visual Science 64(10):15.",
+  "doi": "10.1167/iovs.64.10.15",
+  "pmid": "37450310",
+  "pmcid": null,
+  "opened_in_this_task": false,
+  "held_in_verified_notes": true,
+  "read": "not opened in this task; taken from the verified notes (depth_flow.sources.json: full text)",
+  "read_class": "secondary",
+  "questions": [
+   3,
+   4
+  ],
+  "summary": "Human parafoveal capillaries: 48 red cells per mm of capillary (SD 14.8, range 24 to 94), cells occupy 0.41 of the length (depth_flow_verified.md, row 37)."
+ }
+]

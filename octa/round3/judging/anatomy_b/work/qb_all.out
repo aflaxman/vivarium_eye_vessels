@@ -1,0 +1,103 @@
+there: combined 6002_m4
+there: combined 6002_fovea6
+there: combined 6002_odd3
+19:14:23 eye 6002: same_field 86410:0+0+0/86410:0+0+0  same_saved 143623:0+0+0/143623:0+0+0  shift_field 86410:0+0+0/86410:0+0+0  shift_saved 143623:0+0+0/143623:0+0+0  odd_field 87360:0+0+0/87360:0+0+0  odd_saved 143989:0+0+0/143989:0+0+0  
+19:14:53 combined 6003_m4 exit 0 load 7.38 "seconds_make": 28.45, "seconds_process": 29.77 "peak_memory_mb": 498.0
+19:15:35 combined 6003_fovea6 exit 0 load 7.06 "seconds_make": 40.1, "seconds_process": 40.89 "peak_memory_mb": 628.3
+19:15:54 combined 6003_odd3 exit 0 load 6.98 "seconds_make": 17.33, "seconds_process": 18.59 "peak_memory_mb": 434.5
+19:16:12 eye 6003: same_field 82733:0+0+0/82733:0+0+0  same_saved 138471:0+0+0/138471:0+0+0  shift_field 82733:0+0+0/82733:0+0+0  shift_saved 138471:0+0+0/138471:0+0+0  odd_field 83409:0+0+0/83409:0+0+0  odd_saved 139291:0+0+0/139291:0+0+0  
+19:16:40 combined 6006_m4 exit 0 load 6.67 "seconds_make": 26.17, "seconds_process": 27.33 "peak_memory_mb": 475.2
+19:17:30 combined 6006_fovea6 exit 0 load 7.42 "seconds_make": 47.36, "seconds_process": 48.96 "peak_memory_mb": 615.8
+19:17:53 combined 6006_odd3 exit 0 load 7.62 "seconds_make": 21.71, "seconds_process": 22.56 "peak_memory_mb": 388.8
+19:18:17 eye 6006: same_field 80883:0+0+0/80883:0+0+0  same_saved 130412:0+0+0/130412:0+0+0  shift_field 80883:0+0+0/80883:0+0+0  shift_saved 130412:0+0+0/130412:0+0+0  odd_field 81090:0+0+0/81090:0+0+0  odd_saved 130890:0+0+0/130890:0+0+0  
+19:18:41 combined 6007_m4 exit 0 load 7.34 "seconds_make": 21.79, "seconds_process": 23.04 "peak_memory_mb": 480.9
+19:19:19 combined 6007_fovea6 exit 0 load 7.06 "seconds_make": 36.0, "seconds_process": 36.8 "peak_memory_mb": 630.8
+19:19:41 combined 6007_odd3 exit 0 load 6.99 "seconds_make": 20.69, "seconds_process": 21.82 "peak_memory_mb": 386.2
+19:20:00 eye 6007: same_field 83495:0+0+0/83495:0+0+0  same_saved 134128:0+0+0/134128:0+0+0  shift_field 83495:0+0+0/83495:0+0+0  shift_saved 134128:0+0+0/134128:0+0+0  odd_field 83913:0+0+0/83913:0+0+0  odd_saved 135178:0+0+0/135178:0+0+0  
+19:20:37 combined 6004_m4 exit 0 load 7.07 "seconds_make": 23.06, "seconds_process": 36.29 "peak_memory_mb": 480.1
+19:20:42 eye 6004: shift_field 80928:0+0+0/80928:0+0+0  shift_saved 132755:0+0+0/132755:0+0+0  
+19:21:27 combined 6005_m4 exit 0 load 6.92 "seconds_make": 27.58, "seconds_process": 43.95 "peak_memory_mb": 494.6
+19:21:34 eye 6005: shift_field 83485:0+0+0/83485:0+0+0  shift_saved 136086:0+0+0/136086:0+0+0  
+19:22:24 combined 6008_m4 exit 0 load 7.26 "seconds_make": 28.42, "seconds_process": 48.86 "peak_memory_mb": 493.5
+19:22:32 eye 6008: shift_field 82878:0+0+0/82878:0+0+0  shift_saved 136602:0+0+0/136602:0+0+0  
+there: combined 6301_fovea3
+there: combined 6301_m4
+19:22:33 eye 6301: shift_field 90225:0+0+0/90225:0+0+0  shift_saved 145870:0+0+0/145870:0+0+0  
+19:23:18 combined 6302_fovea3 exit 0 load 8.48 "seconds_make": 23.26, "seconds_process": 43.62 "peak_memory_mb": 394.1
+19:23:55 combined 6302_m4 exit 0 load 9.06 "seconds_make": 35.14, "seconds_process": 36.66 "peak_memory_mb": 490.6
+19:24:23 eye 6302: shift_field 85531:0+0+0/85531:0+0+0  shift_saved 137024:0+0+0/137024:0+0+0  
+19:24:44 combined 6103_fovea3 exit 0 load 8.33 "seconds_make": 19.36, "seconds_process": 20.66 "peak_memory_mb": 373.3
+19:25:07 combined 6104_fovea3 exit 0 load 8.55 "seconds_make": 22.03, "seconds_process": 22.95 "peak_memory_mb": 378.7
+19:25:07 rules done
+19:25:10 combined 6001_fovea3 exit 0 8 parts
+19:25:12 combined 6002_fovea3 exit 0 8 parts
+19:25:15 combined 6003_fovea3 exit 0 8 parts
+19:25:17 combined 6004_fovea3 exit 0 8 parts
+19:25:20 combined 6005_fovea3 exit 0 8 parts
+19:25:22 combined 6006_fovea3 exit 0 8 parts
+19:25:25 combined 6007_fovea3 exit 0 8 parts
+19:25:28 combined 6008_fovea3 exit 0 8 parts
+19:25:31 combined 6001_m4 exit 0 2 parts
+19:26:23 combined 6002_m4 exit 0 2 parts
+19:27:17 combined 6003_m4 exit 0 2 parts
+19:28:13 combined 6004_m4 exit 0 2 parts
+19:29:04 combined 6005_m4 exit 0 2 parts
+19:30:02 combined 6006_m4 exit 0 2 parts
+19:30:49 combined 6007_m4 exit 0 2 parts
+19:31:39 combined 6008_m4 exit 0 2 parts
+19:31:39 measures done: eight_eyes_3mm nasal_window
+19:31:46 third combined 6001_fovea3 exit 0
+19:31:51 third combined 6002_fovea3 exit 0
+19:31:58 third combined 6003_fovea3 exit 0
+19:32:04 third combined 6004_fovea3 exit 0
+19:32:10 third combined 6005_fovea3 exit 0
+19:32:17 third combined 6006_fovea3 exit 0
+19:32:23 third combined 6007_fovea3 exit 0
+19:32:30 third combined 6008_fovea3 exit 0
+19:32:41 third combined 6001_m4 exit 0
+19:33:12 planes combined 6001_m4 exit 0
+19:33:23 third combined 6002_m4 exit 0
+19:33:55 planes combined 6002_m4 exit 0
+19:34:13 third combined 6003_m4 exit 0
+19:34:41 planes combined 6003_m4 exit 0
+19:34:47 third combined 6004_m4 exit 0
+19:35:10 planes combined 6004_m4 exit 0
+19:35:15 third combined 6005_m4 exit 0
+19:35:28 planes combined 6005_m4 exit 0
+19:35:32 third combined 6006_m4 exit 0
+19:35:46 planes combined 6006_m4 exit 0
+19:35:50 third combined 6007_m4 exit 0
+19:36:04 planes combined 6007_m4 exit 0
+19:36:08 third combined 6008_m4 exit 0
+19:36:22 planes combined 6008_m4 exit 0
+19:36:25 third combined 6101_fovea3 exit 0
+19:36:29 third combined 6102_fovea3 exit 0
+19:36:32 third combined 6103_fovea3 exit 0
+19:36:35 third combined 6104_fovea3 exit 0
+19:36:35 third done
+19:36:38 flow 6001 exit 0 combined 6001_fovea3 A not solved 0.0 | ring, three beds: red cells median 0.6192128274814191 mean 1.043064842343583 SD/mean 1.3655392085631233 below a tenth 0.11220669378658174 flow pL/s 18.057148703685204 | root p 64.57232274254343 max 244.10160490336196
+19:36:41 flow 6102 exit 0 combined 6102_fovea3 A not solved 0.0 | ring, three beds: red cells median 0.5442225028640607 mean 1.0100531720175474 SD/mean 1.5639978112686739 below a tenth 0.12602561062751616 flow pL/s 14.506838106998494 | root p 69.2828424126148 max 518.1297227800707
+19:36:42 flow done: 6001 6102
+19:37:09 combined 6101_fovea3 exit 0 4 parts
+19:37:43 combined 6102_fovea3 exit 0 4 parts
+19:38:22 combined 6103_fovea3 exit 0 4 parts
+19:39:01 combined 6104_fovea3 exit 0 4 parts
+19:39:01 measures done: unseen_3mm
+19:40:05 third done
+19:40:18 combined 6007_fovea3_halo0.8 exit 0 load 5.77 "seconds_make": 10.3, "seconds_process": 10.84 "peak_memory_mb": 363.9
+19:40:25 6007 halo 0.8: pieces_of_the_smaller_build | grown: without 0 farthest None beyond 0.6/0.8/1.0/1.2 [0, 0, 0, 0] | lumen 0 farthest None beyond [0, 0, 0, 0] | nerve fibre bed: without 0 farthest None beyond [0, 0, 0, 0] pieces_of_the_default_build | grown: without 0 farthest None beyond 0.6/0.8/1.0/1.2 [0, 0, 0, 0] | lumen 0 farthest None beyond [0, 0, 0, 0] | nerve fibre bed: without 0 farthest None beyond [0, 0, 0, 0] 
+19:40:36 combined 6003_fovea3_halo0.8 exit 0 load 5.60 "seconds_make": 9.98, "seconds_process": 10.51 "peak_memory_mb": 410.8
+19:40:42 6003 halo 0.8: pieces_of_the_smaller_build | grown: without 0 farthest None beyond 0.6/0.8/1.0/1.2 [0, 0, 0, 0] | lumen 0 farthest None beyond [0, 0, 0, 0] | nerve fibre bed: without 6 farthest 0.8490808825025427 beyond [6, 6, 0, 0] pieces_of_the_default_build | grown: without 0 farthest None beyond 0.6/0.8/1.0/1.2 [0, 0, 0, 0] | lumen 0 farthest None beyond [0, 0, 0, 0] | nerve fibre bed: without 4 farthest 0.8283872630692544 beyo
+19:40:42 qb_reach 0.8 done
+19:40:59 combined 6101_fovea3_halo1.5 exit 0 load 5.11 "seconds_make": 14.17, "seconds_process": 14.7 "peak_memory_mb": 444.5
+19:41:04 6101 halo 1.5: pieces_of_the_smaller_build | grown: without 0 farthest None beyond 0.6/0.8/1.0/1.2 [0, 0, 0, 0] | lumen 0 farthest None beyond [0, 0, 0, 0] | nerve fibre bed: without 0 farthest None beyond [0, 0, 0, 0] pieces_of_the_default_build | grown: without 0 farthest None beyond 0.6/0.8/1.0/1.2 [0, 0, 0, 0] | lumen 0 farthest None beyond [0, 0, 0, 0] | nerve fibre bed: without 0 farthest None beyond [0, 0, 0, 0] 
+19:41:19 combined 6007_fovea3_halo1.5 exit 0 load 4.79 "seconds_make": 13.56, "seconds_process": 14.11 "peak_memory_mb": 454.0
+19:41:24 6007 halo 1.5: pieces_of_the_smaller_build | grown: without 0 farthest None beyond 0.6/0.8/1.0/1.2 [0, 0, 0, 0] | lumen 0 farthest None beyond [0, 0, 0, 0] | nerve fibre bed: without 0 farthest None beyond [0, 0, 0, 0] pieces_of_the_default_build | grown: without 0 farthest None beyond 0.6/0.8/1.0/1.2 [0, 0, 0, 0] | lumen 0 farthest None beyond [0, 0, 0, 0] | nerve fibre bed: without 0 farthest None beyond [0, 0, 0, 0] 
+19:41:24 qb_reach 1.5 done
+19:41:38 combined 6102_fovea3_flowtrue exit 0 load 4.57 "seconds_make": 10.8, "seconds_process": 11.32 "peak_memory_mb": 504.6
+19:41:54 cost 6001 3.0: {"seed": 6001, "side": 3.0, "wall_process_s": 11.9, "cpu_user_plus_system_process_s": 11.4, "seconds_make_wall": 11.12, "peak_mb": 459, "load": "4.52"}
+19:42:06 cost 6104 3.0: {"seed": 6104, "side": 3.0, "wall_process_s": 11.2, "cpu_user_plus_system_process_s": 10.1, "seconds_make_wall": 10.36, "peak_mb": 374, "load": "4.51"}
+19:42:32 cost 6001 6.0: {"seed": 6001, "side": 6.0, "wall_process_s": 26.3, "cpu_user_plus_system_process_s": 23.1, "seconds_make_wall": 25.07, "peak_mb": 683, "load": "4.55"}
+19:45:15 combined 6001_fovea6 exit 0 3 parts
+19:45:15 measures done: wide_6mm
+19:45:15 all done

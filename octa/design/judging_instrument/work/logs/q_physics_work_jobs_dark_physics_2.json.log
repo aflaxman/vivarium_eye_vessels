@@ -1,0 +1,12 @@
+physics triton_3mm growth_2001_3__sat__s1: 11.0 s, peak 765 MB
+physics plex_3mm growth_2001_3__sat__s1: 12.3 s, peak 921 MB
+physics triton_3mm growth_2001_3__sat+d8__s1: 10.7 s, peak 921 MB
+physics plex_3mm growth_2001_3__sat+d8__s1: 11.3 s, peak 949 MB
+physics triton_3mm mesh_2001_3__sat__s1: 10.1 s, peak 949 MB
+physics plex_3mm mesh_2001_3__sat__s1: 11.0 s, peak 949 MB
+physics triton_3mm mesh_2001_3__sat+d8__s1: 9.3 s, peak 949 MB
+physics plex_3mm mesh_2001_3__sat+d8__s1: 10.4 s, peak 962 MB
+physics triton_3mm units_2001_3__sat__s1: 12.4 s, peak 962 MB
+physics plex_3mm units_2001_3__sat__s1: 13.1 s, peak 986 MB
+physics triton_3mm units_2001_3__sat+d8__s1: 12.6 s, peak 986 MB
+physics plex_3mm units_2001_3__sat+d8__s1: 13.5 s, peak 996 MB

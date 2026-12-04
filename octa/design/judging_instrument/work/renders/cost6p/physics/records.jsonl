@@ -1,0 +1,2 @@
+{"net": "standin_2001_6", "variant": "asis", "preset": "plex_6mm", "seed": 1, "prototype": "physics", "slabs": ["all", "deep", "deep_raw", "superficial"], "events": [], "seconds": 18.2, "segments_in_field": 61611, "strengths": null, "changes": null, "peak_rss_mb": 1581.0}
+{"net": "standin_2001_6", "variant": "asis", "preset": "plex_6mm", "seed": 2, "prototype": "physics", "slabs": ["all", "deep", "deep_raw", "superficial"], "events": [], "seconds": 25.0, "segments_in_field": 61611, "strengths": null, "changes": null, "peak_rss_mb": 1581.0}

@@ -1,0 +1,1166 @@
+[
+ {
+  "where": "units_export_svc / octa500_3m / score",
+  "printed": "Dice 0.719 mean of seeds 0, 1 (0.718 / 0.721; 0.2 points apart); validation part 0.721",
+  "computed": [
+   0.7194390237121973,
+   0.0,
+   1.0,
+   0.7183574725644678,
+   0.7205205748599266,
+   0.21631022954587964,
+   0.7207283736124945
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_export_svc / octa500_3m / fractions",
+  "printed": "0.038 marked / 0.065 labelled; the set's own label marks 0.058",
+  "computed": [
+   0.038246191135734076,
+   0.0654920504385965,
+   0.05825681774763591
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_export_svc / octa500_3m / against_filter",
+  "printed": "-0.093 +- 0.036 on the same images (better on 0 of 150); validation part -0.081 (better on 0 of 10); best filter, adaptive threshold (optimistic on the training part), 0.812, validation part 0.802",
+  "computed": [
+   -0.09273766835387816,
+   0.03619891408101365,
+   0.0,
+   150.0,
+   -0.08114604959985473,
+   0.0,
+   10.0,
+   0.8121766920660753,
+   0.8018744232123491
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_export_svc / octa500_3m / against_null",
+  "printed": "+0.108 +- 0.044 on the same images (better on 149 of 150); validation part +0.121 (better on 10 of 10); null set (3 seeds) 0.611, validation part 0.600",
+  "computed": [
+   0.1081546553710276,
+   0.04444880761988681,
+   149.0,
+   150.0,
+   0.12097457070950339,
+   10.0,
+   10.0,
+   3.0,
+   0.6112843683411696,
+   0.5997538029029913
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_export_svc / octa500_3m / against_earlier_simulator",
+  "printed": "-0.071 +- 0.039 on the same images (better on 5 of 150); validation part -0.068 (better on 1 of 10); earlier simulator (3 seeds) 0.791, validation part 0.789; against its pictures with a stroke label (0.831): -0.112",
+  "computed": [
+   -0.0713035300850139,
+   0.038939904165790046,
+   5.0,
+   150.0,
+   -0.06847911906874701,
+   1.0,
+   10.0,
+   3.0,
+   0.790742553797211,
+   0.7892074926812417,
+   0.8314902178640821,
+   -0.11205119415188478
+  ],
+  "ok": true
+ },
+ {
+  "where": "trees_export_svc / octa500_3m / score",
+  "printed": "Dice 0.681 mean of seeds 0, 1 (0.705 / 0.657; 4.7 points apart); validation part 0.678",
+  "computed": [
+   0.6811107816872599,
+   0.0,
+   1.0,
+   0.704739250132238,
+   0.6574823132422819,
+   4.725693688995614,
+   0.6784423360289342
+  ],
+  "ok": true
+ },
+ {
+  "where": "trees_export_svc / octa500_3m / fractions",
+  "printed": "0.035 marked / 0.065 labelled; the set's own label marks 0.057",
+  "computed": [
+   0.035210641735918737,
+   0.0654920504385965,
+   0.05687849245391154
+  ],
+  "ok": true
+ },
+ {
+  "where": "trees_export_svc / octa500_3m / against_filter",
+  "printed": "-0.131 +- 0.042 on the same images (better on 0 of 150); validation part -0.123 (better on 0 of 10); best filter, adaptive threshold (optimistic on the training part), 0.812, validation part 0.802",
+  "computed": [
+   -0.13106591037881538,
+   0.042399755325970415,
+   0.0,
+   150.0,
+   -0.12343208718341507,
+   0.0,
+   10.0,
+   0.8121766920660753,
+   0.8018744232123491
+  ],
+  "ok": true
+ },
+ {
+  "where": "trees_export_svc / octa500_3m / against_null",
+  "printed": "+0.070 +- 0.045 on the same images (better on 140 of 150); validation part +0.079 (better on 9 of 10); null set (3 seeds) 0.611, validation part 0.600",
+  "computed": [
+   0.06982641334609037,
+   0.044831282092522774,
+   140.0,
+   150.0,
+   0.07868853312594304,
+   9.0,
+   10.0,
+   3.0,
+   0.6112843683411696,
+   0.5997538029029913
+  ],
+  "ok": true
+ },
+ {
+  "where": "trees_export_svc / octa500_3m / against_earlier_simulator",
+  "printed": "-0.110 +- 0.046 on the same images (better on 0 of 150); validation part -0.111 (better on 0 of 10); earlier simulator (3 seeds) 0.791, validation part 0.789; against its pictures with a stroke label (0.831): -0.150",
+  "computed": [
+   -0.10963177210995115,
+   0.04630296855573405,
+   0.0,
+   150.0,
+   -0.11076515665230735,
+   0.0,
+   10.0,
+   3.0,
+   0.790742553797211,
+   0.7892074926812417,
+   0.8314902178640821,
+   -0.15037943617682203
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_physics_svc / octa500_3m / score",
+  "printed": "Dice 0.721, one training (seed 0), sd over images 0.034; validation part 0.718",
+  "computed": [
+   0.7212235483221603,
+   0.0,
+   0.03446030562760092,
+   0.7178761463069966
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_physics_svc / octa500_3m / fractions",
+  "printed": "0.038 marked / 0.065 labelled; the set's own label marks 0.058",
+  "computed": [
+   0.03838512811634349,
+   0.0654920504385965,
+   0.05824562398509891
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_physics_svc / octa500_3m / against_filter",
+  "printed": "-0.091 +- 0.035 on the same images (better on 1 of 150); validation part -0.084 (better on 0 of 10); best filter, adaptive threshold (optimistic on the training part), 0.812, validation part 0.802",
+  "computed": [
+   -0.090953143743915,
+   0.03492541630244769,
+   1.0,
+   150.0,
+   -0.08399827690535279,
+   0.0,
+   10.0,
+   0.8121766920660753,
+   0.8018744232123491
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_physics_svc / octa500_3m / against_null",
+  "printed": "+0.110 +- 0.051 on the same images (better on 150 of 150); validation part +0.118 (better on 10 of 10); null set (3 seeds) 0.611, validation part 0.600",
+  "computed": [
+   0.10993917998099079,
+   0.051398348636008714,
+   150.0,
+   150.0,
+   0.11812234340400533,
+   10.0,
+   10.0,
+   3.0,
+   0.6112843683411696,
+   0.5997538029029913
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_physics_svc / octa500_3m / against_earlier_simulator",
+  "printed": "-0.070 +- 0.043 on the same images (better on 6 of 150); validation part -0.071 (better on 1 of 10); earlier simulator (3 seeds) 0.791, validation part 0.789; against its pictures with a stroke label (0.831): -0.110",
+  "computed": [
+   -0.06951900547505072,
+   0.042981283345140044,
+   6.0,
+   150.0,
+   -0.07133134637424507,
+   1.0,
+   10.0,
+   3.0,
+   0.790742553797211,
+   0.7892074926812417,
+   0.8314902178640821,
+   -0.11026666954192162
+  ],
+  "ok": true
+ },
+ {
+  "where": "trees_physics_svc / octa500_3m / score",
+  "printed": "Dice 0.736, one training (seed 0), sd over images 0.034; validation part 0.724",
+  "computed": [
+   0.7356511388079604,
+   0.0,
+   0.03392381651114558,
+   0.7244606288637516
+  ],
+  "ok": true
+ },
+ {
+  "where": "trees_physics_svc / octa500_3m / fractions",
+  "printed": "0.046 marked / 0.065 labelled; the set's own label marks 0.057",
+  "computed": [
+   0.04567939173591874,
+   0.0654920504385965,
+   0.056867671816792434
+  ],
+  "ok": true
+ },
+ {
+  "where": "trees_physics_svc / octa500_3m / against_filter",
+  "printed": "-0.077 +- 0.032 on the same images (better on 1 of 150); validation part -0.077 (better on 0 of 10); best filter, adaptive threshold (optimistic on the training part), 0.812, validation part 0.802",
+  "computed": [
+   -0.07652555325811503,
+   0.03249383675383421,
+   1.0,
+   150.0,
+   -0.07741379434859778,
+   0.0,
+   10.0,
+   0.8121766920660753,
+   0.8018744232123491
+  ],
+  "ok": true
+ },
+ {
+  "where": "trees_physics_svc / octa500_3m / against_null",
+  "printed": "+0.124 +- 0.045 on the same images (better on 150 of 150); validation part +0.125 (better on 10 of 10); null set (3 seeds) 0.611, validation part 0.600",
+  "computed": [
+   0.1243667704667907,
+   0.04537219392394221,
+   150.0,
+   150.0,
+   0.1247068259607603,
+   10.0,
+   10.0,
+   3.0,
+   0.6112843683411696,
+   0.5997538029029913
+  ],
+  "ok": true
+ },
+ {
+  "where": "trees_physics_svc / octa500_3m / against_earlier_simulator",
+  "printed": "-0.055 +- 0.037 on the same images (better on 8 of 150); validation part -0.065 (better on 0 of 10); earlier simulator (3 seeds) 0.791, validation part 0.789; against its pictures with a stroke label (0.831): -0.096",
+  "computed": [
+   -0.05509141498925078,
+   0.036510023199278624,
+   8.0,
+   150.0,
+   -0.06474686381749008,
+   0.0,
+   10.0,
+   3.0,
+   0.790742553797211,
+   0.7892074926812417,
+   0.8314902178640821,
+   -0.09583907905612164
+  ],
+  "ok": true
+ },
+ {
+  "where": "mesh_physics_svc / octa500_3m / score",
+  "printed": "Dice 0.656, one training (seed 0), sd over images 0.041; validation part 0.641",
+  "computed": [
+   0.6555527526397594,
+   0.0,
+   0.041479299456379445,
+   0.6405884798476499
+  ],
+  "ok": true
+ },
+ {
+  "where": "mesh_physics_svc / octa500_3m / fractions",
+  "printed": "0.033 marked / 0.065 labelled; the set's own label marks 0.057",
+  "computed": [
+   0.03261239035087719,
+   0.0654920504385965,
+   0.056867671816792434
+  ],
+  "ok": true
+ },
+ {
+  "where": "mesh_physics_svc / octa500_3m / against_filter",
+  "printed": "-0.157 +- 0.040 on the same images (better on 0 of 150); validation part -0.161 (better on 0 of 10); best filter, adaptive threshold (optimistic on the training part), 0.812, validation part 0.802",
+  "computed": [
+   -0.1566239394263159,
+   0.03966011960739378,
+   0.0,
+   150.0,
+   -0.16128594336469945,
+   0.0,
+   10.0,
+   0.8121766920660753,
+   0.8018744232123491
+  ],
+  "ok": true
+ },
+ {
+  "where": "mesh_physics_svc / octa500_3m / against_null",
+  "printed": "+0.044 +- 0.048 on the same images (better on 129 of 150); validation part +0.041 (better on 8 of 10); null set (3 seeds) 0.611, validation part 0.600",
+  "computed": [
+   0.044268384298589876,
+   0.04761002354811916,
+   129.0,
+   150.0,
+   0.04083467694465866,
+   8.0,
+   10.0,
+   3.0,
+   0.6112843683411696,
+   0.5997538029029913
+  ],
+  "ok": true
+ },
+ {
+  "where": "mesh_physics_svc / octa500_3m / against_earlier_simulator",
+  "printed": "-0.135 +- 0.049 on the same images (better on 1 of 150); validation part -0.149 (better on 0 of 10); earlier simulator (3 seeds) 0.791, validation part 0.789; against its pictures with a stroke label (0.831): -0.176",
+  "computed": [
+   -0.13518980115745163,
+   0.0494997933131399,
+   1.0,
+   150.0,
+   -0.14861901283359175,
+   0.0,
+   10.0,
+   3.0,
+   0.790742553797211,
+   0.7892074926812417,
+   0.8314902178640821,
+   -0.17593746522432252
+  ],
+  "ok": true
+ },
+ {
+  "where": "meshnotwigs_physics_svc / octa500_3m / score",
+  "printed": "Dice 0.644, one training (seed 0), sd over images 0.041; validation part 0.637",
+  "computed": [
+   0.6438552685886793,
+   0.0,
+   0.040620593643838625,
+   0.6373013197801135
+  ],
+  "ok": true
+ },
+ {
+  "where": "meshnotwigs_physics_svc / octa500_3m / fractions",
+  "printed": "0.032 marked / 0.065 labelled; the set's own label marks 0.057",
+  "computed": [
+   0.03184621710526316,
+   0.0654920504385965,
+   0.056867671816792434
+  ],
+  "ok": true
+ },
+ {
+  "where": "meshnotwigs_physics_svc / octa500_3m / against_filter",
+  "printed": "-0.168 +- 0.041 on the same images (better on 0 of 150); validation part -0.165 (better on 0 of 10); best filter, adaptive threshold (optimistic on the training part), 0.812, validation part 0.802",
+  "computed": [
+   -0.1683214234773961,
+   0.04070243299128037,
+   0.0,
+   150.0,
+   -0.16457310343223583,
+   0.0,
+   10.0,
+   0.8121766920660753,
+   0.8018744232123491
+  ],
+  "ok": true
+ },
+ {
+  "where": "meshnotwigs_physics_svc / octa500_3m / against_null",
+  "printed": "+0.033 +- 0.048 on the same images (better on 117 of 150); validation part +0.038 (better on 8 of 10); null set (3 seeds) 0.611, validation part 0.600",
+  "computed": [
+   0.03257090024750965,
+   0.04795944676877361,
+   117.0,
+   150.0,
+   0.03754751687712231,
+   8.0,
+   10.0,
+   3.0,
+   0.6112843683411696,
+   0.5997538029029913
+  ],
+  "ok": true
+ },
+ {
+  "where": "meshnotwigs_physics_svc / octa500_3m / against_earlier_simulator",
+  "printed": "-0.147 +- 0.049 on the same images (better on 0 of 150); validation part -0.152 (better on 0 of 10); earlier simulator (3 seeds) 0.791, validation part 0.789; against its pictures with a stroke label (0.831): -0.188",
+  "computed": [
+   -0.14688728520853184,
+   0.049167562558813,
+   0.0,
+   150.0,
+   -0.15190617290112807,
+   0.0,
+   10.0,
+   3.0,
+   0.790742553797211,
+   0.7892074926812417,
+   0.8314902178640821,
+   -0.18763494927540272
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_export_svc / rose1_svc / score",
+  "printed": "Dice 0.695 mean of seeds 0, 1 (0.694 / 0.696; 0.2 points apart); validation part 0.672",
+  "computed": [
+   0.69513747830267,
+   0.0,
+   1.0,
+   0.6942932763711777,
+   0.6959816802341623,
+   0.16884038629846332,
+   0.6721741721727224
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_export_svc / rose1_svc / fractions",
+  "printed": "0.203 marked / 0.197 labelled; the set's own label marks 0.309",
+  "computed": [
+   0.20261849363225842,
+   0.1968364247867151,
+   0.30918879176019687
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_export_svc / rose1_svc / against_filter",
+  "printed": "-0.045 +- 0.017 on the same images (better on 0 of 30); validation part -0.047 (better on 0 of 5); best filter, multi-scale vesselness (optimistic on the training part), 0.740, validation part 0.719",
+  "computed": [
+   -0.04469410805551591,
+   0.017400680189709986,
+   0.0,
+   30.0,
+   -0.046855933401937014,
+   0.0,
+   5.0,
+   0.7398315863581859,
+   0.7190301055746594
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_export_svc / rose1_svc / against_null",
+  "printed": "+0.175 +- 0.040 on the same images (better on 30 of 30); validation part +0.164 (better on 5 of 5); null set (2 seeds) 0.521, validation part 0.508",
+  "computed": [
+   0.17463549107664514,
+   0.040319785511702705,
+   30.0,
+   30.0,
+   0.1643428218151628,
+   5.0,
+   5.0,
+   2.0,
+   0.5205019872260248,
+   0.5078313503575597
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_export_svc / rose1_svc / against_earlier_simulator",
+  "printed": "+0.008 +- 0.011 on the same images (better on 24 of 30); validation part +0.004 (better on 4 of 5); earlier simulator (2 seeds) 0.687, validation part 0.668",
+  "computed": [
+   0.007754730133253995,
+   0.01060411612942728,
+   24.0,
+   30.0,
+   0.003955489935312917,
+   4.0,
+   5.0,
+   2.0,
+   0.6873827481694159,
+   0.6682186822374095
+  ],
+  "ok": true
+ },
+ {
+  "where": "trees_export_svc / rose1_svc / score",
+  "printed": "Dice 0.665 mean of seeds 0, 1 (0.673 / 0.657; 1.6 points apart); validation part 0.641",
+  "computed": [
+   0.6652534782783603,
+   0.0,
+   1.0,
+   0.673194392573211,
+   0.6573125639835098,
+   1.588182858970122,
+   0.6411981800225253
+  ],
+  "ok": true
+ },
+ {
+  "where": "trees_export_svc / rose1_svc / fractions",
+  "printed": "0.239 marked / 0.197 labelled; the set's own label marks 0.192",
+  "computed": [
+   0.2394156681960844,
+   0.1968364247867151,
+   0.19164383760984807
+  ],
+  "ok": true
+ },
+ {
+  "where": "trees_export_svc / rose1_svc / against_filter",
+  "printed": "-0.075 +- 0.032 on the same images (better on 0 of 30); validation part -0.078 (better on 0 of 5); best filter, multi-scale vesselness (optimistic on the training part), 0.740, validation part 0.719",
+  "computed": [
+   -0.0745781080798254,
+   0.032020500437370196,
+   0.0,
+   30.0,
+   -0.07783192555213417,
+   0.0,
+   5.0,
+   0.7398315863581859,
+   0.7190301055746594
+  ],
+  "ok": true
+ },
+ {
+  "where": "trees_export_svc / rose1_svc / against_null",
+  "printed": "+0.145 +- 0.051 on the same images (better on 30 of 30); validation part +0.133 (better on 5 of 5); null set (2 seeds) 0.521, validation part 0.508",
+  "computed": [
+   0.14475149105233567,
+   0.05097380152815978,
+   30.0,
+   30.0,
+   0.13336682966496566,
+   5.0,
+   5.0,
+   2.0,
+   0.5205019872260248,
+   0.5078313503575597
+  ],
+  "ok": true
+ },
+ {
+  "where": "trees_export_svc / rose1_svc / against_earlier_simulator",
+  "printed": "-0.022 +- 0.012 on the same images (better on 0 of 30); validation part -0.027 (better on 0 of 5); earlier simulator (2 seeds) 0.687, validation part 0.668",
+  "computed": [
+   -0.022129269891055504,
+   0.012353006352591567,
+   0.0,
+   30.0,
+   -0.027020502214884234,
+   0.0,
+   5.0,
+   2.0,
+   0.6873827481694159,
+   0.6682186822374095
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_physics_svc / rose1_svc / score",
+  "printed": "Dice 0.668, one training (seed 0), sd over images 0.024; validation part 0.648",
+  "computed": [
+   0.6684725899099778,
+   0.0,
+   0.024176844704422017,
+   0.6480240454956905
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_physics_svc / rose1_svc / fractions",
+  "printed": "0.200 marked / 0.197 labelled; the set's own label marks 0.207",
+  "computed": [
+   0.2000351548626061,
+   0.1968364247867151,
+   0.2072814305927022
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_physics_svc / rose1_svc / against_filter",
+  "printed": "-0.071 +- 0.020 on the same images (better on 0 of 30); validation part -0.071 (better on 0 of 5); best filter, multi-scale vesselness (optimistic on the training part), 0.740, validation part 0.719",
+  "computed": [
+   -0.07135899644820785,
+   0.02020134796107558,
+   0.0,
+   30.0,
+   -0.07100606007896904,
+   0.0,
+   5.0,
+   0.7398315863581859,
+   0.7190301055746594
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_physics_svc / rose1_svc / against_null",
+  "printed": "+0.148 +- 0.040 on the same images (better on 30 of 30); validation part +0.140 (better on 5 of 5); null set (2 seeds) 0.521, validation part 0.508",
+  "computed": [
+   0.1479706026839532,
+   0.040178959172292875,
+   30.0,
+   30.0,
+   0.1401926951381308,
+   5.0,
+   5.0,
+   2.0,
+   0.5205019872260248,
+   0.5078313503575597
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_physics_svc / rose1_svc / against_earlier_simulator",
+  "printed": "-0.019 +- 0.011 on the same images (better on 3 of 30); validation part -0.020 (better on 0 of 5); earlier simulator (2 seeds) 0.687, validation part 0.668",
+  "computed": [
+   -0.018910158259437947,
+   0.010540049694454575,
+   3.0,
+   30.0,
+   -0.020194636741719108,
+   0.0,
+   5.0,
+   2.0,
+   0.6873827481694159,
+   0.6682186822374095
+  ],
+  "ok": true
+ },
+ {
+  "where": "trees_physics_svc / rose1_svc / score",
+  "printed": "Dice 0.668, one training (seed 0), sd over images 0.027; validation part 0.650",
+  "computed": [
+   0.6676128473076272,
+   0.0,
+   0.026530108730754256,
+   0.6497940499451664
+  ],
+  "ok": true
+ },
+ {
+  "where": "trees_physics_svc / rose1_svc / fractions",
+  "printed": "0.171 marked / 0.197 labelled; the set's own label marks 0.131",
+  "computed": [
+   0.17072143576807935,
+   0.1968364247867151,
+   0.13126542873603014
+  ],
+  "ok": true
+ },
+ {
+  "where": "trees_physics_svc / rose1_svc / against_filter",
+  "printed": "-0.072 +- 0.014 on the same images (better on 0 of 30); validation part -0.069 (better on 0 of 5); best filter, multi-scale vesselness (optimistic on the training part), 0.740, validation part 0.719",
+  "computed": [
+   -0.0722187390505586,
+   0.01449478336529005,
+   0.0,
+   30.0,
+   -0.06923605562949306,
+   0.0,
+   5.0,
+   0.7398315863581859,
+   0.7190301055746594
+  ],
+  "ok": true
+ },
+ {
+  "where": "trees_physics_svc / rose1_svc / against_null",
+  "printed": "+0.147 +- 0.032 on the same images (better on 30 of 30); validation part +0.142 (better on 5 of 5); null set (2 seeds) 0.521, validation part 0.508",
+  "computed": [
+   0.14711086008160243,
+   0.032389942724944706,
+   30.0,
+   30.0,
+   0.14196269958760674,
+   5.0,
+   5.0,
+   2.0,
+   0.5205019872260248,
+   0.5078313503575597
+  ],
+  "ok": true
+ },
+ {
+  "where": "trees_physics_svc / rose1_svc / against_earlier_simulator",
+  "printed": "-0.020 +- 0.017 on the same images (better on 5 of 30); validation part -0.018 (better on 1 of 5); earlier simulator (2 seeds) 0.687, validation part 0.668",
+  "computed": [
+   -0.01976990086178871,
+   0.01656373079059355,
+   5.0,
+   30.0,
+   -0.018424632292243136,
+   1.0,
+   5.0,
+   2.0,
+   0.6873827481694159,
+   0.6682186822374095
+  ],
+  "ok": true
+ },
+ {
+  "where": "mesh_physics_svc / rose1_svc / score",
+  "printed": "Dice 0.638, one training (seed 0), sd over images 0.023; validation part 0.620",
+  "computed": [
+   0.6382706382473055,
+   0.0,
+   0.022738833297589127,
+   0.6195726220614229
+  ],
+  "ok": true
+ },
+ {
+  "where": "mesh_physics_svc / rose1_svc / fractions",
+  "printed": "0.197 marked / 0.197 labelled; the set's own label marks 0.202",
+  "computed": [
+   0.1969690709693319,
+   0.1968364247867151,
+   0.20236568977457242
+  ],
+  "ok": true
+ },
+ {
+  "where": "mesh_physics_svc / rose1_svc / against_filter",
+  "printed": "-0.102 +- 0.023 on the same images (better on 0 of 30); validation part -0.099 (better on 0 of 5); best filter, multi-scale vesselness (optimistic on the training part), 0.740, validation part 0.719",
+  "computed": [
+   -0.1015609481108804,
+   0.02269287292590832,
+   0.0,
+   30.0,
+   -0.0994574835132365,
+   0.0,
+   5.0,
+   0.7398315863581859,
+   0.7190301055746594
+  ],
+  "ok": true
+ },
+ {
+  "where": "mesh_physics_svc / rose1_svc / against_null",
+  "printed": "+0.118 +- 0.040 on the same images (better on 30 of 30); validation part +0.112 (better on 5 of 5); null set (2 seeds) 0.521, validation part 0.508",
+  "computed": [
+   0.11776865102128066,
+   0.039781507918424365,
+   30.0,
+   30.0,
+   0.11174127170386335,
+   5.0,
+   5.0,
+   2.0,
+   0.5205019872260248,
+   0.5078313503575597
+  ],
+  "ok": true
+ },
+ {
+  "where": "mesh_physics_svc / rose1_svc / against_earlier_simulator",
+  "printed": "-0.049 +- 0.012 on the same images (better on 0 of 30); validation part -0.049 (better on 0 of 5); earlier simulator (2 seeds) 0.687, validation part 0.668",
+  "computed": [
+   -0.04911210992211051,
+   0.011670343191715758,
+   0.0,
+   30.0,
+   -0.048646060175986564,
+   0.0,
+   5.0,
+   2.0,
+   0.6873827481694159,
+   0.6682186822374095
+  ],
+  "ok": true
+ },
+ {
+  "where": "meshnotwigs_physics_svc / rose1_svc / score",
+  "printed": "Dice 0.642, one training (seed 0), sd over images 0.024; validation part 0.624",
+  "computed": [
+   0.6423484691679336,
+   0.0,
+   0.023880165217312607,
+   0.6239261050507784
+  ],
+  "ok": true
+ },
+ {
+  "where": "meshnotwigs_physics_svc / rose1_svc / fractions",
+  "printed": "0.184 marked / 0.197 labelled; the set's own label marks 0.197",
+  "computed": [
+   0.1843140452736643,
+   0.1968364247867151,
+   0.1968106918342248
+  ],
+  "ok": true
+ },
+ {
+  "where": "meshnotwigs_physics_svc / rose1_svc / against_filter",
+  "printed": "-0.097 +- 0.019 on the same images (better on 0 of 30); validation part -0.095 (better on 0 of 5); best filter, multi-scale vesselness (optimistic on the training part), 0.740, validation part 0.719",
+  "computed": [
+   -0.09748311719025209,
+   0.019488796880472007,
+   0.0,
+   30.0,
+   -0.09510400052388106,
+   0.0,
+   5.0,
+   0.7398315863581859,
+   0.7190301055746594
+  ],
+  "ok": true
+ },
+ {
+  "where": "meshnotwigs_physics_svc / rose1_svc / against_null",
+  "printed": "+0.122 +- 0.037 on the same images (better on 30 of 30); validation part +0.116 (better on 5 of 5); null set (2 seeds) 0.521, validation part 0.508",
+  "computed": [
+   0.12184648194190895,
+   0.036644126745013196,
+   30.0,
+   30.0,
+   0.11609475469321875,
+   5.0,
+   5.0,
+   2.0,
+   0.5205019872260248,
+   0.5078313503575597
+  ],
+  "ok": true
+ },
+ {
+  "where": "meshnotwigs_physics_svc / rose1_svc / against_earlier_simulator",
+  "printed": "-0.045 +- 0.013 on the same images (better on 0 of 30); validation part -0.044 (better on 0 of 5); earlier simulator (2 seeds) 0.687, validation part 0.668",
+  "computed": [
+   -0.045034279001482186,
+   0.013457739097642096,
+   0.0,
+   30.0,
+   -0.044292577186631134,
+   0.0,
+   5.0,
+   2.0,
+   0.6873827481694159,
+   0.6682186822374095
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_export_svc / giarratano / score",
+  "printed": "Dice 0.837, one training (seed 0), sd over images 0.039; validation part 0.812",
+  "computed": [
+   0.8373172285206469,
+   0.0,
+   0.038574691863029364,
+   0.8116607478702498
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_export_svc / giarratano / fractions",
+  "printed": "0.540 marked / 0.415 labelled; the set's own label marks 0.572",
+  "computed": [
+   0.5395040856579317,
+   0.4149941633458117,
+   0.5723684210526313
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_export_svc / giarratano / against_filter",
+  "printed": "-0.024 +- 0.022 on the same images (better on 5 of 30); validation part -0.036 (better on 0 of 9); best filter, multi-scale vesselness (optimistic on the training part), 0.861, validation part 0.848",
+  "computed": [
+   -0.024124974532026888,
+   0.02165504972743626,
+   5.0,
+   30.0,
+   -0.036035497211911495,
+   0.0,
+   9.0,
+   0.8614422030526739,
+   0.8476962450821612
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_export_svc / giarratano / against_null",
+  "printed": "+0.001 +- 0.025 on the same images (better on 16 of 30); validation part -0.009 (better on 4 of 9); null set (3 seeds) 0.836, validation part 0.821",
+  "computed": [
+   0.0008505269375525686,
+   0.02468125763855077,
+   16.0,
+   30.0,
+   -0.008914796139838624,
+   4.0,
+   9.0,
+   3.0,
+   0.8364667015830946,
+   0.8205755440100884
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_export_svc / giarratano / against_earlier_simulator",
+  "printed": "-0.002 +- 0.027 on the same images (better on 16 of 30); validation part -0.014 (better on 3 of 9); earlier simulator (3 seeds) 0.839, validation part 0.826",
+  "computed": [
+   -0.0015598601933412115,
+   0.027253847853666514,
+   16.0,
+   30.0,
+   -0.013949920347734839,
+   3.0,
+   9.0,
+   3.0,
+   0.8388770887139883,
+   0.8256106682179846
+  ],
+  "ok": true
+ },
+ {
+  "where": "trees_export_svc / giarratano / score",
+  "printed": "Dice 0.573, one training (seed 0), sd over images 0.152; validation part 0.602",
+  "computed": [
+   0.5732443724600604,
+   0.0,
+   0.15168451665201804,
+   0.6015001044491123
+  ],
+  "ok": true
+ },
+ {
+  "where": "trees_export_svc / giarratano / fractions",
+  "printed": "0.179 marked / 0.415 labelled; the set's own label marks 0.186",
+  "computed": [
+   0.17949925532343114,
+   0.4149941633458117,
+   0.18631486039139367
+  ],
+  "ok": true
+ },
+ {
+  "where": "trees_export_svc / giarratano / against_filter",
+  "printed": "-0.288 +- 0.168 on the same images (better on 4 of 30); validation part -0.246 (better on 2 of 9); best filter, multi-scale vesselness (optimistic on the training part), 0.861, validation part 0.848",
+  "computed": [
+   -0.2881978305926135,
+   0.1675193128744205,
+   4.0,
+   30.0,
+   -0.24619614063304893,
+   2.0,
+   9.0,
+   0.8614422030526739,
+   0.8476962450821612
+  ],
+  "ok": true
+ },
+ {
+  "where": "trees_export_svc / giarratano / against_null",
+  "printed": "-0.263 +- 0.173 on the same images (better on 5 of 30); validation part -0.219 (better on 2 of 9); null set (3 seeds) 0.836, validation part 0.821",
+  "computed": [
+   -0.26322232912303395,
+   0.17324715629365842,
+   5.0,
+   30.0,
+   -0.21907543956097605,
+   2.0,
+   9.0,
+   3.0,
+   0.8364667015830946,
+   0.8205755440100884
+  ],
+  "ok": true
+ },
+ {
+  "where": "trees_export_svc / giarratano / against_earlier_simulator",
+  "printed": "-0.266 +- 0.160 on the same images (better on 5 of 30); validation part -0.224 (better on 2 of 9); earlier simulator (3 seeds) 0.839, validation part 0.826",
+  "computed": [
+   -0.26563271625392787,
+   0.16038050058293035,
+   5.0,
+   30.0,
+   -0.22411056376887226,
+   2.0,
+   9.0,
+   3.0,
+   0.8388770887139883,
+   0.8256106682179846
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_export_dvc / rose1_dvc / score",
+  "printed": "cl-F1@3 0.213, one training (seed 0), sd over images 0.149; validation part 0.161",
+  "computed": [
+   0.21308812979229877,
+   0.0,
+   0.14867209542261278,
+   0.1610381754172993
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_export_dvc / rose1_dvc / fractions",
+  "printed": "0.071 marked / 0.035 labelled; the set's own label marks 0.057; in the zone it marks 0.134; cl-rec@1 0.326",
+  "computed": [
+   0.07141764701618573,
+   0.03519835315777646,
+   0.056732320571449016,
+   0.1344369905923603,
+   0.3261430666561532
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_export_dvc / rose1_dvc / against_filter",
+  "printed": "-0.154 +- 0.194 on the same images (better on 7 of 30); validation part -0.192 (better on 1 of 5); best filter, multi-scale vesselness (optimistic on the training part), 0.367, validation part 0.353",
+  "computed": [
+   -0.15352235378213297,
+   0.19361416186241284,
+   7.0,
+   30.0,
+   -0.19170335073366393,
+   1.0,
+   5.0,
+   0.3666104835744317,
+   0.3527415261509632
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_export_dvc / rose1_dvc / against_null",
+  "printed": "+0.023 +- 0.178 on the same images (better on 18 of 30); validation part -0.015 (better on 2 of 5); null set (1 seed) 0.190, validation part 0.177",
+  "computed": [
+   0.0234538545502019,
+   0.1779080011109418,
+   18.0,
+   30.0,
+   -0.015496644668512194,
+   2.0,
+   5.0,
+   1.0,
+   0.18963427524209692,
+   0.1765348200858115
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_export_dvc / rose1_dvc / against_earlier_simulator",
+  "printed": "+0.045 +- 0.164 on the same images (better on 18 of 30); validation part +0.004 (better on 2 of 5); earlier simulator (1 seed) 0.168, validation part 0.157",
+  "computed": [
+   0.04531006001788476,
+   0.16436105434107615,
+   18.0,
+   30.0,
+   0.003964841531414997,
+   2.0,
+   5.0,
+   1.0,
+   0.16777806977441403,
+   0.15707333388588432
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_physics_dvc / rose1_dvc / score",
+  "printed": "cl-F1@3 0.444, one training (seed 0), sd over images 0.119; validation part 0.379",
+  "computed": [
+   0.44418252418102294,
+   0.0,
+   0.11902634024194919,
+   0.3787510543144549
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_physics_dvc / rose1_dvc / fractions",
+  "printed": "0.086 marked / 0.035 labelled; the set's own label marks 0.057; in the zone it marks 0.304; cl-rec@1 0.544",
+  "computed": [
+   0.0860801240930408,
+   0.03519835315777646,
+   0.0567064816362594,
+   0.30392166316687363,
+   0.5442517752357119
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_physics_dvc / rose1_dvc / against_filter",
+  "printed": "+0.078 +- 0.139 on the same images (better on 21 of 30); validation part +0.026 (better on 2 of 5); best filter, multi-scale vesselness (optimistic on the training part), 0.367, validation part 0.353",
+  "computed": [
+   0.07757204060659124,
+   0.13926273106975176,
+   21.0,
+   30.0,
+   0.026009528163491676,
+   2.0,
+   5.0,
+   0.3666104835744317,
+   0.3527415261509632
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_physics_dvc / rose1_dvc / against_null",
+  "printed": "+0.255 +- 0.136 on the same images (better on 29 of 30); validation part +0.202 (better on 5 of 5); null set (1 seed) 0.190, validation part 0.177",
+  "computed": [
+   0.2545482489389262,
+   0.13557832843709627,
+   29.0,
+   30.0,
+   0.20221623422864346,
+   5.0,
+   5.0,
+   1.0,
+   0.18963427524209692,
+   0.1765348200858115
+  ],
+  "ok": true
+ },
+ {
+  "where": "units_physics_dvc / rose1_dvc / against_earlier_simulator",
+  "printed": "+0.276 +- 0.128 on the same images (better on 29 of 30); validation part +0.222 (better on 5 of 5); earlier simulator (1 seed) 0.168, validation part 0.157",
+  "computed": [
+   0.276404454406609,
+   0.12760347157197605,
+   29.0,
+   30.0,
+   0.22167772042857062,
+   5.0,
+   5.0,
+   1.0,
+   0.16777806977441403,
+   0.15707333388588432
+  ],
+  "ok": true
+ }
+]

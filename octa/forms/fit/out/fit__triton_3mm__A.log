@@ -1,0 +1,21 @@
+planted: {'form': 'W-D17', 'cv': 0.36, 'B': 0.45, 'depth': 6.0, 'smooth': 0.15, 'lmax': 8.0, 'pairs': 3.0}
+W-D17    cost 0.00 | cv 0.322 [0.167, 0.359]; B 0.529 [0.301, 0.8]; depth 2.59 [0, 18.3]; smooth 0.114 [0.0533, 0.214]; lmax 12 [5.59, 13.5]; pairs 3 [3, 3] (14 s)
+    misses (SD): {'octagon:ridge_over_V': 0.0, 'octagon:ridge_beading_cv': -0.0, 'octagon:wide_grain_cv': 0.0, 'octagon:wide_edge_um': 0.0, 'octagon:V_over_W': 0.0}
+    surface residual (SD): {'octagon:ridge_over_V': 0.713, 'octagon:ridge_beading_cv': 0.417, 'octagon:wide_grain_cv': 0.927, 'octagon:wide_edge_um': 0.382, 'octagon:V_over_W': 0.493}
+    cost by P: {'1': 0.01, '2': 0.02, '3': 0.0}  lowest in bootstrap: {'1': 0.4066666666666667, '2': 0.25333333333333335, '3': 0.34}
+    misses at the planted point (SD): {'octagon:ridge_over_V': -0.33, 'octagon:ridge_beading_cv': 0.56, 'octagon:wide_grain_cv': 1.21, 'octagon:wide_edge_um': 0.09, 'octagon:V_over_W': -0.11}
+    share of bootstrap minima at the box: {'cv': 0.02, 'B': 0.1, 'depth': 0.15, 'smooth': 0.01, 'lmax': 0.01, 'pairs': 1.0}
+W-I1     cost 0.02 | cv 0.291 [0.15, 0.349]; B 0.522 [0.2, 0.8]; depth 0 [0, 20]; smooth 0.173 [0.0607, 0.212]; lmax 5.7 [4.4, 13.3]; pairs 3 [3, 3] (28 s)
+    misses (SD): {'octagon:ridge_over_V': 0.04, 'octagon:ridge_beading_cv': -0.002, 'octagon:wide_grain_cv': 0.042, 'octagon:wide_edge_um': 0.103, 'octagon:V_over_W': 0.095}
+    surface residual (SD): {'octagon:ridge_over_V': 0.709, 'octagon:ridge_beading_cv': 0.519, 'octagon:wide_grain_cv': 0.965, 'octagon:wide_edge_um': 0.429, 'octagon:V_over_W': 0.443}
+    cost by P: {'1': 0.0, '2': 0.14, '3': 0.02}  lowest in bootstrap: {'1': 0.4666666666666667, '2': 0.2, '3': 0.3333333333333333}
+    share of bootstrap minima at the box: {'cv': 0.05, 'B': 0.07, 'depth': 0.22, 'smooth': 0.0, 'lmax': 0.03, 'pairs': 1.0}
+W-light  cost 0.04 | cv 0.415 [0.312, 0.476]; B 0.554 [0.209, 0.728]; smooth 0.096 [0.0408, 0.186]; wcap 0.4 [0, 0.4]; twide 0.704 [0.6, 1.27]; pairs 3 [3, 3] (43 s)
+    misses (SD): {'octagon:ridge_over_V': -0.013, 'octagon:ridge_beading_cv': -0.024, 'octagon:wide_grain_cv': 0.102, 'octagon:wide_edge_um': -0.147, 'octagon:V_over_W': 0.082}
+    surface residual (SD): {'octagon:ridge_over_V': 0.512, 'octagon:ridge_beading_cv': 0.489, 'octagon:wide_grain_cv': 0.428, 'octagon:wide_edge_um': 0.255, 'octagon:V_over_W': 0.25}
+    cost by P: {'1': 0.15, '2': 0.15, '3': 0.04}  lowest in bootstrap: {'1': 0.21333333333333335, '2': 0.13333333333333333, '3': 0.6533333333333333}
+    share of bootstrap minima at the box: {'cv': 0.0, 'B': 0.05, 'smooth': 0.0, 'wcap': 0.18, 'twide': 0.13, 'pairs': 1.0}
+LN-D17   cost 0.13 | cv 0.321 [0.259, 0.378]; B 0.523 [0.431, 0.705]; smooth 0.148 [0.0989, 0.207] (45 s)
+    misses (SD): {'octagon:ridge_over_V': 0.326, 'octagon:ridge_beading_cv': -0.097, 'octagon:wide_grain_cv': 0.12, 'octagon:wide_edge_um': 0.049, 'octagon:V_over_W': 0.018}
+    surface residual (SD): {'octagon:ridge_over_V': 0.677, 'octagon:ridge_beading_cv': 0.465, 'octagon:wide_grain_cv': 0.448, 'octagon:wide_edge_um': 0.279, 'octagon:V_over_W': 0.331}
+    share of bootstrap minima at the box: {'cv': 0.0, 'B': 0.01, 'smooth': 0.0}

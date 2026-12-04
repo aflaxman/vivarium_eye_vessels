@@ -1,0 +1,20 @@
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/export/proto/analysis.py:228: RuntimeWarning: All-NaN slice encountered
+  middle = np.nanmedian(a[reach : n - reach] - 0.5 * (a[: n - 2 * reach] + a[2 * reach :]), axis=1)
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/export/proto/analysis.py:228: RuntimeWarning: All-NaN slice encountered
+  middle = np.nanmedian(a[reach : n - reach] - 0.5 * (a[: n - 2 * reach] + a[2 * reach :]), axis=1)
+round 0 superficial V  171.0/ 206.0 p99  173.5/ 212.0 zone mean  21.8/ 20.4 sd   8.6/ 14.3 zeros 0.002/0.060 p99  45.0/ 70.3 -> white 1.250 scale 0.0521 {'scale': 0.05205518716884591, 'offset': 0.13088788320174552}
+round 0 deep        V  115.0/ 103.0 p99  130.5/ 123.0 zone mean  13.2/ 12.3 sd  10.8/ 10.5 zeros 0.174/0.159 p99  41.5/ 43.0 -> white 1.250 scale 0.0564 {'scale': 0.05640803289829264, 'offset': 0.08592079371155649}
+round 0 all         V  171.5/ 201.0 p99  174.5/ 208.0 zone mean  26.1/ 24.7 sd  17.6/ 17.1 zeros 0.094/0.028 p99  68.0/ 95.0 -> white 1.250 scale 0.0898 {'scale': 0.08976789584846136, 'offset': 0.1360922365755413}
+round 1 superficial V  207.5/ 206.0 p99  210.0/ 212.0 zone mean  19.7/ 20.4 sd  11.2/ 14.3 zeros 0.048/0.060 p99  47.0/ 70.3 -> white 1.259 scale 0.0666 {'scale': 0.06664656971822572, 'offset': 0.1351976453227217}
+round 1 deep        V  140.0/ 103.0 p99  158.5/ 123.0 zone mean  11.5/ 12.3 sd  10.2/ 10.5 zeros 0.217/0.159 p99  39.0/ 43.0 -> white 1.259 scale 0.0580 {'scale': 0.05802754312877382, 'offset': 0.09062584073452697}
+round 1 all         V  208.5/ 201.0 p99  211.5/ 208.0 zone mean  23.9/ 24.7 sd  17.0/ 17.1 zeros 0.110/0.028 p99  65.0/ 95.0 -> white 1.259 scale 0.0908 {'scale': 0.09079510271057743, 'offset': 0.1410795341115507}
+round 2 superficial V  205.8/ 206.0 p99  208.5/ 212.0 zone mean  20.9/ 20.4 sd  13.4/ 14.3 zeros 0.076/0.060 p99  54.5/ 70.3 -> white 1.258 scale 0.0708 {'scale': 0.07084846761442079, 'offset': 0.1328511762200189}
+round 2 deep        V  139.0/ 103.0 p99  157.5/ 123.0 zone mean  12.2/ 12.3 sd  10.6/ 10.5 zeros 0.198/0.159 p99  40.5/ 43.0 -> white 1.258 scale 0.0570 {'scale': 0.05701622996326195, 'offset': 0.09079772352140972}
+round 2 all         V  207.0/ 201.0 p99  210.0/ 208.0 zone mean  24.7/ 24.7 sd  17.2/ 17.1 zeros 0.106/0.028 p99  66.0/ 95.0 -> white 1.258 scale 0.0901 {'scale': 0.0901197645493383, 'offset': 0.14100156589398252}
+round 3 superficial V  206.5/ 206.0 p99  209.0/ 212.0 zone mean  20.6/ 20.4 sd  14.0/ 14.3 zeros 0.093/0.060 p99  55.9/ 70.3 -> white 1.261 scale 0.0723 {'scale': 0.0723460073168654, 'offset': 0.13232066165320527}
+round 3 deep        V  139.0/ 103.0 p99  157.5/ 123.0 zone mean  12.2/ 12.3 sd  10.5/ 10.5 zeros 0.193/0.159 p99  40.0/ 43.0 -> white 1.261 scale 0.0569 {'scale': 0.05685390046635193, 'offset': 0.09138245983478133}
+round 3 all         V  206.5/ 201.0 p99  210.0/ 208.0 zone mean  24.7/ 24.7 sd  17.1/ 17.1 zeros 0.104/0.028 p99  65.4/ 95.0 -> white 1.261 scale 0.0902 {'scale': 0.09023072050305356, 'offset': 0.14154250195710388}
+round 4 superficial V  206.0/ 206.0 p99  208.0/ 212.0 zone mean  20.5/ 20.4 sd  14.2/ 14.3 zeros 0.098/0.060 p99  56.5/ 70.3 -> white 1.261 scale 0.0728 {'scale': 0.07281848126752781, 'offset': 0.13179132359940654}
+round 4 deep        V  139.0/ 103.0 p99  156.5/ 123.0 zone mean  12.3/ 12.3 sd  10.5/ 10.5 zeros 0.191/0.159 p99  40.0/ 43.0 -> white 1.261 scale 0.0567 {'scale': 0.05669078712017467, 'offset': 0.09148440326145328}
+round 4 all         V  206.0/ 201.0 p99  209.5/ 208.0 zone mean  24.7/ 24.7 sd  17.1/ 17.1 zeros 0.104/0.028 p99  65.3/ 95.0 -> white 1.261 scale 0.0902 {'scale': 0.09019576706966904, 'offset': 0.14153365945600474}
+saved plex_3mm

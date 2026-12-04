@@ -1,0 +1,3930 @@
+{
+ "what": "write_measured.py [M_FOLDER] : measured.json, the requirements A to C of the task for the prototype \"combined\".\n\nEvery number of B and C is read from files that the judge's own code wrote (judge/code/measure_net.py, flow_solve.py,\nsame_tissue.py, copied unchanged from octa/round2/judging/anatomy/code) on the delivered networks and on the fields of\nthe rule tests (work/final.sh). Nothing is added up: each requirement has its target, the prototype's number (mean and SD\nover the eyes named, and the single eyes), the round 2 numbers of the judge's report where the task gives them, whose\ncode measured it, and a verdict for that one quantity (meets / near / misses / not measured).",
+ "requirements": {
+  "A1 the same tissue in every field": {
+   "target": "no piece, lumen or label differs between two fields of one eye where they overlap, field proper and saved margin alike: same centre (3 mm in 6 mm), another centre (3 mm at the fovea against 4 mm about (0.5, 0)), an odd centre (3 mm about (0.137, -0.291)); eyes 6001 to 6008 and two eyes nobody has built",
+   "by_whose_code": "judge's same_tissue.py (pieces: both ends to 1 nm; lumen, kind, bed and role compared apart), on fields built by work/final.sh with hash seeds 0, 7 and 4242",
+   "another_centre_field_proper": {
+    "pieces_without_the_same_piece": {
+     "fields_compared": 14,
+     "sum": 0,
+     "most": 0
+    },
+    "other_lumen": {
+     "fields_compared": 14,
+     "sum": 0,
+     "most": 0
+    },
+    "other_label": {
+     "fields_compared": 14,
+     "sum": 0,
+     "most": 0
+    }
+   },
+   "another_centre_field_and_margin": {
+    "pieces_without_the_same_piece": {
+     "fields_compared": 14,
+     "sum": 8,
+     "most": 8
+    },
+    "other_lumen": {
+     "fields_compared": 14,
+     "sum": 0,
+     "most": 0
+    },
+    "other_label": {
+     "fields_compared": 14,
+     "sum": 0,
+     "most": 0
+    },
+    "by_eye": {
+     "6001": {
+      "without": [
+       0,
+       0
+      ],
+      "by_bed": {},
+      "other_lumen": 0,
+      "farthest_inside_um": 0
+     },
+     "6002": {
+      "without": [
+       0,
+       0
+      ],
+      "by_bed": {},
+      "other_lumen": 0,
+      "farthest_inside_um": 0
+     },
+     "6003": {
+      "without": [
+       0,
+       0
+      ],
+      "by_bed": {},
+      "other_lumen": 0,
+      "farthest_inside_um": 0
+     },
+     "6004": {
+      "without": [
+       0,
+       0
+      ],
+      "by_bed": {},
+      "other_lumen": 0,
+      "farthest_inside_um": 0
+     },
+     "6005": {
+      "without": [
+       0,
+       0
+      ],
+      "by_bed": {},
+      "other_lumen": 0,
+      "farthest_inside_um": 0
+     },
+     "6006": {
+      "without": [
+       0,
+       0
+      ],
+      "by_bed": {},
+      "other_lumen": 0,
+      "farthest_inside_um": 0
+     },
+     "6007": {
+      "without": [
+       0,
+       0
+      ],
+      "by_bed": {},
+      "other_lumen": 0,
+      "farthest_inside_um": 0
+     },
+     "6008": {
+      "without": [
+       0,
+       0
+      ],
+      "by_bed": {},
+      "other_lumen": 0,
+      "farthest_inside_um": 0
+     },
+     "6101": {
+      "without": [
+       0,
+       0
+      ],
+      "by_bed": {},
+      "other_lumen": 0,
+      "farthest_inside_um": 0
+     },
+     "6102": {
+      "without": [
+       0,
+       0
+      ],
+      "by_bed": {},
+      "other_lumen": 0,
+      "farthest_inside_um": 0
+     },
+     "6103": {
+      "without": [
+       8,
+       7
+      ],
+      "by_bed": {
+       "nerve fibre layer": 8
+      },
+      "other_lumen": 0,
+      "farthest_inside_um": 48.1
+     },
+     "6104": {
+      "without": [
+       0,
+       0
+      ],
+      "by_bed": {},
+      "other_lumen": 0,
+      "farthest_inside_um": 0
+     },
+     "6201": {
+      "without": [
+       0,
+       0
+      ],
+      "by_bed": {},
+      "other_lumen": 0,
+      "farthest_inside_um": 0
+     },
+     "6202": {
+      "without": [
+       0,
+       0
+      ],
+      "by_bed": {},
+      "other_lumen": 0,
+      "farthest_inside_um": 0
+     }
+    }
+   },
+   "same_centre_3mm_in_6mm_eye_6001": {
+    "field_proper": {
+     "pieces": 94754,
+     "without_the_same_piece": [
+      0,
+      0
+     ],
+     "other_lumen": 0,
+     "other_label": 0,
+     "by_bed": {},
+     "lumens_by_bed": {},
+     "farthest_inside_um": 0
+    },
+    "field_and_margin": {
+     "pieces": 153034,
+     "without_the_same_piece": [
+      0,
+      0
+     ],
+     "other_lumen": 0,
+     "other_label": 0,
+     "by_bed": {},
+     "lumens_by_bed": {},
+     "farthest_inside_um": 0
+    }
+   },
+   "odd_centre_eye_6001_in_its_6mm_field": {
+    "field_proper": {
+     "pieces": 94719,
+     "without_the_same_piece": [
+      0,
+      0
+     ],
+     "other_lumen": 0,
+     "other_label": 0,
+     "by_bed": {},
+     "lumens_by_bed": {},
+     "farthest_inside_um": 0
+    },
+    "field_and_margin": {
+     "pieces": 153104,
+     "without_the_same_piece": [
+      0,
+      0
+     ],
+     "other_lumen": 0,
+     "other_label": 0,
+     "by_bed": {},
+     "lumens_by_bed": {},
+     "farthest_inside_um": 0
+    }
+   },
+   "odd_centre_of_unseen_eyes_in_their_4mm_field": {
+    "6101": {
+     "field_proper": {
+      "pieces": 71998,
+      "without_the_same_piece": [
+       0,
+       0
+      ],
+      "other_lumen": 0,
+      "other_label": 0,
+      "by_bed": {},
+      "lumens_by_bed": {},
+      "farthest_inside_um": 0
+     },
+     "field_and_margin": {
+      "pieces": 117424,
+      "without_the_same_piece": [
+       0,
+       0
+      ],
+      "other_lumen": 0,
+      "other_label": 0,
+      "by_bed": {},
+      "lumens_by_bed": {},
+      "farthest_inside_um": 0
+     }
+    },
+    "6201": {
+     "field_proper": {
+      "pieces": 71000,
+      "without_the_same_piece": [
+       0,
+       0
+      ],
+      "other_lumen": 0,
+      "other_label": 0,
+      "by_bed": {},
+      "lumens_by_bed": {},
+      "farthest_inside_um": 0
+     },
+     "field_and_margin": {
+      "pieces": 116697,
+      "without_the_same_piece": [
+       0,
+       0
+      ],
+      "other_lumen": 0,
+      "other_label": 0,
+      "by_bed": {},
+      "lumens_by_bed": {},
+      "farthest_inside_um": 0
+     }
+    }
+   },
+   "comparisons_in_which_a_bed_of_this_pattern_differs": 0,
+   "comparisons_in_which_only_the_nerve_fibre_bed_of_round_1_differs": {
+    "shift_6103_saved": {
+     "nerve fibre layer": 8
+    }
+   },
+   "comparisons_made": 36,
+   "comparisons_with_any_difference": 1,
+   "verdict": "misses",
+   "verdict_in_words": "the beds of this pattern (superficial, intermediate, deep, between beds, ring) and the drawn vessels: the same in every comparison, field proper and margin; the nerve fibre bed, round 1's and unchanged: differs in the saved margin where listed, so the rule as written is not kept by what the files hold"
+  },
+  "A2 randomness fixed in the tissue": {
+   "target": "every choice a hash of whole numbers; no generator with state; no order; the same bytes from two fresh processes with different PYTHONHASHSEED",
+   "mine": {
+    "same_bytes_from_two_processes_hash_seeds_0_and_4242": true,
+    "record": "bytes 6001 (PYTHONHASHSEED 0 delivered, 4242 second process): segments e32624ff8279b4b2b359a4e716610055 e32624ff8279b4b2b359a4e716610055 nodes 2890e6d4ed8c4ec17576257bad75add5 2890e6d4ed8c4ec17576257bad75add5 layers 6fea23faeefe38359489f36ea5c789e2 6fea23faeefe38359489f36ea5c789e2",
+    "new_generators_with_state": 0,
+    "note": "units' layers.py, plan.py and tissue.py keep their seeded generators, as in every round 2 design"
+   },
+   "by_whose_code": "md5 of the three files of the delivered 3 mm field of eye 6001 and of a second build; the code read for generators",
+   "verdict": "meets"
+  },
+  "A3 a bounded reach": {
+   "target": "stated, measured by building with a smaller halo, and built with room to spare beyond what is saved",
+   "mine": {
+    "built_beyond_what_is_saved_mm": 1.0,
+    "what_is_saved_against_the_default_build": {
+     "halo0.3_6001_saved": {
+      "halo_mm": 0.3,
+      "pieces": [
+       653,
+       775
+      ],
+      "lumens": 250,
+      "by_bed": {
+       "nerve fibre layer": 85,
+       "deep": 545,
+       "connecting": 23
+      },
+      "lumens_by_bed": {
+       "superficial": 2,
+       "intermediate": 1,
+       "deep": 247
+      },
+      "farthest_inside_the_saved_edge_um": 314.4,
+      "dependence_at_least_mm": 0.61
+     },
+     "halo0.6_6001_saved": {
+      "halo_mm": 0.6,
+      "pieces": [
+       0,
+       0
+      ],
+      "lumens": 15,
+      "by_bed": {},
+      "lumens_by_bed": {
+       "deep": 15
+      },
+      "farthest_inside_the_saved_edge_um": 198.5,
+      "dependence_at_least_mm": 0.8
+     },
+     "halo0.6_6101_saved": {
+      "halo_mm": 0.6,
+      "pieces": [
+       5,
+       14
+      ],
+      "lumens": 4,
+      "by_bed": {
+       "nerve fibre layer": 5
+      },
+      "lumens_by_bed": {
+       "deep": 4
+      },
+      "farthest_inside_the_saved_edge_um": 325.7,
+      "dependence_at_least_mm": 0.93
+     },
+     "halo0.6_6201_saved": {
+      "halo_mm": 0.6,
+      "pieces": [
+       12,
+       53
+      ],
+      "lumens": 4,
+      "by_bed": {
+       "deep": 9,
+       "connecting": 3
+      },
+      "lumens_by_bed": {
+       "deep": 4
+      },
+      "farthest_inside_the_saved_edge_um": 73.5,
+      "dependence_at_least_mm": 0.67
+     }
+    },
+    "field_proper_against_the_default_build": {
+     "halo0.3_6001_field": {
+      "pieces": [
+       0,
+       0
+      ],
+      "lumens": 0
+     },
+     "halo0.6_6001_field": {
+      "pieces": [
+       0,
+       0
+      ],
+      "lumens": 0
+     },
+     "halo0.6_6101_field": {
+      "pieces": [
+       0,
+       0
+      ],
+      "lumens": 0
+     },
+     "halo0.6_6201_field": {
+      "pieces": [
+       0,
+       0
+      ],
+      "lumens": 0
+     }
+    },
+    "largest_dependence_measured_mm": 0.93,
+    "largest_dependence_of_the_grown_beds_mm": 0.8,
+    "dependence_of_the_grown_beds_by_test": {
+     "halo0.3_6001_saved": 0.61,
+     "halo0.6_6001_saved": 0.8,
+     "halo0.6_6101_saved": 0.65,
+     "halo0.6_6201_saved": 0.67
+    },
+    "note": "the largest dependence over all beds is the nerve fibre bed's (round 1's bed, unchanged); the grown beds and their lumens are given apart",
+    "stated": "growth: 24 rounds of 10 um with filopodia of 24 um per bed and three hand-overs (strict bound far above what is built, as in sprouts); ways: 0.30 mm; measured as given here"
+   },
+   "by_whose_code": "judge's same_tissue.py on builds with a halo of 0.6 and 0.3 mm against the default (1.0 mm), eyes 6001, 6101, 6201",
+   "verdict": "meets",
+   "verdict_is_for": "the grown beds (0.2 mm of room); the nerve fibre bed of round 1 reaches farther and is said apart"
+  },
+  "A4 joined to both sides": {
+   "target": "no blind end, no island, no part joined to one side only, at most one vessel per field on no way from a drawn artery to a drawn vein (sprouts 36, lobules 1.6, fitted 0.5), no tip of a drawn twig with nothing at it (lobules 12.8, fitted 8); by a rule with a bounded reach, or shown not to change with the box",
+   "mine": {
+    "vessels_on_no_way_per_field_eight_eyes": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "least": 0.0,
+     "most": 0.0,
+     "n": 8,
+     "each": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "the_same_in_eyes_6101_to_6104_6201_6202": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "least": 0.0,
+     "most": 0.0,
+     "n": 6,
+     "each": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "blind_ends_fourteen_eyes": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "least": 0.0,
+     "most": 0.0,
+     "n": 14,
+     "each": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "islands_fourteen_eyes": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "least": 0.0,
+     "most": 0.0,
+     "n": 14,
+     "each": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "parts_joined_to_one_side_only_eight_eyes": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "least": 0.0,
+     "most": 0.0,
+     "n": 8,
+     "each": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "the_same_unseen": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "least": 0.0,
+     "most": 0.0,
+     "n": 6,
+     "each": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "tips_with_nothing_eight_eyes": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "least": 0.0,
+     "most": 0.0,
+     "n": 8,
+     "each": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "tips_with_nothing_unseen": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "least": 0.0,
+     "most": 0.0,
+     "n": 6,
+     "each": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "the_removal_run_again_in_a_box_0p3_mm_smaller": {
+     "fields": 29,
+     "pieces_of_what_is_saved_decided_otherwise_sum": 0,
+     "delivered": {
+      "eye6001_3mm_fovea": {
+       "0.3": {
+        "pieces": 0,
+        "mm": 0.0,
+        "by_bed": {},
+        "where": []
+       }
+      },
+      "eye6002_3mm_fovea": {
+       "0.3": {
+        "pieces": 0,
+        "mm": 0.0,
+        "by_bed": {},
+        "where": []
+       }
+      },
+      "eye6003_3mm_fovea": {
+       "0.3": {
+        "pieces": 0,
+        "mm": 0.0,
+        "by_bed": {},
+        "where": []
+       }
+      },
+      "eye6004_3mm_fovea": {
+       "0.3": {
+        "pieces": 0,
+        "mm": 0.0,
+        "by_bed": {},
+        "where": []
+       }
+      },
+      "eye6005_3mm_fovea": {
+       "0.3": {
+        "pieces": 0,
+        "mm": 0.0,
+        "by_bed": {},
+        "where": []
+       }
+      },
+      "eye6006_3mm_fovea": {
+       "0.3": {
+        "pieces": 0,
+        "mm": 0.0,
+        "by_bed": {},
+        "where": []
+       }
+      },
+      "eye6007_3mm_fovea": {
+       "0.3": {
+        "pieces": 0,
+        "mm": 0.0,
+        "by_bed": {},
+        "where": []
+       }
+      },
+      "eye6008_3mm_fovea": {
+       "0.3": {
+        "pieces": 0,
+        "mm": 0.0,
+        "by_bed": {},
+        "where": []
+       }
+      },
+      "eye6001_6mm_fovea": {
+       "0.3": {
+        "pieces": 0,
+        "mm": 0.0,
+        "by_bed": {},
+        "where": []
+       }
+      }
+     },
+     "test_fields": {
+      "6001_m4": {
+       "seconds": 15.7,
+       "peak_mb": 494,
+       "decided_otherwise": {
+        "0.3": {
+         "pieces": 0,
+         "mm": 0.0,
+         "by_bed": {},
+         "where": []
+        }
+       },
+       "tips_left_bare_in_the_built_box": 12,
+       "taken_out_mm": 69.1,
+       "share": 0.0209
+      },
+      "6002_m4": {
+       "seconds": 14.1,
+       "peak_mb": 489,
+       "decided_otherwise": {
+        "0.3": {
+         "pieces": 0,
+         "mm": 0.0,
+         "by_bed": {},
+         "where": []
+        }
+       },
+       "tips_left_bare_in_the_built_box": 13,
+       "taken_out_mm": 71.5,
+       "share": 0.0237
+      },
+      "6003_m4": {
+       "seconds": 15.1,
+       "peak_mb": 485,
+       "decided_otherwise": {
+        "0.3": {
+         "pieces": 0,
+         "mm": 0.0,
+         "by_bed": {},
+         "where": []
+        }
+       },
+       "tips_left_bare_in_the_built_box": 10,
+       "taken_out_mm": 78.0,
+       "share": 0.0261
+      },
+      "6004_m4": {
+       "seconds": 13.9,
+       "peak_mb": 455,
+       "decided_otherwise": {
+        "0.3": {
+         "pieces": 0,
+         "mm": 0.0,
+         "by_bed": {},
+         "where": []
+        }
+       },
+       "tips_left_bare_in_the_built_box": 9,
+       "taken_out_mm": 108.2,
+       "share": 0.0394
+      },
+      "6005_m4": {
+       "seconds": 14.0,
+       "peak_mb": 465,
+       "decided_otherwise": {
+        "0.3": {
+         "pieces": 0,
+         "mm": 0.0,
+         "by_bed": {},
+         "where": []
+        }
+       },
+       "tips_left_bare_in_the_built_box": 20,
+       "taken_out_mm": 97.8,
+       "share": 0.0366
+      },
+      "6006_m4": {
+       "seconds": 13.6,
+       "peak_mb": 438,
+       "decided_otherwise": {
+        "0.3": {
+         "pieces": 0,
+         "mm": 0.0,
+         "by_bed": {},
+         "where": []
+        }
+       },
+       "tips_left_bare_in_the_built_box": 22,
+       "taken_out_mm": 97.6,
+       "share": 0.0393
+      },
+      "6007_m4": {
+       "seconds": 13.9,
+       "peak_mb": 441,
+       "decided_otherwise": {
+        "0.3": {
+         "pieces": 0,
+         "mm": 0.0,
+         "by_bed": {},
+         "where": []
+        }
+       },
+       "tips_left_bare_in_the_built_box": 8,
+       "taken_out_mm": 99.5,
+       "share": 0.038
+      },
+      "6008_m4": {
+       "seconds": 14.7,
+       "peak_mb": 485,
+       "decided_otherwise": {
+        "0.3": {
+         "pieces": 0,
+         "mm": 0.0,
+         "by_bed": {},
+         "where": []
+        }
+       },
+       "tips_left_bare_in_the_built_box": 10,
+       "taken_out_mm": 79.8,
+       "share": 0.0264
+      },
+      "6101_f3": {
+       "seconds": 10.6,
+       "peak_mb": 361,
+       "decided_otherwise": {
+        "0.3": {
+         "pieces": 0,
+         "mm": 0.0,
+         "by_bed": {},
+         "where": []
+        }
+       },
+       "tips_left_bare_in_the_built_box": 8,
+       "taken_out_mm": 74.2,
+       "share": 0.0358
+      },
+      "6101_m4": {
+       "seconds": 13.3,
+       "peak_mb": 441,
+       "decided_otherwise": {
+        "0.3": {
+         "pieces": 0,
+         "mm": 0.0,
+         "by_bed": {},
+         "where": []
+        }
+       },
+       "tips_left_bare_in_the_built_box": 9,
+       "taken_out_mm": 84.6,
+       "share": 0.0319
+      },
+      "6102_f3": {
+       "seconds": 10.4,
+       "peak_mb": 380,
+       "decided_otherwise": {
+        "0.3": {
+         "pieces": 0,
+         "mm": 0.0,
+         "by_bed": {},
+         "where": []
+        }
+       },
+       "tips_left_bare_in_the_built_box": 6,
+       "taken_out_mm": 66.4,
+       "share": 0.0294
+      },
+      "6102_m4": {
+       "seconds": 14.6,
+       "peak_mb": 470,
+       "decided_otherwise": {
+        "0.3": {
+         "pieces": 0,
+         "mm": 0.0,
+         "by_bed": {},
+         "where": []
+        }
+       },
+       "tips_left_bare_in_the_built_box": 8,
+       "taken_out_mm": 89.7,
+       "share": 0.0311
+      },
+      "6103_f3": {
+       "seconds": 10.6,
+       "peak_mb": 367,
+       "decided_otherwise": {
+        "0.3": {
+         "pieces": 0,
+         "mm": 0.0,
+         "by_bed": {},
+         "where": []
+        }
+       },
+       "tips_left_bare_in_the_built_box": 7,
+       "taken_out_mm": 64.4,
+       "share": 0.0311
+      },
+      "6103_m4": {
+       "seconds": 15.8,
+       "peak_mb": 450,
+       "decided_otherwise": {
+        "0.3": {
+         "pieces": 0,
+         "mm": 0.0,
+         "by_bed": {},
+         "where": []
+        }
+       },
+       "tips_left_bare_in_the_built_box": 21,
+       "taken_out_mm": 68.5,
+       "share": 0.0256
+      },
+      "6104_f3": {
+       "seconds": 10.0,
+       "peak_mb": 380,
+       "decided_otherwise": {
+        "0.3": {
+         "pieces": 0,
+         "mm": 0.0,
+         "by_bed": {},
+         "where": []
+        }
+       },
+       "tips_left_bare_in_the_built_box": 2,
+       "taken_out_mm": 84.9,
+       "share": 0.0393
+      },
+      "6104_m4": {
+       "seconds": 13.6,
+       "peak_mb": 451,
+       "decided_otherwise": {
+        "0.3": {
+         "pieces": 0,
+         "mm": 0.0,
+         "by_bed": {},
+         "where": []
+        }
+       },
+       "tips_left_bare_in_the_built_box": 11,
+       "taken_out_mm": 95.7,
+       "share": 0.034
+      },
+      "6201_f3": {
+       "seconds": 16.8,
+       "peak_mb": 374,
+       "decided_otherwise": {
+        "0.3": {
+         "pieces": 0,
+         "mm": 0.0,
+         "by_bed": {},
+         "where": []
+        }
+       },
+       "tips_left_bare_in_the_built_box": 5,
+       "taken_out_mm": 65.4,
+       "share": 0.0337
+      },
+      "6201_m4": {
+       "seconds": 12.6,
+       "peak_mb": 444,
+       "decided_otherwise": {
+        "0.3": {
+         "pieces": 0,
+         "mm": 0.0,
+         "by_bed": {},
+         "where": []
+        }
+       },
+       "tips_left_bare_in_the_built_box": 17,
+       "taken_out_mm": 88.7,
+       "share": 0.0363
+      },
+      "6202_f3": {
+       "seconds": 17.7,
+       "peak_mb": 386,
+       "decided_otherwise": {
+        "0.3": {
+         "pieces": 0,
+         "mm": 0.0,
+         "by_bed": {},
+         "where": []
+        }
+       },
+       "tips_left_bare_in_the_built_box": 6,
+       "taken_out_mm": 74.1,
+       "share": 0.0349
+      },
+      "6202_m4": {
+       "seconds": 15.4,
+       "peak_mb": 447,
+       "decided_otherwise": {
+        "0.3": {
+         "pieces": 0,
+         "mm": 0.0,
+         "by_bed": {},
+         "where": []
+        }
+       },
+       "tips_left_bare_in_the_built_box": 12,
+       "taken_out_mm": 95.0,
+       "share": 0.0347
+      }
+     }
+    },
+    "note": "the removal reads the whole built graph: this is a demonstration on the fields built (the check above and A1, A3), not a bound"
+   },
+   "by_whose_code": "judge's r2wiring (measure_net part wiring) in the field proper; the check against a smaller box is the prototype's own (wire.prune_dead) and is confirmed by the judge's same_tissue.py on fields with another centre and a smaller halo",
+   "verdict": "meets"
+  },
+  "A5 cost": {
+   "target": "3 mm field at most 20 s and 1 GB; 6 mm field at most 60 s and 2 GB, on the shared machine",
+   "mine": {
+    "seconds_3mm_delivered": [
+     16.4,
+     13.2,
+     11.7,
+     10.2,
+     11.8,
+     13.3,
+     13.8,
+     16.0
+    ],
+    "peak_mb_3mm_of_one_process_that_built_all": [
+     438,
+     598,
+     598,
+     598,
+     609,
+     609,
+     616,
+     616
+    ],
+    "seconds_6mm": [
+     35.1
+    ],
+    "peak_mb_6mm": [
+     843
+    ],
+    "seconds_3mm_unseen_eyes_one_process_each": [
+     10.6,
+     10.4,
+     10.6,
+     10.0,
+     16.8,
+     17.7
+    ],
+    "seconds_4mm_fields": [
+     15.7,
+     14.1,
+     15.1,
+     13.9,
+     14.0,
+     13.6,
+     13.9,
+     14.7,
+     13.3,
+     14.6,
+     15.8,
+     13.6,
+     12.6,
+     15.4
+    ],
+    "peak_mb_single_3mm_builds": [
+     361,
+     380,
+     367,
+     380,
+     374,
+     386
+    ]
+   },
+   "by_whose_code": "time of assemble.make and ru_maxrss of the process (proto/make_networks.py, work/b.py), the machine shared with other jobs",
+   "verdict": "meets"
+  },
+  "B1 (H5) superficial bed in its largest connected part": {
+   "target": "at least 0.95 (sprouts 0.69, fitted 0.55, the rig 0.98)",
+   "mine": {
+    "eight_eyes": {
+     "mean": 0.9,
+     "sd": 0.037,
+     "least": 0.844,
+     "most": 0.97,
+     "n": 8,
+     "each": [
+      0.97,
+      0.926,
+      0.911,
+      0.893,
+      0.844,
+      0.881,
+      0.917,
+      0.862
+     ]
+    },
+    "unseen_eyes": {
+     "mean": 0.881,
+     "sd": 0.056,
+     "least": 0.766,
+     "most": 0.945,
+     "n": 6,
+     "each": [
+      0.908,
+      0.945,
+      0.899,
+      0.87,
+      0.899,
+      0.766
+     ]
+    },
+    "intermediate": {
+     "mean": 0.978,
+     "sd": 0.01,
+     "least": 0.958,
+     "most": 0.994,
+     "n": 8,
+     "each": [
+      0.986,
+      0.979,
+      0.987,
+      0.977,
+      0.974,
+      0.972,
+      0.958,
+      0.994
+     ]
+    },
+    "deep": {
+     "mean": 0.992,
+     "sd": 0.003,
+     "least": 0.988,
+     "most": 0.996,
+     "n": 8,
+     "each": [
+      0.992,
+      0.994,
+      0.993,
+      0.988,
+      0.992,
+      0.988,
+      0.993,
+      0.996
+     ]
+    }
+   },
+   "by_whose_code": "judge's r2wiring",
+   "verdict": "misses",
+   "note": "mean of eight eyes against the target; single eyes are listed"
+  },
+  "B2 same-bed crossings at one depth without a junction": {
+   "target": "at most 10 per 3 mm field (sprouts 6.5, lobules 769, fitted 297); capillaries of one bed at different depths may cross in projection, their lumens not overlapping in depth",
+   "mine": {
+    "per_field_eight_eyes": {
+     "mean": 5.8,
+     "sd": 4.6,
+     "least": 0.0,
+     "most": 16.0,
+     "n": 8,
+     "each": [
+      4.0,
+      16.0,
+      0.0,
+      4.0,
+      7.0,
+      7.0,
+      7.0,
+      1.0
+     ]
+    },
+    "intermediate_x_intermediate_en_face_per_mm2": {
+     "mean": 84.7,
+     "sd": 21.7,
+     "least": 55.6,
+     "most": 120.3,
+     "n": 8,
+     "each": [
+      111.1,
+      89.0,
+      92.2,
+      71.8,
+      79.7,
+      58.3,
+      55.6,
+      120.3
+     ]
+    },
+    "of_them_at_one_depth_per_field": {
+     "mean": 1.4,
+     "sd": 1.6,
+     "least": 0.0,
+     "most": 4.0,
+     "n": 8,
+     "each": [
+      1.0,
+      4.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      4.0,
+      1.0
+     ]
+    }
+   },
+   "by_whose_code": "judge's r2wiring / crossings",
+   "verdict": "meets"
+  },
+  "B3 capillary-free zone": {
+   "target": "arteries of 20 to 70 um: at most 0.10 of the plateau within 20 um of the wall (I1) and 25 to 45 um a side by the specification's measure (published 36 to 39; sprouts 10 to 14, lobules 8 to 13, fitted 16 to 23), no fence at its edge; veins and pathway vessels: no zone (I3, I4)",
+   "mine": {
+    "arteries_20-30um": {
+     "within_20um_over_plateau": {
+      "mean": 0.044,
+      "sd": 0.02,
+      "least": 0.024,
+      "most": 0.079,
+      "n": 8,
+      "each": [
+       0.072,
+       0.024,
+       0.025,
+       0.079,
+       0.041,
+       0.052,
+       0.026,
+       0.029
+      ]
+     },
+     "width_um_by_missing_length": {
+      "mean": 30.2,
+      "sd": 3.2,
+      "least": 25.8,
+      "most": 35.7,
+      "n": 8,
+      "each": [
+       28.6,
+       27.4,
+       33.5,
+       25.8,
+       27.5,
+       35.7,
+       32.2,
+       30.8
+      ]
+     },
+     "width_um_half_of_plateau": {
+      "mean": 42.5,
+      "sd": 13.7,
+      "least": 30.0,
+      "most": 70.0,
+      "n": 8,
+      "each": [
+       30.0,
+       35.0,
+       40.0,
+       30.0,
+       40.0,
+       70.0,
+       35.0,
+       60.0
+      ]
+     }
+    },
+    "arteries_30-45um": {
+     "within_20um_over_plateau": {
+      "mean": 0.066,
+      "sd": 0.0,
+      "least": 0.066,
+      "most": 0.066,
+      "n": 1,
+      "each": [
+       0.066,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     },
+     "width_um_by_missing_length": {
+      "mean": 28.9,
+      "sd": 0.0,
+      "least": 28.9,
+      "most": 28.9,
+      "n": 1,
+      "each": [
+       28.9,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     },
+     "width_um_half_of_plateau": {
+      "mean": 50.0,
+      "sd": 0.0,
+      "least": 50.0,
+      "most": 50.0,
+      "n": 1,
+      "each": [
+       50.0,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "arteries_45-70um": {
+     "within_20um_over_plateau": null,
+     "width_um_by_missing_length": null,
+     "width_um_half_of_plateau": null
+    },
+    "veins_20-30um": {
+     "within_20um_over_plateau": {
+      "mean": 1.172,
+      "sd": 0.209,
+      "least": 0.775,
+      "most": 1.581,
+      "n": 8,
+      "each": [
+       1.199,
+       0.775,
+       1.15,
+       1.581,
+       1.195,
+       1.26,
+       1.164,
+       1.05
+      ]
+     },
+     "width_um_by_missing_length": {
+      "mean": -8.8,
+      "sd": 9.7,
+      "least": -29.5,
+      "most": 7.7,
+      "n": 8,
+      "each": [
+       -8.7,
+       7.7,
+       -5.8,
+       -29.5,
+       -10.4,
+       -13.1,
+       -5.8,
+       -4.6
+      ]
+     },
+     "width_um_half_of_plateau": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "least": 0.0,
+      "most": 0.0,
+      "n": 8,
+      "each": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "veins_30-45um": {
+     "within_20um_over_plateau": {
+      "mean": 0.92,
+      "sd": 0.116,
+      "least": 0.771,
+      "most": 1.054,
+      "n": 3,
+      "each": [
+       0.934,
+       null,
+       null,
+       null,
+       null,
+       1.054,
+       null,
+       0.771
+      ]
+     },
+     "width_um_by_missing_length": {
+      "mean": 2.5,
+      "sd": 4.7,
+      "least": -3.4,
+      "most": 8.0,
+      "n": 3,
+      "each": [
+       2.8,
+       null,
+       null,
+       null,
+       null,
+       -3.4,
+       null,
+       8.0
+      ]
+     },
+     "width_um_half_of_plateau": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "least": 0.0,
+      "most": 0.0,
+      "n": 3,
+      "each": [
+       0.0,
+       null,
+       null,
+       null,
+       null,
+       0.0,
+       null,
+       0.0
+      ]
+     }
+    },
+    "veins_15-20um": {
+     "within_20um_over_plateau": {
+      "mean": 1.021,
+      "sd": 0.225,
+      "least": 0.641,
+      "most": 1.384,
+      "n": 7,
+      "each": [
+       1.047,
+       0.987,
+       0.832,
+       null,
+       1.384,
+       1.035,
+       1.225,
+       0.641
+      ]
+     },
+     "width_um_by_missing_length": {
+      "mean": -3.7,
+      "sd": 9.7,
+      "least": -19.8,
+      "most": 8.9,
+      "n": 7,
+      "each": [
+       -1.2,
+       0.5,
+       8.9,
+       null,
+       -19.8,
+       -6.6,
+       -14.0,
+       6.5
+      ]
+     },
+     "width_um_half_of_plateau": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "least": 0.0,
+      "most": 0.0,
+      "n": 7,
+      "each": [
+       0.0,
+       0.0,
+       0.0,
+       null,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "arteries_0-12um": {
+     "within_20um_over_plateau": {
+      "mean": 0.898,
+      "sd": 0.036,
+      "least": 0.848,
+      "most": 0.963,
+      "n": 8,
+      "each": [
+       0.877,
+       0.89,
+       0.922,
+       0.848,
+       0.926,
+       0.897,
+       0.963,
+       0.859
+      ]
+     },
+     "width_um_by_missing_length": {
+      "mean": -0.5,
+      "sd": 2.2,
+      "least": -3.0,
+      "most": 2.7,
+      "n": 8,
+      "each": [
+       2.4,
+       1.4,
+       -1.9,
+       2.7,
+       -1.5,
+       -2.7,
+       -3.0,
+       -1.4
+      ]
+     },
+     "width_um_half_of_plateau": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "least": 0.0,
+      "most": 0.0,
+      "n": 8,
+      "each": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "arteries_12-15um": {
+     "within_20um_over_plateau": {
+      "mean": 0.857,
+      "sd": 0.123,
+      "least": 0.647,
+      "most": 1.083,
+      "n": 8,
+      "each": [
+       0.771,
+       1.083,
+       0.893,
+       0.968,
+       0.803,
+       0.647,
+       0.868,
+       0.819
+      ]
+     },
+     "width_um_by_missing_length": {
+      "mean": 1.5,
+      "sd": 4.9,
+      "least": -9.4,
+      "most": 7.6,
+      "n": 8,
+      "each": [
+       4.4,
+       -9.4,
+       -0.9,
+       -1.1,
+       4.5,
+       7.6,
+       3.3,
+       3.3
+      ]
+     },
+     "width_um_half_of_plateau": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "least": 0.0,
+      "most": 0.0,
+      "n": 8,
+      "each": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "arteries_15-20um": {
+     "within_20um_over_plateau": {
+      "mean": 0.55,
+      "sd": 0.138,
+      "least": 0.404,
+      "most": 0.831,
+      "n": 7,
+      "each": [
+       null,
+       0.418,
+       0.577,
+       0.639,
+       0.831,
+       0.492,
+       0.404,
+       0.486
+      ]
+     },
+     "width_um_by_missing_length": {
+      "mean": 13.6,
+      "sd": 5.8,
+      "least": 3.3,
+      "most": 22.0,
+      "n": 7,
+      "each": [
+       null,
+       18.6,
+       16.5,
+       9.7,
+       3.3,
+       14.4,
+       22.0,
+       11.1
+      ]
+     },
+     "width_um_half_of_plateau": {
+      "mean": 12.1,
+      "sd": 11.0,
+      "least": 0.0,
+      "most": 30.0,
+      "n": 7,
+      "each": [
+       null,
+       30.0,
+       5.0,
+       0.0,
+       0.0,
+       10.0,
+       25.0,
+       15.0
+      ]
+     }
+    }
+   },
+   "by_whose_code": "judge's r2free, means of eight eyes per class of calibre",
+   "verdict": "meets"
+  },
+  "B4 length per area": {
+   "target": "at 2 mm nasal 26.9 / 23.6 / 21.7 mm/mm2 +- 12 % for the mean of eight eyes (A1); beds 1 and 2 together at 300 to 400 um 35 +- 20 % (sprouts 26) and at 400 to 800 um 46 +- 20 %",
+   "mine": {
+    "nasal_superficial": {
+     "mean": 25.78,
+     "sd": 3.93,
+     "least": 17.83,
+     "most": 29.78,
+     "n": 8,
+     "each": [
+      28.71,
+      29.78,
+      28.25,
+      28.47,
+      23.75,
+      17.83,
+      21.87,
+      27.57
+     ]
+    },
+    "nasal_intermediate": {
+     "mean": 20.95,
+     "sd": 4.7,
+     "least": 13.64,
+     "most": 27.37,
+     "n": 8,
+     "each": [
+      24.6,
+      24.66,
+      19.45,
+      22.25,
+      21.83,
+      13.84,
+      13.64,
+      27.37
+     ]
+    },
+    "nasal_deep": {
+     "mean": 22.65,
+     "sd": 2.84,
+     "least": 18.08,
+     "most": 26.12,
+     "n": 8,
+     "each": [
+      26.05,
+      24.8,
+      26.12,
+      22.97,
+      19.41,
+      18.08,
+      20.56,
+      23.2
+     ]
+    },
+    "ring_0p5_to_1p4_mm": [
+     {
+      "mean": 25.11,
+      "sd": 2.75,
+      "least": 21.68,
+      "most": 31.1,
+      "n": 8,
+      "each": [
+       31.1,
+       27.44,
+       23.93,
+       25.41,
+       21.68,
+       23.03,
+       24.15,
+       24.17
+      ]
+     },
+     {
+      "mean": 25.22,
+      "sd": 3.76,
+      "least": 19.32,
+      "most": 30.53,
+      "n": 8,
+      "each": [
+       30.53,
+       26.66,
+       27.23,
+       23.84,
+       22.64,
+       21.58,
+       19.32,
+       29.94
+      ]
+     },
+     {
+      "mean": 22.34,
+      "sd": 2.52,
+      "least": 18.57,
+      "most": 25.3,
+      "n": 8,
+      "each": [
+       25.08,
+       24.76,
+       25.3,
+       22.06,
+       18.57,
+       19.91,
+       19.62,
+       23.42
+      ]
+     }
+    ],
+    "beds_1_and_2_at_300_to_400um": {
+     "mean": 31.0,
+     "sd": 7.6,
+     "least": 18.8,
+     "most": 40.1,
+     "n": 8,
+     "each": [
+      34.8,
+      18.8,
+      19.5,
+      39.3,
+      30.9,
+      34.1,
+      40.1,
+      30.3
+     ]
+    },
+    "at_400_to_800um": {
+     "mean": 54.6,
+     "sd": 5.2,
+     "least": 48.1,
+     "most": 62.9,
+     "n": 8,
+     "each": [
+      62.9,
+      57.5,
+      52.3,
+      54.3,
+      49.4,
+      50.9,
+      48.1,
+      61.4
+     ]
+    },
+    "first_200um_over_plateau": {
+     "mean": 0.72,
+     "sd": 0.073,
+     "least": 0.6,
+     "most": 0.845,
+     "n": 8,
+     "each": [
+      0.627,
+      0.709,
+      0.6,
+      0.845,
+      0.761,
+      0.737,
+      0.763,
+      0.719
+     ]
+    }
+   },
+   "by_whose_code": "judge's measure_net parts nasal (4 mm fields about (0.5, 0)), basic and zone",
+   "verdict": "meets"
+  },
+  "B5 loop areas wall to wall": {
+   "target": "3,954 / 5,424 / 6,867 um2 +- 25 % (superficial with the drawn vessels / intermediate / deep; sprouts 3,559 / 8,001 / 9,868)",
+   "mine": {
+    "superficial_with_drawn": {
+     "mean": 3943.0,
+     "sd": 789.0,
+     "least": 3131.0,
+     "most": 5383.0,
+     "n": 8,
+     "each": [
+      3509.0,
+      3180.0,
+      4142.0,
+      3131.0,
+      5383.0,
+      3166.0,
+      4809.0,
+      4226.0
+     ]
+    },
+    "intermediate": {
+     "mean": 5221.0,
+     "sd": 1631.0,
+     "least": 3250.0,
+     "most": 8470.0,
+     "n": 8,
+     "each": [
+      6382.0,
+      4446.0,
+      8470.0,
+      3289.0,
+      6072.0,
+      4558.0,
+      3250.0,
+      5301.0
+     ]
+    },
+    "deep": {
+     "mean": 8198.0,
+     "sd": 1447.0,
+     "least": 6321.0,
+     "most": 10830.0,
+     "n": 8,
+     "each": [
+      6321.0,
+      7383.0,
+      7186.0,
+      7115.0,
+      10033.0,
+      8277.0,
+      10830.0,
+      8443.0
+     ]
+    }
+   },
+   "by_whose_code": "judge's padded raster (measure_net part nasal), 4 mm fields of eight eyes",
+   "verdict": "meets"
+  },
+  "B6 lumen, junctions, course": {
+   "target": "lumen 6.5 +- 0.4 um, SD 0.9 +- 0.3 within a window (A5); at most 0.10 junctions of four or more (A6); length over chord at least 1.10 (A7); a capillary between two junctions 40 to 230 um",
+   "mine": {
+    "lumen_um": [
+     {
+      "mean": 6.48,
+      "sd": 0.3,
+      "least": 6.14,
+      "most": 7.07,
+      "n": 8,
+      "each": [
+       6.33,
+       6.2,
+       6.14,
+       6.31,
+       7.07,
+       6.59,
+       6.82,
+       6.38
+      ]
+     },
+     {
+      "mean": 6.7,
+      "sd": 0.3,
+      "least": 6.35,
+      "most": 7.28,
+      "n": 8,
+      "each": [
+       6.53,
+       6.46,
+       6.35,
+       6.48,
+       7.28,
+       6.9,
+       6.97,
+       6.59
+      ]
+     },
+     {
+      "mean": 6.73,
+      "sd": 0.27,
+      "least": 6.38,
+      "most": 7.21,
+      "n": 8,
+      "each": [
+       6.58,
+       6.5,
+       6.38,
+       6.53,
+       7.21,
+       6.97,
+       6.97,
+       6.74
+      ]
+     }
+    ],
+    "lumen_sd_um": [
+     {
+      "mean": 0.95,
+      "sd": 0.04,
+      "least": 0.9,
+      "most": 1.02,
+      "n": 8,
+      "each": [
+       0.95,
+       0.91,
+       0.9,
+       0.94,
+       1.02,
+       0.95,
+       0.98,
+       0.92
+      ]
+     },
+     {
+      "mean": 1.1,
+      "sd": 0.03,
+      "least": 1.08,
+      "most": 1.19,
+      "n": 8,
+      "each": [
+       1.08,
+       1.1,
+       1.08,
+       1.11,
+       1.09,
+       1.19,
+       1.09,
+       1.08
+      ]
+     },
+     {
+      "mean": 1.18,
+      "sd": 0.08,
+      "least": 1.06,
+      "most": 1.31,
+      "n": 8,
+      "each": [
+       1.18,
+       1.15,
+       1.16,
+       1.22,
+       1.1,
+       1.31,
+       1.06,
+       1.25
+      ]
+     }
+    ],
+    "junctions_of_four_or_more": {
+     "mean": 0.052,
+     "sd": 0.005,
+     "least": 0.047,
+     "most": 0.061,
+     "n": 8,
+     "each": [
+      0.049,
+      0.052,
+      0.047,
+      0.053,
+      0.058,
+      0.061,
+      0.047,
+      0.049
+     ]
+    },
+    "length_over_chord": [
+     {
+      "mean": 1.211,
+      "sd": 0.028,
+      "least": 1.17,
+      "most": 1.258,
+      "n": 8,
+      "each": [
+       1.17,
+       1.195,
+       1.249,
+       1.218,
+       1.258,
+       1.202,
+       1.19,
+       1.203
+      ]
+     },
+     {
+      "mean": 1.119,
+      "sd": 0.019,
+      "least": 1.093,
+      "most": 1.155,
+      "n": 8,
+      "each": [
+       1.108,
+       1.115,
+       1.108,
+       1.125,
+       1.107,
+       1.143,
+       1.155,
+       1.093
+      ]
+     },
+     {
+      "mean": 1.121,
+      "sd": 0.015,
+      "least": 1.105,
+      "most": 1.145,
+      "n": 8,
+      "each": [
+       1.109,
+       1.111,
+       1.105,
+       1.117,
+       1.124,
+       1.145,
+       1.145,
+       1.112
+      ]
+     }
+    ],
+    "vessel_between_junctions_um": [
+     {
+      "mean": 83.4,
+      "sd": 4.8,
+      "least": 72.0,
+      "most": 86.9,
+      "n": 8,
+      "each": [
+       72.0,
+       80.5,
+       86.9,
+       84.6,
+       86.4,
+       86.5,
+       84.1,
+       86.4
+      ]
+     },
+     {
+      "mean": 54.4,
+      "sd": 4.3,
+      "least": 48.4,
+      "most": 62.6,
+      "n": 8,
+      "each": [
+       51.3,
+       52.2,
+       51.9,
+       55.8,
+       54.3,
+       59.0,
+       62.6,
+       48.4
+      ]
+     },
+     {
+      "mean": 73.2,
+      "sd": 4.2,
+      "least": 67.8,
+      "most": 79.0,
+      "n": 8,
+      "each": [
+       70.3,
+       68.9,
+       67.8,
+       73.1,
+       79.0,
+       77.4,
+       78.2,
+       70.6
+      ]
+     }
+    ],
+    "share_of_vessels_shorter_than_25um": [
+     {
+      "mean": 0.16,
+      "sd": 0.019,
+      "least": 0.14,
+      "most": 0.2,
+      "n": 8,
+      "each": [
+       0.2,
+       0.183,
+       0.14,
+       0.152,
+       0.146,
+       0.154,
+       0.156,
+       0.152
+      ]
+     },
+     {
+      "mean": 0.383,
+      "sd": 0.021,
+      "least": 0.345,
+      "most": 0.422,
+      "n": 8,
+      "each": [
+       0.389,
+       0.396,
+       0.381,
+       0.383,
+       0.383,
+       0.367,
+       0.345,
+       0.422
+      ]
+     },
+     {
+      "mean": 0.168,
+      "sd": 0.016,
+      "least": 0.141,
+      "most": 0.19,
+      "n": 8,
+      "each": [
+       0.17,
+       0.184,
+       0.182,
+       0.163,
+       0.148,
+       0.165,
+       0.141,
+       0.19
+      ]
+     }
+    ]
+   },
+   "by_whose_code": "judge's measure_net parts basic and strands, parafoveal ring, eight eyes (superficial / intermediate / deep)",
+   "verdict": "meets"
+  },
+  "B7 avascular zone": {
+   "target": "no vessel deeper than 3 um inside the declared outline (D3; sprouts 11, fitted 16 um); zone of the graph within 5 % of the declared outline, also for the smallest and the largest zone of the unseen eyes; the terminal ring one closed chain in every eye (D6); behind the ring as Giarratano's tracings 1 to 30 by ONE code",
+   "mine": {
+    "zone_of_the_graph_over_declared_eight_eyes": {
+     "mean": 1.008,
+     "sd": 0.002,
+     "least": 1.006,
+     "most": 1.01,
+     "n": 8,
+     "each": [
+      1.007,
+      1.006,
+      1.006,
+      1.009,
+      1.008,
+      1.01,
+      1.009,
+      1.007
+     ]
+    },
+    "unseen_eyes_6101_6102_6103_6104_6201_6202": {
+     "mean": 1.009,
+     "sd": 0.004,
+     "least": 1.005,
+     "most": 1.018,
+     "n": 6,
+     "each": [
+      1.008,
+      1.018,
+      1.006,
+      1.005,
+      1.007,
+      1.009
+     ]
+    },
+    "deepest_vessel_inside_um_eight_eyes": {
+     "mean": 0.99,
+     "sd": 0.58,
+     "least": 0.0,
+     "most": 1.95,
+     "n": 8,
+     "each": [
+      0.6,
+      1.41,
+      1.05,
+      0.69,
+      0.72,
+      0.0,
+      1.53,
+      1.95
+     ]
+    },
+    "unseen": {
+     "mean": 1.21,
+     "sd": 0.64,
+     "least": 0.4,
+     "most": 2.23,
+     "n": 6,
+     "each": [
+      0.4,
+      0.87,
+      1.87,
+      0.74,
+      2.23,
+      1.13
+     ]
+    },
+    "ring_closed_by_junctions": {
+     "eyes": 14,
+     "closed": 14
+    },
+    "parts_of_the_ring_segments": [
+     1.0,
+     1.0,
+     2.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "cos2_of_thin_vessels_to_the_direction_away_from_the_zone_by_the_one_code": {
+     "definition": "cos^2 between a thin vessel of a drawing (9.9 um per pixel, strokes of 16 um) and the direction away from the zone, by bands of distance from the zone in um; 1 is a spoke, 0 runs round, 0.5 no order (measure/ringdir.py)",
+     "tracings_regions_1_to_30_with_a_zone": {
+      "regions": [
+       1,
+       6,
+       13,
+       17,
+       22,
+       27,
+       28,
+       30
+      ],
+      "cos2_0_100um": {
+       "mean": 0.255,
+       "sd": 0.037
+      },
+      "cos2_0_300um": {
+       "mean": 0.323,
+       "sd": 0.053
+      },
+      "cos2_15_100um": {
+       "mean": 0.338,
+       "sd": 0.046
+      },
+      "cos2_15_300um": {
+       "mean": 0.37,
+       "sd": 0.051
+      },
+      "cos2_15_60um": {
+       "mean": 0.335,
+       "sd": 0.052
+      },
+      "cos2_60_100um": {
+       "mean": 0.345,
+       "sd": 0.05
+      },
+      "cos2_100_200um": {
+       "mean": 0.385,
+       "sd": 0.072
+      },
+      "cos2_200_300um": {
+       "mean": 0.408,
+       "sd": 0.075
+      }
+     },
+     "combined_eight_eyes": {
+      "cos2_0_100um": {
+       "mean": 0.251,
+       "sd": 0.055
+      },
+      "cos2_0_300um": {
+       "mean": 0.391,
+       "sd": 0.047
+      },
+      "cos2_15_100um": {
+       "mean": 0.344,
+       "sd": 0.075
+      },
+      "cos2_15_300um": {
+       "mean": 0.421,
+       "sd": 0.051
+      },
+      "cos2_15_60um": {
+       "mean": 0.293,
+       "sd": 0.068
+      },
+      "cos2_60_100um": {
+       "mean": 0.399,
+       "sd": 0.106
+      },
+      "cos2_100_200um": {
+       "mean": 0.386,
+       "sd": 0.08
+      },
+      "cos2_200_300um": {
+       "mean": 0.482,
+       "sd": 0.062
+      }
+     },
+     "combined_by_eye": {
+      "6001": {
+       "cos2_0_100um": 0.243,
+       "cos2_0_300um": 0.342,
+       "cos2_15_100um": 0.339,
+       "cos2_15_300um": 0.369,
+       "cos2_15_60um": 0.271,
+       "cos2_60_100um": 0.413,
+       "cos2_100_200um": 0.312,
+       "cos2_200_300um": 0.425
+      },
+      "6002": {
+       "cos2_0_100um": 0.321,
+       "cos2_0_300um": 0.424,
+       "cos2_15_100um": 0.451,
+       "cos2_15_300um": 0.458,
+       "cos2_15_60um": 0.397,
+       "cos2_60_100um": 0.518,
+       "cos2_100_200um": 0.45,
+       "cos2_200_300um": 0.467
+      },
+      "6003": {
+       "cos2_0_100um": 0.275,
+       "cos2_0_300um": 0.439,
+       "cos2_15_100um": 0.38,
+       "cos2_15_300um": 0.474,
+       "cos2_15_60um": 0.231,
+       "cos2_60_100um": 0.535,
+       "cos2_100_200um": 0.499,
+       "cos2_200_300um": 0.496
+      },
+      "6004": {
+       "cos2_0_100um": 0.238,
+       "cos2_0_300um": 0.344,
+       "cos2_15_100um": 0.317,
+       "cos2_15_300um": 0.37,
+       "cos2_15_60um": 0.304,
+       "cos2_60_100um": 0.331,
+       "cos2_100_200um": 0.34,
+       "cos2_200_300um": 0.422
+      },
+      "6005": {
+       "cos2_0_100um": 0.198,
+       "cos2_0_300um": 0.448,
+       "cos2_15_100um": 0.289,
+       "cos2_15_300um": 0.484,
+       "cos2_15_60um": 0.225,
+       "cos2_60_100um": 0.361,
+       "cos2_100_200um": 0.452,
+       "cos2_200_300um": 0.581
+      },
+      "6006": {
+       "cos2_0_100um": 0.201,
+       "cos2_0_300um": 0.316,
+       "cos2_15_100um": 0.276,
+       "cos2_15_300um": 0.34,
+       "cos2_15_60um": 0.274,
+       "cos2_60_100um": 0.278,
+       "cos2_100_200um": 0.258,
+       "cos2_200_300um": 0.44
+      },
+      "6007": {
+       "cos2_0_100um": 0.343,
+       "cos2_0_300um": 0.418,
+       "cos2_15_100um": 0.459,
+       "cos2_15_300um": 0.447,
+       "cos2_15_60um": 0.408,
+       "cos2_60_100um": 0.509,
+       "cos2_100_200um": 0.445,
+       "cos2_200_300um": 0.443
+      },
+      "6008": {
+       "cos2_0_100um": 0.185,
+       "cos2_0_300um": 0.396,
+       "cos2_15_100um": 0.241,
+       "cos2_15_300um": 0.424,
+       "cos2_15_60um": 0.238,
+       "cos2_60_100um": 0.244,
+       "cos2_100_200um": 0.332,
+       "cos2_200_300um": 0.583
+      }
+     },
+     "round_2_by_the_same_code_eye_6001 (first builder, log 13:04)": {
+      "sprouts": {
+       "cos2_0_100um": 0.192,
+       "cos2_0_300um": 0.453
+      },
+      "lobules": {
+       "cos2_0_100um": 0.368,
+       "cos2_0_300um": 0.421
+      }
+     }
+    }
+   },
+   "by_whose_code": "judge's r2zone (measure_net part zone); the direction behind the ring by measure/ringdir.py, the same code on the tracings of regions 1 to 30 and on networks drawn like tracings",
+   "verdict": "meets"
+  },
+  "B8 superficial bed: direction, vessels that run on, rows": {
+   "target": "capillaries run from artery to vein (keep sprouts' 0.63); a random place lies on a through vessel of about 230 um in lobules, 181 in sprouts, 100 in fitted; neighbours tend to be parallel (sprouts 0.087, lobules -0.004)",
+   "mine": {
+    "cos2_to_the_way_from_artery_to_vein": {
+     "mean": 0.718,
+     "sd": 0.007,
+     "least": 0.706,
+     "most": 0.728,
+     "n": 8,
+     "each": [
+      0.714,
+      0.712,
+      0.717,
+      0.72,
+      0.706,
+      0.716,
+      0.728,
+      0.728
+     ]
+    },
+    "through_vessel_a_random_place_lies_on_um": [
+     {
+      "mean": 241.0,
+      "sd": 17.0,
+      "least": 206.0,
+      "most": 265.0,
+      "n": 8,
+      "each": [
+       206.0,
+       228.0,
+       246.0,
+       245.0,
+       234.0,
+       257.0,
+       265.0,
+       249.0
+      ]
+     },
+     {
+      "mean": 246.0,
+      "sd": 25.0,
+      "least": 219.0,
+      "most": 286.0,
+      "n": 8,
+      "each": [
+       226.0,
+       233.0,
+       219.0,
+       245.0,
+       257.0,
+       283.0,
+       286.0,
+       220.0
+      ]
+     },
+     {
+      "mean": 239.0,
+      "sd": 17.0,
+      "least": 215.0,
+      "most": 273.0,
+      "n": 8,
+      "each": [
+       241.0,
+       215.0,
+       223.0,
+       239.0,
+       251.0,
+       239.0,
+       273.0,
+       230.0
+      ]
+     }
+    ],
+    "share_of_length_in_through_vessels_over_200um": [
+     {
+      "mean": 0.501,
+      "sd": 0.038,
+      "least": 0.42,
+      "most": 0.536,
+      "n": 8,
+      "each": [
+       0.42,
+       0.467,
+       0.536,
+       0.51,
+       0.493,
+       0.533,
+       0.515,
+       0.532
+      ]
+     },
+     {
+      "mean": 0.502,
+      "sd": 0.049,
+      "least": 0.449,
+      "most": 0.591,
+      "n": 8,
+      "each": [
+       0.451,
+       0.464,
+       0.476,
+       0.512,
+       0.509,
+       0.561,
+       0.591,
+       0.449
+      ]
+     },
+     {
+      "mean": 0.508,
+      "sd": 0.036,
+      "least": 0.451,
+      "most": 0.578,
+      "n": 8,
+      "each": [
+       0.498,
+       0.47,
+       0.451,
+       0.518,
+       0.524,
+       0.525,
+       0.578,
+       0.497
+      ]
+     }
+    ],
+    "neighbours_side_by_side": {
+     "mean": 0.174,
+     "sd": 0.021,
+     "least": 0.129,
+     "most": 0.198,
+     "n": 8,
+     "each": [
+      0.178,
+      0.198,
+      0.188,
+      0.166,
+      0.129,
+      0.156,
+      0.186,
+      0.191
+     ]
+    }
+   },
+   "by_whose_code": "judge's measure_net parts directions and strands, eight eyes",
+   "verdict": "meets"
+  },
+  "B9 deep bed": {
+   "target": "collecting venules 3 to 5 per mm2 of the ring, lumen 15 to 21 um; capillaries converge on each venule with an order that holds as far out as lobules' (cos^2 to the foot 0.69 / 0.65 / 0.62 / 0.62 at 15-50 / 50-100 / 100-150 / 150-250 um; sprouts 0.57 / 0.59 / 0.60 / 0.61); star-shaped centres of a deep slab per mm2 nearer the real one (measured again on OCTAGON and AROMA)",
+   "mine": {
+    "collecting_venules_per_mm2": {
+     "mean": 4.33,
+     "sd": 0.65,
+     "least": 3.54,
+     "most": 5.77,
+     "n": 8,
+     "each": [
+      3.72,
+      3.91,
+      4.47,
+      4.28,
+      5.77,
+      4.65,
+      3.54,
+      4.28
+     ]
+    },
+    "lumen_um": {
+     "mean": 19.11,
+     "sd": 0.98,
+     "least": 17.86,
+     "most": 20.8,
+     "n": 8,
+     "each": [
+      18.77,
+      18.18,
+      17.86,
+      18.43,
+      20.8,
+      19.37,
+      20.43,
+      19.02
+     ]
+    },
+    "cos2_to_the_foot_by_distance": [
+     {
+      "mean": 0.66,
+      "sd": 0.08,
+      "least": 0.516,
+      "most": 0.744,
+      "n": 8,
+      "each": [
+       0.701,
+       0.688,
+       0.68,
+       0.711,
+       0.516,
+       0.744,
+       0.535,
+       0.708
+      ]
+     },
+     {
+      "mean": 0.616,
+      "sd": 0.016,
+      "least": 0.585,
+      "most": 0.638,
+      "n": 8,
+      "each": [
+       0.611,
+       0.621,
+       0.626,
+       0.638,
+       0.585,
+       0.609,
+       0.603,
+       0.632
+      ]
+     },
+     {
+      "mean": 0.599,
+      "sd": 0.01,
+      "least": 0.583,
+      "most": 0.616,
+      "n": 8,
+      "each": [
+       0.616,
+       0.583,
+       0.595,
+       0.595,
+       0.601,
+       0.598,
+       0.588,
+       0.613
+      ]
+     },
+     {
+      "mean": 0.596,
+      "sd": 0.008,
+      "least": 0.578,
+      "most": 0.606,
+      "n": 8,
+      "each": [
+       0.598,
+       0.596,
+       0.602,
+       0.601,
+       0.589,
+       0.578,
+       0.6,
+       0.606
+      ]
+     }
+    ],
+    "segments_at_the_foot": {
+     "mean": 3.72,
+     "sd": 0.08,
+     "least": 3.6,
+     "most": 3.83,
+     "n": 8,
+     "each": [
+      3.83,
+      3.62,
+      3.74,
+      3.71,
+      3.6,
+      3.77,
+      3.65,
+      3.83
+     ]
+    },
+    "vessels_across_a_circle_of_50um": {
+     "mean": 6.63,
+     "sd": 0.6,
+     "least": 5.57,
+     "most": 7.59,
+     "n": 8,
+     "each": [
+      7.0,
+      7.03,
+      7.59,
+      6.09,
+      6.23,
+      5.57,
+      6.74,
+      6.81
+     ]
+    },
+    "of_100um": {
+     "mean": 10.99,
+     "sd": 0.83,
+     "least": 9.97,
+     "most": 12.06,
+     "n": 8,
+     "each": [
+      11.93,
+      11.59,
+      12.06,
+      10.23,
+      10.09,
+      9.97,
+      10.45,
+      11.61
+     ]
+    },
+    "way_over_straight_distance": {
+     "mean": 1.304,
+     "sd": 0.014,
+     "least": 1.276,
+     "most": 1.322,
+     "n": 8,
+     "each": [
+      1.295,
+      1.315,
+      1.316,
+      1.276,
+      1.306,
+      1.302,
+      1.322,
+      1.302
+     ]
+    },
+    "bright_centres_of_a_deep_slab_per_mm2": {
+     "counter": "round2/sprouts/work/deep_pictures.measure, key bright_node_per_mm2",
+     "real": {
+      "OCTAGON deep slab, 3 mm, healthy": {
+       "scans": 36,
+       "median": 39.098668400487,
+       "q1": 37.56474735305554,
+       "q3": 40.73049930200983,
+       "n": 36
+      },
+      "AROMA deep slab with projections removed, 3 mm (first 60 training folders, every quality grade)": {
+       "scans": 15,
+       "median": 52.717854566913644,
+       "q1": 51.996590387515575,
+       "q3": 54.94721657596223,
+       "n": 15
+      }
+     },
+     "rendered": {
+      "eye6001_3mm_fovea triton_3mm form all": {
+       "bright_node_per_mm2": 25.064922647390663,
+       "alignment_150um": 0.20805063793136125,
+       "radial_cos2": 0.46732099661862114,
+       "seconds": 32.4
+      },
+      "eye6001_3mm_fovea plex_3mm form all": {
+       "bright_node_per_mm2": 38.68598780407842,
+       "alignment_150um": 0.2982364573674502,
+       "radial_cos2": 0.5008655598678952,
+       "seconds": 27.7
+      },
+      "eye6002_3mm_fovea triton_3mm form all": {
+       "bright_node_per_mm2": 27.153666201339888,
+       "alignment_150um": 0.23048280496307172,
+       "radial_cos2": 0.4303759533110979,
+       "seconds": 28.4
+      },
+      "eye6002_3mm_fovea plex_3mm form all": {
+       "bright_node_per_mm2": 40.39079404629205,
+       "alignment_150um": 0.3077688679403702,
+       "radial_cos2": 0.4673742660996797,
+       "seconds": 19.4
+      },
+      "sprouts as delivered eye6001 triton_3mm form all": {
+       "bright_node_per_mm2": 28.85077033892363,
+       "alignment_150um": 0.2236521594662203,
+       "radial_cos2": 0.42655027099074583
+      }
+     },
+     "bed_spread": {
+      "eye6001_3mm_fovea triton_3mm": {
+       "all": {
+        "bed_brightness_V": 0.4410636396845991,
+        "spread_between_crossings_V": 0.11869383606235587,
+        "vessels_that_stand_out_per_circle": 8.0,
+        "thin_ones": 8.0,
+        "by_circle_mm": {
+         "0.3": {
+          "spread": 0.11851152422623051,
+          "stand_out": 0.0,
+          "stand_out_thin": 0.0
+         },
+         "0.45": {
+          "spread": 0.08600031139466607,
+          "stand_out": 4.0,
+          "stand_out_thin": 4.0
+         },
+         "0.6": {
+          "spread": 0.09274320983732987,
+          "stand_out": 8.0,
+          "stand_out_thin": 8.0
+         },
+         "0.8": {
+          "spread": 0.11887614789848121,
+          "stand_out": 8.0,
+          "stand_out_thin": 8.0
+         },
+         "1.0": {
+          "spread": 0.1293078263987794,
+          "stand_out": 13.0,
+          "stand_out_thin": 13.0
+         },
+         "1.2": {
+          "spread": 0.1293078263987794,
+          "stand_out": 18.0,
+          "stand_out_thin": 17.0
+         }
+        }
+       },
+       "loss": {
+        "bed_brightness_V": 0.43637516462599607,
+        "spread_between_crossings_V": 0.14500683447756696,
+        "vessels_that_stand_out_per_circle": 7.0,
+        "thin_ones": 6.5,
+        "by_circle_mm": {
+         "0.3": {
+          "spread": 0.1152200391528568,
+          "stand_out": 0.0,
+          "stand_out_thin": 0.0
+         },
+         "0.45": {
+          "spread": 0.14586873168391606,
+          "stand_out": 4.0,
+          "stand_out_thin": 4.0
+         },
+         "0.6": {
+          "spread": 0.14414493727121785,
+          "stand_out": 5.0,
+          "stand_out_thin": 5.0
+         },
+         "0.8": {
+          "spread": 0.14414493727121785,
+          "stand_out": 11.0,
+          "stand_out_thin": 11.0
+         },
+         "1.0": {
+          "spread": 0.14606733893618168,
+          "stand_out": 9.0,
+          "stand_out_thin": 8.0
+         },
+         "1.2": {
+          "spread": 0.14606733893618168,
+          "stand_out": 17.0,
+          "stand_out_thin": 16.0
+         }
+        }
+       }
+      },
+      "eye6002_3mm_fovea triton_3mm": {
+       "all": {
+        "bed_brightness_V": 0.40502369536495825,
+        "spread_between_crossings_V": 0.08627999204458688,
+        "vessels_that_stand_out_per_circle": 9.0,
+        "thin_ones": 9.0,
+        "by_circle_mm": {
+         "0.3": {
+          "spread": NaN,
+          "stand_out": 0.0,
+          "stand_out_thin": 0.0
+         },
+         "0.45": {
+          "spread": 0.05072399040494129,
+          "stand_out": 1.0,
+          "stand_out_thin": 1.0
+         },
+         "0.6": {
+          "spread": 0.06741211252012004,
+          "stand_out": 5.0,
+          "stand_out_thin": 5.0
+         },
+         "0.8": {
+          "spread": 0.08627999204458688,
+          "stand_out": 13.0,
+          "stand_out_thin": 13.0
+         },
+         "1.0": {
+          "spread": 0.10308858362888795,
+          "stand_out": 17.0,
+          "stand_out_thin": 16.0
+         },
+         "1.2": {
+          "spread": 0.10308858362888795,
+          "stand_out": 20.0,
+          "stand_out_thin": 20.0
+         }
+        }
+       },
+       "loss": {
+        "bed_brightness_V": 0.39243902003902004,
+        "spread_between_crossings_V": 0.0871706571132196,
+        "vessels_that_stand_out_per_circle": 5.0,
+        "thin_ones": 5.0,
+        "by_circle_mm": {
+         "0.3": {
+          "spread": 0.08673605659253372,
+          "stand_out": 0.0,
+          "stand_out_thin": 0.0
+         },
+         "0.45": {
+          "spread": 0.09062722527884325,
+          "stand_out": 0.0,
+          "stand_out_thin": 0.0
+         },
+         "0.6": {
+          "spread": 0.08673605659253372,
+          "stand_out": 4.0,
+          "stand_out_thin": 4.0
+         },
+         "0.8": {
+          "spread": 0.0871706571132196,
+          "stand_out": 6.0,
+          "stand_out_thin": 6.0
+         },
+         "1.0": {
+          "spread": 0.09062722527884325,
+          "stand_out": 14.0,
+          "stand_out_thin": 14.0
+         },
+         "1.2": {
+          "spread": 0.0871706571132196,
+          "stand_out": 22.0,
+          "stand_out_thin": 22.0
+         }
+        }
+       }
+      },
+      "sprouts as delivered, eye 6001, triton_3mm": {
+       "all": {
+        "bed_brightness_V": 0.43978046273454285,
+        "spread_between_crossings_V": 0.10563621112270288,
+        "vessels_that_stand_out_per_circle": 8.5,
+        "thin_ones": 8.5,
+        "by_circle_mm": {
+         "0.3": {
+          "spread": 0.09919121568786987,
+          "stand_out": 0.0,
+          "stand_out_thin": 0.0
+         },
+         "0.45": {
+          "spread": 0.07514663905513094,
+          "stand_out": 5.0,
+          "stand_out_thin": 5.0
+         },
+         "0.6": {
+          "spread": 0.08586464001267441,
+          "stand_out": 8.0,
+          "stand_out_thin": 8.0
+         },
+         "0.8": {
+          "spread": 0.11208120655753588,
+          "stand_out": 9.0,
+          "stand_out_thin": 9.0
+         },
+         "1.0": {
+          "spread": 0.12322542461160806,
+          "stand_out": 11.0,
+          "stand_out_thin": 10.0
+         },
+         "1.2": {
+          "spread": 0.1238244076826155,
+          "stand_out": 21.0,
+          "stand_out_thin": 19.0
+         }
+        }
+       },
+       "loss": {
+        "bed_brightness_V": 0.42874440345614706,
+        "spread_between_crossings_V": 0.12142602883467954,
+        "vessels_that_stand_out_per_circle": 8.5,
+        "thin_ones": 8.5,
+        "by_circle_mm": {
+         "0.3": {
+          "spread": 0.12758036272380677,
+          "stand_out": 0.0,
+          "stand_out_thin": 0.0
+         },
+         "0.45": {
+          "spread": 0.08268593891891636,
+          "stand_out": 2.0,
+          "stand_out_thin": 2.0
+         },
+         "0.6": {
+          "spread": 0.09354430428393853,
+          "stand_out": 7.0,
+          "stand_out_thin": 7.0
+         },
+         "0.8": {
+          "spread": 0.11756415832117628,
+          "stand_out": 10.0,
+          "stand_out_thin": 10.0
+         },
+         "1.0": {
+          "spread": 0.1252878993481828,
+          "stand_out": 14.0,
+          "stand_out_thin": 13.0
+         },
+         "1.2": {
+          "spread": 0.12567184850834934,
+          "stand_out": 20.0,
+          "stand_out_thin": 20.0
+         }
+        }
+       }
+      },
+      "real, from the twig experiment's log (unverified, one agent's work)": {
+       "Triton": 0.078,
+       "AngioVue": 0.097,
+       "lobules": 0.085,
+       "fitted": 0.055
+      },
+      "real OCTAGON superficial, 12 healthy scans, same call": {
+       "spread_between_crossings_V": 0.07993582010314691,
+       "bed_brightness_V": 0.3857545253834623
+      }
+     }
+    }
+   },
+   "by_whose_code": "judge's r2deep (measure_net part deep), eight eyes; the centres by the sprouts designer's counter on real and rendered deep slabs (work/look.py), which is no judge's code",
+   "verdict": "near"
+  },
+  "B10 intermediate bed": {
+   "target": "keep its density and its venules; its third dimension as two numbers made from what is published (Chan 2012, An 2020, as the judge quotes them: the most three-dimensional bed, few closed loops within the plane; the verified research holds no number): (1) its mean inclination to the plane the largest of the three beds; (2) the share of the window at 2 mm nasal inside loops that its own vessels close the smallest of the three beds (before: inclination 7 to 9 degrees, closed over 0.96 to 1.00)",
+   "mine": {
+    "inclination_deg_superficial_intermediate_deep": [
+     {
+      "mean": 22.1,
+      "sd": 1.4,
+      "least": 20.3,
+      "most": 25.0,
+      "n": 8,
+      "each": [
+       21.9,
+       21.5,
+       21.9,
+       20.3,
+       23.4,
+       20.5,
+       25.0,
+       22.3
+      ]
+     },
+     {
+      "mean": 17.3,
+      "sd": 0.7,
+      "least": 16.1,
+      "most": 18.5,
+      "n": 8,
+      "each": [
+       17.2,
+       17.8,
+       17.5,
+       16.6,
+       17.2,
+       17.3,
+       16.1,
+       18.5
+      ]
+     },
+     {
+      "mean": 4.2,
+      "sd": 0.3,
+      "least": 3.9,
+      "most": 4.7,
+      "n": 8,
+      "each": [
+       4.1,
+       4.4,
+       4.2,
+       4.0,
+       3.9,
+       4.0,
+       4.2,
+       4.7
+      ]
+     }
+    ],
+    "share_of_length_steeper_than_20deg": [
+     {
+      "mean": 0.375,
+      "sd": 0.036,
+      "least": 0.321,
+      "most": 0.441,
+      "n": 8,
+      "each": [
+       0.388,
+       0.38,
+       0.373,
+       0.323,
+       0.398,
+       0.321,
+       0.441,
+       0.375
+      ]
+     },
+     {
+      "mean": 0.268,
+      "sd": 0.018,
+      "least": 0.241,
+      "most": 0.293,
+      "n": 8,
+      "each": [
+       0.26,
+       0.283,
+       0.271,
+       0.247,
+       0.264,
+       0.287,
+       0.241,
+       0.293
+      ]
+     },
+     {
+      "mean": 0.003,
+      "sd": 0.001,
+      "least": 0.002,
+      "most": 0.006,
+      "n": 8,
+      "each": [
+       0.002,
+       0.006,
+       0.003,
+       0.002,
+       0.003,
+       0.003,
+       0.003,
+       0.006
+      ]
+     }
+    ],
+    "closed_share_superficial_own_intermediate_deep": [
+     {
+      "mean": 0.564,
+      "sd": 0.12,
+      "least": 0.365,
+      "most": 0.72,
+      "n": 8,
+      "each": [
+       0.607,
+       0.598,
+       0.72,
+       0.717,
+       0.558,
+       0.365,
+       0.411,
+       0.539
+      ]
+     },
+     {
+      "mean": 0.589,
+      "sd": 0.265,
+      "least": 0.2,
+      "most": 0.943,
+      "n": 8,
+      "each": [
+       0.907,
+       0.643,
+       0.738,
+       0.411,
+       0.636,
+       0.237,
+       0.2,
+       0.943
+      ]
+     },
+     {
+      "mean": 0.879,
+      "sd": 0.111,
+      "least": 0.604,
+      "most": 0.984,
+      "n": 8,
+      "each": [
+       0.961,
+       0.888,
+       0.944,
+       0.859,
+       0.881,
+       0.604,
+       0.91,
+       0.984
+      ]
+     }
+    ],
+    "draining_places_over_collecting_venules": {
+     "mean": 1.57,
+     "sd": 0.2,
+     "least": 1.26,
+     "most": 1.9,
+     "n": 8,
+     "each": [
+      1.7,
+      1.9,
+      1.75,
+      1.61,
+      1.39,
+      1.4,
+      1.58,
+      1.26
+     ]
+    },
+    "share_of_collecting_venules_with_one_within_60um": {
+     "mean": 0.868,
+     "sd": 0.099,
+     "least": 0.684,
+     "most": 0.968,
+     "n": 8,
+     "each": [
+      0.95,
+      0.857,
+      0.875,
+      0.913,
+      0.968,
+      0.96,
+      0.684,
+      0.739
+     ]
+    },
+    "cos2_to_the_foot_of_the_deep_venules_15_to_150um": {
+     "mean": 0.513,
+     "sd": 0.007,
+     "least": 0.502,
+     "most": 0.523,
+     "n": 8,
+     "each": [
+      0.509,
+      0.516,
+      0.521,
+      0.502,
+      0.514,
+      0.516,
+      0.503,
+      0.523
+     ]
+    }
+   },
+   "by_whose_code": "judge's r2deep and the padded raster of the loops",
+   "verdict": "misses"
+  },
+  "C1 flow by the specification's solver and boundary conditions": {
+   "target": "F3: mean red-cell speed within 0.75 mm of the fovea 1.0 to 1.6 mm/s and 19.9 pL/s +- 25 % per capillary; F4: SD over mean of the speed per vessel at most 0.90 / 0.90 / 0.95; F5: at most 6 % of the length of a bed below a tenth of its mean speed; F6: deep over upper beds 0.7 +- 0.15; F8: at most 1 % of the venous places give blood to the bed (the judge's solve of eye 6001 for sprouts: 0.82 mm/s, 15.2 pL/s; 1.3 / 1.1 / 0.9; 0.13 / 0.088 / 0.094; 0.64; 0.054)",
+   "mine": {
+    "F3_speed_mm_s": {
+     "mean": 0.872,
+     "sd": 0.243,
+     "least": 0.501,
+     "most": 1.258,
+     "n": 8,
+     "each": [
+      0.843,
+      0.637,
+      1.258,
+      0.652,
+      0.501,
+      1.093,
+      1.028,
+      0.962
+     ]
+    },
+    "F3_flow_pl_s": {
+     "mean": 16.5,
+     "sd": 4.4,
+     "least": 11.2,
+     "most": 22.4,
+     "n": 8,
+     "each": [
+      15.1,
+      11.2,
+      20.4,
+      11.3,
+      11.7,
+      22.4,
+      21.0,
+      19.2
+     ]
+    },
+    "speed_in_the_ring_mm_s": {
+     "mean": 0.951,
+     "sd": 0.206,
+     "least": 0.588,
+     "most": 1.297,
+     "n": 8,
+     "each": [
+      1.033,
+      0.761,
+      1.297,
+      0.806,
+      0.588,
+      1.058,
+      1.029,
+      1.036
+     ]
+    },
+    "F4_sd_over_mean_superficial_intermediate_deep": [
+     {
+      "mean": 1.38,
+      "sd": 0.113,
+      "least": 1.238,
+      "most": 1.586,
+      "n": 8,
+      "each": [
+       1.586,
+       1.51,
+       1.238,
+       1.404,
+       1.333,
+       1.303,
+       1.262,
+       1.405
+      ]
+     },
+     {
+      "mean": 1.153,
+      "sd": 0.032,
+      "least": 1.107,
+      "most": 1.216,
+      "n": 8,
+      "each": [
+       1.132,
+       1.163,
+       1.141,
+       1.187,
+       1.134,
+       1.143,
+       1.216,
+       1.107
+      ]
+     },
+     {
+      "mean": 1.065,
+      "sd": 0.08,
+      "least": 0.959,
+      "most": 1.188,
+      "n": 8,
+      "each": [
+       0.981,
+       1.112,
+       1.125,
+       1.188,
+       1.131,
+       0.959,
+       1.033,
+       0.988
+      ]
+     }
+    ],
+    "F5_share_below_a_tenth": [
+     {
+      "mean": 0.134,
+      "sd": 0.016,
+      "least": 0.11,
+      "most": 0.158,
+      "n": 8,
+      "each": [
+       0.158,
+       0.153,
+       0.121,
+       0.133,
+       0.122,
+       0.13,
+       0.11,
+       0.142
+      ]
+     },
+     {
+      "mean": 0.11,
+      "sd": 0.008,
+      "least": 0.098,
+      "most": 0.127,
+      "n": 8,
+      "each": [
+       0.11,
+       0.111,
+       0.098,
+       0.109,
+       0.112,
+       0.109,
+       0.127,
+       0.104
+      ]
+     },
+     {
+      "mean": 0.101,
+      "sd": 0.019,
+      "least": 0.062,
+      "most": 0.125,
+      "n": 8,
+      "each": [
+       0.062,
+       0.109,
+       0.096,
+       0.125,
+       0.091,
+       0.114,
+       0.123,
+       0.09
+      ]
+     }
+    ],
+    "F6_deep_over_upper": {
+     "mean": 0.65,
+     "sd": 0.071,
+     "least": 0.512,
+     "most": 0.736,
+     "n": 8,
+     "each": [
+      0.64,
+      0.727,
+      0.512,
+      0.639,
+      0.576,
+      0.671,
+      0.697,
+      0.736
+     ]
+    },
+    "F8_venous_places_that_give_blood": {
+     "mean": 0.0439,
+     "sd": 0.0099,
+     "least": 0.0289,
+     "most": 0.0622,
+     "n": 8,
+     "each": [
+      0.0405,
+      0.0512,
+      0.0444,
+      0.0341,
+      0.0289,
+      0.0622,
+      0.0392,
+      0.0503
+     ]
+    },
+    "not_solved_share_of_length": {
+     "mean": 0.0,
+     "sd": 0.0001,
+     "least": 0.0,
+     "most": 0.0002,
+     "n": 8,
+     "each": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0002,
+      0.0
+     ]
+    },
+    "by_eye": {
+     "6001": {
+      "speed_within_0p75mm_three_beds_mean": 0.843,
+      "flow_per_capillary_pl_s": 15.133,
+      "speed_ring_three_beds_mean": 1.0328,
+      "sd_over_mean": [
+       1.5856,
+       1.1316,
+       0.9814
+      ],
+      "below_a_tenth": [
+       0.15807,
+       0.11004,
+       0.061911
+      ],
+      "deep_over_upper": 0.64035,
+      "venous_places_that_give_blood": 0.040541,
+      "pressure_needed_mmhg": 73.173,
+      "highest_mmhg": 1112.8,
+      "tree_mmhg": 46.039,
+      "not_solved_share_of_length": 0.0
+     },
+     "6002": {
+      "speed_within_0p75mm_three_beds_mean": 0.63745,
+      "flow_per_capillary_pl_s": 11.185,
+      "speed_ring_three_beds_mean": 0.76067,
+      "sd_over_mean": [
+       1.5101,
+       1.1633,
+       1.1123
+      ],
+      "below_a_tenth": [
+       0.15331,
+       0.11094,
+       0.10882
+      ],
+      "deep_over_upper": 0.72665,
+      "venous_places_that_give_blood": 0.051225,
+      "pressure_needed_mmhg": 71.257,
+      "highest_mmhg": 389.57,
+      "tree_mmhg": 47.451,
+      "not_solved_share_of_length": 0.0
+     },
+     "6003": {
+      "speed_within_0p75mm_three_beds_mean": 1.2575,
+      "flow_per_capillary_pl_s": 20.448,
+      "speed_ring_three_beds_mean": 1.297,
+      "sd_over_mean": [
+       1.238,
+       1.1408,
+       1.1245
+      ],
+      "below_a_tenth": [
+       0.12069,
+       0.098001,
+       0.096317
+      ],
+      "deep_over_upper": 0.51181,
+      "venous_places_that_give_blood": 0.044393,
+      "pressure_needed_mmhg": 101.85,
+      "highest_mmhg": 861.8,
+      "tree_mmhg": 41.893,
+      "not_solved_share_of_length": 0.0
+     },
+     "6004": {
+      "speed_within_0p75mm_three_beds_mean": 0.65166,
+      "flow_per_capillary_pl_s": 11.298,
+      "speed_ring_three_beds_mean": 0.80577,
+      "sd_over_mean": [
+       1.4043,
+       1.1872,
+       1.1882
+      ],
+      "below_a_tenth": [
+       0.13319,
+       0.10858,
+       0.12484
+      ],
+      "deep_over_upper": 0.63935,
+      "venous_places_that_give_blood": 0.034091,
+      "pressure_needed_mmhg": 92.608,
+      "highest_mmhg": 699.96,
+      "tree_mmhg": 47.693,
+      "not_solved_share_of_length": 0.0
+     },
+     "6005": {
+      "speed_within_0p75mm_three_beds_mean": 0.50069,
+      "flow_per_capillary_pl_s": 11.701,
+      "speed_ring_three_beds_mean": 0.58809,
+      "sd_over_mean": [
+       1.3331,
+       1.1339,
+       1.1312
+      ],
+      "below_a_tenth": [
+       0.12204,
+       0.11204,
+       0.090707
+      ],
+      "deep_over_upper": 0.57559,
+      "venous_places_that_give_blood": 0.028871,
+      "pressure_needed_mmhg": 42.939,
+      "highest_mmhg": 327.35,
+      "tree_mmhg": 52.15,
+      "not_solved_share_of_length": 0.0
+     },
+     "6006": {
+      "speed_within_0p75mm_three_beds_mean": 1.0933,
+      "flow_per_capillary_pl_s": 22.398,
+      "speed_ring_three_beds_mean": 1.0583,
+      "sd_over_mean": [
+       1.3026,
+       1.1433,
+       0.95851
+      ],
+      "below_a_tenth": [
+       0.12967,
+       0.10941,
+       0.11385
+      ],
+      "deep_over_upper": 0.67073,
+      "venous_places_that_give_blood": 0.062232,
+      "pressure_needed_mmhg": 63.171,
+      "highest_mmhg": 236.93,
+      "tree_mmhg": 45.843,
+      "not_solved_share_of_length": 0.0
+     },
+     "6007": {
+      "speed_within_0p75mm_three_beds_mean": 1.0276,
+      "flow_per_capillary_pl_s": 20.961,
+      "speed_ring_three_beds_mean": 1.0291,
+      "sd_over_mean": [
+       1.2615,
+       1.2159,
+       1.0326
+      ],
+      "below_a_tenth": [
+       0.10978,
+       0.12669,
+       0.12278
+      ],
+      "deep_over_upper": 0.69744,
+      "venous_places_that_give_blood": 0.039216,
+      "pressure_needed_mmhg": 64.887,
+      "highest_mmhg": 195.0,
+      "tree_mmhg": 44.91,
+      "not_solved_share_of_length": 0.00020279
+     },
+     "6008": {
+      "speed_within_0p75mm_three_beds_mean": 0.96181,
+      "flow_per_capillary_pl_s": 19.171,
+      "speed_ring_three_beds_mean": 1.0359,
+      "sd_over_mean": [
+       1.4049,
+       1.1067,
+       0.98803
+      ],
+      "below_a_tenth": [
+       0.14245,
+       0.10425,
+       0.090414
+      ],
+      "deep_over_upper": 0.73562,
+      "venous_places_that_give_blood": 0.050343,
+      "pressure_needed_mmhg": 76.472,
+      "highest_mmhg": 552.55,
+      "tree_mmhg": 48.2,
+      "not_solved_share_of_length": 0.0
+     }
+    }
+   },
+   "by_whose_code": "judge's flow_solve.py, case A (the specification, 5.4), the eight delivered 3 mm fields; ring 0.5 to 1.4 mm unless said",
+   "verdicts": {
+    "F3": "near",
+    "F4": "misses",
+    "F5": "misses",
+    "F6": "meets",
+    "F8": "misses"
+   },
+   "verdict": "misses"
+  },
+  "C2 (F7) pressure the solve needs at the arterial roots": {
+   "target": "reported beside what the tree has (46 mmHg; sprouts needs 58, lobules 63)",
+   "mine": {
+    "needed_mmhg_weighted_by_inflow": {
+     "mean": 73.3,
+     "sd": 16.9,
+     "least": 42.9,
+     "most": 101.8,
+     "n": 8,
+     "each": [
+      73.2,
+      71.3,
+      101.8,
+      92.6,
+      42.9,
+      63.2,
+      64.9,
+      76.5
+     ]
+    },
+    "highest_mmhg": {
+     "mean": 547.0,
+     "sd": 303.0,
+     "least": 195.0,
+     "most": 1113.0,
+     "n": 8,
+     "each": [
+      1113.0,
+      390.0,
+      862.0,
+      700.0,
+      327.0,
+      237.0,
+      195.0,
+      553.0
+     ]
+    },
+    "tree_there_mmhg": {
+     "mean": 46.8,
+     "sd": 2.8,
+     "least": 41.9,
+     "most": 52.1,
+     "n": 8,
+     "each": [
+      46.0,
+      47.5,
+      41.9,
+      47.7,
+      52.1,
+      45.8,
+      44.9,
+      48.2
+     ]
+    }
+   },
+   "by_whose_code": "judge's flow_solve.py, case A",
+   "verdict": "reported"
+  },
+  "C3 a lumen is a function of the tissue": {
+   "target": "no lumen, place or vessel from a solve of one field",
+   "mine": {
+    "flow_solved_in_the_build": false,
+    "lumens_that_differ_between_two_fields": {
+     "fields_compared": 14,
+     "sum": 0,
+     "most": 0
+    },
+    "note": "no flow is solved in the build; flow=True writes flow, speed and pressure only (regress_below 0). The lumens of two fields are compared in A1"
+   },
+   "by_whose_code": "judge's same_tissue.py (lumens); the code read",
+   "verdict": "meets"
+  }
+ },
+ "coordinators_note_of_14:21 (my own code, no judge's)": {
+  "places_and_ways": {
+   "arterial places per field": [
+    313.125,
+    29.586
+   ],
+   "of them on drawn vessels under 15 um (share)": [
+    0.905,
+    0.04
+   ],
+   "under 20 um (share)": [
+    1.0,
+    0.0
+   ],
+   "venous places per field": [
+    282.5,
+    29.296
+   ],
+   "of them on drawn veins under 15 um (share)": [
+    0.829,
+    0.028
+   ],
+   "venous under 20 um (share)": [
+    0.965,
+    0.023
+   ],
+   "way artery to vein through the superficial bed, thin drawn pieces as bed, median mm": [
+    0.716,
+    0.025
+   ],
+   "the same, capillaries only, median mm": [
+    0.52,
+    0.023
+   ]
+  },
+  "probe_through_triton_3mm_form_all": {
+   "real OCTAGON, 12 scans (medians)": {
+    "spread_between_crossings_V": 0.07993582010314691,
+    "bed_brightness_V": 0.3857545253834623,
+    "vessels_that_stand_out_per_circle": 7.25,
+    "share_of_crossings_within_20deg_of_the_radius": 0.3093073593073593,
+    "cos2_of_all_crossings": 0.2181599708114065
+   },
+   "combined eye 6001, as it is": {
+    "spread_between_crossings_V": 0.11869383606235587,
+    "bed_brightness_V": 0.4410636396845991,
+    "vessels_that_stand_out_per_circle": 8.0,
+    "share_of_crossings_within_20deg_of_the_radius": 0.4017543859649123,
+    "cos2_of_all_crossings": 0.4255635602207696
+   },
+   "combined eye 6001, without drawn pieces under 15 um and the nerve fibre bed": {
+    "spread_between_crossings_V": 0.054957490708946136,
+    "bed_brightness_V": 0.38134967477252646,
+    "vessels_that_stand_out_per_circle": 11.0,
+    "share_of_crossings_within_20deg_of_the_radius": 0.3318181818181818,
+    "cos2_of_all_crossings": 0.3526544289977339
+   },
+   "combined eye 6001, without drawn pieces under 20 um and the nerve fibre bed": {
+    "spread_between_crossings_V": 0.055009632438833125,
+    "bed_brightness_V": 0.38167178001860935,
+    "vessels_that_stand_out_per_circle": 6.5,
+    "share_of_crossings_within_20deg_of_the_radius": 0.3128342245989305,
+    "cos2_of_all_crossings": 0.32453504192691185
+   }
+  },
+  "files": [
+   "measured/places_and_ways_note_1421.json",
+   "measured/probe_note_1421.json",
+   "sheets/look4_probe_eye6001_triton.png"
+  ]
+ },
+ "the_trade_of_B1_against_B8": {
+  "what": "the eight eyes built once more with the superficial bed as it was before the change for requirement B8 (cone 45 degrees, align 0.35, branch mean 14, third 0.10, drive 1.30; all else as delivered; work/alt.py), judge's parts basic, wiring, strands, directions; these fields are not delivered and their rules were not tested",
+  "before_the_change": {
+   "largest_part_superficial": {
+    "mean": 0.956,
+    "sd": 0.017,
+    "least": 0.921,
+    "most": 0.988,
+    "n": 8,
+    "each": [
+     0.988,
+     0.964,
+     0.955,
+     0.964,
+     0.949,
+     0.955,
+     0.952,
+     0.921
+    ]
+   },
+   "through_vessel_um": {
+    "mean": 190.0,
+    "sd": 13.0,
+    "least": 163.0,
+    "most": 210.0,
+    "n": 8,
+    "each": [
+     163.0,
+     180.0,
+     192.0,
+     194.0,
+     190.0,
+     187.0,
+     210.0,
+     202.0
+    ]
+   },
+   "neighbours_side_by_side": {
+    "mean": 0.092,
+    "sd": 0.014,
+    "least": 0.064,
+    "most": 0.114,
+    "n": 8,
+    "each": [
+     0.095,
+     0.114,
+     0.099,
+     0.094,
+     0.064,
+     0.081,
+     0.091,
+     0.098
+    ]
+   },
+   "cos2_artery_to_vein": {
+    "mean": 0.661,
+    "sd": 0.004,
+    "least": 0.655,
+    "most": 0.668,
+    "n": 8,
+    "each": [
+     0.661,
+     0.667,
+     0.66,
+     0.662,
+     0.655,
+     0.659,
+     0.668,
+     0.66
+    ]
+   },
+   "on_no_way": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "least": 0.0,
+    "most": 0.0,
+    "n": 8,
+    "each": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "ring_superficial": {
+    "mean": 26.9,
+    "sd": 2.7,
+    "least": 23.6,
+    "most": 32.9,
+    "n": 8,
+    "each": [
+     32.9,
+     28.8,
+     25.4,
+     27.2,
+     23.6,
+     25.2,
+     25.7,
+     26.1
+    ]
+   }
+  },
+  "as_delivered": {
+   "largest_part_superficial": {
+    "mean": 0.9,
+    "sd": 0.037,
+    "least": 0.844,
+    "most": 0.97,
+    "n": 8,
+    "each": [
+     0.97,
+     0.926,
+     0.911,
+     0.893,
+     0.844,
+     0.881,
+     0.917,
+     0.862
+    ]
+   },
+   "through_vessel_um": {
+    "mean": 241.0,
+    "sd": 17.0,
+    "least": 206.0,
+    "most": 265.0,
+    "n": 8,
+    "each": [
+     206.0,
+     228.0,
+     246.0,
+     245.0,
+     234.0,
+     257.0,
+     265.0,
+     249.0
+    ]
+   },
+   "neighbours_side_by_side": {
+    "mean": 0.174,
+    "sd": 0.021,
+    "least": 0.129,
+    "most": 0.198,
+    "n": 8,
+    "each": [
+     0.178,
+     0.198,
+     0.188,
+     0.166,
+     0.129,
+     0.156,
+     0.186,
+     0.191
+    ]
+   },
+   "cos2_artery_to_vein": {
+    "mean": 0.718,
+    "sd": 0.007,
+    "least": 0.706,
+    "most": 0.728,
+    "n": 8,
+    "each": [
+     0.714,
+     0.712,
+     0.717,
+     0.72,
+     0.706,
+     0.716,
+     0.728,
+     0.728
+    ]
+   }
+  }
+ },
+ "networks_measured": [
+  "6001_fovea3",
+  "6001_fovea6",
+  "6001_m4",
+  "6002_fovea3",
+  "6002_m4",
+  "6003_fovea3",
+  "6003_m4",
+  "6004_fovea3",
+  "6004_m4",
+  "6005_fovea3",
+  "6005_m4",
+  "6006_fovea3",
+  "6006_m4",
+  "6007_fovea3",
+  "6007_m4",
+  "6008_fovea3",
+  "6008_m4",
+  "6101_fovea3",
+  "6102_fovea3",
+  "6103_fovea3",
+  "6104_fovea3",
+  "6201_fovea3",
+  "6202_fovea3"
+ ]
+}

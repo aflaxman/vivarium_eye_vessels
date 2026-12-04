@@ -1,0 +1,47 @@
+== 1. Giarratano
+   modes (label, image) {('1', 'L')}; label values [False, True]; shapes {((91, 91), (91, 91))}
+   label fraction, 55 files: 0.4030 +- 0.1069 (prior work: 0.403 +- 0.107)
+   train n=21: label fraction 0.4337, skeleton px per px 0.2164, stroke width 2.01 px = 19.8 um at 9.87 um per px
+   val   n= 9: label fraction 0.3713, skeleton px per px 0.1957, stroke width 1.89 px = 18.7 um at 9.87 um per px
+   test  n=25: label fraction 0.3886, skeleton px per px 0.2025, stroke width 1.91 px = 18.9 um at 9.87 um per px
+   pixel size: 91 px of a 304 px, 3 mm scan = 0.898 mm (the data set's paper: regions of about 0.9 mm)
+   loader: target and image of all 55 samples equal the files read here
+
+== 2. ROSE-1 superficial complex and the image of both complexes
+   SVC/train: 30 labels, values [0, 255]; gt == thick_gt | thin_gt in 30 of 30; fractions gt 0.1960, thick_gt 0.1537, thin_gt 0.0825
+        thin_gt: thinning removes 0.01 % of its pixels, 0.02 % lie in a full 2 x 2 block; 51 % of thin_gt lies inside thick_gt; stroke width of thick_gt 2.97 px
+   SVC/test: 9 labels, values [0, 255]; gt == thick_gt | thin_gt in 9 of 9; fractions gt 0.1847, thick_gt 0.1379, thin_gt 0.0833
+        thin_gt: thinning removes 0.01 % of its pixels, 0.02 % lie in a full 2 x 2 block; 49 % of thin_gt lies inside thick_gt; stroke width of thick_gt 3.07 px
+   SVC_DVC/train: 30 labels, values [0, 255]; gt == thick_gt | thin_gt in 30 of 30; fractions gt 0.1985, thick_gt 0.1537, thin_gt 0.0845
+        thin_gt: thinning removes 0.06 % of its pixels, 0.04 % lie in a full 2 x 2 block; 49 % of thin_gt lies inside thick_gt; stroke width of thick_gt 2.97 px
+   SVC_DVC/test: 9 labels, values [0, 255]; gt == thick_gt | thin_gt in 9 of 9; fractions gt 0.1872, thick_gt 0.1379, thin_gt 0.0855
+        thin_gt: thinning removes 0.06 % of its pixels, 0.04 % lie in a full 2 x 2 block; 47 % of thin_gt lies inside thick_gt; stroke width of thick_gt 3.07 px
+
+== 3. ROSE-1 deep complex
+   DVC/train: 30 labels, values [0, 255]; labelled pixels per image 225 to 1582, mean 836 (0.91 % of the image)
+        thinning removes 0.09 % of the pixels, 0.01 % lie in a 2 x 2 block; distance from the image centre: 5th to 95th percentile 24 to 74 px, largest 98 px
+   DVC/test: 9 labels, values [0, 255]; labelled pixels per image 395 to 1500, mean 801 (0.87 % of the image)
+        thinning removes 0.10 % of the pixels, 0.03 % lie in a 2 x 2 block; distance from the image centre: 5th to 95th percentile 24 to 69 px, largest 83 px
+
+== 4. ROSE-1: what the loaders return against the files
+   rose1_svc       train: samples that differ from the files or the stated label kind: 0
+   rose1_svc       val  : samples that differ from the files or the stated label kind: 0
+   rose1_svc       test : samples that differ from the files or the stated label kind: 0
+   rose1_dvc       train: samples that differ from the files or the stated label kind: 0
+   rose1_dvc       val  : samples that differ from the files or the stated label kind: 0
+   rose1_dvc       test : samples that differ from the files or the stated label kind: 0
+   rose1_svc_thick train: samples that differ from the files or the stated label kind: 0
+   rose1_svc_thick val  : samples that differ from the files or the stated label kind: 0
+   rose1_svc_thick test : samples that differ from the files or the stated label kind: 0
+   SVC: pixels with the same value in all 39 images: 360, rows 273-296, columns 7-21; 360 of them inside the masked box (26 x 17 = 442 px)
+   DVC: pixels with the same value in all 39 images: 360, rows 273-296, columns 7-21; 360 of them inside the masked box (26 x 17 = 442 px)
+   SVC_DVC: pixels with the same value in all 39 images: 360, rows 273-296, columns 7-21; 360 of them inside the masked box (26 x 17 = 442 px)
+
+== 5. OCTA-500 3 mm (provisional copy): stroke width of the labels by part (the 2.3 px of the stroke label)
+   train n=140: label fraction 0.0657 +- 0.0086; skeleton px per px 0.0240; area / skeleton length 2.735 +- 0.177 px
+   val   n= 10: label fraction 0.0623 +- 0.0108; skeleton px per px 0.0228; area / skeleton length 2.729 +- 0.304 px
+   test  n= 50: label fraction 0.0675 +- 0.0101; skeleton px per px 0.0248; area / skeleton length 2.716 +- 0.200 px
+   all 200: area / skeleton length 2.730 px (prior work, with a chain-code length: 2.25 px); training part alone 2.735 px
+   loader: target equals the label file (every seventh sample checked)
+
+no fault found by this part

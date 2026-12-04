@@ -1,0 +1,950 @@
+[
+ {
+  "tool": "ToolSearch",
+  "query": "select:mcp__PubMed__search_articles,mcp__PubMed__get_article_metadata,mcp__PubMed__get_full_text_article,mcp__PubMed__find_related_articles,mcp__PubMed__lookup_article_by_citation,mcp__PubMed__convert_article_ids",
+  "results": 6,
+  "opened": "tool schemas only"
+ },
+ {
+  "tool": "ToolSearch",
+  "query": "select:WebSearch,WebFetch",
+  "results": 2,
+  "opened": "tool schemas only"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Campbell JP[Author] AND projection-resolved optical coherence tomography angiography AND detailed vascular anatomy",
+  "results": 1,
+  "opened": "PMID 28186181"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "An D[Author] AND Balaratnasingam C[Author] AND parafoveal microvasculature confocal three-dimensional",
+  "results": 1,
+  "opened": "PMID 32749461"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Hirano T[Author] AND Sadda S[Author] AND distinct retinal capillary plexuses axial profile",
+  "results": 1,
+  "opened": "PMID 29925927"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Nesper PL[Author] AND Fawzi AA[Author] AND parafoveal capillary vascular anatomy connectivity",
+  "results": 1,
+  "opened": "PMID 30073360"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Cabral D[Author] AND volume rendering dense B-scan optical coherence tomography angiography connectivity macular blood flow",
+  "results": 1,
+  "opened": "PMID 32561927"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Fouquet S[Author] AND Paques M[Author] AND retinal capillary circulation pigs serial",
+  "results": 1,
+  "opened": "PMID 29114842"
+ },
+ {
+  "tool": "PubMed convert_article_ids",
+  "query": "28186181, 32749461, 29925927, 30073360, 32561927, 29114842",
+  "results": 6,
+  "opened": "PMC5301488, PMC7443114, PMC6010462, PMC6071478, PMC7415320 (full text each); 29114842 has no PMCID"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Bonnin S[Author] AND macular deep vascular plexus optical coherence tomography angiography new insight",
+  "results": 1,
+  "opened": "PMID 26469532 (metadata)"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Garrity ST[Author] AND three distinct retinal capillary plexuses healthy eyes",
+  "results": 1,
+  "opened": "PMID 29075766"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Freund KB[Author] AND collaterals retinal vein occlusion major venous outflow deep vascular complex",
+  "results": 1,
+  "opened": "PMID 30352115"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Xu X[Author] AND differentiating veins from arteries optical coherence tomography angiography deep capillary plexus vortices",
+  "results": 1,
+  "opened": "PMID 31226248"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Hormel TT[Author] AND plexus-specific retinal vascular anatomy projection-resolved",
+  "results": 1,
+  "opened": "PMID 32712135"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Muraoka Y[Author] AND four-layered retinal vasculature microcirculation unit optical coherence tomography angiography",
+  "results": 1,
+  "opened": "PMID 30535425"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Chandrasekera E[Author] AND peripapillary capillary plexuses series parallel three-dimensional microscopy",
+  "results": 1,
+  "opened": "PMID 30193305"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Lavia C[Author] AND retinal capillary plexus pattern density fovea to periphery swept-source",
+  "results": 2,
+  "opened": "PMID 32001769"
+ },
+ {
+  "tool": "PubMed convert_article_ids",
+  "query": "26469532, 29075766, 30352115, 31226248, 32712135, 30535425, 30193305, 32001769, 42878569",
+  "results": 9,
+  "opened": "PMC6992636 (Lavia, full text), PMC6248171 (Freund, abstract only), PMC7855241 (Hormel, full text); the others have no PMCID"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Snodderly DM[Author] AND neural-vascular relationships central retina macaque",
+  "results": 1,
+  "opened": "PMID 1556592"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Yu PK[Author] AND microstructure network organization microvasculature human macula",
+  "results": 1,
+  "opened": "PMID 20688746"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Tan PE[Author] AND quantitative confocal imaging retinal microvasculature human retina",
+  "results": 3,
+  "opened": "PMID 22836777"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Chan G[Author] AND quantitative morphometry perifoveal capillary networks human retina",
+  "results": 1,
+  "opened": "PMID 22815351"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Iwasaki M[Author] AND Inomata H[Author] AND superficial capillaries foveal structures human retina",
+  "results": 1,
+  "opened": "PMID 3793399"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Leahy C[Author] AND Srinivasan VJ[Author] AND three-dimensional connectivity rat inner retinal vascular network",
+  "results": 1,
+  "opened": "PMID 26325417"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Paques M[Author] AND structural hemodynamic analysis mouse retinal microcirculation",
+  "results": 1,
+  "opened": "PMID 14578423"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Jia Y[Author] AND wide-field OCT angiography radial peripapillary capillary plexus density nerve fiber layer thickness",
+  "results": 1,
+  "opened": "PMID 29049718"
+ },
+ {
+  "tool": "PubMed convert_article_ids",
+  "query": "1556592, 20688746, 22836777, 22815351, 3793399, 26325417, 14578423, 29049718",
+  "results": 8,
+  "opened": "PMC6575794 (Snodderly, abstract only), PMC5637456 (Jia 2017, full text), PMC4559217 (Leahy 2015, via WebFetch)"
+ },
+ {
+  "tool": "Bash curl (test)",
+  "query": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4559217/fullTextXML and https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4559217&rettype=xml",
+  "results": 0,
+  "opened": "nothing usable (publisher does not allow XML); not used further"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4559217/ (Leahy 2015: densities of inter-layer branches)",
+  "results": 1,
+  "opened": "PMC4559217"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Curcio CA[Author] AND human chorioretinal layer thicknesses macula-wide high-resolution histologic sections",
+  "results": 2,
+  "opened": "PMID 21421869 (PMC3175964 via WebFetch; PubMed tool gave abstract only)"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "normative retinal layer thickness Spectralis ETDRS individual layers healthy adults ganglion cell inner plexiform inner nuclear",
+  "results": 1,
+  "opened": "none (PMID 35918959 not used)"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "thickness profiles retinal layers optical coherence tomography image segmentation normal subjects eccentricity horizontal meridian",
+  "results": 0,
+  "opened": ""
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "foveal pit morphology optical coherence tomography depth diameter slope normal Dubis",
+  "results": 1,
+  "opened": "PMID 19474001"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "parametric model fovea shape optical coherence tomography Scheibe",
+  "results": 1,
+  "opened": "PMID 24291205"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "peripapillary nerve fiber layer thickness profile distance from disc margin optical coherence tomography high-density scanning normal",
+  "results": 0,
+  "opened": ""
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Cohen MJ[Author] AND morphometric analysis human peripapillary retinal nerve fiber layer thickness",
+  "results": 1,
+  "opened": "PMID 18326716"
+ },
+ {
+  "tool": "PubMed convert_article_ids",
+  "query": "21421869, 35918959, 19474001, 24291205, 18326716",
+  "results": 5,
+  "opened": "PMC3175964, PMC3327485 found"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Invernizzi A[Author] AND normative retinal-layer thickness maps Spectralis",
+  "results": 1,
+  "opened": "PMID 31047534 (no PMCID)"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Nieves-Moreno M[Author] AND normative database inner retinal layers thickness",
+  "results": 2,
+  "opened": "PMID 28678834 (PMC5498048 via WebFetch)"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Gabriele ML[Author] AND peripapillary nerve fiber layer thickness profile ultrahigh resolution",
+  "results": 1,
+  "opened": "PMID 17591885"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Bagci AM[Author] AND thickness profiles retinal layers",
+  "results": 1,
+  "opened": "PMID 18707672"
+ },
+ {
+  "tool": "PubMed get_full_text_article",
+  "query": "PMC3175964",
+  "results": 1,
+  "opened": "abstract only (no XML)"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3175964/ (Curcio 2011: Table 1 and layer maxima)",
+  "results": 1,
+  "opened": "PMC3175964"
+ },
+ {
+  "tool": "PubMed convert_article_ids",
+  "query": "31047534, 28678834, 29497582, 17591885, 18707672",
+  "results": 5,
+  "opened": "PMC5498048, PMC1950319, PMC2590782 found"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5498048/ (Nieves-Moreno 2017: ETDRS tables)",
+  "results": 1,
+  "opened": "PMC5498048"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Won JY[Author] AND retinal layer thickness volume normal eyes age sex",
+  "results": 1,
+  "opened": "PMID 27861391"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Trinh M[Author] AND Kalloniatis M[Author] AND individual retinal layers location-specific normal age-related",
+  "results": 3,
+  "opened": "PMID 33436715"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Demirkaya N[Author] AND effect of age individual retinal layer thickness normal eyes",
+  "results": 1,
+  "opened": "PMID 23761080"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Wagner-Schuman M[Author] AND race sex differences retinal thickness foveal pit morphology",
+  "results": 1,
+  "opened": "PMID 20861480"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Tick S[Author] AND foveal shape structure normal population",
+  "results": 1,
+  "opened": "PMID 21803966"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Chui TY[Author] AND foveal avascular zone relationship foveal pit shape",
+  "results": 1,
+  "opened": "PMID 22426172"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Dubis AM[Author] AND relationship foveal avascular zone foveal pit morphology",
+  "results": 2,
+  "opened": "PMID 22323466"
+ },
+ {
+  "tool": "PubMed convert_article_ids",
+  "query": "27861391, 33436715, 23761080, 20861480, 21803966, 22426172, 22323466",
+  "results": 7,
+  "opened": "PMC5120948, PMC7804110, PMC5963176, PMC3053303, PMC3348263, PMC3339921 via WebFetch"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5120948/ (Won 2016 layer tables)",
+  "results": 1,
+  "opened": "PMC5120948 (tables are images)"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3053303/ (Wagner-Schuman 2011 foveal pit)",
+  "results": 1,
+  "opened": "PMC3053303"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3348263/ (Chui 2012 FAZ and pit)",
+  "results": 1,
+  "opened": "PMC3348263"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3339921/ (Dubis 2012 FAZ and pit)",
+  "results": 1,
+  "opened": "PMC3339921"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3327485/ (Dubis 2009 pit model)",
+  "results": 1,
+  "opened": "PMC3327485"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5963176/ (Demirkaya 2013)",
+  "results": 1,
+  "opened": "PMC5963176 (tables are images)"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7804110/ (Trinh 2021)",
+  "results": 1,
+  "opened": "PMC7804110"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2590782/ (Bagci 2008)",
+  "results": 1,
+  "opened": "PMC2590782"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1950319/ (Gabriele 2007 RNFL vs distance)",
+  "results": 1,
+  "opened": "PMC1950319"
+ },
+ {
+  "tool": "PubMed get_article_metadata",
+  "query": "31047534",
+  "results": 1,
+  "opened": "Invernizzi 2018 abstract"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "normative Spectralis automated segmentation \"inner nuclear layer\" \"outer plexiform layer\" thickness ETDRS sectors healthy eyes table mean SD inner ring outer ring",
+  "results": 10,
+  "opened": "PMC9672761"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9672761/ (two passes: methods + Table 2 all layers by sector)",
+  "results": 1,
+  "opened": "PMC9672761"
+ },
+ {
+  "tool": "PubMed get_article_metadata",
+  "query": "20688746, 22836777, 22815351, 3793399, 14578423, 29114842, 29075766, 30535425",
+  "results": 8,
+  "opened": "abstracts of Yu 2010, Tan 2012, Chan 2012, Iwasaki 1986, Paques 2003, Fouquet 2017, Garrity 2017, Muraoka 2018"
+ },
+ {
+  "tool": "PubMed get_article_metadata",
+  "query": "30193305, 21803966, 18326716, 26469532, 31226248, 24291205, 35918959",
+  "results": 7,
+  "opened": "abstracts of Chandrasekera 2018, Tick 2011, Cohen 2008, Bonnin 2015, Xu 2019, Scheibe 2014, Najeeb 2022"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://doi.org/10.1167/iovs.18-24105 -> https://iovs.arvojournals.org/article.aspx?doi=10.1167/iovs.18-24105",
+  "results": 0,
+  "opened": "HTTP 403 (IOVS site not readable with the fetch tool)"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Riva CE[Author] AND blood velocity volumetric flow rate human retinal vessels",
+  "results": 8,
+  "opened": "PMID 4019103"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Garhofer G[Author] AND retinal blood flow healthy young subjects",
+  "results": 33,
+  "opened": "PMID 22247463"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Zhong Z[Author] AND Burns SA[Author] AND velocity retinal",
+  "results": 3,
+  "opened": "PMIDs 21467177, 18711513"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Tam J[Author] AND Roorda A[Author] AND single-file flow parafoveal capillaries",
+  "results": 1,
+  "opened": "PMID 21483603"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Bedggood P[Author] AND Metha A[Author] AND capillary flow retina",
+  "results": 12,
+  "opened": "PMIDs 31237930, 37450310, later 37831712, 38404337, 27617960, 39546289"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Gu B[Author] AND Zhang Y[Author] AND erythrocyte motion human retinal capillaries",
+  "results": 1,
+  "opened": "PMID 30338146"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Warner RL[Author] AND Burns SA[Author] AND red blood cell velocity",
+  "results": 2,
+  "opened": "PMID 34846516"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Luo T[Author] AND Burns SA[Author] AND retinal vascular branching healthy diabetic",
+  "results": 1,
+  "opened": "PMID 28525557"
+ },
+ {
+  "tool": "PubMed convert_article_ids",
+  "query": "20 PMIDs of the flow papers (4019103 ... 28525557)",
+  "results": 20,
+  "opened": "PMCIDs for 14 of them"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6592569/ (Bedggood & Metha 2019)",
+  "results": 1,
+  "opened": "PMC6592569"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6191635/ (Gu 2018)",
+  "results": 1,
+  "opened": "PMC6191635"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10353743/ (Neriyanuri 2023)",
+  "results": 1,
+  "opened": "PMC10353743"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8648047/ (Warner 2021)",
+  "results": 1,
+  "opened": "PMC8648047"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3175937/ (Zhong 2011)",
+  "results": 1,
+  "opened": "PMC3175937"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3072121/ (Tam 2011)",
+  "results": 1,
+  "opened": "PMC3072121"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2738983/ (Zhong 2008)",
+  "results": 1,
+  "opened": "PMC2738983"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6024667/ (Luo 2017 junction exponent)",
+  "results": 1,
+  "opened": "PMC6024667"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11580294/ (Ebrahimi 2024 model)",
+  "results": 1,
+  "opened": "PMC11580294"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10575526/ (Neriyanuri 2023 PLoS One network mapping)",
+  "results": 1,
+  "opened": "PMC10575526"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10890884/ (Bedggood 2024 red cell packing)",
+  "results": 1,
+  "opened": "PMC10890884"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5019460/ (Duan 2016)",
+  "results": 1,
+  "opened": "PMC5019460"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "Riva Grunwald Sinclair Petrig 1985 \"Blood velocity and volumetric flow rate in human retinal vessels\" flow proportional diameter exponent 2.76 arteries 2.84 veins total retinal blood flow uL/min",
+  "results": 10,
+  "opened": "none (abstract then read through PubMed)"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Doblhoff-Dier V[Author] AND total retinal blood flow dual beam Doppler",
+  "results": 2,
+  "opened": "PMID 24575355"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Werkmeister RM[Author] AND retinal oxygen extraction humans",
+  "results": 10,
+  "opened": "PMID 26503332"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Kornfield TE[Author] AND Newman EA[Author] AND trilaminar vascular network",
+  "results": 1,
+  "opened": "PMID 25143628"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Joseph A[Author] AND Schallek J[Author] AND single-cell blood flow smallest to largest vessels living retina",
+  "results": 1,
+  "opened": "PMID 31084705"
+ },
+ {
+  "tool": "PubMed get_article_metadata",
+  "query": "4019103, 22247463, 24575355, 26503332",
+  "results": 4,
+  "opened": "abstracts of Riva 1985, Garhofer 2012, Doblhoff-Dier 2014, Werkmeister 2015"
+ },
+ {
+  "tool": "PubMed convert_article_ids",
+  "query": "24575355, 26503332, 25143628, 31084705",
+  "results": 4,
+  "opened": "PMC3920891, PMC4138352, PMC6516827"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3920891/ (Doblhoff-Dier 2014)",
+  "results": 1,
+  "opened": "PMC3920891"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4138352/ (Kornfield & Newman 2014)",
+  "results": 1,
+  "opened": "PMC4138352"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6516827/ (Joseph 2019)",
+  "results": 1,
+  "opened": "PMC6516827"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "retinal microvascular pressure direct measurement servo-null cat Glucksberg Dunn 1993 arteriole venule pressure mmHg diameter",
+  "results": 10,
+  "opened": "none (values not in snippets)"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Glucksberg MR[Author] AND retinal microvascular pressures cat",
+  "results": 2,
+  "opened": "PMIDs 8361399, 8125712 (abstracts)"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Pries AR[Author] AND Secomb TW[Author] AND resistance to blood flow in microvessels in vivo",
+  "results": 5,
+  "opened": "PMIDs 7923637, 16040719 (abstracts)"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Takahashi T[Author] AND mathematical model hemodynamic parameters human retinal microvascular network",
+  "results": 0,
+  "opened": ""
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Arciero J[Author] AND theoretical analysis vascular regulatory mechanisms retinal blood flow autoregulation",
+  "results": 1,
+  "opened": "PMID 23847315"
+ },
+ {
+  "tool": "PubMed get_article_metadata",
+  "query": "8361399, 8125712, 7923637, 16040719, 23847315",
+  "results": 5,
+  "opened": "abstracts"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "Pries in vivo viscosity law \"0.085\" \"2.44\" \"0.645\" \"1.1\" apparent viscosity diameter discharge hematocrit formula microvascular network simulation open access",
+  "results": 10,
+  "opened": "comptes-rendus.academie-sciences.fr PDF (Secomb & Pries 2013)"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3747715/ (Arciero 2013 compartment table)",
+  "results": 1,
+  "opened": "PMC3747715"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://comptes-rendus.academie-sciences.fr/physique/item/10.1016/j.crhy.2013.04.002.pdf (Secomb & Pries 2013; PDF saved, text extracted with pdftotext, page 3 read as image)",
+  "results": 1,
+  "opened": "the PDF"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Rasmussen PM[Author] AND Secomb TW[Author] AND hematocrit distribution phase separation model",
+  "results": 1,
+  "opened": "PMID 29457313"
+ },
+ {
+  "tool": "PubMed convert_article_ids",
+  "query": "29457313",
+  "results": 1,
+  "opened": "PMC6024080"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6024080/ (Rasmussen 2018 phase separation law)",
+  "results": 1,
+  "opened": "PMC6024080"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "optical coherence tomography retinal arteriovenous crossing normal eyes artery anterior to vein percentage venous lumen narrowing crossing site depth of vessels in retina",
+  "results": 10,
+  "opened": "PMC10664725, PMC4037719, arXiv 2112.07775"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "depth location of major retinal arteries and veins within retinal layers OCT cross section vessel protrusion into vitreous inner limiting membrane vessel diameter healthy eyes nerve fiber layer ganglion cell layer",
+  "results": 10,
+  "opened": "none new"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10664725/ (Tomita 2023 crossings)",
+  "results": 1,
+  "opened": "PMC10664725"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4037719/ (Ouyang 2014)",
+  "results": 1,
+  "opened": "PMC4037719"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://arxiv.org/abs/2112.07775 (Adejumo 2022 abstract)",
+  "results": 1,
+  "opened": "arXiv abstract"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "arteriovenous crossing retinal normal eyes artery anterior vein proportion histology OR photographs",
+  "results": 59916,
+  "opened": "none (query too broad)"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Hood DC[Author] AND blood vessel contributions retinal nerve fiber layer thickness profiles",
+  "results": 1,
+  "opened": "PMID 18854727"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Kumagai K[Author] AND three-dimensional optical coherence tomography arteriovenous crossings",
+  "results": 1,
+  "opened": "PMID 24576872 (abstract)"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Muraoka Y[Author] AND morphologic functional changes retinal vessels branch retinal vein occlusion optical coherence tomography",
+  "results": 3,
+  "opened": "PMID 22980743 (abstract)"
+ },
+ {
+  "tool": "PubMed get_article_metadata",
+  "query": "18854727, 24576872, 22980743",
+  "results": 3,
+  "opened": "abstracts"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2987575/ (Hood 2008)",
+  "results": 1,
+  "opened": "PMC2987575"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "histology human retina large retinal vessels located in nerve fiber layer bulge inner limiting membrane vessel occupies thickness \"nerve fiber layer\" \"ganglion cell layer\" retinal artery vein depth \"inner nuclear layer\" large veins extend",
+  "results": 10,
+  "opened": "PMC5715765"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "OCT B-scan major retinal vessels \"protrude\" OR \"elevate\" inner retinal surface \"internal limiting membrane\" over vessels thin, vessel occupies full thickness of nerve fiber layer, measured depth of vessel centre below retinal surface micrometers",
+  "results": 10,
+  "opened": "none (no source with the measurement)"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5715765/ (Liu 2017 AO-OCT)",
+  "results": 1,
+  "opened": "PMC5715765"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://www.jneurosci.org/content/jneuro/12/4/1169.full.pdf (Snodderly 1992)",
+  "results": 0,
+  "opened": "HTTP 403"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6575794/ and its PDF link (Snodderly 1992)",
+  "results": 1,
+  "opened": "abstract only; the PDF link returns a download-preparation page"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Chui TY[Author] AND association foveal avascular zone retinal thickness",
+  "results": 2,
+  "opened": "PMID 25270194"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "radial peripapillary capillaries human retina label-free density Yu PK",
+  "results": 1,
+  "opened": "PMID 26252395"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Mase T[Author] AND radial peripapillary capillary network wide-field montage",
+  "results": 1,
+  "opened": "none (no PMCID)"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Henkind P[Author] AND radial peripapillary capillaries retina anatomy human",
+  "results": 2,
+  "opened": "PMID 4959937 (PMC506341: scanned pages only)"
+ },
+ {
+  "tool": "PubMed convert_article_ids",
+  "query": "25270194, 26252395, 27454659, 6022590, 4959937",
+  "results": 5,
+  "opened": "PMC4214206, PMC4529151, PMC506341"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4214206/ (Chui 2014 thickness at the FAZ margin)",
+  "results": 1,
+  "opened": "PMC4214206"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4529151/ (Yu 2015 radial peripapillary capillaries)",
+  "results": 1,
+  "opened": "PMC4529151"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC506341/ (Henkind 1967)",
+  "results": 1,
+  "opened": "metadata only"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "normal adult eyes far peripheral retina avascular zone width distance from ora serrata to vascular termination ultra-widefield fluorescein angiography healthy mm disc diameters temporal nasal",
+  "results": 10,
+  "opened": "Singer 2016 (then read as PubMed abstract)"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "temporal raphe retinal vasculature anatomy superficial capillary plexus watershed horizontal raphe capillaries cross deep capillary plexus OCTA healthy eyes arterioles venules interdigitate",
+  "results": 10,
+  "opened": "PMC9172017"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9172017/ (Cabral 2022 connectivity)",
+  "results": 1,
+  "opened": "PMC9172017"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "ultra-widefield imaging peripheral retinal vasculature normal subjects Singer Sadda",
+  "results": 2,
+  "opened": "PMID 26896126"
+ },
+ {
+  "tool": "PubMed get_article_metadata",
+  "query": "26896126, 35648637",
+  "results": 2,
+  "opened": "abstracts of Singer 2016 and Cabral 2022"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "adaptive optics OCT angiography parafoveal capillary plexuses merge foveal avascular zone eccentricity where three vascular layers become two and one \"single layer\" degrees from foveal center depth-resolved",
+  "results": 10,
+  "opened": "PMC3175997, PMC7873504"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "retinal arteriovenous passage time healthy subjects seconds video fluorescein angiography capillary transit time retina mean circulation time normal value",
+  "results": 10,
+  "opened": "PubMed 18556940; Arend 2002 (via PubMed)"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3175997/ (Wang 2011 AO-OCT capillary depth near the fovea)",
+  "results": 1,
+  "opened": "PMC3175997"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7873504/ (An 2021 plexus count by eccentricity)",
+  "results": 1,
+  "opened": "PMC7873504"
+ },
+ {
+  "tool": "PubMed get_article_metadata",
+  "query": "18556940",
+  "results": 1,
+  "opened": "abstract of Sines 2008"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Arend O[Author] AND capillary density retinal diameter measurements altered retinal circulation glaucoma digital fluorescein angiographic",
+  "results": 1,
+  "opened": "PMID 11914213"
+ },
+ {
+  "tool": "PubMed get_article_metadata",
+  "query": "11914213",
+  "results": 1,
+  "opened": "abstract of Arend 2002"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "deep capillary plexus vortex quantification healthy eyes number of vortices per mm2 capillaries converging per vortex vortex size OCTA \"vortex\" density automated detection",
+  "results": 10,
+  "opened": "none (no source with vortex counts)"
+ },
+ {
+  "tool": "PubMed get_article_metadata",
+  "query": "34525019, 37221708, 24487878",
+  "results": 3,
+  "opened": "abstracts of Bedggood & Metha 2021, 2023, 2014"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Tokayer J[Author] AND blood flow velocity quantification split-spectrum amplitude-decorrelation angiography",
+  "results": 1,
+  "opened": "PMID 24156053"
+ },
+ {
+  "tool": "PubMed get_article_metadata",
+  "query": "24156053",
+  "results": 1,
+  "opened": "abstract of Tokayer 2013"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3799655/ (Tokayer 2013 decorrelation vs speed)",
+  "results": 1,
+  "opened": "PMC3799655"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Martin JA[Author] AND Roorda A[Author] AND parafoveal capillary leukocyte",
+  "results": 2,
+  "opened": "PMIDs 16257054, 18708051"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "human retinal arterioles venules pulsatility index adaptive optics velocity waveform systolic diastolic \"pulsatility index\" arterioles 0. venules healthy subjects AOSLO erythrocyte velocity small vessels 20-100 um",
+  "results": 10,
+  "opened": "none (no human arteriole/venule pulsatility index found)"
+ },
+ {
+  "tool": "PubMed get_article_metadata",
+  "query": "16257054, 18708051",
+  "results": 2,
+  "opened": "abstracts of Martin & Roorda 2005, 2009"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "Scheibe fovea model formula \"M(r\" mu sigma gamma alpha parametric model fovea shape OCT \"exp(-mu r^gamma)\" rim height foveal radius slope analysis of foveal characteristics normal population",
+  "results": 10,
+  "opened": "halirutan.de/images/download/paper/exer2014.pdf"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://www.halirutan.de/images/download/paper/exer2014.pdf (Scheibe 2014 preprint; PDF saved and read with pdftotext)",
+  "results": 1,
+  "opened": "the PDF (model formula, Table 1)"
+ },
+ {
+  "tool": "PubMed get_article_metadata",
+  "query": "25270194, 30338146, 37450310 (cross-check of numbers read through WebFetch)",
+  "results": 3,
+  "opened": "abstracts of Chui 2014 (confirms 68 +- 9 and 66 +- 9 um), Gu 2018, Neriyanuri 2023"
+ }
+]

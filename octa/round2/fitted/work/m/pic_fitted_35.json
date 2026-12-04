@@ -1,0 +1,235 @@
+{
+ "what": "slabs as pictures of 320 x 320 pixels, binarised by Otsu's threshold after a Gaussian of 0.5 pixel; direction in windows of 150 um",
+ "pictures": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/fitted/networks/6001_fovea3mm,/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/fitted/networks/6002_fovea3mm,/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/fitted/networks/6003_fovea3mm,/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/fitted/networks/6004_fovea3mm,/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/fitted/networks/6005_fovea3mm,/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/fitted/networks/6006_fovea3mm,/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/fitted/networks/6007_fovea3mm,/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/fitted/networks/6008_fovea3mm",
+ "loss": 0.35,
+ "superficial": {
+  "vessel_fraction": {
+   "mean": 0.383145751953125,
+   "sd": 0.03037676004620556,
+   "n": 8
+  },
+  "skeleton_mm_per_mm2": {
+   "mean": 20.785224564838103,
+   "sd": 1.8994362485468055,
+   "n": 8
+  },
+  "mean_width_um": {
+   "mean": 18.456409752212352,
+   "sd": 0.328267589476853,
+   "n": 8
+  },
+  "loops_per_mm2": {
+   "mean": 55.31944444444444,
+   "sd": 15.65044841190907,
+   "n": 8
+  },
+  "share_of_background_in_loops": {
+   "mean": 0.7357002641342514,
+   "sd": 0.13410380426886945,
+   "n": 8
+  },
+  "junctions_per_mm2": {
+   "mean": 128.2361111111111,
+   "sd": 13.881824592334597,
+   "n": 8
+  },
+  "free_ends_per_mm2": {
+   "mean": 135.4027777777778,
+   "sd": 9.782659371700314,
+   "n": 8
+  },
+  "free_end_share_of_length": {
+   "mean": 0.29478735069627715,
+   "sd": 0.03793811287094581,
+   "n": 8
+  },
+  "order_whole": {
+   "mean": 0.042724451482485264,
+   "sd": 0.015338670516657254,
+   "n": 8
+  },
+  "loop_area_um2": {
+   "mean": 8159.882135795882,
+   "median": 1406.25,
+   "p10": 263.671875,
+   "p90": 14484.375000000016,
+   "cv": 6.144400898552463,
+   "n": 3983
+  },
+  "loop_elongation_400": {
+   "mean": 1.9431140449257231,
+   "median": 1.7305662644125752,
+   "p90": 2.8678015555120644,
+   "share_over_2": 0.3456134873556041,
+   "n": 3203
+  },
+  "loop_compactness_400": {
+   "mean": 0.6381947899021053
+  },
+  "branch_length_between_um": {
+   "mean": 77.91720871463008,
+   "median": 68.88908481705434,
+   "p90": 124.43592045685673,
+   "n": 13160
+  },
+  "thin_branch_length_um": {
+   "mean": 78.91473265348873,
+   "median": 70.80657270525452,
+   "p90": 124.44424612396588,
+   "n": 9480
+  },
+  "tortuosity_40": {
+   "mean": 1.27962928825116,
+   "median": 1.0659865847275798,
+   "p90": 1.304454992680474,
+   "n": 8738
+  },
+  "junction_degree": {
+   "share_3": 0.6024044189320914,
+   "share_4_or_more": 0.3970540452723925,
+   "n": 9233
+  },
+  "angle_largest_deg": {
+   "mean": 150.98563608932295,
+   "median": 148.39249775375112,
+   "p10": 129.80557109226575,
+   "p90": 172.84733125000528
+  },
+  "angle_smallest_deg": {
+   "mean": 90.35502222276054,
+   "median": 92.7263109939068,
+   "p10": 69.39030706246801,
+   "p90": 108.43494882292195
+  },
+  "order_windows": {
+   "mean": 0.2253241792911525,
+   "median": 0.1972886656336461,
+   "p90": 0.4124867476959699,
+   "n": 3124
+  },
+  "density_windows_mm_per_mm2": {
+   "mean": 20.78522456483811,
+   "cv": 0.3930068614324346,
+   "n": 3200
+  },
+  "loop_alignment": {
+   "mean": 0.2012665750341338,
+   "sd": 0.04758380101881322
+  }
+ },
+ "deep": {
+  "vessel_fraction": {
+   "mean": 0.418355712890625,
+   "sd": 0.01877209120966139,
+   "n": 8
+  },
+  "skeleton_mm_per_mm2": {
+   "mean": 23.801465962631198,
+   "sd": 1.1852936053993883,
+   "n": 8
+  },
+  "mean_width_um": {
+   "mean": 17.581448423147762,
+   "sd": 0.11351583823939584,
+   "n": 8
+  },
+  "loops_per_mm2": {
+   "mean": 90.625,
+   "sd": 14.295270034888127,
+   "n": 8
+  },
+  "share_of_background_in_loops": {
+   "mean": 0.8294648702711298,
+   "sd": 0.04281736015821178,
+   "n": 8
+  },
+  "junctions_per_mm2": {
+   "mean": 157.625,
+   "sd": 7.265667935954376,
+   "n": 8
+  },
+  "free_ends_per_mm2": {
+   "mean": 106.22222222222223,
+   "sd": 9.161109426588348,
+   "n": 8
+  },
+  "free_end_share_of_length": {
+   "mean": 0.20262192997054174,
+   "sd": 0.02703442734998488,
+   "n": 8
+  },
+  "order_whole": {
+   "mean": 0.01398201336139773,
+   "sd": 0.0052194426755526185,
+   "n": 8
+  },
+  "loop_area_um2": {
+   "mean": 5318.453663793103,
+   "median": 1582.03125,
+   "p10": 263.671875,
+   "p90": 10371.09375,
+   "cv": 5.7848370084703475,
+   "n": 6525
+  },
+  "loop_elongation_400": {
+   "mean": 1.8883429511244045,
+   "median": 1.745368308783755,
+   "p90": 2.704293105301546,
+   "share_over_2": 0.34172459139582945,
+   "n": 5323
+  },
+  "loop_compactness_400": {
+   "mean": 0.6559023354407173
+  },
+  "branch_length_between_um": {
+   "mean": 74.09368645046301,
+   "median": 67.96875,
+   "p90": 114.7736948825367,
+   "n": 17983
+  },
+  "thin_branch_length_um": {
+   "mean": 76.90829826521998,
+   "median": 70.72466529479416,
+   "p90": 118.77406071398578,
+   "n": 14261
+  },
+  "tortuosity_40": {
+   "mean": 1.2204239664964862,
+   "median": 1.0668667783238102,
+   "p90": 1.2877436849075645,
+   "n": 13157
+  },
+  "junction_degree": {
+   "share_3": 0.5740593884923781,
+   "share_4_or_more": 0.4255000440567451,
+   "n": 11349
+  },
+  "angle_largest_deg": {
+   "mean": 148.57710902699256,
+   "median": 145.87860476648254,
+   "p10": 129.59620863975044,
+   "p90": 169.45193458185776
+  },
+  "angle_smallest_deg": {
+   "mean": 91.79377686373442,
+   "median": 93.57633437499736,
+   "p10": 69.44395478041653,
+   "p90": 108.43494882292234
+  },
+  "order_windows": {
+   "mean": 0.18003938463822936,
+   "median": 0.16080094071201786,
+   "p90": 0.3135690462388245,
+   "n": 3115
+  },
+  "density_windows_mm_per_mm2": {
+   "mean": 23.8014659626312,
+   "cv": 0.34252920293757033,
+   "n": 3200
+  },
+  "loop_alignment": {
+   "mean": 0.1176712331881741,
+   "sd": 0.034757015586080624
+  }
+ }
+}

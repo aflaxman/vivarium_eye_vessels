@@ -1,0 +1,10 @@
+How optimistic is a filter on the images its parameters were searched on? Primary score on searched training images,
+on training images the search did not use, on the validation part and on the test part (records of runs_dev/ and runs/):
+  giarratano  adaptive_threshold  searched 0.860 (n= 21)  training, not searched     -      validation 0.819 (n=  9)  test 0.840 (n= 25)   train_score of the record 0.860
+  giarratano  vesselness          searched 0.867 (n= 21)  training, not searched     -      validation 0.848 (n=  9)  test 0.867 (n= 25)   train_score of the record 0.867
+  rose1_svc   adaptive_threshold  searched 0.713 (n= 25)  training, not searched     -      validation 0.688 (n=  5)  test 0.710 (n=  9)   train_score of the record 0.713
+  rose1_svc   vesselness          searched 0.744 (n= 25)  training, not searched     -      validation 0.719 (n=  5)  test 0.735 (n=  9)   train_score of the record 0.744
+  octa500_3m  adaptive_threshold  searched 0.814 (n= 30)  training, not searched 0.813 (n=110)  validation 0.802 (n= 10)  test 0.813 (n= 50)   train_score of the record 0.814
+  octa500_3m  vesselness          searched 0.810 (n= 30)  training, not searched 0.809 (n=110)  validation 0.800 (n= 10)  test 0.811 (n= 50)   train_score of the record 0.810
+  rose1_dvc   adaptive_threshold  searched 0.363 (n= 10)  training, not searched 0.376 (n= 15)  validation 0.366 (n=  5)  test 0.364 (n=  9)   train_score of the record 0.363
+  rose1_dvc   vesselness          searched 0.380 (n= 10)  training, not searched 0.362 (n= 15)  validation 0.353 (n=  5)  test 0.378 (n=  9)   train_score of the record 0.380

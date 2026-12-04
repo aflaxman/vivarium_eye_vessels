@@ -1,0 +1,135 @@
+{
+ "checks": [
+  {
+   "name": "giarratano W-D17: cost_measure equals stats.measure in 15 statistics",
+   "ok": true,
+   "detail": "{\"ridge_over_W\": 0.6029700540009819, \"ridge_beading_cv\": 0.1572339785843635, \"wide_grain_cv\": null, \"wide_edge_um\": null}"
+  },
+  {
+   "name": "giarratano W-D17: gain_of within 1 % of forms.unit_v",
+   "ok": true,
+   "detail": "1.6808 against 1.6838"
+  },
+  {
+   "name": "giarratano W-I1: cost_measure equals stats.measure in 15 statistics",
+   "ok": true,
+   "detail": "{\"ridge_over_W\": 0.5617977528089888, \"ridge_beading_cv\": 0.18735081529411585, \"wide_grain_cv\": null, \"wide_edge_um\": null}"
+  },
+  {
+   "name": "giarratano W-I1: gain_of within 1 % of forms.unit_v",
+   "ok": true,
+   "detail": "1.6808 against 1.6838"
+  },
+  {
+   "name": "giarratano W-light: cost_measure equals stats.measure in 15 statistics",
+   "ok": true,
+   "detail": "{\"ridge_over_W\": 0.6515916149068323, \"ridge_beading_cv\": 0.10820393079105756, \"wide_grain_cv\": null, \"wide_edge_um\": null}"
+  },
+  {
+   "name": "giarratano W-light: gain_of within 1 % of forms.unit_v",
+   "ok": true,
+   "detail": "1.7454 against 1.7519"
+  },
+  {
+   "name": "giarratano LN-D17: cost_measure equals stats.measure in 15 statistics",
+   "ok": true,
+   "detail": "{\"ridge_over_W\": 0.6200883338409918, \"ridge_beading_cv\": 0.1309674903277213, \"wide_grain_cv\": null, \"wide_edge_um\": null}"
+  },
+  {
+   "name": "giarratano LN-D17: gain_of is forms.unit_v where no Monte Carlo is needed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "giarratano W-D17: 40 design points inside the box, dims ('cv', 'lnb', 'depth', 'smooth', 'pairs', 'dlum')",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "giarratano W-I1: 40 design points inside the box, dims ('cv', 'lnb', 'depth', 'smooth', 'pairs', 'dlum')",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "giarratano W-light: 40 design points inside the box, dims ('cv', 'lnb', 'smooth', 'pairs', 'wcap', 'dlum')",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "giarratano LN-D17: 40 design points inside the box, dims ('cv', 'lnb', 'smooth', 'dlum')",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "giarratano: W-D17 and W-I1 have the same design",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "octagon W-D17: cost_measure equals stats.measure in 15 statistics",
+   "ok": true,
+   "detail": "{\"ridge_over_W\": 0.5125, \"ridge_beading_cv\": 0.12853574432132395, \"wide_grain_cv\": 0.05234100570949669, \"wide_edge_um\": 18.26882916446777}"
+  },
+  {
+   "name": "octagon W-D17: gain_of within 1 % of forms.unit_v",
+   "ok": true,
+   "detail": "1.5422 against 1.5429"
+  },
+  {
+   "name": "octagon W-I1: cost_measure equals stats.measure in 15 statistics",
+   "ok": true,
+   "detail": "{\"ridge_over_W\": 0.5246492787986564, \"ridge_beading_cv\": 0.13547719717928552, \"wide_grain_cv\": 0.039739177102635706, \"wide_edge_um\": 17.960639115597576}"
+  },
+  {
+   "name": "octagon W-I1: gain_of within 1 % of forms.unit_v",
+   "ok": true,
+   "detail": "1.5422 against 1.5429"
+  },
+  {
+   "name": "octagon W-light: cost_measure equals stats.measure in 15 statistics",
+   "ok": true,
+   "detail": "{\"ridge_over_W\": 0.5554979253112033, \"ridge_beading_cv\": 0.12525670453704818, \"wide_grain_cv\": 0.01806142051938278, \"wide_edge_um\": 18.435189882210334}"
+  },
+  {
+   "name": "octagon W-light: gain_of within 1 % of forms.unit_v",
+   "ok": true,
+   "detail": "1.4829 against 1.4853"
+  },
+  {
+   "name": "octagon LN-D17: cost_measure equals stats.measure in 15 statistics",
+   "ok": true,
+   "detail": "{\"ridge_over_W\": 0.5456431535269709, \"ridge_beading_cv\": 0.12454365925565883, \"wide_grain_cv\": 0.02068702850004628, \"wide_edge_um\": 18.6882622876375}"
+  },
+  {
+   "name": "octagon LN-D17: gain_of is forms.unit_v where no Monte Carlo is needed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "octagon W-D17: 40 design points inside the box, dims ('cv', 'lnb', 'depth', 'smooth', 'lmax', 'pairs')",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "octagon W-I1: 40 design points inside the box, dims ('cv', 'lnb', 'depth', 'smooth', 'lmax', 'pairs')",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "octagon W-light: 40 design points inside the box, dims ('cv', 'lnb', 'smooth', 'pairs', 'wcap', 'twide')",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "octagon LN-D17: 40 design points inside the box, dims ('cv', 'lnb', 'smooth')",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "octagon: W-D17 and W-I1 have the same design",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "failed": []
+}

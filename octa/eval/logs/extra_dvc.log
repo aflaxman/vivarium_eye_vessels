@@ -1,0 +1,3 @@
+00:19:29 extra__sup__rose1_dvc__unet__steps3000: cl_f1 0.7442 +- 0.1003  dice 0.5803 cldice 0.6480 clF1 0.7442 pred/label fraction 0.0289/0.0331 thr 0.95 train 130 s eval 1 s
+extra__sup__rose1_dvc__unet__steps3000 {'cl_f1': 0.744, 'cl_recall': 0.852, 'cl_precision': 0.695, 'zone_cl_f1': 0.864, 'dice_rose_tol': 0.639, 'pred_fraction': 0.029} thr 0.95 train 130 s
+extra__sup_pretrained__rose1_dvc__unet {'cl_f1': 0.752, 'cl_recall': 0.763, 'cl_precision': 0.783, 'zone_cl_f1': 0.82, 'dice_rose_tol': 0.674, 'pred_fraction': 0.021} thr 0.95 train 63 s

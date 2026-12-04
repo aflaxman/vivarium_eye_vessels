@@ -1,0 +1,50 @@
+{
+ "base": "base",
+ "variant": "ref40_f15_tm1_nt",
+ "seeds": [
+  6001,
+  6002
+ ],
+ "zones": {
+  "within 1.5 mm": {
+   "channels": 212,
+   "share_same_parent": 0.8915094339622641,
+   "share_still_visible": 0.7452830188679245,
+   "lumen_ratio_median": 1.0624209956672712,
+   "lumen_ratio_p5": 0.6230329500832668,
+   "lumen_ratio_p95": 1.3512165165255299,
+   "share_within_1_percent": 0.015873015873015872,
+   "new_visible_channels": 65
+  },
+  "1.5 to 2.4 mm": {
+   "channels": 491,
+   "share_same_parent": 0.8859470468431772,
+   "share_still_visible": 0.6761710794297352,
+   "lumen_ratio_median": 0.9908529193475994,
+   "lumen_ratio_p5": 0.3446137421482695,
+   "lumen_ratio_p95": 1.239254291689184,
+   "share_within_1_percent": 0.06896551724137931,
+   "new_visible_channels": 66
+  },
+  "2.4 to 4 mm": {
+   "channels": 981,
+   "share_same_parent": 1.0,
+   "share_still_visible": 0.9500509683995922,
+   "lumen_ratio_median": 1.0,
+   "lumen_ratio_p5": 0.7641540360661008,
+   "lumen_ratio_p95": 1.0734846177321515,
+   "share_within_1_percent": 0.5586136595310908,
+   "new_visible_channels": 26
+  },
+  "beyond 4 mm": {
+   "channels": 7623,
+   "share_same_parent": 1.0,
+   "share_still_visible": 1.0,
+   "lumen_ratio_median": 1.0,
+   "lumen_ratio_p5": 1.0,
+   "lumen_ratio_p95": 1.0,
+   "share_within_1_percent": 0.9942279942279942,
+   "new_visible_channels": 0
+  }
+ }
+}

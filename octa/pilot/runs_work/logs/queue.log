@@ -1,0 +1,52 @@
+2026-12-03 08:27:49 queue: 20 jobs in stages ['i', 'ii', 'iii', 'iv'], 0 have a record, 20 to run; load average 0.39
+2026-12-03 08:27:49 start  i__units_export_svc__octa500_3m__s0 (only job); load average 0.39
+2026-12-03 08:29:19 start  i__units_export_svc__rose1_svc__s0 (second job); load average 1.42
+2026-12-03 08:32:09 done   i__units_export_svc__octa500_3m__s0: wall 260 s (paused 0 s), cpu 239 s, peak 706 MB, exit 0, record written
+2026-12-03 08:32:29 start  i__trees_export_svc__octa500_3m__s0 (second job); load average 1.91
+2026-12-03 08:33:09 done   i__units_export_svc__rose1_svc__s0: wall 230 s (paused 0 s), cpu 218 s, peak 640 MB, exit 0, record written
+2026-12-03 08:33:59 start  i__trees_export_svc__rose1_svc__s0 (second job); load average 1.69
+2026-12-03 08:36:59 done   i__trees_export_svc__octa500_3m__s0: wall 270 s (paused 0 s), cpu 252 s, peak 707 MB, exit 0, record written
+2026-12-03 08:38:19 done   i__trees_export_svc__rose1_svc__s0: wall 260 s (paused 0 s), cpu 245 s, peak 637 MB, exit 0, record written
+2026-12-03 08:38:19 start  i__units_physics_svc__octa500_3m__s0 (only job); load average 2.30
+2026-12-03 08:42:39 done   i__units_physics_svc__octa500_3m__s0: wall 260 s (paused 0 s), cpu 244 s, peak 707 MB, exit 0, record written
+2026-12-03 08:42:39 start  i__units_physics_svc__rose1_svc__s0 (only job); load average 2.29
+2026-12-03 08:44:09 start  i__trees_physics_svc__octa500_3m__s0 (second job); load average 1.67
+2026-12-03 08:45:29 load average 3.12 > 3.0: paused i__trees_physics_svc__octa500_3m__s0
+2026-12-03 08:46:39 done   i__units_physics_svc__rose1_svc__s0: wall 240 s (paused 0 s), cpu 227 s, peak 636 MB, exit 0, record written
+2026-12-03 08:46:39 resumed i__trees_physics_svc__octa500_3m__s0 (it is the older job now); load average 3.45
+2026-12-03 08:49:39 done   i__trees_physics_svc__octa500_3m__s0: wall 330 s (paused 70 s), cpu 246 s, peak 707 MB, exit 0, record written
+2026-12-03 08:49:39 start  i__trees_physics_svc__rose1_svc__s0 (only job); load average 3.49
+2026-12-03 08:53:39 done   i__trees_physics_svc__rose1_svc__s0: wall 240 s (paused 0 s), cpu 224 s, peak 638 MB, exit 0, record written
+2026-12-03 08:53:39 start  i__mesh_physics_svc__octa500_3m__s0 (only job); load average 2.55
+2026-12-03 08:57:49 done   i__mesh_physics_svc__octa500_3m__s0: wall 250 s (paused 0 s), cpu 235 s, peak 713 MB, exit 0, record written
+2026-12-03 08:57:49 start  i__mesh_physics_svc__rose1_svc__s0 (only job); load average 2.37
+2026-12-03 08:59:19 start  i__meshnotwigs_physics_svc__octa500_3m__s0 (second job); load average 1.99
+2026-12-03 09:00:09 load average 3.15 > 3.0: paused i__meshnotwigs_physics_svc__octa500_3m__s0
+2026-12-03 09:01:49 done   i__mesh_physics_svc__rose1_svc__s0: wall 240 s (paused 0 s), cpu 220 s, peak 638 MB, exit 0, record written
+2026-12-03 09:01:49 resumed i__meshnotwigs_physics_svc__octa500_3m__s0 (it is the older job now); load average 3.03
+2026-12-03 09:05:19 done   i__meshnotwigs_physics_svc__octa500_3m__s0: wall 360 s (paused 100 s), cpu 235 s, peak 705 MB, exit 0, record written
+2026-12-03 09:05:19 start  i__meshnotwigs_physics_svc__rose1_svc__s0 (only job); load average 2.66
+2026-12-03 09:09:29 done   i__meshnotwigs_physics_svc__rose1_svc__s0: wall 250 s (paused 0 s), cpu 229 s, peak 635 MB, exit 0, record written
+2026-12-03 09:09:29 start  ii__units_export_svc__giarratano__s0 (only job); load average 2.99
+2026-12-03 09:12:49 done   ii__units_export_svc__giarratano__s0: wall 200 s (paused 0 s), cpu 188 s, peak 601 MB, exit 0, record written
+2026-12-03 09:12:49 start  ii__trees_export_svc__giarratano__s0 (only job); load average 2.39
+2026-12-03 09:16:19 done   ii__trees_export_svc__giarratano__s0: wall 210 s (paused 0 s), cpu 194 s, peak 601 MB, exit 0, record written
+2026-12-03 09:16:19 start  iii__units_export_dvc__rose1_dvc__s0 (only job); load average 4.70
+2026-12-03 09:20:39 done   iii__units_export_dvc__rose1_dvc__s0: wall 260 s (paused 0 s), cpu 230 s, peak 636 MB, exit 0, record written
+2026-12-03 09:20:39 start  iii__units_physics_dvc__rose1_dvc__s0 (only job); load average 3.50
+2026-12-03 09:25:59 done   iii__units_physics_dvc__rose1_dvc__s0: wall 320 s (paused 0 s), cpu 228 s, peak 636 MB, exit 0, record written
+2026-12-03 09:25:59 start  iv__units_export_svc__octa500_3m__s1 (only job); load average 5.55
+2026-12-03 09:31:09 done   iv__units_export_svc__octa500_3m__s1: wall 310 s (paused 0 s), cpu 236 s, peak 706 MB, exit 0, record written
+2026-12-03 09:31:09 start  iv__units_export_svc__rose1_svc__s1 (only job); load average 5.52
+2026-12-03 09:36:29 done   iv__units_export_svc__rose1_svc__s1: wall 320 s (paused 0 s), cpu 230 s, peak 637 MB, exit 0, record written
+2026-12-03 09:36:29 start  iv__trees_export_svc__octa500_3m__s1 (only job); load average 4.59
+2026-12-03 09:42:09 done   iv__trees_export_svc__octa500_3m__s1: wall 340 s (paused 0 s), cpu 242 s, peak 707 MB, exit 0, record written
+2026-12-03 09:42:09 start  iv__trees_export_svc__rose1_svc__s1 (only job); load average 5.19
+2026-12-03 09:47:10 done   iv__trees_export_svc__rose1_svc__s1: wall 300 s (paused 0 s), cpu 239 s, peak 635 MB, exit 0, record written
+2026-12-03 09:47:20 queue ended: 0 failed 
+2026-12-03 09:47:57 queue: 2 jobs in stages ['v'], 0 have a record, 2 to run; load average 5.16
+2026-12-03 09:47:57 start  v__reverse_train__giarratano (only job); load average 5.16
+2026-12-03 09:50:17 done   v__reverse_train__giarratano: wall 140 s (paused 0 s), cpu 106 s, peak 418 MB, exit 0, record written
+2026-12-03 09:50:17 start  v__reverse_train__octa500_3m (only job); load average 5.80
+2026-12-03 09:56:37 done   v__reverse_train__octa500_3m: wall 380 s (paused 0 s), cpu 266 s, peak 676 MB, exit 0, record written
+2026-12-03 09:56:47 queue ended: 0 failed 

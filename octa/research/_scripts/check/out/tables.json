@@ -1,0 +1,134 @@
+{
+ "rows": {
+  "as_made": 59916,
+  "with_channels": 71093,
+  "added": 11177
+ },
+ "same_type_crossings": {
+  "as_made": 0,
+  "layer0": 95,
+  "layer1": 95,
+  "vtype3": 2723
+ },
+ "summary": {
+  "as_made": {
+   "nodes": 59916,
+   "length_mm": 3372.3045680954083,
+   "terminals": 3499,
+   "roots": 2
+  },
+  "layer0": {
+   "nodes": 71093,
+   "length_mm": 5531.2041955142795,
+   "terminals": 9251,
+   "roots": 2
+  },
+  "layer1": {
+   "nodes": 71093,
+   "length_mm": 5581.9833620666,
+   "terminals": 9251,
+   "roots": 2
+  },
+  "vtype3": {
+   "nodes": 71093,
+   "length_mm": 5531.2041955142795,
+   "terminals": 9251,
+   "roots": 2
+  }
+ },
+ "to_volume_3mm_10um": {
+  "as_made": {
+   "artery_mm3": 0.01386411301791668,
+   "vein_mm3": 0.012714157812297344,
+   "shape": [
+    2,
+    300,
+    300,
+    30
+   ]
+  },
+  "layer0": {
+   "artery_mm3": 0.01572718471288681,
+   "vein_mm3": 0.014739293605089188,
+   "shape": [
+    2,
+    300,
+    300,
+    30
+   ]
+  },
+  "layer1": {
+   "artery_mm3": 0.015821829438209534,
+   "vein_mm3": 0.014836927875876427,
+   "shape": [
+    2,
+    300,
+    300,
+    30
+   ]
+  },
+  "vtype3": {
+   "artery_mm3": 0.01386411301791668,
+   "vein_mm3": 0.012714157812297344,
+   "shape": [
+    2,
+    300,
+    300,
+    30
+   ]
+  }
+ },
+ "render": {
+  "07_h": {
+   "vessel_pixels": 55387,
+   "shape": [
+    584,
+    876
+   ],
+   "render_seconds": 1.0091667480000979,
+   "differ_with_labeller_seed_6": 6183,
+   "differ_with_labeller_seed_7": 6376,
+   "differ_with_labeller_seed_8": 6434,
+   "differ_layer0": 5058,
+   "differ_layer1": 0,
+   "differ_vtype3": 5058,
+   "vessel_pixels_rules_off": 55537,
+   "differ_layer0_rules_off": 111,
+   "differ_rules_off_rows_not_on_terminals": 258,
+   "differ_rules_off_rows_on_terminals": 316
+  },
+  "12_h": {
+   "vessel_pixels": 55926,
+   "shape": [
+    584,
+    876
+   ],
+   "render_seconds": 1.0184356340005252,
+   "differ_with_labeller_seed_6": 11064,
+   "differ_with_labeller_seed_7": 11000,
+   "differ_with_labeller_seed_8": 11037,
+   "differ_layer0": 9718,
+   "differ_layer1": 0,
+   "differ_vtype3": 9718,
+   "vessel_pixels_rules_off": 56439,
+   "differ_layer0_rules_off": 152,
+   "differ_rules_off_rows_not_on_terminals": 206,
+   "differ_rules_off_rows_on_terminals": 307
+  }
+ },
+ "anatomy_card_seconds": 0.47505394000017986,
+ "anatomy_card_quantities": 53,
+ "anatomy_card_changed_layer0": [],
+ "anatomy_card_changed_layer1": [],
+ "anatomy_card_changed_vtype3": [],
+ "element_radius_as_made": 12035,
+ "element_radius_layer0": 23212,
+ "element_radius_layer1": 23212,
+ "element_radius_vtype3": "IndexError: index 23213 is out of bounds for axis 0 with size 23212",
+ "veins_at_z_20um": {
+  "render_identical": true,
+  "length_mm": 3372.3045680954083,
+  "slice_of_most_artery_lumen": 14,
+  "slice_of_most_vein_lumen": 16
+ }
+}

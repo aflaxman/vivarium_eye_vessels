@@ -1,0 +1,24 @@
+{
+ "design": "fitted",
+ "seed": 6303,
+ "forms": [
+  "loss",
+  "all"
+ ],
+ "differences": [],
+ "network": {
+  "content_sha256_first": "7809b8c2193bc09e12547af18b831c0e092baa79c41a6acaaad347b5d472798e",
+  "content_sha256_again": "7809b8c2193bc09e12547af18b831c0e092baa79c41a6acaaad347b5d472798e",
+  "same": true,
+  "segments_first": 176105,
+  "segments_again": 176105,
+  "eye_from_cache_again": true,
+  "prototype_files_same": true
+ },
+ "compared": {
+  "pictures_and_labels": 72,
+  "kept_arrays": 32,
+  "records": 2
+ },
+ "number_of_differences": 0
+}

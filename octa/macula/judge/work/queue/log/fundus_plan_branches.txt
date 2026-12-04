@@ -1,0 +1,155 @@
+{
+ "design": "branches",
+ "seed": 6002,
+ "rows of the node table": 59823,
+ "rows of 23.5 um and more": 25628,
+ "the plan's node table is the grown one": true,
+ "of them in the plan with the same place, radius and type, hanging on the row of their parent (through the points where branches leave)": 25628,
+ "rows of 23.5 um and more that a branch cuts": 1303,
+ "largest distance of such a point from the straight row (mm)": 8.881784197001252e-16,
+ "rows of the plan that are branch pieces": 82259,
+ "widest branch piece (um, average eye)": 17.991880751662187,
+ "branch pieces of 23.5 um and more": 0,
+ "kept rows of the node table (any calibre)": 46027,
+ "kept rows under 23.5 um": 20397,
+ "flow of a kept row now over its flow in the node table, within 1.5 mm of the fovea: median, 5 %, 95 %": [
+  1.4285714285714282,
+  0.9721732157177219,
+  2.1875000000000053
+ ],
+ "flow of a kept row now over its flow in the node table, within 3 mm: median, 5 %, 95 %": [
+  1.148148148148143,
+  0.5499999999999996,
+  1.873076923076923
+ ],
+ "flow of a kept row now over its flow in the node table, whole eye: median, 5 %, 95 %": [
+  1.0,
+  0.3333333333333346,
+  1.5636328430183482
+ ],
+ "the node table has the same checksum afterwards": true
+}
+{
+ "design": "branches",
+ "seed": 6003,
+ "rows of the node table": 61550,
+ "rows of 23.5 um and more": 25735,
+ "the plan's node table is the grown one": true,
+ "of them in the plan with the same place, radius and type, hanging on the row of their parent (through the points where branches leave)": 25735,
+ "rows of 23.5 um and more that a branch cuts": 1289,
+ "largest distance of such a point from the straight row (mm)": 8.881784197001252e-16,
+ "rows of the plan that are branch pieces": 81229,
+ "widest branch piece (um, average eye)": 17.991880751662183,
+ "branch pieces of 23.5 um and more": 0,
+ "kept rows of the node table (any calibre)": 47399,
+ "kept rows under 23.5 um": 21662,
+ "flow of a kept row now over its flow in the node table, within 1.5 mm of the fovea: median, 5 %, 95 %": [
+  1.4736842105263106,
+  0.46666666666666506,
+  2.333333333333346
+ ],
+ "flow of a kept row now over its flow in the node table, within 3 mm: median, 5 %, 95 %": [
+  1.145833333333328,
+  0.5000000000000019,
+  2.0
+ ],
+ "flow of a kept row now over its flow in the node table, whole eye: median, 5 %, 95 %": [
+  1.0,
+  0.25203447527757517,
+  1.5789036807151096
+ ],
+ "the node table has the same checksum afterwards": true
+}
+{
+ "design": "branches",
+ "seed": 6004,
+ "rows of the node table": 60086,
+ "rows of 23.5 um and more": 26149,
+ "the plan's node table is the grown one": true,
+ "of them in the plan with the same place, radius and type, hanging on the row of their parent (through the points where branches leave)": 26149,
+ "rows of 23.5 um and more that a branch cuts": 1343,
+ "largest distance of such a point from the straight row (mm)": 8.881784197001252e-16,
+ "rows of the plan that are branch pieces": 81727,
+ "widest branch piece (um, average eye)": 17.991880751662183,
+ "branch pieces of 23.5 um and more": 0,
+ "kept rows of the node table (any calibre)": 46456,
+ "kept rows under 23.5 um": 20305,
+ "flow of a kept row now over its flow in the node table, within 1.5 mm of the fovea: median, 5 %, 95 %": [
+  1.446808510638298,
+  0.6073369565217441,
+  3.0000000000000053
+ ],
+ "flow of a kept row now over its flow in the node table, within 3 mm: median, 5 %, 95 %": [
+  1.1508514910388927,
+  0.5428571428571436,
+  1.9259259259259105
+ ],
+ "flow of a kept row now over its flow in the node table, whole eye: median, 5 %, 95 %": [
+  1.0,
+  0.3343726889257815,
+  1.5124776634790993
+ ],
+ "the node table has the same checksum afterwards": true
+}
+{
+ "design": "branches",
+ "seed": 6103,
+ "rows of the node table": 60069,
+ "rows of 23.5 um and more": 25786,
+ "the plan's node table is the grown one": true,
+ "of them in the plan with the same place, radius and type, hanging on the row of their parent (through the points where branches leave)": 25786,
+ "rows of 23.5 um and more that a branch cuts": 1326,
+ "largest distance of such a point from the straight row (mm)": 8.881784197001252e-16,
+ "rows of the plan that are branch pieces": 79516,
+ "widest branch piece (um, average eye)": 17.991880751662183,
+ "branch pieces of 23.5 um and more": 0,
+ "kept rows of the node table (any calibre)": 46185,
+ "kept rows under 23.5 um": 20397,
+ "flow of a kept row now over its flow in the node table, within 1.5 mm of the fovea: median, 5 %, 95 %": [
+  1.3771551724137945,
+  0.8095238095238052,
+  2.347171945701368
+ ],
+ "flow of a kept row now over its flow in the node table, within 3 mm: median, 5 %, 95 %": [
+  1.1621621621621638,
+  0.5454545454545474,
+  2.0739010989011044
+ ],
+ "flow of a kept row now over its flow in the node table, whole eye: median, 5 %, 95 %": [
+  1.0,
+  0.34085905404456146,
+  1.591642360899977
+ ],
+ "the node table has the same checksum afterwards": true
+}
+{
+ "design": "branches",
+ "seed": 6104,
+ "rows of the node table": 60386,
+ "rows of 23.5 um and more": 25810,
+ "the plan's node table is the grown one": true,
+ "of them in the plan with the same place, radius and type, hanging on the row of their parent (through the points where branches leave)": 25810,
+ "rows of 23.5 um and more that a branch cuts": 1380,
+ "largest distance of such a point from the straight row (mm)": 8.881784197001252e-16,
+ "rows of the plan that are branch pieces": 81128,
+ "widest branch piece (um, average eye)": 17.991880751662183,
+ "branch pieces of 23.5 um and more": 0,
+ "kept rows of the node table (any calibre)": 46898,
+ "kept rows under 23.5 um": 21086,
+ "flow of a kept row now over its flow in the node table, within 1.5 mm of the fovea: median, 5 %, 95 %": [
+  1.4615384615384592,
+  0.687499999999993,
+  2.2777777777777666
+ ],
+ "flow of a kept row now over its flow in the node table, within 3 mm: median, 5 %, 95 %": [
+  1.1728395061728385,
+  0.6285714285714279,
+  1.999999999999997
+ ],
+ "flow of a kept row now over its flow in the node table, whole eye: median, 5 %, 95 %": [
+  1.0,
+  0.2776590997896426,
+  1.5951379242657162
+ ],
+ "the node table has the same checksum afterwards": true
+}

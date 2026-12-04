@@ -1,0 +1,248 @@
+
+==== started 2026-12-03 16:38:34 UTC, load average 3.08 ====
+dev__sim__kreitner__octa500_3m__unet__s0: threshold mine 0.55 record 0.55; record made again to 0.0e+00 (Dice 0.7882 / 0.7882); marks 0.0806 of real, 0.0971 of its own pictures (label 0.0911), graders 0.0655; at the graders' fraction 0.8021 at 0.8966; best 0.8030 at 0.8557 (31 s)
+dev__sim__kreitner__octa500_3m__unet__s1: threshold mine 0.55 record 0.55; record made again to 0.0e+00 (Dice 0.7914 / 0.7914); marks 0.0826 of real, 0.0965 of its own pictures (label 0.0911), graders 0.0655; at the graders' fraction 0.8039 at 0.9072; best 0.8068 at 0.8455 (25 s)
+dev__sim__kreitner__octa500_3m__unet__s2: threshold mine 0.55 record 0.55; record made again to 8.7e-05 (Dice 0.7927 / 0.7927); marks 0.0821 of real, 0.0981 of its own pictures (label 0.0911), graders 0.0655; at the graders' fraction 0.8072 at 0.9089; best 0.8087 at 0.8653 (25 s)
+dev__sim__kreitnerstroke__octa500_3m__unet__s0: threshold mine 0.5 record 0.5; record made again to 0.0e+00 (Dice 0.8315 / 0.8315); marks 0.0602 of real, 0.0719 of its own pictures (label 0.0669), graders 0.0655; at the graders' fraction 0.8342 at 0.3143; best 0.8343 at 0.3363 (34 s)
+dev__sim__nullcurves__octa500_3m__unet__s0: threshold mine 0.45 record 0.45; record made again to 0.0e+00 (Dice 0.6146 / 0.6146); marks 0.0325 of real, 0.0787 of its own pictures (label 0.0712), graders 0.0655; at the graders' fraction 0.6220 at 0.0349; best 0.6522 at 0.1016 (23 s)
+dev__sim__nullcurves__octa500_3m__unet__s1: threshold mine 0.45 record 0.45; record made again to 0.0e+00 (Dice 0.5976 / 0.5976); marks 0.0313 of real, 0.0755 of its own pictures (label 0.0712), graders 0.0655; at the graders' fraction 0.6077 at 0.0342; best 0.6364 at 0.0980 (23 s)
+dev__sim__nullcurves__octa500_3m__unet__s2: threshold mine 0.5 record 0.5; record made again to 1.6e-04 (Dice 0.6217 / 0.6217); marks 0.0342 of real, 0.0764 of its own pictures (label 0.0712), graders 0.0655; at the graders' fraction 0.6247 at 0.0465; best 0.6512 at 0.1419 (28 s)
+dev__sim__pilot_units_export_svc__octa500_3m__unet__s0: threshold mine 0.5 record 0.5; record made again to 1.5e-04 (Dice 0.7184 / 0.7184); marks 0.0382 of real, 0.0550 of its own pictures (label 0.0555), graders 0.0655; at the graders' fraction 0.8024 at 0.0037; best 0.8060 at 0.0058 (22 s)
+dev__sim__pilot_units_export_svc__octa500_3m__unet__s1: threshold mine 0.5 record 0.5; record made again to 1.4e-04 (Dice 0.7205 / 0.7205); marks 0.0383 of real, 0.0541 of its own pictures (label 0.0555), graders 0.0655; at the graders' fraction 0.8050 at 0.0042; best 0.8072 at 0.0063 (25 s)
+dev__sim__pilot_units_physics_svc__octa500_3m__unet__s0: threshold mine 0.45 record 0.45; record made again to 1.7e-04 (Dice 0.7212 / 0.7212); marks 0.0384 of real, 0.0507 of its own pictures (label 0.0556), graders 0.0655; at the graders' fraction 0.8140 at 0.0055; best 0.8173 at 0.0082 (24 s)
+dev__sim__r2_units_loss_inner__octa500_3m__unet__s0: threshold mine 0.5 record 0.5; record made again to 1.3e-04 (Dice 0.7682 / 0.7682); marks 0.0434 of real, 0.0535 of its own pictures (label 0.0507), graders 0.0655; at the graders' fraction 0.8283 at 0.0058; best 0.8311 at 0.0098 (22 s)
+dev__sim__kreitner__rose1_svc__unet__s0: threshold mine 0.5 record 0.5; record made again to 0.0e+00 (Dice 0.6868 / 0.6868); marks 0.2194 of real, 0.2288 of its own pictures (label 0.2265), graders 0.1968; at the graders' fraction 0.6904 at 0.6318; best 0.6905 at 0.6637 (33 s)
+dev__sim__kreitner__rose1_svc__unet__s1: threshold mine 0.5 record 0.5; record made again to 2.0e-05 (Dice 0.6879 / 0.6879); marks 0.2238 of real, 0.2306 of its own pictures (label 0.2265), graders 0.1968; at the graders' fraction 0.6923 at 0.6502; best 0.6924 at 0.6548 (14 s)
+dev__sim__nullcurves__rose1_svc__unet__s0: threshold mine 0.45 record 0.45; record made again to 0.0e+00 (Dice 0.5091 / 0.5091); marks 0.0835 of real, 0.2050 of its own pictures (label 0.2023), graders 0.1968; at the graders' fraction 0.6026 at 0.0731; best 0.6027 at 0.0679 (8 s)
+dev__sim__nullcurves__rose1_svc__unet__s1: threshold mine 0.4 record 0.4; record made again to 6.2e-05 (Dice 0.5319 / 0.5319); marks 0.1017 of real, 0.2065 of its own pictures (label 0.2023), graders 0.1968; at the graders' fraction 0.5880 at 0.0962; best 0.5885 at 0.0832 (8 s)
+dev__sim__pilot_units_export_svc__rose1_svc__unet__s0: threshold mine 0.45 record 0.45; record made again to 3.6e-05 (Dice 0.6943 / 0.6943); marks 0.2068 of real, 0.3111 of its own pictures (label 0.3033), graders 0.1968; at the graders' fraction 0.6964 at 0.5100; best 0.6975 at 0.6035 (7 s)
+dev__sim__pilot_units_export_svc__rose1_svc__unet__s1: threshold mine 0.5 record 0.5; record made again to 2.1e-05 (Dice 0.6960 / 0.6960); marks 0.1985 of real, 0.3049 of its own pictures (label 0.3033), graders 0.1968; at the graders' fraction 0.6963 at 0.5100; best 0.6975 at 0.5939 (6 s)
+dev__sim__pilot_units_physics_svc__rose1_svc__unet__s0: threshold mine 0.4 record 0.4; record made again to 2.1e-05 (Dice 0.6685 / 0.6685); marks 0.2000 of real, 0.2031 of its own pictures (label 0.2057), graders 0.1968; at the graders' fraction 0.6688 at 0.4207; best 0.6694 at 0.5100 (7 s)
+dev__sim__kreitner__giarratano__unet__s0: threshold mine 0.5 record 0.5; record made again to 0.0e+00 (Dice 0.8369 / 0.8369); marks 0.4022 of real, 0.4335 of its own pictures (label 0.4154), graders 0.4150; at the graders' fraction 0.8389 at 0.4551; best 0.8399 at 0.3965 (9 s)
+dev__sim__kreitner__giarratano__unet__s1: threshold mine 0.5 record 0.5; record made again to 0.0e+00 (Dice 0.8388 / 0.8388); marks 0.4006 of real, 0.4294 of its own pictures (label 0.4154), graders 0.4150; at the graders' fraction 0.8410 at 0.4502; best 0.8423 at 0.3775 (9 s)
+dev__sim__kreitner__giarratano__unet__s2: threshold mine 0.5 record 0.5; record made again to 0.0e+00 (Dice 0.8409 / 0.8409); marks 0.4050 of real, 0.4354 of its own pictures (label 0.4154), graders 0.4150; at the graders' fraction 0.8424 at 0.4651; best 0.8435 at 0.4110 (9 s)
+dev__sim__nullcurves__giarratano__unet__s0: threshold mine 0.5 record 0.5; record made again to 0.0e+00 (Dice 0.8416 / 0.8416); marks 0.4538 of real, 0.4432 of its own pictures (label 0.4380), graders 0.4150; at the graders' fraction 0.8393 at 0.6900; best 0.8419 at 0.5646 (8 s)
+dev__sim__nullcurves__giarratano__unet__s1: threshold mine 0.5 record 0.5; record made again to 0.0e+00 (Dice 0.8337 / 0.8337); marks 0.4334 of real, 0.4395 of its own pictures (label 0.4380), graders 0.4150; at the graders' fraction 0.8319 at 0.5890; best 0.8342 at 0.4452 (7 s)
+dev__sim__nullcurves__giarratano__unet__s2: threshold mine 0.5 record 0.5; record made again to 0.0e+00 (Dice 0.8341 / 0.8341); marks 0.4463 of real, 0.4407 of its own pictures (label 0.4380), graders 0.4150; at the graders' fraction 0.8336 at 0.6548; best 0.8348 at 0.5695 (7 s)
+dev__sim__pilot_units_export_svc__giarratano__unet__s0: threshold mine 0.5 record 0.5; record made again to 0.0e+00 (Dice 0.8373 / 0.8373); marks 0.5395 of real, 0.5641 of its own pictures (label 0.5759), graders 0.4150; at the graders' fraction 0.8638 at 0.9498; best 0.8658 at 0.9168 (3 s)
+dev__sim__kreitner__rose1_dvc__unet__s0: threshold mine 0.5 record 0.5; record made again to 0.0e+00 (cl-F1@3 0.1678 / 0.1678); largest output 1.000; best tried 0.332 at 0.995; at the graders' fraction 0.314 at 0.9872 (58 s)
+dev__sim__nullcurves__rose1_dvc__unet__s0: threshold mine 0.5 record 0.5; record made again to 0.0e+00 (cl-F1@3 0.1896 / 0.1896); largest output 1.000; best tried 0.294 at 0.96; at the graders' fraction 0.293 at 0.9449 (47 s)
+dev__sim__pilot_units_export_dvc__rose1_dvc__unet__s0: threshold mine 0.95 record 0.95; record made again to 5.6e-04 (cl-F1@3 0.2131 / 0.2131); largest output 1.000; best tried 0.219 at 0.98; at the graders' fraction 0.220 at 0.9880 (39 s)
+dev__sim__pilot_units_physics_dvc__rose1_dvc__unet__s0: threshold mine 0.7 record 0.7; record made again to 1.6e-04 (cl-F1@3 0.4442 / 0.4442); largest output 0.756; best tried 0.444 at 0.7; at the graders' fraction 0.143 at 0.7420 (38 s)
+==== ended 2026-12-03 16:48:35 UTC, exit 0 ====
+
+==== started 2026-12-03 16:58:05 UTC, load average 3.94 ====
+dev__sim__r2_units_loss_svc__octa500_3m__unet__s0: threshold mine 0.5 record 0.5; record made again to 1.4e-04 (Dice 0.6745 / 0.6745); marks 0.0342 of real, 0.0525 of its own pictures (label 0.0507), graders 0.0655; at the graders' fraction 0.7909 at 0.0019; best 0.7992 at 0.0035 (32 s)
+==== ended 2026-12-03 16:58:40 UTC, exit 0 ====
+
+==== started 2026-12-03 17:02:14 UTC, load average 3.85 ====
+==== ended 2026-12-03 17:02:19 UTC, exit 0 ====
+
+==== started 2026-12-03 17:09:50 UTC, load average 3.85 ====
+dev__sim__r2_sprouts_loss_inner__octa500_3m__unet__s0: threshold mine 0.5 record 0.5; record made again to 1.0e-04 (Dice 0.7632 / 0.7632); marks 0.0428 of real, 0.0520 of its own pictures (label 0.0507), graders 0.0655; at the graders' fraction 0.8277 at 0.0057; best 0.8302 at 0.0092 (26 s)
+==== ended 2026-12-03 17:10:20 UTC, exit 0 ====
+
+==== started 2026-12-03 17:19:25 UTC, load average 3.81 ====
+dev__sim__r2_sprouts_loss_svc__octa500_3m__unet__s0: threshold mine 0.5 record 0.5; record made again to 1.6e-04 (Dice 0.6531 / 0.6531); marks 0.0324 of real, 0.0507 of its own pictures (label 0.0507), graders 0.0655; at the graders' fraction 0.7981 at 0.0013; best 0.8035 at 0.0022 (28 s)
+==== ended 2026-12-03 17:19:55 UTC, exit 0 ====
+
+==== started 2026-12-03 18:06:00 UTC, load average 4.00 ====
+dev__sim__r2_lobules_loss_inner__octa500_3m__unet__s0: threshold mine 0.5 record 0.5; record made again to 0.0e+00 (Dice 0.7487 / 0.7487); marks 0.0411 of real, 0.0522 of its own pictures (label 0.0507), graders 0.0655; at the graders' fraction 0.8246 at 0.0038; best 0.8272 at 0.0059 (27 s)
+==== ended 2026-12-03 18:06:30 UTC, exit 0 ====
+
+==== started 2026-12-03 18:17:34 UTC, load average 4.00 ====
+dev__sim__r2_units_loss_inner__octa500_3m__unet__s1: threshold mine 0.55 record 0.55; record made again to 1.2e-04 (Dice 0.7652 / 0.7652); marks 0.0431 of real, 0.0533 of its own pictures (label 0.0507), graders 0.0655; at the graders' fraction 0.8308 at 0.0053; best 0.8325 at 0.0078 (23 s)
+==== ended 2026-12-03 18:17:59 UTC, exit 0 ====
+
+==== started 2026-12-03 18:35:25 UTC, load average 3.98 ====
+dev__sim__r2_units_loss_svc__octa500_3m__unet__s1: threshold mine 0.5 record 0.5; record made again to 7.0e-05 (Dice 0.6788 / 0.6788); marks 0.0345 of real, 0.0513 of its own pictures (label 0.0507), graders 0.0655; at the graders' fraction 0.7969 at 0.0019; best 0.8032 at 0.0030 (24 s)
+==== ended 2026-12-03 18:35:50 UTC, exit 0 ====
+
+==== started 2026-12-03 18:44:21 UTC, load average 7.18 ====
+
+==== started 2026-12-03 18:46:53 UTC, load average 6.43 ====
+dev__sim__r2_fitted_loss_inner__octa500_3m__unet__s0: threshold mine 0.5 record 0.5; record made again to 1.4e-04 (Dice 0.7613 / 0.7613); marks 0.0427 of real, 0.0525 of its own pictures (label 0.0507), graders 0.0655; at the graders' fraction 0.8282 at 0.0048; best 0.8306 at 0.0072 (42 s)
+==== ended 2026-12-03 18:47:38 UTC, exit 0 ====
+
+==== started 2026-12-03 18:52:43 UTC, load average 9.07 ====
+dev__sim__r2_units_all_inner__octa500_3m__unet__s0: threshold mine 0.5 record 0.5; record made again to 1.1e-04 (Dice 0.8057 / 0.8057); marks 0.0488 of real, 0.0537 of its own pictures (label 0.0507), graders 0.0655; at the graders' fraction 0.8363 at 0.0142; best 0.8379 at 0.0241 (20 s)
+==== ended 2026-12-03 18:53:08 UTC, exit 0 ====
+
+==== started 2026-12-03 18:57:13 UTC, load average 7.73 ====
+dev__sim__r2_sprouts_all_inner__octa500_3m__unet__s0: threshold mine 0.5 record 0.5; record made again to 1.5e-04 (Dice 0.8095 / 0.8095); marks 0.0497 of real, 0.0516 of its own pictures (label 0.0507), graders 0.0655; at the graders' fraction 0.8366 at 0.0173; best 0.8378 at 0.0271 (22 s)
+==== ended 2026-12-03 18:57:38 UTC, exit 0 ====
+
+==== started 2026-12-03 19:01:39 UTC, load average 8.59 ====
+dev__sim__r2_units_loss_inner_large2__octa500_3m__unet__s0: threshold mine 0.5 record 0.5; record made again to 1.3e-04 (Dice 0.8620 / 0.8620); marks 0.0574 of real, 0.0701 of its own pictures (label 0.0666), graders 0.0655; at the graders' fraction 0.8680 at 0.0895; best 0.8685 at 0.1324 (22 s)
+==== ended 2026-12-03 19:02:04 UTC, exit 0 ====
+
+==== started 2026-12-03 19:06:04 UTC, load average 7.62 ====
+dev__sim__r2_sprouts_loss_inner_large2__octa500_3m__unet__s0: threshold mine 0.5 record 0.5; record made again to 1.3e-04 (Dice 0.8655 / 0.8655); marks 0.0587 of real, 0.0707 of its own pictures (label 0.0694), graders 0.0655; at the graders' fraction 0.8673 at 0.1443; best 0.8686 at 0.2460 (24 s)
+==== ended 2026-12-03 19:06:34 UTC, exit 0 ====
+
+==== started 2026-12-03 19:10:34 UTC, load average 6.67 ====
+dev__sim__r2_units_loss_svc__rose1_svc__unet__s0: threshold mine 0.5 record 0.5; record made again to 3.9e-05 (Dice 0.6715 / 0.6715); marks 0.2417 of real, 0.2706 of its own pictures (label 0.2827), graders 0.1968; at the graders' fraction 0.6912 at 0.7350; best 0.6948 at 0.8348 (7 s)
+==== ended 2026-12-03 19:10:44 UTC, exit 0 ====
+
+==== started 2026-12-03 19:14:39 UTC, load average 7.69 ====
+dev__sim__r2_sprouts_loss_svc__rose1_svc__unet__s0: threshold mine 0.45 record 0.45; record made again to 3.8e-05 (Dice 0.6686 / 0.6686); marks 0.2416 of real, 0.2622 of its own pictures (label 0.2807), graders 0.1968; at the graders' fraction 0.6920 at 0.6682; best 0.6969 at 0.7990 (7 s)
+==== ended 2026-12-03 19:14:49 UTC, exit 0 ====
+
+==== started 2026-12-03 19:18:44 UTC, load average 7.34 ====
+dev__sim__r2_lobules_loss_svc__rose1_svc__unet__s0: threshold mine 0.45 record 0.45; record made again to 2.1e-05 (Dice 0.6847 / 0.6847); marks 0.2173 of real, 0.2372 of its own pictures (label 0.2578), graders 0.1968; at the graders' fraction 0.6930 at 0.5890; best 0.6964 at 0.7271 (7 s)
+==== ended 2026-12-03 19:18:54 UTC, exit 0 ====
+
+==== started 2026-12-03 19:22:49 UTC, load average 8.11 ====
+dev__sim__r2_fitted_loss_svc__rose1_svc__unet__s0: threshold mine 0.5 record 0.5; record made again to 0.0e+00 (Dice 0.6809 / 0.6809); marks 0.2227 of real, 0.2381 of its own pictures (label 0.2668), graders 0.1968; at the graders' fraction 0.6918 at 0.6770; best 0.6962 at 0.8375 (7 s)
+==== ended 2026-12-03 19:22:59 UTC, exit 0 ====
+
+==== started 2026-12-03 19:26:39 UTC, load average 8.24 ====
+dev__sim__r2_units_all_svc__rose1_svc__unet__s0: threshold mine 0.45 record 0.45; record made again to 2.9e-05 (Dice 0.6734 / 0.6734); marks 0.2570 of real, 0.2859 of its own pictures (label 0.2880), graders 0.1968; at the graders' fraction 0.6993 at 0.7958; best 0.7013 at 0.8765 (6 s)
+==== ended 2026-12-03 19:26:49 UTC, exit 0 ====
+
+==== started 2026-12-03 19:30:39 UTC, load average 7.63 ====
+dev__sim__r2_sprouts_all_svc__rose1_svc__unet__s0: threshold mine 0.45 record 0.45; record made again to 3.4e-05 (Dice 0.6670 / 0.6670); marks 0.2687 of real, 0.2742 of its own pictures (label 0.2890), graders 0.1968; at the graders' fraction 0.7044 at 0.8115; best 0.7065 at 0.8909 (7 s)
+==== ended 2026-12-03 19:30:49 UTC, exit 0 ====
+
+==== started 2026-12-03 19:34:04 UTC, load average 8.85 ====
+dev__sim__r2_units_loss_svc__giarratano__unet__s0: threshold mine 0.35 record 0.35; record made again to 0.0e+00 (Dice 0.8423 / 0.8423); marks 0.4981 of real, 0.4347 of its own pictures (label 0.4461), graders 0.4150; at the graders' fraction 0.8524 at 0.7503; best 0.8539 at 0.6457 (3 s)
+==== ended 2026-12-03 19:34:09 UTC, exit 0 ====
+
+==== started 2026-12-03 19:37:19 UTC, load average 6.18 ====
+dev__sim__r2_sprouts_loss_svc__giarratano__unet__s0: threshold mine 0.4 record 0.4; record made again to 0.0e+00 (Dice 0.8215 / 0.8215); marks 0.5367 of real, 0.4877 of its own pictures (label 0.4994), graders 0.4150; at the graders' fraction 0.8438 at 0.8557; best 0.8454 at 0.8146 (3 s)
+==== ended 2026-12-03 19:37:24 UTC, exit 0 ====
+
+==== started 2026-12-03 19:40:34 UTC, load average 5.60 ====
+dev__sim__r2_lobules_loss_svc__giarratano__unet__s0: threshold mine 0.4 record 0.4; record made again to 0.0e+00 (Dice 0.8476 / 0.8476); marks 0.4943 of real, 0.4372 of its own pictures (label 0.4498), graders 0.4150; at the graders' fraction 0.8556 at 0.7756; best 0.8577 at 0.6637 (3 s)
+==== ended 2026-12-03 19:40:39 UTC, exit 0 ====
+
+==== started 2026-12-03 19:43:49 UTC, load average 5.02 ====
+dev__sim__r2_fitted_loss_svc__giarratano__unet__s0: threshold mine 0.45 record 0.45; record made again to 0.0e+00 (Dice 0.8236 / 0.8236); marks 0.5138 of real, 0.4778 of its own pictures (label 0.4904), graders 0.4150; at the graders' fraction 0.8384 at 0.8507; best 0.8397 at 0.7990 (3 s)
+==== ended 2026-12-03 19:43:54 UTC, exit 0 ====
+
+==== started 2026-12-03 19:47:04 UTC, load average 4.56 ====
+dev__sim__r2_units_all_svc__giarratano__unet__s0: threshold mine 0.5 record 0.5; record made again to 1.9e-04 (Dice 0.8555 / 0.8555); marks 0.4660 of real, 0.4555 of its own pictures (label 0.4655), graders 0.4150; at the graders' fraction 0.8558 at 0.7756; best 0.8580 at 0.6457 (3 s)
+==== ended 2026-12-03 19:47:09 UTC, exit 0 ====
+
+==== started 2026-12-03 19:50:24 UTC, load average 4.24 ====
+dev__sim__r2_sprouts_all_svc__giarratano__unet__s0: threshold mine 0.5 record 0.5; record made again to 0.0e+00 (Dice 0.8431 / 0.8431); marks 0.4929 of real, 0.5155 of its own pictures (label 0.5225), graders 0.4150; at the graders' fraction 0.8493 at 0.8481; best 0.8525 at 0.7685 (3 s)
+==== ended 2026-12-03 19:50:29 UTC, exit 0 ====
+
+==== started 2026-12-03 19:55:53 UTC, load average 4.62 ====
+dev__sim__r2_sprouts_loss_inner__octa500_3m__unet__s1: threshold mine 0.5 record 0.5; record made again to 7.1e-05 (Dice 0.7680 / 0.7680); marks 0.0434 of real, 0.0517 of its own pictures (label 0.0507), graders 0.0655; at the graders' fraction 0.8343 at 0.0059; best 0.8355 at 0.0080 (26 s)
+==== ended 2026-12-03 19:56:23 UTC, exit 0 ====
+
+==== started 2026-12-03 20:01:28 UTC, load average 5.21 ====
+dev__sim__r2_sprouts_loss_svc__octa500_3m__unet__s1: threshold mine 0.5 record 0.5; record made again to 1.5e-04 (Dice 0.6525 / 0.6525); marks 0.0324 of real, 0.0498 of its own pictures (label 0.0507), graders 0.0655; at the graders' fraction 0.8013 at 0.0015; best 0.8059 at 0.0022 (25 s)
+==== ended 2026-12-03 20:01:58 UTC, exit 0 ====
+
+==== started 2026-12-03 20:06:08 UTC, load average 7.09 ====
+dev__sim__r2_lobules_loss_inner__octa500_3m__unet__s1: threshold mine 0.5 record 0.5; record made again to 0.0e+00 (Dice 0.7533 / 0.7533); marks 0.0417 of real, 0.0519 of its own pictures (label 0.0507), graders 0.0655; at the graders' fraction 0.8266 at 0.0034; best 0.8283 at 0.0046 (23 s)
+==== ended 2026-12-03 20:06:33 UTC, exit 0 ====
+
+==== started 2026-12-03 20:10:48 UTC, load average 5.33 ====
+dev__sim__r2_fitted_loss_inner__octa500_3m__unet__s1: threshold mine 0.5 record 0.5; record made again to 1.3e-04 (Dice 0.7595 / 0.7595); marks 0.0426 of real, 0.0520 of its own pictures (label 0.0507), graders 0.0655; at the graders' fraction 0.8281 at 0.0041; best 0.8297 at 0.0056 (23 s)
+==== ended 2026-12-03 20:11:13 UTC, exit 0 ====
+
+==== started 2026-12-03 20:15:23 UTC, load average 7.72 ====
+dev__sim__r2_units_all_inner__octa500_3m__unet__s1: threshold mine 0.5 record 0.5; record made again to 1.2e-04 (Dice 0.8049 / 0.8049); marks 0.0490 of real, 0.0546 of its own pictures (label 0.0507), graders 0.0655; at the graders' fraction 0.8384 at 0.0129; best 0.8390 at 0.0166 (22 s)
+==== ended 2026-12-03 20:15:48 UTC, exit 0 ====
+
+==== started 2026-12-03 20:19:53 UTC, load average 4.77 ====
+dev__sim__r2_sprouts_all_inner__octa500_3m__unet__s1: threshold mine 0.5 record 0.5; record made again to 9.8e-05 (Dice 0.8116 / 0.8116); marks 0.0503 of real, 0.0520 of its own pictures (label 0.0507), graders 0.0655; at the graders' fraction 0.8372 at 0.0173; best 0.8382 at 0.0256 (20 s)
+==== ended 2026-12-03 20:20:18 UTC, exit 0 ====
+
+==== started 2026-12-03 20:24:23 UTC, load average 9.52 ====
+dev__sim__r2_units_loss_inner_large2__octa500_3m__unet__s1: threshold mine 0.5 record 0.5; record made again to 8.4e-05 (Dice 0.8583 / 0.8583); marks 0.0564 of real, 0.0675 of its own pictures (label 0.0666), graders 0.0655; at the graders' fraction 0.8659 at 0.0718; best 0.8666 at 0.1053 (22 s)
+==== ended 2026-12-03 20:24:48 UTC, exit 0 ====
+
+==== started 2026-12-03 20:31:34 UTC, load average 6.07 ====
+==== ended 2026-12-03 20:31:39 UTC, exit 0 ====
+
+==== started 2026-12-03 20:35:29 UTC, load average 8.15 ====
+dev__sim__r2_units_loss_dvc__rose1_dvc__unet__s0: threshold mine 0.95 record 0.95; record made again to 2.4e-03 (cl-F1@3 0.6557 / 0.6558); largest output 1.000; best tried 0.673 at 0.98; at the graders' fraction 0.664 at 0.9618 (33 s)
+==== ended 2026-12-03 20:36:04 UTC, exit 0 ====
+
+==== started 2026-12-03 20:39:54 UTC, load average 8.14 ====
+dev__sim__r2_sprouts_loss_dvc__rose1_dvc__unet__s0: threshold mine 0.95 record 0.95; record made again to 3.6e-04 (cl-F1@3 0.6604 / 0.6604); largest output 1.000; best tried 0.729 at 0.995; at the graders' fraction 0.719 at 0.9884 (36 s)
+==== ended 2026-12-03 20:40:34 UTC, exit 0 ====
+
+==== started 2026-12-03 20:44:24 UTC, load average 6.91 ====
+dev__sim__r2_lobules_loss_dvc__rose1_dvc__unet__s0: threshold mine 0.95 record 0.95; record made again to 0.0e+00 (cl-F1@3 0.6478 / 0.6478); largest output 1.000; best tried 0.741 at 0.995; at the graders' fraction 0.719 at 0.9856 (35 s)
+==== ended 2026-12-03 20:45:04 UTC, exit 0 ====
+
+==== started 2026-12-03 20:48:49 UTC, load average 8.02 ====
+dev__sim__r2_fitted_loss_dvc__rose1_dvc__unet__s0: threshold mine 0.95 record 0.95; record made again to 2.1e-04 (cl-F1@3 0.6201 / 0.6201); largest output 1.000; best tried 0.738 at 0.998; at the graders' fraction 0.722 at 0.9944 (35 s)
+==== ended 2026-12-03 20:49:29 UTC, exit 0 ====
+
+==== started 2026-12-03 20:53:19 UTC, load average 6.87 ====
+dev__sim__r2_units_loss_svc__rose1_svc__unet__s1: threshold mine 0.5 record 0.5; record made again to 1.6e-05 (Dice 0.6726 / 0.6726); marks 0.2402 of real, 0.2737 of its own pictures (label 0.2827), graders 0.1968; at the graders' fraction 0.6921 at 0.7231; best 0.6952 at 0.8115 (6 s)
+==== ended 2026-12-03 20:53:29 UTC, exit 0 ====
+
+==== started 2026-12-03 20:57:15 UTC, load average 8.13 ====
+dev__sim__r2_sprouts_loss_svc__rose1_svc__unet__s1: threshold mine 0.45 record 0.45; record made again to 3.1e-05 (Dice 0.6687 / 0.6687); marks 0.2403 of real, 0.2690 of its own pictures (label 0.2807), graders 0.1968; at the graders' fraction 0.6914 at 0.6637; best 0.6976 at 0.7892 (7 s)
+==== ended 2026-12-03 20:57:25 UTC, exit 0 ====
+
+==== started 2026-12-03 21:01:10 UTC, load average 7.81 ====
+dev__sim__r2_lobules_loss_svc__rose1_svc__unet__s1: threshold mine 0.5 record 0.5; record made again to 3.8e-05 (Dice 0.6874 / 0.6874); marks 0.2145 of real, 0.2319 of its own pictures (label 0.2578), graders 0.1968; at the graders' fraction 0.6949 at 0.6130; best 0.6987 at 0.7577 (7 s)
+==== ended 2026-12-03 21:01:20 UTC, exit 0 ====
+
+==== started 2026-12-03 21:05:05 UTC, load average 8.13 ====
+dev__sim__r2_fitted_loss_svc__rose1_svc__unet__s1: threshold mine 0.5 record 0.5; record made again to 3.2e-05 (Dice 0.6783 / 0.6783); marks 0.2258 of real, 0.2408 of its own pictures (label 0.2668), graders 0.1968; at the graders' fraction 0.6912 at 0.6942; best 0.6956 at 0.8235 (7 s)
+==== ended 2026-12-03 21:05:15 UTC, exit 0 ====
+
+==== started 2026-12-03 21:09:00 UTC, load average 7.99 ====
+dev__sim__r2_units_all_svc__rose1_svc__unet__s1: threshold mine 0.45 record 0.45; record made again to 1.7e-05 (Dice 0.6723 / 0.6723); marks 0.2572 of real, 0.2871 of its own pictures (label 0.2880), graders 0.1968; at the graders' fraction 0.6976 at 0.8022; best 0.6996 at 0.8699 (7 s)
+==== ended 2026-12-03 21:09:10 UTC, exit 0 ====
+
+==== started 2026-12-03 21:12:55 UTC, load average 8.65 ====
+dev__sim__r2_sprouts_all_svc__rose1_svc__unet__s1: threshold mine 0.45 record 0.45; record made again to 1.6e-05 (Dice 0.6666 / 0.6666); marks 0.2680 of real, 0.2789 of its own pictures (label 0.2890), graders 0.1968; at the graders' fraction 0.7043 at 0.8115; best 0.7061 at 0.8676 (6 s)
+==== ended 2026-12-03 21:13:05 UTC, exit 0 ====
+
+==== started 2026-12-03 21:16:20 UTC, load average 10.22 ====
+dev__sim__r2_units_loss_svc__giarratano__unet__s1: threshold mine 0.35 record 0.35; record made again to 0.0e+00 (Dice 0.8400 / 0.8400); marks 0.4970 of real, 0.4319 of its own pictures (label 0.4461), graders 0.4150; at the graders' fraction 0.8513 at 0.7389; best 0.8524 at 0.6770 (3 s)
+==== ended 2026-12-03 21:16:25 UTC, exit 0 ====
+
+==== started 2026-12-03 21:19:40 UTC, load average 9.71 ====
+dev__sim__r2_sprouts_loss_svc__giarratano__unet__s1: threshold mine 0.4 record 0.4; record made again to 0.0e+00 (Dice 0.8206 / 0.8206); marks 0.5373 of real, 0.4881 of its own pictures (label 0.4994), graders 0.4150; at the graders' fraction 0.8447 at 0.8532; best 0.8460 at 0.8085 (3 s)
+==== ended 2026-12-03 21:19:45 UTC, exit 0 ====
+
+==== started 2026-12-03 21:23:05 UTC, load average 9.78 ====
+dev__sim__r2_lobules_loss_svc__giarratano__unet__s1: threshold mine 0.35 record 0.35; record made again to 0.0e+00 (Dice 0.8416 / 0.8416); marks 0.5050 of real, 0.4411 of its own pictures (label 0.4498), graders 0.4150; at the graders' fraction 0.8540 at 0.7824; best 0.8553 at 0.7109 (3 s)
+==== ended 2026-12-03 21:23:10 UTC, exit 0 ====
+
+==== started 2026-12-03 21:26:30 UTC, load average 7.68 ====
+dev__sim__r2_fitted_loss_svc__giarratano__unet__s1: threshold mine 0.5 record 0.5; record made again to 0.0e+00 (Dice 0.8331 / 0.8331); marks 0.4982 of real, 0.4780 of its own pictures (label 0.4904), graders 0.4150; at the graders' fraction 0.8413 at 0.8402; best 0.8428 at 0.7756 (3 s)
+==== ended 2026-12-03 21:26:35 UTC, exit 0 ====
+
+==== started 2026-12-03 21:29:50 UTC, load average 8.31 ====
+dev__sim__r2_units_all_svc__giarratano__unet__s1: threshold mine 0.45 record 0.45; record made again to 0.0e+00 (Dice 0.8538 / 0.8538); marks 0.4673 of real, 0.4578 of its own pictures (label 0.4655), graders 0.4150; at the graders' fraction 0.8553 at 0.7465; best 0.8569 at 0.6548 (3 s)
+==== ended 2026-12-03 21:29:55 UTC, exit 0 ====
+
+==== started 2026-12-03 21:33:10 UTC, load average 8.32 ====
+dev__sim__r2_sprouts_all_svc__giarratano__unet__s1: threshold mine 0.45 record 0.45; record made again to 0.0e+00 (Dice 0.8391 / 0.8391); marks 0.5043 of real, 0.5176 of its own pictures (label 0.5225), graders 0.4150; at the graders' fraction 0.8490 at 0.8507; best 0.8509 at 0.7685 (3 s)
+==== ended 2026-12-03 21:33:15 UTC, exit 0 ====
+
+==== started 2026-12-03 21:37:21 UTC, load average 7.79 ====
+dev__sim__r2_lobules_loss_svc__octa500_3m__unet__s0: threshold mine 0.5 record 0.5; record made again to 1.9e-04 (Dice 0.5936 / 0.5936); marks 0.0280 of real, 0.0510 of its own pictures (label 0.0507), graders 0.0655; at the graders' fraction 0.7774 at 0.0012; best 0.7868 at 0.0022 (20 s)
+==== ended 2026-12-03 21:37:46 UTC, exit 0 ====
+
+==== started 2026-12-03 21:41:51 UTC, load average 9.61 ====
+dev__sim__r2_fitted_loss_svc__octa500_3m__unet__s0: threshold mine 0.5 record 0.5; record made again to 1.5e-04 (Dice 0.6185 / 0.6185); marks 0.0298 of real, 0.0508 of its own pictures (label 0.0507), graders 0.0655; at the graders' fraction 0.7858 at 0.0013; best 0.7926 at 0.0022 (21 s)
+==== ended 2026-12-03 21:42:16 UTC, exit 0 ====
+
+==== started 2026-12-03 21:46:16 UTC, load average 9.31 ====
+dev__sim__r2_units_all_svc__octa500_3m__unet__s0: threshold mine 0.5 record 0.5; record made again to 0.0e+00 (Dice 0.7021 / 0.7021); marks 0.0366 of real, 0.0518 of its own pictures (label 0.0507), graders 0.0655; at the graders' fraction 0.8078 at 0.0025; best 0.8119 at 0.0039 (24 s)
+==== ended 2026-12-03 21:46:41 UTC, exit 0 ====
+
+==== started 2026-12-03 21:50:41 UTC, load average 8.55 ====
+dev__sim__r2_lobules_loss_svc__octa500_3m__unet__s1: threshold mine 0.5 record 0.5; record made again to 1.4e-04 (Dice 0.6519 / 0.6519); marks 0.0323 of real, 0.0506 of its own pictures (label 0.0507), graders 0.0655; at the graders' fraction 0.7994 at 0.0016; best 0.8041 at 0.0022 (24 s)
+==== ended 2026-12-03 21:51:11 UTC, exit 0 ====
+
+==== started 2026-12-03 21:55:26 UTC, load average 7.67 ====
+dev__sim__r2_fitted_loss_svc__octa500_3m__unet__s1: threshold mine 0.5 record 0.5; record made again to 1.5e-04 (Dice 0.6171 / 0.6171); marks 0.0298 of real, 0.0507 of its own pictures (label 0.0507), graders 0.0655; at the graders' fraction 0.7965 at 0.0015; best 0.8012 at 0.0021 (22 s)
+==== ended 2026-12-03 21:55:51 UTC, exit 0 ====
+
+==== started 2026-12-03 22:00:16 UTC, load average 7.09 ====
+dev__sim__r2_units_all_svc__octa500_3m__unet__s1: threshold mine 0.5 record 0.5; record made again to 1.4e-04 (Dice 0.7126 / 0.7126); marks 0.0376 of real, 0.0518 of its own pictures (label 0.0507), graders 0.0655; at the graders' fraction 0.8108 at 0.0025; best 0.8135 at 0.0036 (23 s)
+==== ended 2026-12-03 22:00:41 UTC, exit 0 ====

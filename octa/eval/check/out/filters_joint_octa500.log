@@ -1,0 +1,2 @@
+octa500_3m/adaptive_threshold  training Dice 0.7942 -> 0.8142; test Dice 0.8003 -> 0.8133 (+0.0130, better on 39 of 50); clDice 0.820 -> 0.829; joint: {'sigma_pre': 0.5, 'sigma_win': 8.0} cut 0.9 min 40  [75 s]
+octa500_3m/vesselness          training Dice 0.7901 -> 0.8104; test Dice 0.7939 -> 0.8105 (+0.0167, better on 39 of 50); clDice 0.839 -> 0.844; joint: {'sigmas': [1.0, 2.0, 3.0], 'beta': 1.0, 'c_rel': 0.5} cut 0.3 min 20  [181 s]

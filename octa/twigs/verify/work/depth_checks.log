@@ -1,0 +1,45 @@
+=== lobules 6003
+   drawn_length_mm                              as delivered: 65.4 | T6@20: 66.4 | T6+T3@20: 66.4
+   centre_below_ipl_inl_share                   as delivered: 0 | T6@20: 0 | T6+T3@20: 0.08261
+   wall_within_6um_of_inl_opl_or_below_share    as delivered: 0 | T6@20: 0 | T6+T3@20: 0.008585
+   wall_below_inl_opl_share                     as delivered: 0 | T6@20: 0 | T6+T3@20: 0.008411
+   wall_below_inl_opl_mm                        as delivered: 0 | T6@20: 0 | T6+T3@20: 0.5585
+   kept_15_centre_below_ipl_inl_mm              as delivered: 0 | T6@20: 0 | T6+T3@20: 1.518
+   artery_vein_crossings_all_drawn              as delivered: 70 | T6@20: 85 | T6+T3@20: 85
+   of_them_lumens_overlap_in_depth              as delivered: 0 | T6@20: 3 | T6+T3@20: 3
+=== fitted 6002
+   drawn_length_mm                              as delivered: 62.4 | T6@20: 63.44 | T6+T3@20: 63.44
+   centre_below_ipl_inl_share                   as delivered: 0 | T6@20: 0 | T6+T3@20: 0.01617
+   wall_within_6um_of_inl_opl_or_below_share    as delivered: 0 | T6@20: 0 | T6+T3@20: 0
+   wall_below_inl_opl_share                     as delivered: 0 | T6@20: 0 | T6+T3@20: 0
+   wall_below_inl_opl_mm                        as delivered: 0 | T6@20: 0 | T6+T3@20: 0
+   kept_15_centre_below_ipl_inl_mm              as delivered: 0 | T6@20: 0 | T6+T3@20: 0.1637
+   artery_vein_crossings_all_drawn              as delivered: 68 | T6@20: 71 | T6+T3@20: 71
+   of_them_lumens_overlap_in_depth              as delivered: 0 | T6@20: 2 | T6+T3@20: 2
+=== sprouts 6001
+   drawn_length_mm                              as delivered: 66.89 | T6@20: 68.07 | T6+T3@20: 68.07
+   centre_below_ipl_inl_share                   as delivered: 0 | T6@20: 0 | T6+T3@20: 0.1298
+   wall_within_6um_of_inl_opl_or_below_share    as delivered: 0 | T6@20: 0 | T6+T3@20: 0
+   wall_below_inl_opl_share                     as delivered: 0 | T6@20: 0 | T6+T3@20: 0
+   wall_below_inl_opl_mm                        as delivered: 0 | T6@20: 0 | T6+T3@20: 0
+   kept_15_centre_below_ipl_inl_mm              as delivered: 0 | T6@20: 0 | T6+T3@20: 3.194
+   artery_vein_crossings_all_drawn              as delivered: 72 | T6@20: 84 | T6+T3@20: 84
+   of_them_lumens_overlap_in_depth              as delivered: 0 | T6@20: 3 | T6+T3@20: 6
+=== lobules 6001
+   drawn_length_mm                              as delivered: 66.89 | T6@20: 68.07 | T6+T3@20: 68.07
+   centre_below_ipl_inl_share                   as delivered: 0 | T6@20: 0 | T6+T3@20: 0.1172
+   wall_within_6um_of_inl_opl_or_below_share    as delivered: 0 | T6@20: 0 | T6+T3@20: 0
+   wall_below_inl_opl_share                     as delivered: 0 | T6@20: 0 | T6+T3@20: 0
+   wall_below_inl_opl_mm                        as delivered: 0 | T6@20: 0 | T6+T3@20: 0
+   kept_15_centre_below_ipl_inl_mm              as delivered: 0 | T6@20: 0 | T6+T3@20: 2.86
+   artery_vein_crossings_all_drawn              as delivered: 72 | T6@20: 84 | T6+T3@20: 84
+   of_them_lumens_overlap_in_depth              as delivered: 0 | T6@20: 3 | T6+T3@20: 6
+=== fitted 6001
+   drawn_length_mm                              as delivered: 66.89 | T6@20: 68.07 | T6+T3@20: 68.07
+   centre_below_ipl_inl_share                   as delivered: 0 | T6@20: 0 | T6+T3@20: 0.002438
+   wall_within_6um_of_inl_opl_or_below_share    as delivered: 0 | T6@20: 0 | T6+T3@20: 0
+   wall_below_inl_opl_share                     as delivered: 0 | T6@20: 0 | T6+T3@20: 0
+   wall_below_inl_opl_mm                        as delivered: 0 | T6@20: 0 | T6+T3@20: 0
+   kept_15_centre_below_ipl_inl_mm              as delivered: 0 | T6@20: 0 | T6+T3@20: 0.05718
+   artery_vein_crossings_all_drawn              as delivered: 72 | T6@20: 84 | T6+T3@20: 84
+   of_them_lumens_overlap_in_depth              as delivered: 0 | T6@20: 3 | T6+T3@20: 3

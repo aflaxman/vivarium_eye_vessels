@@ -1,0 +1,235 @@
+{
+ "what": "slabs as pictures of 320 x 320 pixels, binarised by Otsu's threshold after a Gaussian of 0.5 pixel; direction in windows of 150 um",
+ "pictures": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/fitted/networks/6001_fovea3mm,/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/fitted/networks/6002_fovea3mm,/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/fitted/networks/6003_fovea3mm,/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/fitted/networks/6004_fovea3mm,/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/fitted/networks/6005_fovea3mm,/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/fitted/networks/6006_fovea3mm,/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/fitted/networks/6007_fovea3mm,/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/fitted/networks/6008_fovea3mm",
+ "loss": 0.6,
+ "superficial": {
+  "vessel_fraction": {
+   "mean": 0.308455810546875,
+   "sd": 0.036123810652026515,
+   "n": 8
+  },
+  "skeleton_mm_per_mm2": {
+   "mean": 15.374682205545488,
+   "sd": 2.0754731579569143,
+   "n": 8
+  },
+  "mean_width_um": {
+   "mean": 20.111374784265234,
+   "sd": 0.44328134193030094,
+   "n": 8
+  },
+  "loops_per_mm2": {
+   "mean": 21.09722222222222,
+   "sd": 9.654596151670553,
+   "n": 8
+  },
+  "share_of_background_in_loops": {
+   "mean": 0.41818489888698374,
+   "sd": 0.19816687055412685,
+   "n": 8
+  },
+  "junctions_per_mm2": {
+   "mean": 90.84722222222221,
+   "sd": 15.078594252437115,
+   "n": 8
+  },
+  "free_ends_per_mm2": {
+   "mean": 131.51388888888889,
+   "sd": 10.489550576468767,
+   "n": 8
+  },
+  "free_end_share_of_length": {
+   "mean": 0.3818777674359889,
+   "sd": 0.0297770923792264,
+   "n": 8
+  },
+  "order_whole": {
+   "mean": 0.047102883824200144,
+   "sd": 0.013057967813109028,
+   "n": 8
+  },
+  "loop_area_um2": {
+   "mean": 13384.255163759051,
+   "median": 1933.59375,
+   "p10": 263.671875,
+   "p90": 29021.484375000004,
+   "cv": 4.631776305953162,
+   "n": 1519
+  },
+  "loop_elongation_400": {
+   "mean": 2.024965656166081,
+   "median": 1.8090680674665818,
+   "p90": 2.983142254117126,
+   "share_over_2": 0.3988533988533989,
+   "n": 1221
+  },
+  "loop_compactness_400": {
+   "mean": 0.6017628127779261
+  },
+  "branch_length_between_um": {
+   "mean": 83.63827469892138,
+   "median": 71.03263248794788,
+   "p90": 140.78512908224548,
+   "n": 7835
+  },
+  "thin_branch_length_um": {
+   "mean": 84.35441946014795,
+   "median": 73.07299892949806,
+   "p90": 140.37010132277697,
+   "n": 5163
+  },
+  "tortuosity_40": {
+   "mean": 1.256904236128299,
+   "median": 1.0650836903789334,
+   "p90": 1.2423184349155385,
+   "n": 4703
+  },
+  "junction_degree": {
+   "share_3": 0.687509555113897,
+   "share_4_or_more": 0.31172603577434643,
+   "n": 6541
+  },
+  "angle_largest_deg": {
+   "mean": 151.00376604379443,
+   "median": 148.82205463573135,
+   "p10": 130.64059215565516,
+   "p90": 172.47149891603948
+  },
+  "angle_smallest_deg": {
+   "mean": 90.19549554962695,
+   "median": 92.52082790771027,
+   "p10": 70.61548432064197,
+   "p90": 108.43494882292161
+  },
+  "order_windows": {
+   "mean": 0.273735751281615,
+   "median": 0.23863353633310136,
+   "p90": 0.5062561428873517,
+   "n": 3135
+  },
+  "density_windows_mm_per_mm2": {
+   "mean": 15.374682205545492,
+   "cv": 0.43439582971901036,
+   "n": 3200
+  },
+  "loop_alignment": {
+   "mean": 0.23186018375921463,
+   "sd": 0.08091760008560725
+  }
+ },
+ "deep": {
+  "vessel_fraction": {
+   "mean": 0.33471923828125,
+   "sd": 0.02251574481982527,
+   "n": 8
+  },
+  "skeleton_mm_per_mm2": {
+   "mean": 17.42271764906139,
+   "sd": 1.4333097059964042,
+   "n": 8
+  },
+  "mean_width_um": {
+   "mean": 19.235670870941014,
+   "sd": 0.35640495330024724,
+   "n": 8
+  },
+  "loops_per_mm2": {
+   "mean": 30.013888888888886,
+   "sd": 11.187713374749801,
+   "n": 8
+  },
+  "share_of_background_in_loops": {
+   "mean": 0.22388032031156269,
+   "sd": 0.19503410995051462,
+   "n": 8
+  },
+  "junctions_per_mm2": {
+   "mean": 108.58333333333333,
+   "sd": 11.94221555431315,
+   "n": 8
+  },
+  "free_ends_per_mm2": {
+   "mean": 141.875,
+   "sd": 10.843789469633228,
+   "n": 8
+  },
+  "free_end_share_of_length": {
+   "mean": 0.40569346741958556,
+   "sd": 0.06185593038160299,
+   "n": 8
+  },
+  "order_whole": {
+   "mean": 0.01748875403280079,
+   "sd": 0.0060902283692160905,
+   "n": 8
+  },
+  "loop_area_um2": {
+   "mean": 4841.83393105044,
+   "median": 1142.578125,
+   "p10": 175.78125,
+   "p90": 8613.28125,
+   "cv": 4.705537183759123,
+   "n": 2161
+  },
+  "loop_elongation_400": {
+   "mean": 1.8373909294196376,
+   "median": 1.6874240681598145,
+   "p90": 2.6099550935509273,
+   "share_over_2": 0.3047965998785671,
+   "n": 1647
+  },
+  "loop_compactness_400": {
+   "mean": 0.6783853145803445
+  },
+  "branch_length_between_um": {
+   "mean": 75.12197883305335,
+   "median": 67.3773975727532,
+   "p90": 119.58819975407381,
+   "n": 9563
+  },
+  "thin_branch_length_um": {
+   "mean": 78.65156889989947,
+   "median": 70.76497678539239,
+   "p90": 125.10585696215603,
+   "n": 7406
+  },
+  "tortuosity_40": {
+   "mean": 1.2560470663268495,
+   "median": 1.0744844070097326,
+   "p90": 1.329607958125291,
+   "n": 6777
+  },
+  "junction_degree": {
+   "share_3": 0.6560501407009466,
+   "share_4_or_more": 0.3426707597851113,
+   "n": 7818
+  },
+  "angle_largest_deg": {
+   "mean": 149.50479878823944,
+   "median": 146.30993247402023,
+   "p10": 129.80557109226493,
+   "p90": 171.6600239342765
+  },
+  "angle_smallest_deg": {
+   "mean": 91.5134114094883,
+   "median": 93.57633437499736,
+   "p10": 69.52772048025811,
+   "p90": 108.43494882292201
+  },
+  "order_windows": {
+   "mean": 0.21368152528093595,
+   "median": 0.1872972845041817,
+   "p90": 0.3783989077368445,
+   "n": 3089
+  },
+  "density_windows_mm_per_mm2": {
+   "mean": 17.422717649061394,
+   "cv": 0.41135538785370734,
+   "n": 3200
+  },
+  "loop_alignment": {
+   "mean": 0.0662464643562245,
+   "sd": 0.07242623471641749
+  }
+ }
+}

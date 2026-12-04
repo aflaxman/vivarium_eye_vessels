@@ -1,0 +1,20 @@
+86affe8 2026-12-04 02:42 Name the entry weighted to the lumens of Mo et al. without a pronoun
+9906f30 2026-12-03 21:06 Give the rule for the label sets as the rule of the project
+948919b 2026-12-03 21:05 Document the OCTA instrument as far as it is built
+cb06d03 2026-12-03 19:24 Hold what the scene, the layer file and the randomiser hand the acquisition
+2af563e 2026-12-03 18:49 Merge acquire.py of the OCTA instrument into the instrument branch
+951fa13 2026-12-03 18:43 Add the core of the OCTA acquisition: beam, looks, speckle, projection, display
+fb39a18 2026-12-03 16:27 Say in the scene and in the randomiser what each hands the other
+812601c 2026-12-03 16:21 Hold what the scene and the randomiser hand the acquisition
+100ab31 2026-12-03 15:56 Merge scene.py of the OCTA instrument into the instrument branch
+2b002c8 2026-12-03 15:56 Merge randomise.py of the OCTA instrument into the instrument branch
+f03389d 2026-12-03 15:48 Measure the memory of a scene only where the system keeps its peak
+783855c 2026-12-03 15:43 Add the scene of the OCTA instrument
+706d24a 2026-12-03 15:21 Add the randomiser of the OCTA instrument: the settings of a scan and the scan of a seed
+576ecb8 2026-12-03 13:48 Fit the measures, the presets, the surfaces and the raster to each other
+a65a509 2026-12-03 12:54 Merge raster.py of the OCTA instrument into the instrument branch
+77712ac 2026-12-03 12:54 Merge presets.py and surfaces.py of the OCTA instrument into the instrument branch
+65706f4 2026-12-03 12:54 Merge octa_measures.py, the measures of an OCTA picture, into the instrument branch
+43fee97 2026-12-03 12:45 Add the raster of the OCTA instrument: lumen by depth cell, lines and strokes
+00f8db0 2026-12-03 12:06 Add the measures of an OCTA picture, one code for real and rendered ones
+ba364a5 2026-12-03 11:45 Add the presets and the surfaces of the OCTA instrument model

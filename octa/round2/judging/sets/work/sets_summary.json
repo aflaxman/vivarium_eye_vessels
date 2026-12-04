@@ -1,0 +1,236 @@
+[
+ {
+  "name": "r2_fitted_all_dvc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/sets/r2_fitted_all_dvc",
+  "slab": "dvc",
+  "form": "all",
+  "images": 96,
+  "label_fractions": "thin 0.0259 (lines 3.33 mm/mm2; grown by one pixel 0.0733)",
+  "passes_the_harness_check": true
+ },
+ {
+  "name": "r2_fitted_all_inner",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/sets/r2_fitted_all_inner",
+  "slab": "inner_retina",
+  "form": "all",
+  "images": 96,
+  "label_fractions": "large 0.0608 (skeleton 2.72 mm/mm2, stroke 2.26 px)",
+  "passes_the_harness_check": true
+ },
+ {
+  "name": "r2_fitted_all_svc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/sets/r2_fitted_all_svc",
+  "slab": "svc",
+  "form": "all",
+  "images": 96,
+  "label_fractions": "all 0.5172 (skeleton 34.41 mm/mm2, stroke 1.53 px); large 0.0607 (skeleton 2.72 mm/mm2, stroke 2.26 px); thick 0.2181 (skeleton 7.31 mm/mm2, stroke 3.02 px); thin 0.1465 (lines 16.87 mm/mm2; thick or thin 0.2871)",
+  "passes_the_harness_check": true
+ },
+ {
+  "name": "r2_fitted_loss_dvc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/sets/r2_fitted_loss_dvc",
+  "slab": "dvc",
+  "form": "loss",
+  "images": 96,
+  "label_fractions": "thin 0.0227 (lines 2.86 mm/mm2; grown by one pixel 0.0689)",
+  "passes_the_harness_check": true
+ },
+ {
+  "name": "r2_fitted_loss_inner",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/sets/r2_fitted_loss_inner",
+  "slab": "inner_retina",
+  "form": "loss",
+  "images": 96,
+  "label_fractions": "large 0.0608 (skeleton 2.72 mm/mm2, stroke 2.26 px)",
+  "passes_the_harness_check": true
+ },
+ {
+  "name": "r2_fitted_loss_svc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/sets/r2_fitted_loss_svc",
+  "slab": "svc",
+  "form": "loss",
+  "images": 96,
+  "label_fractions": "all 0.4997 (skeleton 32.78 mm/mm2, stroke 1.55 px); large 0.0607 (skeleton 2.72 mm/mm2, stroke 2.26 px); thick 0.2130 (skeleton 7.29 mm/mm2, stroke 2.96 px); thin 0.1483 (lines 17.13 mm/mm2; thick or thin 0.2862)",
+  "passes_the_harness_check": true
+ },
+ {
+  "name": "r2_lobules_all_dvc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/sets/r2_lobules_all_dvc",
+  "slab": "dvc",
+  "form": "all",
+  "images": 96,
+  "label_fractions": "thin 0.0238 (lines 3.04 mm/mm2; grown by one pixel 0.0692)",
+  "passes_the_harness_check": true
+ },
+ {
+  "name": "r2_lobules_all_inner",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/sets/r2_lobules_all_inner",
+  "slab": "inner_retina",
+  "form": "all",
+  "images": 96,
+  "label_fractions": "large 0.0608 (skeleton 2.72 mm/mm2, stroke 2.27 px)",
+  "passes_the_harness_check": true
+ },
+ {
+  "name": "r2_lobules_all_svc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/sets/r2_lobules_all_svc",
+  "slab": "svc",
+  "form": "all",
+  "images": 96,
+  "label_fractions": "all 0.4756 (skeleton 28.84 mm/mm2, stroke 1.67 px); large 0.0607 (skeleton 2.72 mm/mm2, stroke 2.26 px); thick 0.2168 (skeleton 7.18 mm/mm2, stroke 3.06 px); thin 0.1372 (lines 16.59 mm/mm2; thick or thin 0.2814)",
+  "passes_the_harness_check": true
+ },
+ {
+  "name": "r2_lobules_loss_dvc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/sets/r2_lobules_loss_dvc",
+  "slab": "dvc",
+  "form": "loss",
+  "images": 96,
+  "label_fractions": "thin 0.0211 (lines 2.65 mm/mm2; grown by one pixel 0.0652)",
+  "passes_the_harness_check": true
+ },
+ {
+  "name": "r2_lobules_loss_inner",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/sets/r2_lobules_loss_inner",
+  "slab": "inner_retina",
+  "form": "loss",
+  "images": 96,
+  "label_fractions": "large 0.0608 (skeleton 2.72 mm/mm2, stroke 2.27 px)",
+  "passes_the_harness_check": true
+ },
+ {
+  "name": "r2_lobules_loss_svc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/sets/r2_lobules_loss_svc",
+  "slab": "svc",
+  "form": "loss",
+  "images": 96,
+  "label_fractions": "all 0.4589 (skeleton 27.51 mm/mm2, stroke 1.69 px); large 0.0607 (skeleton 2.72 mm/mm2, stroke 2.26 px); thick 0.2109 (skeleton 7.16 mm/mm2, stroke 2.98 px); thin 0.1376 (lines 16.58 mm/mm2; thick or thin 0.2764)",
+  "passes_the_harness_check": true
+ },
+ {
+  "name": "r2_sprouts_all_dvc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/sets/r2_sprouts_all_dvc",
+  "slab": "dvc",
+  "form": "all",
+  "images": 96,
+  "label_fractions": "thin 0.0270 (lines 3.49 mm/mm2; grown by one pixel 0.0773)",
+  "passes_the_harness_check": true
+ },
+ {
+  "name": "r2_sprouts_all_inner",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/sets/r2_sprouts_all_inner",
+  "slab": "inner_retina",
+  "form": "all",
+  "images": 96,
+  "label_fractions": "large 0.0616 (skeleton 2.74 mm/mm2, stroke 2.27 px)",
+  "passes_the_harness_check": true
+ },
+ {
+  "name": "r2_sprouts_all_svc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/sets/r2_sprouts_all_svc",
+  "slab": "svc",
+  "form": "all",
+  "images": 96,
+  "label_fractions": "all 0.5373 (skeleton 35.16 mm/mm2, stroke 1.55 px); large 0.0608 (skeleton 2.72 mm/mm2, stroke 2.26 px); thick 0.2240 (skeleton 7.38 mm/mm2, stroke 3.08 px); thin 0.1585 (lines 17.82 mm/mm2; thick or thin 0.3085)",
+  "passes_the_harness_check": true
+ },
+ {
+  "name": "r2_sprouts_loss_dvc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/sets/r2_sprouts_loss_dvc",
+  "slab": "dvc",
+  "form": "loss",
+  "images": 96,
+  "label_fractions": "thin 0.0241 (lines 3.06 mm/mm2; grown by one pixel 0.0732)",
+  "passes_the_harness_check": true
+ },
+ {
+  "name": "r2_sprouts_loss_inner",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/sets/r2_sprouts_loss_inner",
+  "slab": "inner_retina",
+  "form": "loss",
+  "images": 96,
+  "label_fractions": "large 0.0616 (skeleton 2.74 mm/mm2, stroke 2.27 px)",
+  "passes_the_harness_check": true
+ },
+ {
+  "name": "r2_sprouts_loss_inner_large2",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/sets/r2_sprouts_loss_inner_large2",
+  "slab": "inner_retina",
+  "form": "loss",
+  "images": 96,
+  "label_fractions": "large 0.0837 (skeleton 3.28 mm/mm2, stroke 2.58 px)",
+  "passes_the_harness_check": true
+ },
+ {
+  "name": "r2_sprouts_loss_svc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/sets/r2_sprouts_loss_svc",
+  "slab": "svc",
+  "form": "loss",
+  "images": 96,
+  "label_fractions": "all 0.5153 (skeleton 33.20 mm/mm2, stroke 1.57 px); large 0.0608 (skeleton 2.72 mm/mm2, stroke 2.26 px); thick 0.2171 (skeleton 7.36 mm/mm2, stroke 2.99 px); thin 0.1567 (lines 17.80 mm/mm2; thick or thin 0.3006)",
+  "passes_the_harness_check": true
+ },
+ {
+  "name": "r2_units_all_dvc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/sets/r2_units_all_dvc",
+  "slab": "dvc",
+  "form": "all",
+  "images": 96,
+  "label_fractions": "thin 0.0236 (lines 3.05 mm/mm2; grown by one pixel 0.0673)",
+  "passes_the_harness_check": true
+ },
+ {
+  "name": "r2_units_all_inner",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/sets/r2_units_all_inner",
+  "slab": "inner_retina",
+  "form": "all",
+  "images": 96,
+  "label_fractions": "large 0.0611 (skeleton 2.73 mm/mm2, stroke 2.27 px)",
+  "passes_the_harness_check": true
+ },
+ {
+  "name": "r2_units_all_svc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/sets/r2_units_all_svc",
+  "slab": "svc",
+  "form": "all",
+  "images": 96,
+  "label_fractions": "all 0.4686 (skeleton 28.59 mm/mm2, stroke 1.66 px); large 0.0611 (skeleton 2.73 mm/mm2, stroke 2.27 px); thick 0.2509 (skeleton 8.46 mm/mm2, stroke 3.01 px); thin 0.1504 (lines 18.17 mm/mm2; thick or thin 0.3143)",
+  "passes_the_harness_check": true
+ },
+ {
+  "name": "r2_units_loss_dvc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/sets/r2_units_loss_dvc",
+  "slab": "dvc",
+  "form": "loss",
+  "images": 96,
+  "label_fractions": "thin 0.0210 (lines 2.68 mm/mm2; grown by one pixel 0.0632)",
+  "passes_the_harness_check": true
+ },
+ {
+  "name": "r2_units_loss_inner",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/sets/r2_units_loss_inner",
+  "slab": "inner_retina",
+  "form": "loss",
+  "images": 96,
+  "label_fractions": "large 0.0611 (skeleton 2.73 mm/mm2, stroke 2.27 px)",
+  "passes_the_harness_check": true
+ },
+ {
+  "name": "r2_units_loss_inner_large2",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/sets/r2_units_loss_inner_large2",
+  "slab": "inner_retina",
+  "form": "loss",
+  "images": 96,
+  "label_fractions": "large 0.0818 (skeleton 3.22 mm/mm2, stroke 2.57 px)",
+  "passes_the_harness_check": true
+ },
+ {
+  "name": "r2_units_loss_svc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/sets/r2_units_loss_svc",
+  "slab": "svc",
+  "form": "loss",
+  "images": 96,
+  "label_fractions": "all 0.4487 (skeleton 27.00 mm/mm2, stroke 1.68 px); large 0.0611 (skeleton 2.73 mm/mm2, stroke 2.27 px); thick 0.2450 (skeleton 8.43 mm/mm2, stroke 2.95 px); thin 0.1497 (lines 18.14 mm/mm2; thick or thin 0.3084)",
+  "passes_the_harness_check": true
+ }
+]

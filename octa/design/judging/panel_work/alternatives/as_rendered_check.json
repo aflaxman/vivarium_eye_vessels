@@ -1,0 +1,3523 @@
+{
+ "constant": {
+  "file_bytes": [
+   "370455"
+  ],
+  "width": [
+   "608"
+  ],
+  "height": [
+   "608"
+  ],
+  "mode": [
+   "L"
+  ],
+  "bit_depth": [
+   "8"
+  ],
+  "colour_type": [
+   "0"
+  ],
+  "chunks": [
+   "IDAT+IEND+IHDR"
+  ],
+  "png_info_keys": [
+   "[]"
+  ]
+ },
+ "other_files": [],
+ "groups": {
+  "compressed_bytes_if_png9": {
+   "Topcon superficial": {
+    "real": [
+     342497.25,
+     1536.0154418169109
+    ],
+    "designs": [
+     303276.1666666667,
+     6339.790938105837
+    ],
+    "standin": [
+     307933.5,
+     2821.5
+    ]
+   },
+   "Topcon deep": {
+    "real": [
+     338671.25,
+     1868.3954178652868
+    ],
+    "designs": [
+     282638.6666666667,
+     6938.187603562058
+    ],
+    "standin": [
+     275617.0,
+     856.0
+    ]
+   },
+   "Zeiss superficial": {
+    "real": [
+     309592.375,
+     4659.577339670949
+    ],
+    "designs": [
+     284348.3333333333,
+     1789.052697814001
+    ],
+    "standin": [
+     287744.5,
+     261.5
+    ]
+   },
+   "Zeiss deep": {
+    "real": [
+     268932.625,
+     6560.551671496461
+    ],
+    "designs": [
+     268147.5,
+     3154.9781694965814
+    ],
+    "standin": [
+     265892.5,
+     575.5
+    ]
+   },
+   "all all": {
+    "real": [
+     314923.375,
+     29742.44248623295
+    ],
+    "designs": [
+     284602.6666666667,
+     13461.798606509541
+    ],
+    "standin": [
+     284296.875,
+     15761.74632962271
+    ]
+   }
+  },
+  "mean": {
+   "Topcon superficial": {
+    "real": [
+     73.50949037504328,
+     2.862406285956451
+    ],
+    "designs": [
+     46.632561371046855,
+     3.803463009256864
+    ],
+    "standin": [
+     49.399895580851805,
+     2.7472975458795013
+    ]
+   },
+   "Topcon deep": {
+    "real": [
+     82.01816074867989,
+     3.2903498712978494
+    ],
+    "designs": [
+     35.05149766634926,
+     2.7188011828239067
+    ],
+    "standin": [
+     36.371308810162745,
+     0.04605398415858631
+    ]
+   },
+   "Zeiss superficial": {
+    "real": [
+     55.40128096054796,
+     2.6221167040109545
+    ],
+    "designs": [
+     37.120574359418285,
+     1.8479265754705707
+    ],
+    "standin": [
+     38.74277857730263,
+     1.2554955310768712
+    ]
+   },
+   "Zeiss deep": {
+    "real": [
+     29.688305799320467,
+     2.227258216928287
+    ],
+    "designs": [
+     27.617981915108498,
+     1.1348041206256918
+    ],
+    "standin": [
+     28.088634543801938,
+     0.1383445507271457
+    ]
+   },
+   "all all": {
+    "real": [
+     60.1543094708979,
+     20.236189467214103
+    ],
+    "designs": [
+     36.605653827980724,
+     7.2553168361914295
+    ],
+    "standin": [
+     38.150654378029785,
+     7.7532497302621115
+    ]
+   }
+  },
+  "median": {
+   "Topcon superficial": {
+    "real": [
+     63.25,
+     3.3819373146171707
+    ],
+    "designs": [
+     28.166666666666668,
+     1.950783318453271
+    ],
+    "standin": [
+     32.5,
+     0.5
+    ]
+   },
+   "Topcon deep": {
+    "real": [
+     72.5,
+     4.358898943540674
+    ],
+    "designs": [
+     28.666666666666668,
+     1.8856180831641267
+    ],
+    "standin": [
+     35.5,
+     0.5
+    ]
+   },
+   "Zeiss superficial": {
+    "real": [
+     42.75,
+     3.4550687402713134
+    ],
+    "designs": [
+     22.833333333333332,
+     0.6871842709362768
+    ],
+    "standin": [
+     24.5,
+     0.5
+    ]
+   },
+   "Zeiss deep": {
+    "real": [
+     20.0,
+     2.598076211353316
+    ],
+    "designs": [
+     21.5,
+     0.5
+    ],
+    "standin": [
+     25.0,
+     0.0
+    ]
+   },
+   "all all": {
+    "real": [
+     49.625,
+     20.5118106221757
+    ],
+    "designs": [
+     25.291666666666668,
+     3.46986030778698
+    ],
+    "standin": [
+     29.375,
+     4.768057780690163
+    ]
+   }
+  },
+  "sd": {
+   "Topcon superficial": {
+    "real": [
+     51.65368900737121,
+     1.093901900388069
+    ],
+    "designs": [
+     49.13258954219983,
+     4.41074707267638
+    ],
+    "standin": [
+     50.01085842196807,
+     3.855873949976246
+    ]
+   },
+   "Topcon deep": {
+    "real": [
+     46.2726142071379,
+     1.137094495707678
+    ],
+    "designs": [
+     26.62749754241283,
+     2.687867616851368
+    ],
+    "standin": [
+     19.644718616762837,
+     0.15392571224308504
+    ]
+   },
+   "Zeiss superficial": {
+    "real": [
+     52.901070489937794,
+     2.2756249863926277
+    ],
+    "designs": [
+     43.58834018116577,
+     3.4896308927764523
+    ],
+    "standin": [
+     45.085306834383246,
+     3.0450140644819292
+    ]
+   },
+   "Zeiss deep": {
+    "real": [
+     30.692147977607995,
+     1.8716721586226308
+    ],
+    "designs": [
+     24.76757926027673,
+     2.190779789263001
+    ],
+    "standin": [
+     20.226850073299754,
+     0.05458266573662485
+    ]
+   },
+   "all all": {
+    "real": [
+     45.37988042051373,
+     8.99481327183887
+    ],
+    "designs": [
+     36.029001631513786,
+     11.042100007695739
+    ],
+    "standin": [
+     33.74193348660348,
+     14.132458483734776
+    ]
+   }
+  },
+  "p1": {
+   "Topcon superficial": {
+    "real": [
+     1.75,
+     0.82915619758885
+    ],
+    "designs": [
+     1.0,
+     0.0
+    ],
+    "standin": [
+     1.0,
+     0.0
+    ]
+   },
+   "Topcon deep": {
+    "real": [
+     14.0,
+     2.9154759474226504
+    ],
+    "designs": [
+     0.5,
+     0.5
+    ],
+    "standin": [
+     1.0,
+     0.0
+    ]
+   },
+   "Zeiss superficial": {
+    "real": [
+     0.0,
+     0.0
+    ],
+    "designs": [
+     0.0,
+     0.0
+    ],
+    "standin": [
+     0.0,
+     0.0
+    ]
+   },
+   "Zeiss deep": {
+    "real": [
+     0.0,
+     0.0
+    ],
+    "designs": [
+     0.0,
+     0.0
+    ],
+    "standin": [
+     0.0,
+     0.0
+    ]
+   },
+   "all all": {
+    "real": [
+     3.9375,
+     6.046370295474798
+    ],
+    "designs": [
+     0.375,
+     0.4841229182759271
+    ],
+    "standin": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "p99": {
+   "Topcon superficial": {
+    "real": [
+     235.625,
+     2.9553976043842223
+    ],
+    "designs": [
+     219.0,
+     10.770329614269007
+    ],
+    "standin": [
+     226.5,
+     7.5
+    ]
+   },
+   "Topcon deep": {
+    "real": [
+     206.42124999999942,
+     3.4266836646379497
+    ],
+    "designs": [
+     119.16666666666667,
+     12.29385573727335
+    ],
+    "standin": [
+     84.0,
+     0.0
+    ]
+   },
+   "Zeiss superficial": {
+    "real": [
+     220.0,
+     9.16515138991168
+    ],
+    "designs": [
+     205.66666666666666,
+     10.71862346054235
+    ],
+    "standin": [
+     213.5,
+     10.5
+    ]
+   },
+   "Zeiss deep": {
+    "real": [
+     126.625,
+     6.101997623729462
+    ],
+    "designs": [
+     114.5,
+     9.376388786023469
+    ],
+    "standin": [
+     87.0,
+     0.0
+    ]
+   },
+   "all all": {
+    "real": [
+     197.16781249999985,
+     42.437864780050376
+    ],
+    "designs": [
+     164.58333333333334,
+     49.21882826272437
+    ],
+    "standin": [
+     152.75,
+     67.72324194838873
+    ]
+   }
+  },
+  "zero_share": {
+   "Topcon superficial": {
+    "real": [
+     0.005552339421745153,
+     0.0014711484651098255
+    ],
+    "designs": [
+     0.006942340431671284,
+     0.0009597988315650236
+    ],
+    "standin": [
+     0.0063368356128808865,
+     0.0003990109937673132
+    ]
+   },
+   "Topcon deep": {
+    "real": [
+     0.0001541940789473684,
+     0.0003097555033359461
+    ],
+    "designs": [
+     0.010377441857109879,
+     0.0007544055295785559
+    ],
+    "standin": [
+     0.006357124307479225,
+     0.00019747662742382278
+    ]
+   },
+   "Zeiss superficial": {
+    "real": [
+     0.13096859580592107,
+     0.020130992599244245
+    ],
+    "designs": [
+     0.0705370282202216,
+     0.014655963636040433
+    ],
+    "standin": [
+     0.07085488443559557,
+     0.012147517745844879
+    ]
+   },
+   "Zeiss deep": {
+    "real": [
+     0.1403795067953601,
+     0.026860309933946395
+    ],
+    "designs": [
+     0.05938771424861495,
+     0.00854356323714023
+    ],
+    "standin": [
+     0.045062543282548474,
+     0.00021100242382271484
+    ]
+   },
+   "all all": {
+    "real": [
+     0.06926365902549342,
+     0.06860977837926782
+    ],
+    "designs": [
+     0.036811131189404434,
+     0.029695550637243235
+    ],
+    "standin": [
+     0.03215284690962604,
+     0.02803657713212859
+    ]
+   }
+  },
+  "saturated_share": {
+   "Topcon superficial": {
+    "real": [
+     0.0006718939361149583,
+     0.00017838642352755132
+    ],
+    "designs": [
+     0.0005536559325946444,
+     0.00035627631244110504
+    ],
+    "standin": [
+     0.0007750281336565098,
+     0.00032867685249307485
+    ]
+   },
+   "Topcon deep": {
+    "real": [
+     5.173617122576177e-05,
+     3.9652447199479846e-05
+    ],
+    "designs": [
+     0.0,
+     0.0
+    ],
+    "standin": [
+     0.0,
+     0.0
+    ]
+   },
+   "Zeiss superficial": {
+    "real": [
+     0.000957288240131579,
+     0.0007616734175626415
+    ],
+    "designs": [
+     0.0014598842913204062,
+     0.0004965807641292521
+    ],
+    "standin": [
+     0.0015919862361495846,
+     0.0007263352666204987
+    ]
+   },
+   "Zeiss deep": {
+    "real": [
+     1.0144347299168976e-06,
+     2.6839420166670852e-06
+    ],
+    "designs": [
+     6.762898199445983e-06,
+     1.512230009887215e-05
+    ],
+    "standin": [
+     0.0,
+     0.0
+    ]
+   },
+   "all all": {
+    "real": [
+     0.000420483195550554,
+     0.0005649874018165648
+    ],
+    "designs": [
+     0.0005050757805286242,
+     0.0006691768350550352
+    ],
+    "standin": [
+     0.0005917535924515236,
+     0.0007697387414300231
+    ]
+   }
+  },
+  "empty_levels": {
+   "Topcon superficial": {
+    "real": [
+     0.0,
+     0.0
+    ],
+    "designs": [
+     0.0,
+     0.0
+    ],
+    "standin": [
+     0.0,
+     0.0
+    ]
+   },
+   "Topcon deep": {
+    "real": [
+     0.125,
+     0.33071891388307384
+    ],
+    "designs": [
+     20.666666666666668,
+     7.972173828734266
+    ],
+    "standin": [
+     10.0,
+     9.0
+    ]
+   },
+   "Zeiss superficial": {
+    "real": [
+     0.0,
+     0.0
+    ],
+    "designs": [
+     0.0,
+     0.0
+    ],
+    "standin": [
+     0.0,
+     0.0
+    ]
+   },
+   "Zeiss deep": {
+    "real": [
+     20.0,
+     11.40175425099138
+    ],
+    "designs": [
+     12.666666666666666,
+     4.307615994440028
+    ],
+    "standin": [
+     35.5,
+     14.5
+    ]
+   },
+   "all all": {
+    "real": [
+     5.03125,
+     10.354601558606685
+    ],
+    "designs": [
+     8.333333333333334,
+     9.898091847534161
+    ],
+    "standin": [
+     11.375,
+     16.836994238877676
+    ]
+   }
+  },
+  "frame_over_inside": {
+   "Topcon superficial": {
+    "real": [
+     1.0180856525521942,
+     0.03626844081457255
+    ],
+    "designs": [
+     1.0305695284107907,
+     0.016762593497100277
+    ],
+    "standin": [
+     1.0377026960838944,
+     0.01572750950430346
+    ]
+   },
+   "Topcon deep": {
+    "real": [
+     1.0021113102729595,
+     0.02271571702225694
+    ],
+    "designs": [
+     0.9831996678671944,
+     0.02831297119747909
+    ],
+    "standin": [
+     1.014258523411388,
+     0.010053596500282258
+    ]
+   },
+   "Zeiss superficial": {
+    "real": [
+     1.0141848289387978,
+     0.042203715772630886
+    ],
+    "designs": [
+     0.9406378037072084,
+     0.03827324275878016
+    ],
+    "standin": [
+     0.9541306648617135,
+     0.025969050594196075
+    ]
+   },
+   "Zeiss deep": {
+    "real": [
+     0.997762671376806,
+     0.04227760115275967
+    ],
+    "designs": [
+     0.952853835144245,
+     0.03224377167121047
+    ],
+    "standin": [
+     0.9610289614056928,
+     0.05883933931854779
+    ]
+   },
+   "all all": {
+    "real": [
+     1.0080361157851891,
+     0.037680895777074085
+    ],
+    "designs": [
+     0.9768152087823597,
+     0.04582671454172327
+    ],
+    "standin": [
+     0.9917802114406722,
+     0.048636831823167644
+    ]
+   }
+  },
+  "fine_power_share": {
+   "Topcon superficial": {
+    "real": [
+     0.2830187422376561,
+     0.034266893556940396
+    ],
+    "designs": [
+     0.14927939745177574,
+     0.02162555159736399
+    ],
+    "standin": [
+     0.14848625975306723,
+     0.020980343903757706
+    ]
+   },
+   "Topcon deep": {
+    "real": [
+     0.43014671198998555,
+     0.04616343216309987
+    ],
+    "designs": [
+     0.2688557866277542,
+     0.03143414952767849
+    ],
+    "standin": [
+     0.390284943045648,
+     0.003428369774577472
+    ]
+   },
+   "Zeiss superficial": {
+    "real": [
+     0.2886229265726513,
+     0.028329545476787035
+    ],
+    "designs": [
+     0.16977669447337926,
+     0.022220766428537146
+    ],
+    "standin": [
+     0.16497617654443758,
+     0.01848220751294892
+    ]
+   },
+   "Zeiss deep": {
+    "real": [
+     0.4129464023829227,
+     0.027977072482969812
+    ],
+    "designs": [
+     0.28889959773801405,
+     0.025325692821366954
+    ],
+    "standin": [
+     0.3562059527424281,
+     0.0024623399915664756
+    ]
+   },
+   "all all": {
+    "real": [
+     0.35368369579580394,
+     0.07660884868209518
+    ],
+    "designs": [
+     0.2192028690727308,
+     0.06566240980079985
+    ],
+    "standin": [
+     0.26498833302139524,
+     0.10999391211852129
+    ]
+   }
+  },
+  "rows_over_columns": {
+   "Topcon superficial": {
+    "real": [
+     1.1897975523332398,
+     0.20522618615655622
+    ],
+    "designs": [
+     1.0268577611117038,
+     0.04178244571007723
+    ],
+    "standin": [
+     1.1269366496305426,
+     0.10148113376311452
+    ]
+   },
+   "Topcon deep": {
+    "real": [
+     1.1877453304959602,
+     0.14026721451443722
+    ],
+    "designs": [
+     1.1236581273080848,
+     0.02451313993864464
+    ],
+    "standin": [
+     1.089551851734612,
+     0.0314963957501031
+    ]
+   },
+   "Zeiss superficial": {
+    "real": [
+     1.301192921923568,
+     0.23914307057536177
+    ],
+    "designs": [
+     1.1773871356626324,
+     0.028697007986108043
+    ],
+    "standin": [
+     1.2919625017826935,
+     0.1724865177571101
+    ]
+   },
+   "Zeiss deep": {
+    "real": [
+     1.6949961169223333,
+     0.21347451531014539
+    ],
+    "designs": [
+     1.1845982856960788,
+     0.041391631759782055
+    ],
+    "standin": [
+     1.1920429692964563,
+     0.015779330346257003
+    ]
+   },
+   "all all": {
+    "real": [
+     1.3434329804187755,
+     0.29059284507474165
+    ],
+    "designs": [
+     1.1281253274446248,
+     0.07206672060821483
+    ],
+    "standin": [
+     1.1751234931110761,
+     0.1273510206510709
+    ]
+   }
+  },
+  "q75_share_half_size": {
+   "Topcon superficial": {
+    "real": [
+     0.6182844420879501,
+     0.011637364994680027
+    ],
+    "designs": [
+     0.7663373586103416,
+     0.006230004465430662
+    ],
+    "standin": [
+     0.7604040425900277,
+     0.0003408500692521077
+    ]
+   },
+   "Topcon deep": {
+    "real": [
+     0.5786308647853186,
+     0.007593968980539439
+    ],
+    "designs": [
+     0.7758739467913204,
+     0.0065705281548460075
+    ],
+    "standin": [
+     0.7760182219529086,
+     0.001628505886426601
+    ]
+   },
+   "Zeiss superficial": {
+    "real": [
+     0.5882693472991689,
+     0.010601086755890748
+    ],
+    "designs": [
+     0.6664015610572483,
+     0.00261601008928831
+    ],
+    "standin": [
+     0.6654800034626038,
+     0.001017139889196661
+    ]
+   },
+   "Zeiss deep": {
+    "real": [
+     0.6326204336911357,
+     0.009674004743594769
+    ],
+    "designs": [
+     0.677306959833795,
+     0.0022082408125819524
+    ],
+    "standin": [
+     0.6786000259695291,
+     0.0016717884349030654
+    ]
+   },
+   "all all": {
+    "real": [
+     0.6044512719658934,
+     0.02404408668415512
+    ],
+    "designs": [
+     0.7214799565731763,
+     0.05012354889437784
+    ],
+    "standin": [
+     0.7201255734937673,
+     0.04864013339324638
+    ]
+   }
+  },
+  "zone_dx_mm": {
+   "Topcon superficial": {
+    "real": [
+     -0.045769763001107744,
+     0.031789387285694436
+    ],
+    "designs": [
+     0.014710856874445767,
+     0.03273817570282441
+    ],
+    "standin": [
+     -0.05763235628713766,
+     0.09105225961142523
+    ]
+   },
+   "Topcon deep": {
+    "real": [
+     -0.05049524807666428,
+     0.032236057755973636
+    ],
+    "designs": [
+     0.004547564545741374,
+     0.05063819698193083
+    ],
+    "standin": [
+     -0.0629008297764391,
+     0.08850969839666023
+    ]
+   },
+   "Zeiss superficial": {
+    "real": [
+     0.03375385848226914,
+     0.08410460750170203
+    ],
+    "designs": [
+     -0.03994097364281089,
+     0.003995627468369287
+    ],
+    "standin": [
+     -0.02779781573596716,
+     0.016124696918256284
+    ]
+   },
+   "Zeiss deep": {
+    "real": [
+     0.02589089859221773,
+     0.0986680354348654
+    ],
+    "designs": [
+     -0.040865953054645215,
+     0.00944092528190202
+    ],
+    "standin": [
+     -0.03359458834073834,
+     0.018671368702370433
+    ]
+   },
+   "all all": {
+    "real": [
+     -0.009155063500821289,
+     0.0790217326250764
+    ],
+    "designs": [
+     -0.015387126319317242,
+     0.03967509852976444
+    ],
+    "standin": [
+     -0.045481397535070564,
+     0.06640443183028849
+    ]
+   }
+  },
+  "zone_dy_mm": {
+   "Topcon superficial": {
+    "real": [
+     0.010428015202421577,
+     0.11112811471060281
+    ],
+    "designs": [
+     0.09443692394185181,
+     0.03162859920575828
+    ],
+    "standin": [
+     0.024051141372357115,
+     0.09116468291529561
+    ]
+   },
+   "Topcon deep": {
+    "real": [
+     0.004704848972696574,
+     0.12305490575664728
+    ],
+    "designs": [
+     0.08357949976828453,
+     0.020623758934802592
+    ],
+    "standin": [
+     0.01614242009686523,
+     0.09503356355343565
+    ]
+   },
+   "Zeiss superficial": {
+    "real": [
+     -0.022893269439125178,
+     0.05766034379190285
+    ],
+    "designs": [
+     -0.018720467972265006,
+     0.019138574138338655
+    ],
+    "standin": [
+     0.014182660615465924,
+     0.060456337853681597
+    ]
+   },
+   "Zeiss deep": {
+    "real": [
+     -0.028637809055066632,
+     0.05399989839694615
+    ],
+    "designs": [
+     -0.030219561843514427,
+     0.01572486315752317
+    ],
+    "standin": [
+     0.011019468515712331,
+     0.05511906247442506
+    ]
+   },
+   "all all": {
+    "real": [
+     -0.009099553579768415,
+     0.09337634802185125
+    ],
+    "designs": [
+     0.03226909847358922,
+     0.06132215835391076
+    ],
+    "standin": [
+     0.01634892265010015,
+     0.07766582265799508
+    ]
+   }
+  },
+  "zone_distance_mm": {
+   "Topcon superficial": {
+    "real": [
+     0.10911872324723002,
+     0.060471001035758455
+    ],
+    "designs": [
+     0.10083684254457786,
+     0.03223087859936553
+    ],
+    "standin": [
+     0.14154736422498984,
+     0.02158246892437285
+    ]
+   },
+   "Topcon deep": {
+    "real": [
+     0.11267586653013023,
+     0.07783140776246979
+    ],
+    "designs": [
+     0.09906760547741979,
+     0.013468076921607623
+    ],
+    "standin": [
+     0.14240898658250045,
+     0.028321680134238157
+    ]
+   },
+   "Zeiss superficial": {
+    "real": [
+     0.1007816033951459,
+     0.04364393903364745
+    ],
+    "designs": [
+     0.04702465272383816,
+     0.01080136064361371
+    ],
+    "standin": [
+     0.06967314581116442,
+     0.005873143279761822
+    ]
+   },
+   "Zeiss deep": {
+    "real": [
+     0.11045887184675843,
+     0.04405304315464162
+    ],
+    "designs": [
+     0.051487169667712475,
+     0.01639273583597118
+    ],
+    "standin": [
+     0.06809310481047318,
+     0.0002918676100478815
+    ]
+   },
+   "all all": {
+    "real": [
+     0.10825876625481615,
+     0.05839720189364535
+    ],
+    "designs": [
+     0.07460406760338707,
+     0.03235447446988901
+    ],
+    "standin": [
+     0.10543065035728197,
+     0.04076458431836652
+    ]
+   }
+  }
+ },
+ "auc": {
+  "compressed_bytes_if_png9": {
+   "Topcon superficial": {
+    "real_vs_designs": 1.0,
+    "real_vs_standin": 1.0
+   },
+   "Topcon deep": {
+    "real_vs_designs": 1.0,
+    "real_vs_standin": 1.0
+   },
+   "Zeiss superficial": {
+    "real_vs_designs": 1.0,
+    "real_vs_standin": 1.0
+   },
+   "Zeiss deep": {
+    "real_vs_designs": 0.4375,
+    "real_vs_standin": 0.6875
+   },
+   "all all": {
+    "real_vs_designs": 0.7721354166666666,
+    "real_vs_standin": 0.77734375
+   }
+  },
+  "mean": {
+   "Topcon superficial": {
+    "real_vs_designs": 1.0,
+    "real_vs_standin": 1.0
+   },
+   "Topcon deep": {
+    "real_vs_designs": 1.0,
+    "real_vs_standin": 1.0
+   },
+   "Zeiss superficial": {
+    "real_vs_designs": 1.0,
+    "real_vs_standin": 1.0
+   },
+   "Zeiss deep": {
+    "real_vs_designs": 0.7708333333333334,
+    "real_vs_standin": 0.8125
+   },
+   "all all": {
+    "real_vs_designs": 0.80078125,
+    "real_vs_standin": 0.796875
+   }
+  },
+  "median": {
+   "Topcon superficial": {
+    "real_vs_designs": 1.0,
+    "real_vs_standin": 1.0
+   },
+   "Topcon deep": {
+    "real_vs_designs": 1.0,
+    "real_vs_standin": 1.0
+   },
+   "Zeiss superficial": {
+    "real_vs_designs": 1.0,
+    "real_vs_standin": 1.0
+   },
+   "Zeiss deep": {
+    "real_vs_designs": 0.1875,
+    "real_vs_standin": 0.125
+   },
+   "all all": {
+    "real_vs_designs": 0.771484375,
+    "real_vs_standin": 0.765625
+   }
+  },
+  "sd": {
+   "Topcon superficial": {
+    "real_vs_designs": 0.6041666666666666,
+    "real_vs_standin": 0.5
+   },
+   "Topcon deep": {
+    "real_vs_designs": 1.0,
+    "real_vs_standin": 1.0
+   },
+   "Zeiss superficial": {
+    "real_vs_designs": 1.0,
+    "real_vs_standin": 1.0
+   },
+   "Zeiss deep": {
+    "real_vs_designs": 0.9583333333333334,
+    "real_vs_standin": 1.0
+   },
+   "all all": {
+    "real_vs_designs": 0.7669270833333334,
+    "real_vs_standin": 0.75390625
+   }
+  },
+  "p1": {
+   "Topcon superficial": {
+    "real_vs_designs": 0.75,
+    "real_vs_standin": 0.75
+   },
+   "Topcon deep": {
+    "real_vs_designs": 1.0,
+    "real_vs_standin": 1.0
+   },
+   "Zeiss superficial": {
+    "real_vs_designs": 0.5,
+    "real_vs_standin": 0.5
+   },
+   "Zeiss deep": {
+    "real_vs_designs": 0.5,
+    "real_vs_standin": 0.5
+   },
+   "all all": {
+    "real_vs_designs": 0.6328125,
+    "real_vs_standin": 0.59375
+   }
+  },
+  "p99": {
+   "Topcon superficial": {
+    "real_vs_designs": 0.9895833333333334,
+    "real_vs_standin": 0.84375
+   },
+   "Topcon deep": {
+    "real_vs_designs": 1.0,
+    "real_vs_standin": 1.0
+   },
+   "Zeiss superficial": {
+    "real_vs_designs": 0.8020833333333334,
+    "real_vs_standin": 0.65625
+   },
+   "Zeiss deep": {
+    "real_vs_designs": 0.8645833333333334,
+    "real_vs_standin": 1.0
+   },
+   "all all": {
+    "real_vs_designs": 0.7220052083333334,
+    "real_vs_standin": 0.697265625
+   }
+  },
+  "zero_share": {
+   "Topcon superficial": {
+    "real_vs_designs": 0.2916666666666667,
+    "real_vs_standin": 0.40625
+   },
+   "Topcon deep": {
+    "real_vs_designs": 0.0,
+    "real_vs_standin": 0.0
+   },
+   "Zeiss superficial": {
+    "real_vs_designs": 0.9791666666666666,
+    "real_vs_standin": 1.0
+   },
+   "Zeiss deep": {
+    "real_vs_designs": 1.0,
+    "real_vs_standin": 1.0
+   },
+   "all all": {
+    "real_vs_designs": 0.5169270833333334,
+    "real_vs_standin": 0.556640625
+   }
+  },
+  "saturated_share": {
+   "Topcon superficial": {
+    "real_vs_designs": 0.5625,
+    "real_vs_standin": 0.4375
+   },
+   "Topcon deep": {
+    "real_vs_designs": 1.0,
+    "real_vs_standin": 1.0
+   },
+   "Zeiss superficial": {
+    "real_vs_designs": 0.2708333333333333,
+    "real_vs_standin": 0.25
+   },
+   "Zeiss deep": {
+    "real_vs_designs": 0.46875,
+    "real_vs_standin": 0.5625
+   },
+   "all all": {
+    "real_vs_designs": 0.5266927083333334,
+    "real_vs_standin": 0.5234375
+   }
+  },
+  "empty_levels": {
+   "Topcon superficial": {
+    "real_vs_designs": 0.5,
+    "real_vs_standin": 0.5
+   },
+   "Topcon deep": {
+    "real_vs_designs": 0.0,
+    "real_vs_standin": 0.03125
+   },
+   "Zeiss superficial": {
+    "real_vs_designs": 0.5,
+    "real_vs_standin": 0.5
+   },
+   "Zeiss deep": {
+    "real_vs_designs": 0.75,
+    "real_vs_standin": 0.125
+   },
+   "all all": {
+    "real_vs_designs": 0.3912760416666667,
+    "real_vs_standin": 0.375
+   }
+  },
+  "frame_over_inside": {
+   "Topcon superficial": {
+    "real_vs_designs": 0.4583333333333333,
+    "real_vs_standin": 0.375
+   },
+   "Topcon deep": {
+    "real_vs_designs": 0.6666666666666666,
+    "real_vs_standin": 0.375
+   },
+   "Zeiss superficial": {
+    "real_vs_designs": 0.9166666666666666,
+    "real_vs_standin": 0.875
+   },
+   "Zeiss deep": {
+    "real_vs_designs": 0.7916666666666666,
+    "real_vs_standin": 0.6875
+   },
+   "all all": {
+    "real_vs_designs": 0.6927083333333334,
+    "real_vs_standin": 0.56640625
+   }
+  },
+  "fine_power_share": {
+   "Topcon superficial": {
+    "real_vs_designs": 1.0,
+    "real_vs_standin": 1.0
+   },
+   "Topcon deep": {
+    "real_vs_designs": 1.0,
+    "real_vs_standin": 0.75
+   },
+   "Zeiss superficial": {
+    "real_vs_designs": 1.0,
+    "real_vs_standin": 1.0
+   },
+   "Zeiss deep": {
+    "real_vs_designs": 1.0,
+    "real_vs_standin": 1.0
+   },
+   "all all": {
+    "real_vs_designs": 0.8880208333333334,
+    "real_vs_standin": 0.71875
+   }
+  },
+  "rows_over_columns": {
+   "Topcon superficial": {
+    "real_vs_designs": 0.7291666666666666,
+    "real_vs_standin": 0.5
+   },
+   "Topcon deep": {
+    "real_vs_designs": 0.7083333333333334,
+    "real_vs_standin": 0.8125
+   },
+   "Zeiss superficial": {
+    "real_vs_designs": 0.7291666666666666,
+    "real_vs_standin": 0.625
+   },
+   "Zeiss deep": {
+    "real_vs_designs": 1.0,
+    "real_vs_standin": 1.0
+   },
+   "all all": {
+    "real_vs_designs": 0.7291666666666666,
+    "real_vs_standin": 0.68359375
+   }
+  },
+  "q75_share_half_size": {
+   "Topcon superficial": {
+    "real_vs_designs": 0.0,
+    "real_vs_standin": 0.0
+   },
+   "Topcon deep": {
+    "real_vs_designs": 0.0,
+    "real_vs_standin": 0.0
+   },
+   "Zeiss superficial": {
+    "real_vs_designs": 0.0,
+    "real_vs_standin": 0.0
+   },
+   "Zeiss deep": {
+    "real_vs_designs": 0.0,
+    "real_vs_standin": 0.0
+   },
+   "all all": {
+    "real_vs_designs": 0.0,
+    "real_vs_standin": 0.0
+   }
+  },
+  "zone_dx_mm": {
+   "Topcon superficial": {
+    "real_vs_designs": 0.10416666666666667,
+    "real_vs_standin": 0.5
+   },
+   "Topcon deep": {
+    "real_vs_designs": 0.20833333333333334,
+    "real_vs_standin": 0.5
+   },
+   "Zeiss superficial": {
+    "real_vs_designs": 0.75,
+    "real_vs_standin": 0.6875
+   },
+   "Zeiss deep": {
+    "real_vs_designs": 0.7083333333333334,
+    "real_vs_standin": 0.6875
+   },
+   "all all": {
+    "real_vs_designs": 0.4778645833333333,
+    "real_vs_standin": 0.57421875
+   }
+  },
+  "zone_dy_mm": {
+   "Topcon superficial": {
+    "real_vs_designs": 0.22916666666666666,
+    "real_vs_standin": 0.4375
+   },
+   "Topcon deep": {
+    "real_vs_designs": 0.1875,
+    "real_vs_standin": 0.5
+   },
+   "Zeiss superficial": {
+    "real_vs_designs": 0.5,
+    "real_vs_standin": 0.3125
+   },
+   "Zeiss deep": {
+    "real_vs_designs": 0.5,
+    "real_vs_standin": 0.3125
+   },
+   "all all": {
+    "real_vs_designs": 0.3658854166666667,
+    "real_vs_standin": 0.4140625
+   }
+  },
+  "zone_distance_mm": {
+   "Topcon superficial": {
+    "real_vs_designs": 0.5,
+    "real_vs_standin": 0.1875
+   },
+   "Topcon deep": {
+    "real_vs_designs": 0.4166666666666667,
+    "real_vs_standin": 0.25
+   },
+   "Zeiss superficial": {
+    "real_vs_designs": 0.875,
+    "real_vs_standin": 0.8125
+   },
+   "Zeiss deep": {
+    "real_vs_designs": 0.8541666666666666,
+    "real_vs_standin": 0.75
+   },
+   "all all": {
+    "real_vs_designs": 0.6796875,
+    "real_vs_standin": 0.48828125
+   }
+  }
+ },
+ "tiles": [
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 288006,
+   "mean": 39.998274108379505,
+   "median": 24.0,
+   "sd": 48.13032089886518,
+   "p1": 0.0,
+   "p99": 224.0,
+   "zero_share": 0.08300240218144045,
+   "saturated_share": 0.0023183215027700833,
+   "empty_levels": 0,
+   "frame_over_inside": 0.9281616142675174,
+   "fine_power_share": 0.14649396903148867,
+   "rows_over_columns": 1.1194759840255835,
+   "q75_share_half_size": 0.6644628635734072,
+   "zone_dx_mm": -0.04392251265422344,
+   "zone_dy_mm": -0.046273677238215676,
+   "zone_distance_mm": 0.0638000025314026,
+   "real_or_simulated": "simulated",
+   "design": "standin",
+   "device": "Zeiss",
+   "slab": "superficial",
+   "tile": "tile_001.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 338197,
+   "mean": 78.43002835006925,
+   "median": 69.0,
+   "sd": 45.5508587167559,
+   "p1": 9.0,
+   "p99": 203.0,
+   "zero_share": 0.0009684470221606648,
+   "saturated_share": 1.623095567867036e-05,
+   "empty_levels": 0,
+   "frame_over_inside": 0.9841542525853121,
+   "fine_power_share": 0.4293926713386514,
+   "rows_over_columns": 1.1474841548888095,
+   "q75_share_half_size": 0.5774865824099723,
+   "zone_dx_mm": -0.10122774329467206,
+   "zone_dy_mm": -0.2776197784523377,
+   "zone_distance_mm": 0.2954992341791381,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Topcon",
+   "slab": "deep",
+   "tile": "tile_002.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 303673,
+   "mean": 44.97598359591413,
+   "median": 29.0,
+   "sd": 45.04288413718863,
+   "p1": 1.0,
+   "p99": 206.0,
+   "zero_share": 0.008751190270083102,
+   "saturated_share": 0.00021370758310249307,
+   "empty_levels": 0,
+   "frame_over_inside": 1.013258804295936,
+   "fine_power_share": 0.17786974047747728,
+   "rows_over_columns": 0.9807530609958709,
+   "q75_share_half_size": 0.7613075657894737,
+   "zone_dx_mm": -0.002165684170943285,
+   "zone_dy_mm": 0.0903284540346842,
+   "zone_distance_mm": 0.09035441215692973,
+   "real_or_simulated": "simulated",
+   "design": "units",
+   "device": "Topcon",
+   "slab": "superficial",
+   "tile": "tile_003.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 284367,
+   "mean": 34.48341466845568,
+   "median": 26.0,
+   "sd": 31.57007920621597,
+   "p1": 0.0,
+   "p99": 129.0,
+   "zero_share": 0.10157332063711912,
+   "saturated_share": 8.11547783933518e-06,
+   "empty_levels": 44,
+   "frame_over_inside": 1.0013598183274108,
+   "fine_power_share": 0.43795327556212177,
+   "rows_over_columns": 1.8105386749305505,
+   "q75_share_half_size": 0.6206284626038782,
+   "zone_dx_mm": 0.01874494323264738,
+   "zone_dy_mm": 0.03572852806135883,
+   "zone_distance_mm": 0.040347250392393265,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Zeiss",
+   "slab": "deep",
+   "tile": "tile_004.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 266468,
+   "mean": 28.226979094529085,
+   "median": 25.0,
+   "sd": 20.28143273903638,
+   "p1": 0.0,
+   "p99": 87.0,
+   "zero_share": 0.04485154085872576,
+   "saturated_share": 0.0,
+   "empty_levels": 50,
+   "frame_over_inside": 1.0198683007242406,
+   "fine_power_share": 0.3586682927339946,
+   "rows_over_columns": 1.2078222996427133,
+   "q75_share_half_size": 0.676928237534626,
+   "zone_dx_mm": -0.014923219638367909,
+   "zone_dy_mm": 0.06613853099013739,
+   "zone_distance_mm": 0.06780123720042529,
+   "real_or_simulated": "simulated",
+   "design": "standin",
+   "device": "Zeiss",
+   "slab": "deep",
+   "tile": "tile_005.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 340071,
+   "mean": 82.45439371970221,
+   "median": 73.0,
+   "sd": 47.51281716982753,
+   "p1": 13.0,
+   "p99": 212.0,
+   "zero_share": 5.4103185595567865e-05,
+   "saturated_share": 0.00014878376038781162,
+   "empty_levels": 0,
+   "frame_over_inside": 1.030575169320833,
+   "fine_power_share": 0.35395567531291633,
+   "rows_over_columns": 1.5273053295329673,
+   "q75_share_half_size": 0.5886426592797784,
+   "zone_dx_mm": 0.0041708770209699765,
+   "zone_dy_mm": 0.053801949935969366,
+   "zone_distance_mm": 0.05396337676643864,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Topcon",
+   "slab": "deep",
+   "tile": "tile_006.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 305780,
+   "mean": 53.56166410578255,
+   "median": 38.0,
+   "sd": 55.4474240481477,
+   "p1": 0.0,
+   "p99": 233.0,
+   "zero_share": 0.15113724896121883,
+   "saturated_share": 0.001953125,
+   "empty_levels": 0,
+   "frame_over_inside": 1.0325758177577342,
+   "fine_power_share": 0.2876323684633557,
+   "rows_over_columns": 1.1662701697070235,
+   "q75_share_half_size": 0.577454120498615,
+   "zone_dx_mm": 0.17264709472656245,
+   "zone_dy_mm": 0.023992156982421953,
+   "zone_distance_mm": 0.17430617577754326,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Zeiss",
+   "slab": "superficial",
+   "tile": "tile_007.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 336010,
+   "mean": 78.01618226281164,
+   "median": 67.0,
+   "sd": 45.3296618683932,
+   "p1": 15.0,
+   "p99": 203.0,
+   "zero_share": 8.11547783933518e-06,
+   "saturated_share": 2.1641274238227147e-05,
+   "empty_levels": 0,
+   "frame_over_inside": 0.9920835807465085,
+   "fine_power_share": 0.4406147461718723,
+   "rows_over_columns": 1.2156179393458897,
+   "q75_share_half_size": 0.5843360457063712,
+   "zone_dx_mm": -0.03853465752242935,
+   "zone_dy_mm": -0.07221880751092698,
+   "zone_distance_mm": 0.08185643523066005,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Topcon",
+   "slab": "deep",
+   "tile": "tile_008.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 267024,
+   "mean": 30.575514521295013,
+   "median": 19.0,
+   "sd": 33.359213942395456,
+   "p1": 0.0,
+   "p99": 136.0,
+   "zero_share": 0.16692726367728533,
+   "saturated_share": 0.0,
+   "empty_levels": 20,
+   "frame_over_inside": 0.9586475622256567,
+   "fine_power_share": 0.41429827654112505,
+   "rows_over_columns": 2.039722115664413,
+   "q75_share_half_size": 0.6272939750692521,
+   "zone_dx_mm": 0.12253328842115005,
+   "zone_dy_mm": -0.01443210860769649,
+   "zone_distance_mm": 0.12338027609859321,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Zeiss",
+   "slab": "deep",
+   "tile": "tile_009.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 265713,
+   "mean": 29.405351887119114,
+   "median": 19.0,
+   "sd": 30.860252130922472,
+   "p1": 0.0,
+   "p99": 124.0,
+   "zero_share": 0.15142399584487534,
+   "saturated_share": 0.0,
+   "empty_levels": 7,
+   "frame_over_inside": 0.9222136710648596,
+   "fine_power_share": 0.39452352037930755,
+   "rows_over_columns": 1.5994924611486487,
+   "q75_share_half_size": 0.6466737361495845,
+   "zone_dx_mm": -0.05434557562336805,
+   "zone_dy_mm": -0.13959898686703182,
+   "zone_distance_mm": 0.14980426804379418,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Zeiss",
+   "slab": "deep",
+   "tile": "tile_010.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 314609,
+   "mean": 59.01728326263851,
+   "median": 47.0,
+   "sd": 54.40948730847025,
+   "p1": 0.0,
+   "p99": 224.0,
+   "zero_share": 0.12361225328947369,
+   "saturated_share": 0.001155103012465374,
+   "empty_levels": 0,
+   "frame_over_inside": 1.049973632814018,
+   "fine_power_share": 0.3099165194489673,
+   "rows_over_columns": 1.6470656938032122,
+   "q75_share_half_size": 0.5801917416897507,
+   "zone_dx_mm": 0.07384242231232946,
+   "zone_dy_mm": 0.024748815846131846,
+   "zone_distance_mm": 0.07787944028264557,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Zeiss",
+   "slab": "superficial",
+   "tile": "tile_011.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 309490,
+   "mean": 57.994367858379505,
+   "median": 46.0,
+   "sd": 54.562630994596724,
+   "p1": 0.0,
+   "p99": 219.0,
+   "zero_share": 0.14352493074792244,
+   "saturated_share": 0.0006762898199445984,
+   "empty_levels": 0,
+   "frame_over_inside": 1.0154310151812356,
+   "fine_power_share": 0.3110168361097419,
+   "rows_over_columns": 1.5665752430956617,
+   "q75_share_half_size": 0.5832431613573407,
+   "zone_dx_mm": 0.0866599452607735,
+   "zone_dy_mm": -0.06732189786850962,
+   "zone_distance_mm": 0.10973688552723875,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Zeiss",
+   "slab": "superficial",
+   "tile": "tile_012.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 269479,
+   "mean": 27.965744568040165,
+   "median": 21.0,
+   "sd": 26.414484397705902,
+   "p1": 0.0,
+   "p99": 113.0,
+   "zero_share": 0.09404215720221606,
+   "saturated_share": 0.0,
+   "empty_levels": 7,
+   "frame_over_inside": 1.0664542948086946,
+   "fine_power_share": 0.35910296506625844,
+   "rows_over_columns": 1.282792114412021,
+   "q75_share_half_size": 0.6487296572022161,
+   "zone_dx_mm": -0.03695694697747319,
+   "zone_dy_mm": -0.045298681310372554,
+   "zone_distance_mm": 0.05846183762382483,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Zeiss",
+   "slab": "deep",
+   "tile": "tile_013.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 287483,
+   "mean": 37.48728304622576,
+   "median": 25.0,
+   "sd": 42.04029276990132,
+   "p1": 0.0,
+   "p99": 203.0,
+   "zero_share": 0.05870736668975069,
+   "saturated_share": 0.0008656509695290858,
+   "empty_levels": 0,
+   "frame_over_inside": 0.9800997154559096,
+   "fine_power_share": 0.18345838405738651,
+   "rows_over_columns": 1.4644490195398037,
+   "q75_share_half_size": 0.6664971433518005,
+   "zone_dx_mm": -0.011673118817710874,
+   "zone_dy_mm": 0.07463899846914752,
+   "zone_distance_mm": 0.07554628909092624,
+   "real_or_simulated": "simulated",
+   "design": "standin",
+   "device": "Zeiss",
+   "slab": "superficial",
+   "tile": "tile_014.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 343991,
+   "mean": 75.32108347039474,
+   "median": 66.0,
+   "sd": 50.498639759018936,
+   "p1": 3.0,
+   "p99": 234.0,
+   "zero_share": 0.003922480955678671,
+   "saturated_share": 0.0006411227493074792,
+   "empty_levels": 0,
+   "frame_over_inside": 0.9755724190960471,
+   "fine_power_share": 0.31496125921131246,
+   "rows_over_columns": 0.9976989444125768,
+   "q75_share_half_size": 0.6055553150969529,
+   "zone_dx_mm": -0.046004115058670234,
+   "zone_dy_mm": 0.023037877553237815,
+   "zone_distance_mm": 0.051450193434907004,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Topcon",
+   "slab": "superficial",
+   "tile": "tile_015.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 268432,
+   "mean": 27.7082620974723,
+   "median": 21.0,
+   "sd": 25.463446434158634,
+   "p1": 0.0,
+   "p99": 118.0,
+   "zero_share": 0.06038997576177285,
+   "saturated_share": 0.0,
+   "empty_levels": 18,
+   "frame_over_inside": 0.9835052174565538,
+   "fine_power_share": 0.28123916980772934,
+   "rows_over_columns": 1.2261979749593137,
+   "q75_share_half_size": 0.6768200311634349,
+   "zone_dx_mm": -0.04494177151436834,
+   "zone_dy_mm": -0.041862147445643816,
+   "zone_distance_mm": 0.061418256370646934,
+   "real_or_simulated": "simulated",
+   "design": "growth",
+   "device": "Zeiss",
+   "slab": "deep",
+   "tile": "tile_016.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 308615,
+   "mean": 54.96526575484764,
+   "median": 42.0,
+   "sd": 52.580793858000526,
+   "p1": 0.0,
+   "p99": 217.0,
+   "zero_share": 0.13613443559556787,
+   "saturated_share": 0.0007168672091412742,
+   "empty_levels": 0,
+   "frame_over_inside": 1.0108542580349873,
+   "fine_power_share": 0.3061153558724545,
+   "rows_over_columns": 1.242083589834771,
+   "q75_share_half_size": 0.5842711218836565,
+   "zone_dx_mm": -0.09730971440523283,
+   "zone_dy_mm": -0.0876720794037115,
+   "zone_distance_mm": 0.13097928853295346,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Zeiss",
+   "slab": "superficial",
+   "tile": "tile_017.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 341137,
+   "mean": 71.45343338815789,
+   "median": 60.0,
+   "sd": 52.66007186194585,
+   "p1": 1.0,
+   "p99": 234.0,
+   "zero_share": 0.006738551765927978,
+   "saturated_share": 0.0003841326177285319,
+   "empty_levels": 0,
+   "frame_over_inside": 1.0527767686872018,
+   "fine_power_share": 0.21946449623200312,
+   "rows_over_columns": 1.5491486780901889,
+   "q75_share_half_size": 0.6433085180055401,
+   "zone_dx_mm": 0.007764424056565238,
+   "zone_dy_mm": 0.06503987437851505,
+   "zone_distance_mm": 0.06550169112399455,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Topcon",
+   "slab": "superficial",
+   "tile": "tile_018.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 298693,
+   "mean": 42.88076198926593,
+   "median": 28.0,
+   "sd": 43.65717429808375,
+   "p1": 1.0,
+   "p99": 209.0,
+   "zero_share": 0.007193018524930748,
+   "saturated_share": 0.0002434643351800554,
+   "empty_levels": 0,
+   "frame_over_inside": 1.0557960345684687,
+   "fine_power_share": 0.17513726450823158,
+   "rows_over_columns": 1.0695050233865588,
+   "q75_share_half_size": 0.7692823753462604,
+   "zone_dx_mm": -0.0034018130838848687,
+   "zone_dy_mm": 0.06001560067146759,
+   "zone_distance_mm": 0.06011193439089073,
+   "real_or_simulated": "simulated",
+   "design": "mesh",
+   "device": "Topcon",
+   "slab": "superficial",
+   "tile": "tile_019.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 341004,
+   "mean": 68.72285643178671,
+   "median": 57.0,
+   "sd": 51.016287832235676,
+   "p1": 1.0,
+   "p99": 234.0,
+   "zero_share": 0.0067358466066482,
+   "saturated_share": 0.0007601497576177285,
+   "empty_levels": 0,
+   "frame_over_inside": 1.056213432979718,
+   "fine_power_share": 0.31573895994507134,
+   "rows_over_columns": 1.1353273146195186,
+   "q75_share_half_size": 0.6128592451523546,
+   "zone_dx_mm": -0.009681882275677435,
+   "zone_dy_mm": 0.15669370364170193,
+   "zone_distance_mm": 0.15699253359747267,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Topcon",
+   "slab": "superficial",
+   "tile": "tile_020.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 308382,
+   "mean": 49.66766847731994,
+   "median": 29.0,
+   "sd": 52.55186453412161,
+   "p1": 1.0,
+   "p99": 228.0,
+   "zero_share": 0.00644909972299169,
+   "saturated_share": 0.0007330981648199446,
+   "empty_levels": 0,
+   "frame_over_inside": 1.0337425558103583,
+   "fine_power_share": 0.13277750731673982,
+   "rows_over_columns": 1.0413891848767582,
+   "q75_share_half_size": 0.7636340027700831,
+   "zone_dx_mm": 0.03521703452561045,
+   "zone_dy_mm": 0.11201473687054256,
+   "zone_distance_mm": 0.11742035938011315,
+   "real_or_simulated": "simulated",
+   "design": "units",
+   "device": "Topcon",
+   "slab": "superficial",
+   "tile": "tile_021.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 291670,
+   "mean": 41.21532256319252,
+   "median": 24.0,
+   "sd": 45.80848724179047,
+   "p1": 1.0,
+   "p99": 210.0,
+   "zero_share": 0.007046939923822715,
+   "saturated_share": 0.00017042503462603878,
+   "empty_levels": 0,
+   "frame_over_inside": 1.0197855867574581,
+   "fine_power_share": 0.15608420913637605,
+   "rows_over_columns": 0.960235791966582,
+   "q75_share_half_size": 0.7788478185595568,
+   "zone_dx_mm": -0.03991549744897968,
+   "zone_dy_mm": 0.04760152371759525,
+   "zone_distance_mm": 0.062122073346245345,
+   "real_or_simulated": "simulated",
+   "design": "growth",
+   "device": "Topcon",
+   "slab": "superficial",
+   "tile": "tile_022.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 291980,
+   "mean": 38.97976811374654,
+   "median": 32.0,
+   "sd": 30.27885782716085,
+   "p1": 1.0,
+   "p99": 138.0,
+   "zero_share": 0.0093273891966759,
+   "saturated_share": 0.0,
+   "empty_levels": 18,
+   "frame_over_inside": 1.0040708001537821,
+   "fine_power_share": 0.23752022002958215,
+   "rows_over_columns": 1.1024885667945123,
+   "q75_share_half_size": 0.7719442520775623,
+   "zone_dx_mm": -0.0411851580403726,
+   "zone_dy_mm": 0.09278011330391545,
+   "zone_distance_mm": 0.10151042639797084,
+   "real_or_simulated": "simulated",
+   "design": "units",
+   "device": "Topcon",
+   "slab": "deep",
+   "tile": "tile_023.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 266576,
+   "mean": 28.63219842884349,
+   "median": 19.0,
+   "sd": 30.54640694026233,
+   "p1": 0.0,
+   "p99": 127.0,
+   "zero_share": 0.14762595221606647,
+   "saturated_share": 0.0,
+   "empty_levels": 19,
+   "frame_over_inside": 1.0262327289820048,
+   "fine_power_share": 0.441117309470977,
+   "rows_over_columns": 1.8249231206666456,
+   "q75_share_half_size": 0.6260604224376731,
+   "zone_dx_mm": 0.11865419781252855,
+   "zone_dy_mm": -0.043155266899018524,
+   "zone_distance_mm": 0.12625844811203796,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Zeiss",
+   "slab": "deep",
+   "tile": "tile_024.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 342938,
+   "mean": 76.61846433518005,
+   "median": 65.0,
+   "sd": 53.35225788477796,
+   "p1": 3.0,
+   "p99": 241.0,
+   "zero_share": 0.00284582756232687,
+   "saturated_share": 0.0007060465720221606,
+   "empty_levels": 0,
+   "frame_over_inside": 0.9585600603223756,
+   "fine_power_share": 0.2470312893244733,
+   "rows_over_columns": 1.1583985668426324,
+   "q75_share_half_size": 0.6263201177285319,
+   "zone_dx_mm": -0.07185344966486217,
+   "zone_dy_mm": -0.23707402842227365,
+   "zone_distance_mm": 0.2477236629414031,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Topcon",
+   "slab": "superficial",
+   "tile": "tile_025.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 305112,
+   "mean": 46.6525980349723,
+   "median": 32.0,
+   "sd": 46.15498447199182,
+   "p1": 1.0,
+   "p99": 219.0,
+   "zero_share": 0.0067358466066482,
+   "saturated_share": 0.0004463512811634349,
+   "empty_levels": 0,
+   "frame_over_inside": 1.0534302055881979,
+   "fine_power_share": 0.16946660365682492,
+   "rows_over_columns": 1.2284177833936571,
+   "q75_share_half_size": 0.7607448926592798,
+   "zone_dx_mm": -0.14868461589856288,
+   "zone_dy_mm": -0.0671135415429385,
+   "zone_distance_mm": 0.1631298331493627,
+   "real_or_simulated": "simulated",
+   "design": "standin",
+   "device": "Topcon",
+   "slab": "superficial",
+   "tile": "tile_026.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 283152,
+   "mean": 35.16403815356648,
+   "median": 28.0,
+   "sd": 27.455894235955636,
+   "p1": 0.0,
+   "p99": 123.0,
+   "zero_share": 0.01065832756232687,
+   "saturated_share": 0.0,
+   "empty_levels": 19,
+   "frame_over_inside": 0.9724008074794112,
+   "fine_power_share": 0.2539229000780743,
+   "rows_over_columns": 1.171109892824791,
+   "q75_share_half_size": 0.7772247229916898,
+   "zone_dx_mm": 0.056855380470730806,
+   "zone_dy_mm": 0.10768098542057115,
+   "zone_distance_mm": 0.12176916239186675,
+   "real_or_simulated": "simulated",
+   "design": "growth",
+   "device": "Topcon",
+   "slab": "deep",
+   "tile": "tile_027.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 285935,
+   "mean": 38.75840222472299,
+   "median": 23.0,
+   "sd": 46.29855376136267,
+   "p1": 0.0,
+   "p99": 213.0,
+   "zero_share": 0.08283738746537396,
+   "saturated_share": 0.0017069555055401662,
+   "empty_levels": 0,
+   "frame_over_inside": 0.8928235569851114,
+   "fine_power_share": 0.15555260473353627,
+   "rows_over_columns": 1.1831829706971606,
+   "q75_share_half_size": 0.6634457236842105,
+   "zone_dx_mm": -0.043250986126224245,
+   "zone_dy_mm": -0.030233269858541804,
+   "zone_distance_mm": 0.052770241682507525,
+   "real_or_simulated": "simulated",
+   "design": "units",
+   "device": "Zeiss",
+   "slab": "superficial",
+   "tile": "tile_028.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 279195,
+   "mean": 33.3535562023892,
+   "median": 28.0,
+   "sd": 24.283926979161304,
+   "p1": 0.0,
+   "p99": 107.0,
+   "zero_share": 0.011020818905817175,
+   "saturated_share": 0.0,
+   "empty_levels": 21,
+   "frame_over_inside": 0.9755802504638547,
+   "fine_power_share": 0.3162740281974843,
+   "rows_over_columns": 1.1388552287738138,
+   "q75_share_half_size": 0.7734158587257618,
+   "zone_dx_mm": 0.006369494790769669,
+   "zone_dy_mm": 0.0799930310401241,
+   "zone_distance_mm": 0.0802462178477958,
+   "real_or_simulated": "simulated",
+   "design": "mesh",
+   "device": "Topcon",
+   "slab": "deep",
+   "tile": "tile_029.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 264385,
+   "mean": 28.55775515062327,
+   "median": 18.0,
+   "sd": 31.398008176617193,
+   "p1": 0.0,
+   "p99": 129.0,
+   "zero_share": 0.1692591109764543,
+   "saturated_share": 0.0,
+   "empty_levels": 30,
+   "frame_over_inside": 0.9975333261662148,
+   "fine_power_share": 0.45044788489803855,
+   "rows_over_columns": 1.7111099323749053,
+   "q75_share_half_size": 0.6251082063711911,
+   "zone_dx_mm": 0.1416475120172722,
+   "zone_dy_mm": -0.013303655083917149,
+   "zone_distance_mm": 0.14227088563467616,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Zeiss",
+   "slab": "deep",
+   "tile": "tile_030.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 314404,
+   "mean": 58.41260982946676,
+   "median": 46.0,
+   "sd": 55.05975811887853,
+   "p1": 0.0,
+   "p99": 234.0,
+   "zero_share": 0.12588458708448755,
+   "saturated_share": 0.0023643092105263158,
+   "empty_levels": 0,
+   "frame_over_inside": 0.9836257633396139,
+   "fine_power_share": 0.3042212273771184,
+   "rows_over_columns": 1.5058011903709703,
+   "q75_share_half_size": 0.579650709833795,
+   "zone_dx_mm": 0.0397764796617915,
+   "zone_dy_mm": 0.06384040790676426,
+   "zone_distance_mm": 0.07521812292251756,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Zeiss",
+   "slab": "superficial",
+   "tile": "tile_031.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 301669,
+   "mean": 51.01233282115651,
+   "median": 37.0,
+   "sd": 51.61760047982039,
+   "p1": 0.0,
+   "p99": 216.0,
+   "zero_share": 0.15033111149584488,
+   "saturated_share": 0.0004436461218836565,
+   "empty_levels": 0,
+   "frame_over_inside": 0.9262695781561976,
+   "fine_power_share": 0.2946615592224453,
+   "rows_over_columns": 1.224854902660412,
+   "q75_share_half_size": 0.5907418628808865,
+   "zone_dx_mm": 0.08215304685464957,
+   "zone_dy_mm": -0.016748135907788387,
+   "zone_distance_mm": 0.08384284801870699,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Zeiss",
+   "slab": "superficial",
+   "tile": "tile_032.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 284350,
+   "mean": 38.60193040166205,
+   "median": 23.0,
+   "sd": 46.80546225048211,
+   "p1": 0.0,
+   "p99": 218.0,
+   "zero_share": 0.0803540512465374,
+   "saturated_share": 0.0021695377423822716,
+   "empty_levels": 0,
+   "frame_over_inside": 0.8908543073560755,
+   "fine_power_share": 0.14405515710619834,
+   "rows_over_columns": 1.1263163978656914,
+   "q75_share_half_size": 0.6670814577562327,
+   "zone_dx_mm": -0.04403767965204245,
+   "zone_dy_mm": -0.03970050113464438,
+   "zone_distance_mm": 0.05929120524561643,
+   "real_or_simulated": "simulated",
+   "design": "mesh",
+   "device": "Zeiss",
+   "slab": "superficial",
+   "tile": "tile_033.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 345586,
+   "mean": 77.66913737880887,
+   "median": 68.0,
+   "sd": 52.88958141624945,
+   "p1": 2.0,
+   "p99": 238.0,
+   "zero_share": 0.005288586391966759,
+   "saturated_share": 0.000708751731301939,
+   "empty_levels": 0,
+   "frame_over_inside": 1.0631992617232875,
+   "fine_power_share": 0.30720337381621954,
+   "rows_over_columns": 0.9686020868626622,
+   "q75_share_half_size": 0.6063668628808865,
+   "zone_dx_mm": -0.08758806185638751,
+   "zone_dy_mm": 0.04236688526301151,
+   "zone_distance_mm": 0.09729656492727555,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Topcon",
+   "slab": "superficial",
+   "tile": "tile_034.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 266892,
+   "mean": 26.8623046875,
+   "median": 21.0,
+   "sd": 23.567274268588655,
+   "p1": 0.0,
+   "p99": 108.0,
+   "zero_share": 0.057638828774238225,
+   "saturated_share": 0.0,
+   "empty_levels": 14,
+   "frame_over_inside": 0.9415664054746022,
+   "fine_power_share": 0.3076761871246045,
+   "rows_over_columns": 1.1523337161250329,
+   "q75_share_half_size": 0.6780103012465374,
+   "zone_dx_mm": -0.04642869782397679,
+   "zone_dy_mm": -0.04036930209513015,
+   "zone_distance_mm": 0.06152482859202475,
+   "real_or_simulated": "simulated",
+   "design": "mesh",
+   "device": "Zeiss",
+   "slab": "deep",
+   "tile": "tile_035.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 336312,
+   "mean": 79.5722385734072,
+   "median": 69.0,
+   "sd": 48.21784910702502,
+   "p1": 10.0,
+   "p99": 210.0,
+   "zero_share": 0.00011091153047091413,
+   "saturated_share": 5.4103185595567865e-05,
+   "empty_levels": 0,
+   "frame_over_inside": 1.0049701110409084,
+   "fine_power_share": 0.3580343951180772,
+   "rows_over_columns": 1.0270470794743376,
+   "q75_share_half_size": 0.5823558691135734,
+   "zone_dx_mm": -0.07303178721968162,
+   "zone_dy_mm": 0.0902460621108602,
+   "zone_distance_mm": 0.11609476160024658,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Topcon",
+   "slab": "deep",
+   "tile": "tile_036.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 310755,
+   "mean": 52.1471931267313,
+   "median": 33.0,
+   "sd": 53.86673237194431,
+   "p1": 1.0,
+   "p99": 234.0,
+   "zero_share": 0.005937824619113573,
+   "saturated_share": 0.0011037049861495846,
+   "empty_levels": 0,
+   "frame_over_inside": 1.021975186579591,
+   "fine_power_share": 0.1275059158493095,
+   "rows_over_columns": 1.0254555158674281,
+   "q75_share_half_size": 0.7600631925207756,
+   "zone_dx_mm": 0.03341990332428756,
+   "zone_dy_mm": 0.11521582428765273,
+   "zone_distance_mm": 0.11996489530061699,
+   "real_or_simulated": "simulated",
+   "design": "standin",
+   "device": "Topcon",
+   "slab": "superficial",
+   "tile": "tile_037.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 270870,
+   "mean": 31.117265949619114,
+   "median": 26.0,
+   "sd": 23.262921929989336,
+   "p1": 1.0,
+   "p99": 108.0,
+   "zero_share": 0.009773740477839335,
+   "saturated_share": 0.0,
+   "empty_levels": 35,
+   "frame_over_inside": 0.9944583774778091,
+   "fine_power_share": 0.2633364452236916,
+   "rows_over_columns": 1.108929024730059,
+   "q75_share_half_size": 0.789830765235457,
+   "zone_dx_mm": -0.07773591671539257,
+   "zone_dy_mm": 0.05531412165619072,
+   "zone_distance_mm": 0.09540715278310279,
+   "real_or_simulated": "simulated",
+   "design": "growth",
+   "device": "Topcon",
+   "slab": "deep",
+   "tile": "tile_038.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 340862,
+   "mean": 73.06133407635042,
+   "median": 64.0,
+   "sd": 50.18329625228032,
+   "p1": 1.0,
+   "p99": 235.0,
+   "zero_share": 0.006725025969529086,
+   "saturated_share": 0.0006492382271468144,
+   "empty_levels": 0,
+   "frame_over_inside": 1.013302258706098,
+   "fine_power_share": 0.30304442408192245,
+   "rows_over_columns": 1.236925151531786,
+   "q75_share_half_size": 0.6116689750692521,
+   "zone_dx_mm": -0.04656828356107825,
+   "zone_dy_mm": 0.04944645572115032,
+   "zone_distance_mm": 0.06792316995848081,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Topcon",
+   "slab": "superficial",
+   "tile": "tile_039.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 262842,
+   "mean": 25.97193126731302,
+   "median": 21.0,
+   "sd": 21.688986072153615,
+   "p1": 0.0,
+   "p99": 104.0,
+   "zero_share": 0.044591845567867036,
+   "saturated_share": 0.0,
+   "empty_levels": 15,
+   "frame_over_inside": 0.9938316774435151,
+   "fine_power_share": 0.30348027711283077,
+   "rows_over_columns": 1.1271137545244265,
+   "q75_share_half_size": 0.6814729051246537,
+   "zone_dx_mm": -0.03053905610853568,
+   "zone_dy_mm": -0.018092318311971542,
+   "zone_distance_mm": 0.035495998787215315,
+   "real_or_simulated": "simulated",
+   "design": "growth",
+   "device": "Zeiss",
+   "slab": "deep",
+   "tile": "tile_040.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 265317,
+   "mean": 27.950289993074794,
+   "median": 25.0,
+   "sd": 20.17226740756313,
+   "p1": 0.0,
+   "p99": 87.0,
+   "zero_share": 0.04527354570637119,
+   "saturated_share": 0.0,
+   "empty_levels": 21,
+   "frame_over_inside": 0.902189622087145,
+   "fine_power_share": 0.35374361275086164,
+   "rows_over_columns": 1.1762636389501993,
+   "q75_share_half_size": 0.6802718144044322,
+   "zone_dx_mm": -0.052265957043108775,
+   "zone_dy_mm": -0.04409959395871273,
+   "zone_distance_mm": 0.06838497242052105,
+   "real_or_simulated": "simulated",
+   "design": "standin",
+   "device": "Zeiss",
+   "slab": "deep",
+   "tile": "tile_041.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 276473,
+   "mean": 36.325254826004155,
+   "median": 35.0,
+   "sd": 19.79864432900592,
+   "p1": 1.0,
+   "p99": 84.0,
+   "zero_share": 0.006554600934903047,
+   "saturated_share": 0.0,
+   "empty_levels": 1,
+   "frame_over_inside": 1.0243121199116703,
+   "fine_power_share": 0.3937133128202255,
+   "rows_over_columns": 1.058055455984509,
+   "q75_share_half_size": 0.774389716066482,
+   "zone_dx_mm": -0.15141052817309933,
+   "zone_dy_mm": -0.07889114345657042,
+   "zone_distance_mm": 0.17073066671673862,
+   "real_or_simulated": "simulated",
+   "design": "standin",
+   "device": "Topcon",
+   "slab": "deep",
+   "tile": "tile_042.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 340989,
+   "mean": 85.01267637638504,
+   "median": 76.0,
+   "sd": 46.99391174827179,
+   "p1": 16.0,
+   "p99": 209.36999999999534,
+   "zero_share": 1.8936114958448752e-05,
+   "saturated_share": 6.492382271468144e-05,
+   "empty_levels": 0,
+   "frame_over_inside": 1.0371220721980108,
+   "fine_power_share": 0.45479491130786254,
+   "rows_over_columns": 1.124802226412023,
+   "q75_share_half_size": 0.5740131578947368,
+   "zone_dx_mm": -0.08624911089283303,
+   "zone_dy_mm": 0.025673922063406143,
+   "zone_distance_mm": 0.08998921826486805,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Topcon",
+   "slab": "deep",
+   "tile": "tile_043.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 309649,
+   "mean": 51.260404042590025,
+   "median": 29.0,
+   "sd": 54.97237601766175,
+   "p1": 1.0,
+   "p99": 230.0,
+   "zero_share": 0.006627640235457063,
+   "saturated_share": 0.0009251644736842105,
+   "empty_levels": 0,
+   "frame_over_inside": 1.012761196216474,
+   "fine_power_share": 0.12691269316423565,
+   "rows_over_columns": 1.041636253589713,
+   "q75_share_half_size": 0.7608530990304709,
+   "zone_dx_mm": 0.052818493043369184,
+   "zone_dy_mm": 0.127881165392329,
+   "zone_distance_mm": 0.1383596244193827,
+   "real_or_simulated": "simulated",
+   "design": "growth",
+   "device": "Topcon",
+   "slab": "superficial",
+   "tile": "tile_044.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 272458,
+   "mean": 29.275082236842106,
+   "median": 22.0,
+   "sd": 27.82873445766177,
+   "p1": 0.0,
+   "p99": 128.0,
+   "zero_share": 0.0699121364265928,
+   "saturated_share": 4.05773891966759e-05,
+   "empty_levels": 4,
+   "frame_over_inside": 0.9287542274010457,
+   "fine_power_share": 0.25374459201555477,
+   "rows_over_columns": 1.170186224320584,
+   "q75_share_half_size": 0.6745801592797784,
+   "zone_dx_mm": -0.05701624657064481,
+   "zone_dy_mm": -0.052929598193872794,
+   "zone_distance_mm": 0.0777971383661982,
+   "real_or_simulated": "simulated",
+   "design": "units",
+   "device": "Zeiss",
+   "slab": "deep",
+   "tile": "tile_045.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 285344,
+   "mean": 39.35658598078255,
+   "median": 22.0,
+   "sd": 47.91050256602692,
+   "p1": 0.0,
+   "p99": 217.0,
+   "zero_share": 0.09053627077562326,
+   "saturated_share": 0.0019071372922437673,
+   "empty_levels": 0,
+   "frame_over_inside": 0.9303162888972514,
+   "fine_power_share": 0.1464946232889763,
+   "rows_over_columns": 1.197263774125092,
+   "q75_share_half_size": 0.6643546572022161,
+   "zone_dx_mm": -0.04259079361988396,
+   "zone_dy_mm": -0.0422767888755133,
+   "zone_distance_mm": 0.06001085384158664,
+   "real_or_simulated": "simulated",
+   "design": "growth",
+   "device": "Zeiss",
+   "slab": "superficial",
+   "tile": "tile_046.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 286235,
+   "mean": 36.142716088123265,
+   "median": 23.0,
+   "sd": 40.4029055140437,
+   "p1": 0.0,
+   "p99": 192.0,
+   "zero_share": 0.060676722645429365,
+   "saturated_share": 0.0008548303324099723,
+   "empty_levels": 0,
+   "frame_over_inside": 0.9720638948841274,
+   "fine_power_share": 0.20085201169584557,
+   "rows_over_columns": 1.1566132168262713,
+   "q75_share_half_size": 0.6640841412742382,
+   "zone_dx_mm": -0.040598065132397464,
+   "zone_dy_mm": -0.0026694675226585254,
+   "zone_distance_mm": 0.040685733978249865,
+   "real_or_simulated": "simulated",
+   "design": "units",
+   "device": "Zeiss",
+   "slab": "superficial",
+   "tile": "tile_047.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 283148,
+   "mean": 35.12633364352493,
+   "median": 24.0,
+   "sd": 39.16427900815517,
+   "p1": 0.0,
+   "p99": 194.0,
+   "zero_share": 0.05096790599030471,
+   "saturated_share": 0.0009386902700831025,
+   "empty_levels": 0,
+   "frame_over_inside": 0.9773493271133601,
+   "fine_power_share": 0.19193706807779123,
+   "rows_over_columns": 1.2147337660194086,
+   "q75_share_half_size": 0.6700787742382271,
+   "zone_dx_mm": -0.03331790398094413,
+   "zone_dy_mm": -0.0012256495728834962,
+   "zone_distance_mm": 0.03334044004746971,
+   "real_or_simulated": "simulated",
+   "design": "mesh",
+   "device": "Zeiss",
+   "slab": "superficial",
+   "tile": "tile_048.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 339911,
+   "mean": 85.83964356821329,
+   "median": 78.0,
+   "sd": 46.49191460542745,
+   "p1": 15.0,
+   "p99": 207.0,
+   "zero_share": 5.410318559556787e-06,
+   "saturated_share": 4.3282548476454294e-05,
+   "empty_levels": 0,
+   "frame_over_inside": 0.9854564019696492,
+   "fine_power_share": 0.453029547536196,
+   "rows_over_columns": 1.2171567711407776,
+   "q75_share_half_size": 0.5793152700831025,
+   "zone_dx_mm": -0.045932397529139864,
+   "zone_dy_mm": 0.03135513498217909,
+   "zone_distance_mm": 0.05561411360909751,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Topcon",
+   "slab": "deep",
+   "tile": "tile_049.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 266962,
+   "mean": 27.085523610630194,
+   "median": 22.0,
+   "sd": 23.042623288570784,
+   "p1": 0.0,
+   "p99": 105.0,
+   "zero_share": 0.05512844096260388,
+   "saturated_share": 0.0,
+   "empty_levels": 13,
+   "frame_over_inside": 0.9011594720886976,
+   "fine_power_share": 0.3248048149368274,
+   "rows_over_columns": 1.1839500485884185,
+   "q75_share_half_size": 0.6775666551246537,
+   "zone_dx_mm": -0.03346445303680298,
+   "zone_dy_mm": -0.008638906920297952,
+   "zone_distance_mm": 0.034561544089203595,
+   "real_or_simulated": "simulated",
+   "design": "mesh",
+   "device": "Zeiss",
+   "slab": "deep",
+   "tile": "tile_050.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 271299,
+   "mean": 28.80478759089335,
+   "median": 22.0,
+   "sd": 27.01441104052692,
+   "p1": 0.0,
+   "p99": 124.0,
+   "zero_share": 0.06866505799861496,
+   "saturated_share": 0.0,
+   "empty_levels": 12,
+   "frame_over_inside": 0.9683060110010562,
+   "fine_power_share": 0.26245254543053737,
+   "rows_over_columns": 1.2478079956586976,
+   "q75_share_half_size": 0.6753917070637119,
+   "zone_dx_mm": -0.032805493273542694,
+   "zone_dy_mm": -0.019425098094170316,
+   "zone_distance_mm": 0.0381252518009861,
+   "real_or_simulated": "simulated",
+   "design": "units",
+   "device": "Zeiss",
+   "slab": "deep",
+   "tile": "tile_051.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 342153,
+   "mean": 70.83215298216759,
+   "median": 61.0,
+   "sd": 51.40210043316425,
+   "p1": 1.0,
+   "p99": 231.0,
+   "zero_share": 0.0072038391620498615,
+   "saturated_share": 0.000495044148199446,
+   "empty_levels": 0,
+   "frame_over_inside": 0.998468357307052,
+   "fine_power_share": 0.30002243064519135,
+   "rows_over_columns": 1.472265472699418,
+   "q75_share_half_size": 0.6221974549861495,
+   "zone_dx_mm": -0.030889617842996132,
+   "zone_dy_mm": -0.07796604924378818,
+   "zone_distance_mm": 0.08386222823876759,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Topcon",
+   "slab": "superficial",
+   "tile": "tile_052.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 289595,
+   "mean": 38.00123355263158,
+   "median": 30.0,
+   "sd": 29.66676522212977,
+   "p1": 1.0,
+   "p99": 131.0,
+   "zero_share": 0.009971217105263159,
+   "saturated_share": 0.0,
+   "empty_levels": 8,
+   "frame_over_inside": 0.9317417058181243,
+   "fine_power_share": 0.23614624807538503,
+   "rows_over_columns": 1.1173490983563765,
+   "q75_share_half_size": 0.7706565962603878,
+   "zone_dx_mm": 0.06445029476385339,
+   "zone_dy_mm": 0.05968480603448284,
+   "zone_distance_mm": 0.08784142853188026,
+   "real_or_simulated": "simulated",
+   "design": "units",
+   "device": "Topcon",
+   "slab": "deep",
+   "tile": "tile_053.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 272333,
+   "mean": 31.105890754847646,
+   "median": 21.0,
+   "sd": 31.49907306191533,
+   "p1": 0.0,
+   "p99": 129.0,
+   "zero_share": 0.1330505540166205,
+   "saturated_share": 0.0,
+   "empty_levels": 17,
+   "frame_over_inside": 0.9781883626701225,
+   "fine_power_share": 0.40244841269714055,
+   "rows_over_columns": 1.7708949663776739,
+   "q75_share_half_size": 0.6301289819944599,
+   "zone_dx_mm": 0.05819259483203868,
+   "zone_dy_mm": 0.04438691608395089,
+   "zone_distance_mm": 0.07318863581683643,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Zeiss",
+   "slab": "deep",
+   "tile": "tile_054.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 306469,
+   "mean": 54.251766469009695,
+   "median": 43.0,
+   "sd": 51.14990223091503,
+   "p1": 0.0,
+   "p99": 208.0,
+   "zero_share": 0.1329748095567867,
+   "saturated_share": 0.0001271424861495845,
+   "empty_levels": 0,
+   "frame_over_inside": 1.0177813040674353,
+   "fine_power_share": 0.2753782593556242,
+   "rows_over_columns": 1.1854303188711943,
+   "q75_share_half_size": 0.6025579986149584,
+   "zone_dx_mm": -0.06920799773224909,
+   "zone_dy_mm": -0.11367194831091638,
+   "zone_distance_mm": 0.13308290191796482,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Zeiss",
+   "slab": "superficial",
+   "tile": "tile_055.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 281078,
+   "mean": 34.73747781769391,
+   "median": 22.0,
+   "sd": 40.948337986924045,
+   "p1": 0.0,
+   "p99": 200.0,
+   "zero_share": 0.05784983119806094,
+   "saturated_share": 0.0011821546052631579,
+   "empty_levels": 0,
+   "frame_over_inside": 0.9804194470073245,
+   "fine_power_share": 0.17976870193792782,
+   "rows_over_columns": 1.1862126884421698,
+   "q75_share_half_size": 0.6693646121883656,
+   "zone_dx_mm": -0.03585041334537312,
+   "zone_dy_mm": 0.003782869130651471,
+   "zone_distance_mm": 0.0360494415475988,
+   "real_or_simulated": "simulated",
+   "design": "growth",
+   "device": "Zeiss",
+   "slab": "superficial",
+   "tile": "tile_056.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 281040,
+   "mean": 33.69312402614266,
+   "median": 28.0,
+   "sd": 24.816619060080086,
+   "p1": 0.0,
+   "p99": 108.0,
+   "zero_share": 0.011513157894736841,
+   "saturated_share": 0.0,
+   "empty_levels": 23,
+   "frame_over_inside": 1.020946065810185,
+   "fine_power_share": 0.30593487816230786,
+   "rows_over_columns": 1.1032169523689572,
+   "q75_share_half_size": 0.7721714854570637,
+   "zone_dx_mm": 0.018531292004859548,
+   "zone_dy_mm": 0.10602394115442287,
+   "zone_distance_mm": 0.1076312449119023,
+   "real_or_simulated": "simulated",
+   "design": "mesh",
+   "device": "Topcon",
+   "slab": "deep",
+   "tile": "tile_057.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 342307,
+   "mean": 74.3974609375,
+   "median": 65.0,
+   "sd": 51.22727661929723,
+   "p1": 2.0,
+   "p99": 238.0,
+   "zero_share": 0.004958556959833795,
+   "saturated_share": 0.0010306656855955678,
+   "empty_levels": 0,
+   "frame_over_inside": 1.0265926615957746,
+   "fine_power_share": 0.2566837046450551,
+   "rows_over_columns": 1.0000142036071358,
+   "q75_share_half_size": 0.6179990477839336,
+   "zone_dx_mm": -0.08133711780575548,
+   "zone_dy_mm": 0.06187940272781783,
+   "zone_distance_mm": 0.10219974175553877,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Topcon",
+   "slab": "superficial",
+   "tile": "tile_058.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 340678,
+   "mean": 86.88153295966066,
+   "median": 79.0,
+   "sd": 44.957367925433815,
+   "p1": 18.0,
+   "p99": 204.0,
+   "zero_share": 6.492382271468144e-05,
+   "saturated_share": 3.246191135734072e-05,
+   "empty_levels": 0,
+   "frame_over_inside": 0.9673039921905129,
+   "fine_power_share": 0.4937883556080514,
+   "rows_over_columns": 1.1109601264782145,
+   "q75_share_half_size": 0.5617425554016621,
+   "zone_dx_mm": -0.038111038180847365,
+   "zone_dy_mm": 0.026211229530081974,
+   "zone_distance_mm": 0.046254510965965764,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Topcon",
+   "slab": "deep",
+   "tile": "tile_059.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 274761,
+   "mean": 36.41736279432133,
+   "median": 36.0,
+   "sd": 19.49079290451975,
+   "p1": 1.0,
+   "p99": 84.0,
+   "zero_share": 0.006159647680055402,
+   "saturated_share": 0.0,
+   "empty_levels": 19,
+   "frame_over_inside": 1.0042049269111057,
+   "fine_power_share": 0.38685657327107054,
+   "rows_over_columns": 1.1210482474847152,
+   "q75_share_half_size": 0.7776467278393352,
+   "zone_dx_mm": 0.02560886862022114,
+   "zone_dy_mm": 0.11117598365030087,
+   "zone_distance_mm": 0.1140873064482623,
+   "real_or_simulated": "simulated",
+   "design": "standin",
+   "device": "Topcon",
+   "slab": "deep",
+   "tile": "tile_060.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 337202,
+   "mean": 79.93859017918975,
+   "median": 69.0,
+   "sd": 45.12653251596847,
+   "p1": 16.0,
+   "p99": 203.0,
+   "zero_share": 2.7051592797783934e-06,
+   "saturated_share": 3.246191135734072e-05,
+   "empty_levels": 1,
+   "frame_over_inside": 1.0152249021319406,
+   "fine_power_share": 0.4575633935262573,
+   "rows_over_columns": 1.1315890166946634,
+   "q75_share_half_size": 0.5811547783933518,
+   "zone_dx_mm": -0.025046126994680937,
+   "zone_dy_mm": 0.1601890791223405,
+   "zone_distance_mm": 0.16213528162462715,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Topcon",
+   "slab": "deep",
+   "tile": "tile_061.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 307590,
+   "mean": 49.795227557998615,
+   "median": 30.0,
+   "sd": 52.76275102435273,
+   "p1": 1.0,
+   "p99": 231.0,
+   "zero_share": 0.0055861539127423825,
+   "saturated_share": 0.0010360760041551247,
+   "empty_levels": 0,
+   "frame_over_inside": 1.0480729928160497,
+   "fine_power_share": 0.1268949701075939,
+   "rows_over_columns": 1.067627251854739,
+   "q75_share_half_size": 0.764099290166205,
+   "zone_dx_mm": 0.0457126083815028,
+   "zone_dy_mm": 0.12878006296449224,
+   "zone_distance_mm": 0.13665265157390552,
+   "real_or_simulated": "simulated",
+   "design": "mesh",
+   "device": "Topcon",
+   "slab": "superficial",
+   "tile": "tile_062.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 261584,
+   "mean": 26.780576415339336,
+   "median": 17.0,
+   "sd": 29.889665964829298,
+   "p1": 0.0,
+   "p99": 126.0,
+   "zero_share": 0.15913369979224376,
+   "saturated_share": 0.0,
+   "empty_levels": 16,
+   "frame_over_inside": 1.0314716067694831,
+   "fine_power_share": 0.4036795744484126,
+   "rows_over_columns": 1.5204955498038082,
+   "q75_share_half_size": 0.636340027700831,
+   "zone_dx_mm": -0.16134282497705377,
+   "zone_dy_mm": -0.05342921781780625,
+   "zone_distance_mm": 0.16995937305191142,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Zeiss",
+   "slab": "deep",
+   "tile": "tile_063.png"
+  },
+  {
+   "file_bytes": 370455,
+   "width": 608,
+   "height": 608,
+   "mode": "L",
+   "bit_depth": 8,
+   "colour_type": 0,
+   "chunks": "IDAT+IEND+IHDR",
+   "png_info_keys": [],
+   "compressed_bytes_if_png9": 315703,
+   "mean": 53.99495758310249,
+   "median": 43.0,
+   "sd": 48.38096688067319,
+   "p1": 0.0,
+   "p99": 209.0,
+   "zero_share": 0.08414938971606649,
+   "saturated_share": 0.00022182306094182825,
+   "empty_levels": 0,
+   "frame_over_inside": 1.076967262159159,
+   "fine_power_share": 0.22004128673150306,
+   "rows_over_columns": 0.8714622670453005,
+   "q75_share_half_size": 0.608044061634349,
+   "zone_dx_mm": -0.018530408820471436,
+   "zone_dy_mm": -0.010313474757393611,
+   "zone_distance_mm": 0.021207164181596766,
+   "real_or_simulated": "real",
+   "design": null,
+   "device": "Zeiss",
+   "slab": "superficial",
+   "tile": "tile_064.png"
+  }
+ ]
+}

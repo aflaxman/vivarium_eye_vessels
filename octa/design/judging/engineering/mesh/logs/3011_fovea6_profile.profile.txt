@@ -1,0 +1,91 @@
+         756314 function calls (727589 primitive calls) in 32.780 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1014 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.080    0.080   32.780   32.780 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/build.py:184(make_network)
+        6    0.935    0.156   29.266    4.878 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/mesh.py:178(build)
+        6   13.133    2.189   13.427    2.238 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/build.py:151(beyond_zone)
+        3    0.019    0.006   10.975    3.658 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/build.py:399(<lambda>)
+        3    0.018    0.006   10.897    3.632 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/build.py:289(rpc_zone_void)
+       13    0.136    0.010    4.586    0.353 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/layers.py:288(bed_density)
+      172    0.457    0.003    4.568    0.027 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/layers.py:235(thickness)
+        3    0.045    0.015    4.453    1.484 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/build.py:402(<lambda>)
+      176    0.632    0.004    4.382    0.025 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/layers.py:219(nfl)
+        6    2.851    0.475    3.138    0.523 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/mesh.py:62(thin)
+        1    0.002    0.002    2.569    2.569 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/build.py:330(<lambda>)
+        1    0.004    0.004    2.513    2.513 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/build.py:281(zone_void)
+       22    2.207    0.100    2.342    0.106 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/hashing.py:60(noise)
+      348    0.964    0.003    2.270    0.007 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/layers.py:146(_eccentricities)
+        6    0.472    0.079    1.971    0.329 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/mesh.py:310(_strands)
+        1    0.161    0.161    1.372    1.372 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/build.py:966(solve_flow)
+      179    1.007    0.006    1.205    0.007 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/layers.py:174(_fibre_coordinates)
+      373    1.162    0.003    1.162    0.003 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/layers.py:133(zone_shape)
+        1    0.000    0.000    1.073    1.073 /opt/vev/lib/python3.11/site-packages/scipy/sparse/linalg/_dsolve/linsolve.py:134(spsolve)
+        1    1.072    1.072    1.072    1.072 {built-in method scipy.sparse.linalg._dsolve._superlu.gssv}
+        1    0.083    0.083    0.998    0.998 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/build.py:567(wire)
+      131    0.085    0.001    0.973    0.007 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/hashing.py:29(bits)
+      115    0.020    0.000    0.969    0.008 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/hashing.py:39(uniform)
+      180    0.309    0.002    0.951    0.005 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/layers.py:194(_ring)
+        6    0.002    0.000    0.945    0.158 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/build.py:277(patchy)
+        3    0.002    0.001    0.822    0.274 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/build.py:391(rpc_density)
+        6    0.038    0.006    0.786    0.131 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/mesh.py:49(lattice_candidates)
+      840    0.782    0.001    0.782    0.001 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/hashing.py:21(_mix)
+      360    0.490    0.001    0.641    0.002 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/layers.py:198(<lambda>)
+      692    0.607    0.001    0.607    0.001 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/layers.py:157(_profile)
+       23    0.214    0.009    0.605    0.026 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/layers.py:278(beyond_faz)
+      348    0.504    0.001    0.530    0.002 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/layers.py:140(_stretch)
+        1    0.001    0.001    0.511    0.511 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/build.py:328(<lambda>)
+        1    0.001    0.001    0.500    0.500 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/build.py:332(<lambda>)
+     1463    0.442    0.000    0.442    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+        1    0.000    0.000    0.411    0.411 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/build.py:360(<lambda>)
+      158    0.008    0.000    0.397    0.003 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/layers.py:341(bed_depth)
+       24    0.004    0.000    0.391    0.016 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/layers.py:270(faz_radius)
+        1    0.000    0.000    0.345    0.345 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/build.py:363(<lambda>)
+        1    0.019    0.019    0.331    0.331 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/build.py:304(svp_direction)
+        1    0.000    0.000    0.326    0.326 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/build.py:346(<lambda>)
+       10    0.238    0.024    0.326    0.033 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/build.py:884(port_tree)
+        1    0.000    0.000    0.306    0.306 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/build.py:343(<lambda>)
+        2    0.270    0.135    0.271    0.135 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/build.py:142(nearest)
+       25    0.190    0.008    0.255    0.010 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/build.py:273(<lambda>)
+
+
+         756314 function calls (727589 primitive calls) in 32.780 seconds
+
+   Ordered by: internal time
+   List reduced from 1014 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        6   13.133    2.189   13.427    2.238 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/build.py:151(beyond_zone)
+        6    2.851    0.475    3.138    0.523 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/mesh.py:62(thin)
+       22    2.207    0.100    2.342    0.106 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/hashing.py:60(noise)
+      373    1.162    0.003    1.162    0.003 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/layers.py:133(zone_shape)
+        1    1.072    1.072    1.072    1.072 {built-in method scipy.sparse.linalg._dsolve._superlu.gssv}
+      179    1.007    0.006    1.205    0.007 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/layers.py:174(_fibre_coordinates)
+      348    0.964    0.003    2.270    0.007 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/layers.py:146(_eccentricities)
+        6    0.935    0.156   29.266    4.878 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/mesh.py:178(build)
+      840    0.782    0.001    0.782    0.001 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/hashing.py:21(_mix)
+      176    0.632    0.004    4.382    0.025 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/layers.py:219(nfl)
+      692    0.607    0.001    0.607    0.001 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/layers.py:157(_profile)
+      348    0.504    0.001    0.530    0.002 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/layers.py:140(_stretch)
+      360    0.490    0.001    0.641    0.002 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/layers.py:198(<lambda>)
+        6    0.472    0.079    1.971    0.329 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/mesh.py:310(_strands)
+      172    0.457    0.003    4.568    0.027 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/layers.py:235(thickness)
+     1463    0.442    0.000    0.442    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+      180    0.309    0.002    0.951    0.005 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/layers.py:194(_ring)
+        2    0.270    0.135    0.271    0.135 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/build.py:142(nearest)
+       10    0.238    0.024    0.326    0.033 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/build.py:884(port_tree)
+       78    0.221    0.003    0.221    0.003 {built-in method numpy._core._multiarray_umath._unique_hash}
+      539    0.220    0.000    0.224    0.000 /opt/vev/lib/python3.11/site-packages/numpy/lib/_function_base_impl.py:1682(angle)
+       23    0.214    0.009    0.605    0.026 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/layers.py:278(beyond_faz)
+       25    0.190    0.008    0.255    0.010 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/build.py:273(<lambda>)
+        1    0.169    0.169    0.213    0.213 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/build.py:573(<dictcomp>)
+       21    0.163    0.008    0.164    0.008 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/layers.py:283(on_disc)
+      228    0.162    0.001    0.162    0.001 /opt/vev/lib/python3.11/site-packages/numpy/lib/_shape_base_impl.py:625(column_stack)
+        1    0.161    0.161    1.372    1.372 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/build.py:966(solve_flow)
+      943    0.158    0.000    0.158    0.000 /opt/vev/lib/python3.11/site-packages/numpy/_core/_methods.py:96(_clip)
+        5    0.150    0.030    0.188    0.038 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/mesh/proto/build.py:841(cross_strands)
+      908    0.145    0.000    0.145    0.000 {method 'astype' of 'numpy.ndarray' objects}
+
+

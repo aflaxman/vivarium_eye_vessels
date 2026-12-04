@@ -1,0 +1,30 @@
+{
+ "grey_p50_rel": {
+  "angiovue_3mm": "Lumen series: thin volume reaches the real median only with saturated capillaries of 8 to 9 um; export still 50 % above ROSE-1 at 5 um",
+  "angiovue_regions": "These regions measure like ROSE-1's slab of both complexes"
+ },
+ "ridge_brightness_rel": {
+  "angiovue_3mm": "Bench: a lone 6 um capillary reads 0.23 (thin volume) and 0.52 (export) of the plateau; the instrument sets this"
+ },
+ "ridge_beading_cv": {
+  "angiovue_3mm": "Thin volume: the CV is right (0.173 against 0.177), its miss is the autocorrelation at 1 px. Export: capillaries too smooth along their course on every network and lumen"
+ },
+ "wide_grain_cv": {
+  "angiovue_3mm": "Same on every network: the thin volume's speckle is too coarse on wide vessels"
+ },
+ "zone_black_share": {
+  "angiovue_3mm": "Thin volume: its superficial slab is empty in the pit of its layer model"
+ },
+ "zone_area_mm2": {
+  "angiovue_3mm": "Same outline in both columns: the thin volume loses the dim capillaries round the zone"
+ },
+ "density": {
+  "angiovue_3mm": "Instrument moves this by 3 to 20 real SDs, the choice among the three designs by 0.4 to 2 (all devices)"
+ },
+ "skeleton_mm_per_mm2": {
+  "angiovue_3mm": "Anatomy puts 21 to 27 mm/mm2 in a plexus: export shows all of it, thin volume a third"
+ },
+ "pair_correlation": {
+  "angiovue_3mm": "Real deep exports are shown about 1.25 times brighter than the same structures in the combined slab"
+ }
+}

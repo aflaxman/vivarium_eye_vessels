@@ -1,0 +1,306 @@
+### /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/tools/py.sh /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/tools/run_variant.py mesh twigs 3011_fovea3_twigs 23:56:23 load 6.15 6.25 5.88
+{"design": "mesh", "variant": "twigs", "name": "3011_fovea3_twigs", "handle": "a copy of the node table without 11318 rows of twigs thinner than 12.0 um, passed as eye=(state, table)", "seconds": 5.1, "load": [6.13671875, 6.244140625, 5.880859375], "lesion": [0.9, 0.6, 0.3], "faz_factor": 1.25, "vein_factor": 1.3}
+### exit 0
+### /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/tools/py.sh /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/tools/check_network.py mesh 3011_fovea3_twigs 23:56:29 load 6.14 6.24 5.88
+{
+ "design": "mesh",
+ "name": "3011_fovea3_twigs",
+ "seed": 3011,
+ "centre": [
+  0.0,
+  0.0
+ ],
+ "side": 3.0,
+ "nodes": 124003,
+ "segments": 129483,
+ "numbers": {
+  "node_index_is_0_to_n": true,
+  "ids_in_range": true,
+  "nonfinite_node_values": 0,
+  "nonfinite_radius": 0,
+  "radius_not_positive": 0,
+  "kinds": [
+   1,
+   2,
+   3
+  ],
+  "beds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "self_loops": 0,
+  "zero_length_segments": 0,
+  "duplicate_segments": 0,
+  "unused_nodes": 0,
+  "longest_capillary_piece_um": 76.61478777275853,
+  "median_capillary_piece_um": 7.056746035045535,
+  "capillary_lumen_um": {
+   "min": 4.2,
+   "p1": 4.2,
+   "median": 6.244920910789824,
+   "p99": 9.619185028925898,
+   "max": 13.601462306364532
+  },
+  "segments_in_field": 77474,
+  "capillary_length_in_field_mm_per_mm2": 57.40710600910128,
+  "length_in_field_by_bed_mm_per_mm2": {
+   "0": 0.0,
+   "1": 22.707134996314167,
+   "2": 17.880214401060627,
+   "3": 14.959601874295792,
+   "4": 1.860154737430688
+  },
+  "vessel_length_in_field_by_kind_mm_per_mm2": {
+   "1": 6.062240331845274,
+   "2": 7.0759442017979755,
+   "3": 57.40710600910128
+  },
+  "capillaries_wider_than_10um_share_of_length": 0.005877605835056713,
+  "arteries_veins_not_of_node_table_share_of_vessel_length": 0.12107568837318426
+ },
+ "drawn_vessels": {
+  "artery": {
+   "node_table_length_in_field_mm": 30.36291949160351,
+   "network_length_in_field_mm": 19.778804521613786,
+   "node_table_mean_radius_um": 8.298417120451827,
+   "network_mean_radius_um": 9.887001488933416,
+   "largest_distance_from_node_table_um": 2.220446049250313e-13,
+   "pieces_with_another_radius": 0,
+   "pieces": 1010
+  },
+  "vein": {
+   "node_table_length_in_field_mm": 32.078506481386604,
+   "network_length_in_field_mm": 21.346535690052427,
+   "node_table_mean_radius_um": 8.443135608946214,
+   "network_mean_radius_um": 10.194673583964159,
+   "largest_distance_from_node_table_um": 2.220446049250313e-13,
+   "pieces_with_another_radius": 0,
+   "pieces": 983
+  }
+ },
+ "connection": {
+  "components": 33,
+  "components_holding_capillaries_of_the_field": 1,
+  "capillary_length_on_artery_and_vein_share": 1.0,
+  "capillary_length_on_one_system_only_share": 0.0,
+  "capillary_length_on_neither_share": 0.0,
+  "capillary_segments_on_neither": 0,
+  "capillary_segments_on_one_only": 0,
+  "the_same_well_inside_the_field": {
+   "on_one_system_only_share": 0.0,
+   "on_neither_share": 0.0
+  },
+  "blind_capillary_ends_in_field": 0,
+  "blind_capillary_ends_well_inside": 0,
+  "blind_ends_of_any_vessel_well_inside": 21,
+  "junction_degrees_of_capillary_nodes_in_field": {
+   "2": 62820,
+   "3": 5592,
+   "4": 427
+  }
+ },
+ "avascular_zone": {
+  "outline_area_mm2": 0.3429848248128799,
+  "outline_mean_radius_mm": 0.3299958549073886,
+  "nodes_more_than_2um_inside_own_outline": 226,
+  "deepest_inside_own_outline_um": 42.70458048918074,
+  "segments_inside_own_outline_by_kind": {
+   "1": 0,
+   "2": 0,
+   "3": 246
+  },
+  "segments_inside_own_outline_by_bed": {
+   "0": 0,
+   "1": 246,
+   "2": 0,
+   "3": 0,
+   "4": 0
+  },
+  "nearest_node_to_the_fovea_mm": 0.2728649463209934,
+  "innermost_vessel_beyond_own_outline_um_by_10deg": {
+   "median": -13.989746528395852,
+   "largest": 25.563769562903794,
+   "smallest": -42.70458048918074
+  },
+  "engine_zone_mean_radius_mm": 0.53392464313499,
+  "nodes_inside_engine_zone_by_what": {
+   "drawn": 5,
+   "other_arteries_veins": 135,
+   "capillary": 2582
+  }
+ },
+ "depth": {
+  "depth_range_um": [
+   6.582928264717831,
+   172.37011657455778
+  ],
+  "nodes_whose_lumen_is_above_the_inner_limiting_membrane": 0,
+  "capillary_depth_um_by_bed": {
+   "0": {
+    "p1": 14.390935640460976,
+    "median": 20.83760360936946,
+    "p99": 30.425438069708246
+   },
+   "1": {
+    "p1": 11.299092678309007,
+    "median": 69.99178844952009,
+    "p99": 84.14325010735692
+   },
+   "2": {
+    "p1": 62.72991972956821,
+    "median": 115.92789332049712,
+    "p99": 133.86080904313025
+   },
+   "3": {
+    "p1": 107.43719449167462,
+    "median": 155.25842883567572,
+    "p99": 171.91909579829064
+   },
+   "4": {
+    "p1": 22.000710622500314,
+    "median": 80.78340150324325,
+    "p99": 132.8604466080248
+   }
+  },
+  "drawn_vessel_depth_um": {
+   "p1": 16.47785035174161,
+   "median": 38.26481702797858,
+   "p99": 64.3956004691232
+  },
+  "artery_vein_crossings_in_field": {
+   "crossings": 32,
+   "between_two_vessels_of_15um_or_more": 17,
+   "artery_on_top_share": 0.6875,
+   "lumens_overlap": 10,
+   "lumens_overlap_share": 0.3125,
+   "lumens_overlap_between_two_of_15um_or_more": 6,
+   "gap_um": {
+    "min": -6.467955707245902,
+    "median": 2.5130865567108156
+   },
+   "deepest_lower_vessel_um": 80.70832798549476
+  }
+ },
+ "flow": {
+  "capillary_segments_in_field_without_flow_value": 0,
+  "capillary_length_in_field_without_flow_value_share": 0.0,
+  "capillary_length_in_field_with_zero_flow_share": 0.00034073627640943143,
+  "speed_is_flow_over_lumen_share": 1.0,
+  "junctions_checked": 53475,
+  "junction_imbalance_over_throughput": {
+   "median": 4.258480209985743e-14,
+   "p99": 5.404133470145294e-12,
+   "max": 2.0
+  },
+  "junctions_out_of_balance_by_more_than_1e_6": 115,
+  "capillary_bulk_speed_mm_s": {
+   "mean": 0.6335796027308065,
+   "sd_over_mean": 1.083676752223108,
+   "median": 0.40348162336549825,
+   "p5": 0.03070257982976289,
+   "p95": 2.058463690528124
+  },
+  "capillary_red_cell_speed_mm_s": {
+   "mean": 1.2609265134723886,
+   "sd_over_mean": 1.0907447458922295,
+   "median": 0.8126725310327716,
+   "p5": 0.061056719509265334,
+   "p95": 3.9784699514218653
+  },
+  "capillary_flow_pl_s": {
+   "mean": 21.622244649784435,
+   "sd_over_mean": 1.190188057753076,
+   "median": 12.542797110406214,
+   "p5": 0.8050858537976183,
+   "p95": 76.50648222977489
+  },
+  "capillary_length_slower_than_0p05_mm_s_share": 0.04260397402781301,
+  "node_pressure_mmHg": {
+   "min": 21.75431239310472,
+   "median": 53.33432392393998,
+   "max": 338.4640112698158
+  }
+ }
+}
+### exit 0
+### /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/tools/py.sh /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/tools/extra_checks.py mesh 3011_fovea3_twigs 23:56:30 load 6.14 6.24 5.88
+{
+ "design": "mesh",
+ "name": "3011_fovea3_twigs",
+ "drawn_terminals": {
+  "twigs_of_the_node_table_that_end_in_the_field": 132,
+  "of_them_arterial": 66,
+  "ends_blind_in_the_network": 23,
+  "ends_blind_arterial": 7,
+  "ends_blind_venous": 16,
+  "blind_share": 0.17424242424242425,
+  "off_the_disc": {
+   "twigs": 132,
+   "blind": 23,
+   "blind_share": 0.17424242424242425
+  }
+ },
+ "blood_from_nowhere": {
+  "nodes_checked": 62632,
+  "nodes_out_of_balance": 141,
+  "flow_appearing_mm3_s": 0.003753051423612199,
+  "flow_vanishing_mm3_s": 7.566425032879804e-17,
+  "flow_leaving_drawn_arteries_into_the_beds_mm3_s": 0.017770967999848314,
+  "appearing_over_all_inflow": 0.17436573298765423,
+  "vanishing_over_all_inflow": 3.5153401806693394e-15
+ },
+ "grid": {
+  "0.25": {
+   "x": {
+    "relative_range": 0.1043,
+    "relative_sd": 0.0289,
+    "first_harmonic": 0.0217
+   },
+   "y": {
+    "relative_range": 0.0502,
+    "relative_sd": 0.0151,
+    "first_harmonic": 0.0025
+   }
+  },
+  "0.5": {
+   "x": {
+    "relative_range": 0.1632,
+    "relative_sd": 0.0383,
+    "first_harmonic": 0.0285
+   },
+   "y": {
+    "relative_range": 0.0904,
+    "relative_sd": 0.0239,
+    "first_harmonic": 0.0189
+   }
+  },
+  "0.37": {
+   "x": {
+    "relative_range": 0.1271,
+    "relative_sd": 0.0311,
+    "first_harmonic": 0.0308
+   },
+   "y": {
+    "relative_range": 0.0869,
+    "relative_sd": 0.021,
+    "first_harmonic": 0.0081
+   }
+  },
+  "0.61": {
+   "x": {
+    "relative_range": 0.1792,
+    "relative_sd": 0.0487,
+    "first_harmonic": 0.0273
+   },
+   "y": {
+    "relative_range": 0.0953,
+    "relative_sd": 0.0239,
+    "first_harmonic": 0.0146
+   }
+  }
+ }
+}
+### exit 0

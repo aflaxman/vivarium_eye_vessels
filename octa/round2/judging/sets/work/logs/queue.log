@@ -1,0 +1,195 @@
+12:58:04 queue: 24 eyes x ['units', 'sprouts', 'lobules', 'fitted'] x forms ['loss', 'all']
+12:58:04 load 4.0 above 4: waiting before building units 6302
+12:58:34 load 3.7: going on after 30 s before building units 6302
+12:59:05 queue stopped by hand (to add the pause file to its waiting rule) and started again
+12:59:06 queue: 24 eyes x ['units', 'sprouts', 'lobules', 'fitted'] x forms ['loss', 'all']
+12:59:49 done units 6302 ['loss', 'all'] render stage 43 s, waited for the load 0 s; units 6302 ['loss', 'all'] scene 32 s renders 6 s labels 1 s all 42 s cpu 36 s peak 702 MB load 3.9; loss: all 0.437 large 0.055 thick|thin 0.296 deep grown 0.063
+12:59:49 load 4.3 above 4: waiting before building sprouts 6302
+13:00:19 load 3.8: going on after 30 s before building sprouts 6302
+13:01:10 done sprouts 6302 ['loss', 'all'] render stage 41 s, waited for the load 30 s; sprouts 6302 ['loss', 'all'] scene 28 s renders 6 s labels 2 s all 40 s cpu 38 s peak 673 MB load 3.6; loss: all 0.499 large 0.055 thick|thin 0.292 deep grown 0.071
+13:01:10 load 3.0, paused by work/PAUSE: waiting before building lobules 6302
+13:01:15 load 2.9: going on after 30 s before building lobules 6302
+13:02:16 done lobules 6302 ['loss', 'all'] render stage 48 s, waited for the load 30 s; lobules 6302 ['loss', 'all'] scene 35 s renders 6 s labels 2 s all 46 s cpu 45 s peak 669 MB load 2.7; loss: all 0.434 large 0.055 thick|thin 0.270 deep grown 0.063
+13:03:13 done fitted 6302 ['loss', 'all'] render stage 51 s, waited for the load 0 s; fitted 6302 ['loss', 'all'] scene 34 s renders 9 s labels 3 s all 50 s cpu 45 s peak 687 MB load 2.8; loss: all 0.488 large 0.055 thick|thin 0.282 deep grown 0.067
+13:04:05 done units 6303 ['loss', 'all'] render stage 38 s, waited for the load 0 s; units 6303 ['loss', 'all'] scene 26 s renders 6 s labels 2 s all 37 s cpu 34 s peak 686 MB load 3.6; loss: all 0.423 large 0.069 thick|thin 0.310 deep grown 0.074
+13:04:05 load 4.0, paused by work/PAUSE: waiting before building sprouts 6303
+13:07:25 load 3.9: going on after 225 s before building sprouts 6303
+13:07:36 load 4.3 above 4: waiting before rendering sprouts 6303
+13:08:06 load 3.8: going on after 30 s before rendering sprouts 6303
+13:08:46 done sprouts 6303 ['loss', 'all'] render stage 40 s, waited for the load 255 s; sprouts 6303 ['loss', 'all'] scene 26 s renders 8 s labels 2 s all 39 s cpu 37 s peak 671 MB load 3.8; loss: all 0.451 large 0.069 thick|thin 0.304 deep grown 0.074
+13:08:46 load 4.1 above 4: waiting before building lobules 6303
+13:09:46 load 3.9: going on after 60 s before building lobules 6303
+13:09:58 load 4.0 above 4: waiting before rendering lobules 6303
+13:14:18 load 3.7: going on after 260 s before rendering lobules 6303
+13:15:11 done lobules 6303 ['loss', 'all'] render stage 53 s, waited for the load 320 s; lobules 6303 ['loss', 'all'] scene 40 s renders 7 s labels 2 s all 52 s cpu 46 s peak 665 MB load 3.7; loss: all 0.420 large 0.069 thick|thin 0.282 deep grown 0.067
+13:15:11 load 4.5, paused by work/PAUSE: waiting before building fitted 6303
+13:16:01 load 3.9: going on after 75 s before building fitted 6303
+13:16:57 done fitted 6303 ['loss', 'all'] render stage 47 s, waited for the load 75 s; fitted 6303 ['loss', 'all'] scene 35 s renders 6 s labels 3 s all 46 s cpu 40 s peak 677 MB load 3.9; loss: all 0.420 large 0.069 thick|thin 0.294 deep grown 0.075
+13:16:57 load 4.4 above 4: waiting before building units 6304
+13:17:57 load 3.5: going on after 60 s before building units 6304
+13:29:56 queue started again after the restart of the session (eye 6304 made again from nothing; 6301 to 6303 kept: integrity 0 faults, lobules 6303 and fitted 6303 reproduced bit for bit)
+13:29:56 queue: 24 eyes x ['units', 'sprouts', 'lobules', 'fitted'] x forms ['loss', 'all']
+13:30:45 done units 6304 ['loss', 'all'] render stage 37 s, waited for the load 0 s; units 6304 ['loss', 'all'] scene 25 s renders 6 s labels 2 s all 36 s cpu 34 s peak 680 MB load 1.7; loss: all 0.455 large 0.061 thick|thin 0.303 deep grown 0.059
+13:31:37 done sprouts 6304 ['loss', 'all'] render stage 41 s, waited for the load 0 s; sprouts 6304 ['loss', 'all'] scene 28 s renders 7 s labels 2 s all 40 s cpu 39 s peak 669 MB load 1.4; loss: all 0.522 large 0.061 thick|thin 0.299 deep grown 0.077
+13:32:35 done lobules 6304 ['loss', 'all'] render stage 47 s, waited for the load 0 s; lobules 6304 ['loss', 'all'] scene 34 s renders 7 s labels 3 s all 46 s cpu 44 s peak 668 MB load 1.6; loss: all 0.460 large 0.061 thick|thin 0.274 deep grown 0.058
+13:33:32 done fitted 6304 ['loss', 'all'] render stage 49 s, waited for the load 0 s; fitted 6304 ['loss', 'all'] scene 36 s renders 6 s labels 3 s all 48 s cpu 46 s peak 684 MB load 1.9; loss: all 0.497 large 0.061 thick|thin 0.284 deep grown 0.064
+13:34:32 done units 6305 ['loss', 'all'] render stage 45 s, waited for the load 0 s; units 6305 ['loss', 'all'] scene 32 s renders 6 s labels 2 s all 43 s cpu 42 s peak 704 MB load 2.9; loss: all 0.445 large 0.064 thick|thin 0.299 deep grown 0.068
+13:35:30 done sprouts 6305 ['loss', 'all'] render stage 49 s, waited for the load 0 s; sprouts 6305 ['loss', 'all'] scene 37 s renders 6 s labels 2 s all 48 s cpu 47 s peak 665 MB load 2.7; loss: all 0.513 large 0.064 thick|thin 0.296 deep grown 0.078
+13:36:25 done lobules 6305 ['loss', 'all'] render stage 44 s, waited for the load 0 s; lobules 6305 ['loss', 'all'] scene 31 s renders 7 s labels 2 s all 43 s cpu 40 s peak 700 MB load 2.2; loss: all 0.450 large 0.064 thick|thin 0.273 deep grown 0.068
+13:37:23 done fitted 6305 ['loss', 'all'] render stage 51 s, waited for the load 0 s; fitted 6305 ['loss', 'all'] scene 37 s renders 7 s labels 3 s all 50 s cpu 48 s peak 684 MB load 1.7; loss: all 0.492 large 0.064 thick|thin 0.283 deep grown 0.069
+13:38:18 done units 6306 ['loss', 'all'] render stage 42 s, waited for the load 0 s; units 6306 ['loss', 'all'] scene 30 s renders 6 s labels 2 s all 40 s cpu 39 s peak 679 MB load 1.8; loss: all 0.434 large 0.058 thick|thin 0.318 deep grown 0.059
+13:39:15 done sprouts 6306 ['loss', 'all'] render stage 46 s, waited for the load 0 s; sprouts 6306 ['loss', 'all'] scene 33 s renders 6 s labels 2 s all 45 s cpu 43 s peak 682 MB load 2.1; loss: all 0.538 large 0.058 thick|thin 0.306 deep grown 0.066
+13:39:15 load 2.5, paused by work/PAUSE: waiting before building lobules 6306
+13:41:55 load 3.2: going on after 185 s before building lobules 6306
+13:42:48 done lobules 6306 ['loss', 'all'] render stage 42 s, waited for the load 185 s; lobules 6306 ['loss', 'all'] scene 30 s renders 7 s labels 2 s all 41 s cpu 39 s peak 678 MB load 3.3; loss: all 0.458 large 0.058 thick|thin 0.276 deep grown 0.059
+13:43:45 done fitted 6306 ['loss', 'all'] render stage 50 s, waited for the load 0 s; fitted 6306 ['loss', 'all'] scene 35 s renders 8 s labels 2 s all 49 s cpu 46 s peak 697 MB load 2.2; loss: all 0.519 large 0.058 thick|thin 0.285 deep grown 0.065
+13:44:42 done units 6307 ['loss', 'all'] render stage 45 s, waited for the load 0 s; units 6307 ['loss', 'all'] scene 33 s renders 6 s labels 2 s all 44 s cpu 42 s peak 676 MB load 3.0; loss: all 0.431 large 0.062 thick|thin 0.316 deep grown 0.055
+13:44:42 load 4.0, paused by work/PAUSE: waiting before building sprouts 6307
+13:45:07 load 4.0: going on after 50 s before building sprouts 6307
+13:45:54 done sprouts 6307 ['loss', 'all'] render stage 38 s, waited for the load 50 s; sprouts 6307 ['loss', 'all'] scene 26 s renders 7 s labels 2 s all 37 s cpu 36 s peak 672 MB load 4.0; loss: all 0.472 large 0.062 thick|thin 0.306 deep grown 0.065
+13:46:44 done lobules 6307 ['loss', 'all'] render stage 41 s, waited for the load 0 s; lobules 6307 ['loss', 'all'] scene 30 s renders 6 s labels 2 s all 40 s cpu 39 s peak 669 MB load 3.2; loss: all 0.416 large 0.062 thick|thin 0.283 deep grown 0.058
+13:47:38 done fitted 6307 ['loss', 'all'] render stage 48 s, waited for the load 0 s; fitted 6307 ['loss', 'all'] scene 34 s renders 8 s labels 2 s all 47 s cpu 46 s peak 671 MB load 2.8; loss: all 0.447 large 0.062 thick|thin 0.297 deep grown 0.058
+13:48:39 done units 6308 ['loss', 'all'] render stage 48 s, waited for the load 0 s; units 6308 ['loss', 'all'] scene 32 s renders 9 s labels 2 s all 46 s cpu 45 s peak 685 MB load 2.7; loss: all 0.485 large 0.058 thick|thin 0.295 deep grown 0.059
+13:49:44 done sprouts 6308 ['loss', 'all'] render stage 52 s, waited for the load 0 s; sprouts 6308 ['loss', 'all'] scene 37 s renders 9 s labels 2 s all 51 s cpu 50 s peak 686 MB load 3.2; loss: all 0.583 large 0.058 thick|thin 0.305 deep grown 0.071
+13:49:44 load 2.6, paused by work/PAUSE: waiting before building lobules 6308
+13:51:49 load 3.0: going on after 150 s before building lobules 6308
+13:52:56 done lobules 6308 ['loss', 'all'] render stage 55 s, waited for the load 150 s; lobules 6308 ['loss', 'all'] scene 42 s renders 6 s labels 2 s all 53 s cpu 51 s peak 689 MB load 3.1; loss: all 0.525 large 0.058 thick|thin 0.276 deep grown 0.060
+13:52:56 load 3.4, paused by work/PAUSE: waiting before building fitted 6308
+13:55:06 load 3.4: going on after 155 s before building fitted 6308
+13:56:13 done fitted 6308 ['loss', 'all'] render stage 58 s, waited for the load 155 s; fitted 6308 ['loss', 'all'] scene 44 s renders 7 s labels 2 s all 57 s cpu 54 s peak 707 MB load 3.3; loss: all 0.571 large 0.058 thick|thin 0.281 deep grown 0.070
+13:57:12 done units 6309 ['loss', 'all'] render stage 45 s, waited for the load 0 s; units 6309 ['loss', 'all'] scene 32 s renders 7 s labels 2 s all 44 s cpu 43 s peak 684 MB load 3.0; loss: all 0.480 large 0.069 thick|thin 0.304 deep grown 0.055
+13:58:11 done sprouts 6309 ['loss', 'all'] render stage 46 s, waited for the load 0 s; sprouts 6309 ['loss', 'all'] scene 32 s renders 7 s labels 2 s all 45 s cpu 44 s peak 682 MB load 3.3; loss: all 0.558 large 0.069 thick|thin 0.299 deep grown 0.064
+13:59:28 done lobules 6309 ['loss', 'all'] render stage 63 s, waited for the load 0 s; lobules 6309 ['loss', 'all'] scene 46 s renders 9 s labels 3 s all 61 s cpu 48 s peak 689 MB load 4.1; loss: all 0.503 large 0.069 thick|thin 0.279 deep grown 0.061
+13:59:28 load 5.0, paused by work/PAUSE: waiting before building fitted 6309
+14:00:33 load 3.7: going on after 90 s before building fitted 6309
+14:01:26 done fitted 6309 ['loss', 'all'] render stage 45 s, waited for the load 90 s; fitted 6309 ['loss', 'all'] scene 34 s renders 5 s labels 2 s all 44 s cpu 42 s peak 696 MB load 3.7; loss: all 0.549 large 0.069 thick|thin 0.288 deep grown 0.067
+14:02:15 done units 6310 ['loss', 'all'] render stage 38 s, waited for the load 0 s; units 6310 ['loss', 'all'] scene 26 s renders 6 s labels 2 s all 37 s cpu 36 s peak 704 MB load 3.5; loss: all 0.474 large 0.074 thick|thin 0.331 deep grown 0.053
+14:03:05 done sprouts 6310 ['loss', 'all'] render stage 39 s, waited for the load 0 s; sprouts 6310 ['loss', 'all'] scene 27 s renders 7 s labels 2 s all 38 s cpu 37 s peak 679 MB load 3.8; loss: all 0.541 large 0.074 thick|thin 0.326 deep grown 0.067
+14:03:58 done lobules 6310 ['loss', 'all'] render stage 42 s, waited for the load 0 s; lobules 6310 ['loss', 'all'] scene 30 s renders 6 s labels 2 s all 41 s cpu 39 s peak 663 MB load 3.6; loss: all 0.496 large 0.074 thick|thin 0.303 deep grown 0.057
+14:03:58 load 3.3, paused by work/PAUSE: waiting before building fitted 6310
+14:04:03 load 3.3: going on after 30 s before building fitted 6310
+14:05:00 done fitted 6310 ['loss', 'all'] render stage 50 s, waited for the load 30 s; fitted 6310 ['loss', 'all'] scene 37 s renders 7 s labels 2 s all 49 s cpu 46 s peak 700 MB load 3.3; loss: all 0.528 large 0.074 thick|thin 0.313 deep grown 0.058
+14:05:51 done units 6311 ['loss', 'all'] render stage 39 s, waited for the load 0 s; units 6311 ['loss', 'all'] scene 27 s renders 5 s labels 2 s all 38 s cpu 36 s peak 668 MB load 3.9; loss: all 0.412 large 0.071 thick|thin 0.328 deep grown 0.069
+14:06:40 done sprouts 6311 ['loss', 'all'] render stage 39 s, waited for the load 0 s; sprouts 6311 ['loss', 'all'] scene 28 s renders 5 s labels 2 s all 38 s cpu 36 s peak 659 MB load 3.9; loss: all 0.472 large 0.062 thick|thin 0.296 deep grown 0.079
+14:06:40 load 4.2 above 4: waiting before building lobules 6311
+14:07:10 load 3.7: going on after 30 s before building lobules 6311
+14:08:01 done lobules 6311 ['loss', 'all'] render stage 40 s, waited for the load 30 s; lobules 6311 ['loss', 'all'] scene 29 s renders 6 s labels 2 s all 39 s cpu 37 s peak 667 MB load 3.8; loss: all 0.412 large 0.062 thick|thin 0.269 deep grown 0.069
+14:08:49 done fitted 6311 ['loss', 'all'] render stage 42 s, waited for the load 0 s; fitted 6311 ['loss', 'all'] scene 30 s renders 6 s labels 2 s all 41 s cpu 39 s peak 682 MB load 4.0; loss: all 0.446 large 0.062 thick|thin 0.280 deep grown 0.073
+14:08:49 load 4.0 above 4: waiting before building units 6312
+14:09:19 load 3.6: going on after 30 s before building units 6312
+14:10:12 done units 6312 ['loss', 'all'] render stage 40 s, waited for the load 30 s; units 6312 ['loss', 'all'] scene 29 s renders 6 s labels 2 s all 39 s cpu 36 s peak 681 MB load 3.7; loss: all 0.450 large 0.065 thick|thin 0.356 deep grown 0.069
+14:10:12 load 4.0, paused by work/PAUSE: waiting before building sprouts 6312
+14:13:02 load 3.7: going on after 195 s before building sprouts 6312
+14:13:54 done sprouts 6312 ['loss', 'all'] render stage 42 s, waited for the load 195 s; sprouts 6312 ['loss', 'all'] scene 29 s renders 6 s labels 2 s all 41 s cpu 39 s peak 673 MB load 3.7; loss: all 0.513 large 0.065 thick|thin 0.304 deep grown 0.077
+14:14:49 done lobules 6312 ['loss', 'all'] render stage 45 s, waited for the load 0 s; lobules 6312 ['loss', 'all'] scene 33 s renders 6 s labels 2 s all 44 s cpu 40 s peak 686 MB load 4.0; loss: all 0.452 large 0.065 thick|thin 0.277 deep grown 0.073
+14:14:49 load 4.2 above 4: waiting before building fitted 6312
+14:15:19 load 3.9: going on after 30 s before building fitted 6312
+14:16:16 done fitted 6312 ['loss', 'all'] render stage 48 s, waited for the load 30 s; fitted 6312 ['loss', 'all'] scene 36 s renders 6 s labels 2 s all 47 s cpu 45 s peak 698 MB load 3.9; loss: all 0.505 large 0.065 thick|thin 0.286 deep grown 0.075
+14:17:04 done units 6313 ['loss', 'all'] render stage 37 s, waited for the load 0 s; units 6313 ['loss', 'all'] scene 26 s renders 6 s labels 2 s all 36 s cpu 35 s peak 680 MB load 3.8; loss: all 0.455 large 0.063 thick|thin 0.307 deep grown 0.060
+14:17:57 done sprouts 6313 ['loss', 'all'] render stage 42 s, waited for the load 0 s; sprouts 6313 ['loss', 'all'] scene 29 s renders 7 s labels 2 s all 41 s cpu 38 s peak 681 MB load 3.6; loss: all 0.549 large 0.063 thick|thin 0.303 deep grown 0.066
+14:18:53 done lobules 6313 ['loss', 'all'] render stage 45 s, waited for the load 0 s; lobules 6313 ['loss', 'all'] scene 33 s renders 6 s labels 2 s all 44 s cpu 42 s peak 679 MB load 3.8; loss: all 0.480 large 0.063 thick|thin 0.277 deep grown 0.059
+14:19:47 done fitted 6313 ['loss', 'all'] render stage 48 s, waited for the load 0 s; fitted 6313 ['loss', 'all'] scene 36 s renders 6 s labels 2 s all 47 s cpu 42 s peak 699 MB load 3.7; loss: all 0.529 large 0.063 thick|thin 0.288 deep grown 0.072
+14:20:38 done units 6314 ['loss', 'all'] render stage 39 s, waited for the load 0 s; units 6314 ['loss', 'all'] scene 28 s renders 6 s labels 2 s all 38 s cpu 35 s peak 678 MB load 3.8; loss: all 0.457 large 0.053 thick|thin 0.299 deep grown 0.053
+14:20:38 load 4.1, paused by work/PAUSE: waiting before building sprouts 6314
+14:21:33 load 4.0: going on after 80 s before building sprouts 6314
+14:22:28 done sprouts 6314 ['loss', 'all'] render stage 46 s, waited for the load 80 s; sprouts 6314 ['loss', 'all'] scene 28 s renders 9 s labels 3 s all 44 s cpu 37 s peak 664 MB load 4.1; loss: all 0.521 large 0.053 thick|thin 0.300 deep grown 0.065
+14:22:28 load 4.6 above 4: waiting before building lobules 6314
+14:23:58 load 3.9: going on after 90 s before building lobules 6314
+14:24:09 load 4.1 above 4: waiting before rendering lobules 6314
+14:26:24 load 3.8: going on after 135 s before rendering lobules 6314
+14:27:05 done lobules 6314 ['loss', 'all'] render stage 41 s, waited for the load 225 s; lobules 6314 ['loss', 'all'] scene 29 s renders 6 s labels 2 s all 40 s cpu 38 s peak 699 MB load 3.8; loss: all 0.467 large 0.053 thick|thin 0.278 deep grown 0.058
+14:28:01 done fitted 6314 ['loss', 'all'] render stage 51 s, waited for the load 0 s; fitted 6314 ['loss', 'all'] scene 38 s renders 6 s labels 2 s all 50 s cpu 44 s peak 703 MB load 3.9; loss: all 0.507 large 0.053 thick|thin 0.285 deep grown 0.059
+14:28:01 load 4.3 above 4: waiting before building units 6315
+14:31:31 load 3.5: going on after 210 s before building units 6315
+14:32:21 done units 6315 ['loss', 'all'] render stage 37 s, waited for the load 210 s; units 6315 ['loss', 'all'] scene 26 s renders 6 s labels 2 s all 36 s cpu 35 s peak 678 MB load 3.3; loss: all 0.446 large 0.065 thick|thin 0.305 deep grown 0.055
+14:32:21 load 2.7, paused by work/PAUSE: waiting before building sprouts 6315
+14:32:31 load 2.6: going on after 35 s before building sprouts 6315
+14:33:22 done sprouts 6315 ['loss', 'all'] render stage 40 s, waited for the load 35 s; sprouts 6315 ['loss', 'all'] scene 27 s renders 6 s labels 2 s all 39 s cpu 37 s peak 663 MB load 2.4; loss: all 0.501 large 0.065 thick|thin 0.305 deep grown 0.068
+14:33:22 load 3.3, paused by work/PAUSE: waiting before building lobules 6315
+14:34:42 load 3.4: going on after 105 s before building lobules 6315
+14:35:35 done lobules 6315 ['loss', 'all'] render stage 43 s, waited for the load 105 s; lobules 6315 ['loss', 'all'] scene 30 s renders 7 s labels 2 s all 41 s cpu 39 s peak 676 MB load 3.2; loss: all 0.443 large 0.065 thick|thin 0.282 deep grown 0.063
+14:36:34 done fitted 6315 ['loss', 'all'] render stage 52 s, waited for the load 0 s; fitted 6315 ['loss', 'all'] scene 38 s renders 7 s labels 2 s all 51 s cpu 45 s peak 690 MB load 3.3; loss: all 0.477 large 0.065 thick|thin 0.293 deep grown 0.064
+14:37:36 done units 6316 ['loss', 'all'] render stage 49 s, waited for the load 0 s; units 6316 ['loss', 'all'] scene 33 s renders 8 s labels 3 s all 48 s cpu 40 s peak 676 MB load 4.0; loss: all 0.470 large 0.066 thick|thin 0.331 deep grown 0.072
+14:37:36 load 4.6 above 4: waiting before building sprouts 6316
+14:40:01 load 2.9: going on after 145 s before building sprouts 6316
+14:40:52 done sprouts 6316 ['loss', 'all'] render stage 39 s, waited for the load 145 s; sprouts 6316 ['loss', 'all'] scene 27 s renders 6 s labels 2 s all 38 s cpu 36 s peak 672 MB load 3.2; loss: all 0.539 large 0.066 thick|thin 0.318 deep grown 0.081
+14:41:48 done lobules 6316 ['loss', 'all'] render stage 46 s, waited for the load 0 s; lobules 6316 ['loss', 'all'] scene 33 s renders 6 s labels 3 s all 44 s cpu 42 s peak 686 MB load 3.8; loss: all 0.489 large 0.066 thick|thin 0.293 deep grown 0.071
+14:41:48 load 4.2, paused by work/PAUSE: waiting before building fitted 6316
+14:43:08 load 4.0: going on after 105 s before building fitted 6316
+14:43:16 load 4.2 above 4: waiting before rendering fitted 6316
+14:43:46 load 3.8: going on after 30 s before rendering fitted 6316
+14:44:42 done fitted 6316 ['loss', 'all'] render stage 55 s, waited for the load 135 s; fitted 6316 ['loss', 'all'] scene 42 s renders 6 s labels 2 s all 54 s cpu 41 s peak 697 MB load 3.8; loss: all 0.512 large 0.066 thick|thin 0.302 deep grown 0.078
+14:44:42 load 4.5 above 4: waiting before building units 6317
+14:45:42 load 4.0: going on after 60 s before building units 6317
+14:46:43 done units 6317 ['loss', 'all'] render stage 50 s, waited for the load 60 s; units 6317 ['loss', 'all'] scene 32 s renders 10 s labels 2 s all 49 s cpu 39 s peak 684 MB load 4.0; loss: all 0.445 large 0.052 thick|thin 0.290 deep grown 0.071
+14:46:43 load 4.5 above 4: waiting before building sprouts 6317
+14:48:43 load 3.9: going on after 120 s before building sprouts 6317
+14:49:31 done sprouts 6317 ['loss', 'all'] render stage 39 s, waited for the load 120 s; sprouts 6317 ['loss', 'all'] scene 26 s renders 7 s labels 2 s all 37 s cpu 36 s peak 671 MB load 3.9; loss: all 0.497 large 0.052 thick|thin 0.294 deep grown 0.081
+14:49:31 load 4.2 above 4: waiting before building lobules 6317
+14:50:01 load 3.9: going on after 30 s before building lobules 6317
+14:50:58 done lobules 6317 ['loss', 'all'] render stage 46 s, waited for the load 30 s; lobules 6317 ['loss', 'all'] scene 34 s renders 6 s labels 2 s all 45 s cpu 37 s peak 676 MB load 3.9; loss: all 0.459 large 0.052 thick|thin 0.273 deep grown 0.069
+14:50:58 load 4.7 above 4: waiting before building fitted 6317
+14:51:58 load 4.0: going on after 60 s before building fitted 6317
+14:52:50 done fitted 6317 ['loss', 'all'] render stage 45 s, waited for the load 60 s; fitted 6317 ['loss', 'all'] scene 32 s renders 7 s labels 2 s all 44 s cpu 42 s peak 686 MB load 4.0; loss: all 0.498 large 0.052 thick|thin 0.280 deep grown 0.075
+14:53:03 load 4.1 above 4: waiting before rendering units 6318
+14:57:03 load 4.0: going on after 240 s before rendering units 6318
+14:57:41 done units 6318 ['loss', 'all'] render stage 38 s, waited for the load 240 s; units 6318 ['loss', 'all'] scene 26 s renders 6 s labels 2 s all 37 s cpu 35 s peak 699 MB load 4.1; loss: all 0.426 large 0.056 thick|thin 0.319 deep grown 0.066
+14:57:51 load 4.3 above 4: waiting before rendering sprouts 6318
+14:58:21 load 3.8: going on after 30 s before rendering sprouts 6318
+14:58:58 done sprouts 6318 ['loss', 'all'] render stage 37 s, waited for the load 30 s; sprouts 6318 ['loss', 'all'] scene 24 s renders 6 s labels 2 s all 36 s cpu 33 s peak 688 MB load 3.8; loss: all 0.478 large 0.056 thick|thin 0.291 deep grown 0.074
+14:58:58 load 4.0 above 4: waiting before building lobules 6318
+15:00:58 load 3.9: going on after 120 s before building lobules 6318
+15:01:57 done lobules 6318 ['loss', 'all'] render stage 48 s, waited for the load 120 s; lobules 6318 ['loss', 'all'] scene 34 s renders 8 s labels 2 s all 47 s cpu 46 s peak 669 MB load 4.0; loss: all 0.423 large 0.056 thick|thin 0.268 deep grown 0.074
+15:02:59 done fitted 6318 ['loss', 'all'] render stage 54 s, waited for the load 0 s; fitted 6318 ['loss', 'all'] scene 36 s renders 10 s labels 3 s all 52 s cpu 47 s peak 680 MB load 3.8; loss: all 0.465 large 0.056 thick|thin 0.278 deep grown 0.069
+15:02:59 load 4.1 above 4: waiting before building units 6319
+15:06:59 load 4.0: going on after 240 s before building units 6319
+15:07:12 load 4.2 above 4: waiting before rendering units 6319
+15:11:42 load 3.6: going on after 270 s before rendering units 6319
+15:12:23 done units 6319 ['loss', 'all'] render stage 40 s, waited for the load 510 s; units 6319 ['loss', 'all'] scene 28 s renders 6 s labels 2 s all 39 s cpu 36 s peak 684 MB load 3.6; loss: all 0.430 large 0.065 thick|thin 0.328 deep grown 0.057
+15:12:23 load 4.3 above 4: waiting before building sprouts 6319
+15:13:59 queue stopped by hand between two jobs (its background command would have reached its two-hour limit at 15:30) and started again; the load is now looked at every 10 s instead of every 30 s while it waits
+15:14:07 queue: 24 eyes x ['units', 'sprouts', 'lobules', 'fitted'] x forms ['loss', 'all']
+15:14:07 load 4.1 above 4: waiting before building sprouts 6319
+15:14:17 load 3.9: going on after 10 s before building sprouts 6319
+15:15:08 done sprouts 6319 ['loss', 'all'] render stage 41 s, waited for the load 10 s; sprouts 6319 ['loss', 'all'] scene 27 s renders 7 s labels 2 s all 39 s cpu 37 s peak 654 MB load 3.9; loss: all 0.517 large 0.066 thick|thin 0.310 deep grown 0.072
+15:15:08 load 4.1 above 4: waiting before building lobules 6319
+15:15:28 load 3.9: going on after 20 s before building lobules 6319
+15:16:22 done lobules 6319 ['loss', 'all'] render stage 42 s, waited for the load 20 s; lobules 6319 ['loss', 'all'] scene 30 s renders 6 s labels 2 s all 41 s cpu 39 s peak 671 MB load 4.0; loss: all 0.451 large 0.065 thick|thin 0.281 deep grown 0.059
+15:17:12 done fitted 6319 ['loss', 'all'] render stage 44 s, waited for the load 0 s; fitted 6319 ['loss', 'all'] scene 30 s renders 7 s labels 2 s all 43 s cpu 41 s peak 695 MB load 3.9; loss: all 0.493 large 0.065 thick|thin 0.292 deep grown 0.069
+15:17:12 load 4.2 above 4: waiting before building units 6320
+15:17:22 load 3.9: going on after 10 s before building units 6320
+15:18:08 done units 6320 ['loss', 'all'] render stage 35 s, waited for the load 10 s; units 6320 ['loss', 'all'] scene 25 s renders 5 s labels 2 s all 34 s cpu 33 s peak 679 MB load 3.9; loss: all 0.448 large 0.055 thick|thin 0.291 deep grown 0.072
+15:18:08 load 4.1 above 4: waiting before building sprouts 6320
+15:18:18 load 4.0: going on after 10 s before building sprouts 6320
+15:18:30 load 4.3 above 4: waiting before rendering sprouts 6320
+15:22:00 load 3.8: going on after 210 s before rendering sprouts 6320
+15:22:38 done sprouts 6320 ['loss', 'all'] render stage 38 s, waited for the load 220 s; sprouts 6320 ['loss', 'all'] scene 26 s renders 7 s labels 2 s all 37 s cpu 35 s peak 652 MB load 3.8; loss: all 0.516 large 0.055 thick|thin 0.285 deep grown 0.080
+15:23:26 done lobules 6320 ['loss', 'all'] render stage 39 s, waited for the load 0 s; lobules 6320 ['loss', 'all'] scene 27 s renders 7 s labels 2 s all 38 s cpu 36 s peak 668 MB load 4.0; loss: all 0.455 large 0.055 thick|thin 0.261 deep grown 0.067
+15:23:34 load 4.2 above 4: waiting before rendering fitted 6320
+15:24:54 load 4.0: going on after 80 s before rendering fitted 6320
+15:25:45 done fitted 6320 ['loss', 'all'] render stage 50 s, waited for the load 80 s; fitted 6320 ['loss', 'all'] scene 36 s renders 7 s labels 3 s all 49 s cpu 39 s peak 692 MB load 4.0; loss: all 0.500 large 0.055 thick|thin 0.274 deep grown 0.072
+15:25:45 load 5.1 above 4: waiting before building units 6321
+15:28:05 load 3.9: going on after 140 s before building units 6321
+15:28:17 load 4.2 above 4: waiting before rendering units 6321
+15:31:37 load 3.9: going on after 200 s before rendering units 6321
+15:32:16 done units 6321 ['loss', 'all'] render stage 39 s, waited for the load 340 s; units 6321 ['loss', 'all'] scene 27 s renders 6 s labels 2 s all 38 s cpu 36 s peak 676 MB load 3.9; loss: all 0.474 large 0.066 thick|thin 0.310 deep grown 0.057
+15:33:06 done sprouts 6321 ['loss', 'all'] render stage 40 s, waited for the load 0 s; sprouts 6321 ['loss', 'all'] scene 26 s renders 6 s labels 2 s all 39 s cpu 35 s peak 649 MB load 3.6; loss: all 0.540 large 0.066 thick|thin 0.314 deep grown 0.069
+15:33:17 load 4.2 above 4: waiting before rendering lobules 6321
+15:34:47 load 4.0: going on after 90 s before rendering lobules 6321
+15:35:31 done lobules 6321 ['loss', 'all'] render stage 45 s, waited for the load 90 s; lobules 6321 ['loss', 'all'] scene 31 s renders 8 s labels 2 s all 43 s cpu 41 s peak 703 MB load 4.0; loss: all 0.494 large 0.066 thick|thin 0.287 deep grown 0.065
+15:35:31 load 4.2 above 4: waiting before building fitted 6321
+15:35:41 load 4.0: going on after 10 s before building fitted 6321
+15:36:32 done fitted 6321 ['loss', 'all'] render stage 44 s, waited for the load 10 s; fitted 6321 ['loss', 'all'] scene 32 s renders 6 s labels 2 s all 43 s cpu 41 s peak 696 MB load 4.0; loss: all 0.536 large 0.066 thick|thin 0.293 deep grown 0.058
+15:37:18 done units 6322 ['loss', 'all'] render stage 35 s, waited for the load 0 s; units 6322 ['loss', 'all'] scene 24 s renders 5 s labels 2 s all 34 s cpu 32 s peak 673 MB load 4.0; loss: all 0.420 large 0.063 thick|thin 0.309 deep grown 0.060
+15:38:04 done sprouts 6322 ['loss', 'all'] render stage 37 s, waited for the load 0 s; sprouts 6322 ['loss', 'all'] scene 26 s renders 5 s labels 2 s all 35 s cpu 33 s peak 656 MB load 3.7; loss: all 0.492 large 0.063 thick|thin 0.316 deep grown 0.073
+15:38:53 done lobules 6322 ['loss', 'all'] render stage 38 s, waited for the load 0 s; lobules 6322 ['loss', 'all'] scene 28 s renders 5 s labels 2 s all 37 s cpu 36 s peak 652 MB load 4.0; loss: all 0.432 large 0.063 thick|thin 0.291 deep grown 0.068
+15:39:38 done fitted 6322 ['loss', 'all'] render stage 39 s, waited for the load 0 s; fitted 6322 ['loss', 'all'] scene 28 s renders 5 s labels 2 s all 38 s cpu 37 s peak 681 MB load 3.6; loss: all 0.468 large 0.063 thick|thin 0.305 deep grown 0.065
+15:40:27 done units 6323 ['loss', 'all'] render stage 39 s, waited for the load 0 s; units 6323 ['loss', 'all'] scene 28 s renders 6 s labels 2 s all 38 s cpu 36 s peak 670 MB load 3.1; loss: all 0.429 large 0.052 thick|thin 0.288 deep grown 0.071
+15:41:16 done sprouts 6323 ['loss', 'all'] render stage 39 s, waited for the load 0 s; sprouts 6323 ['loss', 'all'] scene 26 s renders 7 s labels 2 s all 38 s cpu 36 s peak 658 MB load 3.0; loss: all 0.486 large 0.052 thick|thin 0.296 deep grown 0.081
+15:42:06 done lobules 6323 ['loss', 'all'] render stage 41 s, waited for the load 0 s; lobules 6323 ['loss', 'all'] scene 28 s renders 7 s labels 2 s all 39 s cpu 38 s peak 666 MB load 2.9; loss: all 0.436 large 0.052 thick|thin 0.272 deep grown 0.073
+15:42:54 done fitted 6323 ['loss', 'all'] render stage 42 s, waited for the load 0 s; fitted 6323 ['loss', 'all'] scene 29 s renders 7 s labels 2 s all 41 s cpu 40 s peak 680 MB load 3.0; loss: all 0.469 large 0.052 thick|thin 0.282 deep grown 0.081
+15:43:49 done units 6324 ['loss', 'all'] render stage 43 s, waited for the load 0 s; units 6324 ['loss', 'all'] scene 29 s renders 7 s labels 2 s all 41 s cpu 39 s peak 692 MB load 3.2; loss: all 0.460 large 0.050 thick|thin 0.278 deep grown 0.074
+15:44:38 done sprouts 6324 ['loss', 'all'] render stage 39 s, waited for the load 0 s; sprouts 6324 ['loss', 'all'] scene 25 s renders 8 s labels 2 s all 38 s cpu 37 s peak 674 MB load 3.5; loss: all 0.510 large 0.050 thick|thin 0.269 deep grown 0.083
+15:45:36 done lobules 6324 ['loss', 'all'] render stage 47 s, waited for the load 0 s; lobules 6324 ['loss', 'all'] scene 33 s renders 7 s labels 2 s all 45 s cpu 44 s peak 673 MB load 3.6; loss: all 0.461 large 0.050 thick|thin 0.247 deep grown 0.076
+15:46:33 done fitted 6324 ['loss', 'all'] render stage 50 s, waited for the load 0 s; fitted 6324 ['loss', 'all'] scene 35 s renders 8 s labels 2 s all 48 s cpu 47 s peak 686 MB load 3.5; loss: all 0.507 large 0.050 thick|thin 0.255 deep grown 0.077
+15:46:33 queue: end of the list

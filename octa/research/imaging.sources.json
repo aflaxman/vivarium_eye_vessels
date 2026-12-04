@@ -1,0 +1,862 @@
+[
+ {
+  "citation": "Jia Y, Tan O, Tokayer J, Potsaid B, Wang Y, Liu JJ, Kraus MF, Subhash H, Fujimoto JG, Hornegger J, Huang D. 2012. Split-spectrum amplitude-decorrelation angiography with optical coherence tomography. Opt Express 20(4):4710-25",
+  "doi": "10.1364/OE.20.004710",
+  "pmid": "22418228",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3381646/",
+  "read_as": "full text",
+  "what_it_says": "Defines SSADA: D = 1 - mean over N-1 B-scan pairs and M=4 spectral bands of A_n*A_n+1/(0.5A_n^2+0.5A_n+1^2); N=8 repeats, 2 ms interscan, 18 um spot; zero where reflectance < background mean+2SD; frames with median decorrelation >0.15 dropped; en face = maximum projection; theoretical saturation speed about 9 mm/s; DSNR parafovea vs FAZ 6.78+/-0.82 (SSADA) vs 3.30+/-0.81 (full spectrum), n=6 eyes.",
+  "topic": "imaging",
+  "key": "Jia2012"
+ },
+ {
+  "citation": "Tokayer J, Jia Y, Dhalla AH, Huang D. 2013. Blood flow velocity quantification using split-spectrum amplitude-decorrelation angiography with optical coherence tomography. Biomed Opt Express 4(10):1909-24",
+  "doi": "10.1364/BOE.4.001909",
+  "pmid": "24156053",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3799655/",
+  "read_as": "full text",
+  "what_it_says": "Blood in a 200 um capillary: SSADA decorrelation D = 0.24*dt[ms]*v[mm/s] + 0.08 up to saturation at about 0.18-0.21; noise floor 0.08; saturation speed 7.4 mm/s at dt 0.056 ms, 1.5 mm/s at 0.28 ms, 0.2 mm/s at 2 ms (0.3 at 1050 nm); +10 % from perpendicular to 30 deg Doppler angle. Read through WebFetch extracts of the PMC page (publisher forbids XML download); figures not read.",
+  "topic": "imaging",
+  "key": "Tokayer2013"
+ },
+ {
+  "citation": "Su JP, Chandwani R, Gao SS, Pechauer AD, Zhang M, Wang J, Jia Y, Huang D, Liu G. 2016. Calibration of optical coherence tomography angiography with a microfluidic chip. J Biomed Opt 21(8):86015",
+  "doi": "10.1117/1.JBO.21.8.086015",
+  "pmid": "27557344",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4995373/",
+  "read_as": "full text",
+  "what_it_says": "Commercial AngioVue (70 kHz, 2 B-scans 5 ms apart, beam 14.6 um 1/e2) on blood (Hct 40 %) in channels 8-64 um wide, 17 um high: D = (Dsat-Db)(1-exp(-3V/Vsat))+Db; static 0.036+/-0.0045; Dsat 0.278 (8 um) to 0.362 (64 um); Vsat 5.83+/-1.33 mm/s independent of width; Dsat follows Gaussian-beam/channel overlap (plateau 0.37/0.33/0.31 for 3.5/5.3/7 mm patterns). Read through WebFetch extracts; plots not read.",
+  "topic": "imaging",
+  "key": "Su2016"
+ },
+ {
+  "citation": "Choi WJ, Qin W, Chen CL, Wang J, Zhang Q, Yang X, Gao BZ, Wang RK. 2016. Characterizing relationship between optical microangiography signals and capillary flow using microfluidic channels. Biomed Opt Express 7(7):2709-28",
+  "doi": "10.1364/BOE.7.002709",
+  "pmid": "27446700",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4948624/",
+  "read_as": "full text",
+  "what_it_says": "Complex OMAG = |A(t+dT)-A(t)|; model: unsaturated signal follows flux, saturated signal follows the number of scatterers in the voxel. Intralipid in 15-120 um channels: saturation speed 7.5 mm/s at 0.05 ms, 1.3 mm/s at 0.28 ms, below 0.3 mm/s at the clinical 3.8 ms; channel width changes signal by less than 20 %. Read through WebFetch extracts of the first 100,000 characters.",
+  "topic": "imaging",
+  "key": "ChoiWJ2016"
+ },
+ {
+  "citation": "Spaide RF, Fujimoto JG, Waheed NK, Sadda SR, Staurenghi G. 2018. Optical coherence tomography angiography. Prog Retin Eye Res 64:1-55",
+  "doi": "10.1016/j.preteyeres.2017.11.003",
+  "pmid": "29229445",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6404988/",
+  "read_as": "full text",
+  "what_it_says": "Review (sections 4-7 read): commercial A-scan rates 70-85 kHz SD and 100 kHz SS, 2-4 repeats, interscan 4-5 ms, resolution 5-10 um axial and about 20 um transverse; OCTA is a nearly binary flow/no-flow map; threshold masking sets low-reflectance pixels to black; maximum projection is the common en face method; projection tails, motion, tracking, quilting and segmentation artifacts described.",
+  "topic": "imaging",
+  "key": "Spaide2018"
+ },
+ {
+  "citation": "Spaide RF, Fujimoto JG, Waheed NK. 2015. IMAGE ARTIFACTS IN OPTICAL COHERENCE TOMOGRAPHY ANGIOGRAPHY. Retina 35(11):2163-80",
+  "doi": "10.1097/IAE.0000000000000765",
+  "pmid": "26428607",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4712934/",
+  "read_as": "full text",
+  "what_it_says": "Taxonomy of OCTA artifacts (projection, white line, shear, quilting, vessel doubling, stretching, masking, segmentation). 70 kHz device: 300 A-scans per B-scan, about 5 ms between the two repeats; vessels are drawn wider than they are because the beam is finite and the flow signal saturates, relatively more for small vessels; large and small vessels are equally bright.",
+  "topic": "imaging",
+  "key": "Spaide2015"
+ },
+ {
+  "citation": "Kamalipour A, Moghimi S, Hou H, Penteado RC, Oh WH, Proudfoot JA, El-Nimri N, Ekici E, Rezapour J, Zangwill LM, Bowd C, Weinreb RN. 2021. OCT Angiography Artifacts in Glaucoma. Ophthalmology 128(10):1426-1437",
+  "doi": "10.1016/j.ophtha.2021.03.036",
+  "pmid": "33819524",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8463411/",
+  "read_as": "full text",
+  "what_it_says": "5263 AngioVue images (368 healthy, suspect and glaucoma subjects): 33.9 % poor quality (16.4 % in healthy eyes); among images with QS>=4, severe eye-movement artifact 10.6 % (20.8 % of 3x3 mm, 10.5-11.2 % of 6x6 mm), defocus 9.6 %, segmentation error 13.0 %, shadow 5.4 %, decentration 4.1 %, blink 1.2 %, Z offset 1.4 %; 76.6 % without severe artifact; vessel density changed 8 % on recapture.",
+  "topic": "imaging",
+  "key": "Kamalipour2021"
+ },
+ {
+  "citation": "Holmen IC, Konda SM, Pak JW, McDaniel KW, Blodi B, Stepien KE, Domalpally A. 2020. Prevalence and Severity of Artifacts in Optical Coherence Tomographic Angiograms. JAMA Ophthalmol 138(2):119-126",
+  "doi": "10.1001/jamaophthalmol.2019.4971",
+  "pmid": "31804666",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6902206/",
+  "read_as": "full text",
+  "what_it_says": "406 Cirrus AngioPlex and Optovue AngioVue images of 234 eyes with diabetic retinopathy (no healthy eyes): any artifact 97.3 %, severe 53.5 %; eye movement 93.1 % (severe 16.0 %), defocus 74.9 % (20.9 %), shadow 62.3 % (26.9 %), tilt 50.5 %, Z offset 43.8 %, segmentation error 24.6 %, decentration 21.4 %, blink below 1 %. Read through WebFetch extracts.",
+  "topic": "imaging",
+  "key": "Holmen2020"
+ },
+ {
+  "citation": "Enders C, Lang GE, Dreyhaupt J, Loidl M, Lang GK, Werner JU. 2019. Quantity and quality of image artifacts in optical coherence tomography angiography. PLoS One 14(1):e0210505",
+  "doi": "10.1371/journal.pone.0210505",
+  "pmid": "30682050",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6347178/",
+  "read_as": "full text",
+  "what_it_says": "Cirrus AngioPlex 8x8 mm, 75 eyes (6 healthy): projection artifacts in 100 %, segmentation 55 %, motion 49 %, out-of-window 9 %, no vessel doubling or stretch; interpretability excellent 65 %, sufficient 25 %.",
+  "topic": "imaging",
+  "key": "Enders2019"
+ },
+ {
+  "citation": "Abu-Yaghi NE, Obiedat AF, AlNawaiseh TI, Hamad AM, Bani Ata BA, Quzli AA, AlRyalat SA. 2022. Optical Coherence Tomography Angiography in Healthy Adult Subjects: Normative Values, Frequency, and Impact of Artifacts. Biomed Res Int 2022:7286252",
+  "doi": "10.1155/2022/7286252",
+  "pmid": "35295961",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8920677/",
+  "read_as": "full text",
+  "what_it_says": "181 healthy eyes, Topcon Triton 4.5x4.5 mm: artifacts in 46.4 % of scans (motion 16.0 %, blink 9.9 %, Z offset 4.4 %, shadow 3.9 %, tilt 3.9 %, defocus 2.2 %, segmentation 1.1 %); device vessel density central 16.6+/-4.4 %, parafoveal sectors 45.9-49.1 % (SD 3.5-5.2).",
+  "topic": "imaging",
+  "key": "AbuYaghi2022"
+ },
+ {
+  "citation": "Ghasemi Falavarjani K, Al-Sheikh M, Akil H, Sadda SR. 2017. Image artefacts in swept-source optical coherence tomography angiography. Br J Ophthalmol 101(5):564-568",
+  "doi": "10.1136/bjophthalmol-2016-309104",
+  "pmid": "27439739",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/27439739/",
+  "read_as": "abstract",
+  "what_it_says": "Topcon Triton, 57 eyes (12 normal): any artifact 89.4 %; banding 89.4 %, segmentation 61.4 %, motion 49.1 %, unmasking 15.8 %, blink 8.8 %, vessel doubling 1.7 %; no stretch or crisscross artifacts.",
+  "topic": "imaging",
+  "key": "GhasemiFalavarjani2017"
+ },
+ {
+  "citation": "Say EAT, Ferenczy S, Magrath GN, Samara WA, Khoo CTL, Shields CL. 2017. IMAGE QUALITY AND ARTIFACTS ON OPTICAL COHERENCE TOMOGRAPHY ANGIOGRAPHY: Comparison of Pathologic and Paired Fellow Eyes in 65 Patients With Unilateral Choroidal Melanoma Treated With Plaque Radiotherapy. Retina 37(9):1660-1673",
+  "doi": "10.1097/IAE.0000000000001414",
+  "pmid": "27893622",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/27893622/",
+  "read_as": "abstract",
+  "what_it_says": "130 eyes: at least one significant artifact 73 % (fellow eyes 54 %); loss of focus 55 % (fellow 31 %), broad blink lines 37 %, motion 26 %, specular dot 25 %, edge duplication 8 %.",
+  "topic": "imaging",
+  "key": "Say2017"
+ },
+ {
+  "citation": "Mihailovic N, Lauermann JL, Schubert F, Lahme L, Treder M, Alten F, Eter N, Alnawaiseh M. 2019. [Expression of Motion Artifacts in OCT-Angiography Imaging in Healthy Subjects Using Two Different Devices]. Klin Monbl Augenheilkd 236(9):1115-1121",
+  "doi": "10.1055/a-0838-5880",
+  "pmid": "30939622",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/30939622/",
+  "read_as": "abstract",
+  "what_it_says": "25 healthy eyes imaged twice with tracking: quilting/banding in 20 % of Optovue and 6 % of Spectralis scans, stretching 4 % and 6 %, vessel doubling 2 % and displacement 2 % (Optovue only), blink lines 6 % (Spectralis only); motion artifact score 1.32+/-0.55 and 1.70+/-0.79.",
+  "topic": "imaging",
+  "key": "Mihailovic2019"
+ },
+ {
+  "citation": "Lauermann JL, Woetzel AK, Treder M, Alnawaiseh M, Clemens CR, Eter N, Alten F. 2018. Prevalences of segmentation errors and motion artifacts in OCT-angiography differ among retinal diseases. Graefes Arch Clin Exp Ophthalmol 256(10):1807-1816",
+  "doi": "10.1007/s00417-018-4053-2",
+  "pmid": "29982897",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/29982897/",
+  "read_as": "abstract",
+  "what_it_says": "AngioVue 3x3 mm with tracking: 57 healthy controls had motion artifact score 1.45+/-0.8 and accurate segmentation in 100 %; patients 2.1+/-0.9 and segmentation errors in 63.8 %; SSI 63.7+/-9.2, falling with age (r = -0.42).",
+  "topic": "imaging",
+  "key": "Lauermann2018"
+ },
+ {
+  "citation": "Sampson DM, Dubis AM, Chen FK, Zawadzki RJ, Sampson DD. 2022. Towards standardizing retinal optical coherence tomography angiography: a review. Light Sci Appl 11(1):63",
+  "doi": "10.1038/s41377-022-00740-9",
+  "pmid": "35304441",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8933532/",
+  "read_as": "full text",
+  "what_it_says": "Review: commercial OCTA 70-100 kHz, interscan 4-5 ms, 5-10 um axial, about 20 um transverse; sampling density (resolution/pixel) 2 for 304x304 over 3 mm and 1 over 6 mm (AngioVue), 2 and 1.7 for PLEX Elite; RTVue assumes axial length 23.95 mm; definitions of VAD, VLD, VDI=VAD/VLD, fractal dimension, FAZ metrics, FD-300; Campbell layer definitions.",
+  "topic": "imaging",
+  "key": "Sampson2022"
+ },
+ {
+  "citation": "Li XX, Wu W, Zhou H, Deng JJ, Zhao MY, Qian TW, Yan C, Xu X, Yu SQ. 2018. A quantitative comparison of five optical coherence tomography angiography systems in clinical performance. Int J Ophthalmol 11(11):1784-1795",
+  "doi": "10.18240/ijo.2018.11.09",
+  "pmid": "30450309",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6232334/",
+  "read_as": "full text",
+  "what_it_says": "Table of AngioVue, AngioPlex, Spectralis OCTA, Nidek AngioScan and Topcon Triton: wavelength, A-scan rate (70/68/85/53/100 kHz), resolution, A-scans per pattern, repeats (2 / 4 or 2 / 7 / 2-8 / 4), default slab boundaries. 27 healthy eyes: motion-artifact lines per 3x3 mm scan 0.78 (AngioVue) to 4.93 (AngioPlex); vessel visibility differs two-fold between devices.",
+  "topic": "imaging",
+  "key": "Li2018"
+ },
+ {
+  "citation": "Rocholz R, Corvi F, Weichsel J, Schmidt S, Staurenghi G. 2019. OCT Angiography (OCTA) in Retinal Diagnostics. Chapter 6, pp. 135-160, in: Bille JF (ed.) High Resolution Imaging in Microscopy and Ophthalmology: New Frontiers in Biomedical Optics. Springer, Cham",
+  "doi": "10.1007/978-3-030-16638-0_6",
+  "pmid": "32091844",
+  "url": "https://www.ncbi.nlm.nih.gov/books/NBK554041/",
+  "read_as": "full text",
+  "what_it_says": "Spectralis OCTA: probabilistic flow/static classification (value 0-1), mean or sum projection over the slab, slabs at constant offsets from the IPL-INL interface, 10x10 deg at 5.7 um/pixel, 30x15 deg at 11.4 um/pixel, axial 3.9 um/pixel, beam about 15 um; clinical OCTA works in the saturated regime (velocity limit a few mm/s) and is quasi-binary.",
+  "topic": "imaging",
+  "key": "Rocholz2019"
+ },
+ {
+  "citation": "Aumann S, Donner S, Fischer J, Mueller F. 2019. Optical Coherence Tomography (OCT): Principle and Technical Realization. Chapter 3, pp. 59-85, in: Bille JF (ed.) High Resolution Imaging in Microscopy and Ophthalmology: New Frontiers in Biomedical Optics. Springer, Cham (book DOI 10.1007/978-3-030-16638-0)",
+  "doi": "",
+  "pmid": "",
+  "url": "https://www.ncbi.nlm.nih.gov/books/NBK554044/",
+  "read_as": "full text",
+  "what_it_says": "Spectralis: 880 nm SLD, 40 nm bandwidth, axial resolution about 7 um in the eye, OCT2 85 kHz; retinal OCT lateral resolution typically about 10 um FWHM with 700 um depth of focus; speckle size equals the resolution element.",
+  "topic": "imaging",
+  "key": "Aumann2019"
+ },
+ {
+  "citation": "Munk MR, Giannakaki-Zimmermann H, Berger L, Huf W, Ebneter A, Wolf S, Zinkernagel MS. 2017. OCT-angiography: A qualitative and quantitative comparison of 4 OCT-A devices. PLoS One 12(5):e0177059",
+  "doi": "10.1371/journal.pone.0177059",
+  "pmid": "28489918",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5425250/",
+  "read_as": "full text",
+  "what_it_says": "19 healthy eyes on Cirrus AngioPlex (245x245 over 3 mm, 12.2 um spacing, 4 repeats), AngioVue (304x304, 2 repeats, two orthogonal volumes), Triton (4 repeats) and a Spectralis prototype (85 kHz, 7 um axial, 14 um lateral): AngioTool vessel density 46.5-48.7 % on all, but inter-device correlation r -0.16 to 0.35.",
+  "topic": "imaging",
+  "key": "Munk2017"
+ },
+ {
+  "citation": "Mo S, Krawitz B, Efstathiadis E, Geyman L, Weitz R, Chui TY, Carroll J, Dubra A, Rosen RB. 2016. Imaging Foveal Microvasculature: Optical Coherence Tomography Angiography Versus Adaptive Optics Scanning Light Ophthalmoscope Fluorescein Angiography. Invest Ophthalmol Vis Sci 57(9):OCT130-40",
+  "doi": "10.1167/iovs.15-18932",
+  "pmid": "27409463",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4968918/",
+  "read_as": "full text",
+  "what_it_says": "273 matched vessel segments in 15 subjects: lumen 14.2+/-6.3 um on AOSLO FA (3.6-38.7) vs 19.9+/-5.9 um on AngioVue OCTA (11-42), difference 5.7+/-3.2 um independent of calibre; skeleton length density near the FAZ 31.5-34.4 mm^-1 on both; FAZ area differs 1.8 %; OCTA vessels look beaded and some capillaries are missing.",
+  "topic": "imaging",
+  "key": "Mo2016"
+ },
+ {
+  "citation": "Yao X, Ke M, Ho Y, Lin E, Wong DWK, Tan B, Schmetterer L, Chua J. 2021. Comparison of retinal vessel diameter measurements from swept-source OCT angiography and adaptive optics ophthalmoscope. Br J Ophthalmol 105(3):426-431",
+  "doi": "10.1136/bjophthalmol-2020-316111",
+  "pmid": "32461263",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7907556/",
+  "read_as": "full text",
+  "what_it_says": "PLEX Elite 9000 (100 kHz, 6.3 um axial, 20 um lateral; 3x3 mm at 10 um/pixel, 9x9 mm at 18 um/pixel, 4 repeats): Otsu-binarised vessel width exceeds the AO lumen by 4.7 um (3x3) and 4.2 um (9x9) on 240 arterioles and venules of mean 50.5 um, independent of vessel type and nearly independent of calibre.",
+  "topic": "imaging",
+  "key": "Yao2021"
+ },
+ {
+  "citation": "Gao SS, Liu G, Huang D, Jia Y. 2015. Optimization of the split-spectrum amplitude-decorrelation angiography algorithm on a spectral optical coherence tomography system. Opt Lett 40(10):2305-8",
+  "doi": "10.1364/OL.40.002305",
+  "pmid": "26393725",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4581446/",
+  "read_as": "full text",
+  "what_it_says": "Commercial RTVue-XR (840 nm, 70 kHz, 5 um axial, estimated 22 um spot, 304x304, 2 repeats): SSADA with 11 spectral splits (12.4 nm each) is optimal and lowers the angiogram axial resolution to about 18 um; bulk motion removed by subtracting the median decorrelation of each B-scan; maximum projection; flow threshold = mean+2SD of the FAZ.",
+  "topic": "imaging",
+  "key": "Gao2015"
+ },
+ {
+  "citation": "Gao SS, Jia Y, Liu L, Zhang M, Takusagawa HL, Morrison JC, Huang D. 2016. Compensation for Reflectance Variation in Vessel Density Quantification by Optical Coherence Tomography Angiography. Invest Ophthalmol Vis Sci 57(10):4485-92",
+  "doi": "10.1167/iovs.16-20080",
+  "pmid": "27571015",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015963/",
+  "read_as": "full text",
+  "what_it_says": "AngioVue: decorrelation noise in the FAZ of the max-projection image is about normal, its mean and SD rise linearly with log reflectance; 97.5th percentile 0.0347; with a fixed threshold vessel density rises 0.83 % per SSI unit (macula); population CV 8.5 % and repeatability CV 4.4 % (fixed threshold) fall to 4.8 % and 1.8 % with a reflectance-adjusted threshold. Equations and table are images, not read.",
+  "topic": "imaging",
+  "key": "Gao2016"
+ },
+ {
+  "citation": "Lim HB, Kim YW, Kim JM, Jo YJ, Kim JY. 2018. The Importance of Signal Strength in Quantitative Assessment of Retinal Vessel Density Using Optical Coherence Tomography Angiography. Sci Rep 8(1):12897",
+  "doi": "10.1038/s41598-018-31321-9",
+  "pmid": "30150636",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6110792/",
+  "read_as": "full text",
+  "what_it_says": "446 young healthy eyes, Cirrus AngioPlex 6x6 mm (350x350, 2 repeats): device vessel (length) density 12.7 / 14.6 / 16.2 / 17.2 mm^-1 and perfusion density 0.296 / 0.343 / 0.384 / 0.410 at signal strength 7 / 8 / 9 / 10; automatic FAZ area 0.082 to 0.250 mm2; r = 0.67 between signal strength and density.",
+  "topic": "imaging",
+  "key": "Lim2018"
+ },
+ {
+  "citation": "Lei J, Durbin MK, Shi Y, Uji A, Balasubramanian S, Baghdasaryan E, Al-Sheikh M, Sadda SR. 2017. Repeatability and Reproducibility of Superficial Macular Retinal Vessel Density Measurements Using Optical Coherence Tomography Angiography En Face Images. JAMA Ophthalmol 135(10):1092-1098",
+  "doi": "10.1001/jamaophthalmol.2017.3431",
+  "pmid": "28910435",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5710485/",
+  "read_as": "full text",
+  "what_it_says": "Cirrus AngioPlex: repeatability CV 2.6-3.3 % in healthy eyes for vessel length density and perfusion density; +1.44 mm^-1 VLD and +0.03 PD per unit of signal strength; superficial slab = ILM to 70 % of the ILM-OPL distance, OPL = RPE + 110 um.",
+  "topic": "imaging",
+  "key": "Lei2017"
+ },
+ {
+  "citation": "Coscas F, Sellam A, Glacet-Bernard A, Jung C, Goudot M, Miere A, Souied EH. 2016. Normative Data for Vascular Density in Superficial and Deep Capillary Plexuses of Healthy Adults Assessed by Optical Coherence Tomography Angiography. Invest Ophthalmol Vis Sci 57(9):OCT211-23",
+  "doi": "10.1167/iovs.15-18793",
+  "pmid": "27409475",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/27409475/",
+  "read_as": "abstract",
+  "what_it_says": "AngioVue 3x3 mm, 135 healthy eyes: device vascular density 52.58+/-3.22 % (SCP) and 57.87+/-2.82 % (DCP); FAZ 0.28+/-0.10 and 0.37+/-0.12 mm2.",
+  "topic": "imaging",
+  "key": "Coscas2016"
+ },
+ {
+  "citation": "Shahlaee A, Samara WA, Hsu J, Say EA, Khan MA, Sridhar J, Hong BK, Shields CL, Ho AC. 2016. In Vivo Assessment of Macular Vascular Density in Healthy Human Eyes Using Optical Coherence Tomography Angiography. Am J Ophthalmol 165:39-46",
+  "doi": "10.1016/j.ajo.2016.02.018",
+  "pmid": "26921803",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/26921803/",
+  "read_as": "abstract",
+  "what_it_says": "AngioVue 3x3 mm, 163 healthy eyes: parafoveal density 46+/-2.2 % superficial, 52+/-2.4 % deep; foveal 32+/-3.2 % and 27+/-5.2 %; ICC > 0.85.",
+  "topic": "imaging",
+  "key": "Shahlaee2016"
+ },
+ {
+  "citation": "Iafe NA, Phasukkijwatana N, Chen X, Sarraf D. 2016. Retinal Capillary Density and Foveal Avascular Zone Area Are Age-Dependent: Quantitative Analysis Using Optical Coherence Tomography Angiography. Invest Ophthalmol Vis Sci 57(13):5780-5787",
+  "doi": "10.1167/iovs.16-20045",
+  "pmid": "27792812",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/27792812/",
+  "read_as": "abstract",
+  "what_it_says": "AngioVue, 113 healthy eyes: skeleton density 13.43+/-1.76 (SCP) and 18.81+/-1.80 mm^-1 (DCP) on 3x3 mm but 5.91+/-1.31 and 10.45+/-1.26 mm^-1 on 6x6 mm; FAZ 0.289+/-0.108 mm2 (SCP), 0.614+/-0.200 mm2 (DCP); -0.26 % per year.",
+  "topic": "imaging",
+  "key": "Iafe2016"
+ },
+ {
+  "citation": "Garrity ST, Iafe NA, Phasukkijwatana N, Chen X, Sarraf D. 2017. Quantitative Analysis of Three Distinct Retinal Capillary Plexuses in Healthy Eyes Using Optical Coherence Tomography Angiography. Invest Ophthalmol Vis Sci 58(12):5548-5555",
+  "doi": "10.1167/iovs.17-22036",
+  "pmid": "29075766",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/29075766/",
+  "read_as": "abstract",
+  "what_it_says": "AngioVue with projection artifact removal, 152 healthy eyes, 3x3 mm: skeleton density SCP 15.48+/-2.04, ICP 15.28+/-1.82, DCP 16.33+/-2.32 mm^-1; FAZ 0.270+/-0.101 mm2.",
+  "topic": "imaging",
+  "key": "Garrity2017"
+ },
+ {
+  "citation": "You QS, Chan JCH, Ng ALK, Choy BKN, Shih KC, Cheung JJC, Wong JKW, Shum JWH, Ni MY, Lai JSM, Leung GM, Cheung CMG, Wong TY, Wong IYH. 2019. Macular Vessel Density Measured With Optical Coherence Tomography Angiography and Its Associations in a Large Population-Based Study. Invest Ophthalmol Vis Sci 60(14):4830-4837",
+  "doi": "10.1167/iovs.19-28137",
+  "pmid": "31747685",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/31747685/",
+  "read_as": "abstract",
+  "what_it_says": "AngioVue, 1631 adults (mean age 49.8): global macular vessel density 47.3 % superficial and 55.1 % deep; 84.1 % of scans of good quality.",
+  "topic": "imaging",
+  "key": "You2019"
+ },
+ {
+  "citation": "Samara WA, Say EA, Khoo CT, Higgins TP, Magrath G, Ferenczy S, Shields CL. 2015. CORRELATION OF FOVEAL AVASCULAR ZONE SIZE WITH FOVEAL MORPHOLOGY IN NORMAL EYES USING OPTICAL COHERENCE TOMOGRAPHY ANGIOGRAPHY. Retina 35(11):2188-95",
+  "doi": "10.1097/IAE.0000000000000847",
+  "pmid": "26469536",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/26469536/",
+  "read_as": "abstract",
+  "what_it_says": "70 healthy eyes: FAZ 0.266+/-0.097 mm2 (0.071-0.527) superficial and 0.495+/-0.227 mm2 deep; inverse correlation with central macular thickness.",
+  "topic": "imaging",
+  "key": "Samara2015"
+ },
+ {
+  "citation": "Magrath GN, Say EAT, Sioufi K, Ferenczy S, Samara WA, Shields CL. 2017. VARIABILITY IN FOVEAL AVASCULAR ZONE AND CAPILLARY DENSITY USING OPTICAL COHERENCE TOMOGRAPHY ANGIOGRAPHY MACHINES IN HEALTHY EYES. Retina 37(11):2102-2111",
+  "doi": "10.1097/IAE.0000000000001458",
+  "pmid": "27997512",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/27997512/",
+  "read_as": "abstract",
+  "what_it_says": "50 healthy eyes on Avanti and Cirrus: superficial FAZ 0.266-0.286 mm2, deep 0.347-0.399 mm2; capillary density 53.6 %/59.3 % (Avanti software) vs 48.1 %/47.7 % and 52.5 %/48.1 % by an external method on Avanti and Cirrus images.",
+  "topic": "imaging",
+  "key": "Magrath2017"
+ },
+ {
+  "citation": "Corvi F, Pellegrini M, Erba S, Cozzi M, Staurenghi G, Giani A. 2018. Reproducibility of Vessel Density, Fractal Dimension, and Foveal Avascular Zone Using 7 Different Optical Coherence Tomography Angiography Devices. Am J Ophthalmol 186:25-31",
+  "doi": "10.1016/j.ajo.2017.11.011",
+  "pmid": "29169882",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/29169882/",
+  "read_as": "abstract",
+  "what_it_says": "Seven devices on the same healthy eyes (3x3 mm): vessel density, fractal dimension and FAZ differ significantly and are not interchangeable.",
+  "topic": "imaging",
+  "key": "Corvi2018"
+ },
+ {
+  "citation": "Uji A, Balasubramanian S, Lei J, Baghdasaryan E, Al-Sheikh M, Sadda SR. 2017. Impact of Multiple En Face Image Averaging on Quantitative Assessment from Optical Coherence Tomography Angiography Images. Ophthalmology 124(7):944-952",
+  "doi": "10.1016/j.ophtha.2017.02.006",
+  "pmid": "28318637",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/28318637/",
+  "read_as": "abstract",
+  "what_it_says": "Averaging 9 registered en face images (Cirrus AngioPlex, 18 healthy eyes) lowers vessel density, vessel length density and fractal dimension and raises vessel diameter index; noise dots vanish and fragmented vessels become continuous.",
+  "topic": "imaging",
+  "key": "Uji2017"
+ },
+ {
+  "citation": "Zhang M, Hwang TS, Campbell JP, Bailey ST, Wilson DJ, Huang D, Jia Y. 2016. Projection-resolved optical coherence tomographic angiography. Biomed Opt Express 7(3):816-28",
+  "doi": "10.1364/BOE.7.000816",
+  "pmid": "27231591",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4866458/",
+  "read_as": "full text",
+  "what_it_says": "Projection tails run through all retinal layers and scale with the reflectance of the layer below (weak in INL/ONL, strong at IS/OS and RPE); without removal deeper slabs correlate with the superficial pattern (r > 0.44); slab subtraction leaves negative shadows (r -0.2 to -0.3) and fragments deep capillaries; PR-OCTA keeps voxels whose reflectance-normalised decorrelation exceeds 1.1 x the maximum above. AngioVue volume 304x304x512 voxels over 3x3x1.6 mm. Read through WebFetch extracts.",
+  "topic": "imaging",
+  "key": "ZhangM2016"
+ },
+ {
+  "citation": "Hormel TT, Huang D, Jia Y. 2021. Artifacts and artifact removal in optical coherence tomographic angiography. Quant Imaging Med Surg 11(3):1120-1133",
+  "doi": "10.21037/qims-20-730",
+  "pmid": "33654681",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7829161/",
+  "read_as": "full text",
+  "what_it_says": "Review: projection artifacts from forward scattering, strongest at reflective layers; microsaccades every few seconds give bright stripes; vessel density varies about 10 % within clinically acceptable scans with signal strength; defocus broadens vessels; Optovue, Topcon and Heidelberg use amplitude, Zeiss complex signal. Read through WebFetch extracts of the body.",
+  "topic": "imaging",
+  "key": "Hormel2021"
+ },
+ {
+  "citation": "Camino A, Zhang M, Gao SS, Hwang TS, Sharma U, Wilson DJ, Huang D, Jia Y. 2016. Evaluation of artifact reduction in optical coherence tomography angiography with real-time tracking and motion correction technology. Biomed Opt Express 7(10):3905-3915",
+  "doi": "10.1364/BOE.7.003905",
+  "pmid": "27867702",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5102549/",
+  "read_as": "full text",
+  "what_it_says": "AngioVue: tracker (30 Hz IR video) rescans after motion above 60 um; in healthy eyes tracking cuts bright-line prevalence 42 %, orthogonal registration cuts all artifacts 65 %, both together 76 % with 55 % of angiograms artifact-free; gives operational definitions of bright, drift, distorted, stretch and residual line artifacts. Read through WebFetch extracts.",
+  "topic": "imaging",
+  "key": "Camino2016"
+ },
+ {
+  "citation": "Bernucci MT, Merkle CW, Srinivasan VJ. 2018. Investigation of artifacts in retinal and choroidal OCT angiography with a contrast agent. Biomed Opt Express 9(3):1020-1040",
+  "doi": "10.1364/BOE.9.001020",
+  "pmid": "29541501",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5846511/",
+  "read_as": "full text",
+  "what_it_says": "ANIMAL (rat, 1300 nm): large vessel lumens show an hourglass pattern (weak signal at the lumen sides) from shear-aligned red cells; Intralipid removes it and raises lumen signal >50 %; tails come from multiple scattering; vertical capillary segments are faint with red-cell contrast. Read through WebFetch extracts.",
+  "topic": "imaging",
+  "key": "Bernucci2018"
+ },
+ {
+  "citation": "Gorczynska I, Migacz JV, Zawadzki RJ, Capps AG, Werner JS. 2016. Comparison of amplitude-decorrelation, speckle-variance and phase-variance OCT angiography methods for imaging the human retina and choroid. Biomed Opt Express 7(3):911-42",
+  "doi": "10.1364/BOE.7.000911",
+  "pmid": "27231598",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4866465/",
+  "read_as": "full text",
+  "what_it_says": "Definitions of speckle variance, amplitude decorrelation and phase variance; N=5 repeats 4 ms apart at 100 kHz: CNR 0.77 (SV), 1.01 (AD), 1.05 (SSADA), 1.34 (PV) for one volume and 1.19, 1.41, 1.43, 1.94 after averaging 4 volumes; all methods give similar retinal images. Read through WebFetch extracts.",
+  "topic": "imaging",
+  "key": "Gorczynska2016"
+ },
+ {
+  "citation": "Hormel TT, Wang J, Bailey ST, Hwang TS, Huang D, Jia Y. 2018. Maximum value projection produces better en face OCT angiograms than mean value projection. Biomed Opt Express 9(12):6412-6424",
+  "doi": "10.1364/BOE.9.006412",
+  "pmid": "31065439",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6491019/",
+  "read_as": "full text",
+  "what_it_says": "AngioVue 3x3 mm with PR-OCTA: maximum projection gives higher SNR and contrast than mean projection in every slab; Otsu vessel density 0.46/0.51/0.46 (SVC/ICP/DCP) with maximum and 0.36/0.45/0.42 with mean projection; axial digital sampling 3 um; slab thickness 52.9 um (SVC), 31.8 um (ICP). Read through WebFetch extracts.",
+  "topic": "imaging",
+  "key": "Hormel2018"
+ },
+ {
+  "citation": "Zhang A, Zhang Q, Chen CL, Wang RK. 2015. Methods and algorithms for optical coherence tomography-based angiography: a review and comparison. J Biomed Opt 20(10):100901",
+  "doi": "10.1117/1.JBO.20.10.100901",
+  "pmid": "26473588",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4881033/",
+  "read_as": "full text",
+  "what_it_says": "Formulas for OMAG (magnitude of complex difference of repeated B-scans), speckle variance, phase variance, SSADA, correlation mapping. Cirrus prototype (67 kHz, 245x245 over 2.4 mm, 4 repeats, interscan 3.7 ms): en face contrast OMAG 3.36, SV 2.79, SSADA 2.73, cmOCT 2.39, PV 2.20 in one healthy eye. Read through WebFetch extracts.",
+  "topic": "imaging",
+  "key": "ZhangA2015"
+ },
+ {
+  "citation": "Richter D, Fard AM, Straub J, Wei W, Zhang Q, Wang RK. 2020. Relative retinal flow velocity detection using optical coherence tomography angiography imaging. Biomed Opt Express 11(11):6710-6720",
+  "doi": "10.1364/BOE.408481",
+  "pmid": "33282519",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7687964/",
+  "read_as": "full text",
+  "what_it_says": "Cirrus 5000 (67.5 kHz, 20 um transverse): OCTA signal ~ 1-exp(-c v^2 dT^2); with inter-A-scan interval 60 us detection starts at 3 mm/s and saturates above 16 mm/s; at 15 us half saturation at 25 mm/s. Read through WebFetch extracts.",
+  "topic": "imaging",
+  "key": "Richter2020"
+ },
+ {
+  "citation": "Cole ED, Moult EM, Dang S, Choi W, Ploner SB, Lee B, Louzada R, Novais E, Schottenhamml J, Husvogt L, Maier A, Fujimoto JG, Waheed NK, Duker JS. 2017. The Definition, Rationale, and Effects of Thresholding in OCT Angiography. Ophthalmol Retina 1(5):435-447",
+  "doi": "10.1016/j.oret.2017.01.019",
+  "pmid": "29034359",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5640169/",
+  "read_as": "full text",
+  "what_it_says": "OCTA voxels are set to zero where the averaged structural OCT signal is below a threshold (noise mean + 6 SD for retina, + 3 SD for choroid in their research system); unthresholded OCTA is high in low-signal regions (vitreous, ONL, sub-RPE); thresholds differ between instruments and are not exposed. Read through WebFetch extracts.",
+  "topic": "imaging",
+  "key": "Cole2017"
+ },
+ {
+  "citation": "Ploner SB, Moult EM, Choi W, Waheed NK, Lee B, Novais EA, Cole ED, Potsaid B, Husvogt L, Schottenhamml J, Maier A, Rosenfeld PJ, Duker JS, Hornegger J, Fujimoto JG. 2016. TOWARD QUANTITATIVE OPTICAL COHERENCE TOMOGRAPHY ANGIOGRAPHY: Visualizing Blood Flow Speeds in Ocular Pathology Using Variable Interscan Time Analysis. Retina 36 Suppl 1(Suppl 1):S118-S126",
+  "doi": "10.1097/IAE.0000000000001328",
+  "pmid": "28005670",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5193243/",
+  "read_as": "full text",
+  "what_it_says": "400 kHz SS-OCT, 500x500 A-scans, 5 repeats, interscan 1.5 ms and 3.0 ms; the ratio of the two decorrelations shows faster flow in large retinal vessels and slower in capillaries, so capillaries are not saturated at 1.5 ms; display scaled between the 1 % and 99 % quantiles. Read through WebFetch extracts.",
+  "topic": "imaging",
+  "key": "Ploner2016"
+ },
+ {
+  "citation": "Yu JJ, Camino A, Liu L, Zhang X, Wang J, Gao SS, Jia Y, Huang D. 2019. Signal Strength Reduction Effects in OCT Angiography. Ophthalmol Retina 3(10):835-842",
+  "doi": "10.1016/j.oret.2019.04.029",
+  "pmid": "31257069",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6778507/",
+  "read_as": "full text",
+  "what_it_says": "AngioVue 3x3 mm, healthy eyes: vessel density changes 0.51 % per SSI unit with neutral density filters, 0.44 with defocus, 0.38 between repeated scans, 0.15 between individuals; little change up to 1 D of defocus, steep drop beyond 2 D; SSI falls 0.35 per year of age. Read through WebFetch extracts.",
+  "topic": "imaging",
+  "key": "Yu2019"
+ },
+ {
+  "citation": "Al-Sheikh M, Ghasemi Falavarjani K, Akil H, Sadda SR. 2017. Impact of image quality on OCT angiography based quantitative measurements. Int J Retina Vitreous 3:13",
+  "doi": "10.1186/s40942-017-0068-9",
+  "pmid": "28515959",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/28515959/",
+  "read_as": "abstract",
+  "what_it_says": "Topcon Triton, 17 healthy eyes: lowering image quality raises projection and banding artifacts and drops repeatability of vessel density from ICC 0.8 to 0.3 (superficial) and 0.6 to 0.3 (deep).",
+  "topic": "imaging",
+  "key": "AlSheikh2017"
+ },
+ {
+  "citation": "Kraker JA, Omoba BS, Cava JA, Gilat Schmidt T, Chui TY, Rosen RB, Kim JE, Carroll J, Linderman RE. 2020. Assessing the Influence of OCT-A Device and Scan Size on Retinal Vascular Metrics. Transl Vis Sci Technol 9(11):7",
+  "doi": "10.1167/tvst.9.11.7",
+  "pmid": "33101784",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7545061/",
+  "read_as": "full text",
+  "what_it_says": "Healthy eyes: AngioPlex 3x3 mm (245x245 A-scans) superficial slab exported at 1024x1024 pixels; AngioVue 304x304 (3 and 8 mm) or 400x400 (6 mm HD), slab ILM-3 um to IPL+16 um. Same eyes at 3/6/8 mm: FAZ 0.316/0.313/0.321 mm2, vessel density 49.0/49.3/42.8 %, mean intercapillary area 2003/2612/7820 um2, end points 1872/1535/484.",
+  "topic": "imaging",
+  "key": "Kraker2020"
+ },
+ {
+  "citation": "Pappelis K, Jansonius NM. 2019. Quantification and Repeatability of Vessel Density and Flux as Assessed by Optical Coherence Tomography Angiography. Transl Vis Sci Technol 8(3):3",
+  "doi": "10.1167/tvst.8.3.3",
+  "pmid": "31106031",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6502070/",
+  "read_as": "full text",
+  "what_it_says": "Canon OCT-HS100: 6x6 mm at 928x928 pixels, 2 repeats, maximum intensity projection of ILM to GCL/IPL+50 um, 8-bit bitmap; 30 healthy eyes: parafoveal perfused capillary density 40.0+/-1.8 % (CoR 2.7 %), mean grey value of vessel pixels 151/255.",
+  "topic": "imaging",
+  "key": "Pappelis2019"
+ },
+ {
+  "citation": "US Food and Drug Administration. 2022. 510(k) summary K222166, SOLIX (Optovue, Inc.), predicate Avanti K180660",
+  "doi": "",
+  "pmid": "",
+  "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf22/K222166.pdf",
+  "read_as": "full text",
+  "what_it_says": "Manufacturer specification: Solix 840 nm, 120 kHz, 5 um axial; AngioVue 3x3 mm at 400x400, 6.4x6.4 mm at 512x512, 9 and 12 mm at 600x600 (Avanti: 70 kHz, 304x304 and 400x400), IR tracking + MCT, projection artifact removal, local (Solix) vs global (Avanti) thresholding. Normal eyes: SVC vessel density 47.5 % (SD 1.8, repeatability SD 1.2), DVC 51.8 % (1.7), FAZ 0.23 (0.089) mm2, FD-300 48.4 %.",
+  "topic": "imaging",
+  "key": "FDA2022"
+ },
+ {
+  "citation": "Rosenfeld PJ, Durbin MK, Roisman L, Zheng F, Miller A, Robbins G, Schaal KB, Gregori G. 2016. ZEISS Angioplex™ Spectral Domain Optical Coherence Tomography Angiography: Technical Aspects. Dev Ophthalmol 56:18-29",
+  "doi": "10.1159/000442773",
+  "pmid": "27023249",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/27023249/",
+  "read_as": "abstract",
+  "what_it_says": "Cirrus 5000 AngioPlex: 68,000 A-scans/s, FastTrac tracking, OMAG-complex algorithm using phase and intensity differences of sequential B-scans; 3x3 and 6x6 mm.",
+  "topic": "imaging",
+  "key": "Rosenfeld2016"
+ },
+ {
+  "citation": "Stanga PE, Tsamis E, Papayannis A, Stringa F, Cole T, Jalil A. 2016. Swept-Source Optical Coherence Tomography Angio™ (Topcon Corp, Japan): Technology Review. Dev Ophthalmol 56:13-7",
+  "doi": "10.1159/000442771",
+  "pmid": "27023108",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/27023108/",
+  "read_as": "abstract",
+  "what_it_says": "Topcon OCTARA (OCTA ratio analysis) on swept-source OCT keeps the full spectrum, hence the axial resolution.",
+  "topic": "imaging",
+  "key": "Stanga2016"
+ },
+ {
+  "citation": "Huang D, Jia Y, Gao SS, Lumbroso B, Rispoli M. 2016. Optical Coherence Tomography Angiography Using the Optovue Device. Dev Ophthalmol 56:6-12",
+  "doi": "10.1159/000442770",
+  "pmid": "27022989",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/27022989/",
+  "read_as": "abstract",
+  "what_it_says": "AngioVue uses SSADA; software reports flow area, non-flow area and flow density on an ETDRS grid.",
+  "topic": "imaging",
+  "key": "Huang2016"
+ },
+ {
+  "citation": "Chu Z, Lin J, Gao C, Xin C, Zhang Q, Chen CL, Roisman L, Gregori G, Rosenfeld PJ, Wang RK. 2016. Quantitative assessment of the retinal microvasculature using optical coherence tomography angiography. J Biomed Opt 21(6):66008",
+  "doi": "10.1117/1.JBO.21.6.066008",
+  "pmid": "27286188",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4901200/",
+  "read_as": "full text",
+  "what_it_says": "Definitions of vessel area density, skeleton density, vessel diameter index (area/skeleton), perimeter and complexity indices on binarised OMAG en face images; 5 normal eyes: VAD 0.505+/-0.010, VSD 0.143+/-0.004, VDI 24.1+/-0.6 um; CoV about 1-2 %. Read through WebFetch extracts.",
+  "topic": "imaging",
+  "key": "Chu2016"
+ },
+ {
+  "citation": "Durbin MK, An L, Shemonski ND, Soares M, Santos T, Lopes M, Neves C, Cunha-Vaz J. 2017. Quantification of Retinal Microvascular Density in Optical Coherence Tomographic Angiography Images in Diabetic Retinopathy. JAMA Ophthalmol 135(4):370-376",
+  "doi": "10.1001/jamaophthalmol.2017.0080",
+  "pmid": "28301651",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5470403/",
+  "read_as": "full text",
+  "what_it_says": "Cirrus AngioPlex 3x3 mm (245x245, 4 repeats, maximum projection): 50 healthy eyes (64 y): superficial perfusion density 0.419+/-0.007, vessel (length) density 22.5+/-0.7 mm^-1, deep 0.337+/-0.034 and 17.7+/-1.9 mm^-1, FAZ 0.25+/-0.10 mm2, circularity 0.82+/-0.06. Read through WebFetch extracts.",
+  "topic": "imaging",
+  "key": "Durbin2017"
+ },
+ {
+  "citation": "Yu J, Jiang C, Wang X, Zhu L, Gu R, Xu H, Jia Y, Huang D, Sun X. 2015. Macular perfusion in healthy Chinese: an optical coherence tomography angiogram study. Invest Ophthalmol Vis Sci 56(5):3212-7",
+  "doi": "10.1167/iovs.14-16270",
+  "pmid": "26024105",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4455309/",
+  "read_as": "full text",
+  "what_it_says": "RTVue-XR research protocol (216x216, 5 repeats, whole retina): 76 healthy eyes: parafoveal flow index (mean decorrelation) 0.099+/-0.013; vessel area density 0.891+/-0.073 at a decorrelation threshold of 0.08 (noise mean + 2 SD); capillary-free zone 0.474+/-0.172 mm2. Read through WebFetch extracts.",
+  "topic": "imaging",
+  "key": "YuJ2015"
+ },
+ {
+  "citation": "Schmidt TG, Linderman RE, Strampe MR, Chui TYP, Rosen RB, Carroll J. 2019. The Utility of Frame Averaging for Automated Algorithms in Analyzing Retinal Vascular Biomarkers in AngioVue OCTA. Transl Vis Sci Technol 8(1):10",
+  "doi": "10.1167/tvst.8.1.10",
+  "pmid": "30687581",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6340247/",
+  "read_as": "full text",
+  "what_it_says": "AngioVue 3x3 mm, 19 healthy subjects: averaging 5 registered frames gives 32 % fewer vessel end points and 14 % longer vessels than one frame; automatic FAZ area error falls from 9.9 % to 2.0 %; no gain beyond five frames.",
+  "topic": "imaging",
+  "key": "Schmidt2019"
+ },
+ {
+  "citation": "Kim AY, Chu Z, Shahidzadeh A, Wang RK, Puliafito CA, Kashani AH. 2016. Quantifying Microvascular Density and Morphology in Diabetic Retinopathy Using Spectral-Domain Optical Coherence Tomography Angiography. Invest Ophthalmol Vis Sci 57(9):OCT362-70",
+  "doi": "10.1167/iovs.15-18904",
+  "pmid": "27409494",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4968771/",
+  "read_as": "full text",
+  "what_it_says": "Definitions of skeleton density, vessel density, fractal dimension (box counting of the skeleton) and vessel diameter index on 8-bit 586x585 pixel en face images (5.13 um/pixel) of a Cirrus prototype; slabs inner 60 % / outer 40 % of ILM to RPE-110 um.",
+  "topic": "imaging",
+  "key": "Kim2016"
+ },
+ {
+  "citation": "Rabiolo A, Gelormini F, Sacconi R, Cicinelli MV, Triolo G, Bettin P, Nouri-Mahdavi K, Bandello F, Querques G. 2018. Comparison of methods to quantify macular and peripapillary vessel density in optical coherence tomography angiography. PLoS One 13(10):e0205773",
+  "doi": "10.1371/journal.pone.0205773",
+  "pmid": "30335815",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6193681/",
+  "read_as": "full text",
+  "what_it_says": "PLEX Elite 9000 6x6 mm (500x500 A-scans, exported 1024x1024 pixels at 5.9 um; 100 kHz, 6 um axial, 20 um transverse): in 44 healthy eyes the superficial vessel density of the same images is 35.1 % to 51.6 % depending on the binarisation method (Otsu 38.8, mean 45.9, manual 51.6); deep 31.7-46.4 %.",
+  "topic": "imaging",
+  "key": "Rabiolo2018"
+ },
+ {
+  "citation": "Linderman R, Salmon AE, Strampe M, Russillo M, Khan J, Carroll J. 2017. Assessing the Accuracy of Foveal Avascular Zone Measurements Using Optical Coherence Tomography Angiography: Segmentation and Scaling. Transl Vis Sci Technol 6(3):16",
+  "doi": "10.1167/tvst.6.3.16",
+  "pmid": "28616362",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/28616362/",
+  "read_as": "abstract",
+  "what_it_says": "116 healthy eyes, AngioVue 3x3 mm: FAZ area 0.240+/-0.097 mm2 by manual tracing, 0.216-0.218 mm2 by the device tools; ignoring axial length gives errors up to 25 %.",
+  "topic": "imaging",
+  "key": "Linderman2017"
+ },
+ {
+  "citation": "Spaide RF, Curcio CA. 2017. Evaluation of Segmentation of the Superficial and Deep Vascular Layers of the Retina by Optical Coherence Tomography Angiography Instruments in Normal Eyes. JAMA Ophthalmol 135(3):259-262",
+  "doi": "10.1001/jamaophthalmol.2016.5327",
+  "pmid": "28097291",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/28097291/",
+  "read_as": "abstract",
+  "what_it_says": "Default superficial slabs of Cirrus 5000, RTVue XR Avanti and Triton include the deep plexus in the central macula; none follows the anatomical layers near the fovea.",
+  "topic": "imaging",
+  "key": "SpaideCurcio2017"
+ },
+ {
+  "citation": "Cheng Y, Guo L, Pan C, Lu T, Hong T, Ding Z, Li P. 2015. Statistical analysis of motion contrast in optical coherence tomography angiography. J Biomed Opt 20(11):116004",
+  "doi": "10.1117/1.JBO.20.11.116004",
+  "pmid": "26524681",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/26524681/",
+  "read_as": "abstract",
+  "what_it_says": "Derives the statistical distributions of amplitude-differential and complex-differential OCTA signals from a random phasor sum model (phantom and animal validation); basis for thresholds and averaging.",
+  "topic": "imaging",
+  "key": "Cheng2015"
+ },
+ {
+  "citation": "Mao J, Su H, Xue P, Ling Y. 2025. Monte Carlo-based realistic simulation of optical coherence tomography angiography. Biomed Opt Express 16(1):142-158",
+  "doi": "10.1364/BOE.540916",
+  "pmid": "39816137",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/39816137/",
+  "read_as": "abstract",
+  "what_it_says": "Full-spectrum Monte Carlo forward model of OCTA with moving scatterers; reproduces speckle, decorrelation maps and saturation of decorrelation with speed in a vessel phantom.",
+  "topic": "imaging",
+  "key": "Mao2025"
+ },
+ {
+  "citation": "Rocholz R, Teussink MM, Dolz-Marco R, Holzhey C, Dechent JF, Tafreshi A, Schulz S. 2018. SPECTRALIS optical coherence tomography angiography (OCTA): principles and clinical applications. Heidelberg Engineering Academy tutorial (white paper)",
+  "doi": "",
+  "pmid": "",
+  "url": "https://www.academy.heidelbergengineering.com/hedata/e-learning/Totara/Dateien/pdf-tutorials/210111-001_SPECTRALIS%20OCTA%20-%20Principles%20and%20Clinical%20Applications_EN.pdf",
+  "read_as": "full text",
+  "what_it_says": "Manufacturer description: full-spectrum probabilistic algorithm on 4-7 repeated B-scans, pixel value = probability of flow (almost binary image), no spatial filtering; 10x10 deg at 5.7 um/pixel (512x512), 30x15 deg at 11 um/pixel, 3.9 um/pixel axially; TruTrack re-acquisition; sum projection mapped to grey by a contrast setting (1:40 to 1:10). Numeric slab offsets are in a figure, not read.",
+  "topic": "imaging",
+  "key": "RocholzTutorial2018"
+ },
+ {
+  "citation": "Kashani AH, Chen CL, Gahm JK, Zheng F, Richter GM, Rosenfeld PJ, Shi Y, Wang RK. 2017. Optical coherence tomography angiography: A comprehensive review of current methods and clinical applications. Prog Retin Eye Res 60:66-100",
+  "doi": "10.1016/j.preteyeres.2017.07.002",
+  "pmid": "28760677",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5600872/",
+  "read_as": "full text",
+  "what_it_says": "Review (sections 2.5 and 4 read): at the commercial OMAG interscan time of about 3.4 ms the saturation velocity is put below 0.3 mm/s, so the signal would reflect red-cell concentration rather than speed; lists commercial devices.",
+  "topic": "imaging",
+  "key": "Kashani2017"
+ },
+ {
+  "citation": "Xia F, Hua R. 2023. The Latest Updates in Swept-Source Optical Coherence Tomography Angiography. Diagnostics (Basel) 14(1):47",
+  "doi": "10.3390/diagnostics14010047",
+  "pmid": "38201356",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10795713/",
+  "read_as": "full text",
+  "topic": "imaging",
+  "what_it_says": "Editorial: commercial swept-source OCT now runs at 100, 200 and 400 kHz; Intalight SVision VG200 (2019) was the first 200 kHz ophthalmic SS-OCT; example of a 12x12 mm SS-OCTA scan at 1024x1024 pixels.",
+  "key": "XiaHua2023"
+ },
+ {
+  "citation": "An D, Balaratnasingam C, Heisler M, Francke A, Ju M, McAllister IL, Sarunic M, Yu DY. 2018. Quantitative comparisons between optical coherence tomography angiography and matched histology in the human eye. Exp Eye Res 170:13-19",
+  "doi": "10.1016/j.exer.2018.02.006",
+  "pmid": "29448042",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/29448042/",
+  "read_as": "abstract",
+  "key": "An2018",
+  "what_it_says": "Donor eyes perfused with red cells, custom OCTA against confocal histology of the same region (23 image pairs, 4 eyes): capillary diameter 10.2+/-2.4 um on OCTA vs 8.2+/-2.4 um in histology; area density 40.2+/-10.1 % vs 52.1+/-9.3 %; arteries and veins have similar pixel intensity.",
+  "topic": "imaging"
+ },
+ {
+  "citation": "Tan PE, Balaratnasingam C, Xu J, Mammo Z, Han SX, Mackenzie P, Kirker AW, Albiani D, Merkur AB, Sarunic MV, Yu DY. 2015. Quantitative Comparison of Retinal Capillary Images Derived By Speckle Variance Optical Coherence Tomography With Histology. Invest Ophthalmol Vis Sci 56(6):3989-96",
+  "doi": "10.1167/iovs.14-15879",
+  "pmid": "26098464",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/26098464/",
+  "read_as": "abstract",
+  "key": "Tan2015",
+  "what_it_says": "Prototype speckle-variance OCT 3 mm superior to the disc in 14 healthy eyes against perfusion-labelled histology of 12 donor eyes: four capillary networks distinguished; mean capillary diameter not different except in the ganglion cell layer network; capillary density higher on OCT except in that network. Numbers are in the full text (not opened).",
+  "topic": "imaging"
+ },
+ {
+  "citation": "Hirano T, Chanwimol K, Weichsel J, Tepelus T, Sadda S. 2018. Distinct Retinal Capillary Plexuses in Normal Eyes as Observed in Optical Coherence Tomography Angiography Axial Profile Analysis. Sci Rep 8(1):9380",
+  "doi": "10.1038/s41598-018-27536-5",
+  "pmid": "29925927",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6010462/",
+  "read_as": "full text",
+  "key": "Hirano2018",
+  "what_it_says": "Spectralis OCT2 (880 nm, 7 um axial in tissue, 85 kHz, full-spectrum probabilistic OCTA, 768 A-scans per 15 deg = about 6 um): in 22 healthy eyes the axial flow profile shows separate intermediate and deep plexus peaks at the inner and outer border of the INL everywhere from 12.5 deg nasal to 22.5 deg temporal; the deep plexus has vortex-like lobules.",
+  "topic": "imaging"
+ },
+ {
+  "citation": "Hwang Y, Won J, Yaghy A, Takahashi H, Girgis JM, Lam K, Chen S, Moult EM, Ploner SB, Maier A, Waheed NK, Fujimoto JG. 2023. Retinal blood flow speed quantification at the capillary level using temporal autocorrelation fitting OCTA [Invited]. Biomed Opt Express 14(6):2658-2677",
+  "doi": "10.1364/BOE.488103",
+  "pmid": "37342704",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10278638/",
+  "read_as": "full text",
+  "what_it_says": "Added by the verification. In vivo, healthy human retina, 600 kHz swept source (1050 nm, spot about 16 um 1/e2 = 10 um FWHM, A-scan spacing 6.7 to 8.8 um, 5 to 10 repeats, interscan times 0.83 to 7.5 ms): normalised OCTA = beta (1 - exp(-alpha t)); average alpha of superficial + intermediate capillaries about 2 per ms, deep plexus about 0.7 of that, display range 0.1 to 2.5 per ms; vessels above 40 um decayed at the shortest interval; at 3 ms the superficial capillary signal is more than 99 % saturated; 4 healthy subjects x 4 sessions; segment CV 0.16 to 0.19. No calibration of alpha in mm/s. Read through WebFetch extracts of the PMC page, twice (first 100,000 of 120,157 characters; figures not read).",
+  "topic": "imaging",
+  "key": "Hwang2023"
+ },
+ {
+  "citation": "Hwang Y, Takahashi H, Won J, Yaghy A, Marmalidou A, Kaiser SM, Jamil MU, Baumal CR, Waheed NK, Fujimoto JG. 2025. Quantification of capillary blood flow speeds in diabetic retinopathy using variable interscan time analysis optical coherence tomography angiography. Retina 45(1):35-43",
+  "doi": "10.1097/IAE.0000000000004279",
+  "pmid": "39325827",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12070804/",
+  "read_as": "full text",
+  "what_it_says": "Added by the verification. Same method, 5x5 mm, 570x570 A-scans, 600 kHz, fundamental interscan time 1.25 ms, 5 repeats; 37 eyes of 26 healthy subjects (43 +/- 13.5 y) and 57 eyes with diabetic retinopathy. The decay rate (called VFS) is lower in the deep plexus than in the superficial + intermediate plexuses of healthy eyes (ratio about 0.85 in the representative eye); two example capillaries 0.88 and 1.99 per ms; colour range 0.1 to 2.5 per ms; vessels above 40 um excluded. Group means only in a figure. Author manuscript from the PMC open-data collection.",
+  "topic": "imaging",
+  "key": "Hwang2025"
+ },
+ {
+  "citation": "Ghasemi Falavarjani K, Al-Sheikh M, Darvizeh F, Sadun AA, Sadda SR. 2017. Retinal vessel calibre measurements by optical coherence tomography angiography. Br J Ophthalmol 101(7):989-992",
+  "doi": "10.1136/bjophthalmol-2016-309678",
+  "pmid": "27852583",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/27852583/",
+  "read_as": "abstract",
+  "what_it_says": "Added by the verification. Widest artery and vein per quadrant on a 3.4 mm circle round the disc, 312 vessels, 29 healthy eyes and 20 with optic atrophy: 94.5 +/- 23.2 um on colour fundus photographs against 112.2 +/- 26.1 um on OCTA; difference 17.6 um (arteries 18.2 +/- 16.3, veins 15.1 +/- 16.2); larger for vessels up to 94.5 um (19.3 +/- 16.3) than for wider ones (15.6 +/- 14.4). Device not named in the abstract.",
+  "topic": "imaging",
+  "key": "GhasemiFalavarjani2017calibre"
+ },
+ {
+  "citation": "[No authors listed]. 2017. Erratum (corrects Linderman R et al., Transl Vis Sci Technol 6(3):16). Transl Vis Sci Technol 6(4):17",
+  "doi": "10.1167/tvst.6.4.17",
+  "pmid": "28824828",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5558626/",
+  "read_as": "full text",
+  "what_it_says": "Added by the verification. The model eye length of the AngioVue had been taken as 24.81 mm; the manufacturer gave 23.95 mm. Corrected results: FAZ area manual 0.257 +/- 0.104 mm2, semi-automatic 0.231 +/- 0.0939, automatic 0.234 +/- 0.0933; error without axial length correction up to 31.36 % (mean 8.29 %); repeatability 0.022 / 0.046 / 0.060 mm2. The PubMed abstract of the article still shows the uncorrected values (0.240, 0.216, 0.218; 25 %).",
+  "topic": "imaging",
+  "key": "Linderman2017erratum"
+ },
+ {
+  "citation": "Lavia C, Bonnin S, Maule M, Erginay A, Tadayoni R, Gaudric A. 2019. Vessel density of superficial, intermediate, and deep capillary plexuses using optical coherence tomography angiography. Retina 39(2):247-258",
+  "doi": "10.1097/IAE.0000000000002413",
+  "pmid": "30550527",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6358199/",
+  "read_as": "full text",
+  "what_it_says": "Added by the verification. RTVue XR Avanti, AngioVue software 'phase 7' with 3D projection artifact removal, 3x3 mm (304x304, 2 repeats), 148 eyes of 84 healthy subjects aged 22 to 76. Predefined slabs of the software: superficial plexus ILM to 9 um above the IPL/INL junction; deep complex from there to 9 um below the OPL/ONL junction. Device density (whole image / parafovea, %): superficial 47.8 +/- 2.8 / 50.5 +/- 2.8; deep complex 52.7 +/- 3.3 / 54.2 +/- 3.2; intermediate 45.4 +/- 4.2 / 46.9 +/- 4.2; deep plexus (custom split 6 um below INL/OPL) 31.6 +/- 4.4 / 32.7 +/- 4.3. FAZ 0.25 +/- 0.11 mm2, acircularity 1.14 +/- 0.05, FD-300 50.8 +/- 3.4 %. Superficial sectors: superior 51.4, inferior 51.8, nasal 49.9, temporal 48.9. Of 182 eyes screened 4 were excluded for quilting or motion, 9 for tilt, 2 for segmentation, 12 for low signal or quality. Tables 2 and 3 are images (not read).",
+  "topic": "imaging",
+  "key": "Lavia2019"
+ },
+ {
+  "citation": "Corvi F, Corradetti G, Parrulli S, Pace L, Staurenghi G, Sadda SR. 2020. Comparison and repeatability of high resolution and high speed scans from Spectralis optical coherence tomography angiography. Transl Vis Sci Technol 9(10):29",
+  "doi": "10.1167/tvst.9.10.29",
+  "pmid": "33062392",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7533739/",
+  "read_as": "full text",
+  "what_it_says": "Added by the verification. Spectralis OCTA, 15 x 10 deg (4.4 x 2.9 mm), 256 B-scans 12 um apart, 768 A-scans (5.73 um, high resolution) or 384 (11.46 um, high speed), 3.87 um per pixel in depth, ART 5; 41 healthy eyes. Superficial area density 32.18 +/- 2.80 % (HR) and 33.07 +/- 2.86 (HS); length density 8.30 +/- 0.53 and 7.38 +/- 0.30; deep 26.47 +/- 5.09 % and 27.75 +/- 4.25; 10.88 +/- 0.97 and 9.62 +/- 0.82 (all P < 0.0001 between modes); CV of repeated scans 1 to 4 %. Binarisation: Hessian filter + Huang threshold combined with a median local threshold; device projection removal for the deep slab.",
+  "topic": "imaging",
+  "key": "Corvi2020"
+ },
+ {
+  "citation": "Arnould L, Haddad D, Baudin F, Gabrielle PH, Sarossy M, Bron AM, Aliahmad B, Creuzot-Garcher C. 2022. Repeatability and reproducibility of retinal fractal dimension measured with swept-source optical coherence tomography angiography in healthy eyes: a proof-of-concept study. Diagnostics (Basel) 12(7):1769",
+  "doi": "10.3390/diagnostics12071769",
+  "pmid": "35885673",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9323583/",
+  "read_as": "full text",
+  "what_it_says": "Added by the verification. PLEX Elite 9000, 12x12 mm, no projection removal, box counting on the binarised image, 43 healthy eyes aged 30 +/- 6.2: fractal dimension 1.694 +/- 0.010 (range 1.656 to 1.709) superficial, 1.695 +/- 0.007 (1.662 to 1.704) deep; CV below 1 %. Results and Table 2 read; the rest not.",
+  "topic": "imaging",
+  "key": "Arnould2022"
+ },
+ {
+  "citation": "Song Y, Cheng W, Li F, Lin F, Wang P, Gao X, Peng Y, Liu Y, Zhang H, Chen S, Fan Y, Zhang R, Wang W, Zhang X. 2022. Ocular factors of fractal dimension and blood vessel tortuosity derived from OCTA in a healthy Chinese population. Transl Vis Sci Technol 11(5):1",
+  "doi": "10.1167/tvst.11.5.1",
+  "pmid": "35499823",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9078077/",
+  "read_as": "full text",
+  "what_it_says": "Added by the verification. Triton, 6x6 mm, 320x320 A-scans, image analysed at 1024x1024 pixels; Huang threshold, skeleton, box counting; 2189 healthy eyes aged 49.9 +/- 13.2: fractal dimension 1.7903 +/- 0.0091 superficial, 1.8649 +/- 0.0032 deep. Magnification: scaling factor 3.382 x 0.013062 x (AL - 1.82), equal to 1 at 23.82 mm. Methods and Table 2 read; the rest not.",
+  "topic": "imaging",
+  "key": "Song2022"
+ },
+ {
+  "citation": "De Pretto LR, Moult EM, Alibhai AY, Carrasco-Zevallos OM, Chen S, Lee B, Witkin AJ, Baumal CR, Reichel E, de Freitas AZ, Duker JS, Waheed NK, Fujimoto JG. 2019. Controlling for artifacts in widefield optical coherence tomography angiography measurements of non-perfusion area. Sci Rep 9:9096",
+  "doi": "10.1038/s41598-019-43958-1",
+  "pmid": "31235795",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6591294/",
+  "read_as": "full text",
+  "what_it_says": "Added by the verification. PLEX Elite 9000 (about 1050 nm, 6.3 um axial, 20 um lateral): 12x12 mm volume of 500 A-scans x 500 B-scans at 24 um with TWO repeated B-scans; FastTrac tracking. Describes how low OCT signal in wide fields (vignetting, defocus, tilt, opacities) becomes dark regions of the angiogram through thresholding and segmentation errors. Methods and the first part read.",
+  "topic": "imaging",
+  "key": "DePretto2019"
+ },
+ {
+  "citation": "Chu Z, Zhang Q, Gregori G, Rosenfeld PJ, Wang RK. 2021. Guidelines for imaging the choriocapillaris using OCT angiography. Am J Ophthalmol 222:92-101",
+  "doi": "10.1016/j.ajo.2020.08.045",
+  "pmid": "32891694",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7930158/",
+  "read_as": "full text",
+  "what_it_says": "Added by the verification. PLEX Elite 9000 en face images 'adjusted to 1024x1024 pixels': 2.9 um per pixel for 3x3 mm, 5.9 um per pixel for 6x6 mm; axial pixel 1.9531 um. Only the passages on image size read (author manuscript from the PMC open-data collection).",
+  "topic": "imaging",
+  "key": "Chu2021"
+ },
+ {
+  "citation": "Wang J, Zhang M, Hwang TS, Bailey ST, Huang D, Wilson DJ, Jia Y. 2017. Reflectance-based projection-resolved optical coherence tomography angiography [Invited]. Biomed Opt Express 8(3):1536-1548",
+  "doi": "10.1364/BOE.8.001536",
+  "pmid": "28663848",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5480563/",
+  "read_as": "full text",
+  "what_it_says": "Added by the verification. AngioVue 3x3 mm, 15 healthy eyes. Gives no ratio of projected to in situ signal. Vascular connectivity after projection-resolved against reflectance-based processing: superficial 0.96 +/- 0.02 / 0.98 +/- 0.01, intermediate 0.93 +/- 0.03 / 0.98 +/- 0.01, deep 0.80 +/- 0.08 / 0.95 +/- 0.05; a negative artifact remains under large vessels. Read through a WebFetch extract of the PMC page.",
+  "topic": "imaging",
+  "key": "WangJ2017"
+ },
+ {
+  "citation": "Courtie E, Kirkpatrick JRM, Taylor M, Faes L, Liu X, Logan A, Veenith T, Denniston AK, Blanch RJ. 2024. Optical coherence tomography angiography analysis methods: a systematic review and meta-analysis. Sci Rep 14(1):9643",
+  "doi": "10.1038/s41598-024-54306-3",
+  "pmid": "38670997",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11053039/",
+  "read_as": "abstract",
+  "what_it_says": "Added by the verification. 191 prospective studies of at least 50 participants used 7 devices, 6 scan sizes, 4 subregions, 9 perfusion analyses and 5 layer definitions: 197 distinct ways of measuring macular perfusion; meta-analysis of 88 studies shows high heterogeneity, lowest in the superficial plexus.",
+  "topic": "imaging",
+  "key": "Courtie2024"
+ },
+ {
+  "citation": "Lu Y, Wang JC, Cui Y, Zhu Y, Zeng R, Lu ES, Katz R, Husain D, Vavvas DG, Kim LA, Miller JW, Miller JB. 2021. A quantitative comparison of four optical coherence tomography angiography devices in healthy eyes. Graefes Arch Clin Exp Ophthalmol 259(6):1493-1501",
+  "doi": "10.1007/s00417-020-04945-9",
+  "pmid": "32975683",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/32975683/",
+  "read_as": "abstract",
+  "what_it_says": "Added by the verification. 16 healthy eyes on RTVue-XR, Spectralis OCT2, PLEX Elite 9000 and Triton, 3x3 mm: FAZ area does not differ between devices (ICC above 0.95); superficial and deep density differ before and after skeletonisation; fractal dimension differs in the deep plexus only; 5 Triton images excluded for quality. Values are in the full text (not opened).",
+  "topic": "imaging",
+  "key": "LuY2021"
+ },
+ {
+  "citation": "Mehta N, Liu K, Alibhai AY, Gendelman I, Braun PX, Ishibazawa A, Sorour O, Duker JS, Waheed NK. 2019. Impact of binarization thresholding and brightness/contrast adjustment methodology on optical coherence tomography angiography image quantification. Am J Ophthalmol 205:54-65",
+  "doi": "10.1016/j.ajo.2019.03.008",
+  "pmid": "30885708",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/30885708/",
+  "read_as": "abstract",
+  "what_it_says": "Added by the verification. 21 eyes of 11 healthy individuals, Zeiss swept source: five threshold rules and five brightness or contrast adjustments give significantly different measures (P < 0.0001) and can reverse the direction of trends. No values in the abstract.",
+  "topic": "imaging",
+  "key": "Mehta2019"
+ },
+ {
+  "citation": "Arrigo A, Aragona E, Saladino A, Amato A, Bandello F, Battaglia Parodi M. 2021. The impact of different thresholds on optical coherence tomography angiography images binarization and quantitative metrics. Sci Rep 11(1):14758",
+  "doi": "10.1038/s41598-021-94333-y",
+  "pmid": "34285328",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8292484/",
+  "read_as": "abstract",
+  "what_it_says": "Added by the verification. Thirteen threshold rules on images of 30 volunteers: all underestimate density and FAZ detection to different degrees; Huang, Li, Mean and Percentile most reliable; tortuosity and dispersion more stable.",
+  "topic": "imaging",
+  "key": "Arrigo2021"
+ },
+ {
+  "citation": "Salas M, Augustin M, Ginner L, Kumar A, Baumann B, Leitgeb R, Drexler W, Prager S, Hafner J, Schmidt-Erfurth U, Pircher M. 2017. Visualization of micro-capillaries using optical coherence tomography angiography with and without adaptive optics. Biomed Opt Express 8(1):207-222",
+  "doi": "10.1364/BOE.8.000207",
+  "pmid": "28101412",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5231293/",
+  "read_as": "abstract",
+  "what_it_says": "Added by the verification. OCTA shows capillaries smaller than the transverse resolution but cannot give their true extent; adaptive optics OCTA reduces shadowing and projection and separates the vascular layers better; healthy volunteers and diabetic patients. Qualitative in the abstract.",
+  "topic": "imaging",
+  "key": "Salas2017"
+ },
+ {
+  "citation": "Chen TH, Wu YC, Tsai TY, Chueh CB, Huang BH, Huang YP, Tsai MT, Yasuno Y, Lee HC. 2021. Effect of A-scan rate and interscan interval on optical coherence angiography. Biomed Opt Express 12(2):722-736",
+  "doi": "10.1364/BOE.409636",
+  "pmid": "33680538",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7901325/",
+  "read_as": "abstract",
+  "what_it_says": "Added by the verification. ANIMAL (ear skin of five mice), 1.06 um swept source at 100 or 200 kHz: a longer interscan time (12.5 against 6.25 ms) shows more of the fine vessels. Mechanism only.",
+  "topic": "imaging",
+  "key": "ChenTH2021"
+ },
+ {
+  "citation": "Zahid S, Dolz-Marco R, Freund KB, Balaratnasingam C, Dansingani K, Gilani F, Mehta N, Young E, Klifto MR, Chae B, Yannuzzi LA, Young JA. 2016. Fractal dimensional analysis of optical coherence tomography angiography in eyes with diabetic retinopathy. Invest Ophthalmol Vis Sci 57(11):4940-4947",
+  "doi": "10.1167/iovs.16-19656",
+  "pmid": "27654421",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/27654421/",
+  "read_as": "abstract",
+  "what_it_says": "Added by the verification. RTVue XR Avanti, box counting on binarised superficial and deep slabs of 56 control eyes and 13 eyes with diabetic retinopathy; fractal dimension lower in diabetic eyes. Values are in the full text (not opened).",
+  "topic": "imaging",
+  "key": "Zahid2016"
+ }
+]

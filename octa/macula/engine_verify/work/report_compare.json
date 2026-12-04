@@ -1,0 +1,953 @@
+{
+ "base/anatomy_per_network.csv": {
+  "same_shape": true,
+  "equal": true,
+  "largest_difference": 0.0
+ },
+ "base/structure_per_network.csv": {
+  "same_shape": true,
+  "equal": true,
+  "largest_difference": 0.0
+ },
+ "base/anatomy_summary.csv": {
+  "same_shape": true,
+  "equal": true,
+  "largest_difference": 0.0
+ },
+ "base/structure_summary.csv": {
+  "same_shape": true,
+  "equal": true,
+  "largest_difference": 0.0
+ },
+ "best/anatomy_per_network.csv": {
+  "same_shape": true,
+  "equal": true,
+  "largest_difference": 0.0
+ },
+ "best/structure_per_network.csv": {
+  "same_shape": true,
+  "equal": true,
+  "largest_difference": 0.0
+ },
+ "best/anatomy_summary.csv": {
+  "same_shape": true,
+  "equal": true,
+  "largest_difference": 0.0
+ },
+ "best/structure_summary.csv": {
+  "same_shape": true,
+  "equal": true,
+  "largest_difference": 0.0
+ },
+ "anatomy_classes": {
+  "base": [
+   32,
+   13,
+   4
+  ],
+  "best": [
+   33,
+   13,
+   3
+  ]
+ },
+ "anatomy/disc_fovea_distance_mm": {
+  "base": 4.8998202761434495,
+  "best": 4.8998202761434495,
+  "dev_base": 0.4112361063042638,
+  "dev_best": 0.4112361063042638,
+  "shift_tol": 0.0,
+  "paired_mean": 0.0,
+  "paired_sd": 0.0,
+  "beyond2_base": 0,
+  "beyond2_best": 0
+ },
+ "anatomy/fovea_below_disc_deg": {
+  "base": 5.431966322375869,
+  "best": 5.431966322375869,
+  "dev_base": -0.6413315916319919,
+  "dev_best": -0.6413315916319919,
+  "shift_tol": 0.0,
+  "paired_mean": 0.0,
+  "paired_sd": 0.0,
+  "beyond2_base": 2,
+  "beyond2_best": 2
+ },
+ "anatomy/disc_fovea_over_disc_diameter": {
+  "base": 2.6264637769076513,
+  "best": 2.6264637769076513,
+  "dev_base": -0.07845407697449533,
+  "dev_best": -0.07845407697449533,
+  "shift_tol": 0.0,
+  "paired_mean": 0.0,
+  "paired_sd": 0.0,
+  "beyond2_base": 0,
+  "beyond2_best": 0
+ },
+ "anatomy/disc_circle_arteries_all": {
+  "base": 12.5,
+  "best": 12.125,
+  "dev_base": 0.8196652446741216,
+  "dev_best": 0.5770011919745462,
+  "shift_tol": -0.2426640526995753,
+  "paired_mean": -0.375,
+  "paired_sd": 0.5175491695067657,
+  "beyond2_base": 0,
+  "beyond2_best": 0
+ },
+ "anatomy/disc_circle_arteries_gt31um": {
+  "base": 10.125,
+  "best": 9.625,
+  "dev_base": 0.7568205212036988,
+  "dev_best": 0.3324351822109709,
+  "shift_tol": -0.4243853389927279,
+  "paired_mean": -0.5,
+  "paired_sd": 0.5345224838248488,
+  "beyond2_base": 1,
+  "beyond2_best": 0
+ },
+ "anatomy/disc_circle_arteries_gt52um": {
+  "base": 7.625,
+  "best": 7.625,
+  "dev_base": 0.5423073134507983,
+  "dev_best": 0.5423073134507983,
+  "shift_tol": 0.0,
+  "paired_mean": 0.0,
+  "paired_sd": 0.0,
+  "beyond2_base": 0,
+  "beyond2_best": 0
+ },
+ "anatomy/disc_circle_arteries_gt78um": {
+  "base": 3.625,
+  "best": 3.625,
+  "dev_base": -0.6549945474146006,
+  "dev_best": -0.6549945474146006,
+  "shift_tol": 0.0,
+  "paired_mean": 0.0,
+  "paired_sd": 0.0,
+  "beyond2_base": 2,
+  "beyond2_best": 2
+ },
+ "anatomy/disc_circle_veins_all": {
+  "base": 12.5,
+  "best": 11.875,
+  "dev_base": 1.2582425721066979,
+  "dev_best": 0.9113006864155129,
+  "shift_tol": -0.34694188569118495,
+  "paired_mean": -0.625,
+  "paired_sd": 0.7440238091428449,
+  "beyond2_base": 3,
+  "beyond2_best": 1
+ },
+ "anatomy/disc_circle_veins_gt31um": {
+  "base": 10.375,
+  "best": 10.0,
+  "dev_base": 1.8101525239318483,
+  "dev_best": 1.4721572393802582,
+  "shift_tol": -0.33799528455159,
+  "paired_mean": -0.375,
+  "paired_sd": 0.5175491695067657,
+  "beyond2_base": 4,
+  "beyond2_best": 2
+ },
+ "anatomy/disc_circle_veins_gt52um": {
+  "base": 8.0,
+  "best": 8.125,
+  "dev_base": 1.183215956619923,
+  "dev_best": 1.2756547032308545,
+  "shift_tol": 0.0924387466109315,
+  "paired_mean": 0.125,
+  "paired_sd": 0.3535533905932738,
+  "beyond2_base": 1,
+  "beyond2_best": 1
+ },
+ "anatomy/disc_circle_veins_gt78um": {
+  "base": 4.75,
+  "best": 4.75,
+  "dev_base": 0.23667120140768633,
+  "dev_best": 0.23667120140768633,
+  "shift_tol": 0.0,
+  "paired_mean": 0.0,
+  "paired_sd": 0.0,
+  "beyond2_base": 2,
+  "beyond2_best": 2
+ },
+ "anatomy/widest_artery_um": {
+  "base": 121.08978465281476,
+  "best": 121.0666932236359,
+  "dev_base": 0.15187382665454266,
+  "dev_best": 0.15052668623512686,
+  "shift_tol": -0.001347140419415806,
+  "paired_mean": -0.023091429178858647,
+  "paired_sd": 0.13771311902812253,
+  "beyond2_base": 0,
+  "beyond2_best": 0
+ },
+ "anatomy/widest_vein_um": {
+  "base": 148.2144833916597,
+  "best": 148.3574839910307,
+  "dev_base": -0.2988159302408435,
+  "dev_best": -0.29160307059516205,
+  "shift_tol": 0.0072128596456814496,
+  "paired_mean": 0.14300059937098375,
+  "paired_sd": 0.18806177427797685,
+  "beyond2_base": 0,
+  "beyond2_best": 0
+ },
+ "anatomy/crae_um": {
+  "base": 162.2080240129646,
+  "best": 162.24347363025205,
+  "dev_base": 0.034769438318103606,
+  "dev_best": 0.03687003672866232,
+  "shift_tol": 0.002100598410558716,
+  "paired_mean": 0.03544961728745477,
+  "paired_sd": 0.08928815726032417,
+  "beyond2_base": 0,
+  "beyond2_best": 0
+ },
+ "anatomy/crve_um": {
+  "base": 236.80890247484223,
+  "best": 236.88553402800392,
+  "dev_base": -0.17405667154597496,
+  "dev_best": -0.1709895909799469,
+  "shift_tol": 0.00306708056602806,
+  "paired_mean": 0.07663155316170034,
+  "paired_sd": 0.1868087844033342,
+  "beyond2_base": 0,
+  "beyond2_best": 0
+ },
+ "anatomy/avr": {
+  "base": 0.6883475581539973,
+  "best": 0.6882878365985179,
+  "dev_base": 0.41865904501666357,
+  "dev_best": 0.4171939881333183,
+  "shift_tol": -0.0014650568833452342,
+  "paired_mean": -5.972155547935565e-05,
+  "paired_sd": 0.0005431762600366235,
+  "beyond2_base": 1,
+  "beyond2_best": 1
+ },
+ "anatomy/disc_circle_alternation": {
+  "base": 0.9160743464052288,
+  "best": 0.9077410130718955,
+  "dev_base": 1.292955819023542,
+  "dev_best": 1.221623923122108,
+  "shift_tol": -0.07133189590143399,
+  "paired_mean": -0.008333333333333331,
+  "paired_sd": 0.02357022603955158,
+  "beyond2_base": 3,
+  "beyond2_best": 2
+ },
+ "anatomy/superior_vein_offset_dfd_at_0.25": {
+  "base": 0.4730443965371676,
+  "best": 0.47290417347542185,
+  "dev_base": -0.7705333056719764,
+  "dev_best": -0.7713450968221098,
+  "shift_tol": -0.0008117911501333975,
+  "paired_mean": -0.00014022306174570065,
+  "paired_sd": 0.0003688746405161425,
+  "beyond2_base": 0,
+  "beyond2_best": 0
+ },
+ "anatomy/inferior_vein_offset_dfd_at_0.25": {
+  "base": 0.41649639401612387,
+  "best": 0.4163632640641577,
+  "dev_base": -0.9710469790028262,
+  "dev_best": -0.9717007792603604,
+  "shift_tol": -0.0006538002575340599,
+  "paired_mean": -0.00013312995196617522,
+  "paired_sd": 0.0006225385174749231,
+  "beyond2_base": 0,
+  "beyond2_best": 0
+ },
+ "anatomy/superior_vein_offset_dfd_at_0.5": {
+  "base": 0.6863290025045309,
+  "best": 0.6860316451368489,
+  "dev_base": -0.464565715650168,
+  "dev_best": -0.46631518577644904,
+  "shift_tol": -0.0017494701262810212,
+  "paired_mean": -0.0002973573676819663,
+  "paired_sd": 0.0004700088651380654,
+  "beyond2_base": 0,
+  "beyond2_best": 0
+ },
+ "anatomy/inferior_vein_offset_dfd_at_0.5": {
+  "base": 0.6884230593320333,
+  "best": 0.6885852182707719,
+  "dev_base": -0.26864859987327916,
+  "dev_best": -0.26775709513079876,
+  "shift_tol": 0.0008915047424804105,
+  "paired_mean": 0.00016215893873869347,
+  "paired_sd": 0.00028239677808739716,
+  "beyond2_base": 0,
+  "beyond2_best": 0
+ },
+ "anatomy/superior_vein_offset_dfd_at_1.0": {
+  "base": 0.9061307440330248,
+  "best": 0.906364302994084,
+  "dev_base": -0.32475890369228005,
+  "dev_best": -0.32339640695851746,
+  "shift_tol": 0.0013624967337625927,
+  "paired_mean": 0.0002335589610592409,
+  "paired_sd": 0.0005239176325501277,
+  "beyond2_base": 0,
+  "beyond2_best": 0
+ },
+ "anatomy/inferior_vein_offset_dfd_at_1.0": {
+  "base": 0.8304834774564188,
+  "best": 0.8303481378158191,
+  "dev_base": -0.11971123461122762,
+  "dev_best": -0.12047111016029216,
+  "shift_tol": -0.0007598755490645343,
+  "paired_mean": -0.00013533964059986303,
+  "paired_sd": 0.00023745515241938283,
+  "beyond2_base": 0,
+  "beyond2_best": 0
+ },
+ "anatomy/arcade_vein_caliber_um_at_0.25": {
+  "base": 143.08396921440766,
+  "best": 143.16527337388678,
+  "dev_base": 0.7187873750435672,
+  "dev_best": 0.7244489965080806,
+  "shift_tol": 0.0056616214645134,
+  "paired_mean": 0.08130415947911196,
+  "paired_sd": 0.2085407029862446,
+  "beyond2_base": 1,
+  "beyond2_best": 1
+ },
+ "anatomy/arcade_vein_caliber_um_at_0.5": {
+  "base": 132.74719286658836,
+  "best": 132.84865024348088,
+  "dev_base": 0.48504504910901214,
+  "dev_best": 0.4918118053637143,
+  "shift_tol": 0.00676675625470216,
+  "paired_mean": 0.10145737689251177,
+  "paired_sd": 0.1391596297749036,
+  "beyond2_base": 0,
+  "beyond2_best": 0
+ },
+ "anatomy/arcade_vein_caliber_um_at_1.0": {
+  "base": 115.97181384359487,
+  "best": 115.88597253521834,
+  "dev_base": 0.32443985665896485,
+  "dev_best": 0.31844162921755814,
+  "shift_tol": -0.005998227441406688,
+  "paired_mean": -0.08584130837654591,
+  "paired_sd": 0.1826844201407515,
+  "beyond2_base": 0,
+  "beyond2_best": 0
+ },
+ "anatomy/arcade_vein_caliber_um_at_1.5": {
+  "base": 102.42339722979047,
+  "best": 102.33905488342782,
+  "dev_base": 0.11011638101825172,
+  "dev_best": 0.10290711523552894,
+  "shift_tol": -0.007209265782722781,
+  "paired_mean": -0.08434234636265003,
+  "paired_sd": 0.21336098100553577,
+  "beyond2_base": 0,
+  "beyond2_best": 0
+ },
+ "anatomy/fovea_to_vessel_dfd": {
+  "base": 0.10729984859002464,
+  "best": 0.10370831117629586,
+  "dev_base": 0.1426496643999435,
+  "dev_best": -0.03823647080114795,
+  "shift_tol": -0.18088613520109145,
+  "paired_mean": -0.003591537413728793,
+  "paired_sd": 0.013837577362688753,
+  "beyond2_base": 0,
+  "beyond2_best": 0
+ },
+ "anatomy/fovea_to_vessel_gt40um_dfd": {
+  "base": 0.2506666698296851,
+  "best": 0.21882697176022947,
+  "dev_base": 0.49884579965933407,
+  "dev_best": -0.2504337156541341,
+  "shift_tol": -0.7492795153134681,
+  "paired_mean": -0.031839698069455635,
+  "paired_sd": 0.04142129893990407,
+  "beyond2_base": 1,
+  "beyond2_best": 0
+ },
+ "anatomy/fovea_to_vessel_gt60um_dfd": {
+  "base": 0.48140835259330345,
+  "best": 0.452152727806908,
+  "dev_base": 2.056407085555132,
+  "dev_best": 1.611619200006584,
+  "shift_tol": -0.444787885548548,
+  "paired_mean": -0.02925562478639541,
+  "paired_sd": 0.05547654654420966,
+  "beyond2_base": 4,
+  "beyond2_best": 4
+ },
+ "anatomy/raphe_crossings_gt40um": {
+  "base": 0.0,
+  "best": 0.0,
+  "dev_base": 0.0,
+  "dev_best": 0.0,
+  "shift_tol": 0.0,
+  "paired_mean": 0.0,
+  "paired_sd": 0.0,
+  "beyond2_base": 0,
+  "beyond2_best": 0
+ },
+ "anatomy/raphe_crossings_all": {
+  "base": 3.75,
+  "best": 3.625,
+  "dev_base": 0.9284359122972589,
+  "dev_best": 0.8424696241215868,
+  "shift_tol": -0.08596628817567212,
+  "paired_mean": -0.125,
+  "paired_sd": 0.6408699444616557,
+  "beyond2_base": 0,
+  "beyond2_best": 0
+ },
+ "anatomy/centreline_density_per_dfd": {
+  "base": 10.782740330847648,
+  "best": 10.58979325497776,
+  "dev_base": 1.6044234519867684,
+  "dev_best": 1.3753513257783891,
+  "shift_tol": -0.22907212620837927,
+  "paired_mean": -0.19294707586988769,
+  "paired_sd": 0.08765496827171834,
+  "beyond2_base": 4,
+  "beyond2_best": 3
+ },
+ "anatomy/artery_share_of_length": {
+  "base": 0.5045863837659365,
+  "best": 0.5052030557531453,
+  "dev_base": 0.5582574164489364,
+  "dev_best": 0.5970031209672163,
+  "shift_tol": 0.03874570451827986,
+  "paired_mean": 0.0006166719872088625,
+  "paired_sd": 0.0025293332485344685,
+  "beyond2_base": 0,
+  "beyond2_best": 0
+ },
+ "anatomy/artery_to_vein_spacing_dfd": {
+  "base": 0.08021924540137075,
+  "best": 0.08164382811024307,
+  "dev_base": 0.08429098407796569,
+  "dev_best": 0.2561837432838298,
+  "shift_tol": 0.1718927592058641,
+  "paired_mean": 0.0014245827088723122,
+  "paired_sd": 0.0011873005776090394,
+  "beyond2_base": 0,
+  "beyond2_best": 1
+ },
+ "anatomy/artery_vein_crossings": {
+  "base": 48.0,
+  "best": 49.5,
+  "dev_base": 0.4330306020059864,
+  "dev_best": 0.6134600195084806,
+  "shift_tol": 0.18042941750249425,
+  "paired_mean": 1.5,
+  "paired_sd": 3.3806170189140663,
+  "beyond2_base": 2,
+  "beyond2_best": 0
+ },
+ "anatomy/same_type_crossings": {
+  "base": 0.0,
+  "best": 0.0,
+  "dev_base": 0.0,
+  "dev_best": 0.0,
+  "shift_tol": 0.0,
+  "paired_mean": 0.0,
+  "paired_sd": 0.0,
+  "beyond2_base": 0,
+  "beyond2_best": 0
+ },
+ "anatomy/visible_anastomoses": {
+  "base": 0.0,
+  "best": 0.0,
+  "dev_base": 0.0,
+  "dev_best": 0.0,
+  "shift_tol": 0.0,
+  "paired_mean": 0.0,
+  "paired_sd": 0.0,
+  "beyond2_base": 0,
+  "beyond2_best": 0
+ },
+ "anatomy/asymmetry_parent_gt78um": {
+  "base": 0.27781371556191986,
+  "best": 0.272470031237155,
+  "dev_base": -2.381432355488117,
+  "dev_best": -2.4668868913481607,
+  "shift_tol": -0.08545453586004369,
+  "paired_mean": -0.005343684324764862,
+  "paired_sd": 0.010701179226913878,
+  "beyond2_base": 7,
+  "beyond2_best": 7
+ },
+ "anatomy/asymmetry_parent_52_78um": {
+  "base": 0.3581919499647964,
+  "best": 0.3549577979257279,
+  "dev_base": -1.7685313251398014,
+  "dev_best": -1.7990885238666119,
+  "shift_tol": -0.030557198726810713,
+  "paired_mean": -0.0032341520390685233,
+  "paired_sd": 0.0072381445237558635,
+  "beyond2_base": 1,
+  "beyond2_best": 1
+ },
+ "anatomy/junction_area_ratio": {
+  "base": 1.057422917149849,
+  "best": 1.0565768316972588,
+  "dev_base": -1.4275295845833802,
+  "dev_best": -1.4408190297521,
+  "shift_tol": -0.01328944516871985,
+  "paired_mean": -0.0008460854525903783,
+  "paired_sd": 0.0009729613737869719,
+  "beyond2_base": 0,
+  "beyond2_best": 0
+ },
+ "anatomy/bifurcation_angle_deg": {
+  "base": 72.06961003422644,
+  "best": 71.9345633348318,
+  "dev_base": -3.0422752483753346,
+  "dev_best": -3.086467949280718,
+  "shift_tol": -0.04419270090538328,
+  "paired_mean": -0.13504669939464797,
+  "paired_sd": 0.610272855918297,
+  "beyond2_base": 8,
+  "beyond2_best": 8
+ },
+ "anatomy/side_branch_main_deviation_deg": {
+  "base": 8.51371068861437,
+  "best": 8.487855396268298,
+  "dev_base": -1.5289711165338542,
+  "dev_best": -1.5376023339445826,
+  "shift_tol": -0.008631217410728422,
+  "paired_mean": -0.025855292346072423,
+  "paired_sd": 0.25029265163876563,
+  "beyond2_base": 0,
+  "beyond2_best": 0
+ },
+ "anatomy/side_branch_deviation_deg": {
+  "base": 63.430165558914645,
+  "best": 63.38548865545665,
+  "dev_base": -1.5595740690679594,
+  "dev_best": -1.5677505235162532,
+  "shift_tol": -0.008176454448293884,
+  "paired_mean": -0.04467690345800168,
+  "paired_sd": 1.0750655497065986,
+  "beyond2_base": 1,
+  "beyond2_best": 1
+ },
+ "anatomy/junction_exponent_artery": {
+  "base": 3.2104736425158054,
+  "best": 3.207415646509229,
+  "dev_base": 1.868245475052685,
+  "dev_best": 1.8580521550307636,
+  "shift_tol": -0.010193320021921378,
+  "paired_mean": -0.0030579960065764134,
+  "paired_sd": 0.010688588251503187,
+  "beyond2_base": 1,
+  "beyond2_best": 1
+ },
+ "anatomy/junction_exponent_vein": {
+  "base": 2.7425376282883924,
+  "best": 2.7439113880716635,
+  "dev_base": 2.475125427627975,
+  "dev_best": 2.479704626905545,
+  "shift_tol": 0.004579199277570112,
+  "paired_mean": 0.0013737597832714776,
+  "paired_sd": 0.014750371395896422,
+  "beyond2_base": 8,
+  "beyond2_best": 8
+ },
+ "anatomy/run_between_junctions_dfd": {
+  "base": 0.11388511254608,
+  "best": 0.11634073480610338,
+  "dev_base": -1.837455446908293,
+  "dev_best": -1.6471091949176526,
+  "shift_tol": 0.1903462519906404,
+  "paired_mean": 0.0024556222600233893,
+  "paired_sd": 0.0038436861273243262,
+  "beyond2_base": 4,
+  "beyond2_best": 3
+ },
+ "anatomy/arc_over_chord_wide": {
+  "base": 1.004249252958668,
+  "best": 1.004263725481855,
+  "dev_base": -1.4611472444594344,
+  "dev_best": -1.4581596980995897,
+  "shift_tol": 0.002987546359844769,
+  "paired_mean": 1.4472523187286646e-05,
+  "paired_sd": 0.00013816001234672585,
+  "beyond2_base": 0,
+  "beyond2_best": 0
+ },
+ "anatomy/arc_over_chord_thin": {
+  "base": 1.034691377039964,
+  "best": 1.034468999327069,
+  "dev_base": 1.0479825773005704,
+  "dev_best": 1.013841572843402,
+  "shift_tol": -0.03414100445716839,
+  "paired_mean": -0.00022237771289504438,
+  "paired_sd": 0.0020117488434997703,
+  "beyond2_base": 1,
+  "beyond2_best": 0
+ },
+ "anatomy_unchanged": [
+  "disc_fovea_distance_mm",
+  "fovea_below_disc_deg",
+  "disc_fovea_over_disc_diameter",
+  "disc_circle_arteries_gt52um",
+  "disc_circle_arteries_gt78um",
+  "disc_circle_veins_gt78um",
+  "raphe_crossings_gt40um",
+  "same_type_crossings",
+  "visible_anastomoses"
+ ],
+ "structure_outside": {
+  "base": 0,
+  "best": 0
+ },
+ "structure_outside_per_eye": {
+  "base": 6.125,
+  "best": 5.375
+ },
+ "structure/vessel_area_share": {
+  "base": 0.10988104296884439,
+  "best": 0.10921267272515174,
+  "shift_sd": -0.06477597617302942,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 2,
+  "outside_best": 2,
+  "real_min": 0.08905433145031208,
+  "real_max": 0.12154147452636258
+ },
+ "structure/centreline_density_per_dfd": {
+  "base": 10.028264751346494,
+  "best": 9.848999520748169,
+  "shift_sd": -0.23517005799019128,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 4,
+  "outside_best": 3,
+  "real_min": 7.267746436539648,
+  "real_max": 10.332422074312932
+ },
+ "structure/mean_caliber_um": {
+  "base": 54.00757660709938,
+  "best": 54.628508035657234,
+  "shift_sd": 0.14782991899435363,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 1,
+  "outside_best": 1,
+  "real_min": 48.22791166278199,
+  "real_max": 63.54285046891934
+ },
+ "structure/caliber_p50_um": {
+  "base": 45.90782104868019,
+  "best": 48.06173157302028,
+  "shift_sd": 0.2561737691489895,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 0,
+  "outside_best": 0,
+  "real_min": 41.6,
+  "real_max": 58.83128419472076
+ },
+ "structure/caliber_p90_um": {
+  "base": 106.23367707803621,
+  "best": 106.23367707803621,
+  "shift_sd": 0.0,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 0,
+  "outside_best": 0,
+  "real_min": 93.02042786399126,
+  "real_max": 124.80000000000001
+ },
+ "structure/caliber_p99_um": {
+  "base": 152.86530656487642,
+  "best": 154.2432839609371,
+  "shift_sd": 0.1541078056375198,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 2,
+  "outside_best": 2,
+  "real_min": 149.99093305930197,
+  "real_max": 171.52119402569468
+ },
+ "structure/one_pixel_share": {
+  "base": 0.5382411318639982,
+  "best": 0.5303670026004677,
+  "shift_sd": -0.15369561805124737,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 1,
+  "outside_best": 1,
+  "real_min": 0.4460427288176742,
+  "real_max": 0.6256390090444357
+ },
+ "structure/wide_share": {
+  "base": 0.16156232052383473,
+  "best": 0.16490907831259627,
+  "shift_sd": 0.10100288427197548,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 1,
+  "outside_best": 1,
+  "real_min": 0.12832167832167832,
+  "real_max": 0.2628459744026228
+ },
+ "structure/components_per_dfd2": {
+  "base": 14.64392650394528,
+  "best": 14.224220605399397,
+  "shift_sd": -0.0546170745825493,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 0,
+  "outside_best": 0,
+  "real_min": 1.5007220048104533,
+  "real_max": 28.68304640376398
+ },
+ "structure/small_component_share": {
+  "base": 0.020172698586385585,
+  "best": 0.018513593976673702,
+  "shift_sd": -0.1386035904078631,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 0,
+  "outside_best": 0,
+  "real_min": 0.0018094204140715769,
+  "real_max": 0.044645409422832044
+ },
+ "structure/free_ends_per_dfd": {
+  "base": 5.512838789680664,
+  "best": 5.423003966417346,
+  "shift_sd": -0.05620410605982043,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 0,
+  "outside_best": 0,
+  "real_min": 2.8684752988339106,
+  "real_max": 8.383887704842708
+ },
+ "structure/junctions_per_dfd": {
+  "base": 4.212452859600205,
+  "best": 4.285652338641106,
+  "shift_sd": 0.20489472914218929,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 5,
+  "outside_best": 5,
+  "real_min": 3.0012933046372137,
+  "real_max": 4.294813640210836
+ },
+ "structure/terminal_branch_share": {
+  "base": 0.4468085784133378,
+  "best": 0.4398844268901684,
+  "shift_sd": -0.33438063874347584,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 1,
+  "outside_best": 0,
+  "real_min": 0.41025641025641024,
+  "real_max": 0.47804878048780486
+ },
+ "structure/loops_per_dfd2": {
+  "base": 5.7626805245692605,
+  "best": 6.001822832414367,
+  "shift_sd": 0.24197138959932368,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 3,
+  "outside_best": 3,
+  "real_min": 3.224504184124634,
+  "real_max": 6.9394602693661165
+ },
+ "structure/single_tree_cycles_per_junction": {
+  "base": 0.0018046032858405328,
+  "best": 0.0014092446149932157,
+  "shift_sd": -0.028743350659034436,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 0,
+  "outside_best": 0,
+  "real_min": 0.0,
+  "real_max": 0.045454545454545456
+ },
+ "structure/fovea_to_vessel_dfd": {
+  "base": 0.11392785414452955,
+  "best": 0.10798392408740473,
+  "shift_sd": -0.31648988553435636,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 2,
+  "outside_best": 3,
+  "real_min": 0.08753150848248063,
+  "real_max": 0.16716583255905465
+ },
+ "structure/fovea_to_wide_vessel_dfd": {
+  "base": 0.47287229454061686,
+  "best": 0.5024674010021324,
+  "shift_sd": 0.40968005079678527,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 6,
+  "outside_best": 4,
+  "real_min": 0.2766622947144737,
+  "real_max": 0.5355217516984238
+ },
+ "structure/papillomacular_wide_per_dfd": {
+  "base": 0.017433807808056583,
+  "best": 0.018942274483886454,
+  "shift_sd": 0.005681270682832024,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 0,
+  "outside_best": 0,
+  "real_min": 0.0,
+  "real_max": 0.947979547849827
+ },
+ "structure/wide_vertical_share_at_disc": {
+  "base": 0.8798141429701766,
+  "best": 0.8860228282094575,
+  "shift_sd": 0.08400131850501873,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 1,
+  "outside_best": 1,
+  "real_min": 0.670064874884152,
+  "real_max": 0.963855421686747
+ },
+ "structure/layout_correlation": {
+  "base": 0.7680869529766796,
+  "best": 0.7703611918732312,
+  "shift_sd": 0.025132704480145304,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 0,
+  "outside_best": 0,
+  "real_min": 0.5493096831422074,
+  "real_max": 0.8731339315323141
+ },
+ "structure/trunk_caliber_um_0.2_0.5dfd": {
+  "base": 163.55849201402816,
+  "best": 164.57407200057457,
+  "shift_sd": 0.08269863769309589,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 3,
+  "outside_best": 2,
+  "real_min": 141.24891574949754,
+  "real_max": 180.26014137766825
+ },
+ "structure/trunk_caliber_um_0.5_1.0dfd": {
+  "base": 143.1687548537122,
+  "best": 144.3981315175099,
+  "shift_sd": 0.10806146153583075,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 2,
+  "outside_best": 2,
+  "real_min": 135.5188097666598,
+  "real_max": 179.11761415652913
+ },
+ "structure/trunk_caliber_um_1.0_1.5dfd": {
+  "base": 132.95486337293102,
+  "best": 132.41476384144607,
+  "shift_sd": -0.07051968262665474,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 2,
+  "outside_best": 2,
+  "real_min": 123.95137151222673,
+  "real_max": 150.9608096043064
+ },
+ "structure/trunk_caliber_um_1.5_2.1dfd": {
+  "base": 114.56549032915491,
+  "best": 115.32383117962274,
+  "shift_sd": 0.10785076169133839,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 3,
+  "outside_best": 3,
+  "real_min": 111.49190112000545,
+  "real_max": 135.861304788721
+ },
+ "structure/void_median_dfd": {
+  "base": 0.02479582770885947,
+  "best": 0.025204879346967506,
+  "shift_sd": 0.17776602584247062,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 4,
+  "outside_best": 3,
+  "real_min": 0.02262237103180358,
+  "real_max": 0.03203694600327644
+ },
+ "structure/void_p95_dfd": {
+  "base": 0.07165024123394051,
+  "best": 0.072728136999485,
+  "shift_sd": 0.16428330657681808,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 4,
+  "outside_best": 3,
+  "real_min": 0.06595497861689427,
+  "real_max": 0.08885450117237255
+ },
+ "structure/void_max_dfd": {
+  "base": 0.14203800442786294,
+  "best": 0.14388490909712315,
+  "shift_sd": 0.11277097151960051,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 1,
+  "outside_best": 1,
+  "real_min": 0.11382988095921173,
+  "real_max": 0.16858956243767928
+ },
+ "structure/void_heterogeneity": {
+  "base": 2.8965621935103134,
+  "best": 2.887602653495972,
+  "shift_sd": -0.0777716080785454,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 1,
+  "outside_best": 1,
+  "real_min": 2.5997347344787265,
+  "real_max": 2.9836955314492535
+ },
+ "structure/wide_turning_deg": {
+  "base": 10.766638467853598,
+  "best": 11.227776884821553,
+  "shift_sd": 0.17735917177322671,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 0,
+  "outside_best": 0,
+  "real_min": 8.231397403935306,
+  "real_max": 17.044308633481748
+ },
+ "structure/branch_tortuosity_median": {
+  "base": 1.0171689456165243,
+  "best": 1.016288781562214,
+  "shift_sd": -0.2151199958296413,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 0,
+  "outside_best": 0,
+  "real_min": 1.0108409229521018,
+  "real_max": 1.0258156149382822
+ },
+ "structure/hairpin_share": {
+  "base": 0.0008499307965353939,
+  "best": 0.001789943970411112,
+  "shift_sd": 0.3430227316004312,
+  "in_range_base": true,
+  "in_range_best": true,
+  "outside_base": 0,
+  "outside_best": 0,
+  "real_min": 0.0,
+  "real_max": 0.009009009009009009
+ }
+}

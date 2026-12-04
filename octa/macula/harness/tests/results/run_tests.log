@@ -1,0 +1,24 @@
+== 17:18:33 test_real.py
+50 of 50 checks pass
+== 17:18:38 test_table.py
+14 of 14 checks pass
+== 17:18:39 test_network.py
+120 of 120 checks pass
+== 17:18:46 test_flow.py
+65 of 65 checks pass
+== 17:18:53 test_rules.py toy
+10 of 10 checks pass
+== 17:19:02 test_measure.py
+19 of 19 checks pass
+== 17:20:41 test_full.py
+13 of 13 checks pass
+== 17:23:06 test_rules.py sprouts
+9 of 9 checks pass
+== 17:23:53 test_rules.py lobules
+9 of 9 checks pass
+== 17:24:49 test_pictures.py triton_3mm
+40 of 40 checks pass
+== 17:29:05 test_pictures.py angiovue_3mm
+39 of 40 checks pass
+   FAILED: test_pictures.py angiovue_3mm
+== 17:34:51 done, status 1

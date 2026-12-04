@@ -1,0 +1,143 @@
+{
+ "design": "dissolve",
+ "seed": 6001,
+ "rows of the node table": 61108,
+ "rows of 23.5 um and more": 26016,
+ "the plan's node table is the grown one": true,
+ "of them in the plan as kept rows with the same place, radius, type and parent (bit for bit)": 26016,
+ "rows of the plan that are stems": 15076,
+ "widest stem piece (um, average eye)": 23.07590593922427,
+ "stem pieces of 23.5 um and more": 0,
+ "largest distance of a stem node from the segment of the node table it lies on (mm)": 1.7763568394002505e-15,
+ "stem pieces wider than the row of the node table they lie on": 0,
+ "stems of the eye": 3253,
+ "kept rows of the node table (any calibre)": 26153,
+ "kept rows under 23.5 um (near the fovea)": 135,
+ "the node table has the same checksum afterwards": true
+}
+{
+ "design": "branches",
+ "seed": 6001,
+ "rows of the node table": 61108,
+ "rows of 23.5 um and more": 26016,
+ "the plan's node table is the grown one": true,
+ "of them in the plan with the same place, radius and type, hanging on the row of their parent (through the points where branches leave)": 26016,
+ "rows of 23.5 um and more that a branch cuts": 1322,
+ "largest distance of such a point from the straight row (mm)": 8.881784197001252e-16,
+ "rows of the plan that are branch pieces": 80970,
+ "widest branch piece (um, average eye)": 17.991880751662183,
+ "branch pieces of 23.5 um and more": 0,
+ "kept rows of the node table (any calibre)": 46917,
+ "kept rows under 23.5 um": 20899,
+ "flow of a kept row now over its flow in the node table, within 1.5 mm of the fovea: median, 5 %, 95 %": [
+  1.4264705882352973,
+  0.6195670995670994,
+  2.518181818181812
+ ],
+ "flow of a kept row now over its flow in the node table, within 3 mm: median, 5 %, 95 %": [
+  1.1544117647058825,
+  0.6842105263157839,
+  2.113194444444439
+ ],
+ "flow of a kept row now over its flow in the node table, whole eye: median, 5 %, 95 %": [
+  1.0,
+  0.2805436227083538,
+  1.5652173913043514
+ ],
+ "the node table has the same checksum afterwards": true
+}
+{
+ "network": "spec_eye6001",
+ "pieces of role 0": 10966,
+ "pieces of the design's own role": 0,
+ "pieces of role 0 of 23.5 um and more": 3432,
+ "of them not on a row of the node table of that calibre and type": 0,
+ "of them with another radius than the row": 0,
+ "largest distance of such a piece from its row (mm)": 3.1401849173675503e-16,
+ "rows of 23.5 um and more wholly inside field and margin": 941,
+ "of them not covered over their whole length by pieces of role 0": 0,
+ "their length (mm) in the node table / in the network": [
+  34.82041601580544,
+  34.82041601580544
+ ],
+ "pieces of the design's own role of 23.5 um and more": 0,
+ "widest piece of the design's own role (um, average eye)": null,
+ "length of role 0 under 23.5 um in the field proper (mm/mm2)": 5.486978282249513
+}
+{
+ "network": "dissolve_eye6001",
+ "pieces of role 0": 3908,
+ "pieces of the design's own role": 1958,
+ "pieces of role 0 of 23.5 um and more": 3432,
+ "of them not on a row of the node table of that calibre and type": 0,
+ "of them with another radius than the row": 0,
+ "largest distance of such a piece from its row (mm)": 3.1401849173675503e-16,
+ "rows of 23.5 um and more wholly inside field and margin": 941,
+ "of them not covered over their whole length by pieces of role 0": 0,
+ "their length (mm) in the node table / in the network": [
+  34.82041601580544,
+  34.82041601580544
+ ],
+ "pieces of the design's own role of 23.5 um and more": 0,
+ "widest piece of the design's own role (um, average eye)": 23.07590593922427,
+ "length of role 0 under 23.5 um in the field proper (mm/mm2)": 0.5409995626166436
+}
+{
+ "network": "branches_eye6001",
+ "pieces of role 0": 3432,
+ "pieces of the design's own role": 6802,
+ "pieces of role 0 of 23.5 um and more": 3432,
+ "of them not on a row of the node table of that calibre and type": 0,
+ "of them with another radius than the row": 0,
+ "largest distance of such a piece from its row (mm)": 3.1401849173675503e-16,
+ "rows of 23.5 um and more wholly inside field and margin": 941,
+ "of them not covered over their whole length by pieces of role 0": 0,
+ "their length (mm) in the node table / in the network": [
+  34.82041601580544,
+  34.82041601580544
+ ],
+ "pieces of the design's own role of 23.5 um and more": 0,
+ "widest piece of the design's own role (um, average eye)": 17.991880751662183,
+ "length of role 0 under 23.5 um in the field proper (mm/mm2)": 0.0
+}
+{
+ "spec": {
+  "pixels of the node table's rows of 23.5 um and more": 18760,
+  "pixels of the network's drawn vessels of 23.5 um and more": 18760,
+  "pixels that differ": 0,
+  "pixels of every drawn vessel: node table / network": [
+   41817,
+   41817
+  ],
+  "pixels of any drawn vessel that the node table has and the network has not / the network has and the node table has not": [
+   0,
+   0
+  ]
+ },
+ "dissolve": {
+  "pixels of the node table's rows of 23.5 um and more": 18760,
+  "pixels of the network's drawn vessels of 23.5 um and more": 18760,
+  "pixels that differ": 0,
+  "pixels of every drawn vessel: node table / network": [
+   41817,
+   26269
+  ],
+  "pixels of any drawn vessel that the node table has and the network has not / the network has and the node table has not": [
+   15548,
+   0
+  ]
+ },
+ "branches": {
+  "pixels of the node table's rows of 23.5 um and more": 18760,
+  "pixels of the network's drawn vessels of 23.5 um and more": 18760,
+  "pixels that differ": 0,
+  "pixels of every drawn vessel: node table / network": [
+   41817,
+   35893
+  ],
+  "pixels of any drawn vessel that the node table has and the network has not / the network has and the node table has not": [
+   20771,
+   14847
+  ]
+ }
+}

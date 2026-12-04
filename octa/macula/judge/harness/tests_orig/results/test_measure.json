@@ -1,0 +1,248 @@
+[
+ {
+  "check": "cost of the quick mode (seconds, peak MB, seconds by part)",
+  "got": [
+   50,
+   1139,
+   {
+    "pictures angiovue_3mm": 47.6,
+    "network": 1.4,
+    "this run": 49.2
+   }
+  ],
+  "want": "reported",
+  "pass": true
+ },
+ {
+  "check": "quick mode ends well",
+  "got": 0,
+  "want": 0,
+  "pass": true
+ },
+ {
+  "check": "quick mode: parts of the result",
+  "got": [
+   "network",
+   "pictures"
+  ],
+  "want": [
+   "network",
+   "pictures"
+  ],
+  "pass": true
+ },
+ {
+  "check": "quick mode: one device, form VL, one acquisition",
+  "got": [
+   [
+    "angiovue_3mm"
+   ],
+   [
+    "VL"
+   ],
+   [
+    1
+   ]
+  ],
+  "want": [
+   [
+    "angiovue_3mm"
+   ],
+   [
+    "VL"
+   ],
+   [
+    1
+   ]
+  ],
+  "pass": true
+ },
+ {
+  "check": "quick mode: the instrument's two numbers are the experiment's",
+  "got": [
+   {
+    "angiovue_3mm": 0.6
+   },
+   {
+    "angiovue_3mm": 0.32
+   }
+  ],
+  "want": [
+   {
+    "angiovue_3mm": 0.6
+   },
+   {
+    "angiovue_3mm": 0.32
+   }
+  ],
+  "pass": true
+ },
+ {
+  "check": "the table is written beside the result",
+  "got": true,
+  "want": true,
+  "pass": true
+ },
+ {
+  "check": "no picture is kept",
+  "got": [
+   "t.json",
+   "t.md"
+  ],
+  "want": [
+   "t.json",
+   "t.md"
+  ],
+  "pass": true
+ },
+ {
+  "check": "the same command again does nothing twice",
+  "got": [
+   true,
+   true
+  ],
+  "want": [
+   true,
+   true
+  ],
+  "pass": true
+ },
+ {
+  "check": "... and leaves the numbers as they were",
+  "got": [
+   true,
+   true
+  ],
+  "want": [
+   true,
+   true
+  ],
+  "pass": true
+ },
+ {
+  "check": "a run that was cut before the network part is taken up there",
+  "got": [
+   true,
+   false,
+   true
+  ],
+  "want": [
+   true,
+   false,
+   true
+  ],
+  "pass": true
+ },
+ {
+  "check": "another request (another acquisition) is not answered with the old pictures",
+  "got": [
+   false,
+   [
+    2
+   ]
+  ],
+  "want": [
+   false,
+   [
+    2
+   ]
+  ],
+  "pass": true
+ },
+ {
+  "check": "another acquisition is another picture",
+  "got": true,
+  "want": true,
+  "pass": true
+ },
+ {
+  "check": "the name of a result carries the probe and the numbers of the instrument that were changed",
+  "got": [
+   "eye6001_3mm_fovea__probe_no_nfl__cv_triton_3mm_0.41__overlap_angiovue_3mm_0.24.json",
+   "eye6001_3mm_fovea__probe_no_nfl__cv_triton_3mm_0.41__overlap_angiovue_3mm_0.24.md"
+  ],
+  "want": [
+   "eye6001_3mm_fovea__probe_no_nfl__cv_triton_3mm_0.41__overlap_angiovue_3mm_0.24.json",
+   "eye6001_3mm_fovea__probe_no_nfl__cv_triton_3mm_0.41__overlap_angiovue_3mm_0.24.md"
+  ],
+  "pass": true
+ },
+ {
+  "check": "a probe has no network part and no flow",
+  "got": [],
+  "want": [],
+  "pass": true
+ },
+ {
+  "check": "refused before anything is measured: a device that does not exist",
+  "got": [
+   2,
+   false
+  ],
+  "want": [
+   2,
+   false
+  ],
+  "pass": true
+ },
+ {
+  "check": "refused before anything is measured: a form that does not exist",
+  "got": [
+   2,
+   false
+  ],
+  "want": [
+   2,
+   false
+  ],
+  "pass": true
+ },
+ {
+  "check": "refused before anything is measured: a coefficient of variation for no device",
+  "got": [
+   2,
+   false
+  ],
+  "want": [
+   2,
+   false
+  ],
+  "pass": true
+ },
+ {
+  "check": "refused before anything is measured: a coefficient of variation that is no number",
+  "got": [
+   2,
+   false
+  ],
+  "want": [
+   2,
+   false
+  ],
+  "pass": true
+ },
+ {
+  "check": "refused before anything is measured: an overlap constant below zero",
+  "got": [
+   2,
+   false
+  ],
+  "want": [
+   2,
+   false
+  ],
+  "pass": true
+ },
+ {
+  "check": "refused: a probe with an unknown part",
+  "got": [
+   true,
+   true
+  ],
+  "want": [
+   true,
+   true
+  ],
+  "pass": true
+ }
+]

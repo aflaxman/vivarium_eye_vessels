@@ -1,0 +1,11 @@
+labels: 100
+n_grey_levels                mean 2.0000  sd 0.0000  min 2.0000  max 2.0000
+size_px                      mean 1216.0000  sd 0.0000  min 1216.0000  max 1216.0000
+vessel_fraction              mean 0.3514  sd 0.0045  min 0.3383  max 0.3658
+vessel_fraction_gt0          mean 0.3514  sd 0.0045  min 0.3383  max 0.3658
+flood_area_mm2               mean 0.3663  sd 0.0648  min 0.2035  max 0.5535   eq.diam mean 0.680 sd 0.060
+flood_area_gap4px_mm2        mean 0.3294  sd 0.0542  min 0.1992  max 0.4929   eq.diam mean 0.645 sd 0.053
+flood_area_gap8px_mm2        mean 0.3107  sd 0.0485  min 0.1977  max 0.4760   eq.diam mean 0.627 sd 0.049
+flood_area_gap12px_mm2       mean 0.3035  sd 0.0478  min 0.1909  max 0.4657   eq.diam mean 0.620 sd 0.049
+largest_disc_diam_mm         mean 0.5190  sd 0.0487  min 0.3978  max 0.6282
+centre_to_nearest_vessel_mm  mean 0.2407  sd 0.0250  min 0.1782  max 0.3043

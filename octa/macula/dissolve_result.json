@@ -1,0 +1,278 @@
+{
+ "design_path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/dissolve/design.md",
+ "summary": "Between capillary and arteriole the network now holds three things. (1) The vessels of the node table, unchanged in course and lumen, down to a cut by flow: a lumen of 23.5 um in an eye of average calibre (0.50 mm2 of tissue; the lumen below which no fundus photograph shows a vessel) farther than 1.2 mm from the fovea, falling linearly to 15 um (0.205 mm2) inside 0.8 mm. (2) Where a thinner vessel of the node table leaves a kept one, a short stem: it follows the node table's course, hands 1.2 mm2 of tissue of blood per mm to the superficial bed at places on its nodes, has the lumen the eye's own law of lumen against flow gives the blood it still carries, shares what is left at a fork as the node table does, and ends where it carries half of what it began with; there the descending arteriole to a hub in the intermediate bed and up to six arterioles to landings in the deep bed leave (venous stems the mirror). A stem is 72 um long in the median (nine in ten under 150 to 180 um, none over 202 um); there are 5 to 7 arterial and 5 to 7 venous ones per mm2 of the ring; an eye has about 3,200 of them, 300 mm of stem where 2,100 mm of node-table rows are no longer drawn. (3) Beyond a stem only the beds: capillaries of the bed generator, unchanged, with more short vessels of entry at each pathway and a lower drive of the superficial bed. The node table itself is read and never changed; every row of 23.5 um and more keeps place, lumen, type, flow and parent (checked on six eyes).\n\nWhat it does, against the bed generator beside the whole node table (four eyes, harness, AngioVue, form VL, one acquisition each; real in brackets): closed share at equal length of line 0.277 -> 0.182 (0.089), links 0.419 -> 0.338 (0.312), largest piece 0.179 -> 0.105 (0.110), alignment -0.18 -> +0.09 (0.187; but eye 6001 with two acquisitions reads -0.03, one acquisition scatters by 0.07), spokes on 0.6/0.8/1.0/1.2 mm 2.8/6.0/8.2/11.8 -> 1.2/3.0/5.8/8.2 (0.8/1.7/2.7/4.0), bright lines at 0.60 of the plateau 4.2/11.8/19.0/26.5 -> 4.0/8.5/13.2/17.8 (5.6/10.4/12.7/14.9), pressure the solve needs less what the tree has 32.0 -> 21.6 mmHg, highest root 614 -> 168 mmHg, speed near the fovea 0.87 -> 1.15 mm/s. On the two eyes on which nothing was chosen (6101, 6102) every row moves the same way, less in the closed share (0.306 -> 0.233).\n\nWhat it does not do: the labels (2.8 mm/mm2 of arteriole and venule and 6 crossings where graders mark 4.4 and 17); spokes and bright lines on the 1.0 and 1.2 mm circles stay at one and a half to two times the real number (half on the node table's kept vessels of 20 um and more, half on stems: that half is mine); the solve still needs more pressure than the tree has in five of six eyes; the superficial speeds are more uneven than before and the deep bed now runs faster than the two above it (F6 1.12, tolerance 0.7 +- 0.15, it was 0.68); the bright end is short; and in one of six eyes (6101) the slab holds more capillary than the generator laid (30.1 against 28.4 mm/mm2). A cut of 20 um everywhere is one parameter away and costs 5 mmHg less and keeps 1.5 crossings more, with fewer of the circle counts right. A change of the growth engine was not measured; design.md, section 10, says what this design leaves for it (fewer, wider, tortuous trunks with side branches of 15 to 25 um that run across) and that its cost is every fundus picture the panels judged.",
+ "rule_step_by_step": [
+  "1. Once per eye, from the node table and the traits alone (proto/dissolve.py, apply; 1 s per eye): the average lumen of every row = 2000 x radius over the calibre trait (a vein's also over vein-to-artery). Within an eye that is a function of flow, so a cut of it is a cut by flow.",
+  "2. The cut at a place: 15 um (0.205 mm2 of tissue) nearer the fovea than 0.8 mm, rising linearly to 23.5 um (0.50 mm2) at 1.2 mm and beyond.",
+  "3. A row is kept when its average lumen is at least the cut at its place and its parent is kept. Kept rows are drawn exactly as the node table has them (role 0).",
+  "4. The law of lumen against flow of the eye is read from its node table, per type (15 um at 0.205, 20 um at 0.37, 23.5 um at 0.50 mm2 in eye 6001; about the square root of the flow in that range); below the thinnest row Murray's cube law down to the capillary lumen of the eye.",
+  "5. A stem begins at every row that is not kept and whose parent is kept, at the parent's place, with the flow the row has in the node table.",
+  "6. Along the node table's course the stem loses 1.2 mm2 of tissue of blood per mm (give_per_mm); it never carries more than the node table's row there. The lumen of a piece is the law of step 4 at the blood left at its far end; no piece is wider than the piece it hangs on or than the node table.",
+  "7. At a fork of the node table the blood left, and the amount at which the stem is to end, are shared among the children as the node table shares its flow; each child goes on as a branch of the stem.",
+  "8. A stem ends where the blood left is half of its share of what it began with (tip_share 0.5), inside a segment if need be, or at a tip of the node table if that comes first. Nothing of the node table beyond is drawn.",
+  "9. A stem is cut into pieces of at most 25 um; the generator sets places only on nodes of the drawn table.",
+  "10. The bed generator gets this drawn table in the place of the node table (one call in plan.eye_plan) and does what it did: depth of drawn vessels by section 3.4 (nothing dives), sleeves beside arteries, places of the superficial bed on the nodes of each terminal stretch (now the stems; about 48 um apart, 100 um from a place of the other kind), two capillaries forward from the tip, and at the tip the descending arteriole to a hub in the intermediate bed and arterioles to landings in the deep bed (venous: by the generator's kinds of pathways).",
+  "11. The design's changes to the generator's parameters (dissolve.BED_PARAMS, no file of the generator changed for them): one landing in the deep bed per 80 pL/s of a pathway (generator: per 600), up to six (two); six short arterioles at a hub, five short venules where a venule of the intermediate bed begins, three at a landing (generator 3, 2, 2); drive of the superficial bed 1.04 instead of 1.10.",
+  "12. Roles and labels: kept rows role 0 'drawn vessel'; stem pieces role 11 'dissolving stem', kind 1 or 2, named in meta['tree_roles']. In the labels a drawn piece (role 0 or 11) of 15 um of average lumen or more is an arteriole or venule; the thinner part of a stem is a pathway vessel; everything else is the beds'. A flow solve that takes role 0 as given solves the stems with the beds.",
+  "In the code and off, tried and not taken: a swing of the stems (wave_um; 8 um moved no count of spokes on three eyes) and a floor on the lumen of a stem (floor_lumens; two flow rows better, two worse, no picture measured)."
+ ],
+ "harness_table": [
+  {
+   "quantity": "Closed share at the cut that leaves 15 mm/mm2 of line, AngioVue VL (eye 6001, two acquisitions)",
+   "real": "0.089 (SD between eyes 0.035)",
+   "as_specified": "0.288",
+   "mine": "0.194 (SD of one acquisition 0.029); four eyes, one acquisition: 0.182 against 0.277",
+   "verdict": "misses"
+  },
+  {
+   "quantity": "The same on Triton, forms VL / VLB (eye 6001; weak evidence until Triton's CV is fitted)",
+   "real": "0.158 (0.045)",
+   "as_specified": "0.301 / 0.275",
+   "mine": "0.228 / 0.161",
+   "verdict": "near"
+  },
+  {
+   "quantity": "Share of the line in links at 14 mm/mm2, AngioVue VL",
+   "real": "0.312 (0.026)",
+   "as_specified": "0.384",
+   "mine": "0.335; Triton VL 0.305 (real 0.311)",
+   "verdict": "meets"
+  },
+  {
+   "quantity": "Largest piece at 15 mm/mm2, AngioVue VL",
+   "real": "0.110 (0.042)",
+   "as_specified": "0.116",
+   "mine": "0.097; four eyes 0.105 against 0.179",
+   "verdict": "meets"
+  },
+  {
+   "quantity": "Alignment between strands, AngioVue VL",
+   "real": "0.187 (0.105)",
+   "as_specified": "-0.201",
+   "mine": "-0.031 (two acquisitions: +0.04 and -0.10); four eyes, one acquisition: +0.09; Triton VL -0.070 (real 0.094, was -0.175)",
+   "verdict": "near"
+  },
+  {
+   "quantity": "Length of line at 0.5 W (mm/mm2), AngioVue VL (a fixed share of white: weak)",
+   "real": "7.6 (1.3)",
+   "as_specified": "8.5",
+   "mine": "5.7: now too short where it was a little too long; Triton VL 6.2 (real 6.5)",
+   "verdict": "near"
+  },
+  {
+   "quantity": "Beading; floor level (W), AngioVue VL",
+   "real": "0.197 (0.011); 0.141 (0.016)",
+   "as_specified": "0.168; 0.206",
+   "mine": "0.188; 0.175",
+   "verdict": "near"
+  },
+  {
+   "quantity": "Vessels that stand out from the local bed on circles of 0.6 / 0.8 / 1.0 / 1.2 mm (spokes.py), AngioVue VL",
+   "real": "5.3 +- 2.3 / 10.1 +- 2.8 / 12.4 +- 3.1 / 13.7 +- 2.9",
+   "as_specified": "4.0 / 7.0 / 11.0 / 19.0",
+   "mine": "5.5 / 12.5 / 14.0 / 23.5: right on three circles, 3 SD too many on 1.2 mm; four eyes 5.0 / 11.2 / 16.2 / 20.8",
+   "verdict": "misses"
+  },
+  {
+   "quantity": "Spokes among all crossings (spokes.py), AngioVue VL",
+   "real": "0.8 +- 0.8 / 1.7 +- 1.3 / 2.7 +- 1.9 / 4.0 +- 2.0",
+   "as_specified": "2.5 / 2.5 / 7.0 / 14.0",
+   "mine": "1.5 / 4.0 / 4.5 / 10.0; four eyes 1.2 / 3.0 / 5.8 / 8.2 against 2.8 / 6.0 / 8.2 / 11.8; Triton VL 2.0 / 4.0 / 4.0 / 6.0 (real 0.8 / 2.2 / 3.2 / 3.6, was 4.5 / 4.5 / 9.0 / 12.0)",
+   "verdict": "misses"
+  },
+  {
+   "quantity": "Straight radial lines among all crossings (mycount.py), AngioVue VL",
+   "real": "0.5 +- 0.9 / 0.7 +- 1.0 / 1.6 +- 1.2 / 2.1 +- 1.6",
+   "as_specified": "2.0 / 2.5 / 4.5 / 7.5",
+   "mine": "2.0 / 2.0 / 4.0 / 5.5; four eyes 1.2 / 2.5 / 4.5 / 5.5 against 1.5 / 4.5 / 6.0 / 8.2",
+   "verdict": "near"
+  },
+  {
+   "quantity": "Bright lines at or above 0.60 of the plateau (mycount.py), AngioVue VL",
+   "real": "5.6 +- 1.9 / 10.4 +- 2.7 / 12.7 +- 2.5 / 14.9 +- 2.8",
+   "as_specified": "5.5 / 12.5 / 16.0 / 26.5",
+   "mine": "5.0 / 9.5 / 11.5 / 19.0; four eyes 4.0 / 8.5 / 13.2 / 17.8; the two unseen eyes 2.5 / 6.5 / 11.5 / 16.5",
+   "verdict": "near"
+  },
+  {
+   "quantity": "On the 1.2 mm circle, those that stand out by apparent width: under 22 / 22 to 26 / 26 to 30 / 30 to 36 / 36 um and more; of them 26 um and wider",
+   "real": "0.8 / 3.2 / 5.0 / 3.6 / 1.1; 9.6",
+   "as_specified": "0.5 / 10.5 / 6.0 / 1.5 / 0.5; 8.0",
+   "mine": "2.5 / 11.0 / 6.0 / 3.0 / 1.0; 10.0: the wide ones are right, 13.5 under 26 um against 4.0",
+   "verdict": "misses"
+  },
+  {
+   "quantity": "Network: drawn vessels of the slab in the ring by lumen under 12 / 12 to 15 / 15 to 20 / 20 to 25 / 25 um and more (mm/mm2); all",
+   "real": "no measurement by lumen",
+   "as_specified": "2.95 / 1.45 / 1.47 / 0.95 / 1.02; 7.85",
+   "mine": "0.60 / 0.42 / 0.81 / 0.81 / 1.02; 3.65",
+   "verdict": "not measured"
+  },
+  {
+   "quantity": "Capillaries of the three beds in the slab (mm/mm2): not higher than the generator laid",
+   "real": "rule of the study: no higher than found",
+   "as_specified": "39.6",
+   "mine": "37.8; eyes 6002 to 6004 and 6102 0.5 to 1.2 lower than found; eye 6101 30.1 against 28.4: higher",
+   "verdict": "near"
+  },
+  {
+   "quantity": "Supplying vessels of 20 um and more across the 1.5 mm circle: all; arterial",
+   "real": "14 to 18; 7 to 9 (one reading of two abstracts, no count on a circle)",
+   "as_specified": "25; 12",
+   "mine": "22; 12 (four eyes: 17 to 22)",
+   "verdict": "misses"
+  },
+  {
+   "quantity": "Branching of a supplying arteriole: side branches per mm drawn / of any kind; generations per 1.2 mm drawn / any; Strahler orders dropped",
+   "real": "about 8 forks per mm and about 10 generations per 1.2 mm; 3.5 orders (Yu 2010, abstract; the harness's assumptions)",
+   "as_specified": "3.2 / 10.0; 3.9 / 9.0; 1.3",
+   "mine": "4.0 / 10.3; 4.8 / 9.0; 1.2: a little more drawn branching per mm, the orders unchanged",
+   "verdict": "misses"
+  },
+  {
+   "quantity": "Labels: kept length (mm/mm2) in the 3 mm field",
+   "real": "4.4 (ROSE-O, drawn 3 px or wider); 2.8 (OCTA-500 'large vessel')",
+   "as_specified": "4.18",
+   "mine": "2.94; four eyes 2.80; unseen eyes 2.55",
+   "verdict": "misses"
+  },
+  {
+   "quantity": "Labels: artery-vein crossings among kept vessels",
+   "real": "17.2 +- 8.4; tolerance 10 to 28",
+   "as_specified": "11",
+   "mine": "1; four eyes 1 / 9 / 6 / 9 (as specified 11 / 21 / 19 / 28)",
+   "verdict": "misses"
+  },
+  {
+   "quantity": "Labels: bifurcations, every branch kept / the parent kept",
+   "real": "80.5 +- 18.5 marked",
+   "as_specified": "45 / 108",
+   "mine": "33 / 94",
+   "verdict": "near"
+  },
+  {
+   "quantity": "Pathways per mm2 of the ring where they leave a kept vessel: arterial / venous",
+   "real": "9 to 11.6 / 10 to 11 (An 2020, Cabral 2022)",
+   "as_specified": "9.1 / 9.5",
+   "mine": "7.3 / 6.9; four eyes 6.0 / 5.7",
+   "verdict": "misses"
+  },
+  {
+   "quantity": "Places where the beds hang on drawn arteries per mm2; share on arteries under 15 um; under 20 um (veins beside)",
+   "real": "no measurement",
+   "as_specified": "41.1; 0.89; 1.00 (veins 41.2; 0.76; 0.95)",
+   "mine": "12.3; 0.76; 1.00 (veins 18.8; 0.58; 0.89): the places stand on the stems",
+   "verdict": "not measured"
+  },
+  {
+   "quantity": "F3 speed of red cells within 0.75 mm of the fovea (mm/s): mean; median",
+   "real": "1.0 to 1.6",
+   "as_specified": "0.88; 0.53",
+   "mine": "1.20; 0.65; four eyes mean 1.15 (0.94 and 0.96 in eyes 6002 and 6004); unseen eyes 0.67 and 1.18",
+   "verdict": "meets"
+  },
+  {
+   "quantity": "F4 SD over mean of capillary speed: superficial / intermediate / deep",
+   "real": "at most 0.90 / 0.90 / 0.95",
+   "as_specified": "1.35 / 1.14 / 0.97",
+   "mine": "1.59 / 1.26 / 1.13: worse in the superficial bed",
+   "verdict": "misses"
+  },
+  {
+   "quantity": "F5 share of capillary length below a tenth of the mean speed: superficial / intermediate / deep",
+   "real": "at most 0.06 each",
+   "as_specified": "0.107 / 0.113 / 0.077",
+   "mine": "0.116 / 0.110 / 0.105",
+   "verdict": "misses"
+  },
+  {
+   "quantity": "F6 speed in the deep bed over that in the two beds above",
+   "real": "0.7 +- 0.15",
+   "as_specified": "0.68",
+   "mine": "1.12 (four eyes 1.08): was met, is not; it comes with the dissolving, not with the landings",
+   "verdict": "misses"
+  },
+  {
+   "quantity": "F7 pressure the solve needs at the arterial roots against what the tree has there (mmHg); highest root",
+   "real": "needed not above what the tree has",
+   "as_specified": "64.0 against 46.1; 235",
+   "mine": "69.6 against 49.4; 189 (stems solved with the beds). Needed less available on six eyes: 20.3 / 16.8 / 37.8 / 11.4 / -6.7 / 18.3 against 17.9 / 28.8 / 51.7 / 29.5 / 0.0 / 19.9 as specified",
+   "verdict": "misses"
+  },
+  {
+   "quantity": "F8 share of venous roots that give blood to the beds",
+   "real": "0; at most 0.01",
+   "as_specified": "0.032",
+   "mine": "0.000 (0.009 in eye 6003, 0.008 and 0.009 in the unseen eyes)",
+   "verdict": "meets"
+  },
+  {
+   "quantity": "Could it be solved: share of the length that is not drawn without a pressure; every stem piece carries blood",
+   "real": "0",
+   "as_specified": "0.0000",
+   "mine": "0.0000 in all six eyes; in the saved solve of eye 6001 none of 1,103 stem pieces without flow, all 121 stem tips in the field have a vessel of a bed",
+   "verdict": "meets"
+  },
+  {
+   "quantity": "Way of the blood from the drawn artery to the drawn vein (mm): median / 95th percentile",
+   "real": "no measurement of a whole way (for scale 447 um from arteriole to a capillary at the zone)",
+   "as_specified": "0.49 / 1.16",
+   "mine": "0.87 / 1.56",
+   "verdict": "not measured"
+  },
+  {
+   "quantity": "Rules: pieces that differ between 3 mm at the fovea, 4 mm about (0.5, 0) and 3 mm about (0.137, -0.291), field proper / field and margin",
+   "real": "0",
+   "as_specified": "0 / 0",
+   "mine": "0 / 0 on eyes 6001, 6101 and 6102; 0 / 0 for eye 6001 at 3 mm in 6 mm",
+   "verdict": "meets"
+  },
+  {
+   "quantity": "The fundus picture: rows of 23.5 um and more that keep place, lumen, type, flow and parent (my own check, not a harness row)",
+   "real": "all",
+   "as_specified": "all (nothing is changed)",
+   "mine": "26,016 of 26,016 in eye 6001; all in eyes 6002 to 6004, 6101, 6102",
+   "verdict": "meets"
+  }
+ ],
+ "rules_kept": "Same tissue in two fields: the harness's rule test with this prototype's build.py as the builder (3 mm at the fovea, 4 mm about (0.5, 0), 3 mm about (0.137, -0.291); three processes, three hash seeds; the judge's same_tissue.compare) on eye 6001 and on eyes 6101 and 6102, on which no parameter was chosen: no piece, lumen or label differs, in the field proper (93,733 / 75,728 / 83,345 pieces) and over field and margin. Eye 6001 as a 6 mm field against its 3 mm field by the same comparison: 0 of 93,733 in the field proper, 0 of 153,065 over field and margin. The generator's own check of its removal of vessels on no way (a box 0.3 mm smaller) decides no piece otherwise in the four delivered fields. The delivered code builds the delivered network of eye 6001 again bit for bit in another process. Hashes only: the design itself uses no randomness at all; it is a function of the node table and the traits of the eye (the swing of stems, which is off, would use a field of plane waves whose numbers are hashes of whole numbers). Bounded reach: a stem depends on the node-table rows along its own course, at most 202 um from its foot in the eyes built; a kept row needs its ancestors, which is a chain of the tree and not a distance, and the drawn table is made for the whole eye before any field is laid, so no field can cut it. This is an argument, not a test: three fields cannot show a bounded reach (the harness says so of itself). Nothing from a solve of one field: lumens of stems are read from the node table's flows; flow is solved only to report. Seconds per field: the drawn table 1 s per eye; a 3 mm field 16 to 26 s and 0.37 to 0.45 GB on the shared machine (the generator alone 12 to 18 s), the 6 mm field 56 s and 0.64 GB. The fundus picture: work/check_fundus.py on six eyes, every row of 23.5 um and more kept with place, radius, type, flow and parent; the node table has the same checksum before and after. One rule of the study is not kept in every eye: the capillary length of the slab is above what the generator laid in eye 6101 (30.1 against 28.4 mm/mm2), below it in the other five.",
+ "flow": "By the harness (the judge's solve, case A: the demand of the tissue enters at the nearest arterial root). The stems have a role index of their own, so they are solved with the beds with their tapering lumens, and the roots are where stems leave kept vessels (5.5 arterial and 9.3 venous per mm2 in eye 6001, against 40 and 39 places on the node table's twigs): the harder reading for this design. Where the beds are fed and drained: the superficial bed at places on the nodes of stems, at their tips and where a capillary grows into a stem under 15 um (12.3 places per mm2 on drawn arteries, 76 % on pieces under 15 um and all under 20 um; 18.8 on veins, 58 % under 15 um, 89 % under 20 um); the two deeper beds at the tip of every stem through a descending arteriole to a hub with six short arterioles and up to six landings with three each (venous stems by the generator's kinds). Eye 6001, as specified -> dissolve: speed near the fovea 0.88 -> 1.20 mm/s (1.0 to 1.6: met; the mean of four eyes is 1.15, two of them just under 1.0); pressure needed 64.0 -> 69.6 mmHg where the tree has 46.1 -> 49.4 (not met; on four eyes the excess falls from 32.0 to 21.6 mmHg and is smaller than the generator's in three of them, larger in eye 6001; in the unseen eye 6101 the tree has enough, 46.2 needed against 53.0); highest root 235 -> 189 (four eyes 614 -> 168); venous roots that give blood 0.032 -> 0.000 (met); every piece that is not drawn has a pressure and every stem piece carries blood; SD over mean of capillary speed 1.35 / 1.14 / 0.97 -> 1.59 / 1.26 / 1.13 (not met, worse in the superficial bed); share of capillary length below a tenth of the mean speed about 0.11 in each bed (not met, as before); F6 0.68 -> 1.12 (was met, is not); way of the blood 0.49 -> 0.87 mm in the median. What the experiments say about how the bed carries the blood on: with the generator's own entries a cut of 20 um needed 74 mmHg, 71 % of the pressure used in the 16 % of the length where red cells ran faster than 2 mm/s, because the blood of a stem entered the deeper beds through as few vessels as that of one twig; more landings and short vessels brought it to 61 mmHg. In the delivered network of eye 6001 capillaries use 53 % of the pressure, stems 22 % (14 points of it in 2.2 mm of stem thinner than 10 um), the short arterioles, venules and vessels between beds 22 %. A floor on the lumen of a stem, tried last, takes 5 to 7 mmHg and evens the superficial speeds but raises F6 and the venous roots that give blood; not taken, no picture was measured with it.",
+ "labels": "Arteriole or venule of the labels: every drawn piece (role 0 'drawn vessel' or role 11 'dissolving stem') whose lumen in an eye of average calibre is 15 um or more, that is the kept rows of the node table and the thick beginning of a stem (0.3 to 0.4 mm/mm2 of the ring). The thinner part of a stem is a pathway vessel with the type of its tree and is not in the labels of large vessels; everything beyond the tip of a stem is a capillary or a vessel of the beds as the generator labels it. Why a grader would agree: these pieces are what stands out as continuous lines wider than the bed under the instrument, and the thick beginning of a stem is the short side branch a grader draws on a trunk. What the labels then hold on a 3 mm field: 2.80 mm/mm2 of kept vessel (four eyes; 2.94 in eye 6001) and 6.2 crossings (1 / 9 / 6 / 9), where graders mark 4.4 mm/mm2 and 17.2 +- 8.4 crossings on ROSE-O and 2.8 mm/mm2 as large vessels on OCTA-500 (published label statistics as the specification cites them; no label set was opened): the length is OCTA-500's and short of ROSE-O's, the crossings are under the tolerance of 10 to 28 in three of four eyes. Not mended by another cut: on these trees the crossings among kept vessels are crossings of long, thin, radial vessels of 15 to 20 um, and those are what closes the picture (a cut of 15 um changed no picture row: closed share 0.264 against 0.260). A real picture has 4.4 mm/mm2 of marked vessel with 14 vessels on the 1.2 mm circle; these networks have 2.8 mm/mm2 with 15 to 20 drawn pieces of 15 um and more there: real marked vessels have nearly twice the length per vessel that crosses the circle, in side branches that run across, which the node tables do not have. The labels of a network are exact for its picture; what is short is the eye.",
+ "still_gives_it_away": [
+  "Spokes and bright lines on the 1.0 and 1.2 mm circles: spokes 5.8 and 8.2 against 2.7 and 4.0, straight radial lines 4.5 and 5.5 against 1.6 and 2.1, 11 vessels under 26 um of apparent width standing out on 1.2 mm against 4 (four eyes). Half is the node table's kept vessels of 20 um and more, which run straighter and more radial than real ones; half lies on stems (a probe without the stems reads spokes 1/0/4/5 against 1/2/8/9 on eye 6001): that half is mine. A swing of the stems did not help, shorter stems did not help on two eyes.",
+  "The closed share is still twice the real one on the AngioVue (0.18 against 0.09; 0.23 on the unseen eyes). Without the stems drawn it is no lower (0.173 against 0.150), so what is left is the bed's density and pattern and the kept vessels': not mine.",
+  "The bright end is short (line at 0.5 W 5.5 against 7.6 mm/mm2; 4.4 on the unseen eyes) and the labels are short: the eye has too little long wide vessel that runs across. The node table's.",
+  "A stem ends bluntly at 9 to 16 um where its blood goes down; a real side branch fades into the bed. Seen on the sheets by me (an AI vision model), not measured. Mine; a thin tail made the rows worse.",
+  "The bed: long parallel strands, a radial order round the zone and a sharp ring where the real bed is a patchy mesh; the zone is larger than in the real picture beside it. My reading of the sheets (an AI vision model's). The generator's and the eye's trait.",
+  "Trunks are smooth and have few thick side branches (my reading of the sheets). The node table's.",
+  "In the deeper beds the short arterioles of a pathway's six landings meet each other: 1,157 arterial pieces close a loop in eye 6001 where the generator has 172. Mine; nobody rendered or looked at a deep slab.",
+  "How bright a thin vessel is drawn is the instrument's and is moving; the counts of vessels that stand out (21 against 14 on 1.2 mm) hang partly on it, the spokes do not."
+ ],
+ "what_section_4_would_say": "Section 4, in the place of its decision: a segment of the node table is kept when its flow is at least the cut at its place and its parent is kept; the cut is the flow of a lumen of 23.5 um in an eye of average calibre (0.50 mm2 of tissue) farther than 1.2 mm from the fovea and falls linearly to 0.205 mm2 (15 um) at 0.8 mm. A kept segment keeps course, lumen, type and flow. A segment below the cut whose parent is kept begins a stem (a role of its own): it follows the course of the node table, hands 1.2 mm2 of tissue of blood per mm to the superficial bed, has the lumen that the eye's own law of lumen against flow gives the blood it still carries, shares what is left at a fork as the node table does, and ends where it carries half of what it began with. Rows of the node table beyond the end of a stem are not drawn; no row of the node table is changed; the drawn table is made once per eye. A stem differs from a kept vessel as a pathway vessel did (no capillary-free zone under 15 um, places on its nodes, its tip is the tip of a pathway). In the labels a piece of a kept vessel or of a stem of 15 um of average lumen or more is an arteriole or venule; the thinner part of a stem is a pathway vessel. The table of E5 gets a row for this cut (four eyes here, eight to be counted): crossings 6.2, kept arterioles and venules across the 1.2 mm circle 9.2 and 9.8, kept length 2.8 mm/mm2, stems per mm2 6.0 and 5.7; and the sentence that three of the four numbers are met at 15 um goes: at this cut the number of pairs is met and the other three are not, because the vessels of 15 to 20 um that carry the crossings are what closes the picture. Sections it touches: 1.3 (a role 'dissolving stem'; tree_node of a stem piece names the row on whose segment it lies; the description carries the parameters); 3.2 step 3 and 3.3 (a stem is a terminal twig for the sleeve; words unchanged); 3.4 (unchanged, nothing dives; step 1 cuts the drawn table into pieces); 5.1 and 5.2 (a pathway is a stem with its branches; the number of landings and of short vessels at a hub goes with the blood a pathway carries, one landing per 80 pL/s up to six, 6 / 5 / 3 short vessels; the rig's finding that the twigs below the cut make the wiring work has to be measured again on stems, there are 6 per mm2 and not 8.4); 5.4 (the stems are part of the solve, the roots are the feet of the stems, the tree's pressures are read there); 6 (the drawn table is one more thing made per eye); 7 (G1 and the kept length are not met by this rule and cannot be on these trees together with the picture rows: either they are stated as a known difference from real eyes or they wait for the growth engine; F6 needs a decision, it is out of tolerance here). The full text is in design.md, section 8.",
+ "networks": [
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/dissolve/networks/eye6001_3mm (prefix: _nodes.parquet, _segments.parquet, .json, _layers.npz, .build.json)",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/dissolve/networks/eye6002_3mm (prefix, the same five files)",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/dissolve/networks/eye6003_3mm (prefix, the same five files)",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/dissolve/networks/eye6004_3mm (prefix, the same five files)"
+ ],
+ "sheets": [
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/dissolve/sheets/round1_cut20_angiovue.png",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/dissolve/sheets/round2_two_cuts_angiovue.png",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/dissolve/sheets/round3_final_triton.png",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/dissolve/sheets/round3_final_angiovue.png"
+ ],
+ "not_done": [
+  "The labels are not kept (2.8 mm/mm2, 6 crossings) and the pressure, F4, F5 and F6 are not met: reported, not mended. F6 was met by the generator as specified and is not met now.",
+  "The capillary length of the slab is above what the generator laid in one eye of six (6101: 30.1 against 28.4 mm/mm2). Seen 20 minutes before the end; the drive of the superficial bed was not set again because that changes every delivered network.",
+  "The coordinator's note of 18:47 was there from 18:47 and I read it at 19:40, after the design was fixed: I had looked at 17:57 and 18:22 and not at the later rounds. It changed nothing in the design; what it asks for (which functions of the generator the layer calls or replaces) is in design.md, section 7. The second version of the generator was not opened and the design was not moved onto it.",
+  "The choice between the delivered cut and 20 um everywhere rests on four eyes with one acquisition each; the alignment, which I first counted for the delivered cut, scatters by 0.07 per acquisition and does not carry it. Eyes 6005 to 6008 and the eight-eye count of section 4's table were not done; eyes 6002 to 6004, 6101 and 6102 have one acquisition.",
+  "The stems' share of the spokes was measured by a probe on one eye (6001, at a cut of 20 um).",
+  "A floor on the lumen of a stem was tried for flow only (two eyes) and is off; no picture was measured with it.",
+  "No panel and no rater: every judgement of a picture is my own look at four sheets (an AI vision model's). The deep slab was not rendered or looked at.",
+  "The 6 mm field of eye 6001 was built for the rule test and the network rows only: no picture, no flow; its network was deleted after measuring, as were those of eyes 6101 and 6102 (build.py makes them again).",
+  "The kind of a stem's tip is not known when its lumen is set: a venous stem that drains the superficial bed alone still ends with half of its blood at its tip. Four or five tips of drawn vessels per 3 mm field are left without a vessel of a bed within the generator's reach; only eye 6001 was checked piece by piece for stems without flow (none).",
+  "What a change of the growth engine would gain was not measured; design.md, section 10, reasons from what this design cannot mend.",
+  "The harness, called as its README says, kept its own cache of grown eyes under harness/work/eyes for the flow solve; nothing else was written outside the folder."
+ ],
+ "cost": "The design: 1 s per eye for the drawn table; a 3 mm field 16 to 26 s and 0.37 to 0.45 GB in a process of its own on the shared machine at a load of about 5 (the generator as specified 12 to 18 s; the added short vessels are the difference); the 6 mm field of eye 6001 56 s and 0.64 GB (441,199 pieces). The harness's full table of eye 6001 with the rule test took 446 s under load (pictures 193 and 140 s, network 2, flow 12, rules 98); a quick table with flow 72 to 85 s; a rule test of three fields 93 to 99 s. The study took 1 hour 50 minutes of the three hours, one process at a time at nice 15: about 45 builds with harness runs over six queues (work/q1.sh to q6.sh, work/final.sh), all resumable. Files changed in the generator: plan.py (one call), assemble.py (five places), grow.py (the cache path); new: dissolve.py, build.py; field.py, beds.py, bedgrow.py, sprout.py, wire.py are byte for byte the snapshot's. The folder holds 110 MB (33 MB networks, 63 MB grown eyes). Deliverables: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/dissolve/design.md, /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/dissolve/table.md, /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/dissolve/log.md, /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/dissolve/proto/README.txt."
+}

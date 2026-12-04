@@ -1,0 +1,10 @@
+{
+ "name": "ref40_f3_t0",
+ "note": "closing stage only: as ref40_f3_tm1 with thin channels without direction",
+ "plexus": {
+  "fine_gain": 3.0,
+  "refine_rounds": 40,
+  "refine_template": 0.0
+ },
+ "geometry": {}
+}

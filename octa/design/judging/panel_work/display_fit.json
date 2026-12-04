@@ -1,0 +1,472 @@
+{
+ "panel": {
+  "triton_3mm|superficial": {
+   "real_p99_median": 236.0,
+   "real_p99": [
+    236.0,
+    236.0,
+    238.0,
+    242.0,
+    236.0,
+    236.0,
+    233.0,
+    240.0
+   ],
+   "simulated_p99_median_as_rendered": 220.0,
+   "simulated_p99_as_rendered": [
+    231.0,
+    211.0,
+    229.0,
+    207.0,
+    231.0,
+    211.0
+   ],
+   "factor": 1.0727272727272728
+  },
+  "triton_3mm|deep": {
+   "real_p99_median": 214.0,
+   "real_p99": [
+    213.0,
+    219.0,
+    217.0,
+    212.0,
+    215.0,
+    212.0,
+    212.0,
+    217.0
+   ],
+   "simulated_p99_median_as_rendered": 118.0,
+   "simulated_p99_as_rendered": [
+    111.0,
+    110.0,
+    140.0,
+    133.0,
+    125.0,
+    111.0
+   ],
+   "factor": 1.8135593220338984
+  },
+  "plex_3mm|superficial": {
+   "real_p99_median": 220.0,
+   "real_p99": [
+    210.0,
+    219.0,
+    221.0,
+    210.0,
+    227.0,
+    218.0,
+    236.0,
+    237.0
+   ],
+   "simulated_p99_median_as_rendered": 209.0,
+   "simulated_p99_as_rendered": [
+    221.0,
+    196.0,
+    215.0,
+    193.0,
+    219.0,
+    203.0
+   ],
+   "factor": 1.0526315789473684
+  },
+  "plex_3mm|deep": {
+   "real_p99_median": 131.72499999999854,
+   "real_p99": [
+    116.0,
+    130.0,
+    140.0,
+    128.0,
+    133.0,
+    131.0,
+    132.4499999999971,
+    133.0
+   ],
+   "simulated_p99_median_as_rendered": 114.5,
+   "simulated_p99_as_rendered": [
+    109.0,
+    107.0,
+    130.0,
+    126.0,
+    120.0,
+    105.0
+   ],
+   "factor": 1.1504366812226947
+  }
+ },
+ "as_rendered": {
+  "triton_3mm|superficial": {
+   "real_p99_median": 236.0,
+   "real_p99": [
+    236.0,
+    236.0,
+    238.0,
+    242.0,
+    236.0,
+    236.0,
+    233.0,
+    240.0
+   ],
+   "simulated_p99_median_as_rendered": 220.0,
+   "simulated_p99_as_rendered": [
+    231.0,
+    211.0,
+    229.0,
+    207.0,
+    231.0,
+    211.0
+   ],
+   "factor": 1.0727272727272728
+  },
+  "triton_3mm|deep": {
+   "real_p99_median": 214.0,
+   "real_p99": [
+    213.0,
+    219.0,
+    217.0,
+    212.0,
+    215.0,
+    212.0,
+    212.0,
+    217.0
+   ],
+   "simulated_p99_median_as_rendered": 118.0,
+   "simulated_p99_as_rendered": [
+    111.0,
+    110.0,
+    140.0,
+    133.0,
+    125.0,
+    111.0
+   ],
+   "factor": 1.8135593220338984
+  },
+  "plex_3mm|superficial": {
+   "real_p99_median": 220.0,
+   "real_p99": [
+    210.0,
+    219.0,
+    221.0,
+    210.0,
+    227.0,
+    218.0,
+    236.0,
+    237.0
+   ],
+   "simulated_p99_median_as_rendered": 209.0,
+   "simulated_p99_as_rendered": [
+    221.0,
+    196.0,
+    215.0,
+    193.0,
+    219.0,
+    203.0
+   ],
+   "factor": 1.0526315789473684
+  },
+  "plex_3mm|deep": {
+   "real_p99_median": 131.72499999999854,
+   "real_p99": [
+    116.0,
+    130.0,
+    140.0,
+    128.0,
+    133.0,
+    131.0,
+    132.4499999999971,
+    133.0
+   ],
+   "simulated_p99_median_as_rendered": 114.5,
+   "simulated_p99_as_rendered": [
+    109.0,
+    107.0,
+    130.0,
+    126.0,
+    120.0,
+    105.0
+   ],
+   "factor": 1.1504366812226947
+  }
+ },
+ "intermediate_in_superficial": {
+  "triton_3mm|superficial": {
+   "real_p99_median": 236.0,
+   "real_p99": [
+    236.0,
+    236.0,
+    238.0,
+    242.0,
+    236.0,
+    236.0,
+    233.0,
+    240.0
+   ],
+   "simulated_p99_median_as_rendered": 220.0,
+   "simulated_p99_as_rendered": [
+    231.0,
+    211.0,
+    229.0,
+    208.0,
+    231.0,
+    211.0
+   ],
+   "factor": 1.0727272727272728
+  },
+  "triton_3mm|deep": {
+   "real_p99_median": 214.0,
+   "real_p99": [
+    213.0,
+    219.0,
+    217.0,
+    212.0,
+    215.0,
+    212.0,
+    212.0,
+    217.0
+   ],
+   "simulated_p99_median_as_rendered": 104.5,
+   "simulated_p99_as_rendered": [
+    88.0,
+    101.0,
+    129.0,
+    113.0,
+    108.0,
+    100.0
+   ],
+   "factor": 2.047846889952153
+  },
+  "plex_3mm|superficial": {
+   "real_p99_median": 220.0,
+   "real_p99": [
+    210.0,
+    219.0,
+    221.0,
+    210.0,
+    227.0,
+    218.0,
+    236.0,
+    237.0
+   ],
+   "simulated_p99_median_as_rendered": 207.0,
+   "simulated_p99_as_rendered": [
+    218.0,
+    193.0,
+    213.0,
+    191.0,
+    216.0,
+    201.0
+   ],
+   "factor": 1.0628019323671498
+  },
+  "plex_3mm|deep": {
+   "real_p99_median": 131.72499999999854,
+   "real_p99": [
+    116.0,
+    130.0,
+    140.0,
+    128.0,
+    133.0,
+    131.0,
+    132.4499999999971,
+    133.0
+   ],
+   "simulated_p99_median_as_rendered": 99.5,
+   "simulated_p99_as_rendered": [
+    84.0,
+    97.0,
+    122.0,
+    108.0,
+    102.0,
+    93.0
+   ],
+   "factor": 1.3238693467336538
+  }
+ },
+ "speeds_ignored": {
+  "triton_3mm|superficial": {
+   "real_p99_median": 236.0,
+   "real_p99": [
+    236.0,
+    236.0,
+    238.0,
+    242.0,
+    236.0,
+    236.0,
+    233.0,
+    240.0
+   ],
+   "simulated_p99_median_as_rendered": 220.0,
+   "simulated_p99_as_rendered": [
+    232.0,
+    211.0,
+    229.0,
+    208.0,
+    231.0,
+    211.0
+   ],
+   "factor": 1.0727272727272728
+  },
+  "triton_3mm|deep": {
+   "real_p99_median": 214.0,
+   "real_p99": [
+    213.0,
+    219.0,
+    217.0,
+    212.0,
+    215.0,
+    212.0,
+    212.0,
+    217.0
+   ],
+   "simulated_p99_median_as_rendered": 132.0,
+   "simulated_p99_as_rendered": [
+    123.0,
+    120.0,
+    145.0,
+    140.0,
+    139.0,
+    125.0
+   ],
+   "factor": 1.621212121212121
+  },
+  "plex_3mm|superficial": {
+   "real_p99_median": 220.0,
+   "real_p99": [
+    210.0,
+    219.0,
+    221.0,
+    210.0,
+    227.0,
+    218.0,
+    236.0,
+    237.0
+   ],
+   "simulated_p99_median_as_rendered": 208.5,
+   "simulated_p99_as_rendered": [
+    220.0,
+    194.0,
+    215.0,
+    193.0,
+    218.0,
+    202.0
+   ],
+   "factor": 1.0551558752997603
+  },
+  "plex_3mm|deep": {
+   "real_p99_median": 131.72499999999854,
+   "real_p99": [
+    116.0,
+    130.0,
+    140.0,
+    128.0,
+    133.0,
+    131.0,
+    132.4499999999971,
+    133.0
+   ],
+   "simulated_p99_median_as_rendered": 128.0,
+   "simulated_p99_as_rendered": [
+    122.0,
+    118.0,
+    137.0,
+    135.0,
+    134.0,
+    121.0
+   ],
+   "factor": 1.0291015624999886
+  }
+ },
+ "red_cell_speed": {
+  "triton_3mm|superficial": {
+   "real_p99_median": 236.0,
+   "real_p99": [
+    236.0,
+    236.0,
+    238.0,
+    242.0,
+    236.0,
+    236.0,
+    233.0,
+    240.0
+   ],
+   "simulated_p99_median_as_rendered": 220.0,
+   "simulated_p99_as_rendered": [
+    231.0,
+    211.0,
+    229.0,
+    207.0,
+    231.0,
+    211.0
+   ],
+   "factor": 1.0727272727272728
+  },
+  "triton_3mm|deep": {
+   "real_p99_median": 214.0,
+   "real_p99": [
+    213.0,
+    219.0,
+    217.0,
+    212.0,
+    215.0,
+    212.0,
+    212.0,
+    217.0
+   ],
+   "simulated_p99_median_as_rendered": 123.0,
+   "simulated_p99_as_rendered": [
+    114.0,
+    113.0,
+    142.0,
+    136.0,
+    130.0,
+    116.0
+   ],
+   "factor": 1.7398373983739837
+  },
+  "plex_3mm|superficial": {
+   "real_p99_median": 220.0,
+   "real_p99": [
+    210.0,
+    219.0,
+    221.0,
+    210.0,
+    227.0,
+    218.0,
+    236.0,
+    237.0
+   ],
+   "simulated_p99_median_as_rendered": 208.5,
+   "simulated_p99_as_rendered": [
+    221.0,
+    195.0,
+    215.0,
+    193.0,
+    219.0,
+    202.0
+   ],
+   "factor": 1.0551558752997603
+  },
+  "plex_3mm|deep": {
+   "real_p99_median": 131.72499999999854,
+   "real_p99": [
+    116.0,
+    130.0,
+    140.0,
+    128.0,
+    133.0,
+    131.0,
+    132.4499999999971,
+    133.0
+   ],
+   "simulated_p99_median_as_rendered": 119.5,
+   "simulated_p99_as_rendered": [
+    113.0,
+    111.0,
+    132.0,
+    129.0,
+    126.0,
+    111.0
+   ],
+   "factor": 1.1023012552301132
+  }
+ }
+}

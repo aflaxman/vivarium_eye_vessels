@@ -1,0 +1,113 @@
+{
+ "checks": [
+  {
+   "name": "little noise: returned cv within a twentieth of the box of the planted 0.52",
+   "ok": true,
+   "detail": "0.509 [0.463, 0.533]"
+  },
+  {
+   "name": "little noise: returned B within a twentieth of the box of the planted 0.21",
+   "ok": true,
+   "detail": "0.21 [0.205, 0.216]"
+  },
+  {
+   "name": "little noise: returned depth within a twentieth of the box of the planted 9",
+   "ok": true,
+   "detail": "9.01 [8.74, 9.5]"
+  },
+  {
+   "name": "little noise: returned smooth within a twentieth of the box of the planted 0.22",
+   "ok": true,
+   "detail": "0.221 [0.217, 0.236]"
+  },
+  {
+   "name": "little noise: returned lmax within a twentieth of the box of the planted 9.5",
+   "ok": true,
+   "detail": "9.33 [8.8, 10.2]"
+  },
+  {
+   "name": "little noise: the planted P has the lowest cost",
+   "ok": true,
+   "detail": "{'1': 2.61, '2': 0.0, '3': 2.71}"
+  },
+  {
+   "name": "the noise of real renderings: planted cv = 0.52 lies in the returned interval",
+   "ok": true,
+   "detail": "0.505 [0.424, 0.63]"
+  },
+  {
+   "name": "the noise of real renderings: planted B = 0.21 lies in the returned interval",
+   "ok": true,
+   "detail": "0.222 [0.08, 0.251]"
+  },
+  {
+   "name": "the noise of real renderings: planted depth = 9 lies in the returned interval",
+   "ok": true,
+   "detail": "9.35 [7.69, 14]"
+  },
+  {
+   "name": "the noise of real renderings: planted smooth = 0.22 lies in the returned interval",
+   "ok": true,
+   "detail": "0.239 [0, 0.289]"
+  },
+  {
+   "name": "the noise of real renderings: planted lmax = 9.5 lies in the returned interval",
+   "ok": true,
+   "detail": "9.6 [7.41, 10.1]"
+  },
+  {
+   "name": "the noise of real renderings: the planted P has the lowest cost",
+   "ok": true,
+   "detail": "{'1': 1.74, '2': 0.15, '3': 1.34}"
+  },
+  {
+   "name": "a fit with the thin lumens shifted by 1 um runs",
+   "ok": true,
+   "detail": "cost 0.31, B 0.231"
+  }
+ ],
+ "failed": [],
+ "planted": {
+  "cv": 0.52,
+  "lnb": -1.5606477482646683,
+  "depth": 9.0,
+  "smooth": 0.22,
+  "lmax": 9.5,
+  "pairs": 2.0,
+  "dlum": 0.0
+ },
+ "returned": {
+  "cv": 0.5051610785690668,
+  "B": 0.2224747855884102,
+  "depth": 9.349692151037933,
+  "smooth": 0.23899380245427226,
+  "lmax": 9.59598484888353,
+  "pairs": 2.0
+ },
+ "interval": {
+  "cv": [
+   0.42443550487552434,
+   0.6300662723395563
+  ],
+  "B": [
+   0.07999999999999999,
+   0.2513684121764714
+  ],
+  "depth": [
+   7.692376200967553,
+   13.981068400675841
+  ],
+  "smooth": [
+   0.0,
+   0.2885493104326851
+  ],
+  "lmax": [
+   7.411186858448258,
+   10.124162097917148
+  ],
+  "pairs": [
+   1.0,
+   2.0
+  ]
+ }
+}

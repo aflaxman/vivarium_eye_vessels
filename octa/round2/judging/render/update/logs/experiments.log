@@ -1,0 +1,13 @@
+=== 20:28:51 start (waited 180 s for the load; load 5.21 6.04 6.21): run_v1_experiments.py
+[  193 s] angiovue_3mm/units_2001_3: pixels that differ from the stored pictures 0 of 554496; ridges stored 0.524, experiment 0.524 (SD between seeds 0.008), judging 0.547
+[  319 s] angiovue_3mm/mesh_2001_3: pixels that differ from the stored pictures 0 of 554496; ridges stored 0.518, experiment 0.518 (SD between seeds 0.006), judging 0.544
+[  427 s] angiovue_3mm/growth_2001_3: pixels that differ from the stored pictures 0 of 554496; ridges stored 0.519, experiment 0.519 (SD between seeds 0.001), judging 0.546
+[  649 s] triton_3mm/units_2001_3: pixels that differ from the stored pictures 0 of 614400; ridges stored 0.551, experiment 0.551 (SD between seeds 0.009), judging 0.524
+[  769 s] triton_3mm/mesh_2001_3: pixels that differ from the stored pictures 0 of 614400; ridges stored 0.525, experiment 0.525 (SD between seeds 0.006), judging 0.512
+[  873 s] triton_3mm/growth_2001_3: pixels that differ from the stored pictures 0 of 614400; ridges stored 0.531, experiment 0.531 (SD between seeds 0.006), judging 0.517
+[ 1024 s] plex_3mm/units_2001_3: pixels that differ from the stored pictures 0 of 540000; ridges stored 0.552, experiment 0.552 (SD between seeds 0.009), judging 0.546
+[ 1132 s] plex_3mm/mesh_2001_3: pixels that differ from the stored pictures 0 of 540000; ridges stored 0.503, experiment 0.503 (SD between seeds 0.002), judging 0.502
+[ 1225 s] plex_3mm/growth_2001_3: pixels that differ from the stored pictures 0 of 540000; ridges stored 0.528, experiment 0.528 (SD between seeds 0.011), judging 0.526
+9 entries compared with version 1's file: 0 numbers differ
+pixels that differ from the stored pictures of E3 and E6: {'angiovue_3mm/units_2001_3': [0, 554496], 'angiovue_3mm/mesh_2001_3': [0, 554496], 'angiovue_3mm/growth_2001_3': [0, 554496], 'triton_3mm/units_2001_3': [0, 614400], 'triton_3mm/mesh_2001_3': [0, 614400], 'triton_3mm/growth_2001_3': [0, 614400], 'plex_3mm/units_2001_3': [0, 540000], 'plex_3mm/mesh_2001_3': [0, 540000], 'plex_3mm/growth_2001_3': [0, 540000]}
+=== 20:49:18 end, exit code 0

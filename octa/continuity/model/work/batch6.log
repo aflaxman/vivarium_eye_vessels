@@ -1,0 +1,13 @@
+angiovue_3mm lobules_6001_3: scene in 33 s (45 cells, 7.5 M entries)
+   TD80_VLB: render 23 s per acquisition, all 29 s | sup: cut for 15 mm 0.378, rater 0.131, bead 0.177, judge ridges 0.5483193277310925, grain 0.10598874454487495
+   TD90_VLB: render 20 s per acquisition, all 27 s | sup: cut for 15 mm 0.378, rater 0.131, bead 0.177, judge ridges 0.5491030267906536, grain 0.10598874454487495
+angiovue_3mm lobules_6001_3: done in 88 s
+triton_3mm lobules_6001_3: scene in 30 s (45 cells, 8.2 M entries)
+   TD80_VLB: render 18 s per acquisition, all 25 s | sup: cut for 15 mm 0.395, rater 0.216, bead 0.158, judge ridges 0.5555555555555556, grain 0.05069745855770508
+   TD90_VLB: render 17 s per acquisition, all 23 s | sup: cut for 15 mm 0.395, rater 0.216, bead 0.158, judge ridges 0.5554238292827505, grain 0.05069745855770508
+triton_3mm lobules_6001_3: done in 78 s
+angiovue_3mm lobules_6001_3: scene in 31 s (45 cells, 7.5 M entries)
+   A0: pictures of seeds 1 to 5, 25 s
+   VLB: pictures of seeds 1 to 5, 62 s
+   D20_VLB: pictures of seeds 1 to 5, 88 s
+angiovue_3mm lobules_6001_3: done in 206 s

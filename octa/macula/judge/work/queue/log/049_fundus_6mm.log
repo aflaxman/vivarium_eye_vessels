@@ -1,0 +1,37 @@
+{
+ "network": "dissolve_D",
+ "pieces of role 0": 11438,
+ "pieces of the design's own role": 4873,
+ "pieces of role 0 of 23.5 um and more": 10962,
+ "of them not on a row of the node table of that calibre and type": 0,
+ "of them with another radius than the row": 0,
+ "largest distance of such a piece from its row (mm)": 6.280369834735101e-16,
+ "rows of 23.5 um and more wholly inside field and margin": 3013,
+ "of them not covered over their whole length by pieces of role 0": 0,
+ "their length (mm) in the node table / in the network": [
+  112.59812559615696,
+  112.59812559615696
+ ],
+ "pieces of the design's own role of 23.5 um and more": 0,
+ "widest piece of the design's own role (um, average eye)": 23.07590593922427,
+ "length of role 0 under 23.5 um in the field proper (mm/mm2)": 0.1352498906541609
+}
+{
+ "network": "branches_D",
+ "pieces of role 0": 10962,
+ "pieces of the design's own role": 24263,
+ "pieces of role 0 of 23.5 um and more": 10962,
+ "of them not on a row of the node table of that calibre and type": 0,
+ "of them with another radius than the row": 0,
+ "largest distance of such a piece from its row (mm)": 6.280369834735101e-16,
+ "rows of 23.5 um and more wholly inside field and margin": 3013,
+ "of them not covered over their whole length by pieces of role 0": 0,
+ "their length (mm) in the node table / in the network": [
+  112.59812559615696,
+  112.59812559615696
+ ],
+ "pieces of the design's own role of 23.5 um and more": 0,
+ "widest piece of the design's own role (um, average eye)": 17.991880751662183,
+ "length of role 0 under 23.5 um in the field proper (mm/mm2)": 0.0
+}
+0

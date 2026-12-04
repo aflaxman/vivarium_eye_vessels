@@ -1,0 +1,22 @@
+[
+ {
+  "check": "course rule T6@20 on lobules 6001: the rows of both tables stay, nodes of drawn pieces move by micrometres, the copy can still take the other switches' roles",
+  "ok": true,
+  "detail": "6534 nodes moved, at most 19.5 um, rms 7.7 um; 5 s"
+ },
+ {
+  "check": "course rule with a cut: the rule is applied first, then the cut",
+  "ok": true,
+  "detail": "drawnlt20+T6@20; 6779 pieces left out"
+ },
+ {
+  "check": "course rule: another rule than T6@20 is refused",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "course rule: the moved network renders, its record names the rule, its picture is another than that of the network as delivered",
+  "ok": true,
+  "detail": "61.9 % of the superficial pixels differ"
+ }
+]

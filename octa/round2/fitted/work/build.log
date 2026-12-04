@@ -1,0 +1,24 @@
+plan 0.5 s, network 6.1 s, peak 508 MB, segments 248400, nodes 237107
+report {"svp": {"islands": 5708, "vertices": 48979, "ties": 2927, "ring_edges": 222}, "icp": {"islands": 3296, "vertices": 14164, "ties": 0, "ring_edges": 0}, "dcp": {"islands": 3304, "vertices": 41249, "ties": 928, "ring_edges": 0}, "blind_links": 74, "links_in_parts_without_a_way": 1146}
+  bed 0 role 1 (precapillary arteriole): 0.00 mm/mm2
+  bed 0 role 2 (postcapillary venule): 0.02 mm/mm2
+  bed 0 role 9 (radial peripapillary capillary): 12.01 mm/mm2
+  bed 1 role 0 (drawn vessel): 7.43 mm/mm2
+  bed 1 role 1 (precapillary arteriole): 1.59 mm/mm2
+  bed 1 role 2 (postcapillary venule): 2.65 mm/mm2
+  bed 1 role 3 (capillary): 19.11 mm/mm2
+  bed 1 role 4 (terminal ring): 0.28 mm/mm2
+  bed 1 role 10 (border arcade): 3.17 mm/mm2
+  bed 2 role 1 (precapillary arteriole): 1.11 mm/mm2
+  bed 2 role 2 (postcapillary venule): 0.70 mm/mm2
+  bed 2 role 3 (capillary): 25.01 mm/mm2
+  bed 2 role 10 (border arcade): 0.37 mm/mm2
+  bed 3 role 1 (precapillary arteriole): 0.75 mm/mm2
+  bed 3 role 2 (postcapillary venule): 1.79 mm/mm2
+  bed 3 role 3 (capillary): 22.06 mm/mm2
+  bed 3 role 5 (collecting venule): 1.03 mm/mm2
+  bed 3 role 10 (border arcade): 0.32 mm/mm2
+  bed 4 role 6 (descending arteriole): 1.84 mm/mm2
+  bed 4 role 7 (ascending venule): 0.26 mm/mm2
+  bed 4 role 8 (capillary between beds): 2.92 mm/mm2
+nodes of degree 1: 1072 degree 0: 0

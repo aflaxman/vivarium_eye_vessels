@@ -1,0 +1,9 @@
+[    35 s] angiovue_3mm: loss: eye 9001 done, every capillary 21.64 mm/mm2
+[    67 s] angiovue_3mm: loss: eye 9002 done, every capillary 19.21 mm/mm2
+[    96 s] angiovue_3mm: loss: eye 9003 done, every capillary 16.43 mm/mm2
+[   127 s] angiovue_3mm: loss: eye 9004 done, every capillary 19.22 mm/mm2
+[   127 s] angiovue_3mm: loss number 0.546 (interpolated to the real median between the numbers tried); skeleton [19.124366853007682, 17.29323718249696, 15.122883422376825, 12.168664497968516] at [0.0, 0.2, 0.4, 0.8], real median 14.05
+[   193 s] angiovue_3mm: scenes built
+[   223 s] angiovue_3mm: floor round 1: inner zone, core: cost 3.46 -> 0.01 in 65 evaluations; inner.scale 0.03388, inner.cells_min 1.358, inner.corr_px 0.7207
+[   263 s] angiovue_3mm: floor round 1: inner zone, tissue: inner.cells_per_um 0.046 -> 0.1; cost over the grid 13.13 6.78 6.13 6.14 6.09 6.30 7.43 9.40 12.16
+[   297 s] angiovue_3mm: floor round 1: outer zone, core: cost 2.58 -> 0.08 in 73 evaluations; outer.scale 0.06124, outer.cells_min 5.112, outer.corr_px 0.6108

@@ -1,0 +1,19 @@
+{
+ "lumen_share_superficial": 0.24832454103525065,
+ "visible_share_superficial": 0.5385701610110804,
+ "visible_dice_with_signal_above_threshold": 0.905837777741211,
+ "centreline_mm_per_mm2_superficial": 31.952874325749974,
+ "octa500_large_share": 0.09081760734072022,
+ "octa500_large_mm_per_mm2": 2.6460854801288125,
+ "giarratano_share": 0.5385701610110804,
+ "giarratano_mm_per_mm2": 31.952874325749974,
+ "rose_thick_share": 0.11875649238227148,
+ "rose_thick_mm_per_mm2": 3.883841783483848,
+ "rose_thin_mm_per_mm2": 7.153987941718647,
+ "rose_thin_deep_mm_per_mm2": 8.194029549295525,
+ "zone_network_mm2": 0.22788261772853186,
+ "zone_graded_superficial_mm2": 0.25247251558171746,
+ "zone_graded_all_mm2": 0.22875908933518008,
+ "replica_label_share_deep": 0.15205700311634351,
+ "label_seconds_three_slabs": 2.214008927345276
+}

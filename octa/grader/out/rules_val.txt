@@ -1,0 +1,10 @@
+all   nothing_removed: found 0.909 precision 0.825 Dice 0.864 | F 0.406 (graders 0.371) L 21.7 (23.5) width 1.90 (1.60) shares 0.85/0.15/0.006 (0.93/0.07/0.000) cost 0.339
+all   label_as_truth : found 0.909 precision 0.840 Dice 0.873 | F 0.402 (graders 0.371) L 21.5 (23.5) width 1.90 (1.60) shares 0.84/0.15/0.006 (0.93/0.07/0.000) cost 0.341
+thick nothing_removed: found 0.728 precision 0.669 Dice 0.696 | F 0.155 (0.143) L 5.60 (5.64) width 2.80 (2.58) shares 0.58/0.36/0.064 (0.58/0.38/0.036) cost 0.387
+thin  nothing_removed: found 0.822 precision 0.796 cl-F1@3 0.847 | L 9.49 (10.21) on thick 0.529 (0.495) cost 0.285
+thick or thin nothing_removed: Dice 0.640 F 0.195 (0.190)
+thick label_as_truth : found 0.728 precision 0.767 Dice 0.746 | F 0.135 (0.143) L 4.66 (5.64) width 2.93 (2.58) shares 0.52/0.41/0.074 (0.58/0.38/0.036) cost 0.581
+thin  label_as_truth : found 0.801 precision 1.000 cl-F1@3 0.921 | L 7.42 (10.21) on thick 0.571 (0.495) cost 0.595
+thick or thin label_as_truth : Dice 0.680 F 0.165
+deep  nothing_removed: found 0.757 precision 0.619 cl-F1@3 0.706 | L 1.165 (0.914) grown F 0.0395 (0.0305) cost 0.486; zone found 1.00
+deep  label_as_truth : found 0.757 precision 1.000 cl-F1@3 0.872 | L 0.703 (0.914) grown F 0.0246 (0.0305) cost 0.505; zone found 1.00

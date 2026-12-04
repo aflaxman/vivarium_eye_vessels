@@ -1,0 +1,12 @@
+lobules_6006 triton_3mm asis: scene 29 s, render 1.49 s | sup: cut15 0.40577067110453513, rater 0.368, tracer ends/mm 3.31, mine 3.66
+lobules_6006 triton_3mm patched: scene 32 s, render 3.02 s | sup: cut15 0.3711359415464618, rater 0.149, tracer ends/mm 5.88, mine 6.81
+lobules_6006 angiovue_3mm asis: scene 28 s, render 1.59 s | sup: cut15 0.42306388631086805, rater 0.497, tracer ends/mm 1.89, mine 2.35
+lobules_6006 angiovue_3mm patched: scene 32 s, render 3.53 s | sup: cut15 0.3540483762945909, rater 0.108, tracer ends/mm 6.03, mine 7.27
+lobules_6006 plex_3mm asis: scene 22 s, render 0.68 s | sup: cut15 0.3126206735258146, rater 0.037, tracer ends/mm 12.29, mine 13.71
+lobules_6006 plex_3mm patched: scene 30 s, render 2.12 s | sup: cut15 0.2807711506283272, rater 0.013, tracer ends/mm 16.09, mine 17.45
+sprouts_6006 triton_3mm asis: scene 20 s, render 0.85 s | sup: cut15 0.4087208918123433, rater 0.346, tracer ends/mm 4.20, mine 4.60
+sprouts_6006 triton_3mm patched: scene 24 s, render 2.78 s | sup: cut15 0.3747164052163961, rater 0.157, tracer ends/mm 7.04, mine 7.78
+sprouts_6006 angiovue_3mm asis: scene 20 s, render 1.26 s | sup: cut15 0.42453406276743494, rater 0.474, tracer ends/mm 2.95, mine 3.32
+sprouts_6006 angiovue_3mm patched: scene 21 s, render 4.24 s | sup: cut15 0.3657710603406185, rater 0.127, tracer ends/mm 7.04, mine 8.13
+sprouts_6006 plex_3mm asis: scene 20 s, render 0.68 s | sup: cut15 0.309895599795475, rater 0.042, tracer ends/mm 13.34, mine 15.09
+sprouts_6006 plex_3mm patched: scene 19 s, render 2.48 s | sup: cut15 0.2794358613856945, rater 0.022, tracer ends/mm 18.00, mine 19.46

@@ -1,0 +1,75 @@
+{
+ "angiovue_3mm": {
+  "repeats": 2,
+  "speckle_cv": 0.6,
+  "speckle_pairs": 1,
+  "export": "rose1",
+  "overlap_b": 0.14,
+  "white": 1.224,
+  "noise_inner": {
+   "cells_per_um": 0.03,
+   "scale_per_um": 0.02
+  },
+  "removal_residue": 0.4,
+  "gain": {
+   "superficial": 1.0,
+   "deep": 1.464,
+   "all": 1.126
+  },
+  "exports": {
+   "rose1": {},
+   "giarratano": {
+    "white": 1.212
+   }
+  }
+ },
+ "triton_3mm": {
+  "repeats": 4,
+  "speckle_cv": 0.41,
+  "speckle_pairs": 3,
+  "export": "octagon",
+  "overlap_b": 0.4,
+  "noise_inner": {
+   "cells_per_um": 0.07,
+   "scale_per_um": 0.008
+  },
+  "noise_outer": {
+   "cells_per_um": 0.05,
+   "scale_per_um": 0.008
+  },
+  "removal_residue": 0.55,
+  "gain": {
+   "superficial": 1.0,
+   "deep": 1.339,
+   "all": 1.05
+  },
+  "exports": {
+   "octagon": {}
+  }
+ },
+ "plex_3mm": {
+  "repeats": 4,
+  "speckle_cv": 0.3,
+  "speckle_pairs": 1,
+  "export": "aroma",
+  "overlap_b": 0.44,
+  "white": 0.8969,
+  "noise_inner": {
+   "offset": 0.15
+  },
+  "local_background": [
+   0.5,
+   60.0
+  ],
+  "removal_residue": 0.18,
+  "gain": {
+   "superficial": 1.0,
+   "deep": 0.9891,
+   "all": 1.0
+  },
+  "exports": {
+   "aroma": {}
+  }
+ }
+}
+54 changes; 1319 -> 2011 lines; md5 2c43e95486e2f17ab04e964b0f487a0f

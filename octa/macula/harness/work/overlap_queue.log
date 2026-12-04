@@ -1,0 +1,25 @@
+17:13:25 queue: sprouts 6001, AngioVue, overlap constant 0.24
+17:13:27 sprouts_6001__angiovue_overlap_0.24: eye 6001, 155542 pieces (10966 drawn), field 3 mm about (0.0, 0.0)
+17:13:27 pictures of angiovue_3mm: forms VL, seeds (1, 2)
+17:14:40    angiovue_3mm VL seed 1: acquired in 20 s, measured in 5 s
+17:15:02    angiovue_3mm VL seed 2: acquired in 18 s, measured in 4 s
+17:15:02 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/harness/out/sprouts_6001__angiovue_overlap_0.24.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/harness/out/sprouts_6001__angiovue_overlap_0.24.md (95 s, peak 1148 MB)
+17:15:02 queue: the bed generator 6001, AngioVue, overlap constant 0.24
+17:15:04 bed_generator_6001__angiovue_overlap_0.24: eye 6001, 155155 pieces (10966 drawn), field 3 mm about (0.0, 0.0)
+17:15:04 pictures of angiovue_3mm: forms VL, seeds (1, 2)
+17:16:08    angiovue_3mm VL seed 1: acquired in 14 s, measured in 4 s
+17:16:23    angiovue_3mm VL seed 2: acquired in 13 s, measured in 3 s
+17:16:23 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/harness/out/bed_generator_6001__angiovue_overlap_0.24.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/harness/out/bed_generator_6001__angiovue_overlap_0.24.md (80 s, peak 1136 MB)
+17:16:24 queue: sprouts 6001, AngioVue, overlap constant 0.40
+17:16:24 sprouts_6001__angiovue_overlap_0.40: eye 6001, 155542 pieces (10966 drawn), field 3 mm about (0.0, 0.0)
+17:16:24 pictures of angiovue_3mm: forms VL, seeds (1, 2)
+17:17:11    angiovue_3mm VL seed 1: acquired in 11 s, measured in 2 s
+17:17:24    angiovue_3mm VL seed 2: acquired in 11 s, measured in 2 s
+17:17:24 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/harness/out/sprouts_6001__angiovue_overlap_0.40.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/harness/out/sprouts_6001__angiovue_overlap_0.40.md (59 s, peak 1149 MB)
+17:17:24 queue: the bed generator 6001, AngioVue, overlap constant 0.40
+17:17:24 bed_generator_6001__angiovue_overlap_0.40: eye 6001, 155155 pieces (10966 drawn), field 3 mm about (0.0, 0.0)
+17:17:24 pictures of angiovue_3mm: forms VL, seeds (1, 2)
+17:18:03    angiovue_3mm VL seed 1: acquired in 10 s, measured in 2 s
+17:18:15    angiovue_3mm VL seed 2: acquired in 10 s, measured in 2 s
+17:18:15 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/harness/out/bed_generator_6001__angiovue_overlap_0.40.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/harness/out/bed_generator_6001__angiovue_overlap_0.40.md (51 s, peak 1149 MB)
+17:18:15 queue: done

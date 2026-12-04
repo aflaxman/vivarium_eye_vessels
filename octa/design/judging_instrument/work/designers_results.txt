@@ -1,0 +1,957 @@
+- [0]
+  label: physics
+  design_path: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/physics/design.md
+  summary: A thin volume. The network is sampled into depth bins of 5 um (45 um above the ILM to 205 um below) on a 2 to 3 um canvas; each bin is blurred by beam and scan, read at the A-scan positions of every B-scan and gated axially. A voxel's signal is the overlap law of Su 2016, its tissue term scaled by layer reflectance, times a flow response; tissue lit through moving blood carries a replica. Speckle acts on flow; static tissue holds sparse noise voxels whose share follows layer reflectance and rises with signal strength (Gao 2016); each B-scan has its own offset, gain, motion share and blink. Slabs are maximum projections between layer boundaries; volumes are merged where the device merges; export resamples, smooths, subtracts a local background and applies a display curve. Removal of projections is modelled by its result, a residual share: the published rules, run on the volume, left shadows that exports do not show. Six presets (AngioVue 3 mm and HD 6 mm, Triton and PLEX Elite 3 and 6 mm) are fitted on ROSE-1, the Yildiz controls, OCTAGON and AROMA. Labels (lumen, centre lines, visible vessels drawn with the preset's own width response, three public policies, kind, bed, zone, artifact maps) come from the network. Widths, brightness against width, zone backgrounds, copies of vessels and Gao's law are met or near; the superficial AngioVue zone, Su's loss with sampling step, the smallest width, removal as an algorithm and device texture are missed.
+  presets:
+    - angiovue_3mm
+    - angiovue_6mm_hd
+    - triton_3mm
+    - triton_6mm
+    - plex_3mm
+    - plex_6mm
+  sheets:
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/restricted/_sheets/physics/angiovue_3mm_real_and_rendered.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/physics/sheets/angiovue_6mm_hd_real_and_rendered.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/physics/sheets/triton_3mm_real_and_rendered.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/physics/sheets/triton_6mm_real_and_rendered.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/physics/sheets/plex_3mm_real_and_rendered.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/physics/sheets/plex_6mm_real_and_rendered.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/physics/sheets/prototype_eye2001_3mm.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/physics/sheets/prototype_eye2003_3mm.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/physics/sheets/prototype_eye2001_6mm.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/physics/sheets/label_lumen.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/physics/sheets/label_centreline.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/physics/sheets/label_visible.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/physics/sheets/label_policies.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/physics/sheets/label_kind.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/physics/sheets/label_bed.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/physics/sheets/label_zone.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/physics/sheets/label_artifacts.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/physics/sheets/channel_pictures.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/physics/sheets/bench_tests.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/physics/sheets/matched_width_and_brightness.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/physics/sheets/randomised_scans.png
+  measured:
+    - [0]
+      quantity: background of the avascular zone / grey of wide superficial vessels, mean (the rendered zone is exactly black: the slab is empty in the pit)
+      device: AngioVue 3 mm, superficial (ROSE-1)
+      real: 0.017
+      rendered: 0
+      verdict: near
+    - [1]
+      quantity: background of the avascular zone / grey of wide superficial vessels, SD
+      device: AngioVue 3 mm, superficial (ROSE-1)
+      real: 0.025
+      rendered: 0
+      verdict: misses
+    - [2]
+      quantity: share of black pixels in the avascular zone
+      device: AngioVue 3 mm, superficial (ROSE-1)
+      real: 0.49
+      rendered: 1.00
+      verdict: misses
+    - [3]
+      quantity: background of the avascular zone / grey of wide superficial vessels, mean
+      device: AngioVue 3 mm, deep complex (ROSE-1)
+      real: 0.102
+      rendered: 0.117
+      verdict: meets
+    - [4]
+      quantity: background of the avascular zone / grey of wide superficial vessels, SD
+      device: AngioVue 3 mm, deep complex (ROSE-1)
+      real: 0.073
+      rendered: 0.079
+      verdict: meets
+    - [5]
+      quantity: background of the avascular zone / grey of wide superficial vessels, mean
+      device: Triton 3 mm, superficial (OCTAGON)
+      real: 0.022
+      rendered: 0.016
+      verdict: meets
+    - [6]
+      quantity: background of the avascular zone / grey of wide superficial vessels, mean
+      device: Triton 3 mm, deep (OCTAGON)
+      real: 0.069
+      rendered: 0.061
+      verdict: meets
+    - [7]
+      quantity: background of the avascular zone / grey of wide superficial vessels, SD
+      device: Triton 3 mm, deep (OCTAGON)
+      real: 0.025
+      rendered: 0.050
+      verdict: misses
+    - [8]
+      quantity: background of the avascular zone / grey of wide superficial vessels, mean
+      device: PLEX Elite 3 mm, superficial (AROMA, ARI export)
+      real: 0.089
+      rendered: 0.079
+      verdict: meets
+    - [9]
+      quantity: background of the avascular zone / grey of wide superficial vessels, mean
+      device: PLEX Elite 3 mm, deep (AROMA, ARI export)
+      real: 0.048
+      rendered: 0.050
+      verdict: meets
+    - [10]
+      quantity: background of the avascular zone / grey of wide superficial vessels, SD
+      device: PLEX Elite 3 mm, deep (AROMA, ARI export)
+      real: 0.053
+      rendered: 0.051
+      verdict: meets
+    - [11]
+      quantity: background of the avascular zone / grey of wide superficial vessels, mean (preset not refitted at 6 mm)
+      device: AngioVue HD 6 mm, deep without removal (Yildiz controls)
+      real: 0.082
+      rendered: 0.115
+      verdict: near
+    - [12]
+      quantity: background of the avascular zone / grey of wide superficial vessels, SD (preset not refitted at 6 mm)
+      device: Triton 6 mm, deep (OCTAGON)
+      real: 0.022
+      rendered: 0.043
+      verdict: misses
+    - [13]
+      quantity: grey-level distribution: median (depends on the capillary pattern of the stand-in)
+      device: AngioVue 3 mm, superficial
+      real: 46
+      rendered: 27.5
+      verdict: near
+    - [14]
+      quantity: grey-level distribution: median (depends on the capillary pattern of the stand-in)
+      device: Triton 3 mm, superficial
+      real: 63
+      rendered: 45.5
+      verdict: near
+    - [15]
+      quantity: grey-level distribution: median (depends on the capillary pattern of the stand-in)
+      device: PLEX Elite 3 mm, superficial
+      real: 43
+      rendered: 28
+      verdict: near
+    - [16]
+      quantity: grey-level distribution: 99th percentile
+      device: AngioVue 3 mm / Triton 3 mm / PLEX Elite 3 mm, superficial
+      real: 209 / 239 / 213
+      rendered: 207 / 230 / 210
+      verdict: meets
+    - [17]
+      quantity: grey of wide vessels (plateau; fitted through the display curve)
+      device: AngioVue 3 mm / Triton 3 mm / PLEX Elite 3 mm
+      real: 190 / 231 / 189
+      rendered: 183 / 219 / 187
+      verdict: meets
+    - [18]
+      quantity: width at half height across capillaries, median (um)
+      device: AngioVue 3 mm, superficial
+      real: 23.7
+      rendered: 24.1
+      verdict: meets
+    - [19]
+      quantity: width at half height across capillaries, median (um)
+      device: Triton 3 mm, superficial
+      real: 23.7
+      rendered: 23.3
+      verdict: meets
+    - [20]
+      quantity: width at half height across capillaries, median (um)
+      device: PLEX Elite 3 mm, superficial
+      real: 25.3
+      rendered: 25.0
+      verdict: meets
+    - [21]
+      quantity: width at half height across capillaries, median (um); predicted from the 3 mm preset, only the scan pattern changed
+      device: AngioVue HD 6 mm, superficial
+      real: 28.1
+      rendered: 28.2
+      verdict: meets
+    - [22]
+      quantity: width at half height across capillaries, median (um); predicted from the 3 mm preset, only the scan pattern changed
+      device: Triton 6 mm, superficial
+      real: 27.3
+      rendered: 27.6
+      verdict: meets
+    - [23]
+      quantity: width at half height across capillaries, median (um)
+      device: PLEX Elite 6 mm, superficial
+      real: 24.5
+      rendered: 22.2
+      verdict: near
+    - [24]
+      quantity: smallest width at half height in a picture (um)
+      device: AngioVue 3 mm / Triton 3 mm / PLEX Elite 3 mm, superficial
+      real: 16.7 / 16.0 / 17.7
+      rendered: 16.9 / 17.4 / 19.3
+      verdict: meets
+    - [25]
+      quantity: edge of wide vessels (vessels of known wide lumen), 20 to 80 % (um)
+      device: AngioVue 3 mm / Triton 3 mm / PLEX Elite 3 mm, superficial
+      real: 14.5 / 14.4 / 15.7
+      rendered: 13.3 / 13.2 / 14.0
+      verdict: meets
+    - [26]
+      quantity: edge of wide vessels, 20 to 80 % (um)
+      device: PLEX Elite 6 mm, superficial
+      real: 18.3
+      rendered: 12.8
+      verdict: misses
+    - [27]
+      quantity: peak of thin vessels / plateau
+      device: AngioVue 3 mm, superficial
+      real: 0.640
+      rendered: 0.669
+      verdict: meets
+    - [28]
+      quantity: peak of thin vessels / plateau
+      device: Triton 3 mm, superficial
+      real: 0.561
+      rendered: 0.654
+      verdict: near
+    - [29]
+      quantity: peak of thin vessels / plateau
+      device: PLEX Elite 3 mm, superficial
+      real: 0.643
+      rendered: 0.633
+      verdict: meets
+    - [30]
+      quantity: brightness / plateau of vessels of apparent width 22-30 um
+      device: AngioVue 3 mm / Triton 3 mm / PLEX Elite 3 mm
+      real: 0.678 / 0.640 / 0.711
+      rendered: 0.728 / 0.754 / 0.699
+      verdict: near
+    - [31]
+      quantity: grain of the background: autocorrelation at 1 px in the zone
+      device: AngioVue 3 mm, deep complex
+      real: 0.433
+      rendered: 0.350
+      verdict: near
+    - [32]
+      quantity: grain of the background: autocorrelation at 1 px in the zone
+      device: Triton 3 mm, deep
+      real: 0.544
+      rendered: 0.563
+      verdict: meets
+    - [33]
+      quantity: grain of the background: autocorrelation at 1 px in the zone
+      device: PLEX Elite 3 mm, deep
+      real: 0.475
+      rendered: 0.496
+      verdict: meets
+    - [34]
+      quantity: grain of wide vessels: SD of grey / plateau
+      device: AngioVue 3 mm / Triton 3 mm / PLEX Elite 3 mm
+      real: 0.159 / 0.103 / 0.198
+      rendered: 0.193 / 0.126 / 0.228
+      verdict: meets
+    - [35]
+      quantity: grain of wide vessels: autocorrelation at 1 px
+      device: AngioVue 3 mm
+      real: 0.596
+      rendered: 0.620
+      verdict: meets
+    - [36]
+      quantity: grain of wide vessels: autocorrelation at 1 px
+      device: Triton 3 mm
+      real: 0.622
+      rendered: 0.810
+      verdict: misses
+    - [37]
+      quantity: grain of wide vessels: autocorrelation at 1 px
+      device: PLEX Elite 3 mm
+      real: 0.729
+      rendered: 0.799
+      verdict: near
+    - [38]
+      quantity: copy of wide superficial vessels in the deep slab / their own contrast, no removal of projections
+      device: AngioVue HD 6 mm (Yildiz controls)
+      real: 0.502
+      rendered: 0.538
+      verdict: meets
+    - [39]
+      quantity: correlation of the deep slab with the superficial outside the zone, no removal (depends on what the stand-in's deep slab holds of its own)
+      device: AngioVue HD 6 mm (Yildiz controls)
+      real: 0.315
+      rendered: 0.627
+      verdict: misses
+    - [40]
+      quantity: copy of wide superficial vessels in the deep slab / their own contrast, device's removal
+      device: AngioVue 3 mm (ROSE-1)
+      real: -0.020
+      rendered: 0.011
+      verdict: meets
+    - [41]
+      quantity: copy of wide superficial vessels in the deep slab / their own contrast, device's removal
+      device: Triton 3 mm
+      real: 0.074
+      rendered: 0.116
+      verdict: meets
+    - [42]
+      quantity: copy of wide superficial vessels in the deep slab / their own contrast, device's removal
+      device: PLEX Elite 3 mm
+      real: 0.011
+      rendered: 0.011
+      verdict: meets
+    - [43]
+      quantity: copy of wide superficial vessels in the deep slab / their own contrast, device's removal (residual fitted at 3 mm)
+      device: Triton 6 mm
+      real: 0.034
+      rendered: 0.183
+      verdict: misses
+    - [44]
+      quantity: copy of wide superficial vessels in the deep slab / their own contrast, device's removal (residual fitted at 3 mm)
+      device: PLEX Elite 6 mm
+      real: 0.096
+      rendered: -0.013
+      verdict: misses
+    - [45]
+      quantity: correlation of the deep slab with the superficial outside the zone, device's removal (pattern-dependent)
+      device: AngioVue 3 mm / Triton 3 mm / PLEX Elite 3 mm
+      real: 0.147 / 0.252 / -0.015
+      rendered: 0.053 / 0.266 / 0.056
+      verdict: near
+    - [46]
+      quantity: motion lines: line events along rows per picture, one detector on real pictures and on 16 rendered scans
+      device: AngioVue 3 mm, superficial
+      real: 0.64
+      rendered: 1.00
+      verdict: near
+    - [47]
+      quantity: motion lines: line events along rows per picture, one detector on real pictures and on 16 rendered scans
+      device: Triton 3 mm, superficial
+      real: 0.78
+      rendered: 1.50
+      verdict: near
+    - [48]
+      quantity: motion lines: line events along rows per picture, one detector on real pictures and on 16 rendered scans
+      device: PLEX Elite 3 mm, superficial
+      real: 0.85
+      rendered: 1.12
+      verdict: meets
+    - [49]
+      quantity: look of motion lines: excess of bright lines / (plateau - background), median
+      device: AngioVue 3 mm / Triton 3 mm
+      real: 0.070 / 0.149
+      rendered: 0.093 / 0.116
+      verdict: meets
+    - [50]
+      quantity: look of motion lines: excess of bright lines (the rendered PLEX events are breaks between lines, no bright line was found)
+      device: PLEX Elite 3 mm
+      real: 0.047
+      rendered: -
+      verdict: not measured
+    - [51]
+      quantity: spectrum: rows against columns at high frequency
+      device: PLEX Elite 3 mm, superficial
+      real: 2.95
+      rendered: 1.53
+      verdict: near
+    - [52]
+      quantity: bench, Su 2016: saturated signal of channels 8 / 12 / 24 / 32 um wide relative to 64 um
+      device: AngioVue engine (bench beam 8.6 um, gate 18 um, B 0.26)
+      real: 0.768 / 0.837 / 0.934 / 0.945
+      rendered: 0.735 / 0.831 / 0.928 / 0.948
+      verdict: near
+    - [53]
+      quantity: bench, Su 2016: plateau at sampling steps of 17.4 / 23 um relative to 11.5 um
+      device: AngioVue engine
+      real: 0.892 / 0.838
+      rendered: 1.02 / 0.989
+      verdict: misses
+    - [54]
+      quantity: bench, Mo 2016: apparent minus true width of straight vessels, lumens 3.6 to 38.7 um, derivative rule, mean (SD) in um
+      device: AngioVue 3 mm
+      real: 5.7 (3.2)
+      rendered: 6.5 (2.8); with the export's smoothing off 5.5 (2.1)
+      verdict: meets
+    - [55]
+      quantity: bench, Mo 2016: smallest apparent (drawn) width, derivative rule (um)
+      device: AngioVue 3 mm
+      real: 11
+      rendered: 15; with the export's smoothing off 13; at half height 18
+      verdict: misses
+    - [56]
+      quantity: bench, Yao 2021: Otsu width minus lumen of vessels of 40 to 70 um (um)
+      device: PLEX Elite 3 mm
+      real: 4.7
+      rendered: 6.0
+      verdict: near
+    - [57]
+      quantity: bench, Yao 2021: Otsu width minus lumen of vessels of 40 to 70 um (um)
+      device: PLEX Elite 6 mm (12 um sampling; published at 18 um)
+      real: 4.2
+      rendered: 6.6
+      verdict: misses
+    - [58]
+      quantity: bench, plateau of brightness: peak of a round vessel of 5 / 8 / 15 / 30 um lumen relative to wide vessels (no published in vivo curve; Su's phantom above is the check)
+      device: AngioVue 3 mm
+      real: -
+      rendered: 0.24 / 0.45 / 0.78 / 0.97
+      verdict: not measured
+    - [59]
+      quantity: bench, Gao 2016: background of the avascular zone at S = 767 / 917 / 992 / 1142 / 1217 relative to S = 1067
+      device: AngioVue, slab ILM to IS/OS without vessels
+      real: 0.187 / 0.593 / 0.797 / 1.20 / 1.41
+      rendered: 0.209 / 0.655 / 0.854 / 1.15 / 1.28
+      verdict: near
+    - [60]
+      quantity: bench, Gao 2016: SD / mean of that background at S = 917 / 1067 / 1217
+      device: AngioVue, slab ILM to IS/OS without vessels
+      real: 0.593 / 0.392 / 0.308
+      rendered: 0.636 / 0.487 / 0.396
+      verdict: near
+    - [61]
+      quantity: test: a slab without vessels has no vessel signal and no line events (mean grey of the empty superficial slab 5 / 15 / 26)
+      device: AngioVue / Triton / PLEX Elite 3 mm
+      real: none
+      rendered: none
+      verdict: meets
+    - [62]
+      quantity: test: a field without artifacts equals the export of the noise-free signal and all artifact labels are empty
+      device: AngioVue / Triton / PLEX Elite 3 mm, superficial and deep
+      real: yes
+      rendered: yes
+      verdict: meets
+    - [63]
+      quantity: test: same seed gives the same pictures, another seed others, the network tables are untouched
+      device: AngioVue 3 mm
+      real: yes
+      rendered: yes
+      verdict: meets
+    - [64]
+      quantity: label 'visible' against the noise-free signal above its threshold (Dice)
+      device: AngioVue 3 mm, superficial
+      real: 1
+      rendered: 0.91
+      verdict: near
+    - [65]
+      quantity: policy labels on the stand-in against the public labels: ROSE-1 thick vessels, centre line per area (mm/mm2); thin centre lines (mm/mm2); Giarratano share of labelled pixels (pattern-dependent)
+      device: AngioVue 3 mm, superficial
+      real: 5.8; 9.4; 0.453
+      rendered: 3.9; 7.2; 0.539
+      verdict: near
+    - [66]
+      quantity: flow response (signal against red-cell speed and interscan time)
+      device: all presets
+      real: Hwang 2023: about 2 per ms
+      rendered: not exercised: the stand-in carries no speeds, every lumen is saturated
+      verdict: not measured
+    - [67]
+      quantity: blink, shadows, vignetting, tilt, defocus, doubling: rate and look
+      device: all presets
+      real: rates from publications only
+      rendered: drawn by the randomiser, no matched measurement on real pictures
+      verdict: not measured
+  cost: Measured on the stand-in eyes, one process on a shared four-core machine. One call of render for three slabs (four pictures: superficial, deep complex with and without removal, all beds): 3.7 to 4.8 s at 3 mm (16,800 segments in the field), 7.7 to 12.1 s at 6 mm (61,600 segments). Labels of the three slabs: 2.0 to 2.5 s at 3 mm, 5.1 to 7.7 s at 6 mm. Peak memory of the process: 0.71 to 0.87 GB at 3 mm, 1.0 to 1.6 GB at 6 mm (all volumes of a scan are held at once; no tiling). The response table that the labels need (15 straight vessels per preset) takes about 30 s per preset once and is cached.
+  parameters_without_source:
+    - Layer reflectances (NFL 0, GCL -6, IPL -4, INL -8, OPL -5, Henle -11, ONL -18, ELM-EZ -10, EZ-RPE -2, RPE 0 dB): assumed from the look of B-scans; the tissue term, the replica and the noise share all scale with them
+    - scan_duty (0.85 / 0.6 / 0.6): assumed
+    - blood_attenuation a = 1.0 S per um: assumed (exports show no shadows under vessels)
+    - flow_mask_level S_f = 567: derived from SSI limits (45 against 73), not measured
+    - mask_level S_m (-80 / -600 / -600) and mask_width 100: fitted with the zone backgrounds, width assumed
+    - Noise voxels: noise_static (0.27 / 0.07 / 0.095), noise_density (1.5e-4 / 0.038 / 0.4; 1.0 at PLEX 6 mm) and noise_exponent (3 / 0.5 / 0): fitted per device on zone backgrounds, no published values and no physical account of the exponents
+    - noise_zero_s = 698 on Triton and PLEX: Gao 2016 measured it on AngioVue only
+    - tail_length_um l = 50 and penetration_um d_p = 40: fitted (copy under wide vessels 0.50 of their contrast; flat plateau from 45 um apparent width)
+    - removal_residual e (0.25 / 0.33 / 0.26): fitted; stands in for the device's algorithm
+    - Beam of Triton and PLEX (11.8 um FWHM): the nominal 20 um read as 1/e^2
+    - Triton interscan time 3.7 ms and repeats 4: derived from the A-scan rate; PLEX 6 mm repeats = 2: not sourced
+    - Maximum projection on Triton and PLEX: assumed (shown on ROSE for AngioVue only)
+    - overlap_b of Triton (0.75) and PLEX (0.6): fitted; reference reflectance 0.32 at which B holds: set to match Mo 2016
+    - looks (5.5 / 40 / 14; 16 at PLEX 6 mm) and speckle_beam (1.3; 2.2 at PLEX 3 mm): fitted on the grain of wide vessels
+    - Export: export_smooth_px, local_background (PLEX 0.6 at 3 mm, 0.3 at 6 mm, kernel 60 um), display_lo / display_hi / gamma: fitted on exports
+    - noise_line and line_gain_sd per B-scan: fitted on the row share of background variance
+    - Motion: line_strength ranges, lines_per_volume (0.9 / 0.8 / 0.9; 0.5, 1.0, 0.9 at 6 mm), displacement_um (30 / 10 / 30), hold of 2 to 11 lines, width of 1 or 2 lines, blink width of 3 to 8 lines
+    - signal_sd 140; depths (200 to 800 S) and sizes of shadows, magnitudes of vignetting and tilt, doubling offsets, conversion of defocus to um
+    - Visibility threshold 0.08 of the label 'visible', peak cut 0.35 of the ROSE thin label, least strokes of the policy labels (measured on the public labels, not published)
+    - Yildiz control pictures are taken to be AngioVue HD 6 mm exports by their look; the file set does not name the device
+  weaknesses:
+    - The zone of the superficial AngioVue slab is exactly black in the rendering (real: grey 3.3, SD 4.7, half of the pixels black): the slab has no thickness in the pit of the layer model I built for the stand-in.
+    - Static noise is a fit, not physics: sparse noise voxels with three numbers per device and exponents of 3, 0.5 and 0 that have no physical account; the spread of the deep Triton zone is twice the real one; the rise with signal strength (Gao 2016) is measured for AngioVue only and assumed for Triton and PLEX.
+    - Su 2016's loss of plateau at coarser sampling steps is absent (1.02 and 0.99 against 0.89 and 0.84).
+    - Widening depends on lumen in the model (+11 um at 3.6 um, +3 um at 39 um) where Mo 2016 found no dependence; the smallest apparent width is 15 um against 11 um (13 um without the export's smoothing).
+    - PLEX: Otsu widening 6.0 and 6.6 um against 4.7 and 4.2 um (Yao 2021); a 6 um vessel disappears in the noise of the thick Zeiss superficial slab; the preset is fitted on the ARI export, not the device's 1024 px export; the 6 mm export needed a fit of its own and still has edges of 13 um against 18 um.
+    - Removal of projections is a residual share, not an algorithm. Real Triton removal leaves dark traces under the largest vessels where the model leaves a faint bright copy; the residual fitted at 3 mm misses at 6 mm (Triton 0.18 against 0.03, PLEX -0.01 against 0.10). The published rules run on the volume (projection-resolved, slab subtraction) left shadows that no export shows.
+    - Replica strength: tail length 50 um and attenuation are fitted together on one number (the copy under wide vessels, 0.50); that is far longer than blood scatters, so copies of capillaries are probably too weak.
+    - Vessel grain: one speckle field with one correlation length per preset; autocorrelation at 1 px too high on Triton (0.81 against 0.62) and PLEX (0.80 against 0.73); real vessels are smoother along their course.
+    - Device texture is not modelled: quilting of merged AngioVue volumes, banding beyond one gain per B-scan, the row-column anisotropy of PLEX exports (1.5 against 2.95).
+    - Motion lines: rendered scans hold 1.0 to 1.5 events per picture against 0.6 to 0.9 real (16 seeds that happened to hold more planted events than the presets' rate); the detector finds 0.65 of planted lines on Triton, 0.29 on AngioVue and none on PLEX; blink, shadows, vignetting, tilt, defocus and doubling have no matched measurement at all.
+    - Thin Triton vessels are 12 to 18 % too bright for their apparent width.
+    - The flow response is untested: the stand-in has no speeds, so every lumen is saturated.
+    - Blood attenuation (a) and penetration depth (d_p) describe one loss of light with two numbers.
+    - Rendered deep slabs are much darker and flatter than real ones (median grey of the deep Triton slab 20 against 68; rendered superficial medians 30 to 40 % low): stand-in capillaries of 5.6 um lumen peak at 0.3 of the plateau. This cannot be separated from the instrument until real lumens, beds and layers exist; the same holds for the correlation between slabs, vessel density, the lengths of policy labels and which bed a device's slab holds.
+    - Fits rest on few rendered pictures (two eyes, two seeds at 3 mm; one eye at 6 mm) and on one export per device; no blind judgment of realism was made.
+    - design.md runs to about 3,800 words when every number of its tables is counted (about 3,000 of prose).
+  needs_from_the_vessel_model:
+    - Inner (anatomical) lumen diameters: capillaries of 7 to 8 um, not the 5.6 um red-cell column of the stand-in. On AngioVue a 5 um lumen peaks at 0.24 of the plateau, 8 um at 0.45; with lumens times 1.35 the superficial median grey rises from 27 to 37 (real 46).
+    - Depth of every node below the ILM consistent with a layer model: boundaries ILM, NFL/GCL, GCL/IPL, IPL/INL, INL/OPL, OPL/ONL, Henle/ONL, ELM, EZ, RPE, BM as functions of position, with the foveal pit. Device slabs are cut from these boundaries plus offsets, and the zone backgrounds depend on the pit.
+    - A reflectance per layer (or acceptance of my assumed table): tissue term, replica and noise share scale with it.
+    - A speed per segment (mm/s), with zero meaning not perfused: the flow response needs it; without speeds every lumen is saturated.
+    - Beds separated in depth as in the eye (intermediate plexus at the IPL/INL border, deep plexus at the INL/OPL border): the superficial slabs of Triton and Zeiss contain the intermediate plexus, AngioVue's does not.
+    - Large vessels at their real depth (the volume starts 45 um above the ILM for their bulge) and connecting vessels as segments that run in depth.
+    - Network 0.1 mm beyond the field on every side (beam blur and scan offsets reach outside).
+    - The outline of the avascular zone, and kind and bed of each segment, as the interchange format already carries them.
+    - Segments short enough to follow curvature: the rasteriser draws straight capsules between nodes.
+- [1]
+  label: export
+  design_path: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/export/design.md
+  summary: Sixteen named steps in the plane of the exported picture. Per layer (slab x large or capillary x bed) the exact lumen coverage, on a grid four times finer than the A-scans, is blurred by the bench beam (8.6 um) and the sweep of one A-scan and passed through Su's saturating overlap law s = o/(B(1-o)+o). The saturation, not blur, widens vessels by a constant 5 to 6 um. Then: sampling per B-scan with displacement steps, gamma speckle, maximum over the layers of a slab, tails of shallower layers, shadows, merging of volumes, and a Gaussian "blur of the living eye". Static background is the maximum over K depth cells of Laplace- or normal-tailed noise; K follows slab thickness (foveal pit) and the level follows signal strength after Gao. Bulk motion adds decorrelation per B-scan (small raises, lines). Projection removal leaves a fitted residue, PLEX subtracts B-scan offsets, and export applies one display scale per device, 84 grey levels (AngioVue) or JPEG (Triton).
+
+Six presets (AngioVue, Triton, PLEX Elite; 3 and 6 mm) are fitted by matched measurements on ROSE-1, UT-FSOCTA, Edmond, OCTAGON and AROMA. A sampler randomises signal strength, defocus, tilt, shadows, blinks and motion from published or measured rates, down to none. Labels come from the network in the geometry of the picture.
+
+On the superficial slab at 3 mm, 75 of 81 network-independent quantities meet or are near (40 meet, 6 miss). Mo's widening is met; Su's 8 um channel and the smallest drawn width are not. Deep slabs, edge sharpness and too-uniform capillary brightness are the main misses. The design is about 4,400 words by count against the 3,500 asked: 2,400 of prose plus tables.
+  presets:
+    - angiovue_3mm: Optovue AngioVue 3x3 mm, 304x304, two merged volumes, 84 grey levels; fitted on ROSE-1 and UT-FSOCTA (tail weight from Edmond)
+    - triton_3mm: Topcon Triton 3x3 mm, 320x320, four repeats, JPEG quality 75, small row raises and white lines; fitted on OCTAGON
+    - plex_3mm: Zeiss PLEX Elite 9000 3x3 mm, 300x300, B-scan offset removal, black gaps with a grey pit; fitted on AROMA
+    - angiovue_6mm: Optovue AngioVue HD 6x6 mm, 400x400; fitted on the Edmond controls (their deep slab has no projection removal)
+    - triton_6mm: Topcon Triton 6x6 mm, 320x320, six times the line rate of 3 mm; fitted on OCTAGON
+    - plex_6mm: Zeiss PLEX Elite 9000 6x6 mm, 500x500, two repeats, high and nearly white background; fitted on AROMA
+    - plex_3mm_unsharp: experiment only, not a deliverable preset: PLEX 3 mm with a local background subtraction in place of the pit factor (design.md section 8)
+  sheets:
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/export/sheets/compare_triton_3mm.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/export/sheets/compare_plex_3mm.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/export/sheets/compare_angiovue_3mm_regions.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/export/sheets/rendered_angiovue_3mm.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/export/sheets/compare_angiovue_6mm.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/export/sheets/compare_triton_6mm.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/export/sheets/compare_plex_6mm.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/export/sheets/labels_1_exact_lumen.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/export/sheets/labels_2_centre_lines.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/export/sheets/labels_3_grader.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/export/sheets/labels_4_policies.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/export/sheets/labels_5_artery_vein_bed.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/export/sheets/labels_6_avascular_zone.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/export/sheets/labels_7_artifacts.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/export/sheets/channels_tests.png
+    - /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/restricted/_sheets/export/compare_angiovue_3mm_rose.png (RESTRICTED: shows ROSE-1 images; AngioVue 3 mm rendered beside real)
+  measured:
+    - [0]
+      quantity: superficial: brightness of large vessels V (grey levels)
+      device: Optovue AngioVue 3 mm
+      real: 204 (quartiles 199 to 208, 39 pictures, ROSE-1)
+      rendered: 204 (8 renderings)
+      verdict: meets
+    - [1]
+      quantity: superficial: background in the avascular zone, mean / V
+      device: Optovue AngioVue 3 mm
+      real: 0.034 (0.028 to 0.046)
+      rendered: 0.037
+      verdict: meets
+    - [2]
+      quantity: superficial: background in the avascular zone, SD / V
+      device: Optovue AngioVue 3 mm
+      real: 0.043 (0.038 to 0.054)
+      rendered: 0.042
+      verdict: meets
+    - [3]
+      quantity: superficial: share of zone pixels at grey level 0
+      device: Optovue AngioVue 3 mm
+      real: 0.285 (0.204 to 0.375)
+      rendered: 0.285
+      verdict: meets
+    - [4]
+      quantity: superficial: grain of the background, autocorrelation at 1 pixel (x)
+      device: Optovue AngioVue 3 mm
+      real: 0.512 (0.475 to 0.555)
+      rendered: 0.519
+      verdict: meets
+    - [5]
+      quantity: superficial: grain on large vessels, coefficient of variation
+      device: Optovue AngioVue 3 mm
+      real: 0.094 (0.091 to 0.097)
+      rendered: 0.099
+      verdict: near
+    - [6]
+      quantity: superficial: width at half height across thin vessels (capillaries), median (um)
+      device: Optovue AngioVue 3 mm
+      real: 22.1 (21.7 to 22.5)
+      rendered: 23.2
+      verdict: near
+    - [7]
+      quantity: superficial: edge of wide vessels, rise from 20 to 80 % (um)
+      device: Optovue AngioVue 3 mm
+      real: 15.2 (14.4 to 16.0)
+      rendered: 13.4
+      verdict: near
+    - [8]
+      quantity: superficial: brightness / V of the thinnest vessels (14 to 18 um wide in the picture)
+      device: Optovue AngioVue 3 mm
+      real: 0.527 (0.509 to 0.570)
+      rendered: 0.617
+      verdict: near
+    - [9]
+      quantity: superficial: brightness / V among thin vessels, 10th percentile (how dim the dimmest are)
+      device: Optovue AngioVue 3 mm
+      real: 0.431 (0.400 to 0.454)
+      rendered: 0.542
+      verdict: misses
+    - [10]
+      quantity: deep after the device's removal: background in the avascular zone, mean (grey levels)
+      device: Optovue AngioVue 3 mm
+      real: 22.0 (19.9 to 26.1)
+      rendered: 21.6
+      verdict: meets
+    - [11]
+      quantity: deep after removal: replica of large superficial vessels, (on - beside) / beside
+      device: Optovue AngioVue 3 mm
+      real: -0.053 (-0.156 to 0.242)
+      rendered: 0.028
+      verdict: meets
+    - [12]
+      quantity: deep after removal: grey level on large superficial vessels / their V
+      device: Optovue AngioVue 3 mm
+      real: 0.323 (0.287 to 0.396)
+      rendered: 0.421
+      verdict: near
+    - [13]
+      quantity: deep: brightest structures V (grey levels) [depends on the network]
+      device: Optovue AngioVue 3 mm
+      real: 180 (175 to 188)
+      rendered: 144
+      verdict: misses
+    - [14]
+      quantity: correlation of deep with superficial slab (Pearson) [depends on the network]
+      device: Optovue AngioVue 3 mm
+      real: 0.179 (ROSE-1, after removal)
+      rendered: 0.084
+      verdict: meets
+    - [15]
+      quantity: motion lines: bright rows per picture; rows stepping up by more than 20 grey levels
+      device: Optovue AngioVue 3 mm
+      real: 0.00; 0.00
+      rendered: 0.00; 0.55 with motion and 0.58 without (the meshes of the stand-in lie in rows)
+      verdict: not measured
+    - [16]
+      quantity: superficial: brightness of large vessels V (grey levels)
+      device: Topcon Triton 3 mm
+      real: 245 (243 to 247, 36 pictures, OCTAGON)
+      rendered: 244 (8 renderings)
+      verdict: meets
+    - [17]
+      quantity: superficial: background in the avascular zone, mean / V
+      device: Topcon Triton 3 mm
+      real: 0.042 (0.035 to 0.051)
+      rendered: 0.038
+      verdict: meets
+    - [18]
+      quantity: superficial: background in the avascular zone, SD / V
+      device: Topcon Triton 3 mm
+      real: 0.053 (0.047 to 0.068)
+      rendered: 0.050
+      verdict: meets
+    - [19]
+      quantity: superficial: share of zone pixels at grey level 0
+      device: Topcon Triton 3 mm
+      real: 0.246 (0.230 to 0.281)
+      rendered: 0.285
+      verdict: near
+    - [20]
+      quantity: superficial: grain of the background, autocorrelation at 1 pixel (x)
+      device: Topcon Triton 3 mm
+      real: 0.423 (0.382 to 0.458)
+      rendered: 0.407
+      verdict: meets
+    - [21]
+      quantity: superficial: grain on large vessels, coefficient of variation
+      device: Topcon Triton 3 mm
+      real: 0.067 (0.064 to 0.071)
+      rendered: 0.074
+      verdict: near
+    - [22]
+      quantity: superficial: width at half height across thin vessels, median (um)
+      device: Topcon Triton 3 mm
+      real: 22.0 (21.7 to 22.7)
+      rendered: 21.5
+      verdict: near
+    - [23]
+      quantity: superficial: edge of wide vessels, rise from 20 to 80 % (um)
+      device: Topcon Triton 3 mm
+      real: 14.6 (13.8 to 15.8)
+      rendered: 13.1
+      verdict: near
+    - [24]
+      quantity: superficial: brightness / V of the thinnest vessels
+      device: Topcon Triton 3 mm
+      real: 0.489 (0.470 to 0.508)
+      rendered: 0.560
+      verdict: near
+    - [25]
+      quantity: superficial: brightness / V among thin vessels, 10th percentile
+      device: Topcon Triton 3 mm
+      real: 0.406 (0.393 to 0.418)
+      rendered: 0.477
+      verdict: misses
+    - [26]
+      quantity: deep after the device's removal: replica contrast (on - beside) / beside
+      device: Topcon Triton 3 mm
+      real: 0.065 (-0.039 to 0.293)
+      rendered: 0.099
+      verdict: meets
+    - [27]
+      quantity: deep after removal: grey level on large superficial vessels / their V
+      device: Topcon Triton 3 mm
+      real: 0.379 (0.342 to 0.449)
+      rendered: 0.355
+      verdict: meets
+    - [28]
+      quantity: deep: brightest structures V (grey levels) [depends on the network]
+      device: Topcon Triton 3 mm
+      real: 196 (189 to 202)
+      rendered: 149
+      verdict: misses
+    - [29]
+      quantity: motion lines: bright rows per picture
+      device: Topcon Triton 3 mm
+      real: 0.19 (36 pictures)
+      rendered: 0.18 with motion, 0.00 without (60 randomised renderings)
+      verdict: meets
+    - [30]
+      quantity: motion lines: rows stepping up by more than 20 / 60 grey levels, per picture
+      device: Topcon Triton 3 mm
+      real: 1.72 / 0.22
+      rendered: 1.73 / 0.22 with motion; 0.22 / 0.00 without
+      verdict: meets
+    - [31]
+      quantity: look of motion lines: median step of a bright row (grey levels); pairs of rows correlated below 0.4 per picture (rule of Li 2018)
+      device: Topcon Triton 3 mm
+      real: 132; 2.78
+      rendered: 79; 0.92
+      verdict: misses
+    - [32]
+      quantity: superficial: brightness of large vessels V (grey levels)
+      device: Zeiss PLEX Elite 3 mm
+      real: 206 (197 to 215, 137 pictures, AROMA)
+      rendered: 206 (8 renderings)
+      verdict: meets
+    - [33]
+      quantity: superficial: background in the avascular zone, mean / V
+      device: Zeiss PLEX Elite 3 mm
+      real: 0.101 (0.090 to 0.109)
+      rendered: 0.098
+      verdict: meets
+    - [34]
+      quantity: superficial: background in the avascular zone, SD / V
+      device: Zeiss PLEX Elite 3 mm
+      real: 0.069 (0.061 to 0.083)
+      rendered: 0.069
+      verdict: meets
+    - [35]
+      quantity: superficial: share of zone pixels at grey level 0
+      device: Zeiss PLEX Elite 3 mm
+      real: 0.060 (0.043 to 0.076)
+      rendered: 0.106
+      verdict: near
+    - [36]
+      quantity: superficial: skewness of the background
+      device: Zeiss PLEX Elite 3 mm
+      real: 1.90
+      rendered: 0.52
+      verdict: near
+    - [37]
+      quantity: superficial: grain of the background, autocorrelation at 1 pixel (x; y)
+      device: Zeiss PLEX Elite 3 mm
+      real: 0.689; 0.504
+      rendered: 0.722; 0.462
+      verdict: near
+    - [38]
+      quantity: superficial: grain on large vessels, coefficient of variation
+      device: Zeiss PLEX Elite 3 mm
+      real: 0.070 (0.064 to 0.076)
+      rendered: 0.084
+      verdict: near
+    - [39]
+      quantity: superficial: width at half height across thin vessels, median (um)
+      device: Zeiss PLEX Elite 3 mm
+      real: 23.5 (23.2 to 23.9)
+      rendered: 24.4
+      verdict: near
+    - [40]
+      quantity: superficial: edge of wide vessels, rise from 20 to 80 % (um)
+      device: Zeiss PLEX Elite 3 mm
+      real: 15.9 (15.4 to 16.7)
+      rendered: 14.2
+      verdict: near
+    - [41]
+      quantity: superficial: brightness / V of the thinnest vessels
+      device: Zeiss PLEX Elite 3 mm
+      real: 0.482 (0.457 to 0.510)
+      rendered: 0.521
+      verdict: near
+    - [42]
+      quantity: superficial: slope of the B-scan offset removal
+      device: Zeiss PLEX Elite 3 mm
+      real: -0.503
+      rendered: -0.447
+      verdict: near
+    - [43]
+      quantity: deep, projections removed: replica contrast (on - beside) / beside
+      device: Zeiss PLEX Elite 3 mm
+      real: -0.026 (-0.068 to 0.026)
+      rendered: -0.086
+      verdict: near
+    - [44]
+      quantity: deep, projections removed: grey level on large superficial vessels / their V
+      device: Zeiss PLEX Elite 3 mm
+      real: 0.141 (0.128 to 0.150)
+      rendered: 0.324
+      verdict: misses
+    - [45]
+      quantity: correlation of the whole-retina slab with the superficial slab (Pearson) [depends on the network]
+      device: Zeiss PLEX Elite 3 mm
+      real: 0.910
+      rendered: 0.733
+      verdict: misses
+    - [46]
+      quantity: superficial: V; zone mean / V; share of zone pixels at 0
+      device: Optovue AngioVue HD 6 mm
+      real: 201; 0.029; 0.418 (80 pictures, Edmond)
+      rendered: 203; 0.030; 0.420 (4 renderings)
+      verdict: meets
+    - [47]
+      quantity: superficial: width at half height across thin vessels (um); edge of wide vessels (um)
+      device: Optovue AngioVue HD 6 mm
+      real: 27.3; 18.1
+      rendered: 26.6; 16.2
+      verdict: near
+    - [48]
+      quantity: superficial: grain on large vessels, coefficient of variation
+      device: Optovue AngioVue HD 6 mm
+      real: 0.089 (0.085 to 0.093)
+      rendered: 0.118
+      verdict: misses
+    - [49]
+      quantity: deep without projection removal: replica of large vessels / V of the vessel
+      device: Optovue AngioVue HD 6 mm
+      real: 0.610 (0.521 to 0.659, 79 pairs)
+      rendered: 0.564
+      verdict: meets
+    - [50]
+      quantity: superficial: V; zone mean / V; share of zone pixels at 0
+      device: Topcon Triton 6 mm
+      real: 240; 0.043; 0.234 (36 pictures, OCTAGON)
+      rendered: 240; 0.046; 0.256
+      verdict: meets
+    - [51]
+      quantity: superficial: width at half height across thin vessels (um); edge of wide vessels (um)
+      device: Topcon Triton 6 mm
+      real: 27.8; 19.0
+      rendered: 28.2; 18.9
+      verdict: near
+    - [52]
+      quantity: motion lines: bright rows per picture; rows stepping up by more than 60 grey levels
+      device: Topcon Triton 6 mm
+      real: 0.56; 0.64
+      rendered: 0.55; 0.65 (20 randomised renderings; none without motion)
+      verdict: meets
+    - [53]
+      quantity: superficial: V; zone mean / V; share of zone pixels at 0
+      device: Zeiss PLEX Elite 6 mm
+      real: 176; 0.238; 0.021 (144 pictures, AROMA)
+      rendered: 176; 0.238; 0.027
+      verdict: meets
+    - [54]
+      quantity: superficial: edge of wide vessels (um); grain on large vessels (CV)
+      device: Zeiss PLEX Elite 6 mm
+      real: 19.7; 0.131
+      rendered: 13.6; 0.162
+      verdict: misses
+    - [55]
+      quantity: deep, projections removed: replica contrast (on - beside) / beside
+      device: Zeiss PLEX Elite 6 mm
+      real: 0.135 (0.090 to 0.184)
+      rendered: -0.241 (dark traces under the largest vessels)
+      verdict: misses
+    - [56]
+      quantity: straight channels: width between steepest points minus lumen, lumens of 14 um and more
+      device: Optovue AngioVue 3 mm preset against Mo 2016
+      real: +5.7 um (SD 3.2), published, no relation to calibre from 3.6 to 38.7 um
+      rendered: +5.5 um (SD 0.9) in pieces of 100 um with noise; +6.0 without noise
+      verdict: meets
+    - [57]
+      quantity: straight channels: the same for lumens below 14 um (capillaries)
+      device: Optovue AngioVue 3 mm preset against Mo 2016
+      real: +5.7 um (SD 3.2), published
+      rendered: +7 to +11 um
+      verdict: near
+    - [58]
+      quantity: straight channels: smallest drawn width
+      device: Optovue AngioVue 3 mm preset against Mo 2016
+      real: 11 um, the smallest of 273 published segments
+      rendered: 15 um without noise; 13 um the smallest noisy piece
+      verdict: misses
+    - [59]
+      quantity: plateau of brightness: channels 8, 12, 24, 32 um wide relative to 64 um, on a chip
+      device: Optovue AngioVue preset without the blur of the eye against Su 2016
+      real: 0.77, 0.84, 0.93, 0.94 (published)
+      rendered: 0.66, 0.81, 0.92, 0.95 (0.57, 0.70, 0.88, 0.93 with the blur fitted to eyes)
+      verdict: near
+    - [60]
+      quantity: width after Otsu's threshold minus lumen (lumens 30 to 80 um)
+      device: Zeiss PLEX Elite preset against Yao 2021
+      real: +4.7 um at 10 um sampling, +4.2 um at 18 um (published)
+      rendered: +6.9 and +12.1 um in a field of channels; +11.3 um in a stand-in eye. The half-height widening of the same preset is +5 to +6 um
+      verdict: misses
+    - [61]
+      quantity: background of a slab without vessels against signal strength
+      device: Optovue AngioVue preset against Gao 2016
+      real: linear, 2.16 per decade of reflectance; mean 0.056 of the plateau (raw decorrelation, whole inner retina)
+      rendered: same slope by construction; mean 0.033 (superficial) and 0.106 (all beds) of the plateau in exported units
+      verdict: near
+    - [62]
+      quantity: slab without vessels: all labels empty, picture is the background alone
+      device: all three 3 mm presets
+      real: -
+      rendered: holds (AngioVue mean grey level 6.4 superficial, 20.5 deep, 21.3 all beds)
+      verdict: meets
+    - [63]
+      quantity: field without artifacts equals the display of the noise-free signal; same seed gives the same picture
+      device: all six presets
+      real: -
+      rendered: holds; plateau of the widest channel 1.00 (0.98 Triton 6 mm)
+      verdict: meets
+    - [64]
+      quantity: quilting (seams of merged volumes) in deep slabs
+      device: Optovue AngioVue
+      real: visible in ROSE-1 deep slabs
+      rendered: not modelled
+      verdict: not measured
+  cost: Plain Python (numpy, scipy, Pillow), one process, on a shared four-core machine under load 4 to 5. 3 mm field (300 to 320 A-scans, 16,000 segments in the field): scene once per eye and preset 1.0 to 1.5 s; one acquisition with all four slab pictures 0.5 to 0.6 s; all labels of it (63 arrays, picture grid and fine grid, about 100 MB) 3.3 to 4.9 s; peak memory 0.4 GB rendering, 0.7 GB with labels. 6 mm field (320 to 500 A-scans, 62,000 segments): scene 1.8 to 3.5 s; acquisition 0.6 to 1.4 s; labels 4.9 to 10.2 s; peak 0.4 to 0.7 GB rendering, 0.7 to 1.4 GB with labels. Per preset in /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/export/measured.json under "cost".
+  parameters_without_source:
+    - beam_fwhm_um = 8.6 um for Triton and PLEX: the bench value is published for AngioVue only
+    - overlap_b = 0.32 for PLEX: carried over from AngioVue; Yao's threshold test gives no verdict on the stand-in
+    - scan_duty = 1 (the beam sweeps the whole pitch during one A-scan)
+    - shadow = 0.3 per 50 um of blood above
+    - tail_weight = 0.61 for Triton and PLEX: measured only on AngioVue HD deep slabs without removal
+    - tail_speckle_cv (set equal to speckle_cv) and the texture of raised B-scans (CV 0.35)
+    - removal_alpha = removal_residue: the rule that in situ flow survives where it exceeds the residue
+    - flow_amplitude_coupling (0 for AngioVue and Triton, 1 for PLEX): from the principle of the algorithms, not measured
+    - break_um (6, 12, 5 um) for all devices and break_rate 1.5 for Triton and PLEX; only the AngioVue rate has a source (Camino 2016)
+    - AngioVue line strengths (strong share 0.1; d 0.08 to 0.25 and 0.3 to 0.9): the real pictures show no detectable lines to fit them on
+    - band_probability 0.05 and band_gain 0.6 to 0.9 (Triton); blink width 3 to 12 B-scans
+    - randomisation sizes: defocus 3 to 20 um, tilt loss 0.05 to 0.30, vignette (rate and size), shape and depth of floater shadows
+    - PLEX pit factor tau and q (0.05, 3): fitted, but the physical cause is unknown; a local background subtraction is the tested alternative
+    - trend length of the B-scan offset removal (15 rows) and the fall of flow between log10 reflectance -0.5 and -1
+    - the grader label rule (ridge above the 97.5th percentile of background, width at half height): a rule, not checked against graders
+  weaknesses:
+    - Deep slabs: background and replicas fit, the vessels do not. Brightest structures are dimmer than real (144 against 180 on AngioVue, 149 against 196 on Triton) and the texture is a clean mesh where real slabs are harsh and speckled.
+    - PLEX deep slab after removal is twice as bright between vessels as real (0.32 against 0.14 of V): the device's removal dims the whole slab, the 'resolved' rule does not. In 6 mm fields rendered deep slabs keep dark traces under the largest vessels (contrast -0.24 against +0.14).
+    - Edges of wide vessels are 1.5 to 1.9 um too sharp at 3 mm (6 um on PLEX 6 mm); thin vessels are about 1 um too wide on AngioVue and PLEX.
+    - Thin vessels are 0.04 to 0.09 V too bright and too alike: the dimmest tenth is at 0.54 V rendered against 0.43 real on AngioVue. Real capillaries are beaded and irregular; rendered ones are smooth.
+    - Published tests not met: smallest drawn width 15 um against Mo's 11 um; Su's 8 um channel 14 % too dim; Yao's threshold widths +6.9 to +12 um against +4.7 (the threshold depends on picture content).
+    - Beam (8.6 um) and B (0.32) together reproduce Mo's widening only if all remaining blur is placed after the law; that split is an assumption.
+    - PLEX: the factor that makes gaps darker than the pit only reproduces the observation. Real PLEX pictures also show a dark rim beside large vessels and more variable vessel brightness; neither is in the preset. PLEX 6 mm has the most misses (13 over all slabs).
+    - Skewness of the background is too low (1.7 against 2.4 on AngioVue, 0.5 against 1.9 on PLEX).
+    - Triton white lines are not bright enough at the top end (median step 79 against 132 grey levels); its rendered row-offset slope is +0.50 against +0.12 real.
+    - Not modelled: quilting of merged AngioVue volumes, stretch within a B-scan, segmentation errors, angle of a vessel to the beam, pulsation, the second Triton software (Cardiff pictures), other software versions.
+    - Cannot be judged on the stand-in networks: grey levels of the whole picture and between vessels, correlation of deep with superficial slabs, brightness against apparent width from 18 to 32 um, row and column statistics (the stand-in's row-wise meshes give more row steps than real AngioVue pictures have), the outline of the avascular zone on the picture, lengths and area shares of every label.
+    - Labels: 'policy_rose_deep' picks the widest deep segments, which on the stand-in are scattered pieces; the visible mask covers 58 to 89 % of the field on the dense stand-in.
+    - The 6 mm presets rest on 4 renderings of one stand-in eye each; 3 mm presets on 8 renderings of two eyes.
+  needs_from_the_vessel_model:
+    - A layer model with each network: the surfaces needed for each device's slab rule (ILM, IPL/INL, OPL/ONL) and, per slab, the share of its full thickness present at every place (0 in the foveal pit). The prototype uses flat boundaries and a pit profile round the zone outline.
+    - Node depths accurate to a few micrometres relative to those surfaces, and vertical connections between beds as real segments with their depth extent (segments are cut at slab boundaries).
+    - Realistic capillary lumens (3.6 to 8 um, with their spread) and realistic patterns for all three beds, including the collecting venules and vortices of the deep plexus: deep-slab brightness and every (net) quantity depend on them.
+    - Speed per segment (mm/s) and a flag for unperfused segments: needed for the flow-response option, slow flow and non-perfusion; the stand-ins carry none.
+    - Kind (artery, vein, capillary) and bed for every segment, and radii exact enough for the calibre cuts of the public label policies (4.5 and 9.9 um).
+    - Segments short and straight enough that a chain of straight pieces with round joints follows the vessel (about 20 um or less on curved capillaries), with consistent radii at junctions.
+    - The network beyond the scan field on every side: at least 8 pixels plus the largest displacement (about 0.2 mm), so beam, blur and displaced B-scans do not meet an empty border.
+    - Fovea position, eye side and the outline of the avascular zone (or enough to derive it); for 6 mm fields the direction of the disc.
+    - Clean tables: no unused nodes with wild coordinates, no missing values in radius, kind, bed or depth; millimetres throughout.
+    - Several eyes per field size that differ as eyes differ: the fits and the randomisation were judged on two 3 mm eyes and one 6 mm eye.

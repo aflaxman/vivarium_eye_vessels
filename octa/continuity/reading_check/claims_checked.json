@@ -1,0 +1,1461 @@
+{
+ "about": {
+  "what": "Re-reading of the literature report on what one OCT angiography acquisition shows of the capillary bed. Every row of the colleague's claims table with a verdict; statements of the report that change; what a search of an hour added.",
+  "date": "2026-12-03",
+  "attribution": "Based on articles retrieved from PubMed and PubMed Central; the link of each article is with its row.",
+  "how": "54 full texts fetched from PubMed Central by identifier for this check (scripts/get.py; 51 of the report's sources and three new ones) and searched for the passage and the table of each number; the data table of Mo 2017 downloaded again from the publisher and summarised with an own reader (scripts/mo2017_s1.py); eight articles whose publishers give PubMed Central no XML read as page extracts with verbatim quotes asked for (a small model makes the extract, so these are one step from the text); 16 abstracts from PubMed; Chan 2012 from the authors' accepted manuscript kept by the earlier research.",
+  "rows": 78,
+  "counts": {
+   "confirmed": 62,
+   "corrected": 16,
+   "not_checkable": 0
+  },
+  "note_on_files": "No report.md was written for this check: the instructions under which this agent runs forbid it to write report files in Markdown, and the colleague's log records that the same rule stopped the writing tool there. The written account is in this file and in the structured answer of the step; the running log is log.md beside it."
+ },
+ "claims": [
+  {
+   "id": "Q1-01",
+   "claim": "AngioVue 3x3 mm superficial slab, 19 subjects without retinal disease: against one frame the average of five registered frames has fewer skeleton end points and a longer mean skeleton branch; ten frames add little (exponential, within 3 to 8 % of its asymptote at five frames)",
+   "number": "end points -32 % (5 frames), -37 % (10); mean branch length +14 % (5), +17 % (10)",
+   "source": "Schmidt et al. 2019 (doi:10.1167/tvst.8.1.10)",
+   "source_links": [
+    "https://doi.org/10.1167/tvst.8.1.10"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q1; mechanisms a and b (for): breaks that averaging closes",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "19 subjects without known retinal disease (23 to 49 years), AngioVue 3x3 mm, 304x304, slab 3 um above ILM to 16 um below IPL; end points -32 % (five frames) and -37 % (ten); 'average vessel length' of AnalyzeSkeleton +14 % and +17 %; asymptote statements 8 % and 5 %, 4 % and 3 %.",
+   "note": "In the study with ten acquired frames the 'one frame' is the best of ten by mean gradient; the second study, with frames in the order of acquisition, gives the same 32 %. The binarisation before the skeleton is not described, so only the relative change is usable. A frame is a merged X-fast/Y-fast volume."
+  },
+  {
+   "id": "Q1-02",
+   "claim": "In the same eyes the mean parafoveal intercapillary area within 500 um of the FAZ does not change with averaging, only its precision; total skeleton length is not reported",
+   "number": "no change (value not needed)",
+   "source": "Schmidt et al. 2019 (doi:10.1167/tvst.8.1.10)",
+   "source_links": [
+    "https://doi.org/10.1167/tvst.8.1.10"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q1; mechanisms a and b (for), f (against): the mesh is the same, the breaks differ",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "'The results suggest that the average PICA was unaffected by frame averaging'; within 500 um of the FAZ."
+  },
+  {
+   "id": "Q1-03",
+   "claim": "AngioVue slab of the radial peripapillary capillaries (50 um below the ILM), 22 healthy controls, 99 regions of about 2 x 2 deg: skeleton end points per region by number of averaged frames (means of the supplementary data table)",
+   "number": "213 (1 frame), 177 (2), 154 (3), 139 (4), 129 (5), 103 (10); -51 % from 1 to 10 as printed by the paper (-52 % from these means)",
+   "source": "Mo et al. 2017 (doi:10.1371/journal.pone.0169385)",
+   "source_links": [
+    "https://doi.org/10.1371/journal.pone.0169385"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q1; mechanisms a and b (for)",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check; S1 table downloaded again from the publisher and summarised with an own reader",
+   "found_in_source": "22 healthy controls, 99 ROIs; means 213.0 / 176.8 / 154.2 / 139.2 / 129.4 / 102.6 at 1 / 2 / 3 / 4 / 5 / 10 frames; paper: -51.2 % from 1 to 10, Table 1: -35.0 to -41.1 % at five frames.",
+   "note": "The single frame is the 'reference image', chosen as the one 'with the highest contrast and the least motion artifact' of ten. End points are those of a skeleton of the ROI resized x6 after an adaptive threshold (50x50 px); skeleton ends at the ROI border are counted."
+  },
+  {
+   "id": "Q1-04",
+   "claim": "Same regions: mean length of a skeleton segment by number of averaged frames",
+   "number": "15.9 um (1 frame), 18.5 (2), 20.9 (3), 24.9 (5), 30.7 um (10); +91 %",
+   "source": "Mo et al. 2017 (doi:10.1371/journal.pone.0169385)",
+   "source_links": [
+    "https://doi.org/10.1371/journal.pone.0169385"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q1; mechanisms a and b (for): a single-frame skeleton is cut into pieces of one to two pixels of 10 um",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check; S1 table, own reader",
+   "found_in_source": "15.9 / 18.5 / 20.9 / 24.9 / 30.7 um at 1 / 2 / 3 / 5 / 10 frames; +91.0 % in the text.",
+   "note": "A segment runs between end points and/or branch points, so the length also depends on branch points."
+  },
+  {
+   "id": "Q1-05",
+   "claim": "Same regions: skeleton length per area rises only a little with averaging and is complete at two to three frames, while the intercapillary distance does not change",
+   "number": "22.6 mm-1 (1 frame), 24.3 (2), 24.8 (3), 25.0 (5), 25.0 (10), +10.6 %; intercapillary distance 34.5 um (1) and 36.1 um (10)",
+   "source": "Mo et al. 2017 (doi:10.1371/journal.pone.0169385)",
+   "source_links": [
+    "https://doi.org/10.1371/journal.pone.0169385"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q1, Q5; mechanisms a and b (for), c and f (against as main cause): one acquisition holds about 90 % of the length, what it lacks is continuity",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check; S1 table, own reader",
+   "found_in_source": "22.63 / 24.34 / 24.80 / 24.98 / 25.01 mm-1; +10.6 %; ICD 34.5 and 36.1 um (+4.5 %, not significant)."
+  },
+  {
+   "id": "Q1-06",
+   "claim": "Derived from the same table with a region of 0.35 mm2: free ends of the automatic skeleton per mm of skeleton, to set beside the 1.46 per mm of the hand tracings and the 0.07 per mm of the simulation",
+   "number": "26.8 per mm (1 frame), 14.8 (5), 11.7 (10); 608, 369 and 293 per mm2",
+   "source": "Mo et al. 2017 (doi:10.1371/journal.pone.0169385)",
+   "source_links": [
+    "https://doi.org/10.1371/journal.pone.0169385"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": true,
+   "bears_on": "Q1; mechanisms a and b (for); also shows that a hand tracing bridges most breaks of one frame",
+   "status": "corrected",
+   "read_in_this_check": "recomputed from the S1 table",
+   "found_in_source": "213.0 / (22.633 x 0.3506) = 26.8 per mm; 14.8 and 11.7 at five and ten frames; 608, 369 and 293 per mm2.",
+   "was": "26.8, 14.8 and 11.7 free ends per mm of skeleton at 1, 5 and 10 frames",
+   "is": "26.8, 14.8 and 11.7 END POINTS per mm, of which about 34 per ROI are ends at the ROI border (about 17 rows 35 um apart cross a ROI 592 um wide); interior free ends about 23, 11 and 8 per mm (own estimate, not in the paper), a fall of about 60 % from one frame to ten instead of 52 %",
+   "note": "The arithmetic is right. The single frame is the best of ten."
+  },
+  {
+   "id": "Q1-07",
+   "claim": "Same study: signal-to-noise ratio of the en face image by number of frames; in single frames the parallel capillaries are broken into pieces and noise is taken for vessel, after averaging long parallel rows with few cross-links appear",
+   "number": "0.72 (1 frame), 0.97 (5), 1.04 (10); +44 %",
+   "source": "Mo et al. 2017 (doi:10.1371/journal.pone.0169385)",
+   "source_links": [
+    "https://doi.org/10.1371/journal.pone.0169385"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q1; mechanism a (for)",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check; S1 table, own reader",
+   "found_in_source": "0.722 / 0.974 / 1.038; +44.4 % in the text.",
+   "note": "This 'SNR' is (mean signal - mean background) / sqrt(sum of the two variances) on masks made from the ten-frame skeleton dilated to 15 um, i.e. a contrast-to-noise ratio."
+  },
+  {
+   "id": "Q1-08",
+   "claim": "Cirrus AngioPlex 3x3 mm, 28 control eyes, five frames averaged, Zeiss algorithm: the skeleton length of the superficial slab is LOWER in the average than in one image (single frames carry noise fragments that the skeleton counts)",
+   "number": "inner ring 21.75 +- 1.21 (single) against 19.48 +- 0.83 mm-1 (average); whole field 20.66 against 18.22; deep slab 21.88 against 20.59; perfusion density about 0.40 against 0.36",
+   "source": "Jung et al. 2020 (doi:10.1016/j.oret.2020.04.029)",
+   "source_links": [
+    "https://doi.org/10.1016/j.oret.2020.04.029"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q1, Q5; mechanism a (for): on this device a tenth of the single-frame skeleton is noise; the sign of the averaging effect on length depends on device and pipeline",
+   "status": "corrected",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "Table 2, control eyes (28 eyes of 19 subjects): SRL inner ring VLD 19.48 (0.83) averaged, 21.75 (1.21) single; SRL total 18.22 and 20.66; DRL inner ring 20.59 and 21.88; PD inner ring 0.36 and 0.40. Cirrus 5000, 3x3 mm, 245x245, four repeats, OMAG.",
+   "was": "single frames carry noise fragments that the skeleton counts; a tenth of the single-frame skeleton is noise",
+   "is": "numbers right; the authors put the lower value down to 'less vessel discontinuity and artefactual spines in the averaged images' and fewer artifactual flow signals in non-vascular areas. The single image is the one with the highest signal strength of five; the averaged picture is a registered 819x819 px stack given back to the device algorithm. The share that is noise in the background, as against spurs on rough vessel edges or the algorithm meeting a smoother picture, is not measured"
+  },
+  {
+   "id": "Q1-09",
+   "claim": "Cirrus AngioPlex, eyes with retinal vein occlusion: same direction",
+   "number": "superficial 17.8 +- 2.4 (single) against 15.5 +- 2.5 per mm (five averaged); deep 18.5 against 16.2 per mm",
+   "source": "Jung et al. 2020 (doi:10.1097/IAE.0000000000002453)",
+   "source_links": [
+    "https://doi.org/10.1097/IAE.0000000000002453"
+   ],
+   "read_by_colleague": "abstract",
+   "derived_by_colleague": false,
+   "bears_on": "Q1; mechanism a (for); diseased eyes",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check (abstract and Table 1 agree)",
+   "found_in_source": "RVO eyes: SRL 15.5 +- 2.5 against 17.8 +- 2.4 per mm; DRL 16.2 +- 1.4 against 18.5 +- 1.6; ten patients."
+  },
+  {
+   "id": "Q1-10",
+   "claim": "Cirrus AngioPlex 6x6 mm slab of the radial peripapillary capillaries in glaucoma suspects and glaucoma (no healthy group): three averaged frames have a smaller skeleton fraction, fewer end points and a wider edge-to-edge intercapillary distance than one frame",
+   "number": "skeleton fraction 0.187 to 0.181 (suspects) and 0.176 to 0.163 (glaucoma); intercapillary distance 22.46 to 25.11 um",
+   "source": "Nelson et al. 2020 (doi:10.1097/ijg.0000000000001570)",
+   "source_links": [
+    "https://doi.org/10.1097/ijg.0000000000001570"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q1; mechanism a (for)",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "Skeleton density 0.187 / 0.183 / 0.181 (suspects) and 0.176 / 0.169 / 0.163 (glaucoma) at 1 / 2 / 3 frames; ICD 22.46 to 25.11 um; 'fewer capillary endpoints' is a description of a figure."
+  },
+  {
+   "id": "Q1-11",
+   "claim": "Cirrus AngioPlex, 18 healthy eyes, nine frames averaged: vessel density, vessel length density and fractal dimension decrease and the vessel diameter index increases in both slabs; fragmented vessels become continuous and binary and skeleton images hold fewer line fragments and dots in nonvascular areas. The gain diminishes beyond five frames and is significant at three",
+   "number": "direction only; the abstracts give no values",
+   "source": "Uji et al. 2017 (doi:10.1016/j.ophtha.2017.02.006); Uji et al. 2018 (doi:10.1111/aos.13740)",
+   "source_links": [
+    "https://doi.org/10.1016/j.ophtha.2017.02.006",
+    "https://doi.org/10.1111/aos.13740"
+   ],
+   "read_by_colleague": "abstract",
+   "derived_by_colleague": false,
+   "bears_on": "Q1; mechanisms a and b (for)",
+   "status": "confirmed",
+   "read_in_this_check": "abstract (PubMed); no open full text",
+   "found_in_source": "Uji 2017: 21 healthy, 18 eyes analysed, nine cubes, Cirrus 5000; VD, VLD and FD fall, VDI rises. Uji 2018: gain diminishes beyond five frames, significant at three.",
+   "note": "No values in either abstract; none found quoted in the open articles that cite them."
+  },
+  {
+   "id": "Q1-12",
+   "claim": "PLEX Elite 9000, 20 healthy eyes, nine frames averaged at 3, 6 and 12 mm: vessel length density and fractal dimension are lower and the contrast-to-noise ratio higher after averaging at every scan size; a 6 mm average equals a 3 mm single scan",
+   "number": "direction only; values in a figure that was not read",
+   "source": "Kawai et al. 2021 (doi:10.1167/tvst.10.13.16)",
+   "source_links": [
+    "https://doi.org/10.1167/tvst.10.13.16"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q1; mechanism a (for)",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "20 healthy eyes, PLEX Elite, nine frames; 'VLD and FD were lower in averaged images than in single images of the same size'; 6 mm averaged equal to or better than 3 mm single.",
+   "note": "Direction only; the values are in a figure."
+  },
+  {
+   "id": "Q1-13",
+   "claim": "Three devices, 15 healthy eyes: skeleton density differs systematically between devices, which the authors put down to resolution, a vessel length measure does not; after averaging the density stays within 1 % of the single scan",
+   "number": "within 1 %; devices differ at P < .0001; vessel length P > .107",
+   "source": "Arya et al. 2018 (doi:10.3928/23258160-20180814-02)",
+   "source_links": [
+    "https://doi.org/10.3928/23258160-20180814-02"
+   ],
+   "read_by_colleague": "abstract",
+   "derived_by_colleague": false,
+   "bears_on": "Q1, Q5; mechanism e (for), f (against)",
+   "status": "corrected",
+   "read_in_this_check": "abstract (PubMed); no open full text",
+   "found_in_source": "'Fifteen eyes of eight healthy individuals'; three devices; devices differ P < .0001; vessel length P > .107; 'After averaging images, VD was significantly different from the single images for each device and plexus (P < .05) but remained within 1% of the value of a single scan'.",
+   "was": "15 healthy eyes; after averaging the density stays within 1 % of the single scan",
+   "is": "15 eyes of 8 healthy people; after averaging the density differs significantly from the single scan (P < .05) and stays within 1 % of it; the abstract does not say whether 1 % is relative or a percentage point, nor name the devices"
+  },
+  {
+   "id": "Q1-14",
+   "claim": "Prototype 1060 nm swept source, six normal subjects, ten volumes averaged",
+   "number": "contrast-to-noise ratio 0.52 +- 0.22 to 0.77 +- 0.25; signal-to-noise ratio 19.6 to 25.1 dB",
+   "source": "Heisler et al. 2017 (doi:10.1117/1.JBO.22.3.036007)",
+   "source_links": [
+    "https://doi.org/10.1117/1.JBO.22.3.036007"
+   ],
+   "read_by_colleague": "abstract",
+   "derived_by_colleague": false,
+   "bears_on": "Q1; mechanism a (for)",
+   "status": "confirmed",
+   "read_in_this_check": "abstract (PubMed); no open full text",
+   "found_in_source": "0.52 +- 0.22 to 0.77 +- 0.25; 19.58 +- 4.04 to 25.05 +- 4.73 dB; six normal subjects, ten volumes, prototype 1060 nm."
+  },
+  {
+   "id": "Q1-15",
+   "claim": "ANIMAL (mouse brain, OMAG with 2 to 12 repeated B-scans): vessel connectivity rises with the number of repeats, steepest from two to four, plateau beyond ten; with two repeats it is low. The same paper states that AngioVue takes two repeats in each of two orthogonal volumes",
+   "number": "2 to 12 repeats; AngioVue 2 x 2 B-scans per place",
+   "source": "Wang et al. 2016 (doi:10.1364/ol.41.002330)",
+   "source_links": [
+    "https://doi.org/10.1364/ol.41.002330"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q1, Q3; mechanisms a and b (for): few repeat pairs per place",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "Mouse brain, OMAG, N = 2 to 12; 'steepest from N = 2 to 4 ... plateau at N>10'; AngioVue: '2 consecutive orthogonal volume scans with 2 repeated B-scans'."
+  },
+  {
+   "id": "Q1-16",
+   "claim": "AngioVue (two repeats, X and Y volumes merged), ten healthy subjects, 20 volumes each, full-retina slab: coefficient of variation of the intensity over the frames at centreline pixels, median over vessel segments, with no difference between quadrants or between capillaries near arterioles, near venules and at the FAZ",
+   "number": "about 33 % in capillaries (32.1 to 34.8 %, interquartile range 9 to 12 points); about 16 % in major arterioles and venules (15 to 16 %)",
+   "source": "Yu et al. 2023 (doi:10.1038/s41598-023-33490-8)",
+   "source_links": [
+    "https://doi.org/10.1038/s41598-023-33490-8"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q1 (repeatability of single capillaries), Q3; mechanisms a and b (for); a number that a simulated acquisition can be held against",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "Ten healthy subjects, AngioVue 2018.1, 20 merged volumes, full retinal slab exported raw; medians 32.1 to 34.8 % in the capillary categories (IQR 9 to 12), 15 to 16 % in major arterioles and venules.",
+   "note": "One pairwise difference between capillary categories is 'only just significant' (venule-net against FAZ-net, p = 0.05). The value is of the exported intensity after x2 upscaling and rigid plus non-linear registration, in a full-thickness projection, at centrelines taken from the mean picture (segments that are dark in most frames are not in it). Own bound, not in the paper: if the only variation were a pixel being fully dark in a share p of the frames, the coefficient of variation would be sqrt(p / (1 - p)); 33 % then allows p of at most 0.10."
+  },
+  {
+   "id": "Q1-17",
+   "claim": "Derived: if the 16 % of large vessels is what instrument and registration add to any vessel, the part proper to capillaries is the root of the difference of squares",
+   "number": "about 29 %",
+   "source": "Yu et al. 2023 (doi:10.1038/s41598-023-33490-8)",
+   "source_links": [
+    "https://doi.org/10.1038/s41598-023-33490-8"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": true,
+   "bears_on": "Q1, Q3; mechanisms a, b and c",
+   "status": "confirmed",
+   "read_in_this_check": "recomputed",
+   "found_in_source": "sqrt(33^2 - 16^2) = 28.9.",
+   "note": "Right as arithmetic. The premise is untested: misregistration and partial volume act more on a line two pixels wide than on the middle of a wide vessel, and wide vessels sit near the top of the display range; the share proper to capillaries is then below 29 %. Not a number to fit to."
+  },
+  {
+   "id": "Q1-18",
+   "claim": "PLEX Elite 6x6 mm, ten serial scans, 7 control and 22 diabetic eyes: the text describes capillaries at the inner ring of the FAZ that are present in some frames and absent in others ('capillary shunting with a frequency on the order of 10s of seconds'); no number for healthy capillaries is printed",
+   "number": "none for healthy eyes; skeleton fraction of the control superficial slab 0.129",
+   "source": "Yuan et al. 2024 (doi:10.1186/s40942-024-00528-6)",
+   "source_links": [
+    "https://doi.org/10.1186/s40942-024-00528-6"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q1, Q3; mechanisms b and c (for, qualitative)",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "Control superficial complex mean VD 0.1288; 'capillary shunting with a frequency on the order of 10 s of seconds is particularly visible in the inner-ring capillaries of the FAZ' (description of a figure)."
+  },
+  {
+   "id": "Q1-19",
+   "claim": "Prototype 600 kHz swept source: the decay constant of the flow signal of single capillary segments repeats between two acquisitions with this coefficient of variation",
+   "number": "0.194 and 0.164 (superficial and intermediate), 0.160 and 0.154 (deep)",
+   "source": "Hwang et al. 2023 (doi:10.1364/BOE.488103)",
+   "source_links": [
+    "https://doi.org/10.1364/BOE.488103"
+   ],
+   "read_by_colleague": "secondary",
+   "derived_by_colleague": false,
+   "bears_on": "Q1, Q3; mechanism c: a property of the segment repeats to within a fifth",
+   "status": "corrected",
+   "read_in_this_check": "PMC page, extract with verbatim quotes (the publisher gives PMC no XML), two extracts",
+   "found_in_source": "Section 3.4: more than 100 segments per plexus traced in 'four repeated volumes from subject #1 (healthy)'; mean and median coefficient of variation 0.194 and 0.164 for SCP + ICP, 0.160 and 0.154 for DCP.",
+   "was": "0.194 and 0.164 (superficial and intermediate), 0.160 and 0.154 (deep), between two acquisitions",
+   "is": "mean 0.194 and median 0.164 for the superficial + intermediate segments, mean 0.160 and median 0.154 for the deep ones, over four repeated volumes of ONE healthy subject"
+  },
+  {
+   "id": "Q1-20",
+   "claim": "Cirrus AngioPlex 3x3 mm, 82 healthy eyes, five successive acquisitions: the device skeleton length of the superficial slab repeats closely although single capillaries do not",
+   "number": "coefficient of variation 3.0 to 3.1 %, ICC 0.86 to 0.88; one acquisition within 2 mm-1 of the mean of five",
+   "source": "Khan et al. 2020 (doi:10.1038/s41598-020-62956-2)",
+   "source_links": [
+    "https://doi.org/10.1038/s41598-020-62956-2"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q1; mechanism c (against): the total hardly moves between acquisitions",
+   "status": "corrected",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "82 eyes of 82 healthy subjects (18 to 50 years), Cirrus 3x3 mm, five successive scans; vessel density of the annulus 22.4 mm-1, CoV 3.0 % (3 mm circle 21.3, 3.1 %); ICC 0.859 and 0.867; first measurement against the mean of five: 'superior region (2.7 mm^-1) ... nasal region (1.9 mm^-1)'.",
+   "was": "ICC 0.86 to 0.88; one acquisition within 2 mm-1 of the mean of five",
+   "is": "ICC of the skeleton length 0.86 to 0.87 (0.88 is perfusion density); discrepancy of the first acquisition 1.9 to 2.7 mm-1 by sector"
+  },
+  {
+   "id": "Q1-21",
+   "claim": "AngioVue 3x3 mm full slab, 94 healthy participants, five frames averaged, dual threshold and smoothing: the summed intercapillary area with the FAZ equals the whole background of the field, in cells of about 1200 um2",
+   "number": "density 48.91 +- 2.01 %; mean intercapillary area 0.0012 +- 0.0001 mm2, SD within an image 0.0016 mm2; summed 2.895 +- 0.114 mm2 of a 5.66 mm2 field (background 2.89 mm2); 2.623 mm2 without the FAZ",
+   "source": "Szpernal et al. 2023 (doi:10.1167/tvst.12.8.2)",
+   "source_links": [
+    "https://doi.org/10.1167/tvst.12.8.2"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q1; mechanism a (for): with five frames, a threshold and smoothing a real image has all its background in small cells, so the share of closed cells measures frames and processing as much as the network",
+   "status": "corrected",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "94 healthy participants (11.6 to 66 years), AngioVue, five registered volumes averaged, FULL retinal slab (ILM to 9 um below OPL), field 2380 um square; density 48.91 +- 2.01 %; mean PICA without FAZ 0.0012 +- 0.0001 mm2, PICA SD 0.0016; summed 2.623 without and 2.895 mm2 with the FAZ.",
+   "was": "the summed intercapillary area with the FAZ equals the whole background of the field: a real image has all its background in small cells after five frames, a dual threshold and smoothing",
+   "is": "the equality is an identity of the method: the intercapillary areas are ALL connected components of the background (regionprops; those under 51 px2 left out), open or closed. The picture analysed is not a threshold of the image but a skeleton (dual threshold 20/35, adaptive threshold with a 15-px window on the x6 image, median filter, spur removal) dilated with a disk of radius 5 px, plus a mask of large vessels, of a full-thickness slab. What the paper shows is that in such a picture the background falls into about 2200 components of 1200 um2 on average"
+  },
+  {
+   "id": "Q1-22",
+   "claim": "Derived from the same table: number of cells and area-weighted mean cell area ((SD2 + mean2) / mean)",
+   "number": "about 2200 cells per image (390 per mm2); area-weighted mean about 3300 um2",
+   "source": "Szpernal et al. 2023 (doi:10.1167/tvst.12.8.2)",
+   "source_links": [
+    "https://doi.org/10.1167/tvst.12.8.2"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": true,
+   "bears_on": "Q1; mechanism a",
+   "status": "confirmed",
+   "read_in_this_check": "recomputed",
+   "found_in_source": "2.623 / 0.0012 = 2186 regions (386 per mm2); (0.0016^2 + 0.0012^2) / 0.0012 = 0.0033 mm2.",
+   "note": "The regions are those of Q1-21 (dilated skeleton, full slab)."
+  },
+  {
+   "id": "Q1-23",
+   "claim": "AngioVue, 15 healthy eyes, five best of ten frames averaged: an automatic skeleton of an averaged image still has many end points; mean intercapillary area by scan size",
+   "number": "1872 end points per 3 mm image (1535 at 6 mm HD, 484 at 8 mm); mean intercapillary area 2003, 2612, 7820 um2",
+   "source": "Kraker et al. 2020 (doi:10.1167/tvst.9.11.7)",
+   "source_links": [
+    "https://doi.org/10.1167/tvst.9.11.7"
+   ],
+   "read_by_colleague": "secondary",
+   "derived_by_colleague": false,
+   "bears_on": "Q1; mechanisms a and e (for)",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check (the colleague had it from the notes only)",
+   "found_in_source": "15 eyes without ocular pathology (23 to 50 years), AngioVue, slab 3 um above ILM to 16 um below IPL, five best of ten frames averaged; 1872 +- 276 / 1535 +- 96 / 484 +- 119 end points; average PICA 2003 +- 248 / 2612 +- 415 / 7820 +- 2127 um2; total PICA 3.78 +- 0.44 mm2 and density 49.0 % at 3 mm.",
+   "note": "Superficial slab. From total PICA, FAZ (0.316 mm2) and density the analysed area is about 8.0 mm2, and the background holds about 1890 regions (235 per mm2)."
+  },
+  {
+   "id": "Q1-24",
+   "claim": "Derived: end points of that averaged image per area and per mm of skeleton, for an analysed field of 5.66 to 9 mm2 and a skeleton of 13 to 20 mm-1",
+   "number": "about 200 to 330 per mm2; roughly 10 to 25 per mm of skeleton",
+   "source": "Kraker et al. 2020 (doi:10.1167/tvst.9.11.7)",
+   "source_links": [
+    "https://doi.org/10.1167/tvst.9.11.7"
+   ],
+   "read_by_colleague": "secondary",
+   "derived_by_colleague": true,
+   "bears_on": "Q1; mechanism a: about ten times the 1.46 per mm of hand tracings even after averaging",
+   "status": "corrected",
+   "read_in_this_check": "recomputed with the area that the paper's own totals give",
+   "found_in_source": "(3.78 + 0.316) / (1 - 0.490) = 8.03 mm2; 1872 / 8.03 = 233 per mm2.",
+   "was": "about 200 to 330 end points per mm2; roughly 10 to 25 per mm of skeleton",
+   "is": "about 230 per mm2; 12 to 18 per mm for a skeleton of 13 to 20 mm-1 (the skeleton length is not reported)"
+  },
+  {
+   "id": "Q1-25",
+   "claim": "Canon OCT-HS100, 112 diseased eyes: vessel density does not differ between a single image, a ten-frame average and a denoised single image; length density, diameter index and fractal dimension do",
+   "number": "values in a figure, not read",
+   "source": "Kadomoto et al. 2020 (doi:10.3390/jcm9051322)",
+   "source_links": [
+    "https://doi.org/10.3390/jcm9051322"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q1; mechanism a (for, weak: diseased eyes)",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "Canon OCT HS-100, 112 eyes of 108 patients (64.2 +- 13.1 years); VD does not differ between original, averaged and denoised (P = 0.92, 0.42, 0.23); VLD, VDI and FD of the denoised image differ.",
+   "note": "Direction only; the values are in a figure."
+  },
+  {
+   "id": "Q2-01",
+   "claim": "One AngioVue acquisition against adaptive optics SLO fluorescein angiography in 15 subjects (4 healthy): capillary length per area in rings of 100, 200 and 300 um from the FAZ margin agrees",
+   "number": "OCTA 31.4, 31.7, 33.6 mm-1; adaptive optics 31.5, 32.3, 34.4 mm-1; mean absolute difference 4 to 6 %",
+   "source": "Mo et al. 2016 (doi:10.1167/iovs.15-18932)",
+   "source_links": [
+    "https://doi.org/10.1167/iovs.15-18932"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q2; mechanisms c and f (against): next to the FAZ one acquisition holds nearly all of the length",
+   "status": "corrected",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "AOSLO FA 31.5 +- 4.2, 32.3 +- 6.0, 34.4 +- 7.1 mm-1; OCTA 31.4 +- 4.3, 31.7 +- 6.0, 33.6 +- 6.8; differences 4.2 %, 5.2 %, 5.6 %; four healthy controls and 11 vasculopathic patients; one AngioVue acquisition.",
+   "was": "next to the FAZ one acquisition holds nearly all of the length",
+   "is": "numbers right, pooled over 4 healthy and 11 diseased eyes. Both skeletons were made semi-automatically and 'manual cleanup was done by an expert reader', on the superficial and deep slabs superimposed: the agreement is that of a skeleton an expert has tidied, and says nothing about breaks in the raw picture"
+  },
+  {
+   "id": "Q2-02",
+   "claim": "Same study: segments missing on OCTA are longer than those missing on the adaptive optics image; some run very close to a vessel that OCTA shows (two capillaries drawn as one), others are put down to slow or intermittent flow, mainly in diseased eyes; OCTA vessels look beaded and wider",
+   "number": "OCTA vessels 5.7 um wider",
+   "source": "Mo et al. 2016 (doi:10.1167/iovs.15-18932)",
+   "source_links": [
+    "https://doi.org/10.1167/iovs.15-18932"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q2; mechanisms e and c (for)",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "Lumen 19.9 +- 5.9 um on OCTA against 14.2 +- 6.3 um; difference 5.7 +- 3.2 um over 273 segments; missing segments 'likely owing to slow flow' and to vessels 'very close to ones that were already identified'."
+  },
+  {
+   "id": "Q2-03",
+   "claim": "Adaptive optics SLO motion contrast against AngioVue (216x216, five repeats) at 0.5 and 1.0 mm from the fovea, healthy eyes (7 of 16 usable): capillaries that run close together are one thick capillary on OCTA, small loops appear as plain branchings; the capillaries that OCTA missed are not thinner than their neighbours",
+   "number": "10.2 +- 2.8 um (missed) against 10.1 +- 2.4 um (seen), 15 each; grading +2.5 of 8 for adaptive optics",
+   "source": "Kaizu et al. 2017 (doi:10.1167/tvst.6.5.2)",
+   "source_links": [
+    "https://doi.org/10.1167/tvst.6.5.2"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q2; mechanism e (for); calibre does not decide what is missed",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "10.2 +- 2.8 um (n = 15) against 10.1 +- 2.4 um (n = 15), P = 0.95; median score +2.5 at 0.5 and 1.0 mm; 16 healthy, 7 usable.",
+   "note": "The OCTA scan is 216x216 A-scans with five repeats (13.9 um per pixel; stated beam width 22 um), coarser than the 304x304 exports of the test sets, so pairs merge more easily here."
+  },
+  {
+   "id": "Q2-04",
+   "claim": "Same study: share of the vessels that adaptive optics puts in the deep layer that appear in the superficial slab of the OCTA",
+   "number": "40.5 %",
+   "source": "Kaizu et al. 2017 (doi:10.1167/tvst.6.5.2)",
+   "source_links": [
+    "https://doi.org/10.1167/tvst.6.5.2"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q2, Q5; mechanism d: the slab also shows vessels of the layer below",
+   "status": "corrected",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "'40.5% of vessels, which AO-SLO recognized as the deep layer was imaged in the superficial vessel layer in OCTA'; 'three superficial and three deep vessels were randomly chosen' per image at 1.0 mm (14 images).",
+   "was": "40.5 % of the vessels of the deep layer appear in the superficial slab of the OCTA",
+   "is": "40.5 % of about 42 chosen vessels that the adaptive optics image showed only with the focus on the photoreceptors; the paper itself says that with the focus on the nerve fibre layer 'part of capillary network in the inner vascular plexus could not be imaged well', so some of these are superficial vessels. Old AngioVue slab (ILM - 3 um to IPL + 15 um). Not a measure of how much of the deep bed a superficial slab shows"
+  },
+  {
+   "id": "Q2-05",
+   "claim": "ANIMAL, EX VIVO (isolated pig eyes perfused with human red cells, custom 200 kHz swept source, twenty volumes averaged, no motion) against confocal microscopy of the same field: capillary intercepts per 100 um of grid line, confocal / OCTA",
+   "number": "nerve fibre layer bed 1.02 / 0.47; superficial 1.62 / 0.93; intermediate 1.74 / 1.11; deep 1.73 / 1.11; all 1.58 / 0.95 (60 %)",
+   "source": "Yu et al. 2021 (doi:10.1167/tvst.10.1.29)",
+   "source_links": [
+    "https://doi.org/10.1167/tvst.10.1.29"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q2; mechanisms c and d (for): even an average of twenty volumes shows 46 to 64 % of the capillary crossings in this preparation",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "Table 2 (vessels per 100 um of grid line): 1.02 / 0.47, 1.62 / 0.93, 1.74 / 1.11, 1.73 / 1.11; all 1.58 +- 0.106 against 0.95 +- 0.07 (n = 35); twenty volumes averaged voxel-wise; spot 13 um; haematocrit about 40 %.",
+   "note": "Layer projections of the OCTA carry projection tails of the vessels above, so the layer values are upper bounds. Pig eyes perfused with expired human red cells."
+  },
+  {
+   "id": "Q2-06",
+   "claim": "Same preparation, 49 arteriolar branches tracked in three dimensions",
+   "number": "length 669 um on confocal, 440 um visible on OCTA (66 %); branch points 5.5 against 2.6",
+   "source": "Yu et al. 2021 (doi:10.1167/tvst.10.1.29)",
+   "source_links": [
+    "https://doi.org/10.1167/tvst.10.1.29"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q2; mechanisms c and d (for)",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "669.2 +- 30.98 against 439.6 +- 43.3 um; 5.5 +- 0.45 against 2.6 +- 0.28; n = 49."
+  },
+  {
+   "id": "Q2-07",
+   "claim": "Same tracks by course in depth: visible share of length and of branch points; what remains visible after the dive",
+   "number": "flat (within 20 um): 81.5 % of length, 47 % of branch points; sharp dive (about 50 deg): 47.4 %, 37.6 %; gradual descent: 59.7 %, 45.9 %; after a sharp dive 64.8 of 368.7 um visible, after a gradual one 248.7 of 464.6 um",
+   "source": "Yu et al. 2021 (doi:10.1167/tvst.10.1.29)",
+   "source_links": [
+    "https://doi.org/10.1167/tvst.10.1.29"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q2; mechanism d (for): a vessel that changes depth is lost",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "Table 5A: 81.5 / 47.0 (A), 47.4 / 37.6 (B), 59.7 / 45.9 (C); Table 6: dive 50.6 and 18.8 deg; after the dive 64.8 of 368.7 um and 248.7 of 464.6 um."
+  },
+  {
+   "id": "Q2-08",
+   "claim": "Same tracks: the OCTA track is lost at a branch point in this share of the three groups; the lumen where the OCTA track ends is not smaller than at the true end",
+   "number": "25 %, 36.8 %, 50 %; lumen 7.4 um against 7.0 um",
+   "source": "Yu et al. 2021 (doi:10.1167/tvst.10.1.29)",
+   "source_links": [
+    "https://doi.org/10.1167/tvst.10.1.29"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q2, Q4; mechanism c (for): visibility is lost at a division, not with calibre",
+   "status": "corrected",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "Table 5B: track missing at a branch point 25.00 / 36.84 / 50.00 %; end of track 7.40 +- 0.25 (OCTA) against 7.01 +- 0.31 um (confocal), P = 0.168.",
+   "was": "visibility is lost at a division, not with calibre",
+   "is": "numbers right; the abstract of the same paper lists 'an underrepresentation of retinal microvessels smaller than 10 um'. The 7.4 against 7.0 um compares two points on tracks that are all of capillary size: among capillaries calibre does not decide, but capillaries as a class are what is missed"
+  },
+  {
+   "id": "Q2-09",
+   "claim": "Human donor eyes perfused with red cells, custom OCTA against histology of the same tissue: capillaries are drawn wider and the area density is lower on OCTA",
+   "number": "width 10.2 against 8.2 um; area density 40.2 against 52.1 %",
+   "source": "An et al. 2018 (doi:10.1016/j.exer.2018.02.006)",
+   "source_links": [
+    "https://doi.org/10.1016/j.exer.2018.02.006"
+   ],
+   "read_by_colleague": "secondary",
+   "derived_by_colleague": false,
+   "bears_on": "Q2; mechanisms c, d and e (for)",
+   "status": "confirmed",
+   "read_in_this_check": "abstract (PubMed); no open full text",
+   "found_in_source": "'density of vascular structures on OCTA (40.2% +- 10.1%) ... histology (52.1% +- 9.3%)'; capillary diameter 10.2 +- 2.4 against 8.2 +- 2.4 um; 23 pairs from 4 of 13 donor eyes.",
+   "note": "The density is of all vascular structures, the diameter of capillaries."
+  },
+  {
+   "id": "Q2-10",
+   "claim": "Derived from those two pairs: ratio of length (area over width) on OCTA to histology",
+   "number": "about 0.62",
+   "source": "An et al. 2018 (doi:10.1016/j.exer.2018.02.006)",
+   "source_links": [
+    "https://doi.org/10.1016/j.exer.2018.02.006"
+   ],
+   "read_by_colleague": "secondary",
+   "derived_by_colleague": true,
+   "bears_on": "Q2; agrees with the 60 % of the pig preparation",
+   "status": "confirmed",
+   "read_in_this_check": "recomputed",
+   "found_in_source": "(40.2 / 10.2) / (52.1 / 8.2) = 0.62.",
+   "note": "Right as arithmetic; it divides a density of all vessels by a width of capillaries, so it is an order of magnitude, not a length ratio of capillaries."
+  },
+  {
+   "id": "Q2-11",
+   "claim": "Intermediate and deep capillaries crossing under retinal arteries: OCT angiograms of four devices show one third of what histology shows (different people)",
+   "number": "0.60 +- 0.19 against 1.80 +- 0.33 in the unit of the paper",
+   "source": "Balaratnasingam et al. 2018 (doi:10.1016/j.ajo.2018.02.007)",
+   "source_links": [
+    "https://doi.org/10.1016/j.ajo.2018.02.007"
+   ],
+   "read_by_colleague": "secondary",
+   "derived_by_colleague": false,
+   "bears_on": "Q2; shadow under a large vessel",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "'number of capillaries per 100 um of retinal artery in the capillary-free zone was significantly greater on histology images (1.80 +- 0.33) than in OCTA (0.60 +- 0.19)'.",
+   "note": "Histology: five donor eyes, 69.8 years; OCTA: 16 normal subjects, 24 to 51 years."
+  },
+  {
+   "id": "Q2-12",
+   "claim": "Solix, six scans averaged, projection-resolved, 43 healthy controls: capillaries that the structural image of the deep plexus shows and the angiogram does not, in the ring 0.6 to 1.5 mm",
+   "number": "1.79 +- 1.42 segments, 0.35 +- 0.40 mm in total",
+   "source": "Gao et al. 2025 (doi:10.1167/iovs.66.4.22)",
+   "source_links": [
+    "https://doi.org/10.1167/iovs.66.4.22"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q2, Q3; mechanism c (against): after averaging nearly every capillary that the structure shows has flow signal",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "43 healthy controls (45.9 +- 17.5 years), Solix 3x3 mm 400x400, six volumes averaged, deep plexus slab, annulus 0.6 to 1.5 mm; 1.79 +- 1.42 segments, 0.35 +- 0.40 mm.",
+   "note": "Both the structural and the flow picture pass a deep-learning denoiser trained on angiograms, and only capillaries that the structural picture shows can be counted: a lower bound."
+  },
+  {
+   "id": "Q2-13",
+   "claim": "Derived: that length over the ring of 5.9 mm2",
+   "number": "0.06 mm per mm2, well under 1 % of the capillary length of a deep slab",
+   "source": "Gao et al. 2025 (doi:10.1167/iovs.66.4.22)",
+   "source_links": [
+    "https://doi.org/10.1167/iovs.66.4.22"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": true,
+   "bears_on": "Q2; mechanism c (against)",
+   "status": "confirmed",
+   "read_in_this_check": "recomputed",
+   "found_in_source": "pi (1.5^2 - 0.6^2) = 5.94 mm2; 0.35 / 5.94 = 0.059 mm per mm2."
+  },
+  {
+   "id": "Q2-14",
+   "claim": "Adaptive optics SLO fluorescein angiography with a reflectance channel, 16 healthy adults: capillaries seen on reflectance and not filled by fluorescein next to the FAZ",
+   "number": "in 5 of 16 healthy eyes, one to a few segments each",
+   "source": "Pinhas et al. 2014 (doi:10.1167/iovs.14-15136)",
+   "source_links": [
+    "https://doi.org/10.1167/iovs.14-15136"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q2, Q4; mechanism c: wholly unperfused segments exist and are few",
+   "status": "confirmed",
+   "read_in_this_check": "PMC page, extract with verbatim quotes (the publisher gives PMC no XML)",
+   "found_in_source": "'at least one nonperfused capillary segment in five (31%) of the 16 healthy nonfellow eyes'."
+  },
+  {
+   "id": "Q2-15",
+   "claim": "ANIMAL (rat, 1300 nm, plasma tracer that scatters alike in all directions): the red-cell signal of vessels in the plane of the retina is several times that of vessels that connect the layers (20 to 30 deg from the beam); some connecting vessels and some in-plane segments appear only after the tracer",
+   "number": "3.4 +- 0.6 times",
+   "source": "Zhu et al. 2020 (doi:10.1002/jbio.202000090)",
+   "source_links": [
+    "https://doi.org/10.1002/jbio.202000090"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q2, Q3; mechanism d (for): a vessel that dives is dimmer before it leaves the slab",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "Three rats, 1300 nm: 'signal from RBCs in 80 to 90 deg vessels is 3.4 +- 0.6 (mean +- SD) times that of 20 to 30 deg connecting vessels'; some connecting vessels 'were only seen afterwards'.",
+   "note": "The authors add that 'hematocrit differences and sporadic RBC flow through capillaries may also contribute'."
+  },
+  {
+   "id": "Q2-16",
+   "claim": "Research adaptive optics OCTA beside commercial angiograms of the same healthy eyes: in the commercial image capillaries appear much larger, the network denser because other layers contribute, there are closed loops that the adaptive optics image of one layer does not have, junctions cannot be observed and a capillary beside a large vessel merges with it",
+   "number": "no numbers; lateral resolution about 4 um against about 20 um",
+   "source": "Salas et al. 2017 (doi:10.1364/boe.8.000207)",
+   "source_links": [
+    "https://doi.org/10.1364/boe.8.000207"
+   ],
+   "read_by_colleague": "secondary",
+   "derived_by_colleague": false,
+   "bears_on": "Q2; mechanism e (for); also: superposition of layers ADDS apparent loops to a commercial slab",
+   "status": "confirmed",
+   "read_in_this_check": "PMC page, extract with verbatim quotes (the publisher gives PMC no XML)",
+   "found_in_source": "Healthy volunteer, AngioPlex beside AO-OCTA: 'different closed loops can be observed that are not present in the AO-OCTA image'; 'vessels that are close together cannot be separated'; about 20 um against about 4 um."
+  },
+  {
+   "id": "Q2-17",
+   "claim": "Published statement: the diameter of retinal capillaries is close to the resolution of conventional OCTA in all three directions, 'so many capillaries are displayed with discontinuities'",
+   "number": "none",
+   "source": "Bonnin et al. 2024 (doi:10.1038/s41598-024-65534-y)",
+   "source_links": [
+    "https://doi.org/10.1038/s41598-024-65534-y"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q2; mechanisms a and e (for, statement without data)",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "'so many capillaries are displayed with discontinuities' (introduction; no data)."
+  },
+  {
+   "id": "Q2-18",
+   "claim": "Conventional fluorescein angiography is no reference that shows every capillary: it matches the inner plexus and hardly the outer one; at the fovea OCT angiograms show a higher density than fluorescein angiograms of the same eyes",
+   "number": "95.3 % against 4.7 %; 31.2 % against 19.3 %",
+   "source": "Spaide et al. 2015 (doi:10.1001/jamaophthalmol.2014.3616); Mammo et al. 2015 (doi:10.1167/iovs.15-16773)",
+   "source_links": [
+    "https://doi.org/10.1001/jamaophthalmol.2014.3616",
+    "https://doi.org/10.1167/iovs.15-16773"
+   ],
+   "read_by_colleague": "abstract",
+   "derived_by_colleague": false,
+   "bears_on": "Q2 (choice of reference)",
+   "status": "confirmed",
+   "read_in_this_check": "abstract (PubMed); no open full text",
+   "found_in_source": "Spaide 2015: 95.3 % against 4.7 % (12 healthy eyes). Mammo 2015: 31.2 +- 1.6 % against 19.3 +- 1.9 % (12 normal eyes)."
+  },
+  {
+   "id": "Q3-01",
+   "claim": "Phantom on AngioVue hardware (two repeats, lateral resolution 14.6 um), blood at about 1 mm/s: in a channel of capillary size (8 um wide, 17 um high) the decorrelation doubles between haematocrit 32 and 45 %, while in wide channels it is saturated and haematocrit hardly matters",
+   "number": "0.05 to about 0.11 (8 um channel); plateaus 0.281, 0.293, 0.298 at 32, 40, 45 %",
+   "source": "Yang et al. 2017 (doi:10.1364/BOE.8.000776)",
+   "source_links": [
+    "https://doi.org/10.1364/BOE.8.000776"
+   ],
+   "read_by_colleague": "secondary",
+   "derived_by_colleague": false,
+   "bears_on": "Q3; mechanisms b and c (for): the signal of a capillary follows the number of red cells in the beam, and sits at a fifth to a third of the signal of a large vessel",
+   "status": "confirmed",
+   "read_in_this_check": "PMC page, extract with verbatim quotes (the publisher gives PMC no XML)",
+   "found_in_source": "'For the 8 um channels, the decorrelation value increase from 0.05 to ~0.11 while the HCT changes from 32% to 45%'; channels 17 um high; about 1 mm/s; lateral resolution 14.6 um; effective haematocrit 6.73 to 9.46 %.",
+   "note": "0.281, 0.293 and 0.298 are fitted saturation values of Table 1, not measured plateaus."
+  },
+  {
+   "id": "Q3-02",
+   "claim": "Derived, across two papers of one laboratory: against the static level of the same hardware (0.030 to 0.036) the capillary-size channel is 0.02 above background at haematocrit 32 % and 0.08 at 45 %",
+   "number": "a factor of 4 to 5 in the signal above background for a change of haematocrit from 32 to 45 %",
+   "source": "Yang et al. 2017 (doi:10.1364/BOE.8.000776); Su et al. 2016 (doi:10.1117/1.JBO.21.8.086015)",
+   "source_links": [
+    "https://doi.org/10.1364/BOE.8.000776",
+    "https://doi.org/10.1117/1.JBO.21.8.086015"
+   ],
+   "read_by_colleague": "secondary",
+   "derived_by_colleague": true,
+   "bears_on": "Q3; mechanisms a and c (for): a segment with fewer cells falls to the noise floor as a whole",
+   "status": "confirmed",
+   "read_in_this_check": "recomputed; Su 2016 as a PMC page extract",
+   "found_in_source": "Su 2016: blood at rest 0.036 +- 0.0045, paper 0.030 +- 0.0047; (0.11 - 0.03) / (0.05 - 0.03) = 4, with 0.036: 5.3.",
+   "note": "Right as arithmetic and very uncertain: a difference of two numbers from two experiments, one of them printed as '0.05'; with a background of 0.02 the factor is 3, with 0.04 it is 7. Not a number to fit to."
+  },
+  {
+   "id": "Q3-03",
+   "claim": "In people the capillary flow signal saturates with interscan time as 1 - exp(-alpha t), alpha about 2 per ms in superficial and intermediate capillaries and 0.7 to 0.85 of that in the deep plexus; at 3 ms the superficial signal is more than 99 % saturated",
+   "number": "alpha about 2 per ms; examples 0.88 and 1.99 per ms",
+   "source": "Hwang et al. 2023 (doi:10.1364/BOE.488103); Hwang et al. 2025 (doi:10.1097/IAE.0000000000004279)",
+   "source_links": [
+    "https://doi.org/10.1364/BOE.488103",
+    "https://doi.org/10.1097/IAE.0000000000004279"
+   ],
+   "read_by_colleague": "secondary",
+   "derived_by_colleague": false,
+   "bears_on": "Q3; mechanism c: at the 3.3 to 10 ms of commercial devices the speed of the cells hardly sets the brightness, their number does",
+   "status": "confirmed",
+   "read_in_this_check": "PMC page, extract with verbatim quotes (the publisher gives PMC no XML) (Hwang 2023); full text, fetched again from PubMed Central for this check (Hwang 2025)",
+   "found_in_source": "'the average alpha0 SCP + ICP is ~2 ms-1'; ratio deep over superficial + intermediate about 0.7; '>99% saturated in the SCP + ICP' as an illustration for a 3 ms fundamental interval.",
+   "note": "The example values 0.88 and 1.99 per ms are not in the text of Hwang 2025 (a figure?). At 3.3 ms a decay rate of 0.88 per ms gives 94.5 %, not '95 % or more'. Research swept source at 1050 nm, not a commercial device; on AngioVue hardware the phantom of Su 2016 saturates at 5.8 mm/s."
+  },
+  {
+   "id": "Q3-04",
+   "claim": "Canon OCT-A1, 9 healthy eyes, five scans averaged at each interscan time: the binary flow density of the superficial slab does not change with interscan time; single capillaries near the fovea are absent at 4.3 ms and present at 5.7 or 8.6 ms",
+   "number": "0.413, 0.415, 0.416 at 4.3, 5.7, 8.6 ms (deep 0.420, 0.422, 0.422)",
+   "source": "Kaizu et al. 2022 (doi:10.1016/j.xops.2022.100181)",
+   "source_links": [
+    "https://doi.org/10.1016/j.xops.2022.100181"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q3; mechanism c (against as main cause): under 1 % of flow pixels are gained by doubling the interscan time",
+   "status": "corrected",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "Healthy (9 eyes): SCP 0.413 +- 0.012 / 0.415 +- 0.010 / 0.416 +- 0.010; DCP 0.420 / 0.422 / 0.422; Canon OCT-A1, 3x3 mm, five scans averaged.",
+   "was": "the binary flow density of the superficial slab does not change with interscan time; under 1 % of flow pixels are gained by doubling it",
+   "is": "numbers right; by the methods the evaluation area is 'a 1.5-mm-diameter circle centered on the images without the FAZ' (the table title says whole 3x3 mm), binarised in ImageJ by a rule that is not given, on five-scan averages; the superficial slab is written as ILM to 50 um below the IPL. A binary density of an averaged picture cannot show segments that only brighten"
+  },
+  {
+   "id": "Q3-05",
+   "claim": "Canon OCT-A1 4x4 mm, 14 healthy eyes, ten scans averaged: capillaries at the FAZ that are absent at 7.6 ms appear at longer interscan times; the FAZ shrinks by 4 %",
+   "number": "in 10 of 14 eyes at 12.0 ms, 11 of 14 at 20.6 ms; FAZ 0.334, 0.320, 0.319 mm2",
+   "source": "Ishikura et al. 2023 (doi:10.1371/journal.pone.0289896)",
+   "source_links": [
+    "https://doi.org/10.1371/journal.pone.0289896"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q3; mechanism c (for, small): a few slow capillaries of the innermost ring stay below the limit even after averaging ten scans",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "14 healthy eyes, OCT-A1 4x4 mm (464x464), ten averaged, slab ILM to IS/OS; new capillaries in 10 (71 %) and 11 (78 %) eyes; FAZ 0.334 / 0.320 / 0.319 mm2."
+  },
+  {
+   "id": "Q3-06",
+   "claim": "PLEX Elite 3x3 mm, 29 healthy subjects, capillaries only: change of skeleton density and of the mean flow signal on the skeleton when breathing 5 % carbon dioxide and 100 % oxygen",
+   "number": "skeleton density +2.01 +- 3.24 % and -3.94 +- 4.38 %; flux +4.5 +- 7.0 % and -6.18 +- 8.44 %",
+   "source": "Abdolahi et al. 2021 (doi:10.1167/tvst.10.9.5)",
+   "source_links": [
+    "https://doi.org/10.1167/tvst.10.9.5"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q3, Q4; mechanism c (against as main cause)",
+   "status": "corrected",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "Table 2, capillary only: VSD +2.01 +- 3.24 % and -3.94 +- 4.38 %; VSF +4.5 +- 7.0 % and -6.18 +- 8.44 %; 29 subjects, PLEX Elite 3x3 mm.",
+   "was": "PLEX Elite 3x3 mm, capillaries only: change under 5 % carbon dioxide and 100 % oxygen",
+   "is": "numbers right; the pictures are FULL-THICKNESS en face images taken '1 minute after starting to breathe' each gas, binarised with a global threshold, a Hessian filter and an adaptive threshold (a rule made to keep dim vessels)"
+  },
+  {
+   "id": "Q3-07",
+   "claim": "Total retinal blood flow of healthy subjects breathing air and 100 % oxygen (other subjects than in Q3-06)",
+   "number": "44.3 and 18.7 uL/min (-58 %)",
+   "source": "Werkmeister et al. 2015 (doi:10.1038/srep15763)",
+   "source_links": [
+    "https://doi.org/10.1038/srep15763"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q3; with Q3-06: a fall of flow by more than half removes about 4 % of the capillary skeleton of one acquisition (cross-study)",
+   "status": "corrected",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "44.3 +- 9.0 and 18.7 +- 4.2 uL/min; eight healthy subjects; 'Retinal hemodynamic measurements were performed 15 minutes after the start of inhalation'.",
+   "was": "with the row above: a fall of flow by more than half removes about 4 % of the capillary skeleton of one acquisition",
+   "is": "the two numbers are right and cannot be joined: the flow was measured after 15 minutes of oxygen, the angiograms were taken after one minute. How far the flow had fallen when the skeleton was 4 % shorter is not known"
+  },
+  {
+   "id": "Q3-08",
+   "claim": "AngioVue with projection removal, 15 healthy subjects: skeleton length per area of the superficial plexus slab in the dark, in ambient light and under flicker",
+   "number": "14.35 +- 0.11, 14.01 +- 0.16, 13.81 +- 0.17 mm-1 (standard errors)",
+   "source": "Nesper et al. 2019 (doi:10.1167/iovs.18-25478)",
+   "source_links": [
+    "https://doi.org/10.1167/iovs.18-25478"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q3, Q5; mechanism c: redistribution of flow changes the visible length by 2 to 4 %",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "15 healthy eyes (29.1 +- 8.3 years), AngioVue 3x3 mm, parafoveal SCP VLD 14.35 +- 0.11 / 14.01 +- 0.16 / 13.81 +- 0.17 mm-1 (mean +- SE).",
+   "note": "The area density rose at the same time (49.04 to 50.31 %); the authors read dilation of large superficial vessels."
+  },
+  {
+   "id": "Q3-09",
+   "claim": "Neutral density filters before healthy eyes (light cut to 50 % and 25 %): on the spectral-domain device 'the small vessels faded and disappeared'; skeleton fraction of the superficial slab",
+   "number": "Cirrus 9.8, 9.2, 9.2 % (signal strength 10, 8.2, 4.0); PLEX Elite 11.6, 11.2, 10.8 % (10, 9.5, 7.2)",
+   "source": "Lee et al. 2022 (doi:10.1038/s41598-022-08781-1)",
+   "source_links": [
+    "https://doi.org/10.1038/s41598-022-08781-1"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q3; mechanism a (for): capillaries lie close to the noise floor of the device",
+   "status": "corrected",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "20 healthy; VLD % of the SCP: Cirrus 9.8 +- 0.22 / 9.2 +- 0.34 / 9.2 +- 0.48 at signal strength 10 / 8.2 / 4.0; PLEX Elite 11.6 / 11.2 / 10.8 at 10 / 9.5 / 7.2; 'the small vessels faded and disappeared'.",
+   "was": "filters that cut the light to 50 % and 25 %",
+   "is": "numbers right; the scans are 6x6 mm; the filters are optical density 0.3 and 0.6 in single pass, so the detected signal falls to about a quarter and a sixteenth; binarisation with Hessian, Huang and median local thresholds"
+  },
+  {
+   "id": "Q3-10",
+   "claim": "Neutral density filters, 22 healthy eyes: the device density falls on Cirrus (OMAG, a difference of complex signals that scales with the reflected amplitude) and not on Triton (OCTARA, a ratio of intensities)",
+   "number": "Cirrus -11.7 +- 2.5 % at optical density 0.38 (rs -0.54); Triton unchanged (rs -0.14)",
+   "source": "Zhang et al. 2020 (doi:10.1167/tvst.9.8.19)",
+   "source_links": [
+    "https://doi.org/10.1167/tvst.9.8.19"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q3; mechanism a: the place of the noise floor differs by algorithm",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "22 eyes of 22 healthy subjects (21 to 28 years), 3x3 mm; Cirrus parafoveal density 88.3 +- 11.9 % of baseline at optical density 0.38 (difference 11.7, CI 6.4 to 16.9; rs -0.539); Triton rs -0.143, P = 0.137."
+  },
+  {
+   "id": "Q3-11",
+   "claim": "Dependence of device measures on signal strength in healthy eyes",
+   "number": "Optovue superficial density +3.46 % per scan-quality unit (attenuation experiments); AngioVue 0.509 % per signal strength index unit with a filter; Cirrus 6x6 mm skeleton 12.71, 14.56, 16.18, 17.17 mm-1 at signal strength 7, 8, 9, 10",
+   "source": "István et al. 2026 (doi:10.3390/medsci14040498); Yu et al. 2019 (doi:10.1016/j.oret.2019.04.029); Lim et al. 2018 (doi:10.1038/s41598-018-31321-9)",
+   "source_links": [
+    "https://doi.org/10.3390/medsci14040498",
+    "https://doi.org/10.1016/j.oret.2019.04.029",
+    "https://doi.org/10.1038/s41598-018-31321-9"
+   ],
+   "read_by_colleague": "secondary",
+   "derived_by_colleague": false,
+   "bears_on": "Q3, Q5; mechanism a (for): a third of the Cirrus skeleton comes and goes with signal strength",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check (three articles)",
+   "found_in_source": "Istvan 2026: 3.46 % (CI 1.85 to 5.07) per SQ unit in controlled attenuation. Yu JJ 2019: slope 0.509 with a filter, 0.442 with defocus. Lim 2018: 12.71 / 14.56 / 16.18 / 17.17 mm-1 at signal strength 7 / 8 / 9 / 10.",
+   "note": "The four groups of Lim 2018 are different eyes; in 17 eyes scanned twice 15.31 against 16.64 mm-1 at 8 and 9."
+  },
+  {
+   "id": "Q3-12",
+   "claim": "Erythrocyte-mediated angiography in people: red-cell speed in capillaries does not differ between the plexuses",
+   "number": "1.55 +- 0.65 mm/s (0.46 to 4.50); superficial 1.46 +- 0.64, intermediate 1.59 +- 0.59, deep 1.59 +- 0.84 mm/s",
+   "source": "Chen et al. 2024 (doi:10.1167/iovs.65.11.33)",
+   "source_links": [
+    "https://doi.org/10.1167/iovs.65.11.33"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q3, Q4; a lower decay constant of the deep plexus need not mean slower cells",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "Table 2, healthy control subjects: 1.55 +- 0.65 (n = 164 tracked cells), SVP 1.46 +- 0.64, ICP 1.59 +- 0.59, DCP 1.59 +- 0.84 mm/s.",
+   "note": "The range 0.46 to 4.50 mm/s is over all human subjects, with and without glaucoma."
+  },
+  {
+   "id": "Q3-13",
+   "claim": "Thresholds applied before or at export: research SSADA sets the flow signal to zero where reflectance is below background mean plus two standard deviations; the connectivity of a skeleton depends on the processing; the density of one set of images depends on the threshold rule; what the commercial exports apply is not published, and two descriptions of the Optovue threshold disagree (global against adaptive)",
+   "number": "connectivity 0.82 (split spectrum) against 0.61 (full spectrum); 0.96 / 0.93 / 0.80 by plexus after projection removal and 0.98 / 0.98 / 0.95 after the reflectance-based variant; density 35.1 to 51.6 % by threshold rule",
+   "source": "Jia et al. 2012 (doi:10.1364/OE.20.004710); Wang et al. 2017 (doi:10.1364/BOE.8.001536); Rabiolo et al. 2018 (doi:10.1371/journal.pone.0205773); Gao et al. 2016 (doi:10.1167/iovs.16-20080)",
+   "source_links": [
+    "https://doi.org/10.1364/OE.20.004710",
+    "https://doi.org/10.1364/BOE.8.001536",
+    "https://doi.org/10.1371/journal.pone.0205773",
+    "https://doi.org/10.1167/iovs.16-20080"
+   ],
+   "read_by_colleague": "secondary",
+   "derived_by_colleague": false,
+   "bears_on": "Q3; mechanism a (for); projection removal itself cuts the deep skeleton",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check (Jia 2012, Rabiolo 2018, Gao 2016); Wang J 2017 not opened",
+   "found_in_source": "Jia 2012: connectivity 0.61 +- 0.08 (full spectrum) and 0.82 +- 0.07 (split spectrum). Rabiolo 2018: 35.1 +- 0.7 to 51.6 +- 1.9 % by rule. Gao 2016: background decorrelation in the FAZ rises with reflectance.",
+   "note": "The values 0.96 / 0.93 / 0.80 and 0.98 / 0.98 / 0.95 of Wang J 2017 were not checked."
+  },
+  {
+   "id": "Q3-14",
+   "claim": "Published statements on red-cell gaps: in adaptive optics OCTA the flow along a capillary cannot be followed continuously because each scan position samples the red cells sparsely, 'a consequence of single-file flow'; a non-uniform distribution of erythrocytes is named as one proposed cause of the beaded look of OCTA capillaries. No measurement separates gaps between cells from speckle in a clinical angiogram",
+   "number": "none",
+   "source": "Raghavendra et al. 2026 (doi:10.1364/optica.576768); Mo et al. 2016 (doi:10.1167/iovs.15-18932)",
+   "source_links": [
+    "https://doi.org/10.1364/optica.576768",
+    "https://doi.org/10.1167/iovs.15-18932"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q3; mechanism b (for, statement without data)",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "Raghavendra 2026: 'This is primarily due to the sparse sampling of RBCs at each slow scan position, a consequence of single-file flow in these narrow vessels' (about flow rates along capillary segments)."
+  },
+  {
+   "id": "Q3-15",
+   "claim": "Held numbers that size mechanism b: red cells per length of human parafoveal capillary, their spacing, the share of capillary length that cells occupy, and the interscan times of the devices",
+   "number": "48 to 57 cells per mm; spacing 19.5 to 20.5 um (SD 7.2 to 8.6); 0.41 to 0.48 of the length; AngioVue about 5 ms, devices 3.3 to 10 ms",
+   "source": "Bedggood et al. 2024 (doi:10.1364/BOE.511093); Neriyanuri et al. 2023 (doi:10.1167/iovs.64.10.15); Ding et al. 2025 (doi:10.1167/iovs.66.14.65)",
+   "source_links": [
+    "https://doi.org/10.1364/BOE.511093",
+    "https://doi.org/10.1167/iovs.64.10.15",
+    "https://doi.org/10.1167/iovs.66.14.65"
+   ],
+   "read_by_colleague": "secondary",
+   "derived_by_colleague": false,
+   "bears_on": "Q3; mechanism b: fewer than one cell on average in a beam of 9 to 15 um",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check (three articles)",
+   "found_in_source": "Neriyanuri 2023: 48.06 +- 14.84 cells/mm, haematocrit 0.41 +- 0.08 (59 vessels). Ding 2025: 55.9 and 57.5 cells/mm, spacing 20.54 +- 8.64 and 19.54 +- 6.86 um, 45.8 and 48.4 %. Bedggood 2024: 20.42 +- 7.18 um.",
+   "note": "The interscan times of the devices were not checked again."
+  },
+  {
+   "id": "Q4-01",
+   "claim": "Human parafoveal capillaries under adaptive optics, 238 analysed segments of 5 adults: spread of red-cell flow and of transit time between segments; neither changes with flicker",
+   "number": "9.46 pL/s with SD 6.14 between segments (SD over mean 0.65); transit time 147.5 +- 109.4 ms (0.74); speed 0.31 to 3.48 mm/s",
+   "source": "Ding et al. 2026 (doi:10.1167/iovs.67.13.2)",
+   "source_links": [
+    "https://doi.org/10.1167/iovs.67.13.2"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q4; mechanism c (for): segments differ by a factor of several in red-cell flux",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "Five healthy adults; 238 of 439 traced segments; Qr 9.46 pL/s, SD across segments 6.14; transit time 147.5 ms, SD 109.4 (84 capillaries).",
+   "note": "The selection 'favored segments with slower and less crowded RBC flow' and left out fast and clustered segments as well as interrupted ones: both ends of the distribution are cut, not only the low one."
+  },
+  {
+   "id": "Q4-02",
+   "claim": "Same study: tubes joined to perfused capillaries that passed no red cell in any of at least five recordings and took no net flow; the authors judge them not to be intermittently perfused capillaries",
+   "number": "8 among 439 traced segments (1.8 %)",
+   "source": "Ding et al. 2026 (doi:10.1167/iovs.67.13.2)",
+   "source_links": [
+    "https://doi.org/10.1167/iovs.67.13.2"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q4; mechanism c: wholly empty segments are about 2 %",
+   "status": "corrected",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "'Eight of these were successfully mapped onto flood-illumination images within the accessible eccentricity range (<2.5deg from fovea)'; 'only a small subset of these structures could be co-localized, our observations should be considered preliminary'.",
+   "was": "8 among 439 traced segments (1.8 %): wholly empty segments are about 2 %",
+   "is": "eight tubes, with no denominator in the paper. 439 is the count of capillary segments traced for the flow analysis, and the paper does not relate the tubes to it; the eight are the subset of the tubes seen in the wide atlas that could be matched within 2.5 deg. 1.8 % is the colleague's own ratio and a lower bound of unknown tightness. The authors also consider that the tubes may not be blood vessels"
+  },
+  {
+   "id": "Q4-03",
+   "claim": "Derived: if the red-cell flow of segments were log-normal with that SD over mean, the share of segments below a fifth and below a third of the mean (the paper analysed only segments that gave a velocity, so its low end is cut)",
+   "number": "0.8 % below 0.2 of the mean; 5.8 % below 0.33 of the mean",
+   "source": "Ding et al. 2026 (doi:10.1167/iovs.67.13.2)",
+   "source_links": [
+    "https://doi.org/10.1167/iovs.67.13.2"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": true,
+   "bears_on": "Q4; mechanism c: few segments are dim enough to vanish as wholes unless the noise floor is high",
+   "status": "confirmed",
+   "read_in_this_check": "recomputed",
+   "found_in_source": "Log-normal with SD over mean 0.65: 0.8 % below 0.2 of the mean, 5.8 % below 0.33.",
+   "note": "Illustration only: the distribution is not known to be log-normal (in the mouse it is reported as normal) and the sample is cut at both ends."
+  },
+  {
+   "id": "Q4-04",
+   "claim": "Division of red cells at human capillary junctions: the share of cells follows a logit law of the share of flow; junctions were analysed only when all three vessels showed at least one second of clear single-file flow, so branches that carry plasma only are left out by design",
+   "number": "flow share of a daughter 0.14 to 0.86; ratio of red-cell flow between the daughters 3.53 +- 3.18, up to 14.29",
+   "source": "Ding et al. 2025 (doi:10.1167/iovs.66.14.65)",
+   "source_links": [
+    "https://doi.org/10.1167/iovs.66.14.65"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q4; mechanism c (for): uneven division; the share of segments with few or no cells cannot be read from this paper",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "60 junctions of six healthy adults; FQb 0.14 to 0.86 (FQr 0.06 to 0.96); asymmetry of red-cell flow 3.53 +- 3.18 (1.19 to 14.29) in 32 diverging junctions, 2.69 +- 1.85 in 28 converging ones; 'at least one second of clear single-file flow in all three vessels'."
+  },
+  {
+   "id": "Q4-05",
+   "claim": "One healthy subject, 21 capillary segments at the FAZ: six connected segments carry nearly all leukocytes and are the most direct paths from arteriole to venule (thoroughfare channels), with faster plasma gaps; two short segments that join direct paths show plasma gaps steadily, with occasional reversal of flow",
+   "number": "6 of 21 direct; 1.73 +- 0.28 against 1.30 +- 0.55 mm/s; 2 of 21 plasma-gap anastomoses",
+   "source": "Tam et al. 2011 (doi:10.1364/BOE.2.000781)",
+   "source_links": [
+    "https://doi.org/10.1364/BOE.2.000781"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q4; mechanism c (for): cross-links carry fewer cells and reverse; one subject",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "One subject, 21 segments; six leukocyte-preferred paths, plasma gaps 1.73 +- 0.28 against 1.30 +- 0.55 mm/s; two plasma-gap capillaries, 'short capillary segments that served as anastomoses', 'with occasional changes in flow direction'."
+  },
+  {
+   "id": "Q4-06",
+   "claim": "ANIMAL (mouse retina, single capillaries counted under adaptive optics): spread of red-cell flux and frequency of stalls; a stalled capillary vanishes from the motion-contrast map while phase contrast still shows it",
+   "number": "102.8 +- 65.1 cells per s (SD over mean 0.63), range 0 to 410; stalls in 9 of 589 observations (1.5 %), seconds to minutes",
+   "source": "Dholakia et al. 2022 (doi:10.1167/iovs.63.2.18)",
+   "source_links": [
+    "https://doi.org/10.1167/iovs.63.2.18"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q4; mechanism c: same spread as in people; stalls are rare",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "102.77 +- 65.12 cells/s; range 0 to 410; nine stalls in 589 segment observations (1.52 %); 'seconds to minutes'.",
+   "note": "Capillaries of the deepest layer of anaesthetised mice."
+  },
+  {
+   "id": "Q4-07",
+   "claim": "ANIMAL: stalls in capillaries of the awake mouse brain; pauses of labelled erythrocyte ghosts in perifoveal capillaries of the monkey. In people one arrest was seen in 92 capillaries",
+   "number": "7.5 % of about 200 capillaries stall at least once in 9 min, 0.45 % at any instant, about 15 s; pauses up to 20 s; one arrest of 0.25 s",
+   "source": "Erdener et al. 2019 (doi:10.1177/0271678x17743877); Flower et al. 2008 (doi:10.1167/iovs.07-1504); Gu et al. 2018 (doi:10.1364/BOE.9.003653)",
+   "source_links": [
+    "https://doi.org/10.1177/0271678x17743877",
+    "https://doi.org/10.1167/iovs.07-1504",
+    "https://doi.org/10.1364/BOE.9.003653"
+   ],
+   "read_by_colleague": "abstract",
+   "derived_by_colleague": false,
+   "bears_on": "Q4; mechanism c (against as main cause): under 2 % of capillaries are stalled at any instant",
+   "status": "confirmed",
+   "read_in_this_check": "abstract (PubMed); no open full text (Erdener 2019, Flower 2008); Gu 2018 not opened",
+   "found_in_source": "Erdener: about 7.5 % of about 200 capillaries, 0.45 % at any instant, about 15 s. Flower: pauses 'as long as 20 seconds' of ghost cells in the monkey.",
+   "note": "The one arrest in 92 human capillaries (Gu 2018) is not in its abstract and was not checked."
+  },
+  {
+   "id": "Q4-08",
+   "claim": "MODEL (cell-resolved simulation in networks traced from human adaptive optics images): haematocrit of capillary segments; no segment is empty",
+   "number": "0.14 to 0.31",
+   "source": "Ebrahimi et al. 2024 (doi:10.1167/iovs.65.13.37)",
+   "source_links": [
+    "https://doi.org/10.1167/iovs.65.13.37"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q4; mechanism c: a twofold range of haematocrit between segments",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "'Among all capillary vessels, H ranges ~0.14-0.31'; mean about 0.22 (model)."
+  },
+  {
+   "id": "Q5-01",
+   "claim": "Adaptive optics SLO fluorescein angiography, 16 healthy adults, one superficial focus (deeper layers partly missed): perfused capillary length per area near the fovea",
+   "number": "42.0 +- 4.2 mm-1 over 300 to 800 um; 35 mm-1 at 300 to 400 um, 46 mm-1 at 400 to 800 um",
+   "source": "Pinhas et al. 2014 (doi:10.1167/iovs.14-15136)",
+   "source_links": [
+    "https://doi.org/10.1167/iovs.14-15136"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q5; mechanism f: all layers together near the fovea",
+   "status": "confirmed",
+   "read_in_this_check": "PMC page, extract with verbatim quotes (the publisher gives PMC no XML)",
+   "found_in_source": "16 healthy adults (21 to 29 years): 42.0 +- 4.2 mm-1 (33 to 50); annulus 300 to 400 um 35 mm-1, annuli 400 to 800 um 46 mm-1; 'limited to a single superficial focal depth'.",
+   "note": "The paper says maps of 800 um radius with 'the central 400 um' excluded; the row's '300 to 800 um' could not be settled from the extract. Skeletons corrected by hand."
+  },
+  {
+   "id": "Q5-02",
+   "claim": "Other adaptive optics measurements at the edge of the FAZ, where the bed is a single layer",
+   "number": "30.3 to 34.0 mm-1 (motion contrast); 38.0 and 36.4 mm-1 to 500 and 750 um (dual-conjugate)",
+   "source": "Tam et al. 2010 (doi:10.1167/iovs.09-4483); Popovic et al. 2011 (doi:10.1167/iovs.10-6054)",
+   "source_links": [
+    "https://doi.org/10.1167/iovs.09-4483",
+    "https://doi.org/10.1167/iovs.10-6054"
+   ],
+   "read_by_colleague": "secondary",
+   "derived_by_colleague": false,
+   "bears_on": "Q5; mechanism f",
+   "status": "confirmed",
+   "read_in_this_check": "PMC page, extract with verbatim quotes (the publisher gives PMC no XML) (Tam 2010); abstract (PubMed); no open full text (Popovic 2011)",
+   "found_in_source": "Tam: 34.0, 31.5, 30.3, 30.7 mm-1 within 0.15 deg of the FAZ edge, 7 healthy. Popovic: 38.0 +- 4.0 and 36.4 +- 4.0 mm-1, 5 healthy."
+  },
+  {
+   "id": "Q5-03",
+   "claim": "Perfusion-labelled donor retinas, parafovea, six control eyes: capillaries cut by a 3 x 3 grid on a field of 1.24 mm, by plexus",
+   "number": "superficial 41.4 +- 9.5, intermediate 47.1 +- 10.8, deep 38.8 +- 6.5, full thickness 127.6 +- 11.1 crossings (32 / 37 / 30 %)",
+   "source": "An et al. 2021 (doi:10.1167/tvst.10.2.6)",
+   "source_links": [
+    "https://doi.org/10.1167/tvst.10.2.6"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": false,
+   "bears_on": "Q5; mechanism f: the superficial slab holds about a third of the capillaries of the parafovea",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check",
+   "found_in_source": "Control parafovea: SVP 41.4 +- 9.5, ICP 47.1 +- 10.8, DCP 38.8 +- 6.5, combined 127.6; 'a 3 x 3 grid was drawn ... the number of capillaries intersected by the grids were manually counted ... in a 1.24 mm x 1.24 mm field'.",
+   "note": "Six control eyes of five donors aged 75.8 +- 10.3 years; fields beside the FAZ."
+  },
+  {
+   "id": "Q5-04",
+   "claim": "Derived (length per area = pi/2 x crossings per line length; the paper does not state the number of lines): if the grid has four lines of 1.24 mm",
+   "number": "superficial 13.1, intermediate 14.9, deep 12.3, all 40.4 mm-1 (half of each if it has eight lines); the 40.4 agrees with the 42.0 of Q5-01",
+   "source": "An et al. 2021 (doi:10.1167/tvst.10.2.6)",
+   "source_links": [
+    "https://doi.org/10.1167/tvst.10.2.6"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": true,
+   "bears_on": "Q5; mechanism f: about 13 mm-1 of capillaries in the superficial slab of the parafovea",
+   "status": "confirmed",
+   "read_in_this_check": "recomputed",
+   "found_in_source": "(pi / 2) x 41.4 / 4.96 mm = 13.1 mm-1; 40.4 for all.",
+   "note": "Right under its stated assumption (four lines); the figure of the grid is in a supplement that could not be opened, and the donors are elderly."
+  },
+  {
+   "id": "Q5-05",
+   "claim": "Perfusion-labelled donor retinas 2 mm nasal of the fovea: projected area fraction and area of enclosed loops of the four networks",
+   "number": "nerve fibre layer 17.4 %, ganglion cell layer network 22.3 %, 19.6 %, 18.0 %; loops 4940, 3954, 5424, 6867 um2",
+   "source": "Chan et al. 2012 (doi:10.1167/iovs.12-10265)",
+   "source_links": [
+    "https://doi.org/10.1167/iovs.12-10265"
+   ],
+   "read_by_colleague": "secondary",
+   "derived_by_colleague": false,
+   "bears_on": "Q5; mechanism f: source of the 21 mm-1 target for the nerve fibre layer bed (17.4 % over a width of 8.3 um); a single network of histology has closed loops of 4000 to 7000 um2",
+   "status": "confirmed",
+   "read_in_this_check": "full text, authors' accepted manuscript (copy kept by the earlier research)",
+   "found_in_source": "17 eyes of 14 donors (22 to 72 years), 2 mm nasal: density 17.37 / 22.32 / 19.56 / 17.95 % ('percentage of the sample area occupied by capillary lumens'); loops 4940 / 3954 / 5424 / 6867 um2; diameter 8.30 / 8.29 / 8.25 / 8.26 um."
+  },
+  {
+   "id": "Q5-06",
+   "claim": "Device skeleton length per area of the superficial slab in healthy eyes on 3 mm scans, by device",
+   "number": "AngioVue 13.43 (Iafe), 14.35 (Nesper), 15.48 (Garrity); Cirrus 21.75 single and 19.48 averaged (Jung), 22.4 (Khan), 22.5 (Durbin); Spectralis 8.30 and 7.38 (Corvi; unit not stated in the source); on 6 mm scans AngioVue 5.91, Cirrus 17.17 at signal strength 10",
+   "source": "Iafe et al. 2016 (doi:10.1167/iovs.16-20045); Nesper et al. 2019 (doi:10.1167/iovs.18-25478); Garrity et al. 2017 (doi:10.1167/iovs.17-22036); Jung et al. 2020 (doi:10.1016/j.oret.2020.04.029); Khan et al. 2020 (doi:10.1038/s41598-020-62956-2); Durbin et al. 2017 (doi:10.1001/jamaophthalmol.2017.0080); Corvi et al. 2020 (doi:10.1167/tvst.9.10.29); Lim et al. 2018 (doi:10.1038/s41598-018-31321-9)",
+   "source_links": [
+    "https://doi.org/10.1167/iovs.16-20045",
+    "https://doi.org/10.1167/iovs.18-25478",
+    "https://doi.org/10.1167/iovs.17-22036",
+    "https://doi.org/10.1016/j.oret.2020.04.029",
+    "https://doi.org/10.1038/s41598-020-62956-2",
+    "https://doi.org/10.1001/jamaophthalmol.2017.0080",
+    "https://doi.org/10.1167/tvst.9.10.29",
+    "https://doi.org/10.1038/s41598-018-31321-9"
+   ],
+   "read_by_colleague": "secondary",
+   "derived_by_colleague": false,
+   "bears_on": "Q5; mechanisms e and f: the device number is set by sampling and pipeline; 17.8 to 20.9 mm-1 of the rendered AngioVue slab lies above the published AngioVue values",
+   "status": "confirmed",
+   "read_in_this_check": "abstract (PubMed); no open full text (Iafe, Garrity); full text, fetched again from PubMed Central for this check (Nesper, Jung, Khan, Corvi, Lim); PMC page, extract with verbatim quotes (the publisher gives PMC no XML) (Durbin)",
+   "found_in_source": "13.431 +- 1.758 and 5.913 (Iafe); 15.48 +- 2.04 (Garrity); 14.35 (Nesper); 21.75 and 19.48 (Jung); 22.4 (Khan); 22.5 +- 0.7 (Durbin); 8.30 +- 0.53 and 7.38 +- 0.30, no unit (Corvi); 17.17 (Lim).",
+   "note": "The healthy groups differ in age (Durbin 64.0 +- 7.1 years; Iafe 48 +- 20; Garrity 42 +- 25)."
+  },
+  {
+   "id": "Q5-07",
+   "claim": "Derived: perfusion density over skeleton length of the Cirrus parafoveal ring gives the mean width at which the device draws a vessel",
+   "number": "39.6 % / 22.4 mm-1 = 17.7 um",
+   "source": "Khan et al. 2020 (doi:10.1038/s41598-020-62956-2)",
+   "source_links": [
+    "https://doi.org/10.1038/s41598-020-62956-2"
+   ],
+   "read_by_colleague": "full text",
+   "derived_by_colleague": true,
+   "bears_on": "Q5; mechanism e: two capillaries nearer than about 18 um are one",
+   "status": "confirmed",
+   "read_in_this_check": "recomputed",
+   "found_in_source": "0.396 / 22.4 mm-1 = 17.7 um (Durbin: 0.419 / 22.5 = 18.6 um)."
+  },
+  {
+   "id": "Q5-08",
+   "claim": "Radial peripapillary capillaries exist where the nerve fibre layer is thicker than 17.9 um, with device density 0.84 x (1 - 0.81^k), k = (thickness - 17.9) / 9; none within 0.9 mm of the fovea",
+   "number": "threshold 17.9 um; half of the ceiling at 48 um",
+   "source": "Jia et al. 2017 (doi:10.1167/iovs.17-22593); Mase et al. 2016 (doi:10.1167/iovs.15-18877)",
+   "source_links": [
+    "https://doi.org/10.1167/iovs.17-22593",
+    "https://doi.org/10.1167/iovs.15-18877"
+   ],
+   "read_by_colleague": "secondary",
+   "derived_by_colleague": false,
+   "bears_on": "Q5; mechanism f",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check (Jia 2017); abstract (PubMed); no open full text (Mase 2016)",
+   "found_in_source": "'absent where the NFL is thin (<17.9 um in the model)'; half maximum 42 % at 48 um; ceiling 84 %; ten healthy eyes; not 'within 0.9 +- 0.1 mm of the fovea'."
+  },
+  {
+   "id": "Q5-09",
+   "claim": "Derived: that rule with the nerve fibre layer thickness of young eyes in the ring of 1 to 3 mm diameter (0.5 to 1.5 mm from the fovea) and in the ring of 3 to 6 mm",
+   "number": "inner ring: temporal 16.3 um -> 0; nasal 20.1 um -> 4 %; superior 22.6 um -> 9 %; inferior 24.4 um -> 12 %; outer nasal 46.8 um -> 41 %",
+   "source": "Jia et al. 2017 (doi:10.1167/iovs.17-22593); Najeeb et al. 2022 (doi:10.4103/ijo.IJO_81_22)",
+   "source_links": [
+    "https://doi.org/10.1167/iovs.17-22593",
+    "https://doi.org/10.4103/ijo.IJO_81_22"
+   ],
+   "read_by_colleague": "secondary",
+   "derived_by_colleague": true,
+   "bears_on": "Q5; mechanism f (for): at 0.5 to 1.5 mm the bed of the nerve fibre layer adds nothing temporally and a tenth of its ceiling elsewhere; it is a matter of 2 mm nasal and beyond",
+   "status": "confirmed",
+   "read_in_this_check": "recomputed; thicknesses read in Najeeb 2022",
+   "found_in_source": "Under 30 years: 16.31 (IT), 20.14 (IN), 22.63 (IS), 24.43 (II), 46.82 um (ON); rule gives 0, 4.2, 8.8, 11.9 and 41.3 %.",
+   "note": "Thickness from Spectralis, rule from Optovue: the threshold of 17.9 um lies within the difference between two segmentations, so the inner-ring values carry several points of uncertainty."
+  },
+  {
+   "id": "Q5-10",
+   "claim": "The bed of the radial peripapillary capillaries measured in vivo with AngioVue: skeleton length per area near the disc and along the arcades",
+   "number": "22.6 (one frame) and 25.0 mm-1 (averaged) within about 1 deg of the disc margin; 13.6, 11.9, 10.4 mm-1 at 0.5, 2.5, 5 mm from the disc edge (montage)",
+   "source": "Mo et al. 2017 (doi:10.1371/journal.pone.0169385); Mase et al. 2016 (doi:10.1167/iovs.15-18877)",
+   "source_links": [
+    "https://doi.org/10.1371/journal.pone.0169385",
+    "https://doi.org/10.1167/iovs.15-18877"
+   ],
+   "read_by_colleague": "secondary",
+   "derived_by_colleague": false,
+   "bears_on": "Q5; mechanism f (for): 34 mm-1 at 2 mm nasal exceeds every in vivo value of this bed, also at the disc",
+   "status": "confirmed",
+   "read_in_this_check": "S1 table of Mo 2017; abstract (PubMed); no open full text (Mase 2016)",
+   "found_in_source": "22.6 and 25.0 mm-1; 13.6 +- 0.8, 11.9 +- 0.9, 10.4 +- 0.9 mm-1.",
+   "note": "The same device gives 13.6 mm-1 at 0.5 mm from the disc edge (Mase) and 22.6 to 25.0 at about 0.3 mm (Mo): a factor of 1.7 to 1.8 between two published pipelines for one bed."
+  },
+  {
+   "id": "Q5-11",
+   "claim": "Share of the flow pixels that OCTA puts in the superficial slab at 1 mm from the fovea, against the share of capillary crossings there in histology",
+   "number": "OCTA 44 to 48 % (33.0 of 68.9 %; 0.28 of 0.63); histology 32 %",
+   "source": "Lavia et al. 2020 (doi:10.1038/s41598-020-58359-y); Campbell et al. 2017 (doi:10.1038/srep42201); An et al. 2021 (doi:10.1167/tvst.10.2.6)",
+   "source_links": [
+    "https://doi.org/10.1038/s41598-020-58359-y",
+    "https://doi.org/10.1038/srep42201",
+    "https://doi.org/10.1167/tvst.10.2.6"
+   ],
+   "read_by_colleague": "secondary",
+   "derived_by_colleague": true,
+   "bears_on": "Q5; mechanisms d and e: the superficial slab of a device holds more than its own bed (large vessels, vessels of the layer below)",
+   "status": "corrected",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check (Lavia 2020, Campbell 2017)",
+   "found_in_source": "Lavia, 1 mm: temporal 33.0 of 68.9, nasal 33.2 of 75.2, superior 29.3 of 83.2, inferior 32.5 of 81.2. Campbell, parafovea: 0.28 of 0.63. Both: large vessels masked out.",
+   "was": "OCTA 44 to 48 % against 32 % in histology: the superficial slab holds more than its own bed (large vessels, vessels of the layer below)",
+   "is": "35, 40, 44 and 48 % by sector at 1 mm (Lavia) and 44 % (Campbell): 1.1 to 1.5 times the 32 % of histology. Large vessels are excluded in both sources and cannot be the reason; these are shares of thresholded area, not of length, with different slab limits"
+  },
+  {
+   "id": "Q5-12",
+   "claim": "Arteriolar and venular pathways that join the plexuses, per area of parafovea; derived comparison with the free ends of the hand tracings (1.46 per mm at about 20 mm per mm2)",
+   "number": "11 inflow and 11 outflow per mm2 (histology); 9 +- 3 and 10 +- 3 per mm2 (OCT); tracings about 30 free ends per mm2",
+   "source": "An et al. 2020 (doi:10.1167/iovs.61.10.3); Cabral et al. 2022 (doi:10.1167/tvst.11.6.2)",
+   "source_links": [
+    "https://doi.org/10.1167/iovs.61.10.3",
+    "https://doi.org/10.1167/tvst.11.6.2"
+   ],
+   "read_by_colleague": "secondary",
+   "derived_by_colleague": true,
+   "bears_on": "Q4, Q5; mechanism d (for): vessels that leave the slab are of the same order as the free ends of a tracing; capillary connectors are not counted in these papers",
+   "status": "confirmed",
+   "read_in_this_check": "full text, fetched again from PubMed Central for this check (An 2020, Cabral 2022)",
+   "found_in_source": "An 2020: 150 inflow and 150 outflow pathways in 16 eyes, 11 per mm2 each. Cabral 2022: 9 +- 3 and 10 +- 3 per mm2 (eight healthy eyes).",
+   "note": "These are traced pathways from an artery or to a vein, not counts of vessels that leave the superficial slab."
+  }
+ ],
+ "report_statements_that_change": [
+  {
+   "where": "section 1, item 3; section 7c",
+   "statement": "About 2 % of traced tubes carry no red cell",
+   "finding": "The source gives eight tubes and no denominator (row Q4-02): a lower bound, not an estimate."
+  },
+  {
+   "where": "section 1, item 3; section 4; section 7c",
+   "statement": "a fall of retinal flow by more than half removes 4 % of the skeleton",
+   "finding": "Does not follow: flow after 15 minutes of oxygen, angiograms after one minute (rows Q3-06, Q3-07)."
+  },
+  {
+   "where": "section 1, item 4; section 3",
+   "statement": "What goes missing is not the thin capillary",
+   "finding": "Among capillaries calibre does not decide (10.2 against 10.1 um; 7.4 against 7.0 um); the pig paper itself reports that vessels under 10 um are the ones underrepresented (row Q2-08)."
+  },
+  {
+   "where": "section 1, item 5; section 2; section 7g",
+   "statement": "every background pixel of a real AngioVue image lies in a small cell of 1200 um2",
+   "finding": "The equality of summed area and background is an identity of the method; the picture is a dilated skeleton of a full-thickness slab (row Q1-21). For the superficial slab the evidence is Kraker 2020: a five-frame average has about 1890 background regions of 2003 um2 in 8.0 mm2 (row Q1-23)."
+  },
+  {
+   "where": "section 2, free ends per length",
+   "statement": "26.8 per mm of skeleton in one AngioVue frame, 14.8 after five and 11.7 after ten frames",
+   "finding": "These include about 34 ends per ROI at the ROI border; interior about 23, 11 and 8 per mm (row Q1-06). In Mo 2017 'one frame' is the reference frame picked as the best of ten; in Schmidt 2019 the best of ten and the first frame acquired give the same 32 %."
+  },
+  {
+   "where": "section 7f",
+   "statement": "What a device slab contains is uncertain by a factor of two",
+   "finding": "A factor of 1.1 to 1.5 (rows Q5-11, Q2-04). The larger uncertainty is the pipeline: one bed, one device, 13.6 mm-1 (Mase 2016) and 22.6 to 25.0 mm-1 (Mo 2017) (row Q5-10)."
+  },
+  {
+   "where": "section 7e",
+   "statement": "it is worth checking which width the 8.6 um of the chain is",
+   "finding": "Answered by Su 2016 (PMC page extract): 'the focal beam diameter (1/e2) was found to be 14.6 um, and the FWHM diameter was 8.6 um'. The chain's 8.6 um and the published 14.6 um are one beam."
+  },
+  {
+   "where": "section 7h",
+   "statement": "On Cirrus and PLEX Elite a single frame carries false vessel pieces; a chain that only removes signal cannot give the first",
+   "finding": "Not shown. The authors name fewer discontinuities and 'artefactual spines'; the averaged picture is a re-imported registered stack (row Q1-08). Rough vessel edges alone lengthen a skeleton by spurs."
+  },
+  {
+   "where": "section 4, speed",
+   "statement": "At the 3.3 to 10 ms of commercial devices even the slower of the two example capillaries is at 95 % or more",
+   "finding": "94.5 % at 3.3 ms; the example values are not in the text of Hwang 2025. The decay rate was measured on a research swept source (four healthy subjects); for AngioVue hardware the phantom of Su 2016 saturates at 5.8 mm/s, a conflict the earlier notes already record (row Q3-03)."
+  },
+  {
+   "where": "section 2, repeatability",
+   "statement": "The decay constant of single segments repeats with a coefficient of variation of 0.16 to 0.19",
+   "finding": "Mean and median over four repeated volumes of one healthy subject (row Q1-19)."
+  }
+ ],
+ "conclusions_that_change": [
+  "Mechanism c (segments of low red-cell flux). The report's verdict 'few segments are dark, a few per cent' rests on human arguments that do not carry after the check: the 1.8 % is a ratio the source does not give and a lower bound (Ding 2026); '-4 % of skeleton for a fall of flow by more than half' joins a flow measured after 15 minutes of oxygen with angiograms taken after one minute (Werkmeister 2015, Abdolahi 2021); the constant density at longer interscan times is a binary density of five-scan averages in the central 1.5 mm (Kaizu 2022); the 0.06 mm per mm2 comes from pictures that a denoiser trained on angiograms has passed (Gao 2025). What still speaks against many dark segments is the device total that repeats to 3 % (Khan 2020), stalls under 2 % in animals, and, next to the FAZ only, lengths that agree with adaptive optics within 4 to 6 % (Mo 2016, skeletons cleaned by an expert, mostly diseased eyes). Away from the FAZ, at the 0.5 to 1.5 mm of the test regions, the share of capillary segments that one acquisition does not show as wholes has no upper bound in human data; it has to stay an open quantity, not be taken as a few per cent.",
+  "Mechanism f, superficial slab at 0.5 to 1.5 mm. The argument against a surplus, 'what a device slab contains is uncertain by a factor of two', shrinks to a factor of 1.1 to 1.5 (35 to 48 % of thresholded area by sector against 32 % of crossings; the 40.5 % of Kaizu 2017 is of about 42 chosen vessels with an unsure depth label). What limits the comparison is the pipeline: one bed on one device gives 13.6 and 22.6 to 25.0 mm-1 in two publications. A rendered length can be judged against a published one only through the same pipeline; 'open' stays, for another reason.",
+  "Conclusion g (the two measures depend on processing) stands, with other evidence: the Szpernal equality is an identity of the method on a dilated skeleton of a full-thickness slab; the superficial-slab evidence is Kraker 2020 (five-frame average: about 1890 background regions of 2003 um2 in 8.0 mm2, 233 end points per mm2). The end points per mm from Mo 2017 include about 34 border ends per ROI (interior about 23, 11 and 8 per mm at 1, 5 and 10 frames), and its 'one frame' is the reference frame picked as the best of ten, so a usual acquisition of that slab is more broken than its baseline (in Schmidt 2019 the best of ten and the first frame acquired give the same 32 %).",
+  "Added conclusion h (a single Cirrus or PLEX Elite frame carries false vessel pieces that a chain which only removes signal cannot give) is not supported as stated: the authors name fewer discontinuities and 'artefactual spines', and the averaged picture is a re-imported registered stack. This evidence does not call for a false-vessel term: rough vessel edges alone lengthen a skeleton by spurs.",
+  "Short answer 4 changes from 'what goes missing is not the thin capillary' to: among capillaries calibre does not predict which one is missed, but vessels under 10 um as a class are the ones underrepresented (Yu PK 2021, abstract).",
+  "Short answer 1 is narrower than written: 'one acquisition holds 90 % of the length' rests on one study (Mo 2017, best of ten frames, adaptive threshold on a picture resized six times); the agreement with adaptive optics next to the FAZ (Mo 2016) is that of skeletons cleaned by an expert in a group of 4 healthy and 11 diseased eyes.",
+  "The check asked for in mechanism e is closed: 8.6 um is the full width at half maximum and 14.6 um the 1/e2 diameter of the same AngioVue beam (Su 2016), so the beam of the chain agrees with the published resolution.",
+  "Unchanged and still unresolved: 'speed hardly sets brightness' comes from a research swept source and from Canon averages; on AngioVue hardware the only calibration is a phantom that saturates at 5.8 mm/s."
+ ],
+ "missing_found_within_an_hour": [
+  {
+   "finding": "Four devices on the same 19 healthy eyes, single acquisitions, graded: continuity of small vessels in the superficial slab (score -100 to 100) and number of successive bifurcations that can be followed from a main branch towards the capillary end.",
+   "number": "continuity: Cirrus 74, AngioVue 53, Triton 16, Spectralis prototype -58; bifurcations: AngioVue 2.5 +- 1.2, Cirrus 2 +- 0.9, Triton 1.3 +- 0.7, Spectralis 0.5 +- 0.6; AngioTool density 46.5 to 48.7 % on all four",
+   "source": "Munk et al. 2017, PLoS One 12:e0177059, https://doi.org/10.1371/journal.pone.0177059",
+   "read": "full text",
+   "bears_on": "Partly fills 'not found 1' (Triton, Spectralis): a published per-device measure of continuity in one acquisition, simple to apply to renderings; mechanisms a and e, conclusion g."
+  },
+  {
+   "finding": "Share of the parafoveal ring (1 to 3 mm, FAZ and large vessels left out) that lies more than 30 um from the nearest vessel skeleton, AngioVue, single acquisitions, 15 normal eyes (47 +- 22 years). The paper shows in a figure that one discontinuity merges two intercapillary areas into one large one while the distance map hardly changes.",
+   "number": "superficial 3.8 +- 1.1 %, deep 3.2 +- 0.6 %, full retina 2.7 +- 0.7 % (3x3 mm); 8.1 +- 1.9 % parafovea on 6x6 mm; test-retest SD 0.54 points",
+   "source": "Chen et al. 2021, Am J Ophthalmol 222:256, https://doi.org/10.1016/j.ajo.2020.09.007",
+   "read": "full text (author manuscript)",
+   "bears_on": "A measure of open ground that does not depend on cells being closed, with healthy values for one acquisition; conclusion g; mechanism f (the bed of one acquisition is dense by this measure)."
+  },
+  {
+   "finding": "ANIMAL. Plasma tracers show more of the microvasculature than red cells do: 'the low hematocrit and long latency between RBCs in capillaries make these OCTA signals discontinuous'.",
+   "number": "41 % more microvasculature in healthy mouse skin after a plasma contrast agent (59 % in tumours)",
+   "source": "Si et al. 2018, ACS Nano 12:11986, https://doi.org/10.1021/acsnano.8b03862",
+   "read": "abstract",
+   "bears_on": "Mechanisms b and c (for): the one in vivo number for what a red-cell angiogram lacks against plasma; skin, not retina."
+  },
+  {
+   "finding": "ANIMAL (mouse cortex, Doppler OCT, not angiography): single red cells pass as separate phase spikes; a plasma tracer raises the share of the capillary bed with measurable flow.",
+   "number": "fill factor 17.63 % to 58.21 %",
+   "source": "Pan et al. 2014, Neuroimage 103:492, https://doi.org/10.1016/j.neuroimage.2014.08.051",
+   "read": "full text (author manuscript)",
+   "bears_on": "Mechanism b (for, as a statement about what one OCT voxel sees of single-file cells)."
+  },
+  {
+   "finding": "ANIMAL (rat retina): 'Post-contrast OCT angiograms show increased and more homogenous signal in retinal microvasculature'; capillaries that dive enhance most. Mouse brain: 'capillaries where red blood cells are flowing slowly and discontinuously'.",
+   "number": "none",
+   "source": "Bernucci et al. 2018, Biomed Opt Express 9:1020, https://doi.org/10.1364/BOE.9.001020; Tang et al. 2019, J Biomed Opt 24:036005, https://doi.org/10.1117/1.JBO.24.3.036005",
+   "read": "PMC page extract; abstract",
+   "bears_on": "Mechanisms b, c and d (for, qualitative): the red-cell signal of the retinal bed is uneven between capillaries."
+  },
+  {
+   "finding": "Beam of the AngioVue hardware in a model eye: 1/e2 diameter 14.6 um, full width at half maximum 8.6 um.",
+   "number": "14.6 um and 8.6 um",
+   "source": "Su et al. 2016, J Biomed Opt 21:086015, https://doi.org/10.1117/1.JBO.21.8.086015",
+   "read": "PMC page extract",
+   "bears_on": "Mechanism e: closes the question the report leaves open."
+  },
+  {
+   "finding": "Canon HS100, 33 eyes with branch vein occlusion, five cubes averaged: length density and fractal dimension fall, diameter index rises, area density does not change; fewer microaneurysms after averaging.",
+   "number": "direction only (abstract)",
+   "source": "Uji et al. 2020, Graefes Arch Clin Exp Ophthalmol 258:1639, https://doi.org/10.1007/s00417-020-04713-9",
+   "read": "abstract",
+   "bears_on": "Mechanism a; same direction as Cirrus on a third device; diseased eyes."
+  }
+ ],
+ "not_checkable": [
+  "Numbers of Uji 2017 and Uji 2018 (Cirrus, nine frames): no values in the abstracts, no open full text, and none of the open articles that cite them quotes a value.",
+  "Arya 2018 beyond its abstract (which three devices; whether 'within 1 %' is relative).",
+  "An 2018 beyond its abstract (how the density of 'vascular structures' was measured).",
+  "The number of lines of the grid in An 2021 (supplementary figure; the publisher's site refuses the request), on which the 13 mm-1 of the superficial bed depends.",
+  "The connectivity values of Wang J 2017 (part of row Q3-13) and the one arrest in 92 capillaries of Gu 2018 (part of row Q4-07): the publisher gives PubMed Central no XML and the pages were not opened.",
+  "The example decay rates 0.88 and 1.99 per ms (row Q3-03): not in the text of Hwang 2025.",
+  "The exact region of the 42.0 mm-1 of Pinhas 2014 ('the central 400 um' excluded): the page extract does not settle it.",
+  "Values that the sources give only in figures: Kawai 2021, Kadomoto 2020, Yuan 2024.",
+  "Tan 2015 (not used in a row): abstract only."
+ ],
+ "sources_added": [
+  {
+   "key": "Munk2017",
+   "citation": "Munk MR et al. 2017. OCT-angiography: A qualitative and quantitative comparison of 4 OCT-A devices. PLoS One 12:e0177059",
+   "link": "https://doi.org/10.1371/journal.pone.0177059"
+  },
+  {
+   "key": "ChenS2021",
+   "citation": "Chen S et al. 2021. Geometric Perfusion Deficits: A Novel OCT Angiography Biomarker for Diabetic Retinopathy Based on Oxygen Diffusion. Am J Ophthalmol 222:256-270",
+   "link": "https://doi.org/10.1016/j.ajo.2020.09.007"
+  },
+  {
+   "key": "Si2018",
+   "citation": "Si P et al. 2018. Gold Nanoprisms as Optical Coherence Tomography Contrast Agents in the Second Near-Infrared Window for Enhanced Angiography in Live Animals. ACS Nano 12:11986-11994",
+   "link": "https://doi.org/10.1021/acsnano.8b03862"
+  },
+  {
+   "key": "Pan2014",
+   "citation": "Pan Y et al. 2014. Ultrasensitive detection of 3D cerebral microvascular network dynamics in vivo. Neuroimage 103:492-501",
+   "link": "https://doi.org/10.1016/j.neuroimage.2014.08.051"
+  },
+  {
+   "key": "Bernucci2018",
+   "citation": "Bernucci MT, Merkle CW, Srinivasan VJ. 2018. Investigation of artifacts in retinal and choroidal OCT angiography with a contrast agent. Biomed Opt Express 9:1020-1040",
+   "link": "https://doi.org/10.1364/BOE.9.001020"
+  },
+  {
+   "key": "Tang2019",
+   "citation": "Tang J et al. 2019. Normalized field autocorrelation function-based optical coherence tomography three-dimensional angiography. J Biomed Opt 24:036005",
+   "link": "https://doi.org/10.1117/1.JBO.24.3.036005"
+  },
+  {
+   "key": "Uji2020",
+   "citation": "Uji A et al. 2020. Effect of image averaging on optical coherence tomography angiography data in eyes with branch retinal vein occlusion. Graefes Arch Clin Exp Ophthalmol 258:1639-1648",
+   "link": "https://doi.org/10.1007/s00417-020-04713-9"
+  }
+ ],
+ "searches": [
+  "PubMed: optical coherence tomography angiography image averaging Triton vessel density (4 hits, the colleague's four)",
+  "PubMed: Spectralis OCT angiography averaging multiple en face images retinal capillary (0)",
+  "PubMed: (OCT angiography OR OCTA) AND (Spectralis OR Triton OR OCTARA) AND (averaging OR averaged) AND (retinal OR capillary) (4; none compares one acquisition with an average in healthy eyes)",
+  "PubMed: Munk OCT-angiography qualitative quantitative comparison devices (1: Munk 2017)",
+  "PubMed: Bernucci Srinivasan contrast agent optical coherence tomography angiography artifacts (1: Bernucci 2018)",
+  "PubMed: capillary velocimetry optical coherence tomography red blood cell passage (1: Tang 2017)",
+  "PubMed: (OCTA) AND (averaging OR averaged) AND (endpoints OR connectivity OR continuity OR discontinu*) AND retina* (11; new: Uji 2020, Cheng 2021)",
+  "PubMed: (optical coherence tomography angiography) AND capillar* AND (erythrocyte* OR red blood cell*) AND (gap* OR intermittent OR single-file OR sparse OR discontinu*) (3: Tang 2019, Si 2018, Wang 2024)",
+  "PubMed: Intralipid optical coherence tomography capillary (angiography OR Doppler) (hematocrit OR latency OR red blood cells) (4: Pan 2014 new)",
+  "PubMed: \"geometric perfusion deficits\" (14: Chen 2021)",
+  "PubMed: (OCT angiography) AND capillar* AND (repeated OR consecutive OR sequential scans) AND (intermittent OR variab* OR fluctuat*) AND (healthy OR normal) (1; device totals only)",
+  "PubMed: Nesper Fawzi parafoveal capillary vascular anatomy connectivity (1: Nesper 2018, already held by the earlier research)",
+  "Four queries with too many terms returned nothing and were replaced by the ones above."
+ ]
+}

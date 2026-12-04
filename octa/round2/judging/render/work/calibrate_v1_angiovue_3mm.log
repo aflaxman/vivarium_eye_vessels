@@ -1,0 +1,25 @@
+[    49 s] angiovue_3mm: loss: eye 9001 done, every capillary 21.64 mm/mm2
+[    98 s] angiovue_3mm: loss: eye 9002 done, every capillary 19.21 mm/mm2
+[   141 s] angiovue_3mm: loss: eye 9003 done, every capillary 16.43 mm/mm2
+[   195 s] angiovue_3mm: loss: eye 9004 done, every capillary 19.22 mm/mm2
+[   195 s] angiovue_3mm: loss number 0.425 (interpolated to the real median between the numbers tried); skeleton [19.124366853007682, 17.25961717226415, 15.59394354030253, 13.7323401489211] at [0.0, 0.15, 0.3, 0.45], real median 14.05
+[   303 s] angiovue_3mm: scenes built
+[   340 s] angiovue_3mm: floor round 1: inner zone, core: cost 3.64 -> 0.01 in 65 evaluations; inner.scale 0.03377, inner.cells_min 1.343, inner.corr_px 0.7164
+[   350 s] angiovue_3mm: floor round 1: inner zone, tissue: cost 3.52 -> 3.44 in 18 evaluations; inner.cells_per_um 0.05013
+[   385 s] angiovue_3mm: floor round 1: outer zone: cost 3.90 -> 1.30 in 54 evaluations; outer.scale 0.0607, outer.cells_min 6.07, outer.corr_px 0.6135
+[   396 s] angiovue_3mm: floor round 1: residue of tails: cost 1.48 -> 0.10 in 27 evaluations; removal_residue 0.06884
+[   397 s] angiovue_3mm: floor round 1: display white 1.3000 -> 1.2224 (99th percentile 197.0, real 209.5)
+[   426 s] angiovue_3mm: floor round 2: inner zone, core: cost 0.01 -> 0.00 in 60 evaluations; inner.scale 0.03339, inner.cells_min 1.33, inner.corr_px 0.718
+[   435 s] angiovue_3mm: floor round 2: inner zone, tissue: cost 3.56 -> 3.55 in 19 evaluations; inner.cells_per_um 0.04709
+[   472 s] angiovue_3mm: floor round 2: outer zone: cost 1.31 -> 1.28 in 59 evaluations; outer.scale 0.0605, outer.cells_min 6.078, outer.corr_px 0.6139
+[   485 s] angiovue_3mm: floor round 2: residue of tails: cost 0.10 -> 0.10 in 27 evaluations; removal_residue 0.009317
+[   485 s] angiovue_3mm: floor round 2: display white 1.2224 -> 1.2224 (99th percentile 209.5, real 209.5)
+[   493 s] angiovue_3mm: final: all, eye 9001 measured
+[   501 s] angiovue_3mm: final: all, eye 9002 measured
+[   509 s] angiovue_3mm: final: all, eye 9003 measured
+[   516 s] angiovue_3mm: final: all, eye 9004 measured
+[   521 s] angiovue_3mm: final: loss, eye 9001 measured
+[   527 s] angiovue_3mm: final: loss, eye 9002 measured
+[   533 s] angiovue_3mm: final: loss, eye 9003 measured
+[   538 s] angiovue_3mm: final: loss, eye 9004 measured
+[   538 s] angiovue_3mm: done

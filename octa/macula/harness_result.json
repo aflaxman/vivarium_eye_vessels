@@ -1,0 +1,542 @@
+{
+ "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/harness",
+ "how_to_call": "cd /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/harness\n\n./py.sh measure.py PREFIX   -> out/NAME.json (every number) and out/NAME.md (the table, real beside the network's). PREFIX names PREFIX_nodes.parquet, PREFIX_segments.parquet, PREFIX.json, PREFIX_layers.npz. Without options: both devices (angiovue_3mm, triton_3mm), forms VL and VLB, one acquisition, the network part, the flow part.\n  --quick   the builders' inner loop: AngioVue 3 mm, form VL, one acquisition, the network part; no flow, no rule test (50 s). The AngioVue because its coefficient of variation of a look stands on a real volume and Triton's does not (--devices triton_3mm gives the other).\n  --final   two acquisitions (seeds 1 and 2); a cell is their mean.\n  --probe no_nfl+drawnlt15   pictures of the probe (no drawn vessel under 15 um, no bed of the nerve fibre layer); pictures only.\n  --rules-builder 'CMD {seed} {cx} {cy} {side} {prefix}'   adds the rule test: 3 mm at the fovea, 4 mm about (0.5, 0) and 3 mm about (0.137, -0.291) of the eye, each built by CMD in a process of its own with another hash seed, compared piece for piece with the judge's same_tissue.compare.\n  Other options: --devices, --forms, --seeds, --cv DEVICE=VALUE and --overlap DEVICE=VALUE (the two numbers of the instrument that are to be fitted again), --trains-from flow (the experiment's reading of the vessels of the trains), --no-pictures, --no-network, --no-flow, --no-odd, --keep-pictures, --name, --out, --force. A run that was cut is taken up by the same command; a changed request is measured anew.\n\n./py.sh rules.py --builder 'CMD {seed} {cx} {cy} {side} {prefix}' --seed 6001   the rule test by itself (exit 0 when no piece, lumen or label differs in a field proper).\n./py.sh build_field.py PROTO_DIR SEED CX CY SIDE PREFIX   one field by a prototype's own assemble.make without writing into its folder; as a builder: './py.sh build_field.py PROTO_DIR {seed} {cx} {cy} {side} {prefix}'. The bed generator of the study: PROTO_DIR = work/bed_proto/proto (a checked copy of octa/macula/bed_proto_snapshot) or a builder's own copy.\n./py.sh table.py OUT.md A.json=title B.json=title [--spread]   several results side by side (--spread: a column with the SD of one acquisition).\n./py.sh start_table.py   start_table.md again from the twelve results under out/ (it refuses to write when one of its 18 guarded sentences no longer fits the numbers).\ntests/run_tests.sh [quick]   the tests.\n\npy.sh sets the pinned engine and the design kit on the path, one thread, nice -n 15, no window, no bytecode. Documents: README.md (commands, every row with definition, file of its real value and what it cannot say, tests, cost, limits), start_table.md (the starting line, with a summary, the table with the SD of one acquisition, and the two sensitivity tables), log.md (the running log with the clock).",
+ "rows": [
+  {
+   "quantity": "[pictures, form VL] rater's closed share (picture enlarged twice, cut 0.4 W)",
+   "real": "AngioVue 0.008 (0.006); Triton 0.018 (0.018)",
+   "as_specified": "sprouts 6001: AngioVue 0.178, Triton 0.231; bed generator 6001: AngioVue 0.211, Triton 0.278",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 0.009, Triton 0.012; bed generator 6001: AngioVue 0.011, Triton 0.012",
+   "source_of_real": "octa/continuity/real/out/measured__real__rose1.jsonl (ROSE-1 training, 30 scans) and measured__real__triton_3mm.jsonl (OCTAGON, 36 eyes), through harness/real_reference.json; median (SD between eyes)"
+  },
+  {
+   "quantity": "[pictures, form VL] closed share at the cut that leaves 15 mm/mm2 of line",
+   "real": "AngioVue 0.089 (0.035); Triton 0.158 (0.045)",
+   "as_specified": "sprouts 6001: AngioVue 0.265, Triton 0.319; bed generator 6001: AngioVue 0.288, Triton 0.301",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 0.114, Triton 0.166; bed generator 6001: AngioVue 0.159, Triton 0.176",
+   "source_of_real": "the same two records"
+  },
+  {
+   "quantity": "[pictures, form VL] the cut that leaves 15 mm/mm2 of line (W)",
+   "real": "AngioVue 0.326 (0.042); Triton 0.341 (0.025)",
+   "as_specified": "sprouts 6001: AngioVue 0.381, Triton 0.391; bed generator 6001: AngioVue 0.384, Triton 0.396",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 0.316, Triton 0.332; bed generator 6001: AngioVue 0.327, Triton 0.339",
+   "source_of_real": "the same two records"
+  },
+  {
+   "quantity": "[pictures, form VL] share of the line in links at 14 mm/mm2",
+   "real": "AngioVue 0.312 (0.026); Triton 0.311 (0.029)",
+   "as_specified": "sprouts 6001: AngioVue 0.391, Triton 0.375; bed generator 6001: AngioVue 0.384, Triton 0.390",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 0.227, Triton 0.242; bed generator 6001: AngioVue 0.288, Triton 0.295",
+   "source_of_real": "the same two records"
+  },
+  {
+   "quantity": "[pictures, form VL] largest piece, share of the line, at 15 mm/mm2",
+   "real": "AngioVue 0.110 (0.042); Triton 0.096 (0.045)",
+   "as_specified": "sprouts 6001: AngioVue 0.107, Triton 0.135; bed generator 6001: AngioVue 0.116, Triton 0.147",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 0.043, Triton 0.056; bed generator 6001: AngioVue 0.065, Triton 0.061",
+   "source_of_real": "the same two records"
+  },
+  {
+   "quantity": "[pictures, form VL] length of line at 0.5 W (mm/mm2)",
+   "real": "AngioVue 7.6 (1.3); Triton 6.5 (1.3)",
+   "as_specified": "sprouts 6001: AngioVue 8.1, Triton 8.5; bed generator 6001: AngioVue 8.5, Triton 8.7",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 5.0, Triton 5.4; bed generator 6001: AngioVue 5.6, Triton 5.7",
+   "source_of_real": "the same two records"
+  },
+  {
+   "quantity": "[pictures, form VL] alignment between strands (300 um blocks, 0.3 W; signed root of the mean of cos 2 of the angle between two strands)",
+   "real": "AngioVue 0.187 (0.105); Triton 0.094 (0.128)",
+   "as_specified": "sprouts 6001: AngioVue -0.164, Triton -0.156; bed generator 6001: AngioVue -0.201, Triton -0.175",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 0.047, Triton 0.057; bed generator 6001: AngioVue -0.177, Triton -0.115",
+   "source_of_real": "the same two records"
+  },
+  {
+   "quantity": "[pictures, form VL] beading: SD over the mean brightness along a line",
+   "real": "AngioVue 0.197 (0.011); Triton 0.181 (0.008)",
+   "as_specified": "sprouts 6001: AngioVue 0.172, Triton 0.156; bed generator 6001: AngioVue 0.168, Triton 0.150",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 0.194, Triton 0.180; bed generator 6001: AngioVue 0.195, Triton 0.172",
+   "source_of_real": "the same two records"
+  },
+  {
+   "quantity": "[pictures, form VL] floor level (W)",
+   "real": "AngioVue 0.141 (0.016); Triton 0.178 (0.014)",
+   "as_specified": "sprouts 6001: AngioVue 0.207, Triton 0.227; bed generator 6001: AngioVue 0.206, Triton 0.229",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 0.155, Triton 0.183; bed generator 6001: AngioVue 0.161, Triton 0.190",
+   "source_of_real": "the same two records"
+  },
+  {
+   "quantity": "[pictures, form VL] grain of the floor (W)",
+   "real": "AngioVue 0.042 (0.006); Triton 0.055 (0.003)",
+   "as_specified": "sprouts 6001: AngioVue 0.048, Triton 0.062; bed generator 6001: AngioVue 0.051, Triton 0.062",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 0.048, Triton 0.056; bed generator 6001: AngioVue 0.048, Triton 0.056",
+   "source_of_real": "the same two records"
+  },
+  {
+   "quantity": "[pictures, form VL] tracer (0.25 W): free ends per mm",
+   "real": "AngioVue 10.09 (4.35); Triton 10.39 (2.15)",
+   "as_specified": "sprouts 6001: AngioVue 6.50, Triton 5.97; bed generator 6001: AngioVue 6.29, Triton 5.83",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 11.22, Triton 10.36; bed generator 6001: AngioVue 9.75, Triton 9.14",
+   "source_of_real": "the same two records"
+  },
+  {
+   "quantity": "[pictures, form VL] vessels that stand out from the local bed on circles of 0.6 / 0.8 / 1.0 / 1.2 mm (spokes.py)",
+   "real": "AngioVue 5.3 +- 2.3 / 10.1 +- 2.8 / 12.4 +- 3.1 / 13.7 +- 2.9; Triton 4.5 +- 1.5 / 8.9 +- 2.3 / 11.9 +- 2.5 / 15.5 +- 2.6",
+   "as_specified": "sprouts 6001: AngioVue 4.5 / 10.5 / 11.0 / 18.0, Triton 4.0 / 10.5 / 13.0 / 23.5; bed generator 6001: AngioVue 4.0 / 7.0 / 11.0 / 19.0, Triton 7.5 / 11.0 / 15.0 / 24.5",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 5.5 / 11.5 / 18.0 / 25.5, Triton 5.5 / 11.0 / 19.0 / 25.0; bed generator 6001: AngioVue 5.5 / 10.5 / 17.0 / 25.0, Triton 5.5 / 10.5 / 18.5 / 26.0",
+   "source_of_real": "octa/twigs/work/real_spokes.json (ROSE-1 training 30, OCTAGON 36), through harness/real_reference.json; mean +- SD between pictures"
+  },
+  {
+   "quantity": "[pictures, form VL] spokes among all crossings on the same circles (spokes.py: straight over 200 um, within 20 degrees of the radius)",
+   "real": "AngioVue 0.8 +- 0.8 / 1.7 +- 1.3 / 2.7 +- 1.9 / 4.0 +- 2.0; Triton 0.8 +- 1.0 / 2.2 +- 1.2 / 3.2 +- 1.7 / 3.6 +- 1.6",
+   "as_specified": "sprouts 6001: AngioVue 2.0 / 4.0 / 6.5 / 12.5, Triton 3.5 / 4.5 / 6.5 / 13.0; bed generator 6001: AngioVue 2.5 / 2.5 / 7.0 / 14.0, Triton 4.5 / 4.5 / 9.0 / 12.0",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 1.5 / 2.5 / 6.5 / 8.5, Triton 2.5 / 4.0 / 7.0 / 7.5; bed generator 6001: AngioVue 1.5 / 3.0 / 7.0 / 9.0, Triton 2.0 / 3.5 / 7.0 / 9.5",
+   "source_of_real": "octa/twigs/work/real_spokes.json"
+  },
+  {
+   "quantity": "[pictures, form VL] on the 1.2 mm circle, those that stand out by apparent width: under 22 / 22 to 26 / 26 to 30 / 30 to 36 / 36 um and more (spokes.py)",
+   "real": "AngioVue 0.8 / 3.2 / 5.0 / 3.6 / 1.1; Triton 1.5 / 4.4 / 4.6 / 3.3 / 1.7",
+   "as_specified": "sprouts 6001: AngioVue 1.0 / 7.5 / 5.5 / 2.5 / 1.5, Triton 6.0 / 9.0 / 5.0 / 2.5 / 1.0; bed generator 6001: AngioVue 0.5 / 10.5 / 6.0 / 1.5 / 0.5, Triton 5.0 / 11.5 / 5.0 / 2.0 / 1.0",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 5.5 / 9.0 / 7.5 / 2.5 / 1.0, Triton 9.0 / 9.5 / 3.5 / 2.0 / 1.0; bed generator 6001: AngioVue 3.0 / 13.0 / 6.0 / 2.5 / 0.5, Triton 7.0 / 9.0 / 5.0 / 3.5 / 1.5",
+   "source_of_real": "octa/twigs/work/real_spokes.json"
+  },
+  {
+   "quantity": "[pictures, form VL] of them 26 um and wider",
+   "real": "AngioVue 9.6; Triton 9.6",
+   "as_specified": "sprouts 6001: AngioVue 9.5, Triton 8.5; bed generator 6001: AngioVue 8.0, Triton 8.0",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 11.0, Triton 6.5; bed generator 6001: AngioVue 9.0, Triton 10.0",
+   "source_of_real": "octa/twigs/work/real_spokes.json"
+  },
+  {
+   "quantity": "[pictures, form VL] bright lines at or above 0.50 of the plateau along 150 um on circles of 0.6 / 0.8 / 1.0 / 1.2 mm (mycount.py)",
+   "real": "AngioVue 9.5 +- 2.7 / 15.2 +- 3.5 / 18.2 +- 3.8 / 20.0 +- 4.1; Triton 5.0 +- 1.9 / 10.3 +- 2.5 / 15.1 +- 3.3 / 19.8 +- 4.0",
+   "as_specified": "sprouts 6001: AngioVue 10.5 / 21.0 / 24.0 / 41.0, Triton 9.5 / 22.5 / 27.0 / 46.0; bed generator 6001: AngioVue 9.0 / 22.5 / 29.5 / 44.5, Triton 11.5 / 24.0 / 28.5 / 48.5",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 5.0 / 10.5 / 17.0 / 26.0, Triton 4.5 / 10.0 / 17.0 / 25.5; bed generator 6001: AngioVue 4.0 / 13.0 / 17.5 / 27.5, Triton 5.5 / 14.0 / 18.0 / 28.5",
+   "source_of_real": "octa/twigs/verify/work/measured.jsonl (ROSE-1 training 30, OCTAGON 36), through harness/real_reference.json; mean +- SD between pictures"
+  },
+  {
+   "quantity": "[pictures, form VL] bright lines at or above 0.60 of the plateau on the same circles (mycount.py)",
+   "real": "AngioVue 5.6 +- 1.9 / 10.4 +- 2.7 / 12.7 +- 2.5 / 14.9 +- 2.8; Triton 2.3 +- 1.8 / 6.2 +- 1.5 / 10.3 +- 1.9 / 13.9 +- 2.6",
+   "as_specified": "sprouts 6001: AngioVue 5.0 / 10.5 / 15.0 / 23.5, Triton 4.0 / 11.5 / 18.0 / 26.5; bed generator 6001: AngioVue 5.5 / 12.5 / 16.0 / 26.5, Triton 7.0 / 13.0 / 19.5 / 30.0",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 4.0 / 8.5 / 14.0 / 23.0, Triton 4.0 / 8.0 / 17.0 / 25.0; bed generator 6001: AngioVue 4.0 / 8.5 / 15.0 / 23.5, Triton 4.0 / 10.0 / 16.5 / 25.0",
+   "source_of_real": "octa/twigs/verify/work/measured.jsonl"
+  },
+  {
+   "quantity": "[pictures, form VL] straight radial lines among all crossings on the same circles (mycount.py: 3 um rms from a line over 150 um)",
+   "real": "AngioVue 0.5 +- 0.9 / 0.7 +- 1.0 / 1.6 +- 1.2 / 2.1 +- 1.6; Triton 0.6 +- 0.8 / 1.1 +- 1.0 / 2.0 +- 1.3 / 2.1 +- 1.4",
+   "as_specified": "sprouts 6001: AngioVue 3.0 / 3.5 / 2.5 / 6.5, Triton 4.0 / 3.0 / 6.5 / 7.5; bed generator 6001: AngioVue 2.0 / 2.5 / 4.5 / 7.5, Triton 1.5 / 3.0 / 6.0 / 8.5",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 1.5 / 2.0 / 5.5 / 5.5, Triton 1.5 / 3.0 / 7.0 / 6.0; bed generator 6001: AngioVue 1.0 / 1.5 / 6.0 / 6.5, Triton 1.0 / 2.0 / 6.0 / 8.0",
+   "source_of_real": "octa/twigs/verify/work/measured.jsonl"
+  },
+  {
+   "quantity": "[pictures, form VLB] rater's closed share (picture enlarged twice, cut 0.4 W)",
+   "real": "AngioVue 0.008 (0.006); Triton 0.018 (0.018)",
+   "as_specified": "sprouts 6001: AngioVue 0.147, Triton 0.225; bed generator 6001: AngioVue 0.189, Triton 0.239",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 0.010, Triton 0.010; bed generator 6001: AngioVue 0.011, Triton 0.014",
+   "source_of_real": "octa/continuity/real/out/measured__real__rose1.jsonl and measured__real__triton_3mm.jsonl"
+  },
+  {
+   "quantity": "[pictures, form VLB] closed share at the cut that leaves 15 mm/mm2 of line",
+   "real": "AngioVue 0.089 (0.035); Triton 0.158 (0.045)",
+   "as_specified": "sprouts 6001: AngioVue 0.246, Triton 0.264; bed generator 6001: AngioVue 0.279, Triton 0.275",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 0.084, Triton 0.128; bed generator 6001: AngioVue 0.123, Triton 0.128",
+   "source_of_real": "the same two records"
+  },
+  {
+   "quantity": "[pictures, form VLB] the cut that leaves 15 mm/mm2 of line (W)",
+   "real": "AngioVue 0.326 (0.042); Triton 0.341 (0.025)",
+   "as_specified": "sprouts 6001: AngioVue 0.379, Triton 0.394; bed generator 6001: AngioVue 0.383, Triton 0.393",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 0.313, Triton 0.325; bed generator 6001: AngioVue 0.322, Triton 0.336",
+   "source_of_real": "the same two records"
+  },
+  {
+   "quantity": "[pictures, form VLB] share of the line in links at 14 mm/mm2",
+   "real": "AngioVue 0.312 (0.026); Triton 0.311 (0.029)",
+   "as_specified": "sprouts 6001: AngioVue 0.383, Triton 0.394; bed generator 6001: AngioVue 0.415, Triton 0.384",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 0.222, Triton 0.250; bed generator 6001: AngioVue 0.282, Triton 0.288",
+   "source_of_real": "the same two records"
+  },
+  {
+   "quantity": "[pictures, form VLB] largest piece, share of the line, at 15 mm/mm2",
+   "real": "AngioVue 0.110 (0.042); Triton 0.096 (0.045)",
+   "as_specified": "sprouts 6001: AngioVue 0.153, Triton 0.133; bed generator 6001: AngioVue 0.145, Triton 0.110",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 0.044, Triton 0.058; bed generator 6001: AngioVue 0.071, Triton 0.060",
+   "source_of_real": "the same two records"
+  },
+  {
+   "quantity": "[pictures, form VLB] length of line at 0.5 W (mm/mm2)",
+   "real": "AngioVue 7.6 (1.3); Triton 6.5 (1.3)",
+   "as_specified": "sprouts 6001: AngioVue 8.3, Triton 8.9; bed generator 6001: AngioVue 8.7, Triton 9.0",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 5.2, Triton 5.7; bed generator 6001: AngioVue 5.7, Triton 6.1",
+   "source_of_real": "the same two records"
+  },
+  {
+   "quantity": "[pictures, form VLB] alignment between strands (300 um blocks, 0.3 W)",
+   "real": "AngioVue 0.187 (0.105); Triton 0.094 (0.128)",
+   "as_specified": "sprouts 6001: AngioVue -0.152, Triton -0.147; bed generator 6001: AngioVue -0.187, Triton -0.184",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue -0.041, Triton -0.092; bed generator 6001: AngioVue -0.167, Triton -0.145",
+   "source_of_real": "the same two records"
+  },
+  {
+   "quantity": "[pictures, form VLB] beading: SD over the mean brightness along a line",
+   "real": "AngioVue 0.197 (0.011); Triton 0.181 (0.008)",
+   "as_specified": "sprouts 6001: AngioVue 0.178, Triton 0.160; bed generator 6001: AngioVue 0.171, Triton 0.158",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 0.203, Triton 0.185; bed generator 6001: AngioVue 0.200, Triton 0.187",
+   "source_of_real": "the same two records"
+  },
+  {
+   "quantity": "[pictures, form VLB] floor level (W)",
+   "real": "AngioVue 0.141 (0.016); Triton 0.178 (0.014)",
+   "as_specified": "sprouts 6001: AngioVue 0.201, Triton 0.219; bed generator 6001: AngioVue 0.200, Triton 0.219",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 0.151, Triton 0.176; bed generator 6001: AngioVue 0.157, Triton 0.182",
+   "source_of_real": "the same two records"
+  },
+  {
+   "quantity": "[pictures, form VLB] grain of the floor (W)",
+   "real": "AngioVue 0.042 (0.006); Triton 0.055 (0.003)",
+   "as_specified": "sprouts 6001: AngioVue 0.048, Triton 0.059; bed generator 6001: AngioVue 0.047, Triton 0.062",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 0.048, Triton 0.055; bed generator 6001: AngioVue 0.048, Triton 0.056",
+   "source_of_real": "the same two records"
+  },
+  {
+   "quantity": "[pictures, form VLB] tracer (0.25 W): free ends per mm",
+   "real": "AngioVue 10.09 (4.35); Triton 10.39 (2.15)",
+   "as_specified": "sprouts 6001: AngioVue 7.46, Triton 7.31; bed generator 6001: AngioVue 7.36, Triton 7.36",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 12.82, Triton 12.61; bed generator 6001: AngioVue 11.13, Triton 10.88",
+   "source_of_real": "the same two records"
+  },
+  {
+   "quantity": "[pictures, form VLB] vessels that stand out from the local bed on circles of 0.6 / 0.8 / 1.0 / 1.2 mm (spokes.py)",
+   "real": "AngioVue 5.3 +- 2.3 / 10.1 +- 2.8 / 12.4 +- 3.1 / 13.7 +- 2.9; Triton 4.5 +- 1.5 / 8.9 +- 2.3 / 11.9 +- 2.5 / 15.5 +- 2.6",
+   "as_specified": "sprouts 6001: AngioVue 5.5 / 8.5 / 12.0 / 21.0, Triton 4.5 / 9.0 / 12.0 / 20.0; bed generator 6001: AngioVue 5.0 / 7.5 / 11.0 / 15.5, Triton 5.0 / 9.5 / 11.5 / 19.0",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 8.5 / 12.0 / 19.5 / 25.5, Triton 6.0 / 10.0 / 20.5 / 24.0; bed generator 6001: AngioVue 5.0 / 11.0 / 19.0 / 25.5, Triton 5.5 / 13.0 / 20.5 / 26.0",
+   "source_of_real": "octa/twigs/work/real_spokes.json"
+  },
+  {
+   "quantity": "[pictures, form VLB] spokes among all crossings on the same circles (spokes.py)",
+   "real": "AngioVue 0.8 +- 0.8 / 1.7 +- 1.3 / 2.7 +- 1.9 / 4.0 +- 2.0; Triton 0.8 +- 1.0 / 2.2 +- 1.2 / 3.2 +- 1.7 / 3.6 +- 1.6",
+   "as_specified": "sprouts 6001: AngioVue 3.0 / 3.0 / 7.0 / 13.5, Triton 4.5 / 3.0 / 8.0 / 12.5; bed generator 6001: AngioVue 3.5 / 2.0 / 8.0 / 13.5, Triton 4.0 / 2.5 / 7.5 / 12.0",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 1.5 / 2.5 / 7.0 / 9.0, Triton 2.5 / 2.5 / 7.0 / 8.0; bed generator 6001: AngioVue 2.0 / 2.5 / 6.5 / 9.0, Triton 2.0 / 3.5 / 6.0 / 9.5",
+   "source_of_real": "octa/twigs/work/real_spokes.json"
+  },
+  {
+   "quantity": "[pictures, form VLB] bright lines at or above 0.50 of the plateau on the same circles (mycount.py); the remaining VLB rows of the two counters are in start_table.md",
+   "real": "AngioVue 9.5 +- 2.7 / 15.2 +- 3.5 / 18.2 +- 3.8 / 20.0 +- 4.1; Triton 5.0 +- 1.9 / 10.3 +- 2.5 / 15.1 +- 3.3 / 19.8 +- 4.0",
+   "as_specified": "sprouts 6001: AngioVue 10.5 / 22.5 / 27.5 / 41.0, Triton 9.5 / 21.0 / 29.5 / 43.0; bed generator 6001: AngioVue 8.0 / 21.5 / 29.5 / 44.5, Triton 11.5 / 20.0 / 29.5 / 47.0",
+   "probe_no_drawn_under_15_no_nfl": "sprouts 6001: AngioVue 5.5 / 10.5 / 17.0 / 26.5, Triton 4.5 / 11.0 / 18.0 / 25.5; bed generator 6001: AngioVue 4.5 / 12.0 / 17.0 / 27.5, Triton 5.0 / 13.0 / 18.5 / 29.0",
+   "source_of_real": "octa/twigs/verify/work/measured.jsonl"
+  },
+  {
+   "quantity": "[network] drawn length in the superficial slab, ring of 0.5 to 1.4 mm, by lumen: under 12 / 12 to 15 / 15 to 20 / 20 to 25 / 25 um and more (mm/mm2)",
+   "real": "no measurement by lumen; the experiment's reading of pictures: fewer vessels that stand out than the node tables hold, and those wider and longer",
+   "as_specified": "sprouts 6001: 2.95 / 1.45 / 1.47 / 0.95 / 1.02; bed generator 6001: 2.95 / 1.45 / 1.47 / 0.95 / 1.02 (one node table)",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe has pictures only)",
+   "source_of_real": "octa/continuity/model/model_answer.md (13), (25), N1"
+  },
+  {
+   "quantity": "[network] drawn length there: all; of it under 15 um; under 20 um (mm/mm2)",
+   "real": "none",
+   "as_specified": "sprouts 6001: 7.85 / 4.40 / 5.87; bed generator 6001: 7.85 / 4.40 / 5.87",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe has pictures only)",
+   "source_of_real": "no real value"
+  },
+  {
+   "quantity": "[network] capillaries of the three beds within the slab (mm/mm2)",
+   "real": "none",
+   "as_specified": "sprouts 6001: 33.4; bed generator 6001: 39.6",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe has pictures only)",
+   "source_of_real": "no real value"
+  },
+  {
+   "quantity": "[network] bed of the nerve fibre layer in the slab (mm/mm2)",
+   "real": "the rule of the specification gives about 2 mm/mm2 in this ring (none temporally); the experiment's statement",
+   "as_specified": "sprouts 6001: 9.2; bed generator 6001: 8.8",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe has pictures only)",
+   "source_of_real": "octa/continuity/model/model_answer.md N2"
+  },
+  {
+   "quantity": "[network] other arterioles and venules that the network adds, in the slab: all; of 10 um and more (mm/mm2)",
+   "real": "none",
+   "as_specified": "sprouts 6001: 1.08 / 0.48; bed generator 6001: 1.58 / 0.48",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe has pictures only)",
+   "source_of_real": "no real value"
+  },
+  {
+   "quantity": "[network] drawn length of the ring that lies below the slab (mm/mm2)",
+   "real": "0 by section 3.4 of the specification",
+   "as_specified": "sprouts 6001: 0.00; bed generator 6001: 0.00",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe has pictures only)",
+   "source_of_real": "octa/design/capillaries_spec.md 3.4"
+  },
+  {
+   "quantity": "[network] drawn pieces of the slab across circles of 0.6 / 0.8 / 1.0 / 1.2 mm about the fovea, by the lumen the eye has: all",
+   "real": "vessels that stand out in real pictures: 4.5 to 5.3 / 8.9 to 10.1 / 11.9 to 12.6 / 13.7 to 15.5 (Triton, PLEX Elite, AngioVue)",
+   "as_specified": "sprouts 6001: 17 / 31 / 37 / 52; bed generator 6001: 17 / 31 / 37 / 52",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe has pictures only)",
+   "source_of_real": "octa/twigs/log.md, closing section A; octa/twigs/verify/verify_answer.md 1.4"
+  },
+  {
+   "quantity": "[network] the same, of 15 um and more",
+   "real": "none",
+   "as_specified": "sprouts 6001: 5 / 10 / 19 / 26; bed generator 6001: 5 / 10 / 19 / 26",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe has pictures only)",
+   "source_of_real": "no real value"
+  },
+  {
+   "quantity": "[network] the same, of 20 um and more",
+   "real": "none",
+   "as_specified": "sprouts 6001: 2 / 4 / 10 / 17; bed generator 6001: 2 / 4 / 10 / 17",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe has pictures only)",
+   "source_of_real": "no real value"
+  },
+  {
+   "quantity": "[network] the same, of 25 um and more",
+   "real": "9.6 of the vessels that stand out on the 1.2 mm circle look 26 um or wider (Triton)",
+   "as_specified": "sprouts 6001: 1 / 3 / 4 / 8; bed generator 6001: 1 / 3 / 4 / 8",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe has pictures only)",
+   "source_of_real": "octa/twigs/work/real_spokes.json"
+  },
+  {
+   "quantity": "[network] supplying vessels (drawn, 20 um and more, where they cross the 1.5 mm circle towards their tips): all; arterial",
+   "real": "about 9 pairs of arterioles and venules supply the parafovea (Yu 2010, abstract); 7 pairs obvious on a 3 x 3 mm scan (Bonnin 2015, abstract): 14 to 18 vessels, 7 to 9 arterial; neither is a count on a circle",
+   "as_specified": "sprouts 6001: 25 in all, 12 arterial; bed generator 6001: 25 in all, 12 arterial",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe has pictures only)",
+   "source_of_real": "octa/twigs/verify/verify_answer.md 5.1 (PubMed; bodies not read)"
+  },
+  {
+   "quantity": "[network] side branches per mm of a supplying arteriole along 1.2 mm of its main course: drawn ones / everything that leaves it (drawn, added arterioles, capillaries)",
+   "real": "no count published; 10 generations in 1.2 mm are about 8 forks per mm if each is a side branch of the main course",
+   "as_specified": "sprouts 6001: 3.2 / 9.1; bed generator 6001: 3.2 / 10.0",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe has pictures only)",
+   "source_of_real": "the thin-twigs verification's reading (verify_answer.md 5.5, item 2)"
+  },
+  {
+   "quantity": "[network] generations per 1.2 mm of an arteriole (assumed: a generation is a fork of the main course): forks with a drawn branch / forks of any kind",
+   "real": "about 10 generations within 1.2 mm of an arteriole's length (Yu 2010, abstract)",
+   "as_specified": "sprouts 6001: 3.9 / 8.2; bed generator 6001: 3.9 / 9.0",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe has pictures only)",
+   "source_of_real": "octa/twigs/verify/verify_answer.md 5.1"
+  },
+  {
+   "quantity": "[network] Strahler orders of an arteriole (assumed: Horton-Strahler): dropped along the course among drawn vessels / order at entry among drawn vessels / order at entry with the network's own arterioles",
+   "real": "3.5 orders within 1.2 mm of an arteriole's length (Yu 2010, abstract); orders by lumen 8.4 / 10.9 / 17.9 / 31.5 um arterial (An 2020)",
+   "as_specified": "sprouts 6001: 1.3 / 2.3 / 3.4; bed generator 6001: 1.3 / 2.3 / 3.4",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe has pictures only)",
+   "source_of_real": "octa/twigs/verify/verify_answer.md 5.1; octa/research/plexuses_verified.md row 33"
+  },
+  {
+   "quantity": "[network] the same for venules: drawn side branches per mm / forks of any kind per 1.2 mm / orders dropped / order at entry with the network's own venules",
+   "real": "none",
+   "as_specified": "sprouts 6001: 3.1 / 11.3 / 1.0 / 2.9; bed generator 6001: 3.1 / 10.8 / 1.0 / 2.7",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe has pictures only)",
+   "source_of_real": "no real value"
+  },
+  {
+   "quantity": "[network] labels at the cut of 15 um of average lumen, 3 x 3 mm, superficial slab: kept length (mm/mm2)",
+   "real": "4.4 mm/mm2 of labelled vessel drawn 3 pixels or wider (ROSE-O); 2.8 mm/mm2 labelled 'large vessel' (OCTA-500, 3 mm; published label statistics, the set is not opened)",
+   "as_specified": "sprouts 6001: 4.18; bed generator 6001: 4.18",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe has pictures only)",
+   "source_of_real": "octa/design/capillaries_spec.md section 4 (E5, design/judging/spec_log.md); octa/research/prior_work_verified.md row 24"
+  },
+  {
+   "quantity": "[network] artery-vein crossings among kept vessels (thin-twigs labels.py)",
+   "real": "17.2 +- 8.4 artery-vein crossings marked on 39 images (ROSE-O); tolerance of the specification 10 to 28 (G1)",
+   "as_specified": "sprouts 6001: 11; bed generator 6001: 11",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe has pictures only)",
+   "source_of_real": "octa/design/capillaries_spec.md sections 4 and 7; Ma et al. 2021, Hao et al. 2022"
+  },
+  {
+   "quantity": "[network] bifurcations among kept vessels: every branch kept / the parent kept",
+   "real": "80.5 +- 18.5 bifurcations marked (ROSE-O)",
+   "as_specified": "sprouts 6001: 45 / 108; bed generator 6001: 45 / 108",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe has pictures only)",
+   "source_of_real": "octa/design/judging/spec_log.md, E5"
+  },
+  {
+   "quantity": "[network] the same at a cut of 20 um: kept length (mm/mm2); crossings",
+   "real": "as the two rows above",
+   "as_specified": "sprouts 6001: 2.45 mm/mm2, 1 crossing; bed generator 6001: 2.45 mm/mm2, 1 crossing",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe has pictures only)",
+   "source_of_real": "as the two rows above"
+  },
+  {
+   "quantity": "[network] kept arteries and veins across the 1.2 mm circle",
+   "real": "none",
+   "as_specified": "sprouts 6001: 15 and 13; bed generator 6001: 15 and 13",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe has pictures only)",
+   "source_of_real": "no real value"
+  },
+  {
+   "quantity": "[network] pathway twigs where they leave a kept vessel, per mm2 of the ring: arterial / venous",
+   "real": "9 to 11.6 feeding and 10 to 11 draining per mm2 (An 2020, Cabral 2022): vessels of the third order (17.9 and 18.8 um), not the same vessels as the node table's twigs of 10.5 to 15 um",
+   "as_specified": "sprouts 6001: 9.1 / 9.5; bed generator 6001: 9.1 / 9.5",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe has pictures only)",
+   "source_of_real": "octa/design/capillaries_spec.md section 4; octa/twigs/verify/verify_answer.md section 7, correction 3"
+  },
+  {
+   "quantity": "[network] crossings of drawn arteries and veins whose lumens overlap in depth",
+   "real": "0 (G4)",
+   "as_specified": "sprouts 6001: 0; bed generator 6001: 0",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe has pictures only)",
+   "source_of_real": "octa/design/capillaries_spec.md section 7, G4"
+  },
+  {
+   "quantity": "[network] places where vessels that are not drawn hang on drawn arteries, per mm2; share of them on arteries under 15 um; under 20 um (average lumen)",
+   "real": "no measurement",
+   "as_specified": "sprouts 6001: 38.8; 0.926; 0.997; bed generator 6001: 41.1; 0.892; 1.000",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe has pictures only)",
+   "source_of_real": "no real value"
+  },
+  {
+   "quantity": "[network] places on drawn veins per mm2; share on veins under 15 um; under 20 um",
+   "real": "no measurement",
+   "as_specified": "sprouts 6001: 42.8; 0.766; 0.956; bed generator 6001: 41.2; 0.757; 0.954",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe has pictures only)",
+   "source_of_real": "no real value"
+  },
+  {
+   "quantity": "[network] shortest way (geometry, no solve) from a drawn artery to a drawn vein through a piece of the superficial bed, in vessels that are not drawn (mm): median / 95th percentile / longest",
+   "real": "no measurement of a whole way; for scale 447 um (178 to 817) from the feeding arteriole wider than 8 um to a capillary at the zone (Neriyanuri 2023b)",
+   "as_specified": "sprouts 6001: 0.48 / 0.91 / 1.59; bed generator 6001: 0.44 / 0.89 / 1.53",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe has pictures only)",
+   "source_of_real": "octa/research/plexuses_verified.md row 40"
+  },
+  {
+   "quantity": "[network] the same from a kept artery to a kept vein, the drawn pieces under 15 um being part of the way",
+   "real": "as the row above",
+   "as_specified": "sprouts 6001: 0.68 / 1.15 / 1.82; bed generator 6001: 0.64 / 1.09 / 1.89",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe has pictures only)",
+   "source_of_real": "octa/research/plexuses_verified.md row 40"
+  },
+  {
+   "quantity": "[network] the first of the two for all three beds: median / 95th percentile / longest",
+   "real": "none",
+   "as_specified": "sprouts 6001: 0.63 / 0.98 / 1.59; bed generator 6001: 0.62 / 1.00 / 1.53",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe has pictures only)",
+   "source_of_real": "no real value"
+  },
+  {
+   "quantity": "[flow] F3 flow per capillary within 0.75 mm of the fovea (pL/s, mean per vessel between junctions)",
+   "real": "19.9 pL/s; tolerance +- 25 %",
+   "as_specified": "sprouts 6001: 15.2; bed generator 6001: 15.3",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe carries no flow of its own)",
+   "source_of_real": "octa/design/capillaries_spec.md section 7, F3"
+  },
+  {
+   "quantity": "[flow] F3 speed of red cells there (mm/s): mean; median",
+   "real": "1.18 to 1.49 mm/s (cycle means of five studies); tolerance 1.0 to 1.6",
+   "as_specified": "sprouts 6001: 0.82; 0.52; bed generator 6001: 0.88; 0.53",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe carries no flow of its own)",
+   "source_of_real": "octa/design/capillaries_spec.md section 7, F3"
+  },
+  {
+   "quantity": "[flow] F4 SD over mean of capillary speed per vessel: superficial / intermediate / deep",
+   "real": "0.50 +- 0.056 measured (Bedggood and Metha 2012); at most 0.90 / 0.90 / 0.95",
+   "as_specified": "sprouts 6001: 1.29 / 1.05 / 0.90; bed generator 6001: 1.35 / 1.14 / 0.97",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe carries no flow of its own)",
+   "source_of_real": "octa/design/capillaries_spec.md section 7, F4"
+  },
+  {
+   "quantity": "[flow] F5 share of the capillary length below a tenth of the mean speed of its bed: superficial / intermediate / deep",
+   "real": "about 2 % of capillaries without red cells; at most 0.06 in each bed",
+   "as_specified": "sprouts 6001: 0.126 / 0.088 / 0.094; bed generator 6001: 0.107 / 0.113 / 0.077",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe carries no flow of its own)",
+   "source_of_real": "octa/design/capillaries_spec.md section 7, F5"
+  },
+  {
+   "quantity": "[flow] F6 speed in the deep bed over that in the two beds above",
+   "real": "0.7 +- 0.15 (Hwang 2023)",
+   "as_specified": "sprouts 6001: 0.64; bed generator 6001: 0.68",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe carries no flow of its own)",
+   "source_of_real": "octa/design/capillaries_spec.md section 7, F6"
+  },
+  {
+   "quantity": "[flow] F7 pressure the solve needs at the arterial roots (mmHg, weighted by inflow): mean; highest",
+   "real": "order of 5 to 15 mmHg from arteriole to venule, no measurement in man; reported, with the highest",
+   "as_specified": "sprouts 6001: 58.4; 206; bed generator 6001: 64.0; 235",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe carries no flow of its own)",
+   "source_of_real": "octa/design/capillaries_spec.md section 7, F7"
+  },
+  {
+   "quantity": "[flow] pressure the arterial tree has there (mmHg, weighted by inflow); share of the roots whose tree pressure lies below the solved one",
+   "real": "the tree should have what the beds need",
+   "as_specified": "sprouts 6001: 46.0; 0.63; bed generator 6001: 46.1; 0.64",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe carries no flow of its own)",
+   "source_of_real": "octa/design/capillaries_spec.md section 7, F7"
+  },
+  {
+   "quantity": "[flow] F7 pressure from an arterial root to the nearest venous root (mmHg, weighted by inflow): as solved; what the trees leave there",
+   "real": "order of 5 to 15 mmHg from arteriole to venule, no measurement in man",
+   "as_specified": "sprouts 6001: 30.2; 17.8; bed generator 6001: 35.8; 17.9",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe carries no flow of its own)",
+   "source_of_real": "octa/design/capillaries_spec.md section 7, F7"
+  },
+  {
+   "quantity": "[flow] F8 share of venous roots that give blood to the beds",
+   "real": "0; at most 0.01",
+   "as_specified": "sprouts 6001: 0.054; bed generator 6001: 0.032",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe carries no flow of its own)",
+   "source_of_real": "octa/design/capillaries_spec.md section 7, F8"
+  },
+  {
+   "quantity": "[flow] could it be solved: share of the length that is not drawn without a pressure; arterial / venous roots per mm2 of what is saved",
+   "real": "0",
+   "as_specified": "sprouts 6001: 0.0000; 35.9 / 40.9; bed generator 6001: 0.0000; 40.2 / 38.7",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe carries no flow of its own)",
+   "source_of_real": "the judge's flow_solve.py (octa/round2/judging/anatomy/code)"
+  },
+  {
+   "quantity": "[flow] way of the blood through vessels that are not drawn, from the drawn artery it leaves to the drawn vein it enters (mm, by share of the blood): median / 95th percentile / longest way that carries a millionth of the inflow",
+   "real": "no measurement of a whole way; for scale 447 um (178 to 817) from the feeding arteriole wider than 8 um to a capillary at the zone (Neriyanuri 2023b)",
+   "as_specified": "sprouts 6001: 0.47 / 1.13 / 3.52; bed generator 6001: 0.49 / 1.16 / 4.31",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe carries no flow of its own)",
+   "source_of_real": "octa/research/plexuses_verified.md row 40"
+  },
+  {
+   "quantity": "[rules] pieces of the 3 mm field proper (3 mm at the fovea in 4 mm about (0.5, 0))",
+   "real": "none",
+   "as_specified": "sprouts 6001: 94761; bed generator 6001: 95883",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe is no builder)",
+   "source_of_real": "no real value"
+  },
+  {
+   "quantity": "[rules] largest count of differing pieces (no partner, another lumen, another label) in a field proper, over the three comparisons",
+   "real": "0",
+   "as_specified": "sprouts 6001: 0; bed generator 6001: 0",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe is no builder)",
+   "source_of_real": "octa/design/capillaries_spec.md 1.2 rule 3, J1"
+  },
+  {
+   "quantity": "[rules] largest count of differing pieces over field and margin, over the three comparisons",
+   "real": "0",
+   "as_specified": "sprouts 6001: 0; bed generator 6001: 0",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe is no builder)",
+   "source_of_real": "octa/design/capillaries_spec.md 1.2 rule 3, J1"
+  },
+  {
+   "quantity": "[rules] the fields that were built, each in a process of its own with another hash seed",
+   "real": "none",
+   "as_specified": "both builders: 3 mm about (0, 0), 4 mm about (0.5, 0), 3 mm about (0.137, -0.291); 3 comparisons",
+   "probe_no_drawn_under_15_no_nfl": "none (a probe is no builder)",
+   "source_of_real": "no real value"
+  }
+ ],
+ "tests": "Eleven test runs, 396 checks, all pass (tests/results/run_tests.log, 17:18 to 17:35, and tests/results/last_tests.log, 17:37 to 17:51; every test writes tests/results/<test>.json and ends with a status).\n\n- test_network.py, 120 of 120: a network built by hand (tests/synthetic.py: two trunks, twigs, a twig below the slab, two capillaries, a blind arteriole, a piece of nerve fibre bed, one vessel stored tip first) whose every length, crossing of a circle, fork, order, label count, place and way was counted by hand; and on sprouts 6001 the thin-twigs labels.py counts (11 crossings, kept length, 45 bifurcations), the verification's network_circles and tree_tables (25 trunks, 12 arterial, vessel by vessel), the experiment's net_calibre, and the node table's own parents for all 5,343 arterial and 5,623 venous drawn pieces.\n- test_flow.py, 65 of 65: the ways of the blood on small systems with a known answer (two ways that share the blood 3 : 1, a way that splits twice, a node that keeps half); the rows F3 to F8 against the judge's printed column for sprouts 6001; the solve run again from the harness against the judge's stored result, number by number; the mean of the followed ways against sum(flow x length) / inflow.\n- test_pictures.py, 43 of 43 on each device: form VL on the delivered network, form VLB and the probe under VLB on the experiment's network with the vessels from its flow give the experiment's records again to the last digit; the probe's mask is run_models.drawn_mask's (24,804 pieces left out); a network with a flow in its tables is read by default as one without; with the vessels from the wiring the record looks like a fifth acquisition beside four (t with 3 degrees of freedom, 1 % for the eleven rows together; smallest probability of a row 0.026).\n- test_real.py, 50 of 50: real_reference.json built again from the records gives the published real values of both experiments; the ROSE-1 rows are the 30 of the training folders; the constants of forms VL and VLB are the experiment's.\n- test_rules.py toy 10 of 10, sprouts 9 of 9, lobules 9 of 9: a toy builder that is a function of the tissue passes; three that are not (a lattice on the corner of the box, a lumen that depends on the field, a lumen that depends on the order of the pieces) are caught, the first only by the third field, which is why three fields are built; sprouts 6001 has 94,761 pieces and none differing, lobules 6001 has 37 and 43 pieces without a partner, both as the judge's records.\n- test_table.py, 14 of 14: made-up results with known acquisitions (a cell is their mean, the last column the pooled SD, an empty column is left out, no row adds rows up).\n- test_measure.py, 20 of 20: what quick mode does; the same command again does nothing twice; a run cut before the network part is taken up there; another request is not answered with old pictures; wrong devices, forms and numbers are refused before anything is measured.\n- test_full.py, 13 of 13: the full table of sprouts 6001 in another process equals the start table's first acquisition to the last digit in pictures, both counters, network and flow, after all changes to the command.\n\nOne check failed in the first full run (39 of 40 on the AngioVue) and was itself ill-posed, not the harness: it asked for the experiment's VLB record within 4 SD of four acquisitions, which a fifth acquisition misses in 3 to 4 % of the cases (22 rows were tested); it is now the t test above, and the stored values are 7.83 free ends per mm in the record against 7.49 +- 0.07.\n\nNot tested: the colleagues' code itself (called unchanged); the real pictures (not opened: the real values are the experiments' records, written by the same functions); --cv and --overlap beyond their defaults; whether the wiring's cut of the vessels shifts a VLB row a little against the flow's (on Triton the record's closed share at equal length is 0.297 against 0.254 +- 0.014 in four acquisitions, p 0.07 by itself; on the AngioVue 0.261 against 0.260).",
+ "cost": "Measured on the shared machine (one process, one thread, nice 15, load average 4 to 6); peak memory 1.5 GB.\n- The full table of one network (both devices, forms VL and VLB, one acquisition each, network, flow): 144 s, 2.4 minutes (pictures 79 s on the AngioVue and 58 s on Triton, network 1 s, flow 5 s; 8 s more the first time an eye is grown).\n- Quick mode (AngioVue, form VL, one acquisition, the network part; no flow, no rule test): 50 s, peak 1.1 GB.\n- --final (two acquisitions per device and form): 206 and 223 s, about 3.5 minutes.\n- The rule test (three fields by the builder, three comparisons): 47 to 56 s more.\n- A probe with --final (pictures only): 183 to 190 s.\n- VLB beside VL costs 1.5 times VL alone (the scene of a device, about 30 s, is built once), so it is in the full table.\n- The start table (four --final runs, two with the rule test): 15 minutes. The two sensitivities of the instrument (eight runs): 11 minutes. All tests: 17 minutes.\nThe folder holds 12 MB: tables, code, tests, the grown eye 6001 and the copy of the bed generator. No network and no picture is kept (the bed generator's field is built again in 16 s by build_field.py).",
+ "limits": [
+  "One eye (6001) and one field. A cell of the start table is the mean of two acquisitions; the SD of one acquisition is pooled from four pairs and known to about a third; less than twice that SD between two columns is nothing (three times in quick mode: for the closed share at equal length on the AngioVue, less than 0.06 between two designs, where the networks stand 0.18 and 0.20 above the real value). The spread between eyes of a design is not measured.",
+  "The instrument's forms VL and VLB are start values of a fit that has not been made. The verification of the continuity experiment (finished 16:46, read and followed) lets both changes stand 'as start values of a fit', confirms the AngioVue's coefficient of variation of a look (0.60) on a real volume, finds no derivation for Triton's 0.35 (0.41 or about 0.86) and asks for the overlap constant to be fitted again. The harness keeps the experiment's values as defaults (its pictures equal the experiment's records), takes others with --cv and --overlap, and fits nothing.",
+  "Measured here on sprouts 6001 and the bed generator: with the AngioVue's overlap constant a quarter lower or higher, the rater's closed share (0.31 / 0.18 / 0.11), the cut, the length of line at 0.5 W, the floor and the tracer's free ends move; the closed share at equal length, links, largest piece, alignment, beading, grain and the spokes do not. On Triton the closed share at equal length holds at a CV of 0.41 (0.319 -> 0.294) and gives way at 0.86 (0.187; real 0.158) while beading (0.25 against 0.18) and the tracer's free ends (27.6 against 10.4) leave the real range; only alignment and largest piece stayed. So: hold a design first to the rows at equal length of line, the alignment and the spokes, on the AngioVue; a Triton row other than the alignment is weak evidence about a network until its CV is fitted. Both sensitivities are in start_table.md, sections 5 and 6; they are no fit.",
+  "The real values of the picture rows are the experiments' records (ROSE-1 training, 30 scans, numbers only; OCTAGON, 36 eyes), not measured again: the harness opens no real picture. Giarratano's regions 31 to 55, the ROSE-1 test folders and OCTA-500 were not opened. 'One code for both' holds for the picture rows only: network and label rows stand beside published numbers, most read from abstracts by colleagues, and the label rows compare a cut by calibre with what graders marked.",
+  "Yu 2010 is known from its abstract only. Assumed and said in README 4.3: a generation is a fork of the main course (counted twice: forks with a drawn branch, forks of any kind); orders are Horton-Strahler; whether '3.5 orders within 1.2 mm' is the drop along a trunk or the order of the arteriole is not known, both are given. The 20 um and the 1.5 mm circle of the supplying vessels are the thin-twigs verification's choice.",
+  "The network part reads no node table: which end of a vessel lies towards the root is found from the lumens (the widest free end of a connected part of drawn pieces). That holds for every drawn piece of sprouts 6001; a design with loops of drawn vessels or lumens that grow towards the tips breaks it (the result file counts the pieces left out).",
+  "The flow rows are those of one reading of the specification's boundary conditions (the judge's flow_solve.py, case A: the demand of the tissue goes to the nearest arterial root). The pressures follow from given inflows; the highest is one root. A probe has no flow rows.",
+  "The rule test is a demonstration on three fields of one eye with three hash seeds: it cannot show that a rule has a bounded reach or that no generator with state is used, and it says nothing about a flow solve of one field.",
+  "Form VLB takes the vessels of its trains from the wiring for every network alike (the experiment took them from the flow of its tables; --trains-from flow does that). With the flow's vessels the harness gives the experiment's records again; with the wiring's the record looks like a fifth acquisition, but on Triton it reads more closed at equal length (0.297 against 0.254 +- 0.014) and on both devices a few tenths more free ends per mm; within chance for eleven rows, not followed up. Hold VLB rows of this harness against VLB rows of this harness.",
+  "The counters on circles (spokes.py, mycount.py) were made and calibrated on real pictures and on pictures of the judging renderer; on pictures of the chain their counts are new. In the probes 25 to 26 vessels stand out on the 1.2 mm circle where the node table has 26 drawn pieces of 15 um and more; whether the marked crossings are those vessels was not checked crossing by crossing.",
+  "Nobody looked at a picture for this work, no person and no AI vision model: no judgement by eye is in the table, and no sheet was made. No picture is kept.",
+  "A probe is no design: a wide vessel ends where its thin continuation was taken, and what is left out carries no blood. The probe of the bed generator was run as well although the task named only that of sprouts.",
+  "Passed on from colleagues and not checked here: the experiment's 'eye 6001 is the most closed of the four'; the nerve fibre bed 'about 2 mm/mm2 by the specification's own rule' (the experiment's, called firm by its verification); the widening of lumens by the judging renderer; half a spoke per circle in a bed without direction; the bed generator's builder's 90.5 % of arterial places on arteries under 15 um over eight eyes (here 89 % for eye 6001, and 64.0 mmHg needed at the arterial roots where the tree has 46.1, against the coordinator's 68 and 47).",
+  "Beyond the task and offered, not done: the fit of the overlap constant and of Triton's coefficient of variation (the verification's step 2); a dozen VLB acquisitions with the vessels cut each way; the table on more eyes than 6001."
+ ]
+}

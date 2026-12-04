@@ -1,0 +1,98 @@
+6001 {"needed_at_the_arterial_roots_mmhg (weighted by inflow)": 64.6, "pressure_at_which_the_blood_reaches_the_veins_mmhg": 28.4, "spent_between_root_and_veins_mmhg": {"vessels between beds (bed 4)": 1.7, "the three beds (1 to 3)": 33.0, "the bed of the nerve fibre layer (0)": 1.5}, "the same by role of the piece (1 a1, 2 v1, 3 capillary, 4 ring, 5 collecting venule, 6 arteriole down, 7 venule up, 8 between beds, 9 nerve fibre)": {"1": 0.9, "2": 0.62, "3": 31.43, "4": 0.0, "5": 0.02, "6": 0.49, "7": 0.71, "8": 0.52, "9": 1.49, "10": 0.02}, "tree_pressure_at_the_roots_mmhg (weighted by inflow)": 46.0, "fall_of_the_arterial_tree_before_the_roots_mmhg (from 62 at the disc; weighted by inflow)": {"under 15 um": 3.1, "15 to 20 um": 0.7, "20 um and more": 12.4}, "arterial_roots": 556, "roots_that_need_more_than_100_mmhg": {"count": 32, "share_of_roots": 0.058, "share_of_inflow": 0.1, "lumen_of_the_
+6002 {"needed_at_the_arterial_roots_mmhg (weighted by inflow)": 77.5, "pressure_at_which_the_blood_reaches_the_veins_mmhg": 30.9, "spent_between_root_and_veins_mmhg": {"vessels between beds (bed 4)": 1.7, "the three beds (1 to 3)": 37.4, "the bed of the nerve fibre layer (0)": 7.5}, "the same by role of the piece (1 a1, 2 v1, 3 capillary, 4 ring, 5 collecting venule, 6 arteriole down, 7 venule up, 8 between beds, 9 nerve fibre)": {"1": 2.24, "2": 0.62, "3": 34.98, "4": 0.01, "5": 0.02, "6": 0.51, "7": 0.68, "8": 0.51, "9": 7.02, "10": 0.03}, "tree_pressure_at_the_roots_mmhg (weighted by inflow)": 47.5, "fall_of_the_arterial_tree_before_the_roots_mmhg (from 62 at the disc; weighted by inflow)": {"under 15 um": 2.9, "15 to 20 um": 0.7, "20 um and more": 11.0}, "arterial_roots": 442, "roots_that_need_more_than_100_mmhg": {"count": 45, "share_of_roots": 0.102, "share_of_inflow": 0.164, "lumen_of_
+6003 {"needed_at_the_arterial_roots_mmhg (weighted by inflow)": 94.6, "pressure_at_which_the_blood_reaches_the_veins_mmhg": 35.3, "spent_between_root_and_veins_mmhg": {"vessels between beds (bed 4)": 2.7, "the three beds (1 to 3)": 46.1, "the bed of the nerve fibre layer (0)": 10.5}, "the same by role of the piece (1 a1, 2 v1, 3 capillary, 4 ring, 5 collecting venule, 6 arteriole down, 7 venule up, 8 between beds, 9 nerve fibre)": {"1": 1.78, "2": 0.93, "3": 43.74, "4": 0.2, "5": 0.05, "6": 0.61, "7": 0.94, "8": 1.17, "9": 9.81, "10": 0.09}, "tree_pressure_at_the_roots_mmhg (weighted by inflow)": 41.9, "fall_of_the_arterial_tree_before_the_roots_mmhg (from 62 at the disc; weighted by inflow)": {"under 15 um": 4.8, "15 to 20 um": 0.7, "20 um and more": 14.9}, "arterial_roots": 517, "roots_that_need_more_than_100_mmhg": {"count": 108, "share_of_roots": 0.209, "share_of_inflow": 0.227, "lumen_of
+6004 {"needed_at_the_arterial_roots_mmhg (weighted by inflow)": 72.5, "pressure_at_which_the_blood_reaches_the_veins_mmhg": 29.4, "spent_between_root_and_veins_mmhg": {"vessels between beds (bed 4)": 2.4, "the three beds (1 to 3)": 36.5, "the bed of the nerve fibre layer (0)": 4.2}, "the same by role of the piece (1 a1, 2 v1, 3 capillary, 4 ring, 5 collecting venule, 6 arteriole down, 7 venule up, 8 between beds, 9 nerve fibre)": {"1": 1.19, "2": 0.69, "3": 34.55, "4": 0.0, "5": 0.03, "6": 0.59, "7": 0.9, "8": 0.92, "9": 4.17, "10": 0.01}, "tree_pressure_at_the_roots_mmhg (weighted by inflow)": 47.7, "fall_of_the_arterial_tree_before_the_roots_mmhg (from 62 at the disc; weighted by inflow)": {"under 15 um": 2.6, "15 to 20 um": 0.7, "20 um and more": 11.2}, "arterial_roots": 447, "roots_that_need_more_than_100_mmhg": {"count": 28, "share_of_roots": 0.063, "share_of_inflow": 0.12, "lumen_of_the
+6005 {"needed_at_the_arterial_roots_mmhg (weighted by inflow)": 39.2, "pressure_at_which_the_blood_reaches_the_veins_mmhg": 23.4, "spent_between_root_and_veins_mmhg": {"vessels between beds (bed 4)": 0.9, "the three beds (1 to 3)": 14.0, "the bed of the nerve fibre layer (0)": 0.9}, "the same by role of the piece (1 a1, 2 v1, 3 capillary, 4 ring, 5 collecting venule, 6 arteriole down, 7 venule up, 8 between beds, 9 nerve fibre)": {"1": 0.47, "2": 0.31, "3": 13.18, "4": 0.0, "5": 0.01, "6": 0.23, "7": 0.41, "8": 0.26, "9": 0.92, "10": 0.02}, "tree_pressure_at_the_roots_mmhg (weighted by inflow)": 52.1, "fall_of_the_arterial_tree_before_the_roots_mmhg (from 62 at the disc; weighted by inflow)": {"under 15 um": 1.6, "15 to 20 um": 0.5, "20 um and more": 7.9}, "arterial_roots": 485, "roots_that_need_more_than_100_mmhg": {"count": 4, "share_of_roots": 0.008, "share_of_inflow": 0.02, "lumen_of_the_
+6006 {"needed_at_the_arterial_roots_mmhg (weighted by inflow)": 64.8, "pressure_at_which_the_blood_reaches_the_veins_mmhg": 28.4, "spent_between_root_and_veins_mmhg": {"vessels between beds (bed 4)": 1.7, "the three beds (1 to 3)": 32.4, "the bed of the nerve fibre layer (0)": 2.4}, "the same by role of the piece (1 a1, 2 v1, 3 capillary, 4 ring, 5 collecting venule, 6 arteriole down, 7 venule up, 8 between beds, 9 nerve fibre)": {"1": 0.9, "2": 0.52, "3": 30.91, "4": 0.01, "5": 0.02, "6": 0.4, "7": 0.66, "8": 0.61, "9": 2.35, "10": 0.02}, "tree_pressure_at_the_roots_mmhg (weighted by inflow)": 46.0, "fall_of_the_arterial_tree_before_the_roots_mmhg (from 62 at the disc; weighted by inflow)": {"under 15 um": 3.1, "15 to 20 um": 0.7, "20 um and more": 12.5}, "arterial_roots": 441, "roots_that_need_more_than_100_mmhg": {"count": 23, "share_of_roots": 0.052, "share_of_inflow": 0.083, "lumen_of_th
+6007 {"needed_at_the_arterial_roots_mmhg (weighted by inflow)": 60.9, "pressure_at_which_the_blood_reaches_the_veins_mmhg": 28.5, "spent_between_root_and_veins_mmhg": {"vessels between beds (bed 4)": 1.9, "the three beds (1 to 3)": 26.8, "the bed of the nerve fibre layer (0)": 3.7}, "the same by role of the piece (1 a1, 2 v1, 3 capillary, 4 ring, 5 collecting venule, 6 arteriole down, 7 venule up, 8 between beds, 9 nerve fibre)": {"1": 1.2, "2": 0.69, "3": 25.18, "4": 0.0, "5": 0.02, "6": 0.44, "7": 0.73, "8": 0.78, "9": 3.31, "10": 0.04}, "tree_pressure_at_the_roots_mmhg (weighted by inflow)": 45.0, "fall_of_the_arterial_tree_before_the_roots_mmhg (from 62 at the disc; weighted by inflow)": {"under 15 um": 3.0, "15 to 20 um": 0.5, "20 um and more": 13.7}, "arterial_roots": 498, "roots_that_need_more_than_100_mmhg": {"count": 27, "share_of_roots": 0.054, "share_of_inflow": 0.103, "lumen_of_th
+6008 {"needed_at_the_arterial_roots_mmhg (weighted by inflow)": 68.6, "pressure_at_which_the_blood_reaches_the_veins_mmhg": 26.3, "spent_between_root_and_veins_mmhg": {"vessels between beds (bed 4)": 2.4, "the three beds (1 to 3)": 37.3, "the bed of the nerve fibre layer (0)": 2.6}, "the same by role of the piece (1 a1, 2 v1, 3 capillary, 4 ring, 5 collecting venule, 6 arteriole down, 7 venule up, 8 between beds, 9 nerve fibre)": {"1": 1.34, "2": 0.92, "3": 34.99, "4": 0.0, "5": 0.05, "6": 0.81, "7": 1.07, "8": 0.5, "9": 2.54, "10": 0.05}, "tree_pressure_at_the_roots_mmhg (weighted by inflow)": 48.2, "fall_of_the_arterial_tree_before_the_roots_mmhg (from 62 at the disc; weighted by inflow)": {"under 15 um": 2.5, "15 to 20 um": 0.6, "20 um and more": 10.9}, "arterial_roots": 401, "roots_that_need_more_than_100_mmhg": {"count": 39, "share_of_roots": 0.097, "share_of_inflow": 0.133, "lumen_of_th
+{
+ "needed at the arterial roots, mmHg": [
+  67.84,
+  14.66
+ ],
+ "at which the blood reaches the veins, mmHg": [
+  28.82,
+  3.22
+ ],
+ "spent in the vessels between beds, mmHg": [
+  1.93,
+  0.53
+ ],
+ "spent in the three beds, mmHg": [
+  32.94,
+  8.81
+ ],
+ "spent in the bed of the nerve fibre layer, mmHg": [
+  4.16,
+  3.06
+ ],
+ "tree pressure at the roots, mmHg": [
+  46.8,
+  2.74
+ ],
+ "fall of the arterial tree before the roots in drawn vessels under 15 um, mmHg": [
+  2.95,
+  0.84
+ ],
+ "the same in drawn vessels of 15 to 20 um": [
+  0.64,
+  0.09
+ ],
+ "the same in drawn vessels of 20 um and more": [
+  11.81,
+  1.97
+ ],
+ "roots that need more than 100 mmHg: share of roots": [
+  0.08,
+  0.06
+ ],
+ "their share of the inflow": [
+  0.12,
+  0.06
+ ],
+ "their inflow, pL/s (median of an eye)": [
+  122.41,
+  47.21
+ ],
+ "inflow of all roots, pL/s": [
+  48.48,
+  11.02
+ ],
+ "vessels that leave such a root": [
+  1.0,
+  0.0
+ ],
+ "vessels that leave a root": [
+  1.0,
+  0.0
+ ],
+ "lumen of the drawn vessel at such a root, um": [
+  11.87,
+  0.68
+ ],
+ "at any root": [
+  11.16,
+  0.7
+ ],
+ "drawn way under 15 um to such a root, mm": [
+  0.11,
+  0.01
+ ],
+ "to any root": [
+  0.17,
+  0.02
+ ],
+ "roots on the same thin arterial part, such a root": [
+  6.88,
+  1.9
+ ],
+ "any root": [
+  7.75,
+  1.2
+ ],
+ "share of their pressure above the veins spent in the first 100 um of way": [
+  0.29,
+  0.11
+ ]
+}

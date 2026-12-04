@@ -1,0 +1,459 @@
+{
+ "mesh/fovea3_2001_nodes.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/networks/2001_fovea3_nodes.parquet",
+  "md5": "46784c607fcc443038574ac74e3da94e",
+  "bytes": 4934937,
+  "changed": "22:11:06"
+ },
+ "mesh/fovea3_2001_segments.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/networks/2001_fovea3_segments.parquet",
+  "md5": "439a9751b3a2696c6ed99a79d19cc57f",
+  "bytes": 4457186,
+  "changed": "22:11:06"
+ },
+ "mesh/fovea3_2001.json": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/networks/2001_fovea3.json",
+  "md5": "272c4d6a3dfc362bc17fae6763f8d397",
+  "bytes": 27922,
+  "changed": "22:11:06"
+ },
+ "mesh/fovea3_2001_layers.npz": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/networks/2001_fovea3_layers.npz",
+  "md5": "b25552b85a03d655df1274b80b717815",
+  "bytes": 142526,
+  "changed": "22:11:06"
+ },
+ "mesh/fovea3_57_nodes.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/networks/57_fovea3_nodes.parquet",
+  "md5": "93b53a40f0e26765f7496c7f943a40b0",
+  "bytes": 5397567,
+  "changed": "22:11:17"
+ },
+ "mesh/fovea3_57_segments.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/networks/57_fovea3_segments.parquet",
+  "md5": "54a1a872b048b86e9d913a4db8e734d4",
+  "bytes": 4914711,
+  "changed": "22:11:17"
+ },
+ "mesh/fovea3_57.json": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/networks/57_fovea3.json",
+  "md5": "afe3d52805f8d9c1a9defe88a5f14f43",
+  "bytes": 27049,
+  "changed": "22:11:17"
+ },
+ "mesh/fovea3_57_layers.npz": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/networks/57_fovea3_layers.npz",
+  "md5": "99e568b4e9e519c51027ecfc0121da81",
+  "bytes": 142431,
+  "changed": "22:11:17"
+ },
+ "mesh/fovea6_2001_nodes.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/networks/2001_fovea6_nodes.parquet",
+  "md5": "fea86e2f62e120683c8996acdb64b8ba",
+  "bytes": 14535639,
+  "changed": "22:11:51"
+ },
+ "mesh/fovea6_2001_segments.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/networks/2001_fovea6_segments.parquet",
+  "md5": "99d62085b81ce5855ad44fa154574058",
+  "bytes": 12376288,
+  "changed": "22:11:51"
+ },
+ "mesh/fovea6_2001.json": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/networks/2001_fovea6.json",
+  "md5": "8517ed5adcf74143bd819d9a382de610",
+  "bytes": 36096,
+  "changed": "22:11:51"
+ },
+ "mesh/fovea6_2001_layers.npz": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/networks/2001_fovea6_layers.npz",
+  "md5": "dc8cab48ac4ab2e53719062c2bb1a206",
+  "bytes": 450944,
+  "changed": "22:11:51"
+ },
+ "mesh/disc_57_nodes.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/networks/57_disc4p5_nodes.parquet",
+  "md5": "7567abb95960fe742598fe1f2f9a4dec",
+  "bytes": 9055139,
+  "changed": "22:12:10"
+ },
+ "mesh/disc_57_segments.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/networks/57_disc4p5_segments.parquet",
+  "md5": "c380c9198ec458321b97b71012b120d4",
+  "bytes": 7507324,
+  "changed": "22:12:10"
+ },
+ "mesh/disc_57.json": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/networks/57_disc4p5.json",
+  "md5": "526493d1a0a8d8f6c988b3199ffc3174",
+  "bytes": 27948,
+  "changed": "22:12:10"
+ },
+ "mesh/disc_57_layers.npz": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/networks/57_disc4p5_layers.npz",
+  "md5": "6e673e23c66a3ebe08c2dde9f425a40e",
+  "bytes": 279364,
+  "changed": "22:12:10"
+ },
+ "mesh/temporal_2001_nodes.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/networks/2001_temporal_superior3_nodes.parquet",
+  "md5": "c38838255035cc7b1684859a36dc85b6",
+  "bytes": 2560178,
+  "changed": "22:12:18"
+ },
+ "mesh/temporal_2001_segments.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/networks/2001_temporal_superior3_segments.parquet",
+  "md5": "874a3919e41b57e45a072b02b42b1749",
+  "bytes": 2116726,
+  "changed": "22:12:18"
+ },
+ "mesh/temporal_2001.json": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/networks/2001_temporal_superior3.json",
+  "md5": "2d3569871749ca35ae4af3cad74bc4e2",
+  "bytes": 27123,
+  "changed": "22:12:18"
+ },
+ "mesh/temporal_2001_layers.npz": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/networks/2001_temporal_superior3_layers.npz",
+  "md5": "1105ec09f4d5b26a8a53eb58564c05e9",
+  "bytes": 139785,
+  "changed": "22:12:18"
+ },
+ "units/fovea3_2001_nodes.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/networks/2001_fovea3mm_nodes.parquet",
+  "md5": "87b5578d81bb6842561a6475789c55a2",
+  "bytes": 5047880,
+  "changed": "22:44:10"
+ },
+ "units/fovea3_2001_segments.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/networks/2001_fovea3mm_segments.parquet",
+  "md5": "c6e297c6114277ad704b181828789627",
+  "bytes": 3628943,
+  "changed": "22:44:10"
+ },
+ "units/fovea3_2001.json": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/networks/2001_fovea3mm.json",
+  "md5": "b9332ffc8ff029cd784181e64665673a",
+  "bytes": 73151,
+  "changed": "22:44:10"
+ },
+ "units/fovea3_2001_layers.npz": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/networks/2001_fovea3mm_layers.npz",
+  "md5": "db321857a03779a2120124af1c283c5e",
+  "bytes": 898122,
+  "changed": "22:44:10"
+ },
+ "units/fovea3_57_nodes.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/networks/57_fovea3mm_nodes.parquet",
+  "md5": "515de3ce468aa5a98ea485cc52e8fe3e",
+  "bytes": 5333702,
+  "changed": "22:44:15"
+ },
+ "units/fovea3_57_segments.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/networks/57_fovea3mm_segments.parquet",
+  "md5": "7fadf0feba83fdf0a25518d5ad3a9909",
+  "bytes": 3887353,
+  "changed": "22:44:16"
+ },
+ "units/fovea3_57.json": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/networks/57_fovea3mm.json",
+  "md5": "c9a952351d76acb35ae2f41c6293763d",
+  "bytes": 74509,
+  "changed": "22:44:16"
+ },
+ "units/fovea3_57_layers.npz": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/networks/57_fovea3mm_layers.npz",
+  "md5": "ec20a6116fe4a7ffcbe36fb6d9a3d883",
+  "bytes": 903619,
+  "changed": "22:44:16"
+ },
+ "units/fovea6_2001_nodes.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/networks/2001_fovea6mm_nodes.parquet",
+  "md5": "2250d727a7929e38448651f93db6c0c4",
+  "bytes": 12047725,
+  "changed": "22:44:25"
+ },
+ "units/fovea6_2001_segments.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/networks/2001_fovea6mm_segments.parquet",
+  "md5": "b88fdca02e168d0b4c730ae20864955e",
+  "bytes": 8297816,
+  "changed": "22:44:25"
+ },
+ "units/fovea6_2001.json": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/networks/2001_fovea6mm.json",
+  "md5": "65fc53738c9b018348a2dcd0aa5c048e",
+  "bytes": 138619,
+  "changed": "22:44:25"
+ },
+ "units/fovea6_2001_layers.npz": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/networks/2001_fovea6mm_layers.npz",
+  "md5": "df4e7523caaee8520751a3aa658259c5",
+  "bytes": 2670043,
+  "changed": "22:44:25"
+ },
+ "units/disc_57_nodes.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/networks/57_disc4p5mm_nodes.parquet",
+  "md5": "175774c62bc97269e2591b58544401ce",
+  "bytes": 8621466,
+  "changed": "22:44:31"
+ },
+ "units/disc_57_segments.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/networks/57_disc4p5mm_segments.parquet",
+  "md5": "fd2dedd4d495b11941d472073d83a1e0",
+  "bytes": 6150175,
+  "changed": "22:44:31"
+ },
+ "units/disc_57.json": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/networks/57_disc4p5mm.json",
+  "md5": "6c3b3e6ad8a407c04e8d6f1ffd658841",
+  "bytes": 76853,
+  "changed": "22:44:31"
+ },
+ "units/disc_57_layers.npz": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/networks/57_disc4p5mm_layers.npz",
+  "md5": "3527ab077c1aef67ebdc18569f5221e0",
+  "bytes": 1711642,
+  "changed": "22:44:31"
+ },
+ "units/temporal_2001_nodes.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/networks/2001_temporalsuperior3mm_nodes.parquet",
+  "md5": "91f956a49c40b713facc301f64cc043c",
+  "bytes": 2644480,
+  "changed": "22:44:34"
+ },
+ "units/temporal_2001_segments.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/networks/2001_temporalsuperior3mm_segments.parquet",
+  "md5": "5d7ce8beb1c0ba1f1d270178893d98e3",
+  "bytes": 1585111,
+  "changed": "22:44:34"
+ },
+ "units/temporal_2001.json": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/networks/2001_temporalsuperior3mm.json",
+  "md5": "0e40eec7d4bfb34840045480bff898ef",
+  "bytes": 35381,
+  "changed": "22:44:34"
+ },
+ "units/temporal_2001_layers.npz": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/networks/2001_temporalsuperior3mm_layers.npz",
+  "md5": "af8abb8d2c6f7480238c2e5ad5e3f2aa",
+  "bytes": 789443,
+  "changed": "22:44:34"
+ },
+ "growth/fovea3_2001_nodes.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/2001_fovea3_nodes.parquet",
+  "md5": "dc7059305cac39139b7abe29c9a4e344",
+  "bytes": 2821061,
+  "changed": "23:27:09"
+ },
+ "growth/fovea3_2001_segments.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/2001_fovea3_segments.parquet",
+  "md5": "25a13cf5530fb2d7570bf834affa4ef5",
+  "bytes": 2374162,
+  "changed": "23:27:09"
+ },
+ "growth/fovea3_2001.json": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/2001_fovea3.json",
+  "md5": "b84a2ee4abce79e118ea2ddaf0b1ea6f",
+  "bytes": 124609,
+  "changed": "23:27:09"
+ },
+ "growth/fovea3_57_nodes.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/57_fovea3_nodes.parquet",
+  "md5": "cf7eba9c65b2282bc5eac44624d6c8e6",
+  "bytes": 3348185,
+  "changed": "23:27:26"
+ },
+ "growth/fovea3_57_segments.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/57_fovea3_segments.parquet",
+  "md5": "68829ae733620826c0462d74a7eaea10",
+  "bytes": 2941811,
+  "changed": "23:27:26"
+ },
+ "growth/fovea3_57.json": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/57_fovea3.json",
+  "md5": "5c8d032f5b0381d3e1eca6d8fa13e906",
+  "bytes": 132028,
+  "changed": "23:27:26"
+ },
+ "growth/fovea6_2001_nodes.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/2001_fovea6_nodes.parquet",
+  "md5": "d114c00433295b6a9e82e4ded4170c60",
+  "bytes": 9167282,
+  "changed": "23:28:03"
+ },
+ "growth/fovea6_2001_segments.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/2001_fovea6_segments.parquet",
+  "md5": "65228debdf9292760ad5dc80bce17dfe",
+  "bytes": 8112843,
+  "changed": "23:28:03"
+ },
+ "growth/fovea6_2001.json": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/2001_fovea6.json",
+  "md5": "170a21830bbdc8997d0ddbf6c73bdce2",
+  "bytes": 328224,
+  "changed": "23:28:03"
+ },
+ "growth/disc_57_nodes.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/57_disc4.5_nodes.parquet",
+  "md5": "96d423f7c4512725ed493df2bf376e16",
+  "bytes": 6866132,
+  "changed": "23:28:35"
+ },
+ "growth/disc_57_segments.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/57_disc4.5_segments.parquet",
+  "md5": "3550a6ce49996533b84c7dab9b07f113",
+  "bytes": 6244702,
+  "changed": "23:28:35"
+ },
+ "growth/disc_57.json": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/57_disc4.5.json",
+  "md5": "8d8b53bcb538b0be9a30cef7c6a6d14d",
+  "bytes": 169280,
+  "changed": "23:28:35"
+ },
+ "growth/temporal_2001_nodes.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/2001_temporal3_nodes.parquet",
+  "md5": "9b9e3407bb811f761ea138e852b7d71e",
+  "bytes": 1599366,
+  "changed": "23:28:44"
+ },
+ "growth/temporal_2001_segments.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/2001_temporal3_segments.parquet",
+  "md5": "706e04e2c7821bcd803564157587c635",
+  "bytes": 1083390,
+  "changed": "23:28:44"
+ },
+ "growth/temporal_2001.json": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/2001_temporal3.json",
+  "md5": "b4f06d70043d40c8dc0897d5618e6af8",
+  "bytes": 83893,
+  "changed": "23:28:44"
+ },
+ "_taken": "2026-12-03 00:20:10 UTC",
+ "growth/macula4_1_nodes.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/more/1_macula4_nodes.parquet",
+  "md5": "f2560909798d515cb891ef8d249aff54",
+  "bytes": 5573789,
+  "changed": "23:30:16"
+ },
+ "growth/macula4_1_segments.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/more/1_macula4_segments.parquet",
+  "md5": "daea612295ccec4b69045a6c1bf93ac2",
+  "bytes": 4572942,
+  "changed": "23:30:17"
+ },
+ "growth/macula4_1.json": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/more/1_macula4.json",
+  "md5": "4b0c81e8ffe84fd17aaab34a920ad8d5",
+  "bytes": 188572,
+  "changed": "23:30:17"
+ },
+ "growth/macula4_2_nodes.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/more/2_macula4_nodes.parquet",
+  "md5": "e28f3ed7d48dd36d1cf42b07dae57e02",
+  "bytes": 5287991,
+  "changed": "23:31:17"
+ },
+ "growth/macula4_2_segments.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/more/2_macula4_segments.parquet",
+  "md5": "9d14da93365c0199c21f09c2bf935ee8",
+  "bytes": 4270408,
+  "changed": "23:31:17"
+ },
+ "growth/macula4_2.json": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/more/2_macula4.json",
+  "md5": "3c0fa894dbf2b82bc3109c649ecf096f",
+  "bytes": 194842,
+  "changed": "23:31:17"
+ },
+ "growth/macula4_3_nodes.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/more/3_macula4_nodes.parquet",
+  "md5": "ef129d3e45503f605c6c53ae120d2780",
+  "bytes": 5037312,
+  "changed": "23:31:16"
+ },
+ "growth/macula4_3_segments.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/more/3_macula4_segments.parquet",
+  "md5": "3a29fefdc8f946b5d9112e593d014ca6",
+  "bytes": 4055672,
+  "changed": "23:31:16"
+ },
+ "growth/macula4_3.json": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/more/3_macula4.json",
+  "md5": "497a3142def41b7fb2e99b69d34a52e0",
+  "bytes": 208141,
+  "changed": "23:31:16"
+ },
+ "growth/macula4_4_nodes.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/more/4_macula4_nodes.parquet",
+  "md5": "37fd591aae41af260b0c7d409aa3be02",
+  "bytes": 5765863,
+  "changed": "23:32:09"
+ },
+ "growth/macula4_4_segments.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/more/4_macula4_segments.parquet",
+  "md5": "0fbe808706a56f27a9e7d8dfe76450d1",
+  "bytes": 4805132,
+  "changed": "23:32:09"
+ },
+ "growth/macula4_4.json": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/more/4_macula4.json",
+  "md5": "58edcfd4bb726d8794f8adeeb0b0d00f",
+  "bytes": 188927,
+  "changed": "23:32:09"
+ },
+ "growth/macula4_5_nodes.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/more/5_macula4_nodes.parquet",
+  "md5": "bc4096822b48f1ab03abb20ef05ca7fd",
+  "bytes": 6338129,
+  "changed": "23:32:13"
+ },
+ "growth/macula4_5_segments.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/more/5_macula4_segments.parquet",
+  "md5": "736ee5d7417eb49e23ee5195f50eb9f4",
+  "bytes": 5775820,
+  "changed": "23:32:13"
+ },
+ "growth/macula4_5.json": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/more/5_macula4.json",
+  "md5": "cb057ecf65faa3c695ff37292e91f3a2",
+  "bytes": 190276,
+  "changed": "23:32:13"
+ },
+ "growth/macula4_6_nodes.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/more/6_macula4_nodes.parquet",
+  "md5": "8e50d25256304f178f511c932ab5b162",
+  "bytes": 5986858,
+  "changed": "23:32:33"
+ },
+ "growth/macula4_6_segments.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/more/6_macula4_segments.parquet",
+  "md5": "a8ef3083c4bb032690b41f8810fa1290",
+  "bytes": 5208010,
+  "changed": "23:32:33"
+ },
+ "growth/macula4_6.json": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/more/6_macula4.json",
+  "md5": "7f9d9ffa60d81b9f8d262ed00c97dd8d",
+  "bytes": 184640,
+  "changed": "23:32:33"
+ },
+ "growth/macula4_57_nodes.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/more/57_macula4_nodes.parquet",
+  "md5": "704599bc2593735be66bbd2ec7afc99a",
+  "bytes": 5782897,
+  "changed": "23:30:19"
+ },
+ "growth/macula4_57_segments.parquet": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/more/57_macula4_segments.parquet",
+  "md5": "2303409b70396349a8a7fd541459d23c",
+  "bytes": 4884812,
+  "changed": "23:30:20"
+ },
+ "growth/macula4_57.json": {
+  "source": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/more/57_macula4.json",
+  "md5": "e9bd51c90d5598d995367c42710282cc",
+  "bytes": 196793,
+  "changed": "23:30:20"
+ }
+}

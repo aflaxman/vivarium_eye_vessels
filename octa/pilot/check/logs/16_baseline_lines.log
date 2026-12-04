@@ -1,0 +1,6 @@
+kreitner2024: 20 files; thin removes 2.2 % of the line pixels (1.7 to 2.7); skeletonize removes 0.00 %
+null_curves: 20 files; thin removes 2.5 % of the line pixels (1.9 to 3.0); skeletonize removes 0.00 %
+mesh_physics_svc: first 12 files; thin removes 2.8 %; skeletonize removes 0.16 %
+mesh_export_svc: first 12 files; thin removes 2.4 %; skeletonize removes 0.19 %
+mesh_physics_dvc: first 12 files; thin removes 5.4 %; skeletonize removes 0.41 %
+growth_export_dvc: first 12 files; thin removes 5.0 %; skeletonize removes 0.36 %

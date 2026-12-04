@@ -1,0 +1,34 @@
+15:06:23 folders swapped
+prototype as delivered against the delivered files of eye 6001 (md5 of segments, nodes; hash seed 11 against 0): d8df414e5569373ddd6042a19c9c42d0 d8df414e5569373ddd6042a19c9c42d0 | 9b17cb4ec89487379f59f35e03ac9585 9b17cb4ec89487379f59f35e03ac9585
+{"seconds": 17.6, "peak_mb": 540, "pieces": 155155, "with_flow": 155155, "unsolved_units": 0, "flow_seconds": 1.91}
+flowtrue_6001 [field] a_in_b pieces 95883 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0 b_in_a pieces 95883 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0 
+flowtrue_6001 [saved] a_in_b pieces 155155 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0 b_in_a pieces 155155 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0 
+{"tracings": {"0_100": {"mean": 0.255, "sd": 0.037}, "0_300": {"mean": 0.323, "sd": 0.053}, "15_100": {"mean": 0.338, "sd": 0.046}, "15_300": {"mean": 0.37, "sd": 0.051}, "15_60": {"mean": 0.335, "sd": 0.052}, "60_100": {"mean": 0.345, "sd": 0.05}, "100_200": {"mean": 0.385, "sd": 0.072}, "200_300": {"mean": 0.408, "sd": 0.075}}, "combined": {"0_100": {"mean": 0.277, "sd": 0.032}, "0_300": {"mean": 0.403, "sd": 0.048}, "15_100": {"mean": 0.369, "sd": 0.04}, "15_300": {"mean": 0.431, "sd": 0.052}
+wrote sheets/look2_lines_eye6001.png
+{"OCTAGON deep slab, 3 mm, healthy": {"scans": 36, "median": 39.098668400487, "q1": 37.56474735305554, "q3": 40.73049930200983, "n": 36}, "AROMA deep slab with projections removed, 3 mm (first 60 training folders, every quality grade)": {"scans": 15, "median": 52.717854566913644, "q1": 51.9965903875
+wrote sheets/look3_rendered_eyes_6001_6002.png
+}
+probe written /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/work/probe/eye6001_under15 131584 of 155155 pieces
+probe written /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/work/probe/eye6001_under20 129137 of 155155 pieces
+wrote sheet
+{"spread_between_crossings_V": 0.07993582010314691, "bed_brightness_V": 0.3857545253834623, "vessels_that_stand_out_per_circle": 7.25, "share_of_crossings_within_20deg_of_the_radius": 0.3093073593073593, "cos2_of_all_crossings": 0.2181599708114065}
+table written: 115 lines
+A1 the same tissue in every field                                meets 
+A2 randomness fixed in the tissue                                meets 
+A3 a bounded reach                                               meets 
+A4 joined to both sides                                          meets 
+A5 cost                                                          meets 
+B1 (H5) superficial bed in its largest connected part            meets 
+B2 same-bed crossings at one depth without a junction            meets 
+B3 capillary-free zone                                           meets 
+B4 length per area                                               near 
+B5 loop areas wall to wall                                       near 
+B6 lumen, junctions, course                                      meets 
+B7 avascular zone                                                meets 
+B8 superficial bed: direction, vessels that run on, rows         meets 
+B9 deep bed                                                      near 
+B10 intermediate bed                                             misses 
+C1 flow by the specification's solver and boundary conditions    misses {'F3': 'near', 'F4': 'misses', 'F5': 'misses', 'F6': 'meets', 'F8': 'misses'}
+C2 (F7) pressure the solve needs at the arterial roots           reported 
+C3 a lumen is a function of the tissue                           meets 
+15:11:10 FINISH_DONE

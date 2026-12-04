@@ -1,0 +1,7 @@
+grew eye 6101 in 17.2 s (60790 rows)
+{"proto": "dissolve", "seed": 6101, "centre": [0.0, 0.0], "side": 3.0, "margin": 0.4, "halo": 1.0, "flow": false, "seconds_make": 24.5, "seconds_process": 26.0, "peak_memory_mb": 365.3, "pythonhashseed": "0", "pieces": 123308}
+{"proto": "dissolve", "seed": 6101, "centre": [0.5, 0.0], "side": 4.0, "margin": 0.4, "halo": 1.0, "flow": false, "seconds_make": 27.6, "seconds_process": 28.3, "peak_memory_mb": 477.8, "pythonhashseed": "4242", "pieces": 197029}
+{"proto": "dissolve", "seed": 6101, "centre": [0.137, -0.291], "side": 3.0, "margin": 0.4, "halo": 1.0, "flow": false, "seconds_make": 24.7, "seconds_process": 26.0, "peak_memory_mb": 364.9, "pythonhashseed": "11", "pieces": 123128}
+dissolve: 3 mm at the fovea in 4 mm about (0.5, 0) | field proper: pieces 75728 without 0 / 0 lumen 0 label 0 | field and margin: pieces 123308 without 0 / 0 lumen 0 label 0 | bytes None
+dissolve: 3 mm about (0.137, -0.291) in 4 mm about (0.5, 0) | field proper: pieces 75492 without 0 / 0 lumen 0 label 0 | field and margin: pieces 123128 without 0 / 0 lumen 0 label 0 | bytes None
+dissolve: 3 mm about (0.137, -0.291) and 3 mm at the fovea | field proper: pieces 64595 without 0 / 0 lumen 0 label 0 | field and margin: pieces 109288 without 0 / 0 lumen 0 label 0 | bytes None

@@ -1,0 +1,120 @@
+20:24:26 spec_6002: eye 6002, 137309 pieces (9863 drawn), field 3 mm about (0.0, 0.0)
+20:24:26 pictures of angiovue_3mm: forms VL, seeds (1,)
+20:25:10    angiovue_3mm VL seed 1: acquired in 11 s, measured in 3 s
+20:25:10 pictures of triton_3mm: forms VL, seeds (1,)
+20:25:46    triton_3mm VL seed 1: acquired in 7 s, measured in 3 s
+20:25:47 network: 1 s
+20:25:52 flow: 5 s
+20:25:52 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/spec_6002.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/spec_6002.md (86 s, peak 1097 MB)
+20:25:53 dissolve_6002: eye 6002, 138705 pieces (5107 drawn), field 3 mm about (0.0, 0.0)
+20:25:53 pictures of angiovue_3mm: forms VL, seeds (1,)
+20:26:30    angiovue_3mm VL seed 1: acquired in 11 s, measured in 2 s
+20:26:30 pictures of triton_3mm: forms VL, seeds (1,)
+20:27:10    triton_3mm VL seed 1: acquired in 9 s, measured in 3 s
+20:27:11 network: 1 s
+20:27:21 flow: 10 s
+20:27:21 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/dissolve_6002.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/dissolve_6002.md (88 s, peak 1119 MB)
+20:27:23 branches_6002: eye 6002, 144930 pieces (10701 drawn), field 3 mm about (0.0, 0.0)
+20:27:23 pictures of angiovue_3mm: forms VL, seeds (1,)
+20:28:05    angiovue_3mm VL seed 1: acquired in 12 s, measured in 2 s
+20:28:05 pictures of triton_3mm: forms VL, seeds (1,)
+20:28:43    triton_3mm VL seed 1: acquired in 9 s, measured in 3 s
+20:28:44 network: 1 s
+20:28:52 flow: 8 s
+20:28:52 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/branches_6002.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/branches_6002.md (89 s, peak 1127 MB)
+20:28:54 spec_6103: eye 6103, 118080 pieces (10054 drawn), field 3 mm about (0.0, 0.0)
+20:28:54 pictures of angiovue_3mm: forms VL, seeds (1,)
+20:29:49    angiovue_3mm VL seed 1: acquired in 19 s, measured in 3 s
+20:29:49 pictures of triton_3mm: forms VL, seeds (1,)
+20:30:40    triton_3mm VL seed 1: acquired in 10 s, measured in 3 s
+20:30:41 network: 1 s
+20:30:46 flow: 5 s
+20:30:46 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/spec_6103.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/spec_6103.md (112 s, peak 1077 MB)
+20:30:47 dissolve_6103: eye 6103, 124107 pieces (5387 drawn), field 3 mm about (0.0, 0.0)
+20:30:47 pictures of angiovue_3mm: forms VL, seeds (1,)
+20:31:39    angiovue_3mm VL seed 1: acquired in 18 s, measured in 3 s
+20:31:39 pictures of triton_3mm: forms VL, seeds (1,)
+20:32:34    triton_3mm VL seed 1: acquired in 11 s, measured in 4 s
+20:32:36 network: 2 s
+20:32:48 flow: 12 s
+20:32:48 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/dissolve_6103.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/dissolve_6103.md (120 s, peak 1075 MB)
+20:32:50 branches_6103: eye 6103, 123382 pieces (10434 drawn), field 3 mm about (0.0, 0.0)
+20:32:50 pictures of angiovue_3mm: forms VL, seeds (1,)
+20:34:07    angiovue_3mm VL seed 1: acquired in 23 s, measured in 5 s
+20:34:07 pictures of triton_3mm: forms VL, seeds (1,)
+20:35:12    triton_3mm VL seed 1: acquired in 13 s, measured in 4 s
+20:35:13 network: 2 s
+20:35:25 flow: 11 s
+20:35:25 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/branches_6103.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/branches_6103.md (155 s, peak 1060 MB)
+20:35:27 spec_6003: eye 6003, 134196 pieces (10256 drawn), field 3 mm about (0.0, 0.0)
+20:35:27 pictures of angiovue_3mm: forms VL, seeds (1,)
+20:36:31    angiovue_3mm VL seed 1: acquired in 19 s, measured in 4 s
+20:36:31 pictures of triton_3mm: forms VL, seeds (1,)
+20:37:34    triton_3mm VL seed 1: acquired in 13 s, measured in 5 s
+20:37:36 network: 2 s
+20:37:45 flow: 9 s
+20:37:45 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/spec_6003.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/spec_6003.md (138 s, peak 1084 MB)
+20:37:48 dissolve_6003: eye 6003, 134134 pieces (5152 drawn), field 3 mm about (0.0, 0.0)
+20:37:48 pictures of angiovue_3mm: forms VL, seeds (1,)
+20:39:02    angiovue_3mm VL seed 1: acquired in 23 s, measured in 5 s
+20:39:02 pictures of triton_3mm: forms VL, seeds (1,)
+20:40:14    triton_3mm VL seed 1: acquired in 15 s, measured in 5 s
+20:40:16 network: 2 s
+20:40:29 flow: 14 s
+20:40:29 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/dissolve_6003.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/dissolve_6003.md (162 s, peak 1042 MB)
+20:40:32 branches_6003: eye 6003, 139981 pieces (10268 drawn), field 3 mm about (0.0, 0.0)
+20:40:32 pictures of angiovue_3mm: forms VL, seeds (1,)
+20:41:50    angiovue_3mm VL seed 1: acquired in 24 s, measured in 5 s
+20:41:50 pictures of triton_3mm: forms VL, seeds (1,)
+20:43:05    triton_3mm VL seed 1: acquired in 18 s, measured in 6 s
+20:43:07 network: 2 s
+20:43:18 flow: 10 s
+20:43:18 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/branches_6003.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/branches_6003.md (166 s, peak 1065 MB)
+20:43:20 spec_6104: eye 6104, 115134 pieces (9469 drawn), field 3 mm about (0.0, 0.0)
+20:43:20 pictures of angiovue_3mm: forms VL, seeds (1,)
+20:44:13    angiovue_3mm VL seed 1: acquired in 17 s, measured in 4 s
+20:44:13 pictures of triton_3mm: forms VL, seeds (1,)
+20:45:02    triton_3mm VL seed 1: acquired in 11 s, measured in 4 s
+20:45:03 network: 1 s
+20:45:08 flow: 5 s
+20:45:08 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/spec_6104.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/spec_6104.md (109 s, peak 1089 MB)
+20:45:09 dissolve_6104: eye 6104, 118083 pieces (4707 drawn), field 3 mm about (0.0, 0.0)
+20:45:09 pictures of angiovue_3mm: forms VL, seeds (1,)
+20:46:23    angiovue_3mm VL seed 1: acquired in 25 s, measured in 5 s
+20:46:23 pictures of triton_3mm: forms VL, seeds (1,)
+20:47:27    triton_3mm VL seed 1: acquired in 15 s, measured in 5 s
+20:47:29 network: 1 s
+20:47:42 flow: 13 s
+20:47:42 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/dissolve_6104.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/dissolve_6104.md (153 s, peak 1074 MB)
+20:47:45 branches_6104: eye 6104, 124092 pieces (10601 drawn), field 3 mm about (0.0, 0.0)
+20:47:45 pictures of angiovue_3mm: forms VL, seeds (1,)
+20:49:01    angiovue_3mm VL seed 1: acquired in 23 s, measured in 5 s
+20:49:01 pictures of triton_3mm: forms VL, seeds (1,)
+20:49:59    triton_3mm VL seed 1: acquired in 12 s, measured in 4 s
+20:50:01 network: 2 s
+20:50:13 flow: 12 s
+20:50:13 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/branches_6104.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/branches_6104.md (149 s, peak 1063 MB)
+20:50:15 spec_6004: eye 6004, 121795 pieces (10223 drawn), field 3 mm about (0.0, 0.0)
+20:50:15 pictures of angiovue_3mm: forms VL, seeds (1,)
+20:51:12    angiovue_3mm VL seed 1: acquired in 18 s, measured in 5 s
+20:51:12 pictures of triton_3mm: forms VL, seeds (1,)
+20:52:01    triton_3mm VL seed 1: acquired in 10 s, measured in 4 s
+20:52:03 network: 2 s
+20:52:10 flow: 7 s
+20:52:10 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/spec_6004.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/spec_6004.md (115 s, peak 1069 MB)
+20:52:12 dissolve_6004: eye 6004, 124785 pieces (5146 drawn), field 3 mm about (0.0, 0.0)
+20:52:12 pictures of angiovue_3mm: forms VL, seeds (1,)
+20:53:15    angiovue_3mm VL seed 1: acquired in 20 s, measured in 4 s
+20:53:15 pictures of triton_3mm: forms VL, seeds (1,)
+20:54:11    triton_3mm VL seed 1: acquired in 15 s, measured in 5 s
+20:54:13 network: 2 s
+20:54:27 flow: 14 s
+20:54:27 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/dissolve_6004.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/dissolve_6004.md (135 s, peak 1086 MB)
+20:54:29 branches_6004: eye 6004, 127870 pieces (10582 drawn), field 3 mm about (0.0, 0.0)
+20:54:29 pictures of angiovue_3mm: forms VL, seeds (1,)
+20:55:45    angiovue_3mm VL seed 1: acquired in 25 s, measured in 5 s
+20:55:45 pictures of triton_3mm: forms VL, seeds (1,)
+20:56:51    triton_3mm VL seed 1: acquired in 14 s, measured in 5 s
+20:56:53 network: 2 s
+20:57:07 flow: 14 s
+20:57:07 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/branches_6004.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/branches_6004.md (158 s, peak 1094 MB)

@@ -1,0 +1,5 @@
+combined test basic: 0.6 s
+combined test wiring: 2.1 s
+combined test zone: 14.1 s
+combined test free: 16.2 s
+combined test deep: 17.1 s

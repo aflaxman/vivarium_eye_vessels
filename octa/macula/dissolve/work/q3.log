@@ -1,0 +1,61 @@
+18:28:48 r3_A_6001: build (--set cut_um=20 --set cut_inner_um=20)
+18:29:06 r3_A_6001: quick
+18:30:06 r3_A_6001: flow
+18:30:17 r3_A_6001: done
+18:30:17 r3_B_6001: build (--set cut_um=20 --set cut_inner_um=15 --set cut_radii=[0.7,1.0])
+18:30:30 r3_B_6001: quick
+18:31:19 r3_B_6001: flow
+18:31:27 r3_B_6001: done
+18:31:27 r3_C_6001: build (--set cut_um=23.5 --set cut_inner_um=15 --set cut_radii=[0.8,1.2])
+18:31:40 r3_C_6001: quick
+18:32:29 r3_C_6001: flow
+18:32:41 r3_C_6001: done
+18:32:41 r3_A_6002: build (--set cut_um=20 --set cut_inner_um=20)
+18:32:59 r3_A_6002: quick
+18:33:43 r3_A_6002: flow
+18:34:00 r3_A_6002: done
+18:34:00 r3_B_6002: build (--set cut_um=20 --set cut_inner_um=15 --set cut_radii=[0.7,1.0])
+18:34:14 r3_B_6002: quick
+18:34:51 r3_B_6002: flow
+18:34:58 r3_B_6002: done
+18:34:58 r3_C_6002: build (--set cut_um=23.5 --set cut_inner_um=15 --set cut_radii=[0.8,1.2])
+18:35:09 r3_C_6002: quick
+18:35:46 r3_C_6002: flow
+18:35:54 r3_C_6002: done
+18:35:54 r3_A_6003: build (--set cut_um=20 --set cut_inner_um=20)
+18:36:09 r3_A_6003: quick
+18:36:43 r3_A_6003: flow
+18:36:57 r3_A_6003: done
+18:36:57 r3_B_6003: build (--set cut_um=20 --set cut_inner_um=15 --set cut_radii=[0.7,1.0])
+18:37:08 r3_B_6003: quick
+18:37:48 r3_B_6003: flow
+18:37:55 r3_B_6003: done
+18:37:55 r3_C_6003: build (--set cut_um=23.5 --set cut_inner_um=15 --set cut_radii=[0.8,1.2])
+18:38:06 r3_C_6003: quick
+18:39:03 r3_C_6003: flow
+18:39:14 r3_C_6003: done
+18:39:14 r3_A_6004: build (--set cut_um=20 --set cut_inner_um=20)
+18:39:31 r3_A_6004: quick
+18:40:27 r3_A_6004: flow
+18:40:52 r3_A_6004: done
+18:40:52 r3_B_6004: build (--set cut_um=20 --set cut_inner_um=15 --set cut_radii=[0.7,1.0])
+18:41:15 r3_B_6004: quick
+18:42:30 r3_B_6004: flow
+18:42:44 r3_B_6004: done
+18:42:44 r3_C_6004: build (--set cut_um=23.5 --set cut_inner_um=15 --set cut_radii=[0.8,1.2])
+18:43:10 r3_C_6004: quick
+18:44:04 r3_C_6004: flow
+18:44:15 r3_C_6004: done
+18:44:15 r3_id_6002: build (--set cut_um=1 --set cut_inner_um=1 --plain-beds)
+18:44:36 r3_id_6002: quick
+18:45:32 r3_id_6002: flow
+18:45:40 r3_id_6002: done
+18:45:40 r3_id_6003: build (--set cut_um=1 --set cut_inner_um=1 --plain-beds)
+18:45:57 r3_id_6003: quick
+18:46:57 r3_id_6003: flow
+18:47:08 r3_id_6003: done
+18:47:08 r3_id_6004: build (--set cut_um=1 --set cut_inner_um=1 --plain-beds)
+18:47:29 r3_id_6004: quick
+18:48:33 r3_id_6004: flow
+18:48:44 r3_id_6004: done
+18:48:44 q3 finished

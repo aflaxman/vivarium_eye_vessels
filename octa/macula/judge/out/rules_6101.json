@@ -1,0 +1,790 @@
+{
+ "branches: 3 mm at the fovea in 4 mm about (0.5, 0)": {
+  "a": "work/rules/branches_6101_A",
+  "b": "work/rules/branches_6101_B",
+  "field": {
+   "a_in_b": {
+    "pieces": 77655,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   },
+   "b_in_a": {
+    "pieces": 77655,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   }
+  },
+  "saved": {
+   "a_in_b": {
+    "pieces": 126587,
+    "without_the_same_piece": 4,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 4,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": [
+     1.589998759767175,
+     16.8318469701787,
+     26.33695477685607,
+     28.434754814169683
+    ],
+    "more_than_100um_inside": 0,
+    "examples": [
+     [
+      1.8716,
+      0.1366,
+      0,
+      9,
+      28.4
+     ],
+     [
+      1.8786,
+      0.1409,
+      0,
+      9,
+      21.4
+     ],
+     [
+      1.8878,
+      0.1443,
+      0,
+      9,
+      12.2
+     ],
+     [
+      1.8984,
+      0.1504,
+      0,
+      9,
+      1.6
+     ]
+    ]
+   },
+   "b_in_a": {
+    "pieces": 126583,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   }
+  }
+ },
+ "branches: 3 mm about (0.137, -0.291) in 4 mm about (0.5, 0)": {
+  "a": "work/rules/branches_6101_C",
+  "b": "work/rules/branches_6101_B",
+  "field": {
+   "a_in_b": {
+    "pieces": 78219,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   },
+   "b_in_a": {
+    "pieces": 78219,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   }
+  },
+  "saved": {
+   "a_in_b": {
+    "pieces": 126784,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   },
+   "b_in_a": {
+    "pieces": 126784,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   }
+  }
+ },
+ "branches: 3 mm about (0.137, -0.291) and 3 mm at the fovea": {
+  "a": "work/rules/branches_6101_C",
+  "b": "work/rules/branches_6101_A",
+  "field": {
+   "a_in_b": {
+    "pieces": 66610,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   },
+   "b_in_a": {
+    "pieces": 66610,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   }
+  },
+  "saved": {
+   "a_in_b": {
+    "pieces": 112350,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   },
+   "b_in_a": {
+    "pieces": 112354,
+    "without_the_same_piece": 4,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 4,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": [
+     1.589998759767175,
+     16.8318469701787,
+     26.33695477685607,
+     28.434754814169683
+    ],
+    "more_than_100um_inside": 0,
+    "examples": [
+     [
+      1.8716,
+      0.1366,
+      0,
+      9,
+      28.4
+     ],
+     [
+      1.8786,
+      0.1409,
+      0,
+      9,
+      21.4
+     ],
+     [
+      1.8878,
+      0.1443,
+      0,
+      9,
+      12.2
+     ],
+     [
+      1.8984,
+      0.1504,
+      0,
+      9,
+      1.6
+     ]
+    ]
+   }
+  }
+ },
+ "spec: 3 mm at the fovea in 4 mm about (0.5, 0)": {
+  "a": "work/rules/spec_6101_A",
+  "b": "work/rules/spec_6101_B",
+  "field": {
+   "a_in_b": {
+    "pieces": 72814,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   },
+   "b_in_a": {
+    "pieces": 72814,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   }
+  },
+  "saved": {
+   "a_in_b": {
+    "pieces": 117062,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   },
+   "b_in_a": {
+    "pieces": 117062,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   }
+  }
+ },
+ "spec: 3 mm about (0.137, -0.291) in 4 mm about (0.5, 0)": {
+  "a": "work/rules/spec_6101_C",
+  "b": "work/rules/spec_6101_B",
+  "field": {
+   "a_in_b": {
+    "pieces": 72149,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   },
+   "b_in_a": {
+    "pieces": 72149,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   }
+  },
+  "saved": {
+   "a_in_b": {
+    "pieces": 117940,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   },
+   "b_in_a": {
+    "pieces": 117940,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   }
+  }
+ },
+ "spec: 3 mm about (0.137, -0.291) and 3 mm at the fovea": {
+  "a": "work/rules/spec_6101_C",
+  "b": "work/rules/spec_6101_A",
+  "field": {
+   "a_in_b": {
+    "pieces": 62453,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   },
+   "b_in_a": {
+    "pieces": 62453,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   }
+  },
+  "saved": {
+   "a_in_b": {
+    "pieces": 105169,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   },
+   "b_in_a": {
+    "pieces": 105169,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   }
+  }
+ },
+ "dissolve: 3 mm at the fovea in 4 mm about (0.5, 0)": {
+  "a": "work/rules/dissolve_6101_A",
+  "b": "work/rules/dissolve_6101_B",
+  "field": {
+   "a_in_b": {
+    "pieces": 75728,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   },
+   "b_in_a": {
+    "pieces": 75728,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   }
+  },
+  "saved": {
+   "a_in_b": {
+    "pieces": 123308,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   },
+   "b_in_a": {
+    "pieces": 123308,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   }
+  }
+ },
+ "dissolve: 3 mm about (0.137, -0.291) in 4 mm about (0.5, 0)": {
+  "a": "work/rules/dissolve_6101_C",
+  "b": "work/rules/dissolve_6101_B",
+  "field": {
+   "a_in_b": {
+    "pieces": 75492,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   },
+   "b_in_a": {
+    "pieces": 75492,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   }
+  },
+  "saved": {
+   "a_in_b": {
+    "pieces": 123128,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   },
+   "b_in_a": {
+    "pieces": 123128,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   }
+  }
+ },
+ "dissolve: 3 mm about (0.137, -0.291) and 3 mm at the fovea": {
+  "a": "work/rules/dissolve_6101_C",
+  "b": "work/rules/dissolve_6101_A",
+  "field": {
+   "a_in_b": {
+    "pieces": 64595,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   },
+   "b_in_a": {
+    "pieces": 64595,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   }
+  },
+  "saved": {
+   "a_in_b": {
+    "pieces": 109288,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   },
+   "b_in_a": {
+    "pieces": 109288,
+    "without_the_same_piece": 0,
+    "with_another_lumen": 0,
+    "with_another_kind_bed_or_role": 0,
+    "largest_difference_of_lumen_um": 0.0,
+    "without_by_bed": {
+     "nerve fibre layer": 0,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "connecting": 0
+    },
+    "drawn_without": 0,
+    "um_inside_the_edge (least, median, 90 %, most)": null,
+    "more_than_100um_inside": null,
+    "examples": null
+   }
+  }
+ }
+}

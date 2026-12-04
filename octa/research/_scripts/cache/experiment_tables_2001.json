@@ -1,0 +1,356 @@
+{
+ "seed": 2001,
+ "columns_as_made": {
+  "z_unique": [
+   0.0
+  ],
+  "layer_unique": [
+   0
+  ],
+  "link_unique": [
+   -1
+  ],
+  "dtypes": {
+   "x": "float64",
+   "y": "float64",
+   "z": "float64",
+   "parent": "int64",
+   "radius": "float64",
+   "vtype": "int64",
+   "layer": "int64",
+   "link": "int64",
+   "flow": "float64",
+   "site": "int64"
+  },
+  "arteries_first": true
+ },
+ "as_made": {
+  "invariants": {
+   "rows": 59916,
+   "vtypes": [
+    1,
+    2
+   ],
+   "vtypes_within_1_2": true,
+   "roots_per_vtype": {
+    "1": 1,
+    "2": 1
+   },
+   "parent_of_another_vtype": 0,
+   "every_node_leads_to_a_root": true,
+   "wider_than_parent": 0,
+   "site_unique_per_vtype": {
+    "1": true,
+    "2": true
+   },
+   "radius_monotone_in_flow_per_vtype": {
+    "1": true,
+    "2": true
+   },
+   "same_type_crossings": 0,
+   "same_type_crossings_s": 0.0938438150001275
+  },
+  "summary": {
+   "nodes": 59916,
+   "segments": 59914,
+   "roots": 2,
+   "branch_points": 3468,
+   "terminals": 3499,
+   "length_mm": 3372.3045680954083,
+   "min_radius_mm": 0.004802361516663544
+  },
+  "to_volume_3mm_10um": {
+   "s": 0.20160590600016803,
+   "lumen_mm3_artery": 0.01386411301791668,
+   "lumen_mm3_vein": 0.012714157812297344,
+   "slices_with_lumen": 6
+  },
+  "render_07_h": {
+   "s": 1.1633129639999424,
+   "vessel_pixels": 55387
+  },
+  "render_12_h": {
+   "s": 1.3086562949999916,
+   "vessel_pixels": 55926
+  },
+  "anatomy_card": {
+   "s": 0.6740912109999044
+  },
+  "viewer": {
+   "pieces": 6671,
+   "pieces_that_would_be_painted": 6671,
+   "capillary_channels_found_in_state": 11177,
+   "segments_and_length_mm": [
+    59914,
+    3372.3045680954083
+   ]
+  },
+  "component_element_radius": {
+   "elements_with_radius": 12035
+  },
+  "panel_eye_keys": [
+   "seed 2001:",
+   "the same vessels:e557503fbe046aaa5849dd7f1377cc2ad8a5b58c3f7",
+   "the same growth:1df83b3c1d48ae2c75f3b7d3fecd84e4fa40592ea05f",
+   "the same growth:roots [(1, 554.6177556275679), (2, 554.61775"
+  ]
+ },
+ "channels_layer0_same_vtype": {
+  "invariants": {
+   "rows": 71093,
+   "vtypes": [
+    1,
+    2
+   ],
+   "vtypes_within_1_2": true,
+   "roots_per_vtype": {
+    "1": 1,
+    "2": 1
+   },
+   "parent_of_another_vtype": 0,
+   "every_node_leads_to_a_root": true,
+   "wider_than_parent": 0,
+   "site_unique_per_vtype": {
+    "1": true,
+    "2": true
+   },
+   "radius_monotone_in_flow_per_vtype": {
+    "1": true,
+    "2": true
+   },
+   "same_type_crossings": 95,
+   "same_type_crossings_s": 0.7564655059995857
+  },
+  "summary": {
+   "nodes": 71093,
+   "segments": 71091,
+   "roots": 2,
+   "branch_points": 7955,
+   "terminals": 9251,
+   "length_mm": 5531.2041955142795,
+   "min_radius_mm": 0.0017036935734362243
+  },
+  "to_volume_3mm_10um": {
+   "s": 0.19359022399999049,
+   "lumen_mm3_artery": 0.01572718471288681,
+   "lumen_mm3_vein": 0.014739293605089188,
+   "slices_with_lumen": 6
+  },
+  "render_07_h": {
+   "s": 1.629643213999998,
+   "vessel_pixels": 55295,
+   "identical_to_package_table": false,
+   "pixels_that_differ": 5058
+  },
+  "render_12_h": {
+   "s": 1.865305638000109,
+   "vessel_pixels": 56472,
+   "identical_to_package_table": false,
+   "pixels_that_differ": 9718
+  },
+  "anatomy_card": {
+   "s": 0.7071176110000579,
+   "quantities_that_change": {}
+  },
+  "viewer": {
+   "pieces": 12599,
+   "pieces_that_would_be_painted": 12599,
+   "capillary_channels_found_in_state": 0,
+   "segments_and_length_mm": [
+    71091,
+    5531.2041955142795
+   ]
+  },
+  "component_element_radius": {
+   "elements_with_radius": 23212
+  },
+  "panel_eye_keys": [
+   "seed 2001:",
+   "the same vessels:3297a48ea501423af23b1e2bfaa74ff8fcf2504ae79",
+   "the same growth:b7d61ecdf71b0737a78453d204855e648eb2f288f63d",
+   "the same growth:roots [(1, 554.6177556275679), (2, 554.61775"
+  ],
+  "panel_same_growth_key_as_package_table": [
+   "seed 2001:",
+   "the same growth:roots [(1, 554.617755627"
+  ]
+ },
+ "channels_layer1_same_vtype": {
+  "invariants": {
+   "rows": 71093,
+   "vtypes": [
+    1,
+    2
+   ],
+   "vtypes_within_1_2": true,
+   "roots_per_vtype": {
+    "1": 1,
+    "2": 1
+   },
+   "parent_of_another_vtype": 0,
+   "every_node_leads_to_a_root": true,
+   "wider_than_parent": 0,
+   "site_unique_per_vtype": {
+    "1": true,
+    "2": true
+   },
+   "radius_monotone_in_flow_per_vtype": {
+    "1": true,
+    "2": true
+   },
+   "same_type_crossings": 95,
+   "same_type_crossings_s": 0.724515189000158
+  },
+  "summary": {
+   "nodes": 71093,
+   "segments": 71091,
+   "roots": 2,
+   "branch_points": 7955,
+   "terminals": 9251,
+   "length_mm": 5581.9833620666,
+   "min_radius_mm": 0.0017036935734362243
+  },
+  "to_volume_3mm_10um": {
+   "s": 0.2545797660000062,
+   "lumen_mm3_artery": 0.015821829438209534,
+   "lumen_mm3_vein": 0.014836927875876427,
+   "slices_with_lumen": 9
+  },
+  "render_07_h": {
+   "s": 1.1638545600003454,
+   "vessel_pixels": 55387,
+   "identical_to_package_table": true,
+   "pixels_that_differ": 0
+  },
+  "render_12_h": {
+   "s": 1.2245320239999273,
+   "vessel_pixels": 55926,
+   "identical_to_package_table": true,
+   "pixels_that_differ": 0
+  },
+  "anatomy_card": {
+   "s": 0.6559148559999812,
+   "quantities_that_change": {}
+  },
+  "viewer": {
+   "pieces": 12599,
+   "pieces_that_would_be_painted": 12599,
+   "capillary_channels_found_in_state": 0,
+   "segments_and_length_mm": [
+    71091,
+    5581.9833620666
+   ]
+  },
+  "component_element_radius": {
+   "elements_with_radius": 23212
+  },
+  "panel_eye_keys": [
+   "seed 2001:",
+   "the same vessels:3297a48ea501423af23b1e2bfaa74ff8fcf2504ae79",
+   "the same growth:b7d61ecdf71b0737a78453d204855e648eb2f288f63d",
+   "the same growth:roots [(1, 554.6177556275679), (2, 554.61775"
+  ],
+  "panel_same_growth_key_as_package_table": [
+   "seed 2001:",
+   "the same growth:roots [(1, 554.617755627"
+  ]
+ },
+ "channels_layer0_vtype3": {
+  "invariants": {
+   "rows": 71093,
+   "vtypes": [
+    1,
+    2,
+    3
+   ],
+   "vtypes_within_1_2": false,
+   "roots_per_vtype": {
+    "1": 1,
+    "2": 1,
+    "3": 0
+   },
+   "parent_of_another_vtype": 7597,
+   "every_node_leads_to_a_root": true,
+   "wider_than_parent": 0,
+   "site_unique_per_vtype": {
+    "1": true,
+    "2": true,
+    "3": false
+   },
+   "radius_monotone_in_flow_per_vtype": {
+    "1": true,
+    "2": true,
+    "3": false
+   },
+   "same_type_crossings": 0,
+   "same_type_crossings_s": 0.10004006400004073
+  },
+  "summary": {
+   "nodes": 71093,
+   "segments": 71091,
+   "roots": 2,
+   "branch_points": 7955,
+   "terminals": 9251,
+   "length_mm": 5531.2041955142795,
+   "min_radius_mm": 0.0017036935734362243
+  },
+  "to_volume_3mm_10um": {
+   "s": 0.1515852749998885,
+   "lumen_mm3_artery": 0.01386411301791668,
+   "lumen_mm3_vein": 0.012714157812297344,
+   "slices_with_lumen": 6
+  },
+  "render_07_h": {
+   "s": 1.579224738999983,
+   "vessel_pixels": 55295,
+   "identical_to_package_table": false,
+   "pixels_that_differ": 5058
+  },
+  "render_12_h": {
+   "s": 1.57201794599996,
+   "vessel_pixels": 56472,
+   "identical_to_package_table": false,
+   "pixels_that_differ": 9718
+  },
+  "anatomy_card": {
+   "s": 0.7033866929996293,
+   "quantities_that_change": {}
+  },
+  "viewer": {
+   "pieces": 12599,
+   "pieces_that_would_be_painted": 6847,
+   "capillary_channels_found_in_state": 11177,
+   "segments_and_length_mm": [
+    71091,
+    5531.2041955142795
+   ]
+  },
+  "component_element_radius": {
+   "error": "IndexError: index 23213 is out of bounds for axis 0 with size 23212"
+  },
+  "panel_eye_keys": [
+   "seed 2001:",
+   "the same vessels:882213661dc33ef256344abe864d75b051e97c05d4b",
+   "the same growth:f05563e6fd16d3d6263b8a2b691a3b9f47989a8cafc1",
+   "the same growth:roots [(1, 554.6177556275679), (2, 554.61775"
+  ],
+  "panel_same_growth_key_as_package_table": [
+   "seed 2001:",
+   "the same growth:roots [(1, 554.617755627"
+  ]
+ },
+ "veins_at_z_20um": {
+  "length_mm": 3372.3045680954083,
+  "length_mm_as_made": 3372.3045680954083,
+  "render_identical": true,
+  "slice_of_most_artery_lumen": 14,
+  "slice_of_most_vein_lumen": 16
+ },
+ "links": {
+  "visible_anastomoses_as_made": 0.0,
+  "visible_anastomoses_with_one_wide_and_one_thin_link": 1.0,
+  "to_volume_reads_link": false,
+  "summary_segments_with_links": 59914,
+  "summary_segments_as_made": 59914
+ }
+}

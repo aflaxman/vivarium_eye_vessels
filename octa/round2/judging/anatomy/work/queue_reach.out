@@ -1,0 +1,7 @@
+09:50:57 lobules 6001_fovea3_halo0.0 exit 0 rawn": 1.06, "svp": 2.81, "icp": 4.37, "dcp": 6.68, "ties": 6.79, "rpc": 7.64}}, "peak_memory_mb": 372.6, "pythonhashseed": "0", "md5": {"_nodes.parquet": "16f1048a909cf0b426966e4d72bd36f8", "_segment
+09:51:10 lobules 6001_fovea3_halo0.3 exit 0 drawn": 0.9, "svp": 4.36, "icp": 6.21, "dcp": 8.54, "ties": 8.58, "rpc": 9.36}}, "peak_memory_mb": 405.3, "pythonhashseed": "0", "md5": {"_nodes.parquet": "df3f0699f193ee49c3332a65b0a75715", "_segment
+09:53:41 lobules 6001_fovea3_halo0.6 exit 0 wn": 0.95, "svp": 5.78, "icp": 8.52, "dcp": 10.8, "ties": 10.89, "rpc": 12.09}}, "peak_memory_mb": 455.0, "pythonhashseed": "0", "md5": {"_nodes.parquet": "63c851b4c8bd3d9c09e1296a4b93ebad", "_segment
+09:53:53 sprouts 6001_fovea3_halo0.0 exit 0 e, "seconds": 0.04}, "stages": {"geometry": 8.25, "courses": 0.39, "flow": 0.0}, "peak_memory_mb": 335.2, "pythonhashseed": "0", "md5": {"_nodes.parquet": "7ba7ff7a5c56c1467db9a4499a1e0180", "_segment
+09:54:03 sprouts 6001_fovea3_halo0.3 exit 0 e, "seconds": 0.05}, "stages": {"geometry": 8.83, "courses": 0.32, "flow": 0.0}, "peak_memory_mb": 354.9, "pythonhashseed": "0", "md5": {"_nodes.parquet": "7b52aae04b7a116d795b72400ec8d417", "_segment
+09:54:18 sprouts 6001_fovea3_halo0.6 exit 0 , "seconds": 0.03}, "stages": {"geometry": 11.46, "courses": 0.69, "flow": 0.0}, "peak_memory_mb": 393.8, "pythonhashseed": "0", "md5": {"_nodes.parquet": "2f819c95956f4dd550444d6af38d68bc", "_segment
+09:54:18 reach queue done: lobules sprouts

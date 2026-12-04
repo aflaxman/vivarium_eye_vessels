@@ -1,0 +1,20 @@
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/export/proto/analysis.py:228: RuntimeWarning: All-NaN slice encountered
+  middle = np.nanmedian(a[reach : n - reach] - 0.5 * (a[: n - 2 * reach] + a[2 * reach :]), axis=1)
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/export/proto/analysis.py:228: RuntimeWarning: All-NaN slice encountered
+  middle = np.nanmedian(a[reach : n - reach] - 0.5 * (a[: n - 2 * reach] + a[2 * reach :]), axis=1)
+round 0 superficial V  182.5/ 204.0 p99  190.0/ 209.0 zone mean   7.4/  6.8 sd   8.5/  8.6 zeros 0.307/0.285 p99  35.5/ 39.2 -> white 1.274 scale 0.0386 {'scale': 0.03861378921169049, 'cells': 1.8913576204778215, 'cells_tissue': 6.6}
+round 0 deep        V  126.0/ 180.0 p99  149.0/ 203.0 zone mean  22.0/ 22.0 sd  14.7/ 14.6 zeros 0.025/0.026 p99  67.9/ 68.0 -> white 1.274 scale 0.0588 {'scale': 0.058823376246925387, 'cells': 5.911935865339041, 'cells_tissue': 9.11246535839641}
+round 0 all         V  182.5/ 221.0 p99  192.0/ 225.0 zone mean  21.6/ 22.6 sd  14.6/ 14.5 zeros 0.027/0.026 p99  68.0/ 67.0 -> white 1.274 scale 0.0600 {'scale': 0.06004127338908027, 'cells': 6.079648397792358, 'cells_tissue': 7.0}
+round 1 superficial V  204.5/ 204.0 p99  213.5/ 209.0 zone mean   7.8/  6.8 sd   8.7/  8.6 zeros 0.287/0.285 p99  37.0/ 39.2 -> white 1.277 scale 0.0383 {'scale': 0.03829552696358668, 'cells': 1.9024309669218529, 'cells_tissue': 6.6}
+round 1 deep        V  141.0/ 180.0 p99  166.0/ 203.0 zone mean  21.7/ 22.0 sd  14.6/ 14.6 zeros 0.027/0.026 p99  67.6/ 68.0 -> white 1.277 scale 0.0588 {'scale': 0.05879456354432199, 'cells': 5.944011353546545, 'cells_tissue': 9.11246535839641}
+round 1 all         V  204.5/ 221.0 p99  215.0/ 225.0 zone mean  21.6/ 22.6 sd  14.5/ 14.5 zeros 0.026/0.026 p99  67.1/ 67.0 -> white 1.277 scale 0.0602 {'scale': 0.060180964124918954, 'cells': 6.105947602079371, 'cells_tissue': 7.0}
+round 2 superficial V  204.5/ 204.0 p99  213.5/ 209.0 zone mean   7.7/  6.8 sd   8.6/  8.6 zeros 0.287/0.285 p99  37.0/ 39.2 -> white 1.280 scale 0.0383 {'scale': 0.03831686045001814, 'cells': 1.9131293001799554, 'cells_tissue': 6.6}
+round 2 deep        V  141.0/ 180.0 p99  166.0/ 203.0 zone mean  21.6/ 22.0 sd  14.6/ 14.6 zeros 0.026/0.026 p99  67.6/ 68.0 -> white 1.280 scale 0.0589 {'scale': 0.058919995001707894, 'cells': 5.9077361411695195, 'cells_tissue': 9.11246535839641}
+round 2 all         V  204.5/ 221.0 p99  215.0/ 225.0 zone mean  21.7/ 22.6 sd  14.5/ 14.5 zeros 0.026/0.026 p99  67.1/ 67.0 -> white 1.280 scale 0.0603 {'scale': 0.06028170009345756, 'cells': 6.097221701067893, 'cells_tissue': 7.0}
+round 3 superficial V  203.0/ 204.0 p99  212.0/ 209.0 zone mean   7.8/  6.8 sd   8.6/  8.6 zeros 0.285/0.285 p99  37.0/ 39.2 -> white 1.274 scale 0.0381 {'scale': 0.03809950174000282, 'cells': 1.9101983302021481, 'cells_tissue': 6.6}
+round 3 deep        V  141.0/ 180.0 p99  166.0/ 203.0 zone mean  21.6/ 22.0 sd  14.6/ 14.6 zeros 0.027/0.026 p99  66.5/ 68.0 -> white 1.274 scale 0.0586 {'scale': 0.05858036997605507, 'cells': 5.939788843574513, 'cells_tissue': 9.11246535839641}
+round 3 all         V  204.5/ 221.0 p99  213.5/ 225.0 zone mean  21.6/ 22.6 sd  14.5/ 14.5 zeros 0.026/0.026 p99  67.1/ 67.0 -> white 1.274 scale 0.0600 {'scale': 0.06000292755350547, 'cells': 6.106519344177526, 'cells_tissue': 7.0}
+round 4 superficial V  204.5/ 204.0 p99  213.5/ 209.0 zone mean   7.7/  6.8 sd   8.6/  8.6 zeros 0.285/0.285 p99  37.0/ 39.2 -> white 1.277 scale 0.0382 {'scale': 0.03820576164692087, 'cells': 1.9078998634272506, 'cells_tissue': 6.6}
+round 4 deep        V  141.0/ 180.0 p99  166.0/ 203.0 zone mean  21.6/ 22.0 sd  14.5/ 14.6 zeros 0.026/0.026 p99  66.5/ 68.0 -> white 1.277 scale 0.0587 {'scale': 0.05874840183355229, 'cells': 5.9035394004023045, 'cells_tissue': 9.11246535839641}
+round 4 all         V  204.5/ 221.0 p99  215.0/ 225.0 zone mean  21.6/ 22.6 sd  14.5/ 14.5 zeros 0.026/0.026 p99  67.1/ 67.0 -> white 1.277 scale 0.0602 {'scale': 0.06015596567713497, 'cells': 6.115399286373574, 'cells_tissue': 7.0}
+saved angiovue_3mm

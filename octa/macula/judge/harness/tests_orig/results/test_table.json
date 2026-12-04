@@ -1,0 +1,174 @@
+[
+ {
+  "check": "columns of the picture section",
+  "got": [
+   "A",
+   "B",
+   "P"
+  ],
+  "want": [
+   "A",
+   "B",
+   "P"
+  ],
+  "pass": true
+ },
+ {
+  "check": "a cell is the mean of the acquisitions, both in brackets",
+  "got": [
+   "0.120 (0.100, 0.140)",
+   "0.300 (0.300, 0.300)",
+   "0.500"
+  ],
+  "want": [
+   "0.120 (0.100, 0.140)",
+   "0.300 (0.300, 0.300)",
+   "0.500"
+  ],
+  "pass": true
+ },
+ {
+  "check": "a count per circle is the mean per circle",
+  "got": [
+   "5.0 / 8.0 / 13.0 / 18.0",
+   "5.0 / 5.0 / 5.0 / 7.0",
+   "1.0 / 1.0 / 1.0 / 1.0"
+  ],
+  "want": [
+   "5.0 / 8.0 / 13.0 / 18.0",
+   "5.0 / 5.0 / 5.0 / 7.0",
+   "1.0 / 1.0 / 1.0 / 1.0"
+  ],
+  "pass": true
+ },
+ {
+  "check": "the width classes of a picture that has none are left out of the mean",
+  "got": [
+   "13.0 (12.0, 14.0)",
+   "0.0 (0.0, 0.0)",
+   "-"
+  ],
+  "want": [
+   "13.0 (12.0, 14.0)",
+   "0.0 (0.0, 0.0)",
+   "-"
+  ],
+  "pass": true
+ },
+ {
+  "check": "a result without a network part has no column in the network sections",
+  "got": [
+   "A",
+   "B"
+  ],
+  "want": [
+   "A",
+   "B"
+  ],
+  "pass": true
+ },
+ {
+  "check": "the drawn length by lumen of the synthetic network, as the table prints it",
+  "got": [
+   "0.00 / 0.15 / 0.04 / 0.44 / 0.17",
+   "0.00 / 0.15 / 0.04 / 0.44 / 0.17"
+  ],
+  "want": [
+   "0.00 / 0.15 / 0.04 / 0.44 / 0.17",
+   "0.00 / 0.15 / 0.04 / 0.44 / 0.17"
+  ],
+  "pass": true
+ },
+ {
+  "check": "with the spread: columns",
+  "got": [
+   "A",
+   "B",
+   "P",
+   "SD of one acquisition"
+  ],
+  "want": [
+   "A",
+   "B",
+   "P",
+   "SD of one acquisition"
+  ],
+  "pass": true
+ },
+ {
+  "check": "with the spread: means alone and the pooled SD of one acquisition",
+  "got": [
+   "0.120",
+   "0.300",
+   "0.500",
+   "0.020"
+  ],
+  "want": [
+   "0.120",
+   "0.300",
+   "0.500",
+   "0.020"
+  ],
+  "pass": true
+ },
+ {
+  "check": "with the spread: pooled SD per circle",
+  "got": "1.0 / 0.0 / 1.0 / 2.8",
+  "want": "1.0 / 0.0 / 1.0 / 2.8",
+  "pass": true
+ },
+ {
+  "check": "with the spread: no such column where nothing has two acquisitions",
+  "got": [
+   "P"
+  ],
+  "want": [
+   "P"
+  ],
+  "pass": true
+ },
+ {
+  "check": "with the spread: the network sections have no such column",
+  "got": [
+   "A",
+   "B"
+  ],
+  "want": [
+   "A",
+   "B"
+  ],
+  "pass": true
+ },
+ {
+  "check": "picture rows of a device that no result has: none",
+  "got": [],
+  "want": [],
+  "pass": true
+ },
+ {
+  "check": "no row adds rows up (no score, total, sum or overall among the quantities)",
+  "got": [],
+  "want": [],
+  "pass": true
+ },
+ {
+  "check": "sections of a table without flow and rules",
+  "got": [
+   "Pictures",
+   "Network",
+   "Network",
+   "Network",
+   "Network",
+   "Network"
+  ],
+  "want": [
+   "Pictures",
+   "Network",
+   "Network",
+   "Network",
+   "Network",
+   "Network"
+  ],
+  "pass": true
+ }
+]

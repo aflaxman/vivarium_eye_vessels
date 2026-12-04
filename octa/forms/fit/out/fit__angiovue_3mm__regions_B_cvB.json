@@ -1,0 +1,324 @@
+{
+ "device": "angiovue_3mm",
+ "target": "B",
+ "sets": [
+  [
+   "giarratano",
+   "hand_w"
+  ]
+ ],
+ "fixed": {
+  "depth": 13.0,
+  "smooth": 0.25,
+  "pairs": 1.0
+ },
+ "cost_statistics": {
+  "scan": [
+   "ridge_over_V",
+   "ridge_beading_cv",
+   "wide_grain_cv",
+   "wide_edge_um",
+   "V_over_W"
+  ],
+  "region": [
+   "ridge_over_W",
+   "ridge_beading_cv"
+  ]
+ },
+ "forms": {
+  "W-D17": {
+   "form": "W-D17",
+   "device": "angiovue_3mm",
+   "sets": [
+    "giarratano hand_w (21 pictures, target B)"
+   ],
+   "fixed": {
+    "depth": 13.0,
+    "smooth": 0.25,
+    "pairs": 1.0
+   },
+   "free": [
+    "cv",
+    "lnb"
+   ],
+   "theta": {
+    "cv": 0.7105965150536238,
+    "B": 0.14074523753129164
+   },
+   "cost": 3.041972708096992e-16,
+   "misses_in_sd": {
+    "giarratano:ridge_over_W": 0.0,
+    "giarratano:ridge_beading_cv": -0.0
+   },
+   "cost_by_pairs": null,
+   "theta_by_pairs": null,
+   "surface_residual_sd": {
+    "giarratano:ridge_over_W": 0.844,
+    "giarratano:ridge_beading_cv": 0.573
+   },
+   "interval": {
+    "cv": [
+     0.5784311229930552,
+     0.8225542406156731
+    ],
+    "B": [
+     0.08171746320310866,
+     0.3157504433001884
+    ]
+   },
+   "interval_68": {
+    "cv": [
+     0.6330982815986451,
+     0.7578292898678258
+    ],
+    "B": [
+     0.11431875691199597,
+     0.22421622727556767
+    ]
+   },
+   "bootstrap_median": {
+    "cv": 0.695694104349009,
+    "B": 0.15584402392728397
+   },
+   "at_the_box": {
+    "cv": 0.0,
+    "B": 0.05
+   },
+   "bootstrap_cost_median": 1.0702540185728464e-13,
+   "boot": 100,
+   "sd_between_real_pictures": {
+    "giarratano:ridge_over_W": 0.03505846308127969,
+    "giarratano:ridge_beading_cv": 0.02008193545382308
+   },
+   "rows": {
+    "giarratano": 252
+   }
+  },
+  "W-I1": {
+   "form": "W-I1",
+   "device": "angiovue_3mm",
+   "sets": [
+    "giarratano hand_w (21 pictures, target B)"
+   ],
+   "fixed": {
+    "depth": 13.0,
+    "smooth": 0.25,
+    "pairs": 1.0
+   },
+   "free": [
+    "cv",
+    "lnb"
+   ],
+   "theta": {
+    "cv": 0.6106694305520066,
+    "B": 0.1440413241509114
+   },
+   "cost": 0.037779610835027476,
+   "misses_in_sd": {
+    "giarratano:ridge_over_W": -0.155,
+    "giarratano:ridge_beading_cv": -0.117
+   },
+   "cost_by_pairs": null,
+   "theta_by_pairs": null,
+   "surface_residual_sd": {
+    "giarratano:ridge_over_W": 0.837,
+    "giarratano:ridge_beading_cv": 0.637
+   },
+   "interval": {
+    "cv": [
+     0.4750740655832673,
+     0.756501905439046
+    ],
+    "B": [
+     0.07999999999999999,
+     0.3012983042221774
+    ]
+   },
+   "interval_68": {
+    "cv": [
+     0.5621880065217031,
+     0.6929448805117625
+    ],
+    "B": [
+     0.0909882065664789,
+     0.19502949615760462
+    ]
+   },
+   "bootstrap_median": {
+    "cv": 0.6304862828302734,
+    "B": 0.13259791664124954
+   },
+   "at_the_box": {
+    "cv": 0.0,
+    "B": 0.14
+   },
+   "bootstrap_cost_median": 0.011507231180526288,
+   "boot": 100,
+   "misses_at_the_planted_point": {
+    "giarratano:ridge_over_W": -0.3323209166147611,
+    "giarratano:ridge_beading_cv": 0.11612783512057441
+   },
+   "sd_between_real_pictures": {
+    "giarratano:ridge_over_W": 0.03505846308127969,
+    "giarratano:ridge_beading_cv": 0.02008193545382308
+   },
+   "rows": {
+    "giarratano": 252
+   }
+  },
+  "W-light": {
+   "form": "W-light",
+   "device": "angiovue_3mm",
+   "sets": [
+    "giarratano hand_w (21 pictures, target B)"
+   ],
+   "fixed": {
+    "smooth": 0.25,
+    "pairs": 1.0
+   },
+   "free": [
+    "cv",
+    "lnb",
+    "wcap"
+   ],
+   "theta": {
+    "cv": 0.9000000000000001,
+    "B": 0.12571805812028455,
+    "wcap": 0.10838167727146941
+   },
+   "cost": 0.0212091977417083,
+   "misses_in_sd": {
+    "giarratano:ridge_over_W": -0.044,
+    "giarratano:ridge_beading_cv": -0.139
+   },
+   "cost_by_pairs": null,
+   "theta_by_pairs": null,
+   "surface_residual_sd": {
+    "giarratano:ridge_over_W": 0.732,
+    "giarratano:ridge_beading_cv": 0.515
+   },
+   "interval": {
+    "cv": [
+     0.7838120087968876,
+     0.9000000000000001
+    ],
+    "B": [
+     0.07999999999999999,
+     0.49999999999999994
+    ],
+    "wcap": [
+     0.0,
+     0.4
+    ]
+   },
+   "interval_68": {
+    "cv": [
+     0.8561555641525244,
+     0.9000000000000001
+    ],
+    "B": [
+     0.09618761521043626,
+     0.40353023316123066
+    ],
+    "wcap": [
+     0.04747480460517048,
+     0.3357564920059385
+    ]
+   },
+   "bootstrap_median": {
+    "cv": 0.9000000000000001,
+    "B": 0.17180467397065946,
+    "wcap": 0.14907377341003986
+   },
+   "at_the_box": {
+    "cv": 0.59,
+    "B": 0.21,
+    "wcap": 0.12
+   },
+   "bootstrap_cost_median": 0.0021235286467501495,
+   "boot": 100,
+   "sd_between_real_pictures": {
+    "giarratano:ridge_over_W": 0.03505846308127969,
+    "giarratano:ridge_beading_cv": 0.02008193545382308
+   },
+   "rows": {
+    "giarratano": 252
+   }
+  },
+  "LN-D17": {
+   "form": "LN-D17",
+   "device": "angiovue_3mm",
+   "sets": [
+    "giarratano hand_w (21 pictures, target B)"
+   ],
+   "fixed": {
+    "smooth": 0.25
+   },
+   "free": [
+    "cv",
+    "lnb"
+   ],
+   "theta": {
+    "cv": 0.75,
+    "B": 0.153654757583295
+   },
+   "cost": 0.013628569109109537,
+   "misses_in_sd": {
+    "giarratano:ridge_over_W": -0.056,
+    "giarratano:ridge_beading_cv": -0.103
+   },
+   "cost_by_pairs": null,
+   "theta_by_pairs": null,
+   "surface_residual_sd": {
+    "giarratano:ridge_over_W": 0.848,
+    "giarratano:ridge_beading_cv": 0.541
+   },
+   "interval": {
+    "cv": [
+     0.6530370310907806,
+     0.75
+    ],
+    "B": [
+     0.07999999999999999,
+     0.49999999999999994
+    ]
+   },
+   "interval_68": {
+    "cv": [
+     0.6974738428089023,
+     0.75
+    ],
+    "B": [
+     0.10264499808550309,
+     0.32686548241392444
+    ]
+   },
+   "bootstrap_median": {
+    "cv": 0.7391615662987148,
+    "B": 0.1604910496183539
+   },
+   "at_the_box": {
+    "cv": 0.44,
+    "B": 0.1
+   },
+   "bootstrap_cost_median": 0.00043447319952068074,
+   "boot": 100,
+   "sd_between_real_pictures": {
+    "giarratano:ridge_over_W": 0.03505846308127969,
+    "giarratano:ridge_beading_cv": 0.02008193545382308
+   },
+   "rows": {
+    "giarratano": 168
+   }
+  }
+ },
+ "planted": {
+  "form": "W-I1",
+  "cv": 0.62,
+  "B": 0.17,
+  "depth": 13.0,
+  "smooth": 0.25,
+  "lmax": 8.0,
+  "pairs": 1.0
+ }
+}

@@ -1,0 +1,10 @@
+grid beam 8.6 B 0.26 gate 18.0: widening (enlarged reading) 7.00, smallest 14.0, 6 um reads 0.231
+grid beam 8.6 B 0.15 gate 18.0: widening (enlarged reading) 8.28, smallest 14.8, 6 um reads 0.325
+grid beam 8.6 B 0.47 gate 18.0: widening (enlarged reading) 5.78, smallest 14.0, 6 um reads 0.149
+grid beam 15.0 B 0.26 gate 18.0: widening (enlarged reading) 11.40, smallest 18.0, 6 um reads 0.210
+grid beam 8.6 B 0.26 gate 10.0: widening (enlarged reading) 8.03, smallest 14.8, 6 um reads 0.351
+grid beam 8.6 B 0.47 gate 10.0: widening (enlarged reading) 6.58, smallest 14.0, 6 um reads 0.246
+grid beam 8.6 B 0.26 gate 5.0: widening (enlarged reading) 8.82, smallest 14.8, 6 um reads 0.493
+grid beam 8.6 B 0.47 gate 5.0: widening (enlarged reading) 7.25, smallest 14.5, 6 um reads 0.384
+grid beam 8.6 B 0.75 gate 5.0: widening (enlarged reading) 6.03, smallest 14.0, 6 um reads 0.299
+physics grid: 319 s

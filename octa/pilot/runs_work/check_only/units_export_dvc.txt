@@ -1,0 +1,3 @@
+set units_export_dvc: 128 images, 9.87 um per pixel, device optovue_rtvue_xr, slab dvc, label policies ['thin']
+  rose1_dvc: label policy thin
+  mode: DEVELOPMENT (real training and validation parts; records in runs_dev/); seeds [0]; 2000 steps per training

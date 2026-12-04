@@ -1,0 +1,3 @@
+6001 {'unchanged': 7.24, 'variant': 8.11, 'unchanged again': 6.6, 'variant again': 7.96} steps 234
+6002 {'unchanged': 5.98, 'variant': 7.49, 'unchanged again': 6.29, 'variant again': 7.44} steps 211
+processor seconds per eye: unchanged 6.53, variant 7.75, difference +1.22 (+18.7 %)

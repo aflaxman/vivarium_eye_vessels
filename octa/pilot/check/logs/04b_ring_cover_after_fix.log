@@ -1,0 +1,48 @@
+growth_export_dvc done
+growth_export_svc done
+growth_physics_dvc done
+growth_physics_svc done
+mesh_export_dvc done
+mesh_export_svc done
+mesh_physics_dvc done
+mesh_physics_svc done
+meshnotwigs_physics_dvc done
+meshnotwigs_physics_svc done
+trees_export_dvc done
+trees_export_svc done
+trees_physics_dvc done
+trees_physics_svc done
+units_export_dvc done
+units_export_svc done
+units_physics_dvc done
+units_physics_svc done
+
+RING: ring share of the picture | share of the ring that the GROWN label covers (min - max) | that the lines cover | median gap px | unmarked area in gaps of 9 px or more | grown label, share of the picture
+  REAL rose1_dvc (train, 25)   0.077 | 0.38 (0.12 - 0.55) | 0.10 | 12.7 | 0.99 | 0.036
+  growth_export_dvc            0.080 | 0.86 (0.79 - 0.92) | 0.33 | 3.0 | 0.64 | 0.075
+  growth_physics_dvc           0.080 | 0.86 (0.80 - 0.92) | 0.33 | 3.0 | 0.64 | 0.075
+  mesh_export_dvc              0.087 | 0.75 (0.65 - 0.84) | 0.26 | 4.7 | 0.83 | 0.072
+  mesh_physics_dvc             0.087 | 0.75 (0.65 - 0.84) | 0.26 | 4.6 | 0.83 | 0.072
+  meshnotwigs_physics_dvc      0.087 | 0.75 (0.64 - 0.84) | 0.26 | 4.7 | 0.84 | 0.071
+  units_export_dvc             0.069 | 0.75 (0.70 - 0.80) | 0.27 | 4.6 | 0.87 | 0.057
+  units_physics_dvc            0.069 | 0.75 (0.71 - 0.79) | 0.27 | 4.6 | 0.87 | 0.057
+
+LINES: length stored | length after thinning (mm/mm2) | off thick after thinning | pixel fraction stored | thinned | thick or thin stored | with thinned lines
+  REAL rose1_svc thin (train, 25)  9.9 | 9.9 | 4.5 | 0.0822 | 0.0822 | - | -
+  REAL rose1_dvc (train, 25)       1.1 | 1.1 | - | 0.0093 | 0.0093 | - | -
+  growth_export_dvc                3.5 | 3.4 | - | 0.0270 | 0.0254 | - | -
+  growth_export_svc                17.5 | 17.3 | 7.1 | 0.1448 | 0.1410 | 0.283 | 0.283
+  growth_physics_dvc               3.5 | 3.4 | - | 0.0270 | 0.0255 | - | -
+  growth_physics_svc               11.9 | 11.8 | 6.6 | 0.0979 | 0.0956 | 0.176 | 0.174
+  mesh_export_dvc                  3.0 | 2.9 | - | 0.0237 | 0.0225 | - | -
+  mesh_export_svc                  18.0 | 17.8 | 7.5 | 0.1517 | 0.1482 | 0.297 | 0.296
+  mesh_physics_dvc                 3.0 | 2.9 | - | 0.0237 | 0.0224 | - | -
+  mesh_physics_svc                 15.2 | 15.0 | 10.1 | 0.1268 | 0.1237 | 0.202 | 0.201
+  meshnotwigs_physics_dvc          3.0 | 2.9 | - | 0.0236 | 0.0224 | - | -
+  meshnotwigs_physics_svc          14.4 | 14.2 | 9.3 | 0.1208 | 0.1180 | 0.197 | 0.195
+  trees_export_svc                 7.3 | 7.2 | 0.0 | 0.0606 | 0.0600 | 0.191 | 0.191
+  trees_physics_svc                6.3 | 6.3 | 2.2 | 0.0531 | 0.0526 | 0.131 | 0.131
+  units_export_dvc                 2.5 | 2.4 | - | 0.0193 | 0.0181 | - | -
+  units_export_svc                 18.2 | 18.0 | 7.3 | 0.1513 | 0.1469 | 0.309 | 0.308
+  units_physics_dvc                2.5 | 2.4 | - | 0.0193 | 0.0181 | - | -
+  units_physics_svc                14.5 | 14.3 | 8.7 | 0.1199 | 0.1167 | 0.207 | 0.206

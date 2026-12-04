@@ -1,0 +1,170 @@
+=== fake_ok
+    giarratano  read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.1374, bytes of the bool target [0, 1]
+                batches of (4, 1, 88, 88): drawn without error; mean target of the last batch 0.1564
+                threshold choice on a constant probability map of 0.3: threshold 0.3, score 0.317
+    octa500_3m  read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.0299, bytes of the bool target [0, 1]
+                batches of (4, 1, 96, 96): drawn without error; mean target of the last batch 0.0427
+                threshold choice on a constant probability map of 0.3: threshold 0.3, score 0.095
+    rose1_svc   read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.1006, bytes of the bool target [0, 1]
+                batches of (4, 1, 96, 96): drawn without error; mean target of the last batch 0.1190
+                threshold choice on a constant probability map of 0.3: threshold 0.3, score 0.243
+    rose1_dvc   read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.2263, bytes of the bool target [0, 1]
+                batches of (4, 1, 96, 96): drawn without error; mean target of the last batch 0.2380
+                threshold choice on a constant probability map of 0.3: threshold 0.5, score 0.000
+=== deep_slab_other_device  (valid; slab dvc and device zeiss_plex_elite: warnings expected for tests of another slab or device)
+    giarratano  read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.1374, bytes of the bool target [0, 1]
+                batches of (4, 1, 88, 88): drawn without error; mean target of the last batch 0.1564
+                threshold choice on a constant probability map of 0.3: threshold 0.3, score 0.317
+    octa500_3m  read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.0299, bytes of the bool target [0, 1]
+                batches of (4, 1, 96, 96): drawn without error; mean target of the last batch 0.0427
+                threshold choice on a constant probability map of 0.3: threshold 0.3, score 0.095
+    rose1_svc   read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.1006, bytes of the bool target [0, 1]
+                batches of (4, 1, 96, 96): drawn without error; mean target of the last batch 0.1190
+                threshold choice on a constant probability map of 0.3: threshold 0.3, score 0.243
+    rose1_dvc   read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.2263, bytes of the bool target [0, 1]
+                batches of (4, 1, 96, 96): drawn without error; mean target of the last batch 0.2380
+                threshold choice on a constant probability map of 0.3: threshold 0.5, score 0.000
+=== extra_label_file  (faulty by the description (stems must be the same): a label without an image: refusal or warning expected)
+    giarratano  read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.1374, bytes of the bool target [0, 1]
+                batches of (4, 1, 88, 88): drawn without error; mean target of the last batch 0.1564
+                threshold choice on a constant probability map of 0.3: threshold 0.3, score 0.317
+    octa500_3m  read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.0299, bytes of the bool target [0, 1]
+                batches of (4, 1, 96, 96): drawn without error; mean target of the last batch 0.0427
+                threshold choice on a constant probability map of 0.3: threshold 0.3, score 0.095
+    rose1_svc   read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.1006, bytes of the bool target [0, 1]
+                batches of (4, 1, 96, 96): drawn without error; mean target of the last batch 0.1190
+                threshold choice on a constant probability map of 0.3: threshold 0.3, score 0.243
+    rose1_dvc   read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.2263, bytes of the bool target [0, 1]
+                batches of (4, 1, 96, 96): drawn without error; mean target of the last batch 0.2380
+                threshold choice on a constant probability map of 0.3: threshold 0.5, score 0.000
+=== images_16_bit  (valid: 16-bit grey images: must be read at full range)
+    giarratano  read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.1374, bytes of the bool target [0, 1]
+                batches of (4, 1, 88, 88): drawn without error; mean target of the last batch 0.1564
+                threshold choice on a constant probability map of 0.3: threshold 0.3, score 0.317
+    octa500_3m  read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.0299, bytes of the bool target [0, 1]
+                batches of (4, 1, 96, 96): drawn without error; mean target of the last batch 0.0427
+                threshold choice on a constant probability map of 0.3: threshold 0.3, score 0.095
+    rose1_svc   read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.1006, bytes of the bool target [0, 1]
+                batches of (4, 1, 96, 96): drawn without error; mean target of the last batch 0.1190
+                threshold choice on a constant probability map of 0.3: threshold 0.3, score 0.243
+    rose1_dvc   read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.2263, bytes of the bool target [0, 1]
+                batches of (4, 1, 96, 96): drawn without error; mean target of the last batch 0.2380
+                threshold choice on a constant probability map of 0.3: threshold 0.5, score 0.000
+=== images_rgb  (not in the description (it says grey): RGB images: accepted or refused, but not silently wrong)
+    giarratano  read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.1374, bytes of the bool target [0, 1]
+                batches of (4, 1, 88, 88): drawn without error; mean target of the last batch 0.1564
+                threshold choice on a constant probability map of 0.3: threshold 0.3, score 0.317
+    octa500_3m  read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.0299, bytes of the bool target [0, 1]
+                batches of (4, 1, 96, 96): drawn without error; mean target of the last batch 0.0427
+                threshold choice on a constant probability map of 0.3: threshold 0.3, score 0.095
+    rose1_svc   read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.1006, bytes of the bool target [0, 1]
+                batches of (4, 1, 96, 96): drawn without error; mean target of the last batch 0.1190
+                threshold choice on a constant probability map of 0.3: threshold 0.3, score 0.243
+    rose1_dvc   read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.2263, bytes of the bool target [0, 1]
+                batches of (4, 1, 96, 96): drawn without error; mean target of the last batch 0.2380
+                threshold choice on a constant probability map of 0.3: threshold 0.5, score 0.000
+=== images_too_small  (faulty: images of 80 x 80 px, below the stated minimum of 96 px: refusal expected)
+    giarratano  read: 11 training and 1 threshold images, shape (80, 80), grey 0.01 to 1.00, label fraction 0.1444, bytes of the bool target [0, 1]
+                training batch: ValueError: image 80 x 80 is smaller than the window 88
+    octa500_3m  read: 11 training and 1 threshold images, shape (80, 80), grey 0.01 to 1.00, label fraction 0.0291, bytes of the bool target [0, 1]
+                training batch: ValueError: image 80 x 80 is smaller than the window 96
+    rose1_svc   read: 11 training and 1 threshold images, shape (80, 80), grey 0.01 to 1.00, label fraction 0.1040, bytes of the bool target [0, 1]
+                training batch: ValueError: image 80 x 80 is smaller than the window 96
+    rose1_dvc   read: 11 training and 1 threshold images, shape (80, 80), grey 0.01 to 1.00, label fraction 0.2426, bytes of the bool target [0, 1]
+                training batch: ValueError: image 80 x 80 is smaller than the window 96
+=== label_missing_for_one_image  (faulty: labels/thin lacks eye007: refusal expected)
+    giarratano  reader: LayoutError: 814-8dfb-a0235383170b/scratchpad/octa/eval/check/out/fakesets/variants/label_missing_for_one_image/labels/thin: no label for 1 images, e.g. ['eye007']
+    octa500_3m  reader: LayoutError: 814-8dfb-a0235383170b/scratchpad/octa/eval/check/out/fakesets/variants/label_missing_for_one_image/labels/thin: no label for 1 images, e.g. ['eye007']
+    rose1_svc   reader: LayoutError: 814-8dfb-a0235383170b/scratchpad/octa/eval/check/out/fakesets/variants/label_missing_for_one_image/labels/thin: no label for 1 images, e.g. ['eye007']
+    rose1_dvc   reader: LayoutError: 814-8dfb-a0235383170b/scratchpad/octa/eval/check/out/fakesets/variants/label_missing_for_one_image/labels/thin: no label for 1 images, e.g. ['eye007']
+=== label_wrong_size_first  (faulty: label of the FIRST image has another size: refusal expected)
+    giarratano  reader: LayoutError: 90e-5814-8dfb-a0235383170b/scratchpad/octa/eval/check/out/fakesets/variants/label_wrong_size_first: label all/eye000 is (64, 64), its image (128, 128)
+    octa500_3m  reader: LayoutError: 90e-5814-8dfb-a0235383170b/scratchpad/octa/eval/check/out/fakesets/variants/label_wrong_size_first: label all/eye000 is (64, 64), its image (128, 128)
+    rose1_svc   reader: LayoutError: 90e-5814-8dfb-a0235383170b/scratchpad/octa/eval/check/out/fakesets/variants/label_wrong_size_first: label all/eye000 is (64, 64), its image (128, 128)
+    rose1_dvc   reader: LayoutError: 90e-5814-8dfb-a0235383170b/scratchpad/octa/eval/check/out/fakesets/variants/label_wrong_size_first: label all/eye000 is (64, 64), its image (128, 128)
+=== label_wrong_size_later  (faulty: label of a LATER image has another size: refusal expected)
+    giarratano  read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.1374, bytes of the bool target [0, 1]
+                training batch: ValueError: all input arrays must have the same shape
+    octa500_3m  read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.0299, bytes of the bool target [0, 1]
+                batches of (4, 1, 96, 96): drawn without error; mean target of the last batch 0.0427
+                threshold choice on a constant probability map of 0.3: threshold 0.3, score 0.095
+    rose1_svc   read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.1006, bytes of the bool target [0, 1]
+                batches of (4, 1, 96, 96): drawn without error; mean target of the last batch 0.1190
+                threshold choice on a constant probability map of 0.3: threshold 0.3, score 0.243
+    rose1_dvc   read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.2263, bytes of the bool target [0, 1]
+                batches of (4, 1, 96, 96): drawn without error; mean target of the last batch 0.2380
+                threshold choice on a constant probability map of 0.3: threshold 0.5, score 0.000
+=== labels_one_bit  (valid by intent: one-bit PNG labels (what PIL writes for a bool array): must be read as vessel where set)
+    giarratano  read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.1374, bytes of the bool target [0, 255]
+                batches of (4, 1, 88, 88): drawn without error; mean target of the last batch 0.1564
+                threshold choice on a constant probability map of 0.3: threshold 0.3, score 0.317
+    octa500_3m  read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.0299, bytes of the bool target [0, 255]
+                batches of (4, 1, 96, 96): drawn without error; mean target of the last batch 0.0427
+                threshold choice on a constant probability map of 0.3: threshold 0.3, score 0.095
+    rose1_svc   read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.1006, bytes of the bool target [0, 1]
+                batches of (4, 1, 96, 96): drawn without error; mean target of the last batch 0.1190
+                threshold choice on a constant probability map of 0.3: threshold 0.3, score 0.243
+    rose1_dvc   read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.2263, bytes of the bool target [0, 1]
+                batches of (4, 1, 96, 96): drawn without error; mean target of the last batch 0.2380
+                threshold choice on a constant probability map of 0.3: threshold 0.5, score 0.000
+=== labels_zero_one  (faulty: 8-bit labels with values 0 and 1 (no pixel above 127, so every label is empty): a refusal or a warning expected)
+    giarratano  read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.0000, bytes of the bool target [0]
+                batches of (4, 1, 88, 88): drawn without error; mean target of the last batch 0.0000
+                threshold choice on a constant probability map of 0.3: threshold 0.5, score 1.000
+    octa500_3m  read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.0000, bytes of the bool target [0]
+                batches of (4, 1, 96, 96): drawn without error; mean target of the last batch 0.0000
+                threshold choice on a constant probability map of 0.3: threshold 0.5, score 1.000
+    rose1_svc   read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.0000, bytes of the bool target [0]
+                batches of (4, 1, 96, 96): drawn without error; mean target of the last batch 0.0000
+                threshold choice on a constant probability map of 0.3: threshold 0.5, score 1.000
+    rose1_dvc   read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.0000, bytes of the bool target [0]
+                batches of (4, 1, 96, 96): drawn without error; mean target of the last batch 0.0000
+                threshold choice on a constant probability map of 0.3: threshold 0.5, score 1.000
+=== missing_meta_key  (faulty: meta.json lacks 'device': refusal expected)
+    giarratano  reader: LayoutError: -eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/check/out/fakesets/variants/missing_meta_key/meta.json: missing keys ['device']
+    octa500_3m  reader: LayoutError: -eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/check/out/fakesets/variants/missing_meta_key/meta.json: missing keys ['device']
+    rose1_svc   reader: LayoutError: -eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/check/out/fakesets/variants/missing_meta_key/meta.json: missing keys ['device']
+    rose1_dvc   reader: LayoutError: -eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/check/out/fakesets/variants/missing_meta_key/meta.json: missing keys ['device']
+=== one_image_only  (edge: one image only: 90 % / 10 % cannot be made: a clear message expected)
+    giarratano  read: 0 training and 1 threshold images
+                training batch: ValueError: high <= 0
+    octa500_3m  read: 0 training and 1 threshold images
+                training batch: ValueError: high <= 0
+    rose1_svc   read: 0 training and 1 threshold images
+                training batch: ValueError: high <= 0
+    rose1_dvc   read: 0 training and 1 threshold images
+                training batch: ValueError: high <= 0
+=== only_all_label  (valid; only labels/all: three tests skipped with a message expected)
+    giarratano  read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.1374, bytes of the bool target [0, 1]
+                batches of (4, 1, 88, 88): drawn without error; mean target of the last batch 0.1564
+                threshold choice on a constant probability map of 0.3: threshold 0.3, score 0.317
+    octa500_3m  reader: LayoutError: 2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/check/out/fakesets/variants/only_all_label: label folders ['large'] for policy 'large' are missing
+    rose1_svc   reader: LayoutError: 8dfb-a0235383170b/scratchpad/octa/eval/check/out/fakesets/variants/only_all_label: label folders ['thick', 'thin'] for policy 'thick_thin' are missing
+    rose1_dvc   reader: LayoutError: be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/check/out/fakesets/variants/only_all_label: label folders ['thin'] for policy 'thin' are missing
+=== pixel_size_5um  (valid; 4.935 um per pixel: resampling to 9.87 um announced expected (images become 64 px: smaller than the window))
+    giarratano  read: 11 training and 1 threshold images, shape (64, 64), grey 0.08 to 0.90, label fraction 0.1711, bytes of the bool target [0, 1]
+                training batch: ValueError: image 64 x 64 is smaller than the window 88
+    octa500_3m  read: 11 training and 1 threshold images, shape (64, 64), grey 0.08 to 0.90, label fraction 0.0375, bytes of the bool target [0, 1]
+                training batch: ValueError: image 64 x 64 is smaller than the window 96
+    rose1_svc   read: 11 training and 1 threshold images, shape (64, 64), grey 0.08 to 0.90, label fraction 0.1479, bytes of the bool target [0, 1]
+                training batch: ValueError: image 64 x 64 is smaller than the window 96
+    rose1_dvc   read: 11 training and 1 threshold images, shape (64, 64), grey 0.08 to 0.90, label fraction 0.3802, bytes of the bool target [0, 1]
+                training batch: ValueError: image 64 x 64 is smaller than the window 96
+=== pixel_size_within_5_percent  (valid; 10.2 um per pixel is within 5 %: used as it is expected)
+    giarratano  read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.1374, bytes of the bool target [0, 1]
+                batches of (4, 1, 88, 88): drawn without error; mean target of the last batch 0.1564
+                threshold choice on a constant probability map of 0.3: threshold 0.3, score 0.317
+    octa500_3m  read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.0299, bytes of the bool target [0, 1]
+                batches of (4, 1, 96, 96): drawn without error; mean target of the last batch 0.0427
+                threshold choice on a constant probability map of 0.3: threshold 0.3, score 0.095
+    rose1_svc   read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.1006, bytes of the bool target [0, 1]
+                batches of (4, 1, 96, 96): drawn without error; mean target of the last batch 0.1190
+                threshold choice on a constant probability map of 0.3: threshold 0.3, score 0.243
+    rose1_dvc   read: 11 training and 1 threshold images, shape (128, 128), grey 0.00 to 1.00, label fraction 0.2263, bytes of the bool target [0, 1]
+                batches of (4, 1, 96, 96): drawn without error; mean target of the last batch 0.2380
+                threshold choice on a constant probability map of 0.3: threshold 0.5, score 0.000
+=== unknown_device  (faulty: device not in the list: refusal expected)
+    giarratano  reader: LayoutError: /meta.json: device 'nidek' is not one of ('optovue_rtvue_xr', 'zeiss_plex_elite', 'zeiss_cirrus', 'topcon_triton', 'heidelberg_spectralis', 'generic')
+    octa500_3m  reader: LayoutError: /meta.json: device 'nidek' is not one of ('optovue_rtvue_xr', 'zeiss_plex_elite', 'zeiss_cirrus', 'topcon_triton', 'heidelberg_spectralis', 'generic')
+    rose1_svc   reader: LayoutError: /meta.json: device 'nidek' is not one of ('optovue_rtvue_xr', 'zeiss_plex_elite', 'zeiss_cirrus', 'topcon_triton', 'heidelberg_spectralis', 'generic')
+    rose1_dvc   reader: LayoutError: /meta.json: device 'nidek' is not one of ('optovue_rtvue_xr', 'zeiss_plex_elite', 'zeiss_cirrus', 'topcon_triton', 'heidelberg_spectralis', 'generic')

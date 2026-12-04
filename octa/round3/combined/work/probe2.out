@@ -1,0 +1,44 @@
+6001 {"arterial": {"places": 358, "on_drawn_vessels_under_15um": 319, "of_15_to_20um": 39, "of_20um_and_more": 0, "share_under_15um": 0.891, "share_under_20um": 1.0, "per_mm2": 39.8}, "venous": {"places": 361, "on_drawn_vessels_under_15um": 273, "of_15_to_20um": 71, "of_20um_and_more": 17, "share_under_15um": 0.756, "share_under_20um": 0.953, "per_mm2": 40.1}} | way, thin pieces as bed: {'median': 0.641, 'quartiles': [0.505, 0.801], 'p95': 1.103, 'mean': 0.669} | capillaries only: {'median': 0.439, 'quartiles': [0.324, 0.608], 'p95': 0.908, 'mean': 0.485}
+6002 {"arterial": {"places": 278, "on_drawn_vessels_under_15um": 245, "of_15_to_20um": 33, "of_20um_and_more": 0, "share_under_15um": 0.881, "share_under_20um": 1.0, "per_mm2": 30.9}, "venous": {"places": 277, "on_drawn_vessels_under_15um": 231, "of_15_to_20um": 44, "of_20um_and_more": 2, "share_under_15um": 0.834, "share_under_20um": 0.993, "per_mm2": 30.8}} | way, thin pieces as bed: {'median': 0.723, 'quartiles': [0.562, 0.924], 'p95': 1.256, 'mean': 0.758} | capillaries only: {'median': 0.522, 'quartiles': [0.379, 0.704], 'p95': 1.02, 'mean': 0.557}
+6003 {"arterial": {"places": 343, "on_drawn_vessels_under_15um": 303, "of_15_to_20um": 40, "of_20um_and_more": 0, "share_under_15um": 0.883, "share_under_20um": 1.0, "per_mm2": 38.1}, "venous": {"places": 269, "on_drawn_vessels_under_15um": 231, "of_15_to_20um": 36, "of_20um_and_more": 2, "share_under_15um": 0.859, "share_under_20um": 0.993, "per_mm2": 29.9}} | way, thin pieces as bed: {'median': 0.706, 'quartiles': [0.54, 0.874], 'p95': 1.144, 'mean': 0.718} | capillaries only: {'median': 0.494, 'quartiles': [0.35, 0.667], 'p95': 0.905, 'mean': 0.516}
+6004 {"arterial": {"places": 299, "on_drawn_vessels_under_15um": 251, "of_15_to_20um": 48, "of_20um_and_more": 0, "share_under_15um": 0.839, "share_under_20um": 1.0, "per_mm2": 33.2}, "venous": {"places": 301, "on_drawn_vessels_under_15um": 247, "of_15_to_20um": 43, "of_20um_and_more": 11, "share_under_15um": 0.821, "share_under_20um": 0.963, "per_mm2": 33.4}} | way, thin pieces as bed: {'median': 0.692, 'quartiles': [0.544, 0.884], 'p95': 1.227, 'mean': 0.73} | capillaries only: {'median': 0.515, 'quartiles': [0.351, 0.687], 'p95': 0.979, 'mean': 0.541}
+6005 {"arterial": {"places": 346, "on_drawn_vessels_under_15um": 328, "of_15_to_20um": 18, "of_20um_and_more": 0, "share_under_15um": 0.948, "share_under_20um": 1.0, "per_mm2": 38.4}, "venous": {"places": 254, "on_drawn_vessels_under_15um": 214, "of_15_to_20um": 27, "of_20um_and_more": 13, "share_under_15um": 0.843, "share_under_20um": 0.949, "per_mm2": 28.2}} | way, thin pieces as bed: {'median': 0.664, 'quartiles': [0.525, 0.818], 'p95': 1.092, 'mean': 0.683} | capillaries only: {'median': 0.457, 'quartiles': [0.333, 0.588], 'p95': 0.827, 'mean': 0.473}
+6006 {"arterial": {"places": 315, "on_drawn_vessels_under_15um": 280, "of_15_to_20um": 35, "of_20um_and_more": 0, "share_under_15um": 0.889, "share_under_20um": 1.0, "per_mm2": 35.0}, "venous": {"places": 279, "on_drawn_vessels_under_15um": 225, "of_15_to_20um": 48, "of_20um_and_more": 6, "share_under_15um": 0.806, "share_under_20um": 0.978, "per_mm2": 31.0}} | way, thin pieces as bed: {'median': 0.663, 'quartiles': [0.516, 0.827], 'p95': 1.086, 'mean': 0.685} | capillaries only: {'median': 0.463, 'quartiles': [0.332, 0.619], 'p95': 0.862, 'mean': 0.49}
+6007 {"arterial": {"places": 352, "on_drawn_vessels_under_15um": 321, "of_15_to_20um": 31, "of_20um_and_more": 0, "share_under_15um": 0.912, "share_under_20um": 1.0, "per_mm2": 39.1}, "venous": {"places": 260, "on_drawn_vessels_under_15um": 216, "of_15_to_20um": 36, "of_20um_and_more": 8, "share_under_15um": 0.831, "share_under_20um": 0.969, "per_mm2": 28.9}} | way, thin pieces as bed: {'median': 0.719, 'quartiles': [0.566, 0.894], 'p95': 1.257, 'mean': 0.752} | capillaries only: {'median': 0.504, 'quartiles': [0.354, 0.663], 'p95': 0.977, 'mean': 0.531}
+6008 {"arterial": {"places": 294, "on_drawn_vessels_under_15um": 291, "of_15_to_20um": 3, "of_20um_and_more": 0, "share_under_15um": 0.99, "share_under_20um": 1.0, "per_mm2": 32.7}, "venous": {"places": 301, "on_drawn_vessels_under_15um": 250, "of_15_to_20um": 28, "of_20um_and_more": 23, "share_under_15um": 0.831, "share_under_20um": 0.924, "per_mm2": 33.4}} | way, thin pieces as bed: {'median': 0.703, 'quartiles': [0.555, 0.857], 'p95': 1.092, 'mean': 0.716} | capillaries only: {'median': 0.484, 'quartiles': [0.353, 0.635], 'p95': 0.895, 'mean': 0.507}
+{
+"arterial places per field": [
+323.125,
+28.506
+],
+"of them on drawn vessels under 15 um (share)": [
+0.904,
+0.043
+],
+"under 20 um (share)": [
+1.0,
+0.0
+],
+"venous places per field": [
+287.75,
+31.956
+],
+"of them on drawn veins under 15 um (share)": [
+0.823,
+0.029
+],
+"venous under 20 um (share)": [
+0.965,
+0.022
+],
+"way artery to vein through the superficial bed, thin drawn pieces as bed, median mm": [
+0.689,
+0.028
+],
+"the same, capillaries only, median mm": [
+0.485,
+0.028
+]
+}
+probe written /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/work/probe/eye6001_under15 133905 of 155275 pieces
+probe written /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/work/probe/eye6001_under20 131458 of 155275 pieces

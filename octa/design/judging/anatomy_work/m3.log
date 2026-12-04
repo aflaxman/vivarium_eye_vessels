@@ -1,0 +1,124 @@
+mesh fovea3_2001 1 mm temporal: {'superficial': (59.1, 4.9), 'intermediate': (116.1, 1.9), 'deep': (153.1, 2.6)} {'superficial_to_intermediate': 57.1, 'intermediate_to_deep': 36.9, 'superficial_to_deep': 94.0} {'nfl': 12.2, 'gcl': 66.3, 'ipl': 110.4, 'inl': 151.2, 'opl': 183.6}
+    drawn: {'arteries_0-15um': (30.6, 16.4, 71.5), 'arteries_15-30um': (29.1, 19.7, 37.4), 'arteries_30-100um': (36.7, 23.6, 75.1), 'veins_0-15um': (40.2, 31.8, 53.0), 'veins_15-30um': (42.8, 29.5, 61.3), 'veins_30-100um': (42.8, 31.5, 69.1)} above ILM mm 0.0 least cover 6.0
+mesh fovea3_57 1 mm temporal: {'superficial': (55.3, 6.3), 'intermediate': (103.9, 3.1), 'deep': (139.8, 3.5)} {'superficial_to_intermediate': 48.6, 'intermediate_to_deep': 35.9, 'superficial_to_deep': 84.5} {'nfl': 10.2, 'gcl': 59.1, 'ipl': 100.0, 'inl': 138.0, 'opl': 167.6}
+    drawn: {'arteries_0-15um': (24.9, 12.4, 56.9), 'arteries_15-30um': (27.8, 15.5, 58.6), 'arteries_30-100um': (25.7, 21.8, 27.0), 'veins_0-15um': (36.6, 28.5, 45.2), 'veins_15-30um': (36.4, 27.7, 43.6), 'veins_30-100um': (37.4, 33.9, 43.5)} above ILM mm 0.0 least cover 5.7
+    fovea6_2001_temporal 0.5mm {'nerve': (nan, 0.0), 'super': (40.1, 17.5), 'inter': (79.9, 14.4), 'deep': (117.3, 11.0)} {'superficial_to': 77.1, 'intermediate_t': 37.4}
+    fovea6_2001_temporal 0.75mm {'nerve': (nan, 0.0), 'super': (53.8, 23.9), 'inter': (103.6, 19.1), 'deep': (141.7, 17.7)} {'superficial_to': 87.9, 'intermediate_t': 38.0}
+    fovea6_2001_temporal 1mm {'nerve': (nan, 0.0), 'super': (59.1, 26.1), 'inter': (116.1, 21.1), 'deep': (153.1, 17.0)} {'superficial_to': 94.0, 'intermediate_t': 36.9}
+    fovea6_2001_temporal 1.5mm {'nerve': (nan, 0.0), 'super': (63.6, 30.0), 'inter': (119.6, 19.4), 'deep': (155.1, 21.8)} {'superficial_to': 91.5, 'intermediate_t': 35.5}
+    fovea6_2001_temporal 2mm {'nerve': (nan, 0.0), 'super': (59.1, 19.4), 'inter': (103.1, 22.7), 'deep': (138.9, 18.3)} {'superficial_to': 79.8, 'intermediate_t': 35.8}
+    fovea6_2001_temporal 2.5mm {'nerve': (nan, 0.0), 'super': (49.0, 9.1), 'inter': (86.2, 14.4), 'deep': (122.2, 21.3)} {'superficial_to': 73.3, 'intermediate_t': 36.0}
+    fovea6_2001_temporal 3mm {'nerve': (nan, 0.0), 'super': (44.0, 16.1), 'inter': (77.9, 18.9), 'deep': (111.9, 15.5)} {'superficial_to': 67.9, 'intermediate_t': 33.9}
+    temporal_superior_di 4.5mm {'nerve': (nan, 0.0), 'super': (39.1, 11.4), 'inter': (76.0, 10.5), 'deep': (103.9, 15.0)} {'superficial_to': 64.9, 'intermediate_t': 27.9}
+    temporal_superior_di 5mm {'nerve': (18.5, 9.3), 'super': (37.0, 12.9), 'inter': (74.1, 8.1), 'deep': (100.2, 13.9)} {'superficial_to': 63.2, 'intermediate_t': 26.1}
+    temporal_superior_di 5.5mm {'nerve': (18.6, 3.1), 'super': (35.5, 11.3), 'inter': (71.7, 7.3), 'deep': (97.0, 15.7)} {'superficial_to': 61.5, 'intermediate_t': 25.4}
+    temporal_superior_di 6mm {'nerve': (nan, 0.0), 'super': (32.5, 6.7), 'inter': (71.0, 5.1), 'deep': (94.3, 16.5)} {'superficial_to': 61.8, 'intermediate_t': 23.3}
+    temporal_superior_di 6.5mm {'nerve': (nan, 0.0), 'super': (31.9, 8.8), 'inter': (nan, 0.0), 'deep': (91.6, 16.6)} {'superficial_to': 59.7, 'intermediate_t': None}
+    temporal_superior_di 7mm {'nerve': (nan, 0.0), 'super': (31.8, 12.0), 'inter': (nan, 0.0), 'deep': (88.9, 16.1)} {'superficial_to': 57.2, 'intermediate_t': None}
+    temporal_superior_di 7.5mm {'nerve': (nan, 0.0), 'super': (32.6, 2.5), 'inter': (nan, 0.0), 'deep': (86.8, 17.2)} {'superficial_to': 54.3, 'intermediate_t': None}
+    plateau {'nerve fibre layer': 0.6, 'superficial': 25.6, 'intermediate': 18.3, 'deep': 20.2} {'falls_below_0.26_of_plateau_at_mm': 5.992490679540299, 'falls_below_0.1_of_plateau_at_mm': 6.48916314934761}
+       4.0 4.5 {'nerve': (0.0, 0.0), 'super': (14.8, 0.58), 'inter': (13.4, 0.73), 'deep': (17.4, 0.86)}
+       4.5 5.0 {'nerve': (1.5, 2.54), 'super': (14.2, 0.55), 'inter': (9.7, 0.53), 'deep': (16.0, 0.79)}
+       5.0 5.5 {'nerve': (3.2, 5.46), 'super': (14.9, 0.58), 'inter': (7.3, 0.4), 'deep': (15.7, 0.78)}
+       5.5 6.0 {'nerve': (2.0, 3.41), 'super': (7.8, 0.31), 'inter': (6.3, 0.34), 'deep': (15.1, 0.75)}
+       6.0 6.5 {'nerve': (1.5, 2.6), 'super': (8.0, 0.31), 'inter': (3.2, 0.17), 'deep': (14.3, 0.71)}
+       6.5 7.0 {'nerve': (0.0, 0.0), 'super': (9.1, 0.36), 'inter': (0.4, 0.02), 'deep': (13.1, 0.65)}
+       7.0 7.5 {'nerve': (0.0, 0.0), 'super': (12.1, 0.47), 'inter': (0.0, 0.0), 'deep': (16.1, 0.8)}
+       7.5 8.0 {'nerve': (0.0, 0.0), 'super': (4.5, 0.18), 'inter': (0.0, 0.0), 'deep': (15.4, 0.76)}
+    NFL: {'min': 39.52909450978113, 'median': 86.14590939134291, 'max': 192.1320232748983, 'at_1.7mm_from_disc_centre_mean': 96.86659692930955}
+       [0, 17.9] area 0.0 bed None per mm3 None within50 None jia None
+       [17.9, 27] area 0.0 bed None per mm3 None within50 None jia None
+       [27, 40] area 0.0 bed None per mm3 None within50 0.5714285714285714 jia 0.3372750945040698
+       [40, 60] area 4.1 bed 23.8 per mm3 458 within50 0.8711636984630398 jia 0.46088810997330676
+       [60, 90] area 6.98 bed 23.2 per mm3 310 within50 0.7679732943637354 jia 0.6187938652979023
+       [90, 130] area 3.74 bed 29.0 per mm3 268 within50 0.8001122664456978 jia 0.7385288039195822
+       [130, 400] area 2.47 bed 24.9 per mm3 159 within50 0.6679757085020243 jia 0.8074568925478128
+      position {'share_of_bed_length_below_the_layer': 0.004242276401161831, 'share_of_bed_length_within_10um_of_the_ilm': 0.0, 'relative_depth': {'mean': 0.5227890326280746, 'sd': 0.19023511909045832, 'median': 0.5138424195793706, 'p5': 0.23848611439345485, 'p95': 0.8156462100139873}, 'depth_um': {'mean': 46.39456940191442, 'sd': 26.5982555782802, 'median': 35.850648742512064, 'p5': 20.181517741308053, 'p95': 96.80394636260641}} on disc 0.04588914221060512 0.6853826562705886
+      spacing 0.25mm_beyond_the_disc_edge 164 46.74480514119675 -0.06077227157476028 {'0-60deg': (24, 53.2, 87.0, True), '60-120deg': (29, 44.1, 139.0, True), '120-180deg': (38, 33.6, 112.0, True), '180-240deg': (17, 75.2, 89.0, True), '240-300deg': (23, 55.6, 163.0, True), '300-360deg': (33, 38.7, 90.0, True)}
+      spacing 0.5mm_beyond_the_disc_edge 229 40.336001615507264 -0.11286636031885536 {'0-60deg': (32, 48.1, 86.0, True), '60-120deg': (41, 37.5, 136.0, True), '120-180deg': (45, 34.2, 112.0, True), '180-240deg': (26, 59.2, 88.0, True), '240-300deg': (38, 40.5, 160.0, True), '300-360deg': (47, 32.8, 89.0, True)}
+      spacing 0.75mm_beyond_the_disc_edge 251 43.058727875482305 -0.31966287605416904 {'0-60deg': (23, 78.3, 74.0, True), '60-120deg': (47, 38.3, 116.0, True), '120-180deg': (57, 31.6, 96.0, True), '180-240deg': (36, 50.0, 76.0, True), '240-300deg': (44, 40.9, 137.0, True), '300-360deg': (44, 40.9, 76.0, True)}
+      spacing 1mm_beyond_the_disc_edge 355 34.869118376171706 -0.1060656778571108 {'0-60deg': (63, 32.7, 64.0, True), '60-120deg': (58, 35.6, 101.0, True), '120-180deg': (59, 35.0, 85.0, True), '180-240deg': (49, 42.1, 67.0, True), '240-300deg': (69, 29.9, 119.0, True), '300-360deg': (57, 36.2, 66.0, True)}
+units fovea3_2001 1 mm temporal: {'superficial': (56.5, 9.2), 'intermediate': (107.5, 4.0), 'deep': (141.9, 2.0)} {'superficial_to_intermediate': 51.0, 'intermediate_to_deep': 34.4, 'superficial_to_deep': 85.4} {'nfl': 15.8, 'gcl': 65.2, 'ipl': 106.9, 'inl': 144.1, 'opl': 174.9}
+    drawn: {'arteries_0-15um': (17.6, 11.9, 41.8), 'arteries_15-30um': (20.6, 13.7, 54.8), 'arteries_30-100um': (27.8, 21.0, 65.8), 'veins_0-15um': (28.3, 21.3, 56.8), 'veins_15-30um': (30.4, 21.4, 59.3), 'veins_30-100um': (33.8, 21.6, 68.3)} above ILM mm 0.0 least cover 3.9
+units fovea3_57 1 mm temporal: {'superficial': (57.0, 11.9), 'intermediate': (106.3, 7.1), 'deep': (143.6, 8.1)} {'superficial_to_intermediate': 49.3, 'intermediate_to_deep': 37.4, 'superficial_to_deep': 86.6} {'nfl': 14.7, 'gcl': 65.0, 'ipl': 106.4, 'inl': 147.0, 'opl': 181.4}
+    drawn: {'arteries_0-15um': (18.8, 11.0, 48.7), 'arteries_15-30um': (20.5, 13.8, 51.7), 'arteries_30-100um': (21.1, 21.0, 21.2), 'veins_0-15um': (27.9, 19.2, 44.9), 'veins_15-30um': (26.9, 19.3, 46.0), 'veins_30-100um': (26.7, 23.7, 34.2)} above ILM mm 0.0 least cover 3.0
+    fovea6_2001_temporal 0.5mm {'nerve': (nan, 0.0), 'super': (35.1, 18.6), 'inter': (73.2, 20.6), 'deep': (101.1, 16.8)} {'superficial_to': 66.0, 'intermediate_t': 27.9}
+    fovea6_2001_temporal 0.75mm {'nerve': (nan, 0.0), 'super': (51.3, 22.0), 'inter': (98.1, 21.1), 'deep': (130.2, 19.6)} {'superficial_to': 78.9, 'intermediate_t': 32.1}
+    fovea6_2001_temporal 1mm {'nerve': (nan, 0.0), 'super': (56.5, 28.0), 'inter': (107.5, 22.1), 'deep': (141.9, 24.2)} {'superficial_to': 85.4, 'intermediate_t': 34.4}
+    fovea6_2001_temporal 1.5mm {'nerve': (nan, 0.0), 'super': (54.0, 29.6), 'inter': (101.7, 25.5), 'deep': (131.7, 15.3)} {'superficial_to': 77.7, 'intermediate_t': 30.0}
+    fovea6_2001_temporal 2mm {'nerve': (nan, 0.0), 'super': (44.3, 19.4), 'inter': (87.1, 23.0), 'deep': (113.8, 29.4)} {'superficial_to': 69.5, 'intermediate_t': 26.8}
+    fovea6_2001_temporal 2.5mm {'nerve': (nan, 0.0), 'super': (34.9, 18.2), 'inter': (74.6, 20.8), 'deep': (101.4, 17.7)} {'superficial_to': 66.5, 'intermediate_t': 26.8}
+    fovea6_2001_temporal 3mm {'nerve': (nan, 0.0), 'super': (32.5, 20.4), 'inter': (65.2, 14.6), 'deep': (92.7, 27.1)} {'superficial_to': 60.2, 'intermediate_t': 27.5}
+    temporal_superior_di 4.5mm {'nerve': (nan, 0.0), 'super': (22.6, 11.5), 'inter': (53.1, 14.1), 'deep': (80.1, 15.4)} {'superficial_to': 57.5, 'intermediate_t': 27.0}
+    temporal_superior_di 5mm {'nerve': (nan, 0.0), 'super': (18.1, 12.7), 'inter': (48.8, 10.3), 'deep': (74.6, 17.0)} {'superficial_to': 56.5, 'intermediate_t': 25.9}
+    temporal_superior_di 5.5mm {'nerve': (nan, 0.0), 'super': (17.7, 10.0), 'inter': (42.7, 14.6), 'deep': (70.5, 18.9)} {'superficial_to': 52.8, 'intermediate_t': 27.8}
+    temporal_superior_di 6mm {'nerve': (nan, 0.0), 'super': (10.9, 10.1), 'inter': (40.2, 7.6), 'deep': (68.1, 20.0)} {'superficial_to': 57.3, 'intermediate_t': 28.0}
+    temporal_superior_di 6.5mm {'nerve': (nan, 0.0), 'super': (11.9, 10.3), 'inter': (38.8, 5.0), 'deep': (64.6, 13.5)} {'superficial_to': 52.7, 'intermediate_t': 25.8}
+    temporal_superior_di 7mm {'nerve': (nan, 0.0), 'super': (12.9, 19.7), 'inter': (40.3, 6.0), 'deep': (60.3, 14.4)} {'superficial_to': 47.4, 'intermediate_t': 20.0}
+    temporal_superior_di 7.5mm {'nerve': (nan, 0.0), 'super': (11.4, 12.3), 'inter': (37.0, 5.3), 'deep': (56.8, 20.7)} {'superficial_to': 45.4, 'intermediate_t': 19.8}
+    plateau {'nerve fibre layer': 2.9, 'superficial': 22.5, 'intermediate': 22.1, 'deep': 21.4} {'falls_below_0.26_of_plateau_at_mm': 6.704938596991018, 'falls_below_0.1_of_plateau_at_mm': 7.675291342516759}
+       4.0 4.5 {'nerve': (0.0, 0.0), 'super': (13.8, 0.61), 'inter': (17.4, 0.79), 'deep': (17.6, 0.82)}
+       4.5 5.0 {'nerve': (0.0, 0.0), 'super': (15.0, 0.67), 'inter': (14.9, 0.68), 'deep': (18.3, 0.85)}
+       5.0 5.5 {'nerve': (0.0, 0.0), 'super': (16.9, 0.75), 'inter': (12.2, 0.55), 'deep': (16.1, 0.75)}
+       5.5 6.0 {'nerve': (0.0, 0.0), 'super': (11.1, 0.49), 'inter': (8.6, 0.39), 'deep': (17.4, 0.81)}
+       6.0 6.5 {'nerve': (0.0, 0.0), 'super': (13.8, 0.61), 'inter': (7.2, 0.33), 'deep': (16.4, 0.77)}
+       6.5 7.0 {'nerve': (0.0, 0.0), 'super': (13.5, 0.6), 'inter': (5.6, 0.25), 'deep': (17.1, 0.8)}
+       7.0 7.5 {'nerve': (0.0, 0.0), 'super': (12.8, 0.57), 'inter': (5.6, 0.26), 'deep': (16.7, 0.78)}
+       7.5 8.0 {'nerve': (0.0, 0.0), 'super': (10.4, 0.46), 'inter': (1.6, 0.07), 'deep': (14.8, 0.69)}
+    NFL: {'min': 33.25496264733498, 'median': 100.81979352981594, 'max': 436.52670644223736, 'at_1.7mm_from_disc_centre_mean': 110.75466692584575}
+       [0, 17.9] area 0.0 bed None per mm3 None within50 None jia None
+       [17.9, 27] area 0.0 bed None per mm3 None within50 None jia None
+       [27, 40] area 0.23 bed 24.1 per mm3 640 within50 0.9835140997830802 jia 0.31162328122457
+       [40, 60] area 3.03 bed 24.2 per mm3 458 within50 0.950104087499587 jia 0.46934295927916225
+       [60, 90] area 5.6 bed 23.8 per mm3 326 within50 0.9323615472452184 jia 0.609698562141448
+       [90, 130] area 3.89 bed 25.1 per mm3 232 within50 0.9068816540657306 jia 0.7390899490283815
+       [130, 400] area 4.54 bed 26.6 per mm3 148 within50 0.884363027874411 jia 0.8211167229363685
+      position {'share_of_bed_length_below_the_layer': 0.04673170839842734, 'share_of_bed_length_within_10um_of_the_ilm': 0.0, 'relative_depth': {'mean': 0.634079043057223, 'sd': 0.22163677653194397, 'median': 0.6299816496418619, 'p5': 0.2954874264252133, 'p95': 0.9931409394543081}, 'depth_um': {'mean': 78.66469324457671, 'sd': 54.55963478301292, 'median': 61.965408516089255, 'p5': 21.512090948941413, 'p95': 191.70119283966662}} on disc 19.12783776952721 20.905262889241357
+      spacing 0.25mm_beyond_the_disc_edge 196 39.113000220185036 0.053459098875441244 {'0-60deg': (32, 39.9, 146.0, True), '60-120deg': (24, 53.2, 223.0, True), '120-180deg': (37, 34.5, 124.0, True), '180-240deg': (36, 35.5, 117.0, True), '240-300deg': (38, 33.6, 238.0, True), '300-360deg': (29, 44.1, 154.0, True)}
+      spacing 0.5mm_beyond_the_disc_edge 218 42.371304449317265 0.0007341800330400573 {'0-60deg': (33, 46.7, 111.0, True), '60-120deg': (33, 46.7, 179.0, True), '120-180deg': (40, 38.5, 100.0, True), '180-240deg': (37, 41.6, 95.0, True), '240-300deg': (40, 38.5, 192.0, True), '300-360deg': (35, 44.0, 118.0, True)}
+      spacing 0.75mm_beyond_the_disc_edge 239 45.22067237132242 -0.09141274816791296 {'0-60deg': (34, 53.0, 88.0, True), '60-120deg': (43, 41.9, 149.0, True), '120-180deg': (30, 60.0, 84.0, True), '180-240deg': (43, 41.9, 80.0, True), '240-300deg': (42, 42.9, 160.0, True), '300-360deg': (47, 38.3, 94.0, True)}
+      spacing 1mm_beyond_the_disc_edge 259 47.79357924147087 0.026499998950107576 {'0-60deg': (51, 40.5, 70.0, True), '60-120deg': (40, 51.6, 126.0, True), '120-180deg': (42, 49.1, 74.0, True), '180-240deg': (43, 48.0, 70.0, True), '240-300deg': (44, 46.9, 138.0, True), '300-360deg': (39, 52.9, 75.0, True)}
+growth fovea3_2001 1 mm temporal: {'superficial': (61.2, 7.9), 'intermediate': (109.4, 7.0), 'deep': (143.9, 5.3)} {'superficial_to_intermediate': 48.1, 'intermediate_to_deep': 34.6, 'superficial_to_deep': 82.7} {'nfl': 11.8, 'gcl': 65.3, 'ipl': 107.2, 'inl': 146.3, 'opl': 179.4}
+    drawn: {'arteries_0-15um': (42.7, 28.7, 62.5), 'arteries_15-30um': (39.3, 26.5, 64.6), 'arteries_30-100um': (34.9, 26.3, 66.2), 'veins_0-15um': (55.6, 31.8, 68.9), 'veins_15-30um': (48.0, 27.0, 70.2), 'veins_30-100um': (44.0, 31.3, 75.5)} above ILM mm 0.0 least cover 5.9
+growth fovea3_57 1 mm temporal: {'superficial': (69.1, 7.6), 'intermediate': (108.5, 6.1), 'deep': (142.2, 3.5)} {'superficial_to_intermediate': 39.4, 'intermediate_to_deep': 33.8, 'superficial_to_deep': 73.1} {'nfl': 11.7, 'gcl': 64.8, 'ipl': 106.1, 'inl': 144.2, 'opl': 175.9}
+    drawn: {'arteries_0-15um': (41.3, 29.4, 62.3), 'arteries_15-30um': (38.0, 26.4, 62.7), 'arteries_30-100um': (28.1, 26.3, 28.8), 'veins_0-15um': (58.2, 35.5, 68.8), 'veins_15-30um': (47.4, 28.1, 64.3), 'veins_30-100um': (41.0, 35.0, 55.6)} above ILM mm 0.0 least cover 8.4
+    fovea6_2001_temporal 0.5mm {'nerve': (nan, 0.0), 'super': (41.7, 22.3), 'inter': (61.6, 21.1), 'deep': (91.8, 22.7)} {'superficial_to': 50.1, 'intermediate_t': 30.2}
+    fovea6_2001_temporal 0.75mm {'nerve': (nan, 0.0), 'super': (51.6, 20.5), 'inter': (94.4, 17.1), 'deep': (125.5, 16.9)} {'superficial_to': 74.0, 'intermediate_t': 31.1}
+    fovea6_2001_temporal 1mm {'nerve': (nan, 0.0), 'super': (61.2, 16.9), 'inter': (109.4, 16.5), 'deep': (143.9, 18.3)} {'superficial_to': 82.7, 'intermediate_t': 34.6}
+    fovea6_2001_temporal 1.5mm {'nerve': (nan, 0.0), 'super': (53.2, 24.5), 'inter': (109.4, 21.2), 'deep': (144.7, 16.2)} {'superficial_to': 91.5, 'intermediate_t': 35.3}
+    fovea6_2001_temporal 2mm {'nerve': (nan, 0.0), 'super': (51.9, 24.5), 'inter': (86.1, 22.8), 'deep': (127.9, 17.3)} {'superficial_to': 76.0, 'intermediate_t': 41.8}
+    fovea6_2001_temporal 2.5mm {'nerve': (nan, 0.0), 'super': (50.8, 17.8), 'inter': (78.7, 19.8), 'deep': (108.9, 16.2)} {'superficial_to': 58.1, 'intermediate_t': 30.2}
+    fovea6_2001_temporal 3mm {'nerve': (nan, 0.0), 'super': (38.0, 18.9), 'inter': (65.4, 16.7), 'deep': (101.1, 20.9)} {'superficial_to': 63.1, 'intermediate_t': 35.7}
+    temporal_superior_di 4.5mm {'nerve': (56.0, 2.8), 'super': (76.0, 16.0), 'inter': (114.5, 10.6), 'deep': (143.1, 22.4)} {'superficial_to': 67.1, 'intermediate_t': 28.6}
+    temporal_superior_di 5mm {'nerve': (66.2, 2.7), 'super': (82.0, 14.7), 'inter': (110.2, 11.3), 'deep': (146.3, 17.5)} {'superficial_to': 64.3, 'intermediate_t': 36.1}
+    temporal_superior_di 5.5mm {'nerve': (nan, 0.0), 'super': (100.7, 17.0), 'inter': (120.1, 8.6), 'deep': (159.0, 19.0)} {'superficial_to': 58.3, 'intermediate_t': 38.9}
+    temporal_superior_di 6mm {'nerve': (nan, 0.0), 'super': (39.5, 13.7), 'inter': (80.5, 11.2), 'deep': (106.3, 14.6)} {'superficial_to': 66.8, 'intermediate_t': 25.7}
+    temporal_superior_di 6.5mm {'nerve': (nan, 0.0), 'super': (32.7, 11.8), 'inter': (66.5, 4.7), 'deep': (97.5, 13.8)} {'superficial_to': 64.8, 'intermediate_t': 31.1}
+    temporal_superior_di 7mm {'nerve': (nan, 0.0), 'super': (19.2, 10.4), 'inter': (50.1, 4.2), 'deep': (78.5, 20.3)} {'superficial_to': 59.3, 'intermediate_t': 28.4}
+    temporal_superior_di 7.5mm {'nerve': (nan, 0.0), 'super': (39.1, 10.2), 'inter': (49.4, 4.2), 'deep': (86.3, 16.9)} {'superficial_to': 47.2, 'intermediate_t': 36.9}
+    plateau {'nerve fibre layer': 5.6, 'superficial': 21.8, 'intermediate': 20.5, 'deep': 17.8} {'falls_below_0.26_of_plateau_at_mm': 6.604378316218413, 'falls_below_0.1_of_plateau_at_mm': None, 'note_0.1': 'still 0.15 of the plateau at 7.75 mm'}
+       4.0 4.5 {'nerve': (4.7, 0.83), 'super': (17.4, 0.79), 'inter': (11.4, 0.56), 'deep': (19.4, 1.09)}
+       4.5 5.0 {'nerve': (4.0, 0.72), 'super': (15.4, 0.71), 'inter': (11.4, 0.56), 'deep': (16.8, 0.94)}
+       5.0 5.5 {'nerve': (2.2, 0.39), 'super': (14.0, 0.64), 'inter': (10.6, 0.52), 'deep': (17.2, 0.97)}
+       5.5 6.0 {'nerve': (0.2, 0.04), 'super': (10.5, 0.48), 'inter': (8.0, 0.39), 'deep': (14.1, 0.79)}
+       6.0 6.5 {'nerve': (0.0, 0.0), 'super': (11.9, 0.55), 'inter': (6.2, 0.3), 'deep': (14.0, 0.79)}
+       6.5 7.0 {'nerve': (0.0, 0.0), 'super': (10.7, 0.49), 'inter': (4.9, 0.24), 'deep': (15.6, 0.88)}
+       7.0 7.5 {'nerve': (0.0, 0.0), 'super': (9.2, 0.42), 'inter': (5.2, 0.25), 'deep': (16.9, 0.95)}
+       7.5 8.0 {'nerve': (0.0, 0.0), 'super': (6.6, 0.3), 'inter': (3.0, 0.15), 'deep': (14.3, 0.81)}
+    NFL: {'min': 50.117276882077675, 'median': 97.8450158258212, 'max': 310.16571598772475, 'at_1.7mm_from_disc_centre_mean': 106.47668693086456}
+       [0, 17.9] area 0.0 bed None per mm3 None within50 None jia None
+       [17.9, 27] area 0.0 bed None per mm3 None within50 None jia None
+       [27, 40] area 0.0 bed None per mm3 None within50 None jia None
+       [40, 60] area 1.13 bed 28.7 per mm3 508 within50 0.9622558118978167 jia 0.5003055037984828
+       [60, 90] area 7.61 bed 34.0 per mm3 459 within50 0.9942412369507481 jia 0.6145679753934191
+       [90, 130] area 5.46 bed 36.3 per mm3 338 within50 0.9874094136593221 jia 0.7363285531390695
+       [130, 400] area 3.09 bed 34.8 per mm3 197 within50 0.9891603300436822 jia 0.8195050538731188
+      position {'share_of_bed_length_below_the_layer': 0.09591928495767289, 'share_of_bed_length_within_10um_of_the_ilm': 0.0, 'relative_depth': {'mean': 0.672767926678643, 'sd': 0.285848701710061, 'median': 0.7725444844005668, 'p5': 0.379992241839863, 'p95': 1.2374542525896304}, 'depth_um': {'mean': 67.89191002354336, 'sd': 38.94912620225962, 'median': 59.23275146129769, 'p5': 26.37774076816436, 'p95': 148.70499028630275}} on disc 0.07618898351194531 1.3979164658481726
+      spacing 0.25mm_beyond_the_disc_edge 234 32.76131642374473 0.023512393017613608 {'0-60deg': (44, 29.0, 106.0, True), '60-120deg': (37, 34.5, 172.0, True), '120-180deg': (34, 37.6, 156.0, True), '180-240deg': (35, 36.5, 143.0, True), '240-300deg': (44, 29.0, 184.0, True), '300-360deg': (40, 31.9, 106.0, True)}
+      spacing 0.5mm_beyond_the_disc_edge 303 30.484964917330572 -0.15740754371377894 {'0-60deg': (43, 35.8, 92.0, True), '60-120deg': (64, 24.1, 143.0, True), '120-180deg': (53, 29.0, 133.0, True), '180-240deg': (47, 32.8, 122.0, True), '240-300deg': (53, 29.0, 153.0, True), '300-360deg': (43, 35.8, 93.0, True)}
+      spacing 0.75mm_beyond_the_disc_edge 349 30.96773838609186 -0.13233157502684606 {'0-60deg': (57, 31.6, 82.0, True), '60-120deg': (62, 29.1, 120.0, True), '120-180deg': (62, 29.1, 115.0, True), '180-240deg': (58, 31.1, 105.0, True), '240-300deg': (62, 29.1, 128.0, True), '300-360deg': (48, 37.5, 82.0, True)}
+      spacing 1mm_beyond_the_disc_edge 394 31.41760665873339 -0.10518288323429452 {'0-60deg': (58, 35.6, 73.0, True), '60-120deg': (70, 29.5, 103.0, True), '120-180deg': (73, 28.3, 100.0, True), '180-240deg': (69, 29.9, 92.0, True), '240-300deg': (62, 33.3, 109.0, True), '300-360deg': (62, 33.3, 73.0, True)}
+
+real	0m20.743s
+user	0m9.125s
+sys	0m1.057s

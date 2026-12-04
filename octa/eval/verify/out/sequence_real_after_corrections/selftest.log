@@ -1,0 +1,69 @@
+ok   identical masks score 1 everywhere
+ok   fractions of identical masks agree
+ok   empty prediction scores 0
+ok   empty against empty scores 1
+ok   dice of two overlapping blocks
+ok   shift of 2 px is a hit at tolerance 3
+ok   shift of 2 px is a miss at tolerance 1
+ok   pixel Dice of shifted 1 px lines is 0
+ok   extra far line: recall 1, precision 3/4
+ok   missing line: precision 1, recall 3/4
+ok   thicker prediction: centre-line F1 stays 1  [cl_f1 1.000]
+ok   thicker prediction: Dice falls to 2*1/(5+1)  [dice 0.3333]
+ok   thicker prediction: clDice stays near 1  [cldice 0.981]
+ok   clDice with one of three vessels missed  [tprec 1.000 tsens 0.667]
+ok   given centre lines are used
+ok   ROSE-code Dice of the dilated label is 1
+ok   ROSE-code Dice counts far pixels as false
+ok   valid mask: disagreement outside it does not count
+ok   zone precision ignores predictions far from the labelled zone  [zone 1.000 whole 0.514]
+ok   vesselness is high on bright lines and low off them
+ok   adaptive map is positive on bright lines
+ok   remove_small drops a 2 px speck
+ok   joint filter search: Dice of every smallest component from one labelling is the plain Dice  [largest difference 0.00e+00]
+ok   joint filter search: centre-line F1 from one skeleton is the plain one  [largest difference 0.00e+00]
+ok   joint filter search is at least as good on its search images as the search in two steps  [joint 0.9921 (min size 6), two steps 0.9841 (min size 3)]
+ok   joint filter search: the score it reports is the score of its winner
+ok   giarratano: parts are disjoint
+ok   octa500_3m: parts are disjoint
+ok   octa500_6m: parts are disjoint
+ok   giarratano: all 55 regions are in exactly one scan
+ok   giarratano: no scan is in two parts
+ok   few-label draws are reproducible
+ok   few-label draws differ between draws
+ok   giarratano test: 25 regions of 91 x 91
+ok   layout: policies found  [['all', 'thin']]
+ok   layout: nine training samples, resampled to half size  [(48, 48)]
+ok   layout: warnings name pixel size and device
+ok   layout: resampled mask keeps its fraction
+ok   layout: centre lines survive resampling as thin lines
+ok   layout: missing label policy is refused
+ok   layout: missing label file is refused
+ok   layout: missing pixel size is refused
+ok   layout: an unknown role is refused
+ok   fingerprint of a set: a copy in another folder, with another free key in meta.json, has the same
+ok   fingerprint of a set: one grey value of one image changed gives another
+ok   fingerprint of a set: a changed label changes it for the policies that read the label and for no other
+ok   a tag names one set: the set of the record is accepted, also from another folder
+ok   a tag names one set: a set whose images have changed is refused
+ok   a tag names one set: a record without a fingerprint accepts its own folder and refuses another  [['accepted', 'refused']]
+ok   a tag names one set: a tag is refused for a changed set whatever seed or test is asked for, and tags do not mix  [['accepted', 'accepted', 'refused', 'refused', 'accepted']]
+ok   null set: an image depends on its number alone
+ok   null set: picture and four labels of 304 x 304 px
+ok   null set: the thick label lies inside the label of every curve
+ok   null set: the centre lines are one pixel wide
+ok   null set: the curves are brighter than the ground
+ok   a record named dev__... lies in runs_dev/, every other record in runs/
+ok   seeds of the command: a list of whole numbers, each once
+ok   seeds of the command: a seed that the generators do not take is refused
+ok   seeds of the command: a negative seed is refused
+ok   experiments.simulated scores the test part or the development part and nothing else
+ok   the development part is the training and the validation part, never the test part
+ok   tables: two seeds of a set are one row with the mean and the spread over the seeds  [{'mean': 0.53, 'sd': 0.028284271247461926, 'n': 2, 'per_seed': [0.51, 0.55], 'sd_over_test_images': 0.010000000000000009}]
+ok   tables: runs of another number of steps are a row of their own
+ok   tables: every simulated row states its steps
+ok   tables: a null set is named NULL SET and never 'simulated set'
+ok   tables: of several null sets the harness's own stands in the fixed columns, whatever the tags of the others
+ok   tables: two sets are paired on the draws that both have  [{'mean': 0.034999999999999976, 'sd': 0.00707106781186556, 'per_draw': [0.040000000000000036, 0.029999999999999916]}]
+ok   tables: the difference to scratch is unchanged by the pairing
+all checks passed

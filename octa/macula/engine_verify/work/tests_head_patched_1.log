@@ -1,0 +1,429 @@
+........................................................................ [ 34%]
+........................................................................ [ 69%]
+..............................................................           [100%]
+==================================== PASSES ====================================
+______ test_a_step_beyond_the_spacing_of_the_tissue_sites_is_warned_about ______
+----------------------------- Captured stdout call -----------------------------
+[32m2026-12-03 22:50:05.504[0m | [33m[1mWARNING [0m | [36msimulation_6[0m-[36mretinal_vasculature[0m:[36m399[0m - [33m[1mOne step advances the plexus front by 0.6 mm, more than the 0.4 mm between tissue sites. The front enters one site per step at most, so development will fall behind the clock: use a time.step_size of at most 2 days.[0m
+____________ test_development_that_the_step_limit_ends_is_reported _____________
+----------------------------- Captured stdout call -----------------------------
+[32m2026-12-03 22:50:06.218[0m | [33m[1mWARNING [0m | [36msimulation_7[0m-[36mretinal_vasculature[0m:[36m521[0m - [33m[1mDevelopment was ended by retinal_vasculature.plexus.max_steps (5 steps), which with this step size may be before the retina is vascularised.[0m
+________ test_a_vessel_left_in_the_edge_of_the_other_system_is_reported ________
+----------------------------- Captured stdout call -----------------------------
+[32m2026-12-03 22:50:16.005[0m | [33m[1mWARNING [0m | [36msimulation_8[0m-[36mretinal_vasculature[0m:[36m513[0m - [33m[1m1 plexus edge(s) still hold an artery and a vein of the network: the vein could not leave the edge when development closed, so the two run along it together, as a rule for a fraction of a millimetre on the nerve head (geometry_stats.shared_edges_left in the description of the network).[0m
+_____ test_a_step_that_the_geometry_cannot_draw_is_a_step_without_vessels ______
+----------------------------- Captured stdout call -----------------------------
+[32m2026-12-03 22:50:16.783[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 4 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:16.832[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 6 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:16.846[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 7 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:16.859[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 8 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:16.872[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 9 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:16.884[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 10 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:16.899[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 11 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:16.913[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 12 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:16.927[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 13 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:16.939[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 14 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:16.952[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 15 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:16.965[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 16 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:16.978[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 17 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:16.990[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 18 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.002[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 19 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.015[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 20 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.028[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 21 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.040[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 22 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.053[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 23 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.066[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 24 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.079[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 25 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.091[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 26 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.104[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 27 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.117[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 28 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.130[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 29 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.143[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 30 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.156[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 31 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.169[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 32 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.182[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 33 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.195[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 34 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.208[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 35 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.221[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 36 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.235[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 37 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.248[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 38 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.262[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 39 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.276[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 40 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.289[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 41 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.304[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 42 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.318[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 43 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.333[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 44 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.349[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 45 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.363[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 46 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.378[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 47 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.392[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 48 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.407[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 49 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.421[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 50 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.436[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 51 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.453[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 52 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.467[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 53 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.482[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 54 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.497[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 55 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.511[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 56 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.526[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 57 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.541[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 58 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.556[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 59 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.571[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 60 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.585[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 61 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.599[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 62 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.613[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 63 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.628[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 64 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.642[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 65 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.657[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 66 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.671[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 67 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.685[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 68 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.699[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 69 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.712[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 70 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.726[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 71 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.741[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 72 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.755[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 73 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.769[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 74 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.783[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 75 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.797[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 76 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.812[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 77 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.827[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 78 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.842[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 79 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.856[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 80 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.870[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 81 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.884[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 82 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.898[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 83 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.913[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 84 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.928[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 85 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.942[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 86 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.957[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 87 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.971[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 88 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:17.986[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 89 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.000[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 90 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.014[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 91 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.029[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 92 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.044[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 93 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.059[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 94 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.076[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 95 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.096[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 96 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.122[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 97 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.146[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 98 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.175[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 99 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.201[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 100 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.227[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 101 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.254[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 102 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.280[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 103 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.305[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 104 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.329[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 105 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.382[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 106 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.408[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 107 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.435[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 108 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.458[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 109 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.485[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 110 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.511[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 111 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.536[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 112 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.564[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 113 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.588[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 114 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.616[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 115 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.639[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 116 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.666[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 117 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.690[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 118 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.715[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 119 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.741[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 120 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.764[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 121 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.789[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 122 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.811[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 123 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.837[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 124 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.863[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 125 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.885[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 126 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.910[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 127 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.933[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 128 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.959[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 129 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.974[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 130 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:18.990[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 131 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.005[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 132 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.020[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 133 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.035[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 134 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.054[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 135 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.088[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 136 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.104[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 137 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.119[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 138 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.133[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 139 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.147[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 140 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.162[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 141 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.176[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 142 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.189[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 143 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.204[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 144 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.218[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 145 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.231[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 146 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.245[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 147 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.259[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 148 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.274[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 149 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.289[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 150 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.302[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 151 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.317[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 152 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.331[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 153 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.346[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 154 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.359[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 155 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.373[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 156 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.387[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 157 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.402[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 158 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.415[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 159 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.429[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 160 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.442[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 161 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.456[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 162 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.469[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 163 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.483[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 164 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.499[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 165 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.513[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 166 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.527[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 167 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.540[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 168 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.556[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 169 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.570[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 170 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.583[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 171 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.598[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 172 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.611[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 173 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.625[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 174 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.638[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 175 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.651[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 176 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.663[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 177 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.677[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 178 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.689[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 179 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.702[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 180 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.711[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 181 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.721[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 182 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.732[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 183 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.744[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 184 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.755[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 185 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.765[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 186 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.774[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 187 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.784[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 188 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.793[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 189 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.802[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 190 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.811[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 191 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.820[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 192 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.829[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 193 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.839[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 194 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.848[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 195 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.857[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 196 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.866[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 197 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.875[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 198 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.883[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 199 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+[32m2026-12-03 22:50:19.893[0m | [33m[1mWARNING [0m | [36msimulation_10[0m-[36mretinal_vasculature[0m:[36m581[0m - [33m[1mNo vessel table at step 200 (IndexError: no vessel to draw); taking it that there is no vessel.[0m
+___________________ test_observer_uses_the_results_directory ___________________
+----------------------------- Captured stdout call -----------------------------
+[32m2026-12-03 22:50:35.167[0m | [33m[1mWARNING [0m | [36msimulation_67[0m-[36mvessel_network_observer[0m:[36m744[0m - [33m[1mThe simulation ends on day 6 before development is complete: the network written is unfinished. Extend time.end to let it finish.[0m
+______________ test_default_specification_completes_with_a_margin ______________
+---------------------------- Captured stdout setup -----------------------------
+Simulation complete after 89 iterations
+___________ test_specification_runs_from_setup_to_report[model_spec] ___________
+----------------------------- Captured stdout call -----------------------------
+[32m2026-12-03 22:52:08.765[0m | [33m[1mWARNING [0m | [36msimulation_117[0m-[36mvessel_network_observer[0m:[36m744[0m - [33m[1mThe simulation ends on day 32 before development is complete: the network written is unfinished. Extend time.end to let it finish.[0m
+=========================== short test summary info ============================
+PASSED tests/test_retina_engine.py::test_the_checks_notice_what_they_look_for
+PASSED tests/test_retina_engine.py::test_each_tree_is_a_forest_without_cycles
+PASSED tests/test_retina_engine.py::test_an_eye_starts_with_the_vessels_of_its_nerve_head
+PASSED tests/test_retina_engine.py::test_the_central_vessels_surface_beside_the_cup_of_the_nerve_head[11]
+PASSED tests/test_retina_engine.py::test_the_central_vessels_surface_beside_the_cup_of_the_nerve_head[5]
+PASSED tests/test_retina_engine.py::test_the_central_vessels_surface_beside_the_cup_of_the_nerve_head[12]
+PASSED tests/test_retina_engine.py::test_no_tissue_lies_in_the_planned_avascular_zone[11]
+PASSED tests/test_retina_engine.py::test_no_tissue_lies_in_the_planned_avascular_zone[5]
+PASSED tests/test_retina_engine.py::test_no_tissue_lies_in_the_planned_avascular_zone[12]
+PASSED tests/test_retina_engine.py::test_flow_is_the_demand_of_the_perfused_sites
+PASSED tests/test_retina_engine.py::test_a_vessel_that_cannot_leave_a_shared_edge_keeps_what_it_drains[204]
+PASSED tests/test_retina_engine.py::test_a_vessel_that_cannot_leave_a_shared_edge_keeps_what_it_drains[68]
+PASSED tests/test_retina_engine.py::test_every_perfused_site_asks_for_its_share_the_nerve_head_too
+PASSED tests/test_retina_engine.py::test_the_trees_carry_what_the_sites_they_have_reached_ask_for
+PASSED tests/test_retina_engine.py::test_the_demand_is_asked_of_a_growth_state_and_of_nothing_else
+PASSED tests/test_retina_engine.py::test_what_a_site_asks_for_does_not_depend_on_its_vessels
+PASSED tests/test_retina_engine.py::test_perfused_sites_stay_perfused
+PASSED tests/test_retina_engine.py::test_the_plexus_spreads_from_the_disc_and_reaches_the_macula_last
+PASSED tests/test_retina_engine.py::test_development_ends_once_and_time_follows_the_steps
+PASSED tests/test_retina_engine.py::test_vessel_tables_are_valid_at_every_stage
+PASSED tests/test_retina_engine.py::test_calibers_follow_the_flow_and_grow_towards_the_disc
+PASSED tests/test_retina_engine.py::test_a_vessel_table_can_be_had_at_any_step_from_the_start[11]
+PASSED tests/test_retina_engine.py::test_a_vessel_table_can_be_had_at_any_step_from_the_start[5]
+PASSED tests/test_retina_engine.py::test_a_tree_that_is_its_root_alone_is_drawn_as_its_root
+PASSED tests/test_retina_engine.py::test_drawing_the_vessels_leaves_the_growth_state_as_it_is
+PASSED tests/test_retina_engine.py::test_asking_for_the_demand_and_the_anatomy_leaves_the_growth_state_as_it_is
+PASSED tests/test_retina_engine.py::test_vessels_grow_into_two_trees
+PASSED tests/test_retina_engine.py::test_a_seed_is_an_eye
+PASSED tests/test_retina_engine.py::test_the_eye_of_a_seed_is_the_eye_it_was
+PASSED tests/test_retina_engine.py::test_the_landmarks_and_traits_of_the_eye_travel_with_its_vessels
+PASSED tests/test_retina_engine.py::test_the_anatomy_of_a_seed_is_the_anatomy_of_its_grown_eye
+PASSED tests/test_retina_engine.py::test_the_anatomy_of_a_seed_is_drawn_without_its_tissue
+PASSED tests/test_retina_engine.py::test_an_anatomy_does_not_depend_on_how_numpy_reports_errors
+PASSED tests/test_retina_engine.py::test_the_calibers_of_an_eye_carry_its_traits
+PASSED tests/test_retina_engine.py::test_the_breathing_of_couples_is_fixed_in_the_tissue_of_an_eye
+PASSED tests/test_retina_engine.py::test_parameters_that_the_engine_does_not_have_are_refused
+PASSED tests/test_retina_engine.py::test_a_list_of_another_length_than_its_default_is_refused
+PASSED tests/test_retina_engine.py::test_lists_given_as_arrays_grow_and_draw_the_same_eye
+PASSED tests/test_retina_engine.py::test_a_seed_is_a_whole_number_from_zero_up
+PASSED tests/test_retina_engine.py::test_vessels_of_one_system_never_cross_at_the_default_resolution
+PASSED tests/test_retina_engine.py::test_the_engine_needs_no_simulation_framework
+PASSED tests/test_retina_engine.py::test_an_eye_does_not_depend_on_how_numpy_reports_errors
+PASSED tests/test_retina_network.py::test_segments_run_from_parent_to_node
+PASSED tests/test_retina_network.py::test_segments_of_a_table_without_depth_or_flow
+PASSED tests/test_retina_network.py::test_segments_refuse_a_table_with_missing_parents
+PASSED tests/test_retina_network.py::test_summary_of_a_small_tree
+PASSED tests/test_retina_network.py::test_summary_of_an_eye
+PASSED tests/test_retina_network.py::test_an_empty_network_is_a_node_table_without_rows
+PASSED tests/test_retina_network.py::test_volume_has_the_stated_shape_and_holds_the_lumen
+PASSED tests/test_retina_network.py::test_volume_respects_the_lumen_radius
+PASSED tests/test_retina_network.py::test_a_vessel_on_a_voxel_boundary_is_shared_evenly
+PASSED tests/test_retina_network.py::test_volume_of_thin_layers_keeps_the_round_lumen
+PASSED tests/test_retina_network.py::test_volume_does_not_depend_on_how_its_points_are_batched
+PASSED tests/test_retina_network.py::test_volume_has_one_channel_per_type_and_leaves_out_what_is_outside
+PASSED tests/test_retina_network.py::test_volume_arguments_are_checked
+PASSED tests/test_retina_network.py::test_default_volume_is_a_block_of_isotropic_voxels_around_the_fovea
+PASSED tests/test_retina_network.py::test_volume_file_round_trip
+PASSED tests/test_retina_network.py::test_generated_eye_carries_its_provenance
+PASSED tests/test_retina_network.py::test_a_version_is_that_of_the_running_code_only_where_it_runs_as_installed
+PASSED tests/test_retina_network.py::test_the_package_under_test_knows_how_it_is_installed
+PASSED tests/test_retina_network.py::test_generation_refuses_what_the_engine_does_not_know
+PASSED tests/test_retina_network.py::test_generation_refuses_a_list_of_the_wrong_length
+PASSED tests/test_retina_network.py::test_parameters_of_both_kinds_reach_the_generated_eye
+PASSED tests/test_retina_network.py::test_network_file_round_trip[eye.parquet]
+PASSED tests/test_retina_network.py::test_network_file_round_trip[eye.csv]
+PASSED tests/test_retina_network.py::test_network_file_round_trip[eye.csv.gz]
+PASSED tests/test_retina_network.py::test_a_table_without_description_still_loads
+PASSED tests/test_retina_network.py::test_node_tables_are_parquet_or_csv
+PASSED tests/test_retina_network.py::test_the_fovea_has_an_avascular_centre_and_fine_vessels_around_it
+PASSED tests/test_retina_network.py::test_both_systems_reach_all_four_quadrants_around_the_disc
+PASSED tests/test_retina_network.py::test_the_widest_vessels_are_at_the_disc
+PASSED tests/test_retina_network.py::test_supplied_tissue_does_not_depend_on_the_resolution
+PASSED tests/test_vasculature_component.py::test_elements_are_created_on_the_first_step
+PASSED tests/test_vasculature_component.py::test_columns_and_dtypes
+PASSED tests/test_vasculature_component.py::test_two_elements_per_site_arteries_first
+PASSED tests/test_vasculature_component.py::test_parent_is_a_perfused_element_of_the_same_type
+PASSED tests/test_vasculature_component.py::test_published_columns_equal_the_engine_state
+PASSED tests/test_vasculature_component.py::test_a_root_that_no_vessel_leaves_is_not_a_vessel
+PASSED tests/test_vasculature_component.py::test_arrival_day_is_the_day_of_first_perfusion
+PASSED tests/test_vasculature_component.py::test_the_clock_counts_days_of_development
+PASSED tests/test_vasculature_component.py::test_development_completes_and_the_network_stays
+PASSED tests/test_vasculature_component.py::test_the_step_size_sets_the_resolution_of_development_not_its_pace
+PASSED tests/test_vasculature_component.py::test_a_step_beyond_the_spacing_of_the_tissue_sites_is_warned_about
+PASSED tests/test_vasculature_component.py::test_development_that_the_step_limit_ends_is_reported
+PASSED tests/test_vasculature_component.py::test_a_vessel_left_in_the_edge_of_the_other_system_is_reported
+PASSED tests/test_vasculature_component.py::test_a_step_of_another_size_is_refused
+PASSED tests/test_vasculature_component.py::test_a_step_that_the_geometry_cannot_draw_is_a_step_without_vessels
+PASSED tests/test_vasculature_component.py::test_the_simulation_grows_the_eye_of_its_seed
+PASSED tests/test_vasculature_component.py::test_a_seed_too_large_for_a_floating_point_number_is_that_seed[9007199254740993]
+PASSED tests/test_vasculature_component.py::test_a_seed_too_large_for_a_floating_point_number_is_that_seed[1000000000000000000000000000000]
+PASSED tests/test_vasculature_component.py::test_a_seed_too_large_for_a_floating_point_number_is_that_seed[10000000000000000000000000000001]
+PASSED tests/test_vasculature_component.py::test_a_seed_that_a_floating_point_number_holds_may_come_as_one
+PASSED tests/test_vasculature_component.py::test_a_seed_is_as_long_as_the_names_of_its_files_may_be
+PASSED tests/test_vasculature_component.py::test_defaults_are_the_parameters_of_the_engine
+PASSED tests/test_vasculature_component.py::test_every_parameter_of_the_engine_can_be_written_in_a_model_specification
+PASSED tests/test_vasculature_component.py::test_parameters_of_any_shape_keep_their_form_through_a_configuration
+PASSED tests/test_vasculature_component.py::test_overrides_reach_the_engine_in_its_own_form
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings0-Unknown parameters in retinal_vasculature.plexus]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings1-Unknown parameters in retinal_vasculature.geometry]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings2-time.step_size]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings3-must be a list]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings4-'disc' of the growth engine takes 2 values]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings5-'twig' of the vessel geometry takes 2 values]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings6-'fork_from' of the vessel geometry takes 2 values]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings7-'couple_waves' of the vessel geometry takes one value or more]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings8-retinal_vasculature.plexus.h must be a number like 0.2, got True]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings9-retinal_vasculature.plexus.h must be a number like 0.2, got 'fine']
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings10-retinal_vasculature.plexus.h must be a number like 0.2, got None]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings11-retinal_vasculature.plexus.sweeps_per_step must be a whole number like 3, got 2.5]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings12-retinal_vasculature.plexus.side_branches must be a whole number like 0, got 0.5]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings13-retinal_vasculature.geometry.max_pieces must be a whole number like 6, got 2.5]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings14-retinal_vasculature.geometry.q_min must be a number like 0.07, got False]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings15-population_size to 0]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings16-randomness.random_seed.*from 0 up, got -7]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings17-randomness.random_seed.*from 0 up, got 3.7]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings18-randomness.random_seed.*from 0 up, got True]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings19-randomness.random_seed.*from 0 up, got 1e\\+30\\. .*in digits]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings20-randomness.random_seed.*from 0 up, got '1e30'.*in digits]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings21-randomness.random_seed.*from 0 up, got '1.0e\\+30'.*in digits]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings22-randomness.random_seed.*from 0 up, got '1000000000000000000000000000000.0'.*in digits]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings23-randomness.random_seed.*from 0 up, got 9007199254740992.0.*in digits]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings24-randomness.random_seed has 229 digits.*would have 256 characters.*a seed has 228 digits at most]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings25-randomness.random_seed has 220 digits.*would have 256 characters.*a seed has 219 digits at most]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings26-retinal_vasculature.plexus.max_steps must be a whole number like 420, got 1e\\+30\\. .*in digits]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings27-retinal_vasculature.geometry_interval must be a whole number at least 0]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings28-retinal_vasculature.geometry_interval must be a whole number]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings29-retinal_vasculature.geometry_interval must be a whole number]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings30-retinal_vasculature takes values for .*got \\['geometry_intervall'\\]]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings31-vessel_network_observer.snapshot_interval must be a whole number at least 0]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings32-vessel_network_observer takes values for .*got \\['snapshot_intervall'\\]]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings33-vessel_network_observer.write_volume must be true or false, got 'false']
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings34-vessel_network_observer.volume_shape.*three positive voxel counts]
+PASSED tests/test_vasculature_component.py::test_configuration_mistakes_are_named[settings35-vessel_network_observer.volume_extent.*three .min, max. pairs]
+PASSED tests/test_vasculature_component.py::test_a_geometry_that_fails_before_the_first_step_ends_the_setup
+PASSED tests/test_vasculature_component.py::test_the_geometry_is_computed_at_its_interval_and_when_it_is_asked_for
+PASSED tests/test_vasculature_component.py::test_without_an_interval_the_geometry_is_computed_at_the_start_and_at_the_end
+PASSED tests/test_vasculature_component.py::test_observer_writes_the_final_network
+PASSED tests/test_vasculature_component.py::test_observer_writes_the_growth_series
+PASSED tests/test_vasculature_component.py::test_observer_writes_the_volume
+PASSED tests/test_vasculature_component.py::test_observer_writes_nothing_without_a_directory
+PASSED tests/test_vasculature_component.py::test_observer_uses_the_results_directory
+PASSED tests/test_vasculature_component.py::test_observer_needs_a_vasculature
+PASSED tests/test_vasculature_component.py::test_default_specification_completes_with_a_margin
+PASSED tests/test_vasculature_component.py::test_helpers_step_the_default_specification
+PASSED tests/test_vasculature_component.py::test_default_specification_states_the_defaults_of_the_engine
+PASSED tests/test_vasculature_component.py::test_default_specification_grows_the_eyes_of_the_engine_as_it_is
+PASSED tests/test_vasculature_component.py::test_seed_and_overrides_of_the_helper
+PASSED tests/test_vasculature_component.py::test_a_batch_grows_an_eye_without_the_vessels_of_the_way
+PASSED tests/test_vasculature_component.py::test_seeds_are_read_from_a_list_as_a_command_is_given_it
+PASSED tests/test_vasculature_component.py::test_the_helper_seeds_a_specification_that_names_no_seed
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-1]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-2]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-3]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-4]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-5]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-6]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-7]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-8]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-9]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-10]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-11]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-12]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-13]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-14]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-15]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-16]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-17]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-18]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-19]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-20]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-21]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-22]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-23]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-24]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-25]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-26]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-27]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-28]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-29]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-30]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-31]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-32]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-33]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-34]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-35]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-36]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-37]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-38]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-39]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[coarse-40]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[default-15]
+PASSED tests/test_vasculature_component.py::test_the_default_model_takes_its_first_steps_whatever_the_seed[default-40]
+PASSED tests/test_vasculature_component.py::test_simulate_run_writes_the_network_of_the_default_specification
+PASSED tests/test_shipped_specifications.py::test_default_specification_ships
+PASSED tests/test_shipped_specifications.py::test_the_session_draws_to_memory
+PASSED tests/test_shipped_specifications.py::test_the_session_draws_to_memory_whatever_the_environment_says
+PASSED tests/test_shipped_specifications.py::test_specification_runs_from_setup_to_report[model_spec]
+PASSED tests/test_packaging.py::test_every_import_is_a_declared_dependency
+PASSED tests/test_packaging.py::test_every_data_file_is_packaged[model_specifications]
+PASSED tests/test_packaging.py::test_every_data_file_is_packaged[vnv/data]
+PASSED tests/test_packaging.py::test_the_checks_tell_a_packaged_file_from_one_that_is_not
+PASSED tests/test_packaging.py::test_console_script_starts[vessel_dataset]
+PASSED tests/test_packaging.py::test_console_script_starts[vnv_blind_panel]
+PASSED tests/test_packaging.py::test_console_script_starts[vnv_contact_sheet]
+PASSED tests/test_packaging.py::test_console_script_starts[vnv_growth_gif]
+PASSED tests/test_packaging.py::test_console_script_starts[vnv_report]
+206 passed in 246.09s (0:04:06)
+exit code 0

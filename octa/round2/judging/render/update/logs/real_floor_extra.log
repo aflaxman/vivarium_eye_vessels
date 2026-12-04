@@ -1,0 +1,5 @@
+=== 16:06:30 start (waited 0 s for the load; load 3.44 3.86 3.73): real_floor_extra.py
+angiovue_3mm 30 pictures, 7 s: {'superficial': {'absres_mean': 0.0455, 'absres_p90': 0.1114, 'floor_level': 0.141, 'floor_grain': 0.0422, 'black_share': 0.01, 'specks_per_mm2_0.4': 102.8998}, 'deep': {'absres_mean': 0.0684, 'absres_p90': 0.1663, 'floor_level': 0.1899, 'floor_grain': 0.0524, 'black_share': 0.0068, 'specks_per_mm2_0.4': 87.5741}}
+triton_3mm 36 pictures, 16 s: {'superficial': {'absres_mean': 0.0536, 'absres_p90': 0.1245, 'floor_level': 0.1776, 'floor_grain': 0.0551, 'black_share': 0.0114, 'specks_per_mm2_0.4': 137.5675}, 'deep': {'absres_mean': 0.0622, 'absres_p90': 0.1452, 'floor_level': 0.2409, 'floor_grain': 0.0612, 'black_share': 0.0003, 'specks_per_mm2_0.4': 96.2964}}
+plex_3mm 109 pictures, 41 s: {'superficial': {'absres_mean': 0.0416, 'absres_p90': 0.1256, 'floor_level': 0.0724, 'floor_grain': 0.0214, 'black_share': 0.2129, 'specks_per_mm2_0.4': 91.9813}, 'deep': {'absres_mean': 0.0372, 'absres_p90': 0.1096, 'floor_level': 0.0517, 'floor_grain': 0.0203, 'black_share': 0.2685, 'specks_per_mm2_0.4': 69.9994}}
+=== 16:07:12 end, exit code 0

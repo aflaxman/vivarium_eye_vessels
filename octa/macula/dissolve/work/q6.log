@@ -1,0 +1,17 @@
+19:42:26 r6_dissolve_6101: build ()
+19:42:39 r6_dissolve_6101: quick
+19:43:22 r6_dissolve_6101: flow
+19:43:32 r6_dissolve_6101: done
+19:43:32 r6_id_6101: build (--set cut_um=1 --set cut_inner_um=1 --plain-beds)
+19:43:46 r6_id_6101: quick
+19:44:35 r6_id_6101: flow
+19:44:43 r6_id_6101: done
+19:44:43 r6_dissolve_6102: build ()
+19:44:57 r6_dissolve_6102: quick
+19:45:38 r6_dissolve_6102: flow
+19:45:44 r6_dissolve_6102: done
+19:45:44 r6_id_6102: build (--set cut_um=1 --set cut_inner_um=1 --plain-beds)
+19:45:56 r6_id_6102: quick
+19:46:37 r6_id_6102: flow
+19:46:45 r6_id_6102: done
+19:46:45 q6 finished

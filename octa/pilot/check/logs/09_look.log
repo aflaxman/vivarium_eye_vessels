@@ -1,0 +1,71 @@
+real pictures measured in 4 s
+growth_export_dvc measured in 3 s
+growth_export_svc measured in 4 s
+growth_physics_dvc measured in 2 s
+growth_physics_svc measured in 4 s
+mesh_export_dvc measured in 3 s
+mesh_export_svc measured in 4 s
+mesh_physics_dvc measured in 3 s
+mesh_physics_svc measured in 4 s
+meshnotwigs_physics_dvc measured in 3 s
+meshnotwigs_physics_svc measured in 3 s
+trees_export_dvc measured in 2 s
+trees_export_svc measured in 3 s
+trees_physics_dvc measured in 2 s
+trees_physics_svc measured in 4 s
+units_export_dvc measured in 3 s
+units_export_svc measured in 4 s
+units_physics_dvc measured in 3 s
+units_physics_svc measured in 4 s
+
+SVC LOOK: mean grey | sd | p5 / p50 / p99 | zeros | levels | grain | bright dots | density (Otsu) | rows / columns standing out | zone grey / p99 | capillary / wide | between / wide | wide grey | deep line / p99
+  REAL giarratano (train, 21 regions)  70.0 | 49.5 | 10 / 59 / 208 | 0.009 | 179 | 0.42 | 0.0002 | 0.32 | 0.24 / 0.86 | - | - | - | - | -
+  REAL rose1_svc (train, 25)           58.8 | 48.7 | 6 / 45 / 208 | 0.020 | 224 | 0.46 | 0.0001 | 0.25 | 2.24 / 4.32 | 0.044 | 0.42 | 0.18 | 169 | -
+  REAL octa500 (train, 140; ILM-OPL)   95.3 | 52.8 | 26 / 87 / 255 | 0.001 | 132 | 0.34 | 0.0005 | 0.35 | 1.14 / 1.18 | 0.085 | - | - | - | -
+  growth_export_svc                    84.1 | 59.8 | 7 / 81 / 215 | 0.010 | 84 | 0.51 | 0.0000 | 0.48 | 0.96 / 0.92 | 0.037 | 0.73 | 0.17 | 179 | -
+  growth_physics_svc                   41.0 | 45.5 | 0 / 25 / 192 | 0.083 | 240 | 0.57 | 0.0003 | 0.19 | 6.95 / 7.02 | 0.032 | 0.50 | 0.08 | 155 | -
+  mesh_export_svc                      86.0 | 60.5 | 7 / 83 / 215 | 0.011 | 84 | 0.49 | 0.0000 | 0.49 | 0.80 / 0.95 | 0.042 | 0.76 | 0.13 | 179 | -
+  mesh_physics_svc                     41.6 | 43.9 | 0 / 27 / 191 | 0.084 | 240 | 0.56 | 0.0003 | 0.18 | 5.69 / 6.38 | 0.026 | 0.41 | 0.07 | 155 | -
+  meshnotwigs_physics_svc              40.6 | 43.6 | 0 / 26 / 191 | 0.086 | 240 | 0.56 | 0.0003 | 0.17 | 6.65 / 6.19 | 0.026 | 0.40 | 0.07 | 155 | -
+  trees_export_svc                     41.7 | 56.5 | 3 / 16 / 212 | 0.031 | 84 | 0.58 | 0.0000 | 0.18 | 13.70 / 11.19 | 0.049 | - | - | - | -
+  trees_physics_svc                    24.3 | 45.6 | 0 / 2 / 190 | 0.448 | 240 | 0.60 | 0.0005 | 0.15 | 17.26 / 14.45 | 0.009 | 0.56 | 0.00 | 154 | -
+  units_export_svc                     83.4 | 62.3 | 6 / 78 / 216 | 0.013 | 84 | 0.53 | 0.0000 | 0.47 | 1.84 / 1.86 | 0.051 | 0.77 | 0.11 | 177 | -
+  units_physics_svc                    41.2 | 43.7 | 0 / 27 / 186 | 0.104 | 238 | 0.57 | 0.0004 | 0.21 | 4.91 / 5.51 | 0.018 | 0.47 | 0.07 | 145 | -
+
+SVC VARIETY: sd between pictures (simulated: between eyes / within an eye) of: mean grey | sd of grey | density (Otsu) | zone radius um [mean] | zone offset um [mean] | labels/all fraction
+  REAL giarratano (train, 21 regions)  9.8 | 3.7 | 0.047 | - [-] | - [-] | 0.086
+  REAL rose1_svc (train, 25)           6.1 | 3.3 | 0.035 | 61 [347] | 53 [121] | -
+  REAL octa500 (train, 140; ILM-OPL)   7.8 | 1.6 | 0.043 | 54 [338] | 64 [93] | -
+  growth_export_svc                    6.7 (5.7 / 3.5) | 4.2 (2.7 / 3.3) | 0.031 (0.027 / 0.015) | 55 (54 / 4) [273] | 10 (8 / 6) [14] | 0.052 (0.045 / 0.027)
+  growth_physics_svc                   9.1 (5.7 / 7.1) | 7.4 (4.2 / 6.2) | 0.023 (0.015 / 0.017) | 70 (66 / 25) [483] | 54 (48 / 24) [101] | 0.046 (0.034 / 0.030)
+  mesh_export_svc                      7.6 (6.6 / 3.7) | 4.1 (2.4 / 3.3) | 0.042 (0.038 / 0.018) | 62 (60 / 14) [313] | 26 (23 / 13) [45] | 0.061 (0.055 / 0.027)
+  mesh_physics_svc                     9.0 (5.2 / 7.3) | 7.3 (4.2 / 6.0) | 0.030 (0.019 / 0.024) | 61 (58 / 19) [457] | 29 (26 / 14) [59] | 0.051 (0.041 / 0.031)
+  meshnotwigs_physics_svc              8.9 (5.2 / 7.2) | 7.2 (4.2 / 5.9) | 0.027 (0.017 / 0.021) | 71 (69 / 16) [467] | 32 (29 / 14) [67] | 0.053 (0.043 / 0.031)
+  trees_export_svc                     3.8 (2.8 / 2.7) | 4.0 (3.1 / 2.6) | 0.014 (0.013 / 0.007) | 112 (83 / 76) [540] | 131 (78 / 105) [148] | 0.015 (0.013 / 0.008)
+  trees_physics_svc                    5.5 (3.6 / 4.2) | 7.7 (4.6 / 6.2) | 0.019 (0.012 / 0.014) | 99 (83 / 53) [736] | 116 (103 / 52) [216] | 0.014 (0.012 / 0.008)
+  units_export_svc                     5.8 (4.6 / 3.5) | 4.1 (2.6 / 3.2) | 0.029 (0.025 / 0.014) | 46 (46 / 5) [408] | 11 (10 / 4) [24] | 0.043 (0.036 / 0.024)
+  units_physics_svc                    9.2 (5.7 / 7.2) | 7.6 (4.5 / 6.2) | 0.035 (0.023 / 0.026) | 50 (49 / 11) [463] | 32 (29 / 13) [52] | 0.042 (0.031 / 0.027)
+
+DVC LOOK: mean grey | sd | p5 / p50 / p99 | zeros | levels | grain | bright dots | density (Otsu) | rows / columns standing out | zone grey / p99 | capillary / wide | between / wide | wide grey | deep line / p99
+  REAL rose1_dvc (train, 25)           69.0 | 48.9 | 11 / 57 / 202 | 0.008 | 242 | 0.32 | 0.0010 | 0.33 | 0.72 / 0.68 | 0.111 | - | - | - | 0.58
+  growth_export_dvc                    85.5 | 45.8 | 20 / 82 / 184 | 0.001 | 81 | 0.39 | 0.0001 | 0.48 | 0.37 / 0.18 | 0.125 | - | - | - | 0.69
+  growth_physics_dvc                   47.2 | 26.4 | 13 / 43 / 128 | 0.014 | 202 | 0.38 | 0.0030 | 0.33 | 1.11 / 1.25 | 0.115 | - | - | - | 0.38
+  mesh_export_dvc                      86.8 | 46.6 | 19 / 83 / 184 | 0.001 | 79 | 0.39 | 0.0002 | 0.48 | 0.25 / 0.26 | 0.133 | - | - | - | 0.71
+  mesh_physics_dvc                     50.4 | 27.1 | 14 / 47 / 129 | 0.018 | 203 | 0.39 | 0.0028 | 0.38 | 0.82 / 0.95 | 0.124 | - | - | - | 0.47
+  meshnotwigs_physics_dvc              50.4 | 27.2 | 14 / 47 / 129 | 0.018 | 204 | 0.39 | 0.0028 | 0.38 | 0.96 / 0.91 | 0.124 | - | - | - | 0.47
+  trees_export_dvc                     30.0 | 18.2 | 7 / 26 / 80 | 0.006 | 47 | 0.26 | 0.0057 | 0.34 | 1.48 / 1.45 | 0.084 | - | - | - | -
+  trees_physics_dvc                    28.4 | 17.7 | 7 / 25 / 86 | 0.125 | 145 | 0.27 | 0.0076 | 0.27 | 1.52 / 1.25 | 0.067 | - | - | - | -
+  units_export_dvc                     87.1 | 48.5 | 18 / 82 / 191 | 0.001 | 81 | 0.41 | 0.0001 | 0.47 | 0.66 / 0.44 | 0.109 | - | - | - | 0.68
+  units_physics_dvc                    51.2 | 29.1 | 14 / 46 / 138 | 0.018 | 208 | 0.40 | 0.0024 | 0.35 | 1.17 / 1.08 | 0.110 | - | - | - | 0.45
+
+DVC VARIETY: sd between pictures (simulated: between eyes / within an eye) of: mean grey | sd of grey | density (Otsu) | zone radius um [mean] | zone offset um [mean] | labels/all fraction
+  REAL rose1_dvc (train, 25)           7.7 | 4.8 | 0.037 | 62 [269] | 52 [127] | -
+  growth_export_dvc                    6.0 (4.7 / 3.7) | 3.6 (2.2 / 2.8) | 0.036 (0.029 / 0.022) | 52 (51 / 5) [317] | 5 (4 / 2) [8] | -
+  growth_physics_dvc                   15.4 (8.6 / 12.8) | 5.8 (3.2 / 4.8) | 0.052 (0.030 / 0.042) | 133 (81 / 106) [235] | 72 (52 / 53) [62] | -
+  mesh_export_dvc                      7.1 (6.0 / 3.8) | 3.5 (2.0 / 2.9) | 0.045 (0.039 / 0.024) | 74 (73 / 8) [369] | 9 (9 / 3) [19] | -
+  mesh_physics_dvc                     15.8 (9.2 / 12.8) | 5.6 (2.7 / 4.9) | 0.053 (0.026 / 0.046) | 145 (87 / 115) [276] | 48 (26 / 43) [39] | -
+  meshnotwigs_physics_dvc              15.8 (9.3 / 12.8) | 5.6 (2.7 / 4.9) | 0.052 (0.026 / 0.046) | 145 (88 / 115) [276] | 49 (27 / 44) [40] | -
+  trees_export_dvc                     4.9 (2.4 / 4.3) | 2.1 (1.1 / 1.8) | 0.071 (0.034 / 0.062) | 55 (26 / 48) [19] | 142 (112 / 117) [201] | -
+  trees_physics_dvc                    16.9 (9.8 / 13.8) | 9.0 (4.7 / 7.6) | 0.111 (0.065 / 0.090) | 84 (38 / 75) [31] | 197 (204 / 105) [186] | -
+  units_export_dvc                     5.5 (4.1 / 3.8) | 3.8 (2.5 / 2.9) | 0.024 (0.014 / 0.019) | 47 (46 / 7) [268] | 6 (4 / 4) [11] | -
+  units_physics_dvc                    15.9 (9.5 / 12.8) | 6.1 (3.5 / 4.9) | 0.049 (0.026 / 0.042) | 102 (65 / 78) [204] | 52 (30 / 46) [46] | -

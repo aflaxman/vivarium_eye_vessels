@@ -1,0 +1,25 @@
+11c base {'steps': 201, 'sites': 3359, 'branch_points': 2750, 'terminals': 2780, 'nodes': 40173, 'vessel_length_mm': 2789.643841, 'sum_of_parents': [5567835, 5513037], 'arterial_flow_at_the_root': 559.0686495142205}
+11c best {'steps': 201, 'sites': 3359, 'branch_points': 2761, 'terminals': 2792, 'nodes': 40178, 'vessel_length_mm': 2790.587046, 'sum_of_parents': [5563480, 5512375], 'arterial_flow_at_the_root': 559.0686495142206}
+11 base {'steps': 217, 'sites': 11664, 'branch_points': 3499, 'terminals': 3533, 'nodes': 60377, 'vessel_length_mm': 3396.986415, 'sum_of_parents': [67374123, 67944486], 'arterial_flow_at_the_root': 561.7905357991523}
+11 best {'steps': 217, 'sites': 11664, 'branch_points': 3529, 'terminals': 3565, 'nodes': 59777, 'vessel_length_mm': 3375.076166, 'sum_of_parents': [67235805, 67833313], 'arterial_flow_at_the_root': 561.7905357991524}
+same eye as unchanged: fine_gain 1.5 True
+same eye as unchanged: fine_q 0.1 True
+same eye as unchanged: fine_power 4 True
+same eye as unchanged: fine_reach (1.0, 3.0) True
+same eye as unchanged: refine_below 0.3 True
+same eye as unchanged: refine_template -1 True
+same eye as unchanged: refine_carry () True
+same eye as unchanged: refine_touch 0 True
+same eye as unchanged: refine_hold 1 True
+same eye as unchanged: template_q 0.25 True
+same eye as unchanged: all of the best variant but refine_rounds True
+same eye as unchanged: fine_during 1 (fine_gain 0) True
+same eye as unchanged: SWITCH refine_rounds 40 alone False
+same eye as unchanged: SWITCH template_thin 0 alone False
+same eye as unchanged: SWITCH fine_during 1 with fine_gain 1.5 False
+same eye: fine_gain -1.5 with refine_rounds 40 against refine_rounds 40 alone True
+Vivarium against generate, best variant, seed 101 {'rows': 60104, 'equal_in_every_column': True, 'refine_rounds_recorded': 40, 'refine_hold_recorded': 1, 'parameters_recorded': 137}
+Vivarium against generate, best variant, seed 102 {'rows': 59849, 'equal_in_every_column': True, 'refine_rounds_recorded': 40, 'refine_hold_recorded': 1, 'parameters_recorded': 137}
+Vivarium against generate, best variant, seed 103 {'rows': 61463, 'equal_in_every_column': True, 'refine_rounds_recorded': 40, 'refine_hold_recorded': 1, 'parameters_recorded': 137}
+Vivarium against generate, best variant, seed 104 {'rows': 60281, 'equal_in_every_column': True, 'refine_rounds_recorded': 40, 'refine_hold_recorded': 1, 'parameters_recorded': 137}
+{'pin_base': {'mean': 6.3342857142857145, 'min': 5.51, 'max': 7.54}, 'base': {'mean': 6.377142857142857, 'min': 5.48, 'max': 8.23}, 'best': {'mean': 7.467142857142856, 'min': 6.43, 'max': 9.25}, 'stage_adds_mean': 1.0899999999999996, 'stage_adds_share': 0.173641779745376}

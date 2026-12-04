@@ -1,0 +1,121 @@
+== 02:00:22 check only
+set auditfake: 12 images, 9.87 um per pixel, device optovue_rtvue_xr, slab svc, label policies ['all', 'large', 'thick_thin', 'thin', 'thick']
+  giarratano: label policy all
+  rose1_svc: label policy thick_thin
+  rose1_dvc: label policy thin; WARNING slab of the set is svc, of the test set dvc
+  octa500_3m: label policy large; WARNING slab of the set is svc, of the test set inner_retina
+== 02:00:25 without real labels, the four tests
+set auditfake: 12 images, 9.87 um per pixel, device optovue_rtvue_xr, slab svc, label policies ['all', 'large', 'thick_thin', 'thin', 'thick']
+  giarratano: label policy all
+  rose1_svc: label policy thick_thin
+  rose1_dvc: label policy thin; WARNING slab of the set is svc, of the test set dvc
+  octa500_3m: label policy large; WARNING slab of the set is svc, of the test set inner_retina
+02:04:09 sim__auditfake__giarratano__unet__s0: dice 0.7136 +- 0.0897  dice 0.7136 cldice 0.7489 clF1 0.9531 pred/label fraction 0.2369/0.3886 thr 0.5 train 221 s eval 0 s
+02:08:13 sim__auditfake__rose1_svc__unet__s0: dice 0.6063 +- 0.0278  dice 0.6063 cldice 0.5220 clF1 0.8418 pred/label fraction 0.1529/0.1854 thr 0.5 train 242 s eval 1 s
+02:12:30 sim__auditfake__rose1_dvc__unet__s0: cl_f1 0.1499 +- 0.0696  dice 0.1111 cldice 0.1288 clF1 0.1499 pred/label fraction 0.4149/0.0331 thr 0.5 train 255 s eval 2 s
+02:17:21 sim__auditfake__octa500_3m__unet__s0: dice 0.3877 +- 0.1320  dice 0.3877 cldice 0.4301 clF1 0.4919 pred/label fraction 0.0334/0.0675 thr 0.5 train 285 s eval 6 s
+
+giarratano  (primary: Dice)
+   filter: adaptive threshold                                     Dice 0.840 +- 0.051  Dice 0.840 +- 0.051  clDice 0.873 +- 0.040  fraction 0.433 / 0.389
+   filter: multi-scale vesselness                                 Dice 0.868 +- 0.017  Dice 0.868 +- 0.017  clDice 0.894 +- 0.017  fraction 0.407 / 0.389
+   frnet: all real training labels (21 images)                    Dice 0.904 +- 0.010  Dice 0.904 +- 0.010  clDice 0.930 +- 0.012  fraction 0.391 / 0.389
+   unet: all real training labels (21 images)                     Dice 0.899 +- 0.011  Dice 0.899 +- 0.011  clDice 0.925 +- 0.012  fraction 0.400 / 0.389
+   frnet: simulated set 'kreitner' only, no real label            Dice 0.848 +- 0.010  Dice 0.848 +- 0.010  clDice 0.880 +- 0.016  fraction 0.374 / 0.389
+ * unet: simulated set 'auditfake' only, no real label            Dice 0.714 +- 0.090  Dice 0.714 +- 0.090  clDice 0.749 +- 0.099  fraction 0.237 / 0.389
+   unet: simulated set 'kreitner' only, no real label             Dice 0.846 +- 0.011  Dice 0.846 +- 0.011  clDice 0.879 +- 0.015  fraction 0.380 / 0.389
+
+rose1_svc  (primary: Dice)
+   filter: adaptive threshold                                     Dice 0.703 +- 0.043  Dice 0.703 +- 0.043  clDice 0.613 +- 0.103  fraction 0.171 / 0.185
+   filter: multi-scale vesselness                                 Dice 0.723 +- 0.046  Dice 0.723 +- 0.046  clDice 0.622 +- 0.103  fraction 0.173 / 0.185
+   unet: all real training labels (25 images)                     Dice 0.778 +- 0.052  Dice 0.778 +- 0.052  clDice 0.660 +- 0.114  fraction 0.173 / 0.185
+ * unet: simulated set 'auditfake' only, no real label            Dice 0.606 +- 0.028  Dice 0.606 +- 0.028  clDice 0.522 +- 0.072  fraction 0.153 / 0.185
+   unet: simulated set 'kreitner' only, no real label             Dice 0.671 +- 0.030  Dice 0.671 +- 0.030  clDice 0.589 +- 0.062  fraction 0.216 / 0.185
+
+rose1_dvc  (primary: cl-F1@3)
+   filter: adaptive threshold                                     cl-F1@3 0.255 +- 0.081  Dice 0.146 +- 0.045  clDice 0.189 +- 0.057  fraction 0.025 / 0.033
+   filter: multi-scale vesselness                                 cl-F1@3 0.291 +- 0.098  Dice 0.133 +- 0.049  clDice 0.178 +- 0.067  fraction 0.014 / 0.033
+   unet: all real training labels (25 images)                     cl-F1@3 0.627 +- 0.104  Dice 0.501 +- 0.100  clDice 0.548 +- 0.107  fraction 0.063 / 0.033
+ * unet: simulated set 'auditfake' only, no real label            cl-F1@3 0.150 +- 0.070  Dice 0.111 +- 0.056  clDice 0.129 +- 0.063  fraction 0.415 / 0.033
+   unet: simulated set 'kreitner' only, no real label             cl-F1@3 0.155 +- 0.071  Dice 0.121 +- 0.059  clDice 0.131 +- 0.062  fraction 0.419 / 0.033
+
+octa500_3m  (primary: Dice)
+   filter: adaptive threshold                                     Dice 0.800 +- 0.037  Dice 0.800 +- 0.037  clDice 0.820 +- 0.036  fraction 0.062 / 0.068
+   filter: multi-scale vesselness                                 Dice 0.794 +- 0.035  Dice 0.794 +- 0.035  clDice 0.839 +- 0.032  fraction 0.064 / 0.068
+   frnet: all real training labels (140 images)                   Dice 0.909 +- 0.022  Dice 0.909 +- 0.022  clDice 0.929 +- 0.024  fraction 0.064 / 0.068
+   unet: all real training labels (140 images)                    Dice 0.906 +- 0.022  Dice 0.906 +- 0.022  clDice 0.927 +- 0.024  fraction 0.064 / 0.068
+   frnet: simulated set 'kreitner' only, no real label            Dice 0.795 +- 0.025  Dice 0.795 +- 0.025  clDice 0.868 +- 0.029  fraction 0.082 / 0.068
+ * unet: simulated set 'auditfake' only, no real label            Dice 0.388 +- 0.132  Dice 0.388 +- 0.132  clDice 0.430 +- 0.138  fraction 0.033 / 0.068
+   unet: simulated set 'kreitner' only, no real label             Dice 0.785 +- 0.025  Dice 0.785 +- 0.025  clDice 0.862 +- 0.030  fraction 0.083 / 0.068
+   unet: simulated set 'kreitnerstroke' only, no real label       Dice 0.830 +- 0.023  Dice 0.830 +- 0.023  clDice 0.870 +- 0.030  fraction 0.061 / 0.068
+
+exit status 0
+== 02:17:22 with few labels, Giarratano
+set auditfake: 12 images, 9.87 um per pixel, device optovue_rtvue_xr, slab svc, label policies ['all', 'large', 'thick_thin', 'thin', 'thick']
+  giarratano: label policy all
+02:17:59 few__giarratano__unet__k1__d0__auditfake: dice 0.7313 +- 0.0858  dice 0.7313 cldice 0.7467 clF1 0.9066 pred/label fraction 0.2707/0.3886 thr 0.05 train 33 s eval 0 s
+02:18:32 few__giarratano__unet__k2__d0__auditfake: dice 0.8229 +- 0.0985  dice 0.8229 cldice 0.8485 clF1 0.9420 pred/label fraction 0.4737/0.3886 thr 0.5 train 32 s eval 0 s
+02:19:12 few__giarratano__unet__k5__d0__auditfake: dice 0.8163 +- 0.1090  dice 0.8163 cldice 0.8422 clF1 0.9388 pred/label fraction 0.4899/0.3886 thr 0.5 train 40 s eval 0 s
+02:20:07 few__giarratano__unet__k10__d0__auditfake: dice 0.8469 +- 0.0657  dice 0.8469 cldice 0.8681 clF1 0.9535 pred/label fraction 0.4497/0.3886 thr 0.5 train 54 s eval 0 s
+02:21:15 few__giarratano__unet__k20__d0__auditfake: dice 0.8846 +- 0.0154  dice 0.8846 cldice 0.9163 clF1 0.9969 pred/label fraction 0.4191/0.3886 thr 0.5 train 68 s eval 0 s
+02:21:52 few__giarratano__unet__k1__d1__auditfake: dice 0.8117 +- 0.0946  dice 0.8117 cldice 0.8393 clF1 0.9347 pred/label fraction 0.4417/0.3886 thr 0.4 train 36 s eval 0 s
+02:22:27 few__giarratano__unet__k2__d1__auditfake: dice 0.7907 +- 0.1322  dice 0.7907 cldice 0.8235 clF1 0.9307 pred/label fraction 0.5299/0.3886 thr 0.5 train 35 s eval 0 s
+02:23:11 few__giarratano__unet__k5__d1__auditfake: dice 0.8758 +- 0.0171  dice 0.8758 cldice 0.9124 clF1 0.9965 pred/label fraction 0.4345/0.3886 thr 0.5 train 44 s eval 0 s
+02:24:11 few__giarratano__unet__k10__d1__auditfake: dice 0.8785 +- 0.0220  dice 0.8785 cldice 0.9108 clF1 0.9934 pred/label fraction 0.4217/0.3886 thr 0.5 train 59 s eval 0 s
+02:25:14 few__giarratano__unet__k20__d1__auditfake: dice 0.8847 +- 0.0145  dice 0.8847 cldice 0.9154 clF1 0.9971 pred/label fraction 0.4121/0.3886 thr 0.5 train 63 s eval 0 s
+02:25:42 few__giarratano__unet__k1__d2__auditfake: dice 0.8280 +- 0.0808  dice 0.8280 cldice 0.8538 clF1 0.9562 pred/label fraction 0.4548/0.3886 thr 0.5 train 27 s eval 0 s
+02:26:12 few__giarratano__unet__k2__d2__auditfake: dice 0.8210 +- 0.0993  dice 0.8210 cldice 0.8486 clF1 0.9418 pred/label fraction 0.4745/0.3886 thr 0.5 train 30 s eval 0 s
+02:26:46 few__giarratano__unet__k5__d2__auditfake: dice 0.8282 +- 0.0919  dice 0.8282 cldice 0.8510 clF1 0.9463 pred/label fraction 0.4533/0.3886 thr 0.5 train 33 s eval 0 s
+02:27:31 few__giarratano__unet__k10__d2__auditfake: dice 0.8736 +- 0.0268  dice 0.8736 cldice 0.9053 clF1 0.9959 pred/label fraction 0.4049/0.3886 thr 0.5 train 45 s eval 0 s
+02:28:24 few__giarratano__unet__k20__d2__auditfake: dice 0.8845 +- 0.0156  dice 0.8845 cldice 0.9152 clF1 0.9971 pred/label fraction 0.4170/0.3886 thr 0.5 train 53 s eval 0 s
+
+giarratano  (primary: Dice)
+   filter: adaptive threshold                                     Dice 0.840 +- 0.051  Dice 0.840 +- 0.051  clDice 0.873 +- 0.040  fraction 0.433 / 0.389
+   filter: multi-scale vesselness                                 Dice 0.868 +- 0.017  Dice 0.868 +- 0.017  clDice 0.894 +- 0.017  fraction 0.407 / 0.389
+   frnet: all real training labels (21 images)                    Dice 0.904 +- 0.010  Dice 0.904 +- 0.010  clDice 0.930 +- 0.012  fraction 0.391 / 0.389
+   unet: all real training labels (21 images)                     Dice 0.899 +- 0.011  Dice 0.899 +- 0.011  clDice 0.925 +- 0.012  fraction 0.400 / 0.389
+   frnet: simulated set 'kreitner' only, no real label            Dice 0.848 +- 0.010  Dice 0.848 +- 0.010  clDice 0.880 +- 0.016  fraction 0.374 / 0.389
+ * unet: simulated set 'auditfake' only, no real label            Dice 0.714 +- 0.090  Dice 0.714 +- 0.090  clDice 0.749 +- 0.099  fraction 0.237 / 0.389
+   unet: simulated set 'kreitner' only, no real label             Dice 0.846 +- 0.011  Dice 0.846 +- 0.011  clDice 0.879 +- 0.015  fraction 0.380 / 0.389
+   k= 1 pre-trained on 'auditfake' minus scratch: Dice -0.003 +- 0.029  clDice +0.003 +- 0.033  (3 draws)
+   k= 2 pre-trained on 'auditfake' minus scratch: Dice -0.011 +- 0.015  clDice -0.005 +- 0.017  (3 draws)
+   k= 5 pre-trained on 'auditfake' minus scratch: Dice -0.014 +- 0.004  clDice -0.010 +- 0.005  (3 draws)
+   k=10 pre-trained on 'auditfake' minus scratch: Dice -0.020 +- 0.021  clDice -0.019 +- 0.025  (3 draws)
+   k=20 pre-trained on 'auditfake' minus scratch: Dice -0.009 +- 0.001  clDice -0.005 +- 0.002  (3 draws)
+
+rose1_svc  (primary: Dice)
+   filter: adaptive threshold                                     Dice 0.703 +- 0.043  Dice 0.703 +- 0.043  clDice 0.613 +- 0.103  fraction 0.171 / 0.185
+   filter: multi-scale vesselness                                 Dice 0.723 +- 0.046  Dice 0.723 +- 0.046  clDice 0.622 +- 0.103  fraction 0.173 / 0.185
+   unet: all real training labels (25 images)                     Dice 0.778 +- 0.052  Dice 0.778 +- 0.052  clDice 0.660 +- 0.114  fraction 0.173 / 0.185
+ * unet: simulated set 'auditfake' only, no real label            Dice 0.606 +- 0.028  Dice 0.606 +- 0.028  clDice 0.522 +- 0.072  fraction 0.153 / 0.185
+   unet: simulated set 'kreitner' only, no real label             Dice 0.671 +- 0.030  Dice 0.671 +- 0.030  clDice 0.589 +- 0.062  fraction 0.216 / 0.185
+
+rose1_dvc  (primary: cl-F1@3)
+   filter: adaptive threshold                                     cl-F1@3 0.255 +- 0.081  Dice 0.146 +- 0.045  clDice 0.189 +- 0.057  fraction 0.025 / 0.033
+   filter: multi-scale vesselness                                 cl-F1@3 0.291 +- 0.098  Dice 0.133 +- 0.049  clDice 0.178 +- 0.067  fraction 0.014 / 0.033
+   unet: all real training labels (25 images)                     cl-F1@3 0.627 +- 0.104  Dice 0.501 +- 0.100  clDice 0.548 +- 0.107  fraction 0.063 / 0.033
+ * unet: simulated set 'auditfake' only, no real label            cl-F1@3 0.150 +- 0.070  Dice 0.111 +- 0.056  clDice 0.129 +- 0.063  fraction 0.415 / 0.033
+   unet: simulated set 'kreitner' only, no real label             cl-F1@3 0.155 +- 0.071  Dice 0.121 +- 0.059  clDice 0.131 +- 0.062  fraction 0.419 / 0.033
+
+octa500_3m  (primary: Dice)
+   filter: adaptive threshold                                     Dice 0.800 +- 0.037  Dice 0.800 +- 0.037  clDice 0.820 +- 0.036  fraction 0.062 / 0.068
+   filter: multi-scale vesselness                                 Dice 0.794 +- 0.035  Dice 0.794 +- 0.035  clDice 0.839 +- 0.032  fraction 0.064 / 0.068
+   frnet: all real training labels (140 images)                   Dice 0.909 +- 0.022  Dice 0.909 +- 0.022  clDice 0.929 +- 0.024  fraction 0.064 / 0.068
+   unet: all real training labels (140 images)                    Dice 0.906 +- 0.022  Dice 0.906 +- 0.022  clDice 0.927 +- 0.024  fraction 0.064 / 0.068
+   frnet: simulated set 'kreitner' only, no real label            Dice 0.795 +- 0.025  Dice 0.795 +- 0.025  clDice 0.868 +- 0.029  fraction 0.082 / 0.068
+ * unet: simulated set 'auditfake' only, no real label            Dice 0.388 +- 0.132  Dice 0.388 +- 0.132  clDice 0.430 +- 0.138  fraction 0.033 / 0.068
+   unet: simulated set 'kreitner' only, no real label             Dice 0.785 +- 0.025  Dice 0.785 +- 0.025  clDice 0.862 +- 0.030  fraction 0.083 / 0.068
+   unet: simulated set 'kreitnerstroke' only, no real label       Dice 0.830 +- 0.023  Dice 0.830 +- 0.023  clDice 0.870 +- 0.030  fraction 0.061 / 0.068
+
+exit status 0
+== 02:28:25 report.py
+wrote /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/check/out/shadow_root/eval/results.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/check/out/shadow_root/eval/results.md
+exit status 0
+== 02:28:26 fill_protocol.py
+protocol.md filled; 401 values
+exit status 0
+== 02:28:26 check_protocol.py --data
+FAIL three draws for each k and every k up to 20 for every set
+FAIL problem 10: the saved weights all come from the earlier simulator's sets  [['auditfake__giarratano__unet__s0.pt', 'auditfake__octa500_3m__unet__s0.pt', 'auditfake__rose1_dvc__unet__s0.pt', 'auditfake__rose1_svc__unet__s0.pt', 'kreitner__giarratano__frnet__s0.pt', 'kreitner__giarratano__unet__s0.pt', 'kreitner__octa500_3m__frnet__s0.pt', 'kreitner__octa500_3m__unet__s0.pt', 'kreitner__rose1_dvc__unet__s0.pt', 'kreitner__rose1_svc__unet__s0.pt', 'kreitnerstroke__octa500_3m__unet__s0.pt']]
+100 checks passed, 2 failed
+exit status 1
+== 02:28:29 FAKE SET DONE

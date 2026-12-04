@@ -1,0 +1,9 @@
+== I. Filter parameters again, searched on the training part only (harness functions, called from here)
+   giarratano  adaptive_threshold: stored {'sigma_pre': 0.0, 'sigma_win': 64.0} cut -0.1 min 3; again {'sigma_pre': 0.0, 'sigma_win': 64.0} cut -0.1 min 3; same True; training score 0.8598 (stored 0.8598); test Dice 0.8403 (stored 0.8403)
+   giarratano  vesselness        : stored {'sigmas': [0.5, 1.0], 'beta': 1.0, 'c_rel': 0.125} cut 0.5 min 10; again {'sigmas': [0.5, 1.0], 'beta': 1.0, 'c_rel': 0.125} cut 0.5 min 10; same True; training score 0.8659 (stored 0.8659); test Dice 0.8684 (stored 0.8684)
+   octa500_3m  adaptive_threshold: stored {'sigma_pre': 1.0, 'sigma_win': 64.0} cut 1.1 min 10; again {'sigma_pre': 1.0, 'sigma_win': 64.0} cut 1.1 min 10; same True; training score 0.7942 (stored 0.7942); test Dice 0.8003 (stored 0.8003)
+   rose1_svc   adaptive_threshold: stored {'sigma_pre': 1.0, 'sigma_win': 8.0} cut 0.4 min 20; again {'sigma_pre': 1.0, 'sigma_win': 8.0} cut 0.4 min 20; same True; training score 0.7094 (stored 0.7094); test Dice 0.7029 (stored 0.7029)
+   octa500_3m  vesselness        : stored {'sigmas': [2.0, 3.0, 4.0], 'beta': 1.0, 'c_rel': 0.5} cut 0.3 min 10; again {'sigmas': [2.0, 3.0, 4.0], 'beta': 1.0, 'c_rel': 0.5} cut 0.3 min 10; same True; training score 0.7901 (stored 0.7901); test Dice 0.7939 (stored 0.7939)
+   rose1_svc   vesselness        : stored {'sigmas': [1.5, 2.5, 3.5], 'beta': 1.0, 'c_rel': 0.25} cut 0.4 min 10; again {'sigmas': [1.5, 2.5, 3.5], 'beta': 1.0, 'c_rel': 0.25} cut 0.4 min 10; same True; training score 0.7375 (stored 0.7375); test Dice 0.7227 (stored 0.7227)
+
+no fault found by this part

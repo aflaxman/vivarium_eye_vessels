@@ -1,0 +1,9 @@
+[  124 s] angiovue_3mm/units_2001_3: pixels that differ from the stored pictures 0 of 554496; ridges stored 0.524, experiment 0.524 (SD between seeds 0.008), judging 0.547
+[  174 s] angiovue_3mm/mesh_2001_3: pixels that differ from the stored pictures 0 of 554496; ridges stored 0.518, experiment 0.518 (SD between seeds 0.006), judging 0.544
+[  217 s] angiovue_3mm/growth_2001_3: pixels that differ from the stored pictures 0 of 554496; ridges stored 0.519, experiment 0.519 (SD between seeds 0.001), judging 0.546
+[  311 s] triton_3mm/units_2001_3: pixels that differ from the stored pictures 0 of 614400; ridges stored 0.551, experiment 0.551 (SD between seeds 0.009), judging 0.524
+[  360 s] triton_3mm/mesh_2001_3: pixels that differ from the stored pictures 0 of 614400; ridges stored 0.525, experiment 0.525 (SD between seeds 0.006), judging 0.512
+[  405 s] triton_3mm/growth_2001_3: pixels that differ from the stored pictures 0 of 614400; ridges stored 0.531, experiment 0.531 (SD between seeds 0.006), judging 0.517
+[  497 s] plex_3mm/units_2001_3: pixels that differ from the stored pictures 0 of 540000; ridges stored 0.552, experiment 0.552 (SD between seeds 0.009), judging 0.546
+[  558 s] plex_3mm/mesh_2001_3: pixels that differ from the stored pictures 0 of 540000; ridges stored 0.503, experiment 0.503 (SD between seeds 0.002), judging 0.502
+[  607 s] plex_3mm/growth_2001_3: pixels that differ from the stored pictures 0 of 540000; ridges stored 0.528, experiment 0.528 (SD between seeds 0.011), judging 0.526

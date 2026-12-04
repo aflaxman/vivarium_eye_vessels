@@ -1,0 +1,18 @@
+growth_export_dvc          deep_thin 0.0299 -> 0.027, deep_thin_grown 0.0768 -> 0.0749, deep_thin_mm_per_mm2 3.9488 -> 3.524
+growth_export_svc          thin 0.159 -> 0.1448, thick_or_thin 0.2883 -> 0.2834, thin_off_thick 0.0725 -> 0.0676, thin_mm_per_mm2 19.2644 -> 17.4514, thin_off_thick_mm_per_mm2 7.687 -> 7.1815
+growth_physics_dvc         deep_thin 0.0299 -> 0.027, deep_thin_grown 0.0768 -> 0.0749, deep_thin_mm_per_mm2 3.9453 -> 3.5265
+growth_physics_svc         thin 0.1072 -> 0.0979, thick_or_thin 0.1814 -> 0.1756, thin_off_thick 0.0651 -> 0.0592, thin_mm_per_mm2 12.9793 -> 11.8501, thin_off_thick_mm_per_mm2 7.3341 -> 6.692
+mesh_export_dvc            deep_thin 0.0291 -> 0.0237, deep_thin_grown 0.0759 -> 0.0717, deep_thin_mm_per_mm2 3.6273 -> 2.9809
+mesh_export_svc            thin 0.1782 -> 0.1517, thick_or_thin 0.3138 -> 0.297, thin_off_thick 0.0901 -> 0.0734, thin_mm_per_mm2 20.498 -> 17.9552, thin_off_thick_mm_per_mm2 8.8925 -> 7.5788
+mesh_physics_dvc           deep_thin 0.0291 -> 0.0237, deep_thin_grown 0.0758 -> 0.0717, deep_thin_mm_per_mm2 3.6239 -> 2.9789
+mesh_physics_svc           thin 0.1478 -> 0.1268, thick_or_thin 0.2199 -> 0.2024, thin_off_thick 0.107 -> 0.0895, thin_mm_per_mm2 17.312 -> 15.1747, thin_off_thick_mm_per_mm2 11.8273 -> 10.1815
+meshnotwigs_physics_dvc    deep_thin 0.029 -> 0.0236, deep_thin_grown 0.0755 -> 0.0715, deep_thin_mm_per_mm2 3.606 -> 2.9671
+meshnotwigs_physics_svc    thin 0.1419 -> 0.1208, thick_or_thin 0.2143 -> 0.1967, thin_off_thick 0.1011 -> 0.0835, thin_mm_per_mm2 16.4732 -> 14.3694, thin_off_thick_mm_per_mm2 11.0011 -> 9.4084
+trees_export_dvc           deep_thin 0.0 -> 0.0, deep_thin_grown 0.0 -> 0.0, deep_thin_mm_per_mm2 0.0 -> 0.0
+trees_export_svc           thin 0.0623 -> 0.0606, thick_or_thin 0.1906 -> 0.1906, thin_off_thick 0.0 -> 0.0, thin_mm_per_mm2 7.4774 -> 7.2658, thin_off_thick_mm_per_mm2 0.0 -> 0.0
+trees_physics_dvc          deep_thin 0.0 -> 0.0, deep_thin_grown 0.0 -> 0.0, deep_thin_mm_per_mm2 0.0 -> 0.0
+trees_physics_svc          thin 0.0542 -> 0.0531, thick_or_thin 0.1311 -> 0.1307, thin_off_thick 0.0199 -> 0.0196, thin_mm_per_mm2 6.4732 -> 6.3393, thin_off_thick_mm_per_mm2 2.2098 -> 2.1721
+units_export_dvc           deep_thin 0.0238 -> 0.0193, deep_thin_grown 0.0599 -> 0.0567, deep_thin_mm_per_mm2 3.1187 -> 2.4574
+units_export_svc           thin 0.1763 -> 0.1513, thick_or_thin 0.3199 -> 0.3086, thin_off_thick 0.0795 -> 0.0682, thin_mm_per_mm2 21.1156 -> 18.2459, thin_off_thick_mm_per_mm2 8.4285 -> 7.3335
+units_physics_dvc          deep_thin 0.0238 -> 0.0193, deep_thin_grown 0.0599 -> 0.0567, deep_thin_mm_per_mm2 3.1166 -> 2.4567
+units_physics_svc          thin 0.1373 -> 0.1199, thick_or_thin 0.2187 -> 0.2071, thin_off_thick 0.0885 -> 0.077, thin_mm_per_mm2 16.4112 -> 14.4863, thin_off_thick_mm_per_mm2 9.9391 -> 8.7568

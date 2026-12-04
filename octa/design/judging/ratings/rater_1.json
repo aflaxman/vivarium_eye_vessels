@@ -1,0 +1,450 @@
+[
+ {
+  "tile": "tile_001.png",
+  "p_real": 5,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Thick smooth trunks with beads of brightness on blotchy noise; no capillary bed; FAZ a round shaded disc without capillary ring; trunks end bluntly."
+ },
+ {
+  "tile": "tile_002.png",
+  "p_real": 95,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Grainy dotted capillaries in lobules; black sharp shadow of a large superficial vessel across the top; white motion lines uneven along their length."
+ },
+ {
+  "tile": "tile_003.png",
+  "p_real": 4,
+  "anatomy": 2,
+  "instrument": 4,
+  "why": "Hair-thin capillaries crossing like loose fibres with free ends; trunks smooth without grain; one faint uniform line across the full width; soft round dark centre."
+ },
+ {
+  "tile": "tile_004.png",
+  "p_real": 88,
+  "anatomy": 8,
+  "instrument": 8,
+  "why": "Worm-like tapering segments in feathery combs; large irregular FAZ with scalloped edge; fine even grain with black halo beside bright segments."
+ },
+ {
+  "tile": "tile_005.png",
+  "p_real": 10,
+  "anatomy": 3,
+  "instrument": 5,
+  "why": "Even honeycomb of blurred polygons right up to a small round shaded FAZ; no lobules, no terminal ring, no vessel shadow; horizontal banding and blotchy noise."
+ },
+ {
+  "tile": "tile_006.png",
+  "p_real": 92,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Bright grainy branching channels (in part the superficial trunks showing through) among dotted capillary lobules; soft-edged FAZ darkest in its centre; grain at the native pixel."
+ },
+ {
+  "tile": "tile_007.png",
+  "p_real": 92,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Small FAZ inside concentric capillary rings; tapering trunks; dense wavy capillary bed everywhere; crisp processed look with black halos."
+ },
+ {
+  "tile": "tile_008.png",
+  "p_real": 94,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Dotted lobular capillaries; two white motion lines of uneven brightness; FAZ floor fades in gradually."
+ },
+ {
+  "tile": "tile_009.png",
+  "p_real": 92,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Curly worm-like loops; scalloped large FAZ; dark shadow of a superficial vessel across the lower field with the capillaries interrupted."
+ },
+ {
+  "tile": "tile_010.png",
+  "p_real": 89,
+  "anatomy": 8,
+  "instrument": 8,
+  "why": "Feathery combs converging on short collecting channels; very large irregular FAZ; fine grain."
+ },
+ {
+  "tile": "tile_011.png",
+  "p_real": 92,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Round FAZ with terminal capillary ring and finely grained grey floor; long tapering trunks; dense wavy capillary bed."
+ },
+ {
+  "tile": "tile_012.png",
+  "p_real": 92,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Small FAZ with concentric capillary rings; large vessel cut by the bottom edge; capillary-free strips beside arterioles."
+ },
+ {
+  "tile": "tile_013.png",
+  "p_real": 80,
+  "anatomy": 7,
+  "instrument": 6,
+  "why": "Noisy and low in contrast, but tangled worm-like segments and a very large irregular FAZ as in a poor real deep slab; fine grain, not blotches."
+ },
+ {
+  "tile": "tile_014.png",
+  "p_real": 7,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Smooth beaded trunks meeting in a star near the centre; noise in place of capillaries; FAZ a faint round shaded disc; blunt vessel ends."
+ },
+ {
+  "tile": "tile_015.png",
+  "p_real": 93,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Dense dotted capillary mesh; small off-centre FAZ with terminal ring; large vessel cut by the top edge; grain at the native pixel."
+ },
+ {
+  "tile": "tile_016.png",
+  "p_real": 8,
+  "anatomy": 2,
+  "instrument": 5,
+  "why": "Broken network with asterisk-like bright nodes and empty patches of noise; round shaded centre; horizontal banding over the whole frame."
+ },
+ {
+  "tile": "tile_017.png",
+  "p_real": 92,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Irregular FAZ with a spur and capillary loops at its edge; a trunk running up to the FAZ; dense wavy capillary bed; crisp processing."
+ },
+ {
+  "tile": "tile_018.png",
+  "p_real": 94,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Wavy tapering trunks, arteries and veins alternating; dense capillaries as chains of dots; polygonal FAZ with terminal ring; grain at the native pixel."
+ },
+ {
+  "tile": "tile_019.png",
+  "p_real": 4,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Polygon cells plus odd concentric arcs beside a trunk; trunks smooth and constant in width; faint uniform line through the centre; wide soft dark centre."
+ },
+ {
+  "tile": "tile_020.png",
+  "p_real": 93,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Hexagonal FAZ with spoke-like terminal vessels; dense irregular dotted capillaries; tapering trunks; grainy."
+ },
+ {
+  "tile": "tile_021.png",
+  "p_real": 4,
+  "anatomy": 2,
+  "instrument": 4,
+  "why": "Hair-like free-ending sprouts instead of a capillary mesh; trunks smooth, without grain, constant in width; FAZ a round shaded disc."
+ },
+ {
+  "tile": "tile_022.png",
+  "p_real": 5,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Faint regular polygon mesh in patches; smooth trunks of constant width ending bluntly; even grey hairline across the centre; soft round dark centre."
+ },
+ {
+  "tile": "tile_023.png",
+  "p_real": 4,
+  "anatomy": 3,
+  "instrument": 3,
+  "why": "Disc of bright speckle inside a hard-edged dark FAZ; glowing smooth network of one line width; transparent grey bands along superficial trunks."
+ },
+ {
+  "tile": "tile_024.png",
+  "p_real": 88,
+  "anatomy": 8,
+  "instrument": 8,
+  "why": "Worm-like beaded segments on black; large FAZ with a definite scalloped border; fine even grain; processing halo."
+ },
+ {
+  "tile": "tile_025.png",
+  "p_real": 95,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Double white motion line uneven along its length; very large vessel across the top; FAZ below the centre; dense grainy capillaries."
+ },
+ {
+  "tile": "tile_026.png",
+  "p_real": 5,
+  "anatomy": 4,
+  "instrument": 5,
+  "why": "Closed polygon mesh like cracked glaze over the whole field, cells too regular; smooth trunks; FAZ a shaded round disc without capillary ring."
+ },
+ {
+  "tile": "tile_027.png",
+  "p_real": 3,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Asterisk nodes with straight spokes and clusters of closed polygons; disc of bright speckle in the FAZ; faint uniform line; smooth glowing lines."
+ },
+ {
+  "tile": "tile_028.png",
+  "p_real": 6,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Smooth beaded trunks and a few curly twigs on blotchy noise; no capillary bed; FAZ a round shaded disc; fine streak texture over the frame."
+ },
+ {
+  "tile": "tile_029.png",
+  "p_real": 4,
+  "anatomy": 3,
+  "instrument": 3,
+  "why": "Disc of bright speckle in the FAZ with a uniform line straight through it; smooth glowing tortuous network; wide empty ring round the FAZ."
+ },
+ {
+  "tile": "tile_030.png",
+  "p_real": 88,
+  "anatomy": 8,
+  "instrument": 8,
+  "why": "Feathery worm-like branches; elongated irregular FAZ; fine grain and black halos."
+ },
+ {
+  "tile": "tile_031.png",
+  "p_real": 92,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Small oval FAZ with capillary loops at its edge; tapering trunks; dense wavy capillaries; crisp processing with black halos."
+ },
+ {
+  "tile": "tile_032.png",
+  "p_real": 91,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Irregular FAZ with grainy grey floor; long tapering trunks from the top; whorl of small branches on the right; dense capillary bed."
+ },
+ {
+  "tile": "tile_033.png",
+  "p_real": 5,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Trunks only: smooth, beaded, blunt-ended; background blotchy noise with streaks; FAZ a round shaded disc."
+ },
+ {
+  "tile": "tile_034.png",
+  "p_real": 93,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Irregular black FAZ with terminal ring; tapering trunks; dense dotted capillary mesh; native-pixel grain."
+ },
+ {
+  "tile": "tile_035.png",
+  "p_real": 12,
+  "anatomy": 3,
+  "instrument": 5,
+  "why": "Sparse wavy network thinning out towards a round shaded centre; no lobules or collecting channels; horizontal banding; blotchy noise."
+ },
+ {
+  "tile": "tile_036.png",
+  "p_real": 91,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Dotted feathery lobules; large soft-edged FAZ; grain at the native pixel."
+ },
+ {
+  "tile": "tile_037.png",
+  "p_real": 4,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Even closed polygon mesh of large cells over the whole field; trunks smooth and constant in width; FAZ a shaded round disc; faint uniform line."
+ },
+ {
+  "tile": "tile_038.png",
+  "p_real": 3,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Many asterisk nodes; disc of bright speckle in the FAZ with a uniform line through it; smooth grey bands along superficial trunks."
+ },
+ {
+  "tile": "tile_039.png",
+  "p_real": 93,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Large irregular FAZ with terminal arcade; tapering trunks from the left; dense grainy dotted capillaries."
+ },
+ {
+  "tile": "tile_040.png",
+  "p_real": 9,
+  "anatomy": 2,
+  "instrument": 5,
+  "why": "Sparse broken network with asterisks, mostly noise centrally; round shaded disc for FAZ; horizontal banding."
+ },
+ {
+  "tile": "tile_041.png",
+  "p_real": 10,
+  "anatomy": 3,
+  "instrument": 5,
+  "why": "Uniform blurred honeycomb; small shaded FAZ without border ring; no lobules; horizontal banding."
+ },
+ {
+  "tile": "tile_042.png",
+  "p_real": 2,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Honeycomb of equal small cells edge to edge; circular FAZ with sharp edge and speckled interior; smooth glowing lines."
+ },
+ {
+  "tile": "tile_043.png",
+  "p_real": 91,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Dotted lobular plexus with branching channels; oval soft-edged FAZ; grainy."
+ },
+ {
+  "tile": "tile_044.png",
+  "p_real": 4,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Polygon mesh in patches with empty areas between; smooth trunks of constant width; FAZ a round shaded disc; faint uniform line."
+ },
+ {
+  "tile": "tile_045.png",
+  "p_real": 12,
+  "anatomy": 3,
+  "instrument": 5,
+  "why": "Sparse tortuous lines with gaps of pure noise; round shaded centre; no feathery lobules; horizontal banding."
+ },
+ {
+  "tile": "tile_046.png",
+  "p_real": 6,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Smooth beaded trunks with a few straight thin twigs; no capillary bed; FAZ a round shaded disc; blotchy noise."
+ },
+ {
+  "tile": "tile_047.png",
+  "p_real": 7,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Radial trunks with tufts of twigs; noise in place of capillaries; round disc FAZ inside a wide empty zone; beaded smooth vessels."
+ },
+ {
+  "tile": "tile_048.png",
+  "p_real": 5,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Radial trunks with very few small branches; wide empty centre with a round shaded disc; no capillary bed."
+ },
+ {
+  "tile": "tile_049.png",
+  "p_real": 92,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Vortex-like lobules on branching bright channels; large soft-edged FAZ; grainy dotted capillaries."
+ },
+ {
+  "tile": "tile_050.png",
+  "p_real": 12,
+  "anatomy": 3,
+  "instrument": 5,
+  "why": "Wavy sparse network almost absent centrally; shaded round disc for FAZ; horizontal banding; blotchy noise."
+ },
+ {
+  "tile": "tile_051.png",
+  "p_real": 12,
+  "anatomy": 3,
+  "instrument": 5,
+  "why": "Sparse tortuous network fading into blotchy noise; shaded centre without border ring; horizontal banding."
+ },
+ {
+  "tile": "tile_052.png",
+  "p_real": 95,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Two white motion lines, grainy and broken into dashes where one crosses the FAZ; dense grainy capillaries; small off-centre FAZ."
+ },
+ {
+  "tile": "tile_053.png",
+  "p_real": 4,
+  "anatomy": 3,
+  "instrument": 3,
+  "why": "Disc of bright speckle in the FAZ; hard FAZ outline; glowing smooth network with thick bright stretches; uniform line through the centre."
+ },
+ {
+  "tile": "tile_054.png",
+  "p_real": 88,
+  "anatomy": 8,
+  "instrument": 8,
+  "why": "Very large dark FAZ with scalloped edge; worm-like feathery segments; fine grain."
+ },
+ {
+  "tile": "tile_055.png",
+  "p_real": 92,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Round FAZ within a double capillary ring; large tapering vessel across the upper right; dense wavy capillary bed."
+ },
+ {
+  "tile": "tile_056.png",
+  "p_real": 6,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Radial beaded trunks with connected middle branches but no capillary bed; FAZ a round shaded disc; blotchy noise."
+ },
+ {
+  "tile": "tile_057.png",
+  "p_real": 5,
+  "anatomy": 3,
+  "instrument": 3,
+  "why": "Open-loop network, less regular than the polygon kind, yet the same disc of bright speckle in the FAZ, smooth glowing lines and faint uniform line."
+ },
+ {
+  "tile": "tile_058.png",
+  "p_real": 93,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Small black off-centre FAZ with terminal ring; faint horizontal streaks near the bottom edge; dense grainy capillary mesh."
+ },
+ {
+  "tile": "tile_059.png",
+  "p_real": 91,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Dense dotted plexus with lobules; small soft-edged FAZ; dark blob at the top edge; grainy."
+ },
+ {
+  "tile": "tile_060.png",
+  "p_real": 2,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Honeycomb of equal cells edge to edge; small round FAZ with speckle inside; smooth grey bands along superficial trunks."
+ },
+ {
+  "tile": "tile_061.png",
+  "p_real": 91,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Dotted lobules on branching channels; soft-edged pentagon-like FAZ off the centre; native-pixel grain."
+ },
+ {
+  "tile": "tile_062.png",
+  "p_real": 6,
+  "anatomy": 4,
+  "instrument": 4,
+  "why": "Fine irregular mesh in patches, the least artificial of the drawn capillary beds; trunks smooth and constant in width; FAZ a round shaded disc."
+ },
+ {
+  "tile": "tile_063.png",
+  "p_real": 87,
+  "anatomy": 8,
+  "instrument": 8,
+  "why": "Very large off-centre FAZ; feathery worm-like branches; fine grain."
+ },
+ {
+  "tile": "tile_064.png",
+  "p_real": 88,
+  "anatomy": 9,
+  "instrument": 7,
+  "why": "Polygonal FAZ with capillary ring and grainy grey floor; thick tapering trunks; dense capillaries; slightly soft with grey haze."
+ }
+]

@@ -1,0 +1,61 @@
+pilot_units_export_dvc: at its threshold 0.95: cl-F1@3 0.213 (images 0.00 to 0.50), marks 0.071, in zone 0.134; best of the grid 0.213 at 0.95; best of all tried 0.219 at 0.98 (marks 0.047)
+      0.9     cl-F1@3 0.207  prec 0.140  rec 0.472  rec@1 0.358  marks 0.091  in zone 0.158
+      0.95    cl-F1@3 0.213  prec 0.153  rec 0.431  rec@1 0.326  marks 0.071  in zone 0.134
+      0.96    cl-F1@3 0.214  prec 0.157  rec 0.418  rec@1 0.317  marks 0.065  in zone 0.127
+      0.97    cl-F1@3 0.217  prec 0.165  rec 0.400  rec@1 0.300  marks 0.057  in zone 0.116
+      0.98    cl-F1@3 0.219  prec 0.178  rec 0.371  rec@1 0.277  marks 0.047  in zone 0.101
+      0.99    cl-F1@3 0.215  prec 0.198  rec 0.314  rec@1 0.231  marks 0.031  in zone 0.076
+      0.995   cl-F1@3 0.209  prec 0.204  rec 0.262  rec@1 0.186  marks 0.019  in zone 0.054
+      0.998   cl-F1@3 0.173  prec 0.207  rec 0.181  rec@1 0.119  marks 0.009  in zone 0.030
+      0.999   cl-F1@3 0.142  prec 0.214  rec 0.129  rec@1 0.077  marks 0.005  in zone 0.017
+      0.9995  cl-F1@3 0.100  prec 0.204  rec 0.079  rec@1 0.044  marks 0.002  in zone 0.009
+      0.9999  cl-F1@3 0.027  prec 0.124  rec 0.016  rec@1 0.007  marks 0.000  in zone 0.001
+pilot_units_physics_dvc: at its threshold 0.7: cl-F1@3 0.444 (images 0.14 to 0.73), marks 0.086, in zone 0.304; best of the grid 0.444 at 0.7; best of all tried 0.444 at 0.7 (marks 0.086)
+      0.5     cl-F1@3 0.347  prec 0.237  rec 0.781  rec@1 0.536  marks 0.145  in zone 0.401
+      0.55    cl-F1@3 0.369  prec 0.259  rec 0.775  rec@1 0.541  marks 0.131  in zone 0.381
+      0.6     cl-F1@3 0.392  prec 0.284  rec 0.768  rec@1 0.544  marks 0.116  in zone 0.358
+      0.65    cl-F1@3 0.417  prec 0.314  rec 0.759  rec@1 0.546  marks 0.102  in zone 0.334
+      0.7     cl-F1@3 0.444  prec 0.353  rec 0.742  rec@1 0.544  marks 0.086  in zone 0.304
+      0.75    cl-F1@3 0.010  prec 0.293  rec 0.005  rec@1 0.001  marks 0.000  in zone 0.000
+      0.8     cl-F1@3 0.000  prec 0.000  rec 0.000  rec@1 0.000  marks 0.000  in zone 0.000
+      0.85    cl-F1@3 0.000  prec 0.000  rec 0.000  rec@1 0.000  marks 0.000  in zone 0.000
+      0.9     cl-F1@3 0.000  prec 0.000  rec 0.000  rec@1 0.000  marks 0.000  in zone 0.000
+      0.95    cl-F1@3 0.000  prec 0.000  rec 0.000  rec@1 0.000  marks 0.000  in zone 0.000
+      0.96    cl-F1@3 0.000  prec 0.000  rec 0.000  rec@1 0.000  marks 0.000  in zone 0.000
+      0.97    cl-F1@3 0.000  prec 0.000  rec 0.000  rec@1 0.000  marks 0.000  in zone 0.000
+      0.98    cl-F1@3 0.000  prec 0.000  rec 0.000  rec@1 0.000  marks 0.000  in zone 0.000
+      0.99    cl-F1@3 0.000  prec 0.000  rec 0.000  rec@1 0.000  marks 0.000  in zone 0.000
+      0.995   cl-F1@3 0.000  prec 0.000  rec 0.000  rec@1 0.000  marks 0.000  in zone 0.000
+      0.998   cl-F1@3 0.000  prec 0.000  rec 0.000  rec@1 0.000  marks 0.000  in zone 0.000
+      0.999   cl-F1@3 0.000  prec 0.000  rec 0.000  rec@1 0.000  marks 0.000  in zone 0.000
+      0.9995  cl-F1@3 0.000  prec 0.000  rec 0.000  rec@1 0.000  marks 0.000  in zone 0.000
+      0.9999  cl-F1@3 0.000  prec 0.000  rec 0.000  rec@1 0.000  marks 0.000  in zone 0.000
+kreitner: at its threshold 0.5: cl-F1@3 0.168 (images 0.06 to 0.28), marks 0.423, in zone 0.396; best of the grid 0.251 at 0.95; best of all tried 0.332 at 0.995 (marks 0.008)
+      0.9     cl-F1@3 0.224  prec 0.130  rec 0.878  rec@1 0.736  marks 0.171  in zone 0.218
+      0.95    cl-F1@3 0.251  prec 0.150  rec 0.831  rec@1 0.686  marks 0.113  in zone 0.163
+      0.96    cl-F1@3 0.260  prec 0.157  rec 0.813  rec@1 0.662  marks 0.097  in zone 0.147
+      0.97    cl-F1@3 0.272  prec 0.167  rec 0.784  rec@1 0.625  marks 0.079  in zone 0.127
+      0.98    cl-F1@3 0.292  prec 0.185  rec 0.735  rec@1 0.564  marks 0.056  in zone 0.099
+      0.99    cl-F1@3 0.324  prec 0.227  rec 0.608  rec@1 0.417  marks 0.026  in zone 0.055
+      0.995   cl-F1@3 0.332  prec 0.296  rec 0.403  rec@1 0.230  marks 0.008  in zone 0.023
+      0.998   cl-F1@3 0.130  prec 0.398  rec 0.083  rec@1 0.034  marks 0.001  in zone 0.002
+      0.999   cl-F1@3 0.017  prec 0.347  rec 0.009  rec@1 0.003  marks 0.000  in zone 0.000
+      0.9995  cl-F1@3 0.002  prec 0.167  rec 0.001  rec@1 0.000  marks 0.000  in zone 0.000
+      0.9999  cl-F1@3 0.000  prec 0.000  rec 0.000  rec@1 0.000  marks 0.000  in zone 0.000
+nullcurves: at its threshold 0.5: cl-F1@3 0.190 (images 0.06 to 0.31), marks 0.247, in zone 0.260; best of the grid 0.293 at 0.95; best of all tried 0.294 at 0.96 (marks 0.027)
+      0.9     cl-F1@3 0.276  prec 0.189  rec 0.542  rec@1 0.376  marks 0.058  in zone 0.108
+      0.95    cl-F1@3 0.293  prec 0.234  rec 0.418  rec@1 0.286  marks 0.032  in zone 0.072
+      0.96    cl-F1@3 0.294  prec 0.247  rec 0.383  rec@1 0.260  marks 0.027  in zone 0.063
+      0.97    cl-F1@3 0.290  prec 0.267  rec 0.336  rec@1 0.227  marks 0.021  in zone 0.053
+      0.98    cl-F1@3 0.275  prec 0.293  rec 0.274  rec@1 0.185  marks 0.015  in zone 0.041
+      0.99    cl-F1@3 0.243  prec 0.334  rec 0.205  rec@1 0.135  marks 0.009  in zone 0.027
+      0.995   cl-F1@3 0.197  prec 0.369  rec 0.144  rec@1 0.094  marks 0.006  in zone 0.018
+      0.998   cl-F1@3 0.142  prec 0.397  rec 0.090  rec@1 0.058  marks 0.003  in zone 0.011
+      0.999   cl-F1@3 0.106  prec 0.413  rec 0.063  rec@1 0.041  marks 0.002  in zone 0.007
+      0.9995  cl-F1@3 0.075  prec 0.405  rec 0.043  rec@1 0.028  marks 0.001  in zone 0.005
+      0.9999  cl-F1@3 0.039  prec 0.384  rec 0.021  rec@1 0.014  marks 0.001  in zone 0.002
+row (each at its own threshold): picture plane 0.213 at 0.9500 (marks 0.071) minus thin volume 0.444 at 0.7000 (marks 0.086) = -0.231 +- 0.166 (better on 3 of 30)
+thin volume moved to the picture plane's marked fraction: picture plane 0.213 at 0.9500 (marks 0.071) minus thin volume 0.471 at 0.7321 (marks 0.071) = -0.258 +- 0.166 (better on 1 of 30)
+picture plane moved to the thin volume's marked fraction: picture plane 0.209 at 0.9162 (marks 0.086) minus thin volume 0.444 at 0.7000 (marks 0.086) = -0.235 +- 0.156 (better on 1 of 30)
+both at the fraction of the graders' grown lines: picture plane 0.220 at 0.9880 (marks 0.035) minus thin volume 0.143 at 0.7420 (marks 0.001) = +0.077 +- 0.231 (better on 15 of 30)
+each at the best threshold tried: picture plane 0.219 at 0.98, thin volume 0.444 at 0.7: -0.225

@@ -1,0 +1,26 @@
+stage 1 (79 s): the graders' centre lines of thick: 4.57 mm/mm2
+  Z_HI 1.500 Z_LO 1.375 L 0: cost 0.2227 = miss 0.217 + length 0.006 (L 4.60); precision 0.847; connected lines 140
+  Z_HI 1.375 Z_LO 1.375 L 0: cost 0.2448 = miss 0.197 + length 0.048 (L 4.80); precision 0.825; connected lines 173
+  Z_HI 1.750 Z_LO 1.250 L 8: cost 0.2480 = miss 0.245 + length 0.003 (L 4.59); precision 0.872; connected lines 61
+  Z_HI 1.750 Z_LO 1.250 L 0: cost 0.2563 = miss 0.229 + length 0.028 (L 4.70); precision 0.860; connected lines 85
+  Z_HI 1.500 Z_LO 1.250 L 8: cost 0.2719 = miss 0.223 + length 0.049 (L 4.80); precision 0.856; connected lines 77
+  Z_HI 1.625 Z_LO 1.375 L 0: cost 0.2771 = miss 0.240 + length 0.037 (L 4.41); precision 0.865; connected lines 112
+  Z_HI 1.375 Z_LO 1.250 L 8: cost 0.2818 = miss 0.213 + length 0.069 (L 4.90); precision 0.848; connected lines 85
+  Z_HI 1.250 Z_LO 1.250 L 8: cost 0.2894 = miss 0.206 + length 0.083 (L 4.97); precision 0.841; connected lines 91
+step 2 (112 s): graders F 0.1567, shares 0.587/0.376/0.037, width 2.57
+  SIGMA 0.0 REACH 2.25 LEVEL 0.2: cost 0.3292 = miss 0.291 + F 0.003 + W 0.036 | found 0.709 precision 0.702 F 0.1571 dice 0.704 width 2.84 shares 0.56/0.37/0.07
+  SIGMA 0.0 REACH 2.85 LEVEL 0.2: cost 0.3540 = miss 0.284 + F 0.031 + W 0.038 | found 0.716 precision 0.689 F 0.1616 dice 0.701 width 2.75 shares 0.58/0.35/0.08
+  SIGMA 0.5 REACH 2.85 LEVEL 0.4: cost 0.3700 = miss 0.292 + F 0.032 + W 0.046 | found 0.708 precision 0.726 F 0.1517 dice 0.715 width 2.85 shares 0.54/0.37/0.08
+  SIGMA 0.5 REACH 2.25 LEVEL 0.4: cost 0.4061 = miss 0.298 + F 0.053 + W 0.055 | found 0.702 precision 0.735 F 0.1485 dice 0.717 width 2.90 shares 0.53/0.39/0.08
+  SIGMA 0.0 REACH 2.0 LEVEL 0.0: cost 0.4211 = miss 0.293 + F 0.002 + W 0.126 | found 0.707 precision 0.704 F 0.1564 dice 0.704 width 3.11 shares 0.46/0.47/0.07
+  SIGMA 0.0 REACH 2.0 LEVEL 0.2: cost 0.4301 = miss 0.312 + F 0.066 + W 0.051 | found 0.688 precision 0.730 F 0.1466 dice 0.706 width 2.90 shares 0.54/0.41/0.05
+step 3 (158 s): graders' lines 9.99 mm/mm2, on thick 0.514, connected lines per picture 28
+  S_THIN 1.25 L_THIN 8: cost 0.1792 = miss 0.148 + length 0.018 + class 0.013 | found 0.852 precision 0.813 L 9.81 on thick 0.528 cl-F1@3 0.881 connected lines 176
+  S_THIN 1.25 L_THIN 4: cost 0.1952 = miss 0.100 + length 0.076 + class 0.019 | found 0.900 precision 0.785 L 10.78 on thick 0.495 cl-F1@3 0.887 connected lines 269
+  S_THIN 1.25 L_THIN 0: cost 0.1952 = miss 0.100 + length 0.076 + class 0.019 | found 0.900 precision 0.785 L 10.78 on thick 0.495 cl-F1@3 0.887 connected lines 269
+  S_THIN 1.00 L_THIN 32: cost 0.2547 = miss 0.192 + length 0.053 + class 0.010 | found 0.808 precision 0.784 L 10.53 on thick 0.504 cl-F1@3 0.846 connected lines 69
+  S_THIN 1.00 L_THIN 24: cost 0.3270 = miss 0.153 + length 0.133 + class 0.041 | found 0.847 precision 0.768 L 11.41 on thick 0.473 cl-F1@3 0.856 connected lines 67
+  S_THIN 1.25 L_THIN 12: cost 0.3695 = miss 0.199 + length 0.117 + class 0.054 | found 0.801 precision 0.835 L 8.88 on thick 0.568 cl-F1@3 0.867 connected lines 141
+  S_THIN 1.00 L_THIN 16: cost 0.4015 = miss 0.105 + length 0.225 + class 0.071 | found 0.895 precision 0.752 L 12.51 on thick 0.443 cl-F1@3 0.867 connected lines 73
+  S_THIN 1.00 L_THIN 12: cost 0.4406 = miss 0.080 + length 0.275 + class 0.085 | found 0.920 precision 0.742 L 13.15 on thick 0.429 cl-F1@3 0.871 connected lines 82
+best: {'Z_HI': 1.5, 'Z_LO': 1.375, 'L_THICK': 0, 'SIGMA_THICK': 0.0, 'REACH_THICK': 2.25, 'LEVEL_THICK': 0.2, 'S_THIN': 1.25, 'L_THIN': 8}

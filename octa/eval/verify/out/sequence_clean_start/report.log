@@ -1,0 +1,7 @@
+wrote /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/shadow/eval/results.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/shadow/eval/results.md
+wrote /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/shadow/eval/results_dev.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/shadow/eval/results_dev.md
+  Giarratano, k = 1: 'kreitner' minus 'nullcurves' on the same 3 draws: Dice +0.041 +- 0.031
+  Giarratano, k = 2: 'kreitner' minus 'nullcurves' on the same 3 draws: Dice +0.026 +- 0.021
+  Giarratano, k = 5: 'kreitner' minus 'nullcurves' on the same 3 draws: Dice +0.011 +- 0.015
+  Giarratano, k = 10: 'kreitner' minus 'nullcurves' on the same 3 draws: Dice -0.004 +- 0.009
+  Giarratano, k = 20: 'kreitner' minus 'nullcurves' on the same 3 draws: Dice -0.001 +- 0.001

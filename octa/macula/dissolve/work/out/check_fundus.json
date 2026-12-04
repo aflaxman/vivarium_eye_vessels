@@ -1,0 +1,80 @@
+{
+ "6001": {
+  "node table unchanged by apply": true,
+  "rows of 23.5 um and more (average lumen)": 26016,
+  "of them kept": 26016,
+  "of them with the same place, radius, type, flow and parent": 26016,
+  "stem pieces wider than the node table's row": 0,
+  "rows of the node table": 61108,
+  "kept rows": 26153,
+  "stems": 3253,
+  "nodes of stems": 15076,
+  "length of stems in the eye (mm)": 308.6,
+  "length of the node table's rows that are not kept (mm)": 2123.6
+ },
+ "6002": {
+  "node table unchanged by apply": true,
+  "rows of 23.5 um and more (average lumen)": 25628,
+  "of them kept": 25628,
+  "of them with the same place, radius, type, flow and parent": 25628,
+  "stem pieces wider than the node table's row": 0,
+  "rows of the node table": 59823,
+  "kept rows": 25710,
+  "stems": 3121,
+  "nodes of stems": 14626,
+  "length of stems in the eye (mm)": 299.6,
+  "length of the node table's rows that are not kept (mm)": 2090.9
+ },
+ "6003": {
+  "node table unchanged by apply": true,
+  "rows of 23.5 um and more (average lumen)": 25735,
+  "of them kept": 25735,
+  "of them with the same place, radius, type, flow and parent": 25735,
+  "stem pieces wider than the node table's row": 0,
+  "rows of the node table": 61550,
+  "kept rows": 25878,
+  "stems": 3247,
+  "nodes of stems": 15303,
+  "length of stems in the eye (mm)": 313.2,
+  "length of the node table's rows that are not kept (mm)": 2152.6
+ },
+ "6004": {
+  "node table unchanged by apply": true,
+  "rows of 23.5 um and more (average lumen)": 26149,
+  "of them kept": 26149,
+  "of them with the same place, radius, type, flow and parent": 26149,
+  "stem pieces wider than the node table's row": 0,
+  "rows of the node table": 60086,
+  "kept rows": 26255,
+  "stems": 3214,
+  "nodes of stems": 14704,
+  "length of stems in the eye (mm)": 302.5,
+  "length of the node table's rows that are not kept (mm)": 2073.3
+ },
+ "6101": {
+  "node table unchanged by apply": true,
+  "rows of 23.5 um and more (average lumen)": 26259,
+  "of them kept": 26259,
+  "of them with the same place, radius, type, flow and parent": 26259,
+  "stem pieces wider than the node table's row": 0,
+  "rows of the node table": 60790,
+  "kept rows": 26364,
+  "stems": 3265,
+  "nodes of stems": 14959,
+  "length of stems in the eye (mm)": 306.7,
+  "length of the node table's rows that are not kept (mm)": 2109.0
+ },
+ "6102": {
+  "node table unchanged by apply": true,
+  "rows of 23.5 um and more (average lumen)": 25387,
+  "of them kept": 25387,
+  "of them with the same place, radius, type, flow and parent": 25387,
+  "stem pieces wider than the node table's row": 0,
+  "rows of the node table": 59973,
+  "kept rows": 25496,
+  "stems": 3131,
+  "nodes of stems": 14654,
+  "length of stems in the eye (mm)": 301.0,
+  "length of the node table's rows that are not kept (mm)": 2107.0
+ }
+}

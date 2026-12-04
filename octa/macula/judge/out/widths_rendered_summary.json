@@ -1,0 +1,854 @@
+{
+ "spec angiovue_3mm (6 eyes)": {
+  "1.0 mm circle": {
+   "under 18": {
+    "per picture": 14.5,
+    "that stand out, per picture": 0.33,
+    "brightness over V, median": 0.38,
+    "brightness of those that stand out": 0.7,
+    "share straight": 0.06,
+    "spokes per picture": 0.5,
+    "rms from a line um, median": 9.3
+   },
+   "18 to 22": {
+    "per picture": 21.17,
+    "that stand out, per picture": 3.0,
+    "brightness over V, median": 0.46,
+    "brightness of those that stand out": 0.68,
+    "share straight": 0.23,
+    "spokes per picture": 2.5,
+    "rms from a line um, median": 8.5
+   },
+   "22 to 26": {
+    "per picture": 12.17,
+    "that stand out, per picture": 7.5,
+    "brightness over V, median": 0.68,
+    "brightness of those that stand out": 0.75,
+    "share straight": 0.62,
+    "spokes per picture": 4.33,
+    "rms from a line um, median": 4.1
+   },
+   "26 to 30": {
+    "per picture": 5.33,
+    "that stand out, per picture": 4.33,
+    "brightness over V, median": 0.75,
+    "brightness of those that stand out": 0.8,
+    "share straight": 0.56,
+    "spokes per picture": 1.67,
+    "rms from a line um, median": 4.4
+   },
+   "30 to 36": {
+    "per picture": 1.0,
+    "that stand out, per picture": 1.0,
+    "brightness over V, median": 0.87,
+    "brightness of those that stand out": 0.87,
+    "share straight": 1.0,
+    "spokes per picture": 0.67,
+    "rms from a line um, median": 3.2
+   },
+   "36 and more": {
+    "per picture": 0.0,
+    "that stand out, per picture": 0.0,
+    "brightness over V, median": null,
+    "brightness of those that stand out": null,
+    "share straight": 0.0,
+    "spokes per picture": 0.0,
+    "rms from a line um, median": null
+   },
+   "all": {
+    "per picture": 54.17,
+    "bed brightness, median": 0.4,
+    "bed width um, median": 18.7
+   }
+  },
+  "1.2 mm circle": {
+   "under 18": {
+    "per picture": 14.17,
+    "that stand out, per picture": 0.0,
+    "brightness over V, median": 0.4,
+    "brightness of those that stand out": null,
+    "share straight": 0.05,
+    "spokes per picture": 0.0,
+    "rms from a line um, median": 11.2
+   },
+   "18 to 22": {
+    "per picture": 22.5,
+    "that stand out, per picture": 1.83,
+    "brightness over V, median": 0.46,
+    "brightness of those that stand out": 0.7,
+    "share straight": 0.21,
+    "spokes per picture": 3.17,
+    "rms from a line um, median": 9.3
+   },
+   "22 to 26": {
+    "per picture": 16.5,
+    "that stand out, per picture": 10.0,
+    "brightness over V, median": 0.66,
+    "brightness of those that stand out": 0.76,
+    "share straight": 0.45,
+    "spokes per picture": 4.67,
+    "rms from a line um, median": 5.9
+   },
+   "26 to 30": {
+    "per picture": 8.83,
+    "that stand out, per picture": 8.17,
+    "brightness over V, median": 0.8,
+    "brightness of those that stand out": 0.81,
+    "share straight": 0.57,
+    "spokes per picture": 2.5,
+    "rms from a line um, median": 4.8
+   },
+   "30 to 36": {
+    "per picture": 3.0,
+    "that stand out, per picture": 3.0,
+    "brightness over V, median": 0.84,
+    "brightness of those that stand out": 0.84,
+    "share straight": 0.56,
+    "spokes per picture": 1.17,
+    "rms from a line um, median": 5.0
+   },
+   "36 and more": {
+    "per picture": 0.5,
+    "that stand out, per picture": 0.5,
+    "brightness over V, median": 0.97,
+    "brightness of those that stand out": 0.97,
+    "share straight": 0.33,
+    "spokes per picture": 0.17,
+    "rms from a line um, median": 10.0
+   },
+   "all": {
+    "per picture": 65.5,
+    "bed brightness, median": 0.4,
+    "bed width um, median": 18.5
+   }
+  },
+  "thin ones drawn dimmer": {
+   "1.0 mm circle: vessels that stand out": {
+    "0.00 V dimmer": 16.17,
+    "0.05 V dimmer": 14.17,
+    "0.07 V dimmer": 13.5,
+    "0.10 V dimmer": 12.17,
+    "0.15 V dimmer": 10.67,
+    "0.20 V dimmer": 8.67
+   },
+   "1.2 mm circle: vessels that stand out": {
+    "0.00 V dimmer": 23.5,
+    "0.05 V dimmer": 21.17,
+    "0.07 V dimmer": 21.0,
+    "0.10 V dimmer": 19.5,
+    "0.15 V dimmer": 17.67,
+    "0.20 V dimmer": 15.33
+   }
+  }
+ },
+ "spec triton_3mm (6 eyes)": {
+  "1.0 mm circle": {
+   "under 18": {
+    "per picture": 21.17,
+    "that stand out, per picture": 0.33,
+    "brightness over V, median": 0.4,
+    "brightness of those that stand out": 0.64,
+    "share straight": 0.12,
+    "spokes per picture": 1.33,
+    "rms from a line um, median": 10.0
+   },
+   "18 to 22": {
+    "per picture": 20.0,
+    "that stand out, per picture": 4.33,
+    "brightness over V, median": 0.48,
+    "brightness of those that stand out": 0.7,
+    "share straight": 0.26,
+    "spokes per picture": 2.83,
+    "rms from a line um, median": 7.8
+   },
+   "22 to 26": {
+    "per picture": 11.17,
+    "that stand out, per picture": 7.83,
+    "brightness over V, median": 0.74,
+    "brightness of those that stand out": 0.79,
+    "share straight": 0.55,
+    "spokes per picture": 4.5,
+    "rms from a line um, median": 4.9
+   },
+   "26 to 30": {
+    "per picture": 4.33,
+    "that stand out, per picture": 3.83,
+    "brightness over V, median": 0.82,
+    "brightness of those that stand out": 0.83,
+    "share straight": 0.58,
+    "spokes per picture": 1.67,
+    "rms from a line um, median": 4.9
+   },
+   "30 to 36": {
+    "per picture": 1.0,
+    "that stand out, per picture": 1.0,
+    "brightness over V, median": 0.88,
+    "brightness of those that stand out": 0.88,
+    "share straight": 0.83,
+    "spokes per picture": 0.67,
+    "rms from a line um, median": 3.2
+   },
+   "36 and more": {
+    "per picture": 0.0,
+    "that stand out, per picture": 0.0,
+    "brightness over V, median": null,
+    "brightness of those that stand out": null,
+    "share straight": 0.0,
+    "spokes per picture": 0.0,
+    "rms from a line um, median": null
+   },
+   "all": {
+    "per picture": 57.67,
+    "bed brightness, median": 0.41,
+    "bed width um, median": 18.0
+   }
+  },
+  "1.2 mm circle": {
+   "under 18": {
+    "per picture": 19.5,
+    "that stand out, per picture": 0.0,
+    "brightness over V, median": 0.4,
+    "brightness of those that stand out": null,
+    "share straight": 0.04,
+    "spokes per picture": 0.5,
+    "rms from a line um, median": 11.0
+   },
+   "18 to 22": {
+    "per picture": 24.67,
+    "that stand out, per picture": 5.0,
+    "brightness over V, median": 0.52,
+    "brightness of those that stand out": 0.73,
+    "share straight": 0.22,
+    "spokes per picture": 2.83,
+    "rms from a line um, median": 8.9
+   },
+   "22 to 26": {
+    "per picture": 13.83,
+    "that stand out, per picture": 9.0,
+    "brightness over V, median": 0.72,
+    "brightness of those that stand out": 0.81,
+    "share straight": 0.45,
+    "spokes per picture": 4.0,
+    "rms from a line um, median": 6.3
+   },
+   "26 to 30": {
+    "per picture": 7.33,
+    "that stand out, per picture": 6.5,
+    "brightness over V, median": 0.86,
+    "brightness of those that stand out": 0.87,
+    "share straight": 0.57,
+    "spokes per picture": 2.67,
+    "rms from a line um, median": 4.7
+   },
+   "30 to 36": {
+    "per picture": 2.33,
+    "that stand out, per picture": 2.33,
+    "brightness over V, median": 0.92,
+    "brightness of those that stand out": 0.92,
+    "share straight": 0.5,
+    "spokes per picture": 0.67,
+    "rms from a line um, median": 4.8
+   },
+   "36 and more": {
+    "per picture": 0.17,
+    "that stand out, per picture": 0.17,
+    "brightness over V, median": 0.96,
+    "brightness of those that stand out": 0.96,
+    "share straight": 1.0,
+    "spokes per picture": 0.0,
+    "rms from a line um, median": 1.2
+   },
+   "all": {
+    "per picture": 67.83,
+    "bed brightness, median": 0.4,
+    "bed width um, median": 18.0
+   }
+  },
+  "thin ones drawn dimmer": {
+   "1.0 mm circle: vessels that stand out": {
+    "0.00 V dimmer": 17.33,
+    "0.05 V dimmer": 15.5,
+    "0.07 V dimmer": 14.33,
+    "0.10 V dimmer": 13.0,
+    "0.15 V dimmer": 11.5,
+    "0.20 V dimmer": 10.17
+   },
+   "1.2 mm circle: vessels that stand out": {
+    "0.00 V dimmer": 23.0,
+    "0.05 V dimmer": 20.67,
+    "0.07 V dimmer": 20.0,
+    "0.10 V dimmer": 18.83,
+    "0.15 V dimmer": 16.5,
+    "0.20 V dimmer": 15.33
+   }
+  }
+ },
+ "dissolve angiovue_3mm (6 eyes)": {
+  "1.0 mm circle": {
+   "under 18": {
+    "per picture": 21.5,
+    "that stand out, per picture": 0.17,
+    "brightness over V, median": 0.35,
+    "brightness of those that stand out": 0.71,
+    "share straight": 0.03,
+    "spokes per picture": 0.0,
+    "rms from a line um, median": 10.2
+   },
+   "18 to 22": {
+    "per picture": 14.0,
+    "that stand out, per picture": 2.0,
+    "brightness over V, median": 0.39,
+    "brightness of those that stand out": 0.62,
+    "share straight": 0.1,
+    "spokes per picture": 0.33,
+    "rms from a line um, median": 9.7
+   },
+   "22 to 26": {
+    "per picture": 11.0,
+    "that stand out, per picture": 7.83,
+    "brightness over V, median": 0.67,
+    "brightness of those that stand out": 0.75,
+    "share straight": 0.52,
+    "spokes per picture": 3.5,
+    "rms from a line um, median": 5.6
+   },
+   "26 to 30": {
+    "per picture": 4.83,
+    "that stand out, per picture": 4.67,
+    "brightness over V, median": 0.71,
+    "brightness of those that stand out": 0.73,
+    "share straight": 0.55,
+    "spokes per picture": 1.67,
+    "rms from a line um, median": 4.7
+   },
+   "30 to 36": {
+    "per picture": 1.17,
+    "that stand out, per picture": 1.17,
+    "brightness over V, median": 0.9,
+    "brightness of those that stand out": 0.9,
+    "share straight": 1.0,
+    "spokes per picture": 0.67,
+    "rms from a line um, median": 2.9
+   },
+   "36 and more": {
+    "per picture": 0.0,
+    "that stand out, per picture": 0.0,
+    "brightness over V, median": null,
+    "brightness of those that stand out": null,
+    "share straight": 0.0,
+    "spokes per picture": 0.0,
+    "rms from a line um, median": null
+   },
+   "all": {
+    "per picture": 52.5,
+    "bed brightness, median": 0.37,
+    "bed width um, median": 17.7
+   }
+  },
+  "1.2 mm circle": {
+   "under 18": {
+    "per picture": 19.67,
+    "that stand out, per picture": 0.5,
+    "brightness over V, median": 0.37,
+    "brightness of those that stand out": 0.61,
+    "share straight": 0.08,
+    "spokes per picture": 0.67,
+    "rms from a line um, median": 9.7
+   },
+   "18 to 22": {
+    "per picture": 18.17,
+    "that stand out, per picture": 1.67,
+    "brightness over V, median": 0.38,
+    "brightness of those that stand out": 0.69,
+    "share straight": 0.08,
+    "spokes per picture": 0.5,
+    "rms from a line um, median": 10.7
+   },
+   "22 to 26": {
+    "per picture": 13.0,
+    "that stand out, per picture": 9.0,
+    "brightness over V, median": 0.61,
+    "brightness of those that stand out": 0.72,
+    "share straight": 0.38,
+    "spokes per picture": 3.17,
+    "rms from a line um, median": 6.6
+   },
+   "26 to 30": {
+    "per picture": 7.0,
+    "that stand out, per picture": 6.67,
+    "brightness over V, median": 0.8,
+    "brightness of those that stand out": 0.81,
+    "share straight": 0.67,
+    "spokes per picture": 2.33,
+    "rms from a line um, median": 3.3
+   },
+   "30 to 36": {
+    "per picture": 3.17,
+    "that stand out, per picture": 3.17,
+    "brightness over V, median": 0.85,
+    "brightness of those that stand out": 0.85,
+    "share straight": 0.53,
+    "spokes per picture": 1.17,
+    "rms from a line um, median": 4.8
+   },
+   "36 and more": {
+    "per picture": 0.33,
+    "that stand out, per picture": 0.33,
+    "brightness over V, median": 0.98,
+    "brightness of those that stand out": 0.98,
+    "share straight": 0.5,
+    "spokes per picture": 0.17,
+    "rms from a line um, median": 5.4
+   },
+   "all": {
+    "per picture": 61.33,
+    "bed brightness, median": 0.37,
+    "bed width um, median": 17.7
+   }
+  },
+  "thin ones drawn dimmer": {
+   "1.0 mm circle: vessels that stand out": {
+    "0.00 V dimmer": 15.83,
+    "0.05 V dimmer": 14.5,
+    "0.07 V dimmer": 14.5,
+    "0.10 V dimmer": 14.17,
+    "0.15 V dimmer": 13.33,
+    "0.20 V dimmer": 12.67
+   },
+   "1.2 mm circle: vessels that stand out": {
+    "0.00 V dimmer": 21.33,
+    "0.05 V dimmer": 19.5,
+    "0.07 V dimmer": 19.33,
+    "0.10 V dimmer": 18.83,
+    "0.15 V dimmer": 18.0,
+    "0.20 V dimmer": 17.5
+   }
+  }
+ },
+ "dissolve triton_3mm (6 eyes)": {
+  "1.0 mm circle": {
+   "under 18": {
+    "per picture": 24.0,
+    "that stand out, per picture": 0.17,
+    "brightness over V, median": 0.37,
+    "brightness of those that stand out": 0.48,
+    "share straight": 0.04,
+    "spokes per picture": 0.33,
+    "rms from a line um, median": 11.1
+   },
+   "18 to 22": {
+    "per picture": 16.5,
+    "that stand out, per picture": 3.17,
+    "brightness over V, median": 0.39,
+    "brightness of those that stand out": 0.68,
+    "share straight": 0.15,
+    "spokes per picture": 1.67,
+    "rms from a line um, median": 10.6
+   },
+   "22 to 26": {
+    "per picture": 10.33,
+    "that stand out, per picture": 7.5,
+    "brightness over V, median": 0.75,
+    "brightness of those that stand out": 0.79,
+    "share straight": 0.6,
+    "spokes per picture": 3.5,
+    "rms from a line um, median": 4.3
+   },
+   "26 to 30": {
+    "per picture": 2.83,
+    "that stand out, per picture": 2.5,
+    "brightness over V, median": 0.84,
+    "brightness of those that stand out": 0.86,
+    "share straight": 0.41,
+    "spokes per picture": 0.83,
+    "rms from a line um, median": 6.3
+   },
+   "30 to 36": {
+    "per picture": 1.0,
+    "that stand out, per picture": 1.0,
+    "brightness over V, median": 0.89,
+    "brightness of those that stand out": 0.89,
+    "share straight": 0.83,
+    "spokes per picture": 0.5,
+    "rms from a line um, median": 3.1
+   },
+   "36 and more": {
+    "per picture": 0.0,
+    "that stand out, per picture": 0.0,
+    "brightness over V, median": null,
+    "brightness of those that stand out": null,
+    "share straight": 0.0,
+    "spokes per picture": 0.0,
+    "rms from a line um, median": null
+   },
+   "all": {
+    "per picture": 54.67,
+    "bed brightness, median": 0.37,
+    "bed width um, median": 17.4
+   }
+  },
+  "1.2 mm circle": {
+   "under 18": {
+    "per picture": 23.67,
+    "that stand out, per picture": 0.33,
+    "brightness over V, median": 0.36,
+    "brightness of those that stand out": 0.68,
+    "share straight": 0.03,
+    "spokes per picture": 0.0,
+    "rms from a line um, median": 9.9
+   },
+   "18 to 22": {
+    "per picture": 18.17,
+    "that stand out, per picture": 4.17,
+    "brightness over V, median": 0.43,
+    "brightness of those that stand out": 0.68,
+    "share straight": 0.09,
+    "spokes per picture": 0.17,
+    "rms from a line um, median": 9.7
+   },
+   "22 to 26": {
+    "per picture": 11.33,
+    "that stand out, per picture": 7.83,
+    "brightness over V, median": 0.75,
+    "brightness of those that stand out": 0.81,
+    "share straight": 0.4,
+    "spokes per picture": 3.17,
+    "rms from a line um, median": 7.3
+   },
+   "26 to 30": {
+    "per picture": 7.33,
+    "that stand out, per picture": 7.33,
+    "brightness over V, median": 0.86,
+    "brightness of those that stand out": 0.86,
+    "share straight": 0.55,
+    "spokes per picture": 2.33,
+    "rms from a line um, median": 5.3
+   },
+   "30 to 36": {
+    "per picture": 1.83,
+    "that stand out, per picture": 1.83,
+    "brightness over V, median": 0.9,
+    "brightness of those that stand out": 0.9,
+    "share straight": 0.64,
+    "spokes per picture": 0.67,
+    "rms from a line um, median": 3.5
+   },
+   "36 and more": {
+    "per picture": 0.5,
+    "that stand out, per picture": 0.5,
+    "brightness over V, median": 0.94,
+    "brightness of those that stand out": 0.94,
+    "share straight": 0.33,
+    "spokes per picture": 0.0,
+    "rms from a line um, median": 8.4
+   },
+   "all": {
+    "per picture": 62.83,
+    "bed brightness, median": 0.37,
+    "bed width um, median": 17.4
+   }
+  },
+  "thin ones drawn dimmer": {
+   "1.0 mm circle: vessels that stand out": {
+    "0.00 V dimmer": 14.33,
+    "0.05 V dimmer": 13.83,
+    "0.07 V dimmer": 13.33,
+    "0.10 V dimmer": 13.0,
+    "0.15 V dimmer": 12.5,
+    "0.20 V dimmer": 11.83
+   },
+   "1.2 mm circle: vessels that stand out": {
+    "0.00 V dimmer": 22.0,
+    "0.05 V dimmer": 21.0,
+    "0.07 V dimmer": 20.67,
+    "0.10 V dimmer": 20.0,
+    "0.15 V dimmer": 18.83,
+    "0.20 V dimmer": 17.5
+   }
+  }
+ },
+ "branches angiovue_3mm (6 eyes)": {
+  "1.0 mm circle": {
+   "under 18": {
+    "per picture": 15.5,
+    "that stand out, per picture": 0.17,
+    "brightness over V, median": 0.37,
+    "brightness of those that stand out": 0.75,
+    "share straight": 0.08,
+    "spokes per picture": 0.17,
+    "rms from a line um, median": 11.0
+   },
+   "18 to 22": {
+    "per picture": 22.33,
+    "that stand out, per picture": 2.5,
+    "brightness over V, median": 0.44,
+    "brightness of those that stand out": 0.66,
+    "share straight": 0.12,
+    "spokes per picture": 1.0,
+    "rms from a line um, median": 9.0
+   },
+   "22 to 26": {
+    "per picture": 8.0,
+    "that stand out, per picture": 4.67,
+    "brightness over V, median": 0.59,
+    "brightness of those that stand out": 0.71,
+    "share straight": 0.4,
+    "spokes per picture": 1.83,
+    "rms from a line um, median": 6.1
+   },
+   "26 to 30": {
+    "per picture": 5.0,
+    "that stand out, per picture": 4.5,
+    "brightness over V, median": 0.82,
+    "brightness of those that stand out": 0.83,
+    "share straight": 0.63,
+    "spokes per picture": 1.67,
+    "rms from a line um, median": 4.1
+   },
+   "30 to 36": {
+    "per picture": 1.0,
+    "that stand out, per picture": 1.0,
+    "brightness over V, median": 0.9,
+    "brightness of those that stand out": 0.9,
+    "share straight": 0.83,
+    "spokes per picture": 0.5,
+    "rms from a line um, median": 3.4
+   },
+   "36 and more": {
+    "per picture": 0.17,
+    "that stand out, per picture": 0.17,
+    "brightness over V, median": 0.47,
+    "brightness of those that stand out": 0.47,
+    "share straight": 0.0,
+    "spokes per picture": 0.0,
+    "rms from a line um, median": 5.5
+   },
+   "all": {
+    "per picture": 52.0,
+    "bed brightness, median": 0.39,
+    "bed width um, median": 18.3
+   }
+  },
+  "1.2 mm circle": {
+   "under 18": {
+    "per picture": 18.0,
+    "that stand out, per picture": 0.17,
+    "brightness over V, median": 0.4,
+    "brightness of those that stand out": 0.67,
+    "share straight": 0.07,
+    "spokes per picture": 0.33,
+    "rms from a line um, median": 11.3
+   },
+   "18 to 22": {
+    "per picture": 21.83,
+    "that stand out, per picture": 2.67,
+    "brightness over V, median": 0.44,
+    "brightness of those that stand out": 0.67,
+    "share straight": 0.14,
+    "spokes per picture": 1.33,
+    "rms from a line um, median": 11.7
+   },
+   "22 to 26": {
+    "per picture": 13.33,
+    "that stand out, per picture": 7.67,
+    "brightness over V, median": 0.64,
+    "brightness of those that stand out": 0.76,
+    "share straight": 0.3,
+    "spokes per picture": 2.0,
+    "rms from a line um, median": 7.4
+   },
+   "26 to 30": {
+    "per picture": 7.17,
+    "that stand out, per picture": 6.5,
+    "brightness over V, median": 0.79,
+    "brightness of those that stand out": 0.81,
+    "share straight": 0.51,
+    "spokes per picture": 2.0,
+    "rms from a line um, median": 6.0
+   },
+   "30 to 36": {
+    "per picture": 2.67,
+    "that stand out, per picture": 2.67,
+    "brightness over V, median": 0.85,
+    "brightness of those that stand out": 0.85,
+    "share straight": 0.56,
+    "spokes per picture": 1.17,
+    "rms from a line um, median": 4.4
+   },
+   "36 and more": {
+    "per picture": 0.33,
+    "that stand out, per picture": 0.33,
+    "brightness over V, median": 0.97,
+    "brightness of those that stand out": 0.97,
+    "share straight": 0.5,
+    "spokes per picture": 0.0,
+    "rms from a line um, median": 6.8
+   },
+   "all": {
+    "per picture": 63.33,
+    "bed brightness, median": 0.38,
+    "bed width um, median": 18.3
+   }
+  },
+  "thin ones drawn dimmer": {
+   "1.0 mm circle: vessels that stand out": {
+    "0.00 V dimmer": 13.0,
+    "0.05 V dimmer": 11.33,
+    "0.07 V dimmer": 10.67,
+    "0.10 V dimmer": 10.0,
+    "0.15 V dimmer": 9.17,
+    "0.20 V dimmer": 8.5
+   },
+   "1.2 mm circle: vessels that stand out": {
+    "0.00 V dimmer": 20.0,
+    "0.05 V dimmer": 18.0,
+    "0.07 V dimmer": 17.33,
+    "0.10 V dimmer": 16.17,
+    "0.15 V dimmer": 15.17,
+    "0.20 V dimmer": 14.5
+   }
+  }
+ },
+ "branches triton_3mm (6 eyes)": {
+  "1.0 mm circle": {
+   "under 18": {
+    "per picture": 22.67,
+    "that stand out, per picture": 0.67,
+    "brightness over V, median": 0.39,
+    "brightness of those that stand out": 0.57,
+    "share straight": 0.07,
+    "spokes per picture": 0.67,
+    "rms from a line um, median": 11.6
+   },
+   "18 to 22": {
+    "per picture": 20.17,
+    "that stand out, per picture": 5.5,
+    "brightness over V, median": 0.45,
+    "brightness of those that stand out": 0.69,
+    "share straight": 0.1,
+    "spokes per picture": 0.67,
+    "rms from a line um, median": 10.3
+   },
+   "22 to 26": {
+    "per picture": 8.33,
+    "that stand out, per picture": 5.33,
+    "brightness over V, median": 0.63,
+    "brightness of those that stand out": 0.76,
+    "share straight": 0.42,
+    "spokes per picture": 2.5,
+    "rms from a line um, median": 7.9
+   },
+   "26 to 30": {
+    "per picture": 4.17,
+    "that stand out, per picture": 4.0,
+    "brightness over V, median": 0.79,
+    "brightness of those that stand out": 0.8,
+    "share straight": 0.56,
+    "spokes per picture": 1.33,
+    "rms from a line um, median": 5.0
+   },
+   "30 to 36": {
+    "per picture": 0.83,
+    "that stand out, per picture": 0.83,
+    "brightness over V, median": 0.9,
+    "brightness of those that stand out": 0.9,
+    "share straight": 0.8,
+    "spokes per picture": 0.33,
+    "rms from a line um, median": 2.9
+   },
+   "36 and more": {
+    "per picture": 0.0,
+    "that stand out, per picture": 0.0,
+    "brightness over V, median": null,
+    "brightness of those that stand out": null,
+    "share straight": 0.0,
+    "spokes per picture": 0.0,
+    "rms from a line um, median": null
+   },
+   "all": {
+    "per picture": 56.17,
+    "bed brightness, median": 0.4,
+    "bed width um, median": 17.7
+   }
+  },
+  "1.2 mm circle": {
+   "under 18": {
+    "per picture": 26.83,
+    "that stand out, per picture": 0.0,
+    "brightness over V, median": 0.39,
+    "brightness of those that stand out": null,
+    "share straight": 0.11,
+    "spokes per picture": 0.83,
+    "rms from a line um, median": 11.5
+   },
+   "18 to 22": {
+    "per picture": 18.33,
+    "that stand out, per picture": 3.33,
+    "brightness over V, median": 0.46,
+    "brightness of those that stand out": 0.69,
+    "share straight": 0.09,
+    "spokes per picture": 1.17,
+    "rms from a line um, median": 11.4
+   },
+   "22 to 26": {
+    "per picture": 12.67,
+    "that stand out, per picture": 9.0,
+    "brightness over V, median": 0.66,
+    "brightness of those that stand out": 0.8,
+    "share straight": 0.33,
+    "spokes per picture": 2.83,
+    "rms from a line um, median": 6.8
+   },
+   "26 to 30": {
+    "per picture": 7.5,
+    "that stand out, per picture": 7.17,
+    "brightness over V, median": 0.85,
+    "brightness of those that stand out": 0.87,
+    "share straight": 0.53,
+    "spokes per picture": 1.83,
+    "rms from a line um, median": 5.1
+   },
+   "30 to 36": {
+    "per picture": 1.67,
+    "that stand out, per picture": 1.67,
+    "brightness over V, median": 0.92,
+    "brightness of those that stand out": 0.92,
+    "share straight": 0.6,
+    "spokes per picture": 0.83,
+    "rms from a line um, median": 4.4
+   },
+   "36 and more": {
+    "per picture": 0.33,
+    "that stand out, per picture": 0.33,
+    "brightness over V, median": 0.96,
+    "brightness of those that stand out": 0.96,
+    "share straight": 0.5,
+    "spokes per picture": 0.0,
+    "rms from a line um, median": 6.1
+   },
+   "all": {
+    "per picture": 67.33,
+    "bed brightness, median": 0.4,
+    "bed width um, median": 17.7
+   }
+  },
+  "thin ones drawn dimmer": {
+   "1.0 mm circle: vessels that stand out": {
+    "0.00 V dimmer": 16.33,
+    "0.05 V dimmer": 14.83,
+    "0.07 V dimmer": 14.17,
+    "0.10 V dimmer": 13.33,
+    "0.15 V dimmer": 12.0,
+    "0.20 V dimmer": 10.17
+   },
+   "1.2 mm circle: vessels that stand out": {
+    "0.00 V dimmer": 21.5,
+    "0.05 V dimmer": 19.5,
+    "0.07 V dimmer": 19.33,
+    "0.10 V dimmer": 18.33,
+    "0.15 V dimmer": 17.67,
+    "0.20 V dimmer": 16.67
+   }
+  }
+ }
+}

@@ -1,0 +1,878 @@
+{
+ "cases": [
+  {
+   "network": "tracing_0_3",
+   "device": "angiovue_3mm",
+   "seed": 1,
+   "form": "all (version 1)",
+   "pixels": 92416,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.7414123462057174,
+   "plateau_gain_mine": 1.7414123462057174,
+   "mean_grey": 42.14281076869806
+  },
+  {
+   "network": "tracing_0_3",
+   "device": "angiovue_3mm",
+   "seed": 1,
+   "form": "all (version 2)",
+   "pixels": 92416,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.7414123462057174,
+   "plateau_gain_mine": 1.7414123462057174,
+   "mean_grey": 42.14281076869806
+  },
+  {
+   "network": "tracing_0_3",
+   "device": "angiovue_3mm",
+   "seed": 1,
+   "form": "vl (version 2)",
+   "pixels": 92416,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.959925006433268,
+   "plateau_gain_mine": 1.959925006433268,
+   "mean_grey": 49.53920316828255
+  },
+  {
+   "network": "tracing_0_3",
+   "device": "angiovue_3mm",
+   "seed": 1,
+   "form": "all without speckle (version 1)",
+   "pixels": 92416,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.7414123462057174,
+   "plateau_gain_mine": 1.7414123462057174,
+   "mean_grey": 34.44879674515236
+  },
+  {
+   "network": "tracing_0_3",
+   "device": "angiovue_3mm",
+   "seed": 1,
+   "form": "vl without floor (version 2)",
+   "pixels": 92416,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.959925006433268,
+   "plateau_gain_mine": 1.959925006433268,
+   "mean_grey": 36.47558864265928
+  },
+  {
+   "network": "tracing_0_3",
+   "device": "angiovue_3mm",
+   "seed": 2,
+   "form": "all (version 1)",
+   "pixels": 92416,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.7414123462057174,
+   "plateau_gain_mine": 1.7414123462057174,
+   "mean_grey": 42.13176289819945
+  },
+  {
+   "network": "tracing_0_3",
+   "device": "angiovue_3mm",
+   "seed": 2,
+   "form": "all (version 2)",
+   "pixels": 92416,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.7414123462057174,
+   "plateau_gain_mine": 1.7414123462057174,
+   "mean_grey": 42.13176289819945
+  },
+  {
+   "network": "tracing_0_3",
+   "device": "angiovue_3mm",
+   "seed": 2,
+   "form": "vl (version 2)",
+   "pixels": 92416,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.959925006433268,
+   "plateau_gain_mine": 1.959925006433268,
+   "mean_grey": 49.51454293628809
+  },
+  {
+   "network": "tracing_0_3",
+   "device": "angiovue_3mm",
+   "seed": 2,
+   "form": "all without speckle (version 1)",
+   "pixels": 92416,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.7414123462057174,
+   "plateau_gain_mine": 1.7414123462057174,
+   "mean_grey": 34.4465568732687
+  },
+  {
+   "network": "tracing_0_3",
+   "device": "angiovue_3mm",
+   "seed": 2,
+   "form": "vl without floor (version 2)",
+   "pixels": 92416,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.959925006433268,
+   "plateau_gain_mine": 1.959925006433268,
+   "mean_grey": 36.44889413088643
+  },
+  {
+   "network": "tracing_0_3",
+   "device": "triton_3mm",
+   "seed": 1,
+   "form": "all (version 1)",
+   "pixels": 102400,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.4788519932764852,
+   "plateau_gain_mine": 1.4788519932764852,
+   "mean_grey": 67.62548828125
+  },
+  {
+   "network": "tracing_0_3",
+   "device": "triton_3mm",
+   "seed": 1,
+   "form": "all (version 2)",
+   "pixels": 102400,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.4788519932764852,
+   "plateau_gain_mine": 1.4788519932764852,
+   "mean_grey": 67.62548828125
+  },
+  {
+   "network": "tracing_0_3",
+   "device": "triton_3mm",
+   "seed": 1,
+   "form": "vl (version 2)",
+   "pixels": 102400,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.6415905054826263,
+   "plateau_gain_mine": 1.6415905054826263,
+   "mean_grey": 79.65255859375
+  },
+  {
+   "network": "tracing_0_3",
+   "device": "triton_3mm",
+   "seed": 1,
+   "form": "all without speckle (version 1)",
+   "pixels": 102400,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.4788519932764852,
+   "plateau_gain_mine": 1.4788519932764852,
+   "mean_grey": 82.446005859375
+  },
+  {
+   "network": "tracing_0_3",
+   "device": "triton_3mm",
+   "seed": 1,
+   "form": "vl without floor (version 2)",
+   "pixels": 102400,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.6415905054826263,
+   "plateau_gain_mine": 1.6415905054826263,
+   "mean_grey": 47.869248046875
+  },
+  {
+   "network": "tracing_0_3",
+   "device": "triton_3mm",
+   "seed": 2,
+   "form": "all (version 1)",
+   "pixels": 102400,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.4788519932764852,
+   "plateau_gain_mine": 1.4788519932764852,
+   "mean_grey": 68.6380078125
+  },
+  {
+   "network": "tracing_0_3",
+   "device": "triton_3mm",
+   "seed": 2,
+   "form": "all (version 2)",
+   "pixels": 102400,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.4788519932764852,
+   "plateau_gain_mine": 1.4788519932764852,
+   "mean_grey": 68.6380078125
+  },
+  {
+   "network": "tracing_0_3",
+   "device": "triton_3mm",
+   "seed": 2,
+   "form": "vl (version 2)",
+   "pixels": 102400,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.6415905054826263,
+   "plateau_gain_mine": 1.6415905054826263,
+   "mean_grey": 80.74869140625
+  },
+  {
+   "network": "tracing_0_3",
+   "device": "triton_3mm",
+   "seed": 2,
+   "form": "all without speckle (version 1)",
+   "pixels": 102400,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.4788519932764852,
+   "plateau_gain_mine": 1.4788519932764852,
+   "mean_grey": 82.502099609375
+  },
+  {
+   "network": "tracing_0_3",
+   "device": "triton_3mm",
+   "seed": 2,
+   "form": "vl without floor (version 2)",
+   "pixels": 102400,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.6415905054826263,
+   "plateau_gain_mine": 1.6415905054826263,
+   "mean_grey": 48.577080078125
+  },
+  {
+   "network": "tracing_0_3",
+   "device": "plex_3mm",
+   "seed": 1,
+   "form": "all (version 1)",
+   "pixels": 90000,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.4788519932764852,
+   "plateau_gain_mine": 1.4788519932764852,
+   "mean_grey": 32.79768888888889
+  },
+  {
+   "network": "tracing_0_3",
+   "device": "plex_3mm",
+   "seed": 1,
+   "form": "all (version 2)",
+   "pixels": 90000,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.4788519932764852,
+   "plateau_gain_mine": 1.4788519932764852,
+   "mean_grey": 32.79768888888889
+  },
+  {
+   "network": "tracing_0_3",
+   "device": "plex_3mm",
+   "seed": 1,
+   "form": "vl (version 2)",
+   "pixels": 90000,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.4220022825065577,
+   "plateau_gain_mine": 1.4220022825065577,
+   "mean_grey": 34.88693333333333
+  },
+  {
+   "network": "tracing_0_3",
+   "device": "plex_3mm",
+   "seed": 1,
+   "form": "all without speckle (version 1)",
+   "pixels": 90000,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.4788519932764852,
+   "plateau_gain_mine": 1.4788519932764852,
+   "mean_grey": 29.65758888888889
+  },
+  {
+   "network": "tracing_0_3",
+   "device": "plex_3mm",
+   "seed": 1,
+   "form": "vl without floor (version 2)",
+   "pixels": 90000,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.4220022825065577,
+   "plateau_gain_mine": 1.4220022825065577,
+   "mean_grey": 30.71657777777778
+  },
+  {
+   "network": "tracing_0_3",
+   "device": "plex_3mm",
+   "seed": 2,
+   "form": "all (version 1)",
+   "pixels": 90000,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.4788519932764852,
+   "plateau_gain_mine": 1.4788519932764852,
+   "mean_grey": 32.77534444444444
+  },
+  {
+   "network": "tracing_0_3",
+   "device": "plex_3mm",
+   "seed": 2,
+   "form": "all (version 2)",
+   "pixels": 90000,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.4788519932764852,
+   "plateau_gain_mine": 1.4788519932764852,
+   "mean_grey": 32.77534444444444
+  },
+  {
+   "network": "tracing_0_3",
+   "device": "plex_3mm",
+   "seed": 2,
+   "form": "vl (version 2)",
+   "pixels": 90000,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.4220022825065577,
+   "plateau_gain_mine": 1.4220022825065577,
+   "mean_grey": 34.882022222222226
+  },
+  {
+   "network": "tracing_0_3",
+   "device": "plex_3mm",
+   "seed": 2,
+   "form": "all without speckle (version 1)",
+   "pixels": 90000,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.4788519932764852,
+   "plateau_gain_mine": 1.4788519932764852,
+   "mean_grey": 29.655944444444444
+  },
+  {
+   "network": "tracing_0_3",
+   "device": "plex_3mm",
+   "seed": 2,
+   "form": "vl without floor (version 2)",
+   "pixels": 90000,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.4220022825065577,
+   "plateau_gain_mine": 1.4220022825065577,
+   "mean_grey": 30.718933333333332
+  },
+  {
+   "network": "6001_fovea3mm",
+   "device": "angiovue_3mm",
+   "seed": 1,
+   "form": "all (version 1)",
+   "pixels": 92416,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.7414123462057174,
+   "plateau_gain_mine": 1.7414123462057174,
+   "mean_grey": 73.7073125865651
+  },
+  {
+   "network": "6001_fovea3mm",
+   "device": "angiovue_3mm",
+   "seed": 1,
+   "form": "all (version 2)",
+   "pixels": 92416,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.7414123462057174,
+   "plateau_gain_mine": 1.7414123462057174,
+   "mean_grey": 73.7073125865651
+  },
+  {
+   "network": "6001_fovea3mm",
+   "device": "angiovue_3mm",
+   "seed": 1,
+   "form": "vl (version 2)",
+   "pixels": 92416,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.959925006433268,
+   "plateau_gain_mine": 1.959925006433268,
+   "mean_grey": 78.82498701523545
+  },
+  {
+   "network": "6001_fovea3mm",
+   "device": "angiovue_3mm",
+   "seed": 1,
+   "form": "all without speckle (version 1)",
+   "pixels": 92416,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.7414123462057174,
+   "plateau_gain_mine": 1.7414123462057174,
+   "mean_grey": 55.67217797783933
+  },
+  {
+   "network": "6001_fovea3mm",
+   "device": "angiovue_3mm",
+   "seed": 1,
+   "form": "vl without floor (version 2)",
+   "pixels": 92416,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.959925006433268,
+   "plateau_gain_mine": 1.959925006433268,
+   "mean_grey": 74.37567087950139
+  },
+  {
+   "network": "6001_fovea3mm",
+   "device": "triton_3mm",
+   "seed": 1,
+   "form": "all (version 1)",
+   "pixels": 102400,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.4788519932764852,
+   "plateau_gain_mine": 1.4788519932764852,
+   "mean_grey": 85.719267578125
+  },
+  {
+   "network": "6001_fovea3mm",
+   "device": "triton_3mm",
+   "seed": 1,
+   "form": "all (version 2)",
+   "pixels": 102400,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.4788519932764852,
+   "plateau_gain_mine": 1.4788519932764852,
+   "mean_grey": 85.719267578125
+  },
+  {
+   "network": "6001_fovea3mm",
+   "device": "triton_3mm",
+   "seed": 1,
+   "form": "vl (version 2)",
+   "pixels": 102400,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.6415905054826263,
+   "plateau_gain_mine": 1.6415905054826263,
+   "mean_grey": 87.691875
+  },
+  {
+   "network": "6001_fovea3mm",
+   "device": "triton_3mm",
+   "seed": 1,
+   "form": "all without speckle (version 1)",
+   "pixels": 102400,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.4788519932764852,
+   "plateau_gain_mine": 1.4788519932764852,
+   "mean_grey": 106.832177734375
+  },
+  {
+   "network": "6001_fovea3mm",
+   "device": "triton_3mm",
+   "seed": 1,
+   "form": "vl without floor (version 2)",
+   "pixels": 102400,
+   "pixels_that_differ": 0,
+   "largest_grey_difference": 0,
+   "largest_linear_difference_v": 0.0,
+   "plateau_gain_reference": 1.6415905054826263,
+   "plateau_gain_mine": 1.6415905054826263,
+   "mean_grey": 76.79392578125
+  }
+ ],
+ "checks": [
+  {
+   "name": "tracing_0_3 angiovue_3mm seed 1: all (version 1)",
+   "ok": true,
+   "detail": "0 of 92416 pixels differ, largest linear difference 0.00e+00 V, mean grey 42.1"
+  },
+  {
+   "name": "tracing_0_3 angiovue_3mm seed 1: all (version 2)",
+   "ok": true,
+   "detail": "0 of 92416 pixels differ, largest linear difference 0.00e+00 V, mean grey 42.1"
+  },
+  {
+   "name": "tracing_0_3 angiovue_3mm seed 1: vl (version 2)",
+   "ok": true,
+   "detail": "0 of 92416 pixels differ, largest linear difference 0.00e+00 V, mean grey 49.5"
+  },
+  {
+   "name": "tracing_0_3 angiovue_3mm seed 1: all without speckle (version 1)",
+   "ok": true,
+   "detail": "0 of 92416 pixels differ, largest linear difference 0.00e+00 V, mean grey 34.4"
+  },
+  {
+   "name": "tracing_0_3 angiovue_3mm seed 1: vl without floor (version 2)",
+   "ok": true,
+   "detail": "0 of 92416 pixels differ, largest linear difference 0.00e+00 V, mean grey 36.5"
+  },
+  {
+   "name": "tracing_0_3 angiovue_3mm seed 2: all (version 1)",
+   "ok": true,
+   "detail": "0 of 92416 pixels differ, largest linear difference 0.00e+00 V, mean grey 42.1"
+  },
+  {
+   "name": "tracing_0_3 angiovue_3mm seed 2: all (version 2)",
+   "ok": true,
+   "detail": "0 of 92416 pixels differ, largest linear difference 0.00e+00 V, mean grey 42.1"
+  },
+  {
+   "name": "tracing_0_3 angiovue_3mm seed 2: vl (version 2)",
+   "ok": true,
+   "detail": "0 of 92416 pixels differ, largest linear difference 0.00e+00 V, mean grey 49.5"
+  },
+  {
+   "name": "tracing_0_3 angiovue_3mm seed 2: all without speckle (version 1)",
+   "ok": true,
+   "detail": "0 of 92416 pixels differ, largest linear difference 0.00e+00 V, mean grey 34.4"
+  },
+  {
+   "name": "tracing_0_3 angiovue_3mm seed 2: vl without floor (version 2)",
+   "ok": true,
+   "detail": "0 of 92416 pixels differ, largest linear difference 0.00e+00 V, mean grey 36.4"
+  },
+  {
+   "name": "tracing_0_3 triton_3mm seed 1: all (version 1)",
+   "ok": true,
+   "detail": "0 of 102400 pixels differ, largest linear difference 0.00e+00 V, mean grey 67.6"
+  },
+  {
+   "name": "tracing_0_3 triton_3mm seed 1: all (version 2)",
+   "ok": true,
+   "detail": "0 of 102400 pixels differ, largest linear difference 0.00e+00 V, mean grey 67.6"
+  },
+  {
+   "name": "tracing_0_3 triton_3mm seed 1: vl (version 2)",
+   "ok": true,
+   "detail": "0 of 102400 pixels differ, largest linear difference 0.00e+00 V, mean grey 79.7"
+  },
+  {
+   "name": "tracing_0_3 triton_3mm seed 1: all without speckle (version 1)",
+   "ok": true,
+   "detail": "0 of 102400 pixels differ, largest linear difference 0.00e+00 V, mean grey 82.4"
+  },
+  {
+   "name": "tracing_0_3 triton_3mm seed 1: vl without floor (version 2)",
+   "ok": true,
+   "detail": "0 of 102400 pixels differ, largest linear difference 0.00e+00 V, mean grey 47.9"
+  },
+  {
+   "name": "tracing_0_3 triton_3mm seed 2: all (version 1)",
+   "ok": true,
+   "detail": "0 of 102400 pixels differ, largest linear difference 0.00e+00 V, mean grey 68.6"
+  },
+  {
+   "name": "tracing_0_3 triton_3mm seed 2: all (version 2)",
+   "ok": true,
+   "detail": "0 of 102400 pixels differ, largest linear difference 0.00e+00 V, mean grey 68.6"
+  },
+  {
+   "name": "tracing_0_3 triton_3mm seed 2: vl (version 2)",
+   "ok": true,
+   "detail": "0 of 102400 pixels differ, largest linear difference 0.00e+00 V, mean grey 80.7"
+  },
+  {
+   "name": "tracing_0_3 triton_3mm seed 2: all without speckle (version 1)",
+   "ok": true,
+   "detail": "0 of 102400 pixels differ, largest linear difference 0.00e+00 V, mean grey 82.5"
+  },
+  {
+   "name": "tracing_0_3 triton_3mm seed 2: vl without floor (version 2)",
+   "ok": true,
+   "detail": "0 of 102400 pixels differ, largest linear difference 0.00e+00 V, mean grey 48.6"
+  },
+  {
+   "name": "tracing_0_3 plex_3mm seed 1: all (version 1)",
+   "ok": true,
+   "detail": "0 of 90000 pixels differ, largest linear difference 0.00e+00 V, mean grey 32.8"
+  },
+  {
+   "name": "tracing_0_3 plex_3mm seed 1: all (version 2)",
+   "ok": true,
+   "detail": "0 of 90000 pixels differ, largest linear difference 0.00e+00 V, mean grey 32.8"
+  },
+  {
+   "name": "tracing_0_3 plex_3mm seed 1: vl (version 2)",
+   "ok": true,
+   "detail": "0 of 90000 pixels differ, largest linear difference 0.00e+00 V, mean grey 34.9"
+  },
+  {
+   "name": "tracing_0_3 plex_3mm seed 1: all without speckle (version 1)",
+   "ok": true,
+   "detail": "0 of 90000 pixels differ, largest linear difference 0.00e+00 V, mean grey 29.7"
+  },
+  {
+   "name": "tracing_0_3 plex_3mm seed 1: vl without floor (version 2)",
+   "ok": true,
+   "detail": "0 of 90000 pixels differ, largest linear difference 0.00e+00 V, mean grey 30.7"
+  },
+  {
+   "name": "tracing_0_3 plex_3mm seed 2: all (version 1)",
+   "ok": true,
+   "detail": "0 of 90000 pixels differ, largest linear difference 0.00e+00 V, mean grey 32.8"
+  },
+  {
+   "name": "tracing_0_3 plex_3mm seed 2: all (version 2)",
+   "ok": true,
+   "detail": "0 of 90000 pixels differ, largest linear difference 0.00e+00 V, mean grey 32.8"
+  },
+  {
+   "name": "tracing_0_3 plex_3mm seed 2: vl (version 2)",
+   "ok": true,
+   "detail": "0 of 90000 pixels differ, largest linear difference 0.00e+00 V, mean grey 34.9"
+  },
+  {
+   "name": "tracing_0_3 plex_3mm seed 2: all without speckle (version 1)",
+   "ok": true,
+   "detail": "0 of 90000 pixels differ, largest linear difference 0.00e+00 V, mean grey 29.7"
+  },
+  {
+   "name": "tracing_0_3 plex_3mm seed 2: vl without floor (version 2)",
+   "ok": true,
+   "detail": "0 of 90000 pixels differ, largest linear difference 0.00e+00 V, mean grey 30.7"
+  },
+  {
+   "name": "6001_fovea3mm angiovue_3mm seed 1: all (version 1)",
+   "ok": true,
+   "detail": "0 of 92416 pixels differ, largest linear difference 0.00e+00 V, mean grey 73.7"
+  },
+  {
+   "name": "6001_fovea3mm angiovue_3mm seed 1: all (version 2)",
+   "ok": true,
+   "detail": "0 of 92416 pixels differ, largest linear difference 0.00e+00 V, mean grey 73.7"
+  },
+  {
+   "name": "6001_fovea3mm angiovue_3mm seed 1: vl (version 2)",
+   "ok": true,
+   "detail": "0 of 92416 pixels differ, largest linear difference 0.00e+00 V, mean grey 78.8"
+  },
+  {
+   "name": "6001_fovea3mm angiovue_3mm seed 1: all without speckle (version 1)",
+   "ok": true,
+   "detail": "0 of 92416 pixels differ, largest linear difference 0.00e+00 V, mean grey 55.7"
+  },
+  {
+   "name": "6001_fovea3mm angiovue_3mm seed 1: vl without floor (version 2)",
+   "ok": true,
+   "detail": "0 of 92416 pixels differ, largest linear difference 0.00e+00 V, mean grey 74.4"
+  },
+  {
+   "name": "6001_fovea3mm triton_3mm seed 1: all (version 1)",
+   "ok": true,
+   "detail": "0 of 102400 pixels differ, largest linear difference 0.00e+00 V, mean grey 85.7"
+  },
+  {
+   "name": "6001_fovea3mm triton_3mm seed 1: all (version 2)",
+   "ok": true,
+   "detail": "0 of 102400 pixels differ, largest linear difference 0.00e+00 V, mean grey 85.7"
+  },
+  {
+   "name": "6001_fovea3mm triton_3mm seed 1: vl (version 2)",
+   "ok": true,
+   "detail": "0 of 102400 pixels differ, largest linear difference 0.00e+00 V, mean grey 87.7"
+  },
+  {
+   "name": "6001_fovea3mm triton_3mm seed 1: all without speckle (version 1)",
+   "ok": true,
+   "detail": "0 of 102400 pixels differ, largest linear difference 0.00e+00 V, mean grey 106.8"
+  },
+  {
+   "name": "6001_fovea3mm triton_3mm seed 1: vl without floor (version 2)",
+   "ok": true,
+   "detail": "0 of 102400 pixels differ, largest linear difference 0.00e+00 V, mean grey 76.8"
+  },
+  {
+   "name": "light rule with the numbers of i1 is i1",
+   "ok": true,
+   "detail": "largest difference of looks 0.0000, 0 pixels of the picture differ"
+  },
+  {
+   "name": "light rule with the numbers of d17 is d17",
+   "ok": true,
+   "detail": "largest difference of looks 0.0000, 0 pixels of the picture differ"
+  },
+  {
+   "name": "looks of a lumen summed over its cells, d17",
+   "ok": true,
+   "detail": "found 2.00, 2.30, 2.60, 3.80, 9.02; rule 2.00, 2.30, 2.60, 3.80, 9.00"
+  },
+  {
+   "name": "looks of a lumen summed over its cells, i1",
+   "ok": true,
+   "detail": "found 1.00, 1.30, 1.60, 2.80, 8.00; rule 1.00, 1.30, 1.60, 2.80, 8.00"
+  },
+  {
+   "name": "looks of a lumen summed over its cells, light",
+   "ok": true,
+   "detail": "found 2.12, 2.22, 2.34, 2.94, 6.40; rule 2.11, 2.21, 2.34, 2.95, 6.40"
+  },
+  {
+   "name": "unit V, Weibull 0.60, 8 looks, 0 / 11 / 18 um along depth",
+   "ok": true,
+   "detail": "1.960, 1.727, 1.557 (amendment: 1.96, 1.72, 1.56)"
+  },
+  {
+   "name": "a vessel of 40 and of 60 um read one V under a limit of 8 looks (D4 + D17)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "... and under a correlation of 18 um along depth (I2 + I1)",
+   "ok": true,
+   "detail": "1.001"
+  },
+  {
+   "name": "capillary over plateau, Weibull 0.60: D17's looks above I1's (amendment: 0.71 to 0.79 and 0.58 to 0.62 as gains)",
+   "ok": true,
+   "detail": "0.536 and 0.425 with the overlap law in (a 6.5 um lumen under B 0.32)"
+  },
+  {
+   "name": "the gains alone",
+   "ok": true,
+   "detail": "2.3 looks over 8: 0.714, 1.3 looks over 8: 0.574"
+  },
+  {
+   "name": "follow: a vessel of 40 um reads the unit V of the form",
+   "ok": true,
+   "detail": "0.993; 60 um: 1.077"
+  },
+  {
+   "name": "black point of the display",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the same scene, form and seed give the same picture",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a rule of looks painted later is the same array",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "unit_v": {
+  "weibull_0.60_8_looks_depth_0_11_18": [
+   1.959925006433268,
+   1.7274964836378728,
+   1.5565240864730414
+  ],
+  "lognormal_0.45_8": 1.7414123462057174,
+  "weibull_0.60_6_looks": 1.8363124068202754
+ },
+ "lone_vessels": {
+  "D4 + D17": {
+   "unit_v": 1.7414123462057174,
+   "capillary_6.5um_over_V": 0.5586682558059692,
+   "capillary_noise_free_signal": 0.7819499373435974,
+   "vessel_40um_over_V": 0.9987853765487671,
+   "vessel_60um_over_V": 1.0020685195922852,
+   "capillary_over_40um": 0.5593476525821877
+  },
+  "I2 + D17": {
+   "unit_v": 1.959925006433268,
+   "capillary_6.5um_over_V": 0.5345454812049866,
+   "capillary_noise_free_signal": 0.7819499373435974,
+   "vessel_40um_over_V": 0.997829794883728,
+   "vessel_60um_over_V": 1.0024611949920654,
+   "capillary_over_40um": 0.5357080776158567
+  },
+  "I2 + I1": {
+   "unit_v": 1.959925006433268,
+   "capillary_6.5um_over_V": 0.4217042922973633,
+   "capillary_noise_free_signal": 0.7819499373435974,
+   "vessel_40um_over_V": 0.9931387901306152,
+   "vessel_60um_over_V": 1.0024735927581787,
+   "capillary_over_40um": 0.42461768333699035
+  },
+  "I2 + I1, 11 um": {
+   "unit_v": 1.7274964836378728,
+   "capillary_6.5um_over_V": 0.4071144163608551,
+   "capillary_noise_free_signal": 0.7819499373435974,
+   "vessel_40um_over_V": 0.9852691888809204,
+   "vessel_60um_over_V": 0.9994767904281616,
+   "capillary_over_40um": 0.4132012052698615
+  },
+  "I2 + I1, 18 um": {
+   "unit_v": 1.5565240864730414,
+   "capillary_6.5um_over_V": 0.4238564074039459,
+   "capillary_noise_free_signal": 0.7819499373435974,
+   "vessel_40um_over_V": 0.9864345788955688,
+   "vessel_60um_over_V": 1.000929355621338,
+   "capillary_over_40um": 0.4296852690205809
+  },
+  "I2 + D17, 18 um": {
+   "unit_v": 1.5565240864730414,
+   "capillary_6.5um_over_V": 0.5614067912101746,
+   "capillary_noise_free_signal": 0.7819499373435974,
+   "vessel_40um_over_V": 0.9935914874076843,
+   "vessel_60um_over_V": 0.9946832656860352,
+   "capillary_over_40um": 0.5650277788459168
+  },
+  "light, follow": {
+   "unit_v": 1.8914045588832353,
+   "capillary_6.5um_over_V": 0.5644392967224121,
+   "capillary_noise_free_signal": 0.7819499373435974,
+   "vessel_40um_over_V": 0.9932120442390442,
+   "vessel_60um_over_V": 1.076995611190796,
+   "capillary_over_40um": 0.5682968707400854
+  },
+  "light, follow, tail 0.61": {
+   "unit_v": 1.885878326190342,
+   "capillary_6.5um_over_V": 0.6312815546989441,
+   "capillary_noise_free_signal": 0.7819499373435974,
+   "vessel_40um_over_V": 0.9931243062019348,
+   "vessel_60um_over_V": 1.073971152305603,
+   "capillary_over_40um": 0.6356521039276465
+  }
+ },
+ "gain_ratios_weibull_0.60": {
+  "2.3 looks over 8": 0.7135112337244156,
+  "1.3 looks over 8": 0.574109039752018
+ },
+ "mode": "full",
+ "seconds": 616.9,
+ "failed": []
+}

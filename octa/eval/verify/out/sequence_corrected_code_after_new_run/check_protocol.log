@@ -1,0 +1,165 @@
+ok   results.json is what the run records give now
+ok   results.md is the rendering of results.json
+ok   protocol.md is the template filled with results.json (643 values)
+ok   no placeholder is left in protocol.md
+ok   results_dev.json is what the records of the development mode give now
+ok   results_dev.md is the rendering of results_dev.json
+ok   splits.json is what datasets.py writes now
+ok   the 150 few-label records used the draws written in splits.json, with seed 100 + draw
+ok   the 184 records of the tables and the extra runs were scored on exactly the test part of splits.json
+ok   runs on all labels used seed 0
+ok   the 16 runs on simulated sets in runs/ carry their seed in their name, and all have 2,000 steps
+ok   no record of runs/ has the prefix of the development mode, and every record of runs_dev/ has it
+ok   the 35 records of the development mode were scored on exactly the training and validation parts of splits.json, and on no test image
+ok   no few-label run was made in the development mode
+ok   icon pixels with their margin as a share of the image
+ok   size of the labelled zone of the deep complex
+ok   parameters of the U-Net
+ok   parameters of the full-resolution network
+ok   parameter counts in code/README.md
+ok   the deep-complex U-Net trained twice
+ok   ... the second of the two with one thread, the first before threads were recorded (two)
+ok   ... 'about a quarter of the spread between the nine test images'
+ok   thresholds tried
+ok   tie rule
+ok   learning rates
+ok   training windows
+ok   simulated label fraction, giarratano
+ok   simulated label fraction, octa500_3m
+ok   simulated label fraction, rose1_svc
+ok   simulated label fraction, rose1_dvc
+ok   label fraction of the stroke label
+ok   the parts that the development mode scores on
+ok   ... which are the training and validation parts in one piece, the same for the two slabs of ROSE-1
+ok   ... their sizes against the test parts in section 6
+ok   ... and in section 9.4
+ok   ... and in section 9.4, development parts
+ok   ... the validation parts in section 9.4
+ok   steps of a run on a simulated set
+ok   ... the same in section 9.4
+ok   the null set: its curves
+ok   the null set: its strokes
+ok   the null set: one tag in the script, the queue, the tables and the protocol; pictures of 304 px at 9.87 um
+ok   the null set has a row on each of the four tests, each marked as a null set in its record
+ok   ... and few-label runs on Giarratano only, all 15
+ok   the null set: how long it took to make
+ok   the eight filter rows come from the joint search, and the eight rows of the search in two steps are kept
+ok   the joint search is at least as good on the training images as the search in two steps, in all eight rows
+ok   the best filter by training score is also the better one on the test part, on all four sets (no test image had to choose)
+ok   OCTA-500: both networks of the earlier simulator are below the filter 'by several times what another seed changes'
+ok   steps of the few-label runs
+ok   rates of the few-label runs
+ok   every few-label record has the steps, window and rate that section 7 gives
+ok   three draws for each k and every k up to 20 for every set
+ok   pilot of the learning rate, giarratano
+ok   ... scored on the validation part of giarratano, not on test images
+ok   pilot of the learning rate, octa500_3m
+ok   ... scored on the validation part of octa500_3m, not on test images
+ok   with one region every rate is below the untouched network on the validation part
+ok   one region of Giarratano
+ok   ... '500 steps go over it a thousand times'
+ok   pilot of the step counts
+ok   ... those six pilot runs were scored on the 50 test eyes, with windows of 96 px
+ok   ... 'two points per doubling with one image and one with five'
+ok   the first learning rate: nine runs, two draws for k up to 10, one for k = 20
+ok   the first full run
+ok   ... against the run of the tables
+ok   step time with two threads under load
+ok   the queue was started at 21:28, four more times that evening and at 00:20
+ok   the self-test after the restart: every check passed
+ok   ... and how many
+ok   one thread against two after the restart
+ok   the runs that the last queue left out are the ones named in runs/_not_run.json
+ok   the runs of the last queue used one thread
+ok   step time during the last queue
+ok   how long the last queue ran
+ok   ... and how many runs it left out
+ok   load while the last queue ran
+ok   memory of the last queue
+ok   ... which is below the 2 GB allowed
+ok   the bar of the development mode in section 8: the records of its own sets only
+ok   ... none of them was trained for the bar (saved networks and stored filter parameters)
+ok   ... and the further trainings of the bar's U-Nets
+ok   ... which have seeds 1 and 2
+ok   shared lines of Giarratano
+ok   ... their pixels
+ok   the rows of differences are 'U-Net, earlier simulator only' minus 'best filter'
+ok   'the differences are not noise between test images': the filter is better on most images of each set with mask labels
+ok   the earlier simulator does not beat the better filter in Dice on giarratano
+ok   the earlier simulator does not beat the better filter in Dice on rose1_svc
+ok   the earlier simulator does not beat the better filter in Dice on octa500_3m
+ok   ... but is ahead of both in clDice on OCTA-500
+ok   with the stroke label it is above both filters in Dice
+ok   ... and ahead of filters and of all labels in cl-F1@3 on ROSE-1 superficial
+ok   Giarratano: null set and earlier simulator are 'level' in Dice (within a point), the null set ahead in clDice and cl-F1@1, both below the filter
+ok   ... 'half a point of Dice'
+ok   section 9.1: on Giarratano the null set 'reaches the filter in clDice and passes it in cl-F1@1'
+ok   OCTA-500: the null set's network 'finds half of the labelled vessels'
+ok   OCTA-500 and ROSE-1 superficial: the earlier simulator is above the null set by more than ten points
+ok   ROSE-1 superficial: the null set's network 'leaves most real capillaries out' (it marks less than half of the labelled fraction)
+ok   ROSE-1 superficial: the quick null set of the check is the higher floor in Dice, and the earlier simulator does not clear it in cl-F1@3
+ok   ROSE-1 deep: the null set is above the earlier simulator in cl-F1@3
+ok   the null set of the tables is higher than the quick null set on Giarratano and OCTA-500 and lower on ROSE-1 superficial
+ok   the quick null set of the check: its size
+ok   null set, few labels: 'about a point with one, two and five regions and nothing from ten on'
+ok   the pair 'kreitner' minus 'nullcurves' on the same draws is in the tables (if not: report.py --pair kreitner nullcurves)
+ok   ... the earlier simulator minus the null set: positive in every draw at k = 1 and 2, in two of three at k = 5, nothing from ten on
+ok   ... 'uncertain by nearly its own amount': the spread over draws is more than half the difference at k = 1, 2 and 5
+ok   ... the null set's network is worse after one labelled region than before any, by more than the earlier simulator's
+ok   ... the quick null set of the check lost to scratch at every k, this one at none of k = 1, 2, 5
+ok   the bar of the development mode is complete for giarratano: best filter, null set, earlier simulator
+ok   ... and its best filter is the filter of the test tables (giarratano)
+ok   the bar of the development mode is complete for rose1_svc: best filter, null set, earlier simulator
+ok   ... and its best filter is the filter of the test tables (rose1_svc)
+ok   the bar of the development mode is complete for rose1_dvc: best filter, null set, earlier simulator
+ok   ... and its best filter is the filter of the test tables (rose1_dvc)
+ok   the bar of the development mode is complete for octa500_3m: best filter, null set, earlier simulator
+ok   ... and its best filter is the filter of the test tables (octa500_3m)
+ok   filter, null set and earlier simulator stand in the same order on development and test parts wherever two are more than a point apart (11 pairs)
+ok   Giarratano: 'the development part says the same': null set and earlier simulator within a point there, both with more than one seed, both below the filter
+ok   development parts: the null set's seeds differ more than the earlier simulator's wherever both have several (3 sets), by 'a point or so' at most
+ok   the all-label column of the development bar is the score that chose the threshold on the validation part
+ok   Giarratano: nothing from 10 regions on
+ok   Giarratano: from scratch between two and five regions reach the label-free network
+ok   spread between draws on Giarratano
+ok   OCTA-500: one labelled image against no label and all labels
+ok   ... 140 training images
+ok   ROSE-1 superficial: one labelled image against no label and all labels
+ok   ... 25 training images
+ok   OCTA-500: 'about one point up to k = 5 and nothing at k = 20'
+ok   ROSE-1 superficial: Dice lower in every draw from k = 5 on, not at k = 1 and 2
+ok   ROSE-1 superficial: the centre-line scores
+ok   deep complex: the from-scratch runs that did not converge
+ok   ... the same count in section 11
+ok   deep complex: the pre-trained runs
+ok   ... 'every run converges': none marks more than twice the labelled fraction
+ok   the two extra runs: 3,000 steps from scratch, 1,500 from the pre-trained weights, thresholds at 0.95
+ok   problem 6: the threshold is 0.05 exactly for the one-region draws whose region is the first (foveal) one of its scan
+ok   problem 3: the network of the earlier simulator marks more of the zone and scores higher in zone than the planned reference
+ok   problem 10: the saved weights all come from runs on simulated images alone
+ok   label fraction of the real training labels, giarratano
+ok   label fraction of the real training labels, octa500_3m
+ok   label fraction of the real training labels, rose1_svc
+ok   label fraction of the real training labels, rose1_dvc
+ok   ... and beside the stroke label
+ok   centre-line pixels per pixel
+ok   ... 'four tenths of the vessel length'
+ok   the icon of the instrument
+ok   ... lies inside the pixels that the loader takes out
+ok   gt is thick_gt or thin_gt in all 39 superficial images
+ok   centre lines inside the thick label
+ok   the deep-complex label
+ok   pixels of the zone within three pixels of a labelled line
+ok   ... of the whole zone
+ok   the scans of Giarratano
+ok   ... the regions without a neighbour, and the scans in the code
+ok   grey values of the OCTA-500 copy
+ok   the OCTA-500 copy holds one eye twice in its training part: 10333 and 10388
+ok   ... its two labels
+ok   ... the same number in section 9.1
+ok   the targets of the null set are the label fractions of the real training parts
+ok   the null set on disk is what code/make_null_set.py makes (first five pictures and labels)
+ok   ... its label fractions are within 0.005 of the targets, and its meta.json says what the script says
+ok   larger components on the deep complex
+ok   the earlier simulator's label at other covers
+164 checks passed, 0 failed

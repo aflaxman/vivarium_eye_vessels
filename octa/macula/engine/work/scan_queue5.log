@@ -1,0 +1,18 @@
+ref40_f0_tm1_nt eye 6001: 234 steps, 17 s; rows on 1.2 mm 25 (>=15: 18, >=20: 13, >=25: 11); supplying 9
+ref40_f0_tm1_nt eye 6002: 211 steps, 16 s; rows on 1.2 mm 34 (>=15: 19, >=20: 13, >=25: 9); supplying 15
+ref40_f0_tm1_nt eye 6003: 215 steps, 18 s; rows on 1.2 mm 32 (>=15: 18, >=20: 16, >=25: 12); supplying 13
+ref40_f0_tm1_nt eye 6004: 219 steps, 16 s; rows on 1.2 mm 29 (>=15: 18, >=20: 14, >=25: 10); supplying 12
+ref40_f0_tm1_nt eye 6005: 255 steps, 19 s; rows on 1.2 mm 32 (>=15: 22, >=20: 18, >=25: 11); supplying 17
+ref40_f0_tm1_nt eye 6006: 236 steps, 18 s; rows on 1.2 mm 38 (>=15: 23, >=20: 16, >=25: 13); supplying 13
+ref40_f0_tm1_nt eye 6007: 226 steps, 18 s; rows on 1.2 mm 33 (>=15: 18, >=20: 16, >=25: 12); supplying 13
+ref40_f0_tm1_nt eye 6008: 240 steps, 18 s; rows on 1.2 mm 36 (>=15: 22, >=20: 18, >=25: 12); supplying 11
+ref40_f0_tm1_nt: supplying 12.9; side branches per mm 5.45; orders dropped 1.28; rows on 0.6/0.8/1.0/1.2: 14.6/22.0/31.1/32.4; steps 230
+tthinneg_ref40 eye 6001: 234 steps, 18 s; rows on 1.2 mm 30 (>=15: 15, >=20: 11, >=25: 8); supplying 17
+tthinneg_ref40 eye 6002: 209 steps, 20 s; rows on 1.2 mm 28 (>=15: 15, >=20: 12, >=25: 9); supplying 17
+tthinneg_ref40 eye 6003: 218 steps, 22 s; rows on 1.2 mm 25 (>=15: 15, >=20: 12, >=25: 10); supplying 17
+tthinneg_ref40 eye 6004: 217 steps, 22 s; rows on 1.2 mm 29 (>=15: 19, >=20: 16, >=25: 12); supplying 17
+tthinneg_ref40 eye 6005: 256 steps, 21 s; rows on 1.2 mm 29 (>=15: 19, >=20: 14, >=25: 12); supplying 17
+tthinneg_ref40 eye 6006: 227 steps, 18 s; rows on 1.2 mm 36 (>=15: 14, >=20: 12, >=25: 11); supplying 12
+tthinneg_ref40 eye 6007: 225 steps, 19 s; rows on 1.2 mm 30 (>=15: 19, >=20: 14, >=25: 10); supplying 20
+tthinneg_ref40 eye 6008: 238 steps, 17 s; rows on 1.2 mm 33 (>=15: 18, >=20: 16, >=25: 14); supplying 16
+tthinneg_ref40: supplying 16.6; side branches per mm 5.66; orders dropped 1.19; rows on 0.6/0.8/1.0/1.2: 14.1/19.2/23.0/30.0; steps 228

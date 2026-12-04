@@ -1,0 +1,15 @@
+### Flow by the specification's solver and boundary conditions (the judge's flow_solve.py, case A; ring of 0.5 to 1.4 mm unless said)
+
+| quantity | real, or what is published | 6002 as specified | 6002 dissolve | 6003 as specified | 6003 dissolve | 6004 as specified | 6004 dissolve |
+|---|---|---|---|---|---|---|---|
+| F3 flow per capillary within 0.75 mm of the fovea (pL/s, mean per vessel between junctions) | 19.9 pL/s; tolerance +- 25 % | 11.0 | 15.9 | 21.1 | 28.6 | 11.3 | 18.1 |
+| F3 speed of red cells there (mm/s): mean; median | 1.18 to 1.49 mm/s (cycle means of five studies); tolerance 1.0 to 1.6 | 0.64; 0.36 | 0.94; 0.58 | 1.28; 0.76 | 1.52; 0.87 | 0.66; 0.35 | 0.96; 0.56 |
+| F4 SD over mean of capillary speed per vessel: superficial / intermediate / deep | 0.50 +- 0.056 measured (Bedggood and Metha 2012); at most 0.90 / 0.90 / 0.95 | 1.60 / 1.14 / 1.07 | 1.48 / 1.17 / 1.15 | 1.29 / 1.14 / 1.16 | 1.74 / 1.16 / 1.24 | 1.31 / 1.21 / 1.17 | 1.57 / 1.12 / 1.22 |
+| F5 share of the capillary length below a tenth of the mean speed of its bed: superficial / intermediate / deep | about 2 % of capillaries without red cells; at most 0.06 in each bed | 0.146 / 0.108 / 0.101 | 0.123 / 0.104 / 0.112 | 0.131 / 0.091 / 0.088 | 0.131 / 0.108 / 0.098 | 0.131 / 0.113 / 0.112 | 0.098 / 0.103 / 0.090 |
+| F6 speed in the deep bed over that in the two beds above | 0.7 +- 0.15 (Hwang 2023) | 0.66 | 0.97 | 0.50 | 1.07 | 0.63 | 1.19 |
+| F7 pressure the solve needs at the arterial roots (mmHg, weighted by inflow): mean; highest | order of 5 to 15 mmHg from arteriole to venule, no measurement in man; reported, with the highest | 76.4; 719 | 67.2; 135 | 93.6; 840 | 84.3; 242 | 77.2; 663 | 61.9; 107 |
+| pressure the arterial tree has there (mmHg, weighted by inflow); share of the roots whose tree pressure lies below the solved one | the tree should have what the beds need | 47.5; 0.61 | 50.5; 0.93 | 41.9; 0.95 | 46.5; 1.00 | 47.7; 0.52 | 50.5; 0.74 |
+| F7 pressure from an arterial root to the nearest venous root (mmHg, weighted by inflow): as solved; what the trees leave there | order of 5 to 15 mmHg from arteriole to venule, no measurement in man; reported, with the highest | 45.6; 16.7 | 40.2; 23.4 | 58.8; 7.1 | 54.1; 16.2 | 48.0; 18.5 | 35.8; 24.4 |
+| F8 share of venous roots that give blood to the beds | 0; at most 0.01 | 0.046 | 0.000 | 0.031 | 0.009 | 0.059 | 0.000 |
+| could it be solved: share of the length that is not drawn without a pressure; arterial / venous roots per mm2 of what is saved | 0 | 0.0000; 32.1 / 31.9 | 0.0000; 4.8 / 5.6 | 0.0000; 37.0 / 31.2 | 0.0000; 5.0 / 8.1 | 0.0000; 32.1 / 31.9 | 0.0000; 4.5 / 7.7 |
+| way of the blood through vessels that are not drawn, from the drawn artery it leaves to the drawn vein it enters (mm, by share of the blood): median / 95th percentile / longest way that carries a millionth of the inflow | no measurement of a whole way in hand; for scale: 447 um (178 to 817) from the feeding arteriole wider than 8 um to a capillary at the zone (Neriyanuri 2023b) | 0.54 / 1.35 / 5.69 | 0.93 / 1.63 / 5.47 | 0.53 / 1.33 / 5.26 | 0.89 / 1.65 / 7.14 | 0.58 / 1.35 / 4.93 | 0.89 / 1.61 / 6.99 |

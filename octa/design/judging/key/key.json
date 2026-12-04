@@ -1,0 +1,1349 @@
+{
+ "what": "Key of the blind panel of the capillary designs. Raters must not see this file or anything else outside the tiles folder.",
+ "tiles": [
+  {
+   "tile": "tile_001.png",
+   "real_or_simulated": "simulated",
+   "source": "stand-in network (control)",
+   "design": "standin",
+   "eye": "seed 2001",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "plex_3mm",
+   "slab": "superficial",
+   "device": "Zeiss",
+   "instrument_seed": 201,
+   "field_centre_mm": [
+    0.053,
+    0.044
+   ],
+   "fovea_in_picture_mm": [
+    -0.053,
+    -0.044
+   ],
+   "display_factor": 1.0526315789473684,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_002.png",
+   "real_or_simulated": "real",
+   "source": "OCTAGON (healthy, 3 x 3 mm)",
+   "design": null,
+   "eye": "OCTAGON health_labeled/60-69/2/right eye",
+   "instrument": "Topcon DRI OCT Triton",
+   "preset": null,
+   "slab": "deep",
+   "device": "Topcon",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    -0.073,
+    -0.238
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_003.png",
+   "real_or_simulated": "simulated",
+   "source": "network of a design",
+   "design": "units",
+   "eye": "seed 57",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "triton_3mm",
+   "slab": "superficial",
+   "device": "Topcon",
+   "instrument_seed": 102,
+   "field_centre_mm": [
+    0.008,
+    -0.081
+   ],
+   "fovea_in_picture_mm": [
+    -0.008,
+    0.081
+   ],
+   "display_factor": 1.0727272727272728,
+   "jpeg_step_applied_here": true
+  },
+  {
+   "tile": "tile_004.png",
+   "real_or_simulated": "real",
+   "source": "AROMA (3 x 3 mm, graded Good)",
+   "design": null,
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_4, right eye",
+   "instrument": "Zeiss PLEX Elite 9000 (ARI export)",
+   "preset": null,
+   "slab": "deep",
+   "device": "Zeiss",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    0.04,
+    0.064
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_005.png",
+   "real_or_simulated": "simulated",
+   "source": "stand-in network (control)",
+   "design": "standin",
+   "eye": "seed 2003",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "plex_3mm",
+   "slab": "deep",
+   "device": "Zeiss",
+   "instrument_seed": 203,
+   "field_centre_mm": [
+    0.013,
+    -0.07
+   ],
+   "fovea_in_picture_mm": [
+    -0.013,
+    0.07
+   ],
+   "display_factor": 1.1504366812226947,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_006.png",
+   "real_or_simulated": "real",
+   "source": "OCTAGON (healthy, 3 x 3 mm)",
+   "design": null,
+   "eye": "OCTAGON health_labeled/60-69/1/right eye",
+   "instrument": "Topcon DRI OCT Triton",
+   "preset": null,
+   "slab": "deep",
+   "device": "Topcon",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    0.008,
+    0.065
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_007.png",
+   "real_or_simulated": "real",
+   "source": "AROMA (3 x 3 mm, graded Good)",
+   "design": null,
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_3, right eye",
+   "instrument": "Zeiss PLEX Elite 9000 (ARI export)",
+   "preset": null,
+   "slab": "superficial",
+   "device": "Zeiss",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    0.171,
+    0.024
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_008.png",
+   "real_or_simulated": "real",
+   "source": "OCTAGON (healthy, 3 x 3 mm)",
+   "design": null,
+   "eye": "OCTAGON health_labeled/40-49/1/right eye",
+   "instrument": "Topcon DRI OCT Triton",
+   "preset": null,
+   "slab": "deep",
+   "device": "Topcon",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    -0.031,
+    -0.078
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_009.png",
+   "real_or_simulated": "real",
+   "source": "AROMA (3 x 3 mm, graded Good)",
+   "design": null,
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_7, right eye",
+   "instrument": "Zeiss PLEX Elite 9000 (ARI export)",
+   "preset": null,
+   "slab": "deep",
+   "device": "Zeiss",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    0.087,
+    -0.069
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_010.png",
+   "real_or_simulated": "real",
+   "source": "AROMA (3 x 3 mm, graded Good)",
+   "design": null,
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_5, right eye",
+   "instrument": "Zeiss PLEX Elite 9000 (ARI export)",
+   "preset": null,
+   "slab": "deep",
+   "device": "Zeiss",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    -0.069,
+    -0.114
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_011.png",
+   "real_or_simulated": "real",
+   "source": "AROMA (3 x 3 mm, graded Good)",
+   "design": null,
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_9, right eye",
+   "instrument": "Zeiss PLEX Elite 9000 (ARI export)",
+   "preset": null,
+   "slab": "superficial",
+   "device": "Zeiss",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    0.074,
+    0.024
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_012.png",
+   "real_or_simulated": "real",
+   "source": "AROMA (3 x 3 mm, graded Good)",
+   "design": null,
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_7, right eye",
+   "instrument": "Zeiss PLEX Elite 9000 (ARI export)",
+   "preset": null,
+   "slab": "superficial",
+   "device": "Zeiss",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    0.087,
+    -0.069
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_013.png",
+   "real_or_simulated": "real",
+   "source": "AROMA (3 x 3 mm, graded Good)",
+   "design": null,
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_2, right eye",
+   "instrument": "Zeiss PLEX Elite 9000 (ARI export)",
+   "preset": null,
+   "slab": "deep",
+   "device": "Zeiss",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    -0.018,
+    -0.009
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_014.png",
+   "real_or_simulated": "simulated",
+   "source": "stand-in network (control)",
+   "design": "standin",
+   "eye": "seed 2003",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "plex_3mm",
+   "slab": "superficial",
+   "device": "Zeiss",
+   "instrument_seed": 203,
+   "field_centre_mm": [
+    0.013,
+    -0.07
+   ],
+   "fovea_in_picture_mm": [
+    -0.013,
+    0.07
+   ],
+   "display_factor": 1.0526315789473684,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_015.png",
+   "real_or_simulated": "real",
+   "source": "OCTAGON (healthy, 3 x 3 mm)",
+   "design": null,
+   "eye": "OCTAGON health_labeled/10-19/3/right eye",
+   "instrument": "Topcon DRI OCT Triton",
+   "preset": null,
+   "slab": "superficial",
+   "device": "Topcon",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    -0.046,
+    0.023
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_016.png",
+   "real_or_simulated": "simulated",
+   "source": "network of a design",
+   "design": "growth",
+   "eye": "seed 2001",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "plex_3mm",
+   "slab": "deep",
+   "device": "Zeiss",
+   "instrument_seed": 201,
+   "field_centre_mm": [
+    0.053,
+    0.044
+   ],
+   "fovea_in_picture_mm": [
+    -0.053,
+    -0.044
+   ],
+   "display_factor": 1.1504366812226947,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_017.png",
+   "real_or_simulated": "real",
+   "source": "AROMA (3 x 3 mm, graded Good)",
+   "design": null,
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_8, right eye",
+   "instrument": "Zeiss PLEX Elite 9000 (ARI export)",
+   "preset": null,
+   "slab": "superficial",
+   "device": "Zeiss",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    -0.098,
+    -0.087
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_018.png",
+   "real_or_simulated": "real",
+   "source": "OCTAGON (healthy, 3 x 3 mm)",
+   "design": null,
+   "eye": "OCTAGON health_labeled/60-69/1/right eye",
+   "instrument": "Topcon DRI OCT Triton",
+   "preset": null,
+   "slab": "superficial",
+   "device": "Topcon",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    0.008,
+    0.065
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_019.png",
+   "real_or_simulated": "simulated",
+   "source": "network of a design",
+   "design": "mesh",
+   "eye": "seed 57",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "triton_3mm",
+   "slab": "superficial",
+   "device": "Topcon",
+   "instrument_seed": 102,
+   "field_centre_mm": [
+    0.008,
+    -0.081
+   ],
+   "fovea_in_picture_mm": [
+    -0.008,
+    0.081
+   ],
+   "display_factor": 1.0727272727272728,
+   "jpeg_step_applied_here": true
+  },
+  {
+   "tile": "tile_020.png",
+   "real_or_simulated": "real",
+   "source": "OCTAGON (healthy, 3 x 3 mm)",
+   "design": null,
+   "eye": "OCTAGON health_labeled/40-49/2/right eye",
+   "instrument": "Topcon DRI OCT Triton",
+   "preset": null,
+   "slab": "superficial",
+   "device": "Topcon",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    -0.01,
+    0.157
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_021.png",
+   "real_or_simulated": "simulated",
+   "source": "network of a design",
+   "design": "units",
+   "eye": "seed 2001",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "triton_3mm",
+   "slab": "superficial",
+   "device": "Topcon",
+   "instrument_seed": 101,
+   "field_centre_mm": [
+    -0.022,
+    -0.118
+   ],
+   "fovea_in_picture_mm": [
+    0.022,
+    0.118
+   ],
+   "display_factor": 1.0727272727272728,
+   "jpeg_step_applied_here": true
+  },
+  {
+   "tile": "tile_022.png",
+   "real_or_simulated": "simulated",
+   "source": "network of a design",
+   "design": "growth",
+   "eye": "seed 57",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "triton_3mm",
+   "slab": "superficial",
+   "device": "Topcon",
+   "instrument_seed": 102,
+   "field_centre_mm": [
+    0.008,
+    -0.081
+   ],
+   "fovea_in_picture_mm": [
+    -0.008,
+    0.081
+   ],
+   "display_factor": 1.0727272727272728,
+   "jpeg_step_applied_here": true
+  },
+  {
+   "tile": "tile_023.png",
+   "real_or_simulated": "simulated",
+   "source": "network of a design",
+   "design": "units",
+   "eye": "seed 2001",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "triton_3mm",
+   "slab": "deep",
+   "device": "Topcon",
+   "instrument_seed": 101,
+   "field_centre_mm": [
+    -0.022,
+    -0.118
+   ],
+   "fovea_in_picture_mm": [
+    0.022,
+    0.118
+   ],
+   "display_factor": 1.8135593220338984,
+   "jpeg_step_applied_here": true
+  },
+  {
+   "tile": "tile_024.png",
+   "real_or_simulated": "real",
+   "source": "AROMA (3 x 3 mm, graded Good)",
+   "design": null,
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_6, right eye",
+   "instrument": "Zeiss PLEX Elite 9000 (ARI export)",
+   "preset": null,
+   "slab": "deep",
+   "device": "Zeiss",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    0.082,
+    -0.016
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_025.png",
+   "real_or_simulated": "real",
+   "source": "OCTAGON (healthy, 3 x 3 mm)",
+   "design": null,
+   "eye": "OCTAGON health_labeled/60-69/2/right eye",
+   "instrument": "Topcon DRI OCT Triton",
+   "preset": null,
+   "slab": "superficial",
+   "device": "Topcon",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    -0.073,
+    -0.238
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_026.png",
+   "real_or_simulated": "simulated",
+   "source": "stand-in network (control)",
+   "design": "standin",
+   "eye": "seed 2003",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "triton_3mm",
+   "slab": "superficial",
+   "device": "Topcon",
+   "instrument_seed": 103,
+   "field_centre_mm": [
+    0.168,
+    0.062
+   ],
+   "fovea_in_picture_mm": [
+    -0.168,
+    -0.062
+   ],
+   "display_factor": 1.0727272727272728,
+   "jpeg_step_applied_here": true
+  },
+  {
+   "tile": "tile_027.png",
+   "real_or_simulated": "simulated",
+   "source": "network of a design",
+   "design": "growth",
+   "eye": "seed 2001",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "triton_3mm",
+   "slab": "deep",
+   "device": "Topcon",
+   "instrument_seed": 101,
+   "field_centre_mm": [
+    -0.022,
+    -0.118
+   ],
+   "fovea_in_picture_mm": [
+    0.022,
+    0.118
+   ],
+   "display_factor": 1.8135593220338984,
+   "jpeg_step_applied_here": true
+  },
+  {
+   "tile": "tile_028.png",
+   "real_or_simulated": "simulated",
+   "source": "network of a design",
+   "design": "units",
+   "eye": "seed 2001",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "plex_3mm",
+   "slab": "superficial",
+   "device": "Zeiss",
+   "instrument_seed": 201,
+   "field_centre_mm": [
+    0.053,
+    0.044
+   ],
+   "fovea_in_picture_mm": [
+    -0.053,
+    -0.044
+   ],
+   "display_factor": 1.0526315789473684,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_029.png",
+   "real_or_simulated": "simulated",
+   "source": "network of a design",
+   "design": "mesh",
+   "eye": "seed 57",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "triton_3mm",
+   "slab": "deep",
+   "device": "Topcon",
+   "instrument_seed": 102,
+   "field_centre_mm": [
+    0.008,
+    -0.081
+   ],
+   "fovea_in_picture_mm": [
+    -0.008,
+    0.081
+   ],
+   "display_factor": 1.8135593220338984,
+   "jpeg_step_applied_here": true
+  },
+  {
+   "tile": "tile_030.png",
+   "real_or_simulated": "real",
+   "source": "AROMA (3 x 3 mm, graded Good)",
+   "design": null,
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_3, right eye",
+   "instrument": "Zeiss PLEX Elite 9000 (ARI export)",
+   "preset": null,
+   "slab": "deep",
+   "device": "Zeiss",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    0.171,
+    0.024
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_031.png",
+   "real_or_simulated": "real",
+   "source": "AROMA (3 x 3 mm, graded Good)",
+   "design": null,
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_4, right eye",
+   "instrument": "Zeiss PLEX Elite 9000 (ARI export)",
+   "preset": null,
+   "slab": "superficial",
+   "device": "Zeiss",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    0.04,
+    0.064
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_032.png",
+   "real_or_simulated": "real",
+   "source": "AROMA (3 x 3 mm, graded Good)",
+   "design": null,
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_6, right eye",
+   "instrument": "Zeiss PLEX Elite 9000 (ARI export)",
+   "preset": null,
+   "slab": "superficial",
+   "device": "Zeiss",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    0.082,
+    -0.016
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_033.png",
+   "real_or_simulated": "simulated",
+   "source": "network of a design",
+   "design": "mesh",
+   "eye": "seed 2001",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "plex_3mm",
+   "slab": "superficial",
+   "device": "Zeiss",
+   "instrument_seed": 201,
+   "field_centre_mm": [
+    0.053,
+    0.044
+   ],
+   "fovea_in_picture_mm": [
+    -0.053,
+    -0.044
+   ],
+   "display_factor": 1.0526315789473684,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_034.png",
+   "real_or_simulated": "real",
+   "source": "OCTAGON (healthy, 3 x 3 mm)",
+   "design": null,
+   "eye": "OCTAGON health_labeled/20-29/3/right eye",
+   "instrument": "Topcon DRI OCT Triton",
+   "preset": null,
+   "slab": "superficial",
+   "device": "Topcon",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    -0.087,
+    0.042
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_035.png",
+   "real_or_simulated": "simulated",
+   "source": "network of a design",
+   "design": "mesh",
+   "eye": "seed 2001",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "plex_3mm",
+   "slab": "deep",
+   "device": "Zeiss",
+   "instrument_seed": 201,
+   "field_centre_mm": [
+    0.053,
+    0.044
+   ],
+   "fovea_in_picture_mm": [
+    -0.053,
+    -0.044
+   ],
+   "display_factor": 1.1504366812226947,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_036.png",
+   "real_or_simulated": "real",
+   "source": "OCTAGON (healthy, 3 x 3 mm)",
+   "design": null,
+   "eye": "OCTAGON health_labeled/30-39/3/right eye",
+   "instrument": "Topcon DRI OCT Triton",
+   "preset": null,
+   "slab": "deep",
+   "device": "Topcon",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    -0.081,
+    0.061
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_037.png",
+   "real_or_simulated": "simulated",
+   "source": "stand-in network (control)",
+   "design": "standin",
+   "eye": "seed 2001",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "triton_3mm",
+   "slab": "superficial",
+   "device": "Topcon",
+   "instrument_seed": 101,
+   "field_centre_mm": [
+    -0.022,
+    -0.118
+   ],
+   "fovea_in_picture_mm": [
+    0.022,
+    0.118
+   ],
+   "display_factor": 1.0727272727272728,
+   "jpeg_step_applied_here": true
+  },
+  {
+   "tile": "tile_038.png",
+   "real_or_simulated": "simulated",
+   "source": "network of a design",
+   "design": "growth",
+   "eye": "seed 57",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "triton_3mm",
+   "slab": "deep",
+   "device": "Topcon",
+   "instrument_seed": 102,
+   "field_centre_mm": [
+    0.008,
+    -0.081
+   ],
+   "fovea_in_picture_mm": [
+    -0.008,
+    0.081
+   ],
+   "display_factor": 1.8135593220338984,
+   "jpeg_step_applied_here": true
+  },
+  {
+   "tile": "tile_039.png",
+   "real_or_simulated": "real",
+   "source": "OCTAGON (healthy, 3 x 3 mm)",
+   "design": null,
+   "eye": "OCTAGON health_labeled/20-29/2/right eye",
+   "instrument": "Topcon DRI OCT Triton",
+   "preset": null,
+   "slab": "superficial",
+   "device": "Topcon",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    -0.047,
+    0.049
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_040.png",
+   "real_or_simulated": "simulated",
+   "source": "network of a design",
+   "design": "growth",
+   "eye": "seed 57",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "plex_3mm",
+   "slab": "deep",
+   "device": "Zeiss",
+   "instrument_seed": 202,
+   "field_centre_mm": [
+    0.037,
+    0.015
+   ],
+   "fovea_in_picture_mm": [
+    -0.037,
+    -0.015
+   ],
+   "display_factor": 1.1504366812226947,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_041.png",
+   "real_or_simulated": "simulated",
+   "source": "stand-in network (control)",
+   "design": "standin",
+   "eye": "seed 2001",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "plex_3mm",
+   "slab": "deep",
+   "device": "Zeiss",
+   "instrument_seed": 201,
+   "field_centre_mm": [
+    0.053,
+    0.044
+   ],
+   "fovea_in_picture_mm": [
+    -0.053,
+    -0.044
+   ],
+   "display_factor": 1.1504366812226947,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_042.png",
+   "real_or_simulated": "simulated",
+   "source": "stand-in network (control)",
+   "design": "standin",
+   "eye": "seed 2003",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "triton_3mm",
+   "slab": "deep",
+   "device": "Topcon",
+   "instrument_seed": 103,
+   "field_centre_mm": [
+    0.168,
+    0.062
+   ],
+   "fovea_in_picture_mm": [
+    -0.168,
+    -0.062
+   ],
+   "display_factor": 1.8135593220338984,
+   "jpeg_step_applied_here": true
+  },
+  {
+   "tile": "tile_043.png",
+   "real_or_simulated": "real",
+   "source": "OCTAGON (healthy, 3 x 3 mm)",
+   "design": null,
+   "eye": "OCTAGON health_labeled/20-29/3/right eye",
+   "instrument": "Topcon DRI OCT Triton",
+   "preset": null,
+   "slab": "deep",
+   "device": "Topcon",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    -0.087,
+    0.042
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_044.png",
+   "real_or_simulated": "simulated",
+   "source": "network of a design",
+   "design": "growth",
+   "eye": "seed 2001",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "triton_3mm",
+   "slab": "superficial",
+   "device": "Topcon",
+   "instrument_seed": 101,
+   "field_centre_mm": [
+    -0.022,
+    -0.118
+   ],
+   "fovea_in_picture_mm": [
+    0.022,
+    0.118
+   ],
+   "display_factor": 1.0727272727272728,
+   "jpeg_step_applied_here": true
+  },
+  {
+   "tile": "tile_045.png",
+   "real_or_simulated": "simulated",
+   "source": "network of a design",
+   "design": "units",
+   "eye": "seed 2001",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "plex_3mm",
+   "slab": "deep",
+   "device": "Zeiss",
+   "instrument_seed": 201,
+   "field_centre_mm": [
+    0.053,
+    0.044
+   ],
+   "fovea_in_picture_mm": [
+    -0.053,
+    -0.044
+   ],
+   "display_factor": 1.1504366812226947,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_046.png",
+   "real_or_simulated": "simulated",
+   "source": "network of a design",
+   "design": "growth",
+   "eye": "seed 2001",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "plex_3mm",
+   "slab": "superficial",
+   "device": "Zeiss",
+   "instrument_seed": 201,
+   "field_centre_mm": [
+    0.053,
+    0.044
+   ],
+   "fovea_in_picture_mm": [
+    -0.053,
+    -0.044
+   ],
+   "display_factor": 1.0526315789473684,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_047.png",
+   "real_or_simulated": "simulated",
+   "source": "network of a design",
+   "design": "units",
+   "eye": "seed 57",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "plex_3mm",
+   "slab": "superficial",
+   "device": "Zeiss",
+   "instrument_seed": 202,
+   "field_centre_mm": [
+    0.037,
+    0.015
+   ],
+   "fovea_in_picture_mm": [
+    -0.037,
+    -0.015
+   ],
+   "display_factor": 1.0526315789473684,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_048.png",
+   "real_or_simulated": "simulated",
+   "source": "network of a design",
+   "design": "mesh",
+   "eye": "seed 57",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "plex_3mm",
+   "slab": "superficial",
+   "device": "Zeiss",
+   "instrument_seed": 202,
+   "field_centre_mm": [
+    0.037,
+    0.015
+   ],
+   "fovea_in_picture_mm": [
+    -0.037,
+    -0.015
+   ],
+   "display_factor": 1.0526315789473684,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_049.png",
+   "real_or_simulated": "real",
+   "source": "OCTAGON (healthy, 3 x 3 mm)",
+   "design": null,
+   "eye": "OCTAGON health_labeled/20-29/2/right eye",
+   "instrument": "Topcon DRI OCT Triton",
+   "preset": null,
+   "slab": "deep",
+   "device": "Topcon",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    -0.047,
+    0.049
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_050.png",
+   "real_or_simulated": "simulated",
+   "source": "network of a design",
+   "design": "mesh",
+   "eye": "seed 57",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "plex_3mm",
+   "slab": "deep",
+   "device": "Zeiss",
+   "instrument_seed": 202,
+   "field_centre_mm": [
+    0.037,
+    0.015
+   ],
+   "fovea_in_picture_mm": [
+    -0.037,
+    -0.015
+   ],
+   "display_factor": 1.1504366812226947,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_051.png",
+   "real_or_simulated": "simulated",
+   "source": "network of a design",
+   "design": "units",
+   "eye": "seed 57",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "plex_3mm",
+   "slab": "deep",
+   "device": "Zeiss",
+   "instrument_seed": 202,
+   "field_centre_mm": [
+    0.037,
+    0.015
+   ],
+   "fovea_in_picture_mm": [
+    -0.037,
+    -0.015
+   ],
+   "display_factor": 1.1504366812226947,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_052.png",
+   "real_or_simulated": "real",
+   "source": "OCTAGON (healthy, 3 x 3 mm)",
+   "design": null,
+   "eye": "OCTAGON health_labeled/40-49/1/right eye",
+   "instrument": "Topcon DRI OCT Triton",
+   "preset": null,
+   "slab": "superficial",
+   "device": "Topcon",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    -0.031,
+    -0.078
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_053.png",
+   "real_or_simulated": "simulated",
+   "source": "network of a design",
+   "design": "units",
+   "eye": "seed 57",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "triton_3mm",
+   "slab": "deep",
+   "device": "Topcon",
+   "instrument_seed": 102,
+   "field_centre_mm": [
+    0.008,
+    -0.081
+   ],
+   "fovea_in_picture_mm": [
+    -0.008,
+    0.081
+   ],
+   "display_factor": 1.8135593220338984,
+   "jpeg_step_applied_here": true
+  },
+  {
+   "tile": "tile_054.png",
+   "real_or_simulated": "real",
+   "source": "AROMA (3 x 3 mm, graded Good)",
+   "design": null,
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_9, right eye",
+   "instrument": "Zeiss PLEX Elite 9000 (ARI export)",
+   "preset": null,
+   "slab": "deep",
+   "device": "Zeiss",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    0.074,
+    0.024
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_055.png",
+   "real_or_simulated": "real",
+   "source": "AROMA (3 x 3 mm, graded Good)",
+   "design": null,
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_5, right eye",
+   "instrument": "Zeiss PLEX Elite 9000 (ARI export)",
+   "preset": null,
+   "slab": "superficial",
+   "device": "Zeiss",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    -0.069,
+    -0.114
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_056.png",
+   "real_or_simulated": "simulated",
+   "source": "network of a design",
+   "design": "growth",
+   "eye": "seed 57",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "plex_3mm",
+   "slab": "superficial",
+   "device": "Zeiss",
+   "instrument_seed": 202,
+   "field_centre_mm": [
+    0.037,
+    0.015
+   ],
+   "fovea_in_picture_mm": [
+    -0.037,
+    -0.015
+   ],
+   "display_factor": 1.0526315789473684,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_057.png",
+   "real_or_simulated": "simulated",
+   "source": "network of a design",
+   "design": "mesh",
+   "eye": "seed 2001",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "triton_3mm",
+   "slab": "deep",
+   "device": "Topcon",
+   "instrument_seed": 101,
+   "field_centre_mm": [
+    -0.022,
+    -0.118
+   ],
+   "fovea_in_picture_mm": [
+    0.022,
+    0.118
+   ],
+   "display_factor": 1.8135593220338984,
+   "jpeg_step_applied_here": true
+  },
+  {
+   "tile": "tile_058.png",
+   "real_or_simulated": "real",
+   "source": "OCTAGON (healthy, 3 x 3 mm)",
+   "design": null,
+   "eye": "OCTAGON health_labeled/30-39/3/right eye",
+   "instrument": "Topcon DRI OCT Triton",
+   "preset": null,
+   "slab": "superficial",
+   "device": "Topcon",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    -0.081,
+    0.061
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_059.png",
+   "real_or_simulated": "real",
+   "source": "OCTAGON (healthy, 3 x 3 mm)",
+   "design": null,
+   "eye": "OCTAGON health_labeled/10-19/3/right eye",
+   "instrument": "Topcon DRI OCT Triton",
+   "preset": null,
+   "slab": "deep",
+   "device": "Topcon",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    -0.046,
+    0.023
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_060.png",
+   "real_or_simulated": "simulated",
+   "source": "stand-in network (control)",
+   "design": "standin",
+   "eye": "seed 2001",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "triton_3mm",
+   "slab": "deep",
+   "device": "Topcon",
+   "instrument_seed": 101,
+   "field_centre_mm": [
+    -0.022,
+    -0.118
+   ],
+   "fovea_in_picture_mm": [
+    0.022,
+    0.118
+   ],
+   "display_factor": 1.8135593220338984,
+   "jpeg_step_applied_here": true
+  },
+  {
+   "tile": "tile_061.png",
+   "real_or_simulated": "real",
+   "source": "OCTAGON (healthy, 3 x 3 mm)",
+   "design": null,
+   "eye": "OCTAGON health_labeled/40-49/2/right eye",
+   "instrument": "Topcon DRI OCT Triton",
+   "preset": null,
+   "slab": "deep",
+   "device": "Topcon",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    -0.01,
+    0.157
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_062.png",
+   "real_or_simulated": "simulated",
+   "source": "network of a design",
+   "design": "mesh",
+   "eye": "seed 2001",
+   "instrument": "instrument prototype physics/proto/octa_instrument.py (copy in judging/instrument)",
+   "preset": "triton_3mm",
+   "slab": "superficial",
+   "device": "Topcon",
+   "instrument_seed": 101,
+   "field_centre_mm": [
+    -0.022,
+    -0.118
+   ],
+   "fovea_in_picture_mm": [
+    0.022,
+    0.118
+   ],
+   "display_factor": 1.0727272727272728,
+   "jpeg_step_applied_here": true
+  },
+  {
+   "tile": "tile_063.png",
+   "real_or_simulated": "real",
+   "source": "AROMA (3 x 3 mm, graded Good)",
+   "design": null,
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_8, right eye",
+   "instrument": "Zeiss PLEX Elite 9000 (ARI export)",
+   "preset": null,
+   "slab": "deep",
+   "device": "Zeiss",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    -0.098,
+    -0.087
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  },
+  {
+   "tile": "tile_064.png",
+   "real_or_simulated": "real",
+   "source": "AROMA (3 x 3 mm, graded Good)",
+   "design": null,
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_2, right eye",
+   "instrument": "Zeiss PLEX Elite 9000 (ARI export)",
+   "preset": null,
+   "slab": "superficial",
+   "device": "Zeiss",
+   "instrument_seed": null,
+   "field_centre_mm": null,
+   "fovea_in_picture_mm": [
+    -0.018,
+    -0.009
+   ],
+   "display_factor": null,
+   "jpeg_step_applied_here": false
+  }
+ ],
+ "how": {
+  "tiles": "608 x 608 pixels, 8-bit grey PNG stored without compression (every file has the same size), no text, no border, no metadata. Chain for every tile: device grid (Topcon 320 x 320, Zeiss 300 x 300) -> 8 pixels cut from every side -> bicubic resampling. A tile shows the middle 2.85 mm (Topcon) or 2.84 mm (Zeiss) of a 3 x 3 mm scan.",
+  "order": "one shuffle of the 64 tiles, numpy default_rng(20261203).permutation; files written in the order of their numbers",
+  "simulated": "Networks of the three designs (seed 2001 and seed 57, 3 mm fields at the fovea) and the two stand-in networks, through the copy of the instrument prototype in judging/instrument (md5 in panel_work/renders/*/render.json) with its presets triton_3mm and plex_3mm, default strengths (Strengths()), one instrument seed and one field centre per eye and preset for every design. Speeds of the networks are used as given.",
+  "slabs": "By bed label, one rule for every network (the designs give their layers in three forms, the stand-in gives none): superficial slab = beds 0 and 1, deep slab = beds 2 and 3, projections removed as the preset does (residual share). Tissue voxels belong to the slab that the preset's own rule gives them in the instrument's own layer model (flat layers, a pit inside the avascular zone of the network), so the background of a slab is the one the preset was fitted with; a voxel in which beam and gate see 1 % of lumen or more belongs to the slab of the beds seen most in it, wherever it lies; a piece with label 4 counts with the beds above or below the surface midway between the beds (panel_work/scripts/panel_render.py).",
+  "field_centre": "A real scan is not centred on the fovea. Each simulated eye has, per device, the displacement of one real candidate scan drawn at random (seed 20261203); see fovea_in_picture_mm. Real scans were taken only if their fovea lies within 0.25 mm of the centre on both axes.",
+  "real": "OCTAGON health_labeled, 3 x 3 mm, right eyes: 15 candidates of 18, 8 drawn. AROMA 3 x 3 mm, graded Good, right eyes, one scan per person: 80 candidates of 90, 8 drawn. Candidates: fovea within reach (above), sharpness at least 0.75 of the median of the set. Real grey levels are not changed.",
+  "jpeg": "Every OCTAGON file has been through JPEG of quality 75 (the TIFF files too). Simulated Topcon slabs pass the same step at the device grid; Zeiss slabs, real or simulated, pass none.",
+  "display_factor": {
+   "what": "Simulated slabs are exported by the instrument's own export step with the preset's display scale times one factor per device and kind of slab, the same for every design and the stand-in: median 99th percentile of the eight real slabs over that of the six design slabs as rendered.",
+   "factors": {
+    "triton_3mm|superficial": 1.0727,
+    "triton_3mm|deep": 1.8136,
+    "plex_3mm|superficial": 1.0526,
+    "plex_3mm|deep": 1.1504
+   },
+   "p99_real_median": {
+    "triton_3mm|superficial": 236.0,
+    "triton_3mm|deep": 214.0,
+    "plex_3mm|superficial": 220.0,
+    "plex_3mm|deep": 131.72499999999854
+   },
+   "p99_simulated_median_as_rendered": {
+    "triton_3mm|superficial": 220.0,
+    "triton_3mm|deep": 118.0,
+    "plex_3mm|superficial": 209.0,
+    "plex_3mm|deep": 114.5
+   }
+  },
+  "alternatives": "panel_work/alternatives/: as_rendered (display factor 1); intermediate_in_superficial (beds 0-2 in the superficial slab, bed 3 alone in the deep slab, as the presets' own depth rules would cut in the designs' own layers); speeds_ignored (every lumen saturated: the networks without their flow); red_cell_speed (the speed of the red cells, speed x radius^2 / (radius - 0.9 um)^2, in place of the mean over the lumen: the instrument's reference speed is one of red cells). Same tile numbers and same real tiles; this key applies but for the display factors, which are in panel_work/assemble_record.json.",
+  "records": "panel_work/LOG.md (running log), plan.json, display_fit.json, assemble_record.json, trivial_check.json, renders/*/render.json"
+ }
+}

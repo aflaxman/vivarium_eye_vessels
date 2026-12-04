@@ -1,0 +1,453 @@
+{
+ "builder": "./py.sh build_field.py work/bed_proto/proto {seed} {cx} {cy} {side} {prefix}",
+ "seed": 6101,
+ "fields": [
+  {
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "side": 3.0,
+   "seconds": 25.0,
+   "pythonhashseed": "0"
+  },
+  {
+   "centre": [
+    0.5,
+    0.0
+   ],
+   "side": 4.0,
+   "seconds": 31.9,
+   "pythonhashseed": "4242"
+  },
+  {
+   "centre": [
+    0.137,
+    -0.291
+   ],
+   "side": 3.0,
+   "seconds": 23.9,
+   "pythonhashseed": "11"
+  }
+ ],
+ "comparisons": [
+  {
+   "smaller": {
+    "centre": [
+     0.0,
+     0.0
+    ],
+    "side": 3.0,
+    "seconds": 25.0,
+    "pythonhashseed": "0"
+   },
+   "larger": {
+    "centre": [
+     0.5,
+     0.0
+    ],
+    "side": 4.0,
+    "seconds": 31.9,
+    "pythonhashseed": "4242"
+   },
+   "field": {
+    "box": [
+     -1.5,
+     -1.5,
+     1.5,
+     1.5
+    ],
+    "smaller_in_larger": {
+     "pieces": 72814,
+     "without_the_same_piece": 0,
+     "with_another_lumen": 0,
+     "with_another_kind_bed_or_role": 0,
+     "largest_difference_of_lumen_um": 0.0,
+     "pieces_written_twice_in_this_network": 0,
+     "without_by_bed": {
+      "nerve fibre layer": 0,
+      "superficial": 0,
+      "intermediate": 0,
+      "deep": 0,
+      "connecting": 0
+     },
+     "another_lumen_by_bed": {
+      "nerve fibre layer": 0,
+      "superficial": 0,
+      "intermediate": 0,
+      "deep": 0,
+      "connecting": 0
+     },
+     "drawn_without": 0,
+     "farthest_inside_the_edge_um": null
+    },
+    "larger_in_smaller": {
+     "pieces": 72814,
+     "without_the_same_piece": 0,
+     "with_another_lumen": 0,
+     "with_another_kind_bed_or_role": 0,
+     "largest_difference_of_lumen_um": 0.0,
+     "pieces_written_twice_in_this_network": 0,
+     "without_by_bed": {
+      "nerve fibre layer": 0,
+      "superficial": 0,
+      "intermediate": 0,
+      "deep": 0,
+      "connecting": 0
+     },
+     "another_lumen_by_bed": {
+      "nerve fibre layer": 0,
+      "superficial": 0,
+      "intermediate": 0,
+      "deep": 0,
+      "connecting": 0
+     },
+     "drawn_without": 0,
+     "farthest_inside_the_edge_um": null
+    }
+   },
+   "saved": {
+    "box": [
+     -1.9,
+     -1.9,
+     1.9,
+     1.9
+    ],
+    "smaller_in_larger": {
+     "pieces": 117062,
+     "without_the_same_piece": 0,
+     "with_another_lumen": 0,
+     "with_another_kind_bed_or_role": 0,
+     "largest_difference_of_lumen_um": 0.0,
+     "pieces_written_twice_in_this_network": 0,
+     "without_by_bed": {
+      "nerve fibre layer": 0,
+      "superficial": 0,
+      "intermediate": 0,
+      "deep": 0,
+      "connecting": 0
+     },
+     "another_lumen_by_bed": {
+      "nerve fibre layer": 0,
+      "superficial": 0,
+      "intermediate": 0,
+      "deep": 0,
+      "connecting": 0
+     },
+     "drawn_without": 0,
+     "farthest_inside_the_edge_um": null
+    },
+    "larger_in_smaller": {
+     "pieces": 117062,
+     "without_the_same_piece": 0,
+     "with_another_lumen": 0,
+     "with_another_kind_bed_or_role": 0,
+     "largest_difference_of_lumen_um": 0.0,
+     "pieces_written_twice_in_this_network": 0,
+     "without_by_bed": {
+      "nerve fibre layer": 0,
+      "superficial": 0,
+      "intermediate": 0,
+      "deep": 0,
+      "connecting": 0
+     },
+     "another_lumen_by_bed": {
+      "nerve fibre layer": 0,
+      "superficial": 0,
+      "intermediate": 0,
+      "deep": 0,
+      "connecting": 0
+     },
+     "drawn_without": 0,
+     "farthest_inside_the_edge_um": null
+    }
+   }
+  },
+  {
+   "smaller": {
+    "centre": [
+     0.137,
+     -0.291
+    ],
+    "side": 3.0,
+    "seconds": 23.9,
+    "pythonhashseed": "11"
+   },
+   "larger": {
+    "centre": [
+     0.5,
+     0.0
+    ],
+    "side": 4.0,
+    "seconds": 31.9,
+    "pythonhashseed": "4242"
+   },
+   "field": {
+    "box": [
+     -1.363,
+     -1.791,
+     1.637,
+     1.209
+    ],
+    "smaller_in_larger": {
+     "pieces": 72149,
+     "without_the_same_piece": 0,
+     "with_another_lumen": 0,
+     "with_another_kind_bed_or_role": 0,
+     "largest_difference_of_lumen_um": 0.0,
+     "pieces_written_twice_in_this_network": 0,
+     "without_by_bed": {
+      "nerve fibre layer": 0,
+      "superficial": 0,
+      "intermediate": 0,
+      "deep": 0,
+      "connecting": 0
+     },
+     "another_lumen_by_bed": {
+      "nerve fibre layer": 0,
+      "superficial": 0,
+      "intermediate": 0,
+      "deep": 0,
+      "connecting": 0
+     },
+     "drawn_without": 0,
+     "farthest_inside_the_edge_um": null
+    },
+    "larger_in_smaller": {
+     "pieces": 72149,
+     "without_the_same_piece": 0,
+     "with_another_lumen": 0,
+     "with_another_kind_bed_or_role": 0,
+     "largest_difference_of_lumen_um": 0.0,
+     "pieces_written_twice_in_this_network": 0,
+     "without_by_bed": {
+      "nerve fibre layer": 0,
+      "superficial": 0,
+      "intermediate": 0,
+      "deep": 0,
+      "connecting": 0
+     },
+     "another_lumen_by_bed": {
+      "nerve fibre layer": 0,
+      "superficial": 0,
+      "intermediate": 0,
+      "deep": 0,
+      "connecting": 0
+     },
+     "drawn_without": 0,
+     "farthest_inside_the_edge_um": null
+    }
+   },
+   "saved": {
+    "box": [
+     -1.763,
+     -2.191,
+     2.037,
+     1.609
+    ],
+    "smaller_in_larger": {
+     "pieces": 117940,
+     "without_the_same_piece": 0,
+     "with_another_lumen": 0,
+     "with_another_kind_bed_or_role": 0,
+     "largest_difference_of_lumen_um": 0.0,
+     "pieces_written_twice_in_this_network": 0,
+     "without_by_bed": {
+      "nerve fibre layer": 0,
+      "superficial": 0,
+      "intermediate": 0,
+      "deep": 0,
+      "connecting": 0
+     },
+     "another_lumen_by_bed": {
+      "nerve fibre layer": 0,
+      "superficial": 0,
+      "intermediate": 0,
+      "deep": 0,
+      "connecting": 0
+     },
+     "drawn_without": 0,
+     "farthest_inside_the_edge_um": null
+    },
+    "larger_in_smaller": {
+     "pieces": 117940,
+     "without_the_same_piece": 0,
+     "with_another_lumen": 0,
+     "with_another_kind_bed_or_role": 0,
+     "largest_difference_of_lumen_um": 0.0,
+     "pieces_written_twice_in_this_network": 0,
+     "without_by_bed": {
+      "nerve fibre layer": 0,
+      "superficial": 0,
+      "intermediate": 0,
+      "deep": 0,
+      "connecting": 0
+     },
+     "another_lumen_by_bed": {
+      "nerve fibre layer": 0,
+      "superficial": 0,
+      "intermediate": 0,
+      "deep": 0,
+      "connecting": 0
+     },
+     "drawn_without": 0,
+     "farthest_inside_the_edge_um": null
+    }
+   }
+  },
+  {
+   "smaller": {
+    "centre": [
+     0.137,
+     -0.291
+    ],
+    "side": 3.0,
+    "seconds": 23.9,
+    "pythonhashseed": "11"
+   },
+   "larger": {
+    "centre": [
+     0.0,
+     0.0
+    ],
+    "side": 3.0,
+    "seconds": 25.0,
+    "pythonhashseed": "0"
+   },
+   "field": {
+    "box": [
+     -1.363,
+     -1.5,
+     1.5,
+     1.209
+    ],
+    "smaller_in_larger": {
+     "pieces": 62453,
+     "without_the_same_piece": 0,
+     "with_another_lumen": 0,
+     "with_another_kind_bed_or_role": 0,
+     "largest_difference_of_lumen_um": 0.0,
+     "pieces_written_twice_in_this_network": 0,
+     "without_by_bed": {
+      "nerve fibre layer": 0,
+      "superficial": 0,
+      "intermediate": 0,
+      "deep": 0,
+      "connecting": 0
+     },
+     "another_lumen_by_bed": {
+      "nerve fibre layer": 0,
+      "superficial": 0,
+      "intermediate": 0,
+      "deep": 0,
+      "connecting": 0
+     },
+     "drawn_without": 0,
+     "farthest_inside_the_edge_um": null
+    },
+    "larger_in_smaller": {
+     "pieces": 62453,
+     "without_the_same_piece": 0,
+     "with_another_lumen": 0,
+     "with_another_kind_bed_or_role": 0,
+     "largest_difference_of_lumen_um": 0.0,
+     "pieces_written_twice_in_this_network": 0,
+     "without_by_bed": {
+      "nerve fibre layer": 0,
+      "superficial": 0,
+      "intermediate": 0,
+      "deep": 0,
+      "connecting": 0
+     },
+     "another_lumen_by_bed": {
+      "nerve fibre layer": 0,
+      "superficial": 0,
+      "intermediate": 0,
+      "deep": 0,
+      "connecting": 0
+     },
+     "drawn_without": 0,
+     "farthest_inside_the_edge_um": null
+    }
+   },
+   "saved": {
+    "box": [
+     -1.763,
+     -1.9,
+     1.9,
+     1.609
+    ],
+    "smaller_in_larger": {
+     "pieces": 105169,
+     "without_the_same_piece": 0,
+     "with_another_lumen": 0,
+     "with_another_kind_bed_or_role": 0,
+     "largest_difference_of_lumen_um": 0.0,
+     "pieces_written_twice_in_this_network": 0,
+     "without_by_bed": {
+      "nerve fibre layer": 0,
+      "superficial": 0,
+      "intermediate": 0,
+      "deep": 0,
+      "connecting": 0
+     },
+     "another_lumen_by_bed": {
+      "nerve fibre layer": 0,
+      "superficial": 0,
+      "intermediate": 0,
+      "deep": 0,
+      "connecting": 0
+     },
+     "drawn_without": 0,
+     "farthest_inside_the_edge_um": null
+    },
+    "larger_in_smaller": {
+     "pieces": 105169,
+     "without_the_same_piece": 0,
+     "with_another_lumen": 0,
+     "with_another_kind_bed_or_role": 0,
+     "largest_difference_of_lumen_um": 0.0,
+     "pieces_written_twice_in_this_network": 0,
+     "without_by_bed": {
+      "nerve fibre layer": 0,
+      "superficial": 0,
+      "intermediate": 0,
+      "deep": 0,
+      "connecting": 0
+     },
+     "another_lumen_by_bed": {
+      "nerve fibre layer": 0,
+      "superficial": 0,
+      "intermediate": 0,
+      "deep": 0,
+      "connecting": 0
+     },
+     "drawn_without": 0,
+     "farthest_inside_the_edge_um": null
+    }
+   }
+  }
+ ],
+ "rows": {
+  "pieces of the 3 mm field proper (3 mm at the fovea in 4 mm about (0.5, 0))": 72814,
+  "of them without the same piece in the other field": 0,
+  "pieces of the other field in that region without the same piece in the 3 mm field": 0,
+  "with another lumen": 0,
+  "with another kind, bed or role": 0,
+  "the same over field and margin: without the same piece / another lumen / another label": [
+   0,
+   0,
+   0
+  ],
+  "of the pieces without a partner over field and margin, by bed": {
+   "nerve fibre layer": 0,
+   "superficial": 0,
+   "intermediate": 0,
+   "deep": 0,
+   "connecting": 0
+  },
+  "largest count of differing pieces in a field proper, over all comparisons": 0
+ },
+ "same_tissue_in_the_field_proper": true,
+ "seconds": 88.6
+}

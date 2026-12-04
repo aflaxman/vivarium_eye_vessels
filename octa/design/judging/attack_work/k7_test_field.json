@@ -1,0 +1,154 @@
+[
+ {
+  "seed": 4242,
+  "field": {
+   "nfl_um_max": 15.708283451403192,
+   "share_with_bed0": 0.0,
+   "kept_artery_20um_mm": 1.101955547453027,
+   "kept_vessel_mm": 1.4934675688130041,
+   "widest_um": 36.15595729025916,
+   "least_room_under_a_vessel_um": 55.91903341074099
+  },
+  "field and margin": {
+   "nfl_um_max": 26.742144174389907,
+   "share_with_bed0": 0.139975,
+   "kept_artery_20um_mm": 3.2820174707782117,
+   "kept_vessel_mm": 13.307151493661836,
+   "widest_um": 36.996881892600044,
+   "least_room_under_a_vessel_um": 55.91903341074099
+  }
+ },
+ {
+  "seed": 3011,
+  "field": {
+   "nfl_um_max": 12.978739663003935,
+   "share_with_bed0": 0.0,
+   "kept_artery_20um_mm": 0.0,
+   "kept_vessel_mm": 1.4346918206365347,
+   "widest_um": 23.682793810111008,
+   "least_room_under_a_vessel_um": 49.62280127811066
+  },
+  "field and margin": {
+   "nfl_um_max": 27.070115655501123,
+   "share_with_bed0": 0.05345,
+   "kept_artery_20um_mm": 0.869552107346565,
+   "kept_vessel_mm": 10.444234249292752,
+   "widest_um": 30.491819192454393,
+   "least_room_under_a_vessel_um": 49.62280127811066
+  }
+ },
+ {
+  "seed": 3001,
+  "field": {
+   "nfl_um_max": 17.3562208950024,
+   "share_with_bed0": 0.0,
+   "kept_artery_20um_mm": 0.10083682183155603,
+   "kept_vessel_mm": 1.6528900520274794,
+   "widest_um": 24.46645084960953,
+   "least_room_under_a_vessel_um": 64.81541640722509
+  },
+  "field and margin": {
+   "nfl_um_max": 32.417388708834515,
+   "share_with_bed0": 0.28045,
+   "kept_artery_20um_mm": 4.140780914911389,
+   "kept_vessel_mm": 12.941000272080359,
+   "widest_um": 48.97912621618604,
+   "least_room_under_a_vessel_um": 64.81541640722509
+  }
+ },
+ {
+  "seed": 3002,
+  "field": {
+   "nfl_um_max": 20.77196481685347,
+   "share_with_bed0": 0.00915,
+   "kept_artery_20um_mm": 0.38325637536242735,
+   "kept_vessel_mm": 3.195476126678762,
+   "widest_um": 27.834415727622847,
+   "least_room_under_a_vessel_um": 43.654611348372384
+  },
+  "field and margin": {
+   "nfl_um_max": 33.25211818836295,
+   "share_with_bed0": 0.34115,
+   "kept_artery_20um_mm": 3.89833243832404,
+   "kept_vessel_mm": 14.494852838420021,
+   "widest_um": 42.03414004120959,
+   "least_room_under_a_vessel_um": 43.654611348372384
+  }
+ },
+ {
+  "seed": 3003,
+  "field": {
+   "nfl_um_max": 18.708486413112436,
+   "share_with_bed0": 0.000575,
+   "kept_artery_20um_mm": 0.0,
+   "kept_vessel_mm": 1.0511176185456494,
+   "widest_um": 36.96142829340461,
+   "least_room_under_a_vessel_um": 30.17238921475393
+  },
+  "field and margin": {
+   "nfl_um_max": 37.1752585048323,
+   "share_with_bed0": 0.2577,
+   "kept_artery_20um_mm": 0.7330760724717399,
+   "kept_vessel_mm": 10.270841165308894,
+   "widest_um": 38.51230406719978,
+   "least_room_under_a_vessel_um": 30.17238921475393
+  }
+ },
+ {
+  "seed": 3004,
+  "field": {
+   "nfl_um_max": 19.041452935258015,
+   "share_with_bed0": 0.001975,
+   "kept_artery_20um_mm": 0.44440722903205965,
+   "kept_vessel_mm": 2.852828136256112,
+   "widest_um": 38.35744258523145,
+   "least_room_under_a_vessel_um": 58.72052393181944
+  },
+  "field and margin": {
+   "nfl_um_max": 31.03705669870941,
+   "share_with_bed0": 0.347725,
+   "kept_artery_20um_mm": 3.20204087639396,
+   "kept_vessel_mm": 14.121961858340226,
+   "widest_um": 45.91491898215484,
+   "least_room_under_a_vessel_um": 58.72052393181944
+  }
+ },
+ {
+  "seed": 3005,
+  "field": {
+   "nfl_um_max": 17.83650031123207,
+   "share_with_bed0": 0.0,
+   "kept_artery_20um_mm": 0.041945840405087496,
+   "kept_vessel_mm": 1.3124812648376154,
+   "widest_um": 34.14083754788518,
+   "least_room_under_a_vessel_um": 48.33399953182177
+  },
+  "field and margin": {
+   "nfl_um_max": 28.557880152717846,
+   "share_with_bed0": 0.34945,
+   "kept_artery_20um_mm": 3.329316230124989,
+   "kept_vessel_mm": 11.358888656669844,
+   "widest_um": 37.50578247170508,
+   "least_room_under_a_vessel_um": 48.33399953182177
+  }
+ },
+ {
+  "seed": 3006,
+  "field": {
+   "nfl_um_max": 14.897280366324743,
+   "share_with_bed0": 0.0,
+   "kept_artery_20um_mm": 0.441581744177173,
+   "kept_vessel_mm": 1.5920577122096677,
+   "widest_um": 27.983576489346653,
+   "least_room_under_a_vessel_um": 39.36174957395175
+  },
+  "field and margin": {
+   "nfl_um_max": 34.33021952607233,
+   "share_with_bed0": 0.171875,
+   "kept_artery_20um_mm": 2.791894032614443,
+   "kept_vessel_mm": 12.015351197686744,
+   "widest_um": 49.30033076710368,
+   "least_room_under_a_vessel_um": 39.36174957395175
+  }
+ }
+]

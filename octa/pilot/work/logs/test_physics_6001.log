@@ -1,0 +1,138 @@
+01:23:47 response e6002_a0 beam 11.90 um, smoothing 0.53 px, gamma 1.18: a lumen of 6 um is drawn 18.3 um wide, peak 0.28; 4 s wall, 2 s cpu, peak 320 MB
+01:23:51 response e6002_a1 beam 9.24 um, smoothing 0.62 px, gamma 1.09: a lumen of 6 um is drawn 18.6 um wide, peak 0.30; 4 s wall, 2 s cpu, peak 320 MB
+01:23:55 response e6002_a2 beam 11.17 um, smoothing 0.52 px, gamma 1.03: a lumen of 6 um is drawn 18.6 um wide, peak 0.29; 4 s wall, 2 s cpu, peak 328 MB
+01:23:59 response e6002_a3 beam 9.91 um, smoothing 0.58 px, gamma 0.94: a lumen of 6 um is drawn 19.0 um wide, peak 0.30; 4 s wall, 2 s cpu, peak 328 MB
+01:24:04 response e6003_a0 beam 10.75 um, smoothing 0.62 px, gamma 0.96: a lumen of 6 um is drawn 21.4 um wide, peak 0.29; 4 s wall, 2 s cpu, peak 328 MB
+01:24:08 response e6003_a1 beam 8.96 um, smoothing 0.62 px, gamma 0.85: a lumen of 6 um is drawn 20.0 um wide, peak 0.30; 4 s wall, 2 s cpu, peak 328 MB
+01:24:13 response e6003_a2 beam 9.44 um, smoothing 0.62 px, gamma 1.07: a lumen of 6 um is drawn 20.0 um wide, peak 0.30; 5 s wall, 2 s cpu, peak 328 MB
+01:24:17 response e6003_a3 beam 11.29 um, smoothing 0.40 px, gamma 0.99: a lumen of 6 um is drawn 17.3 um wide, peak 0.29; 4 s wall, 2 s cpu, peak 328 MB
+01:24:22 response e6004_a0 beam 11.05 um, smoothing 0.50 px, gamma 1.18: a lumen of 6 um is drawn 17.9 um wide, peak 0.29; 5 s wall, 2 s cpu, peak 328 MB
+01:24:26 response e6004_a1 beam 11.91 um, smoothing 0.64 px, gamma 0.85: a lumen of 6 um is drawn 21.6 um wide, peak 0.28; 5 s wall, 2 s cpu, peak 328 MB
+01:24:31 response e6004_a2 beam 8.65 um, smoothing 0.26 px, gamma 0.96: a lumen of 6 um is drawn 15.6 um wide, peak 0.31; 4 s wall, 2 s cpu, peak 328 MB
+01:24:34 response e6004_a3 beam 8.41 um, smoothing 0.64 px, gamma 1.06: a lumen of 6 um is drawn 18.8 um wide, peak 0.31; 4 s wall, 2 s cpu, peak 328 MB
+01:24:38 response e6005_a0 beam 8.17 um, smoothing 0.52 px, gamma 0.81: a lumen of 6 um is drawn 17.5 um wide, peak 0.31; 3 s wall, 2 s cpu, peak 328 MB
+01:24:42 response e6005_a1 beam 8.03 um, smoothing 0.58 px, gamma 1.08: a lumen of 6 um is drawn 17.3 um wide, peak 0.31; 4 s wall, 2 s cpu, peak 328 MB
+01:24:45 response e6005_a2 beam 10.52 um, smoothing 0.60 px, gamma 0.93: a lumen of 6 um is drawn 20.9 um wide, peak 0.29; 4 s wall, 2 s cpu, peak 328 MB
+01:24:50 response e6005_a3 beam 11.84 um, smoothing 0.57 px, gamma 1.03: a lumen of 6 um is drawn 20.1 um wide, peak 0.28; 4 s wall, 2 s cpu, peak 328 MB
+01:24:54 response e6006_a0 beam 11.46 um, smoothing 0.42 px, gamma 0.92: a lumen of 6 um is drawn 17.6 um wide, peak 0.29; 4 s wall, 2 s cpu, peak 328 MB
+01:24:58 response e6006_a1 beam 11.34 um, smoothing 0.55 px, gamma 1.12: a lumen of 6 um is drawn 19.3 um wide, peak 0.29; 4 s wall, 2 s cpu, peak 328 MB
+01:25:02 response e6006_a2 beam 11.71 um, smoothing 0.57 px, gamma 1.03: a lumen of 6 um is drawn 20.2 um wide, peak 0.28; 4 s wall, 2 s cpu, peak 328 MB
+01:25:05 response e6006_a3 beam 9.89 um, smoothing 0.52 px, gamma 1.13: a lumen of 6 um is drawn 17.9 um wide, peak 0.30; 3 s wall, 2 s cpu, peak 328 MB
+01:25:09 response e6007_a0 beam 7.92 um, smoothing 0.36 px, gamma 1.12: a lumen of 6 um is drawn 15.2 um wide, peak 0.31; 4 s wall, 2 s cpu, peak 328 MB
+01:25:14 response e6007_a2 beam 9.83 um, smoothing 0.76 px, gamma 0.98: a lumen of 6 um is drawn 23.0 um wide, peak 0.30; 4 s wall, 2 s cpu, peak 328 MB
+01:25:18 response e6007_a3 beam 9.45 um, smoothing 0.38 px, gamma 0.87: a lumen of 6 um is drawn 16.6 um wide, peak 0.30; 4 s wall, 2 s cpu, peak 328 MB
+01:25:21 response e6008_a0 beam 9.84 um, smoothing 0.67 px, gamma 0.87: a lumen of 6 um is drawn 21.6 um wide, peak 0.30; 3 s wall, 2 s cpu, peak 328 MB
+01:25:24 response e6008_a1 beam 8.55 um, smoothing 0.56 px, gamma 0.85: a lumen of 6 um is drawn 19.5 um wide, peak 0.31; 3 s wall, 2 s cpu, peak 328 MB
+01:25:26 response e6008_a2 beam 8.54 um, smoothing 0.43 px, gamma 1.19: a lumen of 6 um is drawn 15.3 um wide, peak 0.31; 3 s wall, 2 s cpu, peak 328 MB
+01:25:29 response e6008_a3 beam 11.71 um, smoothing 0.54 px, gamma 0.94: a lumen of 6 um is drawn 20.0 um wide, peak 0.28; 3 s wall, 2 s cpu, peak 328 MB
+01:25:32 response e6009_a0 beam 11.34 um, smoothing 0.52 px, gamma 0.99: a lumen of 6 um is drawn 18.9 um wide, peak 0.29; 3 s wall, 2 s cpu, peak 328 MB
+01:25:36 response e6009_a1 beam 9.05 um, smoothing 0.50 px, gamma 0.89: a lumen of 6 um is drawn 18.6 um wide, peak 0.30; 3 s wall, 2 s cpu, peak 328 MB
+01:25:39 response e6009_a2 beam 7.95 um, smoothing 0.74 px, gamma 1.19: a lumen of 6 um is drawn 20.2 um wide, peak 0.31; 3 s wall, 2 s cpu, peak 328 MB
+01:25:43 response e6009_a3 beam 8.83 um, smoothing 0.49 px, gamma 1.13: a lumen of 6 um is drawn 17.0 um wide, peak 0.31; 4 s wall, 2 s cpu, peak 328 MB
+01:25:46 response e6010_a0 beam 9.84 um, smoothing 0.50 px, gamma 1.19: a lumen of 6 um is drawn 17.4 um wide, peak 0.30; 4 s wall, 2 s cpu, peak 328 MB
+01:25:50 response e6010_a1 beam 10.97 um, smoothing 0.47 px, gamma 0.85: a lumen of 6 um is drawn 19.4 um wide, peak 0.29; 3 s wall, 2 s cpu, peak 328 MB
+01:25:54 response e6010_a2 beam 9.43 um, smoothing 0.42 px, gamma 0.85: a lumen of 6 um is drawn 16.9 um wide, peak 0.30; 4 s wall, 2 s cpu, peak 328 MB
+01:25:58 response e6010_a3 beam 11.68 um, smoothing 0.59 px, gamma 1.12: a lumen of 6 um is drawn 19.9 um wide, peak 0.28; 4 s wall, 2 s cpu, peak 328 MB
+01:26:02 response e6011_a0 beam 9.65 um, smoothing 0.57 px, gamma 0.89: a lumen of 6 um is drawn 20.5 um wide, peak 0.30; 3 s wall, 2 s cpu, peak 328 MB
+01:26:05 response e6011_a1 beam 11.85 um, smoothing 0.39 px, gamma 0.92: a lumen of 6 um is drawn 18.9 um wide, peak 0.28; 3 s wall, 2 s cpu, peak 328 MB
+01:26:09 response e6011_a3 beam 11.68 um, smoothing 0.59 px, gamma 1.04: a lumen of 6 um is drawn 19.4 um wide, peak 0.28; 4 s wall, 2 s cpu, peak 328 MB
+01:26:14 response e6012_a0 beam 10.90 um, smoothing 0.38 px, gamma 0.92: a lumen of 6 um is drawn 16.9 um wide, peak 0.29; 5 s wall, 3 s cpu, peak 328 MB
+01:26:18 response e6012_a1 beam 11.79 um, smoothing 0.43 px, gamma 0.89: a lumen of 6 um is drawn 19.5 um wide, peak 0.28; 5 s wall, 2 s cpu, peak 328 MB
+01:26:22 response e6012_a2 beam 11.12 um, smoothing 0.72 px, gamma 1.19: a lumen of 6 um is drawn 21.0 um wide, peak 0.29; 3 s wall, 2 s cpu, peak 328 MB
+01:26:26 response e6012_a3 beam 7.76 um, smoothing 0.68 px, gamma 0.83: a lumen of 6 um is drawn 22.7 um wide, peak 0.31; 4 s wall, 2 s cpu, peak 328 MB
+01:26:30 response e6013_a0 beam 8.63 um, smoothing 0.41 px, gamma 1.15: a lumen of 6 um is drawn 15.1 um wide, peak 0.31; 4 s wall, 2 s cpu, peak 328 MB
+01:26:33 response e6013_a2 beam 8.32 um, smoothing 0.53 px, gamma 0.90: a lumen of 6 um is drawn 18.5 um wide, peak 0.31; 3 s wall, 2 s cpu, peak 328 MB
+01:26:37 response e6013_a3 beam 11.23 um, smoothing 0.63 px, gamma 1.18: a lumen of 6 um is drawn 20.4 um wide, peak 0.29; 3 s wall, 2 s cpu, peak 328 MB
+01:26:41 response e6014_a0 beam 10.11 um, smoothing 0.72 px, gamma 1.05: a lumen of 6 um is drawn 21.6 um wide, peak 0.30; 4 s wall, 2 s cpu, peak 328 MB
+01:26:45 response e6014_a1 beam 10.29 um, smoothing 0.62 px, gamma 1.00: a lumen of 6 um is drawn 20.0 um wide, peak 0.29; 4 s wall, 2 s cpu, peak 328 MB
+01:26:49 response e6014_a2 beam 8.10 um, smoothing 0.67 px, gamma 0.97: a lumen of 6 um is drawn 20.0 um wide, peak 0.31; 4 s wall, 2 s cpu, peak 328 MB
+01:26:54 response e6014_a3 beam 11.17 um, smoothing 0.60 px, gamma 1.08: a lumen of 6 um is drawn 19.5 um wide, peak 0.29; 5 s wall, 2 s cpu, peak 328 MB
+01:26:59 response e6015_a0 beam 7.89 um, smoothing 0.55 px, gamma 0.99: a lumen of 6 um is drawn 17.9 um wide, peak 0.31; 4 s wall, 2 s cpu, peak 328 MB
+01:27:03 response e6015_a1 beam 10.21 um, smoothing 0.60 px, gamma 0.96: a lumen of 6 um is drawn 19.6 um wide, peak 0.30; 4 s wall, 2 s cpu, peak 328 MB
+01:27:07 response e6015_a2 beam 9.41 um, smoothing 0.57 px, gamma 1.00: a lumen of 6 um is drawn 19.1 um wide, peak 0.30; 4 s wall, 2 s cpu, peak 328 MB
+01:27:11 response e6015_a3 beam 10.77 um, smoothing 0.62 px, gamma 0.85: a lumen of 6 um is drawn 22.1 um wide, peak 0.29; 4 s wall, 2 s cpu, peak 328 MB
+01:27:16 response e6016_a0 beam 11.26 um, smoothing 0.47 px, gamma 0.81: a lumen of 6 um is drawn 20.3 um wide, peak 0.29; 5 s wall, 2 s cpu, peak 328 MB
+01:27:21 response e6016_a1 beam 10.87 um, smoothing 0.73 px, gamma 0.86: a lumen of 6 um is drawn 24.4 um wide, peak 0.29; 4 s wall, 2 s cpu, peak 328 MB
+01:27:25 response e6016_a2 beam 8.12 um, smoothing 0.52 px, gamma 1.06: a lumen of 6 um is drawn 17.1 um wide, peak 0.31; 4 s wall, 2 s cpu, peak 328 MB
+01:27:28 response e6016_a3 beam 11.98 um, smoothing 0.36 px, gamma 0.91: a lumen of 6 um is drawn 18.2 um wide, peak 0.28; 4 s wall, 2 s cpu, peak 328 MB
+01:27:32 response e6017_a0 beam 8.11 um, smoothing 0.56 px, gamma 0.90: a lumen of 6 um is drawn 17.9 um wide, peak 0.31; 4 s wall, 2 s cpu, peak 328 MB
+01:27:36 response e6017_a1 beam 11.74 um, smoothing 0.75 px, gamma 1.15: a lumen of 6 um is drawn 22.3 um wide, peak 0.28; 4 s wall, 2 s cpu, peak 328 MB
+01:27:40 response e6017_a2 beam 8.22 um, smoothing 0.81 px, gamma 1.07: a lumen of 6 um is drawn 21.3 um wide, peak 0.31; 4 s wall, 2 s cpu, peak 328 MB
+01:27:44 response e6017_a3 beam 9.44 um, smoothing 0.57 px, gamma 0.90: a lumen of 6 um is drawn 19.6 um wide, peak 0.30; 4 s wall, 2 s cpu, peak 328 MB
+01:27:47 response e6018_a0 beam 10.61 um, smoothing 0.65 px, gamma 0.88: a lumen of 6 um is drawn 20.9 um wide, peak 0.29; 3 s wall, 2 s cpu, peak 328 MB
+01:27:51 response e6018_a2 beam 11.91 um, smoothing 0.65 px, gamma 0.99: a lumen of 6 um is drawn 20.7 um wide, peak 0.28; 3 s wall, 2 s cpu, peak 328 MB
+01:27:54 response e6018_a3 beam 9.25 um, smoothing 0.28 px, gamma 1.13: a lumen of 6 um is drawn 15.6 um wide, peak 0.30; 3 s wall, 2 s cpu, peak 328 MB
+01:27:57 response e6019_a1 beam 8.64 um, smoothing 0.53 px, gamma 1.10: a lumen of 6 um is drawn 16.8 um wide, peak 0.31; 3 s wall, 2 s cpu, peak 328 MB
+01:28:00 response e6019_a3 beam 11.53 um, smoothing 0.46 px, gamma 0.80: a lumen of 6 um is drawn 19.6 um wide, peak 0.28; 3 s wall, 2 s cpu, peak 328 MB
+01:28:03 response e6020_a1 beam 10.22 um, smoothing 0.64 px, gamma 0.99: a lumen of 6 um is drawn 20.7 um wide, peak 0.30; 3 s wall, 2 s cpu, peak 328 MB
+01:28:06 response e6020_a2 beam 10.26 um, smoothing 0.49 px, gamma 0.91: a lumen of 6 um is drawn 19.4 um wide, peak 0.29; 3 s wall, 2 s cpu, peak 328 MB
+01:28:10 response e6020_a3 beam 9.09 um, smoothing 0.51 px, gamma 1.03: a lumen of 6 um is drawn 17.0 um wide, peak 0.30; 3 s wall, 2 s cpu, peak 328 MB
+01:28:13 response e6021_a0 beam 10.89 um, smoothing 0.62 px, gamma 1.16: a lumen of 6 um is drawn 19.1 um wide, peak 0.29; 3 s wall, 2 s cpu, peak 328 MB
+01:28:16 response e6021_a1 beam 10.42 um, smoothing 0.69 px, gamma 1.11: a lumen of 6 um is drawn 20.2 um wide, peak 0.29; 3 s wall, 2 s cpu, peak 328 MB
+01:28:19 response e6021_a2 beam 9.96 um, smoothing 0.38 px, gamma 1.13: a lumen of 6 um is drawn 15.9 um wide, peak 0.30; 4 s wall, 2 s cpu, peak 328 MB
+01:28:23 response e6021_a3 beam 8.61 um, smoothing 0.62 px, gamma 0.90: a lumen of 6 um is drawn 20.1 um wide, peak 0.31; 4 s wall, 2 s cpu, peak 328 MB
+01:28:27 response e6022_a0 beam 11.75 um, smoothing 0.59 px, gamma 1.04: a lumen of 6 um is drawn 20.6 um wide, peak 0.28; 4 s wall, 2 s cpu, peak 328 MB
+01:28:31 response e6022_a1 beam 9.71 um, smoothing 0.64 px, gamma 0.82: a lumen of 6 um is drawn 21.5 um wide, peak 0.30; 4 s wall, 2 s cpu, peak 328 MB
+01:28:35 response e6022_a2 beam 9.25 um, smoothing 0.53 px, gamma 0.86: a lumen of 6 um is drawn 18.6 um wide, peak 0.30; 3 s wall, 2 s cpu, peak 328 MB
+01:28:38 response e6022_a3 beam 8.36 um, smoothing 0.64 px, gamma 1.00: a lumen of 6 um is drawn 20.0 um wide, peak 0.31; 3 s wall, 2 s cpu, peak 328 MB
+01:28:40 response e6023_a0 beam 9.46 um, smoothing 0.70 px, gamma 0.91: a lumen of 6 um is drawn 22.2 um wide, peak 0.30; 3 s wall, 2 s cpu, peak 328 MB
+01:28:43 response e6023_a1 beam 9.72 um, smoothing 0.59 px, gamma 0.93: a lumen of 6 um is drawn 20.6 um wide, peak 0.30; 3 s wall, 2 s cpu, peak 328 MB
+01:28:47 response e6023_a2 beam 8.85 um, smoothing 0.54 px, gamma 1.18: a lumen of 6 um is drawn 16.5 um wide, peak 0.31; 3 s wall, 2 s cpu, peak 328 MB
+01:28:50 response e6023_a3 beam 11.91 um, smoothing 0.67 px, gamma 0.96: a lumen of 6 um is drawn 22.5 um wide, peak 0.28; 3 s wall, 2 s cpu, peak 328 MB
+01:28:54 response e6024_a0 beam 9.14 um, smoothing 0.80 px, gamma 1.15: a lumen of 6 um is drawn 22.6 um wide, peak 0.30; 5 s wall, 2 s cpu, peak 328 MB
+01:28:57 response e6024_a1 beam 8.13 um, smoothing 0.49 px, gamma 1.08: a lumen of 6 um is drawn 16.0 um wide, peak 0.31; 3 s wall, 2 s cpu, peak 328 MB
+01:29:01 response e6024_a2 beam 8.55 um, smoothing 0.73 px, gamma 0.98: a lumen of 6 um is drawn 22.2 um wide, peak 0.31; 3 s wall, 2 s cpu, peak 328 MB
+01:29:05 response e6024_a3 beam 10.57 um, smoothing 0.50 px, gamma 1.01: a lumen of 6 um is drawn 18.6 um wide, peak 0.29; 4 s wall, 2 s cpu, peak 328 MB
+01:29:08 response e6025_a1 beam 10.69 um, smoothing 0.61 px, gamma 0.87: a lumen of 6 um is drawn 20.5 um wide, peak 0.29; 3 s wall, 2 s cpu, peak 328 MB
+01:29:11 response e6025_a3 beam 8.33 um, smoothing 0.48 px, gamma 0.97: a lumen of 6 um is drawn 16.3 um wide, peak 0.31; 3 s wall, 2 s cpu, peak 328 MB
+01:29:15 response e6026_a1 beam 7.86 um, smoothing 0.51 px, gamma 1.15: a lumen of 6 um is drawn 16.4 um wide, peak 0.31; 4 s wall, 2 s cpu, peak 328 MB
+01:29:18 response e6026_a2 beam 9.38 um, smoothing 0.57 px, gamma 0.97: a lumen of 6 um is drawn 19.8 um wide, peak 0.30; 3 s wall, 2 s cpu, peak 328 MB
+01:29:21 response e6026_a3 beam 8.00 um, smoothing 0.59 px, gamma 1.13: a lumen of 6 um is drawn 17.5 um wide, peak 0.31; 3 s wall, 2 s cpu, peak 328 MB
+01:29:26 response e6027_a0 beam 11.03 um, smoothing 0.55 px, gamma 1.02: a lumen of 6 um is drawn 18.6 um wide, peak 0.29; 5 s wall, 3 s cpu, peak 328 MB
+01:29:29 response e6027_a1 beam 8.39 um, smoothing 0.52 px, gamma 1.06: a lumen of 6 um is drawn 17.2 um wide, peak 0.31; 3 s wall, 2 s cpu, peak 328 MB
+01:29:32 response e6027_a2 beam 11.06 um, smoothing 0.71 px, gamma 1.19: a lumen of 6 um is drawn 21.2 um wide, peak 0.29; 4 s wall, 2 s cpu, peak 328 MB
+01:29:35 response e6027_a3 beam 9.63 um, smoothing 0.51 px, gamma 1.14: a lumen of 6 um is drawn 17.7 um wide, peak 0.30; 3 s wall, 2 s cpu, peak 328 MB
+01:29:38 response e6028_a0 beam 9.06 um, smoothing 0.55 px, gamma 0.87: a lumen of 6 um is drawn 19.2 um wide, peak 0.30; 3 s wall, 2 s cpu, peak 328 MB
+01:29:42 response e6028_a1 beam 8.72 um, smoothing 0.68 px, gamma 1.13: a lumen of 6 um is drawn 19.9 um wide, peak 0.31; 3 s wall, 2 s cpu, peak 328 MB
+01:29:45 response e6028_a2 beam 8.26 um, smoothing 0.61 px, gamma 1.19: a lumen of 6 um is drawn 18.3 um wide, peak 0.31; 3 s wall, 2 s cpu, peak 328 MB
+01:29:48 response e6028_a3 beam 7.86 um, smoothing 0.57 px, gamma 1.19: a lumen of 6 um is drawn 17.4 um wide, peak 0.31; 3 s wall, 2 s cpu, peak 328 MB
+01:29:51 response e6029_a0 beam 8.95 um, smoothing 0.58 px, gamma 1.15: a lumen of 6 um is drawn 18.5 um wide, peak 0.30; 3 s wall, 2 s cpu, peak 328 MB
+01:29:54 response e6029_a1 beam 9.38 um, smoothing 0.30 px, gamma 1.07: a lumen of 6 um is drawn 15.6 um wide, peak 0.30; 3 s wall, 2 s cpu, peak 328 MB
+01:29:58 response e6029_a2 beam 7.92 um, smoothing 0.54 px, gamma 0.87: a lumen of 6 um is drawn 18.6 um wide, peak 0.31; 4 s wall, 2 s cpu, peak 328 MB
+01:30:02 response e6029_a3 beam 9.18 um, smoothing 0.48 px, gamma 1.18: a lumen of 6 um is drawn 16.6 um wide, peak 0.30; 4 s wall, 2 s cpu, peak 328 MB
+01:30:05 response e6030_a0 beam 7.85 um, smoothing 0.61 px, gamma 1.07: a lumen of 6 um is drawn 18.6 um wide, peak 0.31; 4 s wall, 2 s cpu, peak 328 MB
+01:30:09 response e6030_a1 beam 11.95 um, smoothing 0.56 px, gamma 1.13: a lumen of 6 um is drawn 19.9 um wide, peak 0.28; 3 s wall, 2 s cpu, peak 328 MB
+01:30:12 response e6030_a2 beam 9.86 um, smoothing 0.74 px, gamma 1.09: a lumen of 6 um is drawn 21.2 um wide, peak 0.30; 4 s wall, 2 s cpu, peak 328 MB
+01:30:16 response e6030_a3 beam 10.03 um, smoothing 0.68 px, gamma 0.85: a lumen of 6 um is drawn 21.4 um wide, peak 0.30; 3 s wall, 2 s cpu, peak 328 MB
+01:30:19 response e6031_a1 beam 10.89 um, smoothing 0.43 px, gamma 1.16: a lumen of 6 um is drawn 16.9 um wide, peak 0.29; 3 s wall, 2 s cpu, peak 328 MB
+01:30:22 response e6031_a2 beam 10.20 um, smoothing 0.54 px, gamma 0.89: a lumen of 6 um is drawn 18.7 um wide, peak 0.30; 3 s wall, 2 s cpu, peak 328 MB
+01:30:25 response e6032_a0 beam 9.78 um, smoothing 0.42 px, gamma 0.93: a lumen of 6 um is drawn 17.0 um wide, peak 0.30; 3 s wall, 2 s cpu, peak 328 MB
+01:30:28 response e6032_a1 beam 8.07 um, smoothing 0.53 px, gamma 1.16: a lumen of 6 um is drawn 16.8 um wide, peak 0.31; 3 s wall, 2 s cpu, peak 328 MB
+01:30:32 response e6032_a2 beam 9.03 um, smoothing 0.73 px, gamma 0.93: a lumen of 6 um is drawn 22.8 um wide, peak 0.30; 4 s wall, 2 s cpu, peak 328 MB
+01:30:36 response e6032_a3 beam 8.66 um, smoothing 0.46 px, gamma 0.91: a lumen of 6 um is drawn 17.3 um wide, peak 0.31; 4 s wall, 2 s cpu, peak 328 MB
+01:30:36 response tables made now: 112 ; stored: 117
+01:31:18 physics mesh e6001_a0 render 39 s labels 1 s cpu 27 s peak 1094 MB load 6.6; all 0.510 large 0.056 thick|thin 0.231 deep grown 0.088
+01:31:35 physics mesh e6001_a1 render 16 s labels 1 s cpu 11 s peak 1094 MB load 6.3; all 0.627 large 0.056 thick|thin 0.244 deep grown 0.088
+01:31:52 physics mesh e6001_a2 render 16 s labels 1 s cpu 11 s peak 1094 MB load 6.4; all 0.593 large 0.056 thick|thin 0.248 deep grown 0.088
+01:32:08 physics mesh e6001_a3 render 14 s labels 1 s cpu 12 s peak 1094 MB load 6.2; all 0.538 large 0.056 thick|thin 0.234 deep grown 0.088
+01:32:42 physics units e6001_a0 render 32 s labels 1 s cpu 27 s peak 1142 MB load 6.1; all 0.543 large 0.057 thick|thin 0.215 deep grown 0.064
+01:32:55 physics units e6001_a1 render 12 s labels 1 s cpu 12 s peak 1142 MB load 5.5; all 0.645 large 0.057 thick|thin 0.231 deep grown 0.064
+01:33:06 physics units e6001_a2 render 11 s labels 1 s cpu 11 s peak 1142 MB load 5.3; all 0.615 large 0.057 thick|thin 0.236 deep grown 0.064
+01:33:19 physics units e6001_a3 render 12 s labels 1 s cpu 12 s peak 1142 MB load 5.0; all 0.563 large 0.057 thick|thin 0.220 deep grown 0.064
+01:33:43 physics growth e6001_a0 render 23 s labels 0 s cpu 23 s peak 1081 MB load 4.9; all 0.463 large 0.056 thick|thin 0.162 deep grown 0.081
+01:33:55 physics growth e6001_a1 render 11 s labels 0 s cpu 11 s peak 1081 MB load 4.7; all 0.564 large 0.056 thick|thin 0.177 deep grown 0.081
+01:34:07 physics growth e6001_a2 render 11 s labels 0 s cpu 11 s peak 1081 MB load 4.5; all 0.533 large 0.056 thick|thin 0.177 deep grown 0.081
+01:34:22 physics growth e6001_a3 render 14 s labels 0 s cpu 13 s peak 1081 MB load 4.5; all 0.479 large 0.056 thick|thin 0.167 deep grown 0.081
+01:34:34 physics trees e6001_a0 render 11 s labels 0 s cpu 9 s peak 728 MB load 4.5; all 0.143 large 0.056 thick|thin 0.119 deep grown 0.000
+01:34:42 physics trees e6001_a1 render 7 s labels 0 s cpu 7 s peak 826 MB load 4.6; all 0.176 large 0.056 thick|thin 0.136 deep grown 0.000
+01:34:49 physics trees e6001_a2 render 7 s labels 0 s cpu 7 s peak 854 MB load 4.6; all 0.167 large 0.056 thick|thin 0.131 deep grown 0.000
+01:34:57 physics trees e6001_a3 render 8 s labels 0 s cpu 8 s peak 854 MB load 4.5; all 0.153 large 0.056 thick|thin 0.125 deep grown 0.000
+01:35:26 physics meshnotwigs e6001_a0 render 27 s labels 1 s cpu 25 s peak 1087 MB load 4.4; all 0.491 large 0.056 thick|thin 0.219 deep grown 0.088
+01:35:38 physics meshnotwigs e6001_a1 render 11 s labels 1 s cpu 11 s peak 1087 MB load 4.5; all 0.606 large 0.056 thick|thin 0.231 deep grown 0.088
+01:35:52 physics meshnotwigs e6001_a2 render 13 s labels 1 s cpu 11 s peak 1087 MB load 4.4; all 0.573 large 0.056 thick|thin 0.237 deep grown 0.088
+01:36:07 physics meshnotwigs e6001_a3 render 14 s labels 1 s cpu 12 s peak 1087 MB load 4.7; all 0.518 large 0.056 thick|thin 0.221 deep grown 0.088
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/sheets/physics_e6001_a1.png (3888, 3255) 3.1 MB
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/sheets/export_e6001_a1.png (3888, 2637) 2.7 MB
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/sheets/giarratano_regions_e6001_a1.png (2424, 2409) 0.4 MB
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/restricted/_sheets/pilot/rose_beside_e6001_a1.png (3888, 5090) 4.0 MB
+exit 0

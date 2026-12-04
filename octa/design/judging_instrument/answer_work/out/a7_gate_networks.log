@@ -1,0 +1,42 @@
+mesh_2001_3 final chain, 16 seeds, 65.9 s
+   ridge_brightness_rel       mean 0.5434  SD between seeds 0.0053  range 0.5342 to 0.5517
+   ridge_beading_cv           mean 0.1583  SD between seeds 0.0026  range 0.1542 to 0.1631
+   wide_grain_cv              mean 0.1125  SD between seeds 0.0051  range 0.1035 to 0.1217
+   grey_p50_rel               mean 0.2764  SD between seeds 0.0022  range 0.2737 to 0.2781
+   V                          mean 188.1250  SD between seeds 1.5000  range 187.0000 to 190.0000
+   ridge_brightness_p10_rel   mean 0.4336  SD between seeds 0.0064  range 0.4250 to 0.4459
+   density                    mean 0.4303  SD between seeds 0.0041  range 0.4240 to 0.4343
+   skeleton_mm_per_mm2        mean 22.5931  SD between seeds 0.2737  range 22.1866 to 22.9129
+   wide_fwhm_um               mean 43.6867  SD between seeds 0.3968  range 43.0150 to 44.6585
+   ridge_fwhm_um              mean 19.7240  SD between seeds 0.1009  range 19.5669 to 20.0104
+   zone_area_mm2              mean 0.2493  SD between seeds 0.0096  range 0.2343 to 0.2652
+   means of four seeds: 0.5408 0.1580 0.1111 0.2759; 0.5472 0.1570 0.1115 0.2781; 0.5420 0.1585 0.1121 0.2748; 0.5438 0.1597 0.1151 0.2770
+seconds 65.9
+units_2001_3 final chain, 16 seeds, 84.9 s
+   ridge_brightness_rel       mean 0.5472  SD between seeds 0.0043  range 0.5374 to 0.5515
+   ridge_beading_cv           mean 0.1614  SD between seeds 0.0023  range 0.1569 to 0.1653
+   wide_grain_cv              mean 0.1166  SD between seeds 0.0077  range 0.1019 to 0.1290
+   grey_p50_rel               mean 0.2455  SD between seeds 0.0013  range 0.2421 to 0.2460
+   V                          mean 187.3750  SD between seeds 1.0247  range 187.0000 to 190.0000
+   ridge_brightness_p10_rel   mean 0.4150  SD between seeds 0.0067  range 0.4026 to 0.4255
+   density                    mean 0.4041  SD between seeds 0.0025  range 0.3975 to 0.4061
+   skeleton_mm_per_mm2        mean 19.4574  SD between seeds 0.1341  range 19.1752 to 19.6841
+   wide_fwhm_um               mean 42.7116  SD between seeds 0.5579  range 41.8050 to 43.9498
+   ridge_fwhm_um              mean 20.7972  SD between seeds 0.1160  range 20.5801 to 21.0297
+   zone_area_mm2              mean 0.2591  SD between seeds 0.0084  range 0.2516 to 0.2829
+   means of four seeds: 0.5445 0.1609 0.1161 0.2440; 0.5486 0.1608 0.1172 0.2460; 0.5496 0.1636 0.1157 0.2460; 0.5459 0.1605 0.1175 0.2460
+seconds 84.9
+growth_2001_3 final chain, 16 seeds, 58.2 s
+   ridge_brightness_rel       mean 0.5480  SD between seeds 0.0054  range 0.5416 to 0.5605
+   ridge_beading_cv           mean 0.1544  SD between seeds 0.0036  range 0.1493 to 0.1622
+   wide_grain_cv              mean 0.1156  SD between seeds 0.0065  range 0.1024 to 0.1261
+   grey_p50_rel               mean 0.2620  SD between seeds 0.0015  range 0.2579 to 0.2663
+   V                          mean 187.0000  SD between seeds 1.0954  range 184.0000 to 190.0000
+   ridge_brightness_p10_rel   mean 0.4430  SD between seeds 0.0033  range 0.4368 to 0.4476
+   density                    mean 0.4230  SD between seeds 0.0028  range 0.4163 to 0.4312
+   skeleton_mm_per_mm2        mean 22.1696  SD between seeds 0.1869  range 21.7565 to 22.6260
+   wide_fwhm_um               mean 43.1228  SD between seeds 0.5124  range 41.9492 to 44.2671
+   ridge_fwhm_um              mean 20.1319  SD between seeds 0.0798  range 19.9938 to 20.2509
+   zone_area_mm2              mean 0.2911  SD between seeds 0.0019  range 0.2890 to 0.2966
+   means of four seeds: 0.5461 0.1536 0.1102 0.2620; 0.5492 0.1542 0.1175 0.2620; 0.5514 0.1559 0.1179 0.2621; 0.5456 0.1539 0.1168 0.2620
+seconds 58.2

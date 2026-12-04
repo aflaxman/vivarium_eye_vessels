@@ -1,0 +1,38 @@
+=== 21:39:35 start (waited 60 s for the load; load 7.49 7.97 8.33): test_v_form.py triton_3mm eyes=6001,6002
+triton_3mm units_6001 as delivered v_cv0.3_l8: grain 0.063, beading of ridges 0.122, ridges over V 0.590, width 19.9, cut for 15 mm 0.425, closed at the cut 0.323 | 86 s
+triton_3mm units_6001 as delivered v_cv0.3_l6: grain 0.071, beading of ridges 0.124, ridges over V 0.596, width 20.0, cut for 15 mm 0.428, closed at the cut 0.357 | 103 s
+triton_3mm units_6001 as delivered v_cv0.35_l8: grain 0.068, beading of ridges 0.130, ridges over V 0.590, width 19.8, cut for 15 mm 0.412, closed at the cut 0.344 | 127 s
+triton_3mm units_6001 as delivered v_cv0.35_l6: grain 0.090, beading of ridges 0.130, ridges over V 0.616, width 19.9, cut for 15 mm 0.413, closed at the cut 0.333 | 143 s
+triton_3mm units_6001 probe v_cv0.3_l8: grain 0.060, beading of ridges 0.139, ridges over V 0.525, width 19.2, cut for 15 mm 0.374, closed at the cut 0.188 | 219 s
+triton_3mm units_6001 probe v_cv0.3_l6: grain 0.072, beading of ridges 0.142, ridges over V 0.536, width 19.2, cut for 15 mm 0.374, closed at the cut 0.204 | 237 s
+triton_3mm units_6001 probe v_cv0.35_l8: grain 0.071, beading of ridges 0.147, ridges over V 0.524, width 19.2, cut for 15 mm 0.362, closed at the cut 0.168 | 250 s
+triton_3mm units_6001 probe v_cv0.35_l6: grain 0.083, beading of ridges 0.148, ridges over V 0.530, width 19.1, cut for 15 mm 0.361, closed at the cut 0.180 | 266 s
+triton_3mm units_6002 as delivered v_cv0.3_l8: grain nan, beading of ridges 0.130, ridges over V 0.569, width 19.7, cut for 15 mm 0.415, closed at the cut 0.324 | 345 s
+triton_3mm units_6002 as delivered v_cv0.3_l6: grain nan, beading of ridges 0.132, ridges over V 0.577, width 19.7, cut for 15 mm 0.414, closed at the cut 0.339 | 361 s
+triton_3mm units_6002 as delivered v_cv0.35_l8: grain nan, beading of ridges 0.138, ridges over V 0.565, width 19.7, cut for 15 mm 0.404, closed at the cut 0.287 | 381 s
+triton_3mm units_6002 as delivered v_cv0.35_l6: grain nan, beading of ridges 0.138, ridges over V 0.575, width 19.6, cut for 15 mm 0.404, closed at the cut 0.292 | 398 s
+triton_3mm units_6002 probe v_cv0.3_l8: grain nan, beading of ridges 0.145, ridges over V 0.512, width 19.2, cut for 15 mm 0.375, closed at the cut 0.145 | 473 s
+triton_3mm units_6002 probe v_cv0.3_l6: grain nan, beading of ridges 0.142, ridges over V 0.527, width 19.1, cut for 15 mm 0.374, closed at the cut 0.130 | 489 s
+triton_3mm units_6002 probe v_cv0.35_l8: grain nan, beading of ridges 0.150, ridges over V 0.515, width 19.3, cut for 15 mm 0.364, closed at the cut 0.135 | 504 s
+triton_3mm units_6002 probe v_cv0.35_l6: grain nan, beading of ridges 0.151, ridges over V 0.527, width 19.3, cut for 15 mm 0.361, closed at the cut 0.140 | 521 s
+triton_3mm: done, 521 s
+=== 21:48:19 end, exit code 0
+=== 22:06:10 start (waited 60 s for the load; load 5.24 6.55 7.57): test_v_form.py triton_3mm eyes=6003,6004
+triton_3mm units_6003 as delivered v_cv0.3_l8: grain nan, beading of ridges 0.128, ridges over V 0.564, width 19.5, cut for 15 mm 0.407, closed at the cut 0.309 | 34 s
+triton_3mm units_6003 as delivered v_cv0.3_l6: grain nan, beading of ridges 0.129, ridges over V 0.572, width 19.5, cut for 15 mm 0.404, closed at the cut 0.307 | 41 s
+triton_3mm units_6003 as delivered v_cv0.35_l8: grain nan, beading of ridges 0.136, ridges over V 0.565, width 19.4, cut for 15 mm 0.392, closed at the cut 0.321 | 50 s
+triton_3mm units_6003 as delivered v_cv0.35_l6: grain nan, beading of ridges 0.136, ridges over V 0.568, width 19.5, cut for 15 mm 0.391, closed at the cut 0.316 | 58 s
+triton_3mm units_6003 probe v_cv0.3_l8: grain nan, beading of ridges 0.138, ridges over V 0.515, width 19.1, cut for 15 mm 0.371, closed at the cut 0.158 | 94 s
+triton_3mm units_6003 probe v_cv0.3_l6: grain nan, beading of ridges 0.140, ridges over V 0.521, width 19.0, cut for 15 mm 0.370, closed at the cut 0.161 | 103 s
+triton_3mm units_6003 probe v_cv0.35_l8: grain nan, beading of ridges 0.148, ridges over V 0.519, width 19.2, cut for 15 mm 0.357, closed at the cut 0.136 | 110 s
+triton_3mm units_6003 probe v_cv0.35_l6: grain nan, beading of ridges 0.147, ridges over V 0.513, width 19.0, cut for 15 mm 0.355, closed at the cut 0.134 | 119 s
+triton_3mm units_6004 as delivered v_cv0.3_l8: grain 0.061, beading of ridges 0.134, ridges over V 0.557, width 19.5, cut for 15 mm 0.399, closed at the cut 0.354 | 163 s
+triton_3mm units_6004 as delivered v_cv0.3_l6: grain 0.063, beading of ridges 0.136, ridges over V 0.570, width 19.4, cut for 15 mm 0.398, closed at the cut 0.358 | 172 s
+triton_3mm units_6004 as delivered v_cv0.35_l8: grain 0.068, beading of ridges 0.141, ridges over V 0.560, width 19.4, cut for 15 mm 0.388, closed at the cut 0.333 | 181 s
+triton_3mm units_6004 as delivered v_cv0.35_l6: grain 0.076, beading of ridges 0.139, ridges over V 0.560, width 19.3, cut for 15 mm 0.386, closed at the cut 0.332 | 189 s
+triton_3mm units_6004 probe v_cv0.3_l8: grain 0.063, beading of ridges 0.139, ridges over V 0.520, width 19.2, cut for 15 mm 0.363, closed at the cut 0.257 | 222 s
+triton_3mm units_6004 probe v_cv0.3_l6: grain 0.066, beading of ridges 0.142, ridges over V 0.525, width 19.0, cut for 15 mm 0.361, closed at the cut 0.244 | 231 s
+triton_3mm units_6004 probe v_cv0.35_l8: grain 0.056, beading of ridges 0.145, ridges over V 0.514, width 19.2, cut for 15 mm 0.353, closed at the cut 0.208 | 244 s
+triton_3mm units_6004 probe v_cv0.35_l6: grain 0.065, beading of ridges 0.145, ridges over V 0.518, width 19.0, cut for 15 mm 0.351, closed at the cut 0.226 | 255 s
+triton_3mm: done, 255 s
+=== 22:10:27 end, exit code 0

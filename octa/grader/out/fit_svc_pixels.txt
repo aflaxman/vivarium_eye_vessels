@@ -1,0 +1,8 @@
+66 s
+   {'sigma': 0.7, 'hi': 1.5, 'lo': 0.5, 'least': 30, 'cost': 0.3397, 'miss': 0.2519, 'fraction': 0.0273, 'width': 0.0605, 'found': 0.7481, 'precision': 0.7232, 'F': 0.161, 'dice': 0.7338}
+   {'sigma': 0.7, 'hi': 1.0, 'lo': 0.5, 'least': 30, 'cost': 0.3511, 'miss': 0.2454, 'fraction': 0.0478, 'width': 0.058, 'found': 0.7546, 'precision': 0.715, 'F': 0.1644, 'dice': 0.7328}
+   {'sigma': 0.7, 'hi': 2.0, 'lo': 0.5, 'least': 0, 'cost': 0.363, 'miss': 0.2726, 'fraction': 0.0135, 'width': 0.0769, 'found': 0.7274, 'precision': 0.7321, 'F': 0.1546, 'dice': 0.7281}
+   {'sigma': 0.7, 'hi': 1.5, 'lo': 0.5, 'least': 0, 'cost': 0.3661, 'miss': 0.2351, 'fraction': 0.0758, 'width': 0.0552, 'found': 0.7649, 'precision': 0.7045, 'F': 0.169, 'dice': 0.7316}
+   {'sigma': 0.7, 'hi': 1.0, 'lo': 0.7, 'least': 0, 'cost': 0.3708, 'miss': 0.2781, 'fraction': 0.006, 'width': 0.0866, 'found': 0.7219, 'precision': 0.7216, 'F': 0.1557, 'dice': 0.7201}
+   {'sigma': 0.7, 'hi': 2.0, 'lo': 0.5, 'least': 30, 'cost': 0.376, 'miss': 0.2753, 'fraction': 0.0211, 'width': 0.0796, 'found': 0.7247, 'precision': 0.735, 'F': 0.1534, 'dice': 0.7281}
+   best Dice: {'sigma': 0.7, 'hi': 1.5, 'lo': 0.5, 'least': 30, 'cost': 0.3397, 'miss': 0.2519, 'fraction': 0.0273, 'width': 0.0605, 'found': 0.7481, 'precision': 0.7232, 'F': 0.161, 'dice': 0.7338}

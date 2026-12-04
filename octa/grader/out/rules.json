@@ -1,0 +1,70 @@
+{
+ "parameters": {
+  "T_ALL": 64.0,
+  "N_ALL": 1,
+  "Z_HI": 1.5,
+  "Z_LO": 1.375,
+  "L_THICK": 0,
+  "SIGMA_THICK": 0.0,
+  "REACH_THICK": 2.25,
+  "LEVEL_THICK": 0.2,
+  "S_THIN": 1.25,
+  "L_THIN": 8,
+  "D_RING": 25.0,
+  "S_DEEP": 1.5,
+  "L_DEEP": 0
+ },
+ "units": {
+  "T_ALL": "grey level of the export, 0 to 255",
+  "N_ALL": "pixels",
+  "Z_HI": "SDs of the picture above its mean, grey on the ridge",
+  "Z_LO": "the same",
+  "L_THICK": "pixels of connected centre line",
+  "SIGMA_THICK": "px (0: the picture as it is)",
+  "REACH_THICK": "px from a chosen centre line",
+  "LEVEL_THICK": "SDs of the picture above its mean, grey of the pixel",
+  "S_THIN": "SDs of the picture, ridge above the gap beside it",
+  "L_THIN": "pixels of connected centre line",
+  "D_RING": "px outside the edge of the avascular zone",
+  "S_DEEP": "SDs of the picture, ridge above the gap beside it",
+  "L_DEEP": "pixels of connected centre line"
+ },
+ "fitted_on": {
+  "all": "Giarratano, training regions 1 to 21 (T_ALL, N_ALL)",
+  "thick_and_thin": "ROSE-1 superficial, train folder 01 to 25 (Z_HI, Z_LO, L_THICK, SIGMA_THICK, REACH_THICK, LEVEL_THICK, S_THIN, L_THIN)",
+  "deep": "ROSE-1 deep, train folder 01 to 25 (D_RING, S_DEEP, L_DEEP)",
+  "large": "not fitted here: the set maker's Z_STAR 1.61 and stroke margin 0.51 px, from OCTA-500 eyes 10301 to 10440",
+  "validation_parts": "read once after the fit, nothing fitted: Giarratano 22 to 30, ROSE-1 26 to 30, OCTA-500 10441 to 10450",
+  "test_parts": "never opened"
+ },
+ "fixed_and_not_fitted": {
+  "K0": "0.10 SD per px2: least curvature of a candidate ridge",
+  "SPUR_PX": "4 px: free-ended paths shorter than this are no lines",
+  "PIECE_PX": "8 px of path share one cross-section",
+  "wide_vessels": "the measuring judge's rule (35 um, 250 um, half way from the median to the plateau)",
+  "zone": "the measuring judge's fixed rule (vessel mask at 0.35 of the plateau)",
+  "truth_reach": "pixels: 2 px; centre lines and pieces: 1 px (the eight neighbours)"
+ },
+ "variants": {
+  "s": {
+   "changes": {
+    "T_ALL": 70.0,
+    "Z_HI": 1.75,
+    "Z_LO": 1.625,
+    "S_THIN": 1.5,
+    "D_RING": 20.0
+   },
+   "reason": "a stricter cut of what is visible: all 6 grey levels up (one SD of the graders' own cut between the training regions is 5.6), thick and capillary lines a quarter of an SD of the picture up (the graders' choice of thick goes from a quarter to three quarters marked over 1 SD), the ring of the deep label 5 px narrower (its marked share falls from 0.76 to 0.25 between 10 and 30 px)"
+  },
+  "l": {
+   "changes": {
+    "T_ALL": 58.0,
+    "Z_HI": 1.25,
+    "Z_LO": 1.125,
+    "S_THIN": 1.0,
+    "D_RING": 30.0
+   },
+   "reason": "a looser cut of what is visible: the same steps the other way"
+  }
+ }
+}

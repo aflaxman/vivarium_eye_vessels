@@ -1,0 +1,312 @@
+[
+ {
+  "check": "the stored reference is what the records give now",
+  "got": true,
+  "want": true,
+  "pass": true
+ },
+ {
+  "check": "angiovue_3mm: rater's closed share (picture enlarged twice, cut 0.4 W) (median of the real set)",
+  "got": 0.008,
+  "want": 0.008,
+  "pass": true
+ },
+ {
+  "check": "angiovue_3mm: closed share at the cut that leaves 15 mm/mm2 of line (median of the real set)",
+  "got": 0.089,
+  "want": 0.089,
+  "pass": true
+ },
+ {
+  "check": "angiovue_3mm: the cut that leaves 15 mm/mm2 of line (W) (median of the real set)",
+  "got": 0.326,
+  "want": 0.326,
+  "pass": true
+ },
+ {
+  "check": "angiovue_3mm: share of the line in links at 14 mm/mm2 (median of the real set)",
+  "got": 0.312,
+  "want": 0.312,
+  "pass": true
+ },
+ {
+  "check": "angiovue_3mm: largest piece, share of the line, at 15 mm/mm2 (median of the real set)",
+  "got": 0.11,
+  "want": 0.11,
+  "pass": true
+ },
+ {
+  "check": "angiovue_3mm: length of line at 0.5 W (mm/mm2) (median of the real set)",
+  "got": 7.6,
+  "want": 7.6,
+  "pass": true
+ },
+ {
+  "check": "angiovue_3mm: alignment between strands (300 um blocks, 0.3 W) (median of the real set)",
+  "got": 0.187,
+  "want": 0.187,
+  "pass": true
+ },
+ {
+  "check": "angiovue_3mm: beading: SD over the mean brightness along a line (median of the real set)",
+  "got": 0.197,
+  "want": 0.197,
+  "pass": true
+ },
+ {
+  "check": "angiovue_3mm: floor level (W) (median of the real set)",
+  "got": 0.141,
+  "want": 0.141,
+  "pass": true
+ },
+ {
+  "check": "angiovue_3mm: grain of the floor (W) (median of the real set)",
+  "got": 0.042,
+  "want": 0.042,
+  "pass": true
+ },
+ {
+  "check": "angiovue_3mm: tracer (0.25 W): free ends per mm (median of the real set)",
+  "got": 10.09,
+  "want": 10.09,
+  "pass": true
+ },
+ {
+  "check": "angiovue_3mm: vessels that stand out on 0.60 mm (mean of the real set)",
+  "got": 5.3,
+  "want": 5.3,
+  "pass": true
+ },
+ {
+  "check": "angiovue_3mm: vessels that stand out on 0.80 mm (mean of the real set)",
+  "got": 10.1,
+  "want": 10.1,
+  "pass": true
+ },
+ {
+  "check": "angiovue_3mm: vessels that stand out on 1.00 mm (mean of the real set)",
+  "got": 12.4,
+  "want": 12.4,
+  "pass": true
+ },
+ {
+  "check": "angiovue_3mm: vessels that stand out on 1.20 mm (mean of the real set)",
+  "got": 13.7,
+  "want": 13.7,
+  "pass": true
+ },
+ {
+  "check": "angiovue_3mm: spokes among all crossings on 0.60 mm",
+  "got": 0.8,
+  "want": 0.8,
+  "pass": true
+ },
+ {
+  "check": "angiovue_3mm: spokes among all crossings on 0.80 mm",
+  "got": 1.7,
+  "want": 1.7,
+  "pass": true
+ },
+ {
+  "check": "angiovue_3mm: spokes among all crossings on 1.00 mm",
+  "got": 2.7,
+  "want": 2.7,
+  "pass": true
+ },
+ {
+  "check": "angiovue_3mm: spokes among all crossings on 1.20 mm",
+  "got": 4.0,
+  "want": 4.0,
+  "pass": true
+ },
+ {
+  "check": "triton_3mm: rater's closed share (picture enlarged twice, cut 0.4 W) (median of the real set)",
+  "got": 0.018,
+  "want": 0.018,
+  "pass": true
+ },
+ {
+  "check": "triton_3mm: closed share at the cut that leaves 15 mm/mm2 of line (median of the real set)",
+  "got": 0.158,
+  "want": 0.158,
+  "pass": true
+ },
+ {
+  "check": "triton_3mm: the cut that leaves 15 mm/mm2 of line (W) (median of the real set)",
+  "got": 0.341,
+  "want": 0.341,
+  "pass": true
+ },
+ {
+  "check": "triton_3mm: share of the line in links at 14 mm/mm2 (median of the real set)",
+  "got": 0.311,
+  "want": 0.311,
+  "pass": true
+ },
+ {
+  "check": "triton_3mm: largest piece, share of the line, at 15 mm/mm2 (median of the real set)",
+  "got": 0.096,
+  "want": 0.096,
+  "pass": true
+ },
+ {
+  "check": "triton_3mm: length of line at 0.5 W (mm/mm2) (median of the real set)",
+  "got": 6.5,
+  "want": 6.5,
+  "pass": true
+ },
+ {
+  "check": "triton_3mm: alignment between strands (300 um blocks, 0.3 W) (median of the real set)",
+  "got": 0.094,
+  "want": 0.094,
+  "pass": true
+ },
+ {
+  "check": "triton_3mm: beading: SD over the mean brightness along a line (median of the real set)",
+  "got": 0.181,
+  "want": 0.181,
+  "pass": true
+ },
+ {
+  "check": "triton_3mm: floor level (W) (median of the real set)",
+  "got": 0.178,
+  "want": 0.178,
+  "pass": true
+ },
+ {
+  "check": "triton_3mm: grain of the floor (W) (median of the real set)",
+  "got": 0.055,
+  "want": 0.055,
+  "pass": true
+ },
+ {
+  "check": "triton_3mm: tracer (0.25 W): free ends per mm (median of the real set)",
+  "got": 10.39,
+  "want": 10.39,
+  "pass": true
+ },
+ {
+  "check": "triton_3mm: vessels that stand out on 0.60 mm (mean of the real set)",
+  "got": 4.5,
+  "want": 4.5,
+  "pass": true
+ },
+ {
+  "check": "triton_3mm: vessels that stand out on 0.80 mm (mean of the real set)",
+  "got": 8.9,
+  "want": 8.9,
+  "pass": true
+ },
+ {
+  "check": "triton_3mm: vessels that stand out on 1.00 mm (mean of the real set)",
+  "got": 11.9,
+  "want": 11.9,
+  "pass": true
+ },
+ {
+  "check": "triton_3mm: vessels that stand out on 1.20 mm (mean of the real set)",
+  "got": 15.5,
+  "want": 15.5,
+  "pass": true
+ },
+ {
+  "check": "triton_3mm: spokes among all crossings on 0.60 mm",
+  "got": 0.8,
+  "want": 0.8,
+  "pass": true
+ },
+ {
+  "check": "triton_3mm: spokes among all crossings on 0.80 mm",
+  "got": 2.2,
+  "want": 2.2,
+  "pass": true
+ },
+ {
+  "check": "triton_3mm: spokes among all crossings on 1.00 mm",
+  "got": 3.2,
+  "want": 3.2,
+  "pass": true
+ },
+ {
+  "check": "triton_3mm: spokes among all crossings on 1.20 mm",
+  "got": 3.6,
+  "want": 3.6,
+  "pass": true
+ },
+ {
+  "check": "triton_3mm: on 1.2 mm, vessels that stand out and look under 22 um wide",
+  "got": 1.5,
+  "want": 1.5,
+  "pass": true
+ },
+ {
+  "check": "triton_3mm: on 1.2 mm, vessels that stand out and look 22 to 26 um wide",
+  "got": 4.4,
+  "want": 4.4,
+  "pass": true
+ },
+ {
+  "check": "triton_3mm: on 1.2 mm, vessels that stand out and look 26 to 30 um wide",
+  "got": 4.6,
+  "want": 4.6,
+  "pass": true
+ },
+ {
+  "check": "triton_3mm: on 1.2 mm, vessels that stand out and look 30 to 36 um wide",
+  "got": 3.3,
+  "want": 3.3,
+  "pass": true
+ },
+ {
+  "check": "triton_3mm: on 1.2 mm, vessels that stand out and look 36 and more um wide",
+  "got": 1.7,
+  "want": 1.7,
+  "pass": true
+ },
+ {
+  "check": "triton_3mm: the verification's counter at T 0.50, mean of the four circles",
+  "got": 12.5,
+  "want": 12.5,
+  "pass": true
+ },
+ {
+  "check": "triton_3mm: the same at T 0.60",
+  "got": 8.2,
+  "want": 8.2,
+  "pass": true
+ },
+ {
+  "check": "pictures per real set",
+  "got": [
+   30,
+   36,
+   30,
+   36
+  ],
+  "want": [
+   30,
+   36,
+   30,
+   36
+  ],
+  "pass": true
+ },
+ {
+  "check": "the CV of a look is the experiment's (run_models.CV4)",
+  "got": true,
+  "want": true,
+  "pass": true
+ },
+ {
+  "check": "form VL is the experiment's variant VL",
+  "got": true,
+  "want": true,
+  "pass": true
+ },
+ {
+  "check": "form VLB is the experiment's variant VLB",
+  "got": true,
+  "want": true,
+  "pass": true
+ }
+]

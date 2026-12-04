@@ -1,0 +1,6 @@
+set r2_fitted_loss_dvc: 96 images, 9.87 um per pixel, device optovue_rtvue_xr, slab dvc, label policies ['thin']
+  giarratano: skipped, the set has no label of policy 'all' (folders ['all'])
+  rose1_svc: skipped, the set has no label of policy 'thick_thin' (folders ['thick', 'thin'])
+  rose1_dvc: label policy thin
+  octa500_3m: skipped, the set has no label of policy 'large' (folders ['large'])
+  mode: TEST (real test parts; records in runs/); seeds [0]; 2000 steps per training

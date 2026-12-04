@@ -1,0 +1,622 @@
+{
+ "made": "2026-12-03 12:57 UTC",
+ "rule_A_recommended": "T6+T3@20",
+ "rule_B_second": "T1+T6+T3@20",
+ "renderer": "work/renderer (frozen copy), triton_3mm, judging mode, form loss, loss number 0.2859",
+ "tiles": {
+  "tile_001.png": {
+   "group": "T0",
+   "source": "seed 6406, prototype fitted, rule T0",
+   "seed": 6406,
+   "design": "fitted",
+   "rule": "T0",
+   "field_centre_mm": [
+    0.07317499410099115,
+    -0.1253524657857481
+   ],
+   "offset_of": "50-59_3_R",
+   "noise_seed": 6406,
+   "bytes": 89684
+  },
+  "tile_002.png": {
+   "group": "rule B",
+   "source": "seed 6420, prototype fitted, rule T1+T6+T3@20",
+   "seed": 6420,
+   "design": "fitted",
+   "rule": "T1+T6+T3@20",
+   "field_centre_mm": [
+    0.15156897380881906,
+    0.09433403003847288
+   ],
+   "offset_of": "60-69_3_R",
+   "noise_seed": 6420,
+   "bytes": 90181
+  },
+  "tile_003.png": {
+   "group": "rule A",
+   "source": "seed 6410, prototype fitted, rule T6+T3@20",
+   "seed": 6410,
+   "design": "fitted",
+   "rule": "T6+T3@20",
+   "field_centre_mm": [
+    0.07317499410099115,
+    -0.1253524657857481
+   ],
+   "offset_of": "50-59_3_R",
+   "noise_seed": 6410,
+   "bytes": 89625
+  },
+  "tile_004.png": {
+   "group": "rule A",
+   "source": "seed 6413, prototype lobules, rule T6+T3@20",
+   "seed": 6413,
+   "design": "lobules",
+   "rule": "T6+T3@20",
+   "field_centre_mm": [
+    0.016187985033259356,
+    -0.16497713414634144
+   ],
+   "offset_of": "40-49_2_R",
+   "noise_seed": 6413,
+   "bytes": 88014
+  },
+  "tile_005.png": {
+   "group": "real",
+   "source": "OCTAGON healthy, 3 mm, superficial, 50-59_3_R",
+   "zone_offset_um": [
+    -73.17499410099116,
+    -125.35246578574811
+   ],
+   "bytes": 87016
+  },
+  "tile_006.png": {
+   "group": "real",
+   "source": "OCTAGON healthy, 3 mm, superficial, 10-19_2_R",
+   "zone_offset_um": [
+    -5.476238019169344,
+    -72.22194488817894
+   ],
+   "bytes": 90836
+  },
+  "tile_007.png": {
+   "group": "rule B",
+   "source": "seed 6419, prototype lobules, rule T1+T6+T3@20",
+   "seed": 6419,
+   "design": "lobules",
+   "rule": "T1+T6+T3@20",
+   "field_centre_mm": [
+    0.047547915394013526,
+    -0.07170128283445329
+   ],
+   "offset_of": "50-59_1_R",
+   "noise_seed": 6419,
+   "bytes": 88057
+  },
+  "tile_008.png": {
+   "group": "real",
+   "source": "OCTAGON healthy, 3 mm, superficial, 40-49_1_R",
+   "zone_offset_um": [
+    -101.50615464632446,
+    163.4166955617199
+   ],
+   "bytes": 90585
+  },
+  "tile_009.png": {
+   "group": "rule B",
+   "source": "seed 6418, prototype fitted, rule T1+T6+T3@20",
+   "seed": 6418,
+   "design": "fitted",
+   "rule": "T1+T6+T3@20",
+   "field_centre_mm": [
+    0.050418951432408224,
+    -0.045804890331244505
+   ],
+   "offset_of": "20-29_2_R",
+   "noise_seed": 6418,
+   "bytes": 91401
+  },
+  "tile_010.png": {
+   "group": "rule A",
+   "source": "seed 6416, prototype fitted, rule T6+T3@20",
+   "seed": 6416,
+   "design": "fitted",
+   "rule": "T6+T3@20",
+   "field_centre_mm": [
+    0.047547915394013526,
+    -0.07170128283445329
+   ],
+   "offset_of": "50-59_1_R",
+   "noise_seed": 6416,
+   "bytes": 91374
+  },
+  "tile_011.png": {
+   "group": "real",
+   "source": "OCTAGON healthy, 3 mm, superficial, 10-19_1_R",
+   "zone_offset_um": [
+    179.84123995983924,
+    232.27911646586347
+   ],
+   "bytes": 91825
+  },
+  "tile_012.png": {
+   "group": "T0",
+   "source": "seed 6408, prototype fitted, rule T0",
+   "seed": 6408,
+   "design": "fitted",
+   "rule": "T0",
+   "field_centre_mm": [
+    0.0728109993997598,
+    -0.05071559873949569
+   ],
+   "offset_of": "20-29_3_R",
+   "noise_seed": 6408,
+   "bytes": 90101
+  },
+  "tile_013.png": {
+   "group": "T0",
+   "source": "seed 6407, prototype lobules, rule T0",
+   "seed": 6407,
+   "design": "lobules",
+   "rule": "T0",
+   "field_centre_mm": [
+    0.07317499410099115,
+    -0.1253524657857481
+   ],
+   "offset_of": "50-59_3_R",
+   "noise_seed": 6407,
+   "bytes": 88942
+  },
+  "tile_014.png": {
+   "group": "real",
+   "source": "OCTAGON healthy, 3 mm, superficial, 20-29_1_R",
+   "zone_offset_um": [
+    16.431898124023014,
+    -124.90147863470557
+   ],
+   "bytes": 90611
+  },
+  "tile_015.png": {
+   "group": "rule B",
+   "source": "seed 6422, prototype fitted, rule T1+T6+T3@20",
+   "seed": 6422,
+   "design": "fitted",
+   "rule": "T1+T6+T3@20",
+   "field_centre_mm": [
+    -0.09622901198110023,
+    -0.01147432922713465
+   ],
+   "offset_of": "40-49_3_R",
+   "noise_seed": 6422,
+   "bytes": 89565
+  },
+  "tile_016.png": {
+   "group": "rule B",
+   "source": "seed 6423, prototype lobules, rule T1+T6+T3@20",
+   "seed": 6423,
+   "design": "lobules",
+   "rule": "T1+T6+T3@20",
+   "field_centre_mm": [
+    -0.004626648869346717,
+    -0.08440640703517575
+   ],
+   "offset_of": "60-69_1_R",
+   "noise_seed": 6423,
+   "bytes": 89742
+  },
+  "tile_017.png": {
+   "group": "rule B",
+   "source": "seed 6421, prototype lobules, rule T1+T6+T3@20",
+   "seed": 6421,
+   "design": "lobules",
+   "rule": "T1+T6+T3@20",
+   "field_centre_mm": [
+    -0.09622901198110023,
+    -0.01147432922713465
+   ],
+   "offset_of": "40-49_3_R",
+   "noise_seed": 6421,
+   "bytes": 88568
+  },
+  "tile_018.png": {
+   "group": "real",
+   "source": "OCTAGON healthy, 3 mm, superficial, 60-69_3_R",
+   "zone_offset_um": [
+    -151.56897380881907,
+    94.33403003847287
+   ],
+   "bytes": 90603
+  },
+  "tile_019.png": {
+   "group": "real",
+   "source": "OCTAGON healthy, 3 mm, superficial, 20-29_2_R",
+   "zone_offset_um": [
+    -50.41895143240822,
+    -45.80489033124451
+   ],
+   "bytes": 91308
+  },
+  "tile_020.png": {
+   "group": "rule A",
+   "source": "seed 6411, prototype lobules, rule T6+T3@20",
+   "seed": 6411,
+   "design": "lobules",
+   "rule": "T6+T3@20",
+   "field_centre_mm": [
+    0.08284500371471025,
+    -0.14215499628528977
+   ],
+   "offset_of": "30-39_3_R",
+   "noise_seed": 6411,
+   "bytes": 89587
+  },
+  "tile_021.png": {
+   "group": "rule B",
+   "source": "seed 6424, prototype fitted, rule T1+T6+T3@20",
+   "seed": 6424,
+   "design": "fitted",
+   "rule": "T1+T6+T3@20",
+   "field_centre_mm": [
+    -0.016431898124023014,
+    -0.12490147863470556
+   ],
+   "offset_of": "20-29_1_R",
+   "noise_seed": 6424,
+   "bytes": 90786
+  },
+  "tile_022.png": {
+   "group": "T0",
+   "source": "seed 6401, prototype lobules, rule T0",
+   "seed": 6401,
+   "design": "lobules",
+   "rule": "T0",
+   "field_centre_mm": [
+    -0.09622901198110023,
+    -0.01147432922713465
+   ],
+   "offset_of": "40-49_3_R",
+   "noise_seed": 6401,
+   "bytes": 89629
+  },
+  "tile_023.png": {
+   "group": "rule A",
+   "source": "seed 6414, prototype fitted, rule T6+T3@20",
+   "seed": 6414,
+   "design": "fitted",
+   "rule": "T6+T3@20",
+   "field_centre_mm": [
+    0.15156897380881906,
+    0.09433403003847288
+   ],
+   "offset_of": "60-69_3_R",
+   "noise_seed": 6414,
+   "bytes": 89870
+  },
+  "tile_024.png": {
+   "group": "T0",
+   "source": "seed 6404, prototype fitted, rule T0",
+   "seed": 6404,
+   "design": "fitted",
+   "rule": "T0",
+   "field_centre_mm": [
+    0.005476238019169344,
+    -0.07222194488817894
+   ],
+   "offset_of": "10-19_2_R",
+   "noise_seed": 6404,
+   "bytes": 89357
+  },
+  "tile_025.png": {
+   "group": "rule A",
+   "source": "seed 6415, prototype lobules, rule T6+T3@20",
+   "seed": 6415,
+   "design": "lobules",
+   "rule": "T6+T3@20",
+   "field_centre_mm": [
+    0.016187985033259356,
+    -0.16497713414634144
+   ],
+   "offset_of": "40-49_2_R",
+   "noise_seed": 6415,
+   "bytes": 88898
+  },
+  "tile_026.png": {
+   "group": "T0",
+   "source": "seed 6402, prototype fitted, rule T0",
+   "seed": 6402,
+   "design": "fitted",
+   "rule": "T0",
+   "field_centre_mm": [
+    -0.17984123995983925,
+    0.23227911646586347
+   ],
+   "offset_of": "10-19_1_R",
+   "noise_seed": 6402,
+   "bytes": 89456
+  },
+  "tile_027.png": {
+   "group": "T0",
+   "source": "seed 6403, prototype lobules, rule T0",
+   "seed": 6403,
+   "design": "lobules",
+   "rule": "T0",
+   "field_centre_mm": [
+    -0.004626648869346717,
+    -0.08440640703517575
+   ],
+   "offset_of": "60-69_1_R",
+   "noise_seed": 6403,
+   "bytes": 89857
+  },
+  "tile_028.png": {
+   "group": "rule B",
+   "source": "seed 6417, prototype lobules, rule T1+T6+T3@20",
+   "seed": 6417,
+   "design": "lobules",
+   "rule": "T1+T6+T3@20",
+   "field_centre_mm": [
+    0.07317499410099115,
+    -0.1253524657857481
+   ],
+   "offset_of": "50-59_3_R",
+   "noise_seed": 6417,
+   "bytes": 88694
+  },
+  "tile_029.png": {
+   "group": "real",
+   "source": "OCTAGON healthy, 3 mm, superficial, 10-19_3_R",
+   "zone_offset_um": [
+    -69.77266248574692,
+    -3.59179019384257
+   ],
+   "bytes": 91826
+  },
+  "tile_030.png": {
+   "group": "T0",
+   "source": "seed 6405, prototype lobules, rule T0",
+   "seed": 6405,
+   "design": "lobules",
+   "rule": "T0",
+   "field_centre_mm": [
+    -0.09622901198110023,
+    -0.01147432922713465
+   ],
+   "offset_of": "40-49_3_R",
+   "noise_seed": 6405,
+   "bytes": 89210
+  },
+  "tile_031.png": {
+   "group": "rule A",
+   "source": "seed 6412, prototype fitted, rule T6+T3@20",
+   "seed": 6412,
+   "design": "fitted",
+   "rule": "T6+T3@20",
+   "field_centre_mm": [
+    0.10150615464632447,
+    0.1634166955617199
+   ],
+   "offset_of": "40-49_1_R",
+   "noise_seed": 6412,
+   "bytes": 90471
+  },
+  "tile_032.png": {
+   "group": "rule A",
+   "source": "seed 6409, prototype lobules, rule T6+T3@20",
+   "seed": 6409,
+   "design": "lobules",
+   "rule": "T6+T3@20",
+   "field_centre_mm": [
+    0.016187985033259356,
+    -0.16497713414634144
+   ],
+   "offset_of": "40-49_2_R",
+   "noise_seed": 6409,
+   "bytes": 88747
+  }
+ },
+ "groups": {
+  "real": {
+   "tiles": 8,
+   "mean_grey": {
+    "mean": 75.08316772460938,
+    "sd": 1.5926538930643144,
+    "min": 71.891259765625,
+    "max": 76.7592578125
+   },
+   "grey_p99": {
+    "mean": 238.75,
+    "sd": 1.9820624179302297,
+    "min": 236.0,
+    "max": 243.0
+   },
+   "grey_p50": {
+    "mean": 64.0,
+    "sd": 1.8516401995451028,
+    "min": 60.0,
+    "max": 66.0
+   },
+   "share_black": {
+    "mean": 0.016905517578125,
+    "sd": 0.0026329464039501534,
+    "min": 0.013642578125,
+    "max": 0.02130859375
+   },
+   "share_white": {
+    "mean": 0.0020263671875,
+    "sd": 0.0004316803926816474,
+    "min": 0.001513671875,
+    "max": 0.002880859375
+   },
+   "sd_grey": {
+    "mean": 53.56559442955203,
+    "sd": 0.971873667980513,
+    "min": 52.671842541308315,
+    "max": 55.65670589200334
+   },
+   "file_bytes": {
+    "mean": 90576.25,
+    "sd": 1530.7122291833396,
+    "min": 87016.0,
+    "max": 91826.0
+   },
+   "shape": [
+    320,
+    320
+   ],
+   "bit_depth": 8,
+   "mode": "L"
+  },
+  "T0": {
+   "tiles": 8,
+   "mean_grey": {
+    "mean": 75.17528442382812,
+    "sd": 2.5169402047717986,
+    "min": 71.0197265625,
+    "max": 77.618671875
+   },
+   "grey_p99": {
+    "mean": 239.5,
+    "sd": 0.5345224838248488,
+    "min": 239.0,
+    "max": 240.0
+   },
+   "grey_p50": {
+    "mean": 62.125,
+    "sd": 4.0155946010522525,
+    "min": 56.0,
+    "max": 67.0
+   },
+   "share_black": {
+    "mean": 0.012288818359375,
+    "sd": 0.00285106049838778,
+    "min": 0.00953125,
+    "max": 0.018388671875
+   },
+   "share_white": {
+    "mean": 0.003016357421875,
+    "sd": 0.00021206332306202051,
+    "min": 0.00275390625,
+    "max": 0.003310546875
+   },
+   "sd_grey": {
+    "mean": 55.5066352830969,
+    "sd": 1.0636874064214463,
+    "min": 53.98428134075956,
+    "max": 56.69974720516399
+   },
+   "file_bytes": {
+    "mean": 89529.5,
+    "sd": 368.4007910647626,
+    "min": 88942.0,
+    "max": 90101.0
+   },
+   "shape": [
+    320,
+    320
+   ],
+   "bit_depth": 8,
+   "mode": "L"
+  },
+  "rule A": {
+   "tiles": 8,
+   "mean_grey": {
+    "mean": 75.04333251953125,
+    "sd": 6.535515291253676,
+    "min": 67.245107421875,
+    "max": 88.704677734375
+   },
+   "grey_p99": {
+    "mean": 239.25,
+    "sd": 0.4629100498862757,
+    "min": 239.0,
+    "max": 240.0
+   },
+   "grey_p50": {
+    "mean": 61.8125,
+    "sd": 10.433248706487763,
+    "min": 48.5,
+    "max": 83.0
+   },
+   "share_black": {
+    "mean": 0.01273681640625,
+    "sd": 0.004991496211595037,
+    "min": 0.004345703125,
+    "max": 0.020693359375
+   },
+   "share_white": {
+    "mean": 0.00315185546875,
+    "sd": 0.0001952950606053494,
+    "min": 0.002861328125,
+    "max": 0.00353515625
+   },
+   "sd_grey": {
+    "mean": 55.094062591919226,
+    "sd": 1.0364517008096759,
+    "min": 53.007608364507924,
+    "max": 56.24399855561139
+   },
+   "file_bytes": {
+    "mean": 89573.25,
+    "sd": 1049.455334923788,
+    "min": 88014.0,
+    "max": 91374.0
+   },
+   "shape": [
+    320,
+    320
+   ],
+   "bit_depth": 8,
+   "mode": "L"
+  },
+  "rule B": {
+   "tiles": 8,
+   "mean_grey": {
+    "mean": 74.92472167968751,
+    "sd": 6.296940564891375,
+    "min": 67.860654296875,
+    "max": 84.483291015625
+   },
+   "grey_p99": {
+    "mean": 239.25124999999935,
+    "sd": 0.46215141303666885,
+    "min": 239.0,
+    "max": 240.0
+   },
+   "grey_p50": {
+    "mean": 62.625,
+    "sd": 9.884150371753183,
+    "min": 52.0,
+    "max": 78.0
+   },
+   "share_black": {
+    "mean": 0.012044677734375,
+    "sd": 0.002135716814840672,
+    "min": 0.00962890625,
+    "max": 0.015986328125
+   },
+   "share_white": {
+    "mean": 0.0032421875000000003,
+    "sd": 0.0001170711848348619,
+    "min": 0.003076171875,
+    "max": 0.00341796875
+   },
+   "sd_grey": {
+    "mean": 54.15184978044475,
+    "sd": 0.8011699085823902,
+    "min": 53.06939780293013,
+    "max": 55.37381085408594
+   },
+   "file_bytes": {
+    "mean": 89624.25,
+    "sd": 1150.8476068905536,
+    "min": 88057.0,
+    "max": 91401.0
+   },
+   "shape": [
+    320,
+    320
+   ],
+   "bit_depth": 8,
+   "mode": "L"
+  }
+ }
+}

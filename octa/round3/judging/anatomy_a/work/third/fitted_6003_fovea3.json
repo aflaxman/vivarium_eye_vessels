@@ -1,0 +1,696 @@
+{
+ "design": "fitted",
+ "name": "6003_fovea3",
+ "field": {
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "margin": 0.6
+ },
+ "check_against_round2": {
+  "round2_same_bed_at_one_depth": 373,
+  "this_module": 373,
+  "agree": true,
+  "round2_same_bed_cross_en_face_per_mm2": 53.666666666666664,
+  "this_module_per_mm2": 53.666666666666664
+ },
+ "crossings_in_the_field_proper": {
+  "area_mm2": 9.0,
+  "superficial": {
+   "cross_en_face": 45,
+   "cross_en_face_per_mm2": 5.0,
+   "at_one_depth (round 2's count: gap below 0)": 44,
+   "at_different_depths_per_mm2 (gap 0 or more)": 0.1111111111111111,
+   "by_gap_between_the_walls_in_depth": {
+    "lumens overlap (gap below 0)": {
+     "count": 44,
+     "per_mm2": 4.888888888888889
+    },
+    "walls 0 to 2 um apart": {
+     "count": 0,
+     "per_mm2": 0.0
+    },
+    "2 to 5 um": {
+     "count": 1,
+     "per_mm2": 0.1111111111111111
+    },
+    "more than 5 um": {
+     "count": 0,
+     "per_mm2": 0.0
+    }
+   },
+   "gap_between_the_walls_in_depth_um": {
+    "least": -9.0495828064323,
+    "1 %": -9.04570307414515,
+    "5 %": -9.003485578450135,
+    "median": -8.585417041612875
+   },
+   "by_gap_in_space (least distance of the two pieces less the radii)": {
+    "lumens overlap (gap below 0)": {
+     "count": 45,
+     "per_mm2": 5.0
+    },
+    "walls 0 to 2 um apart": {
+     "count": 0,
+     "per_mm2": 0.0
+    },
+    "2 to 5 um": {
+     "count": 0,
+     "per_mm2": 0.0
+    },
+    "more than 5 um": {
+     "count": 0,
+     "per_mm2": 0.0
+    }
+   },
+   "gap_in_space_um": {
+    "least": -9.053476982182826,
+    "1 %": -9.052360097666282,
+    "5 %": -9.02059552160147,
+    "median": -8.66887414247679
+   },
+   "distance_of_the_centres_in_depth_um": {
+    "least": 0.00988073151748925,
+    "1 %": 0.0137604638046393,
+    "5 %": 0.05597795949965345,
+    "median": 0.36096694509021865,
+    "mean": 1.0968127708936641
+   },
+   "sum_of_the_two_radii_um_median_and_most": [
+    9.059463537949789,
+    9.059463537949789
+   ],
+   "nearest_in_space_examples (x, y mm; gap in depth um; gap in space um)": [
+    [
+     -1.1896,
+     0.9025,
+     -9.05,
+     -9.05
+    ],
+    [
+     0.1937,
+     0.9882,
+     -9.04,
+     -9.05
+    ],
+    [
+     -1.3233,
+     0.7723,
+     -9.01,
+     -9.02
+    ],
+    [
+     0.1856,
+     0.9777,
+     -8.92,
+     -9.02
+    ],
+    [
+     1.4963,
+     0.7053,
+     -9.0,
+     -9.01
+    ],
+    [
+     -1.286,
+     0.8827,
+     -8.99,
+     -9.01
+    ]
+   ]
+  },
+  "intermediate": {
+   "cross_en_face": 287,
+   "cross_en_face_per_mm2": 31.88888888888889,
+   "at_one_depth (round 2's count: gap below 0)": 270,
+   "at_different_depths_per_mm2 (gap 0 or more)": 1.8888888888888888,
+   "by_gap_between_the_walls_in_depth": {
+    "lumens overlap (gap below 0)": {
+     "count": 270,
+     "per_mm2": 30.0
+    },
+    "walls 0 to 2 um apart": {
+     "count": 7,
+     "per_mm2": 0.7777777777777778
+    },
+    "2 to 5 um": {
+     "count": 9,
+     "per_mm2": 1.0
+    },
+    "more than 5 um": {
+     "count": 1,
+     "per_mm2": 0.1111111111111111
+    }
+   },
+   "gap_between_the_walls_in_depth_um": {
+    "least": -8.525357592474556,
+    "1 %": -7.636557351891744,
+    "5 %": -7.056310062110296,
+    "median": -4.553193291982602
+   },
+   "by_gap_in_space (least distance of the two pieces less the radii)": {
+    "lumens overlap (gap below 0)": {
+     "count": 274,
+     "per_mm2": 30.444444444444443
+    },
+    "walls 0 to 2 um apart": {
+     "count": 7,
+     "per_mm2": 0.7777777777777778
+    },
+    "2 to 5 um": {
+     "count": 6,
+     "per_mm2": 0.6666666666666666
+    },
+    "more than 5 um": {
+     "count": 0,
+     "per_mm2": 0.0
+    }
+   },
+   "gap_in_space_um": {
+    "least": -8.5474655378222,
+    "1 %": -7.636681153036347,
+    "5 %": -7.121663243797713,
+    "median": -4.731894541474927
+   },
+   "distance_of_the_centres_in_depth_um": {
+    "least": 0.024149186306818282,
+    "1 %": 0.08340062673208665,
+    "5 %": 0.16149455694256384,
+    "median": 2.02843029817687,
+    "mean": 2.5856829129354053
+   },
+   "sum_of_the_two_radii_um_median_and_most": [
+    6.583680239027476,
+    9.059463537949789
+   ],
+   "nearest_in_space_examples (x, y mm; gap in depth um; gap in space um)": [
+    [
+     1.3726,
+     -1.3111,
+     -8.53,
+     -8.55
+    ],
+    [
+     -0.9549,
+     -0.6055,
+     -7.68,
+     -7.69
+    ],
+    [
+     -0.2328,
+     -1.4436,
+     -7.67,
+     -7.67
+    ],
+    [
+     0.8984,
+     0.5953,
+     -7.63,
+     -7.63
+    ],
+    [
+     -1.0276,
+     0.2113,
+     -7.59,
+     -7.59
+    ],
+    [
+     -0.9885,
+     0.0582,
+     -7.53,
+     -7.53
+    ]
+   ]
+  },
+  "deep": {
+   "cross_en_face": 39,
+   "cross_en_face_per_mm2": 4.333333333333333,
+   "at_one_depth (round 2's count: gap below 0)": 39,
+   "at_different_depths_per_mm2 (gap 0 or more)": 0.0,
+   "by_gap_between_the_walls_in_depth": {
+    "lumens overlap (gap below 0)": {
+     "count": 39,
+     "per_mm2": 4.333333333333333
+    },
+    "walls 0 to 2 um apart": {
+     "count": 0,
+     "per_mm2": 0.0
+    },
+    "2 to 5 um": {
+     "count": 0,
+     "per_mm2": 0.0
+    },
+    "more than 5 um": {
+     "count": 0,
+     "per_mm2": 0.0
+    }
+   },
+   "gap_between_the_walls_in_depth_um": {
+    "least": -9.882896336443222,
+    "1 %": -9.88122953948435,
+    "5 %": -9.852958310317485,
+    "median": -9.624554491691365
+   },
+   "by_gap_in_space (least distance of the two pieces less the radii)": {
+    "lumens overlap (gap below 0)": {
+     "count": 39,
+     "per_mm2": 4.333333333333333
+    },
+    "walls 0 to 2 um apart": {
+     "count": 0,
+     "per_mm2": 0.0
+    },
+    "2 to 5 um": {
+     "count": 0,
+     "per_mm2": 0.0
+    },
+    "more than 5 um": {
+     "count": 0,
+     "per_mm2": 0.0
+    }
+   },
+   "gap_in_space_um": {
+    "least": -9.882897289758493,
+    "1 %": -9.881243561585768,
+    "5 %": -9.853037834614971,
+    "median": -9.627878969650801
+   },
+   "distance_of_the_centres_in_depth_um": {
+    "least": 0.0012322688880406218,
+    "1 %": 0.0019357273782522055,
+    "5 %": 0.004978192740959231,
+    "median": 0.11118140203225657,
+    "mean": 0.14871622449715766
+   },
+   "sum_of_the_two_radii_um_median_and_most": [
+    9.806258804629035,
+    9.920246536142033
+   ],
+   "nearest_in_space_examples (x, y mm; gap in depth um; gap in space um)": [
+    [
+     -1.1274,
+     -1.3504,
+     -9.88,
+     -9.88
+    ],
+    [
+     -0.9395,
+     -1.106,
+     -9.88,
+     -9.88
+    ],
+    [
+     -0.9353,
+     -1.1049,
+     -9.85,
+     -9.85
+    ],
+    [
+     -1.0074,
+     -0.4304,
+     -9.83,
+     -9.83
+    ],
+    [
+     1.2023,
+     1.4637,
+     -9.83,
+     -9.83
+    ],
+    [
+     -0.0452,
+     -1.0083,
+     -9.82,
+     -9.82
+    ]
+   ]
+  }
+ },
+ "crossings_of_vessels_with_different_labels": {
+  "rings_mm_from_the_foveal_centre": [
+   0.0,
+   0.5,
+   0.75,
+   1.0,
+   1.5,
+   10.0
+  ],
+  "superficial x intermediate": {
+   "cross_en_face": 3235,
+   "lumens_overlap_in_depth (round 2's rule)": 4,
+   "lumens_overlap_in_space": 4,
+   "of_those_in_depth_by_ring": [
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "examples (x, y mm, gap in depth um)": [
+    [
+     -0.3481,
+     0.1396,
+     -4.88
+    ],
+    [
+     -0.2945,
+     0.1866,
+     -4.3
+    ],
+    [
+     -0.2929,
+     0.2079,
+     -3.56
+    ],
+    [
+     -0.31,
+     0.2704,
+     -4.77
+    ]
+   ]
+  },
+  "superficial x deep": {
+   "cross_en_face": 3766,
+   "lumens_overlap_in_depth (round 2's rule)": 0,
+   "lumens_overlap_in_space": 0,
+   "of_those_in_depth_by_ring": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "examples (x, y mm, gap in depth um)": []
+  },
+  "superficial x vessel between beds": {
+   "cross_en_face": 657,
+   "lumens_overlap_in_depth (round 2's rule)": 19,
+   "lumens_overlap_in_space": 29,
+   "of_those_in_depth_by_ring": [
+    2,
+    2,
+    1,
+    6,
+    8
+   ],
+   "examples (x, y mm, gap in depth um)": [
+    [
+     -1.4225,
+     -1.4394,
+     -9.38
+    ],
+    [
+     -1.2361,
+     -1.0026,
+     -0.23
+    ],
+    [
+     -1.2227,
+     -1.0714,
+     -3.69
+    ],
+    [
+     -1.2217,
+     -1.0629,
+     -8.08
+    ],
+    [
+     -0.8399,
+     -0.8506,
+     -0.26
+    ],
+    [
+     -1.3603,
+     -0.3328,
+     -9.89
+    ]
+   ]
+  },
+  "intermediate x deep": {
+   "cross_en_face": 4034,
+   "lumens_overlap_in_depth (round 2's rule)": 0,
+   "lumens_overlap_in_space": 0,
+   "of_those_in_depth_by_ring": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "examples (x, y mm, gap in depth um)": []
+  },
+  "intermediate x vessel between beds": {
+   "cross_en_face": 546,
+   "lumens_overlap_in_depth (round 2's rule)": 94,
+   "lumens_overlap_in_space": 127,
+   "of_those_in_depth_by_ring": [
+    1,
+    18,
+    9,
+    51,
+    15
+   ],
+   "examples (x, y mm, gap in depth um)": [
+    [
+     -1.2072,
+     -0.8261,
+     -8.06
+    ],
+    [
+     -1.415,
+     -0.0181,
+     -4.58
+    ],
+    [
+     -1.4131,
+     -0.0323,
+     -3.85
+    ],
+    [
+     -1.2993,
+     -0.1584,
+     -2.74
+    ],
+    [
+     -1.2984,
+     -0.1545,
+     -1.14
+    ],
+    [
+     -1.0181,
+     -0.6221,
+     -1.72
+    ]
+   ]
+  },
+  "deep x vessel between beds": {
+   "cross_en_face": 711,
+   "lumens_overlap_in_depth (round 2's rule)": 47,
+   "lumens_overlap_in_space": 63,
+   "of_those_in_depth_by_ring": [
+    0,
+    4,
+    5,
+    26,
+    12
+   ],
+   "examples (x, y mm, gap in depth um)": [
+    [
+     -1.3001,
+     -1.1351,
+     -7.24
+    ],
+    [
+     -1.1877,
+     -0.8576,
+     -6.19
+    ],
+    [
+     -1.0921,
+     -1.3538,
+     -6.1
+    ],
+    [
+     -0.7715,
+     -0.9742,
+     -11.67
+    ],
+    [
+     -0.7618,
+     -0.9753,
+     -12.87
+    ],
+    [
+     -1.4464,
+     -0.0874,
+     -2.84
+    ]
+   ]
+  }
+ },
+ "inside_the_thickness_of_the_layer_model": {
+  "limits": {
+   "superficial": "z_nfl_gcl to z_gcl_ipl (the ganglion cell layer)",
+   "intermediate": "z_gcl_ipl + 0.6 ipl to z_ipl_inl + 0.45 inl (specification 2.2)",
+   "deep": "z_ipl_inl + 0.45 inl to z_opl_onl (below the intermediate bed's lower limit, above the outer nuclear layer)"
+  },
+  "1.5 mm and more from the foveal centre (the slope no longer acts)": {
+   "superficial": {
+    "capillary_length_mm": 49.736001138447946,
+    "thickness_allowed_um_mean": 42.105462955370974,
+    "share_of_length_with_the_centre_outside": 0.22379041362165014,
+    "share_of_length_with_the_lumen_reaching_outside": 0.37058919303127763,
+    "farthest_a_lumen_reaches_outside_um (above, below)": [
+     6.1281701871379255,
+     6.773207862270494
+    ],
+    "depth_relative_to (z_ipl_inl for the intermediate, z_inl_opl for the deep, z_nfl_gcl for the superficial bed) um: 1, 5, 25, 50, 75, 95, 99 % of length": [
+     1.5910759199908378,
+     11.832603517740111,
+     28.17777429279297,
+     35.75893934690216,
+     41.22373257706103,
+     45.95116887023247,
+     47.803079814255376
+    ]
+   },
+   "intermediate": {
+    "capillary_length_mm": 47.60958263683578,
+    "thickness_allowed_um_mean": 29.20252253487885,
+    "share_of_length_with_the_centre_outside": 0.0005272638882634772,
+    "share_of_length_with_the_lumen_reaching_outside": 0.01920767443953775,
+    "farthest_a_lumen_reaches_outside_um (above, below)": [
+     3.529030359967142,
+     3.3589800936977
+    ],
+    "depth_relative_to (z_ipl_inl for the intermediate, z_inl_opl for the deep, z_nfl_gcl for the superficial bed) um: 1, 5, 25, 50, 75, 95, 99 % of length": [
+     -8.948906433081035,
+     -6.140649737161177,
+     -1.530276443172787,
+     1.5325519154154588,
+     4.68170692886774,
+     8.91417135931649,
+     11.652087382827872
+    ],
+    "share_of_length_above_z_ipl_inl_less_9um (Optovue: in the superficial slab)": 0.009616942287714987,
+    "share_of_length_below_z_ipl_inl_plus_15.6um (Topcon: in the deep slab)": 0.0
+   },
+   "deep": {
+    "capillary_length_mm": 56.20715377991908,
+    "thickness_allowed_um_mean": 43.87032543271651,
+    "share_of_length_with_the_centre_outside": 0.0,
+    "share_of_length_with_the_lumen_reaching_outside": 0.0,
+    "farthest_a_lumen_reaches_outside_um (above, below)": [
+     0.0,
+     0.0
+    ],
+    "depth_relative_to (z_ipl_inl for the intermediate, z_inl_opl for the deep, z_nfl_gcl for the superficial bed) um: 1, 5, 25, 50, 75, 95, 99 % of length": [
+     -5.379902938395034,
+     -4.110997680534911,
+     -2.356396410504752,
+     -0.9995998655332738,
+     0.33477894327269,
+     2.224073510474711,
+     3.639925362224239
+    ]
+   }
+  },
+  "parafoveal ring 0.5 to 1.4 mm": {
+   "superficial": {
+    "capillary_length_mm": 149.983507976285,
+    "thickness_allowed_um_mean": 47.402699900420814,
+    "share_of_length_with_the_centre_outside": 0.21909573810581953,
+    "share_of_length_with_the_lumen_reaching_outside": 0.3473231444285919,
+    "farthest_a_lumen_reaches_outside_um (above, below)": [
+     6.359068812846697,
+     18.66131034391758
+    ],
+    "depth_relative_to (z_ipl_inl for the intermediate, z_inl_opl for the deep, z_nfl_gcl for the superficial bed) um: 1, 5, 25, 50, 75, 95, 99 % of length": [
+     1.8175502689461356,
+     12.100589528222745,
+     30.529181302256966,
+     39.8395391366812,
+     46.965917199451496,
+     52.55587968472997,
+     54.72402908129191
+    ]
+   },
+   "intermediate": {
+    "capillary_length_mm": 141.35149816661936,
+    "thickness_allowed_um_mean": 31.975389435627577,
+    "share_of_length_with_the_centre_outside": 0.0006621998658073345,
+    "share_of_length_with_the_lumen_reaching_outside": 0.011832832988071635,
+    "farthest_a_lumen_reaches_outside_um (above, below)": [
+     3.0250810257581446,
+     6.208774046134985
+    ],
+    "depth_relative_to (z_ipl_inl for the intermediate, z_inl_opl for the deep, z_nfl_gcl for the superficial bed) um: 1, 5, 25, 50, 75, 95, 99 % of length": [
+     -8.966498609610657,
+     -5.689616806634462,
+     -1.39901966242853,
+     1.5918305648767728,
+     4.735488172807181,
+     9.079163988124694,
+     11.782711134061763
+    ],
+    "share_of_length_above_z_ipl_inl_less_9um (Optovue: in the superficial slab)": 0.009736865078206683,
+    "share_of_length_below_z_ipl_inl_plus_15.6um (Topcon: in the deep slab)": 0.00048065313603847096
+   },
+   "deep": {
+    "capillary_length_mm": 157.57183064385958,
+    "thickness_allowed_um_mean": 50.59441463290751,
+    "share_of_length_with_the_centre_outside": 0.0,
+    "share_of_length_with_the_lumen_reaching_outside": 0.0,
+    "farthest_a_lumen_reaches_outside_um (above, below)": [
+     0.0,
+     0.0
+    ],
+    "depth_relative_to (z_ipl_inl for the intermediate, z_inl_opl for the deep, z_nfl_gcl for the superficial bed) um: 1, 5, 25, 50, 75, 95, 99 % of length": [
+     -5.5810451758156185,
+     -4.262229507376924,
+     -2.2782972183143233,
+     -0.9773749630908046,
+     0.35238911375248816,
+     2.2576078248027764,
+     3.618247377449535
+    ]
+   }
+  }
+ },
+ "how_the_bed_fills_its_thickness": {
+  "parafoveal ring 0.5 to 1.4 mm": {
+   "superficial": {
+    "inclination_deg_mean (length-weighted, round 2's number)": 20.755318370673198,
+    "share_of_length_steeper_than_20deg": 0.40375537752645646,
+    "share_of_length_steeper_than_45deg": 0.148159500130047,
+    "sd_of_depth_about_the_local_sheet_um (within 60 um)": 8.935521648497371,
+    "range_of_depth_about_the_local_sheet_um (5 % to 95 % of length)": [
+     -17.176951219579326,
+     11.97853977166614
+    ]
+   },
+   "intermediate": {
+    "inclination_deg_mean (length-weighted, round 2's number)": 6.511688808836533,
+    "share_of_length_steeper_than_20deg": 0.03893548876395567,
+    "share_of_length_steeper_than_45deg": 0.0020475264635347063,
+    "sd_of_depth_about_the_local_sheet_um (within 60 um)": 3.0290456930864713,
+    "range_of_depth_about_the_local_sheet_um (5 % to 95 % of length)": [
+     -5.078553268227745,
+     5.051498554003761
+    ]
+   },
+   "deep": {
+    "inclination_deg_mean (length-weighted, round 2's number)": 4.2502407608312165,
+    "share_of_length_steeper_than_20deg": 0.002936625135564166,
+    "share_of_length_steeper_than_45deg": 2.887301727848985e-05,
+    "sd_of_depth_about_the_local_sheet_um (within 60 um)": 1.7145888559714901,
+    "range_of_depth_about_the_local_sheet_um (5 % to 95 % of length)": [
+     -2.9304724065007033,
+     2.7462440452790893
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,163 @@
+[
+ {
+  "check": "plain lines: pieces along rows found",
+  "value": 1.0,
+  "expected": 1,
+  "tolerance": 0,
+  "ok": true
+ },
+ {
+  "check": "plain lines: pieces along columns found",
+  "value": 1.0,
+  "expected": 1,
+  "tolerance": 0,
+  "ok": true
+ },
+ {
+  "check": "plain lines: no beading (rows)",
+  "value": 3.789561257387201e-16,
+  "expected": 0.0,
+  "tolerance": 0.01,
+  "ok": true
+ },
+ {
+  "check": "white per pixel, row: beading of the picture as it is",
+  "value": 0.27868420173361935,
+  "expected": 0.282842712474619,
+  "tolerance": 0.03,
+  "ok": true
+ },
+ {
+  "check": "white per pixel, row: nothing reaches across (the crest follows the brighter pixel: a small negative value)",
+  "value": 0.05016775939143001,
+  "expected": 0.0,
+  "tolerance": 0.1,
+  "ok": true
+ },
+ {
+  "check": "white per pixel, col: beading of the picture as it is",
+  "value": 0.27892126715581894,
+  "expected": 0.282842712474619,
+  "tolerance": 0.03,
+  "ok": true
+ },
+ {
+  "check": "white per pixel, col: nothing reaches across (the crest follows the brighter pixel: a small negative value)",
+  "value": -0.06426711646965938,
+  "expected": 0.0,
+  "tolerance": 0.1,
+  "ok": true
+ },
+ {
+  "check": "white per pixel: rows and columns bead alike",
+  "value": 0.9991500632970122,
+  "expected": 1.0,
+  "tolerance": 0.08,
+  "ok": true
+ },
+ {
+  "check": "factor across the line, row: reaches across",
+  "value": 0.9996068624589899,
+  "expected": 1.0,
+  "tolerance": 0.03,
+  "ok": true
+ },
+ {
+  "check": "factor across the line, row: side fluctuates as the centre does (relative)",
+  "value": 0.499904519880595,
+  "expected": 0.5005531347669072,
+  "tolerance": 0.05,
+  "ok": true
+ },
+ {
+  "check": "factor across the line, col: reaches across",
+  "value": 0.9999999999999998,
+  "expected": 1.0,
+  "tolerance": 0.03,
+  "ok": true
+ },
+ {
+  "check": "factor across the line, col: side fluctuates as the centre does (relative)",
+  "value": 0.5005531347669072,
+  "expected": 0.5005531347669072,
+  "tolerance": 0.05,
+  "ok": true
+ },
+ {
+  "check": "moment of a row, lines along columns: bead",
+  "value": 0.27387858142603655,
+  "expected": 0.282842712474619,
+  "tolerance": 0.03,
+  "ok": true
+ },
+ {
+  "check": "moment of a row, lines along columns: reaches across",
+  "value": 0.9999958032507339,
+  "expected": 1.0,
+  "tolerance": 0.03,
+  "ok": true
+ },
+ {
+  "check": "moment of a row, lines along rows: no bead along the line",
+  "value": 1.815526439844306e-16,
+  "expected": 0.0,
+  "tolerance": 0.03,
+  "ok": true
+ },
+ {
+  "check": "dips across, row: share of dips",
+  "value": 0.09944751381215469,
+  "expected": 0.1,
+  "tolerance": 0.025,
+  "ok": true
+ },
+ {
+  "check": "dips across, row: they reach across",
+  "value": 1.0,
+  "expected": 1.0,
+  "tolerance": 0.03,
+  "ok": true
+ },
+ {
+  "check": "dips across, col: share of dips",
+  "value": 0.11623931623931624,
+  "expected": 0.1,
+  "tolerance": 0.025,
+  "ok": true
+ },
+ {
+  "check": "dips across, col: they reach across",
+  "value": 1.0,
+  "expected": 1.0,
+  "tolerance": 0.03,
+  "ok": true
+ },
+ {
+  "check": "dips per pixel, row: share of dips",
+  "value": 0.08553157474020784,
+  "expected": 0.1,
+  "tolerance": 0.025,
+  "ok": true
+ },
+ {
+  "check": "dips per pixel, row: they do not reach across",
+  "value": 0.0,
+  "expected": 0.01,
+  "tolerance": 0.03,
+  "ok": true
+ },
+ {
+  "check": "dips per pixel, col: share of dips",
+  "value": 0.10344827586206896,
+  "expected": 0.1,
+  "tolerance": 0.025,
+  "ok": true
+ },
+ {
+  "check": "dips per pixel, col: they do not reach across",
+  "value": 0.016666666666666666,
+  "expected": 0.01,
+  "tolerance": 0.03,
+  "ok": true
+ }
+]

@@ -1,0 +1,34 @@
+mesh_physics_svc all   picture moved by rows +0.0 columns +0.0: whole-pixel best (0, 0), fraction rows -0.01 columns +0.00  ok
+mesh_physics_svc all   picture moved by rows +0.3 columns -0.4: whole-pixel best (0, 0), fraction rows +0.31 columns -0.43  ok
+mesh_physics_svc all   picture moved by rows -0.5 columns +0.5: whole-pixel best (-1, 1), fraction rows -0.63 columns +0.63  ok
+mesh_physics_svc all   picture moved by rows +0.1 columns +0.1: whole-pixel best (0, 0), fraction rows +0.09 columns +0.09  ok
+mesh_physics_svc all   picture moved by rows +0.0 columns +0.2: whole-pixel best (0, 0), fraction rows -0.01 columns +0.19  ok
+mesh_physics_svc all   picture moved by rows -0.1 columns +0.0: whole-pixel best (0, 0), fraction rows -0.15 columns +0.00  ok
+mesh_physics_svc all   picture moved by rows +1.0 columns +0.0: whole-pixel best (1, 0), fraction rows +1.91 columns -0.00  ok
+mesh_physics_svc all   picture moved by rows +0.0 columns -2.0: whole-pixel best (0, -2), fraction rows +nan columns +nan  ok
+mesh_physics_svc large picture moved by rows +0.0 columns +0.0: whole-pixel best (0, 0), fraction rows -0.00 columns -0.00  ok
+mesh_physics_svc large picture moved by rows +0.3 columns -0.4: whole-pixel best (0, 0), fraction rows +0.31 columns -0.42  ok
+mesh_physics_svc large picture moved by rows -0.5 columns +0.5: whole-pixel best (-1, 1), fraction rows -0.59 columns +0.58  ok
+mesh_physics_svc large picture moved by rows +0.1 columns +0.1: whole-pixel best (0, 0), fraction rows +0.09 columns +0.10  ok
+mesh_physics_svc large picture moved by rows +0.0 columns +0.2: whole-pixel best (0, 0), fraction rows -0.01 columns +0.19  ok
+mesh_physics_svc large picture moved by rows -0.1 columns +0.0: whole-pixel best (0, 0), fraction rows -0.15 columns -0.00  ok
+mesh_physics_svc large picture moved by rows +1.0 columns +0.0: whole-pixel best (1, 0), fraction rows +1.42 columns -0.03  ok
+mesh_physics_svc large picture moved by rows +0.0 columns -2.0: whole-pixel best (0, -2), fraction rows +nan columns +nan  ok
+mesh_physics_svc thin  picture moved by rows +0.0 columns +0.0: whole-pixel best (0, 0), fraction rows -0.01 columns -0.00  ok
+mesh_physics_svc thin  picture moved by rows +0.3 columns -0.4: whole-pixel best (0, 0), fraction rows +0.30 columns -0.43  ok
+mesh_physics_svc thin  picture moved by rows -0.5 columns +0.5: whole-pixel best (-1, 1), fraction rows -0.65 columns +0.65  ok
+mesh_physics_svc thin  picture moved by rows +0.1 columns +0.1: whole-pixel best (0, 0), fraction rows +0.08 columns +0.09  ok
+mesh_physics_svc thin  picture moved by rows +0.0 columns +0.2: whole-pixel best (0, 0), fraction rows -0.00 columns +0.18  ok
+mesh_physics_svc thin  picture moved by rows -0.1 columns +0.0: whole-pixel best (0, 0), fraction rows -0.14 columns -0.00  ok
+mesh_physics_svc thin  picture moved by rows +1.0 columns +0.0: whole-pixel best (1, 0), fraction rows +2.62 columns +0.00  ok
+mesh_physics_svc thin  picture moved by rows +0.0 columns -2.0: whole-pixel best (0, -2), fraction rows +nan columns +nan  ok
+mesh_export_dvc thin  picture moved by rows +0.0 columns +0.0: whole-pixel best (0, 0), fraction rows -0.01 columns +0.01  ok
+mesh_export_dvc thin  picture moved by rows +0.3 columns -0.4: whole-pixel best (0, 0), fraction rows +0.32 columns -0.41  ok
+mesh_export_dvc thin  picture moved by rows -0.5 columns +0.5: whole-pixel best (-1, 1), fraction rows -0.69 columns +0.68  ok
+mesh_export_dvc thin  picture moved by rows +0.1 columns +0.1: whole-pixel best (0, 0), fraction rows +0.08 columns +0.10  ok
+mesh_export_dvc thin  picture moved by rows +0.0 columns +0.2: whole-pixel best (0, 0), fraction rows -0.01 columns +0.19  ok
+mesh_export_dvc thin  picture moved by rows -0.1 columns +0.0: whole-pixel best (0, 0), fraction rows -0.14 columns +0.01  ok
+mesh_export_dvc thin  picture moved by rows +1.0 columns +0.0: whole-pixel best (1, 0), fraction rows +2.80 columns -0.03  ok
+mesh_export_dvc thin  picture moved by rows +0.0 columns -2.0: whole-pixel best (0, -2), fraction rows +nan columns +nan  ok
+mirror: label on its picture +0.81 sd, label flipped alone +0.10 sd  ok
+SELFTEST PASSED

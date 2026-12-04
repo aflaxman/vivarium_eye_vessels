@@ -1,0 +1,9 @@
+{
+ "name": "fg0_pam4",
+ "note": "no foveal template and longer plasticity in the core",
+ "plexus": {
+  "foveal_gain": 0.0,
+  "plastic_age_macula": 4.0
+ },
+ "geometry": {}
+}

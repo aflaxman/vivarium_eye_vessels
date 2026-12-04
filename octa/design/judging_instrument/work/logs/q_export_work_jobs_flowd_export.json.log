@@ -1,0 +1,12 @@
+export angiovue_3mm growth_2001_3__d5__s1: 8.1 s, peak 501 MB
+export triton_3mm growth_2001_3__d5__s1: 7.5 s, peak 799 MB
+export plex_3mm growth_2001_3__d5__s1: 6.8 s, peak 799 MB
+export angiovue_3mm growth_2001_3__d6__s1: 7.9 s, peak 799 MB
+export angiovue_3mm mesh_2001_3__d5__s1: 11.8 s, peak 819 MB
+export triton_3mm mesh_2001_3__d5__s1: 9.9 s, peak 908 MB
+export plex_3mm mesh_2001_3__d5__s1: 8.7 s, peak 908 MB
+export angiovue_3mm mesh_2001_3__d6__s1: 11.6 s, peak 908 MB
+export angiovue_3mm units_2001_3__d5__s1: 10.5 s, peak 908 MB
+export triton_3mm units_2001_3__d5__s1: 11.1 s, peak 941 MB
+export plex_3mm units_2001_3__d5__s1: 9.4 s, peak 941 MB
+export angiovue_3mm units_2001_3__d6__s1: 10.7 s, peak 941 MB

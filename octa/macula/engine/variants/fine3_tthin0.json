@@ -1,0 +1,10 @@
+{
+ "name": "fine3_tthin0",
+ "note": "fine law while the eye develops and thin channels without direction",
+ "plexus": {
+  "fine_gain": 3.0,
+  "fine_during": 1,
+  "template_thin": 0.0
+ },
+ "geometry": {}
+}

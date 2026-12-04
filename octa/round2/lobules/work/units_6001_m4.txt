@@ -1,0 +1,1 @@
+{"seed": 6001, "side": 4.0, "centre": [0.5, 0.0], "segments": 318091, "seconds": 5.28, "meta_seconds": {"geometry": 3.58, "courses": 0.55, "flow": 0.61}, "peak_mb": 364.5}

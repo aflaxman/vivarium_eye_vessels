@@ -1,0 +1,79 @@
+[
+ {
+  "check": "noise that multiplies: SD over level in the bin from 0.2 W",
+  "value": 0.2591550294097386,
+  "expected": 0.25,
+  "tolerance": 0.035,
+  "ok": true
+ },
+ {
+  "check": "noise that multiplies: SD over level in the bin from 0.3 W",
+  "value": 0.25071170706708734,
+  "expected": 0.25,
+  "tolerance": 0.035,
+  "ok": true
+ },
+ {
+  "check": "noise that multiplies: SD over level in the bin from 0.5 W",
+  "value": 0.2587291982448097,
+  "expected": 0.25,
+  "tolerance": 0.035,
+  "ok": true
+ },
+ {
+  "check": "noise that multiplies: SD over level in the bin from 0.65 W",
+  "value": 0.2589142007450064,
+  "expected": 0.25,
+  "tolerance": 0.035,
+  "ok": true
+ },
+ {
+  "check": "noise that is added: SD in the bin from 0.3 W",
+  "value": 0.06070472792713865,
+  "expected": 0.06,
+  "tolerance": 0.012,
+  "ok": true
+ },
+ {
+  "check": "noise that is added: SD in the bin from 0.5 W",
+  "value": 0.07195307899371066,
+  "expected": 0.06,
+  "tolerance": 0.012,
+  "ok": true
+ },
+ {
+  "check": "noise that is added: SD in the bin from 0.65 W",
+  "value": 0.06317105892429647,
+  "expected": 0.06,
+  "tolerance": 0.012,
+  "ok": true
+ },
+ {
+  "check": "noise that is added: grain off the lines",
+  "value": 0.05800073158866025,
+  "expected": 0.06,
+  "tolerance": 0.012,
+  "ok": true
+ },
+ {
+  "check": "both: SD in the bin from 0.3 W",
+  "value": 0.11107574144785153,
+  "expected": 0.10545091540922534,
+  "tolerance": 0.02,
+  "ok": true
+ },
+ {
+  "check": "both: SD in the bin from 0.5 W",
+  "value": 0.1504857702392564,
+  "expected": 0.14787515379379385,
+  "tolerance": 0.02,
+  "ok": true
+ },
+ {
+  "check": "both: SD in the bin from 0.65 W",
+  "value": 0.18537146440883007,
+  "expected": 0.18529690711824884,
+  "tolerance": 0.02,
+  "ok": true
+ }
+]

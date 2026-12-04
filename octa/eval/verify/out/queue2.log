@@ -1,0 +1,22 @@
+== 05:50:17 A: null row again (load 4.65)
+lrwxrwxrwx  1 root root  133 Dec  3 05:50 null_curves -> /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/null_again/null_curves
+exit 0; 254 s; peak 841 MB; log /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/out/queue2/A_run_all.log
+== 05:54:31 B: development mode on the earlier simulator's set, tag kverify
+exit 0; 371 s; peak 1140 MB; log /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/out/queue2/B1_dev_giarratano.log
+exit 0; 677 s; peak 1294 MB; log /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/out/queue2/B2_dev_others.log
+== 06:11:59 C: sequence with the new set in the development tables
+selftest: exit 0; 4 s; peak 262 MB; log /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/out/sequence_after_dev/selftest.log | all checks passed
+report: exit 0; 1 s; peak 61 MB; log /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/out/sequence_after_dev/report.log |   Giarratano, k = 20: 'kreitner' minus 'nullcurves' on the same 3 draws: Dice -0.001 +- 0.001
+fill_protocol: exit 0; 1 s; peak 72 MB; log /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/out/sequence_after_dev/fill_protocol.log | protocol.md filled; 643 values
+check_protocol --data: exit 0; 7 s; peak 434 MB; log /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/out/sequence_after_dev/check_protocol.log | 159 checks passed, 0 failed
+== 06:12:11 D: test mode for the same tag (saved networks)
+exit 0; 45 s; peak 439 MB; log /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/out/queue2/D_test_from_saved.log
+== 06:12:57 E: few labels for the same tag, Giarratano
+exit 0; 549 s; peak 393 MB; log /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/out/queue2/E_few_labels.log
+== 06:22:06 F: sequence again, with the pair
+exit 0; 1 s; peak 62 MB; log /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/out/queue2/F_report_pair.log
+selftest: exit 0; 5 s; peak 262 MB; log /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/out/sequence_after_test/selftest.log | all checks passed
+report: exit 0; 1 s; peak 62 MB; log /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/out/sequence_after_test/report.log |   Giarratano, k = 20: 'kverify' minus 'nullcurves' on the same 3 draws: Dice -0.001 +- 0.001
+fill_protocol: exit 0; 1 s; peak 72 MB; log /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/out/sequence_after_test/fill_protocol.log | protocol.md filled; 643 values
+check_protocol --data: exit 0; 8 s; peak 435 MB; log /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/out/sequence_after_test/check_protocol.log | 159 checks passed, 0 failed
+== 06:22:21 end of queue 2 (load 3.72)

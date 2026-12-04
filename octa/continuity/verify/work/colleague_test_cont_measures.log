@@ -1,0 +1,106 @@
+--- test_runs_and_gaps
+PASS  runs: length of a dash of 150 um at half brightness (axis + one width): measured 178.6, built in 170 (tolerance 12) um
+PASS  gaps: length of a gap of 60 um at half brightness (axis - one width): measured 44.14, built in 40 (tolerance 12) um
+PASS  gaps: brightness in the gap over the runs beside it (dark gap): measured 0.1901, built in 0.1 (tolerance 0.12) 
+PASS  free ends per mm of dashes of 170 um (2 per dash): measured 11.15, built in 11.76 (tolerance 1.8) per mm
+PASS  ahead of an end: line ahead within 80 um (gap 40 um; 14 of the 16 ends of a row have a dash ahead): measured 0.875, built in 0.875 (tolerance 0.06) 
+NOTE  ahead of an end: line ahead within 60 um (gap 40 um, on the pixel grid 30 to 55 um): 0.875 
+PASS  ahead of an end: line ahead within 30 um (gap 40 um): measured 0, built in 0 (tolerance 0.08) 
+PASS  ahead of an end: sideways control within 80 um (rows 300 um apart): measured 0, built in 0 (tolerance 0.03) 
+PASS  ahead of an end: median gap to what lies ahead: measured 43.85, built in 40 (tolerance 12) um
+--- test_beading
+PASS  beading: share of the line above the cut 0.35 W: measured 0.8262, built in 0.8266 (tolerance 0.03) 
+PASS  beading: mean run at the cut 0.35 W: measured 69.01, built in 68.91 (tolerance 8.27) um
+PASS  beading: share of the line above the cut 0.45 W: measured 0.4538, built in 0.4541 (tolerance 0.03) 
+PASS  beading: mean run at the cut 0.45 W: measured 22.63, built in 22.64 (tolerance 2.72) um
+PASS  beading: a strand follows the beaded line from end to end: measured 390, built in 388 (tolerance 3) pixels
+--- test_bead_length
+PASS  beading, white along the line: autocorrelation at 1 px: measured 0.1001, built in 0.1009 (tolerance 0.06) 
+PASS  beading, white along the line: autocorrelation at 2 px: measured -0.2406, built in -0.2393 (tolerance 0.06) 
+NOTE  beading, white along the line: bead length (lag at which the autocorrelation is 0.2): 0.889 pixels
+NOTE  beading, white along the line: bead CV: 0.1855 
+PASS  beading, beads of SD 1.5 px (about 35 um wide): autocorrelation at 1 px: measured 0.7289, built in 0.7276 (tolerance 0.06) 
+PASS  beading, beads of SD 1.5 px (about 35 um wide): autocorrelation at 2 px: measured 0.1211, built in 0.1209 (tolerance 0.06) 
+NOTE  beading, beads of SD 1.5 px (about 35 um wide): bead length (lag at which the autocorrelation is 0.2): 1.87 pixels
+NOTE  beading, beads of SD 1.5 px (about 35 um wide): bead CV: 0.1376 
+--- test_noise_null
+PASS  noise alone: length of line at the cut 0.5 W: measured 0, built in 0 (tolerance 0.05) mm/mm2
+NOTE  noise alone (mean 0.12 W, CV 0.5): length of line at the cut 0.2 W: 2.666 mm/mm2
+NOTE  noise alone: length of line at the cut 0.3 W: 0.04908 mm/mm2
+NOTE  noise alone: crest pixels without any cut: 49.99 mm/mm2
+NOTE  noise alone: closed share at the cut 0.2 W: 0 
+PASS  noise alone: closed share at the cut 0.4 W: measured 0, built in 0 (tolerance 0.01) 
+PASS  noise alone: floor level: measured 0.09015, built in 0.0864 (tolerance 0.02) W
+--- test_closed_cells
+PASS  closed cells: square net, share of the ground in closed cells: measured 0.9216, built in 0.9216 (tolerance 0.002) 
+PASS  closed cells: number per mm2: measured 144, built in 144 (tolerance 1) per mm2
+PASS  closed cells: equivalent diameter of a cell of 70 x 70 um: measured 78.99, built in 78.99 (tolerance 0.5) um
+PASS  closed cells: the same net with a one-pixel gap in every wall: measured 0, built in 0 (tolerance 0.002) 
+PASS  closed cells: after a closing with a 3 x 3 square: measured 0.9186, built in 0.9216 (tolerance 0.03) 
+PASS  closed share curve: clean net of lines at 0.6 W, cut 0.4 W: measured 0.9217, built in 0.9216 (tolerance 0.02) 
+PASS  closed share curve: the cut of half closure lies between floor and line (0.1 and 0.6 W): measured 0.5467, built in 0.55 (tolerance 0.06) W
+PASS  closed share curve: nothing is closed above the lines (cut 0.7 W): measured 0, built in 0 (tolerance 0.01) 
+PASS  closed share curve: the rater's rule on the enlarged picture: measured 0.9217, built in 0.9216 (tolerance 0.08) 
+NOTE  closed share: lines 3 px wide at 0.5 W with pixel-wise beading of CV 0.3, cut 0.4 W: 0.845 
+NOTE  closed share: the same after a closing with a 3 x 3 square: 0.9048 
+NOTE  closed share: the same at the cut 0.25 W: 0.9109 
+--- test_free_ends
+PASS  free ends: separate segments, ends per mm: measured 26.59, built in 25.42 (tolerance 2.54) per mm
+PASS  free ends: length of line per area: measured 0.1803, built in 0.1886 (tolerance 0.0151) mm/mm2
+PASS  free ends: no piece is longer than 300 um: measured 0, built in 0 (tolerance 0.001) 
+PASS  separate segments: all of the length is islands: measured 1, built in 1 (tolerance 0.001) 
+PASS  free ends: a closed net of cells of 80 um: measured 0, built in 0 (tolerance 0.15) per mm
+PASS  free ends: a closed net hangs together in one piece: measured 1, built in 1 (tolerance 0.02) 
+PASS  free ends: length of a net of pitch 80 um (25 mm/mm2): measured 25, built in 25 (tolerance 2) mm/mm2
+--- test_alignment
+PASS  alignment: parallel lines: measured 0.9998, built in 1 (tolerance 0.05) 
+PASS  alignment between stretches: parallel lines: measured 0.9998, built in 1 (tolerance 0.05) 
+PASS  spacing: parallel lines 5 px apart along the columns (43 um across): measured 39.67, built in 43.3 (tolerance 5) um
+NOTE  ladder (rails 60 um apart, rungs every 120 um): share of the length that is rung: 0.3122 
+PASS  ladder: all of the length lies between two forks (links): measured 1, built in 1 (tolerance 0.06) 
+NOTE  alignment: ladder, plain: 0.5976 
+NOTE  alignment: ladder, between stretches: 0.5101 
+NOTE  alignment, plain: segments of every direction, 300 um blocks (not zero: few stretches per block): 0.2744 
+NOTE  alignment between stretches: segments of every direction (null; below zero because crossings at sharp angles merge): -0.1562 
+PASS  alignment between stretches: segments of every direction is near zero: measured -0.1562, built in 0 (tolerance 0.2) 
+NOTE  alignment, plain, in 150 um blocks: segments of every direction: 0.4366 
+NOTE  alignment between stretches in 150 um blocks: segments of every direction (null): -0.2992 
+--- test_comb
+PASS  comb: share of the length in spurs (teeth of 80 um on 100 um of spine): measured 0.4173, built in 0.44 (tolerance 0.06) 
+PASS  comb: share of the length in links: measured 0.5827, built in 0.56 (tolerance 0.06) 
+PASS  comb: free ends per mm (one per tooth): measured 5.643, built in 5.556 (tolerance 0.8) per mm
+--- test_merge
+NOTE  merge: two lines 20 um apart are drawn as: 0.985 lines
+NOTE  merge: two lines 25 um apart are drawn as: 0.985 lines
+NOTE  merge: two lines 30 um apart are drawn as: 1.97 lines
+NOTE  merge: two lines 35 um apart are drawn as: 1.97 lines
+NOTE  merge: two lines 40 um apart are drawn as: 1.97 lines
+NOTE  merge: two lines 50 um apart are drawn as: 1.97 lines
+PASS  merge: smallest distance at which two parallel lines give two crests: measured 30, built in 30 (tolerance 5.1) um
+--- test_floor
+PASS  floor: level of a floor of 0.15 W with noise of 0.03 W under lines every 120 um: measured 0.1464, built in 0.1357 (tolerance 0.012) W
+PASS  floor: level of the plain floor (20th percentile of the smoothed noise): measured 0.1357, built in 0.1298 (tolerance 0.012) W
+PASS  floor: grain under lines against grain of the plain floor: measured 0.9782, built in 1 (tolerance 0.15) 
+NOTE  floor: grain of white noise of SD 0.03 W, as measured: 0.02308 W
+PASS  floor: single bright pixels between the lines, per mm2 (cut 0.5 W): measured 5.444, built in 5.444 (tolerance 2.54) per mm2
+--- test_strands_through_crossings
+PASS  strands: two lines of 1800 um that cross at 60 degrees are each followed through the crossing (the shorter of the two longest runs): measured 1810, built in 1820 (tolerance 150) um
+PASS  crossing at 60 degrees: free ends (the four ends of the two lines): measured 4, built in 4 (tolerance 0.5) ends
+NOTE  four lines through one point (angles down to 15 degrees): free ends found (8 are built in): 8 ends
+--- test_polygon_net
+PASS  polygon net: free ends per mm: measured 0.01923, built in 0 (tolerance 0.1) per mm
+PASS  polygon net: one piece: measured 1, built in 1 (tolerance 0.01) 
+PASS  polygon net: length per area (a crest on a grid is about 5 % longer): measured 11.57, built in 11.54 (tolerance 0.44) mm/mm2
+NOTE  polygon net (cells of about 170 um): alignment between stretches, 300 um blocks: -0.4321 
+PASS  polygon net: share of the length between two forks (links): measured 0.999, built in 1 (tolerance 0.03) 
+NOTE  polygon net, a quarter of the segments taken out: free ends per mm: 1.159 per mm
+NOTE  the same: share of free ends with line ahead within 60 um: 0.09091 
+NOTE  the same: sideways control within 60 um: 0.02273 
+PASS  whole segments missing: ends have no more line ahead than sideways (within 60 um): measured 0.06818, built in 0 (tolerance 0.12) 
+NOTE  polygon net with breaks of 30 um along every line: free ends per mm: 15.43 per mm
+NOTE  dots along lines: share of free ends with line ahead within 60 um: 0.687 
+NOTE  the same: sideways control within 60 um: 0.1204 
+PASS  dots along lines: ends have much more line ahead than sideways (within 60 um): measured 1, built in 1 (tolerance 0) 
+PASS  dots along lines: median gap to what lies ahead: measured 34.72, built in 30 (tolerance 12) um
+
+58 of 58 checks pass; 34 notes

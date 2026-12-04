@@ -1,0 +1,4464 @@
+[
+ {
+  "where": "6 octa500_3m / NULL SET s0 / the set's own label marks",
+  "printed": "0.067",
+  "computed": [
+   0.06681262503847339
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.18737496152661237
+ },
+ {
+  "where": "6 octa500_3m / NULL SET s0 / the network marks on real images",
+  "printed": "0.033",
+  "computed": [
+   0.032503534741458916
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.49646525854108586
+ },
+ {
+  "where": "6 octa500_3m / NULL SET s0 / the graders mark",
+  "printed": "0.065",
+  "computed": [
+   0.0654920504385965
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4920504385965002
+ },
+ {
+  "where": "6 octa500_3m / NULL SET s0 / Dice at its threshold",
+  "printed": "0.615 (at 0.45)",
+  "computed": [
+   0.6145977695451158,
+   0.45
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4022304548841893
+ },
+ {
+  "where": "6 octa500_3m / NULL SET s0 / best over the grid of thresholds (with real labels: a diagno",
+  "printed": "0.652 (at 0.1)",
+  "computed": [
+   0.6521667806047498,
+   0.1
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.16678060474972778
+ },
+ {
+  "where": "6 octa500_3m / NULL SET s0 / Dice when it marks as many pixels as the label",
+  "printed": "0.625",
+  "computed": [
+   0.6251940799492185
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.19407994921849525
+ },
+ {
+  "where": "6 octa500_3m / NULL SET s0 / Dice that its marked fraction allows at best",
+  "printed": "0.662",
+  "computed": [
+   0.6623863222906067
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.38632229060664436
+ },
+ {
+  "where": "6 octa500_3m / NULL SET s0 / of its centre line: no labelled line within 3 px",
+  "printed": "0.077",
+  "computed": [
+   0.07733235671832515
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.33235671832515523
+ },
+ {
+  "where": "6 octa500_3m / NULL SET s0 / of the labelled lines: no mark within 3 px",
+  "printed": "0.482",
+  "computed": [
+   0.48207658181895624
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.07658181895625615
+ },
+ {
+  "where": "6 octa500_3m / earlier simulator s0 / the set's own label marks",
+  "printed": "0.091",
+  "computed": [
+   0.09140976069559864
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.40976069559864325
+ },
+ {
+  "where": "6 octa500_3m / earlier simulator s0 / the network marks on real images",
+  "printed": "0.081",
+  "computed": [
+   0.08059275450138502
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.40724549861498316
+ },
+ {
+  "where": "6 octa500_3m / earlier simulator s0 / the graders mark",
+  "printed": "0.065",
+  "computed": [
+   0.0654920504385965
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4920504385965002
+ },
+ {
+  "where": "6 octa500_3m / earlier simulator s0 / Dice at its threshold",
+  "printed": "0.788 (at 0.55)",
+  "computed": [
+   0.7882074757129545,
+   0.55
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.20747571295443024
+ },
+ {
+  "where": "6 octa500_3m / earlier simulator s0 / best over the grid of thresholds (with real labels: a diagno",
+  "printed": "0.803 (at 0.85)",
+  "computed": [
+   0.8028745436125052,
+   0.85
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.12545638749483778
+ },
+ {
+  "where": "6 octa500_3m / earlier simulator s0 / Dice when it marks as many pixels as the label",
+  "printed": "0.804",
+  "computed": [
+   0.8043838783729143
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3838783729142037
+ },
+ {
+  "where": "6 octa500_3m / earlier simulator s0 / Dice that its marked fraction allows at best",
+  "printed": "0.896",
+  "computed": [
+   0.8960780722933696
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.07807229336953547
+ },
+ {
+  "where": "6 octa500_3m / earlier simulator s0 / of its centre line: no labelled line within 3 px",
+  "printed": "0.062",
+  "computed": [
+   0.06249937266257497
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.499372662574972
+ },
+ {
+  "where": "6 octa500_3m / earlier simulator s0 / of the labelled lines: no mark within 3 px",
+  "printed": "0.120",
+  "computed": [
+   0.12016934435439755
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1693443543975548
+ },
+ {
+  "where": "6 octa500_3m / earlier simulator's pictures, stroke label s0 / the set's own label marks",
+  "printed": "0.067",
+  "computed": [
+   0.06687240304709141
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.12759695290859296
+ },
+ {
+  "where": "6 octa500_3m / earlier simulator's pictures, stroke label s0 / the network marks on real images",
+  "printed": "0.060",
+  "computed": [
+   0.06024548418744229
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.245484187442295
+ },
+ {
+  "where": "6 octa500_3m / earlier simulator's pictures, stroke label s0 / the graders mark",
+  "printed": "0.065",
+  "computed": [
+   0.0654920504385965
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4920504385965002
+ },
+ {
+  "where": "6 octa500_3m / earlier simulator's pictures, stroke label s0 / Dice at its threshold",
+  "printed": "0.831 (at 0.5)",
+  "computed": [
+   0.8314902178640821,
+   0.5
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.49021786408209866
+ },
+ {
+  "where": "6 octa500_3m / earlier simulator's pictures, stroke label s0 / best over the grid of thresholds (with real labels: a diagno",
+  "printed": "0.834 (at 0.35)",
+  "computed": [
+   0.8342195788891561,
+   0.35
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.21957888915613566
+ },
+ {
+  "where": "6 octa500_3m / earlier simulator's pictures, stroke label s0 / Dice when it marks as many pixels as the label",
+  "printed": "0.837",
+  "computed": [
+   0.8369500315587272
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.04996844127280742
+ },
+ {
+  "where": "6 octa500_3m / earlier simulator's pictures, stroke label s0 / Dice that its marked fraction allows at best",
+  "printed": "0.954",
+  "computed": [
+   0.9537558793142682
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2441206857317635
+ },
+ {
+  "where": "6 octa500_3m / earlier simulator's pictures, stroke label s0 / of its centre line: no labelled line within 3 px",
+  "printed": "0.070",
+  "computed": [
+   0.07025084914135651
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.25084914135650727
+ },
+ {
+  "where": "6 octa500_3m / earlier simulator's pictures, stroke label s0 / of the labelled lines: no mark within 3 px",
+  "printed": "0.106",
+  "computed": [
+   0.10574415142565015
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2558485743498484
+ },
+ {
+  "where": "6 octa500_3m / units_export_svc s0 / the set's own label marks",
+  "printed": "0.058",
+  "computed": [
+   0.058256817747635865
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2568177476358624
+ },
+ {
+  "where": "6 octa500_3m / units_export_svc s0 / the network marks on real images",
+  "printed": "0.038",
+  "computed": [
+   0.0381665512465374
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1665512465374025
+ },
+ {
+  "where": "6 octa500_3m / units_export_svc s0 / the graders mark",
+  "printed": "0.065",
+  "computed": [
+   0.0654920504385965
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4920504385965002
+ },
+ {
+  "where": "6 octa500_3m / units_export_svc s0 / Dice at its threshold",
+  "printed": "0.718 (at 0.5)",
+  "computed": [
+   0.7183556577202921,
+   0.5
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.35565772029211296
+ },
+ {
+  "where": "6 octa500_3m / units_export_svc s0 / best over the grid of thresholds (with real labels: a diagno",
+  "printed": "0.779 (at 0.05)",
+  "computed": [
+   0.7792383534106209,
+   0.05
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2383534106208396
+ },
+ {
+  "where": "6 octa500_3m / units_export_svc s0 / Dice when it marks as many pixels as the label",
+  "printed": "0.805",
+  "computed": [
+   0.8046395069525408
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3604930474592205
+ },
+ {
+  "where": "6 octa500_3m / units_export_svc s0 / Dice that its marked fraction allows at best",
+  "printed": "0.737",
+  "computed": [
+   0.737181935674784
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.18193567478397288
+ },
+ {
+  "where": "6 octa500_3m / units_export_svc s0 / of its centre line: no labelled line within 3 px",
+  "printed": "0.004",
+  "computed": [
+   0.0036990980417709717
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3009019582290284
+ },
+ {
+  "where": "6 octa500_3m / units_export_svc s0 / of the labelled lines: no mark within 3 px",
+  "printed": "0.374",
+  "computed": [
+   0.3736764652122883
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.32353478771168787
+ },
+ {
+  "where": "6 octa500_3m / units_export_svc s1 / the set's own label marks",
+  "printed": "0.058",
+  "computed": [
+   0.058256817747635865
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2568177476358624
+ },
+ {
+  "where": "6 octa500_3m / units_export_svc s1 / the network marks on real images",
+  "printed": "0.038",
+  "computed": [
+   0.03832554247460757
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3255424746075736
+ },
+ {
+  "where": "6 octa500_3m / units_export_svc s1 / the graders mark",
+  "printed": "0.065",
+  "computed": [
+   0.0654920504385965
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4920504385965002
+ },
+ {
+  "where": "6 octa500_3m / units_export_svc s1 / Dice at its threshold",
+  "printed": "0.721 (at 0.5)",
+  "computed": [
+   0.7205189535248137,
+   0.5
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4810464751863197
+ },
+ {
+  "where": "6 octa500_3m / units_export_svc s1 / best over the grid of thresholds (with real labels: a diagno",
+  "printed": "0.779 (at 0.05)",
+  "computed": [
+   0.7787199191644898,
+   0.05
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.28008083551023244
+ },
+ {
+  "where": "6 octa500_3m / units_export_svc s1 / Dice when it marks as many pixels as the label",
+  "printed": "0.808",
+  "computed": [
+   0.8075195741918694
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.48042580813068003
+ },
+ {
+  "where": "6 octa500_3m / units_export_svc s1 / Dice that its marked fraction allows at best",
+  "printed": "0.739",
+  "computed": [
+   0.7391671965051345
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.16719650513452589
+ },
+ {
+  "where": "6 octa500_3m / units_export_svc s1 / of its centre line: no labelled line within 3 px",
+  "printed": "0.003",
+  "computed": [
+   0.002894522136099736
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.10547786390026391
+ },
+ {
+  "where": "6 octa500_3m / units_export_svc s1 / of the labelled lines: no mark within 3 px",
+  "printed": "0.370",
+  "computed": [
+   0.3701527723523995
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1527723523995217
+ },
+ {
+  "where": "6 octa500_3m / trees_export_svc s0 / the set's own label marks",
+  "printed": "0.057",
+  "computed": [
+   0.05687849245391156
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.12150754608844516
+ },
+ {
+  "where": "6 octa500_3m / trees_export_svc s0 / the network marks on real images",
+  "printed": "0.037",
+  "computed": [
+   0.03745823234072021
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.45823234072021185
+ },
+ {
+  "where": "6 octa500_3m / trees_export_svc s0 / the graders mark",
+  "printed": "0.065",
+  "computed": [
+   0.0654920504385965
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4920504385965002
+ },
+ {
+  "where": "6 octa500_3m / trees_export_svc s0 / Dice at its threshold",
+  "printed": "0.705 (at 0.5)",
+  "computed": [
+   0.7047409324015049,
+   0.5
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.259067598495033
+ },
+ {
+  "where": "6 octa500_3m / trees_export_svc s0 / best over the grid of thresholds (with real labels: a diagno",
+  "printed": "0.774 (at 0.05)",
+  "computed": [
+   0.7743368182379653,
+   0.05
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3368182379652751
+ },
+ {
+  "where": "6 octa500_3m / trees_export_svc s0 / Dice when it marks as many pixels as the label",
+  "printed": "0.783",
+  "computed": [
+   0.7830347158372971
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.034715837297083496
+ },
+ {
+  "where": "6 octa500_3m / trees_export_svc s0 / Dice that its marked fraction allows at best",
+  "printed": "0.730",
+  "computed": [
+   0.7295276594223074
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4723405776926315
+ },
+ {
+  "where": "6 octa500_3m / trees_export_svc s0 / of its centre line: no labelled line within 3 px",
+  "printed": "0.018",
+  "computed": [
+   0.018152432801892424
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.15243280189242495
+ },
+ {
+  "where": "6 octa500_3m / trees_export_svc s0 / of the labelled lines: no mark within 3 px",
+  "printed": "0.319",
+  "computed": [
+   0.3186754447673808
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3245552326192058
+ },
+ {
+  "where": "6 octa500_3m / trees_export_svc s1 / the set's own label marks",
+  "printed": "0.057",
+  "computed": [
+   0.05687849245391156
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.12150754608844516
+ },
+ {
+  "where": "6 octa500_3m / trees_export_svc s1 / the network marks on real images",
+  "printed": "0.033",
+  "computed": [
+   0.032962834718374884
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.037165281625117785
+ },
+ {
+  "where": "6 octa500_3m / trees_export_svc s1 / the graders mark",
+  "printed": "0.065",
+  "computed": [
+   0.0654920504385965
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4920504385965002
+ },
+ {
+  "where": "6 octa500_3m / trees_export_svc s1 / Dice at its threshold",
+  "printed": "0.657 (at 0.5)",
+  "computed": [
+   0.6574808413088409,
+   0.5
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4808413088408514
+ },
+ {
+  "where": "6 octa500_3m / trees_export_svc s1 / best over the grid of thresholds (with real labels: a diagno",
+  "printed": "0.732 (at 0.05)",
+  "computed": [
+   0.7320131090471923,
+   0.05
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.013109047192316758
+ },
+ {
+  "where": "6 octa500_3m / trees_export_svc s1 / Dice when it marks as many pixels as the label",
+  "printed": "0.763",
+  "computed": [
+   0.7626101961508861
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3898038491139122
+ },
+ {
+  "where": "6 octa500_3m / trees_export_svc s1 / Dice that its marked fraction allows at best",
+  "printed": "0.671",
+  "computed": [
+   0.6710921146632246
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.09211466322456285
+ },
+ {
+  "where": "6 octa500_3m / trees_export_svc s1 / of its centre line: no labelled line within 3 px",
+  "printed": "0.010",
+  "computed": [
+   0.010189936635628533
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.18993663562853236
+ },
+ {
+  "where": "6 octa500_3m / trees_export_svc s1 / of the labelled lines: no mark within 3 px",
+  "printed": "0.395",
+  "computed": [
+   0.3948937833204713
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1062166795287034
+ },
+ {
+  "where": "6 octa500_3m / units_physics_svc s0 / the set's own label marks",
+  "printed": "0.058",
+  "computed": [
+   0.05824562398509887
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.24562398509886396
+ },
+ {
+  "where": "6 octa500_3m / units_physics_svc s0 / the network marks on real images",
+  "printed": "0.038",
+  "computed": [
+   0.038384983841181906
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3849838411819073
+ },
+ {
+  "where": "6 octa500_3m / units_physics_svc s0 / the graders mark",
+  "printed": "0.065",
+  "computed": [
+   0.0654920504385965
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4920504385965002
+ },
+ {
+  "where": "6 octa500_3m / units_physics_svc s0 / Dice at its threshold",
+  "printed": "0.721 (at 0.45)",
+  "computed": [
+   0.7212215365655751,
+   0.45
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.22153656557510892
+ },
+ {
+  "where": "6 octa500_3m / units_physics_svc s0 / best over the grid of thresholds (with real labels: a diagno",
+  "printed": "0.784 (at 0.05)",
+  "computed": [
+   0.7839778523742221,
+   0.05
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.022147625777901858
+ },
+ {
+  "where": "6 octa500_3m / units_physics_svc s0 / Dice when it marks as many pixels as the label",
+  "printed": "0.817",
+  "computed": [
+   0.8172465355865922
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.24653558659226693
+ },
+ {
+  "where": "6 octa500_3m / units_physics_svc s0 / Dice that its marked fraction allows at best",
+  "printed": "0.740",
+  "computed": [
+   0.7404398640103658
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4398640103657758
+ },
+ {
+  "where": "6 octa500_3m / units_physics_svc s0 / of its centre line: no labelled line within 3 px",
+  "printed": "0.004",
+  "computed": [
+   0.0037592191001405983
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.24078089985940174
+ },
+ {
+  "where": "6 octa500_3m / units_physics_svc s0 / of the labelled lines: no mark within 3 px",
+  "printed": "0.335",
+  "computed": [
+   0.3346587893348362
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3412106651637936
+ },
+ {
+  "where": "6 octa500_3m / trees_physics_svc s0 / the set's own label marks",
+  "printed": "0.057",
+  "computed": [
+   0.05686767181679245
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1323281832075543
+ },
+ {
+  "where": "6 octa500_3m / trees_physics_svc s0 / the network marks on real images",
+  "printed": "0.046",
+  "computed": [
+   0.04567931959833795
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.32068040166204764
+ },
+ {
+  "where": "6 octa500_3m / trees_physics_svc s0 / the graders mark",
+  "printed": "0.065",
+  "computed": [
+   0.0654920504385965
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4920504385965002
+ },
+ {
+  "where": "6 octa500_3m / trees_physics_svc s0 / Dice at its threshold",
+  "printed": "0.736 (at 0.5)",
+  "computed": [
+   0.7356503657726482,
+   0.5
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3496342273517916
+ },
+ {
+  "where": "6 octa500_3m / trees_physics_svc s0 / best over the grid of thresholds (with real labels: a diagno",
+  "printed": "0.760 (at 0.1)",
+  "computed": [
+   0.7603903203163692,
+   0.1
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.39032031636920816
+ },
+ {
+  "where": "6 octa500_3m / trees_physics_svc s0 / Dice when it marks as many pixels as the label",
+  "printed": "0.763",
+  "computed": [
+   0.7625826064093474
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.41739359065262605
+ },
+ {
+  "where": "6 octa500_3m / trees_physics_svc s0 / Dice that its marked fraction allows at best",
+  "printed": "0.825",
+  "computed": [
+   0.8249293500856819
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.0706499143180439
+ },
+ {
+  "where": "6 octa500_3m / trees_physics_svc s0 / of its centre line: no labelled line within 3 px",
+  "printed": "0.067",
+  "computed": [
+   0.06730271475650895
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3027147565089483
+ },
+ {
+  "where": "6 octa500_3m / trees_physics_svc s0 / of the labelled lines: no mark within 3 px",
+  "printed": "0.243",
+  "computed": [
+   0.24341721272102868
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.41721272102868134
+ },
+ {
+  "where": "6 octa500_3m / mesh_physics_svc s0 / the set's own label marks",
+  "printed": "0.057",
+  "computed": [
+   0.05686767181679245
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1323281832075543
+ },
+ {
+  "where": "6 octa500_3m / mesh_physics_svc s0 / the network marks on real images",
+  "printed": "0.033",
+  "computed": [
+   0.03261210180055401
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3878981994459921
+ },
+ {
+  "where": "6 octa500_3m / mesh_physics_svc s0 / the graders mark",
+  "printed": "0.065",
+  "computed": [
+   0.0654920504385965
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4920504385965002
+ },
+ {
+  "where": "6 octa500_3m / mesh_physics_svc s0 / Dice at its threshold",
+  "printed": "0.656 (at 0.5)",
+  "computed": [
+   0.6555483925502157,
+   0.5
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4516074497843414
+ },
+ {
+  "where": "6 octa500_3m / mesh_physics_svc s0 / best over the grid of thresholds (with real labels: a diagno",
+  "printed": "0.739 (at 0.05)",
+  "computed": [
+   0.7387374055411641,
+   0.05
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2625944588359186
+ },
+ {
+  "where": "6 octa500_3m / mesh_physics_svc s0 / Dice when it marks as many pixels as the label",
+  "printed": "0.800",
+  "computed": [
+   0.8004108564569272
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.41085645692717776
+ },
+ {
+  "where": "6 octa500_3m / mesh_physics_svc s0 / Dice that its marked fraction allows at best",
+  "printed": "0.665",
+  "computed": [
+   0.665360529101927
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3605291019269652
+ },
+ {
+  "where": "6 octa500_3m / mesh_physics_svc s0 / of its centre line: no labelled line within 3 px",
+  "printed": "0.004",
+  "computed": [
+   0.004252709632299225
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.25270963229922455
+ },
+ {
+  "where": "6 octa500_3m / mesh_physics_svc s0 / of the labelled lines: no mark within 3 px",
+  "printed": "0.415",
+  "computed": [
+   0.41502946301837457
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.02946301837458698
+ },
+ {
+  "where": "6 octa500_3m / meshnotwigs_physics_svc s0 / the set's own label marks",
+  "printed": "0.057",
+  "computed": [
+   0.05686767181679245
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1323281832075543
+ },
+ {
+  "where": "6 octa500_3m / meshnotwigs_physics_svc s0 / the network marks on real images",
+  "printed": "0.032",
+  "computed": [
+   0.03184614496768236
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.15385503231764297
+ },
+ {
+  "where": "6 octa500_3m / meshnotwigs_physics_svc s0 / the graders mark",
+  "printed": "0.065",
+  "computed": [
+   0.0654920504385965
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4920504385965002
+ },
+ {
+  "where": "6 octa500_3m / meshnotwigs_physics_svc s0 / Dice at its threshold",
+  "printed": "0.644 (at 0.5)",
+  "computed": [
+   0.6438541554473989,
+   0.5
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1458445526011376
+ },
+ {
+  "where": "6 octa500_3m / meshnotwigs_physics_svc s0 / best over the grid of thresholds (with real labels: a diagno",
+  "printed": "0.731 (at 0.05)",
+  "computed": [
+   0.7306718842659253,
+   0.05
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3281157340746521
+ },
+ {
+  "where": "6 octa500_3m / meshnotwigs_physics_svc s0 / Dice when it marks as many pixels as the label",
+  "printed": "0.792",
+  "computed": [
+   0.7922301862283816
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.230186228381557
+ },
+ {
+  "where": "6 octa500_3m / meshnotwigs_physics_svc s0 / Dice that its marked fraction allows at best",
+  "printed": "0.655",
+  "computed": [
+   0.6548883931739748
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.11160682602517902
+ },
+ {
+  "where": "6 octa500_3m / meshnotwigs_physics_svc s0 / of its centre line: no labelled line within 3 px",
+  "printed": "0.006",
+  "computed": [
+   0.005578643745137455
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.42135625486254547
+ },
+ {
+  "where": "6 octa500_3m / meshnotwigs_physics_svc s0 / of the labelled lines: no mark within 3 px",
+  "printed": "0.428",
+  "computed": [
+   0.42815532159005804
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.15532159005804402
+ },
+ {
+  "where": "6 rose1_svc / NULL SET s0 / the set's own label marks",
+  "printed": "0.193",
+  "computed": [
+   0.19342181408382067
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4218140838206652
+ },
+ {
+  "where": "6 rose1_svc / NULL SET s0 / the network marks on real images",
+  "printed": "0.083",
+  "computed": [
+   0.08348591268546908
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4859126854690754
+ },
+ {
+  "where": "6 rose1_svc / NULL SET s0 / the graders mark",
+  "printed": "0.197",
+  "computed": [
+   0.1968364247867151
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.16357521328491664
+ },
+ {
+  "where": "6 rose1_svc / NULL SET s0 / Dice at its threshold",
+  "printed": "0.509 (at 0.45)",
+  "computed": [
+   0.509072842736863,
+   0.45
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.07284273686303244
+ },
+ {
+  "where": "6 rose1_svc / NULL SET s0 / best over the grid of thresholds (with real labels: a diagno",
+  "printed": "0.599 (at 0.05)",
+  "computed": [
+   0.598813861979025,
+   0.05
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.18613802097500187
+ },
+ {
+  "where": "6 rose1_svc / NULL SET s0 / Dice when it marks as many pixels as the label",
+  "printed": "0.608",
+  "computed": [
+   0.6079488823463243
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.05111765367571408
+ },
+ {
+  "where": "6 rose1_svc / NULL SET s0 / Dice that its marked fraction allows at best",
+  "printed": "0.599",
+  "computed": [
+   0.5992196553026563
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2196553026563297
+ },
+ {
+  "where": "6 rose1_svc / NULL SET s0 / of its centre line: no labelled line within 3 px",
+  "printed": "0.098",
+  "computed": [
+   0.09777018837994904
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.22981162005096534
+ },
+ {
+  "where": "6 rose1_svc / NULL SET s0 / of the labelled lines: no mark within 3 px",
+  "printed": "0.605",
+  "computed": [
+   0.6048572038177162
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.14279618228374424
+ },
+ {
+  "where": "6 rose1_svc / earlier simulator s0 / the set's own label marks",
+  "printed": "0.227",
+  "computed": [
+   0.22679016620498613
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.20983379501388066
+ },
+ {
+  "where": "6 rose1_svc / earlier simulator s0 / the network marks on real images",
+  "printed": "0.219",
+  "computed": [
+   0.2194083835286784
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.408383528678391
+ },
+ {
+  "where": "6 rose1_svc / earlier simulator s0 / the graders mark",
+  "printed": "0.197",
+  "computed": [
+   0.1968364247867151
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.16357521328491664
+ },
+ {
+  "where": "6 rose1_svc / earlier simulator s0 / Dice at its threshold",
+  "printed": "0.687 (at 0.5)",
+  "computed": [
+   0.6868341403294949,
+   0.5
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.16585967050519734
+ },
+ {
+  "where": "6 rose1_svc / earlier simulator s0 / best over the grid of thresholds (with real labels: a diagno",
+  "printed": "0.690 (at 0.65)",
+  "computed": [
+   0.690494346072023,
+   0.65
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.49434607202303305
+ },
+ {
+  "where": "6 rose1_svc / earlier simulator s0 / Dice when it marks as many pixels as the label",
+  "printed": "0.696",
+  "computed": [
+   0.6956121523725519
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3878476274480347
+ },
+ {
+  "where": "6 rose1_svc / earlier simulator s0 / Dice that its marked fraction allows at best",
+  "printed": "0.933",
+  "computed": [
+   0.9326296328866432
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3703671133568065
+ },
+ {
+  "where": "6 rose1_svc / earlier simulator s0 / of its centre line: no labelled line within 3 px",
+  "printed": "0.167",
+  "computed": [
+   0.16708775923784575
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.08775923784573592
+ },
+ {
+  "where": "6 rose1_svc / earlier simulator s0 / of the labelled lines: no mark within 3 px",
+  "printed": "0.109",
+  "computed": [
+   0.10886586677973123
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.13413322026877006
+ },
+ {
+  "where": "6 rose1_svc / units_export_svc s0 / the set's own label marks",
+  "printed": "0.309",
+  "computed": [
+   0.30918879176019687
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.18879176019687138
+ },
+ {
+  "where": "6 rose1_svc / units_export_svc s0 / the network marks on real images",
+  "printed": "0.207",
+  "computed": [
+   0.20676531773472215
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2346822652778413
+ },
+ {
+  "where": "6 rose1_svc / units_export_svc s0 / the graders mark",
+  "printed": "0.197",
+  "computed": [
+   0.1968364247867151
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.16357521328491664
+ },
+ {
+  "where": "6 rose1_svc / units_export_svc s0 / Dice at its threshold",
+  "printed": "0.694 (at 0.45)",
+  "computed": [
+   0.6942938457284195,
+   0.45
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2938457284195062
+ },
+ {
+  "where": "6 rose1_svc / units_export_svc s0 / best over the grid of thresholds (with real labels: a diagno",
+  "printed": "0.697 (at 0.6)",
+  "computed": [
+   0.697439805627403,
+   0.6
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.43980562740308926
+ },
+ {
+  "where": "6 rose1_svc / units_export_svc s0 / Dice when it marks as many pixels as the label",
+  "printed": "0.700",
+  "computed": [
+   0.7004403759199435
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4403759199435031
+ },
+ {
+  "where": "6 rose1_svc / units_export_svc s0 / Dice that its marked fraction allows at best",
+  "printed": "0.953",
+  "computed": [
+   0.952641237893104
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3587621068960045
+ },
+ {
+  "where": "6 rose1_svc / units_export_svc s0 / of its centre line: no labelled line within 3 px",
+  "printed": "0.168",
+  "computed": [
+   0.16781181955803462
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.18818044196539097
+ },
+ {
+  "where": "6 rose1_svc / units_export_svc s0 / of the labelled lines: no mark within 3 px",
+  "printed": "0.096",
+  "computed": [
+   0.09628673995773379
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.28673995773378924
+ },
+ {
+  "where": "6 rose1_svc / units_export_svc s1 / the set's own label marks",
+  "printed": "0.309",
+  "computed": [
+   0.30918879176019687
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.18879176019687138
+ },
+ {
+  "where": "6 rose1_svc / units_export_svc s1 / the network marks on real images",
+  "printed": "0.198",
+  "computed": [
+   0.1984676828958909
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4676828958908863
+ },
+ {
+  "where": "6 rose1_svc / units_export_svc s1 / the graders mark",
+  "printed": "0.197",
+  "computed": [
+   0.1968364247867151
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.16357521328491664
+ },
+ {
+  "where": "6 rose1_svc / units_export_svc s1 / Dice at its threshold",
+  "printed": "0.696 (at 0.5)",
+  "computed": [
+   0.6959826487378885,
+   0.5
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.017351262111442445
+ },
+ {
+  "where": "6 rose1_svc / units_export_svc s1 / best over the grid of thresholds (with real labels: a diagno",
+  "printed": "0.697 (at 0.6)",
+  "computed": [
+   0.6974453796433178,
+   0.6
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.44537964331781144
+ },
+ {
+  "where": "6 rose1_svc / units_export_svc s1 / Dice when it marks as many pixels as the label",
+  "printed": "0.700",
+  "computed": [
+   0.7004857115804476
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4857115804476342
+ },
+ {
+  "where": "6 rose1_svc / units_export_svc s1 / Dice that its marked fraction allows at best",
+  "printed": "0.956",
+  "computed": [
+   0.9564773638845712
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4773638845712025
+ },
+ {
+  "where": "6 rose1_svc / units_export_svc s1 / of its centre line: no labelled line within 3 px",
+  "printed": "0.159",
+  "computed": [
+   0.15903567833353136
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.035678333531352635
+ },
+ {
+  "where": "6 rose1_svc / units_export_svc s1 / of the labelled lines: no mark within 3 px",
+  "printed": "0.110",
+  "computed": [
+   0.10967235449443959
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3276455055604144
+ },
+ {
+  "where": "6 rose1_svc / trees_export_svc s0 / the set's own label marks",
+  "printed": "0.192",
+  "computed": [
+   0.19164383760984813
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.35616239015187623
+ },
+ {
+  "where": "6 rose1_svc / trees_export_svc s0 / the network marks on real images",
+  "printed": "0.225",
+  "computed": [
+   0.2248849312486862
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.11506875131381267
+ },
+ {
+  "where": "6 rose1_svc / trees_export_svc s0 / the graders mark",
+  "printed": "0.197",
+  "computed": [
+   0.1968364247867151
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.16357521328491664
+ },
+ {
+  "where": "6 rose1_svc / trees_export_svc s0 / Dice at its threshold",
+  "printed": "0.673 (at 0.5)",
+  "computed": [
+   0.6731956600914919,
+   0.5
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.19566009149185604
+ },
+ {
+  "where": "6 rose1_svc / trees_export_svc s0 / best over the grid of thresholds (with real labels: a diagno",
+  "printed": "0.675 (at 0.65)",
+  "computed": [
+   0.6748310824457436,
+   0.65
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1689175542564092
+ },
+ {
+  "where": "6 rose1_svc / trees_export_svc s0 / Dice when it marks as many pixels as the label",
+  "printed": "0.676",
+  "computed": [
+   0.6763708098674519
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.37080986745186006
+ },
+ {
+  "where": "6 rose1_svc / trees_export_svc s0 / Dice that its marked fraction allows at best",
+  "printed": "0.925",
+  "computed": [
+   0.9247615173850754
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.23848261492465106
+ },
+ {
+  "where": "6 rose1_svc / trees_export_svc s0 / of its centre line: no labelled line within 3 px",
+  "printed": "0.158",
+  "computed": [
+   0.1578581223263034
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.14187767369661097
+ },
+ {
+  "where": "6 rose1_svc / trees_export_svc s0 / of the labelled lines: no mark within 3 px",
+  "printed": "0.129",
+  "computed": [
+   0.12935834310455266
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3583431045526553
+ },
+ {
+  "where": "6 rose1_svc / trees_export_svc s1 / the set's own label marks",
+  "printed": "0.192",
+  "computed": [
+   0.19164383760984813
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.35616239015187623
+ },
+ {
+  "where": "6 rose1_svc / trees_export_svc s1 / the network marks on real images",
+  "printed": "0.254",
+  "computed": [
+   0.25394314335210677
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.05685664789323308
+ },
+ {
+  "where": "6 rose1_svc / trees_export_svc s1 / the graders mark",
+  "printed": "0.197",
+  "computed": [
+   0.1968364247867151
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.16357521328491664
+ },
+ {
+  "where": "6 rose1_svc / trees_export_svc s1 / Dice at its threshold",
+  "printed": "0.657 (at 0.5)",
+  "computed": [
+   0.6573094984394695,
+   0.5
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.30949843946947997
+ },
+ {
+  "where": "6 rose1_svc / trees_export_svc s1 / best over the grid of thresholds (with real labels: a diagno",
+  "printed": "0.659 (at 0.7)",
+  "computed": [
+   0.6592061653590887,
+   0.7
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2061653590886836
+ },
+ {
+  "where": "6 rose1_svc / trees_export_svc s1 / Dice when it marks as many pixels as the label",
+  "printed": "0.655",
+  "computed": [
+   0.6546673331044202
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3326668955798695
+ },
+ {
+  "where": "6 rose1_svc / trees_export_svc s1 / Dice that its marked fraction allows at best",
+  "printed": "0.870",
+  "computed": [
+   0.8698984906299593
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.10150937004071992
+ },
+ {
+  "where": "6 rose1_svc / trees_export_svc s1 / of its centre line: no labelled line within 3 px",
+  "printed": "0.179",
+  "computed": [
+   0.17856554568864447
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4344543113555255
+ },
+ {
+  "where": "6 rose1_svc / trees_export_svc s1 / of the labelled lines: no mark within 3 px",
+  "printed": "0.098",
+  "computed": [
+   0.09822754834329905
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.22754834329904994
+ },
+ {
+  "where": "6 rose1_svc / units_physics_svc s0 / the set's own label marks",
+  "printed": "0.207",
+  "computed": [
+   0.20728143059270226
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.28143059270227533
+ },
+ {
+  "where": "6 rose1_svc / units_physics_svc s0 / the network marks on real images",
+  "printed": "0.200",
+  "computed": [
+   0.20003298033502223
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.0329803350222202
+ },
+ {
+  "where": "6 rose1_svc / units_physics_svc s0 / the graders mark",
+  "printed": "0.197",
+  "computed": [
+   0.1968364247867151
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.16357521328491664
+ },
+ {
+  "where": "6 rose1_svc / units_physics_svc s0 / Dice at its threshold",
+  "printed": "0.668 (at 0.4)",
+  "computed": [
+   0.6684762468826863,
+   0.4
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4762468826862154
+ },
+ {
+  "where": "6 rose1_svc / units_physics_svc s0 / best over the grid of thresholds (with real labels: a diagno",
+  "printed": "0.669 (at 0.5)",
+  "computed": [
+   0.6693789285800056,
+   0.5
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3789285800055442
+ },
+ {
+  "where": "6 rose1_svc / units_physics_svc s0 / Dice when it marks as many pixels as the label",
+  "printed": "0.674",
+  "computed": [
+   0.6736753549395579
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.32464506044216357
+ },
+ {
+  "where": "6 rose1_svc / units_physics_svc s0 / Dice that its marked fraction allows at best",
+  "printed": "0.954",
+  "computed": [
+   0.9537134280033257
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.28657199667425637
+ },
+ {
+  "where": "6 rose1_svc / units_physics_svc s0 / of its centre line: no labelled line within 3 px",
+  "printed": "0.223",
+  "computed": [
+   0.2231384087641725
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.13840876417250958
+ },
+ {
+  "where": "6 rose1_svc / units_physics_svc s0 / of the labelled lines: no mark within 3 px",
+  "printed": "0.034",
+  "computed": [
+   0.034497780928137364
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.49778092813736186
+ },
+ {
+  "where": "6 rose1_svc / trees_physics_svc s0 / the set's own label marks",
+  "printed": "0.131",
+  "computed": [
+   0.13126542873603017
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2654287360301655
+ },
+ {
+  "where": "6 rose1_svc / trees_physics_svc s0 / the network marks on real images",
+  "printed": "0.171",
+  "computed": [
+   0.1707196236617595
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2803763382405178
+ },
+ {
+  "where": "6 rose1_svc / trees_physics_svc s0 / the graders mark",
+  "printed": "0.197",
+  "computed": [
+   0.1968364247867151
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.16357521328491664
+ },
+ {
+  "where": "6 rose1_svc / trees_physics_svc s0 / Dice at its threshold",
+  "printed": "0.668 (at 0.5)",
+  "computed": [
+   0.6676063571563337,
+   0.5
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.39364284366638636
+ },
+ {
+  "where": "6 rose1_svc / trees_physics_svc s0 / best over the grid of thresholds (with real labels: a diagno",
+  "printed": "0.670 (at 0.25)",
+  "computed": [
+   0.6701349179808438,
+   0.25
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.13491798084375173
+ },
+ {
+  "where": "6 rose1_svc / trees_physics_svc s0 / Dice when it marks as many pixels as the label",
+  "printed": "0.674",
+  "computed": [
+   0.6740645711059678
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.06457110596780335
+ },
+ {
+  "where": "6 rose1_svc / trees_physics_svc s0 / Dice that its marked fraction allows at best",
+  "printed": "0.926",
+  "computed": [
+   0.9255604798963604
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.43952010363967897
+ },
+ {
+  "where": "6 rose1_svc / trees_physics_svc s0 / of its centre line: no labelled line within 3 px",
+  "printed": "0.178",
+  "computed": [
+   0.17835758567816623
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.357585678166239
+ },
+ {
+  "where": "6 rose1_svc / trees_physics_svc s0 / of the labelled lines: no mark within 3 px",
+  "printed": "0.094",
+  "computed": [
+   0.09402845779144034
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.02845779144033944
+ },
+ {
+  "where": "6 rose1_svc / mesh_physics_svc s0 / the set's own label marks",
+  "printed": "0.202",
+  "computed": [
+   0.20236568977457256
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.36568977457254737
+ },
+ {
+  "where": "6 rose1_svc / mesh_physics_svc s0 / the network marks on real images",
+  "printed": "0.197",
+  "computed": [
+   0.196967621284276
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.03237871572400741
+ },
+ {
+  "where": "6 rose1_svc / mesh_physics_svc s0 / the graders mark",
+  "printed": "0.197",
+  "computed": [
+   0.1968364247867151
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.16357521328491664
+ },
+ {
+  "where": "6 rose1_svc / mesh_physics_svc s0 / Dice at its threshold",
+  "printed": "0.638 (at 0.4)",
+  "computed": [
+   0.638271453264613,
+   0.4
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.27145326461297525
+ },
+ {
+  "where": "6 rose1_svc / mesh_physics_svc s0 / best over the grid of thresholds (with real labels: a diagno",
+  "printed": "0.638 (at 0.45)",
+  "computed": [
+   0.6384118163658694,
+   0.45
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4118163658693996
+ },
+ {
+  "where": "6 rose1_svc / mesh_physics_svc s0 / Dice when it marks as many pixels as the label",
+  "printed": "0.644",
+  "computed": [
+   0.6435408961739147
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.459103826085272
+ },
+ {
+  "where": "6 rose1_svc / mesh_physics_svc s0 / Dice that its marked fraction allows at best",
+  "printed": "0.948",
+  "computed": [
+   0.9483490199255712
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.34901992557123673
+ },
+ {
+  "where": "6 rose1_svc / mesh_physics_svc s0 / of its centre line: no labelled line within 3 px",
+  "printed": "0.244",
+  "computed": [
+   0.243976450220182
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.02354977981799955
+ },
+ {
+  "where": "6 rose1_svc / mesh_physics_svc s0 / of the labelled lines: no mark within 3 px",
+  "printed": "0.026",
+  "computed": [
+   0.025894804455128595
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.10519554487140384
+ },
+ {
+  "where": "6 rose1_svc / meshnotwigs_physics_svc s0 / the set's own label marks",
+  "printed": "0.197",
+  "computed": [
+   0.1968106918342249
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.189308165775115
+ },
+ {
+  "where": "6 rose1_svc / meshnotwigs_physics_svc s0 / the network marks on real images",
+  "printed": "0.184",
+  "computed": [
+   0.18431295800987232
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.31295800987232725
+ },
+ {
+  "where": "6 rose1_svc / meshnotwigs_physics_svc s0 / the graders mark",
+  "printed": "0.197",
+  "computed": [
+   0.1968364247867151
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.16357521328491664
+ },
+ {
+  "where": "6 rose1_svc / meshnotwigs_physics_svc s0 / Dice at its threshold",
+  "printed": "0.642 (at 0.45)",
+  "computed": [
+   0.6423500858105133,
+   0.45
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3500858105133231
+ },
+ {
+  "where": "6 rose1_svc / meshnotwigs_physics_svc s0 / best over the grid of thresholds (with real labels: a diagno",
+  "printed": "0.643 (at 0.4)",
+  "computed": [
+   0.6428549723593523,
+   0.4
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.14502764064772133
+ },
+ {
+  "where": "6 rose1_svc / meshnotwigs_physics_svc s0 / Dice when it marks as many pixels as the label",
+  "printed": "0.648",
+  "computed": [
+   0.6480470099858365
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.04700998583651028
+ },
+ {
+  "where": "6 rose1_svc / meshnotwigs_physics_svc s0 / Dice that its marked fraction allows at best",
+  "printed": "0.939",
+  "computed": [
+   0.9394424945948312
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4424945948312553
+ },
+ {
+  "where": "6 rose1_svc / meshnotwigs_physics_svc s0 / of its centre line: no labelled line within 3 px",
+  "printed": "0.226",
+  "computed": [
+   0.22616574029262465
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1657402926246443
+ },
+ {
+  "where": "6 rose1_svc / meshnotwigs_physics_svc s0 / of the labelled lines: no mark within 3 px",
+  "printed": "0.036",
+  "computed": [
+   0.036280057893525154
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.28005789352515686
+ },
+ {
+  "where": "6 giarratano / NULL SET s0 / the set's own label marks",
+  "printed": "0.436",
+  "computed": [
+   0.43638379116651266
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3837911665126592
+ },
+ {
+  "where": "6 giarratano / NULL SET s0 / the network marks on real images",
+  "printed": "0.454",
+  "computed": [
+   0.4538139516161495
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.18604838385050115
+ },
+ {
+  "where": "6 giarratano / NULL SET s0 / the graders mark",
+  "printed": "0.415",
+  "computed": [
+   0.4149941633458117
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.005836654188295931
+ },
+ {
+  "where": "6 giarratano / NULL SET s0 / Dice at its threshold",
+  "printed": "0.842 (at 0.5)",
+  "computed": [
+   0.8416440023642572,
+   0.5
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.35599763574278853
+ },
+ {
+  "where": "6 giarratano / NULL SET s0 / best over the grid of thresholds (with real labels: a diagno",
+  "printed": "0.842 (at 0.55)",
+  "computed": [
+   0.8418224968214283,
+   0.55
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.17750317857168074
+ },
+ {
+  "where": "6 giarratano / NULL SET s0 / Dice when it marks as many pixels as the label",
+  "printed": "0.844",
+  "computed": [
+   0.8437107397503073
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.28926024969266884
+ },
+ {
+  "where": "6 giarratano / NULL SET s0 / Dice that its marked fraction allows at best",
+  "printed": "0.946",
+  "computed": [
+   0.9457938181349728
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2061818650271885
+ },
+ {
+  "where": "6 giarratano / NULL SET s0 / of its centre line: no labelled line within 3 px",
+  "printed": "0.028",
+  "computed": [
+   0.027712627952817547
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2873720471824534
+ },
+ {
+  "where": "6 giarratano / NULL SET s0 / of the labelled lines: no mark within 3 px",
+  "printed": "0.002",
+  "computed": [
+   0.001982932912788854
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.01706708721114624
+ },
+ {
+  "where": "6 giarratano / earlier simulator s0 / the set's own label marks",
+  "printed": "0.416",
+  "computed": [
+   0.41607054574484464
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.07054574484466336
+ },
+ {
+  "where": "6 giarratano / earlier simulator s0 / the network marks on real images",
+  "printed": "0.402",
+  "computed": [
+   0.40220182747655275
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.20182747655272948
+ },
+ {
+  "where": "6 giarratano / earlier simulator s0 / the graders mark",
+  "printed": "0.415",
+  "computed": [
+   0.4149941633458117
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.005836654188295931
+ },
+ {
+  "where": "6 giarratano / earlier simulator s0 / Dice at its threshold",
+  "printed": "0.837 (at 0.5)",
+  "computed": [
+   0.8369274747173922,
+   0.5
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.07252528260781599
+ },
+ {
+  "where": "6 giarratano / earlier simulator s0 / best over the grid of thresholds (with real labels: a diagno",
+  "printed": "0.840 (at 0.4)",
+  "computed": [
+   0.8397856453045894,
+   0.4
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.21435469541053465
+ },
+ {
+  "where": "6 giarratano / earlier simulator s0 / Dice when it marks as many pixels as the label",
+  "printed": "0.850",
+  "computed": [
+   0.8498519727988815
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.14802720111850576
+ },
+ {
+  "where": "6 giarratano / earlier simulator s0 / Dice that its marked fraction allows at best",
+  "printed": "0.948",
+  "computed": [
+   0.9483311800431984
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3311800431984313
+ },
+ {
+  "where": "6 giarratano / earlier simulator s0 / of its centre line: no labelled line within 3 px",
+  "printed": "0.024",
+  "computed": [
+   0.02397222818785284
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.027771812147161373
+ },
+ {
+  "where": "6 giarratano / earlier simulator s0 / of the labelled lines: no mark within 3 px",
+  "printed": "0.003",
+  "computed": [
+   0.003204183644036428
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.20418364403642805
+ },
+ {
+  "where": "6 giarratano / units_export_svc s0 / the set's own label marks",
+  "printed": "0.572",
+  "computed": [
+   0.5723684210526315
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.36842105263157343
+ },
+ {
+  "where": "6 giarratano / units_export_svc s0 / the network marks on real images",
+  "printed": "0.540",
+  "computed": [
+   0.5395040856579317
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4959143420683043
+ },
+ {
+  "where": "6 giarratano / units_export_svc s0 / the graders mark",
+  "printed": "0.415",
+  "computed": [
+   0.4149941633458117
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.005836654188295931
+ },
+ {
+  "where": "6 giarratano / units_export_svc s0 / Dice at its threshold",
+  "printed": "0.837 (at 0.5)",
+  "computed": [
+   0.8373172285206469,
+   0.5
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3172285206469727
+ },
+ {
+  "where": "6 giarratano / units_export_svc s0 / best over the grid of thresholds (with real labels: a diagno",
+  "printed": "0.866 (at 0.9)",
+  "computed": [
+   0.8655666389354525,
+   0.9
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.43336106454749945
+ },
+ {
+  "where": "6 giarratano / units_export_svc s0 / Dice when it marks as many pixels as the label",
+  "printed": "0.867",
+  "computed": [
+   0.8672068414210637
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.20684142106375258
+ },
+ {
+  "where": "6 giarratano / units_export_svc s0 / Dice that its marked fraction allows at best",
+  "printed": "0.866",
+  "computed": [
+   0.8656929600441275
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3070399558724457
+ },
+ {
+  "where": "6 giarratano / units_export_svc s0 / of its centre line: no labelled line within 3 px",
+  "printed": "0.017",
+  "computed": [
+   0.01715050471391895
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.15050471391894749
+ },
+ {
+  "where": "6 giarratano / units_export_svc s0 / of the labelled lines: no mark within 3 px",
+  "printed": "0.002",
+  "computed": [
+   0.0017766213690538926
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2233786309461074
+ },
+ {
+  "where": "6 giarratano / trees_export_svc s0 / the set's own label marks",
+  "printed": "0.186",
+  "computed": [
+   0.18631486039139364
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.31486039139363986
+ },
+ {
+  "where": "6 giarratano / trees_export_svc s0 / the network marks on real images",
+  "printed": "0.179",
+  "computed": [
+   0.17949925532343114
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.499255323431147
+ },
+ {
+  "where": "6 giarratano / trees_export_svc s0 / the graders mark",
+  "printed": "0.415",
+  "computed": [
+   0.4149941633458117
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.005836654188295931
+ },
+ {
+  "where": "6 giarratano / trees_export_svc s0 / Dice at its threshold",
+  "printed": "0.573 (at 0.5)",
+  "computed": [
+   0.5732443724600604,
+   0.5
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2443724600604824
+ },
+ {
+  "where": "6 giarratano / trees_export_svc s0 / best over the grid of thresholds (with real labels: a diagno",
+  "printed": "0.661 (at 0.05)",
+  "computed": [
+   0.6606666439201088,
+   0.05
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.33335607989126714
+ },
+ {
+  "where": "6 giarratano / trees_export_svc s0 / Dice when it marks as many pixels as the label",
+  "printed": "0.775",
+  "computed": [
+   0.7754467819483787
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4467819483786606
+ },
+ {
+  "where": "6 giarratano / trees_export_svc s0 / Dice that its marked fraction allows at best",
+  "printed": "0.620",
+  "computed": [
+   0.6196859793799252
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.31402062007479525
+ },
+ {
+  "where": "6 giarratano / trees_export_svc s0 / of its centre line: no labelled line within 3 px",
+  "printed": "0.003",
+  "computed": [
+   0.002591925521212857
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4080744787871432
+ },
+ {
+  "where": "6 giarratano / trees_export_svc s0 / of the labelled lines: no mark within 3 px",
+  "printed": "0.325",
+  "computed": [
+   0.32460795285346766
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3920471465323483
+ },
+ {
+  "where": "6 rose1_dvc / NULL SET s0 / the set's own label marks",
+  "printed": "0.288",
+  "computed": [
+   0.2881993337693649
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.19933376936492886
+ },
+ {
+  "where": "6 rose1_dvc / NULL SET s0 / the network marks on real images",
+  "printed": "0.247",
+  "computed": [
+   0.24678822275860568
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.21177724139431753
+ },
+ {
+  "where": "6 rose1_dvc / NULL SET s0 / the graders mark",
+  "printed": "0.035",
+  "computed": [
+   0.03519835315777646
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1983531577764569
+ },
+ {
+  "where": "6 rose1_dvc / NULL SET s0 / cl-F1@3 at its threshold",
+  "printed": "0.190 (at 0.5)",
+  "computed": [
+   0.18963427524209692,
+   0.5
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.36572475790308534
+ },
+ {
+  "where": "6 rose1_dvc / NULL SET s0 / best over the grid of thresholds (with real labels: a diagno",
+  "printed": "0.293 (at 0.95)",
+  "computed": [
+   0.29311862118824866,
+   0.95
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.11862118824867984
+ },
+ {
+  "where": "6 rose1_dvc / NULL SET s0 / Dice when it marks as many pixels as the label",
+  "printed": "0.208",
+  "computed": [
+   0.20822239680651958
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.22239680651958693
+ },
+ {
+  "where": "6 rose1_dvc / NULL SET s0 / Dice that its marked fraction allows at best",
+  "printed": "0.247",
+  "computed": [
+   0.247419853352864
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4198533528640136
+ },
+ {
+  "where": "6 rose1_dvc / NULL SET s0 / of its centre line: no labelled line within 3 px",
+  "printed": "0.892",
+  "computed": [
+   0.8923304714477905
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.33047144779052573
+ },
+ {
+  "where": "6 rose1_dvc / NULL SET s0 / of the labelled lines: no mark within 3 px",
+  "printed": "0.130",
+  "computed": [
+   0.13029934703665116
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2993470366511597
+ },
+ {
+  "where": "6 rose1_dvc / earlier simulator s0 / the set's own label marks",
+  "printed": "0.382",
+  "computed": [
+   0.38247003885811015
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.47003885811014445
+ },
+ {
+  "where": "6 rose1_dvc / earlier simulator s0 / the network marks on real images",
+  "printed": "0.423",
+  "computed": [
+   0.4227850624451837
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.21493755481627463
+ },
+ {
+  "where": "6 rose1_dvc / earlier simulator s0 / the graders mark",
+  "printed": "0.035",
+  "computed": [
+   0.03519835315777646
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1983531577764569
+ },
+ {
+  "where": "6 rose1_dvc / earlier simulator s0 / cl-F1@3 at its threshold",
+  "printed": "0.168 (at 0.5)",
+  "computed": [
+   0.16777806977441403,
+   0.5
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.22193022558597564
+ },
+ {
+  "where": "6 rose1_dvc / earlier simulator s0 / best over the grid of thresholds (with real labels: a diagno",
+  "printed": "0.251 (at 0.95)",
+  "computed": [
+   0.25116435566555534,
+   0.95
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.16435566555533798
+ },
+ {
+  "where": "6 rose1_dvc / earlier simulator s0 / Dice when it marks as many pixels as the label",
+  "printed": "0.193",
+  "computed": [
+   0.19336775173513357
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.36775173513356463
+ },
+ {
+  "where": "6 rose1_dvc / earlier simulator s0 / Dice that its marked fraction allows at best",
+  "printed": "0.153",
+  "computed": [
+   0.15259785738946768
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.40214261053231337
+ },
+ {
+  "where": "6 rose1_dvc / earlier simulator s0 / of its centre line: no labelled line within 3 px",
+  "printed": "0.907",
+  "computed": [
+   0.9071055105507958
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1055105507957732
+ },
+ {
+  "where": "6 rose1_dvc / earlier simulator s0 / of the labelled lines: no mark within 3 px",
+  "printed": "0.058",
+  "computed": [
+   0.057622314790625455
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3776852093745481
+ },
+ {
+  "where": "6 rose1_dvc / units_export_dvc s0 / the set's own label marks",
+  "printed": "0.057",
+  "computed": [
+   0.056732320571449044
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.26767942855095844
+ },
+ {
+  "where": "6 rose1_dvc / units_export_dvc s0 / the network marks on real images",
+  "printed": "0.071",
+  "computed": [
+   0.07141583490986583
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.41583490986583926
+ },
+ {
+  "where": "6 rose1_dvc / units_export_dvc s0 / the graders mark",
+  "printed": "0.035",
+  "computed": [
+   0.03519835315777646
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1983531577764569
+ },
+ {
+  "where": "6 rose1_dvc / units_export_dvc s0 / cl-F1@3 at its threshold",
+  "printed": "0.213 (at 0.95)",
+  "computed": [
+   0.2131223561298845,
+   0.95
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.12235612988450995
+ },
+ {
+  "where": "6 rose1_dvc / units_export_dvc s0 / best over the grid of thresholds (with real labels: a diagno",
+  "printed": "0.213 (at 0.95)",
+  "computed": [
+   0.2131223561298845,
+   0.95
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.12235612988450995
+ },
+ {
+  "where": "6 rose1_dvc / units_export_dvc s0 / Dice when it marks as many pixels as the label",
+  "printed": "0.165",
+  "computed": [
+   0.16491592479337436
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.08407520662565005
+ },
+ {
+  "where": "6 rose1_dvc / units_export_dvc s0 / Dice that its marked fraction allows at best",
+  "printed": "0.625",
+  "computed": [
+   0.6246714136785667
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3285863214332885
+ },
+ {
+  "where": "6 rose1_dvc / units_export_dvc s0 / of its centre line: no labelled line within 3 px",
+  "printed": "0.847",
+  "computed": [
+   0.8470234491068264
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.023449106826389787
+ },
+ {
+  "where": "6 rose1_dvc / units_export_dvc s0 / of the labelled lines: no mark within 3 px",
+  "printed": "0.569",
+  "computed": [
+   0.5692729603128185
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2729603128185376
+ },
+ {
+  "where": "6 rose1_dvc / units_physics_dvc s0 / the set's own label marks",
+  "printed": "0.057",
+  "computed": [
+   0.056706481636259444
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.29351836374055806
+ },
+ {
+  "where": "6 rose1_dvc / units_physics_dvc s0 / the network marks on real images",
+  "printed": "0.086",
+  "computed": [
+   0.0860819361993607
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.08193619936071317
+ },
+ {
+  "where": "6 rose1_dvc / units_physics_dvc s0 / the graders mark",
+  "printed": "0.035",
+  "computed": [
+   0.03519835315777646
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1983531577764569
+ },
+ {
+  "where": "6 rose1_dvc / units_physics_dvc s0 / cl-F1@3 at its threshold",
+  "printed": "0.444 (at 0.7)",
+  "computed": [
+   0.4441772565562628,
+   0.7
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1772565562627726
+ },
+ {
+  "where": "6 rose1_dvc / units_physics_dvc s0 / best over the grid of thresholds (with real labels: a diagno",
+  "printed": "0.444 (at 0.7)",
+  "computed": [
+   0.4441772565562628,
+   0.7
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1772565562627726
+ },
+ {
+  "where": "6 rose1_dvc / units_physics_dvc s0 / Dice when it marks as many pixels as the label",
+  "printed": "0.310",
+  "computed": [
+   0.32038025674086956
+  ],
+  "ok": false,
+  "deviation_in_last_digits": 10.380256740869564
+ },
+ {
+  "where": "6 rose1_dvc / units_physics_dvc s0 / Dice that its marked fraction allows at best",
+  "printed": "0.572",
+  "computed": [
+   0.5724579327309238
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4579327309238712
+ },
+ {
+  "where": "6 rose1_dvc / units_physics_dvc s0 / of its centre line: no labelled line within 3 px",
+  "printed": "0.647",
+  "computed": [
+   0.6473113915767675
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.31139157676751683
+ },
+ {
+  "where": "6 rose1_dvc / units_physics_dvc s0 / of the labelled lines: no mark within 3 px",
+  "printed": "0.258",
+  "computed": [
+   0.25832213554829625
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3221355482962429
+ },
+ {
+  "where": "8 octa500_3m / NULL SET s0 / surplus: marked pixels outside the label",
+  "printed": "0.072",
+  "computed": [
+   0.07151166304461756
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4883369553824318
+ },
+ {
+  "where": "8 octa500_3m / NULL SET s0 / of the surplus within 2 px of the label",
+  "printed": "0.330",
+  "computed": [
+   0.3299737777478626
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.026222252137442226
+ },
+ {
+  "where": "8 octa500_3m / NULL SET s0 / missing: label pixels not marked",
+  "printed": "0.538",
+  "computed": [
+   0.5377213618060672
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.278638193932812
+ },
+ {
+  "where": "8 octa500_3m / NULL SET s0 / of the missing within 2 px of a mark",
+  "printed": "0.348",
+  "computed": [
+   0.3483013832831813
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.30138328318130014
+ },
+ {
+  "where": "8 octa500_3m / NULL SET s0 / extra lines that hang on a labelled vessel",
+  "printed": "0.164",
+  "computed": [
+   0.16387910653876622
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1208934612337842
+ },
+ {
+  "where": "8 octa500_3m / NULL SET s0 / grey (sd above the image mean) on: lines marked and labelled",
+  "printed": "2.40 / 1.14 / 1.91 / -0.14",
+  "computed": [
+   2.3951351404190064,
+   1.1420118562380472,
+   1.9061583542823792,
+   -0.14457435429096221
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.48648595809934747
+ },
+ {
+  "where": "8 octa500_3m / earlier simulator s0 / surplus: marked pixels outside the label",
+  "printed": "0.285",
+  "computed": [
+   0.28473676746920357
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.26323253079640896
+ },
+ {
+  "where": "8 octa500_3m / earlier simulator s0 / of the surplus within 2 px of the label",
+  "printed": "0.882",
+  "computed": [
+   0.8823761358426835
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3761358426834782
+ },
+ {
+  "where": "8 octa500_3m / earlier simulator s0 / missing: label pixels not marked",
+  "printed": "0.119",
+  "computed": [
+   0.11931993908148432
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3199390814843245
+ },
+ {
+  "where": "8 octa500_3m / earlier simulator s0 / of the missing within 2 px of a mark",
+  "printed": "0.441",
+  "computed": [
+   0.4407932393594957
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.20676064050428877
+ },
+ {
+  "where": "8 octa500_3m / earlier simulator s0 / extra lines that hang on a labelled vessel",
+  "printed": "0.472",
+  "computed": [
+   0.47179907594439746
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2009240556025138
+ },
+ {
+  "where": "8 octa500_3m / earlier simulator s0 / grey (sd above the image mean) on: lines marked and labelled",
+  "printed": "2.23 / 1.44 / 1.62 / -0.17",
+  "computed": [
+   2.2346355295181275,
+   1.4376017634073894,
+   1.6203054849306742,
+   -0.16609600096940993
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.46355295181275125
+ },
+ {
+  "where": "8 octa500_3m / earlier simulator's pictures, stroke label s0 / surplus: marked pixels outside the label",
+  "printed": "0.133",
+  "computed": [
+   0.13328082796218998
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.28082796218997785
+ },
+ {
+  "where": "8 octa500_3m / earlier simulator's pictures, stroke label s0 / of the surplus within 2 px of the label",
+  "printed": "0.661",
+  "computed": [
+   0.6611120339055134
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.11203390551339787
+ },
+ {
+  "where": "8 octa500_3m / earlier simulator's pictures, stroke label s0 / missing: label pixels not marked",
+  "printed": "0.199",
+  "computed": [
+   0.19890510608191322
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.09489391808678582
+ },
+ {
+  "where": "8 octa500_3m / earlier simulator's pictures, stroke label s0 / of the missing within 2 px of a mark",
+  "printed": "0.702",
+  "computed": [
+   0.7016609187752382
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3390812247617836
+ },
+ {
+  "where": "8 octa500_3m / earlier simulator's pictures, stroke label s0 / extra lines that hang on a labelled vessel",
+  "printed": "0.485",
+  "computed": [
+   0.4848233101012035
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.17668989879648933
+ },
+ {
+  "where": "8 octa500_3m / earlier simulator's pictures, stroke label s0 / grey (sd above the image mean) on: lines marked and labelled",
+  "printed": "2.23 / 1.39 / 1.62 / -0.15",
+  "computed": [
+   2.2319736003875734,
+   1.385221254825592,
+   1.6166376288731892,
+   -0.15285031139850616
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.47787451744079057
+ },
+ {
+  "where": "8 octa500_3m / units_export_svc s0 / surplus: marked pixels outside the label",
+  "printed": "0.025",
+  "computed": [
+   0.025386856007010402
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.38685600701040057
+ },
+ {
+  "where": "8 octa500_3m / units_export_svc s0 / of the surplus within 2 px of the label",
+  "printed": "0.935",
+  "computed": [
+   0.9354499298816438
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.44992988164371805
+ },
+ {
+  "where": "8 octa500_3m / units_export_svc s0 / missing: label pixels not marked",
+  "printed": "0.430",
+  "computed": [
+   0.42961436356220245
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.385636437797543
+ },
+ {
+  "where": "8 octa500_3m / units_export_svc s0 / of the missing within 2 px of a mark",
+  "printed": "0.419",
+  "computed": [
+   0.41902006677653686
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.020066776536875608
+ },
+ {
+  "where": "8 octa500_3m / units_export_svc s0 / extra lines that hang on a labelled vessel",
+  "printed": "0.463",
+  "computed": [
+   0.4632362303099294
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2362303099293639
+ },
+ {
+  "where": "8 octa500_3m / units_export_svc s0 / grey (sd above the image mean) on: lines marked and labelled",
+  "printed": "2.40 / 2.07 / 1.80 / -0.14",
+  "computed": [
+   2.403904169400533,
+   2.071555574329532,
+   1.8020266660054525,
+   -0.1428815404077371
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3904169400533064
+ },
+ {
+  "where": "8 octa500_3m / units_export_svc s1 / surplus: marked pixels outside the label",
+  "printed": "0.025",
+  "computed": [
+   0.02507330706875136
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.07330706875135692
+ },
+ {
+  "where": "8 octa500_3m / units_export_svc s1 / of the surplus within 2 px of the label",
+  "printed": "0.947",
+  "computed": [
+   0.9465843575033868
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.41564249661318886
+ },
+ {
+  "where": "8 octa500_3m / units_export_svc s1 / missing: label pixels not marked",
+  "printed": "0.427",
+  "computed": [
+   0.42706009991779137
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.060099917791378576
+ },
+ {
+  "where": "8 octa500_3m / units_export_svc s1 / of the missing within 2 px of a mark",
+  "printed": "0.421",
+  "computed": [
+   0.42134623296301876
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3462329630187777
+ },
+ {
+  "where": "8 octa500_3m / units_export_svc s1 / extra lines that hang on a labelled vessel",
+  "printed": "0.440",
+  "computed": [
+   0.4404469941129605
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.44699411296050817
+ },
+ {
+  "where": "8 octa500_3m / units_export_svc s1 / grey (sd above the image mean) on: lines marked and labelled",
+  "printed": "2.40 / 2.02 / 1.80 / -0.14",
+  "computed": [
+   2.3987728993097943,
+   2.0233863124976286,
+   1.7999434820810953,
+   -0.14285990417003633
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3386312497628552
+ },
+ {
+  "where": "8 octa500_3m / trees_export_svc s0 / surplus: marked pixels outside the label",
+  "printed": "0.033",
+  "computed": [
+   0.03317434122916771
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1743412291677071
+ },
+ {
+  "where": "8 octa500_3m / trees_export_svc s0 / of the surplus within 2 px of the label",
+  "printed": "0.685",
+  "computed": [
+   0.6848054249980181
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.19457500198194477
+ },
+ {
+  "where": "8 octa500_3m / trees_export_svc s0 / missing: label pixels not marked",
+  "printed": "0.443",
+  "computed": [
+   0.4432961400960853
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.29614009608530667
+ },
+ {
+  "where": "8 octa500_3m / trees_export_svc s0 / of the missing within 2 px of a mark",
+  "printed": "0.545",
+  "computed": [
+   0.5446830184559709
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.316981544029149
+ },
+ {
+  "where": "8 octa500_3m / trees_export_svc s0 / extra lines that hang on a labelled vessel",
+  "printed": "0.148",
+  "computed": [
+   0.14750464064975263
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.49535935024735966
+ },
+ {
+  "where": "8 octa500_3m / trees_export_svc s0 / grey (sd above the image mean) on: lines marked and labelled",
+  "printed": "2.40 / 2.00 / 1.75 / -0.14",
+  "computed": [
+   2.3986473353703817,
+   2.004035393933992,
+   1.7532008663813272,
+   -0.14387223586440087
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4035393933992104
+ },
+ {
+  "where": "8 octa500_3m / trees_export_svc s1 / surplus: marked pixels outside the label",
+  "printed": "0.020",
+  "computed": [
+   0.01983140784812455
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.16859215187545185
+ },
+ {
+  "where": "8 octa500_3m / trees_export_svc s1 / of the surplus within 2 px of the label",
+  "printed": "0.722",
+  "computed": [
+   0.7219761036596861
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.0238963403138559
+ },
+ {
+  "where": "8 octa500_3m / trees_export_svc s1 / missing: label pixels not marked",
+  "printed": "0.504",
+  "computed": [
+   0.5035206691868174
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4793308131826324
+ },
+ {
+  "where": "8 octa500_3m / trees_export_svc s1 / of the missing within 2 px of a mark",
+  "printed": "0.470",
+  "computed": [
+   0.47026279257489506
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.26279257489508767
+ },
+ {
+  "where": "8 octa500_3m / trees_export_svc s1 / extra lines that hang on a labelled vessel",
+  "printed": "0.133",
+  "computed": [
+   0.13284777888077468
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.152221119225332
+ },
+ {
+  "where": "8 octa500_3m / trees_export_svc s1 / grey (sd above the image mean) on: lines marked and labelled",
+  "printed": "2.43 / 2.03 / 1.81 / -0.14",
+  "computed": [
+   2.426049968401591,
+   2.028846662710695,
+   1.8087779211997985,
+   -0.14267123818397523
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.39500315984093426
+ },
+ {
+  "where": "8 octa500_3m / units_physics_svc s0 / surplus: marked pixels outside the label",
+  "printed": "0.026",
+  "computed": [
+   0.02566612466147477
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.33387533852522955
+ },
+ {
+  "where": "8 octa500_3m / units_physics_svc s0 / of the surplus within 2 px of the label",
+  "printed": "0.927",
+  "computed": [
+   0.9274171623874758
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.41716238747580014
+ },
+ {
+  "where": "8 octa500_3m / units_physics_svc s0 / missing: label pixels not marked",
+  "printed": "0.426",
+  "computed": [
+   0.4260772872242728
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.07728722427280399
+ },
+ {
+  "where": "8 octa500_3m / units_physics_svc s0 / of the missing within 2 px of a mark",
+  "printed": "0.488",
+  "computed": [
+   0.48829729144174583
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.29729144174583944
+ },
+ {
+  "where": "8 octa500_3m / units_physics_svc s0 / extra lines that hang on a labelled vessel",
+  "printed": "0.435",
+  "computed": [
+   0.43526906082273453
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2690608227345348
+ },
+ {
+  "where": "8 octa500_3m / units_physics_svc s0 / grey (sd above the image mean) on: lines marked and labelled",
+  "printed": "2.37 / 1.86 / 1.78 / -0.14",
+  "computed": [
+   2.3673552449544273,
+   1.8593218459004381,
+   1.7802433021863302,
+   -0.14288094356656075
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.28809435665607397
+ },
+ {
+  "where": "8 octa500_3m / trees_physics_svc s0 / surplus: marked pixels outside the label",
+  "printed": "0.104",
+  "computed": [
+   0.1042321440427482
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.23214404274821132
+ },
+ {
+  "where": "8 octa500_3m / trees_physics_svc s0 / of the surplus within 2 px of the label",
+  "printed": "0.536",
+  "computed": [
+   0.5363389933546745
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3389933546744661
+ },
+ {
+  "where": "8 octa500_3m / trees_physics_svc s0 / missing: label pixels not marked",
+  "printed": "0.371",
+  "computed": [
+   0.3713333501123494
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3333501123494176
+ },
+ {
+  "where": "8 octa500_3m / trees_physics_svc s0 / of the missing within 2 px of a mark",
+  "printed": "0.606",
+  "computed": [
+   0.6058017373325182
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.19826266748179666
+ },
+ {
+  "where": "8 octa500_3m / trees_physics_svc s0 / extra lines that hang on a labelled vessel",
+  "printed": "0.221",
+  "computed": [
+   0.22075460246717146
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2453975328285396
+ },
+ {
+  "where": "8 octa500_3m / trees_physics_svc s0 / grey (sd above the image mean) on: lines marked and labelled",
+  "printed": "2.31 / 1.64 / 1.72 / -0.15",
+  "computed": [
+   2.3117809216181437,
+   1.6390032045046488,
+   1.7174021808306377,
+   -0.1499195896089077
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2597819169362303
+ },
+ {
+  "where": "8 octa500_3m / mesh_physics_svc s0 / surplus: marked pixels outside the label",
+  "printed": "0.015",
+  "computed": [
+   0.014506742430534045
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.493257569465954
+ },
+ {
+  "where": "8 octa500_3m / mesh_physics_svc s0 / of the surplus within 2 px of the label",
+  "printed": "0.879",
+  "computed": [
+   0.8787186081510189
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.28139184898112735
+ },
+ {
+  "where": "8 octa500_3m / mesh_physics_svc s0 / missing: label pixels not marked",
+  "printed": "0.507",
+  "computed": [
+   0.507301148970177
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3011489701769676
+ },
+ {
+  "where": "8 octa500_3m / mesh_physics_svc s0 / of the missing within 2 px of a mark",
+  "printed": "0.439",
+  "computed": [
+   0.4386681582673128
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3318417326871881
+ },
+ {
+  "where": "8 octa500_3m / mesh_physics_svc s0 / extra lines that hang on a labelled vessel",
+  "printed": "0.317",
+  "computed": [
+   0.3174641579449807
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.46415794498066987
+ },
+ {
+  "where": "8 octa500_3m / mesh_physics_svc s0 / grey (sd above the image mean) on: lines marked and labelled",
+  "printed": "2.40 / 2.21 / 1.83 / -0.14",
+  "computed": [
+   2.4047662242253622,
+   2.2124517298816295,
+   1.8293874820073446,
+   -0.14221492980917294
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.47662242253623255
+ },
+ {
+  "where": "8 octa500_3m / meshnotwigs_physics_svc s0 / surplus: marked pixels outside the label",
+  "printed": "0.017",
+  "computed": [
+   0.016545505516860022
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.45449448313997914
+ },
+ {
+  "where": "8 octa500_3m / meshnotwigs_physics_svc s0 / of the surplus within 2 px of the label",
+  "printed": "0.841",
+  "computed": [
+   0.8410243434347637
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.024343434763762772
+ },
+ {
+  "where": "8 octa500_3m / meshnotwigs_physics_svc s0 / missing: label pixels not marked",
+  "printed": "0.520",
+  "computed": [
+   0.5198849999607859
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.11500003921416369
+ },
+ {
+  "where": "8 octa500_3m / meshnotwigs_physics_svc s0 / of the missing within 2 px of a mark",
+  "printed": "0.427",
+  "computed": [
+   0.4271897603368628
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1897603368627987
+ },
+ {
+  "where": "8 octa500_3m / meshnotwigs_physics_svc s0 / extra lines that hang on a labelled vessel",
+  "printed": "0.230",
+  "computed": [
+   0.22958723859036195
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4127614096380572
+ },
+ {
+  "where": "8 octa500_3m / meshnotwigs_physics_svc s0 / grey (sd above the image mean) on: lines marked and labelled",
+  "printed": "2.41 / 1.78 / 1.84 / -0.14",
+  "computed": [
+   2.4124858967463174,
+   1.78456372363839,
+   1.8420498450597127,
+   -0.14233186980088552
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.45637236383899715
+ },
+ {
+  "where": "8 rose1_svc / NULL SET s0 / surplus: marked pixels outside the label",
+  "printed": "0.149",
+  "computed": [
+   0.14949401048795913
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4940104879591345
+ },
+ {
+  "where": "8 rose1_svc / NULL SET s0 / of the surplus within 2 px of the label",
+  "printed": "0.682",
+  "computed": [
+   0.6820258148060023
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.025814806002277813
+ },
+ {
+  "where": "8 rose1_svc / NULL SET s0 / missing: label pixels not marked",
+  "printed": "0.634",
+  "computed": [
+   0.6342511352834118
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.25113528341180746
+ },
+ {
+  "where": "8 rose1_svc / NULL SET s0 / of the missing within 2 px of a mark",
+  "printed": "0.304",
+  "computed": [
+   0.3043080648614804
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3080648614803838
+ },
+ {
+  "where": "8 rose1_svc / NULL SET s0 / extra lines that hang on a labelled vessel",
+  "printed": "0.305",
+  "computed": [
+   0.3045335578043161
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.46644219568386935
+ },
+ {
+  "where": "8 rose1_svc / NULL SET s0 / grey (sd above the image mean) on: lines marked and labelled",
+  "printed": "2.40 / 1.15 / 0.51 / -0.32",
+  "computed": [
+   2.4045386870702106,
+   1.153882082303365,
+   0.5105751673380534,
+   -0.322736860315005
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.45386870702106563
+ },
+ {
+  "where": "8 rose1_svc / NULL SET s0 / thick label found",
+  "printed": "0.454",
+  "computed": [
+   0.45351758180554375
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4824181944562689
+ },
+ {
+  "where": "8 rose1_svc / NULL SET s0 / thin-only lines found within 1 px",
+  "printed": "0.099",
+  "computed": [
+   0.09916158997624071
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.16158997624070304
+ },
+ {
+  "where": "8 rose1_svc / NULL SET s0 / marks: in thick / on thin-only lines / elsewhere",
+  "printed": "0.835 / 0.044 / 0.121",
+  "computed": [
+   0.8345915745749543,
+   0.04409232921490496,
+   0.12131609621014079
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4084254250457109
+ },
+ {
+  "where": "8 rose1_svc / earlier simulator s0 / surplus: marked pixels outside the label",
+  "printed": "0.349",
+  "computed": [
+   0.34917855809981774
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1785580998177605
+ },
+ {
+  "where": "8 rose1_svc / earlier simulator s0 / of the surplus within 2 px of the label",
+  "printed": "0.787",
+  "computed": [
+   0.786841696465251
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1583035347489936
+ },
+ {
+  "where": "8 rose1_svc / earlier simulator s0 / missing: label pixels not marked",
+  "printed": "0.266",
+  "computed": [
+   0.2664702116516062
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4702116516062116
+ },
+ {
+  "where": "8 rose1_svc / earlier simulator s0 / of the missing within 2 px of a mark",
+  "printed": "0.800",
+  "computed": [
+   0.7995444183547423
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4555816452577188
+ },
+ {
+  "where": "8 rose1_svc / earlier simulator s0 / extra lines that hang on a labelled vessel",
+  "printed": "0.790",
+  "computed": [
+   0.7901454551017604
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.14545510176033893
+ },
+ {
+  "where": "8 rose1_svc / earlier simulator s0 / grey (sd above the image mean) on: lines marked and labelled",
+  "printed": "1.58 / 0.94 / 0.11 / -0.42",
+  "computed": [
+   1.5820173541704814,
+   0.9427763481934865,
+   0.10823933960249027,
+   -0.415757221976916
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4242778023083982
+ },
+ {
+  "where": "8 rose1_svc / earlier simulator s0 / thick label found",
+  "printed": "0.843",
+  "computed": [
+   0.843125941821996
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.12594182199598958
+ },
+ {
+  "where": "8 rose1_svc / earlier simulator s0 / thin-only lines found within 1 px",
+  "printed": "0.698",
+  "computed": [
+   0.6975032704795123
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.49672952048762653
+ },
+ {
+  "where": "8 rose1_svc / earlier simulator s0 / marks: in thick / on thin-only lines / elsewhere",
+  "printed": "0.590 / 0.167 / 0.242",
+  "computed": [
+   0.5902624098533295,
+   0.16748014229835836,
+   0.2422574478483122
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.48014229835835476
+ },
+ {
+  "where": "8 rose1_svc / units_export_svc s0 / surplus: marked pixels outside the label",
+  "printed": "0.324",
+  "computed": [
+   0.32352056587253303
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4794341274669822
+ },
+ {
+  "where": "8 rose1_svc / units_export_svc s0 / of the surplus within 2 px of the label",
+  "printed": "0.786",
+  "computed": [
+   0.7859603078781594
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.03969212184062876
+ },
+ {
+  "where": "8 rose1_svc / units_export_svc s0 / missing: label pixels not marked",
+  "printed": "0.283",
+  "computed": [
+   0.282604544141378
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.39545585862199584
+ },
+ {
+  "where": "8 rose1_svc / units_export_svc s0 / of the missing within 2 px of a mark",
+  "printed": "0.833",
+  "computed": [
+   0.8325164307627204
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.48356923727954637
+ },
+ {
+  "where": "8 rose1_svc / units_export_svc s0 / extra lines that hang on a labelled vessel",
+  "printed": "0.428",
+  "computed": [
+   0.4276668795134821
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3331204865179016
+ },
+ {
+  "where": "8 rose1_svc / units_export_svc s0 / grey (sd above the image mean) on: lines marked and labelled",
+  "printed": "1.78 / 1.34 / -0.06 / -0.42",
+  "computed": [
+   1.7784894069035848,
+   1.3433198054631552,
+   -0.05585664501413703,
+   -0.42060761352380116
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4143354985862969
+ },
+ {
+  "where": "8 rose1_svc / units_export_svc s0 / thick label found",
+  "printed": "0.834",
+  "computed": [
+   0.8342550073471244
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2550073471244696
+ },
+ {
+  "where": "8 rose1_svc / units_export_svc s0 / thin-only lines found within 1 px",
+  "printed": "0.666",
+  "computed": [
+   0.6656189668328868
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.38103316711324275
+ },
+ {
+  "where": "8 rose1_svc / units_export_svc s0 / marks: in thick / on thin-only lines / elsewhere",
+  "printed": "0.621 / 0.153 / 0.226",
+  "computed": [
+   0.6206777451619768,
+   0.15295257953258315,
+   0.22636967530543992
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.36967530543990934
+ },
+ {
+  "where": "8 rose1_svc / units_export_svc s1 / surplus: marked pixels outside the label",
+  "printed": "0.308",
+  "computed": [
+   0.3080381402897265
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.038140289726484866
+ },
+ {
+  "where": "8 rose1_svc / units_export_svc s1 / of the surplus within 2 px of the label",
+  "printed": "0.794",
+  "computed": [
+   0.7942312786087204
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.23127860872040884
+ },
+ {
+  "where": "8 rose1_svc / units_export_svc s1 / missing: label pixels not marked",
+  "printed": "0.296",
+  "computed": [
+   0.2958214467490157
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.17855325098425912
+ },
+ {
+  "where": "8 rose1_svc / units_export_svc s1 / of the missing within 2 px of a mark",
+  "printed": "0.815",
+  "computed": [
+   0.8148962754644699
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.10372453553009198
+ },
+ {
+  "where": "8 rose1_svc / units_export_svc s1 / extra lines that hang on a labelled vessel",
+  "printed": "0.403",
+  "computed": [
+   0.4025073343365707
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4926656634293147
+ },
+ {
+  "where": "8 rose1_svc / units_export_svc s1 / grey (sd above the image mean) on: lines marked and labelled",
+  "printed": "1.82 / 1.39 / -0.02 / -0.41",
+  "computed": [
+   1.81832115650177,
+   1.3898886084556579,
+   -0.02141832341440022,
+   -0.41199558675289155
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1995586752891576
+ },
+ {
+  "where": "8 rose1_svc / units_export_svc s1 / thick label found",
+  "printed": "0.823",
+  "computed": [
+   0.8233082267101918
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3082267101918168
+ },
+ {
+  "where": "8 rose1_svc / units_export_svc s1 / thin-only lines found within 1 px",
+  "printed": "0.634",
+  "computed": [
+   0.6335693868627454
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4306131372545652
+ },
+ {
+  "where": "8 rose1_svc / units_export_svc s1 / marks: in thick / on thin-only lines / elsewhere",
+  "printed": "0.638 / 0.147 / 0.215",
+  "computed": [
+   0.6383536464269185,
+   0.14654568599930698,
+   0.21510066757377427
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4543140006930124
+ },
+ {
+  "where": "8 rose1_svc / trees_export_svc s0 / surplus: marked pixels outside the label",
+  "printed": "0.369",
+  "computed": [
+   0.36929549570421727
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.29549570421727456
+ },
+ {
+  "where": "8 rose1_svc / trees_export_svc s0 / of the surplus within 2 px of the label",
+  "printed": "0.717",
+  "computed": [
+   0.716631706131459
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3682938685409809
+ },
+ {
+  "where": "8 rose1_svc / trees_export_svc s0 / missing: label pixels not marked",
+  "printed": "0.273",
+  "computed": [
+   0.27333540729429345
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.33540729429343275
+ },
+ {
+  "where": "8 rose1_svc / trees_export_svc s0 / of the missing within 2 px of a mark",
+  "printed": "0.808",
+  "computed": [
+   0.8083502629769909
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.35026297699081166
+ },
+ {
+  "where": "8 rose1_svc / trees_export_svc s0 / extra lines that hang on a labelled vessel",
+  "printed": "0.483",
+  "computed": [
+   0.4831047057700893
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.10470577008930837
+ },
+ {
+  "where": "8 rose1_svc / trees_export_svc s0 / grey (sd above the image mean) on: lines marked and labelled",
+  "printed": "1.76 / 1.21 / -0.02 / -0.44",
+  "computed": [
+   1.764328932762146,
+   1.206804839769999,
+   -0.024999975056077043,
+   -0.44329831600189207
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4999975056077043
+ },
+ {
+  "where": "8 rose1_svc / trees_export_svc s0 / thick label found",
+  "printed": "0.828",
+  "computed": [
+   0.8278244766677015
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.17552333229842176
+ },
+ {
+  "where": "8 rose1_svc / trees_export_svc s0 / thin-only lines found within 1 px",
+  "printed": "0.669",
+  "computed": [
+   0.6690621126512784
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.062112651278312114
+ },
+ {
+  "where": "8 rose1_svc / trees_export_svc s0 / marks: in thick / on thin-only lines / elsewhere",
+  "printed": "0.567 / 0.183 / 0.251",
+  "computed": [
+   0.5665237335269059,
+   0.1827621821402531,
+   0.2507140843328409
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4762664730940669
+ },
+ {
+  "where": "8 rose1_svc / trees_export_svc s1 / surplus: marked pixels outside the label",
+  "printed": "0.417",
+  "computed": [
+   0.41664982490606595
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.35017509393403534
+ },
+ {
+  "where": "8 rose1_svc / trees_export_svc s1 / of the surplus within 2 px of the label",
+  "printed": "0.702",
+  "computed": [
+   0.7020880010941136
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.08800109411366552
+ },
+ {
+  "where": "8 rose1_svc / trees_export_svc s1 / missing: label pixels not marked",
+  "printed": "0.243",
+  "computed": [
+   0.2425802782462483
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.41972175375168397
+ },
+ {
+  "where": "8 rose1_svc / trees_export_svc s1 / of the missing within 2 px of a mark",
+  "printed": "0.844",
+  "computed": [
+   0.8442902555011407
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.29025550114070153
+ },
+ {
+  "where": "8 rose1_svc / trees_export_svc s1 / extra lines that hang on a labelled vessel",
+  "printed": "0.586",
+  "computed": [
+   0.5863931592612849
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3931592612849144
+ },
+ {
+  "where": "8 rose1_svc / trees_export_svc s1 / grey (sd above the image mean) on: lines marked and labelled",
+  "printed": "1.65 / 1.09 / -0.04 / -0.47",
+  "computed": [
+   1.6541298309961954,
+   1.0868916789690652,
+   -0.0449835405840228,
+   -0.47074401477972666
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4983540584022797
+ },
+ {
+  "where": "8 rose1_svc / trees_export_svc s1 / thick label found",
+  "printed": "0.845",
+  "computed": [
+   0.8447791693560245
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.22083064397548924
+ },
+ {
+  "where": "8 rose1_svc / trees_export_svc s1 / thin-only lines found within 1 px",
+  "printed": "0.743",
+  "computed": [
+   0.7430197513356606
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.019751335660567193
+ },
+ {
+  "where": "8 rose1_svc / trees_export_svc s1 / marks: in thick / on thin-only lines / elsewhere",
+  "printed": "0.513 / 0.204 / 0.284",
+  "computed": [
+   0.51283198858038,
+   0.20354717193088911,
+   0.2836208394887308
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.45282806911087214
+ },
+ {
+  "where": "8 rose1_svc / units_physics_svc s0 / surplus: marked pixels outside the label",
+  "printed": "0.338",
+  "computed": [
+   0.3381064743509791
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.10647435097910218
+ },
+ {
+  "where": "8 rose1_svc / units_physics_svc s0 / of the surplus within 2 px of the label",
+  "printed": "0.684",
+  "computed": [
+   0.6841582377253744
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1582377253743772
+ },
+ {
+  "where": "8 rose1_svc / units_physics_svc s0 / missing: label pixels not marked",
+  "printed": "0.320",
+  "computed": [
+   0.32002316818579035
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.023168185790345408
+ },
+ {
+  "where": "8 rose1_svc / units_physics_svc s0 / of the missing within 2 px of a mark",
+  "printed": "0.945",
+  "computed": [
+   0.9447826873355238
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2173126644761103
+ },
+ {
+  "where": "8 rose1_svc / units_physics_svc s0 / extra lines that hang on a labelled vessel",
+  "printed": "0.497",
+  "computed": [
+   0.49683760724531717
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.16239275468282743
+ },
+ {
+  "where": "8 rose1_svc / units_physics_svc s0 / grey (sd above the image mean) on: lines marked and labelled",
+  "printed": "1.61 / 1.07 / -0.22 / -0.43",
+  "computed": [
+   1.6053367932637532,
+   1.065348885456721,
+   -0.2155782649759203,
+   -0.4284081478913625
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4663206736246872
+ },
+ {
+  "where": "8 rose1_svc / units_physics_svc s0 / thick label found",
+  "printed": "0.785",
+  "computed": [
+   0.7854371566410568
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.43715664105681284
+ },
+ {
+  "where": "8 rose1_svc / units_physics_svc s0 / thin-only lines found within 1 px",
+  "printed": "0.808",
+  "computed": [
+   0.8077861138246085
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2138861753915311
+ },
+ {
+  "where": "8 rose1_svc / units_physics_svc s0 / marks: in thick / on thin-only lines / elsewhere",
+  "printed": "0.603 / 0.163 / 0.234",
+  "computed": [
+   0.6030130350445815,
+   0.16318067334254355,
+   0.23380629161287486
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.19370838712515215
+ },
+ {
+  "where": "8 rose1_svc / trees_physics_svc s0 / surplus: marked pixels outside the label",
+  "printed": "0.283",
+  "computed": [
+   0.28312870903369514
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1287090336951624
+ },
+ {
+  "where": "8 rose1_svc / trees_physics_svc s0 / of the surplus within 2 px of the label",
+  "printed": "0.679",
+  "computed": [
+   0.6788691432841706
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1308567158294638
+ },
+ {
+  "where": "8 rose1_svc / trees_physics_svc s0 / missing: label pixels not marked",
+  "printed": "0.372",
+  "computed": [
+   0.3719770589064388
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.022941093561212877
+ },
+ {
+  "where": "8 rose1_svc / trees_physics_svc s0 / of the missing within 2 px of a mark",
+  "printed": "0.872",
+  "computed": [
+   0.8719875853457087
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.01241465429124844
+ },
+ {
+  "where": "8 rose1_svc / trees_physics_svc s0 / extra lines that hang on a labelled vessel",
+  "printed": "0.407",
+  "computed": [
+   0.406529657650497
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4703423495029946
+ },
+ {
+  "where": "8 rose1_svc / trees_physics_svc s0 / grey (sd above the image mean) on: lines marked and labelled",
+  "printed": "1.77 / 1.20 / -0.08 / -0.40",
+  "computed": [
+   1.7682201623916627,
+   1.1979111552238464,
+   -0.07881592893972993,
+   -0.39645677904287974
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.35432209571202855
+ },
+ {
+  "where": "8 rose1_svc / trees_physics_svc s0 / thick label found",
+  "printed": "0.737",
+  "computed": [
+   0.7373878674592677
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.38786745926766564
+ },
+ {
+  "where": "8 rose1_svc / trees_physics_svc s0 / thin-only lines found within 1 px",
+  "printed": "0.652",
+  "computed": [
+   0.6522902788989438
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.29027889894372993
+ },
+ {
+  "where": "8 rose1_svc / trees_physics_svc s0 / marks: in thick / on thin-only lines / elsewhere",
+  "printed": "0.664 / 0.145 / 0.191",
+  "computed": [
+   0.6640108789327392,
+   0.14506788602324358,
+   0.19092123504401723
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.07876495598277411
+ },
+ {
+  "where": "8 rose1_svc / mesh_physics_svc s0 / surplus: marked pixels outside the label",
+  "printed": "0.363",
+  "computed": [
+   0.362779753581529
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.22024641847101512
+ },
+ {
+  "where": "8 rose1_svc / mesh_physics_svc s0 / of the surplus within 2 px of the label",
+  "printed": "0.646",
+  "computed": [
+   0.6460171664741029
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.01716647410288097
+ },
+ {
+  "where": "8 rose1_svc / mesh_physics_svc s0 / missing: label pixels not marked",
+  "printed": "0.355",
+  "computed": [
+   0.35506159847722285
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.061598477222868375
+ },
+ {
+  "where": "8 rose1_svc / mesh_physics_svc s0 / of the missing within 2 px of a mark",
+  "printed": "0.962",
+  "computed": [
+   0.9615890260970967
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4109739029032333
+ },
+ {
+  "where": "8 rose1_svc / mesh_physics_svc s0 / extra lines that hang on a labelled vessel",
+  "printed": "0.495",
+  "computed": [
+   0.49543364184384564
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.43364184384564464
+ },
+ {
+  "where": "8 rose1_svc / mesh_physics_svc s0 / grey (sd above the image mean) on: lines marked and labelled",
+  "printed": "1.60 / 1.03 / -0.28 / -0.44",
+  "computed": [
+   1.5952663660049438,
+   1.0284346242745717,
+   -0.27654137201607226,
+   -0.4350796411434809
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.49203588565190914
+ },
+ {
+  "where": "8 rose1_svc / mesh_physics_svc s0 / thick label found",
+  "printed": "0.742",
+  "computed": [
+   0.741661817372439
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.33818262756102335
+ },
+ {
+  "where": "8 rose1_svc / mesh_physics_svc s0 / thin-only lines found within 1 px",
+  "printed": "0.821",
+  "computed": [
+   0.820791670223338
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.20832977666196406
+ },
+ {
+  "where": "8 rose1_svc / mesh_physics_svc s0 / marks: in thick / on thin-only lines / elsewhere",
+  "printed": "0.578 / 0.167 / 0.255",
+  "computed": [
+   0.5779940371194809,
+   0.1668787798054123,
+   0.25512718307510684
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.12718307510684035
+ },
+ {
+  "where": "8 rose1_svc / meshnotwigs_physics_svc s0 / surplus: marked pixels outside the label",
+  "printed": "0.337",
+  "computed": [
+   0.337173819940743
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.173819940743003
+ },
+ {
+  "where": "8 rose1_svc / meshnotwigs_physics_svc s0 / of the surplus within 2 px of the label",
+  "printed": "0.661",
+  "computed": [
+   0.6611972571145522
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1972571145522073
+ },
+ {
+  "where": "8 rose1_svc / meshnotwigs_physics_svc s0 / missing: label pixels not marked",
+  "printed": "0.372",
+  "computed": [
+   0.37184113680799136
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1588631920086403
+ },
+ {
+  "where": "8 rose1_svc / meshnotwigs_physics_svc s0 / of the missing within 2 px of a mark",
+  "printed": "0.948",
+  "computed": [
+   0.9480487041910012
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.04870419100122536
+ },
+ {
+  "where": "8 rose1_svc / meshnotwigs_physics_svc s0 / extra lines that hang on a labelled vessel",
+  "printed": "0.472",
+  "computed": [
+   0.4717693438896617
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2306561103382898
+ },
+ {
+  "where": "8 rose1_svc / meshnotwigs_physics_svc s0 / grey (sd above the image mean) on: lines marked and labelled",
+  "printed": "1.64 / 1.09 / -0.23 / -0.42",
+  "computed": [
+   1.6391619205474854,
+   1.0925483345985412,
+   -0.23015520957609018,
+   -0.42031803528467815
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2548334598541091
+ },
+ {
+  "where": "8 rose1_svc / meshnotwigs_physics_svc s0 / thick label found",
+  "printed": "0.727",
+  "computed": [
+   0.7269356375560362
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.06436244396379465
+ },
+ {
+  "where": "8 rose1_svc / meshnotwigs_physics_svc s0 / thin-only lines found within 1 px",
+  "printed": "0.788",
+  "computed": [
+   0.787723162812542
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.27683718745807884
+ },
+ {
+  "where": "8 rose1_svc / meshnotwigs_physics_svc s0 / marks: in thick / on thin-only lines / elsewhere",
+  "printed": "0.605 / 0.161 / 0.234",
+  "computed": [
+   0.6051480794634336,
+   0.16132197240347737,
+   0.233529948133089
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4700518669110143
+ },
+ {
+  "where": "8 giarratano / NULL SET s0 / surplus: marked pixels outside the label",
+  "printed": "0.195",
+  "computed": [
+   0.195357363694159
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.35736369415897973
+ },
+ {
+  "where": "8 giarratano / NULL SET s0 / of the surplus within 2 px of the label",
+  "printed": "0.930",
+  "computed": [
+   0.9301623130237024
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.16231302370239842
+ },
+ {
+  "where": "8 giarratano / NULL SET s0 / missing: label pixels not marked",
+  "printed": "0.113",
+  "computed": [
+   0.11292133212175837
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.07866787824163668
+ },
+ {
+  "where": "8 giarratano / NULL SET s0 / of the missing within 2 px of a mark",
+  "printed": "0.994",
+  "computed": [
+   0.9937618565553897
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2381434446102615
+ },
+ {
+  "where": "8 giarratano / NULL SET s0 / extra lines that hang on a labelled vessel",
+  "printed": "0.798",
+  "computed": [
+   0.797662055254908
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.33794474509207806
+ },
+ {
+  "where": "8 giarratano / NULL SET s0 / grey (sd above the image mean) on: lines marked and labelled",
+  "printed": "0.94 / 0.13 / -0.17 / -0.76",
+  "computed": [
+   0.9412697871526082,
+   0.12734786057844757,
+   -0.1728661597520113,
+   -0.7597362955411275
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.28661597520112936
+ },
+ {
+  "where": "8 giarratano / earlier simulator s0 / surplus: marked pixels outside the label",
+  "printed": "0.154",
+  "computed": [
+   0.1544730095251792
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.47300952517920214
+ },
+ {
+  "where": "8 giarratano / earlier simulator s0 / of the surplus within 2 px of the label",
+  "printed": "0.947",
+  "computed": [
+   0.9473003177972487
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3003177972487059
+ },
+ {
+  "where": "8 giarratano / earlier simulator s0 / missing: label pixels not marked",
+  "printed": "0.163",
+  "computed": [
+   0.16309634166960885
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.09634166960884039
+ },
+ {
+  "where": "8 giarratano / earlier simulator s0 / of the missing within 2 px of a mark",
+  "printed": "0.989",
+  "computed": [
+   0.9886317425831186
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.36825741688140123
+ },
+ {
+  "where": "8 giarratano / earlier simulator s0 / extra lines that hang on a labelled vessel",
+  "printed": "0.750",
+  "computed": [
+   0.7501789238078671
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.17892380786710405
+ },
+ {
+  "where": "8 giarratano / earlier simulator s0 / grey (sd above the image mean) on: lines marked and labelled",
+  "printed": "0.99 / 0.16 / -0.21 / -0.73",
+  "computed": [
+   0.9893123586972554,
+   0.15593801780293384,
+   -0.21315255241158107,
+   -0.7334922283887864
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.40619821970661607
+ },
+ {
+  "where": "8 giarratano / units_export_svc s0 / surplus: marked pixels outside the label",
+  "printed": "0.259",
+  "computed": [
+   0.25939620488443965
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.39620488443964375
+ },
+ {
+  "where": "8 giarratano / units_export_svc s0 / of the surplus within 2 px of the label",
+  "printed": "0.960",
+  "computed": [
+   0.9595345842507714
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4654157492285371
+ },
+ {
+  "where": "8 giarratano / units_export_svc s0 / missing: label pixels not marked",
+  "printed": "0.032",
+  "computed": [
+   0.03232358379998234
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3235837999823396
+ },
+ {
+  "where": "8 giarratano / units_export_svc s0 / of the missing within 2 px of a mark",
+  "printed": "0.994",
+  "computed": [
+   0.9938668807701487
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.133119229851264
+ },
+ {
+  "where": "8 giarratano / units_export_svc s0 / extra lines that hang on a labelled vessel",
+  "printed": "0.766",
+  "computed": [
+   0.7658829092981282
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1170907018718248
+ },
+ {
+  "where": "8 giarratano / units_export_svc s0 / grey (sd above the image mean) on: lines marked and labelled",
+  "printed": "0.86 / 0.08 / -0.14 / -0.83",
+  "computed": [
+   0.8637256503105164,
+   0.08273071818985045,
+   -0.13608160929288715,
+   -0.8274331659078598
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3918390707112862
+ },
+ {
+  "where": "8 giarratano / trees_export_svc s0 / surplus: marked pixels outside the label",
+  "printed": "0.070",
+  "computed": [
+   0.06985902612727782
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.14097387272218875
+ },
+ {
+  "where": "8 giarratano / trees_export_svc s0 / of the surplus within 2 px of the label",
+  "printed": "0.988",
+  "computed": [
+   0.9882337454255848
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.23374542558485256
+ },
+ {
+  "where": "8 giarratano / trees_export_svc s0 / missing: label pixels not marked",
+  "printed": "0.553",
+  "computed": [
+   0.5528146317040502
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.18536829594983928
+ },
+ {
+  "where": "8 giarratano / trees_export_svc s0 / of the missing within 2 px of a mark",
+  "printed": "0.594",
+  "computed": [
+   0.5935477986946467
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4522013053532836
+ },
+ {
+  "where": "8 giarratano / trees_export_svc s0 / extra lines that hang on a labelled vessel",
+  "printed": "0.290",
+  "computed": [
+   0.28951612903225804
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4838709677419395
+ },
+ {
+  "where": "8 giarratano / trees_export_svc s0 / grey (sd above the image mean) on: lines marked and labelled",
+  "printed": "1.78 / 1.91 / 0.38 / -0.67",
+  "computed": [
+   1.784649384021759,
+   1.9107693433761597,
+   0.3821175624926885,
+   -0.6675895114739736
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4649384021758962
+ },
+ {
+  "where": "8 rose1_dvc / NULL SET s0 / surplus: marked pixels outside the label",
+  "printed": "0.912",
+  "computed": [
+   0.9120138692506123
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.01386925061230837
+ },
+ {
+  "where": "8 rose1_dvc / NULL SET s0 / of the surplus within 2 px of the label",
+  "printed": "0.032",
+  "computed": [
+   0.031998664360975225
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.001335639024775681
+ },
+ {
+  "where": "8 rose1_dvc / NULL SET s0 / missing: label pixels not marked",
+  "printed": "0.390",
+  "computed": [
+   0.38959139636429685
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.40860363570316416
+ },
+ {
+  "where": "8 rose1_dvc / NULL SET s0 / of the missing within 2 px of a mark",
+  "printed": "0.764",
+  "computed": [
+   0.7640271181288939
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.027118128893888205
+ },
+ {
+  "where": "8 rose1_dvc / NULL SET s0 / extra lines that hang on a labelled vessel",
+  "printed": "0.207",
+  "computed": [
+   0.20719071582069368
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.19071582069368764
+ },
+ {
+  "where": "8 rose1_dvc / NULL SET s0 / grey (sd above the image mean) on: lines marked and labelled",
+  "printed": "1.48 / 1.17 / 0.43 / -0.31",
+  "computed": [
+   1.4825472871462504,
+   1.1743382612864177,
+   0.43308576941490173,
+   -0.3050064663092295
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4993533690770491
+ },
+ {
+  "where": "8 rose1_dvc / NULL SET s0 / zone's share of the image",
+  "printed": "0.120",
+  "computed": [
+   0.11980161060009716
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1983893999028402
+ },
+ {
+  "where": "8 rose1_dvc / NULL SET s0 / marks inside the zone",
+  "printed": "0.128",
+  "computed": [
+   0.12787670122310538
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.12329877689462587
+ },
+ {
+  "where": "8 rose1_dvc / NULL SET s0 / marked fraction inside / outside the zone",
+  "printed": "0.260 / 0.244",
+  "computed": [
+   0.26000564055875086,
+   0.2444702328224368
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4702328224368002
+ },
+ {
+  "where": "8 rose1_dvc / earlier simulator s0 / surplus: marked pixels outside the label",
+  "printed": "0.930",
+  "computed": [
+   0.9297517472006991
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2482527993009631
+ },
+ {
+  "where": "8 rose1_dvc / earlier simulator s0 / of the surplus within 2 px of the label",
+  "printed": "0.035",
+  "computed": [
+   0.03533838713042418
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.33838713042417395
+ },
+ {
+  "where": "8 rose1_dvc / earlier simulator s0 / missing: label pixels not marked",
+  "printed": "0.157",
+  "computed": [
+   0.15671808142910282
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.28191857089718275
+ },
+ {
+  "where": "8 rose1_dvc / earlier simulator s0 / of the missing within 2 px of a mark",
+  "printed": "0.819",
+  "computed": [
+   0.8192101598203131
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2101598203131383
+ },
+ {
+  "where": "8 rose1_dvc / earlier simulator s0 / extra lines that hang on a labelled vessel",
+  "printed": "0.882",
+  "computed": [
+   0.8815274050401702
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.47259495982976407
+ },
+ {
+  "where": "8 rose1_dvc / earlier simulator s0 / grey (sd above the image mean) on: lines marked and labelled",
+  "printed": "1.10 / 0.89 / 0.35 / -0.39",
+  "computed": [
+   1.1040247082710266,
+   0.8913696090380351,
+   0.3542496603110741,
+   -0.38610234955946604
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.42496603110740994
+ },
+ {
+  "where": "8 rose1_dvc / earlier simulator s0 / zone's share of the image",
+  "printed": "0.120",
+  "computed": [
+   0.11980161060009716
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1983893999028402
+ },
+ {
+  "where": "8 rose1_dvc / earlier simulator s0 / marks inside the zone",
+  "printed": "0.112",
+  "computed": [
+   0.11178761618527938
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.21238381472062084
+ },
+ {
+  "where": "8 rose1_dvc / earlier simulator s0 / marked fraction inside / outside the zone",
+  "printed": "0.396 / 0.427",
+  "computed": [
+   0.3962477771016798,
+   0.4267718063134458
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2477771016797803
+ },
+ {
+  "where": "8 rose1_dvc / units_export_dvc s0 / surplus: marked pixels outside the label",
+  "printed": "0.876",
+  "computed": [
+   0.8755075355345542
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4924644654458188
+ },
+ {
+  "where": "8 rose1_dvc / units_export_dvc s0 / of the surplus within 2 px of the label",
+  "printed": "0.055",
+  "computed": [
+   0.05497714739652163
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.02285260347836826
+ },
+ {
+  "where": "8 rose1_dvc / units_export_dvc s0 / missing: label pixels not marked",
+  "printed": "0.702",
+  "computed": [
+   0.7023802426613343
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.38024266133429574
+ },
+ {
+  "where": "8 rose1_dvc / units_export_dvc s0 / of the missing within 2 px of a mark",
+  "printed": "0.314",
+  "computed": [
+   0.31369569142984177
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3043085701582293
+ },
+ {
+  "where": "8 rose1_dvc / units_export_dvc s0 / extra lines that hang on a labelled vessel",
+  "printed": "0.089",
+  "computed": [
+   0.08879491139211715
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.20508860788284733
+ },
+ {
+  "where": "8 rose1_dvc / units_export_dvc s0 / grey (sd above the image mean) on: lines marked and labelled",
+  "printed": "0.97 / 0.65 / 1.16 / -0.06",
+  "computed": [
+   0.9736280898962703,
+   0.6487064123153686,
+   1.1605699638525644,
+   -0.056618529744446276
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3628089896270281
+ },
+ {
+  "where": "8 rose1_dvc / units_export_dvc s0 / zone's share of the image",
+  "printed": "0.120",
+  "computed": [
+   0.11980161060009716
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1983893999028402
+ },
+ {
+  "where": "8 rose1_dvc / units_export_dvc s0 / marks inside the zone",
+  "printed": "0.186",
+  "computed": [
+   0.18557027821441288
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.42972178558711716
+ },
+ {
+  "where": "8 rose1_dvc / units_export_dvc s0 / marked fraction inside / outside the zone",
+  "printed": "0.134 / 0.065",
+  "computed": [
+   0.1344279092823614,
+   0.06534028325968522
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.42790928236138837
+ },
+ {
+  "where": "8 rose1_dvc / units_physics_dvc s0 / surplus: marked pixels outside the label",
+  "printed": "0.721",
+  "computed": [
+   0.7209301551694514
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.06984483054861546
+ },
+ {
+  "where": "8 rose1_dvc / units_physics_dvc s0 / of the surplus within 2 px of the label",
+  "printed": "0.198",
+  "computed": [
+   0.19806456758217833
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.06456758217832093
+ },
+ {
+  "where": "8 rose1_dvc / units_physics_dvc s0 / missing: label pixels not marked",
+  "printed": "0.394",
+  "computed": [
+   0.39437445122798126
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.37445122798124286
+ },
+ {
+  "where": "8 rose1_dvc / units_physics_dvc s0 / of the missing within 2 px of a mark",
+  "printed": "0.554",
+  "computed": [
+   0.5544988120734217
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.49881207342161726
+ },
+ {
+  "where": "8 rose1_dvc / units_physics_dvc s0 / extra lines that hang on a labelled vessel",
+  "printed": "0.271",
+  "computed": [
+   0.2706390179016133
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.36098209838669737
+ },
+ {
+  "where": "8 rose1_dvc / units_physics_dvc s0 / grey (sd above the image mean) on: lines marked and labelled",
+  "printed": "0.82 / 0.65 / 1.05 / -0.05",
+  "computed": [
+   0.8178873419761657,
+   0.6496862143278122,
+   1.0467346827189128,
+   -0.0518913798344632
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.32653172810872544
+ },
+ {
+  "where": "8 rose1_dvc / units_physics_dvc s0 / zone's share of the image",
+  "printed": "0.120",
+  "computed": [
+   0.11980161060009716
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1983893999028402
+ },
+ {
+  "where": "8 rose1_dvc / units_physics_dvc s0 / marks inside the zone",
+  "printed": "0.460",
+  "computed": [
+   0.4603994591459358
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3994591459357544
+ },
+ {
+  "where": "8 rose1_dvc / units_physics_dvc s0 / marked fraction inside / outside the zone",
+  "printed": "0.304 / 0.058",
+  "computed": [
+   0.30392166316687363,
+   0.058284681492557736
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2846814925577326
+ }
+]

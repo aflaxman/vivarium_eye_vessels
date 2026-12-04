@@ -1,0 +1,21 @@
+{"proto": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/protos/spec", "seed": 6001, "centre": [0.0, 0.0], "side": 3.0, "margin": 0.4, "flow": false, "seconds_make": 12.0, "seconds_process": 12.1, "peak_memory_mb": 459.3, "pythonhashseed": null}
+{"seed": 6001, "centre": [0.0, 0.0], "side": 3.0, "seconds_make": 11.8, "peak_memory_mb": 443.7, "pieces": 153065}
+{"proto": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/protos/branches", "seed": 6001, "centre": [0.0, 0.0], "side": 3.0, "margin": 0.4, "flow": false, "seconds_make": 14.1, "seconds_process": 14.2, "peak_memory_mb": 492.0, "pythonhashseed": null}
+total 27728
+drwxr-xr-x 2 root root    4096 Dec  3 19:54 .
+drwxr-xr-x 9 root root    4096 Dec  3 19:51 ..
+-rw-r--r-- 1 root root     335 Dec  3 19:54 branches_eye6001.build.json
+-rw-r--r-- 1 root root  188325 Dec  3 19:54 branches_eye6001.json
+-rw-r--r-- 1 root root 1729480 Dec  3 19:54 branches_eye6001_layers.npz
+-rw-r--r-- 1 root root 4355244 Dec  3 19:54 branches_eye6001_nodes.parquet
+-rw-r--r-- 1 root root 3292584 Dec  3 19:54 branches_eye6001_segments.parquet
+-rw-r--r-- 1 root root    1732 Dec  3 19:54 dissolve_eye6001.build.json
+-rw-r--r-- 1 root root  132398 Dec  3 19:54 dissolve_eye6001.json
+-rw-r--r-- 1 root root 1729480 Dec  3 19:54 dissolve_eye6001_layers.npz
+-rw-r--r-- 1 root root 4277314 Dec  3 19:54 dissolve_eye6001_nodes.parquet
+-rw-r--r-- 1 root root 3167770 Dec  3 19:54 dissolve_eye6001_segments.parquet
+-rw-r--r-- 1 root root     331 Dec  3 19:54 spec_eye6001.build.json
+-rw-r--r-- 1 root root  163740 Dec  3 19:54 spec_eye6001.json
+-rw-r--r-- 1 root root 1729480 Dec  3 19:54 spec_eye6001_layers.npz
+-rw-r--r-- 1 root root 4337015 Dec  3 19:54 spec_eye6001_nodes.parquet
+-rw-r--r-- 1 root root 3248088 Dec  3 19:54 spec_eye6001_segments.parquet

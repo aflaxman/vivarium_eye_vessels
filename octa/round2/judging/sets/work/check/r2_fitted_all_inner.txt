@@ -1,0 +1,6 @@
+set r2_fitted_all_inner: 96 images, 9.87 um per pixel, device optovue_rtvue_xr, slab inner_retina, label policies ['large']
+  giarratano: skipped, the set has no label of policy 'all' (folders ['all'])
+  rose1_svc: skipped, the set has no label of policy 'thick_thin' (folders ['thick', 'thin'])
+  rose1_dvc: skipped, the set has no label of policy 'thin' (folders ['thin'])
+  octa500_3m: label policy large
+  mode: TEST (real test parts; records in runs/); seeds [0]; 2000 steps per training

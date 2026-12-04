@@ -1,0 +1,29 @@
+Environments the working material was run in (recorded 3 December 2026 from the machine; no requirements file exists in octa/)
+
+1. /opt/vev (the package's environment; prototypes, renderers, judges): Python 3.11.18
+   numpy 2.4.6, scipy 1.16.3, pandas 3.1.1, pyarrow 26.0.1, networkx 3.6.1, Pillow 13.0.0, scikit-image 0.26.0,
+   matplotlib 3.11.2, vivarium 4.1.6, pygame 2.6.1, PyYAML 6.0.4; vivarium_eye_vessels installed in place
+   (the prototypes put the source of commit c632059 first on the path instead). No torch, no h5py.
+
+2. octa/eval/venv (made with uv 0.11.32; the pre-training test: eval/, pilot/, round2/judging/sets and transfer, grader harness checks): Python 3.11.18
+   torch 2.15.0+cpu, numpy 2.4.6, scipy 1.17.1, pandas 3.1.2, scikit-image 0.26.0, pillow 13.0.0, imageio 2.38.2, tifffile 2026.3.3,
+   networkx 3.6.1, sympy 1.14.0, mpmath 1.3.0, jinja2 3.1.6, markupsafe 3.0.3, filelock 4.2.4, fsspec 2026.9.0, lazy_loader 0.6,
+   packaging 26.4, python-dateutil 4.0.0, typing_extensions 4.16.0, tzdata 2026.6, setuptools 78.1.0
+
+3. octa/rawlaw/venv (made with uv 0.11.32; the raw-volume experiment): Python 3.11.18
+   h5py 3.16.0, numpy 2.4.6, scipy 1.17.1, matplotlib 3.11.2, pillow 13.0.0, contourpy 1.3.3, cycler 0.12.1, fonttools 4.69.1,
+   kiwisolver 1.5.1, pyparsing 3.3.3, packaging 26.4, python-dateutil 4.0.0, tzdata 2026.6
+
+Third-party clones the code reads from (none is in the copy; commit as checked out on the machine):
+   octa/research/repos/octa-frnet   https://github.com/nhjydywd/octa-frnet   53e87f8c9b9392c1dcababea07e986f111f4017c   (eval/code/paths.py takes OCTA-500 from its dataset/ folder)
+   octa/research/repos/octa-seg     https://github.com/TUM-AIMED/octa-seg    9cdc3137b6f55ae766dcae76c166ccf9774daf2b
+   octa/data/_repos/GUntracht__OCTAVA                      https://github.com/GUntracht/OCTAVA                      c6efcc87dd6369192057cccbdda910ae8aaf1dca
+   octa/data/_repos/KreitnerL__OCTA-graph-extraction       https://github.com/KreitnerL/OCTA-graph-extraction       3c6a56c20f31dd703f0e1dbf271c0d7f2c3c3094
+   octa/data/_repos/cindy-jth__FC-OCTA                     https://github.com/cindy-jth/FC-OCTA                     998ea0417a4ccfd6f830d52d23b0bac4d3f5445d
+   octa/data/_repos/giaylenia__OCTA_segm_study             https://github.com/giaylenia/OCTA_segm_study             bec1abd43569f4835101b193072c00135a9333e6
+   octa/data/_repos/iMED-Lab__OCTA-Net-OCTA-Vessel-Segmentation-Network  https://github.com/iMED-Lab/OCTA-Net-OCTA-Vessel-Segmentation-Network  8d99a2a06fc645410b1d388193b3148404e61230
+   octa/data/_repos/shanzha09__COIPS                       https://github.com/shanzha09/COIPS                       29180eedf521091039772279c95ecdb746219e23
+   octa/data/_repos/xmed-lab__VAMPIRE                      https://github.com/xmed-lab/VAMPIRE                      fd42427fdf700e8f72f36d7a4901340b38806a1f
+
+Package commits the staged code names: c632059 (the pinned engine: wt/engine_pin; an ancestor of the development branch, on the remote);
+8301fc8 (wt/cap_wp2, branch wip/cap-wp2: continuity/model/code/rbc.py loads src/vivarium_eye_vessels/retina/hemo.py from it; merged into the development branch).

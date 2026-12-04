@@ -1,0 +1,6 @@
+{"proto": "dissolve", "seed": 6001, "centre": [0.0, 0.0], "side": 6.0, "margin": 0.4, "halo": 1.0, "flow": false, "seconds_make": 39.8, "seconds_process": 40.5, "peak_memory_mb": 640.2, "pythonhashseed": "77", "pieces": 441199}
+dissolve: 3 mm at the fovea in 6 mm at the fovea | field proper: pieces 93733 without 0 / 0 lumen 0 label 0 | field and margin: pieces 153065 without 0 / 0 lumen 0 label 0 | bytes None
+dissolve: 3 mm about (0.137, -0.291) in 6 mm at the fovea | field proper: pieces 94932 without 0 / 0 lumen 0 label 0 | field and margin: pieces 153766 without 0 / 0 lumen 0 label 0 | bytes None
+{"proto": "branches", "seed": 6001, "centre": [0.0, 0.0], "side": 6.0, "margin": 0.4, "halo": 1.0, "flow": false, "seconds_make": 33.8, "seconds_process": 34.8, "peak_memory_mb": 677.3, "pythonhashseed": "77", "pieces": 466576}
+branches: 3 mm at the fovea in 6 mm at the fovea | field proper: pieces 96050 without 0 / 0 lumen 0 label 0 | field and margin: pieces 155912 without 0 / 0 lumen 0 label 0 | bytes None
+branches: 3 mm about (0.137, -0.291) in 6 mm at the fovea | field proper: pieces 95156 without 0 / 0 lumen 0 label 0 | field and margin: pieces 156492 without 0 / 0 lumen 0 label 0 | bytes None

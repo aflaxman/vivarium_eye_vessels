@@ -1,0 +1,7 @@
+=== 21:36:05 start (waited 60 s for the load; load 8.00 8.34 8.51): test_course_rule.py
+ok     course rule T6@20 on lobules 6001: the rows of both tables stay, nodes of drawn pieces move by micrometres, the copy can still take the other switches' roles: 6534 nodes moved, at most 19.5 um, rms 7.7 um; 5 s
+ok     course rule with a cut: the rule is applied first, then the cut: drawnlt20+T6@20; 6779 pieces left out
+ok     course rule: another rule than T6@20 is refused
+ok     course rule: the moved network renders, its record names the rule, its picture is another than that of the network as delivered: 61.9 % of the superficial pixels differ
+4 of 4 checks pass, 147 s
+=== 21:38:35 end, exit code 0

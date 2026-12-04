@@ -1,0 +1,1170 @@
+{
+ "units": {
+  "label": "units",
+  "design_path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/design.md",
+  "summary": "Every drawn terminal arteriole of the growth engine becomes a feeding pathway and every terminal venule a draining pathway, with the kinds and shares that An 2020 and Cabral 2022 counted; flow that leaves the drawn trees along their course is handed to the nearest terminal. A closed-form layer model of the eye (four macular layers, a fibre layer about the disc, outer retina; twelve new traits from a stream of their own, so no eye changes) gives the depth of every boundary, the oval on which the intermediate bed ends, and the outline of the capillary avascular zone: the contour where the inner retina reaches the eye's critical thickness (0.267 +- 0.103 mm2 over 1000 eyes, always inside the engine's zone). Each of three beds is a mesh on tissue-fixed points: every point keeps the first vessel of its cheapest way from an arteriole and to a venule, and onward cross-connections close the loops. The deep bed converges on collecting venules and is fed from the intermediate bed. Radial capillaries follow the fibres where the fibre layer exceeds 17.9 um. Drawn vessels get depth by lumen; at crossings the artery is on top in 73 % (temporal) and 60 % (nasal). One sparse Poiseuille solve with in-vivo viscosity gives flow; lumens then follow flow. Overlapping fields share 99.9 to 100 % of their pieces. A 3 mm field takes 2 to 3 s. Of 74 measured rows 33 meet, 27 are near, 10 miss: capillary flow is too uneven (speed 0.6 of adaptive-optics values, twice the spread), ways from arterioles to capillaries are too short, fibre-layer capillaries form no loops.",
+  "networks": [
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/networks/2001_fovea3mm",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/networks/57_fovea3mm",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/networks/2001_fovea6mm",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/networks/57_disc4p5mm",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/networks/2001_temporalsuperior3mm"
+  ],
+  "sheets": [
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/sheets/2001_fovea3mm_slabs.png",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/sheets/57_fovea3mm_slabs.png",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/sheets/2001_fovea6mm_slabs.png",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/sheets/57_disc4p5mm_slabs.png",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/sheets/2001_temporalsuperior3mm_slabs.png",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/sheets/2001_fovea3mm_beside_real_open.png",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/restricted/_sheets/units/2001_fovea3mm_beside_rose.png",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/sheets/2001_wiring_1mm.png",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/sheets/2001_section_through_fovea.png"
+  ],
+  "measured": [
+   {
+    "quantity": "capillary beds at 2 mm nasal: capillary length per area, nerve fibre layer",
+    "target": "21.0 mm/mm2 (area fraction over diameter, a derived anchor)",
+    "got": "16.5 / 25.9 mm/mm2 (mean 21.2)",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "capillary beds at 2 mm nasal: projected area fraction, nerve fibre layer",
+    "target": "17.4 % (capillaries of 8.3 um mean diameter)",
+    "got": "13.2 / 19.8 % with every capillary drawn 8.3 um wide; 9.7 / 14.9 % at the model's own lumens (5.80 / 5.91 um)",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "capillary beds at 2 mm nasal: loop area, nerve fibre layer",
+    "target": "4940 um2 (84 loops)",
+    "got": "1 and 17 closed loops in 1 mm2: the radial capillaries of the model are not joined to each other",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "capillary beds at 2 mm nasal: capillary length per area, ganglion cell layer and superficial inner plexiform layer",
+    "target": "26.9 mm/mm2 (area fraction over diameter, a derived anchor)",
+    "got": "25.8 / 28.2 mm/mm2 (mean 27.0); calibrated on this number",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "capillary beds at 2 mm nasal: projected area fraction, ganglion cell layer and superficial inner plexiform layer",
+    "target": "22.3 % (capillaries of 8.3 um mean diameter)",
+    "got": "17.4 / 18.8 % with every capillary drawn 8.3 um wide; 13.7 / 15.8 % at the model's own lumens (6.15 / 6.51 um)",
+    "verdict": "near"
+   },
+   {
+    "quantity": "capillary beds at 2 mm nasal: loop area, ganglion cell layer and superficial inner plexiform layer",
+    "target": "3954 um2",
+    "got": "mean 3632 / 3573 um2 (83 / 96 loops; median 1980 / 1418)",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "capillary beds at 2 mm nasal: capillary length per area, deep inner plexiform and superficial inner nuclear layer",
+    "target": "23.6 mm/mm2 (area fraction over diameter, a derived anchor)",
+    "got": "23.3 / 23.9 mm/mm2 (mean 23.6); calibrated on this number",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "capillary beds at 2 mm nasal: projected area fraction, deep inner plexiform and superficial inner nuclear layer",
+    "target": "19.6 % (capillaries of 8.3 um mean diameter)",
+    "got": "17.2 / 17.7 % with every capillary drawn 8.3 um wide; 13.8 / 14.7 % at the model's own lumens (6.30 / 6.50 um)",
+    "verdict": "near"
+   },
+   {
+    "quantity": "capillary beds at 2 mm nasal: loop area, deep inner plexiform and superficial inner nuclear layer",
+    "target": "5424 um2",
+    "got": "mean 7444 / 6506 um2 (77 / 92 loops; median 3681 / 3030)",
+    "verdict": "near"
+   },
+   {
+    "quantity": "capillary beds at 2 mm nasal: capillary length per area, deep inner nuclear layer",
+    "target": "21.7 mm/mm2 (area fraction over diameter, a derived anchor)",
+    "got": "21.9 / 21.7 mm/mm2 (mean 21.8); calibrated on this number",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "capillary beds at 2 mm nasal: projected area fraction, deep inner nuclear layer",
+    "target": "18.0 % (capillaries of 8.3 um mean diameter)",
+    "got": "16.0 / 15.8 % with every capillary drawn 8.3 um wide; 12.7 / 12.6 % at the model's own lumens (6.21 / 6.30 um)",
+    "verdict": "near"
+   },
+   {
+    "quantity": "capillary beds at 2 mm nasal: loop area, deep inner nuclear layer",
+    "target": "6867 um2",
+    "got": "mean 8115 / 4524 um2 (67 / 71 loops; median 2615 / 2012)",
+    "verdict": "near"
+   },
+   {
+    "quantity": "pathways: feeding pathways per area (0.5 to 1.4 mm from the centre)",
+    "target": "9 +- 3 per mm2 (OCT), 11 (histology)",
+    "got": "8.4 / 9.3 per mm2; 5.0 at 1.5 to 3 mm (seed 2001)",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "pathways: draining pathways per area",
+    "target": "10 +- 3 per mm2 (OCT), 11 (histology)",
+    "got": "8.9 / 8.9 per mm2; 5.5 at 1.5 to 3 mm",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "pathways: feeding pathways that reach the superficial bed first",
+    "target": "79 % (119 of 150); 78 %",
+    "got": "78 / 81 % (the share is a parameter)",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "pathways: draining pathways by the beds they drain (S, S+I, S+I+D, I+D, I, D, S+D)",
+    "target": "34 / 19 / 18 / 16 / 8 / 4 / 2 % (An); 32 / 30 / 13 / 21 / 3 / 1 / 0 % (Cabral)",
+    "got": "23 / 19 / 19 / 23 / 2 / 10 / 4; 19 / 31 / 15 / 23 / 6 / 2 / 4 % (48 pathways per eye)",
+    "verdict": "near"
+   },
+   {
+    "quantity": "pathways: collecting venules of the deep bed per area",
+    "target": "3 to 9 per mm2 (OCT 3.5; histology 9.1)",
+    "got": "5.0 / 3.9 per mm2; 2.4 at 1.5 to 3 mm",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "pathways: arterioles that reach the deep bed without a stop in the intermediate bed",
+    "target": "0 of 150",
+    "got": "0 of 119 ; 2 of 115",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "pathways: blood of the deep bed, by arterioles from the intermediate bed / by capillaries from it",
+    "target": "no number; the deep bed is supplied only from the intermediate bed",
+    "got": "83 / 17 % ; 87 / 13 %",
+    "verdict": "not measured"
+   },
+   {
+    "quantity": "lumens: capillary lumen",
+    "target": "6.9 +- 0.9 um (histology); 4.3 to 7.3 um in vivo, the red-cell column 4.3 to 5.8",
+    "got": "6.1 +- 1.2 ; 6.3 +- 1.2 um",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "lumens: precapillary arteriole",
+    "target": "a1 8.4 +- 0.8 um",
+    "got": "9.0 +- 1.8 ; 9.6 +- 2.2 um (classes are roles of the graph, not Strahler orders)",
+    "verdict": "near"
+   },
+   {
+    "quantity": "lumens: postcapillary venule",
+    "target": "v1 9.8 +- 0.9 um",
+    "got": "9.6 +- 2.0 ; 10.0 +- 2.2 um",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "lumens: descending arteriole",
+    "target": "a2 10.9 +- 1.6, a3 17.9 +- 4.2 um",
+    "got": "11.8 +- 3.6 ; 11.5 +- 3.7 um",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "lumens: ascending venule",
+    "target": "v2 12.1 +- 1.4, v3 18.8 +- 4.0 um; 20.5 +- 2.5 on OCT (Cabral 2022)",
+    "got": "15.7 +- 2.2 ; 15.5 +- 2.5 um",
+    "verdict": "near"
+   },
+   {
+    "quantity": "lumens: collecting venule of the deep bed",
+    "target": "v2 to v3: 12 to 19 um",
+    "got": "12.8 +- 2.5 ; 11.5 +- 2.2 um",
+    "verdict": "near"
+   },
+   {
+    "quantity": "depth of the superficial / intermediate / deep bed at 1 mm temporal",
+    "target": "67 / 115 / 157 um below the inner limiting membrane (10 eyes; steps of 6 um)",
+    "got": "63.7 +- 3.3 / 114.9 +- 5.7 / 153.2 +- 7.4 um over 300 eyes (rule of depth on the layers of each eye); graph of seed 2001: 56.3 / 107.9 / 141.8; graph of seed 57: 55.0 / 106.6 / 143.6 (both eyes have thinner layers than the mean eye)",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "depth: superficial to intermediate bed",
+    "target": "48 um at 1 mm, 36 um at 7 mm",
+    "got": "51.2 um at 1 mm, 32.6 um at 7 mm",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "depth: intermediate to deep bed",
+    "target": "42 um at 1 mm; 30, 24, 18 um at 6, 7, 8 mm",
+    "got": "38.3 um at 1 mm; 27.4, 22.8, 16.8 um at 6, 7, 8 mm",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "depth: superficial to deep bed",
+    "target": "90 to 100 um at 1 mm; 70 um at 5 mm; about 50 um at 8 to 11 mm",
+    "got": "89.5 um at 1 mm; 67.4 um at 5 mm; 47.6 and 41.6 um at 8 and 10 mm",
+    "verdict": "near"
+   },
+   {
+    "quantity": "depth: arterioles and venules lie at the level of the superficial bed",
+    "target": "always; infrequently at the intermediate bed, never at the deep bed",
+    "got": "99.6 / 100.0 % of their length with the centre in the fibre or ganglion cell layer, none below the inner plexiform layer",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "depth at crossings: artery on top where an artery crosses a vein",
+    "target": "74 % temporal, 60 % nasal of the disc; about 70 % of all",
+    "got": "72.9 % temporal (n 992), 59.9 % nasal (n 309), 69.8 % of all (the two shares are parameters; crossings on the nerve head left out)",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "depth at crossings: lumens of the two vessels apart at a crossing",
+    "target": "always (the lumen stays round)",
+    "got": "100.0 % of 1301 crossings; smallest gap 2.0 um; in 8 % the lower vessel reaches below the inner retina of the layer model",
+    "verdict": "near"
+   },
+   {
+    "quantity": "where the intermediate bed ends: length along the temporal meridian, relative to 1 to 2 mm",
+    "target": "0.63 at 4 mm; 0.26 (below 5 %) at 5.6 mm; 0.10 (below 2 %) from 7.9 mm; 0.02 at 10 mm",
+    "got": "0.71 at 4 mm, 0.38 at 5.6 mm, 0.19 at 7.2 mm, 0.00 at 7.9 mm ; 0.67 at 4 mm, 0.32 at 5.6 mm, 0.11 at 7.2 mm, 0.00 at 7.9 mm",
+    "verdict": "near"
+   },
+   {
+    "quantity": "where the intermediate bed ends: gone at",
+    "target": "7.9 mm temporal, 10 mm nasal, 8.5 mm superior, 7 mm inferior",
+    "got": "none at 7.9 mm temporal, 10 mm nasal, 8.5 mm superior, 7.0 mm inferior; relative length 0.19 at 7.2 mm temporal, 0.22 at 8.9 mm nasal, 0.21 at 7.5 mm superior, 0.28 at 6.2 mm inferior",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "fall with eccentricity: superficial bed along the temporal meridian, relative to 1 to 2 mm",
+    "target": "0.77 (0.64) at 4 mm; 0.48 (0.54) at 8 mm; 0.35 at 10 mm",
+    "got": "0.55 at 4 mm, 0.55 at 7.9 mm, 0.28 at 10 mm ; 0.76 at 4 mm, 0.54 at 7.9 mm, 0.42 at 10 mm",
+    "verdict": "near"
+   },
+   {
+    "quantity": "fall with eccentricity: deep bed along the temporal meridian, relative to 1 to 2 mm",
+    "target": "0.95 (0.73) at 4 mm; 0.81 (0.74) at 8 mm; 0.63 at 10 mm",
+    "got": "0.70 at 4 mm, 0.70 at 7.9 mm, 0.60 at 10 mm ; 0.78 at 4 mm, 0.75 at 7.9 mm, 0.63 at 10 mm",
+    "verdict": "near"
+   },
+   {
+    "quantity": "capillaries of the nerve fibre layer: spacing on the projection within 1 mm of the disc edge",
+    "target": "30 to 42 um in six sectors",
+    "got": "30.5 to 38.1 um in six sectors of 60 degrees",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "capillaries of the nerve fibre layer: bed against the thickness of the fibre layer",
+    "target": "none below 17.9 um; device density rises from 0.30 at 36 um to 0.81 at 158 um",
+    "got": "none below 17.9 um (by rule); length per area 21 at 36 um, 23 at 43 um, 26 at 55 um, 25 at 69 um, 27 at 93 um, 29 at 158 um mm/mm2 (the device density saturates; comparable only through the instrument)",
+    "verdict": "near"
+   },
+   {
+    "quantity": "capillaries of the nerve fibre layer: how far the bed reaches along the arcade",
+    "target": "7.6 +- 0.7 mm from the disc edge; skeleton density 13.6, 11.9, 10.4 per mm at 0.5, 2.5, 5 mm (1 : 0.88 : 0.76)",
+    "got": "length per area 23 at 1.0 mm, 23 at 2.0 mm, 27 at 3.0 mm, 21 at 4.0 mm, 20 at 5.0 mm, 13 at 6.0 mm, 3 at 7.0 mm, 0 at 8.0 mm from the disc edge; mean 28 within 1 mm of the edge",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "capillaries of the nerve fibre layer: nearest to the fovea",
+    "target": "none within 0.9 +- 0.1 mm",
+    "got": "0.80 / 0.93 mm",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "capillaries about the foveal centre: length per area in the first 44 um outside the avascular zone",
+    "target": "30.3 to 34.0 per mm (one layer of capillaries; Tam 2010)",
+    "got": "37.0 / 34.1 per mm for the superficial bed with the terminal ring; 51.7 / 41.6 with all beds",
+    "verdict": "near"
+   },
+   {
+    "quantity": "capillaries about the foveal centre: length per area 300 to 800 um from the centre",
+    "target": "42.0 +- 4.2 per mm (35 at 300 to 400 um, 46 at 400 to 800 um; Pinhas 2014, one superficial focus)",
+    "got": "superficial bed 28.9 / 26.0; superficial and intermediate 55.8 / 49.2; all beds 77.4 / 69.1 per mm (which beds the source's instrument holds is not known)",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "capillaries about the foveal centre: length per area from the edge of the zone to 500 and 750 um from the centre",
+    "target": "38.0 and 36.4 per mm (Popovic 2011)",
+    "got": "superficial bed 22.8 / 22.5 and 28.9 / 28.6; all beds 60.6 / 47.3 and 76.1 / 76.3 per mm",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "capillaries about the foveal centre: first 200 um outside the zone against the plateau",
+    "target": "0.78 (device density of a slab that holds the superficial and the intermediate bed; Rosen 2019)",
+    "got": "0.67 / 0.69",
+    "verdict": "near"
+   },
+   {
+    "quantity": "avascular zone: area",
+    "target": "0.278 +- 0.101 mm2, median 0.270, range 0.073 to 0.659 (350 eyes); 5th to 95th percentile 0.08 to 0.47 (1004 eyes)",
+    "got": "0.267 +- 0.103 mm2, median 0.256, range 0.046 to 0.648, 5th to 95th percentile 0.12 to 0.45 (1000 eyes from the terminal ring, which needs traits but no growth; in six grown eyes the zone of the graph has the same area within 1 %)",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "avascular zone: acircularity",
+    "target": "1.19 +- 0.095 (manual outline; range 1.02 to 1.54); 1.13 to 1.14 +- 0.04 (device)",
+    "got": "1.125 +- 0.039 (range 1.02 to 1.29) for the polygon through the points of the ring; the full course of the innermost capillaries in six grown eyes: 1.14 to 1.31, mean 1.21 (their ring polygons: mean 1.13)",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "avascular zone: axis ratio",
+    "target": "1.19 +- 0.119, median 1.17; 1.147 +- 0.103",
+    "got": "1.161 +- 0.096, median 1.151",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "avascular zone: direction of the long axis",
+    "target": "mean -7 degrees from horizontal, SD 36.5, interquartile range 47.6",
+    "got": "mean -0.4, SD 38.6, interquartile range 46.0 degrees",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "avascular zone: effective diameter",
+    "target": "614 to 633 um, SD 103 to 203 (adaptive optics)",
+    "got": "572 +- 113 um",
+    "verdict": "near"
+   },
+   {
+    "quantity": "avascular zone and the pit: inner retina at the innermost capillaries",
+    "target": "68 and 66 um, SD 9; no relation to the size of the zone (r 0.26, n 32)",
+    "got": "66.7 +- 8.5 um; r with area 0.51",
+    "verdict": "near"
+   },
+   {
+    "quantity": "avascular zone and the pit: area against central thickness",
+    "target": "r -0.756; diameter against central thickness r -0.8; -0.0029 mm2 per um",
+    "got": "r -0.72 (central foveal thickness), r -0.74 for the diameter; -0.0048 mm2 per um of central subfield thickness",
+    "verdict": "near"
+   },
+   {
+    "quantity": "avascular zone and the pit: area against the volume of the pit",
+    "target": "rho2 0.46",
+    "got": "rho2 0.56 (300 eyes)",
+    "verdict": "near"
+   },
+   {
+    "quantity": "the pit: depth, diameter and slope",
+    "target": "116 to 122 um (SD 20 to 29); 1.85 to 1.97 mm (SD 0.16 to 0.23); 11.9 to 12.5 degrees (SD 2.3 to 3.2)",
+    "got": "120 +- 18 um; 1.91 +- 0.15 mm; 11.5 +- 1.1 degrees (the slope varies less between eyes than measured)",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "avascular zone against the zone that growth keeps free: area ratio",
+    "target": "about 0.5 (0.28 against 0.57 mm2), never outside it",
+    "got": "mean 0.46, largest 0.85",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "avascular zone by bed: zone of the intermediate and of the deep bed against the superficial one",
+    "target": "diameters 515, 522 and 740 um: +7 and +225 um (Bonnin 2024); one layer of capillaries for about 70 um outside the rim (Wang 2011)",
+    "got": "intermediate bed +110 to +156 um, deep bed +202 to +248 um in diameter (six grown eyes; the ring carries the label of the superficial bed)",
+    "verdict": "near"
+   },
+   {
+    "quantity": "capillary-free zone: beside arteries of 20 um and more",
+    "target": "about 30 to 50 um each side (histology); 50 to 59 um (adaptive optics); 67 +- 25 um (OCTA)",
+    "got": "mean 63, median 54 um (lumen 20 to 40 um); mean 65, median 57 um (wider); trait of this eye 28 um",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "capillary-free zone: beside veins",
+    "target": "none prominent (histology); 43 +- 14 um (OCTA)",
+    "got": "median 3, 10, 29 um beside veins of 10 to 20, 20 to 40 and over 40 um",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "flow in capillaries: speed of red cells, mean (within 0.75 mm of the centre)",
+    "target": "1.18 to 1.49 mm/s",
+    "got": "0.84 / 0.75 mm/s (median 0.55 / 0.48)",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "flow in capillaries: speed of red cells, spread over a network",
+    "target": "SD / mean 0.50 +- 0.06",
+    "got": "0.95 / 0.95",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "flow in capillaries: capillaries without flow",
+    "target": "about 2 % of tubes never pass a red cell (a lower bound)",
+    "got": "1.8 / 3.8 % of the length slower than 0.05 mm/s; 4.3 / 6.4 % slower than 0.1 mm/s; none removed",
+    "verdict": "near"
+   },
+   {
+    "quantity": "flow in capillaries: blood flow of one capillary",
+    "target": "19.9 pL/s",
+    "got": "14.2 / 13.6 pL/s (median 9.0 / 8.1)",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "flow in capillaries: speed in the deep bed over that in the superficial and intermediate bed",
+    "target": "about 0.7",
+    "got": "0.85 / 0.71 within 0.75 mm; 0.85 / 0.70 within 1.5 mm",
+    "verdict": "near"
+   },
+   {
+    "quantity": "flow in capillaries: length of a capillary from junction to junction",
+    "target": "230 +- 128 um (46 segments chosen for tracking)",
+    "got": "87 +- 48 um (median 78) ; 92 +- 49 um (median 82)",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "flow in capillaries: tortuosity of a capillary segment; time of passage through it",
+    "target": "1.31 +- 0.40; 147.5 ms",
+    "got": "1.20 +- 0.62, 136 ms ; 1.20 +- 0.36, 173 ms",
+    "verdict": "near"
+   },
+   {
+    "quantity": "flow in capillaries: division of the flow where a capillary divides in two",
+    "target": "larger over smaller branch 2.13 +- 1.13",
+    "got": "median 2.7, mean 7.4 ; median 3.2, mean 6.6",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "flow in capillaries: way from the feeding arteriole (first vessel wider than 8 um) to a capillary",
+    "target": "447 um (178 to 817); 6 junctions (1 to 9)",
+    "got": "187 um (5th to 95th percentile 0 to 437), 3 junctions ; 144 um (0 to 407), 2 junctions",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "flow: blood flow of the eye",
+    "target": "33 to 49 uL/min in 12 studies; 49.3 +- 10.1 in the largest",
+    "got": "52.7 / 58.2 uL/min (a trait: 46 uL/min times a log-normal factor of 0.18 and caliber^2.8; both grown eyes lie above its median)",
+    "verdict": "near"
+   },
+   {
+    "quantity": "flow per area of tissue in the macula",
+    "target": "no measurement in humans",
+    "got": "0.20 / 0.31 uL/min per mm2 within 0.75 mm; 0.24 / 0.30 within 1.5 mm",
+    "verdict": "not measured"
+   },
+   {
+    "quantity": "flow: pressure from the base of a feeding twig to the venules",
+    "target": "no measurement in humans",
+    "got": "median 23 mmHg (5th to 95th percentile 14 to 40) ; median 28 mmHg (17 to 46)",
+    "verdict": "not measured"
+   },
+   {
+    "quantity": "flow: time of passage through the beds",
+    "target": "1.4 to 2.5 s from artery to vein (dye; includes the large vessels, not the same quantity)",
+    "got": "0.84 / 0.61 s (blood volume of the beds over their flow)",
+    "verdict": "not measured"
+   },
+   {
+    "quantity": "graph as a system of pipes: blind ends; balance of flow at the nodes",
+    "target": "none; exact",
+    "got": "0 blind ends, largest imbalance 2e-11 pL/s ; 0 blind ends, largest imbalance 4e-08 pL/s",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "drawn vessels (the growth engine, not this design): arterioles and venules that cross the circle of 1.2 mm about the fovea",
+    "target": "about 9 pairs (histology), 7 pairs (OCTA)",
+    "got": "23 arteries and 18 veins ; 26 arteries and 23 veins",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "two fields of one eye: same course of the vessels where the fields overlap",
+    "target": "the same capillaries (at least their geometry)",
+    "got": "99.98 % of the pieces in the whole 3 x 3 mm field against a 6 x 6 mm field, 100.00 % in its inner 2 x 2 mm; 99.87 % in the overlap with a field shifted by (1.1, 0.7) mm",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "two fields of one eye: same lumen and flow where the fields overlap",
+    "target": "not required",
+    "got": "lumen within 2 % in 99.2 % of the pieces of the inner 2 x 2 mm and in 92.0 % of the whole field; flow within 10 % in 97.7 % and 84.7 %",
+    "verdict": "near"
+   }
+  ],
+  "cost": "One core on a shared four-core machine under load (load average 7 at the last build), so times are given as ranges over builds. Per field, with a margin of 0.6 mm: 3 x 3 mm on the fovea 2.1 to 3.1 s, 290 to 305 MB peak, 174,000 to 184,000 segments, 9 MB of files; 6 x 6 mm on the fovea 4.4 to 8.0 s, 400 MB, 459,000 segments; 4.5 x 4.5 mm on the disc 4.1 to 4.5 s, 610 MB, 306,000 segments; 3 x 3 mm at (-4.24, 4.24) 1.7 s, 540 MB, 90,000 segments. Of a 3 mm build about 1.3 to 2 s is geometry, 0.3 s the smooth courses, 0.2 s the flow (one sparse solve). Memory peaks in the thinning of sparse candidate points (pair search at the largest radius) and can be cut. Once per eye: the plan of units 0.4 to 0.8 s from a cached growth state; growing the eye 7 to 10 s. Traits, layers and the outline of the avascular zone need no growth: 1000 eyes in 33 s. The same seed, field and parameters give byte-identical files (checked by rebuilding).",
+  "assumptions_without_data": [
+   "A bed is two overlaid families of trees (cheapest ways from arterioles and to venules over Delaunay edges of tissue-fixed points) closed by onward cross-connections; no source gives the topology of a bed (junction degree, segment lengths, angles), only length per area and loop area.",
+   "One pathway per drawn terminal of the engine; the flow that leaves the drawn trees along their course (57 % of it in seed 2001) is handed to the nearest terminal downstream instead of leaving through side arterioles.",
+   "Kinds of pathways are independent draws per tissue site with the parafoveal shares everywhere; where pathways are sparse a venule with no deep-draining neighbour within 0.45 mm takes the deep bed; beyond the oval of the intermediate bed its part of a pathway goes to the deep bed.",
+   "Sizes of the units: collecting venule begins up to 0.26 mm off its venule and keeps 0.40 mm from the others; arms of 85 um; arteriole landings 60 or 110 um from the hub; places where blood enters and leaves a bed kept 0.10 mm apart.",
+   "How beds fill in from their inner edges (8, 30, 40 % of the points at the edge, full over 40 to 60 um of inner retinal thickness) and that the superficial and intermediate bed share one layer at the rim, at the middle of the inner nuclear layer (the source itself assumes the middle).",
+   "The level of the superficial sheet inside the ganglion cell layer (0.90 of it, rising to 0.15 where the layer is thinner than 15 to 40 um) was chosen to reproduce the flow peaks of Lavia 2020; the scatter of depth (18 % of the layer, 5 um, 2 um) is assumed.",
+   "Depth of drawn vessels: 3 um above and 8 um below the fibre-ganglion boundary for small arteries and veins, a riding rule for large ones, 6 um of cover, 2 um between crossing lumens; a vessel pushed down at a crossing may leave the inner retina; veins are not narrowed at crossings.",
+   "Flow of a pathway is the engine's demand of its territory times the blood flow of the eye; blood flow is a trait (46 uL/min, log-normal 0.18, times caliber^2.8); all draining twigs sit at one venous pressure; haematocrit 0.40 everywhere, no phase separation at junctions.",
+   "Lumens are set from the flow after a single solve (capillary lumen between 6 and 40 pL/s, exponent 1/2.15 above, 0.25 below, 0.65 to 2.7 lumens) and the flow is not solved again.",
+   "The superficial and the deep bed fall with eccentricity alike on all meridians; the intermediate bed thins out as a sparser mesh, not in patches.",
+   "Capillaries of the nerve fibre layer: 0.45 mm long (log-normal), not joined to each other, their ends joining the superficial bed; a rule of depth of 0.25 to 0.90 of the layer.",
+   "Spreads between eyes of capillary density (8 % overall, 5 % per bed), lumen (6 %), free zone (20 %), the angle of the arcuate humps (9 degrees), layer scale (5 %), fibre layer scale (10 %).",
+   "Constants of looks: waviness of 4.5 um at 45 to 140 um, swing of 5 % of a vessel's length, noise of the cost of ways, cost of 8 for a capillary that passes under a drawn vessel, cost of 0.35 along the terminal ring."
+  ],
+  "weaknesses": [
+   "Flow in the beds is too uneven. Vessels wider than capillaries take a fifth of the length of the beds and most of the flow-path, so capillaries carry 0.7 of the flow that adaptive optics measures at 0.6 of the speed, with twice the spread; flow divides 3 to 1 at junctions where 2 to 1 is measured; the way from an arteriole wider than 8 um to a capillary is 150 to 190 um where 447 um is measured. Removing slow capillaries by flow raises the speed to about 0.9 mm/s but takes 20 to 37 % of the length and makes geometry depend on the field, so it is off.",
+   "Drawn veins carry the engine's flow, not what the solved capillaries deliver: per draining pathway the two differ by a factor of two either way (median ratio 0.94 and 1.04) and 12 to 25 % of the blood leaves through spare places on larger veins, so flow is not conserved where a draining twig meets its vein.",
+   "Capillaries branch about 2.5 times more often than the segments tracked in vivo (87 to 92 um against 230 um between junctions), and by depth layer only a third to a half of a field lies inside closed loops; real projections are closed meshes.",
+   "Capillaries of the nerve fibre layer form no loops (4940 um2 loops are measured) and their length per area differs between the two eyes at 2 mm nasal (16.5 and 25.9 mm/mm2).",
+   "The vortices of the deep bed are fainter in the rendered deep slab than in real deep slabs; whether veins can be recognised from them has not been tested.",
+   "Near the fovea the model holds 1.7 times the capillary length adaptive optics reports if that method sees all beds and 0.65 if it sees only the superficial one; the question is open.",
+   "Pathways are sparse outside the macula (5 per mm2 at 1.5 to 3 mm, fewer beyond), so vortices are large there and a small field needs a margin of about 1 mm to hold a deep venule; one 0.8 mm test field at 6.5 mm superior had no deep bed before the rule of cover was added.",
+   "Lumens and flows depend on the solved box: up to the edge of a field 8 % of the pieces differ by more than 2 % in lumen between two fields of one eye (0.8 % one millimetre inside).",
+   "At 8 % of crossings outside the nerve head the lower vessel is pushed below the inner retina of the layer model; on the nerve head depths are not meaningful, and 7 feeding pathways of the disc field have no capillaries to take their blood (flow not solved there).",
+   "The pit's slope varies too little between eyes (1.1 against 2.3 to 3.2 degrees); zone area depends on the critical thickness more than measured (r 0.51 against 0.26) and falls more steeply with central thickness (-0.0048 against -0.0029 mm2 per um).",
+   "Through the crude instrument the superficial slab looks fuller than real slabs, and the engine draws about 25 arteries and 20 veins across the 1.2 mm circle where histology counts 9 pairs; beside real slabs this is the first thing that gives the pictures away.",
+   "Position hashes use the fractional part of a sine, which may differ in the last bit between platforms; an integer hash should replace it. The prototype reads the anatomy of a seed by calling plexus.anatomy with a fresh generator, which relies on anatomy being the first thing growth draws.",
+   "Depths were checked against one study of ten eyes (Lavia 2020); beyond 3 mm the layer model has no thickness tables behind it, only the separations of the beds."
+  ],
+  "interchange_changes": [
+   "Cut slabs by depth, not by the bed label: add PREFIX_layers.npz (x, y and the boundaries z_nfl_gcl, z_gcl_ipl, z_ipl_inl, z_inl_opl, z_opl_onl, z_rpe on a 20 um grid, mm below the inner limiting membrane; the prototype writes it) and let the instrument take a slab between two boundaries as a device does. Today render() draws bed 4 in every slab and the single layer at the foveal rim can only belong to one label.",
+   "Allow optional segment columns: role (index into a list of names in the JSON: drawn vessel, precapillary arteriole, postcapillary venule, capillary, terminal ring, collecting venule, descending arteriole, ascending venule, capillary between beds, radial peripapillary capillary, border arcade), unit (the pathway a vessel belongs to, -1 for none) and link (the vessel between two junctions, so that pieces can be joined without rebuilding the graph); and an optional node column pressure (mmHg above the draining venules).",
+   "Fix the names of the JSON entries that every design needs: avascular_zone_outline_mm (list of [x, y]), traits, and optional lists units (index, vessel, pattern, x, y, flow_mm3_s) and crossings (x, y, artery_on_top).",
+   "State in the format that speed is the mean over the lumen and that an instrument that needs the speed of red cells derives it from flow and radius (the prototype uses a cell-free layer of 0.9 um); state that the field in the JSON is the field asked for and that segments in the margin are part of the files.",
+   "State what bed a drawn arteriole or venule carries (the prototype labels them 1); with slabs cut by depth the label no longer decides where a large vessel shows."
+  ]
+ },
+ "mesh": {
+  "label": "mesh",
+  "design_path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/design.md",
+  "summary": "Each capillary bed is a planar mesh fixed in the tissue: the dual of a hashed, thinned point lattice whose seeds merge into cells, so nothing ends blind and loop sizes are broad. A layer model of the eye (pit shaped like the engine's avascular zone, seven layers, a fibre map) gives every bed its depth and decides where it exists: radial peripapillary sheets where the NFL exceeds 17.9 um, an intermediate bed ending on an oval, one terminal ring on an outline that is the engine's zone shrunk to 0.29 +- 0.10 mm2 and tied to the pit. Meshes are tied to the unchanged node table through ports where the growth state's channels leave arterioles and venules, with the pathway patterns of An 2020 and Cabral 2022. Bounded rules widen strands towards ports and remove cross strands; a linear Poiseuille solve gives flow, speed and pressure. All randomness is hashed from tissue keys: two fields agree segment for segment inside the field. On the graphs, densities at 2 mm nasal, bed depths, the oval, zone area and shape over 208 grown eyes, free zone, crossings and flow per capillary meet or come near their targets. It misses loop areas of the two deeper beds (1.7 times too large), pathway shares by pattern, the radial bed in thin NFL, evenness of flow, pressure drop and capillary speed; through the crude instrument the superficial slab is busier and the deep slab cleaner and coarser than real ones.",
+  "networks": [
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/networks/2001_fovea3",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/networks/57_fovea3",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/networks/2001_fovea6",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/networks/57_disc4p5",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/networks/2001_temporal_superior3"
+  ],
+  "sheets": [
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/sheets/2001_fovea3_slabs.png",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/sheets/57_fovea3_slabs.png",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/sheets/2001_fovea6_slabs.png",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/sheets/57_disc4p5_slabs.png",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/sheets/2001_temporal_superior3_slabs.png",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/sheets/compare_open_2001_fovea3.png",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/restricted/_sheets/mesh/compare_rose_2001_fovea3.png",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/sheets/wiring_2001_1mm.png",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/sheets/cross_section_2001.png"
+  ],
+  "measured": [
+   {
+    "quantity": "Capillary length per area, superficial bed, 2 mm nasal (Chan 2012; windows of 0.64 mm in 8 eyes; vessels under 10 um outside the node table)",
+    "target": "26.9 mm/mm2",
+    "got": "27.1 +- 6.9 between eyes",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Same, intermediate bed",
+    "target": "23.6 mm/mm2",
+    "got": "21.9 +- 3.1",
+    "verdict": "near"
+   },
+   {
+    "quantity": "Same, deep bed",
+    "target": "21.7 mm/mm2",
+    "got": "18.7 +- 3.6",
+    "verdict": "near"
+   },
+   {
+    "quantity": "Same, capillaries of the nerve fibre layer",
+    "target": "21.0 mm/mm2",
+    "got": "8.0 +- 3.2 (the rule rises over 35 um of NFL; it was taken from a device curve)",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "Lumen area fraction at 2 mm nasal: superficial, intermediate, deep",
+    "target": "22.3, 19.6, 18.0 %",
+    "got": "16.9, 13.9, 11.8 % (19.4, 16.3, 14.0 % as tubes of 8.3 um): the lumen is 6.8 um, not Chan's 8.3 um",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "CV of density between eyes: per bed; sum of beds",
+    "target": "0.19 to 0.24; 0.16 (upper bounds; 0.10 in vivo near the fovea)",
+    "got": "0.25, 0.14, 0.19; 0.16 (0.16 in the ring 300 to 800 um over 208 eyes)",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Loop area, superficial bed (enclosed loops on the projection)",
+    "target": "3954 um2",
+    "got": "2700 um2",
+    "verdict": "near"
+   },
+   {
+    "quantity": "Loop area, intermediate; deep bed",
+    "target": "5424; 6867 um2",
+    "got": "9300; 11500 um2 (a closed planar mesh cannot have Chan's loop area at Chan's length density)",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "Capillary lumen",
+    "target": "6.9 +- 0.9 um (histology); 4.3 to 7.3 um in vivo",
+    "got": "6.6 +- 1.2 um",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Lumen of first arteriole, first venule, collecting venule of the deep bed",
+    "target": "8.4, 9.8, 18.8 um",
+    "got": "8.6, 9.0, 17.9 um",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Feeding pathways per mm2 (a vessel under 20 um leaving one of 20 um or more)",
+    "target": "9 to 11.6 (+- 3)",
+    "got": "8.3 to 15.3 in four fields (5.4 to 11.0 with at least one port)",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Draining pathways per mm2",
+    "target": "10 to 11 (+- 3)",
+    "got": "8.3 to 12.7 (6.4 to 8.9 with at least one port)",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Arterial pathways: superficial bed first : intermediate bed directly",
+    "target": "79 : 21",
+    "got": "48 to 57 : 43 to 52 (superficial ports are lost when ports are thinned)",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "Venous pathways that drain the deep bed",
+    "target": "35 to 39 %",
+    "got": "35 to 39 %",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Venous pathways through a superficial venule",
+    "target": "73 to 75 %",
+    "got": "59 to 69 %",
+    "verdict": "near"
+   },
+   {
+    "quantity": "Venous patterns one by one: all three beds; deep bed alone",
+    "target": "13 to 18 %; 1 to 4 %",
+    "got": "3 to 8 %; 12 to 19 %",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "Arterial supply of the deep bed from the intermediate bed",
+    "target": "all",
+    "got": "97 to 100 % in macular fields (from the superficial bed where the intermediate bed has ended)",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Collecting venules of the deep bed per mm2",
+    "target": "3 to 9 (3.5 in vivo)",
+    "got": "1.8 to 3.5 (3.5 in the 6 mm field); nearest neighbour 0.27 to 0.38 mm",
+    "verdict": "near"
+   },
+   {
+    "quantity": "Depth of superficial, intermediate, deep bed at 1 mm temporal, on the graph",
+    "target": "67, 115, 157 um",
+    "got": "56 to 59, 104 to 116, 140 to 153 um (two eyes)",
+    "verdict": "near"
+   },
+   {
+    "quantity": "Separations at 1 mm temporal: superficial to intermediate, intermediate to deep, superficial to deep",
+    "target": "48, 42, 90 to 100 um",
+    "got": "48 to 57, 36 to 37, 84 to 94 um",
+    "verdict": "near"
+   },
+   {
+    "quantity": "Separations against eccentricity: superficial to intermediate at 7 mm; intermediate to deep at 6, 7, 8 mm",
+    "target": "36; 30, 24, 18 um",
+    "got": "36; 25, 23, 21 um (layer model); on the graph at 6 mm temporal-superior 37 and 24 um",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Where the intermediate bed has fallen to 26 % of its plateau (temporal, nasal, superior, inferior)",
+    "target": "5.6, 8.9, 6.5, 5.5 mm",
+    "got": "5.9, 9.3, 6.8, 5.7 mm",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Where it has fallen to 10 %",
+    "target": "7.9, 10, 8.5, 7 mm",
+    "got": "7.4, 11.8, 8.6, 7.3 mm by the rule; the prototype cuts the bed at 6.3, 10.0, 7.3, 6.2 mm (no bed under 4 mm/mm2)",
+    "verdict": "near"
+   },
+   {
+    "quantity": "Radial peripapillary bed: spacing across the fibres within 1 mm of the disc edge (Yu 2015)",
+    "target": "30 to 42 um",
+    "got": "39.5 um (six sectors: 32 to 52 um); 28 mm/mm2",
+    "verdict": "near"
+   },
+   {
+    "quantity": "Slope of that spacing against NFL thickness over sectors",
+    "target": "-0.065 um per um",
+    "got": "-0.13",
+    "verdict": "near"
+   },
+   {
+    "quantity": "Radial bed against NFL thickness (Jia 2017)",
+    "target": "present where the NFL exceeds 17.9 um",
+    "got": "absent at 18 to 27 um, in 48 % of the tissue at 27 to 40 um, everywhere above 40 um (19 to 34 mm/mm2)",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "Capillary length per area in a 45 um band at the edge of the avascular zone (Tam 2010), 208 eyes",
+    "target": "30.3 to 34.0 mm/mm2",
+    "got": "31.9 +- 3.2 (band centred on the ring); 41.8 (band outside it)",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Same at 300 to 400 um from the centre (Pinhas 2014); from the edge to 500 um (Popovic 2011)",
+    "target": "35; 38 mm/mm2",
+    "got": "31.4; 44.4",
+    "verdict": "near"
+   },
+   {
+    "quantity": "Same at 400 to 800 um from the centre (Pinhas 2014, one superficial focus)",
+    "target": "46 mm/mm2 (42.0 over 300 to 800 um)",
+    "got": "72.4, all beds (67.2 over 300 to 800 um)",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "Area of the avascular zone, all beds projected, 208 grown eyes (seeds 1 to 208)",
+    "target": "0.278 +- 0.101 mm2, median 0.270, 0.07 to 0.66",
+    "got": "0.288 +- 0.103, median 0.276, 0.10 to 0.62; designed outline over 4,000 seeds without growth 0.282 +- 0.100",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Effective diameter of the zone",
+    "target": "614 to 633 um",
+    "got": "597 +- 106 um",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Acircularity of the zone",
+    "target": "1.19 +- 0.095 (manual); 1.13 to 1.14 (device); range 1.02 to 1.54",
+    "got": "1.18 +- 0.09 (outline at 15 um), 1.14 +- 0.05 (polygon through the innermost capillaries), 1.27 (outline at 3 um)",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Axis ratio of the zone",
+    "target": "1.19 +- 0.12, median 1.17",
+    "got": "1.20 +- 0.12, median 1.19",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Direction of the long axis",
+    "target": "median -5.8 deg, SD 36.5, IQR 47.6; 60.6 % more than 15 deg from both axes",
+    "got": "median 0.9 deg, SD 38.2, IQR 42.9; 58.2 %",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Inner retina at the edge of the zone (horizontal, vertical); relation to area",
+    "target": "68 and 66 +- 9 um; none",
+    "got": "70.2 +- 11.3 and 72.1 +- 11.6 um; r 0.01",
+    "verdict": "near"
+   },
+   {
+    "quantity": "Zone area against central subfield thickness",
+    "target": "r -0.756; -0.0029 mm2 per um",
+    "got": "r -0.77; -0.0043 mm2 per um",
+    "verdict": "near"
+   },
+   {
+    "quantity": "Zone by bed, largest empty circle (Bonnin 2024)",
+    "target": "515, 522, 740 um",
+    "got": "494, 677, 818 um",
+    "verdict": "near"
+   },
+   {
+    "quantity": "Capillary-free zone beside arteries: wall to nearest superficial capillary",
+    "target": "30 to 67 um by method; SD 25 over sample points",
+    "got": "48 to 76 um beside arteries of 20 um or more in the macula (SD 20), tapering to 21 um under 14 um; 57 to 99 um at 6 mm",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Same beside veins",
+    "target": "none prominent (histology)",
+    "got": "4 to 22 um",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Artery on top where artery and vein cross",
+    "target": "74 % temporal, 60 % nasal",
+    "got": "72 to 82 % in temporal fields, 74 % in the disc field",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Capillary speed (red cells, cycle mean)",
+    "target": "1.18 to 1.49 mm/s",
+    "got": "0.64 to 0.67 mm/s (bulk 0.48 to 0.50, median 0.31)",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "Spread of capillary speed, SD over mean",
+    "target": "0.50",
+    "got": "1.10 to 1.15",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "Capillaries without flow",
+    "target": "about 2 %",
+    "got": "5 % of capillary length under 0.02 mm/s, 21 % under 0.1 mm/s",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "Flow per capillary; transit of one strand",
+    "target": "19.9 pL/s; 148 ms",
+    "got": "17.5 pL/s mean (10 median); 157 ms",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Speed in the deep bed over superficial and intermediate",
+    "target": "0.7",
+    "got": "0.69 to 0.87",
+    "verdict": "near"
+   },
+   {
+    "quantity": "Pressure drop over the capillary beds",
+    "target": "5 to 15 mmHg",
+    "got": "22 to 38 mmHg",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "Strand length between junctions; length over chord (Neriyanuri 2023, chosen segments)",
+    "target": "230 um; 1.31",
+    "got": "43 to 79 um; 1.06 to 1.08",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "Way from the nearest arteriole over 8 um to a capillary near the fovea",
+    "target": "447 um (178 to 817)",
+    "got": "142 and 246 um (medians of two eyes; shortest way, a lower bound)",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "Speed in drawn arterioles of 20 to 40 um (calibers are the engine's)",
+    "target": "8.9 mm/s (one vessel of 28 um)",
+    "got": "1.2 to 2.0 mm/s",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "Same vessels where two fields overlap (3 mm against 6 mm, seed 2001)",
+    "target": "the same capillaries, at least in geometry",
+    "got": "inside the 3 mm field 77,506 of 77,506 segments have the same course, lumen, kind and bed; in the 0.4 mm margin 290 of 125,583 differ (radial bed) and 78 lumens; capillary speed differs by 2 % in the median, by more than 30 % in a tenth",
+    "verdict": "near"
+   },
+   {
+    "quantity": "Flow per area of tissue",
+    "target": "no target found (44 uL/min for the whole retina is put in)",
+    "got": "0.17 uL/min per mm2 in the 3 mm macular field, 0.13 in the 6 mm field, 0.075 at 6 mm eccentricity and about the disc",
+    "verdict": "not measured"
+   },
+   {
+    "quantity": "Junction exponent at capillary junctions; arteriole and venule pairs about the fovea; arterioles feeding the terminal ring",
+    "target": "2.13 and 2.19; about 9 pairs; 2.9",
+    "got": "not measured (the last two are properties of the node table; its nearest vessel is 0.43 +- 0.05 mm from the foveal centre)",
+    "verdict": "not measured"
+   }
+  ],
+  "cost": "One process, from a grown eye, on a machine with a load of about 7 on four cores (so upper bounds): seed 2001, 3 mm at the fovea: 9.6 s, 330 MB peak, 128,668 segments; seed 57, 3 mm at the fovea: 8.7 s, 346 MB, 141,265; seed 2001, 6 mm at the fovea: 32.8 s, 698 MB, 438,528; seed 57, 4.5 mm on the disc: 17.1 s, 483 MB, 258,129; seed 2001, 3 mm at (-4.24, 4.24): 6.1 s, 257 MB, 66,527. Growing the eye adds 6 to 7 s (14 s under that load). About 0.5 s per mm2 of built area (field plus 0.9 mm all round); 85 to 90 % of the time is the mesh generator (plain numpy/scipy), the flow solve 0.2 to 1 s. The population of 208 eyes took 37 minutes with two processes. Measuring everything in measured.json takes 75 s.",
+  "assumptions_without_data": [
+   "The topology of every mesh (dual of a thinned hashed lattice whose seeds merge into cells; sizes of the cells, number of rounds): no measurement of capillary mesh topology exists; only loop area and length per area constrain it",
+   "The avascular zone of the capillaries has the shape of the engine's zone, shrunk by a lognormal ratio (0.69, log sd 0.145, at most 0.90), and the pit takes that shape within 0.7 mm",
+   "The place of each bed inside its layer (superficial at 0.50 to 0.92 of the GCL, intermediate 0.08 into the INL, deep 2 um below the INL/OPL border) and the size of their undulation",
+   "Radial peripapillary sheets: one per 68 um of NFL (derived, not measured), 10 um free under the ILM, cells six times longer along the fibres",
+   "Collecting venules at the first site of each pathway that drains the deep bed, at least 0.2 mm apart; convergence of the deep mesh on them (axis ratio 2.6 within 0.2 mm) and widening by drained length to the power 0.25: size and regularity of vortices are not measured in humans",
+   "The rule that removes cross strands (threshold 0.4, chance 0.75 to 0.9) and the spacings of ports and links (0.18 and 0.035 mm; 0.09, 0.12, 0.15 mm)",
+   "Taper of the capillary-free zone below 30 um of lumen (onset 14 um, scale 18 um), no zone at veins under 40 um, half the zone for the radial bed",
+   "Decline of the superficial and deep beds with GCL and INL thickness beyond 1.3 mm (fitted to ratios of device density of Lavia 2020, not to anatomy) and the thresholds of their rise at the fovea (GCL 16 to 45 um, INL 20 to 36 and 26 to 38 um)",
+   "Spread between eyes of every trait other than zone ratio, critical thickness and overall density: per-bed density (0.04 to 0.06), lumen (0.06), vortex spacing (0.10), reach of the intermediate bed (0.08), NFL and ONL (0.10)",
+   "Uniform discharge haematocrit 0.40 with the in vivo viscosity law and a 6.5 um lumen; venous outlet 17 mmHg; perfusion in proportion to the demand of the engine's sites",
+   "Depth of arterioles and venules (0.30 of the GCL, 6 um apart, 6 um cover) and resolving crossings per 0.2 mm cell",
+   "Nerve fibre layer away from the measured ring: fall as 1/r from the disc, humps at 75 degrees of width 24 degrees, 30 % deficit at the raphe, build-up from the fovea; fibres as straight lines in the plane sqrt(x + iy)"
+  ],
+  "weaknesses": [
+   "It does not yet look like a real slab: no longer chicken wire, but through the crude instrument the superficial slab is far busier than real ones (every vessel of 10 to 40 um of the node table is bright and has its own free zone) and the deep slab is a clean, even net with cells of 60 to 100 um, coarser than real deep texture, with vortices only hinted at; it would not pass a blind panel",
+   "Planar meshes cannot have Chan's loop area at Chan's length density: loops of the intermediate and deep beds are 1.7 times too large; the superficial bed is one undulating sheet and the intermediate bed is not three-dimensional",
+   "Flow is twice as uneven as measured (SD over mean 1.1), a fifth of the capillary length runs under 0.1 mm/s, the pressure drop over the beds is 22 to 38 mmHg where 5 to 15 are expected, and red-cell speed is about half the measured one (partly because the lumen is 6.6 um against a red-cell column of 4.6 um); remodelling by the solved flow is left out because geometry must not depend on the field",
+   "Shares of pathways by pattern are distorted when ports are thinned: arterial 50 : 50 instead of 79 : 21, the venous pattern of all three beds 3 to 8 % instead of 13 to 18 %",
+   "Radial peripapillary bed: 8 instead of 21 mm/mm2 at 2 mm nasal, absent where the NFL is under about 27 um, not independent of the field in the 0.4 mm margin, and there are no capillaries on the disc",
+   "Beds under 4 mm/mm2 (radial: 7) are not made, so the intermediate bed is cut at a fifth of its plateau instead of fading out",
+   "From 500 to 800 um from the foveal centre all three beds are already at their plateau (72 mm/mm2 against 46 by adaptive optics at one focal plane)",
+   "Flow depends on the field through the venous boundary: 2 % in the median, more than 30 % in a tenth of the capillaries; flow in the margin is less reliable than in the field",
+   "It inherits the calibers of the node table: drawn arterioles of 20 to 40 um run at 1.2 to 2.0 mm/s against 8.9 mm/s measured; the engine's pressures and its template of directions are not used",
+   "Density varies strongly between 0.64 mm windows of one eye (CV 0.25 in the superficial bed) because the free zones of many small arterioles take large parts of a window",
+   "Depth: no bulge of the ILM over large vessels, no narrowing of the vein at a crossing, crossing order decided per 0.2 mm cell and not per crossing",
+   "A slip in the decline of the superficial bed beyond 2.5 mm was found and corrected late: networks, pictures and measurements are from the corrected code, the 208 eyes were run before it, and four of them measured again afterwards gave identical numbers",
+   "Many parameters of the generator (cell sizes, rounds, wobble, patchiness, widening) were set by looking at slabs through the crude instrument, not by a measurement",
+   "Cost: the mesh generator is plain Python on numpy and takes 33 s and 0.7 GB for a 6 mm field under load"
+  ],
+  "interchange_changes": [
+   "Segments: optional columns role (tree, capillary, a1, v1, dive, icp_venule, collecting, feeder, link, spoke), strand (id of the capillary strand between two junctions, -1 otherwise) and path (root tissue site of the pathway of a connecting vessel), so that pathway shares, strand statistics and vortices can be measured on the graph without deriving them again; the prototype writes them",
+   "Nodes: optional column pressure (mmHg, NaN where not solved), which tells the arterial from the venous side of a capillary; the prototype writes it",
+   "A description of the layers with every network, so that the instrument cuts its slabs along the layers that placed the vessels: the prototype writes PREFIX_layers.npz (depth of the outer boundary of seven layers on a 50 um grid over field and margin) and the traits and pit width under 'layers' in the JSON",
+   "Bed 4 (connecting vessels) should enter a slab by its depth, not every slab: in the crude instrument connecting vessels show as dots in the avascular zone of the deep slab and as dashes in the intermediate slab beyond the end of that bed",
+   "Say which speed the column holds (bulk: flow over lumen area) and allow an optional haematocrit per segment: an instrument needs red-cell speed and content, and the measured speeds are those of a red-cell column narrower than the lumen",
+   "Say whether kind follows calibre or ancestry: the prototype labels strands of a mesh that widen towards a port as artery or vein (role a1, v1, spoke) from a widening of 1.25 to 1.3, so 'capillary' is not the same set in every design unless the format defines it",
+   "Fix the JSON keys avascular_zone_outline_deg_mm (outline of the capillary zone in steps of 2 degrees), engine_zone_outline_deg_mm and field.margin, and state that segments in the margin are complete in geometry but that their flow is less reliable",
+   "For pictures beside device slabs use the kit's 'deep_complex' (intermediate and deep beds) next to 'deep': the deep slabs of the devices hold both beds"
+  ]
+ },
+ "growth": {
+  "label": "growth",
+  "design_path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/design.md",
+  "summary": "The node table stays untouched. A layer model of the eye (five inner layers; a foveal pit whose width is solved so that the inner retina has the eye's edge thickness, 67 +- 9 um, on the outline of its capillary-free zone; a nerve fibre layer from the course of the fibres) says where each bed lies and exists. Each planar bed starts as a primitive plexus: the honeycomb between tissue-fixed cells of oxygen demand, chosen by a hard-core rule at absolute coordinates. Cells in the zone, in the oxygen sleeve of an artery or beyond the end of a bed stay empty, which makes the one terminal ring and the capillary-free zone. Radial capillaries are sprouts traced along the nerve fibres. Arterioles open into the beds where the engine's tissue sites ask them (flow given) and dive to the intermediate bed; the deep bed is fed only by terminal arterioles from it and drained by collecting venules on which short venules converge. Pressures are solved (Poiseuille, in vivo viscosity) tile by tile and flow decides what stays: redundant low-flow capillaries go without leaving blind ends, vessels that carry more widen. Wide vessels lie under the inner limiting membrane, thin ones at the superficial bed; the artery is on top at 70 % of crossings. All randomness is hashed from tissue identities, so two fields of one eye agree exactly (42,589 of 42,589 segments). Of 32 checks 16 meet, 9 are near, 7 miss: anatomy mostly fits; capillary flow is half the measured value and twice too uneven, because a honeycomb has too many junctions.",
+  "networks": [
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/2001_fovea3 (seed 2001, 3 x 3 mm at the fovea; _nodes.parquet, _segments.parquet, .json, .log)",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/57_fovea3 (seed 57, 3 x 3 mm at the fovea)",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/2001_fovea6 (seed 2001, 6 x 6 mm at the fovea)",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/57_disc4.5 (seed 57, 4.5 x 4.5 mm on the optic disc at (4.7929, 0.6197))",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/2001_temporal3 (seed 2001, 3 x 3 mm at (-4.24, 4.24))",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/more/ (not asked for: 4 x 4 mm fields at (0.5, 0) of seeds 57 and 1 to 6, used for the measurements)"
+  ],
+  "sheets": [
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/sheets/slabs_2001_fovea3.png",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/sheets/slabs_57_fovea3.png",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/sheets/slabs_2001_fovea6.png",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/sheets/slabs_57_disc4.5.png",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/sheets/slabs_2001_temporal3.png",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/sheets/compare_open_2001.png (model slabs of seeds 2001 and 57 beside OCTAGON and AROMA slabs, 3 mm = 608 px)",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/restricted/_sheets/growth/compare_rose_2001.png (RESTRICTED: shows ROSE-1 images; written only there)",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/sheets/wiring_2001.png (graph wiring, 1 x 1 mm at (0.75, 0.35), four panels)",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/sheets/section_2001.png (cross-section along the horizontal meridian through the fovea, -3 to 3 mm)"
+  ],
+  "measured": [
+   {
+    "quantity": "Capillary length per area of each bed 2 mm nasal of the fovea (nerve fibre layer / superficial / intermediate / deep)",
+    "target": "21.0 / 26.9 / 23.6 / 21.7 mm/mm2 (Chan 2012: area share over its capillary diameter of 8.3 um)",
+    "got": "24.0 / 26.7 / 24.0 / 21.4 mm/mm2 at the density of an average eye (8 grown eyes: 22.9 / 25.5 / 23.0 / 20.5, SD 1.8 to 2.8)",
+    "verdict": "near"
+   },
+   {
+    "quantity": "Share of the area that is lumen, each bed, 2 mm nasal",
+    "target": "17.4 / 22.3 / 19.6 / 18.0 % (Chan 2012; SD between specimens 3.5 to 5.4)",
+    "got": "12.7 / 14.4 / 13.6 / 12.3 %: the lengths fit, but the model's lumens are those of the living eye (6.3 um) and Chan's are of fixed tissue (8.3 um)",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "Area of a capillary loop, each bed, 2 mm nasal (vessel-free area inside each enclosed loop of one bed on the projection)",
+    "target": "4,940 / 3,954 / 5,424 / 6,867 um2 (Chan 2012; SE 505 to 603)",
+    "got": "4,116 / 3,429 / 6,313 / 7,505 um2 (mean of 8 eyes, each within 20 % of the target; SD between eyes 438 to 1,433; CV within a field 0.84)",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Lumen of a capillary",
+    "target": "4.3 to 7.3 um in the living eye by instrument, SD 0.9 to 1.6; 6.9 +- 0.9 in fixed tissue (An 2020)",
+    "got": "6.52 +- 0.36 um between eyes; SD within one eye 0.75 (5th to 95th percentile 5.4 to 7.8)",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Lumen by order: terminal arteriole a1 / feeding sprout a2 / venules of the beds / collecting venule",
+    "target": "8.4 +- 0.8 / 10.9 +- 1.6 / 9.8 to 12.1 / 18.8 +- 4.0 um (An 2020); 20.5 +- 2.5 on OCT (Cabral 2022)",
+    "got": "8.4 / 10.8 / 9.8 and 10.4 / 14.9 um (collecting venules are drawn at 18.4 +- 3.5 but are no wider than the venule they enter)",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Length of a capillary between two junctions; its length over its chord",
+    "target": "230 +- 128 um; 1.31 +- 0.40 (Neriyanuri 2023, segments chosen for flow tracking)",
+    "got": "56 um; 1.03",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "Arteriolar pathways per mm2 of the parafovea (0.5 to 1.4 mm)",
+    "target": "11 (An 2020, a3 arterioles); 9 +- 3 (Cabral 2022)",
+    "got": "8.0 +- 0.5 branches of the node table under 15 um that leave wider arteries (6.7 under 20 um); arterioles open into the beds at 22 places per mm2",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Draining pathways per mm2 of the parafovea",
+    "target": "11 (An 2020); 10 +- 3 (Cabral 2022)",
+    "got": "11.1 +- 0.9 places where a venule takes up the beds (the distance kept from feeding places was fitted to this); 7.3 venular branches under 20 um",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Share of arteriolar pathways that go straight to the intermediate bed; supply of the deep bed",
+    "target": "21 % (An 2020), 22 % (Cabral 2022); deep bed only from the intermediate bed",
+    "got": "23 +- 4 % (drawn per pathway with that share, so not a finding); on the graph only terminal arterioles from the intermediate bed bring blood into the deep bed",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Which beds a draining pathway takes up",
+    "target": "superficial alone 34 / 32 %, with intermediate 19 / 30, all three 18 / 13, intermediate and deep 16 / 21, intermediate alone 8 / 3, deep alone 4 / 1 (An 2020 / Cabral 2022)",
+    "got": "36 / 23 / 17 / 15 / 5 / 3 %; assigned with the mean of the two sources, so not a finding; 35 % take up the deep bed (39 and 35 %)",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Collecting venules of the deep bed per mm2; do they lie on veins",
+    "target": "3.5 (Cabral 2022) to 4.3 (An 2020); up to 9.1 by another reading of An; veins can be told by vortices (Xu 2019)",
+    "got": "3.8 +- 0.6 per mm2; 92 % lie nearer a vein than an artery of the node table",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Depth of the superficial / intermediate / deep bed 1 mm temporal of the fovea",
+    "target": "67 / 115 / 157 um below the inner limiting membrane (Lavia 2020, flow peaks in planes of 6 um)",
+    "got": "60 / 107 / 145 um (layer model, 220 eyes, SD 11 to 13); on the graph of 8 grown eyes 57 / 102 / 138",
+    "verdict": "near"
+   },
+   {
+    "quantity": "Separation of the beds against eccentricity (temporal meridian)",
+    "target": "superficial-intermediate 48 um at 1 mm, 36 at 7 mm; intermediate-deep 42 at 1 mm, 30 / 24 / 18 at 6 / 7 / 8 mm; superficial-deep 90 to 100 at 1 mm, 70 at 5 mm, 50 to 55 at 8 mm (Lavia 2020)",
+    "got": "46 and 34; 39 and 30 / 26 / 19; 85, 64 and 53 um (layer model, 220 eyes)",
+    "verdict": "near"
+   },
+   {
+    "quantity": "Where the intermediate bed ends (temporal / nasal / superior / inferior)",
+    "target": "below 5 % from 5.6 / 8.9 / 6.5 / 5.5 mm, below 2 % from 7.9 / 10 / 8.5 / 7 mm (Lavia 2020)",
+    "got": "the same relative levels from 5.8 / 7.9 / 6.7 / 5.2 mm and 7.8 / 9.9 / 8.4 / 6.9 mm (one oval cannot hold both nasal limits); at 6 mm superotemporal the graph of eye 2001 holds 7.2 mm/mm2 where the rule asks for 6.6",
+    "verdict": "near"
+   },
+   {
+    "quantity": "Radial capillaries of the nerve fibre layer: where they are",
+    "target": "where the layer is thicker than 17.9 um (Jia 2017); none within 0.9 +- 0.1 mm of the fovea, to 7.6 +- 0.7 mm temporal of the disc edge (Mase 2016)",
+    "got": "by rule above 17.9 um; nearest to the fovea 0.91 +- 0.09 mm, to 8.1 +- 0.3 mm temporal of the disc edge (220 eyes; the far thinning of the layer was set for this)",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Radial capillaries: spacing on the projection within 1 mm of the disc edge",
+    "target": "30 to 42 um by sector (Yu 2015)",
+    "got": "34 um (sectors 26 to 40) in eye 57; length per area 26 / 32 / 34 / 33 mm/mm2 where the layer is 48-62 / 62-90 / 90-125 / over 125 um thick",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Capillary length per area against distance from the foveal centre",
+    "target": "30.3 to 34.0 mm/mm2 in a band of 43 um at the edge of the zone (Tam 2010); 35 at 0.3-0.4 mm, 46 at 0.4-0.8 mm, 42.0 +- 4.2 over 0.3-0.8 mm (Pinhas 2014, one superficial focus)",
+    "got": "37.5 +- 3.1 in the band; 30, 68 and 63 with all beds; 28, 48 and 45 without the deep bed. Judged without the deep bed; if the focus of Pinhas shows all three beds the model is 50 % too dense",
+    "verdict": "near"
+   },
+   {
+    "quantity": "Avascular zone: area (220 eyes)",
+    "target": "0.278 +- 0.101 mm2, median 0.270, range 0.073 to 0.659 (Linderman 2018)",
+    "got": "0.277 +- 0.094 mm2, median 0.266, range 0.100 to 0.637; the ratio to the engine's zone (0.58 +- 0.14 mm2) was set for the mean",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Avascular zone: acircularity; ratio of the axes; direction of the long axis (220 eyes)",
+    "target": "1.19 +- 0.095 by hand, 1.13 +- 0.04 and 1.14 +- 0.05 by device; 1.19 +- 0.12 and 1.15 +- 0.10; SD 36.5 deg, IQR 47.6 deg",
+    "got": "1.13 +- 0.10 (median 1.10); 1.17 +- 0.10; SD 36.0 deg, IQR 39.5 deg. Acircularity depends on how the outline is smoothed (here over 20 um)",
+    "verdict": "near"
+   },
+   {
+    "quantity": "Zones of the 220 eyes that were not grown against zones of grown eyes (8 eyes)",
+    "target": "the same",
+    "got": "area planned over grown 0.996 +- 0.012; acircularity planned less grown -0.03 +- 0.06 (an arteriole beside the ring can open it a little); ratio of axes +0.01 +- 0.03",
+    "verdict": "near"
+   },
+   {
+    "quantity": "Largest circle that fits the zone of each bed",
+    "target": "515 / 522 / 740 um (Bonnin 2024): deep +225 um, intermediate +7 um",
+    "got": "535 / 656 / 759 um in 8 grown eyes: deep +225 um (set), intermediate +122 um, because the one ring at the edge carries the superficial label",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "Thickness of the inner retina at the edge of the zone (horizontal / vertical)",
+    "target": "68 +- 9 / 66 +- 9 um (Chui 2014)",
+    "got": "66 +- 10 / 66 +- 10 um (220 eyes; the pit is solved for it)",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Zone against the pit: area against central thickness; pit depth, diameter, steepest slope",
+    "target": "r = -0.756, -0.0029 mm2 per um; 116-122 um (SD 20-29), 1.85-1.97 mm (SD 0.16-0.23), 11.9-12.5 deg (SD 2.3-3.2)",
+    "got": "r = -0.63, -0.0042 mm2 per um of central subfield; 109 +- 19 um, 2.21 +- 0.25 mm, 11.8 +- 3.6 deg: the pit is a quarter of a millimetre too wide",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "Capillary-free zone beside arteries (superficial bed) and beside veins",
+    "target": "30 to 50 um a side (histology), 36 to 39 (Tang 2021), 50 to 59 (AOSLO); SD of subject means 12 to 15, of sample points 25; beside veins none in histology",
+    "got": "47 um a side beside arteries of 30 um and more (SD between eyes 8, between sample points 38); 36 beside arteries of 15 to 30 um; none beside veins; none in the intermediate and deep bed",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Flow per capillary; speed of the blood (mean over the lumen)",
+    "target": "19.9 pL/s (Ding 2026); red cells 1.2 to 1.5 mm/s over a column of 4.3 to 5.8 um, that is about 0.70 mm/s over a lumen of 6 um",
+    "got": "9.0 pL/s (median 5.6); 0.28 +- 0.02 mm/s (median 0.19)",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "Spread of speed between the capillaries of an eye; share without flow",
+    "target": "SD over mean 0.50 (Bedggood 2012); at least 2 % of capillary-like tubes carry no red cells (Ding 2026)",
+    "got": "SD over mean 1.01; 29 % slower than 0.1 mm/s; 5.8 % carry less than 0.5 pL/s",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "Speed in the deep bed over that in the superficial and intermediate beds",
+    "target": "about 0.7 in every subject (Hwang 2023, four subjects)",
+    "got": "0.81 +- 0.06",
+    "verdict": "near"
+   },
+   {
+    "quantity": "Way of the blood through the beds; flow per area of tissue",
+    "target": "19.9 pL/s per capillary asks for about 0.45 mm of capillary on the way from arteriole to venule; total flow 44 uL/min is given to the model",
+    "got": "0.45 mm from arteriole to venule weighted by flow, but only 0.18 mm of it in capillaries below 8 um; 3.3 +- 0.4 nL/s per mm2 in the parafovea; capillary transit 0.63 s",
+    "verdict": "misses"
+   },
+   {
+    "quantity": "Pressure falls along the way of the blood (arteriole above bed above venule)",
+    "target": "everywhere",
+    "got": "the solved bed lies above its feeding arteriole at 6 % of the feeding places (0 to 23 % by eye); arterial pressure is reported, not imposed",
+    "verdict": "near"
+   },
+   {
+    "quantity": "Which vessel is on top at a crossing",
+    "target": "the artery in 70 % (temporal 74 %, nasal 60 %; superotemporal 78 %, inferotemporal 70 %)",
+    "got": "70 % (74 %, 59 %; 78 %, 71 %) of 15,580 crossings in 8 eyes; drawn with these shares, so not a finding",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "One tissue, two fields (3 mm against 6 mm field of eye 2001; also a 2.2 mm field off the tile grid)",
+    "target": "the same capillaries wherever two fields overlap",
+    "got": "42,589 of 42,589 segments at the same place to a nanometre, none with another lumen; flow differs by 3e-6 (median) and under 0.05 % (95th percentile); 16,362 of 16,362 for the off-grid field",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "What a test can hold (five networks)",
+    "target": "no blind end, a flow in every segment, positive depth, deep bed fed by terminal arterioles only",
+    "got": "0 blind ends, 0 segments without flow, least depth 11 um, only terminal arterioles feed the deep bed",
+    "verdict": "meets"
+   },
+   {
+    "quantity": "Density and number of flow peaks per slab on a device (Lavia 2019, 2020; Garrity 2017; Jia 2017 device law)",
+    "target": "device numbers",
+    "got": "belongs to the instrument model; needs rendered volumes",
+    "verdict": "not measured"
+   },
+   {
+    "quantity": "Arteriovenous passage time",
+    "target": "1.4 to 2.5 s (Arend 2002, Sines 2008)",
+    "got": "transit through the large vessels was not computed (capillary transit alone 0.63 s)",
+    "verdict": "not measured"
+   },
+   {
+    "quantity": "Red-cell partition and junction exponents at capillary junctions (Ding 2025, Neriyanuri 2023)",
+    "target": "partition law; exponents 2.13 and 2.19",
+    "got": "one haematocrit in all capillaries; exponents not evaluated",
+    "verdict": "not measured"
+   },
+   {
+    "quantity": "Fellow eyes, sex, age, axial length",
+    "target": "93 % of zone variance between persons; women +0.04 mm2",
+    "got": "not modelled: two eyes of one person are unrelated",
+    "verdict": "not measured"
+   }
+  ],
+  "cost": "Growing an eye (existing engine, cached by the prototype): 7 to 12 s, about 235 MB. One field on a grown eye, one process on a shared four-core machine (wall time; CPU time; peak memory): seed 2001 3 x 3 mm at the fovea 11.9 s; 12.1 s; 336 MB. Seed 57 3 x 3 mm at the fovea 16.5 s; 16.1 s; 372 MB. Seed 2001 6 x 6 mm 35.7 s under load (22 s in a quieter run); 24.1 s; 511 MB. Seed 57 4.5 x 4.5 mm on the disc 28.0 s; 22.5 s; 479 MB. Seed 2001 3 x 3 mm at (-4.24, 4.24) 7.9 s; 6.9 s; 246 MB. About three quarters is remodelling (255 to 480 tiles, each solved seven times with a halo); the network is made 1.55 mm beyond the field so that fields agree, and saved 0.4 mm beyond it. Tables: 74,000 segments and 5 MB for 3 mm, 256,000 segments and 18 MB for 6 mm. The zone of an eye that is not grown: 0.2 s. All measurements (8 eyes): 25 s.",
+  "assumptions_without_data": [
+   "Each bed is one planar honeycomb with 7 to 10 % excess that flow removes: nothing is known of the primitive human plexus; only adult loop areas and lengths constrain it.",
+   "Arterioles open into the beds at up to 32 places per mm2 (22 realised) and 90 % of the sprouts into the superficial bed go on down to the intermediate bed; two terminal arterioles per landing within 0.11 mm.",
+   "The vortex is a star: short venules from the junctions next but one converge on each collecting venule.",
+   "Where exactly a bed lies inside its layer (0.93 of the ganglion cell layer falling to 0.50 where it is thin; intermediate and deep bed on the borders of the inner nuclear layer) and the three sheets of the nerve fibre layer bed with their thresholds (62 and 125 um).",
+   "The nerve fibre layer formula outside the sectors that were measured, the fibre course (source at the disc, sink on the raphe) and the far thinning at 8.2 mm.",
+   "Pressures of 62 and 18 mmHg at the disc, the in vivo viscosity law of Pries and Secomb in retinal capillaries, haematocrits 0.42 and 0.36, total flow following the cube of the caliber trait.",
+   "Widening of vessels that carry more than 20 pL/s with exponents 0.30 and 0.36; a log-normal lumen spread of 0.14.",
+   "Loops round the fovea are long toward its centre (factor 1.5 / 1.3 / 1.3 fading over 0.7 mm): from pictures only.",
+   "The outline's own harmonics 3 to 10 with amplitude over n and a log-normal lobe trait; independence of all new traits from each other and from the engine's traits.",
+   "Wide vessels lie at 4 um + 0.62 to 0.72 of their lumen under the inner limiting membrane, with a blend between 12 and 40 um, and lower all beds under them by what they take.",
+   "Remodelling rules: tiles of 0.5 mm with a halo of 0.4 mm, oxygen reach 28 um, the score flow over oxygen from others, the threshold of 0.5 pL/s.",
+   "The capillary-free zone rises from nothing at 8 um of arterial lumen to its full width at 26 um and exists in the superficial bed only.",
+   "The capillary density trait is independent of the demand of the macula that the engine draws."
+  ],
+  "weaknesses": [
+   "Blood in capillaries is too slow and too uneven: 9.0 pL/s against 19.9, 0.28 mm/s over the lumen against about 0.70, spread 1.0 against 0.5, 29 % of capillary length slower than 0.1 mm/s. Cause: a honeycomb has four times as many junctions as the capillaries that adaptive optics follows (56 um between junctions against 230 um), so flow spreads as in a mesh and more than half of its way lies in vessels of 8 um and more. A bed of two sparser sheets that cross in projection would probably mend it; not tried.",
+   "Capillaries are too straight (length over chord 1.03 against 1.31) and no capillary ends: beside real slabs the model is too regular, with closed rings, vortices drawn as stars and straight radial capillaries; the radial pattern round the fovea is weak.",
+   "Lumen share of area is a third below Chan 2012 because the lumens are those of the living eye; length and loop area fit.",
+   "The zone of the intermediate label is 122 um wider than the superficial one (Bonnin 2024: 7 um), a consequence of one ring at the edge; the pit is 0.25 mm too wide and the zone depends on central thickness more steeply than measured (-0.0042 against -0.0029 mm2 per um); the beds lie 7 to 12 um shallower than Lavia's flow peaks at 1 mm.",
+   "Several agreements are by construction, not findings: draining patterns, the share of pathways that dive, artery on top, draining pathway density (fitted), zone area (ratio set), reach of the radial capillaries (thinning set), deep zone width.",
+   "Pressure is not closed: the bed lies above its feeding arteriole at 6 % of feeding places (23 % in one eye); the flows of the node table are not re-balanced (the flow of an arteriole that does not open is moved to the nearest that does; venous tree flows are the engine's).",
+   "Wide vessels: capillaries under them are lowered and each node says by how much, but the layer model of the prototype does not yet return that bulge at any place, which the instrument needs for its slabs.",
+   "No capillaries on the nerve head; the nerve fibre layer model is phenomenological (sector means within 7 um, centre sector 26 um thicker than Najeeb's).",
+   "Graph measures rest on 8 grown eyes whose zones happen to be larger than average; the statistics of the zone over 220 eyes come from eyes that were not grown (checked on the 8). Eye 2001, the example, is a sparse eye: capillary density trait at -1.96 SD, free zone at -2 SD.",
+   "Exact agreement of fields needs a 1.55 mm build margin and one order of nodes per region; it was verified on two pairs of fields of one eye only, and an earlier version lost it to rounding in the pressure solve.",
+   "Cost: 12 to 36 s per field on top of growing the eye, most of it remodelling; a 6 mm field takes 511 MB.",
+   "The prototype uses private functions of the engine (plexus._faz_outline, the anatomy without growing) and does not yet refuse unknown parameter names.",
+   "Age, sex, axial length and fellow eyes are not modelled; flow per area of tissue (3.3 nL/s per mm2 in the parafovea) has no direct target."
+  ],
+  "interchange_changes": [
+   "Segments: add `role` (what the vessel is, 12 values: tree vessel, feeding sprout, radial capillary, capillary of a bed, terminal ring, capillary joining a venule, diving arteriole, link between beds, terminal arteriole, venule of the intermediate bed, collecting venule, converging venule). Wiring, counts of pathways and tests need it; `bed` and `kind` cannot carry it.",
+   "Bed label 4 and `render`: drawing every connecting vessel in every slab puts dots of superficial-to-intermediate vessels into the deep slab. The prototype cuts a vessel between two neighbouring beds at its middle and labels each half with its bed, keeping label 4 for collecting venules, which pass all slabs. Better in the format: `bed_from` and `bed_to`, or slabs by depth from the layer model instead of by label.",
+   "Nodes: add `pressure` (mmHg), `tree_node` (id in the node table, -1 otherwise, so the node table and the network can be joined) and `lowered` (mm of the depth that a wide vessel above adds); the definition of depth 'below the inner limiting membrane at that place' should say what holds under wide vessels.",
+   "Segments: add `arterial_side` (0 venular to 1 arteriolar), `edge` (the plexus edge a piece belongs to, so capillaries between junctions can be rebuilt) and `exact` (whether the piece is the same in every field).",
+   "`kind` of a vessel of a bed: say in the format that it is arteriole or venule only where flow has widened it to 8 um or more; a capillary whose lumen is that wide by itself stays a capillary.",
+   "Meta: `field.margin` is what the tables hold (0.4 mm); add how far beyond the field the network was made (1.55 mm), the traits of the eye, and lists of feeding pathways, draining pathways with the beds they take up, collecting venules and crossings.",
+   "`speed` is the mean over the lumen: say so, because adaptive optics measures red cells, which run faster than the blood; the instrument model should convert.",
+   "`length_per_area` groups by bed and kind; with roles it should leave tree vessels and connecting vessels out of the beds, as the measures here do."
+  ]
+ }
+}

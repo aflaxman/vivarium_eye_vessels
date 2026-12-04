@@ -1,0 +1,108 @@
+{
+ "rows_unchanged": [
+  "giarratano: filter: adaptive threshold",
+  "giarratano: frnet: all real training labels (21 images)",
+  "giarratano: unet: all real training labels (21 images)",
+  "giarratano: frnet: simulated set 'kreitner' only, no real label",
+  "giarratano: unet: simulated set 'kreitner' only, no real label",
+  "rose1_svc: unet: all real training labels (25 images)",
+  "rose1_svc: unet: simulated set 'kreitner' only, no real label",
+  "rose1_dvc: unet: all real training labels (25 images)",
+  "rose1_dvc: unet: simulated set 'kreitner' only, no real label",
+  "rose1_dvc: unet: all real training labels, 3,000 steps instead of 1,500 (extra run)",
+  "rose1_dvc: unet: all real training labels after pre-training on 'kreitner', 1,500 steps (extra run)",
+  "octa500_3m: frnet: all real training labels (140 images)",
+  "octa500_3m: unet: all real training labels (140 images)",
+  "octa500_3m: frnet: simulated set 'kreitner' only, no real label",
+  "octa500_3m: unet: simulated set 'kreitner' only, no real label",
+  "octa500_3m: unet: simulated set 'kreitnerstroke' only, no real label"
+ ],
+ "rows_changed": [
+  "giarratano: filter: multi-scale vesselness",
+  "rose1_svc: filter: adaptive threshold",
+  "rose1_svc: filter: multi-scale vesselness",
+  "rose1_dvc: filter: adaptive threshold",
+  "rose1_dvc: filter: multi-scale vesselness",
+  "octa500_3m: filter: adaptive threshold",
+  "octa500_3m: filter: multi-scale vesselness"
+ ],
+ "rows_new": [
+  "giarratano: unet: NULL SET 'nullcurves' (no anatomy) only, no real label",
+  "rose1_svc: unet: NULL SET 'nullcurves' (no anatomy) only, no real label",
+  "rose1_dvc: unet: NULL SET 'nullcurves' (no anatomy) only, no real label",
+  "octa500_3m: unet: NULL SET 'nullcurves' (no anatomy) only, no real label"
+ ],
+ "rows_gone": [],
+ "few_unchanged": 40,
+ "few_changed": [],
+ "few_new": [
+  "giarratano: k=1 nullcurves",
+  "giarratano: k=2 nullcurves",
+  "giarratano: k=5 nullcurves",
+  "giarratano: k=10 nullcurves",
+  "giarratano: k=20 nullcurves"
+ ],
+ "gains_unchanged": 20,
+ "gains_changed": [],
+ "gains_new": [
+  "giarratano: k=1 nullcurves",
+  "giarratano: k=2 nullcurves",
+  "giarratano: k=5 nullcurves",
+  "giarratano: k=10 nullcurves",
+  "giarratano: k=20 nullcurves"
+ ],
+ "paired": {
+  "giarratano": {
+   "unet, earlier simulator only minus best filter (multi-scale vesselness)": "changed (-0.0219 -> -0.0209)",
+   "unet, earlier simulator only minus unet, all real labels": "unchanged",
+   "unet, all real labels minus best filter (multi-scale vesselness)": "changed (+0.0303 -> +0.0313)",
+   "frnet, earlier simulator only minus best filter (multi-scale vesselness)": "changed (-0.0208 -> -0.0198)",
+   "frnet, earlier simulator only minus frnet, all real labels": "unchanged",
+   "frnet, all real labels minus best filter (multi-scale vesselness)": "changed (+0.0360 -> +0.0370)",
+   "unet, null set 'nullcurves' only minus best filter (multi-scale vesselness)": "new",
+   "unet, earlier simulator only minus unet, null set 'nullcurves' only": "new"
+  },
+  "rose1_svc": {
+   "unet, earlier simulator only minus best filter (multi-scale vesselness)": "changed (-0.0515 -> -0.0635)",
+   "unet, earlier simulator only minus unet, all real labels": "unchanged",
+   "unet, all real labels minus best filter (multi-scale vesselness)": "changed (+0.0557 -> +0.0437)",
+   "unet, null set 'nullcurves' only minus best filter (multi-scale vesselness)": "new",
+   "unet, earlier simulator only minus unet, null set 'nullcurves' only": "new"
+  },
+  "rose1_dvc": {
+   "unet, earlier simulator only minus best filter (multi-scale vesselness)": "changed (-0.1356 -> -0.2229)",
+   "unet, earlier simulator only minus unet, all real labels": "unchanged",
+   "unet, all real labels minus best filter (multi-scale vesselness)": "changed (+0.3358 -> +0.2485)",
+   "unet, null set 'nullcurves' only minus best filter (multi-scale vesselness)": "new",
+   "unet, earlier simulator only minus unet, null set 'nullcurves' only": "new"
+  },
+  "octa500_3m": {
+   "unet, earlier simulator only minus best filter (adaptive threshold)": "changed (-0.0158 -> -0.0288)",
+   "unet, earlier simulator only minus unet, all real labels": "unchanged",
+   "unet, all real labels minus best filter (adaptive threshold)": "changed (+0.1060 -> +0.0931)",
+   "frnet, earlier simulator only minus best filter (adaptive threshold)": "changed (-0.0055 -> -0.0185)",
+   "frnet, earlier simulator only minus frnet, all real labels": "unchanged",
+   "frnet, all real labels minus best filter (adaptive threshold)": "changed (+0.1092 -> +0.0962)",
+   "unet, null set 'nullcurves' only minus best filter (adaptive threshold)": "new",
+   "unet, earlier simulator only minus unet, null set 'nullcurves' only": "new"
+  }
+ },
+ "best_filter": {
+  "giarratano": {
+   "before": "(chosen by test score, not stored)",
+   "now": "filter: multi-scale vesselness"
+  },
+  "rose1_svc": {
+   "before": "(chosen by test score, not stored)",
+   "now": "filter: multi-scale vesselness"
+  },
+  "rose1_dvc": {
+   "before": "(chosen by test score, not stored)",
+   "now": "filter: multi-scale vesselness"
+  },
+  "octa500_3m": {
+   "before": "(chosen by test score, not stored)",
+   "now": "filter: adaptive threshold"
+  }
+ }
+}

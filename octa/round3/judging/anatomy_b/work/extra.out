@@ -1,0 +1,100 @@
+== combined: eyes 8, m4 8, unseen 4
+  largest part: {'superficial': '0.948 +- 0.022 (0.916 to 0.985)', 'intermediate': '0.996 +- 0.0016 (0.993 to 0.998)', 'deep': '0.996 +- 0.0016 (0.994 to 0.999)'} | by eye superficial: [0.985, 0.9588, 0.95, 0.9188, 0.9473, 0.9563, 0.9477, 0.9163]
+  largest part, unseen: {'superficial': '0.932 +- 0.0077 (0.923 to 0.941)', 'intermediate': '0.994 +- 0.0018 (0.993 to 0.997)', 'deep': '0.995 +- 0.004 (0.991 to 0.999)'} | by eye superficial: [0.9287, 0.9415, 0.9332, 0.9233]
+  on no way: 0 +- 0 (0 to 0) unseen [0.0, 0.0, 0.0, 0.0] | blind ends [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] | tips with nothing [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] | islands [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] | one-sided parts [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  crossings at one depth: same bed (superficial, intermediate, deep) 4.5 +- 3.9 (0 to 10) [0.0, 10.0, 3.0, 5.0, 4.0, 10.0, 0.0, 4.0]
+  crossings at one depth: a bed against another bed (1 to 3) 8.88 +- 5.7 (2 to 16) 
+  crossings at one depth: a bed (1 to 3) against a vessel between beds 74.9 +- 15 (53 to 92) 
+  crossings at one depth: vessels between beds among themselves 9.25 +- 2.8 (4 to 12) 
+  crossings at one depth: a bed (1 to 3) or a vessel between beds against a drawn vessel 15.2 +- 5.3 (6 to 20) 
+  crossings at one depth: nerve fibre bed against anything 142 +- 56 (67 to 210) 
+  crossings at one depth: en face, two capillaries of the intermediate bed (per mm2) 0.222 +- 0.27 (0 to 0.778) 
+  crossings at one depth: same bed: superficial 1.5 +- 1.5 (0 to 4) 
+  crossings at one depth: same bed: intermediate 0.875 +- 0.99 (0 to 3) 
+  crossings at one depth: same bed: deep 2.12 +- 2.4 (0 to 6) 
+  crossings same bed, unseen: {'same bed (superficial, intermediate, deep)': [8.0, 12.0, 4.0, 8.0]}
+  nasal length: {'superficial': '27.5 +- 4.1 (19.7 to 30.6)', 'intermediate': '25.3 +- 1.7 (22.5 to 27.7)', 'deep': '23.8 +- 2.3 (20.7 to 26.6)', 'nerve fibre layer': '21.1 +- 6.1 (13.6 to 30.2)'} | intermediate by eye: [26.114, 27.227, 25.651, 24.545, 25.023, 23.759, 22.507, 27.673]
+  nasal loops wall to wall: {'superficial with the drawn vessels': '3.18e+03 +- 5.4e+02 (2.45e+03 to 3.95e+03)', 'superficial own': '4.02e+03 +- 5.1e+02 (2.95e+03 to 4.66e+03)', 'intermediate': '7.47e+03 +- 1.3e+03 (6.15e+03 to 9.77e+03)', 'deep': '8.28e+03 +- 1.3e+03 (6.69e+03 to 1e+04)'}
+  nasal closed share: {'superficial with the drawn vessels': '0.894 +- 0.14 (0.559 to 1)', 'superficial own': '0.642 +- 0.11 (0.416 to 0.783)', 'intermediate': '0.963 +- 0.029 (0.907 to 0.995)', 'deep': '0.909 +- 0.099 (0.672 to 0.975)'}
+  inclination: {'superficial': '22.1 +- 1.4 (20.3 to 24.8)', 'intermediate': '17.1 +- 1.1 (15.9 to 19)', 'deep': '4.18 +- 0.25 (3.93 to 4.63)'}
+  zone over declared: 1.01 +- 0.0018 (1.01 to 1.01) unseen [1.0081, 1.0176, 1.0062, 1.0053] | deepest inside um 0.983 +- 0.62 (0 to 2.06) | ring closed [True, True, True, True, True, True, True, True, True, True, True, True]
+== sprouts: eyes 8, m4 8, unseen 4
+  largest part: {'superficial': '0.693 +- 0.15 (0.466 to 0.867)', 'intermediate': '0.996 +- 0.0012 (0.995 to 0.998)', 'deep': '0.996 +- 0.0017 (0.994 to 0.998)'} | by eye superficial: [0.7832, 0.8017, 0.466, 0.8672, 0.5924, 0.7982, 0.5232, 0.7115]
+  largest part, unseen: {'superficial': '0.716 +- 0.059 (0.66 to 0.779)', 'intermediate': '0.998 +- 0.00031 (0.997 to 0.998)', 'deep': '0.994 +- 0.0025 (0.991 to 0.996)'} | by eye superficial: [0.7789, 0.7542, 0.6723, 0.6596]
+  on no way: 35.6 +- 23 (11 to 83) unseen [24.0, 15.0, 39.0, 107.0] | blind ends [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] | tips with nothing [4.0, 5.0, 2.0, 2.0, 1.0, 2.0, 2.0, 1.0, 2.0, 3.0, 3.0, 2.0] | islands [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0] | one-sided parts [2.0, 1.0, 3.0, 3.0, 2.0, 0.0, 4.0, 6.0, 9.0, 1.0, 7.0, 2.0]
+  crossings at one depth: same bed (superficial, intermediate, deep) 6.5 +- 2.7 (3 to 11) [6.0, 9.0, 6.0, 3.0, 8.0, 11.0, 4.0, 5.0]
+  crossings at one depth: a bed against another bed (1 to 3) 0.875 +- 1.4 (0 to 4) 
+  crossings at one depth: a bed (1 to 3) against a vessel between beds 63.8 +- 12 (40 to 73) 
+  crossings at one depth: vessels between beds among themselves 9.88 +- 4.7 (4 to 19) 
+  crossings at one depth: a bed (1 to 3) or a vessel between beds against a drawn vessel 13 +- 4 (7 to 19) 
+  crossings at one depth: nerve fibre bed against anything 185 +- 64 (94 to 273) 
+  crossings at one depth: en face, two capillaries of the intermediate bed (per mm2) 0.181 +- 0.18 (0 to 0.444) 
+  crossings at one depth: same bed: superficial 3.88 +- 1.4 (2 to 6) 
+  crossings at one depth: same bed: intermediate 1.62 +- 1.6 (0 to 4) 
+  crossings at one depth: same bed: deep 1 +- 0.93 (0 to 2) 
+  crossings same bed, unseen: {'same bed (superficial, intermediate, deep)': [9.0, 6.0, 4.0, 13.0]}
+  nasal length: {'superficial': '27.4 +- 4.5 (20.8 to 33)', 'intermediate': '24.2 +- 2.1 (21.1 to 26.8)', 'deep': '22.5 +- 3.6 (17.6 to 26.8)', 'nerve fibre layer': '25.1 +- 6.6 (15.3 to 34.6)'} | intermediate by eye: [25.994, 25.428, 24.505, 23.6, 24.324, 21.123, 21.399, 26.842]
+  nasal loops wall to wall: {'superficial with the drawn vessels': '3.56e+03 +- 8e+02 (2.54e+03 to 5.13e+03)', 'superficial own': '3.21e+03 +- 6.2e+02 (2.16e+03 to 4.12e+03)', 'intermediate': '8e+03 +- 1.7e+03 (6.31e+03 to 1.12e+04)', 'deep': '9.87e+03 +- 3.1e+03 (6.53e+03 to 1.52e+04)'}
+  nasal closed share: {'superficial with the drawn vessels': '0.878 +- 0.13 (0.61 to 0.986)', 'superficial own': '0.549 +- 0.13 (0.366 to 0.737)', 'intermediate': '0.964 +- 0.039 (0.882 to 1)', 'deep': '0.943 +- 0.061 (0.806 to 0.991)'}
+  inclination: {'superficial': '21.3 +- 1.3 (19.6 to 23.6)', 'intermediate': '9.31 +- 0.71 (8.23 to 10.6)', 'deep': '4.18 +- 0.25 (3.96 to 4.65)'}
+  zone over declared: 1.04 +- 0.063 (0.996 to 1.18) unseen [1.1455, 1.1072, 1.0072, 1.1194] | deepest inside um 9.96 +- 5.5 (6.38 to 26.8) | ring closed [True, True, True, True, True, True, True, True, True, True, True, True]
+== lobules: eyes 8, m4 8, unseen 4
+  largest part: {'superficial': '0.956 +- 0.065 (0.797 to 0.989)', 'intermediate': '0.997 +- 0.0014 (0.995 to 0.999)', 'deep': '0.998 +- 0.00072 (0.998 to 1)'} | by eye superficial: [0.9865, 0.797, 0.9645, 0.9825, 0.9852, 0.9556, 0.9871, 0.9891]
+  largest part, unseen: {'superficial': '0.951 +- 0.019 (0.936 to 0.978)', 'intermediate': '0.995 +- 0.0035 (0.99 to 0.999)', 'deep': '0.998 +- 0.00074 (0.998 to 0.999)'} | by eye superficial: [0.9781, 0.9486, 0.9395, 0.9362]
+  on no way: 1.62 +- 2.5 (0 to 6) unseen [0.0, 0.0, 0.0, 0.0] | blind ends [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] | tips with nothing [17.0, 11.0, 11.0, 8.0, 14.0, 14.0, 15.0, 12.0, 13.0, 8.0, 13.0, 11.0] | islands [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] | one-sided parts [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  crossings at one depth: same bed (superficial, intermediate, deep) 769 +- 97 (615 to 923) [923.0, 747.0, 797.0, 810.0, 775.0, 615.0, 660.0, 826.0]
+  crossings at one depth: a bed against another bed (1 to 3) 5.25 +- 5.6 (1 to 18) 
+  crossings at one depth: a bed (1 to 3) against a vessel between beds 90.6 +- 20 (70 to 131) 
+  crossings at one depth: vessels between beds among themselves 4.12 +- 1.6 (2 to 6) 
+  crossings at one depth: a bed (1 to 3) or a vessel between beds against a drawn vessel 14.2 +- 3.1 (10 to 18) 
+  crossings at one depth: nerve fibre bed against anything 212 +- 78 (108 to 341) 
+  crossings at one depth: en face, two capillaries of the intermediate bed (per mm2) 36.2 +- 4.1 (29 to 40.4) 
+  crossings at one depth: same bed: superficial 292 +- 53 (244 to 410) 
+  crossings at one depth: same bed: intermediate 311 +- 34 (248 to 350) 
+  crossings at one depth: same bed: deep 166 +- 30 (123 to 197) 
+  crossings same bed, unseen: {'same bed (superficial, intermediate, deep)': [669.0, 826.0, 698.0, 702.0]}
+  nasal length: {'superficial': '26.8 +- 3.6 (20 to 30.6)', 'intermediate': '23.1 +- 2.2 (20.1 to 25.8)', 'deep': '21.9 +- 1.7 (20 to 24.9)', 'nerve fibre layer': '25.8 +- 6.4 (17 to 34.4)'} | intermediate by eye: [25.789, 25.038, 24.21, 21.609, 21.726, 21.071, 20.118, 25.411]
+  nasal loops wall to wall: {'superficial with the drawn vessels': '3.72e+03 +- 6.5e+02 (3.03e+03 to 4.73e+03)', 'superficial own': '4.76e+03 +- 8.8e+02 (3.6e+03 to 6.66e+03)', 'intermediate': '8.31e+03 +- 1.4e+03 (6.44e+03 to 1.01e+04)', 'deep': '8.46e+03 +- 1.4e+03 (6.26e+03 to 1.01e+04)'}
+  nasal closed share: {'superficial with the drawn vessels': '0.941 +- 0.086 (0.734 to 0.998)', 'superficial own': '0.715 +- 0.095 (0.533 to 0.828)', 'intermediate': '0.988 +- 0.0099 (0.971 to 0.999)', 'deep': '0.955 +- 0.1 (0.702 to 1)'}
+  inclination: {'superficial': '15.8 +- 0.86 (14.7 to 17.3)', 'intermediate': '7.32 +- 0.46 (6.76 to 8.04)', 'deep': '3.67 +- 0.27 (3.44 to 4.1)'}
+  zone over declared: 1.14 +- 0.058 (1.1 to 1.27) unseen [1.1417, 1.3972, 1.144, 1.1093] | deepest inside um 0.06 +- 0.21 (0 to 0.72) | ring closed [False, False, False, True, True, False, True, True, True, True, True, False]
+== fitted: eyes 8, m4 8, unseen 4
+  largest part: {'superficial': '0.55 +- 0.068 (0.458 to 0.646)', 'intermediate': '0.999 +- 0.00031 (0.999 to 1)', 'deep': '0.999 +- 0.00082 (0.998 to 1)'} | by eye superficial: [0.5568, 0.6403, 0.4681, 0.6457, 0.5466, 0.4583, 0.5422, 0.54]
+  largest part, unseen: {'superficial': '0.537 +- 0.16 (0.329 to 0.724)', 'intermediate': '0.999 +- 0.00056 (0.999 to 1)', 'deep': '1 +- 0.00027 (0.999 to 1)'} | by eye superficial: [0.3285, 0.7242, 0.5509, 0.5425]
+  on no way: 0.5 +- 1.4 (0 to 4) unseen [0.0, 0.0, 7.0, 0.0] | blind ends [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] | tips with nothing [14.0, 7.0, 8.0, 7.0, 7.0, 6.0, 10.0, 5.0, 10.0, 5.0, 12.0, 8.0] | islands [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] | one-sided parts [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  crossings at one depth: same bed (superficial, intermediate, deep) 297 +- 36 (233 to 353) [300.0, 281.0, 353.0, 233.0, 279.0, 329.0, 289.0, 313.0]
+  crossings at one depth: a bed against another bed (1 to 3) 3.5 +- 2.8 (0 to 9) 
+  crossings at one depth: a bed (1 to 3) against a vessel between beds 129 +- 15 (117 to 160) 
+  crossings at one depth: vessels between beds among themselves 37.5 +- 12 (23 to 63) 
+  crossings at one depth: a bed (1 to 3) or a vessel between beds against a drawn vessel 12.5 +- 3.6 (7 to 16) 
+  crossings at one depth: nerve fibre bed against anything 182 +- 71 (85 to 285) 
+  crossings at one depth: en face, two capillaries of the intermediate bed (per mm2) 28.1 +- 3.4 (22.8 to 33) 
+  crossings at one depth: same bed: superficial 41.9 +- 9 (29 to 57) 
+  crossings at one depth: same bed: intermediate 228 +- 29 (183 to 270) 
+  crossings at one depth: same bed: deep 27.1 +- 9.1 (13 to 39) 
+  crossings same bed, unseen: {'same bed (superficial, intermediate, deep)': [229.0, 317.0, 277.0, 310.0]}
+  nasal length: {'superficial': '26.8 +- 5 (19.9 to 33.6)', 'intermediate': '23.8 +- 2.3 (20.5 to 26.1)', 'deep': '23.9 +- 3.9 (19.4 to 29.9)', 'nerve fibre layer': '25.6 +- 6.4 (16 to 34.6)'} | intermediate by eye: [25.933, 25.239, 25.162, 23.898, 22.663, 20.741, 20.464, 26.139]
+  nasal loops wall to wall: {'superficial with the drawn vessels': '2.57e+03 +- 5.6e+02 (1.69e+03 to 3.4e+03)', 'superficial own': '1.86e+03 +- 4.6e+02 (1.18e+03 to 2.71e+03)', 'intermediate': '7.35e+03 +- 1.6e+03 (5.8e+03 to 9.88e+03)', 'deep': '5.99e+03 +- 1.8e+03 (4.01e+03 to 8.16e+03)'}
+  nasal closed share: {'superficial with the drawn vessels': '0.93 +- 0.087 (0.723 to 1)', 'superficial own': '0.37 +- 0.13 (0.21 to 0.494)', 'intermediate': '1 +- 7.1e-06 (1 to 1)', 'deep': '0.993 +- 0.013 (0.961 to 1)'}
+  inclination: {'superficial': '21 +- 1.7 (17.1 to 22.5)', 'intermediate': '7.37 +- 0.45 (6.51 to 7.82)', 'deep': '4.23 +- 0.3 (3.9 to 4.83)'}
+  zone over declared: 0.992 +- 0.0069 (0.982 to 1) unseen [0.9932, 0.9622, 0.9951, 0.9936] | deepest inside um 15.8 +- 16 (0.493 to 45.9) | ring closed [True, True, True, True, True, True, True, True, True, True, True, True]
+== units: eyes 8, m4 8, unseen 4
+  largest part: {'superficial': '0.991 +- 0.0068 (0.977 to 1)', 'intermediate': '0.998 +- 0.0012 (0.996 to 0.999)', 'deep': '0.997 +- 0.0019 (0.993 to 0.999)'} | by eye superficial: [0.9911, 0.9773, 0.99, 0.9941, 0.9874, 0.9958, 0.9948, 0.9998]
+  largest part, unseen: {'superficial': '0.977 +- 0.025 (0.951 to 0.999)', 'intermediate': '0.998 +- 0.0019 (0.996 to 1)', 'deep': '0.997 +- 0.0035 (0.992 to 0.999)'} | by eye superficial: [0.9985, 0.9511, 0.9593, 0.9981]
+  on no way: 10.9 +- 3.6 (5 to 15) unseen [17.0, 9.0, 22.0, 13.0] | blind ends [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] | tips with nothing [4.0, 4.0, 2.0, 1.0, 1.0, 2.0, 1.0, 1.0, 0.0, 3.0, 5.0, 2.0] | islands [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] | one-sided parts [0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 2.0, 1.0, 1.0, 1.0, 0.0]
+  crossings at one depth: same bed (superficial, intermediate, deep) 231 +- 34 (188 to 277) [277.0, 257.0, 196.0, 195.0, 227.0, 250.0, 188.0, 256.0]
+  crossings at one depth: a bed against another bed (1 to 3) 4.38 +- 2.3 (1 to 7) 
+  crossings at one depth: a bed (1 to 3) against a vessel between beds 84 +- 20 (57 to 123) 
+  crossings at one depth: vessels between beds among themselves 3.25 +- 1.8 (1 to 7) 
+  crossings at one depth: a bed (1 to 3) or a vessel between beds against a drawn vessel 25.1 +- 4.6 (19 to 33) 
+  crossings at one depth: nerve fibre bed against anything 162 +- 61 (86 to 270) 
+  crossings at one depth: en face, two capillaries of the intermediate bed (per mm2) 9.08 +- 1.4 (6.44 to 10.8) 
+  crossings at one depth: same bed: superficial 23.5 +- 5.5 (17 to 34) 
+  crossings at one depth: same bed: intermediate 81.2 +- 13 (56 to 97) 
+  crossings at one depth: same bed: deep 126 +- 20 (101 to 153) 
+  crossings same bed, unseen: {'same bed (superficial, intermediate, deep)': [211.0, 193.0, 235.0, 246.0]}
+  nasal length: {'superficial': '22.8 +- 2.8 (16.9 to 26.2)', 'intermediate': '22.6 +- 1.5 (20.6 to 24.3)', 'deep': '20.9 +- 1.6 (18.4 to 23.1)', 'nerve fibre layer': '24.8 +- 6.3 (16.2 to 33.9)'} | intermediate by eye: [23.817, 23.693, 24.207, 21.894, 20.625, 21.356, 21.026, 24.305]
+  nasal loops wall to wall: {'superficial with the drawn vessels': '4.13e+03 +- 4.2e+02 (3.66e+03 to 4.9e+03)', 'superficial own': '4.76e+03 +- 7.1e+02 (3.63e+03 to 5.52e+03)', 'intermediate': '8.17e+03 +- 1e+03 (6.39e+03 to 9.53e+03)', 'deep': '9.29e+03 +- 1.5e+03 (7.05e+03 to 1.21e+04)'}
+  nasal closed share: {'superficial with the drawn vessels': '0.933 +- 0.098 (0.699 to 1)', 'superficial own': '0.69 +- 0.12 (0.498 to 0.885)', 'intermediate': '0.974 +- 0.032 (0.924 to 1)', 'deep': '0.965 +- 0.024 (0.937 to 1)'}
+  inclination: {'superficial': '10.9 +- 0.41 (10.3 to 11.5)', 'intermediate': '5.25 +- 0.19 (4.95 to 5.46)', 'deep': '2.93 +- 0.25 (2.69 to 3.41)'}
+  zone over declared: 0.998 +- 0.0045 (0.991 to 1.01) unseen [0.9992, 0.9956, 0.9964, 0.9915] | deepest inside um 14.2 +- 6.1 (9.41 to 27.2) | ring closed [True, True, True, True, True, True, True, True, True, True, True, True]

@@ -1,0 +1,17 @@
+./r2_units_all_svc/images/e6304_a0.png
+./r2_units_all_svc/labels/all/e6304_a0.png.tmp
+./r2_units_loss_dvc/images/e6304_a0.png
+./r2_units_loss_dvc/labels/thin/e6304_a0.png
+./r2_units_loss_inner/images/e6304_a0.png
+./r2_units_loss_inner/labels/large/e6304_a0.png
+./r2_units_loss_svc/images/e6304_a0.png
+./r2_units_loss_svc/labels/all/e6304_a0.png
+./r2_units_loss_svc/labels/large/e6304_a0.png
+./r2_units_loss_svc/labels/thick/e6304_a0.png
+./r2_units_loss_svc/labels/thin/e6304_a0.png
+work/eyes/eye6304.pkl
+work/networks/units/e6304.json
+work/networks/units/e6304_layers.npz
+work/networks/units/e6304_nodes.parquet
+work/networks/units/e6304_segments.parquet
+work/records/net_units_6304.json

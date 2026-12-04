@@ -1,0 +1,94 @@
+{
+ "what": "each bed alone at 2 mm nasal, capillaries (not drawn, lumen under 10 um) at their lumens on a grid of 1 um",
+ "network": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/fitted/networks/6001_fovea6mm",
+ "beds": {
+  "0": {
+   "capillary_length_mm_per_mm2": 34.60540800510192,
+   "loops": 90,
+   "loop_area_mean_um2": 2841.822222222222,
+   "loop_area_median_um2": 1304.0,
+   "loop_area_cv": 1.2544450714725888,
+   "loop_elongation_median": 4.652843572785161,
+   "share_of_window_in_closed_loops": 0.255764,
+   "junction_share_four_or_more": 0.2523076923076923,
+   "length_between_junctions_um": {
+    "mean": 51.21946173461867,
+    "median": 24.75403086586047
+   },
+   "length_over_chord": {
+    "mean": 1.102689982273501,
+    "median": 1.0730666963908928
+   },
+   "free_ends_per_mm2": 88.0,
+   "lumen_um": {
+    "mean": 6.399759685749253
+   }
+  },
+  "1": {
+   "capillary_length_mm_per_mm2": 33.56446328387496,
+   "loops": 329,
+   "loop_area_mean_um2": 1505.3252279635258,
+   "loop_area_median_um2": 1136.0,
+   "loop_area_cv": 1.4300584125682376,
+   "loop_elongation_median": 1.9284475066584197,
+   "share_of_window_in_closed_loops": 0.495252,
+   "junction_share_four_or_more": 0.046742209631728045,
+   "length_between_junctions_um": {
+    "mean": 36.23177031400321,
+    "median": 29.127875681381113
+   },
+   "length_over_chord": {
+    "mean": 1.0937722513294668,
+    "median": 1.0739575658723348
+   },
+   "free_ends_per_mm2": 22.0,
+   "lumen_um": {
+    "mean": 6.856339446836282
+   }
+  },
+  "2": {
+   "capillary_length_mm_per_mm2": 25.95142791420786,
+   "loops": 113,
+   "loop_area_mean_um2": 5932.3185840707965,
+   "loop_area_median_um2": 5440.0,
+   "loop_area_cv": 0.5127229676218811,
+   "loop_elongation_median": 1.5161125534264497,
+   "share_of_window_in_closed_loops": 0.670352,
+   "junction_share_four_or_more": 0.0149812734082397,
+   "length_between_junctions_um": {
+    "mean": 61.714174422068325,
+    "median": 57.92675346024154
+   },
+   "length_over_chord": {
+    "mean": 1.121906697768799,
+    "median": 1.088806750740982
+   },
+   "free_ends_per_mm2": 12.0,
+   "lumen_um": {
+    "mean": 6.707989305913094
+   }
+  },
+  "3": {
+   "capillary_length_mm_per_mm2": 25.932324091030583,
+   "loops": 156,
+   "loop_area_mean_um2": 3626.897435897436,
+   "loop_area_median_um2": 1822.0,
+   "loop_area_cv": 1.3320632979070277,
+   "loop_elongation_median": 2.735230910926987,
+   "share_of_window_in_closed_loops": 0.565796,
+   "junction_share_four_or_more": 0.04885057471264368,
+   "length_between_junctions_um": {
+    "mean": 53.861806616812906,
+    "median": 44.54310323940162
+   },
+   "length_over_chord": {
+    "mean": 1.1053328475219164,
+    "median": 1.0801226953856677
+   },
+   "free_ends_per_mm2": 12.0,
+   "lumen_um": {
+    "mean": 6.8676369927468555
+   }
+  }
+ }
+}

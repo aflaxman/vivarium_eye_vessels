@@ -1,0 +1,27 @@
+== combined: 8 fields of 3 mm, 8 of 4 mm; counts agree with round 2's function: True
+  superficial: en face 0.903 +- 0.505 per mm2 | overlap in depth 1.5 (0 to 4) per field | in space 2.75 (1 to 6) | walls 0-2 um in space 0 +- 0 | gap in depth 5 % 0.495 +- 4.439, median 9.941 +- 8.481 um
+  intermediate: en face 0.222 +- 0.266 per mm2 | overlap in depth 0.875 (0 to 3) per field | in space 1.25 (0 to 5) | walls 0-2 um in space 0.5 +- 0.756 | gap in depth 5 % -2.698 +- 2.96, median -0.497 +- 3.806 um
+  deep: en face 0.236 +- 0.262 per mm2 | overlap in depth 2.125 (0 to 6) per field | in space 2.125 (0 to 6) | walls 0-2 um in space 0 +- 0 | gap in depth 5 % -9.037 +- 4.361, median -7.2 +- 4.96 um
+  superficial x intermediate: overlap in depth 8.875 (2 to 16) per field, in space 9.5 +- 5.555; by ring [71, 0, 0, 0, 0]
+  superficial x deep: overlap in depth 0 (0 to 0) per field, in space 0 +- 0; by ring [0, 0, 0, 0, 0]
+  intermediate x deep: overlap in depth 0 (0 to 0) per field, in space 0 +- 0; by ring [0, 0, 0, 0, 0]
+  superficial x vessel between beds: overlap in depth 16.75 (7 to 28) per field, in space 30.25 +- 7.005; by ring [4, 22, 24, 58, 26]
+  intermediate x vessel between beds: overlap in depth 33.25 (24 to 48) per field, in space 45.375 +- 9.942; by ring [20, 51, 41, 104, 50]
+  deep x vessel between beds: overlap in depth 24.875 (16 to 35) per field, in space 31.375 +- 6.022; by ring [17, 28, 26, 84, 44]
+  thickness, 1.5 mm and more from the foveal centre (the slope no longer acts)
+    superficial: allowed 44.4 +- 2.7 um | centre outside 0.244 (0.229 to 0.258) | lumen outside 0.397 +- 0.02 | farthest above 5.2 +- 0.3, below 10.1 +- 4.4 um | depth quantiles [2.8, 17.4, 32.3, 38.6, 43.8, 49.0, 51.2]
+    intermediate: allowed 31 +- 1.8 um | centre outside 0 (0 to 0) | lumen outside 0.003 +- 0.002 | farthest above 0.3 +- 0.2, below 0.3 +- 0.2 um | depth quantiles [-11.8, -10.8, -7.5, 0.4, 7.8, 10.7, 11.5]
+    deep: allowed 46.6 +- 2.7 um | centre outside 0 (0 to 0) | lumen outside 0 +- 0 | farthest above 0 +- 0, below 0 +- 0 um | depth quantiles [-5.5, -4.2, -2.4, -1.0, 0.3, 2.2, 3.5]
+    intermediate beyond the slab borders: above z_ipl_inl - 9 um 0.149 (0.093 to 0.207); below z_ipl_inl + 15.6 um 0 (0 to 0)
+  thickness, parafoveal ring 0.5 to 1.4 mm
+    superficial: allowed 50.4 +- 3 um | centre outside 0.227 (0.215 to 0.237) | lumen outside 0.364 +- 0.011 | farthest above 5.3 +- 0.3, below 10.1 +- 4.1 um | depth quantiles [2.6, 14.8, 34.8, 43.3, 50.4, 56.1, 58.1]
+    intermediate: allowed 33.9 +- 2 um | centre outside 0 (0 to 0) | lumen outside 0.005 +- 0.002 | farthest above 1.2 +- 0.4, below 1.1 +- 0.4 um | depth quantiles [-13.1, -12.0, -7.7, 0.8, 9.1, 12.8, 14.0]
+    deep: allowed 53.6 +- 3.1 um | centre outside 0 (0 to 0) | lumen outside 0 +- 0 | farthest above 0 +- 0, below 0 +- 0 um | depth quantiles [-5.6, -4.3, -2.4, -1.0, 0.3, 2.3, 3.6]
+    intermediate beyond the slab borders: above z_ipl_inl - 9 um 0.185 (0.139 to 0.263); below z_ipl_inl + 15.6 um 0.002 (0 to 0.015)
+  thickness, window of 1 x 1 mm at (2, 0)
+    superficial: allowed 42.1 +- 2.4 um | centre outside 0.244 (0.225 to 0.267) | lumen outside 0.41 +- 0.017 | farthest above 4.9 +- 0.5, below 9.4 +- 3.8 um | depth quantiles [6.7, 19.2, 30.5, 36.5, 41.4, 48.1, 51.0]
+    intermediate: allowed 29.7 +- 1.7 um | centre outside 0 (0 to 0) | lumen outside 0.003 +- 0.002 | farthest above 0.3 +- 0.2, below 0.2 +- 0.2 um | depth quantiles [-11.5, -9.9, -6.3, 0.6, 8.0, 10.8, 11.5]
+    deep: allowed 45.1 +- 2.6 um | centre outside 0 (0 to 0) | lumen outside 0 +- 0 | farthest above 0 +- 0, below 0 +- 0 um | depth quantiles [-5.6, -4.3, -2.3, -1.0, 0.3, 2.2, 3.5]
+    intermediate beyond the slab borders: above z_ipl_inl - 9 um 0.086 (0.051 to 0.144); below z_ipl_inl + 15.6 um 0 (0 to 0)
+  fill, parafoveal ring 0.5 to 1.4 mm {'superficial': 'incl 22.1 +- 1.4, >20 deg 0.374 +- 0.037, >45 deg 0.163 +- 0.014, sd about sheet 9.5 +- 0.7 um', 'intermediate': 'incl 17.1 +- 1.1, >20 deg 0.341 +- 0.014, >45 deg 0.107 +- 0.025, sd about sheet 7.3 +- 0.6 um', 'deep': 'incl 4.2 +- 0.2, >20 deg 0.003 +- 0.001, >45 deg 0 +- 0, sd about sheet 1.7 +- 0.1 um'}
+  fill, window of 1 x 1 mm at (2, 0) {'superficial': 'incl 16 +- 1.9, >20 deg 0.259 +- 0.045, >45 deg 0.089 +- 0.024, sd about sheet 6.9 +- 0.8 um', 'intermediate': 'incl 13.7 +- 1.3, >20 deg 0.299 +- 0.025, >45 deg 0.054 +- 0.02, sd about sheet 6 +- 0.5 um', 'deep': 'incl 3.6 +- 0.2, >20 deg 0.001 +- 0.001, >45 deg 0 +- 0, sd about sheet 1.5 +- 0.1 um'}

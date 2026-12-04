@@ -1,0 +1,80 @@
+[
+ {
+  "check": "sprouts 6001, smaller_in_larger: pieces of the field proper",
+  "got": 94761,
+  "want": 94761,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001, smaller_in_larger: without the same piece",
+  "got": 0,
+  "want": 0,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001, smaller_in_larger: with another lumen",
+  "got": 0,
+  "want": 0,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001, smaller_in_larger: without the same piece, by bed",
+  "got": {
+   "nerve fibre layer": 0,
+   "superficial": 0,
+   "intermediate": 0,
+   "deep": 0,
+   "connecting": 0
+  },
+  "want": {
+   "nerve fibre layer": 0,
+   "superficial": 0,
+   "intermediate": 0,
+   "deep": 0,
+   "connecting": 0
+  },
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001, larger_in_smaller: pieces of the field proper",
+  "got": 94761,
+  "want": 94761,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001, larger_in_smaller: without the same piece",
+  "got": 0,
+  "want": 0,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001, larger_in_smaller: with another lumen",
+  "got": 0,
+  "want": 0,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001, larger_in_smaller: without the same piece, by bed",
+  "got": {
+   "nerve fibre layer": 0,
+   "superficial": 0,
+   "intermediate": 0,
+   "deep": 0,
+   "connecting": 0
+  },
+  "want": {
+   "nerve fibre layer": 0,
+   "superficial": 0,
+   "intermediate": 0,
+   "deep": 0,
+   "connecting": 0
+  },
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: the verdict of the harness",
+  "got": true,
+  "want": true,
+  "pass": true
+ }
+]

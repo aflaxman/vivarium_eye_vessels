@@ -1,0 +1,38 @@
+=== 21:25:32 start (waited 60 s for the load; load 7.72 9.13 8.82): test_v_form.py angiovue_3mm eyes=6001,6002
+angiovue_3mm units_6001 as delivered v_cv0.55_l8: grain 0.105, beading of ridges 0.142, ridges over V 0.607, width 21.0, cut for 15 mm 0.414, closed at the cut 0.405 | 88 s
+angiovue_3mm units_6001 as delivered v_cv0.55_l6: grain 0.124, beading of ridges 0.143, ridges over V 0.635, width 20.9, cut for 15 mm 0.421, closed at the cut 0.399 | 103 s
+angiovue_3mm units_6001 as delivered v_cv0.6_l8: grain 0.119, beading of ridges 0.151, ridges over V 0.613, width 21.0, cut for 15 mm 0.405, closed at the cut 0.324 | 124 s
+angiovue_3mm units_6001 as delivered v_cv0.6_l6: grain 0.130, beading of ridges 0.151, ridges over V 0.634, width 20.8, cut for 15 mm 0.411, closed at the cut 0.394 | 145 s
+angiovue_3mm units_6001 probe v_cv0.55_l8: grain 0.106, beading of ridges 0.164, ridges over V 0.546, width 19.9, cut for 15 mm 0.360, closed at the cut 0.292 | 222 s
+angiovue_3mm units_6001 probe v_cv0.55_l6: grain 0.124, beading of ridges 0.160, ridges over V 0.566, width 19.8, cut for 15 mm 0.364, closed at the cut 0.219 | 242 s
+angiovue_3mm units_6001 probe v_cv0.6_l8: grain 0.118, beading of ridges 0.171, ridges over V 0.537, width 19.8, cut for 15 mm 0.350, closed at the cut 0.202 | 262 s
+angiovue_3mm units_6001 probe v_cv0.6_l6: grain 0.125, beading of ridges 0.171, ridges over V 0.563, width 19.8, cut for 15 mm 0.350, closed at the cut 0.245 | 279 s
+angiovue_3mm units_6002 as delivered v_cv0.55_l8: grain nan, beading of ridges 0.149, ridges over V 0.586, width 20.3, cut for 15 mm 0.398, closed at the cut 0.380 | 379 s
+angiovue_3mm units_6002 as delivered v_cv0.55_l6: grain nan, beading of ridges 0.150, ridges over V 0.620, width 20.4, cut for 15 mm 0.402, closed at the cut 0.421 | 398 s
+angiovue_3mm units_6002 as delivered v_cv0.6_l8: grain nan, beading of ridges 0.158, ridges over V 0.581, width 20.4, cut for 15 mm 0.384, closed at the cut 0.390 | 416 s
+angiovue_3mm units_6002 as delivered v_cv0.6_l6: grain nan, beading of ridges 0.159, ridges over V 0.616, width 20.3, cut for 15 mm 0.389, closed at the cut 0.333 | 435 s
+angiovue_3mm units_6002 probe v_cv0.55_l8: grain nan, beading of ridges 0.166, ridges over V 0.513, width 19.6, cut for 15 mm 0.353, closed at the cut 0.276 | 515 s
+angiovue_3mm units_6002 probe v_cv0.55_l6: grain 0.128, beading of ridges 0.166, ridges over V 0.549, width 19.4, cut for 15 mm 0.356, closed at the cut 0.312 | 531 s
+angiovue_3mm units_6002 probe v_cv0.6_l8: grain nan, beading of ridges 0.172, ridges over V 0.507, width 19.6, cut for 15 mm 0.342, closed at the cut 0.294 | 550 s
+angiovue_3mm units_6002 probe v_cv0.6_l6: grain nan, beading of ridges 0.171, ridges over V 0.533, width 19.5, cut for 15 mm 0.346, closed at the cut 0.242 | 568 s
+angiovue_3mm: done, 568 s
+=== 21:35:03 end, exit code 0
+=== 21:59:19 start (waited 60 s for the load; load 7.30 7.96 8.31): test_v_form.py angiovue_3mm eyes=6003,6004
+angiovue_3mm units_6003 as delivered v_cv0.55_l8: grain nan, beading of ridges 0.153, ridges over V 0.547, width 20.1, cut for 15 mm 0.396, closed at the cut 0.348 | 67 s
+angiovue_3mm units_6003 as delivered v_cv0.55_l6: grain nan, beading of ridges 0.154, ridges over V 0.589, width 20.0, cut for 15 mm 0.395, closed at the cut 0.380 | 80 s
+angiovue_3mm units_6003 as delivered v_cv0.6_l8: grain nan, beading of ridges 0.161, ridges over V 0.541, width 20.1, cut for 15 mm 0.380, closed at the cut 0.348 | 91 s
+angiovue_3mm units_6003 as delivered v_cv0.6_l6: grain nan, beading of ridges 0.162, ridges over V 0.580, width 20.0, cut for 15 mm 0.386, closed at the cut 0.326 | 101 s
+angiovue_3mm units_6003 probe v_cv0.55_l8: grain nan, beading of ridges 0.163, ridges over V 0.511, width 19.8, cut for 15 mm 0.353, closed at the cut 0.233 | 155 s
+angiovue_3mm units_6003 probe v_cv0.55_l6: grain nan, beading of ridges 0.165, ridges over V 0.533, width 19.6, cut for 15 mm 0.355, closed at the cut 0.231 | 165 s
+angiovue_3mm units_6003 probe v_cv0.6_l8: grain nan, beading of ridges 0.170, ridges over V 0.503, width 19.7, cut for 15 mm 0.342, closed at the cut 0.239 | 176 s
+angiovue_3mm units_6003 probe v_cv0.6_l6: grain nan, beading of ridges 0.172, ridges over V 0.531, width 19.6, cut for 15 mm 0.340, closed at the cut 0.198 | 188 s
+angiovue_3mm units_6004 as delivered v_cv0.55_l8: grain nan, beading of ridges 0.150, ridges over V 0.554, width 19.9, cut for 15 mm 0.380, closed at the cut 0.414 | 249 s
+angiovue_3mm units_6004 as delivered v_cv0.55_l6: grain 0.106, beading of ridges 0.152, ridges over V 0.577, width 19.8, cut for 15 mm 0.384, closed at the cut 0.391 | 261 s
+angiovue_3mm units_6004 as delivered v_cv0.6_l8: grain nan, beading of ridges 0.160, ridges over V 0.545, width 19.9, cut for 15 mm 0.371, closed at the cut 0.350 | 272 s
+angiovue_3mm units_6004 as delivered v_cv0.6_l6: grain 0.114, beading of ridges 0.163, ridges over V 0.568, width 19.8, cut for 15 mm 0.370, closed at the cut 0.394 | 285 s
+angiovue_3mm units_6004 probe v_cv0.55_l8: grain 0.093, beading of ridges 0.162, ridges over V 0.502, width 19.4, cut for 15 mm 0.346, closed at the cut 0.259 | 326 s
+angiovue_3mm units_6004 probe v_cv0.55_l6: grain 0.106, beading of ridges 0.166, ridges over V 0.525, width 19.4, cut for 15 mm 0.345, closed at the cut 0.274 | 333 s
+angiovue_3mm units_6004 probe v_cv0.6_l8: grain 0.111, beading of ridges 0.167, ridges over V 0.497, width 19.5, cut for 15 mm 0.333, closed at the cut 0.271 | 341 s
+angiovue_3mm units_6004 probe v_cv0.6_l6: grain 0.106, beading of ridges 0.173, ridges over V 0.517, width 19.3, cut for 15 mm 0.336, closed at the cut 0.290 | 349 s
+angiovue_3mm: done, 349 s
+=== 22:05:10 end, exit code 0

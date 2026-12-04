@@ -1,0 +1,113 @@
+built 21 cells, 13.2 s
+25 pictures 34 s
+50 pictures 48 s
+75 pictures 58 s
+100 pictures 68 s
+125 pictures 77 s
+150 pictures 87 s
+175 pictures 96 s
+200 pictures 105 s
+{
+ "device": "angiovue_3mm",
+ "pictures": 200,
+ "strip_rates": [
+  0.4,
+  0.3
+ ],
+ "V_grey": 194.0,
+ "per_picture": {
+  "rows": {
+   "bright": 0.085,
+   "dark": 0.02,
+   "breaks": 0.44,
+   "events": 0.525
+  },
+  "cols": {
+   "bright": 0.095,
+   "dark": 0.01,
+   "breaks": 0.315,
+   "events": 0.41
+  }
+ },
+ "breaks_per_picture_histogram": {
+  "rows": {
+   "0": 138,
+   "1": 41,
+   "2": 18,
+   "3": 1,
+   "4": 2
+  },
+  "cols": {
+   "0": 156,
+   "1": 28,
+   "2": 13,
+   "3": 3
+  }
+ },
+ "without_motion_per_picture": {
+  "rows": {
+   "bright": 0.0,
+   "dark": 0.0,
+   "breaks": 0.0,
+   "events": 0.0
+  },
+  "cols": {
+   "bright": 0.025,
+   "dark": 0.0,
+   "breaks": 0.0,
+   "events": 0.025
+  }
+ },
+ "planted": {
+  "cols / break / 2px+": 26,
+  "cols / break / under 2px": 28,
+  "cols / bright / 2px+": 9,
+  "cols / bright / under 2px": 5,
+  "cols / strip / 2px+": 28,
+  "cols / strip / under 2px": 31,
+  "rows / break / 2px+": 38,
+  "rows / break / under 2px": 19,
+  "rows / bright / 2px+": 11,
+  "rows / bright / under 2px": 6,
+  "rows / strip / 2px+": 39,
+  "rows / strip / under 2px": 43
+ },
+ "found": {
+  "cols / break / 2px+ / both": 0,
+  "cols / break / 2px+ / end": 0,
+  "cols / break / 2px+ / start": 1,
+  "cols / break / under 2px / both": 0,
+  "cols / break / under 2px / end": 0,
+  "cols / break / under 2px / start": 0,
+  "cols / bright / 2px+ / both": 0,
+  "cols / bright / 2px+ / bright line": 9,
+  "cols / bright / 2px+ / end": 0,
+  "cols / bright / 2px+ / start": 9,
+  "cols / bright / under 2px / both": 0,
+  "cols / bright / under 2px / bright line": 5,
+  "cols / bright / under 2px / end": 0,
+  "cols / bright / under 2px / start": 5,
+  "cols / strip / 2px+ / end": 20,
+  "cols / strip / 2px+ / start": 20,
+  "cols / strip / under 2px / end": 11,
+  "cols / strip / under 2px / start": 11,
+  "rows / break / 2px+ / both": 0,
+  "rows / break / 2px+ / end": 3,
+  "rows / break / 2px+ / start": 2,
+  "rows / break / under 2px / both": 0,
+  "rows / break / under 2px / end": 0,
+  "rows / break / under 2px / start": 1,
+  "rows / bright / 2px+ / both": 0,
+  "rows / bright / 2px+ / bright line": 11,
+  "rows / bright / 2px+ / end": 0,
+  "rows / bright / 2px+ / start": 11,
+  "rows / bright / under 2px / both": 0,
+  "rows / bright / under 2px / bright line": 6,
+  "rows / bright / under 2px / end": 0,
+  "rows / bright / under 2px / start": 6,
+  "rows / strip / 2px+ / end": 28,
+  "rows / strip / 2px+ / start": 24,
+  "rows / strip / under 2px / end": 20,
+  "rows / strip / under 2px / start": 10
+ }
+}

@@ -1,0 +1,157 @@
+====================================================================================================
+mesh fovea3_2001 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/mesh/networks/2001_fovea3
+ nodes (123325, 4) ['x', 'y', 'depth', 'pressure'] index int64 0 123324 unique True
+ segments (128668, 10) {'a': 'int64', 'b': 'int64', 'radius': 'float64', 'kind': 'int8', 'bed': 'int8', 'role': 'int8', 'strand': 'int64', 'path': 'int64', 'flow': 'float64', 'speed': 'float64'}
+ x -1.949 1.941 y -1.938 1.927 depth mm 0.0102 0.1725
+kind     1     2      3
+bed                    
+0       18    61   3580
+1     2064  4479  43885
+2      661  1985  33473
+3      510  1970  34899
+4      403   196    484
+ lumen um by bed/kind (median, min, max):
+          median    min    max
+bed kind                      
+0   1       8.37   7.52   8.37
+    2       9.00   5.91  11.69
+    3       6.45   4.20  11.40
+1   1      12.48   5.27  76.76
+    2       9.50   5.25  67.89
+    3       6.52   4.20  11.87
+2   1       8.66   5.60  13.09
+    2       8.72   5.29  15.67
+    3       6.58   4.20  13.45
+3   1       8.45   5.26  14.15
+    2       9.45   5.48  15.37
+    3       6.55   4.20  13.29
+4   1       8.93   8.37   8.93
+    2      10.05  10.05  17.86
+    3       6.50   6.50   6.50
+ flow: finite 0.998 {(0, 1): 1.0, (0, 2): 1.0, (0, 3): 0.98, (1, 1): 1.0, (1, 2): 1.0, (1, 3): 1.0, (2, 1): 1.0, (2, 2): 1.0, (2, 3): 1.0, (3, 1): 1.0, (3, 2): 1.0, (3, 3): 1.0, (4, 1): 1.0, (4, 2): 1.0, (4, 3): 1.0}
+ speed: finite 0.998 {(0, 1): 1.0, (0, 2): 1.0, (0, 3): 0.98, (1, 1): 1.0, (1, 2): 1.0, (1, 3): 1.0, (2, 1): 1.0, (2, 2): 1.0, (2, 3): 1.0, (3, 1): 1.0, (3, 2): 1.0, (3, 3): 1.0, (4, 1): 1.0, (4, 2): 1.0, (4, 3): 1.0}
+ extra node columns: ['pressure']
+ extra segment columns: ['role', 'strand', 'path']
+    role {0: 2581, 2: 115837, 3: 1997, 4: 5200, 5: 207, 6: 114, 7: 82, 8: 196, 9: 484, 10: 1970}
+    strand {'count': 128668.0, 'mean': 12399.7324, 'std': 6729.4163, 'min': -1.0, '25%': 6635.75, '50%': 13524.0, '75%': 18028.0, 'max': 23111.0}
+    path {'count': 128668.0, 'mean': 25.3051, 'std': 411.0496, 'min': -1.0, '25%': -1.0, '50%': -1.0, '75%': -1.0, 'max': 10049.0}
+ meta keys: ['what', 'seed', 'field', 'anat', 'avascular_zone_outline_deg_mm', 'engine_zone_outline_deg_mm', 'layers', 'roles', 'perfusion_mm3_per_s_per_mm2_demand', 'crossings', 'wiring', 'flow', 'parameters', 'counts', 'seconds', 'peak_memory_mb']
+    what = design 'mesh': planar meshes fixed in the tissue, tied to the trees of the growth state
+    seed = 2001
+    field = {centre: [0.0, 0.0], side: 3.0, margin: 0.4}
+    anat = {disc: [4.757770947236729, 0.1814930186815863], disc_radius: 0.9788795013909256, fovea: [0.0, 0.0], cup_radius: 0.4587786052517082, eye: {caliber: 1.1162780704588713, vein_to_artery: 1.044424040301056, faz_radius: 0.37560789254629684, faz_oval: 0.0771346860281898, h_macula: 0.1255194852970722, couple_reach: 3.711052234954714, cup_rel: 0.4686773035902917, vessel_origin_nasal_rel: 0.06034021826147894, rim_vessels_planned: 26.0}}
+    avascular_zone_outline_deg_mm = [list of 180: [0.0, 0.24936179457571844] ...]
+    engine_zone_outline_deg_mm = [list of 180: [0.0, 0.3534872104172352] ...]
+    layers = {traits: {faz_radius_cap: 0.26496646945612223, t_crit: 65.25297629990673, thickness: 1.0194282931377023, nfl: 1.1054414445758898, density: 0.917048551342146, density_svp: 1.0712494902255225, density_icp: 0.9123454627363797, density_dcp: 0.9890818049747793, lumen: 0.9789304015560316, cfz: 1.2486442612519941, vortex: 0.9410489386595166, icp_reach: 1.024343336126535, central: 14.505204892183727, outer: 0.9085768549753345}, pit_width_factor: 0.850847789222147, faz: {radius: 0.37560789254629684, oval: 0.0771346860281898, axis: 0.757242146845147, lobes: [[0.0441805306998124, 4.600940828711362], [0.062261505325941775, 3.4992906316320984]]}}
+    roles = [list of 11: tree ...]
+    perfusion_mm3_per_s_per_mm2_demand = 0.001322231980300636
+    crossings = {places: 176, artery_on_top: 138}
+    wiring = {svp_feeds: 212, svp_drains: 220, rpc_feeds: 58, rpc_drains: 63, rpc_sheet_links: 0, rpc_svp_links: 103, icp_dives: 347, collecting_venules: 79, collecting_xy: [list of 79: [-1.264751474929029, -2.0358578656156605] ...], icp_venules: 92, dcp_feeders_from_icp: 313, dcp_feeders_from_svp: 2, svp_icp_links: 740, svp_cross_strands_removed_share: 0.061123479455197985, icp_cross_strands_removed_share: 0.05224241450481024, dcp_cross_strands_removed_share: 0.08603180032608965, rpc0_cross_strands_removed_share: 0.0, rpc1_cross_strands_removed_share: 0.0}
+    flow = {nodes_solved: 121979, pieces: 1113, arterial_inflow_mm3_per_s: 0.03975740257284481, arterial_inflow_not_delivered_share: 0.0, venous_outflow_mm3_per_s: -0.03975740257284812, largest_residual_over_inflow: 1.9010774587154143e-13, segments_not_solved: 1493, demand_mm2: 30.06840188800001, demand_without_a_port_in_reach_share: 0.0}
+    parameters = {network: {margin: 0.4, halo: 0.5, min_density: 4.0, max_radius: 0.22, total_flow_ul_min: 44.0, capillary_um: [6.5, 0.18, 4.2, 9.5], cfz_um: [44.0, 14.0, 18.0], cfz_from_faz: 0.12, vein_gap_um: 3.0, big_vein_um: 40.0, density_noise: [0.16, [0.25, 0.4, 0.7]], svp: {kappa, stars, pair, wobble, c, absorb, ring_kappa, ring_width, of_layer, rounds, ring_void}, icp: {kappa, stars, pair, wobble, c, rounds}, dcp: {kappa, stars, pair, wobble, c, rounds}, rpc: {kappa, stars, pair, wobble, c, cell, cfz_share}, icp_only: 0.21, dive_share: 0.4, venous_patterns: [list of 7: [[1, 0, 0], 0.33] ...], venule_share: 0.3, vortex_min: 0.2, feeder_radius: 0.15, feeder_clear: 0.12, link_radius: 0.09, port_separation: 0.18, port_spacing: 0.035, cross: {svp, icp, dcp, rpc}, port_reach: 0.11, port_levels: 2, stub_longest: 0.065, vortex_along: 0.4, rpc_port_share: 1.0, rpc_riser_radius: 0.12, connector_um: {a1, v1, dive, icp_venule, collecting, feeder}, collecting_tree: [0.25, 0.1, 0.25, 2.3, 1.3], draining_tree: [0.15, 0.08, 0.25, 1.6, 1.25], feeding_tree: [0.12, 0.08, 0.25, 1.5, 1.25], haematocrit: 0.4, plasma_cp: 1.2, venous_mmhg: 17.0, supply_reach: 0.4}, layers: {gamma: 1.7, gcl: [90.0, 0.823, 1.821, 2.108, 0.062], ipl: [44.09, 0.412, 1.716, 8.0, 0.628], inl: [43.84, 0.386, 6.527, 1.259, 0.0], opl: [38.9, 0.684, 1.859, 8.0, 0.598], stretch_h: 0.112, stretch_nasal: 0.034, onl: [44.0, 22.0, 3.5, 60.0, 0.28, 1.5], pr: [80.0, 9.0, 0.5], central_per_log_width: 70.0, shape_fade: 0.7, nf
+    counts = {nodes: 123325, segments: 128668}
+    seconds = {eye: 0.02, trees: 0.06, meshes: 8.04, wiring: 1.07, crop: 0.11, flow: 0.28, network: 9.58, eye_from_cache: 0.01}
+    peak_memory_mb = 329.5
+====================================================================================================
+units fovea3_2001 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/units/networks/2001_fovea3mm
+ nodes (166318, 4) ['x', 'y', 'depth', 'pressure'] index int64 0 166317 unique True
+ segments (173998, 10) {'a': 'int64', 'b': 'int64', 'radius': 'float64', 'kind': 'int8', 'bed': 'int8', 'flow': 'float64', 'speed': 'float64', 'role': 'int8', 'unit': 'int32', 'link': 'int32'}
+ x -2.348 2.491 y -2.351 2.347 depth mm 0.01 0.1603
+kind      1      2      3
+bed                      
+0       359    131  20414
+1     10389  10129  39109
+2      4728   2432  37433
+3      3932   3474  34529
+4      2869    889   3181
+ lumen um by bed/kind (median, min, max):
+          median   min    max
+bed kind                     
+0   1       7.96  7.96   7.96
+    2       7.96  7.96   7.96
+    3       5.70  4.24   8.80
+1   1      15.37  7.96  77.81
+    2      16.05  7.96  68.44
+    3       6.06  4.24  12.65
+2   1       7.96  7.96  17.61
+    2       8.65  7.96  17.20
+    3       6.05  4.24  11.62
+3   1       7.96  7.96  12.64
+    2       8.83  7.96  17.61
+    3       5.87  4.24  11.10
+4   1       9.87  7.96  17.61
+    2      15.90  8.99  17.61
+    3       6.04  4.24  14.59
+ flow: finite 1.000 {(0, 1): 1.0, (0, 2): 1.0, (0, 3): 1.0, (1, 1): 1.0, (1, 2): 1.0, (1, 3): 1.0, (2, 1): 1.0, (2, 2): 1.0, (2, 3): 1.0, (3, 1): 1.0, (3, 2): 1.0, (3, 3): 1.0, (4, 1): 1.0, (4, 2): 1.0, (4, 3): 1.0}
+ speed: finite 1.000 {(0, 1): 1.0, (0, 2): 1.0, (0, 3): 1.0, (1, 1): 1.0, (1, 2): 1.0, (1, 3): 1.0, (2, 1): 1.0, (2, 2): 1.0, (2, 3): 1.0, (3, 1): 1.0, (3, 2): 1.0, (3, 3): 1.0, (4, 1): 1.0, (4, 2): 1.0, (4, 3): 1.0}
+ extra node columns: ['pressure']
+ extra segment columns: ['role', 'unit', 'link']
+    role {0: 15065, 1: 11907, 2: 7849, 3: 110139, 4: 249, 5: 753, 6: 2869, 7: 889, 8: 3181, 9: 20414, 10: 683}
+    unit {'count': 173998.0, 'mean': 86.3486, 'std': 380.245, 'min': -1.0, '25%': -1.0, '50%': -1.0, '75%': -1.0, 'max': 2763.0}
+    link {'count': 173998.0, 'mean': 24767.9945, 'std': 8609.7824, 'min': 0.0, '25%': 19069.0, '50%': 24990.0, '75%': 30800.0, 'max': 42753.0}
+ meta keys: ['what', 'seed', 'field', 'anat', 'traits', 'avascular_zone_outline_mm', 'avascular_zone_outline_deg_mm', 'roles', 'columns', 'units', 'crossings', 'seconds', 'peak_memory_mb', 'unsolved_units']
+    what = design 'units': drawn trees with depth, feeding and draining units, four capillary beds
+    seed = 2001
+    field = {centre: [0.0, 0.0], side: 3.0, margin: 0.6}
+    anat = {disc: [4.757770947236729, 0.1814930186815863], disc_radius: 0.9788795013909256, fovea: [0.0, 0.0], cup_radius: 0.4587786052517082, eye: {caliber: 1.1162780704588713, vein_to_artery: 1.044424040301056, faz_radius: 0.37560789254629684, faz_oval: 0.0771346860281898, h_macula: 0.1255194852970722, couple_reach: 3.711052234954714, cup_rel: 0.4686773035902917, vessel_origin_nasal_rel: 0.06034021826147894, rim_vessels_planned: 26.0}}
+    traits = {seed: 2001, disc: [4.757770947236729, 0.1814930186815863], disc_radius: 0.9788795013909256, engine_faz: {radius: 0.37560789254629684, oval: 0.0771346860281898, axis: 0.757242146845147, lobes: [[0.0441805306998124, 4.600940828711362], [0.062261505325941775, 3.4992906316320984]]}, pit_width: 1.0302696178875554, t_crit: 73.54728948597455, pit_floor: 16.356259297585293, outer_centre: 213.32896566067365, layer_scale: 0.9213187039803669, nfl_scale: 0.9508821653268783, hump_shift: [13.260214265437194, -6.783145290361884], density: 0.9720101350102056, density_bed: [0.9684351992785839, 1.0513932037928961, 1.0882922055958666, 0.992739646820653], lumen_um: 6.522160367438552, free_zone_um: 27.503835867082817, blood_flow_ul_min: 52.686725680496885, vortex_bias: -1.751293993014084, outline_phase: 0.8529709916661307}
+    avascular_zone_outline_mm = [list of 58: [0.29785981055336636, 0.027601746434311413] ...]
+    avascular_zone_outline_deg_mm = [list of 58: [5.294302706893224, 0.29913596097612755] ...]
+    roles = [list of 11: drawn vessel ...]
+    columns = {nodes: x, y, depth (mm); pressure (mmHg above the draining venules, graph nodes only), segments: a, b, radius (mm), kind, bed, flow (mm^3/s, positive from a to b), speed (mm/s), role (ind...}
+    units = [list of 246: {index: 19, vessel: 1, pattern: I, x: -1.8686245570134865, y: -0.49417480401735536, flow_mm3_s: 0.0003839236369363267, arterial_pressure_mmhg: 28.652207514422333} ...]
+    crossings = [list of 164: {x: 0.22003339559877597, y: 0.6693167829008516, artery_on_top: False} ...]
+    seconds = {geometry: 1.7, courses: 0.3, flow: 0.22}
+    peak_memory_mb = 240.3
+    unsolved_units = []
+====================================================================================================
+growth fovea3_2001 /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/growth/networks/2001_fovea3
+ nodes (67013, 5) ['x', 'y', 'depth', 'pressure', 'tree_node'] index int64 0 67012 unique True
+ segments (72903, 11) {'a': 'int64', 'b': 'int64', 'radius': 'float64', 'kind': 'int64', 'bed': 'int64', 'flow': 'float64', 'speed': 'float64', 'role': 'int64', 'edge': 'int64', 'arterial_side': 'float64', 'exact': 'bool'}
+ x -1.957 1.986 y -1.938 2.012 depth mm 0.0107 0.2164
+kind     1     2      3
+bed                    
+0        3     0   9745
+1     2508  2084  21362
+2     1037   595  18240
+3      584   781  15817
+4        0   147      0
+ lumen um by bed/kind (median, min, max):
+          median    min    max
+bed kind                      
+0   1       8.30   8.30   8.51
+    3       6.72   4.51  10.38
+1   1      11.79   8.02  76.76
+    2      14.29   8.02  67.89
+    3       6.75   4.21  11.16
+2   1       8.48   6.50  12.77
+    2       9.74   8.02  15.04
+    3       6.77   4.35  11.02
+3   1       8.56   6.50  11.85
+    2       9.56   7.00  14.45
+    3       6.76   4.08  12.11
+4   2      14.29  12.00  23.91
+ flow: finite 1.000 {(0, 1): 1.0, (0, 3): 1.0, (1, 1): 1.0, (1, 2): 1.0, (1, 3): 1.0, (2, 1): 1.0, (2, 2): 1.0, (2, 3): 1.0, (3, 1): 1.0, (3, 2): 1.0, (3, 3): 1.0, (4, 2): 1.0}
+ speed: finite 1.000 {(0, 1): 1.0, (0, 3): 1.0, (1, 1): 1.0, (1, 2): 1.0, (1, 3): 1.0, (2, 1): 1.0, (2, 2): 1.0, (2, 3): 1.0, (3, 1): 1.0, (3, 2): 1.0, (3, 3): 1.0, (4, 2): 1.0}
+ extra node columns: ['pressure', 'tree_node']
+ extra segment columns: ['role', 'edge', 'arterial_side', 'exact']
+    role {0: 2581, 1: 443, 2: 9155, 3: 56194, 4: 164, 5: 667, 6: 525, 7: 1474, 8: 884, 9: 235, 10: 147, 11: 434}
+    edge {'count': 72903.0, 'mean': 36410.9981, 'std': 20114.7574, 'min': 0.0, '25%': 20661.5, '50%': 34296.0, '75%': 47727.0, 'max': 89690.0}
+    arterial_side {'count': 72903.0, 'mean': 0.5861, 'std': 0.2861, 'min': 0.0, '25%': 0.3824, '50%': 0.6267, '75%': 0.8169, 'max': 1.0}
+    exact {True: 72903}
+ meta keys: ['what', 'seed', 'field', 'made_this_far_beyond_the_field_mm', 'anat', 'avascular_zone_outline_deg_mm', 'layer_traits', 'bed_traits', 'flow_per_demand_mm3_s_per_mm2', 'roles', 'feeding_pathways', 'draining_pathways', 'collecting_venules', 'crossings', 'notes', 'timing_s', 'cost']
+    what = capillary beds grown on the trees of the eye (design 'growth', prototype)
+    seed = 2001
+    field = {centre: [0.0, 0.0], side: 3.0, margin: 0.4}
+    made_this_far_beyond_the_field_mm = 1.5499999999999998
+    anat = {disc: [4.757770947236729, 0.1814930186815863], disc_radius: 0.9788795013909256, fovea: [0.0, 0.0], cup_radius: 0.4587786052517082, eye: {caliber: 1.1162780704588713, vein_to_artery: 1.044424040301056, faz_radius: 0.37560789254629684, faz_oval: 0.0771346860281898, h_macula: 0.1255194852970722, couple_reach: 3.711052234954714, cup_rel: 0.4686773035902917, vessel_origin_nasal_rel: 0.06034021826147894, rim_vessels_planned: 26.0}}
+    avascular_zone_outline_deg_mm = [list of 180: [0.0, 0.2641249349852893] ...]
+    layer_traits = {zone_ratio: 0.8277365527952943, edge_inner_um: 61.65030856166541, inner_factor: 1.0058408901567713, outer_centre_um: 248.08999798116943, nfl_factor: 1.1330969884481126, pit_power: 1.7690242590971512, outline_lobes: 0.8583418518069349}
+    bed_traits = {density: 0.8224196734715672, free_zone_um: 25.472161749354296, pathways: 32.20460254839552, lumen_um: 6.697668422753228, total_flow: 0.6262055030804875}
+    flow_per_demand_mm3_s_per_mm2 = 0.0011290758305635487
+    roles = {0: arteriole or venule of the node table, 1: feeding sprout from an arteriole into the superficial bed, 2: radial capillary of the nerve fibre layer, 3: capillary of a bed, 4: terminal ring of the fovea, 5: capillary joining a venule, 6: arteriole diving straight to the intermediate bed, 7: capillary linking two beds, 8: terminal arteriole from the intermediate to the deep bed, 9: venule of the intermediate bed, 10: collecting venule of the deep bed, 11: venule of the deep bed converging on its collecting venule}
+    feeding_pathways = [list of 286: {x: 0.20989825962960254, y: 0.6593781680389357, tree_node: 19, pathway: -20, first_bed: icp, flow_mm3_s: 0.00027378633738235625, lumen_um: 40.08415215163869} ...]
+    draining_pathways = [list of 188: {x: -1.2454887175947098, y: 0.7875951438111581, tree_node: 29849, beds: svp+icp, lumen_um: 19.11473421723386} ...]
+    collecting_venules = [list of 73: {x: 0.7083849735837063, y: -1.1405796624253839, hub: 37794, tree_node: 29864, lumen_um: 22.84495398009271, vein_um: 37.55501119352097, pattern: icp+dcp} ...]
+    crossings = [list of 111: {x: 0.22003339559877597, y: 0.6693167829008516, artery_on_top: True, artery_um: 40.08415215163869, vein_um: 19.11473421723386} ...]
+    notes = {primitive_nodes: {svp: 11722, icp: 9442, dcp: 8473}, ring_edges: {svp: 72, icp: 88, dcp: 96}, rad

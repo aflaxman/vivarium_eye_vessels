@@ -1,0 +1,200 @@
+[
+ {
+  "name": "mesh_physics_svc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/sets/mesh_physics_svc",
+  "capillaries": "design mesh (prototype, default parameters)",
+  "instrument": "physics (thin volume), AngioVue 3 mm",
+  "slab": "superficial (svc)",
+  "n_images": 128,
+  "n_eyes": 32,
+  "label_fractions": "all 0.551 (Giarratano 0.39); large 0.057 (OCTA-500 0.068); thick or thin 0.220 (ROSE-1 superficial 0.185); thick alone 0.113, thin lines alone 0.148",
+  "check_only": "set mesh_physics_svc: 128 images, 9.87 um per pixel, device optovue_rtvue_xr, slab svc, label policies ['all', 'large', 'thick_thin', 'thin', 'thick'] | giarratano: label policy all | rose1_svc: label policy thick_thin | rose1_dvc: label policy thin; WARNING slab of the set is svc, of the test set dvc | octa500_3m: label policy large; WARNING slab of the set is svc, of the test set inner_retina | mode: TEST (real test parts; records in runs/); seeds [0]; 2000 steps per training"
+ },
+ {
+  "name": "mesh_physics_dvc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/sets/mesh_physics_dvc",
+  "capillaries": "design mesh (prototype, default parameters)",
+  "instrument": "physics (thin volume), AngioVue 3 mm",
+  "slab": "deep complex (dvc)",
+  "n_images": 128,
+  "n_eyes": 32,
+  "label_fractions": "thin grown by one pixel 0.076 (ROSE-1 deep 0.033); lines 0.0291 (0.0087)",
+  "check_only": "set mesh_physics_dvc: 128 images, 9.87 um per pixel, device optovue_rtvue_xr, slab dvc, label policies ['thin'] | giarratano: skipped, the set has no label of policy 'all' (folders ['all']) | rose1_svc: skipped, the set has no label of policy 'thick_thin' (folders ['thick', 'thin']) | rose1_dvc: label policy thin | octa500_3m: skipped, the set has no label of policy 'large' (folders ['large']) | mode: TEST (real test parts; records in runs/); seeds [0]; 2000 steps per training"
+ },
+ {
+  "name": "mesh_export_svc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/sets/mesh_export_svc",
+  "capillaries": "design mesh (prototype, default parameters)",
+  "instrument": "export (picture plane), AngioVue 3 mm",
+  "slab": "superficial (svc)",
+  "n_images": 128,
+  "n_eyes": 32,
+  "label_fractions": "all 0.598 (Giarratano 0.39); large 0.057 (OCTA-500 0.068); thick or thin 0.314 (ROSE-1 superficial 0.185); thick alone 0.224, thin lines alone 0.178",
+  "check_only": "set mesh_export_svc: 128 images, 9.87 um per pixel, device optovue_rtvue_xr, slab svc, label policies ['all', 'large', 'thick_thin', 'thin', 'thick'] | giarratano: label policy all | rose1_svc: label policy thick_thin | rose1_dvc: label policy thin; WARNING slab of the set is svc, of the test set dvc | octa500_3m: label policy large; WARNING slab of the set is svc, of the test set inner_retina | mode: TEST (real test parts; records in runs/); seeds [0]; 2000 steps per training"
+ },
+ {
+  "name": "mesh_export_dvc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/sets/mesh_export_dvc",
+  "capillaries": "design mesh (prototype, default parameters)",
+  "instrument": "export (picture plane), AngioVue 3 mm",
+  "slab": "deep complex (dvc)",
+  "n_images": 128,
+  "n_eyes": 32,
+  "label_fractions": "thin grown by one pixel 0.076 (ROSE-1 deep 0.033); lines 0.0291 (0.0087)",
+  "check_only": "set mesh_export_dvc: 128 images, 9.87 um per pixel, device optovue_rtvue_xr, slab dvc, label policies ['thin'] | giarratano: skipped, the set has no label of policy 'all' (folders ['all']) | rose1_svc: skipped, the set has no label of policy 'thick_thin' (folders ['thick', 'thin']) | rose1_dvc: label policy thin | octa500_3m: skipped, the set has no label of policy 'large' (folders ['large']) | mode: TEST (real test parts; records in runs/); seeds [0]; 2000 steps per training"
+ },
+ {
+  "name": "units_physics_svc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/sets/units_physics_svc",
+  "capillaries": "design units (prototype, default parameters)",
+  "instrument": "physics (thin volume), AngioVue 3 mm",
+  "slab": "superficial (svc)",
+  "n_images": 128,
+  "n_eyes": 32,
+  "label_fractions": "all 0.542 (Giarratano 0.39); large 0.058 (OCTA-500 0.068); thick or thin 0.219 (ROSE-1 superficial 0.185); thick alone 0.130, thin lines alone 0.137",
+  "check_only": "set units_physics_svc: 128 images, 9.87 um per pixel, device optovue_rtvue_xr, slab svc, label policies ['all', 'large', 'thick_thin', 'thin', 'thick'] | giarratano: label policy all | rose1_svc: label policy thick_thin | rose1_dvc: label policy thin; WARNING slab of the set is svc, of the test set dvc | octa500_3m: label policy large; WARNING slab of the set is svc, of the test set inner_retina | mode: TEST (real test parts; records in runs/); seeds [0]; 2000 steps per training"
+ },
+ {
+  "name": "units_physics_dvc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/sets/units_physics_dvc",
+  "capillaries": "design units (prototype, default parameters)",
+  "instrument": "physics (thin volume), AngioVue 3 mm",
+  "slab": "deep complex (dvc)",
+  "n_images": 128,
+  "n_eyes": 32,
+  "label_fractions": "thin grown by one pixel 0.060 (ROSE-1 deep 0.033); lines 0.0238 (0.0087)",
+  "check_only": "set units_physics_dvc: 128 images, 9.87 um per pixel, device optovue_rtvue_xr, slab dvc, label policies ['thin'] | giarratano: skipped, the set has no label of policy 'all' (folders ['all']) | rose1_svc: skipped, the set has no label of policy 'thick_thin' (folders ['thick', 'thin']) | rose1_dvc: label policy thin | octa500_3m: skipped, the set has no label of policy 'large' (folders ['large']) | mode: TEST (real test parts; records in runs/); seeds [0]; 2000 steps per training"
+ },
+ {
+  "name": "units_export_svc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/sets/units_export_svc",
+  "capillaries": "design units (prototype, default parameters)",
+  "instrument": "export (picture plane), AngioVue 3 mm",
+  "slab": "superficial (svc)",
+  "n_images": 128,
+  "n_eyes": 32,
+  "label_fractions": "all 0.573 (Giarratano 0.39); large 0.058 (OCTA-500 0.068); thick or thin 0.320 (ROSE-1 superficial 0.185); thick alone 0.240, thin lines alone 0.176",
+  "check_only": "set units_export_svc: 128 images, 9.87 um per pixel, device optovue_rtvue_xr, slab svc, label policies ['all', 'large', 'thick_thin', 'thin', 'thick'] | giarratano: label policy all | rose1_svc: label policy thick_thin | rose1_dvc: label policy thin; WARNING slab of the set is svc, of the test set dvc | octa500_3m: label policy large; WARNING slab of the set is svc, of the test set inner_retina | mode: TEST (real test parts; records in runs/); seeds [0]; 2000 steps per training"
+ },
+ {
+  "name": "units_export_dvc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/sets/units_export_dvc",
+  "capillaries": "design units (prototype, default parameters)",
+  "instrument": "export (picture plane), AngioVue 3 mm",
+  "slab": "deep complex (dvc)",
+  "n_images": 128,
+  "n_eyes": 32,
+  "label_fractions": "thin grown by one pixel 0.060 (ROSE-1 deep 0.033); lines 0.0238 (0.0087)",
+  "check_only": "set units_export_dvc: 128 images, 9.87 um per pixel, device optovue_rtvue_xr, slab dvc, label policies ['thin'] | giarratano: skipped, the set has no label of policy 'all' (folders ['all']) | rose1_svc: skipped, the set has no label of policy 'thick_thin' (folders ['thick', 'thin']) | rose1_dvc: label policy thin | octa500_3m: skipped, the set has no label of policy 'large' (folders ['large']) | mode: TEST (real test parts; records in runs/); seeds [0]; 2000 steps per training"
+ },
+ {
+  "name": "growth_physics_svc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/sets/growth_physics_svc",
+  "capillaries": "design growth (prototype, default parameters)",
+  "instrument": "physics (thin volume), AngioVue 3 mm",
+  "slab": "superficial (svc)",
+  "n_images": 128,
+  "n_eyes": 32,
+  "label_fractions": "all 0.547 (Giarratano 0.39); large 0.057 (OCTA-500 0.068); thick or thin 0.181 (ROSE-1 superficial 0.185); thick alone 0.116, thin lines alone 0.107",
+  "check_only": "set growth_physics_svc: 128 images, 9.87 um per pixel, device optovue_rtvue_xr, slab svc, label policies ['all', 'large', 'thick_thin', 'thin', 'thick'] | giarratano: label policy all | rose1_svc: label policy thick_thin | rose1_dvc: label policy thin; WARNING slab of the set is svc, of the test set dvc | octa500_3m: label policy large; WARNING slab of the set is svc, of the test set inner_retina | mode: TEST (real test parts; records in runs/); seeds [0]; 2000 steps per training"
+ },
+ {
+  "name": "growth_physics_dvc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/sets/growth_physics_dvc",
+  "capillaries": "design growth (prototype, default parameters)",
+  "instrument": "physics (thin volume), AngioVue 3 mm",
+  "slab": "deep complex (dvc)",
+  "n_images": 128,
+  "n_eyes": 32,
+  "label_fractions": "thin grown by one pixel 0.077 (ROSE-1 deep 0.033); lines 0.0299 (0.0087)",
+  "check_only": "set growth_physics_dvc: 128 images, 9.87 um per pixel, device optovue_rtvue_xr, slab dvc, label policies ['thin'] | giarratano: skipped, the set has no label of policy 'all' (folders ['all']) | rose1_svc: skipped, the set has no label of policy 'thick_thin' (folders ['thick', 'thin']) | rose1_dvc: label policy thin | octa500_3m: skipped, the set has no label of policy 'large' (folders ['large']) | mode: TEST (real test parts; records in runs/); seeds [0]; 2000 steps per training"
+ },
+ {
+  "name": "growth_export_svc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/sets/growth_export_svc",
+  "capillaries": "design growth (prototype, default parameters)",
+  "instrument": "export (picture plane), AngioVue 3 mm",
+  "slab": "superficial (svc)",
+  "n_images": 128,
+  "n_eyes": 32,
+  "label_fractions": "all 0.603 (Giarratano 0.39); large 0.057 (OCTA-500 0.068); thick or thin 0.288 (ROSE-1 superficial 0.185); thick alone 0.216, thin lines alone 0.159",
+  "check_only": "set growth_export_svc: 128 images, 9.87 um per pixel, device optovue_rtvue_xr, slab svc, label policies ['all', 'large', 'thick_thin', 'thin', 'thick'] | giarratano: label policy all | rose1_svc: label policy thick_thin | rose1_dvc: label policy thin; WARNING slab of the set is svc, of the test set dvc | octa500_3m: label policy large; WARNING slab of the set is svc, of the test set inner_retina | mode: TEST (real test parts; records in runs/); seeds [0]; 2000 steps per training"
+ },
+ {
+  "name": "growth_export_dvc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/sets/growth_export_dvc",
+  "capillaries": "design growth (prototype, default parameters)",
+  "instrument": "export (picture plane), AngioVue 3 mm",
+  "slab": "deep complex (dvc)",
+  "n_images": 128,
+  "n_eyes": 32,
+  "label_fractions": "thin grown by one pixel 0.077 (ROSE-1 deep 0.033); lines 0.0299 (0.0087)",
+  "check_only": "set growth_export_dvc: 128 images, 9.87 um per pixel, device optovue_rtvue_xr, slab dvc, label policies ['thin'] | giarratano: skipped, the set has no label of policy 'all' (folders ['all']) | rose1_svc: skipped, the set has no label of policy 'thick_thin' (folders ['thick', 'thin']) | rose1_dvc: label policy thin | octa500_3m: skipped, the set has no label of policy 'large' (folders ['large']) | mode: TEST (real test parts; records in runs/); seeds [0]; 2000 steps per training"
+ },
+ {
+  "name": "trees_physics_svc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/sets/trees_physics_svc",
+  "capillaries": "ablation a: trees only, no capillary (tree segments of the mesh network)",
+  "instrument": "physics (thin volume), AngioVue 3 mm",
+  "slab": "superficial (svc)",
+  "n_images": 128,
+  "n_eyes": 32,
+  "label_fractions": "all 0.161 (Giarratano 0.39); large 0.057 (OCTA-500 0.068); thick or thin 0.131 (ROSE-1 superficial 0.185); thick alone 0.111, thin lines alone 0.054",
+  "check_only": "set trees_physics_svc: 128 images, 9.87 um per pixel, device optovue_rtvue_xr, slab svc, label policies ['all', 'large', 'thick_thin', 'thin', 'thick'] | giarratano: label policy all | rose1_svc: label policy thick_thin | rose1_dvc: label policy thin; WARNING slab of the set is svc, of the test set dvc | octa500_3m: label policy large; WARNING slab of the set is svc, of the test set inner_retina | mode: TEST (real test parts; records in runs/); seeds [0]; 2000 steps per training"
+ },
+ {
+  "name": "trees_physics_dvc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/sets/trees_physics_dvc",
+  "capillaries": "ablation a: trees only, no capillary (tree segments of the mesh network)",
+  "instrument": "physics (thin volume), AngioVue 3 mm",
+  "slab": "deep complex (dvc)",
+  "n_images": 128,
+  "n_eyes": 32,
+  "label_fractions": "thin grown by one pixel 0.000 (ROSE-1 deep 0.033); lines 0.0000 (0.0087); label empty in 128 of 128 images",
+  "check_only": "set trees_physics_dvc: 128 images, 9.87 um per pixel, device optovue_rtvue_xr, slab dvc, label policies ['thin'] | giarratano: skipped, the set has no label of policy 'all' (folders ['all']) | rose1_svc: skipped, the set has no label of policy 'thick_thin' (folders ['thick', 'thin']) | rose1_dvc: label policy thin | octa500_3m: skipped, the set has no label of policy 'large' (folders ['large']) | mode: TEST (real test parts; records in runs/); seeds [0]; 2000 steps per training"
+ },
+ {
+  "name": "trees_export_svc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/sets/trees_export_svc",
+  "capillaries": "ablation a: trees only, no capillary (tree segments of the mesh network)",
+  "instrument": "export (picture plane), AngioVue 3 mm",
+  "slab": "superficial (svc)",
+  "n_images": 128,
+  "n_eyes": 32,
+  "label_fractions": "all 0.185 (Giarratano 0.39); large 0.057 (OCTA-500 0.068); thick or thin 0.191 (ROSE-1 superficial 0.185); thick alone 0.191, thin lines alone 0.062",
+  "check_only": "set trees_export_svc: 128 images, 9.87 um per pixel, device optovue_rtvue_xr, slab svc, label policies ['all', 'large', 'thick_thin', 'thin', 'thick'] | giarratano: label policy all | rose1_svc: label policy thick_thin | rose1_dvc: label policy thin; WARNING slab of the set is svc, of the test set dvc | octa500_3m: label policy large; WARNING slab of the set is svc, of the test set inner_retina | mode: TEST (real test parts; records in runs/); seeds [0]; 2000 steps per training"
+ },
+ {
+  "name": "trees_export_dvc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/sets/trees_export_dvc",
+  "capillaries": "ablation a: trees only, no capillary (tree segments of the mesh network)",
+  "instrument": "export (picture plane), AngioVue 3 mm",
+  "slab": "deep complex (dvc)",
+  "n_images": 128,
+  "n_eyes": 32,
+  "label_fractions": "thin grown by one pixel 0.000 (ROSE-1 deep 0.033); lines 0.0000 (0.0087); label empty in 128 of 128 images",
+  "check_only": "set trees_export_dvc: 128 images, 9.87 um per pixel, device optovue_rtvue_xr, slab dvc, label policies ['thin'] | giarratano: skipped, the set has no label of policy 'all' (folders ['all']) | rose1_svc: skipped, the set has no label of policy 'thick_thin' (folders ['thick', 'thin']) | rose1_dvc: label policy thin | octa500_3m: skipped, the set has no label of policy 'large' (folders ['large']) | mode: TEST (real test parts; records in runs/); seeds [0]; 2000 steps per training"
+ },
+ {
+  "name": "meshnotwigs_physics_svc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/sets/meshnotwigs_physics_svc",
+  "capillaries": "ablation b: design mesh on a node table without twigs thinner than 12 um",
+  "instrument": "physics (thin volume), AngioVue 3 mm",
+  "slab": "superficial (svc)",
+  "n_images": 128,
+  "n_eyes": 32,
+  "label_fractions": "all 0.547 (Giarratano 0.39); large 0.057 (OCTA-500 0.068); thick or thin 0.214 (ROSE-1 superficial 0.185); thick alone 0.113, thin lines alone 0.142",
+  "check_only": "set meshnotwigs_physics_svc: 128 images, 9.87 um per pixel, device optovue_rtvue_xr, slab svc, label policies ['all', 'large', 'thick_thin', 'thin', 'thick'] | giarratano: label policy all | rose1_svc: label policy thick_thin | rose1_dvc: label policy thin; WARNING slab of the set is svc, of the test set dvc | octa500_3m: label policy large; WARNING slab of the set is svc, of the test set inner_retina | mode: TEST (real test parts; records in runs/); seeds [0]; 2000 steps per training"
+ },
+ {
+  "name": "meshnotwigs_physics_dvc",
+  "path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/sets/meshnotwigs_physics_dvc",
+  "capillaries": "ablation b: design mesh on a node table without twigs thinner than 12 um",
+  "instrument": "physics (thin volume), AngioVue 3 mm",
+  "slab": "deep complex (dvc)",
+  "n_images": 128,
+  "n_eyes": 32,
+  "label_fractions": "thin grown by one pixel 0.076 (ROSE-1 deep 0.033); lines 0.0290 (0.0087)",
+  "check_only": "set meshnotwigs_physics_dvc: 128 images, 9.87 um per pixel, device optovue_rtvue_xr, slab dvc, label policies ['thin'] | giarratano: skipped, the set has no label of policy 'all' (folders ['all']) | rose1_svc: skipped, the set has no label of policy 'thick_thin' (folders ['thick', 'thin']) | rose1_dvc: label policy thin | octa500_3m: skipped, the set has no label of policy 'large' (folders ['large']) | mode: TEST (real test parts; records in runs/); seeds [0]; 2000 steps per training"
+ }
+]

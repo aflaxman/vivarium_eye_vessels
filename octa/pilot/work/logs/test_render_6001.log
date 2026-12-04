@@ -1,0 +1,22 @@
+01:09:31 export mesh e6001_a0 scene 6 s render 6 s labels 4 s cpu 5 s peak 667 MB load 6.0; all 0.640 large 0.056 thick|thin 0.321 deep grown 0.088
+01:09:40 export mesh e6001_a1 scene 6 s render 4 s labels 4 s cpu 4 s peak 680 MB load 6.4; all 0.678 large 0.056 thick|thin 0.321 deep grown 0.088
+01:09:49 export mesh e6001_a2 scene 6 s render 5 s labels 4 s cpu 4 s peak 681 MB load 7.1; all 0.624 large 0.056 thick|thin 0.321 deep grown 0.088
+01:09:58 export mesh e6001_a3 scene 6 s render 5 s labels 3 s cpu 4 s peak 681 MB load 7.6; all 0.594 large 0.056 thick|thin 0.321 deep grown 0.088
+01:10:19 export units e6001_a0 scene 7 s render 8 s labels 4 s cpu 7 s peak 748 MB load 7.8; all 0.648 large 0.057 thick|thin 0.325 deep grown 0.064
+01:10:28 export units e6001_a1 scene 7 s render 5 s labels 4 s cpu 5 s peak 750 MB load 8.0; all 0.679 large 0.057 thick|thin 0.325 deep grown 0.064
+01:10:37 export units e6001_a2 scene 7 s render 5 s labels 3 s cpu 5 s peak 751 MB load 8.0; all 0.640 large 0.057 thick|thin 0.325 deep grown 0.064
+01:10:45 export units e6001_a3 scene 7 s render 4 s labels 4 s cpu 5 s peak 757 MB load 7.9; all 0.612 large 0.057 thick|thin 0.325 deep grown 0.064
+01:11:04 export growth e6001_a0 scene 6 s render 8 s labels 3 s cpu 6 s peak 661 MB load 7.8; all 0.591 large 0.056 thick|thin 0.284 deep grown 0.081
+01:11:12 export growth e6001_a1 scene 6 s render 5 s labels 3 s cpu 5 s peak 663 MB load 7.8; all 0.631 large 0.056 thick|thin 0.284 deep grown 0.081
+01:11:19 export growth e6001_a2 scene 6 s render 4 s labels 3 s cpu 5 s peak 665 MB load 7.8; all 0.579 large 0.056 thick|thin 0.284 deep grown 0.081
+01:11:26 export growth e6001_a3 scene 6 s render 3 s labels 3 s cpu 4 s peak 665 MB load 7.9; all 0.548 large 0.056 thick|thin 0.284 deep grown 0.081
+01:11:31 export trees e6001_a0 scene 1 s render 1 s labels 1 s cpu 2 s peak 398 MB load 7.8; all 0.191 large 0.056 thick|thin 0.195 deep grown 0.000
+01:11:33 export trees e6001_a1 scene 1 s render 1 s labels 1 s cpu 1 s peak 399 MB load 7.6; all 0.202 large 0.056 thick|thin 0.194 deep grown 0.000
+01:11:35 export trees e6001_a2 scene 1 s render 0 s labels 1 s cpu 1 s peak 401 MB load 7.6; all 0.188 large 0.056 thick|thin 0.194 deep grown 0.000
+01:11:36 export trees e6001_a3 scene 1 s render 0 s labels 1 s cpu 1 s peak 401 MB load 7.5; all 0.181 large 0.056 thick|thin 0.194 deep grown 0.000
+01:13:15 physics mesh e6001_a0 render 48 s labels 1 s cpu 54 s peak 1926 MB load 7.5; all 0.510 large 0.056 thick|thin 0.230 deep grown 0.088
+01:13:36 physics mesh e6001_a1 render 20 s labels 1 s cpu 11 s peak 1926 MB load 7.1; all 0.627 large 0.056 thick|thin 0.244 deep grown 0.088
+01:14:41 physics mesh e6001_a2 render 19 s labels 1 s cpu 39 s peak 2402 MB load 7.1; all 0.594 large 0.056 thick|thin 0.246 deep grown 0.088
+01:15:57 physics mesh e6001_a3 render 23 s labels 1 s cpu 39 s peak 2402 MB load 7.2; all 0.536 large 0.056 thick|thin 0.234 deep grown 0.088
+01:16:56 physics units e6001_a0 render 55 s labels 2 s cpu 28 s peak 1275 MB load 7.5; all 0.543 large 0.057 thick|thin 0.215 deep grown 0.064
+01:17:17 physics units e6001_a1 render 20 s labels 1 s cpu 11 s peak 1277 MB load 8.0; all 0.644 large 0.057 thick|thin 0.231 deep grown 0.064

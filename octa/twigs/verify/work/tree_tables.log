@@ -1,0 +1,43 @@
+traits: calibre [0.956, 0.919, 0.905, 0.931, 1.006, 0.954, 0.984, 1.039] mean 0.962
+        vein/artery [0.999, 0.947, 0.952, 0.954, 1.033, 1.009, 0.996, 1.026]
+        engine zone radius [0.432, 0.506, 0.374, 0.395, 0.388, 0.388, 0.367, 0.39] | nearest node to the fovea [0.406, 0.468, 0.352, 0.407, 0.394, 0.377, 0.388, 0.385]
+rows crossing 0.30 mm: [0. 0. 0. 0. 0. 0. 0. 0.]
+
+== A. All crossings; by lumen class of an eye of average calibre (the colleague's classes); mean +- SD (range) of 8 eyes
+circle | all | <12 | 12-15 | 15-18 | 18-20 | 20-25 | 25-30 | 30-40 | >=40 | >=15 | >=18 | >=20 | >=25 | colleague: all, >=15, >=20
+0.45 |   4.5 +- 2.3 (0-7) | 1.6 | 1.1 | 0.5 | 0.4 | 0.1 | 0.4 | 0.4 | 0.0 |   1.8 +- 1.5 (0-4) |   1.2 +- 1.2 (0-3) |   0.9 +- 1.0 (0-2) |   0.8 +- 1.0 (0-2) | 4.5, 1.8, 0.9
+0.60 |  15.4 +- 3.0 (9-18) | 5.9 | 4.0 | 2.6 | 1.1 | 0.8 | 0.6 | 0.4 | 0.0 |   5.5 +- 1.8 (2-8) |   2.9 +- 1.6 (0-5) |   1.8 +- 1.2 (0-3) |   1.0 +- 0.8 (0-2) | 15.4, 5.5, 1.8
+0.80 |  31.5 +- 1.8 (29-34) | 6.9 | 9.9 | 6.6 | 2.9 | 2.6 | 2.0 | 0.6 | 0.0 |  14.8 +- 2.1 (12-18) |   8.1 +- 2.0 (6-12) |   5.2 +- 2.2 (3-9) |   2.6 +- 0.9 (1-4) | 31.5, 14.8, 5.2
+1.00 |  37.5 +- 2.7 (33-41) | 6.8 | 8.2 | 6.4 | 3.2 | 6.5 | 4.5 | 1.8 | 0.1 |  22.5 +- 3.3 (19-27) |  16.1 +- 3.0 (12-21) |  12.9 +- 1.8 (11-16) |   6.4 +- 1.5 (5-9) | 37.5, 22.5, 12.9
+1.20 |  48.0 +- 3.6 (42-53) | 8.4 | 12.0 | 6.9 | 2.9 | 7.2 | 6.4 | 4.0 | 0.2 |  27.6 +- 2.3 (23-30) |  20.8 +- 1.5 (19-23) |  17.9 +- 1.6 (15-20) |  10.6 +- 2.1 (6-12) | 48.0, 27.6, 17.9
+every count of all rows equal to the colleague's, eye by eye: True | of rows of 15 um and more: True
+
+== B. The same by the lumen the row has in ITS eye (what a picture shows), not in an eye of average calibre
+circle | <12 | 12-15 | 15-18 | 18-20 | 20-25 | 25-30 | 30-40 | >=40 | >=15 | >=18 | >=20 | >=25 | >=30
+0.45 | 2.0 | 0.8 | 0.5 | 0.4 | 0.1 | 0.5 | 0.2 | 0.0 |   1.8 +- 1.5 (0-4) |   1.2 +- 1.2 (0-3) |   0.9 +- 1.0 (0-2) |   0.8 +- 1.0 (0-2) |   0.2 +- 0.7 (0-2)
+0.60 | 7.6 | 3.2 | 2.0 | 0.6 | 1.0 | 0.6 | 0.2 | 0.0 |   4.5 +- 2.2 (2-8) |   2.5 +- 1.6 (0-5) |   1.9 +- 1.4 (0-4) |   0.9 +- 0.8 (0-2) |   0.2 +- 0.5 (0-1)
+0.80 | 10.8 | 9.1 | 4.5 | 2.2 | 2.6 | 1.9 | 0.4 | 0.0 |  11.6 +- 2.9 (8-16) |   7.1 +- 3.0 (4-12) |   4.9 +- 2.6 (3-10) |   2.2 +- 1.2 (1-4) |   0.4 +- 0.5 (0-1)
+1.00 | 10.0 | 6.5 | 6.1 | 2.9 | 7.0 | 3.6 | 1.4 | 0.0 |  21.0 +- 3.6 (17-27) |  14.9 +- 3.2 (11-21) |  12.0 +- 2.8 (8-17) |   5.0 +- 2.7 (1-9) |   1.4 +- 1.4 (0-4)
+1.20 | 12.8 | 9.9 | 6.0 | 2.5 | 7.6 | 6.0 | 3.1 | 0.1 |  25.4 +- 2.4 (22-28) |  19.4 +- 1.9 (17-22) |  16.9 +- 2.7 (13-22) |   9.2 +- 3.6 (2-15) |   3.2 +- 2.3 (1-7)
+
+== C. Arteries / veins, and which way the vessel runs at the crossing (in = the root side lies outside the circle)
+circle | arteries all, >=15, >=20, >=25 | veins all, >=15, >=20, >=25 | share running in: all, >=15, >=20 | flow carried in by arteries (mm2 of tissue) against the tissue inside the circle less the zone
+0.45 | 1.4, 0.0, 0.0, 0.0 | 3.1, 1.8, 0.9, 0.8 | 0.61, 0.57, 0.57 | 0.14 against 0.14
+0.60 | 8.0, 2.0, 0.4, 0.1 | 7.4, 3.5, 1.4, 0.9 | 0.77, 0.77, 1.00 | 1.07 against 0.61
+0.80 | 16.6, 7.6, 2.5, 1.0 | 14.9, 7.1, 2.8, 1.6 | 0.91, 0.92, 0.98 | 3.71 against 1.49
+1.00 | 20.0, 11.5, 6.6, 2.8 | 17.5, 11.0, 6.2, 3.6 | 0.92, 0.94, 0.97 | 6.47 against 2.62
+1.20 | 23.6, 14.2, 9.4, 5.6 | 24.4, 13.4, 8.5, 5.0 | 0.94, 0.97, 0.98 | 9.86 against 4.00
+
+== D. Course of the rows at the crossing: share within 20 degrees of the radius; share straight over 200 um (length over chord <= 1.03); median rms from a line (um)
+circle | <15 | 15-20 | 20-25 | >=25
+0.45 | 0.18; 0.43; 7.4 (n 22, followed 0.32) | 0.14; 0.29; 6.9 (n 7, followed 1.00) | 1.00; 0.00; 14.4 (n 1, followed 1.00) | 0.00; 0.67; 5.2 (n 6, followed 1.00)
+0.60 | 0.43; 0.55; 4.8 (n 79, followed 0.37) | 0.27; 0.64; 4.0 (n 30, followed 0.93) | 0.33; 0.67; 3.7 (n 6, followed 1.00) | 0.38; 0.75; 3.0 (n 8, followed 1.00)
+0.80 | 0.45; 0.66; 4.6 (n 134, followed 0.57) | 0.43; 0.76; 3.2 (n 76, followed 1.00) | 0.48; 0.67; 3.7 (n 21, followed 1.00) | 0.38; 0.76; 2.9 (n 21, followed 1.00)
+1.00 | 0.36; 0.69; 4.5 (n 120, followed 0.48) | 0.52; 0.74; 3.5 (n 77, followed 0.99) | 0.42; 0.87; 3.3 (n 52, followed 1.00) | 0.51; 0.84; 2.7 (n 51, followed 1.00)
+1.20 | 0.42; 0.52; 5.5 (n 163, followed 0.53) | 0.44; 0.63; 4.5 (n 78, followed 1.00) | 0.41; 0.72; 3.9 (n 58, followed 1.00) | 0.53; 0.88; 2.6 (n 85, followed 1.00)
+
+== E. The arterioles and venules that run into the 3 mm field (cross the circle of 1.5 mm inwards with 20 um or more):
+     along 1.2 mm of the main course (the child of the larger flow): side branches, and the lumen at the start and the end
+  such vessels per eye: 23.4 +- 2.6 (18 to 26), of them arterial 12.0   [Yu 2010: about nine pairs supply the parafovea; Bonnin 2015: 7 pairs obvious on a 3 mm scan]
+  arterial: n 96, followed the whole 1.2 mm 18; lumen at the start 27.3 um (quartiles 23.7 to 31.1); after 1.2 mm 14.0 um; side branches along the way 2.5 (per mm 2.9); their lumen, median 13.2 um; Strahler orders dropped 1.2
+  venous: n 91, followed the whole 1.2 mm 17; lumen at the start 27.5 um (quartiles 24.0 to 31.3); after 1.2 mm 16.6 um; side branches along the way 2.4 (per mm 2.8); their lumen, median 13.2 um; Strahler orders dropped 1.0

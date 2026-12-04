@@ -1,0 +1,36 @@
+{
+ "design": "combined",
+ "name": "6005_m4",
+ "length_mm_per_mm2 (en face, in the window)": {
+  "all of the bed": 25.65451200479868,
+  "above the local middle": 10.349886353717817,
+  "below": 11.150983251923044,
+  "steeper than 30 degrees (between the planes)": 4.1536423991578175
+ },
+ "share_of_length_within_3um_of_the_local_middle": 0.14245268764897007,
+ "depth_about_the_local_middle_um (5, 25, 50, 75, 95 % of length)": [
+  -10.182167352846982,
+  -6.824557384957755,
+  0.356271805438145,
+  6.399512879028547,
+  9.78807968174073
+ ],
+ "both together (round 2's number)": {
+  "share_of_window_in_closed_loops (between centrelines)": 0.96430825,
+  "loops": 119,
+  "mean_um2 (wall to wall)": 6896.5903361344535,
+  "share_of_window_in_closed_loops (wall to wall)": 0.79016825
+ },
+ "above the local middle alone": {
+  "share_of_window_in_closed_loops (between centrelines)": 3.75e-06,
+  "loops": 0,
+  "mean_um2 (wall to wall)": null,
+  "share_of_window_in_closed_loops (wall to wall)": 2.5e-07
+ },
+ "below alone": {
+  "share_of_window_in_closed_loops (between centrelines)": 1.5e-06,
+  "loops": 0,
+  "mean_um2 (wall to wall)": null,
+  "share_of_window_in_closed_loops (wall to wall)": 2.5e-07
+ }
+}

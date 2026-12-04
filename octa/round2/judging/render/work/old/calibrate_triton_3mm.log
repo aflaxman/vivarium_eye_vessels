@@ -1,0 +1,5 @@
+[    31 s] triton_3mm: loss: eye 9001 done, every capillary 20.83 mm/mm2
+[    73 s] triton_3mm: loss: eye 9002 done, every capillary 17.94 mm/mm2
+[   109 s] triton_3mm: loss: eye 9003 done, every capillary 15.74 mm/mm2
+[   148 s] triton_3mm: loss: eye 9004 done, every capillary 18.87 mm/mm2
+[   148 s] triton_3mm: loss number 0.237 (interpolated to the real median between the numbers tried); skeleton [18.343035958976806, 16.657253385024536, 15.0583963160825, 13.358873916440029] at [0.0, 0.15, 0.3, 0.45], real median 15.73

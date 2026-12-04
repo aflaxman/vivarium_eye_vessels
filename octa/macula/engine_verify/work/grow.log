@@ -1,0 +1,93 @@
+exists /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/digests/11c__pin_base.json
+exists /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/digests/11c__base.json
+exists /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/digests/11c__best.json
+exists /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/digests/11c__best_plain.json
+11 pin_base: 11664 sites, 217 steps, 60377 nodes, growth 6.34 s, geometry 0.96 s, shared left 0
+11 base: 11664 sites, 217 steps, 60377 nodes, growth 5.82 s, geometry 0.92 s, shared left 0
+11 best: 11664 sites, 217 steps, 59777 nodes, growth 6.96 s, geometry 0.92 s, shared left 0
+11 best_plain: 11664 sites, 217 steps, 59777 nodes, growth 6.96 s, geometry 0.8 s, shared left 0
+103 pin_base: 11764 sites, 230 steps, 61939 nodes, growth 6.12 s, geometry 0.98 s, shared left 0
+103 base: 11764 sites, 230 steps, 61939 nodes, growth 6.22 s, geometry 0.95 s, shared left 0
+103 best: 11764 sites, 230 steps, 61463 nodes, growth 7.14 s, geometry 0.91 s, shared left 0
+103 best_plain: 11764 sites, 230 steps, 61463 nodes, growth 6.96 s, geometry 0.86 s, shared left 0
+2001 pin_base: 11606 sites, 212 steps, 59916 nodes, growth 5.51 s, geometry 1.06 s, shared left 0
+2001 base: 11606 sites, 212 steps, 59916 nodes, growth 5.48 s, geometry 0.99 s, shared left 0
+2001 best: 11606 sites, 212 steps, 59554 nodes, growth 6.43 s, geometry 1.1 s, shared left 0
+2001 best_plain: 11606 sites, 212 steps, 59554 nodes, growth 6.87 s, geometry 1.19 s, shared left 0
+6001 pin_base: 11838 sites, 234 steps, 61108 nodes, growth 6.23 s, geometry 0.8 s, shared left 0
+6001 base: 11838 sites, 234 steps, 61108 nodes, growth 6.32 s, geometry 0.77 s, shared left 0
+6001 best: 11838 sites, 234 steps, 60589 nodes, growth 7.31 s, geometry 0.78 s, shared left 0
+6001 best_plain: 11838 sites, 234 steps, 60589 nodes, growth 7.21 s, geometry 0.79 s, shared left 0
+6003 pin_base: 11865 sites, 215 steps, 61550 nodes, growth 5.97 s, geometry 0.71 s, shared left 0
+6003 base: 11865 sites, 215 steps, 61550 nodes, growth 5.72 s, geometry 0.72 s, shared left 0
+6003 best: 11865 sites, 215 steps, 61087 nodes, growth 6.9 s, geometry 0.71 s, shared left 0
+6003 best_plain: 11865 sites, 215 steps, 61087 nodes, growth 6.82 s, geometry 0.65 s, shared left 0
+7009 pin_base: 12103 sites, 218 steps, 60570 nodes, growth 6.07 s, geometry 0.78 s, shared left 0
+7009 base: 12103 sites, 218 steps, 60570 nodes, growth 5.69 s, geometry 0.79 s, shared left 0
+exists /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/digests/11c__pin_base.json
+exists /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/digests/11c__base.json
+exists /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/digests/11c__best.json
+exists /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/digests/11c__best_plain.json
+exists /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/digests/11__pin_base.json
+exists /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/digests/11__base.json
+exists /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/digests/11__best.json
+exists /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/digests/11__best_plain.json
+exists /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/digests/103__pin_base.json
+exists /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/digests/103__base.json
+exists /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/digests/103__best.json
+exists /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/digests/103__best_plain.json
+exists /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/digests/2001__pin_base.json
+exists /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/digests/2001__base.json
+exists /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/digests/2001__best.json
+exists /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/digests/2001__best_plain.json
+exists /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/digests/6001__pin_base.json
+exists /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/digests/6001__base.json
+exists /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/digests/6001__best.json
+exists /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/digests/6001__best_plain.json
+exists /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/digests/6003__pin_base.json
+exists /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/digests/6003__base.json
+exists /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/digests/6003__best.json
+exists /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/digests/6003__best_plain.json
+exists /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/digests/7009__pin_base.json
+exists /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/digests/7009__base.json
+7009 best: 12103 sites, 218 steps, 59994 nodes, growth 7.01 s, geometry 0.77 s, shared left 0
+7009 best_plain: 12103 sites, 218 steps, 59994 nodes, growth 6.97 s, geometry 0.79 s, shared left 0
+7008 pin_base: 12090 sites, 235 steps, 61313 nodes, growth 6.47 s, geometry 0.84 s, shared left 0
+7008 base: 12090 sites, 235 steps, 61313 nodes, growth 6.83 s, geometry 0.91 s, shared left 0
+7008 best: 12090 sites, 235 steps, 60882 nodes, growth 7.94 s, geometry 0.85 s, shared left 0
+7008 best_plain: 12090 sites, 235 steps, 60882 nodes, growth 7.74 s, geometry 0.91 s, shared left 0
+204c pin_base: 3456 sites, 186 steps, 40800 nodes, growth 1.72 s, geometry 0.82 s, shared left 1
+204c base: 3456 sites, 186 steps, 40800 nodes, growth 1.72 s, geometry 0.83 s, shared left 1
+204c best: 3456 sites, 186 steps, 40824 nodes, growth 2.01 s, geometry 0.86 s, shared left 1
+204c best_plain: 3456 sites, 186 steps, 40824 nodes, growth 2.13 s, geometry 0.86 s, shared left 1
+68c pin_base: 3476 sites, 195 steps, 41692 nodes, growth 1.8 s, geometry 0.75 s, shared left 1
+68c base: 3476 sites, 195 steps, 41692 nodes, growth 1.83 s, geometry 0.83 s, shared left 1
+68c best: 3476 sites, 195 steps, 41673 nodes, growth 2.16 s, geometry 0.71 s, shared left 1
+68c best_plain: 3476 sites, 195 steps, 41673 nodes, growth 2.18 s, geometry 0.71 s, shared left 1
+6002 pin_base: 11650 sites, 211 steps, 59823 nodes, growth 5.66 s, geometry 0.75 s, shared left 0
+6002 base: 11650 sites, 211 steps, 59823 nodes, growth 5.57 s, geometry 0.82 s, shared left 0
+6002 best: 11650 sites, 211 steps, 59450 nodes, growth 6.75 s, geometry 0.84 s, shared left 0
+6002 best_plain: 11650 sites, 211 steps, 59450 nodes, growth 6.92 s, geometry 0.79 s, shared left 0
+0 pin_base: 12128 sites, 244 steps, 61097 nodes, growth 7.2 s, geometry 0.89 s, shared left 0
+0 base: 12128 sites, 244 steps, 61097 nodes, growth 7.12 s, geometry 0.85 s, shared left 0
+0 best: 12128 sites, 244 steps, 60566 nodes, growth 7.98 s, geometry 0.83 s, shared left 0
+0 best_plain: 12128 sites, 244 steps, 60566 nodes, growth 7.59 s, geometry 0.87 s, shared left 0
+11c_cut pin_base: 3359 sites, 60 steps, 16952 nodes, growth 0.64 s, geometry 0.22 s, shared left 0
+11c_cut base: 3359 sites, 60 steps, 16952 nodes, growth 0.63 s, geometry 0.22 s, shared left 0
+11c_cut best: 3359 sites, 60 steps, 16957 nodes, growth 0.96 s, geometry 0.22 s, shared left 0
+11c_cut best_plain: 3359 sites, 60 steps, 16957 nodes, growth 0.95 s, geometry 0.21 s, shared left 0
+6004 pin_base: 11655 sites, 219 steps, 60086 nodes, growth 5.96 s, geometry 0.72 s, shared left 0
+6004 base: 11655 sites, 219 steps, 60086 nodes, growth 5.9 s, geometry 0.73 s, shared left 0
+6004 best: 11655 sites, 219 steps, 59673 nodes, growth 6.99 s, geometry 0.72 s, shared left 0
+6005 pin_base: 12169 sites, 255 steps, 61953 nodes, growth 6.92 s, geometry 0.86 s, shared left 0
+6005 base: 12169 sites, 255 steps, 61953 nodes, growth 7.23 s, geometry 0.94 s, shared left 0
+6005 best: 12169 sites, 255 steps, 61461 nodes, growth 8.5 s, geometry 0.84 s, shared left 0
+6006 pin_base: 11722 sites, 236 steps, 60669 nodes, growth 6.43 s, geometry 0.73 s, shared left 0
+6006 base: 11722 sites, 236 steps, 60669 nodes, growth 6.64 s, geometry 0.7 s, shared left 0
+6006 best: 11722 sites, 236 steps, 60010 nodes, growth 7.68 s, geometry 0.71 s, shared left 0
+6007 pin_base: 11812 sites, 226 steps, 60867 nodes, growth 6.26 s, geometry 0.94 s, shared left 0
+6007 base: 11812 sites, 226 steps, 60867 nodes, growth 6.51 s, geometry 0.88 s, shared left 0
+6007 best: 11812 sites, 226 steps, 60304 nodes, growth 7.7 s, geometry 0.87 s, shared left 0
+6008 pin_base: 11658 sites, 240 steps, 60871 nodes, growth 7.54 s, geometry 1.24 s, shared left 0
+6008 base: 11658 sites, 240 steps, 60871 nodes, growth 8.23 s, geometry 0.89 s, shared left 0
+6008 best: 11658 sites, 240 steps, 60307 nodes, growth 9.25 s, geometry 1.21 s, shared left 0

@@ -1,0 +1,108 @@
+LEFT_OUT.md	a sentence that stated counts which the mends had changed; wording
+README.md	a statement of the README that the tree did not bear out; wording put right after the checks of the mends
+octa/continuity/real/log.md	a pronoun for a person whose pronouns are not known
+octa/continuity/verify/out/repro_table.md	five rows with numbers of single pictures of ROSE, taken out of a table
+octa/data/_scripts/build_sources.py	the licence of the raw volume, which its record does not state; a sentence on a record that the checked inventory leaves out
+octa/data/inventory_checked.md	the number of a patient beside a finding in that eye; a sentence or a question written for the owner of the project; a judgement of what other people posted; a column that read the licences for the project, taken out of the table; wording put right after the check of the mends; three more places of these kinds after the last check of the mends
+octa/design/_results_capillary_designs.json	a pronoun for a person whose pronouns are not known
+octa/design/capillaries_spec.md	a sentence or a question written for the owner of the project
+octa/design/capillaries_spec_v1.md	a sentence or a question written for the owner of the project
+octa/design/instrument_spec.md	a sentence or a question written for the owner of the project; a pronoun for a person whose pronouns are not known
+octa/design/instrument_spec_v1.md	a sentence or a question written for the owner of the project; a pronoun for a person whose pronouns are not known
+octa/design/judging/anatomy_work/designers_claims.txt	a pronoun for a person whose pronouns are not known
+octa/design/judging/anatomy_work/designers_results_snapshot.json	a pronoun for a person whose pronouns are not known
+octa/design/judging/answer_work/spec_draft.md	a sentence or a question written for the owner of the project
+octa/design/judging/answer_work/spec_parts/p10_risks.md	a sentence or a question written for the owner of the project
+octa/design/judging/answer_work/x8_slabs.py	a pronoun for a person whose pronouns are not known
+octa/design/judging/key/key.json	short hashes of the names of scans, replaced by running numbers; wording put right after the check of the mends
+octa/design/judging/panel_work/assemble_record.json	short hashes of the names of scans, replaced by running numbers; wording put right after the check of the mends
+octa/design/judging/panel_work/plan.json	short hashes of the names of scans, replaced by running numbers
+octa/design/judging/panel_work/superseded/first_assembly/assemble_record.json	short hashes of the names of scans, replaced by running numbers; wording put right after the check of the mends
+octa/design/judging/spec_answers_log.md	a pronoun for a person whose pronouns are not known
+octa/design/judging/spec_log.md	a sentence or a question written for the owner of the project
+octa/design/judging/spec_work/panel_scores.json	short hashes of the names of scans, replaced by running numbers; wording put right after the check of the mends
+octa/design/judging/spec_work/spec_parts/capillaries_spec_before_revision.md	a sentence or a question written for the owner of the project
+octa/design/judging_instrument/answer_work/spec_parts/p40_presets.md	a sentence or a question written for the owner of the project
+octa/design/judging_instrument/answer_work/spec_parts/p96_risks.md	a sentence or a question written for the owner of the project
+octa/design/judging_instrument/engineering.md	a sentence or a question written for the owner of the project
+octa/design/judging_instrument/engineering/report_parts/47_export_package.md	a sentence or a question written for the owner of the project
+octa/design/judging_instrument/measure.md	a pronoun for a person whose pronouns are not known
+octa/design/judging_instrument/measure_code/bench_summary.py	a pronoun for a person whose pronouns are not known
+octa/design/judging_instrument/measure_code/final_output.py	a pronoun for a person whose pronouns are not known
+octa/design/judging_instrument/measure_code/insitu.py	a pronoun for a person whose pronouns are not known
+octa/design/judging_instrument/measure_code/write_report.py	a pronoun for a person whose pronouns are not known
+octa/design/judging_instrument/measure_log.md	a pronoun for a person whose pronouns are not known
+octa/design/judging_instrument/spec_work/LOG.md	a pronoun for a person whose pronouns are not known
+octa/design/judging_instrument/spec_work/scripts/e1_bench.py	a pronoun for a person whose pronouns are not known
+octa/design/judging_instrument/spec_work/scripts/e4_insitu.py	a pronoun for a person whose pronouns are not known
+octa/design/judging_instrument/spec_work/spec_parts/part_3.md	a pronoun for a person whose pronouns are not known
+octa/design/judging_instrument/spec_work/spec_parts/part_4.md	a sentence or a question written for the owner of the project
+octa/design/judging_instrument/spec_work/spec_parts/part_5.md	a sentence or a question written for the owner of the project; a pronoun for a person whose pronouns are not known
+octa/design/judging_instrument/work/logs/q_py_measure_code_insitu.py_work_insitu.json.log	a pronoun for a person whose pronouns are not known
+octa/design/judging_instrument/work/report/00_summary.md	a pronoun for a person whose pronouns are not known
+octa/design/judging_instrument/work/report/40_darkness.md	a pronoun for a person whose pronouns are not known
+octa/design/judging_instrument/work/report/51_bench_tables.md	a pronoun for a person whose pronouns are not known
+octa/design/judging_instrument/work/report/58_insitu.md	a pronoun for a person whose pronouns are not known
+octa/design/judging_instrument/work/report/59_bench_reading.md	a pronoun for a person whose pronouns are not known
+octa/design/judging_instrument/work/tables/bench.md	a pronoun for a person whose pronouns are not known
+octa/design/mesh/design.md	a pronoun for a person whose pronouns are not known
+octa/design/v3/capillaries_spec_v3.md	a sentence or a question written for the owner of the project
+octa/design/v3/parts/l_risks.md	a sentence or a question written for the owner of the project
+octa/eval/check/out/code_before_fix/protocol.md	a pronoun for a person whose pronouns are not known
+octa/eval/check/out/code_fixed_trial/README.md	a pronoun for a person whose pronouns are not known
+octa/eval/check/out/code_fixed_trial/protocol_parts/READING.md	a pronoun for a person whose pronouns are not known
+octa/eval/check/out/shadow_root/eval/logs/protocol_0021_before_second_session.md	a pronoun for a person whose pronouns are not known
+octa/eval/check/out/shadow_root/eval/protocol.md	a pronoun for a person whose pronouns are not known
+octa/eval/check/worklog.md	a pronoun for a person whose pronouns are not known
+octa/eval/code/README.md	a pronoun for a person whose pronouns are not known
+octa/eval/code/protocol_parts/READING.md	a pronoun for a person whose pronouns are not known
+octa/eval/logs/before_revision_0335/code/README.md	a pronoun for a person whose pronouns are not known
+octa/eval/logs/before_revision_0335/code/protocol_parts/READING.md	a pronoun for a person whose pronouns are not known
+octa/eval/logs/before_revision_0335/protocol.md	a pronoun for a person whose pronouns are not known
+octa/eval/logs/protocol_0021_before_second_session.md	a pronoun for a person whose pronouns are not known
+octa/eval/protocol.md	a pronoun for a person whose pronouns are not known
+octa/eval/verify/out/code_as_found/READING.md	a pronoun for a person whose pronouns are not known
+octa/eval/verify/out/code_as_found/README.md	a pronoun for a person whose pronouns are not known
+octa/eval/verify/out/code_as_found/protocol.md	a pronoun for a person whose pronouns are not known
+octa/eval/verify/out/code_as_found_tree/README.md	a pronoun for a person whose pronouns are not known
+octa/eval/verify/out/code_as_found_tree/protocol_parts/READING.md	a pronoun for a person whose pronouns are not known
+octa/eval/verify/out/sequence_seed_added_to_baseline/protocol_after.md	a pronoun for a person whose pronouns are not known
+octa/eval/verify/shadow/eval/logs/before_revision_0335/code/README.md	a pronoun for a person whose pronouns are not known
+octa/eval/verify/shadow/eval/logs/before_revision_0335/code/protocol_parts/READING.md	a pronoun for a person whose pronouns are not known
+octa/eval/verify/shadow/eval/logs/before_revision_0335/protocol.md	a pronoun for a person whose pronouns are not known
+octa/eval/verify/shadow/eval/logs/protocol_0021_before_second_session.md	a pronoun for a person whose pronouns are not known
+octa/eval/verify/shadow/eval/protocol.md	a pronoun for a person whose pronouns are not known
+octa/eval/verify/shadow3/eval/logs/before_revision_0335/code/README.md	a pronoun for a person whose pronouns are not known
+octa/eval/verify/shadow3/eval/logs/before_revision_0335/code/protocol_parts/READING.md	a pronoun for a person whose pronouns are not known
+octa/eval/verify/shadow3/eval/logs/before_revision_0335/protocol.md	a pronoun for a person whose pronouns are not known
+octa/eval/verify/shadow3/eval/logs/protocol_0021_before_second_session.md	a pronoun for a person whose pronouns are not known
+octa/pilot/results.md	a pronoun for a person whose pronouns are not known
+octa/pilot/runs_work/template_parts/10_marks.md	a pronoun for a person whose pronouns are not known
+octa/pilot/verify/v7_prose.py	a pronoun for a person whose pronouns are not known
+octa/rawlaw/raw_answer.md	a series of values by depth measured on the raw volume, shortened to its ranges
+octa/rawlaw/verify/raw_verify.md	the licence of the raw volume, which its record does not state
+octa/research/_results_imaging.json	a reading of the licences of data sets for the project; a pronoun for a person whose pronouns are not known
+octa/research/prior_work.md	a judgement of what other people posted; a reading of the licences of data sets for the project
+octa/research/prior_work_verified.md	a pronoun for a person whose pronouns are not known
+octa/research/work_prior_work/parts/part3.md	a judgement of what other people posted; a reading of the licences of data sets for the project
+octa/round2/judging/render/update.md	a pronoun for a person whose pronouns are not known
+octa/round2/judging/render/update/doc_parts/caller.md	a pronoun for a person whose pronouns are not known
+octa/round2/judging/render/update/update_draft.md	a pronoun for a person whose pronouns are not known
+octa/round2/judging/render/update/update_final.md	a pronoun for a person whose pronouns are not known
+octa/round2/judging/transfer/out/state_before/protocol.md	a pronoun for a person whose pronouns are not known
+octa/tools/wf/before_restart_1317/build-packages.js	the line of a commit message that names a model
+octa/tools/wf/before_restart_1317/capillaries-base-packages-wf_964a4cf6-8a1.js	the line of a commit message that names a model
+octa/tools/wf/build-packages.js	the line of a commit message that names a model
+octa/tools/wf/few-labels-dev.js	words of the owner quoted from an exchange; a pronoun for a person whose pronouns are not known; the sentence worded anew
+octa/tools/wf/from_session/capillaries-base-packages-wf_964a4cf6-8a1.js	the line of a commit message that names a model
+octa/tools/wf/from_session/capillary-base-small-fixes-wf_c6a242d0-bf3.js	the line of a commit message that names a model
+octa/tools/wf/from_session/laws-of-a-look-on-raw-data-wf_745276d2-c1d.js	the licence of the raw volume, which its record does not state
+octa/tools/wf/from_session/screen-prototypes-archive-wf_7fa7eb49-566.js	words of the owner quoted from an exchange; a pronoun for a person whose pronouns are not known
+octa/twigs/code/twigs.py	a pronoun for a person whose pronouns are not known
+octa/twigs/log.md	a pronoun for a person whose pronouns are not known
+octa/twigs/verify/log.md	a pronoun for a person whose pronouns are not known
+octa/twigs/verify/verify_answer.md	a pronoun for a person whose pronouns are not known
+octa/twigs/workflow_results.json	a pronoun for a person whose pronouns are not known
+package_side_branches/octa-instrument_86affe8_on_19c8f28.diff	made again without its changes to two documents, which hold a passage that is for the owner of the project to decide; made again from a commit that renames a key which held a pronoun for a person whose pronouns are not known
+package_side_branches/octa-instrument_86affe8_on_19c8f28.log.txt	the commit list of the diff, with the commit that renames the key
+staging/extra_allow.txt	a comment of the list that said more than the list bears out

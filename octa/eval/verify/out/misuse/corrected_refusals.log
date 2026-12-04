@@ -1,0 +1,28 @@
+=== --set /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/simsets/null_curves --tag kreitner --nets unet --dev --tests giarratano
+evaluate_simulated.py: error: --tag: the tag 'kreitner' is taken: the record sim__kreitner__giarratano__frnet__s0 was made from /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/simsets/kreitner2024, and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0
+[exit 2]
+=== --set /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/simsets/kreitner2024 --tag nullcurves --nets unet --tests giarratano --check-only
+evaluate_simulated.py: error: --tag: the tag 'nullcurves' is taken: the record sim__nullcurves__giarratano__unet__s0 was made from /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/simsets/null_curves, and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-
+[exit 2]
+=== --set /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/simsets/kreitner2024_strokes --tag kreitner --nets unet --tests octa500_3m
+evaluate_simulated.py: error: --tag: the tag 'kreitner' is taken: the record sim__kreitner__giarratano__frnet__s0 was made from /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/simsets/kreitner2024, and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0
+[exit 2]
+=== --set /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/simsets/null_curves --tag kreitner --nets unet --dev --seeds 7 --tests rose1_dvc
+evaluate_simulated.py: error: --tag: the tag 'kreitner' is taken: the record sim__kreitner__giarratano__frnet__s0 was made from /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/simsets/kreitner2024, and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0
+[exit 2]
+=== --set /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/simsets/kreitner2024 --tag kreitner --nets unet --dev --seeds 0,1 --tests giarratano
+06:28:30 dev__sim__kreitner__giarratano__unet__s0: has a record (written 2026-12-03 04:29:06); not run again
+06:28:30 dev__sim__kreitner__giarratano__unet__s1: has a record (written 2026-12-03 04:35:42); not run again
+[exit 0]
+=== --set /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/simsets/kreitner2024 --tag x --nets unet,resnet --tests giarratano --check-only
+evaluate_simulated.py: error: --nets: unknown network 'resnet'; known: unet, frnet
+[exit 2]
+=== --set /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/simsets/kreitner2024 --tag x --nets unet --seeds 99999999999999999999999 --tests giarratano --check-only
+evaluate_simulated.py: error: --seeds: a seed is a whole number from 0 to 4294967295, not '99999999999999999999999'
+[exit 2]
+=== --set /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/simsets/kreitner2024 --tag x --nets unet --dev --few-labels --tests giarratano
+evaluate_simulated.py: error: --few-labels cannot be combined with --dev: the few-label runs train on real training images, which are the images the development mode scores on. Few labels belong to the final comparison (test mode).
+[exit 2]
+=== --set /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/simsets/kreitner2024 --tag scratch --nets unet --tests giarratano --check-only
+evaluate_simulated.py: error: --tag: 'scratch' cannot be used, it names the few-label runs without pre-training; choose another tag
+[exit 2]

@@ -1,0 +1,174 @@
+=== 17:09:49 start (waited 75 s for the load; load 3.85 4.58 4.29): fit_core.py triton_3mm
+triton_3mm b 0.5 eye 9001 cv 0.24: wide grain 0.0489, beading 0.1279, ridges over V 0.5359, ridge width 19.5 um | 34 s
+triton_3mm b 0.5 eye 9001 cv 0.29: wide grain 0.0608, beading 0.1332, ridges over V 0.5367, ridge width 19.7 um | 38 s
+triton_3mm b 0.5 eye 9001 cv 0.35: wide grain 0.0666, beading 0.1408, ridges over V 0.5368, ridge width 19.5 um | 42 s
+triton_3mm b 0.5 eye 9001 cv 0.41: wide grain 0.0737, beading 0.1487, ridges over V 0.5336, ridge width 19.6 um | 47 s
+triton_3mm b 0.5 eye 9002 cv 0.24: wide grain 0.0427, beading 0.1318, ridges over V 0.5090, ridge width 19.3 um | 72 s
+triton_3mm b 0.5 eye 9002 cv 0.29: wide grain 0.0508, beading 0.1343, ridges over V 0.5108, ridge width 19.3 um | 76 s
+triton_3mm b 0.5 eye 9002 cv 0.35: wide grain 0.0617, beading 0.1397, ridges over V 0.4966, ridge width 19.3 um | 80 s
+triton_3mm b 0.5 eye 9002 cv 0.41: wide grain 0.0802, beading 0.1486, ridges over V 0.4971, ridge width 19.2 um | 83 s
+triton_3mm b 0.5 eye 9003 cv 0.24: wide grain 0.0411, beading 0.1450, ridges over V 0.4760, ridge width 19.2 um | 107 s
+triton_3mm b 0.5 eye 9003 cv 0.29: wide grain 0.0410, beading 0.1438, ridges over V 0.4802, ridge width 19.0 um | 112 s
+triton_3mm b 0.5 eye 9003 cv 0.35: wide grain 0.0439, beading 0.1546, ridges over V 0.4692, ridge width 19.2 um | 115 s
+triton_3mm b 0.5 eye 9003 cv 0.41: wide grain 0.0506, beading 0.1606, ridges over V 0.4648, ridge width 19.1 um | 119 s
+triton_3mm b 0.4 eye 9001 cv 0.24: wide grain 0.0502, beading 0.1289, ridges over V 0.5589, ridge width 19.7 um | 145 s
+triton_3mm b 0.4 eye 9001 cv 0.29: wide grain 0.0603, beading 0.1329, ridges over V 0.5423, ridge width 19.8 um | 149 s
+triton_3mm b 0.4 eye 9001 cv 0.35: wide grain 0.0714, beading 0.1442, ridges over V 0.5509, ridge width 19.5 um | 153 s
+triton_3mm b 0.4 eye 9001 cv 0.41: wide grain 0.0812, beading 0.1516, ridges over V 0.5464, ridge width 19.7 um | 157 s
+triton_3mm b 0.4 eye 9002 cv 0.24: wide grain 0.0456, beading 0.1310, ridges over V 0.5258, ridge width 19.5 um | 183 s
+triton_3mm b 0.4 eye 9002 cv 0.29: wide grain 0.0545, beading 0.1313, ridges over V 0.5179, ridge width 19.5 um | 188 s
+triton_3mm b 0.4 eye 9002 cv 0.35: wide grain 0.0621, beading 0.1396, ridges over V 0.5153, ridge width 19.3 um | 192 s
+triton_3mm b 0.4 eye 9002 cv 0.41: wide grain 0.0803, beading 0.1506, ridges over V 0.5122, ridge width 19.4 um | 198 s
+triton_3mm b 0.4 eye 9003 cv 0.24: wide grain 0.0447, beading 0.1397, ridges over V 0.5014, ridge width 19.2 um | 241 s
+triton_3mm b 0.4 eye 9003 cv 0.29: wide grain 0.0533, beading 0.1471, ridges over V 0.4867, ridge width 19.2 um | 249 s
+triton_3mm b 0.4 eye 9003 cv 0.35: wide grain 0.0667, beading 0.1545, ridges over V 0.4872, ridge width 19.2 um | 256 s
+triton_3mm b 0.4 eye 9003 cv 0.41: wide grain 0.0675, beading 0.1689, ridges over V 0.4789, ridge width 19.3 um | 262 s
+triton_3mm b 0.31 eye 9001 cv 0.24: wide grain 0.0598, beading 0.1297, ridges over V 0.5923, ridge width 19.9 um | 313 s
+triton_3mm b 0.31 eye 9001 cv 0.29: wide grain 0.0645, beading 0.1318, ridges over V 0.5769, ridge width 19.9 um | 321 s
+triton_3mm b 0.31 eye 9001 cv 0.35: wide grain 0.0872, beading 0.1407, ridges over V 0.5739, ridge width 19.8 um | 328 s
+triton_3mm b 0.31 eye 9001 cv 0.41: wide grain 0.0895, beading 0.1462, ridges over V 0.5664, ridge width 19.8 um | 337 s
+triton_3mm b 0.31 eye 9002 cv 0.24: wide grain 0.0516, beading 0.1303, ridges over V 0.5512, ridge width 19.5 um | 382 s
+triton_3mm b 0.31 eye 9002 cv 0.29: wide grain 0.0546, beading 0.1380, ridges over V 0.5339, ridge width 19.5 um | 387 s
+triton_3mm b 0.31 eye 9002 cv 0.35: wide grain 0.0586, beading 0.1403, ridges over V 0.5348, ridge width 19.8 um | 393 s
+triton_3mm b 0.31 eye 9002 cv 0.41: wide grain 0.0814, beading 0.1476, ridges over V 0.5297, ridge width 19.9 um | 397 s
+triton_3mm b 0.31 eye 9003 cv 0.24: wide grain 0.0453, beading 0.1413, ridges over V 0.5267, ridge width 19.5 um | 427 s
+triton_3mm b 0.31 eye 9003 cv 0.29: wide grain 0.0565, beading 0.1431, ridges over V 0.5130, ridge width 19.3 um | 431 s
+triton_3mm b 0.31 eye 9003 cv 0.35: wide grain 0.0689, beading 0.1558, ridges over V 0.5026, ridge width 19.1 um | 435 s
+triton_3mm b 0.31 eye 9003 cv 0.41: wide grain 0.0749, beading 0.1670, ridges over V 0.4979, ridge width 19.4 um | 439 s
+triton_3mm b 0.24 eye 9001 cv 0.24: wide grain 0.0618, beading 0.1227, ridges over V 0.6217, ridge width 20.2 um | 466 s
+triton_3mm b 0.24 eye 9001 cv 0.29: wide grain 0.0722, beading 0.1324, ridges over V 0.6059, ridge width 20.2 um | 469 s
+triton_3mm b 0.24 eye 9001 cv 0.35: wide grain 0.0849, beading 0.1398, ridges over V 0.5977, ridge width 20.4 um | 473 s
+triton_3mm b 0.24 eye 9001 cv 0.41: wide grain 0.0938, beading 0.1497, ridges over V 0.5878, ridge width 20.1 um | 476 s
+triton_3mm b 0.24 eye 9002 cv 0.24: wide grain 0.0521, beading 0.1291, ridges over V 0.5739, ridge width 20.0 um | 502 s
+triton_3mm b 0.24 eye 9002 cv 0.29: wide grain 0.0648, beading 0.1359, ridges over V 0.5591, ridge width 20.0 um | 506 s
+triton_3mm b 0.24 eye 9002 cv 0.35: wide grain 0.0753, beading 0.1414, ridges over V 0.5478, ridge width 20.0 um | 509 s
+triton_3mm b 0.24 eye 9002 cv 0.41: wide grain 0.0730, beading 0.1536, ridges over V 0.5525, ridge width 20.3 um | 512 s
+triton_3mm b 0.24 eye 9003 cv 0.24: wide grain 0.0431, beading 0.1298, ridges over V 0.5515, ridge width 19.5 um | 539 s
+triton_3mm b 0.24 eye 9003 cv 0.29: wide grain 0.0582, beading 0.1400, ridges over V 0.5389, ridge width 19.5 um | 543 s
+triton_3mm b 0.24 eye 9003 cv 0.35: wide grain 0.0703, beading 0.1492, ridges over V 0.5279, ridge width 19.3 um | 546 s
+triton_3mm b 0.24 eye 9003 cv 0.41: wide grain 0.0779, beading 0.1680, ridges over V 0.5117, ridge width 19.3 um | 550 s
+triton_3mm: real wide_grain_cv 0.0621 (SD 0.0120), ridge_beading_cv 0.1586 (SD 0.0079), ridge_brightness_rel 0.5129 (SD 0.0256)
+  b 0.24 cv 0.24: grain 0.0472 (12) beading 0.1291 ridges 0.5739 width 20.0 | cost 21.10
+  b 0.24 cv 0.29: grain 0.0574 (12) beading 0.1359 ridges 0.5591 width 20.0 | cost 11.58
+  b 0.24 cv 0.35: grain 0.0678 (12) beading 0.1414 ridges 0.5478 width 20.0 | cost 6.78
+  b 0.24 cv 0.41: grain 0.0791 (12) beading 0.1536 ridges 0.5525 width 20.1 | cost 4.81
+  b 0.31 cv 0.24: grain 0.0472 (12) beading 0.1303 ridges 0.5512 width 19.5 | cost 16.48
+  b 0.31 cv 0.29: grain 0.0574 (12) beading 0.1380 ridges 0.5339 width 19.5 | cost 7.55
+  b 0.31 cv 0.35: grain 0.0678 (12) beading 0.1407 ridges 0.5348 width 19.8 | cost 6.07
+  b 0.31 cv 0.41: grain 0.0791 (12) beading 0.1476 ridges 0.5297 width 19.8 | cost 4.37
+  b 0.40 cv 0.24: grain 0.0472 (12) beading 0.1310 ridges 0.5258 width 19.5 | cost 13.93
+  b 0.40 cv 0.29: grain 0.0574 (12) beading 0.1329 ridges 0.5179 width 19.5 | cost 10.69
+  b 0.40 cv 0.35: grain 0.0678 (12) beading 0.1442 ridges 0.5153 width 19.3 | cost 3.52
+  b 0.40 cv 0.41: grain 0.0791 (12) beading 0.1516 ridges 0.5122 width 19.4 | cost 2.79
+  b 0.50 cv 0.24: grain 0.0472 (12) beading 0.1318 ridges 0.5090 width 19.3 | cost 13.01
+  b 0.50 cv 0.29: grain 0.0574 (12) beading 0.1343 ridges 0.5108 width 19.3 | cost 9.56
+  b 0.50 cv 0.35: grain 0.0678 (12) beading 0.1408 ridges 0.4966 width 19.3 | cost 5.65
+  b 0.50 cv 0.41: grain 0.0791 (12) beading 0.1487 ridges 0.4971 width 19.2 | cost 3.94
+triton_3mm: chosen {'overlap_b': 0.4, 'speckle_cv': 0.41, 'cost': 2.7916480115818842}, 550 s, peak 825 MB
+=== 17:19:00 end, exit code 0
+=== 17:33:22 start (waited 120 s for the load; load 7.95 6.69 5.61): fit_core.py triton_3mm b=0.40 cv=0.47
+triton_3mm pairs 3 b 0.4 eye 9001 cv 0.47: wide grain 0.0871, beading 0.1599, ridges over V 0.5499, ridge width 19.6 um | 50 s
+triton_3mm pairs 3 b 0.4 eye 9002 cv 0.47: wide grain 0.0894, beading 0.1580, ridges over V 0.5139, ridge width 19.3 um | 89 s
+triton_3mm pairs 3 b 0.4 eye 9003 cv 0.47: wide grain 0.0576, beading 0.1667, ridges over V 0.4887, ridge width 19.3 um | 121 s
+triton_3mm: real wide_grain_cv 0.0621 (SD 0.0120), ridge_beading_cv 0.1586 (SD 0.0079), ridge_brightness_rel 0.5129 (SD 0.0256)
+  pairs 3 b 0.24 cv 0.24: grain 0.0472 (12) beading 0.1291 ridges 0.5739 width 20.0 | cost 21.10
+  pairs 3 b 0.24 cv 0.29: grain 0.0574 (12) beading 0.1359 ridges 0.5591 width 20.0 | cost 11.58
+  pairs 3 b 0.24 cv 0.35: grain 0.0678 (12) beading 0.1414 ridges 0.5478 width 20.0 | cost 6.78
+  pairs 3 b 0.24 cv 0.41: grain 0.0791 (12) beading 0.1536 ridges 0.5525 width 20.1 | cost 4.81
+  pairs 3 b 0.31 cv 0.24: grain 0.0472 (12) beading 0.1303 ridges 0.5512 width 19.5 | cost 16.48
+  pairs 3 b 0.31 cv 0.29: grain 0.0574 (12) beading 0.1380 ridges 0.5339 width 19.5 | cost 7.55
+  pairs 3 b 0.31 cv 0.35: grain 0.0678 (12) beading 0.1407 ridges 0.5348 width 19.8 | cost 6.07
+  pairs 3 b 0.31 cv 0.41: grain 0.0791 (12) beading 0.1476 ridges 0.5297 width 19.8 | cost 4.37
+  pairs 3 b 0.40 cv 0.24: grain 0.0472 (12) beading 0.1310 ridges 0.5258 width 19.5 | cost 13.93
+  pairs 3 b 0.40 cv 0.29: grain 0.0574 (12) beading 0.1329 ridges 0.5179 width 19.5 | cost 10.69
+  pairs 3 b 0.40 cv 0.35: grain 0.0678 (12) beading 0.1442 ridges 0.5153 width 19.3 | cost 3.52
+  pairs 3 b 0.40 cv 0.41: grain 0.0791 (12) beading 0.1516 ridges 0.5122 width 19.4 | cost 2.79
+  pairs 3 b 0.40 cv 0.47: grain 0.0871 (3) beading 0.1599 ridges 0.5139 width 19.3 | cost 4.38
+  pairs 3 b 0.50 cv 0.24: grain 0.0472 (12) beading 0.1318 ridges 0.5090 width 19.3 | cost 13.01
+  pairs 3 b 0.50 cv 0.29: grain 0.0574 (12) beading 0.1343 ridges 0.5108 width 19.3 | cost 9.56
+  pairs 3 b 0.50 cv 0.35: grain 0.0678 (12) beading 0.1408 ridges 0.4966 width 19.3 | cost 5.65
+  pairs 3 b 0.50 cv 0.41: grain 0.0791 (12) beading 0.1487 ridges 0.4971 width 19.2 | cost 3.94
+triton_3mm: chosen {'overlap_b': 0.4, 'speckle_cv': 0.41, 'speckle_pairs': 3, 'cost': 2.7916480115818842}, 121 s, peak 766 MB
+=== 17:35:26 end, exit code 0
+=== 17:37:26 start (waited 120 s for the load; load 4.42 6.38 5.81): fit_core.py triton_3mm pairs=1 b=0.50,0.40 cv=0.35,0.41,0.47,0.53
+triton_3mm pairs 1 b 0.5 eye 9001 cv 0.35: wide grain 0.0618, beading 0.1382, ridges over V 0.5339, ridge width 19.5 um | 29 s
+triton_3mm pairs 1 b 0.5 eye 9001 cv 0.41: wide grain 0.0652, beading 0.1424, ridges over V 0.5270, ridge width 19.6 um | 34 s
+triton_3mm pairs 1 b 0.5 eye 9001 cv 0.47: wide grain 0.0795, beading 0.1528, ridges over V 0.5290, ridge width 19.6 um | 39 s
+triton_3mm pairs 1 b 0.5 eye 9001 cv 0.53: wide grain 0.0839, beading 0.1611, ridges over V 0.5343, ridge width 19.9 um | 44 s
+triton_3mm pairs 1 b 0.5 eye 9002 cv 0.35: wide grain 0.0541, beading 0.1364, ridges over V 0.5029, ridge width 19.2 um | 75 s
+triton_3mm pairs 1 b 0.5 eye 9002 cv 0.41: wide grain 0.0642, beading 0.1437, ridges over V 0.4964, ridge width 19.2 um | 79 s
+triton_3mm pairs 1 b 0.5 eye 9002 cv 0.47: wide grain 0.0782, beading 0.1531, ridges over V 0.4924, ridge width 19.2 um | 83 s
+triton_3mm pairs 1 b 0.5 eye 9002 cv 0.53: wide grain 0.0977, beading 0.1634, ridges over V 0.5103, ridge width 19.1 um | 87 s
+triton_3mm pairs 1 b 0.5 eye 9003 cv 0.35: wide grain 0.0447, beading 0.1456, ridges over V 0.4716, ridge width 19.3 um | 116 s
+triton_3mm pairs 1 b 0.5 eye 9003 cv 0.41: wide grain 0.0447, beading 0.1581, ridges over V 0.4665, ridge width 19.2 um | 120 s
+triton_3mm pairs 1 b 0.5 eye 9003 cv 0.47: wide grain 0.0519, beading 0.1616, ridges over V 0.4661, ridge width 19.1 um | 123 s
+triton_3mm pairs 1 b 0.5 eye 9003 cv 0.53: wide grain 0.0604, beading 0.1752, ridges over V 0.4770, ridge width 19.1 um | 126 s
+triton_3mm pairs 1 b 0.4 eye 9001 cv 0.35: wide grain 0.0638, beading 0.1371, ridges over V 0.5504, ridge width 19.5 um | 154 s
+triton_3mm pairs 1 b 0.4 eye 9001 cv 0.41: wide grain 0.0727, beading 0.1404, ridges over V 0.5477, ridge width 19.6 um | 159 s
+triton_3mm pairs 1 b 0.4 eye 9001 cv 0.47: wide grain 0.0808, beading 0.1516, ridges over V 0.5394, ridge width 19.7 um | 163 s
+triton_3mm pairs 1 b 0.4 eye 9001 cv 0.53: wide grain 0.0788, beading 0.1631, ridges over V 0.5476, ridge width 19.6 um | 171 s
+triton_3mm pairs 1 b 0.4 eye 9002 cv 0.35: wide grain 0.0543, beading 0.1370, ridges over V 0.5143, ridge width 19.3 um | 218 s
+triton_3mm pairs 1 b 0.4 eye 9002 cv 0.41: wide grain 0.0631, beading 0.1455, ridges over V 0.5111, ridge width 19.4 um | 225 s
+triton_3mm pairs 1 b 0.4 eye 9002 cv 0.47: wide grain 0.0801, beading 0.1519, ridges over V 0.5135, ridge width 19.3 um | 231 s
+triton_3mm pairs 1 b 0.4 eye 9002 cv 0.53: wide grain 0.0913, beading 0.1591, ridges over V 0.5069, ridge width 19.3 um | 237 s
+triton_3mm pairs 1 b 0.4 eye 9003 cv 0.35: wide grain 0.0540, beading 0.1463, ridges over V 0.4855, ridge width 19.1 um | 278 s
+triton_3mm pairs 1 b 0.4 eye 9003 cv 0.41: wide grain 0.0671, beading 0.1594, ridges over V 0.4795, ridge width 19.4 um | 283 s
+triton_3mm pairs 1 b 0.4 eye 9003 cv 0.47: wide grain 0.0739, beading 0.1663, ridges over V 0.4776, ridge width 19.1 um | 288 s
+triton_3mm pairs 1 b 0.4 eye 9003 cv 0.53: wide grain 0.0864, beading 0.1720, ridges over V 0.4833, ridge width 19.2 um | 293 s
+triton_3mm: real wide_grain_cv 0.0621 (SD 0.0120), ridge_beading_cv 0.1586 (SD 0.0079), ridge_brightness_rel 0.5129 (SD 0.0256)
+  pairs 1 b 0.40 cv 0.35: grain 0.0542 (6) beading 0.1371 ridges 0.5143 width 19.3 | cost 7.76
+  pairs 1 b 0.40 cv 0.41: grain 0.0647 (6) beading 0.1455 ridges 0.5111 width 19.4 | cost 2.76
+  pairs 1 b 0.40 cv 0.47: grain 0.0788 (6) beading 0.1519 ridges 0.5135 width 19.3 | cost 2.66
+  pairs 1 b 0.40 cv 0.53: grain 0.0851 (6) beading 0.1631 ridges 0.5069 width 19.3 | cost 4.08
+  pairs 1 b 0.50 cv 0.35: grain 0.0542 (6) beading 0.1382 ridges 0.5029 width 19.3 | cost 7.18
+  pairs 1 b 0.50 cv 0.41: grain 0.0647 (6) beading 0.1437 ridges 0.4964 width 19.2 | cost 3.99
+  pairs 1 b 0.50 cv 0.47: grain 0.0788 (6) beading 0.1531 ridges 0.4924 width 19.2 | cost 3.07
+  pairs 1 b 0.50 cv 0.53: grain 0.0851 (6) beading 0.1634 ridges 0.5103 width 19.1 | cost 4.07
+  pairs 3 b 0.24 cv 0.24: grain 0.0472 (12) beading 0.1291 ridges 0.5739 width 20.0 | cost 21.10
+  pairs 3 b 0.24 cv 0.29: grain 0.0574 (12) beading 0.1359 ridges 0.5591 width 20.0 | cost 11.58
+  pairs 3 b 0.24 cv 0.35: grain 0.0678 (12) beading 0.1414 ridges 0.5478 width 20.0 | cost 6.78
+  pairs 3 b 0.24 cv 0.41: grain 0.0791 (12) beading 0.1536 ridges 0.5525 width 20.1 | cost 4.81
+  pairs 3 b 0.31 cv 0.24: grain 0.0472 (12) beading 0.1303 ridges 0.5512 width 19.5 | cost 16.48
+  pairs 3 b 0.31 cv 0.29: grain 0.0574 (12) beading 0.1380 ridges 0.5339 width 19.5 | cost 7.55
+  pairs 3 b 0.31 cv 0.35: grain 0.0678 (12) beading 0.1407 ridges 0.5348 width 19.8 | cost 6.07
+  pairs 3 b 0.31 cv 0.41: grain 0.0791 (12) beading 0.1476 ridges 0.5297 width 19.8 | cost 4.37
+  pairs 3 b 0.40 cv 0.24: grain 0.0472 (12) beading 0.1310 ridges 0.5258 width 19.5 | cost 13.93
+  pairs 3 b 0.40 cv 0.29: grain 0.0574 (12) beading 0.1329 ridges 0.5179 width 19.5 | cost 10.69
+  pairs 3 b 0.40 cv 0.35: grain 0.0678 (12) beading 0.1442 ridges 0.5153 width 19.3 | cost 3.52
+  pairs 3 b 0.40 cv 0.41: grain 0.0791 (12) beading 0.1516 ridges 0.5122 width 19.4 | cost 2.79
+  pairs 3 b 0.40 cv 0.47: grain 0.0871 (3) beading 0.1599 ridges 0.5139 width 19.3 | cost 4.38
+  pairs 3 b 0.50 cv 0.24: grain 0.0472 (12) beading 0.1318 ridges 0.5090 width 19.3 | cost 13.01
+  pairs 3 b 0.50 cv 0.29: grain 0.0574 (12) beading 0.1343 ridges 0.5108 width 19.3 | cost 9.56
+  pairs 3 b 0.50 cv 0.35: grain 0.0678 (12) beading 0.1408 ridges 0.4966 width 19.3 | cost 5.65
+  pairs 3 b 0.50 cv 0.41: grain 0.0791 (12) beading 0.1487 ridges 0.4971 width 19.2 | cost 3.94
+triton_3mm: chosen {'overlap_b': 0.4, 'speckle_cv': 0.47, 'speckle_pairs': 1, 'cost': 2.6620088865632683}, 293 s, peak 831 MB
+=== 17:42:21 end, exit code 0
+=== 17:53:08 start (waited 60 s for the load; load 5.32 5.70 5.89): fit_core.py triton_3mm b=0.40 cv=0.41
+triton_3mm: real wide_grain_cv 0.0621 (SD 0.0120), ridge_beading_cv 0.1586 (SD 0.0079), ridge_brightness_rel 0.5129 (SD 0.0256)
+  pairs 1 b 0.40 cv 0.35: grain 0.0542 (6) beading 0.1371 ridges 0.5143 width 19.3 | cost 7.76
+  pairs 1 b 0.40 cv 0.41: grain 0.0647 (6) beading 0.1455 ridges 0.5111 width 19.4 | cost 2.76
+  pairs 1 b 0.40 cv 0.47: grain 0.0788 (6) beading 0.1519 ridges 0.5135 width 19.3 | cost 2.66
+  pairs 1 b 0.40 cv 0.53: grain 0.0851 (6) beading 0.1631 ridges 0.5069 width 19.3 | cost 4.08
+  pairs 1 b 0.50 cv 0.35: grain 0.0542 (6) beading 0.1382 ridges 0.5029 width 19.3 | cost 7.18
+  pairs 1 b 0.50 cv 0.41: grain 0.0647 (6) beading 0.1437 ridges 0.4964 width 19.2 | cost 3.99
+  pairs 1 b 0.50 cv 0.47: grain 0.0788 (6) beading 0.1531 ridges 0.4924 width 19.2 | cost 3.07
+  pairs 1 b 0.50 cv 0.53: grain 0.0851 (6) beading 0.1634 ridges 0.5103 width 19.1 | cost 4.07
+  pairs 3 b 0.24 cv 0.24: grain 0.0472 (12) beading 0.1291 ridges 0.5739 width 20.0 | cost 21.10
+  pairs 3 b 0.24 cv 0.29: grain 0.0574 (12) beading 0.1359 ridges 0.5591 width 20.0 | cost 11.58
+  pairs 3 b 0.24 cv 0.35: grain 0.0678 (12) beading 0.1414 ridges 0.5478 width 20.0 | cost 6.78
+  pairs 3 b 0.24 cv 0.41: grain 0.0791 (12) beading 0.1536 ridges 0.5525 width 20.1 | cost 4.81
+  pairs 3 b 0.31 cv 0.24: grain 0.0472 (12) beading 0.1303 ridges 0.5512 width 19.5 | cost 16.48
+  pairs 3 b 0.31 cv 0.29: grain 0.0574 (12) beading 0.1380 ridges 0.5339 width 19.5 | cost 7.55
+  pairs 3 b 0.31 cv 0.35: grain 0.0678 (12) beading 0.1407 ridges 0.5348 width 19.8 | cost 6.07
+  pairs 3 b 0.31 cv 0.41: grain 0.0791 (12) beading 0.1476 ridges 0.5297 width 19.8 | cost 4.37
+  pairs 3 b 0.40 cv 0.24: grain 0.0472 (12) beading 0.1310 ridges 0.5258 width 19.5 | cost 13.93
+  pairs 3 b 0.40 cv 0.29: grain 0.0574 (12) beading 0.1329 ridges 0.5179 width 19.5 | cost 10.69
+  pairs 3 b 0.40 cv 0.35: grain 0.0678 (12) beading 0.1442 ridges 0.5153 width 19.3 | cost 3.52
+  pairs 3 b 0.40 cv 0.41: grain 0.0791 (12) beading 0.1516 ridges 0.5122 width 19.4 | cost 2.79
+  pairs 3 b 0.40 cv 0.47: grain 0.0871 (3) beading 0.1599 ridges 0.5139 width 19.3 | cost 4.38
+  pairs 3 b 0.50 cv 0.24: grain 0.0472 (12) beading 0.1318 ridges 0.5090 width 19.3 | cost 13.01
+  pairs 3 b 0.50 cv 0.29: grain 0.0574 (12) beading 0.1343 ridges 0.5108 width 19.3 | cost 9.56
+  pairs 3 b 0.50 cv 0.35: grain 0.0678 (12) beading 0.1408 ridges 0.4966 width 19.3 | cost 5.65
+  pairs 3 b 0.50 cv 0.41: grain 0.0791 (12) beading 0.1487 ridges 0.4971 width 19.2 | cost 3.94
+triton_3mm: chosen {'overlap_b': 0.4, 'speckle_cv': 0.41, 'speckle_pairs': 3, 'cost': 2.7916480115818842}, 0 s, peak 164 MB
+=== 17:53:10 end, exit code 0

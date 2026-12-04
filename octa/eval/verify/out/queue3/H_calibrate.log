@@ -1,0 +1,2 @@
+MEAN_CURVES = {'fine': 165.8, 'traced': 40.6, 'thick': 19.7, 'large': 26.7}
+label fractions with them (150 other pictures): {'all': 0.4348, 'large': 0.0662, 'thick': 0.1575, 'thin': 0.0811} targets: {'all': 0.434, 'large': 0.066, 'thick': 0.156, 'thin': 0.082}

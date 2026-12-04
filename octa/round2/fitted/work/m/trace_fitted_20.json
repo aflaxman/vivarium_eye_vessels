@@ -1,0 +1,285 @@
+{
+ "what": "superficial slab drawn as a tracing; four windows of 0.9 mm at 0.95 mm from the fovea ('plain') and one on the fovea ('zone')",
+ "loss": 0.2,
+ "networks": [
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/fitted/networks/6001_fovea3mm",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/fitted/networks/6002_fovea3mm",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/fitted/networks/6003_fovea3mm",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/fitted/networks/6004_fovea3mm",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/fitted/networks/6005_fovea3mm",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/fitted/networks/6006_fovea3mm",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/fitted/networks/6007_fovea3mm",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/fitted/networks/6008_fovea3mm"
+ ],
+ "plain": {
+  "vessel_fraction": {
+   "mean": 0.5672888238135492,
+   "sd": 0.05647434178548769,
+   "n": 32
+  },
+  "skeleton_mm_per_mm2": {
+   "mean": 33.91671586700815,
+   "sd": 4.212463937840682,
+   "n": 32
+  },
+  "mean_width_um": {
+   "mean": 16.794087776296955,
+   "sd": 0.8507622692357751,
+   "n": 32
+  },
+  "loops_per_mm2": {
+   "mean": 184.08380879243344,
+   "sd": 33.20804634632115,
+   "n": 32
+  },
+  "share_of_background_in_loops": {
+   "mean": 0.7477470230815813,
+   "sd": 0.06107786904454632,
+   "n": 32
+  },
+  "junctions_per_mm2": {
+   "mean": 132.2199956898591,
+   "sd": 13.360777535526617,
+   "n": 32
+  },
+  "free_ends_per_mm2": {
+   "mean": 46.434861619676795,
+   "sd": 10.025926245281958,
+   "n": 32
+  },
+  "free_end_share_of_length": {
+   "mean": 0.06734540580950536,
+   "sd": 0.018497199188601234,
+   "n": 32
+  },
+  "order_whole": {
+   "mean": 0.06284749545608721,
+   "sd": 0.031435870378804784,
+   "n": 32
+  },
+  "loop_area_um2": {
+   "mean": 1747.206086592763,
+   "median": 882.0900000000001,
+   "p10": 196.02,
+   "p90": 3822.3900000000003,
+   "cv": 1.7185699265905483,
+   "n": 4781
+  },
+  "loop_elongation_400": {
+   "mean": 2.155718443404996,
+   "median": 1.9357059341396226,
+   "p90": 3.2377572438374838,
+   "share_over_2": 0.4616740088105727,
+   "n": 3405
+  },
+  "loop_compactness_400": {
+   "mean": 0.6984955908203171
+  },
+  "branch_length_between_um": {
+   "mean": 94.78014312877062,
+   "median": 84.75412762122119,
+   "p90": 153.53210026827196,
+   "n": 8224
+  },
+  "thin_branch_length_um": {
+   "mean": 96.20351998778492,
+   "median": 86.64901885156911,
+   "p90": 155.04494251781242,
+   "n": 5888
+  },
+  "tortuosity_40": {
+   "mean": 1.66971120800508,
+   "median": 1.0741041772153705,
+   "p90": 1.5210426415132827,
+   "n": 5672
+  },
+  "junction_degree": {
+   "share_3": 0.43913803145020386,
+   "share_4_or_more": 0.5608619685497962,
+   "n": 3434
+  },
+  "angle_largest_deg": {
+   "mean": 149.12103545177814,
+   "median": 146.853004167744,
+   "p10": 129.80557109226513,
+   "p90": 170.47271661854765
+  },
+  "angle_smallest_deg": {
+   "mean": 91.60205337131538,
+   "median": 93.57633437499736,
+   "p10": 70.70997718531544,
+   "p90": 108.43494882292205
+  },
+  "order_windows": {
+   "mean": 0.13367055963766838,
+   "median": 0.1206751724115442,
+   "p90": 0.23140714275612848,
+   "n": 288
+  },
+  "density_windows_mm_per_mm2": {
+   "mean": 34.51405173385056,
+   "cv": 0.23299515018273118,
+   "n": 288
+  },
+  "loop_alignment": {
+   "mean": 0.28437090084022665,
+   "sd": 0.08425264848539382
+  }
+ },
+ "zone": {
+  "vessel_fraction": {
+   "mean": 0.29525419635309746,
+   "sd": 0.07493710757192708,
+   "n": 8
+  },
+  "skeleton_mm_per_mm2": {
+   "mean": 17.69107826170785,
+   "sd": 5.502842353824049,
+   "n": 8
+  },
+  "mean_width_um": {
+   "mean": 16.9631737902996,
+   "sd": 0.9840013823874704,
+   "n": 8
+  },
+  "loops_per_mm2": {
+   "mean": 65.6094562188468,
+   "sd": 41.34777815562343,
+   "n": 8
+  },
+  "share_of_background_in_loops": {
+   "mean": 0.37152096470403867,
+   "sd": 0.3501818449704471,
+   "n": 8
+  },
+  "junctions_per_mm2": {
+   "mean": 74.54219908432361,
+   "sd": 21.5000997406845,
+   "n": 8
+  },
+  "free_ends_per_mm2": {
+   "mean": 47.127919255791376,
+   "sd": 10.413817201395416,
+   "n": 8
+  },
+  "free_end_share_of_length": {
+   "mean": 0.1482863771521073,
+   "sd": 0.03133015464189384,
+   "n": 8
+  },
+  "order_whole": {
+   "mean": 0.04149057818540704,
+   "sd": 0.015596424967612911,
+   "n": 8
+  },
+  "loop_area_um2": {
+   "mean": 3647.306408450704,
+   "median": 1078.1100000000001,
+   "p10": 196.02,
+   "p90": 4116.42,
+   "cv": 6.0993379652641675,
+   "n": 426
+  },
+  "loop_elongation_400": {
+   "mean": 2.0281763375103585,
+   "median": 1.8540989889516442,
+   "p90": 2.9808307981739683,
+   "share_over_2": 0.42073170731707316,
+   "n": 328
+  },
+  "loop_compactness_400": {
+   "mean": 0.7170522359237235
+  },
+  "branch_length_between_um": {
+   "mean": 88.49913347429843,
+   "median": 79.006202515404,
+   "p90": 146.09080323929223,
+   "n": 984
+  },
+  "thin_branch_length_um": {
+   "mean": 89.62602872770253,
+   "median": 80.3715854343895,
+   "p90": 146.51921300129948,
+   "n": 841
+  },
+  "tortuosity_40": {
+   "mean": 1.5006777810545098,
+   "median": 1.0728995239657877,
+   "p90": 1.432293434828482,
+   "n": 801
+  },
+  "junction_degree": {
+   "share_3": 0.5557851239669421,
+   "share_4_or_more": 0.44421487603305787,
+   "n": 484
+  },
+  "angle_largest_deg": {
+   "mean": 148.39446736151342,
+   "median": 145.30484646876607,
+   "p10": 129.80557109226527,
+   "p90": 168.62174517688464
+  },
+  "angle_smallest_deg": {
+   "mean": 93.10045087600078,
+   "median": 93.61553107113195,
+   "p10": 74.52627072808352,
+   "p90": 108.43494882292201
+  },
+  "order_windows": {
+   "mean": 0.1903711114979129,
+   "median": 0.16473200009377995,
+   "p90": 0.37873442994582346,
+   "n": 64
+  },
+  "density_windows_mm_per_mm2": {
+   "mean": 17.894665281749685,
+   "cv": 0.6401688338180407,
+   "n": 72
+  }
+ },
+ "direction_to_zone": {
+  "0-60": {
+   "value": -0.20234408252388736,
+   "length_mm": 37.52035721292345
+  },
+  "60-120": {
+   "value": -0.16143085191005416,
+   "length_mm": 24.630055096791768
+  },
+  "120-200": {
+   "value": -0.09346306077774291,
+   "length_mm": 17.643867721123296
+  },
+  "200-300": {
+   "value": 0.029340879482322463,
+   "length_mm": 3.9776058370426557
+  },
+  "300-450": {
+   "value": -0.08009735940802765,
+   "length_mm": 0.288055587054225
+  }
+ },
+ "direction_to_wide_vessels": {
+  "0-40": {
+   "value": -0.011427464913778796,
+   "length_mm": 234.57453600721817
+  },
+  "40-80": {
+   "value": 0.04022946895242816,
+   "length_mm": 62.696538407672975
+  },
+  "80-140": {
+   "value": 0.002353419850130179,
+   "length_mm": 22.18712290208461
+  },
+  "140-220": {
+   "value": -0.05752170394883196,
+   "length_mm": 4.825543136846052
+  }
+ },
+ "skeleton_between_eyes": {
+  "mean": 33.91671586700815,
+  "sd": 3.062115016844213,
+  "n": 8
+ }
+}

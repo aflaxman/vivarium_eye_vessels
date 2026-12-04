@@ -1,0 +1,57 @@
+11:14:41 lobules 6001_fovea3 again: zone,wiring (exit 0)
+11:15:15 lobules 6002_fovea3 again: zone,wiring (exit 0)
+11:15:47 lobules 6003_fovea3 again: zone,wiring (exit 0)
+11:16:20 lobules 6004_fovea3 again: zone,wiring (exit 0)
+11:16:29 lobules 6005_fovea3 again: wiring (exit 0)
+11:16:37 lobules 6006_fovea3 again: wiring (exit 0)
+11:16:45 lobules 6007_fovea3 again: wiring (exit 0)
+11:16:53 lobules 6008_fovea3 again: wiring (exit 0)
+11:17:01 sprouts 6001_fovea3 again: wiring (exit 0)
+11:17:09 sprouts 6002_fovea3 again: wiring (exit 0)
+11:17:17 sprouts 6003_fovea3 again: wiring (exit 0)
+11:17:24 sprouts 6004_fovea3 again: wiring (exit 0)
+11:17:31 sprouts 6005_fovea3 again: wiring (exit 0)
+11:17:34 fix-ups done: lobules sprouts units
+11:17:47 three designs complete
+there: fitted 6001_fovea3
+there: fitted 6001_fovea3_hash4242
+there: fitted 6001_m4
+there: fitted 6002_m4
+there: fitted 6003_m4
+there: fitted 6004_m4
+there: fitted 6005_m4
+there: fitted 6006_m4
+there: fitted 6007_m4
+there: fitted 6008_m4
+there: fitted 6101_fovea3
+there: fitted 6102_fovea3
+there: fitted 6103_fovea3
+there: fitted 6104_fovea3
+there: fitted 6101_fovea6
+there: fitted 6001_fovea6
+11:17:47 queue done: fitted
+there: fitted 6102_fovea6
+11:21:27 fitted 6001_fovea3 exit 0 8 parts measured now
+11:24:41 fitted 6002_fovea3 exit 0 8 parts measured now
+11:27:49 fitted 6003_fovea3 exit 0 8 parts measured now
+11:30:19 fitted 6004_fovea3 exit 0 8 parts measured now
+11:32:39 fitted 6005_fovea3 exit 0 8 parts measured now
+11:34:53 fitted 6006_fovea3 exit 0 8 parts measured now
+11:37:26 fitted 6007_fovea3 exit 0 8 parts measured now
+11:39:37 fitted 6008_fovea3 exit 0 8 parts measured now
+11:40:13 fitted 6001_m4 exit 0 2 parts measured now
+11:40:40 fitted 6002_m4 exit 0 2 parts measured now
+11:41:14 fitted 6003_m4 exit 0 2 parts measured now
+11:41:48 fitted 6004_m4 exit 0 2 parts measured now
+11:42:14 fitted 6005_m4 exit 0 2 parts measured now
+11:42:42 fitted 6006_m4 exit 0 2 parts measured now
+11:43:10 fitted 6007_m4 exit 0 2 parts measured now
+11:43:40 fitted 6008_m4 exit 0 2 parts measured now
+11:46:15 fitted 6001_fovea6 exit 0 3 parts measured now
+11:46:37 fitted 6101_fovea3 exit 0 4 parts measured now
+11:47:01 fitted 6102_fovea3 exit 0 4 parts measured now
+11:47:25 fitted 6103_fovea3 exit 0 4 parts measured now
+11:47:49 fitted 6104_fovea3 exit 0 4 parts measured now
+11:47:49 measures done: fitted
+11:48:06 rules compared: fitted
+11:48:06 after_main done

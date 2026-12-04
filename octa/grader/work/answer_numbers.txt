@@ -1,0 +1,51 @@
+PARAMETERS {"T_ALL": 64.0, "N_ALL": 1, "Z_HI": 1.5, "Z_LO": 1.375, "L_THICK": 0, "SIGMA_THICK": 0.0, "REACH_THICK": 2.25, "LEVEL_THICK": 0.2, "S_THIN": 1.25, "L_THIN": 8, "D_RING": 25.0, "S_DEEP": 1.5, "L_DEEP": 0}
+
+== train ==
+all graders: F 0.434 L 26.1 width 1.69 shares 0.87/0.13/0.002; pictures 21
+all nothing_removed: found 0.910 precision 0.845 Dice 0.875 F 0.468 L 24.6 width 1.93 shares 0.80/0.18/0.022 cost 0.298
+all label_as_truth: found 0.910 precision 0.856 Dice 0.881 F 0.463 L 24.3 width 1.94 shares 0.79/0.19/0.022 cost 0.303 removed 0.012
+thick graders: F 0.1567 L 6.21 width 2.57 shares 0.59/0.38/0.037; pictures 25
+thin graders: L 9.99 on thick 0.514
+thick nothing_removed: found 0.709 precision 0.702 Dice 0.704 F 0.1571 L 5.64 width 2.84 shares 0.56/0.37/0.073 cost 0.425
+thin nothing_removed: found 0.852 precision 0.813 cl-F1@3 0.881 L 9.81 on thick 0.528 cost 0.179
+thick or thin nothing_removed: Dice 0.664 F 0.1985 graders F 0.1982
+thick label_as_truth: found 0.709 precision 0.777 Dice 0.741 F 0.1419 L 4.90 width 2.94 shares 0.51/0.41/0.081 cost 0.702
+thin label_as_truth: found 0.833 precision 1.000 cl-F1@3 0.938 L 7.75 on thick 0.573 cost 0.480
+thick or thin label_as_truth: Dice 0.696 F 0.1720 graders F nan
+deep graders: L 1.120 grown F 0.0361; zone found 1.00; pictures 25
+deep nothing_removed: found 0.848 precision 0.763 cl-F1@3 0.833 L 1.153 grown F 0.0389 cost 0.181
+deep label_as_truth: found 0.848 precision 1.000 cl-F1@3 0.944 L 0.874 grown F 0.0301 cost 0.399
+
+== val ==
+all graders: F 0.371 L 23.5 width 1.60 shares 0.93/0.07/0.000; pictures 9
+all nothing_removed: found 0.909 precision 0.825 Dice 0.864 F 0.406 L 21.7 width 1.90 shares 0.85/0.15/0.006 cost 0.339
+all label_as_truth: found 0.909 precision 0.840 Dice 0.873 F 0.402 L 21.5 width 1.90 shares 0.84/0.15/0.006 cost 0.341 removed 0.018
+thick graders: F 0.1426 L 5.64 width 2.58 shares 0.58/0.38/0.036; pictures 5
+thin graders: L 10.21 on thick 0.495
+thick nothing_removed: found 0.728 precision 0.669 Dice 0.696 F 0.1545 L 5.60 width 2.80 shares 0.58/0.36/0.064 cost 0.387
+thin nothing_removed: found 0.822 precision 0.796 cl-F1@3 0.847 L 9.49 on thick 0.529 cost 0.285
+thick or thin nothing_removed: Dice 0.640 F 0.1946 graders F 0.1899
+thick label_as_truth: found 0.728 precision 0.767 Dice 0.746 F 0.1346 L 4.66 width 2.93 shares 0.52/0.41/0.074 cost 0.581
+thin label_as_truth: found 0.801 precision 1.000 cl-F1@3 0.921 L 7.42 on thick 0.571 cost 0.595
+thick or thin label_as_truth: Dice 0.680 F 0.1648 graders F nan
+deep graders: L 0.914 grown F 0.0305; zone found 1.00; pictures 5
+deep nothing_removed: found 0.757 precision 0.619 cl-F1@3 0.706 L 1.165 grown F 0.0395 cost 0.486
+deep label_as_truth: found 0.757 precision 1.000 cl-F1@3 0.872 L 0.703 grown F 0.0246 cost 0.505
+
+large train: 35 pictures; graders F 0.0659 L 2.82 width 2.37 shares 0.71/0.26/0.032
+large nothing_removed: found 0.726 precision 0.825 Dice 0.770 F 0.0577 L 2.16 width 2.71 shares 0.65/0.31/0.042 cost 0.729
+large as_the_set_maker_ran_it_without_the_border: found 0.693 precision 0.829 Dice 0.753 F 0.0549 L 2.06 width 2.71 shares 0.65/0.30/0.042 cost 0.855
+large label_as_truth: found 0.725 precision 0.883 Dice 0.795 F 0.0539 L 1.98 width 2.77 shares 0.62/0.33/0.045 cost 0.915 removed pieces 0.110
+
+large val: 10 pictures; graders F 0.0623 L 2.65 width 2.38 shares 0.71/0.24/0.045
+large nothing_removed: found 0.727 precision 0.818 Dice 0.768 F 0.0552 L 2.01 width 2.79 shares 0.63/0.31/0.063 cost 0.751
+large as_the_set_maker_ran_it_without_the_border: found 0.693 precision 0.824 Dice 0.751 F 0.0522 L 1.91 width 2.78 shares 0.64/0.30/0.059 cost 0.881
+large label_as_truth: found 0.727 precision 0.877 Dice 0.794 F 0.0515 L 1.83 width 2.85 shares 0.60/0.33/0.066 cost 0.942 removed pieces 0.110
+
+line_ends.json {"rose1_svc": {"ends": 6044, "at_the_border": 952, "the_line_goes_on": 3918, "the_line_ends_too": 1174, "lines": 689, "pictures": 25, "share_at_the_border": 0.15751158173395102, "share_where_the_line_goes_on": 0.6482461945731304, "share_where_the_line_ends_too": 0.1942422236929186, "where_it_goes_on": {"n": 3754, "step_under_the_traced_end_median": 1.3941006242072742, "step_of_the_line_ahead_median": 0.9498095657813188, "share_where_the_line_ahead_is_dimmer": 0.7218966435801811, "z_under_median": 0.6923014535339169, "z_ahead_median": 0.2612100636253578}}, "rose1_dvc": {"ends": 1160, "at_the_border": 0, "the_line_goes_on": 915, "the_line_ends_too": 228, "lines": 334, "pictures": 25, "share_at_the_border": 0.0, "share_where_the_line_goes_on": 0.7887931034482759, "share_where_the_line_ends_too": 0.19655172413793104, "where_it_goes_on": {"n": 865, "step_under_the_traced_end_median": 1.9261981244188962, "step_of_the_line_ahead_median": 1.3768294455622576, "share_where_the_line_ahead_is_dimmer": 0.6832369942196532, "z_under_median": 1.1673220893338316, "z_ahead_median": 0.6708863977372118}}}
+
+line_offsets.json {"rose1_svc": {"pixels": 95499, "mean_distance_px": 0.848264768135914, "share_by_distance": {"0 px": 0.3235112409554027, "1 px": 0.46507293270086597, "1.4 px": 0.08962397512015832, "2 px": 0.09547743955434089, "more": 0.026314411669232138}, "autocorrelation_of_the_distance_by_lag_px": {"1": 0.3779672710615329, "2": 0.07315009902395689, "4": -0.055485762105366605, "8": -0.07672565640141457, "16": -0.09180958034483111}, "SIGMA_px": 1.198295656907611, "LENGTH_px": 1.0330946902454923}, "rose1_dvc": {"pixels": 21522, "mean_distance_px": 0.5674392775141244, "share_by_distance": {"0 px": 0.47983458786358146, "1 px": 0.45228138648824456, "1.4 px": 0.03805408419291887, "2 px": 0.02615927887742775, "more": 0.0036706625778273397}, "autocorrelation_of_the_distance_by_lag_px": {"1": 0.2753371598325953, "2": 0.045625298498357815, "4": -0.00877713897914227, "8": -0.050346357088967966, "16": -0.09096417264915095}, "SIGMA_px": 0.7774956096747531, "LENGTH_px": 1.0}}
+
+tests: 27 passed, 0 failed
+harness_check.json {'g1_sprouts_dvc': True, 'g1_sprouts_inner': True, 'g1_sprouts_svc': True, 'g1_units_dvc': True, 'g1_units_inner': True, 'g1_units_svc': True, 'g1l_sprouts_dvc': True, 'g1l_sprouts_svc': True, 'g1l_units_dvc': True, 'g1l_units_svc': True, 'g1s_sprouts_dvc': True, 'g1s_sprouts_svc': True, 'g1s_units_dvc': True, 'g1s_units_svc': True, 'g1w_sprouts_svc': True, 'g1w_units_svc': True}
+check_sets.json {'g1_sprouts_dvc': 0, 'g1_sprouts_inner': 0, 'g1_sprouts_svc': 0, 'g1_units_dvc': 0, 'g1_units_inner': 0, 'g1_units_svc': 0, 'g1l_sprouts_dvc': 0, 'g1l_sprouts_svc': 0, 'g1l_units_dvc': 0, 'g1l_units_svc': 0, 'g1s_sprouts_dvc': 0, 'g1s_sprouts_svc': 0, 'g1s_units_dvc': 0, 'g1s_units_svc': 0, 'g1w_sprouts_svc': 0, 'g1w_units_svc': 0}

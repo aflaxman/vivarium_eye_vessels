@@ -1,0 +1,8 @@
+=== 19:55:06 start (waited 180 s for the load; load 4.94 5.30 5.90): direct_closed.py real angiovue_3mm triton_3mm plex_3mm
+angiovue_3mm real: {'superficial': (0.076, 0.035, 30, 'line:', 0.089), 'deep': (0.037, 0.011, 30, 'line:', 0.042), 'all': (0.072, 0.02, 30, 'line:', 0.086)}
+triton_3mm real: {'superficial': (0.157, 0.047, 36, 'line:', 0.158), 'deep': (0.059, 0.038, 36, 'line:', 0.065)}
+plex_3mm real: {'superficial': (0.07, 0.032, 108, 'line:', 0.089), 'retina': (0.076, 0.027, 109, 'line:', 0.097), 'deep': (0.044, 0.039, 100, 'line:', 0.056)}
+angiovue_3mm rendered: 100 pictures
+triton_3mm rendered: 100 pictures
+plex_3mm rendered: 92 pictures
+=== 19:55:17 end, exit code 0

@@ -1,0 +1,181 @@
+{
+ "checks": [
+  {
+   "check": "mean share of the length that cells occupy: formula against a simulated train",
+   "got": 0.44554365831960147,
+   "want": 0.4453904245578656,
+   "tolerance": 0.004,
+   "ok": true
+  },
+  {
+   "check": "that share lies in the published range of 0.41 to 0.48",
+   "got": 1.0,
+   "want": 1.0,
+   "tolerance": 0.0,
+   "ok": true
+  },
+  {
+   "check": "a train of half the cells per length has half the share (within 3 %)",
+   "got": 0.5048224138348758,
+   "want": 0.5,
+   "tolerance": 0.015,
+   "ok": true
+  },
+  {
+   "check": "single-file weight at 6.5 um, 10 um, 14 um",
+   "got": 6.0,
+   "want": 6.0,
+   "tolerance": 1e-12,
+   "ok": true
+  },
+  {
+   "check": "synthetic scene: five vessels found",
+   "got": 5.0,
+   "want": 5.0,
+   "tolerance": 0.0,
+   "ok": true
+  },
+  {
+   "check": "each 2.8 mm long",
+   "got": 0.0,
+   "want": 0.0,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "synthetic scene: cover equals the specification's array (pixels that differ)",
+   "got": 0.0,
+   "want": 0.0,
+   "tolerance": 0.0,
+   "ok": true
+  },
+  {
+   "check": "synthetic scene: looks equal the specification's array",
+   "got": 0.0,
+   "want": 0.0,
+   "tolerance": 0.0,
+   "ok": true
+  },
+  {
+   "check": "synthetic scene: signals equal the specification's (largest difference)",
+   "got": 0.0,
+   "want": 0.0,
+   "tolerance": 0.0,
+   "ok": true
+  },
+  {
+   "check": "moving share 1 in hundredths: signal against the plain one (largest difference)",
+   "got": 0.001137077808380127,
+   "want": 0.0,
+   "tolerance": 0.01,
+   "ok": true
+  },
+  {
+   "check": "train: mean factor over the capillary entries",
+   "got": 0.9707664847373962,
+   "want": 1.0,
+   "tolerance": 0.03,
+   "ok": true
+  },
+  {
+   "check": "train: share of capillary entries inside a cell",
+   "got": 0.4325188447531126,
+   "want": 0.44554365831960147,
+   "tolerance": 0.015,
+   "ok": true
+  },
+  {
+   "check": "train: the wide vessel is not modulated",
+   "got": 0.0,
+   "want": 0.0,
+   "tolerance": 0.0,
+   "ok": true
+  },
+  {
+   "check": "train: mean distance between cells along a vessel (um)",
+   "got": 21.49658002964286,
+   "want": 20.408163265306122,
+   "tolerance": 1.2,
+   "ok": true
+  },
+  {
+   "check": "train: its SD (um)",
+   "got": 7.560633070630273,
+   "want": 8.0,
+   "tolerance": 1.5,
+   "ok": true
+  },
+  {
+   "check": "train: between two repeats 5 ms apart the cells have moved 1.3 mm/s x 5 ms = 6.5 um along the walk",
+   "got": 6.5,
+   "want": 6.5,
+   "tolerance": 1.0,
+   "ok": true
+  },
+  {
+   "check": "density 0: the capillary is dark",
+   "got": 0.0,
+   "want": 0.0,
+   "tolerance": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "density 0.5, 1, 2: brightness rises",
+   "got": 1.0,
+   "want": 1.0,
+   "tolerance": 0.0,
+   "ok": true
+  },
+  {
+   "check": "density 1 everywhere is the chain as specified (largest difference in grey levels)",
+   "got": 4.0,
+   "want": 0.0,
+   "tolerance": 4.0,
+   "ok": true
+  },
+  {
+   "check": "density 1 everywhere is the chain as specified (mean difference in grey levels)",
+   "got": 0.002001817867036011,
+   "want": 0.0,
+   "tolerance": 0.2,
+   "ok": true
+  },
+  {
+   "check": "trains: the middle of the wide vessel is unchanged (largest difference, V)",
+   "got": 2.393233907937997e-06,
+   "want": 0.0,
+   "tolerance": 0.001,
+   "ok": true
+  },
+  {
+   "check": "trains: mean brightness of a capillary over that without trains",
+   "got": 0.9248840266437085,
+   "want": 1.0,
+   "tolerance": 0.12,
+   "ok": true
+  },
+  {
+   "check": "trains: the capillary varies more along its length (CV with trains above CV without)",
+   "got": 1.0,
+   "want": 1.0,
+   "tolerance": 0.0,
+   "ok": true
+  },
+  {
+   "check": "trains: two acquisitions differ",
+   "got": 1.0,
+   "want": 1.0,
+   "tolerance": 0.0,
+   "ok": true
+  },
+  {
+   "check": "a vessel that is not drawn is dark",
+   "got": 0.0,
+   "want": 0.0,
+   "tolerance": 1e-09,
+   "ok": true
+  }
+ ],
+ "passed": 25,
+ "of": 25
+}

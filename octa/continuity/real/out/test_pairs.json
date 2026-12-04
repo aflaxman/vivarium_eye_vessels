@@ -1,0 +1,272 @@
+[
+ {
+  "test": "registration: mean error of the map over the field (shift 6 px, 1.5 degrees, 1 % scale, a warp of up to 1.5 px)",
+  "measured": 0.0698418159234702,
+  "expected": 0.0,
+  "tolerance": 0.5,
+  "unit": "pixels",
+  "pass": true
+ },
+ {
+  "test": "registration: largest error",
+  "measured": 0.27697712325835044,
+  "expected": 0.0,
+  "tolerance": 1.2,
+  "unit": "pixels",
+  "pass": true
+ },
+ {
+  "test": "registration: correlation of the smoothed pictures after registration",
+  "measured": 0.9955810445038304,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "registration to a scan of half the sampling: mean error (pixels of A)",
+  "measured": 0.13412388068955852,
+  "expected": 0.0,
+  "tolerance": 0.7,
+  "unit": "pixels",
+  "pass": true
+ },
+ {
+  "test": "white level of the synthetic acquisition (240 is built in)",
+  "measured": 240.0,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "same tissue twice (speckle CV 0.2): length clear in A (0.4 W) that B does not show even at 0.25 W",
+  "measured": 0.01932401048363919,
+  "expected": 0.0,
+  "tolerance": 0.06,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "same tissue twice: the same against B moved by 150 um (chance)",
+  "measured": 0.8570026361522386,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "same tissue twice: unmatched at the same cut (0.4 in 0.4)",
+  "measured": 0.18028978541970447,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "same tissue twice: beading correlation (speckle is independent)",
+  "measured": 0.0817351772832594,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "same tissue twice: beading does not repeat",
+  "measured": 0.0817351772832594,
+  "expected": 0.0,
+  "tolerance": 0.1,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "a quarter of the segments missing in B: share of the length of A not in B",
+  "measured": 0.26727563790610215,
+  "expected": 0.2682328579901893,
+  "tolerance": 0.07,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "whole segments missing: the same against B moved by 150 um (chance)",
+  "measured": 0.8916645602013245,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "whole segments missing: share of the unmatched length in pieces over 80 um",
+  "measured": 0.32987012987012987,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "whole segments missing: share of the unmatched length in pieces under 30 um",
+  "measured": 0.13246753246753246,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "whole segments missing: stretches of A (60 um and more) missing as wholes",
+  "measured": 0.18710615608337372,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "whole segments missing: of the unmatched length in stretches of 60 um and more, the share in stretches missing as wholes",
+  "measured": 0.6427255985267035,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "whole segments missing: the share in partly matched stretches",
+  "measured": 0.285451197053407,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "whole segments missing: most of the unmatched length of long stretches lies in stretches missing as wholes",
+  "measured": 1.0,
+  "expected": 1.0,
+  "tolerance": 0.0,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "breaks of 60 um of axis (40 um dark) along every line of B: share of the length of A not in B",
+  "measured": 0.3444442810247397,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "dots along lines: share of the unmatched length in pieces over 80 um",
+  "measured": 0.06777996070726916,
+  "expected": 0.0,
+  "tolerance": 0.15,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "dots along lines: stretches of A missing as wholes",
+  "measured": 0.07367910809500727,
+  "expected": 0.0,
+  "tolerance": 0.1,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "dots along lines: share of the unmatched length in pieces under 30 um",
+  "measured": 0.2357563850687623,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "dots along lines: of the unmatched length in stretches of 60 um and more, the share in stretches missing as wholes",
+  "measured": 0.16026490066225166,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "dots along lines: the share in partly matched stretches",
+  "measured": 0.7933774834437086,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "dots along lines: little of the unmatched length of long stretches lies in stretches missing as wholes",
+  "measured": 0.16026490066225166,
+  "expected": 0.0,
+  "tolerance": 0.25,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "another tissue as B: unmatched share equals the chance control",
+  "measured": 0.8698981140340677,
+  "expected": 0.8955119186494496,
+  "tolerance": 0.06,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "beading that belongs to the tissue (the same in both pictures) is found again",
+  "measured": 1.0,
+  "expected": 1.0,
+  "tolerance": 0.0,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "beading of the tissue: correlation",
+  "measured": 0.8817345014629429,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "beading of the tissue: control (5 pixels along)",
+  "measured": 0.08278598979974239,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "twin: a picture sampled at every second pixel and enlarged again keeps its place (correlation of the smoothed pictures)",
+  "measured": 0.9923346536684339,
+  "expected": 1.0,
+  "tolerance": 0.05,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "twin: a pitch of 1.2 keeps its place",
+  "measured": 0.9999960094624034,
+  "expected": 1.0,
+  "tolerance": 0.03,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "tracer on a clean net with speckle of CV 0.15: share of its pixels on the true lines",
+  "measured": 0.9997846220116304,
+  "expected": 1.0,
+  "tolerance": 0.03,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "tracer: share of the true lines that it draws",
+  "measured": 0.9976910159529807,
+  "expected": 1.0,
+  "tolerance": 0.05,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "tracing measures: length per area of the tracer's drawing",
+  "measured": 11.556666213700312,
+  "expected": 11.540607848771325,
+  "tolerance": 0.8792844075254342,
+  "unit": "mm/mm2",
+  "pass": true
+ },
+ {
+  "test": "tracing measures: free ends per mm of a closed net",
+  "measured": 0.0192528801895991,
+  "expected": 0.0,
+  "tolerance": 0.4,
+  "unit": "per mm",
+  "pass": true
+ },
+ {
+  "test": "tracing measures: a mask drawn with the pen and thinned again has the length of its lines",
+  "measured": 11.636789332567467,
+  "expected": 11.540607848771325,
+  "tolerance": 0.8792844075254342,
+  "unit": "mm/mm2",
+  "pass": true
+ },
+ {
+  "test": "tracing measures: and no free ends",
+  "measured": 0.0,
+  "expected": 0.0,
+  "tolerance": 0.3,
+  "unit": "per mm",
+  "pass": true
+ },
+ {
+  "test": "tracing measures: share of the ground of the redrawn net inside cells (all but the cells cut by the frame)",
+  "measured": 0.8006497407712334,
+  "expected": 0.8,
+  "tolerance": 0.12,
+  "unit": "",
+  "pass": true
+ }
+]

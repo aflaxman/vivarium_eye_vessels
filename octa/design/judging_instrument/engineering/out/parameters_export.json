@@ -1,0 +1,302 @@
+{
+ "prototype": "export",
+ "preset_fields": 33,
+ "preset_fields_not_in_my_table": [],
+ "numbers_in_one_preset_by_introspection": 76,
+ "numbers_by_class": {
+  "P": 18,
+  "A": 60,
+  "F": 47,
+  "C": 8,
+  "D": 11
+ },
+ "total_without_numerical_settings": 136,
+ "fitted_on_sets_that_include_ROSE": 42,
+ "fitted_on_sets_that_include_OCTAGON_or_UT_FSOCTA": 39,
+ "numbers_that_differ_from_angiovue_3mm": {
+  "angiovue_3mm": 0,
+  "triton_3mm": 43,
+  "plex_3mm": 54,
+  "angiovue_6mm": 22,
+  "triton_6mm": 44,
+  "plex_6mm": 49,
+  "plex_3mm_unsharp": 46
+ },
+ "table": {
+  "field_mm": [
+   "P",
+   1,
+   ""
+  ],
+  "pixels": [
+   "P",
+   1,
+   "Li 2018 Table 1; Yao 2021; file sizes"
+  ],
+  "export_pixels": [
+   "P",
+   1,
+   ""
+  ],
+  "beam_fwhm_um": [
+   "P",
+   1,
+   "Su 2016 bench (AngioVue); A for Triton and PLEX"
+  ],
+  "overlap_b": [
+   "P",
+   1,
+   "Su 2016 Table 2; Triton 0.6: F (OCTAGON, N)"
+  ],
+  "repeats": [
+   "P",
+   1,
+   ""
+  ],
+  "interscan_ms": [
+   "P",
+   1,
+   ""
+  ],
+  "axial_fwhm_um": [
+   "A",
+   1,
+   "0 in every fitted preset: the gate is switched off"
+  ],
+  "volumes": [
+   "P",
+   1,
+   ""
+  ],
+  "scan_duty": [
+   "A",
+   1,
+   ""
+  ],
+  "speckle_cv": [
+   "F",
+   1,
+   "CV on large vessels: ROSE-1 (R), OCTAGON (N), AROMA"
+  ],
+  "speckle_corr": [
+   "F",
+   1,
+   "autocorrelation on large vessels: ROSE-1 (R), OCTAGON (N), AROMA"
+  ],
+  "smooth_px": [
+   "F",
+   1,
+   "width of thin vessels, edge of wide vessels: ROSE-1 (R), OCTAGON (N), AROMA"
+  ],
+  "row_gain_sd": [
+   "F",
+   1,
+   "0 in every fitted preset"
+  ],
+  "row_offset_removal": [
+   "F",
+   1,
+   "AROMA: slope of row means"
+  ],
+  "unsharp_amount": [
+   "A",
+   1,
+   "experiment only"
+  ],
+  "unsharp_px": [
+   "A",
+   1,
+   ""
+  ],
+  "tail_weight": [
+   "F",
+   1,
+   "Edmond, 80 pairs (AngioVue HD); A for Triton and PLEX"
+  ],
+  "tail_speckle_cv": [
+   "A",
+   1,
+   "set equal to speckle_cv"
+  ],
+  "removal_residue": [
+   "F",
+   1,
+   "ROSE-1 (R): 67 against 122 grey; OCTAGON (N); AROMA"
+  ],
+  "removal_alpha": [
+   "A",
+   1,
+   "set equal to the residue"
+  ],
+  "shadow": [
+   "A",
+   1,
+   ""
+  ],
+  "flow_amplitude_coupling": [
+   "A",
+   1,
+   "principle of the algorithms"
+  ],
+  "alpha0_per_ms": [
+   "P",
+   1,
+   "Hwang 2023: saturated"
+  ],
+  "speed0_mm_s": [
+   "P",
+   1,
+   ""
+  ],
+  "name": [
+   "C",
+   0,
+   ""
+  ],
+  "device": [
+   "C",
+   0,
+   ""
+  ],
+  "axial_profile": [
+   "C",
+   0,
+   ""
+  ],
+  "removal": [
+   "C",
+   0,
+   ""
+  ],
+  "slab_rule": [
+   "C",
+   0,
+   "a text; no code reads it"
+  ],
+  "background": [
+   "F",
+   24,
+   "8 numbers for each of 3 slabs: zone statistics of ROSE-1 (R), UT-FSOCTA (U), OCTAGON (N), AROMA, Edmond"
+  ],
+  "display": [
+   "F",
+   5,
+   "white: brightness of large vessels; 84 levels: histogram comb of ROSE-1 (R) and UT-FSOCTA (U); JPEG 75: files of OCTAGON (N); gamma 1 assumed"
+  ],
+  "motion": [
+   "A",
+   16,
+   "of the 16: line_rate, break_rate P (Camino 2016, AngioVue); raise_share, raise_mean, Triton line_rate and strong share F (OCTAGON, N); the other 10 assumed"
+  ],
+  "PIT_FLAT, PIT_EDGE, PIT_RIM": [
+   "F",
+   3,
+   "zeros against distance from the zone edge: ROSE-1 (R), UT-FSOCTA (U)"
+  ],
+  "background_gain 2.16 per decade": [
+   "P",
+   1,
+   "Gao 2016 Eq. 1"
+  ],
+  "flow lost between log10 R -0.5 and -1": [
+   "A",
+   2,
+   ""
+  ],
+  "depth cells of a thick vessel: 50 um, 1 to 12": [
+   "A",
+   3,
+   ""
+  ],
+  "blood above: radius from 7.5 um, scale 25 um": [
+   "A",
+   2,
+   ""
+  ],
+  "lines: texture CV 0.35, two-line share 0.2": [
+   "A",
+   2,
+   ""
+  ],
+  "band: 8 to n/3 B-scans": [
+   "A",
+   2,
+   ""
+  ],
+  "row-offset trend 15 rows": [
+   "A",
+   1,
+   ""
+  ],
+  "floaters: place, length, width, depth ranges": [
+   "A",
+   8,
+   ""
+  ],
+  "vignette and tilt shapes": [
+   "A",
+   2,
+   ""
+  ],
+  "grid: 4 fine pixels per A-scan, margin 8, StandinLayers 91 / 136 / 200 um, raster corrections": [
+   "C",
+   8,
+   ""
+  ],
+  "randomise: RATES healthy": [
+   "P",
+   4,
+   "Abu-Yaghi 2022 Table 1"
+  ],
+  "randomise: RATES clinic": [
+   "D",
+   8,
+   "counted on the AROMA grades"
+  ],
+  "randomise: signal SD 0.10, cuts": [
+   "D",
+   3,
+   "Gao 2016"
+  ],
+  "randomise: display_gain SD 0.05; speckle SD 0.10": [
+   "F",
+   2,
+   "spread between pictures: ROSE-1 (R), UT-FSOCTA (U), AROMA, OCTAGON (N)"
+  ],
+  "randomise: defocus sizes; tilt size; vignette": [
+   "A",
+   10,
+   "sizes assumed"
+  ],
+  "randomise: motion gamma shape 1.5": [
+   "F",
+   1,
+   "OCTAGON (N) line counts"
+  ],
+  "randomise: tails SD 0.11": [
+   "F",
+   1,
+   "Edmond"
+  ],
+  "labels: OCTA-500 cut 9.9 um, stroke 2.25 px": [
+   "P",
+   2,
+   "Kreitner 2024; prior_work_verified"
+  ],
+  "labels: ROSE thick 4.5 um, 2.6 px; thin 10.0, deep 1.07 mm/mm2": [
+   "F",
+   4,
+   "ROSE-1 labels (R)"
+  ],
+  "labels: visibility quantile 0.975": [
+   "P",
+   1,
+   "Gao 2016 noise threshold"
+  ],
+  "labels: zone gaps 30 and 60 um, cover 0.25, removed flow 0.2": [
+   "A",
+   4,
+   ""
+  ]
+ }
+}

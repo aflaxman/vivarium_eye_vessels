@@ -1,0 +1,12 @@
+export triton_3mm growth_2001_3__asis__s1: 5.8 s, peak 457 MB
+export plex_3mm growth_2001_3__asis__s1: 4.6 s, peak 588 MB
+export triton_3mm growth_57_3__asis__s1: 5.0 s, peak 616 MB
+export plex_3mm growth_57_3__asis__s1: 4.1 s, peak 616 MB
+export triton_3mm mesh_2001_3__asis__s1: 5.9 s, peak 623 MB
+export plex_3mm mesh_2001_3__asis__s1: 5.2 s, peak 637 MB
+export triton_3mm mesh_57_3__asis__s1: 6.5 s, peak 667 MB
+export plex_3mm mesh_57_3__asis__s1: 5.7 s, peak 667 MB
+export triton_3mm units_2001_3__asis__s1: 6.5 s, peak 682 MB
+export plex_3mm units_2001_3__asis__s1: 5.9 s, peak 682 MB
+export triton_3mm units_57_3__asis__s1: 6.7 s, peak 701 MB
+export plex_3mm units_57_3__asis__s1: 6.4 s, peak 701 MB

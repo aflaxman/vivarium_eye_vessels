@@ -1,0 +1,12 @@
+21:28:23 144 runs queued; budget 3.0 h; threads 2; load 3.2
+21:28:23 filter__giarratano__adaptive_threshold: dice 0.8416 params {'sigma_pre': 0.0, 'sigma_win': 32.0} cut -0.1 min_size 3 (0 s)
+21:28:24 filter__giarratano__vesselness: dice 0.8674 params {'sigmas': [0.5, 1.0], 'beta': 1.0, 'c_rel': 0.25} cut 0.15 min_size 10 (1 s)
+21:28:27 filter__rose1_svc__adaptive_threshold: dice 0.7029 params {'sigma_pre': 1.0, 'sigma_win': 8.0} cut 0.4 min_size 20 (3 s)
+21:28:39 filter__rose1_svc__vesselness: dice 0.7227 params {'sigmas': [1.5, 2.5, 3.5], 'beta': 1.0, 'c_rel': 0.25} cut 0.4 min_size 10 (12 s)
+21:29:13 filter__rose1_dvc__adaptive_threshold: cl_f1 0.2549 params {'sigma_pre': 1.0, 'sigma_win': 16.0} cut 1.1 min_size 10 (34 s)
+21:29:53 filter__rose1_dvc__vesselness: cl_f1 0.2910 params {'sigmas': [1.5, 2.5, 3.5], 'beta': 0.5, 'c_rel': 0.5} cut 0.4 min_size 0 (39 s)
+21:29:59 filter__octa500_3m__adaptive_threshold: dice 0.8041 params {'sigma_pre': 1.0, 'sigma_win': 32.0} cut 1.0 min_size 10 (4 s)
+21:30:12 filter__octa500_3m__vesselness: dice 0.7939 params {'sigmas': [2.0, 3.0, 4.0], 'beta': 1.0, 'c_rel': 0.5} cut 0.3 min_size 10 (11 s)
+21:31:19 sup__giarratano__unet__s0: dice 0.8977 +- 0.0105  dice 0.8977 cldice 0.9231 clF1 0.9974 pred/label fraction 0.3903/0.3886 thr 0.6 train 66 s eval 0 s
+21:33:03 sup__rose1_svc__unet__s0: dice 0.7797 +- 0.0547  dice 0.7797 cldice 0.6534 clF1 0.8130 pred/label fraction 0.1630/0.1854 thr 0.6 train 102 s eval 1 s
+21:37:58 sup__rose1_dvc__unet__s0: cl_f1 0.5999 +- 0.1210  dice 0.4845 cldice 0.5235 clF1 0.5999 pred/label fraction 0.0664/0.0331 thr 0.7 train 292 s eval 3 s

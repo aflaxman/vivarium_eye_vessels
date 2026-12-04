@@ -1,0 +1,70 @@
+angiovue_3mm lobules_6001_3: scene in 32 s (45 cells, 7.5 M entries)
+   D15_VL: render 11 s per acquisition, all 16 s | sup: cut for 15 mm 0.341, rater 0.029, bead 0.187, judge ridges 0.48484848484848486, grain 0.10841105403389639
+   D12_VL: render 9 s per acquisition, all 14 s | sup: cut for 15 mm 0.356, rater 0.063, bead 0.182, judge ridges 0.5042780748663102, grain 0.10598874454487495
+   F_VL: render 10 s per acquisition, all 16 s | sup: cut for 15 mm 0.35, rater 0.096, bead 0.179, judge ridges 0.4969806763285024, grain 0.11558622126751066
+angiovue_3mm lobules_6001_3: done in 79 s
+triton_3mm lobules_6001_3: scene in 31 s (45 cells, 8.2 M entries)
+   D20_A0: render 6 s per acquisition, all 12 s | sup: cut for 15 mm 0.382, rater 0.112, bead 0.165, judge ridges 0.50625, grain 0.07408193708892771
+   D20_L: render 5 s per acquisition, all 12 s | sup: cut for 15 mm 0.357, rater 0.033, bead 0.168, judge ridges 0.4750681417348084, grain 0.06765166575902798
+   D20_VL: render 6 s per acquisition, all 38 s | sup: cut for 15 mm 0.348, rater 0.022, bead 0.176, judge ridges 0.47555096418732784, grain 0.07237862370354495
+   D15_VL: render 6 s per acquisition, all 12 s | sup: cut for 15 mm 0.356, rater 0.055, bead 0.168, judge ridges 0.4890058904220124, grain 0.06929645580072963
+   D12_VL: render 7 s per acquisition, all 13 s | sup: cut for 15 mm 0.37, rater 0.079, bead 0.160, judge ridges 0.5073297914207004, grain 0.048707536983291125
+   F_VL: render 6 s per acquisition, all 13 s | sup: cut for 15 mm 0.363, rater 0.133, bead 0.155, judge ridges 0.49377593360995853, grain 0.07883691912454457
+   FD20_VL: render 6 s per acquisition, all 17 s | sup: cut for 15 mm 0.322, rater 0.003, bead 0.186, judge ridges 0.448559670781893, grain 0.059386774672820226
+triton_3mm lobules_6001_3: done in 148 s
+tracing_0_3: scene in 4 s
+   A0 seed 1: 11 s
+   A0 seed 2: 16 s
+   L seed 1: 23 s
+   L seed 2: 30 s
+   VL seed 1: 36 s
+   VL seed 2: 41 s
+tracing_1_3: scene in 3 s
+   A0 seed 1: 9 s
+   A0 seed 2: 14 s
+   L seed 1: 20 s
+   L seed 2: 27 s
+   VL seed 1: 35 s
+   VL seed 2: 41 s
+tracing_2_3: scene in 3 s
+   A0 seed 1: 9 s
+   A0 seed 2: 17 s
+   L seed 1: 23 s
+   L seed 2: 29 s
+   VL seed 1: 36 s
+   VL seed 2: 42 s
+tracing_3_3: scene in 1 s
+   A0 seed 1: 4 s
+   A0 seed 2: 8 s
+   L seed 1: 12 s
+   L seed 2: 16 s
+   VL seed 1: 20 s
+   VL seed 2: 25 s
+angiovue_3mm lobulesT1_6001_3: scene in 32 s (45 cells, 7.2 M entries)
+   VL: render 11 s per acquisition, all 21 s | sup: cut for 15 mm 0.374, rater 0.103, bead 0.179, judge ridges 0.5142602495543672, grain 0.10440297174862712
+   VLB: render 23 s per acquisition, all 32 s | sup: cut for 15 mm 0.374, rater 0.104, bead 0.183, judge ridges 0.5263559969442323, grain 0.10995270157404015
+angiovue_3mm lobulesT1_6001_3: done in 84 s
+triton_3mm lobulesT1_6001_3: scene in 30 s (45 cells, 7.9 M entries)
+   VL: render 6 s per acquisition, all 14 s | sup: cut for 15 mm 0.388, rater 0.178, bead 0.162, judge ridges 0.5165289256198347, grain 0.04804421493009177
+   VLB: render 16 s per acquisition, all 25 s | sup: cut for 15 mm 0.392, rater 0.198, bead 0.168, judge ridges 0.5399978809069719, grain 0.06681802897816942
+triton_3mm lobulesT1_6001_3: done in 69 s
+angiovue_3mm sprouts_6001_3: scene in 27 s (45 cells, 7.0 M entries)
+   D20_A0: render 9 s per acquisition, all 14 s | sup: cut for 15 mm 0.398, rater 0.245, bead 0.179, judge ridges 0.5447860962566845, grain 0.11128567151178476
+   D20_VL: render 10 s per acquisition, all 42 s | sup: cut for 15 mm 0.338, rater 0.015, bead 0.203, judge ridges 0.46906035141329255, grain 0.10870429412373071
+   D15_VL: render 10 s per acquisition, all 16 s | sup: cut for 15 mm 0.348, rater 0.024, bead 0.189, judge ridges 0.4818713450292398, grain 0.11062999997327858
+angiovue_3mm sprouts_6001_3: done in 99 s
+triton_3mm sprouts_6001_3: scene in 28 s (45 cells, 7.7 M entries)
+   D20_A0: render 7 s per acquisition, all 14 s | sup: cut for 15 mm 0.379, rater 0.114, bead 0.168, judge ridges 0.5034722222222222, grain 0.06554306328315737
+   D20_VL: render 7 s per acquisition, all 37 s | sup: cut for 15 mm 0.345, rater 0.036, bead 0.179, judge ridges 0.46584699453551914, grain 0.06581890160836176
+   D15_VL: render 6 s per acquisition, all 12 s | sup: cut for 15 mm 0.355, rater 0.056, bead 0.168, judge ridges 0.48079561042524005, grain 0.06998905428914073
+triton_3mm sprouts_6001_3: done in 90 s
+angiovue_3mm units_6001_3: scene in 27 s (45 cells, 6.8 M entries)
+   D20_VLB: render 20 s per acquisition, all 25 s | sup: cut for 15 mm 0.285, rater 0.005, bead 0.225, judge ridges 0.4897294234310809, grain 0.10559162062346392
+   D20_A0: render 10 s per acquisition, all 15 s | sup: cut for 15 mm 0.361, rater 0.109, bead 0.187, judge ridges 0.5429717341482048, grain 0.1035969438405403
+   D20_VL: render 9 s per acquisition, all 17 s | sup: cut for 15 mm 0.3, rater 0.012, bead 0.211, judge ridges 0.47748447204968947, grain 0.1100171222127257
+angiovue_3mm units_6001_3: done in 85 s
+triton_3mm units_6001_3: scene in 27 s (45 cells, 7.4 M entries)
+   D20_VLB: render 15 s per acquisition, all 21 s | sup: cut for 15 mm 0.3, rater 0.007, bead 0.199, judge ridges 0.48991985975457053, grain 0.06318718336033471
+   D20_A0: render 5 s per acquisition, all 11 s | sup: cut for 15 mm 0.345, rater 0.059, bead 0.175, judge ridges 0.5015723270440252, grain 0.07978346304520245
+   D20_VL: render 7 s per acquisition, all 16 s | sup: cut for 15 mm 0.317, rater 0.011, bead 0.191, judge ridges 0.4817001180637544, grain 0.07131474848436241
+triton_3mm units_6001_3: done in 75 s

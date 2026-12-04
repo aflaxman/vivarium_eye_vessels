@@ -1,0 +1,23 @@
+17:12:54 6001 built and measured
+17:13:47 6002
+17:14:58 6001 m4
+a_in_b pieces 95332 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0 b_in_a pieces 95332 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0 
+a_in_b pieces 155213 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0 b_in_a pieces 155213 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0 
+17:16:04 6006 m4
+r3 6001 triton_3mm 33.3 s
+r3 6001 plex_3mm 26.9 s
+r3 6002 triton_3mm 24.1 s
+r3 6002 plex_3mm 19.7 s
+r3        triton_3mm all  sup  n=2 | spread_V 0.075 | bed_brightness_V 0.402 | stand_out 11.500 | stand_out_thin 11.500 | closed_share_at_15 0.390 | largest_piece_at_15 0.186 | alignment_between_300_at_14 -0.190 | share_in_links_at_14 0.464
+r3        triton_3mm all  deep n=2 | bright_centres_per_mm2 26.697 | alignment_150um 0.210 | radial_cos2 0.448
+r3        triton_3mm loss sup  n=2 | spread_V 0.083 | bed_brightness_V 0.387 | stand_out 10.750 | stand_out_thin 10.750 | closed_share_at_15 0.397 | largest_piece_at_15 0.194 | alignment_between_300_at_14 -0.188 | share_in_links_at_14 0.475
+r3        triton_3mm loss deep n=2 | bright_centres_per_mm2 28.002 | alignment_150um 0.223 | radial_cos2 0.450
+r3        plex_3mm   all  sup  n=2 | spread_V 0.114 | bed_brightness_V 0.402 | stand_out 4.750 | stand_out_thin 4.750 | closed_share_at_15 0.291 | largest_piece_at_15 0.180 | alignment_between_300_at_14 -0.156 | share_in_links_at_14 0.400
+r3        plex_3mm   all  deep n=2 | bright_centres_per_mm2 40.391 | alignment_150um 0.291 | radial_cos2 0.484
+r3        plex_3mm   loss sup  n=2 | spread_V 0.114 | bed_brightness_V 0.402 | stand_out 4.750 | stand_out_thin 4.750 | closed_share_at_15 0.291 | largest_piece_at_15 0.180 | alignment_between_300_at_14 -0.156 | share_in_links_at_14 0.400
+r3        plex_3mm   loss deep n=2 | bright_centres_per_mm2 40.391 | alignment_150um 0.291 | radial_cos2 0.484
+wrote work/look/r3_triton.png
+wrote work/look/r3_plex.png
+17:18:12 LOOK DONE
+{"seconds": 11.8, "segments": 155275, "peak_mb": 449, "mm": {"svp": 1018, "icp": 928, "dcp": 899}, "under": 0, "wiring": {"share_of_the_length_not_drawn_in_what_is_saved": 0.0020096647895619163, "left_standing_on_no_way_in_what_is_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "what_is_saved_decided_otherwise_with_a_box_smaller_by_mm": {"0.3": {"pieces": 0, "mm": 0.0, "by_bed": {}, "where": []}}}}
+17:18:45 Q4 DONE

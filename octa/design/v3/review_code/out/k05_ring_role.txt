@@ -1,0 +1,16 @@
+eye 6001: perimeter of the declared outline 2.1106 mm -> the chain has 211 nodes and 211 pieces; pieces of role 4 in the file: 240; their nodes: 240, with 1 / 2 / 3 such pieces: 0 / 240 / 0
+   nodes of role-4 pieces lie -0.06 to 3.93 um outside the declared outline; farther than 4 um outside: 0; role-4 pieces longer than 11 um: 21, shorter than 9 um: 134; links (prototype's numbering of strands) among them: 211
+eye 6002: perimeter of the declared outline 2.6123 mm -> the chain has 261 nodes and 261 pieces; pieces of role 4 in the file: 279; their nodes: 279, with 1 / 2 / 3 such pieces: 0 / 279 / 0
+   nodes of role-4 pieces lie -0.24 to 4.11 um outside the declared outline; farther than 4 um outside: 1; role-4 pieces longer than 11 um: 31, shorter than 9 um: 99; links (prototype's numbering of strands) among them: 262
+eye 6003: perimeter of the declared outline 2.3388 mm -> the chain has 234 nodes and 234 pieces; pieces of role 4 in the file: 249; their nodes: 249, with 1 / 2 / 3 such pieces: 0 / 249 / 0
+   nodes of role-4 pieces lie -0.56 to 3.71 um outside the declared outline; farther than 4 um outside: 0; role-4 pieces longer than 11 um: 36, shorter than 9 um: 89; links (prototype's numbering of strands) among them: 234
+eye 6004: perimeter of the declared outline 1.9605 mm -> the chain has 196 nodes and 196 pieces; pieces of role 4 in the file: 205; their nodes: 205, with 1 / 2 / 3 such pieces: 0 / 205 / 0
+   nodes of role-4 pieces lie -1.89 to 3.79 um outside the declared outline; farther than 4 um outside: 0; role-4 pieces longer than 11 um: 25, shorter than 9 um: 67; links (prototype's numbering of strands) among them: 196
+eye 6005: perimeter of the declared outline 1.9717 mm -> the chain has 197 nodes and 197 pieces; pieces of role 4 in the file: 220; their nodes: 220, with 1 / 2 / 3 such pieces: 0 / 220 / 0
+   nodes of role-4 pieces lie -0.57 to 3.95 um outside the declared outline; farther than 4 um outside: 0; role-4 pieces longer than 11 um: 15, shorter than 9 um: 94; links (prototype's numbering of strands) among them: 197
+eye 6006: perimeter of the declared outline 1.6868 mm -> the chain has 169 nodes and 169 pieces; pieces of role 4 in the file: 202; their nodes: 226, with 1 / 2 / 3 such pieces: 51 / 172 / 3
+   nodes of role-4 pieces lie -0.26 to 80.38 um outside the declared outline; farther than 4 um outside: 52; role-4 pieces longer than 11 um: 50, shorter than 9 um: 57; links (prototype's numbering of strands) among them: 184
+eye 6007: perimeter of the declared outline 1.6886 mm -> the chain has 169 nodes and 169 pieces; pieces of role 4 in the file: 206; their nodes: 225, with 1 / 2 / 3 such pieces: 39 / 185 / 1
+   nodes of role-4 pieces lie -0.28 to 85.35 um outside the declared outline; farther than 4 um outside: 38; role-4 pieces longer than 11 um: 30, shorter than 9 um: 88; links (prototype's numbering of strands) among them: 184
+eye 6008: perimeter of the declared outline 2.3367 mm -> the chain has 234 nodes and 234 pieces; pieces of role 4 in the file: 264; their nodes: 264, with 1 / 2 / 3 such pieces: 0 / 264 / 0
+   nodes of role-4 pieces lie -1.03 to 3.86 um outside the declared outline; farther than 4 um outside: 0; role-4 pieces longer than 11 um: 33, shorter than 9 um: 143; links (prototype's numbering of strands) among them: 234

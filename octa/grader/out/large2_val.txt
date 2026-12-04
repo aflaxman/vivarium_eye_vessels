@@ -1,0 +1,4 @@
+large nothing_removed                           : found 0.727 precision 0.818 Dice 0.768 | F 0.0552 (0.0623) L 2.01 (2.65) width 2.79 (2.38) shares 0.63/0.31/0.063 (0.71/0.24/0.045) cost 0.751
+large as_the_set_maker_ran_it_without_the_border: found 0.693 precision 0.824 Dice 0.751 | F 0.0522 (0.0623) L 1.91 (2.65) width 2.78 (2.38) shares 0.64/0.30/0.059 (0.71/0.24/0.045) cost 0.881
+large label_as_truth                            : found 0.727 precision 0.877 Dice 0.794 | F 0.0515 (0.0623) L 1.83 (2.65) width 2.85 (2.38) shares 0.60/0.33/0.066 (0.71/0.24/0.045) cost 0.942
+10 pictures, 43 s

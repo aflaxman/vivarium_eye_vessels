@@ -1,0 +1,156 @@
+21:40:00 144 runs queued; budget 3.0 h; threads 2; load 9.1
+21:40:01 filter__giarratano__adaptive_threshold: dice 0.8403 params {'sigma_pre': 0.0, 'sigma_win': 64.0} cut -0.1 min_size 3 (1 s)
+21:40:08 filter__giarratano__vesselness: dice 0.8684 params {'sigmas': [0.5, 1.0], 'beta': 1.0, 'c_rel': 0.125} cut 0.5 min_size 10 (7 s)
+21:40:27 filter__rose1_svc__adaptive_threshold: dice 0.7029 params {'sigma_pre': 1.0, 'sigma_win': 8.0} cut 0.4 min_size 20 (19 s)
+21:41:33 filter__rose1_svc__vesselness: dice 0.7227 params {'sigmas': [1.5, 2.5, 3.5], 'beta': 1.0, 'c_rel': 0.25} cut 0.4 min_size 10 (65 s)
+21:43:31 filter__rose1_dvc__adaptive_threshold: cl_f1 0.2549 params {'sigma_pre': 1.0, 'sigma_win': 16.0} cut 1.1 min_size 10 (117 s)
+21:46:21 filter__rose1_dvc__vesselness: cl_f1 0.2910 params {'sigmas': [1.5, 2.5, 3.5], 'beta': 0.5, 'c_rel': 0.5} cut 0.4 min_size 0 (169 s)
+21:46:37 filter__octa500_3m__adaptive_threshold: dice 0.8003 params {'sigma_pre': 1.0, 'sigma_win': 64.0} cut 1.1 min_size 10 (13 s)
+21:47:25 filter__octa500_3m__vesselness: dice 0.7939 params {'sigmas': [2.0, 3.0, 4.0], 'beta': 1.0, 'c_rel': 0.5} cut 0.3 min_size 10 (46 s)
+21:50:32 sup__giarratano__unet__s0: dice 0.8987 +- 0.0109  dice 0.8987 cldice 0.9252 clF1 0.9976 pred/label fraction 0.3999/0.3886 thr 0.55 train 185 s eval 0 s
+22:00:31 sup__rose1_svc__unet__s0: dice 0.7783 +- 0.0519  dice 0.7783 cldice 0.6600 clF1 0.8236 pred/label fraction 0.1733/0.1854 thr 0.5 train 596 s eval 3 s
+22:00:38 144 runs queued; budget 2.75 h; threads 2; load 6.9
+22:02:45 144 runs queued; budget 2.7 h; threads 1; load 5.6
+22:06:17 sup__rose1_dvc__unet__s0: cl_f1 0.6269 +- 0.1044  dice 0.5014 cldice 0.5480 clF1 0.6269 pred/label fraction 0.0630/0.0331 thr 0.7 train 208 s eval 3 s
+22:10:51 sup__octa500_3m__unet__s0: dice 0.9063 +- 0.0222  dice 0.9063 cldice 0.9274 clF1 0.9606 pred/label fraction 0.0642/0.0675 thr 0.3 train 267 s eval 6 s
+22:14:25 sim__kreitner__giarratano__unet__s0: dice 0.8465 +- 0.0108  dice 0.8465 cldice 0.8788 clF1 0.9913 pred/label fraction 0.3800/0.3886 thr 0.5 train 207 s eval 5 s
+22:18:31 sim__kreitner__rose1_svc__unet__s0: dice 0.6712 +- 0.0305  dice 0.6712 cldice 0.5889 clF1 0.8376 pred/label fraction 0.2160/0.1854 thr 0.5 train 238 s eval 6 s
+22:22:56 sim__kreitner__rose1_dvc__unet__s0: cl_f1 0.1555 +- 0.0715  dice 0.1208 cldice 0.1307 clF1 0.1555 pred/label fraction 0.4191/0.0331 thr 0.5 train 244 s eval 19 s
+22:26:45 sim__kreitner__octa500_3m__unet__s0: dice 0.7845 +- 0.0248  dice 0.7845 cldice 0.8616 clF1 0.9051 pred/label fraction 0.0830/0.0675 thr 0.55 train 220 s eval 8 s
+22:27:18 few__giarratano__unet__k1__d0__scratch: dice 0.7056 +- 0.1065  dice 0.7056 cldice 0.7090 clF1 0.8574 pred/label fraction 0.2454/0.3886 thr 0.05 train 32 s eval 1 s
+22:27:59 few__giarratano__unet__k1__d0__kreitner: dice 0.7208 +- 0.0993  dice 0.7208 cldice 0.7354 clF1 0.9239 pred/label fraction 0.2538/0.3886 thr 0.05 train 41 s eval 0 s
+22:28:33 few__giarratano__unet__k2__d0__scratch: dice 0.8335 +- 0.0936  dice 0.8335 cldice 0.8524 clF1 0.9433 pred/label fraction 0.4658/0.3886 thr 0.5 train 33 s eval 1 s
+22:29:21 few__giarratano__unet__k2__d0__kreitner: dice 0.8269 +- 0.0995  dice 0.8269 cldice 0.8446 clF1 0.9272 pred/label fraction 0.4702/0.3886 thr 0.5 train 47 s eval 0 s
+22:30:00 few__giarratano__unet__k5__d0__scratch: dice 0.8344 +- 0.1005  dice 0.8344 cldice 0.8543 clF1 0.9414 pred/label fraction 0.4785/0.3886 thr 0.5 train 39 s eval 0 s
+22:30:48 few__giarratano__unet__k5__d0__kreitner: dice 0.8412 +- 0.0838  dice 0.8412 cldice 0.8608 clF1 0.9427 pred/label fraction 0.4733/0.3886 thr 0.5 train 47 s eval 0 s
+22:31:53 few__giarratano__unet__k10__d0__scratch: dice 0.8888 +- 0.0230  dice 0.8888 cldice 0.9133 clF1 0.9845 pred/label fraction 0.4220/0.3886 thr 0.5 train 65 s eval 1 s
+22:32:48 few__giarratano__unet__k10__d0__kreitner: dice 0.8655 +- 0.0623  dice 0.8655 cldice 0.8945 clF1 0.9816 pred/label fraction 0.3941/0.3886 thr 0.5 train 54 s eval 0 s
+22:33:40 few__giarratano__unet__k20__d0__scratch: dice 0.8922 +- 0.0190  dice 0.8922 cldice 0.9198 clF1 0.9961 pred/label fraction 0.4106/0.3886 thr 0.5 train 51 s eval 0 s
+22:34:33 few__giarratano__unet__k20__d0__kreitner: dice 0.8961 +- 0.0141  dice 0.8961 cldice 0.9248 clF1 0.9970 pred/label fraction 0.4164/0.3886 thr 0.5 train 53 s eval 0 s
+22:34:56 few__giarratano__unet__k1__d1__scratch: dice 0.8446 +- 0.0541  dice 0.8446 cldice 0.8675 clF1 0.9634 pred/label fraction 0.4067/0.3886 thr 0.5 train 22 s eval 0 s
+22:35:19 few__giarratano__unet__k1__d1__kreitner: dice 0.8150 +- 0.0860  dice 0.8150 cldice 0.8316 clF1 0.9262 pred/label fraction 0.4156/0.3886 thr 0.5 train 23 s eval 0 s
+22:35:42 few__giarratano__unet__k2__d1__scratch: dice 0.8178 +- 0.1144  dice 0.8178 cldice 0.8467 clF1 0.9396 pred/label fraction 0.5065/0.3886 thr 0.5 train 23 s eval 0 s
+22:36:09 few__giarratano__unet__k2__d1__kreitner: dice 0.8107 +- 0.1162  dice 0.8107 cldice 0.8340 clF1 0.9154 pred/label fraction 0.5027/0.3886 thr 0.5 train 26 s eval 0 s
+22:36:43 few__giarratano__unet__k5__d1__scratch: dice 0.8850 +- 0.0166  dice 0.8850 cldice 0.9167 clF1 0.9957 pred/label fraction 0.4362/0.3886 thr 0.45 train 34 s eval 0 s
+22:37:12 few__giarratano__unet__k5__d1__kreitner: dice 0.8837 +- 0.0185  dice 0.8837 cldice 0.9170 clF1 0.9955 pred/label fraction 0.4384/0.3886 thr 0.45 train 29 s eval 0 s
+22:38:00 few__giarratano__unet__k10__d1__scratch: dice 0.8781 +- 0.0392  dice 0.8781 cldice 0.9068 clF1 0.9920 pred/label fraction 0.3966/0.3886 thr 0.5 train 47 s eval 1 s
+22:39:19 few__giarratano__unet__k10__d1__kreitner: dice 0.8722 +- 0.0472  dice 0.8722 cldice 0.9015 clF1 0.9855 pred/label fraction 0.3966/0.3886 thr 0.5 train 78 s eval 1 s
+22:40:29 few__giarratano__unet__k20__d1__scratch: dice 0.8942 +- 0.0163  dice 0.8942 cldice 0.9201 clF1 0.9965 pred/label fraction 0.4046/0.3886 thr 0.5 train 70 s eval 1 s
+22:49:53 147 runs queued; budget 2.0 h; threads 1; load 7.5
+22:50:33 few__giarratano__unet__k1__d0__kreitner: dice 0.7936 +- 0.0470  dice 0.7936 cldice 0.8218 clF1 0.9680 pred/label fraction 0.3218/0.3886 thr 0.05 train 38 s eval 0 s
+22:51:14 few__giarratano__unet__k2__d0__kreitner: dice 0.8553 +- 0.0613  dice 0.8553 cldice 0.8757 clF1 0.9569 pred/label fraction 0.4495/0.3886 thr 0.5 train 40 s eval 0 s
+22:52:03 few__giarratano__unet__k5__d0__kreitner: dice 0.8636 +- 0.0486  dice 0.8636 cldice 0.8853 clF1 0.9644 pred/label fraction 0.4537/0.3886 thr 0.5 train 49 s eval 0 s
+22:53:07 few__giarratano__unet__k10__d0__kreitner: dice 0.8923 +- 0.0155  dice 0.8923 cldice 0.9192 clF1 0.9931 pred/label fraction 0.4149/0.3886 thr 0.5 train 64 s eval 1 s
+22:54:15 few__giarratano__unet__k20__d0__kreitner: dice 0.8901 +- 0.0182  dice 0.8901 cldice 0.9207 clF1 0.9966 pred/label fraction 0.4120/0.3886 thr 0.5 train 68 s eval 1 s
+22:54:46 few__giarratano__unet__k1__d1__kreitner: dice 0.8757 +- 0.0181  dice 0.8757 cldice 0.8992 clF1 0.9835 pred/label fraction 0.4053/0.3886 thr 0.35 train 31 s eval 0 s
+22:55:21 few__giarratano__unet__k2__d1__kreitner: dice 0.8392 +- 0.0756  dice 0.8392 cldice 0.8646 clF1 0.9448 pred/label fraction 0.4775/0.3886 thr 0.5 train 34 s eval 0 s
+22:55:58 few__giarratano__unet__k5__d1__kreitner: dice 0.8754 +- 0.0219  dice 0.8754 cldice 0.9121 clF1 0.9948 pred/label fraction 0.4441/0.3886 thr 0.4 train 37 s eval 0 s
+22:56:46 few__giarratano__unet__k10__d1__kreitner: dice 0.8743 +- 0.0405  dice 0.8743 cldice 0.9048 clF1 0.9893 pred/label fraction 0.3991/0.3886 thr 0.5 train 47 s eval 1 s
+22:57:40 few__giarratano__unet__k20__d1__kreitner: dice 0.8911 +- 0.0166  dice 0.8911 cldice 0.9202 clF1 0.9971 pred/label fraction 0.4068/0.3886 thr 0.5 train 54 s eval 0 s
+22:58:10 few__giarratano__unet__k1__d2__scratch: dice 0.8305 +- 0.0788  dice 0.8305 cldice 0.8547 clF1 0.9602 pred/label fraction 0.4499/0.3886 thr 0.5 train 30 s eval 0 s
+22:58:44 few__giarratano__unet__k1__d2__kreitner: dice 0.8586 +- 0.0351  dice 0.8586 cldice 0.8800 clF1 0.9646 pred/label fraction 0.4124/0.3886 thr 0.55 train 33 s eval 0 s
+22:59:09 few__giarratano__unet__k2__d2__scratch: dice 0.8173 +- 0.1204  dice 0.8173 cldice 0.8370 clF1 0.9178 pred/label fraction 0.4806/0.3886 thr 0.5 train 25 s eval 0 s
+22:59:30 few__giarratano__unet__k2__d2__kreitner: dice 0.8869 +- 0.0151  dice 0.8869 cldice 0.9135 clF1 0.9881 pred/label fraction 0.4154/0.3886 thr 0.5 train 21 s eval 0 s
+23:00:00 few__giarratano__unet__k5__d2__scratch: dice 0.8422 +- 0.0892  dice 0.8422 cldice 0.8634 clF1 0.9464 pred/label fraction 0.4521/0.3886 thr 0.5 train 30 s eval 0 s
+23:00:28 few__giarratano__unet__k5__d2__kreitner: dice 0.8891 +- 0.0149  dice 0.8891 cldice 0.9125 clF1 0.9878 pred/label fraction 0.4094/0.3886 thr 0.5 train 28 s eval 0 s
+23:01:02 few__giarratano__unet__k10__d2__scratch: dice 0.8935 +- 0.0160  dice 0.8935 cldice 0.9196 clF1 0.9963 pred/label fraction 0.4070/0.3886 thr 0.5 train 33 s eval 0 s
+23:01:36 few__giarratano__unet__k10__d2__kreitner: dice 0.8829 +- 0.0263  dice 0.8829 cldice 0.9134 clF1 0.9951 pred/label fraction 0.4067/0.3886 thr 0.5 train 34 s eval 0 s
+23:02:17 few__giarratano__unet__k20__d2__scratch: dice 0.8941 +- 0.0156  dice 0.8941 cldice 0.9218 clF1 0.9966 pred/label fraction 0.4161/0.3886 thr 0.5 train 40 s eval 0 s
+23:02:58 few__giarratano__unet__k20__d2__kreitner: dice 0.8883 +- 0.0197  dice 0.8883 cldice 0.9188 clF1 0.9967 pred/label fraction 0.4105/0.3886 thr 0.5 train 41 s eval 0 s
+23:03:27 few__octa500_3m__unet__k1__d0__scratch: dice 0.8837 +- 0.0265  dice 0.8837 cldice 0.9087 clF1 0.9473 pred/label fraction 0.0677/0.0675 thr 0.5 train 23 s eval 6 s
+23:04:02 few__octa500_3m__unet__k1__d0__kreitner: dice 0.8881 +- 0.0252  dice 0.8881 cldice 0.9091 clF1 0.9488 pred/label fraction 0.0695/0.0675 thr 0.5 train 27 s eval 8 s
+23:04:44 few__octa500_3m__unet__k2__d0__scratch: dice 0.8834 +- 0.0197  dice 0.8834 cldice 0.9059 clF1 0.9426 pred/label fraction 0.0627/0.0675 thr 0.5 train 34 s eval 7 s
+23:05:31 few__octa500_3m__unet__k2__d0__kreitner: dice 0.8847 +- 0.0225  dice 0.8847 cldice 0.9038 clF1 0.9425 pred/label fraction 0.0664/0.0675 thr 0.5 train 40 s eval 7 s
+23:06:11 few__octa500_3m__unet__k5__d0__scratch: dice 0.8858 +- 0.0208  dice 0.8858 cldice 0.9067 clF1 0.9449 pred/label fraction 0.0624/0.0675 thr 0.5 train 34 s eval 6 s
+23:06:54 few__octa500_3m__unet__k5__d0__kreitner: dice 0.8904 +- 0.0229  dice 0.8904 cldice 0.9101 clF1 0.9501 pred/label fraction 0.0668/0.0675 thr 0.5 train 36 s eval 7 s
+23:07:52 few__octa500_3m__unet__k10__d0__scratch: dice 0.8948 +- 0.0230  dice 0.8948 cldice 0.9162 clF1 0.9535 pred/label fraction 0.0655/0.0675 thr 0.5 train 52 s eval 7 s
+23:08:54 few__octa500_3m__unet__k10__d0__kreitner: dice 0.8926 +- 0.0236  dice 0.8926 cldice 0.9168 clF1 0.9542 pred/label fraction 0.0700/0.0675 thr 0.5 train 54 s eval 8 s
+23:10:10 few__octa500_3m__unet__k20__d0__scratch: dice 0.8976 +- 0.0222  dice 0.8976 cldice 0.9176 clF1 0.9528 pred/label fraction 0.0646/0.0675 thr 0.5 train 68 s eval 8 s
+23:11:11 few__octa500_3m__unet__k20__d0__kreitner: dice 0.8956 +- 0.0218  dice 0.8956 cldice 0.9173 clF1 0.9552 pred/label fraction 0.0677/0.0675 thr 0.5 train 54 s eval 7 s
+23:11:48 few__octa500_3m__unet__k1__d1__scratch: dice 0.8675 +- 0.0339  dice 0.8675 cldice 0.8883 clF1 0.9326 pred/label fraction 0.0721/0.0675 thr 0.5 train 28 s eval 9 s
+23:12:34 few__octa500_3m__unet__k1__d1__kreitner: dice 0.8815 +- 0.0281  dice 0.8815 cldice 0.9030 clF1 0.9424 pred/label fraction 0.0734/0.0675 thr 0.6 train 38 s eval 8 s
+23:13:11 few__octa500_3m__unet__k2__d1__scratch: dice 0.8814 +- 0.0231  dice 0.8814 cldice 0.9049 clF1 0.9464 pred/label fraction 0.0659/0.0675 thr 0.35 train 32 s eval 5 s
+23:13:48 few__octa500_3m__unet__k2__d1__kreitner: dice 0.8899 +- 0.0228  dice 0.8899 cldice 0.9118 clF1 0.9516 pred/label fraction 0.0678/0.0675 thr 0.5 train 30 s eval 7 s
+23:14:34 few__octa500_3m__unet__k5__d1__scratch: dice 0.8805 +- 0.0254  dice 0.8805 cldice 0.8995 clF1 0.9408 pred/label fraction 0.0658/0.0675 thr 0.5 train 40 s eval 7 s
+23:15:21 few__octa500_3m__unet__k5__d1__kreitner: dice 0.8883 +- 0.0246  dice 0.8883 cldice 0.9104 clF1 0.9491 pred/label fraction 0.0705/0.0675 thr 0.5 train 38 s eval 9 s
+23:16:25 few__octa500_3m__unet__k10__d1__scratch: dice 0.8900 +- 0.0221  dice 0.8900 cldice 0.9112 clF1 0.9513 pred/label fraction 0.0644/0.0675 thr 0.5 train 58 s eval 7 s
+23:17:11 few__octa500_3m__unet__k10__d1__kreitner: dice 0.8932 +- 0.0225  dice 0.8932 cldice 0.9161 clF1 0.9542 pred/label fraction 0.0692/0.0675 thr 0.5 train 39 s eval 6 s
+23:18:03 few__octa500_3m__unet__k20__d1__scratch: dice 0.8918 +- 0.0212  dice 0.8918 cldice 0.9124 clF1 0.9514 pred/label fraction 0.0621/0.0675 thr 0.5 train 46 s eval 6 s
+23:18:56 few__octa500_3m__unet__k20__d1__kreitner: dice 0.8967 +- 0.0217  dice 0.8967 cldice 0.9180 clF1 0.9565 pred/label fraction 0.0664/0.0675 thr 0.5 train 45 s eval 7 s
+23:19:22 few__octa500_3m__unet__k1__d2__scratch: dice 0.8656 +- 0.0255  dice 0.8656 cldice 0.8839 clF1 0.9309 pred/label fraction 0.0638/0.0675 thr 0.5 train 22 s eval 5 s
+23:19:49 few__octa500_3m__unet__k1__d2__kreitner: dice 0.8896 +- 0.0225  dice 0.8896 cldice 0.9143 clF1 0.9537 pred/label fraction 0.0679/0.0675 thr 0.5 train 22 s eval 4 s
+23:20:14 few__octa500_3m__unet__k2__d2__scratch: dice 0.8690 +- 0.0216  dice 0.8690 cldice 0.8931 clF1 0.9411 pred/label fraction 0.0646/0.0675 thr 0.5 train 21 s eval 5 s
+23:20:40 few__octa500_3m__unet__k2__d2__kreitner: dice 0.8874 +- 0.0223  dice 0.8874 cldice 0.9125 clF1 0.9527 pred/label fraction 0.0695/0.0675 thr 0.5 train 21 s eval 5 s
+23:21:14 few__octa500_3m__unet__k5__d2__scratch: dice 0.8732 +- 0.0281  dice 0.8732 cldice 0.8949 clF1 0.9355 pred/label fraction 0.0649/0.0675 thr 0.5 train 29 s eval 5 s
+23:21:40 few__octa500_3m__unet__k5__d2__kreitner: dice 0.8895 +- 0.0232  dice 0.8895 cldice 0.9084 clF1 0.9492 pred/label fraction 0.0662/0.0675 thr 0.5 train 22 s eval 4 s
+23:22:15 few__octa500_3m__unet__k10__d2__scratch: dice 0.8821 +- 0.0215  dice 0.8821 cldice 0.9054 clF1 0.9430 pred/label fraction 0.0629/0.0675 thr 0.5 train 30 s eval 6 s
+23:22:55 few__octa500_3m__unet__k10__d2__kreitner: dice 0.8942 +- 0.0214  dice 0.8942 cldice 0.9181 clF1 0.9573 pred/label fraction 0.0681/0.0675 thr 0.5 train 34 s eval 5 s
+23:23:50 few__octa500_3m__unet__k20__d2__scratch: dice 0.8929 +- 0.0212  dice 0.8929 cldice 0.9164 clF1 0.9530 pred/label fraction 0.0629/0.0675 thr 0.45 train 50 s eval 6 s
+23:24:47 few__octa500_3m__unet__k20__d2__kreitner: dice 0.8962 +- 0.0219  dice 0.8962 cldice 0.9177 clF1 0.9560 pred/label fraction 0.0667/0.0675 thr 0.5 train 51 s eval 5 s
+23:29:31 sup__giarratano__frnet__s0: dice 0.9044 +- 0.0098  dice 0.9044 cldice 0.9296 clF1 0.9977 pred/label fraction 0.3906/0.3886 thr 0.6 train 283 s eval 1 s
+23:38:31 sim__kreitner__giarratano__frnet__s0: dice 0.8476 +- 0.0096  dice 0.8476 cldice 0.8800 clF1 0.9929 pred/label fraction 0.3743/0.3886 thr 0.5 train 521 s eval 17 s
+23:38:52 few__rose1_svc__unet__k1__d0__scratch: dice 0.7580 +- 0.0519  dice 0.7580 cldice 0.6369 clF1 0.8028 pred/label fraction 0.1561/0.1854 thr 0.5 train 20 s eval 1 s
+23:39:12 few__rose1_svc__unet__k1__d0__kreitner: dice 0.7585 +- 0.0523  dice 0.7585 cldice 0.6404 clF1 0.8095 pred/label fraction 0.1605/0.1854 thr 0.5 train 20 s eval 1 s
+23:39:33 few__rose1_svc__unet__k2__d0__scratch: dice 0.7554 +- 0.0492  dice 0.7554 cldice 0.6437 clF1 0.8075 pred/label fraction 0.1671/0.1854 thr 0.5 train 20 s eval 1 s
+23:39:53 few__rose1_svc__unet__k2__d0__kreitner: dice 0.7572 +- 0.0527  dice 0.7572 cldice 0.6448 clF1 0.8042 pred/label fraction 0.1644/0.1854 thr 0.5 train 20 s eval 1 s
+23:40:19 few__rose1_svc__unet__k5__d0__scratch: dice 0.7599 +- 0.0462  dice 0.7599 cldice 0.6557 clF1 0.8330 pred/label fraction 0.1829/0.1854 thr 0.5 train 25 s eval 1 s
+23:40:42 few__rose1_svc__unet__k5__d0__kreitner: dice 0.7591 +- 0.0467  dice 0.7591 cldice 0.6571 clF1 0.8349 pred/label fraction 0.1816/0.1854 thr 0.5 train 22 s eval 1 s
+23:41:11 few__rose1_svc__unet__k10__d0__scratch: dice 0.7654 +- 0.0487  dice 0.7654 cldice 0.6563 clF1 0.8178 pred/label fraction 0.1731/0.1854 thr 0.5 train 29 s eval 1 s
+23:41:43 few__rose1_svc__unet__k10__d0__kreitner: dice 0.7626 +- 0.0492  dice 0.7626 cldice 0.6565 clF1 0.8223 pred/label fraction 0.1746/0.1854 thr 0.5 train 30 s eval 1 s
+23:42:23 few__rose1_svc__unet__k20__d0__scratch: dice 0.7691 +- 0.0506  dice 0.7691 cldice 0.6575 clF1 0.8246 pred/label fraction 0.1743/0.1854 thr 0.5 train 38 s eval 2 s
+23:43:03 few__rose1_svc__unet__k20__d0__kreitner: dice 0.7638 +- 0.0492  dice 0.7638 cldice 0.6577 clF1 0.8281 pred/label fraction 0.1786/0.1854 thr 0.5 train 39 s eval 2 s
+23:43:25 few__rose1_svc__unet__k1__d1__scratch: dice 0.7501 +- 0.0414  dice 0.7501 cldice 0.6581 clF1 0.8281 pred/label fraction 0.1912/0.1854 thr 0.5 train 21 s eval 1 s
+23:43:46 few__rose1_svc__unet__k1__d1__kreitner: dice 0.7473 +- 0.0412  dice 0.7473 cldice 0.6577 clF1 0.8365 pred/label fraction 0.1938/0.1854 thr 0.5 train 20 s eval 1 s
+23:44:07 few__rose1_svc__unet__k2__d1__scratch: dice 0.7621 +- 0.0516  dice 0.7621 cldice 0.6510 clF1 0.8011 pred/label fraction 0.1653/0.1854 thr 0.5 train 20 s eval 1 s
+23:44:27 few__rose1_svc__unet__k2__d1__kreitner: dice 0.7563 +- 0.0496  dice 0.7563 cldice 0.6539 clF1 0.8150 pred/label fraction 0.1752/0.1854 thr 0.5 train 19 s eval 1 s
+23:44:53 few__rose1_svc__unet__k5__d1__scratch: dice 0.7620 +- 0.0460  dice 0.7620 cldice 0.6607 clF1 0.8328 pred/label fraction 0.1862/0.1854 thr 0.5 train 25 s eval 1 s
+23:45:28 few__rose1_svc__unet__k5__d1__kreitner: dice 0.7567 +- 0.0460  dice 0.7567 cldice 0.6593 clF1 0.8343 pred/label fraction 0.1867/0.1854 thr 0.5 train 33 s eval 2 s
+23:46:24 few__rose1_svc__unet__k10__d1__scratch: dice 0.7681 +- 0.0537  dice 0.7681 cldice 0.6502 clF1 0.8142 pred/label fraction 0.1682/0.1854 thr 0.5 train 54 s eval 1 s
+23:47:04 few__rose1_svc__unet__k10__d1__kreitner: dice 0.7632 +- 0.0517  dice 0.7632 cldice 0.6501 clF1 0.8173 pred/label fraction 0.1689/0.1854 thr 0.5 train 39 s eval 1 s
+23:47:53 few__rose1_svc__unet__k20__d1__scratch: dice 0.7697 +- 0.0500  dice 0.7697 cldice 0.6570 clF1 0.8236 pred/label fraction 0.1746/0.1854 thr 0.5 train 46 s eval 2 s
+23:48:49 few__rose1_svc__unet__k20__d1__kreitner: dice 0.7620 +- 0.0480  dice 0.7620 cldice 0.6569 clF1 0.8312 pred/label fraction 0.1812/0.1854 thr 0.5 train 54 s eval 3 s
+23:49:24 few__rose1_svc__unet__k1__d2__scratch: dice 0.7539 +- 0.0488  dice 0.7539 cldice 0.6360 clF1 0.8299 pred/label fraction 0.1687/0.1854 thr 0.5 train 33 s eval 1 s
+23:49:58 few__rose1_svc__unet__k1__d2__kreitner: dice 0.7512 +- 0.0468  dice 0.7512 cldice 0.6390 clF1 0.8364 pred/label fraction 0.1706/0.1854 thr 0.5 train 33 s eval 1 s
+23:50:22 few__rose1_svc__unet__k2__d2__scratch: dice 0.7572 +- 0.0519  dice 0.7572 cldice 0.6405 clF1 0.7929 pred/label fraction 0.1632/0.1854 thr 0.5 train 23 s eval 1 s
+23:50:50 few__rose1_svc__unet__k2__d2__kreitner: dice 0.7559 +- 0.0507  dice 0.7559 cldice 0.6463 clF1 0.8037 pred/label fraction 0.1679/0.1854 thr 0.5 train 27 s eval 1 s
+23:51:31 few__rose1_svc__unet__k5__d2__scratch: dice 0.7635 +- 0.0505  dice 0.7635 cldice 0.6475 clF1 0.8260 pred/label fraction 0.1720/0.1854 thr 0.5 train 39 s eval 2 s
+23:52:24 few__rose1_svc__unet__k5__d2__kreitner: dice 0.7602 +- 0.0495  dice 0.7602 cldice 0.6504 clF1 0.8294 pred/label fraction 0.1738/0.1854 thr 0.5 train 51 s eval 2 s
+23:53:11 few__rose1_svc__unet__k10__d2__scratch: dice 0.7625 +- 0.0474  dice 0.7625 cldice 0.6599 clF1 0.8245 pred/label fraction 0.1849/0.1854 thr 0.5 train 45 s eval 1 s
+23:53:55 few__rose1_svc__unet__k10__d2__kreitner: dice 0.7586 +- 0.0468  dice 0.7586 cldice 0.6606 clF1 0.8301 pred/label fraction 0.1862/0.1854 thr 0.5 train 42 s eval 2 s
+23:54:58 few__rose1_svc__unet__k20__d2__scratch: dice 0.7676 +- 0.0510  dice 0.7676 cldice 0.6576 clF1 0.8240 pred/label fraction 0.1780/0.1854 thr 0.5 train 61 s eval 2 s
+23:56:02 few__rose1_svc__unet__k20__d2__kreitner: dice 0.7637 +- 0.0495  dice 0.7637 cldice 0.6575 clF1 0.8256 pred/label fraction 0.1782/0.1854 thr 0.5 train 61 s eval 2 s
+23:56:26 few__rose1_dvc__unet__k1__d0__scratch: cl_f1 0.5963 +- 0.1241  dice 0.4699 cldice 0.5134 clF1 0.5963 pred/label fraction 0.0491/0.0331 thr 0.55 train 23 s eval 1 s
+23:56:57 few__rose1_dvc__unet__k1__d0__kreitner: cl_f1 0.6663 +- 0.1245  dice 0.4459 cldice 0.5365 clF1 0.6663 pred/label fraction 0.0145/0.0331 thr 0.95 train 30 s eval 1 s
+23:57:25 few__rose1_dvc__unet__k2__d0__scratch: cl_f1 0.6003 +- 0.1202  dice 0.4686 cldice 0.5276 clF1 0.6003 pred/label fraction 0.0355/0.0331 thr 0.5 train 26 s eval 1 s
+23:57:45 few__rose1_dvc__unet__k2__d0__kreitner: cl_f1 0.6469 +- 0.1376  dice 0.4130 cldice 0.5132 clF1 0.6469 pred/label fraction 0.0128/0.0331 thr 0.95 train 19 s eval 1 s
+23:58:17 few__rose1_dvc__unet__k5__d0__scratch: cl_f1 0.6507 +- 0.1058  dice 0.5037 cldice 0.5619 clF1 0.6507 pred/label fraction 0.0372/0.0331 thr 0.5 train 30 s eval 1 s
+23:58:45 few__rose1_dvc__unet__k5__d0__kreitner: cl_f1 0.6715 +- 0.1254  dice 0.4067 cldice 0.5223 clF1 0.6715 pred/label fraction 0.0111/0.0331 thr 0.95 train 27 s eval 1 s
+23:59:18 few__rose1_dvc__unet__k10__d0__scratch: cl_f1 0.2259 +- 0.0828  dice 0.1873 cldice 0.1938 clF1 0.2259 pred/label fraction 0.2255/0.0331 thr 0.55 train 31 s eval 2 s
+23:59:58 few__rose1_dvc__unet__k10__d0__kreitner: cl_f1 0.7024 +- 0.0967  dice 0.5408 cldice 0.6091 clF1 0.7024 pred/label fraction 0.0249/0.0331 thr 0.75 train 37 s eval 3 s
+00:01:15 few__rose1_dvc__unet__k20__d0__scratch: cl_f1 0.3528 +- 0.1050  dice 0.2806 cldice 0.2986 clF1 0.3528 pred/label fraction 0.1600/0.0331 thr 0.55 train 71 s eval 6 s
+00:02:15 few__rose1_dvc__unet__k20__d0__kreitner: cl_f1 0.7073 +- 0.1082  dice 0.5458 cldice 0.6170 clF1 0.7073 pred/label fraction 0.0245/0.0331 thr 0.8 train 56 s eval 4 s
+00:02:39 few__rose1_dvc__unet__k1__d1__scratch: cl_f1 0.3307 +- 0.0895  dice 0.2746 cldice 0.2743 clF1 0.3307 pred/label fraction 0.1454/0.0331 thr 0.5 train 23 s eval 1 s
+00:03:04 few__rose1_dvc__unet__k1__d1__kreitner: cl_f1 0.6802 +- 0.1039  dice 0.5052 cldice 0.5798 clF1 0.6802 pred/label fraction 0.0207/0.0331 thr 0.85 train 24 s eval 1 s
+00:03:26 few__rose1_dvc__unet__k2__d1__scratch: cl_f1 0.2357 +- 0.0783  dice 0.1878 cldice 0.1991 clF1 0.2357 pred/label fraction 0.0995/0.0331 thr 0.45 train 20 s eval 1 s
+00:03:48 few__rose1_dvc__unet__k2__d1__kreitner: cl_f1 0.6463 +- 0.1225  dice 0.4386 cldice 0.5190 clF1 0.6463 pred/label fraction 0.0162/0.0331 thr 0.9 train 22 s eval 1 s
+00:04:15 few__rose1_dvc__unet__k5__d1__scratch: cl_f1 0.5173 +- 0.0962  dice 0.4396 cldice 0.4209 clF1 0.5173 pred/label fraction 0.0746/0.0331 thr 0.45 train 26 s eval 1 s
+00:04:40 few__rose1_dvc__unet__k5__d1__kreitner: cl_f1 0.7219 +- 0.0906  dice 0.5135 cldice 0.5994 clF1 0.7219 pred/label fraction 0.0198/0.0331 thr 0.9 train 24 s eval 1 s
+00:05:13 few__rose1_dvc__unet__k10__d1__scratch: cl_f1 0.6486 +- 0.1067  dice 0.3994 cldice 0.4868 clF1 0.6486 pred/label fraction 0.0146/0.0331 thr 0.95 train 31 s eval 2 s
+00:05:48 few__rose1_dvc__unet__k10__d1__kreitner: cl_f1 0.6889 +- 0.1138  dice 0.5018 cldice 0.5781 clF1 0.6889 pred/label fraction 0.0205/0.0331 thr 0.8 train 33 s eval 2 s
+00:06:32 few__rose1_dvc__unet__k20__d1__scratch: cl_f1 0.6420 +- 0.0875  dice 0.5233 cldice 0.5417 clF1 0.6420 pred/label fraction 0.0399/0.0331 thr 0.95 train 39 s eval 5 s
+00:07:20 few__rose1_dvc__unet__k20__d1__kreitner: cl_f1 0.7202 +- 0.1046  dice 0.5465 cldice 0.6235 clF1 0.7202 pred/label fraction 0.0240/0.0331 thr 0.8 train 44 s eval 4 s
+00:07:40 few__rose1_dvc__unet__k1__d2__scratch: cl_f1 0.6362 +- 0.1088  dice 0.4915 cldice 0.5524 clF1 0.6362 pred/label fraction 0.0442/0.0331 thr 0.5 train 19 s eval 1 s
+00:08:01 few__rose1_dvc__unet__k1__d2__kreitner: cl_f1 0.6998 +- 0.1238  dice 0.5288 cldice 0.6030 clF1 0.6998 pred/label fraction 0.0218/0.0331 thr 0.7 train 20 s eval 1 s
+00:08:20 few__rose1_dvc__unet__k2__d2__scratch: cl_f1 0.2036 +- 0.0744  dice 0.1728 cldice 0.1704 clF1 0.2036 pred/label fraction 0.2385/0.0331 thr 0.5 train 18 s eval 1 s
+00:08:37 few__rose1_dvc__unet__k2__d2__kreitner: cl_f1 0.6701 +- 0.1244  dice 0.5243 cldice 0.5847 clF1 0.6701 pred/label fraction 0.0302/0.0331 thr 0.6 train 17 s eval 1 s
+00:09:00 few__rose1_dvc__unet__k5__d2__scratch: cl_f1 0.2001 +- 0.0775  dice 0.1627 cldice 0.1740 clF1 0.2001 pred/label fraction 0.1804/0.0331 thr 0.5 train 21 s eval 1 s
+00:09:20 few__rose1_dvc__unet__k5__d2__kreitner: cl_f1 0.6922 +- 0.0968  dice 0.4791 cldice 0.5606 clF1 0.6922 pred/label fraction 0.0185/0.0331 thr 0.95 train 19 s eval 1 s
+00:09:49 few__rose1_dvc__unet__k10__d2__scratch: cl_f1 0.3259 +- 0.0967  dice 0.2847 cldice 0.2631 clF1 0.3259 pred/label fraction 0.1618/0.0331 thr 0.55 train 27 s eval 2 s
+00:10:16 few__rose1_dvc__unet__k10__d2__kreitner: cl_f1 0.7045 +- 0.0966  dice 0.4667 cldice 0.5600 clF1 0.7045 pred/label fraction 0.0172/0.0331 thr 0.95 train 26 s eval 2 s
+00:10:57 few__rose1_dvc__unet__k20__d2__scratch: cl_f1 0.3475 +- 0.1055  dice 0.3020 cldice 0.2826 clF1 0.3475 pred/label fraction 0.1419/0.0331 thr 0.55 train 37 s eval 4 s
+00:11:36 few__rose1_dvc__unet__k20__d2__kreitner: cl_f1 0.7059 +- 0.1178  dice 0.4748 cldice 0.5665 clF1 0.7059 pred/label fraction 0.0157/0.0331 thr 0.95 train 36 s eval 3 s
+00:14:26 sim__kreitnerstroke__octa500_3m__unet__s0: dice 0.8302 +- 0.0232  dice 0.8302 cldice 0.8702 clF1 0.9099 pred/label fraction 0.0613/0.0675 thr 0.5 train 163 s eval 5 s
+00:16:24 extra__sup__rose1_svc_thick__unet: dice 0.8655 +- 0.0158  dice 0.8655 cldice 0.8721 clF1 0.9205 pred/label fraction 0.1518/0.1384 thr 0.5 train 117 s eval 1 s
+00:16:47 determinism: {'run': 'few__giarratano__unet__k5__d0__scratch', 'threads_first': 1, 'threads_repeat': 1, 'identical_per_image_dice': True, 'max_abs_difference': 0.0, 'mean_dice_first': 0.8344287777918217, 'mean_dice_repeat': 0.8344287777918217}
+00:20:35 147 runs queued; budget 0.6 h; threads 2; load 2.8
+00:22 (about) the machine restarted; the queue of 00:20:35 wrote no record

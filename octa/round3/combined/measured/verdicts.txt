@@ -1,0 +1,18 @@
+A1 the same tissue in every field                                meets 
+A2 randomness fixed in the tissue                                meets 
+A3 a bounded reach                                               near 
+A4 joined to both sides                                          meets 
+A5 cost                                                          meets 
+B1 (H5) superficial bed in its largest connected part            near 
+B2 same-bed crossings at one depth without a junction            meets 
+B3 capillary-free zone                                           meets 
+B4 length per area                                               meets 
+B5 loop areas wall to wall                                       misses 
+B6 lumen, junctions, course                                      meets 
+B7 avascular zone                                                near 
+B8 superficial bed: direction, vessels that run on, rows         near 
+B9 deep bed                                                      near 
+B10 intermediate bed                                             near 
+C1 flow by the specification's solver and boundary conditions    misses {'F3': 'near', 'F4': 'misses', 'F5': 'misses', 'F6': 'meets', 'F8': 'misses'}
+C2 (F7) pressure the solve needs at the arterial roots           reported 
+C3 a lumen is a function of the tissue                           meets 

@@ -1,0 +1,86 @@
+records: {
+ "problems": [],
+ "physics: samples whose sampler draw differs between networks": 0,
+ "export: samples whose sampler draw differs between networks": 0,
+ "records": {
+  "physics/mesh": 128,
+  "physics/units": 128,
+  "physics/growth": 128,
+  "physics/trees": 128,
+  "physics/meshnotwigs": 128,
+  "export/mesh": 128,
+  "export/units": 128,
+  "export/growth": 128,
+  "export/trees": 128
+ }
+}
+
+labels/large between networks of one instrument (128 samples):
+  physics: mesh with units         identical   0  Dice median 0.9873 min 0.9322  pixels only in the first 0.00019, only in the second 0.00155
+  physics: mesh with growth        identical   4  Dice median 0.9993 min 0.9970  pixels only in the first 0.00000, only in the second 0.00011
+  physics: mesh with trees         identical 128  Dice median 1.0000 min 1.0000  pixels only in the first 0.00000, only in the second 0.00000
+  physics: mesh with meshnotwigs   identical 128  Dice median 1.0000 min 1.0000  pixels only in the first 0.00000, only in the second 0.00000
+  physics: units with growth       identical   0  Dice median 0.9864 min 0.9319  pixels only in the first 0.00154, only in the second 0.00030
+  physics: units with trees        identical   0  Dice median 0.9873 min 0.9322  pixels only in the first 0.00155, only in the second 0.00019
+  physics: units with meshnotwigs  identical   0  Dice median 0.9873 min 0.9322  pixels only in the first 0.00155, only in the second 0.00019
+  physics: growth with trees       identical   4  Dice median 0.9993 min 0.9970  pixels only in the first 0.00011, only in the second 0.00000
+  physics: growth with meshnotwigs identical   4  Dice median 0.9993 min 0.9970  pixels only in the first 0.00011, only in the second 0.00000
+  physics: trees with meshnotwigs  identical 128  Dice median 1.0000 min 1.0000  pixels only in the first 0.00000, only in the second 0.00000
+  export: mesh with units          identical   0  Dice median 0.9873 min 0.9322  pixels only in the first 0.00019, only in the second 0.00155
+  export: mesh with growth         identical   4  Dice median 0.9993 min 0.9967  pixels only in the first 0.00000, only in the second 0.00011
+  export: mesh with trees          identical 128  Dice median 1.0000 min 1.0000  pixels only in the first 0.00000, only in the second 0.00000
+  export: units with growth        identical   0  Dice median 0.9864 min 0.9319  pixels only in the first 0.00154, only in the second 0.00030
+  export: units with trees         identical   0  Dice median 0.9873 min 0.9322  pixels only in the first 0.00155, only in the second 0.00019
+  export: growth with trees        identical   4  Dice median 0.9993 min 0.9967  pixels only in the first 0.00011, only in the second 0.00000
+
+the pilot's two labels between the instruments, same network and sample:
+  mesh svc large, odd seeds          {'samples': 64, 'without_displaced_scans': 37, 'identical_among_them': 37, 'with_displaced_scans': 27, 'identical_among_those': 0, 'dice_min_without': 1.0, 'dice_median_with': 0.8975750995294969}
+  mesh svc large, even seeds         {'samples': 64, 'without_displaced_scans': 38, 'identical_among_them': 38, 'with_displaced_scans': 26, 'identical_among_those': 0, 'dice_min_without': 1.0, 'dice_median_with': 0.8590119301524093}
+  mesh dvc thin, odd seeds           {'samples': 64, 'without_displaced_scans': 37, 'identical_among_them': 37, 'with_displaced_scans': 27, 'identical_among_those': 4, 'dice_min_without': 1.0, 'dice_median_with': 0.7248722316865417}
+  mesh dvc thin, even seeds          {'samples': 64, 'without_displaced_scans': 38, 'identical_among_them': 38, 'with_displaced_scans': 26, 'identical_among_those': 2, 'dice_min_without': 1.0, 'dice_median_with': 0.7200709437791174}
+  units svc large, odd seeds         {'samples': 64, 'without_displaced_scans': 37, 'identical_among_them': 37, 'with_displaced_scans': 27, 'identical_among_those': 0, 'dice_min_without': 1.0, 'dice_median_with': 0.8979833926453143}
+  units svc large, even seeds        {'samples': 64, 'without_displaced_scans': 38, 'identical_among_them': 38, 'with_displaced_scans': 26, 'identical_among_those': 0, 'dice_min_without': 1.0, 'dice_median_with': 0.8623205842113559}
+  units dvc thin, odd seeds          {'samples': 64, 'without_displaced_scans': 37, 'identical_among_them': 37, 'with_displaced_scans': 27, 'identical_among_those': 5, 'dice_min_without': 1.0, 'dice_median_with': 0.71503404924044}
+  units dvc thin, even seeds         {'samples': 64, 'without_displaced_scans': 38, 'identical_among_them': 38, 'with_displaced_scans': 26, 'identical_among_those': 3, 'dice_min_without': 1.0, 'dice_median_with': 0.7084022971875354}
+  growth svc large, odd seeds        {'samples': 64, 'without_displaced_scans': 37, 'identical_among_them': 37, 'with_displaced_scans': 27, 'identical_among_those': 0, 'dice_min_without': 1.0, 'dice_median_with': 0.8974328070386887}
+  growth svc large, even seeds       {'samples': 64, 'without_displaced_scans': 38, 'identical_among_them': 38, 'with_displaced_scans': 26, 'identical_among_those': 0, 'dice_min_without': 1.0, 'dice_median_with': 0.8590718998569691}
+  growth dvc thin, odd seeds         {'samples': 64, 'without_displaced_scans': 37, 'identical_among_them': 37, 'with_displaced_scans': 27, 'identical_among_those': 5, 'dice_min_without': 1.0, 'dice_median_with': 0.7079674277502794}
+  growth dvc thin, even seeds        {'samples': 64, 'without_displaced_scans': 38, 'identical_among_them': 38, 'with_displaced_scans': 26, 'identical_among_those': 2, 'dice_min_without': 1.0, 'dice_median_with': 0.6862257826461933}
+  trees svc large, odd seeds         {'samples': 64, 'without_displaced_scans': 37, 'identical_among_them': 37, 'with_displaced_scans': 27, 'identical_among_those': 0, 'dice_min_without': 1.0, 'dice_median_with': 0.8975750995294969}
+  trees svc large, even seeds        {'samples': 64, 'without_displaced_scans': 38, 'identical_among_them': 38, 'with_displaced_scans': 26, 'identical_among_those': 0, 'dice_min_without': 1.0, 'dice_median_with': 0.8590119301524093}
+  trees dvc thin, odd seeds          {'samples': 64, 'without_displaced_scans': 37, 'identical_among_them': 37, 'with_displaced_scans': 27, 'identical_among_those': 27, 'dice_min_without': 1.0, 'dice_median_with': 1.0}
+  trees dvc thin, even seeds         {'samples': 64, 'without_displaced_scans': 38, 'identical_among_them': 38, 'with_displaced_scans': 26, 'identical_among_those': 26, 'dice_min_without': 1.0, 'dice_median_with': 1.0}
+
+grey values in the middle of the zone, correlation between two networks of one instrument:
+  physics svc: mesh with units                 {'pictures_with_noise_in_the_zone': 44, 'same_sample_median': 0.778831213774758, 'same_sample_min': 0.02821654154200776, 'other_acquisition_median': -0.006233673217808282}
+  physics svc: mesh with growth                {'pictures_with_noise_in_the_zone': 26, 'same_sample_median': 0.5138928132664311, 'same_sample_min': -0.00316733359257535, 'other_acquisition_median': -0.0033161375760124238}
+  physics svc: mesh with trees                 {'pictures_with_noise_in_the_zone': 51, 'same_sample_median': 1.0, 'same_sample_min': 0.9999999999999998, 'other_acquisition_median': -0.004725173720625036}
+  physics svc: mesh with meshnotwigs           {'pictures_with_noise_in_the_zone': 51, 'same_sample_median': 1.0, 'same_sample_min': 0.9999999999999998, 'other_acquisition_median': -0.004725173720625036}
+  physics svc: units with growth               {'pictures_with_noise_in_the_zone': 25, 'same_sample_median': 0.5316743279514238, 'same_sample_min': 0.03291232323031922, 'other_acquisition_median': 0.006546325193052166}
+  physics svc: units with trees                {'pictures_with_noise_in_the_zone': 44, 'same_sample_median': 0.778831213774758, 'same_sample_min': 0.028216541542007763, 'other_acquisition_median': -0.006270319512367231}
+  physics svc: units with meshnotwigs          {'pictures_with_noise_in_the_zone': 44, 'same_sample_median': 0.778831213774758, 'same_sample_min': 0.028216541542007763, 'other_acquisition_median': -0.006270319512367231}
+  physics svc: growth with trees               {'pictures_with_noise_in_the_zone': 26, 'same_sample_median': 0.5138928132664311, 'same_sample_min': -0.00316733359257535, 'other_acquisition_median': -0.004433913567774419}
+  physics svc: growth with meshnotwigs         {'pictures_with_noise_in_the_zone': 26, 'same_sample_median': 0.5138928132664311, 'same_sample_min': -0.00316733359257535, 'other_acquisition_median': -0.004433913567774419}
+  physics svc: trees with meshnotwigs          {'pictures_with_noise_in_the_zone': 51, 'same_sample_median': 1.0, 'same_sample_min': 0.9999999999999998, 'other_acquisition_median': -0.004725173720625036}
+  physics dvc: mesh with units                 {'pictures_with_noise_in_the_zone': 116, 'same_sample_median': 0.45104421655367694, 'same_sample_min': -0.10519832666457753, 'other_acquisition_median': -0.0025256683103121193}
+  physics dvc: mesh with growth                {'pictures_with_noise_in_the_zone': 116, 'same_sample_median': 0.5985801095474333, 'same_sample_min': 0.1118704208010137, 'other_acquisition_median': 0.004695959274387182}
+  physics dvc: mesh with trees                 {'pictures_with_noise_in_the_zone': 116, 'same_sample_median': 1.0, 'same_sample_min': 0.9504280669419295, 'other_acquisition_median': 0.019898935283675197}
+  physics dvc: mesh with meshnotwigs           {'pictures_with_noise_in_the_zone': 116, 'same_sample_median': 1.0, 'same_sample_min': 0.984832479174041, 'other_acquisition_median': 0.019898935283675197}
+  physics dvc: units with growth               {'pictures_with_noise_in_the_zone': 116, 'same_sample_median': 0.2928005850514563, 'same_sample_min': -0.05708130175107941, 'other_acquisition_median': 6.924064021423596e-05}
+  physics dvc: units with trees                {'pictures_with_noise_in_the_zone': 116, 'same_sample_median': 0.45104421655367694, 'same_sample_min': -0.10519832666457753, 'other_acquisition_median': -0.0015504390082478538}
+  physics dvc: units with meshnotwigs          {'pictures_with_noise_in_the_zone': 116, 'same_sample_median': 0.45104421655367694, 'same_sample_min': -0.10519832666457753, 'other_acquisition_median': -0.0015504390082478538}
+  physics dvc: growth with trees               {'pictures_with_noise_in_the_zone': 116, 'same_sample_median': 0.5985801095474335, 'same_sample_min': 0.1118704208010137, 'other_acquisition_median': -0.0002865163792492238}
+  physics dvc: growth with meshnotwigs         {'pictures_with_noise_in_the_zone': 116, 'same_sample_median': 0.5985801095474335, 'same_sample_min': 0.1118704208010137, 'other_acquisition_median': -0.0002865163792492238}
+  physics dvc: trees with meshnotwigs          {'pictures_with_noise_in_the_zone': 116, 'same_sample_median': 1.0, 'same_sample_min': 0.9835259782202198, 'other_acquisition_median': 0.019898935283675197}
+  export svc: mesh with units                  {'pictures_with_noise_in_the_zone': 128, 'same_sample_median': 0.999894707616931, 'same_sample_min': 0.9957830189723584, 'other_acquisition_median': -0.00422802756042636}
+  export svc: mesh with growth                 {'pictures_with_noise_in_the_zone': 128, 'same_sample_median': 0.9996049291574373, 'same_sample_min': 0.9378817276135228, 'other_acquisition_median': -0.00538705856764362}
+  export svc: mesh with trees                  {'pictures_with_noise_in_the_zone': 128, 'same_sample_median': 1.0, 'same_sample_min': 0.9999999999999998, 'other_acquisition_median': -0.0059550767356402814}
+  export svc: units with growth                {'pictures_with_noise_in_the_zone': 128, 'same_sample_median': 0.9995738431823774, 'same_sample_min': 0.9378817276135228, 'other_acquisition_median': -0.005992572233130218}
+  export svc: units with trees                 {'pictures_with_noise_in_the_zone': 128, 'same_sample_median': 0.9998947076169311, 'same_sample_min': 0.9957830189723583, 'other_acquisition_median': -0.006397232048111627}
+  export svc: growth with trees                {'pictures_with_noise_in_the_zone': 128, 'same_sample_median': 0.9996049291574374, 'same_sample_min': 0.937881727613523, 'other_acquisition_median': -0.005054515890710004}
+  export dvc: mesh with units                  {'pictures_with_noise_in_the_zone': 128, 'same_sample_median': 0.9999999999999999, 'same_sample_min': 0.9994216313958331, 'other_acquisition_median': 0.008906808709151384}
+  export dvc: mesh with growth                 {'pictures_with_noise_in_the_zone': 128, 'same_sample_median': 0.9999353367983268, 'same_sample_min': 0.9985114648928715, 'other_acquisition_median': 0.009390816687267111}
+  export dvc: mesh with trees                  {'pictures_with_noise_in_the_zone': 128, 'same_sample_median': 1.0, 'same_sample_min': 0.9999999999999998, 'other_acquisition_median': 0.008769238830826009}
+  export dvc: units with growth                {'pictures_with_noise_in_the_zone': 128, 'same_sample_median': 0.9999346202936478, 'same_sample_min': 0.9985114648928715, 'other_acquisition_median': 0.00998404586686741}
+  export dvc: units with trees                 {'pictures_with_noise_in_the_zone': 128, 'same_sample_median': 0.9999999999999999, 'same_sample_min': 0.9994216313958331, 'other_acquisition_median': 0.0094659791182863}
+  export dvc: growth with trees                {'pictures_with_noise_in_the_zone': 128, 'same_sample_median': 0.9999353367983268, 'same_sample_min': 0.9985114648928715, 'other_acquisition_median': 0.009032210734529391}

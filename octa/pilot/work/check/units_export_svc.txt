@@ -1,0 +1,6 @@
+set units_export_svc: 128 images, 9.87 um per pixel, device optovue_rtvue_xr, slab svc, label policies ['all', 'large', 'thick_thin', 'thin', 'thick']
+  giarratano: label policy all
+  rose1_svc: label policy thick_thin
+  rose1_dvc: label policy thin; WARNING slab of the set is svc, of the test set dvc
+  octa500_3m: label policy large; WARNING slab of the set is svc, of the test set inner_retina
+  mode: TEST (real test parts; records in runs/); seeds [0]; 2000 steps per training

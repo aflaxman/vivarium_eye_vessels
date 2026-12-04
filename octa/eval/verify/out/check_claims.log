@@ -1,0 +1,41 @@
+== filter rows: two steps -> joint (test part), and on how many test images the joint row is better
+  giarratano  adaptive_threshold  training 0.860 -> 0.860; test 0.840 -> 0.840; joint better on 0 of 25; joint >= two-step on training images: True
+  giarratano  vesselness          training 0.866 -> 0.867; test 0.868 -> 0.867; joint better on 9 of 25; joint >= two-step on training images: True
+  giarratano  best filter by training score: vesselness; by test score: vesselness
+  rose1_svc   adaptive_threshold  training 0.709 -> 0.713; test 0.703 -> 0.710; joint better on 8 of 9; joint >= two-step on training images: True
+  rose1_svc   vesselness          training 0.738 -> 0.744; test 0.723 -> 0.735; joint better on 9 of 9; joint >= two-step on training images: True
+  rose1_svc   best filter by training score: vesselness; by test score: vesselness
+  octa500_3m  adaptive_threshold  training 0.794 -> 0.814; test 0.800 -> 0.813; joint better on 39 of 50; joint >= two-step on training images: True
+  octa500_3m  vesselness          training 0.790 -> 0.810; test 0.794 -> 0.811; joint better on 39 of 50; joint >= two-step on training images: True
+  octa500_3m  best filter by training score: adaptive_threshold; by test score: adaptive_threshold
+  rose1_dvc   adaptive_threshold  training 0.233 -> 0.363; test 0.255 -> 0.364; joint better on 9 of 9; joint >= two-step on training images: True
+  rose1_dvc   vesselness          training 0.291 -> 0.380; test 0.291 -> 0.378; joint better on 8 of 9; joint >= two-step on training images: True
+  rose1_dvc   best filter by training score: vesselness; by test score: vesselness
+== earlier simulator (seed 0) and null set against the best filter and each other, test part, per image
+  giarratano  filter 0.867 +- 0.019; earlier simulator 0.846 +- 0.011 (minus filter -0.021, better on 4 of 25); null set 0.852 +- 0.017; earlier simulator minus null -0.005 +- 0.015 (better on 10 of 25); all labels 0.899
+              null set / earlier simulator: {'dice': (0.852, 0.846), 'cldice': (0.889, 0.879), 'cl_f1': (0.99, 0.991), 'cl_f1_t1': (0.942, 0.933), 'cl_recall': (0.998, 0.996), 'pred_fraction': (0.43, 0.38), 'label_fraction': (0.389, 0.389)}
+              full-resolution network of the earlier simulator minus filter -0.020, better on 4 of 25 (0.848)
+  rose1_svc   filter 0.735 +- 0.048; earlier simulator 0.671 +- 0.030 (minus filter -0.063, better on 0 of 9); null set 0.536 +- 0.056; earlier simulator minus null +0.135 +- 0.061 (better on 9 of 9); all labels 0.778
+              null set / earlier simulator: {'dice': (0.536, 0.671), 'cldice': (0.414, 0.589), 'cl_f1': (0.554, 0.838), 'cl_f1_t1': (0.419, 0.629), 'cl_recall': (0.411, 0.872), 'pred_fraction': (0.086, 0.216), 'label_fraction': (0.185, 0.185)}
+  octa500_3m  filter 0.813 +- 0.030; earlier simulator 0.785 +- 0.025 (minus filter -0.029, better on 8 of 50); null set 0.613 +- 0.063; earlier simulator minus null +0.172 +- 0.062 (better on 50 of 50); all labels 0.906
+              null set / earlier simulator: {'dice': (0.613, 0.785), 'cldice': (0.61, 0.862), 'cl_f1': (0.658, 0.905), 'cl_f1_t1': (0.621, 0.871), 'cl_recall': (0.514, 0.874), 'pred_fraction': (0.033, 0.083), 'label_fraction': (0.068, 0.068)}
+              full-resolution network of the earlier simulator minus filter -0.018, better on 9 of 50 (0.795)
+  rose1_dvc   filter 0.378 +- 0.108; earlier simulator 0.155 +- 0.071 (minus filter -0.223, better on 0 of 9); null set 0.181 +- 0.078; earlier simulator minus null -0.026 +- 0.018 (better on 1 of 9); all labels 0.627
+              null set / earlier simulator: {'dice': (0.145, 0.121), 'cldice': (0.156, 0.131), 'cl_f1': (0.181, 0.155), 'cl_f1_t1': (0.143, 0.116), 'cl_recall': (0.888, 0.943), 'pred_fraction': (0.241, 0.419), 'label_fraction': (0.033, 0.033)}
+  stroke-label row on OCTA-500: 0.830
+== few labels on Giarratano: scratch, null set, earlier simulator (Dice, mean over three draws)
+  k= 1 scratch 0.794; null 0.802 (+0.009 +- 0.009); earlier 0.843 (+0.049 +- 0.034); earlier minus null +0.041 +- 0.031  per draw [0.075, 0.033, 0.013]
+  k= 2 scratch 0.823; null 0.834 (+0.011 +- 0.009); earlier 0.860 (+0.038 +- 0.028); earlier minus null +0.026 +- 0.021  per draw [0.02, 0.009, 0.05]
+  k= 5 scratch 0.854; null 0.865 (+0.011 +- 0.014); earlier 0.876 (+0.022 +- 0.029); earlier minus null +0.011 +- 0.015  per draw [0.015, -0.005, 0.024]
+  k=10 scratch 0.887; null 0.887 (+0.000 +- 0.008); earlier 0.883 (-0.004 +- 0.007); earlier minus null -0.004 +- 0.009  per draw [0.005, -0.012, -0.004]
+  k=20 scratch 0.894; null 0.891 (-0.002 +- 0.002); earlier 0.890 (-0.004 +- 0.002); earlier minus null -0.001 +- 0.001  per draw [-0.002, -0.0, -0.002]
+  15 few-label records after the null set; all start from lr {0.0003}, seeds [100, 101, 102]; train_ids equal to the scratch run's of the same draw: True
+== the bar of the development mode: whole development part / validation part (seeds pooled: mean of the per-seed means)
+  giarratano  filter (vesselness) 0.861 / 0.848; nullcurves 0.836 / 0.821 (3 seeds, SD 0.004; per seed [0.842, 0.834, 0.834]); kreitner 0.839 / 0.826 (3 seeds, SD 0.002; per seed [0.837, 0.839, 0.841]); all labels, validation part (select_score) 0.884
+  rose1_svc   filter (vesselness) 0.740 / 0.719; nullcurves 0.521 / 0.508 (2 seeds, SD 0.016; per seed [0.509, 0.532]); kreitner 0.687 / 0.668 (2 seeds, SD 0.001; per seed [0.687, 0.688]); all labels, validation part (select_score) 0.772
+  octa500_3m  filter (adaptive_threshold) 0.812 / 0.802; nullcurves 0.611 / 0.600 (3 seeds, SD 0.012; per seed [0.615, 0.598, 0.622]); kreitner 0.791 / 0.789 (3 seeds, SD 0.002; per seed [0.788, 0.791, 0.793]); all labels, validation part (select_score) 0.909
+  rose1_dvc   filter (vesselness) 0.367 / 0.353; nullcurves 0.190 / 0.177 (1 seeds, SD nan; per seed [0.19]); kreitner 0.168 / 0.157 (1 seeds, SD nan; per seed [0.168]); all labels, validation part (select_score) 0.591
+  giarratano: full-resolution network of the earlier simulator, development part 0.838
+  octa500_3m: full-resolution network of the earlier simulator, development part 0.798
+  stroke label on OCTA-500, development part 0.831
+  development part minus test part over 15 rows: -0.027 (nullcurves rose1_svc) to +0.016 (kreitner rose1_svc); median of |difference| 0.008

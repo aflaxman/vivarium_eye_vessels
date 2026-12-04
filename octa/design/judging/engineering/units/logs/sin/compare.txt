@@ -1,0 +1,9 @@
+sin      values that differ:      0 of 200000   largest difference 0.000e+00
+cos      values that differ:      0 of 200000   largest difference 0.000e+00
+exp      values that differ:   9298 of 200000   largest difference 3.553e-15
+log      values that differ:    548 of 200000   largest difference 4.441e-16
+hypot    values that differ:      0 of 200000   largest difference 0.000e+00
+arctan2  values that differ:  15370 of 200000   largest difference 4.441e-16
+sqrt     values that differ:      0 of 200000   largest difference 0.000e+00
+hash01   values that differ:      0 of 200000   largest difference 0.000e+00
+hash01: values that differ 0 largest (circular) 0.000e+00 decisions 'hash < 0.5' that flip: 0

@@ -1,0 +1,170 @@
+{
+ "angiovue_3mm, preset blur": {
+  "6.5": {
+   "pieces": 3815,
+   "read_median": 6.5,
+   "read_p25": 6.5,
+   "read_p75": 6.5,
+   "share_read_as_capillary": 0.8878112712975098,
+   "share_read_over_9um": 0.11218872870249016
+  },
+  "10.0": {
+   "pieces": 321,
+   "read_median": 6.5,
+   "read_p25": 6.5,
+   "read_p75": 6.5,
+   "share_read_as_capillary": 0.8442367601246106,
+   "share_read_over_9um": 0.1557632398753894
+  },
+  "14.0": {
+   "pieces": 314,
+   "read_median": 12.439856851551946,
+   "read_p25": 11.53328982005959,
+   "read_p75": 13.363113217260597,
+   "share_read_as_capillary": 0.08598726114649681,
+   "share_read_over_9um": 0.9140127388535032
+  },
+  "18.0": {
+   "pieces": 259,
+   "read_median": 16.00780042226684,
+   "read_p25": 14.959200508515272,
+   "read_p75": 17.73067170447075,
+   "share_read_as_capillary": 0.023166023166023165,
+   "share_read_over_9um": 0.9768339768339769
+  },
+  "24.0": {
+   "pieces": 272,
+   "read_median": 21.65142420772851,
+   "read_p25": 20.654532836551887,
+   "read_p75": 22.928047888632584,
+   "share_read_as_capillary": 0.04411764705882353,
+   "share_read_over_9um": 0.9558823529411765
+  }
+ },
+ "angiovue_3mm, smooth_px + 0.2": {
+  "6.5": {
+   "pieces": 3815,
+   "read_median": 6.5,
+   "read_p25": 6.5,
+   "read_p75": 6.5,
+   "share_read_as_capillary": 0.8212319790301442,
+   "share_read_over_9um": 0.17876802096985583
+  },
+  "10.0": {
+   "pieces": 321,
+   "read_median": 6.5,
+   "read_p25": 6.5,
+   "read_p75": 6.5,
+   "share_read_as_capillary": 0.8161993769470405,
+   "share_read_over_9um": 0.1838006230529595
+  },
+  "14.0": {
+   "pieces": 314,
+   "read_median": 11.368935103117378,
+   "read_p25": 9.556889715727792,
+   "read_p75": 12.525985240969083,
+   "share_read_as_capillary": 0.14331210191082802,
+   "share_read_over_9um": 0.856687898089172
+  },
+  "18.0": {
+   "pieces": 259,
+   "read_median": 14.069485903045589,
+   "read_p25": 12.778385406735797,
+   "read_p75": 15.791605290723613,
+   "share_read_as_capillary": 0.023166023166023165,
+   "share_read_over_9um": 0.9768339768339769
+  },
+  "24.0": {
+   "pieces": 272,
+   "read_median": 18.62116075405906,
+   "read_p25": 17.440937825928078,
+   "read_p75": 19.549922037347418,
+   "share_read_as_capillary": 0.04411764705882353,
+   "share_read_over_9um": 0.9558823529411765
+  }
+ },
+ "triton_3mm, preset blur": {
+  "6.5": {
+   "pieces": 15881,
+   "read_median": 6.5,
+   "read_p25": 6.5,
+   "read_p75": 6.5,
+   "share_read_as_capillary": 0.8442163591713369,
+   "share_read_over_9um": 0.1557836408286632
+  },
+  "10.0": {
+   "pieces": 1254,
+   "read_median": 6.5,
+   "read_p25": 6.5,
+   "read_p75": 6.5,
+   "share_read_as_capillary": 0.8476874003189793,
+   "share_read_over_9um": 0.15231259968102073
+  },
+  "14.0": {
+   "pieces": 1251,
+   "read_median": 9.94962563239489,
+   "read_p25": 6.5,
+   "read_p75": 12.28853332042995,
+   "share_read_as_capillary": 0.39568345323741005,
+   "share_read_over_9um": 0.60431654676259
+  },
+  "18.0": {
+   "pieces": 1573,
+   "read_median": 14.74547083999416,
+   "read_p25": 13.720976146114142,
+   "read_p75": 15.615011629675841,
+   "share_read_as_capillary": 0.012078830260648443,
+   "share_read_over_9um": 0.9879211697393515
+  },
+  "24.0": {
+   "pieces": 1246,
+   "read_median": 19.87184877985502,
+   "read_p25": 19.045215978509226,
+   "read_p75": 21.231626862874126,
+   "share_read_as_capillary": 0.0,
+   "share_read_over_9um": 1.0
+  }
+ },
+ "triton_3mm, smooth_px + 0.2": {
+  "6.5": {
+   "pieces": 15881,
+   "read_median": 6.5,
+   "read_p25": 6.5,
+   "read_p75": 6.5,
+   "share_read_as_capillary": 0.7757068194698067,
+   "share_read_over_9um": 0.22429318053019331
+  },
+  "10.0": {
+   "pieces": 1254,
+   "read_median": 6.5,
+   "read_p25": 6.5,
+   "read_p75": 6.5,
+   "share_read_as_capillary": 0.861244019138756,
+   "share_read_over_9um": 0.13875598086124402
+  },
+  "14.0": {
+   "pieces": 1251,
+   "read_median": 6.5,
+   "read_p25": 6.5,
+   "read_p75": 9.818460655596946,
+   "share_read_as_capillary": 0.6386890487609912,
+   "share_read_over_9um": 0.3613109512390088
+  },
+  "18.0": {
+   "pieces": 1573,
+   "read_median": 12.087863563700969,
+   "read_p25": 9.991261073084354,
+   "read_p75": 13.390463346591346,
+   "share_read_as_capillary": 0.14685314685314685,
+   "share_read_over_9um": 0.8531468531468531
+  },
+  "24.0": {
+   "pieces": 1246,
+   "read_median": 16.6201486330452,
+   "read_p25": 15.703472265653648,
+   "read_p75": 17.677516213892027,
+   "share_read_as_capillary": 0.0,
+   "share_read_over_9um": 1.0
+  }
+ }
+}

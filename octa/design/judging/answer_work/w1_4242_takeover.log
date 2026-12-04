@@ -1,0 +1,134 @@
+{
+ "seed": 4242,
+ "tip_reach": 0.2,
+ "collecting_apart": 0.15,
+ "i_share": 0.21,
+ "variant": "takeover",
+ "collecting_venules": {
+  "venous_pathways_per_mm2_ring": 10.982621804002138,
+  "kind_holds_D": 0.4067796610169492,
+  "by_kind_or_cover": 0.4067796610169492,
+  "kept_after_apart": 0.3728813559322034,
+  "feet_per_mm2_ring_0_5_to_1_4": 4.467507174509344,
+  "dropped": 27,
+  "nearest_other_foot_um_p5_median": [
+   211.41724146272293,
+   445.44483892500784
+  ]
+ },
+ "lattice": {
+  "cells": 521,
+  "feeding": 262,
+  "bed1_place": 509,
+  "bed2_place": 515,
+  "no_place_at_all": 4,
+  "bed1_place_moved": 0.37524557956778
+ },
+ "feeding": {
+  "cells": 260,
+  "on_a_tip": 0.6299559471365639,
+  "on_the_side_of_a_pathway_vessel": 0.23348017621145375,
+  "on_a_kept_artery": 0.13656387665198239,
+  "no_artery_within_reach": 0.0,
+  "length_um_median_p90_max": [
+   108.71585786291692,
+   184.7553414531448,
+   292.9579101733356
+  ],
+  "length_on_tip_um_median_p90": [
+   111.04331043259752,
+   171.9348742740507
+  ],
+  "cells_on_I_pathways": 0.0,
+  "their_bed1_place_helper_um_median_p90": null,
+  "helper_not_found_kind_widened": 0,
+  "ties_mm_per_mm2": 0.9182868441116603
+ },
+ "arterial_tips": {
+  "tips_per_mm2": 7.285759617095653,
+  "taken_by_a_cell": 0.7184466019417476,
+  "bare_after_the_lattice": 0.2669902912621359,
+  "take_over_a_place_of_bed_2_per_mm2": 1.8744915519712118,
+  "take_over_um_median_p90": [
+   197.73654273887513,
+   235.60117782520626
+  ],
+  "take_over_mm_per_mm2": 0.3592771033878308,
+  "extra_ties_per_mm2": 0.0707355302630646,
+  "extra_tie_um_median_p90": [
+   201.5536069320868,
+   229.98463798317954
+  ],
+  "extra_ties_mm_per_mm2": 0.014257001262774453,
+  "bare_for_good": 0.0
+ },
+ "arterial_pathways": {
+  "node_table_pathways": 205,
+  "chosen_by_a_cell": 0.7804878048780488,
+  "with_anything_attached": 0.9853658536585366,
+  "ties_on_kept_arteries": 31,
+  "E2_by_pathway_share_intermediate_first": 0.17167381974248927,
+  "E2_by_tie_share_intermediate_first": 0.18928571428571428,
+  "extra_vessels_per_mm2": 1.9452270822342763,
+  "extra_vessels_mm_per_mm2": 0.37353410465060527
+ },
+ "draining_bed1": {
+  "places": 251,
+  "on_a_tip": 0.5114155251141552,
+  "on_a_kept_vein": 0.3059360730593607,
+  "no_vein_within_reach": 0.0045662100456621,
+  "kind_widened": 0,
+  "length_um_median_p90_max": [
+   104.06415101915769,
+   187.03180249980548,
+   271.91024425233974
+  ],
+  "ties_mm_per_mm2": 0.8197212049615268
+ },
+ "draining_bed2": {
+  "places": 256,
+  "on_a_tip": 0.4439461883408072,
+  "on_a_kept_vein": 0.32286995515695066,
+  "no_vein_within_reach": 0.0,
+  "kind_widened": 3,
+  "length_um_median_p90_max": [
+   112.09260417092763,
+   196.3125439718817,
+   299.59680287793674
+  ],
+  "ties_mm_per_mm2": 0.908594717180676
+ },
+ "venous_tips": {
+  "tips_per_mm2": 7.533333973016379,
+  "with_the_trunk_of_a_collecting_venule": 0.431924882629108,
+  "taken_by_a_place": 0.7511737089201878,
+  "bare_after_the_lattice": 0.13145539906103287,
+  "extra_ties_per_mm2": 0.954929658551372,
+  "extra_tie_um_median_p90": [
+   189.33894218619807,
+   228.49754233906634
+  ],
+  "extra_ties_mm_per_mm2": 0.17836135055307073,
+  "bare_for_good": 0.004694835680751174,
+  "bare_for_good_kinds": [
+   "D"
+  ]
+ },
+ "venous_pathways": {
+  "node_table_pathways": 212,
+  "with_anything_attached": 0.9905660377358491,
+  "ties_on_kept_veins": 139,
+  "collecting_venules": 92,
+  "E5_share_with_a_collecting_venule_among_node_table_pathways_with_a_tie": 0.4380952380952381,
+  "E5_share_among_all_with_a_tie_each_tie_on_a_kept_vein_counted_as_one": 0.2636103151862464
+ },
+ "E6_pathways_per_mm2": {
+  "feeding_parts_of_the_node_table": 6.515114629492793,
+  "feeding_ties_on_vessels_of_20_um_or_more": 0.558438396813668,
+  "feeding_total": 7.0735530263064605,
+  "draining_parts_of_the_node_table": 7.445845290848906,
+  "draining_ties_on_vessels_of_20_um_or_more": 0.9307306613561133,
+  "draining_total": 8.37657595220502
+ },
+ "seconds": 1.0
+}

@@ -1,0 +1,21 @@
+grid beam 8.6 B 0.15: widening (enlarged reading) 10.62, smallest 15.8, 6 um reads 0.659
+grid beam 8.6 B 0.26: widening (enlarged reading) 8.72, smallest 14.8, 6 um reads 0.567
+grid beam 8.6 B 0.32: widening (enlarged reading) 8.15, smallest 14.8, 6 um reads 0.529
+grid beam 8.6 B 0.47: widening (enlarged reading) 6.92, smallest 14.2, 6 um reads 0.456
+grid beam 8.6 B 0.63: widening (enlarged reading) 6.08, smallest 13.8, 6 um reads 0.399
+grid beam 11.8 B 0.15: widening (enlarged reading) 13.62, smallest 18.2, 6 um reads 0.670
+grid beam 11.8 B 0.26: widening (enlarged reading) 11.15, smallest 17.2, 6 um reads 0.564
+grid beam 11.8 B 0.32: widening (enlarged reading) 10.25, smallest 16.5, 6 um reads 0.522
+grid beam 11.8 B 0.47: widening (enlarged reading) 8.65, smallest 15.8, 6 um reads 0.440
+grid beam 11.8 B 0.63: widening (enlarged reading) 7.58, smallest 15.8, 6 um reads 0.378
+grid beam 15.0 B 0.15: widening (enlarged reading) 16.82, smallest 21.2, 6 um reads 0.666
+grid beam 15.0 B 0.26: widening (enlarged reading) 13.57, smallest 19.2, 6 um reads 0.552
+grid beam 15.0 B 0.32: widening (enlarged reading) 12.52, smallest 18.8, 6 um reads 0.505
+grid beam 15.0 B 0.47: widening (enlarged reading) 10.72, smallest 18.5, 6 um reads 0.417
+grid beam 15.0 B 0.63: widening (enlarged reading) 9.32, smallest 18.0, 6 um reads 0.352
+grid beam 20.0 B 0.15: widening (enlarged reading) 21.90, smallest 25.8, 6 um reads 0.641
+grid beam 20.0 B 0.26: widening (enlarged reading) 17.88, smallest 23.2, 6 um reads 0.515
+grid beam 20.0 B 0.32: widening (enlarged reading) 16.38, smallest 22.2, 6 um reads 0.466
+grid beam 20.0 B 0.47: widening (enlarged reading) 13.93, smallest 21.8, 6 um reads 0.377
+grid beam 20.0 B 0.63: widening (enlarged reading) 12.32, smallest 21.5, 6 um reads 0.312
+export grid: 212 s

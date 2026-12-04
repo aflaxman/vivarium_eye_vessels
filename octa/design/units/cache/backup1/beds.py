@@ -1,0 +1,348 @@
+"""The capillary beds of one field of one eye, built from the units of plan.py.
+
+``build(seed, centre, side, margin)`` returns a ``Net``: graph nodes with depth, links between
+them (drawn vessels cut into short pieces, connecting vessels, capillaries) and the units. The
+geometry of a place is the same in every field that holds it with its surroundings.
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+import numpy as np
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import dijkstra
+from scipy.spatial import Delaunay, cKDTree
+from scipy.special import ndtri
+
+import layers as L
+import tissue as T
+from plan import ARTERY, VEIN, eye_plan
+
+CAPILLARY = 3
+NFL_BED, SUPERFICIAL, INTERMEDIATE, DEEP, CONNECTING = 0, 1, 2, 3, 4
+# roles of a link
+TREE, A1, V1, MESH, RING, COLLECTING, DOWN, UP, BRIDGE, RPC, BORDER = range(11)
+ROLE_NAMES = (
+    "drawn vessel", "precapillary arteriole", "postcapillary venule", "capillary", "terminal ring",
+    "collecting venule", "descending arteriole", "ascending venule", "capillary between beds",
+    "radial peripapillary capillary", "border arcade",
+)
+
+PARAMS: dict[str, Any] = dict(
+    # mesh points per mm^2 of each bed where it is fully developed (calibrated so that the
+    # length per area at 2 mm nasal is that of Chan 2012: 26.9, 23.6, 21.7 mm per mm^2)
+    points=dict(svp=430.0, icp=215.0, dcp=195.0),
+    packing=0.62,  # points per area that the thinning leaves, in units of 1 / radius^2
+    path_noise=dict(svp=(0.25, 0.20), icp=(0.35, 0.30), dcp=(0.30, 0.10)),  # irregularity of the ways from an arteriole, to a venule
+    extra_links=dict(svp=0.05, icp=0.02, dcp=0.02),  # share of the unused mesh edges that are kept
+    straighten=(3, 0.5, 0.018),  # rounds, share and largest shift (mm) by which mesh points move towards the line between their neighbours
+    piece=0.010,  # mm: length of a straight piece of the output
+    tree_piece=0.012,
+    warp_um=4.5,  # amplitude of the waviness of capillaries
+    sinuous=0.05,  # sideways swing of a capillary between two junctions, as a share of their distance
+    warp_lengths=(0.045, 0.14),  # mm
+    # where beds exist
+    icp_from_um=10.0,  # the intermediate bed begins where the inner retina is this much thicker than at the ring
+    dcp_from_um=42.0,  # the deep bed (Bonnin 2024: its zone is about 110 um wider in radius)
+    icp_axes=(7.9, 10.0, 8.5, 7.0),  # mm temporal, nasal, superior, inferior at which it is gone (Lavia 2020)
+    icp_fade=(0.62, 2.2),  # density = exp(-(e / 0.62) ** 2.2) of the elliptical radius e
+    svp_fall=((2.5, 1.0), (4.0, 0.80), (8.0, 0.52), (11.0, 0.40)),  # (mm, factor): Lavia 2020, Torres-Villaros 2026
+    dcp_fall=((2.5, 1.0), (4.0, 0.95), (8.0, 0.84), (11.0, 0.70)),
+    ring_spacing=0.032,  # mm between the points of the terminal ring
+    ring_wobble=0.11,  # spread of the critical thickness along the ring
+    # depth
+    svp_level=(0.78, 0.20),  # mean and spread of the place of the superficial sheet in the GCL (0 inner, 1 outer edge)
+    icp_spread_um=5.0,
+    dcp_spread_um=2.0,
+    vessel_cover_um=6.0,  # tissue between the inner limiting membrane and the wall of a large vessel
+    artery_above_um=3.0,  # centre of an arteriole above the NFL-GCL boundary, of a venule below it
+    vein_below_um=8.0,
+    crossing_gap_um=2.0,
+    artery_on_top=(0.74, 0.60),  # share of crossings temporal and nasal of the disc (Feist 1992)
+    # capillary-free zone beside arteries (the trait free_zone_um is its full width beside an artery)
+    free_zone_taper=(6.0, 22.0, 0.25),  # um: below 6 um a quarter of the width, the full width from 22 um
+    vein_clearance_um=7.0,
+    vein_strip_from_um=15.0,
+    # units
+    twig_reach=0.30,  # mm of a terminal twig, from its tip, along which vessels of the superficial bed leave or enter it
+    branches=dict(svp_feed=2, svp_drain=2, icp_feed=2, icp_drain=2, dcp_feed=2, dcp_path=2, dcp_start=0),  # vessels at one such place (0: any)
+    arms=dict(icp_feed=(3, 0.085), icp_drain=(2, 0.085), dcp_feed=(2, 0.085), dcp_drain=(3, 0.085)),  # short vessels of a unit in a bed: number, mm
+    landings=(1, 2),  # precapillary arterioles of one pathway into the deep bed
+    flow_per_landing=250e-6,  # mm^3 per second: blood for which a pathway gets a second one
+    apart=0.10,  # mm kept between where blood enters a bed and where it leaves it
+    spare_drains=(0.12, 0.25),  # share of the points along a larger vein at which capillaries may enter it, and how much further (mm) such a place counts
+    bridges=dict(svp_icp=0.045, icp_dcp=0.012),  # share of the mesh points with a capillary to the next bed
+    deep_inlets=(0.45, 0.09),  # share of the outermost points of a deep unit (further than 0.09 mm from its venule) that a capillary from the intermediate bed reaches
+    points_per_capillary=2.0,  # mesh points that a capillary serves; a vessel of a tree that serves more is wider
+    trunk_exponent=0.25,  # ... by this power, when the division of the flow is solved (see assemble.solve)
+    junction_exponent=2.15,  # r0^x = r1^x + r2^x at capillary junctions (Neriyanuri 2023: 2.13 and 2.19)
+    capillary_flow=(5e-6, 18e-6),  # mm^3 per second: between these flows a vessel has the capillary lumen of the eye
+    narrow_exponent=0.25,  # lumen ~ flow^0.25 below that flow (sets the spread of capillary lumens)
+    narrowest=0.65,  # lumen of the least perfused capillary that is kept, in capillary lumens
+    widest=2.7,  # widest vessel of a unit or a mesh, in capillary lumens (An 2020: a3 2.6, v3 2.7)
+    regress_below=0.0,  # mm per second: a capillary whose red cells would be slower is taken out (0: none; the handle for capillary dropout)
+    regress_rounds=6,
+    # lumens, as multiples of the capillary lumen of the eye (An 2020: capillary 6.9, a1 8.4, a2 10.9, v1 9.8, v2 12.1 um)
+    lumen_sd=0.15,
+    a1=1.22, a2=1.58, a3=2.2, v1=1.42, v2=1.75, v3=2.7,
+    # radial peripapillary capillaries
+    rpc_from_um=17.9,  # Jia 2017
+    rpc_full_um=38.0,
+    rpc_spacing_um=(46.0, 0.065, 30.0),  # spacing = max(30, 46 - 0.065 NFL) um (Yu 2015)
+    rpc_more=0.72,  # candidates are laid this much denser: some find no place to join
+    rpc_length=(0.45, 0.35),  # mm: median and log spread
+    rpc_join=0.09,  # mm: an end joins a point of the superficial bed no further away than this
+    rpc_reach=0.30,  # mm: how far an end looks for a feeding or draining twig where there is no such bed
+    rpc_depth=(0.25, 0.90),  # share of the thickness of the fibre layer
+)
+
+STREAMS = dict(svp=41101, icp=41102, dcp=41103, rpc=41104, warp=41120, depth=41121, ring=41122, lumen=41123, turn=41124)
+
+
+class Net:
+    """Graph nodes and links of one field."""
+
+    def __init__(self) -> None:
+        self.x: list[np.ndarray] = []
+        self.y: list[np.ndarray] = []
+        self.z: list[np.ndarray] = []
+        self.warp: list[np.ndarray] = []
+        self.count = 0
+        self.links: dict[str, list[np.ndarray]] = {k: [] for k in ("a", "b", "radius", "kind", "bed", "role", "unit", "before", "after", "side")}
+
+    def add_nodes(self, x: np.ndarray, y: np.ndarray, z: np.ndarray, warp: float | np.ndarray = 1.0) -> np.ndarray:
+        x = np.atleast_1d(np.asarray(x, float))
+        ids = np.arange(self.count, self.count + len(x))
+        self.x.append(x)
+        self.y.append(np.atleast_1d(np.asarray(y, float)))
+        self.z.append(np.broadcast_to(np.asarray(z, float), x.shape).copy())
+        self.warp.append(np.broadcast_to(np.asarray(warp, float), x.shape).copy())
+        self.count += len(x)
+        return ids
+
+    def add_links(self, a, b, radius, kind, bed, role, unit=-1, before=-1, after=-1, side=0) -> None:
+        a = np.atleast_1d(np.asarray(a, np.int64))
+        if len(a) == 0:
+            return
+        values = dict(a=a, b=b, radius=radius, kind=kind, bed=bed, role=role, unit=unit, before=before, after=after, side=side)
+        for name, value in values.items():
+            dtype = float if name == "radius" else np.int64
+            self.links[name].append(np.broadcast_to(np.asarray(value, dtype), a.shape).copy())
+
+    def finish(self) -> None:
+        self.x, self.y, self.z, self.warp = (np.concatenate(v) for v in (self.x, self.y, self.z, self.warp))
+        self.links = {k: np.concatenate(v) for k, v in self.links.items()}
+
+
+def _hash01(x: np.ndarray, y: np.ndarray, salt: float = 0.0) -> np.ndarray:
+    """A number in (0, 1) fixed by a position."""
+    return np.mod(np.sin(np.asarray(x) * 127.1 + np.asarray(y) * 311.7 + salt * 74.7) * 43758.5453123, 1.0)
+
+
+def _smoothstep(t: np.ndarray) -> np.ndarray:
+    t = np.clip(t, 0.0, 1.0)
+    return t * t * (3.0 - 2.0 * t)
+
+
+def _piecewise(r: np.ndarray, table: tuple[tuple[float, float], ...]) -> np.ndarray:
+    xs, ys = zip(*table)
+    return np.interp(r, xs, ys)
+
+
+def icp_density(x: np.ndarray, y: np.ndarray, p: dict[str, Any]) -> np.ndarray:
+    temporal, nasal, superior, inferior = p["icp_axes"]
+    e = np.hypot(x / np.where(x < 0, temporal, nasal), y / np.where(y > 0, superior, inferior))
+    return np.exp(-((e / p["icp_fade"][0]) ** p["icp_fade"][1]))
+
+
+def free_zone(diameter_um: np.ndarray, eye: dict[str, Any], p: dict[str, Any]) -> np.ndarray:
+    """Width (mm) of the capillary-free zone beside an arterial vessel of this lumen."""
+    lo, hi, least = p["free_zone_taper"]
+    share = least + (1.0 - least) * np.clip((diameter_um - lo) / (hi - lo), 0.0, 1.0)
+    return 1e-3 * eye["free_zone_um"] * share
+
+
+def fibre_direction(x: np.ndarray, y: np.ndarray, eye: dict[str, Any]) -> np.ndarray:
+    """Unit vector along the nerve fibre bundle through each point (towards the disc): radial
+    about the disc, leaning to the temporal side with distance as the ridges of the fibre
+    layer do."""
+    q = L.NFL
+    disc = np.asarray(eye["disc"])
+    to_fovea = -disc / np.hypot(*disc)
+    vx, vy = np.asarray(x) - disc[0], np.asarray(y) - disc[1]
+    d = np.maximum(np.hypot(vx, vy), 1e-6)
+    ex, ey = vx / d, vy / d  # radial, away from the disc
+    along = ex * to_fovea[0] + ey * to_fovea[1]
+    across = -(to_fovea[0] * ey - to_fovea[1] * ex)
+    phi = np.arctan2(across, along)
+    # the tangential unit vector that turns towards the temporal direction
+    tx, ty = -ey, ex  # counter-clockwise
+    turn = np.sign(to_fovea[0] * tx + to_fovea[1] * ty)
+    leaning = np.sin(phi) ** 2 * (d > q["d_ref"]) * (np.abs(np.degrees(phi)) > q["bend_floor"])
+    slope = d * np.deg2rad(q["bend"]) * leaning
+    fx, fy = ex + slope * turn * tx, ey + slope * turn * ty
+    norm = np.hypot(fx, fy)
+    return -np.column_stack([fx / norm, fy / norm])
+
+
+# ------------------------------------------------------------------------------------------
+# one bed: points, the ways from the arterioles and to the venules, the links between them
+# ------------------------------------------------------------------------------------------
+def _ways(n: int, a: np.ndarray, b: np.ndarray, weight: np.ndarray, roots: np.ndarray, further: np.ndarray | None):
+    """Cheapest way from every point to one of ``roots`` over the edges (a, b): cost and the
+    next point on the way (-1 at a root and where no way exists). All ways start from one
+    point outside the bed that is joined to every root; a root with ``further`` (mm) is that
+    much further away, so that it gathers a smaller territory."""
+    start = np.full(len(roots), 1e-9) if further is None else 1e-9 + further[roots]
+    rows, cols = np.r_[a, b, np.full(len(roots), n)], np.r_[b, a, roots]
+    graph = coo_matrix((np.r_[weight, weight, start], (rows, cols)), shape=(n + 1, n + 1)).tocsr()
+    cost, parent = dijkstra(graph, indices=n, return_predecessors=True)
+    cost, parent = cost[:n], parent[:n]
+    parent = np.where((parent < 0) | (parent == n), -1, parent)
+    parent[roots] = -1
+    return cost, parent
+
+
+def _subtree(parent: np.ndarray, cost: np.ndarray, member: np.ndarray) -> np.ndarray:
+    """Number of member points whose way passes through each point (itself included)."""
+    size = member.astype(np.int64)
+    order = np.argsort(-np.where(member, cost, -np.inf))
+    order = order[: int(member.sum())]
+    for node in order:
+        up = parent[node]
+        if up >= 0:
+            size[up] += size[node]
+    return size
+
+
+def forest(
+    xy: np.ndarray,
+    marks: np.ndarray,
+    spacing: np.ndarray,
+    drains: np.ndarray,
+    sources: np.ndarray,
+    limit: np.ndarray,
+    forbidden,
+    noise_sd: tuple[float, float],
+    extra: float,
+    forced: np.ndarray | None = None,
+    handicap: np.ndarray | None = None,
+    overlay: bool = True,
+    drop_unused: bool = False,
+) -> dict[str, np.ndarray]:
+    """The mesh of one bed on the points ``xy``.
+
+    The candidate vessels are the Delaunay edges of the points. Every point has a cheapest
+    way from a source (a point where an arteriole enters the bed) and a cheapest way to a
+    drain (a point where blood leaves it); the cost of an edge is its length times a
+    log-normal factor from the marks of its two points, drawn separately for the two kinds
+    of way (``noise_sd``: arterial, venous). Every point keeps the first edge of both ways.
+    The bed is thus two families of trees laid over each other, one spreading from the
+    arterioles and one converging on the venules, and every vessel of it lies on a path
+    from an arteriole to a venule. A point left with one vessel gets the best of its other
+    edges, and a share ``extra`` of the remaining short edges is kept. ``limit`` is the
+    largest number of edges at a source or drain (0: no limit), ``forbidden(a, b)`` says
+    which edges cannot exist and ``forced`` edges (pairs of points) always do. Without
+    ``overlay`` only the ways to the drains are laid (the deep bed: vessels that converge on
+    a collecting venule) and a source is a point like any other, at which blood happens to
+    arrive. With ``drop_unused`` a point through which no way of another point passes is
+    not made.
+
+    Returns the links (``a``, ``b``: blood is meant to run from a to b; ``through``: how
+    many points the link serves; ``side``: 1 arterial tree, 2 venous tree, 0 neither;
+    ``before`` and ``after``: the points next on the way at either end, for a smooth course)
+    and per point ``reached``.
+    """
+    n = len(xy)
+    tri = Delaunay(xy)
+    s = tri.simplices
+    edges = np.vstack([s[:, [0, 1]], s[:, [1, 2]], s[:, [2, 0]]])
+    edges = np.unique(np.sort(edges, axis=1), axis=0)
+    a, b = edges[:, 0], edges[:, 1]
+    length = np.hypot(xy[a, 0] - xy[b, 0], xy[a, 1] - xy[b, 1])
+    special = drains | sources
+    ok = (length < 2.6 * np.minimum(spacing[a], spacing[b])) & ~forbidden(a, b) & ~(special[a] & special[b])
+    a, b, length = a[ok], b[ok], length[ok]
+    mark = T.edge_mark(marks[a], marks[b])
+    # no more than ``limit`` edges at a source or a drain: the shortest ones
+    if (limit > 0).any():
+        rank_key = length * (1.0 + 0.5 * mark)
+        edge_of = np.r_[np.arange(len(a)), np.arange(len(a))]
+        node_of = np.r_[a, b]
+        chosen = np.flatnonzero(limit[node_of] > 0)
+        order = chosen[np.lexsort((rank_key[edge_of[chosen]], node_of[chosen]))]
+        node = node_of[order]
+        first = np.r_[True, node[1:] != node[:-1]]
+        position = np.arange(len(order)) - np.maximum.accumulate(np.where(first, np.arange(len(order)), 0))
+        keep = np.ones(len(a), bool)
+        keep[edge_of[order[position >= limit[node]]]] = False
+        a, b, length, mark = a[keep], b[keep], length[keep], mark[keep]
+    is_forced = np.zeros(len(a), bool)
+    if forced is not None and len(forced):
+        fa, fb = forced[:, 0], forced[:, 1]
+        a, b = np.r_[a, fa], np.r_[b, fb]
+        length = np.r_[length, np.hypot(xy[fa, 0] - xy[fb, 0], xy[fa, 1] - xy[fb, 1])]
+        mark = np.r_[mark, np.full(len(fa), 0.5)]
+        is_forced = np.r_[is_forced, np.ones(len(fa), bool)]
+    mark_a = T.edge_mark(marks[a], marks[b], 0.33)
+    weight_a = length * np.exp(noise_sd[0] * ndtri(np.clip(mark_a, 1e-6, 1 - 1e-6)))
+    weight_v = length * np.exp(noise_sd[1] * ndtri(np.clip(mark, 1e-6, 1 - 1e-6)))
+    cost_v, par_v = _ways(n, a, b, weight_v, np.flatnonzero(drains), handicap)
+    reached = np.isfinite(cost_v)
+    if sources.any():
+        cost_a, par_a = _ways(n, a, b, weight_a, np.flatnonzero(sources), None)
+    else:
+        cost_a, par_a = np.full(n, np.inf), np.full(n, -1)
+    if overlay:
+        a_member = reached & ~sources & ~drains & (par_a >= 0) & np.isfinite(cost_a)
+        v_member = reached & ~drains & ~sources & (par_v >= 0)
+    else:
+        a_member = np.zeros(n, bool)
+        v_member = reached & ~drains & (par_v >= 0)
+    if drop_unused:
+        passed = np.bincount(par_a[a_member], minlength=n) + np.bincount(par_v[v_member], minlength=n)
+        kept = (passed > 0) | special | (limit < 0)
+        reached = reached & kept
+        a_member &= kept
+        v_member &= kept
+    through_a = _subtree(par_a, cost_a, a_member)
+    through_v = _subtree(par_v, cost_v, v_member)
+    main_a = np.full(n, -1)
+    main_a[par_a[a_member]] = np.flatnonzero(a_member)
+    main_v = np.full(n, -1)
+    main_v[par_v[v_member]] = np.flatnonzero(v_member)
+    src_a = np.flatnonzero(a_member)
+    src_v = np.flatnonzero(v_member)
+    la = np.r_[par_a[src_a], src_v]
+    lb = np.r_[src_a, par_v[src_v]]
+    through = np.r_[through_a[src_a], through_v[src_v]]
+    side = np.r_[np.full(len(src_a), 1), np.full(len(src_v), 2)]
+    # a vessel runs on smoothly through a point from the side of its arteriole to the side of its venule
+    before = np.r_[par_a[par_a[src_a]], np.where(a_member[src_v], par_a[src_v], main_v[src_v])]
+    after = np.r_[np.where(v_member[src_a], par_v[src_a], main_a[src_a]), par_v[par_v[src_v]]]
+    # the same edge may serve both trees; an edge that both use in opposite directions is a blind end
+    pair = np.minimum(la, lb) * n + np.maximum(la, lb)
+    order = np.lexsort((-through, pair))
+    first = order[np.r_[True, pair[order][1:] != pair[order][:-1]]]
+    la, lb, through, side, before, after, pair = la[first], lb[first], through[first], side[first], before[first], after[first], pair[first]
+    key = np.minimum(a, b) * n + np.maximum(a, b)
+    used = np.isin(key, pair)
+    usable = ~used & reached[a] & reached[b]
+    mark2 = T.edge_mark(marks[a], marks[b], 0.71)
+    degree = np.bincount(np.r_[la, lb], minlength=n)
+    lone = reached & ~drains & (degree <= 1) & (~sources | (not overlay))
+    score = np.where(usable, length / np.minimum(spacing[a], spacing[b]) + 0.7 * mark2, np.inf)
+    best = np.full(n, np.inf)
+    np.minimum.at(best, a, score)
+    np.minimum.at(best, b, score)
+    lone_link = usable & (((score <= best[a]) & lone[a]) | ((score <= best[b]) & lone[b]))
+    short = length < 1.9 * np.minimum(spacing[a], spacing[b])
+    more = usable & (lone_link | (short & (mark2 < extra) & ~special[a] & ~special[b]) | is_forced)
+    count = int(more.sum())
+    return dict(
+        a=np.r_[la, a[more]], b=np.r_[lb, b[more]], through=np.r_[through, np.ones(count, np.int64)],
+        side=np.r_[side, np.zeros(count, np.int64)], before=np.r_[before, np.full(count, -1)], after=np.r_[after, np.full(count, -1)],
+        reached=reached, cost_v=cost_v, cost_a=cost_a,
+        upstream=np.where(a_member, par_a, -1), downstream=np.where(v_member, par_v, -1),
+    )

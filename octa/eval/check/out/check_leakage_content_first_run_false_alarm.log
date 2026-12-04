@@ -1,0 +1,48 @@
+== E. Giarratano: identical runs of pixels between any two files
+55 files, shapes {(91, 91)}, grey range 0-255
+pairs of files that share a whole line of 91 pixels: 34
+pairs of files that share a run of 24 identical pixels anywhere: 34; all of them among the whole-line pairs: True
+linked pairs with the two files in different parts of the split: []
+groups by shared lines: 21: [[1, 2, 3, 4, 5], [6, 7, 8, 9], [10], [11], [12], [13, 14], [15], [16], [17, 18, 19, 20, 21], [22, 23, 24, 25, 26], [27], [28, 29], [30], [31, 32, 33], [34, 35, 36, 37], [38, 39, 40, 41, 42], [43, 44, 45], [46], [47], [48, 49, 50], [51, 52, 53, 54, 55]]
+groups of the harness that the shared lines do not give: [[10, 11, 12]]
+groups at the two cuts (21|22 and 30|31): [[17, 18, 19, 20, 21], [22, 23, 24, 25, 26], [30], [31, 32, 33]]
+
+== F. Giarratano: the same tissue in two files without identical pixels? (largest correlation over all shifts)
+train or validation against test, 750 pairs: median 0.176, 99th percentile 0.521, largest 0.554 (17, 34)
+   the five largest: [((17, 34), 0.554), ((6, 46), 0.542), ((17, 47), 0.539), ((17, 38), 0.535), ((1, 34), 0.534)]
+for scale, files of one scan (neighbouring tiles, no common area but one line), 73 pairs: median 0.171, largest 0.224
+positive control (a file against itself, moved by (13, -21) px, noise of half its SD added): [0.97, 0.959, 0.965]
+
+== G. ROSE-1: are a test subject's images in a training folder, in this slab or another?
+   SVC/train: 30 files 01..30, shapes {(304, 304)}
+   SVC/test: 9 files 01..09, shapes {(304, 304)}
+   DVC/train: 30 files 01..30, shapes {(304, 304)}
+   DVC/test: 9 files 01..09, shapes {(304, 304)}
+   SVC_DVC/train: 30 files 01..30, shapes {(304, 304)}
+   SVC_DVC/test: 9 files 01..09, shapes {(304, 304)}
+   test SVC     against train SVC    : 270 pairs, largest correlation over all shifts 0.220 (test 03, train 05)
+   test SVC     against train DVC    : 270 pairs, largest correlation over all shifts 0.204 (test 08, train 13)
+   test SVC     against train SVC_DVC: 270 pairs, largest correlation over all shifts 0.210 (test 03, train 05)
+   test DVC     against train SVC    : 270 pairs, largest correlation over all shifts 0.190 (test 08, train 06)
+   test DVC     against train DVC    : 270 pairs, largest correlation over all shifts 0.211 (test 03, train 27)
+   test DVC     against train SVC_DVC: 270 pairs, largest correlation over all shifts 0.185 (test 03, train 05)
+   test SVC_DVC against train SVC    : 270 pairs, largest correlation over all shifts 0.213 (test 08, train 13)
+   test SVC_DVC against train DVC    : 270 pairs, largest correlation over all shifts 0.206 (test 08, train 13)
+   test SVC_DVC against train SVC_DVC: 270 pairs, largest correlation over all shifts 0.200 (test 08, train 06)
+   SVC against SVC_DVC, test: same number: smallest 0.902, median 0.927; other numbers: largest 0.192
+   SVC against SVC_DVC, train: same number: smallest 0.883, median 0.912; other numbers: largest 0.242
+   DVC against SVC_DVC, test: same number: smallest 0.352, median 0.551; other numbers: largest 0.161
+   DVC against SVC_DVC, train: same number: smallest 0.280, median 0.534; other numbers: largest 0.207
+   SVC against DVC, test: same number: smallest 0.118, median 0.286; other numbers: largest 0.167
+   SVC against DVC, train: same number: smallest 0.106, median 0.331; other numbers: largest 0.222
+
+== H. OCTA-500 3 mm (provisional copy): identifiers, folders of the copy, the same eye twice?
+   200 identifiers, 10301 to 10500; in more than one folder: 0
+   folders of the copy: train 10301-10440 (140); val 10441-10450 (10); test 10451-10500 (50)
+   test against train and validation, 7500 pairs: median 0.335, 99.9th percentile 0.485, largest 0.514 ('10482', '10450')
+FAULT OCTA-500: test eye 10482 resembles training eye 10450 (correlation 0.51)
+   byte-identical images or labels under two identifiers: [('10333', '10388')]
+   labels, test against train and validation: largest correlation over all shifts 0.371 ('10476', '10377')
+   positive control (an eye against itself moved by (17, 9) px with noise): 0.985
+
+1 FAULTS: OCTA-500: test eye 10482 resembles training eye 10450 (correlation 0.51)

@@ -1,0 +1,14 @@
+superficial: points 3898 and 3898; special points 712
+   places that differ: 0 (special: 0), largest 0.00e+00 mm
+   marks that differ: 0 (special: 0), largest 0.00e+00
+   links 5833 and 5833; only in one: 0 and 0
+intermediate: points 4234 and 4234; special points 1403
+   places that differ: 16 (special: 16), largest 2.22e-16 mm
+   marks that differ: 4 (special: 4), largest 1.98e-09
+   marks of edges at those points: median change 0.055, largest 0.128 (a mark is a number between 0 and 1)
+   links 5168 and 5167; only in one: 4 and 3
+deep: points 3508 and 3508; special points 1432
+   places that differ: 20 (special: 20), largest 4.44e-16 mm
+   marks that differ: 5 (special: 5), largest 4.05e-09
+   marks of edges at those points: median change 0.072, largest 0.105 (a mark is a number between 0 and 1)
+   links 4330 and 4330; only in one: 0 and 0

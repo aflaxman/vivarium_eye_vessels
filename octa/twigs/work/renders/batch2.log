@@ -1,0 +1,21 @@
+lobules triton_3mm eye 6001 T1                30.6 s | on 0.8 mm: stand out 15, spokes 5, crossings 47
+lobules triton_3mm eye 6001 T1cap             38.1 s | on 0.8 mm: stand out 13, spokes 5, crossings 48
+lobules triton_3mm eye 6001 T2                33.3 s | on 0.8 mm: stand out 13, spokes 4, crossings 47
+lobules triton_3mm eye 6001 T6                31.2 s | on 0.8 mm: stand out 12, spokes 6, crossings 48
+lobules triton_3mm eye 6001 T3                28.1 s | on 0.8 mm: stand out 13, spokes 5, crossings 47
+lobules triton_3mm eye 6001 T1+T6+T3          30.4 s | on 0.8 mm: stand out 15, spokes 5, crossings 45
+lobules triton_3mm eye 6001 T6+T3@20          26.0 s | on 0.8 mm: stand out 15, spokes 1, crossings 49
+lobules triton_3mm eye 6001 T1+T6+T3@20       28.4 s | on 0.8 mm: stand out 11, spokes 2, crossings 45
+lobules triton_3mm eye 6001 T1cap+T6+T3@20    31.2 s | on 0.8 mm: stand out 11, spokes 1, crossings 46
+lobules triton_3mm eye 6001 T6+T3@18          31.4 s | on 0.8 mm: stand out 18, spokes 4, crossings 52
+lobules triton_3mm eye 6002 T1                29.3 s | on 0.8 mm: stand out 16, spokes 3, crossings 45
+lobules triton_3mm eye 6002 T1cap             27.1 s | on 0.8 mm: stand out 10, spokes 6, crossings 44
+lobules triton_3mm eye 6002 T2                26.7 s | on 0.8 mm: stand out 15, spokes 5, crossings 47
+lobules triton_3mm eye 6002 T6                31.8 s | on 0.8 mm: stand out 9, spokes 4, crossings 46
+lobules triton_3mm eye 6002 T3                31.0 s | on 0.8 mm: stand out 14, spokes 3, crossings 46
+lobules triton_3mm eye 6002 T1+T6+T3          28.3 s | on 0.8 mm: stand out 13, spokes 3, crossings 44
+lobules triton_3mm eye 6002 T6+T3@20          30.2 s | on 0.8 mm: stand out 14, spokes 3, crossings 42
+lobules triton_3mm eye 6002 T1+T6+T3@20       34.3 s | on 0.8 mm: stand out 13, spokes 4, crossings 43
+lobules triton_3mm eye 6002 T1cap+T6+T3@20    37.8 s | on 0.8 mm: stand out 10, spokes 5, crossings 43
+lobules triton_3mm eye 6002 T6+T3@18          33.9 s | on 0.8 mm: stand out 13, spokes 2, crossings 42
+done

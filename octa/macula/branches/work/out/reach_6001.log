@@ -1,0 +1,33 @@
+{
+ "seed": 6001,
+ "domains_mm": [
+  7.5,
+  5.0
+ ],
+ "within_mm": {
+  "2.0": {
+   "rows": 5797,
+   "branch_rows": 4952,
+   "rows_of_the_wide_plan_not_in_the_narrow": 0,
+   "rows_of_the_narrow_plan_not_in_the_wide": 0
+  },
+  "3.0": {
+   "rows": 13189,
+   "branch_rows": 11119,
+   "rows_of_the_wide_plan_not_in_the_narrow": 0,
+   "rows_of_the_narrow_plan_not_in_the_wide": 0
+  },
+  "4.0": {
+   "rows": 25082,
+   "branch_rows": 21376,
+   "rows_of_the_wide_plan_not_in_the_narrow": 170,
+   "rows_of_the_narrow_plan_not_in_the_wide": 215
+  },
+  "4.5": {
+   "rows": 31979,
+   "branch_rows": 27195,
+   "rows_of_the_wide_plan_not_in_the_narrow": 1292,
+   "rows_of_the_narrow_plan_not_in_the_wide": 926
+  }
+ }
+}

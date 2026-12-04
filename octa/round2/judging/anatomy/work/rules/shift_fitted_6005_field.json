@@ -1,0 +1,234 @@
+{
+ "a": {
+  "prefix": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/fitted/networks/6005_fovea3mm",
+  "field": {
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "side": 3.0,
+   "margin": 0.6
+  },
+  "pieces": 210276
+ },
+ "b": {
+  "prefix": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/anatomy/nets/fitted/6005_m4",
+  "field": {
+   "centre": [
+    0.5,
+    0.0
+   ],
+   "side": 4.0,
+   "margin": 0.6
+  },
+  "pieces": 333135
+ },
+ "region": "field",
+ "box": [
+  -1.5,
+  -1.5,
+  1.5,
+  1.5
+ ],
+ "tolerance_mm": 1e-06,
+ "a_in_b": {
+  "pieces": 102522,
+  "without_the_same_piece": 54,
+  "of_these_within_1um_of_a_piece_of_the_other": 4,
+  "with_another_lumen": 0,
+  "largest_difference_of_lumen_um": 9.367506770274758e-14,
+  "with_another_kind_bed_or_role": 0,
+  "largest_distance_of_matched_ends_mm": 4.868636405637727e-13,
+  "by_bed (pieces that are not drawn)": {
+   "nerve fibre layer": {
+    "pieces": 13230,
+    "without": 54,
+    "another_lumen": 0,
+    "farthest_inside_the_edge_um (a piece without a partner or with another lumen)": 289.2623409740036
+   },
+   "superficial": {
+    "pieces": 30042,
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_the_edge_um (a piece without a partner or with another lumen)": null
+   },
+   "intermediate": {
+    "pieces": 21673,
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_the_edge_um (a piece without a partner or with another lumen)": null
+   },
+   "deep": {
+    "pieces": 24327,
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_the_edge_um (a piece without a partner or with another lumen)": null
+   },
+   "connecting": {
+    "pieces": 6444,
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_the_edge_um (a piece without a partner or with another lumen)": null
+   }
+  },
+  "drawn_vessels": {
+   "pieces": 6806,
+   "without": 0,
+   "another_lumen": 0
+  },
+  "pieces_without_a_partner: um inside the edge of the region (least, median, 90 %, most)": [
+   0.8024513539490741,
+   167.2838436341808,
+   261.6913167418462,
+   289.2623409740036
+  ],
+  "pieces_without_a_partner_more_than_20um_inside": 51,
+  "pieces_without_a_partner_more_than_100um_inside": 39,
+  "pieces_without_a_partner_more_than_300um_inside": 0,
+  "examples (x, y, bed, role, um inside)": [
+   [
+    0.9774,
+    1.2107,
+    0,
+    9,
+    289.3
+   ],
+   [
+    0.978,
+    1.218,
+    0,
+    9,
+    282.0
+   ],
+   [
+    0.9805,
+    1.2252,
+    0,
+    9,
+    274.8
+   ],
+   [
+    -0.2598,
+    -1.23,
+    0,
+    9,
+    270.0
+   ],
+   [
+    0.9847,
+    1.2323,
+    0,
+    9,
+    267.7
+   ],
+   [
+    -0.2632,
+    -1.2378,
+    0,
+    9,
+    262.2
+   ]
+  ],
+  "pieces_written_twice_in_this_network": 0
+ },
+ "b_in_a": {
+  "pieces": 102517,
+  "without_the_same_piece": 49,
+  "of_these_within_1um_of_a_piece_of_the_other": 4,
+  "with_another_lumen": 0,
+  "largest_difference_of_lumen_um": 9.367506770274758e-14,
+  "with_another_kind_bed_or_role": 0,
+  "largest_distance_of_matched_ends_mm": 4.868636405637727e-13,
+  "by_bed (pieces that are not drawn)": {
+   "nerve fibre layer": {
+    "pieces": 13225,
+    "without": 49,
+    "another_lumen": 0,
+    "farthest_inside_the_edge_um (a piece without a partner or with another lumen)": 281.92562315297323
+   },
+   "superficial": {
+    "pieces": 30042,
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_the_edge_um (a piece without a partner or with another lumen)": null
+   },
+   "intermediate": {
+    "pieces": 21673,
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_the_edge_um (a piece without a partner or with another lumen)": null
+   },
+   "deep": {
+    "pieces": 24327,
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_the_edge_um (a piece without a partner or with another lumen)": null
+   },
+   "connecting": {
+    "pieces": 6444,
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_the_edge_um (a piece without a partner or with another lumen)": null
+   }
+  },
+  "drawn_vessels": {
+   "pieces": 6806,
+   "without": 0,
+   "another_lumen": 0
+  },
+  "pieces_without_a_partner: um inside the edge of the region (least, median, 90 %, most)": [
+   63.6418308912603,
+   186.15136578830916,
+   261.52228605997357,
+   281.92562315297323
+  ],
+  "pieces_without_a_partner_more_than_20um_inside": 49,
+  "pieces_without_a_partner_more_than_100um_inside": 29,
+  "pieces_without_a_partner_more_than_300um_inside": 0,
+  "examples (x, y, bed, role, um inside)": [
+   [
+    0.9768,
+    1.2181,
+    0,
+    9,
+    281.9
+   ],
+   [
+    0.9794,
+    1.2252,
+    0,
+    9,
+    274.8
+   ],
+   [
+    -0.2691,
+    -1.2273,
+    0,
+    9,
+    272.7
+   ],
+   [
+    0.9838,
+    1.2323,
+    0,
+    9,
+    267.7
+   ],
+   [
+    -0.2708,
+    -1.234,
+    0,
+    9,
+    266.0
+   ],
+   [
+    0.9888,
+    1.2396,
+    0,
+    9,
+    260.4
+   ]
+  ],
+  "pieces_written_twice_in_this_network": 0
+ }
+}

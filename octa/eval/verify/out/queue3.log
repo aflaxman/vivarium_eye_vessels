@@ -1,0 +1,7 @@
+== 06:22:22 G: filter records by the present code (load 3.72)
+exit 0; 1319 s; peak 433 MB; log /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/out/queue3/G_filters.log
+== 06:44:21 H: calibration of the null set again
+exit 0; 216 s; peak 76 MB; log /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/out/queue3/H_calibrate.log
+MEAN_CURVES = {'fine': 165.8, 'traced': 40.6, 'thick': 19.7, 'large': 26.7}
+label fractions with them (150 other pictures): {'all': 0.4348, 'large': 0.0662, 'thick': 0.1575, 'thin': 0.0811} targets: {'all': 0.434, 'large': 0.066, 'thick': 0.156, 'thin': 0.082}
+== 06:47:57 end of queue 3 (load 4.38)

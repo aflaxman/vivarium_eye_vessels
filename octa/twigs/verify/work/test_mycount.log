@@ -1,0 +1,15 @@
+pass  A centre: four zones up to 420 um off the middle found 6 to 16 um off
+pass  B count: 8 vessels of 0.8 to 1.0 V per circle; counted at T = 0.45 ... 0.80: 10.77, 8.63, 8.17, 8.07, 8.00, 7.97, 7.70, 6.83; found at its place 1.000
+pass  C bed alone: a bed alone (ridges 0.42 V, spread 0.2 in the logarithm); counted at T = 0.45 ... 0.80: 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+pass  B width, brightness: width read minus true -0.8 +- 3.7 um; persistence minus amplitude -0.011 +- 0.091 V
+      D thin line of 0.50 V: share counted at T = 0.45 ... 0.80: 0.01, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+      D thin line of 0.60 V: share counted at T = 0.45 ... 0.80: 0.03, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+      D thin line of 0.70 V: share counted at T = 0.45 ... 0.80: 0.25, 0.02, 0.01, 0.00, 0.00, 0.00, 0.00, 0.00
+      D thin line of 0.80 V: share counted at T = 0.45 ... 0.80: 0.90, 0.29, 0.06, 0.01, 0.00, 0.00, 0.00, 0.00
+      D thin line of 0.90 V: share counted at T = 0.45 ... 0.80: 1.00, 0.90, 0.34, 0.07, 0.01, 0.00, 0.00, 0.00
+pass  D thin lines: a line as thin as a capillary reads about 0.6 of its brightness (the smoothing): at T = 0.50 one of 0.9 V is counted and one of 0.6 V is not; from T = 0.60 no thin line is counted, however bright
+      E radial vessel of 30 um with a wave of 0 um rms at 250 um: length over chord 1.006, rms from a line 2.0 um, straight 0.96, angle to the radius 0.6 deg (n 96)
+      E radial vessel of 30 um with a wave of 4 um rms at 250 um: length over chord 1.009, rms from a line 2.7 um, straight 0.64, angle to the radius 3.5 deg (n 96)
+      E radial vessel of 30 um with a wave of 8 um rms at 250 um: length over chord 1.018, rms from a line 4.1 um, straight 0.28, angle to the radius 7.1 deg (n 96)
+      E radial vessel of 30 um with a wave of 12 um rms at 250 um: length over chord 1.031, rms from a line 5.5 um, straight 0.10, angle to the radius 11.3 deg (n 96)
+pass  E straightness: a straight radial vessel reads straighter than a waved one and lies along the radius

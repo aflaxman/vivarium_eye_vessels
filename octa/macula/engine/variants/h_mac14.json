@@ -1,0 +1,8 @@
+{
+ "name": "h_mac14",
+ "note": "probe: less demand in the macula (tissue sites 0.14 mm apart at its centre instead of 0.118)",
+ "plexus": {
+  "h_macula": 0.14
+ },
+ "geometry": {}
+}

@@ -1,0 +1,83 @@
+=== 16:40:01 start (waited 0 s for the load; load 3.59 2.92 2.95): measure_update.py triton_3mm units_6001 lobules_6001 sprouts_6001 fitted_6001
+triton_3mm units_6001 all: acquisition 1.34 s, measures 3 + 2 s | sup: cut for 15 mm 0.39394046262977256, rater 0.350, bead 0.151, floor 0.180 / 0.049 | deep: cut 0.5063916992241967, rater 0.675
+triton_3mm units_6001 loss: acquisition 0.35 s, measures 3 + 2 s | sup: cut for 15 mm 0.363034290328822, rater 0.261, bead 0.148, floor 0.169 / 0.043 | deep: cut 0.4823567156296454, rater 0.579
+triton_3mm units_6001 vl: acquisition 2.6 s, measures 3 + 2 s | sup: cut for 15 mm 0.39085804709193617, rater 0.255, bead 0.159, floor 0.223 / 0.062 | deep: cut 0.48052404867916404, rater 0.606
+triton_3mm units_6001 vlb: acquisition 3.47 s, measures 3 + 2 s | sup: cut for 15 mm 0.39025051622779083, rater 0.266, bead 0.161, floor 0.219 / 0.062 | deep: cut 0.45485121792343053, rater 0.341
+triton_3mm units_6001 vl_fd15: acquisition 1.31 s, measures 4 + 2 s | sup: cut for 15 mm 0.3456093203793212, rater 0.020, bead 0.176, floor 0.194 / 0.056 | deep: cut 0.4827847240797547, rater 0.609
+triton_3mm units_6001 vlb_fd15: acquisition 2.79 s, measures 4 + 3 s | sup: cut for 15 mm 0.3424341168689441, rater 0.026, bead 0.183, floor 0.191 / 0.056 | deep: cut 0.46473194649729205, rater 0.367
+triton_3mm units_6001 vl_td75: acquisition 1.88 s, measures 3 + 2 s | sup: cut for 15 mm 0.3910121923077091, rater 0.256, bead 0.160, floor 0.223 / 0.062 | deep: cut 0.44487880336683394, rater 0.344
+triton_3mm units_6001 vlb_td75: acquisition 3.44 s, measures 4 + 3 s | sup: cut for 15 mm 0.3879985811163405, rater 0.245, bead 0.165, floor 0.218 / 0.062 | deep: cut 0.4215077675966846, rater 0.151
+triton_3mm lobules_6001 all: acquisition 0.95 s, measures 4 + 2 s | sup: cut for 15 mm 0.42149327550529897, rater 0.480, bead 0.146, floor 0.201 / 0.049 | deep: cut 0.5594379060928518, rater 0.771
+triton_3mm lobules_6001 loss: acquisition 0.21 s, measures 4 + 2 s | sup: cut for 15 mm 0.38656852622162124, rater 0.316, bead 0.151, floor 0.186 / 0.043 | deep: cut 0.5386580461929242, rater 0.740
+triton_3mm lobules_6001 vl: acquisition 1.82 s, measures 4 + 2 s | sup: cut for 15 mm 0.4078969705202473, rater 0.322, bead 0.151, floor 0.239 / 0.062 | deep: cut 0.5348247285029863, rater 0.771
+triton_3mm lobules_6001 vlb: acquisition 3.7 s, measures 4 + 3 s | sup: cut for 15 mm 0.4128451964882768, rater 0.245, bead 0.157, floor 0.233 / 0.062 | deep: cut 0.5170515720725957, rater 0.723
+triton_3mm lobules_6001 vl_fd15: acquisition 1.95 s, measures 3 + 3 s | sup: cut for 15 mm 0.3561207847851643, rater 0.022, bead 0.168, floor 0.206 / 0.055 | deep: cut 0.532644977013732, rater 0.773
+triton_3mm lobules_6001 vlb_fd15: acquisition 3.36 s, measures 3 + 3 s | sup: cut for 15 mm 0.361135675290098, rater 0.018, bead 0.174, floor 0.204 / 0.056 | deep: cut 0.5153539374516142, rater 0.702
+triton_3mm lobules_6001 vl_td75: acquisition 1.78 s, measures 4 + 2 s | sup: cut for 15 mm 0.4062423164494826, rater 0.310, bead 0.152, floor 0.238 / 0.062 | deep: cut 0.49902458734443406, rater 0.702
+triton_3mm lobules_6001 vlb_td75: acquisition 4.22 s, measures 4 + 2 s | sup: cut for 15 mm 0.41225320264949267, rater 0.251, bead 0.159, floor 0.236 / 0.062 | deep: cut 0.47807800194806344, rater 0.364
+triton_3mm sprouts_6001 all: acquisition 1.25 s, measures 4 + 2 s | sup: cut for 15 mm 0.4270388516243835, rater 0.447, bead 0.145, floor 0.241 / 0.062 | deep: cut 0.5506220811641908, rater 0.732
+triton_3mm sprouts_6001 loss: acquisition 0.19 s, measures 3 + 2 s | sup: cut for 15 mm 0.3913041273977024, rater 0.294, bead 0.141, floor 0.217 / 0.056 | deep: cut 0.5200241524184064, rater 0.716
+triton_3mm sprouts_6001 vl: acquisition 1.79 s, measures 4 + 3 s | sup: cut for 15 mm 0.40800702848012693, rater 0.309, bead 0.153, floor 0.260 / 0.062 | deep: cut 0.5247406194015083, rater 0.742
+triton_3mm sprouts_6001 vlb: acquisition 4.48 s, measures 5 + 3 s | sup: cut for 15 mm 0.41144601080656085, rater 0.259, bead 0.156, floor 0.253 / 0.062 | deep: cut 0.5044940954259041, rater 0.639
+triton_3mm sprouts_6001 vl_fd15: acquisition 1.75 s, measures 5 + 2 s | sup: cut for 15 mm 0.36102698350402546, rater 0.012, bead 0.169, floor 0.226 / 0.062 | deep: cut 0.5232337888531513, rater 0.730
+triton_3mm sprouts_6001 vlb_fd15: acquisition 2.56 s, measures 5 + 2 s | sup: cut for 15 mm 0.3608717261461898, rater 0.027, bead 0.176, floor 0.220 / 0.062 | deep: cut 0.5003114892666027, rater 0.622
+triton_3mm sprouts_6001 vl_td75: acquisition 1.69 s, measures 4 + 2 s | sup: cut for 15 mm 0.40802075328902765, rater 0.310, bead 0.153, floor 0.260 / 0.062 | deep: cut 0.47580073412388985, rater 0.578
+triton_3mm sprouts_6001 vlb_td75: acquisition 2.59 s, measures 4 + 2 s | sup: cut for 15 mm 0.4102104563064552, rater 0.245, bead 0.156, floor 0.253 / 0.062 | deep: cut 0.4515445869948599, rater 0.217
+triton_3mm fitted_6001 all: acquisition 0.75 s, measures 5 + 3 s | sup: cut for 15 mm 0.44931990512901654, rater 0.596, bead 0.147, floor 0.236 / 0.056 | deep: cut 0.5710666331983301, rater 0.754
+triton_3mm fitted_6001 loss: acquisition 0.27 s, measures 4 + 2 s | sup: cut for 15 mm 0.4107314648696065, rater 0.376, bead 0.147, floor 0.214 / 0.056 | deep: cut 0.5439433111127736, rater 0.736
+triton_3mm fitted_6001 vl: acquisition 1.73 s, measures 4 + 2 s | sup: cut for 15 mm 0.425989891990541, rater 0.399, bead 0.157, floor 0.259 / 0.062 | deep: cut 0.5472588494797106, rater 0.768
+triton_3mm fitted_6001 vlb: acquisition 3.8 s, measures 4 + 2 s | sup: cut for 15 mm 0.4357863810332607, rater 0.388, bead 0.159, floor 0.257 / 0.062 | deep: cut 0.5401848726136204, rater 0.685
+triton_3mm fitted_6001 vl_fd15: acquisition 1.82 s, measures 5 + 2 s | sup: cut for 15 mm 0.3814490201326176, rater 0.019, bead 0.171, floor 0.230 / 0.062 | deep: cut 0.5473506016377874, rater 0.775
+triton_3mm fitted_6001 vlb_fd15: acquisition 3.6 s, measures 4 + 2 s | sup: cut for 15 mm 0.3886870957650659, rater 0.039, bead 0.174, floor 0.227 / 0.062 | deep: cut 0.5345679002292573, rater 0.727
+triton_3mm fitted_6001 vl_td75: acquisition 1.61 s, measures 4 + 2 s | sup: cut for 15 mm 0.42575567631274425, rater 0.399, bead 0.157, floor 0.259 / 0.062 | deep: cut 0.505998115774945, rater 0.693
+triton_3mm fitted_6001 vlb_td75: acquisition 3.31 s, measures 4 + 3 s | sup: cut for 15 mm 0.43229105993203587, rater 0.389, bead 0.157, floor 0.257 / 0.068 | deep: cut 0.4894358394851775, rater 0.422
+triton_3mm: done, peak memory 1252 MB
+=== 16:54:04 end, exit code 0
+=== 18:35:37 start (waited 60 s for the load; load 3.99 4.93 5.05): measure_update.py triton_3mm units_6001 lobules_6001 sprouts_6001 fitted_6001
+triton_3mm units_6001 vl: acquisition 2.28 s, measures 3 + 2 s | sup: cut for 15 mm 0.39335377064373955, rater 0.263, bead 0.167, floor 0.224 / 0.062 | deep: cut 0.4731895280704323, rater 0.562
+triton_3mm units_6001 vlb: acquisition 2.92 s, measures 3 + 2 s | sup: cut for 15 mm 0.3906417234818997, rater 0.222, bead 0.170, floor 0.218 / 0.062 | deep: cut 0.4496180144870106, rater 0.311
+triton_3mm units_6001 vl_fd15: acquisition 1.38 s, measures 3 + 2 s | sup: cut for 15 mm 0.34555058715167875, rater 0.022, bead 0.179, floor 0.194 / 0.056 | deep: cut 0.47371497929613055, rater 0.565
+triton_3mm units_6001 vlb_fd15: acquisition 2.49 s, measures 4 + 2 s | sup: cut for 15 mm 0.3414717972914145, rater 0.031, bead 0.188, floor 0.189 / 0.056 | deep: cut 0.4578884329280646, rater 0.313
+triton_3mm units_6001 vl_td75: acquisition 1.42 s, measures 3 + 2 s | sup: cut for 15 mm 0.3932241169247025, rater 0.263, bead 0.166, floor 0.224 / 0.062 | deep: cut 0.43983571223858053, rater 0.309
+triton_3mm units_6001 vlb_td75: acquisition 3.12 s, measures 4 + 2 s | sup: cut for 15 mm 0.3872778810966614, rater 0.249, bead 0.171, floor 0.218 / 0.062 | deep: cut 0.4144212785808647, rater 0.140
+triton_3mm lobules_6001 vl: acquisition 2.27 s, measures 5 + 2 s | sup: cut for 15 mm 0.41160490497356006, rater 0.280, bead 0.161, floor 0.240 / 0.062 | deep: cut 0.5223764776754226, rater 0.749
+triton_3mm lobules_6001 vlb: acquisition 4.22 s, measures 4 + 3 s | sup: cut for 15 mm 0.41250897392068775, rater 0.295, bead 0.165, floor 0.235 / 0.062 | deep: cut 0.5007429118570237, rater 0.690
+triton_3mm lobules_6001 vl_fd15: acquisition 2.78 s, measures 6 + 3 s | sup: cut for 15 mm 0.3609521962561303, rater 0.023, bead 0.178, floor 0.208 / 0.056 | deep: cut 0.5191053904997124, rater 0.751
+triton_3mm lobules_6001 vlb_fd15: acquisition 4.57 s, measures 6 + 3 s | sup: cut for 15 mm 0.36172330168339817, rater 0.018, bead 0.182, floor 0.205 / 0.056 | deep: cut 0.5078394729418141, rater 0.652
+triton_3mm lobules_6001 vl_td75: acquisition 2.83 s, measures 7 + 4 s | sup: cut for 15 mm 0.41097098233289286, rater 0.280, bead 0.160, floor 0.240 / 0.062 | deep: cut 0.4860667072313456, rater 0.637
+triton_3mm lobules_6001 vlb_td75: acquisition 6.77 s, measures 7 + 4 s | sup: cut for 15 mm 0.4146902789826308, rater 0.264, bead 0.165, floor 0.236 / 0.062 | deep: cut 0.4663296318927474, rater 0.300
+triton_3mm sprouts_6001 vl: acquisition 2.4 s, measures 6 + 3 s | sup: cut for 15 mm 0.4117146490834623, rater 0.341, bead 0.156, floor 0.262 / 0.062 | deep: cut 0.5157831299463183, rater 0.728
+triton_3mm sprouts_6001 vlb: acquisition 5.38 s, measures 7 + 3 s | sup: cut for 15 mm 0.41423972061080594, rater 0.288, bead 0.163, floor 0.254 / 0.062 | deep: cut 0.49686937916882995, rater 0.558
+triton_3mm sprouts_6001 vl_fd15: acquisition 2.39 s, measures 5 + 2 s | sup: cut for 15 mm 0.367206234713388, rater 0.018, bead 0.176, floor 0.228 / 0.062 | deep: cut 0.5149539657842916, rater 0.724
+triton_3mm sprouts_6001 vlb_fd15: acquisition 4.1 s, measures 6 + 3 s | sup: cut for 15 mm 0.3633423247609266, rater 0.019, bead 0.184, floor 0.221 / 0.062 | deep: cut 0.4934036427397997, rater 0.598
+triton_3mm sprouts_6001 vl_td75: acquisition 3.1 s, measures 6 + 3 s | sup: cut for 15 mm 0.41142144940180786, rater 0.341, bead 0.157, floor 0.262 / 0.062 | deep: cut 0.4702277852935459, rater 0.507
+triton_3mm sprouts_6001 vlb_td75: acquisition 5.36 s, measures 7 + 4 s | sup: cut for 15 mm 0.4088577699903327, rater 0.265, bead 0.164, floor 0.254 / 0.062 | deep: cut 0.449503256600328, rater 0.196
+triton_3mm fitted_6001 vl: acquisition 2.54 s, measures 6 + 4 s | sup: cut for 15 mm 0.43156010817274787, rater 0.428, bead 0.161, floor 0.261 / 0.062 | deep: cut 0.5371560215301435, rater 0.766
+triton_3mm fitted_6001 vlb: acquisition 6.52 s, measures 7 + 3 s | sup: cut for 15 mm 0.4372947650403386, rater 0.391, bead 0.166, floor 0.259 / 0.062 | deep: cut 0.5263410735900558, rater 0.661
+triton_3mm fitted_6001 vl_fd15: acquisition 4.22 s, measures 9 + 5 s | sup: cut for 15 mm 0.38749457412404653, rater 0.024, bead 0.179, floor 0.232 / 0.062 | deep: cut 0.5359922515132471, rater 0.767
+triton_3mm fitted_6001 vlb_fd15: acquisition 6.81 s, measures 10 + 5 s | sup: cut for 15 mm 0.39265089255464, rater 0.039, bead 0.181, floor 0.229 / 0.062 | deep: cut 0.5218217677372841, rater 0.720
+triton_3mm fitted_6001 vl_td75: acquisition 3.86 s, measures 10 + 5 s | sup: cut for 15 mm 0.43150641262309103, rater 0.428, bead 0.160, floor 0.262 / 0.062 | deep: cut 0.49705842710588677, rater 0.652
+triton_3mm fitted_6001 vlb_td75: acquisition 6.9 s, measures 7 + 4 s | sup: cut for 15 mm 0.43448185198276845, rater 0.375, bead 0.165, floor 0.259 / 0.062 | deep: cut 0.47806770148358235, rater 0.396
+triton_3mm: done, peak memory 1296 MB
+=== 18:54:03 end, exit code 0
+=== 19:37:05 start (waited 180 s for the load; load 5.72 7.25 7.51): measure_update.py triton_3mm units_6002 units_6003 units_6004 variants=all,loss,vl,vlb,vl_fd15,vlb_fd15
+triton_3mm units_6002 all: acquisition 1.51 s, measures 5 + 4 s | sup: cut for 15 mm 0.3811050407413509, rater 0.277, bead 0.158, floor 0.165 / 0.043 | deep: cut 0.5026015475379215, rater 0.693
+triton_3mm units_6002 loss: acquisition 0.36 s, measures 6 + 4 s | sup: cut for 15 mm 0.3479796302572414, rater 0.204, bead 0.156, floor 0.158 / 0.043 | deep: cut 0.47901609138983775, rater 0.573
+triton_3mm units_6002 vl: acquisition 4.37 s, measures 5 + 3 s | sup: cut for 15 mm 0.38390991153540416, rater 0.164, bead 0.172, floor 0.213 / 0.062 | deep: cut 0.4689804862897982, rater 0.468
+triton_3mm units_6002 vlb: acquisition 5.62 s, measures 6 + 3 s | sup: cut for 15 mm 0.3808791365961707, rater 0.193, bead 0.185, floor 0.209 / 0.056 | deep: cut 0.4430389246523502, rater 0.236
+triton_3mm units_6002 vl_fd15: acquisition 1.48 s, measures 6 + 4 s | sup: cut for 15 mm 0.34891632172541237, rater 0.046, bead 0.191, floor 0.192 / 0.056 | deep: cut 0.46932048434455437, rater 0.473
+triton_3mm units_6002 vlb_fd15: acquisition 3.37 s, measures 4 + 3 s | sup: cut for 15 mm 0.3420926547528698, rater 0.025, bead 0.200, floor 0.189 / 0.056 | deep: cut 0.44563674987607454, rater 0.228
+triton_3mm units_6003 all: acquisition 0.99 s, measures 3 + 2 s | sup: cut for 15 mm 0.3739077049078331, rater 0.276, bead 0.155, floor 0.157 / 0.043 | deep: cut 0.48902064590866207, rater 0.720
+triton_3mm units_6003 loss: acquisition 0.17 s, measures 3 + 2 s | sup: cut for 15 mm 0.3436631562568164, rater 0.249, bead 0.148, floor 0.151 / 0.043 | deep: cut 0.468781905788809, rater 0.650
+triton_3mm units_6003 vl: acquisition 1.52 s, measures 4 + 2 s | sup: cut for 15 mm 0.3746804074145937, rater 0.177, bead 0.168, floor 0.204 / 0.062 | deep: cut 0.45644343078897376, rater 0.513
+triton_3mm units_6003 vlb: acquisition 2.91 s, measures 4 + 2 s | sup: cut for 15 mm 0.3671637487189806, rater 0.160, bead 0.176, floor 0.199 / 0.056 | deep: cut 0.44100144754922915, rater 0.282
+triton_3mm units_6003 vl_fd15: acquisition 1.22 s, measures 3 + 2 s | sup: cut for 15 mm 0.34322905841688844, rater 0.034, bead 0.185, floor 0.188 / 0.056 | deep: cut 0.45820326425404573, rater 0.497
+triton_3mm units_6003 vlb_fd15: acquisition 2.24 s, measures 3 + 2 s | sup: cut for 15 mm 0.34145211816170634, rater 0.032, bead 0.184, floor 0.185 / 0.056 | deep: cut 0.4327512756165803, rater 0.231
+triton_3mm units_6004 all: acquisition 0.72 s, measures 3 + 2 s | sup: cut for 15 mm 0.3633220049526482, rater 0.291, bead 0.151, floor 0.157 / 0.043 | deep: cut 0.5070630171169981, rater 0.712
+triton_3mm units_6004 loss: acquisition 0.21 s, measures 3 + 2 s | sup: cut for 15 mm 0.3324728771746268, rater 0.220, bead 0.154, floor 0.151 / 0.043 | deep: cut 0.48048954513371256, rater 0.595
+triton_3mm units_6004 vl: acquisition 1.45 s, measures 4 + 3 s | sup: cut for 15 mm 0.3695676898583757, rater 0.152, bead 0.169, floor 0.208 / 0.062 | deep: cut 0.4700861353081673, rater 0.523
+triton_3mm units_6004 vlb: acquisition 3.17 s, measures 4 + 2 s | sup: cut for 15 mm 0.36871875680376465, rater 0.145, bead 0.178, floor 0.204 / 0.062 | deep: cut 0.44503187161249186, rater 0.266
+triton_3mm units_6004 vl_fd15: acquisition 1.71 s, measures 5 + 3 s | sup: cut for 15 mm 0.3408501792885339, rater 0.038, bead 0.185, floor 0.194 / 0.056 | deep: cut 0.46886106073349026, rater 0.535
+triton_3mm units_6004 vlb_fd15: acquisition 3.29 s, measures 4 + 3 s | sup: cut for 15 mm 0.33635138329688724, rater 0.035, bead 0.191, floor 0.188 / 0.056 | deep: cut 0.4434191130473486, rater 0.251
+triton_3mm: done, peak memory 1108 MB
+=== 19:43:35 end, exit code 0

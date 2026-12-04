@@ -1,0 +1,1395 @@
+[
+ {
+  "where": "7.1 / real validation part / n",
+  "printed": "10",
+  "computed": [
+   10.0
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.0
+ },
+ {
+  "where": "7.1 / real validation part / Dice",
+  "printed": "0.909",
+  "computed": [
+   0.9094788988750795
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4788988750794587
+ },
+ {
+  "where": "7.1 / real validation part / clDice",
+  "printed": "0.931",
+  "computed": [
+   0.9312000559417388
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.20005594173877483
+ },
+ {
+  "where": "7.1 / real validation part / cl-prec@3",
+  "printed": "0.969",
+  "computed": [
+   0.9686548824631485
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3451175368515136
+ },
+ {
+  "where": "7.1 / real validation part / cl-rec@3",
+  "printed": "0.956",
+  "computed": [
+   0.9563130334558272
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3130334558272274
+ },
+ {
+  "where": "7.1 / real validation part / marked / labelled",
+  "printed": "0.060 / 0.062",
+  "computed": [
+   0.059769953254847644,
+   0.0623376904432133
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.337690443213301
+ },
+ {
+  "where": "7.1 / units_export_svc / n",
+  "printed": "128",
+  "computed": [
+   128.0
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.0
+ },
+ {
+  "where": "7.1 / units_export_svc / Dice",
+  "printed": "0.706 +- 0.032",
+  "computed": [
+   0.7064048145169054,
+   0.03246633504856046
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4663350485604595
+ },
+ {
+  "where": "7.1 / units_export_svc / clDice",
+  "printed": "0.755",
+  "computed": [
+   0.7545600069345764
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.43999306542363836
+ },
+ {
+  "where": "7.1 / units_export_svc / cl-prec@3",
+  "printed": "0.756",
+  "computed": [
+   0.7562979181554681
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.297918155468091
+ },
+ {
+  "where": "7.1 / units_export_svc / cl-rec@3",
+  "printed": "0.907",
+  "computed": [
+   0.907495906019065
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.49590601906501774
+ },
+ {
+  "where": "7.1 / units_export_svc / marked / labelled",
+  "printed": "0.058 / 0.058",
+  "computed": [
+   0.05833050418758656,
+   0.058000897436591065
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3305041875865597
+ },
+ {
+  "where": "7.1 / units_export_svc / of its marks: on the large label / on th",
+  "printed": "0.71 / 0.29 / 0.00 / 0.00",
+  "computed": [
+   0.7078601207961746,
+   0.2889983066168325,
+   0.003138585634184529,
+   2.9869528084170742e-06
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.31385856341845286
+ },
+ {
+  "where": "7.1 / units_export_svc / large label found",
+  "printed": "0.71",
+  "computed": [
+   0.7130848672360623
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3084867236062383
+ },
+ {
+  "where": "7.1 / units_export_svc / of its centre line: no large vessel with",
+  "printed": "0.24",
+  "computed": [
+   0.2437020818445319
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.37020818445319126
+ },
+ {
+  "where": "7.1 / units_export_svc / of that: on the thick label / on the res",
+  "printed": "1.00 / 0.00 / 0.00",
+  "computed": [
+   0.998490636618705,
+   0.0015093633812950495,
+   0.0
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.15093633812950494
+ },
+ {
+  "where": "7.1 / trees_export_svc / n",
+  "printed": "128",
+  "computed": [
+   128.0
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.0
+ },
+ {
+  "where": "7.1 / trees_export_svc / Dice",
+  "printed": "0.625 +- 0.040",
+  "computed": [
+   0.6253067709256624,
+   0.03971582002760689
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.30677092566244735
+ },
+ {
+  "where": "7.1 / trees_export_svc / clDice",
+  "printed": "0.651",
+  "computed": [
+   0.651425724976002
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.42572497600201764
+ },
+ {
+  "where": "7.1 / trees_export_svc / cl-prec@3",
+  "printed": "0.550",
+  "computed": [
+   0.5499675888577711
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.0324111422289608
+ },
+ {
+  "where": "7.1 / trees_export_svc / cl-rec@3",
+  "printed": "0.991",
+  "computed": [
+   0.9913269250341723
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.32692503417230956
+ },
+ {
+  "where": "7.1 / trees_export_svc / marked / labelled",
+  "printed": "0.113 / 0.057",
+  "computed": [
+   0.11291055864244287,
+   0.05664569717364958
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.35430282635041943
+ },
+ {
+  "where": "7.1 / trees_export_svc / of its marks: on the large label / on th",
+  "printed": "0.47 / 0.52 / 0.01 / 0.00",
+  "computed": [
+   0.4707644206082854,
+   0.5158481488856549,
+   0.01253452995572529,
+   0.0008529005503344643
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.41518511143451287
+ },
+ {
+  "where": "7.1 / trees_export_svc / large label found",
+  "printed": "0.94",
+  "computed": [
+   0.9405641171064132
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.05641171064132422
+ },
+ {
+  "where": "7.1 / trees_export_svc / of its centre line: no large vessel with",
+  "printed": "0.45",
+  "computed": [
+   0.450032411142229
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.003241114222901631
+ },
+ {
+  "where": "7.1 / trees_export_svc / of that: on the thick label / on the res",
+  "printed": "1.00 / 0.00 / 0.00",
+  "computed": [
+   0.9985647010905725,
+   0.0013868604424829615,
+   4.843846694456766e-05
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1435298909427507
+ },
+ {
+  "where": "7.1 / units_physics_svc / n",
+  "printed": "128",
+  "computed": [
+   128.0
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.0
+ },
+ {
+  "where": "7.1 / units_physics_svc / Dice",
+  "printed": "0.751 +- 0.054",
+  "computed": [
+   0.7512392685095899,
+   0.0542389566893527
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.239268509589885
+ },
+ {
+  "where": "7.1 / units_physics_svc / clDice",
+  "printed": "0.804",
+  "computed": [
+   0.8035381232638683
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.46187673613173885
+ },
+ {
+  "where": "7.1 / units_physics_svc / cl-prec@3",
+  "printed": "0.761",
+  "computed": [
+   0.7610000961192183
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 9.611921825136704e-05
+ },
+ {
+  "where": "7.1 / units_physics_svc / cl-rec@3",
+  "printed": "0.957",
+  "computed": [
+   0.9573252159290369
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3252159290368928
+ },
+ {
+  "where": "7.1 / units_physics_svc / marked / labelled",
+  "printed": "0.077 / 0.058",
+  "computed": [
+   0.07662067783176073,
+   0.05799760052371884
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3793221682392711
+ },
+ {
+  "where": "7.1 / units_physics_svc / of its marks: on the large label / on th",
+  "printed": "0.66 / 0.29 / 0.04 / 0.00",
+  "computed": [
+   0.6621809346935734,
+   0.29007804937949794,
+   0.04395103258419081,
+   0.0037899833427377867
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.39510325841908067
+ },
+ {
+  "where": "7.1 / units_physics_svc / large label found",
+  "printed": "0.88",
+  "computed": [
+   0.8784125256293445
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.15874743706555394
+ },
+ {
+  "where": "7.1 / units_physics_svc / of its centre line: no large vessel with",
+  "printed": "0.24",
+  "computed": [
+   0.23899990388078174
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.10000961192182523
+ },
+ {
+  "where": "7.1 / units_physics_svc / of that: on the thick label / on the res",
+  "printed": "0.76 / 0.24 / 0.00",
+  "computed": [
+   0.7567040600859157,
+   0.241834722492083,
+   0.0014612174220012529
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3295939914084278
+ },
+ {
+  "where": "7.1 / trees_physics_svc / n",
+  "printed": "128",
+  "computed": [
+   128.0
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.0
+ },
+ {
+  "where": "7.1 / trees_physics_svc / Dice",
+  "printed": "0.696 +- 0.050",
+  "computed": [
+   0.6962962873115363,
+   0.04952305890783645
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4769410921635561
+ },
+ {
+  "where": "7.1 / trees_physics_svc / clDice",
+  "printed": "0.754",
+  "computed": [
+   0.7536885823415285
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3114176584715356
+ },
+ {
+  "where": "7.1 / trees_physics_svc / cl-prec@3",
+  "printed": "0.678",
+  "computed": [
+   0.6777226688283774
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2773311716226523
+ },
+ {
+  "where": "7.1 / trees_physics_svc / cl-rec@3",
+  "printed": "0.974",
+  "computed": [
+   0.973936947352372
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.06305264762795915
+ },
+ {
+  "where": "7.1 / trees_physics_svc / marked / labelled",
+  "printed": "0.095 / 0.057",
+  "computed": [
+   0.09514425600004327,
+   0.05664569717364959
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3543028263504125
+ },
+ {
+  "where": "7.1 / trees_physics_svc / of its marks: on the large label / on th",
+  "printed": "0.56 / 0.34 / 0.08 / 0.02",
+  "computed": [
+   0.5578899530997599,
+   0.3449149556230842,
+   0.08111143895007508,
+   0.016083652327080752
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4914955623084194
+ },
+ {
+  "where": "7.1 / trees_physics_svc / large label found",
+  "printed": "0.94",
+  "computed": [
+   0.9373624870048152
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.26375129951847764
+ },
+ {
+  "where": "7.1 / trees_physics_svc / of its centre line: no large vessel with",
+  "printed": "0.32",
+  "computed": [
+   0.3222773311716226
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.22773311716225986
+ },
+ {
+  "where": "7.1 / trees_physics_svc / of that: on the thick label / on the res",
+  "printed": "0.63 / 0.36 / 0.00",
+  "computed": [
+   0.632103038858726,
+   0.3634662394406647,
+   0.004430721700609352
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4430721700609352
+ },
+ {
+  "where": "7.1 / mesh_physics_svc / n",
+  "printed": "128",
+  "computed": [
+   128.0
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.0
+ },
+ {
+  "where": "7.1 / mesh_physics_svc / Dice",
+  "printed": "0.720 +- 0.045",
+  "computed": [
+   0.7204766233139206,
+   0.045082465811762666
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4766233139206211
+ },
+ {
+  "where": "7.1 / mesh_physics_svc / clDice",
+  "printed": "0.781",
+  "computed": [
+   0.7809400557346873
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.05994426531275021
+ },
+ {
+  "where": "7.1 / mesh_physics_svc / cl-prec@3",
+  "printed": "0.716",
+  "computed": [
+   0.7155110100536466
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4889899463533798
+ },
+ {
+  "where": "7.1 / mesh_physics_svc / cl-rec@3",
+  "printed": "0.974",
+  "computed": [
+   0.9740639324912264
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.06393249122638167
+ },
+ {
+  "where": "7.1 / mesh_physics_svc / marked / labelled",
+  "printed": "0.089 / 0.057",
+  "computed": [
+   0.08923694895905471,
+   0.05664569717364959
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3543028263504125
+ },
+ {
+  "where": "7.1 / mesh_physics_svc / of its marks: on the large label / on th",
+  "printed": "0.59 / 0.34 / 0.06 / 0.01",
+  "computed": [
+   0.5905113691392472,
+   0.33789382203810137,
+   0.0639398575542029,
+   0.0076549512684486
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3939857554202897
+ },
+ {
+  "where": "7.1 / mesh_physics_svc / large label found",
+  "printed": "0.93",
+  "computed": [
+   0.9318689851204749
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.1868985120474842
+ },
+ {
+  "where": "7.1 / mesh_physics_svc / of its centre line: no large vessel with",
+  "printed": "0.28",
+  "computed": [
+   0.2844889899463533
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.44889899463532723
+ },
+ {
+  "where": "7.1 / mesh_physics_svc / of that: on the thick label / on the res",
+  "printed": "0.71 / 0.29 / 0.00",
+  "computed": [
+   0.7051380335582905,
+   0.2928607531360894,
+   0.0020012133056201177
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4861966441709442
+ },
+ {
+  "where": "7.1 / meshnotwigs_physics_svc / n",
+  "printed": "128",
+  "computed": [
+   128.0
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.0
+ },
+ {
+  "where": "7.1 / meshnotwigs_physics_svc / Dice",
+  "printed": "0.722 +- 0.043",
+  "computed": [
+   0.7215938697389537,
+   0.043185795016764235
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.40613026104630023
+ },
+ {
+  "where": "7.1 / meshnotwigs_physics_svc / clDice",
+  "printed": "0.788",
+  "computed": [
+   0.7881771026709928
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.17710267099280141
+ },
+ {
+  "where": "7.1 / meshnotwigs_physics_svc / cl-prec@3",
+  "printed": "0.725",
+  "computed": [
+   0.7247700993219994
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2299006780005497
+ },
+ {
+  "where": "7.1 / meshnotwigs_physics_svc / cl-rec@3",
+  "printed": "0.977",
+  "computed": [
+   0.9771283071898373
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.12830718983736222
+ },
+ {
+  "where": "7.1 / meshnotwigs_physics_svc / marked / labelled",
+  "printed": "0.090 / 0.057",
+  "computed": [
+   0.08986150260777355,
+   0.05664569717364959
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3543028263504125
+ },
+ {
+  "where": "7.1 / meshnotwigs_physics_svc / of its marks: on the large label / on th",
+  "printed": "0.59 / 0.35 / 0.06 / 0.01",
+  "computed": [
+   0.5896492109443587,
+   0.3465828616180137,
+   0.0553977003454122,
+   0.008370227092215295
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4602299654587798
+ },
+ {
+  "where": "7.1 / meshnotwigs_physics_svc / large label found",
+  "printed": "0.94",
+  "computed": [
+   0.9372297448606691
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2770255139330824
+ },
+ {
+  "where": "7.1 / meshnotwigs_physics_svc / of its centre line: no large vessel with",
+  "printed": "0.28",
+  "computed": [
+   0.27522990067800046
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4770099321999566
+ },
+ {
+  "where": "7.1 / meshnotwigs_physics_svc / of that: on the thick label / on the res",
+  "printed": "0.75 / 0.25 / 0.00",
+  "computed": [
+   0.7456337758759222,
+   0.25180180958618453,
+   0.0025644145378933983
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4366224124077833
+ },
+ {
+  "where": "7.2 / real validation part / n",
+  "printed": "9 regions",
+  "computed": [
+   9.0
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.0
+ },
+ {
+  "where": "7.2 / real validation part / Dice, all tiles",
+  "printed": "0.884",
+  "computed": [
+   0.8836106881505251
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3893118494748826
+ },
+ {
+  "where": "7.2 / real validation part / tile at the fovea",
+  "printed": "0.879 (2 regions with the zone)",
+  "computed": [
+   0.8790646739830044,
+   2.0
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.06467398300435967
+ },
+ {
+  "where": "7.2 / real validation part / the eight tiles beside it",
+  "printed": "0.885 (7 regions beside it)",
+  "computed": [
+   0.8849095493412452,
+   7.0
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.09045065875479263
+ },
+ {
+  "where": "7.2 / real validation part / clDice",
+  "printed": "0.916",
+  "computed": [
+   0.9156735765225567
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.32642347744338274
+ },
+ {
+  "where": "7.2 / real validation part / cl-F1@1",
+  "printed": "0.949",
+  "computed": [
+   0.9486479181598236
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3520818401763215
+ },
+ {
+  "where": "7.2 / real validation part / marked / labelled",
+  "printed": "0.403 / 0.371",
+  "computed": [
+   0.40289015014289736,
+   0.3713051295468878
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3051295468878279
+ },
+ {
+  "where": "7.2 / units_export_svc / n",
+  "printed": "1152 tiles",
+  "computed": [
+   1152.0
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.0
+ },
+ {
+  "where": "7.2 / units_export_svc / Dice, all tiles",
+  "printed": "0.896",
+  "computed": [
+   0.8964594717020289
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.45947170202886856
+ },
+ {
+  "where": "7.2 / units_export_svc / tile at the fovea",
+  "printed": "0.910",
+  "computed": [
+   0.910477893476126
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4778934761259235
+ },
+ {
+  "where": "7.2 / units_export_svc / the eight tiles beside it",
+  "printed": "0.895",
+  "computed": [
+   0.8947071689802668
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.29283101973320846
+ },
+ {
+  "where": "7.2 / units_export_svc / clDice",
+  "printed": "0.943",
+  "computed": [
+   0.9429247435305316
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.07525646946837661
+ },
+ {
+  "where": "7.2 / units_export_svc / cl-F1@1",
+  "printed": "0.950",
+  "computed": [
+   0.9501938345691793
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.19383456917931863
+ },
+ {
+  "where": "7.2 / units_export_svc / marked / labelled",
+  "printed": "0.456 / 0.554",
+  "computed": [
+   0.45574667243623285,
+   0.5543688320989144
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3688320989143623
+ },
+ {
+  "where": "7.2 / units_export_svc / of its marks on the label",
+  "printed": "0.99",
+  "computed": [
+   0.9875690612865142
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2430938713485764
+ },
+ {
+  "where": "7.2 / units_export_svc / label found: all / wide vessels / capill",
+  "printed": "0.82 / 0.91 / 0.77",
+  "computed": [
+   0.8228913250894031,
+   0.9092290490213425,
+   0.769020080637894
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.28913250894031517
+ },
+ {
+  "where": "7.2 / units_export_svc / surplus marks within 2 px of the label",
+  "printed": "0.98",
+  "computed": [
+   0.9831110731767025
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3111073176702561
+ },
+ {
+  "where": "7.2 / units_export_svc / grey (sd) of capillary label found / mis",
+  "printed": "0.71 / -0.20",
+  "computed": [
+   0.7106581683425853,
+   -0.20245349660722745
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.24534966072274345,
+  "note": "with a square of 5 x 5 instead of two steps of the 4-neighbourhood: 0.990"
+ },
+ {
+  "where": "7.2 / units_export_svc / whole pictures: Dice, marked / labelled",
+  "printed": "0.876, 0.449 / 0.573",
+  "computed": [
+   0.8756660768222656,
+   0.44939204926636084,
+   0.5727041144120066
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3920492663608277
+ },
+ {
+  "where": "7.2 / trees_export_svc / n",
+  "printed": "1152 tiles",
+  "computed": [
+   1152.0
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.0
+ },
+ {
+  "where": "7.2 / trees_export_svc / Dice, all tiles",
+  "printed": "0.880",
+  "computed": [
+   0.879657852001905
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3421479980949549
+ },
+ {
+  "where": "7.2 / trees_export_svc / tile at the fovea",
+  "printed": "0.481",
+  "computed": [
+   0.4813011344687441
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3011344687441353
+ },
+ {
+  "where": "7.2 / trees_export_svc / the eight tiles beside it",
+  "printed": "0.929",
+  "computed": [
+   0.9294524416935501
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.45244169355007635
+ },
+ {
+  "where": "7.2 / trees_export_svc / clDice",
+  "printed": "0.898",
+  "computed": [
+   0.8980223364899559
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.022336489955865346
+ },
+ {
+  "where": "7.2 / trees_export_svc / cl-F1@1",
+  "printed": "0.898",
+  "computed": [
+   0.8978567580303481
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.14324196965187497
+ },
+ {
+  "where": "7.2 / trees_export_svc / marked / labelled",
+  "printed": "0.200 / 0.177",
+  "computed": [
+   0.20003800953320183,
+   0.17668751425619555
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.31248574380443594
+ },
+ {
+  "where": "7.2 / trees_export_svc / of its marks on the label",
+  "printed": "0.85",
+  "computed": [
+   0.8460204071409854
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.39795928590146135
+ },
+ {
+  "where": "7.2 / trees_export_svc / label found: all / wide vessels / capill",
+  "printed": "0.96 / 0.97 / 0.74",
+  "computed": [
+   0.9622777239090693,
+   0.9713784901773425,
+   0.7449522885562567
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4952288556256734
+ },
+ {
+  "where": "7.2 / trees_export_svc / surplus marks within 2 px of the label",
+  "printed": "0.74",
+  "computed": [
+   0.7410780918379384
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.10780918379383886
+ },
+ {
+  "where": "7.2 / trees_export_svc / grey (sd) of capillary label found / mis",
+  "printed": "1.27 / 0.55",
+  "computed": [
+   1.2667735237430768,
+   0.5458458789697129
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4154121030287117,
+  "note": "with a square of 5 x 5 instead of two steps of the 4-neighbourhood: 0.771"
+ },
+ {
+  "where": "7.2 / trees_export_svc / whole pictures: Dice, marked / labelled",
+  "printed": "0.947, 0.186 / 0.185",
+  "computed": [
+   0.9473699926566035,
+   0.18616060801159973,
+   0.1851123587906856
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.369992656603535
+ },
+ {
+  "where": "7.2 / units_physics_svc / n",
+  "printed": "1152 tiles",
+  "computed": [
+   1152.0
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.0
+ },
+ {
+  "where": "7.2 / units_physics_svc / Dice, all tiles",
+  "printed": "0.772",
+  "computed": [
+   0.772249249206216
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.24924920621594016
+ },
+ {
+  "where": "7.2 / units_physics_svc / tile at the fovea",
+  "printed": "0.789",
+  "computed": [
+   0.7886303669894166
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3696330105834589
+ },
+ {
+  "where": "7.2 / units_physics_svc / the eight tiles beside it",
+  "printed": "0.770",
+  "computed": [
+   0.7702016094833158
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2016094833158233
+ },
+ {
+  "where": "7.2 / units_physics_svc / clDice",
+  "printed": "0.812",
+  "computed": [
+   0.8116959211965656
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3040788034344155
+ },
+ {
+  "where": "7.2 / units_physics_svc / cl-F1@1",
+  "printed": "0.852",
+  "computed": [
+   0.8519121994391673
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.08780056083268484
+ },
+ {
+  "where": "7.2 / units_physics_svc / marked / labelled",
+  "printed": "0.365 / 0.525",
+  "computed": [
+   0.36507297075634987,
+   0.5245058760683761
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4941239316239576
+ },
+ {
+  "where": "7.2 / units_physics_svc / of its marks on the label",
+  "printed": "0.93",
+  "computed": [
+   0.9338205561856019
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3820556185601842
+ },
+ {
+  "where": "7.2 / units_physics_svc / label found: all / wide vessels / capill",
+  "printed": "0.66 / 0.94 / 0.58",
+  "computed": [
+   0.664347649463449,
+   0.9354157408231653,
+   0.5845381823031008
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4584259176834693
+ },
+ {
+  "where": "7.2 / units_physics_svc / surplus marks within 2 px of the label",
+  "printed": "0.85",
+  "computed": [
+   0.847676683943965
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.23233160560349742
+ },
+ {
+  "where": "7.2 / units_physics_svc / grey (sd) of capillary label found / mis",
+  "printed": "0.62 / -0.30",
+  "computed": [
+   0.6238497333316546,
+   -0.30061772684873883
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.38497333316546145,
+  "note": "with a square of 5 x 5 instead of two steps of the 4-neighbourhood: 0.927"
+ },
+ {
+  "where": "7.2 / units_physics_svc / whole pictures: Dice, marked / labelled",
+  "printed": "0.728, 0.331 / 0.542",
+  "computed": [
+   0.7282549091568494,
+   0.331408387075831,
+   0.541802065524368
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4083870758309627
+ },
+ {
+  "where": "7.2 / trees_physics_svc / n",
+  "printed": "1152 tiles",
+  "computed": [
+   1152.0
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.0
+ },
+ {
+  "where": "7.2 / trees_physics_svc / Dice, all tiles",
+  "printed": "0.867",
+  "computed": [
+   0.8665731752006783
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.42682479932165673
+ },
+ {
+  "where": "7.2 / trees_physics_svc / tile at the fovea",
+  "printed": "0.607",
+  "computed": [
+   0.6065379986536645
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.46200134633545
+ },
+ {
+  "where": "7.2 / trees_physics_svc / the eight tiles beside it",
+  "printed": "0.899",
+  "computed": [
+   0.899077572269055
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.07757226905502623
+ },
+ {
+  "where": "7.2 / trees_physics_svc / clDice",
+  "printed": "0.891",
+  "computed": [
+   0.8912435472802724
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.243547280272427
+ },
+ {
+  "where": "7.2 / trees_physics_svc / cl-F1@1",
+  "printed": "0.894",
+  "computed": [
+   0.893628981317329
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.37101868267097604
+ },
+ {
+  "where": "7.2 / trees_physics_svc / marked / labelled",
+  "printed": "0.173 / 0.152",
+  "computed": [
+   0.17321696923345276,
+   0.15211035720994512
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.21696923345276842
+ },
+ {
+  "where": "7.2 / trees_physics_svc / of its marks on the label",
+  "printed": "0.82",
+  "computed": [
+   0.8181838473673948
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.18161526326051503
+ },
+ {
+  "where": "7.2 / trees_physics_svc / label found: all / wide vessels / capill",
+  "printed": "0.95 / 0.97 / 0.91",
+  "computed": [
+   0.9538947270550855,
+   0.9729525924392642,
+   0.9126630965253301
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3894727055085534
+ },
+ {
+  "where": "7.2 / trees_physics_svc / surplus marks within 2 px of the label",
+  "printed": "0.77",
+  "computed": [
+   0.7713645729865078
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.13645729865078282
+ },
+ {
+  "where": "7.2 / trees_physics_svc / grey (sd) of capillary label found / mis",
+  "printed": "1.63 / 0.25",
+  "computed": [
+   1.6302937896409517,
+   0.2529039778671566
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.29039778671566263,
+  "note": "with a square of 5 x 5 instead of two steps of the 4-neighbourhood: 0.807"
+ },
+ {
+  "where": "7.2 / trees_physics_svc / whole pictures: Dice, marked / labelled",
+  "printed": "0.916, 0.168 / 0.161",
+  "computed": [
+   0.9162414886289616,
+   0.1680362099095395,
+   0.16074039533197715
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.25960466802285587
+ },
+ {
+  "where": "7.2 / mesh_physics_svc / n",
+  "printed": "1152 tiles",
+  "computed": [
+   1152.0
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.0
+ },
+ {
+  "where": "7.2 / mesh_physics_svc / Dice, all tiles",
+  "printed": "0.780",
+  "computed": [
+   0.7801183943865593
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.11839438655925072
+ },
+ {
+  "where": "7.2 / mesh_physics_svc / tile at the fovea",
+  "printed": "0.803",
+  "computed": [
+   0.8025718447766943
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4281552233057484
+ },
+ {
+  "where": "7.2 / mesh_physics_svc / the eight tiles beside it",
+  "printed": "0.777",
+  "computed": [
+   0.7773117130877923
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3117130877923202
+ },
+ {
+  "where": "7.2 / mesh_physics_svc / clDice",
+  "printed": "0.824",
+  "computed": [
+   0.8237167312376505
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.283268762349409
+ },
+ {
+  "where": "7.2 / mesh_physics_svc / cl-F1@1",
+  "printed": "0.872",
+  "computed": [
+   0.8716867735036608
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.31322649633924726
+ },
+ {
+  "where": "7.2 / mesh_physics_svc / marked / labelled",
+  "printed": "0.378 / 0.541",
+  "computed": [
+   0.3781926540340002,
+   0.5410248233908947
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.19265403400020586
+ },
+ {
+  "where": "7.2 / mesh_physics_svc / of its marks on the label",
+  "printed": "0.94",
+  "computed": [
+   0.9424362308158974
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.24362308158975
+ },
+ {
+  "where": "7.2 / mesh_physics_svc / label found: all / wide vessels / capill",
+  "printed": "0.67 / 0.96 / 0.60",
+  "computed": [
+   0.6711214669673528,
+   0.959964287558194,
+   0.6017461585290097
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.17461585290097226
+ },
+ {
+  "where": "7.2 / mesh_physics_svc / surplus marks within 2 px of the label",
+  "printed": "0.91",
+  "computed": [
+   0.9099172673033394
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.008273269666059235
+ },
+ {
+  "where": "7.2 / mesh_physics_svc / grey (sd) of capillary label found / mis",
+  "printed": "0.53 / -0.32",
+  "computed": [
+   0.5299792182890491,
+   -0.31714749744969595
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2852502550304059,
+  "note": "with a square of 5 x 5 instead of two steps of the 4-neighbourhood: 0.953"
+ },
+ {
+  "where": "7.2 / mesh_physics_svc / whole pictures: Dice, marked / labelled",
+  "printed": "0.735, 0.340 / 0.551",
+  "computed": [
+   0.7348787991492094,
+   0.34013007420251906,
+   0.5506266332399151
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.37336676008492553
+ },
+ {
+  "where": "7.2 / meshnotwigs_physics_svc / n",
+  "printed": "1152 tiles",
+  "computed": [
+   1152.0
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.0
+ },
+ {
+  "where": "7.2 / meshnotwigs_physics_svc / Dice, all tiles",
+  "printed": "0.771",
+  "computed": [
+   0.7714195136732402
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4195136732402238
+ },
+ {
+  "where": "7.2 / meshnotwigs_physics_svc / tile at the fovea",
+  "printed": "0.798",
+  "computed": [
+   0.7977273628213213
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2726371786787585
+ },
+ {
+  "where": "7.2 / meshnotwigs_physics_svc / the eight tiles beside it",
+  "printed": "0.768",
+  "computed": [
+   0.7681310325297301
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.13103252973012403
+ },
+ {
+  "where": "7.2 / meshnotwigs_physics_svc / clDice",
+  "printed": "0.816",
+  "computed": [
+   0.8163610408631656
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.36104086316568473
+ },
+ {
+  "where": "7.2 / meshnotwigs_physics_svc / cl-F1@1",
+  "printed": "0.866",
+  "computed": [
+   0.8664393459218087
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.43934592180872034
+ },
+ {
+  "where": "7.2 / meshnotwigs_physics_svc / marked / labelled",
+  "printed": "0.369 / 0.536",
+  "computed": [
+   0.36857758389351797,
+   0.5362093740356103
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.42241610648202643
+ },
+ {
+  "where": "7.2 / meshnotwigs_physics_svc / of its marks on the label",
+  "printed": "0.94",
+  "computed": [
+   0.9407198340098266
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.07198340098266698
+ },
+ {
+  "where": "7.2 / meshnotwigs_physics_svc / label found: all / wide vessels / capill",
+  "printed": "0.66 / 0.96 / 0.59",
+  "computed": [
+   0.660809950656255,
+   0.9603287790271897,
+   0.5875956682909663
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.2404331709033647
+ },
+ {
+  "where": "7.2 / meshnotwigs_physics_svc / surplus marks within 2 px of the label",
+  "printed": "0.91",
+  "computed": [
+   0.909338077683521
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.06619223164789911
+ },
+ {
+  "where": "7.2 / meshnotwigs_physics_svc / grey (sd) of capillary label found / mis",
+  "printed": "0.51 / -0.31",
+  "computed": [
+   0.5149063070550457,
+   -0.3055965292959526
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.4906307055045689,
+  "note": "with a square of 5 x 5 instead of two steps of the 4-neighbourhood: 0.952"
+ },
+ {
+  "where": "7.2 / meshnotwigs_physics_svc / whole pictures: Dice, marked / labelled",
+  "printed": "0.722, 0.329 / 0.547",
+  "computed": [
+   0.7222670770956612,
+   0.32868429168109414,
+   0.5469960558777701
+  ],
+  "ok": true,
+  "deviation_in_last_digits": 0.3157083189058718
+ }
+]

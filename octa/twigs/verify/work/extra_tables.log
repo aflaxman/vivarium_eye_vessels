@@ -1,0 +1,118 @@
+== A. Vessels that STAND OUT (his counter, excess 4), 0.6 to 1.2 mm: brightness (V) by class of apparent width; and their number per circle
+   class (um): 0-20 | 20-22 | 22-24 | 24-26 | 26-28 | 28-30 | 30-36 | 36-999
+  real Triton          brightness 0.63 | 0.68 | 0.71 | 0.76 | 0.77 | 0.83 | 0.86 | 0.92   (all: width 25.8 um, brightness 0.75)
+                       per circle 0.55 | 1.15 | 1.66 | 1.94 | 1.43 | 1.17 | 1.40 | 0.75
+  T0 lobules           brightness 0.69 | 0.71 | 0.76 | 0.82 | 0.85 | 0.89 | 0.92 | 0.95   (all: width 23.6 um, brightness 0.78)
+                       per circle 2.06 | 3.31 | 3.34 | 2.56 | 2.16 | 1.44 | 1.16 | 0.31
+  T0 fitted            brightness 0.62 | 0.68 | 0.76 | 0.82 | 0.86 | 0.89 | 0.93 | 0.94   (all: width 22.2 um, brightness 0.73)
+                       per circle 5.12 | 4.78 | 3.66 | 2.94 | 2.09 | 1.22 | 0.88 | 0.25
+  A lobules            brightness 0.67 | 0.70 | 0.75 | 0.82 | 0.86 | 0.87 | 0.91 | 0.94   (all: width 23.3 um, brightness 0.76)
+                       per circle 2.62 | 4.00 | 2.88 | 3.42 | 1.88 | 1.54 | 1.00 | 0.17
+  real PLEX            brightness 0.71 | 0.73 | 0.76 | 0.80 | 0.82 | 0.84 | 0.87 | 0.83   (all: width 26.4 um, brightness 0.80)
+                       per circle 0.14 | 0.58 | 1.70 | 2.50 | 2.22 | 1.49 | 1.65 | 0.51
+  real AngioVue        brightness 0.69 | 0.78 | 0.81 | 0.85 | 0.87 | 0.89 | 0.93 | 0.96   (all: width 26.3 um, brightness 0.85)
+                       per circle 0.32 | 0.93 | 1.62 | 2.00 | 2.04 | 1.48 | 1.57 | 0.43
+  T0 AngioVue lob+fit  brightness 0.62 | 0.66 | 0.72 | 0.78 | 0.84 | 0.87 | 0.90 | 0.98   (all: width 24.1 um, brightness 0.75)
+                       per circle 2.33 | 3.69 | 3.33 | 3.25 | 2.44 | 1.80 | 1.78 | 0.33
+
+== B. Lines that look wide but do NOT stand out: what are they? (his counter; crossings of 0.6 to 1.2 mm; per circle; course over 200 um)
+   group: number per circle | brightness | width | followed for the whole 200 um | length over chord | rms from a line (um) | straight (<= 1.03) | within 20 deg of the radius
+  real Triton
+     stand out, 22 um and wider                 8.3 | 0.79 | 26.8 | 0.98 | 1.028 | 5.3 | 0.52 | 0.41
+     stand out, under 22 um                     1.7 | 0.66 | 20.7 | 0.97 | 1.039 | 6.0 | 0.38 | 0.33
+     do not stand out, 24 um and wider          2.6 | 0.38 | 25.4 | 0.95 | 1.177 | 11.4 | 0.04 | 0.34
+     do not stand out, 22 to 24 um              3.6 | 0.40 | 22.8 | 0.93 | 1.157 | 10.5 | 0.06 | 0.31
+     do not stand out, 20 to 22 um              7.0 | 0.40 | 20.9 | 0.94 | 1.176 | 11.4 | 0.06 | 0.30
+     do not stand out, under 20 um (the bed)   23.7 | 0.38 | 17.6 | 0.95 | 1.181 | 11.9 | 0.04 | 0.30
+  T0 lobules
+     stand out, 22 um and wider                11.0 | 0.84 | 25.7 | 0.98 | 1.015 | 4.0 | 0.66 | 0.48
+     stand out, under 22 um                     5.4 | 0.70 | 20.5 | 0.99 | 1.025 | 5.2 | 0.58 | 0.47
+     do not stand out, 24 um and wider          0.2 | 0.39 | 25.2 | 1.00 | 1.249 | 14.5 | 0.00 | 0.00
+     do not stand out, 22 to 24 um              1.4 | 0.43 | 22.6 | 0.96 | 1.135 | 9.7 | 0.12 | 0.38
+     do not stand out, 20 to 22 um              4.6 | 0.46 | 20.8 | 0.99 | 1.130 | 10.5 | 0.10 | 0.44
+     do not stand out, under 20 um (the bed)   31.5 | 0.42 | 17.5 | 0.96 | 1.121 | 9.5 | 0.14 | 0.40
+  T0 fitted
+     stand out, 22 um and wider                11.0 | 0.83 | 25.1 | 0.99 | 1.016 | 4.0 | 0.66 | 0.44
+     stand out, under 22 um                     9.9 | 0.64 | 19.9 | 0.99 | 1.030 | 5.3 | 0.51 | 0.47
+     do not stand out, 24 um and wider          0.2 | 0.35 | 25.7 | 0.80 | 1.346 | 13.8 | 0.00 | 0.00
+     do not stand out, 22 to 24 um              0.8 | 0.41 | 22.9 | 1.00 | 1.230 | 12.7 | 0.04 | 0.41
+     do not stand out, 20 to 22 um              3.6 | 0.43 | 20.6 | 0.94 | 1.148 | 10.9 | 0.14 | 0.49
+     do not stand out, under 20 um (the bed)   29.9 | 0.41 | 17.3 | 0.99 | 1.168 | 11.1 | 0.09 | 0.42
+  A lobules
+     stand out, 22 um and wider                10.9 | 0.83 | 25.5 | 0.99 | 1.019 | 4.6 | 0.60 | 0.46
+     stand out, under 22 um                     6.6 | 0.69 | 20.3 | 0.98 | 1.048 | 7.3 | 0.36 | 0.40
+     do not stand out, 24 um and wider          0.3 | 0.38 | 24.6 | 1.00 | 1.276 | 13.3 | 0.00 | 0.29
+     do not stand out, 22 to 24 um              0.8 | 0.37 | 22.8 | 1.00 | 1.176 | 12.8 | 0.00 | 0.33
+     do not stand out, 20 to 22 um              4.1 | 0.44 | 20.7 | 0.96 | 1.159 | 11.3 | 0.03 | 0.36
+     do not stand out, under 20 um (the bed)   30.2 | 0.41 | 17.5 | 0.97 | 1.132 | 10.3 | 0.08 | 0.42
+  real PLEX
+     stand out, 22 um and wider                10.1 | 0.81 | 26.7 | 0.96 | 1.030 | 5.5 | 0.50 | 0.36
+     stand out, under 22 um                     0.7 | 0.72 | 21.0 | 0.92 | 1.036 | 6.4 | 0.37 | 0.41
+     do not stand out, 24 um and wider          6.1 | 0.39 | 25.4 | 0.81 | 1.189 | 12.0 | 0.05 | 0.30
+     do not stand out, 22 to 24 um              7.4 | 0.41 | 22.9 | 0.82 | 1.169 | 11.0 | 0.06 | 0.31
+     do not stand out, 20 to 22 um             10.1 | 0.40 | 21.0 | 0.82 | 1.170 | 11.2 | 0.06 | 0.30
+     do not stand out, under 20 um (the bed)   12.2 | 0.37 | 18.5 | 0.89 | 1.181 | 11.5 | 0.04 | 0.28
+  real AngioVue
+     stand out, 22 um and wider                 9.2 | 0.87 | 26.8 | 0.97 | 1.024 | 4.7 | 0.56 | 0.36
+     stand out, under 22 um                     1.2 | 0.77 | 20.9 | 0.94 | 1.036 | 5.7 | 0.45 | 0.33
+     do not stand out, 24 um and wider          2.5 | 0.40 | 25.1 | 0.89 | 1.199 | 12.1 | 0.05 | 0.32
+     do not stand out, 22 to 24 um              4.2 | 0.43 | 22.8 | 0.88 | 1.185 | 11.8 | 0.08 | 0.31
+     do not stand out, 20 to 22 um              8.4 | 0.44 | 20.9 | 0.91 | 1.154 | 10.6 | 0.08 | 0.27
+     do not stand out, under 20 um (the bed)   20.2 | 0.41 | 18.2 | 0.92 | 1.164 | 11.0 | 0.07 | 0.27
+  T0 AngioVue lob+fit
+     stand out, 22 um and wider                12.9 | 0.81 | 25.9 | 0.98 | 1.016 | 3.8 | 0.68 | 0.47
+     stand out, under 22 um                     6.0 | 0.65 | 20.4 | 0.97 | 1.030 | 5.1 | 0.50 | 0.48
+     do not stand out, 24 um and wider          0.7 | 0.41 | 25.0 | 0.93 | 1.141 | 9.7 | 0.13 | 0.26
+     do not stand out, 22 to 24 um              2.0 | 0.47 | 22.8 | 0.96 | 1.092 | 7.8 | 0.27 | 0.42
+     do not stand out, 20 to 22 um              5.8 | 0.49 | 20.7 | 0.94 | 1.101 | 8.5 | 0.25 | 0.42
+     do not stand out, under 20 um (the bed)   23.5 | 0.39 | 17.9 | 0.95 | 1.147 | 10.2 | 0.11 | 0.39
+
+== C. My counter with the plateau of the judge (the colleague's V) in place of my 99th percentile: vessels at or above T per circle, mean of 0.6 to 1.2 mm
+  real Triton    T 0.40:  16.9 | T 0.45:  12.2 | T 0.50:   9.6 | T 0.55:   7.6 | T 0.60:   6.1 | T 0.65:   4.8
+  T0 lobules     T 0.40:  28.8 | T 0.45:  22.7 | T 0.50:  17.2 | T 0.55:  13.2 | T 0.60:  10.1 | T 0.65:   7.9
+  T0 fitted      T 0.40:  29.3 | T 0.45:  22.5 | T 0.50:  16.4 | T 0.55:  12.7 | T 0.60:  10.0 | T 0.65:   7.6
+  A lob+fit      T 0.40:  27.0 | T 0.45:  21.0 | T 0.50:  15.9 | T 0.55:  12.5 | T 0.60:   9.8 | T 0.65:   7.6
+  B lob+fit      T 0.40:  25.7 | T 0.45:  18.7 | T 0.50:  13.9 | T 0.55:  11.2 | T 0.60:   9.3 | T 0.65:   7.4
+  ratio T0 lobules over real: 1.70, 1.86, 1.80, 1.73, 1.64, 1.64 | fitted: 1.73, 1.85, 1.72, 1.66, 1.62, 1.57
+
+== D. The deep slab with the plateau of the SUPERFICIAL picture of the same eye (my counter; rendered, Triton): at or above T per circle
+  lobules  T0        n 11: T 0.45:  31.6 | T 0.50:  17.8 | T 0.60:   2.9 | T 0.70:   0.2 | at T 0.50 and 26 um or wider (my width): 13.68
+  lobules  T6+T3@20  n 7: T 0.45:  34.0 | T 0.50:  20.8 | T 0.60:   5.2 | T 0.70:   1.3 | at T 0.50 and 26 um or wider (my width): 15.96
+  fitted   T0        n 10: T 0.45:  37.0 | T 0.50:  22.6 | T 0.60:   5.7 | T 0.70:   0.8 | at T 0.50 and 26 um or wider (my width): 16.75
+  fitted   T6+T3@20  n 6: T 0.45:  38.0 | T 0.50:  22.5 | T 0.60:   6.2 | T 0.70:   0.8 | at T 0.50 and 26 um or wider (my width): 16.92
+  sprouts  T0        n 2: T 0.45:  29.9 | T 0.50:  17.8 | T 0.60:   3.6 | T 0.70:   0.8 | at T 0.50 and 26 um or wider (my width): 13.00
+  sprouts  T6+T3@20  n 2: T 0.45:  32.6 | T 0.50:  21.4 | T 0.60:   7.0 | T 0.70:   1.9 | at T 0.50 and 26 um or wider (my width): 15.62
+
+== E. The rendered eyes, crossings on drawn vessels by the lumen under them (the colleague's records, T0, Triton; his measure): brightness, width, share that stands out
+  lobules (8 pictures): lumen class | crossings per circle | brightness | width | width - median lumen | stands out | straight | rms um
+       0-12    8.72 | 0.53 | 18.6 | +8.2 | 0.18 | 0.25 | 7.1
+      12-15    5.47 | 0.61 | 19.0 | +5.9 | 0.28 | 0.41 | 5.5
+      15-18    3.81 | 0.69 | 20.2 | +3.7 | 0.68 | 0.65 | 4.9
+      18-20    1.81 | 0.76 | 21.6 | +2.7 | 0.83 | 0.66 | 5.3
+      20-23    2.53 | 0.80 | 22.7 | +1.1 | 0.95 | 0.62 | 4.4
+      23-26    2.50 | 0.85 | 25.2 | +0.8 | 1.00 | 0.80 | 3.1
+      26-30    2.19 | 0.90 | 27.8 | +0.2 | 1.00 | 0.84 | 3.0
+      30-40    1.28 | 0.94 | 31.6 | -0.9 | 1.00 | 0.76 | 3.4
+      40-999   0.03 | 0.94 | 42.8 | +2.6 | 1.00 | 1.00 | 0.6
+     bed       25.75 | 0.39 | 17.7 |      | 0.03
+  fitted (8 pictures): lumen class | crossings per circle | brightness | width | width - median lumen | stands out | straight | rms um
+       0-12    8.19 | 0.53 | 18.7 | +8.2 | 0.33 | 0.27 | 7.5
+      12-15    6.00 | 0.61 | 19.3 | +6.1 | 0.60 | 0.41 | 5.8
+      15-18    3.84 | 0.68 | 20.1 | +3.5 | 0.87 | 0.65 | 4.1
+      18-20    1.97 | 0.75 | 21.7 | +2.9 | 0.95 | 0.70 | 4.3
+      20-23    2.50 | 0.80 | 23.2 | +1.6 | 0.96 | 0.65 | 4.7
+      23-26    2.66 | 0.85 | 25.4 | +1.0 | 1.00 | 0.75 | 3.3
+      26-30    2.12 | 0.88 | 27.4 | -0.5 | 0.99 | 0.84 | 3.0
+      30-40    1.22 | 0.94 | 31.0 | -1.2 | 1.00 | 0.85 | 3.1
+      40-999   0.03 | 0.95 | 38.8 | -1.6 | 1.00 | 1.00 | 1.5
+     bed       26.88 | 0.39 | 17.3 |      | 0.04
+
+== F. Wide vessels near the zone: vessels that stand out (his) with an apparent width of 26 um or more on 0.45 and 0.60 mm, per picture; share of pictures with at least one
+  real Triton    0.45 mm: 26 um and wider 0.47 per picture (in 0.36 of the pictures); 30 um and wider 0.14 (in 0.08)
+  real Triton    0.60 mm: 26 um and wider 1.19 per picture (in 0.64 of the pictures); 30 um and wider 0.42 (in 0.25)
+  T0 lobules     0.45 mm: 26 um and wider 1.12 per picture (in 0.50 of the pictures); 30 um and wider 0.25 (in 0.25)
+  T0 lobules     0.60 mm: 26 um and wider 1.62 per picture (in 0.88 of the pictures); 30 um and wider 0.38 (in 0.38)
+  T0 fitted      0.45 mm: 26 um and wider 1.38 per picture (in 0.50 of the pictures); 30 um and wider 0.50 (in 0.12)
+  T0 fitted      0.60 mm: 26 um and wider 1.25 per picture (in 0.88 of the pictures); 30 um and wider 0.50 (in 0.50)
+  A lobules      0.45 mm: 26 um and wider 0.67 per picture (in 0.33 of the pictures); 30 um and wider 0.00 (in 0.00)
+  A lobules      0.60 mm: 26 um and wider 1.17 per picture (in 0.67 of the pictures); 30 um and wider 0.17 (in 0.17)

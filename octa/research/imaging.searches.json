@@ -1,0 +1,344 @@
+[
+ {
+  "tool": "PubMed search_articles",
+  "query": "split-spectrum amplitude-decorrelation angiography optical coherence tomography (to 2016)",
+  "results": 123,
+  "opened": "22418228 (Jia 2012, full text PMC3381646); 26393725 (Gao 2015); 26473588 (Zhang 2015 review); 27022989 (Huang 2016 Optovue) metadata"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "optical coherence tomography angiography flow velocity phantom decorrelation saturation",
+  "results": 1,
+  "opened": "39816137 (Mao 2025 Monte Carlo OCTA simulation) metadata"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "optical microangiography signal capillary flow microfluidic",
+  "results": 1,
+  "opened": "27446700 (Choi WJ 2016) metadata"
+ },
+ {
+  "tool": "PubMed lookup_article_by_citation",
+  "query": "17 citations: Tokayer 2013 BOE; Su 2016 JBO; Ploner 2016 Retina; Chen 2017 BOE; Gorczynska 2016 BOE; Spaide 2015 Retina; Spaide 2018 PRER; Kashani 2017 PRER; Zhang 2016 BOE; Campbell 2017 Sci Rep; Uji 2017 Ophthalmology; Mo 2016 IOVS; Holmen 2020 JAMA Ophthalmol; Enders 2019 PLoS One; Ghasemi Falavarjani 2017 BJO; Say 2017 Retina; Kamalipour 2021 Ophthalmology",
+  "results": 14,
+  "opened": "PMIDs found for 14 (not Ploner, Mo, Enders); metadata via NCBI esummary"
+ },
+ {
+  "tool": "PubMed lookup_article_by_citation",
+  "query": "31 citations: Lei 2017; Corvi 2018; Munk 2017; Li 2018; Magrath 2017; Lim 2018; Yu 2019; Al-Sheikh 2017; Coscas 2016; Garrity 2017; Lavia 2019; You 2019; Iafe 2016; Shahlaee 2016; Samara 2015; Tan 2015; Yao 2021; Ghasemi Falavarjani 2018; Hormel 2018; Hormel 2021; Camino 2016; Camino 2017; Gao 2016; Sampson 2022; Mehta 2019; Rabiolo 2018; Chu 2016; Linderman 2017; Sampson 2017; Richter 2020; Bernucci 2018",
+  "results": 29,
+  "opened": "PMIDs found for 29 (not Munk, Ghasemi Falavarjani 2018); metadata via NCBI esummary"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Enders C[Author] AND optical coherence tomography angiography artifacts quantity quality",
+  "results": 1,
+  "opened": "30682050 (Enders 2019)"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "optical coherence tomography angiography artifacts prevalence healthy eyes motion artifact",
+  "results": 6,
+  "opened": "metadata of all six via esummary; 30682050 opened in full"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Munk MR[Author] AND OCT-angiography qualitative quantitative comparison 4 OCT-A devices",
+  "results": 1,
+  "opened": "28489918 (Munk 2017)"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Rocholz R[Author] AND OCT angiography retinal diagnostics",
+  "results": 1,
+  "opened": "32091844 (Rocholz 2019 book chapter)"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "optical coherence tomography angiography devices comparison healthy eyes vessel density foveal avascular zone agreement",
+  "results": 3,
+  "opened": "32975683, 29169882 (Corvi 2018), 31548134 metadata"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "adaptive optics scanning light ophthalmoscope fluorescein angiography optical coherence tomography angiography foveal microvasculature capillary diameter",
+  "results": 1,
+  "opened": "27409463 (Mo 2016)"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "optical coherence tomography angiography histology comparison capillary diameter human retina quantitative",
+  "results": 8,
+  "opened": "metadata of 7 via esummary"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "retinal vessel calibre measurement optical coherence tomography angiography fundus photography comparison width",
+  "results": 0,
+  "opened": ""
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "variable interscan time analysis[Title] OR (Choi W[Author] AND Fujimoto JG[Author] AND angiography AND geographic atrophy)",
+  "results": 11,
+  "opened": "metadata of 8 via esummary"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "SVision VG200 swept-source OCTA 200 kHz axial resolution 5 um lateral resolution 13 um scan protocol 512x512 specifications study",
+  "results": 10,
+  "opened": "PMC10795713 (Diagnostics editorial on SS-OCTA) opened"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "Canon OCT-HS100 OCT angiography 70 kHz 855 nm axial resolution 3 um 232x232 3 x 3 mm healthy eyes study methods",
+  "results": 10,
+  "opened": "PMC6502070 (Pappelis 2019) opened"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "Optovue Solix 120 kHz AngioVue scan sizes 400x400 512x512 lateral resolution 15 um OCTA study methods",
+  "results": 10,
+  "opened": "FDA K222166 summary opened; PMC7545061 opened"
+ },
+ {
+  "tool": "PubMed lookup_article_by_citation",
+  "query": "12 citations: Rosenfeld 2016; Stanga 2016; Zahid 2016; Kim 2016; Schmidt 2019; Mo 2017; Yu 2015; Spaide & Curcio 2017; Chen 2018; Hirano 2019; Durbin 2017; Mehta 2020",
+  "results": 9,
+  "opened": "abstracts of 27023249, 27023108, 27654421, 27409494, 30687581, 26024105, 28097291, 26524681 via efetch"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "Spectralis OCTA default slab definitions superficial vascular plexus 17 um above IPL intermediate capillary plexus 22 um below IPL deep capillary plexus OPL",
+  "results": 10,
+  "opened": "Heidelberg Engineering Academy tutorial PDF (SPECTRALIS OCTA - Principles and Clinical Applications) opened"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "AngioVue 2017 software superficial vascular complex ILM to IPL 10 um deep vascular complex OPL +10 projection artifact removal slab definition 3D PAR",
+  "results": 10,
+  "opened": "none opened"
+ },
+ {
+  "tool": "PubMed convert_article_ids",
+  "query": "PMC7545061, PMC6502070, PMC10795713 (pmcid to pmid)",
+  "results": 3,
+  "opened": "identifiers only"
+ },
+ {
+  "tool": "PubMed get_full_text_article",
+  "query": "PMC3799655 (Tokayer 2013)",
+  "results": 1,
+  "opened": "no full text served (publisher forbids XML); abstract only, then read through WebFetch"
+ },
+ {
+  "tool": "PubMed get_article_metadata",
+  "query": "22418228, 27195091, 28579550, 26308529, 26473588, 26393725, 30202616, 29757019, 39816137, 27446700, 27022989, 29793926",
+  "results": 12,
+  "opened": "abstracts read; 22418228, 26393725, 26473588, 27446700, 39816137, 27022989 used"
+ },
+ {
+  "tool": "PubMed get_article_metadata",
+  "query": "27439739, 27893622, 30939622, 29982897",
+  "results": 4,
+  "opened": "abstracts read and used (Ghasemi Falavarjani 2017, Say 2017, Mihailovic 2019, Lauermann 2018)"
+ },
+ {
+  "tool": "Europe PMC REST fullTextXML / bookXML (direct open, curl)",
+  "query": "PMC3381646, PMC4712934, PMC6404988, PMC5600872, PMC5301488, PMC8463411, PMC4581446, PMC6347178, PMC8920677, PMC8933532, PMC6193681, PMC5425250, PMC6010462, PMC4968918, PMC7907556, PMC5015963, PMC6110792, PMC10795713, PMC6502070, PMC7545061, PMC6340247, PMC4968771, NBK554041, NBK554044",
+  "results": 24,
+  "opened": "all converted to text and read in the parts named in the report, except PMC5301488 (Campbell 2017: downloaded, not read)"
+ },
+ {
+  "tool": "PMC HTML page (direct open, curl; stopped after the site answered with a browser check)",
+  "query": "PMC6232334 (Li 2018), PMC5710485 (Lei 2017)",
+  "results": 2,
+  "opened": "both read"
+ },
+ {
+  "tool": "WebFetch (direct open of PMC pages)",
+  "query": "PMC3799655, PMC4995373 (twice), PMC4948624, PMC6902206, PMC4866458, PMC7829161, PMC5102549, PMC5846511, PMC4866465, PMC6491019, PMC4881033, PMC7687964, PMC5640169, PMC5193243, PMC6778507, PMC5015963, PMC4901200, PMC5470403, PMC4455309",
+  "results": 20,
+  "opened": "all answered with extracts; page text beyond 100,000 characters not read for PMC4948624, PMC7829161, PMC5846511, PMC4866465, PMC4881033"
+ },
+ {
+  "tool": "WebFetch (direct open, other sites)",
+  "query": "link.springer.com chapter 10.1007/978-3-030-16638-0_6; ncbi.nlm.nih.gov/books/NBK554044; iovs.arvojournals.org article 2343002 (Tan 2015); accessdata.fda.gov K222166.pdf",
+  "results": 4,
+  "opened": "Springer: redirect to login, not read; NCBI books: browser check, not read (read via Europe PMC instead); ARVO: HTTP 403, not read; FDA PDF: saved and read with pdftotext"
+ },
+ {
+  "tool": "Direct download (curl)",
+  "query": "academy.heidelbergengineering.com tutorial PDF 210111-001 SPECTRALIS OCTA - Principles and Clinical Applications",
+  "results": 1,
+  "opened": "read with pdftotext (figures not readable)"
+ },
+ {
+  "tool": "NCBI E-utilities esummary / efetch abstract (direct open, curl)",
+  "query": "abstracts: 26098464, 29448042, 25917012, 27409475, 29075766, 31747685, 27792812, 26921803, 26469536, 29169882, 27997512, 28318637, 30885708, 32975683, 31257069, 28515959, 27023249, 27023108, 26524681, 28097291, 28616362, 27654421, 29706601; metadata lines for about 90 PMIDs",
+  "results": 23,
+  "opened": "abstracts read; used as marked ABS in the report"
+ },
+ {
+  "tool": "verification: Europe PMC REST fullTextXML (direct open, curl)",
+  "query": "PMC3381646, PMC4968918, PMC7907556, PMC5015963, PMC6404988, PMC6347178, PMC8920677, PMC8933532, PMC5425250, PMC6110792, PMC7545061, PMC6502070, PMC6340247, PMC4968771, PMC6193681, PMC5469394, PMC6010462, PMC5430594, PMC5558626, PMC6358199, PMC5301488, PMC11053039, PMC7533739, PMC9323583, PMC9078077, PMC6591294; refused with HTTP 500 for 27 others (publisher does not allow XML, or author manuscript)",
+  "results": 26,
+  "opened": "all read in the parts named in imaging_verified.md, except PMC5301488 (Campbell 2017) and PMC11053039 (Courtie 2024, abstract only)"
+ },
+ {
+  "tool": "verification: PMC open-data collection on AWS (pmc-oa-opendata, direct open, curl)",
+  "query": "PMC8463411, PMC6778507, PMC4712934, PMC5193243, PMC5640169, PMC5600872, PMC5015963 (with equation, table and figure image files), PMC12070804, PMC7930158; 17 other identifiers not in the collection",
+  "results": 9,
+  "opened": "author manuscripts of Kamalipour 2021, Yu JJ 2019, Spaide 2015, Ploner 2016, Cole 2017, Kashani 2017, Hwang 2025, Chu 2021 read; Gao 2016 equations 1 to 5, table and figure 2 read as images"
+ },
+ {
+  "tool": "verification: PMC HTML page (direct open, curl)",
+  "query": "PMC4995373 (Su 2016), PMC4948624 (Choi WJ 2016), PMC4581446 (Gao 2015), PMC3799655 (Tokayer 2013)",
+  "results": 4,
+  "opened": "the first three read whole; the fourth answered with a browser check, after which no further PMC page was fetched this way"
+ },
+ {
+  "tool": "verification: PubMed get_full_text_article",
+  "query": "PMC4995373",
+  "results": 1,
+  "opened": "no full text served (publisher forbids XML); abstract only"
+ },
+ {
+  "tool": "verification: NCBI E-utilities efetch db=pmc, BioC, OA service (direct open, curl)",
+  "query": "PMC4995373",
+  "results": 3,
+  "opened": "front matter only; no full text by these routes"
+ },
+ {
+  "tool": "verification: PubMed get_article_metadata",
+  "query": "28616362, 28824828; 27409475, 27792812, 29075766, 26469536, 26921803, 31747685; 27997512, 29169882, 28318637, 29448042, 26098464, 27893622, 27439739, 30939622, 29982897, 28097291; 24156053, 27231591, 31065439, 27867702, 27231598, 30450309, 28910435, 28301651, 26024105, 27286188, 31804666, 33282519; 27852583, 39061979, 27409462, 27367508; 33680538, 37342704, 39325827; 38670997; 27654421, 35885673, 35499823, 32975683, 33062392, 30885708, 34285328; 28663848; 28101412",
+  "results": 51,
+  "opened": "abstracts read and compared with the report; the abstract of 28616362 found superseded by the erratum 28824828"
+ },
+ {
+  "tool": "verification: WebFetch (PMC pages; extracts by a small model, quotes limited to 125 characters)",
+  "query": "PMC3799655, PMC6232334, PMC5710485, PMC5470403, PMC4866458, PMC6491019, PMC5102549, PMC4901200, PMC4455309, PMC4866465, PMC6902206, PMC7687964, PMC4881033, PMC10278638 (twice), PMC5480563",
+  "results": 16,
+  "opened": "all answered; text beyond 100,000 characters not read for PMC4866465, PMC4881033, PMC10278638"
+ },
+ {
+  "tool": "verification: WebFetch and direct download (other sites)",
+  "query": "accessdata.fda.gov K222166.pdf; academy.heidelbergengineering.com tutorial PDF 210111-001; iovs.arvojournals.org article 2343002 (Tan 2015)",
+  "results": 3,
+  "opened": "FDA: direct download refused (excessive requests page), PDF saved by WebFetch read with pdftotext; Heidelberg: text read with pdftotext and page 4 (Figure 3) rendered and read as an image; ARVO: HTTP 403, not read"
+ },
+ {
+  "tool": "verification: PubMed search_articles",
+  "query": "optical coherence tomography angiography interscan time capillary flow speed saturation retina",
+  "results": 0,
+  "opened": ""
+ },
+ {
+  "tool": "verification: PubMed search_articles",
+  "query": "variable interscan time analysis optical coherence tomography angiography",
+  "results": 15,
+  "opened": "titles of all 15 via esummary; 37342704 (Hwang 2023), 39325827 (Hwang 2025), 33680538 (Chen 2021) opened"
+ },
+ {
+  "tool": "verification: PubMed search_articles",
+  "query": "optical coherence tomography angiography decorrelation flow velocity phantom saturation",
+  "results": 1,
+  "opened": "39816137 (already in the report)"
+ },
+ {
+  "tool": "verification: PubMed search_articles",
+  "query": "retinal vessel calibre measurements optical coherence tomography angiography fundus photography",
+  "results": 4,
+  "opened": "27852583 (Ghasemi Falavarjani 2017, calibre), 27409462 (Fondi 2016, OCT phase images, not used), two unrelated"
+ },
+ {
+  "tool": "verification: PubMed search_articles",
+  "query": "foveal avascular zone area healthy optical coherence tomography angiography meta-analysis",
+  "results": 21,
+  "opened": "titles of the first 15 via esummary; 38670997 (Courtie 2024) abstract"
+ },
+ {
+  "tool": "verification: PubMed search_articles",
+  "query": "Spectralis OCTA intermediate capillary plexus healthy vessel density normative",
+  "results": 0,
+  "opened": ""
+ },
+ {
+  "tool": "verification: PubMed search_articles",
+  "query": "Spectralis OCTA healthy vessel density plexus",
+  "results": 17,
+  "opened": "titles via esummary; 33062392 (Corvi 2020) full text; 32975683 (Lu 2021) abstract"
+ },
+ {
+  "tool": "verification: PubMed search_articles",
+  "query": "fractal dimension healthy eyes optical coherence tomography angiography normative superficial deep",
+  "results": 0,
+  "opened": ""
+ },
+ {
+  "tool": "verification: PubMed search_articles",
+  "query": "fractal dimension[Title] AND optical coherence tomography angiography AND healthy",
+  "results": 7,
+  "opened": "titles via esummary; 35885673 (Arnould 2022) and 35499823 (Song 2022) full text"
+ },
+ {
+  "tool": "verification: PubMed search_articles",
+  "query": "binarization thresholding optical coherence tomography angiography vessel density quantification impact",
+  "results": 2,
+  "opened": "34285328 (Arrigo 2021) abstract"
+ },
+ {
+  "tool": "verification: PubMed search_articles",
+  "query": "Mehta N[Author] AND binarization AND optical coherence tomography angiography",
+  "results": 6,
+  "opened": "30885708 (Mehta 2019) and 27654421 (Zahid 2016) abstracts"
+ },
+ {
+  "tool": "verification: PubMed search_articles",
+  "query": "PLEX Elite 9000 healthy 3 x 3 6 x 6 repeated B-scans four times twice vessel density",
+  "results": 0,
+  "opened": ""
+ },
+ {
+  "tool": "verification: PubMed search_articles",
+  "query": "reflectance-based projection-resolved optical coherence tomography angiography",
+  "results": 1,
+  "opened": "28663848 (Wang 2017) abstract and WebFetch extract"
+ },
+ {
+  "tool": "verification: PubMed search_articles",
+  "query": "adaptive optics optical coherence tomography angiography capillary diameter comparison clinical OCTA",
+  "results": 0,
+  "opened": ""
+ },
+ {
+  "tool": "verification: PubMed search_articles",
+  "query": "adaptive optics OCT angiography micro-capillaries visualization with and without adaptive optics",
+  "results": 1,
+  "opened": "28101412 (Salas 2017) abstract"
+ },
+ {
+  "tool": "verification: PubMed search_articles",
+  "query": "optical coherence tomography angiography vessel diameter overestimation capillary width lateral resolution measurement",
+  "results": 0,
+  "opened": ""
+ },
+ {
+  "tool": "verification: NCBI E-utilities esummary (direct open, curl)",
+  "query": "titles of 47 PMIDs returned by the searches above",
+  "results": 47,
+  "opened": "titles only"
+ },
+ {
+  "tool": "verification: WebSearch",
+  "query": "PLEX Elite 9000 OCTA scan patterns 3x3 mm 300x300 A-scans \"repeated\" four times 6x6 mm 500x500 \"repeated twice\" 12x12 mm",
+  "results": 10,
+  "opened": "PMC6591294 (De Pretto 2019) and PMC7930158 (Chu 2021) opened"
+ },
+ {
+  "tool": "verification: WebSearch",
+  "query": "Optovue Solix OCTA \"120 kHz\" AngioVue \"two repeated B-scans\" OR \"2 repeated\" OR \"repeated twice\" 6.4 mm 512 x 512 SSADA healthy eyes methods",
+  "results": 10,
+  "opened": "none opened; number of repeats of the Solix not found"
+ }
+]

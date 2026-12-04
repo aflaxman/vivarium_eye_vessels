@@ -1,0 +1,4 @@
+real      triton_3mm all  sup  n=16 | spread_V 0.080 | bed_brightness_V 0.385 | stand_out 6.750 | stand_out_thin 6.750 | closed_share_at_15 0.152 | largest_piece_at_15 0.089 | alignment_between_300_at_14 0.093 | share_in_links_at_14 0.302
+real      triton_3mm all  deep n=16 | bright_centres_per_mm2 40.469 | deep_closed_share_at_15 0.055 | deep_largest_piece_at_15 0.069 | deep_alignment_between_300_at_14 0.183 | deep_share_in_links_at_14 0.185
+real      plex_3mm   all  sup  n=16 | spread_V 0.088 | bed_brightness_V 0.375 | stand_out 7.000 | stand_out_thin 6.500 | closed_share_at_15 0.093 | largest_piece_at_15 0.109 | alignment_between_300_at_14 -0.052 | share_in_links_at_14 0.287
+real      plex_3mm   all  deep n=16 | bright_centres_per_mm2 51.997 | deep_closed_share_at_15 0.063 | deep_largest_piece_at_15 0.060 | deep_alignment_between_300_at_14 0.157 | deep_share_in_links_at_14 0.152

@@ -1,0 +1,54 @@
+angiovue_3mm lobules_6001_3: scene in 33 s (45 cells, 7.5 M entries)
+   VL: render 11 s per acquisition, all 41 s | sup: cut for 15 mm 0.378, rater 0.143, bead 0.175, judge ridges 0.5306458247634718, grain 0.10423554444321075
+   VLB: render 25 s per acquisition, all 75 s | sup: cut for 15 mm 0.378, rater 0.131, bead 0.177, judge ridges 0.5496957403651115, grain 0.10598874454487495
+   VLBChuman: render 24 s per acquisition, all 67 s | sup: cut for 15 mm 0.362, rater 0.120, bead 0.177, judge ridges 0.5574534161490683, grain 0.11647452805812067
+angiovue_3mm lobules_6001_3: done in 217 s
+angiovue_3mm sprouts_6001_3: scene in 34 s (45 cells, 7.0 M entries)
+   VL: render 11 s per acquisition, all 42 s | sup: cut for 15 mm 0.38, rater 0.153, bead 0.170, judge ridges 0.5439266615737204, grain 0.11469588962702625
+   VLB: render 22 s per acquisition, all 70 s | sup: cut for 15 mm 0.377, rater 0.144, bead 0.175, judge ridges 0.5584415584415584, grain 0.1047368425498407
+   VLBChuman: render 23 s per acquisition, all 65 s | sup: cut for 15 mm 0.361, rater 0.163, bead 0.172, judge ridges 0.5513963161021985, grain 0.11828775223515073
+angiovue_3mm sprouts_6001_3: done in 210 s
+angiovue_3mm units_6001_3: scene in 26 s (45 cells, 6.8 M entries)
+   A0: render 10 s per acquisition, all 45 s | sup: cut for 15 mm 0.413, rater 0.482, bead 0.162, judge ridges 0.6056149732620321, grain 0.11487800909109164
+   L: render 10 s per acquisition, all 38 s | sup: cut for 15 mm 0.377, rater 0.261, bead 0.168, judge ridges 0.5513285024154589, grain 0.11774588525865567
+   LB: render 22 s per acquisition, all 66 s | sup: cut for 15 mm 0.37, rater 0.253, bead 0.175, judge ridges 0.5741360089186176, grain 0.11265491386342283
+   LBChuman: render 22 s per acquisition, all 63 s | sup: cut for 15 mm 0.367, rater 0.319, bead 0.167, judge ridges 0.5943172849250197, grain 0.11590161950697345
+   B: render 25 s per acquisition, all 74 s | sup: cut for 15 mm 0.404, rater 0.403, bead 0.166, judge ridges 0.6262626262626263, grain 0.1126305415610887
+   Chuman: render 32 s per acquisition, all 80 s | sup: cut for 15 mm 0.406, rater 0.479, bead 0.163, judge ridges 0.6287354513998112, grain 0.10305274954672675
+   W: render 12 s per acquisition, all 18 s | sup: cut for 15 mm 0.445, rater 0.603, bead 0.143, judge ridges 0.6045112781954888, grain 0.07653596378067742
+   WL: render 11 s per acquisition, all 41 s | sup: cut for 15 mm 0.401, rater 0.400, bead 0.154, judge ridges 0.5660809778456838, grain 0.07562820818538546
+   WLB: render 21 s per acquisition, all 64 s | sup: cut for 15 mm 0.394, rater 0.327, bead 0.158, judge ridges 0.583184789067142, grain 0.07584981241944674
+   VL: render 13 s per acquisition, all 46 s | sup: cut for 15 mm 0.351, rater 0.186, bead 0.182, judge ridges 0.5393374741200827, grain 0.10605271665229654
+   VLB: render 22 s per acquisition, all 69 s | sup: cut for 15 mm 0.341, rater 0.183, bead 0.186, judge ridges 0.5711050724637681, grain 0.10761171197316755
+   VLBChuman: render 23 s per acquisition, all 69 s | sup: cut for 15 mm 0.335, rater 0.157, bead 0.179, judge ridges 0.5708333333333333, grain 0.112651788890253
+angiovue_3mm units_6001_3: done in 701 s
+triton_3mm lobules_6001_3: scene in 39 s (45 cells, 8.2 M entries)
+   A0: render 5 s per acquisition, all 41 s | sup: cut for 15 mm 0.423, rater 0.481, bead 0.143, judge ridges 0.5616268166901078, grain 0.08718093752516833
+   L: render 5 s per acquisition, all 35 s | sup: cut for 15 mm 0.397, rater 0.292, bead 0.150, judge ridges 0.5319502074688797, grain 0.05157551661495312
+   WL: render 7 s per acquisition, all 44 s | sup: cut for 15 mm 0.407, rater 0.333, bead 0.144, judge ridges 0.5400826446280991, grain 0.045321244625218596
+   VL: render 5 s per acquisition, all 31 s | sup: cut for 15 mm 0.39, rater 0.213, bead 0.152, judge ridges 0.5329529737206086, grain 0.04689342094238307
+   VLB: render 17 s per acquisition, all 65 s | sup: cut for 15 mm 0.393, rater 0.215, bead 0.157, judge ridges 0.5570045445564118, grain 0.05076878422422877
+   VL32: render 7 s per acquisition, all 14 s | sup: cut for 15 mm 0.441, rater 0.540, bead 0.145, judge ridges 0.5861965039180229, grain None
+   VLB32: render 15 s per acquisition, all 51 s | sup: cut for 15 mm 0.444, rater 0.472, bead 0.150, judge ridges 0.6096866096866096, grain 0.06286331002934013
+   VLBChuman32: render 18 s per acquisition, all 60 s | sup: cut for 15 mm 0.421, rater 0.428, bead 0.151, judge ridges 0.6045258620689655, grain 0.06734885580349015
+triton_3mm lobules_6001_3: done in 381 s
+triton_3mm sprouts_6001_3: scene in 27 s (45 cells, 7.7 M entries)
+   A0: render 5 s per acquisition, all 32 s | sup: cut for 15 mm 0.429, rater 0.441, bead 0.143, judge ridges 0.5624626419605498, grain 0.06248058211841829
+   L: render 5 s per acquisition, all 29 s | sup: cut for 15 mm 0.401, rater 0.320, bead 0.153, judge ridges 0.5382335506816835, grain 0.053785878475556645
+   WL: render 6 s per acquisition, all 31 s | sup: cut for 15 mm 0.41, rater 0.352, bead 0.146, judge ridges 0.5406623554771703, grain 0.04560411057082052
+   VL: render 6 s per acquisition, all 31 s | sup: cut for 15 mm 0.392, rater 0.251, bead 0.157, judge ridges 0.5321969696969697, grain 0.057300479911798555
+   VLB: render 16 s per acquisition, all 56 s | sup: cut for 15 mm 0.393, rater 0.247, bead 0.156, judge ridges 0.5480625931445603, grain 0.05351993641913032
+   VL32: render 6 s per acquisition, all 12 s | sup: cut for 15 mm 0.447, rater 0.500, bead 0.146, judge ridges 0.5916666666666667, grain 0.06866514093335964
+   VLB32: render 16 s per acquisition, all 56 s | sup: cut for 15 mm 0.439, rater 0.454, bead 0.152, judge ridges 0.6027777777777777, grain 0.0676298377360409
+   VLBChuman32: render 18 s per acquisition, all 56 s | sup: cut for 15 mm 0.419, rater 0.380, bead 0.154, judge ridges 0.6061253561253561, grain 0.07309157142175814
+triton_3mm sprouts_6001_3: done in 328 s
+triton_3mm units_6001_3: scene in 25 s (45 cells, 7.4 M entries)
+   A0: render 5 s per acquisition, all 32 s | sup: cut for 15 mm 0.4, rater 0.382, bead 0.146, judge ridges 0.574822695035461, grain 0.06830071941144868
+   L: render 5 s per acquisition, all 30 s | sup: cut for 15 mm 0.376, rater 0.283, bead 0.151, judge ridges 0.5510665804783452, grain 0.07236261598295765
+   WL: render 6 s per acquisition, all 31 s | sup: cut for 15 mm 0.386, rater 0.310, bead 0.145, judge ridges 0.5477272727272727, grain 0.052014891025083
+   VL: render 5 s per acquisition, all 29 s | sup: cut for 15 mm 0.367, rater 0.219, bead 0.154, judge ridges 0.5517782426778243, grain 0.07571073310180493
+   VLB: render 15 s per acquisition, all 50 s | sup: cut for 15 mm 0.362, rater 0.214, bead 0.158, judge ridges 0.5618649133293484, grain 0.06009380776566127
+   VL32: render 6 s per acquisition, all 12 s | sup: cut for 15 mm 0.42, rater 0.403, bead 0.150, judge ridges 0.5971126451895683, grain 0.056877649317029606
+   VLB32: render 15 s per acquisition, all 53 s | sup: cut for 15 mm 0.41, rater 0.337, bead 0.157, judge ridges 0.6131974248927039, grain 0.0829247801068409
+   VLBChuman32: render 19 s per acquisition, all 57 s | sup: cut for 15 mm 0.402, rater 0.411, bead 0.144, judge ridges 0.6383620689655172, grain 0.0710616050717835
+triton_3mm units_6001_3: done in 318 s

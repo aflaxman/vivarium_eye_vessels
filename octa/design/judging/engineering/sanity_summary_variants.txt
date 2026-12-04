@@ -1,0 +1,208 @@
+## segments
+  mesh    3011_fovea3=128210 | 3011_fovea3_faz=125360 | 3011_fovea3_dropout=125727 | 3011_fovea3_deep=127582 | 3011_fovea3_veins=127940
+  units   3011_fovea3=166903 | 3011_fovea3_faz=164401 | 3011_fovea3_dropout=165356 | 3011_fovea3_deep=166569 | 3011_fovea3_veins=165197
+  growth  3011_fovea3=68436 | 3011_fovea3_faz=67623 | 3011_fovea3_dropout=67576 | 3011_fovea3_deep=68262 | 3011_fovea3_veins=68133
+## bad_numbers
+  mesh    3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+  units   3011_fovea3=500 | 3011_fovea3_faz=575 | 3011_fovea3_dropout=609 | 3011_fovea3_deep=530 | 3011_fovea3_veins=491
+  growth  3011_fovea3=3 | 3011_fovea3_faz=3 | 3011_fovea3_dropout=3 | 3011_fovea3_deep=3 | 3011_fovea3_veins=3
+## zero_len
+  mesh    3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+  units   3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+  growth  3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+## dup
+  mesh    3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+  units   3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+  growth  3011_fovea3=3 | 3011_fovea3_faz=3 | 3011_fovea3_dropout=3 | 3011_fovea3_deep=3 | 3011_fovea3_veins=3
+## selfloop
+  mesh    3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+  units   3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+  growth  3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+## longest_piece_um
+  mesh    3011_fovea3=72.6 | 3011_fovea3_faz=71.3 | 3011_fovea3_dropout=72.6 | 3011_fovea3_deep=72.6 | 3011_fovea3_veins=72.6
+  units   3011_fovea3=26.9 | 3011_fovea3_faz=26.9 | 3011_fovea3_dropout=26.9 | 3011_fovea3_deep=26.9 | 3011_fovea3_veins=26.9
+  growth  3011_fovea3=72.9 | 3011_fovea3_faz=72.8 | 3011_fovea3_dropout=72.9 | 3011_fovea3_deep=72.9 | 3011_fovea3_veins=80.5
+## lumen_min
+  mesh    3011_fovea3=4.2 | 3011_fovea3_faz=4.2 | 3011_fovea3_dropout=4.2 | 3011_fovea3_deep=4.2 | 3011_fovea3_veins=4.2
+  units   3011_fovea3=4.43 | 3011_fovea3_faz=4.43 | 3011_fovea3_dropout=4.43 | 3011_fovea3_deep=4.43 | 3011_fovea3_veins=4.43
+  growth  3011_fovea3=3.62 | 3011_fovea3_faz=3.6 | 3011_fovea3_dropout=3.53 | 3011_fovea3_deep=3.53 | 3011_fovea3_veins=3.62
+## lumen_med
+  mesh    3011_fovea3=6.21 | 3011_fovea3_faz=6.21 | 3011_fovea3_dropout=6.21 | 3011_fovea3_deep=6.2 | 3011_fovea3_veins=6.23
+  units   3011_fovea3=6.22 | 3011_fovea3_faz=6.23 | 3011_fovea3_dropout=6.22 | 3011_fovea3_deep=6.21 | 3011_fovea3_veins=6.23
+  growth  3011_fovea3=5.87 | 3011_fovea3_faz=5.87 | 3011_fovea3_dropout=5.88 | 3011_fovea3_deep=5.87 | 3011_fovea3_veins=5.86
+## lumen_max
+  mesh    3011_fovea3=13.6 | 3011_fovea3_faz=13.6 | 3011_fovea3_dropout=13.6 | 3011_fovea3_deep=13.6 | 3011_fovea3_veins=14.4
+  units   3011_fovea3=13.9 | 3011_fovea3_faz=13.4 | 3011_fovea3_dropout=13.9 | 3011_fovea3_deep=13.9 | 3011_fovea3_veins=12.7
+  growth  3011_fovea3=10.5 | 3011_fovea3_faz=10.6 | 3011_fovea3_dropout=10.5 | 3011_fovea3_deep=10.5 | 3011_fovea3_veins=9.91
+## cap_mm_per_mm2
+  mesh    3011_fovea3=56.4 | 3011_fovea3_faz=54.3 | 3011_fovea3_dropout=54.5 | 3011_fovea3_deep=55.9 | 3011_fovea3_veins=56.1
+  units   3011_fovea3=59.7 | 3011_fovea3_faz=57.3 | 3011_fovea3_dropout=58.1 | 3011_fovea3_deep=59.4 | 3011_fovea3_veins=59.7
+  growth  3011_fovea3=55.6 | 3011_fovea3_faz=54.4 | 3011_fovea3_dropout=54.3 | 3011_fovea3_deep=55.4 | 3011_fovea3_veins=55.6
+## by_bed
+  mesh    3011_fovea3=0/21.7/18/14.9/1.79 | 3011_fovea3_faz=0/21/17.4/14.2/1.69 | 3011_fovea3_dropout=0/20.9/17.5/14.4/1.72 | 3011_fovea3_deep=0/21.7/18/14.4/1.79 | 3011_fovea3_veins=0/21.5/18/14.7/1.78
+  units   3011_fovea3=2.6/20.1/18.3/17.2/1.53 | 3011_fovea3_faz=2.6/19.3/17.4/16.5/1.5 | 3011_fovea3_dropout=2.67/19.4/17.8/16.9/1.46 | 3011_fovea3_deep=2.6/20.1/18.3/16.9/1.48 | 3011_fovea3_veins=2.51/20.2/18.2/17.2/1.53
+  growth  3011_fovea3=1.97/20.5/18.1/15.1/0 | 3011_fovea3_faz=1.96/19.9/17.7/14.7/0 | 3011_fovea3_dropout=1.96/19.9/17.7/14.7/0 | 3011_fovea3_deep=2.05/20.5/18.1/14.7/0 | 3011_fovea3_veins=2/20.5/18.1/15/0
+## art_len
+  mesh    3011_fovea3=7.52 | 3011_fovea3_faz=7.4 | 3011_fovea3_dropout=7.41 | 3011_fovea3_deep=7.51 | 3011_fovea3_veins=7.21
+  units   3011_fovea3=12.2 | 3011_fovea3_faz=12 | 3011_fovea3_dropout=12.2 | 3011_fovea3_deep=12.2 | 3011_fovea3_veins=12.2
+  growth  3011_fovea3=9.12 | 3011_fovea3_faz=8.95 | 3011_fovea3_dropout=9.2 | 3011_fovea3_deep=9.15 | 3011_fovea3_veins=9.16
+## vein_len
+  mesh    3011_fovea3=8.07 | 3011_fovea3_faz=7.91 | 3011_fovea3_dropout=7.97 | 3011_fovea3_deep=8.03 | 3011_fovea3_veins=8.5
+  units   3011_fovea3=8.81 | 3011_fovea3_faz=8.55 | 3011_fovea3_dropout=8.74 | 3011_fovea3_deep=8.82 | 3011_fovea3_veins=8.56
+  growth  3011_fovea3=8.2 | 3011_fovea3_faz=8.11 | 3011_fovea3_dropout=7.87 | 3011_fovea3_deep=7.89 | 3011_fovea3_veins=8.14
+## nontable_av_share
+  mesh    3011_fovea3=0.119 | 3011_fovea3_faz=0.12 | 3011_fovea3_dropout=0.12 | 3011_fovea3_deep=0.12 | 3011_fovea3_veins=0.121
+  units   3011_fovea3=0.173 | 3011_fovea3_faz=0.174 | 3011_fovea3_dropout=0.176 | 3011_fovea3_deep=0.174 | 3011_fovea3_veins=0.171
+  growth  3011_fovea3=0.142 | 3011_fovea3_faz=0.141 | 3011_fovea3_dropout=0.141 | 3011_fovea3_deep=0.139 | 3011_fovea3_veins=0.141
+## drawn_len_ratio_a
+  mesh    3011_fovea3=1 | 3011_fovea3_faz=1 | 3011_fovea3_dropout=1 | 3011_fovea3_deep=1 | 3011_fovea3_veins=1
+  units   3011_fovea3=0.99716 | 3011_fovea3_faz=0.99716 | 3011_fovea3_dropout=0.99716 | 3011_fovea3_deep=0.99716 | 3011_fovea3_veins=0.99716
+  growth  3011_fovea3=1 | 3011_fovea3_faz=1 | 3011_fovea3_dropout=1 | 3011_fovea3_deep=1 | 3011_fovea3_veins=1
+## drawn_len_ratio_v
+  mesh    3011_fovea3=1 | 3011_fovea3_faz=1 | 3011_fovea3_dropout=1 | 3011_fovea3_deep=1 | 3011_fovea3_veins=1
+  units   3011_fovea3=0.99725 | 3011_fovea3_faz=0.99725 | 3011_fovea3_dropout=0.99725 | 3011_fovea3_deep=0.99725 | 3011_fovea3_veins=0.99725
+  growth  3011_fovea3=1 | 3011_fovea3_faz=1 | 3011_fovea3_dropout=1 | 3011_fovea3_deep=1 | 3011_fovea3_veins=1
+## drawn_off_um
+  mesh    3011_fovea3=2.22e-13 | 3011_fovea3_faz=2.22e-13 | 3011_fovea3_dropout=2.22e-13 | 3011_fovea3_deep=2.22e-13 | 3011_fovea3_veins=2.22e-13
+  units   3011_fovea3=6.28e-13 | 3011_fovea3_faz=6.28e-13 | 3011_fovea3_dropout=6.28e-13 | 3011_fovea3_deep=6.28e-13 | 3011_fovea3_veins=6.28e-13
+  growth  3011_fovea3=2.22e-13 | 3011_fovea3_faz=2.22e-13 | 3011_fovea3_dropout=2.22e-13 | 3011_fovea3_deep=2.22e-13 | 3011_fovea3_veins=2.22e-13
+## drawn_other_radius
+  mesh    3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=1393
+  units   3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=7495
+  growth  3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=1393
+## cap_both
+  mesh    3011_fovea3=1 | 3011_fovea3_faz=1 | 3011_fovea3_dropout=1 | 3011_fovea3_deep=1 | 3011_fovea3_veins=1
+  units   3011_fovea3=1 | 3011_fovea3_faz=1 | 3011_fovea3_dropout=1 | 3011_fovea3_deep=1 | 3011_fovea3_veins=1
+  growth  3011_fovea3=1 | 3011_fovea3_faz=1 | 3011_fovea3_dropout=1 | 3011_fovea3_deep=1 | 3011_fovea3_veins=1
+## cap_one
+  mesh    3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+  units   3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+  growth  3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+## cap_none
+  mesh    3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+  units   3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+  growth  3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+## seg_none
+  mesh    3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+  units   3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+  growth  3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+## seg_one
+  mesh    3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+  units   3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+  growth  3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+## blind_in_field
+  mesh    3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+  units   3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+  growth  3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+## blind_inside
+  mesh    3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+  units   3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+  growth  3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+## blind_any_inside
+  mesh    3011_fovea3=47 | 3011_fovea3_faz=46 | 3011_fovea3_dropout=48 | 3011_fovea3_deep=48 | 3011_fovea3_veins=51
+  units   3011_fovea3=0 | 3011_fovea3_faz=1 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+  growth  3011_fovea3=41 | 3011_fovea3_faz=41 | 3011_fovea3_dropout=42 | 3011_fovea3_deep=41 | 3011_fovea3_veins=41
+## zone_area
+  mesh    3011_fovea3=0.343 | 3011_fovea3_faz=0.536 | 3011_fovea3_dropout=0.343 | 3011_fovea3_deep=0.343 | 3011_fovea3_veins=0.343
+  units   3011_fovea3=0.504 | 3011_fovea3_faz=0.73 | 3011_fovea3_dropout=0.504 | 3011_fovea3_deep=0.504 | 3011_fovea3_veins=0.504
+  growth  3011_fovea3=0.341 | 3011_fovea3_faz=0.526 | 3011_fovea3_dropout=0.341 | 3011_fovea3_deep=0.341 | 3011_fovea3_veins=0.341
+## zone_nodes_inside
+  mesh    3011_fovea3=235 | 3011_fovea3_faz=203 | 3011_fovea3_dropout=235 | 3011_fovea3_deep=235 | 3011_fovea3_veins=235
+  units   3011_fovea3=152 | 3011_fovea3_faz=113 | 3011_fovea3_dropout=152 | 3011_fovea3_deep=152 | 3011_fovea3_veins=151
+  growth  3011_fovea3=96 | 3011_fovea3_faz=88 | 3011_fovea3_dropout=95 | 3011_fovea3_deep=95 | 3011_fovea3_veins=96
+## zone_deepest_um
+  mesh    3011_fovea3=42.7 | 3011_fovea3_faz=26.5 | 3011_fovea3_dropout=42.7 | 3011_fovea3_deep=42.7 | 3011_fovea3_veins=42.7
+  units   3011_fovea3=27.9 | 3011_fovea3_faz=33.8 | 3011_fovea3_dropout=27.9 | 3011_fovea3_deep=27.9 | 3011_fovea3_veins=27.9
+  growth  3011_fovea3=28.2 | 3011_fovea3_faz=25.4 | 3011_fovea3_dropout=28.2 | 3011_fovea3_deep=28.2 | 3011_fovea3_veins=28.2
+## zone_by_kind
+  mesh    3011_fovea3={"1": 0, "2": 2, "3": 258} | 3011_fovea3_faz={"1": 0, "2": 0, "3": 228} | 3011_fovea3_dropout={"1": 0, "2": 2, "3": 258} | 3011_fovea3_deep={"1": 0, "2": 2, "3": 258} | 3011_fovea3_veins={"1": 0, "2": 2, "3": 258}
+  units   3011_fovea3={"1": 0, "2": 2, "3": 203} | 3011_fovea3_faz={"1": 1, "2": 0, "3": 152} | 3011_fovea3_dropout={"1": 0, "2": 2, "3": 203} | 3011_fovea3_deep={"1": 0, "2": 2, "3": 203} | 3011_fovea3_veins={"1": 0, "2": 2, "3": 201}
+  growth  3011_fovea3={"1": 2, "2": 0, "3": 122} | 3011_fovea3_faz={"1": 0, "2": 6, "3": 113} | 3011_fovea3_dropout={"1": 2, "2": 0, "3": 121} | 3011_fovea3_deep={"1": 2, "2": 0, "3": 121} | 3011_fovea3_veins={"1": 2, "2": 0, "3": 122}
+## ring_gap_um
+  mesh    3011_fovea3={"median": -14, "largest": 36, "smallest": -43} | 3011_fovea3_faz={"median": -12, "largest": 66, "smallest": -27} | 3011_fovea3_dropout={"median": -14, "largest": 36, "smallest": -43} | 3011_fovea3_deep={"median": -14, "largest": 36, "smallest": -43} | 3011_fovea3_veins={"median": -14, "largest": 36, "smallest": -43}
+  units   3011_fovea3={"median": -7, "largest": 3, "smallest": -28} | 3011_fovea3_faz={"median": -5, "largest": 3, "smallest": -34} | 3011_fovea3_dropout={"median": -7, "largest": 3, "smallest": -28} | 3011_fovea3_deep={"median": -7, "largest": 3, "smallest": -28} | 3011_fovea3_veins={"median": -7, "largest": 3, "smallest": -28}
+  growth  3011_fovea3={"median": -6, "largest": 15, "smallest": -28} | 3011_fovea3_faz={"median": -4, "largest": 12, "smallest": -25} | 3011_fovea3_dropout={"median": -6, "largest": 15, "smallest": -28} | 3011_fovea3_deep={"median": -6, "largest": 15, "smallest": -28} | 3011_fovea3_veins={"median": -7, "largest": 15, "smallest": -28}
+## engine_zone
+  mesh    3011_fovea3={"drawn": 5, "other_arteries_veins": 118, "capillary": 2639} | 3011_fovea3_faz={"drawn": 5, "other_arteries_veins": 74, "capillary": 1486} | 3011_fovea3_dropout={"drawn": 5, "other_arteries_veins": 118, "capillary": 2639} | 3011_fovea3_deep={"drawn": 5, "other_arteries_veins": 118, "capillary": 2639} | 3011_fovea3_veins={"drawn": 5, "other_arteries_veins": 136, "capillary": 2593}
+  units   3011_fovea3={"drawn": 27, "other_arteries_veins": 134, "capillary": 2035} | 3011_fovea3_faz={"drawn": 27, "other_arteries_veins": 24, "capillary": 678} | 3011_fovea3_dropout={"drawn": 27, "other_arteries_veins": 136, "capillary": 2034} | 3011_fovea3_deep={"drawn": 27, "other_arteries_veins": 134, "capillary": 2035} | 3011_fovea3_veins={"drawn": 27, "other_arteries_veins": 132, "capillary": 2040}
+  growth  3011_fovea3={"drawn": 5, "other_arteries_veins": 91, "capillary": 2182} | 3011_fovea3_faz={"drawn": 5, "other_arteries_veins": 50, "capillary": 1327} | 3011_fovea3_dropout={"drawn": 5, "other_arteries_veins": 91, "capillary": 2150} | 3011_fovea3_deep={"drawn": 5, "other_arteries_veins": 91, "capillary": 2173} | 3011_fovea3_veins={"drawn": 5, "other_arteries_veins": 84, "capillary": 2144}
+## above_ilm
+  mesh    3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+  units   3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+  growth  3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+## depth_max_um
+  mesh    3011_fovea3=172 | 3011_fovea3_faz=172 | 3011_fovea3_dropout=172 | 3011_fovea3_deep=172 | 3011_fovea3_veins=172
+  units   3011_fovea3=167 | 3011_fovea3_faz=167 | 3011_fovea3_dropout=167 | 3011_fovea3_deep=167 | 3011_fovea3_veins=167
+  growth  3011_fovea3=182 | 3011_fovea3_faz=182 | 3011_fovea3_dropout=182 | 3011_fovea3_deep=182 | 3011_fovea3_veins=188
+## bed_depth_med
+  mesh    3011_fovea3=20.8/70.2/116/155/80.8 | 3011_fovea3_faz=20.8/70.1/116/155/80.7 | 3011_fovea3_dropout=20.8/70.1/116/155/80.7 | 3011_fovea3_deep=20.8/70.2/116/155/80.8 | 3011_fovea3_veins=20.8/70.2/116/155/80.8
+  units   3011_fovea3=22.6/59.8/106/139/114 | 3011_fovea3_faz=22.6/60.4/106/139/115 | 3011_fovea3_dropout=22.6/59.7/105/139/114 | 3011_fovea3_deep=22.6/59.8/106/139/114 | 3011_fovea3_veins=22.7/60/106/139/114
+  growth  3011_fovea3=18.8/62.3/103/140/- | 3011_fovea3_faz=18.8/61/101/137/- | 3011_fovea3_dropout=18.8/62.2/103/140/- | 3011_fovea3_deep=18.8/62.3/103/140/- | 3011_fovea3_veins=19/62.6/103/141/-
+## crossings
+  mesh    3011_fovea3=74 | 3011_fovea3_faz=74 | 3011_fovea3_dropout=74 | 3011_fovea3_deep=74 | 3011_fovea3_veins=74
+  units   3011_fovea3=74 | 3011_fovea3_faz=74 | 3011_fovea3_dropout=74 | 3011_fovea3_deep=74 | 3011_fovea3_veins=74
+  growth  3011_fovea3=74 | 3011_fovea3_faz=74 | 3011_fovea3_dropout=74 | 3011_fovea3_deep=74 | 3011_fovea3_veins=74
+## cross15
+  mesh    3011_fovea3=17 | 3011_fovea3_faz=17 | 3011_fovea3_dropout=17 | 3011_fovea3_deep=17 | 3011_fovea3_veins=19
+  units   3011_fovea3=17 | 3011_fovea3_faz=17 | 3011_fovea3_dropout=17 | 3011_fovea3_deep=17 | 3011_fovea3_veins=19
+  growth  3011_fovea3=17 | 3011_fovea3_faz=17 | 3011_fovea3_dropout=17 | 3011_fovea3_deep=17 | 3011_fovea3_veins=19
+## a_on_top
+  mesh    3011_fovea3=0.838 | 3011_fovea3_faz=0.838 | 3011_fovea3_dropout=0.838 | 3011_fovea3_deep=0.838 | 3011_fovea3_veins=0.757
+  units   3011_fovea3=0.716 | 3011_fovea3_faz=0.716 | 3011_fovea3_dropout=0.716 | 3011_fovea3_deep=0.716 | 3011_fovea3_veins=0.716
+  growth  3011_fovea3=0.608 | 3011_fovea3_faz=0.635 | 3011_fovea3_dropout=0.608 | 3011_fovea3_deep=0.608 | 3011_fovea3_veins=0.635
+## overlap
+  mesh    3011_fovea3=26 | 3011_fovea3_faz=26 | 3011_fovea3_dropout=26 | 3011_fovea3_deep=26 | 3011_fovea3_veins=22
+  units   3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=1
+  growth  3011_fovea3=10 | 3011_fovea3_faz=10 | 3011_fovea3_dropout=10 | 3011_fovea3_deep=10 | 3011_fovea3_veins=11
+## overlap15
+  mesh    3011_fovea3=6 | 3011_fovea3_faz=6 | 3011_fovea3_dropout=6 | 3011_fovea3_deep=6 | 3011_fovea3_veins=6
+  units   3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+  growth  3011_fovea3=4 | 3011_fovea3_faz=4 | 3011_fovea3_dropout=4 | 3011_fovea3_deep=4 | 3011_fovea3_veins=5
+## min_gap_um
+  mesh    3011_fovea3=-8.68 | 3011_fovea3_faz=-8.68 | 3011_fovea3_dropout=-8.68 | 3011_fovea3_deep=-8.68 | 3011_fovea3_veins=-8.93
+  units   3011_fovea3=2 | 3011_fovea3_faz=2 | 3011_fovea3_dropout=2 | 3011_fovea3_deep=2 | 3011_fovea3_veins=-9.61
+  growth  3011_fovea3=-13 | 3011_fovea3_faz=-13.2 | 3011_fovea3_dropout=-13 | 3011_fovea3_deep=-13 | 3011_fovea3_veins=-21.2
+## deepest_cross_um
+  mesh    3011_fovea3=80.7 | 3011_fovea3_faz=80.7 | 3011_fovea3_dropout=80.7 | 3011_fovea3_deep=80.7 | 3011_fovea3_veins=83.4
+  units   3011_fovea3=74.5 | 3011_fovea3_faz=74.5 | 3011_fovea3_dropout=74.5 | 3011_fovea3_deep=74.5 | 3011_fovea3_veins=77.1
+  growth  3011_fovea3=86.1 | 3011_fovea3_faz=86.1 | 3011_fovea3_dropout=86.1 | 3011_fovea3_deep=86.1 | 3011_fovea3_veins=102
+## no_flow_share
+  mesh    3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+  units   3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+  growth  3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+## zero_flow_share
+  mesh    3011_fovea3=0.000557 | 3011_fovea3_faz=0.000435 | 3011_fovea3_dropout=0.000519 | 3011_fovea3_deep=0.000464 | 3011_fovea3_veins=0.000626
+  units   3011_fovea3=0.00121 | 3011_fovea3_faz=0.000544 | 3011_fovea3_dropout=0.000619 | 3011_fovea3_deep=0.000833 | 3011_fovea3_veins=0.00127
+  growth  3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+## unbalanced
+  mesh    3011_fovea3=231 | 3011_fovea3_faz=176 | 3011_fovea3_dropout=186 | 3011_fovea3_deep=185 | 3011_fovea3_veins=234
+  units   3011_fovea3=6 | 3011_fovea3_faz=12 | 3011_fovea3_dropout=10 | 3011_fovea3_deep=9 | 3011_fovea3_veins=12
+  growth  3011_fovea3=0 | 3011_fovea3_faz=0 | 3011_fovea3_dropout=0 | 3011_fovea3_deep=0 | 3011_fovea3_veins=0
+## junctions
+  mesh    3011_fovea3=52689 | 3011_fovea3_faz=49986 | 3011_fovea3_dropout=50366 | 3011_fovea3_deep=52089 | 3011_fovea3_veins=52895
+  units   3011_fovea3=46064 | 3011_fovea3_faz=43752 | 3011_fovea3_dropout=44644 | 3011_fovea3_deep=45789 | 3011_fovea3_veins=45849
+  growth  3011_fovea3=25553 | 3011_fovea3_faz=24772 | 3011_fovea3_dropout=24742 | 3011_fovea3_deep=25387 | 3011_fovea3_veins=25352
+## imbalance_max
+  mesh    3011_fovea3=2 | 3011_fovea3_faz=2 | 3011_fovea3_dropout=2 | 3011_fovea3_deep=2 | 3011_fovea3_veins=2
+  units   3011_fovea3=2 | 3011_fovea3_faz=2 | 3011_fovea3_dropout=2 | 3011_fovea3_deep=2 | 3011_fovea3_veins=2
+  growth  3011_fovea3=1.1e-11 | 3011_fovea3_faz=1.22e-10 | 3011_fovea3_dropout=1.81e-10 | 3011_fovea3_deep=2.29e-11 | 3011_fovea3_veins=1.78e-11
+## rbc_speed
+  mesh    3011_fovea3=1.15 | 3011_fovea3_faz=1.23 | 3011_fovea3_dropout=1.17 | 3011_fovea3_deep=1.14 | 3011_fovea3_veins=1.14
+  units   3011_fovea3=0.684 | 3011_fovea3_faz=0.712 | 3011_fovea3_dropout=0.697 | 3011_fovea3_deep=0.686 | 3011_fovea3_veins=0.666
+  growth  3011_fovea3=0.671 | 3011_fovea3_faz=0.683 | 3011_fovea3_dropout=0.669 | 3011_fovea3_deep=0.674 | 3011_fovea3_veins=0.637
+## rbc_cv
+  mesh    3011_fovea3=1.16 | 3011_fovea3_faz=1.12 | 3011_fovea3_dropout=1.16 | 3011_fovea3_deep=1.17 | 3011_fovea3_veins=1.12
+  units   3011_fovea3=0.896 | 3011_fovea3_faz=0.899 | 3011_fovea3_dropout=0.894 | 3011_fovea3_deep=0.898 | 3011_fovea3_veins=0.9
+  growth  3011_fovea3=1 | 3011_fovea3_faz=0.99 | 3011_fovea3_dropout=0.999 | 3011_fovea3_deep=1.01 | 3011_fovea3_veins=1.01
+## flow_pl
+  mesh    3011_fovea3=19.3 | 3011_fovea3_faz=20.4 | 3011_fovea3_dropout=19.7 | 3011_fovea3_deep=19.1 | 3011_fovea3_veins=19.6
+  units   3011_fovea3=12.9 | 3011_fovea3_faz=13.5 | 3011_fovea3_dropout=13.1 | 3011_fovea3_deep=12.9 | 3011_fovea3_veins=12.5
+  growth  3011_fovea3=10.3 | 3011_fovea3_faz=10.5 | 3011_fovea3_dropout=10.5 | 3011_fovea3_deep=10.4 | 3011_fovea3_veins=9.77
+## slow_share
+  mesh    3011_fovea3=0.0563 | 3011_fovea3_faz=0.0568 | 3011_fovea3_dropout=0.057 | 3011_fovea3_deep=0.0557 | 3011_fovea3_veins=0.0532
+  units   3011_fovea3=0.0254 | 3011_fovea3_faz=0.0254 | 3011_fovea3_dropout=0.0231 | 3011_fovea3_deep=0.0268 | 3011_fovea3_veins=0.0243
+  growth  3011_fovea3=0.068 | 3011_fovea3_faz=0.0681 | 3011_fovea3_dropout=0.0672 | 3011_fovea3_deep=0.0674 | 3011_fovea3_veins=0.0701
+## pressure
+  mesh    3011_fovea3={"min": 21.8, "median": 55.1, "max": 170.3} | 3011_fovea3_faz={"min": 21.8, "median": 54.6, "max": 170.3} | 3011_fovea3_dropout={"min": 21.8, "median": 55.3, "max": 170.3} | 3011_fovea3_deep={"min": 21.8, "median": 55.3, "max": 170.3} | 3011_fovea3_veins={"min": 18.7, "median": 44.2, "max": 158.6}
+  units   3011_fovea3={"min": 0.0, "median": 11.4, "max": 43.9} | 3011_fovea3_faz={"min": 0.0, "median": 11.3, "max": 47.9} | 3011_fovea3_dropout={"min": 0.0, "median": 11.6, "max": 44.3} | 3011_fovea3_deep={"min": 0.0, "median": 11.4, "max": 43.8} | 3011_fovea3_veins={"min": 0.0, "median": 7.3, "max": 40.5}
+  growth  3011_fovea3={"min": 22.6, "median": 38.5, "max": 65.5} | 3011_fovea3_faz={"min": 22.6, "median": 38.5, "max": 67.1} | 3011_fovea3_dropout={"min": 22.6, "median": 38.6, "max": 66.9} | 3011_fovea3_deep={"min": 22.6, "median": 38.6, "max": 67.0} | 3011_fovea3_veins={"min": 19.6, "median": 29.3, "max": 59.1}

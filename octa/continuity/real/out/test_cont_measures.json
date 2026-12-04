@@ -1,0 +1,670 @@
+[
+ {
+  "test": "runs: length of a dash of 150 um at half brightness (axis + one width)",
+  "measured": 178.63961030678928,
+  "expected": 170.0,
+  "tolerance": 12.0,
+  "unit": "um",
+  "pass": true
+ },
+ {
+  "test": "gaps: length of a gap of 60 um at half brightness (axis - one width)",
+  "measured": 44.14213562373095,
+  "expected": 40.0,
+  "tolerance": 12.0,
+  "unit": "um",
+  "pass": true
+ },
+ {
+  "test": "gaps: brightness in the gap over the runs beside it (dark gap)",
+  "measured": 0.19011085075716214,
+  "expected": 0.1,
+  "tolerance": 0.12,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "free ends per mm of dashes of 170 um (2 per dash)",
+  "measured": 11.15002200236559,
+  "expected": 11.76470588235294,
+  "tolerance": 1.8,
+  "unit": "per mm",
+  "pass": true
+ },
+ {
+  "test": "ahead of an end: line ahead within 80 um (gap 40 um; 14 of the 16 ends of a row have a dash ahead)",
+  "measured": 0.875,
+  "expected": 0.875,
+  "tolerance": 0.06,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "ahead of an end: line ahead within 60 um (gap 40 um, on the pixel grid 30 to 55 um)",
+  "measured": 0.875,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "ahead of an end: line ahead within 30 um (gap 40 um)",
+  "measured": 0.0,
+  "expected": 0.0,
+  "tolerance": 0.08,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "ahead of an end: sideways control within 80 um (rows 300 um apart)",
+  "measured": 0.0,
+  "expected": 0.0,
+  "tolerance": 0.03,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "ahead of an end: median gap to what lies ahead",
+  "measured": 43.85164807134504,
+  "expected": 40.0,
+  "tolerance": 12.0,
+  "unit": "um",
+  "pass": true
+ },
+ {
+  "test": "beading: share of the line above the cut 0.35 W",
+  "measured": 0.8262451297006498,
+  "expected": 0.8266166822867853,
+  "tolerance": 0.03,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "beading: mean run at the cut 0.35 W",
+  "measured": 69.01006288771768,
+  "expected": 68.90625,
+  "tolerance": 8.268749999999999,
+  "unit": "um",
+  "pass": true
+ },
+ {
+  "test": "beading: share of the line above the cut 0.45 W",
+  "measured": 0.45384254920337397,
+  "expected": 0.45407685098406747,
+  "tolerance": 0.03,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "beading: mean run at the cut 0.45 W",
+  "measured": 22.628504672897197,
+  "expected": 22.64018691588785,
+  "tolerance": 2.716822429906542,
+  "unit": "um",
+  "pass": true
+ },
+ {
+  "test": "beading: a strand follows the beaded line from end to end",
+  "measured": 390.0,
+  "expected": 388.0,
+  "tolerance": 3.0,
+  "unit": "pixels",
+  "pass": true
+ },
+ {
+  "test": "beading, white along the line: autocorrelation at 1 px",
+  "measured": 0.10006641135077811,
+  "expected": 0.10090735762466367,
+  "tolerance": 0.06,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "beading, white along the line: autocorrelation at 2 px",
+  "measured": -0.24062268528084224,
+  "expected": -0.23932216026479122,
+  "tolerance": 0.06,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "beading, white along the line: bead length (lag at which the autocorrelation is 0.2)",
+  "measured": 0.888954485186824,
+  "note": true,
+  "unit": "pixels"
+ },
+ {
+  "test": "beading, white along the line: bead CV",
+  "measured": 0.18551052903513418,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "beading, beads of SD 1.5 px (about 35 um wide): autocorrelation at 1 px",
+  "measured": 0.7288645436489607,
+  "expected": 0.7276397952160447,
+  "tolerance": 0.06,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "beading, beads of SD 1.5 px (about 35 um wide): autocorrelation at 2 px",
+  "measured": 0.1211488606275635,
+  "expected": 0.12089402708797631,
+  "tolerance": 0.06,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "beading, beads of SD 1.5 px (about 35 um wide): bead length (lag at which the autocorrelation is 0.2)",
+  "measured": 1.8702499514568884,
+  "note": true,
+  "unit": "pixels"
+ },
+ {
+  "test": "beading, beads of SD 1.5 px (about 35 um wide): bead CV",
+  "measured": 0.1375722427369873,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "noise alone: length of line at the cut 0.5 W",
+  "measured": 0.0,
+  "expected": 0.0,
+  "tolerance": 0.05,
+  "unit": "mm/mm2",
+  "pass": true
+ },
+ {
+  "test": "noise alone (mean 0.12 W, CV 0.5): length of line at the cut 0.2 W",
+  "measured": 2.666309514692219,
+  "note": true,
+  "unit": "mm/mm2"
+ },
+ {
+  "test": "noise alone: length of line at the cut 0.3 W",
+  "measured": 0.049077794010226446,
+  "note": true,
+  "unit": "mm/mm2"
+ },
+ {
+  "test": "noise alone: crest pixels without any cut",
+  "measured": 49.99111111111111,
+  "note": true,
+  "unit": "mm/mm2"
+ },
+ {
+  "test": "noise alone: closed share at the cut 0.2 W",
+  "measured": 0.0,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "noise alone: closed share at the cut 0.4 W",
+  "measured": 0.0,
+  "expected": 0.0,
+  "tolerance": 0.01,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "noise alone: floor level",
+  "measured": 0.09014642461013112,
+  "expected": 0.08639999999999999,
+  "tolerance": 0.02,
+  "unit": "W",
+  "pass": true
+ },
+ {
+  "test": "closed cells: square net, share of the ground in closed cells",
+  "measured": 0.9216,
+  "expected": 0.9216,
+  "tolerance": 0.002,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "closed cells: number per mm2",
+  "measured": 144.0,
+  "expected": 144.0,
+  "tolerance": 1.0,
+  "unit": "per mm2",
+  "pass": true
+ },
+ {
+  "test": "closed cells: equivalent diameter of a cell of 70 x 70 um",
+  "measured": 78.98654169668589,
+  "expected": 78.98654169668589,
+  "tolerance": 0.5,
+  "unit": "um",
+  "pass": true
+ },
+ {
+  "test": "closed cells: the same net with a one-pixel gap in every wall",
+  "measured": 0.0,
+  "expected": 0.0,
+  "tolerance": 0.002,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "closed cells: after a closing with a 3 x 3 square",
+  "measured": 0.9186004882017901,
+  "expected": 0.9216,
+  "tolerance": 0.03,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "closed share curve: clean net of lines at 0.6 W, cut 0.4 W",
+  "measured": 0.9216589861751152,
+  "expected": 0.9216,
+  "tolerance": 0.02,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "closed share curve: the cut of half closure lies between floor and line (0.1 and 0.6 W)",
+  "measured": 0.5466769371801075,
+  "expected": 0.55,
+  "tolerance": 0.06,
+  "unit": "W",
+  "pass": true
+ },
+ {
+  "test": "closed share curve: nothing is closed above the lines (cut 0.7 W)",
+  "measured": 0.0,
+  "expected": 0.0,
+  "tolerance": 0.01,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "closed share curve: the rater's rule on the enlarged picture",
+  "measured": 0.921739995688154,
+  "expected": 0.9216,
+  "tolerance": 0.08,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "closed share: lines 3 px wide at 0.5 W with pixel-wise beading of CV 0.3, cut 0.4 W",
+  "measured": 0.8450020234722785,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "closed share: the same after a closing with a 3 x 3 square",
+  "measured": 0.9048025874168548,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "closed share: the same at the cut 0.25 W",
+  "measured": 0.9109238451935081,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "free ends: separate segments, ends per mm",
+  "measured": 26.592187353261526,
+  "expected": 25.41741707853166,
+  "tolerance": 2.541741707853166,
+  "unit": "per mm",
+  "pass": true
+ },
+ {
+  "test": "free ends: length of line per area",
+  "measured": 0.18026516332285691,
+  "expected": 0.1885968578765055,
+  "tolerance": 0.015087748630120442,
+  "unit": "mm/mm2",
+  "pass": true
+ },
+ {
+  "test": "free ends: no piece is longer than 300 um",
+  "measured": 0.0,
+  "expected": 0.0,
+  "tolerance": 0.001,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "separate segments: all of the length is islands",
+  "measured": 1.0,
+  "expected": 1.0,
+  "tolerance": 0.001,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "free ends: a closed net of cells of 80 um",
+  "measured": 0.0,
+  "expected": 0.0,
+  "tolerance": 0.15,
+  "unit": "per mm",
+  "pass": true
+ },
+ {
+  "test": "free ends: a closed net hangs together in one piece",
+  "measured": 1.0,
+  "expected": 1.0,
+  "tolerance": 0.02,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "free ends: length of a net of pitch 80 um (25 mm/mm2)",
+  "measured": 25.00120563271605,
+  "expected": 25.0,
+  "tolerance": 2.0,
+  "unit": "mm/mm2",
+  "pass": true
+ },
+ {
+  "test": "alignment: parallel lines",
+  "measured": 0.9997905299644247,
+  "expected": 1.0,
+  "tolerance": 0.05,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "alignment between stretches: parallel lines",
+  "measured": 0.9997706441093503,
+  "expected": 1.0,
+  "tolerance": 0.05,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "spacing: parallel lines 5 px apart along the columns (43 um across)",
+  "measured": 39.670411857382,
+  "expected": 43.30127018922194,
+  "tolerance": 5.0,
+  "unit": "um",
+  "pass": true
+ },
+ {
+  "test": "ladder (rails 60 um apart, rungs every 120 um): share of the length that is rung",
+  "measured": 0.3121575279319534,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "ladder: all of the length lies between two forks (links)",
+  "measured": 0.9999999999999998,
+  "expected": 1.0,
+  "tolerance": 0.06,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "alignment: ladder, plain",
+  "measured": 0.5975951156111203,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "alignment: ladder, between stretches",
+  "measured": 0.5101231116159164,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "alignment, plain: segments of every direction, 300 um blocks (not zero: few stretches per block)",
+  "measured": 0.27436822662530624,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "alignment between stretches: segments of every direction (null; below zero because crossings at sharp angles merge)",
+  "measured": -0.1561685888174998,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "alignment between stretches: segments of every direction is near zero",
+  "measured": -0.1561685888174998,
+  "expected": 0.0,
+  "tolerance": 0.2,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "alignment, plain, in 150 um blocks: segments of every direction",
+  "measured": 0.4366113882177357,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "alignment between stretches in 150 um blocks: segments of every direction (null)",
+  "measured": -0.29916438673568274,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "comb: share of the length in spurs (teeth of 80 um on 100 um of spine)",
+  "measured": 0.4172553270495152,
+  "expected": 0.44,
+  "tolerance": 0.06,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "comb: share of the length in links",
+  "measured": 0.5827446729504846,
+  "expected": 0.56,
+  "tolerance": 0.06,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "comb: free ends per mm (one per tooth)",
+  "measured": 5.642931882922965,
+  "expected": 5.555555555555555,
+  "tolerance": 0.8,
+  "unit": "per mm",
+  "pass": true
+ },
+ {
+  "test": "merge: two lines 20 um apart are drawn as",
+  "measured": 0.9850000000000001,
+  "note": true,
+  "unit": "lines"
+ },
+ {
+  "test": "merge: two lines 25 um apart are drawn as",
+  "measured": 0.9850000000000001,
+  "note": true,
+  "unit": "lines"
+ },
+ {
+  "test": "merge: two lines 30 um apart are drawn as",
+  "measured": 1.9700000000000002,
+  "note": true,
+  "unit": "lines"
+ },
+ {
+  "test": "merge: two lines 35 um apart are drawn as",
+  "measured": 1.9700000000000002,
+  "note": true,
+  "unit": "lines"
+ },
+ {
+  "test": "merge: two lines 40 um apart are drawn as",
+  "measured": 1.9700000000000002,
+  "note": true,
+  "unit": "lines"
+ },
+ {
+  "test": "merge: two lines 50 um apart are drawn as",
+  "measured": 1.9700000000000002,
+  "note": true,
+  "unit": "lines"
+ },
+ {
+  "test": "merge: smallest distance at which two parallel lines give two crests",
+  "measured": 30.0,
+  "expected": 30.0,
+  "tolerance": 5.1,
+  "unit": "um",
+  "pass": true
+ },
+ {
+  "test": "floor: level of a floor of 0.15 W with noise of 0.03 W under lines every 120 um",
+  "measured": 0.14643376917510248,
+  "expected": 0.13570628485120065,
+  "tolerance": 0.012,
+  "unit": "W",
+  "pass": true
+ },
+ {
+  "test": "floor: level of the plain floor (20th percentile of the smoothed noise)",
+  "measured": 0.13570628485120065,
+  "expected": 0.12984,
+  "tolerance": 0.012,
+  "unit": "W",
+  "pass": true
+ },
+ {
+  "test": "floor: grain under lines against grain of the plain floor",
+  "measured": 0.9782259338269973,
+  "expected": 1.0,
+  "tolerance": 0.15,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "floor: grain of white noise of SD 0.03 W, as measured",
+  "measured": 0.023077641739180577,
+  "note": true,
+  "unit": "W"
+ },
+ {
+  "test": "floor: single bright pixels between the lines, per mm2 (cut 0.5 W)",
+  "measured": 5.444444444444445,
+  "expected": 5.444444444444445,
+  "tolerance": 2.5444444444444443,
+  "unit": "per mm2",
+  "pass": true
+ },
+ {
+  "test": "strands: two lines of 1800 um that cross at 60 degrees are each followed through the crossing (the shorter of the two longest runs)",
+  "measured": 1810.0,
+  "expected": 1820.0,
+  "tolerance": 150.0,
+  "unit": "um",
+  "pass": true
+ },
+ {
+  "test": "crossing at 60 degrees: free ends (the four ends of the two lines)",
+  "measured": 4.0,
+  "expected": 4.0,
+  "tolerance": 0.5,
+  "unit": "ends",
+  "pass": true
+ },
+ {
+  "test": "four lines through one point (angles down to 15 degrees): free ends found (8 are built in)",
+  "measured": 8.0,
+  "note": true,
+  "unit": "ends"
+ },
+ {
+  "test": "polygon net: free ends per mm",
+  "measured": 0.01923465916944321,
+  "expected": 0.0,
+  "tolerance": 0.1,
+  "unit": "per mm",
+  "pass": true
+ },
+ {
+  "test": "polygon net: one piece",
+  "measured": 1.0,
+  "expected": 1.0,
+  "tolerance": 0.01,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "polygon net: length per area (a crest on a grid is about 5 % longer)",
+  "measured": 11.567613860142067,
+  "expected": 11.540607848771325,
+  "tolerance": 0.4396422037627171,
+  "unit": "mm/mm2",
+  "pass": true
+ },
+ {
+  "test": "polygon net (cells of about 170 um): alignment between stretches, 300 um blocks",
+  "measured": -0.43211590937556105,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "polygon net: share of the length between two forks (links)",
+  "measured": 0.9989594318211298,
+  "expected": 1.0,
+  "tolerance": 0.03,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "polygon net, a quarter of the segments taken out: free ends per mm",
+  "measured": 1.1592074076994068,
+  "note": true,
+  "unit": "per mm"
+ },
+ {
+  "test": "the same: share of free ends with line ahead within 60 um",
+  "measured": 0.09090909090909091,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "the same: sideways control within 60 um",
+  "measured": 0.022727272727272728,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "whole segments missing: ends have no more line ahead than sideways (within 60 um)",
+  "measured": 0.06818181818181818,
+  "expected": 0.0,
+  "tolerance": 0.12,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "polygon net with breaks of 30 um along every line: free ends per mm",
+  "measured": 15.430169800503784,
+  "note": true,
+  "unit": "per mm"
+ },
+ {
+  "test": "dots along lines: share of free ends with line ahead within 60 um",
+  "measured": 0.687037037037037,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "the same: sideways control within 60 um",
+  "measured": 0.12037037037037036,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "dots along lines: ends have much more line ahead than sideways (within 60 um)",
+  "measured": 1.0,
+  "expected": 1.0,
+  "tolerance": 0.0,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "dots along lines: median gap to what lies ahead",
+  "measured": 34.721359549995796,
+  "expected": 30.0,
+  "tolerance": 12.0,
+  "unit": "um",
+  "pass": true
+ }
+]

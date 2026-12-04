@@ -1,0 +1,12 @@
+16:10:58 START large2_cuts.py
+16:11:58 cut 17.00 um: marks   2496 px of centre line per picture (1.40 x the graders'), half point 1.48 SD; label fraction units_loss 0.0921, sprouts_loss 0.0923
+16:12:57 cut 18.00 um: marks   2274 px of centre line per picture (1.27 x the graders'), half point 1.57 SD; label fraction units_loss 0.0833, sprouts_loss 0.0852
+16:13:59 cut 18.20 um: marks   2156 px of centre line per picture (1.21 x the graders'), half point 1.61 SD; label fraction units_loss 0.0819, sprouts_loss 0.0838
+16:15:07 cut 19.00 um: marks   2047 px of centre line per picture (1.15 x the graders'), half point 1.65 SD; label fraction units_loss 0.0766, sprouts_loss 0.0777
+16:16:15 cut 19.80 um: marks   1856 px of centre line per picture (1.04 x the graders'), half point 1.73 SD; label fraction units_loss 0.0716, sprouts_loss 0.0721
+16:17:15 cut 20.50 um: marks   1778 px of centre line per picture (1.00 x the graders'), half point 1.76 SD; label fraction units_loss 0.0687, sprouts_loss 0.0691
+16:18:14 cut 21.00 um: marks   1729 px of centre line per picture (0.97 x the graders'), half point 1.78 SD; label fraction units_loss 0.0664, sprouts_loss 0.0665
+16:19:12 cut 22.00 um: marks   1597 px of centre line per picture (0.89 x the graders'), half point 1.84 SD; label fraction units_loss 0.0628, sprouts_loss 0.0628
+16:20:06 cut 23.00 um: marks   1482 px of centre line per picture (0.83 x the graders'), half point 1.89 SD; label fraction units_loss 0.0588, sprouts_loss 0.0588
+16:20:06 the graders' length of centre lines (1785 px per picture) is marked from 20.4 um (half point 1.76 SD); the graders' fraction (0.0657) is covered from 21.2 um (half point 1.82 SD)
+16:20:06 END exit 0

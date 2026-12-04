@@ -1,0 +1,15 @@
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/export/proto/analysis.py:228: RuntimeWarning: All-NaN slice encountered
+  middle = np.nanmedian(a[reach : n - reach] - 0.5 * (a[: n - 2 * reach] + a[2 * reach :]), axis=1)
+angiovue_6mm measured 29 s
+angiovue_6mm lines 44 s
+angiovue_6mm done 52 s
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/export/proto/analysis.py:228: RuntimeWarning: All-NaN slice encountered
+  middle = np.nanmedian(a[reach : n - reach] - 0.5 * (a[: n - 2 * reach] + a[2 * reach :]), axis=1)
+triton_6mm measured 28 s
+triton_6mm lines 39 s
+triton_6mm done 46 s
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/export/proto/analysis.py:228: RuntimeWarning: All-NaN slice encountered
+  middle = np.nanmedian(a[reach : n - reach] - 0.5 * (a[: n - 2 * reach] + a[2 * reach :]), axis=1)
+plex_6mm measured 73 s
+plex_6mm lines 127 s
+plex_6mm done 136 s

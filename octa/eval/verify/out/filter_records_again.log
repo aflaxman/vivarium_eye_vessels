@@ -1,0 +1,9 @@
+filter__giarratano__adaptive_threshold     identical in every field but the times: True
+filter__giarratano__vesselness             identical in every field but the times: True
+filter__octa500_3m__adaptive_threshold     identical in every field but the times: True
+filter__octa500_3m__vesselness             identical in every field but the times: True
+filter__rose1_dvc__adaptive_threshold      identical in every field but the times: True
+filter__rose1_dvc__vesselness              identical in every field but the times: True
+filter__rose1_svc__adaptive_threshold      identical in every field but the times: True
+filter__rose1_svc__vesselness              identical in every field but the times: True
+8 of 8 records come out again exactly

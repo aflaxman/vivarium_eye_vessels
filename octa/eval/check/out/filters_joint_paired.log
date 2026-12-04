@@ -1,0 +1,12 @@
+giarratano: best filter by training score after the joint search: vesselness, test Dice 0.8674 +- 0.0189, clDice 0.892, predicted fraction 0.422; best filter row of the tables: vesselness 0.8684
+    sim__kreitner__giarratano__unet__s0        minus the filter: -0.0209 +- 0.0191, better on 4 of 25   (against the filter row of the tables: -0.0219, better on 2)
+    sim__kreitner__giarratano__frnet__s0       minus the filter: -0.0198 +- 0.0184, better on 4 of 25   (against the filter row of the tables: -0.0208, better on 3)
+    sup__giarratano__unet__s0                  minus the filter: +0.0313 +- 0.0121, better on 25 of 25   (against the filter row of the tables: +0.0303, better on 25)
+rose1_svc: best filter by training score after the joint search: vesselness, test Dice 0.7346 +- 0.0480, clDice 0.614, predicted fraction 0.169; best filter row of the tables: vesselness 0.7227
+    sim__kreitner__rose1_svc__unet__s0         minus the filter: -0.0635 +- 0.0370, better on 0 of 9   (against the filter row of the tables: -0.0515, better on 0)
+    sup__rose1_svc__unet__s0                   minus the filter: +0.0437 +- 0.0113, better on 9 of 9   (against the filter row of the tables: +0.0557, better on 9)
+octa500_3m: best filter by training score after the joint search: adaptive_threshold, test Dice 0.8133 +- 0.0296, clDice 0.829, predicted fraction 0.067; best filter row of the tables: adaptive_threshold 0.8003
+    sim__kreitner__octa500_3m__unet__s0        minus the filter: -0.0288 +- 0.0218, better on 8 of 50   (against the filter row of the tables: -0.0158, better on 13)
+    sim__kreitner__octa500_3m__frnet__s0       minus the filter: -0.0185 +- 0.0212, better on 9 of 50   (against the filter row of the tables: -0.0055, better on 19)
+    sim__kreitnerstroke__octa500_3m__unet__s0  minus the filter: +0.0169 +- 0.0180, better on 41 of 50   (against the filter row of the tables: +0.0299, better on 45)
+    sup__octa500_3m__unet__s0                  minus the filter: +0.0931 +- 0.0169, better on 50 of 50   (against the filter row of the tables: +0.1060, better on 50)

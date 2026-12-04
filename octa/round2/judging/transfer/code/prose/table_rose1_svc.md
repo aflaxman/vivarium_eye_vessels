@@ -1,0 +1,16 @@
+**Read against the bar** (a point or less is read as level). Above the best filter on the validation part
+([[f3(F('rose1_svc')['validation_part'])]]) by more than a point at their own thresholds: [[', '.join('`' + t + '`' for t in R2('rose1_svc') if (T('rose1_svc', t)['against'].get('filter_validation_part_own')) is not None and (T('rose1_svc', t)['against'].get('filter_validation_part_own')) > 0.01) or 'none']]; within a point of it: [[', '.join('`' + t + '`' for t in R2('rose1_svc') if (T('rose1_svc', t)['against'].get('filter_validation_part_own')) is not None and abs(T('rose1_svc', t)['against'].get('filter_validation_part_own')) <= 0.01) or 'none']];
+at the graders' fraction above by more than a point: [[', '.join('`' + t + '`' for t in R2('rose1_svc') if (T('rose1_svc', t)['against'].get('filter_validation_part_graders')) is not None and (T('rose1_svc', t)['against'].get('filter_validation_part_graders')) > 0.01) or 'none']]; within a point: [[', '.join('`' + t + '`' for t in R2('rose1_svc') if (T('rose1_svc', t)['against'].get('filter_validation_part_graders')) is not None and abs(T('rose1_svc', t)['against'].get('filter_validation_part_graders')) <= 0.01) or 'none']].
+Above the earlier simulator ([[f3(m('rose1_svc', 'kreitner', 'own'))]]) by more than a point at their own thresholds: [[', '.join('`' + t + '`' for t in R2('rose1_svc') if (T('rose1_svc', t)['against'].get('earlier_own')) is not None and (T('rose1_svc', t)['against'].get('earlier_own')) > 0.01) or 'none']];
+within a point: [[', '.join('`' + t + '`' for t in R2('rose1_svc') if (T('rose1_svc', t)['against'].get('earlier_own')) is not None and abs(T('rose1_svc', t)['against'].get('earlier_own')) <= 0.01) or 'none']]; at the graders' fraction ([[f3(m('rose1_svc', 'kreitner', 'graders'))]]) above by more than a point:
+[[', '.join('`' + t + '`' for t in R2('rose1_svc') if (T('rose1_svc', t)['against'].get('earlier_graders')) is not None and (T('rose1_svc', t)['against'].get('earlier_graders')) > 0.01) or 'none']]; within a point: [[', '.join('`' + t + '`' for t in R2('rose1_svc') if (T('rose1_svc', t)['against'].get('earlier_graders')) is not None and abs(T('rose1_svc', t)['against'].get('earlier_graders')) <= 0.01) or 'none']].
+Against the null set ([[f3(m('rose1_svc', 'nullcurves', 'own'))]] at its own thresholds, [[f3(m('rose1_svc', 'nullcurves', 'graders'))]] at
+the graders' fraction): [[pts(a_lo('rose1_svc', R2('rose1_svc'), 'null_own'))]] to
+[[pts(a_hi('rose1_svc', R2('rose1_svc'), 'null_own'))]] points at their own thresholds and
+[[pts(a_lo('rose1_svc', R2('rose1_svc'), 'null_graders'))]] to
+[[pts(a_hi('rose1_svc', R2('rose1_svc'), 'null_graders'))]] at the graders' fraction.
+The round 2 networks mark [[f3(lo('rose1_svc', SVC + ALL_SVC, 'marks_real'))]] to [[f3(hi('rose1_svc', SVC + ALL_SVC, 'marks_real'))]] of
+a real image where the graders mark [[f3(T('rose1_svc', 'kreitner')['graders_mark'])]], and
+[[f3(lo('rose1_svc', SVC + ALL_SVC, 'marks_own_pictures'))]] to [[f3(hi('rose1_svc', SVC + ALL_SVC, 'marks_own_pictures'))]] of their own
+pictures (their labels there: [[f3(lo('rose1_svc', SVC + ALL_SVC, 'label_on_own_pictures'))]] to
+[[f3(hi('rose1_svc', SVC + ALL_SVC, 'label_on_own_pictures'))]]).

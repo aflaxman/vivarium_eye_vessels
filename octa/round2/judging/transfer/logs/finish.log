@@ -1,0 +1,120 @@
+==== finish.sh started 2026-12-03 19:20:37 UTC; load 7.07 7.17 7.19; argument: --beside-the-queue ====
+--- check_records.py
+15 records of this task read: 0 faults; thresholds at an end of the grid: 0 []
+exit 0
+--- check_untouched.py
+  "gone": [],
+  "new": 0,
+  "new_not_of_this_task": []
+ },
+ "runs_dev": {
+  "before": 49,
+  "now": 64,
+  "gone": [],
+  "new": 15,
+  "new_not_of_this_task": []
+ },
+ "weights": {
+  "before": 41,
+  "now": 56,
+  "gone": [],
+  "new": 15,
+  "new_not_of_this_task": []
+ },
+ "records_of_this_task": {
+  "n": 15,
+  "not_development_or_with_a_test_image": []
+ },
+ "test_mode_records_of_this_task": []
+}
+UNTOUCHED but for what the harness writes by design
+exit 0
+--- report.py
+2026-12-03 19:20:47 UTC: results.json and results.md written; 15 of 54 trainings have a record, 15 read again
+exit 0
+--- deliver.py --check
+
+13 rows, 6 questions, 1 items not run, 16847 characters; fit to send
+exit 0
+--- the folder
+28M
+400K	code
+36K	log.md
+252K	logs
+14M	out
+412K	results.json
+60K	results.md
+13M	sheets
+==== finish.sh ended 2026-12-03 19:20:48 UTC ====
+==== finish.sh started 2026-12-03 22:00:55 UTC; load 6.44 7.55 8.13; argument: none ====
+--- check_records.py
+54 records of this task read: 0 faults; thresholds at an end of the grid: 4 ['dev__sim__r2_fitted_loss_dvc__rose1_dvc__unet__s0', 'dev__sim__r2_lobules_loss_dvc__rose1_dvc__unet__s0', 'dev__sim__r2_sprouts_loss_dvc__rose1_dvc__unet__s0', 'dev__sim__r2_units_loss_dvc__rose1_dvc__unet__s0']
+exit 0
+--- check_untouched.py
+  "gone": [],
+  "new": 0,
+  "new_not_of_this_task": []
+ },
+ "runs_dev": {
+  "before": 49,
+  "now": 103,
+  "gone": [],
+  "new": 54,
+  "new_not_of_this_task": []
+ },
+ "weights": {
+  "before": 41,
+  "now": 95,
+  "gone": [],
+  "new": 54,
+  "new_not_of_this_task": []
+ },
+ "records_of_this_task": {
+  "n": 54,
+  "not_development_or_with_a_test_image": []
+ },
+ "test_mode_records_of_this_task": []
+}
+UNTOUCHED but for what the harness writes by design
+exit 0
+--- the harness: fill_protocol.py
+protocol.md filled; 643 values
+exit 0
+--- the harness: check_protocol.py
+ok   OCTA-500: 'about one point up to k = 5 and nothing at k = 20'
+ok   ROSE-1 superficial: Dice lower in every draw from k = 5 on, not at k = 1 and 2
+ok   ROSE-1 superficial: the centre-line scores
+ok   deep complex: the from-scratch runs that did not converge
+ok   ... the same count in section 11
+ok   deep complex: the pre-trained runs
+ok   ... 'every run converges': none marks more than twice the labelled fraction
+ok   the two extra runs: 3,000 steps from scratch, 1,500 from the pre-trained weights, thresholds at 0.95
+ok   problem 6: the threshold is 0.05 exactly for the one-region draws whose region is the first (foveal) one of its scan
+ok   problem 3: the network of the earlier simulator marks more of the zone and scores higher in zone than the planned reference
+ok   problem 10: the saved weights all come from runs on simulated images alone
+139 checks passed, 0 failed (facts about the data not checked: --data)
+exit 0
+--- report.py
+2026-12-03 22:01:21 UTC: results.json and results.md written; 54 of 54 trainings have a record, 54 read again
+exit 0
+--- deliver.py --check
+
+29 rows, 6 questions, 9 items not run, 48597 characters; NOT fit to send: an answer is still marked as interim
+exit 1
+--- the folder
+40M
+468K	code
+56K	log.md
+928K	logs
+23M	out
+1.2M	results.json
+112K	results.md
+15M	sheets
+==== finish.sh ended 2026-12-03 22:01:22 UTC ====
+==== the harness's check once more before delivery, 2026-12-03 22:06:55 UTC ====
+ok   problem 6: the threshold is 0.05 exactly for the one-region draws whose region is the first (foveal) one of its scan
+ok   problem 3: the network of the earlier simulator marks more of the zone and scores higher in zone than the planned reference
+ok   problem 10: the saved weights all come from runs on simulated images alone
+139 checks passed, 0 failed (facts about the data not checked: --data)
+exit 0
+==== ended 22:07:00 UTC ====

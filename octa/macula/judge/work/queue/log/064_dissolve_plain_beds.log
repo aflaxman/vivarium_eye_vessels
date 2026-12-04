@@ -1,0 +1,33 @@
+{"seed": 6001, "centre": [0.0, 0.0], "side": 3.0, "seconds_make": 30.6, "peak_memory_mb": 434.5, "pieces": 147488}
+21:31:04 dissolveplain_6001: eye 6001, 147488 pieces (5866 drawn), field 3 mm about (0.0, 0.0)
+21:31:04 pictures of angiovue_3mm: forms VL, seeds (1, 2)
+21:32:34    angiovue_3mm VL seed 1: acquired in 24 s, measured in 4 s
+21:33:00    angiovue_3mm VL seed 2: acquired in 21 s, measured in 5 s
+21:33:02 network: 2 s
+21:33:17 flow: 15 s
+21:33:17 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/dissolveplain_6001.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/dissolveplain_6001.md (134 s, peak 1108 MB)
+{"seed": 6103, "centre": [0.0, 0.0], "side": 3.0, "seconds_make": 25.3, "peak_memory_mb": 359.3, "pieces": 113555}
+21:33:47 dissolveplain_6103: eye 6103, 113555 pieces (5387 drawn), field 3 mm about (0.0, 0.0)
+21:33:47 pictures of angiovue_3mm: forms VL, seeds (1, 2)
+21:34:57    angiovue_3mm VL seed 1: acquired in 23 s, measured in 5 s
+21:35:20    angiovue_3mm VL seed 2: acquired in 19 s, measured in 4 s
+21:35:20 network: 1 s
+21:35:30 flow: 10 s
+21:35:30 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/dissolveplain_6103.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/dissolveplain_6103.md (103 s, peak 1057 MB)
+dissolveplain_6001 done
+dissolveplain_6103 done
+21:35:39 spec_6103__two: eye 6103, 118080 pieces (10054 drawn), field 3 mm about (0.0, 0.0)
+21:35:39 pictures of angiovue_3mm: forms VL, seeds (1, 2)
+21:36:43    angiovue_3mm VL seed 1: acquired in 18 s, measured in 3 s
+21:37:05    angiovue_3mm VL seed 2: acquired in 18 s, measured in 4 s
+21:37:05 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/spec_6103__two.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/spec_6103__two.md (87 s, peak 1083 MB)
+21:37:08 dissolve_6103__two: eye 6103, 124107 pieces (5387 drawn), field 3 mm about (0.0, 0.0)
+21:37:08 pictures of angiovue_3mm: forms VL, seeds (1, 2)
+21:38:13    angiovue_3mm VL seed 1: acquired in 19 s, measured in 4 s
+21:38:35    angiovue_3mm VL seed 2: acquired in 18 s, measured in 4 s
+21:38:35 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/dissolve_6103__two.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/dissolve_6103__two.md (88 s, peak 1072 MB)
+21:38:36 branches_6103__two: eye 6103, 123382 pieces (10434 drawn), field 3 mm about (0.0, 0.0)
+21:38:36 pictures of angiovue_3mm: forms VL, seeds (1, 2)
+21:39:41    angiovue_3mm VL seed 1: acquired in 21 s, measured in 4 s
+21:40:08    angiovue_3mm VL seed 2: acquired in 22 s, measured in 5 s
+21:40:08 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/branches_6103__two.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/branches_6103__two.md (92 s, peak 1073 MB)

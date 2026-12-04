@@ -1,0 +1,258 @@
+{
+ "checks": [
+  {
+   "check": "human law at FQB 0.5, equal lumens",
+   "got": 0.5,
+   "want": 0.5,
+   "tolerance": 1e-12,
+   "ok": true
+  },
+  {
+   "check": "human law at FQB 0.2",
+   "got": 0.11528556351914261,
+   "want": 0.11528556351914261,
+   "tolerance": 1e-12,
+   "ok": true
+  },
+  {
+   "check": "human law is antisymmetric",
+   "got": 1.0,
+   "want": 1.0,
+   "tolerance": 1e-12,
+   "ok": true
+  },
+  {
+   "check": "rat law: no cells below X0 = 0.964 (1 - 0.3) / 6 = 0.112",
+   "got": 0.0,
+   "want": 0.0,
+   "tolerance": 0.0,
+   "ok": true
+  },
+  {
+   "check": "rat law: cells just above X0",
+   "got": 1.0,
+   "want": 1.0,
+   "tolerance": 0.0,
+   "ok": true
+  },
+  {
+   "check": "rat refit: threshold 0.09 (1 - 0.3) / 6 = 0.0105",
+   "got": 2.0,
+   "want": 2.0,
+   "tolerance": 0.0,
+   "ok": true
+  },
+  {
+   "check": "rat law is antisymmetric",
+   "got": 0.9999999999999998,
+   "want": 1.0,
+   "tolerance": 1e-12,
+   "ok": true
+  },
+  {
+   "check": "Fahraeus ratio at 6.5 um and HD 0.36 (worked by hand: 0.7157)",
+   "got": 0.715800054948351,
+   "want": 0.715800054948351,
+   "tolerance": 1e-12,
+   "ok": true
+  },
+  {
+   "check": "symmetric fork, human: spread of the haematocrit",
+   "got": 5.551115123125783e-17,
+   "want": 0.0,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "symmetric fork, rat: spread of the haematocrit",
+   "got": 5.551115123125783e-17,
+   "want": 0.0,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "one haematocrit gives the given flows again (largest relative difference)",
+   "got": 1.423015351387244e-14,
+   "want": 0.0,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "uneven fork, human: share of the cells in the long daughter against the law at its share of the blood (0.198)",
+   "got": 0.11385873801051158,
+   "want": 0.1138587380105116,
+   "tolerance": 2e-06,
+   "ok": true
+  },
+  {
+   "check": "uneven fork, human: cells conserved at the fork",
+   "got": 0.9999999999999998,
+   "want": 1.0,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "uneven fork, human: blood conserved at the fork",
+   "got": 0.9999999999999998,
+   "want": 1.0,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "uneven fork, human: the daughter with less blood has the lower haematocrit",
+   "got": 1.0,
+   "want": 1.0,
+   "tolerance": 0.0,
+   "ok": true
+  },
+  {
+   "check": "uneven fork, human: the flow is the same on all pieces of a vessel",
+   "got": 0.0,
+   "want": 0.0,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "uneven fork, rat: share of the cells in the long daughter against the law at its share of the blood (0.261)",
+   "got": 0.10130110344226655,
+   "want": 0.10130110344226669,
+   "tolerance": 2e-06,
+   "ok": true
+  },
+  {
+   "check": "uneven fork, rat: cells conserved at the fork",
+   "got": 1.0,
+   "want": 1.0,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "uneven fork, rat: blood conserved at the fork",
+   "got": 1.0,
+   "want": 1.0,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "uneven fork, rat: the daughter with less blood has the lower haematocrit",
+   "got": 1.0,
+   "want": 1.0,
+   "tolerance": 0.0,
+   "ok": true
+  },
+  {
+   "check": "uneven fork, rat: the flow is the same on all pieces of a vessel",
+   "got": 0.0,
+   "want": 0.0,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "uneven fork, rat_refit: share of the cells in the long daughter against the law at its share of the blood (0.211)",
+   "got": 0.11129709174100341,
+   "want": 0.11129709174100352,
+   "tolerance": 2e-06,
+   "ok": true
+  },
+  {
+   "check": "uneven fork, rat_refit: cells conserved at the fork",
+   "got": 1.0,
+   "want": 1.0,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "uneven fork, rat_refit: blood conserved at the fork",
+   "got": 1.0,
+   "want": 1.0,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "uneven fork, rat_refit: the daughter with less blood has the lower haematocrit",
+   "got": 1.0,
+   "want": 1.0,
+   "tolerance": 0.0,
+   "ok": true
+  },
+  {
+   "check": "uneven fork, rat_refit: the flow is the same on all pieces of a vessel",
+   "got": 0.0,
+   "want": 0.0,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "skimming, rat law: share of the blood in the long daughter is below X0",
+   "got": 1.0,
+   "want": 1.0,
+   "tolerance": 0.0,
+   "ok": true
+  },
+  {
+   "check": "skimming, rat law: its haematocrit",
+   "got": 0.0,
+   "want": 0.0,
+   "tolerance": 0.0,
+   "ok": true
+  },
+  {
+   "check": "skimming, rat law: the short daughter takes all cells",
+   "got": 1.0,
+   "want": 1.0,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "skimming, human law: the long daughter keeps cells",
+   "got": 1.0,
+   "want": 1.0,
+   "tolerance": 0.0,
+   "ok": true
+  },
+  {
+   "check": "ladder, human law: every rung carries less than a tenth of the feeding flow",
+   "got": 1.0,
+   "want": 1.0,
+   "tolerance": 0.0,
+   "ok": true
+  },
+  {
+   "check": "ladder, human law: every rung has a lower haematocrit than the rails",
+   "got": 1.0,
+   "want": 1.0,
+   "tolerance": 0.0,
+   "ok": true
+  },
+  {
+   "check": "ladder, human law: cells conserved at every inner node (largest imbalance over the cells that pass)",
+   "got": 6.640493917554221e-15,
+   "want": 0.0,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "check": "ladder, rat law: rungs without cells are at least as many as under the human law",
+   "got": 1.0,
+   "want": 1.0,
+   "tolerance": 0.0,
+   "ok": true
+  },
+  {
+   "check": "ladder, rat law: cells conserved at every inner node",
+   "got": 7.91035915952153e-15,
+   "want": 0.0,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "check": "ladder: all cells that enter leave (rat law)",
+   "got": 0.9999999999999949,
+   "want": 1.0,
+   "tolerance": 1e-07,
+   "ok": true
+  }
+ ],
+ "passed": 36,
+ "of": 36
+}

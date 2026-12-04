@@ -1,0 +1,210 @@
+{
+ "seed101": {
+  "within 1.5 mm": {
+   "vessel_px_unchanged": 860,
+   "vessel_px_variant": 945,
+   "differ_px": 850,
+   "differ_share": 0.9883720930232558
+  },
+  "1.5 to 2.4 mm": {
+   "vessel_px_unchanged": 2376,
+   "vessel_px_variant": 2015,
+   "differ_px": 1726,
+   "differ_share": 0.7264309764309764
+  },
+  "2.4 to 4 mm": {
+   "vessel_px_unchanged": 9514,
+   "vessel_px_variant": 9335,
+   "differ_px": 3784,
+   "differ_share": 0.39772966155139794
+  },
+  "beyond 4 mm": {
+   "vessel_px_unchanged": 36362,
+   "vessel_px_variant": 36297,
+   "differ_px": 16146,
+   "differ_share": 0.4440349815741708
+  }
+ },
+ "seed102": {
+  "within 1.5 mm": {
+   "vessel_px_unchanged": 799,
+   "vessel_px_variant": 831,
+   "differ_px": 600,
+   "differ_share": 0.7509386733416771
+  },
+  "1.5 to 2.4 mm": {
+   "vessel_px_unchanged": 2345,
+   "vessel_px_variant": 2422,
+   "differ_px": 1399,
+   "differ_share": 0.5965884861407249
+  },
+  "2.4 to 4 mm": {
+   "vessel_px_unchanged": 10478,
+   "vessel_px_variant": 9903,
+   "differ_px": 2097,
+   "differ_share": 0.20013361328497806
+  },
+  "beyond 4 mm": {
+   "vessel_px_unchanged": 37591,
+   "vessel_px_variant": 37635,
+   "differ_px": 5631,
+   "differ_share": 0.14979649384161103
+  }
+ },
+ "seed103": {
+  "within 1.5 mm": {
+   "vessel_px_unchanged": 348,
+   "vessel_px_variant": 361,
+   "differ_px": 436,
+   "differ_share": 1.2528735632183907
+  },
+  "1.5 to 2.4 mm": {
+   "vessel_px_unchanged": 1349,
+   "vessel_px_variant": 1267,
+   "differ_px": 872,
+   "differ_share": 0.6464047442550037
+  },
+  "2.4 to 4 mm": {
+   "vessel_px_unchanged": 7561,
+   "vessel_px_variant": 7435,
+   "differ_px": 2390,
+   "differ_share": 0.3160957545298241
+  },
+  "beyond 4 mm": {
+   "vessel_px_unchanged": 28353,
+   "vessel_px_variant": 28163,
+   "differ_px": 11081,
+   "differ_share": 0.39082284061651323
+  }
+ },
+ "seed104": {
+  "within 1.5 mm": {
+   "vessel_px_unchanged": 918,
+   "vessel_px_variant": 742,
+   "differ_px": 1068,
+   "differ_share": 1.1633986928104576
+  },
+  "1.5 to 2.4 mm": {
+   "vessel_px_unchanged": 2444,
+   "vessel_px_variant": 2098,
+   "differ_px": 1910,
+   "differ_share": 0.7815057283142389
+  },
+  "2.4 to 4 mm": {
+   "vessel_px_unchanged": 8700,
+   "vessel_px_variant": 8566,
+   "differ_px": 2660,
+   "differ_share": 0.3057471264367816
+  },
+  "beyond 4 mm": {
+   "vessel_px_unchanged": 36670,
+   "vessel_px_variant": 37346,
+   "differ_px": 14150,
+   "differ_share": 0.38587401145350425
+  }
+ },
+ "seed105": {
+  "within 1.5 mm": {
+   "vessel_px_unchanged": 624,
+   "vessel_px_variant": 665,
+   "differ_px": 795,
+   "differ_share": 1.2740384615384615
+  },
+  "1.5 to 2.4 mm": {
+   "vessel_px_unchanged": 2281,
+   "vessel_px_variant": 2082,
+   "differ_px": 1685,
+   "differ_share": 0.7387110916264796
+  },
+  "2.4 to 4 mm": {
+   "vessel_px_unchanged": 7502,
+   "vessel_px_variant": 8187,
+   "differ_px": 2951,
+   "differ_share": 0.39336177019461477
+  },
+  "beyond 4 mm": {
+   "vessel_px_unchanged": 35955,
+   "vessel_px_variant": 35450,
+   "differ_px": 9715,
+   "differ_share": 0.2701988596857183
+  }
+ },
+ "seed106": {
+  "within 1.5 mm": {
+   "vessel_px_unchanged": 603,
+   "vessel_px_variant": 660,
+   "differ_px": 751,
+   "differ_share": 1.2454394693200663
+  },
+  "1.5 to 2.4 mm": {
+   "vessel_px_unchanged": 2241,
+   "vessel_px_variant": 1802,
+   "differ_px": 1678,
+   "differ_share": 0.7487728692547969
+  },
+  "2.4 to 4 mm": {
+   "vessel_px_unchanged": 7097,
+   "vessel_px_variant": 7309,
+   "differ_px": 2188,
+   "differ_share": 0.3082992813865013
+  },
+  "beyond 4 mm": {
+   "vessel_px_unchanged": 33562,
+   "vessel_px_variant": 33364,
+   "differ_px": 11123,
+   "differ_share": 0.33141648292711995
+  }
+ },
+ "seed107": {
+  "within 1.5 mm": {
+   "vessel_px_unchanged": 1038,
+   "vessel_px_variant": 969,
+   "differ_px": 981,
+   "differ_share": 0.9450867052023122
+  },
+  "1.5 to 2.4 mm": {
+   "vessel_px_unchanged": 2739,
+   "vessel_px_variant": 2511,
+   "differ_px": 1848,
+   "differ_share": 0.6746987951807228
+  },
+  "2.4 to 4 mm": {
+   "vessel_px_unchanged": 11383,
+   "vessel_px_variant": 11309,
+   "differ_px": 5370,
+   "differ_share": 0.4717561275586401
+  },
+  "beyond 4 mm": {
+   "vessel_px_unchanged": 40097,
+   "vessel_px_variant": 40051,
+   "differ_px": 18188,
+   "differ_share": 0.4536000199516173
+  }
+ },
+ "seed108": {
+  "within 1.5 mm": {
+   "vessel_px_unchanged": 807,
+   "vessel_px_variant": 781,
+   "differ_px": 927,
+   "differ_share": 1.1486988847583643
+  },
+  "1.5 to 2.4 mm": {
+   "vessel_px_unchanged": 2613,
+   "vessel_px_variant": 2426,
+   "differ_px": 2361,
+   "differ_share": 0.9035591274397244
+  },
+  "2.4 to 4 mm": {
+   "vessel_px_unchanged": 7714,
+   "vessel_px_variant": 7504,
+   "differ_px": 4242,
+   "differ_share": 0.5499092558983666
+  },
+  "beyond 4 mm": {
+   "vessel_px_unchanged": 36819,
+   "vessel_px_variant": 37515,
+   "differ_px": 14650,
+   "differ_share": 0.39789239251473424
+  }
+ }
+}

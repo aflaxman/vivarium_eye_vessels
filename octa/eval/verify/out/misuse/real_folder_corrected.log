@@ -1,0 +1,29 @@
+=== real folder, corrected code: --set simsets/null_curves --tag kreitner --check-only
+evaluate_simulated.py: error: --tag: the tag 'kreitner' is taken: the record sim__kreitner__giarratano__unet__s0 was made from /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/simsets/kreitner2024, and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/simsets/null_curves is another set. A tag names one set, an
+[exit 2]
+=== --set simsets/kreitner2024 --tag kreitner --check-only
+  octa500_3m: label policy large
+  mode: TEST (real test parts; records in runs/); seeds [0]; 2000 steps per training
+[exit 0]
+=== --set simsets/kreitner2024_strokes --tag kreitnerstroke --nets unet --check-only
+  mode: TEST (real test parts; records in runs/); seeds [0]; 2000 steps per training
+[exit 0]
+=== the colleague's last call: --set simsets/null_curves --tag nullcurves --nets unet --dev --seeds 0,1 --tests giarratano,octa500_3m
+06:26:04 dev__sim__nullcurves__giarratano__unet__s0: has a record (written 2026-12-03 04:31:31); not run again
+06:26:04 dev__sim__nullcurves__giarratano__unet__s1: has a record (written 2026-12-03 04:38:39); not run again
+06:26:04 dev__sim__nullcurves__octa500_3m__unet__s0: has a record (written 2026-12-03 04:32:12); not run again
+06:26:04 dev__sim__nullcurves__octa500_3m__unet__s1: has a record (written 2026-12-03 04:46:21); not run again
+ * unet: NULL SET 'nullcurves' (no anatomy) only, no real label           0.836 +- 0.004 [0.036] | 0.843 +- 0.004 [0.016] | 0.821 +- 0.005 [0.061]  [2000 steps, seeds 0, 1, 2]
+   unet, NULL SET 'nullcurves' (no anatomy) minus earlier simulator, same images: -0.002 +- 0.016 (better on 15 of 30)
+   unet, NULL SET 'nullcurves' (no anatomy) minus best filter (multi-scale vesselness; optimistic on the training part), same images: -0.025 +- 0.012 (better on 0 of 30)
+ * unet: NULL SET 'nullcurves' (no anatomy) only, no real label           0.521 +- 0.016 [0.050] | 0.523 +- 0.017 [0.045] | 0.508 +- 0.012 [0.078]  [2000 steps, seeds 0, 1]
+   unet, NULL SET 'nullcurves' (no anatomy) minus earlier simulator, same images: -0.167 +- 0.046 (better on 0 of 30)
+   unet, NULL SET 'nullcurves' (no anatomy) minus best filter (multi-scale vesselness; optimistic on the training part), same images: -0.219 +- 0.033 (better on 0 of 30)
+ * unet: NULL SET 'nullcurves' (no anatomy) only, no real label                   0.190 +- 0.061 |         0.192 +- 0.066 |         0.177 +- 0.030  [2000 steps, seeds 0]
+   unet, NULL SET 'nullcurves' (no anatomy) minus earlier simulator, same images: +0.022 +- 0.021 (better on 25 of 30)
+   unet, NULL SET 'nullcurves' (no anatomy) minus best filter (multi-scale vesselness; optimistic on the training part), same images: -0.177 +- 0.074 (better on 0 of 30)
+ * unet: NULL SET 'nullcurves' (no anatomy) only, no real label           0.611 +- 0.012 [0.060] | 0.612 +- 0.013 [0.060] | 0.600 +- 0.011 [0.068]  [2000 steps, seeds 0, 1, 2]
+   unet, NULL SET 'nullcurves' (no anatomy) minus earlier simulator, same images: -0.179 +- 0.055 (better on 0 of 150)
+   unet, NULL SET 'nullcurves' (no anatomy) minus best filter (adaptive threshold; optimistic on the training part), same images: -0.201 +- 0.056 (better on 0 of 150)
+[exit 0]
+=== run_all.py with every stage of the plan (nothing to do but the four runs that were never made? only listed: budget 0)

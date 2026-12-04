@@ -1,0 +1,130 @@
+other files in the tiles folder: []
+the same for every tile?
+   file_bytes       ['370455']
+   width            ['608']
+   height           ['608']
+   mode             ['L']
+   bit_depth        ['8']
+   colour_type      ['0']
+   chunks           ['IDAT+IEND+IHDR']
+   png_info_keys    ['[]']
+
+mean (SD) by group; AUC real against simulated designs, and against the stand-in
+-- compressed_bytes_if_png9
+   Topcon superficial  real 342497.250 (1536.015)  designs 303276.167 (6339.791)  stand-in 307933.500 (2821.500)  AUC 1.00 / 1.00  <-- separates
+   Topcon deep         real 338671.250 (1868.395)  designs 282638.667 (6938.188)  stand-in 275617.000 (856.000)  AUC 1.00 / 1.00  <-- separates
+   Zeiss superficial   real 309592.375 (4659.577)  designs 284348.333 (1789.053)  stand-in 287744.500 (261.500)  AUC 1.00 / 1.00  <-- separates
+   Zeiss deep          real 268932.625 (6560.552)  designs 268147.500 (3154.978)  stand-in 265892.500 (575.500)  AUC 0.44 / 0.69
+   all all             real 314923.375 (29742.442)  designs 284602.667 (13461.799)  stand-in 284296.875 (15761.746)  AUC 0.77 / 0.78
+-- mean
+   Topcon superficial  real    73.509 (  2.862)  designs    46.633 (  3.803)  stand-in    49.400 (  2.747)  AUC 1.00 / 1.00  <-- separates
+   Topcon deep         real    82.018 (  3.290)  designs    35.051 (  2.719)  stand-in    36.371 (  0.046)  AUC 1.00 / 1.00  <-- separates
+   Zeiss superficial   real    55.401 (  2.622)  designs    37.121 (  1.848)  stand-in    38.743 (  1.255)  AUC 1.00 / 1.00  <-- separates
+   Zeiss deep          real    29.688 (  2.227)  designs    27.618 (  1.135)  stand-in    28.089 (  0.138)  AUC 0.77 / 0.81
+   all all             real    60.154 ( 20.236)  designs    36.606 (  7.255)  stand-in    38.151 (  7.753)  AUC 0.80 / 0.80
+-- median
+   Topcon superficial  real    63.250 (  3.382)  designs    28.167 (  1.951)  stand-in    32.500 (  0.500)  AUC 1.00 / 1.00  <-- separates
+   Topcon deep         real    72.500 (  4.359)  designs    28.667 (  1.886)  stand-in    35.500 (  0.500)  AUC 1.00 / 1.00  <-- separates
+   Zeiss superficial   real    42.750 (  3.455)  designs    22.833 (  0.687)  stand-in    24.500 (  0.500)  AUC 1.00 / 1.00  <-- separates
+   Zeiss deep          real    20.000 (  2.598)  designs    21.500 (  0.500)  stand-in    25.000 (  0.000)  AUC 0.19 / 0.12
+   all all             real    49.625 ( 20.512)  designs    25.292 (  3.470)  stand-in    29.375 (  4.768)  AUC 0.77 / 0.77
+-- sd
+   Topcon superficial  real    51.654 (  1.094)  designs    49.133 (  4.411)  stand-in    50.011 (  3.856)  AUC 0.60 / 0.50
+   Topcon deep         real    46.273 (  1.137)  designs    26.627 (  2.688)  stand-in    19.645 (  0.154)  AUC 1.00 / 1.00  <-- separates
+   Zeiss superficial   real    52.901 (  2.276)  designs    43.588 (  3.490)  stand-in    45.085 (  3.045)  AUC 1.00 / 1.00  <-- separates
+   Zeiss deep          real    30.692 (  1.872)  designs    24.768 (  2.191)  stand-in    20.227 (  0.055)  AUC 0.96 / 1.00
+   all all             real    45.380 (  8.995)  designs    36.029 ( 11.042)  stand-in    33.742 ( 14.132)  AUC 0.77 / 0.75
+-- p1
+   Topcon superficial  real     1.750 (  0.829)  designs     1.000 (  0.000)  stand-in     1.000 (  0.000)  AUC 0.75 / 0.75
+   Topcon deep         real    14.000 (  2.915)  designs     0.500 (  0.500)  stand-in     1.000 (  0.000)  AUC 1.00 / 1.00  <-- separates
+   Zeiss superficial   real     0.000 (  0.000)  designs     0.000 (  0.000)  stand-in     0.000 (  0.000)  AUC 0.50 / 0.50
+   Zeiss deep          real     0.000 (  0.000)  designs     0.000 (  0.000)  stand-in     0.000 (  0.000)  AUC 0.50 / 0.50
+   all all             real     3.938 (  6.046)  designs     0.375 (  0.484)  stand-in     0.500 (  0.500)  AUC 0.63 / 0.59
+-- p99
+   Topcon superficial  real   235.625 (  2.955)  designs   219.000 ( 10.770)  stand-in   226.500 (  7.500)  AUC 0.99 / 0.84  <-- separates
+   Topcon deep         real   206.421 (  3.427)  designs   119.167 ( 12.294)  stand-in    84.000 (  0.000)  AUC 1.00 / 1.00  <-- separates
+   Zeiss superficial   real   220.000 (  9.165)  designs   205.667 ( 10.719)  stand-in   213.500 ( 10.500)  AUC 0.80 / 0.66
+   Zeiss deep          real   126.625 (  6.102)  designs   114.500 (  9.376)  stand-in    87.000 (  0.000)  AUC 0.86 / 1.00
+   all all             real   197.168 ( 42.438)  designs   164.583 ( 49.219)  stand-in   152.750 ( 67.723)  AUC 0.72 / 0.70
+-- zero_share
+   Topcon superficial  real     0.006 (  0.001)  designs     0.007 (  0.001)  stand-in     0.006 (  0.000)  AUC 0.29 / 0.41
+   Topcon deep         real     0.000 (  0.000)  designs     0.010 (  0.001)  stand-in     0.006 (  0.000)  AUC 0.00 / 0.00  <-- separates
+   Zeiss superficial   real     0.131 (  0.020)  designs     0.071 (  0.015)  stand-in     0.071 (  0.012)  AUC 0.98 / 1.00
+   Zeiss deep          real     0.140 (  0.027)  designs     0.059 (  0.009)  stand-in     0.045 (  0.000)  AUC 1.00 / 1.00  <-- separates
+   all all             real     0.069 (  0.069)  designs     0.037 (  0.030)  stand-in     0.032 (  0.028)  AUC 0.52 / 0.56
+-- saturated_share
+   Topcon superficial  real     0.001 (  0.000)  designs     0.001 (  0.000)  stand-in     0.001 (  0.000)  AUC 0.56 / 0.44
+   Topcon deep         real     0.000 (  0.000)  designs     0.000 (  0.000)  stand-in     0.000 (  0.000)  AUC 1.00 / 1.00  <-- separates
+   Zeiss superficial   real     0.001 (  0.001)  designs     0.001 (  0.000)  stand-in     0.002 (  0.001)  AUC 0.27 / 0.25
+   Zeiss deep          real     0.000 (  0.000)  designs     0.000 (  0.000)  stand-in     0.000 (  0.000)  AUC 0.47 / 0.56
+   all all             real     0.000 (  0.001)  designs     0.001 (  0.001)  stand-in     0.001 (  0.001)  AUC 0.53 / 0.52
+-- empty_levels
+   Topcon superficial  real     0.000 (  0.000)  designs     0.000 (  0.000)  stand-in     0.000 (  0.000)  AUC 0.50 / 0.50
+   Topcon deep         real     0.125 (  0.331)  designs    20.667 (  7.972)  stand-in    10.000 (  9.000)  AUC 0.00 / 0.03  <-- separates
+   Zeiss superficial   real     0.000 (  0.000)  designs     0.000 (  0.000)  stand-in     0.000 (  0.000)  AUC 0.50 / 0.50
+   Zeiss deep          real    20.000 ( 11.402)  designs    12.667 (  4.308)  stand-in    35.500 ( 14.500)  AUC 0.75 / 0.12
+   all all             real     5.031 ( 10.355)  designs     8.333 (  9.898)  stand-in    11.375 ( 16.837)  AUC 0.39 / 0.38
+-- frame_over_inside
+   Topcon superficial  real     1.018 (  0.036)  designs     1.031 (  0.017)  stand-in     1.038 (  0.016)  AUC 0.46 / 0.38
+   Topcon deep         real     1.002 (  0.023)  designs     0.983 (  0.028)  stand-in     1.014 (  0.010)  AUC 0.67 / 0.38
+   Zeiss superficial   real     1.014 (  0.042)  designs     0.941 (  0.038)  stand-in     0.954 (  0.026)  AUC 0.92 / 0.88
+   Zeiss deep          real     0.998 (  0.042)  designs     0.953 (  0.032)  stand-in     0.961 (  0.059)  AUC 0.79 / 0.69
+   all all             real     1.008 (  0.038)  designs     0.977 (  0.046)  stand-in     0.992 (  0.049)  AUC 0.69 / 0.57
+-- fine_power_share
+   Topcon superficial  real     0.283 (  0.034)  designs     0.149 (  0.022)  stand-in     0.148 (  0.021)  AUC 1.00 / 1.00  <-- separates
+   Topcon deep         real     0.430 (  0.046)  designs     0.269 (  0.031)  stand-in     0.390 (  0.003)  AUC 1.00 / 0.75  <-- separates
+   Zeiss superficial   real     0.289 (  0.028)  designs     0.170 (  0.022)  stand-in     0.165 (  0.018)  AUC 1.00 / 1.00  <-- separates
+   Zeiss deep          real     0.413 (  0.028)  designs     0.289 (  0.025)  stand-in     0.356 (  0.002)  AUC 1.00 / 1.00  <-- separates
+   all all             real     0.354 (  0.077)  designs     0.219 (  0.066)  stand-in     0.265 (  0.110)  AUC 0.89 / 0.72
+-- rows_over_columns
+   Topcon superficial  real     1.190 (  0.205)  designs     1.027 (  0.042)  stand-in     1.127 (  0.101)  AUC 0.73 / 0.50
+   Topcon deep         real     1.188 (  0.140)  designs     1.124 (  0.025)  stand-in     1.090 (  0.031)  AUC 0.71 / 0.81
+   Zeiss superficial   real     1.301 (  0.239)  designs     1.177 (  0.029)  stand-in     1.292 (  0.172)  AUC 0.73 / 0.62
+   Zeiss deep          real     1.695 (  0.213)  designs     1.185 (  0.041)  stand-in     1.192 (  0.016)  AUC 1.00 / 1.00  <-- separates
+   all all             real     1.343 (  0.291)  designs     1.128 (  0.072)  stand-in     1.175 (  0.127)  AUC 0.73 / 0.68
+-- q75_share_half_size
+   Topcon superficial  real     0.618 (  0.012)  designs     0.766 (  0.006)  stand-in     0.760 (  0.000)  AUC 0.00 / 0.00  <-- separates
+   Topcon deep         real     0.579 (  0.008)  designs     0.776 (  0.007)  stand-in     0.776 (  0.002)  AUC 0.00 / 0.00  <-- separates
+   Zeiss superficial   real     0.588 (  0.011)  designs     0.666 (  0.003)  stand-in     0.665 (  0.001)  AUC 0.00 / 0.00  <-- separates
+   Zeiss deep          real     0.633 (  0.010)  designs     0.677 (  0.002)  stand-in     0.679 (  0.002)  AUC 0.00 / 0.00  <-- separates
+   all all             real     0.604 (  0.024)  designs     0.721 (  0.050)  stand-in     0.720 (  0.049)  AUC 0.00 / 0.00  <-- separates
+-- zone_dx_mm
+   Topcon superficial  real    -0.046 (  0.032)  designs     0.015 (  0.033)  stand-in    -0.058 (  0.091)  AUC 0.10 / 0.50
+   Topcon deep         real    -0.050 (  0.032)  designs     0.005 (  0.051)  stand-in    -0.063 (  0.089)  AUC 0.21 / 0.50
+   Zeiss superficial   real     0.034 (  0.084)  designs    -0.040 (  0.004)  stand-in    -0.028 (  0.016)  AUC 0.75 / 0.69
+   Zeiss deep          real     0.026 (  0.099)  designs    -0.041 (  0.009)  stand-in    -0.034 (  0.019)  AUC 0.71 / 0.69
+   all all             real    -0.009 (  0.079)  designs    -0.015 (  0.040)  stand-in    -0.045 (  0.066)  AUC 0.48 / 0.57
+-- zone_dy_mm
+   Topcon superficial  real     0.010 (  0.111)  designs     0.094 (  0.032)  stand-in     0.024 (  0.091)  AUC 0.23 / 0.44
+   Topcon deep         real     0.005 (  0.123)  designs     0.084 (  0.021)  stand-in     0.016 (  0.095)  AUC 0.19 / 0.50
+   Zeiss superficial   real    -0.023 (  0.058)  designs    -0.019 (  0.019)  stand-in     0.014 (  0.060)  AUC 0.50 / 0.31
+   Zeiss deep          real    -0.029 (  0.054)  designs    -0.030 (  0.016)  stand-in     0.011 (  0.055)  AUC 0.50 / 0.31
+   all all             real    -0.009 (  0.093)  designs     0.032 (  0.061)  stand-in     0.016 (  0.078)  AUC 0.37 / 0.41
+-- zone_distance_mm
+   Topcon superficial  real     0.109 (  0.060)  designs     0.101 (  0.032)  stand-in     0.142 (  0.022)  AUC 0.50 / 0.19
+   Topcon deep         real     0.113 (  0.078)  designs     0.099 (  0.013)  stand-in     0.142 (  0.028)  AUC 0.42 / 0.25
+   Zeiss superficial   real     0.101 (  0.044)  designs     0.047 (  0.011)  stand-in     0.070 (  0.006)  AUC 0.88 / 0.81
+   Zeiss deep          real     0.110 (  0.044)  designs     0.051 (  0.016)  stand-in     0.068 (  0.000)  AUC 0.85 / 0.75
+   all all             real     0.108 (  0.058)  designs     0.075 (  0.032)  stand-in     0.105 (  0.041)  AUC 0.68 / 0.49
+
+mean grey by design, device and slab:
+    ('real', 'real', 'Topcon', 'deep') [78.4, 82.5, 78.0, 79.6, 85.0, 85.8, 86.9, 79.9]
+    ('real', 'real', 'Topcon', 'superficial') [75.3, 71.5, 68.7, 76.6, 77.7, 73.1, 70.8, 74.4]
+    ('real', 'real', 'Zeiss', 'deep') [34.5, 30.6, 29.4, 28.0, 28.6, 28.6, 31.1, 26.8]
+    ('real', 'real', 'Zeiss', 'superficial') [53.6, 59.0, 58.0, 55.0, 58.4, 51.0, 54.3, 54.0]
+    ('simulated', 'growth', 'Topcon', 'deep') [35.2, 31.1]
+    ('simulated', 'growth', 'Topcon', 'superficial') [41.2, 51.3]
+    ('simulated', 'growth', 'Zeiss', 'deep') [27.7, 26.0]
+    ('simulated', 'growth', 'Zeiss', 'superficial') [39.4, 34.7]
+    ('simulated', 'mesh', 'Topcon', 'deep') [33.4, 33.7]
+    ('simulated', 'mesh', 'Topcon', 'superficial') [42.9, 49.8]
+    ('simulated', 'mesh', 'Zeiss', 'deep') [26.9, 27.1]
+    ('simulated', 'mesh', 'Zeiss', 'superficial') [38.6, 35.1]
+    ('simulated', 'standin', 'Topcon', 'deep') [36.3, 36.4]
+    ('simulated', 'standin', 'Topcon', 'superficial') [46.7, 52.1]
+    ('simulated', 'standin', 'Zeiss', 'deep') [28.2, 28.0]
+    ('simulated', 'standin', 'Zeiss', 'superficial') [40.0, 37.5]
+    ('simulated', 'units', 'Topcon', 'deep') [39.0, 38.0]
+    ('simulated', 'units', 'Topcon', 'superficial') [45.0, 49.7]
+    ('simulated', 'units', 'Zeiss', 'deep') [29.3, 28.8]
+    ('simulated', 'units', 'Zeiss', 'superficial') [38.8, 36.1]

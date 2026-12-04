@@ -1,0 +1,332 @@
+{
+ "angiovue_3mm": {
+  "scenes": 4,
+  "bed_brightness (spokes.py, over V)": 0.332,
+  "bed_width_um": 17.4,
+  "bed persistence (mycount, over the 99th percentile)": 0.286,
+  "lumens": {
+   "10": {
+    "n": 32,
+    "found": 1.0,
+    "brightness over V (spokes.py)": 0.42,
+    "apparent width um (spokes.py)": 18.3,
+    "stands out": 0.28,
+    "spoke": 0.72,
+    "top over V, read at the known place": 0.49,
+    "full width at half height um, at the known place": 20.8,
+    "persistence over the 99th percentile (mycount)": 0.39,
+    "width um (mycount)": 24.1,
+    "artery / vein brightness": [
+     0.42,
+     0.42
+    ]
+   },
+   "12": {
+    "n": 32,
+    "found": 1.0,
+    "brightness over V (spokes.py)": 0.5,
+    "apparent width um (spokes.py)": 20.1,
+    "stands out": 0.78,
+    "spoke": 0.88,
+    "top over V, read at the known place": 0.55,
+    "full width at half height um, at the known place": 22.7,
+    "persistence over the 99th percentile (mycount)": 0.43,
+    "width um (mycount)": 24.3,
+    "artery / vein brightness": [
+     0.48,
+     0.51
+    ]
+   },
+   "15": {
+    "n": 32,
+    "found": 1.0,
+    "brightness over V (spokes.py)": 0.58,
+    "apparent width um (spokes.py)": 20.9,
+    "stands out": 0.97,
+    "spoke": 1.0,
+    "top over V, read at the known place": 0.64,
+    "full width at half height um, at the known place": 21.7,
+    "persistence over the 99th percentile (mycount)": 0.51,
+    "width um (mycount)": 22.2,
+    "artery / vein brightness": [
+     0.56,
+     0.62
+    ]
+   },
+   "20": {
+    "n": 32,
+    "found": 1.0,
+    "brightness over V (spokes.py)": 0.7,
+    "apparent width um (spokes.py)": 23.7,
+    "stands out": 1.0,
+    "spoke": 1.0,
+    "top over V, read at the known place": 0.77,
+    "full width at half height um, at the known place": 24.7,
+    "persistence over the 99th percentile (mycount)": 0.64,
+    "width um (mycount)": 25.2,
+    "artery / vein brightness": [
+     0.7,
+     0.7
+    ]
+   },
+   "25": {
+    "n": 32,
+    "found": 1.0,
+    "brightness over V (spokes.py)": 0.78,
+    "apparent width um (spokes.py)": 26.8,
+    "stands out": 1.0,
+    "spoke": 1.0,
+    "top over V, read at the known place": 0.86,
+    "full width at half height um, at the known place": 28.5,
+    "persistence over the 99th percentile (mycount)": 0.79,
+    "width um (mycount)": 29.1,
+    "artery / vein brightness": [
+     0.78,
+     0.79
+    ]
+   },
+   "30": {
+    "n": 32,
+    "found": 1.0,
+    "brightness over V (spokes.py)": 0.87,
+    "apparent width um (spokes.py)": 30.5,
+    "stands out": 1.0,
+    "spoke": 1.0,
+    "top over V, read at the known place": 0.93,
+    "full width at half height um, at the known place": 32.1,
+    "persistence over the 99th percentile (mycount)": 0.91,
+    "width um (mycount)": 32.2,
+    "artery / vein brightness": [
+     0.87,
+     0.87
+    ]
+   },
+   "40": {
+    "n": 32,
+    "found": 1.0,
+    "brightness over V (spokes.py)": 0.96,
+    "apparent width um (spokes.py)": 39.5,
+    "stands out": 1.0,
+    "spoke": 1.0,
+    "top over V, read at the known place": 1.0,
+    "full width at half height um, at the known place": 41.0,
+    "persistence over the 99th percentile (mycount)": 1.07,
+    "width um (mycount)": 41.3,
+    "artery / vein brightness": [
+     0.95,
+     0.98
+    ]
+   }
+  }
+ },
+ "triton_3mm": {
+  "scenes": 4,
+  "bed_brightness (spokes.py, over V)": 0.339,
+  "bed_width_um": 17.0,
+  "bed persistence (mycount, over the 99th percentile)": 0.318,
+  "lumens": {
+   "10": {
+    "n": 32,
+    "found": 0.97,
+    "brightness over V (spokes.py)": 0.46,
+    "apparent width um (spokes.py)": 17.3,
+    "stands out": 0.34,
+    "spoke": 0.78,
+    "top over V, read at the known place": 0.52,
+    "full width at half height um, at the known place": 19.5,
+    "persistence over the 99th percentile (mycount)": 0.42,
+    "width um (mycount)": 24.5,
+    "artery / vein brightness": [
+     0.48,
+     0.45
+    ]
+   },
+   "12": {
+    "n": 32,
+    "found": 1.0,
+    "brightness over V (spokes.py)": 0.53,
+    "apparent width um (spokes.py)": 18.7,
+    "stands out": 0.81,
+    "spoke": 1.0,
+    "top over V, read at the known place": 0.61,
+    "full width at half height um, at the known place": 21.6,
+    "persistence over the 99th percentile (mycount)": 0.49,
+    "width um (mycount)": 24.1,
+    "artery / vein brightness": [
+     0.54,
+     0.52
+    ]
+   },
+   "15": {
+    "n": 32,
+    "found": 1.0,
+    "brightness over V (spokes.py)": 0.61,
+    "apparent width um (spokes.py)": 19.6,
+    "stands out": 1.0,
+    "spoke": 1.0,
+    "top over V, read at the known place": 0.66,
+    "full width at half height um, at the known place": 20.2,
+    "persistence over the 99th percentile (mycount)": 0.55,
+    "width um (mycount)": 21.2,
+    "artery / vein brightness": [
+     0.6,
+     0.64
+    ]
+   },
+   "20": {
+    "n": 32,
+    "found": 1.0,
+    "brightness over V (spokes.py)": 0.74,
+    "apparent width um (spokes.py)": 22.4,
+    "stands out": 1.0,
+    "spoke": 1.0,
+    "top over V, read at the known place": 0.78,
+    "full width at half height um, at the known place": 22.9,
+    "persistence over the 99th percentile (mycount)": 0.67,
+    "width um (mycount)": 23.7,
+    "artery / vein brightness": [
+     0.72,
+     0.76
+    ]
+   },
+   "25": {
+    "n": 32,
+    "found": 1.0,
+    "brightness over V (spokes.py)": 0.82,
+    "apparent width um (spokes.py)": 26.2,
+    "stands out": 1.0,
+    "spoke": 1.0,
+    "top over V, read at the known place": 0.87,
+    "full width at half height um, at the known place": 27.1,
+    "persistence over the 99th percentile (mycount)": 0.8,
+    "width um (mycount)": 27.5,
+    "artery / vein brightness": [
+     0.83,
+     0.81
+    ]
+   },
+   "30": {
+    "n": 32,
+    "found": 1.0,
+    "brightness over V (spokes.py)": 0.89,
+    "apparent width um (spokes.py)": 29.6,
+    "stands out": 1.0,
+    "spoke": 1.0,
+    "top over V, read at the known place": 0.93,
+    "full width at half height um, at the known place": 30.8,
+    "persistence over the 99th percentile (mycount)": 0.89,
+    "width um (mycount)": 31.0,
+    "artery / vein brightness": [
+     0.88,
+     0.89
+    ]
+   },
+   "40": {
+    "n": 32,
+    "found": 1.0,
+    "brightness over V (spokes.py)": 0.97,
+    "apparent width um (spokes.py)": 38.4,
+    "stands out": 1.0,
+    "spoke": 1.0,
+    "top over V, read at the known place": 0.99,
+    "full width at half height um, at the known place": 40.5,
+    "persistence over the 99th percentile (mycount)": 1.06,
+    "width um (mycount)": 40.0,
+    "artery / vein brightness": [
+     0.95,
+     0.97
+    ]
+   }
+  }
+ },
+ "the judging renderer (twigs/verify/work/synth_tables_a160.json)": {
+  "angiovue_3mm": {
+   "12": {
+    "brightness over V (spokes.py)": 0.56,
+    "apparent width um (spokes.py)": 19.6,
+    "stands out": 0.75,
+    "persistence (mycount)": 0.48
+   },
+   "15": {
+    "brightness over V (spokes.py)": 0.63,
+    "apparent width um (spokes.py)": 20.9,
+    "stands out": 1.0,
+    "persistence (mycount)": 0.56
+   },
+   "18": {
+    "brightness over V (spokes.py)": 0.71,
+    "apparent width um (spokes.py)": 23.2,
+    "stands out": 1.0,
+    "persistence (mycount)": 0.63
+   },
+   "20": {
+    "brightness over V (spokes.py)": 0.76,
+    "apparent width um (spokes.py)": 24.9,
+    "stands out": 1.0,
+    "persistence (mycount)": 0.7
+   },
+   "25": {
+    "brightness over V (spokes.py)": 0.83,
+    "apparent width um (spokes.py)": 27.4,
+    "stands out": 1.0,
+    "persistence (mycount)": 0.79
+   },
+   "30": {
+    "brightness over V (spokes.py)": 0.92,
+    "apparent width um (spokes.py)": 31.5,
+    "stands out": 1.0,
+    "persistence (mycount)": 0.89
+   },
+   "40": {
+    "brightness over V (spokes.py)": 0.99,
+    "apparent width um (spokes.py)": 40.2,
+    "stands out": 1.0,
+    "persistence (mycount)": 1.05
+   }
+  },
+  "triton_3mm": {
+   "12": {
+    "brightness over V (spokes.py)": 0.57,
+    "apparent width um (spokes.py)": 19.5,
+    "stands out": 0.9375,
+    "persistence (mycount)": 0.53
+   },
+   "15": {
+    "brightness over V (spokes.py)": 0.65,
+    "apparent width um (spokes.py)": 19.9,
+    "stands out": 1.0,
+    "persistence (mycount)": 0.56
+   },
+   "18": {
+    "brightness over V (spokes.py)": 0.71,
+    "apparent width um (spokes.py)": 21.1,
+    "stands out": 1.0,
+    "persistence (mycount)": 0.65
+   },
+   "20": {
+    "brightness over V (spokes.py)": 0.77,
+    "apparent width um (spokes.py)": 22.4,
+    "stands out": 1.0,
+    "persistence (mycount)": 0.7
+   },
+   "25": {
+    "brightness over V (spokes.py)": 0.84,
+    "apparent width um (spokes.py)": 26.4,
+    "stands out": 1.0,
+    "persistence (mycount)": 0.8
+   },
+   "30": {
+    "brightness over V (spokes.py)": 0.91,
+    "apparent width um (spokes.py)": 29.7,
+    "stands out": 1.0,
+    "persistence (mycount)": 0.94
+   },
+   "40": {
+    "brightness over V (spokes.py)": 0.97,
+    "apparent width um (spokes.py)": 39.4,
+    "stands out": 1.0,
+    "persistence (mycount)": 1.04
+   }
+  }
+ }
+}

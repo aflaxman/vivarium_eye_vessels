@@ -1,0 +1,594 @@
+[
+ {
+  "test": "skeleton length of a straight bar 200 px long at 0 deg",
+  "measured": 198.0,
+  "expected": 200.0,
+  "tolerance": 17.0,
+  "unit": "px",
+  "pass": true
+ },
+ {
+  "test": "skeleton length of a straight bar 200 px long at 20 deg",
+  "measured": 216.16652224137047,
+  "expected": 200.0,
+  "tolerance": 17.0,
+  "unit": "px",
+  "pass": true
+ },
+ {
+  "test": "skeleton length of a straight bar 200 px long at 45 deg",
+  "measured": 200.8183258569795,
+  "expected": 200.0,
+  "tolerance": 17.0,
+  "unit": "px",
+  "pass": true
+ },
+ {
+  "test": "skeleton length of a straight bar 200 px long at 70 deg",
+  "measured": 216.58073580374355,
+  "expected": 200.0,
+  "tolerance": 17.0,
+  "unit": "px",
+  "pass": true
+ },
+ {
+  "test": "skeleton length of a circle of radius 80 px",
+  "measured": 528.2152954766495,
+  "expected": 502.6548245743669,
+  "tolerance": 40.21238596594935,
+  "unit": "px",
+  "pass": true
+ },
+ {
+  "test": "pieces of a skeleton with one junction",
+  "measured": 3.0,
+  "expected": 3.0,
+  "tolerance": 0.0,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "largest step between consecutive pixels of a traced piece",
+  "measured": 1.0,
+  "expected": 1.0,
+  "tolerance": 0.0,
+  "unit": "px",
+  "pass": true
+ },
+ {
+  "test": "plateau V of wide vessels (built 200, capillaries at 110, gamma noise CV 0.10)",
+  "measured": 199.0656064770353,
+  "expected": 200.0,
+  "tolerance": 6.0,
+  "unit": "grey",
+  "pass": true
+ },
+ {
+  "test": "10 to 90 % edge width of wide vessels (edge SD 6 um, with the stated interpolation blur)",
+  "measured": 19.189146525041533,
+  "expected": 18.523975006173757,
+  "tolerance": 2.5,
+  "unit": "um",
+  "pass": true
+ },
+ {
+  "test": "plateau from the mean profiles",
+  "measured": 200.3779317885252,
+  "expected": 200.0,
+  "tolerance": 6.0,
+  "unit": "grey",
+  "pass": true
+ },
+ {
+  "test": "width at half height of the narrowest wide pieces (55 um vessel)",
+  "measured": 52.25501618970743,
+  "expected": 55.0,
+  "tolerance": 4.0,
+  "unit": "um",
+  "pass": true
+ },
+ {
+  "test": "grain along wide vessels: CV (gamma noise 0.10 on a plateau of 200 over background 30, plus normal noise 4)",
+  "measured": 0.07952293284272627,
+  "expected": 0.0873212459828649,
+  "tolerance": 0.02,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "grain along wide vessels: autocorrelation at 1 px (white noise)",
+  "measured": -0.10546154001488228,
+  "expected": 0.0,
+  "tolerance": 0.15,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "10 to 90 % edge width, edge SD 3 um, no noise",
+  "measured": 13.34745579676683,
+  "expected": 12.875382985734833,
+  "tolerance": 2.0,
+  "unit": "um",
+  "pass": true
+ },
+ {
+  "test": "10 to 90 % edge width, edge SD 10 um, no noise",
+  "measured": 25.936337482469305,
+  "expected": 27.63243865512688,
+  "tolerance": 2.0,
+  "unit": "um",
+  "pass": true
+ },
+ {
+  "test": "grain along wide vessels: autocorrelation at 1 px, noise smoothed with SD 1.5 px (expectation: same estimator on straight runs)",
+  "measured": 0.7396040174438915,
+  "expected": 0.8088810310886938,
+  "tolerance": 0.12,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "grain along wide vessels: CV, multiplicative 0.08 smoothed (expectation: same estimator on straight runs)",
+  "measured": 0.06488976032568984,
+  "expected": 0.056560735028642395,
+  "tolerance": 0.015,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "series: CV of a long AR(1) series (SD 7 on 100)",
+  "measured": 0.07057311170143352,
+  "expected": 0.07,
+  "tolerance": 0.004,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "series: autocorrelation at 1 sample (0.6)",
+  "measured": 0.6012256380719779,
+  "expected": 0.6,
+  "tolerance": 0.02,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "series: autocorrelation at 2 samples (0.36)",
+  "measured": 0.3631599360838663,
+  "expected": 0.36,
+  "tolerance": 0.03,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "zone centre, row",
+  "measured": 160.0,
+  "expected": 158.08,
+  "tolerance": 6.0,
+  "unit": "px",
+  "pass": true
+ },
+ {
+  "test": "zone centre, column",
+  "measured": 142.0,
+  "expected": 142.88,
+  "tolerance": 6.0,
+  "unit": "px",
+  "pass": true
+ },
+ {
+  "test": "inscribed radius of the zone (hole of 260 um for centre lines)",
+  "measured": 266.6727151397383,
+  "expected": 260.0,
+  "tolerance": 25.0,
+  "unit": "um",
+  "pass": true
+ },
+ {
+  "test": "zone background mean / V (built 30 / 200)",
+  "measured": 0.15033704159027683,
+  "expected": 0.15,
+  "tolerance": 0.01,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "zone share of black pixels",
+  "measured": 0.0,
+  "expected": 0.0,
+  "tolerance": 0.0,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "area density of stripes 4 px wide every 10 px (after the rule's smoothing)",
+  "measured": 0.4,
+  "expected": 0.4,
+  "tolerance": 0.005,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "skeleton length per area of lines every 10 px",
+  "measured": 10.078156486402335,
+  "expected": 10.131712259371835,
+  "tolerance": 0.4052684903748734,
+  "unit": "mm/mm2",
+  "pass": true
+ },
+ {
+  "test": "mean distance of background pixels to the nearest vessel (gaps between stripes)",
+  "measured": 20.2335,
+  "expected": 19.74,
+  "tolerance": 1.0,
+  "unit": "um",
+  "pass": true
+ },
+ {
+  "test": "zone area of a round hole of 28 px radius in a mesh with 6 px cells",
+  "measured": 0.24393191759999996,
+  "expected": 0.23993866642238523,
+  "tolerance": 0.028792639970686228,
+  "unit": "mm2",
+  "pass": true
+ },
+ {
+  "test": "zone area behind a ring with a gap of 49 um (must stay the disc inside the ring)",
+  "measured": 0.24948468089999998,
+  "expected": 0.2485844155632429,
+  "tolerance": 0.029830129867589147,
+  "unit": "mm2",
+  "pass": true
+ },
+ {
+  "test": "ridge brightness / V, lines of peak 110 on 30, FWHM 22 um (true 0.550; pixels up to 0.5 px beside the line)",
+  "measured": 0.5311374978433111,
+  "expected": 0.5319808029951691,
+  "tolerance": 0.03,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "ridge width at half height, FWHM 22 um (with the stated interpolation blur)",
+  "measured": 23.44869983468985,
+  "expected": 23.958939876378004,
+  "tolerance": 2.5,
+  "unit": "um",
+  "pass": true
+ },
+ {
+  "test": "width between steepest points, FWHM 22 um (Gaussian: 2 SD, with blur)",
+  "measured": 20.724591930938683,
+  "expected": 20.349023166619673,
+  "tolerance": 4.0,
+  "unit": "um",
+  "pass": true
+ },
+ {
+  "test": "ridge brightness / V, lines of peak 140 on 30, FWHM 30 um (true 0.700; pixels up to 0.5 px beside the line)",
+  "measured": 0.6842264679864933,
+  "expected": 0.6864179321183963,
+  "tolerance": 0.03,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "ridge width at half height, FWHM 30 um (with the stated interpolation blur)",
+  "measured": 29.97643187854474,
+  "expected": 31.46475488542531,
+  "tolerance": 2.5,
+  "unit": "um",
+  "pass": true
+ },
+ {
+  "test": "width between steepest points, FWHM 30 um (Gaussian: 2 SD, with blur)",
+  "measured": 26.95567580379592,
+  "expected": 26.723929748110507,
+  "tolerance": 4.0,
+  "unit": "um",
+  "pass": true
+ },
+ {
+  "test": "ridge brightness / V, lines of peak 90 on 30, FWHM 16 um (true 0.450; pixels up to 0.5 px beside the line)",
+  "measured": 0.42440684015971236,
+  "expected": 0.4253606912647719,
+  "tolerance": 0.03,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "ridge width at half height, FWHM 16 um (with the stated interpolation blur)",
+  "measured": 18.310584178484262,
+  "expected": 18.60190312844081,
+  "tolerance": 2.5,
+  "unit": "um",
+  "pass": true
+ },
+ {
+  "test": "width between steepest points, FWHM 16 um (Gaussian: 2 SD, with blur)",
+  "measured": 16.316455700835125,
+  "expected": 15.799136341464932,
+  "tolerance": 4.0,
+  "unit": "um",
+  "pass": true
+ },
+ {
+  "test": "ridge contrast (peak - gap) / peak: lines of 110 on 30 every 70 um, FWHM 22 um",
+  "measured": 0.7092423198520194,
+  "expected": 0.7089212300926004,
+  "tolerance": 0.07,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "ridge length per area of lines every 70 um (1000 / spacing; a skeleton is up to 8 % long)",
+  "measured": 12.568272287896024,
+  "expected": 14.285714285714286,
+  "tolerance": 2.142857142857143,
+  "unit": "mm/mm2",
+  "pass": true
+ },
+ {
+  "test": "ridge contrast (peak - gap) / peak: lines of 110 on 30 every 40 um, FWHM 22 um",
+  "measured": 0.5547709358179869,
+  "expected": 0.584912572139403,
+  "tolerance": 0.07,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "ridge length per area of lines every 40 um (1000 / spacing; a skeleton is up to 8 % long)",
+  "measured": 22.02649393635857,
+  "expected": 25.0,
+  "tolerance": 3.75,
+  "unit": "mm/mm2",
+  "pass": true
+ },
+ {
+  "test": "ridge contrast (peak - gap) / peak: lines of 70 on 30 every 40 um, FWHM 22 um",
+  "measured": 0.43444178589392424,
+  "expected": 0.4534311743232573,
+  "tolerance": 0.07,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "Mo's rule on a line one pixel wide in a bicubic enlargement (peak and trough of the kernel: 10/9 pixel)",
+  "measured": 1.1111111119389534,
+  "expected": 1.1111111111111112,
+  "tolerance": 0.08,
+  "unit": "px",
+  "pass": true
+ },
+ {
+  "test": "Mo's rule on lines of FWHM 30 um (Gaussian: 2 SD = 25.5 um; the enlargement does not blur)",
+  "measured": 25.78918337183073,
+  "expected": 25.47987090198743,
+  "tolerance": 2.5,
+  "unit": "um",
+  "pass": true
+ },
+ {
+  "test": "Mo's rule on lines of FWHM 45 um (Gaussian: 2 SD = 38.2 um; the enlargement does not blur)",
+  "measured": 37.205815581539646,
+  "expected": 38.219806352981145,
+  "tolerance": 2.5,
+  "unit": "um",
+  "pass": true
+ },
+ {
+  "test": "beading: CV along ridges, gamma noise CV 0.15 on (110 - 30) over 30",
+  "measured": 0.10839309411743366,
+  "expected": 0.10909090909090909,
+  "tolerance": 0.035,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "beading: autocorrelation at 1 px, white noise",
+  "measured": -0.07863326740923142,
+  "expected": 0.0,
+  "tolerance": 0.2,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "beading: CV along ridges under a 30 % modulation (upper bound 0.3 / sqrt 2 x 80 / 110; lines at all angles to the wave)",
+  "measured": 0.1461657682320625,
+  "expected": 0.077138921583987,
+  "tolerance": 0.077138921583987,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "beading: autocorrelation at 1 px under a slow modulation (positive)",
+  "measured": 1.0,
+  "expected": 1.0,
+  "tolerance": 0.0,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "autocorrelation along rows at 1 px, AR(1) with 0.6",
+  "measured": 0.6012532854394432,
+  "expected": 0.6,
+  "tolerance": 0.03,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "autocorrelation along rows at 2 px",
+  "measured": 0.36297847619061163,
+  "expected": 0.36,
+  "tolerance": 0.03,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "autocorrelation along columns at 1 px",
+  "measured": 0.002486244109516432,
+  "expected": 0.0,
+  "tolerance": 0.03,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "the same inside a disc of 14 px radius (as in a zone)",
+  "measured": 0.622116290347396,
+  "expected": 0.6,
+  "tolerance": 0.12,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "autocorrelation at 1 px of white noise smoothed with SD 0.8 px (exp(-1 / (4 x 0.64)))",
+  "measured": 0.6719876846928737,
+  "expected": 0.676633846161729,
+  "tolerance": 0.03,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "share of the power of a 17 cycles/mm wave in the ring 15 to 20",
+  "measured": 0.9999999866439041,
+  "expected": 1.0,
+  "tolerance": 0.03,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "spectral centroid of that wave",
+  "measured": 17.001096658173427,
+  "expected": 17.0,
+  "tolerance": 0.5,
+  "unit": "cycles/mm",
+  "pass": true
+ },
+ {
+  "test": "white noise: power at high frequency across rows over along rows",
+  "measured": 1.0204809073451,
+  "expected": 1.0,
+  "tolerance": 0.1,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "white noise SD 10 plus an offset per row of SD 6: that ratio ((12.5 + 18) / 12.5)",
+  "measured": 2.5391849729685716,
+  "expected": 2.44,
+  "tolerance": 0.45,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "share of variance in whole rows: pixel noise SD 10, row offsets SD 6 (running median of 9 takes a little off)",
+  "measured": 0.2428305042621526,
+  "expected": 0.2647058823529412,
+  "tolerance": 0.07,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "share of variance in whole columns of the same picture",
+  "measured": 0.0025474077678731104,
+  "expected": 0.0024509803921568627,
+  "tolerance": 0.004,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "copy of wide superficial vessels in the deep slab, built +0.4 of (plateau - background)",
+  "measured": 0.4473603811704157,
+  "expected": 0.44800720942964634,
+  "tolerance": 0.02,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "copy of wide superficial vessels in the deep slab, built +0.0 of (plateau - background)",
+  "measured": -0.04350169951771788,
+  "expected": -0.043591842312107415,
+  "tolerance": 0.02,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "copy of wide superficial vessels in the deep slab, built -0.2 of (plateau - background)",
+  "measured": -0.28933968636267154,
+  "expected": -0.2893913681829843,
+  "tolerance": 0.02,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "correlation of two slabs with independent patterns",
+  "measured": 0.011479081679303928,
+  "expected": 0.0,
+  "tolerance": 0.06,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "correlation of a slab with a scaled copy of itself",
+  "measured": 1.0,
+  "expected": 1.0,
+  "tolerance": 1e-06,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "line events in a picture without lines (rows)",
+  "measured": 0.0,
+  "expected": 0.0,
+  "tolerance": 0.0,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "line events in a picture without lines (columns)",
+  "measured": 0.0,
+  "expected": 0.0,
+  "tolerance": 0.0,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "bright line events found of 3 planted (one of them two rows wide), share 0.2",
+  "measured": 3.0,
+  "expected": 3.0,
+  "tolerance": 0.0,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "they are found where they were planted",
+  "measured": 1.0,
+  "expected": 1.0,
+  "tolerance": 0.0,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "no event along columns in that picture",
+  "measured": 0.0,
+  "expected": 0.0,
+  "tolerance": 0.0,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "breaks found of 2 planted (4 and 3 px)",
+  "measured": 2.0,
+  "expected": 2.0,
+  "tolerance": 0.0,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "dark line found of 1 planted",
+  "measured": 1.0,
+  "expected": 1.0,
+  "tolerance": 0.0,
+  "unit": "",
+  "pass": true
+ }
+]

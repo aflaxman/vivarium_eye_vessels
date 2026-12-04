@@ -1,0 +1,44 @@
+[
+ {
+  "check": "net without a wide vessel: all the ground is closed",
+  "value": 1.0,
+  "expected": 1.0,
+  "tolerance": 1e-09,
+  "ok": true
+ },
+ {
+  "check": "net without a wide vessel: the bed's cells are all of it",
+  "value": 1.0,
+  "expected": 1.0,
+  "tolerance": 1e-09,
+  "ok": true
+ },
+ {
+  "check": "net with a wide bar: every cell is still closed with its help",
+  "value": 1.0,
+  "expected": 1.0,
+  "tolerance": 1e-09,
+  "ok": true
+ },
+ {
+  "check": "net with a wide bar: the cells that touch it are not closed by the bed alone",
+  "value": 0.9473684210526315,
+  "expected": 0.9473684210526315,
+  "tolerance": 1e-09,
+  "ok": true
+ },
+ {
+  "check": "net with a wide bar: closed with the help of the bar",
+  "value": 0.06896551724137934,
+  "expected": 0.06896551724137934,
+  "tolerance": 1e-09,
+  "ok": true
+ },
+ {
+  "check": "leaking net with a wide bar: nothing closed",
+  "value": 0.0,
+  "expected": 0.0,
+  "tolerance": 1e-09,
+  "ok": true
+ }
+]

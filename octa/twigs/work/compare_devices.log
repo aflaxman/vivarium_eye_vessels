@@ -1,0 +1,33 @@
+12:58 UTC module now: 11dfbbebc518c225fef8ebeff9a425a6 file time 12:09
+triton_3mm fields: 31 that differ: none
+angiovue_3mm fields: 31 that differ: none
+lines of the module that differ: 29
+    -TRACE_STROKE_PX = 1.66  # width (pixels) at which a capillary is drawn so that the same measure gives the target on rendered beds (out/stroke.json)
+    +TRACE_STROKE_PX = 1.60  # width (pixels) at which a visible capillary is drawn, so that the same measure reads the target on rendered regions (out/stroke.json)
+    -        white=1.30, levels=84, gain={"superficial": 1.0, "deep": 1.25, "all": 1.05},
+    -        noise_inner=Noise("laplace", 0.0381, 0.0, 1.91, 0.046, 0.6),
+    -        noise_outer=Noise("laplace", 0.0586, 0.0, 5.94, 0.036, 0.55),
+    -        tail_weight=0.61, removal_residue=0.55,
+    +        white=1.243, levels=84, gain={"superficial": 1.0, "deep": 1.25, "all": 1.05},
+    +        noise_inner=Noise("laplace", 0.03084, 0.0, 1.607, 0.07, 0.7349),
+    +        noise_outer=Noise("laplace", 0.05966, 0.0, 6.758, 0.0, 0.613),
+    +        tail_weight=0.61, removal_residue=0.48, loss_number=0.6525,
+    -        noise_inner=Noise("laplace", 0.062, 0.0, 0.68, 0.058, 0.55),
+    -        noise_outer=Noise("laplace", 0.0366, 0.0, 14.0, 0.0, 0.55),
+    -        tail_weight=0.61, removal_residue=0.48,
+    +        noise_inner=Noise("laplace", 0.05116, 0.0, 0.5494, 0.1, 0.6521),
+    +        noise_outer=Noise("laplace", 0.02136, 0.0, 23.76, 0.4, 0.6181),
+    +        tail_weight=0.61, removal_residue=0.48, loss_number=0.2859,
+    -        white=1.08, local_background=(0.35, 60.0), row_offset_removal=0.65,
+    -        noise_inner=Noise("normal", 0.0549, 0.1333, 1.0, 0.0, 0.85, 0.6),
+    -        noise_outer=Noise("normal", 0.0413, 0.0776, 1.0, 0.0, 0.7, 0.5),
+    -        tail_weight=0.61, removal_residue=0.26,
+    +        white=0.8546, local_background=(0.5825, 60.0), row_offset_removal=0.65,
+    +        noise_inner=Noise("normal", 0.03221, 0.1839, 1.0, 0.0, 0.7501, 0.563),
+    +        noise_outer=Noise("normal", 0.03087, 0.1026, 1.0, 0.0, 0.7142, 0.5589),
+    +        tail_weight=0.61, removal_residue=0.26, loss_number=0.0,
+    -    "experiment" those of E3 / E6 (no looks; B 0.32). A scene is rendered in the mode it was built for."""
+    +    "experiment" those of E3 / E6 (no looks; B 0.32; no loss unless a number is given). A scene is rendered
+    +    in the mode it was built for."""
+    -    number = dev.loss_number if loss_number is None else float(loss_number)
+    +    number = (0.0 if mode == "experiment" else dev.loss_number) if loss_number is None else float(loss_number)  # the experiments had no loss

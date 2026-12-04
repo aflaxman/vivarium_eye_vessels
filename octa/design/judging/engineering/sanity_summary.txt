@@ -1,0 +1,208 @@
+## segments
+  mesh    3011_fovea3=128210 | 4242_fovea3=119120 | 3011_disc4p5=249588 | 4242_disc4p5=238517 | 3011_off3=146260 | 3011_fovea6=434076
+  units   3011_fovea3=166903 | 4242_fovea3=172966 | 3011_disc4p5=291883 | 4242_disc4p5=290086 | 3011_off3=170138 | 3011_fovea6=461371
+  growth  3011_fovea3=68436 | 4242_fovea3=88149 | 3011_disc4p5=150243 | 4242_disc4p5=187961 | 3011_off3=81128 | 3011_fovea6=232656
+## bad_numbers
+  mesh    3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+  units   3011_fovea3=500 | 4242_fovea3=493 | 3011_disc4p5=720 | 4242_disc4p5=588 | 3011_off3=266 | 3011_fovea6=1094
+  growth  3011_fovea3=3 | 4242_fovea3=1 | 3011_disc4p5=6 | 4242_disc4p5=0 | 3011_off3=3 | 3011_fovea6=11
+## zero_len
+  mesh    3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+  units   3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+  growth  3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+## dup
+  mesh    3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+  units   3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+  growth  3011_fovea3=3 | 4242_fovea3=1 | 3011_disc4p5=6 | 4242_disc4p5=0 | 3011_off3=3 | 3011_fovea6=11
+## selfloop
+  mesh    3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+  units   3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+  growth  3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+## longest_piece_um
+  mesh    3011_fovea3=72.6 | 4242_fovea3=70.1 | 3011_disc4p5=171 | 4242_disc4p5=177 | 3011_off3=97.2 | 3011_fovea6=97.2
+  units   3011_fovea3=26.9 | 4242_fovea3=25.6 | 3011_disc4p5=33.7 | 4242_disc4p5=28.5 | 3011_off3=26.1 | 3011_fovea6=27.8
+  growth  3011_fovea3=72.9 | 4242_fovea3=77.4 | 3011_disc4p5=225 | 4242_disc4p5=240 | 3011_off3=171 | 3011_fovea6=111
+## lumen_min
+  mesh    3011_fovea3=4.2 | 4242_fovea3=4.2 | 3011_disc4p5=4.2 | 4242_disc4p5=4.2 | 3011_off3=4.2 | 3011_fovea6=4.2
+  units   3011_fovea3=4.43 | 4242_fovea3=4.62 | 3011_disc4p5=4.43 | 4242_disc4p5=4.62 | 3011_off3=4.43 | 3011_fovea6=4.43
+  growth  3011_fovea3=3.62 | 4242_fovea3=3.26 | 3011_disc4p5=3.32 | 4242_disc4p5=3.56 | 3011_off3=3.26 | 3011_fovea6=3.15
+## lumen_med
+  mesh    3011_fovea3=6.21 | 4242_fovea3=7 | 3011_disc4p5=6.26 | 4242_disc4p5=6.99 | 3011_off3=6.22 | 3011_fovea6=6.24
+  units   3011_fovea3=6.22 | 4242_fovea3=6.55 | 3011_disc4p5=6.02 | 4242_disc4p5=6.27 | 3011_off3=5.96 | 3011_fovea6=6.07
+  growth  3011_fovea3=5.87 | 4242_fovea3=5.73 | 3011_disc4p5=5.83 | 4242_disc4p5=5.96 | 3011_off3=5.77 | 3011_fovea6=5.78
+## lumen_max
+  mesh    3011_fovea3=13.6 | 4242_fovea3=14.6 | 3011_disc4p5=13.5 | 4242_disc4p5=14.1 | 3011_off3=13.6 | 3011_fovea6=13.6
+  units   3011_fovea3=13.9 | 4242_fovea3=16.6 | 3011_disc4p5=14.5 | 4242_disc4p5=15.9 | 3011_off3=14.8 | 3011_fovea6=14.5
+  growth  3011_fovea3=10.5 | 4242_fovea3=9.43 | 3011_disc4p5=10.3 | 4242_disc4p5=10.5 | 3011_off3=9.35 | 3011_fovea6=10.5
+## cap_mm_per_mm2
+  mesh    3011_fovea3=56.4 | 4242_fovea3=52.5 | 3011_disc4p5=57.6 | 4242_disc4p5=56.6 | 3011_off3=70.9 | 3011_fovea6=63.1
+  units   3011_fovea3=59.7 | 4242_fovea3=61 | 3011_disc4p5=64.2 | 4242_disc4p5=64.3 | 3011_off3=72.2 | 3011_fovea6=66.2
+  growth  3011_fovea3=55.6 | 4242_fovea3=72.3 | 3011_disc4p5=72.4 | 4242_disc4p5=91.8 | 3011_off3=76.7 | 3011_fovea6=64.9
+## by_bed
+  mesh    3011_fovea3=0/21.7/18/14.9/1.79 | 4242_fovea3=0.152/19.5/16.5/14.7/1.65 | 3011_disc4p5=18.6/9.67/15.7/11.8/1.9 | 4242_disc4p5=19/10.5/13.3/11.9/1.98 | 3011_off3=14.2/17.9/20.6/16.2/2.03 | 3011_fovea6=4.77/20.3/20.3/16/1.72
+  units   3011_fovea3=2.6/20.1/18.3/17.2/1.53 | 4242_fovea3=2.81/21.6/17.4/17.5/1.69 | 3011_disc4p5=24.4/13/11.9/14.2/0.784 | 4242_disc4p5=23.1/14/12.1/14.4/0.761 | 3011_off3=19.9/17.4/16.6/17.1/1.24 | 3011_fovea6=9.94/19.2/18.2/17.5/1.39
+  growth  3011_fovea3=1.97/20.5/18.1/15.1/0 | 4242_fovea3=7.82/24.5/21.8/18.1/0 | 3011_disc4p5=28.6/17.6/13/13.1/0 | 4242_disc4p5=37.9/21.9/15.8/16.2/0 | 3011_off3=23.1/21.5/15.8/16.2/0 | 3011_fovea6=9.67/21.6/17.9/15.7/0
+## art_len
+  mesh    3011_fovea3=7.52 | 4242_fovea3=7.66 | 3011_disc4p5=6.24 | 4242_disc4p5=5.98 | 3011_off3=6.7 | 3011_fovea6=7.23
+  units   3011_fovea3=12.2 | 4242_fovea3=13.1 | 3011_disc4p5=7.23 | 4242_disc4p5=6.95 | 3011_off3=7.52 | 3011_fovea6=9.88
+  growth  3011_fovea3=9.12 | 4242_fovea3=7.58 | 3011_disc4p5=6.71 | 4242_disc4p5=6.94 | 3011_off3=7.57 | 3011_fovea6=8.39
+## vein_len
+  mesh    3011_fovea3=8.07 | 4242_fovea3=8.08 | 3011_disc4p5=7.01 | 4242_disc4p5=7.28 | 3011_off3=7.57 | 3011_fovea6=8.34
+  units   3011_fovea3=8.81 | 4242_fovea3=9.71 | 3011_disc4p5=6.4 | 4242_disc4p5=5.99 | 3011_off3=5.54 | 3011_fovea6=7.48
+  growth  3011_fovea3=8.2 | 4242_fovea3=8.31 | 3011_disc4p5=7.1 | 4242_disc4p5=6.76 | 3011_off3=5.89 | 3011_fovea6=7.95
+## nontable_av_share
+  mesh    3011_fovea3=0.119 | 4242_fovea3=0.122 | 3011_disc4p5=0.0922 | 4242_disc4p5=0.0928 | 3011_off3=0.0954 | 3011_fovea6=0.11
+  units   3011_fovea3=0.173 | 4242_fovea3=0.183 | 3011_disc4p5=0.0834 | 4242_disc4p5=0.0743 | 3011_off3=0.0803 | 3011_fovea6=0.124
+  growth  3011_fovea3=0.142 | 4242_fovea3=0.0956 | 3011_disc4p5=0.0801 | 4242_disc4p5=0.0627 | 3011_off3=0.0809 | 3011_fovea6=0.116
+## drawn_len_ratio_a
+  mesh    3011_fovea3=1 | 4242_fovea3=1 | 3011_disc4p5=1 | 4242_disc4p5=1 | 3011_off3=1 | 3011_fovea6=1
+  units   3011_fovea3=0.99716 | 4242_fovea3=0.99886 | 3011_disc4p5=0.99882 | 4242_disc4p5=1 | 3011_off3=0.9997 | 3011_fovea6=1.0015
+  growth  3011_fovea3=1 | 4242_fovea3=1 | 3011_disc4p5=1 | 4242_disc4p5=1 | 3011_off3=1 | 3011_fovea6=1
+## drawn_len_ratio_v
+  mesh    3011_fovea3=1 | 4242_fovea3=1 | 3011_disc4p5=1 | 4242_disc4p5=1 | 3011_off3=1 | 3011_fovea6=1
+  units   3011_fovea3=0.99725 | 4242_fovea3=1.0005 | 3011_disc4p5=1.0028 | 4242_disc4p5=1.0016 | 3011_off3=1.0028 | 3011_fovea6=0.99956
+  growth  3011_fovea3=1 | 4242_fovea3=1 | 3011_disc4p5=1 | 4242_disc4p5=1 | 3011_off3=1 | 3011_fovea6=1
+## drawn_off_um
+  mesh    3011_fovea3=2.22e-13 | 4242_fovea3=2.22e-13 | 3011_disc4p5=8.88e-13 | 4242_disc4p5=8.88e-13 | 3011_off3=8.88e-13 | 3011_fovea6=4.44e-13
+  units   3011_fovea3=6.28e-13 | 4242_fovea3=6.28e-13 | 3011_disc4p5=1.9e-12 | 4242_disc4p5=1.79e-12 | 3011_off3=9.93e-13 | 3011_fovea6=6.28e-13
+  growth  3011_fovea3=2.22e-13 | 4242_fovea3=2.22e-13 | 3011_disc4p5=8.88e-13 | 4242_disc4p5=8.88e-13 | 3011_off3=8.88e-13 | 3011_fovea6=4.44e-13
+## drawn_other_radius
+  mesh    3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+  units   3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+  growth  3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+## cap_both
+  mesh    3011_fovea3=1 | 4242_fovea3=1 | 3011_disc4p5=1 | 4242_disc4p5=1 | 3011_off3=1 | 3011_fovea6=1
+  units   3011_fovea3=1 | 4242_fovea3=1 | 3011_disc4p5=1 | 4242_disc4p5=1 | 3011_off3=1 | 3011_fovea6=1
+  growth  3011_fovea3=1 | 4242_fovea3=1 | 3011_disc4p5=1 | 4242_disc4p5=1 | 3011_off3=1 | 3011_fovea6=1
+## cap_one
+  mesh    3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+  units   3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+  growth  3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+## cap_none
+  mesh    3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+  units   3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+  growth  3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+## seg_none
+  mesh    3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+  units   3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+  growth  3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+## seg_one
+  mesh    3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+  units   3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+  growth  3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+## blind_in_field
+  mesh    3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+  units   3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+  growth  3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+## blind_inside
+  mesh    3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+  units   3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+  growth  3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+## blind_any_inside
+  mesh    3011_fovea3=47 | 4242_fovea3=57 | 3011_disc4p5=82 | 4242_disc4p5=69 | 3011_off3=8 | 3011_fovea6=126
+  units   3011_fovea3=0 | 4242_fovea3=3 | 3011_disc4p5=36 | 4242_disc4p5=22 | 3011_off3=1 | 3011_fovea6=2
+  growth  3011_fovea3=41 | 4242_fovea3=35 | 3011_disc4p5=86 | 4242_disc4p5=70 | 3011_off3=16 | 3011_fovea6=124
+## zone_area
+  mesh    3011_fovea3=0.343 | 4242_fovea3=0.26 | 3011_disc4p5=0.343 | 4242_disc4p5=0.26 | 3011_off3=0.343 | 3011_fovea6=0.343
+  units   3011_fovea3=0.504 | 4242_fovea3=0.262 | 3011_disc4p5=0.504 | 4242_disc4p5=0.262 | 3011_off3=0.504 | 3011_fovea6=0.504
+  growth  3011_fovea3=0.341 | 4242_fovea3=0.31 | 3011_disc4p5=0.341 | 4242_disc4p5=0.31 | 3011_off3=0.341 | 3011_fovea6=0.341
+## zone_nodes_inside
+  mesh    3011_fovea3=235 | 4242_fovea3=76 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=235
+  units   3011_fovea3=152 | 4242_fovea3=75 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=14 | 3011_fovea6=152
+  growth  3011_fovea3=96 | 4242_fovea3=80 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=96
+## zone_deepest_um
+  mesh    3011_fovea3=42.7 | 4242_fovea3=22.4 | 3011_disc4p5=-1.97e+03 | 4242_disc4p5=-1.84e+03 | 3011_off3=-274 | 3011_fovea6=42.7
+  units   3011_fovea3=27.9 | 4242_fovea3=18 | 3011_disc4p5=-1.49e+03 | 4242_disc4p5=-1.42e+03 | 3011_off3=27 | 3011_fovea6=27.9
+  growth  3011_fovea3=28.2 | 4242_fovea3=18.9 | 3011_disc4p5=-1.91e+03 | 4242_disc4p5=-1.8e+03 | 3011_off3=-309 | 3011_fovea6=28.2
+## zone_by_kind
+  mesh    3011_fovea3={"1": 0, "2": 2, "3": 258} | 4242_fovea3={"1": 0, "2": 0, "3": 83} | 3011_disc4p5={"1": 0, "2": 0, "3": 0} | 4242_disc4p5={"1": 0, "2": 0, "3": 0} | 3011_off3={"1": 0, "2": 0, "3": 0} | 3011_fovea6={"1": 0, "2": 2, "3": 258}
+  units   3011_fovea3={"1": 0, "2": 2, "3": 203} | 4242_fovea3={"1": 0, "2": 0, "3": 108} | 3011_disc4p5={"1": 0, "2": 0, "3": 0} | 4242_disc4p5={"1": 0, "2": 0, "3": 0} | 3011_off3={"1": 0, "2": 0, "3": 18} | 3011_fovea6={"1": 0, "2": 2, "3": 203}
+  growth  3011_fovea3={"1": 2, "2": 0, "3": 122} | 4242_fovea3={"1": 0, "2": 1, "3": 101} | 3011_disc4p5={"1": 0, "2": 0, "3": 0} | 4242_disc4p5={"1": 0, "2": 0, "3": 0} | 3011_off3={"1": 0, "2": 0, "3": 0} | 3011_fovea6={"1": 2, "2": 0, "3": 122}
+## ring_gap_um
+  mesh    3011_fovea3={"median": -14, "largest": 36, "smallest": -43} | 4242_fovea3={"median": 0, "largest": 24, "smallest": -22} | 3011_disc4p5={} | 4242_disc4p5={} | 3011_off3={"median": null, "largest": null, "smallest": 274} | 3011_fovea6={"median": -14, "largest": 36, "smallest": -43}
+  units   3011_fovea3={"median": -7, "largest": 3, "smallest": -28} | 4242_fovea3={"median": -3, "largest": 7, "smallest": -18} | 3011_disc4p5={} | 4242_disc4p5={} | 3011_off3={"median": null, "largest": null, "smallest": -27} | 3011_fovea6={"median": -7, "largest": 3, "smallest": -28}
+  growth  3011_fovea3={"median": -6, "largest": 15, "smallest": -28} | 4242_fovea3={"median": -4, "largest": 10, "smallest": -19} | 3011_disc4p5={} | 4242_disc4p5={} | 3011_off3={"median": null, "largest": null, "smallest": 309} | 3011_fovea6={"median": -6, "largest": 15, "smallest": -28}
+## engine_zone
+  mesh    3011_fovea3={"drawn": 5, "other_arteries_veins": 118, "capillary": 2639} | 4242_fovea3={"drawn": 0, "other_arteries_veins": 25, "capillary": 1054} | 3011_disc4p5={"drawn": 0, "other_arteries_veins": 0, "capillary": 0} | 4242_disc4p5={"drawn": 0, "other_arteries_veins": 0, "capillary": 0} | 3011_off3={"drawn": 0, "other_arteries_veins": 0, "capillary": 0} | 3011_fovea6={"drawn": 5, "other_arteries_veins": 118, "capillary": 2639}
+  units   3011_fovea3={"drawn": 27, "other_arteries_veins": 134, "capillary": 2035} | 4242_fovea3={"drawn": 0, "other_arteries_veins": 79, "capillary": 1953} | 3011_disc4p5={"drawn": 0, "other_arteries_veins": 0, "capillary": 0} | 4242_disc4p5={"drawn": 0, "other_arteries_veins": 0, "capillary": 0} | 3011_off3={"drawn": 0, "other_arteries_veins": 13, "capillary": 425} | 3011_fovea6={"drawn": 27, "other_arteries_veins": 134, "capillary": 2035}
+  growth  3011_fovea3={"drawn": 5, "other_arteries_veins": 91, "capillary": 2182} | 4242_fovea3={"drawn": 0, "other_arteries_veins": 52, "capillary": 1078} | 3011_disc4p5={"drawn": 0, "other_arteries_veins": 0, "capillary": 0} | 4242_disc4p5={"drawn": 0, "other_arteries_veins": 0, "capillary": 0} | 3011_off3={"drawn": 0, "other_arteries_veins": 0, "capillary": 0} | 3011_fovea6={"drawn": 5, "other_arteries_veins": 91, "capillary": 2182}
+## above_ilm
+  mesh    3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+  units   3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+  growth  3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+## depth_max_um
+  mesh    3011_fovea3=172 | 4242_fovea3=170 | 3011_disc4p5=307 | 4242_disc4p5=322 | 3011_off3=207 | 3011_fovea6=193
+  units   3011_fovea3=167 | 4242_fovea3=172 | 3011_disc4p5=376 | 4242_disc4p5=422 | 3011_off3=168 | 3011_fovea6=189
+  growth  3011_fovea3=182 | 4242_fovea3=195 | 3011_disc4p5=325 | 4242_disc4p5=467 | 3011_off3=263 | 3011_fovea6=220
+## bed_depth_med
+  mesh    3011_fovea3=20.8/70.2/116/155/80.8 | 4242_fovea3=21.4/68.2/115/153/80.7 | 3011_disc4p5=32.3/88/129/157/96.9 | 4242_disc4p5=34.3/95.6/132/159/99.6 | 3011_off3=28.8/74.6/112/145/82.2 | 3011_fovea6=27.8/66.7/106/142/79.7
+  units   3011_fovea3=22.6/59.8/106/139/114 | 4242_fovea3=20/62.5/109/143/118 | 3011_disc4p5=39.6/74.8/112/139/131 | 4242_disc4p5=41.9/79.3/116/146/134 | 3011_off3=25.5/62.1/99.6/130/111 | 3011_fovea6=27.1/57.4/96.9/128/106
+  growth  3011_fovea3=18.8/62.3/103/140/- | 4242_fovea3=24/72.7/117/156/- | 3011_disc4p5=38/75.6/114/139/- | 4242_disc4p5=59/101/145/171/- | 3011_off3=28.3/58.2/97/124/- | 3011_fovea6=27.5/55.7/94/124/-
+## crossings
+  mesh    3011_fovea3=74 | 4242_fovea3=83 | 3011_disc4p5=130 | 4242_disc4p5=122 | 3011_off3=46 | 3011_fovea6=226
+  units   3011_fovea3=74 | 4242_fovea3=86 | 3011_disc4p5=130 | 4242_disc4p5=122 | 3011_off3=46 | 3011_fovea6=226
+  growth  3011_fovea3=74 | 4242_fovea3=83 | 3011_disc4p5=130 | 4242_disc4p5=122 | 3011_off3=46 | 3011_fovea6=226
+## cross15
+  mesh    3011_fovea3=17 | 4242_fovea3=9 | 3011_disc4p5=24 | 4242_disc4p5=30 | 3011_off3=11 | 3011_fovea6=52
+  units   3011_fovea3=17 | 4242_fovea3=10 | 3011_disc4p5=24 | 4242_disc4p5=30 | 3011_off3=11 | 3011_fovea6=52
+  growth  3011_fovea3=17 | 4242_fovea3=9 | 3011_disc4p5=24 | 4242_disc4p5=30 | 3011_off3=11 | 3011_fovea6=52
+## a_on_top
+  mesh    3011_fovea3=0.838 | 4242_fovea3=0.831 | 3011_disc4p5=0.831 | 4242_disc4p5=0.738 | 3011_off3=0.826 | 3011_fovea6=0.832
+  units   3011_fovea3=0.716 | 4242_fovea3=0.756 | 3011_disc4p5=0.615 | 4242_disc4p5=0.607 | 3011_off3=0.696 | 3011_fovea6=0.73
+  growth  3011_fovea3=0.608 | 4242_fovea3=0.699 | 3011_disc4p5=0.654 | 4242_disc4p5=0.713 | 3011_off3=0.717 | 3011_fovea6=0.708
+## overlap
+  mesh    3011_fovea3=26 | 4242_fovea3=22 | 3011_disc4p5=32 | 4242_disc4p5=45 | 3011_off3=18 | 3011_fovea6=75
+  units   3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=2 | 3011_off3=1 | 3011_fovea6=1
+  growth  3011_fovea3=10 | 4242_fovea3=12 | 3011_disc4p5=32 | 4242_disc4p5=23 | 3011_off3=4 | 3011_fovea6=18
+## overlap15
+  mesh    3011_fovea3=6 | 4242_fovea3=1 | 3011_disc4p5=8 | 4242_disc4p5=12 | 3011_off3=6 | 3011_fovea6=18
+  units   3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=1 | 3011_off3=0 | 3011_fovea6=0
+  growth  3011_fovea3=4 | 4242_fovea3=1 | 3011_disc4p5=5 | 4242_disc4p5=4 | 3011_off3=0 | 3011_fovea6=6
+## min_gap_um
+  mesh    3011_fovea3=-8.68 | 4242_fovea3=-6.31 | 3011_disc4p5=-88.1 | 4242_disc4p5=-101 | 3011_off3=-19.9 | 3011_fovea6=-29.6
+  units   3011_fovea3=2 | 4242_fovea3=1.98 | 3011_disc4p5=0.915 | 4242_disc4p5=-10.7 | 3011_off3=-19 | 3011_fovea6=-19
+  growth  3011_fovea3=-13 | 4242_fovea3=-17.9 | 3011_disc4p5=-77.7 | 4242_disc4p5=-77.3 | 3011_off3=-3.96 | 3011_fovea6=-29.4
+## deepest_cross_um
+  mesh    3011_fovea3=80.7 | 4242_fovea3=83.4 | 3011_disc4p5=362 | 4242_disc4p5=348 | 3011_off3=126 | 3011_fovea6=141
+  units   3011_fovea3=74.5 | 4242_fovea3=75.3 | 3011_disc4p5=337 | 4242_disc4p5=326 | 3011_off3=110 | 3011_fovea6=139
+  growth  3011_fovea3=86.1 | 4242_fovea3=94.6 | 3011_disc4p5=279 | 4242_disc4p5=407 | 3011_off3=153 | 3011_fovea6=147
+## no_flow_share
+  mesh    3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=7.38e-05 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+  units   3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+  growth  3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=0 | 4242_disc4p5=0 | 3011_off3=0 | 3011_fovea6=0
+## zero_flow_share
+  mesh    3011_fovea3=0.000557 | 4242_fovea3=0.000532 | 3011_disc4p5=0.00064 | 4242_disc4p5=0.000338 | 3011_off3=0.000215 | 3011_fovea6=0.000312
+  units   3011_fovea3=0.00121 | 4242_fovea3=0.00032 | 3011_disc4p5=0.0012 | 4242_disc4p5=0.000531 | 3011_off3=0.000415 | 3011_fovea6=0.00096
+  growth  3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=6.52e-05 | 4242_disc4p5=0.000155 | 3011_off3=4.31e-05 | 3011_fovea6=4.81e-05
+## unbalanced
+  mesh    3011_fovea3=231 | 4242_fovea3=272 | 3011_disc4p5=867 | 4242_disc4p5=210 | 3011_off3=175 | 3011_fovea6=959
+  units   3011_fovea3=6 | 4242_fovea3=16 | 3011_disc4p5=10 | 4242_disc4p5=21 | 3011_off3=0 | 3011_fovea6=57
+  growth  3011_fovea3=0 | 4242_fovea3=0 | 3011_disc4p5=4 | 4242_disc4p5=13 | 3011_off3=5 | 3011_fovea6=9
+## junctions
+  mesh    3011_fovea3=52689 | 4242_fovea3=49382 | 3011_disc4p5=128481 | 4242_disc4p5=128997 | 3011_off3=68220 | 3011_fovea6=282568
+  units   3011_fovea3=46064 | 4242_fovea3=48861 | 3011_disc4p5=130977 | 4242_disc4p5=130694 | 3011_off3=57208 | 3011_fovea6=243461
+  growth  3011_fovea3=25553 | 4242_fovea3=31853 | 3011_disc4p5=79168 | 4242_disc4p5=98037 | 3011_off3=35051 | 3011_fovea6=137847
+## imbalance_max
+  mesh    3011_fovea3=2 | 4242_fovea3=2 | 3011_disc4p5=2 | 4242_disc4p5=2 | 3011_off3=2 | 3011_fovea6=2
+  units   3011_fovea3=2 | 4242_fovea3=2 | 3011_disc4p5=2 | 4242_disc4p5=2 | 3011_off3=6.02e-11 | 3011_fovea6=2
+  growth  3011_fovea3=1.1e-11 | 4242_fovea3=3.26e-10 | 3011_disc4p5=2 | 4242_disc4p5=2 | 3011_off3=2 | 3011_fovea6=2
+## rbc_speed
+  mesh    3011_fovea3=1.15 | 4242_fovea3=1.04 | 3011_disc4p5=0.648 | 4242_disc4p5=0.502 | 3011_off3=0.618 | 3011_fovea6=0.89
+  units   3011_fovea3=0.684 | 4242_fovea3=0.595 | 3011_disc4p5=0.5 | 4242_disc4p5=0.459 | 3011_off3=0.445 | 3011_fovea6=0.557
+  growth  3011_fovea3=0.671 | 4242_fovea3=0.684 | 3011_disc4p5=0.437 | 4242_disc4p5=0.367 | 3011_off3=0.503 | 3011_fovea6=0.626
+## rbc_cv
+  mesh    3011_fovea3=1.16 | 4242_fovea3=1.06 | 3011_disc4p5=1.12 | 4242_disc4p5=1.16 | 3011_off3=1.11 | 3011_fovea6=1.18
+  units   3011_fovea3=0.896 | 4242_fovea3=0.918 | 3011_disc4p5=1.16 | 4242_disc4p5=1.15 | 3011_off3=1.07 | 3011_fovea6=1
+  growth  3011_fovea3=1 | 4242_fovea3=1.06 | 3011_disc4p5=1.12 | 4242_disc4p5=1.15 | 3011_off3=1.12 | 3011_fovea6=1.01
+## flow_pl
+  mesh    3011_fovea3=19.3 | 4242_fovea3=23.5 | 3011_disc4p5=11.1 | 4242_disc4p5=11.5 | 3011_off3=10.3 | 3011_fovea6=15
+  units   3011_fovea3=12.9 | 4242_fovea3=12.5 | 3011_disc4p5=9.25 | 4242_disc4p5=9.91 | 3011_off3=7.67 | 3011_fovea6=10.1
+  growth  3011_fovea3=10.3 | 4242_fovea3=9.73 | 3011_disc4p5=6.18 | 4242_disc4p5=5.44 | 3011_off3=6.68 | 3011_fovea6=8.78
+## slow_share
+  mesh    3011_fovea3=0.0563 | 4242_fovea3=0.0595 | 3011_disc4p5=0.0986 | 4242_disc4p5=0.114 | 3011_off3=0.0937 | 3011_fovea6=0.066
+  units   3011_fovea3=0.0254 | 4242_fovea3=0.0302 | 3011_disc4p5=0.0456 | 4242_disc4p5=0.0591 | 3011_off3=0.0545 | 3011_fovea6=0.039
+  growth  3011_fovea3=0.068 | 4242_fovea3=0.0646 | 3011_disc4p5=0.112 | 4242_disc4p5=0.129 | 3011_off3=0.107 | 3011_fovea6=0.0751
+## pressure
+  mesh    3011_fovea3={"min": 21.8, "median": 55.1, "max": 170.3} | 4242_fovea3={"min": 20.2, "median": 43.2, "max": 118.1} | 3011_disc4p5={"min": 17.0, "median": 34.8, "max": 107.7} | 4242_disc4p5={"min": 17.0, "median": 27.8, "max": 96.7} | 3011_off3={"min": 19.3, "median": 37.7, "max": 249.3} | 3011_fovea6={"min": 19.4, "median": 45.9, "max": 150.5}
+  units   3011_fovea3={"min": 0.0, "median": 11.4, "max": 43.9} | 4242_fovea3={"min": 0.0, "median": 9.0, "max": 54.7} | 3011_disc4p5={"min": 0.0, "median": 10.7, "max": 225.7} | 4242_disc4p5={"min": 0.0, "median": 7.7, "max": 137.4} | 3011_off3={"min": 0.0, "median": 9.3, "max": 55.2} | 3011_fovea6={"min": 0.0, "median": 9.8, "max": 70.5}
+  growth  3011_fovea3={"min": 22.6, "median": 38.5, "max": 65.5} | 4242_fovea3={"min": 21.6, "median": 35.0, "max": 74.5} | 3011_disc4p5={"min": 18.0, "median": 30.3, "max": 62.0} | 4242_disc4p5={"min": 18.0, "median": 28.6, "max": 69.0} | 3011_off3={"min": 20.3, "median": 33.3, "max": 62.7} | 3011_fovea6={"min": 20.3, "median": 36.4, "max": 71.7}

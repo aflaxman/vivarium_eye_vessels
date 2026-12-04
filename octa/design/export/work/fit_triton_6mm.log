@@ -1,0 +1,13 @@
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/export/proto/analysis.py:228: RuntimeWarning: All-NaN slice encountered
+  middle = np.nanmedian(a[reach : n - reach] - 0.5 * (a[: n - 2 * reach] + a[2 * reach :]), axis=1)
+round 0 superficial V  189.5/ 240.5 p99  193.0/ 236.0 zone mean  11.9/ 10.2 sd  13.8/ 13.0 zeros 0.213/0.234 p99  57.0/ 61.5 -> white 1.099 scale 0.0604 {'scale': 0.06037053867419083, 'cells': 1.2163345794167955, 'cells_tissue': 6.6}
+round 0 deep        V   85.0/ 173.2 p99  110.0/ 203.0 zone mean  22.2/ 20.9 sd  11.2/ 11.4 zeros 0.010/0.003 p99  53.0/ 58.0 -> white 1.099 scale 0.0391 {'scale': 0.03911672410902364, 'cells': 14.0, 'cells_tissue': 14.0}
+round 1 superficial V  242.0/ 240.5 p99  244.0/ 236.0 zone mean  12.1/ 10.2 sd  13.1/ 13.0 zeros 0.223/0.234 p99  56.0/ 61.5 -> white 1.106 scale 0.0602 {'scale': 0.06018035035417878, 'cells': 1.1771039591747898, 'cells_tissue': 6.6}
+round 1 deep        V  109.0/ 173.2 p99  140.0/ 203.0 zone mean  23.3/ 20.9 sd  11.8/ 11.4 zeros 0.011/0.003 p99  57.0/ 58.0 -> white 1.106 scale 0.0380 {'scale': 0.03802563514232819, 'cells': 14.0, 'cells_tissue': 14.0}
+round 2 superficial V  240.0/ 240.5 p99  243.0/ 236.0 zone mean  11.6/ 10.2 sd  13.0/ 13.0 zeros 0.228/0.234 p99  53.0/ 61.5 -> white 1.103 scale 0.0602 {'scale': 0.060241840049168674, 'cells': 1.1560598293971478, 'cells_tissue': 6.6}
+round 2 deep        V  108.0/ 173.2 p99  139.0/ 203.0 zone mean  22.7/ 20.9 sd  11.3/ 11.4 zeros 0.013/0.003 p99  55.0/ 58.0 -> white 1.103 scale 0.0382 {'scale': 0.03820652646946862, 'cells': 14.0, 'cells_tissue': 14.0}
+round 3 superficial V  240.0/ 240.5 p99  243.0/ 236.0 zone mean  11.7/ 10.2 sd  13.0/ 13.0 zeros 0.228/0.234 p99  53.9/ 61.5 -> white 1.101 scale 0.0602 {'scale': 0.0602205754252536, 'cells': 1.1353919241616512, 'cells_tissue': 6.6}
+round 3 deep        V  108.0/ 173.2 p99  139.0/ 203.0 zone mean  23.0/ 20.9 sd  11.6/ 11.4 zeros 0.015/0.003 p99  56.0/ 58.0 -> white 1.101 scale 0.0376 {'scale': 0.03761056105327659, 'cells': 14.0, 'cells_tissue': 14.0}
+round 4 superficial V  241.0/ 240.5 p99  243.0/ 236.0 zone mean  11.5/ 10.2 sd  13.0/ 13.0 zeros 0.231/0.234 p99  54.0/ 61.5 -> white 1.103 scale 0.0604 {'scale': 0.06039592370977112, 'cells': 1.1251994724742482, 'cells_tissue': 6.6}
+round 4 deep        V  109.0/ 173.2 p99  139.0/ 203.0 zone mean  22.5/ 20.9 sd  11.5/ 11.4 zeros 0.010/0.003 p99  54.7/ 58.0 -> white 1.103 scale 0.0374 {'scale': 0.037416444819059404, 'cells': 14.0, 'cells_tissue': 14.0}
+saved triton_6mm

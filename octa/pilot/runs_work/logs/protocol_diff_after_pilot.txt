@@ -1,0 +1,18 @@
+eval/protocol.md on disk: 1032 lines; its template filled with the records of now: 1033 lines, 643 values; nothing was written.
+lines removed: 5; lines added: 6
+--- protocol.md on disk
++++ the template filled now
+@@ -489,3 +489,4 @@
+-| development: simulated | giarratano | unet | 2000 | 88 | 1 | 4 | 172; 169-191 | 3 |
+-| development: simulated | octa500_3m | unet | 2000 | 96 | 1 | 4 | 211; 192-213 | 18 |
+-| development: simulated | rose1_svc | unet | 2000 | 96 | 1 | 2 | 208; 204-211 | 6 |
++| development: simulated | giarratano | unet | 2000 | 88 | 1 | 6 | 181; 169-202 | 2 |
++| development: simulated | octa500_3m | unet | 2000 | 96 | 1 | 12 | 231; 192-333 | 18 |
++| development: simulated | rose1_dvc | unet | 2000 | 96 | 1 | 2 | 274; 242-306 | 8 |
++| development: simulated | rose1_svc | unet | 2000 | 96 | 1 | 10 | 228; 204-301 | 5 |
+@@ -499 +500 @@
+-Sum over all records in runs/ and runs_dev/: 291 min.
++Sum over all records in runs/ and runs_dev/: 378 min.
+@@ -827 +828 @@
+-- The spread between trainings on the development parts (U-Net, 2,000 steps; the primary score of each seed on the whole development part, then the standard deviation between the seeds): Giarratano, null set, seeds 0, 1 and 2: 0.842 / 0.834 / 0.834 (SD 0.004); Giarratano, earlier simulator, seeds 0, 1 and 2: 0.837 / 0.839 / 0.841 (SD 0.002); OCTA-500, null set, seeds 0, 1 and 2: 0.615 / 0.598 / 0.622 (SD 0.012); OCTA-500, earlier simulator, seeds 0, 1 and 2: 0.788 / 0.791 / 0.793 (SD 0.002); ROSE-1 superficial, null set, seeds 0 and 1: 0.509 / 0.532 (SD 0.016); ROSE-1 superficial, earlier simulator, seeds 0 and 1: 0.687 / 0.688 (SD 0.001). The trainings of the null set differ more from each other than those of the earlier
++- The spread between trainings on the development parts (U-Net, 2,000 steps; the primary score of each seed on the whole development part, then the standard deviation between the seeds): Giarratano, null set, seeds 0, 1 and 2: 0.842 / 0.834 / 0.834 (SD 0.004); Giarratano, earlier simulator, seeds 0, 1 and 2: 0.837 / 0.839 / 0.841 (SD 0.002); OCTA-500, null set, seeds 0, 1 and 2: 0.615 / 0.598 / 0.622 (SD 0.012); OCTA-500, earlier simulator, seeds 0, 1 and 2: 0.788 / 0.791 / 0.793 (SD 0.002); OCTA-500, set 'pilot_trees_export_svc', seeds 0 and 1: 0.705 / 0.657 (SD 0.033); OCTA-500, set 'pilot_units_export_svc', seeds 0 and 1: 0.718 / 0.721 (SD 0.002); ROSE-1 superficial, null set, seeds 0 and 1: 0.509 / 0.532 (SD 0.016); ROSE-1 superficial, earlier simulator, seeds 0 and 1: 0.687 / 0.688 (SD 0.001); ROSE-1 superficial, set 'pilot_trees_export_svc', seeds 0 and 1: 0.673 / 0.657 (SD 0.011); ROSE-1 superficial, set 'pilot_units_export_svc', seeds 0 and 1: 0.694 / 0.696 (SD 0.001). The trainings of the null set differ more from each other than those of the earlier

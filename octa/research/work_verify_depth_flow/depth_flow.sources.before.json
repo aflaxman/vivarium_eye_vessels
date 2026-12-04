@@ -1,0 +1,749 @@
+[
+ {
+  "citation": "Campbell JP, Zhang M, Hwang TS, Bailey ST, Wilson DJ, Jia Y, Huang D. 2017. Detailed Vascular Anatomy of the Human Retina by Projection-Resolved Optical Coherence Tomography Angiography. Scientific Reports 7:42201.",
+  "doi": "10.1038/srep42201",
+  "pmid": "28186181",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5301488/",
+  "read_as": "full text",
+  "what_it_says": "9 healthy eyes, RTVue-XR PR-OCTA. Plexus bounds: RPCP = NFL; SVP = inner 80% of GCC without NFL; ICP = outer 20% of GCC to inner 50% of INL; DCP = outer 50% of INL to outer OPL; density peaks in the GCL, at the inner border and at the outer border of the INL. The three plexuses merge into one at the edge of the FAZ; ICP and DCP merge about 6-7 mm temporal of the fovea. Peak single-voxel capillary density (Table 1) SVP 0.28/0.31, ICP 0.22/0.21, DCP 0.13/0.15 para-/perifoveal.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "An D, Yu P, Freund KB, Yu DY, Balaratnasingam C. 2020. Three-Dimensional Characterization of the Normal Human Parafoveal Microvasculature Using Structural Criteria and High-Resolution Confocal Microscopy. Investigative Ophthalmology & Visual Science 61(10):3.",
+  "doi": "10.1167/iovs.61.10.3",
+  "pmid": "32749461",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7443114/",
+  "read_as": "full text",
+  "what_it_says": "16 donor eyes, perfusion-labelled confocal stacks 0.5-1.4 mm from the foveola. Inflow: 79% artery -> SVP arteriole -> SVP capillaries -> ICP -> a1 -> DCP; 21% arteriole straight to the ICP; the DCP is always fed from the ICP, never directly from the SVP. Outflow: seven patterns (SVP alone 34.2%, ICP alone 7.6%, DCP alone 4.0%, converging 54.1%); 11 pathways per mm2; v3 venules 219/181/118 in SVP/ICP/DCP over 32 fields of 0.635 mm. Diameters: DCP capillary 6.9 +- 0.9, a1 8.4, a2 10.9, a3 17.9, a4 31.5, v1 9.8, v2 12.1, v3 18.8, v4 36.7 um.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Hirano T, Chanwimol K, Weichsel J, Tepelus T, Sadda S. 2018. Distinct Retinal Capillary Plexuses in Normal Eyes as Observed in Optical Coherence Tomography Angiography Axial Profile Analysis. Scientific Reports 8:9380.",
+  "doi": "10.1038/s41598-018-27536-5",
+  "pmid": "29925927",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6010462/",
+  "read_as": "full text",
+  "what_it_says": "22 healthy eyes, Spectralis OCT2 full-spectrum OCTA (7 um axial). ICP and DCP are sharp peaks at the inner and outer INL boundary everywhere from 12.5 deg nasal to 22.5 deg temporal; at 22.5 deg temporal they are still about 25 um apart (they do not merge). The parafoveal SVP has two peaks (NFL-GCL junction and within the GCL); the perifoveal SVP has one, shifted toward the ILM nasally, superiorly and inferiorly.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Nesper PL, Fawzi AA. 2018. Human Parafoveal Capillary Vascular Anatomy and Connectivity Revealed by Optical Coherence Tomography Angiography. Investigative Ophthalmology & Visual Science 59(10):3858-3867.",
+  "doi": "10.1167/iovs.18-24710",
+  "pmid": "30073360",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6071478/",
+  "read_as": "full text",
+  "what_it_says": "20 healthy eyes, Cirrus AngioPlex 3x3 mm. SCP arterioles lie anterior to adjacent venules in all eyes; arterioles and venules of the SCP connect to each of the three plexuses (parallel 'hammock' model with anastomoses); DCP vortices drain through a central channel into SCP venules and their capillaries cross the horizontal raphe. Slabs: SCP ILM to IPL-55 um, MCP IPL-55 to IPL-6 um, DCP IPL-6 to IPL+50 um.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Cabral D, Pereira T, Ledesma-Gil G, Rodrigues C, Coscas F, Sarraf D, Freund KB. 2020. Volume Rendering of Dense B-Scan Optical Coherence Tomography Angiography to Evaluate the Connectivity of Macular Blood Flow. Investigative Ophthalmology & Visual Science 61(6):44.",
+  "doi": "10.1167/iovs.61.6.44",
+  "pmid": "32561927",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7415320/",
+  "read_as": "full text",
+  "what_it_says": "14 healthy eyes, Spectralis dense B-scan OCTA with 3-D graph. All 126 shortest paths between adjacent superficial arterioles and venules ran through the deep vascular complex, none stayed in the SVC; most DCP input came from the ICP, some directly from the SVC; ascending DCP venules start in vortices. Supports a predominantly serial arrangement.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Lavia C, Mece P, Nassisi M, Bonnin S, Marie-Louise J, Couturier A, Erginay A, Tadayoni R, Gaudric A. 2020. Retinal Capillary Plexus Pattern and Density from Fovea to Periphery Measured in Healthy Eyes with Swept-Source Optical Coherence Tomography Angiography. Scientific Reports 10:1474.",
+  "doi": "10.1038/s41598-020-58359-y",
+  "pmid": "32001769",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6992636/",
+  "read_as": "full text",
+  "what_it_says": "10 healthy eyes, PLEX Elite 9000 3x3 mm montages to 11 mm. Depth below the ILM on the temporal meridian: at 1 mm SVP peak 67 um, SVP-ICP 48 um, ICP-DCP 42 um; at 2-4 mm ICP 109-91 um and DCP 157-121 um; ICP-DCP 30/24/18 um at 6/7/8 mm; from 9 mm only SVP and DCP, about 50-55 um apart. Three plexuses in 100% of eyes to 3 mm, none at 9 mm; the ICP vanishes at 8-9 mm (9-10 mm nasally) and does not merge with the DCP. Capillary density by plexus and sector at 1-10 mm (Table 1).",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Freund KB, Sarraf D, Leong BCS, Garrity ST, Vupparaboina KK, Dansingani KK. 2018. Association of Optical Coherence Tomography Angiography of Collaterals in Retinal Vein Occlusion With Major Venous Outflow Through the Deep Vascular Complex. JAMA Ophthalmology 136(11):1262-1270.",
+  "doi": "10.1001/jamaophthalmol.2018.3586",
+  "pmid": "30352115",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6248171/",
+  "read_as": "abstract",
+  "what_it_says": "Diseased eyes (vein occlusion), indirect evidence only: all 101 collateral vessels of 23 eyes ran at least partly through the deep vascular complex and none only in the SVP; taken as support for a serial arrangement with venous outflow through the deep complex.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Hormel TT, Jia Y, Jian Y, Hwang TS, Bailey ST, Pennesi ME, Wilson DJ, Morrison JC, Huang D. 2021. Plexus-specific retinal vascular anatomy and pathologies as seen by projection-resolved optical coherence tomographic angiography. Progress in Retinal and Eye Research 80:100878.",
+  "doi": "10.1016/j.preteyeres.2020.100878",
+  "pmid": "32712135",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7855241/",
+  "read_as": "full text",
+  "what_it_says": "Review. Lower border of the ganglion-cell-layer plexus = 67% of GCL+IPL thickness below the NFL-GCL boundary (density minimum); ICP at the IPL/INL boundary and DCP at the INL/OPL boundary as two narrow laminae; nerve-fibre-layer plexus stacks about every 47 um of NFL and is absent where the NFL is under 18 um (citing Jia 2017); the capillary organisation is neither strictly serial nor parallel.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Snodderly DM, Weinhaus RS, Choi JC. 1992. Neural-vascular relationships in central retina of macaque monkeys (Macaca fascicularis). Journal of Neuroscience 12(4):1169-1193.",
+  "doi": "10.1523/JNEUROSCI.12-04-01169.1992",
+  "pmid": "1556592",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6575794/",
+  "read_as": "abstract",
+  "what_it_says": "ANIMAL (macaque). Two capillary planes bracket the inner nuclear layer throughout the central retina; near the fovea a second pair brackets the ganglion cell layer; the inner network becomes multilayered where the nerve fibre layer is thick. Median capillary diameter 4.5-4.7 um in the nerve fibre layer, 5.0 um at the outer border of the inner nuclear layer.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Jia Y, Simonett JM, Wang J, Hua X, Liu L, Hwang TS, Huang D. 2017. Wide-Field OCT Angiography Investigation of the Relationship Between Radial Peripapillary Capillary Plexus Density and Nerve Fiber Layer Thickness. Investigative Ophthalmology & Visual Science 58(12):5188-5194.",
+  "doi": "10.1167/iovs.17-22593",
+  "pmid": "29049718",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5637456/",
+  "read_as": "full text",
+  "what_it_says": "10 healthy eyes, RTVue-XR. The radial peripapillary (nerve-fibre-layer) plexus is absent where the NFL is thinner than 17.9 um; its en face density follows a stacked-layer model with 9 um layers, volume density 19% at instrument resolution (11.2% corrected), ceiling 84%, half maximum at NFL 48 um; one, two, three stacked capillaries at NFL 40, 80, 120 um; dense plexus reaches 5.0-5.5 mm from the disc centre along the arcuate bundles.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Leahy C, Radhakrishnan H, Weiner G, Goldberg JL, Srinivasan VJ. 2015. Mapping the 3D Connectivity of the Rat Inner Retinal Vascular Network Using OCT Angiography. Investigative Ophthalmology & Visual Science 56(10):5785-5793.",
+  "doi": "10.1167/iovs.15-17210",
+  "pmid": "26325417",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4559217/",
+  "read_as": "full text",
+  "what_it_says": "ANIMAL (rat, 3 eyes, one data set for these numbers). Branches joining layers: superficial-intermediate 77.2 per mm2, superficial-deep 26.9 per mm2, intermediate-deep 253.0 per mm2; opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Curcio CA, Messinger JD, Sloan KR, Mitra A, McGwin G, Spaide RF. 2011. Human chorioretinal layer thicknesses measured in macula-wide, high-resolution histologic sections. Investigative Ophthalmology & Visual Science 52(7):3943-3954.",
+  "doi": "10.1167/iovs.10-6377",
+  "pmid": "21421869",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3175964/",
+  "read_as": "full text",
+  "what_it_says": "18 donor maculas (40-92 y), 0.8 um resin sections, not corrected for shrinkage (median 14.5%, 29% in the fovea). At 1 mm nasal / temporal: NFL 18.4 / 11.1, GCL 72.8 / 56.7, IPL 36.9 / 35.3, INL 63.9 / 59.1, OPL (synaptic + pedicles) 13.8 / 12.9, Henle 48.9 / 54.5, total retina 336.6 / 323.6 um; foveal centre 158.8 um (205 corrected). GCL thickest at 0.8-1 mm and 13.8-19.6 um at 3 mm. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Nieves-Moreno M, Martinez-de-la-Casa JM, Cifuentes-Canorea P, Sastre-Ibanez M, Santos-Bueso E, Saenz-Frances F, Morales-Fernandez L, Garcia-Feijoo J. 2017. Normative database for separate inner retinal layers thickness using spectral domain optical coherence tomography in Caucasian population. PLoS One 12(7):e0180450.",
+  "doi": "10.1371/journal.pone.0180450",
+  "pmid": "28678834",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5498048/",
+  "read_as": "full text",
+  "what_it_says": "297 healthy eyes, Spectralis automated segmentation, ETDRS sectors by age group (means, percentiles). Age 18-33: total retina central 277, inner ring 331-351, outer ring 284-322 um; RNFL inner ring 17-26, outer ring 19 (temporal) to 53 (nasal) um; GCL inner ring 46.5-50.7, outer ring 31.5-35.0 um; IPL inner ring 42-44, outer ring 27.5-31.9 um. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Dubis AM, McAllister JT, Carroll J. 2009. Reconstructing foveal pit morphology from optical coherence tomography imaging. British Journal of Ophthalmology 93(9):1223-1227.",
+  "doi": "10.1136/bjo.2008.150110",
+  "pmid": "19474001",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3327485/",
+  "read_as": "full text",
+  "what_it_says": "Foveal pit as a difference of two Gaussians; 39 emmetropes (Stratus): depth 122 um (SD 20.2), rim-to-rim diameter 1.97 mm (SD 0.177), maximum slope 12.2 deg. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Wagner-Schuman M, Dubis AM, Nordgren RN, Lei Y, Odell D, Chiao H, Weh E, Fischer W, Sulai Y, Dubra A, Carroll J. 2011. Race- and sex-related differences in retinal thickness and foveal pit morphology. Investigative Ophthalmology & Visual Science 52(1):625-634.",
+  "doi": "10.1167/iovs.10-5886",
+  "pmid": "20861480",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3053303/",
+  "read_as": "full text",
+  "what_it_says": "90 healthy adults, Cirrus, lateral scale corrected for axial length: pit depth 0.114 +- 0.025 mm (Caucasian) and 0.129 +- 0.019 mm (African American), diameter 1.88 +- 0.16 and 2.07 +- 0.22 mm (range 1.54-2.51), slope about 12 +- 3 deg. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Dubis AM, Hansen BR, Cooper RF, Beringer J, Dubra A, Carroll J. 2012. Relationship between the foveal avascular zone and foveal pit morphology. Investigative Ophthalmology & Visual Science 53(3):1628-1636.",
+  "doi": "10.1167/iovs.11-8488",
+  "pmid": "22323466",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3339921/",
+  "read_as": "full text",
+  "what_it_says": "42 subjects: pit depth 0.116 +- 0.026 mm, diameter 1.85 +- 0.23 mm, slope 12.5 +- 3.2 deg, volume 0.081 +- 0.035 mm3; FAZ area 0.43 +- 0.25 mm2 (0.05-1.05), FAZ diameter 0.66 +- 0.22 mm; FAZ area vs pit volume rho2 = 0.46. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Chui TYP, Zhong Z, Song H, Burns SA. 2012. Foveal avascular zone and its relationship to foveal pit shape. Optometry and Vision Science 89(5):602-610.",
+  "doi": "10.1097/OPX.0b013e3182504227",
+  "pmid": "22426172",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3348263/",
+  "read_as": "full text",
+  "what_it_says": "15 eyes, AOSLO capillary maps and Spectralis: FAZ area 0.33 +- 0.19 mm2, effective diameter 622 +- 203 um (231-916); pit depth 122 +- 29 um, width at half depth 912 +- 148 um, crest-to-crest 2374 +- 340 um, central thickness 223 +- 36 um, maximum thickness at the crest 343 +- 23 um. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Najeeb S, Ganne P, Damagatla M, Chaitanya G, Krishnappa NC. 2022. Mapping the thickness of retinal layers using Spectralis spectral domain optical coherence tomography in Indian eyes. Indian Journal of Ophthalmology 70(8):2990-2997.",
+  "doi": "10.4103/ijo.IJO_81_22",
+  "pmid": "35918959",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9672761/",
+  "read_as": "full text",
+  "what_it_says": "308 healthy eyes, Spectralis automated segmentation, every layer by ETDRS sector and age group (Table 2). Under 30 y, inner ring temporal: RNFL 16.3, GCL 47.1, IPL 40.5, INL 36.8, OPL 32.0, ONL 66.1, total 320.5 um; outer ring temporal 17.5, 38.1, 32.8, 33.9, 27.5, 55.0, 281.3 um; outer ring nasal RNFL 46.8 um. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Gabriele ML, Ishikawa H, Wollstein G, Bilonick RA, Kagemann L, Wojtkowski M, Srinivasan VJ, Fujimoto JG, Duker JS, Schuman JS. 2007. Peripapillary nerve fiber layer thickness profile determined with high speed, ultrahigh resolution optical coherence tomography high-density scanning. Investigative Ophthalmology & Visual Science 48(7):3154-3160.",
+  "doi": "10.1167/iovs.06-1416",
+  "pmid": "17591885",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1950319/",
+  "read_as": "full text",
+  "what_it_says": "12 healthy eyes: peripapillary RNFL thins with distance from the disc centre by 50.9 (inferior), 53.7 (superior), 53.2 (nasal) and 32.8 (temporal) um per mm; disc radius 1.2 +- 0.1 mm; at 1.7 mm Stratus gives 103 um overall (72 temporal, 128 superior, 79 nasal, 133 inferior). Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Bagci AM, Shahidi M, Ansari R, Blair M, Blair NP, Zelkha R. 2008. Thickness profiles of retinal layers by optical coherence tomography image segmentation. American Journal of Ophthalmology 146(5):679-687.",
+  "doi": "10.1016/j.ajo.2008.06.010",
+  "pmid": "18707672",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2590782/",
+  "read_as": "full text",
+  "what_it_says": "Stratus, 15 normal subjects: mean over a 6 mm scan NFL 31, GCL+IPL 68, INL 30, OPL 32, ONL+inner segments 77 um; along the scan GCL+IPL 13-102, INL 7-40, OPL 16-54 um. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Invernizzi A, Pellegrini M, Acquistapace A, Benatti E, Erba S, Cozzi M, Cigada M, Viola F, Gillies M, Staurenghi G. 2018. Normative Data for Retinal-Layer Thickness Maps Generated by Spectral-Domain OCT in a White Population. Ophthalmology Retina 2(8):808-815.",
+  "doi": "10.1016/j.oret.2017.12.012",
+  "pmid": "31047534",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/31047534/",
+  "read_as": "abstract",
+  "what_it_says": "200 healthy white eyes (39.9 +- 13.9 y), Spectralis ETDRS maps of each layer; effects of sex and axial length; values not in the abstract.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Yu PK, Balaratnasingam C, Cringle SJ, McAllister IL, Provis J, Yu DY. 2010. Microstructure and network organization of the microvasculature in the human macula. Investigative Ophthalmology & Visual Science 51(12):6735-6743.",
+  "doi": "10.1167/iovs.10-5415",
+  "pmid": "20688746",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/20688746/",
+  "read_as": "abstract",
+  "what_it_says": "16 donor eyes: about nine pairs of arterioles and venules supply the parafovea; each arteriole has about 10 generations and 3.5 orders within 1.2 mm; on average about 2.9 arterioles supply the terminal capillary ring.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Tan PEZ, Yu PK, Balaratnasingam C, Cringle SJ, Morgan WH, McAllister IL, Yu DY. 2012. Quantitative confocal imaging of the retinal microvasculature in the human retina. Investigative Ophthalmology & Visual Science 53(9):5728-5736.",
+  "doi": "10.1167/iovs.12-10017",
+  "pmid": "22836777",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/22836777/",
+  "read_as": "abstract",
+  "what_it_says": "16 donor eyes, 3 mm superior to the disc: four capillary networks (NFL; ganglion cell layer; IPL/superficial INL border; deep INL/OPL border) with capillary density 13.69%, 26.74%, 11.28% and 16.12%.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Chan G, Balaratnasingam C, Yu PK, Morgan WH, McAllister IL, Cringle SJ, Yu DY. 2012. Quantitative morphometry of perifoveal capillary networks in the human retina. Investigative Ophthalmology & Visual Science 53(9):5502-5514.",
+  "doi": "10.1167/iovs.12-10265",
+  "pmid": "22815351",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/22815351/",
+  "read_as": "abstract",
+  "what_it_says": "17 donor eyes, 2 mm nasal of the fovea: four networks (NFL; ganglion cell layer + superficial IPL; deep IPL + superficial INL; deep INL); NFL and deep INL networks laminar, the two between three-dimensional; no difference in capillary diameter.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Iwasaki M, Inomata H. 1986. Relation between superficial capillaries and foveal structures in the human retina. Investigative Ophthalmology & Visual Science 27(12):1698-1705.",
+  "doi": "",
+  "pmid": "3793399",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/3793399/",
+  "read_as": "abstract",
+  "what_it_says": "Human histology: no superficial capillaries where the ganglion cell layer is thinner than 15 um; at 15-45 um they lie on its outer boundary; above 45 um within it; in the non-temporal perifovea on its inner boundary; major vessels touch the ganglion cell layer in the same position.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Paques M, Tadayoni R, Sercombe R, Laurent P, Genevois O, Gaudric A, Vicaut E. 2003. Structural and hemodynamic analysis of the mouse retinal microcirculation. Investigative Ophthalmology & Visual Science 44(11):4960-4967.",
+  "doi": "10.1167/iovs.02-0738",
+  "pmid": "14578423",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/14578423/",
+  "read_as": "abstract",
+  "what_it_says": "ANIMAL (mouse). About 70% of capillary connections on the arteriolar side lead into the deep layer; deep-layer red cell velocity 1.26 +- 0.34 mm/s, white cells 0.8 +- 0.32 mm/s.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Fouquet S, Vacca O, Sennlaub F, Paques M. 2017. The 3D Retinal Capillary Circulation in Pigs Reveals a Predominant Serial Organization. Investigative Ophthalmology & Visual Science 58(13):5754-5763.",
+  "doi": "10.1167/iovs.17-22097",
+  "pmid": "29114842",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/29114842/",
+  "read_as": "abstract",
+  "what_it_says": "ANIMAL (pig, peripapillary). Arteries feed only the superficial plexus; the deep plexus is a mosaic of watersheds about 300-600 um wide, each drained by one or two venules; serial organisation.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Garrity ST, Iafe NA, Phasukkijwatana N, Chen X, Sarraf D. 2017. Quantitative Analysis of Three Distinct Retinal Capillary Plexuses in Healthy Eyes Using Optical Coherence Tomography Angiography. Investigative Ophthalmology & Visual Science 58(12):5548-5555.",
+  "doi": "10.1167/iovs.17-22036",
+  "pmid": "29075766",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/29075766/",
+  "read_as": "abstract",
+  "what_it_says": "152 normal eyes, RTVue XR Avanti 3x3 mm: vessel length density 15.48 +- 2.04 (SCP), 15.28 +- 1.82 (ICP), 16.33 +- 2.32 (DCP) mm-1; FAZ 0.270 +- 0.101 mm2; loss 0.22-0.30% per year of age.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Muraoka Y, Uji A, Ishikura M, Iida Y, Ooto S, Tsujikawa A. 2018. Segmentation of the Four-Layered Retinal Vasculature Using High-Resolution Optical Coherence Tomography Angiography Reveals the Microcirculation Unit. Investigative Ophthalmology & Visual Science 59(15):5847-5853.",
+  "doi": "10.1167/iovs.18-25301",
+  "pmid": "30535425",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/30535425/",
+  "read_as": "abstract",
+  "what_it_says": "10 healthy eyes, averaged high-resolution OCTA: plexuses at the top and bottom of the INL are vortex arrangements whose centres coincide with the venules of the ganglion cell layer; radial peripapillary capillaries reach the central macula.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Chandrasekera E, An D, McAllister IL, Yu DY, Balaratnasingam C. 2018. Three-Dimensional Microscopy Demonstrates Series and Parallel Organization of Human Peripapillary Capillary Plexuses. Investigative Ophthalmology & Visual Science 59(11):4327-4344.",
+  "doi": "10.1167/iovs.18-24105",
+  "pmid": "30193305",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/30193305/",
+  "read_as": "abstract",
+  "what_it_says": "5 donor eyes, next to the disc: four plexuses (NFL, ganglion cell layer, inner and outer boundary of the INL); only the superficial plexus receives branches directly from precapillary arterioles and drains directly to postcapillary venules; series and parallel.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Tick S, Rossant F, Ghorbel I, Gaudric A, Sahel JA, Chaumet-Riffaud P, Paques M. 2011. Foveal shape and structure in a normal population. Investigative Ophthalmology & Visual Science 52(8):5105-5110.",
+  "doi": "10.1167/iovs.10-7005",
+  "pmid": "21803966",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/21803966/",
+  "read_as": "abstract",
+  "what_it_says": "110 healthy eyes: in 6.7% the inner nuclear layer is continuous over the foveal centre, in 7.3% the inner layers are completely separated; central thickness correlates inversely with the size of the avascular zone.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Cohen MJ, Kaliner E, Frenkel S, Kogan M, Miron H, Blumenthal EZ. 2008. Morphometric analysis of human peripapillary retinal nerve fiber layer thickness. Investigative Ophthalmology & Visual Science 49(3):941-944.",
+  "doi": "10.1167/iovs.07-0621",
+  "pmid": "18326716",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/18326716/",
+  "read_as": "abstract",
+  "what_it_says": "Histology of 17 normal eyes: RNFL at the 3.5 mm ring 60.3 +- 19.5 um overall (superior 75.3, inferior 69.4, nasal 48.1, temporal 49.2); thinner on larger rings with unchanged quadrant shares.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Bonnin S, Mane V, Couturier A, Julien M, Paques M, Tadayoni R, Gaudric A. 2015. New insight into the macular deep vascular plexus imaged by optical coherence tomography angiography. Retina 35(11):2347-2352.",
+  "doi": "10.1097/IAE.0000000000000839",
+  "pmid": "26469532",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/26469532/",
+  "read_as": "abstract",
+  "what_it_says": "41 normal eyes, RTVue 3x3 mm: on average 7 pairs of arterioles and venules per scan in the superficial plexus; the deep plexus is made of capillary vortices whose centres lie along the superficial venules.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Xu X, Yannuzzi NA, Fernandez-Avellaneda P, Echegaray JJ, Tran KD, Russell JF, Patel NA, Hussain RM, Sarraf D, Freund KB. 2019. Differentiating Veins From Arteries on Optical Coherence Tomography Angiography by Identifying Deep Capillary Plexus Vortices. American Journal of Ophthalmology 207:363-372.",
+  "doi": "10.1016/j.ajo.2019.06.009",
+  "pmid": "31226248",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/31226248/",
+  "read_as": "abstract",
+  "what_it_says": "Identifying veins as the vessels that originate from deep-plexus vortices gave 94.7 +- 2.6% correct artery/vein labels on OCTA (75.4% with the capillary-free-zone rule alone).",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Scheibe P, Lazareva A, Braumann UD, Reichenbach A, Wiedemann P, Francke M, Rauscher FG. 2014. Parametric model for the 3D reconstruction of individual fovea shape from OCT data. Experimental Eye Research 119:19-26.",
+  "doi": "10.1016/j.exer.2013.11.008",
+  "pmid": "24291205",
+  "url": "https://www.halirutan.de/images/download/paper/exer2014.pdf",
+  "read_as": "full text",
+  "what_it_says": "230 healthy subjects, Spectralis, 5184 radial fits. Thickness above the foveal centre M(r) = mu sigma^2 r^gamma exp(-mu r^gamma) + alpha (1 - exp(-mu r^gamma)), r in mm; mean (SD) mu 1.28 (0.290), sigma 0.471 (0.0649), gamma 1.69 (0.243), alpha 0.0586 (0.0452); fit error 1.40 um; central minimum thickness 230 +- 19 um. Read from the author's preprint PDF.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Demirkaya N, van Dijk HW, van Schuppen SM, Abramoff MD, Garvin MK, Sonka M, Schlingemann RO, Verbraak FD. 2013. Effect of age on individual retinal layer thickness in normal eyes as measured with spectral-domain optical coherence tomography. Investigative Ophthalmology & Visual Science 54(7):4934-4940.",
+  "doi": "10.1167/iovs.13-11913",
+  "pmid": "23761080",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5963176/",
+  "read_as": "full text",
+  "what_it_says": "120 healthy eyes (18-81 y), Topcon 3D OCT-1000 with the Iowa algorithm: pericentral GCL -0.103 um per year, peripheral IPL -0.046, foveal outer segments -0.088, RPE +0.066, peripapillary RNFL -0.133 um per year (thickness tables are images, not read). Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Trinh M, Khou V, Zangerl B, Kalloniatis M, Nivison-Smith L. 2021. Modelling normal age-related changes in individual retinal layers using location-specific OCT analysis. Scientific Reports 11:558.",
+  "doi": "10.1038/s41598-020-79424-6",
+  "pmid": "33436715",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7804110/",
+  "read_as": "full text",
+  "what_it_says": "253 healthy eyes, Spectralis 8x8 grid (0.86 mm cells): INL, IPL and OPL peak at about 6 deg eccentricity; per-location thicknesses are in the supplement (not opened). Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Gu B, Wang X, Twa MD, Tam J, Girkin CA, Zhang Y. 2018. Noninvasive in vivo characterization of erythrocyte motion in human retinal capillaries using high-speed adaptive optics near-confocal imaging. Biomedical Optics Express 9(8):3653-3677.",
+  "doi": "10.1364/BOE.9.003653",
+  "pmid": "30338146",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6191635/",
+  "read_as": "full text",
+  "what_it_says": "7 healthy subjects, 800 frames/s, 92 parafoveal capillaries (5.8 +- 0.7 um): systolic 2.24 (0.80-4.24), diastolic 0.94 (0.32-1.96), mean 1.49 (0.51-2.83) mm/s, pulsatility index 0.88 (0.57-1.57); 65.5 +- 14.0 erythrocytes per cardiac cycle in single-file capillaries; one 0.25 s arrest in 92 capillaries; a third-order arteriole reached 10 mm/s. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Neriyanuri S, Bedggood P, Symons RCA, Metha AB. 2023. Flow heterogeneity and factors contributing to the variability in retinal capillary blood flow. Investigative Ophthalmology & Visual Science 64(10):15.",
+  "doi": "10.1167/iovs.64.10.15",
+  "pmid": "37450310",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10353743/",
+  "read_as": "full text",
+  "what_it_says": "3 healthy subjects, 72 capillary segments 1-2.5 deg from fixation: diameter 4.33 +- 0.90 um (3.00-7.75), cycle-mean velocity 1.18 +- 0.46 mm/s (0.26-2.30), systolic 1.87 +- 0.73, diastolic 0.65 +- 0.31 mm/s, tube haematocrit 0.41 +- 0.08, 48.06 +- 14.84 cells/mm, segment length 230 +- 128 um; diameter does not predict flow. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Bedggood P, Metha A. 2019. Mapping flow velocity in the human retinal capillary network with pixel intensity cross correlation. PLoS One 14(6):e0218918.",
+  "doi": "10.1371/journal.pone.0218918",
+  "pmid": "31237930",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6592569/",
+  "read_as": "full text",
+  "what_it_says": "Method paper (3 healthy subjects, 200-400 frames/s): capillary velocity up to about 3 mm/s in systole, values above 4.5 mm/s rejected; transit time heterogeneity plotted for 280 segments without printed values. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Tam J, Tiruveedhula P, Roorda A. 2011. Characterization of single-file flow through human retinal parafoveal capillaries using an adaptive optics scanning laser ophthalmoscope. Biomedical Optics Express 2(4):781-793.",
+  "doi": "10.1364/BOE.2.000781",
+  "pmid": "21483603",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3072121/",
+  "read_as": "full text",
+  "what_it_says": "One subject, 21 capillary segments near the FAZ: leukocytes 1.80 +- 0.22 mm/s, plasma gaps 1.30 +- 0.55 mm/s, pulsatility index 0.54-0.61; 6 of 21 segments are leukocyte-preferred thoroughfares, 2 of 21 plasma-gap capillaries. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Warner RL, Gast TJ, Sapoznik KA, Carmichael-Martins A, Burns SA. 2021. Measuring temporal and spatial variability of red blood cell velocity in human retinal vessels. Investigative Ophthalmology & Visual Science 62(14):29.",
+  "doi": "10.1167/iovs.62.14.29",
+  "pmid": "34846516",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8648047/",
+  "read_as": "full text",
+  "what_it_says": "Dual-beam AOSLO, superficial plexus: capillary velocity 1.70 mm/s (0.93-3.32; 15 capillaries); variation over repeated sessions 7% in arterioles, 19% in capillaries, 8% in venules. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Zhong Z, Song H, Chui TYP, Petrig BL, Burns SA. 2011. Noninvasive measurements and analysis of blood velocity profiles in human retinal vessels. Investigative Ophthalmology & Visual Science 52(7):4151-4157.",
+  "doi": "10.1167/iovs.10-6940",
+  "pmid": "21467177",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3175937/",
+  "read_as": "full text",
+  "what_it_says": "AOSLO line scans, 3 subjects: velocity profiles are blunter than a parabola; centreline/mean ratio in veins falls from 1.65 at 107 um to 1.36 at 32 um; arteries below 2, bluntest in diastole. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Zhong Z, Petrig BL, Qi X, Burns SA. 2008. In vivo measurement of erythrocyte velocity and retinal blood flow using adaptive optics scanning laser ophthalmoscopy. Optics Express 16(17):12746-12756.",
+  "doi": "10.1364/oe.16.012746",
+  "pmid": "18711513",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2738983/",
+  "read_as": "full text",
+  "what_it_says": "One arterial bifurcation: 65 um, 11.53 mm/s, 2.30 uL/min; 61 um, 11.68 mm/s, 2.04 uL/min; 28 um, 8.88 mm/s, 0.33 uL/min. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Luo T, Gast TJ, Vermeer TJ, Burns SA. 2017. Retinal vascular branching in healthy and diabetic subjects. Investigative Ophthalmology & Visual Science 58(5):2685-2694.",
+  "doi": "10.1167/iovs.17-21653",
+  "pmid": "28525557",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6024667/",
+  "read_as": "full text",
+  "what_it_says": "26 healthy subjects, AOSLO lumen diameters at bifurcations (parents 20-100 um): junction exponent 2.59 for large arteries, 1.95 for large veins, 1.7 for small veins, smaller still for small arterioles; Murray's 3 outside the 95% limits; bifurcation angle 78 deg (SD 18). Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Neriyanuri S, Bedggood P, Symons RCA, Metha A. 2023. Mapping the human parafoveal vascular network to understand flow variability in capillaries. PLoS One 18(10):e0292962.",
+  "doi": "10.1371/journal.pone.0292962",
+  "pmid": "37831712",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10575526/",
+  "read_as": "full text",
+  "what_it_says": "Same 72 capillaries with the network traced: distance from the feeding arteriole 447 um (178-817), branch order median 6 (1-9), junction exponents at capillary junctions 2.13 and 2.19 (0.75-5.84); diastolic velocity rises and pulsatility falls with distance from the arteriole. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Bedggood P, Ding Y, Metha A. 2024. Changes to the shape, orientation and packing of red cells as a function of retinal capillary size. Biomedical Optics Express 15(2):558-578.",
+  "doi": "10.1364/BOE.511093",
+  "pmid": "38404337",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10890884/",
+  "read_as": "full text",
+  "what_it_says": "121 single-file capillaries in 3 healthy adults: lumen 5.04 um (3.30-7.00); centre-to-centre spacing of red cells 20.42 um (SD 7.18; 95% range 10.1-38.8). Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Duan A, Bedggood PA, Bui BV, Metha AB. 2016. Evidence of Flicker-Induced Functional Hyperaemia in the Smallest Vessels of the Human Retinal Blood Supply. PLoS One 11(9):e0162621.",
+  "doi": "10.1371/journal.pone.0162621",
+  "pmid": "27617960",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5019460/",
+  "read_as": "full text",
+  "what_it_says": "67 vessel segments 580-750 um from the foveal centre: capillaries (below 8 um) 5.3 +- 1.5 um. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Ebrahimi S, Bedggood P, Ding Y, Metha A, Bagchi P. 2024. A High-Fidelity Computational Model for Predicting Blood Cell Trafficking and 3D Capillary Hemodynamics in Retinal Microvascular Networks. Investigative Ophthalmology & Visual Science 65(13):37.",
+  "doi": "10.1167/iovs.65.13.37",
+  "pmid": "39546289",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11580294/",
+  "read_as": "full text",
+  "what_it_says": "MODEL (cell-resolved simulation of superficial parafoveal networks): inlet haematocrit 30%, capillary haematocrit about 0.22 (0.14-0.31), whole-blood to red-cell velocity ratio 0.65-0.85, cell-free layer 0.8-1.8 um, wall shear stress 10-80 dyn/cm2. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Riva CE, Grunwald JE, Sinclair SH, Petrig BL. 1985. Blood velocity and volumetric flow rate in human retinal vessels. Investigative Ophthalmology & Visual Science 26(8):1124-1132.",
+  "doi": "",
+  "pmid": "4019103",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/4019103/",
+  "read_as": "abstract",
+  "what_it_says": "Laser Doppler velocimetry: flow varies with diameter to the power 2.76 +- 0.16 in arteries (39-134 um) and 2.84 +- 0.12 in veins (64-177 um); total retinal flow 33 +- 9.6 (arterial) and 34 +- 6.3 (venous) uL/min in 12 eyes.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Garhofer G, Werkmeister R, Dragostinoff N, Schmetterer L. 2012. Retinal blood flow in healthy young subjects. Investigative Ophthalmology & Visual Science 53(2):698-703.",
+  "doi": "10.1167/iovs.11-8624",
+  "pmid": "22247463",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/22247463/",
+  "read_as": "abstract",
+  "what_it_says": "64 healthy volunteers, laser Doppler velocimetry: total retinal blood flow 44.0 +- 13.3 uL/min; highest inferotemporal, lowest superonasal; velocity linear in diameter.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Doblhoff-Dier V, Schmetterer L, Vilser W, Garhofer G, Groschl M, Leitgeb RA, Werkmeister RM. 2014. Measurement of the total retinal blood flow using dual beam Fourier-domain Doppler optical coherence tomography with orthogonal detection planes. Biomedical Optics Express 5(2):630-642.",
+  "doi": "10.1364/BOE.5.000630",
+  "pmid": "24575355",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3920891/",
+  "read_as": "full text",
+  "what_it_says": "4 healthy subjects: total flow 35.7 +- 4.1 (arterial), 36.0 +- 4.5 (venous) uL/min; temporal 23-25, nasal 11-15 uL/min; log-log slope of flow on diameter about 3 in veins and 3.7 in arteries above 65 um; a 60 um vessel carries about 1 uL/min. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Werkmeister RM, Schmidl D, Aschinger G, Doblhoff-Dier V, Palkovits S, Wirth M, Garhofer G, Linsenmeier RA, Leitgeb RA, Schmetterer L. 2015. Retinal oxygen extraction in humans. Scientific Reports 5:15763.",
+  "doi": "10.1038/srep15763",
+  "pmid": "26503332",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4621499/",
+  "read_as": "abstract",
+  "what_it_says": "8 healthy subjects, dual-beam Doppler OCT: total retinal blood flow 44.3 +- 9.0 uL/min (18.7 +- 4.2 under 100% oxygen).",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Joseph A, Guevara-Torres A, Schallek J. 2019. Imaging single-cell blood flow in the smallest to largest vessels in the living retina. eLife 8:e45077.",
+  "doi": "10.7554/eLife.45077",
+  "pmid": "31084705",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6516827/",
+  "read_as": "full text",
+  "what_it_says": "ANIMAL (mouse). 123 vessels of 3.2-45.8 um: velocity 0.5-23.1 mm/s; flow ~ D^2.56 (arterioles) and D^2.49 (venules); pulsatility index 0.67 in a 25 um arteriole, 0.18 in a 33.5 um venule; blunted velocity profile. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Kornfield TE, Newman EA. 2014. Regulation of blood flow in the retinal trilaminar vascular network. Journal of Neuroscience 34(34):11504-11513.",
+  "doi": "10.1523/JNEUROSCI.1971-14.2014",
+  "pmid": "25143628",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4138352/",
+  "read_as": "full text",
+  "what_it_says": "ANIMAL (rat). Capillary red-cell flux 61.0 (superficial), 42.2 (intermediate), 39.4 (deep) cells/s; capillary length density 1.74 / 1.56 / 2.85 um per 100 um2; an estimated 70% of the blood passes the superficial capillaries first and then the intermediate and deep ones. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Glucksberg MR, Dunn R. 1993. Direct measurement of retinal microvascular pressures in the live, anesthetized cat. Microvascular Research 45(2):158-165.",
+  "doi": "10.1006/mvre.1993.1015",
+  "pmid": "8361399",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/8361399/",
+  "read_as": "abstract",
+  "what_it_says": "ANIMAL (cat). 32% of the total vascular pressure drop lies proximal to the large retinal arteries (27% at IOP 20 mmHg); retinal vein pressure is more than 7 mmHg above IOP; negligible drop within the retinal veins.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Attariwala R, Giebs CP, Glucksberg MR. 1994. The influence of elevated intraocular pressure on vascular pressures in the cat retina. Investigative Ophthalmology & Visual Science 35(3):1019-1025.",
+  "doi": "",
+  "pmid": "8125712",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/8125712/",
+  "read_as": "abstract",
+  "what_it_says": "ANIMAL (cat). Retinal vein pressure is always above IOP; artery pressure depends on IOP and systemic pressure (equations in the paper).",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Arciero J, Harris A, Siesky B, Amireskandari A, Gershuny V, Pickrell A, Guidoboni G. 2013. Theoretical analysis of vascular regulatory mechanisms contributing to retinal blood flow autoregulation. Investigative Ophthalmology & Visual Science 54(8):5584-5593.",
+  "doi": "10.1167/iovs.12-11543",
+  "pmid": "23847315",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3747715/",
+  "read_as": "full text",
+  "what_it_says": "MODEL of the human retinal circulation: 40 mmHg leaving the central retinal artery, outlet = IOP 15 mmHg; pressure drops 6.25 (large arterioles), 10 (small arterioles), 5.04 (capillaries), 2.30 and 1.41 mmHg (venules); quotes Riva's fits Q_A = 2e-5 D^2.76, Q_V = 8.25e-6 D^2.84. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Secomb TW, Pries AR. 2013. Blood viscosity in microvessels: experiment and theory. Comptes Rendus Physique 14(6):470-478.",
+  "doi": "10.1016/j.crhy.2013.04.002",
+  "pmid": "",
+  "url": "https://comptes-rendus.academie-sciences.fr/physique/item/10.1016/j.crhy.2013.04.002.pdf",
+  "read_as": "full text",
+  "what_it_says": "Prints the in vitro and in vivo apparent viscosity laws: in vivo mu_rel = [1 + (mu*_045 - 1)((1-HD)^C - 1)/((1-0.45)^C - 1)(D/(D-1.1))^2](D/(D-1.1))^2 with mu*_045 = 6 exp(-0.085 D) + 3.2 - 2.44 exp(-0.06 D^0.645) and C = (0.8 + exp(-0.075 D))(-1 + 1/(1 + 1e-11 D^12)) + 1/(1 + 1e-11 D^12); plasma about 1 cP. PDF read (text and page image).",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Pries AR, Secomb TW, Gessner T, Sperandio MB, Gross JF, Gaehtgens P. 1994. Resistance to blood flow in microvessels in vivo. Circulation Research 75(5):904-915.",
+  "doi": "10.1161/01.res.75.5.904",
+  "pmid": "7923637",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/7923637/",
+  "read_as": "abstract",
+  "what_it_says": "ANIMAL (rat mesentery). Origin of the in vivo viscosity law; a 10 um microvessel has about four times the resistance of a glass tube.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Pries AR, Secomb TW. 2005. Microvascular blood viscosity in vivo and the endothelial surface layer. American Journal of Physiology - Heart and Circulatory Physiology 289(6):H2657-H2664.",
+  "doi": "10.1152/ajpheart.00297.2005",
+  "pmid": "16040719",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/16040719/",
+  "read_as": "abstract",
+  "what_it_says": "ANIMAL (rat mesentery). Endothelial surface layer about 0.8-1 um thick in 10-40 um vessels explains the in vivo resistance.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Rasmussen PM, Secomb TW, Pries AR. 2018. Modeling the hematocrit distribution in microcirculatory networks: A quantitative evaluation of a phase separation model. Microcirculation 25(3):e12445.",
+  "doi": "10.1111/micc.12445",
+  "pmid": "29457313",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6024080/",
+  "read_as": "full text",
+  "what_it_says": "Prints the phase separation law: logit(FQE) = A + B logit((FQB - X0)/(1 - 2 X0)); A = -13.29 [(Da^2/Db^2 - 1)/(Da^2/Db^2 + 1)](1 - HD)/DF; B = 1 + 6.98 (1 - HD)/DF; X0 = 0.964 (1 - HD)/DF. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Tomita R, Goto K, Ueno Y, Yamaguchi K, Takeuchi J, Akahori T, Kaneko H, Iwase T. 2023. Narrowing Ratio of Retinal Veins at Arteriovenous Crossing in Patients With Branch Retinal Vein Occlusion Versus That in Healthy Individuals. Investigative Ophthalmology & Visual Science 64(14):22.",
+  "doi": "10.1167/iovs.64.14.22",
+  "pmid": "",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10664725/",
+  "read_as": "full text",
+  "what_it_says": "Healthy eyes (31 young, 54 control), Spectralis OCT: artery on top at 140 of 170 crossings (82.4%); venous lumen narrowed by 16.0 +- 7.9% (young) and 22.0 +- 8.8% (controls) under an artery, 13.1% and 21.1% over one; the vein stays circular. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Kumagai K, Tsujikawa A, Muraoka Y, Akagi-Kurashige Y, Murakami T, Miyamoto K, Yamada R, Yoshimura N. 2014. Three-dimensional optical coherence tomography evaluation of vascular changes at arteriovenous crossings. Investigative Ophthalmology & Visual Science 55(3):1867-1875.",
+  "doi": "10.1167/iovs.13-13303",
+  "pmid": "24576872",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/24576872/",
+  "read_as": "abstract",
+  "what_it_says": "150 eyes without ocular disease: at crossings veins change direction abruptly to pass the artery and narrow by 21.0 +- 12.9% without flattening; narrowing grows with artery diameter (r = 0.419).",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Muraoka Y, Tsujikawa A, Murakami T, Ogino K, Kumagai K, Miyamoto K, Uji A, Yoshimura N. 2013. Morphologic and functional changes in retinal vessels associated with branch retinal vein occlusion. Ophthalmology 120(1):91-99.",
+  "doi": "10.1016/j.ophtha.2012.06.054",
+  "pmid": "22980743",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/22980743/",
+  "read_as": "abstract",
+  "what_it_says": "Diseased eyes, qualitative: normal vessels are oval in OCT cross-section with wall and hourglass flow reflections; under an artery the vein runs deep; over an artery it is squeezed against the inner limiting membrane.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Hood DC, Fortune B, Arthur SN, Xing D, Salant JA, Ritch R, Liebmann JM. 2008. Blood vessel contributions to retinal nerve fiber layer thickness profiles measured with optical coherence tomography. Journal of Glaucoma 17(7):519-528.",
+  "doi": "10.1097/IJG.0b013e3181629a02",
+  "pmid": "18854727",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2987575/",
+  "read_as": "full text",
+  "what_it_says": "Arteries and veins travel in the RNFL; on the 3.4 mm circle the main vessels add signals of 100-150 um, about 13% of the RNFL overall; main temporal vessels at 80-82 deg (superior) and 272-282 deg (inferior), where the RNFL peaks. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Liu Z, Kurokawa K, Zhang F, Lee JJ, Miller DT. 2017. Imaging and quantifying ganglion cells and other transparent neurons in the living human retina. Proceedings of the National Academy of Sciences 114(48):12803-12808.",
+  "doi": "10.1073/pnas.1711734114",
+  "pmid": "",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5715765/",
+  "read_as": "full text",
+  "what_it_says": "Adaptive-optics OCT: an arteriole/venule in the nerve fibre layer large enough to extend into the ganglion cell layer; NFL 50 um at 8-9.5 deg nasal. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Adejumo T, Kim TH, Le D, Son T, Ma G, Yao X. 2022. Depth-resolved vascular profile features for artery-vein classification in OCT and OCT angiography of human retina. arXiv:2112.07775 (Biomedical Optics Express, doi 10.1364/BOE.450913).",
+  "doi": "10.1364/BOE.450913",
+  "pmid": "",
+  "url": "https://arxiv.org/abs/2112.07775",
+  "read_as": "abstract",
+  "what_it_says": "Arteries show bright walls on the vitreous and the choroid side in OCT B-scans, veins only on the vitreous side.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Ouyang Y, Shao Q, Scharf D, Joussen AM, Heussen FM. 2014. An easy method to differentiate retinal arteries from veins by spectral domain optical coherence tomography: retrospective, observational case series. BMC Ophthalmology 14:66.",
+  "doi": "10.1186/1471-2415-14-66",
+  "pmid": "",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4037719/",
+  "read_as": "full text",
+  "what_it_says": "Wall reflectivity distinguishes arteries from veins on circumpapillary OCT; no depth measurements. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Chui TYP, VanNasdale DA, Elsner AE, Burns SA. 2014. The association between the foveal avascular zone and retinal thickness. Investigative Ophthalmology & Visual Science 55(10):6870-6877.",
+  "doi": "10.1167/iovs.14-15446",
+  "pmid": "25270194",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4214206/",
+  "read_as": "full text",
+  "what_it_says": "32 healthy subjects, AOSLO + Spectralis: inner retina (ILM to OPL/ONL border) at the margin of the FAZ is 68 +- 9 um (horizontal) and 66 +- 9 um (vertical) whatever the size of the FAZ; FAZ diameters 607 +- 217 and 574 +- 155 um, area 0.32 +- 0.16 mm2; the margin is a single layer of capillaries. Opened through WebFetch; the thickness values are also in the abstract.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Yu PK, Balaratnasingam C, Xu J, Morgan WH, Mammo Z, Han S, Mackenzie P, Merkur A, Kirker A, Albiani D, Sarunic MV, Yu DY. 2015. Label-Free Density Measurements of Radial Peripapillary Capillaries in the Human Retina. PLoS One 10(8):e0135151.",
+  "doi": "10.1371/journal.pone.0135151",
+  "pmid": "26252395",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4529151/",
+  "read_as": "full text",
+  "what_it_says": "Radial peripapillary capillaries within 1 mm of the disc: intercapillary distance 30-42 um by OCT and histology, smallest in the arcuate sectors, few anastomoses. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Singer M, Sagong M, van Hemert J, Kuehlewein L, Bell D, Sadda SR. 2016. Ultra-widefield Imaging of the Peripheral Retinal Vasculature in Normal Subjects. Ophthalmology 123(5):1053-1059.",
+  "doi": "10.1016/j.ophtha.2016.01.022",
+  "pmid": "26896126",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/26896126/",
+  "read_as": "abstract",
+  "what_it_says": "59 normal eyes: edge of the visible vasculature 20.3 +- 1.4 mm from the disc centre (temporal 22.5, inferior 20.4, superior 19.2, nasal 17.4 mm); perfused area 977 mm2.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Cabral D, Fradinho AC, Pereira T, Ramakrishnan MS, Bacci T, An D, Tenreiro S, Seabra MC, Balaratnasingam C, Freund KB. 2022. Macular Vascular Imaging and Connectivity Analysis Using High-Resolution Optical Coherence Tomography. Translational Vision Science & Technology 11(6):2.",
+  "doi": "10.1167/tvst.11.6.2",
+  "pmid": "35648637",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9172017/",
+  "read_as": "full text",
+  "what_it_says": "8 healthy eyes, High-Res OCT (3 um axial): 422 inflow and 459 outflow connections, 9 +- 3 and 10 +- 3 pathways per mm2; arterioles feed the superficial complex in 78% and the ICP in 22%; the DCP is fed only from the ICP; outflow through superficial venules 74-75%, deep-complex venules 21%, ICP 3%, DCP 1%; hybrid circuit. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Wang Q, Kocaoglu OP, Cense B, Bruestle J, Jonnal RS, Gao W, Miller DT. 2011. Imaging retinal capillaries using ultrahigh-resolution optical coherence tomography and adaptive optics. Investigative Ophthalmology & Visual Science 52(9):6292-6299.",
+  "doi": "10.1167/iovs.10-6424",
+  "pmid": "",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3175997/",
+  "read_as": "full text",
+  "what_it_says": "7 subjects, 3 um resolution: at the rim of the FAZ only the inner-nuclear-layer capillaries exist, as one layer; depth range of capillaries 24-37 um at 1.25 deg, with a 30-40 um jump near 1.25 deg where ganglion-layer capillaries begin; FAZ diameter 2.09 +- 0.55 deg; capillary lumen 4.6-5.1 um. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "An D, Pulford R, Morgan WH, Yu DY, Balaratnasingam C. 2021. Associations Between Capillary Diameter, Capillary Density, and Microaneurysms in Diabetic Retinopathy: A High-Resolution Confocal Microscopy Study. Translational Vision Science & Technology 10(2):6.",
+  "doi": "10.1167/tvst.10.2.6",
+  "pmid": "",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7873504/",
+  "read_as": "full text",
+  "what_it_says": "Control donor eyes (histology): three plexuses in the parafovea and 3 mm from the disc centre (four with the radial peripapillary plexus), two (superficial and deep) at 6 mm, one at 9 mm with arteries and veins slightly more superficial. Opened through WebFetch.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Arend O, Remky A, Plange N, Martin BJ, Harris A. 2002. Capillary density and retinal diameter measurements and their impact on altered retinal circulation in glaucoma: a digital fluorescein angiographic study. British Journal of Ophthalmology 86(4):429-433.",
+  "doi": "10.1136/bjo.86.4.429",
+  "pmid": "11914213",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/11914213/",
+  "read_as": "abstract",
+  "what_it_says": "21 healthy subjects: retinal arteriovenous passage time 1.70 s (SD 0.39) by scanning laser fluorescein angiography.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Sines DT, Kagemann L, Siesky B, Rechtman E, Garzozi HJ, Harris A. 2008. Dye dependent differences in arteriovenous passage times: a comparison of indocyanine green and fluorescein sodium dye analysis. Ophthalmic Surgery, Lasers & Imaging 39(3):203-208.",
+  "doi": "10.3928/15428877-20080501-17",
+  "pmid": "18556940",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/18556940/",
+  "read_as": "abstract",
+  "what_it_says": "8 healthy subjects: arteriovenous passage time 1.417 +- 0.136 s with indocyanine green and 2.539 +- 0.421 s with fluorescein.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Martin JA, Roorda A. 2005. Direct and noninvasive assessment of parafoveal capillary leukocyte velocity. Ophthalmology 112(12):2219-2224.",
+  "doi": "10.1016/j.ophtha.2005.06.033",
+  "pmid": "16257054",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/16257054/",
+  "read_as": "abstract",
+  "what_it_says": "6 healthy subjects, AOSLO: leukocyte velocity in parafoveal capillaries 1.37 mm/s (0.77-2.10).",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Martin JA, Roorda A. 2009. Pulsatility of parafoveal capillary leukocytes. Experimental Eye Research 88(3):356-360.",
+  "doi": "10.1016/j.exer.2008.07.008",
+  "pmid": "18708051",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/18708051/",
+  "read_as": "abstract",
+  "what_it_says": "8 healthy subjects: leukocyte velocity 1.30 mm/s (SD 0.40); pulsatility 0.45 (+-0.09).",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Bedggood P, Metha A. 2021. Direct measurement of pulse wave propagation in capillaries of the human retina. Optics Letters 46(18):4450-4453.",
+  "doi": "10.1364/OL.434454",
+  "pmid": "34525019",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/34525019/",
+  "read_as": "abstract",
+  "what_it_says": "74 capillary segments in 3 subjects: pulse wave velocity 6.4 +- 0.5 mm/s (SEM), range 0.8-17.6 mm/s; upstream in 44% of vessels.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Bedggood P, Metha A. 2014. Analysis of contrast and motion signals generated by human blood constituents in capillary flow. Optics Letters 39(3):610-613.",
+  "doi": "10.1364/OL.39.000610",
+  "pmid": "24487878",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/24487878/",
+  "read_as": "abstract",
+  "what_it_says": "Correlation along a capillary lasts over 22 +- 15 um (about one red-cell spacing) and 154 +- 49 ms (about eight inter-cell periods); capillaries undulate in depth by more than 14 um.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Bedggood P, Ding Y, Metha A. 2023. Measuring red blood cell shape in the human retina. Optics Letters 48(7):1554-1557.",
+  "doi": "10.1364/OL.483062",
+  "pmid": "37221708",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/37221708/",
+  "read_as": "abstract",
+  "what_it_says": "123 capillaries in 3 healthy subjects with lumens of 3.2-8.4 um.",
+  "topic": "depth_flow"
+ },
+ {
+  "citation": "Tokayer J, Jia Y, Dhalla AH, Huang D. 2013. Blood flow velocity quantification using split-spectrum amplitude-decorrelation angiography with optical coherence tomography. Biomedical Optics Express 4(10):1909-1924.",
+  "doi": "10.1364/BOE.4.001909",
+  "pmid": "24156053",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3799655/",
+  "read_as": "full text",
+  "what_it_says": "Phantom: decorrelation D = 0.24 dt v + 0.08 (dt in ms, v in mm/s) up to saturation; saturation velocity 7.4 mm/s at 0.056 ms, 1.5 mm/s at 0.28 ms, and 0.2-0.3 mm/s at the clinical 2 ms, so capillary signal is saturated in clinical OCTA. Opened through WebFetch.",
+  "topic": "depth_flow"
+ }
+]

@@ -1,0 +1,59 @@
+25 of 25 checks pass; 4 notes
+spread real giarratano: 30 pictures, 2 s
+spread real triton_3mm: 72 pictures, 55 s
+spread real plex_3mm: 327 pictures, 231 s
+spread real rose1: 231 pictures, 78 s
+spread real cardiff: 88 pictures, 70 s
+spread rendered triton_3mm: 108 pictures, 75 s
+spread rendered plex_3mm: 108 pictures, 61 s
+spread rendered angiovue_3mm: 288 pictures, 74 s
+10 of 10 checks pass; 7 notes
+local rendered_triton_3mm: 1 of 18, 2 s
+local rendered_triton_3mm: 6 of 18, 12 s
+local rendered_triton_3mm: 11 of 18, 25 s
+local rendered_triton_3mm: 16 of 18, 36 s
+local rendered_triton_3mm: done, 40 s
+local cardiff: 1 of 34, 3 s
+local cardiff: 6 of 34, 15 s
+local cardiff: 11 of 34, 25 s
+local cardiff: 16 of 34, 37 s
+local cardiff: 21 of 34, 50 s
+local cardiff: 26 of 34, 62 s
+local cardiff: 31 of 34, 73 s
+local cardiff: done, 80 s
+local octagon: 1 of 18, 4 s
+local octagon: 6 of 18, 21 s
+local octagon: 11 of 18, 39 s
+local octagon: 16 of 18, 55 s
+local octagon: done, 62 s
+floor grid triton_3mm speckle_0.2: done, 51 s
+floor grid triton_3mm speckle_0.35: done, 97 s
+floor grid triton_3mm max_0.14: done, 146 s
+floor grid triton_3mm add_0.14: done, 198 s
+extra triton_3mm: 1, 12 s
+extra triton_3mm: 5, 54 s
+extra triton_3mm: 9, 95 s
+extra triton_3mm: 13, 136 s
+extra triton_3mm: 17, 171 s
+extra triton_3mm: done, 181 s
+floor grid angiovue_3mm speckle_0.2: done, 50 s
+floor grid angiovue_3mm speckle_0.35: done, 96 s
+floor grid angiovue_3mm max_0.14: done, 151 s
+floor grid angiovue_3mm add_0.14: done, 202 s
+local rendered_plex_3mm: 1 of 18, 3 s
+local rendered_plex_3mm: 6 of 18, 13 s
+local rendered_plex_3mm: 11 of 18, 23 s
+local rendered_plex_3mm: 16 of 18, 33 s
+local rendered_plex_3mm: done, 37 s
+local aroma: 1 of 25, 4 s
+local aroma: 6 of 25, 24 s
+local aroma: 11 of 25, 47 s
+local aroma: 16 of 25, 66 s
+local aroma: 21 of 25, 88 s
+local aroma: done, 106 s
+extra plex_3mm: 1, 9 s
+extra plex_3mm: 5, 41 s
+extra plex_3mm: 9, 62 s
+extra plex_3mm: 13, 85 s
+extra plex_3mm: 17, 111 s
+extra plex_3mm: done, 116 s

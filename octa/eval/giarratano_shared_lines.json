@@ -1,0 +1,36 @@
+{
+ "all": {
+  "lines": 34,
+  "pixels": 3094,
+  "fraction_first": 0.4660633484162896,
+  "fraction_second": 0.4563671622495152,
+  "pixel_agreement": 0.8629605688429218,
+  "kappa": 0.7242880934026165,
+  "dice_pooled": 0.8514365802382621,
+  "dice_per_line_mean": 0.8473198102506775,
+  "dice_per_line_sd": 0.06258016589829846
+ },
+ "training_side": {
+  "lines": 17,
+  "pixels": 1547,
+  "fraction_first": 0.46283128636069815,
+  "fraction_second": 0.4770523594053006,
+  "pixel_agreement": 0.8564964447317388,
+  "kappa": 0.7120103444632467,
+  "dice_pooled": 0.8473177441540578,
+  "dice_per_line_mean": 0.8425935811850026,
+  "dice_per_line_sd": 0.06431321760141269
+ },
+ "test_side": {
+  "lines": 17,
+  "pixels": 1547,
+  "fraction_first": 0.46929541047188106,
+  "fraction_second": 0.4356819650937298,
+  "pixel_agreement": 0.8694246929541047,
+  "kappa": 0.7367700176557004,
+  "dice_pooled": 0.8557142857142858,
+  "dice_per_line_mean": 0.8520460393163525,
+  "dice_per_line_sd": 0.06239923921572684
+ },
+ "interior_fraction_all_55": 0.40298822057063804
+}

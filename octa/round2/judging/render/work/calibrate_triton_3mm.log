@@ -1,0 +1,26 @@
+[    46 s] triton_3mm: loss: eye 9001 done, every capillary 21.37 mm/mm2
+[    83 s] triton_3mm: loss: eye 9002 done, every capillary 17.95 mm/mm2
+[   112 s] triton_3mm: loss: eye 9003 done, every capillary 15.14 mm/mm2
+[   141 s] triton_3mm: loss: eye 9004 done, every capillary 18.70 mm/mm2
+[   141 s] triton_3mm: loss number 0.286 (interpolated to the real median between the numbers tried); skeleton [18.290435352884423, 16.648317523436255, 14.499105481973675, 11.933878154007884, 9.836209560500274] at [0.0, 0.2, 0.4, 0.8, 1.6], real median 15.73
+[   251 s] triton_3mm: scenes built
+[   318 s] triton_3mm: floor round 1: inner zone, core: cost 7.80 -> 0.14 in 76 evaluations; inner.scale 0.05193, inner.cells_min 0.5804, inner.corr_px 0.6398
+[   384 s] triton_3mm: floor round 1: inner zone, tissue: inner.cells_per_um 0.058 -> 0.1; cost over the grid 118.47 45.47 14.61 3.18 2.32 8.57 22.62 45.40 73.65
+[   465 s] triton_3mm: floor round 1: outer zone, core: cost 30.59 -> 0.01 in 69 evaluations; outer.scale 0.02308, outer.cells_min 24.61, outer.corr_px 0.6055
+[   617 s] triton_3mm: floor round 1: outer zone, tissue: outer.cells_per_um 0 -> 0.4; cost over the grid 25.87 25.35 24.45 23.99 23.21 22.37 21.93 21.30 20.50 19.15
+[   632 s] triton_3mm: floor round 1: residue of tails: removal_residue 0.48 -> 0.48; cost over the grid 9.49 7.99 5.19 2.94 1.31 0.29 0.13 1.23 6.12
+[   693 s] triton_3mm: floor round 2: inner zone, core: cost 0.37 -> 0.18 in 75 evaluations; inner.scale 0.05116, inner.cells_min 0.5494, inner.corr_px 0.6521
+[   757 s] triton_3mm: floor round 2: inner zone, tissue: inner.cells_per_um 0.1 -> 0.1; cost over the grid 126.24 48.72 16.71 3.87 2.27 8.08 22.17 41.15 71.90
+[   820 s] triton_3mm: floor round 2: outer zone, core: cost 1.06 -> 0.10 in 75 evaluations; outer.scale 0.02136, outer.cells_min 23.76, outer.corr_px 0.6181
+[   962 s] triton_3mm: floor round 2: outer zone, tissue: outer.cells_per_um 0.4 -> 0.4; cost over the grid 30.81 30.10 30.31 29.37 27.91 27.51 25.65 24.06 22.69 20.77
+[   978 s] triton_3mm: floor round 2: residue of tails: removal_residue 0.48 -> 0.48; cost over the grid 9.72 8.00 5.16 2.96 1.31 0.30 0.15 1.26 6.13
+[   980 s] triton_3mm: skeleton after the floor 15.49 mm/mm2 at loss number 0.286 (real median 15.73)
+[   989 s] triton_3mm: final: all, eye 9001 measured
+[   998 s] triton_3mm: final: all, eye 9002 measured
+[  1007 s] triton_3mm: final: all, eye 9003 measured
+[  1016 s] triton_3mm: final: all, eye 9004 measured
+[  1023 s] triton_3mm: final: loss, eye 9001 measured
+[  1030 s] triton_3mm: final: loss, eye 9002 measured
+[  1037 s] triton_3mm: final: loss, eye 9003 measured
+[  1046 s] triton_3mm: final: loss, eye 9004 measured
+[  1046 s] triton_3mm: done

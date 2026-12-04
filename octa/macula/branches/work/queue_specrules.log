@@ -1,0 +1,11 @@
+19:25:15 rule test of the bed generator as specified, eye 6101
+the same over field and margin: without the same piece / another lumen / another label: [0, 0, 0]
+of the pieces without a partner over field and margin, by bed: {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0}
+largest count of differing pieces in a field proper, over all comparisons: 0
+same tissue in the field proper: True (88.6 s)
+19:26:44 rule test of the bed generator as specified, eye 6102
+the same over field and margin: without the same piece / another lumen / another label: [0, 0, 0]
+of the pieces without a partner over field and margin, by bed: {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0}
+largest count of differing pieces in a field proper, over all comparisons: 0
+same tissue in the field proper: True (100.0 s)
+19:28:25 done

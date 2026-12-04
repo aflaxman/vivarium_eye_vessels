@@ -1,0 +1,5 @@
+2026-12-03 10:25:45 start  trees_export_svc__octa500_3m__s1 (tag vfy_trees_export_svc); load average 2.81; other training processes: 0
+2026-12-03 10:30:10 done   trees_export_svc__octa500_3m__s1: wall 265 s, cpu 242 s, peak 707 MB, exit 0, record written
+2026-12-03 10:30:10 start  trees_export_svc__octa500_3m__s0 (tag vfy_trees_export_svc); load average 3.74; other training processes: 0
+2026-12-03 10:34:55 done   trees_export_svc__octa500_3m__s0: wall 285 s, cpu 242 s, peak 706 MB, exit 0, record written
+2026-12-03 10:34:55 queue ended: 0 failed 

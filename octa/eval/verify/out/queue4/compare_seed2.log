@@ -1,0 +1,4 @@
+corrected code, seed 2, development mode: Dice 0.840878; the colleague's record (code as found): 0.840878; largest difference of any score of any of the 30 images: 0.0e+00; threshold 0.5 / 0.5; losses equal: True
+weights identical, tensor by tensor: True
+the new record carries a fingerprint: ff2344dbf32806ba3122e7e4ce23c827 | folder as an absolute path: True | keys the old records lack: ['sim_fingerprint']
+its two earlier records of the tag (made by the code as found) have none: [False, False]

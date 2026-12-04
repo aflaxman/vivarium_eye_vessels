@@ -1,0 +1,6 @@
+angiovue_3mm units_6001_3: scene in 27 s (45 cells, 6.8 M entries)
+   FD15_VLB: render 24 s per acquisition, all 31 s | sup: cut for 15 mm 0.267, rater 0.014, bead 0.205, judge ridges 0.48097826086956524, grain 0.1072519814865192
+angiovue_3mm units_6001_3: done in 58 s
+triton_3mm units_6001_3: scene in 24 s (45 cells, 7.4 M entries)
+   FD15_VLB: render 15 s per acquisition, all 22 s | sup: cut for 15 mm 0.288, rater 0.019, bead 0.187, judge ridges 0.4946428571428571, grain 0.07307057817766216
+triton_3mm units_6001_3: done in 46 s

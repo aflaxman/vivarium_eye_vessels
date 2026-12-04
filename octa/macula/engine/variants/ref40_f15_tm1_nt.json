@@ -1,0 +1,11 @@
+{
+ "name": "ref40_f15_tm1_nt",
+ "note": "closing stage with half the gain of the fine law (1.5), thin template turned, no touch penalty in the stage",
+ "plexus": {
+  "fine_gain": 1.5,
+  "refine_rounds": 40,
+  "refine_template": -1.0,
+  "refine_touch": 0.0
+ },
+ "geometry": {}
+}

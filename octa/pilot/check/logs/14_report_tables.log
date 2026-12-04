@@ -1,0 +1,221 @@
+
+### registration
+| set | label | pictures with a label | best whole-pixel place not (0, 0) | rows, px: odd / even seeds | columns, px: odd / even seeds | spread over pictures (half the 5-95 % range): rows / columns | 16-line bands a pixel or more off | pictures with such a band |
+|---|---|---|---|---|---|---|---|---|
+| `mesh_physics_svc` | all | 128 | 2 | +0.11 / +0.11 | +0.11 / -0.11 | 0.02 / 0.12 | 1.3 % | 5 |
+| `mesh_physics_svc` | large | 128 | 4 | +0.05 / +0.05 | +0.05 / -0.04 | 0.03 / 0.07 | (not reliable for a sparse label) | - |
+| `mesh_physics_svc` | thick | 128 | 4 | +0.10 / +0.11 | +0.10 / -0.10 | 0.02 / 0.12 | (not reliable for a sparse label) | - |
+| `mesh_physics_svc` | thin | 128 | 1 | +0.06 / +0.07 | +0.07 / -0.07 | 0.03 / 0.09 | 1.0 % | 3 |
+| `units_physics_svc` | all | 128 | 2 | +0.11 / +0.11 | +0.11 / -0.11 | 0.02 / 0.12 | 1.8 % | 9 |
+| `units_physics_svc` | large | 128 | 3 | +0.05 / +0.05 | +0.04 / -0.04 | 0.03 / 0.07 | (not reliable for a sparse label) | - |
+| `units_physics_svc` | thick | 128 | 4 | +0.11 / +0.11 | +0.10 / -0.10 | 0.02 / 0.12 | (not reliable for a sparse label) | - |
+| `units_physics_svc` | thin | 128 | 1 | +0.06 / +0.07 | +0.06 / -0.06 | 0.02 / 0.08 | 0.9 % | 2 |
+| `growth_physics_svc` | all | 128 | 1 | +0.11 / +0.11 | +0.10 / -0.10 | 0.03 / 0.12 | 1.5 % | 9 |
+| `growth_physics_svc` | large | 128 | 4 | +0.05 / +0.05 | +0.04 / -0.04 | 0.03 / 0.07 | (not reliable for a sparse label) | - |
+| `growth_physics_svc` | thick | 128 | 4 | +0.11 / +0.11 | +0.10 / -0.09 | 0.03 / 0.12 | (not reliable for a sparse label) | - |
+| `growth_physics_svc` | thin | 128 | 1 | +0.05 / +0.06 | +0.06 / -0.06 | 0.03 / 0.08 | 1.2 % | 6 |
+| `meshnotwigs_physics_svc` | all | 128 | 2 | +0.11 / +0.11 | +0.11 / -0.11 | 0.02 / 0.12 | 1.3 % | 6 |
+| `meshnotwigs_physics_svc` | large | 128 | 4 | +0.05 / +0.05 | +0.05 / -0.05 | 0.03 / 0.07 | (not reliable for a sparse label) | - |
+| `meshnotwigs_physics_svc` | thick | 128 | 4 | +0.10 / +0.11 | +0.10 / -0.10 | 0.02 / 0.12 | (not reliable for a sparse label) | - |
+| `meshnotwigs_physics_svc` | thin | 128 | 1 | +0.07 / +0.07 | +0.07 / -0.07 | 0.02 / 0.09 | 1.0 % | 3 |
+| `trees_physics_svc` | all | 128 | 3 | +0.11 / +0.11 | +0.11 / -0.11 | 0.02 / 0.13 | 2.6 % | 14 |
+| `trees_physics_svc` | large | 128 | 4 | +0.05 / +0.05 | +0.05 / -0.05 | 0.03 / 0.07 | (not reliable for a sparse label) | - |
+| `trees_physics_svc` | thick | 128 | 4 | +0.11 / +0.11 | +0.10 / -0.10 | 0.02 / 0.13 | (not reliable for a sparse label) | - |
+| `trees_physics_svc` | thin | 128 | 2 | +0.05 / +0.06 | +0.05 / -0.06 | 0.03 / 0.08 | 1.7 % | 7 |
+| `mesh_export_svc` | all | 128 | 0 | -0.11 / -0.11 | -0.11 / +0.11 | 0.02 / 0.13 | 0.0 % | 0 |
+| `mesh_export_svc` | large | 128 | 1 | -0.12 / -0.13 | -0.12 / +0.13 | 0.29 / 0.32 | (not reliable for a sparse label) | - |
+| `mesh_export_svc` | thick | 128 | 1 | -0.11 / -0.12 | -0.12 / +0.12 | 0.27 / 0.30 | (not reliable for a sparse label) | - |
+| `mesh_export_svc` | thin | 128 | 0 | -0.08 / -0.08 | -0.08 / +0.09 | 0.23 / 0.27 | 4.3 % | 35 |
+| `units_export_svc` | all | 128 | 0 | -0.11 / -0.11 | -0.11 / +0.11 | 0.02 / 0.13 | 0.0 % | 0 |
+| `units_export_svc` | large | 128 | 1 | -0.11 / -0.13 | -0.12 / +0.13 | 0.27 / 0.32 | (not reliable for a sparse label) | - |
+| `units_export_svc` | thick | 128 | 2 | -0.12 / -0.12 | -0.11 / +0.12 | 0.27 / 0.30 | (not reliable for a sparse label) | - |
+| `units_export_svc` | thin | 128 | 0 | -0.09 / -0.09 | -0.09 / +0.09 | 0.22 / 0.30 | 4.2 % | 33 |
+| `growth_export_svc` | all | 128 | 0 | -0.12 / -0.11 | -0.11 / +0.11 | 0.02 / 0.13 | 0.0 % | 0 |
+| `growth_export_svc` | large | 128 | 1 | -0.12 / -0.13 | -0.11 / +0.13 | 0.27 / 0.32 | (not reliable for a sparse label) | - |
+| `growth_export_svc` | thick | 128 | 1 | -0.11 / -0.11 | -0.11 / +0.12 | 0.26 / 0.30 | (not reliable for a sparse label) | - |
+| `growth_export_svc` | thin | 128 | 0 | -0.10 / -0.10 | -0.10 / +0.10 | 0.23 / 0.28 | 4.5 % | 36 |
+| `trees_export_svc` | all | 128 | 0 | -0.11 / -0.11 | -0.11 / +0.11 | 0.01 / 0.12 | 0.0 % | 0 |
+| `trees_export_svc` | large | 128 | 1 | -0.12 / -0.13 | -0.12 / +0.13 | 0.30 / 0.32 | (not reliable for a sparse label) | - |
+| `trees_export_svc` | thick | 128 | 2 | -0.11 / -0.11 | -0.11 / +0.12 | 0.25 / 0.30 | (not reliable for a sparse label) | - |
+| `trees_export_svc` | thin | 128 | 3 | -0.13 / -0.11 | -0.11 / +0.12 | 0.27 / 0.30 | 7.6 % | 50 |
+| `mesh_physics_dvc` | thin | 128 | 1 | +0.07 / +0.09 | +0.08 / -0.09 | 0.04 / 0.13 | 1.8 % | 22 |
+| `units_physics_dvc` | thin | 128 | 1 | +0.06 / +0.06 | +0.07 / -0.06 | 0.07 / 0.11 | 3.5 % | 38 |
+| `growth_physics_dvc` | thin | 128 | 1 | +0.05 / +0.06 | +0.06 / -0.05 | 0.08 / 0.11 | 7.1 % | 55 |
+| `meshnotwigs_physics_dvc` | thin | 128 | 1 | +0.08 / +0.08 | +0.08 / -0.09 | 0.04 / 0.12 | 2.2 % | 27 |
+| `trees_physics_dvc` | thin | 0 (every label empty) | - | - | - | - | - | - |
+| `mesh_export_dvc` | thin | 128 | 3 | -0.06 / -0.06 | -0.06 / +0.06 | 0.31 / 0.31 | 3.9 % | 22 |
+| `units_export_dvc` | thin | 128 | 4 | -0.07 / -0.08 | -0.07 / +0.07 | 0.30 / 0.33 | 5.4 % | 29 |
+| `growth_export_dvc` | thin | 128 | 2 | -0.08 / -0.07 | -0.07 / +0.08 | 0.29 / 0.31 | 4.5 % | 28 |
+| `trees_export_dvc` | thin | 0 (every label empty) | - | - | - | - | - | - |
+
+### format
+| set | pictures | files | MB | labels | split train / validation | validation eyes | eyes on both sides | distinct pictures | pictures of fewest / most grey levels | empty labels | problems |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `mesh_physics_svc` | 128 | 641 | 12.7 | all, large, thick, thin | 116 / 12 | 6030, 6031, 6032 | 0 | 125 | 158 / 256 | none | none |
+| `units_physics_svc` | 128 | 641 | 12.5 | all, large, thick, thin | 116 / 12 | 6030, 6031, 6032 | 0 | 125 | 157 / 256 | none | none |
+| `growth_physics_svc` | 128 | 641 | 12.5 | all, large, thick, thin | 116 / 12 | 6030, 6031, 6032 | 0 | 125 | 157 / 256 | none | none |
+| `meshnotwigs_physics_svc` | 128 | 641 | 12.6 | all, large, thick, thin | 116 / 12 | 6030, 6031, 6032 | 0 | 125 | 158 / 256 | none | none |
+| `trees_physics_svc` | 128 | 641 | 9.3 | all, large, thick, thin | 116 / 12 | 6030, 6031, 6032 | 0 | 125 | 158 / 256 | none | none |
+| `mesh_export_svc` | 128 | 641 | 14.4 | all, large, thick, thin | 116 / 12 | 6030, 6031, 6032 | 0 | 128 | 79 / 84 | none | none |
+| `units_export_svc` | 128 | 641 | 14.1 | all, large, thick, thin | 116 / 12 | 6030, 6031, 6032 | 0 | 128 | 78 / 84 | none | none |
+| `growth_export_svc` | 128 | 641 | 14.1 | all, large, thick, thin | 116 / 12 | 6030, 6031, 6032 | 0 | 128 | 79 / 84 | none | none |
+| `trees_export_svc` | 128 | 641 | 11.4 | all, large, thick, thin | 116 / 12 | 6030, 6031, 6032 | 0 | 128 | 78 / 84 | none | none |
+| `mesh_physics_dvc` | 128 | 257 | 9.4 | thin | 116 / 12 | 6030, 6031, 6032 | 0 | 125 | 139 / 256 | none | none |
+| `units_physics_dvc` | 128 | 257 | 9.3 | thin | 116 / 12 | 6030, 6031, 6032 | 0 | 125 | 129 / 256 | none | none |
+| `growth_physics_dvc` | 128 | 257 | 9.3 | thin | 116 / 12 | 6030, 6031, 6032 | 0 | 125 | 134 / 256 | none | none |
+| `meshnotwigs_physics_dvc` | 128 | 257 | 9.4 | thin | 116 / 12 | 6030, 6031, 6032 | 0 | 125 | 139 / 256 | none | none |
+| `trees_physics_dvc` | 128 | 257 | 7.9 | thin | 116 / 12 | 6030, 6031, 6032 | 0 | 123 | 1 / 256 | thin: 128 | none |
+| `mesh_export_dvc` | 128 | 257 | 10.6 | thin | 116 / 12 | 6030, 6031, 6032 | 0 | 128 | 66 / 84 | none | none |
+| `units_export_dvc` | 128 | 257 | 10.5 | thin | 116 / 12 | 6030, 6031, 6032 | 0 | 128 | 67 / 84 | none | none |
+| `growth_export_dvc` | 128 | 257 | 10.5 | thin | 116 / 12 | 6030, 6031, 6032 | 0 | 128 | 71 / 84 | none | none |
+| `trees_export_dvc` | 128 | 257 | 8.6 | thin | 116 / 12 | 6030, 6031, 6032 | 0 | 128 | 28 / 70 | thin: 128 | none |
+
+All 18 sets: 8082 files, 198.9 MB.
+
+### fix
+| set | files of `labels/thin` changed | line pixels before | after | removed | pixels added | connected pieces before / after |
+|---|---|---|---|---|---|---|
+| `mesh_physics_svc` | 128 of 128 | 1748003 | 1500136 | 14.2 % | 0 | 24613 / 24613 |
+| `units_physics_svc` | 128 of 128 | 1623775 | 1418221 | 12.7 % | 0 | 13605 / 13605 |
+| `growth_physics_svc` | 128 of 128 | 1267913 | 1158571 | 8.6 % | 0 | 11980 / 11980 |
+| `meshnotwigs_physics_svc` | 128 of 128 | 1678113 | 1428695 | 14.9 % | 0 | 27687 / 27687 |
+| `trees_physics_svc` | 128 of 128 | 641724 | 628376 | 2.1 % | 0 | 2908 / 2908 |
+| `mesh_export_svc` | 128 of 128 | 2107992 | 1794155 | 14.9 % | 0 | 45391 / 45391 |
+| `units_export_svc` | 128 of 128 | 2085138 | 1789175 | 14.2 % | 0 | 23047 / 23047 |
+| `growth_export_svc` | 128 of 128 | 1880930 | 1713354 | 8.9 % | 0 | 28521 / 28521 |
+| `trees_export_svc` | 128 of 128 | 737519 | 716978 | 2.8 % | 0 | 2683 / 2683 |
+| `mesh_physics_dvc` | 128 of 128 | 344408 | 280580 | 18.5 % | 0 | 300 / 300 |
+| `units_physics_dvc` | 128 of 128 | 281168 | 227804 | 19.0 % | 0 | 280 / 280 |
+| `growth_physics_dvc` | 128 of 128 | 353440 | 319780 | 9.5 % | 0 | 248 / 248 |
+| `meshnotwigs_physics_dvc` | 128 of 128 | 342716 | 279524 | 18.4 % | 0 | 280 / 280 |
+| `trees_physics_dvc` | 0 of 128 | 0 | 0 | 0.0 % | 0 | 0 / 0 |
+| `mesh_export_dvc` | 128 of 128 | 344693 | 280729 | 18.6 % | 0 | 306 / 306 |
+| `units_export_dvc` | 128 of 128 | 281253 | 227927 | 19.0 % | 0 | 293 / 293 |
+| `growth_export_dvc` | 128 of 128 | 353584 | 319447 | 9.7 % | 0 | 249 / 249 |
+| `trees_export_dvc` | 0 of 128 | 0 | 0 | 0.0 % | 0 | 0 / 0 |
+
+### visibility_svc
+| set | `all`: share of the centre line not above its surroundings | how far the centre line of `all` stands out, sd | first reading: share of `all` on nothing | probability that a pixel of `all` is brighter than one outside it | `large` | `thick` | `thin`, whole | `thin` off the thick label |
+|---|---|---|---|---|---|---|---|---|
+| REAL, training parts | 0.144 (worst 0.19; over 0.20 in 0 of 21, over 0.30 in 0) | 0.59 | 0 by definition | 0.923 | 0.001 | 0.011 | 0.126 | 0.259 |
+| `mesh_physics_svc` | 0.236 (worst 0.39; over 0.20 in 100 of 128, over 0.30 in 12) | 0.33 | 0.26 | 0.879 | 0.008 | 0.003 | 0.060 | 0.089 |
+| `units_physics_svc` | 0.228 (worst 0.35; over 0.20 in 100 of 128, over 0.30 in 5) | 0.39 | 0.24 | 0.891 | 0.006 | 0.004 | 0.063 | 0.104 |
+| `growth_physics_svc` | 0.254 (worst 0.41; over 0.20 in 125 of 128, over 0.30 in 10) | 0.26 | 0.31 | 0.856 | 0.001 | 0.003 | 0.046 | 0.081 |
+| `meshnotwigs_physics_svc` | 0.232 (worst 0.39; over 0.20 in 93 of 128, over 0.30 in 11) | 0.31 | 0.25 | 0.877 | 0.006 | 0.003 | 0.061 | 0.093 |
+| `trees_physics_svc` | 0.003 (worst 0.04; over 0.20 in 0 of 128, over 0.30 in 0) | 2.05 | 0.00 | 0.989 | 0.007 | 0.002 | 0.002 | 0.004 |
+| `mesh_export_svc` | 0.150 (worst 0.27; over 0.20 in 26 of 128, over 0.30 in 0) | 0.49 | 0.02 | 0.978 | 0.001 | 0.018 | 0.056 | 0.113 |
+| `units_export_svc` | 0.134 (worst 0.22; over 0.20 in 2 of 128, over 0.30 in 0) | 0.57 | 0.00 | 0.980 | 0.001 | 0.019 | 0.058 | 0.120 |
+| `growth_export_svc` | 0.132 (worst 0.25; over 0.20 in 6 of 128, over 0.30 in 0) | 0.49 | 0.00 | 0.975 | 0.001 | 0.014 | 0.070 | 0.145 |
+| `trees_export_svc` | 0.001 (worst 0.00; over 0.20 in 0 of 128, over 0.30 in 0) | 2.18 | 0.00 | 0.998 | 0.000 | 0.001 | 0.000 | no label |
+
+### visibility_dvc
+| set | deep `thin`: share of the centre line not above its surroundings | how far the centre line stands out, sd | first reading: share of the label on nothing | share of the picture away from the label that is brighter than the label's median | how much darker the zone is than its ring, sd: mean (smallest; pictures under 0.5) | picture brighter under the label than 3 px beside it, sd: own deep picture / superficial picture of the same name / deep picture of the next eye | own deep picture wins | superficial and deep picture paired by their scan lines (of 128; by chance 32) | deep pictures in which the wide superficial vessels are plain |
+|---|---|---|---|---|---|---|---|---|---|
+| REAL ROSE-1 deep, training part | 0.074 (worst 0.12; over 0.20 in 0 of 25, over 0.30 in 0) | 0.97 | 0 by definition | 0.15 | 0.93 (0.73; 0) | not measured | | | not measured |
+| `mesh_physics_dvc` | 0.217 (worst 0.39; over 0.20 in 77 of 128, over 0.30 in 12) | 0.44 | 0.34 | 0.37 | 0.87 (0.47; 2) | +0.60 / +0.04 / +0.00 | 128 and 128 of 128 | 105 | 30 |
+| `units_physics_dvc` | 0.215 (worst 0.37; over 0.20 in 69 of 128, over 0.30 in 9) | 0.46 | 0.33 | 0.36 | 0.89 (0.48; 1) | +0.57 / +0.04 / -0.00 | 128 and 128 of 128 | 112 | 30 |
+| `growth_physics_dvc` | 0.294 (worst 0.44; over 0.20 in 114 of 128, over 0.30 in 61) | 0.24 | 0.52 | 0.48 | 0.79 (0.33; 6) | +0.37 / +0.04 / -0.00 | 128 and 128 of 128 | 109 | 33 |
+| `meshnotwigs_physics_dvc` | 0.220 (worst 0.39; over 0.20 in 78 of 128, over 0.30 in 12) | 0.44 | 0.34 | 0.38 | 0.86 (0.45; 2) | +0.59 / +0.04 / +0.00 | 128 and 128 of 128 | 109 | 30 |
+| `trees_physics_dvc` | no label | - | - | - | - | no label | - | 100 | 50 |
+| `mesh_export_dvc` | 0.064 (worst 0.17; over 0.20 in 0 of 128, over 0.30 in 0) | 0.73 | 0.00 | 0.27 | 1.19 (0.97; 0) | +1.09 / -0.00 / +0.00 | 128 and 128 of 128 | 70 | 0 |
+| `units_export_dvc` | 0.075 (worst 0.18; over 0.20 in 0 of 128, over 0.30 in 0) | 0.75 | 0.00 | 0.27 | 1.25 (1.02; 0) | +1.01 / +0.01 / +0.00 | 128 and 128 of 128 | 80 | 0 |
+| `growth_export_dvc` | 0.098 (worst 0.23; over 0.20 in 3 of 128, over 0.30 in 0) | 0.57 | 0.06 | 0.25 | 1.40 (1.07; 0) | +0.92 / +0.01 / +0.00 | 128 and 128 of 128 | 73 | 0 |
+| `trees_export_dvc` | no label | - | - | - | - | no label | - | 102 | 127 |
+
+### policies_masks
+| set | `all`: fraction; skeleton mm/mm2; width px; area kept by a 3 x 3 opening | `large`: the same four | share of the `large` skeleton 1-2 / 3-4 / 5+ px wide | `thick`: the same four |
+|---|---|---|---|---|
+| REAL, training parts | Giarratano: 0.434; 26.1; 1.69; 0.35 | OCTA-500: 0.066; 2.8; 2.37; 0.51 | 0.71 / 0.26 / 0.03 | ROSE-1 `thick_gt`: 0.157; 6.2; 2.57; 0.65 |
+| `mesh_physics_svc` | 0.551; 26.6; 2.10; 0.60 | 0.057; 2.6; 2.22; 0.10 | 0.95 / 0.05 / 0.00 | 0.113; 3.8; 3.02; 0.75 |
+| `units_physics_svc` | 0.542; 24.2; 2.28; 0.71 | 0.058; 2.6; 2.26; 0.12 | 0.94 / 0.06 / 0.00 | 0.130; 4.2; 3.11; 0.74 |
+| `growth_physics_svc` | 0.547; 26.7; 2.08; 0.59 | 0.057; 2.6; 2.22; 0.10 | 0.95 / 0.05 / 0.00 | 0.116; 3.9; 2.99; 0.74 |
+| `meshnotwigs_physics_svc` | 0.547; 26.7; 2.08; 0.58 | 0.057; 2.6; 2.22; 0.10 | 0.95 / 0.05 / 0.00 | 0.113; 3.8; 3.01; 0.75 |
+| `trees_physics_svc` | 0.161; 6.1; 2.67; 0.61 | 0.057; 2.6; 2.22; 0.10 | 0.95 / 0.05 / 0.00 | 0.111; 3.7; 3.01; 0.75 |
+| `mesh_export_svc` | 0.598; 27.4; 2.22; 0.69 | 0.057; 2.6; 2.22; 0.10 | 0.95 / 0.05 / 0.00 | 0.224; 7.7; 2.93; 0.67 |
+| `units_export_svc` | 0.573; 24.5; 2.37; 0.76 | 0.058; 2.6; 2.26; 0.12 | 0.94 / 0.06 / 0.00 | 0.240; 8.2; 2.96; 0.78 |
+| `growth_export_svc` | 0.603; 28.5; 2.15; 0.67 | 0.057; 2.6; 2.22; 0.10 | 0.95 / 0.05 / 0.00 | 0.216; 7.6; 2.88; 0.72 |
+| `trees_export_svc` | 0.185; 6.8; 2.76; 0.67 | 0.057; 2.6; 2.22; 0.10 | 0.95 / 0.05 / 0.00 | 0.191; 6.9; 2.80; 0.67 |
+
+### policies_lines
+| set | `thin`: pixel fraction | length, mm/mm2 | of it off the thick label | share of the line pixels on the thick label | capillary lines (off thick): pieces per mm2; median pixels of a piece; share in pieces under 10 px | pixels that thinning would still remove | thick or thin, fraction (what `rose1_svc` trains on) |
+|---|---|---|---|---|---|---|---|
+| REAL ROSE-1 `thin_gt`, `gt` (training part) | 0.0825 | 9.9 | 4.5 | 0.51 | 20; 9.4; 0.14 | 0.000 | 0.198 |
+| `mesh_physics_svc` | 0.1268 | 15.2 | 10.2 | 0.30 | 49; 6.1; 0.16 | 0.025 | 0.202 |
+| `units_physics_svc` | 0.1199 | 14.5 | 8.8 | 0.36 | 39; 6.8; 0.15 | 0.026 | 0.207 |
+| `growth_physics_svc` | 0.0979 | 11.9 | 6.7 | 0.40 | 35; 5.5; 0.17 | 0.024 | 0.176 |
+| `meshnotwigs_physics_svc` | 0.1208 | 14.4 | 9.4 | 0.31 | 52; 5.9; 0.19 | 0.023 | 0.197 |
+| `trees_physics_svc` | 0.0531 | 6.3 | 2.2 | 0.63 | 13; 11.2; 0.17 | 0.009 | 0.131 |
+| `mesh_export_svc` | 0.1517 | 18.0 | 7.6 | 0.52 | 89; 4.2; 0.45 | 0.023 | 0.297 |
+| `units_export_svc` | 0.1513 | 18.2 | 7.3 | 0.55 | 60; 4.8; 0.29 | 0.029 | 0.309 |
+| `growth_export_svc` | 0.1448 | 17.5 | 7.2 | 0.53 | 62; 4.1; 0.34 | 0.026 | 0.283 |
+| `trees_export_svc` | 0.0606 | 7.3 | 0.0 | 1.00 | 0; -; - | 0.011 | 0.191 |
+
+### policies_deep
+| set | lines, pixel fraction | grown by one pixel (what `rose1_dvc` trains on) | lines, mm per mm2 of picture | edge of the zone, um (sd between pictures) | reach beyond the edge: 50 / 90 / 95 % of the line pixels, um | lines per area of the ring, mm/mm2 | share of the ring that the grown label covers (smallest - largest picture) | median unmarked gap in the ring, px | centre of the ring from the middle of the picture, um | pictures with an empty label |
+|---|---|---|---|---|---|---|---|---|---|---|
+| REAL ROSE-1 deep (training part) | 0.0094 | 0.036 | 1.11 | 326 (76) | 117 / 223 / 244 | 13.0 | 0.38 (0.12 - 0.55) | 12.7 | 134 | - |
+| `mesh_physics_dvc` | 0.0237 | 0.072 | 2.98 | 387 (73) | 147 / 227 / 237 | 33.7 | 0.75 (0.65 - 0.84) | 4.6 | 19 | 0 of 128 |
+| `units_physics_dvc` | 0.0193 | 0.057 | 2.46 | 282 (45) | 141 / 227 / 236 | 35.1 | 0.75 (0.71 - 0.79) | 4.6 | 8 | 0 of 128 |
+| `growth_physics_dvc` | 0.0270 | 0.075 | 3.53 | 344 (48) | 133 / 226 / 237 | 43.3 | 0.86 (0.80 - 0.92) | 3.0 | 7 | 0 of 128 |
+| `meshnotwigs_physics_dvc` | 0.0236 | 0.071 | 2.97 | 387 (73) | 147 / 227 / 237 | 33.6 | 0.75 (0.64 - 0.84) | 4.7 | 18 | 0 of 128 |
+| `trees_physics_dvc` | 0.0000 | 0.000 | 0.00 | - | - / - / - | - | - | - | - | 128 of 128 |
+| `mesh_export_dvc` | 0.0237 | 0.072 | 2.98 | 387 (73) | 147 / 227 / 237 | 33.7 | 0.75 (0.65 - 0.84) | 4.7 | 19 | 0 of 128 |
+| `units_export_dvc` | 0.0193 | 0.057 | 2.46 | 281 (45) | 141 / 227 / 237 | 35.1 | 0.75 (0.70 - 0.80) | 4.6 | 9 | 0 of 128 |
+| `growth_export_dvc` | 0.0270 | 0.075 | 3.52 | 344 (48) | 133 / 226 / 237 | 43.2 | 0.86 (0.79 - 0.92) | 3.0 | 7 | 0 of 128 |
+| `trees_export_dvc` | 0.0000 | 0.000 | 0.00 | - | - / - / - | - | - | - | - | 128 of 128 |
+
+### look_svc
+| pictures | mean grey | median | 99th percentile | pixels at 0 | grey levels | neighbour correlation of the fine grain | single hot pixels | bright area (Otsu) | scan lines that stand out: rows / columns per picture | grey in the zone over the 99th percentile | capillary lines over wide vessels | between vessels over wide vessels |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| REAL giarratano (train, 21 regions) | 70 | 59 | 208 | 0.009 | 179 | 0.42 | 0.0002 | 0.32 | 0.2 / 0.9 | - | - | - |
+| REAL rose1_svc (train, 25) | 59 | 45 | 208 | 0.020 | 224 | 0.46 | 0.0001 | 0.25 | 2.2 / 4.3 | 0.044 | 0.42 | 0.18 |
+| REAL octa500 (train, 140; ILM-OPL) | 95 | 87 | 255 | 0.001 | 132 | 0.34 | 0.0005 | 0.35 | 1.1 / 1.2 | 0.085 | - | - |
+| `mesh_physics_svc` | 42 | 27 | 191 | 0.084 | 240 | 0.56 | 0.0003 | 0.18 | 5.7 / 6.4 | 0.026 | 0.42 | 0.07 |
+| `units_physics_svc` | 41 | 27 | 186 | 0.104 | 238 | 0.57 | 0.0004 | 0.21 | 4.9 / 5.5 | 0.018 | 0.47 | 0.07 |
+| `growth_physics_svc` | 41 | 25 | 192 | 0.083 | 240 | 0.57 | 0.0003 | 0.19 | 6.9 / 7.0 | 0.032 | 0.49 | 0.08 |
+| `meshnotwigs_physics_svc` | 41 | 26 | 191 | 0.086 | 240 | 0.56 | 0.0003 | 0.17 | 6.6 / 6.2 | 0.026 | 0.40 | 0.07 |
+| `trees_physics_svc` | 24 | 2 | 190 | 0.448 | 240 | 0.60 | 0.0005 | 0.15 | 17.3 / 14.4 | 0.009 | 0.56 | 0.00 |
+| `mesh_export_svc` | 86 | 83 | 215 | 0.011 | 84 | 0.49 | 0.0000 | 0.49 | 0.8 / 1.0 | 0.042 | 0.77 | 0.13 |
+| `units_export_svc` | 83 | 78 | 216 | 0.013 | 84 | 0.53 | 0.0000 | 0.47 | 1.8 / 1.9 | 0.051 | 0.77 | 0.11 |
+| `growth_export_svc` | 84 | 81 | 215 | 0.010 | 84 | 0.51 | 0.0000 | 0.48 | 1.0 / 0.9 | 0.037 | 0.72 | 0.17 |
+| `trees_export_svc` | 42 | 16 | 212 | 0.031 | 84 | 0.58 | 0.0000 | 0.18 | 13.7 / 11.2 | 0.049 | - | - |
+
+### look_dvc
+| pictures | mean grey | sd of grey | 99th percentile | pixels at 0 | neighbour correlation of the fine grain | single hot pixels | bright area (Otsu) | grey in the zone over the 99th percentile | grey on the labelled lines over the 99th percentile |
+|---|---|---|---|---|---|---|---|---|---|
+| REAL rose1_dvc (train, 25) | 69 | 49 | 202 | 0.008 | 0.32 | 0.0010 | 0.33 | 0.111 | 0.58 |
+| `mesh_physics_dvc` | 50 | 27 | 129 | 0.018 | 0.39 | 0.0028 | 0.38 | 0.124 | 0.47 |
+| `units_physics_dvc` | 51 | 29 | 138 | 0.018 | 0.40 | 0.0024 | 0.35 | 0.110 | 0.45 |
+| `growth_physics_dvc` | 47 | 26 | 128 | 0.014 | 0.38 | 0.0030 | 0.33 | 0.115 | 0.37 |
+| `meshnotwigs_physics_dvc` | 50 | 27 | 129 | 0.018 | 0.39 | 0.0028 | 0.38 | 0.124 | 0.47 |
+| `trees_physics_dvc` | 28 | 18 | 86 | 0.125 | 0.27 | 0.0076 | 0.27 | 0.067 | - |
+| `mesh_export_dvc` | 87 | 47 | 184 | 0.001 | 0.39 | 0.0002 | 0.48 | 0.133 | 0.71 |
+| `units_export_dvc` | 87 | 48 | 191 | 0.001 | 0.41 | 0.0001 | 0.47 | 0.109 | 0.68 |
+| `growth_export_dvc` | 85 | 46 | 184 | 0.001 | 0.39 | 0.0001 | 0.48 | 0.125 | 0.69 |
+| `trees_export_dvc` | 30 | 18 | 80 | 0.006 | 0.26 | 0.0057 | 0.34 | 0.084 | - |
+
+### look_variety
+| pictures | mean grey: sd between pictures (between eyes / within an eye) | bright area (Otsu): the same | radius of the dark zone found in the picture, um: mean; sd (between eyes / within an eye) | its distance from the middle of the picture, um: mean (sd) |
+|---|---|---|---|---|
+| REAL giarratano (train, 21 regions) | 9.8 | 0.047 | - | - |
+| REAL rose1_svc (train, 25) | 6.1 | 0.035 | 347; 61 | 121 (53) |
+| REAL octa500 (train, 140; ILM-OPL) | 7.8 | 0.043 | 338; 54 | 93 (64) |
+| REAL rose1_dvc (train, 25) | 7.7 | 0.037 | 269; 62 | 127 (52) |
+| `mesh_physics_svc` | 9.0 (5.2 / 7.3) | 0.030 (0.019 / 0.024) | 457; 61 (58 / 19) | 59 (29) |
+| `units_physics_svc` | 9.2 (5.7 / 7.2) | 0.035 (0.023 / 0.026) | 463; 50 (49 / 11) | 52 (32) |
+| `growth_physics_svc` | 9.1 (5.7 / 7.1) | 0.023 (0.015 / 0.017) | 483; 70 (66 / 25) | 101 (54) |
+| `meshnotwigs_physics_svc` | 8.9 (5.2 / 7.2) | 0.027 (0.017 / 0.021) | 467; 71 (69 / 16) | 67 (32) |
+| `trees_physics_svc` | 5.5 (3.6 / 4.2) | 0.019 (0.012 / 0.014) | 736; 99 (83 / 53) | 216 (116) |
+| `mesh_export_svc` | 7.6 (6.6 / 3.7) | 0.042 (0.038 / 0.018) | 313; 62 (60 / 14) | 45 (26) |
+| `units_export_svc` | 5.8 (4.6 / 3.5) | 0.029 (0.025 / 0.014) | 408; 46 (46 / 5) | 24 (11) |
+| `growth_export_svc` | 6.7 (5.7 / 3.5) | 0.031 (0.027 / 0.015) | 273; 55 (54 / 4) | 14 (10) |
+| `trees_export_svc` | 3.8 (2.8 / 2.7) | 0.014 (0.013 / 0.007) | 540; 112 (83 / 76) | 148 (131) |
+| `mesh_physics_dvc` | 15.8 (9.2 / 12.8) | 0.053 (0.026 / 0.046) | 276; 145 (87 / 115) | 39 (48) |
+| `units_physics_dvc` | 15.9 (9.5 / 12.8) | 0.049 (0.026 / 0.042) | 204; 102 (65 / 78) | 46 (52) |
+| `growth_physics_dvc` | 15.4 (8.6 / 12.8) | 0.052 (0.030 / 0.042) | 235; 133 (81 / 106) | 62 (72) |
+| `meshnotwigs_physics_dvc` | 15.8 (9.3 / 12.8) | 0.052 (0.026 / 0.046) | 276; 145 (88 / 115) | 40 (49) |
+| `trees_physics_dvc` | 16.9 (9.8 / 13.8) | 0.111 (0.065 / 0.090) | 31; 84 (38 / 75) | 186 (197) |
+| `mesh_export_dvc` | 7.1 (6.0 / 3.8) | 0.045 (0.039 / 0.024) | 369; 74 (73 / 8) | 19 (9) |
+| `units_export_dvc` | 5.5 (4.1 / 3.8) | 0.024 (0.014 / 0.019) | 268; 47 (46 / 7) | 11 (6) |
+| `growth_export_dvc` | 6.0 (4.7 / 3.7) | 0.036 (0.029 / 0.022) | 317; 52 (51 / 5) | 8 (5) |
+| `trees_export_dvc` | 4.9 (2.4 / 4.3) | 0.071 (0.034 / 0.062) | 19; 55 (26 / 48) | 201 (142) |

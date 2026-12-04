@@ -1,0 +1,3 @@
+g1w_sprouts_svc faults: 0 | all: grey under the label 111 (flipped 73), fits better in 96 of 96; thick: grey under the label 143 (flipped 75), fits better in 96 of 96; thin: grey under the label 110 (flipped 72), fits better in 96 of 96 []
+g1w_units_svc faults: 0 | all: grey under the label 116 (flipped 68), fits better in 96 of 96; thick: grey under the label 142 (flipped 69), fits better in 96 of 96; thin: grey under the label 115 (flipped 67), fits better in 96 of 96 []
+sets with a fault: 0

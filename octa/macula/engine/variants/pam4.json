@@ -1,0 +1,8 @@
+{
+ "name": "pam4",
+ "note": "channels of the foveal core select again for longer (median 4 mm of front advance instead of 1.3)",
+ "plexus": {
+  "plastic_age_macula": 4.0
+ },
+ "geometry": {}
+}

@@ -1,0 +1,27 @@
+../out/choose__rose1__real.log|choose.py rose1 self_w target=real
+../out/check__octagon__self_w__planted.log|run_check.py octagon self_w part=check labels=truth:A,A:W-D17,A:W-I1,A:LN-D17,truth:B,B:W-D17,B:W-I1,B:LN-D17 seeds=1 tag=planted
+../out/choose__octagon__A.log|choose.py octagon self_w target=A tag=planted
+../out/choose__octagon__B.log|choose.py octagon self_w target=B tag=planted
+../out/width_lumens_giarratano_self.log|../../code/width_lumens.py apply giarratano self
+../out/check__giarratano__hand_w__kind.log|run_check.py giarratano hand_w part=fit labels=fit8:W-D17,fit8:W-I1,vl,fit8:W-D17+1um,fit8:W-I1+1um seeds=3 tag=kind
+../out/check__giarratano__self_w__kind.log|run_check.py giarratano self_w part=fit labels=fit8:W-D17,fit8:W-I1,vl seeds=3 tag=kind
+../out/check__giarratano__hand__kind.log|run_check.py giarratano hand part=fit labels=fit8:W-D17,fit8:W-I1,vl seeds=3 tag=kind
+../out/kind_bias__giarratano__self_w.log|kind_bias.py giarratano hand_w self_w
+../out/kind_bias__giarratano__hand.log|kind_bias.py giarratano hand_w hand
+../out/kind_bias__giarratano__lumen.log|kind_bias.py giarratano hand_w hand_w suffix=+1um
+../../../restricted/forms/fit/check__rose1__self_w__kind.log|run_check.py rose1 self_w part=fit n=4 labels=fit8:W-D17,fit8:W-I1,fit8:W-D17+1um,fit8:W-I1+1um seeds=1 tag=kind
+../../../restricted/forms/fit/check__rose1__hand__kind.log|run_check.py rose1 hand part=fit n=4 labels=fit8:W-D17,fit8:W-I1 seeds=1 tag=kind
+../out/kind_bias__rose1__lumen.log|kind_bias.py rose1 self_w self_w suffix=+1um
+../out/kind_bias__rose1__hand.log|kind_bias.py rose1 self_w hand
+../../../restricted/forms/fit/floor__rose1.log|floor.py rose1 self_w fit8:W-I1 n=6
+../out/floor__octagon.log|floor.py octagon self_w fit8:W-I1 n=6
+../out/aroma_prep.log|aroma_prep.py fit=6 check=6 real=18
+../out/design__aroma__self_w.log|run_design.py aroma self_w n=6 m=8 mln=5 truths=0
+../out/fit__plex_3mm__real.log|fit_device.py plex_3mm target=real boot=200
+../out/fit__plex_3mm__real_l8.log|fit_device.py plex_3mm target=real boot=200 fixed=lmax:8,twide:1 tag=real_l8
+../out/fit__plex_3mm__real_noedge.log|fit_device.py plex_3mm target=real boot=200 fixed=lmax:8,twide:1,smooth:0 drop=wide_edge_um tag=real_noedge
+../out/tables__plex_3mm.log|tables.py plex_3mm tags=real,real_l8,real_noedge
+../out/check_forms__plex_3mm.log|make_check_forms.py plex_3mm extra=fit8:real_l8,ne:real_noedge
+../out/check__aroma__self_w.log|run_check.py aroma self_w part=check n=6 labels=spec,vl,fit:W-D17,fit:W-I1,fit:W-light,fit:LN-D17,fit8:W-D17,fit8:W-I1,ne:W-D17,ne:W-I1,ne:W-light seeds=1
+../out/choose__aroma__real.log|choose.py aroma self_w target=real
+../out/sheet.log|sheet.py

@@ -1,0 +1,386 @@
+[
+ {
+  "tool": "PubMed search_articles",
+  "query": "Campbell JP[Author] AND projection-resolved optical coherence tomography angiography AND vascular anatomy human retina",
+  "results": 1,
+  "opened": "PMID 28186181 (Campbell 2017 Sci Rep; metadata, then full text PMC5301488)"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Balaratnasingam C[Author] AND capillary AND human retina AND confocal",
+  "results": 17,
+  "opened": "metadata of all 17; full text of 32749461, 29470970, 34003893, 26252395 planned"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Yu PK[Author] AND (macula OR perifoveal OR peripapillary) AND (microvasculature OR capillaries) AND human donor",
+  "results": 6,
+  "opened": "metadata of 29332122, 31675074, 25447563 (others duplicate)"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://doi.org/10.1167/iovs.12-10017 (IOVS publisher page)",
+  "results": 0,
+  "opened": "redirect then HTTP 403; publisher site not readable"
+ },
+ {
+  "tool": "curl (OpenAlex API)",
+  "query": "open-access locations for DOIs 10.1167/iovs.12-10017, 10.1167/iovs.12-10265, 10.1167/iovs.10-5415, 10.1167/iovs.18-24105, 10.1167/iovs.17-22542",
+  "results": 5,
+  "opened": "UWA repository accepted manuscripts of Tan 2012 and Chan 2012 downloaded and read; Yu 2010 closed; Chandrasekera 2018 and Yu 2018 only at the publisher"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Snodderly DM[Author] AND Weinhaus RS[Author]",
+  "results": 3,
+  "opened": "metadata and abstracts of 1556592, 7556462, 2376631; full text of 1556592 (PMC6575794)"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "retinal capillary plexus pattern density fovea periphery swept-source optical coherence tomography angiography healthy Lavia",
+  "results": 2,
+  "opened": "32001769 (Lavia 2020): metadata, full text via Europe PMC (PMC6992636)"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "(Nesper PL[Author] AND Fawzi AA[Author] AND parafoveal capillary connectivity) OR (Hirano T[Author] AND distinct retinal capillary plexuses axial profile) OR (Garrity ST[Author] AND three distinct retinal capillary plexuses)",
+  "results": 3,
+  "opened": "abstracts of 30073360, 29925927, 29075766; full texts of 30073360 and 29925927"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "(Muraoka Y[Author] AND four-layered retinal vasculature microcirculation unit) OR (Fouquet S[Author] AND retinal capillary circulation pigs serial) OR (Bonnin S[Author] AND deep vascular plexus optical coherence tomography angiography new insight) OR (Cabral D[Author] AND volume rendering dense B-scan connectivity macular)",
+  "results": 5,
+  "opened": "abstracts of 29114842, 26469532, 32561927, 30535425 (37390050 not relevant); full text of 32561927"
+ },
+ {
+  "tool": "PubMed get_full_text_article / Europe PMC / journal site / WebFetch",
+  "query": "full text of Snodderly 1992 (PMC6575794)",
+  "results": 1,
+  "opened": "no XML at PMC, PDF behind a download gate (403 at journal and Europe PMC render); abstract only"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "foveal avascular zone[Title] AND (healthy OR normal) AND optical coherence tomography angiography AND (circularity OR acircularity OR axis ratio OR perimeter)",
+  "results": 38,
+  "opened": "metadata of all 38 (titles); selected for full text: 29973663, 39289520, 35948688, 35001682; abstracts: 28212983, 26423672, 30105369"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "foveal avascular zone[Title] AND (foveal pit OR retinal thickness OR foveal morphology) AND (adaptive optics OR optical coherence tomography angiography) AND normal",
+  "results": 41,
+  "opened": "titles of 27472076, 29392131, 29190231, 29270477 (rest overlap)"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "foveal avascular zone AND axial length AND (magnification OR scaling OR Littmann OR Bennett) AND optical coherence tomography angiography",
+  "results": 27,
+  "opened": "28622398 (Sampson 2017), 28616362 (Linderman 2017), 34897231 (Linderman 2022)"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "(Linderman R[Author] AND foveal avascular zone) OR (Dubis AM[Author] ...) OR (Chui TY[Author] ...) OR (Tam J[Author] AND parafoveal capillaries AND adaptive optics) OR (Mo S[Author] ...) OR (Samara WA[Author] ...) OR (Fujiwara A[Author] ...) OR (Sampson DM[Author] ...)",
+  "results": 45,
+  "opened": "metadata of 20; full texts: 27409463, 30280005, 28616362, 22426172, 22323466, 25270194, 19907024, 21483603, 30338146, 23500068, 30009090, 30689991"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2868418/ , PMC3339921 , PMC4214206 (PMC pages of Tam 2010, Dubis 2012, Chui 2014; XML not released by publisher)",
+  "results": 3,
+  "opened": "all three read through WebFetch with verbatim-quote prompts"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "adaptive optics AND retinal capillary AND (lumen diameter OR capillary diameter OR capillary width) AND healthy AND human",
+  "results": 20,
+  "opened": "titles of all; full texts: 31042789 (Arthur 2019), 37831712 and 37450310 (Neriyanuri 2023), 38404337 (Bedggood 2024), 21245397 (Wang 2011)"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "radial peripapillary capillaries AND (anatomy OR histology OR distribution OR density) AND (human OR healthy) AND (nerve fiber layer thickness OR map OR extent)",
+  "results": 257,
+  "opened": "first 40 ids; none opened yet (see later targeted searches)"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "(periarterial OR peri-arterial OR periarteriolar) AND capillary-free zone AND retina",
+  "results": 5,
+  "opened": "29470970 (already read), abstract of 20064121 (McLeod 2010); 2211017 and 8751110 are kitten and pig development"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "(Henkind P[Author] AND radial peripapillary capillaries) OR (Mase T[Author] ...) OR (Scoles D[Author] ...) OR (Yu PK[Author] ...) OR (Mansoori T[Author] ...)",
+  "results": 14,
+  "opened": "abstracts of 27454659, 25447563, 28234680, 19698151; full text of 19698151 (PMC2744910); 4959937 scanned only"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "(arteriole OR arterioles) AND (venule OR venules) AND (alternating OR interdigitating OR spacing ...) AND macula AND optical coherence tomography angiography AND (deep capillary plexus vortex OR capillary unit)",
+  "results": 0,
+  "opened": "none"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "(intercapillary area OR intercapillary distance OR ... OR nonperfusion) AND parafoveal AND healthy AND (optical coherence tomography angiography OR adaptive optics) AND (normative OR controls) AND (age)",
+  "results": 6,
+  "opened": "titles only; none opened"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC506341/ (Henkind 1967)",
+  "results": 1,
+  "opened": "scanned pages only, no text"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11621524/ (Heidarzadeh 2024) and PMC3658155 (Provis 2013)",
+  "results": 2,
+  "opened": "both read with verbatim-quote prompts"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "(Coscas F[Author] AND normative data vascular density) OR (Iafe NA[Author] AND capillary density age-dependent) OR (Lavia C[Author] AND vessel density superficial intermediate deep) OR (interocular symmetry AND foveal avascular zone AND vessel density AND healthy)",
+  "results": 11,
+  "opened": "abstracts of 30550527, 27792812, 27409475, 29367891, 32016665, 36249684 and of 27997512, 26423672, 28212983, 30105369, 28622398, 35948688; full texts of 30550527 (PMC6358199) and 36249684 (PMC9560651)"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3175997/ (Wang 2011), PMC6612596 (Rosen 2019), PMC2868418 again for Table 1 (Tam 2010)",
+  "results": 3,
+  "opened": "all three read with verbatim-quote prompts"
+ },
+ {
+  "tool": "Europe PMC full text (curl)",
+  "query": "PMC7873504 (An 2021), PMC6358199 (Lavia 2019), PMC9560651 (Li 2022), PMC6042523 (Krawitz 2018), PMC10890884 (Bedggood 2024), PMC3072121 (Tam 2011), PMC2744910 (Scoles 2009)",
+  "results": 7,
+  "opened": "read Methods/Results of An 2021, Lavia 2019, Li 2022, Bedggood 2024, Scoles 2009; Krawitz 2018 and Tam 2011 scanned only (no usable numbers in text)"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "human retina deep capillary plexus vortex \"capillary units\" size micrometers OCTA lobule diameter number per mm2 healthy",
+  "results": 10,
+  "opened": "no direct answer; led to PMC8575995, PMC9172017 (titles checked)"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "human parafoveal intercapillary distance micrometers adaptive optics OR OCTA healthy \"intercapillary\" superficial deep plexus mean SD",
+  "results": 10,
+  "opened": "opened PMC11226425 (AO-OCTA of macular capillaries, Sci Rep 2024)"
+ },
+ {
+  "tool": "Europe PMC full text and search API (curl)",
+  "query": "PMC11226425, PMC9172017, PMC8575995; citation lookup EXT_ID:38969668, EXT_ID:35648637",
+  "results": 3,
+  "opened": "read Results of PMC11226425 (Bonnin 2024) and PMC9172017 (Cabral 2022); PMC8575995 not relevant"
+ },
+ {
+  "tool": "PubMed search_articles (verification)",
+  "query": "adaptive optics retinal capillary lumen diameter healthy parafoveal",
+  "results": 0,
+  "opened": "none (all terms must match)"
+ },
+ {
+  "tool": "PubMed search_articles (verification)",
+  "query": "foveal avascular zone normative optical coherence tomography angiography population-based healthy adults area",
+  "results": 0,
+  "opened": "none (all terms must match)"
+ },
+ {
+  "tool": "PubMed search_articles (verification)",
+  "query": "adaptive optics capillary lumen diameter retina human",
+  "results": 5,
+  "opened": "titles of 41189782, 37221708, 34787666 (38404337 and 27409463 already in the list)"
+ },
+ {
+  "tool": "PubMed search_articles (verification)",
+  "query": "foveal avascular zone[Title] AND normative AND angiography",
+  "results": 11,
+  "opened": "titles of all 11; 42929705 opened later"
+ },
+ {
+  "tool": "PubMed E-utilities esearch and esummary via curl (verification)",
+  "query": "foveal avascular zone AND population-based AND optical coherence tomography angiography",
+  "results": 16,
+  "opened": "titles of 15; full text of 42929705 (Welzel 2026, PMC13722972); abstract of 35580772 (Teo 2022)"
+ },
+ {
+  "tool": "PubMed E-utilities esearch and esummary via curl (verification)",
+  "query": "retinal capillary diameter AND adaptive optics AND (healthy OR normal) AND (lumen OR caliber OR width)",
+  "results": 7,
+  "opened": "titles of 7; full texts of 39816155 (PMC11729286) and 38404337 (already in the list)"
+ },
+ {
+  "tool": "PubMed E-utilities esearch and esummary via curl (verification)",
+  "query": "(parafoveal OR perifoveal) capillar* AND adaptive optics AND (diameter OR caliber) AND diabet*",
+  "results": 4,
+  "opened": "titles of 4; abstract of 23492950 (Lombardo 2013); full text of 32994535 (PMC7524838); 24688827 not available as XML"
+ },
+ {
+  "tool": "PubMed E-utilities esearch and esummary via curl (verification)",
+  "query": "intermediate capillary plexus AND (peripheral OR periphery OR widefield OR wide-field) AND optical coherence tomography angiography AND (healthy OR normal)",
+  "results": 9,
+  "opened": "titles of 9; full text of 42878569 (Torres-Villaros 2026, PMC13676227)"
+ },
+ {
+  "tool": "PubMed E-utilities esearch and esummary via curl (verification)",
+  "query": "projection-resolved optical coherence tomography angiography AND three plexuses AND vessel density AND (healthy OR normal OR control)",
+  "results": 1,
+  "opened": "title of 1; none opened"
+ },
+ {
+  "tool": "PubMed E-utilities esearch and esummary via curl (verification)",
+  "query": "(periarterial OR periarteriolar OR peri-arterial OR peri-arteriolar) AND capillary-free zone",
+  "results": 8,
+  "opened": "titles of 8; full text of 34003897 (Tang 2021, PMC7881276)"
+ },
+ {
+  "tool": "PubMed E-utilities esearch and esummary via curl (verification)",
+  "query": "deep capillary plexus AND (vortex OR vortices) AND optical coherence tomography angiography AND (number OR density OR size OR diameter)",
+  "results": 2,
+  "opened": "titles of 2; none relevant"
+ },
+ {
+  "tool": "PubMed E-utilities esearch and esummary via curl (verification)",
+  "query": "radial peripapillary capillaries AND (distribution OR extent OR topography) AND optical coherence tomography angiography AND (wide-field OR widefield OR montage)",
+  "results": 3,
+  "opened": "titles of 3; full text of 29049718 (Jia 2017, PMC5637456)"
+ },
+ {
+  "tool": "PubMed E-utilities esearch and esummary via curl (verification)",
+  "query": "retinal arteries veins differentiation optical coherence tomography angiography vortex capillary-free zone accuracy",
+  "results": 0,
+  "opened": "none"
+ },
+ {
+  "tool": "PubMed E-utilities esearch and esummary via curl (verification)",
+  "query": "adaptive optics optical coherence tomography angiography retinal capillary plexuses depth human",
+  "results": 1,
+  "opened": "title of 1; not relevant"
+ },
+ {
+  "tool": "PubMed E-utilities esearch and esummary via curl (verification)",
+  "query": "Spaide RF[Author] AND Curcio CA[Author] AND segmentation AND vascular layers",
+  "results": 1,
+  "opened": "abstract of 28097291"
+ },
+ {
+  "tool": "PubMed E-utilities esearch and esummary via curl (verification)",
+  "query": "(differentiat* OR identif* OR classif*) AND (arteries OR arterioles) AND (veins OR venules) AND optical coherence tomography angiography AND (vortex OR vortices OR deep capillary plexus) AND macula",
+  "results": 6,
+  "opened": "titles of 6; abstract of 31226248 (Xu 2019)"
+ },
+ {
+  "tool": "PubMed E-utilities esearch and esummary via curl (verification)",
+  "query": "retina AND capillar* AND (intercapillary OR inter-capillary) AND (area OR distance) AND optical coherence tomography angiography AND (healthy OR normal) AND parafovea*",
+  "results": 2,
+  "opened": "titles of 2; none opened"
+ },
+ {
+  "tool": "PubMed E-utilities esearch and esummary via curl (verification)",
+  "query": "human retina AND capillary AND (three-dimensional OR volumetric OR 3D) AND (vessel length density OR volume fraction OR volume density) AND (adaptive optics OR confocal microscopy)",
+  "results": 4,
+  "opened": "titles of 4; full text of 31530831 (Barbosa 2019, PMC6748979)"
+ },
+ {
+  "tool": "PubMed E-utilities esearch and esummary via curl (verification)",
+  "query": "Hwang TS[Author] AND projection-resolved AND three plexuses",
+  "results": 6,
+  "opened": "titles of 6; full text of 32712135 (Hormel 2021, PMC7855241, NCBI efetch)"
+ },
+ {
+  "tool": "PubMed E-utilities esearch and esummary via curl (verification)",
+  "query": "(intermediate capillary plexus OR middle capillary plexus) AND vessel density AND (healthy OR normal) AND (normative OR age) AND optical coherence tomography angiography",
+  "results": 208,
+  "opened": "titles of first 15; none new opened"
+ },
+ {
+  "tool": "PubMed E-utilities esearch and esummary via curl (verification)",
+  "query": "foveal avascular zone AND (histology OR histologic OR donor) AND (confocal OR flat mount) AND human",
+  "results": 20,
+  "opened": "titles of first 12; full text of 25414179 (Pinhas 2014, PMC4266074, PubMed Central page)"
+ },
+ {
+  "tool": "PubMed E-utilities esearch and esummary via curl (verification)",
+  "query": "Popovic Z[Author] AND adaptive optics AND capillar*",
+  "results": 1,
+  "opened": "abstract of 21228372"
+ },
+ {
+  "tool": "PubMed E-utilities esearch and esummary via curl (verification)",
+  "query": "Kurokawa K[Author] AND adaptive optics AND capillar* AND retina",
+  "results": 2,
+  "opened": "titles of 2; none opened"
+ },
+ {
+  "tool": "PubMed E-utilities esearch and esummary via curl (verification)",
+  "query": "retinal vessel density AND histology AND optical coherence tomography angiography AND human donor AND (comparison OR correlation OR validation)",
+  "results": 5,
+  "opened": "titles of 5; abstract of 26098464 (Tan 2015)"
+ },
+ {
+  "tool": "PubMed get_article_metadata (verification)",
+  "query": "PMIDs 27454659, 25447563, 20688746, 29332122, 30193305, 29448042, 29075766, 27792812, 27409475, 26423672, 28622398, 32016665, 27997512, 26469532, 30535425, 29114842, 1556592, 7556462, 26237197, 2376631, 20505200",
+  "results": 21,
+  "opened": "abstracts of all 21, compared with the report's quotations"
+ },
+ {
+  "tool": "PubMed convert_article_ids (verification)",
+  "query": "29 PMIDs of the abstract-only sources",
+  "results": 29,
+  "opened": "PubMed Central ids exist only for 29367891, 1556592, 4959937"
+ },
+ {
+  "tool": "PubMed get_full_text_article (verification)",
+  "query": "PMC6132062; PMC3175997; PMC3339921",
+  "results": 3,
+  "opened": "full text of PMC6132062 (Balaratnasingam 2018); PMC3175997 (Wang 2011) and PMC3339921 (Dubis 2012) returned abstracts only"
+ },
+ {
+  "tool": "Europe PMC REST fullTextXML via curl (verification)",
+  "query": "PMC5301488, PMC7443114, PMC4529151, PMC6992636, PMC6010462, PMC6071478, PMC7415320, PMC6166903, PMC5469394, PMC6031610, PMC4968918, PMC6892442, PMC10353743, PMC10575526, PMC10890884, PMC2744910, PMC7873504, PMC6358199, PMC9560651, PMC11226425, PMC9172017, PMC3072121, PMC13722972, PMC11729286, PMC7524838, PMC13676227, PMC7881276, PMC5637456, PMC6748979",
+  "results": 29,
+  "opened": "all 29 fetched again and searched for the report's numbers; error 500 for PMC6132062, PMC3348263, PMC2868418, PMC3339921, PMC4214206, PMC11621524, PMC3658155, PMC6612596, PMC3175997, PMC3959854, PMC4266074, PMC7855241"
+ },
+ {
+  "tool": "NCBI efetch db=pmc and PubMed Central pages via curl (verification)",
+  "query": "PMC6612596, PMC3348263, PMC3658155, PMC6132062, PMC5777177, PMC7855241 (efetch XML); PMC2868418, PMC4214206, PMC11621524, PMC4266074 (pages); PMC3339921, PMC3175997, PMC506341, PMC6575794",
+  "results": 10,
+  "opened": "full texts of Rosen 2019, Chui 2012, Provis 2013, Balaratnasingam 2018, Chen 2018, Hormel 2021, Tam 2010, Chui 2014, Heidarzadeh 2024, Pinhas 2014; a browser check blocked PMC3339921 (Dubis 2012), PMC3175997 (Wang 2011) and PMC506341 (Henkind 1967); PMC6575794 (Snodderly 1992) gave the abstract only"
+ },
+ {
+  "tool": "curl (university repository)",
+  "query": "accepted manuscripts of Tan 2012 and Chan 2012 at api.research-repository.uwa.edu.au",
+  "results": 2,
+  "opened": "both PDFs downloaded again and read (pdftotext); Chan 2012 Table 2 recomputed"
+ },
+ {
+  "tool": "Europe PMC REST supplementaryFiles via curl (verification)",
+  "query": "PMC6166903 and PMC5469394 (table images)",
+  "results": 2,
+  "opened": "Tables 1 and 2 of Linderman 2018 and of Linderman 2017 read as images"
+ },
+ {
+  "tool": "WebFetch (verification)",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3175997/ (Wang 2011), verbatim-quote prompt",
+  "results": 1,
+  "opened": "quotations on capillary diameter, subjects and bed thickness (page-reading tool, not seen directly)"
+ },
+ {
+  "tool": "WebFetch (verification)",
+  "query": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3339921/ (Dubis 2012), verbatim-quote prompt",
+  "results": 1,
+  "opened": "quotations on FAZ and pit sizes and correlations (page-reading tool, not seen directly)"
+ },
+ {
+  "tool": "WebSearch (verification)",
+  "query": "deep capillary plexus vortex number per square millimeter healthy human OCTA \"vortices\" collecting venule spacing quantified",
+  "results": 10,
+  "opened": "none; no source quantifies vortices"
+ },
+ {
+  "tool": "curl (publisher and archive sites, verification)",
+  "query": "doi.org/10.1167/iovs.15-18877 and 10.1167/iovs.17-22036 (ARVO); bjo.bmj.com PDF of Henkind 1967; jneurosci.org PDF of Snodderly 1992; europepmc.org PDF render of PMC506341 and PMC6575794; europepmc.org table images; NCBI open-access file service",
+  "results": 0,
+  "opened": "none: script stub, error 403 or 404, or no PDF returned"
+ }
+]

@@ -1,0 +1,5 @@
+16:08:56 combined 6001_fovea3_flowtrue exit 0 "seconds": 0.02}, "stages": {"geometry": 11.09, "courses": 0.51, "flow": 1.88}, "peak_memory_mb": 529.1, "pythonhashseed": "77", "md5": {"_nodes.parquet": "22be72a849a0bd2e3e8bd637933e9ed2", "_segment
+16:09:00 flow=True 6001: a_in_b pieces 155155 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0 b_in_a pieces 155155 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superf
+16:09:13 combined 6006_fovea3_flowtrue exit 0  "seconds": 0.02}, "stages": {"geometry": 10.35, "courses": 0.44, "flow": 1.1}, "peak_memory_mb": 441.8, "pythonhashseed": "77", "md5": {"_nodes.parquet": "247ef5fd932de98219484ffac0ad58ee", "_segment
+16:09:15 flow=True 6006: a_in_b pieces 117341 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0 b_in_a pieces 117341 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superf
+16:09:15 q3_flowtrue done

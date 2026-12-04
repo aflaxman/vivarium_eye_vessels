@@ -1,0 +1,5 @@
+angiovue_3mm lobules_6006_3: scene in 26 s
+   A0: render 9 s | sup: cut15 0.416, rater 0.489, tracer 2.51, bead 0.158 | deep: cut15 0.521, rater 0.870, tracer 2.74, bead 0.175
+   VL: render 10 s | sup: cut15 0.356, rater 0.125, tracer 6.08, bead 0.179 | deep: cut15 0.458, rater 0.684, tracer 4.18, bead 0.200
+   VLB: render 20 s | sup: cut15 0.353, rater 0.102, tracer 7.70, bead 0.178 | deep: cut15 0.451, rater 0.451, tracer 4.72, bead 0.212
+   FD15_VLB: render 20 s | sup: cut15 0.284, rater 0.006, tracer 12.18, bead 0.207 | deep: cut15 0.442, rater 0.460, tracer 4.51, bead 0.213

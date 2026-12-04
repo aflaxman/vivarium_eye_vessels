@@ -1,0 +1,128 @@
+  trees: 0.3 s
+  primitive plexus: 6.6 s
+  wiring: 0.3 s
+  remodelling: 45.0 s
+  courses, lumens and flow: 2.3 s
+  tables: 0.1 s
+{
+ "cost": {
+  "eye_s": 0.0,
+  "field_s": 54.6,
+  "cpu_s": 23.8,
+  "peak_memory_mb": 492,
+  "nodes": 158265,
+  "segments": 174285
+ },
+ "timing_s": {
+  "trees": 0.26,
+  "primitive plexus": 6.63,
+  "wiring": 0.33,
+  "remodelling": 44.96,
+  "courses, lumens and flow": 2.34,
+  "tables": 0.05
+ },
+ "notes": {
+  "primitive_nodes": {
+   "svp": 25098,
+   "icp": 21467,
+   "dcp": 19917
+  },
+  "ring_edges": {
+   "svp": 82,
+   "icp": 95,
+   "dcp": 102
+  },
+  "radial_capillary_joins": {
+   "nfl0": 3538,
+   "nfl1": 710,
+   "nfl2": 83
+  },
+  "radial_capillaries": {
+   "nfl0": 2816,
+   "nfl1": 533,
+   "nfl2": 90
+  },
+  "feeding": {
+   "pathways": 1163,
+   "into_superficial": 791,
+   "straight_down": 201,
+   "without_bed": 171,
+   "also_down": 721,
+   "inflow_mm3_s": 0.11638564602132634
+  },
+  "spokes": 1115,
+  "wiring": {
+   "draining_pathways": 631,
+   "capillaries_joining_venules": 772,
+   "radial_capillary_links": 6858,
+   "links_svp_icp": 557,
+   "collecting_venules": 192,
+   "icp_venules": 519,
+   "terminal_arterioles": 1636,
+   "patterns": {
+    "svp": 215,
+    "svp+icp": 147,
+    "svp+icp+dcp": 92,
+    "icp+dcp": 120,
+    "icp": 42,
+    "dcp": 11,
+    "svp+dcp": 4
+   }
+  },
+  "remodelling": {
+   "tiles": 318,
+   "kept": 165743,
+   "primitive": 183028,
+   "mended_at_seams": 1672,
+   "blind_at_seams": 617,
+   "share_of_primitive_length_removed": {
+    "svp": {
+     "remodelled": 0.0417,
+     "without_flow": 0.0184,
+     "blind": 0.0021
+    },
+    "icp": {
+     "remodelled": 0.0876,
+     "without_flow": 0.0117,
+     "blind": 0.0007
+    },
+    "dcp": {
+     "remodelled": 0.0975,
+     "without_flow": 0.0139,
+     "blind": 0.0018
+    }
+   },
+   "share_of_segments_in_exact_tiles": 0.4856415411849553
+  }
+ },
+ "bed_traits": {
+  "density": 1.098517284789437,
+  "free_zone_um": 33.17676118137752,
+  "pathways": 32.46962805628565,
+  "lumen_um": 6.090692290727907,
+  "total_flow": 0.7162004749108288
+ },
+ "layer_traits": {
+  "zone_ratio": 0.6133286823080741,
+  "edge_inner_um": 80.05468011061066,
+  "inner_factor": 1.005676321848779,
+  "outer_centre_um": 194.0,
+  "nfl_factor": 0.9743724299697852,
+  "pit_power": 1.9794011555119444,
+  "outline_lobes": 1.0150082243496017
+ }
+}
+ bed  kind  mm_per_mm2
+   0     1        0.00
+   0     2        0.00
+   0     3       16.12
+   1     1        5.46
+   1     2        4.52
+   1     3       29.51
+   2     1        1.91
+   2     2        0.97
+   2     3       25.53
+   3     1        1.12
+   3     2        2.48
+   3     3       21.35
+   4     2        0.41

@@ -1,0 +1,48 @@
+{"order": 1, "tool": "PubMed", "query": "optical coherence tomography angiography image averaging multiple en face", "hits": 27}
+{"order": 2, "tool": "PubMed", "query": "radial peripapillary capillaries optical coherence tomography angiography image averaging", "hits": 55}
+{"order": 3, "tool": "PubMed", "query": "OCT angiography frame averaging vessel density capillary continuity", "hits": 0}
+{"order": 4, "tool": "PubMed", "query": "(OCT angiography OR \"optical coherence tomography angiography\") AND averaging AND (endpoints OR \"end points\" OR \"vessel length\" OR intercapillary)", "hits": 144}
+{"order": 5, "tool": "PubMed", "query": "(OCT angiography OR \"optical coherence tomography angiography\") AND (registration AND averaging) AND (capillar* OR microvascul*) AND (retina OR macula)", "hits": 14}
+{"order": 6, "tool": "PubMed", "query": "Yu DY[Author] AND capillary perfusion AND heterogeneity AND retina", "hits": 6}
+{"order": 7, "tool": "PubMed", "query": "optical coherence tomography angiography histology validation capillary human retina comparison", "hits": 11}
+{"order": 8, "tool": "PubMed", "query": "\"optical coherence tomography angiography\" AND (visibility OR detectability) AND (orientation OR \"interscan time\") AND capillar*", "hits": 6}
+{"order": 9, "tool": "PubMed", "query": "hematocrit dependence flow signal optical coherence tomography angiography", "hits": 3}
+{"order": 10, "tool": "PubMed", "query": "visibility of microvessels optical coherence tomography angiography angular orientation", "hits": 1}
+{"order": 11, "tool": "PubMed", "query": "erythrocyte-mediated angiography retina capillaries human", "hits": 1}
+{"order": 12, "tool": "PubMed", "query": "Flower RW[Author] AND erythrocyte AND (capillaries OR vasomotion) AND retina", "hits": 1}
+{"order": 13, "tool": "PubMed", "query": "(capillary stalling OR \"stalled capillaries\" OR \"capillary stalls\") AND retina", "hits": 3}
+{"order": 14, "tool": "PubMed", "query": "adaptive optics optical coherence tomography angiography retinal capillaries commercial comparison capillary density", "hits": 0}
+{"order": 15, "tool": "PubMed", "query": "adaptive optics optical coherence tomography angiography retinal capillaries", "hits": 110}
+{"order": 16, "tool": "PubMed", "query": "\"interscan time\" AND optical coherence tomography angiography AND retina", "hits": 11}
+{"order": 17, "tool": "PubMed", "query": "Spaide RF[Author] AND \"retinal vascular layers\" AND fluorescein angiography AND optical coherence tomography angiography", "hits": 3}
+{"order": 18, "tool": "PubMed", "query": "speckle variance optical coherence tomography retina histology capillary density comparison Yu DY", "hits": 1}
+{"order": 19, "tool": "PubMed", "query": "(OCT angiography OR \"optical coherence tomography angiography\") AND \"signal strength\" AND (capillar* OR \"vessel density\") AND (neutral density OR defocus OR attenuation)", "hits": 6}
+{"order": 20, "tool": "PubMed", "query": "(Ding Y[Author] OR Bedggood P[Author] OR Metha A[Author]) AND retina AND capillar* AND (flow OR flux OR \"red blood cell\")", "hits": 13}
+{"order": 21, "tool": "PubMed", "query": "retina capillar* (\"red blood cell flux\" OR \"erythrocyte flux\" OR \"cell flux\") adaptive optics", "hits": 3}
+{"order": 22, "tool": "PubMed", "query": "(phase separation OR \"plasma skimming\" OR \"hematocrit distribution\") AND (retina OR retinal) AND (network OR capillar*) AND (model OR simulation)", "hits": 8}
+{"order": 23, "tool": "PubMed", "query": "Yu PK[Author] AND optical coherence tomography angiography AND histology", "hits": 2}
+{"order": 24, "tool": "PubMed", "query": "\"vessel length density\" OR \"skeleton density\" optical coherence tomography angiography normative healthy 3x3 macula", "hits": 0}
+{"order": 25, "tool": "PubMed", "query": "(intercapillary area OR \"intercapillary distance\" OR \"intercapillary space\") AND parafovea* AND (healthy OR normal) AND (adaptive optics OR optical coherence tomography angiography)", "hits": 3}
+{"order": 26, "tool": "PubMed", "query": "optical coherence tomography angiography number of repeated B-scans image quality capillary visibility", "hits": 0}
+{"order": 27, "tool": "PubMed", "query": "OCTARA OR \"OCT angiography ratio analysis\" algorithm swept source technical", "hits": 5}
+{"order": 28, "tool": "PubMed", "query": "optical coherence tomography angiography red blood cell flux capillary signal intermittent OR \"single file\" OR \"time series\"", "hits": 66845}
+{"order": 29, "tool": "PubMed", "query": "\"vessel skeleton density\" optical coherence tomography angiography healthy", "hits": 22}
+{"order": 30, "tool": "PubMed", "query": "\"vessel length density\" optical coherence tomography angiography normative database healthy superficial", "hits": 0}
+{"order": 31, "tool": "PubMed", "query": "adaptive optics scanning laser ophthalmoscopy capillary density parafoveal healthy eccentricity motion contrast perfusion map", "hits": 0}
+{"order": 32, "tool": "PubMed", "query": "erythrocyte ghost indocyanine green retinal capillaries dynamics", "hits": 1}
+{"order": 33, "tool": "PubMed", "query": "optical coherence tomography angiography interscan interval capillary detection backstitched", "hits": 0}
+{"order": 34, "tool": "PubMed", "query": "high dynamic range optical coherence tomography angiography capillary", "hits": 3}
+{"order": 35, "tool": "PubMed", "query": "Kadomoto S[Author] AND optical coherence tomography angiography AND (averaging OR denoising)", "hits": 6}
+{"order": 36, "tool": "PubMed", "query": "optical coherence tomography angiography capillary \"discontinu*\" (resolution OR sampling) healthy quantitative", "hits": 0}
+{"order": 37, "tool": "PubMed", "query": "Uji A[Author] AND optical coherence tomography angiography AND averaging", "hits": 19}
+{"order": 38, "tool": "PubMed", "query": "adaptive optics parafoveal capillary density healthy", "hits": 13}
+{"order": 39, "tool": "PubMed", "query": "macular capillary density histology human donor superficial vascular plexus eccentricity", "hits": 0}
+{"order": 40, "tool": "PubMed", "query": "Erdener SE[Author] AND stall* AND capillar* AND optical coherence tomography", "hits": 4}
+{"order": 41, "tool": "PubMed", "query": "capillary RBC flux optical coherence tomography Boas DA[Author] Lee J[Author]", "hits": 3}
+{"order": 42, "tool": "PubMed", "query": "\"repeated B-scans\" number angiography image quality", "hits": 1}
+{"order": 43, "tool": "PubMed", "query": "\"B-scan repetition\" OR \"number of repetitions\" OCT angiography capillary", "hits": 1}
+{"order": 44, "tool": "PubMed", "query": "Triton angiography image averaging vessel density", "hits": 4}
+{"order": 45, "tool": "PubMed", "query": "Spectralis OCT angiography averaging ART frames vessel density", "hits": 0}
+{"order": 46, "tool": "PubMed", "query": "OCT angiography versus adaptive optics capillaries missed healthy", "hits": 0}
+{"order": 47, "tool": "PubMed", "query": "multiple scan averaging optical coherence tomography angiograms", "hits": 25}
+{"order": 48, "tool": "PubMed", "query": "micro-capillaries angiography with and without adaptive optics", "hits": 1}

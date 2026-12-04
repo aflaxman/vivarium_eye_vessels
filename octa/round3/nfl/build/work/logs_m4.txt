@@ -1,0 +1,8 @@
+22:37:17 6001_m4 load 6.06 "seconds_make": 26.14 "peak_memory_mb": 529.8
+22:37:41 6002_m4 load 6.26 "seconds_make": 21.9 "peak_memory_mb": 516.9
+22:38:04 6003_m4 load 6.53 "seconds_make": 22.64 "peak_memory_mb": 499.3
+22:38:25 6004_m4 load 6.37 "seconds_make": 19.37 "peak_memory_mb": 500.7
+22:38:46 6005_m4 load 6.12 "seconds_make": 19.71 "peak_memory_mb": 499.7
+22:39:09 6006_m4 load 6.15 "seconds_make": 20.8 "peak_memory_mb": 479.4
+22:39:33 6007_m4 load 6.16 "seconds_make": 22.26 "peak_memory_mb": 492.4
+22:39:59 6008_m4 load 6.10 "seconds_make": 24.43 "peak_memory_mb": 498.0

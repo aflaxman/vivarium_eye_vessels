@@ -1,0 +1,3416 @@
+{
+ "tiles": 32,
+ "raters": [
+  "rater_1",
+  "rater_2"
+ ],
+ "scores": {
+  "rater_1": {
+   "real": {
+    "p_real": {
+     "mean": 93.25,
+     "sd": 1.3887301496588271,
+     "min": 91.0,
+     "max": 95.0,
+     "values": [
+      95.0,
+      93.0,
+      95.0,
+      92.0,
+      94.0,
+      93.0,
+      93.0,
+      91.0
+     ]
+    },
+    "vessels": {
+     "mean": 8.875,
+     "sd": 0.3535533905932738,
+     "min": 8.0,
+     "max": 9.0,
+     "values": [
+      9.0,
+      9.0,
+      9.0,
+      9.0,
+      9.0,
+      8.0,
+      9.0,
+      9.0
+     ]
+    },
+    "bed": {
+     "mean": 8.375,
+     "sd": 0.5175491695067657,
+     "min": 8.0,
+     "max": 9.0,
+     "values": [
+      8.0,
+      9.0,
+      8.0,
+      8.0,
+      9.0,
+      8.0,
+      9.0,
+      8.0
+     ]
+    }
+   },
+   "T0": {
+    "p_real": {
+     "mean": 6.0,
+     "sd": 2.0,
+     "min": 3.0,
+     "max": 9.0,
+     "values": [
+      6.0,
+      6.0,
+      9.0,
+      5.0,
+      4.0,
+      3.0,
+      7.0,
+      8.0
+     ]
+    },
+    "vessels": {
+     "mean": 3.125,
+     "sd": 0.8345229603962802,
+     "min": 2.0,
+     "max": 4.0,
+     "values": [
+      4.0,
+      4.0,
+      3.0,
+      2.0,
+      3.0,
+      2.0,
+      3.0,
+      4.0
+     ]
+    },
+    "bed": {
+     "mean": 3.375,
+     "sd": 0.7440238091428449,
+     "min": 2.0,
+     "max": 4.0,
+     "values": [
+      3.0,
+      3.0,
+      4.0,
+      4.0,
+      3.0,
+      2.0,
+      4.0,
+      4.0
+     ]
+    },
+    "lobules": {
+     "p_real": 7.25,
+     "vessels": 3.0,
+     "bed": 4.0
+    },
+    "fitted": {
+     "p_real": 4.75,
+     "vessels": 3.25,
+     "bed": 2.75
+    }
+   },
+   "rule A": {
+    "p_real": {
+     "mean": 6.5,
+     "sd": 2.9277002188455996,
+     "min": 3.0,
+     "max": 12.0,
+     "values": [
+      5.0,
+      12.0,
+      3.0,
+      9.0,
+      4.0,
+      5.0,
+      7.0,
+      7.0
+     ]
+    },
+    "vessels": {
+     "mean": 3.125,
+     "sd": 0.8345229603962802,
+     "min": 2.0,
+     "max": 4.0,
+     "values": [
+      3.0,
+      4.0,
+      2.0,
+      4.0,
+      3.0,
+      2.0,
+      4.0,
+      3.0
+     ]
+    },
+    "bed": {
+     "mean": 3.625,
+     "sd": 0.7440238091428449,
+     "min": 3.0,
+     "max": 5.0,
+     "values": [
+      3.0,
+      5.0,
+      3.0,
+      4.0,
+      3.0,
+      3.0,
+      4.0,
+      4.0
+     ]
+    },
+    "lobules": {
+     "p_real": 8.25,
+     "vessels": 3.25,
+     "bed": 4.0
+    },
+    "fitted": {
+     "p_real": 4.75,
+     "vessels": 3.0,
+     "bed": 3.25
+    }
+   },
+   "rule B": {
+    "p_real": {
+     "mean": 8.5,
+     "sd": 3.070597894314954,
+     "min": 5.0,
+     "max": 15.0,
+     "values": [
+      7.0,
+      15.0,
+      8.0,
+      5.0,
+      9.0,
+      10.0,
+      6.0,
+      8.0
+     ]
+    },
+    "vessels": {
+     "mean": 3.875,
+     "sd": 0.8345229603962802,
+     "min": 3.0,
+     "max": 5.0,
+     "values": [
+      4.0,
+      5.0,
+      5.0,
+      3.0,
+      4.0,
+      4.0,
+      3.0,
+      3.0
+     ]
+    },
+    "bed": {
+     "mean": 3.625,
+     "sd": 0.7440238091428449,
+     "min": 3.0,
+     "max": 5.0,
+     "values": [
+      3.0,
+      5.0,
+      3.0,
+      3.0,
+      4.0,
+      4.0,
+      3.0,
+      4.0
+     ]
+    },
+    "lobules": {
+     "p_real": 10.5,
+     "vessels": 4.0,
+     "bed": 4.25
+    },
+    "fitted": {
+     "p_real": 6.5,
+     "vessels": 3.75,
+     "bed": 3.0
+    }
+   }
+  },
+  "rater_2": {
+   "real": {
+    "p_real": {
+     "mean": 93.375,
+     "sd": 1.407885953173359,
+     "min": 92.0,
+     "max": 96.0,
+     "values": [
+      93.0,
+      92.0,
+      95.0,
+      92.0,
+      93.0,
+      96.0,
+      93.0,
+      93.0
+     ]
+    },
+    "vessels": {
+     "mean": 8.875,
+     "sd": 0.3535533905932738,
+     "min": 8.0,
+     "max": 9.0,
+     "values": [
+      9.0,
+      9.0,
+      9.0,
+      9.0,
+      9.0,
+      8.0,
+      9.0,
+      9.0
+     ]
+    },
+    "bed": {
+     "mean": 8.75,
+     "sd": 0.4629100498862757,
+     "min": 8.0,
+     "max": 9.0,
+     "values": [
+      9.0,
+      9.0,
+      9.0,
+      9.0,
+      8.0,
+      8.0,
+      9.0,
+      9.0
+     ]
+    }
+   },
+   "T0": {
+    "p_real": {
+     "mean": 6.75,
+     "sd": 2.052872551885702,
+     "min": 4.0,
+     "max": 10.0,
+     "values": [
+      5.0,
+      5.0,
+      8.0,
+      8.0,
+      6.0,
+      4.0,
+      8.0,
+      10.0
+     ]
+    },
+    "vessels": {
+     "mean": 2.75,
+     "sd": 0.7071067811865476,
+     "min": 2.0,
+     "max": 4.0,
+     "values": [
+      3.0,
+      4.0,
+      2.0,
+      2.0,
+      3.0,
+      2.0,
+      3.0,
+      3.0
+     ]
+    },
+    "bed": {
+     "mean": 3.5,
+     "sd": 0.5345224838248488,
+     "min": 3.0,
+     "max": 4.0,
+     "values": [
+      3.0,
+      3.0,
+      4.0,
+      4.0,
+      3.0,
+      3.0,
+      4.0,
+      4.0
+     ]
+    },
+    "lobules": {
+     "p_real": 8.5,
+     "vessels": 2.5,
+     "bed": 4.0
+    },
+    "fitted": {
+     "p_real": 5.0,
+     "vessels": 3.0,
+     "bed": 3.0
+    }
+   },
+   "rule A": {
+    "p_real": {
+     "mean": 6.75,
+     "sd": 4.06201920231798,
+     "min": 3.0,
+     "max": 15.0,
+     "values": [
+      6.0,
+      15.0,
+      3.0,
+      10.0,
+      4.0,
+      6.0,
+      3.0,
+      7.0
+     ]
+    },
+    "vessels": {
+     "mean": 2.625,
+     "sd": 0.7440238091428449,
+     "min": 2.0,
+     "max": 4.0,
+     "values": [
+      4.0,
+      3.0,
+      2.0,
+      3.0,
+      3.0,
+      2.0,
+      2.0,
+      2.0
+     ]
+    },
+    "bed": {
+     "mean": 3.375,
+     "sd": 0.7440238091428449,
+     "min": 2.0,
+     "max": 4.0,
+     "values": [
+      3.0,
+      4.0,
+      3.0,
+      4.0,
+      2.0,
+      4.0,
+      3.0,
+      4.0
+     ]
+    },
+    "lobules": {
+     "p_real": 9.5,
+     "vessels": 2.5,
+     "bed": 4.0
+    },
+    "fitted": {
+     "p_real": 4.0,
+     "vessels": 2.75,
+     "bed": 2.75
+    }
+   },
+   "rule B": {
+    "p_real": {
+     "mean": 9.25,
+     "sd": 5.599744892148468,
+     "min": 4.0,
+     "max": 20.0,
+     "values": [
+      8.0,
+      20.0,
+      5.0,
+      4.0,
+      15.0,
+      10.0,
+      5.0,
+      7.0
+     ]
+    },
+    "vessels": {
+     "mean": 3.5,
+     "sd": 0.7559289460184544,
+     "min": 2.0,
+     "max": 4.0,
+     "values": [
+      4.0,
+      4.0,
+      4.0,
+      4.0,
+      4.0,
+      3.0,
+      3.0,
+      2.0
+     ]
+    },
+    "bed": {
+     "mean": 3.25,
+     "sd": 0.8864052604279183,
+     "min": 2.0,
+     "max": 4.0,
+     "values": [
+      3.0,
+      4.0,
+      2.0,
+      2.0,
+      4.0,
+      4.0,
+      3.0,
+      4.0
+     ]
+    },
+    "lobules": {
+     "p_real": 13.0,
+     "vessels": 3.25,
+     "bed": 4.0
+    },
+    "fitted": {
+     "p_real": 5.5,
+     "vessels": 3.75,
+     "bed": 2.5
+    }
+   }
+  }
+ },
+ "tests": {
+  "rater_1|rule A - T0|p_real": {
+   "difference": 0.5,
+   "p": 0.7167346938775511
+  },
+  "rater_1|rule A - T0|vessels": {
+   "difference": 0.0,
+   "p": 1.0
+  },
+  "rater_1|rule A - T0|bed": {
+   "difference": 0.25,
+   "p": 0.6530612244897959
+  },
+  "rater_1|rule B - T0|p_real": {
+   "difference": 2.5,
+   "p": 0.02326530612244898
+  },
+  "rater_1|rule B - T0|vessels": {
+   "difference": 0.75,
+   "p": 0.17959183673469387
+  },
+  "rater_1|rule B - T0|bed": {
+   "difference": 0.25,
+   "p": 0.5
+  },
+  "rater_1|rule B - rule A|p_real": {
+   "difference": 2.0,
+   "p": 0.1346938775510204
+  },
+  "rater_1|rule B - rule A|vessels": {
+   "difference": 0.75,
+   "p": 0.17673469387755103
+  },
+  "rater_1|rule B - rule A|bed": {
+   "difference": 0.0,
+   "p": 1.0
+  },
+  "rater_2|rule A - T0|p_real": {
+   "difference": 0.0,
+   "p": 1.0
+  },
+  "rater_2|rule A - T0|vessels": {
+   "difference": -0.125,
+   "p": 1.0
+  },
+  "rater_2|rule A - T0|bed": {
+   "difference": -0.125,
+   "p": 1.0
+  },
+  "rater_2|rule B - T0|p_real": {
+   "difference": 2.5,
+   "p": 0.1763265306122449
+  },
+  "rater_2|rule B - T0|vessels": {
+   "difference": 0.75,
+   "p": 0.10979591836734694
+  },
+  "rater_2|rule B - T0|bed": {
+   "difference": -0.25,
+   "p": 0.42857142857142855
+  },
+  "rater_2|rule B - rule A|p_real": {
+   "difference": 2.5,
+   "p": 0.20448979591836736
+  },
+  "rater_2|rule B - rule A|vessels": {
+   "difference": 0.875,
+   "p": 0.07714285714285714
+  },
+  "rater_2|rule B - rule A|bed": {
+   "difference": -0.125,
+   "p": 1.0
+  },
+  "pooled|rule A - T0|p_real": {
+   "difference": 0.25,
+   "p": 0.8738775510204082
+  },
+  "pooled|rule A - T0|vessels": {
+   "difference": -0.0625,
+   "p": 1.0
+  },
+  "pooled|rule A - T0|bed": {
+   "difference": 0.0625,
+   "p": 1.0
+  },
+  "pooled|rule B - T0|p_real": {
+   "difference": 2.5,
+   "p": 0.035918367346938776
+  },
+  "pooled|rule B - T0|vessels": {
+   "difference": 0.75,
+   "p": 0.08897959183673469
+  },
+  "pooled|rule B - T0|bed": {
+   "difference": 0.0,
+   "p": 1.0
+  },
+  "pooled|rule B - rule A|p_real": {
+   "difference": 2.25,
+   "p": 0.14204081632653062
+  },
+  "pooled|rule B - rule A|vessels": {
+   "difference": 0.8125,
+   "p": 0.05836734693877551
+  },
+  "pooled|rule B - rule A|bed": {
+   "difference": -0.0625,
+   "p": 1.0
+  },
+  "pooled|lobules - fitted|p_real": {
+   "difference": 4.416666666666667,
+   "lobules": 9.5,
+   "fitted": 5.083333333333333
+  },
+  "pooled|lobules - fitted|vessels": {
+   "difference": -0.16666666666666652,
+   "lobules": 3.0833333333333335,
+   "fitted": 3.25
+  },
+  "pooled|lobules - fitted|bed": {
+   "difference": 1.166666666666667,
+   "lobules": 4.041666666666667,
+   "fitted": 2.875
+  },
+  "agreement|p_real": {
+   "pearson_simulated": 0.8621874690845922,
+   "spearman_simulated": 0.7278260869565217
+  },
+  "agreement|vessels": {
+   "pearson_simulated": 0.6389721640423074,
+   "spearman_simulated": 0.5147826086956522
+  },
+  "agreement|bed": {
+   "pearson_simulated": 0.6891147747326718,
+   "spearman_simulated": 0.6426086956521738
+  }
+ },
+ "files": {
+  "per_tile": {
+   "tile_001.png": {
+    "mean": 75.442119140625,
+    "sd": 54.25494441574997,
+    "median": 64.0,
+    "p01": 0.0,
+    "p99": 240.0,
+    "share_0": 0.0129296875,
+    "share_255": 0.00310546875,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 1.0060730727789207,
+    "laplacian_sd": 84.28196870830465,
+    "row_mean_sd": 10.270865475101486,
+    "col_mean_sd": 9.700310386877954,
+    "row_step_sd": 3.6320959207490513,
+    "col_step_sd": 3.680139678447966,
+    "border_cols_over_next": 1.0298545447426637,
+    "border_rows_over_next": 0.9883250252989016,
+    "border_col_step": 0.9541261897409767,
+    "border_row_step": 0.9973674199792143,
+    "blockiness_rows": 1.0149425248159483,
+    "blockiness_cols": 1.0302645397123722,
+    "bytes": 89684,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      24079
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 2,
+     "4": 318
+    }
+   },
+   "tile_002.png": {
+    "mean": 76.4608203125,
+    "sd": 54.08452051634864,
+    "median": 65.0,
+    "p01": 1.0,
+    "p99": 239.0,
+    "share_0": 0.00998046875,
+    "share_255": 0.00318359375,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 0.9969577596630134,
+    "laplacian_sd": 87.317421825774,
+    "row_mean_sd": 9.163211626549245,
+    "col_mean_sd": 8.858212193500203,
+    "row_step_sd": 3.9890475743784424,
+    "col_step_sd": 3.5130238730745607,
+    "border_cols_over_next": 1.0220833642364457,
+    "border_rows_over_next": 1.0365057936775792,
+    "border_col_step": 0.9706127926201675,
+    "border_row_step": 1.108234382311652,
+    "blockiness_rows": 1.0436448136235603,
+    "blockiness_cols": 1.0392936296196755,
+    "bytes": 90181,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      24576
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 2,
+     "4": 318
+    }
+   },
+   "tile_003.png": {
+    "mean": 72.81494140625,
+    "sd": 55.51708854491903,
+    "median": 59.0,
+    "p01": 0.0,
+    "p99": 240.0,
+    "share_0": 0.01794921875,
+    "share_255": 0.002861328125,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 0.972568962860225,
+    "laplacian_sd": 83.62895659158575,
+    "row_mean_sd": 11.233025033372595,
+    "col_mean_sd": 10.819046565001388,
+    "row_step_sd": 3.7300977079812125,
+    "col_step_sd": 4.028236632378505,
+    "border_cols_over_next": 1.0210279012873036,
+    "border_rows_over_next": 0.9454244468573667,
+    "border_col_step": 1.0230300267053345,
+    "border_row_step": 1.1311988231417145,
+    "blockiness_rows": 1.017994400577498,
+    "blockiness_cols": 1.052692843344215,
+    "bytes": 89625,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      24020
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 1,
+     "4": 319
+    }
+   },
+   "tile_004.png": {
+    "mean": 67.245107421875,
+    "sd": 56.24399855561139,
+    "median": 48.5,
+    "p01": 0.0,
+    "p99": 240.0,
+    "share_0": 0.0127734375,
+    "share_255": 0.003037109375,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 0.9853040966284728,
+    "laplacian_sd": 77.11402540609078,
+    "row_mean_sd": 11.123476330084529,
+    "col_mean_sd": 8.968052422481515,
+    "row_step_sd": 3.2497167197519587,
+    "col_step_sd": 3.7799565457884023,
+    "border_cols_over_next": 1.01211105690712,
+    "border_rows_over_next": 1.0411394352043641,
+    "border_col_step": 1.0228229139235354,
+    "border_row_step": 1.0610779128403602,
+    "blockiness_rows": 1.0390427386733263,
+    "blockiness_cols": 1.032452665628823,
+    "bytes": 88014,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      22409
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 1,
+     "2": 1,
+     "4": 318
+    }
+   },
+   "tile_005.png": {
+    "mean": 75.945869140625,
+    "sd": 53.511122251506634,
+    "median": 65.0,
+    "p01": 0.0,
+    "p99": 243.0,
+    "share_0": 0.015048828125,
+    "share_255": 0.002880859375,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 0.9846884388022095,
+    "laplacian_sd": 74.63735583081501,
+    "row_mean_sd": 17.089736881672,
+    "col_mean_sd": 10.986558365430309,
+    "row_step_sd": 7.725899320432527,
+    "col_step_sd": 4.249170538150637,
+    "border_cols_over_next": 0.5539650249155483,
+    "border_rows_over_next": 1.0627699808212794,
+    "border_col_step": 1.9253178607467203,
+    "border_row_step": 0.949448252932888,
+    "blockiness_rows": 1.0033782798768895,
+    "blockiness_cols": 1.0526361046361048,
+    "bytes": 87016,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      21411
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 19,
+     "4": 301
+    }
+   },
+   "tile_006.png": {
+    "mean": 74.881162109375,
+    "sd": 52.671842541308315,
+    "median": 64.0,
+    "p01": 0.0,
+    "p99": 238.0,
+    "share_0": 0.0161328125,
+    "share_255": 0.001708984375,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 0.966168084330178,
+    "laplacian_sd": 91.53789835298116,
+    "row_mean_sd": 11.690360558642086,
+    "col_mean_sd": 11.036318692572415,
+    "row_step_sd": 6.580331651826133,
+    "col_step_sd": 4.873694543215551,
+    "border_cols_over_next": 0.5837025186643694,
+    "border_rows_over_next": 0.9115836597649691,
+    "border_col_step": 1.4119646612826204,
+    "border_row_step": 1.06629836812566,
+    "blockiness_rows": 0.9993029400216883,
+    "blockiness_cols": 1.046995820809703,
+    "bytes": 90836,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      25231
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 13,
+     "2": 5,
+     "4": 302
+    }
+   },
+   "tile_007.png": {
+    "mean": 70.583720703125,
+    "sd": 54.138603250708435,
+    "median": 56.0,
+    "p01": 1.0,
+    "p99": 240.0,
+    "share_0": 0.00962890625,
+    "share_255": 0.003076171875,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 0.9823063669976964,
+    "laplacian_sd": 77.38688893450653,
+    "row_mean_sd": 10.417675120902878,
+    "col_mean_sd": 9.001257821196083,
+    "row_step_sd": 3.8195138786467093,
+    "col_step_sd": 2.9228727669766053,
+    "border_cols_over_next": 1.0252371001446714,
+    "border_rows_over_next": 0.997886166131684,
+    "border_col_step": 0.9996910253394332,
+    "border_row_step": 1.0293803395507255,
+    "blockiness_rows": 1.0319030853039166,
+    "blockiness_cols": 1.0602345959267527,
+    "bytes": 88057,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      22452
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 4,
+     "4": 316
+    }
+   },
+   "tile_008.png": {
+    "mean": 71.891259765625,
+    "sd": 54.10192350308169,
+    "median": 60.0,
+    "p01": 0.0,
+    "p99": 236.0,
+    "share_0": 0.02130859375,
+    "share_255": 0.001513671875,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 0.9693443852529954,
+    "laplacian_sd": 91.57998848170573,
+    "row_mean_sd": 16.137697801670456,
+    "col_mean_sd": 10.136874378316518,
+    "row_step_sd": 12.115432274046368,
+    "col_step_sd": 5.183202551993816,
+    "border_cols_over_next": 0.5803750483763149,
+    "border_rows_over_next": 1.079959845939523,
+    "border_col_step": 1.596884204855478,
+    "border_row_step": 0.9513774312875384,
+    "blockiness_rows": 1.0537354271774844,
+    "blockiness_cols": 1.0295992797673414,
+    "bytes": 90585,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      24980
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 31,
+     "2": 5,
+     "4": 284
+    }
+   },
+   "tile_009.png": {
+    "mean": 84.483291015625,
+    "sd": 53.310909762600105,
+    "median": 78.0,
+    "p01": 0.0,
+    "p99": 239.0,
+    "share_0": 0.010234375,
+    "share_255": 0.003271484375,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 0.9962181024231437,
+    "laplacian_sd": 92.58996071242905,
+    "row_mean_sd": 11.152609443661996,
+    "col_mean_sd": 8.849342807134933,
+    "row_step_sd": 3.9778732405167343,
+    "col_step_sd": 3.7381933063078763,
+    "border_cols_over_next": 0.9683269608349693,
+    "border_rows_over_next": 1.0302526937833507,
+    "border_col_step": 0.9600441001865776,
+    "border_row_step": 1.1421953766495316,
+    "blockiness_rows": 1.0357310981115453,
+    "blockiness_cols": 1.041467984870033,
+    "bytes": 91401,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      25796
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 2,
+     "4": 318
+    }
+   },
+   "tile_010.png": {
+    "mean": 88.704677734375,
+    "sd": 53.007608364507924,
+    "median": 83.0,
+    "p01": 5.0,
+    "p99": 239.0,
+    "share_0": 0.004345703125,
+    "share_255": 0.003134765625,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 1.000586109211683,
+    "laplacian_sd": 91.13513136673032,
+    "row_mean_sd": 7.111481689062377,
+    "col_mean_sd": 8.906788600759286,
+    "row_step_sd": 3.9372154844322904,
+    "col_step_sd": 4.456024049035087,
+    "border_cols_over_next": 1.0451469217223164,
+    "border_rows_over_next": 1.046438766274455,
+    "border_col_step": 0.9851133055923419,
+    "border_row_step": 0.9676681794250521,
+    "blockiness_rows": 1.0365069153705522,
+    "blockiness_cols": 1.0254827324875546,
+    "bytes": 91374,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      25769
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 1,
+     "4": 319
+    }
+   },
+   "tile_011.png": {
+    "mean": 76.197705078125,
+    "sd": 55.65670589200334,
+    "median": 64.0,
+    "p01": 0.0,
+    "p99": 239.0,
+    "share_0": 0.018173828125,
+    "share_255": 0.001884765625,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 0.9708605192755548,
+    "laplacian_sd": 96.30567025685535,
+    "row_mean_sd": 13.151216562857869,
+    "col_mean_sd": 9.535742064562097,
+    "row_step_sd": 6.329366015731839,
+    "col_step_sd": 4.769347051992546,
+    "border_cols_over_next": 0.5781993676152438,
+    "border_rows_over_next": 1.0015878102785223,
+    "border_col_step": 1.5256827910522133,
+    "border_row_step": 1.1672382075612782,
+    "blockiness_rows": 1.0077874360177232,
+    "blockiness_cols": 1.0227552047830295,
+    "bytes": 91825,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      26220
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 29,
+     "2": 8,
+     "4": 283
+    }
+   },
+   "tile_012.png": {
+    "mean": 77.34830078125,
+    "sd": 53.98428134075956,
+    "median": 67.0,
+    "p01": 0.0,
+    "p99": 240.0,
+    "share_0": 0.01072265625,
+    "share_255": 0.00326171875,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 0.9874233366974614,
+    "laplacian_sd": 85.92709452241498,
+    "row_mean_sd": 10.869779572397013,
+    "col_mean_sd": 9.926758676582445,
+    "row_step_sd": 4.1860503147636186,
+    "col_step_sd": 3.650485899850282,
+    "border_cols_over_next": 0.971091096439339,
+    "border_rows_over_next": 1.0096757645976686,
+    "border_col_step": 0.9564130245045884,
+    "border_row_step": 1.0024804726987782,
+    "blockiness_rows": 1.0120688215927731,
+    "blockiness_cols": 1.024263139727734,
+    "bytes": 90101,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      24496
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 2,
+     "4": 318
+    }
+   },
+   "tile_013.png": {
+    "mean": 71.0197265625,
+    "sd": 54.84415741945747,
+    "median": 56.0,
+    "p01": 1.0,
+    "p99": 239.0,
+    "share_0": 0.00994140625,
+    "share_255": 0.002822265625,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 0.9970356502067244,
+    "laplacian_sd": 79.95901780594635,
+    "row_mean_sd": 8.242330979849346,
+    "col_mean_sd": 10.352280978530048,
+    "row_step_sd": 3.5691337987023837,
+    "col_step_sd": 3.3074405626913816,
+    "border_cols_over_next": 0.9614410587370315,
+    "border_rows_over_next": 1.0131002739317594,
+    "border_col_step": 1.020541775768368,
+    "border_row_step": 1.038255023290322,
+    "blockiness_rows": 1.0087167989994357,
+    "blockiness_cols": 1.0483252591032164,
+    "bytes": 88942,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      23337
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 1,
+     "2": 1,
+     "4": 318
+    }
+   },
+   "tile_014.png": {
+    "mean": 76.7592578125,
+    "sd": 53.01989687913546,
+    "median": 66.0,
+    "p01": 0.0,
+    "p99": 238.0,
+    "share_0": 0.01408203125,
+    "share_255": 0.0017578125,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 0.9792794185866708,
+    "laplacian_sd": 89.87945480553354,
+    "row_mean_sd": 13.98355288429966,
+    "col_mean_sd": 9.53254904945734,
+    "row_step_sd": 6.710691348110606,
+    "col_step_sd": 4.5560305383745066,
+    "border_cols_over_next": 0.623600795062245,
+    "border_rows_over_next": 1.0314196049473878,
+    "border_col_step": 1.296802993629482,
+    "border_row_step": 1.161620946213441,
+    "blockiness_rows": 0.9864620863252873,
+    "blockiness_cols": 1.0147537298126594,
+    "bytes": 90611,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      25006
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 19,
+     "2": 4,
+     "4": 297
+    }
+   },
+   "tile_015.png": {
+    "mean": 74.843271484375,
+    "sd": 53.89521460088562,
+    "median": 63.0,
+    "p01": 0.0,
+    "p99": 239.0,
+    "share_0": 0.01177734375,
+    "share_255": 0.00318359375,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 0.9801597277280374,
+    "laplacian_sd": 84.18381874654229,
+    "row_mean_sd": 9.411974255386587,
+    "col_mean_sd": 9.299320449607572,
+    "row_step_sd": 3.817801357704632,
+    "col_step_sd": 3.5677391477085347,
+    "border_cols_over_next": 1.010199278204927,
+    "border_rows_over_next": 1.0317794304371486,
+    "border_col_step": 0.934744696851823,
+    "border_row_step": 0.9643048800352564,
+    "blockiness_rows": 1.0207518125137507,
+    "blockiness_cols": 1.0348110001618234,
+    "bytes": 89565,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      23960
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 2,
+     "4": 318
+    }
+   },
+   "tile_016.png": {
+    "mean": 72.959892578125,
+    "sd": 55.37381085408594,
+    "median": 57.0,
+    "p01": 0.0,
+    "p99": 240.0,
+    "share_0": 0.012763671875,
+    "share_255": 0.00328125,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 0.9799300063806338,
+    "laplacian_sd": 84.69882052405238,
+    "row_mean_sd": 9.87291076380874,
+    "col_mean_sd": 10.264053530044109,
+    "row_step_sd": 3.5581287157753465,
+    "col_step_sd": 3.3081907552401812,
+    "border_cols_over_next": 1.0211712898490721,
+    "border_rows_over_next": 0.9945038063701225,
+    "border_col_step": 0.9486257758669117,
+    "border_row_step": 1.1919482504280456,
+    "blockiness_rows": 1.033143135830896,
+    "blockiness_cols": 1.02907192184605,
+    "bytes": 89742,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      24137
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 1,
+     "4": 319
+    }
+   },
+   "tile_017.png": {
+    "mean": 68.73947265625,
+    "sd": 54.16565985506323,
+    "median": 54.0,
+    "p01": 0.0,
+    "p99": 239.00999999999476,
+    "share_0": 0.015986328125,
+    "share_255": 0.00314453125,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 0.9772156787024522,
+    "laplacian_sd": 79.86113085097236,
+    "row_mean_sd": 11.273982123787272,
+    "col_mean_sd": 9.395912558416274,
+    "row_step_sd": 3.8575430449611177,
+    "col_step_sd": 3.5665262377067304,
+    "border_cols_over_next": 1.005999242997729,
+    "border_rows_over_next": 0.984332793084819,
+    "border_col_step": 1.0475245873375212,
+    "border_row_step": 0.9806611371032247,
+    "blockiness_rows": 1.0168275469646872,
+    "blockiness_cols": 1.0572544072116101,
+    "bytes": 88568,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      22963
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 1,
+     "4": 319
+    }
+   },
+   "tile_018.png": {
+    "mean": 75.043740234375,
+    "sd": 53.18702877724297,
+    "median": 65.0,
+    "p01": 0.0,
+    "p99": 238.0,
+    "share_0": 0.0180859375,
+    "share_255": 0.0021484375,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 0.9666967561027138,
+    "laplacian_sd": 89.54994593901887,
+    "row_mean_sd": 13.751846749869163,
+    "col_mean_sd": 15.31794505487764,
+    "row_step_sd": 6.0383370769490545,
+    "col_step_sd": 4.59829039002728,
+    "border_cols_over_next": 0.5528372959617643,
+    "border_rows_over_next": 1.0120262617462192,
+    "border_col_step": 1.5494265507395395,
+    "border_row_step": 1.0926623548831929,
+    "blockiness_rows": 0.981378124255082,
+    "blockiness_cols": 1.018651805305343,
+    "bytes": 90603,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      24998
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 24,
+     "2": 9,
+     "4": 287
+    }
+   },
+   "tile_019.png": {
+    "mean": 73.810146484375,
+    "sd": 52.72793396384623,
+    "median": 63.0,
+    "p01": 0.0,
+    "p99": 239.0,
+    "share_0": 0.01876953125,
+    "share_255": 0.00234375,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 0.9676037123148166,
+    "laplacian_sd": 93.79320341574613,
+    "row_mean_sd": 14.781242405827772,
+    "col_mean_sd": 10.914273283767951,
+    "row_step_sd": 7.248868133001399,
+    "col_step_sd": 4.538271917794161,
+    "border_cols_over_next": 0.5748228186359939,
+    "border_rows_over_next": 0.9387136713150007,
+    "border_col_step": 1.4192999584696429,
+    "border_row_step": 0.9796772217206243,
+    "blockiness_rows": 1.023750704268216,
+    "blockiness_cols": 1.0182372332440135,
+    "bytes": 91308,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      25703
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 26,
+     "2": 6,
+     "4": 288
+    }
+   },
+   "tile_020.png": {
+    "mean": 74.991298828125,
+    "sd": 55.129242435890895,
+    "median": 61.0,
+    "p01": 0.0,
+    "p99": 239.0,
+    "share_0": 0.011796875,
+    "share_255": 0.0031640625,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 0.9757278743560555,
+    "laplacian_sd": 84.2806032568029,
+    "row_mean_sd": 9.344341040243318,
+    "col_mean_sd": 11.557227350538694,
+    "row_step_sd": 3.4375038987833566,
+    "col_step_sd": 3.883164009221252,
+    "border_cols_over_next": 1.0154640102134393,
+    "border_rows_over_next": 1.0234892906234234,
+    "border_col_step": 1.0054089613332358,
+    "border_row_step": 1.0317324176421732,
+    "blockiness_rows": 1.0140142374520364,
+    "blockiness_cols": 1.056399532470696,
+    "bytes": 89587,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      23982
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 1,
+     "4": 319
+    }
+   },
+   "tile_021.png": {
+    "mean": 83.466650390625,
+    "sd": 55.176681600935865,
+    "median": 76.0,
+    "p01": 0.0,
+    "p99": 239.0,
+    "share_0": 0.0135546875,
+    "share_255": 0.00341796875,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 0.9850731801880391,
+    "laplacian_sd": 88.91587102037515,
+    "row_mean_sd": 12.440371670763232,
+    "col_mean_sd": 11.197468842929146,
+    "row_step_sd": 4.251509776503586,
+    "col_step_sd": 3.191998881547498,
+    "border_cols_over_next": 0.9842525698400818,
+    "border_rows_over_next": 1.0596510597012427,
+    "border_col_step": 1.0580930579797099,
+    "border_row_step": 1.1650535982143815,
+    "blockiness_rows": 1.0207386832463587,
+    "blockiness_cols": 1.030739571414736,
+    "bytes": 90786,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      25181
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 2,
+     "4": 318
+    }
+   },
+   "tile_022.png": {
+    "mean": 77.618671875,
+    "sd": 56.32559918915496,
+    "median": 65.0,
+    "p01": 0.0,
+    "p99": 240.0,
+    "share_0": 0.010693359375,
+    "share_255": 0.00279296875,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 0.9842653954966477,
+    "laplacian_sd": 83.63529538142501,
+    "row_mean_sd": 10.134168802286275,
+    "col_mean_sd": 7.971736997240553,
+    "row_step_sd": 3.8115148141852613,
+    "col_step_sd": 3.615360781208878,
+    "border_cols_over_next": 0.9713828375107364,
+    "border_rows_over_next": 0.9855195911413969,
+    "border_col_step": 0.8657901140155728,
+    "border_row_step": 0.9633855372795979,
+    "blockiness_rows": 1.0088231662222868,
+    "blockiness_cols": 1.0441996568579683,
+    "bytes": 89629,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      24024
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 3,
+     "2": 2,
+     "4": 315
+    }
+   },
+   "tile_023.png": {
+    "mean": 74.107607421875,
+    "sd": 55.23222576032612,
+    "median": 60.0,
+    "p01": 1.0,
+    "p99": 239.0,
+    "share_0": 0.009501953125,
+    "share_255": 0.003095703125,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 0.9883109065843382,
+    "laplacian_sd": 84.045229714949,
+    "row_mean_sd": 9.651716432059951,
+    "col_mean_sd": 9.116778547326343,
+    "row_step_sd": 3.8404632116368482,
+    "col_step_sd": 3.544346624813365,
+    "border_cols_over_next": 0.9636669654781288,
+    "border_rows_over_next": 1.019274047186933,
+    "border_col_step": 0.918073392535607,
+    "border_row_step": 1.0147922224900616,
+    "blockiness_rows": 1.0299354939670107,
+    "blockiness_cols": 0.9971930580485586,
+    "bytes": 89870,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      24265
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 2,
+     "4": 318
+    }
+   },
+   "tile_024.png": {
+    "mean": 73.793203125,
+    "sd": 55.95152555216873,
+    "median": 60.0,
+    "p01": 0.0,
+    "p99": 239.0,
+    "share_0": 0.0130078125,
+    "share_255": 0.00275390625,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 0.9846499728661137,
+    "laplacian_sd": 81.60424407447961,
+    "row_mean_sd": 11.60815286588541,
+    "col_mean_sd": 9.261104073010035,
+    "row_step_sd": 3.809788654983713,
+    "col_step_sd": 3.1296007113127926,
+    "border_cols_over_next": 1.0002040677504933,
+    "border_rows_over_next": 1.0356491524447602,
+    "border_col_step": 1.097777900950182,
+    "border_row_step": 0.9647921599668666,
+    "blockiness_rows": 1.016527315621598,
+    "blockiness_cols": 1.0253508594155287,
+    "bytes": 89357,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      23752
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 2,
+     "4": 318
+    }
+   },
+   "tile_025.png": {
+    "mean": 71.925078125,
+    "sd": 55.872130728847246,
+    "median": 56.0,
+    "p01": 0.0,
+    "p99": 239.0,
+    "share_0": 0.01142578125,
+    "share_255": 0.00310546875,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 0.9867292693337473,
+    "laplacian_sd": 80.78961628493445,
+    "row_mean_sd": 9.694431746671341,
+    "col_mean_sd": 9.61824246250982,
+    "row_step_sd": 3.415934212233254,
+    "col_step_sd": 3.2324616715818317,
+    "border_cols_over_next": 1.0317170541858085,
+    "border_rows_over_next": 1.0250308097125536,
+    "border_col_step": 0.9687828571259088,
+    "border_row_step": 1.1696770139385675,
+    "blockiness_rows": 1.0331365864729702,
+    "blockiness_cols": 1.0404209818161065,
+    "bytes": 88898,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      23293
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 1,
+     "4": 319
+    }
+   },
+   "tile_026.png": {
+    "mean": 77.458681640625,
+    "sd": 56.63865067093697,
+    "median": 65.0,
+    "p01": 0.0,
+    "p99": 239.0,
+    "share_0": 0.013095703125,
+    "share_255": 0.0030078125,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 0.9882336951245558,
+    "laplacian_sd": 82.6561412674264,
+    "row_mean_sd": 10.755453163076382,
+    "col_mean_sd": 9.088756456993222,
+    "row_step_sd": 3.7402210007858443,
+    "col_step_sd": 3.7330071870999832,
+    "border_cols_over_next": 0.9923331301150954,
+    "border_rows_over_next": 1.019601754454062,
+    "border_col_step": 0.9079369992678554,
+    "border_row_step": 0.9865082563496682,
+    "blockiness_rows": 1.028819397600883,
+    "blockiness_cols": 1.0287129135387072,
+    "bytes": 89456,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      23851
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 1,
+     "4": 319
+    }
+   },
+   "tile_027.png": {
+    "mean": 76.343466796875,
+    "sd": 55.35417647138352,
+    "median": 63.0,
+    "p01": 1.0,
+    "p99": 239.0,
+    "share_0": 0.00953125,
+    "share_255": 0.003310546875,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 0.9911719524763256,
+    "laplacian_sd": 84.95214247745994,
+    "row_mean_sd": 8.724968251818195,
+    "col_mean_sd": 9.355873390211785,
+    "row_step_sd": 3.49061755803959,
+    "col_step_sd": 3.408062571314475,
+    "border_cols_over_next": 0.9847891899874471,
+    "border_rows_over_next": 1.0059033445958772,
+    "border_col_step": 0.964146862784589,
+    "border_row_step": 1.1036274678751241,
+    "blockiness_rows": 1.0413407050195975,
+    "blockiness_cols": 1.0082117696048585,
+    "bytes": 89857,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      24252
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 1,
+     "4": 319
+    }
+   },
+   "tile_028.png": {
+    "mean": 67.860654296875,
+    "sd": 53.06939780293013,
+    "median": 52.0,
+    "p01": 0.0,
+    "p99": 239.0,
+    "share_0": 0.012431640625,
+    "share_255": 0.00337890625,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 0.9876162192589142,
+    "laplacian_sd": 81.75380275148716,
+    "row_mean_sd": 8.708341988902072,
+    "col_mean_sd": 8.771218844044881,
+    "row_step_sd": 4.044145808401603,
+    "col_step_sd": 3.5357893250991146,
+    "border_cols_over_next": 1.0026902382782477,
+    "border_rows_over_next": 0.9874054889510839,
+    "border_col_step": 0.9683087296785798,
+    "border_row_step": 1.0279693057696198,
+    "blockiness_rows": 1.0197332266408063,
+    "blockiness_cols": 1.03538140304508,
+    "bytes": 88694,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      23089
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 3,
+     "4": 317
+    }
+   },
+   "tile_029.png": {
+    "mean": 76.136201171875,
+    "sd": 53.64830162829159,
+    "median": 65.0,
+    "p01": 0.0,
+    "p99": 239.0,
+    "share_0": 0.013642578125,
+    "share_255": 0.00197265625,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 0.9883109065843382,
+    "laplacian_sd": 95.29631573788348,
+    "row_mean_sd": 13.514697504440557,
+    "col_mean_sd": 8.925559505112565,
+    "row_step_sd": 7.198732549875342,
+    "col_step_sd": 4.661329515917401,
+    "border_cols_over_next": 0.5557082352941176,
+    "border_rows_over_next": 0.9211239753771568,
+    "border_col_step": 1.4242245288863238,
+    "border_row_step": 1.1455484548494086,
+    "blockiness_rows": 0.9640058461736759,
+    "blockiness_cols": 1.0059121243636833,
+    "bytes": 91826,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      26221
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 16,
+     "2": 2,
+     "4": 302
+    }
+   },
+   "tile_030.png": {
+    "mean": 72.37810546875,
+    "sd": 56.69974720516399,
+    "median": 57.0,
+    "p01": 0.0,
+    "p99": 240.0,
+    "share_0": 0.018388671875,
+    "share_255": 0.003076171875,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 0.9730250481695568,
+    "laplacian_sd": 82.76576216868249,
+    "row_mean_sd": 12.392757409789004,
+    "col_mean_sd": 11.244933958610218,
+    "row_step_sd": 3.6198605364568666,
+    "col_step_sd": 3.2845051613619103,
+    "border_cols_over_next": 0.9711876056547342,
+    "border_rows_over_next": 0.9726643363762852,
+    "border_col_step": 1.0629640491682637,
+    "border_row_step": 1.1906862709831518,
+    "blockiness_rows": 1.0411175845335237,
+    "blockiness_cols": 1.0500287844135374,
+    "bytes": 89210,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      23605
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 3,
+     "2": 1,
+     "4": 316
+    }
+   },
+   "tile_031.png": {
+    "mean": 79.513798828125,
+    "sd": 54.18828921915318,
+    "median": 70.0,
+    "p01": 0.0,
+    "p99": 239.0,
+    "share_0": 0.013408203125,
+    "share_255": 0.00328125,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 0.972758972778238,
+    "laplacian_sd": 89.18312280772074,
+    "row_mean_sd": 9.910897439335942,
+    "col_mean_sd": 10.912737761464658,
+    "row_step_sd": 3.618334060807847,
+    "col_step_sd": 4.285016565721181,
+    "border_cols_over_next": 0.9974694514256001,
+    "border_rows_over_next": 0.9859629712863242,
+    "border_col_step": 0.9513183535039997,
+    "border_row_step": 0.9793207694370627,
+    "blockiness_rows": 1.0009974653830283,
+    "blockiness_cols": 1.045240128382212,
+    "bytes": 90471,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      24866
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 2,
+     "4": 318
+    }
+   },
+   "tile_032.png": {
+    "mean": 71.044150390625,
+    "sd": 55.56191712609801,
+    "median": 57.0,
+    "p01": 0.0,
+    "p99": 239.0,
+    "share_0": 0.020693359375,
+    "share_255": 0.00353515625,
+    "max": 255,
+    "min": 0,
+    "empty_levels": 0,
+    "odd_over_even": 0.9706329503685315,
+    "laplacian_sd": 80.51397610492371,
+    "row_mean_sd": 14.798004025847996,
+    "col_mean_sd": 11.601847762889813,
+    "row_step_sd": 3.276398839539316,
+    "col_step_sd": 3.393958602389001,
+    "border_cols_over_next": 0.9908337237488033,
+    "border_rows_over_next": 1.0099476937708036,
+    "border_col_step": 0.8471855003483003,
+    "border_row_step": 1.132607251188557,
+    "blockiness_rows": 1.0574498844345461,
+    "blockiness_cols": 1.0365805429203907,
+    "bytes": 88747,
+    "mode": "L",
+    "size": [
+     320,
+     320
+    ],
+    "chunks": [
+     [
+      "IHDR",
+      13
+     ],
+     [
+      "IDAT",
+      65536
+     ],
+     [
+      "IDAT",
+      23142
+     ],
+     [
+      "IEND",
+      0
+     ]
+    ],
+    "info_keys": [],
+    "zlib_header": "789c",
+    "filters": {
+     "1": 1,
+     "4": 319
+    }
+   }
+  },
+  "summary": {
+   "mean": {
+    "real": [
+     75.08316772460937,
+     1.5926538930643144,
+     71.891259765625,
+     76.7592578125
+    ],
+    "T0": [
+     75.17528442382812,
+     2.5169402047717986,
+     71.0197265625,
+     77.618671875
+    ],
+    "rule A": [
+     75.04333251953125,
+     6.535515291253676,
+     67.245107421875,
+     88.704677734375
+    ],
+    "rule B": [
+     74.92472167968751,
+     6.296940564891374,
+     67.860654296875,
+     84.483291015625
+    ]
+   },
+   "sd": {
+    "real": [
+     53.56559442955203,
+     0.9718736679805129,
+     52.671842541308315,
+     55.65670589200334
+    ],
+    "T0": [
+     55.5066352830969,
+     1.0636874064214463,
+     53.98428134075956,
+     56.69974720516399
+    ],
+    "rule A": [
+     55.094062591919226,
+     1.0364517008096759,
+     53.007608364507924,
+     56.24399855561139
+    ],
+    "rule B": [
+     54.15184978044475,
+     0.8011699085823902,
+     53.06939780293013,
+     55.37381085408594
+    ]
+   },
+   "median": {
+    "real": [
+     64.0,
+     1.8516401995451028,
+     60.0,
+     66.0
+    ],
+    "T0": [
+     62.125,
+     4.0155946010522525,
+     56.0,
+     67.0
+    ],
+    "rule A": [
+     61.8125,
+     10.433248706487763,
+     48.5,
+     83.0
+    ],
+    "rule B": [
+     62.625,
+     9.884150371753183,
+     52.0,
+     78.0
+    ]
+   },
+   "p01": {
+    "real": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "T0": [
+     0.25,
+     0.4629100498862757,
+     0.0,
+     1.0
+    ],
+    "rule A": [
+     0.75,
+     1.7525491637693282,
+     0.0,
+     5.0
+    ],
+    "rule B": [
+     0.25,
+     0.4629100498862757,
+     0.0,
+     1.0
+    ]
+   },
+   "p99": {
+    "real": [
+     238.75,
+     1.9820624179302297,
+     236.0,
+     243.0
+    ],
+    "T0": [
+     239.5,
+     0.5345224838248488,
+     239.0,
+     240.0
+    ],
+    "rule A": [
+     239.25,
+     0.4629100498862757,
+     239.0,
+     240.0
+    ],
+    "rule B": [
+     239.25124999999935,
+     0.46215141303666885,
+     239.0,
+     240.0
+    ]
+   },
+   "share_0": {
+    "real": [
+     0.016905517578125,
+     0.0026329464039501534,
+     0.013642578125,
+     0.02130859375
+    ],
+    "T0": [
+     0.012288818359374998,
+     0.00285106049838778,
+     0.00953125,
+     0.018388671875
+    ],
+    "rule A": [
+     0.01273681640625,
+     0.004991496211595037,
+     0.004345703125,
+     0.020693359375
+    ],
+    "rule B": [
+     0.012044677734374998,
+     0.002135716814840672,
+     0.00962890625,
+     0.015986328125
+    ]
+   },
+   "share_255": {
+    "real": [
+     0.0020263671875,
+     0.0004316803926816474,
+     0.001513671875,
+     0.002880859375
+    ],
+    "T0": [
+     0.003016357421875,
+     0.00021206332306202051,
+     0.00275390625,
+     0.003310546875
+    ],
+    "rule A": [
+     0.00315185546875,
+     0.0001952950606053494,
+     0.002861328125,
+     0.00353515625
+    ],
+    "rule B": [
+     0.0032421875,
+     0.0001170711848348619,
+     0.003076171875,
+     0.00341796875
+    ]
+   },
+   "max": {
+    "real": [
+     255.0,
+     0.0,
+     255.0,
+     255.0
+    ],
+    "T0": [
+     255.0,
+     0.0,
+     255.0,
+     255.0
+    ],
+    "rule A": [
+     255.0,
+     0.0,
+     255.0,
+     255.0
+    ],
+    "rule B": [
+     255.0,
+     0.0,
+     255.0,
+     255.0
+    ]
+   },
+   "min": {
+    "real": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "T0": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rule A": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rule B": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "empty_levels": {
+    "real": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "T0": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rule A": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rule B": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "odd_over_even": {
+    "real": [
+     0.9741190276561846,
+     0.00873354411589339,
+     0.966168084330178,
+     0.9883109065843382
+    ],
+    "T0": [
+     0.9889847654770383,
+     0.009712939832868327,
+     0.9730250481695568,
+     1.0060730727789207
+    ],
+    "rule A": [
+     0.9815773927651614,
+     0.010419868991290585,
+     0.9706329503685315,
+     1.000586109211683
+    ],
+    "rule B": [
+     0.9856846301677412,
+     0.0074538430810097206,
+     0.9772156787024522,
+     0.9969577596630134
+    ]
+   },
+   "laplacian_sd": {
+    "real": [
+     90.32247910256741,
+     6.787154867638491,
+     74.63735583081501,
+     96.30567025685535
+    ],
+    "T0": [
+     83.22270830076744,
+     1.9047987590033841,
+     79.95901780594635,
+     85.92709452241498
+    ],
+    "rule A": [
+     83.8363326917172,
+     4.592767531467961,
+     77.11402540609078,
+     91.13513136673032
+    ],
+    "rule B": [
+     84.58846442076737,
+     4.965872025810008,
+     77.38688893450653,
+     92.58996071242905
+    ]
+   },
+   "row_mean_sd": {
+    "real": [
+     14.262543918659945,
+     1.712448866377221,
+     11.690360558642086,
+     17.089736881672
+    ],
+    "T0": [
+     10.374809565025389,
+     1.3795075562584183,
+     8.242330979849346,
+     12.392757409789004
+    ],
+    "rule A": [
+     10.358421717084756,
+     2.196481042245294,
+     7.111481689062377,
+     14.798004025847996
+    ],
+    "rule B": [
+     10.305134624220253,
+     1.2573821681862156,
+     8.708341988902072,
+     12.440371670763232
+    ]
+   },
+   "col_mean_sd": {
+    "real": [
+     10.798227549262105,
+     1.9883070370885452,
+     8.925559505112565,
+     15.31794505487764
+    ],
+    "T0": [
+     9.612719364757032,
+     0.9617196030863938,
+     7.971736997240553,
+     11.244933958610218
+    ],
+    "rule A": [
+     10.18759018412144,
+     1.1587632615499328,
+     8.906788600759286,
+     11.601847762889813
+    ],
+    "rule B": [
+     9.454598380859151,
+     0.8548104548592355,
+     8.771218844044881,
+     11.197468842929146
+    ]
+   },
+   "row_step_sd": {
+    "real": [
+     7.493457296246659,
+     1.945043989915835,
+     6.0383370769490545,
+     12.115432274046368
+    ],
+    "T0": [
+     3.732410324833291,
+     0.21578712192635302,
+     3.49061755803959,
+     4.1860503147636186
+    ],
+    "rule A": [
+     3.5632080168957607,
+     0.25792315437603086,
+     3.2497167197519587,
+     3.9372154844322904
+    ],
+    "rule B": [
+     3.914445424611021,
+     0.20303929505160132,
+     3.5581287157753465,
+     4.251509776503586
+    ]
+   },
+   "col_step_sd": {
+    "real": [
+     4.6786671309332375,
+     0.27432863946665437,
+     4.249170538150637,
+     5.183202551993816
+    ],
+    "T0": [
+     3.476075319160959,
+     0.22273717128041873,
+     3.1296007113127926,
+     3.7330071870999832
+    ],
+    "rule A": [
+     3.825395587616078,
+     0.4263109373050376,
+     3.2324616715818317,
+     4.456024049035087
+    ],
+    "rule B": [
+     3.4180417867076374,
+     0.2613686529729975,
+     2.9228727669766053,
+     3.7381933063078763
+    ]
+   },
+   "border_cols_over_next": {
+    "real": [
+     0.5754013880656996,
+     0.023242413560218958,
+     0.5528372959617643,
+     0.623600795062245
+    ],
+    "T0": [
+     0.9852854413671925,
+     0.02210672796001445,
+     0.9614410587370315,
+     1.0298545447426637
+    ],
+    "rule A": [
+     1.0096796356210649,
+     0.02544785407450001,
+     0.9636669654781288,
+     1.0451469217223164
+    ],
+    "rule B": [
+     1.0049950055482681,
+     0.01989840485781792,
+     0.9683269608349693,
+     1.0252371001446714
+    ]
+   },
+   "border_rows_over_next": {
+    "real": [
+     0.9948981012737572,
+     0.06442564567306394,
+     0.9115836597649691,
+     1.079959845939523
+    ],
+    "T0": [
+     1.0038049053550888,
+     0.020468042217091243,
+     0.9726643363762852,
+     1.0356491524447602
+    ],
+    "rule A": [
+     1.012088432614528,
+     0.03274192028693522,
+     0.9454244468573667,
+     1.046438766274455
+    ],
+    "rule B": [
+     1.015289654017129,
+     0.027735101367313896,
+     0.984332793084819,
+     1.0596510597012427
+    ]
+   },
+   "border_col_step": {
+    "real": [
+     1.5187004437077525,
+     0.18969164140123954,
+     1.296802993629482,
+     1.9253178607467203
+    ],
+    "T0": [
+     0.9787121145250495,
+     0.07755102408655454,
+     0.8657901140155728,
+     1.097777900950182
+    ],
+    "rule A": [
+     0.9652169138835329,
+     0.059799529924124066,
+     0.8471855003483003,
+     1.0230300267053345
+    ],
+    "rule B": [
+     0.9859555957325905,
+     0.045383299192029984,
+     0.934744696851823,
+     1.0580930579797099
+    ]
+   },
+   "border_row_step": {
+    "real": [
+     1.064233904696754,
+     0.0930290117550944,
+     0.949448252932888,
+     1.1672382075612782
+    ],
+    "T0": [
+     1.0308878260528402,
+     0.07901736853344576,
+     0.9633855372795979,
+     1.1906862709831518
+    ],
+    "rule A": [
+     1.0610093237629437,
+     0.07581956724778009,
+     0.9676681794250521,
+     1.1696770139385675
+    ],
+    "rule B": [
+     1.0762184087578048,
+     0.08688307474252231,
+     0.9643048800352564,
+     1.1919482504280456
+    ]
+   },
+   "blockiness_rows": {
+    "real": [
+     1.002475105514506,
+     0.02751818673580332,
+     0.9640058461736759,
+     1.0537354271774844
+    ],
+    "T0": [
+     1.0215445393007556,
+     0.013694881469075255,
+     1.0087167989994357,
+     1.0413407050195975
+    ],
+    "rule A": [
+     1.028634715291371,
+     0.01737553114835187,
+     1.0009974653830283,
+     1.0574498844345461
+    ],
+    "rule B": [
+     1.0278091752794403,
+     0.009594275609000514,
+     1.0168275469646872,
+     1.0436448136235603
+    ]
+   },
+   "blockiness_cols": {
+    "real": [
+     1.0261926628402347,
+     0.01611454965652166,
+     1.0059121243636833,
+     1.0526361046361048
+    ],
+    "T0": [
+     1.0324196152967404,
+     0.014256531867493377,
+     1.0082117696048585,
+     1.0500287844135374
+    ],
+    "rule A": [
+     1.0358078106373196,
+     0.018627682063610908,
+     0.9971930580485586,
+     1.056399532470696
+    ],
+    "rule B": [
+     1.0410318142619701,
+     0.011678587492503615,
+     1.02907192184605,
+     1.0602345959267527
+    ]
+   },
+   "bytes": {
+    "real": [
+     90576.25,
+     1530.7122291833396,
+     87016.0,
+     91826.0
+    ],
+    "T0": [
+     89529.5,
+     368.4007910647626,
+     88942.0,
+     90101.0
+    ],
+    "rule A": [
+     89573.25,
+     1049.455334923788,
+     88014.0,
+     91374.0
+    ],
+    "rule B": [
+     89624.25,
+     1150.8476068905536,
+     88057.0,
+     91401.0
+    ]
+   }
+  },
+  "mode": {
+   "real": [
+    "\"L\""
+   ],
+   "T0": [
+    "\"L\""
+   ],
+   "rule A": [
+    "\"L\""
+   ],
+   "rule B": [
+    "\"L\""
+   ]
+  },
+  "size": {
+   "real": [
+    "[320, 320]"
+   ],
+   "T0": [
+    "[320, 320]"
+   ],
+   "rule A": [
+    "[320, 320]"
+   ],
+   "rule B": [
+    "[320, 320]"
+   ]
+  },
+  "chunks": {
+   "real": [
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 21411], [\"IEND\", 0]]",
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 24980], [\"IEND\", 0]]",
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 24998], [\"IEND\", 0]]",
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 25006], [\"IEND\", 0]]",
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 25231], [\"IEND\", 0]]",
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 25703], [\"IEND\", 0]]",
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 26220], [\"IEND\", 0]]",
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 26221], [\"IEND\", 0]]"
+   ],
+   "T0": [
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 23337], [\"IEND\", 0]]",
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 23605], [\"IEND\", 0]]",
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 23752], [\"IEND\", 0]]",
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 23851], [\"IEND\", 0]]",
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 24024], [\"IEND\", 0]]",
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 24079], [\"IEND\", 0]]",
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 24252], [\"IEND\", 0]]",
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 24496], [\"IEND\", 0]]"
+   ],
+   "rule A": [
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 22409], [\"IEND\", 0]]",
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 23142], [\"IEND\", 0]]",
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 23293], [\"IEND\", 0]]",
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 23982], [\"IEND\", 0]]",
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 24020], [\"IEND\", 0]]",
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 24265], [\"IEND\", 0]]",
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 24866], [\"IEND\", 0]]",
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 25769], [\"IEND\", 0]]"
+   ],
+   "rule B": [
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 22452], [\"IEND\", 0]]",
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 22963], [\"IEND\", 0]]",
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 23089], [\"IEND\", 0]]",
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 23960], [\"IEND\", 0]]",
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 24137], [\"IEND\", 0]]",
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 24576], [\"IEND\", 0]]",
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 25181], [\"IEND\", 0]]",
+    "[[\"IHDR\", 13], [\"IDAT\", 65536], [\"IDAT\", 25796], [\"IEND\", 0]]"
+   ]
+  },
+  "info_keys": {
+   "real": [
+    "[]"
+   ],
+   "T0": [
+    "[]"
+   ],
+   "rule A": [
+    "[]"
+   ],
+   "rule B": [
+    "[]"
+   ]
+  },
+  "zlib_header": {
+   "real": [
+    "\"789c\""
+   ],
+   "T0": [
+    "\"789c\""
+   ],
+   "rule A": [
+    "\"789c\""
+   ],
+   "rule B": [
+    "\"789c\""
+   ]
+  },
+  "filters": {
+   "real": [
+    "{\"1\": 13, \"2\": 5, \"4\": 302}",
+    "{\"1\": 16, \"2\": 2, \"4\": 302}",
+    "{\"1\": 19, \"2\": 4, \"4\": 297}",
+    "{\"1\": 19, \"4\": 301}",
+    "{\"1\": 24, \"2\": 9, \"4\": 287}",
+    "{\"1\": 26, \"2\": 6, \"4\": 288}",
+    "{\"1\": 29, \"2\": 8, \"4\": 283}",
+    "{\"1\": 31, \"2\": 5, \"4\": 284}"
+   ],
+   "T0": [
+    "{\"1\": 1, \"2\": 1, \"4\": 318}",
+    "{\"1\": 1, \"4\": 319}",
+    "{\"1\": 2, \"4\": 318}",
+    "{\"1\": 3, \"2\": 1, \"4\": 316}",
+    "{\"1\": 3, \"2\": 2, \"4\": 315}"
+   ],
+   "rule A": [
+    "{\"1\": 1, \"2\": 1, \"4\": 318}",
+    "{\"1\": 1, \"4\": 319}",
+    "{\"1\": 2, \"4\": 318}"
+   ],
+   "rule B": [
+    "{\"1\": 1, \"4\": 319}",
+    "{\"1\": 2, \"4\": 318}",
+    "{\"1\": 3, \"4\": 317}",
+    "{\"1\": 4, \"4\": 316}"
+   ]
+  },
+  "auc": {
+   "real vs T0|mean": 0.421875,
+   "real vs T0|sd": 0.078125,
+   "real vs T0|median": 0.625,
+   "real vs T0|p01": 0.375,
+   "real vs T0|p99": 0.21875,
+   "real vs T0|share_0": 0.90625,
+   "real vs T0|share_255": 0.046875,
+   "real vs T0|max": 0.5,
+   "real vs T0|min": 0.5,
+   "real vs T0|empty_levels": 0.5,
+   "real vs T0|odd_over_even": 0.140625,
+   "real vs T0|laplacian_sd": 0.875,
+   "real vs T0|row_mean_sd": 0.984375,
+   "real vs T0|col_mean_sd": 0.6875,
+   "real vs T0|row_step_sd": 1.0,
+   "real vs T0|col_step_sd": 1.0,
+   "real vs T0|border_cols_over_next": 0.0,
+   "real vs T0|border_rows_over_next": 0.484375,
+   "real vs T0|border_col_step": 1.0,
+   "real vs T0|border_row_step": 0.546875,
+   "real vs T0|blockiness_rows": 0.203125,
+   "real vs T0|blockiness_cols": 0.34375,
+   "real vs T0|bytes": 0.875,
+   "rule A vs T0|mean": 0.40625,
+   "rule A vs T0|sd": 0.375,
+   "rule A vs T0|median": 0.3984375,
+   "rule A vs T0|p01": 0.515625,
+   "rule A vs T0|p99": 0.375,
+   "rule A vs T0|share_0": 0.53125,
+   "rule A vs T0|share_255": 0.6953125,
+   "rule A vs T0|max": 0.5,
+   "rule A vs T0|min": 0.5,
+   "rule A vs T0|empty_levels": 0.5,
+   "rule A vs T0|odd_over_even": 0.296875,
+   "rule A vs T0|laplacian_sd": 0.5,
+   "rule A vs T0|row_mean_sd": 0.4375,
+   "rule A vs T0|col_mean_sd": 0.59375,
+   "rule A vs T0|row_step_sd": 0.3125,
+   "rule A vs T0|col_step_sd": 0.75,
+   "rule A vs T0|border_cols_over_next": 0.765625,
+   "rule A vs T0|border_rows_over_next": 0.671875,
+   "rule A vs T0|border_col_step": 0.484375,
+   "rule A vs T0|border_row_step": 0.640625,
+   "rule A vs T0|blockiness_rows": 0.625,
+   "rule A vs T0|blockiness_cols": 0.625,
+   "rule A vs T0|bytes": 0.484375,
+   "rule B vs T0|mean": 0.40625,
+   "rule B vs T0|sd": 0.15625,
+   "rule B vs T0|median": 0.4296875,
+   "rule B vs T0|p01": 0.5,
+   "rule B vs T0|p99": 0.40625,
+   "rule B vs T0|share_0": 0.484375,
+   "rule B vs T0|share_255": 0.8203125,
+   "rule B vs T0|max": 0.5,
+   "rule B vs T0|min": 0.5,
+   "rule B vs T0|empty_levels": 0.5,
+   "rule B vs T0|odd_over_even": 0.359375,
+   "rule B vs T0|laplacian_sd": 0.578125,
+   "rule B vs T0|row_mean_sd": 0.484375,
+   "rule B vs T0|col_mean_sd": 0.375,
+   "rule B vs T0|row_step_sd": 0.796875,
+   "rule B vs T0|col_step_sd": 0.4375,
+   "rule B vs T0|border_cols_over_next": 0.734375,
+   "rule B vs T0|border_rows_over_next": 0.609375,
+   "rule B vs T0|border_col_step": 0.546875,
+   "rule B vs T0|border_row_step": 0.65625,
+   "rule B vs T0|blockiness_rows": 0.71875,
+   "rule B vs T0|blockiness_cols": 0.703125,
+   "rule B vs T0|bytes": 0.53125,
+   "rule B vs rule A|mean": 0.5,
+   "rule B vs rule A|sd": 0.203125,
+   "rule B vs rule A|median": 0.5,
+   "rule B vs rule A|p01": 0.484375,
+   "rule B vs rule A|p99": 0.546875,
+   "rule B vs rule A|share_0": 0.453125,
+   "rule B vs rule A|share_255": 0.7109375,
+   "rule B vs rule A|max": 0.5,
+   "rule B vs rule A|min": 0.5,
+   "rule B vs rule A|empty_levels": 0.5,
+   "rule B vs rule A|odd_over_even": 0.625,
+   "rule B vs rule A|laplacian_sd": 0.5625,
+   "rule B vs rule A|row_mean_sd": 0.515625,
+   "rule B vs rule A|col_mean_sd": 0.28125,
+   "rule B vs rule A|row_step_sd": 0.859375,
+   "rule B vs rule A|col_step_sd": 0.21875,
+   "rule B vs rule A|border_cols_over_next": 0.453125,
+   "rule B vs rule A|border_rows_over_next": 0.515625,
+   "rule B vs rule A|border_col_step": 0.546875,
+   "rule B vs rule A|border_row_step": 0.546875,
+   "rule B vs rule A|blockiness_rows": 0.5,
+   "rule B vs rule A|blockiness_cols": 0.546875,
+   "rule B vs rule A|bytes": 0.5
+  },
+  "order": {
+   "groups_in_tile_order": [
+    "T0",
+    "rule B",
+    "rule A",
+    "rule A",
+    "real",
+    "real",
+    "rule B",
+    "real",
+    "rule B",
+    "rule A",
+    "real",
+    "T0",
+    "T0",
+    "real",
+    "rule B",
+    "rule B",
+    "rule B",
+    "real",
+    "real",
+    "rule A",
+    "rule B",
+    "T0",
+    "rule A",
+    "T0",
+    "rule A",
+    "T0",
+    "T0",
+    "rule B",
+    "real",
+    "T0",
+    "rule A",
+    "rule A"
+   ],
+   "runs": 24
+  }
+ },
+ "separation": {
+  "lowest_p_real_of_a_real_tile": 91,
+  "highest_p_real_of_a_simulated_tile": 20
+ },
+ "words": {
+  "spokes, radial, from every side": {
+   "real": [
+    0,
+    1
+   ],
+   "T0": [
+    3,
+    0
+   ],
+   "rule A": [
+    2,
+    2
+   ],
+   "rule B": [
+    5,
+    1
+   ]
+  },
+  "too many, crowded, count of vessels": {
+   "real": [
+    0,
+    0
+   ],
+   "T0": [
+    2,
+    3
+   ],
+   "rule A": [
+    0,
+    2
+   ],
+   "rule B": [
+    2,
+    1
+   ]
+  },
+  "straight": {
+   "real": [
+    0,
+    0
+   ],
+   "T0": [
+    3,
+    0
+   ],
+   "rule A": [
+    1,
+    0
+   ],
+   "rule B": [
+    0,
+    1
+   ]
+  },
+  "wavy, knobbly, tortuous, worm, wiry, root": {
+   "real": [
+    1,
+    0
+   ],
+   "T0": [
+    3,
+    5
+   ],
+   "rule A": [
+    3,
+    3
+   ],
+   "rule B": [
+    3,
+    0
+   ]
+  },
+  "loop, ring of vessels, parallel pair, rejoin, hairpin": {
+   "real": [
+    0,
+    0
+   ],
+   "T0": [
+    2,
+    3
+   ],
+   "rule A": [
+    4,
+    4
+   ],
+   "rule B": [
+    1,
+    1
+   ]
+  },
+  "wide vessel at or round the zone": {
+   "real": [
+    1,
+    0
+   ],
+   "T0": [
+    2,
+    2
+   ],
+   "rule A": [
+    2,
+    1
+   ],
+   "rule B": [
+    1,
+    1
+   ]
+  },
+  "taper, thin out (as a merit or its lack)": {
+   "real": [
+    5,
+    3
+   ],
+   "T0": [
+    0,
+    1
+   ],
+   "rule A": [
+    0,
+    1
+   ],
+   "rule B": [
+    1,
+    2
+   ]
+  },
+  "closed mesh, honeycomb, foam, polygon": {
+   "real": [
+    0,
+    0
+   ],
+   "T0": [
+    4,
+    4
+   ],
+   "rule A": [
+    4,
+    4
+   ],
+   "rule B": [
+    3,
+    4
+   ]
+  },
+  "web, tangle, felt, filament, haze": {
+   "real": [
+    0,
+    2
+   ],
+   "T0": [
+    1,
+    4
+   ],
+   "rule A": [
+    3,
+    4
+   ],
+   "rule B": [
+    1,
+    4
+   ]
+  },
+  "no scan texture, clean": {
+   "real": [
+    0,
+    0
+   ],
+   "T0": [
+    1,
+    1
+   ],
+   "rule A": [
+    1,
+    1
+   ],
+   "rule B": [
+    3,
+    2
+   ]
+  },
+  "scan lines, grain, motion (present)": {
+   "real": [
+    8,
+    8
+   ],
+   "T0": [
+    0,
+    1
+   ],
+   "rule A": [
+    2,
+    1
+   ],
+   "rule B": [
+    0,
+    1
+   ]
+  }
+ }
+}

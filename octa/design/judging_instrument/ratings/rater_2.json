@@ -1,0 +1,506 @@
+[
+ {
+  "tile": "tile_001.png",
+  "p_real": 6,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Smooth trunks as spokes over an almost invisible bed; clean black ground; hair-thin lines across the full width that shift nothing."
+ },
+ {
+  "tile": "tile_002.png",
+  "p_real": 4,
+  "anatomy": 3,
+  "instrument": 3,
+  "why": "Unbroken white lines of one brightness closing into puzzle cells on pure black; clean-rimmed zone with a dotted patch in the middle."
+ },
+ {
+  "tile": "tile_003.png",
+  "p_real": 6,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Dim thin net with bright dots on its junctions; smooth grey glow of superficial trunks under it; one thin full-width line."
+ },
+ {
+  "tile": "tile_004.png",
+  "p_real": 3,
+  "anatomy": 3,
+  "instrument": 2,
+  "why": "Over-dense tangle of smooth, equally blurred tubes with black rounded gaps; continuous rim round the zone."
+ },
+ {
+  "tile": "tile_005.png",
+  "p_real": 5,
+  "anatomy": 3,
+  "instrument": 3,
+  "why": "Trunks with pearls of brightness, bed reduced to wisps, zone without a rim, even fine banding over the whole frame."
+ },
+ {
+  "tile": "tile_006.png",
+  "p_real": 7,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Banded blobby noise with a few thin angular line pieces; no capillary bed, no zone."
+ },
+ {
+  "tile": "tile_007.png",
+  "p_real": 10,
+  "anatomy": 4,
+  "instrument": 5,
+  "why": "Grain is plausible, but capillaries are solid white and close into small cells everywhere; trunks sweep past the fovea and cross."
+ },
+ {
+  "tile": "tile_008.png",
+  "p_real": 90,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Grainy dense bed of dotted capillaries streaming into bright hubs on a grey ground; soft-rimmed zone."
+ },
+ {
+  "tile": "tile_009.png",
+  "p_real": 5,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Banded noise with a few star-shaped junctions; nothing like a capillary bed."
+ },
+ {
+  "tile": "tile_010.png",
+  "p_real": 92,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Speckle sits on the vessels; dotted capillaries in parallel rows into the zone; clear margins along arterioles; wavy tapering trunks."
+ },
+ {
+  "tile": "tile_011.png",
+  "p_real": 15,
+  "anatomy": 4,
+  "instrument": 4,
+  "why": "Passes at a glance (dominant trunks, wispy bed), but trunks are smooth without speckle, the bed is like fibres, the rim is one continuous loop, the ground too clean."
+ },
+ {
+  "tile": "tile_012.png",
+  "p_real": 88,
+  "anatomy": 8,
+  "instrument": 9,
+  "why": "Fine grainy dense bed of dotted capillaries, soft zone, patches of lower signal."
+ },
+ {
+  "tile": "tile_013.png",
+  "p_real": 12,
+  "anatomy": 4,
+  "instrument": 4,
+  "why": "Smooth trunks over a bed of hair-thin faint lines; blurred dark centre without a rim; ground too clean."
+ },
+ {
+  "tile": "tile_014.png",
+  "p_real": 80,
+  "anatomy": 8,
+  "instrument": 7,
+  "why": "Dark dashed worms in fans toward hubs that never close into cells; large soft-rimmed zone."
+ },
+ {
+  "tile": "tile_015.png",
+  "p_real": 6,
+  "anatomy": 3,
+  "instrument": 3,
+  "why": "Pearled trunks, clumps and wisps in place of a bed, a row of dashes, even banding."
+ },
+ {
+  "tile": "tile_016.png",
+  "p_real": 12,
+  "anatomy": 4,
+  "instrument": 5,
+  "why": "Grey grainy ground is right, but a kinked net of unbroken thin lines with bright knots; one thin full-width line."
+ },
+ {
+  "tile": "tile_017.png",
+  "p_real": 83,
+  "anatomy": 8,
+  "instrument": 7,
+  "why": "Dark curly dashes converging on hubs, brightness changing along each; soft-rimmed zone."
+ },
+ {
+  "tile": "tile_018.png",
+  "p_real": 3,
+  "anatomy": 3,
+  "instrument": 2,
+  "why": "Foam of smooth tubes closing into cells, black gaps, drawn rim; trunks blurred and pearled."
+ },
+ {
+  "tile": "tile_019.png",
+  "p_real": 3,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Dark honeycomb with star hubs; a straight white line across the full width; dotted patch in the zone."
+ },
+ {
+  "tile": "tile_020.png",
+  "p_real": 78,
+  "anatomy": 7,
+  "instrument": 7,
+  "why": "Dark curly worms, broken and unclosed; large zone."
+ },
+ {
+  "tile": "tile_021.png",
+  "p_real": 4,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Banded noise with star-shaped fragments; no zone."
+ },
+ {
+  "tile": "tile_022.png",
+  "p_real": 6,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Banded noise with short kinked pieces of a net; no zone."
+ },
+ {
+  "tile": "tile_023.png",
+  "p_real": 18,
+  "anatomy": 5,
+  "instrument": 5,
+  "why": "Grainy and irregular enough to pass at a glance, but capillaries are as white as trunks, sweep over everything and close into cells; about twenty spokes."
+ },
+ {
+  "tile": "tile_024.png",
+  "p_real": 10,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Sparse kinked crackle of thin unbroken lines on black with bright loops; too thin and clean for a deep slab."
+ },
+ {
+  "tile": "tile_025.png",
+  "p_real": 3,
+  "anatomy": 3,
+  "instrument": 2,
+  "why": "Foam of smooth tubes with black rounded gaps; pearled trunks that cross each other."
+ },
+ {
+  "tile": "tile_026.png",
+  "p_real": 15,
+  "anatomy": 4,
+  "instrument": 5,
+  "why": "White tangle with closed cells, capillaries as bright as trunks; trunks sweep past the fovea, cross and loop."
+ },
+ {
+  "tile": "tile_027.png",
+  "p_real": 88,
+  "anatomy": 8,
+  "instrument": 9,
+  "why": "Coarse speckle, dotted capillaries in fans, grey ground, soft zone."
+ },
+ {
+  "tile": "tile_028.png",
+  "p_real": 86,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Thin capillaries of unequal brightness in arcs round the fovea, clear margins along arterioles, open meshes; zone with faint mottle."
+ },
+ {
+  "tile": "tile_029.png",
+  "p_real": 5,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Pearled smooth trunks that cross and loop; bed nearly absent; even banding."
+ },
+ {
+  "tile": "tile_030.png",
+  "p_real": 86,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Fine oriented bed, small zone with a broken rim, wide vessels at the edge."
+ },
+ {
+  "tile": "tile_031.png",
+  "p_real": 90,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Fans converging on venules, grain on everything, a line artifact at the left, uneven signal."
+ },
+ {
+  "tile": "tile_032.png",
+  "p_real": 90,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Soft speckle on vessels, parallel rows of dotted capillaries, polygonal rim with gaps."
+ },
+ {
+  "tile": "tile_033.png",
+  "p_real": 82,
+  "anatomy": 8,
+  "instrument": 7,
+  "why": "Curly dashes in fans, patches of lost signal, a dark straight band low in the frame."
+ },
+ {
+  "tile": "tile_034.png",
+  "p_real": 87,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Crisp arcs round a small zone, rim of dashes, wide vessel along the bottom."
+ },
+ {
+  "tile": "tile_035.png",
+  "p_real": 10,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Smooth bright pearled trunks that cross and loop over a faint net; clean black ground."
+ },
+ {
+  "tile": "tile_036.png",
+  "p_real": 3,
+  "anatomy": 2,
+  "instrument": 4,
+  "why": "Honeycomb of closed cells with star hubs of straight spokes."
+ },
+ {
+  "tile": "tile_037.png",
+  "p_real": 85,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Crisp oriented bed of unequal brightness, irregular zone with a broken rim."
+ },
+ {
+  "tile": "tile_038.png",
+  "p_real": 9,
+  "anatomy": 3,
+  "instrument": 5,
+  "why": "Grey ground is right, but unbroken wavy lines close into puzzle cells; clean-rimmed zone; one thin full-width line."
+ },
+ {
+  "tile": "tile_039.png",
+  "p_real": 90,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Soft, arcs round the fovea, short dashes and ragged rows in the bed."
+ },
+ {
+  "tile": "tile_040.png",
+  "p_real": 2,
+  "anatomy": 2,
+  "instrument": 2,
+  "why": "Foam with a drawn ring round the zone and a second arcade outside it; pearled trunks."
+ },
+ {
+  "tile": "tile_041.png",
+  "p_real": 5,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Trunks only, pearled, crossing; even banding."
+ },
+ {
+  "tile": "tile_042.png",
+  "p_real": 8,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Puzzle net of unbroken lines; smooth grey glow of the superficial trunks; thin full-width line."
+ },
+ {
+  "tile": "tile_043.png",
+  "p_real": 3,
+  "anatomy": 2,
+  "instrument": 4,
+  "why": "Honeycomb with star hubs; one drawn line."
+ },
+ {
+  "tile": "tile_044.png",
+  "p_real": 10,
+  "anatomy": 4,
+  "instrument": 4,
+  "why": "Smooth trunks over a faint tangle, scalloped continuous rim, one hair-thin full-width line."
+ },
+ {
+  "tile": "tile_045.png",
+  "p_real": 10,
+  "anatomy": 4,
+  "instrument": 4,
+  "why": "Kinked net with bright clumps and smooth glows of the trunks."
+ },
+ {
+  "tile": "tile_046.png",
+  "p_real": 88,
+  "anatomy": 8,
+  "instrument": 9,
+  "why": "Grainy dense bed of dotted capillaries in fans; grey ground."
+ },
+ {
+  "tile": "tile_047.png",
+  "p_real": 92,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Speckle on vessels; trunk edges ragged from row to row; ordered bed; banded ground."
+ },
+ {
+  "tile": "tile_048.png",
+  "p_real": 3,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Dark, star hubs and partial honeycomb, dots on junctions."
+ },
+ {
+  "tile": "tile_049.png",
+  "p_real": 4,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Crumpled white net on black; in the zone faint grey bands and a dotted patch with its own edge."
+ },
+ {
+  "tile": "tile_050.png",
+  "p_real": 7,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Banded noise with pieces of cells; no bed."
+ },
+ {
+  "tile": "tile_051.png",
+  "p_real": 4,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Banded noise with star fragments."
+ },
+ {
+  "tile": "tile_052.png",
+  "p_real": 90,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Dim dotted bed against bright mottled trunks; wavy tapering trunks with dark margins."
+ },
+ {
+  "tile": "tile_053.png",
+  "p_real": 90,
+  "anatomy": 8,
+  "instrument": 9,
+  "why": "Grainy fans, soft zone, a local dark blotch (shadow)."
+ },
+ {
+  "tile": "tile_054.png",
+  "p_real": 8,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Dim kinked net, smooth grey glow of trunks, dotted patch in the zone."
+ },
+ {
+  "tile": "tile_055.png",
+  "p_real": 2,
+  "anatomy": 2,
+  "instrument": 2,
+  "why": "Honeycomb with stars on black; zone with grey bands and a dotted patch."
+ },
+ {
+  "tile": "tile_056.png",
+  "p_real": 2,
+  "anatomy": 2,
+  "instrument": 2,
+  "why": "Honeycomb with stars on black; hairs on the rim of the zone, dotted middle."
+ },
+ {
+  "tile": "tile_057.png",
+  "p_real": 7,
+  "anatomy": 3,
+  "instrument": 5,
+  "why": "Regular honeycomb of equal cells, two concentric rings round the zone, straight thin spokes."
+ },
+ {
+  "tile": "tile_058.png",
+  "p_real": 12,
+  "anatomy": 4,
+  "instrument": 5,
+  "why": "White polygon cells everywhere, rim made of cell walls; capillaries as bright as trunks."
+ },
+ {
+  "tile": "tile_059.png",
+  "p_real": 4,
+  "anatomy": 3,
+  "instrument": 3,
+  "why": "White puzzle net on pure black; dotted patch in the zone."
+ },
+ {
+  "tile": "tile_060.png",
+  "p_real": 80,
+  "anatomy": 7,
+  "instrument": 7,
+  "why": "Dark fine curly dashes, large soft-rimmed zone."
+ },
+ {
+  "tile": "tile_061.png",
+  "p_real": 7,
+  "anatomy": 3,
+  "instrument": 5,
+  "why": "White honeycomb with a thin ring round the zone; trunks cross and loop."
+ },
+ {
+  "tile": "tile_062.png",
+  "p_real": 88,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Crisp wormy bed of unequal brightness, polygonal zone with a broken rim, wide vessels at the edges."
+ },
+ {
+  "tile": "tile_063.png",
+  "p_real": 93,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Speckle on vessels, ordered bed, a local dark blotch on a vessel (shadow)."
+ },
+ {
+  "tile": "tile_064.png",
+  "p_real": 82,
+  "anatomy": 8,
+  "instrument": 7,
+  "why": "Curly fans; dark bands where wide superficial vessels lie; large soft zone."
+ },
+ {
+  "tile": "tile_065.png",
+  "p_real": 2,
+  "anatomy": 2,
+  "instrument": 2,
+  "why": "Foam with two rings round the zone; pearled spokes."
+ },
+ {
+  "tile": "tile_066.png",
+  "p_real": 4,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Trunks only, pearls, even banding."
+ },
+ {
+  "tile": "tile_067.png",
+  "p_real": 87,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Crisp; thick vessel at the corner; capillary arcs round a zone with faint mottle."
+ },
+ {
+  "tile": "tile_068.png",
+  "p_real": 3,
+  "anatomy": 3,
+  "instrument": 2,
+  "why": "Tangle of smooth tubes with black gaps; scalloped continuous rim."
+ },
+ {
+  "tile": "tile_069.png",
+  "p_real": 3,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Crumpled white net round a clean-rimmed zone with a dotted patch."
+ },
+ {
+  "tile": "tile_070.png",
+  "p_real": 4,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Spokes only, pearled; no bed, no zone edge."
+ },
+ {
+  "tile": "tile_071.png",
+  "p_real": 6,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Dim net with star junctions at one side; fine noise; salt in the zone."
+ },
+ {
+  "tile": "tile_072.png",
+  "p_real": 7,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Smooth pearled trunks crossing and looping over a faint foam; hair-thin full-width lines."
+ }
+]

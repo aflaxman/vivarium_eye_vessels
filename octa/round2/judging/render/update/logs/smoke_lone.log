@@ -1,0 +1,8 @@
+=== 17:55:26 start (waited 60 s for the load; load 5.61 5.85 5.93): smoke_lone.py
+angiovue_3mm speckle False: mean 0.382 -> 0.360 V (ratio 0.942); CV along the length 0.000 -> 0.135
+angiovue_3mm speckle True: mean 0.428 -> 0.404 V (ratio 0.942); CV along the length 0.255 -> 0.297
+   vessels 3 lengths um [1180. 1180. 1180.] places 2100 weight [1.]
+triton_3mm speckle False: mean 0.366 -> 0.346 V (ratio 0.947); CV along the length 0.000 -> 0.187
+triton_3mm speckle True: mean 0.388 -> 0.368 V (ratio 0.947); CV along the length 0.267 -> 0.336
+   vessels 3 lengths um [1180. 1180. 1180.] places 2166 weight [1.]
+=== 17:55:32 end, exit code 0

@@ -1,0 +1,38 @@
+== eye 6001 variant E0 {}
+{"seconds": 19.4, "segments": 246393, "peak_mb": 486, "mm": {"svp": 1298, "icp": 1099, "dcp": 1149}, "under": 0, "wiring": {"share_of_the_length_not_drawn_in_what_is_saved": 0.0024903493443825587, "left_standing_on_no_way_in_what_is_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "what_is_saved_decided_otherwise_with_a_box_smaller_by_mm": {"0.3": {"pieces": 0, "mm": 0.0, "by_bed": {}, "where": []}}}}
+NASAL 2mm nfl/svp/icp/dcp mm/mm2: [30.2, 30.6, 25.5, 25.5] (targets 21.0 / 26.9 / 23.6 / 21.7, each +-12 %)
+   loops wall to wall um2 svp(with drawn; own)/icp/dcp: 2833 2949 7053 6677 (targets 3954 / 5424 / 6867 +-25 %) | closed share (between centrelines) svp with drawn/own/icp/dcp: [0.919, 0.617, 0.988, 0.916]
+== eye 6001 variant E1 {"grow": {"icp": {"far": 0.95, "third": 0.55}, "dcp": {"far": 0.95}}}
+{"seconds": 18.3, "segments": 257764, "peak_mb": 512, "mm": {"svp": 1298, "icp": 1217, "dcp": 1276}, "under": 0, "wiring": {"share_of_the_length_not_drawn_in_what_is_saved": 0.00231341856916913, "left_standing_on_no_way_in_what_is_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "what_is_saved_decided_otherwise_with_a_box_smaller_by_mm": {"0.3": {"pieces": 0, "mm": 0.0, "by_bed": {}, "where": []}}}}
+NASAL 2mm nfl/svp/icp/dcp mm/mm2: [30.2, 30.6, 27.9, 27.8] (targets 21.0 / 26.9 / 23.6 / 21.7, each +-12 %)
+   loops wall to wall um2 svp(with drawn; own)/icp/dcp: 2833 2949 5701 5535 (targets 3954 / 5424 / 6867 +-25 %) | closed share (between centrelines) svp with drawn/own/icp/dcp: [0.919, 0.617, 0.983, 0.972]
+== eye 6001 variant E2 {"grow": {"icp": {"far": 0.85, "third": 0.55, "branch_mean": 7.0, "drive": 0.50}, "dcp": {"far": 0.90, "third": 0.40, "drive": 0.39}}}
+{"seconds": 19.8, "segments": 266118, "peak_mb": 523, "mm": {"svp": 1298, "icp": 1331, "dcp": 1334}, "under": 0, "wiring": {"share_of_the_length_not_drawn_in_what_is_saved": 0.0021353180145010017, "left_standing_on_no_way_in_what_is_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "what_is_saved_decided_otherwise_with_a_box_smaller_by_mm": {"0.3": {"pieces": 0, "mm": 0.0, "by_bed": {}, "where": []}}}}
+NASAL 2mm nfl/svp/icp/dcp mm/mm2: [30.2, 30.6, 30.9, 29.0] (targets 21.0 / 26.9 / 23.6 / 21.7, each +-12 %)
+   loops wall to wall um2 svp(with drawn; own)/icp/dcp: 2833 2949 4635 5171 (targets 3954 / 5424 / 6867 +-25 %) | closed share (between centrelines) svp with drawn/own/icp/dcp: [0.919, 0.617, 1.0, 0.982]
+== eye 6006 variant E0 {}
+{"seconds": 14.6, "segments": 198631, "peak_mb": 465, "mm": {"svp": 1014, "icp": 929, "dcp": 885}, "under": 0, "wiring": {"share_of_the_length_not_drawn_in_what_is_saved": 0.005852425594166299, "left_standing_on_no_way_in_what_is_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "what_is_saved_decided_otherwise_with_a_box_smaller_by_mm": {"0.3": {"pieces": 0, "mm": 0.0, "by_bed": {}, "where": []}}}}
+NASAL 2mm nfl/svp/icp/dcp mm/mm2: [13.9, 19.7, 20.1, 17.0] (targets 21.0 / 26.9 / 23.6 / 21.7, each +-12 %)
+   loops wall to wall um2 svp(with drawn; own)/icp/dcp: 2547 3861 10227 17014 (targets 3954 / 5424 / 6867 +-25 %) | closed share (between centrelines) svp with drawn/own/icp/dcp: [0.559, 0.416, 0.722, 0.701]
+== eye 6006 variant E1 {"grow": {"icp": {"far": 0.95, "third": 0.55}, "dcp": {"far": 0.95}}}
+{"seconds": 13.9, "segments": 208652, "peak_mb": 468, "mm": {"svp": 1014, "icp": 1040, "dcp": 979}, "under": 0, "wiring": {"share_of_the_length_not_drawn_in_what_is_saved": 0.004331441594426566, "left_standing_on_no_way_in_what_is_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "what_is_saved_decided_otherwise_with_a_box_smaller_by_mm": {"0.3": {"pieces": 0, "mm": 0.0, "by_bed": {}, "where": []}}}}
+NASAL 2mm nfl/svp/icp/dcp mm/mm2: [13.9, 19.7, 23.9, 19.8] (targets 21.0 / 26.9 / 23.6 / 21.7, each +-12 %)
+   loops wall to wall um2 svp(with drawn; own)/icp/dcp: 2547 3861 9241 12742 (targets 3954 / 5424 / 6867 +-25 %) | closed share (between centrelines) svp with drawn/own/icp/dcp: [0.559, 0.416, 0.988, 0.929]
+== eye 6006 variant E2 {"grow": {"icp": {"far": 0.85, "third": 0.55, "branch_mean": 7.0, "drive": 0.50}, "dcp": {"far": 0.90, "third": 0.40, "drive": 0.39}}}
+{"seconds": 14.3, "segments": 216568, "peak_mb": 482, "mm": {"svp": 1014, "icp": 1152, "dcp": 1017}, "under": 0, "wiring": {"share_of_the_length_not_drawn_in_what_is_saved": 0.005153357742850527, "left_standing_on_no_way_in_what_is_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "what_is_saved_decided_otherwise_with_a_box_smaller_by_mm": {"0.3": {"pieces": 0, "mm": 0.0, "by_bed": {}, "where": []}}}}
+NASAL 2mm nfl/svp/icp/dcp mm/mm2: [13.9, 19.7, 26.2, 19.1] (targets 21.0 / 26.9 / 23.6 / 21.7, each +-12 %)
+   loops wall to wall um2 svp(with drawn; own)/icp/dcp: 2547 3861 6852 11410 (targets 3954 / 5424 / 6867 +-25 %) | closed share (between centrelines) svp with drawn/own/icp/dcp: [0.559, 0.416, 0.956, 0.905]
+17:10:00 EXPERIMENTS DONE
+variant 6001 triton_3mm 27.4 s
+variant 6001 plex_3mm 19.8 s
+variant 6002 triton_3mm 22.3 s
+variant 6002 plex_3mm 19.7 s
+variant   triton_3mm all  sup  n=2 | spread_V 0.102 | bed_brightness_V 0.423 | stand_out 8.500 | stand_out_thin 8.500 | closed_share_at_15 0.380 | largest_piece_at_15 0.185 | alignment_between_300_at_14 -0.143 | share_in_links_at_14 0.466
+variant   triton_3mm all  deep n=2 | bright_centres_per_mm2 26.109 | alignment_150um 0.219 | radial_cos2 0.449
+variant   triton_3mm loss sup  n=2 | spread_V 0.116 | bed_brightness_V 0.414 | stand_out 6.000 | stand_out_thin 5.750 | closed_share_at_15 0.368 | largest_piece_at_15 0.190 | alignment_between_300_at_14 -0.158 | share_in_links_at_14 0.497
+variant   triton_3mm loss deep n=2 | bright_centres_per_mm2 26.893 | alignment_150um 0.230 | radial_cos2 0.452
+variant   plex_3mm   all  sup  n=2 | spread_V 0.088 | bed_brightness_V 0.379 | stand_out 6.750 | stand_out_thin 6.750 | closed_share_at_15 0.324 | largest_piece_at_15 0.232 | alignment_between_300_at_14 -0.174 | share_in_links_at_14 0.412
+variant   plex_3mm   all  deep n=2 | bright_centres_per_mm2 39.538 | alignment_150um 0.303 | radial_cos2 0.484
+variant   plex_3mm   loss sup  n=2 | spread_V 0.088 | bed_brightness_V 0.379 | stand_out 6.750 | stand_out_thin 6.750 | closed_share_at_15 0.324 | largest_piece_at_15 0.232 | alignment_between_300_at_14 -0.174 | share_in_links_at_14 0.412
+variant   plex_3mm   loss deep n=2 | bright_centres_per_mm2 39.538 | alignment_150um 0.303 | radial_cos2 0.484
+17:11:48 Q3 DONE

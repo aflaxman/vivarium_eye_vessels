@@ -1,0 +1,105 @@
+Outputs of the checks that build a field (copied from the runs of 3 December, 22:14 to 22:31 UTC; scripts in ../run).
+
+== c01_parameters_unread.py (C1 to C4)
+C1 seek_cap_deg 50 -> 5 (the turn towards a found vessel): the delivered tables, row for row (155275 pieces, 15 s)
+C2 rim_arrive_sin 0.35 -> 0.95, rim_far 0.045 -> 0.2 (the branch along an inner edge): the delivered tables, row for row (155275 pieces, 14 s)
+C3 icp_spread_um 5 -> 50 (the line of bed_depth(2)): the delivered tables, row for row (155275 pieces, 17 s)
+C4 the 23 names 'read by nothing' and the others of A.3, all changed at once: the delivered tables, row for row (155275 pieces, 16 s)
+
+== c05_variant.py branch_probe_at_round_start (C5)
+variant branch_probe_at_round_start: 156068 pieces, 148607 nodes (17 s); the reference has 155275 and 147930
+   the delivered tables row for row: False
+   pieces only in the reference / only in the variant / same ends but another lumen or label: (2859, 3652, 1836)
+      bed label 0: only in the reference / only in the variant / other lumen or label: (121, 166, 0)
+      bed label 1: only in the reference / only in the variant / other lumen or label: (178, 312, 649)
+      bed label 2: only in the reference / only in the variant / other lumen or label: (1931, 2263, 460)
+      bed label 3: only in the reference / only in the variant / other lumen or label: (505, 787, 727)
+      bed label 4: only in the reference / only in the variant / other lumen or label: (124, 124, 0)
+   length of the grown beds (mm, beds 1 2 3) reference: [596.79, 408.28, 362.51] variant: [598.2, 411.23, 365.33]
+
+== c05_variant.py places_among_nodes (C8)
+variant places_among_nodes: 155127 pieces, 147777 nodes (17 s); the reference has 155275 and 147930
+   the delivered tables row for row: False
+   pieces only in the reference / only in the variant / same ends but another lumen or label: (1389, 1241, 0)
+      bed label 0: only in the reference / only in the variant / other lumen or label: (1227, 1032, 0)
+      bed label 1: only in the reference / only in the variant / other lumen or label: (10, 7, 0)
+      bed label 2: only in the reference / only in the variant / other lumen or label: (0, 0, 0)
+      bed label 3: only in the reference / only in the variant / other lumen or label: (0, 0, 0)
+      bed label 4: only in the reference / only in the variant / other lumen or label: (152, 202, 0)
+
+== c05_variant.py cone_for_every_node (C33)
+variant cone_for_every_node: 157702 pieces, 150058 nodes (19 s); the reference has 155275 and 147930
+   the delivered tables row for row: False
+   pieces only in the reference / only in the variant / same ends but another lumen or label: (5619, 8046, 5292)
+      bed label 0: only in the reference / only in the variant / other lumen or label: (1087, 1109, 0)
+      bed label 1: only in the reference / only in the variant / other lumen or label: (1926, 3072, 3575)
+      bed label 2: only in the reference / only in the variant / other lumen or label: (1329, 1746, 283)
+      bed label 3: only in the reference / only in the variant / other lumen or label: (1105, 1892, 1434)
+      bed label 4: only in the reference / only in the variant / other lumen or label: (172, 227, 0)
+
+== c06_courses_and_ring.py 6001 6006 (C6, C7); the whole output of eye 6001 is in c06_eye6001.txt (a second run); of the
+   first run the head scrolled off, so the rows for the arterioles and venules of eye 6001 are missing here
+   [eye 6001] C6. vessels of the grown beds (bed 1 to 3) that are written in more than one piece, in what is saved:
+      bed 1 capillary               :  7521 of  35709; of them a step of 10 um that is steep: 1807; longer than 12.5 um in the plane: 5531; longest in the plane 24.0 um
+      bed 2 capillary               :  5633 of  30480; of them a step of 10 um that is steep: 2563; longer than 12.5 um in the plane: 2956; longest in the plane 24.0 um
+      bed 3 capillary               :  2567 of  27645; of them a step of 10 um that is steep: 0; longer than 12.5 um in the plane: 2566; longest in the plane 24.0 um
+      bed 1 terminal ring           :    29 of    211; of them a step of 10 um that is steep: 0; longer than 12.5 um in the plane: 28; longest in the plane 14.5 um
+      bed 2 border arcade           :     7 of    128; of them a step of 10 um that is steep: 0; longer than 12.5 um in the plane: 7; longest in the plane 21.8 um
+      bed 3 border arcade           :     6 of    180; of them a step of 10 um that is steep: 0; longer than 12.5 um in the plane: 6; longest in the plane 23.3 um
+   points between two nodes that the swing moves by more than 1 nm, by the bed label of their vessel (0 nerve fibre, 4 between beds):
+      bed 0:  12247 of  12258 points; largest move 8.51 um
+      bed 1:  21344 of  21363 points; largest move 4.68 um
+      bed 2:  11619 of  11632 points; largest move 2.66 um
+      bed 3:   6691 of   6696 points; largest move 2.50 um
+      bed 4:   8493 of  10009 points; largest move 11.57 um
+   with the two ends of these 34425 vessels exchanged: points of beds 1 to 3 that have no point within 1 nm in the other course: 39638 of 39691; largest distance 7.05 um
+   C7. the chain: 211 nodes (211 found in the graph), 211 vessels of the role of the ring between two of them; bins of 0.5 degrees without a sample of the chain: 0 of 720
+       vessels with the role of the ring that are NOT of the chain: 0 (0 in what is saved)
+       capillaries of bed 1 whose middle lies inside the radius of the chain (less than 1.5 um outside the outline): 0
+== eye 6006: 272474 vessels between two nodes of the graph (107452 with the middle in what is saved)
+   C6. vessels of the grown beds (bed 1 to 3) that are written in more than one piece, in what is saved:
+      bed 1 precapillary arteriole  :    13 of     39; of them a step of 10 um that is steep: 9; longer than 12.5 um in the plane: 4; longest in the plane 18.9 um
+      bed 2 precapillary arteriole  :   432 of   2435; of them a step of 10 um that is steep: 365; longer than 12.5 um in the plane: 62; longest in the plane 24.0 um
+      bed 3 precapillary arteriole  :    32 of   1871; of them a step of 10 um that is steep: 0; longer than 12.5 um in the plane: 32; longest in the plane 23.6 um
+      bed 1 postcapillary venule    :    23 of     41; of them a step of 10 um that is steep: 9; longer than 12.5 um in the plane: 13; longest in the plane 69.0 um
+      bed 2 postcapillary venule    :   189 of   1021; of them a step of 10 um that is steep: 164; longer than 12.5 um in the plane: 24; longest in the plane 23.9 um
+      bed 3 postcapillary venule    :    36 of   2002; of them a step of 10 um that is steep: 0; longer than 12.5 um in the plane: 36; longest in the plane 23.9 um
+      bed 1 capillary               :  4194 of  27861; of them a step of 10 um that is steep: 939; longer than 12.5 um in the plane: 3190; longest in the plane 24.0 um
+      bed 2 capillary               :  5015 of  27042; of them a step of 10 um that is steep: 2553; longer than 12.5 um in the plane: 2380; longest in the plane 24.0 um
+      bed 3 capillary               :  2026 of  23148; of them a step of 10 um that is steep: 0; longer than 12.5 um in the plane: 2025; longest in the plane 24.0 um
+      bed 1 terminal ring           :     6 of    196; of them a step of 10 um that is steep: 0; longer than 12.5 um in the plane: 6; longest in the plane 15.4 um
+      bed 2 border arcade           :     4 of    103; of them a step of 10 um that is steep: 0; longer than 12.5 um in the plane: 4; longest in the plane 22.1 um
+      bed 3 border arcade           :     9 of    159; of them a step of 10 um that is steep: 0; longer than 12.5 um in the plane: 9; longest in the plane 22.0 um
+   points between two nodes that the swing moves by more than 1 nm, by the bed label of their vessel (0 nerve fibre, 4 between beds):
+      bed 0:   9038 of   9049 points; largest move 8.60 um
+      bed 1:  13541 of  13557 points; largest move 5.04 um
+      bed 2:  10816 of  10826 points; largest move 2.77 um
+      bed 3:   5148 of   5149 points; largest move 2.49 um
+      bed 4:   8906 of  11245 points; largest move 11.44 um
+   with the two ends of these 25153 vessels exchanged: points of beds 1 to 3 that have no point within 1 nm in the other course: 29495 of 29532; largest distance 9.71 um
+   C7. the chain: 169 nodes (169 found in the graph), 169 vessels of the role of the ring between two of them; bins of 0.5 degrees without a sample of the chain: 44 of 720
+       vessels with the role of the ring that are NOT of the chain: 27 (27 in what is saved); their middles lie 4.1 to 79.4 um outside the declared outline
+       capillaries of bed 1 whose middle lies inside the radius of the chain (less than 1.5 um outside the outline): 0
+
+== c09_fields.sh (C9, C10, C16)
+halo15_eye6001_3mm: 27.5 s, 147930 nodes, 155275 segments, 505 MB; small_h0: 11.1 s, 52455 nodes, 54973 segments, 330 MB; small_h4242: 13.8 s, the same counts
+small field: nodes, segments and layer file byte for byte the same from the two processes
+C9 halo 1.5 mm: 155275 pieces (reference 155275); only in the reference / only with the wider halo / other lumen or label, to the last bit: (0, 0, 0)
+C10 the small field from two processes (PYTHONHASHSEED 0 and 4242): tables row for row: True
+    54973 pieces of the small field, 54973 pieces of the 3 mm field with the middle in what the small one saves; only in the small / only in the large / other lumen or label, to the last bit: (0, 0, 0)
+C16 flow=True: nodes (x, y, depth) and the columns ('a', 'b', 'radius', 'kind', 'bed', 'role', 'unit', 'link') row for row as without flow: True ; pieces with a finite flow: 155275 of 155275
+
+== k06_reference_test.py 6001 (K6)
+R2 nodes 147930 / 147930; nearest partner farther than 1e-9 mm: 0 / 0; a second partner within 1e-9 mm: 0 / 0; the match is one to one: True; second nearest node of the reference: nearest 2.6e-05 mm
+R3 pieces 155275 / 155275; pieces of the reference without a partner: 0; two pieces with one match: 0 / 0
+R4 largest difference of a radius: 0 mm (asked: within 1e-12)
+R5 pieces with another kind / bed / role: {'kind': 0, 'bed': 0, 'role': 0}; units: 215 groups in the reference, 215 pairs (equal means the same groups), pieces with a unit in one only: 0
+R6 layer grid: 191 x of the format's grid over what is saved; equal to the last bit to an x of the reference file: 0; within 1e-9 mm of one: 191
+R6 outline: the reference's avascular_zone_outline_mm has 59 points; the nodes of the pieces of the ring, each where the waviness puts it (outline_mm of 1.3): 240; points of the first within 1e-9 mm of one of the second: 0; nearest 0.45 um, farthest 5.33 um
+R6 crossings: 269 / 269, equal: True
+allowance: pieces of the built box whose middle lies within 1 nm of the border of what is saved: inside 1, outside 0 (rounding to 1 nm brings in: 0)
+
+== c32_crossings_left.py 6001 (C32)
+eye 6001 bed 1: 89633 vessels between two nodes in plan; pairs that cross without a node, middles within 0.02 mm: 0 (0 in what is saved); within 0.05 mm: 0 (0 in what is saved)
+eye 6001 bed 2: 84183 vessels between two nodes in plan; pairs that cross without a node, middles within 0.02 mm: 0 (0 in what is saved); within 0.05 mm: 0 (0 in what is saved)
+eye 6001 bed 3: 83047 vessels between two nodes in plan; pairs that cross without a node, middles within 0.02 mm: 0 (0 in what is saved); within 0.05 mm: 0 (0 in what is saved)

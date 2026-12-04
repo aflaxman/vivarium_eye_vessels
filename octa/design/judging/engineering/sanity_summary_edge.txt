@@ -1,0 +1,208 @@
+## segments
+  mesh    edge_disc1=5394 | edge_fovea0p6=12148 | edge_temporal9=15531 | edge_far13=13661 | edge_tiny0p3=11704
+  units   edge_disc1=36436 | edge_fovea0p6=29548 | edge_temporal9=26857 | edge_far13=20280 | edge_tiny0p3=29386
+  growth  edge_disc1=4973 | edge_fovea0p6=7311 | edge_temporal9=7972 | edge_far13=2873 | edge_tiny0p3=6182
+## bad_numbers
+  mesh    edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  units   edge_disc1=117 | edge_fovea0p6=131 | edge_temporal9=333 | edge_far13=80 | edge_tiny0p3=94
+  growth  edge_disc1=1 | edge_fovea0p6=0 | edge_temporal9=3 | edge_far13=0 | edge_tiny0p3=0
+## zero_len
+  mesh    edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  units   edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  growth  edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+## dup
+  mesh    edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  units   edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  growth  edge_disc1=1 | edge_fovea0p6=0 | edge_temporal9=3 | edge_far13=0 | edge_tiny0p3=0
+## selfloop
+  mesh    edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  units   edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  growth  edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+## longest_piece_um
+  mesh    edge_disc1=96.7 | edge_fovea0p6=72.6 | edge_temporal9=11.9 | edge_far13=11 | edge_tiny0p3=61.1
+  units   edge_disc1=28 | edge_fovea0p6=27.2 | edge_temporal9=25.9 | edge_far13=24.2 | edge_tiny0p3=24.9
+  growth  edge_disc1=166 | edge_fovea0p6=53 | edge_temporal9=186 | edge_far13=50.5 | edge_tiny0p3=72.9
+## lumen_min
+  mesh    edge_disc1=4.2 | edge_fovea0p6=4.2 | edge_temporal9=4.2 | edge_far13=4.2 | edge_tiny0p3=4.2
+  units   edge_disc1=4.43 | edge_fovea0p6=4.43 | edge_temporal9=4.43 | edge_far13=4.43 | edge_tiny0p3=4.43
+  growth  edge_disc1=4.02 | edge_fovea0p6=3.98 | edge_temporal9=3.78 | edge_far13=3.63 | edge_tiny0p3=3.76
+## lumen_med
+  mesh    edge_disc1=6.28 | edge_fovea0p6=6.25 | edge_temporal9=6.32 | edge_far13=6.27 | edge_tiny0p3=6.26
+  units   edge_disc1=6.21 | edge_fovea0p6=6.39 | edge_temporal9=6.17 | edge_far13=6.13 | edge_tiny0p3=6.3
+  growth  edge_disc1=5.84 | edge_fovea0p6=5.85 | edge_temporal9=5.86 | edge_far13=5.53 | edge_tiny0p3=5.79
+## lumen_max
+  mesh    edge_disc1=11 | edge_fovea0p6=11.8 | edge_temporal9=11.5 | edge_far13=11.7 | edge_tiny0p3=11.9
+  units   edge_disc1=10.2 | edge_fovea0p6=14.6 | edge_temporal9=11 | edge_far13=17.2 | edge_tiny0p3=13.1
+  growth  edge_disc1=8.16 | edge_fovea0p6=9.21 | edge_temporal9=8.29 | edge_far13=10.1 | edge_tiny0p3=9.29
+## cap_mm_per_mm2
+  mesh    edge_disc1=0 | edge_fovea0p6=5.38 | edge_temporal9=19.1 | edge_far13=17.1 | edge_tiny0p3=71
+  units   edge_disc1=5.7 | edge_fovea0p6=0.719 | edge_temporal9=22.2 | edge_far13=18.6 | edge_tiny0p3=84.5
+  growth  edge_disc1=0 | edge_fovea0p6=7.22 | edge_temporal9=17.5 | edge_far13=6.8 | edge_tiny0p3=64.4
+## by_bed
+  mesh    edge_disc1=0/0/0/0/0 | edge_fovea0p6=0/5.38/0/0/0 | edge_temporal9=0/9.84/0/9.23/0 | edge_far13=0/8.54/0/8.58/0 | edge_tiny0p3=0/27.6/22.7/19/1.7
+  units   edge_disc1=5.7/0/0/0/0 | edge_fovea0p6=0/0.687/0/0/0.0315 | edge_temporal9=0/8.61/0/13.5/0 | edge_far13=0/6.93/0/11.7/0 | edge_tiny0p3=14.8/22.3/23.5/21.8/2.11
+  growth  edge_disc1=0/0/0/0/0 | edge_fovea0p6=0/6.19/1.03/0/0 | edge_temporal9=0/7.45/0.294/9.78/0 | edge_far13=0/3.27/0/3.53/0 | edge_tiny0p3=7.01/24.1/19.7/13.7/0
+## art_len
+  mesh    edge_disc1=6.66 | edge_fovea0p6=0 | edge_temporal9=4.22 | edge_far13=3.4 | edge_tiny0p3=3.63
+  units   edge_disc1=10.9 | edge_fovea0p6=0 | edge_temporal9=5.27 | edge_far13=4.28 | edge_tiny0p3=4.74
+  growth  edge_disc1=6.95 | edge_fovea0p6=0 | edge_temporal9=6.02 | edge_far13=2.96 | edge_tiny0p3=1.33
+## vein_len
+  mesh    edge_disc1=7.65 | edge_fovea0p6=0 | edge_temporal9=3.76 | edge_far13=2.49 | edge_tiny0p3=8.95
+  units   edge_disc1=10.7 | edge_fovea0p6=0.0628 | edge_temporal9=6.13 | edge_far13=3.5 | edge_tiny0p3=6.6
+  growth  edge_disc1=7.82 | edge_fovea0p6=0 | edge_temporal9=7.69 | edge_far13=1.75 | edge_tiny0p3=5.37
+## nontable_av_share
+  mesh    edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0.0837 | edge_far13=0.0665 | edge_tiny0p3=0.105
+  units   edge_disc1=0.213 | edge_fovea0p6=0.0804 | edge_temporal9=0.167 | edge_far13=0.128 | edge_tiny0p3=0.0763
+  growth  edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0.256 | edge_far13=0.0312 | edge_tiny0p3=0.0405
+## drawn_len_ratio_a
+  mesh    edge_disc1=1 | edge_fovea0p6=0 | edge_temporal9=1 | edge_far13=1 | edge_tiny0p3=1
+  units   edge_disc1=1.0031 | edge_fovea0p6=0 | edge_temporal9=1.0044 | edge_far13=1.0042 | edge_tiny0p3=1
+  growth  edge_disc1=1 | edge_fovea0p6=0 | edge_temporal9=1 | edge_far13=1 | edge_tiny0p3=1
+## drawn_len_ratio_v
+  mesh    edge_disc1=1 | edge_fovea0p6=0 | edge_temporal9=1 | edge_far13=1 | edge_tiny0p3=1
+  units   edge_disc1=1.0086 | edge_fovea0p6=0 | edge_temporal9=0.99816 | edge_far13=0.98922 | edge_tiny0p3=1.0594
+  growth  edge_disc1=1 | edge_fovea0p6=0 | edge_temporal9=1 | edge_far13=1 | edge_tiny0p3=1
+## drawn_off_um
+  mesh    edge_disc1=8.88e-13 | edge_fovea0p6=1.11e-13 | edge_temporal9=1.78e-12 | edge_far13=1.78e-12 | edge_tiny0p3=2.22e-13
+  units   edge_disc1=1.03e-12 | edge_fovea0p6=2.48e-13 | edge_temporal9=2.02e-12 | edge_far13=2.09e-12 | edge_tiny0p3=3.14e-13
+  growth  edge_disc1=8.88e-13 | edge_fovea0p6=1.11e-13 | edge_temporal9=1.78e-12 | edge_far13=1.78e-12 | edge_tiny0p3=2.22e-13
+## drawn_other_radius
+  mesh    edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  units   edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  growth  edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+## cap_both
+  mesh    edge_disc1=0 | edge_fovea0p6=1 | edge_temporal9=1 | edge_far13=1 | edge_tiny0p3=1
+  units   edge_disc1=1 | edge_fovea0p6=1 | edge_temporal9=1 | edge_far13=1 | edge_tiny0p3=1
+  growth  edge_disc1=0 | edge_fovea0p6=1 | edge_temporal9=1 | edge_far13=0 | edge_tiny0p3=1
+## cap_one
+  mesh    edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  units   edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  growth  edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0.481 | edge_tiny0p3=0
+## cap_none
+  mesh    edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  units   edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  growth  edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0.519 | edge_tiny0p3=0
+## seg_none
+  mesh    edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  units   edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  growth  edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=508 | edge_tiny0p3=0
+## seg_one
+  mesh    edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  units   edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  growth  edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=457 | edge_tiny0p3=0
+## blind_in_field
+  mesh    edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  units   edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  growth  edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+## blind_inside
+  mesh    edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  units   edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  growth  edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+## blind_any_inside
+  mesh    edge_disc1=12 | edge_fovea0p6=0 | edge_temporal9=6 | edge_far13=1 | edge_tiny0p3=0
+  units   edge_disc1=11 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  growth  edge_disc1=12 | edge_fovea0p6=0 | edge_temporal9=3 | edge_far13=2 | edge_tiny0p3=0
+## zone_area
+  mesh    edge_disc1=0.343 | edge_fovea0p6=0.343 | edge_temporal9=0.343 | edge_far13=0.343 | edge_tiny0p3=0.343
+  units   edge_disc1=0.504 | edge_fovea0p6=0.504 | edge_temporal9=0.504 | edge_far13=0.504 | edge_tiny0p3=0.504
+  growth  edge_disc1=0.341 | edge_fovea0p6=0.341 | edge_temporal9=0.341 | edge_far13=0.341 | edge_tiny0p3=0.341
+## zone_nodes_inside
+  mesh    edge_disc1=0 | edge_fovea0p6=235 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  units   edge_disc1=0 | edge_fovea0p6=152 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=4
+  growth  edge_disc1=0 | edge_fovea0p6=96 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+## zone_deepest_um
+  mesh    edge_disc1=-3.72e+03 | edge_fovea0p6=42.7 | edge_temporal9=-7.49e+03 | edge_far13=-1.17e+04 | edge_tiny0p3=-324
+  units   edge_disc1=-3.24e+03 | edge_fovea0p6=27.9 | edge_temporal9=-7.02e+03 | edge_far13=-1.12e+04 | edge_tiny0p3=4.91
+  growth  edge_disc1=-3.7e+03 | edge_fovea0p6=28.2 | edge_temporal9=-7.53e+03 | edge_far13=-1.16e+04 | edge_tiny0p3=-344
+## zone_by_kind
+  mesh    edge_disc1={"1": 0, "2": 0, "3": 0} | edge_fovea0p6={"1": 0, "2": 2, "3": 258} | edge_temporal9={"1": 0, "2": 0, "3": 0} | edge_far13={"1": 0, "2": 0, "3": 0} | edge_tiny0p3={"1": 0, "2": 0, "3": 0}
+  units   edge_disc1={"1": 0, "2": 0, "3": 0} | edge_fovea0p6={"1": 0, "2": 2, "3": 203} | edge_temporal9={"1": 0, "2": 0, "3": 0} | edge_far13={"1": 0, "2": 0, "3": 0} | edge_tiny0p3={"1": 0, "2": 0, "3": 6}
+  growth  edge_disc1={"1": 0, "2": 0, "3": 0} | edge_fovea0p6={"1": 2, "2": 0, "3": 122} | edge_temporal9={"1": 0, "2": 0, "3": 0} | edge_far13={"1": 0, "2": 0, "3": 0} | edge_tiny0p3={"1": 0, "2": 0, "3": 0}
+## ring_gap_um
+  mesh    edge_disc1={} | edge_fovea0p6={"median": -14, "largest": 36, "smallest": -43} | edge_temporal9={} | edge_far13={} | edge_tiny0p3={"median": null, "largest": null, "smallest": 324}
+  units   edge_disc1={} | edge_fovea0p6={"median": -7, "largest": 3, "smallest": -28} | edge_temporal9={} | edge_far13={} | edge_tiny0p3={"median": null, "largest": null, "smallest": -5}
+  growth  edge_disc1={} | edge_fovea0p6={"median": -6, "largest": 15, "smallest": -28} | edge_temporal9={} | edge_far13={} | edge_tiny0p3={"median": null, "largest": null, "smallest": 344}
+## engine_zone
+  mesh    edge_disc1={"drawn": 0, "other_arteries_veins": 0, "capillary": 0} | edge_fovea0p6={"drawn": 5, "other_arteries_veins": 118, "capillary": 2639} | edge_temporal9={"drawn": 0, "other_arteries_veins": 0, "capillary": 0} | edge_far13={"drawn": 0, "other_arteries_veins": 0, "capillary": 0} | edge_tiny0p3={"drawn": 0, "other_arteries_veins": 0, "capillary": 0}
+  units   edge_disc1={"drawn": 0, "other_arteries_veins": 0, "capillary": 0} | edge_fovea0p6={"drawn": 27, "other_arteries_veins": 120, "capillary": 2031} | edge_temporal9={"drawn": 0, "other_arteries_veins": 0, "capillary": 0} | edge_far13={"drawn": 0, "other_arteries_veins": 0, "capillary": 0} | edge_tiny0p3={"drawn": 0, "other_arteries_veins": 35, "capillary": 282}
+  growth  edge_disc1={"drawn": 0, "other_arteries_veins": 0, "capillary": 0} | edge_fovea0p6={"drawn": 5, "other_arteries_veins": 91, "capillary": 2182} | edge_temporal9={"drawn": 0, "other_arteries_veins": 0, "capillary": 0} | edge_far13={"drawn": 0, "other_arteries_veins": 0, "capillary": 0} | edge_tiny0p3={"drawn": 0, "other_arteries_veins": 0, "capillary": 0}
+## above_ilm
+  mesh    edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  units   edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=23 | edge_tiny0p3=0
+  growth  edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+## depth_max_um
+  mesh    edge_disc1=307 | edge_fovea0p6=160 | edge_temporal9=79.9 | edge_far13=74.9 | edge_tiny0p3=172
+  units   edge_disc1=376 | edge_fovea0p6=166 | edge_temporal9=73.2 | edge_far13=59.7 | edge_tiny0p3=167
+  growth  edge_disc1=325 | edge_fovea0p6=172 | edge_temporal9=142 | edge_far13=126 | edge_tiny0p3=167
+## bed_depth_med
+  mesh    edge_disc1=38.6/101/122/141/114 | edge_fovea0p6=-/41.6/86.8/129/55.2 | edge_temporal9=-/18.1/-/73.9/- | edge_far13=-/19.9/-/70.1/- | edge_tiny0p3=19.7/77/124/165/92.7
+  units   edge_disc1=97.1/143/170/207/184 | edge_fovea0p6=13/48.4/97.1/139/89.7 | edge_temporal9=-/9.95/-/53/- | edge_far13=-/9.87/-/52.2/- | edge_tiny0p3=23.2/70.3/118/151/125
+  growth  edge_disc1=77.7/132/170/183/- | edge_fovea0p6=-/42.9/82.3/115/- | edge_temporal9=-/15.8/53.3/66.7/- | edge_far13=-/22.5/-/74.4/- | edge_tiny0p3=16.8/72.1/112/149/-
+## crossings
+  mesh    edge_disc1=36 | edge_fovea0p6=0 | edge_temporal9=8 | edge_far13=1 | edge_tiny0p3=0
+  units   edge_disc1=37 | edge_fovea0p6=0 | edge_temporal9=8 | edge_far13=2 | edge_tiny0p3=0
+  growth  edge_disc1=36 | edge_fovea0p6=0 | edge_temporal9=8 | edge_far13=1 | edge_tiny0p3=0
+## cross15
+  mesh    edge_disc1=7 | edge_fovea0p6=None | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  units   edge_disc1=7 | edge_fovea0p6=None | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  growth  edge_disc1=7 | edge_fovea0p6=None | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+## a_on_top
+  mesh    edge_disc1=0.833 | edge_fovea0p6=- | edge_temporal9=0.875 | edge_far13=0 | edge_tiny0p3=-
+  units   edge_disc1=0.432 | edge_fovea0p6=- | edge_temporal9=0.375 | edge_far13=0 | edge_tiny0p3=-
+  growth  edge_disc1=0.667 | edge_fovea0p6=- | edge_temporal9=0.625 | edge_far13=1 | edge_tiny0p3=-
+## overlap
+  mesh    edge_disc1=3 | edge_fovea0p6=None | edge_temporal9=3 | edge_far13=1 | edge_tiny0p3=0
+  units   edge_disc1=0 | edge_fovea0p6=None | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  growth  edge_disc1=13 | edge_fovea0p6=None | edge_temporal9=3 | edge_far13=1 | edge_tiny0p3=0
+## overlap15
+  mesh    edge_disc1=0 | edge_fovea0p6=None | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  units   edge_disc1=0 | edge_fovea0p6=None | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  growth  edge_disc1=3 | edge_fovea0p6=None | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+## min_gap_um
+  mesh    edge_disc1=-7.87 | edge_fovea0p6=- | edge_temporal9=-11.6 | edge_far13=-20 | edge_tiny0p3=-
+  units   edge_disc1=2 | edge_fovea0p6=- | edge_temporal9=2 | edge_far13=2 | edge_tiny0p3=-
+  growth  edge_disc1=-64.8 | edge_fovea0p6=- | edge_temporal9=-7.59 | edge_far13=-2.21 | edge_tiny0p3=-
+## deepest_cross_um
+  mesh    edge_disc1=345 | edge_fovea0p6=- | edge_temporal9=71.6 | edge_far13=38.6 | edge_tiny0p3=-
+  units   edge_disc1=337 | edge_fovea0p6=- | edge_temporal9=68.7 | edge_far13=53 | edge_tiny0p3=-
+  growth  edge_disc1=279 | edge_fovea0p6=- | edge_temporal9=76.8 | edge_far13=50.2 | edge_tiny0p3=-
+## no_flow_share
+  mesh    edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  units   edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  growth  edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0.439 | edge_tiny0p3=0
+## zero_flow_share
+  mesh    edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0 | edge_tiny0p3=0
+  units   edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0.00494 | edge_far13=0.0152 | edge_tiny0p3=0
+  growth  edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=0.0323 | edge_tiny0p3=0
+## unbalanced
+  mesh    edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=7 | edge_far13=0 | edge_tiny0p3=0
+  units   edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=3 | edge_tiny0p3=0
+  growth  edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0 | edge_far13=35 | edge_tiny0p3=0
+## junctions
+  mesh    edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=3534 | edge_far13=3081 | edge_tiny0p3=0
+  units   edge_disc1=15 | edge_fovea0p6=0 | edge_temporal9=3195 | edge_far13=2352 | edge_tiny0p3=0
+  growth  edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=1534 | edge_far13=238 | edge_tiny0p3=0
+## imbalance_max
+  mesh    edge_disc1=- | edge_fovea0p6=- | edge_temporal9=2 | edge_far13=3.18e-11 | edge_tiny0p3=-
+  units   edge_disc1=0 | edge_fovea0p6=- | edge_temporal9=6.95e-12 | edge_far13=2 | edge_tiny0p3=-
+  growth  edge_disc1=- | edge_fovea0p6=- | edge_temporal9=1.45e-12 | edge_far13=2 | edge_tiny0p3=-
+## rbc_speed
+  mesh    edge_disc1=- | edge_fovea0p6=- | edge_temporal9=2.27 | edge_far13=1.97 | edge_tiny0p3=-
+  units   edge_disc1=- | edge_fovea0p6=- | edge_temporal9=0.781 | edge_far13=0.655 | edge_tiny0p3=-
+  growth  edge_disc1=- | edge_fovea0p6=- | edge_temporal9=0.707 | edge_far13=0.65 | edge_tiny0p3=-
+## rbc_cv
+  mesh    edge_disc1=- | edge_fovea0p6=- | edge_temporal9=0.948 | edge_far13=1.31 | edge_tiny0p3=-
+  units   edge_disc1=- | edge_fovea0p6=- | edge_temporal9=0.813 | edge_far13=1.13 | edge_tiny0p3=-
+  growth  edge_disc1=- | edge_fovea0p6=- | edge_temporal9=1.23 | edge_far13=3.99 | edge_tiny0p3=-
+## flow_pl
+  mesh    edge_disc1=- | edge_fovea0p6=- | edge_temporal9=38.8 | edge_far13=29.8 | edge_tiny0p3=-
+  units   edge_disc1=- | edge_fovea0p6=- | edge_temporal9=14.9 | edge_far13=11.2 | edge_tiny0p3=-
+  growth  edge_disc1=- | edge_fovea0p6=- | edge_temporal9=11.9 | edge_far13=10.9 | edge_tiny0p3=-
+## slow_share
+  mesh    edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0.00942 | edge_far13=0.0926 | edge_tiny0p3=0
+  units   edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0.0447 | edge_far13=0.0728 | edge_tiny0p3=0
+  growth  edge_disc1=0 | edge_fovea0p6=0 | edge_temporal9=0.139 | edge_far13=0.918 | edge_tiny0p3=0
+## pressure
+  mesh    edge_disc1={"min": 17.0, "median": 135.6, "max": 873.6} | edge_fovea0p6={"min": 24.4, "median": 80.4, "max": 135.6} | edge_temporal9={"min": 34.0, "median": 85.0, "max": 241.8} | edge_far13={"min": 25.9, "median": 93.3, "max": 531.5} | edge_tiny0p3={"min": 22.5, "median": 59.6, "max": 101.0}
+  units   edge_disc1={"min": 0.0, "median": 9.1, "max": 215.3} | edge_fovea0p6={"min": 0.0, "median": 16.7, "max": 45.7} | edge_temporal9={"min": 0.0, "median": 14.9, "max": 118.3} | edge_far13={"min": 0.0, "median": 13.9, "max": 125.5} | edge_tiny0p3={"min": 0.0, "median": 14.9, "max": 43.7}
+  growth  edge_disc1={"min": 18.0, "median": 28.1, "max": 62.0} | edge_fovea0p6={"min": 25.2, "median": 40.5, "max": 60.9} | edge_temporal9={"min": 15.5, "median": 45.1, "max": 92.3} | edge_far13={"min": 24.1, "median": 24.1, "max": 15309.1} | edge_tiny0p3={"min": 23.3, "median": 35.3, "max": 59.1}

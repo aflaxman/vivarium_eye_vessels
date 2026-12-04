@@ -1,0 +1,5 @@
+{'sample': 'e6001_a0', 'svc picture': True, 'svc all': True, 'svc thick': True, 'svc thin': True, 'svc large': True, 'dvc picture': True, 'dvc thin': True} peak 404 MB
+{'sample': 'e6001_a1', 'svc picture': True, 'svc all': True, 'svc thick': True, 'svc thin': True, 'svc large': True, 'dvc picture': True, 'dvc thin': True} peak 405 MB
+{'sample': 'e6001_a2', 'svc picture': True, 'svc all': True, 'svc thick': True, 'svc thin': True, 'svc large': True, 'dvc picture': True, 'dvc thin': True} peak 406 MB
+{'sample': 'e6001_a3', 'svc picture': True, 'svc all': True, 'svc thick': True, 'svc thin': True, 'svc large': True, 'dvc picture': True, 'dvc thin': True} peak 407 MB
+export trees eye 6001: every picture and label identical to the stored files: True (6 s)

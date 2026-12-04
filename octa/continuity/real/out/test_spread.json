@@ -1,0 +1,226 @@
+[
+ {
+  "test": "spread, lines of different levels: SD between lines",
+  "measured": 0.11296360847602065,
+  "expected": 0.11296360577545521,
+  "tolerance": 0.008,
+  "unit": "W",
+  "pass": true
+ },
+ {
+  "test": "spread, lines of different levels: SD along a line, slow",
+  "measured": 1.622735803388385e-16,
+  "expected": 0.0,
+  "tolerance": 0.006,
+  "unit": "W",
+  "pass": true
+ },
+ {
+  "test": "spread, lines of different levels: SD from pixel to pixel",
+  "measured": 9.01328057618654e-17,
+  "expected": 0.0,
+  "tolerance": 0.004,
+  "unit": "W",
+  "pass": true
+ },
+ {
+  "test": "spread, lines of different levels: mean brightness of the lines",
+  "measured": 0.5358334432435911,
+  "expected": 0.5358334304336849,
+  "tolerance": 0.01,
+  "unit": "W",
+  "pass": true
+ },
+ {
+  "test": "spread, lines of different levels: median of the line means",
+  "measured": 0.5358334432435911,
+  "expected": 0.5358334304336848,
+  "tolerance": 0.012,
+  "unit": "W",
+  "pass": true
+ },
+ {
+  "test": "spread, lines of different levels: share of the length in lines of 0.4 to 0.5 W",
+  "measured": 0.18181818181818182,
+  "expected": 0.18181818181818182,
+  "tolerance": 0.02,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "spread, a wave of 600 um along every line: SD along a line, slow",
+  "measured": 0.10926536330321823,
+  "expected": 0.10926536056587284,
+  "tolerance": 0.008,
+  "unit": "W",
+  "pass": true
+ },
+ {
+  "test": "spread, a wave along every line: SD between lines",
+  "measured": 0.004749481245462058,
+  "expected": 0.004749481126476738,
+  "tolerance": 0.008,
+  "unit": "W",
+  "pass": true
+ },
+ {
+  "test": "spread, a wave along every line: SD from pixel to pixel (what of the wave the running mean leaves)",
+  "measured": 0.004103168735487383,
+  "note": true,
+  "unit": "W"
+ },
+ {
+  "test": "spread, a wave along every line: the slow part above the leak of the fast part",
+  "measured": 0.10837952903949255,
+  "expected": 0.10926536056587284,
+  "tolerance": 0.01,
+  "unit": "W",
+  "pass": true
+ },
+ {
+  "test": "spread, white beading (CV 0.3): SD from pixel to pixel",
+  "measured": 0.12037561141385705,
+  "expected": 0.12041784983966648,
+  "tolerance": 0.006,
+  "unit": "W",
+  "pass": true
+ },
+ {
+  "test": "spread, white beading: SD 'slow' that is leak of the beading",
+  "measured": 0.05302623892775708,
+  "note": true,
+  "unit": "W"
+ },
+ {
+  "test": "spread, white beading: that leak over the SD from pixel to pixel",
+  "measured": 0.440506497162871,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "spread, white beading: the leak as the measure works it out from the lag-one correlation",
+  "measured": 0.06101222183521478,
+  "note": true,
+  "unit": "W"
+ },
+ {
+  "test": "spread, white beading: the slow part above the leak is small",
+  "measured": 0.0,
+  "expected": 0.0,
+  "tolerance": 0.012,
+  "unit": "W",
+  "pass": true
+ },
+ {
+  "test": "spread, white beading: SD between lines is small",
+  "measured": 0.006830687061515327,
+  "expected": 0.0,
+  "tolerance": 0.012,
+  "unit": "W",
+  "pass": true
+ },
+ {
+  "test": "spread, all three together: SD between lines",
+  "measured": 0.11620978364665303,
+  "expected": 0.11619650114071131,
+  "tolerance": 0.012,
+  "unit": "W",
+  "pass": true
+ },
+ {
+  "test": "spread, all three together: SD along a line, slow",
+  "measured": 0.12675837222430447,
+  "expected": 0.12669212145801367,
+  "tolerance": 0.012,
+  "unit": "W",
+  "pass": true
+ },
+ {
+  "test": "spread, all three together: SD from pixel to pixel",
+  "measured": 0.12766611994911406,
+  "expected": 0.12773288057072898,
+  "tolerance": 0.008,
+  "unit": "W",
+  "pass": true
+ },
+ {
+  "test": "spread, all three together: the slow part above the leak is the wave's",
+  "measured": 0.10911326334550395,
+  "expected": 0.11163264511106669,
+  "tolerance": 0.015,
+  "unit": "W",
+  "pass": true
+ },
+ {
+  "test": "leak of a series with correlation 0.0 at one pixel: variance of its running mean",
+  "measured": 0.1111111111111111,
+  "expected": 0.11132038522786847,
+  "tolerance": 0.01,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "the same: variance of the series less its running mean",
+  "measured": 0.8888888888888888,
+  "expected": 0.8880449052867527,
+  "tolerance": 0.012,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "the same: the correlation found again from the residual's",
+  "measured": 0.0,
+  "expected": 0.0,
+  "tolerance": 0.02,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "leak of a series with correlation 0.3 at one pixel: variance of its running mean",
+  "measured": 0.19123234592592592,
+  "expected": 0.1921869513604734,
+  "tolerance": 0.01,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "the same: variance of the series less its running mean",
+  "measured": 0.7800767903703705,
+  "expected": 0.7788771719025922,
+  "tolerance": 0.012,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "the same: the correlation found again from the residual's",
+  "measured": 0.30095187412987334,
+  "expected": 0.3,
+  "tolerance": 0.02,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "leak of a series with correlation 0.6 at one pixel: variance of its running mean",
+  "measured": 0.35278497185185187,
+  "expected": 0.3578899844719629,
+  "tolerance": 0.01,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "the same: variance of the series less its running mean",
+  "measured": 0.5502960829629631,
+  "expected": 0.5531737530997287,
+  "tolerance": 0.012,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "the same: the correlation found again from the residual's",
+  "measured": 0.6023137963023372,
+  "expected": 0.6,
+  "tolerance": 0.02,
+  "unit": "",
+  "pass": true
+ }
+]

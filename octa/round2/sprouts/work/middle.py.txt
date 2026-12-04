@@ -1,0 +1,463 @@
+    bed_nodes: dict[str, dict[str, np.ndarray]] = {}
+    grow_stats: dict[str, dict] = {}
+    roles = dict(ARTERY=ARTERY, VEIN=VEIN, CAPILLARY=CAPILLARY, MESH=MESH, A1=A1, V1=V1, RING=RING, BORDER=BORDER)
+    step = dict(SP.GROW, **p["grow"]["all"])["step"]
+    tissue = H.seed_key(seed)
+
+    def lumen_at(px, py, salt):
+        """Radius of a capillary that is named by the 1 um cell of a place."""
+        ci, cj = H.cell_names(px, py)
+        return 0.5 * lumen * np.clip(np.exp(p["lumen_sd"] * H.hash_normal(tissue, H.STREAMS["lumen"], ci, cj, salt)), 0.62, 1.45)
+
+    class Specials:
+        """Where the units of the eye meet a bed: points where arterioles enter it ("source") and
+        venules leave it ("drain"), the vessels of a unit between such points, and the sprouts
+        that leave them."""
+
+        def __init__(self) -> None:
+            self.xy: list[np.ndarray] = []
+            self.ident: list[int] = []
+            self.what: list[int] = []
+            self.port: list[bool] = []
+            self.capture: list[bool] = []
+            self.links: list[tuple] = []
+            self.sprouts: list[tuple] = []  # (point, angle, free steps, steps as a vessel of its unit, which vessel, number at the point)
+            self.arm_attrs: list[tuple] = []  # (radius, kind, role, unit)
+            self.numbers: dict[int, int] = {}
+
+        def add(self, point, what, limit=0, ident=-1, port=False) -> int:
+            self.xy.append(np.asarray(point, float))
+            self.ident.append(int(ident))
+            self.what.append(dict(drain=1, source=2)[what])
+            self.port.append(bool(port))
+            self.capture.append(True)
+            return len(self.xy) - 1
+
+        def link(self, a, b, radius, kind, bed, role, unit, before=-1, after=-1) -> None:
+            self.links.append((a, b, radius, kind, bed, role, unit, before, after))
+
+        def sprout(self, row, angle, free=0, arm_steps=0, attr=-1) -> None:
+            number = self.numbers.get(row, 0)
+            self.numbers[row] = number + 1
+            self.sprouts.append((row, float(angle), int(free), int(arm_steps), int(attr), number))
+
+        def arms(self, origin_index, what, count, length, limit, radius, kind, bed, role, unit, salt, avoid=None):
+            """Short vessels of a unit that leave a point into its bed: sprouts whose first steps
+            (``length``) are that vessel."""
+            origin = self.xy[origin_index]
+            ci, cj = H.cell_names(origin[0], origin[1])
+            phase = 2 * np.pi * float(H.hash01(tissue, H.STREAMS["place"], ci, cj, int(salt)))
+            if avoid is not None:  # the first arm points away from this place
+                phase = float(np.arctan2(origin[1] - avoid[1], origin[0] - avoid[0]))
+            self.arm_attrs.append((float(radius), int(kind), int(role), int(unit)))
+            attr = len(self.arm_attrs) - 1
+            for k in range(count):
+                angle = phase + 2 * np.pi * k / count + 0.5 * (float(H.hash01(tissue, H.STREAMS["place"], ci, cj, int(salt), k + 1)) - 0.5)
+                self.sprout(origin_index, angle, 0, max(1, int(round(length / step))), attr)
+
+    def polar(polygon):
+        """A closed line round the fovea as radius against angle."""
+        angle = np.arctan2(polygon[:, 1], polygon[:, 0])
+        order = np.argsort(angle)
+        a_, r_ = angle[order], np.hypot(polygon[order, 0], polygon[order, 1])
+        return np.r_[a_[-1] - 2 * np.pi, a_, a_[0] + 2 * np.pi], np.r_[r_[-1], r_, r_[0]]
+
+    def edge_barrier(px, py, line, band, shift):
+        """Margin before an inner edge of a bed: depth 1 lies ``(1 - shift) * band`` inside the line."""
+        r = np.hypot(px, py)
+        limit = np.interp(np.arctan2(py, px), line[0], line[1])
+        safe = np.maximum(r, 1e-9)
+        return (limit + shift * band - r) / band, px / safe, py / safe
+
+    def disc_barrier(px, py, band):
+        d = np.hypot(px - disc[0], py - disc[1])
+        safe = np.maximum(d, 1e-9)
+        return (0.98 * eye["disc_radius"] + band - d) / band, (px - disc[0]) / safe, (py - disc[1]) / safe
+
+    def deepest(*parts):
+        depth, ox, oy = parts[0]
+        for d2, nx_, ny_ in parts[1:]:
+            use = d2 > depth
+            depth, ox, oy = np.where(use, d2, depth), np.where(use, nx_, ox), np.where(use, ny_, oy)
+        return np.maximum(depth, 0.0), ox, oy
+
+    axis_noise = H.Noise(tissue, H.STREAMS["axis"], tuple(p["axis_lengths"]), components=3)
+    patch_noise = H.Noise(tissue, H.STREAMS["density_noise"], tuple(p["density_lengths"]), components=3)
+
+    def noise_axis(px, py, component, weight):
+        angle = np.pi * axis_noise(px, py, component)
+        return np.cos(angle), np.sin(angle), np.full(np.shape(px), float(weight))
+
+    def radial_axis(px, py, line, weight):
+        r = np.maximum(np.hypot(px, py), 1e-9)
+        lo_, hi_ = p["axis_radial_reach"]
+        limit = np.interp(np.arctan2(py, px), line[0], line[1])
+        return px / r, py / r, weight * (1.0 - _smoothstep((r - limit - lo_) / (hi_ - lo_)))
+
+    def patch(px, py, component):
+        """Density is a little uneven over the field (waves of a quarter to two thirds of a millimetre)."""
+        return np.exp(p["density_noise"] * np.clip(patch_noise(px, py, component), -2.0, 2.0))
+
+    # tangent of every drawn vessel at its nodes (it points towards the root)
+    tan_x, tan_y = np.zeros(tree_nodes), np.zeros(tree_nodes)
+    if len(a):
+        ddx, ddy = tx[b] - tx[a], ty[b] - ty[a]
+        norm = np.maximum(np.hypot(ddx, ddy), 1e-12)
+        for ends in (a, b):
+            np.add.at(tan_x, ends, ddx / norm)
+            np.add.at(tan_y, ends, ddy / norm)
+        norm = np.maximum(np.hypot(tan_x, tan_y), 1e-12)
+        tan_x, tan_y = tan_x / norm, tan_y / norm
+
+    def twig_places(u, reach):
+        return [n for n, s in zip(u["twig"], u["along"]) if s <= reach]
+
+    # ---------------------------------------------------------------- superficial bed
+    def svp_density(px, py):
+        return _piecewise(np.hypot(px, py), p["svp_fall"]) ** 2 * rise(px, py, "svp", 0.0)
+
+    def svp_length(px, py):
+        return (p["length"]["svp"] * density_eye * eye["density_bed"][SUPERFICIAL] * _piecewise(np.hypot(px, py), p["svp_fall"])
+                * rise(px, py, "svp", 0.0) ** p["rise_power"] * patch(px, py, 0))
+
+    svp_base = p["points"]["svp"] * density_eye * eye["density_bed"][SUPERFICIAL]
+    for u in feeding:
+        u["svp_places"] = twig_places(u, p["twig_reach"]) if "S" in u["pattern"] else []
+    for u in draining:
+        u["svp_places"] = twig_places(u, p["twig_reach"]) if "S" in u["pattern"] else []
+
+    # a place where blood enters and a place where it leaves are kept apart
+    def spread(givers, takers):
+        nodes = np.array([n for u in takers for n in u["svp_places"]], np.int64)
+        if len(nodes) == 0:
+            return
+        tree = cKDTree(np.column_stack([x[nodes], y[nodes]]))
+        for u in givers:
+            keep = [n for n in u["svp_places"] if tree.query([x[n], y[n]])[0] > p["apart"]]
+            u["svp_places"] = keep if keep else u["svp_places"][-1:]
+
+    spread(feeding, draining)
+    spread(draining, feeding)
+    # capillaries leave a twig no closer together than the points of the bed lie there
+    for u in units:
+        places = u["svp_places"]
+        if len(places) > 1:
+            gap_ = 0.8 / np.sqrt(max(svp_base * float(svp_density(np.array([u["x"]]), np.array([u["y"]]))[0]), 1.0))
+            kept = [places[0]]
+            for n_ in places[1:]:
+                if np.hypot(x[n_] - x[kept[-1]], y[n_] - y[kept[-1]]) >= gap_:
+                    kept.append(n_)
+            u["svp_places"] = kept
+    svp_sources = np.unique(np.array([n for u in feeding for n in u["svp_places"]], np.int64))
+    svp_drain_nodes = np.unique(np.array([n for u in draining for n in u["svp_places"]], np.int64))
+    # A large vessel near the disc rides high in a thick fibre layer and the superficial sheet passes
+    # far beneath it: there it leaves no gap in the sheet. ``below`` is how far the sheet lies under
+    # the lower wall of each drawn vessel.
+    below = depth_svp(tx, ty) - (t_depth + t_radius)
+    near_sheet = np.clip(1.0 - (below - 0.03) / 0.04, 0.0, 1.0)  # 1 within 30 um, 0 beyond 70 um
+    # how far from its axis a drawn vessel keeps the sprouts of the superficial bed: an artery by its
+    # capillary-free zone, a vein by a narrow strip
+    band_v = p["vessel_band"]
+    zone_all = np.zeros(tree_nodes)
+    zone_all[art] = (t_radius[art] + free_zone(t_diam_um[art], eye, p)) * near_sheet[art]
+    wide_vein = t_diam_um[ven] >= p["vein_strip_from_um"]
+    zone_all[ven] = (t_radius[ven] + 1e-3 * np.where(wide_vein, p["vein_clearance_um"], p["thin_clearance_um"])) * near_sheet[ven]
+    ven_xy = np.column_stack([tx[ven], ty[ven]])
+    ring_line = polar(ring) if fovea_near else None
+
+    def vessel_barrier(q, members, tree_, xy_):
+        d, j = tree_.query(q, distance_upper_bound=0.2)
+        ok = np.isfinite(d)
+        jj = np.minimum(j, len(members) - 1)
+        zone = zone_all[members[jj]]
+        safe = np.maximum(np.where(ok, d, 1.0), 1e-9)
+        return np.where(ok & (zone > 0), (zone + band_v - safe) / band_v, 0.0), (q[:, 0] - xy_[jj, 0]) / safe, (q[:, 1] - xy_[jj, 1]) / safe
+
+    def svp_barrier(px, py):
+        px, py = np.asarray(px, float), np.asarray(py, float)
+        q = np.column_stack([px, py])
+        parts = [disc_barrier(px, py, band_v)]
+        if len(art):
+            parts.append(vessel_barrier(q, art, art_tree, art_xy))
+        if len(ven):
+            parts.append(vessel_barrier(q, ven, ven_tree, ven_xy))
+        if ring_line is not None:
+            parts.append(edge_barrier(px, py, ring_line, p["ring_band"], p["ring_shift"]))
+        return deepest(*parts)
+
+    def svp_axis_raw(px, py):
+        """Across the gap from the artery to the vein beside it; towards the fovea near the zone."""
+        q = np.column_stack([px, py])
+        parts = [noise_axis(px, py, 0, p["axis_noise"]["svp"])]
+        if len(art) and len(ven):
+            da, ja = art_tree.query(q, distance_upper_bound=p["axis_av_reach"])
+            dv, jv = ven_tree.query(q, distance_upper_bound=p["axis_av_reach"])
+            ok = np.isfinite(da) & np.isfinite(dv)
+            ja, jv = np.minimum(ja, len(art) - 1), np.minimum(jv, len(ven) - 1)
+            da, dv = np.maximum(np.where(ok, da, 1.0), 1e-9), np.maximum(np.where(ok, dv, 1.0), 1e-9)
+            gx = (px - art_xy[ja, 0]) / da - (px - ven_xy[jv, 0]) / dv
+            gy = (py - art_xy[ja, 1]) / da - (py - ven_xy[jv, 1]) / dv
+            g_ = np.maximum(np.hypot(gx, gy), 1e-9)
+            parts.append((gx / g_, gy / g_, np.where(ok, 0.5 * g_, 0.0) * p["axis_av"]))
+        if ring_line is not None:
+            parts.append(radial_axis(px, py, ring_line, p["axis_radial"]["svp"]))
+        return blend_axes(parts)
+
+    svp_axis = LatticeField(pad_box, p["axis_pitch"], svp_axis_raw)
+
+    def place_sprouts(special, row, node, count):
+        """Capillaries leave a place on a twig to both sides, at its tip forward."""
+        base = np.arctan2(tan_y[node], tan_x[node])
+        ci, cj = H.cell_names(tx[node], ty[node])
+        free = int(np.ceil((zone_all[node] + band_v) / step)) + 2
+        at_tip = is_tip_node[node]
+        for k in range(count):
+            u01 = float(H.hash01(tissue, H.STREAMS["place"], ci, cj, 20 + k))
+            sign = 1.0 if (k % 2 == 0) == (float(H.hash01(tissue, H.STREAMS["place"], ci, cj, 19)) < 0.5) else -1.0
+            if at_tip:
+                angle = base + np.pi + sign * np.deg2rad(25.0 + 30.0 * u01)
+            else:
+                angle = base + sign * np.deg2rad(75.0 + 30.0 * u01)
+            special.sprout(row, angle, free)
+
+    is_tip_node = np.zeros(tree_nodes, bool)
+    tips_here = originals[plan["children"][originals] == 0]
+    is_tip_node[gid[tips_here]] = True
+    svp_special = Specials()
+    for n_ in svp_drain_nodes:
+        row = svp_special.add((x[n_], y[n_]), "drain", p["branches"]["svp_drain"], gid[n_], port=True)
+        place_sprouts(svp_special, row, gid[n_], p["branches"]["svp_drain"])
+    for n_ in svp_sources:
+        row = svp_special.add((x[n_], y[n_]), "source", p["branches"]["svp_feed"], gid[n_], port=True)
+        place_sprouts(svp_special, row, gid[n_], p["branches"]["svp_feed"])
+    # Where no draining twig is within reach, capillaries enter a larger vein beside them directly:
+    # places along such veins, named by the lattice cell that holds them.
+    in_sheet = below < 0.005  # the lumen of the vessel reaches the sheet
+    big_ven = big_ven[in_sheet[big_ven]]
+    ci, cj = H.cell_names(tx[big_ven], ty[big_ven])
+    spare = big_ven[H.hash01(tissue, H.STREAMS["place"], ci, cj, 15) < p["spare_drains"][0] * np.sqrt(svp_density(tx[big_ven], ty[big_ven]))]
+    for node in spare:
+        row = svp_special.add((tx[node], ty[node]), "drain", 1, node, port=True)
+        place_sprouts(svp_special, row, node, 1)
+
+    centre_face = (0.0, 0.0) if fovea_near and abs(cx) < half and abs(cy) < half else None
+    grow_box = pad_box
+    grow_bed(key=tissue, net=net, name="svp", label=SUPERFICIAL, box=grow_box, length_fn=svp_length, depth_fn=depth_svp, barrier=svp_barrier,
+             axis=svp_axis, special=svp_special, p=p, lumen=lumen, roles=roles, centre=centre_face, stats=grow_stats, out=bed_nodes)
+
+    # ---------------------------------------------------------------- intermediate and deep bed
+    def off(u, salt, reach=0.014):
+        ci_, cj_ = H.cell_names(u["x"], u["y"])
+        ang = 2 * np.pi * float(H.hash01(tissue, H.STREAMS["place"], ci_, cj_, 30 + int(salt)))
+        return np.array([u["x"] + reach * np.cos(ang), u["y"] + reach * np.sin(ang)])
+
+    def exists(point, edge, extra):
+        if np.hypot(point[0] - disc[0], point[1] - disc[1]) < 1.03 * eye["disc_radius"]:
+            return False
+        return not (fovea_near and _inside(np.asarray(point)[None, :], edge, extra)[0])
+
+    def has_icp(point):
+        return exists(point, icp_edge, 0.02) and icp_density(point[0], point[1], p) > 0.04
+
+    def inner_barrier(edge_line, band, shift):
+        def fn(px, py):
+            px, py = np.asarray(px, float), np.asarray(py, float)
+            parts = [disc_barrier(px, py, band_v)]
+            if edge_line is not None:
+                parts.append(edge_barrier(px, py, edge_line, band, shift))
+            return deepest(*parts)
+        return fn
+
+    icp_line = polar(icp_edge) if fovea_near else None
+    dcp_line = polar(dcp_edge) if fovea_near else None
+
+    def icp_length(px, py):
+        return (p["length"]["icp"] * density_eye * eye["density_bed"][INTERMEDIATE] * np.sqrt(icp_density(px, py, p))
+                * rise(px, py, "icp", p["icp_from_um"]) ** p["rise_power"] * patch(px, py, 1))
+
+    def dcp_length(px, py):
+        return (p["length"]["dcp"] * density_eye * eye["density_bed"][DEEP] * _piecewise(np.hypot(px, py), p["dcp_fall"])
+                * rise(px, py, "dcp", p["dcp_from_um"]) ** p["rise_power"] * patch(px, py, 2))
+
+    def icp_axis_raw(px, py):
+        parts = [noise_axis(px, py, 1, p["axis_noise"]["icp"])]
+        if icp_line is not None:
+            parts.append(radial_axis(px, py, icp_line, p["axis_radial"]["icp"]))
+        return blend_axes(parts)
+
+    a1_r, v1_r, a2_r, a3_r, v2_r, v3_r = (0.5 * lumen * p[k] for k in ("a1", "v1", "a2", "a3", "v2", "v3"))
+    icp_special, dcp_special = Specials(), Specials()
+    for u in draining:  # beyond the edge of the intermediate bed a venule that would drain it drains the deep bed
+        if "I" in u["pattern"] and not u["on_disc"] and not has_icp(off(u, 1.0)) and np.hypot(u["x"], u["y"]) > p["foveal_reach"][1]:
+            u["pattern"] = ("S" if "S" in u["pattern"] else "") + "D"
+    for u in draining:
+        u["icp_drain"] = off(u, 1.0) if "I" in u["pattern"] and has_icp(off(u, 1.0)) else None
+        deep = "D" in u["pattern"] and exists(np.asarray(u["vortex"]), dcp_edge, 0.03)
+        u["foot"] = off(u, 2.0) if deep and exists(off(u, 2.0), dcp_edge, 0.0) else None
+        if deep and u["foot"] is None:
+            u["foot"] = np.asarray(u["vortex"], float)
+        u["deep"] = deep
+    icp_drains = np.array([u["icp_drain"] for u in draining if u["icp_drain"] is not None]).reshape(-1, 2)
+    icp_drain_tree = cKDTree(icp_drains) if len(icp_drains) else None
+    for u in draining:  # the venule of the intermediate bed begins with two short arms
+        if u["icp_drain"] is not None:
+            u["icp_row"] = icp_special.add(u["icp_drain"], "drain", p["branches"]["icp_drain"])
+            icp_special.arms(u["icp_row"], "drain", p["arms"]["icp_drain"][0], p["arms"]["icp_drain"][1], 2, v1_r, VEIN, INTERMEDIATE, V1, u["index"], 41.0)
+    # the arteriole of a feeding pathway goes down beside its tip, on the side away from the nearest venule
+    for u in feeding:
+        hub = off(u, 6.0)
+        nearest = None
+        if icp_drain_tree is not None:
+            d, j = icp_drain_tree.query([u["x"], u["y"]])
+            if d < 1.5 * p["apart"]:
+                nearest = icp_drains[j]
+                away = np.array([u["x"], u["y"]]) - nearest
+                away = away / max(np.hypot(*away), 1e-6) if d > 1e-6 else np.array([1.0, 0.0])
+                hub = np.array([u["x"], u["y"]]) + (p["apart"] - 0.5 * d) * away
+        u["hub"] = hub if not u["on_disc"] and has_icp(hub) else None
+        if u["hub"] is not None:
+            u["hub_row"] = icp_special.add(hub, "source", p["branches"]["icp_feed"])
+            icp_special.arms(u["hub_row"], "source", p["arms"]["icp_feed"][0], p["arms"]["icp_feed"][1], 2, a1_r, ARTERY, INTERMEDIATE, A1, u["index"], 42.0, nearest)
+    icp_ids = grow_bed(key=tissue, net=net, name="icp", label=INTERMEDIATE, box=grow_box, length_fn=icp_length, depth_fn=depth_icp,
+                       barrier=inner_barrier(icp_line, p["edge_band"]["icp"], p["edge_shift"]), axis=LatticeField(pad_box, p["axis_pitch"], icp_axis_raw),
+                       special=icp_special, p=p, lumen=lumen, roles=roles, centre=centre_face, stats=grow_stats, out=bed_nodes)
+
+    # the collecting venule of a deep unit: from where it begins to the foot of its ascent
+    swirl_of: list[float] = []
+    for u in draining:
+        if not u["deep"]:
+            continue
+        begin, foot = np.asarray(u["vortex"], float), u["foot"]
+        span = np.hypot(*(foot - begin))
+        count = max(1, int(np.ceil(span / step))) if span > 1e-6 else 0
+        ci_, cj_ = H.cell_names(begin[0], begin[1])
+        s_ = np.linspace(0.0, 1.0, count + 1)[:, None]
+        bow = 0.12 * span * (2 * float(H.hash01(tissue, H.STREAMS["vortex"], ci_, cj_, 4)) - 1.0)
+        normal = np.array([-(foot - begin)[1], (foot - begin)[0]]) / max(span, 1e-9)
+        path = begin + s_ * (foot - begin) + bow * np.sin(np.pi * s_) * normal
+        rows = [dcp_special.add(q, "drain", p["branches"]["dcp_start"] if k == 0 else p["branches"]["dcp_path"]) for k, q in enumerate(path)]
+        widths = np.linspace(v2_r, v3_r, max(len(rows) - 1, 1))
+        for k in range(len(rows) - 1):
+            dcp_special.link(rows[k], rows[k + 1], widths[k], VEIN, DEEP, COLLECTING, u["index"])
+        dcp_special.arms(rows[0], "drain", p["arms"]["dcp_drain"][0], p["arms"]["dcp_drain"][1], 2, v1_r, VEIN, DEEP, V1, u["index"], 43.0,
+                         foot if span > 1e-6 else None)
+        u["deep_rows"] = rows
+        swirl_of += [np.deg2rad(p["swirl_deg"]) * (2 * float(H.hash01(tissue, H.STREAMS["swirl"], ci_, cj_)) - 1.0)] * len(rows)
+    dcp_drains = np.array([q for q, w in zip(dcp_special.xy, dcp_special.what) if w == 1]).reshape(-1, 2)
+    dcp_drain_tree = cKDTree(dcp_drains) if len(dcp_drains) else None
+    swirl_of = np.array(swirl_of, float)
+    # where the precapillary arterioles of a feeding pathway reach the deep bed: away from the collecting venules
+    lo, hi = p["landings"]
+    ring_of_places = np.array([[r * np.cos(t), r * np.sin(t)] for r in (0.06, 0.11) for t in np.linspace(0, 2 * np.pi, 9)[:-1]])
+    for u in feeding:
+        u["landing_rows"] = []
+        if u["on_disc"] or dcp_drain_tree is None:
+            continue
+        origin = u["hub"] if u["hub"] is not None else off(u, 6.0)
+        places = origin + ring_of_places
+        places = np.array([q for q in places if exists(q, dcp_edge, 0.02)]).reshape(-1, 2)
+        if len(places) == 0:
+            continue
+        d, _ = dcp_drain_tree.query(places)
+        want = int(np.clip(1 + u["flow"] // p["flow_per_landing"], lo, hi))
+        chosen = []
+        ci_, cj_ = H.cell_names(places[:, 0], places[:, 1])
+        for k in np.argsort(-d - 0.02 * H.hash01(tissue, H.STREAMS["place"], ci_, cj_, 8), kind="stable"):
+            if d[k] > p["apart"] and all(np.hypot(*(places[k] - q)) > 0.08 for q in chosen):
+                chosen.append(places[k])
+            if len(chosen) == want:
+                break
+        for q in chosen:
+            row = dcp_special.add(q, "source", p["branches"]["dcp_feed"])
+            dcp_special.arms(row, "source", p["arms"]["dcp_feed"][0], p["arms"]["dcp_feed"][1], 2, a1_r, ARTERY, DEEP, A1, u["index"], 44.0,
+                             dcp_drains[dcp_drain_tree.query(q)[1]])
+            u["landing_rows"].append(row)
+
+    def dcp_axis_raw(px, py):
+        """Towards the collecting venule of the place, with the turn of that venule's lobule."""
+        parts = [noise_axis(px, py, 2, p["axis_noise"]["dcp"])]
+        if dcp_drain_tree is not None:
+            d, j = dcp_drain_tree.query(np.column_stack([px, py]), distance_upper_bound=p["axis_vortex_reach"][1])
+            ok = np.isfinite(d)
+            j = np.minimum(j, len(dcp_drains) - 1)
+            safe = np.maximum(np.where(ok, d, 1.0), 1e-9)
+            vx, vy = SP._rotate((dcp_drains[j, 0] - px) / safe, (dcp_drains[j, 1] - py) / safe, swirl_of[j] * np.clip(safe / 0.15, 0.0, 1.0))
+            lo_, hi_ = p["axis_vortex_reach"]
+            weight = p["axis_vortex"] * (1.0 - _smoothstep((safe - lo_) / (hi_ - lo_))) * np.clip(safe / 0.03, 0.0, 1.0)
+            parts.append((vx, vy, np.where(ok, weight, 0.0)))
+        if dcp_line is not None:
+            parts.append(radial_axis(px, py, dcp_line, p["axis_radial"]["dcp"]))
+        return blend_axes(parts)
+
+    dcp_ids = grow_bed(key=tissue, net=net, name="dcp", label=DEEP, box=grow_box, length_fn=dcp_length, depth_fn=depth_dcp,
+                       barrier=inner_barrier(dcp_line, p["edge_band"]["dcp"], p["edge_shift"]), axis=LatticeField(pad_box, p["axis_pitch"], dcp_axis_raw),
+                       special=dcp_special, p=p, lumen=lumen, roles=roles, centre=centre_face, stats=grow_stats, out=bed_nodes)
+
+    # ---------------------------------------------------------------- the vessels that tie the units to the beds
+    for u in draining:
+        tip_id = gid[u["tip"]]
+        upper = tip_id  # where the ascending venule of the deep unit ends
+        if u["icp_drain"] is not None and icp_ids is not None and icp_ids[u["icp_row"]] >= 0:
+            net.add_links(icp_ids[u["icp_row"]], tip_id, v2_r, VEIN, CONNECTING, UP, u["index"])
+            upper = icp_ids[u["icp_row"]]
+        if u["deep"] and dcp_ids is not None and dcp_ids[u["deep_rows"][-1]] >= 0:
+            net.add_links(dcp_ids[u["deep_rows"][-1]], upper, v3_r, VEIN, CONNECTING, UP, u["index"])
+            u["vortex_node"] = int(dcp_ids[u["deep_rows"][0]])
+    for u in feeding:
+        tip_id = gid[u["tip"]]
+        upper = tip_id
+        if u["hub"] is not None and icp_ids is not None and icp_ids[u["hub_row"]] >= 0:
+            net.add_links(tip_id, icp_ids[u["hub_row"]], a3_r, ARTERY, CONNECTING, DOWN, u["index"])
+            upper = icp_ids[u["hub_row"]]
+        for row in u["landing_rows"]:
+            if dcp_ids is not None and dcp_ids[row] >= 0:
+                net.add_links(upper, dcp_ids[row], a2_r, ARTERY, CONNECTING, DOWN, u["index"])
+
+    # ---------------------------------------------------------------- capillaries between the beds
+    trees = {n: cKDTree(b_["xy"]) if len(b_["xy"]) else None for n, b_ in bed_nodes.items()}
+    lengths = dict(svp=svp_length, icp=icp_length, dcp=dcp_length)
+
+    def chosen_nodes(nodes, per_mm2, length_fn, salt):
+        """Nodes of a bed, so many per mm^2, chosen by the lattice cell that holds each."""
+        ci_, cj_ = H.cell_names(nodes["xy"][:, 0], nodes["xy"][:, 1])
+        share = per_mm2 * step / np.maximum(length_fn(nodes["xy"][:, 0], nodes["xy"][:, 1]), 1.0)
+        return H.hash01(tissue, H.STREAMS["bridge"], ci_, cj_, salt) < share
+
+    def bridges(lower, upper, per_mm2, salt, reach=0.045):
+        if lower not in bed_nodes or upper not in bed_nodes or trees[upper] is None or trees[lower] is None:
+            return
+        low, top = bed_nodes[lower], bed_nodes[upper]
+        pick = np.flatnonzero(chosen_nodes(low, per_mm2, lengths[lower], salt) | (low["chain"] & chosen_nodes(low, p["bridges_edge"] * lengths[lower](low["xy"][:, 0], low["xy"][:, 1]), lengths[lower], salt + 1)))
+        d, j = trees[upper].query(low["xy"][pick], distance_upper_bound=reach)
+        ok = np.isfinite(d)
+        la, lb = low["id"][pick[ok]], top["id"][j[ok]]
+        q = low["xy"][pick[ok]]
+        net.add_links(lb, la, lumen_at(q[:, 0], q[:, 1], salt), CAPILLARY, CONNECTING, BRIDGE)
+
+    bridges("icp", "svp", p["bridges"]["svp_icp"], 11)
+    bridges("dcp", "icp", p["bridges"]["icp_dcp"], 13)
+    # the deep bed hangs below the intermediate one: capillaries come down to places of its units far
+    # from their venule, from the side of the intermediate bed that is nearer to an arteriole
+    if "dcp" in bed_nodes and "icp" in bed_nodes and trees["icp"] is not None and trees["dcp"] is not None:
+        low, top = bed_nodes["dcp"], bed_nodes["icp"]
+        per_mm2, far = p["deep_inlets"]
+        pick = np.flatnonzero((low["cost"] > far) & chosen_nodes(low, per_mm2, dcp_length, 15))
+        near = trees["icp"].query_ball_point(low["xy"][pick], 0.06)
+        for k, found in zip(pick, near):
+            if found:
+                found = sorted(found)
+                best = found[int(np.argmax(top["lean"][found]))]
+                q = low["xy"][k]
+                net.add_links(top["id"][best], low["id"][k], lumen_at(q[:1], q[1:], 16)[0], CAPILLARY, CONNECTING, BRIDGE)
+
+    # ---------------------------------------------------------------- radial peripapillary capillaries
+    rpc_count = _radial_capillaries(net, seed, eye, p, pad_box, units, plan, gid, tx, ty, t_radius, t_diam_um, bed_nodes, trees, lumen, svp_drain_nodes)
+
+    net.finish()
+    return dict(
+        net=net, plan=plan, eye=eye, units=units, gid=gid, tree_links=len(tree_child), tree_child=tree_child, tree_nodes=tree_nodes,
+        box=box, save_box=save_box, centre=centre, side=side, margin=margin, halo=halo, ring=ring, icp_edge=icp_edge, dcp_edge=dcp_edge, crossings=crossings,
+        bed_nodes=bed_nodes, params=p, seconds_geometry=time.time() - start, rpc_count=rpc_count, spare_drains=spare, grow_stats=grow_stats,
+    )
+
+

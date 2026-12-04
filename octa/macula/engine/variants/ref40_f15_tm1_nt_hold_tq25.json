@@ -1,0 +1,13 @@
+{
+ "name": "ref40_f15_tm1_nt_hold_tq25",
+ "note": "as ref40_f15_tm1_nt_hold, and a channel feels the whole foveal template from 0.25 mm2 (17 um) instead of 0.485: only channels below about 0.12 mm2 prefer to run round the fovea, so that no collector of 20 um grows along the zone",
+ "plexus": {
+  "fine_gain": 1.5,
+  "refine_rounds": 40,
+  "refine_template": -1.0,
+  "refine_touch": 0.0,
+  "refine_hold": 1,
+  "template_q": 0.25
+ },
+ "geometry": {}
+}

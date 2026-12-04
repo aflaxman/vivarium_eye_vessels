@@ -1,0 +1,33 @@
+17:04:34 queue: sprouts 6001, Triton, CV of a look 0.41
+17:04:35 sprouts_6001__triton_cv_0.41: eye 6001, 155542 pieces (10966 drawn), field 3 mm about (0.0, 0.0)
+17:04:35 pictures of triton_3mm: forms VL, VLB, seeds (1, 2)
+17:05:27    triton_3mm VL seed 1: acquired in 10 s, measured in 3 s
+17:05:37    triton_3mm VL seed 2: acquired in 7 s, measured in 3 s
+17:06:00    triton_3mm VLB seed 1: acquired in 19 s, measured in 3 s
+17:06:25    triton_3mm VLB seed 2: acquired in 22 s, measured in 3 s
+17:06:25 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/harness/out/sprouts_6001__triton_cv_0.41.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/harness/out/sprouts_6001__triton_cv_0.41.md (110 s, peak 1407 MB)
+17:06:26 queue: the bed generator 6001, Triton, CV of a look 0.41
+17:06:27 bed_generator_6001__triton_cv_0.41: eye 6001, 155155 pieces (10966 drawn), field 3 mm about (0.0, 0.0)
+17:06:27 pictures of triton_3mm: forms VL, VLB, seeds (1, 2)
+17:07:07    triton_3mm VL seed 1: acquired in 8 s, measured in 3 s
+17:07:17    triton_3mm VL seed 2: acquired in 8 s, measured in 3 s
+17:07:38    triton_3mm VLB seed 1: acquired in 17 s, measured in 3 s
+17:08:01    triton_3mm VLB seed 2: acquired in 20 s, measured in 3 s
+17:08:01 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/harness/out/bed_generator_6001__triton_cv_0.41.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/harness/out/bed_generator_6001__triton_cv_0.41.md (94 s, peak 1409 MB)
+17:08:01 queue: sprouts 6001, Triton, CV of a look 0.86
+17:08:02 sprouts_6001__triton_cv_0.86: eye 6001, 155542 pieces (10966 drawn), field 3 mm about (0.0, 0.0)
+17:08:02 pictures of triton_3mm: forms VL, VLB, seeds (1, 2)
+17:08:43    triton_3mm VL seed 1: acquired in 6 s, measured in 2 s
+17:08:50    triton_3mm VL seed 2: acquired in 5 s, measured in 2 s
+17:09:08    triton_3mm VLB seed 1: acquired in 16 s, measured in 2 s
+17:09:25    triton_3mm VLB seed 2: acquired in 14 s, measured in 2 s
+17:09:25 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/harness/out/sprouts_6001__triton_cv_0.86.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/harness/out/sprouts_6001__triton_cv_0.86.md (82 s, peak 1412 MB)
+17:09:25 queue: the bed generator 6001, Triton, CV of a look 0.86
+17:09:26 bed_generator_6001__triton_cv_0.86: eye 6001, 155155 pieces (10966 drawn), field 3 mm about (0.0, 0.0)
+17:09:26 pictures of triton_3mm: forms VL, VLB, seeds (1, 2)
+17:10:03    triton_3mm VL seed 1: acquired in 6 s, measured in 3 s
+17:10:13    triton_3mm VL seed 2: acquired in 7 s, measured in 3 s
+17:10:31    triton_3mm VLB seed 1: acquired in 16 s, measured in 2 s
+17:10:48    triton_3mm VLB seed 2: acquired in 15 s, measured in 2 s
+17:10:48 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/harness/out/bed_generator_6001__triton_cv_0.86.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/harness/out/bed_generator_6001__triton_cv_0.86.md (83 s, peak 1409 MB)
+17:10:48 queue: done

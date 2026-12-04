@@ -1,0 +1,30 @@
+21:18:36 spec_6001__overlap_0.24: eye 6001, 155155 pieces (10966 drawn), field 3 mm about (0.0, 0.0)
+21:18:36 pictures of angiovue_3mm: forms VL, seeds (1, 2)
+21:20:19    angiovue_3mm VL seed 1: acquired in 28 s, measured in 6 s
+21:20:54    angiovue_3mm VL seed 2: acquired in 29 s, measured in 7 s
+21:20:54 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/spec_6001__overlap_0.24.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/spec_6001__overlap_0.24.md (139 s, peak 1139 MB)
+21:20:58 spec_6001__overlap_0.40: eye 6001, 155155 pieces (10966 drawn), field 3 mm about (0.0, 0.0)
+21:20:58 pictures of angiovue_3mm: forms VL, seeds (1, 2)
+21:22:43    angiovue_3mm VL seed 1: acquired in 30 s, measured in 6 s
+21:23:15    angiovue_3mm VL seed 2: acquired in 28 s, measured in 4 s
+21:23:15 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/spec_6001__overlap_0.40.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/spec_6001__overlap_0.40.md (138 s, peak 1144 MB)
+21:23:17 dissolve_6001__overlap_0.24: eye 6001, 153065 pieces (5866 drawn), field 3 mm about (0.0, 0.0)
+21:23:17 pictures of angiovue_3mm: forms VL, seeds (1, 2)
+21:24:39    angiovue_3mm VL seed 1: acquired in 17 s, measured in 3 s
+21:24:59    angiovue_3mm VL seed 2: acquired in 15 s, measured in 4 s
+21:24:59 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/dissolve_6001__overlap_0.24.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/dissolve_6001__overlap_0.24.md (101 s, peak 1126 MB)
+21:25:00 dissolve_6001__overlap_0.40: eye 6001, 153065 pieces (5866 drawn), field 3 mm about (0.0, 0.0)
+21:25:00 pictures of angiovue_3mm: forms VL, seeds (1, 2)
+21:26:10    angiovue_3mm VL seed 1: acquired in 23 s, measured in 4 s
+21:26:37    angiovue_3mm VL seed 2: acquired in 22 s, measured in 5 s
+21:26:37 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/dissolve_6001__overlap_0.40.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/dissolve_6001__overlap_0.40.md (97 s, peak 1131 MB)
+21:26:39 branches_6001__overlap_0.24: eye 6001, 155912 pieces (10234 drawn), field 3 mm about (0.0, 0.0)
+21:26:39 pictures of angiovue_3mm: forms VL, seeds (1, 2)
+21:28:02    angiovue_3mm VL seed 1: acquired in 27 s, measured in 5 s
+21:28:28    angiovue_3mm VL seed 2: acquired in 22 s, measured in 4 s
+21:28:28 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/branches_6001__overlap_0.24.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/branches_6001__overlap_0.24.md (110 s, peak 1124 MB)
+21:28:31 branches_6001__overlap_0.40: eye 6001, 155912 pieces (10234 drawn), field 3 mm about (0.0, 0.0)
+21:28:31 pictures of angiovue_3mm: forms VL, seeds (1, 2)
+21:30:00    angiovue_3mm VL seed 1: acquired in 28 s, measured in 4 s
+21:30:28    angiovue_3mm VL seed 2: acquired in 23 s, measured in 5 s
+21:30:28 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/branches_6001__overlap_0.40.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/branches_6001__overlap_0.40.md (117 s, peak 1125 MB)

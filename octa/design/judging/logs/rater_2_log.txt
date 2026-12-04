@@ -1,0 +1,422 @@
+RATER 2 - RUNNING LOG (blind OCTA panel, 64 tiles, 31 superficial + 33 deep)
+=========================================================================
+Rules I work under: I read only the tiles directory (tiles + manifest.json). No key,
+no file metadata, nothing else. Scores are for each image on its own.
+
+ENTRY 0 - plan
+  1. list tiles, read manifest
+  2. view every tile at full size, note a first impression
+  3. zoom (crops of the avascular zone, a large vessel, a patch of capillary bed) where
+     a tile is hard to call
+  4. write ratings and the list of tells
+
+ENTRY 1 - manifest
+  64 tiles, all "3 x 3 mm"; 31 superficial, 33 deep. All display at 608 x 608.
+
+ENTRY 2 - a slip and its repair
+  I opened tiles 1-52 in batches without notes in between; the viewer dropped the first
+  22 images from my working memory, so nothing is on record for 1-22. Nothing was rated.
+  Repair: notes after every batch of four from here on; tiles 1-22 are opened again.
+
+ENTRY 3 - first impressions, tiles 23-52 (before any zoom)
+  Looks ("families") that I can tell apart so far. Names are mine.
+
+  SUPERFICIAL
+   G  "grainy, blocky, white line artifacts" (25, 34, 39, 52): looks like a 304-pixel
+      instrument enlarged 2x. Granular capillaries, radial run toward the avascular zone,
+      vessels of many calibers, full-width white lines (25: y~215; 52: y~300 and y~497).
+      Reads as real.
+   C  "crisp, wiggly, grey avascular zone" (31, 32): continuous wiggly capillaries, bright
+      smooth vessels, capillary-free margin along arterioles, avascular zone filled with a
+      flat grey that is lighter than the gaps between capillaries (as after a high-pass
+      or local-contrast step). Reads as real, second instrument.
+   H  "honeycomb" (26, 37): smooth uniform vessels on a regular polygonal mesh of equal
+      cells; round fuzzy avascular zone. Reads as simulated.
+   P  "honeycomb in patches" (44): as H but the mesh is present only in patches.
+   B  "beaded vessels, hardly any capillaries, scan-line background" (28, 33, 46, 47, 48).
+      Reads as simulated.
+   Observation, not used for scores: 28, 33, 37, 44, 46 show the SAME large-vessel tree,
+   and 47, 48 share another one. One eye in several renderings can only be simulated.
+   The task says to judge each image on its own, so I score looks only and report this
+   separately as a leak of the panel design.
+
+  DEEP
+   G  "granular, vortex fans, soft dark avascular zone" (36, 43, 49): the 304-pixel
+      instrument. Reads as real.
+   W  "soft dim worms" (24, 30): short wiggly segments, dim, soft, large irregular
+      avascular zone, fans in 30. Possibly the second instrument. Undecided.
+   S  "spiders" (23, 27, 29, 38): crisp bright wiggly net, star-shaped bright nodes,
+      avascular zone with a disc of fine dots in its middle and a darker ring, one thin
+      horizontal line across the field, smooth grey ghost tubes where large superficial
+      vessels would lie. Undecided: a high-resolution instrument or a prototype.
+   M  "wiggly mesh on a fine regular grid texture" (35, 50): avascular zone hardly marked.
+   F  "fragments on a crosshatch" (40, 45, 51): sparse broken pieces, strong grid texture.
+   H  "honeycomb" (41 fine and dense; 42 regular net with a sharp round hole): simulated.
+
+  Hypotheses to test by zooming:
+   H1  One-pixel-sharp salt noise at 608 px cannot come from a 304-pixel instrument
+       enlarged 2x; where I see it, the picture was made at 608 px.
+   H2  Family S: are the star nodes and the grey ghost tubes drawn (even width, straight
+       spokes) or imaged (texture, tapering)?
+   H3  Family W and C: do they share the look of one instrument (soft, halo around bright
+       vessels)?
+   H4  Families M and F: is the grid texture strictly periodic (made) or irregular (scan)?
+
+ENTRY 4 - impressions, tiles 53-64 and 1-12 (full size, no zoom yet)
+  053 deep  S  spiders; avascular zone = dark polygon with a round disc of fine dots in
+               its middle; hairline across the field at y~315
+  054 deep  W  soft dim worms; large irregular avascular zone, a little lighter inside
+  055 sup   C  crisp wiggly capillaries, ring of capillaries around a flat grey zone
+  056 sup   B  beaded radial vessels, no capillary bed, dark round blob in the middle
+  057 deep  S  spiders, dotted disc, hairline at y~258, grey ghost tubes at the bottom
+  058 sup   G  grainy 304-px look, vessels of many calibers, radial capillaries
+  059 deep  G  granular, vortex fans, soft dark zone
+  060 deep  H  dense regular honeycomb, sharp round hole with dotted disc
+  061 deep  G  granular, vortex fans
+  062 sup   H  thick smooth vessels (tree of 046/001) over a fine honeycomb; zone not
+               bounded, only a dark smudge
+  063 deep  W  soft dim worms, large zone
+  064 sup   C  crisp; zone sharply bounded, flat grey; vessels with dark halos
+  001 sup   B  beaded vessels (tree of 046/062), faint capillaries, scan-line background
+  002 deep  G  granular fans; dark curved band = shadow of a large vessel; white line y~213
+  003 sup   S-style superficial: thin crisp drawn vessels, free ends, fine dots, hairline
+               at y~315; zone not bounded, vessels just fade toward the middle
+  004 deep  W  soft dim worms; one bright white spot
+  005 deep  H  fine dense regular net, small round zone
+  006 deep  G  granular fans with bright stellate centres
+  007 sup   C  crisp; small zone ringed by capillary arcs; large vessel bottom left
+  008 deep  G  granular; white lines at y~300 and y~497, the same rows as in 052
+               (superficial): one acquisition seen in two slabs, as a real instrument gives
+  009 deep  W  clearer wiggly lines, large zone with a notch, faint dark diagonal (shadow)
+  010 deep  W  soft dim worms, large zone, fans
+  011 sup   C  crisp; flat grey zone with sharp boundary
+  012 sup   C  crisp; small zone, concentric capillary arcs, large vessel at the bottom
+
+  Working reading: G and C/W are the two instruments (G: 304-px device enlarged 2x,
+  speckled; C/W: a device with strong local-contrast processing, so the avascular zone is
+  flat grey while the gaps between capillaries are black). B, H, P, S, M, F do not match
+  any instrument I know. Still to test by zoom: H1-H4.
+  Next: tiles 13-22 again (no notes from the first pass).
+
+ENTRY 5 - impressions, tiles 13-22 (second viewing, first notes)
+  013 deep  W  very dim, mottled; very large dark zone (about 1.4 mm across); worms poorly
+               defined. Either a poor scan of the second instrument or an eye with disease.
+  014 sup   B  beaded vessels, a third tree; faint cobweb of capillaries; dark smudge
+  015 sup   G  grainy; a large bright vessel cut by the top edge; streaks bottom right
+  016 deep  F  sparse net in patches, bright star nodes, crosshatch background, zone hardly
+               marked
+  017 sup   C  crisp; large irregular zone, flat grey, with a spur of capillaries into it
+  018 sup   G  grainy; small zone
+  019 sup   S-style: smooth radial vessels (tree of 047/048/056) with a cobweb of capillaries
+               that fades toward the middle, fine dots, hairline at y~315
+  020 sup   G  grainy
+  021 sup   S-style: thick smooth vessels (tree of 046/062/001), many small free-ending
+               vessels crossing each other, haze of capillaries, fine dots
+  022 sup   S-style: tree of 047; very fine regular honeycomb between the vessels, fine
+               dots, hairline at y~315
+  Note: a hairline at exactly y~315 in 003, 019, 022, 053 and at y~258 in 057 (and
+  perhaps 021). A real motion line does not land on the same row in different eyes.
+  Next: 23-44 again, one batch of four at a time, for the notes on each tile.
+
+ENTRY 6 - correction and per-tile notes, tiles 23-34
+  Correction to entry 1: the manifest has 32 superficial and 32 deep tiles, not 31 + 33.
+  023 deep  S  crisp bright wiggly net with clumps of very bright thick pieces; zone = dark
+               polygon with a disc of fine dots; hairline y~258; smooth grey tubes at the
+               bottom (where large superficial vessels would lie)
+  024 deep  W  soft dim worms in all directions, large flat zone
+  025 sup   G  large vessel along the top edge, double white line y~213, diamond-shaped zone
+  026 sup   H  uniform honeycomb, smooth vessels, fuzzy round zone with a regular dot grid
+  027 deep  S  spiders with many star nodes, round zone with dotted disc, hairline y~258
+  028 sup   B  beaded vessels, scan-line background, hardly any capillaries
+  029 deep  S  more even net, dotted disc, hairline y~315, grey tube bottom left
+  030 deep  W  dim worms with fans, large flat zone
+  031 sup   C  crisp, real-looking
+  032 sup   C  crisp, real-looking
+  033 sup   B  as 028 (same tree)
+  034 sup   G  grainy, real-looking
+
+  Family counts so far, as an observation only (NOT used for any score; the task says to
+  assume no share): superficial G 8, C 8, others 16; deep G 8, W 8, others 16.
+
+ENTRY 7 - per-tile notes, tiles 35-46
+  035 deep  M  even wiggly mesh with bright nodes on a fine regular grid texture; zone
+               hardly marked; no fans, no gradient of density
+  036 deep  G  granular, vortex fans, soft dark zone
+  037 sup   H  thick smooth vessels on an even honeycomb; zone = fuzzy dark smudge
+  038 deep  S  spiders with strong star nodes ("asterisks"), dotted disc with dark ring,
+               hairline y~315, grey tubes
+  039 sup   G  grainy, radial capillaries, clear zone with noise
+  040 deep  F  sparse net in patches, star nodes, crosshatch background, zone hardly marked
+  041 deep  H  fine even honeycomb, small dark patch in the middle, horizontal banding
+  042 deep  H  dense polygon net of equal cells, sharp round hole (about 0.5 mm) with a
+               dotted disc
+  043 deep  G  granular, fans, soft dark zone
+  044 sup   P  tree of 028/033/037/046, honeycomb only in patches, dark hairline y~258
+  045 deep  F  sparse broken net, bright blobs, short horizontal streaks, crosshatch
+  046 sup   B  beaded vessels, crosshatch background, few capillaries
+  Tool note: numpy is not in this interpreter; PIL is. Zooms are made with PIL alone.
+
+ENTRY 8 - per-tile notes 47-52, and experiment E1 (pixel grid)
+  047 sup   B  beaded radial vessels, faint capillaries, scan-line background, dark blob
+  048 sup   B  same tree as 047, other noise
+  049 deep  G  granular fans, large soft dark zone
+  050 deep  M  wiggly mesh on grid texture, zone hardly marked
+  051 deep  F  sparse broken net, crosshatch, darker blotch in the middle
+  052 sup   G  grainy; white lines y~300 and y~497 (as deep 008)
+
+  E1. Question (H1): which tiles were made on a 304-pixel grid and enlarged 2x?
+  Method: pixels only (no file metadata). Mean absolute step between horizontal
+  neighbours inside 2-pixel blocks, divided by the step across block borders. A picture
+  enlarged 2x is smoother inside its blocks, so the ratio is below 1.
+  Result (script: scratchpad/rater_2_work/scripts/info.py):
+    ratio 0.64-0.73  G superficial and deep (16 tiles): 2, 6, 8, 15, 18, 20, 25, 34, 36,
+                     39, 43, 49, 52, 58, 59, 61
+    ratio 0.72-0.80  S-style superficial 3, 19, 21, 22; S deep 23, 27, 29, 38, 53, 57;
+                     honeycomb 26, 37, 62, 44 (superficial), 42, 60 (deep)  (16 tiles)
+    ratio 0.99-1.00  C superficial 7, 11, 12, 17, 31, 32, 55, 64; W deep 4, 9, 10, 13, 24,
+                     30, 54, 63; B superficial 1, 14, 28, 33, 46, 47, 48, 56; deep 5, 16,
+                     35, 40, 41, 45, 50, 51  (32 tiles)
+  Reading: H1 is REFUTED as a tell. The S and honeycomb pictures are also on a 304-pixel
+  grid enlarged 2x, like instrument G, so sharp one-pixel noise is not what separates
+  them. The panel seems built as two styles: "304-pixel, speckled" (G and its imitations
+  S, H, P) and "full grid, black-clipped" (C/W and its imitations B, M, F, fine H).
+  Second number: share of pixels at exactly 0. C/W 8-17 %, their imitations 4-9 %;
+  G and its imitations below 1 %. Black clipping belongs to the second instrument.
+  The grid does not tell real from simulated inside a style; that has to come from the
+  look. Next: zooms, real beside imitation, style by style (E2-E5).
+
+ENTRY 9 - experiments E2 and E3: zooms in the 304-pixel style, real look beside imitation
+  (crops of 144 px enlarged 4x; files in scratchpad/rater_2_work/zoom/)
+
+  E2 superficial. 039 (G) beside 022 and 003 (S-style) and 026, 044 (honeycomb).
+   - Capillary bed. G: no gap is empty; the bed is a dense, grainy tangle in which single
+     capillaries are barely separable, brightness changes pixel by pixel, vessels have
+     ragged edges and uneven width. S-style 022: every vessel is a clean smooth tube of
+     constant width with a soft Gaussian edge; the gaps between tubes are empty black
+     with a few faint specks. 003: clean tubes with free ends and tubes crossing one
+     another without joining. 026: clean tubes plus a honeycomb of thin lines, all of
+     one width and one brightness.
+   - Avascular zone. G: dark with grainy bright specks of the same grain as the bed, and
+     a ragged terminal ring of capillaries. 022: no ring at all, only faint specks and
+     the hairline, which is a perfect one-row line of constant brightness. 026 and 044:
+     no ring either; the honeycomb just dims toward the middle.
+   Result: in this style the imitations fail on (1) too little capillary signal between
+   the vessels, (2) vessels too smooth and too even, (3) no terminal ring.
+
+  E3 deep. 036 (G) beside 038, 023, 057 (S) and 042 (honeycomb).
+   - Bed. G: granular, strings of beads radiating from bright centres (fans/vortices),
+     no line is continuous for long, every gap holds some grain. S: smooth continuous
+     tubes on black, closed loops, and star nodes where five to eight straight spokes
+     meet in a bright blob. Real vortices are fans of curving capillaries that converge
+     over 100-200 um; these stars are asterisks about 40 um across.
+   - Zone. G: a soft dark hollow that fades in from all sides, grain everywhere. S: a
+     round disc of brighter grain in the middle of a darker ring; 042: a hole with a
+     sharp circular edge and a grainy disc inside.
+   - Grey tubes in S (023, 057): smooth grey bands, a little LIGHTER than the
+     background, with capillaries drawn over them. A large superficial vessel shows in
+     a real deep slab either as a dark shadow or as a bright projected copy with the
+     texture of flow, not as a smooth light-grey ribbon.
+   Result: H2 answered. The star nodes and the grey ribbons are drawn, not imaged.
+  Next: E4 (second style, superficial: C beside B) and E5 (deep: W beside M and F).
+
+ENTRY 10 - experiment E4: second style, superficial; C (031, 032) beside B (046, 047, 028)
+  - Bed. C: a dense net of short wiggly capillaries with black gaps of every size; the
+    capillaries join the arterioles and venules at many places and thin out beside the
+    wide arteriole (capillary-free margin). B: almost nothing between the vessels: a
+    grey haze of specks with a few faint straight lines; side branches end free or just
+    fade out.
+  - Vessels. C: bright ribbon, brightness varies slowly along it, edges slightly uneven,
+    a dark rim on both sides (overshoot of the sharpening). B: a string of bright beads
+    at regular spacing along a smooth tube; soft blurred edge, no dark rim. Real vessels
+    of this instrument are not beaded at that regular pitch.
+  - Zone. C: flat grey plateau with faint horizontal texture, bounded by a ring of
+    capillary loops whose ends curl back. B: no ring and no boundary; the zone is haze.
+  Result: the B pictures fail on the missing capillary bed first, on the beaded tubes
+  second, on the unbounded zone third. C stays "real".
+  H3 stays open until E5 (deep slabs of the second style).
+
+ENTRY 11 - experiment E5: second style, deep; W (030, 009) beside M (035), F (040, 045)
+  and fine honeycomb (041)
+  - Bed. W: short thick worm-like pieces with a clear local direction; in 009 they run
+    side by side in curved bundles like the ridges of a fingerprint, in 030 they fan out
+    from centres. The pieces are of uneven width and brightness and break often. That is
+    how the lobules of the deep plexus look when an instrument sharpens and clips them.
+    M (035): a net of thin even lines with bright dots at the nodes and closed round
+    cells, no direction, no fans. F (040, 045): pieces of the same polygon net with
+    bright nodes, and wide areas with nothing. 041: one even honeycomb edge to edge.
+  - Zone. W (030): low, smooth, mottled texture inside a ragged border of worm ends.
+    M (035): the net just gets fainter; specks at an even pitch fill the middle; nothing
+    marks a border.
+  - Background. M, F, 041: a fine regular weave (dots at an even pitch, and in F
+    horizontal dashes). W: irregular soft mottle.
+  Result: H3 supported (W is the deep slab of the instrument that made C: same clipping
+  to black, same soft worm-like rendering of capillaries). H4 supported for M, F, 041:
+  the weave is regular and the net has no lobular order, so they read as made.
+
+  Summary of looks after E1-E5 (my reading, to be checked tile by tile next):
+    real-looking     superficial G 15 18 20 25 34 39 52 58   C 7 11 12 17 31 32 55 64
+                     deep        G 2 6 8 36 43 49 59 61      W 4 9 10 13 24 30 54 63
+    made-looking     superficial S-style 3 19 21 22; honeycomb 26 37 62; patches 44;
+                                 beaded 1 14 28 33 46 47 48 56
+                     deep        spiders 23 27 29 38 53 57; honeycomb 42 60;
+                                 mesh 35 50; fragments 16 40 45 51; fine honeycomb 5 41
+  Next (E6): one more look at each real-looking tile for anything that does not fit,
+  and at each made-looking tile to grade how close it comes.
+
+ENTRY 12 - experiment E6a: second look at the 16 tiles of the 304-pixel instrument (G)
+  (whole tiles reduced 2x, which loses nothing for a 304-pixel picture; four per sheet)
+  Superficial
+   015 small zone left of centre, vessels of four or five calibers, faint banding lower
+       right; nothing that does not fit
+   018 medium zone; long radial vessels; nothing that does not fit
+   020 medium zone; a slightly darker horizontal band at the level of the zone
+   025 very wide vessel along the top edge with uneven edges, white line, diamond zone
+   034 large clear zone with ragged ring
+   039 large irregular zone, radial capillaries
+   052 two white lines over the full width
+   058 zone right of centre, wide vessel in the lower right corner, fine streaks below
+  Deep
+   002 dark curved band along the top = shadow of the wide vessel of 025, and the white
+       line sits on the same row as in 025: one acquisition in two slabs
+   006 fans with bright stellate centres, soft zone
+   008 white lines on the rows of 052: one acquisition in two slabs
+   036 large soft zone, brighter below
+   043, 049, 059, 061 soft zones of different sizes, fans; 059 has a dark mark at the
+       top edge
+  Result: none of the 16 shows anything made. Every one has grain in every gap, vessels
+  of uneven edge, a zone that is individual in size and shape. Two pairs share motion
+  lines and a vessel shadow between slabs, which a real instrument produces by itself.
+
+ENTRY 13 - experiment E6b: second look at the 16 real-looking tiles of the second style
+  (central 304 x 304 pixels at full scale; four per sheet)
+  Superficial C
+   007 small zone (about 0.2 mm) inside concentric capillary arcs; dense bed
+   011 large zone (about 0.55 mm), grey plateau, complete ring; two small bright dots on
+       the ring at the right
+   012 small to medium zone with one distinct ring vessel and arcs around it
+   017 large irregular zone, long in the horizontal, with a spur of capillaries into it
+       and a bright dot on the border; could be an eye with disease
+   031 medium zone, loops with curled ends
+   032 medium zone, capillaries reach in as fingers
+   055 large zone with a complete ring
+   064 large zone with sharp border; the bed is hazier and noisier than in the others
+  Deep W
+   004 large zone (about 1 mm), worm ends around it, one bright white spot elsewhere
+   009 the clearest of the eight: thin continuous wiggly lines, a faint ring inside the
+       zone
+   010 large zone, fans above it
+   013 the weakest: very dim, zone about 1.2 mm, worms barely defined; a poor scan or an
+       eye with disease
+   024, 030, 054, 063 large zones, worm fragments, fans in 030
+  Result: nothing made in any of the 16. Each zone is individual (0.2 to 0.55 mm in the
+  superficial slab, about 1 mm in the deep slab, as it should be: the deep zone is the
+  larger one). Open doubt, kept in the scores: the flat grey plateau in the zone of
+  every C tile and the mottle in every W zone are a processing signature. I take it for
+  the instrument's (or the export's) own local-contrast step. If a simulation had
+  learned exactly that step, these would be its best work; the capillary loops argue
+  against that.
+
+ENTRY 14 - experiment E6c: second look at made-looking tiles without a picture in mind
+  Superficial, 304-pixel style (whole tiles, reduced 2x)
+   003 thin crisp vessels in a sunburst toward a dark middle; free ends; cobweb; no ring;
+       hairline on row 315. Its tree is the tree of 019, 022, 047, 048, 056.
+   019 same tree; cobweb of capillaries that thins out toward the middle
+   021 thick smooth vessels (tree of 001, 028, 033, 037, 044, 046, 062); many small
+       vessels crossing each other and the trunks; the middle is haze
+   022 tree of 003/019 with a very fine honeycomb between the vessels
+  Deep and one superficial, 304-pixel style
+   053 clumps of thick bright net; dark polygon zone with dotted disc; hairline row 315
+   057 more even net; dotted disc; hairline row 258; grey ribbons from the bottom
+   060 honeycomb edge to edge; sharp round hole with dotted disc; faint hairline row
+       258; grey ribbons from the bottom
+   062 (superficial) very thick bright vessels over fine honeycomb; dark smudge; faint
+       dark line row 258
+  Full-grid style
+   001 beaded vessels that close into arcades; almost no bed; zone a smudge
+   014 beaded vessels, another tree, vessels pass close to the centre; faint cobweb
+   056 radial beaded vessels, no bed at all, round dark blob
+   005 fine even net edge to edge; small round darker patch
+   016 net in islands with star nodes; crosshatch; darker patch for a zone
+
+  Leak of the panel design (reported, NOT used in scores): the made-looking superficial
+  tiles show only about four large-vessel trees:
+     tree A  001 021 028 033 037 044 046 062      tree B  003 019 022 047 048 056
+     tree C  014                                    tree D  026
+  and the deep spiders carry the grey ribbons of tree A (023, 057, 060) or tree B (029,
+  038). The hairline sits on row 258 in every rendering of eye A and on row 315 in every
+  rendering of eye B. A rater who compares tiles needs nothing else.
+
+ENTRY 15 - experiment E7: three last comparisons (crops enlarged 4x and 6x)
+  E7a 013 (weakest W) beside 051 (F). 013: blobby short pieces of uneven width in low
+      contrast, no nodes, irregular mottle; reads as a noisy scan of real capillaries.
+      051: thin straight line pieces with bright blobs where they meet, polygon cells.
+      013 stays with W, with a lower score for its quality.
+  E7b 004 (W) beside 050 (M). 004: dense thick worm pieces, blobby, uneven. 050: thin
+      smooth wiggly lines closing into large loops, low regular texture in the gaps.
+  E7c line artifacts, 052 (G) beside 038 (S). Real: bright up to saturation, brighter
+      and dimmer stretches along its length, as bright as the vessels it crosses. Made:
+      one row of constant mid-grey from edge to edge, the same everywhere.
+  Result: no tile changes sides.
+
+ENTRY 16 - how I score
+  p_real   from the look of the single picture. NOT used: how many tiles each look has,
+           trees that recur between tiles, the row of the hairline compared between
+           tiles, the pixel-grid number of E1.
+  anatomy  9 nothing unnatural ... 5 plausible at a glance, wrong on a close look ...
+           2 wrong in kind (honeycomb, no capillary bed, vessels that end free)
+  instrument  9 noise, grain and artifacts as a device gives them ... 5 device-like
+           texture with a made element ... 3 clean drawing with noise sprinkled on
+  Levels: 304-pixel instrument 94-97; second instrument superficial 88-93, deep 80-86
+  (013: 68, poor scan); made-looking 2-15, the deep spiders and meshes highest among
+  them because at full size they pass for a moment.
+
+  Housekeeping: scratchpad/rater_2_work/zoom/ holds crops of panel tiles, some of them
+  from real instrument exports. They are working files; they must stay out of the
+  repository and out of anything public.
+
+ENTRY 17 - result
+  Ratings written: scratchpad/octa/design/judging/ratings/rater_2.json, 64 entries,
+  checked against the manifest (every tile once, slab of each entry agrees).
+  p_real of 50 or more:
+    superficial  7 11 12 15 17 18 20 25 31 32 34 39 52 55 58 64
+    deep         2 4 6 8 9 10 13 24 30 36 43 49 54 59 61 63
+  p_real below 50:
+    superficial  1 3 14 19 21 22 26 28 33 37 44 46 47 48 56 62
+    deep         5 16 23 27 29 35 38 40 41 42 45 50 51 53 57 60
+  I do not know the key; these are my calls, not results.
+
+  Hypotheses, as they ended
+    H1 (sharp one-pixel noise shows a picture was made at 608 px): REFUTED. Real and
+       made tiles both come in two kinds, 304-pixel grid enlarged 2x and full grid.
+       The grid does not tell real from made.
+    H2 (star nodes and grey ribbons of the deep spiders are drawn): SUPPORTED by zoom.
+    H3 (soft-worm deep tiles and crisp superficial tiles are one instrument): SUPPORTED
+       (same clipping to black, same rendering of capillaries, same plateau in the zone).
+    H4 (weave in the background of meshes and fragments is regular): SUPPORTED.
+
+  What gives the made pictures away, most telling first
+   Superficial
+    1 capillary bed missing or thin between the vessels
+    2 where there is a bed, it is a honeycomb of equal cells, equally dense everywhere
+    3 no terminal ring and no border at the avascular zone
+    4 vessels are smooth tubes of constant width; wide trunks close to the centre;
+      brightness beads at a regular pitch
+    5 twigs that end free, vessels that cross without joining, trunks closing to arcades
+    6 noise that does not match the device imitated (sprinkle on black; even haze/weave)
+    7 line artifact of constant grey over the whole width
+   Deep
+    1 no lobular order: foam of equal cells or even mesh, no fans or vortices
+    2 star nodes with straight spokes in place of vortex centres
+    3 the zone: sharp round hole, or disc of grain in a dark ring, or no zone at all
+    4 smooth light-grey ribbons for the large superficial vessels
+    5 line character: smooth even tubes / thin lines with node dots
+    6 net in islands with nothing between
+    7 regular weave in the background
+    8 hairline of constant grey
+   Panel design (not used in scores): four trees for sixteen superficial tiles, ribbons
+   of the same trees in the deep tiles, hairline on the same row for each eye.
+
+  What the made pictures already do well: the overall grey levels and the clipping of
+  each style, the grain size of the 304-pixel style, the size of the field. At full size
+  the deep spiders (29, 57) and the wiggly meshes (35, 50) pass for a moment; they fail
+  on a second look, not at first sight.

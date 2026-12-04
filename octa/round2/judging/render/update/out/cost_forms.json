@@ -1,0 +1,176 @@
+{
+ "angiovue_3mm": {
+  "network": "fitted 6001, 3 mm",
+  "segments": 267539,
+  "law_table_seconds": 0.49,
+  "gain_table_seconds": 3.94,
+  "scene_without_trains": {
+   "wall_seconds": 86.8,
+   "occupancy": 65.18,
+   "beam_and_law": 21.61,
+   "peak_memory_mb": 861
+  },
+  "all_first_of_a_seed": [
+   3.01,
+   1.45,
+   1.9
+  ],
+  "vl_first_of_a_seed": [
+   5.44,
+   4.16,
+   4.71
+  ],
+  "loss_after_all": 0.72,
+  "vl_after_all_of_the_seed": 5.42,
+  "labels_vl": 1.55,
+  "peak_memory_mb_one_scene_labels": 866,
+  "scene_with_trains": {
+   "wall_seconds": 81.4,
+   "occupancy": 62.29,
+   "beam_and_law": 19.07,
+   "trains": {
+    "pieces": 142925,
+    "vessels": 20862,
+    "entries": 5551593,
+    "places": 1853645
+   },
+   "peak_memory_mb": 1275
+  },
+  "vlb_first_of_a_seed": [
+   10.15,
+   5.33,
+   6.32
+  ],
+  "vl_first_of_a_seed_scene_with_trains": [
+   3.7,
+   3.53
+  ],
+  "vlb_after_vl_of_the_seed": 4.27,
+  "labels_vlb": 1.16,
+  "peak_memory_mb_scene_with_trains_labels": 1275,
+  "medians": {
+   "all": 1.9,
+   "vl": 4.71,
+   "vlb": 6.32,
+   "vlb_over_vl": 1.34,
+   "vlb_over_all": 3.33,
+   "vl_over_all": 2.48
+  }
+ },
+ "triton_3mm": {
+  "network": "fitted 6001, 3 mm",
+  "segments": 267539,
+  "law_table_seconds": 0.25,
+  "gain_table_seconds": 0.81,
+  "scene_without_trains": {
+   "wall_seconds": 66.0,
+   "occupancy": 53.65,
+   "beam_and_law": 12.38,
+   "peak_memory_mb": 1275
+  },
+  "all_first_of_a_seed": [
+   1.43,
+   1.18,
+   0.67
+  ],
+  "vl_first_of_a_seed": [
+   2.78,
+   2.29,
+   1.97
+  ],
+  "loss_after_all": 0.26,
+  "vl_after_all_of_the_seed": 2.44,
+  "labels_vl": 0.85,
+  "peak_memory_mb_one_scene_labels": 1275,
+  "scene_with_trains": {
+   "wall_seconds": 86.8,
+   "occupancy": 72.93,
+   "beam_and_law": 13.85,
+   "trains": {
+    "pieces": 142159,
+    "vessels": 20751,
+    "entries": 6050615,
+    "places": 1988466
+   },
+   "peak_memory_mb": 1275
+  },
+  "vlb_first_of_a_seed": [
+   10.19,
+   9.94,
+   10.83
+  ],
+  "vl_first_of_a_seed_scene_with_trains": [
+   3.94,
+   3.22
+  ],
+  "vlb_after_vl_of_the_seed": 5.74,
+  "labels_vlb": 1.5,
+  "peak_memory_mb_scene_with_trains_labels": 1275,
+  "medians": {
+   "all": 1.18,
+   "vl": 2.29,
+   "vlb": 10.19,
+   "vlb_over_vl": 4.45,
+   "vlb_over_all": 8.64,
+   "vl_over_all": 1.94
+  }
+ },
+ "plex_3mm": {
+  "network": "fitted 6001, 3 mm",
+  "segments": 267539,
+  "law_table_seconds": 0.16,
+  "gain_table_seconds": 1.28,
+  "scene_without_trains": {
+   "wall_seconds": 62.6,
+   "occupancy": 55.52,
+   "beam_and_law": 7.1,
+   "peak_memory_mb": 1275
+  },
+  "all_first_of_a_seed": [
+   1.39,
+   0.7,
+   1.01
+  ],
+  "vl_first_of_a_seed": [
+   2.42,
+   1.93,
+   2.27
+  ],
+  "loss_after_all": 0.38,
+  "vl_after_all_of_the_seed": 2.11,
+  "labels_vl": 1.56,
+  "peak_memory_mb_one_scene_labels": 1275,
+  "scene_with_trains": {
+   "wall_seconds": 67.1,
+   "occupancy": 59.21,
+   "beam_and_law": 7.91,
+   "trains": {
+    "pieces": 143135,
+    "vessels": 20887,
+    "entries": 5430630,
+    "places": 1821168
+   },
+   "peak_memory_mb": 1275
+  },
+  "vlb_first_of_a_seed": [
+   5.85,
+   4.93,
+   6.06
+  ],
+  "vl_first_of_a_seed_scene_with_trains": [
+   2.05,
+   2.27
+  ],
+  "vlb_after_vl_of_the_seed": 4.5,
+  "labels_vlb": 1.86,
+  "peak_memory_mb_scene_with_trains_labels": 1275,
+  "medians": {
+   "all": 1.01,
+   "vl": 2.27,
+   "vlb": 5.85,
+   "vlb_over_vl": 2.58,
+   "vlb_over_all": 5.79,
+   "vl_over_all": 2.25
+  }
+ }
+}

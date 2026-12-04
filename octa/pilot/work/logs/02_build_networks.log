@@ -1,0 +1,183 @@
+00:53:42 mesh 6002 {'wall_s': 18.9, 'cpu_s': 8.2, 'peak_mb': 411, 'segments': 152130, 'segments_in_field': 92144, 'megabytes': 13.4, 'load_start': 9.4}
+00:54:00 mesh 6003 {'wall_s': 18.1, 'cpu_s': 7.1, 'peak_mb': 454, 'segments': 164374, 'segments_in_field': 100109, 'megabytes': 14.1, 'load_start': 9.4}
+00:54:15 mesh 6004 {'wall_s': 15.1, 'cpu_s': 5.7, 'peak_mb': 454, 'segments': 127623, 'segments_in_field': 79253, 'megabytes': 11.8, 'load_start': 9.8}
+00:54:37 mesh 6005 {'wall_s': 21.5, 'cpu_s': 8.3, 'peak_mb': 454, 'segments': 156903, 'segments_in_field': 95964, 'megabytes': 13.7, 'load_start': 10.1}
+00:54:57 mesh 6006 {'wall_s': 20.3, 'cpu_s': 7.5, 'peak_mb': 454, 'segments': 131171, 'segments_in_field': 80737, 'megabytes': 12.0, 'load_start': 10.3}
+00:55:20 mesh 6007 {'wall_s': 23.4, 'cpu_s': 9.0, 'peak_mb': 454, 'segments': 171424, 'segments_in_field': 103763, 'megabytes': 14.6, 'load_start': 10.7}
+00:55:43 mesh 6008 {'wall_s': 22.5, 'cpu_s': 8.2, 'peak_mb': 454, 'segments': 155127, 'segments_in_field': 92249, 'megabytes': 13.6, 'load_start': 10.8}
+00:56:05 mesh 6009 {'wall_s': 21.9, 'cpu_s': 8.7, 'peak_mb': 454, 'segments': 165245, 'segments_in_field': 100566, 'megabytes': 14.2, 'load_start': 11.2}
+00:56:26 mesh 6010 {'wall_s': 21.4, 'cpu_s': 8.0, 'peak_mb': 454, 'segments': 141980, 'segments_in_field': 84351, 'megabytes': 12.8, 'load_start': 11.0}
+00:56:45 mesh 6011 {'wall_s': 18.5, 'cpu_s': 7.6, 'peak_mb': 454, 'segments': 122602, 'segments_in_field': 75105, 'megabytes': 11.3, 'load_start': 11.0}
+00:57:03 mesh 6012 {'wall_s': 17.8, 'cpu_s': 6.8, 'peak_mb': 454, 'segments': 146706, 'segments_in_field': 90594, 'megabytes': 13.1, 'load_start': 11.2}
+00:57:24 mesh 6013 {'wall_s': 21.0, 'cpu_s': 7.8, 'peak_mb': 454, 'segments': 131079, 'segments_in_field': 74602, 'megabytes': 12.0, 'load_start': 10.9}
+00:57:46 mesh 6014 {'wall_s': 22.6, 'cpu_s': 8.2, 'peak_mb': 454, 'segments': 147111, 'segments_in_field': 86676, 'megabytes': 13.1, 'load_start': 11.1}
+00:58:11 mesh 6015 {'wall_s': 24.6, 'cpu_s': 8.5, 'peak_mb': 454, 'segments': 145850, 'segments_in_field': 86278, 'megabytes': 13.0, 'load_start': 11.0}
+00:58:28 mesh 6016 {'wall_s': 17.7, 'cpu_s': 6.5, 'peak_mb': 454, 'segments': 131529, 'segments_in_field': 80281, 'megabytes': 12.0, 'load_start': 11.5}
+00:58:51 mesh 6017 {'wall_s': 22.3, 'cpu_s': 8.0, 'peak_mb': 454, 'segments': 134788, 'segments_in_field': 82053, 'megabytes': 12.4, 'load_start': 11.5}
+00:59:09 mesh 6018 {'wall_s': 18.3, 'cpu_s': 7.1, 'peak_mb': 454, 'segments': 154988, 'segments_in_field': 94357, 'megabytes': 13.6, 'load_start': 11.7}
+00:59:28 mesh 6019 {'wall_s': 19.0, 'cpu_s': 7.5, 'peak_mb': 454, 'segments': 128864, 'segments_in_field': 76711, 'megabytes': 11.9, 'load_start': 11.3}
+00:59:49 mesh 6020 {'wall_s': 20.5, 'cpu_s': 7.5, 'peak_mb': 454, 'segments': 125196, 'segments_in_field': 76693, 'megabytes': 11.6, 'load_start': 11.0}
+01:00:04 mesh 6021 {'wall_s': 15.8, 'cpu_s': 6.2, 'peak_mb': 454, 'segments': 125361, 'segments_in_field': 73821, 'megabytes': 11.6, 'load_start': 10.9}
+01:37:38 mesh 6022 {'wall_s': 7.6, 'cpu_s': 7.1, 'peak_mb': 360, 'segments': 125831, 'segments_in_field': 74252, 'megabytes': 11.7, 'load_start': 4.9}
+01:37:46 mesh 6023 {'wall_s': 8.3, 'cpu_s': 6.5, 'peak_mb': 361, 'segments': 112569, 'segments_in_field': 67045, 'megabytes': 10.6, 'load_start': 5.0}
+01:37:55 mesh 6024 {'wall_s': 9.1, 'cpu_s': 7.0, 'peak_mb': 425, 'segments': 172507, 'segments_in_field': 106316, 'megabytes': 14.6, 'load_start': 5.3}
+01:38:06 mesh 6025 {'wall_s': 10.6, 'cpu_s': 7.1, 'peak_mb': 425, 'segments': 144829, 'segments_in_field': 89669, 'megabytes': 13.0, 'load_start': 5.6}
+01:38:19 mesh 6026 {'wall_s': 12.6, 'cpu_s': 8.5, 'peak_mb': 456, 'segments': 178539, 'segments_in_field': 107247, 'megabytes': 15.0, 'load_start': 5.8}
+01:38:31 mesh 6027 {'wall_s': 11.9, 'cpu_s': 7.7, 'peak_mb': 456, 'segments': 146357, 'segments_in_field': 87005, 'megabytes': 13.1, 'load_start': 6.0}
+01:38:38 mesh 6028 {'wall_s': 7.3, 'cpu_s': 5.7, 'peak_mb': 456, 'segments': 135715, 'segments_in_field': 81420, 'megabytes': 12.4, 'load_start': 6.2}
+01:38:52 mesh 6029 {'wall_s': 13.7, 'cpu_s': 8.5, 'peak_mb': 456, 'segments': 165634, 'segments_in_field': 100122, 'megabytes': 14.2, 'load_start': 6.2}
+01:39:04 mesh 6030 {'wall_s': 12.4, 'cpu_s': 6.5, 'peak_mb': 456, 'segments': 123759, 'segments_in_field': 72738, 'megabytes': 11.5, 'load_start': 6.6}
+01:39:17 mesh 6031 {'wall_s': 12.9, 'cpu_s': 7.4, 'peak_mb': 456, 'segments': 130426, 'segments_in_field': 75168, 'megabytes': 12.0, 'load_start': 7.3}
+01:39:30 mesh 6032 {'wall_s': 13.0, 'cpu_s': 8.4, 'peak_mb': 456, 'segments': 172763, 'segments_in_field': 102480, 'megabytes': 14.6, 'load_start': 7.4}
+01:39:36 units 6002 {'wall_s': 5.1, 'cpu_s': 3.4, 'peak_mb': 316, 'segments': 199516, 'segments_in_field': 85792, 'megabytes': 12.5, 'load_start': 7.5}
+01:39:40 units 6003 {'wall_s': 4.0, 'cpu_s': 2.9, 'peak_mb': 349, 'segments': 190587, 'segments_in_field': 81378, 'megabytes': 12.1, 'load_start': 7.5}
+01:39:43 units 6004 {'wall_s': 3.3, 'cpu_s': 2.7, 'peak_mb': 349, 'segments': 177679, 'segments_in_field': 79118, 'megabytes': 11.4, 'load_start': 7.5}
+01:39:47 units 6005 {'wall_s': 3.4, 'cpu_s': 2.8, 'peak_mb': 349, 'segments': 187298, 'segments_in_field': 85218, 'megabytes': 12.0, 'load_start': 7.4}
+01:39:50 units 6006 {'wall_s': 3.5, 'cpu_s': 2.7, 'peak_mb': 349, 'segments': 180956, 'segments_in_field': 83186, 'megabytes': 11.7, 'load_start': 7.4}
+01:39:55 units 6007 {'wall_s': 4.4, 'cpu_s': 2.8, 'peak_mb': 349, 'segments': 180957, 'segments_in_field': 83715, 'megabytes': 11.6, 'load_start': 7.4}
+01:39:59 units 6008 {'wall_s': 4.3, 'cpu_s': 2.8, 'peak_mb': 349, 'segments': 182350, 'segments_in_field': 80649, 'megabytes': 11.6, 'load_start': 7.3}
+01:40:03 units 6009 {'wall_s': 3.6, 'cpu_s': 2.8, 'peak_mb': 349, 'segments': 184733, 'segments_in_field': 83755, 'megabytes': 11.8, 'load_start': 7.2}
+01:40:06 units 6010 {'wall_s': 3.2, 'cpu_s': 2.7, 'peak_mb': 349, 'segments': 191102, 'segments_in_field': 83715, 'megabytes': 12.1, 'load_start': 7.3}
+01:40:10 units 6011 {'wall_s': 3.9, 'cpu_s': 2.7, 'peak_mb': 349, 'segments': 201860, 'segments_in_field': 90347, 'megabytes': 12.6, 'load_start': 7.2}
+01:40:13 units 6012 {'wall_s': 3.7, 'cpu_s': 2.5, 'peak_mb': 352, 'segments': 176202, 'segments_in_field': 80202, 'megabytes': 11.3, 'load_start': 7.2}
+01:40:19 units 6013 {'wall_s': 5.2, 'cpu_s': 2.8, 'peak_mb': 352, 'segments': 178811, 'segments_in_field': 78259, 'megabytes': 11.5, 'load_start': 7.2}
+01:40:25 units 6014 {'wall_s': 6.0, 'cpu_s': 3.1, 'peak_mb': 352, 'segments': 197898, 'segments_in_field': 87789, 'megabytes': 12.3, 'load_start': 7.2}
+01:40:30 units 6015 {'wall_s': 5.1, 'cpu_s': 2.8, 'peak_mb': 388, 'segments': 171198, 'segments_in_field': 77303, 'megabytes': 11.1, 'load_start': 7.4}
+01:40:34 units 6016 {'wall_s': 4.7, 'cpu_s': 2.6, 'peak_mb': 388, 'segments': 159931, 'segments_in_field': 72476, 'megabytes': 10.5, 'load_start': 7.6}
+01:40:39 units 6017 {'wall_s': 4.9, 'cpu_s': 2.8, 'peak_mb': 388, 'segments': 187465, 'segments_in_field': 85646, 'megabytes': 12.0, 'load_start': 7.8}
+01:40:44 units 6018 {'wall_s': 5.0, 'cpu_s': 2.5, 'peak_mb': 388, 'segments': 162821, 'segments_in_field': 73508, 'megabytes': 10.7, 'load_start': 7.8}
+01:40:50 units 6019 {'wall_s': 5.5, 'cpu_s': 2.7, 'peak_mb': 388, 'segments': 192059, 'segments_in_field': 85268, 'megabytes': 12.1, 'load_start': 7.8}
+01:40:55 units 6020 {'wall_s': 5.5, 'cpu_s': 2.9, 'peak_mb': 388, 'segments': 193730, 'segments_in_field': 89626, 'megabytes': 12.3, 'load_start': 7.8}
+01:41:00 units 6021 {'wall_s': 5.0, 'cpu_s': 2.6, 'peak_mb': 388, 'segments': 166236, 'segments_in_field': 73026, 'megabytes': 10.9, 'load_start': 7.9}
+01:41:06 units 6022 {'wall_s': 5.2, 'cpu_s': 2.8, 'peak_mb': 388, 'segments': 164461, 'segments_in_field': 73240, 'megabytes': 10.8, 'load_start': 7.9}
+01:41:11 units 6023 {'wall_s': 5.4, 'cpu_s': 2.8, 'peak_mb': 388, 'segments': 192473, 'segments_in_field': 86245, 'megabytes': 12.1, 'load_start': 7.9}
+01:41:17 units 6024 {'wall_s': 5.6, 'cpu_s': 2.8, 'peak_mb': 397, 'segments': 169963, 'segments_in_field': 76402, 'megabytes': 11.0, 'load_start': 7.9}
+01:41:22 units 6025 {'wall_s': 5.4, 'cpu_s': 2.9, 'peak_mb': 397, 'segments': 195496, 'segments_in_field': 86970, 'megabytes': 12.3, 'load_start': 7.9}
+01:41:27 units 6026 {'wall_s': 4.8, 'cpu_s': 2.6, 'peak_mb': 397, 'segments': 162162, 'segments_in_field': 72917, 'megabytes': 10.6, 'load_start': 7.9}
+01:41:32 units 6027 {'wall_s': 5.2, 'cpu_s': 2.8, 'peak_mb': 397, 'segments': 187319, 'segments_in_field': 82691, 'megabytes': 11.8, 'load_start': 8.2}
+01:41:37 units 6028 {'wall_s': 5.4, 'cpu_s': 2.9, 'peak_mb': 397, 'segments': 193662, 'segments_in_field': 88120, 'megabytes': 12.2, 'load_start': 8.2}
+01:41:43 units 6029 {'wall_s': 5.1, 'cpu_s': 3.0, 'peak_mb': 397, 'segments': 207543, 'segments_in_field': 93811, 'megabytes': 12.9, 'load_start': 8.2}
+01:41:48 units 6030 {'wall_s': 5.8, 'cpu_s': 2.9, 'peak_mb': 397, 'segments': 194305, 'segments_in_field': 87730, 'megabytes': 12.3, 'load_start': 8.3}
+01:41:53 units 6031 {'wall_s': 4.8, 'cpu_s': 2.6, 'peak_mb': 397, 'segments': 169627, 'segments_in_field': 75851, 'megabytes': 11.0, 'load_start': 8.2}
+01:41:58 units 6032 {'wall_s': 4.9, 'cpu_s': 2.9, 'peak_mb': 397, 'segments': 194025, 'segments_in_field': 88098, 'megabytes': 12.2, 'load_start': 8.3}
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/code/02_build_networks.py", line 222, in <module>
+    main()
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/code/02_build_networks.py", line 211, in main
+    record = build_growth(seed, prefix)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/code/02_build_networks.py", line 167, in build_growth
+    field = beds.Field(state, table, seed, c.CENTRE, c.SIDE_MM, verbose=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/code/proto/growth/beds.py", line 477, in __init__
+    self.layers = Layers(self.anat, seed, layer_params)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/code/proto/growth/layers.py", line 151, in __init__
+    self._r_cap = self.outline(theta, pit=True)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/code/proto/growth/layers.py", line 180, in outline
+    return ratio * self.engine_outline(theta)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/code/proto/growth/layers.py", line 166, in engine_outline
+    return plexus._faz_outline(q, self.faz)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/vivarium_eye_vessels/src/vivarium_eye_vessels/retina/plexus.py", line 1013, in _faz_outline
+    return avascular_zone_radius(anat, np.arctan2(q[:, 1], q[:, 0]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/vivarium_eye_vessels/src/vivarium_eye_vessels/retina/plexus.py", line 1002, in avascular_zone_radius
+    faz = anat["faz"]
+          ~~~~^^^^^^^
+KeyError: 'faz'
+01:42:13 meshnotwigs 6002 {'wall_s': 13.0, 'cpu_s': 7.3, 'peak_mb': 407, 'segments': 153317, 'segments_in_field': 92198, 'megabytes': 13.5, 'load_start': 8.3}
+01:42:24 meshnotwigs 6003 {'wall_s': 10.5, 'cpu_s': 6.2, 'peak_mb': 449, 'segments': 165278, 'segments_in_field': 100296, 'megabytes': 14.2, 'load_start': 8.2}
+01:42:33 meshnotwigs 6004 {'wall_s': 8.8, 'cpu_s': 4.9, 'peak_mb': 449, 'segments': 128685, 'segments_in_field': 79853, 'megabytes': 11.8, 'load_start': 8.3}
+01:42:44 meshnotwigs 6005 {'wall_s': 11.8, 'cpu_s': 7.0, 'peak_mb': 449, 'segments': 157400, 'segments_in_field': 95590, 'megabytes': 13.7, 'load_start': 8.2}
+01:42:56 meshnotwigs 6006 {'wall_s': 11.2, 'cpu_s': 6.3, 'peak_mb': 449, 'segments': 133072, 'segments_in_field': 81668, 'megabytes': 12.2, 'load_start': 8.3}
+01:43:08 meshnotwigs 6007 {'wall_s': 12.5, 'cpu_s': 7.3, 'peak_mb': 449, 'segments': 172483, 'segments_in_field': 104359, 'megabytes': 14.6, 'load_start': 8.2}
+01:43:21 meshnotwigs 6008 {'wall_s': 12.7, 'cpu_s': 6.9, 'peak_mb': 449, 'segments': 156051, 'segments_in_field': 92923, 'megabytes': 13.6, 'load_start': 8.2}
+01:43:36 meshnotwigs 6009 {'wall_s': 14.7, 'cpu_s': 7.2, 'peak_mb': 449, 'segments': 166376, 'segments_in_field': 100572, 'megabytes': 14.3, 'load_start': 8.2}
+01:43:51 meshnotwigs 6010 {'wall_s': 15.2, 'cpu_s': 7.2, 'peak_mb': 449, 'segments': 144126, 'segments_in_field': 85107, 'megabytes': 12.9, 'load_start': 8.2}
+01:44:04 meshnotwigs 6011 {'wall_s': 13.3, 'cpu_s': 6.4, 'peak_mb': 449, 'segments': 124786, 'segments_in_field': 75911, 'megabytes': 11.5, 'load_start': 8.2}
+01:44:16 meshnotwigs 6012 {'wall_s': 12.5, 'cpu_s': 6.0, 'peak_mb': 449, 'segments': 148021, 'segments_in_field': 91576, 'megabytes': 13.1, 'load_start': 8.2}
+01:44:29 meshnotwigs 6013 {'wall_s': 12.7, 'cpu_s': 6.5, 'peak_mb': 449, 'segments': 131986, 'segments_in_field': 74987, 'megabytes': 12.1, 'load_start': 8.1}
+01:44:41 meshnotwigs 6014 {'wall_s': 12.3, 'cpu_s': 6.6, 'peak_mb': 449, 'segments': 149570, 'segments_in_field': 87630, 'megabytes': 13.2, 'load_start': 8.0}
+01:44:55 meshnotwigs 6015 {'wall_s': 13.2, 'cpu_s': 7.4, 'peak_mb': 449, 'segments': 147109, 'segments_in_field': 86920, 'megabytes': 13.1, 'load_start': 7.9}
+01:45:05 meshnotwigs 6016 {'wall_s': 10.5, 'cpu_s': 5.7, 'peak_mb': 449, 'segments': 132467, 'segments_in_field': 80831, 'megabytes': 12.1, 'load_start': 7.7}
+01:45:16 meshnotwigs 6017 {'wall_s': 11.3, 'cpu_s': 6.8, 'peak_mb': 449, 'segments': 135692, 'segments_in_field': 82417, 'megabytes': 12.4, 'load_start': 7.6}
+01:45:29 meshnotwigs 6018 {'wall_s': 12.7, 'cpu_s': 6.3, 'peak_mb': 449, 'segments': 156026, 'segments_in_field': 94406, 'megabytes': 13.6, 'load_start': 7.5}
+01:45:41 meshnotwigs 6019 {'wall_s': 12.0, 'cpu_s': 6.0, 'peak_mb': 449, 'segments': 130322, 'segments_in_field': 77735, 'megabytes': 12.0, 'load_start': 7.4}
+01:45:52 meshnotwigs 6020 {'wall_s': 11.3, 'cpu_s': 6.4, 'peak_mb': 449, 'segments': 127718, 'segments_in_field': 77679, 'megabytes': 11.8, 'load_start': 7.3}
+01:46:04 meshnotwigs 6021 {'wall_s': 11.2, 'cpu_s': 5.5, 'peak_mb': 449, 'segments': 126409, 'segments_in_field': 74399, 'megabytes': 11.7, 'load_start': 7.3}
+01:46:16 meshnotwigs 6022 {'wall_s': 12.4, 'cpu_s': 6.0, 'peak_mb': 449, 'segments': 127000, 'segments_in_field': 74995, 'megabytes': 11.8, 'load_start': 7.4}
+01:46:28 meshnotwigs 6023 {'wall_s': 12.2, 'cpu_s': 5.8, 'peak_mb': 449, 'segments': 114289, 'segments_in_field': 67444, 'megabytes': 10.8, 'load_start': 7.8}
+01:46:41 meshnotwigs 6024 {'wall_s': 13.2, 'cpu_s': 6.6, 'peak_mb': 449, 'segments': 174886, 'segments_in_field': 107551, 'megabytes': 14.8, 'load_start': 7.9}
+01:46:55 meshnotwigs 6025 {'wall_s': 13.2, 'cpu_s': 6.6, 'peak_mb': 449, 'segments': 146017, 'segments_in_field': 89790, 'megabytes': 13.1, 'load_start': 7.8}
+01:47:12 meshnotwigs 6026 {'wall_s': 17.0, 'cpu_s': 8.3, 'peak_mb': 461, 'segments': 180356, 'segments_in_field': 107903, 'megabytes': 15.2, 'load_start': 7.9}
+01:47:26 meshnotwigs 6027 {'wall_s': 14.1, 'cpu_s': 7.2, 'peak_mb': 461, 'segments': 147491, 'segments_in_field': 87592, 'megabytes': 13.2, 'load_start': 8.1}
+01:47:35 meshnotwigs 6028 {'wall_s': 9.6, 'cpu_s': 5.3, 'peak_mb': 461, 'segments': 137289, 'segments_in_field': 82351, 'megabytes': 12.5, 'load_start': 7.9}
+01:47:50 meshnotwigs 6029 {'wall_s': 14.1, 'cpu_s': 7.2, 'peak_mb': 461, 'segments': 166739, 'segments_in_field': 100968, 'megabytes': 14.3, 'load_start': 7.8}
+01:47:58 meshnotwigs 6030 {'wall_s': 8.8, 'cpu_s': 5.9, 'peak_mb': 461, 'segments': 125176, 'segments_in_field': 73169, 'megabytes': 11.6, 'load_start': 7.6}
+01:48:09 meshnotwigs 6031 {'wall_s': 10.4, 'cpu_s': 6.5, 'peak_mb': 461, 'segments': 130985, 'segments_in_field': 75450, 'megabytes': 12.0, 'load_start': 7.5}
+01:48:20 meshnotwigs 6032 {'wall_s': 11.4, 'cpu_s': 7.5, 'peak_mb': 461, 'segments': 175326, 'segments_in_field': 103084, 'megabytes': 14.8, 'load_start': 7.5}
+01:48:21 trees 6002 {'wall_s': 0.4, 'cpu_s': 0.3, 'peak_mb': 189, 'segments': 2641, 'segments_in_field': 1584, 'megabytes': 2.6, 'load_start': 7.3}
+01:48:22 trees 6003 {'wall_s': 0.2, 'cpu_s': 0.1, 'peak_mb': 201, 'segments': 2755, 'segments_in_field': 1659, 'megabytes': 2.6, 'load_start': 7.3}
+01:48:22 trees 6004 {'wall_s': 0.2, 'cpu_s': 0.1, 'peak_mb': 217, 'segments': 2746, 'segments_in_field': 1677, 'megabytes': 2.6, 'load_start': 7.3}
+01:48:22 trees 6005 {'wall_s': 0.2, 'cpu_s': 0.1, 'peak_mb': 229, 'segments': 2934, 'segments_in_field': 1816, 'megabytes': 2.6, 'load_start': 7.3}
+01:48:22 trees 6006 {'wall_s': 0.1, 'cpu_s': 0.0, 'peak_mb': 229, 'segments': 2841, 'segments_in_field': 1699, 'megabytes': 2.6, 'load_start': 7.3}
+01:48:22 trees 6007 {'wall_s': 0.1, 'cpu_s': 0.0, 'peak_mb': 229, 'segments': 2933, 'segments_in_field': 1647, 'megabytes': 2.6, 'load_start': 7.3}
+01:48:22 trees 6008 {'wall_s': 0.1, 'cpu_s': 0.1, 'peak_mb': 229, 'segments': 2742, 'segments_in_field': 1639, 'megabytes': 2.6, 'load_start': 7.3}
+01:48:23 trees 6009 {'wall_s': 0.1, 'cpu_s': 0.1, 'peak_mb': 229, 'segments': 2727, 'segments_in_field': 1684, 'megabytes': 2.6, 'load_start': 7.3}
+01:48:23 trees 6010 {'wall_s': 0.1, 'cpu_s': 0.0, 'peak_mb': 229, 'segments': 2723, 'segments_in_field': 1721, 'megabytes': 2.6, 'load_start': 7.3}
+01:48:23 trees 6011 {'wall_s': 0.1, 'cpu_s': 0.0, 'peak_mb': 229, 'segments': 2888, 'segments_in_field': 1726, 'megabytes': 2.6, 'load_start': 7.3}
+01:48:23 trees 6012 {'wall_s': 0.1, 'cpu_s': 0.0, 'peak_mb': 229, 'segments': 2664, 'segments_in_field': 1556, 'megabytes': 2.6, 'load_start': 7.3}
+01:48:23 trees 6013 {'wall_s': 0.0, 'cpu_s': 0.0, 'peak_mb': 229, 'segments': 2494, 'segments_in_field': 1486, 'megabytes': 2.7, 'load_start': 7.3}
+01:48:23 trees 6014 {'wall_s': 0.0, 'cpu_s': 0.0, 'peak_mb': 229, 'segments': 2343, 'segments_in_field': 1351, 'megabytes': 2.6, 'load_start': 7.3}
+01:48:23 trees 6015 {'wall_s': 0.0, 'cpu_s': 0.0, 'peak_mb': 229, 'segments': 2766, 'segments_in_field': 1707, 'megabytes': 2.6, 'load_start': 7.3}
+01:48:23 trees 6016 {'wall_s': 0.0, 'cpu_s': 0.0, 'peak_mb': 229, 'segments': 2864, 'segments_in_field': 1741, 'megabytes': 2.6, 'load_start': 7.3}
+01:48:23 trees 6017 {'wall_s': 0.0, 'cpu_s': 0.0, 'peak_mb': 229, 'segments': 2811, 'segments_in_field': 1652, 'megabytes': 2.7, 'load_start': 7.3}
+01:48:23 trees 6018 {'wall_s': 0.0, 'cpu_s': 0.0, 'peak_mb': 229, 'segments': 2959, 'segments_in_field': 1812, 'megabytes': 2.6, 'load_start': 7.3}
+01:48:23 trees 6019 {'wall_s': 0.1, 'cpu_s': 0.0, 'peak_mb': 229, 'segments': 2487, 'segments_in_field': 1486, 'megabytes': 2.6, 'load_start': 7.3}
+01:48:23 trees 6020 {'wall_s': 0.1, 'cpu_s': 0.0, 'peak_mb': 229, 'segments': 2796, 'segments_in_field': 1643, 'megabytes': 2.6, 'load_start': 7.3}
+01:48:23 trees 6021 {'wall_s': 0.1, 'cpu_s': 0.0, 'peak_mb': 229, 'segments': 2642, 'segments_in_field': 1592, 'megabytes': 2.6, 'load_start': 7.3}
+01:48:23 trees 6022 {'wall_s': 0.1, 'cpu_s': 0.0, 'peak_mb': 229, 'segments': 2712, 'segments_in_field': 1596, 'megabytes': 2.6, 'load_start': 7.3}
+01:48:23 trees 6023 {'wall_s': 0.0, 'cpu_s': 0.0, 'peak_mb': 229, 'segments': 2663, 'segments_in_field': 1615, 'megabytes': 2.6, 'load_start': 7.3}
+01:48:24 trees 6024 {'wall_s': 0.1, 'cpu_s': 0.0, 'peak_mb': 229, 'segments': 2815, 'segments_in_field': 1804, 'megabytes': 2.6, 'load_start': 7.3}
+01:48:24 trees 6025 {'wall_s': 0.1, 'cpu_s': 0.0, 'peak_mb': 229, 'segments': 2710, 'segments_in_field': 1620, 'megabytes': 2.6, 'load_start': 7.3}
+01:48:24 trees 6026 {'wall_s': 0.0, 'cpu_s': 0.0, 'peak_mb': 232, 'segments': 2958, 'segments_in_field': 1820, 'megabytes': 2.7, 'load_start': 7.3}
+01:48:24 trees 6027 {'wall_s': 0.0, 'cpu_s': 0.0, 'peak_mb': 232, 'segments': 2876, 'segments_in_field': 1728, 'megabytes': 2.7, 'load_start': 7.3}
+01:48:24 trees 6028 {'wall_s': 0.1, 'cpu_s': 0.0, 'peak_mb': 232, 'segments': 2855, 'segments_in_field': 1799, 'megabytes': 2.6, 'load_start': 7.3}
+01:48:24 trees 6029 {'wall_s': 0.1, 'cpu_s': 0.0, 'peak_mb': 237, 'segments': 3024, 'segments_in_field': 1784, 'megabytes': 2.7, 'load_start': 7.3}
+01:48:24 trees 6030 {'wall_s': 0.1, 'cpu_s': 0.0, 'peak_mb': 237, 'segments': 2520, 'segments_in_field': 1592, 'megabytes': 2.6, 'load_start': 7.3}
+01:48:24 trees 6031 {'wall_s': 0.1, 'cpu_s': 0.0, 'peak_mb': 237, 'segments': 2729, 'segments_in_field': 1569, 'megabytes': 2.7, 'load_start': 7.3}
+01:48:24 trees 6032 {'wall_s': 0.1, 'cpu_s': 0.0, 'peak_mb': 239, 'segments': 2446, 'segments_in_field': 1470, 'megabytes': 2.6, 'load_start': 7.3}
+01:49:52 growth 6002 {'wall_s': 42.8, 'cpu_s': 25.3, 'peak_mb': 430, 'segments': 108109, 'segments_in_field': 63313, 'megabytes': 10.2, 'load_start': 6.4}
+01:50:17 growth 6003 {'wall_s': 24.3, 'cpu_s': 14.6, 'peak_mb': 430, 'segments': 70172, 'segments_in_field': 40984, 'megabytes': 7.4, 'load_start': 6.8}
+01:50:43 growth 6004 {'wall_s': 26.6, 'cpu_s': 15.4, 'peak_mb': 430, 'segments': 74492, 'segments_in_field': 43532, 'megabytes': 7.7, 'load_start': 6.8}
+01:51:18 growth 6005 {'wall_s': 34.3, 'cpu_s': 18.6, 'peak_mb': 430, 'segments': 85351, 'segments_in_field': 49351, 'megabytes': 8.6, 'load_start': 6.8}
+01:51:55 growth 6006 {'wall_s': 37.4, 'cpu_s': 19.1, 'peak_mb': 430, 'segments': 86138, 'segments_in_field': 50329, 'megabytes': 8.6, 'load_start': 7.1}
+01:52:38 growth 6007 {'wall_s': 42.9, 'cpu_s': 23.2, 'peak_mb': 449, 'segments': 100478, 'segments_in_field': 59540, 'megabytes': 9.6, 'load_start': 7.7}
+01:53:06 growth 6008 {'wall_s': 28.6, 'cpu_s': 16.1, 'peak_mb': 449, 'segments': 76020, 'segments_in_field': 44398, 'megabytes': 7.9, 'load_start': 7.3}
+01:53:38 growth 6009 {'wall_s': 31.8, 'cpu_s': 20.4, 'peak_mb': 449, 'segments': 95230, 'segments_in_field': 55211, 'megabytes': 9.2, 'load_start': 7.0}
+01:54:09 growth 6010 {'wall_s': 30.3, 'cpu_s': 19.1, 'peak_mb': 449, 'segments': 90552, 'segments_in_field': 52397, 'megabytes': 9.0, 'load_start': 6.8}
+01:54:34 growth 6011 {'wall_s': 25.9, 'cpu_s': 18.5, 'peak_mb': 449, 'segments': 88422, 'segments_in_field': 51303, 'megabytes': 8.8, 'load_start': 6.6}
+01:54:58 growth 6012 {'wall_s': 23.7, 'cpu_s': 15.5, 'peak_mb': 449, 'segments': 75837, 'segments_in_field': 44211, 'megabytes': 7.9, 'load_start': 6.4}
+01:55:30 growth 6013 {'wall_s': 31.4, 'cpu_s': 18.4, 'peak_mb': 449, 'segments': 84707, 'segments_in_field': 48761, 'megabytes': 8.5, 'load_start': 6.4}
+01:55:56 growth 6014 {'wall_s': 26.7, 'cpu_s': 18.1, 'peak_mb': 449, 'segments': 87360, 'segments_in_field': 50898, 'megabytes': 8.7, 'load_start': 6.8}
+01:56:24 growth 6015 {'wall_s': 27.4, 'cpu_s': 21.3, 'peak_mb': 456, 'segments': 101199, 'segments_in_field': 58634, 'megabytes': 9.7, 'load_start': 6.6}
+01:56:50 growth 6016 {'wall_s': 25.9, 'cpu_s': 19.0, 'peak_mb': 456, 'segments': 89117, 'segments_in_field': 51754, 'megabytes': 8.9, 'load_start': 6.5}
+01:57:12 growth 6017 {'wall_s': 22.3, 'cpu_s': 16.6, 'peak_mb': 456, 'segments': 79634, 'segments_in_field': 46229, 'megabytes': 8.2, 'load_start': 6.2}
+01:57:34 growth 6018 {'wall_s': 21.9, 'cpu_s': 17.2, 'peak_mb': 456, 'segments': 87655, 'segments_in_field': 51021, 'megabytes': 8.8, 'load_start': 6.0}
+01:57:57 growth 6019 {'wall_s': 23.0, 'cpu_s': 18.1, 'peak_mb': 456, 'segments': 85548, 'segments_in_field': 50251, 'megabytes': 8.6, 'load_start': 5.9}
+01:58:23 growth 6020 {'wall_s': 26.3, 'cpu_s': 20.1, 'peak_mb': 456, 'segments': 90623, 'segments_in_field': 52491, 'megabytes': 9.0, 'load_start': 5.6}
+01:58:40 growth 6021 {'wall_s': 17.0, 'cpu_s': 13.6, 'peak_mb': 456, 'segments': 70769, 'segments_in_field': 41464, 'megabytes': 7.4, 'load_start': 5.6}
+01:59:07 growth 6022 {'wall_s': 26.6, 'cpu_s': 21.7, 'peak_mb': 456, 'segments': 100580, 'segments_in_field': 59425, 'megabytes': 9.6, 'load_start': 5.5}
+01:59:29 growth 6023 {'wall_s': 22.2, 'cpu_s': 16.7, 'peak_mb': 456, 'segments': 82177, 'segments_in_field': 48005, 'megabytes': 8.3, 'load_start': 5.5}
+01:59:52 growth 6024 {'wall_s': 23.5, 'cpu_s': 18.0, 'peak_mb': 456, 'segments': 84167, 'segments_in_field': 49633, 'megabytes': 8.5, 'load_start': 5.4}
+02:00:24 growth 6025 {'wall_s': 31.3, 'cpu_s': 23.1, 'peak_mb': 479, 'segments': 107201, 'segments_in_field': 62457, 'megabytes': 10.1, 'load_start': 5.4}
+02:00:47 growth 6026 {'wall_s': 23.6, 'cpu_s': 17.7, 'peak_mb': 479, 'segments': 84168, 'segments_in_field': 49513, 'megabytes': 8.5, 'load_start': 5.6}
+02:01:11 growth 6027 {'wall_s': 23.5, 'cpu_s': 16.3, 'peak_mb': 479, 'segments': 82055, 'segments_in_field': 47266, 'megabytes': 8.3, 'load_start': 5.7}
+02:01:30 growth 6028 {'wall_s': 19.2, 'cpu_s': 17.6, 'peak_mb': 479, 'segments': 86568, 'segments_in_field': 50874, 'megabytes': 8.6, 'load_start': 5.8}
+02:01:49 growth 6029 {'wall_s': 19.2, 'cpu_s': 18.1, 'peak_mb': 479, 'segments': 84634, 'segments_in_field': 49479, 'megabytes': 8.6, 'load_start': 5.6}
+02:02:08 growth 6030 {'wall_s': 19.3, 'cpu_s': 18.1, 'peak_mb': 479, 'segments': 86866, 'segments_in_field': 50411, 'megabytes': 8.7, 'load_start': 5.2}
+02:02:29 growth 6031 {'wall_s': 20.1, 'cpu_s': 16.3, 'peak_mb': 479, 'segments': 79347, 'segments_in_field': 46290, 'megabytes': 8.2, 'load_start': 5.1}
+02:02:53 growth 6032 {'wall_s': 24.4, 'cpu_s': 19.6, 'peak_mb': 479, 'segments': 94944, 'segments_in_field': 55354, 'megabytes': 9.2, 'load_start': 5.0}

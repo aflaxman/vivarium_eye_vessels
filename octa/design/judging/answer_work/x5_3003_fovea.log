@@ -1,0 +1,9 @@
+bed 1: target 24.1 (0.0..27.0), bed on 92 % of field, made 22.4 (0.87 of target x excess) | blind 0.00 % | parts 3 largest 0.990 small removed 2 (0.99 %) | 2-way 26.5 % 4-way 0.0 %
+     places: cells 230 enough bed 217 (not kind 0: 78) exist 223 moved 84 [60.0, 120.0] lost 0 | to capillary um p50/p95/p99/max [11, 31, 67, 155] | beyond 0.12: 1 0.20: 0 0.30: 0 targets there []
+     parts left wholly inside 0: feeding only 0, draining only 0, no place 0; share of bed 0.00 % extents []
+bed 2: target 22.6 (0.0..26.8), bed on 89 % of field, made 24.4 (0.99 of target x excess) | blind 0.00 % | parts 1 largest 1.000 small removed 0 (0.00 %) | 2-way 1.0 % 4-way 0.0 %
+     places: cells 230 enough bed 214 (not kind 0: 0) exist 220 moved 6 [90.0, 120.0] lost 0 | to capillary um p50/p95/p99/max [11, 30, 34, 39] | beyond 0.12: 0 0.20: 0 0.30: 0 targets there []
+     parts left wholly inside 0: feeding only 0, draining only 0, no place 0; share of bed 0.00 % extents []
+bed 3: target 18.7 (0.0..21.8), bed on 87 % of field, made 20.5 (1.00 of target x excess) | blind 0.00 % | parts 1 largest 1.000 small removed 0 (0.00 %) | 2-way 1.5 % 4-way 0.0 %
+     places: cells 361 enough bed 331 (not kind 0: 0) exist 342 moved 11 [80.0, 120.0] lost 0 | to capillary um p50/p95/p99/max [12, 35, 40, 45] | beyond 0.12: 0 0.20: 0 0.30: 0 targets there []
+seconds 3.2

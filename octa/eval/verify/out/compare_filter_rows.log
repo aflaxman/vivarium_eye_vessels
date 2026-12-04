@@ -1,0 +1,16 @@
+giarratano/adaptive_threshold    SAME parameters; training 0.859848 / record 0.859848; test dice 0.840313 / record 0.840313 (largest per image 0.0e+00); search ids: 21 of 21 training images, equal to the record's: True; margin to the runner-up 0.0010
+giarratano/vesselness            SAME parameters; training 0.867333 / record 0.867333; test dice 0.867413 / record 0.867413 (largest per image 0.0e+00); search ids: 21 of 21 training images, equal to the record's: True; margin to the runner-up 0.0003
+rose1_svc/adaptive_threshold     SAME parameters; training 0.713151 / record 0.713152; test dice 0.709983 / record 0.709983 (largest per image 0.0e+00); search ids: 25 of 25 training images, equal to the record's: True; margin to the runner-up 0.0003
+                                 with 80 and 160 px allowed: {'sigma_pre': 1.0, 'sigma_win': 4.0} cut 0.2 min 80: training 0.7164, test 0.7073
+rose1_svc/vesselness             SAME parameters; training 0.743992 / record 0.743992; test dice 0.734629 / record 0.734629 (largest per image 0.0e+00); search ids: 25 of 25 training images, equal to the record's: True; margin to the runner-up 0.0005
+octa500_3m/adaptive_threshold    SAME parameters; training 0.814152 / record 0.814152; test dice 0.813282 / record 0.813277 (largest per image 1.1e-04); search ids: 30 of 140 training images, equal to the record's: True; margin to the runner-up 0.0012
+octa500_3m/vesselness            SAME parameters; training 0.810368 / record 0.810368; test dice 0.810533 / record 0.810533 (largest per image 0.0e+00); search ids: 30 of 140 training images, equal to the record's: True; margin to the runner-up 0.0030
+rose1_dvc/adaptive_threshold     SAME parameters; training 0.362922 / record 0.362922; test cl_f1 0.364362 / record 0.364362 (largest per image 0.0e+00); search ids: 10 of 25 training images, equal to the record's: True; margin to the runner-up 0.0089
+                                 with 80 and 160 px allowed: {'sigma_pre': 1.0, 'sigma_win': 4.0} cut 0.3 min 160: training 0.4629, test 0.3650
+rose1_dvc/vesselness             SAME parameters; training 0.380039 / record 0.380039; test cl_f1 0.378411 / record 0.378411 (largest per image 0.0e+00); search ids: 10 of 25 training images, equal to the record's: True; margin to the runner-up 0.0036
+                                 with 80 and 160 px allowed: {'sigmas': [1.0, 1.5, 2.0], 'beta': 1.0, 'c_rel': 0.25} cut 0.6 min 160: training 0.4496, test 0.3101
+best filter of giarratano by training score: vesselness, test dice 0.8674; with the wide grid: vesselness, training 0.8673, test 0.8674
+best filter of rose1_svc by training score: vesselness, test dice 0.7346; with the wide grid: vesselness, training 0.7440, test 0.7346
+best filter of octa500_3m by training score: adaptive_threshold, test dice 0.8133; with the wide grid: adaptive_threshold, training 0.8142, test 0.8133
+best filter of rose1_dvc by training score: vesselness, test cl_f1 0.3784; with the wide grid: adaptive_threshold, training 0.4629, test 0.3650
+all rows of the file reproduce the records: True (8 of 8 rows searched so far)

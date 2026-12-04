@@ -1,0 +1,662 @@
+{
+ "device": "angiovue_3mm",
+ "target": "real",
+ "sets": [
+  [
+   "rose1",
+   "self_w"
+  ],
+  [
+   "giarratano",
+   "hand_w"
+  ]
+ ],
+ "fixed": {
+  "lmax": 8.0,
+  "twide": 1.0,
+  "smooth": 0.0
+ },
+ "cost_statistics": {
+  "scan": [
+   "ridge_over_V",
+   "ridge_beading_cv",
+   "wide_grain_cv",
+   "wide_edge_um",
+   "V_over_W"
+  ],
+  "region": [
+   "ridge_over_W",
+   "ridge_beading_cv"
+  ]
+ },
+ "dropped_from_the_cost": "wide_edge_um",
+ "forms": {
+  "W-D17": {
+   "form": "W-D17",
+   "device": "angiovue_3mm",
+   "sets": [
+    "rose1 self_w (10 pictures, target real)",
+    "giarratano hand_w (21 pictures, target real)"
+   ],
+   "fixed": {
+    "lmax": 8.0,
+    "smooth": 0.0
+   },
+   "free": [
+    "cv",
+    "lnb",
+    "depth"
+   ],
+   "theta": {
+    "cv": 0.5201769966672771,
+    "B": 0.22733714617275025,
+    "depth": 0.0,
+    "pairs": 1.0
+   },
+   "cost": 2.7652830581928187,
+   "misses_in_sd": {
+    "rose1:ridge_over_V": -0.591,
+    "rose1:ridge_beading_cv": -0.566,
+    "rose1:wide_grain_cv": 1.011,
+    "rose1:V_over_W": 0.613,
+    "giarratano:ridge_over_W": 0.189,
+    "giarratano:ridge_beading_cv": -0.814
+   },
+   "cost_by_pairs": {
+    "1": 2.7652830581928187,
+    "2": 4.869853097300591,
+    "3": 6.916823399699396
+   },
+   "theta_by_pairs": {
+    "1": {
+     "cv": 0.5201769966672771,
+     "B": 0.22733714617275025,
+     "depth": 0.0
+    },
+    "2": {
+     "cv": 0.3834539516400809,
+     "B": 0.24623625327047766,
+     "depth": 13.987493562232268
+    },
+    "3": {
+     "cv": 0.38991423682293463,
+     "B": 0.25238503458922507,
+     "depth": 11.129604056835326
+    }
+   },
+   "surface_residual_sd": {
+    "rose1:ridge_over_V": 0.149,
+    "rose1:ridge_beading_cv": 0.576,
+    "rose1:wide_grain_cv": 1.343,
+    "rose1:V_over_W": 0.417,
+    "giarratano:ridge_over_W": 0.816,
+    "giarratano:ridge_beading_cv": 0.559
+   },
+   "surface_degree": {
+    "rose1:ridge_over_V": "with squares and products",
+    "rose1:ridge_beading_cv": "with squares and products",
+    "rose1:wide_grain_cv": "with squares",
+    "rose1:V_over_W": "with squares and products",
+    "giarratano:ridge_over_W": "with squares and products",
+    "giarratano:ridge_beading_cv": "with squares and products"
+   },
+   "surface_left_out_error_sd": {
+    "rose1:ridge_over_V": [
+     0.4431249925018783,
+     0.3381807224323889,
+     0.18543440205858627
+    ],
+    "rose1:ridge_beading_cv": [
+     1.5031772451459213,
+     1.2113599938622122,
+     0.6921830816259898
+    ],
+    "rose1:wide_grain_cv": [
+     1.5776705242563969,
+     1.3856305318663746,
+     1.4569616091669797
+    ],
+    "rose1:V_over_W": [
+     0.6757710400966394,
+     0.6011517218795919,
+     0.5105296059996525
+    ],
+    "giarratano:ridge_over_W": [
+     0.8894278482667196,
+     0.8784422398160249,
+     0.8288473620654098
+    ],
+    "giarratano:ridge_beading_cv": [
+     0.6895961496289222,
+     0.6423521678274335,
+     0.5653618904838804
+    ]
+   },
+   "interval": {
+    "cv": [
+     0.3211750296518443,
+     0.6047087952359573
+    ],
+    "B": [
+     0.11616573105602715,
+     0.42947497002921514
+    ],
+    "depth": [
+     0.0,
+     22.0
+    ],
+    "pairs": [
+     1.0,
+     1.0
+    ]
+   },
+   "interval_68": {
+    "cv": [
+     0.3672781542803631,
+     0.5469759775514842
+    ],
+    "B": [
+     0.16450664067218596,
+     0.30827162552069765
+    ],
+    "depth": [
+     0.0,
+     15.956870698891555
+    ],
+    "pairs": [
+     1.0,
+     1.0
+    ]
+   },
+   "bootstrap_median": {
+    "cv": 0.4660912632844846,
+    "B": 0.2501685408444586,
+    "depth": 2.3267171884037667,
+    "pairs": 1.0
+   },
+   "at_the_box": {
+    "cv": 0.02,
+    "B": 0.01,
+    "depth": 0.46,
+    "pairs": 1.0
+   },
+   "pairs_lowest_cost_share": {
+    "1": 0.85,
+    "2": 0.13,
+    "3": 0.02
+   },
+   "bootstrap_cost_median": 2.070514530692522,
+   "boot": 200,
+   "sd_between_real_pictures": {
+    "rose1:ridge_over_V": 0.05176697832201784,
+    "rose1:ridge_beading_cv": 0.006778880305199681,
+    "rose1:wide_grain_cv": 0.009264160849454237,
+    "rose1:V_over_W": 0.04257261782170601,
+    "giarratano:ridge_over_W": 0.03505846308127969,
+    "giarratano:ridge_beading_cv": 0.02008193545382308
+   },
+   "rows": {
+    "rose1": 80,
+    "giarratano": 504
+   }
+  },
+  "W-I1": {
+   "form": "W-I1",
+   "device": "angiovue_3mm",
+   "sets": [
+    "rose1 self_w (10 pictures, target real)",
+    "giarratano hand_w (21 pictures, target real)"
+   ],
+   "fixed": {
+    "lmax": 8.0,
+    "smooth": 0.0
+   },
+   "free": [
+    "cv",
+    "lnb",
+    "depth"
+   ],
+   "theta": {
+    "cv": 0.5033029689350914,
+    "B": 0.18878705086818257,
+    "depth": 0.0,
+    "pairs": 1.0
+   },
+   "cost": 3.161391503857492,
+   "misses_in_sd": {
+    "rose1:ridge_over_V": -1.265,
+    "rose1:ridge_beading_cv": -0.456,
+    "rose1:wide_grain_cv": 0.712,
+    "rose1:V_over_W": 0.827,
+    "giarratano:ridge_over_W": -0.216,
+    "giarratano:ridge_beading_cv": -0.34
+   },
+   "cost_by_pairs": {
+    "1": 3.161391503857492,
+    "2": 8.045231478609955,
+    "3": 6.237417887146813
+   },
+   "theta_by_pairs": {
+    "1": {
+     "cv": 0.5033029689350914,
+     "B": 0.18878705086818257,
+     "depth": 0.0
+    },
+    "2": {
+     "cv": 0.34803028419938137,
+     "B": 0.249887752550279,
+     "depth": 22.0
+    },
+    "3": {
+     "cv": 0.4714194092137234,
+     "B": 0.150303901385146,
+     "depth": 0.0
+    }
+   },
+   "surface_residual_sd": {
+    "rose1:ridge_over_V": 0.22,
+    "rose1:ridge_beading_cv": 0.707,
+    "rose1:wide_grain_cv": 1.348,
+    "rose1:V_over_W": 0.475,
+    "giarratano:ridge_over_W": 0.822,
+    "giarratano:ridge_beading_cv": 0.637
+   },
+   "surface_degree": {
+    "rose1:ridge_over_V": "with squares and products",
+    "rose1:ridge_beading_cv": "with squares and products",
+    "rose1:wide_grain_cv": "with squares",
+    "rose1:V_over_W": "with squares and products",
+    "giarratano:ridge_over_W": "with squares and products",
+    "giarratano:ridge_beading_cv": "with squares and products"
+   },
+   "surface_left_out_error_sd": {
+    "rose1:ridge_over_V": [
+     0.4713017671014637,
+     0.4009290403564531,
+     0.2710441492828021
+    ],
+    "rose1:ridge_beading_cv": [
+     1.60925494422098,
+     1.3282850123120156,
+     0.827509805932319
+    ],
+    "rose1:wide_grain_cv": [
+     1.5876082911030358,
+     1.4440713420771298,
+     1.4869533500457959
+    ],
+    "rose1:V_over_W": [
+     0.740643633174608,
+     0.6426806143362637,
+     0.5976985647646778
+    ],
+    "giarratano:ridge_over_W": [
+     0.8995471727204105,
+     0.8768463635817414,
+     0.8402752444166405
+    ],
+    "giarratano:ridge_beading_cv": [
+     0.7527784039557442,
+     0.685767050929852,
+     0.643128625171845
+    ]
+   },
+   "interval": {
+    "cv": [
+     0.3,
+     0.5475464223761376
+    ],
+    "B": [
+     0.10822115645732452,
+     0.40360383336400424
+    ],
+    "depth": [
+     0.0,
+     22.0
+    ],
+    "pairs": [
+     1.0,
+     3.0
+    ]
+   },
+   "interval_68": {
+    "cv": [
+     0.3188634230264087,
+     0.5171059467590057
+    ],
+    "B": [
+     0.14229778862823966,
+     0.2952336110634685
+    ],
+    "depth": [
+     0.0,
+     22.0
+    ],
+    "pairs": [
+     1.0,
+     1.0
+    ]
+   },
+   "bootstrap_median": {
+    "cv": 0.4475154898118475,
+    "B": 0.21833226841856046,
+    "depth": 0.6221961724182956,
+    "pairs": 1.0
+   },
+   "at_the_box": {
+    "cv": 0.12,
+    "B": 0.02,
+    "depth": 0.75,
+    "pairs": 0.965
+   },
+   "pairs_lowest_cost_share": {
+    "1": 0.83,
+    "2": 0.08,
+    "3": 0.09
+   },
+   "bootstrap_cost_median": 2.8677845832384348,
+   "boot": 200,
+   "sd_between_real_pictures": {
+    "rose1:ridge_over_V": 0.05176697832201784,
+    "rose1:ridge_beading_cv": 0.006778880305199681,
+    "rose1:wide_grain_cv": 0.009264160849454237,
+    "rose1:V_over_W": 0.04257261782170601,
+    "giarratano:ridge_over_W": 0.03505846308127969,
+    "giarratano:ridge_beading_cv": 0.02008193545382308
+   },
+   "rows": {
+    "rose1": 80,
+    "giarratano": 504
+   }
+  },
+  "W-light": {
+   "form": "W-light",
+   "device": "angiovue_3mm",
+   "sets": [
+    "rose1 self_w (10 pictures, target real)",
+    "giarratano hand_w (21 pictures, target real)"
+   ],
+   "fixed": {
+    "twide": 1.0,
+    "smooth": 0.0
+   },
+   "free": [
+    "cv",
+    "lnb",
+    "wcap"
+   ],
+   "theta": {
+    "cv": 0.6265409294237152,
+    "B": 0.16943673606582407,
+    "wcap": 0.3391216336740888,
+    "pairs": 1.0
+   },
+   "cost": 2.36998783001327,
+   "misses_in_sd": {
+    "rose1:ridge_over_V": 0.148,
+    "rose1:ridge_beading_cv": 0.374,
+    "rose1:wide_grain_cv": -0.038,
+    "rose1:V_over_W": 1.111,
+    "giarratano:ridge_over_W": 0.804,
+    "giarratano:ridge_beading_cv": -0.571
+   },
+   "cost_by_pairs": {
+    "1": 2.36998783001327,
+    "2": 2.372297118847569,
+    "3": 1.71760402592821
+   },
+   "theta_by_pairs": {
+    "1": {
+     "cv": 0.6265409294237152,
+     "B": 0.16943673606582407,
+     "wcap": 0.3391216336740888
+    },
+    "2": {
+     "cv": 0.5677967402421769,
+     "B": 0.1885629086281709,
+     "wcap": 0.2688605525724718
+    },
+    "3": {
+     "cv": 0.5504238053964852,
+     "B": 0.19455830001655192,
+     "wcap": 0.14559537768930622
+    }
+   },
+   "surface_residual_sd": {
+    "rose1:ridge_over_V": 0.138,
+    "rose1:ridge_beading_cv": 0.419,
+    "rose1:wide_grain_cv": 1.118,
+    "rose1:V_over_W": 0.51,
+    "giarratano:ridge_over_W": 0.733,
+    "giarratano:ridge_beading_cv": 0.513
+   },
+   "surface_degree": {
+    "rose1:ridge_over_V": "with squares and products",
+    "rose1:ridge_beading_cv": "with squares and products",
+    "rose1:wide_grain_cv": "first degree",
+    "rose1:V_over_W": "first degree",
+    "giarratano:ridge_over_W": "with squares and products",
+    "giarratano:ridge_beading_cv": "with squares and products"
+   },
+   "surface_left_out_error_sd": {
+    "rose1:ridge_over_V": [
+     0.28861952766683596,
+     0.26021831083575536,
+     0.16502334615187897
+    ],
+    "rose1:ridge_beading_cv": [
+     1.049782803590235,
+     0.8956409574185509,
+     0.5038046082628926
+    ],
+    "rose1:wide_grain_cv": [
+     1.1107298936431276,
+     1.119301473917337,
+     1.1941412832309048
+    ],
+    "rose1:V_over_W": [
+     0.5185250126239128,
+     0.5250137677607686,
+     0.6675563727557006
+    ],
+    "giarratano:ridge_over_W": [
+     0.7961836622838546,
+     0.7970123665361823,
+     0.7481551610008326
+    ],
+    "giarratano:ridge_beading_cv": [
+     0.6133084063107218,
+     0.5651226460065111,
+     0.5205809989332085
+    ]
+   },
+   "interval": {
+    "cv": [
+     0.5343044371885625,
+     0.747219869574789
+    ],
+    "B": [
+     0.12852837624294328,
+     0.2408490860994646
+    ],
+    "wcap": [
+     0.0,
+     0.4
+    ],
+    "pairs": [
+     1.0,
+     3.0
+    ]
+   },
+   "interval_68": {
+    "cv": [
+     0.5705682000072523,
+     0.6635759405690138
+    ],
+    "B": [
+     0.14732448123685662,
+     0.2042340760111761
+    ],
+    "wcap": [
+     0.07694147218726105,
+     0.3807042383175438
+    ],
+    "pairs": [
+     1.0,
+     3.0
+    ]
+   },
+   "bootstrap_median": {
+    "cv": 0.6254959937777347,
+    "B": 0.17590383164411522,
+    "wcap": 0.3006651408630895,
+    "pairs": 1.0
+   },
+   "at_the_box": {
+    "cv": 0.0,
+    "B": 0.0,
+    "wcap": 0.11,
+    "pairs": 0.99
+   },
+   "pairs_lowest_cost_share": {
+    "1": 0.15,
+    "2": 0.07,
+    "3": 0.78
+   },
+   "bootstrap_cost_median": 2.3033819691208643,
+   "boot": 200,
+   "sd_between_real_pictures": {
+    "rose1:ridge_over_V": 0.05176697832201784,
+    "rose1:ridge_beading_cv": 0.006778880305199681,
+    "rose1:wide_grain_cv": 0.009264160849454237,
+    "rose1:V_over_W": 0.04257261782170601,
+    "giarratano:ridge_over_W": 0.03505846308127969,
+    "giarratano:ridge_beading_cv": 0.02008193545382308
+   },
+   "rows": {
+    "rose1": 80,
+    "giarratano": 504
+   }
+  },
+  "LN-D17": {
+   "form": "LN-D17",
+   "device": "angiovue_3mm",
+   "sets": [
+    "rose1 self_w (10 pictures, target real)",
+    "giarratano hand_w (21 pictures, target real)"
+   ],
+   "fixed": {
+    "smooth": 0.0
+   },
+   "free": [
+    "cv",
+    "lnb"
+   ],
+   "theta": {
+    "cv": 0.4971827087590871,
+    "B": 0.16196599232250145
+   },
+   "cost": 4.3176748650403125,
+   "misses_in_sd": {
+    "rose1:ridge_over_V": -0.245,
+    "rose1:ridge_beading_cv": -0.826,
+    "rose1:wide_grain_cv": 1.659,
+    "rose1:V_over_W": 0.853,
+    "giarratano:ridge_over_W": 0.12,
+    "giarratano:ridge_beading_cv": -0.281
+   },
+   "cost_by_pairs": null,
+   "theta_by_pairs": null,
+   "surface_residual_sd": {
+    "rose1:ridge_over_V": 0.15,
+    "rose1:ridge_beading_cv": 0.496,
+    "rose1:wide_grain_cv": 1.138,
+    "rose1:V_over_W": 0.386,
+    "giarratano:ridge_over_W": 0.86,
+    "giarratano:ridge_beading_cv": 0.561
+   },
+   "surface_degree": {
+    "rose1:ridge_over_V": "with squares and products",
+    "rose1:ridge_beading_cv": "with squares and products",
+    "rose1:wide_grain_cv": "first degree",
+    "rose1:V_over_W": "first degree",
+    "giarratano:ridge_over_W": "with squares and products",
+    "giarratano:ridge_beading_cv": "with squares and products"
+   },
+   "surface_left_out_error_sd": {
+    "rose1:ridge_over_V": [
+     0.38085722641855924,
+     0.3190259774638755,
+     0.1543455817684268
+    ],
+    "rose1:ridge_beading_cv": [
+     0.808199348828713,
+     0.8172644260095373,
+     0.5307805457185281
+    ],
+    "rose1:wide_grain_cv": [
+     1.0495495273353952,
+     1.072546207018858,
+     1.2181948240618459
+    ],
+    "rose1:V_over_W": [
+     0.359189491543324,
+     0.38786484142819355,
+     0.41121158795013735
+    ],
+    "giarratano:ridge_over_W": [
+     0.8978381851941034,
+     0.9011425377332004,
+     0.8563861980033614
+    ],
+    "giarratano:ridge_beading_cv": [
+     0.6056589972137248,
+     0.589053655494231,
+     0.5563628680236639
+    ]
+   },
+   "interval": {
+    "cv": [
+     0.4711962114614615,
+     0.5290486139259718
+    ],
+    "B": [
+     0.11367861198665445,
+     0.2299903486897691
+    ]
+   },
+   "interval_68": {
+    "cv": [
+     0.48166096345541703,
+     0.5104454390159053
+    ],
+    "B": [
+     0.13890076162729506,
+     0.1941720516337185
+    ]
+   },
+   "bootstrap_median": {
+    "cv": 0.4958009710345561,
+    "B": 0.16355071518080283
+   },
+   "at_the_box": {
+    "cv": 0.0,
+    "B": 0.0
+   },
+   "bootstrap_cost_median": 4.406544275836752,
+   "boot": 200,
+   "sd_between_real_pictures": {
+    "rose1:ridge_over_V": 0.05176697832201784,
+    "rose1:ridge_beading_cv": 0.006778880305199681,
+    "rose1:wide_grain_cv": 0.009264160849454237,
+    "rose1:V_over_W": 0.04257261782170601,
+    "giarratano:ridge_over_W": 0.03505846308127969,
+    "giarratano:ridge_beading_cv": 0.02008193545382308
+   },
+   "rows": {
+    "rose1": 50,
+    "giarratano": 336
+   }
+  }
+ }
+}

@@ -1,0 +1,3037 @@
+{
+ "what": "Round 2, stance lobules: numbers of the prototype against targets, real tracings and real pictures, and the same numbers for the unchanged prototype units of round 1.",
+ "eyes": [
+  6001,
+  6002,
+  6003,
+  6004,
+  6005,
+  6006,
+  6007,
+  6008
+ ],
+ "how": {
+  "anatomy_targets": "proto/measure_graph.py: the code of the anatomy judge of round 1 (design/judging/anatomy_code: netlib, m1_beds_2mm_nasal, m24_fovea, m6_free_zone) on 4 mm fields at (0.5, 0); mean over the eyes; units: its unchanged prototype, eye 6001",
+  "verdict": "meets: the mean of the eyes is inside the tolerance; near: outside by less than half its width; misses: further",
+  "tracings": "proto/measure_trace.py: the development part (regions 1 to 30 of 55; regions 31 to 55 are the project's test part and are not read) of the hand-traced regions of Giarratano et al. (Optovue superficial slab, 0.9 mm, 9.9 um/px, doi:10.7488/ds/2729) and drawings of the networks (drawn vessels, bed of the nerve fibre layer, superficial bed) on the same grid at the tracings' stroke width, five windows per eye; regions beside the fovea",
+  "deep_slabs": "proto/measure_deep.py: 36 OCTAGON deep slabs (Topcon Triton, 3 mm) and the intermediate and deep bed of the networks (the cut that fits OCTAGON, coordinator's note of 07:30) through the copy of the instrument prototype export (preset triton_3mm, no motion lines)",
+  "loss": "proto/see.py, LOSS and lose(): what was taken out of a copy of a network before a comparison with real pictures"
+ },
+ "table": [
+  {
+   "quantity": "capillary length per area, superficial bed, 1 mm window at 2 mm nasal (mm/mm2)",
+   "target": "26.9 +- 12 % (Chan 2012)",
+   "mine_mean_of_8_eyes": 26.7675,
+   "mine_sd": 3.5827,
+   "mine_least_most": [
+    20.04,
+    30.62
+   ],
+   "mine_eye_6001": 30.41,
+   "units_round1_eye_6001": 23.33,
+   "verdict": "meets"
+  },
+  {
+   "quantity": "capillary length per area, intermediate bed, 1 mm window at 2 mm nasal (mm/mm2)",
+   "target": "23.6 +- 12 % (Chan 2012)",
+   "mine_mean_of_8_eyes": 23.1225,
+   "mine_sd": 2.2252,
+   "mine_least_most": [
+    20.12,
+    25.79
+   ],
+   "mine_eye_6001": 25.79,
+   "units_round1_eye_6001": 23.82,
+   "verdict": "meets"
+  },
+  {
+   "quantity": "capillary length per area, deep bed, 1 mm window at 2 mm nasal (mm/mm2)",
+   "target": "21.7 +- 12 % (Chan 2012)",
+   "mine_mean_of_8_eyes": 21.8613,
+   "mine_sd": 1.7229,
+   "mine_least_most": [
+    19.99,
+    24.87
+   ],
+   "mine_eye_6001": 24.87,
+   "units_round1_eye_6001": 22.19,
+   "verdict": "meets"
+  },
+  {
+   "quantity": "mean loop area wall to wall, superficial bed (um2)",
+   "target": "3954 +- 25 % (Chan 2012)",
+   "mine_mean_of_8_eyes": 4073.25,
+   "mine_sd": 600.3946,
+   "mine_least_most": [
+    3189.0,
+    5049.0
+   ],
+   "mine_eye_6001": 3189.0,
+   "units_round1_eye_6001": 3546.0,
+   "verdict": "meets"
+  },
+  {
+   "quantity": "mean loop area wall to wall, intermediate bed (um2)",
+   "target": "5424 +- 25 % (Chan 2012)",
+   "mine_mean_of_8_eyes": 7017.0,
+   "mine_sd": 1390.3437,
+   "mine_least_most": [
+    5265.0,
+    9620.0
+   ],
+   "mine_eye_6001": 5265.0,
+   "units_round1_eye_6001": 6167.0,
+   "verdict": "near"
+  },
+  {
+   "quantity": "mean loop area wall to wall, deep bed (um2)",
+   "target": "6867 +- 25 % (Chan 2012)",
+   "mine_mean_of_8_eyes": 7303.125,
+   "mine_sd": 1339.1055,
+   "mine_least_most": [
+    5320.0,
+    8706.0
+   ],
+   "mine_eye_6001": 5320.0,
+   "units_round1_eye_6001": 6731.0,
+   "verdict": "meets"
+  },
+  {
+   "quantity": "closedness of the superficial bed with the drawn vessels",
+   "target": "at least 0.85",
+   "mine_mean_of_8_eyes": 0.7732,
+   "mine_sd": 0.1073,
+   "mine_least_most": [
+    0.5595,
+    0.9122
+   ],
+   "mine_eye_6001": 0.777,
+   "units_round1_eye_6001": 0.7615,
+   "verdict": "near"
+  },
+  {
+   "quantity": "closedness, intermediate bed",
+   "target": "at least 0.85",
+   "mine_mean_of_8_eyes": 0.8452,
+   "mine_sd": 0.0712,
+   "mine_least_most": [
+    0.7046,
+    0.9514
+   ],
+   "mine_eye_6001": 0.8395,
+   "units_round1_eye_6001": 0.8326,
+   "verdict": "near"
+  },
+  {
+   "quantity": "closedness, deep bed",
+   "target": "at least 0.85",
+   "mine_mean_of_8_eyes": 0.8081,
+   "mine_sd": 0.087,
+   "mine_least_most": [
+    0.6233,
+    0.9116
+   ],
+   "mine_eye_6001": 0.7717,
+   "units_round1_eye_6001": 0.8389,
+   "verdict": "near"
+  },
+  {
+   "quantity": "capillary lumen, superficial bed, length-weighted mean (um)",
+   "target": "6.5 +- 0.4",
+   "mine_mean_of_8_eyes": 6.8074,
+   "mine_sd": 0.3941,
+   "mine_least_most": [
+    6.437,
+    7.54
+   ],
+   "mine_eye_6001": 6.62,
+   "units_round1_eye_6001": 6.111,
+   "verdict": "meets"
+  },
+  {
+   "quantity": "capillary lumen, SD within the window, superficial bed (um)",
+   "target": "0.9 +- 0.3",
+   "mine_mean_of_8_eyes": 0.8996,
+   "mine_sd": 0.0822,
+   "mine_least_most": [
+    0.8304,
+    1.081
+   ],
+   "mine_eye_6001": 0.8484,
+   "units_round1_eye_6001": 1.291,
+   "verdict": "meets"
+  },
+  {
+   "quantity": "share of junctions with four or more vessels",
+   "target": "at most 0.10",
+   "mine_mean_of_8_eyes": 0.0165,
+   "mine_sd": 0.0015,
+   "mine_least_most": [
+    0.0148,
+    0.0194
+   ],
+   "mine_eye_6001": 0.01619,
+   "units_round1_eye_6001": 0.533,
+   "verdict": "meets"
+  },
+  {
+   "quantity": "capillary length over chord between junctions (window)",
+   "target": "at least 1.10 (1.31 +- 0.40 on chosen segments)",
+   "mine_mean_of_8_eyes": 1.0969,
+   "mine_sd": 0.0051,
+   "mine_least_most": [
+    1.088,
+    1.104
+   ],
+   "mine_eye_6001": 1.101,
+   "units_round1_eye_6001": 1.119,
+   "verdict": "near"
+  },
+  {
+   "quantity": "capillary length between junctions, mean (um)",
+   "target": "40 to 230 (reported)",
+   "mine_mean_of_8_eyes": 78.5637,
+   "mine_sd": 3.0806,
+   "mine_least_most": [
+    74.36,
+    83.89
+   ],
+   "mine_eye_6001": 76.25,
+   "units_round1_eye_6001": 109.5,
+   "verdict": "meets"
+  },
+  {
+   "quantity": "blind ends of the model in the field",
+   "target": "0",
+   "mine_mean_of_8_eyes": 0.0,
+   "mine_sd": 0.0,
+   "mine_least_most": [
+    0.0,
+    0.0
+   ],
+   "mine_eye_6001": 0,
+   "units_round1_eye_6001": 0,
+   "verdict": "meets"
+  },
+  {
+   "quantity": "superficial capillary length in the 45 um band outside the outline (mm/mm2)",
+   "target": "28 to 37 (Tam 2010)",
+   "mine_mean_of_8_eyes": 36.7538,
+   "mine_sd": 2.2588,
+   "mine_least_most": [
+    31.95,
+    39.79
+   ],
+   "mine_eye_6001": 36.36,
+   "units_round1_eye_6001": 33.02,
+   "verdict": "meets"
+  },
+  {
+   "quantity": "beds 1 and 2: first 200 um outside the outline over the plateau",
+   "target": "0.78 +- 0.08 (Rosen 2019)",
+   "mine_mean_of_8_eyes": 0.8309,
+   "mine_sd": 0.1181,
+   "mine_least_most": [
+    0.6513,
+    1.067
+   ],
+   "mine_eye_6001": 0.8466426345695607,
+   "units_round1_eye_6001": 0.8240064882400648,
+   "verdict": "meets"
+  },
+  {
+   "quantity": "zone of the graph over the declared outline (area)",
+   "target": "about 1 (units: 0.995)",
+   "mine_mean_of_8_eyes": 1.1355,
+   "mine_sd": 0.0582,
+   "mine_least_most": [
+    1.099,
+    1.274
+   ],
+   "mine_eye_6001": 1.1,
+   "units_round1_eye_6001": 0.9983,
+   "verdict": "near"
+  },
+  {
+   "quantity": "deepest point of a vessel inside the declared outline (um)",
+   "target": "at most 3",
+   "mine_mean_of_8_eyes": 0.0901,
+   "mine_sd": 0.2547,
+   "mine_least_most": [
+    0.0,
+    0.7205
+   ],
+   "mine_eye_6001": 0.0,
+   "units_round1_eye_6001": 9.414,
+   "verdict": "meets"
+  },
+  {
+   "quantity": "largest circle in the zone, superficial slab (um)",
+   "target": "515 +- 120 (Bonnin 2024)",
+   "mine_mean_of_8_eyes": 526.95,
+   "mine_sd": 83.5056,
+   "mine_least_most": [
+    430.0,
+    667.6
+   ],
+   "mine_eye_6001": 562.4,
+   "units_round1_eye_6001": 526.4,
+   "verdict": "meets"
+  },
+  {
+   "quantity": "largest circle in the zone, intermediate bed (um)",
+   "target": "522 +- 120",
+   "mine_mean_of_8_eyes": 625.1375,
+   "mine_sd": 71.719,
+   "mine_least_most": [
+    514.4,
+    716.0
+   ],
+   "mine_eye_6001": 584.3,
+   "units_round1_eye_6001": 607.4,
+   "verdict": "meets"
+  },
+  {
+   "quantity": "largest circle in the zone, deep bed (um)",
+   "target": "740 +- 120",
+   "mine_mean_of_8_eyes": 647.2875,
+   "mine_sd": 81.0268,
+   "mine_least_most": [
+    546.1,
+    778.8
+   ],
+   "mine_eye_6001": 643.3,
+   "units_round1_eye_6001": 652.0,
+   "verdict": "meets"
+  },
+  {
+   "quantity": "superficial capillaries within 20 um of the wall of arteries of 20 um and more, over the plateau",
+   "target": "about 0 (units 0.02 to 0.04)",
+   "mine_mean_of_8_eyes": 0.0023,
+   "mine_sd": 0.003,
+   "mine_least_most": [
+    0.0,
+    0.009
+   ],
+   "mine_eye_6001": 0.0043953407049067035,
+   "units_round1_eye_6001": 0.06479957152729786,
+   "verdict": "meets"
+  },
+  {
+   "quantity": "superficial capillaries under the lumen of arteries of 20 um and more, over the plateau",
+   "target": "0",
+   "mine_mean_of_8_eyes": 0.0014,
+   "mine_sd": 0.0018,
+   "mine_least_most": [
+    0.0,
+    0.005
+   ],
+   "mine_eye_6001": 0.003131219765031099,
+   "units_round1_eye_6001": 0.044123372494816855,
+   "verdict": "meets"
+  },
+  {
+   "quantity": "collecting venules per mm2 of the ring 0.5 to 1.4 mm",
+   "target": "3 to 5 (3.5 to 4.3)",
+   "mine_mean_of_8_eyes": 4.1418,
+   "mine_sd": 0.7295,
+   "mine_least_most": [
+    3.1645,
+    5.5844
+   ],
+   "mine_eye_6001": 3.722922645424453,
+   "units_round1_eye_6001": 4.281361042238121,
+   "verdict": "meets"
+  },
+  {
+   "quantity": "lumen of the collecting venules (um)",
+   "target": "15 to 21 (18.8 +- 4.0)",
+   "mine_mean_of_8_eyes": 18.1661,
+   "mine_sd": 0.9389,
+   "mine_least_most": [
+    17.2257,
+    19.9518
+   ],
+   "mine_eye_6001": 17.712788316629265,
+   "units_round1_eye_6001": 11.871248557754356,
+   "verdict": "meets"
+  },
+  {
+   "quantity": "capillary length taken out as blind or without a way to both trees, over the length kept (field proper)",
+   "target": "at most 0.005",
+   "mine_mean_of_8_eyes": 0.0011,
+   "mine_sd": 0.0005,
+   "mine_least_most": [
+    0.0005,
+    0.0019
+   ],
+   "mine_eye_6001": 0.0006384298814328242,
+   "units_round1_eye_6001": null,
+   "verdict": "meets"
+  },
+  {
+   "quantity": "ends of arms and stems beyond their last junction, cut back, over the length kept (field proper)",
+   "target": "reported",
+   "mine_mean_of_8_eyes": 0.0188,
+   "mine_sd": 0.0039,
+   "mine_least_most": [
+    0.0149,
+    0.0254
+   ],
+   "mine_eye_6001": 0.014935251962363602,
+   "units_round1_eye_6001": null,
+   "verdict": "meets"
+  }
+ ],
+ "mine_by_eye": {
+  "6001": {
+   "length_superficial": 30.41,
+   "loop_superficial": 3189.0,
+   "closedness_superficial": 0.6137,
+   "lumen_superficial": 6.62,
+   "lumen_sd_superficial": 0.8484,
+   "length_intermediate": 25.79,
+   "loop_intermediate": 5265.0,
+   "closedness_intermediate": 0.8395,
+   "lumen_intermediate": 6.752,
+   "lumen_sd_intermediate": 1.089,
+   "length_deep": 24.87,
+   "loop_deep": 5320.0,
+   "closedness_deep": 0.7717,
+   "lumen_deep": 6.754,
+   "lumen_sd_deep": 1.059,
+   "closedness_superficial_with_drawn_vessels": 0.777,
+   "length_nerve_fibre_layer_bed": 34.37,
+   "between_junctions_um_mean": 76.25,
+   "between_junctions_um_median": 50.25,
+   "length_over_chord": 1.101,
+   "length_over_chord_field": 1.097,
+   "junctions_of_four_or_more": 0.01619,
+   "blind_ends": 0,
+   "zone_area_mm2": 0.3198,
+   "zone_measured_over_declared": 1.1,
+   "deepest_vessel_inside_outline_um": 0.0,
+   "circle_superficial_um": 562.4,
+   "circle_intermediate_um": 584.3,
+   "circle_deep_um": 643.3,
+   "band_45um_superficial": 36.36,
+   "first_200um_over_plateau_beds_1_and_2": 0.8466426345695607,
+   "ring_share_superficial": 0.9225,
+   "free_zone_within_20um_over_plateau_arteries_20um_and_more": 0.0043953407049067035,
+   "free_zone_under_the_lumen_over_plateau_arteries_20um_and_more": 0.003131219765031099,
+   "free_zone_width_um_half_plateau_arteries_20um_and_more": 25.0,
+   "per_mm2_of_the_ring_0p5_to_1p4_mm": 3.722922645424453,
+   "lumen_um_mean": 17.712788316629265,
+   "taken_out_mm": {
+    "blind": 43.2989,
+    "no_way_to_both_trees": 2.9927,
+    "kept": 3017.56,
+    "in_the_field_proper": {
+     "kept": 878.405,
+     "capillaries_of_the_three_beds": 0.5608,
+     "ends_of_arms_and_stems": 13.1192,
+     "bed_of_the_nerve_fibre_layer": 0.0,
+     "share_of_the_three_beds": 0.00064
+    }
+   },
+   "taken_out_share": 0.0006384298814328242,
+   "arms_and_stems_cut_back_share": 0.014935251962363602
+  },
+  "6002": {
+   "length_superficial": 29.36,
+   "loop_superficial": 3468.0,
+   "closedness_superficial": 0.6132,
+   "lumen_superficial": 6.518,
+   "lumen_sd_superficial": 0.8909,
+   "length_intermediate": 25.04,
+   "loop_intermediate": 6361.0,
+   "closedness_intermediate": 0.8321,
+   "lumen_intermediate": 6.58,
+   "lumen_sd_intermediate": 0.9187,
+   "length_deep": 23.76,
+   "loop_deep": 7375.0,
+   "closedness_deep": 0.9116,
+   "lumen_deep": 6.592,
+   "lumen_sd_deep": 0.7944,
+   "closedness_superficial_with_drawn_vessels": 0.7477,
+   "length_nerve_fibre_layer_bed": 32.18,
+   "between_junctions_um_mean": 78.13,
+   "between_junctions_um_median": 51.42,
+   "length_over_chord": 1.095,
+   "length_over_chord_field": 1.097,
+   "junctions_of_four_or_more": 0.01578,
+   "blind_ends": 0,
+   "zone_area_mm2": 0.4678,
+   "zone_measured_over_declared": 1.11,
+   "deepest_vessel_inside_outline_um": 0.0,
+   "circle_superficial_um": 667.6,
+   "circle_intermediate_um": 716.0,
+   "circle_deep_um": 778.8,
+   "band_45um_superficial": 37.8,
+   "first_200um_over_plateau_beds_1_and_2": 0.7892872677561673,
+   "ring_share_superficial": 0.8899,
+   "free_zone_within_20um_over_plateau_arteries_20um_and_more": 0.0011981368388365595,
+   "free_zone_under_the_lumen_over_plateau_arteries_20um_and_more": 0.0016540316737397786,
+   "free_zone_width_um_half_plateau_arteries_20um_and_more": 38.76772590829106,
+   "per_mm2_of_the_ring_0p5_to_1p4_mm": 3.722922645424453,
+   "lumen_um_mean": 17.435082961750833,
+   "taken_out_mm": {
+    "blind": 38.3988,
+    "no_way_to_both_trees": 1.9437,
+    "kept": 2784.15,
+    "in_the_field_proper": {
+     "kept": 771.824,
+     "capillaries_of_the_three_beds": 0.3607,
+     "ends_of_arms_and_stems": 11.7955,
+     "bed_of_the_nerve_fibre_layer": 0.0,
+     "share_of_the_three_beds": 0.00047
+    }
+   },
+   "taken_out_share": 0.00046733452185990595,
+   "arms_and_stems_cut_back_share": 0.01528262920043948
+  },
+  "6003": {
+   "length_superficial": 30.62,
+   "loop_superficial": 3870.0,
+   "closedness_superficial": 0.7959,
+   "lumen_superficial": 6.437,
+   "lumen_sd_superficial": 0.8599,
+   "length_intermediate": 24.21,
+   "loop_intermediate": 6416.0,
+   "closedness_intermediate": 0.8309,
+   "lumen_intermediate": 6.452,
+   "lumen_sd_intermediate": 0.911,
+   "length_deep": 19.99,
+   "loop_deep": 5427.0,
+   "closedness_deep": 0.6233,
+   "lumen_deep": 6.587,
+   "lumen_sd_deep": 0.7644,
+   "closedness_superficial_with_drawn_vessels": 0.9122,
+   "length_nerve_fibre_layer_bed": 29.73,
+   "between_junctions_um_mean": 76.85,
+   "between_junctions_um_median": 52.31,
+   "length_over_chord": 1.099,
+   "length_over_chord_field": 1.096,
+   "junctions_of_four_or_more": 0.0164,
+   "blind_ends": 0,
+   "zone_area_mm2": 0.4084,
+   "zone_measured_over_declared": 1.099,
+   "deepest_vessel_inside_outline_um": 0.0,
+   "circle_superficial_um": 591.4,
+   "circle_intermediate_um": 711.1,
+   "circle_deep_um": 719.0,
+   "band_45um_superficial": 31.95,
+   "first_200um_over_plateau_beds_1_and_2": 0.6513221076893526,
+   "ring_share_superficial": 0.9468,
+   "free_zone_within_20um_over_plateau_arteries_20um_and_more": 0.0012643388765505661,
+   "free_zone_under_the_lumen_over_plateau_arteries_20um_and_more": 0.0008290861816802989,
+   "free_zone_width_um_half_plateau_arteries_20um_and_more": 28.510102377986023,
+   "per_mm2_of_the_ring_0p5_to_1p4_mm": 4.281361042238121,
+   "lumen_um_mean": 17.22574052990453,
+   "taken_out_mm": {
+    "blind": 38.5644,
+    "no_way_to_both_trees": 0.5492,
+    "kept": 2664.74,
+    "in_the_field_proper": {
+     "kept": 747.617,
+     "capillaries_of_the_three_beds": 1.0109,
+     "ends_of_arms_and_stems": 11.3432,
+     "bed_of_the_nerve_fibre_layer": 0.0,
+     "share_of_the_three_beds": 0.00135
+    }
+   },
+   "taken_out_share": 0.0013521629390449922,
+   "arms_and_stems_cut_back_share": 0.015172474676204526
+  },
+  "6004": {
+   "length_superficial": 28.19,
+   "loop_superficial": 4085.0,
+   "closedness_superficial": 0.7452,
+   "lumen_superficial": 6.468,
+   "lumen_sd_superficial": 0.8304,
+   "length_intermediate": 21.61,
+   "loop_intermediate": 6316.0,
+   "closedness_intermediate": 0.7046,
+   "lumen_intermediate": 6.795,
+   "lumen_sd_intermediate": 0.8867,
+   "length_deep": 21.78,
+   "loop_deep": 7837.0,
+   "closedness_deep": 0.858,
+   "lumen_deep": 6.705,
+   "lumen_sd_deep": 0.9239,
+   "closedness_superficial_with_drawn_vessels": 0.8749,
+   "length_nerve_fibre_layer_bed": 21.57,
+   "between_junctions_um_mean": 74.36,
+   "between_junctions_um_median": 51.91,
+   "length_over_chord": 1.088,
+   "length_over_chord_field": 1.096,
+   "junctions_of_four_or_more": 0.01581,
+   "blind_ends": 0,
+   "zone_area_mm2": 0.2617,
+   "zone_measured_over_declared": 1.137,
+   "deepest_vessel_inside_outline_um": 0.0,
+   "circle_superficial_um": 475.6,
+   "circle_intermediate_um": 621.2,
+   "circle_deep_um": 586.6,
+   "band_45um_superficial": 36.57,
+   "first_200um_over_plateau_beds_1_and_2": 0.8713083080320176,
+   "ring_share_superficial": 0.9473,
+   "free_zone_within_20um_over_plateau_arteries_20um_and_more": 0.009028510192892388,
+   "free_zone_under_the_lumen_over_plateau_arteries_20um_and_more": 0.004960087723670438,
+   "free_zone_width_um_half_plateau_arteries_20um_and_more": 26.005083985445843,
+   "per_mm2_of_the_ring_0p5_to_1p4_mm": 4.095214909966899,
+   "lumen_um_mean": 17.567532923357685,
+   "taken_out_mm": {
+    "blind": 47.6167,
+    "no_way_to_both_trees": 1.5227,
+    "kept": 2467.04,
+    "in_the_field_proper": {
+     "kept": 718.517,
+     "capillaries_of_the_three_beds": 1.1802,
+     "ends_of_arms_and_stems": 13.5202,
+     "bed_of_the_nerve_fibre_layer": 0.0,
+     "share_of_the_three_beds": 0.00164
+    }
+   },
+   "taken_out_share": 0.0016425498631208444,
+   "arms_and_stems_cut_back_share": 0.018816812963367603
+  },
+  "6005": {
+   "length_superficial": 24.9,
+   "loop_superficial": 3936.0,
+   "closedness_superficial": 0.5861,
+   "lumen_superficial": 7.54,
+   "lumen_sd_superficial": 0.9192,
+   "length_intermediate": 21.73,
+   "loop_intermediate": 7538.0,
+   "closedness_intermediate": 0.852,
+   "lumen_intermediate": 7.513,
+   "lumen_sd_intermediate": 0.8524,
+   "length_deep": 20.14,
+   "loop_deep": 8482.0,
+   "closedness_deep": 0.7933,
+   "lumen_deep": 7.409,
+   "lumen_sd_deep": 0.9912,
+   "closedness_superficial_with_drawn_vessels": 0.7165,
+   "length_nerve_fibre_layer_bed": 26.71,
+   "between_junctions_um_mean": 83.89,
+   "between_junctions_um_median": 57.29,
+   "length_over_chord": 1.094,
+   "length_over_chord_field": 1.106,
+   "junctions_of_four_or_more": 0.01939,
+   "blind_ends": 0,
+   "zone_area_mm2": 0.2768,
+   "zone_measured_over_declared": 1.115,
+   "deepest_vessel_inside_outline_um": 0.7205,
+   "circle_superficial_um": 491.4,
+   "circle_intermediate_um": 662.8,
+   "circle_deep_um": 650.7,
+   "band_45um_superficial": 36.64,
+   "first_200um_over_plateau_beds_1_and_2": 0.7597106690777577,
+   "ring_share_superficial": 0.9848,
+   "free_zone_within_20um_over_plateau_arteries_20um_and_more": 0.0,
+   "free_zone_under_the_lumen_over_plateau_arteries_20um_and_more": 0.0,
+   "free_zone_width_um_half_plateau_arteries_20um_and_more": 30.0,
+   "per_mm2_of_the_ring_0p5_to_1p4_mm": 5.58438396813668,
+   "lumen_um_mean": 19.951823615840183,
+   "taken_out_mm": {
+    "blind": 55.2112,
+    "no_way_to_both_trees": 5.2071,
+    "kept": 2505.43,
+    "in_the_field_proper": {
+     "kept": 721.482,
+     "capillaries_of_the_three_beds": 1.3657,
+     "ends_of_arms_and_stems": 18.3146,
+     "bed_of_the_nerve_fibre_layer": 0.0,
+     "share_of_the_three_beds": 0.00189
+    }
+   },
+   "taken_out_share": 0.001892909317210963,
+   "arms_and_stems_cut_back_share": 0.02538469428204723
+  },
+  "6006": {
+   "length_superficial": 20.04,
+   "loop_superficial": 5049.0,
+   "closedness_superficial": 0.3966,
+   "lumen_superficial": 6.948,
+   "lumen_sd_superficial": 0.8363,
+   "length_intermediate": 21.07,
+   "loop_intermediate": 8300.0,
+   "closedness_intermediate": 0.8429,
+   "lumen_intermediate": 6.782,
+   "lumen_sd_intermediate": 1.008,
+   "length_deep": 20.95,
+   "loop_deep": 8706.0,
+   "closedness_deep": 0.8691,
+   "lumen_deep": 6.892,
+   "lumen_sd_deep": 0.968,
+   "closedness_superficial_with_drawn_vessels": 0.5595,
+   "length_nerve_fibre_layer_bed": 17.05,
+   "between_junctions_um_mean": 81.98,
+   "between_junctions_um_median": 61.16,
+   "length_over_chord": 1.104,
+   "length_over_chord_field": 1.105,
+   "junctions_of_four_or_more": 0.01812,
+   "blind_ends": 0,
+   "zone_area_mm2": 0.2099,
+   "zone_measured_over_declared": 1.107,
+   "deepest_vessel_inside_outline_um": 0.0,
+   "circle_superficial_um": 430.0,
+   "circle_intermediate_um": 555.3,
+   "circle_deep_um": 546.1,
+   "band_45um_superficial": 39.79,
+   "first_200um_over_plateau_beds_1_and_2": 0.8534287867370008,
+   "ring_share_superficial": 0.9726,
+   "free_zone_within_20um_over_plateau_arteries_20um_and_more": 0.0008138397502601457,
+   "free_zone_under_the_lumen_over_plateau_arteries_20um_and_more": 0.0,
+   "free_zone_width_um_half_plateau_arteries_20um_and_more": 35.0,
+   "per_mm2_of_the_ring_0p5_to_1p4_mm": 4.6536533067805665,
+   "lumen_um_mean": 18.424044919487823,
+   "taken_out_mm": {
+    "blind": 53.1671,
+    "no_way_to_both_trees": 8.4442,
+    "kept": 2261.03,
+    "in_the_field_proper": {
+     "kept": 687.682,
+     "capillaries_of_the_three_beds": 0.6017,
+     "ends_of_arms_and_stems": 15.2998,
+     "bed_of_the_nerve_fibre_layer": 0.0,
+     "share_of_the_three_beds": 0.00087
+    }
+   },
+   "taken_out_share": 0.0008749683720091554,
+   "arms_and_stems_cut_back_share": 0.02224836479651932
+  },
+  "6007": {
+   "length_superficial": 25.3,
+   "loop_superficial": 4432.0,
+   "closedness_superficial": 0.642,
+   "lumen_superficial": 7.199,
+   "lumen_sd_superficial": 1.081,
+   "length_intermediate": 20.12,
+   "loop_intermediate": 9620.0,
+   "closedness_intermediate": 0.9085,
+   "lumen_intermediate": 7.094,
+   "lumen_sd_intermediate": 0.8176,
+   "length_deep": 21.08,
+   "loop_deep": 8422.0,
+   "closedness_deep": 0.8252,
+   "lumen_deep": 7.004,
+   "lumen_sd_deep": 0.8334,
+   "closedness_superficial_with_drawn_vessels": 0.7977,
+   "length_nerve_fibre_layer_bed": 18.18,
+   "between_junctions_um_mean": 78.87,
+   "between_junctions_um_median": 57.96,
+   "length_over_chord": 1.094,
+   "length_over_chord_field": 1.102,
+   "junctions_of_four_or_more": 0.01574,
+   "blind_ends": 0,
+   "zone_area_mm2": 0.2238,
+   "zone_measured_over_declared": 1.274,
+   "deepest_vessel_inside_outline_um": 0.0,
+   "circle_superficial_um": 432.6,
+   "circle_intermediate_um": 514.4,
+   "circle_deep_um": 560.8,
+   "band_45um_superficial": 38.21,
+   "first_200um_over_plateau_beds_1_and_2": 1.067003417025702,
+   "ring_share_superficial": 0.8006,
+   "free_zone_within_20um_over_plateau_arteries_20um_and_more": 0.002057982910300122,
+   "free_zone_under_the_lumen_over_plateau_arteries_20um_and_more": 0.00029000690322852213,
+   "free_zone_width_um_half_plateau_arteries_20um_and_more": 35.0,
+   "per_mm2_of_the_ring_0p5_to_1p4_mm": 3.164484248610785,
+   "lumen_um_mean": 19.09834537716475,
+   "taken_out_mm": {
+    "blind": 50.1764,
+    "no_way_to_both_trees": 5.0225,
+    "kept": 2357.7,
+    "in_the_field_proper": {
+     "kept": 706.634,
+     "capillaries_of_the_three_beds": 0.6607,
+     "ends_of_arms_and_stems": 15.0359,
+     "bed_of_the_nerve_fibre_layer": 0.0,
+     "share_of_the_three_beds": 0.00093
+    }
+   },
+   "taken_out_share": 0.0009349960517042768,
+   "arms_and_stems_cut_back_share": 0.021278200596065288
+  },
+  "6008": {
+   "length_superficial": 25.32,
+   "loop_superficial": 4557.0,
+   "closedness_superficial": 0.6761,
+   "lumen_superficial": 6.729,
+   "lumen_sd_superficial": 0.931,
+   "length_intermediate": 25.41,
+   "loop_intermediate": 6320.0,
+   "closedness_intermediate": 0.9514,
+   "lumen_intermediate": 6.826,
+   "lumen_sd_intermediate": 0.948,
+   "length_deep": 22.32,
+   "loop_deep": 6856.0,
+   "closedness_deep": 0.8125,
+   "lumen_deep": 6.684,
+   "lumen_sd_deep": 0.8904,
+   "closedness_superficial_with_drawn_vessels": 0.7999,
+   "length_nerve_fibre_layer_bed": 26.72,
+   "between_junctions_um_mean": 78.18,
+   "between_junctions_um_median": 53.18,
+   "length_over_chord": 1.1,
+   "length_over_chord_field": 1.095,
+   "junctions_of_four_or_more": 0.0148,
+   "blind_ends": 0,
+   "zone_area_mm2": 0.3559,
+   "zone_measured_over_declared": 1.142,
+   "deepest_vessel_inside_outline_um": 0.0,
+   "circle_superficial_um": 564.6,
+   "circle_intermediate_um": 636.0,
+   "circle_deep_um": 693.0,
+   "band_45um_superficial": 36.71,
+   "first_200um_over_plateau_beds_1_and_2": 0.8083370800950608,
+   "ring_share_superficial": 0.8426,
+   "free_zone_within_20um_over_plateau_arteries_20um_and_more": 0.0,
+   "free_zone_under_the_lumen_over_plateau_arteries_20um_and_more": 0.0,
+   "free_zone_width_um_half_plateau_arteries_20um_and_more": 39.99999999999999,
+   "per_mm2_of_the_ring_0p5_to_1p4_mm": 3.909068777695676,
+   "lumen_um_mean": 17.91305325641624,
+   "taken_out_mm": {
+    "blind": 40.3331,
+    "no_way_to_both_trees": 1.7603,
+    "kept": 2583.43,
+    "in_the_field_proper": {
+     "kept": 735.903,
+     "capillaries_of_the_three_beds": 0.8775,
+     "ends_of_arms_and_stems": 12.6618,
+     "bed_of_the_nerve_fibre_layer": 0.0,
+     "share_of_the_three_beds": 0.00119
+    }
+   },
+   "taken_out_share": 0.0011924125869849694,
+   "arms_and_stems_cut_back_share": 0.01720580022095303
+  }
+ },
+ "mine_spread_over_eyes": {
+  "length_superficial": {
+   "mean": 26.7675,
+   "sd": 3.5827,
+   "least": 20.04,
+   "most": 30.62,
+   "eyes": 8
+  },
+  "loop_superficial": {
+   "mean": 4073.25,
+   "sd": 600.3946,
+   "least": 3189.0,
+   "most": 5049.0,
+   "eyes": 8
+  },
+  "closedness_superficial": {
+   "mean": 0.6336,
+   "sd": 0.1195,
+   "least": 0.3966,
+   "most": 0.7959,
+   "eyes": 8
+  },
+  "lumen_superficial": {
+   "mean": 6.8074,
+   "sd": 0.3941,
+   "least": 6.437,
+   "most": 7.54,
+   "eyes": 8
+  },
+  "lumen_sd_superficial": {
+   "mean": 0.8996,
+   "sd": 0.0822,
+   "least": 0.8304,
+   "most": 1.081,
+   "eyes": 8
+  },
+  "length_intermediate": {
+   "mean": 23.1225,
+   "sd": 2.2252,
+   "least": 20.12,
+   "most": 25.79,
+   "eyes": 8
+  },
+  "loop_intermediate": {
+   "mean": 7017.0,
+   "sd": 1390.3437,
+   "least": 5265.0,
+   "most": 9620.0,
+   "eyes": 8
+  },
+  "closedness_intermediate": {
+   "mean": 0.8452,
+   "sd": 0.0712,
+   "least": 0.7046,
+   "most": 0.9514,
+   "eyes": 8
+  },
+  "lumen_intermediate": {
+   "mean": 6.8492,
+   "sd": 0.3269,
+   "least": 6.452,
+   "most": 7.513,
+   "eyes": 8
+  },
+  "lumen_sd_intermediate": {
+   "mean": 0.9289,
+   "sd": 0.0868,
+   "least": 0.8176,
+   "most": 1.089,
+   "eyes": 8
+  },
+  "length_deep": {
+   "mean": 21.8613,
+   "sd": 1.7229,
+   "least": 19.99,
+   "most": 24.87,
+   "eyes": 8
+  },
+  "loop_deep": {
+   "mean": 7303.125,
+   "sd": 1339.1055,
+   "least": 5320.0,
+   "most": 8706.0,
+   "eyes": 8
+  },
+  "closedness_deep": {
+   "mean": 0.8081,
+   "sd": 0.087,
+   "least": 0.6233,
+   "most": 0.9116,
+   "eyes": 8
+  },
+  "lumen_deep": {
+   "mean": 6.8284,
+   "sd": 0.2746,
+   "least": 6.587,
+   "most": 7.409,
+   "eyes": 8
+  },
+  "lumen_sd_deep": {
+   "mean": 0.9031,
+   "sd": 0.102,
+   "least": 0.7644,
+   "most": 1.059,
+   "eyes": 8
+  },
+  "closedness_superficial_with_drawn_vessels": {
+   "mean": 0.7732,
+   "sd": 0.1073,
+   "least": 0.5595,
+   "most": 0.9122,
+   "eyes": 8
+  },
+  "length_nerve_fibre_layer_bed": {
+   "mean": 25.8137,
+   "sd": 6.3672,
+   "least": 17.05,
+   "most": 34.37,
+   "eyes": 8
+  },
+  "between_junctions_um_mean": {
+   "mean": 78.5637,
+   "sd": 3.0806,
+   "least": 74.36,
+   "most": 83.89,
+   "eyes": 8
+  },
+  "between_junctions_um_median": {
+   "mean": 54.435,
+   "sd": 3.8706,
+   "least": 50.25,
+   "most": 61.16,
+   "eyes": 8
+  },
+  "length_over_chord": {
+   "mean": 1.0969,
+   "sd": 0.0051,
+   "least": 1.088,
+   "most": 1.104,
+   "eyes": 8
+  },
+  "length_over_chord_field": {
+   "mean": 1.0993,
+   "sd": 0.0044,
+   "least": 1.095,
+   "most": 1.106,
+   "eyes": 8
+  },
+  "junctions_of_four_or_more": {
+   "mean": 0.0165,
+   "sd": 0.0015,
+   "least": 0.0148,
+   "most": 0.0194,
+   "eyes": 8
+  },
+  "blind_ends": {
+   "mean": 0.0,
+   "sd": 0.0,
+   "least": 0.0,
+   "most": 0.0,
+   "eyes": 8
+  },
+  "zone_area_mm2": {
+   "mean": 0.3155,
+   "sd": 0.0906,
+   "least": 0.2099,
+   "most": 0.4678,
+   "eyes": 8
+  },
+  "zone_measured_over_declared": {
+   "mean": 1.1355,
+   "sd": 0.0582,
+   "least": 1.099,
+   "most": 1.274,
+   "eyes": 8
+  },
+  "deepest_vessel_inside_outline_um": {
+   "mean": 0.0901,
+   "sd": 0.2547,
+   "least": 0.0,
+   "most": 0.7205,
+   "eyes": 8
+  },
+  "circle_superficial_um": {
+   "mean": 526.95,
+   "sd": 83.5056,
+   "least": 430.0,
+   "most": 667.6,
+   "eyes": 8
+  },
+  "circle_intermediate_um": {
+   "mean": 625.1375,
+   "sd": 71.719,
+   "least": 514.4,
+   "most": 716.0,
+   "eyes": 8
+  },
+  "circle_deep_um": {
+   "mean": 647.2875,
+   "sd": 81.0268,
+   "least": 546.1,
+   "most": 778.8,
+   "eyes": 8
+  },
+  "band_45um_superficial": {
+   "mean": 36.7538,
+   "sd": 2.2588,
+   "least": 31.95,
+   "most": 39.79,
+   "eyes": 8
+  },
+  "first_200um_over_plateau_beds_1_and_2": {
+   "mean": 0.8309,
+   "sd": 0.1181,
+   "least": 0.6513,
+   "most": 1.067,
+   "eyes": 8
+  },
+  "ring_share_superficial": {
+   "mean": 0.9134,
+   "sd": 0.0646,
+   "least": 0.8006,
+   "most": 0.9848,
+   "eyes": 8
+  },
+  "free_zone_within_20um_over_plateau_arteries_20um_and_more": {
+   "mean": 0.0023,
+   "sd": 0.003,
+   "least": 0.0,
+   "most": 0.009,
+   "eyes": 8
+  },
+  "free_zone_under_the_lumen_over_plateau_arteries_20um_and_more": {
+   "mean": 0.0014,
+   "sd": 0.0018,
+   "least": 0.0,
+   "most": 0.005,
+   "eyes": 8
+  },
+  "free_zone_width_um_half_plateau_arteries_20um_and_more": {
+   "mean": 32.2854,
+   "sd": 5.7105,
+   "least": 25.0,
+   "most": 40.0,
+   "eyes": 8
+  },
+  "per_mm2_of_the_ring_0p5_to_1p4_mm": {
+   "mean": 4.1418,
+   "sd": 0.7295,
+   "least": 3.1645,
+   "most": 5.5844,
+   "eyes": 8
+  },
+  "lumen_um_mean": {
+   "mean": 18.1661,
+   "sd": 0.9389,
+   "least": 17.2257,
+   "most": 19.9518,
+   "eyes": 8
+  },
+  "taken_out_share": {
+   "mean": 0.0011,
+   "sd": 0.0005,
+   "least": 0.0005,
+   "most": 0.0019,
+   "eyes": 8
+  },
+  "arms_and_stems_cut_back_share": {
+   "mean": 0.0188,
+   "sd": 0.0039,
+   "least": 0.0149,
+   "most": 0.0254,
+   "eyes": 8
+  }
+ },
+ "units_round1_eye_6001": {
+  "length_superficial": 23.33,
+  "loop_superficial": 3546.0,
+  "closedness_superficial": 0.5461,
+  "lumen_superficial": 6.111,
+  "lumen_sd_superficial": 1.291,
+  "length_intermediate": 23.82,
+  "loop_intermediate": 6167.0,
+  "closedness_intermediate": 0.8326,
+  "lumen_intermediate": 6.339,
+  "lumen_sd_intermediate": 1.408,
+  "length_deep": 22.19,
+  "loop_deep": 6731.0,
+  "closedness_deep": 0.8389,
+  "lumen_deep": 6.152,
+  "lumen_sd_deep": 1.397,
+  "closedness_superficial_with_drawn_vessels": 0.7615,
+  "length_nerve_fibre_layer_bed": 33.89,
+  "between_junctions_um_mean": 109.5,
+  "between_junctions_um_median": 76.21,
+  "length_over_chord": 1.119,
+  "length_over_chord_field": 1.125,
+  "junctions_of_four_or_more": 0.533,
+  "blind_ends": 0,
+  "zone_area_mm2": 0.2903,
+  "zone_measured_over_declared": 0.9983,
+  "deepest_vessel_inside_outline_um": 9.414,
+  "circle_superficial_um": 526.4,
+  "circle_intermediate_um": 607.4,
+  "circle_deep_um": 652.0,
+  "band_45um_superficial": 33.02,
+  "first_200um_over_plateau_beds_1_and_2": 0.8240064882400648,
+  "ring_share_superficial": 0.9749,
+  "free_zone_within_20um_over_plateau_arteries_20um_and_more": 0.06479957152729786,
+  "free_zone_under_the_lumen_over_plateau_arteries_20um_and_more": 0.044123372494816855,
+  "free_zone_width_um_half_plateau_arteries_20um_and_more": 31.613683483068417,
+  "per_mm2_of_the_ring_0p5_to_1p4_mm": 4.281361042238121,
+  "lumen_um_mean": 11.871248557754356,
+  "taken_out_mm": {}
+ },
+ "superficial_tracings_beside_the_fovea": {
+  "real_giarratano": {
+   "vessel_fraction": {
+    "median": 0.4614780823572032,
+    "q25": 0.44777200821156865,
+    "q75": 0.48955440164231373
+   },
+   "skeleton_mm_per_mm2": {
+    "median": 28.307464334189746,
+    "q25": 27.476347197607346,
+    "q75": 29.410685579661727
+   },
+   "stroke_width_um": {
+    "median": 16.398590588064543,
+    "q25": 15.899333882389838,
+    "q75": 16.810973259851064
+   },
+   "loops_per_mm2": {
+    "median": 146.004142008138,
+    "q25": 128.4466818932353,
+    "q75": 168.18198636380453
+   },
+   "share_in_closed_loops": {
+    "median": 0.3797850501147204,
+    "q25": 0.36414684216882015,
+    "q75": 0.39684216882019074
+   },
+   "loop_area_um2.mean": {
+    "median": 2625.9021098901103,
+    "q25": 2098.6700344436695,
+    "q75": 2938.723106435644
+   },
+   "loop_area_um2.median": {
+    "median": 1372.14,
+    "q25": 1114.8637500000002,
+    "q75": 1482.4012500000001
+   },
+   "loop_area_um2.q25": {
+    "median": 465.5475,
+    "q25": 392.04,
+    "q75": 496.175625
+   },
+   "loop_area_um2.q75": {
+    "median": 3087.3150000000005,
+    "q25": 2836.1643750000003,
+    "q75": 3902.023125
+   },
+   "loop_area_um2.cv": {
+    "median": 1.3732405645271357,
+    "q25": 1.1657171742767671,
+    "q75": 1.4982412514374315
+   },
+   "loop_elongation.median": {
+    "median": 1.9897186838874288,
+    "q25": 1.8678201328466835,
+    "q75": 2.0312703003519554
+   },
+   "loop_elongation.mean": {
+    "median": 2.165030967478172,
+    "q25": 2.0543989168273016,
+    "q75": 2.276898507727486
+   },
+   "loop_elongation.share_over_2": {
+    "median": 0.46060779816513764,
+    "q25": 0.4416012109311078,
+    "q75": 0.506578947368421
+   },
+   "loop_elongation.share_over_3": {
+    "median": 0.12943757479058637,
+    "q25": 0.1049890350877193,
+    "q75": 0.1720676987667279
+   },
+   "loops_parallel": {
+    "median": 0.30813969630926363,
+    "q25": 0.2431794558705647,
+    "q75": 0.3657373018155169
+   },
+   "piece_length_um.mean": {
+    "median": 63.7988762408464,
+    "q25": 61.943700873851434,
+    "q75": 65.83935632552348
+   },
+   "piece_length_um.median": {
+    "median": 53.60071426749364,
+    "q25": 51.90214280248093,
+    "q75": 53.60071426749364
+   },
+   "piece_length_um.q75": {
+    "median": 73.40071426749364,
+    "q25": 71.70214280248092,
+    "q75": 77.50142853498728
+   },
+   "piece_length_um.pieces_per_mm2": {
+    "median": 201.4487528973043,
+    "q25": 190.05180510342012,
+    "q75": 207.30123960227183
+   },
+   "piece_length_over_chord.mean": {
+    "median": 1.1431798105180784,
+    "q25": 1.1362562840720738,
+    "q75": 1.1666855920976715
+   },
+   "piece_length_over_chord.median": {
+    "median": 1.0796691275336336,
+    "q25": 1.0796691275336336,
+    "q75": 1.0796691275336336
+   },
+   "pieces_parallel": {
+    "median": 0.1561257941622287,
+    "q25": 0.10315762680020722,
+    "q75": 0.21369511904018668
+   },
+   "junctions_per_mm2": {
+    "median": 167.56593513170264,
+    "q25": 163.2535765069897,
+    "q75": 175.57460114902668
+   },
+   "junction_angles.junctions_measured": {
+    "median": 12.0,
+    "q25": 9.75,
+    "q75": 13.25
+   },
+   "junction_angles.smallest_angle_deg_median": {
+    "median": 71.56505117707799,
+    "q25": 67.38013505195958,
+    "q75": 71.56505117707799
+   },
+   "junction_angles.share_with_two_pieces_straight_on": {
+    "median": 0.861904761904762,
+    "q25": 0.7814009661835749,
+    "q75": 0.9182692307692307
+   },
+   "junction_angles.share_smallest_under_60": {
+    "median": 0.3405797101449275,
+    "q25": 0.3057692307692308,
+    "q75": 0.4444444444444444
+   },
+   "tile_fraction_sd_over_mean": {
+    "median": 0.0714829691034366,
+    "q25": 0.06151577932564832,
+    "q75": 0.09888696795239722
+   },
+   "regions": 24,
+   "vessel_fraction_between_regions_sd_over_mean": 0.10136525068469682
+  },
+  "mine_every_capillary": {
+   "vessel_fraction": {
+    "median": 0.5840478203115566,
+    "q25": 0.5514128728414442,
+    "q75": 0.5967878275570584
+   },
+   "skeleton_mm_per_mm2": {
+    "median": 27.7113872443913,
+    "q25": 26.193282555658957,
+    "q75": 28.56205146844138
+   },
+   "stroke_width_um": {
+    "median": 21.152519032248648,
+    "q25": 20.61798528252141,
+    "q75": 21.50320603136943
+   },
+   "loops_per_mm2": {
+    "median": 178.6548573095359,
+    "q25": 155.55293610571664,
+    "q75": 197.4444198886423
+   },
+   "share_in_closed_loops": {
+    "median": 0.32224369037555844,
+    "q25": 0.3058205530733003,
+    "q75": 0.342531095278348
+   },
+   "loop_area_um2.mean": {
+    "median": 1800.7679436090227,
+    "q25": 1571.0632528068863,
+    "q75": 2156.753149345709
+   },
+   "loop_area_um2.median": {
+    "median": 784.08,
+    "q25": 673.81875,
+    "q75": 980.1
+   },
+   "loop_area_um2.q25": {
+    "median": 196.02,
+    "q25": 196.02,
+    "q75": 294.03000000000003
+   },
+   "loop_area_um2.q75": {
+    "median": 2413.49625,
+    "q25": 2064.335625,
+    "q75": 3038.3100000000004
+   },
+   "loop_area_um2.cv": {
+    "median": 1.3548921297018848,
+    "q25": 1.2518410601455916,
+    "q75": 1.465814422176231
+   },
+   "loop_elongation.median": {
+    "median": 1.9999999999999998,
+    "q25": 1.9761728477712746,
+    "q75": 2.0312703003519554
+   },
+   "loop_elongation.mean": {
+    "median": 2.2839339744246674,
+    "q25": 2.237134908508773,
+    "q75": 2.442359787131701
+   },
+   "loop_elongation.share_over_2": {
+    "median": 0.4975728155339806,
+    "q25": 0.4794146825396825,
+    "q75": 0.5245547760388559
+   },
+   "loop_elongation.share_over_3": {
+    "median": 0.16981132075471697,
+    "q25": 0.14381109343032505,
+    "q75": 0.19061241788514516
+   },
+   "loops_parallel": {
+    "median": 0.23414118801186595,
+    "q25": 0.1805086942746654,
+    "q75": 0.3087163067738545
+   },
+   "piece_length_um.mean": {
+    "median": 65.08599371912236,
+    "q25": 62.09460460531255,
+    "q75": 68.6640219621138
+   },
+   "piece_length_um.median": {
+    "median": 53.60071426749364,
+    "q25": 53.60071426749364,
+    "q75": 53.60071426749364
+   },
+   "piece_length_um.q75": {
+    "median": 76.22749993622774,
+    "q25": 71.70214280248092,
+    "q75": 81.60214280248091
+   },
+   "piece_length_um.pieces_per_mm2": {
+    "median": 187.89562579106365,
+    "q25": 179.5789341576887,
+    "q75": 191.2839075676238
+   },
+   "piece_length_over_chord.mean": {
+    "median": 1.0976041859479884,
+    "q25": 1.0893572284225306,
+    "q75": 1.106759536184344
+   },
+   "piece_length_over_chord.median": {
+    "median": 1.0706040453940167,
+    "q25": 1.0706040453940167,
+    "q75": 1.075700292650254
+   },
+   "pieces_parallel": {
+    "median": 0.12538922281381534,
+    "q25": 0.1004957974591639,
+    "q75": 0.21043321411911164
+   },
+   "junctions_per_mm2": {
+    "median": 157.7091154180731,
+    "q25": 149.08439816864723,
+    "q75": 171.26224252431373
+   },
+   "junction_angles.junctions_measured": {
+    "median": 12.5,
+    "q25": 11.0,
+    "q75": 15.25
+   },
+   "junction_angles.smallest_angle_deg_median": {
+    "median": 72.36000870704405,
+    "q25": 71.56505117707799,
+    "q75": 89.99999999999997
+   },
+   "junction_angles.share_with_two_pieces_straight_on": {
+    "median": 0.7735042735042735,
+    "q25": 0.6858974358974359,
+    "q75": 0.8365384615384616
+   },
+   "junction_angles.share_smallest_under_60": {
+    "median": 0.26136363636363635,
+    "q25": 0.14659090909090908,
+    "q75": 0.3333333333333333
+   },
+   "tile_fraction_sd_over_mean": {
+    "median": 0.11490563351980623,
+    "q25": 0.08643945394665217,
+    "q75": 0.13261401374909787
+   },
+   "regions": 32,
+   "vessel_fraction_between_regions_sd_over_mean": 0.07859552194656891
+  },
+  "mine_after_the_crude_loss": {
+   "vessel_fraction": {
+    "median": 0.4520589300809081,
+    "q25": 0.42075232459847844,
+    "q75": 0.4689047216519744
+   },
+   "skeleton_mm_per_mm2": {
+    "median": 20.35890335901872,
+    "q25": 18.318998436417036,
+    "q75": 21.03063462108259
+   },
+   "stroke_width_um": {
+    "median": 22.18937464920141,
+    "q25": 21.74854630450477,
+    "q75": 22.847240546165835
+   },
+   "loops_per_mm2": {
+    "median": 65.30143060279589,
+    "q25": 47.435944871842295,
+    "q75": 72.38601977196714
+   },
+   "share_in_closed_loops": {
+    "median": 0.23330515638207944,
+    "q25": 0.1584047820311556,
+    "q75": 0.27246105542808835
+   },
+   "loop_area_um2.mean": {
+    "median": 3661.2046730769234,
+    "q25": 2509.8284302325583,
+    "q75": 4292.291308223117
+   },
+   "loop_area_um2.median": {
+    "median": 490.05,
+    "q25": 392.04,
+    "q75": 796.3312500000001
+   },
+   "loop_area_um2.q25": {
+    "median": 171.5175,
+    "q25": 98.01,
+    "q75": 196.02
+   },
+   "loop_area_um2.q75": {
+    "median": 2180.7225000000003,
+    "q25": 1696.7981250000003,
+    "q75": 3301.711875
+   },
+   "loop_area_um2.cv": {
+    "median": 2.0695145926771645,
+    "q25": 1.9518118688069062,
+    "q75": 2.6403530928227124
+   },
+   "loop_elongation.median": {
+    "median": 1.8750361753107887,
+    "q25": 1.7430172403846425,
+    "q75": 2.0194633761906315
+   },
+   "loop_elongation.mean": {
+    "median": 2.119313289692287,
+    "q25": 2.0406169786697204,
+    "q75": 2.2720409576478255
+   },
+   "loop_elongation.share_over_2": {
+    "median": 0.45490716180371354,
+    "q25": 0.38131868131868135,
+    "q75": 0.5155677655677655
+   },
+   "loop_elongation.share_over_3": {
+    "median": 0.1298920377867746,
+    "q25": 0.09351851851851853,
+    "q75": 0.1548582995951417
+   },
+   "loops_parallel": {
+    "median": 0.4833563342614249,
+    "q25": 0.33858588762337977,
+    "q75": 0.6135833961119397
+   },
+   "piece_length_um.mean": {
+    "median": 71.50675864011299,
+    "q25": 69.34399727536294,
+    "q75": 76.35462186446452
+   },
+   "piece_length_um.median": {
+    "median": 57.70142853498728,
+    "q25": 54.801785668734105,
+    "q75": 59.70026785031012
+   },
+   "piece_length_um.q75": {
+    "median": 85.70285706997456,
+    "q25": 81.60214280248093,
+    "q75": 90.91982140124047
+   },
+   "piece_length_um.pieces_per_mm2": {
+    "median": 155.2449104896657,
+    "q25": 145.38809077603614,
+    "q75": 165.40975581934617
+   },
+   "piece_length_over_chord.mean": {
+    "median": 1.123399489382722,
+    "q25": 1.1165478003808427,
+    "q75": 1.140773545439382
+   },
+   "piece_length_over_chord.median": {
+    "median": 1.0796691275336336,
+    "q25": 1.0796691275336336,
+    "q75": 1.0796691275336336
+   },
+   "pieces_parallel": {
+    "median": 0.16849487894910387,
+    "q25": 0.12057040456500995,
+    "q75": 0.22519484073927643
+   },
+   "junctions_per_mm2": {
+    "median": 111.50527301043448,
+    "q25": 99.18424836839753,
+    "q75": 118.28183656355482
+   },
+   "junction_angles.junctions_measured": {
+    "median": 15.0,
+    "q25": 13.0,
+    "q75": 17.0
+   },
+   "junction_angles.smallest_angle_deg_median": {
+    "median": 71.56505117707799,
+    "q25": 71.56505117707799,
+    "q75": 74.74488129694222
+   },
+   "junction_angles.share_with_two_pieces_straight_on": {
+    "median": 0.7774725274725275,
+    "q25": 0.7044117647058824,
+    "q75": 0.860248447204969
+   },
+   "junction_angles.share_smallest_under_60": {
+    "median": 0.25,
+    "q25": 0.17081447963800905,
+    "q75": 0.38461538461538464
+   },
+   "tile_fraction_sd_over_mean": {
+    "median": 0.13896547423268502,
+    "q25": 0.11768854464135689,
+    "q75": 0.1808146267745768
+   },
+   "regions": 32,
+   "vessel_fraction_between_regions_sd_over_mean": 0.08278428680628373
+  },
+  "units_every_capillary": {
+   "vessel_fraction": {
+    "median": 0.5501147204443908,
+    "q25": 0.5352312522642193,
+    "q75": 0.6032182103610675
+   },
+   "skeleton_mm_per_mm2": {
+    "median": 27.25948594404632,
+    "q25": 25.998529180062615,
+    "q75": 28.82040993362539
+   },
+   "stroke_width_um": {
+    "median": 20.501634646478653,
+    "q25": 20.129451280738728,
+    "q75": 21.07200634776586
+   },
+   "loops_per_mm2": {
+    "median": 176.80670361323038,
+    "q25": 165.4097558193462,
+    "q75": 204.83703467386445
+   },
+   "share_in_closed_loops": {
+    "median": 0.3226663446443665,
+    "q25": 0.30515638207945894,
+    "q75": 0.3445537978505011
+   },
+   "loop_area_um2.mean": {
+    "median": 1893.6113395225466,
+    "q25": 1493.0539411764707,
+    "q75": 2031.3920756597415
+   },
+   "loop_area_um2.median": {
+    "median": 686.07,
+    "q25": 563.5575,
+    "q75": 882.0900000000001
+   },
+   "loop_area_um2.q25": {
+    "median": 208.27125,
+    "q25": 196.02,
+    "q75": 294.03000000000003
+   },
+   "loop_area_um2.q75": {
+    "median": 2205.2250000000004,
+    "q25": 1666.17,
+    "q75": 2621.7675000000004
+   },
+   "loop_area_um2.cv": {
+    "median": 1.5107985914461262,
+    "q25": 1.4461415449073516,
+    "q75": 1.6912427704207846
+   },
+   "loop_elongation.median": {
+    "median": 1.8663017140701834,
+    "q25": 1.8058784129719485,
+    "q75": 1.9354604552610195
+   },
+   "loop_elongation.mean": {
+    "median": 2.11874136831352,
+    "q25": 2.0335823109692397,
+    "q75": 2.144258123189376
+   },
+   "loop_elongation.share_over_2": {
+    "median": 0.4048582995951417,
+    "q25": 0.3612043535754247,
+    "q75": 0.45050077041602465
+   },
+   "loop_elongation.share_over_3": {
+    "median": 0.11219721533473202,
+    "q25": 0.07818298601198972,
+    "q75": 0.1283492822966507
+   },
+   "loops_parallel": {
+    "median": 0.1957175348639938,
+    "q25": 0.1529403131603098,
+    "q75": 0.2632655711896034
+   },
+   "piece_length_um.mean": {
+    "median": 62.69054267132829,
+    "q25": 59.16134719798871,
+    "q75": 67.39099563012797
+   },
+   "piece_length_um.median": {
+    "median": 52.751428534987284,
+    "q25": 49.5,
+    "q75": 53.60071426749364
+   },
+   "piece_length_um.q75": {
+    "median": 71.70214280248092,
+    "q25": 67.60142853498728,
+    "q75": 76.22749993622774
+   },
+   "piece_length_um.pieces_per_mm2": {
+    "median": 184.19931839845256,
+    "q25": 173.72644745272115,
+    "q75": 191.2839075676238
+   },
+   "piece_length_over_chord.mean": {
+    "median": 1.131682626850092,
+    "q25": 1.1074822628069212,
+    "q75": 1.1511379028669957
+   },
+   "piece_length_over_chord.median": {
+    "median": 1.0753171646863506,
+    "q25": 1.0706040453940167,
+    "q75": 1.0796691275336336
+   },
+   "pieces_parallel": {
+    "median": 0.13160187002827176,
+    "q25": 0.0637436596892796,
+    "q75": 0.15804627365261184
+   },
+   "junctions_per_mm2": {
+    "median": 157.7091154180731,
+    "q25": 151.2405774810037,
+    "q75": 165.40975581934617
+   },
+   "junction_angles.junctions_measured": {
+    "median": 10.0,
+    "q25": 8.0,
+    "q75": 12.25
+   },
+   "junction_angles.smallest_angle_deg_median": {
+    "median": 71.56505117707799,
+    "q25": 71.04193666143819,
+    "q75": 72.85315698567375
+   },
+   "junction_angles.share_with_two_pieces_straight_on": {
+    "median": 0.873015873015873,
+    "q25": 0.8295454545454546,
+    "q75": 0.9464285714285714
+   },
+   "junction_angles.share_smallest_under_60": {
+    "median": 0.2857142857142857,
+    "q25": 0.2,
+    "q75": 0.3926282051282052
+   },
+   "tile_fraction_sd_over_mean": {
+    "median": 0.1167424962995103,
+    "q25": 0.10467358131273709,
+    "q75": 0.13028337940315785
+   },
+   "regions": 16,
+   "vessel_fraction_between_regions_sd_over_mean": 0.08451371228572954
+  },
+  "units_after_the_crude_loss": {
+   "vessel_fraction": {
+    "median": 0.397476150223403,
+    "q25": 0.3836191281246226,
+    "q75": 0.43476029465040456
+   },
+   "skeleton_mm_per_mm2": {
+    "median": 17.6577312447915,
+    "q25": 17.11191623351712,
+    "q75": 19.332067185237193
+   },
+   "stroke_width_um": {
+    "median": 22.501069498877627,
+    "q25": 22.078493087955337,
+    "q75": 22.82438763935304
+   },
+   "loops_per_mm2": {
+    "median": 48.66804733604599,
+    "q25": 40.65938131872197,
+    "q75": 56.060662121268166
+   },
+   "share_in_closed_loops": {
+    "median": 0.16894094916072935,
+    "q25": 0.12229803163869095,
+    "q75": 0.21808960270498728
+   },
+   "loop_area_um2.mean": {
+    "median": 2706.9637298747766,
+    "q25": 2242.0439162234043,
+    "q75": 4866.628897058824
+   },
+   "loop_area_um2.median": {
+    "median": 441.045,
+    "q25": 281.77875000000006,
+    "q75": 588.0600000000001
+   },
+   "loop_area_um2.q25": {
+    "median": 98.01,
+    "q25": 98.01,
+    "q75": 196.02
+   },
+   "loop_area_um2.q75": {
+    "median": 1666.17,
+    "q25": 1249.6275,
+    "q75": 2487.0037500000003
+   },
+   "loop_area_um2.cv": {
+    "median": 2.6328340029409256,
+    "q25": 2.1368356006636784,
+    "q75": 3.1787134071633387
+   },
+   "loop_elongation.median": {
+    "median": 1.8898978998227949,
+    "q25": 1.6968845456376247,
+    "q75": 1.9468982208258958
+   },
+   "loop_elongation.mean": {
+    "median": 2.068728916746898,
+    "q25": 1.9203292098215234,
+    "q75": 2.108240608878008
+   },
+   "loop_elongation.share_over_2": {
+    "median": 0.3956521739130435,
+    "q25": 0.3275862068965517,
+    "q75": 0.44870689655172413
+   },
+   "loop_elongation.share_over_3": {
+    "median": 0.08249158249158249,
+    "q25": 0.05253623188405797,
+    "q75": 0.14250000000000002
+   },
+   "loops_parallel": {
+    "median": 0.5941306578030525,
+    "q25": 0.45341136564423307,
+    "q75": 0.7431484269109646
+   },
+   "piece_length_um.mean": {
+    "median": 71.77775777552705,
+    "q25": 68.86154549040995,
+    "q75": 74.77835114750584
+   },
+   "piece_length_um.median": {
+    "median": 57.70142853498728,
+    "q25": 53.60071426749364,
+    "q75": 58.85098211780376
+   },
+   "piece_length_um.q75": {
+    "median": 84.5017856687341,
+    "q25": 81.28366065279103,
+    "q75": 87.40142853498729
+   },
+   "piece_length_um.pieces_per_mm2": {
+    "median": 136.1473222945084,
+    "q25": 133.3750917500501,
+    "q75": 149.39242378469814
+   },
+   "piece_length_over_chord.mean": {
+    "median": 1.1455572518536608,
+    "q25": 1.1131007435573763,
+    "q75": 1.166139743256581
+   },
+   "piece_length_over_chord.median": {
+    "median": 1.0796691275336336,
+    "q25": 1.0796691275336336,
+    "q75": 1.0796691275336336
+   },
+   "pieces_parallel": {
+    "median": 0.19284257819470918,
+    "q25": 0.14541359257047898,
+    "q75": 0.23756682675828147
+   },
+   "junctions_per_mm2": {
+    "median": 101.64845329680492,
+    "q25": 91.48360796712444,
+    "q75": 104.42068384126324
+   },
+   "junction_angles.junctions_measured": {
+    "median": 14.0,
+    "q25": 11.0,
+    "q75": 15.25
+   },
+   "junction_angles.smallest_angle_deg_median": {
+    "median": 71.56505117707799,
+    "q25": 71.56505117707799,
+    "q75": 74.7448812969422
+   },
+   "junction_angles.share_with_two_pieces_straight_on": {
+    "median": 0.8461538461538461,
+    "q25": 0.7666666666666667,
+    "q75": 0.8983253588516746
+   },
+   "junction_angles.share_smallest_under_60": {
+    "median": 0.2902097902097902,
+    "q25": 0.17908653846153846,
+    "q75": 0.42448512585812354
+   },
+   "tile_fraction_sd_over_mean": {
+    "median": 0.1535291580548085,
+    "q25": 0.1292061521554782,
+    "q75": 0.19428911399524137
+   },
+   "regions": 16,
+   "vessel_fraction_between_regions_sd_over_mean": 0.08119203873966822
+  }
+ },
+ "deep_slab_pictures": {
+  "real_octagon": {
+   "bright_runs_per_mm": {
+    "median": 8.720845228031054,
+    "q25": 8.424182277819298,
+    "q75": 8.829970145840225
+   },
+   "bright_runs_rows_over_columns": {
+    "median": 1.0064811064752077,
+    "q25": 0.9897218220986381,
+    "q75": 1.0271555044198317
+   },
+   "skeleton_mm_per_mm2": {
+    "median": 11.483179989754047,
+    "q25": 11.253325371684607,
+    "q75": 11.645528327592924
+   },
+   "stroke_length_um_median": {
+    "median": 64.01650429449553,
+    "q25": 64.01650429449553,
+    "q75": 65.625
+   },
+   "stroke_length_over_chord_mean": {
+    "median": 1.162396163916923,
+    "q25": 1.1498615741140672,
+    "q75": 1.1720221835851399
+   },
+   "strokes_per_mm2": {
+    "median": 103.50531126330878,
+    "q25": 100.85669050370896,
+    "q75": 107.44339212955589
+   },
+   "junctions_per_mm2": {
+    "median": 46.97816820974419,
+    "q25": 45.235654552112734,
+    "q75": 48.96463377944406
+   },
+   "direction_coherence_50um": {
+    "median": 0.26545272923723506,
+    "q25": 0.2548823488855457,
+    "q75": 0.2789527788684505
+   },
+   "direction_coherence_120um": {
+    "median": 0.15787231987092915,
+    "q25": 0.14379719627281976,
+    "q75": 0.16778947019105966
+   },
+   "tile_density_sd_over_mean": {
+    "median": 0.10841223012146681,
+    "q25": 0.10047197291007476,
+    "q75": 0.11613930497921439
+   }
+  },
+  "mine_every_capillary": {
+   "bright_runs_per_mm": {
+    "median": 8.095173917837759,
+    "q25": 8.0309731802644,
+    "q75": 8.196947606153795
+   },
+   "bright_runs_rows_over_columns": {
+    "median": 0.9979687826587885,
+    "q25": 0.9954141443962856,
+    "q75": 1.002032826232116
+   },
+   "skeleton_mm_per_mm2": {
+    "median": 11.958971128134351,
+    "q25": 11.939841854636379,
+    "q75": 12.0823354845856
+   },
+   "stroke_length_um_median": {
+    "median": 64.01650429449553,
+    "q25": 60.13325214724777,
+    "q75": 64.01650429449553
+   },
+   "stroke_length_over_chord_mean": {
+    "median": 1.1431063582536067,
+    "q25": 1.13627570766391,
+    "q75": 1.1470771764349683
+   },
+   "strokes_per_mm2": {
+    "median": 109.0116544214242,
+    "q25": 108.27979868521899,
+    "q75": 109.32530687979786
+   },
+   "junctions_per_mm2": {
+    "median": 65.79731571216396,
+    "q25": 61.754684026458975,
+    "q75": 67.08677581881125
+   },
+   "direction_coherence_50um": {
+    "median": 0.20178159944376212,
+    "q25": 0.19822464083228802,
+    "q75": 0.20427239153525772
+   },
+   "direction_coherence_120um": {
+    "median": 0.08980361522767946,
+    "q25": 0.08839839829559737,
+    "q75": 0.09135172841107926
+   },
+   "tile_density_sd_over_mean": {
+    "median": 0.0950008730096718,
+    "q25": 0.09143269545030033,
+    "q75": 0.09658556579829475
+   }
+  },
+  "mine_after_the_crude_loss": {
+   "bright_runs_per_mm": {
+    "median": 7.895547196935354,
+    "q25": 7.859444492091302,
+    "q75": 7.991276541001482
+   },
+   "bright_runs_rows_over_columns": {
+    "median": 0.8909265987934725,
+    "q25": 0.8859463036785465,
+    "q75": 0.8996638630684742
+   },
+   "skeleton_mm_per_mm2": {
+    "median": 12.051231285766935,
+    "q25": 11.9846978853555,
+    "q75": 12.203002810853212
+   },
+   "stroke_length_um_median": {
+    "median": 64.01650429449553,
+    "q25": 64.01650429449553,
+    "q75": 66.19368911043583
+   },
+   "stroke_length_over_chord_mean": {
+    "median": 1.1418614416147896,
+    "q25": 1.1328223329969975,
+    "q75": 1.1562572960123072
+   },
+   "strokes_per_mm2": {
+    "median": 107.19944021748748,
+    "q25": 106.1539320229086,
+    "q75": 109.81321070393469
+   },
+   "junctions_per_mm2": {
+    "median": 64.05480205453252,
+    "q25": 62.451689489511566,
+    "q75": 64.54270587866932
+   },
+   "direction_coherence_50um": {
+    "median": 0.24037452572691298,
+    "q25": 0.23281021538077895,
+    "q75": 0.2410185203287069
+   },
+   "direction_coherence_120um": {
+    "median": 0.13306533629422185,
+    "q25": 0.1259722542173556,
+    "q75": 0.138481284899441
+   },
+   "tile_density_sd_over_mean": {
+    "median": 0.10758563016514369,
+    "q25": 0.10375632629162217,
+    "q75": 0.11202019099708752
+   }
+  },
+  "units_every_capillary": {
+   "bright_runs_per_mm": {
+    "median": 7.911883262475649,
+    "q25": 7.863528508476375,
+    "q75": 7.973633590217964
+   },
+   "bright_runs_rows_over_columns": {
+    "median": 0.9853315969446439,
+    "q25": 0.9744584974114492,
+    "q75": 0.9958512437189005
+   },
+   "skeleton_mm_per_mm2": {
+    "median": 11.884118427299352,
+    "q25": 11.770746132449705,
+    "q75": 11.935958986501928
+   },
+   "stroke_length_um_median": {
+    "median": 63.2122564417433,
+    "q25": 61.83931947855524,
+    "q75": 64.01650429449553
+   },
+   "stroke_length_over_chord_mean": {
+    "median": 1.1425938069577155,
+    "q25": 1.133651840531058,
+    "q75": 1.1532332767402869
+   },
+   "strokes_per_mm2": {
+    "median": 106.92063803226645,
+    "q25": 106.18878229606123,
+    "q75": 107.47824240270852
+   },
+   "junctions_per_mm2": {
+    "median": 62.66079112842734,
+    "q25": 61.33648074862743,
+    "q75": 64.78665779073772
+   },
+   "direction_coherence_50um": {
+    "median": 0.20137428366020352,
+    "q25": 0.200320665442164,
+    "q75": 0.20290695444138562
+   },
+   "direction_coherence_120um": {
+    "median": 0.09621603090374994,
+    "q25": 0.09286990104751623,
+    "q75": 0.0988986616101897
+   },
+   "tile_density_sd_over_mean": {
+    "median": 0.11593102731148752,
+    "q25": 0.1127391058275853,
+    "q75": 0.12092696665218872
+   }
+  },
+  "units_after_the_crude_loss": {
+   "bright_runs_per_mm": {
+    "median": 7.557063918940442,
+    "q25": 7.546118755028445,
+    "q75": 7.566702197609216
+   },
+   "bright_runs_rows_over_columns": {
+    "median": 0.8616259163701478,
+    "q25": 0.8524070865359417,
+    "q75": 0.8708137841773177
+   },
+   "skeleton_mm_per_mm2": {
+    "median": 11.388977372782646,
+    "q25": 11.353378351496048,
+    "q75": 11.422226004265616
+   },
+   "stroke_length_um_median": {
+    "median": 64.01650429449553,
+    "q25": 63.04569125768359,
+    "q75": 64.01650429449553
+   },
+   "stroke_length_over_chord_mean": {
+    "median": 1.1456433633932308,
+    "q25": 1.1367416856428436,
+    "q75": 1.15578986843939
+   },
+   "strokes_per_mm2": {
+    "median": 103.9932150874456,
+    "q25": 102.6689047076457,
+    "q75": 105.87512983768758
+   },
+   "junctions_per_mm2": {
+    "median": 57.78175288705925,
+    "q25": 56.73624469248037,
+    "q75": 59.001512447401275
+   },
+   "direction_coherence_50um": {
+    "median": 0.2445761826364372,
+    "q25": 0.24264574032162917,
+    "q75": 0.24708385951270873
+   },
+   "direction_coherence_120um": {
+    "median": 0.14640374732407146,
+    "q25": 0.14234407831713466,
+    "q75": 0.1533456415665784
+   },
+   "tile_density_sd_over_mean": {
+    "median": 0.13138047281102716,
+    "q25": 0.1281650367365217,
+    "q75": 0.13432510314936202
+   }
+  }
+ },
+ "data_that_shaped_the_pattern": {
+  "calibrated": "literature targets through the anatomy judge's code on the eyes 6001 to 6008 (Chan 2012, An 2020, Tam 2010, Rosen 2019, Bonnin 2024)",
+  "set_by_looking": "OCTAGON, AROMA and An 2020 Fig 5 (in no test); Giarratano regions 1, 12, 23 (development part) and, once at 05:31, region 37 (test part); looked at again on regions 1, 12, 23, 28 at 08:14 with the same reading; no number was fitted to a tracing",
+  "first_measured_on_all_55_regions": "the comparison of measure_trace.py at 07:12; no parameter and no choice between variants was set from it; measured again on regions 1 to 30 only at 08:09, and only those numbers are given here",
+  "never_read": "ROSE (restricted), OCTA-500"
+ },
+ "same_place_in_two_fields": {
+  "small": {
+   "prefix": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/lobules/networks/6001_fovea3mm",
+   "field": {
+    "centre": [
+     0.0,
+     0.0
+    ],
+    "side": 3.0,
+    "margin": 0.4,
+    "halo": 0.9
+   }
+  },
+  "large": {
+   "prefix": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/lobules/networks/6001_fovea6mm",
+   "field": {
+    "centre": [
+     0.0,
+     0.0
+    ],
+    "side": 6.0,
+    "margin": 0.4,
+    "halo": 0.9
+   }
+  },
+  "tolerance_mm": 1e-06,
+  "small_in_large": {
+   "pieces": 118753,
+   "without_the_same_piece": 39,
+   "of_these_within_1um_of_a_piece": 0,
+   "with_another_lumen": 0,
+   "with_another_kind_bed_or_role": 0,
+   "largest_distance_of_matched_ends_mm": 1.9698839090360434e-14,
+   "by_bed": {
+    "0": {
+     "pieces": 16742,
+     "without": 39
+    },
+    "1": {
+     "pieces": 41816,
+     "without": 0
+    },
+    "2": {
+     "pieces": 27868,
+     "without": 0
+    },
+    "3": {
+     "pieces": 28468,
+     "without": 0
+    },
+    "4": {
+     "pieces": 3859,
+     "without": 0
+    }
+   },
+   "drawn_vessels": {
+    "pieces": 6420,
+    "without": 0
+   },
+   "pieces_without_partner_um_from_the_edge_of_the_field (least, median, 90 %, most)": [
+    115.11124865305877,
+    205.3068597486396,
+    251.0663705242335,
+    270.5165680368591
+   ],
+   "pieces_without_partner_further_than_100um_from_the_edge": 39,
+   "pieces_without_partner_further_than_300um_from_the_edge": 0,
+   "examples_xy_mm": [
+    [
+     1.2295,
+     1.1197
+    ],
+    [
+     1.2345,
+     1.1227
+    ],
+    [
+     1.2398,
+     1.1253
+    ],
+    [
+     1.2451,
+     1.1281
+    ],
+    [
+     1.2499,
+     1.1316
+    ],
+    [
+     1.2545,
+     1.1354
+    ],
+    [
+     1.2594,
+     1.1385
+    ],
+    [
+     1.2646,
+     1.1409
+    ]
+   ]
+  },
+  "large_in_small": {
+   "pieces": 118750,
+   "without_the_same_piece": 36,
+   "of_these_within_1um_of_a_piece": 0,
+   "with_another_lumen": 0,
+   "with_another_kind_bed_or_role": 0,
+   "largest_distance_of_matched_ends_mm": 1.9698839090360434e-14,
+   "by_bed": {
+    "0": {
+     "pieces": 16739,
+     "without": 36
+    },
+    "1": {
+     "pieces": 41816,
+     "without": 0
+    },
+    "2": {
+     "pieces": 27868,
+     "without": 0
+    },
+    "3": {
+     "pieces": 28468,
+     "without": 0
+    },
+    "4": {
+     "pieces": 3859,
+     "without": 0
+    }
+   },
+   "drawn_vessels": {
+    "pieces": 6420,
+    "without": 0
+   },
+   "pieces_without_partner_um_from_the_edge_of_the_field (least, median, 90 %, most)": [
+    145.84048090060153,
+    174.67532712330592,
+    204.7724736420643,
+    224.00061783159364
+   ],
+   "pieces_without_partner_further_than_100um_from_the_edge": 36,
+   "pieces_without_partner_further_than_300um_from_the_edge": 0,
+   "examples_xy_mm": [
+    [
+     1.276,
+     1.142
+    ],
+    [
+     1.2842,
+     1.1371
+    ],
+    [
+     1.2924,
+     1.1323
+    ],
+    [
+     1.2948,
+     1.0849
+    ],
+    [
+     1.2957,
+     1.0926
+    ],
+    [
+     1.2959,
+     1.1293
+    ],
+    [
+     1.2964,
+     1.1007
+    ],
+    [
+     1.2978,
+     1.1262
+    ]
+   ]
+  }
+ },
+ "tissue_needed_round_the_field": {
+  "what": "Eye 6001, the 3 mm field at the fovea built with less tissue round it, each against the same region of the 6 mm field (proto/same_place.py, two ends within 1 nm). The files hold a margin of 0.4 mm; the generator works on a halo beyond it (0.9 mm as delivered).",
+  "runs": [
+   {
+    "halo_mm": 0.9,
+    "tissue_round_the_field_proper_mm": 1.3,
+    "pieces": 118753,
+    "pieces_without_the_same_piece": {
+     "nerve_fibre_layer_bed_of_round_1": 39,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 0,
+     "between_beds": 0
+    },
+    "with_another_lumen": 0
+   },
+   {
+    "halo_mm": 0.5,
+    "tissue_round_the_field_proper_mm": 0.9,
+    "pieces": 118744,
+    "pieces_without_the_same_piece": {
+     "nerve_fibre_layer_bed_of_round_1": 50,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 16,
+     "between_beds": 13
+    },
+    "with_another_lumen": 0,
+    "all_beds_further_than_100um_from_the_edge": 62,
+    "all_beds_further_than_300um_from_the_edge": 25
+   },
+   {
+    "halo_mm": 0.3,
+    "tissue_round_the_field_proper_mm": 0.7,
+    "pieces": 118745,
+    "pieces_without_the_same_piece": {
+     "nerve_fibre_layer_bed_of_round_1": 33,
+     "superficial": 0,
+     "intermediate": 0,
+     "deep": 16,
+     "between_beds": 13
+    },
+    "with_another_lumen": 0,
+    "all_beds_further_than_100um_from_the_edge": 46,
+    "all_beds_further_than_300um_from_the_edge": 25
+   },
+   {
+    "halo_mm": 0.1,
+    "tissue_round_the_field_proper_mm": 0.5,
+    "pieces": 118607,
+    "pieces_without_the_same_piece": {
+     "nerve_fibre_layer_bed_of_round_1": 94,
+     "superficial": 5,
+     "intermediate": 9,
+     "deep": 174,
+     "between_beds": 13
+    },
+    "with_another_lumen": 0,
+    "all_beds_further_than_100um_from_the_edge": 108,
+    "all_beds_further_than_300um_from_the_edge": 33
+   }
+  ],
+  "stated_reach_mm": 1.3
+ },
+ "builds": {
+  "6001_fovea3mm": {
+   "seed": 6001,
+   "side": 3.0,
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "nodes": 191216,
+   "segments": 198447,
+   "seconds": 9.96,
+   "peak_mb": 509.5,
+   "taken_out_mm": {
+    "blind": 43.2989,
+    "no_way_to_both_trees": 2.9927,
+    "kept": 3017.56,
+    "in_the_field_proper": {
+     "kept": 878.405,
+     "capillaries_of_the_three_beds": 0.5608,
+     "ends_of_arms_and_stems": 13.1192,
+     "bed_of_the_nerve_fibre_layer": 0.0,
+     "share_of_the_three_beds": 0.00064
+    }
+   },
+   "beds": {
+    "thin_drawn_in_sheet": {
+     "pieces": 1810,
+     "structures": 843,
+     "joined_in_passing": 237,
+     "of_other_units_passed_under": 730
+    },
+    "svp": {
+     "strands": 2989,
+     "by_level": [
+      2630,
+      308,
+      37,
+      14
+     ],
+     "blind_ends": 50,
+     "cross_links": 3432,
+     "seconds": 2.34
+    },
+    "icp": {
+     "strands": 1532,
+     "by_level": [
+      1314,
+      176,
+      32,
+      10
+     ],
+     "blind_ends": 21,
+     "cross_links": 2110,
+     "seconds": 1.48
+    },
+    "dcp": {
+     "strands": 1264,
+     "by_level": [
+      983,
+      251,
+      22,
+      8
+     ],
+     "blind_ends": 0,
+     "cross_links": 2122,
+     "seconds": 1.84
+    },
+    "left_at_the_inner_edge": {
+     "icp": 10,
+     "dcp": 7,
+     "icp_ends": 10,
+     "dcp_ends": 7
+    },
+    "moved_along_a_strand": 3056
+   }
+  },
+  "6002_fovea3mm": {
+   "seed": 6002,
+   "side": 3.0,
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "nodes": 172442,
+   "segments": 178475,
+   "seconds": 9.43,
+   "peak_mb": 483.3,
+   "taken_out_mm": {
+    "blind": 38.3988,
+    "no_way_to_both_trees": 1.9437,
+    "kept": 2784.15,
+    "in_the_field_proper": {
+     "kept": 771.824,
+     "capillaries_of_the_three_beds": 0.3607,
+     "ends_of_arms_and_stems": 11.7955,
+     "bed_of_the_nerve_fibre_layer": 0.0,
+     "share_of_the_three_beds": 0.00047
+    }
+   },
+   "beds": {
+    "thin_drawn_in_sheet": {
+     "pieces": 1131,
+     "structures": 435,
+     "joined_in_passing": 134,
+     "of_other_units_passed_under": 562
+    },
+    "svp": {
+     "strands": 2345,
+     "by_level": [
+      2077,
+      211,
+      40,
+      17
+     ],
+     "blind_ends": 63,
+     "cross_links": 2736,
+     "seconds": 2.23
+    },
+    "icp": {
+     "strands": 1418,
+     "by_level": [
+      1218,
+      163,
+      22,
+      15
+     ],
+     "blind_ends": 23,
+     "cross_links": 2035,
+     "seconds": 1.69
+    },
+    "dcp": {
+     "strands": 1069,
+     "by_level": [
+      860,
+      184,
+      17,
+      8
+     ],
+     "blind_ends": 0,
+     "cross_links": 1891,
+     "seconds": 1.65
+    },
+    "left_at_the_inner_edge": {
+     "icp": 9,
+     "dcp": 8,
+     "icp_ends": 9,
+     "dcp_ends": 8
+    },
+    "moved_along_a_strand": 2648
+   }
+  },
+  "6003_fovea3mm": {
+   "seed": 6003,
+   "side": 3.0,
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "nodes": 168075,
+   "segments": 174138,
+   "seconds": 9.6,
+   "peak_mb": 483.0,
+   "taken_out_mm": {
+    "blind": 38.5644,
+    "no_way_to_both_trees": 0.5492,
+    "kept": 2664.74,
+    "in_the_field_proper": {
+     "kept": 747.617,
+     "capillaries_of_the_three_beds": 1.0109,
+     "ends_of_arms_and_stems": 11.3432,
+     "bed_of_the_nerve_fibre_layer": 0.0,
+     "share_of_the_three_beds": 0.00135
+    }
+   },
+   "beds": {
+    "thin_drawn_in_sheet": {
+     "pieces": 1554,
+     "structures": 627,
+     "joined_in_passing": 288,
+     "of_other_units_passed_under": 639
+    },
+    "svp": {
+     "strands": 2114,
+     "by_level": [
+      1826,
+      239,
+      34,
+      15
+     ],
+     "blind_ends": 45,
+     "cross_links": 2441,
+     "seconds": 1.97
+    },
+    "icp": {
+     "strands": 1383,
+     "by_level": [
+      1182,
+      161,
+      31,
+      9
+     ],
+     "blind_ends": 19,
+     "cross_links": 1945,
+     "seconds": 1.67
+    },
+    "dcp": {
+     "strands": 1171,
+     "by_level": [
+      923,
+      222,
+      23,
+      3
+     ],
+     "blind_ends": 0,
+     "cross_links": 2142,
+     "seconds": 1.91
+    },
+    "left_at_the_inner_edge": {
+     "icp": 3,
+     "dcp": 8,
+     "icp_ends": 3,
+     "dcp_ends": 8
+    },
+    "moved_along_a_strand": 2422
+   }
+  },
+  "6004_fovea3mm": {
+   "seed": 6004,
+   "side": 3.0,
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "nodes": 155272,
+   "segments": 160793,
+   "seconds": 8.73,
+   "peak_mb": 504.4,
+   "taken_out_mm": {
+    "blind": 47.6167,
+    "no_way_to_both_trees": 1.5227,
+    "kept": 2467.04,
+    "in_the_field_proper": {
+     "kept": 718.517,
+     "capillaries_of_the_three_beds": 1.1802,
+     "ends_of_arms_and_stems": 13.5202,
+     "bed_of_the_nerve_fibre_layer": 0.0,
+     "share_of_the_three_beds": 0.00164
+    }
+   },
+   "beds": {
+    "thin_drawn_in_sheet": {
+     "pieces": 1380,
+     "structures": 486,
+     "joined_in_passing": 189,
+     "of_other_units_passed_under": 705
+    },
+    "svp": {
+     "strands": 2358,
+     "by_level": [
+      2035,
+      268,
+      32,
+      23
+     ],
+     "blind_ends": 59,
+     "cross_links": 2715,
+     "seconds": 2.0
+    },
+    "icp": {
+     "strands": 1244,
+     "by_level": [
+      1083,
+      129,
+      19,
+      13
+     ],
+     "blind_ends": 19,
+     "cross_links": 1723,
+     "seconds": 1.38
+    },
+    "dcp": {
+     "strands": 967,
+     "by_level": [
+      830,
+      128,
+      7,
+      2
+     ],
+     "blind_ends": 0,
+     "cross_links": 1503,
+     "seconds": 1.74
+    },
+    "left_at_the_inner_edge": {
+     "icp": 5,
+     "dcp": 4,
+     "icp_ends": 5,
+     "dcp_ends": 4
+    },
+    "moved_along_a_strand": 2000
+   }
+  },
+  "6005_fovea3mm": {
+   "seed": 6005,
+   "side": 3.0,
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "nodes": 159503,
+   "segments": 164654,
+   "seconds": 9.49,
+   "peak_mb": 482.0,
+   "taken_out_mm": {
+    "blind": 55.2112,
+    "no_way_to_both_trees": 5.2071,
+    "kept": 2505.43,
+    "in_the_field_proper": {
+     "kept": 721.482,
+     "capillaries_of_the_three_beds": 1.3657,
+     "ends_of_arms_and_stems": 18.3146,
+     "bed_of_the_nerve_fibre_layer": 0.0,
+     "share_of_the_three_beds": 0.00189
+    }
+   },
+   "beds": {
+    "thin_drawn_in_sheet": {
+     "pieces": 1019,
+     "structures": 368,
+     "joined_in_passing": 89,
+     "of_other_units_passed_under": 562
+    },
+    "svp": {
+     "strands": 2086,
+     "by_level": [
+      1813,
+      230,
+      28,
+      15
+     ],
+     "blind_ends": 60,
+     "cross_links": 2327,
+     "seconds": 2.25
+    },
+    "icp": {
+     "strands": 1273,
+     "by_level": [
+      1145,
+      101,
+      20,
+      7
+     ],
+     "blind_ends": 20,
+     "cross_links": 1676,
+     "seconds": 1.68
+    },
+    "dcp": {
+     "strands": 936,
+     "by_level": [
+      793,
+      127,
+      12,
+      4
+     ],
+     "blind_ends": 0,
+     "cross_links": 1316,
+     "seconds": 1.31
+    },
+    "left_at_the_inner_edge": {
+     "icp": 3,
+     "dcp": 4,
+     "icp_ends": 3,
+     "dcp_ends": 4
+    },
+    "moved_along_a_strand": 2020
+   }
+  },
+  "6006_fovea3mm": {
+   "seed": 6006,
+   "side": 3.0,
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "nodes": 150018,
+   "segments": 154753,
+   "seconds": 8.91,
+   "peak_mb": 468.8,
+   "taken_out_mm": {
+    "blind": 53.1671,
+    "no_way_to_both_trees": 8.4442,
+    "kept": 2261.03,
+    "in_the_field_proper": {
+     "kept": 687.682,
+     "capillaries_of_the_three_beds": 0.6017,
+     "ends_of_arms_and_stems": 15.2998,
+     "bed_of_the_nerve_fibre_layer": 0.0,
+     "share_of_the_three_beds": 0.00087
+    }
+   },
+   "beds": {
+    "thin_drawn_in_sheet": {
+     "pieces": 1382,
+     "structures": 393,
+     "joined_in_passing": 218,
+     "of_other_units_passed_under": 771
+    },
+    "svp": {
+     "strands": 2033,
+     "by_level": [
+      1783,
+      208,
+      26,
+      16
+     ],
+     "blind_ends": 47,
+     "cross_links": 2254,
+     "seconds": 2.03
+    },
+    "icp": {
+     "strands": 1081,
+     "by_level": [
+      937,
+      112,
+      19,
+      13
+     ],
+     "blind_ends": 20,
+     "cross_links": 1433,
+     "seconds": 1.35
+    },
+    "dcp": {
+     "strands": 769,
+     "by_level": [
+      676,
+      81,
+      9,
+      3
+     ],
+     "blind_ends": 0,
+     "cross_links": 1121,
+     "seconds": 1.67
+    },
+    "left_at_the_inner_edge": {
+     "icp": 5,
+     "dcp": 5,
+     "icp_ends": 5,
+     "dcp_ends": 5
+    },
+    "moved_along_a_strand": 1563
+   }
+  },
+  "6007_fovea3mm": {
+   "seed": 6007,
+   "side": 3.0,
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "nodes": 151400,
+   "segments": 156345,
+   "seconds": 8.65,
+   "peak_mb": 468.3,
+   "taken_out_mm": {
+    "blind": 50.1764,
+    "no_way_to_both_trees": 5.0225,
+    "kept": 2357.7,
+    "in_the_field_proper": {
+     "kept": 706.634,
+     "capillaries_of_the_three_beds": 0.6607,
+     "ends_of_arms_and_stems": 15.0359,
+     "bed_of_the_nerve_fibre_layer": 0.0,
+     "share_of_the_three_beds": 0.00093
+    }
+   },
+   "beds": {
+    "thin_drawn_in_sheet": {
+     "pieces": 495,
+     "structures": 225,
+     "joined_in_passing": 69,
+     "of_other_units_passed_under": 201
+    },
+    "svp": {
+     "strands": 2178,
+     "by_level": [
+      1885,
+      247,
+      28,
+      18
+     ],
+     "blind_ends": 60,
+     "cross_links": 2506,
+     "seconds": 2.04
+    },
+    "icp": {
+     "strands": 1058,
+     "by_level": [
+      923,
+      98,
+      29,
+      8
+     ],
+     "blind_ends": 19,
+     "cross_links": 1404,
+     "seconds": 1.45
+    },
+    "dcp": {
+     "strands": 888,
+     "by_level": [
+      767,
+      108,
+      10,
+      3
+     ],
+     "blind_ends": 0,
+     "cross_links": 1301,
+     "seconds": 1.51
+    },
+    "left_at_the_inner_edge": {
+     "icp": 5,
+     "dcp": 3,
+     "icp_ends": 5,
+     "dcp_ends": 3
+    },
+    "moved_along_a_strand": 1770
+   }
+  },
+  "6008_fovea3mm": {
+   "seed": 6008,
+   "side": 3.0,
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "nodes": 160957,
+   "segments": 167021,
+   "seconds": 10.14,
+   "peak_mb": 485.7,
+   "taken_out_mm": {
+    "blind": 40.3331,
+    "no_way_to_both_trees": 1.7603,
+    "kept": 2583.43,
+    "in_the_field_proper": {
+     "kept": 735.903,
+     "capillaries_of_the_three_beds": 0.8775,
+     "ends_of_arms_and_stems": 12.6618,
+     "bed_of_the_nerve_fibre_layer": 0.0,
+     "share_of_the_three_beds": 0.00119
+    }
+   },
+   "beds": {
+    "thin_drawn_in_sheet": {
+     "pieces": 626,
+     "structures": 242,
+     "joined_in_passing": 53,
+     "of_other_units_passed_under": 331
+    },
+    "svp": {
+     "strands": 2287,
+     "by_level": [
+      2017,
+      222,
+      32,
+      16
+     ],
+     "blind_ends": 48,
+     "cross_links": 2561,
+     "seconds": 2.34
+    },
+    "icp": {
+     "strands": 1556,
+     "by_level": [
+      1359,
+      154,
+      28,
+      15
+     ],
+     "blind_ends": 19,
+     "cross_links": 2314,
+     "seconds": 1.88
+    },
+    "dcp": {
+     "strands": 1037,
+     "by_level": [
+      881,
+      141,
+      10,
+      5
+     ],
+     "blind_ends": 0,
+     "cross_links": 1759,
+     "seconds": 1.83
+    },
+    "left_at_the_inner_edge": {
+     "icp": 13,
+     "dcp": 7,
+     "icp_ends": 13,
+     "dcp_ends": 7
+    },
+    "moved_along_a_strand": 2245
+   }
+  },
+  "6001_fovea6mm": {
+   "seed": 6001,
+   "side": 6.0,
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "nodes": 573469,
+   "segments": 594564,
+   "seconds": 21.56,
+   "peak_mb": 844.4,
+   "taken_out_mm": {
+    "blind": 85.2786,
+    "no_way_to_both_trees": 6.9643,
+    "kept": 6290.14,
+    "in_the_field_proper": {
+     "kept": 3514.139,
+     "capillaries_of_the_three_beds": 4.3229,
+     "ends_of_arms_and_stems": 38.6523,
+     "bed_of_the_nerve_fibre_layer": 0.0,
+     "share_of_the_three_beds": 0.00123
+    }
+   },
+   "beds": {
+    "thin_drawn_in_sheet": {
+     "pieces": 9401,
+     "structures": 4079,
+     "joined_in_passing": 1730,
+     "of_other_units_passed_under": 3592
+    },
+    "svp": {
+     "strands": 5690,
+     "by_level": [
+      5021,
+      573,
+      71,
+      25
+     ],
+     "blind_ends": 86,
+     "cross_links": 6516,
+     "seconds": 5.5
+    },
+    "icp": {
+     "strands": 2578,
+     "by_level": [
+      2199,
+      299,
+      50,
+      30
+     ],
+     "blind_ends": 53,
+     "cross_links": 3666,
+     "seconds": 3.17
+    },
+    "dcp": {
+     "strands": 2605,
+     "by_level": [
+      2049,
+      507,
+      36,
+      13
+     ],
+     "blind_ends": 0,
+     "cross_links": 4628,
+     "seconds": 3.61
+    },
+    "left_at_the_inner_edge": {
+     "icp": 10,
+     "dcp": 7,
+     "icp_ends": 10,
+     "dcp_ends": 7
+    },
+    "moved_along_a_strand": 5744
+   }
+  }
+ }
+}

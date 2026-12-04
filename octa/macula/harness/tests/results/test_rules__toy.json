@@ -1,0 +1,82 @@
+[
+ {
+  "check": "toy builder 'tissue': the same tissue in the field proper",
+  "got": true,
+  "want": true,
+  "pass": true
+ },
+ {
+  "check": "toy builder 'tissue': three fields, three comparisons, none differs over field and margin either",
+  "got": [
+   0,
+   0,
+   0
+  ],
+  "want": [
+   0,
+   0,
+   0
+  ],
+  "pass": true
+ },
+ {
+  "check": "toy builder 'corner': the same tissue in the field proper",
+  "got": false,
+  "want": false,
+  "pass": true
+ },
+ {
+  "check": "toy builder 'corner': the judge's pair alone (corners 0.5 mm apart, lattice of 0.05 mm) does not see it",
+  "got": 0,
+  "want": 0,
+  "pass": true
+ },
+ {
+  "check": "toy builder 'corner': the field with the odd centre does",
+  "got": true,
+  "want": true,
+  "pass": true
+ },
+ {
+  "check": "toy builder 'corner': without the odd field the test passes it (the limit of two fields)",
+  "got": true,
+  "want": true,
+  "pass": true
+ },
+ {
+  "check": "toy builder 'lumen': the same tissue in the field proper",
+  "got": false,
+  "want": false,
+  "pass": true
+ },
+ {
+  "check": "toy builder 'lumen': every piece is there, lumens differ",
+  "got": [
+   0,
+   true
+  ],
+  "want": [
+   0,
+   true
+  ],
+  "pass": true
+ },
+ {
+  "check": "toy builder 'order': the same tissue in the field proper",
+  "got": false,
+  "want": false,
+  "pass": true
+ },
+ {
+  "check": "toy builder 'order': every piece is there, lumens differ",
+  "got": [
+   0,
+   true
+  ],
+  "want": [
+   0,
+   true
+  ],
+  "pass": true
+ }
+]

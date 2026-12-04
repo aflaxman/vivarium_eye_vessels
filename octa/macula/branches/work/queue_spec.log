@@ -1,0 +1,16 @@
+19:16:55 as specified, eye 6002
+seed": 6002, "centre": [0.0, 0.0], "side": 3.0, "margin": 0.4, "flow": false, "seconds_make": 25.0, "seconds_process": 25.1, "peak_memory_mb": 399.8, "pythonhashseed": null}
+19:18:37 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-58
+19:18:38 as specified, eye 6003
+seed": 6003, "centre": [0.0, 0.0], "side": 3.0, "margin": 0.4, "flow": false, "seconds_make": 14.9, "seconds_process": 15.0, "peak_memory_mb": 399.5, "pythonhashseed": null}
+19:20:02 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-58
+19:20:02 as specified, eye 6004
+seed": 6004, "centre": [0.0, 0.0], "side": 3.0, "margin": 0.4, "flow": false, "seconds_make": 19.0, "seconds_process": 19.1, "peak_memory_mb": 371.4, "pythonhashseed": null}
+19:21:29 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-58
+19:21:29 as specified, eye 6101
+seed": 6101, "centre": [0.0, 0.0], "side": 3.0, "margin": 0.4, "flow": false, "seconds_make": 22.9, "seconds_process": 23.1, "peak_memory_mb": 372.8, "pythonhashseed": null}
+19:23:13 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-58
+19:23:13 as specified, eye 6102
+seed": 6102, "centre": [0.0, 0.0], "side": 3.0, "margin": 0.4, "flow": false, "seconds_make": 28.7, "seconds_process": 28.9, "peak_memory_mb": 393.8, "pythonhashseed": null}
+19:25:08 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-58
+19:25:09 done

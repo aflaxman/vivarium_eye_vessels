@@ -1,0 +1,10 @@
+ring                 values   158  that differ     0  largest difference 0.000e+00  median of those that differ 0.000e+00
+ring_marks           values    79  that differ     0  largest difference 0.000e+00  median of those that differ 0.000e+00
+ring_edge_marks      values    79  that differ     0  largest difference 0.000e+00  median of those that differ 0.000e+00
+icp_edge             values   150  that differ     0  largest difference 0.000e+00  median of those that differ 0.000e+00
+icp_edge_marks       values    75  that differ     0  largest difference 0.000e+00  median of those that differ 0.000e+00
+icp_edge_edge_marks  values    75  that differ     0  largest difference 0.000e+00  median of those that differ 0.000e+00
+dcp_edge             values   156  that differ     0  largest difference 0.000e+00  median of those that differ 0.000e+00
+dcp_edge_marks       values    78  that differ     0  largest difference 0.000e+00  median of those that differ 0.000e+00
+dcp_edge_edge_marks  values    78  that differ     0  largest difference 0.000e+00  median of those that differ 0.000e+00
+inner_thickness      values   720  that differ    87  largest difference 5.551e-17  median of those that differ 1.388e-17

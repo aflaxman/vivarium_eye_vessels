@@ -1,0 +1,11 @@
+honeycomb: 256 strands of 40 um, 170 junctions of 120 degrees, no through vessel longer than a strand
+ladder: 18 T junctions (180 / 90 degrees), 2 through vessels of 1000 um made of 10 strands each, 9 rungs of 50 um
+square lattice: junctions of four with two straight pairs; loops 2500 um2 between centrelines, 1849 wall to wall, closed share 1.000
+rectangles: mean 4000 um2, length over width 2.50, axes agree 1.000; closed share 1.000 (round 1's rule: share 0.675, 'closedness' 1.049)
+directions: spokes 1.000, circles 0.0000 to the radius; rungs between an artery and a vein 1.000 to the way, 0.0000 to the axis
+wiring: two capillaries 4 um apart between two junctions: 320 um of lumen in another lumen (expected about 320)
+wiring: 7 blind ends, 3 islands, 5 vessels (0.759 mm) on no way from artery to vein, 2 crossings without a node of which 1 at one depth
+fans: 10 collecting venules of 18 um, 12 capillaries converge on each, cos^2 to the venule 1.000, way over straight distance 1.000
+ok
+local order: rows 1.000 / 1.000; square lattice 0.020 / 0.164 (floor 0.106)
+ok

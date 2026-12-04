@@ -1,0 +1,792 @@
+### /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/tools/py.sh /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/tools/untouched.py growth 3011 23:42:38 load 3.12 3.73 5.44
+{
+ "design": "growth",
+ "seed": 3011,
+ "segments": 68436,
+ "differences": [],
+ "state_and_node_table_untouched": true,
+ "engine_generator_untouched": true,
+ "numpy_global_generator_untouched": true
+}
+### exit 0
+### /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/tools/py.sh /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/tools/extra_checks.py growth 3011_fovea3 4242_fovea3 3011_fovea6 3011_disc4p5 23:42:49 load 3.26 3.74 5.42
+{
+ "design": "growth",
+ "name": "3011_fovea3",
+ "drawn_terminals": {
+  "twigs_of_the_node_table_that_end_in_the_field": 132,
+  "of_them_arterial": 66,
+  "ends_blind_in_the_network": 48,
+  "ends_blind_arterial": 1,
+  "ends_blind_venous": 47,
+  "blind_share": 0.36363636363636365,
+  "off_the_disc": {
+   "twigs": 132,
+   "blind": 48,
+   "blind_share": 0.36363636363636365
+  }
+ },
+ "blood_from_nowhere": {
+  "nodes_checked": 30069,
+  "nodes_out_of_balance": 0,
+  "flow_appearing_mm3_s": 0.0,
+  "flow_vanishing_mm3_s": -0.0,
+  "flow_leaving_drawn_arteries_into_the_beds_mm3_s": 0.020809782002802545,
+  "appearing_over_all_inflow": 0.0,
+  "vanishing_over_all_inflow": -0.0
+ },
+ "grid": {
+  "0.25": {
+   "x": {
+    "relative_range": 0.0993,
+    "relative_sd": 0.0296,
+    "first_harmonic": 0.0129
+   },
+   "y": {
+    "relative_range": 0.1322,
+    "relative_sd": 0.029,
+    "first_harmonic": 0.016
+   }
+  },
+  "0.5": {
+   "x": {
+    "relative_range": 0.1197,
+    "relative_sd": 0.0293,
+    "first_harmonic": 0.0068
+   },
+   "y": {
+    "relative_range": 0.1528,
+    "relative_sd": 0.0322,
+    "first_harmonic": 0.0193
+   }
+  },
+  "0.37": {
+   "x": {
+    "relative_range": 0.1491,
+    "relative_sd": 0.0315,
+    "first_harmonic": 0.0105
+   },
+   "y": {
+    "relative_range": 0.0942,
+    "relative_sd": 0.0235,
+    "first_harmonic": 0.02
+   }
+  },
+  "0.61": {
+   "x": {
+    "relative_range": 0.0942,
+    "relative_sd": 0.028,
+    "first_harmonic": 0.0239
+   },
+   "y": {
+    "relative_range": 0.14,
+    "relative_sd": 0.037,
+    "first_harmonic": 0.0063
+   }
+  }
+ }
+}
+{
+ "design": "growth",
+ "name": "4242_fovea3",
+ "drawn_terminals": {
+  "twigs_of_the_node_table_that_end_in_the_field": 155,
+  "of_them_arterial": 75,
+  "ends_blind_in_the_network": 42,
+  "ends_blind_arterial": 4,
+  "ends_blind_venous": 38,
+  "blind_share": 0.2709677419354839,
+  "off_the_disc": {
+   "twigs": 155,
+   "blind": 42,
+   "blind_share": 0.2709677419354839
+  }
+ },
+ "blood_from_nowhere": {
+  "nodes_checked": 37782,
+  "nodes_out_of_balance": 0,
+  "flow_appearing_mm3_s": 0.0,
+  "flow_vanishing_mm3_s": -0.0,
+  "flow_leaving_drawn_arteries_into_the_beds_mm3_s": 0.02508705846749094,
+  "appearing_over_all_inflow": 0.0,
+  "vanishing_over_all_inflow": -0.0
+ },
+ "grid": {
+  "0.25": {
+   "x": {
+    "relative_range": 0.1067,
+    "relative_sd": 0.0242,
+    "first_harmonic": 0.0045
+   },
+   "y": {
+    "relative_range": 0.085,
+    "relative_sd": 0.025,
+    "first_harmonic": 0.0134
+   }
+  },
+  "0.5": {
+   "x": {
+    "relative_range": 0.0941,
+    "relative_sd": 0.0259,
+    "first_harmonic": 0.0272
+   },
+   "y": {
+    "relative_range": 0.107,
+    "relative_sd": 0.0275,
+    "first_harmonic": 0.0184
+   }
+  },
+  "0.37": {
+   "x": {
+    "relative_range": 0.1149,
+    "relative_sd": 0.0268,
+    "first_harmonic": 0.0192
+   },
+   "y": {
+    "relative_range": 0.1319,
+    "relative_sd": 0.0301,
+    "first_harmonic": 0.0176
+   }
+  },
+  "0.61": {
+   "x": {
+    "relative_range": 0.1593,
+    "relative_sd": 0.0513,
+    "first_harmonic": 0.049
+   },
+   "y": {
+    "relative_range": 0.1164,
+    "relative_sd": 0.0278,
+    "first_harmonic": 0.005
+   }
+  }
+ }
+}
+{
+ "design": "growth",
+ "name": "3011_fovea6",
+ "drawn_terminals": {
+  "twigs_of_the_node_table_that_end_in_the_field": 422,
+  "of_them_arterial": 204,
+  "ends_blind_in_the_network": 131,
+  "ends_blind_arterial": 1,
+  "ends_blind_venous": 130,
+  "blind_share": 0.3104265402843602,
+  "off_the_disc": {
+   "twigs": 422,
+   "blind": 131,
+   "blind_share": 0.3104265402843602
+  }
+ },
+ "blood_from_nowhere": {
+  "nodes_checked": 148509,
+  "nodes_out_of_balance": 9,
+  "flow_appearing_mm3_s": 2.172073847560188e-19,
+  "flow_vanishing_mm3_s": 9.56946161064298e-20,
+  "flow_leaving_drawn_arteries_into_the_beds_mm3_s": 0.07605029422842385,
+  "appearing_over_all_inflow": 2.8561018331318613e-18,
+  "vanishing_over_all_inflow": 1.2583069806278785e-18
+ },
+ "grid": {
+  "0.25": {
+   "x": {
+    "relative_range": 0.044,
+    "relative_sd": 0.012,
+    "first_harmonic": 0.0063
+   },
+   "y": {
+    "relative_range": 0.0731,
+    "relative_sd": 0.0161,
+    "first_harmonic": 0.0074
+   }
+  },
+  "0.5": {
+   "x": {
+    "relative_range": 0.0721,
+    "relative_sd": 0.0156,
+    "first_harmonic": 0.0138
+   },
+   "y": {
+    "relative_range": 0.0802,
+    "relative_sd": 0.02,
+    "first_harmonic": 0.0052
+   }
+  },
+  "0.37": {
+   "x": {
+    "relative_range": 0.0567,
+    "relative_sd": 0.0192,
+    "first_harmonic": 0.0116
+   },
+   "y": {
+    "relative_range": 0.0648,
+    "relative_sd": 0.017,
+    "first_harmonic": 0.0119
+   }
+  },
+  "0.61": {
+   "x": {
+    "relative_range": 0.0658,
+    "relative_sd": 0.0155,
+    "first_harmonic": 0.0091
+   },
+   "y": {
+    "relative_range": 0.1004,
+    "relative_sd": 0.0259,
+    "first_harmonic": 0.0201
+   }
+  }
+ }
+}
+{
+ "design": "growth",
+ "name": "3011_disc4p5",
+ "drawn_terminals": {
+  "twigs_of_the_node_table_that_end_in_the_field": 179,
+  "of_them_arterial": 87,
+  "ends_blind_in_the_network": 96,
+  "ends_blind_arterial": 32,
+  "ends_blind_venous": 64,
+  "blind_share": 0.5363128491620112,
+  "off_the_disc": {
+   "twigs": 113,
+   "blind": 36,
+   "blind_share": 0.3185840707964602
+  }
+ },
+ "blood_from_nowhere": {
+  "nodes_checked": 87835,
+  "nodes_out_of_balance": 5,
+  "flow_appearing_mm3_s": 3.398339592306475e-20,
+  "flow_vanishing_mm3_s": 1.7660991653298325e-20,
+  "flow_leaving_drawn_arteries_into_the_beds_mm3_s": 0.023435850510516727,
+  "appearing_over_all_inflow": 1.4500602787091026e-18,
+  "vanishing_over_all_inflow": 7.53588680102437e-19
+ },
+ "grid": {
+  "0.25": {
+   "x": {
+    "relative_range": 0.0625,
+    "relative_sd": 0.015,
+    "first_harmonic": 0.0093
+   },
+   "y": {
+    "relative_range": 0.0934,
+    "relative_sd": 0.0221,
+    "first_harmonic": 0.0212
+   }
+  },
+  "0.5": {
+   "x": {
+    "relative_range": 0.0712,
+    "relative_sd": 0.0193,
+    "first_harmonic": 0.0186
+   },
+   "y": {
+    "relative_range": 0.1137,
+    "relative_sd": 0.0295,
+    "first_harmonic": 0.0073
+   }
+  },
+  "0.37": {
+   "x": {
+    "relative_range": 0.1095,
+    "relative_sd": 0.0291,
+    "first_harmonic": 0.0203
+   },
+   "y": {
+    "relative_range": 0.0807,
+    "relative_sd": 0.0192,
+    "first_harmonic": 0.0114
+   }
+  },
+  "0.61": {
+   "x": {
+    "relative_range": 0.1057,
+    "relative_sd": 0.0343,
+    "first_harmonic": 0.0379
+   },
+   "y": {
+    "relative_range": 0.1111,
+    "relative_sd": 0.0314,
+    "first_harmonic": 0.0276
+   }
+  }
+ }
+}
+### exit 0
+### /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/tools/py.sh /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/tools/run_field.py growth 3011 0 0 3 3011_fovea3_avx2 23:42:50 load 3.26 3.74 5.42
+{"design": "growth", "name": "3011_fovea3_avx2", "nodes": 62790, "segments": 68436, "wall_s": {"imports_and_eye": 0.41, "build": 10.86, "save": 0.06}, "cpu_s": {"imports_and_eye": 0.37, "build": 10.56, "save": 0.06}, "peak_mb": 332.0, "rss_after_eye_mb": 144.0, "load_average_start": [3.25537109375, 3.7353515625, 5.42138671875]}
+### exit 0
+### /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/tools/py.sh /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/tools/run_field.py growth 3011 0 0 3 3011_fovea3_sse 23:43:02 load 3.37 3.74 5.41
+{"design": "growth", "name": "3011_fovea3_sse", "nodes": 62790, "segments": 68436, "wall_s": {"imports_and_eye": 0.37, "build": 10.26, "save": 0.06}, "cpu_s": {"imports_and_eye": 0.37, "build": 10.21, "save": 0.06}, "peak_mb": 332.1, "rss_after_eye_mb": 144.4, "load_average_start": [3.37060546875, 3.744140625, 5.40576171875]}
+### exit 0
+### /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/tools/py.sh /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/tools/compare_runs.py growth 3011_fovea3 3011_fovea3_avx2 cpu_avx2 23:43:12 load 3.58 3.77 5.39
+{
+ "design": "growth",
+ "a": "3011_fovea3",
+ "b": "3011_fovea3_avx2",
+ "files": {
+  "_nodes.parquet": {
+   "bytes_identical": false,
+   "sha256_a": "304093c4ddb2b9f86ce6e5e12bc1ae8d496d8ac53123aa9c164abacc4b28c8fc",
+   "sha256_b": "084a53b82c2e7ac6975784a1017a81b738915727959b25fa8d3c93e9b4211af0",
+   "tables": {
+    "rows": [
+     62790,
+     62790
+    ],
+    "columns_equal": true,
+    "columns_that_differ": {
+     "x": {
+      "rows_that_differ": 177,
+      "largest_difference": 3.885780586188048e-16
+     },
+     "y": {
+      "rows_that_differ": 201,
+      "largest_difference": 4.440892098500626e-16
+     },
+     "depth": {
+      "rows_that_differ": 2974,
+      "largest_difference": 4.0245584642661925e-16
+     },
+     "pressure": {
+      "rows_that_differ": 57205,
+      "largest_difference": 9.023892744153272e-12
+     },
+     "lowered": {
+      "rows_that_differ": 207,
+      "largest_difference": 1.0755285551056204e-16
+     }
+    },
+    "values_identical": false
+   }
+  },
+  "_segments.parquet": {
+   "bytes_identical": false,
+   "sha256_a": "9aa66c891937dfc7fbd6b0bd159c02f78e159a876676469a76df4a7eeb7d1c44",
+   "sha256_b": "e521458aae7485a13953cbb18e2ec69bf93cc2105b51437ff21a112efbd65d6b",
+   "tables": {
+    "rows": [
+     68436,
+     68436
+    ],
+    "columns_equal": true,
+    "columns_that_differ": {
+     "radius": {
+      "rows_that_differ": 19768,
+      "largest_difference": 5.790940643679576e-15
+     },
+     "flow": {
+      "rows_that_differ": 60164,
+      "largest_difference": 8.771195575407731e-17
+     },
+     "speed": {
+      "rows_that_differ": 60088,
+      "largest_difference": 1.9438894938161866e-12
+     },
+     "arterial_side": {
+      "rows_that_differ": 54688,
+      "largest_difference": 2.1854740239746206e-12
+     }
+    },
+    "values_identical": false
+   }
+  }
+ },
+ "description_identical_without_time_and_memory": false,
+ "description_differences": [
+  "/avascular_zone_outline_deg_mm[97][1]: 0.31805675585207605 != 0.3180567558520761",
+  "/avascular_zone_outline_deg_mm[101][1]: 0.29839834414271316 != 0.2983983441427132",
+  "/avascular_zone_outline_deg_mm[103][1]: 0.2842174206089828 != 0.28421742060898286",
+  "/avascular_zone_outline_deg_mm[105][1]: 0.27330634856033753 != 0.2733063485603376",
+  "/avascular_zone_outline_deg_mm[108][1]: 0.2712718189241461 != 0.27127181892414615",
+  "/avascular_zone_outline_deg_mm[114][1]: 0.31874343597795535 != 0.3187434359779554",
+  "/avascular_zone_outline_deg_mm[117][1]: 0.34754610566334665 != 0.3475461056633467",
+  "/avascular_zone_outline_deg_mm[118][1]: 0.355184510802861 != 0.35518451080286106",
+  "/avascular_zone_outline_deg_mm[119][1]: 0.361519711413832 != 0.36151971141383205",
+  "/avascular_zone_outline_deg_mm[120][1]: 0.36650502560732684 != 0.3665050256073269",
+  "/avascular_zone_outline_deg_mm[121][1]: 0.3701714055361294 != 0.37017140553612937"
+ ],
+ "description_bytes_identical": false
+}
+### exit 0
+### /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/tools/py.sh /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/tools/compare_runs.py growth 3011_fovea3 3011_fovea3_sse cpu_sse 23:43:13 load 3.58 3.77 5.39
+{
+ "design": "growth",
+ "a": "3011_fovea3",
+ "b": "3011_fovea3_sse",
+ "files": {
+  "_nodes.parquet": {
+   "bytes_identical": false,
+   "sha256_a": "304093c4ddb2b9f86ce6e5e12bc1ae8d496d8ac53123aa9c164abacc4b28c8fc",
+   "sha256_b": "c68b908e0a6fc5aac51e7fa7a993e3beaf1bb39097d7063cf9997004fcaf6b3d",
+   "tables": {
+    "rows": [
+     62790,
+     62790
+    ],
+    "columns_equal": true,
+    "columns_that_differ": {
+     "x": {
+      "rows_that_differ": 177,
+      "largest_difference": 3.885780586188048e-16
+     },
+     "y": {
+      "rows_that_differ": 201,
+      "largest_difference": 4.440892098500626e-16
+     },
+     "depth": {
+      "rows_that_differ": 2974,
+      "largest_difference": 4.0245584642661925e-16
+     },
+     "pressure": {
+      "rows_that_differ": 57227,
+      "largest_difference": 9.613643214834156e-12
+     },
+     "lowered": {
+      "rows_that_differ": 207,
+      "largest_difference": 1.0755285551056204e-16
+     }
+    },
+    "values_identical": false
+   }
+  },
+  "_segments.parquet": {
+   "bytes_identical": false,
+   "sha256_a": "9aa66c891937dfc7fbd6b0bd159c02f78e159a876676469a76df4a7eeb7d1c44",
+   "sha256_b": "04e2ab7ff220acb4a4908611707970faeb491984f55d6c28709f38f056457870",
+   "tables": {
+    "rows": [
+     68436,
+     68436
+    ],
+    "columns_equal": true,
+    "columns_that_differ": {
+     "radius": {
+      "rows_that_differ": 19854,
+      "largest_difference": 5.78096598369271e-15
+     },
+     "flow": {
+      "rows_that_differ": 60186,
+      "largest_difference": 8.943990296647608e-17
+     },
+     "speed": {
+      "rows_that_differ": 60114,
+      "largest_difference": 1.965316798191452e-12
+     },
+     "arterial_side": {
+      "rows_that_differ": 54586,
+      "largest_difference": 2.187472425418946e-12
+     }
+    },
+    "values_identical": false
+   }
+  }
+ },
+ "description_identical_without_time_and_memory": false,
+ "description_differences": [
+  "/avascular_zone_outline_deg_mm[97][1]: 0.31805675585207605 != 0.3180567558520761",
+  "/avascular_zone_outline_deg_mm[101][1]: 0.29839834414271316 != 0.2983983441427132",
+  "/avascular_zone_outline_deg_mm[103][1]: 0.2842174206089828 != 0.28421742060898286",
+  "/avascular_zone_outline_deg_mm[105][1]: 0.27330634856033753 != 0.2733063485603376",
+  "/avascular_zone_outline_deg_mm[108][1]: 0.2712718189241461 != 0.27127181892414615",
+  "/avascular_zone_outline_deg_mm[114][1]: 0.31874343597795535 != 0.3187434359779554",
+  "/avascular_zone_outline_deg_mm[117][1]: 0.34754610566334665 != 0.3475461056633467",
+  "/avascular_zone_outline_deg_mm[118][1]: 0.355184510802861 != 0.35518451080286106",
+  "/avascular_zone_outline_deg_mm[119][1]: 0.361519711413832 != 0.36151971141383205",
+  "/avascular_zone_outline_deg_mm[120][1]: 0.36650502560732684 != 0.3665050256073269",
+  "/avascular_zone_outline_deg_mm[121][1]: 0.3701714055361294 != 0.37017140553612937"
+ ],
+ "description_bytes_identical": false
+}
+### exit 0
+### /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/tools/py.sh /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/tools/compare_fields.py growth 3011_fovea3 3011_fovea3_avx2 cpu_avx2 23:43:13 load 3.58 3.77 5.39
+{
+ "design": "growth",
+ "a": "3011_fovea3",
+ "b": "3011_fovea3_avx2",
+ "field_a": {
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0
+ },
+ "field_b": {
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0
+ },
+ "field_proper": {
+  "segments": 40247,
+  "segments_of_b_in_the_region": 40247,
+  "of_b_without_a_partner": 0,
+  "matched_by_place_to_a_nanometre_share": 1.0,
+  "matched_length_share": 1.0,
+  "identical_place_to_the_last_digit_share": 0.8992471488558154,
+  "identical_place_and_lumen_share": 0.6397992396948841,
+  "identical_place_lumen_and_flow_share": 0.10840559544810793,
+  "close": {
+   "place_within_1e_9_mm_share": 1.0,
+   "lumen_within_1e_9_relative_share": 1.0,
+   "lumen_within_1_percent_share": 1.0,
+   "flow_within_1e_9_relative_share": 1.0,
+   "flow_within_1e_6_relative_share": 1.0,
+   "flow_within_2_percent_share": 1.0,
+   "flow_within_10_percent_share": 1.0,
+   "flow_within_30_percent_share": 1.0
+  },
+  "other_kind_or_bed": 0,
+  "largest_place_difference_mm": 4.440892098500626e-16,
+  "largest_lumen_difference_relative": 3.934974540475222e-13,
+  "capillary_flow_relative_difference": {
+   "median": 2.1497977924787017e-14,
+   "p90": 1.4777879604903604e-13,
+   "p99": 1.5665137505420136e-12
+  },
+  "unmatched_by_kind": {},
+  "unmatched_by_bed": {}
+ },
+ "field_shrunk_by_0.2": {
+  "segments": 29340,
+  "segments_of_b_in_the_region": 29340,
+  "of_b_without_a_partner": 0,
+  "matched_by_place_to_a_nanometre_share": 1.0,
+  "matched_length_share": 1.0,
+  "identical_place_to_the_last_digit_share": 0.8900477164280846,
+  "identical_place_and_lumen_share": 0.6190865712338105,
+  "identical_place_lumen_and_flow_share": 0.10790729379686435,
+  "close": {
+   "place_within_1e_9_mm_share": 1.0,
+   "lumen_within_1e_9_relative_share": 1.0,
+   "lumen_within_1_percent_share": 1.0,
+   "flow_within_1e_9_relative_share": 1.0,
+   "flow_within_1e_6_relative_share": 1.0,
+   "flow_within_2_percent_share": 1.0,
+   "flow_within_10_percent_share": 1.0,
+   "flow_within_30_percent_share": 1.0
+  },
+  "other_kind_or_bed": 0,
+  "largest_place_difference_mm": 4.440892098500626e-16,
+  "largest_lumen_difference_relative": 3.934974540475222e-13,
+  "capillary_flow_relative_difference": {
+   "median": 2.083350370574219e-14,
+   "p90": 1.4594078276341269e-13,
+   "p99": 1.4699536332725894e-12
+  },
+  "unmatched_by_kind": {},
+  "unmatched_by_bed": {}
+ },
+ "field_shrunk_by_0.5": {
+  "segments": 16465,
+  "segments_of_b_in_the_region": 16465,
+  "of_b_without_a_partner": 0,
+  "matched_by_place_to_a_nanometre_share": 1.0,
+  "matched_length_share": 1.0,
+  "identical_place_to_the_last_digit_share": 0.870452474946857,
+  "identical_place_and_lumen_share": 0.5996355906468266,
+  "identical_place_lumen_and_flow_share": 0.1041603401153963,
+  "close": {
+   "place_within_1e_9_mm_share": 1.0,
+   "lumen_within_1e_9_relative_share": 1.0,
+   "lumen_within_1_percent_share": 1.0,
+   "flow_within_1e_9_relative_share": 1.0,
+   "flow_within_1e_6_relative_share": 1.0,
+   "flow_within_2_percent_share": 1.0,
+   "flow_within_10_percent_share": 1.0,
+   "flow_within_30_percent_share": 1.0
+  },
+  "other_kind_or_bed": 0,
+  "largest_place_difference_mm": 4.440892098500626e-16,
+  "largest_lumen_difference_relative": 3.934974540475222e-13,
+  "capillary_flow_relative_difference": {
+   "median": 2.132132315782022e-14,
+   "p90": 1.510528469385e-13,
+   "p99": 1.4267146593644476e-12
+  },
+  "unmatched_by_kind": {},
+  "unmatched_by_bed": {}
+ },
+ "margin_of_a": {
+  "segments": 0
+ },
+ "everything_in_a": {
+  "segments": 68436,
+  "segments_of_b_in_the_region": 68436,
+  "of_b_without_a_partner": 0,
+  "matched_by_place_to_a_nanometre_share": 1.0,
+  "matched_length_share": 1.0,
+  "identical_place_to_the_last_digit_share": 0.909828160617219,
+  "identical_place_and_lumen_share": 0.6465602899058975,
+  "identical_place_lumen_and_flow_share": 0.10954760652288269,
+  "close": {
+   "place_within_1e_9_mm_share": 1.0,
+   "lumen_within_1e_9_relative_share": 1.0,
+   "lumen_within_1_percent_share": 1.0,
+   "flow_within_1e_9_relative_share": 0.9999415512303466,
+   "flow_within_1e_6_relative_share": 1.0,
+   "flow_within_2_percent_share": 1.0,
+   "flow_within_10_percent_share": 1.0,
+   "flow_within_30_percent_share": 1.0
+  },
+  "other_kind_or_bed": 0,
+  "largest_place_difference_mm": 4.440892098500626e-16,
+  "largest_lumen_difference_relative": 1.889726269418119e-12,
+  "capillary_flow_relative_difference": {
+   "median": 2.1905670726911553e-14,
+   "p90": 1.6328046162258498e-13,
+   "p99": 1.919945917558725e-12
+  },
+  "unmatched_by_kind": {},
+  "unmatched_by_bed": {}
+ }
+}
+### exit 0
+### /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/tools/py.sh /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging/engineering/tools/compare_fields.py growth 3011_fovea3 3011_fovea3_sse cpu_sse 23:43:14 load 3.58 3.77 5.39
+{
+ "design": "growth",
+ "a": "3011_fovea3",
+ "b": "3011_fovea3_sse",
+ "field_a": {
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0
+ },
+ "field_b": {
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0
+ },
+ "field_proper": {
+  "segments": 40247,
+  "segments_of_b_in_the_region": 40247,
+  "of_b_without_a_partner": 0,
+  "matched_by_place_to_a_nanometre_share": 1.0,
+  "matched_length_share": 1.0,
+  "identical_place_to_the_last_digit_share": 0.8992471488558154,
+  "identical_place_and_lumen_share": 0.6398240862672995,
+  "identical_place_lumen_and_flow_share": 0.1080328968618779,
+  "close": {
+   "place_within_1e_9_mm_share": 1.0,
+   "lumen_within_1e_9_relative_share": 1.0,
+   "lumen_within_1_percent_share": 1.0,
+   "flow_within_1e_9_relative_share": 1.0,
+   "flow_within_1e_6_relative_share": 1.0,
+   "flow_within_2_percent_share": 1.0,
+   "flow_within_10_percent_share": 1.0,
+   "flow_within_30_percent_share": 1.0
+  },
+  "other_kind_or_bed": 0,
+  "largest_place_difference_mm": 4.440892098500626e-16,
+  "largest_lumen_difference_relative": 1.466896840626471e-12,
+  "capillary_flow_relative_difference": {
+   "median": 2.2936006900775725e-14,
+   "p90": 1.584598877630797e-13,
+   "p99": 1.7956193213528306e-12
+  },
+  "unmatched_by_kind": {},
+  "unmatched_by_bed": {}
+ },
+ "field_shrunk_by_0.2": {
+  "segments": 29340,
+  "segments_of_b_in_the_region": 29340,
+  "of_b_without_a_partner": 0,
+  "matched_by_place_to_a_nanometre_share": 1.0,
+  "matched_length_share": 1.0,
+  "identical_place_to_the_last_digit_share": 0.8900477164280846,
+  "identical_place_and_lumen_share": 0.6203476482617587,
+  "identical_place_lumen_and_flow_share": 0.10736196319018405,
+  "close": {
+   "place_within_1e_9_mm_share": 1.0,
+   "lumen_within_1e_9_relative_share": 1.0,
+   "lumen_within_1_percent_share": 1.0,
+   "flow_within_1e_9_relative_share": 1.0,
+   "flow_within_1e_6_relative_share": 1.0,
+   "flow_within_2_percent_share": 1.0,
+   "flow_within_10_percent_share": 1.0,
+   "flow_within_30_percent_share": 1.0
+  },
+  "other_kind_or_bed": 0,
+  "largest_place_difference_mm": 4.440892098500626e-16,
+  "largest_lumen_difference_relative": 1.466896840626471e-12,
+  "capillary_flow_relative_difference": {
+   "median": 2.2552290930388645e-14,
+   "p90": 1.5862917370875163e-13,
+   "p99": 1.811989931954824e-12
+  },
+  "unmatched_by_kind": {},
+  "unmatched_by_bed": {}
+ },
+ "field_shrunk_by_0.5": {
+  "segments": 16465,
+  "segments_of_b_in_the_region": 16465,
+  "of_b_without_a_partner": 0,
+  "matched_by_place_to_a_nanometre_share": 1.0,
+  "matched_length_share": 1.0,
+  "identical_place_to_the_last_digit_share": 0.870452474946857,
+  "identical_place_and_lumen_share": 0.6010932280595201,
+  "identical_place_lumen_and_flow_share": 0.1008806559368357,
+  "close": {
+   "place_within_1e_9_mm_share": 1.0,
+   "lumen_within_1e_9_relative_share": 1.0,
+   "lumen_within_1_percent_share": 1.0,
+   "flow_within_1e_9_relative_share": 1.0,
+   "flow_within_1e_6_relative_share": 1.0,
+   "flow_within_2_percent_share": 1.0,
+   "flow_within_10_percent_share": 1.0,
+   "flow_within_30_percent_share": 1.0
+  },
+  "other_kind_or_bed": 0,
+  "largest_place_difference_mm": 4.440892098500626e-16,
+  "largest_lumen_difference_relative": 1.466896840626471e-12,
+  "capillary_flow_relative_difference": {
+   "median": 2.339744071510562e-14,
+   "p90": 1.5621558087244412e-13,
+   "p99": 1.638235662104828e-12
+  },
+  "unmatched_by_kind": {},
+  "unmatched_by_bed": {}
+ },
+ "margin_of_a": {
+  "segments": 0
+ },
+ "everything_in_a": {
+  "segments": 68436,
+  "segments_of_b_in_the_region": 68436,
+  "of_b_without_a_partner": 0,
+  "matched_by_place_to_a_nanometre_share": 1.0,
+  "matched_length_share": 1.0,
+  "identical_place_to_the_last_digit_share": 0.909828160617219,
+  "identical_place_and_lumen_share": 0.6451867438190426,
+  "identical_place_lumen_and_flow_share": 0.1089923432111754,
+  "close": {
+   "place_within_1e_9_mm_share": 1.0,
+   "lumen_within_1e_9_relative_share": 1.0,
+   "lumen_within_1_percent_share": 1.0,
+   "flow_within_1e_9_relative_share": 0.9999415512303466,
+   "flow_within_1e_6_relative_share": 1.0,
+   "flow_within_2_percent_share": 1.0,
+   "flow_within_10_percent_share": 1.0,
+   "flow_within_30_percent_share": 1.0
+  },
+  "other_kind_or_bed": 0,
+  "largest_place_difference_mm": 4.440892098500626e-16,
+  "largest_lumen_difference_relative": 1.886471292694041e-12,
+  "capillary_flow_relative_difference": {
+   "median": 2.327860334340499e-14,
+   "p90": 1.7482505061536822e-13,
+   "p99": 2.1139073624628967e-12
+  },
+  "unmatched_by_kind": {},
+  "unmatched_by_bed": {}
+ }
+}
+### exit 0
+done

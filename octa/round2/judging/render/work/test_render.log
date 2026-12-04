@@ -1,0 +1,100 @@
+ok     input: a radius in um is refused
+ok     input: a depth in um is refused
+ok     input: a kind of 4 is refused
+ok     input: a bed of 7 is refused
+ok     input: a missing column is refused
+ok     input: a coordinate that is not finite is refused
+ok     input: an unknown device is refused
+ok     input: an unknown field of a device is refused
+ok     input: a network smaller than the field of the device is refused
+ok     strands: arteries and veins have none
+ok     strands: a mesh edge of 60 um in pieces of 10 um is one strand of 6 pieces: median 6, largest 6
+ok     hash: one value per strand, 1 for arteries and veins
+ok     hash: uniform over the strands (mean 0.5, each tenth holds a tenth): 4836 strands, mean 0.497
+ok     hash: unchanged by another numbering of nodes and segments
+ok     hash: a strand keeps its value in a larger field of the same tissue: 9893 pieces compared
+ok     loss: number 0.2 takes that share of the strands: 0.194
+ok     loss: number 0.5 takes that share of the strands: 0.505
+ok     loss: the graded rule is monotone in the hash, 1 without loss, and at 0.5 leaves the median strand 0.86 and one strand in seven under half: median 0.861, share under half 0.144
+ok     loss: the default rule is the graded one, for every device
+ok     looks: a lumen of 6.5 um has 1 + 6.5 / 5 = 2.3 looks under its axis wherever it lies in the raster of cells: sums 2.30, 2.30, 2.31, 2.30, 2.30 over [2, 2, 3, 2, 2] cells
+ok     looks: a lumen of 35 um has 8 looks, and no cell more than 2: 7.98, largest cell 1.87
+ok     occupancy: a lumen narrower than a fine pixel covers at most its width (0.6 of the pixel for 0.6 fine pixels; the E3 chain 0.8): 0.60 and 0.80
+ok     occupancy: from half a fine pixel on the two chains draw the same lumen, with its area within 3 %: area 132.0 against 131.7 fine pixels
+ok     determinism: the same seed gives the same pictures (with and without the cache)
+ok     determinism: another seed gives another picture
+ok     determinism: a scene built again gives the same picture
+ok     looks: the plateau gain is the expected largest of 8 looks (1.741 at a speckle of 0.45, 1.479 at 0.30; 1.288 for 2.3 looks): 1.7414, 1.4789, 1.2879
+ok     law: without speckle a 40 um vessel reads 1 in signal units (1 / plateau gain in V): 0.999 over 108 pixels
+ok     law: a 6.5 um capillary reads 0.35 to 0.65 of a wide vessel without speckle: 0.626 over 675 pixels
+ok     speckle: a wide vessel reads one V after the maximum over the looks that are seen: 1.004 V
+ok     speckle: a capillary gains less than a wide vessel (1.15 to 1.45 against 1.74): 1.167
+ok     labels: the expected ridge of a capillary (noise-free signal times the gain of the looks seen) is its mean over seeds within 10 %: ratio 1.078
+ok     looks: an A-scan sees the first 8 looks of blood: on the axis of a 40 um vessel the deep slab holds no flow before the smoothing, and after it under 0.05 V on average (what the flanks let through): before smoothing: largest 0.0000; after: mean 0.0271 V, largest 0.101 V over 90 axis pixels in 6 seeds
+ok     looks: the chain of the experiments (no limit) shows the deep capillaries under the same vessel: largest noise-free signal 0.824
+ok     input: render refuses a device whose core numbers are not the scene's
+ok     slabs: AngioVue's superficial slab holds bed 1, its deep slab bed 3
+ok     slabs: PLEX Elite's deep slab holds bed 3 alone, the superficial slab beds 1 (and 0, 2)
+ok     forms: the loss never adds signal (noise-free signal of the slab)
+ok     forms: where the loss took nothing the two pictures of a seed are the same: 913 pixels
+ok     forms: with the all-or-nothing rule at 0.3 the lumen in `lost` is about 0.3 of the bed's: share 0.322
+ok     forms: lumen and centre lines are geometry, the same in both forms; `lost` is empty with every capillary
+ok     forms: what is visible after the loss was visible before it (within two pixels: the lines are thinned anew), and it is less: 1895 of 2761 centre-line pixels; share outside 0.0000
+ok     forms: the graded rule at 0.5 dims strands (noise-free signal under 0.6 of the full one on a tenth to a half of the bed) and drops fewer from `visible` than it dims: dimmed share 0.20, visible 2100 of 2634
+ok     forms: the loss can be exchanged: weights given per segment are a form of their own (here: no capillary at all)
+ok     registration: lumen_superficial on the noise-free picture within 0.2 pixel: dx -0.000, dy +0.000, correlation 0.91
+ok     registration: lumen_superficial on the noisy picture within 0.2 pixel: dx +0.008, dy -0.002, correlation 0.89
+ok     registration: centreline_superficial on the noise-free picture within 0.2 pixel: dx +0.128, dy +0.062, correlation 0.70
+ok     registration: centreline_superficial on the noisy picture within 0.2 pixel: dx +0.134, dy +0.055, correlation 0.61
+ok     registration: traced_superficial on the noise-free picture within 0.2 pixel: dx +0.001, dy -0.000, correlation 0.88
+ok     registration: traced_superficial on the noisy picture within 0.2 pixel: dx +0.008, dy -0.005, correlation 0.79
+ok     registration: lumen_deep on the noise-free picture within 0.2 pixel: dx +0.000, dy -0.002, correlation 0.87
+ok     registration: lumen_deep on the noisy picture within 0.2 pixel: dx -0.002, dy +0.002, correlation 0.85
+ok     registration: centreline_deep on the noise-free picture within 0.2 pixel: dx +0.122, dy +0.071, correlation 0.75
+ok     registration: centreline_deep on the noisy picture within 0.2 pixel: dx +0.114, dy +0.069, correlation 0.73
+ok     registration: visible_deep on the noise-free picture within 0.2 pixel: dx +0.118, dy +0.071, correlation 0.76
+ok     registration: visible_deep on the noisy picture within 0.2 pixel: dx +0.112, dy +0.069, correlation 0.74
+ok     registration: the check finds a label that was moved by (-1, +2) pixels: dx +1.00, dy -2.00
+ok     registration: holds for a field that is not centred on the fovea: dx +0.127, dy +0.066
+ok     labels: the declared zone outline is a disc of 0.15 mm at the centre of the picture: 0.0711 mm2
+ok     labels: the traced drawing is two-valued, holds the visible centre lines and is wider than they are: 4606 pixels on 2761 of line
+ok     labels: every line of `visible` lies on a centre line of the slab
+ok     floor: with K cells the share of black pixels is 0.5^K (Laplace, no offset): 0.2506 against 0.2500
+ok     floor: thicker tissue has more cells and fewer black pixels: 0.0314 against 0.0312
+ok     floor: the visibility level is the 97.5th percentile of the noise there: 0.9751
+ok     floor: the two correlation lengths act along the rows and across them: along rows 0.73, across 0.09, mean 0.100, SD 0.049
+ok     floor: the zone holds the same noise in both forms of a seed
+ok     floor: without it the zone is black: largest 0.0000 V
+ok     tails: without removal the deep slab shows the wide vessel above it at the tail weight: 0.593 V against 0.61 over 67 pixels
+ok     tails: with removal the residue is left: 0.178 V against 0.178
+ok     no motion: the judge's detector finds no bright or dark full-width line in 12 pictures (rows and columns): 0 events
+ok     statistics: planted single hot pixels are counted, a blob is not: 5.318 against 5.318 per 1000
+ok     statistics: the share of bright pixels counts the blob too
+ok     statistics: top of the scale
+ok     experiment E3: mode 'experiment' gives the stored pictures of units_2001_3 (seed 1, three slabs) pixel for pixel
+ok     input: the loss is refused on a bed-coded copy (it has no graph)
+ok     final chain: the core without static noise gives the numbers of the specification's run A7 (mean of 4 seeds against its 16, within 3.5 standard errors): ridge_brightness_rel 0.5443 / 0.5472; ridge_brightness_p10_rel 0.408 / 0.415; ridge_beading_cv 0.1609 / 0.1614; wide_grain_cv 0.1161 / 0.1166; grey_p50_rel 0.244 / 0.2455; skeleton_mm_per_mm2 19.37 / 19.46; V 188.5 / 187.4; largest miss 1.96 SE
+ok     designs: lobules: every segment near the field is drawn inside the depth axis, the thickness of the noise zones is read from the layer file: 134810 segments, 21130 strands
+ok     designs: lobules on angiovue_3mm, all: seven labels within 0.2 pixel of the noisy picture: largest offset 0.077 px (47 s)
+ok     designs: lobules on angiovue_3mm, loss: seven labels within 0.2 pixel of the noisy picture: largest offset 0.083 px (48 s)
+ok     designs: lobules on angiovue_3mm: the same seed gives the same three pictures
+ok     designs: lobules: the traced drawing has the stroke of the hand tracings by their measure (area over skeleton length in five regions of 91 px; real median 1.66, quartiles 1.60 to 1.73): median 1.64 px, regions 1.63, 1.69, 1.67, 1.61, 1.64
+ok     designs: lobules: pictures, labels and record are written and read back
+ok     designs: sprouts: every segment near the field is drawn inside the depth axis, the thickness of the noise zones is read from the layer file: 106426 segments, 20173 strands
+ok     designs: sprouts on triton_3mm, all: seven labels within 0.2 pixel of the noisy picture: largest offset 0.084 px (33 s)
+ok     designs: sprouts on triton_3mm, loss: seven labels within 0.2 pixel of the noisy picture: largest offset 0.084 px (34 s)
+ok     designs: sprouts on triton_3mm: the same seed gives the same three pictures
+ok     designs: sprouts: pictures, labels and record are written and read back
+ok     designs: fitted: every segment near the field is drawn inside the depth axis, the thickness of the noise zones is read from the layer file: 149138 segments, 34399 strands
+ok     designs: fitted on plex_3mm, all: seven labels within 0.2 pixel of the noisy picture: largest offset 0.068 px (44 s)
+ok     designs: fitted on plex_3mm, loss: seven labels within 0.2 pixel of the noisy picture: largest offset 0.075 px (45 s)
+ok     designs: fitted on plex_3mm: the same seed gives the same three pictures
+ok     designs: fitted: pictures, labels and record are written and read back
+ok     designs: units, round 1: every segment near the field is drawn inside the depth axis, the thickness of the noise zones is read from the layer file: 93191 segments, 12586 strands
+ok     designs: units, round 1 on angiovue_3mm, all: seven labels within 0.2 pixel of the noisy picture: largest offset 0.080 px (36 s)
+ok     designs: units, round 1 on angiovue_3mm, loss: seven labels within 0.2 pixel of the noisy picture: largest offset 0.082 px (38 s)
+ok     designs: units, round 1 on angiovue_3mm: the same seed gives the same three pictures
+ok     designs: units, round 1: the traced drawing has the stroke of the hand tracings by their measure (area over skeleton length in five regions of 91 px; real median 1.66, quartiles 1.60 to 1.73): median 1.71 px, regions 1.57, 1.71, 1.66, 1.72, 1.71
+ok     designs: units, round 1: pictures, labels and record are written and read back
+
+98 tests: 98 ok, 0 failed, 0 skipped, 243 s

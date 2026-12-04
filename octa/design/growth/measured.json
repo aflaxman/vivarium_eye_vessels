@@ -1,0 +1,4145 @@
+{
+ "what": "Prototype of the design 'growth' against the verified targets. 'meets': inside the range of the sources; 'near': within the stated slack of it; 'misses' otherwise.",
+ "table": [
+  {
+   "quantity": "Capillary length per area of each bed 2 mm nasal of the fovea (nerve fibre layer / superficial / intermediate / deep)",
+   "target": "21.0 / 26.9 / 23.6 / 21.7 mm/mm2 (Chan 2012: area share over its capillary diameter of 8.3 um)",
+   "got": "24.0 / 26.7 / 24.0 / 21.4 mm/mm2 at the density of an average eye (8 grown eyes: 22.9 / 25.5 / 23.0 / 20.5, SD 1.8 to 2.8)",
+   "verdict": "near",
+   "how": "vessels of one bed below 10 um, centreline length in a 1 x 1 mm window over its area"
+  },
+  {
+   "quantity": "Share of the area that is lumen, each bed, 2 mm nasal",
+   "target": "17.4 / 22.3 / 19.6 / 18.0 % (Chan 2012; SD between specimens 3.5 to 5.4)",
+   "got": "12.7 / 14.4 / 13.6 / 12.3 % with lumens of 6.3 um (living eye); the lengths fit, the lumens of fixed tissue are 8.3 um",
+   "verdict": "misses",
+   "how": "lumens of the bed drawn on a 0.5 um canvas, covered share"
+  },
+  {
+   "quantity": "Area of a capillary loop, each bed, 2 mm nasal",
+   "target": "4,940 / 3,954 / 5,424 / 6,867 um2 (Chan 2012; SE 505 to 603; CV between specimens 0.38 to 0.48)",
+   "got": "4116 / 3429 / 6313 / 7505 um2 (mean of 8 eyes; SD between eyes 438 to 1433; CV within a field 0.84)",
+   "verdict": "meets",
+   "how": "vessel-free area inside each loop that the vessels of one bed enclose on the projection"
+  },
+  {
+   "quantity": "Lumen of a capillary",
+   "target": "4.3 to 7.3 um in the living eye by instrument, SD 0.9 to 1.6 (AOSLO 6.0); 6.9 +- 0.9 in fixed tissue (An 2020)",
+   "got": "6.52 +- 0.36 um between eyes; within one eye SD 0.75 (5th to 95th percentile 5.4 to 7.8)",
+   "verdict": "meets",
+   "how": "2 x radius over the capillaries of the parafovea, weighted by length"
+  },
+  {
+   "quantity": "Lumen by order: terminal arteriole a1 / feeding sprout a2 / venules of the beds v1 to v2 / collecting venule v3",
+   "target": "8.4 +- 0.8 / 10.9 +- 1.6 / 9.8 to 12.1 / 18.8 +- 4.0 um (An 2020); 20.5 +- 2.5 on OCT (Cabral 2022)",
+   "got": "8.4 / 10.8 / 9.8 and 10.4 / 14.9 um (the collecting venule is no wider than the venule it enters; as drawn 18.4 +- 3.5)",
+   "verdict": "meets",
+   "how": "mean lumen of the vessels of each role"
+  },
+  {
+   "quantity": "Length of a capillary between two junctions; its length over its chord",
+   "target": "230 +- 128 um; 1.31 +- 0.40 (Neriyanuri 2023, 46 segments chosen for flow tracking)",
+   "got": "56 um; 1.03",
+   "verdict": "misses",
+   "how": "chains of capillary pieces between nodes that three vessels touch"
+  },
+  {
+   "quantity": "Arteriolar pathways per mm2 of the parafovea",
+   "target": "11 (An 2020, a3 arterioles); 9 +- 3 (Cabral 2022)",
+   "got": "6.7 +- 0.7 branches of the node table under 20 um that leave wider arteries (8.0 under 15 um); arterioles open into the beds at 22 places per mm2",
+   "verdict": "meets",
+   "how": "annulus 0.5 to 1.4 mm; the trees are the engine's"
+  },
+  {
+   "quantity": "Draining pathways per mm2 of the parafovea",
+   "target": "11 (An 2020); 10 +- 3 (Cabral 2022)",
+   "got": "11.1 +- 0.9 places where a venule takes up the beds; 7.3 venular branches under 20 um",
+   "verdict": "meets",
+   "how": "annulus 0.5 to 1.4 mm"
+  },
+  {
+   "quantity": "Share of arteriolar pathways that go straight to the intermediate bed",
+   "target": "21 % (An 2020), 22 % (Cabral 2022); none straight to the deep bed",
+   "got": "23 +- 4 %; the deep bed gets arterial blood by terminal arterioles from the intermediate bed only",
+   "verdict": "meets",
+   "how": "first bed of each pathway; drawn per pathway with that share, so not a finding"
+  },
+  {
+   "quantity": "Which beds a draining pathway takes up",
+   "target": "superficial alone 34 / 32 %, with intermediate 19 / 30, all three 18 / 13, intermediate and deep 16 / 21, intermediate alone 8 / 3, deep alone 4 / 1 (An 2020 / Cabral 2022)",
+   "got": "36 / 23 / 17 / 15 / 5 / 3 % (assigned with the mean of the two sources, so not a finding); 35 % take up the deep bed (39 and 35 %)",
+   "verdict": "meets",
+   "how": "pattern of each draining pathway of the annulus"
+  },
+  {
+   "quantity": "Collecting venules of the deep bed per mm2",
+   "target": "3.5 (Cabral 2022) to 4.3 (An 2020, 39 % of 11); 9.1 if every deep venule of An is one",
+   "got": "3.8 +- 0.6 per mm2; 92 % of them lie nearer a vein than an artery of the node table",
+   "verdict": "meets",
+   "how": "hubs in the annulus 0.5 to 1.4 mm"
+  },
+  {
+   "quantity": "Depth of the superficial / intermediate / deep bed 1 mm temporal of the fovea",
+   "target": "67 / 115 / 157 um below the inner limiting membrane (Lavia 2020, peaks of flow in planes of 6 um)",
+   "got": "60 / 107 / 145 um (layer model, 220 eyes; SD 11 to 13); on the graph of 8 grown eyes 57 / 102 / 138",
+   "verdict": "near",
+   "how": "median depth of the capillaries of each bed in a 0.3 mm window, without what a wide vessel above adds"
+  },
+  {
+   "quantity": "Separation of the beds against eccentricity (temporal)",
+   "target": "superficial to intermediate 48 um at 1 mm, 36 at 7 mm; intermediate to deep 42 at 1 mm, 30 / 24 / 18 at 6 / 7 / 8 mm; superficial to deep 90 to 100 at 1 mm, 70 at 5 mm, 50 to 55 at 8 mm (Lavia 2020)",
+   "got": "46 at 1 mm, 34 at 7 mm; 39 at 1 mm, 30 / 26 / 19 at 6 / 7 / 8 mm; 85 at 1 mm, 64 at 5 mm, 53 at 8 mm",
+   "verdict": "near",
+   "how": "layer model of 220 eyes along the temporal meridian"
+  },
+  {
+   "quantity": "Where the intermediate bed ends (temporal / nasal / superior / inferior)",
+   "target": "below 5 % from 5.6 / 8.9 / 6.5 / 5.5 mm, below 2 % from 7.9 / 10 / 8.5 / 7 mm (Lavia 2020; its plateau is 19 %)",
+   "got": "below 0.26 of its plateau from 5.8 / 7.9 / 6.7 / 5.2 mm, below 0.105 from 7.8 / 9.9 / 8.4 / 6.9 mm; at 6 mm superotemporal the graph of eye 2001 holds 7.2 mm/mm2 where the rule asks for 6.6",
+   "verdict": "near",
+   "how": "relative length per area of the bed along the four meridians (one oval for both limits)"
+  },
+  {
+   "quantity": "Radial capillaries of the nerve fibre layer: where they are",
+   "target": "where the layer is thicker than 17.9 um (Jia 2017); none within 0.9 +- 0.1 mm of the fovea, to 7.6 +- 0.7 mm temporal of the disc edge (Mase 2016)",
+   "got": "by rule above 17.9 um; nearest to the fovea 0.91 +- 0.09 mm, to 8.1 +- 0.3 mm temporal of the disc edge (220 eyes)",
+   "verdict": "meets",
+   "how": "thickness of the layer of the layer model against the threshold"
+  },
+  {
+   "quantity": "Radial capillaries: spacing on the projection within 1 mm of the disc edge; length against thickness of the layer",
+   "target": "30 to 42 um by sector (Yu 2015); on the device half of the ceiling at 48 um of layer (Jia 2017)",
+   "got": "34 um (sectors 26 to 40) in eye 57; 26 / 32 / 34 / 33 mm/mm2 at 48-62 / 62-90 / 90-125 / 125-400 um of layer; half of the ceiling at 35 um by rule",
+   "verdict": "meets",
+   "how": "crossings of circles round the disc, six sectors; cells of 0.15 mm"
+  },
+  {
+   "quantity": "Capillary length per area against distance from the foveal centre",
+   "target": "30.3 to 34.0 mm/mm2 in a band of 43 um at the edge of the zone (Tam 2010); 35 at 0.3 to 0.4 mm, 46 at 0.4 to 0.8 mm, 42.0 +- 4.2 over 0.3 to 0.8 mm (Pinhas 2014, one superficial focus)",
+   "got": "37.5 +- 3.1 in the band; 30, 68 and 63 with all beds; 28, 48 and 45 without the deep bed (8 eyes whose zones are larger than average)",
+   "verdict": "near",
+   "how": "all capillaries projected; judged without the deep bed, which a superficial focus may not show; with it the model is 50 % above Pinhas"
+  },
+  {
+   "quantity": "Avascular zone: area",
+   "target": "0.278 +- 0.101 mm2, median 0.270, range 0.073 to 0.659 (Linderman 2018); 0.27 +- 0.12 (Welzel 2026)",
+   "got": "0.277 +- 0.094 mm2, median 0.266, range 0.100 to 0.637 (220 eyes)",
+   "verdict": "meets",
+   "how": "largest vessel-free region round the fovea, superficial bed, lumens drawn at 2 um; zones of 220 eyes that were not grown (see the next row but one)"
+  },
+  {
+   "quantity": "Avascular zone: acircularity; ratio of the axes; direction of the long axis",
+   "target": "1.19 +- 0.095 by hand, 1.13 +- 0.04 and 1.14 +- 0.05 by device; 1.19 +- 0.12 (median 1.17) and 1.15 +- 0.10; SD 36.5 deg, IQR 47.6 deg, mean -7 deg",
+   "got": "1.13 +- 0.10 (median 1.10, range 1.01 to 1.54); 1.17 +- 0.10 (median 1.17); SD 36.0 deg, IQR 39.5 deg, mean 0.8 deg",
+   "verdict": "near",
+   "how": "perimeter of the outline smoothed over 20 um over that of the circle of equal area; ellipse of equal second moments"
+  },
+  {
+   "quantity": "Are the zones of eyes that were not grown the zones of grown eyes?",
+   "target": "the same",
+   "got": "area planned over grown 0.996 +- 0.012; acircularity planned less grown -0.031 +- 0.059; ratio of axes +0.010 +- 0.030 (8 eyes)",
+   "verdict": "near",
+   "how": "the ring of an eye follows from its anatomy and its tissue streams; on a grown eye an arteriole beside the ring can open it a little"
+  },
+  {
+   "quantity": "Largest circle that fits the zone of each bed",
+   "target": "515 / 522 / 740 um (Bonnin 2024, ten eyes): the deep zone is 225 um wider, the intermediate one is not",
+   "got": "535 / 656 / 759 um in 8 grown eyes: deep +225 um, intermediate +122 um",
+   "verdict": "misses",
+   "how": "by the label of the bed; the one ring at the edge is labelled superficial (Wang 2011, Tam 2010), so the zone of the intermediate label is wider than Bonnin's"
+  },
+  {
+   "quantity": "Thickness of the inner retina at the edge of the zone (horizontal / vertical)",
+   "target": "68 +- 9 / 66 +- 9 um (Chui 2014)",
+   "got": "66 +- 10 / 66 +- 10 um (220 eyes)",
+   "verdict": "meets",
+   "how": "layer model at the outline of the capillaries"
+  },
+  {
+   "quantity": "Zone against the pit: area against central thickness; pit depth, diameter, steepest slope",
+   "target": "r = -0.756, -0.0029 mm2 per um (Shiihara 2018, Li 2022); 116 to 122 um (SD 20 to 29), 1.85 to 1.97 mm (SD 0.16 to 0.23), 11.9 to 12.5 deg (SD 2.3 to 3.2) (Dubis 2009, 2012)",
+   "got": "r = -0.63, -0.0042 mm2 per um of central subfield; 109 +- 19 um, 2.21 +- 0.25 mm, 11.8 +- 3.6 deg (220 eyes)",
+   "verdict": "misses",
+   "how": "layer model; central subfield is the mean thickness in the circle of 1 mm"
+  },
+  {
+   "quantity": "Capillary-free zone beside arteries (superficial bed only) and beside veins",
+   "target": "30 to 50 um a side (histology), 36 to 39 (Tang 2021), 50 to 59 (AOSLO), 67 to the capillary centre on OCTA (Arthur 2019; SD of sample points 25, of subject means 12 to 15); beside veins none in histology",
+   "got": "47 um a side, SD between eyes 8, between sample points 38 (arteries of 30 um and more; 36 beside arteries of 15 to 30 um); beside veins the nearest capillary lies 10 um inside the edge of the lumen (they pass under and join)",
+   "verdict": "meets",
+   "how": "distance from the wall to the nearest capillary centreline of the superficial bed on each side, sampled along the vessel"
+  },
+  {
+   "quantity": "Speed of the blood in capillaries",
+   "target": "red cells 1.2 to 1.5 mm/s over a column of 4.3 to 5.8 um (adaptive optics); 19.9 pL/s per capillary (Ding 2026), that is 0.70 mm/s over a lumen of 6 um",
+   "got": "0.28 +- 0.02 mm/s mean over the lumen (median 0.19); 9.0 pL/s per capillary (median 5.6)",
+   "verdict": "misses",
+   "how": "capillaries below 8 um of the parafovea, weighted by length"
+  },
+  {
+   "quantity": "Spread of speed between the capillaries of an eye; share without flow",
+   "target": "SD over mean 0.50 (Bedggood 2012); at least 2 % of capillary-like tubes carry no red cells (Ding 2026)",
+   "got": "SD over mean 1.01; 29 % slower than 0.1 mm/s, 5.8 % carry less than 0.5 pL/s",
+   "verdict": "misses",
+   "how": "the same capillaries"
+  },
+  {
+   "quantity": "Speed in the deep bed over that in the superficial and intermediate beds",
+   "target": "about 0.7 in every subject (Hwang 2023, four subjects)",
+   "got": "0.81 +- 0.06",
+   "verdict": "near",
+   "how": "ratio of mean capillary speeds"
+  },
+  {
+   "quantity": "Flow per area of tissue; way of the blood through the beds",
+   "target": "44 uL/min for the eye (33 to 49 in 12 studies) is given to the model; the path follows from flow per capillary: 19.9 pL/s asks for about 0.45 mm of capillary",
+   "got": "3.3 +- 0.4 nL/s per mm2 in the parafovea; from arteriole to venule 0.45 mm weighted by flow, 0.18 mm of it in capillaries below 8 um; capillary transit 0.63 s",
+   "verdict": "misses",
+   "how": "sum of flow times length over the inflow; capillary blood volume over inflow"
+  },
+  {
+   "quantity": "Pressure falls along the way of the blood",
+   "target": "arteriole above bed above venule everywhere",
+   "got": "the solved bed lies above the pressure of its feeding arteriole at 6 % of the feeding points (0 to 23 % by eye)",
+   "verdict": "near",
+   "how": "pressure of the bed where a feeding sprout ends against the pressure of the node of the tree it leaves"
+  },
+  {
+   "quantity": "Which vessel is on top at a crossing",
+   "target": "the artery in 70 % (temporal 74 %, nasal 60 %; superotemporal 78 %, inferotemporal 70 %) (Feist 1992 and others)",
+   "got": "70 % (temporal 74 %, nasal 59 %; superotemporal 78 %, inferotemporal 71 %) of 15580 crossings; drawn with these shares, so not a finding",
+   "verdict": "meets",
+   "how": "every crossing of an artery and a vein of the node tables of the grown eyes"
+  },
+  {
+   "quantity": "One tissue, two fields",
+   "target": "the same capillaries wherever two fields overlap",
+   "got": "42589 of 42589 segments of the 3 mm field are in the 6 mm field at the same place to a nanometre, 0 with another lumen; flow differs by 3e-06 (median) and 0.0 % (95th percentile)",
+   "verdict": "meets",
+   "how": "same_tissue.py on the 3 x 3 and the 6 x 6 mm field of eye 2001"
+  },
+  {
+   "quantity": "What a test can hold",
+   "target": "no blind end, flow in every vessel of the field, depth above 0, the deep bed fed by terminal arterioles only",
+   "got": "0 blind ends, 0 segments without flow, least depth 11 um, roles that feed the deep bed: [8] (five networks)",
+   "verdict": "meets",
+   "how": "counted on the five networks of the brief"
+  }
+ ],
+ "numbers": {
+  "grown_eyes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   57,
+   2001
+  ],
+  "traits_of_the_grown_eyes": {
+   "2001": {
+    "density": 0.8224196734715672,
+    "free_zone_um": 25.472161749354296,
+    "pathways": 32.20460254839552,
+    "lumen_um": 6.697668422753228,
+    "total_flow": 0.9278288606878164,
+    "zone_ratio": 0.8277365527952943,
+    "edge_inner_um": 61.65030856166541,
+    "inner_factor": 1.0058408901567713,
+    "outer_centre_um": 248.08999798116943,
+    "nfl_factor": 1.1330969884481126,
+    "pit_power": 1.7690242590971512,
+    "outline_lobes": 0.8583418518069349
+   },
+   "1": {
+    "density": 0.9492526351958588,
+    "free_zone_um": 42.236963106239834,
+    "pathways": 30.182749643155937,
+    "lumen_um": 6.009386674456701,
+    "total_flow": 0.6162825964926666,
+    "zone_ratio": 0.7679234430784575,
+    "edge_inner_um": 66.97046138768991,
+    "inner_factor": 0.9361621574586254,
+    "outer_centre_um": 234.77300551402743,
+    "nfl_factor": 1.0590806421383925,
+    "pit_power": 1.8014269709091364,
+    "outline_lobes": 1.5037054532231178
+   },
+   "2": {
+    "density": 0.925474144198285,
+    "free_zone_um": 29.746432912997086,
+    "pathways": 32.370848238321386,
+    "lumen_um": 6.3314272143267125,
+    "total_flow": 0.6919314495002226,
+    "zone_ratio": 0.8594695867266939,
+    "edge_inner_um": 75.8028837280142,
+    "inner_factor": 0.9408401198182278,
+    "outer_centre_um": 209.72841711431425,
+    "nfl_factor": 0.8804616886364104,
+    "pit_power": 1.7510205400366985,
+    "outline_lobes": 0.968294373178015
+   },
+   "3": {
+    "density": 0.9055028384578041,
+    "free_zone_um": 48.743580472009995,
+    "pathways": 39.371544904004665,
+    "lumen_um": 6.074974143208571,
+    "total_flow": 0.6432411526781515,
+    "zone_ratio": 0.738358286047059,
+    "edge_inner_um": 50.78037178735778,
+    "inner_factor": 1.009504050934677,
+    "outer_centre_um": 240.34458138829172,
+    "nfl_factor": 0.9926837741562975,
+    "pit_power": 1.4373329814984406,
+    "outline_lobes": 1.6124527860892421
+   },
+   "4": {
+    "density": 0.9293671791169406,
+    "free_zone_um": 35.8265799843734,
+    "pathways": 32.42806049874181,
+    "lumen_um": 6.078180672839936,
+    "total_flow": 0.7415165315917948,
+    "zone_ratio": 0.8867701995746315,
+    "edge_inner_um": 57.90435621087778,
+    "inner_factor": 0.9935802114142608,
+    "outer_centre_um": 227.72680993670326,
+    "nfl_factor": 1.2214027581601699,
+    "pit_power": 2.2194650598363648,
+    "outline_lobes": 0.968491569961661
+   },
+   "57": {
+    "density": 0.9867633873327916,
+    "free_zone_um": 41.01141394385749,
+    "pathways": 36.93359704120778,
+    "lumen_um": 5.73867572920086,
+    "total_flow": 0.6834572662975141,
+    "zone_ratio": 0.6871426783729028,
+    "edge_inner_um": 68.69601702115745,
+    "inner_factor": 0.9526554862855569,
+    "outer_centre_um": 228.59172011810088,
+    "nfl_factor": 1.0972469176462363,
+    "pit_power": 2.1318878504718417,
+    "outline_lobes": 0.5718113408879197
+   },
+   "5": {
+    "density": 1.098517284789437,
+    "free_zone_um": 33.17676118137752,
+    "pathways": 32.46962805628565,
+    "lumen_um": 6.090692290727907,
+    "total_flow": 0.7162004749108288,
+    "zone_ratio": 0.6133286823080741,
+    "edge_inner_um": 80.05468011061066,
+    "inner_factor": 1.005676321848779,
+    "outer_centre_um": 194.0,
+    "nfl_factor": 0.9743724299697852,
+    "pit_power": 1.9794011555119444,
+    "outline_lobes": 1.0150082243496017
+   },
+   "6": {
+    "density": 1.0356054898620364,
+    "free_zone_um": 40.313094877031276,
+    "pathways": 30.017742519791767,
+    "lumen_um": 6.059274309751538,
+    "total_flow": 0.7342804408644048,
+    "zone_ratio": 0.7621277661665679,
+    "edge_inner_um": 81.05490296068655,
+    "inner_factor": 0.9048374180359595,
+    "outer_centre_um": 239.47156627271943,
+    "nfl_factor": 1.0881647975973028,
+    "pit_power": 1.8342583409353654,
+    "outline_lobes": 1.3439226549223071
+   }
+  },
+  "beds_2mm_nasal_per_eye": {
+   "2001": {
+    "nerve fibre layer": {
+     "length_mm_per_mm2": 21.242490851591782,
+     "lumen_area_share": 0.1264735,
+     "mean_lumen_um": 6.616086556184477,
+     "loops": 31,
+     "loop_area_mean_um2": 4162.604838709677,
+     "loop_area_median_um2": 3880.25,
+     "loop_area_cv": 0.40871991155379883,
+     "all_vessels_of_the_bed_mm_per_mm2": 21.242490851591782
+    },
+    "superficial": {
+     "length_mm_per_mm2": 22.11045701639128,
+     "lumen_area_share": 0.13485875,
+     "mean_lumen_um": 6.703310016017271,
+     "loops": 135,
+     "loop_area_mean_um2": 3993.6481481481483,
+     "loop_area_median_um2": 3237.25,
+     "loop_area_cv": 0.8208300651840701,
+     "all_vessels_of_the_bed_mm_per_mm2": 31.330215682308022
+    },
+    "intermediate": {
+     "length_mm_per_mm2": 19.212714310374324,
+     "lumen_area_share": 0.12471725,
+     "mean_lumen_um": 6.876992035026984,
+     "loops": 70,
+     "loop_area_mean_um2": 8632.117857142857,
+     "loop_area_median_um2": 5863.75,
+     "loop_area_cv": 0.8438689256418059,
+     "all_vessels_of_the_bed_mm_per_mm2": 21.219814386414676
+    },
+    "deep": {
+     "length_mm_per_mm2": 17.700504316650644,
+     "lumen_area_share": 0.115284,
+     "mean_lumen_um": 7.028528756119341,
+     "loops": 62,
+     "loop_area_mean_um2": 10623.592741935483,
+     "loop_area_median_um2": 7087.125,
+     "loop_area_cv": 1.0771242004442876,
+     "all_vessels_of_the_bed_mm_per_mm2": 20.15295019252438
+    },
+    "chan_field_0p64": {
+     "nerve fibre layer": {
+      "length_mm_per_mm2": 23.29888691731964,
+      "lumen_area_share": 0.1332366943359375,
+      "mean_lumen_um": 6.3336040523439765,
+      "loops": 10,
+      "loop_area_mean_um2": 3944.95,
+      "loop_area_median_um2": 3737.625,
+      "loop_area_cv": 0.52605871723387,
+      "all_vessels_of_the_bed_mm_per_mm2": 23.29888691731964
+     },
+     "superficial": {
+      "length_mm_per_mm2": 22.501909022480778,
+      "lumen_area_share": 0.132767333984375,
+      "mean_lumen_um": 6.424673834506289,
+      "loops": 53,
+      "loop_area_mean_um2": 3808.2688679245284,
+      "loop_area_median_um2": 3264.75,
+      "loop_area_cv": 0.7833392700327696,
+      "all_vessels_of_the_bed_mm_per_mm2": 31.520349547497553
+     },
+     "intermediate": {
+      "length_mm_per_mm2": 19.212573924215306,
+      "lumen_area_share": 0.1185382080078125,
+      "mean_lumen_um": 6.539080375675674,
+      "loops": 22,
+      "loop_area_mean_um2": 8333.5,
+      "loop_area_median_um2": 5863.75,
+      "loop_area_cv": 0.8761001781061061,
+      "all_vessels_of_the_bed_mm_per_mm2": 20.834936530355158
+     },
+     "deep": {
+      "length_mm_per_mm2": 16.670248109501987,
+      "lumen_area_share": 0.1045050048828125,
+      "mean_lumen_um": 6.714731735005594,
+      "loops": 17,
+      "loop_area_mean_um2": 7541.485294117647,
+      "loop_area_median_um2": 5606.0,
+      "loop_area_cv": 0.8735517587112762,
+      "all_vessels_of_the_bed_mm_per_mm2": 18.669487205362852
+     }
+    }
+   },
+   "1": {
+    "nerve fibre layer": {
+     "length_mm_per_mm2": 21.63875160797052,
+     "lumen_area_share": 0.11627175,
+     "mean_lumen_um": 6.0475026883550385,
+     "loops": 16,
+     "loop_area_mean_um2": 3468.03125,
+     "loop_area_median_um2": 2804.375,
+     "loop_area_cv": 0.6171832824744382,
+     "all_vessels_of_the_bed_mm_per_mm2": 21.63875160797052
+    },
+    "superficial": {
+     "length_mm_per_mm2": 25.536175776025473,
+     "lumen_area_share": 0.13998525,
+     "mean_lumen_um": 6.070749091188778,
+     "loops": 163,
+     "loop_area_mean_um2": 3483.6457055214723,
+     "loop_area_median_um2": 2820.75,
+     "loop_area_cv": 0.9086221785825559,
+     "all_vessels_of_the_bed_mm_per_mm2": 34.50667825498289
+    },
+    "intermediate": {
+     "length_mm_per_mm2": 22.624764414309112,
+     "lumen_area_share": 0.12941775,
+     "mean_lumen_um": 6.128250091431117,
+     "loops": 99,
+     "loop_area_mean_um2": 6421.891414141414,
+     "loop_area_median_um2": 4447.0,
+     "loop_area_cv": 0.8790294419582525,
+     "all_vessels_of_the_bed_mm_per_mm2": 24.620093118457525
+    },
+    "deep": {
+     "length_mm_per_mm2": 20.150424171891714,
+     "lumen_area_share": 0.1194565,
+     "mean_lumen_um": 6.3664495394330025,
+     "loops": 82,
+     "loop_area_mean_um2": 7519.759146341464,
+     "loop_area_median_um2": 6090.0,
+     "loop_area_cv": 0.7411550213602217,
+     "all_vessels_of_the_bed_mm_per_mm2": 22.058454896438164
+    },
+    "chan_field_0p64": {
+     "nerve fibre layer": {
+      "length_mm_per_mm2": 19.422264247859736,
+      "lumen_area_share": 0.1010491943359375,
+      "mean_lumen_um": 5.7936694545181116,
+      "loops": 5,
+      "loop_area_mean_um2": 2781.15,
+      "loop_area_median_um2": 2581.5,
+      "loop_area_cv": 0.6352313283323057,
+      "all_vessels_of_the_bed_mm_per_mm2": 19.422264247859736
+     },
+     "superficial": {
+      "length_mm_per_mm2": 23.640583229946053,
+      "lumen_area_share": 0.1250250244140625,
+      "mean_lumen_um": 5.850776069127813,
+      "loops": 62,
+      "loop_area_mean_um2": 3414.717741935484,
+      "loop_area_median_um2": 3023.125,
+      "loop_area_cv": 0.9423648679575739,
+      "all_vessels_of_the_bed_mm_per_mm2": 33.93252164487313
+     },
+     "intermediate": {
+      "length_mm_per_mm2": 22.102626391393144,
+      "lumen_area_share": 0.12269775390625,
+      "mean_lumen_um": 5.9149326193397656,
+      "loops": 33,
+      "loop_area_mean_um2": 6045.5,
+      "loop_area_median_um2": 4416.0,
+      "loop_area_cv": 0.8194620899711724,
+      "all_vessels_of_the_bed_mm_per_mm2": 25.00602876915148
+     },
+     "deep": {
+      "length_mm_per_mm2": 20.452270549981996,
+      "lumen_area_share": 0.1180328369140625,
+      "mean_lumen_um": 6.199394967736506,
+      "loops": 32,
+      "loop_area_mean_um2": 6825.9296875,
+      "loop_area_median_um2": 5805.375,
+      "loop_area_cv": 1.0025481724973935,
+      "all_vessels_of_the_bed_mm_per_mm2": 22.295956354161145
+     }
+    }
+   },
+   "2": {
+    "nerve fibre layer": {
+     "length_mm_per_mm2": 20.528729314565034,
+     "lumen_area_share": 0.119929,
+     "mean_lumen_um": 6.564391071054042,
+     "loops": 20,
+     "loop_area_mean_um2": 4437.125,
+     "loop_area_median_um2": 4277.375,
+     "loop_area_cv": 0.645669051531237,
+     "all_vessels_of_the_bed_mm_per_mm2": 20.528729314565034
+    },
+    "superficial": {
+     "length_mm_per_mm2": 24.877817335327933,
+     "lumen_area_share": 0.15128075,
+     "mean_lumen_um": 6.662529368878613,
+     "loops": 167,
+     "loop_area_mean_um2": 3366.0494011976048,
+     "loop_area_median_um2": 2714.0,
+     "loop_area_cv": 0.846847182118286,
+     "all_vessels_of_the_bed_mm_per_mm2": 35.10917899431165
+    },
+    "intermediate": {
+     "length_mm_per_mm2": 22.43678019786092,
+     "lumen_area_share": 0.1409475,
+     "mean_lumen_um": 6.666394044045645,
+     "loops": 99,
+     "loop_area_mean_um2": 6839.55808080808,
+     "loop_area_median_um2": 5132.0,
+     "loop_area_cv": 0.7422247713237798,
+     "all_vessels_of_the_bed_mm_per_mm2": 24.475809812110143
+    },
+    "deep": {
+     "length_mm_per_mm2": 19.23797544814411,
+     "lumen_area_share": 0.12176,
+     "mean_lumen_um": 6.695684844329381,
+     "loops": 75,
+     "loop_area_mean_um2": 7654.87,
+     "loop_area_median_um2": 5349.75,
+     "loop_area_cv": 0.8361583222894431,
+     "all_vessels_of_the_bed_mm_per_mm2": 20.66596735228777
+    },
+    "chan_field_0p64": {
+     "nerve fibre layer": {
+      "length_mm_per_mm2": 19.460069691081333,
+      "lumen_area_share": 0.1130474853515625,
+      "mean_lumen_um": 6.371686936429533,
+      "loops": 8,
+      "loop_area_mean_um2": 3118.9375,
+      "loop_area_median_um2": 3495.5,
+      "loop_area_cv": 0.7093494286306786,
+      "all_vessels_of_the_bed_mm_per_mm2": 19.460069691081333
+     },
+     "superficial": {
+      "length_mm_per_mm2": 26.130599631892167,
+      "lumen_area_share": 0.1551531982421875,
+      "mean_lumen_um": 6.466264126440783,
+      "loops": 58,
+      "loop_area_mean_um2": 3479.5086206896553,
+      "loop_area_median_um2": 2699.625,
+      "loop_area_cv": 0.8243484777360468,
+      "all_vessels_of_the_bed_mm_per_mm2": 34.805492431181186
+     },
+     "intermediate": {
+      "length_mm_per_mm2": 22.593344289660326,
+      "lumen_area_share": 0.1375689697265625,
+      "mean_lumen_um": 6.49001737255256,
+      "loops": 35,
+      "loop_area_mean_um2": 6032.728571428572,
+      "loop_area_median_um2": 4695.75,
+      "loop_area_cv": 0.6977752305524515,
+      "all_vessels_of_the_bed_mm_per_mm2": 24.16921415877397
+     },
+     "deep": {
+      "length_mm_per_mm2": 18.56780009174171,
+      "lumen_area_share": 0.115311279296875,
+      "mean_lumen_um": 6.495205219336345,
+      "loops": 23,
+      "loop_area_mean_um2": 7645.010869565217,
+      "loop_area_median_um2": 5269.0,
+      "loop_area_cv": 0.5742085142398613,
+      "all_vessels_of_the_bed_mm_per_mm2": 19.285060252966513
+     }
+    }
+   },
+   "3": {
+    "nerve fibre layer": {
+     "length_mm_per_mm2": 18.652254555186587,
+     "lumen_area_share": 0.09517025,
+     "mean_lumen_um": 5.613552204672912,
+     "loops": 17,
+     "loop_area_mean_um2": 3786.8676470588234,
+     "loop_area_median_um2": 3602.25,
+     "loop_area_cv": 0.4744561050214853,
+     "all_vessels_of_the_bed_mm_per_mm2": 18.652254555186587
+    },
+    "superficial": {
+     "length_mm_per_mm2": 25.122896571395827,
+     "lumen_area_share": 0.1300205,
+     "mean_lumen_um": 5.678537562425362,
+     "loops": 158,
+     "loop_area_mean_um2": 3710.5300632911394,
+     "loop_area_median_um2": 2982.75,
+     "loop_area_cv": 0.8780395483661944,
+     "all_vessels_of_the_bed_mm_per_mm2": 33.8027294729954
+    },
+    "intermediate": {
+     "length_mm_per_mm2": 22.115588519082493,
+     "lumen_area_share": 0.11957925,
+     "mean_lumen_um": 5.74693640157425,
+     "loops": 97,
+     "loop_area_mean_um2": 6772.896907216495,
+     "loop_area_median_um2": 4904.5,
+     "loop_area_cv": 0.8240375420601947,
+     "all_vessels_of_the_bed_mm_per_mm2": 24.078779683286065
+    },
+    "deep": {
+     "length_mm_per_mm2": 20.310757474165598,
+     "lumen_area_share": 0.115427,
+     "mean_lumen_um": 6.154804299906943,
+     "loops": 84,
+     "loop_area_mean_um2": 7448.005952380952,
+     "loop_area_median_um2": 6145.625,
+     "loop_area_cv": 0.7960698215829315,
+     "all_vessels_of_the_bed_mm_per_mm2": 22.84303371957359
+    },
+    "chan_field_0p64": {
+     "nerve fibre layer": {
+      "length_mm_per_mm2": 21.47034401801657,
+      "lumen_area_share": 0.1093377685546875,
+      "mean_lumen_um": 5.550787261973681,
+      "loops": 11,
+      "loop_area_mean_um2": 3405.3863636363635,
+      "loop_area_median_um2": 3534.5,
+      "loop_area_cv": 0.4506873348336167,
+      "all_vessels_of_the_bed_mm_per_mm2": 21.47034401801657
+     },
+     "superficial": {
+      "length_mm_per_mm2": 23.994272241567373,
+      "lumen_area_share": 0.1228143310546875,
+      "mean_lumen_um": 5.611362066310288,
+      "loops": 58,
+      "loop_area_mean_um2": 3321.9525862068967,
+      "loop_area_median_um2": 2155.25,
+      "loop_area_cv": 1.0388717888148429,
+      "all_vessels_of_the_bed_mm_per_mm2": 33.84572177863126
+     },
+     "intermediate": {
+      "length_mm_per_mm2": 21.146965418563255,
+      "lumen_area_share": 0.108328857421875,
+      "mean_lumen_um": 5.478106731397458,
+      "loops": 31,
+      "loop_area_mean_um2": 7272.282258064516,
+      "loop_area_median_um2": 4891.75,
+      "loop_area_cv": 0.7306031659511081,
+      "all_vessels_of_the_bed_mm_per_mm2": 23.427751828435277
+     },
+     "deep": {
+      "length_mm_per_mm2": 20.444857858988843,
+      "lumen_area_share": 0.111685791015625,
+      "mean_lumen_um": 6.138146214086321,
+      "loops": 27,
+      "loop_area_mean_um2": 7681.740740740741,
+      "loop_area_median_um2": 5371.0,
+      "loop_area_cv": 0.851781254427327,
+      "all_vessels_of_the_bed_mm_per_mm2": 23.369267851886914
+     }
+    }
+   },
+   "4": {
+    "nerve fibre layer": {
+     "length_mm_per_mm2": 26.188089470005934,
+     "lumen_area_share": 0.15188325,
+     "mean_lumen_um": 6.502691787741101,
+     "loops": 47,
+     "loop_area_mean_um2": 4477.372340425532,
+     "loop_area_median_um2": 2362.25,
+     "loop_area_cv": 1.6943452463788733,
+     "all_vessels_of_the_bed_mm_per_mm2": 26.218621374062522
+    },
+    "superficial": {
+     "length_mm_per_mm2": 24.23371372172671,
+     "lumen_area_share": 0.1460065,
+     "mean_lumen_um": 6.657243166619097,
+     "loops": 147,
+     "loop_area_mean_um2": 3815.1819727891157,
+     "loop_area_median_um2": 2989.25,
+     "loop_area_cv": 0.8171884791324779,
+     "all_vessels_of_the_bed_mm_per_mm2": 33.05296213577765
+    },
+    "intermediate": {
+     "length_mm_per_mm2": 21.915575019103976,
+     "lumen_area_share": 0.13745225,
+     "mean_lumen_um": 6.709656988324487,
+     "loops": 97,
+     "loop_area_mean_um2": 6276.966494845361,
+     "loop_area_median_um2": 4784.25,
+     "loop_area_cv": 0.7231586130979981,
+     "all_vessels_of_the_bed_mm_per_mm2": 23.49470627972572
+    },
+    "deep": {
+     "length_mm_per_mm2": 19.023922011412374,
+     "lumen_area_share": 0.12171175,
+     "mean_lumen_um": 6.805784911969386,
+     "loops": 78,
+     "loop_area_mean_um2": 7949.285256410257,
+     "loop_area_median_um2": 5393.375,
+     "loop_area_cv": 1.016402066275724,
+     "all_vessels_of_the_bed_mm_per_mm2": 21.334868319726493
+    },
+    "chan_field_0p64": {
+     "nerve fibre layer": {
+      "length_mm_per_mm2": 25.30776587541636,
+      "lumen_area_share": 0.149688720703125,
+      "mean_lumen_um": 6.592241657793662,
+      "loops": 12,
+      "loop_area_mean_um2": 3006.5416666666665,
+      "loop_area_median_um2": 2480.625,
+      "loop_area_cv": 0.8463854404080143,
+      "all_vessels_of_the_bed_mm_per_mm2": 25.382306656804513
+     },
+     "superficial": {
+      "length_mm_per_mm2": 24.048555444064572,
+      "lumen_area_share": 0.1464898681640625,
+      "mean_lumen_um": 6.728379098542668,
+      "loops": 49,
+      "loop_area_mean_um2": 4023.2908163265306,
+      "loop_area_median_um2": 3224.25,
+      "loop_area_cv": 0.6812952021890392,
+      "all_vessels_of_the_bed_mm_per_mm2": 31.5981435908058
+     },
+     "intermediate": {
+      "length_mm_per_mm2": 22.134292668250005,
+      "lumen_area_share": 0.1436212158203125,
+      "mean_lumen_um": 6.909378624893186,
+      "loops": 34,
+      "loop_area_mean_um2": 6603.073529411765,
+      "loop_area_median_um2": 5252.875,
+      "loop_area_cv": 0.7267867370275093,
+      "all_vessels_of_the_bed_mm_per_mm2": 23.564381532885562
+     },
+     "deep": {
+      "length_mm_per_mm2": 19.07710326046173,
+      "lumen_area_share": 0.1237353515625,
+      "mean_lumen_um": 6.963849768315364,
+      "loops": 24,
+      "loop_area_mean_um2": 8567.458333333334,
+      "loop_area_median_um2": 5136.75,
+      "loop_area_cv": 1.026130790509268,
+      "all_vessels_of_the_bed_mm_per_mm2": 21.58530278785768
+     }
+    }
+   },
+   "57": {
+    "nerve fibre layer": {
+     "length_mm_per_mm2": 25.091973980356723,
+     "lumen_area_share": 0.1365875,
+     "mean_lumen_um": 5.981164280612501,
+     "loops": 30,
+     "loop_area_mean_um2": 5787.891666666666,
+     "loop_area_median_um2": 2789.875,
+     "loop_area_cv": 1.634286357189276,
+     "all_vessels_of_the_bed_mm_per_mm2": 25.091973980356723
+    },
+    "superficial": {
+     "length_mm_per_mm2": 26.488569315201666,
+     "lumen_area_share": 0.14761825,
+     "mean_lumen_um": 6.188470727376111,
+     "loops": 154,
+     "loop_area_mean_um2": 3515.746753246753,
+     "loop_area_median_um2": 2863.625,
+     "loop_area_cv": 0.7970437122051687,
+     "all_vessels_of_the_bed_mm_per_mm2": 33.56793320954457
+    },
+    "intermediate": {
+     "length_mm_per_mm2": 23.759614036428424,
+     "lumen_area_share": 0.13684275,
+     "mean_lumen_um": 6.164255663461321,
+     "loops": 108,
+     "loop_area_mean_um2": 5782.8912037037035,
+     "loop_area_median_um2": 4191.875,
+     "loop_area_cv": 0.8719503027877321,
+     "all_vessels_of_the_bed_mm_per_mm2": 25.286060766538093
+    },
+    "deep": {
+     "length_mm_per_mm2": 20.1225353368488,
+     "lumen_area_share": 0.12096125,
+     "mean_lumen_um": 6.361724327230718,
+     "loops": 76,
+     "loop_area_mean_um2": 7341.9671052631575,
+     "loop_area_median_um2": 5670.125,
+     "loop_area_cv": 0.7986027435453835,
+     "all_vessels_of_the_bed_mm_per_mm2": 21.16201736418976
+    },
+    "chan_field_0p64": {
+     "nerve fibre layer": {
+      "length_mm_per_mm2": 28.105332250466493,
+      "lumen_area_share": 0.155177001953125,
+      "mean_lumen_um": 6.053620146941768,
+      "loops": 11,
+      "loop_area_mean_um2": 4462.136363636364,
+      "loop_area_median_um2": 2533.75,
+      "loop_area_cv": 1.151401038341856,
+      "all_vessels_of_the_bed_mm_per_mm2": 28.105332250466493
+     },
+     "superficial": {
+      "length_mm_per_mm2": 24.88571579709154,
+      "lumen_area_share": 0.1396136474609375,
+      "mean_lumen_um": 6.161214295584675,
+      "loops": 53,
+      "loop_area_mean_um2": 3659.0707547169814,
+      "loop_area_median_um2": 3357.5,
+      "loop_area_cv": 0.6480425733494808,
+      "all_vessels_of_the_bed_mm_per_mm2": 32.17316479815263
+     },
+     "intermediate": {
+      "length_mm_per_mm2": 23.697862830977158,
+      "lumen_area_share": 0.1367425537109375,
+      "mean_lumen_um": 6.157879678416075,
+      "loops": 36,
+      "loop_area_mean_um2": 4728.8125,
+      "loop_area_median_um2": 3285.5,
+      "loop_area_cv": 0.7207971486458821,
+      "all_vessels_of_the_bed_mm_per_mm2": 25.533477616382992
+     },
+     "deep": {
+      "length_mm_per_mm2": 20.925100687283784,
+      "lumen_area_share": 0.123355712890625,
+      "mean_lumen_um": 6.258942257730441,
+      "loops": 28,
+      "loop_area_mean_um2": 7390.133928571428,
+      "loop_area_median_um2": 5765.125,
+      "loop_area_cv": 0.741497201872635,
+      "all_vessels_of_the_bed_mm_per_mm2": 22.038746410230413
+     }
+    }
+   },
+   "5": {
+    "nerve fibre layer": {
+     "length_mm_per_mm2": 27.271507247906868,
+     "lumen_area_share": 0.15062025,
+     "mean_lumen_um": 6.111129617375634,
+     "loops": 26,
+     "loop_area_mean_um2": 2872.9615384615386,
+     "loop_area_median_um2": 2300.625,
+     "loop_area_cv": 0.6532739732341969,
+     "all_vessels_of_the_bed_mm_per_mm2": 27.271507247906868
+    },
+    "superficial": {
+     "length_mm_per_mm2": 28.805879200147885,
+     "lumen_area_share": 0.159744,
+     "mean_lumen_um": 6.154969413179594,
+     "loops": 210,
+     "loop_area_mean_um2": 2540.4535714285716,
+     "loop_area_median_um2": 2117.5,
+     "loop_area_cv": 0.7105905422354865,
+     "all_vessels_of_the_bed_mm_per_mm2": 39.00564242768787
+    },
+    "intermediate": {
+     "length_mm_per_mm2": 26.48178642009956,
+     "lumen_area_share": 0.15334475,
+     "mean_lumen_um": 6.180276855293578,
+     "loops": 142,
+     "loop_area_mean_um2": 4622.758802816901,
+     "loop_area_median_um2": 3451.75,
+     "loop_area_cv": 0.8818174613415674,
+     "all_vessels_of_the_bed_mm_per_mm2": 28.150567985485274
+    },
+    "deep": {
+     "length_mm_per_mm2": 24.12978498140894,
+     "lumen_area_share": 0.1432555,
+     "mean_lumen_um": 6.424525973020868,
+     "loops": 117,
+     "loop_area_mean_um2": 5370.267094017094,
+     "loop_area_median_um2": 4150.75,
+     "loop_area_cv": 0.8507628555020447,
+     "all_vessels_of_the_bed_mm_per_mm2": 25.390944643164687
+    },
+    "chan_field_0p64": {
+     "nerve fibre layer": {
+      "length_mm_per_mm2": 24.551936783882702,
+      "lumen_area_share": 0.13776123046875,
+      "mean_lumen_um": 6.203089394996741,
+      "loops": 8,
+      "loop_area_mean_um2": 2626.25,
+      "loop_area_median_um2": 2376.875,
+      "loop_area_cv": 0.3854510556407498,
+      "all_vessels_of_the_bed_mm_per_mm2": 24.551936783882702
+     },
+     "superficial": {
+      "length_mm_per_mm2": 31.344454489948504,
+      "lumen_area_share": 0.174666748046875,
+      "mean_lumen_um": 6.199891654876786,
+      "loops": 81,
+      "loop_area_mean_um2": 2522.722222222222,
+      "loop_area_median_um2": 2131.25,
+      "loop_area_cv": 0.6682579485405103,
+      "all_vessels_of_the_bed_mm_per_mm2": 40.808274316358315
+     },
+     "intermediate": {
+      "length_mm_per_mm2": 27.108105071470725,
+      "lumen_area_share": 0.158291015625,
+      "mean_lumen_um": 6.232731578758022,
+      "loops": 52,
+      "loop_area_mean_um2": 4309.341346153846,
+      "loop_area_median_um2": 3024.375,
+      "loop_area_cv": 1.1310586119862127,
+      "all_vessels_of_the_bed_mm_per_mm2": 28.813098353784863
+     },
+     "deep": {
+      "length_mm_per_mm2": 24.4323997420474,
+      "lumen_area_share": 0.1467877197265625,
+      "mean_lumen_um": 6.59619787605595,
+      "loops": 46,
+      "loop_area_mean_um2": 5120.994565217391,
+      "loop_area_median_um2": 3703.625,
+      "loop_area_cv": 0.8848877412548156,
+      "all_vessels_of_the_bed_mm_per_mm2": 25.902191289163447
+     }
+    }
+   },
+   "6": {
+    "nerve fibre layer": {
+     "length_mm_per_mm2": 22.65112164828701,
+     "lumen_area_share": 0.120707,
+     "mean_lumen_um": 5.925105396395841,
+     "loops": 22,
+     "loop_area_mean_um2": 3931.8522727272725,
+     "loop_area_median_um2": 3011.375,
+     "loop_area_cv": 0.74573433848406,
+     "all_vessels_of_the_bed_mm_per_mm2": 22.65112164828701
+    },
+    "superficial": {
+     "length_mm_per_mm2": 26.703992013215313,
+     "lumen_area_share": 0.1423935,
+     "mean_lumen_um": 5.865174618615936,
+     "loops": 179,
+     "loop_area_mean_um2": 3004.0349162011175,
+     "loop_area_median_um2": 2214.25,
+     "loop_area_cv": 1.1139110397057248,
+     "all_vessels_of_the_bed_mm_per_mm2": 35.13934311234109
+    },
+    "intermediate": {
+     "length_mm_per_mm2": 25.396619034163272,
+     "lumen_area_share": 0.1419555,
+     "mean_lumen_um": 5.938986365127506,
+     "loops": 128,
+     "loop_area_mean_um2": 5158.513671875,
+     "loop_area_median_um2": 4369.875,
+     "loop_area_cv": 0.6350330002434164,
+     "all_vessels_of_the_bed_mm_per_mm2": 27.061727310019442
+    },
+    "deep": {
+     "length_mm_per_mm2": 22.936109780254718,
+     "lumen_area_share": 0.13007475,
+     "mean_lumen_um": 6.104783101347817,
+     "loops": 106,
+     "loop_area_mean_um2": 6129.212264150943,
+     "loop_area_median_um2": 4448.125,
+     "loop_area_cv": 0.7302735733938343,
+     "all_vessels_of_the_bed_mm_per_mm2": 24.212308534124446
+    },
+    "chan_field_0p64": {
+     "nerve fibre layer": {
+      "length_mm_per_mm2": 20.830713846666704,
+      "lumen_area_share": 0.1065081787109375,
+      "mean_lumen_um": 5.796887806107651,
+      "loops": 1,
+      "loop_area_mean_um2": 2805.0,
+      "loop_area_median_um2": 2805.0,
+      "loop_area_cv": 0.0,
+      "all_vessels_of_the_bed_mm_per_mm2": 20.830713846666704
+     },
+     "superficial": {
+      "length_mm_per_mm2": 28.100861991344367,
+      "lumen_area_share": 0.1475836181640625,
+      "mean_lumen_um": 5.772224492353682,
+      "loops": 76,
+      "loop_area_mean_um2": 2509.315789473684,
+      "loop_area_median_um2": 2233.625,
+      "loop_area_cv": 0.7425441300875667,
+      "all_vessels_of_the_bed_mm_per_mm2": 36.965645313674266
+     },
+     "intermediate": {
+      "length_mm_per_mm2": 26.68398529364639,
+      "lumen_area_share": 0.1470330810546875,
+      "mean_lumen_um": 5.844401133487809,
+      "loops": 53,
+      "loop_area_mean_um2": 4854.188679245283,
+      "loop_area_median_um2": 4542.5,
+      "loop_area_cv": 0.5418046740165686,
+      "all_vessels_of_the_bed_mm_per_mm2": 28.113176768272943
+     },
+     "deep": {
+      "length_mm_per_mm2": 23.213999190350105,
+      "lumen_area_share": 0.129718017578125,
+      "mean_lumen_um": 6.031044600671007,
+      "loops": 41,
+      "loop_area_mean_um2": 5571.530487804878,
+      "loop_area_median_um2": 4121.5,
+      "loop_area_cv": 0.6952139016437561,
+      "all_vessels_of_the_bed_mm_per_mm2": 24.25747382152135
+     }
+    }
+   }
+  },
+  "beds_2mm_nasal": {
+   "nerve fibre layer": {
+    "length_mm_per_mm2": {
+     "mean": 22.908114834483808,
+     "sd": 2.801609395786176,
+     "least": 18.652254555186587,
+     "most": 27.271507247906868,
+     "eyes": 8
+    },
+    "lumen_area_share": {
+     "mean": 0.1272053125,
+     "sd": 0.017630873831395704,
+     "least": 0.09517025,
+     "most": 0.15188325,
+     "eyes": 8
+    },
+    "mean_lumen_um": {
+     "mean": 6.170202950298943,
+     "sd": 0.33334643891180465,
+     "least": 5.613552204672912,
+     "most": 6.616086556184477,
+     "eyes": 8
+    },
+    "loop_area_mean_um2": {
+     "mean": 4115.588319256189,
+     "sd": 801.4323305272503,
+     "least": 2872.9615384615386,
+     "most": 5787.891666666666,
+     "eyes": 8
+    },
+    "loop_area_median_um2": {
+     "mean": 3128.546875,
+     "sd": 672.2573096522339,
+     "least": 2300.625,
+     "most": 4277.375,
+     "eyes": 8
+    },
+    "loop_area_cv": {
+     "mean": 0.8592085332334207,
+     "sd": 0.47547793853080017,
+     "least": 0.40871991155379883,
+     "most": 1.6943452463788733,
+     "eyes": 8
+    },
+    "length_at_the_density_of_an_average_eye": 23.96381473559937
+   },
+   "superficial": {
+    "length_mm_per_mm2": {
+     "mean": 25.484937618679012,
+     "sd": 1.83633459196899,
+     "least": 22.11045701639128,
+     "most": 28.805879200147885,
+     "eyes": 8
+    },
+    "lumen_area_share": {
+     "mean": 0.14398843749999998,
+     "sd": 0.008772738269553795,
+     "least": 0.1300205,
+     "most": 0.159744,
+     "eyes": 8
+    },
+    "mean_lumen_um": {
+     "mean": 6.247622995537595,
+     "sd": 0.364190830851774,
+     "least": 5.678537562425362,
+     "most": 6.703310016017271,
+     "eyes": 8
+    },
+    "loop_area_mean_um2": {
+     "mean": 3428.66131647799,
+     "sd": 437.57946629648296,
+     "least": 2540.4535714285716,
+     "most": 3993.6481481481483,
+     "eyes": 8
+    },
+    "loop_area_median_um2": {
+     "mean": 2742.421875,
+     "sd": 363.08793344327677,
+     "least": 2117.5,
+     "most": 3237.25,
+     "eyes": 8
+    },
+    "loop_area_cv": {
+     "mean": 0.8616340934412455,
+     "sd": 0.1100941543191044,
+     "least": 0.7105905422354865,
+     "most": 1.1139110397057248,
+     "eyes": 8
+    },
+    "length_at_the_density_of_an_average_eye": 26.667451483552632
+   },
+   "intermediate": {
+    "length_mm_per_mm2": {
+     "mean": 22.99293024392776,
+     "sd": 2.0977054575994147,
+     "least": 19.212714310374324,
+     "most": 26.48178642009956,
+     "eyes": 8
+    },
+    "lumen_area_share": {
+     "mean": 0.135532125,
+     "sd": 0.01001325111882999,
+     "least": 0.11957925,
+     "most": 0.15334475,
+     "eyes": 8
+    },
+    "mean_lumen_um": {
+     "mean": 6.301468555535611,
+     "sd": 0.37640310417797634,
+     "least": 5.74693640157425,
+     "most": 6.876992035026984,
+     "eyes": 8
+    },
+    "loop_area_mean_um2": {
+     "mean": 6313.449304068727,
+     "sd": 1137.486245742006,
+     "least": 4622.758802816901,
+     "most": 8632.117857142857,
+     "eyes": 8
+    },
+    "loop_area_median_um2": {
+     "mean": 4643.125,
+     "sd": 666.4541285555594,
+     "least": 3451.75,
+     "most": 5863.75,
+     "eyes": 8
+    },
+    "loop_area_cv": {
+     "mean": 0.8001400073068434,
+     "sd": 0.08446553423960385,
+     "least": 0.6350330002434164,
+     "most": 0.8818174613415674,
+     "eyes": 8
+    },
+    "length_at_the_density_of_an_average_eye": 24.019049655978982
+   },
+   "deep": {
+    "length_mm_per_mm2": {
+     "mean": 20.451501690097114,
+     "sd": 1.9685126691327246,
+     "least": 17.700504316650644,
+     "most": 24.12978498140894,
+     "eyes": 8
+    },
+    "lumen_area_share": {
+     "mean": 0.12349134375,
+     "sd": 0.008625565816528992,
+     "least": 0.115284,
+     "most": 0.1432555,
+     "eyes": 8
+    },
+    "mean_lumen_um": {
+     "mean": 6.4927857191696825,
+     "sd": 0.30181367063121384,
+     "least": 6.104783101347817,
+     "most": 7.028528756119341,
+     "eyes": 8
+    },
+    "loop_area_mean_um2": {
+     "mean": 7504.619945062419,
+     "sd": 1432.8900992885,
+     "least": 5370.267094017094,
+     "most": 10623.592741935483,
+     "eyes": 8
+    },
+    "loop_area_median_um2": {
+     "mean": 5541.859375,
+     "sd": 884.5678884999355,
+     "least": 4150.75,
+     "most": 7087.125,
+     "eyes": 8
+    },
+    "loop_area_cv": {
+     "mean": 0.8558185755492338,
+     "sd": 0.11775406905145785,
+     "least": 0.7302735733938343,
+     "most": 1.0771242004442876,
+     "eyes": 8
+    },
+    "length_at_the_density_of_an_average_eye": 21.367899652916446
+   }
+  },
+  "lumens_per_eye": {
+   "2001": {
+    "bed_vessels": {
+     "mean": 7.324344151862727,
+     "sd": 1.5119563354585448,
+     "median": 7.048585645372141,
+     "p5": 5.455721141866889,
+     "p95": 10.160457421983986
+    },
+    "share_of_length_of_8um_and_more": 0.250499215292855,
+    "capillary_between_junctions_um": {
+     "mean": 64.62463609949621,
+     "sd": 31.688071434933075,
+     "count": 3624
+    },
+    "length_over_chord": {
+     "mean": 1.037024049627475,
+     "sd": 0.09910279833052589
+    }
+   },
+   "1": {
+    "bed_vessels": {
+     "mean": 6.468903037850023,
+     "sd": 1.2452267312220842,
+     "median": 6.289636171862038,
+     "p5": 4.850332933684,
+     "p95": 8.726941983598481
+    },
+    "share_of_length_of_8um_and_more": 0.09701280646222073,
+    "capillary_between_junctions_um": {
+     "mean": 56.71819710296127,
+     "sd": 30.17299387480116,
+     "count": 5761
+    },
+    "length_over_chord": {
+     "mean": 1.0358808071545609,
+     "sd": 0.20818874500216655
+    }
+   },
+   "2": {
+    "bed_vessels": {
+     "mean": 6.750524499217541,
+     "sd": 1.2217646967706244,
+     "median": 6.574789009846394,
+     "p5": 5.140509005461439,
+     "p95": 8.924597085513888
+    },
+    "share_of_length_of_8um_and_more": 0.12605878380767963,
+    "capillary_between_junctions_um": {
+     "mean": 57.55485463235002,
+     "sd": 29.184982964479033,
+     "count": 5369
+    },
+    "length_over_chord": {
+     "mean": 1.0328882759672329,
+     "sd": 0.1304871379419928
+    }
+   },
+   "3": {
+    "bed_vessels": {
+     "mean": 6.388888776526073,
+     "sd": 1.121378619840664,
+     "median": 6.248240472484928,
+     "p5": 4.8237373580733225,
+     "p95": 8.372427171937895
+    },
+    "share_of_length_of_8um_and_more": 0.07689393008562656,
+    "capillary_between_junctions_um": {
+     "mean": 59.71900666234259,
+     "sd": 31.693816243332527,
+     "count": 5211
+    },
+    "length_over_chord": {
+     "mean": 1.035466605439068,
+     "sd": 0.0862017148378164
+    }
+   },
+   "4": {
+    "bed_vessels": {
+     "mean": 6.475476394214705,
+     "sd": 1.1236026915790331,
+     "median": 6.316533726671537,
+     "p5": 5.000757901858915,
+     "p95": 8.438316698956147
+    },
+    "share_of_length_of_8um_and_more": 0.07805395761190473,
+    "capillary_between_junctions_um": {
+     "mean": 57.116002162210584,
+     "sd": 29.876247868116288,
+     "count": 5691
+    },
+    "length_over_chord": {
+     "mean": 1.030151861241676,
+     "sd": 0.07994807218634806
+    }
+   },
+   "57": {
+    "bed_vessels": {
+     "mean": 6.003320245143173,
+     "sd": 1.0522111816920112,
+     "median": 5.8451084230298855,
+     "p5": 4.610606127364011,
+     "p95": 7.871142692458975
+    },
+    "share_of_length_of_8um_and_more": 0.04383249180416325,
+    "capillary_between_junctions_um": {
+     "mean": 53.606571406427655,
+     "sd": 27.903663904175666,
+     "count": 6736
+    },
+    "length_over_chord": {
+     "mean": 1.0308589241034718,
+     "sd": 0.07415483594695212
+    }
+   },
+   "5": {
+    "bed_vessels": {
+     "mean": 6.380068988533222,
+     "sd": 1.03821019863232,
+     "median": 6.223353403533613,
+     "p5": 5.01857119571169,
+     "p95": 8.221894841176576
+    },
+    "share_of_length_of_8um_and_more": 0.06472722819723957,
+    "capillary_between_junctions_um": {
+     "mean": 48.436725793650034,
+     "sd": 25.357696865741097,
+     "count": 8183
+    },
+    "length_over_chord": {
+     "mean": 1.0307712437701435,
+     "sd": 0.1432994985977418
+    }
+   },
+   "6": {
+    "bed_vessels": {
+     "mean": 6.332312564800204,
+     "sd": 1.161214343414328,
+     "median": 6.139807150550312,
+     "p5": 4.8551716879594595,
+     "p95": 8.391618381643632
+    },
+    "share_of_length_of_8um_and_more": 0.07732832445780713,
+    "capillary_between_junctions_um": {
+     "mean": 51.520354787764,
+     "sd": 26.543181558427825,
+     "count": 7075
+    },
+    "length_over_chord": {
+     "mean": 1.0320690362258964,
+     "sd": 0.11131461245017414
+    }
+   }
+  },
+  "lumens": {
+   "capillary": {
+    "mean": 6.515479832268459,
+    "sd": 0.3611606703323868,
+    "least": 6.003320245143173,
+    "most": 7.324344151862727,
+    "eyes": 8
+   },
+   "a1": {
+    "mean": 8.405265879424915,
+    "sd": 0.04403768349772975,
+    "least": 8.361459544796475,
+    "most": 8.47074502776666,
+    "eyes": 8
+   },
+   "feeder": {
+    "mean": 10.836308933456994,
+    "sd": 0.05307757168768786,
+    "least": 10.723119466550315,
+    "most": 10.9,
+    "eyes": 8
+   },
+   "icp_venule": {
+    "mean": 10.441008095633173,
+    "sd": 0.1389700901434363,
+    "least": 10.20016419175026,
+    "most": 10.615771406568538,
+    "eyes": 8
+   },
+   "spoke": {
+    "mean": 9.820620088197924,
+    "sd": 0.08546503717671126,
+    "least": 9.691385186081359,
+    "most": 10.004271886592917,
+    "eyes": 8
+   },
+   "collecting": {
+    "mean": 14.920096704376325,
+    "sd": 0.5501101421875504,
+    "least": 14.426483169098628,
+    "most": 16.26687575531614,
+    "eyes": 8
+   },
+   "length": {
+    "mean": 56.162043580900296,
+    "sd": 4.679516169426229,
+    "least": 48.436725793650034,
+    "most": 64.62463609949621,
+    "eyes": 8
+   },
+   "tortuosity": {
+    "mean": 1.0331388504411905,
+    "sd": 0.0024739786432919205,
+    "least": 1.030151861241676,
+    "most": 1.037024049627475,
+    "eyes": 8
+   }
+  },
+  "lumen_spread_within_eye_2001_um": {
+   "mean": 6.646712075485219,
+   "sd": 0.7511565096257162,
+   "median": 6.6680682040312105,
+   "p5": 5.350443200660396,
+   "p95": 7.81465931713667
+  },
+  "pathways_per_eye": {
+   "2001": {
+    "places_where_arterioles_open_per_mm2": 20.476074549834493,
+    "arteriolar_pathways_per_mm2": 18.98690549166471,
+    "share_of_arteriolar_pathways_straight_to_the_intermediate_bed": 0.30392156862745096,
+    "draining_pathways_per_mm2": 12.65793699444314,
+    "draining_pattern_shares": {
+     "svp": 0.3382352941176471,
+     "svp+icp": 0.20588235294117646,
+     "svp+icp+dcp": 0.22058823529411764,
+     "icp+dcp": 0.1323529411764706,
+     "icp": 0.07352941176470588,
+     "dcp": 0.029411764705882353,
+     "svp+dcp": 0.0
+    },
+    "share_of_draining_pathways_that_take_up_the_deep_bed": 0.38235294117647056,
+    "collecting_venules_per_mm2": 4.839799439051789,
+    "collecting_venule_lumen_um": [
+     19.203353085904897,
+     3.2168385665736188
+    ],
+    "arteriolar_branches_under_15um_leaving_wider_vessels_per_mm2": 7.445845290848906,
+    "venular_branches_under_15um_leaving_wider_vessels_per_mm2": 7.631991423120129,
+    "arteriolar_branches_under_20um_leaving_wider_vessels_per_mm2": 5.58438396813668,
+    "venular_branches_under_20um_leaving_wider_vessels_per_mm2": 8.190429819933797,
+    "share_of_collecting_venules_nearer_a_vein_than_an_artery": 0.9230769230769231
+   },
+   "1": {
+    "places_where_arterioles_open_per_mm2": 21.220659078919383,
+    "arteriolar_pathways_per_mm2": 19.545343888478378,
+    "share_of_arteriolar_pathways_straight_to_the_intermediate_bed": 0.22857142857142856,
+    "draining_pathways_per_mm2": 9.8657450103748,
+    "draining_pattern_shares": {
+     "svp": 0.3584905660377358,
+     "svp+icp": 0.20754716981132076,
+     "svp+icp+dcp": 0.05660377358490566,
+     "icp+dcp": 0.22641509433962265,
+     "icp": 0.07547169811320754,
+     "dcp": 0.07547169811320754,
+     "svp+dcp": 0.0
+    },
+    "share_of_draining_pathways_that_take_up_the_deep_bed": 0.3584905660377358,
+    "collecting_venules_per_mm2": 3.5367765131532307,
+    "collecting_venule_lumen_um": [
+     17.046434239932736,
+     3.6790626450794366
+    ],
+    "arteriolar_branches_under_15um_leaving_wider_vessels_per_mm2": 7.445845290848906,
+    "venular_branches_under_15um_leaving_wider_vessels_per_mm2": 8.748868216747464,
+    "arteriolar_branches_under_20um_leaving_wider_vessels_per_mm2": 7.073553026306461,
+    "venular_branches_under_20um_leaving_wider_vessels_per_mm2": 7.631991423120129,
+    "share_of_collecting_venules_nearer_a_vein_than_an_artery": 0.9473684210526315
+   },
+   "2": {
+    "places_where_arterioles_open_per_mm2": 22.709828137089165,
+    "arteriolar_pathways_per_mm2": 20.10378228529205,
+    "share_of_arteriolar_pathways_straight_to_the_intermediate_bed": 0.19444444444444445,
+    "draining_pathways_per_mm2": 11.91335246535825,
+    "draining_pattern_shares": {
+     "svp": 0.359375,
+     "svp+icp": 0.171875,
+     "svp+icp+dcp": 0.1875,
+     "icp+dcp": 0.171875,
+     "icp": 0.0625,
+     "dcp": 0.03125,
+     "svp+dcp": 0.015625
+    },
+    "share_of_draining_pathways_that_take_up_the_deep_bed": 0.40625,
+    "collecting_venules_per_mm2": 4.6536533067805665,
+    "collecting_venule_lumen_um": [
+     19.131577682290107,
+     3.4216625662053284
+    ],
+    "arteriolar_branches_under_15um_leaving_wider_vessels_per_mm2": 7.818137555391352,
+    "venular_branches_under_15um_leaving_wider_vessels_per_mm2": 9.307306613561133,
+    "arteriolar_branches_under_20um_leaving_wider_vessels_per_mm2": 7.073553026306461,
+    "venular_branches_under_20um_leaving_wider_vessels_per_mm2": 8.004283687662575,
+    "share_of_collecting_venules_nearer_a_vein_than_an_artery": 1.0
+   },
+   "3": {
+    "places_where_arterioles_open_per_mm2": 24.38514332753017,
+    "arteriolar_pathways_per_mm2": 20.476074549834493,
+    "share_of_arteriolar_pathways_straight_to_the_intermediate_bed": 0.21818181818181817,
+    "draining_pathways_per_mm2": 10.424183407188469,
+    "draining_pattern_shares": {
+     "svp": 0.4642857142857143,
+     "svp+icp": 0.19642857142857142,
+     "svp+icp+dcp": 0.19642857142857142,
+     "icp+dcp": 0.05357142857142857,
+     "icp": 0.05357142857142857,
+     "dcp": 0.017857142857142856,
+     "svp+dcp": 0.017857142857142856
+    },
+    "share_of_draining_pathways_that_take_up_the_deep_bed": 0.2857142857142857,
+    "collecting_venules_per_mm2": 2.79219198406834,
+    "collecting_venule_lumen_um": [
+     17.290292900333956,
+     3.604736929239063
+    ],
+    "arteriolar_branches_under_15um_leaving_wider_vessels_per_mm2": 8.190429819933797,
+    "venular_branches_under_15um_leaving_wider_vessels_per_mm2": 9.12116048128991,
+    "arteriolar_branches_under_20um_leaving_wider_vessels_per_mm2": 5.956676232679125,
+    "venular_branches_under_20um_leaving_wider_vessels_per_mm2": 7.445845290848906,
+    "share_of_collecting_venules_nearer_a_vein_than_an_artery": 0.9333333333333333
+   },
+   "4": {
+    "places_where_arterioles_open_per_mm2": 24.012851062987725,
+    "arteriolar_pathways_per_mm2": 19.917636153020826,
+    "share_of_arteriolar_pathways_straight_to_the_intermediate_bed": 0.22429906542056074,
+    "draining_pathways_per_mm2": 10.424183407188469,
+    "draining_pattern_shares": {
+     "svp": 0.35714285714285715,
+     "svp+icp": 0.25,
+     "svp+icp+dcp": 0.16071428571428573,
+     "icp+dcp": 0.16071428571428573,
+     "icp": 0.05357142857142857,
+     "dcp": 0.0,
+     "svp+dcp": 0.017857142857142856
+    },
+    "share_of_draining_pathways_that_take_up_the_deep_bed": 0.3392857142857143,
+    "collecting_venules_per_mm2": 3.5367765131532307,
+    "collecting_venule_lumen_um": [
+     19.19353700957017,
+     4.529775269275679
+    ],
+    "arteriolar_branches_under_15um_leaving_wider_vessels_per_mm2": 7.631991423120129,
+    "venular_branches_under_15um_leaving_wider_vessels_per_mm2": 8.004283687662575,
+    "arteriolar_branches_under_20um_leaving_wider_vessels_per_mm2": 6.887406894035238,
+    "venular_branches_under_20um_leaving_wider_vessels_per_mm2": 7.073553026306461,
+    "share_of_collecting_venules_nearer_a_vein_than_an_artery": 0.8947368421052632
+   },
+   "57": {
+    "places_where_arterioles_open_per_mm2": 24.943581724343836,
+    "arteriolar_pathways_per_mm2": 20.10378228529205,
+    "share_of_arteriolar_pathways_straight_to_the_intermediate_bed": 0.16666666666666666,
+    "draining_pathways_per_mm2": 10.610329539459691,
+    "draining_pattern_shares": {
+     "svp": 0.40350877192982454,
+     "svp+icp": 0.21052631578947367,
+     "svp+icp+dcp": 0.19298245614035087,
+     "icp+dcp": 0.15789473684210525,
+     "icp": 0.017543859649122806,
+     "dcp": 0.017543859649122806,
+     "svp+dcp": 0.0
+    },
+    "share_of_draining_pathways_that_take_up_the_deep_bed": 0.3684210526315789,
+    "collecting_venules_per_mm2": 3.722922645424453,
+    "collecting_venule_lumen_um": [
+     18.478187793322565,
+     2.7812387220490065
+    ],
+    "arteriolar_branches_under_15um_leaving_wider_vessels_per_mm2": 7.818137555391352,
+    "venular_branches_under_15um_leaving_wider_vessels_per_mm2": 6.887406894035238,
+    "arteriolar_branches_under_20um_leaving_wider_vessels_per_mm2": 6.142822364950348,
+    "venular_branches_under_20um_leaving_wider_vessels_per_mm2": 5.025945571323012,
+    "share_of_collecting_venules_nearer_a_vein_than_an_artery": 1.0
+   },
+   "5": {
+    "places_where_arterioles_open_per_mm2": 20.662220682105715,
+    "arteriolar_pathways_per_mm2": 18.0561748303086,
+    "share_of_arteriolar_pathways_straight_to_the_intermediate_bed": 0.26804123711340205,
+    "draining_pathways_per_mm2": 11.354914068544582,
+    "draining_pattern_shares": {
+     "svp": 0.36065573770491804,
+     "svp+icp": 0.22950819672131148,
+     "svp+icp+dcp": 0.18032786885245902,
+     "icp+dcp": 0.11475409836065574,
+     "icp": 0.08196721311475409,
+     "dcp": 0.01639344262295082,
+     "svp+dcp": 0.01639344262295082
+    },
+    "share_of_draining_pathways_that_take_up_the_deep_bed": 0.32786885245901637,
+    "collecting_venules_per_mm2": 3.722922645424453,
+    "collecting_venule_lumen_um": [
+     19.083727667040883,
+     4.177838858313452
+    ],
+    "arteriolar_branches_under_15um_leaving_wider_vessels_per_mm2": 8.748868216747464,
+    "venular_branches_under_15um_leaving_wider_vessels_per_mm2": 9.493452745832355,
+    "arteriolar_branches_under_20um_leaving_wider_vessels_per_mm2": 8.004283687662575,
+    "venular_branches_under_20um_leaving_wider_vessels_per_mm2": 7.073553026306461,
+    "share_of_collecting_venules_nearer_a_vein_than_an_artery": 0.85
+   },
+   "6": {
+    "places_where_arterioles_open_per_mm2": 18.428467094851044,
+    "arteriolar_pathways_per_mm2": 17.311590301223706,
+    "share_of_arteriolar_pathways_straight_to_the_intermediate_bed": 0.22580645161290322,
+    "draining_pathways_per_mm2": 11.541060200815805,
+    "draining_pattern_shares": {
+     "svp": 0.27419354838709675,
+     "svp+icp": 0.4032258064516129,
+     "svp+icp+dcp": 0.12903225806451613,
+     "icp+dcp": 0.16129032258064516,
+     "icp": 0.016129032258064516,
+     "dcp": 0.016129032258064516,
+     "svp+dcp": 0.0
+    },
+    "share_of_draining_pathways_that_take_up_the_deep_bed": 0.3064516129032258,
+    "collecting_venules_per_mm2": 3.5367765131532307,
+    "collecting_venule_lumen_um": [
+     17.791241541882624,
+     2.5501926864550324
+    ],
+    "arteriolar_branches_under_15um_leaving_wider_vessels_per_mm2": 8.748868216747464,
+    "venular_branches_under_15um_leaving_wider_vessels_per_mm2": 8.748868216747464,
+    "arteriolar_branches_under_20um_leaving_wider_vessels_per_mm2": 6.887406894035238,
+    "venular_branches_under_20um_leaving_wider_vessels_per_mm2": 7.818137555391352,
+    "share_of_collecting_venules_nearer_a_vein_than_an_artery": 0.8421052631578947
+   }
+  },
+  "pathways": {
+   "places_where_arterioles_open_per_mm2": {
+    "mean": 22.10485320720769,
+    "sd": 2.1300315646462105,
+    "least": 18.428467094851044,
+    "most": 24.943581724343836,
+    "eyes": 8
+   },
+   "arteriolar_pathways_per_mm2": {
+    "mean": 19.31266122313935,
+    "sd": 1.0437056106562803,
+    "least": 17.311590301223706,
+    "most": 20.476074549834493,
+    "eyes": 8
+   },
+   "share_of_arteriolar_pathways_straight_to_the_intermediate_bed": {
+    "mean": 0.22874158507983433,
+    "sd": 0.03931598044611451,
+    "least": 0.16666666666666666,
+    "most": 0.30392156862745096,
+    "eyes": 8
+   },
+   "draining_pathways_per_mm2": {
+    "mean": 11.09896313667165,
+    "sd": 0.8678158839537364,
+    "least": 9.8657450103748,
+    "most": 12.65793699444314,
+    "eyes": 8
+   },
+   "share_of_draining_pathways_that_take_up_the_deep_bed": {
+    "mean": 0.34685437815100345,
+    "sd": 0.03737769955088989,
+    "least": 0.2857142857142857,
+    "most": 0.40625,
+    "eyes": 8
+   },
+   "collecting_venules_per_mm2": {
+    "mean": 3.792727445026162,
+    "sd": 0.6169382432038055,
+    "least": 2.79219198406834,
+    "most": 4.839799439051789,
+    "eyes": 8
+   },
+   "arteriolar_branches_under_15um_leaving_wider_vessels_per_mm2": {
+    "mean": 7.981015421128671,
+    "sd": 0.49632908791365193,
+    "least": 7.445845290848906,
+    "most": 8.748868216747464,
+    "eyes": 8
+   },
+   "venular_branches_under_15um_leaving_wider_vessels_per_mm2": {
+    "mean": 8.492917284874533,
+    "sd": 0.8476166739056454,
+    "least": 6.887406894035238,
+    "most": 9.493452745832355,
+    "eyes": 8
+   },
+   "arteriolar_branches_under_20um_leaving_wider_vessels_per_mm2": {
+    "mean": 6.701260761764015,
+    "sd": 0.7209408702473685,
+    "least": 5.58438396813668,
+    "most": 8.004283687662575,
+    "eyes": 8
+   },
+   "venular_branches_under_20um_leaving_wider_vessels_per_mm2": {
+    "mean": 7.282967425111587,
+    "sd": 0.9327644126899552,
+    "least": 5.025945571323012,
+    "most": 8.190429819933797,
+    "eyes": 8
+   },
+   "share_of_collecting_venules_nearer_a_vein_than_an_artery": {
+    "mean": 0.9238275978407557,
+    "sd": 0.056152569884405104,
+    "least": 0.8421052631578947,
+    "most": 1.0,
+    "eyes": 8
+   },
+   "draining_pattern_shares": {
+    "svp": 0.3644859362007242,
+    "svp+icp": 0.23437417664293336,
+    "svp+icp+dcp": 0.1655221811349008,
+    "icp+dcp": 0.14735848844815172,
+    "icp": 0.054285509005338996,
+    "dcp": 0.02550711752579636,
+    "svp+dcp": 0.008466591042154567
+   },
+   "collecting_venule_lumen_um": [
+    18.402293990034742,
+    3.495168280398827
+   ]
+  },
+  "depth_1mm_temporal_per_eye_um": {
+   "2001": {
+    "superficial": 59.44045939955728,
+    "intermediate": 110.23818121842973,
+    "deep": 144.77594177519111
+   },
+   "1": {
+    "superficial": 62.01669728438977,
+    "intermediate": 104.41132459718297,
+    "deep": 141.66028523166642
+   },
+   "2": {
+    "superficial": 47.53683373029389,
+    "intermediate": 94.95412048874694,
+    "deep": 130.6673440288354
+   },
+   "3": {
+    "superficial": 37.086895409310785,
+    "intermediate": 64.45856377583317,
+    "deep": 98.71408821266054
+   },
+   "4": {
+    "superficial": 59.51016281350495,
+    "intermediate": 112.4393560508605,
+    "deep": 151.4359721846849
+   },
+   "57": {
+    "superficial": 70.05597871660548,
+    "intermediate": 108.38732902936665,
+    "deep": 142.90169036777218
+   },
+   "5": {
+    "superficial": 64.07906937206556,
+    "intermediate": 113.44669218922238,
+    "deep": 154.1497906766966
+   },
+   "6": {
+    "superficial": 59.0116302658684,
+    "intermediate": 104.62768829839494,
+    "deep": 138.46967967505964
+   }
+  },
+  "depth_1mm_temporal_um": {
+   "superficial": {
+    "mean": 57.34221587394951,
+    "sd": 9.664295289082716,
+    "least": 37.086895409310785,
+    "most": 70.05597871660548,
+    "eyes": 8
+   },
+   "intermediate": {
+    "mean": 101.62040695600466,
+    "sd": 15.079965499309447,
+    "least": 64.45856377583317,
+    "most": 113.44669218922238,
+    "eyes": 8
+   },
+   "deep": {
+    "mean": 137.84684901907087,
+    "sd": 16.285969408496037,
+    "least": 98.71408821266054,
+    "most": 154.1497906766966,
+    "eyes": 8
+   }
+  },
+  "depth_6mm_superotemporal_eye_2001_um": {
+   "superficial": 22.134821939875273,
+   "intermediate": 57.63339847178654,
+   "deep": 85.75083659565252
+  },
+  "beds_6mm_superotemporal_eye_2001": {
+   "nfl": {
+    "target_mm_per_mm2": 0.0,
+    "got_mm_per_mm2": 0.27254286307716197
+   },
+   "svp": {
+    "target_mm_per_mm2": 14.628856579204506,
+    "got_mm_per_mm2": 12.666186603502908
+   },
+   "icp": {
+    "target_mm_per_mm2": 6.574362496944312,
+    "got_mm_per_mm2": 7.240424723689963
+   },
+   "dcp": {
+    "target_mm_per_mm2": 16.56372207918567,
+    "got_mm_per_mm2": 14.721571317460558
+   }
+  },
+  "where_the_intermediate_bed_ends": {
+   "temporal": {
+    "below_0p26_of_plateau_from_mm": 5.79,
+    "below_0p105_from_mm": 7.8
+   },
+   "nasal": {
+    "below_0p26_of_plateau_from_mm": 7.89,
+    "below_0p105_from_mm": 9.9
+   },
+   "superior": {
+    "below_0p26_of_plateau_from_mm": 6.65,
+    "below_0p105_from_mm": 8.4
+   },
+   "inferior": {
+    "below_0p26_of_plateau_from_mm": 5.15,
+    "below_0p105_from_mm": 6.9
+   }
+  },
+  "radial_capillaries_disc_field_eye_57": {
+   "thinnest_layer_with_radial_capillaries_um": 50.182230459679346,
+   "length_per_area_against_layer_thickness": {
+    "48_to_62_um": {
+     "cells": 70,
+     "mm_per_mm2": 25.88762163087366
+    },
+    "62_to_90_um": {
+     "cells": 320,
+     "mm_per_mm2": 31.738265316071477
+    },
+    "90_to_125_um": {
+     "cells": 208,
+     "mm_per_mm2": 33.90574947025929
+    },
+    "125_to_400_um": {
+     "cells": 130,
+     "mm_per_mm2": 33.22154364037683
+    }
+   },
+   "spacing_on_the_projection_um": {
+    "mean": 33.7533433618179,
+    "least": 26.093063191952442,
+    "most": 39.92785439143889,
+    "sectors": 24
+   }
+  },
+  "capillary_length_round_the_fovea_per_eye": {
+   "2001": {
+    "0.3_to_0.4_mm": 36.31046948930401,
+    "0.3_to_0.4_mm_without_the_deep_bed": 32.45810365461439,
+    "0.4_to_0.8_mm": 58.067683312428294,
+    "0.4_to_0.8_mm_without_the_deep_bed": 40.06885817385015,
+    "0.3_to_0.8_mm": 55.298583371303394,
+    "0.3_to_0.8_mm_without_the_deep_bed": 39.10021668958379,
+    "band_at_the_edge": 38.255558245626695
+   },
+   "1": {
+    "0.3_to_0.4_mm": 31.6040952529635,
+    "0.3_to_0.4_mm_without_the_deep_bed": 29.020176314879187,
+    "0.4_to_0.8_mm": 68.18311412850552,
+    "0.4_to_0.8_mm_without_the_deep_bed": 47.56878830683743,
+    "0.3_to_0.8_mm": 63.527602635254716,
+    "0.3_to_0.8_mm_without_the_deep_bed": 45.20805587149729,
+    "band_at_the_edge": 36.515646417395246
+   },
+   "2": {
+    "0.3_to_0.4_mm": 30.628238150457992,
+    "0.3_to_0.4_mm_without_the_deep_bed": 28.038459390699213,
+    "0.4_to_0.8_mm": 67.87166932725304,
+    "0.4_to_0.8_mm_without_the_deep_bed": 47.13432511438606,
+    "0.3_to_0.8_mm": 63.13159626838822,
+    "0.3_to_0.8_mm_without_the_deep_bed": 44.70394220409864,
+    "band_at_the_edge": 37.13181790670154
+   },
+   "3": {
+    "0.3_to_0.4_mm": 13.252282337007426,
+    "0.3_to_0.4_mm_without_the_deep_bed": 13.252282337007426,
+    "0.4_to_0.8_mm": 58.75851298597261,
+    "0.4_to_0.8_mm_without_the_deep_bed": 42.50282669489814,
+    "0.3_to_0.8_mm": 52.966810903377045,
+    "0.3_to_0.8_mm_without_the_deep_bed": 38.7800301402575,
+    "band_at_the_edge": 39.74405708872373
+   },
+   "4": {
+    "0.3_to_0.4_mm": 17.8713888058575,
+    "0.3_to_0.4_mm_without_the_deep_bed": 17.81402101828932,
+    "0.4_to_0.8_mm": 65.21243162629513,
+    "0.4_to_0.8_mm_without_the_deep_bed": 46.04322984015588,
+    "0.3_to_0.8_mm": 59.18720799460307,
+    "0.3_to_0.8_mm_without_the_deep_bed": 42.45042144464559,
+    "band_at_the_edge": 38.619254376781754
+   },
+   "57": {
+    "0.3_to_0.4_mm": 35.72023467528183,
+    "0.3_to_0.4_mm_without_the_deep_bed": 32.2261546763802,
+    "0.4_to_0.8_mm": 73.32752860474841,
+    "0.4_to_0.8_mm_without_the_deep_bed": 51.59651924122007,
+    "0.3_to_0.8_mm": 68.54114574099813,
+    "0.3_to_0.8_mm_without_the_deep_bed": 49.13120011478591,
+    "band_at_the_edge": 30.042718172365873
+   },
+   "5": {
+    "0.3_to_0.4_mm": 44.79453407166448,
+    "0.3_to_0.4_mm_without_the_deep_bed": 39.16116161013961,
+    "0.4_to_0.8_mm": 80.1458803750489,
+    "0.4_to_0.8_mm_without_the_deep_bed": 56.45660713207099,
+    "0.3_to_0.8_mm": 75.64661811825452,
+    "0.3_to_0.8_mm_without_the_deep_bed": 54.25536861109791,
+    "band_at_the_edge": 39.84467566567371
+   },
+   "6": {
+    "0.3_to_0.4_mm": 31.87691731776726,
+    "0.3_to_0.4_mm_without_the_deep_bed": 29.140780766110016,
+    "0.4_to_0.8_mm": 74.07260685601244,
+    "0.4_to_0.8_mm_without_the_deep_bed": 52.268005871469285,
+    "0.3_to_0.8_mm": 68.7022463693267,
+    "0.3_to_0.8_mm_without_the_deep_bed": 49.324540858059926,
+    "band_at_the_edge": 40.15478391504285
+   }
+  },
+  "capillary_length_round_the_fovea": {
+   "0.3_to_0.4_mm": {
+    "mean": 30.257270012538,
+    "sd": 9.519530747551071,
+    "least": 13.252282337007426,
+    "most": 44.79453407166448,
+    "eyes": 8
+   },
+   "0.3_to_0.4_mm_without_the_deep_bed": {
+    "mean": 27.63889247101492,
+    "sd": 7.785052781849071,
+    "least": 13.252282337007426,
+    "most": 39.16116161013961,
+    "eyes": 8
+   },
+   "0.4_to_0.8_mm": {
+    "mean": 68.20492840203303,
+    "sd": 7.109167443728725,
+    "least": 58.067683312428294,
+    "most": 80.1458803750489,
+    "eyes": 8
+   },
+   "0.4_to_0.8_mm_without_the_deep_bed": {
+    "mean": 47.954895046861,
+    "sd": 5.006682588131117,
+    "least": 40.06885817385015,
+    "most": 56.45660713207099,
+    "eyes": 8
+   },
+   "0.3_to_0.8_mm": {
+    "mean": 63.37522642518823,
+    "sd": 7.043084082803562,
+    "least": 52.966810903377045,
+    "most": 75.64661811825452,
+    "eyes": 8
+   },
+   "0.3_to_0.8_mm_without_the_deep_bed": {
+    "mean": 45.36922199175332,
+    "sd": 5.0058275234376985,
+    "least": 38.7800301402575,
+    "most": 54.25536861109791,
+    "eyes": 8
+   },
+   "band_at_the_edge": {
+    "mean": 37.53856397353893,
+    "sd": 3.084405074289798,
+    "least": 30.042718172365873,
+    "most": 40.15478391504285,
+    "eyes": 8
+   }
+  },
+  "avascular_zone_grown_eyes": {
+   "2001": {
+    "superficial_slab": {
+     "area_mm2": 0.305728,
+     "effective_diameter_um": 623.91103495033,
+     "acircularity": 1.2568996225033702,
+     "axis_ratio": 1.1219308294847723,
+     "long_axis_deg": 42.07114948840359,
+     "largest_circle_um": 521.1679191968745
+    },
+    "intermediate": {
+     "area_mm2": 0.451796,
+     "effective_diameter_um": 758.4487677840657,
+     "acircularity": 1.1206731668057655,
+     "axis_ratio": 1.1155691872605853,
+     "long_axis_deg": 37.125239864076775,
+     "largest_circle_um": 636.4526690964537
+    },
+    "deep": {
+     "area_mm2": 0.56438,
+     "effective_diameter_um": 847.697430842887,
+     "acircularity": 1.1323631627602213,
+     "axis_ratio": 1.1222024065788572,
+     "long_axis_deg": 39.95715008180707,
+     "largest_circle_um": 731.7485907058516
+    },
+    "planned_without_growing": {
+     "area_mm2": 0.300124,
+     "effective_diameter_um": 618.1664380440724,
+     "acircularity": 1.072705741570771,
+     "axis_ratio": 1.1879952579172233,
+     "long_axis_deg": 41.31268326220663,
+     "largest_circle_um": 517.4243906118072,
+     "touches_border": false
+    }
+   },
+   "1": {
+    "superficial_slab": {
+     "area_mm2": 0.35058,
+     "effective_diameter_um": 668.1110084359135,
+     "acircularity": 1.119397411411111,
+     "axis_ratio": 1.2974396591662554,
+     "long_axis_deg": 84.65907107533798,
+     "largest_circle_um": 535.5221750777459
+    },
+    "intermediate": {
+     "area_mm2": 0.530948,
+     "effective_diameter_um": 822.2067804378928,
+     "acircularity": 1.184324902419291,
+     "axis_ratio": 1.2534441869340274,
+     "long_axis_deg": 83.46870816383199,
+     "largest_circle_um": 676.7569726275452
+    },
+    "deep": {
+     "area_mm2": 0.6496839999999999,
+     "effective_diameter_um": 909.5072074380276,
+     "acircularity": 1.1578535311466398,
+     "axis_ratio": 1.228133360475867,
+     "long_axis_deg": 78.58778408104973,
+     "largest_circle_um": 769.4153624668538
+    },
+    "planned_without_growing": {
+     "area_mm2": 0.344304,
+     "effective_diameter_um": 662.103819812645,
+     "acircularity": 1.125226151091648,
+     "axis_ratio": 1.336679173921679,
+     "long_axis_deg": 83.51917528068398,
+     "largest_circle_um": 528.7872918291437,
+     "touches_border": false
+    }
+   },
+   "2": {
+    "superficial_slab": {
+     "area_mm2": 0.34426,
+     "effective_diameter_um": 662.0615119990945,
+     "acircularity": 1.1038099230928946,
+     "axis_ratio": 1.2152299968144233,
+     "long_axis_deg": -2.788183751362567,
+     "largest_circle_um": 524.1831740908897
+    },
+    "intermediate": {
+     "area_mm2": 0.530824,
+     "effective_diameter_um": 822.110763884343,
+     "acircularity": 1.1341866880814153,
+     "axis_ratio": 1.0985928897175086,
+     "long_axis_deg": 2.318702205614045,
+     "largest_circle_um": 657.3887738621645
+    },
+    "deep": {
+     "area_mm2": 0.660804,
+     "effective_diameter_um": 917.2577522807723,
+     "acircularity": 1.3436407415228249,
+     "axis_ratio": 1.0884415638949891,
+     "long_axis_deg": 25.184095003600703,
+     "largest_circle_um": 735.673840774565
+    },
+    "planned_without_growing": {
+     "area_mm2": 0.34875999999999996,
+     "effective_diameter_um": 666.3745370449229,
+     "acircularity": 1.1015386815831458,
+     "axis_ratio": 1.2185641895986457,
+     "long_axis_deg": -0.82712070833486,
+     "largest_circle_um": 522.6700680161434,
+     "touches_border": false
+    }
+   },
+   "3": {
+    "superficial_slab": {
+     "area_mm2": 0.48553599999999997,
+     "effective_diameter_um": 786.259267412812,
+     "acircularity": 1.251106233164977,
+     "axis_ratio": 1.180384497059871,
+     "long_axis_deg": 2.183842609363097,
+     "largest_circle_um": 580.1654936309121
+    },
+    "intermediate": {
+     "area_mm2": 0.690668,
+     "effective_diameter_um": 937.7557303920596,
+     "acircularity": 1.3212674548146948,
+     "axis_ratio": 1.1260107025537198,
+     "long_axis_deg": 1.2708394921933746,
+     "largest_circle_um": 707.5026501717149
+    },
+    "deep": {
+     "area_mm2": 0.8346119999999999,
+     "effective_diameter_um": 1030.8545013291175,
+     "acircularity": 1.196254079323154,
+     "axis_ratio": 1.142162530724934,
+     "long_axis_deg": 10.573413793270333,
+     "largest_circle_um": 861.4220800513532
+    },
+    "planned_without_growing": {
+     "area_mm2": 0.485168,
+     "effective_diameter_um": 785.9612480523894,
+     "acircularity": 1.224444998061904,
+     "axis_ratio": 1.1931702629423542,
+     "long_axis_deg": 1.9158808683874327,
+     "largest_circle_um": 584.410814410548,
+     "touches_border": false
+    }
+   },
+   "4": {
+    "superficial_slab": {
+     "area_mm2": 0.449304,
+     "effective_diameter_um": 756.3541633439241,
+     "acircularity": 1.1092497084793764,
+     "axis_ratio": 1.2909216129954186,
+     "long_axis_deg": 42.17851571669843,
+     "largest_circle_um": 605.0057850963079
+    },
+    "intermediate": {
+     "area_mm2": 0.6349239999999999,
+     "effective_diameter_um": 899.1164244420344,
+     "acircularity": 1.1549012019132818,
+     "axis_ratio": 1.1929316347764614,
+     "long_axis_deg": 37.670214801759045,
+     "largest_circle_um": 715.5976523158806
+    },
+    "deep": {
+     "area_mm2": 0.7846679999999999,
+     "effective_diameter_um": 999.5350554574115,
+     "acircularity": 1.2925884062230644,
+     "axis_ratio": 1.2734896734652572,
+     "long_axis_deg": 33.57391113785522,
+     "largest_circle_um": 814.7637694448619
+    },
+    "planned_without_growing": {
+     "area_mm2": 0.443992,
+     "effective_diameter_um": 751.8697839028074,
+     "acircularity": 1.096410696764518,
+     "axis_ratio": 1.2761753543575853,
+     "long_axis_deg": 42.28396415114983,
+     "largest_circle_um": 601.6643582596529,
+     "touches_border": false
+    }
+   },
+   "57": {
+    "superficial_slab": {
+     "area_mm2": 0.313728,
+     "effective_diameter_um": 632.0212780363278,
+     "acircularity": 1.0574840127419427,
+     "axis_ratio": 1.2989502690328005,
+     "long_axis_deg": 7.848004728893898,
+     "largest_circle_um": 513.264064590538
+    },
+    "intermediate": {
+     "area_mm2": 0.480404,
+     "effective_diameter_um": 782.0929422063282,
+     "acircularity": 1.1998560465515042,
+     "axis_ratio": 1.1915930946312467,
+     "long_axis_deg": 0.2119667457391472,
+     "largest_circle_um": 643.291535775188
+    },
+    "deep": {
+     "area_mm2": 0.5987239999999999,
+     "effective_diameter_um": 873.1088552878247,
+     "acircularity": 1.146041447075624,
+     "axis_ratio": 1.2339055995301935,
+     "long_axis_deg": 2.29123308092079,
+     "largest_circle_um": 741.2961621376439
+    },
+    "planned_without_growing": {
+     "area_mm2": 0.312492,
+     "effective_diameter_um": 630.7750564292951,
+     "acircularity": 1.0476317637287464,
+     "axis_ratio": 1.3141290985926473,
+     "long_axis_deg": 8.343266841449804,
+     "largest_circle_um": 519.507459041735,
+     "touches_border": false
+    }
+   },
+   "5": {
+    "superficial_slab": {
+     "area_mm2": 0.301132,
+     "effective_diameter_um": 619.2036584074654,
+     "acircularity": 1.133040101080573,
+     "axis_ratio": 1.308081001681476,
+     "long_axis_deg": -37.92195060578558,
+     "largest_circle_um": 469.51890270786754
+    },
+    "intermediate": {
+     "area_mm2": 0.462244,
+     "effective_diameter_um": 767.168390978513,
+     "acircularity": 1.1975167541339287,
+     "axis_ratio": 1.1933026948532635,
+     "long_axis_deg": -27.051895962833214,
+     "largest_circle_um": 570.5436004373373
+    },
+    "deep": {
+     "area_mm2": 0.5790959999999999,
+     "effective_diameter_um": 858.678011479247,
+     "acircularity": 1.132761245580836,
+     "axis_ratio": 1.2126661644351,
+     "long_axis_deg": -31.485114269769156,
+     "largest_circle_um": 692.866509509588
+    },
+    "planned_without_growing": {
+     "area_mm2": 0.3055,
+     "effective_diameter_um": 623.6783473206299,
+     "acircularity": 1.1214230240501195,
+     "axis_ratio": 1.2716475864622092,
+     "long_axis_deg": -33.577617825141914,
+     "largest_circle_um": 476.2688316486814,
+     "touches_border": false
+    }
+   },
+   "6": {
+    "superficial_slab": {
+     "area_mm2": 0.364156,
+     "effective_diameter_um": 680.9242392899359,
+     "acircularity": 1.1203001568787294,
+     "axis_ratio": 1.259419105412421,
+     "long_axis_deg": 41.781967265151536,
+     "largest_circle_um": 529.2258497087987
+    },
+    "intermediate": {
+     "area_mm2": 0.53042,
+     "effective_diameter_um": 821.7978579422222,
+     "acircularity": 1.1781365558070982,
+     "axis_ratio": 1.2391601257677356,
+     "long_axis_deg": 47.4045730020527,
+     "largest_circle_um": 643.9875775199395
+    },
+    "deep": {
+     "area_mm2": 0.659256,
+     "effective_diameter_um": 916.1827379425594,
+     "acircularity": 1.227436408729383,
+     "axis_ratio": 1.2364156553524783,
+     "long_axis_deg": 36.10613551808248,
+     "largest_circle_um": 727.1863585079137
+    },
+    "planned_without_growing": {
+     "area_mm2": 0.36181199999999997,
+     "effective_diameter_um": 678.7292141640278,
+     "acircularity": 1.1149903859719532,
+     "axis_ratio": 1.2526434070516588,
+     "long_axis_deg": 42.62595612220113,
+     "largest_circle_um": 529.2409659125038,
+     "touches_border": false
+    }
+   }
+  },
+  "avascular_zone_planned_against_grown": {
+   "area_ratio": {
+    "mean": 0.9960484781316379,
+    "sd": 0.011779850327693511,
+    "least": 0.9816699811597237,
+    "most": 1.0145052667932999,
+    "eyes": 8
+   },
+   "acircularity_difference": {
+    "mean": -0.03086446581627103,
+    "sd": 0.05861044611644438,
+    "least": -0.18419388093259914,
+    "most": 0.005828739680536987,
+    "eyes": 8
+   },
+   "axis_ratio_difference": {
+    "mean": 0.009830919899570578,
+    "sd": 0.029847147744662465,
+    "least": -0.036433415219266685,
+    "most": 0.06606442843245097,
+    "eyes": 8
+   }
+  },
+  "avascular_zone_by_bed_largest_circle_um": {
+   "superficial_slab": {
+    "mean": 534.7566705124918,
+    "sd": 38.79823890841229,
+    "least": 469.51890270786754,
+    "most": 605.0057850963079,
+    "eyes": 8
+   },
+   "intermediate": {
+    "mean": 656.440178975778,
+    "sd": 42.75852460327176,
+    "least": 570.5436004373373,
+    "most": 715.5976523158806,
+    "eyes": 8
+   },
+   "deep": {
+    "mean": 759.2965841998289,
+    "sd": 50.85958338870033,
+    "least": 692.866509509588,
+    "most": 861.4220800513532,
+    "eyes": 8
+   }
+  },
+  "population_without_growing": {
+   "area_mm2": {
+    "mean": 0.27739403636363635,
+    "sd": 0.09363128301121346,
+    "median": 0.266382,
+    "least": 0.09974799999999999,
+    "most": 0.6374639999999999,
+    "p5": 0.1440206,
+    "p95": 0.4441785999999999
+   },
+   "effective_diameter_um": {
+    "mean": 585.8476708477558,
+    "sd": 99.85771444482947,
+    "median": 582.3796513140618,
+    "least": 356.37494034828404,
+    "most": 900.9130774636673,
+    "p5": 428.2203658064429,
+    "p95": 752.0274503829244
+   },
+   "acircularity": {
+    "mean": 1.1295859343245307,
+    "sd": 0.09735830735915194,
+    "median": 1.0988348892792774,
+    "least": 1.0129141290732875,
+    "most": 1.544527446565869,
+    "p5": 1.0322027164268526,
+    "p95": 1.3481517911313594
+   },
+   "axis_ratio": {
+    "mean": 1.1690387401364484,
+    "sd": 0.10443291098551996,
+    "median": 1.1668093929970476,
+    "least": 1.002173452611512,
+    "most": 1.4028571831423493,
+    "p5": 1.021041996013058,
+    "p95": 1.3381786103412927
+   },
+   "long_axis_deg": {
+    "mean": 0.8484520106705996,
+    "sd": 36.04959586529001,
+    "median": 1.3591584968846036,
+    "least": -88.15951185781034,
+    "most": 88.06568976981845,
+    "p5": -69.0714248147253,
+    "p95": 66.18170555380152
+   },
+   "largest_circle_um": {
+    "mean": 470.11689135567093,
+    "sd": 86.20398276123032,
+    "median": 471.16846557745055,
+    "least": 294.15642097360376,
+    "most": 717.172224782862,
+    "p5": 332.2107754290112,
+    "p95": 615.9082707764456
+   },
+   "central_subfield_um": {
+    "mean": 272.4997740477977,
+    "sd": 13.917598295146108,
+    "median": 273.2129491139125,
+    "least": 235.91312412542786,
+    "most": 308.8721328862722,
+    "p5": 248.0508814649256,
+    "p95": 293.88505554941617
+   },
+   "central_subfield_inner_um": {
+    "mean": 81.45960500711583,
+    "sd": 18.31286112099666,
+    "median": 79.26805360953415,
+    "least": 40.14471655389985,
+    "most": 133.47271988538085,
+    "p5": 51.48376710248204,
+    "p95": 112.45438550220095
+   },
+   "centre_um": {
+    "mean": 228.2668437399943,
+    "sd": 16.771600968468245,
+    "median": 228.32290442700344,
+    "least": 194.0,
+    "most": 262.0,
+    "p5": 200.8215170578699,
+    "p95": 260.146387512118
+   },
+   "inner_at_edge_horizontal_um": {
+    "mean": 66.00236706334134,
+    "sd": 10.032175267037877,
+    "median": 66.36729570357855,
+    "least": 42.878192172904576,
+    "most": 99.25380043742294,
+    "p5": 48.87420786164976,
+    "p95": 82.74848959256991
+   },
+   "inner_at_edge_vertical_um": {
+    "mean": 65.8098578768711,
+    "sd": 10.270843912047972,
+    "median": 65.29265977629166,
+    "least": 45.269753924042654,
+    "most": 97.89836466036967,
+    "p5": 49.25940516152596,
+    "p95": 83.18036326812326
+   },
+   "pit_depth_um": {
+    "mean": 108.72931743198113,
+    "sd": 18.90305340259892,
+    "median": 110.19687919788821,
+    "least": 62.55665383940914,
+    "most": 160.33713030213835,
+    "p5": 73.45483824032644,
+    "p95": 141.9624810342154
+   },
+   "pit_diameter_mm": {
+    "mean": 2.213568181818182,
+    "sd": 0.24559597251354925,
+    "median": 2.1850000000000005,
+    "least": 1.7449999999999999,
+    "most": 3.0300000000000002,
+    "p5": 1.88475,
+    "p95": 2.685
+   },
+   "pit_steepest_slope_deg": {
+    "mean": 11.793884308773382,
+    "sd": 3.5856227140779873,
+    "median": 11.547577103585596,
+    "least": 4.029387527130128,
+    "most": 24.257969496707428,
+    "p5": 6.201569857236131,
+    "p95": 18.075166456374173
+   },
+   "svp_T1": {
+    "mean": 60.32987221013073,
+    "sd": 11.603696300848368,
+    "median": 62.20429714049776,
+    "least": 29.55229502102138,
+    "most": 81.94574321206171,
+    "p5": 38.82421849127766,
+    "p95": 77.66327427965697
+   },
+   "icp_T1": {
+    "mean": 106.64042585282819,
+    "sd": 10.57152596797915,
+    "median": 107.49683614300707,
+    "least": 64.06789979424448,
+    "most": 128.99986993129193,
+    "p5": 86.6636635884787,
+    "p95": 121.70925946157779
+   },
+   "dcp_T1": {
+    "mean": 145.15504414375778,
+    "sd": 12.56405939748233,
+    "median": 146.70045512110082,
+    "least": 96.37220393268377,
+    "most": 165.9791570826387,
+    "p5": 123.3176929518094,
+    "p95": 161.46308995975224
+   },
+   "svp_T2": {
+    "mean": 51.28295449688698,
+    "sd": 8.370586164553062,
+    "median": 51.170265101553866,
+    "least": 22.21133229995796,
+    "most": 71.10167385038366,
+    "p5": 36.84595940464462,
+    "p95": 64.2297935209126
+   },
+   "icp_T2": {
+    "mean": 88.33405366390566,
+    "sd": 6.441661947680113,
+    "median": 88.2737013762034,
+    "least": 68.99823373451216,
+    "most": 108.6635618920201,
+    "p5": 77.19384114667342,
+    "p95": 98.38427773049769
+   },
+   "dcp_T2": {
+    "mean": 124.76717977451031,
+    "sd": 5.5684406593450255,
+    "median": 124.55212534021518,
+    "least": 109.24905678978602,
+    "most": 138.43135946824833,
+    "p5": 114.84975365728263,
+    "p95": 133.3852766910447
+   },
+   "svp_T3": {
+    "mean": 32.02972229423178,
+    "sd": 5.090962088055302,
+    "median": 32.078651580601715,
+    "least": 16.83973579098135,
+    "most": 44.37444424110606,
+    "p5": 23.778133022865013,
+    "p95": 39.70474806991033
+   },
+   "icp_T3": {
+    "mean": 63.01244338647844,
+    "sd": 5.654735435999771,
+    "median": 62.549553545659755,
+    "least": 50.2650134469676,
+    "most": 78.41760094973222,
+    "p5": 54.077339619711694,
+    "p95": 71.98342753634424
+   },
+   "dcp_T3": {
+    "mean": 94.77500802245568,
+    "sd": 4.318888861674748,
+    "median": 94.83002687327385,
+    "least": 81.92362799230953,
+    "most": 105.50599601382909,
+    "p5": 87.71903680056212,
+    "p95": 101.63795552258364
+   },
+   "svp_T4": {
+    "mean": 16.77172032652874,
+    "sd": 3.1497838381800913,
+    "median": 16.644001254678546,
+    "least": 10.856433941697015,
+    "most": 25.393644345447683,
+    "p5": 12.015984697154616,
+    "p95": 21.997510603485633
+   },
+   "icp_T4": {
+    "mean": 51.2200919622265,
+    "sd": 5.112246598417063,
+    "median": 51.23449111011334,
+    "least": 40.37796824640754,
+    "most": 64.67359567424538,
+    "p5": 42.96537496275291,
+    "p95": 60.96537060848726
+   },
+   "dcp_T4": {
+    "mean": 81.74252315506641,
+    "sd": 3.8782582058311896,
+    "median": 81.65715274339608,
+    "least": 72.27709886458756,
+    "most": 91.226788898253,
+    "p5": 75.17228051704346,
+    "p95": 88.40362312261848
+   },
+   "svp_T5": {
+    "mean": 13.090578874874902,
+    "sd": 2.643874535481362,
+    "median": 12.58187101960899,
+    "least": 8.614841183892326,
+    "most": 22.218634094262228,
+    "p5": 9.673013054665361,
+    "p95": 18.04429039661447
+   },
+   "icp_T5": {
+    "mean": 47.69826299205503,
+    "sd": 5.086659064518611,
+    "median": 48.08203764204512,
+    "least": 33.366428271772584,
+    "most": 62.03674176485266,
+    "p5": 39.385028398136946,
+    "p95": 55.259595335932694
+   },
+   "dcp_T5": {
+    "mean": 77.41357491371458,
+    "sd": 3.6120365448287926,
+    "median": 77.67592445828345,
+    "least": 66.68354471097737,
+    "most": 85.19354506080985,
+    "p5": 71.17249285226654,
+    "p95": 83.37065702872486
+   },
+   "svp_T6": {
+    "mean": 12.100576842818663,
+    "sd": 2.3649971164342087,
+    "median": 11.920580109545266,
+    "least": 8.058003599024408,
+    "most": 19.727366892055173,
+    "p5": 8.990140612309174,
+    "p95": 16.46965913671673
+   },
+   "icp_T6": {
+    "mean": 46.17991828864402,
+    "sd": 5.217372143658662,
+    "median": 46.61447352690838,
+    "least": 33.86309128369235,
+    "most": 60.77626534289809,
+    "p5": 37.66855424456583,
+    "p95": 54.05100833517925
+   },
+   "dcp_T6": {
+    "mean": 76.36432913877778,
+    "sd": 3.706650579630245,
+    "median": 76.35132188979361,
+    "least": 67.93859209943264,
+    "most": 85.1975130090403,
+    "p5": 70.25264540943704,
+    "p95": 82.51731848338159
+   },
+   "svp_T7": {
+    "mean": 11.732248924235558,
+    "sd": 2.413537047802023,
+    "median": 11.484368513275825,
+    "least": 8.051617922242341,
+    "most": 18.253760265314288,
+    "p5": 8.648370947504924,
+    "p95": 15.820032029525182
+   },
+   "icp_T7": {
+    "mean": 46.15368759782703,
+    "sd": 4.658022443951624,
+    "median": 45.70087887745687,
+    "least": 34.29654194820319,
+    "most": 59.18105786348097,
+    "p5": 38.355438521760426,
+    "p95": 53.69005613948395
+   },
+   "dcp_T7": {
+    "mean": 71.85657297185111,
+    "sd": 3.3725811658328033,
+    "median": 71.95867790438567,
+    "least": 63.02899118109281,
+    "most": 79.93154889047503,
+    "p5": 66.62169454287422,
+    "p95": 77.22144066247365
+   },
+   "svp_T8": {
+    "mean": 11.494380469019719,
+    "sd": 2.3705160036251924,
+    "median": 11.093518109454092,
+    "least": 7.690680532518595,
+    "most": 18.47222517595332,
+    "p5": 8.285696697645799,
+    "p95": 15.78783892123538
+   },
+   "icp_T8": {
+    "mean": 45.97261515665356,
+    "sd": 5.323814396846157,
+    "median": 45.95139165806046,
+    "least": 33.335340967565976,
+    "most": 59.16504331731888,
+    "p5": 37.24304653789844,
+    "p95": 54.05056076083379
+   },
+   "dcp_T8": {
+    "mean": 64.92447180158345,
+    "sd": 3.272109947362937,
+    "median": 64.75625747098502,
+    "least": 57.56021920454713,
+    "most": 75.41105280966295,
+    "p5": 59.62032158520683,
+    "p95": 70.1211974835211
+   },
+   "nearest_rpc_to_fovea_mm": {
+    "mean": 0.9139545454545455,
+    "sd": 0.09268371303069932,
+    "median": 0.8999999999999999,
+    "least": 0.71,
+    "most": 1.2,
+    "p5": 0.77,
+    "p95": 1.09
+   },
+   "nfl_2mm_nasal_um": {
+    "mean": 41.605488623115576,
+    "sd": 5.254905589631565,
+    "median": 41.60828288527853,
+    "least": 29.06072941219957,
+    "most": 58.510916060527826,
+    "p5": 33.499369491748524,
+    "p95": 50.58254972221582
+   },
+   "rpc_reach_temporal_of_disc_edge_mm": {
+    "mean": 8.10682403419229,
+    "sd": 0.30049566251382037,
+    "median": 8.096485509433677,
+    "least": 7.455091420834801,
+    "most": 8.778471803442542,
+    "p5": 7.588005356521036,
+    "p95": 8.636195573808427
+   },
+   "engine_zone_area_mm2": {
+    "mean": 0.5817256170359718,
+    "sd": 0.13608555870257083,
+    "median": 0.5745677124460258,
+    "least": 0.34366267896989255,
+    "most": 0.9059061622055583,
+    "p5": 0.3955605780411928,
+    "p95": 0.8793213981690235
+   },
+   "trait_zone_ratio": {
+    "mean": 0.6928580513583402,
+    "sd": 0.0941517883820684,
+    "median": 0.683945304954102,
+    "least": 0.5213881946320708,
+    "most": 0.8947057198508079,
+    "p5": 0.5450261206357081,
+    "p95": 0.8710872847201706
+   },
+   "trait_edge_inner_um": {
+    "mean": 66.26461458487991,
+    "sd": 9.149806368312959,
+    "median": 66.72898118967096,
+    "least": 49.0,
+    "most": 85.0,
+    "p5": 49.69331483693123,
+    "p95": 81.83579184140244
+   },
+   "trait_inner_factor": {
+    "mean": 1.0003909430752986,
+    "sd": 0.04612880079866435,
+    "median": 0.9972372324810862,
+    "least": 0.9048374180359595,
+    "most": 1.1051709180756477,
+    "p5": 0.9245107945543404,
+    "p95": 1.0773217399782349
+   },
+   "trait_outer_centre_um": {
+    "mean": 228.2668437399943,
+    "sd": 16.771600968468245,
+    "median": 228.32290442700344,
+    "least": 194.0,
+    "most": 262.0,
+    "p5": 200.8215170578699,
+    "p95": 260.146387512118
+   },
+   "trait_nfl_factor": {
+    "mean": 1.0140270302609877,
+    "sd": 0.09996589487327683,
+    "median": 1.0071597367873837,
+    "least": 0.8187307530779818,
+    "most": 1.2214027581601699,
+    "p5": 0.8485955521121719,
+    "p95": 1.1974407999406238
+   },
+   "trait_pit_power": {
+    "mean": 1.8339616267345413,
+    "sd": 0.21547239636459,
+    "median": 1.8291736582897755,
+    "least": 1.415930149919796,
+    "most": 2.2882484705785284,
+    "p5": 1.4801563254634829,
+    "p95": 2.2535506251688466
+   },
+   "trait_outline_lobes": {
+    "mean": 1.0909574538848485,
+    "sd": 0.48449218534567146,
+    "median": 1.0196186874663138,
+    "least": 0.4065696597405991,
+    "most": 2.45960311115695,
+    "p5": 0.5052444028548916,
+    "p95": 2.0701167953052346
+   },
+   "area_against_central_subfield_um": {
+    "r": -0.625964942163242,
+    "slope": -0.004211207954983528
+   },
+   "area_against_central_subfield_inner_um": {
+    "r": -0.8352940230557677,
+    "slope": -0.004270749969300984
+   },
+   "area_against_pit_depth_um": {
+    "r": -0.24181260308165478,
+    "slope": -0.001197754870210748
+   },
+   "area_against_pit_diameter_mm": {
+    "r": 0.6115433364651726,
+    "slope": 0.2331454649853161
+   },
+   "long_axis_within_15_deg_of_horizontal_or_vertical": 0.45454545454545453,
+   "long_axis_iqr_deg": 39.458900606461114,
+   "eyes": 220,
+   "zones_that_touch_the_border_of_the_canvas": 0
+  },
+  "capillary_free_zone_per_eye": {
+   "2001": {
+    "arteries_30um_and_more": {
+     "sides": 1659,
+     "mean_um": 34.8447988334641,
+     "sd_um": 36.52382276542921,
+     "median_um": 30.044152076840845,
+     "mean_caliber_um": 46.07449264168401
+    },
+    "arteries_15_to_30um": {
+     "sides": 2411,
+     "mean_um": 29.88059678451556,
+     "sd_um": 38.21450996971666,
+     "median_um": 22.903676259520083,
+     "mean_caliber_um": 21.24570268577954
+    },
+    "veins_30um_and_more": {
+     "sides": 1894,
+     "mean_um": -0.51046640674106,
+     "sd_um": 38.092218724393014,
+     "median_um": -10.978564193019903,
+     "mean_caliber_um": 53.679745949237734
+    },
+    "trait_um": 25.472161749354296
+   },
+   "1": {
+    "arteries_30um_and_more": {
+     "sides": 506,
+     "mean_um": 54.324458267014656,
+     "sd_um": 43.99454138390751,
+     "median_um": 43.859925896290065,
+     "mean_caliber_um": 36.30384360229776
+    },
+    "arteries_15_to_30um": {
+     "sides": 1419,
+     "mean_um": 40.71823500254159,
+     "sd_um": 40.8164165643282,
+     "median_um": 33.54970410784462,
+     "mean_caliber_um": 21.587924381124306
+    },
+    "veins_30um_and_more": {
+     "sides": 681,
+     "mean_um": 2.2637251812870063,
+     "sd_um": 31.115614048638573,
+     "median_um": -9.882270925666106,
+     "mean_caliber_um": 37.99243426842575
+    },
+    "trait_um": 42.236963106239834
+   },
+   "2": {
+    "arteries_30um_and_more": {
+     "sides": 491,
+     "mean_um": 36.92471013014925,
+     "sd_um": 30.183443988732094,
+     "median_um": 33.32957328160179,
+     "mean_caliber_um": 36.082112595252106
+    },
+    "arteries_15_to_30um": {
+     "sides": 1491,
+     "mean_um": 33.29192083404342,
+     "sd_um": 38.03947618040008,
+     "median_um": 27.088904713920535,
+     "mean_caliber_um": 21.913755187338204
+    },
+    "veins_30um_and_more": {
+     "sides": 564,
+     "mean_um": 0.21549819718957275,
+     "sd_um": 26.768632482616106,
+     "median_um": -10.541158605176921,
+     "mean_caliber_um": 39.8591979050471
+    },
+    "trait_um": 29.746432912997086
+   },
+   "3": {
+    "arteries_30um_and_more": {
+     "sides": 484,
+     "mean_um": 58.70307844364768,
+     "sd_um": 38.62504354952857,
+     "median_um": 51.15139576014961,
+     "mean_caliber_um": 37.25786001790857
+    },
+    "arteries_15_to_30um": {
+     "sides": 1282,
+     "mean_um": 45.55748530854624,
+     "sd_um": 39.01882003326916,
+     "median_um": 40.73008821839286,
+     "mean_caliber_um": 21.252354393071695
+    },
+    "veins_30um_and_more": {
+     "sides": 469,
+     "mean_um": 2.6584663035984737,
+     "sd_um": 29.39216222106709,
+     "median_um": -9.746607805103132,
+     "mean_caliber_um": 36.55518296348386
+    },
+    "trait_um": 48.743580472009995
+   },
+   "4": {
+    "arteries_30um_and_more": {
+     "sides": 426,
+     "mean_um": 50.51612481576451,
+     "sd_um": 40.9214830525119,
+     "median_um": 44.726981791700986,
+     "mean_caliber_um": 38.11316388559201
+    },
+    "arteries_15_to_30um": {
+     "sides": 1351,
+     "mean_um": 35.72140063450046,
+     "sd_um": 36.10910795401958,
+     "median_um": 30.141554934746672,
+     "mean_caliber_um": 21.801361160889506
+    },
+    "veins_30um_and_more": {
+     "sides": 678,
+     "mean_um": -0.40831825753403833,
+     "sd_um": 26.506617994373855,
+     "median_um": -11.359422973335626,
+     "mean_caliber_um": 39.59561862153901
+    },
+    "trait_um": 35.8265799843734
+   },
+   "57": {
+    "arteries_30um_and_more": {
+     "sides": 277,
+     "mean_um": 44.7200882336363,
+     "sd_um": 33.19202815326847,
+     "median_um": 41.43005683802022,
+     "mean_caliber_um": 33.37673803246382
+    },
+    "arteries_15_to_30um": {
+     "sides": 1247,
+     "mean_um": 35.55215406592793,
+     "sd_um": 30.517350564157656,
+     "median_um": 33.09401515878988,
+     "mean_caliber_um": 21.51495937856076
+    },
+    "veins_30um_and_more": {
+     "sides": 423,
+     "mean_um": -0.01362493543334066,
+     "sd_um": 25.237075177257704,
+     "median_um": -9.889058433909986,
+     "mean_caliber_um": 35.62843456775942
+    },
+    "trait_um": 41.01141394385749
+   },
+   "5": {
+    "arteries_30um_and_more": {
+     "sides": 572,
+     "mean_um": 41.01784752516597,
+     "sd_um": 33.00226451403401,
+     "median_um": 34.78389011671934,
+     "mean_caliber_um": 37.03885735152821
+    },
+    "arteries_15_to_30um": {
+     "sides": 1315,
+     "mean_um": 31.712550363171967,
+     "sd_um": 34.23481355383186,
+     "median_um": 26.44604569327324,
+     "mean_caliber_um": 21.532488792600763
+    },
+    "veins_30um_and_more": {
+     "sides": 397,
+     "mean_um": -3.572660728848343,
+     "sd_um": 21.41626743838986,
+     "median_um": -10.809756078928512,
+     "mean_caliber_um": 36.067855315572
+    },
+    "trait_um": 33.17676118137752
+   },
+   "6": {
+    "arteries_30um_and_more": {
+     "sides": 445,
+     "mean_um": 55.27652755036243,
+     "sd_um": 47.43193750675736,
+     "median_um": 43.43153250471644,
+     "mean_caliber_um": 37.34879411554335
+    },
+    "arteries_15_to_30um": {
+     "sides": 1506,
+     "mean_um": 38.19453880591213,
+     "sd_um": 36.12729459424161,
+     "median_um": 32.791420887578276,
+     "mean_caliber_um": 22.36507456767269
+    },
+    "veins_30um_and_more": {
+     "sides": 495,
+     "mean_um": 1.0689026966948905,
+     "sd_um": 29.99112761915401,
+     "median_um": -9.784603608977635,
+     "mean_caliber_um": 35.649112894297026
+    },
+    "trait_um": 40.313094877031276
+   }
+  },
+  "flow_per_eye": {
+   "2001": {
+    "nerve fibre layer": {
+     "speed_mean_mm_s": 0.09900574365965382,
+     "speed_cv": 1.3220659692865453,
+     "speed_median_mm_s": 0.07048771310642189,
+     "flow_mean_pl_s": 3.545974268488112,
+     "flow_median_pl_s": 2.1095400106916458,
+     "share_slower_than_0p1_mm_s": 0.6628961494184665,
+     "share_without_flow": 0.12205597005243993,
+     "pressure_mmhg": [
+      23.919164042292945,
+      26.902227453015627,
+      30.318867986584728
+     ]
+    },
+    "superficial": {
+     "speed_mean_mm_s": 0.28013453196028365,
+     "speed_cv": 0.9290125368817898,
+     "speed_median_mm_s": 0.21024420541734087,
+     "flow_mean_pl_s": 10.238238984117785,
+     "flow_median_pl_s": 6.944151241177437,
+     "share_slower_than_0p1_mm_s": 0.267383658730695,
+     "share_without_flow": 0.052137792959432334,
+     "pressure_mmhg": [
+      23.356456303427322,
+      26.82910692771459,
+      32.04100264026624
+     ]
+    },
+    "intermediate": {
+     "speed_mean_mm_s": 0.27955057947976647,
+     "speed_cv": 0.9641655490791906,
+     "speed_median_mm_s": 0.20919202720428418,
+     "flow_mean_pl_s": 10.294450693864315,
+     "flow_median_pl_s": 6.886734898684382,
+     "share_slower_than_0p1_mm_s": 0.26465410001389067,
+     "share_without_flow": 0.03956106798454298,
+     "pressure_mmhg": [
+      23.975106932291048,
+      27.036864409729827,
+      30.978538709112286
+     ]
+    },
+    "deep": {
+     "speed_mean_mm_s": 0.22884558369890778,
+     "speed_cv": 0.8998925261507479,
+     "speed_median_mm_s": 0.17466874141990835,
+     "flow_mean_pl_s": 8.356908478499872,
+     "flow_median_pl_s": 6.140170991733366,
+     "share_slower_than_0p1_mm_s": 0.3141449466225141,
+     "share_without_flow": 0.05279315760762785,
+     "pressure_mmhg": [
+      23.1321879444648,
+      26.478315340794147,
+      30.164632944628334
+     ]
+    },
+    "all_capillaries": {
+     "speed_mean_mm_s": 0.25423194366277785,
+     "speed_cv": 0.9734122498773625,
+     "speed_median_mm_s": 0.18282605737465205,
+     "flow_mean_pl_s": 9.308838347424572,
+     "flow_median_pl_s": 6.202000694289768,
+     "share_slower_than_0p1_mm_s": 0.3049673845347334,
+     "share_without_flow": 0.05299265418584289
+    },
+    "speed_deep_over_superficial_and_intermediate": 0.8177036798741901,
+    "inflow_nl_s_per_mm2": 3.861906660907311,
+    "feeding_sprouts_per_mm2": 20.28992841756327,
+    "flow_weighted_path_mm": {
+     "capillaries_below_8um": 0.11537112328800124,
+     "bed_vessels_of_8um_and_more": 0.20263893424346963,
+     "feeding_and_terminal_arterioles": 0.0875058565788722,
+     "venules_of_the_beds": 0.054216323110432965,
+     "total": 0.459732237220776
+    },
+    "capillary_blood_volume_mm3_per_mm2": 0.0016825598663055235,
+    "capillary_transit_s": 0.4356811321561628,
+    "collecting_venule_flow_pl_s_median": 251.4362093360314,
+    "tree_pressure_arteries_mmhg": [
+     49.08609233007775,
+     52.70396201099693,
+     56.489517587630836
+    ],
+    "tree_pressure_veins_mmhg": [
+     21.532309829576675,
+     22.562441184754917,
+     25.862295553445872
+    ],
+    "bed_minus_arteriole_pressure_at_feeding_points_mmhg": [
+     -28.34523758670739,
+     -22.407370838252234,
+     -16.38345726615466
+    ],
+    "share_of_feeding_points_where_the_bed_is_above_its_arteriole": 0.0
+   },
+   "1": {
+    "nerve fibre layer": {
+     "speed_mean_mm_s": 0.13276403570256293,
+     "speed_cv": 1.003590034716295,
+     "speed_median_mm_s": 0.09329775063747714,
+     "flow_mean_pl_s": 4.107729842684871,
+     "flow_median_pl_s": 2.489359901521637,
+     "share_slower_than_0p1_mm_s": 0.5285366009928505,
+     "share_without_flow": 0.12704722047208772,
+     "pressure_mmhg": [
+      22.684968446400894,
+      27.521094431526528,
+      41.60820507198975
+     ]
+    },
+    "superficial": {
+     "speed_mean_mm_s": 0.29027983841160104,
+     "speed_cv": 1.0795703034259028,
+     "speed_median_mm_s": 0.19097448170814776,
+     "flow_mean_pl_s": 9.383770906571176,
+     "flow_median_pl_s": 5.45677928541097,
+     "share_slower_than_0p1_mm_s": 0.29451082660002764,
+     "share_without_flow": 0.05827212298421189,
+     "pressure_mmhg": [
+      23.289574622147185,
+      29.22550631069015,
+      37.91885662322294
+     ]
+    },
+    "intermediate": {
+     "speed_mean_mm_s": 0.2715628836084849,
+     "speed_cv": 0.9512789503594171,
+     "speed_median_mm_s": 0.19664037854431035,
+     "flow_mean_pl_s": 8.54892707406183,
+     "flow_median_pl_s": 5.622163783939813,
+     "share_slower_than_0p1_mm_s": 0.28751944798754214,
+     "share_without_flow": 0.05469067704828104,
+     "pressure_mmhg": [
+      24.148294913569814,
+      29.627573919539266,
+      36.18761859839039
+     ]
+    },
+    "deep": {
+     "speed_mean_mm_s": 0.24911316488671675,
+     "speed_cv": 1.0372281599752222,
+     "speed_median_mm_s": 0.1653647360391071,
+     "flow_mean_pl_s": 7.9792609822522085,
+     "flow_median_pl_s": 4.87788309853733,
+     "share_slower_than_0p1_mm_s": 0.33077962166598746,
+     "share_without_flow": 0.0712666869573143,
+     "pressure_mmhg": [
+      23.45364251044839,
+      28.93350240826957,
+      34.84523131100197
+     ]
+    },
+    "all_capillaries": {
+     "speed_mean_mm_s": 0.2652856594133501,
+     "speed_cv": 1.0436373839472888,
+     "speed_median_mm_s": 0.17711929644584679,
+     "flow_mean_pl_s": 8.472422072212229,
+     "flow_median_pl_s": 5.111203539788269,
+     "share_slower_than_0p1_mm_s": 0.31355518670162225,
+     "share_without_flow": 0.0640196994326398
+    },
+    "speed_deep_over_superficial_and_intermediate": 0.8854338287364185,
+    "inflow_nl_s_per_mm2": 3.0382382337345546,
+    "feeding_sprouts_per_mm2": 21.220659078919383,
+    "flow_weighted_path_mm": {
+     "capillaries_below_8um": 0.18146028036116862,
+     "bed_vessels_of_8um_and_more": 0.13644450561702182,
+     "feeding_and_terminal_arterioles": 0.09371858902535607,
+     "venules_of_the_beds": 0.05434734131615753,
+     "total": 0.46597071631970405
+    },
+    "capillary_blood_volume_mm3_per_mm2": 0.0019887613389984243,
+    "capillary_transit_s": 0.6545771549171344,
+    "collecting_venule_flow_pl_s_median": 264.1704669106604,
+    "tree_pressure_arteries_mmhg": [
+     50.22895776653533,
+     53.914766702148206,
+     56.87654651139707
+    ],
+    "tree_pressure_veins_mmhg": [
+     21.18651362957914,
+     23.319977676368932,
+     26.570361533011276
+    ],
+    "bed_minus_arteriole_pressure_at_feeding_points_mmhg": [
+     -28.70360498725031,
+     -19.987715438016657,
+     -7.912043583013482
+    ],
+    "share_of_feeding_points_where_the_bed_is_above_its_arteriole": 0.008771929824561403
+   },
+   "2": {
+    "nerve fibre layer": {
+     "speed_mean_mm_s": 0.10982960717838405,
+     "speed_cv": 0.7896448602596616,
+     "speed_median_mm_s": 0.08689762221581751,
+     "flow_mean_pl_s": 3.543445292028727,
+     "flow_median_pl_s": 2.1877373513872804,
+     "share_slower_than_0p1_mm_s": 0.6028856665757026,
+     "share_without_flow": 0.07787333140342505,
+     "pressure_mmhg": [
+      22.994268745349377,
+      26.711514331879236,
+      32.207196475463135
+     ]
+    },
+    "superficial": {
+     "speed_mean_mm_s": 0.30187668601812734,
+     "speed_cv": 0.983727744218441,
+     "speed_median_mm_s": 0.21514563843410828,
+     "flow_mean_pl_s": 10.330648565553165,
+     "flow_median_pl_s": 6.554645291203219,
+     "share_slower_than_0p1_mm_s": 0.2691735376001239,
+     "share_without_flow": 0.057484399611526016,
+     "pressure_mmhg": [
+      23.815385169794048,
+      28.748132239456442,
+      34.60669230133334
+     ]
+    },
+    "intermediate": {
+     "speed_mean_mm_s": 0.2741826749440266,
+     "speed_cv": 0.9091186591281882,
+     "speed_median_mm_s": 0.202087831786772,
+     "flow_mean_pl_s": 9.265367877929245,
+     "flow_median_pl_s": 6.56402241427358,
+     "share_slower_than_0p1_mm_s": 0.2564734064305234,
+     "share_without_flow": 0.04227315259801415,
+     "pressure_mmhg": [
+      24.205423660952853,
+      28.663112386603693,
+      33.85938341005908
+     ]
+    },
+    "deep": {
+     "speed_mean_mm_s": 0.22767950649459195,
+     "speed_cv": 0.9777266614273266,
+     "speed_median_mm_s": 0.16091939348980944,
+     "flow_mean_pl_s": 7.790509488707301,
+     "flow_median_pl_s": 4.788234348737116,
+     "share_slower_than_0p1_mm_s": 0.34552047896634847,
+     "share_without_flow": 0.06346647768966575,
+     "pressure_mmhg": [
+      23.512112493744105,
+      28.06166022886244,
+      32.446588488447176
+     ]
+    },
+    "all_capillaries": {
+     "speed_mean_mm_s": 0.26811757342440484,
+     "speed_cv": 0.9758540279999808,
+     "speed_median_mm_s": 0.19107127548391953,
+     "flow_mean_pl_s": 9.132041842999998,
+     "flow_median_pl_s": 5.919684789795362,
+     "share_slower_than_0p1_mm_s": 0.29273980500783187,
+     "share_without_flow": 0.05450081628491414
+    },
+    "speed_deep_over_superficial_and_intermediate": 0.7886338258161647,
+    "inflow_nl_s_per_mm2": 3.205058267314738,
+    "feeding_sprouts_per_mm2": 22.709828137089165,
+    "flow_weighted_path_mm": {
+     "capillaries_below_8um": 0.16984938250507428,
+     "bed_vessels_of_8um_and_more": 0.13707964614666335,
+     "feeding_and_terminal_arterioles": 0.0889622463774477,
+     "venules_of_the_beds": 0.05333839802213449,
+     "total": 0.44922967305131983
+    },
+    "capillary_blood_volume_mm3_per_mm2": 0.001954425573567212,
+    "capillary_transit_s": 0.6097940850244413,
+    "collecting_venule_flow_pl_s_median": 219.24637411311903,
+    "tree_pressure_arteries_mmhg": [
+     49.01365397093851,
+     54.12742970681157,
+     56.651234037573154
+    ],
+    "tree_pressure_veins_mmhg": [
+     21.468614518434677,
+     23.15157174740668,
+     27.601361600264678
+    ],
+    "bed_minus_arteriole_pressure_at_feeding_points_mmhg": [
+     -27.847991430147317,
+     -20.791421388750827,
+     -13.448673420350989
+    ],
+    "share_of_feeding_points_where_the_bed_is_above_its_arteriole": 0.0
+   },
+   "3": {
+    "nerve fibre layer": {
+     "speed_mean_mm_s": 0.14023036680023473,
+     "speed_cv": 0.8411464092620939,
+     "speed_median_mm_s": 0.11402503717831193,
+     "flow_mean_pl_s": 4.22193309083806,
+     "flow_median_pl_s": 3.089874931202566,
+     "share_slower_than_0p1_mm_s": 0.4750211878400873,
+     "share_without_flow": 0.0929118489455308,
+     "pressure_mmhg": [
+      24.874105296314916,
+      29.86267582533128,
+      43.481383270608234
+     ]
+    },
+    "superficial": {
+     "speed_mean_mm_s": 0.33656838428860164,
+     "speed_cv": 0.9631186035564157,
+     "speed_median_mm_s": 0.24198305270172418,
+     "flow_mean_pl_s": 10.953168773221389,
+     "flow_median_pl_s": 6.9458749827774735,
+     "share_slower_than_0p1_mm_s": 0.23420663375139147,
+     "share_without_flow": 0.05606484720171122,
+     "pressure_mmhg": [
+      25.272271544929286,
+      30.921167088378752,
+      42.93595029464803
+     ]
+    },
+    "intermediate": {
+     "speed_mean_mm_s": 0.27848107077948686,
+     "speed_cv": 0.9408382451465639,
+     "speed_median_mm_s": 0.21239814409899319,
+     "flow_mean_pl_s": 8.832407526258017,
+     "flow_median_pl_s": 5.978495550956492,
+     "share_slower_than_0p1_mm_s": 0.2620078649013488,
+     "share_without_flow": 0.04467425064822836,
+     "pressure_mmhg": [
+      26.42680954729746,
+      31.249506344871804,
+      40.28225518921011
+     ]
+    },
+    "deep": {
+     "speed_mean_mm_s": 0.25949289623524935,
+     "speed_cv": 0.9830508660393104,
+     "speed_median_mm_s": 0.1831071630196439,
+     "flow_mean_pl_s": 8.16460971078273,
+     "flow_median_pl_s": 5.128871713044228,
+     "share_slower_than_0p1_mm_s": 0.3137881265034247,
+     "share_without_flow": 0.059377266395239235,
+     "pressure_mmhg": [
+      26.003850364774394,
+      31.011382008627542,
+      39.78247570382133
+     ]
+    },
+    "all_capillaries": {
+     "speed_mean_mm_s": 0.2892321724327322,
+     "speed_cv": 0.9803521815747223,
+     "speed_median_mm_s": 0.21044063681500857,
+     "flow_mean_pl_s": 9.244840040269704,
+     "flow_median_pl_s": 5.951224831822059,
+     "share_slower_than_0p1_mm_s": 0.2732681881519586,
+     "share_without_flow": 0.054210290914430186
+    },
+    "speed_deep_over_superficial_and_intermediate": 0.8429105165849242,
+    "inflow_nl_s_per_mm2": 2.7529201972514596,
+    "feeding_sprouts_per_mm2": 24.757435592072614,
+    "flow_weighted_path_mm": {
+     "capillaries_below_8um": 0.20369338445962862,
+     "bed_vessels_of_8um_and_more": 0.11403692281080827,
+     "feeding_and_terminal_arterioles": 0.08274805719565023,
+     "venules_of_the_beds": 0.04757725330782246,
+     "total": 0.44805561777390956
+    },
+    "capillary_blood_volume_mm3_per_mm2": 0.0018515764795849288,
+    "capillary_transit_s": 0.6725863253985929,
+    "collecting_venule_flow_pl_s_median": 348.44691569464845,
+    "tree_pressure_arteries_mmhg": [
+     46.01409539375334,
+     52.732453369126404,
+     55.8656196813978
+    ],
+    "tree_pressure_veins_mmhg": [
+     22.302073551045922,
+     24.931012350915356,
+     27.7072048560314
+    ],
+    "bed_minus_arteriole_pressure_at_feeding_points_mmhg": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "share_of_feeding_points_where_the_bed_is_above_its_arteriole": 0.022556390977443608
+   },
+   "4": {
+    "nerve fibre layer": {
+     "speed_mean_mm_s": 0.13336823698466613,
+     "speed_cv": 0.9069039713475261,
+     "speed_median_mm_s": 0.09653519235578627,
+     "flow_mean_pl_s": 4.164940036375404,
+     "flow_median_pl_s": 3.050395100234409,
+     "share_slower_than_0p1_mm_s": 0.5122408855646977,
+     "share_without_flow": 0.09606418507888352,
+     "pressure_mmhg": [
+      23.696411720240274,
+      28.77083227484256,
+      33.93923574179446
+     ]
+    },
+    "superficial": {
+     "speed_mean_mm_s": 0.30753646944088137,
+     "speed_cv": 0.9861311697044408,
+     "speed_median_mm_s": 0.21740104088132622,
+     "flow_mean_pl_s": 10.107134000234147,
+     "flow_median_pl_s": 6.368627463534894,
+     "share_slower_than_0p1_mm_s": 0.26123375377062874,
+     "share_without_flow": 0.0511170381167783,
+     "pressure_mmhg": [
+      23.981889953538904,
+      28.597922883275686,
+      35.60933830405493
+     ]
+    },
+    "intermediate": {
+     "speed_mean_mm_s": 0.2723662603513989,
+     "speed_cv": 0.9311258677880146,
+     "speed_median_mm_s": 0.21179168227995201,
+     "flow_mean_pl_s": 8.892243023112846,
+     "flow_median_pl_s": 6.209308746525285,
+     "share_slower_than_0p1_mm_s": 0.2605584080796111,
+     "share_without_flow": 0.04569371035838028,
+     "pressure_mmhg": [
+      24.29670061822869,
+      28.80164913810205,
+      34.487614247693784
+     ]
+    },
+    "deep": {
+     "speed_mean_mm_s": 0.22773650135434403,
+     "speed_cv": 0.9468921810168589,
+     "speed_median_mm_s": 0.16581341085081183,
+     "flow_mean_pl_s": 7.322620859271347,
+     "flow_median_pl_s": 4.808962668335428,
+     "share_slower_than_0p1_mm_s": 0.3473026599857166,
+     "share_without_flow": 0.0776754800784755,
+     "pressure_mmhg": [
+      23.839787618354247,
+      28.733395700757477,
+      34.05158233350499
+     ]
+    },
+    "all_capillaries": {
+     "speed_mean_mm_s": 0.2587342547885327,
+     "speed_cv": 0.9981024881172605,
+     "speed_median_mm_s": 0.18572528756395806,
+     "flow_mean_pl_s": 8.421554970870204,
+     "flow_median_pl_s": 5.4388317212833615,
+     "share_slower_than_0p1_mm_s": 0.308322954893968,
+     "share_without_flow": 0.06079334866218293
+    },
+    "speed_deep_over_superficial_and_intermediate": 0.7833899040117721,
+    "inflow_nl_s_per_mm2": 3.2280767231032885,
+    "feeding_sprouts_per_mm2": 24.198997195258947,
+    "flow_weighted_path_mm": {
+     "capillaries_below_8um": 0.18091416796731957,
+     "bed_vessels_of_8um_and_more": 0.10293066643483502,
+     "feeding_and_terminal_arterioles": 0.08876355087179566,
+     "venules_of_the_beds": 0.04252861639622522,
+     "total": 0.4151370016701755
+    },
+    "capillary_blood_volume_mm3_per_mm2": 0.002165876045041601,
+    "capillary_transit_s": 0.670949370422476,
+    "collecting_venule_flow_pl_s_median": 225.57050563054727,
+    "tree_pressure_arteries_mmhg": [
+     44.60632182741102,
+     49.778433379981294,
+     55.28898892361834
+    ],
+    "tree_pressure_veins_mmhg": [
+     20.822562448765066,
+     22.985746134715136,
+     26.079104012183752
+    ],
+    "bed_minus_arteriole_pressure_at_feeding_points_mmhg": [
+     -26.63470075414411,
+     -16.013693687199982,
+     -6.637091760770527
+    ],
+    "share_of_feeding_points_where_the_bed_is_above_its_arteriole": 0.0
+   },
+   "57": {
+    "nerve fibre layer": {
+     "speed_mean_mm_s": 0.12738151240589812,
+     "speed_cv": 1.0401684037239998,
+     "speed_median_mm_s": 0.0732219951830988,
+     "flow_mean_pl_s": 3.49303489831596,
+     "flow_median_pl_s": 1.7694131631406054,
+     "share_slower_than_0p1_mm_s": 0.6043408495370406,
+     "share_without_flow": 0.11502762553325734,
+     "pressure_mmhg": [
+      29.124161781913667,
+      34.72801634263503,
+      43.999417728932066
+     ]
+    },
+    "superficial": {
+     "speed_mean_mm_s": 0.34159076079184414,
+     "speed_cv": 1.086538845919806,
+     "speed_median_mm_s": 0.22338623226778526,
+     "flow_mean_pl_s": 10.267370274671046,
+     "flow_median_pl_s": 5.745317119682373,
+     "share_slower_than_0p1_mm_s": 0.2521530026088145,
+     "share_without_flow": 0.05474631860977001,
+     "pressure_mmhg": [
+      29.240360881611572,
+      36.57101243507901,
+      46.47501455336301
+     ]
+    },
+    "intermediate": {
+     "speed_mean_mm_s": 0.30136452320755214,
+     "speed_cv": 0.9087350259085073,
+     "speed_median_mm_s": 0.23151162594323743,
+     "flow_mean_pl_s": 8.863613389557012,
+     "flow_median_pl_s": 6.108198036519838,
+     "share_slower_than_0p1_mm_s": 0.2344061863127763,
+     "share_without_flow": 0.0576633932818764,
+     "pressure_mmhg": [
+      30.246111699362068,
+      36.98594004846795,
+      45.877710875793476
+     ]
+    },
+    "deep": {
+     "speed_mean_mm_s": 0.2831098968993609,
+     "speed_cv": 0.9789778499284406,
+     "speed_median_mm_s": 0.19753463839314245,
+     "flow_mean_pl_s": 8.430860425631893,
+     "flow_median_pl_s": 5.000957510089265,
+     "share_slower_than_0p1_mm_s": 0.2682519930316509,
+     "share_without_flow": 0.05705182216564319,
+     "pressure_mmhg": [
+      29.369449992358447,
+      36.517379538089344,
+      45.57599369985632
+     ]
+    },
+    "all_capillaries": {
+     "speed_mean_mm_s": 0.30172050332176786,
+     "speed_cv": 1.0328726336208298,
+     "speed_median_mm_s": 0.2097697990499515,
+     "flow_mean_pl_s": 8.967540080666973,
+     "flow_median_pl_s": 5.32428654313432,
+     "share_slower_than_0p1_mm_s": 0.2691511740949667,
+     "share_without_flow": 0.059453978859324304
+    },
+    "speed_deep_over_superficial_and_intermediate": 0.8778708021465103,
+    "inflow_nl_s_per_mm2": 2.914543019909516,
+    "feeding_sprouts_per_mm2": 24.943581724343836,
+    "flow_weighted_path_mm": {
+     "capillaries_below_8um": 0.22372427226928573,
+     "bed_vessels_of_8um_and_more": 0.09456887925077419,
+     "feeding_and_terminal_arterioles": 0.09461486400735244,
+     "venules_of_the_beds": 0.05582514424613799,
+     "total": 0.4687331597735504
+    },
+    "capillary_blood_volume_mm3_per_mm2": 0.002006326222482959,
+    "capillary_transit_s": 0.6883844941651425,
+    "collecting_venule_flow_pl_s_median": 293.14545408467126,
+    "tree_pressure_arteries_mmhg": [
+     42.64262469841025,
+     46.9641785937362,
+     54.42026215972191
+    ],
+    "tree_pressure_veins_mmhg": [
+     25.145190433477023,
+     28.590384217056332,
+     33.671426718726394
+    ],
+    "bed_minus_arteriole_pressure_at_feeding_points_mmhg": [
+     -17.173923454153048,
+     -5.2042186815344635,
+     6.126602156620004
+    ],
+    "share_of_feeding_points_where_the_bed_is_above_its_arteriole": 0.23134328358208955
+   },
+   "5": {
+    "nerve fibre layer": {
+     "speed_mean_mm_s": 0.12448432294572954,
+     "speed_cv": 0.9701677145903127,
+     "speed_median_mm_s": 0.08992120775705113,
+     "flow_mean_pl_s": 3.8893540413680103,
+     "flow_median_pl_s": 2.5664599963254546,
+     "share_slower_than_0p1_mm_s": 0.5565156104655636,
+     "share_without_flow": 0.12614611722347138,
+     "pressure_mmhg": [
+      28.02819301077285,
+      31.93144151143976,
+      37.180763180159744
+     ]
+    },
+    "superficial": {
+     "speed_mean_mm_s": NaN,
+     "speed_cv": NaN,
+     "speed_median_mm_s": 0.20375413245126128,
+     "flow_mean_pl_s": NaN,
+     "flow_median_pl_s": 5.885734828682196,
+     "share_slower_than_0p1_mm_s": 0.2835574912139188,
+     "share_without_flow": 0.05308883786969756,
+     "pressure_mmhg": [
+      27.751498067323553,
+      33.00560127834446,
+      39.52780475890239
+     ]
+    },
+    "intermediate": {
+     "speed_mean_mm_s": 0.27877898124045325,
+     "speed_cv": 0.9589313206392512,
+     "speed_median_mm_s": 0.20297694526754212,
+     "flow_mean_pl_s": 8.985119857714384,
+     "flow_median_pl_s": 5.926160587548765,
+     "share_slower_than_0p1_mm_s": 0.2536397818476775,
+     "share_without_flow": 0.04652491392978222,
+     "pressure_mmhg": [
+      28.632581649091843,
+      33.01226508966996,
+      38.190525343625225
+     ]
+    },
+    "deep": {
+     "speed_mean_mm_s": 0.2265762642212739,
+     "speed_cv": 1.0186131903039635,
+     "speed_median_mm_s": 0.16479305837505254,
+     "flow_mean_pl_s": 7.312890528973114,
+     "flow_median_pl_s": 4.687187167926501,
+     "share_slower_than_0p1_mm_s": 0.3275396718660384,
+     "share_without_flow": 0.07138402612327684,
+     "pressure_mmhg": [
+      27.992312716349645,
+      32.51655679093098,
+      37.74739239243707
+     ]
+    },
+    "all_capillaries": {
+     "speed_mean_mm_s": NaN,
+     "speed_cv": NaN,
+     "speed_median_mm_s": 0.18459494934683088,
+     "flow_mean_pl_s": NaN,
+     "flow_median_pl_s": 5.2655628476155,
+     "share_slower_than_0p1_mm_s": 0.29723355148008634,
+     "share_without_flow": 0.05902584966295959
+    },
+    "speed_deep_over_superficial_and_intermediate": NaN,
+    "inflow_nl_s_per_mm2": 3.489292373470965,
+    "feeding_sprouts_per_mm2": 20.662220682105715,
+    "flow_weighted_path_mm": {
+     "capillaries_below_8um": NaN,
+     "bed_vessels_of_8um_and_more": 0.10080415357468973,
+     "feeding_and_terminal_arterioles": 0.08992038293690209,
+     "venules_of_the_beds": 0.0559747276290534,
+     "total": NaN
+    },
+    "capillary_blood_volume_mm3_per_mm2": 0.0024016802613954858,
+    "capillary_transit_s": 0.6883000919199042,
+    "collecting_venule_flow_pl_s_median": 312.88111990869686,
+    "tree_pressure_arteries_mmhg": [
+     40.90221447965581,
+     50.62331127421018,
+     56.455980266028746
+    ],
+    "tree_pressure_veins_mmhg": [
+     23.754621566061402,
+     26.998111747905547,
+     31.041982960154783
+    ],
+    "bed_minus_arteriole_pressure_at_feeding_points_mmhg": [
+     -22.05318945292304,
+     -12.826831372689242,
+     0.9478101310021181
+    ],
+    "share_of_feeding_points_where_the_bed_is_above_its_arteriole": 0.08108108108108109
+   },
+   "6": {
+    "nerve fibre layer": {
+     "speed_mean_mm_s": 0.09184701137446256,
+     "speed_cv": 0.8828795882932973,
+     "speed_median_mm_s": 0.07612037004963489,
+     "flow_mean_pl_s": 2.6656454545062482,
+     "flow_median_pl_s": 2.1804998544570764,
+     "share_slower_than_0p1_mm_s": 0.628951268038867,
+     "share_without_flow": 0.14594222496914122,
+     "pressure_mmhg": [
+      28.078831516628682,
+      30.857644372034574,
+      40.1333508225256
+     ]
+    },
+    "superficial": {
+     "speed_mean_mm_s": 0.3881095945587434,
+     "speed_cv": 0.9835455082947634,
+     "speed_median_mm_s": 0.27354918650148813,
+     "flow_mean_pl_s": 12.370327550429634,
+     "flow_median_pl_s": 7.715100165556056,
+     "share_slower_than_0p1_mm_s": 0.2315527180484634,
+     "share_without_flow": 0.06027805210250738,
+     "pressure_mmhg": [
+      28.01682339286949,
+      33.75155349616077,
+      47.18846979281686
+     ]
+    },
+    "intermediate": {
+     "speed_mean_mm_s": 0.3229547784316997,
+     "speed_cv": 0.9757768569856423,
+     "speed_median_mm_s": 0.2391399163478435,
+     "flow_mean_pl_s": 10.010187195278421,
+     "flow_median_pl_s": 6.532040105024157,
+     "share_slower_than_0p1_mm_s": 0.23743305791466882,
+     "share_without_flow": 0.04150607488345366,
+     "pressure_mmhg": [
+      26.95157679594854,
+      34.01169374881855,
+      46.36592351128985
+     ]
+    },
+    "deep": {
+     "speed_mean_mm_s": 0.245824012284828,
+     "speed_cv": 0.9784715215414532,
+     "speed_median_mm_s": 0.17645846934925635,
+     "flow_mean_pl_s": 7.409942629237233,
+     "flow_median_pl_s": 4.913820915166496,
+     "share_slower_than_0p1_mm_s": 0.3054930991338734,
+     "share_without_flow": 0.04996386740407303,
+     "pressure_mmhg": [
+      26.386265196164587,
+      33.973874332147176,
+      47.06714974514839
+     ]
+    },
+    "all_capillaries": {
+     "speed_mean_mm_s": 0.31362285106183957,
+     "speed_cv": 1.0343607216475015,
+     "speed_median_mm_s": 0.21459326435023268,
+     "flow_mean_pl_s": 9.773340343494691,
+     "flow_median_pl_s": 5.853734881117333,
+     "share_slower_than_0p1_mm_s": 0.2723494005914921,
+     "share_without_flow": 0.05523012229726751
+    },
+    "speed_deep_over_superficial_and_intermediate": 0.6893646509476191,
+    "inflow_nl_s_per_mm2": 3.6853502707850816,
+    "feeding_sprouts_per_mm2": 18.428467094851044,
+    "flow_weighted_path_mm": {
+     "capillaries_below_8um": 0.19239430144114608,
+     "bed_vessels_of_8um_and_more": 0.10509638449595753,
+     "feeding_and_terminal_arterioles": 0.08207336053650346,
+     "venules_of_the_beds": 0.046073535751778034,
+     "total": 0.4256375822253851
+    },
+    "capillary_blood_volume_mm3_per_mm2": 0.00216057449679352,
+    "capillary_transit_s": 0.5862602841095096,
+    "collecting_venule_flow_pl_s_median": 262.4900500120806,
+    "tree_pressure_arteries_mmhg": [
+     43.29986789819365,
+     49.514888076718904,
+     56.20033811598956
+    ],
+    "tree_pressure_veins_mmhg": [
+     23.388858230027484,
+     28.37082824181187,
+     33.18376320168665
+    ],
+    "bed_minus_arteriole_pressure_at_feeding_points_mmhg": [
+     -22.798693228171288,
+     -9.029345656089397,
+     7.519830842750732
+    ],
+    "share_of_feeding_points_where_the_bed_is_above_its_arteriole": 0.1414141414141414
+   }
+  },
+  "flow": {
+   "superficial_speed_mean_mm_s": {
+    "mean": 0.3208708950671547,
+    "sd": 0.03449765545550198,
+    "least": 0.28013453196028365,
+    "most": 0.3881095945587434,
+    "eyes": 7
+   },
+   "superficial_speed_cv": {
+    "mean": 1.0016635302859371,
+    "sd": 0.054678765912750865,
+    "least": 0.9290125368817898,
+    "most": 1.086538845919806,
+    "eyes": 7
+   },
+   "superficial_speed_median_mm_s": {
+    "mean": 0.22205474629539776,
+    "sd": 0.02387562710824451,
+    "least": 0.19097448170814776,
+    "most": 0.27354918650148813,
+    "eyes": 8
+   },
+   "superficial_flow_mean_pl_s": {
+    "mean": 10.521522722114048,
+    "sd": 0.8661796992400574,
+    "least": 9.383770906571176,
+    "most": 12.370327550429634,
+    "eyes": 7
+   },
+   "superficial_flow_median_pl_s": {
+    "mean": 6.452028797253078,
+    "sd": 0.6990668430460477,
+    "least": 5.45677928541097,
+    "most": 7.715100165556056,
+    "eyes": 8
+   },
+   "superficial_share_slower_than_0p1_mm_s": {
+    "mean": 0.26172145279050796,
+    "sd": 0.020611164040613413,
+    "least": 0.2315527180484634,
+    "most": 0.29451082660002764,
+    "eyes": 8
+   },
+   "superficial_share_without_flow": {
+    "mean": 0.055398676181954334,
+    "sd": 0.0029913571187370493,
+    "least": 0.0511170381167783,
+    "most": 0.06027805210250738,
+    "eyes": 8
+   },
+   "intermediate_speed_mean_mm_s": {
+    "mean": 0.2849052190053586,
+    "sd": 0.016868486337338295,
+    "least": 0.2715628836084849,
+    "most": 0.3229547784316997,
+    "eyes": 8
+   },
+   "intermediate_speed_cv": {
+    "mean": 0.9424963093793469,
+    "sd": 0.023211858749115615,
+    "least": 0.9087350259085073,
+    "most": 0.9757768569856423,
+    "eyes": 8
+   },
+   "intermediate_speed_median_mm_s": {
+    "mean": 0.21321731893411686,
+    "sd": 0.01382522547777139,
+    "least": 0.19664037854431035,
+    "most": 0.2391399163478435,
+    "eyes": 8
+   },
+   "intermediate_flow_mean_pl_s": {
+    "mean": 9.211539579722007,
+    "sd": 0.5777647923955576,
+    "least": 8.54892707406183,
+    "most": 10.294450693864315,
+    "eyes": 8
+   },
+   "intermediate_flow_median_pl_s": {
+    "mean": 6.228390515434039,
+    "sd": 0.38314174762503533,
+    "least": 5.622163783939813,
+    "most": 6.886734898684382,
+    "eyes": 8
+   },
+   "intermediate_share_slower_than_0p1_mm_s": {
+    "mean": 0.2570865316860048,
+    "sd": 0.015542751670308275,
+    "least": 0.2344061863127763,
+    "most": 0.28751944798754214,
+    "eyes": 8
+   },
+   "intermediate_share_without_flow": {
+    "mean": 0.04657340509156989,
+    "sd": 0.005985438815840804,
+    "least": 0.03956106798454298,
+    "most": 0.0576633932818764,
+    "eyes": 8
+   },
+   "deep_speed_mean_mm_s": {
+    "mean": 0.24354722825940908,
+    "sd": 0.01891278709493648,
+    "least": 0.2265762642212739,
+    "most": 0.2831098968993609,
+    "eyes": 8
+   },
+   "deep_speed_cv": {
+    "mean": 0.9776066195479154,
+    "sd": 0.039133436044264405,
+    "least": 0.8998925261507479,
+    "most": 1.0372281599752222,
+    "eyes": 8
+   },
+   "deep_speed_median_mm_s": {
+    "mean": 0.1735824513670915,
+    "sd": 0.01139832334509696,
+    "least": 0.16091939348980944,
+    "most": 0.19753463839314245,
+    "eyes": 8
+   },
+   "deep_flow_mean_pl_s": {
+    "mean": 7.845950387919463,
+    "sd": 0.42920223509245536,
+    "least": 7.312890528973114,
+    "most": 8.430860425631893,
+    "eyes": 8
+   },
+   "deep_flow_median_pl_s": {
+    "mean": 5.043261051696216,
+    "sd": 0.4334682471398007,
+    "least": 4.687187167926501,
+    "most": 6.140170991733366,
+    "eyes": 8
+   },
+   "deep_share_slower_than_0p1_mm_s": {
+    "mean": 0.31910257472194425,
+    "sd": 0.023781582756846435,
+    "least": 0.2682519930316509,
+    "most": 0.3473026599857166,
+    "eyes": 8
+   },
+   "deep_share_without_flow": {
+    "mean": 0.06287234805266445,
+    "sd": 0.009197230337844576,
+    "least": 0.04996386740407303,
+    "most": 0.0776754800784755,
+    "eyes": 8
+   },
+   "all_capillaries_speed_mean_mm_s": {
+    "mean": 0.2787064225864864,
+    "sd": 0.021212275809922798,
+    "least": 0.25423194366277785,
+    "most": 0.31362285106183957,
+    "eyes": 7
+   },
+   "all_capillaries_speed_cv": {
+    "mean": 1.0055130981121352,
+    "sd": 0.0283657351045201,
+    "least": 0.9734122498773625,
+    "most": 1.0436373839472888,
+    "eyes": 7
+   },
+   "all_capillaries_speed_median_mm_s": {
+    "mean": 0.1945175708038,
+    "sd": 0.013766985048107779,
+    "least": 0.17711929644584679,
+    "most": 0.21459326435023268,
+    "eyes": 8
+   },
+   "all_capillaries_flow_mean_pl_s": {
+    "mean": 9.045796813991197,
+    "sd": 0.44241664850378326,
+    "least": 8.421554970870204,
+    "most": 9.773340343494691,
+    "eyes": 7
+   },
+   "all_capillaries_flow_median_pl_s": {
+    "mean": 5.633316231105747,
+    "sd": 0.3701734417585687,
+    "least": 5.111203539788269,
+    "most": 6.202000694289768,
+    "eyes": 8
+   },
+   "all_capillaries_share_slower_than_0p1_mm_s": {
+    "mean": 0.2914484556820824,
+    "sd": 0.016522021035627932,
+    "least": 0.2691511740949667,
+    "most": 0.31355518670162225,
+    "eyes": 8
+   },
+   "all_capillaries_share_without_flow": {
+    "mean": 0.05752834503744517,
+    "sd": 0.003619016597233329,
+    "least": 0.05299265418584289,
+    "most": 0.0640196994326398,
+    "eyes": 8
+   },
+   "speed_deep_over_superficial_and_intermediate": {
+    "mean": 0.8121867440167999,
+    "sd": 0.06224741209803485,
+    "least": 0.6893646509476191,
+    "most": 0.8854338287364185,
+    "eyes": 7
+   },
+   "inflow_nl_s_per_mm2": {
+    "mean": 3.271923218309614,
+    "sd": 0.35783002088610416,
+    "least": 2.7529201972514596,
+    "most": 3.861906660907311,
+    "eyes": 8
+   },
+   "feeding_sprouts_per_mm2": {
+    "mean": 22.151389740275498,
+    "sd": 2.222088997932759,
+    "least": 18.428467094851044,
+    "most": 24.943581724343836,
+    "eyes": 8
+   },
+   "capillary_blood_volume_mm3_per_mm2": {
+    "mean": 0.002026472535521207,
+    "sd": 0.00020435289313696072,
+    "least": 0.0016825598663055235,
+    "most": 0.0024016802613954858,
+    "eyes": 8
+   },
+   "capillary_transit_s": {
+    "mean": 0.6258166172641704,
+    "sd": 0.07972091247512879,
+    "least": 0.4356811321561628,
+    "most": 0.6883844941651425,
+    "eyes": 8
+   },
+   "collecting_venule_flow_pl_s_median": {
+    "mean": 272.1733869613069,
+    "sd": 41.04195996722657,
+    "least": 219.24637411311903,
+    "most": 348.44691569464845,
+    "eyes": 8
+   },
+   "share_of_feeding_points_where_the_bed_is_above_its_arteriole": {
+    "mean": 0.060645853359914625,
+    "sd": 0.0800423304012281,
+    "least": 0.0,
+    "most": 0.23134328358208955,
+    "eyes": 8
+   },
+   "path_total_mm": {
+    "mean": 0.44749942686211724,
+    "sd": 0.018785524488975157,
+    "least": 0.4151370016701755,
+    "most": 0.4687331597735504,
+    "eyes": 7
+   },
+   "path_in_capillaries_mm": {
+    "mean": 0.1810581303273749,
+    "sd": 0.03140032880788976,
+    "least": 0.11537112328800124,
+    "most": 0.22372427226928573,
+    "eyes": 7
+   }
+  },
+  "crossings": {
+   "all": {
+    "crossings": 15580,
+    "artery_on_top": 0.6995507060333761
+   },
+   "temporal_of_disc": {
+    "crossings": 11269,
+    "artery_on_top": 0.7398171976217943
+   },
+   "nasal_of_disc": {
+    "crossings": 4311,
+    "artery_on_top": 0.5942936673625608
+   },
+   "superotemporal": {
+    "crossings": 5207,
+    "artery_on_top": 0.7802957557134627
+   },
+   "inferotemporal": {
+    "crossings": 6062,
+    "artery_on_top": 0.7050478389970307
+   }
+  },
+  "same_tissue_3mm_against_6mm_eye_2001": {
+   "overlap_box": [
+    -1.5,
+    1.5,
+    -1.5,
+    1.5
+   ],
+   "segments_a": 42589,
+   "segments_b": 42589,
+   "in_both": 42589,
+   "only_a": 0,
+   "only_b": 0,
+   "length_share_only_a": 0.0,
+   "length_share_only_b": 0.0,
+   "segments_with_another_lumen": 0,
+   "flow_relative_difference_median": 2.7148364563844538e-06,
+   "flow_relative_difference_p95": 0.00027024117888742365
+  },
+  "invariants": {
+   "2001_fovea3": {
+    "segments_in_field": 42589,
+    "bed_vessels_that_end_blind": 0,
+    "segments_without_solved_flow": 0,
+    "roles_that_bring_blood_into_the_deep_bed": [
+     8
+    ],
+    "capillaries_wider_than_17um": 0,
+    "least_depth_um": 10.687273460193303,
+    "share_of_segments_identical_in_every_field": 1.0
+   },
+   "57_fovea3": {
+    "segments_in_field": 51844,
+    "bed_vessels_that_end_blind": 0,
+    "segments_without_solved_flow": 0,
+    "roles_that_bring_blood_into_the_deep_bed": [
+     8
+    ],
+    "capillaries_wider_than_17um": 0,
+    "least_depth_um": 11.286792063493172,
+    "share_of_segments_identical_in_every_field": 1.0
+   },
+   "2001_fovea6": {
+    "segments_in_field": 199389,
+    "bed_vessels_that_end_blind": 0,
+    "segments_without_solved_flow": 0,
+    "roles_that_bring_blood_into_the_deep_bed": [
+     8
+    ],
+    "capillaries_wider_than_17um": 0,
+    "least_depth_um": 10.687273460193303,
+    "share_of_segments_identical_in_every_field": 1.0
+   },
+   "57_disc4.5": {
+    "segments_in_field": 129426,
+    "bed_vessels_that_end_blind": 0,
+    "segments_without_solved_flow": 0,
+    "roles_that_bring_blood_into_the_deep_bed": [
+     8
+    ],
+    "capillaries_wider_than_17um": 0,
+    "least_depth_um": 17.7445284475888,
+    "share_of_segments_identical_in_every_field": 1.0
+   },
+   "2001_temporal3": {
+    "segments_in_field": 24106,
+    "bed_vessels_that_end_blind": 0,
+    "segments_without_solved_flow": 0,
+    "roles_that_bring_blood_into_the_deep_bed": [
+     8
+    ],
+    "capillaries_wider_than_17um": 0,
+    "least_depth_um": 12.005098719702351,
+    "share_of_segments_identical_in_every_field": 1.0
+   }
+  },
+  "cost": {
+   "2001_fovea3": {
+    "eye_s": 0.0,
+    "field_s": 11.9,
+    "cpu_s": 12.1,
+    "peak_memory_mb": 336,
+    "nodes": 68080,
+    "segments": 74073
+   },
+   "57_fovea3": {
+    "eye_s": 0.0,
+    "field_s": 16.5,
+    "cpu_s": 16.1,
+    "peak_memory_mb": 372,
+    "nodes": 81530,
+    "segments": 89544
+   },
+   "2001_fovea6": {
+    "eye_s": 0.0,
+    "field_s": 35.7,
+    "cpu_s": 24.1,
+    "peak_memory_mb": 511,
+    "nodes": 235950,
+    "segments": 255833
+   },
+   "57_disc4.5": {
+    "eye_s": 0.0,
+    "field_s": 28.0,
+    "cpu_s": 22.5,
+    "peak_memory_mb": 479,
+    "nodes": 172635,
+    "segments": 185409
+   },
+   "2001_temporal3": {
+    "eye_s": 0.0,
+    "field_s": 7.9,
+    "cpu_s": 6.9,
+    "peak_memory_mb": 246,
+    "nodes": 37140,
+    "segments": 39534
+   }
+  }
+ }
+}

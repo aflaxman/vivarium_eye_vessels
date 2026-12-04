@@ -1,0 +1,20 @@
+02:02:53 package: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/code/package_c632059/src/vivarium_eye_vessels
+02:03:03 eye 6001: node table identical True (61108 rows); tissue sites identical True; trees identical True; entries of the anatomy only here [], only in the stored eye []
+02:03:04 package: /home/user/vivarium_eye_vessels/src/vivarium_eye_vessels
+02:03:13 eye 6001: node table identical True (61108 rows); tissue sites identical True; trees identical True; entries of the anatomy only here [], only in the stored eye []
+02:03:13 package: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/code/package_c632059/src/vivarium_eye_vessels
+02:03:18 units 6002 _nodes.parquet: built now d1d761516da41641, stored d1d761516da41641, identical bytes True
+02:03:18 units 6002 _segments.parquet: built now 278c0b81dacd4999, stored 278c0b81dacd4999, identical bytes True
+02:03:18 units 6002 _bounds.npz: identical arrays True
+02:03:18 package: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/code/package_c632059/src/vivarium_eye_vessels
+02:03:27 meshnotwigs 6020 _nodes.parquet: built now c637a4b11c7e0bd2, stored c637a4b11c7e0bd2, identical bytes True
+02:03:27 meshnotwigs 6020 _segments.parquet: built now bfb9f53c18da94b8, stored bfb9f53c18da94b8, identical bytes True
+02:03:27 meshnotwigs 6020 _bounds.npz: identical arrays True
+02:03:27 package: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/code/package_c632059/src/vivarium_eye_vessels
+02:03:36 mesh 6030 _nodes.parquet: built now 958e391c25191fac, stored 958e391c25191fac, identical bytes True
+02:03:36 mesh 6030 _segments.parquet: built now 11f95d154923a320, stored 11f95d154923a320, identical bytes True
+02:03:36 mesh 6030 _bounds.npz: identical arrays True
+02:03:36 package: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/pilot/code/package_c632059/src/vivarium_eye_vessels
+02:03:57 growth 6001 _nodes.parquet: built now 2a758607c184e555, stored 2a758607c184e555, identical bytes True
+02:03:57 growth 6001 _segments.parquet: built now 9492e6b1f5e7c19e, stored 9492e6b1f5e7c19e, identical bytes True
+02:03:57 growth 6001 _bounds.npz: identical arrays True

@@ -1,0 +1,320 @@
+[
+ {
+  "tool": "curl (direct fetch)",
+  "query": "https://arxiv.org/abs/2207.11102 and https://arxiv.org/pdf/2207.11102",
+  "results": 1,
+  "opened": "Menten 2022 arXiv v1 PDF, full text incl. supplement (13 pages; page 13 pseudo-code read from a rendered image)"
+ },
+ {
+  "tool": "curl (direct fetch)",
+  "query": "https://arxiv.org/abs/2306.10941 , https://arxiv.org/pdf/2306.10941 , https://arxiv.org/html/2306.10941v2",
+  "results": 1,
+  "opened": "Kreitner 2024 arXiv v2 HTML, full text (the PDF has no extractable text)"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://github.com/TUM-AIMED/OCTA-seg (repository page)",
+  "results": 1,
+  "opened": "README summary; then cloned"
+ },
+ {
+  "tool": "git clone (read-only, public)",
+  "query": "https://github.com/TUM-AIMED/octa-seg (commit 9cdc313, 2025-08-11)",
+  "results": 1,
+  "opened": "README.md, LICENSE, vessel_graph_generation/README.md, datasets/README.md, configs/README.md, vessel_graph_generation/configs/dataset_18_June_2023.yml, configs/config_template.yml, configs/config_ves_seg-S_RA.yml, parameter defaults and docstrings of models/noise_model.py and data/data_transforms.py"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "synthetic optical coherence tomography angiography vessel segmentation simulation",
+  "results": 2,
+  "opened": "38224512 (Kreitner 2024, metadata)"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "OCTA vessel segmentation dataset benchmark (ROSE OR \"OCTA-500\" OR Giarratano)",
+  "results": 2,
+  "opened": "33344049 (Giarratano 2020), 39523861 (SFNet/REVIO, abstract)"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "optical coherence tomography angiography foundation model self-supervised pretraining",
+  "results": 2,
+  "opened": "abstracts of 38892804, 39803410 (not used)"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "OCT to OCTA translation generative adversarial network",
+  "results": 5,
+  "opened": "abstracts of 39217674 (TransPro), 41393153 (BBDM), 39507240/38464168 (translated OCTA), 33299065"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "OCTA synthetic images deep learning",
+  "results": 6,
+  "opened": "titles via esummary; 37714881, 40352109 noted"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "OCTA vessel segmentation dataset",
+  "results": 49,
+  "opened": "titles of the first 40 via esummary; 33284751 (ROSE), 38325155 (OCTA-500), 35774329, 41868564, 35418576, 36560216 noted for reading"
+ },
+ {
+  "tool": "NCBI E-utilities esummary (curl)",
+  "query": "titles for 37 PMIDs returned by the PubMed searches above",
+  "results": 37,
+  "opened": "titles only"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "Wittmann 2024 \"Simulation-based segmentation of blood vessels in cerebral 3D OCTA images\" arXiv",
+  "results": 10,
+  "opened": "arXiv 2403.07116 (full text, HTML v1)"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "synthetic OCTA images vessel graph diffusion model generation segmentation pretraining 2024 2025 arXiv",
+  "results": 10,
+  "opened": "arXiv 2503.06743 (X-GAN), 2608.15626, 2512.11060 and 2604.01553 noted; 2503.06743 and 2608.15626 downloaded"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "OCTA foundation model pretraining en face OCT angiography self-supervised masked autoencoder 2024 2025",
+  "results": 10,
+  "opened": "arXiv 2604.06583 (VAMAE) downloaded; MIRAGE 2506.08900 noted"
+ },
+ {
+  "tool": "curl (direct fetch)",
+  "query": "arXiv HTML/PDF of 2403.07116 2007.05201 2012.07261 2003.07311 2411.17386 2604.06583 2307.07245 2209.14566 2405.13757 2107.09559 1803.09340 2503.06743 2608.15626 2304.02389 2107.10476",
+  "results": 15,
+  "opened": "all downloaded as text; read status given per source in the sources file"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "foveal avascular zone segmentation dataset OCTA (OCTAGON OR FAZID OR public dataset)",
+  "results": 5,
+  "opened": "titles via esummary"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "artery vein OCT angiography deep learning segmentation classification",
+  "results": 4,
+  "opened": "titles via esummary"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "physics-informed deep generative learning retina vasculature simulation",
+  "results": 1,
+  "opened": "39127778 (Brown 2024)"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "OCTA capillary segmentation deep vascular complex transfer learning intercapillary",
+  "results": 1,
+  "opened": "32855842 (Lo 2020)"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "OCTA dataset retinal vein occlusion annotation human machine collaborative Soul",
+  "results": 1,
+  "opened": "39095383 (Soul)"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://ieee-dataport.org/open-access/octa-500",
+  "results": 1,
+  "opened": "licence and access terms of OCTA-500"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://imed.nimte.ac.cn/dataofrose.html",
+  "results": 1,
+  "opened": "access terms of ROSE"
+ },
+ {
+  "tool": "WebFetch / curl",
+  "query": "https://datashare.ed.ac.uk/handle/10283/3528 (WebFetch 403; curl 200)",
+  "results": 1,
+  "opened": "licence and files of the Giarratano dataset"
+ },
+ {
+  "tool": "curl (Zenodo API)",
+  "query": "records 12775880 (ROSE), 5111975 and 5111972 (OCTA-25K-IQA-SEG)",
+  "results": 3,
+  "opened": "licence and access fields"
+ },
+ {
+  "tool": "PubMed get_full_text_article",
+  "query": "PMC7718823",
+  "results": 1,
+  "opened": "Giarratano 2020 full text"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "diffusion model generate OCTA en face images from vessel maps synthetic data segmentation \"OCTA\" denoising diffusion conditional synthesis",
+  "results": 10,
+  "opened": "PMC10504307 (Coronado 2023), arXiv 2604.01553, 2109.06116 downloaded"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "Kreitner Menten synthetic OCTA 3D retinal vessel graph simulation capillary plexus depth \"OCTA\" 2025 arXiv follow-up",
+  "results": 10,
+  "opened": "arXiv 2512.11060 downloaded"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "OCTAGON dataset foveal avascular zone OCTA Diaz 2019 PLoS One 213 images superficial deep manual annotation",
+  "results": 10,
+  "opened": "arXiv 1811.10374 downloaded"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "SAM-OCTA fine-tuning segment anything OCTA-500 artery vein capillary FAZ Dice results LoRA",
+  "results": 10,
+  "opened": "arXiv 2310.07183 downloaded"
+ },
+ {
+  "tool": "Europe PMC REST (curl)",
+  "query": "full texts PMC11316734 PMC7424950 PMC11297209 PMC9562370 PMC13734878 PMC13004414 PMC9007957 PMC10504307 PMC11609517 PMC6347178 (PMC9203111 failed)",
+  "results": 10,
+  "opened": "read status per source in the sources file"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "retinal OCTA 3D vessel segmentation public dataset voxel-level annotation three-dimensional labels OCTA volume 2024 2025",
+  "results": 10,
+  "opened": "none opened; no public retinal OCTA set with voxel-level vessel labels surfaced"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "FAZID foveal avascular zone image database Agarwal 2020 304 images Cirrus 5000 420x420 healthy diabetic myopic",
+  "results": 10,
+  "opened": "openICPSR project 117543 (WebFetch 403; description taken from the search result only)"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "ROSSA dataset OCTA 918 images FRNet \"Accurate and Efficient Retinal Vessel Segmentation in OCTA Images\" SAM semi-automatic labels device",
+  "results": 10,
+  "opened": "arXiv 2309.09483 downloaded; github.com/nhjydywd/OCTA-FRNet fetched and cloned"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Schneider M[Author] AND tissue metabolism driven arterial tree generation",
+  "results": 1,
+  "opened": "22705288 (abstract via get_article_metadata)"
+ },
+ {
+  "tool": "PubMed get_full_text_article",
+  "query": "PMC9203111 (Chen 2022, DCSS-Net)",
+  "results": 1,
+  "opened": "abstract only; PMC gives no full text; publisher page not readable"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://doi.org/10.1364/BOE.458004 and https://opg.optica.org/boe/fulltext.cfm?uri=boe-13-5-2824",
+  "results": 0,
+  "opened": "blocked (placeholder page)"
+ },
+ {
+  "tool": "WebFetch",
+  "query": "https://github.com/nhjydywd/OCTA-FRNet",
+  "results": 1,
+  "opened": "README: ROSSA folders and counts"
+ },
+ {
+  "tool": "git clone (read-only, public)",
+  "query": "https://github.com/nhjydywd/octa-frnet (commit 53e87f8, 2024-01-09)",
+  "results": 1,
+  "opened": "readme.md, LICENSE, dataset folder listing; label files measured with ImageMagick; one image/label pair of ROSSA and OCTA-500 3 mm viewed"
+ },
+ {
+  "tool": "curl (direct fetch)",
+  "query": "https://datashare.ed.ac.uk/bitstreams/.../download (four files of doi 10.7488/ds/2729)",
+  "results": 4,
+  "opened": "original_images.zip, segmented_images.zip, licence text (CC BY 4.0), depositor agreement; masks measured; three ROI/mask pairs viewed"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "Paetzold 2019 \"Transfer learning from synthetic data reduces need for labels to segment brain vasculature and neural pathways in 3D\" MIDL results fine-tuning",
+  "results": 10,
+  "opened": "none (the MIDL abstract itself was not found); bioRxiv 613257 opened instead"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Todorov MI[Author] machine learning analysis of whole mouse brain vasculature",
+  "results": 1,
+  "opened": "32161395; Europe PMC abstract; bioRxiv preprint HTML read in part"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "Rauch Harders 2021 \"Interactive Synthesis of 3D Geometries of Blood Vessels\" Eurographics short paper space colonization oxygen sinks abstract",
+  "results": 10,
+  "opened": "none opened (description from the search result only)"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "OCTA en face foundation model pretrained on OCTA images vessel segmentation label efficiency few-shot \"OCTA\" \"foundation model\" 2025 2026 retinal angiography",
+  "results": 10,
+  "opened": "arXiv 2604.10737 (UniVG) and 2602.23782 downloaded; UniVG tables read"
+ },
+ {
+  "tool": "PubMed get_article_metadata",
+  "query": "41689982, 38175076, 31647423 (3D retinal OCTA)",
+  "results": 3,
+  "opened": "abstracts"
+ },
+ {
+  "tool": "curl (direct fetch)",
+  "query": "arXiv 1811.10374 2310.07183 2512.11060 2109.06116 2604.01553 2208.10745 2309.09483 2602.23782 2604.10737",
+  "results": 9,
+  "opened": "see sources file"
+ },
+ {
+  "tool": "curl (direct fetch)",
+  "query": "https://www.biorxiv.org/content/10.1101/613257v1.full",
+  "results": 1,
+  "opened": "Todorov preprint, parts read"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Giarratano Y[Author] framework retinal biomarkers OCTA",
+  "results": 0,
+  "opened": "none"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "OCTA vessel segmentation unsupervised OR \"domain adaptation\" OR \"cross-device\" deep learning generalization (from 2021)",
+  "results": 670,
+  "opened": "none (the query was read as a broad OR; not useful)"
+ },
+ {
+  "tool": "WebSearch",
+  "query": "\"OCTA-SS\" dataset OCTA vessel segmentation 55 slices 91x91 Giarratano \"OCTA-SS\"",
+  "results": 10,
+  "opened": "none; no source using the name was found"
+ },
+ {
+  "tool": "local analysis",
+  "query": "graph statistics of the 500 public synthetic vessel graphs and labels of the OCTA-seg repository; label fractions of OCTA-500 / ROSSA / Giarratano label files",
+  "results": 0,
+  "opened": "own measurements, reported as such"
+ },
+ {
+  "tool": "curl (direct fetch)",
+  "query": "arXiv abstract pages of 2107.09559 2411.17386 2307.07245 2304.02389 2208.10745 1811.10374 2003.07311 2310.07183 (journal reference fields)",
+  "results": 8,
+  "opened": "journal references and DOIs checked"
+ },
+ {
+  "tool": "PubMed search_articles",
+  "query": "Automatic segmentation of the foveal avascular zone in ophthalmological OCT-A images[Title]",
+  "results": 1,
+  "opened": "30794594 (identifier only)"
+ },
+ {
+  "tool": "PubMed get_article_metadata",
+  "query": "38224512 26157987 39523861 33344049 38892804 39803410 39217674 41393153 39507240 38464168 33299065 (first batch); 22705288",
+  "results": 12,
+  "opened": "abstracts"
+ }
+]

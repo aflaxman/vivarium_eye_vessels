@@ -1,0 +1,425 @@
+--- /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/wt/engine_pin/src/vivarium_eye_vessels/retina/plexus.py	2026-12-03 04:41:31.850315114 +0000
++++ src/vivarium_eye_vessels/retina/plexus.py	2026-12-03 21:16:37.102643506 +0000
+@@ -161,7 +161,7 @@
+ UNSHARING_PENALTY = 1e4
+ # Parameters that are lists of any length, none included; every other list has as many
+ # values as its default.
+-ANY_LENGTH = ("carry_levels",)
++ANY_LENGTH = ("carry_levels", "refine_carry")
+ 
+ PARAMS: dict[str, Any] = dict(
+     # --- the tissue sites ---------------------------------------------------------------
+@@ -500,6 +500,57 @@
+     # real labels (1.00 and 1.10 times in two sets of 60 drawings); without this trait
+     # the networks have a third of the real spread
+     eye_vein_to_artery_sd=0.06,
++    # --- ENGINE STUDY (octa/macula/engine): the fine vessels round the fovea ---------------
++    # With the defaults none of these acts and every eye is the eye of the package.
++    # relative: rise of the pressure gradient of a channel at vanishing flow round the
++    # fovea: the gradient is multiplied by
++    # 1 + fine_gain * w / (1 + (flow / fine_q) ** fine_power), w being 1 within the first
++    # distance of fine_reach and 0 beyond the second. The plexus of the macula is fine: a
++    # channel that carries the blood of one patch conducts worse there, and one that has
++    # collected the blood of a few patches conducts as anywhere. Flow then gathers into
++    # few trunks with short side branches at the scale of fine_q
++    fine_gain=0.0,
++    # mm^2 of tissue: flow at which half of that rise is gone
++    fine_q=0.25,
++    # exponent: how sharply the rise goes with the flow
++    fine_power=2.0,
++    # mm from the fovea: the whole rise within the first distance, none beyond the second
++    fine_reach=(1.5, 2.4),
++    # 1: the law holds while the eye develops; 0: only in the closing stage below
++    fine_during=0,
++    # count: rounds of a closing stage of development in which the channels round the
++    # fovea (where w > 0) that carry less than refine_below select again, whatever their
++    # age, under the law above. Channels that carry refine_below or more keep their
++    # course. 0: no such stage
++    refine_rounds=0,
++    # mm^2 of tissue: the flow below which a channel selects again in that stage (0.485
++    # is the flow of the thinnest vessel that a fundus photograph shows)
++    refine_below=0.485,
++    # relative: share of the foveal template (foveal_gain) that the channels below
++    # template_q feel in that stage, by their flow as template_thin says; 1: the whole
++    # template for every channel, as in the package; 0: the thinnest channels have no
++    # direction; -1: they prefer to run round the fovea
++    refine_template=1.0,
++    # mm^2 of tissue: flow levels of the look-ahead sweeps of that stage, one per round
++    refine_carry=(0.1, 0.2, 0.4),
++    # relative: share of the touch penalty (beta_touch) that holds in that stage. With 1
++    # the thin channels that select again keep away from the vessels of the other system,
++    # which were not yet vessels when the channels first settled, and the thin vessels
++    # of the macula then cross the other system far less often than before; with 0 they
++    # cross them as freely as a capillary does
++    refine_touch=1.0,
++    # 1: a channel that carries refine_below or more when that stage begins never selects
++    # again in it, whatever becomes of its flow: every vessel that a photograph shows
++    # keeps its course. 0: a channel is held only while it carries refine_below or more,
++    # so a vessel that loses its blood to a neighbour may dissolve
++    refine_hold=0,
++    # relative: share of the foveal template that channels below template_q feel while
++    # the eye develops (1: all channels alike, as in the package; 0: the thin channels
++    # have no direction; -1: they prefer to run round the fovea). Channels from
++    # template_q up always feel the whole template
++    template_thin=1.0,
++    # mm^2 of tissue: the flow from which a channel feels the whole foveal template
++    template_q=0.485,
+ )
+ 
+ 
+@@ -1039,6 +1090,18 @@
+     return np.exp(log_factor)
+ 
+ 
++def _foveal_log(a: np.ndarray, b: np.ndarray, length: np.ndarray, p: dict[str, Any]) -> np.ndarray:
++    """ENGINE STUDY: the logarithm of the foveal part of :func:`_direction_field` alone, for
++    every edge: negative for an edge towards the fovea, positive for one round it."""
++    middle = 0.5 * (a + b)
++    along_edge = (b - a) / np.maximum(length, 1e-12)[:, None]
++    distance = np.hypot(middle[:, 0], middle[:, 1])
++    radial = (along_edge * middle).sum(axis=1) / np.maximum(distance, 1e-9)
++    lo, hi = p["foveal_reach"]
++    t = np.clip((distance - lo) / (hi - lo), 0.0, 1.0)
++    return p["foveal_gain"] * (1.0 - t * t * (3 - 2 * t)) * (1.0 - 2.0 * radial**2)
++
++
+ def _late_field(pts: np.ndarray, anat: dict[str, Any], p: dict[str, Any]) -> np.ndarray:
+     """How late the tissue at ``pts`` is vascularised: 1 at the centre of the late
+     field, one half at its edge and 0 far from it."""
+@@ -1172,6 +1235,7 @@
+     }
+     hydraulic = length * np.exp(p["edge_noise"] * rng.normal(0, 1, len(length)))
+     hydraulic = hydraulic * _direction_field(a, b, length, anat, p)
++    foveal = _foveal_log(a, b, length, p)
+ 
+     # every edge in both directions, as rows of neighbours
+     src = np.r_[edges[:, 0], edges[:, 1]]
+@@ -1187,6 +1251,8 @@
+     nbr[src, column] = dst
+     nlen[src, column] = np.r_[hydraulic, hydraulic][order]
+     glen[src, column] = np.r_[length, length][order]
++    foveal_log = np.zeros(shape)
++    foveal_log[src, column] = np.r_[foveal, foveal][order]
+     raphe_sys = {}
+     for vessel_type, across in crosses.items():
+         raphe_sys[vessel_type] = np.zeros(shape, bool)
+@@ -1208,6 +1274,7 @@
+         nbr=nbr,
+         nlen=nlen,
+         glen=glen,
++        foveal_log=foveal_log,
+         raphe_sys=raphe_sys,
+         weight=weight,
+         src=src,
+@@ -1282,16 +1349,47 @@
+     return (1.0 + flow / p["q0"]) ** (-p["alpha"])
+ 
+ 
+-def _edge_gradient(flow: np.ndarray, raphe: np.ndarray, p: dict[str, Any]) -> np.ndarray:
++def _edge_gradient(
++    flow: np.ndarray,
++    raphe: np.ndarray,
++    p: dict[str, Any],
++    gain: np.ndarray | None = None,
++    foveal_log: np.ndarray | None = None,
++) -> np.ndarray:
+     """Pressure drop per unit hydraulic length of particular edges carrying ``flow``.
+ 
+     An edge across the watershed of the system (``raphe``) is a capillary link between
+     its superior and its inferior half. Its resistance rises steeply with the flow
+     asked of it, so the capillary bed at the end of a twig may reach across and a
+     vessel may not.
++
++    ENGINE STUDY: ``gain`` (per site, ``fine_gain`` times how far the rule holds there)
++    raises the gradient of channels of little flow round the fovea, and ``foveal_log``
++    (per edge) takes a share of the foveal template from the channels below
++    ``template_q``. With both None this is the function of the package.
+     """
+     across = p["raphe_base"] + (flow / p["raphe_q"]) ** p["raphe_power"]
+-    return _gradient(flow, p) * np.where(raphe, across, 1.0)
++    gradient = _gradient(flow, p) * np.where(raphe, across, 1.0)
++    if gain is not None:
++        gradient = gradient * (1.0 + gain / (1.0 + (flow / p["fine_q"]) ** p["fine_power"]))
++    if foveal_log is not None:
++        thin = 1.0 - np.clip(flow / p["template_q"], 0.0, 1.0)
++        gradient = gradient * np.exp(-(1.0 - p["template_thin"]) * thin * foveal_log)
++    return gradient
++
++
++def _study_of(study: dict[str, Any] | None, rows: Any, column: Any = None, wide: bool = False):
++    """ENGINE STUDY: the two arguments of :func:`_edge_gradient` for the sites ``rows``:
++    for the supply channel of each (``column`` is its column among the neighbours) or,
++    with ``wide``, for all the edges of each."""
++    if study is None:
++        return None, None
++    gain, foveal_log = study["gain"], study["foveal_log"]
++    if gain is not None:
++        gain = gain[rows][:, None] if wide else gain[rows]
++    if foveal_log is not None:
++        foveal_log = foveal_log[rows] if wide else foveal_log[rows, column]
++    return gain, foveal_log
+ 
+ 
+ def _path_sum(par: np.ndarray, cost: np.ndarray) -> np.ndarray:
+@@ -1312,6 +1410,8 @@
+     edge_unit: np.ndarray,
+     raphe: np.ndarray,
+     p: dict[str, Any],
++    gain: np.ndarray | None = None,
++    foveal_log: np.ndarray | None = None,
+ ) -> tuple[np.ndarray, np.ndarray]:
+     """Flow through the supply channel of every site and the pressure drop from the root.
+ 
+@@ -1334,19 +1434,37 @@
+         raise RuntimeError("cycle in a vessel tree")
+     cost = np.zeros(n_nodes)
+     cost[has_parent] = edge_unit[has_parent] * _edge_gradient(
+-        flow[has_parent], raphe[has_parent], p
++        flow[has_parent],
++        raphe[has_parent],
++        p,
++        None if gain is None else gain[has_parent],
++        None if foveal_log is None else foveal_log[has_parent],
+     )
+     pressure = _path_sum(par, cost)
+     pressure[~attached] = np.inf
+     return flow, pressure
+ 
+ 
+-def _update(tree: Tree, mesh: dict[str, Any], pen: np.ndarray, p: dict[str, Any]) -> None:
++def _update(
++    tree: Tree,
++    mesh: dict[str, Any],
++    pen: np.ndarray,
++    p: dict[str, Any],
++    study: dict[str, Any] | None = None,
++) -> None:
+     """Bring the flows and pressures of a system up to date with its channels."""
+     rows = np.arange(len(tree.par))
+     unit = mesh["nlen"][rows, tree.pk] * pen[rows, tree.pk]
++    gain, foveal_log = _study_of(study, rows, tree.pk)
+     tree.flow, tree.pressure = _flows_and_pressures(
+-        tree.par, mesh["weight"], tree.attached, unit, tree.raphe[rows, tree.pk], p
++        tree.par,
++        mesh["weight"],
++        tree.attached,
++        unit,
++        tree.raphe[rows, tree.pk],
++        p,
++        gain,
++        foveal_log,
+     )
+ 
+ 
+@@ -1425,7 +1543,12 @@
+ # supply and drainage
+ # ----------------------------------------------------------------------------
+ def _attach(
+-    tree: Tree, vascular: np.ndarray, mesh: dict[str, Any], pen: np.ndarray, p: dict[str, Any]
++    tree: Tree,
++    vascular: np.ndarray,
++    mesh: dict[str, Any],
++    pen: np.ndarray,
++    p: dict[str, Any],
++    study: dict[str, Any] | None = None,
+ ) -> int:
+     """Sites that the plexus has entered take their first supply channel: the one with
+     the least pressure drop from the root. Returns how many did."""
+@@ -1434,7 +1557,9 @@
+     if len(new) == 0:
+         return 0
+     press_pad = np.r_[tree.pressure, np.inf]
+-    gradient = _edge_gradient(mesh["weight"][new][:, None], tree.raphe[new], p)
++    gradient = _edge_gradient(
++        mesh["weight"][new][:, None], tree.raphe[new], p, *_study_of(study, new, wide=True)
++    )
+     candidate = press_pad[nbr[new]] + nlen[new] * pen[new] * gradient
+     k = candidate.argmin(axis=1)
+     reachable = np.isfinite(candidate[np.arange(len(new)), k])
+@@ -1453,6 +1578,7 @@
+     rng: np.random.Generator,
+     plastic: np.ndarray,
+     carry: float = 0.0,
++    study: dict[str, Any] | None = None,
+ ) -> None:
+     """Plastic sites select their supply channel again from the pressures that their
+     neighbours feel.
+@@ -1473,7 +1599,12 @@
+     movable = tree.attached & (tree.par >= 0) & plastic
+     if carry > 0:
+         unit = nlen[every, tree.pk] * pen[every, tree.pk]
+-        gradient = _edge_gradient(np.maximum(tree.flow, carry), tree.raphe[every, tree.pk], p)
++        gradient = _edge_gradient(
++            np.maximum(tree.flow, carry),
++            tree.raphe[every, tree.pk],
++            p,
++            *_study_of(study, every, tree.pk),
++        )
+         cost = np.where(tree.par >= 0, unit * gradient, 0.0)
+         press = np.where(tree.attached, _path_sum(tree.par, cost), np.inf)
+         movable &= tree.flow >= carry
+@@ -1485,7 +1616,7 @@
+     press_pad = np.r_[press, np.inf]
+     neighbour = press_pad[nbr[rows]]
+     candidate = neighbour + nlen[rows] * pen[rows] * _edge_gradient(
+-        tree.flow[rows][:, None], tree.raphe[rows], p
++        tree.flow[rows][:, None], tree.raphe[rows], p, *_study_of(study, rows, wide=True)
+     )
+     candidate[~(neighbour < press[rows][:, None] - 1e-12)] = np.inf
+     k = candidate.argmin(axis=1)
+@@ -1829,11 +1960,26 @@
+         done=False,
+         last_arrival=0.0,
+     )
++    # ENGINE STUDY: where the law of the fine vessels holds, and what of it holds while
++    # the eye develops. With the defaults both entries are None and nothing below acts.
++    lo, hi = p["fine_reach"]
++    t = np.clip((from_fovea - lo) / (hi - lo), 0.0, 1.0)
++    fine_gain = p["fine_gain"] * (1.0 - t * t * (3 - 2 * t)) if p["fine_gain"] > 0 else None
++    state["study_closing"] = (
++        dict(gain=fine_gain, foveal_log=None, region=from_fovea < hi)
++        if p["refine_rounds"] > 0
++        else None
++    )
++    during = dict(
++        gain=fine_gain if p["fine_during"] else None,
++        foveal_log=mesh["foveal_log"] if p["template_thin"] != 1.0 else None,
++    )
++    state["study"] = during if any(v is not None for v in during.values()) else None
+     for vessel_type in (ARTERY, VEIN):
+         pen = _avoidance(
+             trees[OTHER[vessel_type]].flow, mesh["nbr"], p, p["beta_share"], relief
+         )
+-        _update(trees[vessel_type], mesh, pen, p)
++        _update(trees[vessel_type], mesh, pen, p, state["study"])
+     return state
+ 
+ 
+@@ -1951,19 +2097,27 @@
+             plastic = _plastic(state, tree, age)
+             pen = _avoidance(other.flow, nbr, p, p["beta_share"], state["relief"])
+             pen = pen * _couple_lanes(other.flow, tree.flow, nbr, p, state["couple"])
++            study = state["study"]
+             for _ in range(ATTACH_ROUNDS):
+-                if _attach(tree, state["vascular"], mesh, pen, p) == 0:
++                if _attach(tree, state["vascular"], mesh, pen, p, study) == 0:
+                     break
+-                _update(tree, mesh, pen, p)
++                _update(tree, mesh, pen, p, study)
+             for _ in range(p["sweeps_per_step"]):
+-                _remodel(tree, mesh, pen, p, rng, plastic)
+-                _update(tree, mesh, pen, p)
++                _remodel(tree, mesh, pen, p, rng, plastic, study=study)
++                _update(tree, mesh, pen, p, study)
+             levels = p["carry_levels"]
+             if len(levels):
+                 _remodel(
+-                    tree, mesh, pen, p, rng, plastic, levels[state["step"] % len(levels)]
++                    tree,
++                    mesh,
++                    pen,
++                    p,
++                    rng,
++                    plastic,
++                    levels[state["step"] % len(levels)],
++                    study=study,
+                 )
+-                _update(tree, mesh, pen, p)
++                _update(tree, mesh, pen, p, study)
+         settled = not growing and now - state["last_arrival"] >= p["settle"]
+         if settled or state["step"] >= p["max_steps"]:
+             _finish(state)
+@@ -1985,26 +2139,88 @@
+     p, mesh, trees, rng = state["params"], state["mesh"], state["trees"], state["rng"]
+     artery, vein = trees[ARTERY], trees[VEIN]
+     nbr = mesh["nbr"]
++    study = state["study"]
++    refined = _refine(state)
+     unshared = False
+     for _ in range(UNSHARING_ROUNDS):
+         shared = shared_sites(trees, p)
+         if len(shared) == 0:
+             break
+         pen = _avoidance(artery.flow, nbr, p, UNSHARING_PENALTY, state["relief"])
+-        _update(vein, mesh, pen, p)
++        _update(vein, mesh, pen, p, study)
+         only = np.zeros(len(vein.par), bool)
+         only[shared] = True
+         only &= ~vein.fixed
+-        _remodel(vein, mesh, pen, dict(p, p_switch=1.0), rng, only)
+-        _update(vein, mesh, pen, p)
++        _remodel(vein, mesh, pen, dict(p, p_switch=1.0), rng, only, study=study)
++        _update(vein, mesh, pen, p, study)
+         unshared = True
+     state["shared_edges_left"] = int(len(shared_sites(trees, p)))
+-    if unshared:
++    if unshared or refined:
+         # the venous pressures are those under the resistance of the rounds: back to
+         # the pressures that the rules of development give
+         pen = _avoidance(artery.flow, nbr, p, p["beta_share"], state["relief"])
+         pen = pen * _couple_lanes(artery.flow, vein.flow, nbr, p, state["couple"])
+-        _update(vein, mesh, pen, p)
++        _update(vein, mesh, pen, p, study)
++    if refined:
++        pen = _avoidance(vein.flow, nbr, p, p["beta_share"], state["relief"])
++        pen = pen * _couple_lanes(vein.flow, artery.flow, nbr, p, state["couple"])
++        _update(artery, mesh, pen, p, study)
++
++
++def _refine(state: dict[str, Any]) -> bool:
++    """ENGINE STUDY: a closing stage in which the thin channels round the fovea select again.
++
++    For ``refine_rounds`` rounds, each system in turn: the sites within the reach of the
++    law of the fine vessels whose channel carries less than ``refine_below`` select
++    their channel again, whatever their age, under that law (``fine_gain``) and with
++    the share ``refine_template`` of the foveal template for the channels below
++    ``template_q`` (by their flow, as ``template_thin`` does while the eye develops);
++    then one look-ahead sweep at a level of ``refine_carry``. A channel that carries ``refine_below`` or more at
++    that moment keeps its course; its flow is the demand that hangs on it, as always.
++    The prescribed vessels of the nerve head never move. Returns whether the stage ran.
++    """
++    p, mesh, trees, rng = state["params"], state["mesh"], state["trees"], state["rng"]
++    closing = state.get("study_closing")
++    if closing is None:
++        return False
++    nbr = mesh["nbr"]
++    stage = dict(
++        gain=closing["gain"],
++        foveal_log=mesh["foveal_log"] if p["refine_template"] != 1.0 else None,
++    )
++    if stage["gain"] is None and stage["foveal_log"] is None:
++        stage = None
++    p = dict(
++        p, template_thin=p["refine_template"], beta_touch=p["beta_touch"] * p["refine_touch"]
++    )
++    moved = {ARTERY: [], VEIN: []}
++    free = {
++        kind: closing["region"]
++        & ~tree.fixed
++        & ((tree.flow < p["refine_below"]) if p["refine_hold"] else True)
++        for kind, tree in trees.items()
++    }
++    for round_ in range(p["refine_rounds"]):
++        for vessel_type in (ARTERY, VEIN) if round_ % 2 else (VEIN, ARTERY):
++            tree, other = trees[vessel_type], trees[OTHER[vessel_type]]
++            pen = _avoidance(other.flow, nbr, p, p["beta_share"], state["relief"])
++            pen = pen * _couple_lanes(other.flow, tree.flow, nbr, p, state["couple"])
++            _update(tree, mesh, pen, p, stage)
++            before = tree.par.copy()
++            for _ in range(p["sweeps_per_step"]):
++                movable = free[vessel_type] & (tree.flow < p["refine_below"])
++                _remodel(tree, mesh, pen, p, rng, movable, study=stage)
++                _update(tree, mesh, pen, p, stage)
++            levels = p["refine_carry"]
++            if len(levels):
++                movable = free[vessel_type] & (tree.flow < p["refine_below"])
++                _remodel(
++                    tree, mesh, pen, p, rng, movable, levels[round_ % len(levels)], study=stage
++                )
++                _update(tree, mesh, pen, p, stage)
++            moved[vessel_type].append(int((tree.par != before).sum()))
++    state["refine_moved"] = moved
++    return True
+ 
+ 
+ def run(

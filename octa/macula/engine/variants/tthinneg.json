@@ -1,0 +1,8 @@
+{
+ "name": "tthinneg",
+ "note": "channels below 0.485 mm2 feel the foveal template turned (they prefer to run round the fovea); wider ones feel it as in the package",
+ "plexus": {
+  "template_thin": -1.0
+ },
+ "geometry": {}
+}

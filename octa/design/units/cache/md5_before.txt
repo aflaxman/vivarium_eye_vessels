@@ -1,0 +1,1 @@
+c6e297c6114277ad704b181828789627  networks/2001_fovea3mm_segments.parquet

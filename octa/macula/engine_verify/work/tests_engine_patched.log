@@ -1,0 +1,35 @@
+...............................                                          [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_retina_engine.py::test_the_checks_notice_what_they_look_for
+PASSED test_retina_engine.py::test_each_tree_is_a_forest_without_cycles
+PASSED test_retina_engine.py::test_an_eye_starts_with_the_vessels_of_its_nerve_head
+PASSED test_retina_engine.py::test_the_central_vessels_surface_beside_the_cup_of_the_nerve_head[11]
+PASSED test_retina_engine.py::test_the_central_vessels_surface_beside_the_cup_of_the_nerve_head[5]
+PASSED test_retina_engine.py::test_the_central_vessels_surface_beside_the_cup_of_the_nerve_head[12]
+PASSED test_retina_engine.py::test_flow_is_the_demand_of_the_perfused_sites
+PASSED test_retina_engine.py::test_a_vessel_that_cannot_leave_a_shared_edge_keeps_what_it_drains[204]
+PASSED test_retina_engine.py::test_a_vessel_that_cannot_leave_a_shared_edge_keeps_what_it_drains[68]
+PASSED test_retina_engine.py::test_every_perfused_site_asks_for_its_share_the_nerve_head_too
+PASSED test_retina_engine.py::test_perfused_sites_stay_perfused
+PASSED test_retina_engine.py::test_the_plexus_spreads_from_the_disc_and_reaches_the_macula_last
+PASSED test_retina_engine.py::test_development_ends_once_and_time_follows_the_steps
+PASSED test_retina_engine.py::test_vessel_tables_are_valid_at_every_stage
+PASSED test_retina_engine.py::test_calibers_follow_the_flow_and_grow_towards_the_disc
+PASSED test_retina_engine.py::test_a_vessel_table_can_be_had_at_any_step_from_the_start[11]
+PASSED test_retina_engine.py::test_a_vessel_table_can_be_had_at_any_step_from_the_start[5]
+PASSED test_retina_engine.py::test_a_tree_that_is_its_root_alone_is_drawn_as_its_root
+PASSED test_retina_engine.py::test_drawing_the_vessels_leaves_the_growth_state_as_it_is
+PASSED test_retina_engine.py::test_vessels_grow_into_two_trees
+PASSED test_retina_engine.py::test_a_seed_is_an_eye
+PASSED test_retina_engine.py::test_the_landmarks_and_traits_of_the_eye_travel_with_its_vessels
+PASSED test_retina_engine.py::test_the_calibers_of_an_eye_carry_its_traits
+PASSED test_retina_engine.py::test_the_breathing_of_couples_is_fixed_in_the_tissue_of_an_eye
+PASSED test_retina_engine.py::test_parameters_that_the_engine_does_not_have_are_refused
+PASSED test_retina_engine.py::test_a_list_of_another_length_than_its_default_is_refused
+PASSED test_retina_engine.py::test_lists_given_as_arrays_grow_and_draw_the_same_eye
+PASSED test_retina_engine.py::test_a_seed_is_a_whole_number_from_zero_up
+PASSED test_retina_engine.py::test_vessels_of_one_system_never_cross_at_the_default_resolution
+PASSED test_retina_engine.py::test_the_engine_needs_no_simulation_framework
+PASSED test_retina_engine.py::test_an_eye_does_not_depend_on_how_numpy_reports_errors
+31 passed in 58.43s

@@ -1,0 +1,10 @@
+{
+ "name": "ref40_fine3_tneg",
+ "note": "RECORD ONLY, of the first form of the closing stage (the foveal template turned for ALL channels in the stage; with the touch penalty): it laid rings of wide vessel round the fovea (work/scan/old_ref40_fine3_allturned.json, sheets/eye6001_base_tthinneg_ref.png). The copy of the engine no longer has that form: with the code as it is, these parameters are the variant ref40_f3_tm1.",
+ "plexus": {
+  "fine_gain": 3.0,
+  "refine_rounds": 40,
+  "refine_template": -1.0
+ },
+ "geometry": {}
+}

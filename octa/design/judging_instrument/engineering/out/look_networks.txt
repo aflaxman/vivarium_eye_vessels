@@ -1,0 +1,300 @@
+== mesh/2001_fovea3: nodes 123325 cols ['x', 'y', 'depth', 'pressure'] index int64 0..123324 unique True
+   segments 128668 cols ['a', 'b', 'radius', 'kind', 'bed', 'role', 'strand', 'path', 'flow', 'speed']
+   meta keys ['what', 'seed', 'field', 'anat', 'avascular_zone_outline_deg_mm', 'engine_zone_outline_deg_mm', 'layers', 'roles', 'perfusion_mm3_per_s_per_mm2_demand', 'crossings', 'wiring', 'flow', 'parameters', 'counts', 'seconds', 'peak_memory_mb']
+   field {'centre': [0.0, 0.0], 'side': 3.0, 'margin': 0.4}
+   node x: min -1.9492 max 1.9411 nan 0
+   node y: min -1.9380 max 1.9275 nan 0
+   node depth: min 0.0102 max 0.1725 nan 0
+   radius um: min 2.10 median 3.34 max 38.38 nan 0
+   kind {np.int8(1): np.int64(3656), np.int8(2): np.int64(8691), np.int8(3): np.int64(116321)} bed {np.int8(0): np.int64(3659), np.int8(1): np.int64(50428), np.int8(2): np.int64(36119), np.int8(3): np.int64(37379), np.int8(4): np.int64(1083)}
+   speed mm/s: nan 237 zero 1229 neg 0 median 0.300 p5 0.003 p95 1.574
+   capillary radius um median 3.27 p5 2.41 p95 4.47
+   segment ends missing from nodes 0; segment length um median 7.1 p95 9.7 max 121.5; zero-length 0
+   extent beyond field: x 0.449 / 0.441 mm, y 0.438 / 0.427 mm
+   meta[avascular_zone_outline_deg_mm]: [[0.0, 0.24936179457571844], [2.0, 0.25295986081874855], [4.0, 0.25682846687587335], [6.000000000000001, 0.26092327552204025], [8.0, 0.2651951571301873], [10.0,
+   meta[anat]: {'disc': [4.757770947236729, 0.1814930186815863], 'disc_radius': 0.9788795013909256, 'fovea': [0.0, 0.0], 'cup_radius': 0.4587786052517082, 'eye': {'caliber': 1
+   meta[layers]: {'traits': {'faz_radius_cap': 0.26496646945612223, 't_crit': 65.25297629990673, 'thickness': 1.0194282931377023, 'nfl': 1.1054414445758898, 'density': 0.9170485
+   meta[seed]: 2001
+   layers npz: x (77,) float64; y (77,) float64; nfl (77, 77) float32; gcl (77, 77) float32; ipl (77, 77) float32; inl (77, 77) float32; opl (77, 77) float32; onl (77, 77) float32; pr (77, 77) float32
+== mesh/57_fovea3: nodes 135322 cols ['x', 'y', 'depth', 'pressure'] index int64 0..135321 unique True
+   segments 141265 cols ['a', 'b', 'radius', 'kind', 'bed', 'role', 'strand', 'path', 'flow', 'speed']
+   meta keys ['what', 'seed', 'field', 'anat', 'avascular_zone_outline_deg_mm', 'engine_zone_outline_deg_mm', 'layers', 'roles', 'perfusion_mm3_per_s_per_mm2_demand', 'crossings', 'wiring', 'flow', 'parameters', 'counts', 'seconds', 'peak_memory_mb']
+   field {'centre': [0.0, 0.0], 'side': 3.0, 'margin': 0.4}
+   node x: min -1.9334 max 1.9389 nan 0
+   node y: min -1.9453 max 1.9292 nan 0
+   node depth: min 0.0090 max 0.1581 nan 0
+   radius um: min 2.10 median 3.24 max 28.73 nan 0
+   kind {np.int8(1): np.int64(4197), np.int8(2): np.int64(9072), np.int8(3): np.int64(127996)} bed {np.int8(0): np.int64(3032), np.int8(1): np.int64(53047), np.int8(2): np.int64(41483), np.int8(3): np.int64(42642), np.int8(4): np.int64(1061)}
+   speed mm/s: nan 216 zero 1409 neg 0 median 0.310 p5 0.003 p95 1.771
+   capillary radius um median 3.18 p5 2.33 p95 4.37
+   segment ends missing from nodes 0; segment length um median 7.1 p95 9.3 max 117.2; zero-length 0
+   extent beyond field: x 0.433 / 0.439 mm, y 0.445 / 0.429 mm
+   meta[avascular_zone_outline_deg_mm]: [[0.0, 0.36403630814449145], [2.0, 0.3637863911095973], [4.0, 0.3636251001769705], [6.000000000000001, 0.36355294812199296], [8.0, 0.3635654689878355], [10.0, 0
+   meta[anat]: {'disc': [4.792861106610008, 0.6197328544362432], 'disc_radius': 0.9701053555425806, 'fovea': [0.0, 0.0], 'cup_radius': 0.5101766116969043, 'eye': {'caliber': 0
+   meta[layers]: {'traits': {'faz_radius_cap': 0.3330366211972882, 't_crit': 73.86006290821793, 'thickness': 0.9525865561928412, 'nfl': 0.9396742307614165, 'density': 0.94583841
+   meta[seed]: 57
+   layers npz: x (77,) float64; y (77,) float64; nfl (77, 77) float32; gcl (77, 77) float32; ipl (77, 77) float32; inl (77, 77) float32; opl (77, 77) float32; onl (77, 77) float32; pr (77, 77) float32
+== mesh/2001_fovea6: nodes 421160 cols ['x', 'y', 'depth', 'pressure'] index int64 0..421159 unique True
+   segments 438528 cols ['a', 'b', 'radius', 'kind', 'bed', 'role', 'strand', 'path', 'flow', 'speed']
+   meta keys ['what', 'seed', 'field', 'anat', 'avascular_zone_outline_deg_mm', 'engine_zone_outline_deg_mm', 'layers', 'roles', 'perfusion_mm3_per_s_per_mm2_demand', 'crossings', 'wiring', 'flow', 'parameters', 'counts', 'seconds', 'peak_memory_mb']
+   field {'centre': [0.0, 0.0], 'side': 6.0, 'margin': 0.4}
+   node x: min -3.4331 max 3.4728 nan 0
+   node y: min -3.4464 max 3.4574 nan 0
+   node depth: min 0.0102 max 0.2352 nan 0
+   radius um: min 2.10 median 3.33 max 82.54 nan 0
+   kind {np.int8(1): np.int64(11245), np.int8(2): np.int64(26634), np.int8(3): np.int64(400649)} bed {np.int8(0): np.int64(61256), np.int8(1): np.int64(140713), np.int8(2): np.int64(111459), np.int8(3): np.int64(121426), np.int8(4): np.int64(3674)}
+   speed mm/s: nan 568 zero 2485 neg 0 median 0.222 p5 0.007 p95 1.283
+   capillary radius um median 3.27 p5 2.41 p95 4.47
+   segment ends missing from nodes 0; segment length um median 7.1 p95 9.5 max 134.1; zero-length 0
+   extent beyond field: x 0.433 / 0.473 mm, y 0.446 / 0.457 mm
+   meta[avascular_zone_outline_deg_mm]: [[0.0, 0.24936179457571844], [2.0, 0.25295986081874855], [4.0, 0.25682846687587335], [6.000000000000001, 0.26092327552204025], [8.0, 0.2651951571301873], [10.0,
+   meta[anat]: {'disc': [4.757770947236729, 0.1814930186815863], 'disc_radius': 0.9788795013909256, 'fovea': [0.0, 0.0], 'cup_radius': 0.4587786052517082, 'eye': {'caliber': 1
+   meta[layers]: {'traits': {'faz_radius_cap': 0.26496646945612223, 't_crit': 65.25297629990673, 'thickness': 1.0194282931377023, 'nfl': 1.1054414445758898, 'density': 0.9170485
+   meta[seed]: 2001
+   layers npz: x (137,) float64; y (137,) float64; nfl (137, 137) float32; gcl (137, 137) float32; ipl (137, 137) float32; inl (137, 137) float32; opl (137, 137) float32; onl (137, 137) float32; pr (137, 137) float32
+== mesh/2001_temporal_superior3: nodes 64635 cols ['x', 'y', 'depth', 'pressure'] index int64 0..64634 unique True
+   segments 66527 cols ['a', 'b', 'radius', 'kind', 'bed', 'role', 'strand', 'path', 'flow', 'speed']
+   meta keys ['what', 'seed', 'field', 'anat', 'avascular_zone_outline_deg_mm', 'engine_zone_outline_deg_mm', 'layers', 'roles', 'perfusion_mm3_per_s_per_mm2_demand', 'crossings', 'wiring', 'flow', 'parameters', 'counts', 'seconds', 'peak_memory_mb']
+   field {'centre': [-4.24, 4.24], 'side': 3.0, 'margin': 0.4}
+   node x: min -6.1810 max -2.2958 nan 0
+   node y: min 2.2970 max 6.1708 nan 0
+   node depth: min 0.0127 max 0.1678 nan 0
+   radius um: min 2.10 median 3.33 max 61.50 nan 0
+   kind {np.int8(1): np.int64(1704), np.int8(2): np.int64(3961), np.int8(3): np.int64(60862)} bed {np.int8(0): np.int64(1970), np.int8(1): np.int64(22823), np.int8(2): np.int64(9111), np.int8(3): np.int64(32078), np.int8(4): np.int64(545)}
+   speed mm/s: nan 153 zero 735 neg 0 median 0.300 p5 0.002 p95 1.826
+   capillary radius um median 3.27 p5 2.39 p95 4.48
+   segment ends missing from nodes 0; segment length um median 7.1 p95 9.7 max 115.1; zero-length 0
+   extent beyond field: x 0.441 / 0.444 mm, y 0.443 / 0.431 mm
+   meta[avascular_zone_outline_deg_mm]: [[0.0, 0.24936179457571844], [2.0, 0.25295986081874855], [4.0, 0.25682846687587335], [6.000000000000001, 0.26092327552204025], [8.0, 0.2651951571301873], [10.0,
+   meta[anat]: {'disc': [4.757770947236729, 0.1814930186815863], 'disc_radius': 0.9788795013909256, 'fovea': [0.0, 0.0], 'cup_radius': 0.4587786052517082, 'eye': {'caliber': 1
+   meta[layers]: {'traits': {'faz_radius_cap': 0.26496646945612223, 't_crit': 65.25297629990673, 'thickness': 1.0194282931377023, 'nfl': 1.1054414445758898, 'density': 0.9170485
+   meta[seed]: 2001
+   layers npz: x (77,) float64; y (77,) float64; nfl (77, 77) float32; gcl (77, 77) float32; ipl (77, 77) float32; inl (77, 77) float32; opl (77, 77) float32; onl (77, 77) float32; pr (77, 77) float32
+== mesh/57_disc4p5: nodes 249712 cols ['x', 'y', 'depth', 'pressure'] index int64 0..249711 unique True
+   segments 258129 cols ['a', 'b', 'radius', 'kind', 'bed', 'role', 'strand', 'path', 'flow', 'speed']
+   meta keys ['what', 'seed', 'field', 'anat', 'avascular_zone_outline_deg_mm', 'engine_zone_outline_deg_mm', 'layers', 'roles', 'perfusion_mm3_per_s_per_mm2_demand', 'crossings', 'wiring', 'flow', 'parameters', 'counts', 'seconds', 'peak_memory_mb']
+   field {'centre': [4.79286111, 0.61973285], 'side': 4.5, 'margin': 0.4}
+   node x: min 2.0978 max 7.4849 nan 0
+   node y: min -2.0765 max 3.3128 nan 0
+   node depth: min 0.0150 max 0.3017 nan 0
+   radius um: min 2.10 median 3.22 max 77.90 nan 0
+   kind {np.int8(1): np.int64(5870), np.int8(2): np.int64(11479), np.int8(3): np.int64(240780)} bed {np.int8(0): np.int64(84591), np.int8(1): np.int64(52149), np.int8(2): np.int64(57598), np.int8(3): np.int64(61835), np.int8(4): np.int64(1956)}
+   speed mm/s: nan 463 zero 2454 neg 0 median 0.162 p5 0.001 p95 1.089
+   capillary radius um median 3.17 p5 2.35 p95 4.32
+   segment ends missing from nodes 0; segment length um median 7.0 p95 9.0 max 125.0; zero-length 0
+   extent beyond field: x 0.445 / 0.442 mm, y 0.446 / 0.443 mm
+   meta[avascular_zone_outline_deg_mm]: [[0.0, 0.36403630814449145], [2.0, 0.3637863911095973], [4.0, 0.3636251001769705], [6.000000000000001, 0.36355294812199296], [8.0, 0.3635654689878355], [10.0, 0
+   meta[anat]: {'disc': [4.792861106610008, 0.6197328544362432], 'disc_radius': 0.9701053555425806, 'fovea': [0.0, 0.0], 'cup_radius': 0.5101766116969043, 'eye': {'caliber': 0
+   meta[layers]: {'traits': {'faz_radius_cap': 0.3330366211972882, 't_crit': 73.86006290821793, 'thickness': 0.9525865561928412, 'nfl': 0.9396742307614165, 'density': 0.94583841
+   meta[seed]: 57
+   layers npz: x (107,) float64; y (107,) float64; nfl (107, 107) float32; gcl (107, 107) float32; ipl (107, 107) float32; inl (107, 107) float32; opl (107, 107) float32; onl (107, 107) float32; pr (107, 107) float32
+== units/2001_fovea3mm: nodes 166318 cols ['x', 'y', 'depth', 'pressure'] index int64 0..166317 unique True
+   segments 173998 cols ['a', 'b', 'radius', 'kind', 'bed', 'flow', 'speed', 'role', 'unit', 'link']
+   meta keys ['what', 'seed', 'field', 'anat', 'traits', 'avascular_zone_outline_mm', 'avascular_zone_outline_deg_mm', 'roles', 'columns', 'units', 'crossings', 'seconds', 'peak_memory_mb', 'unsolved_units']
+   field {'centre': [0.0, 0.0], 'side': 3.0, 'margin': 0.6}
+   node x: min -2.3479 max 2.4906 nan 0
+   node y: min -2.3507 max 2.3473 nan 0
+   node depth: min 0.0100 max 0.1603 nan 0
+   radius um: min 2.12 median 3.23 max 38.91 nan 0
+   kind {np.int8(1): np.int64(22277), np.int8(2): np.int64(17055), np.int8(3): np.int64(134666)} bed {np.int8(0): np.int64(20904), np.int8(1): np.int64(59627), np.int8(2): np.int64(44593), np.int8(3): np.int64(41935), np.int8(4): np.int64(6939)}
+   speed mm/s: nan 0 zero 592 neg 0 median 0.283 p5 0.029 p95 1.961
+   capillary radius um median 2.98 p5 2.12 p95 3.96
+   segment ends missing from nodes 0; segment length um median 9.4 p95 14.4 max 25.3; zero-length 0
+   extent beyond field: x 0.848 / 0.991 mm, y 0.851 / 0.847 mm
+   meta[avascular_zone_outline_deg_mm]: [[5.294302706893224, 0.29913596097612755], [11.50119925861736, 0.3525414352188818], [17.7080958103415, 0.3461131695541553], [23.91499236206564, 0.31261373361339
+   meta[anat]: {'disc': [4.757770947236729, 0.1814930186815863], 'disc_radius': 0.9788795013909256, 'fovea': [0.0, 0.0], 'cup_radius': 0.4587786052517082, 'eye': {'caliber': 1
+   meta[seed]: 2001
+   layers npz: x (211,) float64; y (211,) float64; z_nfl_gcl (211, 211) float32; z_gcl_ipl (211, 211) float32; z_ipl_inl (211, 211) float32; z_inl_opl (211, 211) float32; z_opl_onl (211, 211) float32; z_rpe (211, 211) float32
+== units/57_fovea3mm: nodes 176109 cols ['x', 'y', 'depth', 'pressure'] index int64 0..176108 unique True
+   segments 183759 cols ['a', 'b', 'radius', 'kind', 'bed', 'flow', 'speed', 'role', 'unit', 'link']
+   meta keys ['what', 'seed', 'field', 'anat', 'traits', 'avascular_zone_outline_mm', 'avascular_zone_outline_deg_mm', 'roles', 'columns', 'units', 'crossings', 'seconds', 'peak_memory_mb', 'unsolved_units']
+   field {'centre': [0.0, 0.0], 'side': 3.0, 'margin': 0.6}
+   node x: min -2.3695 max 2.4657 nan 0
+   node y: min -2.3481 max 2.3499 nan 0
+   node depth: min 0.0100 max 0.1714 nan 0
+   radius um: min 2.20 median 3.34 max 29.35 nan 0
+   kind {np.int8(1): np.int64(22768), np.int8(2): np.int64(17911), np.int8(3): np.int64(143080)} bed {np.int8(0): np.int64(31131), np.int8(1): np.int64(59450), np.int8(2): np.int64(43348), np.int8(3): np.int64(42642), np.int8(4): np.int64(7188)}
+   speed mm/s: nan 0 zero 375 neg 0 median 0.269 p5 0.028 p95 2.882
+   capillary radius um median 3.10 p5 2.20 p95 4.10
+   segment ends missing from nodes 0; segment length um median 9.1 p95 14.5 max 26.7; zero-length 1
+   extent beyond field: x 0.869 / 0.966 mm, y 0.848 / 0.850 mm
+   meta[avascular_zone_outline_deg_mm]: [[2.8261688058662284, 0.4207171341287904], [7.441553421250844, 0.4134262289036996], [12.05693803663546, 0.42105578928021714], [16.67232265202008, 0.455121084291
+   meta[anat]: {'disc': [4.792861106610008, 0.6197328544362432], 'disc_radius': 0.9701053555425806, 'fovea': [0.0, 0.0], 'cup_radius': 0.5101766116969043, 'eye': {'caliber': 0
+   meta[seed]: 57
+   layers npz: x (211,) float64; y (211,) float64; z_nfl_gcl (211, 211) float32; z_gcl_ipl (211, 211) float32; z_ipl_inl (211, 211) float32; z_inl_opl (211, 211) float32; z_opl_onl (211, 211) float32; z_rpe (211, 211) float32
+== units/2001_fovea6mm: nodes 440798 cols ['x', 'y', 'depth', 'pressure'] index int64 0..440797 unique True
+   segments 458913 cols ['a', 'b', 'radius', 'kind', 'bed', 'flow', 'speed', 'role', 'unit', 'link']
+   meta keys ['what', 'seed', 'field', 'anat', 'traits', 'avascular_zone_outline_mm', 'avascular_zone_outline_deg_mm', 'roles', 'columns', 'units', 'crossings', 'seconds', 'peak_memory_mb', 'unsolved_units']
+   field {'centre': [0.0, 0.0], 'side': 6.0, 'margin': 0.6}
+   node x: min -3.8495 max 3.9738 nan 0
+   node y: min -3.9210 max 3.8471 nan 0
+   node depth: min 0.0100 max 0.1958 nan 0
+   radius um: min 2.12 median 3.14 max 82.69 nan 0
+   kind {np.int8(1): np.int64(47779), np.int8(2): np.int64(39193), np.int8(3): np.int64(371941)} bed {np.int8(0): np.int64(76886), np.int8(1): np.int64(148006), np.int8(2): np.int64(109457), np.int8(3): np.int64(109766), np.int8(4): np.int64(14798)}
+   speed mm/s: nan 0 zero 2309 neg 0 median 0.224 p5 0.023 p95 1.871
+   capillary radius um median 2.93 p5 2.12 p95 3.95
+   segment ends missing from nodes 0; segment length um median 9.3 p95 14.5 max 27.1; zero-length 0
+   extent beyond field: x 0.849 / 0.974 mm, y 0.921 / 0.847 mm
+   meta[avascular_zone_outline_deg_mm]: [[5.294302706893224, 0.29913596097612755], [11.50119925861736, 0.3525414352188818], [17.7080958103415, 0.3461131695541553], [23.91499236206564, 0.31261373361339
+   meta[anat]: {'disc': [4.757770947236729, 0.1814930186815863], 'disc_radius': 0.9788795013909256, 'fovea': [0.0, 0.0], 'cup_radius': 0.4587786052517082, 'eye': {'caliber': 1
+   meta[seed]: 2001
+   layers npz: x (361,) float64; y (361,) float64; z_nfl_gcl (361, 361) float32; z_gcl_ipl (361, 361) float32; z_ipl_inl (361, 361) float32; z_inl_opl (361, 361) float32; z_opl_onl (361, 361) float32; z_rpe (361, 361) float32
+== units/2001_temporalsuperior3mm: nodes 87670 cols ['x', 'y', 'depth', 'pressure'] index int64 0..87669 unique True
+   segments 90323 cols ['a', 'b', 'radius', 'kind', 'bed', 'flow', 'speed', 'role', 'unit', 'link']
+   meta keys ['what', 'seed', 'field', 'anat', 'traits', 'avascular_zone_outline_mm', 'avascular_zone_outline_deg_mm', 'roles', 'columns', 'units', 'crossings', 'seconds', 'peak_memory_mb', 'unsolved_units']
+   field {'centre': [-4.24, 4.24], 'side': 3.0, 'margin': 0.6}
+   node x: min -6.5893 max -1.8925 nan 0
+   node y: min 1.8906 max 6.5862 nan 0
+   node depth: min 0.0098 max 0.1571 nan 0
+   radius um: min 2.12 median 3.21 max 61.67 nan 0
+   kind {np.int8(1): np.int64(10880), np.int8(2): np.int64(11242), np.int8(3): np.int64(68201)} bed {np.int8(1): np.int64(38964), np.int8(2): np.int64(15852), np.int8(3): np.int64(33733), np.int8(4): np.int64(1774)}
+   speed mm/s: nan 0 zero 1219 neg 0 median 0.265 p5 0.017 p95 2.590
+   capillary radius um median 2.93 p5 2.12 p95 3.95
+   segment ends missing from nodes 0; segment length um median 10.1 p95 15.1 max 25.6; zero-length 0
+   extent beyond field: x 0.849 / 0.847 mm, y 0.849 / 0.846 mm
+   meta[avascular_zone_outline_deg_mm]: [[5.294302706893224, 0.29913596097612755], [11.50119925861736, 0.3525414352188818], [17.7080958103415, 0.3461131695541553], [23.91499236206564, 0.31261373361339
+   meta[anat]: {'disc': [4.757770947236729, 0.1814930186815863], 'disc_radius': 0.9788795013909256, 'fovea': [0.0, 0.0], 'cup_radius': 0.4587786052517082, 'eye': {'caliber': 1
+   meta[seed]: 2001
+   layers npz: x (211,) float64; y (211,) float64; z_nfl_gcl (211, 211) float32; z_gcl_ipl (211, 211) float32; z_ipl_inl (211, 211) float32; z_inl_opl (211, 211) float32; z_opl_onl (211, 211) float32; z_rpe (211, 211) float32
+== units/57_disc4p5mm: nodes 298293 cols ['x', 'y', 'depth', 'pressure'] index int64 0..298292 unique True
+   segments 306461 cols ['a', 'b', 'radius', 'kind', 'bed', 'flow', 'speed', 'role', 'unit', 'link']
+   meta keys ['what', 'seed', 'field', 'anat', 'traits', 'avascular_zone_outline_mm', 'avascular_zone_outline_deg_mm', 'roles', 'columns', 'units', 'crossings', 'seconds', 'peak_memory_mb', 'unsolved_units']
+   field {'centre': [4.792861106610008, 0.6197328544362432], 'side': 4.5, 'margin': 0.6}
+   node x: min 1.6956 max 7.8921 nan 0
+   node y: min -2.4791 max 3.7192 nan 0
+   node depth: min 0.0100 max 0.4358 nan 0
+   radius um: min 2.20 median 3.21 max 77.90 nan 0
+   kind {np.int8(1): np.int64(24821), np.int8(2): np.int64(21642), np.int8(3): np.int64(259998)} bed {np.int8(0): np.int64(118140), np.int8(1): np.int64(76910), np.int8(2): np.int64(47387), np.int8(3): np.int64(58671), np.int8(4): np.int64(5353)}
+   speed mm/s: nan 64 zero 725 neg 0 median 0.199 p5 0.023 p95 2.953
+   capillary radius um median 3.05 p5 2.20 p95 4.17
+   segment ends missing from nodes 0; segment length um median 8.0 p95 14.2 max 31.5; zero-length 0
+   extent beyond field: x 0.847 / 0.849 mm, y 0.849 / 0.849 mm
+   meta[avascular_zone_outline_deg_mm]: [[2.8261688058662284, 0.4207171341287904], [7.441553421250844, 0.4134262289036996], [12.05693803663546, 0.42105578928021714], [16.67232265202008, 0.455121084291
+   meta[anat]: {'disc': [4.792861106610008, 0.6197328544362432], 'disc_radius': 0.9701053555425806, 'fovea': [0.0, 0.0], 'cup_radius': 0.5101766116969043, 'eye': {'caliber': 0
+   meta[seed]: 57
+   layers npz: x (286,) float64; y (286,) float64; z_nfl_gcl (286, 286) float32; z_gcl_ipl (286, 286) float32; z_ipl_inl (286, 286) float32; z_inl_opl (286, 286) float32; z_opl_onl (286, 286) float32; z_rpe (286, 286) float32
+== growth/2001_fovea3: nodes 68080 cols ['x', 'y', 'depth', 'pressure', 'tree_node', 'lowered'] index int64 0..68079 unique True
+   segments 74073 cols ['a', 'b', 'radius', 'kind', 'bed', 'flow', 'speed', 'role', 'edge', 'arterial_side', 'exact']
+   meta keys ['what', 'seed', 'field', 'made_this_far_beyond_the_field_mm', 'anat', 'avascular_zone_outline_deg_mm', 'layer_traits', 'bed_traits', 'flow_per_demand_mm3_s_per_mm2', 'roles', 'feeding_pathways', 'draining_pathways', 'collecting_venules', 'crossings', 'notes', 'timing_s', 'cost']
+   field {'centre': [0.0, 0.0], 'side': 3.0, 'margin': 0.4}
+   node x: min -1.9576 max 1.9865 nan 0
+   node y: min -1.9380 max 1.9813 nan 0
+   node depth: min 0.0107 max 0.2164 nan 0
+   radius um: min 2.17 median 3.55 max 38.38 nan 0
+   kind {np.int64(1): np.int64(7456), np.int64(2): np.int64(5922), np.int64(3): np.int64(60695)} bed {np.int64(0): np.int64(10304), np.int64(1): np.int64(26160), np.int64(2): np.int64(20109), np.int64(3): np.int64(17367), np.int64(4): np.int64(133)}
+   speed mm/s: nan 0 zero 11 neg 0 median 0.211 p5 0.016 p95 1.422
+   capillary radius um median 3.41 p5 2.73 p95 4.29
+   segment ends missing from nodes 0; segment length um median 13.8 p95 25.7 max 165.8; zero-length 0
+   extent beyond field: x 0.458 / 0.486 mm, y 0.438 / 0.481 mm
+   meta[avascular_zone_outline_deg_mm]: [[0.0, 0.2641249349852893], [2.0, 0.2664384017308927], [4.0, 0.2697619808414643], [6.000000000000001, 0.2741589104303324], [8.0, 0.2796284747095689], [10.0, 0.2
+   meta[anat]: {'disc': [4.757770947236729, 0.1814930186815863], 'disc_radius': 0.9788795013909256, 'fovea': [0.0, 0.0], 'cup_radius': 0.4587786052517082, 'eye': {'caliber': 1
+   meta[seed]: 2001
+== growth/57_fovea3: nodes 81530 cols ['x', 'y', 'depth', 'pressure', 'tree_node', 'lowered'] index int64 0..81529 unique True
+   segments 89544 cols ['a', 'b', 'radius', 'kind', 'bed', 'flow', 'speed', 'role', 'edge', 'arterial_side', 'exact']
+   meta keys ['what', 'seed', 'field', 'made_this_far_beyond_the_field_mm', 'anat', 'avascular_zone_outline_deg_mm', 'layer_traits', 'bed_traits', 'flow_per_demand_mm3_s_per_mm2', 'roles', 'feeding_pathways', 'draining_pathways', 'collecting_venules', 'crossings', 'notes', 'timing_s', 'cost']
+   field {'centre': [0.0, 0.0], 'side': 3.0, 'margin': 0.4}
+   node x: min -1.9334 max 1.9681 nan 0
+   node y: min -1.9812 max 1.9768 nan 0
+   node depth: min 0.0113 max 0.1902 nan 0
+   radius um: min 1.70 median 2.97 max 28.73 nan 0
+   kind {np.int64(1): np.int64(4725), np.int64(2): np.int64(3284), np.int64(3): np.int64(81535)} bed {np.int64(0): np.int64(12001), np.int64(1): np.int64(30995), np.int64(2): np.int64(25101), np.int64(3): np.int64(21332), np.int64(4): np.int64(115)}
+   speed mm/s: nan 0 zero 0 neg 0 median 0.208 p5 0.017 p95 1.406
+   capillary radius um median 2.92 p5 2.29 p95 3.73
+   segment ends missing from nodes 0; segment length um median 13.4 p95 22.2 max 143.9; zero-length 0
+   extent beyond field: x 0.433 / 0.468 mm, y 0.481 / 0.477 mm
+   meta[avascular_zone_outline_deg_mm]: [[0.0, 0.31971907706514563], [2.0, 0.3169002394169986], [4.0, 0.3151520476918301], [6.000000000000001, 0.3148313644429409], [8.0, 0.3161918415038592], [10.0, 0.
+   meta[anat]: {'disc': [4.792861106610008, 0.6197328544362432], 'disc_radius': 0.9701053555425806, 'fovea': [0.0, 0.0], 'cup_radius': 0.5101766116969043, 'eye': {'caliber': 0
+   meta[seed]: 57
+== growth/2001_fovea6: nodes 235950 cols ['x', 'y', 'depth', 'pressure', 'tree_node', 'lowered'] index int64 0..235949 unique True
+   segments 255833 cols ['a', 'b', 'radius', 'kind', 'bed', 'flow', 'speed', 'role', 'edge', 'arterial_side', 'exact']
+   meta keys ['what', 'seed', 'field', 'made_this_far_beyond_the_field_mm', 'anat', 'avascular_zone_outline_deg_mm', 'layer_traits', 'bed_traits', 'flow_per_demand_mm3_s_per_mm2', 'roles', 'feeding_pathways', 'draining_pathways', 'collecting_venules', 'crossings', 'notes', 'timing_s', 'cost']
+   field {'centre': [0.0, 0.0], 'side': 6.0, 'margin': 0.4}
+   node x: min -3.4697 max 3.4802 nan 0
+   node y: min -3.4827 max 3.5173 nan 0
+   node depth: min 0.0107 max 0.2951 nan 0
+   radius um: min 1.90 median 3.48 max 82.54 nan 0
+   kind {np.int64(1): np.int64(19278), np.int64(2): np.int64(14737), np.int64(3): np.int64(221818)} bed {np.int64(0): np.int64(62205), np.int64(1): np.int64(79389), np.int64(2): np.int64(58664), np.int64(3): np.int64(55204), np.int64(4): np.int64(371)}
+   speed mm/s: nan 0 zero 0 neg 0 median 0.163 p5 0.012 p95 1.235
+   capillary radius um median 3.39 p5 2.69 p95 4.24
+   segment ends missing from nodes 0; segment length um median 13.4 p95 23.8 max 187.2; zero-length 0
+   extent beyond field: x 0.470 / 0.480 mm, y 0.483 / 0.517 mm
+   meta[avascular_zone_outline_deg_mm]: [[0.0, 0.2641249349852893], [2.0, 0.2664384017308927], [4.0, 0.2697619808414643], [6.000000000000001, 0.2741589104303324], [8.0, 0.2796284747095689], [10.0, 0.2
+   meta[anat]: {'disc': [4.757770947236729, 0.1814930186815863], 'disc_radius': 0.9788795013909256, 'fovea': [0.0, 0.0], 'cup_radius': 0.4587786052517082, 'eye': {'caliber': 1
+   meta[seed]: 2001
+== growth/2001_temporal3: nodes 37140 cols ['x', 'y', 'depth', 'pressure', 'tree_node', 'lowered'] index int64 0..37139 unique True
+   segments 39534 cols ['a', 'b', 'radius', 'kind', 'bed', 'flow', 'speed', 'role', 'edge', 'arterial_side', 'exact']
+   meta keys ['what', 'seed', 'field', 'made_this_far_beyond_the_field_mm', 'anat', 'avascular_zone_outline_deg_mm', 'layer_traits', 'bed_traits', 'flow_per_demand_mm3_s_per_mm2', 'roles', 'feeding_pathways', 'draining_pathways', 'collecting_venules', 'crossings', 'notes', 'timing_s', 'cost']
+   field {'centre': [-4.24, 4.24], 'side': 3.0, 'margin': 0.4}
+   node x: min -6.1810 max -2.2478 nan 0
+   node y: min 2.2578 max 6.3212 nan 0
+   node depth: min 0.0120 max 0.3118 nan 0
+   radius um: min 1.77 median 3.63 max 61.50 nan 0
+   kind {np.int64(1): np.int64(6130), np.int64(2): np.int64(4192), np.int64(3): np.int64(29212)} bed {np.int64(0): np.int64(1952), np.int64(1): np.int64(15653), np.int64(2): np.int64(6867), np.int64(3): np.int64(14964), np.int64(4): np.int64(98)}
+   speed mm/s: nan 0 zero 45 neg 0 median 0.167 p5 0.012 p95 1.534
+   capillary radius um median 3.39 p5 2.67 p95 4.28
+   segment ends missing from nodes 0; segment length um median 14.7 p95 38.0 max 246.3; zero-length 0
+   extent beyond field: x 0.441 / 0.492 mm, y 0.482 / 0.581 mm
+   meta[avascular_zone_outline_deg_mm]: [[0.0, 0.2641249349852893], [2.0, 0.2664384017308927], [4.0, 0.2697619808414643], [6.000000000000001, 0.2741589104303324], [8.0, 0.2796284747095689], [10.0, 0.2
+   meta[anat]: {'disc': [4.757770947236729, 0.1814930186815863], 'disc_radius': 0.9788795013909256, 'fovea': [0.0, 0.0], 'cup_radius': 0.4587786052517082, 'eye': {'caliber': 1
+   meta[seed]: 2001
+== growth/57_disc4.5: nodes 172635 cols ['x', 'y', 'depth', 'pressure', 'tree_node', 'lowered'] index int64 0..172634 unique True
+   segments 185409 cols ['a', 'b', 'radius', 'kind', 'bed', 'flow', 'speed', 'role', 'edge', 'arterial_side', 'exact']
+   meta keys ['what', 'seed', 'field', 'made_this_far_beyond_the_field_mm', 'anat', 'avascular_zone_outline_deg_mm', 'layer_traits', 'bed_traits', 'flow_per_demand_mm3_s_per_mm2', 'roles', 'feeding_pathways', 'draining_pathways', 'collecting_venules', 'crossings', 'notes', 'timing_s', 'cost']
+   field {'centre': [4.7929, 0.6197], 'side': 4.5, 'margin': 0.4}
+   node x: min 2.0978 max 7.5456 nan 0
+   node y: min -2.1068 max 3.3343 nan 0
+   node depth: min 0.0177 max 0.3770 nan 0
+   radius um: min 1.65 median 2.88 max 77.90 nan 0
+   kind {np.int64(1): np.int64(4702), np.int64(2): np.int64(3693), np.int64(3): np.int64(177014)} bed {np.int64(0): np.int64(78928), np.int64(1): np.int64(40648), np.int64(2): np.int64(31368), np.int64(3): np.int64(34286), np.int64(4): np.int64(179)}
+   speed mm/s: nan 0 zero 12 neg 0 median 0.120 p5 0.010 p95 0.849
+   capillary radius um median 2.86 p5 2.28 p95 3.61
+   segment ends missing from nodes 0; segment length um median 12.3 p95 22.4 max 205.4; zero-length 0
+   extent beyond field: x 0.445 / 0.503 mm, y 0.476 / 0.465 mm
+   meta[avascular_zone_outline_deg_mm]: [[0.0, 0.31971907706514563], [2.0, 0.3169002394169986], [4.0, 0.3151520476918301], [6.000000000000001, 0.3148313644429409], [8.0, 0.3161918415038592], [10.0, 0.
+   meta[anat]: {'disc': [4.792861106610008, 0.6197328544362432], 'disc_radius': 0.9701053555425806, 'fovea': [0.0, 0.0], 'cup_radius': 0.5101766116969043, 'eye': {'caliber': 0
+   meta[seed]: 57
+== standin/eye2001_3mm: nodes 20225 cols ['x', 'y', 'depth'] index int64 0..20224 unique True
+   segments 22278 cols ['a', 'b', 'radius', 'kind', 'bed', 'flow', 'speed']
+   meta keys ['what', 'seed', 'field', 'anat', 'avascular_zone_outline_deg_mm']
+   field {'centre': [0.0, 0.0], 'side': 3.0, 'margin': 0.4}
+   node x: min -125.8305 max 69.7176 nan 0
+   node y: min -420.6798 max 301.2147 nan 0
+   node depth: min 0.0450 max 0.1570 nan 0
+   radius um: min 1.80 median 2.88 max 38.38 nan 0
+   kind {np.int64(1): np.int64(1257), np.int64(2): np.int64(1325), np.int64(3): np.int64(19696)} bed {np.int64(1): np.int64(10255), np.int64(2): np.int64(6508), np.int64(3): np.int64(5515)}
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging_instrument/engineering/tools/look_networks.py:30: RuntimeWarning: All-NaN slice encountered
+  print(f"   speed mm/s: nan {int(np.isnan(sp).sum())} zero {int((sp==0).sum())} neg {int((sp<0).sum())} median {np.nanmedian(np.abs(sp)):.3f} p5 {np.nanpercentile(np.abs(sp),5):.3f} p95 {np.nanpercentile(np.abs(sp),95):.3f}")
+/opt/vev/lib/python3.11/site-packages/numpy/lib/_nanfunctions_impl.py:1396: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+   speed mm/s: nan 22278 zero 0 neg 0 median nan p5 nan p95 nan
+   capillary radius um median 2.80 p5 1.98 p95 3.61
+   segment ends missing from nodes 0; segment length um median 46.6 p95 99.4 max 156.7; zero-length 0
+   extent beyond field: x 0.449 / 0.441 mm, y 0.438 / 0.427 mm
+   meta[avascular_zone_outline_deg_mm]: [[0.0, 0.25451079150040934], [2.0, 0.2581831531344063], [4.0, 0.26213164087799745], [6.0, 0.2663110020000646], [8.0, 0.2706710924106082], [10.0, 0.2751576366371
+   meta[anat]: {'disc': [4.757770947236729, 0.1814930186815863], 'disc_radius': 0.9788795013909256, 'fovea': [0.0, 0.0], 'cup_radius': 0.4587786052517082, 'eye': {'caliber': 1
+   meta[seed]: 2001
+== standin/eye2003_3mm: nodes 20360 cols ['x', 'y', 'depth'] index int64 0..20359 unique True
+   segments 22511 cols ['a', 'b', 'radius', 'kind', 'bed', 'flow', 'speed']
+   meta keys ['what', 'seed', 'field', 'anat', 'avascular_zone_outline_deg_mm']
+   field {'centre': [0.0, 0.0], 'side': 3.0, 'margin': 0.4}
+   node x: min -450.1498 max 48.8558 nan 0
+   node y: min -85.1492 max 50.8988 nan 0
+   node depth: min 0.0450 max 0.1570 nan 0
+   radius um: min 1.80 median 2.89 max 26.68 nan 0
+   kind {np.int64(1): np.int64(1344), np.int64(2): np.int64(1305), np.int64(3): np.int64(19862)} bed {np.int64(1): np.int64(10498), np.int64(2): np.int64(6508), np.int64(3): np.int64(5505)}
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/judging_instrument/engineering/tools/look_networks.py:30: RuntimeWarning: All-NaN slice encountered
+  print(f"   speed mm/s: nan {int(np.isnan(sp).sum())} zero {int((sp==0).sum())} neg {int((sp<0).sum())} median {np.nanmedian(np.abs(sp)):.3f} p5 {np.nanpercentile(np.abs(sp),5):.3f} p95 {np.nanpercentile(np.abs(sp),95):.3f}")
+/opt/vev/lib/python3.11/site-packages/numpy/lib/_nanfunctions_impl.py:1396: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+   speed mm/s: nan 22511 zero 0 neg 0 median nan p5 nan p95 nan
+   capillary radius um median 2.81 p5 1.99 p95 3.63
+   segment ends missing from nodes 0; segment length um median 46.0 p95 99.3 max 157.1; zero-length 0
+   extent beyond field: x 0.454 / 0.443 mm, y 0.438 / 0.430 mm
+   meta[avascular_zone_outline_deg_mm]: [[0.0, 0.2782006769211133], [2.0, 0.2784003176287546], [4.0, 0.2784474761699859], [6.0, 0.27833768585859725], [8.0, 0.27806952275203406], [10.0, 0.2776446581299
+   meta[anat]: {'disc': [4.609928931070772, 0.4730533237268593], 'disc_radius': 0.923996452736316, 'fovea': [0.0, 0.0], 'cup_radius': 0.5315912733539596, 'eye': {'caliber': 0.
+   meta[seed]: 2003
+== standin/eye2001_6mm: nodes 63126 cols ['x', 'y', 'depth'] index int64 0..63125 unique True
+   segments 71559 cols ['a', 'b', 'radius', 'kind', 'bed', 'flow', 'speed']
+   meta keys ['what', 'seed', 'field', 'anat', 'avascular_zone_outline_deg_mm']
+   field {'centre': [0.0, 0.0], 'side': 6.0, 'margin': 0.4}
+   node x: min -1120.5210 max 1942.3764 nan 0

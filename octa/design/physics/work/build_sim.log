@@ -1,0 +1,6 @@
+angiovue_3mm: 20 s, 4.0 s per render
+angiovue_6mm_hd: 27 s, 10.9 s per render
+triton_3mm: 24 s, 4.4 s per render
+triton_6mm: 28 s, 11.0 s per render
+plex_3mm: 32 s, 6.2 s per render
+plex_6mm: 50 s, 19.2 s per render

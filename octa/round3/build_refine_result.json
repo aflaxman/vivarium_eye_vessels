@@ -1,0 +1,207 @@
+{
+ "design_path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/design.md",
+ "summary": "Second version of the prototype \"combined\" (the first, as it was judged, is kept whole under /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/v1/). No composite score anywhere; every number stands by itself in design.md section 6 and in measured.json.\n\nSUPERFICIAL BED. Grown by tips from places on the thin twigs and from the ring. Its capillaries run from the nearest drawn artery to the nearest drawn vein. Beside an artery of 20 um and more it keeps a sleeve of about 26 to 33 um a side free; it passes under veins and under thin drawn vessels without a gap. Its length per area is flat from 400 um out (v1 had a hump of 22 % at 0.5 to 0.6 mm). Its lumens differ more from vessel to vessel than in the other beds.\n\nTHE RING. One closed chain laid 1.5 um outside the declared outline of the avascular zone. About every 110 um a vessel leaves it, at 35 to 70 degrees to the radius, to either side by a hash (v1: within 35 degrees of the radius every 70 um, which the judge read as spokes). The length asked of the superficial bed dips by up to 17 % in a band 0.03 to 0.75 mm outside the outline.\n\nINTERMEDIATE BED. One net again, grown in plan as sprouts grew it. Its third dimension is in its depth: every vessel between two junctions keeps to one of two levels inside the thickness the layer model gives the bed (a hash of the vessel's name), every junction to one of the two (a hash of its 1 um cell), and a vessel whose level is not its junction's runs obliquely over its first 25 um. It begins 2 um of inner retina beyond the critical thickness; a tip that arrives at its inner edge joins the superficial bed or ends, so there is no arcade along the edge. This is the form the coordinator's note of 16:39 preferred (one plane in plan, steep links, density kept). What it cost: its loop is 38 % over the published area, and it is not the steepest of the three beds.\n\nDEEP BED. Collecting venules as fixed chains; tips head half to the venule and half to the foot of its ascent, three short venules at the foot. New: it turns faster to that heading, its second wave of growth is evened between dense and sparse eyes, and its inner edge is made of ends of loops.\n\nNERVE FIBRE BED. Still round 1's rule: parallel capillaries along the fibre axis, joined to the superficial bed at their two ends. Only two numbers changed: length uniform in 0.25 to 0.70 mm, and 12 % fewer. It is NOT the specification's rule 3.6.\n\nWIRING. A vessel on no way from a drawn artery to a drawn vein goes only if the dead branch that begins with its own block, with all that hangs on it, is at most 0.5 mm across; a wider one is left standing and counted (none in what is saved in 29 fields).\n\nWHERE IT STANDS. Met: A1, A2, A4, A5, B2, B3, B4, B6, C3. Near: A3, B1, B7, B8, B9, B10. Missed: B5 (intermediate loop), C1 (flow: F4, F5, F8). C2 is reported: the solve needs 67.8 mmHg where the tree has 46.8.\n\nFOUR THINGS GOT WORSE SINCE v1, each a price of a repair:\n- B1 on the eight eyes fell from 0.956 to 0.948 (the dip; found during the final run, not re-run without it).\n- Lumens of the superficial and the intermediate bed pass through each other 8.9 times per field (v1 3.9), all within 0.5 mm of the centre (the earlier beginning of the intermediate bed).\n- By the code that reads tracings and networks alike, the first 60 um behind the ring now run round more than the tracings (0.243; tracings 0.335; v1 0.304), although the judge's own band there is at 0.43.\n- The intermediate loop went from 5,557 um2 (projection of two planes) to 7,469 um2 (one net).\n\nThree short experiments at the end (not in the delivery; design.md section 8, item 11) show that none of the first three has a middle value that keeps both sides.",
+ "taken_from": [
+  "From sprouts (round 2), unchanged in kind: beds grown by tips with local rules in rounds (sprout.py, bedgrow.py), seeds on a lattice fixed in the tissue, every choice a splitmix64 hash of whole-number names (hashing.py), field + margin 0.4 mm saved + halo 1.0 mm built and not saved; the growth of the intermediate bed in plan (drive 0.53, life 12 to 30 steps); the deep bed's collecting venule as a fixed chain with tips that converge on it and side branches at 40 to 70 degrees; 25 hashed inlets per mm2 for the deep bed.",
+  "From lobules (round 2): the aim of a deep bed that converges on its collecting venules as far out as lobules' does (cos^2 to the foot 0.69 / 0.65 / 0.62 / 0.62), reached by a rule without an order: heading half to the venule and half to the foot of its ascent, three short venules at the foot (v1), a faster turn to that heading (new). Lobules' strands laid in order are not taken.",
+  "From fitted (round 2): the empty lane beside arteries and beside arteries only (here a sleeve of radius + clearance at which a tip ends), and every vessel on a way from a drawn artery to a drawn vein. Fitted's foam is not taken.",
+  "From the specification and its rig: the capillary-free zone by I1 (3.2 step 3, 3.3); the superficial sheet lowered under every drawn vessel it meets without a place (3.2 step 10, the rig's H5); the terminal ring as one closed chain on the declared outline (2.4, D6); the tie of a bare twig tip to a bed (5.2 item 6); the thickness the layer model gives the intermediate bed (2.2), inside which its two levels lie; the range of lengths of a nerve fibre capillary (3.6 item 2); the boundary conditions of 5.4 for the flow that is measured. NOT taken: the honeycomb (3.1, 3.2), the plan of places, pathways and ties (5.1, 5.2), the lumens by pathway (5.3), the flow rules, rule 3.6 as a whole. The rig's code is not used.",
+  "From units (round 1), unchanged as in every round 2 design: the node table of an eye, the layer model, the declared outline of the avascular zone, the depth of drawn vessels and their crossings, the places where the beds meet the trees, the exchange format with the layer file, and the rule of the nerve fibre bed (two of its numbers changed).",
+  "New in v1 (the first two builders), kept: the ring laid and not grown; the end of a tip at an artery's sleeve; ways of bounded length (0.30 mm); wire.prune_dead and wire.tie_bare_tips; the one function through which every drawn piece passes (field.drawn_pieces, still the identity). Given up from v1: the intermediate bed as two planes grown apart.",
+  "New in this stage: (1) the intermediate bed as one net on two levels (field.icp_node_depth; bedgrow.grow_bed(..., depth_nodes=)); (2) the removal of vessels on no way by a rule with a bound of 0.5 mm, on the tree of blocks and cut nodes (wire._no_blood, PARAMS prune_reach); (3) vessels that leave the ring obliquely to either side (ring_spoke_lean_deg, ring_spoke_every) and the dip of the superficial length round the zone (foveal_dip, field.dip); (4) the second wave of growth evened between dense and sparse tissue in the two deeper beds (far_even); (5) a tip that ends at the inner edge of a deeper bed, so no arcade (sprout.GROW rim_ends); (6) the faster turn of the deep bed to its venule (align, seed_dev_deg, axis_noise dcp); (7) more spread of the lumens of the superficial bed (lumen_sd in a bed's group); (8) bounded lengths of the nerve fibre capillaries (rpc_length_range) and 12 % fewer (rpc_more). proto/rose_sheet.py and proto/rose_tiles.py were removed from the prototype (judge's fault 12).",
+  "Options written, tried and switched off (each with its numbers in log.md): a capillary of the superficial bed that passes under an artery (under_artery_every), tips that turn back from a sleeve (stop_turn_deg, with sleeve_scale 1.5), v1's variant with longer strands.",
+  "For a caller of v1 (coordinator's note of 16:39): the entry points assemble.make, field.build, field.drawn_pieces, proto/make_networks.py and py.sh keep their names, arguments and argument defaults. design.md section 0.1 lists every changed signature and default with the parameters that give v1's behaviour; work/params_diff.py prints every default that differs between v1/proto and proto. The two-plane intermediate bed is not available by a parameter; v1/proto builds it."
+ ],
+ "requirements": [
+  {
+   "id": "A1",
+   "target": "No piece, lumen or label differs between two fields of one eye where they overlap, field proper and saved margin alike: same centre (3 mm in 6 mm), another centre (4 mm about (0.5, 0)), an odd centre (3 mm about (0.137, -0.291)); eyes 6001 to 6008 and two eyes nobody has built",
+   "mine": "0 pieces, 0 lumens, 0 labels differ in 36 comparisons: fourteen eyes (6001 to 6008, 6101 to 6104, 6201, 6202) 3 mm at the fovea against 4 mm about (0.5, 0); eye 6001 3 mm in 6 mm and at the odd centre; the odd centre of the unseen eyes 6101 and 6201; field proper and what is saved, the nerve fibre bed included. In addition each of the eight delivered 3 mm fields, built again with a halo of 1.2 mm instead of 1.0, is the delivered build piece for piece (16 comparisons, 0 differences).",
+   "by_whose_code": "The round 3 anatomy judge's same_tissue.py (octa/round3/judging/anatomy_a/code, called read-only) on fields built by work/final2.sh and work/reach2.sh with hash seeds 0, 7 and 4242; records in rules/",
+   "verdict": "meets"
+  },
+  {
+   "id": "A2",
+   "target": "Every choice a hash of whole numbers that name something the tissue has; no generator with state; nothing that depends on an order; the same bytes from two fresh processes with different PYTHONHASHSEED",
+   "mine": "Every new choice is a splitmix64 hash of whole-number names: the level of a vessel of the intermediate bed (its name), of a junction (its 1 um cell), the side and the lean of a vessel that leaves the ring (the ring node). No generator with state is added (units' layers.py, plan.py, tissue.py keep their seeded ones, as in every design). The level of a node is written symmetric in the two ends of its vessel; the removal reads sets. Nodes, segments and layer file of eye 6001 have the same md5 from two processes with PYTHONHASHSEED 0 and 4242.",
+   "by_whose_code": "md5 of the three files of a second build (work/final2.sh, rules/bytes_6001.txt); the code read for generators and orders",
+   "verdict": "meets"
+  },
+  {
+   "id": "A3",
+   "target": "A bounded reach, stated, measured by building with a smaller halo, and built with room to spare beyond what is saved",
+   "mine": "NOT stated as one strict bound: growth has none below the 1.0 mm that is built, as in sprouts and v1 (the beds are grown one after the other, so their reaches add). Stated bounds of single rules: the removal 0.5 mm (new), a way 0.30 mm, a nerve fibre capillary 0.35 mm from its seed with a join within 0.09 mm (new). Measured in 17 builds of 11 eyes with a halo of 0.8, 0.6, 0.3 mm or none: the farthest piece or lumen that changes lies 0.87 mm from the edge of a built box for the grown beds (deep bed of eye 6007) and 0.85 mm for the nerve fibre bed (eye 6003); the judge found 0.80 and 0.93 mm for v1 in 30 builds. Room to spare: 0.13 mm. My first seven builds had shown 0.72 and 0.60 mm, so more builds may find more. The field proper is unchanged in all 14 builds with a halo of 0.3 mm or more; with a halo of 1.2 mm all eight delivered fields are unchanged.",
+   "by_whose_code": "Judge's same_tissue.py on builds with less and with more tissue round the field (work/final2.sh, work/reach0.sh, work/reach1.sh, work/reach2.sh)",
+   "verdict": "near"
+  },
+  {
+   "id": "A4",
+   "target": "No blind end, no island, no part joined to arteries only or veins only, at most one vessel per field on no way from a drawn artery to a drawn vein, no tip of a drawn twig with nothing at it; by a rule with a bounded reach",
+   "mine": "0 vessels on no way per field in the eight eyes and in six unseen eyes; 0 blind ends, 0 islands, 0 parts joined to one side, 0 bare twig tips. The rule has a bound now (judge's fault 4): a vessel goes only if the dead branch that begins with its own block, with everything that hangs on it, is at most 0.5 mm across; a wider one is left standing and counted. Left standing in what is saved: 0 pieces in 29 fields. The same rule run in a box 0.3 mm smaller decides 0 pieces of what is saved otherwise in 29 fields. Taken out of what is saved: 0.43 % of the length not drawn (0.20 to 0.66 % by field; v1 1.07 %; specification H3 0.5 %). The nerve fibre bed is exempt from the removal.",
+   "by_whose_code": "Judge's measure_net.py part wiring in the field proper; the counts of the removal are the prototype's own record (wire.prune_dead, written into every description); judge's same_tissue.py for the dependence on the box",
+   "verdict": "meets"
+  },
+  {
+   "id": "A5",
+   "target": "A 3 mm field in at most 20 s and 1 GB, a 6 mm field in at most 60 s and 2 GB, on the shared machine",
+   "mine": "3 mm: 11.2 to 18.4 s for the eight delivered fields (one process, load 7 to 8 from other jobs), 9.9 to 16.3 s and at most 423 MB in a process of its own; 4 mm fields 12.8 to 25.2 s; 6 mm 26.9 s and 867 MB. The slowest 3 mm build is 1.6 s under the limit at that load.",
+   "by_whose_code": "Wall time of assemble.make and ru_maxrss of the process (proto/make_networks.py, work/b.py); networks/built.json",
+   "verdict": "meets"
+  },
+  {
+   "id": "B1",
+   "target": "At least 0.95 of the length of the superficial bed in its largest connected part; drawn vessels must not cut the bed into compartments",
+   "mine": "0.948 +- 0.021 on the eight eyes (0.985, 0.959, 0.950, 0.919, 0.947, 0.956, 0.948, 0.916; v1 0.956 +- 0.019) and 0.944 +- 0.019 on six unseen eyes (v1 0.929 to 0.942 on four): under the mark in both. It is lower than v1 on the eight eyes because of the dip of the superficial length round the zone: eye 6004 has 0.964 without the dip, 0.927 with half of it, 0.919 as delivered (one bridge of the bed). Found during the final run; the run was not repeated without the dip. params={\"foveal_dip\": {\"svp\": (0.0, 0.03, 0.27, 0.75)}} switches it off. What falls off lies behind an artery that leaves the field. Two rules for it were tried and set aside.",
+   "by_whose_code": "Judge's measure_net.py part wiring",
+   "verdict": "near"
+  },
+  {
+   "id": "B2",
+   "target": "At most 10 crossings of two capillaries of one bed at one depth without a junction per 3 mm field; capillaries of one bed at different depths inside the bed's thickness may cross in projection, their lumens then not overlapping in depth",
+   "mine": "4.5 +- 3.6 per field (0, 10, 3, 5, 4, 10, 0, 4: at the mark in two eyes). The intermediate bed, one net on two levels, crosses itself en face 0.2 times per mm2 (v1 77). Beyond the letter of B2 (judge's faults 8 and 11), lumens of different labels through each other per field: intermediate x deep 0 (v1 10.6); superficial x intermediate 8.9 (2 to 16; v1 3.9: WORSE, all within 0.5 mm of the foveal centre); a capillary of a bed against a vessel between beds 16.8 / 33.2 / 24.9 (v1 15.9 / 46.8 / 25.5); a lumen of the nerve fibre bed through another lumen 142 +- 52 (v1 166), 112 of them through drawn vessels.",
+   "by_whose_code": "Judge's measure_net.py part wiring and r3third.py",
+   "verdict": "meets"
+  },
+  {
+   "id": "B3",
+   "target": "Beside arteries of 20 to 70 um at most 0.10 of the plateau within 20 um of the wall and 25 to 45 um a side by the specification's measure, without a fence at its edge; beside veins and pathway vessels no zone",
+   "mine": "Arteries of 20 to 30 um, eight 3 mm fields: 0.044 of the plateau within 20 um (0.011 to 0.102; eye 6004 just over) and 30.2 um a side (25.2 to 34.2). The 6 mm field of eye 6001, arteries of 20-30 / 30-45 / 45-70 um: 0.048 / 0.040 / 0.017 and 28.8 / 31.7 / 33.3 um a side. No fence: out to 90 um from the wall the profile is at most 1.09 of the plateau, its highest ring 70 um and more from the wall. Veins: 1.05 of the plateau within 20 um (3 mm fields), 0.94 / 1.02 / 0.90 in the 6 mm field, no zone.",
+   "by_whose_code": "Judge's measure_net.py part free on the eight 3 mm fields and on the 6 mm field of eye 6001",
+   "verdict": "meets"
+  },
+  {
+   "id": "B4",
+   "target": "Length per area of each bed at 2 mm nasal within 12 % of 26.9 / 23.6 / 21.7 mm/mm2; beds 1 and 2 together at 300 to 400 um from the centre 35 mm/mm2 +- 20 %",
+   "mine": "2 mm nasal: 27.5 +- 3.9 / 25.3 +- 1.6 / 23.8 +- 2.1 mm/mm2 (+2 %, +7 %, +10 % in the mean). The intermediate bed has 22.5 to 27.7 in every eye: no thin eye any more (v1: 12.6 and 15.1 in the sparse eyes, judge's fault 1). Nerve fibre bed 21.1 +- 6.1 (21.0 asked; v1 24.0). Beds 1 and 2 at 300 to 400 um: 34.6 +- 9.0 (19.7 to 44.1: the mean meets, two eyes with large zones have 20). At 400 to 800 um 51.4 +- 3.0 (v1 55.1). Superficial bed flat from 400 um out (25.1 / 26.4 / 25.8 / 25.0 / 25.6 / 25.6). Not repaired: the first 200 um over the plateau, 0.89 +- 0.06 where the judge's table asks 0.78 +- 0.08.",
+   "by_whose_code": "Judge's measure_net.py parts nasal (eight 4 mm fields about (0.5, 0)), basic and zone",
+   "verdict": "meets"
+  },
+  {
+   "id": "B5",
+   "target": "Loop areas wall to wall by the judge's padded raster within 25 % of 3,954 / 5,424 / 6,867 um2 (superficial, intermediate, deep)",
+   "mine": "3,175 +- 509 / 7,469 +- 1,187 / 8,275 +- 1,221 um2: superficial 20 % under (inside), intermediate 38 % over (OUTSIDE; sprouts 8,001; v1 5,557, which was the projection of two planes), deep 21 % over (inside; v1 8,895). With this growth the loop area times the square of the length is the same whatever the knobs (log 17:10): a net that is one plane in plan cannot have the published loop at the published length.",
+   "by_whose_code": "Judge's measure_net.py part nasal (loops, padded raster), eight 4 mm fields",
+   "verdict": "misses"
+  },
+  {
+   "id": "B6",
+   "target": "Lumen 6.5 +- 0.4 um with an SD of 0.9 +- 0.3 within a window; at most 0.10 junctions of four or more; length over chord at least 1.10; a capillary between two junctions 40 to 230 um long",
+   "mine": "Lumen 6.48 / 6.68 / 6.72 um with an SD of 1.11 / 1.11 / 1.17; junctions of four or more 0.044; length over chord 1.17 / 1.16 / 1.11; between junctions 69 / 69 / 72 um (superficial / intermediate / deep).",
+   "by_whose_code": "Judge's measure_net.py parts basic and strands, eight eyes",
+   "verdict": "meets"
+  },
+  {
+   "id": "B7",
+   "target": "No vessel deeper than 3 um inside the declared outline; zone of the graph within 5 % of the declared one, also in unseen eyes; the terminal ring one closed chain in every eye; behind the ring as Giarratano's tracings 1 to 30 show by ONE code: neither a band round the fovea nor spokes on the ring",
+   "mine": "Zone 1.008 +- 0.002 of the declared (unseen eyes at most 1.018); deepest vessel inside the outline 0.96 um (at most 2.23 in fourteen eyes); ring closed in 14 of 14: these parts are met. Behind the ring, judge's bands: cos^2 to the radius 0.43 / 0.42 / 0.39 / 0.42 at 10-30 / 30-60 / 60-100 / 100-150 um (v1 0.65 / 0.52 / 0.43 / 0.42; about 0.4 asked): no spokes. By the one code for tracings and networks (tracings of regions 1, 6, 13, 17, 22, 27, 28, 30): within 100 um 0.202 +- 0.035 against 0.255 +- 0.037 (v1 0.277); within 300 um 0.377 +- 0.038 against 0.323 +- 0.053 (v1 0.403); by band 15-60 um 0.243 against 0.335 (v1 0.304: FARTHER now), 60-100 um 0.333 against 0.345, 100-200 um 0.372 against 0.385, 200-300 um 0.489 against 0.408. The two codes do not agree on the first 60 um; a test at the end showed that the lean of the vessels is not what the tracing code reads there. Not resolved.",
+   "by_whose_code": "Judge's measure_net.py part zone; the comparison with tracings by measure/ringdir.py (the first builder's code, one code for both, not repeated by the judge)",
+   "verdict": "near"
+  },
+  {
+   "id": "B8",
+   "target": "Capillaries of the superficial bed run from artery to vein (keep sprouts' 0.63); vessels run on through junctions (a random place lies on a vessel of 181 um in sprouts, about 230 in lobules); neighbouring capillaries tend to be parallel (rows)",
+   "mine": "cos^2 to the way from artery to vein 0.660; a random place lies on a through vessel of 193 um; neighbours side by side 0.087, which is sprouts' number, no more. Given as near and not met because a picture says otherwise: alignment between strands at equal length of line is -0.19 as rendered and -0.15 with the thin drawn vessels and the nerve fibre bed taken away, where real Triton scans have +0.09 and sprouts as delivered -0.03. The strands lie across each other; no rows are seen.",
+   "by_whose_code": "Judge's measure_net.py parts directions and strands; the picture measure is the continuity experiment's cont_measures.py through work/lookr.py (not a judge's)",
+   "verdict": "near"
+  },
+  {
+   "id": "B9",
+   "target": "Collecting venules per mm2 and their lumen as now; capillaries that converge on each venule with an order that holds as far out as lobules' (0.69 / 0.65 / 0.62 / 0.62); the number of bright centres of a deep slab per mm2 nearer the real one",
+   "mine": "4.33 collecting venules per mm2 of 19.1 um. Order to the foot (cos^2) 0.667 / 0.636 / 0.631 / 0.621 at 15-50 / 50-100 / 100-150 / 150-250 um (v1 0.66 / 0.62 / 0.60 / 0.60): at lobules' level from 100 um out, 0.02 under it nearer in. Bright centres per mm2: Triton 27.5 (real 40.5; v1 25.0; sprouts 28.7), PLEX Elite 39.1 (real 52.0; v1 39.8; sprouts 41.2): no nearer to the real count. On the PLEX slab (deep bed alone) the fans show; on the Triton slab (with the intermediate bed) only the feet do.",
+   "by_whose_code": "Judge's measure_net.py part deep; the centres by the sprouts designer's counter (round2/sprouts/work/deep_pictures.py) on OCTAGON, AROMA and render_v1 slabs, not a judge's",
+   "verdict": "near"
+  },
+  {
+   "id": "B10",
+   "target": "Keep the density and the venules of the intermediate bed; give it its third dimension as two numbers from what is published: (1) its mean inclination the largest of the three beds, (2) few closed loops within a plane; inside the thickness the layer model gives it",
+   "mine": "Density and venules kept (25.3 mm/mm2 at 2 mm nasal; 1.56 draining places per collecting venule, published 1.53). (1) MISSED: inclination 17.1 degrees in the ring against 22.1 of the superficial sheet, 13.7 against 16.0 at 2 mm nasal. (2) Met: each level alone closes 0.002 and 0.001 of the window at 2 mm nasal (both levels projected 0.96, as sprouts' one net). Inside its thickness beyond 1.5 mm: no centre outside, 0.26 % of the length with the lumen reaching outside (v1 19 % and 38 %); 14.9 % of its length above z_ipl_inl - 9 um (v1 25 %).",
+   "by_whose_code": "Judge's measure_net.py part deep, r3third.py and r3planes.py",
+   "verdict": "near"
+  },
+  {
+   "id": "C1",
+   "target": "F3: mean red-cell speed within 0.75 mm of the fovea 1.0 to 1.6 mm/s and 19.9 pL/s +- 25 %. F4: SD over mean of the speed per vessel at most 0.90 / 0.90 / 0.95. F5: at most 6 % of the length of a bed below a tenth of its mean speed. F6: deep over upper beds 0.7 +- 0.15. F8: at most 1 % of the venous places give blood to the bed",
+   "mine": "F3 0.93 +- 0.23 mm/s (0.59 to 1.36) and 17.3 +- 3.8 pL/s: near. F4 1.41 / 1.10 / 1.04: missed. F5 13.0 / 9.6 / 9.6 %: missed. F6 0.64: met. F8 4.5 %: missed. Where v1 had it (0.85 mm/s; 1.34 / 1.15 / 1.07; 12.9 / 10.9 / 9.8 %; 0.64; 3.9 %). Diagnosed and not tuned, as the coordinator's note of 16:39 asked; two changes of the places were tried and not kept.",
+   "by_whose_code": "Judge's flow_solve.py, case A (specification 5.4), on the eight delivered 3 mm fields",
+   "verdict": "misses"
+  },
+  {
+   "id": "C2",
+   "target": "F7: the pressure the solve needs at the arterial roots is reported beside what the tree has",
+   "mine": "Reported, which is all C2 asks; the number itself is 21 mmHg above what the tree has: 67.8 +- 14.7 mmHg needed (39.2 to 94.6) against 46.8 +- 2.7 (v1 67.5; sprouts 58, lobules 63); highest single root 142 to 893 mmHg. Diagnosis (my reading of the judge's solve by shares of dissipation, checked by nobody): the blood reaches the veins at 28.8 mmHg; between root and vein 32.9 mmHg are spent in the capillaries of the three beds, 1.9 in the vessels between beds, 4.2 in the nerve fibre bed. The tree loses 3.0 mmHg in drawn vessels under 15 um, 0.6 in those of 15 to 20 um, 11.8 in those of 20 um and more. The roots that need more than 100 mmHg are 8 % of the roots with 12 % of the inflow: each carries 122 pL/s against 48 through the one capillary that leaves a root, and 29 % of its pressure is spent in the first 100 um; they do not differ in the drawn vessel they sit on.",
+   "by_whose_code": "Judge's flow_solve.py, case A; the diagnosis by work/flow_diag.py on its saved flows (measured/flow_diagnosis.json)",
+   "verdict": "meets"
+  },
+  {
+   "id": "C3",
+   "target": "A lumen is a function of the tissue: it must not come from a solve of one field",
+   "mine": "No flow is solved in a build (flow=True only writes flow, speed and pressure). 0 lumens differ between two fields in 36 comparisons. The removal of vessels on no way reads the graph within 0.5 mm and no solve. The spacing of places was varied twice while looking at solves (log 17:22) and left as it was.",
+   "by_whose_code": "Judge's same_tissue.py (lumens compared apart); the code read",
+   "verdict": "meets"
+  }
+ ],
+ "networks": [
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/networks/eye6001_3mm_fovea",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/networks/eye6002_3mm_fovea",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/networks/eye6003_3mm_fovea",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/networks/eye6004_3mm_fovea",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/networks/eye6005_3mm_fovea",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/networks/eye6006_3mm_fovea",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/networks/eye6007_3mm_fovea",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/networks/eye6008_3mm_fovea",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/networks/eye6001_6mm_fovea",
+  "Each prefix has <prefix>.json, <prefix>_nodes.parquet, <prefix>_segments.parquet and <prefix>_layers.npz in the exchange format of round 2; /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/networks/built.json records seconds, memory and the check of the removal for every field. Built 17:30 to 17:32 UTC from proto/ as it stands (no code file of proto/ is newer than 17:29). Of v1 only eye 6001 at 3 mm is kept, for the sheet of v1 beside now: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/v1/networks_eye6001/eye6001_3mm_fovea; the others can be built again from v1/proto."
+ ],
+ "sheets": [
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/sheets/look_final_triton_eyes6001_to_6004.png (the delivered eyes 6001 to 6004 through render_v1 as triton_3mm, forms all and loss, superficial and deep slab, beside two real OCTAGON healthy scans at the same scale)",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/sheets/look_final_plex_eyes6001_to_6004.png (the same as plex_3mm beside two real AROMA scans graded Good from the training folders; the renderer has no loss for this device, so its form loss is its form all)",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/sheets/v1_and_now_eye6001_triton.png (the same eye in v1 and now, beside the two real Triton scans)",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/sheets/v1_and_now_eye6001_plex.png (the same for the PLEX Elite; made by the same script, not looked at by me)",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/sheets/v1_and_now_eye6001_beds_as_drawings_beside_tracings.png (each bed alone as a two-valued drawing at 9.9 um per pixel cut at 91 x 91 px, v1 and now and eye 6002, beside Giarratano's tracings of regions 1, 13, 2 and 4)",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/sheets/rounds/ (the three rounds of look, compare, change on eyes 6001 and 6002: r1_triton.png, r1_plex.png, r2_triton.png, r2_plex.png, r3_triton.png, r3_plex.png, r3_lines.png)",
+  "No ROSE picture was opened or is in any sheet; no file name of a real scan is written anywhere (real scans are 'scan A' and 'scan B'); Giarratano's regions 31 to 55 were never opened and every script names its regions one by one."
+ ],
+ "set_on_data": [
+  "On Giarratano's hand tracings, regions 1 to 30 (eight hold a zone: 1, 6, 13, 17, 22, 27, 28, 30), by measure/ringdir.py, in the first stage and unchanged: the pull of the superficial bed along the edge of the zone (weight 0.25, acting 20 to 160 um outside it: axis_rim_from (20, 80) um, axis_rim (80, 160) um) and no pull to the fovea (axis_across 0). This stage set no number on tracings; it looked at regions 1, 13, 2 and 4.",
+  "On eyes 6001 and 6002 with the judge's zone part: ring_spoke_every 0.11 mm and ring_spoke_lean_deg (35, 70), set on the judge's bands of cos^2 to the radius. By the tracing code this overshot in the first 60 um (requirement B7).",
+  "On the judge's rings about the centre (the round 2 table and eye 6001): foveal_dip of the superficial bed, depth 0.17 over 0.03 to 0.75 mm, deepest at 0.27 mm.",
+  "On eyes 6001 (densest) and 6006 (sparsest) with the judge's nasal part: the second wave of the two deeper beds, far 1.05 (intermediate) and 1.00 (deep) with far_even 0.5.",
+  "On eye 6001 with the judge's deep part: deep bed align 0.35, seed_dev_deg 18, axis_noise dcp 0.10.",
+  "On the judge's number for v1 (24.0 mm/mm2 of nerve fibre bed at 2 mm nasal against 21.0): rpc_more 0.75. rpc_length_range (0.25, 0.70) mm is the specification's (3.6 item 2), not set on data.",
+  "On one test build in which 0.35 mm left a dangling strand of 0.25 mm standing in what is saved: prune_reach 0.5 mm.",
+  "On real pictures (OCTAGON healthy eyes, Topcon Triton; neither set is in a test part): lumen_sd 0.14 of the superficial bed, set on the spread of line brightness of 16 real Triton scans (0.080 of the wide-vessel level, the twig experiment's counter). Caveat found at the end: the pictures it was set on include thin drawn vessels and the nerve fibre bed; with those taken away the bed is still more even than real on both devices (0.055 to 0.060 against 0.080 and 0.088), and on the PLEX Elite the pictures as they are give 0.126 against 0.088.",
+  "On the look of the hollow of the deep slab beside OCTAGON and AROMA scans (no number of a picture fitted) and on the published size of the intermediate zone (522 +- 120 um): rim_ends on for the intermediate and the deep bed, icp_from_um 2, foveal_rise (0.25, 60) for both deeper beds, edge_rough icp 20 um.",
+  "Not set on data but chosen: the levels of the intermediate bed (icp_levels (0.8, 0.2), icp_keep_um 4.5, icp_level_run 25 um) from the thickness of the layer model and the widest lumens.",
+  "From v1, set on eyes 6001 to 6008 with the judge's code (mostly eye 6001): sleeve_scale 1.0, foveal_rise svp (0.30, 60), superficial drive 1.30, cone 45 degrees, align 0.35, branch_mean 14, third 0.10, gather_reach 0.30 mm. zone_keep_deep 15 um was set after a fault seen in the unseen eye 6104.",
+  "Unseen eyes used in a decision, said plainly: the decisions NOT to keep the capillaries under arteries and the tips that turn back looked at B1 of eyes 6102 and 6104. Eyes 6101 to 6104, 6201, 6202 were otherwise not tuned on.",
+  "Everything else is sprouts' value (proto/beds.py first blocks, sprout.GROW); v1/design.md section 5 lists what sprouts and v1 had set on what. ROSE and OCTA-500 were not opened."
+ ],
+ "still_gives_it_away": [
+  "PATTERN, deep slab on the Triton (intermediate and deep bed in one slab): a net of closed polygons of one size between bright feet; fans do not show beyond the feet. At equal length of line the closed share is 0.228 against 0.055 real and the strands of the two beds lie across each other (alignment -0.14 against +0.18 real). With the deep bed alone (PLEX Elite) the fans show and the alignment is at the real level (+0.137 against +0.157; v1 -0.042), but the closed share is still more than twice the real one (0.153 against 0.063). The deep-slab measures are my application of the continuity experiment's code, checked by nobody.",
+  "PATTERN, deep slab: the edge of the hollow is hard and ragged. The beds begin at about half their plateau, so the net stands at full brightness at its first vessel where a real hollow fades over 100 to 200 um; the hollow is large in the eyes with a large zone (6002, 6003).",
+  "PATTERN, superficial bed: its strands lie across each other and across the drawn vessels (alignment -0.15 with thin drawn vessels and the nerve fibre bed taken away, +0.09 real; sprouts as delivered -0.03). No rows are seen. The four layout numbers of the superficial slab did not move in this stage; sprouts as delivered is nearer to the real ones than v1 and than this version.",
+  "PATTERN, superficial bed: by itself it is still more even than a real one (spread of line brightness 0.055 to 0.060 through the probe against 0.080 and 0.088 real); by eye the real scans differ in density from patch to patch and the rendered bed does not.",
+  "PATTERN, superficial bed: thin or absent in a margin of about 40 um beside every sleeve and between two arteries that run side by side 0.13 to 0.2 mm apart (eye 6001 has such a patch of 0.3 x 0.35 mm 1.2 mm temporal). The corridor is the pattern's, the arteries side by side are the trees'.",
+  "PATTERN and RENDERER, superficial slab: the bed looks thinner in a band of about 0.2 mm round the zone than in v1 and than in the real scans. By the judge's rings it is at its plateau there (v1 was 22 % over it), so what a real scan has more is probably the single sheet of the merged beds, which the renderer cannot put into the superficial slab; untested.",
+  "PATTERN (the outline is units'): the ring is an even closed line on a smooth outline; the tracings with a zone (regions 1 and 13) have bays and notches and fewer, larger loops behind the ring.",
+  "PATTERN, not repaired: the nerve fibre bed is round 1's long parallel capillaries joined at their ends only; it stripes the superficial slab, closes its cells and cuts its lines into short links (closed share 0.39 as rendered, 0.21 without it and without thin drawn vessels, 0.15 real).",
+  "TREES (not this prototype's): two to three times as many bright lines of middle width in the superficial slab as in a real scan, straight and aimed at the fovea (23 vessels of 20 um and more enter a 3 mm field where a real macula has seven to nine pairs: coordinator's note of 15:04); 10.5 vessels stand out per circle on the Triton against 6.75 real (v1 11.5); arteries that run side by side; the calibres of the drawn vessels.",
+  "RENDERER (not this prototype's): clean bright lines on black in the deep slab where a real one is dots and short dashes in a haze; capillaries of one width; thin crisp lines in the PLEX superficial slab where the real one is soft and broad; a vessel goes into a slab by the label of its bed. The two devices' pictures of the same networks disagree about the evenness of the bed (Triton 0.079 against 0.080 real, PLEX 0.126 against 0.088)."
+ ],
+ "not_done": [
+  "The nerve fibre bed by the specification's rule 3.6, which the coordinator's notes of 13:45, 16:39 and 16:43 made part of this stage's repairs: NOT written. Only two numbers of round 1's rule changed (length range, number). What it costs, counted: a lumen of this bed passes through another lumen 142 +- 52 times per 3 mm field (v1 166), 112 of them through drawn vessels; its reach is 0.85 mm of the 1.0 mm built; it stripes the superficial slab. I read rule 3.6 only at 18:20, after the final queue.",
+  "Flow (judge's fault 3): F4, F5 and F8 are missed and the solve needs 21 mmHg more than the tree has, as in v1 and in every round 2 design. Diagnosed, not repaired; nothing of the specification's places, pathways, ties and lumens by pathway (5.1 to 5.3) is in the prototype.",
+  "A strict bound of the reach (A3): none is stated below the halo. The measured reach is 0.87 mm (grown beds) and 0.85 mm (nerve fibre bed) of 1.0 mm built, about where the judge found v1; only the removal, a way and a nerve fibre capillary have bounds by their rules.",
+  "B5: the loop of the intermediate bed is 38 % over the published area; a one-net bed with this growth cannot meet it at the published length.",
+  "B1: under the mark (0.948 on the eight eyes, 0.944 on unseen eyes). The dip of the superficial length that lowered it was found during the final run and the run was NOT repeated without it. A test at the end showed half the dip does not give B1 back (0.927 in eye 6004 against 0.964 without any).",
+  "Lumens of the superficial and the intermediate bed through each other near the fovea (8.9 per field, v1 3.9): not repaired. A test at the end: beginning the intermediate bed at 7 um instead of 2 halves them and widens the intermediate zone by 35 to 50 um.",
+  "The first 60 um behind the ring by the tracing code (0.243 against 0.335 in the tracings; v1 0.304): not repaired, and why the judge's band (0.43) and the tracing code disagree there was not found out.",
+  "B10 number (1): the intermediate bed is not the steepest of the three beds, in the ring or at 2 mm nasal.",
+  "The first 200 um outside the zone are as full as in v1 (beds 1 and 2 at 0.89 of the plateau where the judge's table asks 0.78).",
+  "The rule for thin twigs: T6+T3@20 was withdrawn (note of 15:04), T6@20 was not built; field.drawn_pieces is the identity and only rule=None has been run.",
+  "Looks: the three rounds were on eyes 6001 and 6002 only; eyes 6001 to 6004 were rendered once, at the end; the probe of the note of 14:21 was made for eye 6001 only and at the end, so no round was steered by it. The sheet v1_and_now_eye6001_plex.png was made but not looked at.",
+  "The coordinator's notes of 16:39 and 16:43 were read only at 17:37 (I had looked for notes at 16:33 only); the final queue had been started without nice at 17:30 and was set to nice 15 at 17:38.",
+  "Passed on unverified: the deep-slab numbers of the coordinator's note of 16:39 and my application of the continuity measures to the deep slab; the count of bright centres (the sprouts designer's counter); the first builders' numbers on tracings (measure/ringdir.py), which the judge did not repeat; my reading of the judge's flow solve by shares of dissipation; my counts of places and ways (measured/places_and_ways_note_1421.json). Verified by others per the notes of 15:04 and 16:43: the twig experiment and the answer of the continuity experiment."
+ ],
+ "cost": "Build, on the shared machine with one thread: a 3 mm field took 11.2 to 18.4 s for the eight delivered fields (one process, load 7 to 8 from other jobs) and 9.9 to 16.3 s with at most 423 MB in a process of its own; a 4 mm field 12.8 to 25.2 s; the 6 mm field 26.9 s and 867 MB. With a halo of 1.2 mm instead of 1.0 a 3 mm field took 12 to 13 s at a load of 4. The slowest delivered 3 mm build is 1.6 s under the limit of 20 s at that load.\n\nThe stage: 16:33 to 18:32 UTC, about two of the three hours. The final queue (nine networks, 36 same-tissue comparisons, the judge's parts on fourteen eyes, third dimension, flow of eight eyes) ran 34 minutes under load, the pictures and sheets 4 minutes; 17 builds with less tissue and 8 with more for the reach about 6 minutes; three short experiments at the end 4 minutes. Never more than two processes of mine at a time; nice 15 from 17:38 on.\n\nDisk: the folder /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/ is 430 MB (cache of the grown eyes 147 MB, networks 91 MB, sheets 28 MB); about 520 MB of test networks and v1 networks were deleted as the work went on. Nothing was written outside octa/round3/.\n\nFiles: design.md (section 0 says what changed since v1 and why, 0.1 what a caller of v1 has to know, 6 where it stands, 7 the looks, 8 what is not done), proto/ with README.txt, networks/, sheets/, measured.json, log.md, v1/, and the judge's own records under measured/judge/ and rules/."
+}

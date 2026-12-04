@@ -1,0 +1,135 @@
+set | picture | label | fraction (before) | line mm/mm2 (before) | stroke px (before) | z on / off | z on: mirrored picture / other acquisition | Dice with the label before
+# g1_sprouts_dvc: pictures identical to r2_sprouts_all_dvc: 96 of 96; label fraction, training / validation pictures: thin 0.013 / 0.016
+g1_sprouts_dvc | e6305_a1 | thin | 0.014 (0.029) | 1.53 (3.69) | - (-) | 1.06 / -0.01 | -0.00 / 0.95 | 0.435
+g1_sprouts_dvc | e6305_a1 | thin grown by a pixel (trained on for rose1_dvc) | 0.051 (0.082) | 1.59 (2.31) | 3.23 (3.58) | 0.46 / -0.02 | -0.02 / 0.42 | 0.717
+g1_sprouts_dvc | e6324_a2 | thin | 0.016 (0.031) | 1.84 (3.94) | - (-) | 1.10 / -0.02 | -0.00 / 1.00 | 0.436
+g1_sprouts_dvc | e6324_a2 | thin grown by a pixel (trained on for rose1_dvc) | 0.060 (0.089) | 2.00 (2.57) | 3.02 (3.52) | 0.49 / -0.03 | 0.00 / 0.45 | 0.737
+# g1_sprouts_inner: pictures identical to r2_sprouts_all_inner: 96 of 96; label fraction, training / validation pictures: large 0.060 / 0.055
+g1_sprouts_inner | e6305_a1 | large | 0.063 (0.064) | 2.17 (2.86) | 2.93 (2.27) | 1.72 / -0.12 | 0.10 / 1.67 | 0.724
+g1_sprouts_inner | e6324_a2 | large | 0.055 (0.050) | 1.92 (2.22) | 2.88 (2.28) | 1.77 / -0.10 | 0.18 / 1.73 | 0.718
+# g1_sprouts_svc: pictures identical to r2_sprouts_all_svc: 96 of 96; label fraction, training / validation pictures: all 0.516 / 0.491; thick 0.171 / 0.171; thin 0.117 / 0.120
+g1_sprouts_svc | e6305_a1 | all | 0.505 (0.537) | 30.26 (35.02) | 1.69 (1.55) | 0.81 / -0.82 | 0.06 / 0.78 | 0.888
+g1_sprouts_svc | e6305_a1 | thick | 0.179 (0.221) | 6.35 (7.19) | 2.86 (3.11) | 1.41 / -0.31 | 0.09 / 1.37 | 0.770
+g1_sprouts_svc | e6305_a1 | thin | 0.106 (0.158) | 12.15 (17.67) | - (-) | 1.18 / -0.14 | 0.05 / 1.11 | 0.387
+g1_sprouts_svc | e6305_a1 | thick_or_thin (trained on for rose1_svc) | 0.237 (0.305) | 13.60 (17.00) | 1.77 (1.82) | 1.22 / -0.38 | 0.07 / 1.18 | 0.705
+g1_sprouts_svc | e6324_a2 | all | 0.493 (0.534) | 30.12 (34.52) | 1.66 (1.57) | 0.84 / -0.81 | 0.07 / 0.81 | 0.894
+g1_sprouts_svc | e6324_a2 | thick | 0.174 (0.193) | 6.30 (6.21) | 2.80 (3.15) | 1.39 / -0.29 | 0.14 / 1.35 | 0.760
+g1_sprouts_svc | e6324_a2 | thin | 0.118 (0.148) | 13.50 (16.60) | - (-) | 1.10 / -0.15 | 0.04 / 1.03 | 0.389
+g1_sprouts_svc | e6324_a2 | thick_or_thin (trained on for rose1_svc) | 0.246 (0.277) | 15.22 (15.82) | 1.63 (1.77) | 1.17 / -0.38 | 0.10 / 1.13 | 0.692
+# g1_units_dvc: pictures identical to r2_units_all_dvc: 96 of 96; label fraction, training / validation pictures: thin 0.011 / 0.014
+g1_units_dvc | e6305_a1 | thin | 0.013 (0.025) | 1.45 (3.23) | - (-) | 1.15 / -0.01 | 0.07 / 1.08 | 0.465
+g1_units_dvc | e6305_a1 | thin grown by a pixel (trained on for rose1_dvc) | 0.046 (0.070) | 1.48 (1.96) | 3.15 (3.64) | 0.53 / -0.03 | 0.04 / 0.52 | 0.755
+g1_units_dvc | e6324_a2 | thin | 0.013 (0.027) | 1.43 (3.49) | - (-) | 1.17 / -0.02 | -0.04 / 1.07 | 0.417
+g1_units_dvc | e6324_a2 | thin grown by a pixel (trained on for rose1_dvc) | 0.049 (0.078) | 1.52 (2.26) | 3.24 (3.50) | 0.57 / -0.03 | -0.02 / 0.55 | 0.718
+# g1_units_inner: pictures identical to r2_units_all_inner: 96 of 96; label fraction, training / validation pictures: large 0.061 / 0.059
+g1_units_inner | e6305_a1 | large | 0.067 (0.064) | 2.23 (2.86) | 3.03 (2.27) | 1.69 / -0.12 | 0.10 / 1.64 | 0.716
+g1_units_inner | e6324_a2 | large | 0.060 (0.050) | 2.05 (2.22) | 2.96 (2.28) | 1.70 / -0.11 | 0.11 / 1.66 | 0.713
+# g1_units_svc: pictures identical to r2_units_all_svc: 96 of 96; label fraction, training / validation pictures: all 0.449 / 0.431; thick 0.191 / 0.185; thin 0.115 / 0.115
+g1_units_svc | e6305_a1 | all | 0.442 (0.467) | 24.54 (28.48) | 1.83 (1.66) | 0.94 / -0.75 | 0.06 / 0.92 | 0.883
+g1_units_svc | e6305_a1 | thick | 0.189 (0.241) | 6.52 (8.00) | 2.94 (3.05) | 1.44 / -0.34 | 0.07 / 1.41 | 0.784
+g1_units_svc | e6305_a1 | thin | 0.108 (0.148) | 12.45 (17.86) | - (-) | 1.29 / -0.16 | 0.05 / 1.23 | 0.465
+g1_units_svc | e6305_a1 | thick_or_thin (trained on for rose1_svc) | 0.244 (0.305) | 13.52 (16.53) | 1.83 (1.87) | 1.29 / -0.42 | 0.06 / 1.26 | 0.758
+g1_units_svc | e6324_a2 | all | 0.441 (0.480) | 25.27 (29.44) | 1.77 (1.65) | 0.95 / -0.75 | 0.08 / 0.92 | 0.884
+g1_units_svc | e6324_a2 | thick | 0.186 (0.217) | 6.66 (7.21) | 2.82 (3.05) | 1.41 / -0.32 | 0.13 / 1.38 | 0.780
+g1_units_svc | e6324_a2 | thin | 0.114 (0.142) | 13.10 (17.05) | - (-) | 1.25 / -0.16 | 0.06 / 1.19 | 0.450
+g1_units_svc | e6324_a2 | thick_or_thin (trained on for rose1_svc) | 0.246 (0.284) | 14.40 (15.92) | 1.73 (1.81) | 1.25 / -0.41 | 0.09 / 1.22 | 0.741
+# g1l_sprouts_dvc: pictures identical to r2_sprouts_all_dvc: 96 of 96; label fraction, training / validation pictures: thin 0.017 / 0.020
+g1l_sprouts_dvc | e6305_a1 | thin | 0.017 (0.029) | 1.89 (3.69) | - (-) | 1.07 / -0.02 | -0.00 / 0.97 | 0.418
+g1l_sprouts_dvc | e6305_a1 | thin grown by a pixel (trained on for rose1_dvc) | 0.063 (0.082) | 2.02 (2.31) | 3.16 (3.58) | 0.49 / -0.03 | -0.01 / 0.45 | 0.688
+g1l_sprouts_dvc | e6324_a2 | thin | 0.020 (0.031) | 2.23 (3.94) | - (-) | 1.11 / -0.02 | 0.01 / 1.01 | 0.414
+g1l_sprouts_dvc | e6324_a2 | thin grown by a pixel (trained on for rose1_dvc) | 0.073 (0.089) | 2.43 (2.57) | 3.02 (3.52) | 0.51 / -0.04 | 0.01 / 0.48 | 0.697
+# g1l_sprouts_svc: pictures identical to r2_sprouts_all_svc: 96 of 96; label fraction, training / validation pictures: all 0.551 / 0.525; thick 0.211 / 0.212; thin 0.177 / 0.178
+g1l_sprouts_svc | e6305_a1 | all | 0.542 (0.537) | 31.04 (35.02) | 1.77 (1.55) | 0.74 / -0.87 | 0.06 / 0.72 | 0.909
+g1l_sprouts_svc | e6305_a1 | thick | 0.218 (0.221) | 8.65 (7.19) | 2.55 (3.11) | 1.32 / -0.37 | 0.07 / 1.28 | 0.806
+g1l_sprouts_svc | e6305_a1 | thin | 0.172 (0.158) | 20.15 (17.67) | - (-) | 0.91 / -0.19 | 0.04 / 0.85 | 0.429
+g1l_sprouts_svc | e6305_a1 | thick_or_thin (trained on for rose1_svc) | 0.319 (0.305) | 21.78 (17.00) | 1.49 (1.82) | 1.04 / -0.49 | 0.06 / 1.00 | 0.726
+g1l_sprouts_svc | e6324_a2 | all | 0.529 (0.534) | 30.75 (34.52) | 1.74 (1.57) | 0.77 / -0.86 | 0.07 / 0.75 | 0.915
+g1l_sprouts_svc | e6324_a2 | thick | 0.218 (0.193) | 8.94 (6.21) | 2.47 (3.15) | 1.28 / -0.36 | 0.13 / 1.24 | 0.774
+g1l_sprouts_svc | e6324_a2 | thin | 0.176 (0.148) | 20.82 (16.60) | - (-) | 0.91 / -0.19 | 0.04 / 0.86 | 0.416
+g1l_sprouts_svc | e6324_a2 | thick_or_thin (trained on for rose1_svc) | 0.322 (0.277) | 22.77 (15.82) | 1.44 (1.77) | 1.02 / -0.49 | 0.08 / 0.99 | 0.704
+# g1l_units_dvc: pictures identical to r2_units_all_dvc: 96 of 96; label fraction, training / validation pictures: thin 0.014 / 0.018
+g1l_units_dvc | e6305_a1 | thin | 0.016 (0.025) | 1.85 (3.23) | - (-) | 1.16 / -0.02 | 0.07 / 1.09 | 0.441
+g1l_units_dvc | e6305_a1 | thin grown by a pixel (trained on for rose1_dvc) | 0.058 (0.070) | 1.91 (1.96) | 3.09 (3.64) | 0.55 / -0.03 | 0.05 / 0.53 | 0.722
+g1l_units_dvc | e6324_a2 | thin | 0.016 (0.027) | 1.85 (3.49) | - (-) | 1.21 / -0.02 | 0.06 / 1.10 | 0.395
+g1l_units_dvc | e6324_a2 | thin grown by a pixel (trained on for rose1_dvc) | 0.061 (0.078) | 1.94 (2.26) | 3.21 (3.50) | 0.61 / -0.04 | 0.04 / 0.57 | 0.682
+# g1l_units_svc: pictures identical to r2_units_all_svc: 96 of 96; label fraction, training / validation pictures: all 0.479 / 0.462; thick 0.234 / 0.229; thin 0.160 / 0.161
+g1l_units_svc | e6305_a1 | all | 0.472 (0.467) | 25.41 (28.48) | 1.88 (1.66) | 0.88 / -0.78 | 0.06 / 0.86 | 0.900
+g1l_units_svc | e6305_a1 | thick | 0.231 (0.241) | 9.07 (8.00) | 2.58 (3.05) | 1.35 / -0.40 | 0.08 / 1.32 | 0.818
+g1l_units_svc | e6305_a1 | thin | 0.154 (0.148) | 18.13 (17.86) | - (-) | 1.07 / -0.19 | 0.04 / 1.03 | 0.493
+g1l_units_svc | e6305_a1 | thick_or_thin (trained on for rose1_svc) | 0.308 (0.305) | 19.36 (16.53) | 1.61 (1.87) | 1.15 / -0.51 | 0.06 / 1.12 | 0.780
+g1l_units_svc | e6324_a2 | all | 0.473 (0.480) | 26.29 (29.44) | 1.82 (1.65) | 0.88 / -0.79 | 0.08 / 0.86 | 0.903
+g1l_units_svc | e6324_a2 | thick | 0.228 (0.217) | 9.14 (7.21) | 2.53 (3.05) | 1.32 / -0.39 | 0.11 / 1.29 | 0.803
+g1l_units_svc | e6324_a2 | thin | 0.164 (0.142) | 19.35 (17.05) | - (-) | 1.04 / -0.20 | 0.05 / 1.00 | 0.463
+g1l_units_svc | e6324_a2 | thick_or_thin (trained on for rose1_svc) | 0.314 (0.284) | 20.66 (15.92) | 1.54 (1.81) | 1.11 / -0.51 | 0.08 / 1.08 | 0.754
+# g1lumen_sprouts_inner: pictures identical to r2_sprouts_all_inner: 96 of 96; label fraction, training / validation pictures: large 0.085 / 0.069
+g1lumen_sprouts_inner | e6305_a1 | large | 0.088 (0.064) | 3.49 (2.86) | 2.55 (2.27) | 1.66 / -0.16 | 0.09 / 1.66 | 0.835
+g1lumen_sprouts_inner | e6324_a2 | large | 0.067 (0.050) | 2.65 (2.22) | 2.57 (2.28) | 1.76 / -0.13 | 0.17 / 1.76 | 0.850
+# g1lumen_units_inner: pictures identical to r2_units_all_inner: 96 of 96; label fraction, training / validation pictures: large 0.083 / 0.067
+g1lumen_units_inner | e6305_a1 | large | 0.083 (0.064) | 3.35 (2.86) | 2.52 (2.27) | 1.67 / -0.15 | 0.08 / 1.67 | 0.860
+g1lumen_units_inner | e6324_a2 | large | 0.064 (0.050) | 2.56 (2.22) | 2.55 (2.28) | 1.73 / -0.12 | 0.13 / 1.75 | 0.872
+# g1s_sprouts_dvc: pictures identical to r2_sprouts_all_dvc: 96 of 96; label fraction, training / validation pictures: thin 0.010 / 0.012
+g1s_sprouts_dvc | e6305_a1 | thin | 0.010 (0.029) | 1.19 (3.69) | - (-) | 1.04 / -0.01 | -0.01 / 0.94 | 0.378
+g1s_sprouts_dvc | e6305_a1 | thin grown by a pixel (trained on for rose1_dvc) | 0.038 (0.082) | 1.19 (2.31) | 3.27 (3.58) | 0.43 / -0.02 | -0.05 / 0.40 | 0.627
+g1s_sprouts_dvc | e6324_a2 | thin | 0.012 (0.031) | 1.39 (3.94) | - (-) | 1.06 / -0.01 | -0.03 / 0.96 | 0.385
+g1s_sprouts_dvc | e6324_a2 | thin grown by a pixel (trained on for rose1_dvc) | 0.045 (0.089) | 1.49 (2.57) | 3.07 (3.52) | 0.45 / -0.02 | -0.04 / 0.41 | 0.653
+# g1s_sprouts_svc: pictures identical to r2_sprouts_all_svc: 96 of 96; label fraction, training / validation pictures: all 0.478 / 0.453; thick 0.138 / 0.136; thin 0.070 / 0.070
+g1s_sprouts_svc | e6305_a1 | all | 0.465 (0.537) | 28.48 (35.02) | 1.65 (1.55) | 0.88 / -0.77 | 0.06 / 0.84 | 0.860
+g1s_sprouts_svc | e6305_a1 | thick | 0.144 (0.221) | 4.52 (7.19) | 3.22 (3.11) | 1.51 / -0.25 | 0.10 / 1.48 | 0.712
+g1s_sprouts_svc | e6305_a1 | thin | 0.066 (0.158) | 7.43 (17.67) | - (-) | 1.51 / -0.11 | 0.07 / 1.43 | 0.330
+g1s_sprouts_svc | e6305_a1 | thick_or_thin (trained on for rose1_svc) | 0.176 (0.305) | 8.41 (17.00) | 2.12 (1.82) | 1.41 / -0.30 | 0.09 / 1.37 | 0.652
+g1s_sprouts_svc | e6324_a2 | all | 0.454 (0.534) | 28.41 (34.52) | 1.62 (1.57) | 0.91 / -0.75 | 0.07 / 0.87 | 0.863
+g1s_sprouts_svc | e6324_a2 | thick | 0.138 (0.193) | 4.55 (6.21) | 3.08 (3.15) | 1.49 / -0.24 | 0.15 / 1.46 | 0.711
+g1s_sprouts_svc | e6324_a2 | thin | 0.068 (0.148) | 7.55 (16.60) | - (-) | 1.46 / -0.11 | 0.09 / 1.38 | 0.330
+g1s_sprouts_svc | e6324_a2 | thick_or_thin (trained on for rose1_svc) | 0.174 (0.277) | 8.84 (15.82) | 1.99 (1.77) | 1.38 / -0.29 | 0.13 / 1.34 | 0.649
+# g1s_units_dvc: pictures identical to r2_units_all_dvc: 96 of 96; label fraction, training / validation pictures: thin 0.009 / 0.011
+g1s_units_dvc | e6305_a1 | thin | 0.010 (0.025) | 1.08 (3.23) | - (-) | 1.11 / -0.01 | 0.06 / 1.05 | 0.394
+g1s_units_dvc | e6305_a1 | thin grown by a pixel (trained on for rose1_dvc) | 0.035 (0.070) | 1.07 (1.96) | 3.29 (3.64) | 0.49 / -0.02 | 0.03 / 0.47 | 0.642
+g1s_units_dvc | e6324_a2 | thin | 0.010 (0.027) | 1.08 (3.49) | - (-) | 1.15 / -0.01 | -0.09 / 1.02 | 0.357
+g1s_units_dvc | e6324_a2 | thin grown by a pixel (trained on for rose1_dvc) | 0.036 (0.078) | 1.14 (2.26) | 3.23 (3.50) | 0.54 / -0.02 | -0.09 / 0.50 | 0.619
+# g1s_units_svc: pictures identical to r2_units_all_svc: 96 of 96; label fraction, training / validation pictures: all 0.418 / 0.398; thick 0.151 / 0.146; thin 0.077 / 0.075
+g1s_units_svc | e6305_a1 | all | 0.411 (0.467) | 23.04 (28.48) | 1.81 (1.66) | 1.01 / -0.71 | 0.06 / 0.98 | 0.858
+g1s_units_svc | e6305_a1 | thick | 0.154 (0.241) | 4.75 (8.00) | 3.29 (3.05) | 1.52 / -0.28 | 0.06 / 1.50 | 0.715
+g1s_units_svc | e6305_a1 | thin | 0.073 (0.148) | 8.31 (17.86) | - (-) | 1.55 / -0.12 | 0.05 / 1.49 | 0.397
+g1s_units_svc | e6305_a1 | thick_or_thin (trained on for rose1_svc) | 0.190 (0.305) | 9.20 (16.53) | 2.09 (1.87) | 1.44 / -0.34 | 0.06 / 1.40 | 0.697
+g1s_units_svc | e6324_a2 | all | 0.408 (0.480) | 23.43 (29.44) | 1.76 (1.65) | 1.02 / -0.70 | 0.08 / 0.98 | 0.855
+g1s_units_svc | e6324_a2 | thick | 0.151 (0.217) | 4.86 (7.21) | 3.15 (3.05) | 1.50 / -0.27 | 0.13 / 1.47 | 0.719
+g1s_units_svc | e6324_a2 | thin | 0.074 (0.142) | 8.33 (17.05) | - (-) | 1.52 / -0.12 | 0.07 / 1.44 | 0.393
+g1s_units_svc | e6324_a2 | thick_or_thin (trained on for rose1_svc) | 0.188 (0.284) | 9.42 (15.92) | 2.02 (1.81) | 1.40 / -0.32 | 0.10 / 1.37 | 0.692
+# g1w_sprouts_svc: pictures identical to r2_sprouts_all_svc: 96 of 96; label fraction, training / validation pictures: all 0.516 / 0.491; thick 0.171 / 0.171; thin 0.118 / 0.122
+g1w_sprouts_svc | e6305_a1 | all | 0.505 (0.537) | 30.26 (35.02) | 1.69 (1.55) | 0.81 / -0.82 | 0.06 / 0.78 | 0.888
+g1w_sprouts_svc | e6305_a1 | thick | 0.179 (0.221) | 6.35 (7.19) | 2.86 (3.11) | 1.41 / -0.31 | 0.09 / 1.37 | 0.770
+g1w_sprouts_svc | e6305_a1 | thin | 0.107 (0.158) | 12.19 (17.67) | - (-) | 0.86 / -0.10 | 0.04 / 0.81 | 0.307
+g1w_sprouts_svc | e6305_a1 | thick_or_thin (trained on for rose1_svc) | 0.238 (0.305) | 13.59 (17.00) | 1.77 (1.82) | 1.08 / -0.34 | 0.06 / 1.05 | 0.667
+g1w_sprouts_svc | e6324_a2 | all | 0.493 (0.534) | 30.12 (34.52) | 1.66 (1.57) | 0.84 / -0.81 | 0.07 / 0.81 | 0.894
+g1w_sprouts_svc | e6324_a2 | thick | 0.174 (0.193) | 6.30 (6.21) | 2.80 (3.15) | 1.39 / -0.29 | 0.14 / 1.35 | 0.760
+g1w_sprouts_svc | e6324_a2 | thin | 0.120 (0.148) | 13.77 (16.60) | - (-) | 0.73 / -0.10 | 0.05 / 0.70 | 0.292
+g1w_sprouts_svc | e6324_a2 | thick_or_thin (trained on for rose1_svc) | 0.248 (0.277) | 15.38 (15.82) | 1.63 (1.77) | 0.99 / -0.33 | 0.10 / 0.96 | 0.641
+# g1w_units_svc: pictures identical to r2_units_all_svc: 96 of 96; label fraction, training / validation pictures: all 0.449 / 0.431; thick 0.191 / 0.185; thin 0.116 / 0.116
+g1w_units_svc | e6305_a1 | all | 0.442 (0.467) | 24.54 (28.48) | 1.83 (1.66) | 0.94 / -0.75 | 0.06 / 0.92 | 0.883
+g1w_units_svc | e6305_a1 | thick | 0.189 (0.241) | 6.52 (8.00) | 2.94 (3.05) | 1.44 / -0.34 | 0.07 / 1.41 | 0.784
+g1w_units_svc | e6305_a1 | thin | 0.109 (0.148) | 12.52 (17.86) | - (-) | 0.99 / -0.12 | 0.05 / 0.95 | 0.366
+g1w_units_svc | e6305_a1 | thick_or_thin (trained on for rose1_svc) | 0.245 (0.305) | 13.45 (16.53) | 1.85 (1.87) | 1.16 / -0.38 | 0.06 / 1.13 | 0.712
+g1w_units_svc | e6324_a2 | all | 0.441 (0.480) | 25.27 (29.44) | 1.77 (1.65) | 0.95 / -0.75 | 0.08 / 0.92 | 0.884
+g1w_units_svc | e6324_a2 | thick | 0.186 (0.217) | 6.66 (7.21) | 2.82 (3.05) | 1.41 / -0.32 | 0.13 / 1.38 | 0.780
+g1w_units_svc | e6324_a2 | thin | 0.115 (0.142) | 13.12 (17.05) | - (-) | 0.91 / -0.12 | 0.05 / 0.88 | 0.350
+g1w_units_svc | e6324_a2 | thick_or_thin (trained on for rose1_svc) | 0.247 (0.284) | 14.28 (15.92) | 1.75 (1.81) | 1.10 / -0.36 | 0.09 / 1.07 | 0.694
+# r2_units_all_dvc: pictures identical to None: None; label fraction, training / validation pictures: thin 0.023 / 0.027
+r2_units_all_dvc | e6305_a1 | thin | 0.025 (-) | 3.23 (-) | - (-) | 1.03 / -0.03 | 0.09 / 1.04 | -
+r2_units_all_dvc | e6305_a1 | thin grown by a pixel (trained on for rose1_dvc) | 0.070 (-) | 1.96 (-) | 3.64 (-) | 0.30 / -0.02 | 0.04 / 0.30 | -
+r2_units_all_dvc | e6324_a2 | thin | 0.027 (-) | 3.49 (-) | - (-) | 1.02 / -0.03 | -0.00 / 1.03 | -
+r2_units_all_dvc | e6324_a2 | thin grown by a pixel (trained on for rose1_dvc) | 0.078 (-) | 2.26 (-) | 3.50 (-) | 0.29 / -0.02 | -0.01 / 0.29 | -
+# r2_sprouts_all_dvc: pictures identical to None: None; label fraction, training / validation pictures: thin 0.027 / 0.031
+r2_sprouts_all_dvc | e6305_a1 | thin | 0.029 (-) | 3.69 (-) | - (-) | 0.94 / -0.03 | 0.01 / 0.95 | -
+r2_sprouts_all_dvc | e6305_a1 | thin grown by a pixel (trained on for rose1_dvc) | 0.082 (-) | 2.31 (-) | 3.58 (-) | 0.20 / -0.02 | -0.05 / 0.19 | -
+r2_sprouts_all_dvc | e6324_a2 | thin | 0.031 (-) | 3.94 (-) | - (-) | 1.01 / -0.03 | 0.04 / 1.00 | -
+r2_sprouts_all_dvc | e6324_a2 | thin grown by a pixel (trained on for rose1_dvc) | 0.089 (-) | 2.57 (-) | 3.52 (-) | 0.25 / -0.02 | 0.00 / 0.24 | -
+
+real training parts, the same measures (mean over the pictures):
+giarratano training regions 1-21: all (n 21) | fraction 0.434 | line 26.06 mm/mm2 | stroke 1.69 px | z on / off 0.89 / -0.66
+octa500_3m training eyes 10301-10440, every fifth: large (n 28) | fraction 0.063 | line 2.72 mm/mm2 | stroke 2.36 px | z on / off 2.03 / -0.14
+rose1 train folder 01-25: thick (n 25) | fraction 0.157 | line 6.21 mm/mm2 | stroke 2.57 px | z on / off 1.48 / -0.27
+rose1 train folder 01-25: thin (n 25) | fraction 0.083 | line 9.99 mm/mm2 | stroke - px | z on / off 1.02 / -0.09
+rose1 train folder 01-25: thick_or_thin (gt) (n 25) | fraction 0.198 | line 10.99 mm/mm2 | stroke 1.88 px | z on / off 1.23 / -0.30
+rose1 train folder 01-25: deep thin (n 25) | fraction 0.009 | line 1.12 mm/mm2 | stroke - px | z on / off 1.05 / -0.01
+rose1 train folder 01-25: deep thin grown by a pixel (n 25) | fraction 0.036 | line 1.14 mm/mm2 | stroke 3.22 px | z on / off 0.57 / -0.02
+exit 0

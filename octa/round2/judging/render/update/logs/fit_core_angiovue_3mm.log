@@ -1,0 +1,146 @@
+=== 16:55:08 start (waited 60 s for the load; load 3.95 3.99 3.66): fit_core.py angiovue_3mm
+angiovue_3mm b 0.32 eye 9001 cv 0.46: wide grain 0.0940, beading 0.1510, ridges over V 0.5376, ridge width 20.6 um | 48 s
+angiovue_3mm b 0.32 eye 9001 cv 0.53: wide grain nan, beading 0.1601, ridges over V 0.5325, ridge width 20.8 um | 58 s
+angiovue_3mm b 0.32 eye 9001 cv 0.6: wide grain nan, beading 0.1752, ridges over V 0.5241, ridge width 20.6 um | 66 s
+angiovue_3mm b 0.32 eye 9001 cv 0.67: wide grain nan, beading 0.1835, ridges over V 0.5206, ridge width 20.6 um | 73 s
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/render/update/fit_core.py", line 144, in <module>
+    main()
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/render/update/fit_core.py", line 131, in main
+    path.write_text(json.dumps(result, indent=1, default=float) + "\n")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/usr/lib/python3.11/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "/usr/lib/python3.11/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/usr/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib/python3.11/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+TypeError: float() argument must be a string or a real number, not 'Noise'
+=== 16:56:21 end, exit code 1
+=== 16:58:10 start (waited 75 s for the load; load 3.94 4.32 3.88): fit_core.py angiovue_3mm
+angiovue_3mm b 0.32 eye 9001 cv 0.46: wide grain 0.0940, beading 0.1510, ridges over V 0.5376, ridge width 20.6 um | 48 s
+angiovue_3mm b 0.32 eye 9001 cv 0.53: wide grain nan, beading 0.1601, ridges over V 0.5325, ridge width 20.8 um | 54 s
+angiovue_3mm b 0.32 eye 9001 cv 0.6: wide grain nan, beading 0.1752, ridges over V 0.5241, ridge width 20.6 um | 60 s
+angiovue_3mm b 0.32 eye 9001 cv 0.67: wide grain nan, beading 0.1835, ridges over V 0.5206, ridge width 20.6 um | 65 s
+angiovue_3mm b 0.32 eye 9002 cv 0.46: wide grain 0.0837, beading 0.1537, ridges over V 0.4925, ridge width 20.0 um | 98 s
+angiovue_3mm b 0.32 eye 9002 cv 0.53: wide grain 0.1030, beading 0.1659, ridges over V 0.4842, ridge width 20.0 um | 103 s
+angiovue_3mm b 0.32 eye 9002 cv 0.6: wide grain 0.1155, beading 0.1805, ridges over V 0.4782, ridge width 20.2 um | 107 s
+angiovue_3mm b 0.32 eye 9002 cv 0.67: wide grain 0.1192, beading 0.1866, ridges over V 0.4882, ridge width 20.2 um | 111 s
+angiovue_3mm b 0.32 eye 9003 cv 0.46: wide grain 0.1000, beading 0.1568, ridges over V 0.4550, ridge width 19.4 um | 142 s
+angiovue_3mm b 0.32 eye 9003 cv 0.53: wide grain 0.0980, beading 0.1659, ridges over V 0.4443, ridge width 19.6 um | 146 s
+angiovue_3mm b 0.32 eye 9003 cv 0.6: wide grain 0.1094, beading 0.1787, ridges over V 0.4389, ridge width 19.8 um | 150 s
+angiovue_3mm b 0.32 eye 9003 cv 0.67: wide grain nan, beading 0.1923, ridges over V 0.4411, ridge width 20.0 um | 154 s
+angiovue_3mm b 0.25 eye 9001 cv 0.46: wide grain 0.0910, beading 0.1482, ridges over V 0.5586, ridge width 20.6 um | 190 s
+angiovue_3mm b 0.25 eye 9001 cv 0.53: wide grain nan, beading 0.1588, ridges over V 0.5471, ridge width 20.8 um | 194 s
+angiovue_3mm b 0.25 eye 9001 cv 0.6: wide grain 0.1133, beading 0.1709, ridges over V 0.5383, ridge width 20.8 um | 199 s
+angiovue_3mm b 0.25 eye 9001 cv 0.67: wide grain 0.1268, beading 0.1767, ridges over V 0.5350, ridge width 20.9 um | 203 s
+angiovue_3mm b 0.25 eye 9002 cv 0.46: wide grain 0.0838, beading 0.1520, ridges over V 0.5143, ridge width 20.2 um | 235 s
+angiovue_3mm b 0.25 eye 9002 cv 0.53: wide grain 0.0969, beading 0.1640, ridges over V 0.5059, ridge width 20.2 um | 239 s
+angiovue_3mm b 0.25 eye 9002 cv 0.6: wide grain 0.1143, beading 0.1749, ridges over V 0.4946, ridge width 20.2 um | 243 s
+angiovue_3mm b 0.25 eye 9002 cv 0.67: wide grain 0.1226, beading 0.1869, ridges over V 0.4999, ridge width 20.4 um | 248 s
+angiovue_3mm b 0.25 eye 9003 cv 0.46: wide grain 0.0842, beading 0.1553, ridges over V 0.4776, ridge width 19.7 um | 279 s
+angiovue_3mm b 0.25 eye 9003 cv 0.53: wide grain 0.1155, beading 0.1661, ridges over V 0.4660, ridge width 19.6 um | 283 s
+angiovue_3mm b 0.25 eye 9003 cv 0.6: wide grain 0.0861, beading 0.1758, ridges over V 0.4642, ridge width 19.8 um | 287 s
+angiovue_3mm b 0.25 eye 9003 cv 0.67: wide grain 0.1185, beading 0.1901, ridges over V 0.4490, ridge width 20.0 um | 291 s
+angiovue_3mm b 0.19 eye 9001 cv 0.46: wide grain 0.0870, beading 0.1448, ridges over V 0.5856, ridge width 21.3 um | 323 s
+angiovue_3mm b 0.19 eye 9001 cv 0.53: wide grain 0.1024, beading 0.1561, ridges over V 0.5671, ridge width 21.1 um | 327 s
+angiovue_3mm b 0.19 eye 9001 cv 0.6: wide grain 0.0762, beading 0.1675, ridges over V 0.5517, ridge width 21.0 um | 331 s
+angiovue_3mm b 0.19 eye 9001 cv 0.67: wide grain nan, beading 0.1757, ridges over V 0.5462, ridge width 21.0 um | 336 s
+angiovue_3mm b 0.19 eye 9002 cv 0.46: wide grain 0.0814, beading 0.1503, ridges over V 0.5378, ridge width 20.6 um | 369 s
+angiovue_3mm b 0.19 eye 9002 cv 0.53: wide grain 0.0946, beading 0.1634, ridges over V 0.5332, ridge width 20.4 um | 375 s
+angiovue_3mm b 0.19 eye 9002 cv 0.6: wide grain 0.1090, beading 0.1732, ridges over V 0.5158, ridge width 20.6 um | 380 s
+angiovue_3mm b 0.19 eye 9002 cv 0.67: wide grain 0.1185, beading 0.1884, ridges over V 0.5133, ridge width 20.5 um | 386 s
+angiovue_3mm b 0.19 eye 9003 cv 0.46: wide grain 0.0828, beading 0.1538, ridges over V 0.5050, ridge width 20.1 um | 433 s
+angiovue_3mm b 0.19 eye 9003 cv 0.53: wide grain 0.0768, beading 0.1654, ridges over V 0.4879, ridge width 19.9 um | 439 s
+angiovue_3mm b 0.19 eye 9003 cv 0.6: wide grain 0.1016, beading 0.1735, ridges over V 0.4783, ridge width 20.0 um | 444 s
+angiovue_3mm b 0.19 eye 9003 cv 0.67: wide grain 0.0966, beading 0.1914, ridges over V 0.4717, ridge width 19.9 um | 451 s
+angiovue_3mm b 0.14 eye 9001 cv 0.46: wide grain 0.0827, beading 0.1390, ridges over V 0.6050, ridge width 21.5 um | 497 s
+angiovue_3mm b 0.14 eye 9001 cv 0.53: wide grain 0.0977, beading 0.1521, ridges over V 0.5931, ridge width 21.5 um | 504 s
+angiovue_3mm b 0.14 eye 9001 cv 0.6: wide grain 0.1006, beading 0.1668, ridges over V 0.5759, ridge width 21.3 um | 508 s
+angiovue_3mm b 0.14 eye 9001 cv 0.67: wide grain 0.1083, beading 0.1731, ridges over V 0.5698, ridge width 21.4 um | 513 s
+angiovue_3mm b 0.14 eye 9002 cv 0.46: wide grain 0.0800, beading 0.1471, ridges over V 0.5686, ridge width 21.0 um | 552 s
+angiovue_3mm b 0.14 eye 9002 cv 0.53: wide grain 0.0928, beading 0.1629, ridges over V 0.5544, ridge width 21.0 um | 557 s
+angiovue_3mm b 0.14 eye 9002 cv 0.6: wide grain 0.1037, beading 0.1733, ridges over V 0.5425, ridge width 21.0 um | 562 s
+angiovue_3mm b 0.14 eye 9002 cv 0.67: wide grain 0.1148, beading 0.1847, ridges over V 0.5335, ridge width 21.0 um | 567 s
+angiovue_3mm b 0.14 eye 9003 cv 0.46: wide grain 0.0899, beading 0.1482, ridges over V 0.5357, ridge width 20.5 um | 607 s
+angiovue_3mm b 0.14 eye 9003 cv 0.53: wide grain 0.0993, beading 0.1602, ridges over V 0.5142, ridge width 20.3 um | 612 s
+angiovue_3mm b 0.14 eye 9003 cv 0.6: wide grain 0.1180, beading 0.1724, ridges over V 0.5029, ridge width 20.3 um | 617 s
+angiovue_3mm b 0.14 eye 9003 cv 0.67: wide grain 0.1151, beading 0.1837, ridges over V 0.4957, ridge width 20.3 um | 622 s
+angiovue_3mm: real wide_grain_cv 0.0987 (SD 0.0109), ridge_beading_cv 0.1755 (SD 0.0088), ridge_brightness_rel 0.5633 (SD 0.0471)
+  b 0.14 cv 0.46: grain 0.0840 (12) beading 0.1471 ridges 0.5686 width 21.0 | cost 12.33
+  b 0.14 cv 0.53: grain 0.0978 (10) beading 0.1602 ridges 0.5544 width 21.0 | cost 3.10
+  b 0.14 cv 0.60: grain 0.1090 (11) beading 0.1724 ridges 0.5425 width 21.0 | cost 1.21
+  b 0.14 cv 0.67: grain 0.1185 (9) beading 0.1837 ridges 0.5335 width 21.0 | cost 4.57
+  b 0.19 cv 0.46: grain 0.0840 (12) beading 0.1503 ridges 0.5378 width 20.6 | cost 10.36
+  b 0.19 cv 0.53: grain 0.0978 (10) beading 0.1634 ridges 0.5332 width 20.4 | cost 2.31
+  b 0.19 cv 0.60: grain 0.1090 (11) beading 0.1732 ridges 0.5158 width 20.6 | cost 1.97
+  b 0.19 cv 0.67: grain 0.1185 (9) beading 0.1884 ridges 0.5133 width 20.5 | cost 6.56
+  b 0.25 cv 0.46: grain 0.0840 (12) beading 0.1520 ridges 0.5143 width 20.2 | cost 10.09
+  b 0.25 cv 0.53: grain 0.0978 (10) beading 0.1640 ridges 0.5059 width 20.2 | cost 3.20
+  b 0.25 cv 0.60: grain 0.1090 (11) beading 0.1749 ridges 0.4946 width 20.2 | cost 3.02
+  b 0.25 cv 0.67: grain 0.1185 (9) beading 0.1869 ridges 0.4999 width 20.4 | cost 6.78
+  b 0.32 cv 0.46: grain 0.0840 (12) beading 0.1537 ridges 0.4925 width 20.0 | cost 10.28
+  b 0.32 cv 0.53: grain 0.0978 (10) beading 0.1659 ridges 0.4842 width 20.0 | cost 4.04
+  b 0.32 cv 0.60: grain 0.1090 (11) beading 0.1787 ridges 0.4782 width 20.2 | cost 4.29
+  b 0.32 cv 0.67: grain 0.1185 (9) beading 0.1866 ridges 0.4882 width 20.2 | cost 7.44
+angiovue_3mm: chosen {'overlap_b': 0.14, 'speckle_cv': 0.6, 'cost': 1.214627577393873}, 622 s, peak 881 MB
+=== 17:08:33 end, exit code 0
+=== 17:28:33 start (waited 45 s for the load; load 3.94 4.69 4.79): fit_core.py angiovue_3mm b=0.10 cv=0.53,0.60
+angiovue_3mm pairs 1 b 0.1 eye 9001 cv 0.53: wide grain 0.1041, beading 0.1506, ridges over V 0.6111, ridge width 21.8 um | 54 s
+angiovue_3mm pairs 1 b 0.1 eye 9001 cv 0.6: wide grain 0.1053, beading 0.1630, ridges over V 0.6067, ridge width 21.5 um | 60 s
+angiovue_3mm pairs 1 b 0.1 eye 9002 cv 0.53: wide grain 0.0907, beading 0.1587, ridges over V 0.5750, ridge width 21.5 um | 99 s
+angiovue_3mm pairs 1 b 0.1 eye 9002 cv 0.6: wide grain 0.1009, beading 0.1719, ridges over V 0.5650, ridge width 21.3 um | 104 s
+angiovue_3mm pairs 1 b 0.1 eye 9003 cv 0.53: wide grain 0.0954, beading 0.1595, ridges over V 0.5518, ridge width 20.9 um | 158 s
+angiovue_3mm pairs 1 b 0.1 eye 9003 cv 0.6: wide grain 0.1102, beading 0.1692, ridges over V 0.5307, ridge width 20.7 um | 168 s
+angiovue_3mm: real wide_grain_cv 0.0987 (SD 0.0109), ridge_beading_cv 0.1755 (SD 0.0088), ridge_brightness_rel 0.5633 (SD 0.0471)
+  pairs 1 b 0.10 cv 0.53: grain 0.0977 (13) beading 0.1587 ridges 0.5750 width 21.5 | cost 3.74
+  pairs 1 b 0.10 cv 0.60: grain 0.1071 (14) beading 0.1692 ridges 0.5650 width 21.3 | cost 1.13
+  pairs 1 b 0.14 cv 0.46: grain 0.0840 (12) beading 0.1471 ridges 0.5686 width 21.0 | cost 12.33
+  pairs 1 b 0.14 cv 0.53: grain 0.0977 (13) beading 0.1602 ridges 0.5544 width 21.0 | cost 3.10
+  pairs 1 b 0.14 cv 0.60: grain 0.1071 (14) beading 0.1724 ridges 0.5425 width 21.0 | cost 0.92
+  pairs 1 b 0.14 cv 0.67: grain 0.1185 (9) beading 0.1837 ridges 0.5335 width 21.0 | cost 4.57
+  pairs 1 b 0.19 cv 0.46: grain 0.0840 (12) beading 0.1503 ridges 0.5378 width 20.6 | cost 10.36
+  pairs 1 b 0.19 cv 0.53: grain 0.0977 (13) beading 0.1634 ridges 0.5332 width 20.4 | cost 2.32
+  pairs 1 b 0.19 cv 0.60: grain 0.1071 (14) beading 0.1732 ridges 0.5158 width 20.6 | cost 1.68
+  pairs 1 b 0.19 cv 0.67: grain 0.1185 (9) beading 0.1884 ridges 0.5133 width 20.5 | cost 6.56
+  pairs 1 b 0.25 cv 0.46: grain 0.0840 (12) beading 0.1520 ridges 0.5143 width 20.2 | cost 10.09
+  pairs 1 b 0.25 cv 0.53: grain 0.0977 (13) beading 0.1640 ridges 0.5059 width 20.2 | cost 3.21
+  pairs 1 b 0.25 cv 0.60: grain 0.1071 (14) beading 0.1749 ridges 0.4946 width 20.2 | cost 2.73
+  pairs 1 b 0.25 cv 0.67: grain 0.1185 (9) beading 0.1869 ridges 0.4999 width 20.4 | cost 6.78
+  pairs 1 b 0.32 cv 0.46: grain 0.0840 (12) beading 0.1537 ridges 0.4925 width 20.0 | cost 10.28
+  pairs 1 b 0.32 cv 0.53: grain 0.0977 (13) beading 0.1659 ridges 0.4842 width 20.0 | cost 4.04
+  pairs 1 b 0.32 cv 0.60: grain 0.1071 (14) beading 0.1787 ridges 0.4782 width 20.2 | cost 4.00
+  pairs 1 b 0.32 cv 0.67: grain 0.1185 (9) beading 0.1866 ridges 0.4882 width 20.2 | cost 7.44
+angiovue_3mm: chosen {'overlap_b': 0.14, 'speckle_cv': 0.6, 'speckle_pairs': 1, 'cost': 0.9245124970876695}, 168 s, peak 858 MB
+=== 17:31:22 end, exit code 0
+=== 17:54:10 start (waited 60 s for the load; load 6.23 5.96 5.97): fit_core.py angiovue_3mm b=0.14 cv=0.60
+angiovue_3mm: real wide_grain_cv 0.0987 (SD 0.0109), ridge_beading_cv 0.1755 (SD 0.0088), ridge_brightness_rel 0.5633 (SD 0.0471)
+  pairs 1 b 0.10 cv 0.53: grain 0.0977 (13) beading 0.1587 ridges 0.5750 width 21.5 | cost 3.74
+  pairs 1 b 0.10 cv 0.60: grain 0.1071 (14) beading 0.1692 ridges 0.5650 width 21.3 | cost 1.13
+  pairs 1 b 0.14 cv 0.46: grain 0.0840 (12) beading 0.1471 ridges 0.5686 width 21.0 | cost 12.33
+  pairs 1 b 0.14 cv 0.53: grain 0.0977 (13) beading 0.1602 ridges 0.5544 width 21.0 | cost 3.10
+  pairs 1 b 0.14 cv 0.60: grain 0.1071 (14) beading 0.1724 ridges 0.5425 width 21.0 | cost 0.92
+  pairs 1 b 0.14 cv 0.67: grain 0.1185 (9) beading 0.1837 ridges 0.5335 width 21.0 | cost 4.57
+  pairs 1 b 0.19 cv 0.46: grain 0.0840 (12) beading 0.1503 ridges 0.5378 width 20.6 | cost 10.36
+  pairs 1 b 0.19 cv 0.53: grain 0.0977 (13) beading 0.1634 ridges 0.5332 width 20.4 | cost 2.32
+  pairs 1 b 0.19 cv 0.60: grain 0.1071 (14) beading 0.1732 ridges 0.5158 width 20.6 | cost 1.68
+  pairs 1 b 0.19 cv 0.67: grain 0.1185 (9) beading 0.1884 ridges 0.5133 width 20.5 | cost 6.56
+  pairs 1 b 0.25 cv 0.46: grain 0.0840 (12) beading 0.1520 ridges 0.5143 width 20.2 | cost 10.09
+  pairs 1 b 0.25 cv 0.53: grain 0.0977 (13) beading 0.1640 ridges 0.5059 width 20.2 | cost 3.21
+  pairs 1 b 0.25 cv 0.60: grain 0.1071 (14) beading 0.1749 ridges 0.4946 width 20.2 | cost 2.73
+  pairs 1 b 0.25 cv 0.67: grain 0.1185 (9) beading 0.1869 ridges 0.4999 width 20.4 | cost 6.78
+  pairs 1 b 0.32 cv 0.46: grain 0.0840 (12) beading 0.1537 ridges 0.4925 width 20.0 | cost 10.28
+  pairs 1 b 0.32 cv 0.53: grain 0.0977 (13) beading 0.1659 ridges 0.4842 width 20.0 | cost 4.04
+  pairs 1 b 0.32 cv 0.60: grain 0.1071 (14) beading 0.1787 ridges 0.4782 width 20.2 | cost 4.00
+  pairs 1 b 0.32 cv 0.67: grain 0.1185 (9) beading 0.1866 ridges 0.4882 width 20.2 | cost 7.44
+angiovue_3mm: chosen {'overlap_b': 0.14, 'speckle_cv': 0.6, 'speckle_pairs': 1, 'cost': 0.9245124970876695}, 0 s, peak 165 MB
+=== 17:54:11 end, exit code 0

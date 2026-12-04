@@ -1,0 +1,580 @@
+{
+ "g1_sprouts_dvc": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/sets/g1_sprouts_dvc",
+  "images": 96,
+  "pixel_size_um": 9.868421052631579,
+  "device": "optovue_rtvue_xr",
+  "slab": "dvc",
+  "policies": [
+   "thin"
+  ],
+  "tests": {
+   "giarratano": "skipped: no label of policy all",
+   "rose1_svc": "skipped: no label of policy thick_thin",
+   "rose1_dvc": {
+    "policy": "thin",
+    "warnings": [],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.05574792243767313
+   },
+   "octa500_3m": "skipped: no label of policy large"
+  },
+  "passes": true,
+  "meant_for": [
+   "rose1_dvc"
+  ]
+ },
+ "g1_sprouts_inner": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/sets/g1_sprouts_inner",
+  "images": 96,
+  "pixel_size_um": 9.868421052631579,
+  "device": "optovue_rtvue_xr",
+  "slab": "inner_retina",
+  "policies": [
+   "large"
+  ],
+  "tests": {
+   "giarratano": "skipped: no label of policy all",
+   "rose1_svc": "skipped: no label of policy thick_thin",
+   "rose1_dvc": "skipped: no label of policy thin",
+   "octa500_3m": {
+    "policy": "large",
+    "warnings": [],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.053291637811634346
+   }
+  },
+  "passes": true,
+  "meant_for": [
+   "octa500_3m"
+  ]
+ },
+ "g1_sprouts_svc": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/sets/g1_sprouts_svc",
+  "images": 96,
+  "pixel_size_um": 9.868421052631579,
+  "device": "optovue_rtvue_xr",
+  "slab": "svc",
+  "policies": [
+   "all",
+   "thick_thin",
+   "thin",
+   "thick"
+  ],
+  "tests": {
+   "giarratano": {
+    "policy": "all",
+    "warnings": [],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.4888980263157895
+   },
+   "rose1_svc": {
+    "policy": "thick_thin",
+    "warnings": [],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.2424255540166205
+   },
+   "rose1_dvc": {
+    "policy": "thin",
+    "warnings": [
+     "slab of the set is svc, of the test set dvc"
+    ],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.4482557132963989
+   },
+   "octa500_3m": "skipped: no label of policy large"
+  },
+  "passes": true,
+  "meant_for": [
+   "giarratano",
+   "rose1_svc"
+  ]
+ },
+ "g1_units_dvc": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/sets/g1_units_dvc",
+  "images": 96,
+  "pixel_size_um": 9.868421052631579,
+  "device": "optovue_rtvue_xr",
+  "slab": "dvc",
+  "policies": [
+   "thin"
+  ],
+  "tests": {
+   "giarratano": "skipped: no label of policy all",
+   "rose1_svc": "skipped: no label of policy thick_thin",
+   "rose1_dvc": {
+    "policy": "thin",
+    "warnings": [],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.05162525969529086
+   },
+   "octa500_3m": "skipped: no label of policy large"
+  },
+  "passes": true,
+  "meant_for": [
+   "rose1_dvc"
+  ]
+ },
+ "g1_units_inner": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/sets/g1_units_inner",
+  "images": 96,
+  "pixel_size_um": 9.868421052631579,
+  "device": "optovue_rtvue_xr",
+  "slab": "inner_retina",
+  "policies": [
+   "large"
+  ],
+  "tests": {
+   "giarratano": "skipped: no label of policy all",
+   "rose1_svc": "skipped: no label of policy thick_thin",
+   "rose1_dvc": "skipped: no label of policy thin",
+   "octa500_3m": {
+    "policy": "large",
+    "warnings": [],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.057728099030470915
+   }
+  },
+  "passes": true,
+  "meant_for": [
+   "octa500_3m"
+  ]
+ },
+ "g1_units_svc": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/sets/g1_units_svc",
+  "images": 96,
+  "pixel_size_um": 9.868421052631579,
+  "device": "optovue_rtvue_xr",
+  "slab": "svc",
+  "policies": [
+   "all",
+   "thick_thin",
+   "thin",
+   "thick"
+  ],
+  "tests": {
+   "giarratano": {
+    "policy": "all",
+    "warnings": [],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.41801203254847646
+   },
+   "rose1_svc": {
+    "policy": "thick_thin",
+    "warnings": [],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.2484093663434903
+   },
+   "rose1_dvc": {
+    "policy": "thin",
+    "warnings": [
+     "slab of the set is svc, of the test set dvc"
+    ],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.42272983033240996
+   },
+   "octa500_3m": "skipped: no label of policy large"
+  },
+  "passes": true,
+  "meant_for": [
+   "giarratano",
+   "rose1_svc"
+  ]
+ },
+ "g1l_sprouts_dvc": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/sets/g1l_sprouts_dvc",
+  "images": 96,
+  "pixel_size_um": 9.868421052631579,
+  "device": "optovue_rtvue_xr",
+  "slab": "dvc",
+  "policies": [
+   "thin"
+  ],
+  "tests": {
+   "giarratano": "skipped: no label of policy all",
+   "rose1_svc": "skipped: no label of policy thick_thin",
+   "rose1_dvc": {
+    "policy": "thin",
+    "warnings": [],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.07053973337950138
+   },
+   "octa500_3m": "skipped: no label of policy large"
+  },
+  "passes": true,
+  "meant_for": [
+   "rose1_dvc"
+  ]
+ },
+ "g1l_sprouts_svc": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/sets/g1l_sprouts_svc",
+  "images": 96,
+  "pixel_size_um": 9.868421052631579,
+  "device": "optovue_rtvue_xr",
+  "slab": "svc",
+  "policies": [
+   "all",
+   "thick_thin",
+   "thin",
+   "thick"
+  ],
+  "tests": {
+   "giarratano": {
+    "policy": "all",
+    "warnings": [],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.5219550727146814
+   },
+   "rose1_svc": {
+    "policy": "thick_thin",
+    "warnings": [],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.3185811980609418
+   },
+   "rose1_dvc": {
+    "policy": "thin",
+    "warnings": [
+     "slab of the set is svc, of the test set dvc"
+    ],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.6019736842105263
+   },
+   "octa500_3m": "skipped: no label of policy large"
+  },
+  "passes": true,
+  "meant_for": [
+   "giarratano",
+   "rose1_svc"
+  ]
+ },
+ "g1l_units_dvc": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/sets/g1l_units_dvc",
+  "images": 96,
+  "pixel_size_um": 9.868421052631579,
+  "device": "optovue_rtvue_xr",
+  "slab": "dvc",
+  "policies": [
+   "thin"
+  ],
+  "tests": {
+   "giarratano": "skipped: no label of policy all",
+   "rose1_svc": "skipped: no label of policy thick_thin",
+   "rose1_dvc": {
+    "policy": "thin",
+    "warnings": [],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.06674168975069251
+   },
+   "octa500_3m": "skipped: no label of policy large"
+  },
+  "passes": true,
+  "meant_for": [
+   "rose1_dvc"
+  ]
+ },
+ "g1l_units_svc": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/sets/g1l_units_svc",
+  "images": 96,
+  "pixel_size_um": 9.868421052631579,
+  "device": "optovue_rtvue_xr",
+  "slab": "svc",
+  "policies": [
+   "all",
+   "thick_thin",
+   "thin",
+   "thick"
+  ],
+  "tests": {
+   "giarratano": {
+    "policy": "all",
+    "warnings": [],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.44836391966759004
+   },
+   "rose1_svc": {
+    "policy": "thick_thin",
+    "warnings": [],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.3072195290858726
+   },
+   "rose1_dvc": {
+    "policy": "thin",
+    "warnings": [
+     "slab of the set is svc, of the test set dvc"
+    ],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.53039516966759
+   },
+   "octa500_3m": "skipped: no label of policy large"
+  },
+  "passes": true,
+  "meant_for": [
+   "giarratano",
+   "rose1_svc"
+  ]
+ },
+ "g1lumen_sprouts_inner": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/sets/g1lumen_sprouts_inner",
+  "images": 96,
+  "pixel_size_um": 9.868421052631579,
+  "device": "optovue_rtvue_xr",
+  "slab": "inner_retina",
+  "policies": [
+   "large"
+  ],
+  "tests": {
+   "giarratano": "skipped: no label of policy all",
+   "rose1_svc": "skipped: no label of policy thick_thin",
+   "rose1_dvc": "skipped: no label of policy thin",
+   "octa500_3m": {
+    "policy": "large",
+    "warnings": [],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.07218447022160665
+   }
+  },
+  "passes": true,
+  "meant_for": [
+   "octa500_3m"
+  ]
+ },
+ "g1lumen_units_inner": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/sets/g1lumen_units_inner",
+  "images": 96,
+  "pixel_size_um": 9.868421052631579,
+  "device": "optovue_rtvue_xr",
+  "slab": "inner_retina",
+  "policies": [
+   "large"
+  ],
+  "tests": {
+   "giarratano": "skipped: no label of policy all",
+   "rose1_svc": "skipped: no label of policy thick_thin",
+   "rose1_dvc": "skipped: no label of policy thin",
+   "octa500_3m": {
+    "policy": "large",
+    "warnings": [],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.06944684903047091
+   }
+  },
+  "passes": true,
+  "meant_for": [
+   "octa500_3m"
+  ]
+ },
+ "g1s_sprouts_dvc": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/sets/g1s_sprouts_dvc",
+  "images": 96,
+  "pixel_size_um": 9.868421052631579,
+  "device": "optovue_rtvue_xr",
+  "slab": "dvc",
+  "policies": [
+   "thin"
+  ],
+  "tests": {
+   "giarratano": "skipped: no label of policy all",
+   "rose1_svc": "skipped: no label of policy thick_thin",
+   "rose1_dvc": {
+    "policy": "thin",
+    "warnings": [],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.041075138504155125
+   },
+   "octa500_3m": "skipped: no label of policy large"
+  },
+  "passes": true,
+  "meant_for": [
+   "rose1_dvc"
+  ]
+ },
+ "g1s_sprouts_svc": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/sets/g1s_sprouts_svc",
+  "images": 96,
+  "pixel_size_um": 9.868421052631579,
+  "device": "optovue_rtvue_xr",
+  "slab": "svc",
+  "policies": [
+   "all",
+   "thick_thin",
+   "thin",
+   "thick"
+  ],
+  "tests": {
+   "giarratano": {
+    "policy": "all",
+    "warnings": [],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.45276791897506924
+   },
+   "rose1_svc": {
+    "policy": "thick_thin",
+    "warnings": [],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.17382271468144045
+   },
+   "rose1_dvc": {
+    "policy": "thin",
+    "warnings": [
+     "slab of the set is svc, of the test set dvc"
+    ],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.2818992382271468
+   },
+   "octa500_3m": "skipped: no label of policy large"
+  },
+  "passes": true,
+  "meant_for": [
+   "giarratano",
+   "rose1_svc"
+  ]
+ },
+ "g1s_units_dvc": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/sets/g1s_units_dvc",
+  "images": 96,
+  "pixel_size_um": 9.868421052631579,
+  "device": "optovue_rtvue_xr",
+  "slab": "dvc",
+  "policies": [
+   "thin"
+  ],
+  "tests": {
+   "giarratano": "skipped: no label of policy all",
+   "rose1_svc": "skipped: no label of policy thick_thin",
+   "rose1_dvc": {
+    "policy": "thin",
+    "warnings": [],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.04040425900277008
+   },
+   "octa500_3m": "skipped: no label of policy large"
+  },
+  "passes": true,
+  "meant_for": [
+   "rose1_dvc"
+  ]
+ },
+ "g1s_units_svc": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/sets/g1s_units_svc",
+  "images": 96,
+  "pixel_size_um": 9.868421052631579,
+  "device": "optovue_rtvue_xr",
+  "slab": "svc",
+  "policies": [
+   "all",
+   "thick_thin",
+   "thin",
+   "thick"
+  ],
+  "tests": {
+   "giarratano": {
+    "policy": "all",
+    "warnings": [],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.3867295706371191
+   },
+   "rose1_svc": {
+    "policy": "thick_thin",
+    "warnings": [],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.18479484072022162
+   },
+   "rose1_dvc": {
+    "policy": "thin",
+    "warnings": [
+     "slab of the set is svc, of the test set dvc"
+    ],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.29254674515235457
+   },
+   "octa500_3m": "skipped: no label of policy large"
+  },
+  "passes": true,
+  "meant_for": [
+   "giarratano",
+   "rose1_svc"
+  ]
+ },
+ "g1w_sprouts_svc": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/sets/g1w_sprouts_svc",
+  "images": 96,
+  "pixel_size_um": 9.868421052631579,
+  "device": "optovue_rtvue_xr",
+  "slab": "svc",
+  "policies": [
+   "all",
+   "thick_thin",
+   "thin",
+   "thick"
+  ],
+  "tests": {
+   "giarratano": {
+    "policy": "all",
+    "warnings": [],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.4888980263157895
+   },
+   "rose1_svc": {
+    "policy": "thick_thin",
+    "warnings": [],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.24520645775623268
+   },
+   "rose1_dvc": {
+    "policy": "thin",
+    "warnings": [
+     "slab of the set is svc, of the test set dvc"
+    ],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.4465460526315789
+   },
+   "octa500_3m": "skipped: no label of policy large"
+  },
+  "passes": true,
+  "meant_for": [
+   "giarratano",
+   "rose1_svc"
+  ]
+ },
+ "g1w_units_svc": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/sets/g1w_units_svc",
+  "images": 96,
+  "pixel_size_um": 9.868421052631579,
+  "device": "optovue_rtvue_xr",
+  "slab": "svc",
+  "policies": [
+   "all",
+   "thick_thin",
+   "thin",
+   "thick"
+  ],
+  "tests": {
+   "giarratano": {
+    "policy": "all",
+    "warnings": [],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.41801203254847646
+   },
+   "rose1_svc": {
+    "policy": "thick_thin",
+    "warnings": [],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.25008656509695293
+   },
+   "rose1_dvc": {
+    "policy": "thin",
+    "warnings": [
+     "slab of the set is svc, of the test set dvc"
+    ],
+    "first_validation_sample": "e6323_a0",
+    "target_fraction": 0.42512119113573404
+   },
+   "octa500_3m": "skipped: no label of policy large"
+  },
+  "passes": true,
+  "meant_for": [
+   "giarratano",
+   "rose1_svc"
+  ]
+ }
+}

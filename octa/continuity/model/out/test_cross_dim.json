@@ -1,0 +1,30 @@
+[
+ {
+  "check": "rungs at 0.6 of the rails: aligned blocks of the nine",
+  "value": 5.0,
+  "expected": 9,
+  "tolerance": 5,
+  "ok": true
+ },
+ {
+  "check": "rungs at 0.6 of the rails: across over along",
+  "value": 0.60330317140623,
+  "expected": 0.6,
+  "tolerance": 0.08,
+  "ok": true
+ },
+ {
+  "check": "rungs at 1.0 of the rails: aligned blocks of the nine",
+  "value": 5.0,
+  "expected": 9,
+  "tolerance": 5,
+  "ok": true
+ },
+ {
+  "check": "rungs at 1.0 of the rails: across over along",
+  "value": 1.0000292683802063,
+  "expected": 1.0,
+  "tolerance": 0.08,
+  "ok": true
+ }
+]

@@ -1,0 +1,237 @@
+{
+ "seed": 20261203,
+ "rule": {
+  "n_real_per_device": 8,
+  "reach_mm": 0.25,
+  "sharpness_share_of_median": 0.75
+ },
+ "octagon": [
+  {
+   "age_group": "10-19",
+   "subject": "3",
+   "eye": "OD",
+   "dx_mm": -0.045865755282695646,
+   "dy_mm": 0.023480332667047434,
+   "sharpness": 0.342924075670567
+  },
+  {
+   "age_group": "60-69",
+   "subject": "1",
+   "eye": "OD",
+   "dx_mm": 0.008204992827542194,
+   "dy_mm": 0.06457752231431309,
+   "sharpness": 0.24672811235187286
+  },
+  {
+   "age_group": "20-29",
+   "subject": "3",
+   "eye": "OD",
+   "dx_mm": -0.08729330798827414,
+   "dy_mm": 0.04224933583730309,
+   "sharpness": 0.3394276220522548
+  },
+  {
+   "age_group": "60-69",
+   "subject": "2",
+   "eye": "OD",
+   "dx_mm": -0.0725600632694939,
+   "dy_mm": -0.23751389363885086,
+   "sharpness": 0.28879604091387295
+  },
+  {
+   "age_group": "20-29",
+   "subject": "2",
+   "eye": "OD",
+   "dx_mm": -0.04680674219910852,
+   "dy_mm": 0.04935317607726601,
+   "sharpness": 0.3376774736694865
+  },
+  {
+   "age_group": "40-49",
+   "subject": "2",
+   "eye": "OD",
+   "dx_mm": -0.01004080536225956,
+   "dy_mm": 0.1565755474826034,
+   "sharpness": 0.3468539642144077
+  },
+  {
+   "age_group": "40-49",
+   "subject": "1",
+   "eye": "OD",
+   "dx_mm": -0.031116452991453034,
+   "dy_mm": -0.07803151709401704,
+   "sharpness": 0.32999541358647133
+  },
+  {
+   "age_group": "30-39",
+   "subject": "3",
+   "eye": "OD",
+   "dx_mm": -0.0813708563535912,
+   "dy_mm": 0.0613999605367009,
+   "sharpness": 0.2896301246113362
+  }
+ ],
+ "octagon_candidates": 15,
+ "octagon_left_out": [
+  [
+   "30-39",
+   "1",
+   "fovea off centre"
+  ],
+  [
+   "30-39",
+   "2",
+   "fovea off centre"
+  ],
+  [
+   "50-59",
+   "3",
+   "sharpness"
+  ]
+ ],
+ "aroma": [
+  {
+   "id": "aroma_scan_2",
+   "part": "AROMA_train",
+   "eye": "OD",
+   "person": "aroma_scan_1",
+   "dx_mm": -0.017915263021508122,
+   "dy_mm": -0.009257579683855972,
+   "sharpness": 0.27988488743015827
+  },
+  {
+   "id": "aroma_scan_8",
+   "part": "AROMA_train",
+   "eye": "OD",
+   "person": "aroma_scan_8",
+   "dx_mm": -0.09752534562211979,
+   "dy_mm": -0.08729493087557606,
+   "sharpness": 0.38782676605502925
+  },
+  {
+   "id": "aroma_scan_7",
+   "part": "AROMA_train",
+   "eye": "OD",
+   "person": "aroma_scan_7",
+   "dx_mm": 0.08708417849898584,
+   "dy_mm": -0.06926977687626779,
+   "sharpness": 0.3865972345550767
+  },
+  {
+   "id": "aroma_scan_5",
+   "part": "AROMA_train",
+   "eye": "OD",
+   "person": "aroma_scan_5",
+   "dx_mm": -0.06856499718626896,
+   "dy_mm": -0.1137760270118177,
+   "sharpness": 0.3430948840391817
+  },
+  {
+   "id": "aroma_scan_9",
+   "part": "AROMA_train",
+   "eye": "OD",
+   "person": "aroma_scan_9",
+   "dx_mm": 0.07376948051948055,
+   "dy_mm": 0.024454545454545416,
+   "sharpness": 0.37772398248204475
+  },
+  {
+   "id": "aroma_scan_6",
+   "part": "AROMA_train",
+   "eye": "OD",
+   "person": "aroma_scan_6",
+   "dx_mm": 0.08240846681922201,
+   "dy_mm": -0.016315789473684242,
+   "sharpness": 0.36306889640416024
+  },
+  {
+   "id": "aroma_scan_3",
+   "part": "AROMA_train",
+   "eye": "OD",
+   "person": "aroma_scan_3",
+   "dx_mm": 0.17120309050772628,
+   "dy_mm": 0.02366077998528327,
+   "sharpness": 0.3595964317632854
+  },
+  {
+   "id": "aroma_scan_4",
+   "part": "AROMA_train",
+   "eye": "OD",
+   "person": "aroma_scan_4",
+   "dx_mm": 0.04000615006150064,
+   "dy_mm": 0.06404059040590403,
+   "sharpness": 0.37279132101874246
+  }
+ ],
+ "aroma_candidates": 80,
+ "aroma_good": 109,
+ "aroma_good_right": 90,
+ "simulated_fields": {
+  "2001|triton_3mm": {
+   "instrument_seed": 101,
+   "fovea_in_picture_mm": [
+    0.022,
+    0.118
+   ],
+   "centre_mm": [
+    -0.022,
+    -0.118
+   ]
+  },
+  "57|triton_3mm": {
+   "instrument_seed": 102,
+   "fovea_in_picture_mm": [
+    -0.008,
+    0.081
+   ],
+   "centre_mm": [
+    0.008,
+    -0.081
+   ]
+  },
+  "2003|triton_3mm": {
+   "instrument_seed": 103,
+   "fovea_in_picture_mm": [
+    -0.168,
+    -0.062
+   ],
+   "centre_mm": [
+    0.168,
+    0.062
+   ]
+  },
+  "2001|plex_3mm": {
+   "instrument_seed": 201,
+   "fovea_in_picture_mm": [
+    -0.053,
+    -0.044
+   ],
+   "centre_mm": [
+    0.053,
+    0.044
+   ]
+  },
+  "57|plex_3mm": {
+   "instrument_seed": 202,
+   "fovea_in_picture_mm": [
+    -0.037,
+    -0.015
+   ],
+   "centre_mm": [
+    0.037,
+    0.015
+   ]
+  },
+  "2003|plex_3mm": {
+   "instrument_seed": 203,
+   "fovea_in_picture_mm": [
+    -0.013,
+    0.07
+   ],
+   "centre_mm": [
+    0.013,
+    -0.07
+   ]
+  }
+ }
+}

@@ -1,0 +1,684 @@
+=== 15:43:07 start (waited 0 s for the load; load 3.17 3.38 3.77): fit_vl.py angiovue_3mm
+[    30 s] angiovue_3mm: scene of eye 9001: {'occupancy': 18.44, 'beam_and_law': 11.65}, left out {'drawn_pieces': 6112, 'drawn_pieces_of': 16332, 'drawn_mm': 64.21206103017039, 'drawn_mm_of': 169.89336293634528, 'nerve_fibre_bed_pieces': 26882, 'nerve_fibre_bed_mm': 173.3499780145038}
+[    57 s] angiovue_3mm: scene of eye 9002: {'occupancy': 15.43, 'beam_and_law': 11.48}, left out {'drawn_pieces': 5727, 'drawn_pieces_of': 15295, 'drawn_mm': 59.86924803718229, 'drawn_mm_of': 159.1259668773626, 'nerve_fibre_bed_pieces': 31440, 'nerve_fibre_bed_mm': 202.0918377505484}
+[    84 s] angiovue_3mm: scene of eye 9003: {'occupancy': 15.19, 'beam_and_law': 11.04}, left out {'drawn_pieces': 5941, 'drawn_pieces_of': 15751, 'drawn_mm': 62.06758318860687, 'drawn_mm_of': 163.39170092594333, 'nerve_fibre_bed_pieces': 15921, 'nerve_fibre_bed_mm': 103.2120596340306}
+[   110 s] angiovue_3mm: scene of eye 9004: {'occupancy': 14.12, 'beam_and_law': 11.71}, left out {'drawn_pieces': 5912, 'drawn_pieces_of': 14467, 'drawn_mm': 62.15573158718969, 'drawn_mm_of': 150.7891714908281, 'nerve_fibre_bed_pieces': 33629, 'nerve_fibre_bed_mm': 217.09425681489353}
+[   132 s] angiovue_3mm: baseline: superficial.V 194 (real 197, -0.7 SD); superficial.cont_W 198 (real 210, -1.4 SD); superficial.cont_floor_level 0.0884 (real 0.141, -3.3 SD); superficial.cont_floor_grain 0.0224 (real 0.0422, -3.5 SD); superficial.cont_black_share 0.00343 (real 0.01, -2.2 SD); superficial.zone_mean_rel 0.0275 (real 0.0253, +0.1 SD); superficial.ring_mean_rel 0.0336 (real 0.0512, -0.7 SD); superficial.ridge_gap_rel 0.0896 (real 0.135, -3.0 SD); superficial.ridge_brightness_rel 0.437 (real 0.563, -2.7 SD); deep.cont_W 178 (real 206, -2.3 SD); deep.cont_floor_level 0.208 (real 0.19, +1.1 SD); deep.cont_floor_grain 0.05 (real 0.0524, -0.3 SD); deep.cont_black_share 0.00073 (real 0.00678, -2.0 SD); deep.ridge_brightness_rel 0.588 (real 0.677, -1.6 SD); deep.ridge_gap_rel 0.178 (real 0.185, -0.6 SD); deep.pair_copy_of_wide_vessels 0.0274 (real -0.0617, +0.6 SD); deep.pair_correlation 0.0647 (real 0.175, -0.8 SD); all.ridge_brightness_rel 0.619 (real 0.66, -0.9 SD)
+[   132 s] angiovue_3mm: white: 1.243 -> 1.224071065989848
+[   144 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0: cost 1009.83
+[   145 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.004: cost 860.33
+[   145 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.008: cost 773.49
+[   146 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.012: cost 719.52
+[   146 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.016: cost 685.06
+[   147 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.02: cost 658.86
+[   147 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.024: cost 639.06
+[   148 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.032: cost 602.96
+[   148 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0: cost 209.62
+[   149 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.004: cost 148.87
+[   149 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.008: cost 116.88
+[   150 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.012: cost 98.01
+[   150 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.016: cost 76.57
+[   151 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.02: cost 68.07
+[   151 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.024: cost 62.31
+[   152 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.032: cost 56.67
+[   152 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0: cost 51.39
+[   153 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.004: cost 33.16
+[   153 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.008: cost 23.52
+[   154 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.012: cost 10.91
+[   154 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.016: cost 3.59
+[   155 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.02: cost 3.30
+[   155 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.024: cost 4.19
+[   156 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.032: cost 9.16
+[   156 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0: cost 27.14
+[   157 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.004: cost 20.20
+[   157 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.008: cost 16.04
+[   158 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.012: cost 4.69
+[   158 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.016: cost 5.61
+[   158 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.02: cost 9.48
+[   159 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.024: cost 14.30
+[   159 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.032: cost 28.42
+[   160 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0: cost 29.30
+[   160 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.004: cost 23.08
+[   161 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.008: cost 19.65
+[   161 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.012: cost 10.15
+[   162 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.016: cost 13.35
+[   162 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.02: cost 19.88
+[   163 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.024: cost 27.81
+[   163 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.032: cost 46.79
+[   163 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0: cost 30.57
+[   164 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.004: cost 24.61
+[   165 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.008: cost 23.07
+[   165 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.012: cost 15.08
+[   165 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.016: cost 22.74
+[   166 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.02: cost 32.70
+[   167 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.024: cost 46.33
+[   167 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.032: cost 73.17
+[   167 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0: cost 30.10
+[   168 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.004: cost 25.21
+[   168 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.008: cost 26.56
+[   169 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.012: cost 22.88
+[   169 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.016: cost 36.06
+[   170 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.02: cost 52.01
+[   170 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.024: cost 73.94
+[   171 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.032: cost 110.62
+[   171 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0: cost 28.13
+[   172 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.004: cost 28.32
+[   172 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.008: cost 38.54
+[   173 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.012: cost 49.98
+[   173 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.016: cost 72.09
+[   174 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.02: cost 104.27
+[   174 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.024: cost 140.81
+[   175 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.032: cost 196.88
+[   175 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0: cost 29.27
+[   176 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.004: cost 37.19
+[   176 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.008: cost 59.41
+[   177 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.012: cost 89.53
+[   178 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.016: cost 127.29
+[   178 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.02: cost 182.00
+[   179 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.024: cost 238.33
+[   179 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.032: cost 299.70
+[   179 s] angiovue_3mm: inner: {'inner.cells_per_um': 0.03, 'inner.scale_per_um': 0.02}, cost 3.30; in the family of the specification: {'inner.cells_per_um': 0.05, 'inner.scale_per_um': 0.0}, cost 27.14
+[   198 s] angiovue_3mm: deep gain: [{'gain': 1.25, 'ridges_over_V': 0.5806609195402299}, {'gain': 1.4563646999663804, 'ridges_over_V': 0.6736048557353976}] -> {'gain.deep': 1.4626744085082186}
+[   199 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0: cost 6.28
+[   200 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.004: cost 9.97
+[   200 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.008: cost 23.06
+[   201 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.012: cost 45.89
+[   202 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.016: cost 70.76
+[   203 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.02: cost 96.93
+[   204 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.024: cost 123.94
+[   204 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.032: cost 189.20
+[   205 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0: cost 7.03
+[   206 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.004: cost 13.20
+[   207 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.008: cost 28.20
+[   208 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.012: cost 53.05
+[   208 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.016: cost 82.81
+[   209 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.02: cost 115.82
+[   210 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.024: cost 139.62
+[   211 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.032: cost 222.54
+[   212 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0: cost 8.28
+[   213 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.004: cost 15.86
+[   213 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.008: cost 33.72
+[   214 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.012: cost 61.98
+[   215 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.016: cost 93.88
+[   216 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.02: cost 129.77
+[   217 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.024: cost 156.17
+[   218 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.032: cost 252.93
+[   219 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0: cost 9.54
+[   220 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.004: cost 20.00
+[   220 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.008: cost 42.16
+[   221 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.012: cost 74.41
+[   222 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.016: cost 113.44
+[   223 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.02: cost 150.41
+[   224 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.024: cost 173.93
+[   224 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.032: cost 293.48
+[   225 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0: cost 11.24
+[   226 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.004: cost 24.33
+[   227 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.008: cost 49.45
+[   228 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.012: cost 85.03
+[   228 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.016: cost 127.68
+[   229 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.02: cost 165.69
+[   230 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.024: cost 192.74
+[   231 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.032: cost 328.16
+[   232 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0: cost 13.64
+[   232 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.004: cost 30.10
+[   233 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.008: cost 61.56
+[   234 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.012: cost 104.72
+[   235 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.016: cost 152.24
+[   236 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.02: cost 191.71
+[   236 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.024: cost 222.93
+[   237 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.032: cost 380.29
+[   238 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0: cost 17.56
+[   239 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.004: cost 40.51
+[   239 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.008: cost 79.87
+[   240 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.012: cost 130.90
+[   241 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.016: cost 183.63
+[   242 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.02: cost 221.59
+[   243 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.024: cost 269.82
+[   243 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.032: cost 463.55
+[   244 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0: cost 27.51
+[   245 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.004: cost 65.41
+[   246 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.008: cost 128.27
+[   246 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.012: cost 197.23
+[   247 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.016: cost 258.54
+[   248 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.02: cost 306.29
+[   249 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.024: cost 412.10
+[   250 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.032: cost 685.38
+[   250 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0: cost 48.17
+[   251 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.004: cost 110.23
+[   252 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.008: cost 205.40
+[   253 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.012: cost 301.65
+[   254 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.016: cost 365.15
+[   255 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.02: cost 471.70
+[   255 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.024: cost 639.24
+[   256 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.032: cost 1051.37
+[   256 s] angiovue_3mm: outer: {'outer.cells_per_um': 0.0, 'outer.scale_per_um': 0.0}, cost 6.28
+[   257 s] angiovue_3mm:    removal_residue 0.1: cost 1.05
+[   258 s] angiovue_3mm:    removal_residue 0.18: cost 0.85
+[   258 s] angiovue_3mm:    removal_residue 0.26: cost 0.58
+[   259 s] angiovue_3mm:    removal_residue 0.33: cost 0.40
+[   260 s] angiovue_3mm:    removal_residue 0.4: cost 0.33
+[   261 s] angiovue_3mm:    removal_residue 0.48: cost 0.47
+[   261 s] angiovue_3mm:    removal_residue 0.55: cost 0.85
+[   262 s] angiovue_3mm:    removal_residue 0.65: cost 1.91
+[   263 s] angiovue_3mm:    removal_residue 0.8: cost 4.97
+[   263 s] angiovue_3mm: residue: {'removal_residue': 0.4}, cost 0.33
+[   280 s] angiovue_3mm: gains: {'gain.deep': 1.4652801038798986, 'gain.all': 1.1098577055017516}
+[   296 s] angiovue_3mm: final: superficial.V 200 (real 197, +0.7 SD); superficial.cont_W 202 (real 210, -1.0 SD); superficial.cont_floor_level 0.152 (real 0.141, +0.7 SD); superficial.cont_floor_grain 0.0442 (real 0.0422, +0.3 SD); superficial.cont_black_share 0.0136 (real 0.01, +1.2 SD); superficial.zone_mean_rel 0.0264 (real 0.0253, +0.1 SD); superficial.ring_mean_rel 0.0381 (real 0.0512, -0.5 SD); superficial.ridge_gap_rel 0.14 (real 0.135, +0.3 SD); superficial.ridge_brightness_rel 0.477 (real 0.563, -1.8 SD); deep.cont_W 212 (real 206, +0.5 SD); deep.cont_floor_level 0.187 (real 0.19, -0.2 SD); deep.cont_floor_grain 0.0448 (real 0.0524, -0.8 SD); deep.cont_black_share 0.000691 (real 0.00678, -2.0 SD); deep.ridge_brightness_rel 0.687 (real 0.677, +0.2 SD); deep.ridge_gap_rel 0.187 (real 0.185, +0.1 SD); deep.pair_copy_of_wide_vessels -0.0672 (real -0.0617, -0.0 SD); deep.pair_correlation 0.0292 (real 0.175, -1.1 SD); all.ridge_brightness_rel 0.659 (real 0.66, -0.0 SD)
+[   296 s] angiovue_3mm: export giarratano: W of rendered regions 197.0; real ROSE-1 regions 210.0, Giarratano 212.1; white 1.2241 -> 1.2120
+[   298 s] angiovue_3mm: white x 0.7: W 255, share at 255 0.0366, cut for 15 mm/mm2 0.3859384085248617, floor 0.195 / 0.0523
+[   299 s] angiovue_3mm: white x 0.85: W 246, share at 255 0.0069, cut for 15 mm/mm2 0.329068890204243, floor 0.167 / 0.0362
+[   300 s] angiovue_3mm: white x 1.0: W 209, share at 255 0.0005, cut for 15 mm/mm2 0.32958368533352195, floor 0.168 / 0.0426
+[   302 s] angiovue_3mm: white x 1.15: W 181, share at 255 0.0000, cut for 15 mm/mm2 0.33070728060332216, floor 0.169 / 0.0491
+[   303 s] angiovue_3mm: white x 1.3: W 160, share at 255 0.0000, cut for 15 mm/mm2 0.3296566052362725, floor 0.169 / 0.0556
+[   303 s] angiovue_3mm: done; peak memory 1422 MB
+=== 15:48:11 end, exit code 0
+=== 16:06:13 start (waited 15 s for the load; load 3.65 3.92 3.74): fit_vl.py angiovue_3mm
+=== 16:07:40 start (waited 0 s for the load; load 2.49 3.47 3.60): fit_vl.py angiovue_3mm
+[    29 s] angiovue_3mm: scene of eye 9001: {'occupancy': 16.89, 'beam_and_law': 12.2}, left out {'drawn_pieces': 6112, 'drawn_pieces_of': 16332, 'drawn_mm': 64.21206103017039, 'drawn_mm_of': 169.89336293634528, 'nerve_fibre_bed_pieces': 26882, 'nerve_fibre_bed_mm': 173.3499780145038}
+[    57 s] angiovue_3mm: scene of eye 9002: {'occupancy': 16.16, 'beam_and_law': 11.53}, left out {'drawn_pieces': 5727, 'drawn_pieces_of': 15295, 'drawn_mm': 59.86924803718229, 'drawn_mm_of': 159.1259668773626, 'nerve_fibre_bed_pieces': 31440, 'nerve_fibre_bed_mm': 202.0918377505484}
+[    84 s] angiovue_3mm: scene of eye 9003: {'occupancy': 15.77, 'beam_and_law': 11.28}, left out {'drawn_pieces': 5941, 'drawn_pieces_of': 15751, 'drawn_mm': 62.06758318860687, 'drawn_mm_of': 163.39170092594333, 'nerve_fibre_bed_pieces': 15921, 'nerve_fibre_bed_mm': 103.2120596340306}
+[   111 s] angiovue_3mm: scene of eye 9004: {'occupancy': 15.56, 'beam_and_law': 11.34}, left out {'drawn_pieces': 5912, 'drawn_pieces_of': 14467, 'drawn_mm': 62.15573158718969, 'drawn_mm_of': 150.7891714908281, 'nerve_fibre_bed_pieces': 33629, 'nerve_fibre_bed_mm': 217.09425681489353}
+[   134 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0: cost 1034.80
+[   135 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.004: cost 871.97
+[   135 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.008: cost 776.87
+[   136 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.012: cost 718.90
+[   136 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.016: cost 679.30
+[   137 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.02: cost 652.68
+[   137 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.024: cost 634.21
+[   138 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.032: cost 607.19
+[   138 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0: cost 246.79
+[   139 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.004: cost 170.99
+[   139 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.008: cost 129.20
+[   140 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.012: cost 104.98
+[   140 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.016: cost 89.82
+[   141 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.02: cost 83.49
+[   141 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.024: cost 78.48
+[   142 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.032: cost 75.11
+[   142 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0: cost 88.75
+[   143 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.004: cost 56.22
+[   143 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.008: cost 36.88
+[   144 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.012: cost 24.55
+[   144 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.016: cost 20.62
+[   145 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.02: cost 21.23
+[   145 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.024: cost 20.40
+[   146 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.032: cost 26.36
+[   147 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0: cost 64.55
+[   147 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.004: cost 42.99
+[   148 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.008: cost 30.38
+[   148 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.012: cost 23.11
+[   149 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.016: cost 24.60
+[   149 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.02: cost 25.24
+[   150 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.024: cost 27.15
+[   150 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.032: cost 40.99
+[   151 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0: cost 66.76
+[   152 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.004: cost 45.87
+[   152 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.008: cost 34.54
+[   153 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.012: cost 29.85
+[   153 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.016: cost 32.65
+[   154 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.02: cost 35.13
+[   154 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.024: cost 39.18
+[   155 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.032: cost 54.77
+[   156 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0: cost 69.78
+[   156 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.004: cost 49.08
+[   157 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.008: cost 39.13
+[   157 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.012: cost 38.47
+[   158 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.016: cost 41.08
+[   158 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.02: cost 43.09
+[   159 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.024: cost 52.45
+[   159 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.032: cost 79.74
+[   160 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0: cost 70.18
+[   161 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.004: cost 50.41
+[   161 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.008: cost 44.05
+[   162 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.012: cost 47.85
+[   162 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.016: cost 54.42
+[   163 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.02: cost 57.81
+[   163 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.024: cost 76.07
+[   164 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.032: cost 118.31
+[   164 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0: cost 69.14
+[   165 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.004: cost 59.31
+[   165 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.008: cost 63.39
+[   166 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.012: cost 73.06
+[   166 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.016: cost 81.04
+[   167 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.02: cost 105.90
+[   167 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.024: cost 146.01
+[   168 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.032: cost 212.07
+[   168 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0: cost 77.34
+[   169 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.004: cost 74.54
+[   170 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.008: cost 90.90
+[   170 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.012: cost 105.62
+[   171 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.016: cost 133.55
+[   171 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.02: cost 192.96
+[   172 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.024: cost 256.50
+[   172 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.032: cost 324.58
+[   172 s] angiovue_3mm: inner: {'inner.cells_per_um': 0.03, 'inner.scale_per_um': 0.024}, cost 20.40; in the family of the specification: {'inner.cells_per_um': 0.05, 'inner.scale_per_um': 0.0}, cost 64.55
+[   190 s] angiovue_3mm: deep gain: [{'gain': 1.465, 'ridges_over_V': 0.6820669720131474}, {'gain': 1.4530927399584914, 'ridges_over_V': 0.6771652788544089}] -> {'gain.deep': 1.451715050374237}
+[   191 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0: cost 12.12
+[   192 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.004: cost 11.25
+[   193 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.008: cost 22.52
+[   194 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.012: cost 42.95
+[   195 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.016: cost 70.88
+[   196 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.02: cost 99.66
+[   197 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.024: cost 126.22
+[   198 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.032: cost 193.35
+[   199 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0: cost 12.51
+[   199 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.004: cost 13.68
+[   200 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.008: cost 28.05
+[   201 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.012: cost 52.33
+[   202 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.016: cost 84.62
+[   203 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.02: cost 114.98
+[   204 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.024: cost 143.52
+[   205 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.032: cost 226.66
+[   206 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0: cost 13.20
+[   207 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.004: cost 16.16
+[   208 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.008: cost 34.07
+[   209 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.012: cost 61.90
+[   210 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.016: cost 98.19
+[   211 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.02: cost 135.03
+[   211 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.024: cost 160.18
+[   212 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.032: cost 257.44
+[   213 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0: cost 14.31
+[   214 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.004: cost 20.07
+[   215 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.008: cost 42.86
+[   216 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.012: cost 76.01
+[   217 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.016: cost 114.50
+[   218 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.02: cost 154.61
+[   219 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.024: cost 180.60
+[   220 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.032: cost 300.81
+[   221 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0: cost 15.87
+[   222 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.004: cost 24.63
+[   222 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.008: cost 50.57
+[   223 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.012: cost 89.69
+[   224 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.016: cost 133.74
+[   225 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.02: cost 173.13
+[   226 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.024: cost 197.62
+[   227 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.032: cost 337.24
+[   228 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0: cost 18.06
+[   229 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.004: cost 30.57
+[   230 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.008: cost 63.08
+[   231 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.012: cost 108.68
+[   232 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.016: cost 155.52
+[   233 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.02: cost 196.40
+[   234 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.024: cost 234.15
+[   235 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.032: cost 395.05
+[   236 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0: cost 22.10
+[   237 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.004: cost 41.76
+[   238 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.008: cost 82.79
+[   239 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.012: cost 138.64
+[   240 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.016: cost 192.73
+[   241 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.02: cost 230.73
+[   242 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.024: cost 280.39
+[   243 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.032: cost 481.07
+[   244 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0: cost 32.44
+[   245 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.004: cost 69.41
+[   246 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.008: cost 133.52
+[   247 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.012: cost 214.28
+[   248 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.016: cost 277.56
+[   249 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.02: cost 318.96
+[   250 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.024: cost 426.93
+[   251 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.032: cost 703.47
+[   252 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0: cost 54.84
+[   253 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.004: cost 118.48
+[   254 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.008: cost 219.19
+[   255 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.012: cost 316.43
+[   256 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.016: cost 386.17
+[   257 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.02: cost 488.49
+[   258 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.024: cost 655.21
+[   259 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.032: cost 1071.23
+[   259 s] angiovue_3mm: outer: {'outer.cells_per_um': 0.0, 'outer.scale_per_um': 0.004}, cost 11.25
+[   260 s] angiovue_3mm:    removal_residue 0.1: cost 0.83
+[   261 s] angiovue_3mm:    removal_residue 0.18: cost 0.72
+[   262 s] angiovue_3mm:    removal_residue 0.26: cost 0.56
+[   263 s] angiovue_3mm:    removal_residue 0.33: cost 0.43
+[   264 s] angiovue_3mm:    removal_residue 0.4: cost 0.38
+[   265 s] angiovue_3mm:    removal_residue 0.48: cost 0.52
+[   266 s] angiovue_3mm:    removal_residue 0.55: cost 0.87
+[   267 s] angiovue_3mm:    removal_residue 0.65: cost 1.90
+[   268 s] angiovue_3mm:    removal_residue 0.8: cost 4.91
+[   268 s] angiovue_3mm: residue: {'removal_residue': 0.4}, cost 0.38
+[   284 s] angiovue_3mm: gains: {'gain.deep': 1.4501963310869834, 'gain.all': 1.0873944560306381}
+=== 16:12:37 start (waited 0 s for the load; load 3.45 3.26 3.45): fit_vl.py angiovue_3mm
+[    30 s] angiovue_3mm: scene of eye 9001: {'occupancy': 17.91, 'beam_and_law': 11.81}, left out {'drawn_pieces': 6112, 'drawn_pieces_of': 16332, 'drawn_mm': 64.21206103017039, 'drawn_mm_of': 169.89336293634528, 'nerve_fibre_bed_pieces': 26882, 'nerve_fibre_bed_mm': 173.3499780145038}
+[    58 s] angiovue_3mm: scene of eye 9002: {'occupancy': 16.18, 'beam_and_law': 12.28}, left out {'drawn_pieces': 5727, 'drawn_pieces_of': 15295, 'drawn_mm': 59.86924803718229, 'drawn_mm_of': 159.1259668773626, 'nerve_fibre_bed_pieces': 31440, 'nerve_fibre_bed_mm': 202.0918377505484}
+[    88 s] angiovue_3mm: scene of eye 9003: {'occupancy': 17.58, 'beam_and_law': 11.87}, left out {'drawn_pieces': 5941, 'drawn_pieces_of': 15751, 'drawn_mm': 62.06758318860687, 'drawn_mm_of': 163.39170092594333, 'nerve_fibre_bed_pieces': 15921, 'nerve_fibre_bed_mm': 103.2120596340306}
+[   122 s] angiovue_3mm: scene of eye 9004: {'occupancy': 18.89, 'beam_and_law': 14.96}, left out {'drawn_pieces': 5912, 'drawn_pieces_of': 14467, 'drawn_mm': 62.15573158718969, 'drawn_mm_of': 150.7891714908281, 'nerve_fibre_bed_pieces': 33629, 'nerve_fibre_bed_mm': 217.09425681489353}
+[   151 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0: cost 1029.62
+[   152 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.004: cost 866.38
+[   152 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.008: cost 770.77
+[   153 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.012: cost 711.53
+[   153 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.016: cost 669.47
+[   154 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.02: cost 640.26
+[   155 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.024: cost 618.40
+[   155 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.032: cost 588.04
+[   156 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0: cost 241.61
+[   157 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.004: cost 165.24
+[   158 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.008: cost 122.61
+[   158 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.012: cost 95.79
+[   159 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.016: cost 77.38
+[   160 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.02: cost 66.50
+[   161 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.024: cost 60.61
+[   161 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.032: cost 58.98
+[   162 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0: cost 83.57
+[   162 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.004: cost 50.37
+[   163 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.008: cost 29.72
+[   164 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.012: cost 14.20
+[   165 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.016: cost 4.98
+[   165 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.02: cost 3.32
+[   166 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.024: cost 4.83
+[   167 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.032: cost 16.01
+[   168 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0: cost 59.34
+[   168 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.004: cost 37.14
+[   169 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.008: cost 22.68
+[   170 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.012: cost 10.77
+[   170 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.016: cost 7.07
+[   171 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.02: cost 9.77
+[   172 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.024: cost 15.63
+[   172 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.032: cost 36.20
+[   173 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0: cost 61.55
+[   174 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.004: cost 39.91
+[   174 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.008: cost 26.13
+[   175 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.012: cost 16.31
+[   176 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.016: cost 15.28
+[   176 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.02: cost 20.24
+[   177 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.024: cost 29.33
+[   178 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.032: cost 53.82
+[   178 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0: cost 64.57
+[   179 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.004: cost 42.93
+[   179 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.008: cost 29.81
+[   180 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.012: cost 22.27
+[   180 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.016: cost 25.43
+[   181 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.02: cost 33.27
+[   181 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.024: cost 47.85
+[   182 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.032: cost 79.71
+[   183 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0: cost 64.97
+[   183 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.004: cost 44.05
+[   184 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.008: cost 33.94
+[   184 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.012: cost 30.59
+[   185 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.016: cost 39.62
+[   186 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.02: cost 52.80
+[   186 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.024: cost 75.66
+[   187 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.032: cost 116.36
+[   187 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0: cost 63.88
+[   188 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.004: cost 52.32
+[   189 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.008: cost 49.20
+[   189 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.012: cost 58.31
+[   190 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.016: cost 76.45
+[   191 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.02: cost 105.90
+[   191 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.024: cost 142.47
+[   192 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.032: cost 199.70
+[   193 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0: cost 71.85
+[   193 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.004: cost 66.16
+[   194 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.008: cost 73.81
+[   195 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.012: cost 98.22
+[   195 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.016: cost 133.43
+[   196 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.02: cost 186.31
+[   196 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.024: cost 240.57
+[   197 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.032: cost 302.05
+[   197 s] angiovue_3mm: inner: {'inner.cells_per_um': 0.03, 'inner.scale_per_um': 0.02}, cost 3.32; in the family of the specification: {'inner.cells_per_um': 0.05, 'inner.scale_per_um': 0.0}, cost 59.34
+[   219 s] angiovue_3mm: deep gain: [{'gain': 1.465, 'ridges_over_V': 0.6768351464148878}, {'gain': 1.4643249105007992, 'ridges_over_V': 0.6767994321291735}] -> {'gain.deep': 1.4637273679993894}
+[   220 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0: cost 8.90
+[   221 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.004: cost 10.24
+[   222 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.008: cost 21.18
+[   223 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.012: cost 42.58
+[   224 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.016: cost 68.29
+[   225 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.02: cost 93.67
+[   226 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.024: cost 122.66
+[   227 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.032: cost 189.40
+[   228 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0: cost 9.81
+[   229 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.004: cost 12.68
+[   230 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.008: cost 26.37
+[   231 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.012: cost 50.58
+[   232 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.016: cost 81.55
+[   233 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.02: cost 112.26
+[   234 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.024: cost 138.26
+[   234 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.032: cost 219.57
+[   235 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0: cost 10.81
+[   236 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.004: cost 15.38
+[   237 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.008: cost 32.00
+[   238 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.012: cost 59.52
+[   239 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.016: cost 92.31
+[   240 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.02: cost 126.48
+[   241 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.024: cost 154.87
+[   243 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.032: cost 247.89
+[   244 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0: cost 11.94
+[   245 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.004: cost 19.15
+[   246 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.008: cost 40.60
+[   247 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.012: cost 71.74
+[   248 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.016: cost 111.39
+[   249 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.02: cost 147.14
+[   250 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.024: cost 171.97
+[   251 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.032: cost 288.48
+[   252 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0: cost 13.71
+[   253 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.004: cost 23.51
+[   254 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.008: cost 48.06
+[   255 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.012: cost 84.10
+[   256 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.016: cost 125.53
+[   257 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.02: cost 164.46
+[   258 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.024: cost 190.93
+[   259 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.032: cost 323.13
+[   260 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0: cost 15.97
+[   260 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.004: cost 29.33
+[   262 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.008: cost 60.31
+[   263 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.012: cost 104.00
+[   264 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.016: cost 149.97
+[   265 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.02: cost 188.10
+[   266 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.024: cost 221.31
+[   267 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.032: cost 378.39
+[   268 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0: cost 20.19
+[   269 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.004: cost 39.56
+[   270 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.008: cost 78.69
+[   271 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.012: cost 130.46
+[   272 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.016: cost 181.16
+[   273 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.02: cost 219.93
+[   273 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.024: cost 268.12
+[   274 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.032: cost 462.78
+[   275 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0: cost 30.11
+[   276 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.004: cost 66.14
+[   278 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.008: cost 128.14
+[   279 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.012: cost 196.71
+[   280 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.016: cost 257.34
+[   281 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.02: cost 304.45
+[   282 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.024: cost 410.08
+[   282 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.032: cost 684.53
+[   283 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0: cost 52.39
+[   284 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.004: cost 112.80
+[   286 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.008: cost 205.86
+[   287 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.012: cost 301.76
+[   288 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.016: cost 365.67
+[   288 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.02: cost 471.36
+[   289 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.024: cost 637.08
+[   290 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.032: cost 1050.87
+[   290 s] angiovue_3mm: outer: {'outer.cells_per_um': 0.0, 'outer.scale_per_um': 0.0}, cost 8.90
+[   291 s] angiovue_3mm:    removal_residue 0.1: cost 1.05
+[   292 s] angiovue_3mm:    removal_residue 0.18: cost 0.85
+[   293 s] angiovue_3mm:    removal_residue 0.26: cost 0.58
+[   294 s] angiovue_3mm:    removal_residue 0.33: cost 0.40
+[   295 s] angiovue_3mm:    removal_residue 0.4: cost 0.33
+[   296 s] angiovue_3mm:    removal_residue 0.48: cost 0.47
+[   297 s] angiovue_3mm:    removal_residue 0.55: cost 0.85
+[   298 s] angiovue_3mm:    removal_residue 0.65: cost 1.91
+[   299 s] angiovue_3mm:    removal_residue 0.8: cost 4.97
+[   299 s] angiovue_3mm: residue: {'removal_residue': 0.4}, cost 0.33
+[   318 s] angiovue_3mm: gains: {'gain.deep': 1.4637377202078912, 'gain.all': 1.1262564029913875}
+[   338 s] angiovue_3mm: final: superficial.V 200 (real 197, +0.7 SD); superficial.cont_W 202 (real 210, -1.0 SD); superficial.cont_floor_level 0.152 (real 0.141, +0.7 SD); superficial.cont_floor_grain 0.0442 (real 0.0422, +0.3 SD); superficial.cont_black_share 0.0136 (real 0.01, +1.2 SD); superficial.zone_mean_rel 0.0264 (real 0.0253, +0.1 SD); superficial.ring_mean_rel 0.0381 (real 0.0512, -0.5 SD); superficial.ridge_gap_rel 0.14 (real 0.135, +0.3 SD); superficial.ridge_brightness_rel 0.477 (real 0.563, -1.8 SD); deep.cont_W 212 (real 206, +0.5 SD); deep.cont_floor_level 0.188 (real 0.19, -0.1 SD); deep.cont_floor_grain 0.0451 (real 0.0524, -0.8 SD); deep.cont_black_share 0.000695 (real 0.00678, -2.0 SD); deep.ridge_brightness_rel 0.686 (real 0.677, +0.2 SD); deep.ridge_gap_rel 0.187 (real 0.185, +0.1 SD); deep.pair_copy_of_wide_vessels -0.067 (real -0.0617, -0.0 SD); deep.pair_correlation 0.0293 (real 0.175, -1.1 SD); all.ridge_brightness_rel 0.669 (real 0.66, +0.2 SD)
+[   339 s] angiovue_3mm: export giarratano: W of rendered regions 197.0; real ROSE-1 regions 210.0, Giarratano 212.1; white 1.2241 -> 1.2120
+[   340 s] angiovue_3mm: white x 0.7: W 255, share at 255 0.0366, cut for 15 mm/mm2 0.3859384085248617, floor 0.195 / 0.0523
+[   342 s] angiovue_3mm: white x 0.85: W 246, share at 255 0.0069, cut for 15 mm/mm2 0.329068890204243, floor 0.167 / 0.0362
+[   343 s] angiovue_3mm: white x 1.0: W 209, share at 255 0.0005, cut for 15 mm/mm2 0.32958368533352195, floor 0.168 / 0.0426
+[   344 s] angiovue_3mm: white x 1.15: W 181, share at 255 0.0000, cut for 15 mm/mm2 0.33070728060332216, floor 0.169 / 0.0491
+[   346 s] angiovue_3mm: white x 1.3: W 160, share at 255 0.0000, cut for 15 mm/mm2 0.3296566052362725, floor 0.169 / 0.0556
+[   346 s] angiovue_3mm: done; peak memory 1415 MB
+=== 16:18:23 end, exit code 0
+=== 17:58:55 start (waited 180 s for the load; load 5.48 5.47 5.75): fit_vl.py angiovue_3mm
+[    37 s] angiovue_3mm: scene of eye 9001: {'occupancy': 21.52, 'beam_and_law': 14.98}, left out {'drawn_pieces': 6112, 'drawn_pieces_of': 16332, 'drawn_mm': 64.21206103017039, 'drawn_mm_of': 169.89336293634528, 'nerve_fibre_bed_pieces': 26882, 'nerve_fibre_bed_mm': 173.3499780145038}
+[    75 s] angiovue_3mm: scene of eye 9002: {'occupancy': 22.87, 'beam_and_law': 15.21}, left out {'drawn_pieces': 5727, 'drawn_pieces_of': 15295, 'drawn_mm': 59.86924803718229, 'drawn_mm_of': 159.1259668773626, 'nerve_fibre_bed_pieces': 31440, 'nerve_fibre_bed_mm': 202.0918377505484}
+[   110 s] angiovue_3mm: scene of eye 9003: {'occupancy': 19.66, 'beam_and_law': 15.33}, left out {'drawn_pieces': 5941, 'drawn_pieces_of': 15751, 'drawn_mm': 62.06758318860687, 'drawn_mm_of': 163.39170092594333, 'nerve_fibre_bed_pieces': 15921, 'nerve_fibre_bed_mm': 103.2120596340306}
+[   147 s] angiovue_3mm: scene of eye 9004: {'occupancy': 21.26, 'beam_and_law': 15.23}, left out {'drawn_pieces': 5912, 'drawn_pieces_of': 14467, 'drawn_mm': 62.15573158718969, 'drawn_mm_of': 150.7891714908281, 'nerve_fibre_bed_pieces': 33629, 'nerve_fibre_bed_mm': 217.09425681489353}
+[   168 s] angiovue_3mm: baseline: superficial.V 200 (real 197, +0.7 SD); superficial.cont_W 209 (real 210, -0.1 SD); superficial.cont_floor_level 0.164 (real 0.141, +1.5 SD); superficial.cont_floor_grain 0.0438 (real 0.0422, +0.3 SD); superficial.cont_black_share 0.0124 (real 0.01, +0.8 SD); superficial.zone_mean_rel 0.0283 (real 0.0253, +0.2 SD); superficial.ring_mean_rel 0.0317 (real 0.0512, -0.8 SD); superficial.ridge_gap_rel 0.152 (real 0.135, +1.2 SD); superficial.ridge_brightness_rel 0.534 (real 0.563, -0.6 SD); deep.cont_W 240 (real 206, +2.8 SD); deep.cont_floor_level 0.2 (real 0.19, +0.6 SD); deep.cont_floor_grain 0.0422 (real 0.0524, -1.1 SD); deep.cont_black_share 0.000561 (real 0.00678, -2.1 SD); deep.ridge_brightness_rel 0.8 (real 0.677, +2.2 SD); deep.ridge_gap_rel 0.227 (real 0.185, +3.3 SD); deep.pair_copy_of_wide_vessels -0.0895 (real -0.0617, -0.2 SD); deep.pair_correlation 0.0286 (real 0.175, -1.1 SD); all.ridge_brightness_rel 0.76 (real 0.66, +2.1 SD)
+[   169 s] angiovue_3mm: white: 1.224 -> 1.2426395939086294
+[   179 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0: cost 780.76
+[   180 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.004: cost 662.38
+[   181 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.008: cost 584.69
+[   181 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.012: cost 537.34
+[   182 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.016: cost 506.12
+[   182 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.02: cost 484.92
+[   183 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.024: cost 468.66
+[   183 s] angiovue_3mm:    inner.cells_per_um 0, inner.scale_per_um 0.032: cost 447.11
+[   184 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0: cost 178.59
+[   184 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.004: cost 123.08
+[   184 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.008: cost 88.08
+[   185 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.012: cost 66.95
+[   185 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.016: cost 54.72
+[   186 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.02: cost 49.09
+[   186 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.024: cost 46.70
+[   187 s] angiovue_3mm:    inner.cells_per_um 0.015, inner.scale_per_um 0.032: cost 52.58
+[   187 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0: cost 58.89
+[   188 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.004: cost 34.24
+[   188 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.008: cost 17.88
+[   189 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.012: cost 6.48
+[   189 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.016: cost 3.14
+[   190 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.02: cost 4.59
+[   190 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.024: cost 9.75
+[   191 s] angiovue_3mm:    inner.cells_per_um 0.03, inner.scale_per_um 0.032: cost 26.94
+[   191 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0: cost 42.05
+[   192 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.004: cost 27.50
+[   192 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.008: cost 14.41
+[   193 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.012: cost 7.38
+[   193 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.016: cost 8.48
+[   194 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.02: cost 14.07
+[   194 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.024: cost 24.12
+[   195 s] angiovue_3mm:    inner.cells_per_um 0.05, inner.scale_per_um 0.032: cost 51.29
+[   196 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0: cost 45.42
+[   196 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.004: cost 30.75
+[   197 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.008: cost 19.63
+[   197 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.012: cost 14.04
+[   197 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.016: cost 17.10
+[   198 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.02: cost 25.82
+[   198 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.024: cost 39.10
+[   199 s] angiovue_3mm:    inner.cells_per_um 0.07, inner.scale_per_um 0.032: cost 70.54
+[   199 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0: cost 49.30
+[   200 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.004: cost 33.47
+[   200 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.008: cost 24.08
+[   201 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.012: cost 21.16
+[   202 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.016: cost 27.58
+[   202 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.02: cost 40.27
+[   203 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.024: cost 59.02
+[   203 s] angiovue_3mm:    inner.cells_per_um 0.1, inner.scale_per_um 0.032: cost 98.12
+[   204 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0: cost 49.73
+[   204 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.004: cost 35.53
+[   205 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.008: cost 28.58
+[   205 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.012: cost 30.40
+[   206 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.016: cost 41.87
+[   207 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.02: cost 60.94
+[   207 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.024: cost 84.54
+[   208 s] angiovue_3mm:    inner.cells_per_um 0.15, inner.scale_per_um 0.032: cost 129.31
+[   208 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0: cost 54.49
+[   209 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.004: cost 42.59
+[   209 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.008: cost 45.76
+[   210 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.012: cost 54.69
+[   210 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.016: cost 78.56
+[   211 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.02: cost 112.74
+[   211 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.024: cost 149.88
+[   212 s] angiovue_3mm:    inner.cells_per_um 0.3, inner.scale_per_um 0.032: cost 211.51
+[   212 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0: cost 58.91
+[   213 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.004: cost 56.27
+[   214 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.008: cost 69.82
+[   214 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.012: cost 92.20
+[   215 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.016: cost 136.34
+[   215 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.02: cost 187.12
+[   216 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.024: cost 244.40
+[   216 s] angiovue_3mm:    inner.cells_per_um 0.6, inner.scale_per_um 0.032: cost 310.98
+[   216 s] angiovue_3mm: inner: {'inner.cells_per_um': 0.03, 'inner.scale_per_um': 0.016}, cost 3.14; in the family of the specification: {'inner.cells_per_um': 0.05, 'inner.scale_per_um': 0.0}, cost 42.05
+[   235 s] angiovue_3mm: deep gain: [{'gain': 1.464, 'ridges_over_V': 0.8128748207858509}, {'gain': 1.218428737880671, 'ridges_over_V': 0.6804445201380218}] -> {'gain.deep': 1.21140717359376}
+[   236 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0: cost 9.88
+[   237 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.004: cost 16.84
+[   238 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.008: cost 34.73
+[   239 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.012: cost 60.61
+[   240 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.016: cost 90.15
+[   240 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.02: cost 118.19
+[   241 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.024: cost 137.96
+[   242 s] angiovue_3mm:    outer.cells_per_um 0, outer.scale_per_um 0.032: cost 180.64
+[   243 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0: cost 10.92
+[   244 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.004: cost 21.10
+[   245 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.008: cost 42.66
+[   246 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.012: cost 72.86
+[   247 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.016: cost 103.37
+[   248 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.02: cost 132.68
+[   249 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.024: cost 152.38
+[   249 s] angiovue_3mm:    outer.cells_per_um 0.015, outer.scale_per_um 0.032: cost 207.50
+[   250 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0: cost 12.36
+[   251 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.004: cost 25.17
+[   252 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.008: cost 51.07
+[   253 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.012: cost 84.23
+[   254 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.016: cost 120.43
+[   255 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.02: cost 151.60
+[   256 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.024: cost 169.26
+[   257 s] angiovue_3mm:    outer.cells_per_um 0.03, outer.scale_per_um 0.032: cost 234.55
+[   258 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0: cost 14.51
+[   259 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.004: cost 30.52
+[   259 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.008: cost 61.80
+[   260 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.012: cost 98.94
+[   261 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.016: cost 135.06
+[   262 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.02: cost 168.44
+[   263 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.024: cost 183.47
+[   264 s] angiovue_3mm:    outer.cells_per_um 0.05, outer.scale_per_um 0.032: cost 269.37
+[   265 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0: cost 17.06
+[   266 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.004: cost 36.45
+[   267 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.008: cost 72.17
+[   268 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.012: cost 114.21
+[   270 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.016: cost 155.39
+[   271 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.02: cost 186.71
+[   272 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.024: cost 200.54
+[   273 s] angiovue_3mm:    outer.cells_per_um 0.07, outer.scale_per_um 0.032: cost 303.31
+[   274 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0: cost 21.02
+[   275 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.004: cost 45.45
+[   276 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.008: cost 86.75
+[   277 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.012: cost 131.92
+[   279 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.016: cost 174.68
+[   280 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.02: cost 206.74
+[   281 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.024: cost 218.73
+[   282 s] angiovue_3mm:    outer.cells_per_um 0.1, outer.scale_per_um 0.032: cost 353.78
+[   283 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0: cost 26.84
+[   284 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.004: cost 58.00
+[   285 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.008: cost 109.89
+[   286 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.012: cost 164.08
+[   287 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.016: cost 211.40
+[   288 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.02: cost 236.33
+[   289 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.024: cost 259.68
+[   291 s] angiovue_3mm:    outer.cells_per_um 0.15, outer.scale_per_um 0.032: cost 436.41
+[   292 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0: cost 40.51
+[   293 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.004: cost 91.14
+[   294 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.008: cost 159.23
+[   295 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.012: cost 237.25
+[   296 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.016: cost 285.87
+[   298 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.02: cost 309.25
+[   299 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.024: cost 388.07
+[   300 s] angiovue_3mm:    outer.cells_per_um 0.3, outer.scale_per_um 0.032: cost 654.68
+[   301 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0: cost 66.20
+[   302 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.004: cost 144.49
+[   303 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.008: cost 247.36
+[   305 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.012: cost 330.54
+[   306 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.016: cost 384.94
+[   307 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.02: cost 450.55
+[   308 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.024: cost 604.22
+[   309 s] angiovue_3mm:    outer.cells_per_um 0.6, outer.scale_per_um 0.032: cost 997.43
+[   309 s] angiovue_3mm: outer: {'outer.cells_per_um': 0.0, 'outer.scale_per_um': 0.0}, cost 9.88
+[   310 s] angiovue_3mm:    removal_residue 0.1: cost 0.52
+[   312 s] angiovue_3mm:    removal_residue 0.18: cost 0.46
+[   313 s] angiovue_3mm:    removal_residue 0.26: cost 0.40
+[   314 s] angiovue_3mm:    removal_residue 0.33: cost 0.41
+[   315 s] angiovue_3mm:    removal_residue 0.4: cost 0.52
+[   316 s] angiovue_3mm:    removal_residue 0.48: cost 0.84
+[   317 s] angiovue_3mm:    removal_residue 0.55: cost 1.33
+[   318 s] angiovue_3mm:    removal_residue 0.65: cost 2.46
+[   320 s] angiovue_3mm:    removal_residue 0.8: cost 5.27
+[   320 s] angiovue_3mm: residue: {'removal_residue': 0.26}, cost 0.40
+[   341 s] angiovue_3mm: gains: {'gain.deep': 1.2111690032590043, 'gain.all': 0.9666815453736375}
+[   363 s] angiovue_3mm: final: superficial.V 196 (real 197, -0.3 SD); superficial.cont_W 204 (real 210, -0.7 SD); superficial.cont_floor_level 0.15 (real 0.141, +0.6 SD); superficial.cont_floor_grain 0.0435 (real 0.0422, +0.2 SD); superficial.cont_black_share 0.0132 (real 0.01, +1.1 SD); superficial.zone_mean_rel 0.0265 (real 0.0253, +0.1 SD); superficial.ring_mean_rel 0.0293 (real 0.0512, -0.9 SD); superficial.ridge_gap_rel 0.147 (real 0.135, +0.8 SD); superficial.ridge_brightness_rel 0.532 (real 0.563, -0.7 SD); deep.cont_W 197 (real 206, -0.7 SD); deep.cont_floor_level 0.211 (real 0.19, +1.3 SD); deep.cont_floor_grain 0.0452 (real 0.0524, -0.8 SD); deep.cont_black_share 0.000619 (real 0.00678, -2.1 SD); deep.ridge_brightness_rel 0.676 (real 0.677, -0.0 SD); deep.ridge_gap_rel 0.196 (real 0.185, +0.9 SD); deep.pair_copy_of_wide_vessels -0.0828 (real -0.0617, -0.1 SD); deep.pair_correlation 0.0204 (real 0.175, -1.2 SD); all.ridge_brightness_rel 0.666 (real 0.66, +0.1 SD)
+[   363 s] angiovue_3mm: export giarratano: W of rendered regions 203.0; real ROSE-1 regions 210.0, Giarratano 212.1; white 1.2426 -> 1.2303
+[   365 s] angiovue_3mm: white x 0.7: W 255, share at 255 0.0446, cut for 15 mm/mm2 0.4368152234050622, floor 0.196 / 0.0523
+[   367 s] angiovue_3mm: white x 0.85: W 249, share at 255 0.0080, cut for 15 mm/mm2 0.36717565359509996, floor 0.165 / 0.0417
+[   368 s] angiovue_3mm: white x 1.0: W 212, share at 255 0.0005, cut for 15 mm/mm2 0.3668576335213471, floor 0.166 / 0.0420
+[   370 s] angiovue_3mm: white x 1.15: W 184, share at 255 0.0000, cut for 15 mm/mm2 0.36844276359084105, floor 0.166 / 0.0483
+[   371 s] angiovue_3mm: white x 1.3: W 163, share at 255 0.0000, cut for 15 mm/mm2 0.36656943979131135, floor 0.165 / 0.0364
+[   371 s] angiovue_3mm: done; peak memory 1638 MB
+=== 18:05:07 end, exit code 0

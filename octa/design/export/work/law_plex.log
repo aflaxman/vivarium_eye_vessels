@@ -1,0 +1,9 @@
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/export/proto/analysis.py:228: RuntimeWarning: All-NaN slice encountered
+  middle = np.nanmedian(a[reach : n - reach] - 0.5 * (a[: n - 2 * reach] + a[2 * reach :]), axis=1)
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/export/proto/analysis.py:228: RuntimeWarning: All-NaN slice encountered
+  middle = np.nanmedian(a[reach : n - reach] - 0.5 * (a[: n - 2 * reach] + a[2 * reach :]), axis=1)
+real                                    206.00  23.48  18.70  15.91   0.07   0.48   0.56   0.66   0.82   0.76   0.68   0.74
+axial_fwhm_um=0 beam_fwhm_um=8.6 overlap205.50  24.39  18.80  14.68   0.10   0.54   0.58   0.82   0.86   0.89   0.91   0.92
+      by lumen (um): 0-8: peak 0.53 fwhm 19.5 wid +11.4 n 5128; 8-14: peak 0.76 fwhm 24.8 wid +8.8 n 701; 14-22: peak 0.85 fwhm 26.5 wid +5.9 n 645; 22-32: peak 0.93 fwhm 32.5 wid +5.1 n 461; 32-45: peak 0.97 fwhm 41.3 wid +4.9 n 195; 45-70: peak 1.01 fwhm 51.9 wid +4.5 n 21
+axial_fwhm_um=0 beam_fwhm_um=8.6 overlap206.50  23.24  18.04  13.75   0.10   0.51   0.66   0.80   0.86   0.88   0.93   0.92
+      by lumen (um): 0-8: peak 0.48 fwhm 18.5 wid +10.4 n 5261; 8-14: peak 0.73 fwhm 22.4 wid +6.7 n 743; 14-22: peak 0.84 fwhm 24.7 wid +4.0 n 661; 22-32: peak 0.93 fwhm 30.9 wid +3.6 n 487; 32-45: peak 0.98 fwhm 39.8 wid +3.0 n 200; 45-70: peak 1.01 fwhm 50.5 wid +2.5 n 23

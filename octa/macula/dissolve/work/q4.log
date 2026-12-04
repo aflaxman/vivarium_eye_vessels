@@ -1,0 +1,15 @@
+18:48:45 probe drawnlt20 on r3_A_6001
+18:49:58 probe drawnlt15 on r3_A_6001
+18:51:35 r4_short: build (--set cut_um=20 --set cut_inner_um=20 --set give_per_mm=2.4)
+18:52:10 r4_short: quick
+18:53:45 r4_short: flow
+18:54:01 r4_short: done
+18:54:01 r4_tip07: build (--set cut_um=20 --set cut_inner_um=20 --set tip_share=0.7)
+18:54:22 r4_tip07: quick
+18:55:40 r4_tip07: flow
+18:56:01 r4_tip07: done
+18:56:01 r4_short_6002: build (--set cut_um=20 --set cut_inner_um=20 --set give_per_mm=2.4)
+18:56:29 r4_short_6002: quick
+18:57:52 r4_short_6002: flow
+18:58:09 r4_short_6002: done
+18:58:09 q4 finished

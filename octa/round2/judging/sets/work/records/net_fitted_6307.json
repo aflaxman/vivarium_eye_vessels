@@ -1,0 +1,64 @@
+{
+ "design": "fitted",
+ "seed": 6307,
+ "centre": [
+  0.0,
+  0.0
+ ],
+ "side_mm": 3.0,
+ "margin_mm": 0.6,
+ "margin_from": "round 2, proto/README.txt and make_networks.py (MARGIN = 0.6)",
+ "call": "assemble.make(6307, (0.0, 0.0), 3.0, 0.6, prefix=...)",
+ "prototype": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/fitted/proto",
+ "prototype_files_sha256": {
+  "assemble.py": "d36e66043849fe07ee67267f94c30da92f662de2045feb637412dfdce80f8961",
+  "beds.py": "9cd1ecad49d616768c3ae6dc250158b2c53751b8ec67855fa8e4d9952ff7c274",
+  "field.py": "593d88974acce96df42611a74ccc92ea8dddd57c49d731f9f6fa6569086c1e7b",
+  "grow.py": "16a9511bd784ab1d12df2a62db0a1af3dbd91b792ffbc3dd1fe51a2591988836",
+  "layers.py": "aa54e03f3b426a42d4d93cc9a3ec1638051b44c8480fa381a797c43d153fbf5b",
+  "pattern.py": "0c6f197c26bfbb724995063104e65460a0bc0c20e709926683a0b05669228fbf",
+  "plan.py": "f2079578158817ef07435214d3fc1c8deeea39d1246568ad7c1ed585e251afcb",
+  "tissue.py": "b007736b27e8ef351582fe44d3cd285559743e3ba0f1a2a343559979d0a92c5f"
+ },
+ "engine": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/wt/engine_pin/src",
+ "eye_from_cache": true,
+ "content_sha256": "a818975fc4ee2f63188149f823663c41401a2808ad6188045c21515ed9dea00c",
+ "wall_s": 4.9,
+ "cpu_s": 4.9,
+ "peak_mb": 524,
+ "load_start": 2.7,
+ "megabytes": 9.3,
+ "own_seconds": {
+  "geometry": 4.16,
+  "courses": 0.46,
+  "flow": 0.0
+ },
+ "unsolved_units": 0,
+ "field_of_description": {
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "margin": 0.6
+ },
+ "nodes": 180809,
+ "segments": 188380,
+ "segments_in_field": 92460,
+ "projected_mm_per_mm2": {
+  "all": 79.57126266605951,
+  "capillary": 68.44599234410965,
+  "artery": 5.609064790345338,
+  "vein": 5.516205531604519,
+  "lumen_19p8um_or_more": 2.6596539449828134,
+  "lumen_15um_or_more": 4.5606189634773635,
+  "lumen_12um_or_more": 7.041299358427049,
+  "lumen_9um_or_more_artery_or_vein": 11.080485822249868,
+  "bed0": 5.000755018312764,
+  "bed1": 26.967209986922065,
+  "bed2": 21.24356764406251,
+  "bed3": 22.564275607980644,
+  "bed4": 3.7954544087815267
+ },
+ "capillary_lumen_um_median": 6.879483178471706
+}

@@ -1,0 +1,12 @@
+{
+ "name": "ref40_f15_tm1_nt_b03",
+ "note": "closing stage as ref40_f15_tm1_nt, but only channels below 0.3 mm2 (18 um) select again: what the most sensitive of the fifteen labellers draws (19.4 um at half visibility) keeps its course",
+ "plexus": {
+  "fine_gain": 1.5,
+  "refine_rounds": 40,
+  "refine_template": -1.0,
+  "refine_touch": 0.0,
+  "refine_below": 0.3
+ },
+ "geometry": {}
+}

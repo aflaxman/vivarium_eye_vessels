@@ -1,0 +1,54 @@
+=== 15:56:21 start (waited 0 s for the load; load 3.44 3.42 3.58): test_v2.py quick
+ok     looks by height: a lumen of 6.5 um has 1.3 looks under its axis wherever it lies in the raster of cells, beside the 2.3 of version 1: 1.30, 1.30, 1.30, 1.30, 1.30
+ok     looks by height: a lumen of 12 um has 2.4 looks (one per 5 um of height and at least one): 2.40
+ok     looks by height: a lumen of 20 um has 4 looks (one per 5 um of height and at least one): 4.00
+ok     looks by height: a lumen of 35 um has 7 looks (one per 5 um of height and at least one): 7.00
+ok     looks by height: a lumen of 3 um has 1 looks (one per 5 um of height and at least one): 1.00
+ok     law of a look (1 pair(s), CV 0.6): mean 1, the CV asked for, the gains of the reference (largest of 8 looks 1.96, of 1.3 looks 1.125): CV 0.5995; gains 1.9599, 1.1252; under half the mean 0.221 (a log-normal look of this CV: 0.165)
+ok     law of a look (3 pair(s), CV 0.35): mean 1, the CV asked for, the gains of the reference (largest of 8 looks 1.536, of 1.3 looks 1.076): CV 0.3500; gains 1.5363, 1.0764; under half the mean 0.059 (a log-normal look of this CV: 0.031)
+ok     law of a look: a log-normal look is still the law of version 1 (pairs 0): 1.7414
+ok     law of a look: the table over looks agrees with the direct gain: [0.6872, 1.0, 1.1247, 1.3319, 1.9599]
+ok     forms on angiovue_3mm: a judging scene with trains serves all, loss, vl and vlb
+ok     forms on angiovue_3mm: vl is another picture than all, vlb another than vl, and a seed gives its picture again
+ok     forms on angiovue_3mm: the record of vl names instrument, export and switches: {"looks": "one look per 5 um of the height of a lumen and at least one", "look_law": "mean of Weibull variates", "speckle_pairs": 1, "speckle_cv": 0.6, "trains"
+FAILED forms on angiovue_3mm: a wide vessel reads one V in vl (the unit of noise and display): 0.945
+ok     forms on angiovue_3mm: a capillary of 6.5 um in vl over all is what 1.3 looks of the new law against 2.3 log-normal looks give, in V: 0.771 against 0.776
+ok     forms on angiovue_3mm: without speckle vl is the noise-free picture of all in signal units (looks and law act through the speckle only)
+ok     forms on angiovue_3mm: the labels of vl sit within 0.2 pixel of its pictures: largest offset 0.119 px
+ok     trains on angiovue_3mm: with no lumen in single file the signals of an acquisition are the scene's own: largest difference 1.2e-07
+FAILED trains on angiovue_3mm: the wide vessel is untouched, the capillaries bead without speckle, a second seed has other trains: wide vessel differs by at most 5.1e-03 V; CV along capillaries 0.136 -> 0.199; mean 0.969 of the value without trains
+ok     trains on angiovue_3mm: vlb needs a scene built with trains, and vl needs the mode judging
+ok     exports: the second AngioVue export has its own white; a form of version 1 and an unknown export are refused: white 1.2240 and 1.2120 V
+ok     forms on angiovue_3mm: render(dev=) takes other floor numbers for vl and refuses another core
+ok     forms on triton_3mm: a judging scene with trains serves all, loss, vl and vlb
+ok     forms on triton_3mm: vl is another picture than all, vlb another than vl, and a seed gives its picture again
+ok     forms on triton_3mm: the record of vl names instrument, export and switches: {"looks": "one look per 5 um of the height of a lumen and at least one", "look_law": "mean of Weibull variates", "speckle_pairs": 3, "speckle_cv": 0.35, "trains
+FAILED forms on triton_3mm: a wide vessel reads one V in vl (the unit of noise and display): 0.933
+ok     forms on triton_3mm: a capillary of 6.5 um in vl over all is what 1.3 looks of the new law against 2.3 log-normal looks give, in V: 0.862 against 0.866
+ok     forms on triton_3mm: without speckle vl is the noise-free picture of all in signal units (looks and law act through the speckle only)
+ok     forms on triton_3mm: the labels of vl sit within 0.2 pixel of its pictures: largest offset 0.131 px
+ok     trains on triton_3mm: with no lumen in single file the signals of an acquisition are the scene's own: largest difference 1.8e-07
+FAILED trains on triton_3mm: the wide vessel is untouched, the capillaries bead without speckle, a second seed has other trains: wide vessel differs by at most 2.2e-02 V; CV along capillaries 0.157 -> 0.255; mean 0.971 of the value without trains
+ok     trains on triton_3mm: vlb needs a scene built with trains, and vl needs the mode judging
+ok     forms on triton_3mm: render(dev=) takes other floor numbers for vl and refuses another core
+ok     forms on plex_3mm: a judging scene with trains serves all, loss, vl and vlb
+ok     forms on plex_3mm: vl is another picture than all, vlb another than vl, and a seed gives its picture again
+ok     forms on plex_3mm: the record of vl names instrument, export and switches: {"looks": "one look per 5 um of the height of a lumen and at least one", "look_law": "mean of Weibull variates", "speckle_pairs": 3, "speckle_cv": 0.35, "trains
+ok     forms on plex_3mm: the labels of vl sit within 0.2 pixel of its pictures: largest offset 0.126 px
+ok     trains on plex_3mm: with no lumen in single file the signals of an acquisition are the scene's own: largest difference 1.8e-07
+FAILED trains on plex_3mm: the wide vessel is untouched, the capillaries bead without speckle, a second seed has other trains: wide vessel differs by at most 1.3e-02 V; CV along capillaries 0.264 -> 0.382; mean 0.981 of the value without trains
+ok     trains on plex_3mm: vlb needs a scene built with trains, and vl needs the mode judging
+ok     forms on plex_3mm: render(dev=) takes other floor numbers for vl and refuses another core
+ok     switches: drawn pieces are read from the roles; the lumen of an eye of average calibre is the lumen over its calibre trait: 368 drawn pieces, 13.00 to 36.36 um
+ok     switches: a cut of 15 um takes the thin drawn vessel (13 um in an eye of average calibre, 14.3 um in this one), a cut of 12 um takes nothing: {"drawn_cut_um": 15.0, "nerve_fibre_bed": true, "course_rule": null, "drawn": "drawnlt15", "left_out": {"drawn_pieces": 160, "drawn_pieces_of": 368, "drawn_mm": 1.6079800993793425, "drawn_mm_of": 4.54
+ok     switches: without the bed of the nerve fibre layer every piece of bed 0 that is no drawn vessel is left out
+ok     switches: the network as delivered is not changed, the copy knows its rows
+ok     switches: refused are another cut, T3 and T1, a second application, a network without roles
+ok     switches: build_scene with switches is build_scene of the switched copy; the record of the picture has them
+ok     switches: with every switch at its default the pictures are those of the network as delivered
+ok     switches: what is left out is missing from the picture
+ok     switches: weights given for the rows of the delivered network follow the copy; vl:NAME is the new instrument on a weighted form
+ok     files: a network with switches has them after its name, another export after the form, and version 1's names stay: t~no_nfl+drawnlt15__angiovue_3mm__vl__s2__superficial.png
+
+50 tests: 45 ok, 5 failed, 0 skipped, 39 s
+=== 15:57:01 end, exit code 5

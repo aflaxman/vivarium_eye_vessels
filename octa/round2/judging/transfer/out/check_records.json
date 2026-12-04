@@ -1,0 +1,680 @@
+{
+ "records": 54,
+ "faults": [],
+ "at_an_end_of_the_grid": [
+  "dev__sim__r2_fitted_loss_dvc__rose1_dvc__unet__s0",
+  "dev__sim__r2_lobules_loss_dvc__rose1_dvc__unet__s0",
+  "dev__sim__r2_sprouts_loss_dvc__rose1_dvc__unet__s0",
+  "dev__sim__r2_units_loss_dvc__rose1_dvc__unet__s0"
+ ],
+ "rows": [
+  {
+   "record": "dev__sim__r2_fitted_loss_dvc__rose1_dvc__unet__s0",
+   "tag": "r2_fitted_loss_dvc",
+   "test": "rose1_dvc",
+   "seed": 0,
+   "threshold": 0.95,
+   "at_an_end_of_the_grid": true,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 30,
+   "warnings": [],
+   "written": "2026-12-03 20:48:46"
+  },
+  {
+   "record": "dev__sim__r2_fitted_loss_inner__octa500_3m__unet__s0",
+   "tag": "r2_fitted_loss_inner",
+   "test": "octa500_3m",
+   "seed": 0,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 150,
+   "warnings": [],
+   "written": "2026-12-03 18:43:24"
+  },
+  {
+   "record": "dev__sim__r2_fitted_loss_inner__octa500_3m__unet__s1",
+   "tag": "r2_fitted_loss_inner",
+   "test": "octa500_3m",
+   "seed": 1,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 150,
+   "warnings": [],
+   "written": "2026-12-03 20:10:45"
+  },
+  {
+   "record": "dev__sim__r2_fitted_loss_svc__giarratano__unet__s0",
+   "tag": "r2_fitted_loss_svc",
+   "test": "giarratano",
+   "seed": 0,
+   "threshold": 0.45,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 30,
+   "warnings": [],
+   "written": "2026-12-03 19:43:46"
+  },
+  {
+   "record": "dev__sim__r2_fitted_loss_svc__giarratano__unet__s1",
+   "tag": "r2_fitted_loss_svc",
+   "test": "giarratano",
+   "seed": 1,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 30,
+   "warnings": [],
+   "written": "2026-12-03 21:26:25"
+  },
+  {
+   "record": "dev__sim__r2_fitted_loss_svc__octa500_3m__unet__s0",
+   "tag": "r2_fitted_loss_svc",
+   "test": "octa500_3m",
+   "seed": 0,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 150,
+   "warnings": [
+    "slab of the set is svc, of the test set inner_retina"
+   ],
+   "written": "2026-12-03 21:41:45"
+  },
+  {
+   "record": "dev__sim__r2_fitted_loss_svc__octa500_3m__unet__s1",
+   "tag": "r2_fitted_loss_svc",
+   "test": "octa500_3m",
+   "seed": 1,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 150,
+   "warnings": [
+    "slab of the set is svc, of the test set inner_retina"
+   ],
+   "written": "2026-12-03 21:55:20"
+  },
+  {
+   "record": "dev__sim__r2_fitted_loss_svc__rose1_svc__unet__s0",
+   "tag": "r2_fitted_loss_svc",
+   "test": "rose1_svc",
+   "seed": 0,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 30,
+   "warnings": [],
+   "written": "2026-12-03 19:22:45"
+  },
+  {
+   "record": "dev__sim__r2_fitted_loss_svc__rose1_svc__unet__s1",
+   "tag": "r2_fitted_loss_svc",
+   "test": "rose1_svc",
+   "seed": 1,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 30,
+   "warnings": [],
+   "written": "2026-12-03 21:05:02"
+  },
+  {
+   "record": "dev__sim__r2_lobules_loss_dvc__rose1_dvc__unet__s0",
+   "tag": "r2_lobules_loss_dvc",
+   "test": "rose1_dvc",
+   "seed": 0,
+   "threshold": 0.95,
+   "at_an_end_of_the_grid": true,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 30,
+   "warnings": [],
+   "written": "2026-12-03 20:44:21"
+  },
+  {
+   "record": "dev__sim__r2_lobules_loss_inner__octa500_3m__unet__s0",
+   "tag": "r2_lobules_loss_inner",
+   "test": "octa500_3m",
+   "seed": 0,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 150,
+   "warnings": [],
+   "written": "2026-12-03 17:34:27"
+  },
+  {
+   "record": "dev__sim__r2_lobules_loss_inner__octa500_3m__unet__s1",
+   "tag": "r2_lobules_loss_inner",
+   "test": "octa500_3m",
+   "seed": 1,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 150,
+   "warnings": [],
+   "written": "2026-12-03 20:06:05"
+  },
+  {
+   "record": "dev__sim__r2_lobules_loss_svc__giarratano__unet__s0",
+   "tag": "r2_lobules_loss_svc",
+   "test": "giarratano",
+   "seed": 0,
+   "threshold": 0.4,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 30,
+   "warnings": [],
+   "written": "2026-12-03 19:40:32"
+  },
+  {
+   "record": "dev__sim__r2_lobules_loss_svc__giarratano__unet__s1",
+   "tag": "r2_lobules_loss_svc",
+   "test": "giarratano",
+   "seed": 1,
+   "threshold": 0.35,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 30,
+   "warnings": [],
+   "written": "2026-12-03 21:23:03"
+  },
+  {
+   "record": "dev__sim__r2_lobules_loss_svc__octa500_3m__unet__s0",
+   "tag": "r2_lobules_loss_svc",
+   "test": "octa500_3m",
+   "seed": 0,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 150,
+   "warnings": [
+    "slab of the set is svc, of the test set inner_retina"
+   ],
+   "written": "2026-12-03 21:37:17"
+  },
+  {
+   "record": "dev__sim__r2_lobules_loss_svc__octa500_3m__unet__s1",
+   "tag": "r2_lobules_loss_svc",
+   "test": "octa500_3m",
+   "seed": 1,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 150,
+   "warnings": [
+    "slab of the set is svc, of the test set inner_retina"
+   ],
+   "written": "2026-12-03 21:50:38"
+  },
+  {
+   "record": "dev__sim__r2_lobules_loss_svc__rose1_svc__unet__s0",
+   "tag": "r2_lobules_loss_svc",
+   "test": "rose1_svc",
+   "seed": 0,
+   "threshold": 0.45,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 30,
+   "warnings": [],
+   "written": "2026-12-03 19:18:39"
+  },
+  {
+   "record": "dev__sim__r2_lobules_loss_svc__rose1_svc__unet__s1",
+   "tag": "r2_lobules_loss_svc",
+   "test": "rose1_svc",
+   "seed": 1,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 30,
+   "warnings": [],
+   "written": "2026-12-03 21:01:08"
+  },
+  {
+   "record": "dev__sim__r2_sprouts_all_inner__octa500_3m__unet__s0",
+   "tag": "r2_sprouts_all_inner",
+   "test": "octa500_3m",
+   "seed": 0,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 150,
+   "warnings": [],
+   "written": "2026-12-03 18:57:12"
+  },
+  {
+   "record": "dev__sim__r2_sprouts_all_inner__octa500_3m__unet__s1",
+   "tag": "r2_sprouts_all_inner",
+   "test": "octa500_3m",
+   "seed": 1,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 150,
+   "warnings": [],
+   "written": "2026-12-03 20:19:48"
+  },
+  {
+   "record": "dev__sim__r2_sprouts_all_svc__giarratano__unet__s0",
+   "tag": "r2_sprouts_all_svc",
+   "test": "giarratano",
+   "seed": 0,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 30,
+   "warnings": [],
+   "written": "2026-12-03 19:50:20"
+  },
+  {
+   "record": "dev__sim__r2_sprouts_all_svc__giarratano__unet__s1",
+   "tag": "r2_sprouts_all_svc",
+   "test": "giarratano",
+   "seed": 1,
+   "threshold": 0.45,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 30,
+   "warnings": [],
+   "written": "2026-12-03 21:33:09"
+  },
+  {
+   "record": "dev__sim__r2_sprouts_all_svc__rose1_svc__unet__s0",
+   "tag": "r2_sprouts_all_svc",
+   "test": "rose1_svc",
+   "seed": 0,
+   "threshold": 0.45,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 30,
+   "warnings": [],
+   "written": "2026-12-03 19:30:37"
+  },
+  {
+   "record": "dev__sim__r2_sprouts_all_svc__rose1_svc__unet__s1",
+   "tag": "r2_sprouts_all_svc",
+   "test": "rose1_svc",
+   "seed": 1,
+   "threshold": 0.45,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 30,
+   "warnings": [],
+   "written": "2026-12-03 21:12:51"
+  },
+  {
+   "record": "dev__sim__r2_sprouts_loss_dvc__rose1_dvc__unet__s0",
+   "tag": "r2_sprouts_loss_dvc",
+   "test": "rose1_dvc",
+   "seed": 0,
+   "threshold": 0.95,
+   "at_an_end_of_the_grid": true,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 30,
+   "warnings": [],
+   "written": "2026-12-03 20:39:52"
+  },
+  {
+   "record": "dev__sim__r2_sprouts_loss_inner__octa500_3m__unet__s0",
+   "tag": "r2_sprouts_loss_inner",
+   "test": "octa500_3m",
+   "seed": 0,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 150,
+   "warnings": [],
+   "written": "2026-12-03 17:07:29"
+  },
+  {
+   "record": "dev__sim__r2_sprouts_loss_inner__octa500_3m__unet__s1",
+   "tag": "r2_sprouts_loss_inner",
+   "test": "octa500_3m",
+   "seed": 1,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 150,
+   "warnings": [],
+   "written": "2026-12-03 19:54:30"
+  },
+  {
+   "record": "dev__sim__r2_sprouts_loss_inner_large2__octa500_3m__unet__s0",
+   "tag": "r2_sprouts_loss_inner_large2",
+   "test": "octa500_3m",
+   "seed": 0,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 150,
+   "warnings": [],
+   "written": "2026-12-03 19:06:00"
+  },
+  {
+   "record": "dev__sim__r2_sprouts_loss_inner_large2__octa500_3m__unet__s1",
+   "tag": "r2_sprouts_loss_inner_large2",
+   "test": "octa500_3m",
+   "seed": 1,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 150,
+   "warnings": [],
+   "written": "2026-12-03 20:28:43"
+  },
+  {
+   "record": "dev__sim__r2_sprouts_loss_svc__giarratano__unet__s0",
+   "tag": "r2_sprouts_loss_svc",
+   "test": "giarratano",
+   "seed": 0,
+   "threshold": 0.4,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 30,
+   "warnings": [],
+   "written": "2026-12-03 19:37:16"
+  },
+  {
+   "record": "dev__sim__r2_sprouts_loss_svc__giarratano__unet__s1",
+   "tag": "r2_sprouts_loss_svc",
+   "test": "giarratano",
+   "seed": 1,
+   "threshold": 0.4,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 30,
+   "warnings": [],
+   "written": "2026-12-03 21:19:34"
+  },
+  {
+   "record": "dev__sim__r2_sprouts_loss_svc__octa500_3m__unet__s0",
+   "tag": "r2_sprouts_loss_svc",
+   "test": "octa500_3m",
+   "seed": 0,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 150,
+   "warnings": [
+    "slab of the set is svc, of the test set inner_retina"
+   ],
+   "written": "2026-12-03 17:17:06"
+  },
+  {
+   "record": "dev__sim__r2_sprouts_loss_svc__octa500_3m__unet__s1",
+   "tag": "r2_sprouts_loss_svc",
+   "test": "octa500_3m",
+   "seed": 1,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 150,
+   "warnings": [
+    "slab of the set is svc, of the test set inner_retina"
+   ],
+   "written": "2026-12-03 20:01:24"
+  },
+  {
+   "record": "dev__sim__r2_sprouts_loss_svc__rose1_svc__unet__s0",
+   "tag": "r2_sprouts_loss_svc",
+   "test": "rose1_svc",
+   "seed": 0,
+   "threshold": 0.45,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 30,
+   "warnings": [],
+   "written": "2026-12-03 19:14:35"
+  },
+  {
+   "record": "dev__sim__r2_sprouts_loss_svc__rose1_svc__unet__s1",
+   "tag": "r2_sprouts_loss_svc",
+   "test": "rose1_svc",
+   "seed": 1,
+   "threshold": 0.45,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 30,
+   "warnings": [],
+   "written": "2026-12-03 20:57:13"
+  },
+  {
+   "record": "dev__sim__r2_units_all_inner__octa500_3m__unet__s0",
+   "tag": "r2_units_all_inner",
+   "test": "octa500_3m",
+   "seed": 0,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 150,
+   "warnings": [],
+   "written": "2026-12-03 18:52:40"
+  },
+  {
+   "record": "dev__sim__r2_units_all_inner__octa500_3m__unet__s1",
+   "tag": "r2_units_all_inner",
+   "test": "octa500_3m",
+   "seed": 1,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 150,
+   "warnings": [],
+   "written": "2026-12-03 20:15:20"
+  },
+  {
+   "record": "dev__sim__r2_units_all_svc__giarratano__unet__s0",
+   "tag": "r2_units_all_svc",
+   "test": "giarratano",
+   "seed": 0,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 30,
+   "warnings": [],
+   "written": "2026-12-03 19:47:01"
+  },
+  {
+   "record": "dev__sim__r2_units_all_svc__giarratano__unet__s1",
+   "tag": "r2_units_all_svc",
+   "test": "giarratano",
+   "seed": 1,
+   "threshold": 0.45,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 30,
+   "warnings": [],
+   "written": "2026-12-03 21:29:48"
+  },
+  {
+   "record": "dev__sim__r2_units_all_svc__octa500_3m__unet__s0",
+   "tag": "r2_units_all_svc",
+   "test": "octa500_3m",
+   "seed": 0,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 150,
+   "warnings": [
+    "slab of the set is svc, of the test set inner_retina"
+   ],
+   "written": "2026-12-03 21:46:12"
+  },
+  {
+   "record": "dev__sim__r2_units_all_svc__octa500_3m__unet__s1",
+   "tag": "r2_units_all_svc",
+   "test": "octa500_3m",
+   "seed": 1,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 150,
+   "warnings": [
+    "slab of the set is svc, of the test set inner_retina"
+   ],
+   "written": "2026-12-03 22:00:11"
+  },
+  {
+   "record": "dev__sim__r2_units_all_svc__rose1_svc__unet__s0",
+   "tag": "r2_units_all_svc",
+   "test": "rose1_svc",
+   "seed": 0,
+   "threshold": 0.45,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 30,
+   "warnings": [],
+   "written": "2026-12-03 19:26:37"
+  },
+  {
+   "record": "dev__sim__r2_units_all_svc__rose1_svc__unet__s1",
+   "tag": "r2_units_all_svc",
+   "test": "rose1_svc",
+   "seed": 1,
+   "threshold": 0.45,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 30,
+   "warnings": [],
+   "written": "2026-12-03 21:08:57"
+  },
+  {
+   "record": "dev__sim__r2_units_loss_dvc__rose1_dvc__unet__s0",
+   "tag": "r2_units_loss_dvc",
+   "test": "rose1_dvc",
+   "seed": 0,
+   "threshold": 0.95,
+   "at_an_end_of_the_grid": true,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 30,
+   "warnings": [],
+   "written": "2026-12-03 20:35:25"
+  },
+  {
+   "record": "dev__sim__r2_units_loss_inner__octa500_3m__unet__s0",
+   "tag": "r2_units_loss_inner",
+   "test": "octa500_3m",
+   "seed": 0,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 150,
+   "warnings": [],
+   "written": "2026-12-03 16:38:32"
+  },
+  {
+   "record": "dev__sim__r2_units_loss_inner__octa500_3m__unet__s1",
+   "tag": "r2_units_loss_inner",
+   "test": "octa500_3m",
+   "seed": 1,
+   "threshold": 0.55,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 150,
+   "warnings": [],
+   "written": "2026-12-03 18:13:16"
+  },
+  {
+   "record": "dev__sim__r2_units_loss_inner_large2__octa500_3m__unet__s0",
+   "tag": "r2_units_loss_inner_large2",
+   "test": "octa500_3m",
+   "seed": 0,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 150,
+   "warnings": [],
+   "written": "2026-12-03 19:01:36"
+  },
+  {
+   "record": "dev__sim__r2_units_loss_inner_large2__octa500_3m__unet__s1",
+   "tag": "r2_units_loss_inner_large2",
+   "test": "octa500_3m",
+   "seed": 1,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 150,
+   "warnings": [],
+   "written": "2026-12-03 20:24:18"
+  },
+  {
+   "record": "dev__sim__r2_units_loss_svc__giarratano__unet__s0",
+   "tag": "r2_units_loss_svc",
+   "test": "giarratano",
+   "seed": 0,
+   "threshold": 0.35,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 30,
+   "warnings": [],
+   "written": "2026-12-03 19:34:03"
+  },
+  {
+   "record": "dev__sim__r2_units_loss_svc__giarratano__unet__s1",
+   "tag": "r2_units_loss_svc",
+   "test": "giarratano",
+   "seed": 1,
+   "threshold": 0.35,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 30,
+   "warnings": [],
+   "written": "2026-12-03 21:16:18"
+  },
+  {
+   "record": "dev__sim__r2_units_loss_svc__octa500_3m__unet__s0",
+   "tag": "r2_units_loss_svc",
+   "test": "octa500_3m",
+   "seed": 0,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 150,
+   "warnings": [
+    "slab of the set is svc, of the test set inner_retina"
+   ],
+   "written": "2026-12-03 16:52:59"
+  },
+  {
+   "record": "dev__sim__r2_units_loss_svc__octa500_3m__unet__s1",
+   "tag": "r2_units_loss_svc",
+   "test": "octa500_3m",
+   "seed": 1,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 150,
+   "warnings": [
+    "slab of the set is svc, of the test set inner_retina"
+   ],
+   "written": "2026-12-03 18:23:12"
+  },
+  {
+   "record": "dev__sim__r2_units_loss_svc__rose1_svc__unet__s0",
+   "tag": "r2_units_loss_svc",
+   "test": "rose1_svc",
+   "seed": 0,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 30,
+   "warnings": [],
+   "written": "2026-12-03 19:10:32"
+  },
+  {
+   "record": "dev__sim__r2_units_loss_svc__rose1_svc__unet__s1",
+   "tag": "r2_units_loss_svc",
+   "test": "rose1_svc",
+   "seed": 1,
+   "threshold": 0.5,
+   "at_an_end_of_the_grid": false,
+   "fingerprint_is_the_set's": true,
+   "n_scored": 30,
+   "warnings": [],
+   "written": "2026-12-03 20:53:14"
+  }
+ ]
+}

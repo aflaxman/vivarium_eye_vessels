@@ -1,0 +1,46 @@
+{
+ "stand-in lumens (5.6 um)": {
+  "superficial": {
+   "grey.p25": 10.0,
+   "grey.p50": 27.0,
+   "grey.p75": 53.0,
+   "grey.p95": 154.5,
+   "grey.p99": 205.0,
+   "plateau.plateau": 181.5,
+   "ridges.thin_fwhm_median": 24.17656110446838,
+   "ridges.thin_peak_rel_median": 0.6742966777904759
+  },
+  "deep_complex": {
+   "grey.p25": 37.0,
+   "grey.p50": 52.0,
+   "grey.p75": 67.0,
+   "grey.p95": 91.0,
+   "grey.p99": 110.92500000000291,
+   "plateau.plateau": 78.25,
+   "ridges.thin_fwhm_median": 23.052546763506037,
+   "ridges.thin_peak_rel_median": 0.9403619605110862
+  }
+ },
+ "lumens times 1.35 (7.6 um)": {
+  "superficial": {
+   "grey.p25": 14.0,
+   "grey.p50": 37.0,
+   "grey.p75": 68.5,
+   "grey.p95": 155.5,
+   "grey.p99": 205.5,
+   "plateau.plateau": 181.0,
+   "ridges.thin_fwhm_median": 24.52375837386007,
+   "ridges.thin_peak_rel_median": 0.7013278535453226
+  },
+  "deep_complex": {
+   "grey.p25": 44.0,
+   "grey.p50": 63.5,
+   "grey.p75": 83.5,
+   "grey.p95": 113.0,
+   "grey.p99": 136.0,
+   "plateau.plateau": 93.25,
+   "ridges.thin_fwhm_median": 24.161855193021275,
+   "ridges.thin_peak_rel_median": 1.0280191719907428
+  }
+ }
+}

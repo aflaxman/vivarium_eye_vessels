@@ -1,0 +1,679 @@
+{
+ "plexuses|research": {
+  "report_path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/research/plexuses.md",
+  "sources_count": 61,
+  "full_text_read": 32,
+  "searches_count": 29,
+  "headline": "The healthy human retina has up to four capillary beds: radial peripapillary capillaries in the nerve fibre layer where it is thick, a superficial plexus (ganglion cell layer, with the arteries and veins), an intermediate plexus (IPL/INL border) and a planar deep plexus (INL/OPL border). Four exist around the disc and arcades, three in the macula, two beyond about 8 to 9 mm. Living capillaries are 4 to 5 um wide; fixed donor tissue gives 7 to 8.5 um and OCTA draws them 11 um or wider. Arterial branches enter the superficial plexus (79%) or the intermediate one (21%); the deep plexus is fed only through the intermediate one; all drain upward, about 10 venules per mm2. FAZ area is 0.28 +- 0.10 mm2, set by foveal thickness, shared between fellow eyes in size but not shape. Anatomical density is measured at two places only; all else is device-specific. Based on 61 sources retrieved through PubMed and PubMed Central (DOIs in the report).",
+  "key_numbers": [
+   {
+    "quantity": "Number of capillary beds by location",
+    "value": "4 around the disc and along the arcades (RPCP, SVP, ICP, DCP); 3 in the macula; 2 (SVP, DCP) from about 9 mm temporal. Three beds in 100% of eyes to 3 mm, 80% falling to 10% from 4 to 8 mm, 0% at 9 mm temporal",
+    "source": "Campbell 2017 Sci Rep Fig 3 (n 9); Lavia 2020 Sci Rep Fig 6A (n 10); both full text",
+    "sure": "high"
+   },
+   {
+    "quantity": "Outer limit of the intermediate plexus",
+    "value": "device density below 2% from 7.9 mm temporal, 10 mm nasal, 8.5 mm superior, 7 mm inferior of the fovea (oval, horizontal long axis); falls from 2 mm outward",
+    "source": "Lavia 2020 Sci Rep, Results (PLEX Elite, n 10), full text",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Depth of the plexus flow peaks below the ILM, temporal meridian",
+    "value": "at 1 mm: SVP 67 um, ICP 48 um deeper, DCP a further 42 um; SVP to DCP about 100 um at 1 mm, 70 um at 5 mm, 50 um at 8 to 11 mm; ICP to DCP 30, 24, 18 um at 6, 7, 8 mm (about 25 um at 6.5 mm on Spectralis)",
+    "source": "Lavia 2020 Fig 5 and 6B (n 10); Hirano 2018 Sci Rep (n 22); full text",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Capillary lumen diameter in living eyes",
+    "value": "4.33 +- 0.90 um (3.00 to 7.75; 72 capillaries); 5.04 +- 1.00 um (3.2 to 7.9; 121); 5.1 +- 1.4 um (adaptive optics OCT)",
+    "source": "Neriyanuri 2023 IOVS Table; Bedggood 2024 BOE Table 1 (full text); Wang 2011 IOVS (through a page-reading tool). Adaptive optics near the FAZ, 3 + 3 + 7 subjects",
+    "sure": "high"
+   },
+   {
+    "quantity": "Capillary diameter in perfusion-fixed human donor retina",
+    "value": "6.9 +- 0.9 um (DCP, lectin, parafovea); 8.0 to 8.6 um in four networks (phalloidin, SE 0.05; SD about 1.2); 7.4 um centrally and 8.5 um at 9 mm from the disc",
+    "source": "An 2020 IOVS Fig 11 (16 eyes); Tan 2012 IOVS Table 2 (16 eyes); Chan 2012 IOVS (17 eyes); An 2021 TVST; full text",
+    "sure": "high"
+   },
+   {
+    "quantity": "Widening of vessels by OCTA",
+    "value": "+5.7 +- 3.2 um over AOSLO fluorescein angiography, independent of calibre; smallest vessel 11 um on OCTA against 3.6 um; 10.2 against 8.2 um for OCTA against histology of the same retinas",
+    "source": "Mo 2016 IOVS (AngioVue 3x3 mm, 273 segments, 15 subjects of whom 4 healthy; full text); An 2018 Exp Eye Res (abstract)",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Projected area fraction of each capillary network in histology",
+    "value": "2 mm nasal of fovea: NFL 17.4, SVP 22.3, ICP 19.6, DCP 18.0% (SE 0.99; between-donor SD 3.5 to 5.4). 3 mm superior of disc: 13.7, 26.7, 11.3, 16.1%",
+    "source": "Chan 2012 IOVS (17 donor eyes); Tan 2012 IOVS Table 2 (16 donor eyes); accepted manuscripts, full text",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Capillary length per tissue area at the FAZ edge (all depths)",
+    "value": "30.3 to 34.0 mm per mm2 within 0.15 deg of the edge; 31.5, 32.3, 34.4 mm-1 within 100, 200, 300 um",
+    "source": "Tam 2010 IOVS (AOSLO, 7 subjects; through a page-reading tool); Mo 2016 IOVS (full text)",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Capillary loop area per network",
+    "value": "NFL 4940, SVP 3954, ICP 5424, DCP 6867 um2 (SE 505 to 603; 63 to 102 loops); equivalent diameters 79, 71, 83, 94 um",
+    "source": "Chan 2012 IOVS, Results (2 mm nasal of fovea), full text",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Radial peripapillary capillaries: spacing and extent",
+    "value": "30 to 42 um apart within 1 mm of the disc (in vivo and histology), closer in the arcuate sectors; spacing falls 0.065 um per um of NFL thickness; reach 7.6 +- 0.7 mm temporal of the disc edge; absent within 0.9 +- 0.1 mm of the fovea; skeleton density 13.6, 11.9, 10.4 mm-1 at 0.5, 2.5, 5 mm",
+    "source": "Yu 2015 PLoS One (full text); Mase 2016 IOVS (abstract, AngioVue, 20 eyes)",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Device vessel density by slab (AngioVue 3x3 mm with projection removal)",
+    "value": "SVP 47.8 +- 2.8%, ICP 45.4 +- 4.2%, DCP 31.6 +- 4.4% of pixels; skeleton density 15.5, 15.3, 16.3 mm-1; FD-300 50.4 to 51.9 +- 3.3%",
+    "source": "Lavia 2019 Retina (148 eyes, full text); Garrity 2017 IOVS (152 eyes, abstract); Li 2022, Heidarzadeh 2024",
+    "sure": "high"
+   },
+   {
+    "quantity": "Device flow-pixel fraction against eccentricity (PLEX Elite montage)",
+    "value": "at 1 / 2 / 4 / 8 / 10 mm temporal: SVP 33.0 / 32.7 / 25.5 / 15.9 / 11.7%; ICP 17.2 / 19.0 / 12.0 / 1.9 / 0.4%; DCP 18.7 / 18.4 / 17.7 / 15.2 / 11.8%",
+    "source": "Lavia 2020 Sci Rep Table 1 (n 10), full text",
+    "sure": "medium"
+   },
+   {
+    "quantity": "OCTA against histology",
+    "value": "vessel area 40.2% on OCTA against 52.1% on histology of the same donor retinas; one third of the deep capillaries under an artery are shown (0.60 against 1.80 per unit length); same eyes give 48 to 59% depending on device and method; skeleton density halves from 3x3 to 6x6 mm scans",
+    "source": "An 2018 Exp Eye Res (abstract); Balaratnasingam 2018 AJO (full text); Magrath 2017, Iafe 2016 (abstracts)",
+    "sure": "medium"
+   },
+   {
+    "quantity": "FAZ area, superficial projection",
+    "value": "0.278 +- 0.101 mm2, range 0.073 to 0.659, median 0.270, IQR 0.120 (350 eyes); 0.281 +- 0.100 (792 eyes); full-retina slab 0.22 +- 0.10 (504 eyes); adaptive optics 0.32 to 0.33 mm2, effective diameter 614 to 633 um",
+    "source": "Linderman 2018 TVST Table 1; Li 2022 Ophthalmol Sci (full text); Heidarzadeh 2024 Eye; Tam 2010, Chui 2012, Chui 2014",
+    "sure": "high"
+   },
+   {
+    "quantity": "FAZ shape and orientation",
+    "value": "acircularity 1.19 +- 0.095 manual (1.02 to 1.54), 1.13 to 1.14 +- 0.04 device; axis ratio 1.19 +- 0.12 (1.02 to 2.16); circularity 0.77 +- 0.06; solidity 0.925 +- 0.029; long-axis angle near uniform (mean -7, SD 36 deg)",
+    "source": "Linderman 2018 Table 1; Shiihara 2018 Sci Rep Table 2; Lavia 2019; Heidarzadeh 2024",
+    "sure": "high"
+   },
+   {
+    "quantity": "FAZ by plexus",
+    "value": "largest inscribed circle 515 +- 228 um (SVP), 522 +- 240 um (ICP), 740 +- 184 um (DCP); innermost ring fed by the SVP alone in 8 of 10 eyes",
+    "source": "Bonnin 2024 Sci Rep (adaptive-optics OCTA, n 10), full text",
+    "sure": "low"
+   },
+   {
+    "quantity": "What sets FAZ size",
+    "value": "inner retina 66 to 68 +- 9 um thick at the FAZ edge whatever its size (capillaries appear above about 60 um); area against central macular thickness r = -0.76, -0.0029 mm2 per um; against pit volume rho2 = 0.46; no dependence on axial length after scaling",
+    "source": "Chui 2014 IOVS (through a page-reading tool); Shiihara 2018; Li 2022; Dubis 2012",
+    "sure": "medium"
+   },
+   {
+    "quantity": "FAZ: sex, age, magnification",
+    "value": "women larger by 0.05 to 0.12 mm2 (0.279 against 0.230; 0.304 against 0.253); age: none in three studies, +0.0014 to +0.003 mm2 per year in three others; unscaled images err by 8% on average, up to 31% (to +51% over 21 to 29 mm axial length)",
+    "source": "Linderman 2017 TVST Table 2; Heidarzadeh 2024; Shiihara 2018; Lavia 2019; Sampson 2017 (abstract)",
+    "sure": "high"
+   },
+   {
+    "quantity": "Fellow eyes",
+    "value": "FAZ area: 93% of variance between subjects, 5.8% between the two eyes (SD 0.024 mm2), right minus left 0.002 +- 0.037 mm2, R2 0.88; axis ratio, acircularity and orientation: 55%, 54%, 71% of variance between the two eyes",
+    "source": "Linderman 2018 TVST Table 2 (175 subjects, full text); Liu 2020 (abstract); Li 2022",
+    "sure": "high"
+   },
+   {
+    "quantity": "Capillary density profile from the FAZ edge (device)",
+    "value": "33.6% (SD 4.0) in the first 200 um, 41.0% at 200 to 400 um, 42 to 43% from 400 to 1400 um",
+    "source": "Rosen 2019 AJO Table 3, 40 healthy controls, AngioVue full slab (through a page-reading tool)",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Capillary-free zone beside arteries and veins",
+    "value": "histology: about 30 to 50 um on each side of perifoveal arteries, in the superficial plexus only, none beside veins, ICP and DCP pass beneath; OCTA: 67.2 +- 25.3 um from flow edge to capillary centre beside arterioles of about 100 um (no dependence on diameter or eccentricity, between-eye CV 0.38), 42.7 +- 14.4 um beside venules; AOSLO 50 to 59 um",
+    "source": "Balaratnasingam 2018 AJO (5 donor eyes); Arthur 2019 IOVS (20 subjects, 8 to 20 deg); full text",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Diameters from arteriole to venule by order (parafovea, histology)",
+    "value": "a1 8.4 +- 0.8, a2 10.9 +- 1.6, a3 17.9 +- 4.2, a4 31.5 +- 7.6 um; v1 9.8 +- 0.9, v2 12.1 +- 1.4, v3 18.8 +- 4.0, v4 36.7 +- 6.1 um; deep draining venules in vivo 20.5 +- 2.5 um",
+    "source": "An 2020 IOVS Fig 11 (16 donor eyes); Cabral 2022 TVST; full text",
+    "sure": "high"
+   },
+   {
+    "quantity": "Where arteriolar branches go",
+    "value": "79% to the SVP first, 21% straight to the ICP (histology, 150 pathways); 78% and 22% in vivo (422 connections); the DCP is fed only from the ICP",
+    "source": "An 2020 IOVS; Cabral 2022 TVST; Bonnin 2024; full text. Nesper 2018 disagrees on the DCP",
+    "sure": "high"
+   },
+   {
+    "quantity": "Venous outflow",
+    "value": "about 11 outflow pathways per mm2 (histology); 9 +- 3 inflow and 10 +- 3 outflow per mm2 (in vivo); SVP venule alone 34%, joined by ICP 19 to 30%, by ICP and DCP 13 to 18%, deep venule entering the vein directly 16 to 21%, ICP alone 3 to 8%, DCP alone 1 to 4%",
+    "source": "An 2020 IOVS Fig 10; Cabral 2022 TVST; full text",
+    "sure": "high"
+   },
+   {
+    "quantity": "Arterioles and venules around the fovea",
+    "value": "about 9 pairs supply the parafovea; about 7 pairs per 3x3 mm scan; about 2.9 arterioles feed the terminal ring; each arteriole about 10 generations and 3.5 Strahler orders within 1.2 mm",
+    "source": "Yu 2010 IOVS (16 donor eyes); Bonnin 2015 Retina (41 eyes); abstracts only",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Path, order and geometry of capillaries near the FAZ",
+    "value": "path from feeding arteriole to capillary 447 um (178 to 817); branch order median 6 (1 to 9); segment length 230 +- 128 um; tortuosity 1.31 +- 0.40; junction exponent 2.1 to 2.2 (0.75 to 5.84); red cell velocity 1.18 +- 0.46 mm/s",
+    "source": "Neriyanuri 2023 PLoS One Table 1 and IOVS Table (3 subjects, selected segments), full text",
+    "sure": "low"
+   },
+   {
+    "quantity": "Spread between healthy eyes",
+    "value": "CV of anatomical area fraction per network 0.19 to 0.24 (sum of four 0.16); of device density 0.06 (SVP), 0.09 (ICP), 0.14 (DCP); of FAZ area 0.31 to 0.45; of mean capillary diameter 0.05 to 0.08; capillary diameters within an eye SD about 1 um",
+    "source": "Chan 2012 Table 2 (11 donor eyes, my arithmetic); Lavia 2019; Linderman 2018; Bedggood 2024",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Age",
+    "value": "device density falls 0.06 to 0.09 percentage points per year in all three plexuses (0.2 to 0.3% per year as skeleton density), R2 on age below 0.034; donor histology shows no fall in density; diameter +0.04 um per year in one study, none in two",
+    "source": "Lavia 2019; Garrity 2017; Heidarzadeh 2024; Tan 2012; An 2020; An 2021",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Radial peripapillary capillary bed in depth (macaque)",
+    "value": "bed 104 to 140 um thick at the disc and about 80 um at 5 mm along the arcade; fills the NFL except its innermost 10 to 20 um; capillaries about 20 um apart in depth, about 5 um wide, not layered",
+    "source": "Scoles 2009 BMC Ophthalmol (2 macaques, fluorescence AOSLO and histology), full text. ANIMAL",
+    "sure": "low"
+   }
+  ],
+  "disputed_or_unknown": [
+   "Living capillary lumen: 4 to 5 um by adaptive optics against 7 to 8.5 um in perfusion-fixed donor tissue (older donors, no vessel tone, endothelial tube measured, no shrinkage correction stated). Matters for flow and for comparing with histological area fractions, little for an OCTA image.",
+   "Anatomical capillary density per plexus exists for two retinal locations only (2 mm nasal of the fovea, 3 mm superior of the disc), in older donors, and the two disagree on the intermediate plexus (19.6% against 11.3%). Everything else is device density, which depends on slab limits, projection removal, scan size and signal strength.",
+   "Is the deep plexus sparser than the intermediate one? AngioVue three-slab: 31.6% against 45.4%; PLEX Elite: about equal; histology: equal or deep denser; skeleton density: deep slightly higher. A slab artefact, not settled anatomy.",
+   "Does the intermediate plexus merge with the deep one (Campbell 2017, 6 to 7 mm) or thin out and end (Lavia 2020, 8 to 9 mm, 10 mm nasally; Hirano 2018 still separates them at 6.5 mm)? Donor histology (An 2021) analyses only two beds at 6 mm and one at 9 mm from the disc centre, which conflicts with OCTA.",
+   "Layers at the FAZ edge: one merged ring (Campbell 2017, An 2020) or a deep plexus ending about 0.1 mm further out in radius (Bonnin 2024, n 10). Device deep-slab FAZ values (0.34 to 0.61 mm2) are partly slab artefact.",
+   "Direct arterial supply of the deep plexus: none in histology and in two in vivo tracing studies; Nesper 2018 shows one on OCTA. Serial against parallel flow follows from this.",
+   "Size, number and regularity of deep-plexus vortices in humans: not measured (only about 10 collecting venules per mm2, and 0.3 to 0.6 mm watersheds in the pig).",
+   "Mesh topology per plexus (sides per loop, junction degree, branching angles, segment length distribution): not found for the human retina; segment length and tortuosity come from 46 selected segments in 3 subjects.",
+   "Capillary-free zone against artery diameter: histology gives 30 to 50 um without diameters; OCTA finds 67 um and no dependence between 80 and 130 um; for arterioles below 30 um only 'less pronounced'. The 43 um zone beside veins on OCTA is probably partly resolution.",
+   "Not found: capillary density as a function of distance from arterioles and venules; full capillary path length from arteriole to venule; spacing of arterioles and venules outside the macula; length of single radial peripapillary capillaries; a quantitative two-dimensional map of them; their depth distribution in humans.",
+   "Age: device density falls, donor histology does not; signal strength confounds. FAZ area rises with age in three studies and not in three others.",
+   "Access limits: the IOVS publisher site could not be read, so Yu 2010, Yu 2018, Chandrasekera 2018, Garrity 2017, Iafe 2016, Coscas 2016, Mase 2016, Muraoka 2018 and Fouquet 2017 are abstract-only; Snodderly 1992 (macaque) and Henkind 1967 are scanned pages (abstract or secondary only).",
+   "Of the 32 sources marked full text, 6 (Tam 2010, Dubis 2012, Chui 2014, Wang 2011, Rosen 2019, Heidarzadeh 2024) were read through a page-reading tool that returns quotations; their numbers agree with the abstracts where given but should be checked by a person before they become test thresholds. Several others were read in Methods, Results and tables only. 150 numbers from the directly read texts were re-checked by string search against the downloaded files.",
+   "Remembered but not verified items (Michaelson's zone widths near the disc, Iwasaki and Inomata on layering at the FAZ edge, Samara 2015, fluorescein-angiographic FAZ sizes, the avascular strip at the ora) are listed separately in section 4 of the report and are not used."
+  ],
+  "design_implications": [
+   "Model four labelled beds with a map of where each exists: SVP everywhere outside the FAZ; DCP everywhere outside a slightly larger FAZ; ICP inside an oval limit (about 8 mm temporal, 8.5 superior, 7 inferior, 10 nasal of the fovea) with density tapering from 2 mm; radial peripapillary capillaries only where the nerve fibre layer is thick (ring at the disc, arcades to about 7 to 8 mm, nasal macula, none within about 0.9 mm of the fovea), with spacing and stacking driven by the model's NFL thickness.",
+   "Assign depth from retinal layer boundaries of a thickness model (SVP in the GCL, ICP at the IPL/INL border, DCP at the INL/OPL border), then check against OCTA depths (67 / 115 / 157 um below the ILM at 1 mm; ICP to DCP about 20 to 25 um by 7 to 8 mm). Arteries and veins stay in the SVP, arteries slightly more superficial; SVP and ICP have thickness and vertical links, the DCP is one plane.",
+   "Use three different mesh generators: SVP as a lattice between interdigitating arterioles and venules, arcuate around the FAZ; ICP tortuous with few closed loops and many vertical links to the SVP; DCP as a planar polygonal mesh with larger loops (about 6900 against 4000 um2) converging on collecting venules about 0.3 mm apart that rise to the nearest vein.",
+   "Build connectivity from the rules that histology and in vivo tracing agree on: about 10 arteriolar branches and 10 collecting venules per mm2; four fifths of arteriolar branches enter the SVP and one fifth dives to the ICP; the DCP hangs below the ICP only; every bed drains upward (one third of venules drain the SVP alone, about one fifth form in the deep beds). Order-wise diameters from An 2020, scaled to in vivo size.",
+   "Draw capillary calibre from the in vivo distribution (about 5 um, SD 1 um, 3 to 8 um), the same in all beds; let the instrument model, not the anatomy, make capillaries 11 to 20 um wide in the image.",
+   "Make the FAZ a sampled trait tied to the foveal pit: end the capillaries where the model's inner retina reaches 60 to 70 um so that area correlates with central thickness (r about -0.75); target a right-skewed area with mean 0.25 to 0.28 mm2 and SD 0.10, larger in women; irregular outline (acircularity 1.1 to 1.2, axis ratio 1.19 +- 0.12, orientation uniform); fellow eyes share area (R2 0.88) but not shape; density plateau about 0.4 mm outside the edge.",
+   "Give arteries a capillary-free zone of about 30 to 50 um in the SVP only, tapering for small arterioles, none beside veins, with ICP and DCP passing underneath; expect the instrument model to produce the wider zone and the false deep zone seen on OCTA, and treat a failure to do so as a finding about the instrument model.",
+   "Keep two sets of targets and never mix them: anatomy (diameters, area fractions, loop areas, spacing, connectivity, capillary-free zone) is tested exactly on the graph; device numbers (vessel density, skeleton density, FD-300, FAZ metrics, flow fraction by eccentricity) are tested on rendered images processed as each paper processed its own, per device, slab definition, projection removal and scan size. Record the axial length a rendered image assumes.",
+   "Between-eye variation: an eye-level capillary density factor with CV near 0.2 in anatomy, which should appear as CV 0.06 to 0.14 in device density if the instrument model saturates as real devices do; leave anatomy constant with age for healthy adults and let signal strength carry the weak age trend, and say so.",
+   "Spend validation effort where numbers are missing: the deep slab (vortex pattern) and the ICP need blind comparison with real images; the SVP and the FAZ have enough numbers for a scorecard. The Lavia 2020 eccentricity table and the Lavia 2019 three-slab values are the best calibration targets for the image model.",
+   "For artery/vein labels of capillaries a flow direction is needed; the literature supports a mainly serial path (artery to SVP or ICP, then DCP, then up to the vein) with parallel SVP shortcuts, so labels for deep capillaries should be stated as model output, not as established anatomy."
+  ]
+ },
+ "depth_flow|research": {
+  "report_path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/research/depth_flow.md",
+  "sources_count": 83,
+  "full_text_read": 49,
+  "searches_count": 84,
+  "headline": "According to PubMed, each plexus sits on a layer boundary - SVP in the ganglion cell layer, ICP at the IPL-INL border, DCP at the INL-OPL border. On OCTA at 1 mm temporal the flow peaks lie 67, 115 and 157 um below the ILM; ICP and DCP close from 42 to 30 um at 6 mm and the ICP fades by 8-9 mm. The FAZ rim is one capillary layer where the inner retina is 66-68 um thick. Histology and 3-um OCT agree on a mixed circuit: 10 feeding and 10 draining pathways per mm2; 79% of arterioles feed SVP then ICP, 21% the ICP directly; the DCP is fed only through the ICP and drains by its vortex venules (9 per mm2). Capillary cells move at 1.2-1.5 mm/s, above the 0.2-0.3 mm/s at which clinical OCTA saturates. Large-vessel depth, flow shares per plexus and capillary pressures are unmeasured.",
+  "key_numbers": [
+   {
+    "quantity": "Depth of the OCTA flow peaks below the ILM at 1 mm temporal (SVP / ICP / DCP)",
+    "value": "67 / about 115 / about 157 um (SVP printed; ICP and DCP from the printed separations 48 and 42 um); at 2 to 4 mm ICP 109 to 91 um, DCP 157 to 121 um. PLEX Elite, 10 young healthy eyes",
+    "source": "Lavia 2020, Sci Rep, Fig. 5 and Results (raw full text) https://doi.org/10.1038/s41598-020-58359-y",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Peak-to-peak separation of the plexuses against eccentricity (temporal)",
+    "value": "SVP-ICP 48 um at 1 mm, 36 um at 7 mm; ICP-DCP 42 um at 1 mm, 30 at 6 mm, 24 at 7 mm, 18 at 8 mm; SVP-DCP about 100 um at 1 mm, 70 at 5 mm, 50-55 um at 8-11 mm; ICP-DCP still about 25 um at 22.5 deg on a 7 um-resolution device",
+    "source": "Lavia 2020 https://doi.org/10.1038/s41598-020-58359-y ; Hirano 2018 https://doi.org/10.1038/s41598-018-27536-5 (both raw full text)",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Depth of layer boundaries below the ILM (NFL-GCL / GCL-IPL / IPL-INL / INL-OPL / OPL-ONL), Spectralis, healthy eyes under 30 y, derived from sector means",
+    "value": "inner ring (0.5-1.5 mm): temporal 16/63/104/141/173, nasal 20/71/113/152/182, superior 23/76/118/157/190, inferior 24/77/118/159/194 um; outer ring (1.5-3 mm): temporal 17/56/88/122/150, nasal 47/88/119/155/183, superior 36/72/102/134/160, inferior 40/74/102/135/162 um. INL itself 37-41 um (inner ring), 32-35 um (outer ring)",
+    "source": "Najeeb 2022, Indian J Ophthalmol, Table 2, 308 eyes (through the fetch tool; consistent with Nieves-Moreno 2017) https://doi.org/10.4103/ijo.IJO_81_22",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Where the plexuses lie relative to layers (slab rules)",
+    "value": "SVP from the NFL-GCL boundary to 67% of GCL+IPL below it (density minimum); ICP peak at the inner border of the INL; DCP peak at the outer border of the INL; NFL plexus in the NFL; DCP and NFL plexus planar, SVP and ICP three-dimensional",
+    "source": "Hormel 2021 https://doi.org/10.1016/j.preteyeres.2020.100878 ; Campbell 2017 https://doi.org/10.1038/srep42201 ; An 2020 https://doi.org/10.1167/iovs.61.10.3",
+    "sure": "high"
+   },
+   {
+    "quantity": "Inner retina thickness (ILM to OPL-ONL border) at the margin of the FAZ; FAZ size",
+    "value": "68 +- 9 um (horizontal), 66 +- 9 um (vertical), independent of FAZ size; FAZ diameter 607 +- 217 / 574 +- 155 um, area 0.32 +- 0.16 mm2 (0.02-0.63); n = 32, AOSLO + Spectralis",
+    "source": "Chui 2014, IOVS (abstract and Table) https://doi.org/10.1167/iovs.14-15446",
+    "sure": "high"
+   },
+   {
+    "quantity": "Capillary layering at the FAZ rim",
+    "value": "one layer formed by the inner-nuclear-layer capillaries at the rim; capillary depth range 24-37 um at 1.25 deg (0.36 mm), where ganglion-layer capillaries begin (30-40 um jump); three resolvable plexuses by 0.5-1 mm",
+    "source": "Wang 2011, AO-OCT https://doi.org/10.1167/iovs.10-6424 ; An 2020 https://doi.org/10.1167/iovs.61.10.3 ; Lavia 2020 https://doi.org/10.1038/s41598-020-58359-y",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Foveal pit",
+    "value": "depth 116-122 um (SD 20-29; range 48-156), rim-to-rim diameter 1.85-1.97 mm (SD 0.18-0.23; range 1.12-2.51), maximum slope 12-12.5 deg (SD 3); central thickness 214-231 um (SD 19-36)",
+    "source": "Dubis 2009 https://doi.org/10.1136/bjo.2008.150110 ; Wagner-Schuman 2011 https://doi.org/10.1167/iovs.10-5886 ; Dubis 2012 https://doi.org/10.1167/iovs.11-8488",
+    "sure": "high"
+   },
+   {
+    "quantity": "Parametric pit model M(r) = mu sigma^2 r^gamma exp(-mu r^gamma) + alpha (1 - exp(-mu r^gamma)), r in mm, thickness above the centre in mm",
+    "value": "mu 1.28 (SD 0.290), sigma 0.471 (0.0649), gamma 1.69 (0.243), alpha 0.0586 (0.0452); 5184 radial fits in 230 healthy subjects; fit error 1.40 um; central minimum thickness 230 +- 19 um",
+    "source": "Scheibe 2014, Exp Eye Res, Eq. 2 and Table 1 (author's PDF read directly) https://doi.org/10.1016/j.exer.2013.11.008",
+    "sure": "high"
+   },
+   {
+    "quantity": "Extent of the intermediate plexus",
+    "value": "three plexuses in 100% of eyes to 3 mm, 80% at 4 mm falling to 10% at 8 mm, 0% at 9 mm (temporal); ICP density below 5% at 5.6 mm temporal, 5.5 inferior, 6.5 superior, 8.9 mm nasal; it vanishes rather than merging; DCP continues to at least 11 mm",
+    "source": "Lavia 2020 https://doi.org/10.1038/s41598-020-58359-y",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Nerve-fibre-layer (radial peripapillary) plexus",
+    "value": "absent where the NFL is under 17.9 um; one / two / three stacked capillaries at NFL 40 / 80 / 120 um; volume density 11.2% after resolution correction; dense to 5.0-5.5 mm from the disc centre along the arcades; capillary spacing 30-42 um within 1 mm of the disc",
+    "source": "Jia 2017 (raw full text) https://doi.org/10.1167/iovs.17-22593 ; Yu 2015 https://doi.org/10.1371/journal.pone.0135151",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Peripapillary NFL thickness against distance from the disc centre",
+    "value": "falls by 50.9 (inferior), 53.7 (superior), 53.2 (nasal), 32.8 (temporal) um per mm; about 103 um at 1.7 mm (Stratus: 72 temporal, 128 superior, 79 nasal, 133 inferior); main vessels add 100-150 um locally",
+    "source": "Gabriele 2007 https://doi.org/10.1167/iovs.06-1416 ; Hood 2008 https://doi.org/10.1097/IJG.0b013e3181629a02",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Density of feeding and draining pathways between superficial vessels and the capillary beds",
+    "value": "11 inflow and 11 outflow pathways per mm2 (histology, 150 + 150 pathways, 16 donor eyes, 0.5-1.4 mm); 9 +- 3 and 10 +- 3 per mm2 (3 um OCT, 8 healthy eyes)",
+    "source": "An 2020 (raw full text) https://doi.org/10.1167/iovs.61.10.3 ; Cabral 2022 https://doi.org/10.1167/tvst.11.6.2",
+    "sure": "high"
+   },
+   {
+    "quantity": "Arteriolar inflow pattern",
+    "value": "79% (78%): artery -> arteriole in SVP -> SVP capillaries -> ICP -> a1 arteriole -> DCP; 21% (22%): arteriole straight to the ICP; 0%: arteriole straight to the DCP (DCP always fed from the ICP by 8.4 +- 0.8 um arterioles)",
+    "source": "An 2020 Fig. 9 https://doi.org/10.1167/iovs.61.10.3 ; Cabral 2022 https://doi.org/10.1167/tvst.11.6.2 (disputed by OCTA tracing: Nesper & Fawzi 2018 https://doi.org/10.1167/iovs.18-24710)",
+    "sure": "high"
+   },
+   {
+    "quantity": "Venous outflow patterns",
+    "value": "SVP venule alone 34.2%, ICP alone 7.6%, DCP alone 4.0%; joined before the vein: ICP+SVP 18.9%, DCP+SVP 1.7%, DCP+ICP 15.6%, all three 17.9% (histology). By OCT: via superficial venules 74-75%, deep-complex venule on its own 21%, ICP 3%, DCP 1%",
+    "source": "An 2020 Fig. 10 https://doi.org/10.1167/iovs.61.10.3 ; Cabral 2022 https://doi.org/10.1167/tvst.11.6.2",
+    "sure": "high"
+   },
+   {
+    "quantity": "Collecting venules and deep-plexus units",
+    "value": "v3 venules: 219 (SVP), 181 (ICP), 118 (DCP) in 12.9 mm2 = 17.0 / 14.0 / 9.1 per mm2 (derived), i.e. one DCP vortex per 0.11 mm2, spacing about 0.33 mm; DCP venules run in the DCP toward a vein (long and oblique when far from it); pig: watersheds 300-600 um",
+    "source": "An 2020 Results https://doi.org/10.1167/iovs.61.10.3 ; Fouquet 2017 (abstract, pig) https://doi.org/10.1167/iovs.17-22097",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Lumen diameters by order (histology, parafovea)",
+    "value": "DCP capillary 6.9 +- 0.9; a1 8.4 +- 0.8; a2 10.9 +- 1.6; a3 17.9 +- 4.2; artery 31.5 +- 7.6; v1 9.8 +- 0.9; v2 12.1 +- 1.4; v3 18.8 +- 4.0; vein 36.7 +- 6.1 um. In vivo capillary lumen 4.33 +- 0.90, 5.04, 5.8 +- 0.7 um",
+    "source": "An 2020 Fig. 11 https://doi.org/10.1167/iovs.61.10.3 ; Neriyanuri 2023 https://doi.org/10.1167/iovs.64.10.15 ; Bedggood 2024 https://doi.org/10.1364/BOE.511093 ; Gu 2018 https://doi.org/10.1364/BOE.9.003653",
+    "sure": "high"
+   },
+   {
+    "quantity": "Large vessels in depth; crossings",
+    "value": "arteries and veins always at SVP level, infrequently ICP, never DCP; arterioles anterior to venules in 20 of 20 eyes; artery on top at 140 of 170 healthy crossings (82.4%); vein lumen narrowed 16.0 +- 7.9% (young), 21-22% (older), stays circular. No measurement of bulge or lumen-centre depth found",
+    "source": "An 2020 https://doi.org/10.1167/iovs.61.10.3 ; Nesper & Fawzi 2018 https://doi.org/10.1167/iovs.18-24710 ; Tomita 2023 https://doi.org/10.1167/iovs.64.14.22 ; Kumagai 2014 https://doi.org/10.1167/iovs.13-13303",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Capillary red-cell velocity (human, adaptive optics, parafovea)",
+    "value": "cycle mean 1.49 mm/s (0.51-2.83; 92 capillaries) and 1.18 +- 0.46 mm/s (0.26-2.30; 72 capillaries); systole 2.24 (0.80-4.24), diastole 0.94 (0.32-1.96); pulsatility index 0.88 (0.57-1.57); variation between sessions 19%",
+    "source": "Gu 2018 Table 4 https://doi.org/10.1364/BOE.9.003653 ; Neriyanuri 2023 Table 1 https://doi.org/10.1167/iovs.64.10.15 ; Warner 2021 https://doi.org/10.1167/iovs.62.14.29",
+    "sure": "high"
+   },
+   {
+    "quantity": "Red cells in capillaries",
+    "value": "48 +- 15 cells per mm, centre spacing 20.4 +- 7.2 um, flux 65.5 +- 14 cells per cardiac cycle (about 50-70 per s), tube haematocrit 0.41 +- 0.08 by image analysis but 0.24-0.32 from cell counts (derived); one 0.25 s arrest in 92 capillaries",
+    "source": "Neriyanuri 2023 https://doi.org/10.1167/iovs.64.10.15 ; Bedggood 2024 https://doi.org/10.1364/BOE.511093 ; Gu 2018 https://doi.org/10.1364/BOE.9.003653",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Arteriole velocity and flow (human AOSLO)",
+    "value": "65 um: 11.53 mm/s, 2.30 uL/min; 61 um: 11.68 mm/s, 2.04 uL/min; 28 um: 8.88 mm/s, 0.33 uL/min (one bifurcation); a third-order arteriole reaches 10 mm/s in systole",
+    "source": "Zhong 2008 Table 1 https://doi.org/10.1364/oe.16.012746 ; Gu 2018 Fig. 8 https://doi.org/10.1364/BOE.9.003653",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Flow in the large vessels and total retinal blood flow",
+    "value": "flow ~ D^2.76 +- 0.16 (arteries 39-134 um), D^2.84 +- 0.12 (veins 64-177 um); total 33 +- 9.6, 35.7 +- 4.1, 44.0 +- 13.3, 44.3 +- 9.0 uL/min; temporal about 24 against nasal about 13 uL/min; derived mean velocity about 14 mm/s in a 100 um artery, 12 mm/s in a 150 um vein; derived mean perfusion 0.034-0.045 uL/min per mm2 of retina",
+    "source": "Riva 1985 (abstract) https://pubmed.ncbi.nlm.nih.gov/4019103/ ; Garhofer 2012 https://doi.org/10.1167/iovs.11-8624 ; Doblhoff-Dier 2014 https://doi.org/10.1364/BOE.5.000630 ; Werkmeister 2015 https://doi.org/10.1038/srep15763",
+    "sure": "high"
+   },
+   {
+    "quantity": "Junction exponent a in D0^a = D1^a + D2^a and bifurcation angle (healthy, AOSLO lumen)",
+    "value": "2.59 large arteries (parent 50-100 um), 1.95 large veins, 1.7 small veins; Murray's 3 outside the 95% limits; capillary junctions 2.13 / 2.19 (0.75-5.84); angle between daughters 78 deg (SD 18)",
+    "source": "Luo 2017 https://doi.org/10.1167/iovs.17-21653 ; Neriyanuri 2023 PLoS One https://doi.org/10.1371/journal.pone.0292962",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Path lengths and transit",
+    "value": "feeding arteriole to capillary 447 um (178-817), branch order median 6 (1-9); capillary segment 230 +- 128 um; arteriovenous passage time 1.70 +- 0.39 s (fluorescein, n = 21), 1.42 +- 0.14 s (indocyanine green), 2.54 +- 0.42 s (fluorescein, n = 8)",
+    "source": "Neriyanuri 2023 https://doi.org/10.1371/journal.pone.0292962 ; Arend 2002 (abstract) https://doi.org/10.1136/bjo.86.4.429 ; Sines 2008 (abstract) https://doi.org/10.3928/15428877-20080501-17",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Speed at which OCTA decorrelation saturates (phantom, split-spectrum amplitude decorrelation)",
+    "value": "D = 0.24 x dt[ms] x v[mm/s] + 0.08 up to saturation; saturation at 7.4 mm/s for 0.056 ms, 1.5 mm/s for 0.28 ms, 0.2 mm/s (0.3 at 1050 nm) for the clinical 2 ms between B-scans; equally sensitive to axial and transverse flow below 10 deg",
+    "source": "Tokayer 2013 https://doi.org/10.1364/BOE.4.001909",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Laws for network flow",
+    "value": "in vivo viscosity: mu_rel = [1 + (mu*_045 - 1)((1-HD)^C - 1)/((1-0.45)^C - 1)(D/(D-1.1))^2](D/(D-1.1))^2, mu*_045 = 6 exp(-0.085 D) + 3.2 - 2.44 exp(-0.06 D^0.645), C = (0.8 + exp(-0.075 D))(-1 + 1/(1 + 1e-11 D^12)) + 1/(1 + 1e-11 D^12); phase separation: logit FQE = A + B logit((FQB - X0)/(1 - 2 X0)), A = -13.29[(Da^2/Db^2 - 1)/(Da^2/Db^2 + 1)](1 - HD)/DF, B = 1 + 6.98(1 - HD)/DF, X0 = 0.964(1 - HD)/DF. Formulas certain; from rat mesentery, untested in retina",
+    "source": "Secomb & Pries 2013 Eqs 5-7 (page read directly) https://doi.org/10.1016/j.crhy.2013.04.002 ; Rasmussen 2018 Eqs 1-4 https://doi.org/10.1111/micc.12445",
+    "sure": "high"
+   },
+   {
+    "quantity": "Pressures",
+    "value": "no human microvascular measurement; cat: 32% of the total drop upstream of the large retinal arteries, vein pressure more than 7 mmHg above IOP, negligible drop along retinal veins; model for man: 40 mmHg leaving the central retinal artery, outlet at IOP 15 mmHg",
+    "source": "Glucksberg & Dunn 1993 (abstract, cat) https://doi.org/10.1006/mvre.1993.1015 ; Arciero 2013 (model) https://doi.org/10.1167/iovs.12-11543",
+    "sure": "low"
+   },
+   {
+    "quantity": "Edge of the vasculature in the far periphery",
+    "value": "20.3 +- 1.4 mm from the disc centre along the surface (temporal 22.5 +- 0.9, inferior 20.4 +- 1.7, superior 19.2 +- 1.5, nasal 17.4 +- 0.9 mm); perfused area 977 mm2; 59 normal eyes",
+    "source": "Singer 2016 (abstract) https://doi.org/10.1016/j.ophtha.2016.01.022",
+    "sure": "high"
+   },
+   {
+    "quantity": "Position of superficial capillaries and major vessels against ganglion cell layer thickness (histology)",
+    "value": "no superficial capillaries where the GCL is under 15 um; on its outer boundary at 15-45 um; within it above 45 um; on its inner boundary where there is a distinct NFL; major vessels touch the GCL in the same position",
+    "source": "Iwasaki & Inomata 1986 (abstract) https://pubmed.ncbi.nlm.nih.gov/3793399/",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Device densities for image-level checks (not anatomy)",
+    "value": "peak single-voxel capillary density SVP 0.28 / ICP 0.22 / DCP 0.13 parafoveal (RTVue PR-OCTA, n = 9); slab density at 1 / 2 / 4 / 8 / 10 mm temporal: SVP 33.0 / 32.7 / 25.5 / 15.9 / 11.7%, ICP 17.2 / 19.0 / 12.0 / 1.9 / 0.4%, DCP 18.7 / 18.4 / 17.7 / 15.2 / 11.8% (PLEX Elite, n = 10)",
+    "source": "Campbell 2017 Table 1 https://doi.org/10.1038/srep42201 ; Lavia 2020 Table 1 https://doi.org/10.1038/s41598-020-58359-y",
+    "sure": "high"
+   },
+   {
+    "quantity": "Animal evidence on flow per layer",
+    "value": "rat: capillary flux 61.0 / 42.2 / 39.4 cells/s in superficial / intermediate / deep layers (not different), about 70% of blood passes the superficial capillaries first; rat inter-layer branches 77 (S-I), 27 (S-D), 253 (I-D) per mm2 (one data set), the opposite order to human histology",
+    "source": "Kornfield & Newman 2014 https://doi.org/10.1523/JNEUROSCI.1971-14.2014 ; Leahy 2015 https://doi.org/10.1167/iovs.15-17210",
+    "sure": "low"
+   }
+  ],
+  "disputed_or_unknown": [
+   "Direct arteriolar supply of the deep plexus: none in human histology (150 pathways) or 3 um OCT (422 connections), but reported from OCTA tracing (Nesper & Fawzi 2018) and in some shortest paths (Cabral 2020); probably a resolution effect. Affects the flow field, hardly the image.",
+   "Share of blood taking each route (serial versus parallel as a statement about flow) is not measured in man; only the wiring is known. Rat estimate: about 70% serial. The solved flow field is a prediction.",
+   "Fate of the intermediate plexus in the periphery: merges with the DCP at 6-7 mm (Campbell 2017, 20 um axial resolution), still 25 um apart at 22.5 deg (Hirano 2018), vanishes at 8-9 mm, 9-10 mm nasally (Lavia 2020); histology in old donors: two plexuses 6 mm from the disc, one at 9 mm. Matters only for wide-field images.",
+   "Absolute plexus depth in um: OCTA peaks (Lavia) lie 10-35 um deeper than boundary depths from Spectralis thickness; histology shrinks 14.5% (29% in the fovea) and draws the INL-OPL border differently (INL 59-64 um against 37-41 um). Separations are firmer than absolute depths.",
+   "Depth of the large vessels: no measurement found of how far they bulge toward the vitreous, of lumen-centre depth against diameter, or of the vertical displacement of the lower vessel at a crossing (only: superficial complex, artery on top in 82%, vein narrowed 16-22%).",
+   "Deep-plexus unit statistics: no count of capillaries per vortex, no distribution of unit sizes, nothing by eccentricity; only 9.1 collecting venules per mm2 (derived, parafovea, old donors) and 300-600 um watersheds in the pig.",
+   "Per-layer thickness between the FAZ rim and 1 mm, and beyond 3 mm eccentricity, was not opened as numbers (Curcio's database and Trinh's grid are in figures or supplements); the radius at which the ICP and DCP planes first separate is not given anywhere.",
+   "Capillary lumen (4.3-5.8 um in vivo against 6.9 um in perfusion-fixed histology of old donors) and capillary tube haematocrit (0.41 by image analysis, 0.24-0.32 from cell counts, 0.22 in a cell-resolved model).",
+   "Pressures at the ends of the capillary bed in man are unknown (cat proportions and model values only); the viscosity and red-cell partition laws come from rat mesentery and are untested in the retina.",
+   "Junction exponent: 2.6 (arteries) and 1.7-2.1 (veins) at junctions by AOSLO against 2.8-3 (and 3.7) from flow scaling in large vessels; capillary junctions 2.1-2.2 with a range of 0.75-5.84.",
+   "Not found in any opened source: pulsatility index of human arterioles, venules or main vessels; velocities in human venules under 30 um and arterioles of 8-28 um; rate of capillary stalls per capillary-minute in healthy eyes; width of the temporal-raphe watershed; anatomy at the disc rim.",
+   "Age mismatch: connection histology comes from donors of mean age 67-76 y, OCTA and adaptive-optics data from subjects of 22-35 y; connection frequencies by age are unknown.",
+   "Read through the fetch tool's page summariser rather than raw text, to be checked on the page before becoming constants or test thresholds: the Najeeb layer table, Gu Table 4, Neriyanuri Table 1, Tomita Table 2, Wang 2011 Fig. 6, Luo 2017. (Chui 2014 and Cabral 2022 were confirmed against raw abstracts; Lavia, Campbell, An 2020, Hirano, Nesper, Cabral 2020, Jia, Scheibe and the viscosity law were read raw.)",
+   "Remembered but not opened (listed in section 4 of the report, not to be used): Henkind's radial-capillary lengths, Snodderly's eccentricities of layer merging in macaque, older crossing-pattern studies (about 70% artery on top), the Fahraeus formula, interscan times of commercial OCTA devices, Takahashi's network model."
+  ],
+  "design_implications": [
+   "Compute depth from a layer model, not from constants: ILM-to-RPE thickness from the Scheibe pit model (per-eye parameters, per direction), per-layer thickness by sector and eccentricity from Spectralis normative data, NFL profile falling 33-54 um per mm from the disc. Put the DCP as a plane on the INL-OPL boundary, the ICP at the IPL-INL boundary with some spread into the inner INL, the SVP as a 3-D mesh through the GCL, and the NFL plexus only where the NFL exceeds about 18 um (one capillary layer per 40 um, parallel to the fibres). Define image slabs relative to the simulated boundaries, as instruments do.",
+   "Tie the avascular zone to the pit: the rim lies where the inner retina reaches about 60-68 um; one capillary layer at the inner-nuclear level out to about 0.36 mm, ganglion-layer capillaries from there, three plexuses by 0.5-1 mm. FAZ size and pit should be drawn together (FAZ area against pit volume rho2 = 0.46; central thickness against FAZ diameter r = -0.80).",
+   "Periphery: let the ICP density taper to zero on an oval (below 5% by 5.5-9 mm depending on meridian) while SVP and DCP continue 50-55 um apart; keep the NFL plexus along the arcades to about 5-5.5 mm from the disc; do not merge ICP into DCP.",
+   "Generate connections by rule: about 10 feeding and 10 draining pathways per mm2; 79% of arterioles feed SVP capillaries and continue to the ICP, 21% dive straight to the ICP; the DCP is fed only through the ICP by terminal arterioles of about 8.4 um; venules of each plexus reach veins alone (46%) or after joining venules of other plexuses (54%, frequencies in the report); DCP collecting venules (about 19 um, about 9 per mm2, spacing 0.33 mm) are vortex centres placed along veins, run in the DCP toward the vein and ascend obliquely. Use the diameters by order of An 2020 with in vivo capillary lumens (4.3-5.8 um).",
+   "Large vessels stay in the NFL/GCL and never below the IPL-INL boundary; arteries anterior to neighbouring veins; at crossings the artery on top in about 82% and the vein narrowed by 16-22% with a circular lumen. Vessel bulge and lumen-centre depth are unmeasured: state them as assumptions or measure them on public OCT B-scans before fixing parameters.",
+   "Flow solution: use the in vivo viscosity law and the phase-separation law, and fix flow rather than pressure (33-44 uL/min per eye, about 0.034-0.045 uL/min per mm2 supplied, which converts the model's flow unit). Check the result against capillary red-cell velocity 1.2-1.5 mm/s (0.3-4; spread between capillaries about 40%), flux 50-70 cells/s, 11.5 mm/s in a 65 um arteriole, flow ~ D^2.8 in large vessels, arteriovenous passage 1.4-2.5 s. A capillary velocity ten times too low (as in the compartment model with 188,000 parallel capillaries) signals too many parallel paths.",
+   "OCTA signal: at clinical inter-scan times decorrelation saturates near 0.2-0.3 mm/s, so every normally perfused capillary is saturated in systole and diastole; brightness should not scale with speed. Flow is needed for labels (direction, velocity, artery or vein side) and to drop stalled or near-stalled segments such as plasma-gap anastomoses near the FAZ; pulsatility (index 0.9) hardly changes a single en face image.",
+   "Labels the anatomy supports for pre-training: plexus from depth relative to boundaries; artery or vein from tree membership, with DCP vortex centres as venous feet (the rule that gives human graders 94.7% accuracy) and a capillary-free zone along arteries in the SVP; inter-plexus connectors as their own class, since they show as dots or 20 um blobs in the gap slabs and are confounded with projection tails.",
+   "Validate at image level by re-running published pipelines on simulated volumes rather than matching absolute device densities: depth-resolved capillary density with three peaks and the separations against eccentricity (Campbell, Hirano, Lavia), share of eyes with three peaks, slab density ratios against eccentricity (Lavia Table 1), and the shortest artery-to-vein path passing the deep complex (Cabral 2020).",
+   "Three quantities that drive realism are unmeasured in the literature opened here and could be measured cheaply on public OCT/OCTA data before parameters are frozen: depth and bulge of large vessels with crossing displacement, the size distribution of deep-plexus vortex units, and layer thickness within 1 mm of the foveal centre."
+  ]
+ },
+ "plexuses|verify": {
+  "verified_path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/research/plexuses_verified.md",
+  "checked": 70,
+  "confirmed": 59,
+  "corrected": [
+   {
+    "claim": "Depth structure of the radial peripapillary capillary bed (macaque), used for the model's stacking of RPCs",
+    "was": "capillaries about 20 um apart in depth and not layered",
+    "now": "The paper says 'The transverse separation of RPC vessels in ex-vivo measures was approximately 20 um' (sideways, not in depth). It gives no spacing in depth and does not say 'not layered'; RPCs fill the NFL except its innermost 10 to 20 um; the in vivo thicknesses (104, 78 um) have a depth sampling step of about 26 um. The bed thicknesses themselves (104 to 140 um at the disc, 78 to 82 um at 5 mm) are confirmed.",
+    "source": "Scoles 2009 BMC Ophthalmol, Results and Methods, full text read directly [DOI](https://doi.org/10.1186/1471-2415-9-9)"
+   },
+   {
+    "claim": "Orientation of the FAZ long axis (target row 26, design point 6)",
+    "was": "near uniform; mean -7 deg, SD 36 deg",
+    "now": "Broad but centred near horizontal: mean -7.0, median -5.8, SD 36.5, IQR 47.6 deg, range -88 to 85. A uniform angle over 180 deg would have SD 52 and IQR 90 deg (my arithmetic). 60.6% of eyes lie more than 15 deg from both axes against 67% for a uniform angle.",
+    "source": "Linderman 2018 TVST Table 1 (read as image) and Fig 5 legend [DOI](https://doi.org/10.1167/tvst.7.5.20)"
+   },
+   {
+    "claim": "n behind the histological area fractions at 2 mm nasal of the fovea (target row 8)",
+    "was": "17 donor eyes",
+    "now": "11 specimens (the perfusion-labelled eyes of Table 2; the four means equal the means of those 11 rows). 17 eyes of 14 donors is the whole study, 6 eyes were used for cell markers. Values 17.37, 22.32, 19.56, 17.95% (SE 0.99), diameters and loop areas are confirmed. Capillaries are defined there as vessels without smooth muscle below 10 um. The '0.64 mm field' is not stated in this manuscript.",
+    "source": "Chan 2012 IOVS, accepted manuscript downloaded again, Results, Tables 1 and 2 [DOI](https://doi.org/10.1167/iovs.12-10265)"
+   },
+   {
+    "claim": "Between-subject spread of the periarteriolar capillary-free zone (target row 30, section G)",
+    "was": "between-eye CV 0.38",
+    "now": "The paper prints CV 0.376, which equals 25.3 / 67.2, the spread over all 1000 sample points. Subject means spread by 11.9 to 14.8 um (Table), a CV near 0.2 (my arithmetic). 67.2 +- 25.3 um and 42.7 +- 14.4 um are confirmed. The same arterioles measure about 100 um on OCTA but 53 to 69 um (lumen) on AOSLO.",
+    "source": "Arthur 2019 IOVS, Results and Table, full text read directly [DOI](https://doi.org/10.1167/iovs.18-25294)"
+   },
+   {
+    "claim": "Fall of device vessel density with age (target row 46)",
+    "was": "-0.06 to -0.09 percentage points per year in all three plexuses",
+    "now": "-0.064 (SVP), -0.055 (ICP), -0.076 (DCP) per year; -0.086 belongs to the two-slab deep complex (ICP and DCP together). The densities 47.8 / 45.4 / 31.6% and their SDs are confirmed.",
+    "source": "Lavia 2019 Retina, Results [DOI](https://doi.org/10.1097/IAE.0000000000002413)"
+   },
+   {
+    "claim": "Share of venous outflow through a superficial venule alone, in vivo (target row 36)",
+    "was": "34% (type 1A, Cabral 2022)",
+    "now": "32%: the text prints 34%, the legend of Fig 2 prints 32%, and only 32 fits the paper's own totals (type 1 75%, four main types 96%, all 100%). The histological 34.2% of An 2020 and all other pattern shares are confirmed.",
+    "source": "Cabral 2022 TVST, Results and Fig 2 legend [DOI](https://doi.org/10.1167/tvst.11.6.2); An 2020 IOVS [DOI](https://doi.org/10.1167/iovs.61.10.3)"
+   },
+   {
+    "claim": "Capillary length per area near the FAZ in healthy eyes (target row 10, key numbers)",
+    "was": "30 to 34 mm-1 within 45 to 300 um of the FAZ edge, from Tam 2010 (7 subjects) and Mo 2016 (15 subjects)",
+    "now": "Mo 2016's 31.5 / 32.3 / 34.4 mm-1 are copied correctly but come from 4 healthy and 11 vasculopathic subjects. Healthy eyes: 30.3 to 34.0 mm-1 in a 0.15 deg band at the edge chosen because it holds one layer (Tam 2010, n 7, read directly); 38.0 +- 4.0 and 36.4 +- 4.0 mm-1 out to 500 and 750 um (Popovic 2011, n 5, abstract); 35 mm-1 at 300 to 400 um and 46 mm-1 at 400 to 800 um from the centre, 42.0 +- 4.2 over 300 to 800 um (Pinhas 2014, n 16, read directly).",
+    "source": "Mo 2016 [DOI](https://doi.org/10.1167/iovs.15-18932); Tam 2010 [DOI](https://doi.org/10.1167/iovs.09-4483); Popovic 2011 [DOI](https://doi.org/10.1167/iovs.10-6054); Pinhas 2014 [DOI](https://doi.org/10.1167/iovs.14-15136)"
+   },
+   {
+    "claim": "Lumen of living capillaries (target row 5, headline, design point 5)",
+    "was": "4 to 5 um (4.33, 5.04, 5.1), sure: high; model value about 5 um, SD 1 um",
+    "now": "4.3 to 7.3 um by adaptive optics depending on instrument and selection. The three low values are confirmed but come from one laboratory's instrument (two studies with selection) and from Wang 2011, whose own blur-corrected mean is 4.6 um and in which 3 of 7 subjects were chosen for having no FAZ. Other groups: 6.0 +- 1.5 um (AOSLO), 7.31 +- 1.59 um (8 healthy control eyes). A central value of 5 to 6 um with SD 1 to 1.5 um covers the studies; sure: medium. The stated gap to histology (6.9 to 8.6 um) is not established.",
+    "source": "Wang 2011 abstract [DOI](https://doi.org/10.1167/iovs.10-6424); Sobczak 2025 [DOI](https://doi.org/10.1364/BOE.544772); Warner 2020 [DOI](https://doi.org/10.1038/s41598-020-73032-0); Lombardo 2013 abstract [DOI](https://doi.org/10.1097/IAE.0b013e3182899326); Neriyanuri 2023 [DOI](https://doi.org/10.1167/iovs.64.10.15); Bedggood 2024 [DOI](https://doi.org/10.1364/BOE.511093)"
+   },
+   {
+    "claim": "Spacing of the collecting venules of the deep plexus (sections B5 and E, design points 3 and 4)",
+    "was": "about 0.3 mm apart, derived from about 10 outflow pathways per mm2",
+    "now": "About 10 per mm2 counts every venule entering a vein; a third drain the superficial plexus alone. Pathways that carry deep-plexus blood are 39% of 11 (An 2020) and 35% of 10 (Cabral 2022): 4.3 and 3.5 per mm2, about 0.5 mm apart if each holds one vortex (my arithmetic), in line with the pig value of 0.3 to 0.6 mm. The counts 11, 9 +- 3 and 10 +- 3 per mm2 are confirmed.",
+    "source": "An 2020 IOVS Results [DOI](https://doi.org/10.1167/iovs.61.10.3); Cabral 2022 TVST Results [DOI](https://doi.org/10.1167/tvst.11.6.2)"
+   },
+   {
+    "claim": "Sex difference of FAZ area",
+    "was": "women larger by about 0.05 to 0.12 mm2",
+    "now": "0.04 to 0.06 mm2 where images are scaled or the sample is a population: 0.049 (Linderman 2017), 0.057 (Lavia 2019), 0.051 (Heidarzadeh 2024), 0.04 with 95% CI 0.03 to 0.06 (Welzel 2026, n 1004). The 0.116 of Shiihara 2018 is from images not scaled for axial length, in which area also falls with axial length (r = -0.395).",
+    "source": "Linderman 2017 Table 2 [DOI](https://doi.org/10.1167/tvst.6.3.16); Shiihara 2018 [DOI](https://doi.org/10.1038/s41598-018-28530-7); Welzel 2026 [DOI](https://doi.org/10.1167/tvst.15.10.39); Heidarzadeh 2024 [DOI](https://doi.org/10.1038/s41433-024-03320-w)"
+   },
+   {
+    "claim": "FAZ area and axial length",
+    "was": "after scaling, area does not depend on axial length",
+    "now": "True in three small samples (116, 42, 32 subjects). In 1004 adults a weak inverse relation remains after correction for magnification: -0.01 mm2 per mm (95% CI -0.02 to -0.004, P = 0.002); a second population study (1184 eyes) also reports larger FAZ in shorter eyes. No relation to age from 45 to 84 years in the same 1004 adults.",
+    "source": "Welzel 2026 TVST, Results [DOI](https://doi.org/10.1167/tvst.15.10.39); Teo 2022 Ophthalmol Retina, abstract [DOI](https://doi.org/10.1016/j.oret.2022.05.010)"
+   }
+  ],
+  "not_in_source": [
+   "Scoles 2009: 'about 20 um apart in depth' and 'not layered' are not in the paper (it gives a transverse separation of about 20 um) [DOI](https://doi.org/10.1186/1471-2415-9-9)",
+   "Chan 2012: the 0.64 mm field size used in the report's 'on the graph' recipe is not stated in the manuscript; it comes from sister papers (An 2020, Yu 2015), and Pinhas 2014 describes Chan's field as 500 x 500 um [DOI](https://doi.org/10.1167/iovs.12-10265)",
+   "Lavia 2020: ICP 115 um and DCP 157 um below the ILM at 1 mm are the report's sums (67 + 48 + 42), not printed values; the same paper gives the SVP to DCP distance at 1 mm as 'about 100 um', and its nasal ICP limit ('below 2% from 10 mm') disagrees with its own Table 1 (3.9 +- 1.8% at 10 mm nasal) [DOI](https://doi.org/10.1038/s41598-020-58359-y)",
+   "Arthur 2019: 0.38 is printed as a CV but is not a between-subject CV (see corrections) [DOI](https://doi.org/10.1167/iovs.18-25294)",
+   "Hirano 2018: no millimetre value is given for 22.5 deg; the report's 6.5 mm rests on its own 0.291 mm per degree, while Lavia 2020 calls the same angle about 7.5 mm. The 'roughly 25 um' itself is in the Discussion and confirmed [DOI](https://doi.org/10.1038/s41598-018-27536-5)"
+  ],
+  "not_accessible": [
+   "Wang 2011 (body) [DOI](https://doi.org/10.1167/iovs.10-6424) and Dubis 2012 (body) [DOI](https://doi.org/10.1167/iovs.11-8488): Europe PMC full-text service (error 500), NCBI efetch (front matter only), PubMed full-text tool (abstract only), PubMed Central page by direct request (browser check, three and two attempts). Read as abstracts and as quotations returned by a page-reading tool; both agree with the report.",
+   "IOVS papers without a PubMed Central copy, abstracts only (publisher site returns a script stub; Europe PMC lists them as not open): Mase 2016 [DOI](https://doi.org/10.1167/iovs.15-18877), Garrity 2017 [DOI](https://doi.org/10.1167/iovs.17-22036), Iafe 2016 [DOI](https://doi.org/10.1167/iovs.16-20045), Coscas 2016 [DOI](https://doi.org/10.1167/iovs.15-18793), Yu 2010 [DOI](https://doi.org/10.1167/iovs.10-5415), Yu 2018 [DOI](https://doi.org/10.1167/iovs.17-22542), Chandrasekera 2018 [DOI](https://doi.org/10.1167/iovs.18-24105), Muraoka 2018 [DOI](https://doi.org/10.1167/iovs.18-25301), Fouquet 2017 [DOI](https://doi.org/10.1167/iovs.17-22097), Mammo 2015 [DOI](https://doi.org/10.1167/iovs.15-16773), Tan 2015 [DOI](https://doi.org/10.1167/iovs.14-15879). Every number the report quotes from their abstracts matches. Target rows 13, 14, 16, 38 and 39 therefore rest on abstracts.",
+   "Henkind 1967 [DOI](https://doi.org/10.1136/bjo.51.2.115) and the body of Snodderly 1992 [DOI](https://doi.org/10.1523/JNEUROSCI.12-04-01169.1992): scanned articles; PubMed Central PDF (browser check), publisher PDFs (none returned or error 403), Europe PMC render (error 403).",
+   "Also abstract only: An 2018 [DOI](https://doi.org/10.1016/j.exer.2018.02.006), Yu 2014 [DOI](https://doi.org/10.1016/j.exer.2014.10.020), Bonnin 2015 [DOI](https://doi.org/10.1097/IAE.0000000000000839), Liu 2020 [DOI](https://doi.org/10.1007/s10384-020-00719-2), Magrath 2017 [DOI](https://doi.org/10.1097/IAE.0000000000001458), Shahlaee 2016 [DOI](https://doi.org/10.1016/j.ajo.2015.09.026), Sampson 2017 [DOI](https://doi.org/10.1167/iovs.17-21551), Weinhaus 1995 [DOI](https://doi.org/10.1016/s0014-4835(95)80053-0): quoted numbers match.",
+   "Not opened (low weight for the targets): Chan 2015, Krawitz 2017, McLeod 2010, Tam 2011."
+  ],
+  "contrary_or_missed": [
+   "Jia 2017 IOVS (full text; the two-dimensional map of radial peripapillary capillaries the report says could not be found): 10 healthy eyes, 8 x 8 mm montage on the disc. Bed density follows NFL thickness (R2 0.85): absent below 17.9 um of NFL, ceiling 84% of pixels, 19% apparent area density per 9 um layer at instrument resolution, half the ceiling at 48 um; dense bed to about 5.0 and 5.5 mm from the disc centre along the superotemporal and inferotemporal bundles. A rule a simulation can apply to its own NFL thickness model. [DOI](https://doi.org/10.1167/iovs.17-22593)",
+   "Pinhas 2014 IOVS (full text) and Popovic 2011 IOVS (abstract): capillary length per area in healthy foveas rises outward (about 32 mm-1 at the edge band, 35 at 300 to 400 um, about 46 at 400 to 800 um); between-eye CV 0.10 (16 eyes) and 0.11 (5 eyes), half of the 0.2 the report proposes from donor fields; men 45.0, women 40.0 mm-1. [DOI](https://doi.org/10.1167/iovs.14-15136) [DOI](https://doi.org/10.1167/iovs.10-6054)",
+   "Welzel 2026 TVST (full text, Gutenberg Health Study, 1004 adults of 45 to 84 y): FAZ of the total retina 0.27 +- 0.12 mm2, 5th to 95th percentile 0.08 to 0.47; women +0.04; weak inverse relation to axial length after magnification correction; no relation to age. Teo 2022 (abstract, 1184 eyes, over 50 y): 0.32 +- 0.11 mm2. Coscas 2016 (abstract) finds a smaller FAZ at 60 and over, not mentioned in the report. [DOI](https://doi.org/10.1167/tvst.15.10.39) [DOI](https://doi.org/10.1016/j.oret.2022.05.010) [DOI](https://doi.org/10.1167/iovs.15-18793)",
+   "Torres-Villaros 2026 TVST (full text): second sample of 10 healthy eyes with the slabs of Lavia 2020 on a faster PLEX Elite: SVP 38.2 / 24.4 / 20.6%, ICP 27.8 / 13.7 / 4.1%, DCP 30.6 / 22.4 / 22.7% at 1 to 3 / 4 to 6 / 7 to 9 mm temporal. Same shape (ICP nearly gone by 7 to 9 mm, DCP flat beyond about 6 mm), levels 5 to 12 points higher: calibrate the image model on ratios along the meridian, not on the levels of Lavia 2020 Table 1. [DOI](https://doi.org/10.1167/tvst.15.10.19)",
+   "Living capillary lumen above 5 um: Sobczak 2025 (AOSLO, 6.0 +- 1.5 um; arterioles 14.4 +- 4.8 um), Warner 2020 (AOSLO, selected capillaries 6.01 to 9.17 um), Lombardo 2013 (8 healthy control eyes, 7.31 +- 1.59 um). [DOI](https://doi.org/10.1364/BOE.544772) [DOI](https://doi.org/10.1038/s41598-020-73032-0) [DOI](https://doi.org/10.1097/IAE.0b013e3182899326)",
+   "Tang 2021 TVST (full text, 35 healthy eyes, 12 x 12 mm swept-source OCTA): capillary-free zone area over artery area 0.83 +- 0.16 beside first-order arteries (94 um) and 1.14 +- 0.29 beside second-order ones (62 um), about 39 and 36 um per side (my arithmetic) against 67 um edge-to-capillary-centre in Arthur 2019; no dependence on calibre in either. [DOI](https://doi.org/10.1167/tvst.10.2.9)",
+   "Hormel 2021 Prog Retin Eye Res (review of the projection-resolved OCTA group, section 6 read): keeps the reading that ICP and DCP merge where the INL is thin (against Lavia 2020); gives the slab limit between the superficial plexus and the ICP as 67% of GCL + IPL thickness below the NFL/GCL border; states that the plexuses form one ring at the fovea and that a superficial or deep FAZ is not anatomically meaningful (against building on Bonnin 2024's larger deep FAZ, n 10); argues that the network is neither strictly serial nor parallel. [DOI](https://doi.org/10.1016/j.preteyeres.2020.100878)",
+   "The report's design statement that the flow path is 'mainly serial' is not what its own tracing sources say: a third of venous pathways drain the superficial plexus alone, Cabral 2022 concludes a parallel circuit for SVC and ICP with the DCP in series, and Cabral 2020's 126 paths are geometric shortest paths whose authors say this does not mean an absence of superficial connections. [DOI](https://doi.org/10.1167/tvst.11.6.2) [DOI](https://doi.org/10.1167/iovs.61.6.44)",
+   "Merge or end of the ICP: stated axial resolutions (20 um for Campbell 2017's flow signal, 6.3 um in Lavia 2020, 7 um in Hirano 2018) against a 24 to 30 um gap at 6 to 7 mm explain the disagreement; two samples now show the slab emptying, so 'ends' is better supported (my inference). The conflict with An 2021 is weaker than the report states: its 6 and 9 mm are from the disc centre in eight directions, and it says for which beds densities were calculated, not how many exist. [DOI](https://doi.org/10.1038/srep42201) [DOI](https://doi.org/10.1038/s41598-020-58359-y) [DOI](https://doi.org/10.1038/s41598-018-27536-5) [DOI](https://doi.org/10.1167/tvst.10.2.6)",
+   "Xu 2019 AJO (abstract): graders identify veins with 94.7% accuracy from deep-plexus vortices, 75.4% from the capillary-free zone alone: a test of a rendered deep slab that needs no number for vortex size. Spaide and Curcio 2017 (abstract): default superficial slabs of three instruments contain deep-plexus vessels in the central macula. [DOI](https://doi.org/10.1016/j.ajo.2019.06.009) [DOI](https://doi.org/10.1001/jamaophthalmol.2016.5327)",
+   "Conclusions the numbers do not support: an eye-level density factor with CV 0.2 that 'should come out as 0.06 to 0.14 if the instrument saturates' (0.2 is an upper bound from one small field per eye; in vivo it is 0.10); fellow eyes 'hardly share' FAZ shape (28 to 32% of the variance of the shape measures is residual outline noise, Linderman 2018 Table 2) [DOI](https://doi.org/10.1167/tvst.7.5.20); the 'share of eyes with three beds' is a detection rate of a peak finder, not anatomy."
+  ],
+  "still_uncertain": [
+   "Size, number and regularity of deep-plexus vortices in humans: not measured. Indirect estimate 3.5 to 4.3 deep-draining pathways per mm2 (about 0.5 mm). Matters much for how a deep slab looks; test by blind comparison and by the vein-identification rule. A web search found no source that quantifies vortices; it returned only vessel-density papers, for example [Lavia 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6358199), [SCP/DCP density ratio in healthy eyes](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9733217/), [Beichen eye study](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11264911/), [PMC8575995](https://pmc.ncbi.nlm.nih.gov/articles/PMC8575995), [PMC5991480](https://pmc.ncbi.nlm.nih.gov/articles/PMC5991480), [healthy myopic children](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9253463/), [Sci Rep 2021](https://link.springer.com/10.1038/s41598-021-01380-6).",
+   "Anatomical capillary density of each bed away from two histology fields (2 mm nasal of the fovea, n 11; 3 mm above the disc, n 12). Matters most of all: it sets mesh size everywhere. Usable anchors: about 21 to 27 mm of capillary per mm2 per network at 2 mm nasal (area fraction over diameter), the in vivo foveal profile of length density, and device profiles for the fall outward.",
+   "True lumen of living capillaries, 4.3 to 7.3 um by method. Matters little for the image (instruments draw capillaries 11 um or wider), more for any flow or signal model: carry it as a parameter with a range.",
+   "Depth structure of the radial peripapillary bed: no spacing in depth measured in humans or macaques. Medium weight; the density-against-NFL-thickness curve of Jia 2017 constrains the projected result.",
+   "Capillary-free zone: 36 to 67 um per side on OCTA depending on definition, 30 to 50 um in histology as an estimate from pictures without measurements listed, no dependence on calibre between about 60 and 130 um, nothing measured beside smaller arterioles. Medium weight: visible in every superficial slab.",
+   "Nasal limit of the intermediate plexus (between 9 mm and beyond 10 mm; the source is inconsistent) and whether it ends or merges. Small weight inside a 6 x 6 mm macular scan, decisive for widefield images.",
+   "Between-eye spread of capillary density: 0.10 in vivo (length), at most 0.2 in donor fields, 0.06 to 0.14 device. Sets how different the eyes of a dataset look; 0.1 is the better supported value.",
+   "Layers at the FAZ edge and a larger deep FAZ rest on one study of 10 eyes; define the ground-truth FAZ on all beds projected.",
+   "Mesh topology per bed (sides per loop, junction degree, branching angles, segment length distribution): not found by the report and not found here; only loop area and length density constrain it.",
+   "Absolute device densities differ by 5 to 12 points between two samples of one laboratory with the same slabs; levels depend on instrument speed and software version.",
+   "Numbers not seen directly: bodies of Wang 2011 and Dubis 2012 (page-reading tool only) and the eleven IOVS papers available as abstracts."
+  ],
+  "verdict": "Based on articles retrieved from PubMed and PubMed Central in this session (DOI links in the lists above and in section 7 of the written check). The report copies its numbers accurately: of 70 claims compared with their sources (all 46 target rows and 24 further numbers), 59 are confirmed as stated and 11 need a correction or qualification; none is grossly wrong in value. Four of the six sources the report had read only through a page-reading tool were opened directly here (Tam 2010, Chui 2014, Rosen 2019, Heidarzadeh 2024) and every number from them holds. The faults are of interpretation and coverage: two misreadings (macaque RPC spacing is sideways, not in depth; FAZ orientation is not uniform), three wrong attributions of n or spread (Chan 2012 n 11 not 17; Arthur 2019 CV 0.38 is over sample points; Lavia 2019 age slope), one value the source prints two ways (Cabral 2022 32% not 34%), one healthy target taken from a mostly diseased cohort (Mo 2016 capillary length density), one derived number that does not follow (deep collecting venules about 0.5 mm apart, not 0.3 mm), and three statements contradicted by other or larger studies (living capillary lumen is 4.3 to 7.3 um by method, not securely 4 to 5 um; FAZ sex difference is about 0.05 mm2; a weak relation of FAZ area to axial length remains after scaling). Ten missed sources add or change targets, above all Jia 2017 (a threshold rule and map for radial peripapillary capillaries from NFL thickness), Pinhas 2014 and Popovic 2011 (capillary length per area in healthy foveas and its between-eye CV of 0.10), Welzel 2026 and Teo 2022 (FAZ in populations), Torres-Villaros 2026 (device density against eccentricity replicated in shape but not in level) and Tang 2021 (capillary-free zone). The corrected table of targets (53 rows, 7 of them new), the corrections with before and after, the contrary evidence and the remaining uncertainties with their weight for a simulation are in /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/research/plexuses_verified.md. Fourteen sources and 35 searches were appended to /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/research/plexuses.sources.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/research/plexuses.searches.json (both valid JSON, earlier entries unchanged); the copies fetched for the check are under /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/research/work_verify_plexuses/."
+ },
+ "depth_flow|verify": {
+  "verified_path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/research/depth_flow_verified.md",
+  "checked": 36,
+  "confirmed": 24,
+  "corrected": [
+   {
+    "claim": "Density of deep-plexus collecting (vortex) venules and their spacing",
+    "was": "9.1 per mm2 (118 venules in 12.9 mm2), one vortex per 0.11 mm2, spacing about 0.33 mm",
+    "now": "3 to 9 per mm2, spacing 0.33-0.55 mm. The histology count is confirmed (219/181/118 of 518 v3 venules), but the area of 12.9 mm2 is an assumption (the papers describe both 0.635 mm fields and 10x stacks of 1.27 mm). In vivo tracing: 35% (13+21+1) of 10 outflow pathways per mm2 carry a DCP draining venule = 3.5 per mm2, and only 146 inter-plexus connections of any kind were found in the deep complex of about 46 mm2 [derived]. Use the OCT figure for the image; measure on real DCP slabs.",
+    "source": "An 2020 Results (PMC7443114, https://doi.org/10.1167/iovs.61.10.3); An 2022 Table 3 (https://doi.org/10.1167/iovs.63.5.8); Cabral 2022 Results and Fig. 2 (https://doi.org/10.1167/tvst.11.6.2)"
+   },
+   {
+    "claim": "Which vessel lies on top at an artery-vein crossing",
+    "was": "artery on top in 82.4% (140 of 170 healthy crossings)",
+    "now": "about 70% over the fundus and dependent on quadrant: 426 of 606 [derived sum], temporal 337/457 = 74%, nasal 89/149 = 60%, superotemporal 78%, inferotemporal 70%; 62%, 61%, 54% and 67-74% in the control crossings of two case-control series. 82.4% is confirmed in Tomita's Table 2 but applies to the crossing nearest the disc (one superior, one inferior per eye, hospital sample, 17 of 54 control eyes hypertensive).",
+    "source": "Feist 1992 abstract (https://doi.org/10.1016/s0002-9394(14)74791-9); Zhao 1993 abstract (https://doi.org/10.1016/s0161-6420(93)31633-7); Du 1994 abstract (PMID 7805535); Tomita 2023 Table 2 and Methods (https://doi.org/10.1167/iovs.64.14.22)"
+   },
+   {
+    "claim": "Capillary haematocrit by image analysis",
+    "was": "tube haematocrit 0.41 +- 0.08, in conflict with 0.24-0.32 from cell counts",
+    "now": "0.41 (and 0.46-0.48 in two later papers) is the fraction of capillary LENGTH occupied by cells ('a ratio of the length of cells occupying a vessel to the length of vessel analyzed'); the volume (tube) haematocrit is about 0.25-0.32 [derived: 66 cells/s x 75 fL = 4.95 pL/s of a blood flow of 19.9 pL/s]. No conflict.",
+    "source": "Neriyanuri 2023 IOVS Methods and Table (https://doi.org/10.1167/iovs.64.10.15); Ding 2025 Methods and Table 1 (https://doi.org/10.1167/iovs.66.14.65); Ding 2026 Table (https://doi.org/10.1167/iovs.67.13.2)"
+   },
+   {
+    "claim": "Capillary lumen to use for the flow solution",
+    "was": "in vivo lumen 4.3-5.8 um against 6.9 um in histology; 'use the in vivo values for flow' together with the in vivo viscosity law",
+    "now": "The in vivo values (4.33, 4.55, 4.60, 5.04, 5.8 um; all confirmed) are widths of the red-cell column without the cell-free layer; perfusion-fixed histology gives 6.9, 7.6 and 8.25-8.30 um. With the in vivo viscosity law (my implementation reproduces the 10.01 cP at 6 um of Arciero's Table 2), plasma 1 cP and a bulk speed of 1.0 mm/s, one 230 um capillary segment needs 28-47 mmHg at 4.3 um, 17-28 at 5.0 um, 6-10 at 6.9 um, 3-6 at 8.3 um [derived], against about 25 mmHg for the whole retinal circuit in the one model opened. The three recommendations cannot be combined: use an anatomical lumen of about 7-8 um for hydraulics or calibrate resistance, and test the capillary pressure drop.",
+    "source": "Ding 2025 Limitations (https://doi.org/10.1167/iovs.66.14.65); Chan 2012 full text (https://doi.org/10.1167/iovs.12-10265); Tan 2012 full text (https://doi.org/10.1167/iovs.12-10017); An 2021 (https://doi.org/10.1167/tvst.10.2.6); Secomb & Pries 2013 Eqs 5-7 (https://doi.org/10.1016/j.crhy.2013.04.002); Arciero 2013 Table 2 (https://doi.org/10.1167/iovs.12-11543)"
+   },
+   {
+    "claim": "Red-cell partition law: 'untested in the retina', standard coefficients",
+    "was": "rat-mesentery law with A = -13.29, B = 6.98, X0 = 0.964, never tested in retina",
+    "now": "Tested in 60 capillary junctions of 6 healthy human retinas: the rat law explains 73% of the variance and is significantly worse than a refit; human refit logit FQ_r = 0.088 (D1^2/D2^2 - 1)/(D1^2/D2^2 + 1) + 1.47 logit FQ_b (R2 0.80), or FQ_r = 1.34 FQ_b - 0.17; no plasma-only branch observed for FQ_b 0.14-0.86. The report's own source re-estimates the coefficients as -10.11, 5.89 and X0 = 0.09 ('deviate significantly from the standard value of 0.964'), which lowers the cell-free threshold about tenfold. The formulas themselves are confirmed.",
+    "source": "Ding 2025 Eqs 9-10, Figs 5 and 8 (https://doi.org/10.1167/iovs.66.14.65); Rasmussen 2018 Results (https://doi.org/10.1111/micc.12445)"
+   },
+   {
+    "claim": "OCTA signal is saturated in every normally perfused capillary, so brightness should not scale with speed",
+    "was": "threshold: saturation at 0.2 mm/s (0.3 at 1050 nm) for 2 ms; all capillaries saturated at every cardiac phase",
+    "now": "Phantom numbers confirmed (Eq. 7, Table 2), but the same paper says this 'does not entirely agree with the clinical retinal angiograms that we have observed, where there is a gradation of flow signals at the smallest retinal vessels' (threshold = 85% of the asymptote; tube much wider than the beam). Human in vivo law: signal = beta (1 - exp(-alpha tau)), alpha about 2 per ms in SVP+ICP capillaries, DCP 0.7 of that, CV 0.16-0.19 per capillary; above 99% of saturation at 3 ms for the average capillary, about half the signal for one ten times slower at 4 ms [derived].",
+    "source": "Tokayer 2013 Section 5.4 (https://doi.org/10.1364/BOE.4.001909); Hwang 2023 Sections 3.1, 3.4, 4.4 (https://doi.org/10.1364/BOE.488103)"
+   },
+   {
+    "claim": "Nerve-fibre-layer plexus: number of stacked capillaries against NFL thickness",
+    "was": "one, two, three stacked capillaries at NFL 40, 80, 120 um, given as anatomy ('one capillary layer per 40 um')",
+    "now": "Device quantity: the formula d/CDmax x NFLT/9 uses the apparent density of 19% at 15 um resolution. With the paper's resolution-corrected 11.2% it gives one, two, three at about 68, 135, 203 um [derived]. Threshold 17.9 um, 11.2%, ceiling 84% and the 5.0-5.5 mm extent are confirmed.",
+    "source": "Jia 2017 Discussion (https://doi.org/10.1167/iovs.17-22593)"
+   },
+   {
+    "claim": "Total retinal blood flow and its nasal share",
+    "was": "33-44 uL/min; nasal 15.2 +- 3.3 uL/min arterial",
+    "now": "33-49 uL/min over 12 studies, 49.3 +- 10.1 in the largest (266 eyes), most Doppler OCT series 44-49. Nasal arterial flow is 12.5 +- 2.4: the four subjects printed are 15.3, 9.7, 11.4, 13.7 and 23.2 + 12.5 gives the printed total of 35.7 (misprint in the paper's table).",
+    "source": "Doblhoff-Dier 2014 Table 2 (https://doi.org/10.1364/BOE.5.000630); Srinivas 2015 abstract (https://doi.org/10.1167/iovs.14-15038); Srinivas 2017 (https://doi.org/10.1097/iae.0000000000001479); Pechauer 2018 (https://doi.org/10.1136/bjophthalmol-2016-310042); Rahimi 2021 (https://doi.org/10.1167/tvst.10.12.20)"
+   },
+   {
+    "claim": "Apparent diameter of inter-plexus connectors on OCT",
+    "was": "20.5 +- 2.5 um for 146 vessels, includes optical blur, against 8-19 um in histology",
+    "now": "146 connections were identified; 'only the larger of these with a diameter of 20.5 +- 2.5 um were amenable to detailed measurements', and all of those were draining venules of DCP vortices. No n for the diameter. It agrees with the v3 venule of histology (18.8 +- 4.0 um) and is not evidence of blur.",
+    "source": "Cabral 2022, 'DVC Connecting Vessels Analysis' (https://doi.org/10.1167/tvst.11.6.2)"
+   },
+   {
+    "claim": "Outflow subtypes by OCT",
+    "was": "through superficial venules 74-75% with subtypes 34%, 30%, 13%",
+    "now": "32%, 30%, 13% (Fig. 2 legend; sum 75%). The 34% of the Results text makes the subtypes sum to 77%.",
+    "source": "Cabral 2022 Results and Fig. 2 legend (https://doi.org/10.1167/tvst.11.6.2)"
+   },
+   {
+    "claim": "Main vessels add 100-150 um to the peripapillary NFL; 13% of the NFL",
+    "was": "stated as a property of healthy eyes",
+    "now": "100-150 um was read in the hemifields of patients with advanced glaucoma; 13% is a rough estimate from eight vessels of 150 um in a 100 um NFL. Healthy eyes: main temporal artery 136 um and vein 151 um at 0.48 mm from the disc border on OCT.",
+    "source": "Hood 2008 Abstract and Discussion (https://doi.org/10.1097/IJG.0b013e3181629a02); Goldenberg 2013 abstract (https://doi.org/10.1097/iae.0b013e31829477f2)"
+   },
+   {
+    "claim": "Rat: about 70% of the blood passes the superficial capillaries first",
+    "was": "an estimate of Kornfield & Newman from rat",
+    "now": "Their sentence cites the mouse morphology of Paques 2003 ('approximately 70% of the capillary connections directing the flow from the arterioles into the deep layer'): a count of connections in mouse, not a flow measurement in rat. The rat flux values (61.0 / 42.2 / 39.4 cells/s) are confirmed.",
+    "source": "Kornfield & Newman 2014 Results (https://doi.org/10.1523/JNEUROSCI.1971-14.2014); Paques 2003 abstract (https://doi.org/10.1167/iovs.02-0738)"
+   },
+   {
+    "claim": "Histology: three plexuses at 3 mm, two at 6 mm, one at 9 mm, listed among the disagreements about where the ICP ends",
+    "was": "treated as counts at eccentricities",
+    "now": "The distances are from the disc centre in eight directions and the paper gives no counts by direction. With the disc about 4-4.5 mm nasal of the fovea, 6 mm and 9 mm from the disc are 7-10.5 and 10-13.5 mm from the fovea outside the temporal direction [derived], which agrees with the in vivo limit of the ICP; on the temporal side the rings lie 1.5-2 and 4.5-5 mm from the fovea, where the counts cannot hold. Not usable as a count at an eccentricity.",
+    "source": "An 2021 Methods and Results (https://doi.org/10.1167/tvst.10.2.6); Lavia 2020 Table 1 (https://doi.org/10.1038/s41598-020-58359-y)"
+   },
+   {
+    "claim": "NFL profile falling 33-54 um per mm from the disc (design implication)",
+    "was": "linear slope used as the profile of the layer model",
+    "now": "Slopes confirmed (Table 2) but they hold only for the linear part, about 1.7-2.5 mm from the disc centre (data end at 2.4-2.8 mm). A straight line from the values at 1.7 mm reaches zero at 3.2-5.5 mm [derived], against an NFL above 48 um at 5-5.5 mm along the arcades and 47 um in the nasal outer ring of the macula. Use a profile that flattens.",
+    "source": "Gabriele 2007 Tables 1-2 (https://doi.org/10.1167/iovs.06-1416); Jia 2017 (https://doi.org/10.1167/iovs.17-22593); Najeeb 2022 Table 2 (https://doi.org/10.4103/ijo.IJO_81_22)"
+   }
+  ],
+  "not_in_source": [
+   "'11 inflow pathways per mm2' (An 2020): the paper prints 'On average, 11 outflow pathways were identified per 1 mm2 of retina' in both the inflow and the outflow paragraph; an inflow density is only implied (150 a3 arterioles in 12.9 mm2 = 11.6). https://doi.org/10.1167/iovs.61.10.3",
+   "'146 vessels' as the n of the 20.5 +- 2.5 um connector diameter (Cabral 2022): 146 is the number of connections identified; the diameter is of 'the larger of these' and has no n. https://doi.org/10.1167/tvst.11.6.2",
+   "An estimate by Kornfield & Newman that 70% of the blood passes the superficial capillaries first: the source cites Paques 2003 (mouse, share of capillary connections) and measures nothing of the kind in rat. https://doi.org/10.1523/JNEUROSCI.1971-14.2014",
+   "Unit of the Riva fit coefficients (2e-5 and 8.25e-6) quoted from Arciero 2013: the figure legend gives no unit for Q; uL/min is the report's inference (plausible: 6.6 uL/min in a 100 um artery). https://doi.org/10.1167/iovs.12-11543",
+   "Bedggood 2024 capillary lumen 'range 3.3-7.0 um': the table gives this as a 95% range; the text gives the full range as 3.2-7.9 um. https://doi.org/10.1364/BOE.511093",
+   "Depth of the single capillary ring inside the 66-68 um inner retina at the FAZ margin: Chui 2014 only assumes it ('located at the middle of the inner retinal tissue'), nothing is measured. https://doi.org/10.1167/iovs.14-15446"
+  ],
+  "not_accessible": [
+   "Riva 1985 (PMID 4019103), full text: abstract agrees with the report (exponents 2.76 +- 0.16 and 2.84 +- 0.12; 33 +- 9.6 and 34 +- 6.3 uL/min in 12 eyes). Tried: Europe PMC record (no full text, not in PMC); the journal site returns a script shell to a direct request and HTTP 403 to the fetch tool.",
+   "Garhofer 2012 (https://doi.org/10.1167/iovs.11-8624), Kumagai 2014 (https://doi.org/10.1167/iovs.13-13303), Iwasaki & Inomata 1986 (PMID 3793399), Yu 2010 (https://doi.org/10.1167/iovs.10-5415): same journal site, no PubMed Central copy; abstracts agree with the report.",
+   "Singer 2016 (https://doi.org/10.1016/j.ophtha.2016.01.022), Sines 2008 (https://doi.org/10.3928/15428877-20080501-17), Glucksberg & Dunn 1993 (https://doi.org/10.1006/mvre.1993.1015), Xu 2019 (https://doi.org/10.1016/j.ajo.2019.06.009), Bonnin 2015 (https://doi.org/10.1097/IAE.0000000000000839), Garrity 2017 (https://doi.org/10.1167/iovs.17-22036): no PubMed Central copy, publisher pages not tried; abstracts agree with the report.",
+   "Chui 2014 through the PubMed full-text tool (no text served); read instead on the PubMed Central page, confirmed.",
+   "Meeting abstract 'Identification of the Location of the Retinal Capillary Layers in Healthy Eyes' (IOVS articleid 2637417; superficial network 51.5-93.4 um and deep 105-190 um below the ILM according to a search summary): WebFetch HTTP 403; not counted.",
+   "Luo 2017 Table 1 (exponent and n per group) is an image in PubMed Central; the exponents were confirmed from the abstract, Results and Discussion text only (https://doi.org/10.1167/iovs.17-21653)."
+  ],
+  "contrary_or_missed": [
+   "According to PubMed. Hwang 2023, Biomed Opt Express 14:2658 (https://doi.org/10.1364/BOE.488103, full text): human in vivo OCTA signal law beta(1 - exp(-alpha tau)); alpha about 2 per ms in SVP+ICP capillaries, DCP about 0.7 of that in all 4 subjects, NFL plexus lower, CV per capillary 0.16-0.19, >99% saturated at 3 ms. Replaces the phantom threshold and is the only human constraint on speed by plexus. Hwang 2025 (https://doi.org/10.1097/IAE.0000000000004279): 37 normal eyes, same law, values in figures only.",
+   "Ding 2025, IOVS 66(14):65 (https://doi.org/10.1167/iovs.66.14.65, full text): red-cell partition measured at 60 human retinal capillary junctions; refit law and linear law (see corrections); speed 1.48 +- 0.59 and 1.37 +- 0.49 mm/s, column width 4.60 +- 0.75 um, 56-57 cells/mm, cell volume 75 +- 25 fL, blood-flow asymmetry between branches 2.13 +- 1.13, red-cell flow asymmetry 3.53 +- 3.18.",
+   "Ding 2026, IOVS 67(13):2 (https://doi.org/10.1167/iovs.67.13.2, full text): baseline speed 1.18 mm/s (0.31-3.48), pulsatility index 0.85, transit of one segment 147.5 ms, blood flow per capillary 19.9 pL/s; 8 capillary-like tubes with no red-cell passage against 439 traced perfused segments (about 2%, lower bound) - the number for unperfused segments that the report could not find.",
+   "Crossings (abstracts): Zhao 1993 (https://doi.org/10.1016/s0161-6420(93)31633-7) 54-62% artery anterior in control crossings; Feist 1992 (https://doi.org/10.1016/s0002-9394(14)74791-9) temporal 74%, nasal 60%; Du 1994 (PMID 7805535) 67-74%. Against the report's 82.4%.",
+   "Total retinal blood flow (abstracts): Srinivas 2015 (https://doi.org/10.1167/iovs.14-15038) 49.34 +- 10.08 uL/min in 266 eyes, superior 25.5 against inferior 23.8; Srinivas 2017 44.98 +- 9.80; Pechauer 2018 46.7 +- 10.2; Rahimi 2021 44 +- 15; Tayyari 2014 (https://doi.org/10.1167/iovs.14-14430) 39.8 young, 46.4 elderly; Rose 2014 (https://doi.org/10.1111/aos.12479) 45.3 +- 9.3; Garhofer 2022 (https://doi.org/10.3390/ijms231710152) 35.6 +- 8.3; Hommer 2021 (https://doi.org/10.1089/jop.2020.0131) 38.9 +- 6.1.",
+   "Capillary lumen in perfusion-fixed human histology is 8.25-8.30 um in all four networks 2 mm nasal of the fovea (Chan 2012 full text, https://doi.org/10.1167/iovs.12-10265) and 8.26 +- 0.03 um 3 mm superior of the disc (Tan 2012 full text, https://doi.org/10.1167/iovs.12-10017), 7.60 +- 0.40 um in An 2021: the report gives 6.9 um alone.",
+   "An 2022, IOVS 63(5):8 (https://doi.org/10.1167/iovs.63.5.8, full text): same donors as An 2020; states what was counted (150 a3 arterioles: 79.3% / 20.7%; 518 v3 venules: 42.2 / 34.9 / 22.7% SVP / ICP / DCP). In diabetes without retinopathy the direct supply of the ICP rises to 47.3% (for the later disease work).",
+   "Spread of speed across a capillary network at one instant: SD / mean 0.50 +- 0.056, range 0.3-3.3 mm/s (Bedggood & Metha 2012 abstract, https://doi.org/10.1364/boe.3.003264); 20 healthy subjects 1.26 +- 0.22 mm/s (Arichika 2014 abstract, https://doi.org/10.1167/iovs.14-15121).",
+   "Main temporal vessels on OCT in 58 healthy eyes: artery 136 +- 16 um, vein 151 +- 15 um at 0.48 mm from the disc border, 123 and 138 um at 1.44 mm (Goldenberg 2013 abstract, https://doi.org/10.1097/iae.0b013e31829477f2); peripapillary artery 100 +- 8 um and vein 139 +- 15 um in 21 healthy subjects (Arend 2002 full text, https://doi.org/10.1136/bjo.86.4.429). Vessels as thick as the local NFL.",
+   "Inside the report's own sources: Lavia 2020 gives 48 + 42 = 90 um but 'about 100 um' for SVP-DCP at 1 mm, depths are quantised in 6 um, and the DCP sits at 157 um at both 1 and 2 mm although the retina thins by about 20 um: absolute OCTA depths carry 10-20 um of error. Part of the report's '10-35 um deeper than the boundaries' is a mismatch of place (point at 1 mm against ring mean 0.5-1.5 mm): scaled to the thickness at 1 mm, the temporal boundaries are 67-70, 109-114 and 148-155 um against peaks at 67, 115, 157 um [derived].",
+   "Four further searches found no measurement of how far large vessels bulge, of lumen-centre depth or of displacement at crossings, and no independent measurement of plexus depth in um: the report's 'not found' stands."
+  ],
+  "still_uncertain": [
+   "Density and make-up of deep-plexus units: 3-9 collecting venules per mm2 (factor of 3), nothing on capillaries per unit or on eccentricity. Matters much (the lobular DCP slab is the most recognisable OCTA pattern); measure on public DCP slabs.",
+   "Hydraulic diameter of capillaries (4.3-5 um red-cell column against 6.9-8.3 um fixed lumen) and the validity of the rat in vivo viscosity law in retina. Factor 4-13 in resistance; matters for pressures and for how flow divides between paths, little for the image. Solve with flow fixed and test capillary pressure drop and speed.",
+   "Whether low-flow branches go cell-free: threshold 0.127 of the flow by extrapolation of the human data, 0.01-0.11 by the rat law; observed about 2% of tubes near the FAZ. Decides how many capillaries OCTA cannot see.",
+   "How flow divides between the plexuses: no flow measurement in man; only the wiring (confirmed), DCP speed surrogate about 0.7 of SVP+ICP in 4 subjects, and rat flux. Matters for velocities, little for a single en face image.",
+   "Absolute plexus depths: 10-20 um; separations firmer (6 um bins, 10 young eyes, temporal meridian only). No depth data for the other meridians, none finer than the ETDRS rings inside 1 mm, no layer thickness beyond 3 mm. Matters only if slabs are cut at fixed offsets.",
+   "Depth, bulge and crossing displacement of the large vessels: unmeasured. Matters for B-scans, projection tails and slab assignment of large vessels.",
+   "Where the ICP ends (6-7 mm, beyond 22.5 deg, or 8-10 mm): 9, 22 and 10 eyes with different axial resolution. Matters only beyond about 12 mm fields.",
+   "Constant of the OCTA speed law for commercial instruments (alpha depends on beam size and algorithm; measured on one prototype). Matters little at 3-5 ms for normal capillaries, more for slow ones.",
+   "Connection frequencies rest on one laboratory's donors (mean 67 y; sampled area not unambiguous) and one in vivo study of 8 young eyes: the 79/21/0 split is firm, densities good to perhaps +-30%.",
+   "Share of crossings with the artery on top by eccentricity and vessel size: only quadrant values from abstracts of older photographic studies.",
+   "Sources of the report not re-opened (lower weight): Demirkaya, Trinh, Bagci, Cohen 2008, Tick 2011, Muraoka 2013 and 2018, Chandrasekera 2018, Freund 2018, Joseph 2019, Martin & Roorda, Bedggood & Metha 2014, 2019, 2021, Pries 1994, Pries & Secomb 2005, Attariwala 1994, Adejumo 2022, Ouyang 2014, Snodderly 1992; Curcio 2011, Nieves-Moreno 2017, Ebrahimi 2024, Tam 2011, Duan 2016 and Liu 2017 were spot-checked only."
+  ],
+  "verdict": "According to PubMed and the full texts re-opened in this session, the report transcribes its sources accurately: 24 of 36 checked claims are confirmed exactly, including every table the researcher had read through the page summariser (Najeeb, Gu, Neriyanuri, Tomita, Wang, Luo) and all Lavia, An 2020, Chui, Scheibe and viscosity-law numbers. It is safe to build the depth model, the connection rules (79/21/0, outflow patterns, diameters by order) and the velocity targets on it. The 12 corrections concern meaning, derived numbers and missed sources, and six of them change the design: (1) deep-plexus vortex venules are 3-9 per mm2, not 9.1; (2) the artery lies on top at about 70% of crossings by quadrant, 82% only next to the disc; (3) the in vivo 'capillary lumen' is the red-cell column and the 'haematocrit 0.41' is a length fraction - combined with the in vivo viscosity law and measured speeds they imply impossible pressure drops, so hydraulics need an anatomical lumen of about 7-8 um or calibration; (4) a red-cell partition law measured in human retinal capillaries exists (Ding 2025) and should replace the rat law; (5) the OCTA signal should follow beta(1 - exp(-alpha tau)) with alpha about 2 per ms (DCP 0.7 of that), not a saturation threshold, with about 2% of capillary-like tubes carrying no red cells; (6) the NFL-plexus stacking of 40/80/120 um is a device quantity (about 68/135/203 um anatomically) and the linear NFL slope cannot be extended beyond 2.5 mm from the disc. Total retinal blood flow is 33-49 uL/min (largest sample 49.3 +- 10.1). No animal value is passed off as human; the report's own caveats on absolute depth, large-vessel depth and pressures stand. Files: corrected targets and all details in /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/research/depth_flow_verified.md; 23 sources appended to /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/research/depth_flow.sources.json (83 to 106) and 34 searches to /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/research/depth_flow.searches.json (158 to 192), both valid JSON with the old entries unchanged; fetched texts, scripts and notes in /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/research/work_verify_depth_flow/."
+ }
+}

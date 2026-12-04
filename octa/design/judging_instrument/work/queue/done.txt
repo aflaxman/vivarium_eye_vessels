@@ -1,0 +1,186 @@
+START 01:11:50 real angiovue_3mm
+END   01:13:26 status 0 real angiovue_3mm
+START 01:13:26 real angiovue_regions
+END   01:13:32 status 0 real angiovue_regions
+START 01:13:32 real triton_3mm
+END   01:14:31 status 0 real triton_3mm
+START 01:14:31 real plex_3mm
+END   01:19:31 status 0 real plex_3mm
+START 01:19:31 py measure_code/network_stats.py work/network_stats.json
+END   01:19:35 status 0 py measure_code/network_stats.py work/network_stats.json
+START 01:19:35 py measure_code/analytic_bench.py work/analytic_bench.json 20.9
+END   01:23:00 status 0 py measure_code/analytic_bench.py work/analytic_bench.json 20.9
+START 01:23:00 rendered nominal export
+END   01:30:19 status 0 rendered nominal export
+START 01:30:19 py measure_code/test_measures.py work/test_measures.json
+END   01:30:42 status 0 py measure_code/test_measures.py work/test_measures.json
+START 01:30:42 physics work/jobs/nominal_p_av3.json
+END   01:39:21 status 0 physics work/jobs/nominal_p_av3.json
+START 01:39:21 py measure_code/test_measures.py work/test_measures.json
+END   01:39:44 status 0 py measure_code/test_measures.py work/test_measures.json
+START 01:39:44 py measure_code/clean_measured.py real__*
+END   01:39:44 status 0 py measure_code/clean_measured.py real__*
+START 01:39:44 py measure_code/clean_measured.py nominal__*
+END   01:39:44 status 0 py measure_code/clean_measured.py nominal__*
+START 01:39:44 real angiovue_3mm
+END   01:41:48 status 0 real angiovue_3mm
+START 01:41:48 real angiovue_regions
+END   01:41:55 status 0 real angiovue_regions
+START 01:41:55 rendered nominal export
+END   01:53:09 status 0 rendered nominal export
+START 01:53:09 rendered nominal physics
+END   01:54:39 status 0 rendered nominal physics
+START 01:54:39 real triton_3mm
+END   01:55:57 status 0 real triton_3mm
+START 01:55:57 real plex_3mm
+END   02:00:42 status 0 real plex_3mm
+START 02:00:42 export work/jobs/dark_export.json
+END   02:09:44 status 0 export work/jobs/dark_export.json
+START 02:09:44 export work/jobs/flow_export.json
+END   02:13:25 status 0 export work/jobs/flow_export.json
+START 02:13:25 rendered dark export
+END   02:17:55 status 0 rendered dark export
+START 02:17:55 bench export work/bench_export.json mo su yao gao flow lumen
+END   02:22:26 status 0 bench export work/bench_export.json mo su yao gao flow lumen
+START 02:22:26 rendered flow export
+END   02:23:32 status 0 rendered flow export
+START 02:23:32 export work/jobs/bgrid_b47_w86_export.json
+END   02:24:13 status 0 export work/jobs/bgrid_b47_w86_export.json
+START 02:24:13 rendered bgrid_b47_w86 export
+END   02:24:28 status 0 rendered bgrid_b47_w86 export
+START 02:24:28 export work/jobs/bgrid_b63_w86_export.json
+END   02:25:07 status 0 export work/jobs/bgrid_b63_w86_export.json
+START 02:25:07 rendered bgrid_b63_w86 export
+END   02:25:19 status 0 rendered bgrid_b63_w86 export
+START 02:25:19 export work/jobs/bgrid_b20_w86_export.json
+END   02:25:48 status 0 export work/jobs/bgrid_b20_w86_export.json
+START 02:25:48 rendered bgrid_b20_w86 export
+END   02:26:00 status 0 rendered bgrid_b20_w86 export
+START 02:26:01 export work/jobs/bgrid_b32_w120_export.json
+END   02:26:31 status 0 export work/jobs/bgrid_b32_w120_export.json
+START 02:26:31 rendered bgrid_b32_w120 export
+END   02:26:43 status 0 rendered bgrid_b32_w120 export
+START 02:26:43 export work/jobs/bgrid_b63_w120_export.json
+END   02:27:13 status 0 export work/jobs/bgrid_b63_w120_export.json
+START 02:27:13 rendered bgrid_b63_w120 export
+END   02:27:24 status 0 rendered bgrid_b63_w120 export
+START 02:27:24 export work/jobs/bgrid_b32_w150_export.json
+END   02:27:56 status 0 export work/jobs/bgrid_b32_w150_export.json
+START 02:27:56 rendered bgrid_b32_w150 export
+END   02:28:07 status 0 rendered bgrid_b32_w150 export
+START 02:28:07 export work/jobs/bgrid_b63_w150_export.json
+END   02:28:38 status 0 export work/jobs/bgrid_b63_w150_export.json
+START 02:28:38 rendered bgrid_b63_w150 export
+END   02:28:49 status 0 rendered bgrid_b63_w150 export
+START 02:28:49 export work/jobs/flowd_export.json
+END   02:30:45 status 0 export work/jobs/flowd_export.json
+START 02:30:45 rendered flowd export
+END   02:31:24 status 0 rendered flowd export
+START 02:31:25 physics work/jobs/nominal_p_tp3.json
+END   02:46:54 status 0 physics work/jobs/nominal_p_tp3.json
+START 02:46:54 bench export work/bench_export.json grid
+END   02:50:28 status 0 bench export work/bench_export.json grid
+START 02:50:28 rendered nominal physics
+END   02:52:09 status 0 rendered nominal physics
+START 02:52:09 export work/jobs/signal_export.json
+END   02:53:49 status 0 export work/jobs/signal_export.json
+START 02:53:49 rendered signal export
+END   02:54:32 status 0 rendered signal export
+START 02:54:32 physics work/jobs/dark_physics_1.json
+END   03:04:10 status 0 physics work/jobs/dark_physics_1.json
+START 03:04:10 physics work/jobs/flow_physics.json
+END   03:05:27 status 0 physics work/jobs/flow_physics.json
+START 03:05:27 physics work/jobs/dark_standin.json
+END   03:06:30 status 0 physics work/jobs/dark_standin.json
+START 03:06:30 export work/jobs/dark_standin.json
+END   03:06:55 status 0 export work/jobs/dark_standin.json
+START 03:06:55 rendered dark export
+END   03:07:19 status 0 rendered dark export
+START 03:07:19 rendered dark physics
+END   03:09:31 status 0 rendered dark physics
+START 03:09:31 rendered flow physics
+END   03:09:39 status 0 rendered flow physics
+START 03:09:39 physics work/jobs/signal_physics.json
+NOTE  03:12:31 runner stopped at its two-hour limit during signal_physics; job put back, runner restarted
+START 03:12:31 physics work/jobs/signal_physics.json
+END   03:16:19 status 0 physics work/jobs/signal_physics.json
+START 03:16:19 rendered signal physics
+END   03:17:05 status 0 rendered signal physics
+START 03:17:05 bench physics work/bench_physics.json mo su yao gao flow lumen
+END   03:26:17 status 0 bench physics work/bench_physics.json mo su yao gao flow lumen
+START 03:26:17 physics work/jobs/gate5_physics.json
+END   03:27:01 status 0 physics work/jobs/gate5_physics.json
+START 03:27:01 physics work/jobs/gate5_b47_physics.json
+END   03:27:45 status 0 physics work/jobs/gate5_b47_physics.json
+START 03:27:45 physics work/jobs/gate10_physics.json
+END   03:28:30 status 0 physics work/jobs/gate10_physics.json
+START 03:28:30 physics work/jobs/tail5_physics.json
+END   03:30:21 status 0 physics work/jobs/tail5_physics.json
+START 03:30:21 rendered gate5 physics
+END   03:30:32 status 0 rendered gate5 physics
+START 03:30:32 rendered gate5_b47 physics
+END   03:30:42 status 0 rendered gate5_b47 physics
+START 03:30:42 rendered gate10 physics
+END   03:30:53 status 0 rendered gate10 physics
+START 03:30:53 rendered tail5 physics
+END   03:31:11 status 0 rendered tail5 physics
+START 03:31:11 bench physics work/bench_physics.json grid
+END   03:36:31 status 0 bench physics work/bench_physics.json grid
+START 03:36:31 real angiovue_6mm_hd
+END   03:39:25 status 0 real angiovue_6mm_hd
+START 03:39:25 real triton_6mm
+END   03:40:15 status 0 real triton_6mm
+START 03:40:15 real plex_6mm
+END   03:56:04 status 0 real plex_6mm
+START 03:56:04 py measure_code/insitu.py work/insitu.json
+END   04:00:24 status 0 py measure_code/insitu.py work/insitu.json
+START 04:00:24 physics work/jobs/nominal_p_angiovue_6mm_hd.json
+END   04:10:19 status 0 physics work/jobs/nominal_p_angiovue_6mm_hd.json
+START 04:10:19 physics work/jobs/nominal_p_triton_6mm.json
+END   04:18:27 status 0 physics work/jobs/nominal_p_triton_6mm.json
+START 04:18:27 physics work/jobs/nominal_p_plex_6mm.json
+END   04:27:21 status 0 physics work/jobs/nominal_p_plex_6mm.json
+START 04:27:21 rendered nominal physics
+END   04:29:40 status 0 rendered nominal physics
+START 04:29:40 export work/jobs/slabrule_export.json
+END   04:30:50 status 0 export work/jobs/slabrule_export.json
+START 04:30:50 export work/jobs/nomotion_export.json
+END   04:32:00 status 0 export work/jobs/nomotion_export.json
+START 04:32:00 export work/jobs/moreseeds_export.json
+END   04:32:54 status 0 export work/jobs/moreseeds_export.json
+START 04:32:54 rendered slabrule export
+END   04:33:26 status 0 rendered slabrule export
+START 04:33:26 rendered nomotion export
+END   04:35:05 status 0 rendered nomotion export
+START 04:35:05 rendered nominal export
+END   04:37:40 status 0 rendered nominal export
+START 04:37:40 physics work/jobs/slabrule_physics.json
+END   04:39:37 status 0 physics work/jobs/slabrule_physics.json
+START 04:39:37 physics work/jobs/dark_physics_2.json
+END   04:41:57 status 0 physics work/jobs/dark_physics_2.json
+START 04:41:57 rendered slabrule physics
+END   04:42:12 status 0 rendered slabrule physics
+START 04:42:12 rendered dark physics
+END   04:42:43 status 0 rendered dark physics
+START 04:42:43 physics work/jobs/nomotion_physics_3.json
+END   04:46:49 status 0 physics work/jobs/nomotion_physics_3.json
+START 04:46:49 physics work/jobs/moreseeds_physics_3.json
+END   04:50:30 status 0 physics work/jobs/moreseeds_physics_3.json
+START 04:50:30 rendered nominal physics
+END   04:51:50 status 0 rendered nominal physics
+START 04:51:50 rendered nomotion physics
+END   04:52:30 status 0 rendered nomotion physics
+START 04:52:30 py measure_code/lines_validation.py work/lines_validation.json
+END   04:54:02 status 0 py measure_code/lines_validation.py work/lines_validation.json
+START 04:54:02 physics work/jobs/cost3.json
+END   04:54:18 status 0 physics work/jobs/cost3.json
+START 04:54:18 physics work/jobs/cost6p.json
+END   04:55:03 status 0 physics work/jobs/cost6p.json
+START 04:55:03 export work/jobs/cost3.json
+END   04:55:08 status 0 export work/jobs/cost3.json
+START 04:55:08 export work/jobs/cost6p.json
+END   04:55:18 status 0 export work/jobs/cost6p.json
+START 04:55:18 export work/jobs/cost3m.json
+END   04:55:28 status 0 export work/jobs/cost3m.json
+START 04:55:28 export work/jobs/cost6m.json
+END   04:55:54 status 0 export work/jobs/cost6m.json

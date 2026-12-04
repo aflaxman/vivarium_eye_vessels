@@ -1,0 +1,14 @@
+dev__sim__pilot_mesh_physics_svc__rose1_svc__unet__s0: loaded as it is: largest difference 1.67e-04, 26 of 30 images identical; converted to channels last: 0.00e+00, 30 of 30 identical
+dev__sim__pilot_meshnotwigs_physics_svc__octa500_3m__unet__s0: loaded as it is: largest difference 9.60e-04, 149 of 150 images identical; converted to channels last: 0.00e+00, 150 of 150 identical
+dev__sim__pilot_meshnotwigs_physics_svc__rose1_svc__unet__s0: loaded as it is: largest difference 8.96e-05, 27 of 30 images identical; converted to channels last: 0.00e+00, 30 of 30 identical
+dev__sim__pilot_trees_export_svc__giarratano__unet__s0: loaded as it is: largest difference 0.00e+00, 30 of 30 images identical; converted to channels last: 0.00e+00, 30 of 30 identical
+dev__sim__pilot_trees_export_svc__octa500_3m__unet__s0: loaded as it is: largest difference 9.15e-04, 148 of 150 images identical; converted to channels last: 0.00e+00, 150 of 150 identical
+dev__sim__pilot_trees_export_svc__rose1_svc__unet__s0: loaded as it is: largest difference 2.19e-04, 28 of 30 images identical; converted to channels last: 0.00e+00, 30 of 30 identical
+dev__sim__pilot_trees_export_svc__rose1_svc__unet__s1: loaded as it is: largest difference 6.84e-04, 23 of 30 images identical; converted to channels last: 0.00e+00, 30 of 30 identical
+dev__sim__pilot_trees_physics_svc__octa500_3m__unet__s0: loaded as it is: largest difference 8.21e-04, 149 of 150 images identical; converted to channels last: 0.00e+00, 150 of 150 identical
+dev__sim__pilot_trees_physics_svc__rose1_svc__unet__s0: loaded as it is: largest difference 2.22e-04, 25 of 30 images identical; converted to channels last: 0.00e+00, 30 of 30 identical
+dev__sim__pilot_units_export_svc__octa500_3m__unet__s0: loaded as it is: largest difference 1.50e-04, 148 of 150 images identical; converted to channels last: 0.00e+00, 150 of 150 identical
+dev__sim__pilot_units_export_svc__octa500_3m__unet__s1: loaded as it is: largest difference 9.32e-04, 148 of 150 images identical; converted to channels last: 0.00e+00, 150 of 150 identical
+dev__sim__pilot_units_export_svc__rose1_svc__unet__s1: loaded as it is: largest difference 2.33e-04, 25 of 30 images identical; converted to channels last: 0.00e+00, 30 of 30 identical
+dev__sim__pilot_units_physics_svc__octa500_3m__unet__s0: loaded as it is: largest difference 5.87e-04, 148 of 150 images identical; converted to channels last: 0.00e+00, 150 of 150 identical
+dev__sim__pilot_units_physics_svc__rose1_svc__unet__s0: loaded as it is: largest difference 8.87e-05, 24 of 30 images identical; converted to channels last: 0.00e+00, 30 of 30 identical

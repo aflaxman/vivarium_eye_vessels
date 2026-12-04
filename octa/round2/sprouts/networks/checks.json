@@ -1,0 +1,173 @@
+{
+ "eye6001_3mm_fovea": {
+  "pieces": 155542,
+  "pieces_not_drawn": 144576,
+  "blind_ends_inside": 0,
+  "length_share_of_grown_vessels_joined_to_drawn_arteries_and_veins": 0.9964934869775768,
+  "grown_pieces_in_parts_without_both_sides_that_do_not_touch_the_edge": 0,
+  "grown_pieces_in_parts_without_both_sides_cut_by_the_edge": 470,
+  "nodes_with_three_vessels": 13983,
+  "nodes_with_four_or_more": 977,
+  "share_of_junctions_with_four_or_more": 0.06530748663101604,
+  "doubled_pieces": 0,
+  "capillary_lumen_um_mean_sd": [
+   6.320910941938893,
+   0.9362851654380286
+  ],
+  "collecting_venule_lumen_um_mean": 17.115469732986796,
+  "ascending_venule_lumen_um_mean": 13.88903128392274,
+  "collecting_venules_per_mm2": 3.4626038781163437
+ },
+ "eye6002_3mm_fovea": {
+  "pieces": 142373,
+  "pieces_not_drawn": 132510,
+  "blind_ends_inside": 0,
+  "length_share_of_grown_vessels_joined_to_drawn_arteries_and_veins": 0.9950526495524533,
+  "grown_pieces_in_parts_without_both_sides_that_do_not_touch_the_edge": 0,
+  "grown_pieces_in_parts_without_both_sides_cut_by_the_edge": 634,
+  "nodes_with_three_vessels": 12083,
+  "nodes_with_four_or_more": 794,
+  "share_of_junctions_with_four_or_more": 0.061660324609769356,
+  "doubled_pieces": 0,
+  "capillary_lumen_um_mean_sd": [
+   6.227780016537332,
+   0.9192772347826317
+  ],
+  "collecting_venule_lumen_um_mean": 16.847048535939297,
+  "ascending_venule_lumen_um_mean": 13.60401940707759,
+  "collecting_venules_per_mm2": 3.32409972299169
+ },
+ "eye6003_3mm_fovea": {
+  "pieces": 136337,
+  "pieces_not_drawn": 126081,
+  "blind_ends_inside": 0,
+  "length_share_of_grown_vessels_joined_to_drawn_arteries_and_veins": 0.9971812283120096,
+  "grown_pieces_in_parts_without_both_sides_that_do_not_touch_the_edge": 0,
+  "grown_pieces_in_parts_without_both_sides_cut_by_the_edge": 318,
+  "nodes_with_three_vessels": 11412,
+  "nodes_with_four_or_more": 823,
+  "share_of_junctions_with_four_or_more": 0.06726604004903965,
+  "doubled_pieces": 0,
+  "capillary_lumen_um_mean_sd": [
+   6.142767141068437,
+   0.908700187011305
+  ],
+  "collecting_venule_lumen_um_mean": 16.657015202813277,
+  "ascending_venule_lumen_um_mean": 13.446691798682913,
+  "collecting_venules_per_mm2": 3.6011080332409975
+ },
+ "eye6004_3mm_fovea": {
+  "pieces": 128273,
+  "pieces_not_drawn": 118050,
+  "blind_ends_inside": 0,
+  "length_share_of_grown_vessels_joined_to_drawn_arteries_and_veins": 0.9976717525327979,
+  "grown_pieces_in_parts_without_both_sides_that_do_not_touch_the_edge": 0,
+  "grown_pieces_in_parts_without_both_sides_cut_by_the_edge": 251,
+  "nodes_with_three_vessels": 10774,
+  "nodes_with_four_or_more": 762,
+  "share_of_junctions_with_four_or_more": 0.06605409153952843,
+  "doubled_pieces": 0,
+  "capillary_lumen_um_mean_sd": [
+   6.266603449994732,
+   0.9258626086933255
+  ],
+  "collecting_venule_lumen_um_mean": 16.98375510468435,
+  "ascending_venule_lumen_um_mean": 13.568750352068703,
+  "collecting_venules_per_mm2": 3.6011080332409975
+ },
+ "eye6005_3mm_fovea": {
+  "pieces": 132514,
+  "pieces_not_drawn": 121609,
+  "blind_ends_inside": 0,
+  "length_share_of_grown_vessels_joined_to_drawn_arteries_and_veins": 0.9946534223897113,
+  "grown_pieces_in_parts_without_both_sides_that_do_not_touch_the_edge": 0,
+  "grown_pieces_in_parts_without_both_sides_cut_by_the_edge": 630,
+  "nodes_with_three_vessels": 10461,
+  "nodes_with_four_or_more": 892,
+  "share_of_junctions_with_four_or_more": 0.07856954109046067,
+  "doubled_pieces": 0,
+  "capillary_lumen_um_mean_sd": [
+   7.1241695321232426,
+   1.0440810170583583
+  ],
+  "collecting_venule_lumen_um_mean": 19.30203765599852,
+  "ascending_venule_lumen_um_mean": 15.423788753876725,
+  "collecting_venules_per_mm2": 4.362880886426593
+ },
+ "eye6006_3mm_fovea": {
+  "pieces": 125798,
+  "pieces_not_drawn": 115214,
+  "blind_ends_inside": 0,
+  "length_share_of_grown_vessels_joined_to_drawn_arteries_and_veins": 0.9966208072101371,
+  "grown_pieces_in_parts_without_both_sides_that_do_not_touch_the_edge": 0,
+  "grown_pieces_in_parts_without_both_sides_cut_by_the_edge": 362,
+  "nodes_with_three_vessels": 9848,
+  "nodes_with_four_or_more": 808,
+  "share_of_junctions_with_four_or_more": 0.07582582582582582,
+  "doubled_pieces": 0,
+  "capillary_lumen_um_mean_sd": [
+   6.57689086344672,
+   0.9674653646130517
+  ],
+  "collecting_venule_lumen_um_mean": 17.843397166449975,
+  "ascending_venule_lumen_um_mean": 14.509710796862628,
+  "collecting_venules_per_mm2": 3.878116343490305
+ },
+ "eye6007_3mm_fovea": {
+  "pieces": 129099,
+  "pieces_not_drawn": 118261,
+  "blind_ends_inside": 0,
+  "length_share_of_grown_vessels_joined_to_drawn_arteries_and_veins": 0.9972826229726627,
+  "grown_pieces_in_parts_without_both_sides_that_do_not_touch_the_edge": 0,
+  "grown_pieces_in_parts_without_both_sides_cut_by_the_edge": 304,
+  "nodes_with_three_vessels": 10245,
+  "nodes_with_four_or_more": 769,
+  "share_of_junctions_with_four_or_more": 0.06982022879970946,
+  "doubled_pieces": 0,
+  "capillary_lumen_um_mean_sd": [
+   6.818203296539029,
+   0.9973192535649394
+  ],
+  "collecting_venule_lumen_um_mean": 18.47741904741874,
+  "ascending_venule_lumen_um_mean": 15.093572088480295,
+  "collecting_venules_per_mm2": 3.254847645429363
+ },
+ "eye6008_3mm_fovea": {
+  "pieces": 133556,
+  "pieces_not_drawn": 123333,
+  "blind_ends_inside": 0,
+  "length_share_of_grown_vessels_joined_to_drawn_arteries_and_veins": 0.9968416414007042,
+  "grown_pieces_in_parts_without_both_sides_that_do_not_touch_the_edge": 0,
+  "grown_pieces_in_parts_without_both_sides_cut_by_the_edge": 366,
+  "nodes_with_three_vessels": 11728,
+  "nodes_with_four_or_more": 755,
+  "share_of_junctions_with_four_or_more": 0.06048225586798045,
+  "doubled_pieces": 0,
+  "capillary_lumen_um_mean_sd": [
+   6.396651506791531,
+   0.9485659848640094
+  ],
+  "collecting_venule_lumen_um_mean": 17.320747764059615,
+  "ascending_venule_lumen_um_mean": 14.633945239444703,
+  "collecting_venules_per_mm2": 4.085872576177286
+ },
+ "eye6001_6mm_fovea": {
+  "pieces": 468673,
+  "pieces_not_drawn": 438220,
+  "blind_ends_inside": 0,
+  "length_share_of_grown_vessels_joined_to_drawn_arteries_and_veins": 0.9986249197508034,
+  "grown_pieces_in_parts_without_both_sides_that_do_not_touch_the_edge": 0,
+  "grown_pieces_in_parts_without_both_sides_cut_by_the_edge": 573,
+  "nodes_with_three_vessels": 40259,
+  "nodes_with_four_or_more": 2682,
+  "share_of_junctions_with_four_or_more": 0.062457790922428445,
+  "doubled_pieces": 0,
+  "capillary_lumen_um_mean_sd": [
+   6.324734631111906,
+   0.9355750076150101
+  ],
+  "collecting_venule_lumen_um_mean": 17.120855308714845,
+  "ascending_venule_lumen_um_mean": 14.27451667391601,
+  "collecting_venules_per_mm2": 2.919550173010381
+ }
+}

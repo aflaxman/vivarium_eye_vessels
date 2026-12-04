@@ -1,0 +1,21 @@
+{
+ "6001_f3": {
+  "pieces": 207866,
+  "pieces_not_drawn": 191807,
+  "blind_ends_inside": 0,
+  "length_share_of_grown_vessels_joined_to_drawn_arteries_and_veins": 1.0,
+  "grown_pieces_in_parts_without_both_sides_that_do_not_touch_the_edge": 0,
+  "grown_pieces_in_parts_without_both_sides_cut_by_the_edge": 0,
+  "nodes_with_three_vessels": 5172,
+  "nodes_with_four_or_more": 5350,
+  "share_of_junctions_with_four_or_more": 0.5084584679718684,
+  "doubled_pieces": 0,
+  "capillary_lumen_um_mean_sd": [
+   5.980989200219331,
+   1.2345725803720566
+  ],
+  "collecting_venule_lumen_um_mean": 11.23301913486682,
+  "ascending_venule_lumen_um_mean": 14.211954011414996,
+  "collecting_venules_per_mm2": 3.458049886621315
+ }
+}

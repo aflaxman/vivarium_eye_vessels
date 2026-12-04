@@ -1,0 +1,9 @@
+{
+ "name": "geo_slack",
+ "note": "probe, geometry only: thin vessels are straightened half as much (straighten_diameters 2, straighten_min 0.02 mm)",
+ "plexus": {},
+ "geometry": {
+  "straighten_diameters": 2.0,
+  "straighten_min": 0.02
+ }
+}

@@ -1,0 +1,16 @@
+#!/bin/bash
+# build.sh DESIGN SEED SIDE NAME [build_one options]   ->  nets/DESIGN/NAME*   (skipped if it is there)
+# One process at a time (flock), a fresh process per field, PYTHONHASHSEED from $HASHSEED (default 0).
+HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+source "$HERE/env.sh"
+design=$1; seed=$2; side=$3; name=$4; shift 4
+out=$J/nets/$design/$name
+# a network whose files were deleted to save disk (its record of cost stays) is built again when asked for
+if [ -f "$out.build.json" ] && [ -f "${out}_segments.parquet" ]; then echo "there: $design $name"; exit 0; fi
+mkdir -p "$J/nets/$design" "$J/work/buildlogs"
+export PYTHONPATH=$ENGINE:$KIT:$J/build/$design/proto
+export PYTHONHASHSEED=${HASHSEED:-0}
+flock "$J/work/.lock" "$PY" "$HERE/build_one.py" "$J/build/$design/proto" "$seed" "$side" "$out" "$@" > "$J/work/buildlogs/${design}_$name.out" 2> "$J/work/buildlogs/${design}_$name.err"
+status=$?
+echo "$(date -u +%H:%M:%S) $design $name exit $status $(tail -c 300 "$J/work/buildlogs/${design}_$name.out" | tr '\n' ' ' | cut -c1-200)"
+exit $status

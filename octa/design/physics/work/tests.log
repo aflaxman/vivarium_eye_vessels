@@ -1,0 +1,8 @@
+su_phantom: 15 s
+widening: 113 s
+plateau: 49 s
+background_law: 25 s
+empty_slab: 8 s
+clean_field: 22 s
+determinism: 17 s
+cost: 266 s

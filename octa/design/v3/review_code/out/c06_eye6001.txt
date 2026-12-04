@@ -1,0 +1,24 @@
+== eye 6001: 320062 vessels between two nodes of the graph (126641 with the middle in what is saved)
+   C6. vessels of the grown beds (bed 1 to 3) that are written in more than one piece, in what is saved:
+      bed 1 precapillary arteriole  :    23 of     56; of them a step of 10 um that is steep: 14; longer than 12.5 um in the plane: 9; longest in the plane 22.3 um
+      bed 2 precapillary arteriole  :   391 of   2290; of them a step of 10 um that is steep: 296; longer than 12.5 um in the plane: 86; longest in the plane 23.9 um
+      bed 3 precapillary arteriole  :    56 of   2001; of them a step of 10 um that is steep: 0; longer than 12.5 um in the plane: 56; longest in the plane 24.0 um
+      bed 1 postcapillary venule    :    50 of    102; of them a step of 10 um that is steep: 24; longer than 12.5 um in the plane: 26; longest in the plane 56.0 um
+      bed 2 postcapillary venule    :   173 of    891; of them a step of 10 um that is steep: 122; longer than 12.5 um in the plane: 46; longest in the plane 23.9 um
+      bed 3 postcapillary venule    :    33 of   1808; of them a step of 10 um that is steep: 0; longer than 12.5 um in the plane: 33; longest in the plane 23.8 um
+      bed 1 capillary               :  7521 of  35709; of them a step of 10 um that is steep: 1807; longer than 12.5 um in the plane: 5531; longest in the plane 24.0 um
+      bed 2 capillary               :  5633 of  30480; of them a step of 10 um that is steep: 2563; longer than 12.5 um in the plane: 2956; longest in the plane 24.0 um
+      bed 3 capillary               :  2567 of  27645; of them a step of 10 um that is steep: 0; longer than 12.5 um in the plane: 2566; longest in the plane 24.0 um
+      bed 1 terminal ring           :    29 of    211; of them a step of 10 um that is steep: 0; longer than 12.5 um in the plane: 28; longest in the plane 14.5 um
+      bed 2 border arcade           :     7 of    128; of them a step of 10 um that is steep: 0; longer than 12.5 um in the plane: 7; longest in the plane 21.8 um
+      bed 3 border arcade           :     6 of    180; of them a step of 10 um that is steep: 0; longer than 12.5 um in the plane: 6; longest in the plane 23.3 um
+   points between two nodes that the swing moves by more than 1 nm, by the bed label of their vessel (0 nerve fibre, 4 between beds):
+      bed 0:  12247 of  12258 points; largest move 8.51 um
+      bed 1:  21344 of  21363 points; largest move 4.68 um
+      bed 2:  11619 of  11632 points; largest move 2.66 um
+      bed 3:   6691 of   6696 points; largest move 2.50 um
+      bed 4:   8493 of  10009 points; largest move 11.57 um
+   with the two ends of these 34425 vessels exchanged: points of beds 1 to 3 that have no point within 1 nm in the other course: 39638 of 39691; largest distance 7.05 um
+   C7. the chain: 211 nodes (211 found in the graph), 211 vessels of the role of the ring between two of them; bins of 0.5 degrees without a sample of the chain: 0 of 720
+       vessels with the role of the ring that are NOT of the chain: 0 (0 in what is saved)
+       capillaries of bed 1 whose middle lies inside the radius of the chain (less than 1.5 um outside the outline): 0

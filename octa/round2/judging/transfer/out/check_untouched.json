@@ -1,0 +1,40 @@
+{
+ "sets": {
+  "files_before": 7322,
+  "files_now": 7322,
+  "changed": [],
+  "gone": [],
+  "new": []
+ },
+ "harness_files_changed": [
+  "protocol.md",
+  "results_dev.md",
+  "results_dev.json"
+ ],
+ "runs": {
+  "before": 186,
+  "now": 186,
+  "gone": [],
+  "new": 0,
+  "new_not_of_this_task": []
+ },
+ "runs_dev": {
+  "before": 49,
+  "now": 103,
+  "gone": [],
+  "new": 54,
+  "new_not_of_this_task": []
+ },
+ "weights": {
+  "before": 41,
+  "now": 95,
+  "gone": [],
+  "new": 54,
+  "new_not_of_this_task": []
+ },
+ "records_of_this_task": {
+  "n": 54,
+  "not_development_or_with_a_test_image": []
+ },
+ "test_mode_records_of_this_task": []
+}

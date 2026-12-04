@@ -1,0 +1,3399 @@
+{
+ "written": "2026-12-03 22:36:33 UTC",
+ "mode": "development parts only (real training and validation parts); no test part was read",
+ "queue": {
+  "planned": 30,
+  "with_a_record": 0,
+  "read_again": 0,
+  "missing": [
+   "g1_units_svc__giarratano__s0",
+   "g1_units_svc__rose1_svc__s0",
+   "g1_units_dvc__rose1_dvc__s0",
+   "g1_units_inner__octa500_3m__s0",
+   "g1lumen_units_inner__octa500_3m__s0",
+   "g1_sprouts_svc__giarratano__s0",
+   "g1_sprouts_svc__rose1_svc__s0",
+   "g1_sprouts_dvc__rose1_dvc__s0",
+   "g1_sprouts_inner__octa500_3m__s0",
+   "g1lumen_sprouts_inner__octa500_3m__s0",
+   "g1old_units_dvc__rose1_dvc__s0",
+   "g1old_sprouts_dvc__rose1_dvc__s0",
+   "g1_units_svc__giarratano__s1",
+   "g1_units_svc__rose1_svc__s1",
+   "g1_units_dvc__rose1_dvc__s1",
+   "g1_units_inner__octa500_3m__s1",
+   "g1lumen_units_inner__octa500_3m__s1",
+   "g1_sprouts_svc__giarratano__s1",
+   "g1_sprouts_svc__rose1_svc__s1",
+   "g1_sprouts_dvc__rose1_dvc__s1",
+   "g1_sprouts_inner__octa500_3m__s1",
+   "g1lumen_sprouts_inner__octa500_3m__s1",
+   "g1s_units_svc__rose1_svc__s0",
+   "g1s_units_dvc__rose1_dvc__s0",
+   "g1w_units_svc__rose1_svc__s0",
+   "g1s_units_svc__giarratano__s0",
+   "g1l_units_svc__rose1_svc__s0",
+   "g1l_units_dvc__rose1_dvc__s0",
+   "g1l_units_svc__giarratano__s0",
+   "g1s_sprouts_svc__rose1_svc__s0"
+  ],
+  "jobs": [
+   {
+    "id": "g1_units_svc__giarratano__s0",
+    "block": "A",
+    "record": false,
+    "read_again": false,
+    "marks": false
+   },
+   {
+    "id": "g1_units_svc__rose1_svc__s0",
+    "block": "A",
+    "record": false,
+    "read_again": false,
+    "marks": false
+   },
+   {
+    "id": "g1_units_dvc__rose1_dvc__s0",
+    "block": "A",
+    "record": false,
+    "read_again": false,
+    "marks": false
+   },
+   {
+    "id": "g1_units_inner__octa500_3m__s0",
+    "block": "A",
+    "record": false,
+    "read_again": false,
+    "marks": false
+   },
+   {
+    "id": "g1lumen_units_inner__octa500_3m__s0",
+    "block": "A",
+    "record": false,
+    "read_again": false,
+    "marks": false
+   },
+   {
+    "id": "g1_sprouts_svc__giarratano__s0",
+    "block": "A",
+    "record": false,
+    "read_again": false,
+    "marks": false
+   },
+   {
+    "id": "g1_sprouts_svc__rose1_svc__s0",
+    "block": "A",
+    "record": false,
+    "read_again": false,
+    "marks": false
+   },
+   {
+    "id": "g1_sprouts_dvc__rose1_dvc__s0",
+    "block": "A",
+    "record": false,
+    "read_again": false,
+    "marks": false
+   },
+   {
+    "id": "g1_sprouts_inner__octa500_3m__s0",
+    "block": "A",
+    "record": false,
+    "read_again": false,
+    "marks": false
+   },
+   {
+    "id": "g1lumen_sprouts_inner__octa500_3m__s0",
+    "block": "A",
+    "record": false,
+    "read_again": false,
+    "marks": false
+   },
+   {
+    "id": "g1old_units_dvc__rose1_dvc__s0",
+    "block": "A2",
+    "record": false,
+    "read_again": false,
+    "marks": false
+   },
+   {
+    "id": "g1old_sprouts_dvc__rose1_dvc__s0",
+    "block": "A2",
+    "record": false,
+    "read_again": false,
+    "marks": false
+   },
+   {
+    "id": "g1_units_svc__giarratano__s1",
+    "block": "B",
+    "record": false,
+    "read_again": false,
+    "marks": false
+   },
+   {
+    "id": "g1_units_svc__rose1_svc__s1",
+    "block": "B",
+    "record": false,
+    "read_again": false,
+    "marks": false
+   },
+   {
+    "id": "g1_units_dvc__rose1_dvc__s1",
+    "block": "B",
+    "record": false,
+    "read_again": false,
+    "marks": false
+   },
+   {
+    "id": "g1_units_inner__octa500_3m__s1",
+    "block": "B",
+    "record": false,
+    "read_again": false,
+    "marks": false
+   },
+   {
+    "id": "g1lumen_units_inner__octa500_3m__s1",
+    "block": "B",
+    "record": false,
+    "read_again": false,
+    "marks": false
+   },
+   {
+    "id": "g1_sprouts_svc__giarratano__s1",
+    "block": "B",
+    "record": false,
+    "read_again": false,
+    "marks": false
+   },
+   {
+    "id": "g1_sprouts_svc__rose1_svc__s1",
+    "block": "B",
+    "record": false,
+    "read_again": false,
+    "marks": false
+   },
+   {
+    "id": "g1_sprouts_dvc__rose1_dvc__s1",
+    "block": "B",
+    "record": false,
+    "read_again": false,
+    "marks": false
+   },
+   {
+    "id": "g1_sprouts_inner__octa500_3m__s1",
+    "block": "B",
+    "record": false,
+    "read_again": false,
+    "marks": false
+   },
+   {
+    "id": "g1lumen_sprouts_inner__octa500_3m__s1",
+    "block": "B",
+    "record": false,
+    "read_again": false,
+    "marks": false
+   },
+   {
+    "id": "g1s_units_svc__rose1_svc__s0",
+    "block": "C",
+    "record": false,
+    "read_again": false,
+    "marks": false
+   },
+   {
+    "id": "g1s_units_dvc__rose1_dvc__s0",
+    "block": "C",
+    "record": false,
+    "read_again": false,
+    "marks": false
+   },
+   {
+    "id": "g1w_units_svc__rose1_svc__s0",
+    "block": "C",
+    "record": false,
+    "read_again": false,
+    "marks": false
+   },
+   {
+    "id": "g1s_units_svc__giarratano__s0",
+    "block": "C",
+    "record": false,
+    "read_again": false,
+    "marks": false
+   },
+   {
+    "id": "g1l_units_svc__rose1_svc__s0",
+    "block": "C",
+    "record": false,
+    "read_again": false,
+    "marks": false
+   },
+   {
+    "id": "g1l_units_dvc__rose1_dvc__s0",
+    "block": "C",
+    "record": false,
+    "read_again": false,
+    "marks": false
+   },
+   {
+    "id": "g1l_units_svc__giarratano__s0",
+    "block": "C",
+    "record": false,
+    "read_again": false,
+    "marks": false
+   },
+   {
+    "id": "g1s_sprouts_svc__rose1_svc__s0",
+    "block": "C",
+    "record": false,
+    "read_again": false,
+    "marks": false
+   }
+  ],
+  "trainings_started": 0,
+  "failed": [],
+  "gave_way": 0,
+  "beside_another_pytorch_process": [],
+  "wall_min": 0.0,
+  "cpu_min": 0.0,
+  "largest_process_mb": 254.2
+ },
+ "tests": {
+  "giarratano": {
+   "words": "Giarratano, every visible vessel (Dice; 30 development regions, validation part 22 to 30)",
+   "label_kind": "all (Giarratano)",
+   "primary": "dice",
+   "filter": {
+    "method": "vesselness",
+    "whole": 0.8614422030526739,
+    "validation_part": 0.8476962450821612,
+    "training_part": 0.8673333278971794,
+    "marks_real": 0.4397979310067221
+   },
+   "bar": {
+    "nullcurves": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "thresholds": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "own": [
+      0.8416440023642572,
+      0.8336579428187104,
+      0.834098159566316
+     ],
+     "own_validation_part": [
+      0.8261219127063805,
+      0.8185121735404228,
+      0.8170925457834618
+     ],
+     "marks_real": [
+      0.4538139516161495,
+      0.43341383890834445,
+      0.44630680674636714
+     ],
+     "graders_mark": 0.4149941633458117,
+     "set_label_fraction": 0.43638379116651277,
+     "warnings": [
+      "device of the set is generic, of the test set optovue_rtvue_xr"
+     ],
+     "threshold_at_an_end_of_the_grid": [
+      false,
+      false,
+      false
+     ],
+     "read_again": true,
+     "seeds_read_again": [
+      0,
+      1,
+      2
+     ],
+     "marks_own_pictures": [
+      0.44322195290858724,
+      0.4394592566943674,
+      0.44068884175900275
+     ],
+     "label_on_own_pictures": [
+      0.43803345740997224,
+      0.43803345740997224,
+      0.43803345740997224
+     ],
+     "dice_on_own_pictures": [
+      0.9401537028631748,
+      0.9404673286249798,
+      0.9400189183506533
+     ],
+     "graders": [
+      0.8392791340704786,
+      0.8319092974859167,
+      0.8336199048412405
+     ],
+     "graders_validation_part": [
+      0.8321699011842352,
+      0.8199236804473379,
+      0.8240147730411914
+     ],
+     "graders_threshold": [
+      0.6899744811276125,
+      0.5890404340586651,
+      0.6547534606063192
+     ],
+     "best": [
+      0.8419407460364929,
+      0.8342463231784154,
+      0.8348176634360193
+     ],
+     "best_threshold": [
+      0.5646362918030292,
+      0.4452207648927852,
+      0.569546223939229
+     ],
+     "cldice_own": [
+      0.8780999838986253,
+      0.8682959033361718,
+      0.867582979603417
+     ],
+     "cldice_graders": [
+      0.8784247180145326,
+      0.8678813782784187,
+      0.8678746614371097
+     ],
+     "cl_recall_own": [
+      0.998017067087211,
+      0.9981791434934434,
+      0.9978170593784074
+     ],
+     "cl_precision_own": [
+      0.9722873720471823,
+      0.9607879318454785,
+      0.9595833794358299
+     ],
+     "cl_recall_graders": [
+      0.997080386266805,
+      0.9977294966101994,
+      0.9976987319714197
+     ],
+     "cl_precision_graders": [
+      0.9773920249344498,
+      0.9632182004343056,
+      0.964539425698717
+     ],
+     "break_even": [
+      0.8437107397503073,
+      0.841326725350968,
+      0.8394251980516896
+     ],
+     "label_left_unmarked": [
+      0.11520218823050138,
+      0.14239987584507793,
+      0.12857794116220647
+     ],
+     "record_made_again_to": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "threshold_chosen_again_is_the_record's": [
+      true,
+      true,
+      true
+     ],
+     "tag": "nullcurves",
+     "primary": "dice"
+    },
+    "kreitner": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "thresholds": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "own": [
+      0.8369274747173922,
+      0.8388258185424537,
+      0.8408779728821187
+     ],
+     "own_validation_part": [
+      0.8225625471093255,
+      0.8251020128794571,
+      0.8291674446651709
+     ],
+     "marks_real": [
+      0.40220182747655275,
+      0.4006440446000885,
+      0.4049792698144346
+     ],
+     "graders_mark": 0.4149941633458117,
+     "set_label_fraction": 0.4160705457448444,
+     "warnings": [
+      "slab of the set is inner_retina, of the test set svc"
+     ],
+     "threshold_at_an_end_of_the_grid": [
+      false,
+      false,
+      false
+     ],
+     "read_again": true,
+     "seeds_read_again": [
+      0,
+      1,
+      2
+     ],
+     "marks_own_pictures": [
+      0.4335134608725762,
+      0.429436677631579,
+      0.4353616256925208
+     ],
+     "label_on_own_pictures": [
+      0.41536011080332413,
+      0.41536011080332413,
+      0.41536011080332413
+     ],
+     "dice_on_own_pictures": [
+      0.8414087515985429,
+      0.8407562509489616,
+      0.8414663493455964
+     ],
+     "graders": [
+      0.8389137253658314,
+      0.840996453216061,
+      0.8424133303587138
+     ],
+     "graders_validation_part": [
+      0.8219771629361059,
+      0.8241210203835698,
+      0.8288562474050276
+     ],
+     "graders_threshold": [
+      0.45512110762641994,
+      0.45016600268752216,
+      0.4650570548417855
+     ],
+     "best": [
+      0.8398823813616257,
+      0.8423471970735623,
+      0.8434989760149542
+     ],
+     "best_threshold": [
+      0.3965167501352737,
+      0.3775406687981454,
+      0.41095956594133487
+     ],
+     "cldice_own": [
+      0.8686905006901481,
+      0.8719099704254475,
+      0.8718904218089487
+     ],
+     "cldice_graders": [
+      0.8693257202812364,
+      0.8728883373725513,
+      0.8725803215078481
+     ],
+     "cl_recall_own": [
+      0.9967958163559636,
+      0.9971304037984277,
+      0.996966171526286
+     ],
+     "cl_precision_own": [
+      0.9760277718121472,
+      0.9772879785725394,
+      0.9764232786108272
+     ],
+     "cl_recall_graders": [
+      0.9973819815760153,
+      0.9975110484037106,
+      0.9973737495184845
+     ],
+     "cl_precision_graders": [
+      0.9743529803709943,
+      0.9757626252381721,
+      0.9751957856723261
+     ],
+     "break_even": [
+      0.8498519727988815,
+      0.8517231041378024,
+      0.8508808510305536
+     ],
+     "label_left_unmarked": [
+      0.17378779207930395,
+      0.17371989485630038,
+      0.16722116065452922
+     ],
+     "record_made_again_to": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "threshold_chosen_again_is_the_record's": [
+      true,
+      true,
+      true
+     ],
+     "tag": "kreitner",
+     "primary": "dice"
+    }
+   },
+   "sets": {
+    "r2_units_all_svc": {
+     "seeds": [
+      0,
+      1
+     ],
+     "thresholds": [
+      0.5,
+      0.45
+     ],
+     "own": [
+      0.8555172974050244,
+      0.8538251603471643
+     ],
+     "own_validation_part": [
+      0.8378971080672055,
+      0.8340680081329233
+     ],
+     "marks_real": [
+      0.465978344000322,
+      0.4673348629392585
+     ],
+     "graders_mark": 0.4149941633458117,
+     "set_label_fraction": 0.46891181205622945,
+     "warnings": [],
+     "threshold_at_an_end_of_the_grid": [
+      false,
+      false
+     ],
+     "read_again": true,
+     "seeds_read_again": [
+      0,
+      1
+     ],
+     "marks_own_pictures": [
+      0.45546105532471537,
+      0.4577947060634042
+     ],
+     "label_on_own_pictures": [
+      0.46547254924592185,
+      0.46547254924592185
+     ],
+     "dice_on_own_pictures": [
+      0.9480545004242101,
+      0.9497140877105201
+     ],
+     "graders": [
+      0.8558123690536001,
+      0.855307776137336
+     ],
+     "graders_validation_part": [
+      0.8469772660412316,
+      0.8462463508733049
+     ],
+     "graders_threshold": [
+      0.7755640142690734,
+      0.7464939833376621
+     ],
+     "best": [
+      0.8580363446261068,
+      0.8568679695554916
+     ],
+     "best_threshold": [
+      0.6456563062257954,
+      0.6547534606063192
+     ],
+     "cldice_own": [
+      0.8948542826301548,
+      0.8937463175622054
+     ],
+     "cldice_graders": [
+      0.8986467334887872,
+      0.8985498631605521
+     ],
+     "cl_recall_own": [
+      0.9988469058593152,
+      0.9985854997627329
+     ],
+     "cl_precision_own": [
+      0.980822540860529,
+      0.9803999230188987
+     ],
+     "cl_recall_graders": [
+      0.9979404151007406,
+      0.9976792921091341
+     ],
+     "cl_precision_graders": [
+      0.9837974108653262,
+      0.9834518076316259
+     ],
+     "break_even": [
+      0.8596795335446082,
+      0.8587072993139752
+     ],
+     "label_left_unmarked": [
+      0.0882663899046529,
+      0.0874322240220375
+     ],
+     "record_made_again_to": [
+      0.0001914636540879533,
+      0.0
+     ],
+     "threshold_chosen_again_is_the_record's": [
+      true,
+      true
+     ],
+     "tag": "r2_units_all_svc",
+     "primary": "dice"
+    },
+    "g1_units_svc": null,
+    "g1s_units_svc": null,
+    "g1l_units_svc": null,
+    "r2_sprouts_all_svc": {
+     "seeds": [
+      0,
+      1
+     ],
+     "thresholds": [
+      0.5,
+      0.45
+     ],
+     "own": [
+      0.8431372432123349,
+      0.8391072264985457
+     ],
+     "own_validation_part": [
+      0.813222208689759,
+      0.8073446827233979
+     ],
+     "marks_real": [
+      0.4929074588415247,
+      0.5043110735418428
+     ],
+     "graders_mark": 0.4149941633458117,
+     "set_label_fraction": 0.5388638729025375,
+     "warnings": [],
+     "threshold_at_an_end_of_the_grid": [
+      false,
+      false
+     ],
+     "read_again": true,
+     "seeds_read_again": [
+      0,
+      1
+     ],
+     "marks_own_pictures": [
+      0.5154735110803323,
+      0.5175510734072022
+     ],
+     "label_on_own_pictures": [
+      0.5225069252077562,
+      0.5225069252077562
+     ],
+     "dice_on_own_pictures": [
+      0.9500027467458351,
+      0.9512716660548366
+     ],
+     "graders": [
+      0.849348511967202,
+      0.8490474878258956
+     ],
+     "graders_validation_part": [
+      0.8342561145114011,
+      0.8332035819972896
+     ],
+     "graders_threshold": [
+      0.8481288363433407,
+      0.8506870654691563
+     ],
+     "best": [
+      0.8525121838264887,
+      0.8508811251489816
+     ],
+     "best_threshold": [
+      0.7685247834990175,
+      0.7685247834990175
+     ],
+     "cldice_own": [
+      0.880518853873531,
+      0.877195400314738
+     ],
+     "cldice_graders": [
+      0.8912906691926242,
+      0.891429424326201
+     ],
+     "cl_recall_own": [
+      0.9995198486439304,
+      0.999638227852174
+     ],
+     "cl_precision_own": [
+      0.9715449275190351,
+      0.9717987904291564
+     ],
+     "cl_recall_graders": [
+      0.9990405534990693,
+      0.9988947814903095
+     ],
+     "cl_precision_graders": [
+      0.9777497086158867,
+      0.9784634298396707
+     ],
+     "break_even": [
+      0.8540529628019538,
+      0.8542864700482374
+     ],
+     "label_left_unmarked": [
+      0.07168976788849336,
+      0.06423077296138588
+     ],
+     "record_made_again_to": [
+      0.0,
+      0.0
+     ],
+     "threshold_chosen_again_is_the_record's": [
+      true,
+      true
+     ],
+     "tag": "r2_sprouts_all_svc",
+     "primary": "dice"
+    },
+    "g1_sprouts_svc": null
+   },
+   "order": [
+    "r2_units_all_svc",
+    "g1_units_svc",
+    "g1s_units_svc",
+    "g1l_units_svc",
+    "r2_sprouts_all_svc",
+    "g1_sprouts_svc"
+   ],
+   "words_of_set": {
+    "r2_units_all_svc": "old label, units",
+    "g1_units_svc": "NEW rule, units",
+    "g1s_units_svc": "stricter variant, units",
+    "g1l_units_svc": "looser variant, units",
+    "r2_sprouts_all_svc": "old label, sprouts",
+    "g1_sprouts_svc": "NEW rule, sprouts"
+   },
+   "new_minus_old": {
+    "g1_units_svc": null,
+    "g1_sprouts_svc": null,
+    "g1s_units_svc": null,
+    "g1l_units_svc": null
+   },
+   "more_pairs": [],
+   "marks": {}
+  },
+  "rose1_svc": {
+   "words": "ROSE-1 superficial, thick or thin (Dice; train folder 01 to 30, validation part 26 to 30)",
+   "label_kind": "thick and thin (ROSE-1 superficial)",
+   "primary": "dice",
+   "filter": {
+    "method": "vesselness",
+    "whole": 0.7398315863581859,
+    "validation_part": 0.7190301055746594,
+    "training_part": 0.7439918825148912,
+    "marks_real": 0.1876080921419821
+   },
+   "bar": {
+    "nullcurves": {
+     "seeds": [
+      0,
+      1
+     ],
+     "thresholds": [
+      0.45,
+      0.4
+     ],
+     "own": [
+      0.509072842736863,
+      0.5319311317151866
+     ],
+     "own_validation_part": [
+      0.4991368640499359,
+      0.5165258366651834
+     ],
+     "marks_real": [
+      0.08348591268546908,
+      0.10171968889758701
+     ],
+     "graders_mark": 0.1968364247867151,
+     "set_label_fraction": 0.1934218140838207,
+     "warnings": [
+      "device of the set is generic, of the test set optovue_rtvue_xr"
+     ],
+     "threshold_at_an_end_of_the_grid": [
+      false,
+      false
+     ],
+     "read_again": true,
+     "seeds_read_again": [
+      0,
+      1
+     ],
+     "marks_own_pictures": [
+      0.20503736726685132,
+      0.2064747085641736
+     ],
+     "label_on_own_pictures": [
+      0.20226980897968608,
+      0.20226980897968608
+     ],
+     "dice_on_own_pictures": [
+      0.7688791361115184,
+      0.7722275504654519
+     ],
+     "graders": [
+      0.6025838637750653,
+      0.5880320232411703
+     ],
+     "graders_validation_part": [
+      0.5839440839185742,
+      0.5691746174674941
+     ],
+     "graders_threshold": [
+      0.0731011734223782,
+      0.09621554171069283
+     ],
+     "best": [
+      0.6027252265712685,
+      0.5885450244883621
+     ],
+     "best_threshold": [
+      0.0678622935769945,
+      0.08317269649392238
+     ],
+     "cldice_own": [
+      0.4010197624989458,
+      0.4317028194024589
+     ],
+     "cldice_graders": [
+      0.528115090037972,
+      0.5196975741790882
+     ],
+     "cl_recall_own": [
+      0.3951427961822837,
+      0.4833491397904757
+     ],
+     "cl_precision_own": [
+      0.9022298116200511,
+      0.8450297830506874
+     ],
+     "cl_recall_graders": [
+      0.8570649056797669,
+      0.8197592884962385
+     ],
+     "cl_precision_graders": [
+      0.7475653201642426,
+      0.73328159195125
+     ],
+     "break_even": [
+      0.6079488823463243,
+      0.5926101106011888
+     ],
+     "label_left_unmarked": [
+      0.638216583964722,
+      0.5970871730664776
+     ],
+     "record_made_again_to": [
+      0.0,
+      6.224949323296869e-05
+     ],
+     "threshold_chosen_again_is_the_record's": [
+      true,
+      true
+     ],
+     "tag": "nullcurves",
+     "primary": "dice"
+    },
+    "kreitner": {
+     "seeds": [
+      0,
+      1
+     ],
+     "thresholds": [
+      0.5,
+      0.5
+     ],
+     "own": [
+      0.6868341403294949,
+      0.687931356009337
+     ],
+     "own_validation_part": [
+      0.6676106687354192,
+      0.6688266957393999
+     ],
+     "marks_real": [
+      0.2194083835286784,
+      0.22380636556708053
+     ],
+     "graders_mark": 0.1968364247867151,
+     "set_label_fraction": 0.2267901662049862,
+     "warnings": [
+      "slab of the set is inner_retina, of the test set svc"
+     ],
+     "threshold_at_an_end_of_the_grid": [
+      false,
+      false
+     ],
+     "read_again": true,
+     "seeds_read_again": [
+      0,
+      1
+     ],
+     "marks_own_pictures": [
+      0.2287668801939058,
+      0.23056981475069255
+     ],
+     "label_on_own_pictures": [
+      0.22648112880886428,
+      0.22648112880886428
+     ],
+     "dice_on_own_pictures": [
+      0.7735114567060442,
+      0.7765032018997212
+     ],
+     "graders": [
+      0.6903903024214625,
+      0.6922933903999439
+     ],
+     "graders_validation_part": [
+      0.6723131274069821,
+      0.6756033096131475
+     ],
+     "graders_threshold": [
+      0.6318124177361016,
+      0.6502185485738271
+     ],
+     "best": [
+      0.6905353120020546,
+      0.6923598949043739
+     ],
+     "best_threshold": [
+      0.6637386974043528,
+      0.6547534606063192
+     ],
+     "cldice_own": [
+      0.6149541052006705,
+      0.6163050834741328
+     ],
+     "cldice_graders": [
+      0.6106764260294842,
+      0.6128396094868276
+     ],
+     "cl_recall_own": [
+      0.8911341332202685,
+      0.8951771135883375
+     ],
+     "cl_precision_own": [
+      0.8329122407621542,
+      0.8303284029823848
+     ],
+     "cl_recall_graders": [
+      0.865834966438257,
+      0.8638546616564062
+     ],
+     "cl_precision_graders": [
+      0.8514951837340752,
+      0.8539704651227579
+     ],
+     "break_even": [
+      0.6956121523725519,
+      0.6969109858129198
+     ],
+     "label_left_unmarked": [
+      0.27347246899827843,
+      0.26454065897645984
+     ],
+     "record_made_again_to": [
+      0.0,
+      1.960620364160892e-05
+     ],
+     "threshold_chosen_again_is_the_record's": [
+      true,
+      true
+     ],
+     "tag": "kreitner",
+     "primary": "dice"
+    }
+   },
+   "sets": {
+    "r2_units_all_svc": {
+     "seeds": [
+      0,
+      1
+     ],
+     "thresholds": [
+      0.45,
+      0.45
+     ],
+     "own": [
+      0.673362755867714,
+      0.6722618675526986
+     ],
+     "own_validation_part": [
+      0.6517441836436835,
+      0.6497845082844707
+     ],
+     "marks_real": [
+      0.2569697233276071,
+      0.2572466131732881
+     ],
+     "graders_mark": 0.1968364247867151,
+     "set_label_fraction": 0.3169885744022034,
+     "warnings": [],
+     "threshold_at_an_end_of_the_grid": [
+      false,
+      false
+     ],
+     "read_again": true,
+     "seeds_read_again": [
+      0,
+      1
+     ],
+     "marks_own_pictures": [
+      0.2858656028778086,
+      0.2871051669744537
+     ],
+     "label_on_own_pictures": [
+      0.28795518813481075,
+      0.28795518813481075
+     ],
+     "dice_on_own_pictures": [
+      0.8544377413173501,
+      0.8552788902049917
+     ],
+     "graders": [
+      0.699320288952022,
+      0.6976378495694061
+     ],
+     "graders_validation_part": [
+      0.678760966611325,
+      0.6755036773398944
+     ],
+     "graders_threshold": [
+      0.7957596977159083,
+      0.8021838885585817
+     ],
+     "best": [
+      0.7013426568362727,
+      0.699592190470954
+     ],
+     "best_threshold": [
+      0.8765329524347759,
+      0.8698915256370021
+     ],
+     "cldice_own": [
+      0.6139130451102134,
+      0.6099483651699427
+     ],
+     "cldice_graders": [
+      0.6342542284815169,
+      0.630459675046248
+     ],
+     "cl_recall_own": [
+      0.9479065896129026,
+      0.9482102399218595
+     ],
+     "cl_precision_own": [
+      0.7899577216688711,
+      0.7867872740036147
+     ],
+     "cl_recall_graders": [
+      0.8479847059236684,
+      0.853337904607377
+     ],
+     "cl_precision_graders": [
+      0.8725204616019262,
+      0.86884082291044
+     ],
+     "break_even": [
+      0.7046508954547922,
+      0.7034846111504126
+     ],
+     "label_left_unmarked": [
+      0.22185172569345352,
+      0.22270053303628146
+     ],
+     "record_made_again_to": [
+      2.9177502216426454e-05,
+      1.7097819391742597e-05
+     ],
+     "threshold_chosen_again_is_the_record's": [
+      true,
+      true
+     ],
+     "tag": "r2_units_all_svc",
+     "primary": "dice"
+    },
+    "g1_units_svc": null,
+    "g1s_units_svc": null,
+    "g1w_units_svc": null,
+    "g1l_units_svc": null,
+    "r2_sprouts_all_svc": {
+     "seeds": [
+      0,
+      1
+     ],
+     "thresholds": [
+      0.45,
+      0.45
+     ],
+     "own": [
+      0.667011664290592,
+      0.6665589124818505
+     ],
+     "own_validation_part": [
+      0.6475378468211576,
+      0.6463342693152347
+     ],
+     "marks_real": [
+      0.26873391755641085,
+      0.2680409680996803
+     ],
+     "graders_mark": 0.1968364247867151,
+     "set_label_fraction": 0.31055352906995265,
+     "warnings": [],
+     "threshold_at_an_end_of_the_grid": [
+      false,
+      false
+     ],
+     "read_again": true,
+     "seeds_read_again": [
+      0,
+      1
+     ],
+     "marks_own_pictures": [
+      0.27420215835641737,
+      0.2789295744844568
+     ],
+     "label_on_own_pictures": [
+      0.2889518890427824,
+      0.2889518890427824
+     ],
+     "dice_on_own_pictures": [
+      0.8120531431794331,
+      0.8144006531499782
+     ],
+     "graders": [
+      0.704399054266766,
+      0.7042996616725142
+     ],
+     "graders_validation_part": [
+      0.6851119760319067,
+      0.6835541786598738
+     ],
+     "graders_threshold": [
+      0.8115326747861805,
+      0.8115326747861805
+     ],
+     "best": [
+      0.706470375630132,
+      0.7060688741240063
+     ],
+     "best_threshold": [
+      0.8909031788043871,
+      0.8676111264579346
+     ],
+     "cldice_own": [
+      0.6033673410339089,
+      0.5991910207830692
+     ],
+     "cldice_graders": [
+      0.6464191381244674,
+      0.6464228272765874
+     ],
+     "cl_recall_own": [
+      0.9660275740639058,
+      0.9693924496326477
+     ],
+     "cl_precision_own": [
+      0.769097539190014,
+      0.7654457532267872
+     ],
+     "cl_recall_graders": [
+      0.8059422351992326,
+      0.8091502617796975
+     ],
+     "cl_precision_graders": [
+      0.8898270645084864,
+      0.8885931016671537
+     ],
+     "break_even": [
+      0.7097895766259971,
+      0.7096973301363673
+     ],
+     "label_left_unmarked": [
+      0.20878082910617457,
+      0.21057050532575974
+     ],
+     "record_made_again_to": [
+      3.4075264717325915e-05,
+      1.604283997225231e-05
+     ],
+     "threshold_chosen_again_is_the_record's": [
+      true,
+      true
+     ],
+     "tag": "r2_sprouts_all_svc",
+     "primary": "dice"
+    },
+    "g1_sprouts_svc": null,
+    "g1s_sprouts_svc": null
+   },
+   "order": [
+    "r2_units_all_svc",
+    "g1_units_svc",
+    "g1s_units_svc",
+    "g1w_units_svc",
+    "g1l_units_svc",
+    "r2_sprouts_all_svc",
+    "g1_sprouts_svc",
+    "g1s_sprouts_svc"
+   ],
+   "words_of_set": {
+    "r2_units_all_svc": "old label, units",
+    "g1_units_svc": "NEW rule, units",
+    "g1s_units_svc": "stricter variant, units",
+    "g1w_units_svc": "wandering lines, units",
+    "g1l_units_svc": "looser variant, units",
+    "r2_sprouts_all_svc": "old label, sprouts",
+    "g1_sprouts_svc": "NEW rule, sprouts",
+    "g1s_sprouts_svc": "stricter variant, sprouts"
+   },
+   "new_minus_old": {
+    "g1_units_svc": null,
+    "g1_sprouts_svc": null,
+    "g1s_units_svc": null,
+    "g1w_units_svc": null,
+    "g1l_units_svc": null,
+    "g1s_sprouts_svc": null
+   },
+   "more_pairs": [],
+   "marks": {}
+  },
+  "rose1_dvc": {
+   "words": "ROSE-1 deep, centre lines (cl-F1 at 3 px; train folder 01 to 30, validation part 26 to 30)",
+   "label_kind": "thin, deep (ROSE-1 deep)",
+   "primary": "cl_f1",
+   "filter": {
+    "method": "vesselness",
+    "whole": 0.3666104835744317,
+    "validation_part": 0.3527415261509632,
+    "training_part": 0.3693842750591254,
+    "marks_real": 0.021379592783467797
+   },
+   "bar": {
+    "nullcurves": {
+     "tag": "nullcurves",
+     "primary": "cl_f1",
+     "seeds": [
+      0
+     ],
+     "thresholds": [
+      0.5
+     ],
+     "threshold_at_an_end_of_the_grid": [
+      false
+     ],
+     "own": [
+      0.18963427524209692
+     ],
+     "own_validation_part": [
+      0.1765348200858115
+     ],
+     "marks_real": [
+      0.24678822275860568
+     ],
+     "graders_mark": 0.03519835315777646,
+     "cl_recall_own": [
+      0.8697006529633488
+     ],
+     "cl_precision_own": [
+      0.10766952855220933
+     ],
+     "zone_cl_f1_own": [
+      0.8658717975407666
+     ],
+     "share_of_marks_in_zone": [
+      0.12726510256117873
+     ],
+     "set_label_fraction": 0.2881993337693653,
+     "warnings": [
+      "device of the set is generic, of the test set optovue_rtvue_xr",
+      "slab of the set is svc, of the test set dvc"
+     ],
+     "select_score_on_own_pictures": [
+      0.8760220019552311
+     ],
+     "read_again": true,
+     "seeds_read_again": [
+      0
+     ],
+     "graders": [
+      0.29289334030569336
+     ],
+     "graders_validation_part": [
+      0.28997596920422464
+     ],
+     "graders_threshold": [
+      0.9449266493320466
+     ],
+     "best": [
+      0.29379425504845896
+     ],
+     "best_threshold": [
+      0.96
+     ],
+     "best_validation_part": [
+      0.28875735005771647
+     ],
+     "best_of_the_grid": [
+      0.29311862118824866
+     ],
+     "largest_output_on_real": [
+      1.0
+     ],
+     "marks_own_pictures": [
+      0.28906069656048017
+     ],
+     "label_on_own_pictures": [
+      0.29594875346260385
+     ],
+     "record_made_again_to": [
+      0.0
+     ],
+     "threshold_chosen_again_is_the_record's": [
+      true
+     ],
+     "sweep": [
+      [
+       {
+        "threshold": 0.001,
+        "cl_f1": 0.13518955972047292,
+        "cl_precision": 0.07336186230263511,
+        "cl_recall": 0.9430980083028964,
+        "pred_fraction": 0.9257630779713107
+       },
+       {
+        "threshold": 0.005,
+        "cl_f1": 0.12145400437588241,
+        "cl_precision": 0.06517284484334875,
+        "cl_recall": 0.9807914837419726,
+        "pred_fraction": 0.8357749653887693
+       },
+       {
+        "threshold": 0.01,
+        "cl_f1": 0.12012668169696067,
+        "cl_precision": 0.0643883176651213,
+        "cl_recall": 0.9877468206050775,
+        "pred_fraction": 0.7876182399373736
+       },
+       {
+        "threshold": 0.02,
+        "cl_f1": 0.12217700112539237,
+        "cl_precision": 0.06554398232468638,
+        "cl_recall": 0.9917991623662423,
+        "pred_fraction": 0.7309254064554475
+       },
+       {
+        "threshold": 0.05,
+        "cl_f1": 0.13101390686448494,
+        "cl_precision": 0.07064942965302709,
+        "cl_recall": 0.9910859136580146,
+        "pred_fraction": 0.632099651350744
+       },
+       {
+        "threshold": 0.1,
+        "cl_f1": 0.1415670897907688,
+        "cl_precision": 0.07691088571892991,
+        "cl_recall": 0.9783816959335613,
+        "pred_fraction": 0.5367513282739326
+       },
+       {
+        "threshold": 0.15,
+        "cl_f1": 0.14999236390498508,
+        "cl_precision": 0.08195963297263996,
+        "cl_recall": 0.9705958868077414,
+        "pred_fraction": 0.4734399576691964
+       },
+       {
+        "threshold": 0.2,
+        "cl_f1": 0.15563813680972102,
+        "cl_precision": 0.08547827537664422,
+        "cl_recall": 0.9566445397272261,
+        "pred_fraction": 0.4257148759432013
+       },
+       {
+        "threshold": 0.25,
+        "cl_f1": 0.16225203888494003,
+        "cl_precision": 0.08959286246390553,
+        "cl_recall": 0.9450835847826412,
+        "pred_fraction": 0.3868752763462137
+       },
+       {
+        "threshold": 0.3,
+        "cl_f1": 0.16767367679881134,
+        "cl_precision": 0.09302450732789094,
+        "cl_recall": 0.933400810832685,
+        "pred_fraction": 0.35380361116547426
+       },
+       {
+        "threshold": 0.35,
+        "cl_f1": 0.1721529022799241,
+        "cl_precision": 0.09594061131825818,
+        "cl_recall": 0.9179440601892424,
+        "pred_fraction": 0.3242452577177609
+       },
+       {
+        "threshold": 0.4,
+        "cl_f1": 0.17782649832301875,
+        "cl_precision": 0.09964773964852283,
+        "cl_recall": 0.9047229974097035,
+        "pred_fraction": 0.2969012981929676
+       },
+       {
+        "threshold": 0.45,
+        "cl_f1": 0.1838121111465095,
+        "cl_precision": 0.10364243859988584,
+        "cl_recall": 0.8893551771422069,
+        "pred_fraction": 0.27138611636621945
+       },
+       {
+        "threshold": 0.5,
+        "cl_f1": 0.18963427524209692,
+        "cl_precision": 0.10766952855220933,
+        "cl_recall": 0.8697006529633488,
+        "pred_fraction": 0.24678822275860568
+       },
+       {
+        "threshold": 0.55,
+        "cl_f1": 0.19674415889472757,
+        "cl_precision": 0.11261540236181218,
+        "cl_recall": 0.8506637345544963,
+        "pred_fraction": 0.22285500974913203
+       },
+       {
+        "threshold": 0.6,
+        "cl_f1": 0.20254298181034122,
+        "cl_precision": 0.11695415024910583,
+        "cl_recall": 0.8238266546833807,
+        "pred_fraction": 0.19947086495458866
+       },
+       {
+        "threshold": 0.65,
+        "cl_f1": 0.21050546914087417,
+        "cl_precision": 0.12299552287848393,
+        "cl_recall": 0.7945063405508417,
+        "pred_fraction": 0.17604141750204766
+       },
+       {
+        "threshold": 0.7,
+        "cl_f1": 0.22051324629629662,
+        "cl_precision": 0.1307440991241141,
+        "cl_recall": 0.765256027390312,
+        "pred_fraction": 0.15257754002942867
+       },
+       {
+        "threshold": 0.75,
+        "cl_f1": 0.23130009913038282,
+        "cl_precision": 0.13997639886786487,
+        "cl_recall": 0.722754438703653,
+        "pred_fraction": 0.12935575996114845
+       },
+       {
+        "threshold": 0.8,
+        "cl_f1": 0.24255926171631315,
+        "cl_precision": 0.15086063821311535,
+        "cl_recall": 0.6692155199945233,
+        "pred_fraction": 0.10605533447858453
+       },
+       {
+        "threshold": 0.85,
+        "cl_f1": 0.25935104742708026,
+        "cl_precision": 0.16772513226403885,
+        "cl_recall": 0.6135432813133865,
+        "pred_fraction": 0.08249577779227461
+       },
+       {
+        "threshold": 0.9,
+        "cl_f1": 0.27556451915819574,
+        "cl_precision": 0.18935635576282336,
+        "cl_recall": 0.5424487495584854,
+        "pred_fraction": 0.058451663876022936
+       },
+       {
+        "threshold": 0.95,
+        "cl_f1": 0.29311862118824866,
+        "cl_precision": 0.2336407701751724,
+        "cl_recall": 0.41837926845588064,
+        "pred_fraction": 0.032395024680888077
+       },
+       {
+        "threshold": 0.96,
+        "cl_f1": 0.29379425504845896,
+        "cl_precision": 0.24747355733355733,
+        "cl_recall": 0.3826884875100162,
+        "pred_fraction": 0.02673871601394597
+       },
+       {
+        "threshold": 0.97,
+        "cl_f1": 0.28987054974515847,
+        "cl_precision": 0.2668102949410632,
+        "cl_recall": 0.3361607330897743,
+        "pred_fraction": 0.021024419944767
+       },
+       {
+        "threshold": 0.98,
+        "cl_f1": 0.27512198228059254,
+        "cl_precision": 0.29304588611771826,
+        "cl_recall": 0.27449439848507867,
+        "pred_fraction": 0.015220968244648851
+       },
+       {
+        "threshold": 0.99,
+        "cl_f1": 0.24286177467821762,
+        "cl_precision": 0.33422757086029037,
+        "cl_recall": 0.20487576052393092,
+        "pred_fraction": 0.009157660498256753
+       },
+       {
+        "threshold": 0.995,
+        "cl_f1": 0.19740706045650433,
+        "cl_precision": 0.36933215189753865,
+        "cl_recall": 0.14412970893732646,
+        "pred_fraction": 0.005729155341002168
+       },
+       {
+        "threshold": 0.998,
+        "cl_f1": 0.14195191242093588,
+        "cl_precision": 0.3972009420142428,
+        "cl_recall": 0.08996602768136625,
+        "pred_fraction": 0.0032784627539667005
+       },
+       {
+        "threshold": 0.999,
+        "cl_f1": 0.10587995413610972,
+        "cl_precision": 0.4126440262076318,
+        "cl_recall": 0.0631142137025555,
+        "pred_fraction": 0.002199172229833069
+       },
+       {
+        "threshold": 0.9995,
+        "cl_f1": 0.0745059528888678,
+        "cl_precision": 0.40494802080027587,
+        "cl_recall": 0.04273447910386198,
+        "pred_fraction": 0.0014891889736954645
+       },
+       {
+        "threshold": 0.9999,
+        "cl_f1": 0.03892369536171722,
+        "cl_precision": 0.384120076739154,
+        "cl_recall": 0.0214450763056473,
+        "pred_fraction": 0.0005711759120331109
+       }
+      ]
+     ]
+    },
+    "kreitner": {
+     "tag": "kreitner",
+     "primary": "cl_f1",
+     "seeds": [
+      0
+     ],
+     "thresholds": [
+      0.5
+     ],
+     "threshold_at_an_end_of_the_grid": [
+      false
+     ],
+     "own": [
+      0.16777806977441403
+     ],
+     "own_validation_part": [
+      0.15707333388588432
+     ],
+     "marks_real": [
+      0.4227850624451837
+     ],
+     "graders_mark": 0.03519835315777646,
+     "cl_recall_own": [
+      0.9423776852093744
+     ],
+     "cl_precision_own": [
+      0.09289448944920431
+     ],
+     "zone_cl_f1_own": [
+      0.9004659681559962
+     ],
+     "share_of_marks_in_zone": [
+      0.11125296713799433
+     ],
+     "set_label_fraction": 0.38247003885811026,
+     "warnings": [
+      "slab of the set is inner_retina, of the test set dvc"
+     ],
+     "select_score_on_own_pictures": [
+      0.9273006494903657
+     ],
+     "read_again": true,
+     "seeds_read_again": [
+      0
+     ],
+     "graders": [
+      0.31367129513679776
+     ],
+     "graders_validation_part": [
+      0.2963390778580798
+     ],
+     "graders_threshold": [
+      0.9871745407581332
+     ],
+     "best": [
+      0.33174506183817104
+     ],
+     "best_threshold": [
+      0.995
+     ],
+     "best_validation_part": [
+      0.32036840766391167
+     ],
+     "best_of_the_grid": [
+      0.25116435566555534
+     ],
+     "largest_output_on_real": [
+      0.9998025298118591
+     ],
+     "marks_own_pictures": [
+      0.40846368594182825
+     ],
+     "label_on_own_pictures": [
+      0.3823305488227147
+     ],
+     "record_made_again_to": [
+      0.0
+     ],
+     "threshold_chosen_again_is_the_record's": [
+      true
+     ],
+     "sweep": [
+      [
+       {
+        "threshold": 0.001,
+        "cl_f1": 0.10764555229720242,
+        "cl_precision": 0.06984802299346052,
+        "cl_recall": 0.2605708036580394,
+        "pred_fraction": 0.9968494719522183
+       },
+       {
+        "threshold": 0.005,
+        "cl_f1": 0.12411516491825587,
+        "cl_precision": 0.06908887262929803,
+        "cl_recall": 0.669182567676605,
+        "pred_fraction": 0.9246508071121547
+       },
+       {
+        "threshold": 0.01,
+        "cl_f1": 0.12893886017529085,
+        "cl_precision": 0.07066078384832163,
+        "cl_recall": 0.8045917640425073,
+        "pred_fraction": 0.8841259486376585
+       },
+       {
+        "threshold": 0.02,
+        "cl_f1": 0.1311980842102036,
+        "cl_precision": 0.07139867175476558,
+        "cl_recall": 0.8836687686903686,
+        "pred_fraction": 0.8363889070099522
+       },
+       {
+        "threshold": 0.05,
+        "cl_f1": 0.13440224283746757,
+        "cl_precision": 0.07297932950188528,
+        "cl_recall": 0.9280344446539897,
+        "pred_fraction": 0.7596451170983102
+       },
+       {
+        "threshold": 0.1,
+        "cl_f1": 0.14017092979995463,
+        "cl_precision": 0.0762328177952243,
+        "cl_recall": 0.9501738808925726,
+        "pred_fraction": 0.6769311617051195
+       },
+       {
+        "threshold": 0.15,
+        "cl_f1": 0.14338046488486977,
+        "cl_precision": 0.07812773226970515,
+        "cl_recall": 0.9520699381318493,
+        "pred_fraction": 0.6209889026608969
+       },
+       {
+        "threshold": 0.2,
+        "cl_f1": 0.14787768710597185,
+        "cl_precision": 0.08079294576209572,
+        "cl_recall": 0.9536765705603855,
+        "pred_fraction": 0.5792441342118426
+       },
+       {
+        "threshold": 0.25,
+        "cl_f1": 0.15180522978081515,
+        "cl_precision": 0.08313705243660634,
+        "cl_recall": 0.9526007295475016,
+        "pred_fraction": 0.5454490761881982
+       },
+       {
+        "threshold": 0.3,
+        "cl_f1": 0.15501694468043334,
+        "cl_precision": 0.08506907757888695,
+        "cl_recall": 0.9503427150073713,
+        "pred_fraction": 0.5167699567269011
+       },
+       {
+        "threshold": 0.35,
+        "cl_f1": 0.15780211745000378,
+        "cl_precision": 0.08676265464380667,
+        "cl_recall": 0.9482820396416585,
+        "pred_fraction": 0.4914323613195034
+       },
+       {
+        "threshold": 0.4,
+        "cl_f1": 0.16121995552146878,
+        "cl_precision": 0.08883020988159607,
+        "cl_recall": 0.9486194383157281,
+        "pred_fraction": 0.46808409623009406
+       },
+       {
+        "threshold": 0.45,
+        "cl_f1": 0.16438990745076623,
+        "cl_precision": 0.09079777178617249,
+        "cl_recall": 0.9456846424562207,
+        "pred_fraction": 0.4457879400700198
+       },
+       {
+        "threshold": 0.5,
+        "cl_f1": 0.16777806977441403,
+        "cl_precision": 0.09289448944920431,
+        "cl_recall": 0.9423776852093744,
+        "pred_fraction": 0.4227850624451837
+       },
+       {
+        "threshold": 0.55,
+        "cl_f1": 0.17201506083302007,
+        "cl_precision": 0.0955231028779179,
+        "cl_recall": 0.9403107472666837,
+        "pred_fraction": 0.39887286986902093
+       },
+       {
+        "threshold": 0.6,
+        "cl_f1": 0.17674559570792275,
+        "cl_precision": 0.09847721164338986,
+        "cl_recall": 0.9375318915436138,
+        "pred_fraction": 0.3729731590811895
+       },
+       {
+        "threshold": 0.65,
+        "cl_f1": 0.18175068717622198,
+        "cl_precision": 0.1016552277411685,
+        "cl_recall": 0.9330911438457311,
+        "pred_fraction": 0.3450721580736585
+       },
+       {
+        "threshold": 0.7,
+        "cl_f1": 0.18715967376165335,
+        "cl_precision": 0.10511921388749976,
+        "cl_recall": 0.9282102140839152,
+        "pred_fraction": 0.31536267495886516
+       },
+       {
+        "threshold": 0.75,
+        "cl_f1": 0.19312389643406472,
+        "cl_precision": 0.10900262675159832,
+        "cl_recall": 0.922472558660806,
+        "pred_fraction": 0.2838882002884874
+       },
+       {
+        "threshold": 0.8,
+        "cl_f1": 0.20132794409963775,
+        "cl_precision": 0.11439151142725874,
+        "cl_recall": 0.9117077085229681,
+        "pred_fraction": 0.250388878016251
+       },
+       {
+        "threshold": 0.85,
+        "cl_f1": 0.21029001731486063,
+        "cl_precision": 0.12048284159260834,
+        "cl_recall": 0.8977891472859024,
+        "pred_fraction": 0.21383905596509153
+       },
+       {
+        "threshold": 0.9,
+        "cl_f1": 0.224297527314561,
+        "cl_precision": 0.13025336105075824,
+        "cl_recall": 0.8777981033419167,
+        "pred_fraction": 0.171153804336008
+       },
+       {
+        "threshold": 0.95,
+        "cl_f1": 0.25116435566555534,
+        "cl_precision": 0.15013767332827582,
+        "cl_recall": 0.8310903447002889,
+        "pred_fraction": 0.11274454374787077
+       },
+       {
+        "threshold": 0.96,
+        "cl_f1": 0.2602469075759665,
+        "cl_precision": 0.1573590331992414,
+        "cl_recall": 0.81325799082415,
+        "pred_fraction": 0.0970433673284479
+       },
+       {
+        "threshold": 0.97,
+        "cl_f1": 0.2721929600103082,
+        "cl_precision": 0.16743104791116015,
+        "cl_recall": 0.7842800927290875,
+        "pred_fraction": 0.07853560064076079
+       },
+       {
+        "threshold": 0.98,
+        "cl_f1": 0.29151606816171427,
+        "cl_precision": 0.18548875782164995,
+        "cl_recall": 0.7353690338591725,
+        "pred_fraction": 0.05577192105015185
+       },
+       {
+        "threshold": 0.99,
+        "cl_f1": 0.3239036848862746,
+        "cl_precision": 0.22691772575470512,
+        "cl_recall": 0.6078732703443099,
+        "pred_fraction": 0.025761990707518792
+       },
+       {
+        "threshold": 0.995,
+        "cl_f1": 0.33174506183817104,
+        "cl_precision": 0.2964571413685879,
+        "cl_recall": 0.4027642673821023,
+        "pred_fraction": 0.008096853458586122
+       },
+       {
+        "threshold": 0.998,
+        "cl_f1": 0.13021078798933933,
+        "cl_precision": 0.39755558360911475,
+        "cl_recall": 0.08345541971594822,
+        "pred_fraction": 0.0006454722711490931
+       },
+       {
+        "threshold": 0.999,
+        "cl_f1": 0.017329211129518265,
+        "cl_precision": 0.34654931669637556,
+        "cl_recall": 0.009049571953589767,
+        "pred_fraction": 4.204086662172643e-05
+       },
+       {
+        "threshold": 0.9995,
+        "cl_f1": 0.002091387417186004,
+        "cl_precision": 0.16666666666666666,
+        "cl_recall": 0.0010529560416167978,
+        "pred_fraction": 2.8993701118432016e-06
+       },
+       {
+        "threshold": 0.9999,
+        "cl_f1": 0.0,
+        "cl_precision": 0.0,
+        "cl_recall": 0.0,
+        "pred_fraction": 0.0
+       }
+      ]
+     ]
+    }
+   },
+   "sets": {
+    "r2_units_loss_dvc": {
+     "tag": "r2_units_loss_dvc",
+     "primary": "cl_f1",
+     "seeds": [
+      0
+     ],
+     "thresholds": [
+      0.95
+     ],
+     "threshold_at_an_end_of_the_grid": [
+      true
+     ],
+     "own": [
+      0.6558051594143991
+     ],
+     "own_validation_part": [
+      0.5470356096392697
+     ],
+     "marks_real": [
+      0.037700509564297165
+     ],
+     "graders_mark": 0.03519835315777646,
+     "cl_recall_own": [
+      0.7013807316470939
+     ],
+     "cl_precision_own": [
+      0.6501822399249255
+     ],
+     "zone_cl_f1_own": [
+      0.7556922017631825
+     ],
+     "share_of_marks_in_zone": [
+      0.7724037027930019
+     ],
+     "set_label_fraction": 0.06229888539975166,
+     "warnings": [],
+     "select_score_on_own_pictures": [
+      0.8124039142320283
+     ],
+     "read_again": true,
+     "seeds_read_again": [
+      0
+     ],
+     "graders": [
+      0.6638950164986899
+     ],
+     "graders_validation_part": [
+      0.5514587079478319
+     ],
+     "graders_threshold": [
+      0.9618327915668489
+     ],
+     "best": [
+      0.6729433441071759
+     ],
+     "best_threshold": [
+      0.98
+     ],
+     "best_validation_part": [
+      0.5531101132898277
+     ],
+     "best_of_the_grid": [
+      0.6557087657418883
+     ],
+     "largest_output_on_real": [
+      0.9999951124191284
+     ],
+     "marks_own_pictures": [
+      0.05971669167436133
+     ],
+     "label_on_own_pictures": [
+      0.0723936692059095
+     ],
+     "record_made_again_to": [
+      0.0023741452642157754
+     ],
+     "threshold_chosen_again_is_the_record's": [
+      true
+     ],
+     "sweep": [
+      [
+       {
+        "threshold": 0.001,
+        "cl_f1": 0.09361400867177894,
+        "cl_precision": 0.05026751870795441,
+        "cl_recall": 0.7571048647138804,
+        "pred_fraction": 0.9373815788519946
+       },
+       {
+        "threshold": 0.005,
+        "cl_f1": 0.10698557664452424,
+        "cl_precision": 0.057251827204449525,
+        "cl_recall": 0.9003259792951398,
+        "pred_fraction": 0.8088351055733143
+       },
+       {
+        "threshold": 0.01,
+        "cl_f1": 0.11459374765661803,
+        "cl_precision": 0.06145562402618128,
+        "cl_recall": 0.922313636977093,
+        "pred_fraction": 0.6934488732322903
+       },
+       {
+        "threshold": 0.02,
+        "cl_f1": 0.13156574486536804,
+        "cl_precision": 0.07131585727469361,
+        "cl_recall": 0.9074978270849469,
+        "pred_fraction": 0.5262693804770914
+       },
+       {
+        "threshold": 0.05,
+        "cl_f1": 0.19135047941504021,
+        "cl_precision": 0.10854897555506739,
+        "cl_recall": 0.8587514448177934,
+        "pred_fraction": 0.3102579714557013
+       },
+       {
+        "threshold": 0.1,
+        "cl_f1": 0.24408504213803142,
+        "cl_precision": 0.1448419754021718,
+        "cl_recall": 0.8338844716974984,
+        "pred_fraction": 0.22432390313204462
+       },
+       {
+        "threshold": 0.15,
+        "cl_f1": 0.28249361378638377,
+        "cl_precision": 0.17371542211166568,
+        "cl_recall": 0.8202432433990777,
+        "pred_fraction": 0.18291872340733975
+       },
+       {
+        "threshold": 0.2,
+        "cl_f1": 0.31576255963713573,
+        "cl_precision": 0.20045979573835712,
+        "cl_recall": 0.8078841442006122,
+        "pred_fraction": 0.1567751031088496
+       },
+       {
+        "threshold": 0.25,
+        "cl_f1": 0.3445099918166908,
+        "cl_precision": 0.22481856832450792,
+        "cl_recall": 0.8011556376828073,
+        "pred_fraction": 0.13812852907705803
+       },
+       {
+        "threshold": 0.3,
+        "cl_f1": 0.37215027092178116,
+        "cl_precision": 0.24942589808324972,
+        "cl_recall": 0.7962026103126729,
+        "pred_fraction": 0.12410173889722456
+       },
+       {
+        "threshold": 0.35,
+        "cl_f1": 0.3963946230963388,
+        "cl_precision": 0.2723568412040411,
+        "cl_recall": 0.7905775354743683,
+        "pred_fraction": 0.11264161610890037
+       },
+       {
+        "threshold": 0.4,
+        "cl_f1": 0.4203716802553116,
+        "cl_precision": 0.2960443475761434,
+        "cl_recall": 0.7864050264723047,
+        "pred_fraction": 0.10323678430860897
+       },
+       {
+        "threshold": 0.45,
+        "cl_f1": 0.4412493120963337,
+        "cl_precision": 0.31771723124581386,
+        "cl_recall": 0.7800544767798123,
+        "pred_fraction": 0.0951772602402128
+       },
+       {
+        "threshold": 0.5,
+        "cl_f1": 0.4624143540621273,
+        "cl_precision": 0.3410250163176626,
+        "cl_recall": 0.775137970084949,
+        "pred_fraction": 0.08808721305296424
+       },
+       {
+        "threshold": 0.55,
+        "cl_f1": 0.48240036019876364,
+        "cl_precision": 0.3641252323495218,
+        "cl_recall": 0.7707807353327606,
+        "pred_fraction": 0.08181660034357535
+       },
+       {
+        "threshold": 0.6,
+        "cl_f1": 0.5025692951907411,
+        "cl_precision": 0.3893549677746128,
+        "cl_recall": 0.7638524715000095,
+        "pred_fraction": 0.07612549923529113
+       },
+       {
+        "threshold": 0.65,
+        "cl_f1": 0.5220435788769117,
+        "cl_precision": 0.4142964646997372,
+        "cl_recall": 0.759038179029649,
+        "pred_fraction": 0.07084248447024885
+       },
+       {
+        "threshold": 0.7,
+        "cl_f1": 0.5425575894960794,
+        "cl_precision": 0.4426458598231955,
+        "cl_recall": 0.7527405230417589,
+        "pred_fraction": 0.0657787345699147
+       },
+       {
+        "threshold": 0.75,
+        "cl_f1": 0.560753439969835,
+        "cl_precision": 0.46950907561201655,
+        "cl_recall": 0.7474588601238873,
+        "pred_fraction": 0.060969041975630786
+       },
+       {
+        "threshold": 0.8,
+        "cl_f1": 0.5821835927860787,
+        "cl_precision": 0.502655908582904,
+        "cl_recall": 0.740428487649817,
+        "pred_fraction": 0.05615246337733127
+       },
+       {
+        "threshold": 0.85,
+        "cl_f1": 0.6028668969762797,
+        "cl_precision": 0.538281474855612,
+        "cl_recall": 0.7331754046695073,
+        "pred_fraction": 0.05110357274882032
+       },
+       {
+        "threshold": 0.9,
+        "cl_f1": 0.6276957607361046,
+        "cl_precision": 0.585120610027579,
+        "cl_recall": 0.721278097648186,
+        "pred_fraction": 0.04537804162045795
+       },
+       {
+        "threshold": 0.95,
+        "cl_f1": 0.6557087657418883,
+        "cl_precision": 0.6501062917992498,
+        "cl_recall": 0.7012264106594396,
+        "pred_fraction": 0.03770123440682512
+       },
+       {
+        "threshold": 0.96,
+        "cl_f1": 0.6625021584995078,
+        "cl_precision": 0.6698522911204958,
+        "cl_recall": 0.6934863707381367,
+        "pred_fraction": 0.03559556686309899
+       },
+       {
+        "threshold": 0.97,
+        "cl_f1": 0.6693862442934925,
+        "cl_precision": 0.6940144885837451,
+        "cl_recall": 0.6836166192323783,
+        "pred_fraction": 0.03312457868528062
+       },
+       {
+        "threshold": 0.98,
+        "cl_f1": 0.6729433441071759,
+        "cl_precision": 0.7214768120346656,
+        "cl_recall": 0.6669224642622343,
+        "pred_fraction": 0.029844666246257995
+       },
+       {
+        "threshold": 0.99,
+        "cl_f1": 0.6727685196875776,
+        "cl_precision": 0.7651655672329105,
+        "cl_recall": 0.6351192087877698,
+        "pred_fraction": 0.024748298432165614
+       },
+       {
+        "threshold": 0.995,
+        "cl_f1": 0.6597308122569069,
+        "cl_precision": 0.7982173421372852,
+        "cl_recall": 0.5980195356621301,
+        "pred_fraction": 0.020171642710621118
+       },
+       {
+        "threshold": 0.998,
+        "cl_f1": 0.6284111543286919,
+        "cl_precision": 0.8358824566709852,
+        "cl_recall": 0.5384750004002021,
+        "pred_fraction": 0.01411522096824465
+       },
+       {
+        "threshold": 0.999,
+        "cl_f1": 0.5724510347789615,
+        "cl_precision": 0.854930408994178,
+        "cl_recall": 0.4628780611611994,
+        "pred_fraction": 0.00976181674531208
+       },
+       {
+        "threshold": 0.9995,
+        "cl_f1": 0.48705957712757875,
+        "cl_precision": 0.8677073432815576,
+        "cl_recall": 0.3666685968723582,
+        "pred_fraction": 0.0060161929820746465
+       },
+       {
+        "threshold": 0.9999,
+        "cl_f1": 0.1781484612675822,
+        "cl_precision": 0.8349258223163535,
+        "cl_recall": 0.1059152900871965,
+        "pred_fraction": 0.0009296105421097267
+       }
+      ]
+     ]
+    },
+    "g1old_units_dvc": null,
+    "g1_units_dvc": null,
+    "g1s_units_dvc": null,
+    "g1l_units_dvc": null,
+    "r2_sprouts_loss_dvc": {
+     "tag": "r2_sprouts_loss_dvc",
+     "primary": "cl_f1",
+     "seeds": [
+      0
+     ],
+     "thresholds": [
+      0.95
+     ],
+     "threshold_at_an_end_of_the_grid": [
+      true
+     ],
+     "own": [
+      0.6604109084550145
+     ],
+     "own_validation_part": [
+      0.5837681755252626
+     ],
+     "marks_real": [
+      0.05157617007705076
+     ],
+     "graders_mark": 0.03519835315777646,
+     "cl_recall_own": [
+      0.8039639255766686
+     ],
+     "cl_precision_own": [
+      0.5776169465669307
+     ],
+     "zone_cl_f1_own": [
+      0.8212366758223398
+     ],
+     "share_of_marks_in_zone": [
+      0.7021346809075767
+     ],
+     "set_label_fraction": 0.07231394474161813,
+     "warnings": [],
+     "select_score_on_own_pictures": [
+      0.9061835421822987
+     ],
+     "read_again": true,
+     "seeds_read_again": [
+      0
+     ],
+     "graders": [
+      0.7188515662197691
+     ],
+     "graders_validation_part": [
+      0.6114627953930387
+     ],
+     "graders_threshold": [
+      0.9883981645107267
+     ],
+     "best": [
+      0.7291609811311276
+     ],
+     "best_threshold": [
+      0.995
+     ],
+     "best_validation_part": [
+      0.6060642737913866
+     ],
+     "best_of_the_grid": [
+      0.6604113838401547
+     ],
+     "largest_output_on_real": [
+      0.9999998807907104
+     ],
+     "marks_own_pictures": [
+      0.07780759464450598
+     ],
+     "label_on_own_pictures": [
+      0.08227651777469991
+     ],
+     "record_made_again_to": [
+      0.00035689515365655566
+     ],
+     "threshold_chosen_again_is_the_record's": [
+      true
+     ],
+     "sweep": [
+      [
+       {
+        "threshold": 0.001,
+        "cl_f1": 0.08335985986078742,
+        "cl_precision": 0.0445345402770738,
+        "cl_recall": 0.714309258307944,
+        "pred_fraction": 0.9040004059118157
+       },
+       {
+        "threshold": 0.005,
+        "cl_f1": 0.11318878537096075,
+        "cl_precision": 0.06086945648275106,
+        "cl_recall": 0.8803687125243652,
+        "pred_fraction": 0.6067993853335363
+       },
+       {
+        "threshold": 0.01,
+        "cl_f1": 0.14544486023916747,
+        "cl_precision": 0.07968645741311622,
+        "cl_recall": 0.8996867318336027,
+        "pred_fraction": 0.449944187125347
+       },
+       {
+        "threshold": 0.02,
+        "cl_f1": 0.19075986587135382,
+        "cl_precision": 0.10766691427435617,
+        "cl_recall": 0.8959852390386682,
+        "pred_fraction": 0.3269666789889897
+       },
+       {
+        "threshold": 0.05,
+        "cl_f1": 0.2621389041046736,
+        "cl_precision": 0.155597410043583,
+        "cl_recall": 0.8876126753664337,
+        "pred_fraction": 0.2236606722189605
+       },
+       {
+        "threshold": 0.1,
+        "cl_f1": 0.32033342938901366,
+        "cl_precision": 0.19891206998175984,
+        "cl_recall": 0.8796123888780089,
+        "pred_fraction": 0.1749914831002965
+       },
+       {
+        "threshold": 0.15,
+        "cl_f1": 0.3538974774819278,
+        "cl_precision": 0.22578412006000312,
+        "cl_recall": 0.8749221667553981,
+        "pred_fraction": 0.1530461507237553
+       },
+       {
+        "threshold": 0.2,
+        "cl_f1": 0.3794685367581848,
+        "cl_precision": 0.24726715702567736,
+        "cl_recall": 0.8724341983917132,
+        "pred_fraction": 0.13920890686498358
+       },
+       {
+        "threshold": 0.25,
+        "cl_f1": 0.4017465499584726,
+        "cl_precision": 0.2666451774219836,
+        "cl_recall": 0.8715393898112354,
+        "pred_fraction": 0.12924558389689839
+       },
+       {
+        "threshold": 0.3,
+        "cl_f1": 0.41911071364267677,
+        "cl_precision": 0.2824013678096834,
+        "cl_recall": 0.86838821416344,
+        "pred_fraction": 0.12135313603119723
+       },
+       {
+        "threshold": 0.35,
+        "cl_f1": 0.434594860706397,
+        "cl_precision": 0.2967842527121577,
+        "cl_recall": 0.8660594463648142,
+        "pred_fraction": 0.11480164684222353
+       },
+       {
+        "threshold": 0.4,
+        "cl_f1": 0.4496063782378223,
+        "cl_precision": 0.3111717064440284,
+        "cl_recall": 0.8641776574760348,
+        "pred_fraction": 0.10910148520233978
+       },
+       {
+        "threshold": 0.45,
+        "cl_f1": 0.4633444079387948,
+        "cl_precision": 0.3248709433714065,
+        "cl_recall": 0.8612220166741539,
+        "pred_fraction": 0.10401816455375071
+       },
+       {
+        "threshold": 0.5,
+        "cl_f1": 0.4769900324307022,
+        "cl_precision": 0.33893422395699563,
+        "cl_recall": 0.8586307203242349,
+        "pred_fraction": 0.09935887678401868
+       },
+       {
+        "threshold": 0.55,
+        "cl_f1": 0.49029302980624084,
+        "cl_precision": 0.3527323041373689,
+        "cl_recall": 0.8565796715367486,
+        "pred_fraction": 0.094951834214017
+       },
+       {
+        "threshold": 0.6,
+        "cl_f1": 0.5042537903769498,
+        "cl_precision": 0.36811779223208685,
+        "cl_recall": 0.8514705809743233,
+        "pred_fraction": 0.09077347946158697
+       },
+       {
+        "threshold": 0.65,
+        "cl_f1": 0.5187809797435677,
+        "cl_precision": 0.3839350312112145,
+        "cl_recall": 0.8501692894213779,
+        "pred_fraction": 0.08661505787867588
+       },
+       {
+        "threshold": 0.7,
+        "cl_f1": 0.5330621582372115,
+        "cl_precision": 0.4003758328459587,
+        "cl_recall": 0.8458790625722538,
+        "pred_fraction": 0.08234501054645878
+       },
+       {
+        "threshold": 0.75,
+        "cl_f1": 0.5499216613739917,
+        "cl_precision": 0.4209925151635862,
+        "cl_recall": 0.8405889541095726,
+        "pred_fraction": 0.07791187364545052
+       },
+       {
+        "threshold": 0.8,
+        "cl_f1": 0.5694678074468802,
+        "cl_precision": 0.44411504525330675,
+        "cl_recall": 0.838313981407001,
+        "pred_fraction": 0.07312465116953341
+       },
+       {
+        "threshold": 0.85,
+        "cl_f1": 0.593725353935283,
+        "cl_precision": 0.4753243651790398,
+        "cl_recall": 0.833233599350112,
+        "pred_fraction": 0.06781083059705278
+       },
+       {
+        "threshold": 0.9,
+        "cl_f1": 0.6204926986872042,
+        "cl_precision": 0.5139266068905675,
+        "cl_recall": 0.8232271438406116,
+        "pred_fraction": 0.061223461702945035
+       },
+       {
+        "threshold": 0.95,
+        "cl_f1": 0.6604113838401547,
+        "cl_precision": 0.577624139494985,
+        "cl_recall": 0.8039639255766686,
+        "pred_fraction": 0.05157580765578677
+       },
+       {
+        "threshold": 0.96,
+        "cl_f1": 0.6722520261126963,
+        "cl_precision": 0.5979876424985334,
+        "cl_recall": 0.7986886504284347,
+        "pred_fraction": 0.04877356644269033
+       },
+       {
+        "threshold": 0.97,
+        "cl_f1": 0.6877287405220194,
+        "cl_precision": 0.6260572566055178,
+        "cl_recall": 0.7924386327437011,
+        "pred_fraction": 0.045349410340603497
+       },
+       {
+        "threshold": 0.98,
+        "cl_f1": 0.7046522402376139,
+        "cl_precision": 0.6607582089480726,
+        "cl_recall": 0.7816057997315125,
+        "pred_fraction": 0.040790513260994046
+       },
+       {
+        "threshold": 0.99,
+        "cl_f1": 0.7224221718606174,
+        "cl_precision": 0.7099325250659121,
+        "cl_recall": 0.7600251102200553,
+        "pred_fraction": 0.03376352737367807
+       },
+       {
+        "threshold": 0.995,
+        "cl_f1": 0.7291609811311276,
+        "cl_precision": 0.7541066802014885,
+        "cl_recall": 0.7302226811620295,
+        "pred_fraction": 0.02742477946666087
+       },
+       {
+        "threshold": 0.998,
+        "cl_f1": 0.7207364939126907,
+        "cl_precision": 0.8031310604769349,
+        "cl_recall": 0.6804254693482837,
+        "pred_fraction": 0.019878443908060976
+       },
+       {
+        "threshold": 0.999,
+        "cl_f1": 0.696488433206113,
+        "cl_precision": 0.8288468046933045,
+        "cl_recall": 0.6282321355560618,
+        "pred_fraction": 0.014835352019773703
+       },
+       {
+        "threshold": 0.9995,
+        "cl_f1": 0.6404090418373474,
+        "cl_precision": 0.8446109876615092,
+        "cl_recall": 0.5462972084535811,
+        "pred_fraction": 0.010256884191909307
+       },
+       {
+        "threshold": 0.9999,
+        "cl_f1": 0.39792914952911207,
+        "cl_precision": 0.8418628699688753,
+        "cl_recall": 0.28572027455501287,
+        "pred_fraction": 0.002958807199135988
+       }
+      ]
+     ]
+    },
+    "g1old_sprouts_dvc": null,
+    "g1_sprouts_dvc": null
+   },
+   "order": [
+    "r2_units_loss_dvc",
+    "g1old_units_dvc",
+    "g1_units_dvc",
+    "g1s_units_dvc",
+    "g1l_units_dvc",
+    "r2_sprouts_loss_dvc",
+    "g1old_sprouts_dvc",
+    "g1_sprouts_dvc"
+   ],
+   "words_of_set": {
+    "r2_units_loss_dvc": "old label on OTHER pictures (form 'loss'), units",
+    "g1old_units_dvc": "old label, same pictures, units",
+    "g1_units_dvc": "NEW rule, units",
+    "g1s_units_dvc": "stricter variant (ring 20 px), units",
+    "g1l_units_dvc": "looser variant (ring 30 px), units",
+    "r2_sprouts_loss_dvc": "old label on OTHER pictures (form 'loss'), sprouts",
+    "g1old_sprouts_dvc": "old label, same pictures, sprouts",
+    "g1_sprouts_dvc": "NEW rule, sprouts"
+   },
+   "new_minus_old": {
+    "g1_units_dvc": null,
+    "g1_sprouts_dvc": null,
+    "g1s_units_dvc": null,
+    "g1l_units_dvc": null
+   },
+   "more_pairs": [],
+   "marks": {}
+  },
+  "octa500_3m": {
+   "words": "OCTA-500 3 mm, large vessels (Dice; eyes 10301 to 10450, validation part 10441 to 10450)",
+   "label_kind": "large (OCTA-500)",
+   "primary": "dice",
+   "filter": {
+    "method": "adaptive_threshold",
+    "whole": 0.8121766920660753,
+    "validation_part": 0.8018744232123491,
+    "training_part": 0.8129125684127702,
+    "marks_real": 0.06476843836565097
+   },
+   "bar": {
+    "nullcurves": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "thresholds": [
+      0.45,
+      0.45,
+      0.5
+     ],
+     "own": [
+      0.6145977695451158,
+      0.5975524312251195,
+      0.6217029042532736
+     ],
+     "own_validation_part": [
+      0.6040262250334437,
+      0.5873493716855612,
+      0.6078858119899687
+     ],
+     "marks_real": [
+      0.032503534741458916,
+      0.031318747114496774,
+      0.03422300611726685
+     ],
+     "graders_mark": 0.0654920504385965,
+     "set_label_fraction": 0.0668126250384734,
+     "warnings": [
+      "device of the set is generic, of the test set optovue_rtvue_xr",
+      "slab of the set is svc, of the test set inner_retina"
+     ],
+     "threshold_at_an_end_of_the_grid": [
+      false,
+      false,
+      false
+     ],
+     "read_again": true,
+     "seeds_read_again": [
+      0,
+      1,
+      2
+     ],
+     "marks_own_pictures": [
+      0.07867288492613111,
+      0.07548692867036012,
+      0.0763536617036011
+     ],
+     "label_on_own_pictures": [
+      0.0712437961680517,
+      0.0712437961680517,
+      0.0712437961680517
+     ],
+     "dice_on_own_pictures": [
+      0.6714475567240504,
+      0.6772266612932569,
+      0.6708338481004948
+     ],
+     "graders": [
+      0.6220382401076539,
+      0.6077184249202187,
+      0.624724036747801
+     ],
+     "graders_validation_part": [
+      0.5903106503071597,
+      0.5803457419190132,
+      0.5954056175392941
+     ],
+     "graders_threshold": [
+      0.03489140853173684,
+      0.03422415769239588,
+      0.04653047451473147
+     ],
+     "best": [
+      0.652156419484096,
+      0.6364209248999707,
+      0.6512181823676597
+     ],
+     "best_threshold": [
+      0.10156092789763664,
+      0.09796880429755393,
+      0.14185106490048777
+     ],
+     "cldice_own": [
+      0.610638441322548,
+      0.5960970933646269,
+      0.6230304038298321
+     ],
+     "cldice_graders": [
+      0.5727945966363649,
+      0.5527378860264347,
+      0.5783663473468066
+     ],
+     "cl_recall_own": [
+      0.5179234181810437,
+      0.4935896159210381,
+      0.5434260187465159
+     ],
+     "cl_precision_own": [
+      0.9226676432816748,
+      0.923046001199491,
+      0.8913961985638394
+     ],
+     "cl_recall_graders": [
+      0.6366790209219089,
+      0.6305465484142962,
+      0.6458090210728216
+     ],
+     "cl_precision_graders": [
+      0.6224103954822211,
+      0.5842554325884712,
+      0.6123707011396401
+     ],
+     "break_even": [
+      0.6251940799492185,
+      0.6111731131023894,
+      0.6281917664666884
+     ],
+     "label_left_unmarked": [
+      0.5368139076108327,
+      0.554940812466887,
+      0.5242703582093169
+     ],
+     "record_made_again_to": [
+      0.0,
+      0.0,
+      0.0001620738526083576
+     ],
+     "threshold_chosen_again_is_the_record's": [
+      true,
+      true,
+      true
+     ],
+     "tag": "nullcurves",
+     "primary": "dice"
+    },
+    "kreitner": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "thresholds": [
+      0.55,
+      0.55,
+      0.55
+     ],
+     "own": [
+      0.7882074757129545,
+      0.7913600501474853,
+      0.7926601355311934
+     ],
+     "own_validation_part": [
+      0.7868901827594199,
+      0.7899509923074894,
+      0.7907813029768155
+     ],
+     "marks_real": [
+      0.08059275450138502,
+      0.08261570867959372,
+      0.08214053843490304
+     ],
+     "graders_mark": 0.0654920504385965,
+     "set_label_fraction": 0.09140976069559852,
+     "warnings": [],
+     "threshold_at_an_end_of_the_grid": [
+      false,
+      false,
+      false
+     ],
+     "read_again": true,
+     "seeds_read_again": [
+      0,
+      1,
+      2
+     ],
+     "marks_own_pictures": [
+      0.09714876211911358,
+      0.09648783760387811,
+      0.09812997749307478
+     ],
+     "label_on_own_pictures": [
+      0.09105371364265928,
+      0.09105371364265928,
+      0.09105371364265928
+     ],
+     "dice_on_own_pictures": [
+      0.8091851078006816,
+      0.8137567536088872,
+      0.8146893081922947
+     ],
+     "graders": [
+      0.802125912448048,
+      0.8039089020869761,
+      0.807245405781901
+     ],
+     "graders_validation_part": [
+      0.8028741938172692,
+      0.8055998972575148,
+      0.8070325029459848
+     ],
+     "graders_threshold": [
+      0.8965995485417504,
+      0.907207046882843,
+      0.9088770389851438
+     ],
+     "best": [
+      0.8029596733016723,
+      0.8068418475763989,
+      0.8086922903788747
+     ],
+     "best_threshold": [
+      0.8556968659094812,
+      0.8455347349164652,
+      0.8652969480479719
+     ],
+     "cldice_own": [
+      0.8636739024011513,
+      0.8720745626454913,
+      0.87288597740794
+     ],
+     "cldice_graders": [
+      0.8346208892195665,
+      0.8379075262426477,
+      0.8405262232751366
+     ],
+     "cl_recall_own": [
+      0.8798306556456023,
+      0.8992880416498281,
+      0.8990655505910251
+     ],
+     "cl_precision_own": [
+      0.9375006273374252,
+      0.9318910003546343,
+      0.9338038419076815
+     ],
+     "cl_recall_graders": [
+      0.806559039914744,
+      0.8048297216340513,
+      0.8168137423247749
+     ],
+     "cl_precision_graders": [
+      0.9732222333142043,
+      0.9770622520551634,
+      0.9751466277845259
+     ],
+     "break_even": [
+      0.8043838783729143,
+      0.8076190365632571,
+      0.8098759901858296
+     ],
+     "label_left_unmarked": [
+      0.11942036200939114,
+      0.10358231346316736,
+      0.10486001958415071
+     ],
+     "record_made_again_to": [
+      0.0,
+      0.0,
+      8.677176930649289e-05
+     ],
+     "threshold_chosen_again_is_the_record's": [
+      true,
+      true,
+      true
+     ],
+     "tag": "kreitner",
+     "primary": "dice"
+    },
+    "kreitnerstroke": {
+     "seeds": [
+      0
+     ],
+     "thresholds": [
+      0.5
+     ],
+     "own": [
+      0.8314902178640821
+     ],
+     "own_validation_part": [
+      0.8252638226259492
+     ],
+     "marks_real": [
+      0.06024548418744229
+     ],
+     "graders_mark": 0.0654920504385965,
+     "set_label_fraction": 0.06687240304709147,
+     "warnings": [],
+     "threshold_at_an_end_of_the_grid": [
+      false
+     ],
+     "read_again": true,
+     "seeds_read_again": [
+      0
+     ],
+     "marks_own_pictures": [
+      0.07185162742382271
+     ],
+     "label_on_own_pictures": [
+      0.06691871537396123
+     ],
+     "dice_on_own_pictures": [
+      0.7463943578572143
+     ],
+     "graders": [
+      0.8342187090806005
+     ],
+     "graders_validation_part": [
+      0.8255691260294707
+     ],
+     "graders_threshold": [
+      0.31431988606174616
+     ],
+     "best": [
+      0.8342905290463849
+     ],
+     "best_threshold": [
+      0.3362613025956473
+     ],
+     "cldice_own": [
+      0.8717315111976113
+     ],
+     "cldice_graders": [
+      0.8699535610508953
+     ],
+     "cl_recall_own": [
+      0.8942558485743499
+     ],
+     "cl_precision_own": [
+      0.9297491508586434
+     ],
+     "cl_recall_graders": [
+      0.9081093017195879
+     ],
+     "cl_precision_graders": [
+      0.9117530153747339
+     ],
+     "break_even": [
+      0.8369500315587272
+     ],
+     "label_left_unmarked": [
+      0.20117372727803437
+     ],
+     "record_made_again_to": [
+      0.0
+     ],
+     "threshold_chosen_again_is_the_record's": [
+      true
+     ],
+     "tag": "kreitnerstroke",
+     "primary": "dice"
+    }
+   },
+   "sets": {
+    "r2_units_all_inner": {
+     "seeds": [
+      0,
+      1
+     ],
+     "thresholds": [
+      0.5,
+      0.5
+     ],
+     "own": [
+      0.8057308852813204,
+      0.8048548739642484
+     ],
+     "own_validation_part": [
+      0.8048362021532321,
+      0.8030538148420685
+     ],
+     "marks_real": [
+      0.04884464450600185,
+      0.04901662049861496
+     ],
+     "graders_mark": 0.0654920504385965,
+     "set_label_fraction": 0.06218819152577455,
+     "warnings": [],
+     "threshold_at_an_end_of_the_grid": [
+      false,
+      false
+     ],
+     "read_again": true,
+     "seeds_read_again": [
+      0,
+      1
+     ],
+     "marks_own_pictures": [
+      0.05369681055709449,
+      0.054572079870729456
+     ],
+     "label_on_own_pictures": [
+      0.05073916974453678,
+      0.05073916974453678
+     ],
+     "dice_on_own_pictures": [
+      0.8913609531654433,
+      0.893161347151677
+     ],
+     "graders": [
+      0.8363014286427044,
+      0.8384483808706572
+     ],
+     "graders_validation_part": [
+      0.8315648057634373,
+      0.832938471078324
+     ],
+     "graders_threshold": [
+      0.014202961372691125,
+      0.012868764196052507
+     ],
+     "best": [
+      0.8379066004113412,
+      0.8390232489037279
+     ],
+     "best_threshold": [
+      0.024127021417669196,
+      0.016626356107881622
+     ],
+     "cldice_own": [
+      0.8595750582897703,
+      0.8590542584933712
+     ],
+     "cldice_graders": [
+      0.8901953175917963,
+      0.8947911516865785
+     ],
+     "cl_recall_own": [
+      0.8134150264616699,
+      0.8163973101052867
+     ],
+     "cl_precision_own": [
+      0.9942847960335884,
+      0.9929746542677742
+     ],
+     "cl_recall_graders": [
+      0.9018484896361698,
+      0.898187725720682
+     ],
+     "cl_precision_graders": [
+      0.9600385978549192,
+      0.9631988845309915
+     ],
+     "break_even": [
+      0.8384983885788423,
+      0.8404109884610648
+     ],
+     "label_left_unmarked": [
+      0.2970776878365682,
+      0.29683977014507473
+     ],
+     "record_made_again_to": [
+      0.00011253260081989236,
+      0.00012450679333309012
+     ],
+     "threshold_chosen_again_is_the_record's": [
+      true,
+      true
+     ],
+     "tag": "r2_units_all_inner",
+     "primary": "dice"
+    },
+    "r2_units_loss_inner_large2": {
+     "seeds": [
+      0,
+      1
+     ],
+     "thresholds": [
+      0.5,
+      0.5
+     ],
+     "own": [
+      0.8619861355488649,
+      0.8582899620944541
+     ],
+     "own_validation_part": [
+      0.8613669079622636,
+      0.8595555605296334
+     ],
+     "marks_real": [
+      0.05735673476454295,
+      0.05640899122807017
+     ],
+     "graders_mark": 0.0654920504385965,
+     "set_label_fraction": 0.08332325894704998,
+     "warnings": [],
+     "threshold_at_an_end_of_the_grid": [
+      false,
+      false
+     ],
+     "read_again": true,
+     "seeds_read_again": [
+      0,
+      1
+     ],
+     "marks_own_pictures": [
+      0.07007685056940598,
+      0.06753520313942751
+     ],
+     "label_on_own_pictures": [
+      0.0665613457987073,
+      0.0665613457987073
+     ],
+     "dice_on_own_pictures": [
+      0.8975117271760128,
+      0.9040443238736562
+     ],
+     "graders": [
+      0.8680450705123123,
+      0.8659298728941154
+     ],
+     "graders_validation_part": [
+      0.8638580957108968,
+      0.862564522870556
+     ],
+     "graders_threshold": [
+      0.08948005933356144,
+      0.07175754226375133
+     ],
+     "best": [
+      0.868500610600455,
+      0.8665901152061596
+     ],
+     "best_threshold": [
+      0.13238887354206538,
+      0.10526938952250978
+     ],
+     "cldice_own": [
+      0.8622064366045358,
+      0.8548692839368982
+     ],
+     "cldice_graders": [
+      0.8825965006686416,
+      0.879450413306979
+     ],
+     "cl_recall_own": [
+      0.8187832199341442,
+      0.8029081472350849
+     ],
+     "cl_precision_own": [
+      0.9909467002222511,
+      0.9931379337836677
+     ],
+     "cl_recall_graders": [
+      0.8670416265361716,
+      0.85679454932338
+     ],
+     "cl_precision_graders": [
+      0.977815443108099,
+      0.9777515842362069
+     ],
+     "break_even": [
+      0.8700096053334585,
+      0.8681082319465803
+     ],
+     "label_left_unmarked": [
+      0.19110077686735097,
+      0.20069348601187165
+     ],
+     "record_made_again_to": [
+      0.00013005900824425431,
+      8.449668801491228e-05
+     ],
+     "threshold_chosen_again_is_the_record's": [
+      true,
+      true
+     ],
+     "tag": "r2_units_loss_inner_large2",
+     "primary": "dice"
+    },
+    "g1lumen_units_inner": null,
+    "g1_units_inner": null,
+    "r2_sprouts_all_inner": {
+     "seeds": [
+      0,
+      1
+     ],
+     "thresholds": [
+      0.5,
+      0.5
+     ],
+     "own": [
+      0.8095097642391818,
+      0.8116169142747137
+     ],
+     "own_validation_part": [
+      0.8060551136446508,
+      0.809161089783917
+     ],
+     "marks_real": [
+      0.04971541724376732,
+      0.05030651258079409
+     ],
+     "graders_mark": 0.0654920504385965,
+     "set_label_fraction": 0.06271156211194961,
+     "warnings": [],
+     "threshold_at_an_end_of_the_grid": [
+      false,
+      false
+     ],
+     "read_again": true,
+     "seeds_read_again": [
+      0,
+      1
+     ],
+     "marks_own_pictures": [
+      0.05164449638350262,
+      0.05201239804555248
+     ],
+     "label_on_own_pictures": [
+      0.05073916974453678,
+      0.05073916974453678
+     ],
+     "dice_on_own_pictures": [
+      0.8868560439362356,
+      0.894630742431588
+     ],
+     "graders": [
+      0.8365973628882,
+      0.8371952162694072
+     ],
+     "graders_validation_part": [
+      0.8305215331261829,
+      0.8325771091378078
+     ],
+     "graders_threshold": [
+      0.017293156569905425,
+      0.017293156569905425
+     ],
+     "best": [
+      0.8378413136806404,
+      0.8381697484087874
+     ],
+     "best_threshold": [
+      0.02711971720176304,
+      0.025580788312007684
+     ],
+     "cldice_own": [
+      0.8639843589198613,
+      0.8673558651590857
+     ],
+     "cldice_graders": [
+      0.8904308725578888,
+      0.8943697976909701
+     ],
+     "cl_recall_own": [
+      0.8212949497731467,
+      0.8294299624511943
+     ],
+     "cl_precision_own": [
+      0.9929273409778735,
+      0.990788300129268
+     ],
+     "cl_recall_graders": [
+      0.9028685113108131,
+      0.9018945765767528
+     ],
+     "cl_precision_graders": [
+      0.9592337552836174,
+      0.9597989606247301
+     ],
+     "break_even": [
+      0.8385709164181688,
+      0.8394611884342271
+     ],
+     "label_left_unmarked": [
+      0.28845317151993055,
+      0.28291607783873807
+     ],
+     "record_made_again_to": [
+      0.00014807334532518368,
+      9.840247797843205e-05
+     ],
+     "threshold_chosen_again_is_the_record's": [
+      true,
+      true
+     ],
+     "tag": "r2_sprouts_all_inner",
+     "primary": "dice"
+    },
+    "r2_sprouts_loss_inner_large2": {
+     "seeds": [
+      0,
+      1
+     ],
+     "thresholds": [
+      0.5,
+      0.5
+     ],
+     "own": [
+      0.8654560823867886,
+      0.8635166341790459
+     ],
+     "own_validation_part": [
+      0.8632548495596201,
+      0.8613478252118052
+     ],
+     "marks_real": [
+      0.05870036934441366,
+      0.057759478878116347
+     ],
+     "graders_mark": 0.0654920504385965,
+     "set_label_fraction": 0.08515032974336938,
+     "warnings": [],
+     "threshold_at_an_end_of_the_grid": [
+      false,
+      false
+     ],
+     "read_again": true,
+     "seeds_read_again": [
+      0,
+      1
+     ],
+     "marks_own_pictures": [
+      0.0707164704524469,
+      0.06713363727300709
+     ],
+     "label_on_own_pictures": [
+      0.06944324215143122,
+      0.06944324215143122
+     ],
+     "dice_on_own_pictures": [
+      0.8799259752099023,
+      0.884409432072855
+     ],
+     "graders": [
+      0.8673091213541861,
+      0.8683127310767865
+     ],
+     "graders_validation_part": [
+      0.8637462384119949,
+      0.8646115857494655
+     ],
+     "graders_threshold": [
+      0.14430313409051873,
+      0.11711899087578052
+     ],
+     "best": [
+      0.8685585637585459,
+      0.8692894725231352
+     ],
+     "best_threshold": [
+      0.2460112835510519,
+      0.20100899975052938
+     ],
+     "cldice_own": [
+      0.8692816047060364,
+      0.8632333610807111
+     ],
+     "cldice_graders": [
+      0.8817172654873089,
+      0.8808031425144011
+     ],
+     "cl_recall_own": [
+      0.8365196334300647,
+      0.8233870120999597
+     ],
+     "cl_precision_own": [
+      0.9854259265508348,
+      0.9866439886746715
+     ],
+     "cl_recall_graders": [
+      0.8730806748903019,
+      0.8694686308996799
+     ],
+     "cl_precision_graders": [
+      0.9694826018727412,
+      0.9699081449003862
+     ],
+     "break_even": [
+      0.8697199662557358,
+      0.8707421662149287
+     ],
+     "label_left_unmarked": [
+      0.1789592643056273,
+      0.18698788492273732
+     ],
+     "record_made_again_to": [
+      0.00013306896421039216,
+      0.00011273020694890779
+     ],
+     "threshold_chosen_again_is_the_record's": [
+      true,
+      true
+     ],
+     "tag": "r2_sprouts_loss_inner_large2",
+     "primary": "dice"
+    },
+    "g1lumen_sprouts_inner": null,
+    "g1_sprouts_inner": null
+   },
+   "order": [
+    "r2_units_all_inner",
+    "r2_units_loss_inner_large2",
+    "g1lumen_units_inner",
+    "g1_units_inner",
+    "r2_sprouts_all_inner",
+    "r2_sprouts_loss_inner_large2",
+    "g1lumen_sprouts_inner",
+    "g1_sprouts_inner"
+   ],
+   "words_of_set": {
+    "r2_units_all_inner": "pilot's label, same pictures, units",
+    "r2_units_loss_inner_large2": "large2 by lumen on OTHER pictures (form 'loss'), units",
+    "g1lumen_units_inner": "large2 by lumen, same pictures, units",
+    "g1_units_inner": "NEW: large2 read from the picture, units",
+    "r2_sprouts_all_inner": "pilot's label, same pictures, sprouts",
+    "r2_sprouts_loss_inner_large2": "large2 by lumen on OTHER pictures (form 'loss'), sprouts",
+    "g1lumen_sprouts_inner": "large2 by lumen, same pictures, sprouts",
+    "g1_sprouts_inner": "NEW: large2 read from the picture, sprouts"
+   },
+   "new_minus_old": {
+    "g1_units_inner": null,
+    "g1_sprouts_inner": null,
+    "g1lumen_units_inner": null,
+    "g1lumen_sprouts_inner": null
+   },
+   "more_pairs": [],
+   "marks": {}
+  }
+ }
+}

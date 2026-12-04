@@ -1,0 +1,1598 @@
+{
+ "triton/superficial/real/bytes": {
+  "n": 6,
+  "median": 370455.0,
+  "min": 370455.0,
+  "max": 370455.0,
+  "apart_from_real": false
+ },
+ "triton/superficial/physics/bytes": {
+  "n": 6,
+  "median": 370455.0,
+  "min": 370455.0,
+  "max": 370455.0,
+  "apart_from_real": false
+ },
+ "triton/superficial/export/bytes": {
+  "n": 6,
+  "median": 370455.0,
+  "min": 370455.0,
+  "max": 370455.0,
+  "apart_from_real": false
+ },
+ "triton/superficial/real/mean": {
+  "n": 6,
+  "median": 72.98991110846606,
+  "min": 68.4153203990651,
+  "max": 77.66913737880887,
+  "apart_from_real": false
+ },
+ "triton/superficial/physics/mean": {
+  "n": 6,
+  "median": 56.22241684340374,
+  "min": 47.52713545273546,
+  "max": 58.75403068732687,
+  "apart_from_real": true
+ },
+ "triton/superficial/export/mean": {
+  "n": 6,
+  "median": 106.07894195810249,
+  "min": 101.46065886859418,
+  "max": 108.11976010647507,
+  "apart_from_real": true
+ },
+ "triton/superficial/real/sd": {
+  "n": 6,
+  "median": 51.161451363014706,
+  "min": 50.19774334771643,
+  "max": 52.88958141624945,
+  "apart_from_real": false
+ },
+ "triton/superficial/physics/sd": {
+  "n": 6,
+  "median": 48.79204663965892,
+  "min": 43.75473082434787,
+  "max": 54.187430882007114,
+  "apart_from_real": false
+ },
+ "triton/superficial/export/sd": {
+  "n": 6,
+  "median": 62.50195821667294,
+  "min": 56.754446864307496,
+  "max": 64.2604166734558,
+  "apart_from_real": true
+ },
+ "triton/superficial/real/min": {
+  "n": 6,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "apart_from_real": false
+ },
+ "triton/superficial/physics/min": {
+  "n": 6,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "apart_from_real": false
+ },
+ "triton/superficial/export/min": {
+  "n": 6,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "apart_from_real": false
+ },
+ "triton/superficial/real/max": {
+  "n": 6,
+  "median": 255.0,
+  "min": 255.0,
+  "max": 255.0,
+  "apart_from_real": false
+ },
+ "triton/superficial/physics/max": {
+  "n": 6,
+  "median": 255.0,
+  "min": 255.0,
+  "max": 255.0,
+  "apart_from_real": false
+ },
+ "triton/superficial/export/max": {
+  "n": 6,
+  "median": 255.0,
+  "min": 255.0,
+  "max": 255.0,
+  "apart_from_real": false
+ },
+ "triton/superficial/real/p1": {
+  "n": 6,
+  "median": 1.5,
+  "min": 1.0,
+  "max": 2.0,
+  "apart_from_real": false
+ },
+ "triton/superficial/physics/p1": {
+  "n": 6,
+  "median": 1.0,
+  "min": 0.0,
+  "max": 1.0,
+  "apart_from_real": false
+ },
+ "triton/superficial/export/p1": {
+  "n": 6,
+  "median": 2.0,
+  "min": 1.0,
+  "max": 3.0,
+  "apart_from_real": false
+ },
+ "triton/superficial/real/p50": {
+  "n": 6,
+  "median": 62.5,
+  "min": 57.0,
+  "max": 68.0,
+  "apart_from_real": false
+ },
+ "triton/superficial/physics/p50": {
+  "n": 6,
+  "median": 40.0,
+  "min": 32.0,
+  "max": 42.0,
+  "apart_from_real": true
+ },
+ "triton/superficial/export/p50": {
+  "n": 6,
+  "median": 105.0,
+  "min": 101.0,
+  "max": 108.0,
+  "apart_from_real": true
+ },
+ "triton/superficial/real/p99": {
+  "n": 6,
+  "median": 235.5,
+  "min": 234.0,
+  "max": 238.0,
+  "apart_from_real": false
+ },
+ "triton/superficial/physics/p99": {
+  "n": 6,
+  "median": 219.5,
+  "min": 203.0,
+  "max": 233.0,
+  "apart_from_real": true
+ },
+ "triton/superficial/export/p99": {
+  "n": 6,
+  "median": 247.0,
+  "min": 241.0,
+  "max": 250.0,
+  "apart_from_real": true
+ },
+ "triton/superficial/real/share_0": {
+  "n": 6,
+  "median": 0.005986517486149584,
+  "min": 0.004917979570637119,
+  "max": 0.006908976800554017,
+  "apart_from_real": false
+ },
+ "triton/superficial/physics/share_0": {
+  "n": 6,
+  "median": 0.007011772853185596,
+  "min": 0.005377856648199446,
+  "max": 0.010344529085872576,
+  "apart_from_real": false
+ },
+ "triton/superficial/export/share_0": {
+  "n": 6,
+  "median": 0.004717797783933518,
+  "min": 0.0037709920360110803,
+  "max": 0.007103748268698061,
+  "apart_from_real": false
+ },
+ "triton/superficial/real/share_255": {
+  "n": 6,
+  "median": 0.0007128094702216067,
+  "min": 0.0003841326177285319,
+  "max": 0.001025255367036011,
+  "apart_from_real": false
+ },
+ "triton/superficial/physics/share_255": {
+  "n": 6,
+  "median": 0.0005004544667590028,
+  "min": 0.00016771987534626039,
+  "max": 0.0010874740304709142,
+  "apart_from_real": false
+ },
+ "triton/superficial/export/share_255": {
+  "n": 6,
+  "median": 0.0030203103358725763,
+  "min": 0.0018097515581717452,
+  "max": 0.004011751211911357,
+  "apart_from_real": true
+ },
+ "triton/superficial/real/levels": {
+  "n": 6,
+  "median": 256.0,
+  "min": 256.0,
+  "max": 256.0,
+  "apart_from_real": false
+ },
+ "triton/superficial/physics/levels": {
+  "n": 6,
+  "median": 256.0,
+  "min": 256.0,
+  "max": 256.0,
+  "apart_from_real": false
+ },
+ "triton/superficial/export/levels": {
+  "n": 6,
+  "median": 256.0,
+  "min": 256.0,
+  "max": 256.0,
+  "apart_from_real": false
+ },
+ "triton/superficial/real/frame_over_inside": {
+  "n": 6,
+  "median": 1.0170120308185497,
+  "min": 0.9595908823232144,
+  "max": 1.0747004412435186,
+  "apart_from_real": false
+ },
+ "triton/superficial/physics/frame_over_inside": {
+  "n": 6,
+  "median": 0.9821486154600931,
+  "min": 0.9389646407752819,
+  "max": 1.0394484946908353,
+  "apart_from_real": false
+ },
+ "triton/superficial/export/frame_over_inside": {
+  "n": 6,
+  "median": 0.9972938426638471,
+  "min": 0.9651396985956398,
+  "max": 1.030158844517276,
+  "apart_from_real": false
+ },
+ "triton/superficial/real/first_col_over_next": {
+  "n": 6,
+  "median": 1.0221391549237584,
+  "min": 0.9177951346907192,
+  "max": 1.1155023602140983,
+  "apart_from_real": false
+ },
+ "triton/superficial/physics/first_col_over_next": {
+  "n": 6,
+  "median": 0.9982361764451806,
+  "min": 0.9390395941705001,
+  "max": 1.0835096330145835,
+  "apart_from_real": false
+ },
+ "triton/superficial/export/first_col_over_next": {
+  "n": 6,
+  "median": 0.9872559131395243,
+  "min": 0.9542258965848326,
+  "max": 1.0446623516888245,
+  "apart_from_real": false
+ },
+ "triton/superficial/real/last_col_over_next": {
+  "n": 6,
+  "median": 0.9819052066571785,
+  "min": 0.900516366376349,
+  "max": 1.0023400665904785,
+  "apart_from_real": false
+ },
+ "triton/superficial/physics/last_col_over_next": {
+  "n": 6,
+  "median": 0.9991591746983577,
+  "min": 0.9809096999538189,
+  "max": 1.0441160329788814,
+  "apart_from_real": false
+ },
+ "triton/superficial/export/last_col_over_next": {
+  "n": 6,
+  "median": 1.0211564491217757,
+  "min": 0.9588845502840576,
+  "max": 1.089683480866031,
+  "apart_from_real": false
+ },
+ "triton/superficial/real/first_row_over_next": {
+  "n": 6,
+  "median": 1.0874509135733645,
+  "min": 0.9684510985165566,
+  "max": 1.1717696975677143,
+  "apart_from_real": false
+ },
+ "triton/superficial/physics/first_row_over_next": {
+  "n": 6,
+  "median": 0.9979124498648376,
+  "min": 0.9271294895196477,
+  "max": 1.056148922592996,
+  "apart_from_real": false
+ },
+ "triton/superficial/export/first_row_over_next": {
+  "n": 6,
+  "median": 0.9875793153570711,
+  "min": 0.9317062146892655,
+  "max": 1.0624146833639978,
+  "apart_from_real": false
+ },
+ "triton/superficial/real/last_row_over_next": {
+  "n": 6,
+  "median": 1.0648057862000322,
+  "min": 0.9270772023981724,
+  "max": 1.197069955325988,
+  "apart_from_real": false
+ },
+ "triton/superficial/physics/last_row_over_next": {
+  "n": 6,
+  "median": 1.0356410472550683,
+  "min": 0.9798390572232277,
+  "max": 1.0841446780490098,
+  "apart_from_real": false
+ },
+ "triton/superficial/export/last_row_over_next": {
+  "n": 6,
+  "median": 1.0372244758572928,
+  "min": 0.9924151350726899,
+  "max": 1.0467696473440853,
+  "apart_from_real": false
+ },
+ "triton/superficial/real/blocks_16": {
+  "n": 6,
+  "median": 0.9945646813699824,
+  "min": 0.9444557856564284,
+  "max": 1.0176402565196525,
+  "apart_from_real": false
+ },
+ "triton/superficial/physics/blocks_16": {
+  "n": 6,
+  "median": 1.103700474695282,
+  "min": 1.0934990949536594,
+  "max": 1.1602619671887453,
+  "apart_from_real": true
+ },
+ "triton/superficial/export/blocks_16": {
+  "n": 6,
+  "median": 1.0088483533913533,
+  "min": 1.0021077467592305,
+  "max": 1.0252198089903315,
+  "apart_from_real": false
+ },
+ "triton/superficial/real/fine_detail": {
+  "n": 6,
+  "median": 13.87016333564554,
+  "min": 12.465425301309287,
+  "max": 14.989616751929246,
+  "apart_from_real": false
+ },
+ "triton/superficial/physics/fine_detail": {
+  "n": 6,
+  "median": 9.148602109165004,
+  "min": 7.971183235064597,
+  "max": 9.38040026445851,
+  "apart_from_real": true
+ },
+ "triton/superficial/export/fine_detail": {
+  "n": 6,
+  "median": 16.5172439954912,
+  "min": 15.846340392785919,
+  "max": 16.894216595855372,
+  "apart_from_real": true
+ },
+ "triton/superficial/real/rows_over_columns": {
+  "n": 6,
+  "median": 1.5062205034915264,
+  "min": 1.2442817192375588,
+  "max": 1.6528012412948312,
+  "apart_from_real": false
+ },
+ "triton/superficial/physics/rows_over_columns": {
+  "n": 6,
+  "median": 1.1715711876853052,
+  "min": 1.119594065262745,
+  "max": 1.3551776356277885,
+  "apart_from_real": false
+ },
+ "triton/superficial/export/rows_over_columns": {
+  "n": 6,
+  "median": 1.3757858402601963,
+  "min": 1.2809266426246435,
+  "max": 1.5512801888794334,
+  "apart_from_real": false
+ },
+ "triton/deep/real/bytes": {
+  "n": 6,
+  "median": 370455.0,
+  "min": 370455.0,
+  "max": 370455.0,
+  "apart_from_real": false
+ },
+ "triton/deep/physics/bytes": {
+  "n": 6,
+  "median": 370455.0,
+  "min": 370455.0,
+  "max": 370455.0,
+  "apart_from_real": false
+ },
+ "triton/deep/export/bytes": {
+  "n": 6,
+  "median": 370455.0,
+  "min": 370455.0,
+  "max": 370455.0,
+  "apart_from_real": false
+ },
+ "triton/deep/real/mean": {
+  "n": 6,
+  "median": 81.55623755626732,
+  "min": 77.36602969182826,
+  "max": 85.01267637638504,
+  "apart_from_real": false
+ },
+ "triton/deep/physics/mean": {
+  "n": 6,
+  "median": 24.817917081457757,
+  "min": 22.361490434556785,
+  "max": 28.5944993291205,
+  "apart_from_real": true
+ },
+ "triton/deep/export/mean": {
+  "n": 6,
+  "median": 60.5986531011946,
+  "min": 58.041940789473685,
+  "max": 62.552674861495845,
+  "apart_from_real": true
+ },
+ "triton/deep/real/sd": {
+  "n": 6,
+  "median": 46.91336442156879,
+  "min": 44.462276255749764,
+  "max": 47.51281716982753,
+  "apart_from_real": false
+ },
+ "triton/deep/physics/sd": {
+  "n": 6,
+  "median": 21.4807782403416,
+  "min": 17.662462062118614,
+  "max": 25.56979174427575,
+  "apart_from_real": true
+ },
+ "triton/deep/export/sd": {
+  "n": 6,
+  "median": 38.64888261690366,
+  "min": 35.62331648739691,
+  "max": 41.628980709546,
+  "apart_from_real": true
+ },
+ "triton/deep/real/min": {
+  "n": 6,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "apart_from_real": false
+ },
+ "triton/deep/physics/min": {
+  "n": 6,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "apart_from_real": false
+ },
+ "triton/deep/export/min": {
+  "n": 6,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "apart_from_real": false
+ },
+ "triton/deep/real/max": {
+  "n": 6,
+  "median": 255.0,
+  "min": 255.0,
+  "max": 255.0,
+  "apart_from_real": false
+ },
+ "triton/deep/physics/max": {
+  "n": 6,
+  "median": 227.0,
+  "min": 185.0,
+  "max": 255.0,
+  "apart_from_real": false
+ },
+ "triton/deep/export/max": {
+  "n": 6,
+  "median": 254.5,
+  "min": 252.0,
+  "max": 255.0,
+  "apart_from_real": false
+ },
+ "triton/deep/real/p1": {
+  "n": 6,
+  "median": 14.0,
+  "min": 13.0,
+  "max": 16.0,
+  "apart_from_real": false
+ },
+ "triton/deep/physics/p1": {
+  "n": 6,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "apart_from_real": true
+ },
+ "triton/deep/export/p1": {
+  "n": 6,
+  "median": 9.0,
+  "min": 8.0,
+  "max": 9.0,
+  "apart_from_real": true
+ },
+ "triton/deep/real/p50": {
+  "n": 6,
+  "median": 72.0,
+  "min": 67.0,
+  "max": 76.0,
+  "apart_from_real": false
+ },
+ "triton/deep/physics/p50": {
+  "n": 6,
+  "median": 18.5,
+  "min": 18.0,
+  "max": 21.0,
+  "apart_from_real": true
+ },
+ "triton/deep/export/p50": {
+  "n": 6,
+  "median": 48.5,
+  "min": 47.0,
+  "max": 50.0,
+  "apart_from_real": true
+ },
+ "triton/deep/real/p99": {
+  "n": 6,
+  "median": 209.18499999999767,
+  "min": 202.0,
+  "max": 212.0,
+  "apart_from_real": false
+ },
+ "triton/deep/physics/p99": {
+  "n": 6,
+  "median": 103.0,
+  "min": 83.0,
+  "max": 122.0,
+  "apart_from_real": true
+ },
+ "triton/deep/export/p99": {
+  "n": 6,
+  "median": 171.5,
+  "min": 159.0,
+  "max": 184.0,
+  "apart_from_real": true
+ },
+ "triton/deep/real/share_0": {
+  "n": 6,
+  "median": 1.3525796398891966e-05,
+  "min": 2.7051592797783934e-06,
+  "max": 5.4103185595567865e-05,
+  "apart_from_real": false
+ },
+ "triton/deep/physics/share_0": {
+  "n": 6,
+  "median": 0.013831479397506924,
+  "min": 0.012422091412742382,
+  "max": 0.01458351367728532,
+  "apart_from_real": true
+ },
+ "triton/deep/export/share_0": {
+  "n": 6,
+  "median": 0.000330029432132964,
+  "min": 0.0003137984764542936,
+  "max": 0.0003733119806094183,
+  "apart_from_real": true
+ },
+ "triton/deep/real/share_255": {
+  "n": 6,
+  "median": 5.816092451523546e-05,
+  "min": 8.11547783933518e-06,
+  "max": 0.00014878376038781162,
+  "apart_from_real": false
+ },
+ "triton/deep/physics/share_255": {
+  "n": 6,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 2.7051592797783934e-06,
+  "apart_from_real": true
+ },
+ "triton/deep/export/share_255": {
+  "n": 6,
+  "median": 6.762898199445983e-06,
+  "min": 0.0,
+  "max": 3.7872229916897504e-05,
+  "apart_from_real": false
+ },
+ "triton/deep/real/levels": {
+  "n": 6,
+  "median": 256.0,
+  "min": 256.0,
+  "max": 256.0,
+  "apart_from_real": false
+ },
+ "triton/deep/physics/levels": {
+  "n": 6,
+  "median": 208.5,
+  "min": 174.0,
+  "max": 231.0,
+  "apart_from_real": true
+ },
+ "triton/deep/export/levels": {
+  "n": 6,
+  "median": 255.0,
+  "min": 238.0,
+  "max": 256.0,
+  "apart_from_real": false
+ },
+ "triton/deep/real/frame_over_inside": {
+  "n": 6,
+  "median": 0.9959799923310533,
+  "min": 0.9714909479610789,
+  "max": 1.0482193384887972,
+  "apart_from_real": false
+ },
+ "triton/deep/physics/frame_over_inside": {
+  "n": 6,
+  "median": 1.0414547010055761,
+  "min": 0.923315012660203,
+  "max": 1.0957040201357315,
+  "apart_from_real": false
+ },
+ "triton/deep/export/frame_over_inside": {
+  "n": 6,
+  "median": 0.9766854688093195,
+  "min": 0.9226130650721891,
+  "max": 1.0704372519190246,
+  "apart_from_real": false
+ },
+ "triton/deep/real/first_col_over_next": {
+  "n": 6,
+  "median": 1.0219556420473346,
+  "min": 0.9294154634936757,
+  "max": 1.0895221193342015,
+  "apart_from_real": false
+ },
+ "triton/deep/physics/first_col_over_next": {
+  "n": 6,
+  "median": 1.0589392654002228,
+  "min": 0.9505111302187828,
+  "max": 1.152983653256927,
+  "apart_from_real": false
+ },
+ "triton/deep/export/first_col_over_next": {
+  "n": 6,
+  "median": 1.0369783003435944,
+  "min": 0.9057100904337803,
+  "max": 1.0865547649041574,
+  "apart_from_real": false
+ },
+ "triton/deep/real/last_col_over_next": {
+  "n": 6,
+  "median": 1.0018269091554188,
+  "min": 0.9852823719139021,
+  "max": 1.0159876075532157,
+  "apart_from_real": false
+ },
+ "triton/deep/physics/last_col_over_next": {
+  "n": 6,
+  "median": 0.9899304831358793,
+  "min": 0.8793516403943631,
+  "max": 1.1520670356513405,
+  "apart_from_real": false
+ },
+ "triton/deep/export/last_col_over_next": {
+  "n": 6,
+  "median": 0.9624045317007073,
+  "min": 0.9003559758941776,
+  "max": 1.155771708505005,
+  "apart_from_real": false
+ },
+ "triton/deep/real/first_row_over_next": {
+  "n": 6,
+  "median": 1.0645975714303217,
+  "min": 0.9257399352234701,
+  "max": 1.077140606168118,
+  "apart_from_real": false
+ },
+ "triton/deep/physics/first_row_over_next": {
+  "n": 6,
+  "median": 1.0068470894636858,
+  "min": 0.9443215921655346,
+  "max": 1.0845782320566102,
+  "apart_from_real": false
+ },
+ "triton/deep/export/first_row_over_next": {
+  "n": 6,
+  "median": 0.9745959191341372,
+  "min": 0.8784756119608056,
+  "max": 1.1339732689159765,
+  "apart_from_real": false
+ },
+ "triton/deep/real/last_row_over_next": {
+  "n": 6,
+  "median": 1.0337649480035598,
+  "min": 0.9902447771899937,
+  "max": 1.112660056499355,
+  "apart_from_real": false
+ },
+ "triton/deep/physics/last_row_over_next": {
+  "n": 6,
+  "median": 0.9814609887498191,
+  "min": 0.8445078459343794,
+  "max": 1.0409236518953549,
+  "apart_from_real": false
+ },
+ "triton/deep/export/last_row_over_next": {
+  "n": 6,
+  "median": 0.9919512477601783,
+  "min": 0.9502015864124534,
+  "max": 1.2197617745063907,
+  "apart_from_real": false
+ },
+ "triton/deep/real/blocks_16": {
+  "n": 6,
+  "median": 0.9772713639217891,
+  "min": 0.9709416220510116,
+  "max": 0.9890336581803517,
+  "apart_from_real": false
+ },
+ "triton/deep/physics/blocks_16": {
+  "n": 6,
+  "median": 1.2027464959082672,
+  "min": 1.1843735583900488,
+  "max": 1.2416329571654134,
+  "apart_from_real": true
+ },
+ "triton/deep/export/blocks_16": {
+  "n": 6,
+  "median": 1.0055485683123182,
+  "min": 0.9839084109183232,
+  "max": 1.0234248913864346,
+  "apart_from_real": false
+ },
+ "triton/deep/real/fine_detail": {
+  "n": 6,
+  "median": 15.278715154339721,
+  "min": 14.112169968785224,
+  "max": 15.945319951443683,
+  "apart_from_real": false
+ },
+ "triton/deep/physics/fine_detail": {
+  "n": 6,
+  "median": 4.999269758519032,
+  "min": 4.575595573571491,
+  "max": 5.610067306858579,
+  "apart_from_real": true
+ },
+ "triton/deep/export/fine_detail": {
+  "n": 6,
+  "median": 11.328726534726439,
+  "min": 10.95032732159889,
+  "max": 11.485232593427556,
+  "apart_from_real": true
+ },
+ "triton/deep/real/rows_over_columns": {
+  "n": 6,
+  "median": 1.3629589396332815,
+  "min": 1.1828372674601815,
+  "max": 1.5003673822166594,
+  "apart_from_real": false
+ },
+ "triton/deep/physics/rows_over_columns": {
+  "n": 6,
+  "median": 1.3578362281871628,
+  "min": 1.2341042686103638,
+  "max": 1.9551531667045314,
+  "apart_from_real": false
+ },
+ "triton/deep/export/rows_over_columns": {
+  "n": 6,
+  "median": 1.9220706986607197,
+  "min": 1.8065311524111436,
+  "max": 2.4018414756646744,
+  "apart_from_real": true
+ },
+ "plex/superficial/real/bytes": {
+  "n": 6,
+  "median": 370455.0,
+  "min": 370455.0,
+  "max": 370455.0,
+  "apart_from_real": false
+ },
+ "plex/superficial/physics/bytes": {
+  "n": 6,
+  "median": 370455.0,
+  "min": 370455.0,
+  "max": 370455.0,
+  "apart_from_real": false
+ },
+ "plex/superficial/export/bytes": {
+  "n": 6,
+  "median": 370455.0,
+  "min": 370455.0,
+  "max": 370455.0,
+  "apart_from_real": false
+ },
+ "plex/superficial/real/mean": {
+  "n": 6,
+  "median": 53.922263190356645,
+  "min": 51.69033230176593,
+  "max": 57.994367858379505,
+  "apart_from_real": false
+ },
+ "plex/superficial/physics/mean": {
+  "n": 6,
+  "median": 40.089378462603875,
+  "min": 36.36961132271468,
+  "max": 41.93986430921053,
+  "apart_from_real": true
+ },
+ "plex/superficial/export/mean": {
+  "n": 6,
+  "median": 98.3930866949446,
+  "min": 93.83846141360803,
+  "max": 100.82850101713989,
+  "apart_from_real": true
+ },
+ "plex/superficial/real/sd": {
+  "n": 6,
+  "median": 49.68123882151701,
+  "min": 46.80322969410461,
+  "max": 54.562630994596724,
+  "apart_from_real": false
+ },
+ "plex/superficial/physics/sd": {
+  "n": 6,
+  "median": 43.17203916396993,
+  "min": 39.88791916410604,
+  "max": 47.707147227610385,
+  "apart_from_real": false
+ },
+ "plex/superficial/export/sd": {
+  "n": 6,
+  "median": 57.958158062718375,
+  "min": 52.81194212927573,
+  "max": 59.195193749441806,
+  "apart_from_real": false
+ },
+ "plex/superficial/real/min": {
+  "n": 6,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "apart_from_real": false
+ },
+ "plex/superficial/physics/min": {
+  "n": 6,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "apart_from_real": false
+ },
+ "plex/superficial/export/min": {
+  "n": 6,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "apart_from_real": false
+ },
+ "plex/superficial/real/max": {
+  "n": 6,
+  "median": 255.0,
+  "min": 255.0,
+  "max": 255.0,
+  "apart_from_real": false
+ },
+ "plex/superficial/physics/max": {
+  "n": 6,
+  "median": 255.0,
+  "min": 255.0,
+  "max": 255.0,
+  "apart_from_real": false
+ },
+ "plex/superficial/export/max": {
+  "n": 6,
+  "median": 255.0,
+  "min": 255.0,
+  "max": 255.0,
+  "apart_from_real": false
+ },
+ "plex/superficial/real/p1": {
+  "n": 6,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "apart_from_real": false
+ },
+ "plex/superficial/physics/p1": {
+  "n": 6,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "apart_from_real": false
+ },
+ "plex/superficial/export/p1": {
+  "n": 6,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "apart_from_real": false
+ },
+ "plex/superficial/real/p50": {
+  "n": 6,
+  "median": 43.5,
+  "min": 41.0,
+  "max": 47.0,
+  "apart_from_real": false
+ },
+ "plex/superficial/physics/p50": {
+  "n": 6,
+  "median": 25.5,
+  "min": 23.0,
+  "max": 27.0,
+  "apart_from_real": true
+ },
+ "plex/superficial/export/p50": {
+  "n": 6,
+  "median": 106.0,
+  "min": 102.0,
+  "max": 109.0,
+  "apart_from_real": true
+ },
+ "plex/superficial/real/p99": {
+  "n": 6,
+  "median": 205.5,
+  "min": 191.0,
+  "max": 219.0,
+  "apart_from_real": false
+ },
+ "plex/superficial/physics/p99": {
+  "n": 6,
+  "median": 200.0,
+  "min": 182.0,
+  "max": 215.0,
+  "apart_from_real": false
+ },
+ "plex/superficial/export/p99": {
+  "n": 6,
+  "median": 209.5,
+  "min": 203.36999999999534,
+  "max": 215.0,
+  "apart_from_real": false
+ },
+ "plex/superficial/real/share_0": {
+  "n": 6,
+  "median": 0.1266528523199446,
+  "min": 0.10686731734764543,
+  "max": 0.14352493074792244,
+  "apart_from_real": false
+ },
+ "plex/superficial/physics/share_0": {
+  "n": 6,
+  "median": 0.06871375086565097,
+  "min": 0.0564404432132964,
+  "max": 0.08285091326177285,
+  "apart_from_real": true
+ },
+ "plex/superficial/export/share_0": {
+  "n": 6,
+  "median": 0.04810720005193906,
+  "min": 0.029610673476454293,
+  "max": 0.05290209487534626,
+  "apart_from_real": true
+ },
+ "plex/superficial/real/share_255": {
+  "n": 6,
+  "median": 0.00011902700831024931,
+  "min": 1.623095567867036e-05,
+  "max": 0.0006762898199445984,
+  "apart_from_real": false
+ },
+ "plex/superficial/physics/share_255": {
+  "n": 6,
+  "median": 0.0008521251731301939,
+  "min": 0.0004138893698060942,
+  "max": 0.0017637638504155125,
+  "apart_from_real": false
+ },
+ "plex/superficial/export/share_255": {
+  "n": 6,
+  "median": 2.7051592797783933e-05,
+  "min": 8.11547783933518e-06,
+  "max": 6.221866343490305e-05,
+  "apart_from_real": false
+ },
+ "plex/superficial/real/levels": {
+  "n": 6,
+  "median": 256.0,
+  "min": 256.0,
+  "max": 256.0,
+  "apart_from_real": false
+ },
+ "plex/superficial/physics/levels": {
+  "n": 6,
+  "median": 256.0,
+  "min": 256.0,
+  "max": 256.0,
+  "apart_from_real": false
+ },
+ "plex/superficial/export/levels": {
+  "n": 6,
+  "median": 256.0,
+  "min": 255.0,
+  "max": 256.0,
+  "apart_from_real": false
+ },
+ "plex/superficial/real/frame_over_inside": {
+  "n": 6,
+  "median": 0.9814396257778827,
+  "min": 0.9482248220629741,
+  "max": 1.1522490784330994,
+  "apart_from_real": false
+ },
+ "plex/superficial/physics/frame_over_inside": {
+  "n": 6,
+  "median": 1.01704008724474,
+  "min": 0.8866448658630219,
+  "max": 1.085067311157855,
+  "apart_from_real": false
+ },
+ "plex/superficial/export/frame_over_inside": {
+  "n": 6,
+  "median": 0.999717105311444,
+  "min": 0.9668251226263469,
+  "max": 1.027998880292278,
+  "apart_from_real": false
+ },
+ "plex/superficial/real/first_col_over_next": {
+  "n": 6,
+  "median": 0.9964002119724703,
+  "min": 0.8814280143331199,
+  "max": 1.1887714265590084,
+  "apart_from_real": false
+ },
+ "plex/superficial/physics/first_col_over_next": {
+  "n": 6,
+  "median": 0.9907633688551105,
+  "min": 0.8328927449784226,
+  "max": 1.0906011319881332,
+  "apart_from_real": false
+ },
+ "plex/superficial/export/first_col_over_next": {
+  "n": 6,
+  "median": 0.9757338985226125,
+  "min": 0.9451379202085594,
+  "max": 1.0363328402049699,
+  "apart_from_real": false
+ },
+ "plex/superficial/real/last_col_over_next": {
+  "n": 6,
+  "median": 1.0038839250150506,
+  "min": 0.9797212111714971,
+  "max": 1.1109657878433263,
+  "apart_from_real": false
+ },
+ "plex/superficial/physics/last_col_over_next": {
+  "n": 6,
+  "median": 1.028061696353842,
+  "min": 0.9564888316228612,
+  "max": 1.1071562649025437,
+  "apart_from_real": false
+ },
+ "plex/superficial/export/last_col_over_next": {
+  "n": 6,
+  "median": 1.039905938842855,
+  "min": 0.9813270105060042,
+  "max": 1.1111593520244116,
+  "apart_from_real": false
+ },
+ "plex/superficial/real/first_row_over_next": {
+  "n": 6,
+  "median": 0.9913343206414509,
+  "min": 0.9804668246605494,
+  "max": 1.0528598233035524,
+  "apart_from_real": false
+ },
+ "plex/superficial/physics/first_row_over_next": {
+  "n": 6,
+  "median": 1.0692991780839922,
+  "min": 1.0447282703630254,
+  "max": 1.251318255873027,
+  "apart_from_real": false
+ },
+ "plex/superficial/export/first_row_over_next": {
+  "n": 6,
+  "median": 1.0018857332091682,
+  "min": 0.9727530977461892,
+  "max": 1.0371909278681293,
+  "apart_from_real": false
+ },
+ "plex/superficial/real/last_row_over_next": {
+  "n": 6,
+  "median": 1.0143898677069965,
+  "min": 0.9804175706517145,
+  "max": 1.0570853940827505,
+  "apart_from_real": false
+ },
+ "plex/superficial/physics/last_row_over_next": {
+  "n": 6,
+  "median": 1.0983396171920772,
+  "min": 0.7532837709922041,
+  "max": 1.3774505500018812,
+  "apart_from_real": false
+ },
+ "plex/superficial/export/last_row_over_next": {
+  "n": 6,
+  "median": 1.003898239474312,
+  "min": 0.9753741164232973,
+  "max": 1.0238535354347162,
+  "apart_from_real": false
+ },
+ "plex/superficial/real/blocks_16": {
+  "n": 6,
+  "median": 0.9944285216876136,
+  "min": 0.9697206928112567,
+  "max": 1.030351396368119,
+  "apart_from_real": false
+ },
+ "plex/superficial/physics/blocks_16": {
+  "n": 6,
+  "median": 0.9967653449824734,
+  "min": 0.9861210349955128,
+  "max": 1.0106575369044606,
+  "apart_from_real": false
+ },
+ "plex/superficial/export/blocks_16": {
+  "n": 6,
+  "median": 0.9945495702924612,
+  "min": 0.9731305631708458,
+  "max": 1.001510406533698,
+  "apart_from_real": false
+ },
+ "plex/superficial/real/fine_detail": {
+  "n": 6,
+  "median": 12.085004714731639,
+  "min": 11.571081353507326,
+  "max": 13.04023508627417,
+  "apart_from_real": false
+ },
+ "plex/superficial/physics/fine_detail": {
+  "n": 6,
+  "median": 8.067552078817307,
+  "min": 7.473044741177491,
+  "max": 8.36499880776901,
+  "apart_from_real": true
+ },
+ "plex/superficial/export/fine_detail": {
+  "n": 6,
+  "median": 13.621802653255873,
+  "min": 13.16468774386543,
+  "max": 14.042814640596548,
+  "apart_from_real": true
+ },
+ "plex/superficial/real/rows_over_columns": {
+  "n": 6,
+  "median": 0.4114036982115433,
+  "min": 0.2711734140530881,
+  "max": 0.4926146413421351,
+  "apart_from_real": false
+ },
+ "plex/superficial/physics/rows_over_columns": {
+  "n": 6,
+  "median": 2.0049154965856553,
+  "min": 1.8753543630193372,
+  "max": 2.4646348938911187,
+  "apart_from_real": true
+ },
+ "plex/superficial/export/rows_over_columns": {
+  "n": 6,
+  "median": 0.4590460681472024,
+  "min": 0.4279872470661287,
+  "max": 0.5170170291537362,
+  "apart_from_real": false
+ },
+ "plex/deep/real/bytes": {
+  "n": 6,
+  "median": 370455.0,
+  "min": 370455.0,
+  "max": 370455.0,
+  "apart_from_real": false
+ },
+ "plex/deep/physics/bytes": {
+  "n": 6,
+  "median": 370455.0,
+  "min": 370455.0,
+  "max": 370455.0,
+  "apart_from_real": false
+ },
+ "plex/deep/export/bytes": {
+  "n": 6,
+  "median": 370455.0,
+  "min": 370455.0,
+  "max": 370455.0,
+  "apart_from_real": false
+ },
+ "plex/deep/real/mean": {
+  "n": 6,
+  "median": 28.521303129328253,
+  "min": 26.695223229743767,
+  "max": 30.575514521295013,
+  "apart_from_real": false
+ },
+ "plex/deep/physics/mean": {
+  "n": 6,
+  "median": 24.26695458578601,
+  "min": 24.02134911703601,
+  "max": 25.358081933864266,
+  "apart_from_real": true
+ },
+ "plex/deep/export/mean": {
+  "n": 6,
+  "median": 39.38239861063019,
+  "min": 37.931778588123265,
+  "max": 42.681421507098335,
+  "apart_from_real": true
+ },
+ "plex/deep/real/sd": {
+  "n": 6,
+  "median": 28.73938802027427,
+  "min": 27.78442226537798,
+  "max": 33.359213942395456,
+  "apart_from_real": false
+ },
+ "plex/deep/physics/sd": {
+  "n": 6,
+  "median": 18.263890748920925,
+  "min": 16.48431044633357,
+  "max": 21.90926445708439,
+  "apart_from_real": true
+ },
+ "plex/deep/export/sd": {
+  "n": 6,
+  "median": 42.649569263023196,
+  "min": 41.35311210648376,
+  "max": 43.98603241633816,
+  "apart_from_real": true
+ },
+ "plex/deep/real/min": {
+  "n": 6,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "apart_from_real": false
+ },
+ "plex/deep/physics/min": {
+  "n": 6,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "apart_from_real": false
+ },
+ "plex/deep/export/min": {
+  "n": 6,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "apart_from_real": false
+ },
+ "plex/deep/real/max": {
+  "n": 6,
+  "median": 194.5,
+  "min": 191.0,
+  "max": 241.0,
+  "apart_from_real": false
+ },
+ "plex/deep/physics/max": {
+  "n": 6,
+  "median": 242.5,
+  "min": 210.0,
+  "max": 255.0,
+  "apart_from_real": false
+ },
+ "plex/deep/export/max": {
+  "n": 6,
+  "median": 243.0,
+  "min": 217.0,
+  "max": 253.0,
+  "apart_from_real": false
+ },
+ "plex/deep/real/p1": {
+  "n": 6,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "apart_from_real": false
+ },
+ "plex/deep/physics/p1": {
+  "n": 6,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "apart_from_real": false
+ },
+ "plex/deep/export/p1": {
+  "n": 6,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "apart_from_real": false
+ },
+ "plex/deep/real/p50": {
+  "n": 6,
+  "median": 19.0,
+  "min": 18.0,
+  "max": 22.0,
+  "apart_from_real": false
+ },
+ "plex/deep/physics/p50": {
+  "n": 6,
+  "median": 21.0,
+  "min": 21.0,
+  "max": 21.0,
+  "apart_from_real": false
+ },
+ "plex/deep/export/p50": {
+  "n": 6,
+  "median": 18.5,
+  "min": 17.0,
+  "max": 22.0,
+  "apart_from_real": false
+ },
+ "plex/deep/real/p99": {
+  "n": 6,
+  "median": 118.5,
+  "min": 114.0,
+  "max": 136.0,
+  "apart_from_real": false
+ },
+ "plex/deep/physics/p99": {
+  "n": 6,
+  "median": 91.5,
+  "min": 79.0,
+  "max": 111.0,
+  "apart_from_real": true
+ },
+ "plex/deep/export/p99": {
+  "n": 6,
+  "median": 152.0,
+  "min": 145.0,
+  "max": 159.0,
+  "apart_from_real": true
+ },
+ "plex/deep/real/share_0": {
+  "n": 6,
+  "median": 0.14463269347299168,
+  "min": 0.11445258396814405,
+  "max": 0.16692726367728533,
+  "apart_from_real": false
+ },
+ "plex/deep/physics/share_0": {
+  "n": 6,
+  "median": 0.025237783500692522,
+  "min": 0.020981215373961217,
+  "max": 0.03416616170360111,
+  "apart_from_real": true
+ },
+ "plex/deep/export/share_0": {
+  "n": 6,
+  "median": 0.0853856475069252,
+  "min": 0.06874080245844875,
+  "max": 0.09079867122576177,
+  "apart_from_real": true
+ },
+ "plex/deep/real/share_255": {
+  "n": 6,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "apart_from_real": false
+ },
+ "plex/deep/physics/share_255": {
+  "n": 6,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 1.8936114958448752e-05,
+  "apart_from_real": false
+ },
+ "plex/deep/export/share_255": {
+  "n": 6,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "apart_from_real": false
+ },
+ "plex/deep/real/levels": {
+  "n": 6,
+  "median": 190.0,
+  "min": 182.0,
+  "max": 222.0,
+  "apart_from_real": false
+ },
+ "plex/deep/physics/levels": {
+  "n": 6,
+  "median": 209.0,
+  "min": 195.0,
+  "max": 245.0,
+  "apart_from_real": false
+ },
+ "plex/deep/export/levels": {
+  "n": 6,
+  "median": 223.0,
+  "min": 202.0,
+  "max": 236.0,
+  "apart_from_real": false
+ },
+ "plex/deep/real/frame_over_inside": {
+  "n": 6,
+  "median": 0.9580027852300269,
+  "min": 0.9380359940667269,
+  "max": 1.0451356563769487,
+  "apart_from_real": false
+ },
+ "plex/deep/physics/frame_over_inside": {
+  "n": 6,
+  "median": 0.9856823166972426,
+  "min": 0.8101928210816348,
+  "max": 1.066890917177207,
+  "apart_from_real": false
+ },
+ "plex/deep/export/frame_over_inside": {
+  "n": 6,
+  "median": 1.0010192483410425,
+  "min": 0.9426605332978216,
+  "max": 1.052513686227941,
+  "apart_from_real": false
+ },
+ "plex/deep/real/first_col_over_next": {
+  "n": 6,
+  "median": 1.0555980261414786,
+  "min": 0.9162191595628826,
+  "max": 1.114592485592173,
+  "apart_from_real": false
+ },
+ "plex/deep/physics/first_col_over_next": {
+  "n": 6,
+  "median": 1.0315702625194811,
+  "min": 0.9187751531058618,
+  "max": 1.0705993338595714,
+  "apart_from_real": false
+ },
+ "plex/deep/export/first_col_over_next": {
+  "n": 6,
+  "median": 1.0037116775217312,
+  "min": 0.8263633973691128,
+  "max": 1.091504738061942,
+  "apart_from_real": false
+ },
+ "plex/deep/real/last_col_over_next": {
+  "n": 6,
+  "median": 0.992378635292506,
+  "min": 0.8596153590910902,
+  "max": 1.0204991851788319,
+  "apart_from_real": false
+ },
+ "plex/deep/physics/last_col_over_next": {
+  "n": 6,
+  "median": 1.0175867075086913,
+  "min": 0.9324790669056472,
+  "max": 1.094943876600198,
+  "apart_from_real": false
+ },
+ "plex/deep/export/last_col_over_next": {
+  "n": 6,
+  "median": 0.9494208049286084,
+  "min": 0.8782419584735426,
+  "max": 1.1806151645207439,
+  "apart_from_real": false
+ },
+ "plex/deep/real/first_row_over_next": {
+  "n": 6,
+  "median": 1.0116304368835634,
+  "min": 0.9678531838896416,
+  "max": 1.045844403197826,
+  "apart_from_real": false
+ },
+ "plex/deep/physics/first_row_over_next": {
+  "n": 6,
+  "median": 0.8239392442090598,
+  "min": 0.5720059632267682,
+  "max": 1.046353322528363,
+  "apart_from_real": false
+ },
+ "plex/deep/export/first_row_over_next": {
+  "n": 6,
+  "median": 1.0314864503777534,
+  "min": 0.9667258875606012,
+  "max": 1.0870143876637832,
+  "apart_from_real": false
+ },
+ "plex/deep/real/last_row_over_next": {
+  "n": 6,
+  "median": 0.9824083694520864,
+  "min": 0.9606018754088829,
+  "max": 1.0659029631517525,
+  "apart_from_real": false
+ },
+ "plex/deep/physics/last_row_over_next": {
+  "n": 6,
+  "median": 1.0797473246908538,
+  "min": 0.8413218316253729,
+  "max": 1.2449529708648772,
+  "apart_from_real": false
+ },
+ "plex/deep/export/last_row_over_next": {
+  "n": 6,
+  "median": 0.9937439757437108,
+  "min": 0.9431437531180955,
+  "max": 1.040733419176989,
+  "apart_from_real": false
+ },
+ "plex/deep/real/blocks_16": {
+  "n": 6,
+  "median": 0.9865744234804834,
+  "min": 0.978035039545472,
+  "max": 1.0123476818151549,
+  "apart_from_real": false
+ },
+ "plex/deep/physics/blocks_16": {
+  "n": 6,
+  "median": 0.9896122373877234,
+  "min": 0.9774481915623328,
+  "max": 1.0042097285575808,
+  "apart_from_real": false
+ },
+ "plex/deep/export/blocks_16": {
+  "n": 6,
+  "median": 0.9701294199287108,
+  "min": 0.9444263145560783,
+  "max": 0.9929940767361578,
+  "apart_from_real": false
+ },
+ "plex/deep/real/fine_detail": {
+  "n": 6,
+  "median": 7.298439803173502,
+  "min": 6.8616063686811755,
+  "max": 8.054585212000347,
+  "apart_from_real": false
+ },
+ "plex/deep/physics/fine_detail": {
+  "n": 6,
+  "median": 4.932481791381253,
+  "min": 4.753446631405532,
+  "max": 5.2807080768230295,
+  "apart_from_real": true
+ },
+ "plex/deep/export/fine_detail": {
+  "n": 6,
+  "median": 9.26771953307899,
+  "min": 8.58712769877742,
+  "max": 10.769674520939912,
+  "apart_from_real": true
+ },
+ "plex/deep/real/rows_over_columns": {
+  "n": 6,
+  "median": 0.45983093979094314,
+  "min": 0.4121177188146001,
+  "max": 0.5308714748641515,
+  "apart_from_real": false
+ },
+ "plex/deep/physics/rows_over_columns": {
+  "n": 6,
+  "median": 3.2726780625576524,
+  "min": 2.8190854817987097,
+  "max": 3.4994735312353584,
+  "apart_from_real": true
+ },
+ "plex/deep/export/rows_over_columns": {
+  "n": 6,
+  "median": 0.4818900992138574,
+  "min": 0.459505832045144,
+  "max": 0.4948273500706704,
+  "apart_from_real": false
+ }
+}

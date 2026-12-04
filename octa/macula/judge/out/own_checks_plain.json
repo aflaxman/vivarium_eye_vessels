@@ -1,0 +1,436 @@
+{
+ "dissolveplain_6001": {
+  "network": {
+   "mine": {
+    "kept length in the 3 mm field, slab (mm/mm2)": 2.9449514777289343,
+    "artery-vein crossings among kept pieces (strict, half-open)": [
+     1,
+     1
+    ],
+    "kept length at 20 um (mm/mm2)": 2.2271506842102515,
+    "crossings at 20 um (strict, half-open)": [
+     0,
+     0
+    ],
+    "drawn pieces across the 0.6 mm circle: all, 15, 20, 25 um and more": [
+     9,
+     5,
+     2,
+     1
+    ],
+    "drawn pieces across the 0.8 mm circle: all, 15, 20, 25 um and more": [
+     14,
+     9,
+     4,
+     3
+    ],
+    "drawn pieces across the 1 mm circle: all, 15, 20, 25 um and more": [
+     14,
+     12,
+     9,
+     4
+    ],
+    "drawn pieces across the 1.2 mm circle: all, 15, 20, 25 um and more": [
+     24,
+     20,
+     16,
+     8
+    ],
+    "kept arteries, veins across the 1.2 mm circle": [
+     12,
+     10
+    ],
+    "drawn length in the slab, ring, by lumen under 12 / 12-15 / 15-20 / 20-25 / 25+ (mm/mm2)": [
+     0.597772858298403,
+     0.4154740108551992,
+     0.8127781776451554,
+     0.8057819915667047,
+     1.0227027648986688
+    ],
+    "drawn length in the slab, ring (mm/mm2)": 3.6545098032641317,
+    "of it on pieces the design adds (stems or branches)": 1.2181082356269382,
+    "capillaries of the three beds in the slab, ring (mm/mm2)": 41.41377160567184,
+    "nerve fibre bed in the slab, ring (mm/mm2)": 8.052469565216573,
+    "capillaries by bed label 1 / 2 / 3, ring, any depth (mm/mm2)": [
+     34.78721899083109,
+     24.63206174853732,
+     22.55726331725295
+    ],
+    "places on drawn arteries: per mm2; share under 15 um; under 20 um; share on rows of the node table (not on a stem or branch)": [
+     13.0,
+     0.7521367521367521,
+     1.0,
+     0.10256410256410256
+    ],
+    "places on drawn veins: per mm2; share under 15 um; under 20 um; share on rows of the node table (not on a stem or branch)": [
+     20.333333333333332,
+     0.5956284153005464,
+     0.8961748633879781,
+     0.2185792349726776
+    ]
+   },
+   "harness": {
+    "kept length": 2.9449514777289343,
+    "crossings among kept": 1,
+    "kept length at 20 um": 2.2271506842102515,
+    "crossings at 20 um": 0,
+    "across 1.2 mm: all, 15, 20, 25": [
+     24,
+     20,
+     16,
+     8
+    ],
+    "kept arteries, veins across 1.2 mm": [
+     12,
+     10
+    ],
+    "drawn by lumen": [
+     0.597772858298403,
+     0.4154740108551992,
+     0.8127781776451554,
+     0.8057819915667047,
+     1.0227027648986688
+    ],
+    "drawn": 3.6545098032641317,
+    "capillaries of the three beds in the slab": 41.41377160567184,
+    "nerve fibre bed": 8.052469565216573,
+    "places arterial": [
+     13.0,
+     0.7521367521367521,
+     1.0
+    ],
+    "places venous": [
+     20.333333333333332,
+     0.5956284153005464,
+     0.8961748633879781
+    ]
+   }
+  },
+  "flow": {
+   "mine": {
+    "solved pieces": 143580,
+    "of them pieces the design adds (stems or branches)": 1958,
+    "largest difference between the saved flow and my Poiseuille flow from the saved pressures, over the largest flow": 4.843268164768642e-16,
+    "largest difference between my solved pressures and the saved ones (mmHg)": 1.7492141068942146e-10,
+    "arterial roots, venous roots (nodes)": [
+     79,
+     137
+    ],
+    "F7 pressure the solve needs at the arterial roots, weighted by inflow (mmHg): mean; highest": [
+     84.73452817422059,
+     178.33978789759357
+    ],
+    "F7 the same with my own solve": 84.73452817421678,
+    "total inflow (uL/min)": 2.913718085874859,
+    "F8 share of venous roots that give blood": 0.0,
+    "F7 pressure the arterial tree has at the roots, weighted by inflow (mmHg; nearest node of the node table)": 49.362227823764066,
+    "largest distance of an arterial root from a node of the node table (um)": 10.756843183229279,
+    "capillary = under 10 um, any role but index 0 (the judge's rule)": {
+     "F3 within 0.75 mm, three beds: vessels; flow per vessel (pL/s); speed mean; median (mm/s)": [
+      1965,
+      30.05826949242809,
+      1.6342541482781394,
+      0.8751341584934701
+     ],
+     "F4 SD over mean of speed per vessel: superficial, intermediate, deep": [
+      1.4605764792920808,
+      1.2093815088565916,
+      0.9759703909003821
+     ],
+     "F5 share of length below a tenth of the mean speed": [
+      0.1338417549077471,
+      0.09573414347934624,
+      0.1116951135794233
+     ],
+     "F6 deep over the two above (means by length)": 1.012052813547374,
+     "stems or branches counted as capillaries in the ring: vessels; mm; their mean speed (mm/s)": [
+      49,
+      1.3645452765387092,
+      11.766777883452747
+     ]
+    },
+    "capillary = under 10 um and no stem or branch": {
+     "F3 within 0.75 mm, three beds: vessels; flow per vessel (pL/s); speed mean; median (mm/s)": [
+      1951,
+      26.941804818994708,
+      1.5472828191236376,
+      0.871018144379568
+     ],
+     "F4 SD over mean of speed per vessel: superficial, intermediate, deep": [
+      1.2485349866115683,
+      1.2093815088565916,
+      0.9759703909003821
+     ],
+     "F5 share of length below a tenth of the mean speed": [
+      0.13102905468607923,
+      0.09573414347934624,
+      0.1116951135794233
+     ],
+     "F6 deep over the two above (means by length)": 1.0383818588975666,
+     "stems or branches counted as capillaries in the ring: vessels; mm; their mean speed (mm/s)": [
+      0,
+      0.0,
+      null
+     ]
+    },
+    "share of the pressure work by role": {
+     "precapillary arteriole": 0.06375423492870756,
+     "postcapillary venule": 0.02487358688733543,
+     "capillary": 0.6606949694135205,
+     "terminal ring": 0.0011520728656969896,
+     "collecting venule": 0.0015579528215289636,
+     "descending arteriole": 0.027615731834913025,
+     "ascending venule": 0.030337058571547827,
+     "capillary between beds": 0.01981467273262698,
+     "radial peripapillary capillary": 0.020594427351452307,
+     "border arcade": 0.002474827931917897,
+     "dissolving stem": 0.14713046466075255
+    }
+   },
+   "harness": {
+    "F3 flow per capillary within 0.75 mm of the fovea (pL/s, mean per vessel)": 30.058,
+    "F3 speed of red cells there (mm/s): mean": 1.6343,
+    "F3 speed of red cells there (mm/s): median": 0.87513,
+    "speed of red cells in the ring, three beds (mm/s): mean": 1.5053,
+    "speed of red cells in the ring, three beds (mm/s): median": 0.87351,
+    "F6 speed in the deep bed over that in the two beds above": 1.0121,
+    "F7 pressure the solve needs at the arterial roots (mmHg, weighted by inflow): mean": 84.735,
+    "F7 the same: highest": 178.34,
+    "F7 pressure the arterial tree has there (mmHg, weighted by inflow): mean": 49.363,
+    "F7 share of arterial roots whose tree pressure lies below the solved one": 0.94937,
+    "F7 pressure from an arterial root to the nearest venous root, as solved (mmHg, weighted by inflow): mean": 59.333,
+    "F7 what the trees leave there (mmHg, weighted by inflow): mean": 23.961,
+    "F8 share of venous roots that give blood to the beds": 0.0,
+    "share of the length that is not drawn without a pressure (field proper)": 0.0,
+    "largest imbalance at a free node over its throughput": 5.3596e-10,
+    "arterial roots per mm2 of what is saved": 5.4709,
+    "venous roots per mm2 of what is saved": 9.4875,
+    "blood flow of the eye (uL/min)": 47.462,
+    "F4 SD over mean of capillary speed per vessel, superficial bed": 1.4606,
+    "F5 share of the capillary length below a tenth of the mean speed, superficial bed": 0.13384,
+    "F4 SD over mean of capillary speed per vessel, intermediate bed": 1.2094,
+    "F5 share of the capillary length below a tenth of the mean speed, intermediate bed": 0.095734,
+    "F4 SD over mean of capillary speed per vessel, deep bed": 0.97597,
+    "F5 share of the capillary length below a tenth of the mean speed, deep bed": 0.1117
+   }
+  },
+  "picture": {}
+ },
+ "dissolveplain_6103": {
+  "network": {
+   "mine": {
+    "kept length in the 3 mm field, slab (mm/mm2)": 2.8671721730546302,
+    "artery-vein crossings among kept pieces (strict, half-open)": [
+     9,
+     9
+    ],
+    "kept length at 20 um (mm/mm2)": 2.1383150531814503,
+    "crossings at 20 um (strict, half-open)": [
+     2,
+     2
+    ],
+    "drawn pieces across the 0.6 mm circle: all, 15, 20, 25 um and more": [
+     5,
+     4,
+     2,
+     0
+    ],
+    "drawn pieces across the 0.8 mm circle: all, 15, 20, 25 um and more": [
+     12,
+     10,
+     7,
+     4
+    ],
+    "drawn pieces across the 1 mm circle: all, 15, 20, 25 um and more": [
+     12,
+     12,
+     12,
+     6
+    ],
+    "drawn pieces across the 1.2 mm circle: all, 15, 20, 25 um and more": [
+     19,
+     15,
+     14,
+     9
+    ],
+    "kept arteries, veins across the 1.2 mm circle": [
+     9,
+     7
+    ],
+    "drawn length in the slab, ring, by lumen under 12 / 12-15 / 15-20 / 20-25 / 25+ (mm/mm2)": [
+     0.5114186630690094,
+     0.3155260496568952,
+     0.7928673188398521,
+     0.8150334764003603,
+     1.5805711167997305
+    ],
+    "drawn length in the slab, ring (mm/mm2)": 4.015416624765847,
+    "of it on pieces the design adds (stems or branches)": 1.247807069789469,
+    "capillaries of the three beds in the slab, ring (mm/mm2)": 30.07819577027506,
+    "nerve fibre bed in the slab, ring (mm/mm2)": 3.7972457555888224,
+    "capillaries by bed label 1 / 2 / 3, ring, any depth (mm/mm2)": [
+     26.36222230169207,
+     16.415292826278833,
+     19.163983082475784
+    ],
+    "places on drawn arteries: per mm2; share under 15 um; under 20 um; share on rows of the node table (not on a stem or branch)": [
+     11.666666666666666,
+     0.7523809523809524,
+     1.0,
+     0.11428571428571428
+    ],
+    "places on drawn veins: per mm2; share under 15 um; under 20 um; share on rows of the node table (not on a stem or branch)": [
+     13.88888888888889,
+     0.64,
+     0.864,
+     0.152
+    ]
+   },
+   "harness": {
+    "kept length": 2.8671721730546302,
+    "crossings among kept": 9,
+    "kept length at 20 um": 2.1383150531814503,
+    "crossings at 20 um": 2,
+    "across 1.2 mm: all, 15, 20, 25": [
+     19,
+     15,
+     14,
+     9
+    ],
+    "kept arteries, veins across 1.2 mm": [
+     9,
+     7
+    ],
+    "drawn by lumen": [
+     0.5114186630690094,
+     0.3155260496568952,
+     0.7928673188398521,
+     0.8150334764003603,
+     1.5805711167997305
+    ],
+    "drawn": 4.015416624765847,
+    "capillaries of the three beds in the slab": 30.07819577027506,
+    "nerve fibre bed": 3.7972457555888224,
+    "places arterial": [
+     11.666666666666666,
+     0.7523809523809524,
+     1.0
+    ],
+    "places venous": [
+     13.88888888888889,
+     0.64,
+     0.864
+    ]
+   }
+  },
+  "flow": {
+   "mine": {
+    "solved pieces": 110073,
+    "of them pieces the design adds (stems or branches)": 1905,
+    "largest difference between the saved flow and my Poiseuille flow from the saved pressures, over the largest flow": 4.551059814081974e-16,
+    "largest difference between my solved pressures and the saved ones (mmHg)": 2.744542371146963e-10,
+    "arterial roots, venous roots (nodes)": [
+     85,
+     121
+    ],
+    "F7 pressure the solve needs at the arterial roots, weighted by inflow (mmHg): mean; highest": [
+     65.35596796609396,
+     185.20052798525265
+    ],
+    "F7 the same with my own solve": 65.35596796609806,
+    "total inflow (uL/min)": 2.51542505566897,
+    "F8 share of venous roots that give blood": 0.008264462809917356,
+    "F7 pressure the arterial tree has at the roots, weighted by inflow (mmHg; nearest node of the node table)": 47.335505543874746,
+    "largest distance of an arterial root from a node of the node table (um)": 18.358959055801176,
+    "capillary = under 10 um, any role but index 0 (the judge's rule)": {
+     "F3 within 0.75 mm, three beds: vessels; flow per vessel (pL/s); speed mean; median (mm/s)": [
+      1347,
+      28.383335557615535,
+      1.2636790224364198,
+      0.6309406656153761
+     ],
+     "F4 SD over mean of speed per vessel: superficial, intermediate, deep": [
+      1.685958148249027,
+      1.2244189591033008,
+      1.1183565081376792
+     ],
+     "F5 share of length below a tenth of the mean speed": [
+      0.15669160798981177,
+      0.1212270216089342,
+      0.09418269609627057
+     ],
+     "F6 deep over the two above (means by length)": 1.1320500017751625,
+     "stems or branches counted as capillaries in the ring: vessels; mm; their mean speed (mm/s)": [
+      35,
+      1.1294022388078004,
+      7.581517109673531
+     ]
+    },
+    "capillary = under 10 um and no stem or branch": {
+     "F3 within 0.75 mm, three beds: vessels; flow per vessel (pL/s); speed mean; median (mm/s)": [
+      1324,
+      24.007447662910415,
+      1.1572051623977477,
+      0.6225974441085445
+     ],
+     "F4 SD over mean of speed per vessel: superficial, intermediate, deep": [
+      1.6152268371913623,
+      1.2244189591033008,
+      1.1183565081376792
+     ],
+     "F5 share of length below a tenth of the mean speed": [
+      0.14926996943500642,
+      0.1212270216089342,
+      0.09418269609627057
+     ],
+     "F6 deep over the two above (means by length)": 1.16265772488509,
+     "stems or branches counted as capillaries in the ring: vessels; mm; their mean speed (mm/s)": [
+      0,
+      0.0,
+      null
+     ]
+    },
+    "share of the pressure work by role": {
+     "precapillary arteriole": 0.05575081767893179,
+     "postcapillary venule": 0.030749666363752506,
+     "capillary": 0.6520288430025021,
+     "terminal ring": 0.00027202092152470224,
+     "collecting venule": 0.0013528074880237615,
+     "descending arteriole": 0.027206271233179445,
+     "ascending venule": 0.028664999644914452,
+     "capillary between beds": 0.023433616855280986,
+     "radial peripapillary capillary": 0.015481444651528778,
+     "border arcade": 0.001429876573919837,
+     "dissolving stem": 0.16362963558644172
+    }
+   },
+   "harness": {
+    "F3 flow per capillary within 0.75 mm of the fovea (pL/s, mean per vessel)": 28.383,
+    "F3 speed of red cells there (mm/s): mean": 1.2637,
+    "F3 speed of red cells there (mm/s): median": 0.63094,
+    "speed of red cells in the ring, three beds (mm/s): mean": 1.2,
+    "speed of red cells in the ring, three beds (mm/s): median": 0.63949,
+    "F6 speed in the deep bed over that in the two beds above": 1.1321,
+    "F7 pressure the solve needs at the arterial roots (mmHg, weighted by inflow): mean": 65.356,
+    "F7 the same: highest": 185.2,
+    "F7 pressure the arterial tree has there (mmHg, weighted by inflow): mean": 47.335,
+    "F7 share of arterial roots whose tree pressure lies below the solved one": 0.73494,
+    "F7 pressure from an arterial root to the nearest venous root, as solved (mmHg, weighted by inflow): mean": 42.102,
+    "F7 what the trees leave there (mmHg, weighted by inflow): mean": 24.081,
+    "F8 share of venous roots that give blood to the beds": 0.0082645,
+    "share of the length that is not drawn without a pressure (field proper)": 0.0,
+    "largest imbalance at a free node over its throughput": 3.2513e-08,
+    "arterial roots per mm2 of what is saved": 5.8864,
+    "venous roots per mm2 of what is saved": 8.3795,
+    "blood flow of the eye (uL/min)": 41.679,
+    "F4 SD over mean of capillary speed per vessel, superficial bed": 1.686,
+    "F5 share of the capillary length below a tenth of the mean speed, superficial bed": 0.15669,
+    "F4 SD over mean of capillary speed per vessel, intermediate bed": 1.2244,
+    "F5 share of the capillary length below a tenth of the mean speed, intermediate bed": 0.12123,
+    "F4 SD over mean of capillary speed per vessel, deep bed": 1.1184,
+    "F5 share of the capillary length below a tenth of the mean speed, deep bed": 0.094183
+   }
+  },
+  "picture": {}
+ }
+}

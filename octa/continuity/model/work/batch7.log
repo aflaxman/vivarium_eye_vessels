@@ -1,0 +1,135 @@
+angiovue_3mm lobules_6001_3 A0: ends per mm2 at 0.4 W: one 282, two 237, 5 frames 196; tracer ends per mm2 52 -> 40; mean stretch 63 -> 63 um; frame CV capillaries 0.157, wide 0.12346410812616186
+angiovue_3mm lobules_6001_3 VLB: ends per mm2 at 0.4 W: one 360, two 308, 5 frames 276; tracer ends per mm2 136 -> 83; mean stretch 64 -> 66 um; frame CV capillaries 0.219, wide 0.122441136068297
+angiovue_3mm lobules_6001_3 D20_VLB: ends per mm2 at 0.4 W: one 452, two 398, 5 frames 358; tracer ends per mm2 180 -> 97; mean stretch 66 -> 67 um; frame CV capillaries 0.239, wide 0.127979302140354
+angiovue_3mm lobules_6001_3: scene in 32 s (45 cells, 7.5 M entries)
+   VLR: render 11 s per acquisition, all 16 s | sup: cut for 15 mm 0.378, rater 0.143, bead 0.175, judge ridges 0.5306458247634718, grain 0.10423554444321075
+angiovue_3mm lobules_6001_3: done in 48 s
+triton_3mm lobules_6001_3: scene in 32 s (45 cells, 8.2 M entries)
+   VLR: render 6 s per acquisition, all 12 s | sup: cut for 15 mm 0.39, rater 0.213, bead 0.152, judge ridges 0.5329529737206086, grain 0.04689342094238307
+triton_3mm lobules_6001_3: done in 44 s
+triton_3mm lobules_6001_3: scene in 35 s (45 cells, 8.2 M entries)
+   A0: pictures of seeds 1 to 5, 15 s
+   VLB: pictures of seeds 1 to 5, 49 s
+   D20_VLB: pictures of seeds 1 to 5, 63 s
+triton_3mm lobules_6001_3: done in 162 s
+triton_3mm lobules_6001_3 A0: ends per mm2 at 0.4 W: one 299, two 267, 5 frames 225; tracer ends per mm2 90 -> 49; mean stretch 63 -> 63 um; frame CV capillaries 0.147, wide 0.07746146746597968
+triton_3mm lobules_6001_3 VLB: ends per mm2 at 0.4 W: one 349, two 303, 5 frames 275; tracer ends per mm2 161 -> 75; mean stretch 61 -> 64 um; frame CV capillaries 0.198, wide 0.07073399966787837
+triton_3mm lobules_6001_3 D20_VLB: ends per mm2 at 0.4 W: one 433, two 387, 5 frames 354; tracer ends per mm2 221 -> 84; mean stretch 59 -> 63 um; frame CV capillaries 0.224, wide 0.07257225583693452
+{'device': 'triton_3mm', 'net': 'lobules_6001_3', 'variant': 'A0', 'slab': 'superficial', 'shift_px': 0.0, 'unmatched_0.4_in_0.25': 0.09686072443186125, 'beading_correlation': np.float64(0.46447066627210465), 'picture_correlation': 0.8892367952908051, 'absent_stretches': 0.0, 'unmatched_after_move': 0.03757225433526012}
+{'device': 'triton_3mm', 'net': 'lobules_6001_3', 'variant': 'A0', 'slab': 'deep', 'shift_px': 0.0, 'unmatched_0.4_in_0.25': 0.09840377636839556, 'beading_correlation': np.float64(0.5319199069484911), 'picture_correlation': 0.8969186945634924, 'absent_stretches': 0.01024081722192227, 'unmatched_after_move': 0.049386011745862254}
+{'device': 'triton_3mm', 'net': 'lobules_6001_3', 'variant': 'A0', 'slab': 'superficial', 'shift_px': 0.5, 'unmatched_0.4_in_0.25': 0.10273742783933994, 'beading_correlation': np.float64(0.4873760375520754), 'picture_correlation': 0.8945456312327911, 'absent_stretches': 0.0, 'unmatched_after_move': 0.04519180241723594}
+{'device': 'triton_3mm', 'net': 'lobules_6001_3', 'variant': 'A0', 'slab': 'deep', 'shift_px': 0.5, 'unmatched_0.4_in_0.25': 0.11637605944723528, 'beading_correlation': np.float64(0.5621423337376369), 'picture_correlation': 0.8901827490779333, 'absent_stretches': 0.0, 'unmatched_after_move': 0.06219967965830219}
+{'device': 'triton_3mm', 'net': 'lobules_6001_3', 'variant': 'A0', 'slab': 'superficial', 'shift_px': 1.0, 'unmatched_0.4_in_0.25': 0.09686072443186125, 'beading_correlation': np.float64(0.46446109639096667), 'picture_correlation': 0.8892466118278818, 'absent_stretches': 0.0, 'unmatched_after_move': 0.03757225433526012}
+{'device': 'triton_3mm', 'net': 'lobules_6001_3', 'variant': 'A0', 'slab': 'deep', 'shift_px': 1.0, 'unmatched_0.4_in_0.25': 0.09805034744986804, 'beading_correlation': np.float64(0.5319221174665099), 'picture_correlation': 0.8969380125123598, 'absent_stretches': 0.011865990389749066, 'unmatched_after_move': 0.05152162306460224}
+{'device': 'triton_3mm', 'net': 'lobules_6001_3', 'variant': 'D20_VL', 'slab': 'superficial', 'shift_px': 0.0, 'unmatched_0.4_in_0.25': 0.14942188126008119, 'beading_correlation': np.float64(0.46337440254622747), 'picture_correlation': 0.8360897662712914, 'absent_stretches': 0.0, 'unmatched_after_move': 0.053912213740458015}
+{'device': 'triton_3mm', 'net': 'lobules_6001_3', 'variant': 'D20_VL', 'slab': 'deep', 'shift_px': 0.0, 'unmatched_0.4_in_0.25': 0.12227780608125362, 'beading_correlation': np.float64(0.46600455864975593), 'picture_correlation': 0.8543370347841842, 'absent_stretches': 0.014174368878465996, 'unmatched_after_move': 0.06702073849266565}
+{'device': 'triton_3mm', 'net': 'lobules_6001_3', 'variant': 'D20_VL', 'slab': 'superficial', 'shift_px': 0.5, 'unmatched_0.4_in_0.25': 0.14821124556430504, 'beading_correlation': np.float64(0.49197874466201047), 'picture_correlation': 0.852750493712677, 'absent_stretches': 0.0, 'unmatched_after_move': 0.05486641221374046}
+{'device': 'triton_3mm', 'net': 'lobules_6001_3', 'variant': 'D20_VL', 'slab': 'deep', 'shift_px': 0.5, 'unmatched_0.4_in_0.25': 0.13333991481300722, 'beading_correlation': np.float64(0.5003852765194736), 'picture_correlation': 0.8573348617885803, 'absent_stretches': 0.009555953502805718, 'unmatched_after_move': 0.07789580171977745}
+{'device': 'triton_3mm', 'net': 'lobules_6001_3', 'variant': 'D20_VL', 'slab': 'superficial', 'shift_px': 1.0, 'unmatched_0.4_in_0.25': 0.14959917475295434, 'beading_correlation': np.float64(0.4633732771750861), 'picture_correlation': 0.8360911503600682, 'absent_stretches': 0.0, 'unmatched_after_move': 0.05438931297709924}
+{'device': 'triton_3mm', 'net': 'lobules_6001_3', 'variant': 'D20_VL', 'slab': 'deep', 'shift_px': 1.0, 'unmatched_0.4_in_0.25': 0.12219025846503015, 'beading_correlation': np.float64(0.4660030765974783), 'picture_correlation': 0.8543389261603184, 'absent_stretches': 0.012617646284877245, 'unmatched_after_move': 0.069549822964087}
+triton_3mm/A0/lobules_6001_3 {'ends_per_mm_0.4': [18.105, 13.807], 'length_0.4': [16.504, 15.978], 'closed_0.3': [0.771, 0.663], 'floor_grain': [0.055, 0.031], 'rater': [0.481, 0.277]}
+triton_3mm/A0/sprouts_6001_3 {'ends_per_mm_0.4': [21.299, 14.166], 'length_0.4': [17.024, 16.993], 'closed_0.3': [0.734, 0.671], 'floor_grain': [0.062, 0.033], 'rater': [0.441, 0.357]}
+triton_3mm/A0/units_6001_3 {'ends_per_mm_0.4': [17.617, 15.101], 'length_0.4': [14.981, 14.046], 'closed_0.3': [0.72, 0.622], 'floor_grain': [0.056, 0.029], 'rater': [0.382, 0.177]}
+triton_3mm/VLB/lobulesT1_6001_3 {'ends_per_mm_0.4': [26.483, 20.915], 'length_0.4': [14.478, 13.454], 'closed_0.3': [0.679, 0.521], 'floor_grain': [0.055, 0.03], 'rater': [0.198, 0.048]}
+triton_3mm/VLB/lobules_6001_3 {'ends_per_mm_0.4': [23.896, 18.787], 'length_0.4': [14.616, 13.807], 'closed_0.3': [0.635, 0.552], 'floor_grain': [0.055, 0.03], 'rater': [0.215, 0.135]}
+triton_3mm/VLB/sprouts_6001_3 {'ends_per_mm_0.4': [28.29, 18.992], 'length_0.4': [14.565, 14.151], 'closed_0.3': [0.66, 0.626], 'floor_grain': [0.062, 0.031], 'rater': [0.247, 0.16]}
+triton_3mm/VLB/units_6001_3 {'ends_per_mm_0.4': [22.65, 18.149], 'length_0.4': [13.254, 12.566], 'closed_0.3': [0.589, 0.441], 'floor_grain': [0.056, 0.028], 'rater': [0.214, 0.106]}
+triton_3mm/D20_VLB/lobules_6001_3 {'ends_per_mm_0.4': [39.166, 29.719], 'length_0.4': [11.061, 10.6], 'closed_0.3': [0.364, 0.236], 'floor_grain': [0.055, 0.028], 'rater': [0.019, 0.011]}
+triton_3mm/D20_VLB/sprouts_6001_3 {'ends_per_mm_0.4': [46.205, 31.848], 'length_0.4': [10.588, 10.337], 'closed_0.3': [0.306, 0.223], 'floor_grain': [0.055, 0.028], 'rater': [0.037, 0.012]}
+triton_3mm/D20_VLB/units_6001_3 {'ends_per_mm_0.4': [37.295, 30.192], 'length_0.4': [9.621, 9.198], 'closed_0.3': [0.231, 0.115], 'floor_grain': [0.056, 0.027], 'rater': [0.007, 0.005]}
+angiovue_3mm lobules_6002_3: scene in 27 s (47 cells, 6.1 M entries)
+   A0: render 9 s per acquisition, all 19 s | sup: cut for 15 mm 0.419, rater 0.508, bead 0.163, judge ridges 0.5821363871635611, grain None
+   VLB: render 27 s per acquisition, all 36 s | sup: cut for 15 mm 0.357, rater 0.144, bead 0.188, judge ridges 0.543338683788122, grain None
+   D20_VLB: render 21 s per acquisition, all 25 s | sup: cut for 15 mm 0.313, rater 0.011, bead 0.214, judge ridges 0.4696132596685083, grain None
+angiovue_3mm lobules_6002_3: done in 107 s
+angiovue_3mm sprouts_6002_3: scene in 24 s (47 cells, 5.8 M entries)
+   A0: render 10 s per acquisition, all 18 s | sup: cut for 15 mm 0.421, rater 0.462, bead 0.167, judge ridges 0.5760869565217391, grain None
+   VLB: render 21 s per acquisition, all 30 s | sup: cut for 15 mm 0.354, rater 0.140, bead 0.193, judge ridges 0.5421731123388582, grain None
+   D20_VLB: render 19 s per acquisition, all 24 s | sup: cut for 15 mm 0.315, rater 0.002, bead 0.226, judge ridges 0.46489410681399634, grain None
+angiovue_3mm sprouts_6002_3: done in 96 s
+triton_3mm lobules_6002_3: scene in 31 s (47 cells, 6.7 M entries)
+   A0: render 5 s per acquisition, all 14 s | sup: cut for 15 mm 0.406, rater 0.376, bead 0.154, judge ridges 0.5394190871369294, grain None
+   VLB: render 16 s per acquisition, all 25 s | sup: cut for 15 mm 0.375, rater 0.167, bead 0.170, judge ridges 0.538023679417122, grain None
+   D20_VLB: render 19 s per acquisition, all 25 s | sup: cut for 15 mm 0.329, rater 0.021, bead 0.196, judge ridges 0.4800631095811818, grain None
+triton_3mm lobules_6002_3: done in 95 s
+triton_3mm sprouts_6002_3: scene in 23 s (47 cells, 6.3 M entries)
+   A0: render 7 s per acquisition, all 17 s | sup: cut for 15 mm 0.404, rater 0.358, bead 0.151, judge ridges 0.5410927456382002, grain None
+   VLB: render 16 s per acquisition, all 25 s | sup: cut for 15 mm 0.372, rater 0.206, bead 0.166, judge ridges 0.527643844423015, grain None
+   D20_VLB: render 17 s per acquisition, all 24 s | sup: cut for 15 mm 0.332, rater 0.014, bead 0.199, judge ridges 0.47334682860998645, grain 0.03884860992218412
+triton_3mm sprouts_6002_3: done in 89 s
+angiovue_3mm lobules_6003_3: scene in 34 s (44 cells, 6.0 M entries)
+   A0: render 9 s per acquisition, all 20 s | sup: cut for 15 mm 0.402, rater 0.422, bead 0.156, judge ridges 0.5515660809778457, grain None
+   VLB: render 23 s per acquisition, all 34 s | sup: cut for 15 mm 0.333, rater 0.129, bead 0.179, judge ridges 0.5138121546961326, grain None
+   D20_VLB: render 24 s per acquisition, all 30 s | sup: cut for 15 mm 0.287, rater 0.002, bead 0.220, judge ridges 0.42812500000000003, grain None
+angiovue_3mm lobules_6003_3: done in 117 s
+angiovue_3mm sprouts_6003_3: scene in 23 s (44 cells, 5.7 M entries)
+   A0: render 9 s per acquisition, all 18 s | sup: cut for 15 mm 0.403, rater 0.338, bead 0.161, judge ridges 0.49917898193760263, grain None
+   VLB: render 19 s per acquisition, all 27 s | sup: cut for 15 mm 0.336, rater 0.081, bead 0.179, judge ridges 0.4665012406947891, grain None
+   D20_VLB: render 19 s per acquisition, all 23 s | sup: cut for 15 mm 0.288, rater 0.002, bead 0.213, judge ridges 0.3983216783216783, grain None
+angiovue_3mm sprouts_6003_3: done in 90 s
+triton_3mm lobules_6003_3: scene in 25 s (44 cells, 6.6 M entries)
+   A0: render 5 s per acquisition, all 13 s | sup: cut for 15 mm 0.386, rater 0.288, bead 0.144, judge ridges 0.529045643153527, grain None
+   VLB: render 15 s per acquisition, all 24 s | sup: cut for 15 mm 0.35, rater 0.154, bead 0.162, judge ridges 0.5230998509687035, grain None
+   D20_VLB: render 13 s per acquisition, all 19 s | sup: cut for 15 mm 0.308, rater 0.006, bead 0.201, judge ridges 0.4761904761904762, grain None
+triton_3mm lobules_6003_3: done in 80 s
+triton_3mm sprouts_6003_3: scene in 23 s (44 cells, 6.2 M entries)
+   A0: render 5 s per acquisition, all 15 s | sup: cut for 15 mm 0.389, rater 0.283, bead 0.147, judge ridges 0.5097625052543084, grain None
+   VLB: render 15 s per acquisition, all 23 s | sup: cut for 15 mm 0.352, rater 0.130, bead 0.163, judge ridges 0.5129843840370156, grain None
+   D20_VLB: render 14 s per acquisition, all 19 s | sup: cut for 15 mm 0.301, rater 0.003, bead 0.206, judge ridges 0.44804318488529016, grain None
+triton_3mm sprouts_6003_3: done in 80 s
+angiovue_3mm lobules_6004_3: scene in 28 s (46 cells, 6.0 M entries)
+   A0: render 8 s per acquisition, all 17 s | sup: cut for 15 mm 0.403, rater 0.459, bead 0.156, judge ridges 0.5308732188527585, grain None
+   VLB: render 20 s per acquisition, all 28 s | sup: cut for 15 mm 0.34, rater 0.110, bead 0.182, judge ridges 0.5188347564038172, grain None
+   D20_VLB: render 17 s per acquisition, all 22 s | sup: cut for 15 mm 0.289, rater 0.005, bead 0.212, judge ridges 0.45966850828729283, grain 0.10286078524178396
+angiovue_3mm lobules_6004_3: done in 95 s
+angiovue_3mm sprouts_6004_3: scene in 22 s (46 cells, 5.6 M entries)
+   A0: render 10 s per acquisition, all 21 s | sup: cut for 15 mm 0.414, rater 0.398, bead 0.158, judge ridges 0.5627117447769622, grain 0.12904871539165685
+   VLB: render 22 s per acquisition, all 29 s | sup: cut for 15 mm 0.343, rater 0.089, bead 0.179, judge ridges 0.5150241914947797, grain 0.12424271001975298
+   D20_VLB: render 17 s per acquisition, all 23 s | sup: cut for 15 mm 0.299, rater 0.003, bead 0.211, judge ridges 0.4516574585635359, grain 0.1287252112767872
+angiovue_3mm sprouts_6004_3: done in 95 s
+triton_3mm lobules_6004_3: scene in 25 s (46 cells, 6.6 M entries)
+   A0: render 5 s per acquisition, all 14 s | sup: cut for 15 mm 0.395, rater 0.286, bead 0.147, judge ridges 0.5426629160806375, grain 0.06832103724741449
+   VLB: render 15 s per acquisition, all 24 s | sup: cut for 15 mm 0.362, rater 0.110, bead 0.161, judge ridges 0.5392186101998211, grain 0.06807909625917552
+   D20_VLB: render 17 s per acquisition, all 25 s | sup: cut for 15 mm 0.308, rater 0.015, bead 0.199, judge ridges 0.4815006915629322, grain 0.04880404265031115
+triton_3mm lobules_6004_3: done in 88 s
+triton_3mm sprouts_6004_3: scene in 23 s (46 cells, 6.2 M entries)
+   A0: render 4 s per acquisition, all 12 s | sup: cut for 15 mm 0.402, rater 0.287, bead 0.148, judge ridges 0.5523190045248869, grain 0.0764179368942093
+   VLB: render 15 s per acquisition, all 23 s | sup: cut for 15 mm 0.362, rater 0.131, bead 0.165, judge ridges 0.5377066115702479, grain 0.055666501893644145
+   D20_VLB: render 13 s per acquisition, all 19 s | sup: cut for 15 mm 0.317, rater 0.007, bead 0.200, judge ridges 0.4684732880755608, grain 0.06261769667953164
+triton_3mm sprouts_6004_3: done in 78 s
+angiovue_3mm units_6002_3: scene in 34 s (47 cells, 5.4 M entries)
+   A0: render 10 s per acquisition, all 19 s | sup: cut for 15 mm 0.398, rater 0.411, bead 0.166, judge ridges 0.5732265446224256, grain None
+   VLB: render 17 s per acquisition, all 25 s | sup: cut for 15 mm 0.331, rater 0.135, bead 0.191, judge ridges 0.526083467094703, grain None
+   D20_VLB: render 21 s per acquisition, all 26 s | sup: cut for 15 mm 0.283, rater 0.002, bead 0.224, judge ridges 0.4574585635359116, grain None
+angiovue_3mm units_6002_3: done in 103 s
+triton_3mm units_6002_3: scene in 24 s (47 cells, 5.9 M entries)
+   A0: render 5 s per acquisition, all 14 s | sup: cut for 15 mm 0.385, rater 0.313, bead 0.155, judge ridges 0.54625335611423, grain None
+   VLB: render 17 s per acquisition, all 26 s | sup: cut for 15 mm 0.346, rater 0.160, bead 0.173, judge ridges 0.547423887587822, grain 0.04201086619803314
+   D20_VLB: render 15 s per acquisition, all 20 s | sup: cut for 15 mm 0.298, rater 0.004, bead 0.207, judge ridges 0.4738955823293173, grain None
+triton_3mm units_6002_3: done in 84 s
+angiovue_3mm units_6003_3: scene in 23 s (44 cells, 5.5 M entries)
+   A0: render 8 s per acquisition, all 16 s | sup: cut for 15 mm 0.386, rater 0.354, bead 0.164, judge ridges 0.5733695652173914, grain None
+   VLB: render 18 s per acquisition, all 25 s | sup: cut for 15 mm 0.309, rater 0.120, bead 0.187, judge ridges 0.5093873517786561, grain None
+   D20_VLB: render 20 s per acquisition, all 25 s | sup: cut for 15 mm 0.259, rater 0.004, bead 0.219, judge ridges 0.446524064171123, grain None
+angiovue_3mm units_6003_3: done in 88 s
+triton_3mm units_6003_3: scene in 25 s (44 cells, 6.0 M entries)
+   A0: render 6 s per acquisition, all 15 s | sup: cut for 15 mm 0.375, rater 0.273, bead 0.153, judge ridges 0.5417529330572809, grain None
+   VLB: render 18 s per acquisition, all 27 s | sup: cut for 15 mm 0.337, rater 0.172, bead 0.167, judge ridges 0.5403600464576075, grain None
+   D20_VLB: render 16 s per acquisition, all 21 s | sup: cut for 15 mm 0.282, rater 0.004, bead 0.211, judge ridges 0.4808743169398907, grain None
+triton_3mm units_6003_3: done in 88 s
+angiovue_3mm units_6004_3: scene in 24 s (46 cells, 5.3 M entries)
+   A0: render 10 s per acquisition, all 18 s | sup: cut for 15 mm 0.376, rater 0.322, bead 0.166, judge ridges 0.5646135265700483, grain 0.10735385399938721
+   VLB: render 20 s per acquisition, all 28 s | sup: cut for 15 mm 0.311, rater 0.091, bead 0.187, judge ridges 0.5232044198895027, grain 0.09532236779170475
+   D20_VLB: render 19 s per acquisition, all 24 s | sup: cut for 15 mm 0.256, rater 0.001, bead 0.214, judge ridges 0.45108695652173914, grain 0.10200582424840746
+angiovue_3mm units_6004_3: done in 94 s
+triton_3mm units_6004_3: scene in 20 s (46 cells, 5.8 M entries)
+   A0: render 5 s per acquisition, all 14 s | sup: cut for 15 mm 0.366, rater 0.258, bead 0.159, judge ridges 0.5456560283687943, grain 0.05869360620889634
+   VLB: render 13 s per acquisition, all 22 s | sup: cut for 15 mm 0.325, rater 0.106, bead 0.167, judge ridges 0.5508021390374331, grain 0.07040659294376558
+   D20_VLB: render 15 s per acquisition, all 21 s | sup: cut for 15 mm 0.275, rater 0.006, bead 0.201, judge ridges 0.48442647499251273, grain 0.06649128242705185
+triton_3mm units_6004_3: done in 77 s
+{'device': 'angiovue_3mm', 'net': 'lobules_6001_3', 'variant': 'D20_VL', 'slab': 'superficial', 'shift_px': 0.0, 'unmatched_0.4_in_0.25': 0.15441760850867498, 'beading_correlation': np.float64(0.4074618601801667), 'picture_correlation': 0.8631916205228157, 'absent_stretches': 0.0, 'unmatched_after_move': 0.058935361216730035}
+{'device': 'angiovue_3mm', 'net': 'lobules_6001_3', 'variant': 'D20_VL', 'slab': 'deep', 'shift_px': 0.0, 'unmatched_0.4_in_0.25': 0.16531208232277386, 'beading_correlation': np.float64(0.353899050996579), 'picture_correlation': 0.7758645557519452, 'absent_stretches': 0.0, 'unmatched_after_move': 0.0735073507350735}
+{'device': 'angiovue_3mm', 'net': 'lobules_6001_3', 'variant': 'D20_VL', 'slab': 'superficial', 'shift_px': 0.5, 'unmatched_0.4_in_0.25': 0.1566475582925578, 'beading_correlation': np.float64(0.43456533108937206), 'picture_correlation': 0.8708062769810787, 'absent_stretches': 0.0, 'unmatched_after_move': 0.055133079847908745}
+{'device': 'angiovue_3mm', 'net': 'lobules_6001_3', 'variant': 'D20_VL', 'slab': 'deep', 'shift_px': 0.5, 'unmatched_0.4_in_0.25': 0.1714585811479972, 'beading_correlation': np.float64(0.3924732457983312), 'picture_correlation': 0.7856540875199112, 'absent_stretches': 0.0, 'unmatched_after_move': 0.0777077707770777}
+{'device': 'angiovue_3mm', 'net': 'lobules_6001_3', 'variant': 'D20_VL', 'slab': 'superficial', 'shift_px': 1.0, 'unmatched_0.4_in_0.25': 0.15290625866074617, 'beading_correlation': np.float64(0.4074492868706041), 'picture_correlation': 0.8631975284137904, 'absent_stretches': 0.0, 'unmatched_after_move': 0.060202788339670466}
+{'device': 'angiovue_3mm', 'net': 'lobules_6001_3', 'variant': 'D20_VL', 'slab': 'deep', 'shift_px': 1.0, 'unmatched_0.4_in_0.25': 0.16436349972015296, 'beading_correlation': np.float64(0.35393287612943375), 'picture_correlation': 0.7758592260372696, 'absent_stretches': 0.0, 'unmatched_after_move': 0.0774077407740774}

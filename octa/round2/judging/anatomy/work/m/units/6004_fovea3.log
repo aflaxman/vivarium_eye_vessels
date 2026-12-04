@@ -1,0 +1,8 @@
+units 6004_fovea3 basic: 0.5 s
+units 6004_fovea3 loops: 16.1 s
+units 6004_fovea3 strands: 1.6 s
+units 6004_fovea3 zone: 16.1 s
+units 6004_fovea3 directions: 2.2 s
+units 6004_fovea3 deep: 20.7 s
+units 6004_fovea3 free: 14.1 s
+units 6004_fovea3 wiring: 1.5 s

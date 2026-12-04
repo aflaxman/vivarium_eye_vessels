@@ -1,0 +1,44 @@
+18:45:42 eye 6001: the full table with two acquisitions and the rule test
+18:52:52    built 4 mm about (0.5, 0) in 48 s
+18:53:27    built 3 mm about (0.137, -0.291) in 35 s
+18:53:37 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/branches/work/out/final_6001.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/branches/work/out/final_6001.md (474 s, peak 1452 MB)
+18:53:38 eye 6002: field and quick table
+centre": [0.0, 0.0], "side": 3.0, "margin": 0.4, "flow": false, "seconds_make": 28.7, "seconds_process": 28.9, "peak_memory_mb": 472.2, "pythonhashseed": null}
+18:55:16 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-58
+18:55:17 eye 6003: field and quick table
+centre": [0.0, 0.0], "side": 3.0, "margin": 0.4, "flow": false, "seconds_make": 30.2, "seconds_process": 30.3, "peak_memory_mb": 469.3, "pythonhashseed": null}
+18:57:13 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-58
+18:57:13 eye 6004: field and quick table
+centre": [0.0, 0.0], "side": 3.0, "margin": 0.4, "flow": false, "seconds_make": 29.1, "seconds_process": 29.3, "peak_memory_mb": 407.4, "pythonhashseed": null}
+18:59:09 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-58
+18:59:10 eye 6101 (not tuned on): field, quick table, rule test
+centre": [0.0, 0.0], "side": 3.0, "margin": 0.4, "flow": false, "seconds_make": 39.2, "seconds_process": 39.3, "peak_memory_mb": 413.7, "pythonhashseed": null}
+19:01:22 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-58
+pieces of the 3 mm field proper (3 mm at the fovea in 4 mm about (0.5, 0)): 77655
+of them without the same piece in the other field: 0
+pieces of the other field in that region without the same piece in the 3 mm field: 0
+with another lumen: 0
+with another kind, bed or role: 0
+the same over field and margin: without the same piece / another lumen / another label: [4, 0, 0]
+of the pieces without a partner over field and margin, by bed: {'nerve fibre layer': 4, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0}
+largest count of differing pieces in a field proper, over all comparisons: 0
+same tissue in the field proper: True (104.8 s)
+19:03:08 eye 6102 (not tuned on): field, quick table, rule test
+centre": [0.0, 0.0], "side": 3.0, "margin": 0.4, "flow": false, "seconds_make": 37.8, "seconds_process": 37.9, "peak_memory_mb": 471.8, "pythonhashseed": null}
+19:05:06 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-58
+pieces of the 3 mm field proper (3 mm at the fovea in 4 mm about (0.5, 0)): 88873
+of them without the same piece in the other field: 0
+pieces of the other field in that region without the same piece in the 3 mm field: 0
+with another lumen: 0
+with another kind, bed or role: 0
+the same over field and margin: without the same piece / another lumen / another label: [0, 0, 0]
+of the pieces without a partner over field and margin, by bed: {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0}
+largest count of differing pieces in a field proper, over all comparisons: 0
+same tissue in the field proper: True (98.6 s)
+19:06:46 eye 6001 as a 6 mm field, against the 3 mm field
+centre": [0.0, 0.0], "side": 6.0, "margin": 0.4, "flow": false, "seconds_make": 59.2, "seconds_process": 59.4, "peak_memory_mb": 695.1, "pythonhashseed": "77"}
+field a_in_b pieces 96050 without the same piece 0 another lumen 0 another label 0
+field b_in_a pieces 96050 without the same piece 0 another lumen 0 another label 0
+saved a_in_b pieces 155912 without the same piece 0 another lumen 0 another label 0
+saved b_in_a pieces 155912 without the same piece 0 another lumen 0 another label 0
+19:07:53 done

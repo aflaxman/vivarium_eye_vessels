@@ -1,0 +1,185 @@
+2026-12-03 16:34:24 queue started (pid 4680): 54 jobs, 0 have a record, 54 to run; load average 2.04
+2026-12-03 16:34:24 start  Q1 r2_units_loss_inner__octa500_3m__s0; load average 2.04
+2026-12-03 16:38:34 done   r2_units_loss_inner__octa500_3m__s0: wall 250 s, cpu 235 s, peak 661 MB, peak load seen 3.14, exit 0, record written
+2026-12-03 16:48:35 post step rescore.py: 600 s, peak 592 MB
+2026-12-03 16:48:40 start  Q1 r2_units_loss_svc__octa500_3m__s0; load average 3.47
+2026-12-03 16:53:05 done   r2_units_loss_svc__octa500_3m__s0: wall 265 s, cpu 241 s, peak 661 MB, peak load seen 4.83, exit 0, record written
+2026-12-03 16:53:05 waiting before r2_sprouts_loss_inner__octa500_3m__s0: the file PAUSE
+2026-12-03 16:56:50 waiting before r2_sprouts_loss_inner__octa500_3m__s0: load average 5.34 > 4.0
+2026-12-03 16:58:05 waited 300 s before r2_sprouts_loss_inner__octa500_3m__s0; load average now 3.94
+2026-12-03 16:58:40 post step rescore.py: 35 s, peak 504 MB
+2026-12-03 16:58:45 start  Q1 r2_sprouts_loss_inner__octa500_3m__s0; load average 4.73
+2026-12-03 16:59:03 signal 15: the queue stops; the running job is ended and will be run again from its start
+2026-12-03 16:59:14 queue started (pid 10457): 54 jobs, 2 have a record, 52 to run; load average 4.67
+2026-12-03 16:59:14 waiting before r2_sprouts_loss_inner__octa500_3m__s0: load average 4.67 > 4.0
+2026-12-03 17:02:14 waited 180 s before r2_sprouts_loss_inner__octa500_3m__s0; load average now 3.85
+2026-12-03 17:02:24 waiting before r2_sprouts_loss_inner__octa500_3m__s0: load average 4.03 > 4.0
+2026-12-03 17:02:39 waited 15 s before r2_sprouts_loss_inner__octa500_3m__s0; load average now 3.87
+2026-12-03 17:02:39 start  Q1 r2_sprouts_loss_inner__octa500_3m__s0; load average 3.87
+2026-12-03 17:07:34 done   r2_sprouts_loss_inner__octa500_3m__s0: wall 295 s, cpu 233 s, peak 662 MB, peak load seen 6.02, exit 0, record written
+2026-12-03 17:07:34 waiting before r2_sprouts_loss_svc__octa500_3m__s0: load average 5.33 > 4.0
+2026-12-03 17:09:50 waited 135 s before r2_sprouts_loss_svc__octa500_3m__s0; load average now 3.85
+2026-12-03 17:10:20 post step rescore.py: 30 s, peak 495 MB
+2026-12-03 17:10:25 waiting before r2_sprouts_loss_svc__octa500_3m__s0: load average 4.42 > 4.0
+2026-12-03 17:11:25 waited 60 s before r2_sprouts_loss_svc__octa500_3m__s0; load average now 3.79
+2026-12-03 17:11:25 start  Q1 r2_sprouts_loss_svc__octa500_3m__s0; load average 3.79
+2026-12-03 17:17:10 done   r2_sprouts_loss_svc__octa500_3m__s0: wall 345 s, cpu 236 s, peak 660 MB, peak load seen 8.60, exit 0, record written
+2026-12-03 17:17:10 waiting before r2_lobules_loss_inner__octa500_3m__s0: load average 6.16 > 4.0
+2026-12-03 17:19:25 waited 135 s before r2_lobules_loss_inner__octa500_3m__s0; load average now 3.81
+2026-12-03 17:19:55 post step rescore.py: 30 s, peak 497 MB
+2026-12-03 17:20:00 waiting before r2_lobules_loss_inner__octa500_3m__s0: load average 4.34 > 4.0
+2026-12-03 17:28:31 waited 511 s before r2_lobules_loss_inner__octa500_3m__s0; load average now 3.94
+2026-12-03 17:28:31 start  Q1 r2_lobules_loss_inner__octa500_3m__s0; load average 3.94
+2026-12-03 17:34:31 done   r2_lobules_loss_inner__octa500_3m__s0: wall 360 s, cpu 236 s, peak 661 MB, peak load seen 9.12, exit 0, record written
+2026-12-03 17:34:31 waiting before r2_fitted_loss_inner__octa500_3m__s0: load average 8.68 > 4.0
+2026-12-03 17:35:55 signal 15: the queue stops
+2026-12-03 17:35:55 queue started (pid 19371): 54 jobs, 5 have a record, 49 to run; load average 7.78
+2026-12-03 17:35:55 waiting before r2_units_loss_inner__octa500_3m__s1: load average 7.78 > 4.0
+2026-12-03 17:46:05 signal 15: the queue stops
+2026-12-03 17:46:05 queue started (pid 22831): 54 jobs, 5 have a record, 49 to run; load average 7.63
+2026-12-03 17:46:05 waiting before r2_units_loss_inner__octa500_3m__s1: load average 7.63 > 4.0
+2026-12-03 18:06:00 waited 1195 s before r2_units_loss_inner__octa500_3m__s1; load average now 4.00
+2026-12-03 18:06:30 post step rescore.py: 30 s, peak 493 MB
+2026-12-03 18:06:35 waiting before r2_units_loss_inner__octa500_3m__s1: load average 4.50 > 4.0
+2026-12-03 18:09:03 waited 148 s before r2_units_loss_inner__octa500_3m__s1; load average now 3.91
+2026-12-03 18:09:03 start  Q1 r2_units_loss_inner__octa500_3m__s1; load average 3.91
+2026-12-03 18:13:18 done   r2_units_loss_inner__octa500_3m__s1: wall 255 s, cpu 232 s, peak 660 MB, peak load seen 5.55, exit 0, record written
+2026-12-03 18:13:18 waiting before r2_units_loss_svc__octa500_3m__s1: load average 5.31 > 4.0
+2026-12-03 18:17:34 waited 256 s before r2_units_loss_svc__octa500_3m__s1; load average now 4.00
+2026-12-03 18:17:59 post step rescore.py: 25 s, peak 486 MB
+2026-12-03 18:18:04 start  Q1 r2_units_loss_svc__octa500_3m__s1; load average 3.89
+2026-12-03 18:23:14 done   r2_units_loss_svc__octa500_3m__s1: wall 310 s, cpu 232 s, peak 660 MB, peak load seen 7.46, exit 0, record written
+2026-12-03 18:23:14 waiting before r2_fitted_loss_inner__octa500_3m__s0: load average 7.50 > 4.0
+2026-12-03 18:33:21 signal 15: the queue stops
+2026-12-03 18:33:21 queue started (pid 6096): 54 jobs, 7 have a record, 47 to run; load average 5.68
+2026-12-03 18:33:21 waiting before r2_fitted_loss_inner__octa500_3m__s0: load average 5.68 > 4.0
+2026-12-03 18:35:25 waited 124 s before r2_fitted_loss_inner__octa500_3m__s0; load average now 3.98
+2026-12-03 18:35:50 post step rescore.py: 25 s, peak 485 MB
+2026-12-03 18:35:55 waiting before r2_fitted_loss_inner__octa500_3m__s0: load average 4.35 > 4.0
+2026-12-03 18:37:04 waited 69 s before r2_fitted_loss_inner__octa500_3m__s0; load average now 3.95
+2026-12-03 18:37:04 start  Q2 r2_fitted_loss_inner__octa500_3m__s0; load average 3.95
+2026-12-03 18:43:30 done   r2_fitted_loss_inner__octa500_3m__s0: wall 385 s, cpu 238 s, peak 666 MB, peak load seen 9.03, exit 0, record written
+2026-12-03 18:43:30 waiting before r2_units_all_inner__octa500_3m__s0: load average 8.59 > 4.0
+2026-12-03 18:44:21 the file STOP lies there: the queue ends before its next job
+2026-12-03 18:44:21 waiting before the closing steps: load average 7.18 > 4.0
+2026-12-03 18:44:47 signal 15: the queue stops; the running job is ended and will be run again from its start
+2026-12-03 18:46:53 queue started (pid 10276): 54 jobs, 8 have a record, 46 to run; load average 6.43
+2026-12-03 18:47:38 post step rescore.py: 45 s, peak 487 MB
+2026-12-03 18:47:43 start  Q3 r2_units_all_inner__octa500_3m__s0; load average 7.48
+2026-12-03 18:52:43 done   r2_units_all_inner__octa500_3m__s0: wall 300 s, cpu 223 s, peak 662 MB, peak load seen 9.27, exit 0, record written
+2026-12-03 18:53:08 post step rescore.py: 25 s, peak 485 MB
+2026-12-03 18:53:13 start  Q3 r2_sprouts_all_inner__octa500_3m__s0; load average 8.55
+2026-12-03 18:57:13 done   r2_sprouts_all_inner__octa500_3m__s0: wall 240 s, cpu 229 s, peak 660 MB, peak load seen 8.59, exit 0, record written
+2026-12-03 18:57:38 post step rescore.py: 25 s, peak 486 MB
+2026-12-03 18:57:43 start  Q4 r2_units_loss_inner_large2__octa500_3m__s0; load average 7.70
+2026-12-03 19:01:38 done   r2_units_loss_inner_large2__octa500_3m__s0: wall 235 s, cpu 226 s, peak 661 MB, peak load seen 8.62, exit 0, record written
+2026-12-03 19:02:04 post step rescore.py: 25 s, peak 499 MB
+2026-12-03 19:02:09 start  Q4 r2_sprouts_loss_inner_large2__octa500_3m__s0; load average 8.21
+2026-12-03 19:06:04 done   r2_sprouts_loss_inner_large2__octa500_3m__s0: wall 235 s, cpu 223 s, peak 661 MB, peak load seen 8.21, exit 0, record written
+2026-12-03 19:06:34 post step rescore.py: 30 s, peak 498 MB
+2026-12-03 19:06:39 start  Q2 r2_units_loss_svc__rose1_svc__s0; load average 7.10
+2026-12-03 19:10:34 done   r2_units_loss_svc__rose1_svc__s0: wall 235 s, cpu 226 s, peak 586 MB, peak load seen 7.27, exit 0, record written
+2026-12-03 19:10:49 start  Q2 r2_sprouts_loss_svc__rose1_svc__s0; load average 6.81
+2026-12-03 19:14:39 done   r2_sprouts_loss_svc__rose1_svc__s0: wall 230 s, cpu 219 s, peak 585 MB, peak load seen 7.75, exit 0, record written
+2026-12-03 19:14:54 start  Q2 r2_lobules_loss_svc__rose1_svc__s0; load average 7.38
+2026-12-03 19:18:44 done   r2_lobules_loss_svc__rose1_svc__s0: wall 230 s, cpu 217 s, peak 590 MB, peak load seen 8.04, exit 0, record written
+2026-12-03 19:18:59 start  Q2 r2_fitted_loss_svc__rose1_svc__s0; load average 7.04
+2026-12-03 19:22:49 done   r2_fitted_loss_svc__rose1_svc__s0: wall 230 s, cpu 218 s, peak 588 MB, peak load seen 8.12, exit 0, record written
+2026-12-03 19:23:04 start  Q3 r2_units_all_svc__rose1_svc__s0; load average 8.23
+2026-12-03 19:26:39 done   r2_units_all_svc__rose1_svc__s0: wall 215 s, cpu 208 s, peak 589 MB, peak load seen 9.14, exit 0, record written
+2026-12-03 19:26:54 start  Q3 r2_sprouts_all_svc__rose1_svc__s0; load average 8.04
+2026-12-03 19:30:39 done   r2_sprouts_all_svc__rose1_svc__s0: wall 225 s, cpu 217 s, peak 585 MB, peak load seen 8.26, exit 0, record written
+2026-12-03 19:30:54 start  Q2 r2_units_loss_svc__giarratano__s0; load average 7.40
+2026-12-03 19:34:04 done   r2_units_loss_svc__giarratano__s0: wall 190 s, cpu 183 s, peak 554 MB, peak load seen 9.01, exit 0, record written
+2026-12-03 19:34:14 start  Q2 r2_sprouts_loss_svc__giarratano__s0; load average 8.64
+2026-12-03 19:37:19 done   r2_sprouts_loss_svc__giarratano__s0: wall 185 s, cpu 177 s, peak 570 MB, peak load seen 8.64, exit 0, record written
+2026-12-03 19:37:29 start  Q2 r2_lobules_loss_svc__giarratano__s0; load average 6.07
+2026-12-03 19:40:34 done   r2_lobules_loss_svc__giarratano__s0: wall 185 s, cpu 178 s, peak 555 MB, peak load seen 6.59, exit 0, record written
+2026-12-03 19:40:44 start  Q2 r2_fitted_loss_svc__giarratano__s0; load average 5.42
+2026-12-03 19:43:49 done   r2_fitted_loss_svc__giarratano__s0: wall 185 s, cpu 178 s, peak 553 MB, peak load seen 5.42, exit 0, record written
+2026-12-03 19:43:59 start  Q3 r2_units_all_svc__giarratano__s0; load average 4.93
+2026-12-03 19:47:04 done   r2_units_all_svc__giarratano__s0: wall 185 s, cpu 177 s, peak 558 MB, peak load seen 5.57, exit 0, record written
+2026-12-03 19:47:14 start  Q3 r2_sprouts_all_svc__giarratano__s0; load average 4.55
+2026-12-03 19:50:24 done   r2_sprouts_all_svc__giarratano__s0: wall 190 s, cpu 182 s, peak 564 MB, peak load seen 5.08, exit 0, record written
+2026-12-03 19:50:34 start  Q1 r2_sprouts_loss_inner__octa500_3m__s1; load average 4.36
+2026-12-03 19:54:34 done   r2_sprouts_loss_inner__octa500_3m__s1: wall 240 s, cpu 230 s, peak 661 MB, peak load seen 7.01, exit 0, record written
+2026-12-03 19:54:34 waiting before r2_sprouts_loss_svc__octa500_3m__s1: the file PAUSE
+2026-12-03 19:55:53 waited 78 s before r2_sprouts_loss_svc__octa500_3m__s1; load average now 4.62
+2026-12-03 19:56:23 post step rescore.py: 30 s, peak 494 MB
+2026-12-03 19:56:28 start  Q1 r2_sprouts_loss_svc__octa500_3m__s1; load average 4.86
+2026-12-03 20:01:28 done   r2_sprouts_loss_svc__octa500_3m__s1: wall 300 s, cpu 290 s, peak 661 MB, peak load seen 5.38, exit 0, record written
+2026-12-03 20:01:58 post step rescore.py: 30 s, peak 489 MB
+2026-12-03 20:02:03 start  Q2 r2_lobules_loss_inner__octa500_3m__s1; load average 5.12
+2026-12-03 20:06:08 done   r2_lobules_loss_inner__octa500_3m__s1: wall 245 s, cpu 237 s, peak 666 MB, peak load seen 7.11, exit 0, record written
+2026-12-03 20:06:33 post step rescore.py: 25 s, peak 498 MB
+2026-12-03 20:06:38 start  Q2 r2_fitted_loss_inner__octa500_3m__s1; load average 6.91
+2026-12-03 20:10:48 done   r2_fitted_loss_inner__octa500_3m__s1: wall 250 s, cpu 241 s, peak 662 MB, peak load seen 6.99, exit 0, record written
+2026-12-03 20:11:13 post step rescore.py: 25 s, peak 489 MB
+2026-12-03 20:11:18 start  Q3 r2_units_all_inner__octa500_3m__s1; load average 5.75
+2026-12-03 20:15:23 done   r2_units_all_inner__octa500_3m__s1: wall 245 s, cpu 237 s, peak 661 MB, peak load seen 8.70, exit 0, record written
+2026-12-03 20:15:48 post step rescore.py: 25 s, peak 494 MB
+2026-12-03 20:15:53 start  Q3 r2_sprouts_all_inner__octa500_3m__s1; load average 7.06
+2026-12-03 20:19:53 done   r2_sprouts_all_inner__octa500_3m__s1: wall 240 s, cpu 230 s, peak 661 MB, peak load seen 7.06, exit 0, record written
+2026-12-03 20:20:18 post step rescore.py: 25 s, peak 496 MB
+2026-12-03 20:20:23 start  Q4 r2_units_loss_inner_large2__octa500_3m__s1; load average 5.38
+2026-12-03 20:24:23 done   r2_units_loss_inner_large2__octa500_3m__s1: wall 240 s, cpu 230 s, peak 661 MB, peak load seen 9.90, exit 0, record written
+2026-12-03 20:24:48 post step rescore.py: 25 s, peak 488 MB
+2026-12-03 20:24:53 start  Q4 r2_sprouts_loss_inner_large2__octa500_3m__s1; load average 8.75
+2026-12-03 20:28:48 done   r2_sprouts_loss_inner_large2__octa500_3m__s1: wall 235 s, cpu 225 s, peak 661 MB, peak load seen 8.75, exit 0, record written
+2026-12-03 20:28:48 waiting before r2_units_loss_dvc__rose1_dvc__s0: the file PAUSE
+2026-12-03 20:31:34 waited 166 s before r2_units_loss_dvc__rose1_dvc__s0; load average now 6.07
+2026-12-03 20:31:44 start  Q6 r2_units_loss_dvc__rose1_dvc__s0; load average 6.61
+2026-12-03 20:35:29 done   r2_units_loss_dvc__rose1_dvc__s0: wall 225 s, cpu 215 s, peak 590 MB, peak load seen 8.40, exit 0, record written
+2026-12-03 20:36:04 post step rescore.py: 35 s, peak 395 MB
+2026-12-03 20:36:09 start  Q6 r2_sprouts_loss_dvc__rose1_dvc__s0; load average 7.67
+2026-12-03 20:39:54 done   r2_sprouts_loss_dvc__rose1_dvc__s0: wall 225 s, cpu 219 s, peak 596 MB, peak load seen 8.15, exit 0, record written
+2026-12-03 20:40:34 post step rescore.py: 40 s, peak 394 MB
+2026-12-03 20:40:39 start  Q6 r2_lobules_loss_dvc__rose1_dvc__s0; load average 8.39
+2026-12-03 20:44:24 done   r2_lobules_loss_dvc__rose1_dvc__s0: wall 225 s, cpu 215 s, peak 586 MB, peak load seen 8.79, exit 0, record written
+2026-12-03 20:45:04 post step rescore.py: 40 s, peak 393 MB
+2026-12-03 20:45:09 start  Q6 r2_fitted_loss_dvc__rose1_dvc__s0; load average 6.93
+2026-12-03 20:48:49 done   r2_fitted_loss_dvc__rose1_dvc__s0: wall 220 s, cpu 212 s, peak 591 MB, peak load seen 8.15, exit 0, record written
+2026-12-03 20:49:29 post step rescore.py: 40 s, peak 395 MB
+2026-12-03 20:49:34 start  Q2 r2_units_loss_svc__rose1_svc__s1; load average 7.86
+2026-12-03 20:53:19 done   r2_units_loss_svc__rose1_svc__s1: wall 225 s, cpu 214 s, peak 589 MB, peak load seen 7.87, exit 0, record written
+2026-12-03 20:53:34 start  Q2 r2_sprouts_loss_svc__rose1_svc__s1; load average 6.90
+2026-12-03 20:57:15 done   r2_sprouts_loss_svc__rose1_svc__s1: wall 220 s, cpu 214 s, peak 588 MB, peak load seen 8.14, exit 0, record written
+2026-12-03 20:57:30 start  Q2 r2_lobules_loss_svc__rose1_svc__s1; load average 7.97
+2026-12-03 21:01:10 done   r2_lobules_loss_svc__rose1_svc__s1: wall 220 s, cpu 213 s, peak 587 MB, peak load seen 8.51, exit 0, record written
+2026-12-03 21:01:25 start  Q2 r2_fitted_loss_svc__rose1_svc__s1; load average 7.63
+2026-12-03 21:05:05 done   r2_fitted_loss_svc__rose1_svc__s1: wall 220 s, cpu 211 s, peak 592 MB, peak load seen 8.23, exit 0, record written
+2026-12-03 21:05:20 start  Q3 r2_units_all_svc__rose1_svc__s1; load average 7.80
+2026-12-03 21:09:00 done   r2_units_all_svc__rose1_svc__s1: wall 220 s, cpu 211 s, peak 586 MB, peak load seen 8.08, exit 0, record written
+2026-12-03 21:09:15 start  Q3 r2_sprouts_all_svc__rose1_svc__s1; load average 7.85
+2026-12-03 21:12:55 done   r2_sprouts_all_svc__rose1_svc__s1: wall 220 s, cpu 210 s, peak 591 MB, peak load seen 8.71, exit 0, record written
+2026-12-03 21:13:10 start  Q2 r2_units_loss_svc__giarratano__s1; load average 8.43
+2026-12-03 21:16:20 done   r2_units_loss_svc__giarratano__s1: wall 190 s, cpu 179 s, peak 556 MB, peak load seen 11.61, exit 0, record written
+2026-12-03 21:16:30 start  Q2 r2_sprouts_loss_svc__giarratano__s1; load average 9.95
+2026-12-03 21:19:40 done   r2_sprouts_loss_svc__giarratano__s1: wall 190 s, cpu 178 s, peak 555 MB, peak load seen 9.96, exit 0, record written
+2026-12-03 21:19:50 start  Q2 r2_lobules_loss_svc__giarratano__s1; load average 9.91
+2026-12-03 21:23:05 done   r2_lobules_loss_svc__giarratano__s1: wall 195 s, cpu 182 s, peak 555 MB, peak load seen 10.62, exit 0, record written
+2026-12-03 21:23:15 start  Q2 r2_fitted_loss_svc__giarratano__s1; load average 9.97
+2026-12-03 21:26:30 done   r2_fitted_loss_svc__giarratano__s1: wall 195 s, cpu 184 s, peak 560 MB, peak load seen 9.98, exit 0, record written
+2026-12-03 21:26:40 start  Q3 r2_units_all_svc__giarratano__s1; load average 7.57
+2026-12-03 21:29:50 done   r2_units_all_svc__giarratano__s1: wall 190 s, cpu 182 s, peak 554 MB, peak load seen 8.25, exit 0, record written
+2026-12-03 21:30:00 start  Q3 r2_sprouts_all_svc__giarratano__s1; load average 8.33
+2026-12-03 21:33:10 done   r2_sprouts_all_svc__giarratano__s1: wall 190 s, cpu 181 s, peak 558 MB, peak load seen 8.93, exit 0, record written
+2026-12-03 21:33:20 start  Q1 r2_lobules_loss_svc__octa500_3m__s0; load average 8.42
+2026-12-03 21:37:21 done   r2_lobules_loss_svc__octa500_3m__s0: wall 240 s, cpu 229 s, peak 662 MB, peak load seen 8.67, exit 0, record written
+2026-12-03 21:37:46 post step rescore.py: 25 s, peak 484 MB
+2026-12-03 21:37:51 start  Q1 r2_fitted_loss_svc__octa500_3m__s0; load average 8.11
+2026-12-03 21:41:51 done   r2_fitted_loss_svc__octa500_3m__s0: wall 240 s, cpu 226 s, peak 662 MB, peak load seen 9.49, exit 0, record written
+2026-12-03 21:42:16 post step rescore.py: 25 s, peak 494 MB
+2026-12-03 21:42:21 start  Q5 r2_units_all_svc__octa500_3m__s0; load average 9.23
+2026-12-03 21:46:16 done   r2_units_all_svc__octa500_3m__s0: wall 235 s, cpu 223 s, peak 661 MB, peak load seen 9.73, exit 0, record written
+2026-12-03 21:46:41 post step rescore.py: 25 s, peak 490 MB
+2026-12-03 21:46:46 start  Q1 r2_lobules_loss_svc__octa500_3m__s1; load average 9.79
+2026-12-03 21:50:41 done   r2_lobules_loss_svc__octa500_3m__s1: wall 235 s, cpu 222 s, peak 661 MB, peak load seen 9.87, exit 0, record written
+2026-12-03 21:51:11 post step rescore.py: 30 s, peak 488 MB
+2026-12-03 21:51:16 start  Q1 r2_fitted_loss_svc__octa500_3m__s1; load average 8.99
+2026-12-03 21:55:26 done   r2_fitted_loss_svc__octa500_3m__s1: wall 250 s, cpu 228 s, peak 660 MB, peak load seen 8.99, exit 0, record written
+2026-12-03 21:55:51 post step rescore.py: 25 s, peak 489 MB
+2026-12-03 21:55:56 start  Q5 r2_units_all_svc__octa500_3m__s1; load average 7.63
+2026-12-03 22:00:16 done   r2_units_all_svc__octa500_3m__s1: wall 260 s, cpu 242 s, peak 661 MB, peak load seen 8.75, exit 0, record written
+2026-12-03 22:00:41 post step rescore.py: 25 s, peak 494 MB
+2026-12-03 22:00:46 queue ended: 46 trainings run, 0 failed , 0 jobs without a record; waited 4 min for the machine in all

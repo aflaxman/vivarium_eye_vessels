@@ -1,0 +1,96 @@
+=== 15:58:06 start (waited 30 s for the load; load 3.88 3.59 3.63): measure_update.py angiovue_3mm units_6001 lobules_6001 sprouts_6001 fitted_6001
+angiovue_3mm units_6001 all: acquisition 1.69 s, measures 3 + 2 s | sup: cut for 15 mm 0.40630213928433256, rater 0.481, bead 0.161, floor 0.152 / 0.021 | deep: cut 0.5173036758865706, rater 0.749
+angiovue_3mm units_6001 loss: acquisition 0.63 s, measures 3 + 2 s | sup: cut for 15 mm 0.32965771560224194, rater 0.231, bead 0.168, floor 0.122 / 0.022 | deep: cut 0.4540262141268765, rater 0.373
+angiovue_3mm units_6001 vl: acquisition 3.43 s, measures 3 + 2 s | sup: cut for 15 mm 0.36809461655968423, rater 0.187, bead 0.176, floor 0.197 / 0.044 | deep: cut 0.45945788824248895, rater 0.455
+angiovue_3mm units_6001 vlb: acquisition 3.16 s, measures 3 + 2 s | sup: cut for 15 mm 0.36681021522657176, rater 0.200, bead 0.187, floor 0.194 / 0.052 | deep: cut 0.4439338203506034, rater 0.303
+angiovue_3mm units_6001 vl_fd15: acquisition 2.55 s, measures 3 + 2 s | sup: cut for 15 mm 0.31571444698877077, rater 0.021, bead 0.197, floor 0.162 / 0.044 | deep: cut 0.46002092721629095, rater 0.448
+angiovue_3mm units_6001 vlb_fd15: acquisition 2.93 s, measures 3 + 2 s | sup: cut for 15 mm 0.31272817415321097, rater 0.016, bead 0.206, floor 0.159 / 0.044 | deep: cut 0.440403589498911, rater 0.339
+angiovue_3mm lobules_6001 all: acquisition 1.37 s, measures 3 + 2 s | sup: cut for 15 mm 0.43929457531171723, rater 0.611, bead 0.157, floor 0.182 / 0.029 | deep: cut 0.547730338341756, rater 0.750
+angiovue_3mm lobules_6001 loss: acquisition 0.36 s, measures 3 + 2 s | sup: cut for 15 mm 0.34347731115025415, rater 0.200, bead 0.162, floor 0.139 / 0.022 | deep: cut 0.4942400356220061, rater 0.626
+angiovue_3mm lobules_6001 vl: acquisition 3.13 s, measures 3 + 2 s | sup: cut for 15 mm 0.38908080555572716, rater 0.195, bead 0.170, floor 0.213 / 0.044 | deep: cut 0.496110856045273, rater 0.694
+angiovue_3mm lobules_6001 vlb: acquisition 3.08 s, measures 3 + 2 s | sup: cut for 15 mm 0.3906735942076959, rater 0.184, bead 0.175, floor 0.212 / 0.044 | deep: cut 0.48688708491000665, rater 0.584
+angiovue_3mm lobules_6001 vl_fd15: acquisition 2.79 s, measures 4 + 2 s | sup: cut for 15 mm 0.33974611625271417, rater 0.019, bead 0.187, floor 0.179 / 0.045 | deep: cut 0.4953709061943661, rater 0.695
+angiovue_3mm lobules_6001 vlb_fd15: acquisition 3.36 s, measures 4 + 2 s | sup: cut for 15 mm 0.33733717781091155, rater 0.015, bead 0.188, floor 0.177 / 0.044 | deep: cut 0.4853716939535172, rater 0.603
+angiovue_3mm sprouts_6001 all: acquisition 1.62 s, measures 5 + 2 s | sup: cut for 15 mm 0.4436978162431461, rater 0.552, bead 0.153, floor 0.240 / 0.065 | deep: cut 0.5544586162136119, rater 0.727
+angiovue_3mm sprouts_6001 loss: acquisition 0.36 s, measures 4 + 2 s | sup: cut for 15 mm 0.35378874928019544, rater 0.191, bead 0.157, floor 0.173 / 0.043 | deep: cut 0.4765675917228014, rater 0.578
+angiovue_3mm sprouts_6001 vl: acquisition 3.34 s, measures 4 + 2 s | sup: cut for 15 mm 0.39066075738950845, rater 0.198, bead 0.169, floor 0.238 / 0.067 | deep: cut 0.4988819891975209, rater 0.696
+angiovue_3mm sprouts_6001 vlb: acquisition 4.06 s, measures 4 + 2 s | sup: cut for 15 mm 0.3901632899060298, rater 0.180, bead 0.172, floor 0.234 / 0.067 | deep: cut 0.4823265918115832, rater 0.523
+angiovue_3mm sprouts_6001 vl_fd15: acquisition 2.72 s, measures 4 + 2 s | sup: cut for 15 mm 0.3445301047676232, rater 0.020, bead 0.186, floor 0.204 / 0.045 | deep: cut 0.4995164382543125, rater 0.695
+angiovue_3mm sprouts_6001 vlb_fd15: acquisition 3.29 s, measures 5 + 2 s | sup: cut for 15 mm 0.34207477226948124, rater 0.018, bead 0.193, floor 0.199 / 0.045 | deep: cut 0.48289979321568505, rater 0.515
+=== 16:27:30 start (waited 0 s for the load; load 1.90 2.59 3.16): measure_update.py angiovue_3mm units_6001 lobules_6001 sprouts_6001 fitted_6001
+angiovue_3mm units_6001 vl: acquisition 3.68 s, measures 3 + 2 s | sup: cut for 15 mm 0.36809461655968423, rater 0.187, bead 0.176, floor 0.197 / 0.044 | deep: cut 0.46477586443226226, rater 0.456
+angiovue_3mm units_6001 vlb: acquisition 3.32 s, measures 3 + 2 s | sup: cut for 15 mm 0.36681021522657176, rater 0.200, bead 0.187, floor 0.194 / 0.052 | deep: cut 0.4435800408092845, rater 0.301
+angiovue_3mm units_6001 vl_fd15: acquisition 2.4 s, measures 3 + 2 s | sup: cut for 15 mm 0.31571444698877077, rater 0.021, bead 0.197, floor 0.162 / 0.044 | deep: cut 0.4587315327696803, rater 0.455
+angiovue_3mm units_6001 vlb_fd15: acquisition 2.97 s, measures 3 + 2 s | sup: cut for 15 mm 0.31272817415321097, rater 0.016, bead 0.206, floor 0.159 / 0.044 | deep: cut 0.44030901785359494, rater 0.339
+angiovue_3mm units_6001 vl_td75: acquisition 2.5 s, measures 3 + 2 s | sup: cut for 15 mm 0.36821098906879385, rater 0.187, bead 0.177, floor 0.197 / 0.044 | deep: cut 0.42935823978254745, rater 0.288
+angiovue_3mm units_6001 vlb_td75: acquisition 2.73 s, measures 3 + 2 s | sup: cut for 15 mm 0.367095459382515, rater 0.198, bead 0.183, floor 0.194 / 0.052 | deep: cut 0.40520152408966026, rater 0.128
+angiovue_3mm lobules_6001 vl: acquisition 2.84 s, measures 3 + 2 s | sup: cut for 15 mm 0.38908080555572716, rater 0.195, bead 0.170, floor 0.213 / 0.044 | deep: cut 0.49537397569448904, rater 0.695
+angiovue_3mm lobules_6001 vlb: acquisition 3.34 s, measures 3 + 2 s | sup: cut for 15 mm 0.3906735942076959, rater 0.184, bead 0.175, floor 0.212 / 0.044 | deep: cut 0.48677076225697496, rater 0.584
+angiovue_3mm lobules_6001 vl_fd15: acquisition 2.55 s, measures 3 + 2 s | sup: cut for 15 mm 0.33974611625271417, rater 0.019, bead 0.187, floor 0.179 / 0.045 | deep: cut 0.49527774441010736, rater 0.695
+angiovue_3mm lobules_6001 vlb_fd15: acquisition 3.04 s, measures 3 + 2 s | sup: cut for 15 mm 0.33733717781091155, rater 0.015, bead 0.188, floor 0.177 / 0.044 | deep: cut 0.4846961825451531, rater 0.604
+angiovue_3mm lobules_6001 vl_td75: acquisition 3.06 s, measures 3 + 2 s | sup: cut for 15 mm 0.38902043565145356, rater 0.195, bead 0.170, floor 0.213 / 0.044 | deep: cut 0.46523191207786213, rater 0.462
+angiovue_3mm lobules_6001 vlb_td75: acquisition 3.33 s, measures 3 + 2 s | sup: cut for 15 mm 0.3899605688406728, rater 0.201, bead 0.174, floor 0.211 / 0.044 | deep: cut 0.44354601303868846, rater 0.273
+angiovue_3mm sprouts_6001 vl: acquisition 3.0 s, measures 3 + 2 s | sup: cut for 15 mm 0.39066075738950845, rater 0.198, bead 0.169, floor 0.238 / 0.067 | deep: cut 0.498074658902949, rater 0.696
+angiovue_3mm sprouts_6001 vlb: acquisition 3.57 s, measures 3 + 2 s | sup: cut for 15 mm 0.3901632899060298, rater 0.180, bead 0.172, floor 0.234 / 0.067 | deep: cut 0.48186398348160125, rater 0.521
+angiovue_3mm sprouts_6001 vl_fd15: acquisition 3.05 s, measures 4 + 2 s | sup: cut for 15 mm 0.3445301047676232, rater 0.020, bead 0.186, floor 0.204 / 0.045 | deep: cut 0.4989785093525604, rater 0.695
+angiovue_3mm sprouts_6001 vlb_fd15: acquisition 3.27 s, measures 3 + 2 s | sup: cut for 15 mm 0.34207477226948124, rater 0.018, bead 0.193, floor 0.199 / 0.045 | deep: cut 0.48333763546862374, rater 0.515
+angiovue_3mm sprouts_6001 vl_td75: acquisition 2.93 s, measures 6 + 3 s | sup: cut for 15 mm 0.3906316533754751, rater 0.198, bead 0.169, floor 0.238 / 0.067 | deep: cut 0.44567380045117705, rater 0.392
+angiovue_3mm sprouts_6001 vlb_td75: acquisition 3.32 s, measures 4 + 2 s | sup: cut for 15 mm 0.39046425934729323, rater 0.194, bead 0.178, floor 0.234 / 0.067 | deep: cut 0.4292074560213444, rater 0.144
+angiovue_3mm fitted_6001 all: acquisition 1.47 s, measures 4 + 2 s | sup: cut for 15 mm 0.46527742522922755, rater 0.727, bead 0.160, floor 0.230 / 0.050 | deep: cut 0.5629297581102866, rater 0.749
+angiovue_3mm fitted_6001 loss: acquisition 0.47 s, measures 3 + 2 s | sup: cut for 15 mm 0.3732595344139965, rater 0.251, bead 0.165, floor 0.169 / 0.043 | deep: cut 0.4998565159653678, rater 0.671
+angiovue_3mm fitted_6001 vl: acquisition 3.46 s, measures 3 + 2 s | sup: cut for 15 mm 0.41409521364010826, rater 0.294, bead 0.173, floor 0.238 / 0.067 | deep: cut 0.5201208338588359, rater 0.712
+angiovue_3mm fitted_6001 vlb: acquisition 3.41 s, measures 3 + 2 s | sup: cut for 15 mm 0.41864607247279784, rater 0.264, bead 0.179, floor 0.237 / 0.067 | deep: cut 0.5033708939314036, rater 0.665
+angiovue_3mm fitted_6001 vl_fd15: acquisition 2.81 s, measures 4 + 2 s | sup: cut for 15 mm 0.3703688511144116, rater 0.016, bead 0.191, floor 0.207 / 0.045 | deep: cut 0.5193482873561402, rater 0.712
+angiovue_3mm fitted_6001 vlb_fd15: acquisition 2.82 s, measures 3 + 2 s | sup: cut for 15 mm 0.37536413551740544, rater 0.022, bead 0.200, floor 0.206 / 0.045 | deep: cut 0.504702559583689, rater 0.611
+angiovue_3mm fitted_6001 vl_td75: acquisition 3.05 s, measures 3 + 2 s | sup: cut for 15 mm 0.4139560811286296, rater 0.294, bead 0.173, floor 0.238 / 0.067 | deep: cut 0.4705738598965085, rater 0.559
+angiovue_3mm fitted_6001 vlb_td75: acquisition 3.59 s, measures 3 + 2 s | sup: cut for 15 mm 0.42033490229318526, rater 0.243, bead 0.176, floor 0.237 / 0.067 | deep: cut 0.4562483720999906, rater 0.360
+angiovue_3mm: done, peak memory 1268 MB
+=== 16:40:00 end, exit code 0
+=== 18:19:31 start (waited 30 s for the load; load 3.93 4.35 4.82): measure_update.py angiovue_3mm units_6001 lobules_6001 sprouts_6001 fitted_6001
+angiovue_3mm units_6001 vl: acquisition 3.07 s, measures 4 + 2 s | sup: cut for 15 mm 0.4171384774913579, rater 0.397, bead 0.169, floor 0.210 / 0.050 | deep: cut 0.5029115045739149, rater 0.649
+angiovue_3mm units_6001 vlb: acquisition 4.33 s, measures 4 + 2 s | sup: cut for 15 mm 0.4075181929196177, rater 0.348, bead 0.174, floor 0.205 / 0.043 | deep: cut 0.4942525544909184, rater 0.520
+angiovue_3mm units_6001 vl_fd15: acquisition 3.04 s, measures 5 + 4 s | sup: cut for 15 mm 0.3628232843257201, rater 0.044, bead 0.184, floor 0.163 / 0.044 | deep: cut 0.5033899212073051, rater 0.649
+angiovue_3mm units_6001 vlb_fd15: acquisition 5.12 s, measures 5 + 3 s | sup: cut for 15 mm 0.35118509958717065, rater 0.045, bead 0.189, floor 0.161 / 0.044 | deep: cut 0.48940571912670605, rater 0.503
+angiovue_3mm units_6001 vl_td75: acquisition 4.9 s, measures 5 + 3 s | sup: cut for 15 mm 0.41713676529038973, rater 0.397, bead 0.169, floor 0.210 / 0.050 | deep: cut 0.4715498987622942, rater 0.515
+angiovue_3mm units_6001 vlb_td75: acquisition 4.91 s, measures 5 + 3 s | sup: cut for 15 mm 0.41060997395831084, rater 0.335, bead 0.174, floor 0.206 / 0.050 | deep: cut 0.456449435515227, rater 0.305
+angiovue_3mm lobules_6001 vl: acquisition 2.66 s, measures 3 + 2 s | sup: cut for 15 mm 0.45124626519231303, rater 0.555, bead 0.158, floor 0.236 / 0.044 | deep: cut 0.5358190697766889, rater 0.745
+angiovue_3mm lobules_6001 vlb: acquisition 2.89 s, measures 3 + 2 s | sup: cut for 15 mm 0.44020707642984014, rater 0.499, bead 0.165, floor 0.229 / 0.043 | deep: cut 0.5270562241754984, rater 0.695
+angiovue_3mm lobules_6001 vl_fd15: acquisition 2.84 s, measures 4 + 3 s | sup: cut for 15 mm 0.3925618971368545, rater 0.100, bead 0.180, floor 0.188 / 0.044 | deep: cut 0.5356593321054869, rater 0.745
+angiovue_3mm lobules_6001 vlb_fd15: acquisition 3.64 s, measures 5 + 2 s | sup: cut for 15 mm 0.3864441832758171, rater 0.074, bead 0.187, floor 0.186 / 0.044 | deep: cut 0.524801316218161, rater 0.692
+angiovue_3mm lobules_6001 vl_td75: acquisition 2.77 s, measures 3 + 2 s | sup: cut for 15 mm 0.4511457994141581, rater 0.555, bead 0.160, floor 0.236 / 0.044 | deep: cut 0.5019094766716728, rater 0.656
+angiovue_3mm lobules_6001 vlb_td75: acquisition 2.63 s, measures 3 + 2 s | sup: cut for 15 mm 0.44872761756824775, rater 0.502, bead 0.162, floor 0.232 / 0.051 | deep: cut 0.485209002385885, rater 0.535
+angiovue_3mm sprouts_6001 vl: acquisition 2.79 s, measures 4 + 2 s | sup: cut for 15 mm 0.4573192508310512, rater 0.562, bead 0.158, floor 0.280 / 0.066 | deep: cut 0.5395915275202348, rater 0.730
+angiovue_3mm sprouts_6001 vlb: acquisition 3.67 s, measures 4 + 2 s | sup: cut for 15 mm 0.4522866449414821, rater 0.520, bead 0.161, floor 0.273 / 0.066 | deep: cut 0.5295873788061677, rater 0.698
+angiovue_3mm sprouts_6001 vl_fd15: acquisition 4.23 s, measures 5 + 2 s | sup: cut for 15 mm 0.40930902841531985, rater 0.095, bead 0.175, floor 0.231 / 0.052 | deep: cut 0.5407432018919213, rater 0.730
+angiovue_3mm sprouts_6001 vlb_fd15: acquisition 3.67 s, measures 5 + 3 s | sup: cut for 15 mm 0.3977841335887878, rater 0.052, bead 0.181, floor 0.224 / 0.052 | deep: cut 0.5259994899758165, rater 0.689
+angiovue_3mm sprouts_6001 vl_td75: acquisition 3.23 s, measures 3 + 2 s | sup: cut for 15 mm 0.4574466695548924, rater 0.562, bead 0.158, floor 0.280 / 0.066 | deep: cut 0.49475223689264747, rater 0.643
+angiovue_3mm sprouts_6001 vlb_td75: acquisition 3.17 s, measures 3 + 2 s | sup: cut for 15 mm 0.45179287694256154, rater 0.517, bead 0.164, floor 0.272 / 0.066 | deep: cut 0.48038811306543217, rater 0.433
+angiovue_3mm fitted_6001 vl: acquisition 2.82 s, measures 3 + 2 s | sup: cut for 15 mm 0.48303700537453736, rater 0.677, bead 0.158, floor 0.278 / 0.058 | deep: cut 0.5553569178079606, rater 0.744
+angiovue_3mm fitted_6001 vlb: acquisition 3.27 s, measures 4 + 2 s | sup: cut for 15 mm 0.4763033683415486, rater 0.630, bead 0.163, floor 0.269 / 0.058 | deep: cut 0.548336473438104, rater 0.726
+angiovue_3mm fitted_6001 vl_fd15: acquisition 3.77 s, measures 5 + 2 s | sup: cut for 15 mm 0.4307756760707234, rater 0.193, bead 0.179, floor 0.229 / 0.051 | deep: cut 0.5551304133406401, rater 0.746
+angiovue_3mm fitted_6001 vlb_fd15: acquisition 2.94 s, measures 4 + 2 s | sup: cut for 15 mm 0.43114439695909634, rater 0.149, bead 0.183, floor 0.227 / 0.051 | deep: cut 0.5480938814064146, rater 0.707
+angiovue_3mm fitted_6001 vl_td75: acquisition 3.2 s, measures 4 + 2 s | sup: cut for 15 mm 0.48316560229248096, rater 0.677, bead 0.159, floor 0.278 / 0.058 | deep: cut 0.5137283219616806, rater 0.711
+angiovue_3mm fitted_6001 vlb_td75: acquisition 2.8 s, measures 3 + 2 s | sup: cut for 15 mm 0.4758329633323455, rater 0.646, bead 0.163, floor 0.270 / 0.058 | deep: cut 0.5034349926944595, rater 0.606
+angiovue_3mm: done, peak memory 1309 MB
+=== 18:34:37 end, exit code 0
+=== 19:21:10 start (waited 180 s for the load; load 6.97 7.14 7.18): measure_update.py angiovue_3mm units_6002 units_6003 units_6004 variants=all,loss,vl,vlb,vl_fd15,vlb_fd15
+angiovue_3mm units_6002 all: acquisition 3.75 s, measures 6 + 4 s | sup: cut for 15 mm 0.39062095361686244, rater 0.395, bead 0.167, floor 0.129 / 0.022 | deep: cut 0.5041801533859447, rater 0.720
+angiovue_3mm units_6002 loss: acquisition 0.88 s, measures 6 + 4 s | sup: cut for 15 mm 0.30736525273349885, rater 0.175, bead 0.168, floor 0.107 / 0.023 | deep: cut 0.4449759553755424, rater 0.319
+angiovue_3mm units_6002 vl: acquisition 8.44 s, measures 8 + 5 s | sup: cut for 15 mm 0.406230246038031, rater 0.310, bead 0.170, floor 0.192 / 0.045 | deep: cut 0.4970631074254206, rater 0.638
+angiovue_3mm units_6002 vlb: acquisition 8.99 s, measures 8 + 4 s | sup: cut for 15 mm 0.3969019443247626, rater 0.277, bead 0.186, floor 0.186 / 0.045 | deep: cut 0.48647733601920434, rater 0.530
+angiovue_3mm units_6002 vl_fd15: acquisition 5.39 s, measures 6 + 4 s | sup: cut for 15 mm 0.36277494503501057, rater 0.095, bead 0.192, floor 0.158 / 0.046 | deep: cut 0.4983557193058479, rater 0.638
+angiovue_3mm units_6002 vlb_fd15: acquisition 6.24 s, measures 7 + 4 s | sup: cut for 15 mm 0.34909978905203526, rater 0.058, bead 0.200, floor 0.155 / 0.046 | deep: cut 0.48392612198723645, rater 0.481
+angiovue_3mm units_6003 all: acquisition 2.72 s, measures 7 + 4 s | sup: cut for 15 mm 0.38588168761759034, rater 0.343, bead 0.163, floor 0.117 / 0.022 | deep: cut 0.5042442496504014, rater 0.725
+angiovue_3mm units_6003 loss: acquisition 0.66 s, measures 6 + 4 s | sup: cut for 15 mm 0.3071177296117984, rater 0.220, bead 0.161, floor 0.101 / 0.022 | deep: cut 0.43425538620457405, rater 0.419
+angiovue_3mm units_6003 vl: acquisition 5.68 s, measures 7 + 5 s | sup: cut for 15 mm 0.39854116792341887, rater 0.271, bead 0.171, floor 0.177 / 0.045 | deep: cut 0.4900180377574015, rater 0.672
+angiovue_3mm units_6003 vlb: acquisition 7.08 s, measures 7 + 4 s | sup: cut for 15 mm 0.38845429135231596, rater 0.239, bead 0.176, floor 0.173 / 0.045 | deep: cut 0.4719818908448689, rater 0.525
+angiovue_3mm units_6003 vl_fd15: acquisition 5.81 s, measures 8 + 5 s | sup: cut for 15 mm 0.354564940395793, rater 0.065, bead 0.181, floor 0.152 / 0.045 | deep: cut 0.49070324884549826, rater 0.672
+angiovue_3mm units_6003 vlb_fd15: acquisition 6.51 s, measures 7 + 4 s | sup: cut for 15 mm 0.3400427018510827, rater 0.054, bead 0.185, floor 0.149 / 0.045 | deep: cut 0.47024768589662225, rater 0.494
+angiovue_3mm units_6004 all: acquisition 2.57 s, measures 7 + 5 s | sup: cut for 15 mm 0.3720050021421529, rater 0.335, bead 0.165, floor 0.115 / 0.022 | deep: cut 0.5076019117543626, rater 0.809
+angiovue_3mm units_6004 loss: acquisition 0.69 s, measures 6 + 4 s | sup: cut for 15 mm 0.2917026542158471, rater 0.186, bead 0.161, floor 0.101 / 0.022 | deep: cut 0.4372175226486291, rater 0.401
+angiovue_3mm units_6004 vl: acquisition 5.68 s, measures 6 + 4 s | sup: cut for 15 mm 0.3830842281229006, rater 0.284, bead 0.172, floor 0.177 / 0.044 | deep: cut 0.5001692308696459, rater 0.738
+angiovue_3mm units_6004 vlb: acquisition 6.96 s, measures 7 + 5 s | sup: cut for 15 mm 0.3720032630557178, rater 0.235, bead 0.179, floor 0.175 / 0.044 | deep: cut 0.4829366164050915, rater 0.538
+angiovue_3mm units_6004 vl_fd15: acquisition 6.2 s, measures 8 + 5 s | sup: cut for 15 mm 0.3528426961192805, rater 0.079, bead 0.183, floor 0.157 / 0.045 | deep: cut 0.500579035433534, rater 0.738
+angiovue_3mm units_6004 vlb_fd15: acquisition 6.75 s, measures 7 + 4 s | sup: cut for 15 mm 0.3403045377273506, rater 0.062, bead 0.187, floor 0.154 / 0.045 | deep: cut 0.4843630804771685, rater 0.524
+angiovue_3mm: done, peak memory 1290 MB
+=== 19:34:04 end, exit code 0

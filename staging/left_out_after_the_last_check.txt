@@ -1,0 +1,10 @@
+round2/judging/transfer/verify/shadow/eval/results_dev.json
+eval/verify/shadow/eval/results_dev.json
+eval/verify/out/code_as_found/results_dev.json
+pilot/verify/shadow/eval/results_dev.json
+round2/judging/transfer/out/state_before/results_dev.json
+grader/work/border_reading.log
+data/inventory.md
+data/_logs/inventory_head.md
+data/_logs/final_table.md
+data/_scripts/build_inventory.py

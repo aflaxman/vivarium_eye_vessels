@@ -1,0 +1,12 @@
+   built 3 mm about (0, 0) in 24 s
+   built 4 mm about (0.5, 0) in 32 s
+   built 3 mm about (0.137, -0.291) in 27 s
+pieces of the 3 mm field proper (3 mm at the fovea in 4 mm about (0.5, 0)): 75728
+of them without the same piece in the other field: 0
+pieces of the other field in that region without the same piece in the 3 mm field: 0
+with another lumen: 0
+with another kind, bed or role: 0
+the same over field and margin: without the same piece / another lumen / another label: [0, 0, 0]
+of the pieces without a partner over field and margin, by bed: {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0}
+largest count of differing pieces in a field proper, over all comparisons: 0
+same tissue in the field proper: True (93.1 s)

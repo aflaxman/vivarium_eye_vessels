@@ -1,0 +1,21 @@
+there: combined 6103_fovea3
+15:34:19 combined 6103_m4 exit 0 "seconds": 0.02}, "stages": {"geometry": 12.41, "courses": 0.49, "flow": 0.0}, "peak_memory_mb": 464.0, "pythonhashseed": "151", "md5": {"_nodes.parquet": "36be6d7c404ab51dab782d2bb1b3cf9d", "_segment
+15:34:53 combined 6103_fovea6 exit 0 "seconds": 0.02}, "stages": {"geometry": 20.27, "courses": 0.94, "flow": 0.0}, "peak_memory_mb": 625.1, "pythonhashseed": "244", "md5": {"_nodes.parquet": "b7fb5a9936c78d70894b5a8882aeee9e", "_segment
+15:35:06 combined 6103_odd3 exit 0 "seconds": 0.02}, "stages": {"geometry": 10.08, "courses": 0.36, "flow": 0.0}, "peak_memory_mb": 364.2, "pythonhashseed": "320", "md5": {"_nodes.parquet": "255a323cf5d879b50e481b3dd96a8276", "_segment
+15:35:38 eye 6103: same_field 0+0+0/0+0+0  same_saved 0+0+0/0+0+0  shift_field 0+0+0/0+0+0  shift_saved 0+0+0/0+0+0  odd_field 0+0+0/0+0+0  odd_saved 0+0+0/0+0+0  
+there: combined 6104_fovea3
+15:35:53 combined 6104_m4 exit 0  "seconds": 0.02}, "stages": {"geometry": 11.38, "courses": 0.5, "flow": 0.0}, "peak_memory_mb": 452.0, "pythonhashseed": "152", "md5": {"_nodes.parquet": "406aa1f24dfb5dfd3378d231a57f8e3c", "_segment
+15:36:21 combined 6104_fovea6 exit 0 "seconds": 0.02}, "stages": {"geometry": 17.72, "courses": 0.74, "flow": 0.0}, "peak_memory_mb": 594.3, "pythonhashseed": "245", "md5": {"_nodes.parquet": "9743e64ed98d05cd853392d4a312c656", "_segment
+15:36:33 combined 6104_odd3 exit 0  "seconds": 0.02}, "stages": {"geometry": 8.79, "courses": 0.36, "flow": 0.0}, "peak_memory_mb": 366.9, "pythonhashseed": "321", "md5": {"_nodes.parquet": "04f6949c751a9f023c22bc2206f6eeab", "_segment
+15:37:03 eye 6104: same_field 0+0+0/0+0+0  same_saved 0+0+0/0+0+0  shift_field 0+0+0/0+0+0  shift_saved 0+0+0/0+0+0  odd_field 0+0+0/0+0+0  odd_saved 0+0+0/0+0+0  
+15:37:21 combined 6201_fovea3 exit 0 e, "seconds": 7.39}, "stages": {"geometry": 8.63, "courses": 0.4, "flow": 0.0}, "peak_memory_mb": 382.6, "pythonhashseed": "91", "md5": {"_nodes.parquet": "6436fe849bcfce11fdf88431af92e970", "_segment
+15:37:46 combined 6201_m4 exit 0 "seconds": 0.02}, "stages": {"geometry": 13.75, "courses": 0.55, "flow": 0.0}, "peak_memory_mb": 436.5, "pythonhashseed": "160", "md5": {"_nodes.parquet": "dc4d9419a3adacadcd8bb8c90a4fd41d", "_segment
+15:38:10 combined 6201_fovea6 exit 0 "seconds": 0.02}, "stages": {"geometry": 19.57, "courses": 0.97, "flow": 0.0}, "peak_memory_mb": 572.3, "pythonhashseed": "259", "md5": {"_nodes.parquet": "7dbe6010321dfda7de4ff83a4d1fdca8", "_segment
+15:38:22 combined 6201_odd3 exit 0 , "seconds": 0.02}, "stages": {"geometry": 9.0, "courses": 0.34, "flow": 0.0}, "peak_memory_mb": 365.5, "pythonhashseed": "339", "md5": {"_nodes.parquet": "c49cc80c4295283b03cb916a07a8ddc1", "_segment
+15:38:55 eye 6201: same_field 0+0+0/0+0+0  same_saved 0+0+0/0+0+0  shift_field 0+0+0/0+0+0  shift_saved 0+0+0/0+0+0  odd_field 0+0+0/0+0+0  odd_saved 0+0+0/0+0+0  
+15:39:21 combined 6202_fovea3 exit 0 se, "seconds": 7.18}, "stages": {"geometry": 8.7, "courses": 0.4, "flow": 0.0}, "peak_memory_mb": 375.3, "pythonhashseed": "92", "md5": {"_nodes.parquet": "ebd4c3e05da57c2ccc198860b4d0b5c6", "_segment
+15:39:37 combined 6202_m4 exit 0 "seconds": 0.02}, "stages": {"geometry": 12.16, "courses": 0.53, "flow": 0.0}, "peak_memory_mb": 465.0, "pythonhashseed": "161", "md5": {"_nodes.parquet": "1b03b30e8be25074538edc171b261f1c", "_segment
+15:40:05 combined 6202_fovea6 exit 0 "seconds": 0.02}, "stages": {"geometry": 23.42, "courses": 0.81, "flow": 0.0}, "peak_memory_mb": 579.0, "pythonhashseed": "260", "md5": {"_nodes.parquet": "759e4458d7127e21afb68d3f69bd123b", "_segment
+15:40:25 combined 6202_odd3 exit 0  "seconds": 0.03}, "stages": {"geometry": 9.55, "courses": 0.36, "flow": 0.0}, "peak_memory_mb": 359.6, "pythonhashseed": "340", "md5": {"_nodes.parquet": "33475af5fb62b6d3c22d623ba5ff343e", "_segment
+15:40:57 eye 6202: same_field 0+0+0/0+0+0  same_saved 0+0+0/0+0+0  shift_field 0+0+0/0+0+0  shift_saved 0+0+0/0+0+0  odd_field 0+0+0/0+0+0  odd_saved 0+0+0/0+0+0  
+15:40:57 q3_rules_more done: 6103 6104 6201 6202

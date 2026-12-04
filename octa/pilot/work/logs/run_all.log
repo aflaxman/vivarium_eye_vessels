@@ -1,0 +1,26 @@
+01:37:30 stage 2: networks mesh
+01:39:30 stage 2: networks units
+01:41:58 stage 2: networks growth
+01:42:00 stage 2 FAILED for growth
+01:42:00 stage 2: networks meshnotwigs
+01:48:20 stage 2: networks trees
+01:48:24 done (stages 2 to 2)
+01:49:09 growth networks with the snapshot of the package
+02:05:38 checks done
+02:06:31 stage 3: export renders of mesh
+02:24:29 stage 3: export renders of units
+02:43:40 stage 3: export renders of growth
+02:58:37 stage 3: export renders of trees
+03:02:18 stage 4: response tables of the thin-volume instrument
+03:02:19 stage 5: physics renders of mesh
+03:37:40 stage 5: physics renders of units
+04:07:19 the background run was stopped by its two-hour limit during units e6024; the rest is run in two parts
+04:07:28 stage 5: physics renders of units
+04:17:50 stage 5: physics renders of growth
+04:53:59 stage 5: physics renders of trees
+05:14:16 done (stages 5 to 5)
+05:15:06 stage 5: physics renders of meshnotwigs
+05:52:36 stage 6: meta.json and fractions
+05:53:12 stage 7: the harness's check of every set
+05:53:52 stage 8: sheets
+05:54:04 done (stages 5 to 8)

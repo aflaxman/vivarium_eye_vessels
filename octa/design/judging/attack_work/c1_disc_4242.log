@@ -1,0 +1,94 @@
+{
+ "seed": 4242,
+ "centre": [
+  4.831,
+  0.472
+ ],
+ "side": 4.5,
+ "disc": [
+  4.830541815761656,
+  0.4723291044425144
+ ],
+ "disc_radius": 0.81,
+ "bed1": {
+  "target_mm_per_mm2_mean_min_max": [
+   18.33600839978593,
+   0.0,
+   28.110681345213695
+  ],
+  "made_mm_per_mm2_before_blind_ends": 13.569806053490588,
+  "made_after_blind_ends": 13.569806053490588,
+  "blind_removed_share": 0.0,
+  "lattice_cells": 450,
+  "places_exist": 330,
+  "of_them_kind_2": 126,
+  "no_capillary_within_0_12": 1,
+  "share": 0.0030303030303030303,
+  "distance_um_median_p95_max": [
+   14.21781124637762,
+   46.892206361802295,
+   140.8437097816492
+  ],
+  "missed_by_kind": {
+   "0": 0,
+   "2": 1
+  },
+  "missed_target_length_there": [
+   22.2
+  ]
+ },
+ "bed2": {
+  "target_mm_per_mm2_mean_min_max": [
+   12.99848617830399,
+   0.0,
+   22.062781642569654
+  ],
+  "made_mm_per_mm2_before_blind_ends": 14.012302575568762,
+  "made_after_blind_ends": 14.012302575568762,
+  "blind_removed_share": 0.0,
+  "lattice_cells": 450,
+  "places_exist": 418,
+  "of_them_kind_2": 0,
+  "no_capillary_within_0_12": 2,
+  "share": 0.004784688995215311,
+  "distance_um_median_p95_max": [
+   18.96270527274771,
+   67.69966650705796,
+   128.09931912115317
+  ],
+  "missed_by_kind": {
+   "0": 2,
+   "2": 0
+  },
+  "missed_target_length_there": [
+   6.6,
+   7.2
+  ]
+ },
+ "bed3": {
+  "target_mm_per_mm2_mean_min_max": [
+   16.899826735410546,
+   0.0,
+   21.31660984269762
+  ],
+  "made_mm_per_mm2_before_blind_ends": 18.33887469255715,
+  "made_after_blind_ends": 18.33887469255715,
+  "blind_removed_share": 0.0,
+  "lattice_cells": 699,
+  "places_exist": 649,
+  "of_them_kind_2": 0,
+  "no_capillary_within_0_12": 0,
+  "share": 0.0,
+  "distance_um_median_p95_max": [
+   14.47207735591473,
+   38.767870341770944,
+   51.776477643308844
+  ],
+  "missed_by_kind": {
+   "0": 0,
+   "2": 0
+  },
+  "missed_target_length_there": []
+ },
+ "seconds": 3.3
+}

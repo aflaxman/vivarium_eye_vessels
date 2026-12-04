@@ -1,0 +1,478 @@
+{
+ "g1_units_svc": {
+  "thick": {
+   "pictures": 24,
+   "by_lumen_um": [
+    {
+     "um_from": 4,
+     "um_to": 6,
+     "lumen_pixels_per_picture": 3937.75,
+     "covered_share": 0.10931581063636171
+    },
+    {
+     "um_from": 6,
+     "um_to": 8,
+     "lumen_pixels_per_picture": 7541.666666666667,
+     "covered_share": 0.15880662983425414
+    },
+    {
+     "um_from": 8,
+     "um_to": 10,
+     "lumen_pixels_per_picture": 3252.2916666666665,
+     "covered_share": 0.21360579078854655
+    },
+    {
+     "um_from": 10,
+     "um_to": 12,
+     "lumen_pixels_per_picture": 2201.9583333333335,
+     "covered_share": 0.39269968020890494
+    },
+    {
+     "um_from": 12,
+     "um_to": 14,
+     "lumen_pixels_per_picture": 1958.5416666666667,
+     "covered_share": 0.5021593447505585
+    },
+    {
+     "um_from": 14,
+     "um_to": 16,
+     "lumen_pixels_per_picture": 1520.375,
+     "covered_share": 0.6959905725013018
+    },
+    {
+     "um_from": 16,
+     "um_to": 18,
+     "lumen_pixels_per_picture": 1481.0,
+     "covered_share": 0.8171562007652488
+    },
+    {
+     "um_from": 18,
+     "um_to": 20,
+     "lumen_pixels_per_picture": 1256.0,
+     "covered_share": 0.8920183121019108
+    },
+    {
+     "um_from": 20,
+     "um_to": 23,
+     "lumen_pixels_per_picture": 1217.6666666666667,
+     "covered_share": 0.97224883657268
+    },
+    {
+     "um_from": 23,
+     "um_to": 27,
+     "lumen_pixels_per_picture": 1882.375,
+     "covered_share": 0.9883126369612856
+    },
+    {
+     "um_from": 27,
+     "um_to": 35,
+     "lumen_pixels_per_picture": 3004.9583333333335,
+     "covered_share": 0.9877563471484629
+    },
+    {
+     "um_from": 35,
+     "um_to": 200,
+     "lumen_pixels_per_picture": 1476.5,
+     "covered_share": 0.9761259735861836
+    }
+   ],
+   "lumen_at_which_half_is_covered_um": 12.960545379714064
+  },
+  "thin": {
+   "pictures": 24,
+   "by_lumen_um": [
+    {
+     "um_from": 4,
+     "um_to": 6,
+     "lumen_pixels_per_picture": 3937.75,
+     "covered_share": 0.3533849702664381
+    },
+    {
+     "um_from": 6,
+     "um_to": 8,
+     "lumen_pixels_per_picture": 7541.666666666667,
+     "covered_share": 0.5438453038674033
+    },
+    {
+     "um_from": 8,
+     "um_to": 10,
+     "lumen_pixels_per_picture": 3252.2916666666665,
+     "covered_share": 0.7007879059637435
+    },
+    {
+     "um_from": 10,
+     "um_to": 12,
+     "lumen_pixels_per_picture": 2201.9583333333335,
+     "covered_share": 0.8525365678278805
+    },
+    {
+     "um_from": 12,
+     "um_to": 14,
+     "lumen_pixels_per_picture": 1958.5416666666667,
+     "covered_share": 0.8957344963301777
+    },
+    {
+     "um_from": 14,
+     "um_to": 16,
+     "lumen_pixels_per_picture": 1520.375,
+     "covered_share": 0.9189892844418865
+    },
+    {
+     "um_from": 16,
+     "um_to": 18,
+     "lumen_pixels_per_picture": 1481.0,
+     "covered_share": 0.929552104433941
+    },
+    {
+     "um_from": 18,
+     "um_to": 20,
+     "lumen_pixels_per_picture": 1256.0,
+     "covered_share": 0.9392582271762208
+    },
+    {
+     "um_from": 20,
+     "um_to": 23,
+     "lumen_pixels_per_picture": 1217.6666666666667,
+     "covered_share": 0.9580139611278401
+    },
+    {
+     "um_from": 23,
+     "um_to": 27,
+     "lumen_pixels_per_picture": 1882.375,
+     "covered_share": 0.9536268455187374
+    },
+    {
+     "um_from": 27,
+     "um_to": 35,
+     "lumen_pixels_per_picture": 3004.9583333333335,
+     "covered_share": 0.918731540925415
+    },
+    {
+     "um_from": 35,
+     "um_to": 200,
+     "lumen_pixels_per_picture": 1476.5,
+     "covered_share": 0.7997234450840953
+    }
+   ],
+   "lumen_at_which_half_is_covered_um": 6.539585980572061
+  }
+ },
+ "g1_units_inner": {
+  "large": {
+   "pictures": 24,
+   "by_lumen_um": [
+    {
+     "um_from": 4,
+     "um_to": 6,
+     "lumen_pixels_per_picture": 6670.333333333333,
+     "covered_share": 0.004216430962970366
+    },
+    {
+     "um_from": 6,
+     "um_to": 8,
+     "lumen_pixels_per_picture": 14042.958333333334,
+     "covered_share": 0.00542086632980349
+    },
+    {
+     "um_from": 8,
+     "um_to": 10,
+     "lumen_pixels_per_picture": 10399.875,
+     "covered_share": 0.008157149324711436
+    },
+    {
+     "um_from": 10,
+     "um_to": 12,
+     "lumen_pixels_per_picture": 3377.25,
+     "covered_share": 0.015002344116268168
+    },
+    {
+     "um_from": 12,
+     "um_to": 14,
+     "lumen_pixels_per_picture": 2566.1666666666665,
+     "covered_share": 0.027732675196466845
+    },
+    {
+     "um_from": 14,
+     "um_to": 16,
+     "lumen_pixels_per_picture": 1842.75,
+     "covered_share": 0.04008954008954009
+    },
+    {
+     "um_from": 16,
+     "um_to": 18,
+     "lumen_pixels_per_picture": 1649.1666666666667,
+     "covered_share": 0.07225871652349672
+    },
+    {
+     "um_from": 18,
+     "um_to": 20,
+     "lumen_pixels_per_picture": 1337.375,
+     "covered_share": 0.13390659563199053
+    },
+    {
+     "um_from": 20,
+     "um_to": 23,
+     "lumen_pixels_per_picture": 1220.1666666666667,
+     "covered_share": 0.28612894413331513
+    },
+    {
+     "um_from": 23,
+     "um_to": 27,
+     "lumen_pixels_per_picture": 1882.375,
+     "covered_share": 0.5634504283152931
+    },
+    {
+     "um_from": 27,
+     "um_to": 35,
+     "lumen_pixels_per_picture": 3004.9583333333335,
+     "covered_share": 0.7323451517630583
+    },
+    {
+     "um_from": 35,
+     "um_to": 200,
+     "lumen_pixels_per_picture": 1476.5,
+     "covered_share": 0.8252342250818376
+    }
+   ],
+   "lumen_at_which_half_is_covered_um": 24.199209178623178
+  }
+ },
+ "g1_sprouts_svc": {
+  "thick": {
+   "pictures": 24,
+   "by_lumen_um": [
+    {
+     "um_from": 4,
+     "um_to": 6,
+     "lumen_pixels_per_picture": 2798.9166666666665,
+     "covered_share": 0.0835740018459523
+    },
+    {
+     "um_from": 6,
+     "um_to": 8,
+     "lumen_pixels_per_picture": 13103.291666666666,
+     "covered_share": 0.11936568101526653
+    },
+    {
+     "um_from": 8,
+     "um_to": 10,
+     "lumen_pixels_per_picture": 3321.5,
+     "covered_share": 0.1460685433288173
+    },
+    {
+     "um_from": 10,
+     "um_to": 12,
+     "lumen_pixels_per_picture": 1671.0416666666667,
+     "covered_share": 0.32005984291235506
+    },
+    {
+     "um_from": 12,
+     "um_to": 14,
+     "lumen_pixels_per_picture": 1559.75,
+     "covered_share": 0.4259763851044505
+    },
+    {
+     "um_from": 14,
+     "um_to": 16,
+     "lumen_pixels_per_picture": 1676.5833333333333,
+     "covered_share": 0.5845717978030717
+    },
+    {
+     "um_from": 16,
+     "um_to": 18,
+     "lumen_pixels_per_picture": 1099.9583333333333,
+     "covered_share": 0.7817341565968408
+    },
+    {
+     "um_from": 18,
+     "um_to": 20,
+     "lumen_pixels_per_picture": 988.375,
+     "covered_share": 0.9064120399645883
+    },
+    {
+     "um_from": 20,
+     "um_to": 23,
+     "lumen_pixels_per_picture": 1190.5833333333333,
+     "covered_share": 0.9609435150836425
+    },
+    {
+     "um_from": 23,
+     "um_to": 27,
+     "lumen_pixels_per_picture": 1882.375,
+     "covered_share": 0.985014498528012
+    },
+    {
+     "um_from": 27,
+     "um_to": 35,
+     "lumen_pixels_per_picture": 3004.9583333333335,
+     "covered_share": 0.9871323784300947
+    },
+    {
+     "um_from": 35,
+     "um_to": 200,
+     "lumen_pixels_per_picture": 1476.5,
+     "covered_share": 0.9790326221921211
+    }
+   ],
+   "lumen_at_which_half_is_covered_um": 13.933489987332944
+  },
+  "thin": {
+   "pictures": 24,
+   "by_lumen_um": [
+    {
+     "um_from": 4,
+     "um_to": 6,
+     "lumen_pixels_per_picture": 2798.9166666666665,
+     "covered_share": 0.36643641885253225
+    },
+    {
+     "um_from": 6,
+     "um_to": 8,
+     "lumen_pixels_per_picture": 13103.291666666666,
+     "covered_share": 0.4704097888889242
+    },
+    {
+     "um_from": 8,
+     "um_to": 10,
+     "lumen_pixels_per_picture": 3321.5,
+     "covered_share": 0.5919514275678659
+    },
+    {
+     "um_from": 10,
+     "um_to": 12,
+     "lumen_pixels_per_picture": 1671.0416666666667,
+     "covered_share": 0.8138386734821095
+    },
+    {
+     "um_from": 12,
+     "um_to": 14,
+     "lumen_pixels_per_picture": 1559.75,
+     "covered_share": 0.8590051824544531
+    },
+    {
+     "um_from": 14,
+     "um_to": 16,
+     "lumen_pixels_per_picture": 1676.5833333333333,
+     "covered_share": 0.8866742879864804
+    },
+    {
+     "um_from": 16,
+     "um_to": 18,
+     "lumen_pixels_per_picture": 1099.9583333333333,
+     "covered_share": 0.9228758665100951
+    },
+    {
+     "um_from": 18,
+     "um_to": 20,
+     "lumen_pixels_per_picture": 988.375,
+     "covered_share": 0.9312845158298554
+    },
+    {
+     "um_from": 20,
+     "um_to": 23,
+     "lumen_pixels_per_picture": 1190.5833333333333,
+     "covered_share": 0.945859872611465
+    },
+    {
+     "um_from": 23,
+     "um_to": 27,
+     "lumen_pixels_per_picture": 1882.375,
+     "covered_share": 0.9434889434889435
+    },
+    {
+     "um_from": 27,
+     "um_to": 35,
+     "lumen_pixels_per_picture": 3004.9583333333335,
+     "covered_share": 0.9153066459601492
+    },
+    {
+     "um_from": 35,
+     "um_to": 200,
+     "lumen_pixels_per_picture": 1476.5,
+     "covered_share": 0.7984817699514618
+    }
+   ],
+   "lumen_at_which_half_is_covered_um": 7.486914796158703
+  }
+ },
+ "g1_sprouts_inner": {
+  "large": {
+   "pictures": 24,
+   "by_lumen_um": [
+    {
+     "um_from": 4,
+     "um_to": 6,
+     "lumen_pixels_per_picture": 4150.541666666667,
+     "covered_share": 0.003292742915081365
+    },
+    {
+     "um_from": 6,
+     "um_to": 8,
+     "lumen_pixels_per_picture": 21779.625,
+     "covered_share": 0.003983080516767392
+    },
+    {
+     "um_from": 8,
+     "um_to": 10,
+     "lumen_pixels_per_picture": 9562.375,
+     "covered_share": 0.005843213636779566
+    },
+    {
+     "um_from": 10,
+     "um_to": 12,
+     "lumen_pixels_per_picture": 3156.0833333333335,
+     "covered_share": 0.013109603147360916
+    },
+    {
+     "um_from": 12,
+     "um_to": 14,
+     "lumen_pixels_per_picture": 1601.3333333333333,
+     "covered_share": 0.02084200666111574
+    },
+    {
+     "um_from": 14,
+     "um_to": 16,
+     "lumen_pixels_per_picture": 1806.2916666666667,
+     "covered_share": 0.03582385642776407
+    },
+    {
+     "um_from": 16,
+     "um_to": 18,
+     "lumen_pixels_per_picture": 1452.7916666666667,
+     "covered_share": 0.07009493217082055
+    },
+    {
+     "um_from": 18,
+     "um_to": 20,
+     "lumen_pixels_per_picture": 1435.9166666666667,
+     "covered_share": 0.1297371017352446
+    },
+    {
+     "um_from": 20,
+     "um_to": 23,
+     "lumen_pixels_per_picture": 1283.5416666666667,
+     "covered_share": 0.2859925336795975
+    },
+    {
+     "um_from": 23,
+     "um_to": 27,
+     "lumen_pixels_per_picture": 1882.375,
+     "covered_share": 0.5614803993182371
+    },
+    {
+     "um_from": 27,
+     "um_to": 35,
+     "lumen_pixels_per_picture": 3004.9583333333335,
+     "covered_share": 0.7283101540509436
+    },
+    {
+     "um_from": 35,
+     "um_to": 200,
+     "lumen_pixels_per_picture": 1476.5,
+     "covered_share": 0.8007393611017045
+    }
+   ],
+   "lumen_at_which_half_is_covered_um": 24.218907892313176
+  }
+ }
+}

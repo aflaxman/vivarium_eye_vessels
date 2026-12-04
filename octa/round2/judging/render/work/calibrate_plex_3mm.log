@@ -1,0 +1,25 @@
+[    50 s] plex_3mm: loss: eye 9001 done, every capillary 19.27 mm/mm2
+[   102 s] plex_3mm: loss: eye 9002 done, every capillary 16.40 mm/mm2
+[   149 s] plex_3mm: loss: eye 9003 done, every capillary 13.40 mm/mm2
+[   200 s] plex_3mm: loss: eye 9004 done, every capillary 16.08 mm/mm2
+[   200 s] plex_3mm: loss number 0.671 (interpolated to the real median between the numbers tried); skeleton [16.288998769429085, 14.899513049646965, 13.274300418071977, 11.428112297598954, 10.134903503851811] at [0.0, 0.2, 0.4, 0.8, 1.6], real median 12.02
+[   323 s] plex_3mm: scenes built
+[   443 s] plex_3mm: floor round 1: inner zone and local background: cost 118.22 -> 1.04 in 152 evaluations; inner.scale 0.03655, inner.offset 0.1856, inner.corr_px 0.733, inner.corr_slow_px 0.578, local_amount 0.5801
+[   551 s] plex_3mm: floor round 1: outer zone: cost 33.45 -> 1.05 in 108 evaluations; outer.scale 0.0365, outer.offset 0.1105, outer.corr_px 0.7168, outer.corr_slow_px 0.5536
+[   561 s] plex_3mm: floor round 1: residue of tails: removal_residue 0.26 -> 0.26; cost over the grid 22.72 18.62 6.12 6.48 22.35 59.70 107.98 200.71 389.37
+[   562 s] plex_3mm: floor round 1: display white 1.0800 -> 0.8546 (plateau V 163.0, real 206.0)
+[   652 s] plex_3mm: floor round 2: inner zone and local background: cost 3.06 -> 1.03 in 114 evaluations; inner.scale 0.03221, inner.offset 0.1839, inner.corr_px 0.7501, inner.corr_slow_px 0.563, local_amount 0.5825
+[   717 s] plex_3mm: floor round 2: outer zone: cost 2.97 -> 0.02 in 74 evaluations; outer.scale 0.03087, outer.offset 0.1026, outer.corr_px 0.7142, outer.corr_slow_px 0.5589
+[   729 s] plex_3mm: floor round 2: residue of tails: removal_residue 0.26 -> 0.26; cost over the grid 22.47 16.38 2.71 7.51 31.29 81.21 143.61 261.23 496.20
+[   730 s] plex_3mm: floor round 2: display white 0.8546 -> 0.8546 (plateau V 206.0, real 206.0)
+[   732 s] plex_3mm: skeleton after the floor 9.51 mm/mm2 at loss number 0.671 (real median 12.02)
+[   864 s] plex_3mm: loss number moved to 0.127: skeleton 11.57 mm/mm2
+[   872 s] plex_3mm: final: all, eye 9001 measured
+[   879 s] plex_3mm: final: all, eye 9002 measured
+[   885 s] plex_3mm: final: all, eye 9003 measured
+[   893 s] plex_3mm: final: all, eye 9004 measured
+[   898 s] plex_3mm: final: loss, eye 9001 measured
+[   904 s] plex_3mm: final: loss, eye 9002 measured
+[   910 s] plex_3mm: final: loss, eye 9003 measured
+[   915 s] plex_3mm: final: loss, eye 9004 measured
+[   915 s] plex_3mm: done

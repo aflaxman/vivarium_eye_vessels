@@ -1,0 +1,56 @@
+=== 18:57:04 start (waited 180 s for the load; load 7.68 7.78 6.95): measure_update.py plex_3mm units_6001 lobules_6001 sprouts_6001 fitted_6001
+plex_3mm units_6001 all: acquisition 1.79 s, measures 6 + 5 s | sup: cut for 15 mm 0.3023530927191932, rater 0.075, bead 0.209, floor 0.064 / 0.022 | deep: cut 0.25727801862556415, rater 0.010
+plex_3mm units_6001 loss: acquisition 0.51 s, measures 6 + 4 s | sup: cut for 15 mm 0.3023530927191932, rater 0.075, bead 0.209, floor 0.064 / 0.022 | deep: cut 0.25727801862556415, rater 0.010
+plex_3mm units_6001 vl: acquisition 4.72 s, measures 5 + 4 s | sup: cut for 15 mm 0.3578888807927961, rater 0.175, bead 0.179, floor 0.098 / 0.037 | deep: cut 0.27856646307291255, rater 0.025
+plex_3mm units_6001 vlb: acquisition 5.58 s, measures 6 + 4 s | sup: cut for 15 mm 0.3555531793861693, rater 0.175, bead 0.185, floor 0.085 / 0.029 | deep: cut 0.2205559514044528, rater 0.007
+plex_3mm units_6001 vl_fd15: acquisition 3.82 s, measures 6 + 5 s | sup: cut for 15 mm 0.3153050454013752, rater 0.034, bead 0.189, floor 0.067 / 0.022 | deep: cut 0.27830875188578175, rater 0.025
+plex_3mm units_6001 vlb_fd15: acquisition 6.21 s, measures 7 + 5 s | sup: cut for 15 mm 0.3159470724539272, rater 0.033, bead 0.195, floor 0.062 / 0.022 | deep: cut 0.21707602760401745, rater 0.007
+plex_3mm units_6001 vl_td75: acquisition 2.52 s, measures 4 + 3 s | sup: cut for 15 mm 0.3430893398932446, rater 0.158, bead 0.178, floor 0.084 / 0.029 | deep: cut nan, rater 0.017
+plex_3mm units_6001 vlb_td75: acquisition 5.06 s, measures 6 + 3 s | sup: cut for 15 mm 0.34837669478155653, rater 0.156, bead 0.178, floor 0.075 / 0.022 | deep: cut nan, rater 0.003
+plex_3mm lobules_6001 all: acquisition 1.41 s, measures 5 + 4 s | sup: cut for 15 mm 0.32435209166814694, rater 0.052, bead 0.211, floor 0.081 / 0.029 | deep: cut 0.34131781392141003, rater 0.055
+plex_3mm lobules_6001 loss: acquisition 0.37 s, measures 5 + 3 s | sup: cut for 15 mm 0.32435209166814694, rater 0.052, bead 0.211, floor 0.081 / 0.029 | deep: cut 0.34131781392141003, rater 0.055
+plex_3mm lobules_6001 vl: acquisition 2.58 s, measures 6 + 3 s | sup: cut for 15 mm 0.378809115794566, rater 0.153, bead 0.183, floor 0.130 / 0.045 | deep: cut 0.3735321185921972, rater 0.130
+plex_3mm lobules_6001 vlb: acquisition 4.65 s, measures 6 + 3 s | sup: cut for 15 mm 0.38752134019353845, rater 0.184, bead 0.183, floor 0.117 / 0.037 | deep: cut 0.3238218023224271, rater 0.008
+plex_3mm lobules_6001 vl_fd15: acquisition 2.75 s, measures 6 + 3 s | sup: cut for 15 mm 0.3371606844112238, rater 0.030, bead 0.191, floor 0.083 / 0.029 | deep: cut 0.3739116773671006, rater 0.121
+plex_3mm lobules_6001 vlb_fd15: acquisition 4.58 s, measures 5 + 3 s | sup: cut for 15 mm 0.34303802890207236, rater 0.029, bead 0.199, floor 0.076 / 0.029 | deep: cut 0.3242523228754903, rater 0.008
+plex_3mm lobules_6001 vl_td75: acquisition 3.0 s, measures 6 + 4 s | sup: cut for 15 mm 0.3653497690036972, rater 0.142, bead 0.179, floor 0.107 / 0.037 | deep: cut 0.31387054582306223, rater 0.043
+plex_3mm lobules_6001 vlb_td75: acquisition 4.89 s, measures 5 + 3 s | sup: cut for 15 mm 0.3752619318222146, rater 0.115, bead 0.187, floor 0.098 / 0.037 | deep: cut 0.23660209085051923, rater 0.004
+plex_3mm sprouts_6001 all: acquisition 1.43 s, measures 6 + 4 s | sup: cut for 15 mm 0.31817893094813193, rater 0.034, bead 0.205, floor 0.108 / 0.051 | deep: cut 0.32339930516190446, rater 0.007
+plex_3mm sprouts_6001 loss: acquisition 0.5 s, measures 7 + 4 s | sup: cut for 15 mm 0.31817893094813193, rater 0.034, bead 0.205, floor 0.108 / 0.051 | deep: cut 0.32339930516190446, rater 0.007
+plex_3mm sprouts_6001 vl: acquisition 3.4 s, measures 7 + 3 s | sup: cut for 15 mm 0.3728031002098149, rater 0.153, bead 0.174, floor 0.163 / 0.067 | deep: cut 0.35410271865983256, rater 0.023
+plex_3mm sprouts_6001 vlb: acquisition 5.34 s, measures 4 + 2 s | sup: cut for 15 mm 0.3781115384213596, rater 0.159, bead 0.181, floor 0.149 / 0.060 | deep: cut 0.30271457388451467, rater 0.003
+plex_3mm sprouts_6001 vl_fd15: acquisition 3.0 s, measures 5 + 4 s | sup: cut for 15 mm 0.3351363445561694, rater 0.020, bead 0.192, floor 0.123 / 0.051 | deep: cut 0.3543797256560918, rater 0.023
+plex_3mm sprouts_6001 vlb_fd15: acquisition 3.98 s, measures 5 + 2 s | sup: cut for 15 mm 0.33835741402722885, rater 0.028, bead 0.198, floor 0.109 / 0.051 | deep: cut 0.3002296663943883, rater 0.003
+plex_3mm sprouts_6001 vl_td75: acquisition 1.97 s, measures 5 + 3 s | sup: cut for 15 mm 0.36078447525307733, rater 0.136, bead 0.174, floor 0.148 / 0.060 | deep: cut 0.30058894541887216, rater 0.011
+plex_3mm sprouts_6001 vlb_td75: acquisition 4.55 s, measures 6 + 4 s | sup: cut for 15 mm 0.363120259563296, rater 0.120, bead 0.175, floor 0.133 / 0.059 | deep: cut 0.2275356242453205, rater 0.001
+plex_3mm fitted_6001 all: acquisition 1.45 s, measures 6 + 4 s | sup: cut for 15 mm 0.3313106123668811, rater 0.025, bead 0.209, floor 0.106 / 0.058 | deep: cut 0.33880861786028493, rater 0.017
+plex_3mm fitted_6001 loss: acquisition 0.43 s, measures 6 + 3 s | sup: cut for 15 mm 0.3313106123668811, rater 0.025, bead 0.209, floor 0.106 / 0.058 | deep: cut 0.33880861786028493, rater 0.017
+plex_3mm fitted_6001 vl: acquisition 3.35 s, measures 6 + 4 s | sup: cut for 15 mm 0.3902028299636725, rater 0.142, bead 0.177, floor 0.161 / 0.067 | deep: cut 0.3762098272502782, rater 0.062
+plex_3mm fitted_6001 vlb: acquisition 7.61 s, measures 6 + 3 s | sup: cut for 15 mm 0.4033178192018096, rater 0.232, bead 0.179, floor 0.152 / 0.067 | deep: cut 0.35230866566948627, rater 0.012
+plex_3mm fitted_6001 vl_fd15: acquisition 2.56 s, measures 5 + 3 s | sup: cut for 15 mm 0.35382592610439206, rater 0.023, bead 0.188, floor 0.121 / 0.051 | deep: cut 0.376402666652914, rater 0.062
+plex_3mm fitted_6001 vlb_fd15: acquisition 3.81 s, measures 5 + 3 s | sup: cut for 15 mm 0.3618188208877335, rater 0.013, bead 0.200, floor 0.110 / 0.051 | deep: cut 0.35619291208339576, rater 0.015
+plex_3mm fitted_6001 vl_td75: acquisition 3.52 s, measures 6 + 4 s | sup: cut for 15 mm 0.3800063294492702, rater 0.129, bead 0.178, floor 0.144 / 0.060 | deep: cut 0.3416190967301136, rater 0.026
+plex_3mm fitted_6001 vlb_td75: acquisition 5.59 s, measures 6 + 4 s | sup: cut for 15 mm 0.39059941568600487, rater 0.157, bead 0.183, floor 0.132 / 0.052 | deep: cut 0.2868139290923115, rater 0.008
+plex_3mm: done, peak memory 1145 MB
+=== 19:18:10 end, exit code 0
+=== 19:46:35 start (waited 180 s for the load; load 4.68 5.35 6.43): measure_update.py plex_3mm units_6002 units_6003 units_6004 variants=all,loss,vl,vlb,vl_fd15,vlb_fd15
+plex_3mm units_6002 all: acquisition 1.0 s, measures 2 + 2 s | sup: cut for 15 mm 0.2923908536098038, rater 0.025, bead 0.221, floor 0.064 / 0.022 | deep: cut 0.2192358563459415, rater 0.013
+plex_3mm units_6002 loss: acquisition 0.24 s, measures 4 + 2 s | sup: cut for 15 mm 0.2923908536098038, rater 0.025, bead 0.221, floor 0.064 / 0.022 | deep: cut 0.2192358563459415, rater 0.013
+plex_3mm units_6002 vl: acquisition 2.17 s, measures 5 + 2 s | sup: cut for 15 mm 0.3527387415878247, rater 0.146, bead 0.191, floor 0.089 / 0.031 | deep: cut 0.2533428069231706, rater 0.028
+plex_3mm units_6002 vlb: acquisition 4.42 s, measures 3 + 2 s | sup: cut for 15 mm 0.3462751247455028, rater 0.136, bead 0.196, floor 0.080 / 0.030 | deep: cut nan, rater 0.007
+plex_3mm units_6002 vl_fd15: acquisition 1.42 s, measures 4 + 2 s | sup: cut for 15 mm 0.3194693937505695, rater 0.034, bead 0.201, floor 0.069 / 0.023 | deep: cut 0.2539722938509721, rater 0.028
+plex_3mm units_6002 vlb_fd15: acquisition 2.56 s, measures 3 + 2 s | sup: cut for 15 mm 0.31355953231274186, rater 0.029, bead 0.211, floor 0.063 / 0.022 | deep: cut nan, rater 0.005
+plex_3mm units_6003 all: acquisition 0.59 s, measures 3 + 1 s | sup: cut for 15 mm 0.2940266877564924, rater 0.062, bead 0.213, floor 0.057 / 0.022 | deep: cut 0.22583757727823825, rater 0.014
+plex_3mm units_6003 loss: acquisition 0.17 s, measures 2 + 1 s | sup: cut for 15 mm 0.2940266877564924, rater 0.062, bead 0.213, floor 0.057 / 0.022 | deep: cut 0.22583757727823825, rater 0.014
+plex_3mm units_6003 vl: acquisition 1.12 s, measures 2 + 1 s | sup: cut for 15 mm 0.34677517299324107, rater 0.132, bead 0.183, floor 0.075 / 0.023 | deep: cut 0.25931031456881753, rater 0.019
+plex_3mm units_6003 vlb: acquisition 2.3 s, measures 3 + 1 s | sup: cut for 15 mm 0.34136102927465434, rater 0.131, bead 0.189, floor 0.068 / 0.023 | deep: cut nan, rater 0.002
+plex_3mm units_6003 vl_fd15: acquisition 1.2 s, measures 2 + 2 s | sup: cut for 15 mm 0.31940661539185194, rater 0.036, bead 0.192, floor 0.063 / 0.022 | deep: cut 0.25933523823262483, rater 0.020
+plex_3mm units_6003 vlb_fd15: acquisition 2.17 s, measures 3 + 1 s | sup: cut for 15 mm 0.31130595078230117, rater 0.039, bead 0.200, floor 0.059 / 0.022 | deep: cut nan, rater 0.002
+plex_3mm units_6004 all: acquisition 0.7 s, measures 4 + 2 s | sup: cut for 15 mm 0.28909737365478483, rater 0.036, bead 0.219, floor 0.056 / 0.022 | deep: cut 0.20697138999447479, rater 0.009
+plex_3mm units_6004 loss: acquisition 0.19 s, measures 3 + 2 s | sup: cut for 15 mm 0.28909737365478483, rater 0.036, bead 0.219, floor 0.056 / 0.022 | deep: cut 0.20697138999447479, rater 0.009
+plex_3mm units_6004 vl: acquisition 1.65 s, measures 4 + 2 s | sup: cut for 15 mm 0.3415543804779209, rater 0.119, bead 0.192, floor 0.076 / 0.030 | deep: cut 0.24522173503071332, rater 0.024
+plex_3mm units_6004 vlb: acquisition 3.33 s, measures 4 + 2 s | sup: cut for 15 mm 0.33628016109228875, rater 0.127, bead 0.190, floor 0.068 / 0.023 | deep: cut nan, rater 0.005
+plex_3mm units_6004 vl_fd15: acquisition 1.4 s, measures 4 + 2 s | sup: cut for 15 mm 0.3121679164696585, rater 0.030, bead 0.197, floor 0.064 / 0.022 | deep: cut 0.24466059392184225, rater 0.024
+plex_3mm units_6004 vlb_fd15: acquisition 2.91 s, measures 4 + 2 s | sup: cut for 15 mm 0.30156312536048524, rater 0.036, bead 0.203, floor 0.060 / 0.022 | deep: cut nan, rater 0.005
+plex_3mm: done, peak memory 956 MB
+=== 19:52:05 end, exit code 0

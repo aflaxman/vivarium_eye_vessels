@@ -1,0 +1,18 @@
+19:45:46 combined 6007_fovea3_halo0.6 exit 0 load 4.80 "seconds_make": 7.26, "seconds_process": 8.04 "peak_memory_mb": 346.2
+19:45:48 6007 halo 0.6: pieces_of_the_smaller_build | grown: without 76 farthest 0.7284638773314506 beyond 0.6/0.8/1.0/1.2 [76, 0, 0, 0] | lumen 55 farthest 0.8673713972359088 beyond [55, 11, 0, 0] | nerve fibre bed: without 0 farthest None beyond [0, 0, 0, 0] pieces_of_the_default_build | grown: without 83 farthest 0.728254271508168 beyond 0.6/0.8/1.0/1.2 [83, 0, 0, 0] | lumen 55 farthest 0.8673713972359088 beyond [55, 11, 0, 0] | nerve fi
+19:45:57 combined 6003_fovea3_halo0.6 exit 0 load 4.82 "seconds_make": 7.78, "seconds_process": 8.29 "peak_memory_mb": 394.4
+19:45:59 6003 halo 0.6: pieces_of_the_smaller_build | grown: without 81 farthest 0.6973317654619636 beyond 0.6/0.8/1.0/1.2 [81, 0, 0, 0] | lumen 24 farthest 0.7553865340996916 beyond [24, 0, 0, 0] | nerve fibre bed: without 12 farthest 0.7718293262848092 beyond [12, 0, 0, 0] pieces_of_the_default_build | grown: without 50 farthest 0.7233948071155564 beyond 0.6/0.8/1.0/1.2 [50, 0, 0, 0] | lumen 24 farthest 0.7553865340996916 beyond [24, 0, 0
+19:45:59 qb_reach 0.6 done
+19:46:09 combined 6003_fovea3_halo0.9 exit 0 load 4.80 "seconds_make": 9.29, "seconds_process": 9.89 "peak_memory_mb": 424.2
+19:46:11 6003 halo 0.9: pieces_of_the_smaller_build | grown: without 0 farthest None beyond 0.6/0.8/1.0/1.2 [0, 0, 0, 0] | lumen 0 farthest None beyond [0, 0, 0, 0] | nerve fibre bed: without 0 farthest None beyond [0, 0, 0, 0] pieces_of_the_default_build | grown: without 0 farthest None beyond 0.6/0.8/1.0/1.2 [0, 0, 0, 0] | lumen 0 farthest None beyond [0, 0, 0, 0] | nerve fibre bed: without 0 farthest None beyond [0, 0, 0, 0] 
+19:46:11 qb_reach 0.9 done
+19:46:33 combined 6004_fovea6 exit 0 load 4.68 "seconds_make": 21.28, "seconds_process": 21.81 "peak_memory_mb": 590.6
+19:46:48 combined 6004_odd3 exit 0 load 4.82 "seconds_make": 13.53, "seconds_process": 14.34 "peak_memory_mb": 382.5
+19:46:55 eye 6004: a_in_b pieces 132755 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0 b_in_a pieces 132755 without 0 other lumen 0 other label 0 | inside um None |
+19:47:19 combined 6005_fovea6 exit 0 load 4.58 "seconds_make": 23.45, "seconds_process": 24.04 "peak_memory_mb": 621.6
+19:47:34 combined 6005_odd3 exit 0 load 4.68 "seconds_make": 14.06, "seconds_process": 14.94 "peak_memory_mb": 393.0
+19:47:44 eye 6005: a_in_b pieces 136086 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0 b_in_a pieces 136086 without 0 other lumen 0 other label 0 | inside um None |
+19:48:15 combined 6008_fovea6 exit 0 load 5.08 "seconds_make": 30.25, "seconds_process": 30.88 "peak_memory_mb": 626.0
+19:48:30 combined 6008_odd3 exit 0 load 5.06 "seconds_make": 13.69, "seconds_process": 14.57 "peak_memory_mb": 389.0
+19:48:39 eye 6008: a_in_b pieces 136602 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0 b_in_a pieces 136602 without 0 other lumen 0 other label 0 | inside um None |
+19:48:39 last done

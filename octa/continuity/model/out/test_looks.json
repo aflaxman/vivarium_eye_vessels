@@ -1,0 +1,154 @@
+{
+ "checks": [
+  {
+   "check": "spec looks, lognormal 0.45: greatest over least brightness over the depth in the raster",
+   "got": 1.0210234366523079,
+   "want": 1.0,
+   "tolerance": 0.07,
+   "ok": true
+  },
+  {
+   "check": "spec looks, lognormal 0.45: plateau of the 60 um vessel in units of V",
+   "got": 1.0063623740956655,
+   "want": 1.0,
+   "tolerance": 0.03,
+   "ok": true
+  },
+  {
+   "check": "spec looks, estimator 0.6: greatest over least brightness over the depth in the raster",
+   "got": 1.0160057194146326,
+   "want": 1.0,
+   "tolerance": 0.07,
+   "ok": true
+  },
+  {
+   "check": "spec looks, estimator 0.6: plateau of the 60 um vessel in units of V",
+   "got": 1.0056458484391946,
+   "want": 1.0,
+   "tolerance": 0.03,
+   "ok": true
+  },
+  {
+   "check": "height looks, lognormal 0.45: greatest over least brightness over the depth in the raster",
+   "got": 1.0194783958611588,
+   "want": 1.0,
+   "tolerance": 0.07,
+   "ok": true
+  },
+  {
+   "check": "height over spec looks, lognormal 0.45: brightness of a capillary against gain(1.3) / gain(2.3)",
+   "got": 0.8646897085713795,
+   "want": 0.8455241003622486,
+   "tolerance": 0.03,
+   "ok": true
+  },
+  {
+   "check": "height looks, lognormal 0.45: plateau of the 60 um vessel in units of V",
+   "got": 1.004650510337493,
+   "want": 1.0,
+   "tolerance": 0.03,
+   "ok": true
+  },
+  {
+   "check": "height looks, estimator 0.6: greatest over least brightness over the depth in the raster",
+   "got": 1.033003200256963,
+   "want": 1.0,
+   "tolerance": 0.07,
+   "ok": true
+  },
+  {
+   "check": "height over spec looks, estimator 0.6: brightness of a capillary against gain(1.3) / gain(2.3)",
+   "got": 0.8251242731249809,
+   "want": 0.8046250887393318,
+   "tolerance": 0.03,
+   "ok": true
+  },
+  {
+   "check": "height looks, estimator 0.6: plateau of the 60 um vessel in units of V",
+   "got": 1.004362974436899,
+   "want": 1.0,
+   "tolerance": 0.03,
+   "ok": true
+  }
+ ],
+ "numbers": {
+  "spec/lognormal": {
+   "by_depth": [
+    0.45095011140364055,
+    0.45662530986377875,
+    0.4583348762111823,
+    0.4576278704496871,
+    0.4578941484266342,
+    0.4602485181102679,
+    0.46043063250408617,
+    0.45683931957663954,
+    0.4542884716865006,
+    0.4534684294727375
+   ],
+   "least": 0.45095011140364055,
+   "greatest": 0.46043063250408617,
+   "mean": 0.45667076877051543,
+   "noise_free_ratio": 0.7921985983848572,
+   "expected_gain_ratio": 0.7395963113450158
+  },
+  "spec/estimator": {
+   "by_depth": [
+    0.4339733289195833,
+    0.4381531278820789,
+    0.43968429032497086,
+    0.43835679217262524,
+    0.43757504586620627,
+    0.4409193842557042,
+    0.4403580105007908,
+    0.4376926219529477,
+    0.43505074821992046,
+    0.434966735932537
+   ],
+   "least": 0.4339733289195833,
+   "greatest": 0.4409193842557042,
+   "mean": 0.4376730086027365,
+   "noise_free_ratio": 0.7921985983848572,
+   "expected_gain_ratio": 0.7135112337244156
+  },
+  "height/lognormal": {
+   "by_depth": [
+    0.39556633941655056,
+    0.3991129477538088,
+    0.3980862583345523,
+    0.3948775598976679,
+    0.39148740117898817,
+    0.39188796765893524,
+    0.3939203603105376,
+    0.3939788321182708,
+    0.39400887406090895,
+    0.3958585988822278
+   ],
+   "least": 0.39148740117898817,
+   "greatest": 0.3991129477538088,
+   "mean": 0.39487851396124485,
+   "noise_free_ratio": 0.7921985983848572,
+   "expected_gain_ratio": 0.625346505781232
+  },
+  "height/estimator": {
+   "by_depth": [
+    0.3650560792418676,
+    0.36703376362148654,
+    0.36511472997296374,
+    0.3607373164664574,
+    0.35530747971563464,
+    0.3562944518402117,
+    0.35820631089831234,
+    0.3597688387649387,
+    0.3602663490843599,
+    0.36356091129133244
+   ],
+   "least": 0.35530747971563464,
+   "greatest": 0.36703376362148654,
+   "mean": 0.36113462308975647,
+   "noise_free_ratio": 0.7921985983848572,
+   "expected_gain_ratio": 0.574109039752018
+  }
+ },
+ "passed": 10,
+ "of": 10
+}

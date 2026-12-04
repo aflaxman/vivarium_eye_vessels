@@ -1,0 +1,68 @@
+== 03:43:21 start filters (load 3.22)
+03:43:23 8 runs queued; budget 1.0 h; threads 1; load 3.4
+03:43:27 filter__giarratano__adaptive_threshold: dice 0.8403 params {'sigma_pre': 0.0, 'sigma_win': 64.0} cut -0.1 min_size 3 (4 s)
+03:43:36 filter__giarratano__vesselness: dice 0.8674 params {'sigmas': [0.5, 1.0], 'beta': 1.0, 'c_rel': 0.25} cut 0.15 min_size 10 (9 s)
+03:44:13 filter__rose1_svc__adaptive_threshold: dice 0.7100 params {'sigma_pre': 1.0, 'sigma_win': 4.0} cut 0.3 min_size 40 (37 s)
+03:45:48 filter__rose1_svc__vesselness: dice 0.7346 params {'sigmas': [1.0, 2.0, 3.0], 'beta': 0.5, 'c_rel': 0.5} cut 0.1 min_size 20 (94 s)
+03:51:55 filter__rose1_dvc__adaptive_threshold: cl_f1 0.3644 params {'sigma_pre': 1.0, 'sigma_win': 2.0} cut 0.3 min_size 40 (367 s)
+04:04:06 filter__rose1_dvc__vesselness: cl_f1 0.3784 params {'sigmas': [1.0], 'beta': 1.0, 'c_rel': 0.5} cut 0.2 min_size 40 (731 s)
+04:04:43 filter__octa500_3m__adaptive_threshold: dice 0.8133 params {'sigma_pre': 0.5, 'sigma_win': 8.0} cut 0.9 min_size 40 (35 s)
+04:06:19 filter__octa500_3m__vesselness: dice 0.8105 params {'sigmas': [1.0, 2.0, 3.0], 'beta': 1.0, 'c_rel': 0.5} cut 0.3 min_size 20 (94 s)
+04:06:19 done in 22.9 min; not run: 0 of this call, 42 of the whole plan
+== 04:06:20 end filters (exit 0)
+== 04:06:20 start sim_null,few_null,dev_bar (load 4.26)
+04:06:21 38 runs queued; budget 1.5 h; threads 1; load 4.3
+04:09:45 sim__nullcurves__giarratano__unet__s0: dice 0.8515 +- 0.0166  dice 0.8515 cldice 0.8891 clF1 0.9902 pred/label fraction 0.4296/0.3886 thr 0.5 train 198 s eval 3 s
+04:13:27 sim__nullcurves__rose1_svc__unet__s0: dice 0.5357 +- 0.0559  dice 0.5357 cldice 0.4141 clF1 0.5541 pred/label fraction 0.0862/0.1854 thr 0.45 train 216 s eval 4 s
+04:17:10 sim__nullcurves__rose1_dvc__unet__s0: cl_f1 0.1814 +- 0.0782  dice 0.1451 cldice 0.1564 clF1 0.1814 pred/label fraction 0.2412/0.0331 thr 0.5 train 210 s eval 11 s
+04:20:41 sim__nullcurves__octa500_3m__unet__s0: dice 0.6128 +- 0.0630  dice 0.6128 cldice 0.6097 clF1 0.6582 pred/label fraction 0.0334/0.0675 thr 0.45 train 203 s eval 7 s
+04:21:05 few__giarratano__unet__k1__d0__nullcurves: dice 0.7186 +- 0.1099  dice 0.7186 cldice 0.7289 clF1 0.8893 pred/label fraction 0.2459/0.3886 thr 0.25 train 24 s eval 0 s
+04:21:29 few__giarratano__unet__k2__d0__nullcurves: dice 0.8352 +- 0.0848  dice 0.8352 cldice 0.8547 clF1 0.9389 pred/label fraction 0.4586/0.3886 thr 0.5 train 24 s eval 0 s
+04:21:59 few__giarratano__unet__k5__d0__nullcurves: dice 0.8484 +- 0.0709  dice 0.8484 cldice 0.8704 clF1 0.9539 pred/label fraction 0.4593/0.3886 thr 0.5 train 30 s eval 0 s
+04:22:38 few__giarratano__unet__k10__d0__nullcurves: dice 0.8875 +- 0.0171  dice 0.8875 cldice 0.9163 clF1 0.9933 pred/label fraction 0.4169/0.3886 thr 0.5 train 38 s eval 0 s
+04:23:25 few__giarratano__unet__k20__d0__nullcurves: dice 0.8917 +- 0.0130  dice 0.8917 cldice 0.9218 clF1 0.9976 pred/label fraction 0.4164/0.3886 thr 0.5 train 46 s eval 0 s
+04:23:49 few__giarratano__unet__k1__d1__nullcurves: dice 0.8425 +- 0.0562  dice 0.8425 cldice 0.8657 clF1 0.9573 pred/label fraction 0.4303/0.3886 thr 0.4 train 24 s eval 0 s
+04:24:13 few__giarratano__unet__k2__d1__nullcurves: dice 0.8301 +- 0.0858  dice 0.8301 cldice 0.8599 clF1 0.9460 pred/label fraction 0.4856/0.3886 thr 0.5 train 24 s eval 0 s
+04:24:41 few__giarratano__unet__k5__d1__nullcurves: dice 0.8803 +- 0.0158  dice 0.8803 cldice 0.9152 clF1 0.9974 pred/label fraction 0.4383/0.3886 thr 0.45 train 28 s eval 0 s
+04:25:18 few__giarratano__unet__k10__d1__nullcurves: dice 0.8868 +- 0.0155  dice 0.8868 cldice 0.9170 clF1 0.9972 pred/label fraction 0.4095/0.3886 thr 0.5 train 37 s eval 0 s
+04:26:05 few__giarratano__unet__k20__d1__nullcurves: dice 0.8913 +- 0.0127  dice 0.8913 cldice 0.9208 clF1 0.9976 pred/label fraction 0.4124/0.3886 thr 0.5 train 46 s eval 0 s
+04:26:29 few__giarratano__unet__k1__d2__nullcurves: dice 0.8452 +- 0.0532  dice 0.8452 cldice 0.8719 clF1 0.9644 pred/label fraction 0.4397/0.3886 thr 0.5 train 24 s eval 0 s
+04:26:53 few__giarratano__unet__k2__d2__nullcurves: dice 0.8371 +- 0.0832  dice 0.8371 cldice 0.8603 clF1 0.9442 pred/label fraction 0.4564/0.3886 thr 0.5 train 24 s eval 0 s
+04:27:22 few__giarratano__unet__k5__d2__nullcurves: dice 0.8653 +- 0.0457  dice 0.8653 cldice 0.8868 clF1 0.9684 pred/label fraction 0.4307/0.3886 thr 0.5 train 28 s eval 0 s
+04:27:59 few__giarratano__unet__k10__d2__nullcurves: dice 0.8867 +- 0.0154  dice 0.8867 cldice 0.9169 clF1 0.9976 pred/label fraction 0.4101/0.3886 thr 0.5 train 37 s eval 0 s
+04:28:46 few__giarratano__unet__k20__d2__nullcurves: dice 0.8904 +- 0.0134  dice 0.8904 cldice 0.9204 clF1 0.9978 pred/label fraction 0.4154/0.3886 thr 0.5 train 46 s eval 0 s
+04:28:46 dev__filter__giarratano__adaptive_threshold: dice 0.8476 on 30 development images (parameters of filter__giarratano__adaptive_threshold)
+04:28:46 dev__filter__giarratano__vesselness: dice 0.8614 on 30 development images (parameters of filter__giarratano__vesselness)
+04:28:47 dev__filter__rose1_svc__adaptive_threshold: dice 0.7090 on 30 development images (parameters of filter__rose1_svc__adaptive_threshold)
+04:28:49 dev__filter__rose1_svc__vesselness: dice 0.7398 on 30 development images (parameters of filter__rose1_svc__vesselness)
+04:28:50 dev__filter__rose1_dvc__adaptive_threshold: cl_f1 0.3701 on 30 development images (parameters of filter__rose1_dvc__adaptive_threshold)
+04:28:51 dev__filter__rose1_dvc__vesselness: cl_f1 0.3666 on 30 development images (parameters of filter__rose1_dvc__vesselness)
+04:28:55 dev__filter__octa500_3m__adaptive_threshold: dice 0.8122 on 150 development images (parameters of filter__octa500_3m__adaptive_threshold)
+04:29:01 dev__filter__octa500_3m__vesselness: dice 0.8087 on 150 development images (parameters of filter__octa500_3m__vesselness)
+04:29:06 dev__sim__kreitner__giarratano__unet__s0: dice 0.8369 +- 0.0325  dice 0.8369 cldice 0.8687 clF1 0.9852 pred/label fraction 0.4022/0.4150 thr 0.5 train 0 s eval 5 s
+04:29:14 dev__sim__kreitner__rose1_svc__unet__s0: dice 0.6868 +- 0.0254  dice 0.6868 cldice 0.6150 clF1 0.8544 pred/label fraction 0.2194/0.1968 thr 0.5 train 0 s eval 8 s
+04:29:37 dev__sim__kreitner__rose1_dvc__unet__s0: cl_f1 0.1678 +- 0.0507  dice 0.1287 cldice 0.1405 clF1 0.1678 pred/label fraction 0.4228/0.0352 thr 0.5 train 0 s eval 22 s
+04:29:58 dev__sim__kreitner__octa500_3m__unet__s0: dice 0.7882 +- 0.0253  dice 0.7882 cldice 0.8637 clF1 0.9068 pred/label fraction 0.0806/0.0655 thr 0.55 train 0 s eval 21 s
+04:30:12 dev__sim__kreitner__giarratano__frnet__s0: dice 0.8382 +- 0.0317  dice 0.8382 cldice 0.8695 clF1 0.9862 pred/label fraction 0.4000/0.4150 thr 0.5 train 0 s eval 13 s
+04:31:04 dev__sim__kreitner__octa500_3m__frnet__s0: dice 0.7979 +- 0.0257  dice 0.7979 cldice 0.8693 clF1 0.9118 pred/label fraction 0.0793/0.0655 thr 0.55 train 0 s eval 52 s
+04:31:27 dev__sim__kreitnerstroke__octa500_3m__unet__s0: dice 0.8315 +- 0.0200  dice 0.8315 cldice 0.8717 clF1 0.9107 pred/label fraction 0.0602/0.0655 thr 0.5 train 0 s eval 23 s
+04:31:31 dev__sim__nullcurves__giarratano__unet__s0: dice 0.8416 +- 0.0312  dice 0.8416 cldice 0.8781 clF1 0.9838 pred/label fraction 0.4538/0.4150 thr 0.5 train 0 s eval 3 s
+04:31:37 dev__sim__nullcurves__rose1_svc__unet__s0: dice 0.5091 +- 0.0521  dice 0.5091 cldice 0.4010 clF1 0.5430 pred/label fraction 0.0835/0.1968 thr 0.45 train 0 s eval 6 s
+04:31:52 dev__sim__nullcurves__rose1_dvc__unet__s0: cl_f1 0.1896 +- 0.0613  dice 0.1520 cldice 0.1649 clF1 0.1896 pred/label fraction 0.2468/0.0352 thr 0.5 train 0 s eval 15 s
+04:32:12 dev__sim__nullcurves__octa500_3m__unet__s0: dice 0.6146 +- 0.0604  dice 0.6146 cldice 0.6106 clF1 0.6600 pred/label fraction 0.0325/0.0655 thr 0.45 train 0 s eval 20 s
+04:32:12 done in 25.9 min; not run: 0 of this call, 4 of the whole plan
+== 04:32:21 end sim_null,few_null,dev_bar (exit 0)
+== 04:32:21 start dev_seeds (load 3.53)
+04:32:23 16 runs queued; budget 0.55 h; threads 1; load 3.5
+04:35:42 dev__sim__kreitner__giarratano__unet__s1: dice 0.8388 +- 0.0320  dice 0.8388 cldice 0.8719 clF1 0.9861 pred/label fraction 0.4006/0.4150 thr 0.5 train 191 s eval 4 s
+04:38:39 dev__sim__nullcurves__giarratano__unet__s1: dice 0.8337 +- 0.0392  dice 0.8337 cldice 0.8683 clF1 0.9770 pred/label fraction 0.4334/0.4150 thr 0.5 train 174 s eval 2 s
+04:42:32 dev__sim__kreitner__octa500_3m__unet__s1: dice 0.7914 +- 0.0286  dice 0.7914 cldice 0.8721 clF1 0.9141 pred/label fraction 0.0826/0.0655 thr 0.55 train 211 s eval 20 s
+04:46:21 dev__sim__nullcurves__octa500_3m__unet__s1: dice 0.5976 +- 0.0620  dice 0.5976 cldice 0.5961 clF1 0.6399 pred/label fraction 0.0313/0.0655 thr 0.45 train 212 s eval 16 s
+04:49:16 dev__sim__kreitner__giarratano__unet__s2: dice 0.8409 +- 0.0277  dice 0.8409 cldice 0.8719 clF1 0.9857 pred/label fraction 0.4050/0.4150 thr 0.5 train 169 s eval 4 s
+04:52:11 dev__sim__nullcurves__giarratano__unet__s2: dice 0.8341 +- 0.0380  dice 0.8341 cldice 0.8676 clF1 0.9763 pred/label fraction 0.4463/0.4150 thr 0.5 train 171 s eval 3 s
+04:56:06 dev__sim__kreitner__octa500_3m__unet__s2: dice 0.7927 +- 0.0232  dice 0.7927 cldice 0.8729 clF1 0.9152 pred/label fraction 0.0821/0.0655 thr 0.55 train 213 s eval 20 s
+04:59:33 dev__sim__nullcurves__octa500_3m__unet__s2: dice 0.6217 +- 0.0577  dice 0.6217 cldice 0.6230 clF1 0.6721 pred/label fraction 0.0342/0.0655 thr 0.5 train 192 s eval 14 s
+05:03:15 dev__sim__kreitner__rose1_svc__unet__s1: dice 0.6879 +- 0.0242  dice 0.6879 cldice 0.6163 clF1 0.8549 pred/label fraction 0.2238/0.1968 thr 0.5 train 211 s eval 8 s
+05:06:45 dev__sim__nullcurves__rose1_svc__unet__s1: dice 0.5319 +- 0.0481  dice 0.5319 cldice 0.4317 clF1 0.6078 pred/label fraction 0.1017/0.1968 thr 0.4 train 204 s eval 5 s
+05:06:46 done in 34.4 min; not run: 6 of this call, 4 of the whole plan
+== 05:06:53 end dev_seeds (exit 0)

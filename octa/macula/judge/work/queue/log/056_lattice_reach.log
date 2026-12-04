@@ -1,0 +1,30 @@
+spec_6001 {"tips in the field: all, arterial, venous": [172, 87, 85], "all tips at the lattice's wave vectors (x, y)": [0.0154, 0.0006], "arterial tips at the wave vectors of one colour of the chessboard": [0.0024, 0.0042], "venous tips at the wave vectors of one colour of the chessboard": [0.0072, 0.0123], "all tips at the same wave length in 200 other directions: median, 95 %": [0.0036, 0.0121]}
+dissolve_6001 {"tips in the field: all, arterial, venous": [121, 58, 63], "all tips at the lattice's wave vectors (x, y)": [0.0145, 0.0034], "arterial tips at the wave vectors of one colour of the chessboard": [0.0197, 0.0079], "venous tips at the wave vectors of one colour of the chessboard": [0.0002, 0.0073], "all tips at the same wave length in 200 other directions: median, 95 %": [0.0069, 0.024]}
+branches_6001 {"tips in the field: all, arterial, venous": [170, 79, 91], "all tips at the lattice's wave vectors (x, y)": [0.3765, 0.3353], "arterial tips at the wave vectors of one colour of the chessboard": [0.623, 0.6271], "venous tips at the wave vectors of one colour of the chessboard": [0.5114, 0.6171], "all tips at the same wave length in 200 other directions: median, 95 %": [0.0021, 0.0093]}
+spec_6103 {"tips in the field: all, arterial, venous": [167, 83, 84], "all tips at the lattice's wave vectors (x, y)": [0.0013, 0.0113], "arterial tips at the wave vectors of one colour of the chessboard": [0.0007, 0.0326], "venous tips at the wave vectors of one colour of the chessboard": [0.003, 0.0287], "all tips at the same wave length in 200 other directions: median, 95 %": [0.006, 0.02]}
+dissolve_6103 {"tips in the field: all, arterial, venous": [126, 64, 62], "all tips at the lattice's wave vectors (x, y)": [0.0008, 0.007], "arterial tips at the wave vectors of one colour of the chessboard": [0.0109, 0.0029], "venous tips at the wave vectors of one colour of the chessboard": [0.0052, 0.0018], "all tips at the same wave length in 200 other directions: median, 95 %": [0.0082, 0.0223]}
+branches_6103 {"tips in the field: all, arterial, venous": [174, 84, 90], "all tips at the lattice's wave vectors (x, y)": [0.3027, 0.3437], "arterial tips at the wave vectors of one colour of the chessboard": [0.6067, 0.5601], "venous tips at the wave vectors of one colour of the chessboard": [0.5203, 0.5955], "all tips at the same wave length in 200 other directions: median, 95 %": [0.0042, 0.0152]}
+branches_6002 {"tips in the field: all, arterial, venous": [169, 82, 87], "all tips at the lattice's wave vectors (x, y)": [0.3171, 0.3668], "arterial tips at the wave vectors of one colour of the chessboard": [0.6025, 0.5819], "venous tips at the wave vectors of one colour of the chessboard": [0.5027, 0.6653], "all tips at the same wave length in 200 other directions: median, 95 %": [0.0034, 0.0139]}
+branches_6104 {"tips in the field: all, arterial, venous": [175, 82, 93], "all tips at the lattice's wave vectors (x, y)": [0.3669, 0.3191], "arterial tips at the wave vectors of one colour of the chessboard": [0.6128, 0.5928], "venous tips at the wave vectors of one colour of the chessboard": [0.5703, 0.5725], "all tips at the same wave length in 200 other directions: median, 95 %": [0.0036, 0.0117]}
+plan of eye 6103 with ends within 7.5 mm: 127134 rows
+plan of eye 6103 with ends within 5.0 mm: 85205 rows
+{
+ "within 2 mm": {
+  "rows": 6111,
+  "without the same row in the other plan": 0,
+  "with another lumen": 0,
+  "rows of the other plan": 6111
+ },
+ "within 3 mm": {
+  "rows": 13265,
+  "without the same row in the other plan": 0,
+  "with another lumen": 0,
+  "rows of the other plan": 13265
+ },
+ "within 4 mm": {
+  "rows": 23906,
+  "without the same row in the other plan": 10,
+  "with another lumen": 118,
+  "rows of the other plan": 23922
+ }
+}

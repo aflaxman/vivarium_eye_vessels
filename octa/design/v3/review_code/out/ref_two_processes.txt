@@ -1,0 +1,18 @@
+Thu Dec  3 21:58:10 UTC 2026
+grew eye 6001 in 14.9 s
+{"prefix": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/v3/review_code/work/ref/p1_eye6001_3mm", "seconds": 36.9, "nodes": 147930, "segments": 155275, "peak_mb": 455}
+Thu Dec  3 21:58:50 UTC 2026
+{"prefix": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/v3/review_code/work/ref/p2_eye6001_3mm", "seconds": 20.5, "nodes": 147930, "segments": 155275, "peak_mb": 444}
+Thu Dec  3 21:59:12 UTC 2026
+88eab6d0727956caa0480b0a3fb39365  p1_eye6001_3mm.json
+6fea23faeefe38359489f36ea5c789e2  p1_eye6001_3mm_layers.npz
+a21a8da86026e89de7fa0e53f081412e  p1_eye6001_3mm_nodes.parquet
+47045ce9bdb2ba21345efbbecd95ab53  p1_eye6001_3mm_segments.parquet
+253aaf84cd8dd505cbacde4edd777463  p2_eye6001_3mm.json
+6fea23faeefe38359489f36ea5c789e2  p2_eye6001_3mm_layers.npz
+a21a8da86026e89de7fa0e53f081412e  p2_eye6001_3mm_nodes.parquet
+47045ce9bdb2ba21345efbbecd95ab53  p2_eye6001_3mm_segments.parquet
+7679e7f23ee42112d31965dbdbedad27  octa/round3/combined/networks/eye6001_3mm_fovea.json
+6fea23faeefe38359489f36ea5c789e2  octa/round3/combined/networks/eye6001_3mm_fovea_layers.npz
+a21a8da86026e89de7fa0e53f081412e  octa/round3/combined/networks/eye6001_3mm_fovea_nodes.parquet
+47045ce9bdb2ba21345efbbecd95ab53  octa/round3/combined/networks/eye6001_3mm_fovea_segments.parquet

@@ -1,0 +1,12 @@
+{
+ "name": "ref40_f15_tm1_nt_hold",
+ "note": "closing stage as ref40_f15_tm1_nt, and every channel of 0.485 mm2 and more at the beginning of the stage is held for the whole stage: no vessel that a photograph shows changes its course",
+ "plexus": {
+  "fine_gain": 1.5,
+  "refine_rounds": 40,
+  "refine_template": -1.0,
+  "refine_touch": 0.0,
+  "refine_hold": 1
+ },
+ "geometry": {}
+}

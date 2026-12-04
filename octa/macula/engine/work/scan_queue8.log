@@ -1,0 +1,9 @@
+ref40_f15_tm1_nt_hold_tq25 eye 6001: 234 steps, 23 s; rows on 1.2 mm 30 (>=15: 22, >=20: 17, >=25: 11); supplying 19
+ref40_f15_tm1_nt_hold_tq25 eye 6002: 211 steps, 16 s; rows on 1.2 mm 35 (>=15: 21, >=20: 15, >=25: 6); supplying 18
+ref40_f15_tm1_nt_hold_tq25 eye 6003: 215 steps, 16 s; rows on 1.2 mm 29 (>=15: 21, >=20: 13, >=25: 12); supplying 21
+ref40_f15_tm1_nt_hold_tq25 eye 6004: 219 steps, 13 s; rows on 1.2 mm 28 (>=15: 20, >=20: 17, >=25: 11); supplying 17
+ref40_f15_tm1_nt_hold_tq25 eye 6005: 255 steps, 20 s; rows on 1.2 mm 29 (>=15: 19, >=20: 14, >=25: 14); supplying 20
+ref40_f15_tm1_nt_hold_tq25 eye 6006: 236 steps, 16 s; rows on 1.2 mm 36 (>=15: 18, >=20: 15, >=25: 15); supplying 19
+ref40_f15_tm1_nt_hold_tq25 eye 6007: 226 steps, 15 s; rows on 1.2 mm 26 (>=15: 19, >=20: 16, >=25: 11); supplying 20
+ref40_f15_tm1_nt_hold_tq25 eye 6008: 240 steps, 23 s; rows on 1.2 mm 36 (>=15: 25, >=20: 22, >=25: 17); supplying 20
+ref40_f15_tm1_nt_hold_tq25: supplying 19.2; side branches per mm 4.71; orders dropped 1.10; rows on 0.6/0.8/1.0/1.2: 14.8/20.9/26.9/31.1; steps 230

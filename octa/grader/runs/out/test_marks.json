@@ -1,0 +1,300 @@
+{
+ "checks": [
+  {
+   "check": "the label itself: missed",
+   "got": 0.0,
+   "want": 0.0,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "the label itself: outside",
+   "got": 0.0,
+   "want": 0.0,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "the label itself: Dice",
+   "got": 1.0,
+   "want": 1.0,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "the label itself: marked = label",
+   "got": 0.0,
+   "want": 0.0,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "moved down by one pixel: missed",
+   "got": 0.33333333333333337,
+   "want": 0.3333333333333333,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "moved down by one pixel: outside",
+   "got": 0.33333333333333337,
+   "want": 0.3333333333333333,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "moved down by one pixel: far outside",
+   "got": 0.0,
+   "want": 0.0,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "moved down by one pixel: far missed",
+   "got": 0.0,
+   "want": 0.0,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "one bar of three not marked: missed",
+   "got": 0.33333333333333337,
+   "want": 0.3333333333333333,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "one bar of three not marked: far missed",
+   "got": 0.3333333333333333,
+   "want": 0.3333333333333333,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "one bar of three not marked: outside",
+   "got": 0.0,
+   "want": 0.0,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "a fourth bar that is in no label: outside",
+   "got": 0.25,
+   "want": 0.25,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "a fourth bar that is in no label: far outside",
+   "got": 0.25,
+   "want": 0.25,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "a fourth bar that is in no label: missed",
+   "got": 0.0,
+   "want": 0.0,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "marks = thick only: thick left unmarked",
+   "got": 0.0,
+   "want": 0.0,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "marks = thick only: lines off thick with no mark at them",
+   "got": 1.0,
+   "want": 1.0,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "marks = thick only: share of the marks on thick",
+   "got": 1.0,
+   "want": 1.0,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "marks = thick only: missed",
+   "got": 0.2165242165242165,
+   "want": 0.21652421652421652,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "marks = thick only: label in the border frame",
+   "got": 0.0018618723453773202,
+   "want": 0.0018618723453773202,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "marks = thick only: label inside",
+   "got": 0.02326388888888889,
+   "want": 0.02326388888888889,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "marks = thick only: marked in the border frame",
+   "got": 0.0,
+   "want": 0.0,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "marks = thick only: missed in the border frame",
+   "got": 1.0,
+   "want": 1.0,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "marks = thick only: missed inside",
+   "got": 0.17910447761194026,
+   "want": 0.1791044776119403,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "marks = the line 3 px wide: lines off thick with no mark at them",
+   "got": 0.0,
+   "want": 0.0,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "marks = the line 3 px wide: thick left unmarked",
+   "got": 1.0,
+   "want": 1.0,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "marks = the line 3 px wide: outside",
+   "got": 0.6666666666666667,
+   "want": 0.6666666666666666,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "marks = the line 3 px wide: far outside",
+   "got": 0.0,
+   "want": 0.0,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "marks = the line 3 px wide: share of the marks at a line off thick",
+   "got": 1.0,
+   "want": 1.0,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "marks = the line 3 px wide: share of the marks elsewhere",
+   "got": 0.0,
+   "want": 0.0,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "marks = the line 3 px wide: outside, in the border frame",
+   "got": 0.6666666666666667,
+   "want": 0.6666666666666666,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "a stroke where nothing is labelled: share of the marks elsewhere",
+   "got": 0.4198473282442748,
+   "want": 0.4198473282442748,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "a stroke where nothing is labelled: far outside",
+   "got": 0.4198473282442748,
+   "want": 0.4198473282442748,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "deep, marks = the grown lines: cl-rec at 3 px",
+   "got": 1.0,
+   "want": 1.0,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "deep, marks = the grown lines: cl-prec at 3 px",
+   "got": 1.0,
+   "want": 1.0,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "deep, marks = the grown lines: share of the marks in the labelled zone",
+   "got": 1.0,
+   "want": 1.0,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "deep, marks = the grown lines: missed",
+   "got": 0.0,
+   "want": 0.0,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "deep, a second ring 80 px outside: share of the marks in the labelled zone",
+   "got": 0.2511111111111111,
+   "want": 0.2511111111111111,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "deep, a second ring 80 px outside: cl-rec at 3 px",
+   "got": 1.0,
+   "want": 1.0,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "deep, a second ring 80 px outside: cl-prec at 3 px is about a quarter (40 of 160 px of radius)",
+   "got": 0.24944567627494457,
+   "want": 0.25,
+   "tolerance": 0.03,
+   "holds": true
+  },
+  {
+   "check": "deep, a second ring 80 px outside: far outside",
+   "got": 0.7488888888888889,
+   "want": 0.7488888888888889,
+   "tolerance": 1e-09,
+   "holds": true
+  },
+  {
+   "check": "the threshold for a marked share of 0.2: the share it gives",
+   "got": 0.2,
+   "want": 0.2,
+   "tolerance": 0.0001,
+   "holds": true
+  },
+  {
+   "check": "the threshold for a marked share of 0.2: its place (0.8416 for a normal distribution)",
+   "got": 0.8411717834535093,
+   "want": 0.8416,
+   "tolerance": 0.01,
+   "holds": true
+  }
+ ],
+ "hold": 42,
+ "of": 42
+}

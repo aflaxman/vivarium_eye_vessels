@@ -1,0 +1,105 @@
+{
+ "seed": 4242,
+ "free_zone_um": 32.71784663108076,
+ "border_share": 0.3589087249409364,
+ "places": {
+  "cells_in_box": 335,
+  "of_them_in_a_sleeve_kind_1_or_3": 83,
+  "of_them_kind_2": 99,
+  "exist": 248,
+  "missed_inside_central_3mm_plus_margin": 0,
+  "missed_kinds": [
+   2
+  ],
+  "missed_xy": [
+   [
+    -2.26,
+    1.958
+   ]
+  ],
+  "no_capillary_within_0.12_mm": 1,
+  "distance_to_capillary_um_median_p95_max": [
+   10.11544336367615,
+   32.781978347974935,
+   171.87670255494731
+  ]
+ },
+ "core": {
+  "bed1_mm_in_central_3mm": 201.99136165792166,
+  "parts_with_capillaries_there": 34,
+  "largest_part_share_there": 0.4756134669338695,
+  "parts_of_at_least_1_mm_there": 15,
+  "removed_mm_there": 17.018451178257784,
+  "H3_share_of_bed1_there": 0.08425336132482257,
+  "border_share_there": 0.3137485593600295,
+  "density_bed1_mm_per_mm2_there": 22.443484628657963
+ },
+ "removed_parts": {
+  "count_touching_central_3mm": 21,
+  "with_feeding_places_only": 3,
+  "with_draining_places_only": 8,
+  "with_no_place": 10,
+  "feeding_places_in_them": 4,
+  "draining_places_in_them": 10,
+  "feeding_places_of_bed1_in_central_3mm": 40,
+  "largest_removed_mm": 3.9429199308254255
+ },
+ "parts": {
+  "count": 89,
+  "wholly_inside_field": 42,
+  "inside_sizes_mm_capillary": [
+   29.44,
+   14.39,
+   11.47,
+   8.13,
+   5.44,
+   4.14,
+   3.68,
+   3.65,
+   3.39,
+   2.91,
+   2.11,
+   2.01,
+   1.88,
+   1.69,
+   1.59,
+   1.42,
+   1.12,
+   1.1,
+   1.04,
+   1.01,
+   1.0,
+   0.99,
+   0.75,
+   0.73,
+   0.7
+  ],
+  "inside_without_feeding_or_draining_place": 35,
+  "their_length_mm": 36.14236520035234,
+  "H3_share_of_bed_length": 0.08546224006810153,
+  "largest_part_share": 0.27086022399188314,
+  "parts_touching_border_without_both": 28,
+  "their_length_mm_border": 41.105556123425345
+ },
+ "seconds": 9.2
+}
+kept arteries 15-20 um             mm 16.7 plateau 21.0 | within 20 um/plateau 0.10 | width by missing 28.3 um | half from 25.0 | peak 1.07 x plateau at 42 um
+       [0.2, 0.6, 0.8, 1.1, 2.1, 4.3, 8.7, 12.9, 18.2, 21.1, 22.3, 22.3, 21.0, 18.4, 16.8, 16.5, 17.5, 17.4, 18.5, 19.2, 18.9, 19.7, 20.5, 21.0]
+kept arteries 20-30 um             mm 25.8 plateau 20.5 | within 20 um/plateau 0.05 | width by missing 31.1 um | half from 30.0 | peak 1.11 x plateau at 52 um
+       [0.1, 0.1, 0.2, 0.4, 1.2, 2.5, 6.3, 9.7, 14.5, 19.2, 19.5, 20.9, 22.8, 19.3, 17.4, 18.2, 17.1, 17.8, 16.6, 17.5, 18.5, 18.1, 18.9, 19.5]
+kept arteries 30-45 um             mm 13.0 plateau 17.8 | within 20 um/plateau 0.04 | width by missing 33.6 um | half from 30.0 | peak 1.16 x plateau at 162 um
+       [0.0, 0.0, 0.0, 0.5, 0.7, 1.8, 4.8, 7.3, 9.6, 12.8, 16.2, 18.7, 18.6, 18.3, 18.2, 16.5, 14.6, 13.6, 13.9, 15.0, 14.7, 15.2, 16.5, 15.3]
+kept arteries 45-70 um             mm 0.8 plateau 19.0 | within 20 um/plateau 0.00 | width by missing 38.8 um | half from 34.99999999999999 | peak 1.30 x plateau at 162 um
+       [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 6.0, 8.7, 15.8, 7.7, 7.9, 9.9, 16.7, 22.5, 23.4, 18.2, 18.2, 21.3, 18.3, 14.7, 15.3, 13.6, 13.8]
+kept veins 15-20 um                mm 16.1 plateau 21.5 | within 20 um/plateau 0.21 | width by missing 14.4 um | half from 15.000000000000002 | peak 1.28 x plateau at 32 um
+       [0.0, 0.0, 0.1, 0.8, 4.6, 11.5, 19.2, 26.6, 27.5, 26.5, 22.8, 21.2, 19.0, 19.0, 18.9, 19.2, 20.4, 21.1, 23.5, 23.6, 23.7, 23.2, 22.1, 23.0]
+kept veins 20-30 um                mm 21.3 plateau 21.9 | within 20 um/plateau 0.32 | width by missing 10.5 um | half from 15.000000000000002 | peak 1.41 x plateau at 28 um
+       [0.0, 0.0, 0.1, 1.3, 6.5, 19.3, 28.6, 30.9, 29.7, 25.0, 19.4, 16.9, 16.4, 17.4, 19.7, 21.3, 24.4, 25.2, 24.0, 23.0, 22.3, 21.6, 21.4, 22.2]
+kept veins 30-45 um                mm 16.5 plateau 21.6 | within 20 um/plateau 0.32 | width by missing 11.4 um | half from 15.000000000000002 | peak 1.50 x plateau at 28 um
+       [0.0, 0.0, 0.0, 0.8, 5.6, 20.9, 31.1, 32.5, 29.1, 24.4, 19.6, 16.1, 15.1, 15.6, 16.6, 18.2, 21.6, 22.9, 24.7, 25.0, 24.2, 23.4, 23.2, 22.5]
+kept veins 45-70 um                mm 2.6 plateau 19.3 | within 20 um/plateau 0.39 | width by missing 10.2 um | half from 15.000000000000002 | peak 1.72 x plateau at 22 um
+       [0.0, 0.0, 0.0, 0.0, 4.3, 26.0, 33.2, 29.6, 24.1, 22.1, 16.1, 14.2, 12.8, 13.9, 13.6, 15.1, 16.2, 18.4, 22.3, 26.6, 26.4, 23.9, 20.7, 22.4]
+pathway arteries (below the cut)   mm 39.1 plateau 19.8 | within 20 um/plateau 0.97 | width by missing -3.9 um | half from 0.0 | peak 1.12 x plateau at 88 um
+       [20.5, 21.2, 20.2, 18.7, 19.0, 18.8, 21.6, 21.6, 21.2, 21.5, 21.9, 20.2, 20.7, 21.0, 20.5, 20.9, 20.4, 20.6, 21.4, 22.2, 21.4, 21.4, 21.0, 20.4]
+pathway veins (below the cut)      mm 38.2 plateau 19.6 | within 20 um/plateau 1.01 | width by missing -3.9 um | half from 0.0 | peak 1.16 x plateau at 42 um
+       [22.8, 22.1, 20.6, 19.3, 19.7, 19.4, 19.8, 20.3, 20.3, 21.2, 22.7, 22.5, 21.5, 21.4, 20.3, 20.4, 20.1, 19.0, 19.6, 19.3, 19.8, 20.6, 20.6, 20.5]

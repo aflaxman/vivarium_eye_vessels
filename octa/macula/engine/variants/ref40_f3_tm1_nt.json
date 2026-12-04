@@ -1,0 +1,11 @@
+{
+ "name": "ref40_f3_tm1_nt",
+ "note": "closing stage as ref40_f3_tm1, without the touch penalty in the stage: thin channels may cross the vessels of the other system",
+ "plexus": {
+  "fine_gain": 3.0,
+  "refine_rounds": 40,
+  "refine_template": -1.0,
+  "refine_touch": 0.0
+ },
+ "geometry": {}
+}

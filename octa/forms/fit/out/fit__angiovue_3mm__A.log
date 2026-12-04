@@ -1,0 +1,21 @@
+planted: {'form': 'W-D17', 'cv': 0.55, 'B': 0.27, 'depth': 8.0, 'smooth': 0.15, 'lmax': 8.0, 'pairs': 1.0}
+W-D17    cost 0.01 | cv 0.575 [0.354, 0.672]; B 0.275 [0.195, 0.472]; depth 0.838 [0, 20.6]; smooth 0.1 [0.0716, 0.17]; lmax 12.8 [8.15, 14]; pairs 1 [1, 1] (31 s)
+    misses (SD): {'rose1:ridge_over_V': 0.038, 'rose1:ridge_beading_cv': -0.03, 'rose1:wide_grain_cv': 0.006, 'rose1:wide_edge_um': -0.043, 'rose1:V_over_W': 0.048, 'giarratano:ridge_over_W': -0.021, 'giarratano:ridge_beading_cv': 0.064}
+    surface residual (SD): {'rose1:ridge_over_V': 0.149, 'rose1:ridge_beading_cv': 0.576, 'rose1:wide_grain_cv': 1.343, 'rose1:wide_edge_um': 0.377, 'rose1:V_over_W': 0.417, 'giarratano:ridge_over_W': 0.816, 'giarratano:ridge_beading_cv': 0.559}
+    cost by P: {'1': 0.01, '2': 0.09, '3': 0.38}  lowest in bootstrap: {'1': 0.6733333333333333, '2': 0.21333333333333335, '3': 0.11333333333333333}
+    misses at the planted point (SD): {'rose1:ridge_over_V': 0.14, 'rose1:ridge_beading_cv': 0.92, 'rose1:wide_grain_cv': 1.47, 'rose1:wide_edge_um': 0.01, 'rose1:V_over_W': 0.12, 'giarratano:ridge_over_W': -0.08, 'giarratano:ridge_beading_cv': -0.09}
+    share of bootstrap minima at the box: {'cv': 0.01, 'B': 0.01, 'depth': 0.15, 'smooth': 0.0, 'lmax': 0.07, 'pairs': 1.0}
+W-I1     cost 0.00 | cv 0.565 [0.33, 0.601]; B 0.159 [0.139, 0.384]; depth 2.4 [0.583, 20.6]; smooth 0.122 [0.0936, 0.164]; lmax 10.8 [5.05, 12.6]; pairs 1 [1, 1] (66 s)
+    misses (SD): {'rose1:ridge_over_V': -0.015, 'rose1:ridge_beading_cv': -0.009, 'rose1:wide_grain_cv': 0.002, 'rose1:wide_edge_um': -0.03, 'rose1:V_over_W': 0.002, 'giarratano:ridge_over_W': -0.022, 'giarratano:ridge_beading_cv': 0.004}
+    surface residual (SD): {'rose1:ridge_over_V': 0.22, 'rose1:ridge_beading_cv': 0.707, 'rose1:wide_grain_cv': 1.348, 'rose1:wide_edge_um': 0.376, 'rose1:V_over_W': 0.475, 'giarratano:ridge_over_W': 0.822, 'giarratano:ridge_beading_cv': 0.637}
+    cost by P: {'1': 0.0, '2': 0.0, '3': 0.09}  lowest in bootstrap: {'1': 0.64, '2': 0.22666666666666666, '3': 0.13333333333333333}
+    share of bootstrap minima at the box: {'cv': 0.01, 'B': 0.0, 'depth': 0.03, 'smooth': 0.0, 'lmax': 0.01, 'pairs': 1.0}
+W-light  cost 0.22 | cv 0.614 [0.494, 0.766]; B 0.287 [0.198, 0.423]; smooth 0.103 [0.0639, 0.162]; wcap 0.371 [0.0334, 0.4]; twide 1.25 [0.6, 1.39]; pairs 1 [1, 1] (94 s)
+    misses (SD): {'rose1:ridge_over_V': 0.096, 'rose1:ridge_beading_cv': 0.028, 'rose1:wide_grain_cv': 0.036, 'rose1:wide_edge_um': -0.225, 'rose1:V_over_W': 0.371, 'giarratano:ridge_over_W': 0.079, 'giarratano:ridge_beading_cv': -0.136}
+    surface residual (SD): {'rose1:ridge_over_V': 0.138, 'rose1:ridge_beading_cv': 0.419, 'rose1:wide_grain_cv': 1.118, 'rose1:wide_edge_um': 0.322, 'rose1:V_over_W': 0.51, 'giarratano:ridge_over_W': 0.733, 'giarratano:ridge_beading_cv': 0.513}
+    cost by P: {'1': 0.22, '2': 0.11, '3': 0.09}  lowest in bootstrap: {'1': 0.19333333333333333, '2': 0.2866666666666667, '3': 0.52}
+    share of bootstrap minima at the box: {'cv': 0.0, 'B': 0.0, 'smooth': 0.0, 'wcap': 0.33, 'twide': 0.26, 'pairs': 1.0}
+LN-D17   cost 1.71 | cv 0.377 [0.347, 0.488]; B 0.445 [0.295, 0.5]; smooth 0.0669 [0.0319, 0.143] (97 s)
+    misses (SD): {'rose1:ridge_over_V': -0.202, 'rose1:ridge_beading_cv': -0.603, 'rose1:wide_grain_cv': 0.768, 'rose1:wide_edge_um': -0.665, 'rose1:V_over_W': -0.161, 'giarratano:ridge_over_W': -0.465, 'giarratano:ridge_beading_cv': 0.164}
+    surface residual (SD): {'rose1:ridge_over_V': 0.15, 'rose1:ridge_beading_cv': 0.496, 'rose1:wide_grain_cv': 1.138, 'rose1:wide_edge_um': 0.286, 'rose1:V_over_W': 0.386, 'giarratano:ridge_over_W': 0.86, 'giarratano:ridge_beading_cv': 0.561}
+    share of bootstrap minima at the box: {'cv': 0.0, 'B': 0.2, 'smooth': 0.0}

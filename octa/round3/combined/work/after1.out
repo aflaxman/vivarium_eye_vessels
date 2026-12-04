@@ -1,0 +1,17 @@
+17:52:20 flow diagnosis: ay under 15 um to such a root, mm": [   0.11,   0.01  ],  "to any root": [   0.17,   0.02  ],  "roots on the same thin a
+17:52:23 ringdir: {"tracings": {"0_100": {"mean": 0.255, "sd": 0.037}, "0_300": {"mean": 0.323, "sd": 0.053}, "15_100": {"mean": 0.338, "sd": 0.046}, "15_300": {"mean": 0.37, "sd": 0.051}, "15_60": {"mean": 0.335, "sd": 0.052}, "60_100": {"mean": 0.345, "sd": 0.05}, "100_200": {"mean": 0.385, "sd": 0.072}, "200_300":
+17:52:27 probe: probe written /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/work/probe/eye6001_under15 133905 of 155275 pieces probe written /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/work/probe/eye6001_under20 131458 of 155275 pieces 
+probe under15 triton_3mm 25.4 s
+probe under15 plex_3mm 22.1 s
+probe under20 triton_3mm 27.6 s
+probe under20 plex_3mm 21.0 s
+17:54:04 probe rendered
+probe     triton_3mm all  sup  n=2 | spread_V 0.055 | bed_brightness_V 0.379 | stand_out 8.250 | stand_out_thin 8.250 | closed_share_at_15 0.205 | largest_piece_at_15 0.056 | alignment_between_300_at_14 -0.154 | share_in_links_at_14 0.239
+probe     triton_3mm all  deep n=2 | bright_centres_per_mm2 25.718 | deep_closed_share_at_15 0.239 | deep_largest_piece_at_15 0.051 | deep_alignment_between_300_at_14 -0.184 | deep_share_in_links_at_14 0.356
+probe     triton_3mm loss sup  n=2 | spread_V 0.060 | bed_brightness_V 0.347 | stand_out 7.500 | stand_out_thin 7.500 | closed_share_at_15 0.165 | largest_piece_at_15 0.075 | alignment_between_300_at_14 -0.135 | share_in_links_at_14 0.250
+probe     triton_3mm loss deep n=2 | bright_centres_per_mm2 27.415 | deep_closed_share_at_15 0.149 | deep_largest_piece_at_15 0.057 | deep_alignment_between_300_at_14 -0.172 | deep_share_in_links_at_14 0.287
+probe     plex_3mm   all  sup  n=2 | spread_V 0.059 | bed_brightness_V 0.342 | stand_out 8.500 | stand_out_thin 8.500 | closed_share_at_15 0.186 | largest_piece_at_15 0.077 | alignment_between_300_at_14 -0.183 | share_in_links_at_14 0.237
+probe     plex_3mm   all  deep n=2 | bright_centres_per_mm2 38.293 | deep_closed_share_at_15 0.180 | deep_largest_piece_at_15 0.061 | deep_alignment_between_300_at_14 0.170 | deep_share_in_links_at_14 0.211
+probe     plex_3mm   loss sup  n=2 | spread_V 0.059 | bed_brightness_V 0.342 | stand_out 8.500 | stand_out_thin 8.500 | closed_share_at_15 0.186 | largest_piece_at_15 0.077 | alignment_between_300_at_14 -0.183 | share_in_links_at_14 0.237
+probe     plex_3mm   loss deep n=2 | bright_centres_per_mm2 38.293 | deep_closed_share_at_15 0.180 | deep_largest_piece_at_15 0.061 | deep_alignment_between_300_at_14 0.170 | deep_share_in_links_at_14 0.211
+17:54:38 AFTER1 DONE

@@ -1,0 +1,622 @@
+# Protocol: does training on simulated OCTA images help on real, hand-labelled OCTA?
+
+Written in the night of 2 to 3 December 2026. Code: `eval/code/` (start with `code/README.md`). Numbers: `eval/results.md`
+and `eval/results.json`, made by `code/report.py` from one record per run in `eval/runs/`. Everything
+below was run on this machine with the code of that folder; no number is copied from a paper unless
+the sentence says so. What ran and what did not is in section 8.
+
+## 1. What is tested
+
+A simulator of en face OCTA images is useful for pre-training if a network trained on its images does
+well on real images that a human has labelled. Two questions are asked of every simulated set, on
+four real test sets, with one command (section 6):
+
+1. No real label. A network is trained on the simulated images alone and scored on the real test
+   images. It is to be read against three things made in the same code: classical filters (a), the
+   same network trained on all real training labels (b), and the same network trained on the 500
+   public images of the earlier simulator of Kreitner et al. 2024 (c).
+2. Few real labels. A network gets k = 1, 2, 5, 10, 20 real labelled images, three draws of the k
+   images each, once from scratch and once starting from the network of question 1 (d).
+
+The baselines a, b, c and the from-scratch half of d need no simulator of ours and are in the tables.
+
+## 2. Data, labels and splits
+
+All splits are fixed in `code/datasets.py` (`SPLITS`) and written out, with the few-label draws, in
+`eval/splits.json`. Nothing is split at random.
+
+| set (name in the code) | images | pixel | slab | what the label is | training / validation / test | unit that is not split |
+|---|---|---|---|---|---|---|
+| Giarratano (`giarratano`), CC BY 4.0 | 55 regions of 91 x 91 px cut from 3 mm scans, Optovue RTVue-XR | 9.87 um | superficial (ILM-IPL) | every visible vessel, as pixels, one rater | files 1-21 / 22-30 / 31-55 | the scan (see below) |
+| ROSE-1 superficial (`rose1_svc`), restricted | 39 images of 304 x 304 px, 39 subjects, Optovue | 9.87 um | superficial complex | `gt` = wide vessels as pixels (`thick_gt`) plus hand-drawn centre lines of all labelled vessels (`thin_gt`) | train folder 01-25 / train folder 26-30 / test folder 01-09 | subject (one eye each) |
+| ROSE-1 deep (`rose1_dvc`), restricted | the same subjects | 9.87 um | deep complex | hand-drawn centre lines, one pixel wide, only around the avascular zone | the same | subject |
+| OCTA-500 3 mm (`octa500_3m`), provisional copy | 200 eyes of 304 x 304 px, Optovue | 9.87 um | maximum projection ILM-OPL | large vessels as strokes | 10301-10440 / 10441-10450 / 10451-10500 (the split of the data set's paper) | eye |
+
+Loaders exist also for the ROSE-1 image of both complexes (`rose1_svc_dvc`), ROSE-2 (`rose2`),
+OCTA-500 6 mm (`octa500_6m`) and the ROSE-O avascular-zone masks (`load_rose_o_faz`); none of them
+was used in a run.
+
+Giarratano: which files belong together. The task for this harness assumed that the inventory tells
+how the files map to the 11 participants. It does not ("files do not map to participant, eye or
+region"), and the archive holds only numbered files. What the files do reveal is the scan. The five
+regions of a scan are tiles around the foveal one, and a tile shares one row or one column of pixels
+with the foveal tile: the last row or column of one file is identical, value for value, to the first
+row or column of another in 34 pairs (`code/inspect_giarratano_groups.py`). That joins 46 of the 55 files into 12 scans; regions 10, 11, 12
+(two matching corner pixels, weak evidence), 15, 16, 27, 30, 46 and 47 have no neighbour. The numbering
+runs scan by scan, with the foveal region first. The split is therefore contiguous in the file
+numbers and cut between scans: 1-21 training, 22-30 validation, 31-55 test (the sizes of the authors'
+30 / 25 split; which files they used is not published). No scan is on both sides. Whether the two eyes
+of one participant are on both sides of a cut cannot be told from the files; with two cuts in a
+numbering that most likely runs participant by participant, at most two participants can be affected.
+This is weaker than a split by subject and is the best the public files allow.
+
+ROSE-1: three facts that the loader depends on (`code/inspect_rose.py`).
+(i) Every image carries the slab icon of the instrument: the same 360 pixels in all 39 images of a
+slab (rows 273-296, columns 7-21). Those pixels, with a margin of one, are taken out of the loss and
+out of every score (0.48 % of the image); published values include them. (ii) `gt` is exactly
+`thick_gt` or `thin_gt` in all 39 superficial images; `thin_gt` is one pixel wide and holds the centre
+lines of the wide vessels too (47 % of its pixels lie inside `thick_gt`). It is used as the centre
+line of the label, so no skeleton has to be computed from the label. (iii) The deep-complex label is
+not a label of the deep complex. It marks 225 to 1,582 pixels per image (mean 828; 0.9 % of the
+image), 90 % of them between 26 and 65 pixels from the image centre: the capillaries bordering the
+avascular zone and nothing else, while the image shows capillaries everywhere. A method that finds
+every deep capillary is therefore wrong by this label almost everywhere. Section 3 says how that is
+handled. The same file number is the same subject in the three slabs (the superficial image
+correlates 0.83 with the image of both complexes of the same number and at most 0.10 with any other),
+and no test image resembles a training image (largest correlation 0.09).
+
+OCTA-500: where the copy came from. The projection images and large-vessel labels are those inside the
+public repository github.com/nhjydywd/OCTA-FRNet (commit 53e87f8 of 9 January 2024, folder
+`dataset/OCTA500_3M`), found at `research/repos/octa-frnet`. The data set itself is CC BY 4.0, but its
+official download needs a login and a password from the authors, so this copy is provisional. Every
+OCTA-500 number is in its own table in `results.md` and its own block (`"octa500"`) in `results.json`
+and can be dropped without touching the rest. About 20 % of the eyes are diseased; which, the copy
+does not say.
+
+## 3. Label kinds and scores
+
+Every score is computed per test image and then averaged (`code/metrics.py`; checked on cases with
+known answers by `code/selftest.py`).
+
+- Dice: on pixels, against the label mask.
+- clDice (Shit et al. 2021): harmonic mean of the share of the prediction's skeleton that lies in the
+  label and the share of the label's centre line that lies in the prediction. No tolerance.
+- cl-F1@3 with cl-prec@3 and cl-rec@3: detection of centre lines with a tolerance of three pixels in
+  both directions. The skeleton of the prediction and the centre line of the label are compared:
+  precision is the share of predicted centre-line pixels within three pixels of a labelled one, recall
+  the share of labelled ones within three pixels of a predicted one. Widths do not enter. cl-F1@1 is
+  the same with one pixel.
+- Predicted fraction and labelled fraction: the share of pixels marked. Their ratio is the error a
+  vessel-density measurement would make.
+- The centre line of the label is the hand-drawn one where the set has it (ROSE-1), else the skeleton
+  of the label mask (scikit-image `skeletonize`).
+
+| set | the network is trained on | primary score (threshold is chosen by it) | also reported |
+|---|---|---|---|
+| Giarratano | the label mask | Dice | clDice, cl-F1@1, fractions; cl-F1@3 is near 1 for any dense prediction here, because in a label that marks 40 % of the pixels every pixel is within three pixels of a centre line |
+| OCTA-500 3 mm | the label mask | Dice | clDice, cl-F1@3, fractions |
+| ROSE-1 superficial | `gt` as it is: wide vessels as pixels, capillaries as lines one pixel wide | Dice | clDice and cl-F1@3 against `thin_gt` |
+| ROSE-1 deep | the centre lines grown by one pixel (strokes three pixels wide) | cl-F1@3 | see below |
+
+ROSE-1 deep. Because the label covers only a ring around the avascular zone, four things are reported:
+cl-rec@3 (does the method find the labelled capillaries: meaningful for any method); cl-prec@3 over the
+whole image (as the data set intends: everything outside the ring counts as false); cl-prec@3 and
+cl-F1@3 "in zone", where only predicted centre lines inside the labelled zone are judged, the zone
+being the convex hull of the labelled centre lines grown by three pixels (on average 10.6 % of the
+image; it contains the avascular zone, so vessels predicted there still count as false); and the score
+of the public ROSE code ("ROSE-code Dice"): the label is dilated with a 3 x 3 cross, predicted pixels
+inside it are true positives, outside it false positives, undetected label pixels false negatives.
+That is what the ROSE paper calls a three-pixel tolerance, and the only one of our numbers that may be
+set beside its Table II. A simulated deep-slab set should be judged by cl-rec@3 and the in-zone scores.
+
+## 4. Methods
+
+Classical filters (`code/filters.py`), both with all parameters from a grid search on training images
+(at most 30, taken evenly from the sorted list; 10 for ROSE-1 deep, where every candidate needs a
+skeleton), by the primary score of the set:
+
+- adaptive threshold: Gaussian pre-smoothing (sigma 0 to 2 px), minus the local mean (Gaussian window,
+  sigma 2 to 64 px), in units of the image's standard deviation, cut at c (-0.5 to 1.5), connected
+  components below a minimal size (0 to 40 px) removed;
+- multi-scale vesselness: the 2D filter of Frangi et al. 1998 for bright ridges, written with Gaussian
+  derivatives; ten sets of scales between 0.5 and 5 px, beta 0.5 to 2, c as a fraction (0.125 to 0.5)
+  of the largest Hessian norm, cut at t (0.005 to 0.6), small components removed.
+
+Networks (`code/models.py`), one grey channel in, one logit per pixel out:
+
+- `unet`: U-Net with two poolings, 16 / 32 / 64 channels, group normalisation, bilinear up-sampling;
+  118,305 parameters. The main network: every experiment was run with it.
+- `frnet`: no down-sampling anywhere; six residual blocks of 32 channels with dilations 1, 1, 2, 2,
+  4, 1 (receptive field 47 px), group normalisation; 111,745 parameters. Three times the cost of the
+  U-Net per pixel, because all its weights work at full resolution.
+
+Training (`code/train.py`), the same for every run: windows of 96 x 96 px (88 x 88 from the 91 px
+regions of Giarratano; 64 x 64 in the few-label runs), batch 4; flips and quarter turns; on the grey
+values gamma (exp of U(-0.35, 0.35), half of the windows), Gaussian blur (sigma 0.3 to 0.8 px, a fifth),
+additive noise (SD up to 0.08 of full scale, half), gain (exp of U(-0.25, 0.25)) and offset (U(-0.25,
+0.25) SD); loss = cross-entropy + soft Dice over the valid pixels; AdamW, weight decay 1e-4, learning
+rate 2e-3 (3e-4 when starting from pre-trained weights, section 7) with 5 % linear warm-up and cosine
+decay to 1 %; a fixed number of steps, the last weights are used (no early stopping, no model selection). An
+image is standardised to mean 0 and SD 1 with its own statistics; for Giarratano with those of the
+window, because there the region is all there is. No post-processing of network outputs.
+
+Thresholds. Every threshold comes from the training side. Filters: all parameters from training
+images. Networks trained on all real labels: the probability threshold (0.05 to 0.95 in steps of 0.05)
+with the best mean primary score on the validation part. Networks trained on simulated images: the
+same on the last tenth of the simulated images; no real label of any kind is used before scoring.
+Few labels: on the k training images themselves, since someone with k labels has no others. Where
+several thresholds are within 0.002 of the best the one nearest 0.5 is taken. Test labels are used
+for scoring only.
+
+Seeds. Runs on all labels and on simulated sets: seed 0. Few-label runs: seed 100 + draw; the k
+images of a draw are chosen by a generator seeded with the CRC-32 of "name|k=..|draw=..", so the
+draws are the same for every method and are listed in `splits.json`. The seed sets Python, NumPy and
+PyTorch; windows and augmentations come from one NumPy generator. One run was repeated with the same seed and thread count (few__giarratano__unet__k5__d0__scratch): the scores of all test images were identical. Across thread
+counts a run is not reproduced bit for bit: the deep-complex U-Net on all labels was trained twice
+with seed 0, once with two threads and once with one, and scored 0.600 and 0.627 (cl-F1@3). That
+difference, about a quarter of the spread between the nine test images, is the size of the training
+noise that the tables do not show, because runs on all labels and on simulated sets were made once.
+
+## 5. The earlier simulator as a baseline
+
+Source: github.com/TUM-AIMED/OCTA-seg, commit 9cdc3137, folder `datasets/` (MIT licence): 500 images
+of 304 x 304 px, their labels at 1216 x 1216 px (every simulated vessel) and the vessel graphs.
+`code/prepare_kreitner.py` reads them as data (no code of that repository is run or copied) and writes
+`eval/simsets/kreitner2024` in the layout of section 6. Three things about it must be known.
+
+1. The images are the published ones after the authors' GAN, which was trained on real OCTA images
+   without labels (the repository's README: a "pretrained GAN model ... trained for the OCTA-500
+   dataset"; which eyes, it does not say). "No real label" holds for this baseline; "no real image"
+   does not, and the 50 OCTA-500 test eyes may be among the images the GAN saw.
+2. The authors cut the label by vessel radius for each test set and leave the image unchanged
+   (their configs: `min_radius` 0.0033 for OCTA-500, 0.0015 for ROSE-1, 0 for Giarratano, in units of
+   3 mm: radius > 9.9 um, > 4.5 um, all vessels). The same cuts are used here.
+3. The authors train and predict at 1216 px. This harness works at the sampling of the real images,
+   so each label had to be brought to 304 px. `all`: a pixel is vessel when at least 7/16 of it is
+   covered in the shipped label. `large` and `thick`: own rasterisation of the graph (it reproduces the
+   shipped all-vessel label with Dice 0.96), a pixel is vessel when at least half is covered. `thin`:
+   centre lines of the vessels of radius > 4.5 um, one pixel wide.
+
+| label of the converted set | pixel fraction | real training labels of the test set it is used for |
+|---|---|---|
+| `all` (Giarratano) | 0.416 | 0.434 |
+| `large` (OCTA-500) | 0.091 | 0.066 |
+| `thick` or `thin` (ROSE-1 superficial) | 0.227 | 0.197 |
+| `thin` grown by one pixel (ROSE-1 deep) | 0.382 | 0.036 |
+
+The 7/16 of the `all` label is the one place where a number measured on real labels entered the
+synthetic baseline: it is the cover at which the simulated label marks about as many pixels as the
+real training labels (the authors chose their radius cuts likewise "by manually analyzing a few
+samples from each set"). With "any cover" the label would mark 64 % of the pixels, with half cover
+37 %. The mismatch of the `large` label is the earlier simulator's own: at its cut the labelled length
+is right, but its wide vessels are wider than the strokes of the graders (prior_work_verified.md,
+row 25). For the deep complex the set has neither a deep-slab image nor a label of the ring; the row
+is there to show what a wrong slab and a wrong label policy cost, not as a fair baseline.
+
+A second converted set, `eval/simsets/kreitner2024_strokes` (`prepare_kreitner.py --strokes`), has the
+same images and one label, `large`: the centre lines of the vessels of radius > 9.9 um drawn 2.3 px
+wide whatever their calibre, which is how the OCTA-500 graders' strokes measure (pixel fraction
+0.067; real training labels 0.066). It is this harness's label, not the authors', and its row in the
+OCTA-500 table is marked 'kreitnerstroke'.
+
+The numbers of this baseline are not a reproduction of the authors' paper: small networks at native
+resolution instead of an nnU-Net at four times the resolution, other label rasterisation, no removal
+of small components, one fixed split instead of five folds.
+
+## 6. A simulated training set: folder layout and the command
+
+    SET/
+      meta.json
+      images/<id>.png            one en face image per sample; 8-bit or 16-bit grey PNG
+      labels/all/<id>.png        every visible vessel, as pixels               (Giarratano policy)
+      labels/large/<id>.png      large vessels only, as strokes                (OCTA-500 policy)
+      labels/thick/<id>.png      the wider vessels as pixels                   (ROSE-1 thick_gt)
+      labels/thin/<id>.png       centre lines, one pixel wide, of every labelled vessel, the wide
+                                 ones included                                 (ROSE-1 thin_gt)
+
+Labels are PNG files of the size of their image, vessel where the value is above 127. The stems
+`<id>` must be the same under `images/` and under each label folder that exists. A set needs only the
+folders of the tests it is meant for; the others are skipped with a message.
+
+| test | label policy | folders used | the images of the set should show |
+|---|---|---|---|
+| `giarratano` | `all` | `labels/all` | the superficial slab (ILM-IPL) of a 3 mm Optovue scan |
+| `octa500_3m` | `large` | `labels/large` | the maximum projection ILM-OPL |
+| `rose1_svc` | `thick_thin` | union of `labels/thick` and `labels/thin` | the superficial complex |
+| `rose1_dvc` | `thin` | `labels/thin` grown by one pixel | the deep complex; label what a grader would trace |
+
+One folder is one slab: a simulator that renders a superficial and a deep image of the same eye
+writes two sets.
+
+`meta.json`, required keys:
+
+    {
+      "layout": "octa-simset-1",
+      "name": "short name",
+      "pixel_size_um": 9.87,           micrometres per pixel of images and labels (square pixels)
+      "device": "optovue_rtvue_xr",    the instrument whose images the set imitates: optovue_rtvue_xr,
+                                       zeiss_plex_elite, zeiss_cirrus, topcon_triton,
+                                       heidelberg_spectralis or generic
+      "slab": "svc",                   svc, dvc or inner_retina (both complexes projected)
+      "labels": {"all": "how this label was made", "large": "...", "thick": "...", "thin": "..."}
+    }
+
+Pixel size and device are declared there and nowhere else. A set whose pixel size is within 5 % of
+the test set's (9.87 um for all four) is used as it is; otherwise images and labels are resampled to
+the test set's pixel size (images by area averaging, masks thresholded at half cover, centre lines
+thinned again). That path is exercised by `selftest.py` only; a simulator should render at the pixel
+size of the test. Device and slab are compared with the test set's, and a difference is written into
+the run record and the table row as a warning; it is not refused, because training on the wrong slab
+is itself a check that the task asks for. The first 90 % of the sorted identifiers are trained on,
+the last 10 % give the threshold.
+
+The command:
+
+    PY=/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python
+    OMP_NUM_THREADS=2 $PY -I /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/code/evaluate_simulated.py \
+        --set /path/to/SET --tag NAME [--tests giarratano,rose1_svc,rose1_dvc,octa500_3m] \
+        [--nets unet,frnet] [--few-labels] [--check-only]
+
+It checks the folder, trains each network on the simulated images with the label of each test's
+policy, takes the threshold from the simulated validation images, scores the real test images, and
+with `--few-labels` continues the U-Net on k real images for exactly the draws of the stored
+from-scratch runs. It ends with the set printed beside the stored baselines. Records go to
+`eval/runs/sim__NAME__<test>__<net>__s0.json` and `few__<test>__unet__k<k>__d<draw>__NAME.json`;
+`code/report.py` then rebuilds `results.md`. Runs that exist are not repeated. The earlier simulator's
+rows were made by this code path with `--set eval/simsets/kreitner2024 --tag kreitner`.
+
+## 7. Few labels
+
+k real labelled images are drawn from the training part (for Giarratano one "image" is one region of
+0.9 mm, a ninth of the area of the others); three draws for each k; all k up to 20 exist for every set.
+The U-Net is trained on them for 500, 500, 600, 800 and 1,000 steps (k = 1, 2, 5, 10, 20) with windows
+of 64 px, once from scratch (learning rate 2e-3) and once from the weights trained on the simulated
+set with the label policy of the test (3e-4), same steps, same windows, same draws. The threshold comes
+from the k images. The table gives the mean over the three draws and the standard deviation between
+draws, and the difference pre-trained minus scratch on the same draws.
+
+The learning rate for training further was chosen on validation parts, not on test images
+(`code/pilot_finetune.py`, `eval/pilot_finetune.json`; draw 0, pre-trained on the earlier simulator's
+set; Dice on the validation part):
+
+| | not trained further | k = 1: 1e-3 | 3e-4 | 1e-4 | k = 5: 1e-3 | 3e-4 | 1e-4 |
+|---|---|---|---|---|---|---|---|
+| Giarratano (9 validation regions) | 0.823 | 0.715 | 0.787 | 0.817 | 0.816 | 0.830 | 0.832 |
+| OCTA-500 (10 validation eyes) | 0.787 | 0.890 | 0.885 | 0.876 | 0.899 | 0.892 | 0.884 |
+
+The two sets pull apart: one region of Giarratano is 8,281 pixels, and 500 steps go over it a
+thousand times, so the pre-trained network forgets what it knew unless it moves slowly; on OCTA-500
+the pre-trained network has to move far, because the earlier simulator's label is wider than the
+graders' strokes. 3e-4 is the compromise used for every set. Note the first column against the
+others for Giarratano: with one or two labelled regions, training further makes the network of the
+earlier simulator worse than leaving it alone.
+
+How far from converged the from-scratch runs are was measured before the sizes were fixed (U-Net,
+OCTA-500, draw 0, windows of 96 px): one image, 140 / 280 / 560 steps: Dice 0.838 / 0.864 / 0.884; five
+images, 300 / 600 / 1,200 steps: 0.880 / 0.893 / 0.901. Training from scratch is still gaining about a
+point per doubling at the sizes used, and pre-trained weights start near their optimum. A gain from
+pre-training of a point or two at equal steps is therefore partly a saving of training time; only
+gains well above that, or gains that remain at k = 20, speak for better use of labels.
+
+## 8. Time, and what was cut
+
+Time of one run, measured first on an idle machine (`code/bench_speed.py`, two threads): one training
+step of batch 4 x 96 x 96 px takes 0.047 s with the U-Net and 0.15 s with the full-resolution network;
+one 304 x 304 image is predicted in 0.08 and 0.11 s. A first full run (U-Net on all OCTA-500 labels,
+3,000 steps) gave Dice 0.9087 and, at the validation images, 0.891 / 0.896 / 0.905 / 0.911 / 0.910 /
+0.912 after 500 to 3,000 steps. On that basis the plan was: U-Net 1,000 to 2,000 steps on all labels,
+2,000 on a simulated set, 500 to 1,000 with few labels; the same for the full-resolution network
+without the few-label runs; about 1.5 hours of training on the idle machine, 3 hours allowed.
+
+The machine was not idle. Other jobs kept all four cores busy for the whole evening (load average 5 to
+10), and with two threads a step took 0.2 to 0.4 s instead of 0.047 s. From 22:03 the queue ran with
+one thread, which was 2.5 times faster than two under that load (0.13 s against 0.33 s per U-Net step,
+`code/bench_threads.py`); runs before that used two. The times below are therefore times on a crowded
+machine and say little about the cost of the methods; the step counts do.
+
+| kind of run | test set | network or filter | steps | window, px | threads | runs | training or search per run, s (median; range) | scoring per run, s (median) |
+|---|---|---|---|---|---|---|---|---|
+| filter | giarratano | adaptive_threshold | - | - | - | 1 | 1; 1-1 | 0 |
+| filter | giarratano | vesselness | - | - | - | 1 | 7; 7-7 | 0 |
+| filter | octa500_3m | adaptive_threshold | - | - | - | 1 | 13; 13-13 | 2 |
+| filter | octa500_3m | vesselness | - | - | - | 1 | 46; 46-46 | 3 |
+| filter | rose1_dvc | adaptive_threshold | - | - | - | 1 | 117; 117-117 | 0 |
+| filter | rose1_dvc | vesselness | - | - | - | 1 | 169; 169-169 | 1 |
+| filter | rose1_svc | adaptive_threshold | - | - | - | 1 | 19; 19-19 | 0 |
+| filter | rose1_svc | vesselness | - | - | - | 1 | 65; 65-65 | 1 |
+| supervised | giarratano | frnet | 1000 | 88 | 1 | 1 | 283; 283-283 | 1 |
+| supervised | giarratano | unet | 1000 | 88 | 2 | 1 | 185; 185-185 | 0 |
+| supervised | octa500_3m | unet | 2000 | 96 | 1 | 1 | 267; 267-267 | 6 |
+| supervised | rose1_dvc | unet | 1500 | 96 | 1 | 1 | 208; 208-208 | 3 |
+| supervised | rose1_svc | unet | 1500 | 96 | 2 | 1 | 596; 596-596 | 3 |
+| simulated | giarratano | frnet | 2000 | 88 | 1 | 1 | 521; 521-521 | 17 |
+| simulated | giarratano | unet | 2000 | 88 | 1 | 1 | 207; 207-207 | 5 |
+| simulated | octa500_3m | unet | 2000 | 96 | 1 | 2 | 191; 163-220 | 6 |
+| simulated | rose1_dvc | unet | 2000 | 96 | 1 | 1 | 244; 244-244 | 19 |
+| simulated | rose1_svc | unet | 2000 | 96 | 1 | 1 | 238; 238-238 | 6 |
+| few_labels | giarratano | unet | 500 | 64 | 1 | 12 | 31; 21-40 | 0 |
+| few_labels | giarratano | unet | 600 | 64 | 1 | 6 | 36; 28-49 | 0 |
+| few_labels | giarratano | unet | 800 | 64 | 1 | 6 | 47; 33-65 | 1 |
+| few_labels | giarratano | unet | 1000 | 64 | 1 | 6 | 53; 40-70 | 0 |
+| few_labels | octa500_3m | unet | 500 | 64 | 1 | 12 | 27; 21-40 | 7 |
+| few_labels | octa500_3m | unet | 600 | 64 | 1 | 6 | 35; 22-40 | 6 |
+| few_labels | octa500_3m | unet | 800 | 64 | 1 | 6 | 45; 30-58 | 7 |
+| few_labels | octa500_3m | unet | 1000 | 64 | 1 | 6 | 51; 45-68 | 6 |
+| few_labels | rose1_dvc | unet | 500 | 64 | 1 | 12 | 21; 17-30 | 1 |
+| few_labels | rose1_dvc | unet | 600 | 64 | 1 | 6 | 25; 19-30 | 1 |
+| few_labels | rose1_dvc | unet | 800 | 64 | 1 | 6 | 31; 26-37 | 2 |
+| few_labels | rose1_dvc | unet | 1000 | 64 | 1 | 6 | 41; 36-71 | 4 |
+| few_labels | rose1_svc | unet | 500 | 64 | 1 | 12 | 20; 19-33 | 1 |
+| few_labels | rose1_svc | unet | 600 | 64 | 1 | 6 | 29; 22-51 | 1 |
+| few_labels | rose1_svc | unet | 800 | 64 | 1 | 6 | 40; 29-54 | 1 |
+| few_labels | rose1_svc | unet | 1000 | 64 | 1 | 6 | 50; 38-61 | 2 |
+| extra | giarratano | unet | 600 | 64 | 1 | 1 | 23; 23-23 | 0 |
+| extra | rose1_dvc | unet | 1500 | 96 | 2 | 1 | 63; 63-63 | 1 |
+| extra | rose1_dvc | unet | 3000 | 96 | 2 | 1 | 130; 130-130 | 1 |
+| extra | rose1_svc_thick | unet | 1500 | 96 | 1 | 1 | 117; 117-117 | 1 |
+| pilot | giarratano | unet | 500 | 64 | 1 | 3 | 33; 30-35 | 0 |
+| pilot | giarratano | unet | 600 | 64 | 1 | 3 | 40; 38-48 | 0 |
+| pilot | octa500_3m | unet | 140 | 96 | 2 | 1 | 7; 7-7 | 3 |
+| pilot | octa500_3m | unet | 280 | 96 | 2 | 1 | 19; 19-19 | 8 |
+| pilot | octa500_3m | unet | 300 | 96 | 2 | 1 | 72; 72-72 | 9 |
+| pilot | octa500_3m | unet | 500 | 64 | 1 | 3 | 33; 27-33 | 2 |
+| pilot | octa500_3m | unet | 560 | 96 | 2 | 1 | 137; 137-137 | 8 |
+| pilot | octa500_3m | unet | 600 | 64 | 1 | 3 | 44; 36-45 | 2 |
+| pilot | octa500_3m | unet | 600 | 96 | 2 | 1 | 189; 189-189 | 18 |
+| pilot | octa500_3m | unet | 1200 | 96 | 2 | 1 | 336; 336-336 | 10 |
+| pilot | octa500_3m | unet | 3000 | 96 | 2 | 1 | 451; 451-451 | 7 |
+
+Sum over all records in runs/: 170 min.
+
+The queue was stopped and started again four times (new threshold rule and wider filter grids at
+21:40; new order at 22:00; one thread at 22:03; learning rate for training further at 22:50); runs made
+under a superseded rule were moved to `eval/runs_superseded/` and are not in the tables.
+
+What was cut for time:
+
+- The full-resolution network was planned for all labels and for the earlier simulator's set on all
+  four test sets. FRNET-RAN. It was never run with few labels.
+- Training lengths: 1,000 to 2,000 steps on all labels (the first run of 3,000 steps on OCTA-500 was
+  0.002 better: 0.9087 against 0.906), 2,000 steps on a simulated set (not checked
+  for convergence), 500 to 1,000 steps with few labels (from scratch not converged: section 7).
+- Windows of 64 px instead of 96 px in the few-label runs.
+- One training per row for all labels and for simulated sets; three draws, not five or more, with few
+  labels.
+- One fixed split of Giarratano (25 test regions) instead of cross-validation over the scans, which
+  would test all 55.
+- Two classical filters; no optimally oriented flux, Gabor or COSFIRE filter. The parameter search for
+  ROSE-1 deep used 10 training images, not 25.
+- The earlier simulator only as its published images (after the authors' GAN) at native resolution;
+  not its hand-made noise model, not training at four times the resolution.
+- No run on the ROSE-1 image of both complexes, on ROSE-2 or on OCTA-500 6 mm (loaders only); the
+  avascular-zone test on OCTAGON is described, not run (section 10).
+- No test-time augmentation, no ensembles, no post-processing of network outputs.
+
+## 9. How to read the numbers
+
+### 9.1 The human ceiling
+
+Giarratano. The data set's paper gives Cohen's kappa 0.77 between two graders and 0.80 for one grader
+twice (20 regions each). At the label fraction of this set that is a Dice of about 0.86 and 0.88
+(Dice = 1 - (1 - kappa)(1 - p) for equal label fractions p; prior_work_verified.md, correction 8).
+The public files allow one more measurement, made here (`code/giarratano_shared_lines.py`,
+`eval/giarratano_shared_lines.json`): neighbouring regions share a line of pixels and each region was
+labelled on its own, so 34 lines of 91 pixels were labelled twice by the same rater. The rater's two labels
+agree with a Dice of 0.851 (kappa 0.724; 86.3 % of the 3,094 pixels; on the
+17 lines of the test side 0.856). These are border pixels, where a rater sees least, so it
+is a lower bound of the rater's consistency; it lands on the same value as the paper's two graders. A Dice
+above about 0.86 against this label measures agreement with one rater's habits, not accuracy. The
+U-Net trained on the rater's labels reaches 0.899; the tuned vesselness filter, at
+0.868, is already at the ceiling. On this set Dice cannot show that a simulator is
+better than a filter. What can: clDice (filter 0.894, all labels
+0.925), cl-F1@1 (0.936 and
+0.958), the predicted against the labelled fraction, and the few-label curve.
+
+ROSE-1 and OCTA-500. No agreement between graders is published for either; there is no ceiling to
+quote. Two properties of the ROSE-1 label bound what a method can score. It holds 0.082 centre-line
+pixels per pixel where the Giarratano label, same instrument and slab, holds 0.216 (training parts,
+the skeleton of the Giarratano masks): the ROSE-1 graders traced four tenths of the vessel length that
+the Giarratano rater marked. Part of that may lie in the images (the ROSE-1 subjects are older and two
+thirds of them have Alzheimer's disease), but a method that finds every visible capillary loses
+precision by this label. And its capillaries are one pixel wide, which pixel-wise Dice punishes for a
+shift of one pixel: hence a Dice near 0.78 for a network trained on these very labels.
+
+### 9.2 Published values
+
+May be set beside ours: the same test images and label files, but other code and other thresholds,
+and our ROSE-1 scores leave out the icon pixels.
+
+| set and score | published | here |
+|---|---|---|
+| OCTA-500 3 mm, eyes 10451-10500, Dice | U-Net 0.9102 (LSENet 2026, Table 1) and 0.9204 (the data set's paper, Table S4, several projections as input); 0.9115 for a full-resolution network of 0.12 M parameters (Ning 2024) | U-Net 0.906; full-resolution network not run |
+| Giarratano, 25 test regions, Dice | U-Net 0.89; adaptive threshold 0.86; OOF 0.86 (the data set's paper, Table 1; which 25 regions is not published) | U-Net 0.899; full-resolution network 0.904; adaptive threshold 0.840; vesselness 0.868 |
+| ROSE-1 superficial, `gt`, Dice | U-Net 0.7116, OCTA-Net 0.7697 (ROSE paper, Table I); 0.7903 with 68 k parameters (Galdran 2022) | U-Net 0.778; full-resolution network not run |
+| ROSE-1 deep, ROSE-code Dice | U-Net 0.6605, OCTA-Net 0.7074 (ROSE paper, Table II); 0.7082 (Galdran 2022); COSFIRE filter 0.2405 | U-Net 0.465 as planned, 0.639 with twice the steps, 0.674 after pre-training (extra runs); filters 0.208 and 0.234 |
+
+On three of the four our small U-Net is at the published level. On the deep complex the planned run
+is far below it and the two extra runs are near it (section 11, point 3).
+
+Must not be set beside ours:
+
+- Kreitner et al. 2024, Table IV, every row (supervised 0.912 / 0.717 / 0.907; filters 0.807 and
+  0.734 on OCTA-500; synthetic training 0.841 to 0.866, 0.650 to 0.670, 0.842 to 0.845): five folds
+  over all images, an nnU-Net at four times the image resolution, small components removed, filters
+  tuned per fold. That our U-Net on their public images gives 0.846 on Giarratano
+  and 0.671 on ROSE-1 superficial, where they report 0.842 to 0.845 and 0.650 to
+  0.670, is reassuring and no more; on OCTA-500 it gives 0.785, not their 0.841 to
+  0.866 (section 11, point 4).
+- LSENet 2026 on "ROSE-1 SVC" (U-Net 0.8675, best 0.8822) and SAM-OCTA on "ROSE" (0.83 to 0.84): not
+  the `gt` label. A U-Net trained on `thick_gt` alone and scored against it gives Dice 0.866
+  (clDice 0.872) in this code (`runs/extra__sup__rose1_svc_thick__unet.json`), which is where
+  those values lie; the open question of prior_work_verified.md (d, 1) is most likely answered by
+  that: the two groups of ROSE-1 values score against different label files.
+- UniVG's five-label values (OCTA-500 6 mm, 295 test images, its own re-implementations) and Menten's
+  gain of two Dice points from pre-training on ROSE-1 (five random splits, 32 real images, another
+  network): direction only.
+- Results without OCTA labels by adaptation from fundus labels (AdaptDiff and others): other subsets
+  of the images.
+
+### 9.3 What the baselines say, and what a new simulator has to beat
+
+No real label. In this code the earlier simulator's images, with its authors' label cuts, do not beat
+the better of two tuned classical filters in Dice on any of the three sets with mask labels:
+
+| | best filter | earlier simulator, U-Net | all real labels, U-Net |
+|---|---|---|---|
+| Giarratano, Dice / clDice | 0.868 / 0.894 | 0.846 / 0.879 | 0.899 / 0.925 |
+| ROSE-1 superficial, Dice / clDice / cl-F1@3 | 0.723 / 0.622 / 0.783 | 0.671 / 0.589 / 0.838 | 0.778 / 0.660 / 0.824 |
+| OCTA-500 3 mm, Dice / clDice | 0.800 / 0.820 (adaptive threshold); 0.794 / 0.839 (vesselness) | 0.785 / 0.862 | 0.906 / 0.927 |
+
+It is ahead of the filters only where width does not count (clDice on OCTA-500, cl-F1@3 on ROSE-1
+superficial, where it is also ahead of the network trained on all labels). The differences are not
+noise between test images: on Giarratano the filter is better on 23 of the 25 regions, on ROSE-1
+superficial on all 9 images (tables of differences in `results.md`). The pixel fractions say why it
+loses Dice: it marks 0.083 of the OCTA-500 pixels where the graders mark
+0.068 (its wide vessels are wider than their strokes) and
+0.216 of the ROSE-1 pixels against 0.185 (it
+finds capillaries the graders left out).
+
+How much of that is label policy was checked once. With the same 500 images and a label of strokes
+of constant width (section 5, `kreitner2024_strokes`) the OCTA-500 Dice rises from
+0.785 to 0.830 (clDice 0.870, predicted fraction 0.061):
+4.5 of the 12 points to the network trained on all labels were the label, not the images, and with
+the stroke label the earlier simulator's images are above both filters. For a simulator of ours this
+is the cheapest gain there is: export, for the large-vessel policy, centre lines drawn 2.3 pixels
+wide, not lumens.
+
+A new simulator passes the first test on a set when its row is above the best filter and above the
+earlier simulator's rows (on OCTA-500 the stroke-label row) in Dice and in clDice, with a predicted
+fraction near the labelled one. Reaching the earlier simulator alone proves little. The two networks
+agree where both were run, so the U-Net suffices for the comparison.
+
+Few labels (U-Net; mean over three draws; the difference is pre-trained minus scratch on the same
+draws, +- its standard deviation over the draws):
+
+| k | Giarratano, Dice: scratch / pre-trained / difference | OCTA-500, Dice | ROSE-1 superficial, Dice | ROSE-1 deep, cl-F1@3 |
+|---|---|---|---|---|
+| 1 | 0.794 / 0.843 / +0.049 +- 0.034 | 0.872 / 0.886 / +0.014 +- 0.010 | 0.754 / 0.752 / -0.002 +- 0.002 | 0.521 / 0.682 / +0.161 +- 0.163 |
+| 2 | 0.823 / 0.860 / +0.038 +- 0.028 | 0.878 / 0.887 / +0.009 +- 0.009 | 0.758 / 0.756 / -0.002 +- 0.004 | 0.347 / 0.654 / +0.308 +- 0.228 |
+| 5 | 0.854 / 0.876 / +0.022 +- 0.029 | 0.880 / 0.889 / +0.010 +- 0.006 | 0.762 / 0.759 / -0.003 +- 0.002 | 0.456 / 0.695 / +0.239 +- 0.238 |
+| 10 | 0.887 / 0.883 / -0.004 +- 0.007 | 0.889 / 0.893 / +0.004 +- 0.007 | 0.765 / 0.761 / -0.004 +- 0.001 | 0.400 / 0.699 / +0.298 +- 0.229 |
+| 20 | 0.894 / 0.890 / -0.004 +- 0.002 | 0.894 / 0.896 / +0.002 +- 0.004 | 0.769 / 0.763 / -0.006 +- 0.002 | 0.447 / 0.711 / +0.264 +- 0.161 |
+| no real label / all real labels | 0.846 / 0.899 | 0.785 / 0.906 | 0.671 / 0.778 | 0.155 / 0.627 |
+
+Giarratano (capillary level). Pre-training on the earlier simulator's images is worth
++0.049 +- 0.034, +0.038 +- 0.028 and +0.022 +- 0.029 in Dice with 1, 2 and 5 labelled regions
+and nothing from 10 regions on (ten regions are about the area of one 3 mm image). The spread between
+draws is as large as the gain: three draws show the direction, not the size. Two further readings:
+the pre-trained network that has seen no real label (0.846) is as good as the one
+trained further on one region (0.843), so the first label adds nothing; and from
+scratch it takes between two and five regions to reach the label-free network. clDice moves with Dice
+(+0.057 +- 0.049 at k = 1, -0.001 +- 0.002 at k = 20).
+
+OCTA-500 (large vessels). One labelled image from scratch gives 0.872: nine points
+above the earlier simulator without labels and three below all 140 labelled images. Pre-training adds
+about one point up to k = 5 (+0.014 +- 0.010 at k = 1) and nothing at k = 20, and one point is what
+longer training from scratch would add as well (section 7). For this label, in this code, pre-training
+on simulated images has almost no room; what a simulator can show on OCTA-500 is its label-free row.
+
+ROSE-1 superficial. One labelled image from scratch gives 0.754: eight points above
+the earlier simulator without labels and two below all 25 labelled images. Pre-training on the earlier
+simulator's set does not help at any k; it costs a little, and in every draw (-0.002 +- 0.002 at
+k = 1, -0.006 +- 0.002 at k = 20): its label policy, with wider strokes and more capillaries than the
+graders traced, has to be unlearned. The one published gain of this kind (Menten et al. 2022: two Dice
+points on ROSE-1 with 32 real images) is not seen with these images in this code.
+
+ROSE-1 deep. Here the two halves differ widely, and the reason is the from-scratch half. Trained from
+scratch on these sparse centre-line labels for 500 to 1,000 steps, 8 of the 15 runs had not converged:
+they mark 10 to 24 % of the image where the label, grown to strokes, marks 3 %, and score 0.20 to
+0.35; the other seven score 0.52 to 0.65. Started from the earlier simulator's weights every run
+converges (0.682 at k = 1, 0.711 at k = 20; spread between draws 0.01 to
+0.03; ROSE-code Dice 0.59 to 0.65). The difference in the table is therefore a gain in the
+reliability and speed of training on few, sparse labels, earned with images that do not even show
+the deep slab. How much of it would remain against from-scratch runs trained to convergence was not
+measured; with all 25 labels the two are level (0.744 after 3,000 steps from scratch,
+0.752 after 1,500 steps from the pre-trained weights).
+
+Across the three sets with mask labels the picture is the same: one labelled 3 mm image, or ten
+regions of Giarratano, brings a small U-Net within one to three Dice points of all labels, and from
+there on pre-training on the earlier simulator's images adds nothing. Segmentation of en face vessels
+under these label policies is a task with little room for pre-training once a single labelled image
+exists. Room is left below one image (Giarratano, one to five regions), in the label-free rows, and
+where labels are sparse and training is hard (the deep complex).
+
+What a new simulator has to beat in this second test is the pre-trained column of the earlier
+simulator, above all at k = 1, 2 and 5 on Giarratano, and by more than the spread between draws (0.01
+to 0.04 there). Three draws will not resolve a difference of a point or two; with a run of half a
+minute, ten draws on Giarratano are affordable and should be made for the final comparison.
+
+## 10. A later test: the avascular zone on another instrument (OCTAGON)
+
+Not run. How it plugs in: OCTAGON (Topcon Triton; 144 images of 18 healthy subjects, both eyes, 3 mm and
+6 mm, superficial and deep; 320 x 320 px, 9.4 and 18.8 um per pixel; CC BY-NC 4.0, so it stays out of
+the package) has two expert masks of the avascular zone per image. They are stored as 960 x 960
+pictures in two colours (zone and background; a few at 630 or 320 px), so a loader reads the zone
+colour, averages down to 320 px and thresholds at half. The pieces to add: (i) that loader in
+`datasets.py`, with the split by subject (the folders are age range / subject / eye), and a check that
+it reproduces the published agreement of the two experts (Jaccard 0.83 for 3 mm superficial, 0.72 for
+3 mm deep and 6 mm superficial, 0.68 for 6 mm deep); (ii) a label policy `faz` in `simset.py`
+(`labels/faz/<id>.png`, the exact zone of the simulated slab) and a set declared with
+`"device": "topcon_triton"`, `"pixel_size_um": 9.375` or `18.75` and the slab; (iii) a region score in
+`metrics.py` (Dice, Jaccard, relative error of the area; no centre lines), each expert as reference in
+turn; (iv) a network that sees the whole fovea: the present windows of 96 px and receptive fields of
+about 50 px are too small for a zone 60 px across, so the image goes in whole and half-sized, or the
+U-Net gets two more poolings. The comparison rows would be a threshold-and-largest-dark-region filter,
+the network trained on the ROSE-O zone masks of the Optovue images (another device: `load_rose_o_faz`
+is there), and the network trained on OCTAGON itself by leaving subjects out. The ceiling is the
+agreement of the two experts.
+
+## 11. Problems and open points
+
+1. Giarratano cannot be split by subject. The files carry numbers only; the inventory says so, and the
+   statement in the task that it gives the mapping to the 11 participants is mistaken. The split is by
+   scan, reconstructed from shared pixel lines, and contiguous in the numbering (section 2). If the
+   authors can supply the participant of each file the split should be made again.
+2. The machine was crowded (section 8). Nothing failed because of it, but the full-resolution network
+   was run on fewer sets than planned, and every time in the tables is a time under load.
+3. ROSE-1 deep: the planned reference had not converged, and the set is a weak test.
+   (a) With the planned 1,500 steps the U-Net on all labels finds the labelled capillaries (cl-rec@3
+   0.920) and as many again outside the ring (cl-prec@3
+   0.493, cl-F1@3 0.627, ROSE-code Dice
+   0.465). Two runs made afterwards show that this is under-training:
+   3,000 steps from scratch give cl-F1@3 0.744 (ROSE-code Dice
+   0.639), and 1,500 steps starting from the earlier simulator's weights give
+   0.752 (0.674; published networks trained on all labels: 0.66 to
+   0.71). The planned row stays the reference of the tables because it was fixed beforehand; the two
+   later runs are listed under the table as extra runs, and they are the numbers to keep in mind.
+   Eight of the 15 few-label runs from scratch on this set did not converge either (section 9.3).
+   From-scratch runs on this set need at least 3,000 steps.
+   (b) The label marks only the capillaries around the avascular zone, so a method that finds every
+   deep capillary is wrong by it almost everywhere; and inside the labelled zone the three-pixel
+   tolerance is too wide to separate methods: about four fifths of the ring's pixels lie within three
+   pixels of a labelled line, and the network trained on the earlier simulator's images alone, which
+   marks 0.419 of the whole image, scores 0.896
+   in zone against 0.879 for the planned reference. For a simulated deep slab
+   read cl-rec@1 and the predicted fraction in zone beside cl-rec@3. A deep-slab test worth the name
+   needs labels of the whole image.
+   (c) The thresholds of the better runs on this set sit at the upper end of the grid (0.95); a finer
+   grid above 0.9 might add a little.
+4. The earlier simulator's published OCTA-500 value is not reached here with its authors' label cut
+   (0.785 against 0.841 to 0.866); its Giarratano and ROSE-1 values are (section
+   9.2). With strokes of constant width as the label the same images give 0.830; the rest of
+   the distance (network, resolution, post-processing, folds) was not traced.
+5. cl-F1@3 is near 1 for any dense prediction on Giarratano and inside the labelled zone of ROSE-1
+   deep (section 3). cl-F1@1 and clDice are the scores to read there.
+6. With one labelled region of Giarratano the threshold chosen on that region sits at the lower end of
+   the grid (0.05) when the region is a foveal one: the network has learned from one image that most
+   pixels are background, and no threshold corrects that. It is part of what "one label" means and
+   shows in the spread between draws.
+7. One training per row for all-label and simulated-only runs: the spread given is over test images,
+   and a difference between two such rows that is smaller than about 0.01 in Dice (0.03 in cl-F1@3 on
+   the nine deep-complex images) is within what a second training would change (section 4, seeds).
+8. The learning rate for training further is a compromise between two sets that want opposite things
+   (section 7). A simulator whose network already matches the label policy of the test would profit
+   from a lower rate than 3e-4 on OCTA-500 as well; the comparison between simulators is fair, the
+   absolute size of a gain is tied to this choice.
+9. The OCTA-500 copy was not compared with the official files (the research pass compared it with the
+   repository it comes from). The image files have 81 to 167 distinct grey values, so they may have
+   been processed by the repository's authors.
+10. ROSE: numbers measured on it are in the tables and may be published with a citation of Ma et al.
+    2021; pictures that show its images are only in `restricted/_sheets/eval/`; no weights of a
+    network that saw ROSE labels or images were saved (the only saved weights, `eval/weights/`, come
+    from the earlier simulator's images).

@@ -1,0 +1,133 @@
+
+== 1. Lines shifted across their direction (label: three lines, one pixel wide, 80 px long)
+ok   shift 0: Dice: got 1.000000, known answer 1.000000
+ok   shift 0: clDice: got 1.000000, known answer 1.000000
+ok   shift 0: cl-F1@3: got 1.000000, known answer 1.000000
+ok   shift 0: cl-F1@1: got 1.000000, known answer 1.000000
+ok   shift 0: ROSE-code Dice with the line as centre: got 1.000000, known answer 1.000000
+ok   shift 1: Dice: got 0.000000, known answer 0.000000
+ok   shift 1: clDice: got 0.000000, known answer 0.000000
+ok   shift 1: cl-F1@3: got 1.000000, known answer 1.000000
+ok   shift 1: cl-F1@1: got 1.000000, known answer 1.000000
+ok   shift 1: ROSE-code Dice with the line as centre: got 0.666667, known answer 0.666667
+ok   shift 2: Dice: got 0.000000, known answer 0.000000
+ok   shift 2: clDice: got 0.000000, known answer 0.000000
+ok   shift 2: cl-F1@3: got 1.000000, known answer 1.000000
+ok   shift 2: cl-F1@1: got 0.000000, known answer 0.000000
+ok   shift 2: ROSE-code Dice with the line as centre: got 0.000000, known answer 0.000000
+ok   shift 3: Dice: got 0.000000, known answer 0.000000
+ok   shift 3: clDice: got 0.000000, known answer 0.000000
+ok   shift 3: cl-F1@3: got 1.000000, known answer 1.000000
+ok   shift 3: cl-F1@1: got 0.000000, known answer 0.000000
+ok   shift 3: ROSE-code Dice with the line as centre: got 0.000000, known answer 0.000000
+ok   shift 4: Dice: got 0.000000, known answer 0.000000
+ok   shift 4: clDice: got 0.000000, known answer 0.000000
+ok   shift 4: cl-F1@3: got 0.000000, known answer 0.000000
+ok   shift 4: cl-F1@1: got 0.000000, known answer 0.000000
+ok   shift 4: ROSE-code Dice with the line as centre: got 0.000000, known answer 0.000000
+ok   shift 5: Dice: got 0.000000, known answer 0.000000
+ok   shift 5: clDice: got 0.000000, known answer 0.000000
+ok   shift 5: cl-F1@3: got 0.000000, known answer 0.000000
+ok   shift 5: cl-F1@1: got 0.000000, known answer 0.000000
+ok   shift 5: ROSE-code Dice with the line as centre: got 0.000000, known answer 0.000000
+
+== 2. Strokes three pixels wide, shifted (pixel label; the skeleton is the middle row)
+ok   3 px strokes, shift 1: Dice: got 0.666667, known answer 0.666667
+FAIL 3 px strokes, shift 1: clDice: got 0.993631, known answer 1.000000
+ok   3 px strokes, shift 1: cl-F1@3: got 1.000000, known answer 1.000000
+ok   3 px strokes, shift 2: Dice: got 0.333333, known answer 0.333333
+ok   3 px strokes, shift 2: clDice: got 0.000000, known answer 0.000000
+ok   3 px strokes, shift 2: cl-F1@3: got 1.000000, known answer 1.000000
+ok   3 px strokes, shift 3: Dice: got 0.000000, known answer 0.000000
+ok   3 px strokes, shift 3: clDice: got 0.000000, known answer 0.000000
+ok   3 px strokes, shift 3: cl-F1@3: got 1.000000, known answer 1.000000
+FAIL skeleton of three 3 x 80 bars: pixels: got 237.000000, known answer 234.000000
+ok   skeleton of three 3 x 80 bars lies on the middle rows: got 234.000000, known answer 234.000000
+
+== 3. A missing branch (trunk 60 px at row 30, branch 20 px downwards from column 40)
+ok   missing branch: cl-prec@3: got 1.000000, known answer 1.000000
+ok   missing branch: cl-rec@3 = (60 + 3) / 80: got 0.787500, known answer 0.787500
+ok   missing branch: cl-rec@1 = (60 + 1) / 80: got 0.762500, known answer 0.762500
+ok   missing branch: cl-F1@3: got 0.881119, known answer 0.881119
+ok   missing branch: clDice T_prec: got 1.000000, known answer 1.000000
+ok   missing branch: clDice T_sens = 60 / 80: got 0.750000, known answer 0.750000
+ok   missing branch: clDice: got 0.857143, known answer 0.857143
+ok   missing branch: Dice = 2 * 60 / (60 + 80): got 0.857143, known answer 0.857143
+ok   missing branch: ROSE-code Dice = 2*60 / (2*60 + 0 + 20): got 0.857143, known answer 0.857143
+ok   extra branch: cl-rec@3: got 1.000000, known answer 1.000000
+ok   extra branch: cl-prec@3 = 63 / 80: got 0.787500, known answer 0.787500
+ok   extra branch: clDice T_prec = 60 / 80: got 0.750000, known answer 0.750000
+ok   extra branch: clDice T_sens: got 1.000000, known answer 1.000000
+ok   extra branch: ROSE-code Dice = 2*61 / (2*61 + 19 + 0): got 0.865248, known answer 0.865248
+
+== 4. A thickened vessel (label: line of 80 px with a 3 px stroke as mask; prediction 7 px wide)
+ok   thickened: Dice = 2 * 3 / (7 + 3): got 0.600000, known answer 0.600000
+ok   thickened: cl-rec@3: got 1.000000, known answer 1.000000
+ok   thickened: cl-prec@3: got 1.000000, known answer 1.000000
+ok   thickened: clDice T_sens: got 1.000000, known answer 1.000000
+ok   thickened: predicted fraction: got 0.091146, known answer 0.091146
+ok   thickened: labelled fraction: got 0.039062, known answer 0.039062
+ok   thickened: ROSE-code Dice = 2*240 / (2*240 + 320 + 0): got 0.600000, known answer 0.600000
+     skeleton of the 7 x 80 bar: 76 pixels, 74 of them on the middle row (clDice T_prec 1.0000: the skeleton's end pixels leave the 3 px label where it forks, if it does)
+ok   thickened: clDice T_prec (all skeleton pixels on the middle row): got 1.000000, known answer 1.000000
+
+== 5. Empty prediction, empty label
+ok   empty prediction, label not empty: dice: got 0.000000, known answer 0.000000
+ok   empty prediction, label not empty: cldice: got 0.000000, known answer 0.000000
+ok   empty prediction, label not empty: cl_f1: got 0.000000, known answer 0.000000
+ok   empty prediction, label not empty: cl_precision: got 0.000000, known answer 0.000000
+ok   empty prediction, label not empty: cl_recall: got 0.000000, known answer 0.000000
+ok   empty prediction, label not empty: cl_f1_t1: got 0.000000, known answer 0.000000
+ok   empty prediction: predicted fraction: got 0.000000, known answer 0.000000
+ok   prediction not empty, empty label: dice: got 0.000000, known answer 0.000000
+ok   prediction not empty, empty label: cldice: got 0.000000, known answer 0.000000
+ok   prediction not empty, empty label: cl_f1: got 0.000000, known answer 0.000000
+ok   prediction not empty, empty label: cl_precision: got 0.000000, known answer 0.000000
+ok   prediction not empty, empty label: cl_recall: got 0.000000, known answer 0.000000
+ok   both empty: dice: got 1.000000, known answer 1.000000
+ok   both empty: cldice: got 1.000000, known answer 1.000000
+ok   both empty: cl_f1: got 1.000000, known answer 1.000000
+ok   empty prediction: ROSE-code Dice: got 0.000000, known answer 0.000000
+ok   empty prediction with a partial label: zone cl-F1: got 0.000000, known answer 0.000000
+
+== 6. Pixels that do not count (valid mask)
+ok   valid: Dice ignores rows 0-19: got 1.000000, known answer 1.000000
+ok   valid: cl-F1@3 ignores rows 0-19: got 1.000000, known answer 1.000000
+ok   valid: fractions are over valid pixels: got 0.037879, known answer 0.037879
+
+== 7. A label that covers a zone only (square ring of centre lines, 21 x 21 px)
+ok   zone: cl-rec@3: got 1.000000, known answer 1.000000
+FAIL zone: cl-prec@3 over the image = 80 / 165: got 0.484472, known answer 0.484848
+FAIL zone: cl-prec@3 in the zone = 80 / 95: got 0.857143, known answer 0.842105
+ok   zone: share of the image: got 0.110781, known answer 0.110781
+ok   zone: predicted fraction in the zone: got 0.133992, known answer 0.133992
+
+== 8. Precision and recall are not interchanged; scores are per image, not pooled
+ok   extra line: precision 80 / 120: got 0.666667, known answer 0.666667
+ok   extra line: recall 1: got 1.000000, known answer 1.000000
+ok   summarise: mean over images of Dice 1 and 0: got 0.500000, known answer 0.500000
+ok   summarise: standard deviation with n - 1: got 0.707107, known answer 0.707107
+
+== 9. Random vessel drawings: the harness against the independent implementation
+     60 random cases; largest absolute difference per score
+     score                 same skeleton   own thinning
+     dice                  0.00e+00        0.0000
+     cldice                0.00e+00        0.1818
+     cl_tprec              0.00e+00        0.1000
+     cl_tsens              0.00e+00        0.0317
+     cl_precision          0.00e+00        0.0714
+     cl_recall             0.00e+00        0.0805
+     cl_f1                 0.00e+00        0.0460
+     cl_precision_t1       0.00e+00        0.1571
+     cl_recall_t1          0.00e+00        0.0818
+     cl_f1_t1              0.00e+00        0.0591
+     pred_fraction         0.00e+00        0.0000
+     label_fraction        0.00e+00        0.0000
+     dice_rose_tol         0.00e+00        0.0000
+     zone_cl_precision     1.48e-02        0.0714
+     zone_cl_f1            8.23e-03        0.0239
+     zone_fraction         1.30e-02        0.0130
+     zone_pred_fraction    4.07e-03        0.0041
+     (zone_*: the harness takes the hull of the pixel squares, the independent code the hull of the pixel centres; differences there are of that origin and are listed, not failed)
+
+4 FAILED: 3 px strokes, shift 1: clDice; skeleton of three 3 x 80 bars: pixels; zone: cl-prec@3 over the image = 80 / 165; zone: cl-prec@3 in the zone = 80 / 95

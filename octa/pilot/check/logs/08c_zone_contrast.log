@@ -1,0 +1,10 @@
+how much darker the zone is than its ring (sd of the picture): mean | median | smallest | pictures under 0.25 sd | under 0.5 sd
+  REAL rose1_dvc (train, 25)   0.93 | 0.92 | 0.73 | 0 of 25 | 0 of 25
+  growth_export_dvc            1.40 | 1.40 | 1.07 | 0 of 128 | 0 of 128
+  growth_physics_dvc           0.79 | 0.78 | 0.33 | 0 of 128 | 6 of 128
+  mesh_export_dvc              1.19 | 1.19 | 0.97 | 0 of 128 | 0 of 128
+  mesh_physics_dvc             0.87 | 0.87 | 0.47 | 0 of 128 | 2 of 128
+  meshnotwigs_physics_dvc      0.86 | 0.83 | 0.45 | 0 of 128 | 2 of 128
+  units_export_dvc             1.25 | 1.24 | 1.02 | 0 of 128 | 0 of 128
+  units_physics_dvc            0.89 | 0.87 | 0.48 | 0 of 128 | 1 of 128
+mesh_physics_svc with meshnotwigs_physics_svc: {'dice_all_median': 0.8160915803623856, 'dice_all_min': 0.7358782195321532, 'picture_correlation_median': 0.8904188796677257, 'identical_pictures': 0, 'dice_thick_median': 0.9829211441151149}

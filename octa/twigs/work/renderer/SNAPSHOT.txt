@@ -1,0 +1,4 @@
+Frozen copy of octa/round2/judging/render/octa_render.py as it stood at 11:24 UTC on 3 December 2026 (file time 10:44; the final chain of the instrument specification, ported at 10:15, before the calibrated numbers were written into its DEVICES).
+md5 06a3fe0e26666bb6f1bbeaf8b3948aea
+calibration_triton_3mm.json and calibration_angiovue_3mm.json: copies of out/ of the same folder (Triton finished 11:15, AngioVue 10:57); calibrated.py puts their numbers into the devices as work/apply_calibration.py of the renderer does.
+Every picture of the twigs task is rendered with this copy, mode judging, no motion.

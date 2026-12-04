@@ -1,0 +1,506 @@
+[
+ {
+  "tile": "tile_001.png",
+  "p_real": 9,
+  "anatomy": 4,
+  "instrument": 4,
+  "why": "Smooth clean trunks over a capillary bed far too dim to see, so the centre looks empty 1.2 mm wide; no capillary ring; some 20 trunks aim at the centre and stop; two ruler-straight row lines."
+ },
+ {
+  "tile": "tile_002.png",
+  "p_real": 1,
+  "anatomy": 2,
+  "instrument": 2,
+  "why": "Thin clean closed polygons of one line width on black; zone 1.1 mm wide with a polygonal outline; grain only in a disc in its middle."
+ },
+ {
+  "tile": "tile_003.png",
+  "p_real": 6,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Dim crumpled closed polygons with bright dots at the junctions, cells far too wide for a deep plexus; blurred ghost bands of trunks; two faint ruler-straight row lines."
+ },
+ {
+  "tile": "tile_004.png",
+  "p_real": 2,
+  "anatomy": 3,
+  "instrument": 2,
+  "why": "All vessels one brightness, a wool of crossing strands with clipped black holes; clean polygon ring; zone filled with regular streaks."
+ },
+ {
+  "tile": "tile_005.png",
+  "p_real": 5,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Even weave of row noise over the whole field; trunks with regular bead bands; capillaries five to ten times too dim, so no ring and an empty centre."
+ },
+ {
+  "tile": "tile_006.png",
+  "p_real": 4,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Even row noise over the whole field; only smooth sausage-like fragments of capillaries near the rim; centre half empty; no deep mesh."
+ },
+ {
+  "tile": "tile_007.png",
+  "p_real": 3,
+  "anatomy": 3,
+  "instrument": 3,
+  "why": "Bright foam of closed round cells; thick trunks that loop; far too much vessel in the field; small zone with single-pixel dots."
+ },
+ {
+  "tile": "tile_008.png",
+  "p_real": 94,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Dense mesh made of grain beads; capillaries converge in fans on bright spider-like points; soft dark zone without outline; blob grain of an export enlarged twofold."
+ },
+ {
+  "tile": "tile_009.png",
+  "p_real": 3,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Weave of row noise; sparse fragments and small asterisks with straight spokes; no mesh."
+ },
+ {
+  "tile": "tile_010.png",
+  "p_real": 90,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Soft 2 to 4 px grain on vessels and ground, beaded capillaries nearly as bright as the trunks, ladders of capillaries, round zone with ragged ring and soft speckle; trunks taper and branch naturally."
+ },
+ {
+  "tile": "tile_011.png",
+  "p_real": 7,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Capillaries are smooth hair-like strokes of even width that close into cells and cross each other; zone bounded by one continuous wiggly line; clean ground with single-pixel dots, no instrument grain."
+ },
+ {
+  "tile": "tile_012.png",
+  "p_real": 94,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Dense beaded wormy mesh, soft zone, a shadow patch above right of the zone, grain in soft blobs: what a deep slab of this instrument looks like."
+ },
+ {
+  "tile": "tile_013.png",
+  "p_real": 12,
+  "anatomy": 4,
+  "instrument": 5,
+  "why": "Best drawn superficial: smooth trunks over a dense dim bed. But the bed is even closed cells three times dimmer than the trunks, no ring round the zone, trunks end blind, no grain or artifact of an instrument."
+ },
+ {
+  "tile": "tile_014.png",
+  "p_real": 88,
+  "anatomy": 8,
+  "instrument": 8,
+  "why": "Dim curly worm segments with dark fringes in parallel groups, a radiating bundle lower right, large soft dark zone: deep slab of the contrast-enhanced instrument."
+ },
+ {
+  "tile": "tile_015.png",
+  "p_real": 5,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Trunks and a few dim fragments on even row noise; large empty centre without border; trunks stop blind."
+ },
+ {
+  "tile": "tile_016.png",
+  "p_real": 5,
+  "anatomy": 3,
+  "instrument": 3,
+  "why": "Wiry bright closed polygons over blurred grey ghost bands; cells three times too wide for a deep plexus; zone a flat noise pad; one bright ruler-straight row."
+ },
+ {
+  "tile": "tile_017.png",
+  "p_real": 88,
+  "anatomy": 8,
+  "instrument": 8,
+  "why": "Curly worm fragments in spoke groups that converge on points, dark fringes, big soft zone that fades out, clipped blacks."
+ },
+ {
+  "tile": "tile_018.png",
+  "p_real": 2,
+  "anatomy": 3,
+  "instrument": 2,
+  "why": "Foam of closed round cells from one even line; grey banded trunks; clean polygon outline of the zone; streaky zone."
+ },
+ {
+  "tile": "tile_019.png",
+  "p_real": 4,
+  "anatomy": 3,
+  "instrument": 3,
+  "why": "Dim polygons with stars of straight spokes; zone a lighter pad of salt; a bright row across the full width."
+ },
+ {
+  "tile": "tile_020.png",
+  "p_real": 88,
+  "anatomy": 8,
+  "instrument": 8,
+  "why": "Short curved worms in fans, no closed cells, large soft dark zone with grey texture, fringes of sharpening."
+ },
+ {
+  "tile": "tile_021.png",
+  "p_real": 3,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Row noise everywhere; a few stars with straight spokes; no mesh and no zone to be seen."
+ },
+ {
+  "tile": "tile_022.png",
+  "p_real": 4,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Row noise; sparse crackle fragments and bright dots; no mesh."
+ },
+ {
+  "tile": "tile_023.png",
+  "p_real": 3,
+  "anatomy": 3,
+  "instrument": 3,
+  "why": "Crisp wool of crossing strands, all equally bright; scalloped polygon ring drawn as a line; dense single-pixel salt in the zone."
+ },
+ {
+  "tile": "tile_024.png",
+  "p_real": 6,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Dim broken closed polygons; the zone is a flat lighter pad of even noise with a polygonal outline."
+ },
+ {
+  "tile": "tile_025.png",
+  "p_real": 2,
+  "anatomy": 3,
+  "instrument": 2,
+  "why": "Foam of closed cells; grey banded trunks that loop; clean double outline of the zone; zone filled with regular dashes."
+ },
+ {
+  "tile": "tile_026.png",
+  "p_real": 3,
+  "anatomy": 3,
+  "instrument": 3,
+  "why": "Crisp bright tangle of strands; looping trunks; scalloped zone border drawn as one line; salt dots."
+ },
+ {
+  "tile": "tile_027.png",
+  "p_real": 94,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Spoke-like groups of beaded capillaries, soft oval zone that fades into the mesh, uneven brightness over the field, blob grain."
+ },
+ {
+  "tile": "tile_028.png",
+  "p_real": 92,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Tapering trunks with natural forks; capillaries as short thick worms combed in parallel groups and as bright as the trunks; clipped black gaps with dark fringes; elliptical grey zone with ring."
+ },
+ {
+  "tile": "tile_029.png",
+  "p_real": 3,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Looping trunks with strings of pearls along them; capillaries all but absent; even row noise."
+ },
+ {
+  "tile": "tile_030.png",
+  "p_real": 92,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Wide vessel across the top, thin tapering branches, worm-like combed capillaries, small grey zone with ring; fringes and clipped blacks of a contrast-enhanced export."
+ },
+ {
+  "tile": "tile_031.png",
+  "p_real": 94,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Fans of capillaries converging on drainage points, soft zone, thin dark motion lines, grain as beads on the vessels themselves."
+ },
+ {
+  "tile": "tile_032.png",
+  "p_real": 95,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Grain in soft blobs, beaded capillaries, mottled tapering trunks, natural branching, soft dark zone with ragged ring, short streak dashes along rows at the right."
+ },
+ {
+  "tile": "tile_033.png",
+  "p_real": 91,
+  "anatomy": 8,
+  "instrument": 9,
+  "why": "Curly loops in fans, dark annulus round the zone, and a sharp grey ghost of the wide bottom vessel of superficial tile 034: projection as an instrument makes it."
+ },
+ {
+  "tile": "tile_034.png",
+  "p_real": 93,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Small round zone with concentric capillary rings; wide vessel along the bottom whose ghost shows in deep tile 033; tapering trunks; worm capillaries with fringes."
+ },
+ {
+  "tile": "tile_035.png",
+  "p_real": 8,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Trunks loop, cross in an X and lie on the bed like a second layer; capillaries are wispy smooth strokes far dimmer than the trunks; zone edge a single line; no soft grain."
+ },
+ {
+  "tile": "tile_036.png",
+  "p_real": 1,
+  "anatomy": 2,
+  "instrument": 2,
+  "why": "Honeycomb of closed cells with crisp stars of straight spokes; blurred ghost net beneath; zone a noise pad with a clean outline."
+ },
+ {
+  "tile": "tile_037.png",
+  "p_real": 92,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Vertical tapering trunks, combed worm capillaries as bright as the trunks, grey zone with a capillary loop reaching in, clipped blacks and fringes of an enhanced export."
+ },
+ {
+  "tile": "tile_038.png",
+  "p_real": 4,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Thin crumpled closed polygons on a grey ground with blurred ghosts; big polygonal zone; one ruler-straight row line."
+ },
+ {
+  "tile": "tile_039.png",
+  "p_real": 94,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Small round zone with concentric beaded rings and ladders of capillaries, soft blob grain everywhere, saturated trunks that taper, short motion dashes at the right."
+ },
+ {
+  "tile": "tile_040.png",
+  "p_real": 2,
+  "anatomy": 3,
+  "instrument": 2,
+  "why": "Foam of closed cells with black holes; one line width and one brightness; looping trunks; clean outline of the zone."
+ },
+ {
+  "tile": "tile_041.png",
+  "p_real": 4,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Looping trunks with bead bands and dim fragments only, on even row noise; a drawing of trunks, not a scan."
+ },
+ {
+  "tile": "tile_042.png",
+  "p_real": 5,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Crackle of closed polygons of even line width; blurred ghost bands of superficial trunks; straight row lines; flat grey zone."
+ },
+ {
+  "tile": "tile_043.png",
+  "p_real": 2,
+  "anatomy": 2,
+  "instrument": 2,
+  "why": "Honeycomb with stars of straight spokes; round zone pad with a clean outline; ghost bands."
+ },
+ {
+  "tile": "tile_044.png",
+  "p_real": 7,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Looping crossing trunks; hair-like dim capillaries with blotchy gaps; a one-pixel row line of constant brightness across the zone."
+ },
+ {
+  "tile": "tile_045.png",
+  "p_real": 4,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Crumpled bright closed polygons over soft grey ghost trunks; zone with polygonal outline and salt."
+ },
+ {
+  "tile": "tile_046.png",
+  "p_real": 93,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Very dense beaded mesh with parallel runs and fans, small soft dark zone, grey grain between the vessels of the same blob size."
+ },
+ {
+  "tile": "tile_047.png",
+  "p_real": 95,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Thick saturated trunks from above and below that taper and fork naturally, combed beaded capillaries nearly as bright as the trunks, speckled zone with ragged ring, motion streaks at the left."
+ },
+ {
+  "tile": "tile_048.png",
+  "p_real": 5,
+  "anatomy": 3,
+  "instrument": 3,
+  "why": "Sparse dim polygons with stars and ghost bands; the zone is lighter than its surroundings, with salt."
+ },
+ {
+  "tile": "tile_049.png",
+  "p_real": 2,
+  "anatomy": 2,
+  "instrument": 2,
+  "why": "Crumpled even polygons; zone 1.5 mm wide that holds a blurred ghost net; grain only in a central disc."
+ },
+ {
+  "tile": "tile_050.png",
+  "p_real": 5,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Row-noise weave two to three times stronger than in a real scan; fragments only at the rim; no deep mesh."
+ },
+ {
+  "tile": "tile_051.png",
+  "p_real": 3,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Row noise with stars of straight spokes near the rim; empty centre."
+ },
+ {
+  "tile": "tile_052.png",
+  "p_real": 95,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Wavy tapering trunks, dense beaded capillary bed as bright as the trunks, small soft zone with ragged ring, blob grain of an enlarged export, streaks along rows."
+ },
+ {
+  "tile": "tile_053.png",
+  "p_real": 95,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Beaded dense mesh; a dark blot upper right and a bright projection of a vertical trunk lower left that both match superficial tile 063: shadow and projection as an instrument makes them."
+ },
+ {
+  "tile": "tile_054.png",
+  "p_real": 8,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Dim broken mesh whose brightness varies along the lines (good), but closed cells far too wide, blurred ghost trunks and a flat noise pad as zone."
+ },
+ {
+  "tile": "tile_055.png",
+  "p_real": 1,
+  "anatomy": 2,
+  "instrument": 2,
+  "why": "Honeycomb with stars of straight spokes; zone with a clean polygonal outline that holds a blurred ghost net and trunk; a disc of regular dashes in its middle."
+ },
+ {
+  "tile": "tile_056.png",
+  "p_real": 1,
+  "anatomy": 2,
+  "instrument": 2,
+  "why": "Honeycomb with stars; zone with a concentric blurred ghost and a central noise disc; lines of one width and one brightness."
+ },
+ {
+  "tile": "tile_057.png",
+  "p_real": 3,
+  "anatomy": 3,
+  "instrument": 3,
+  "why": "Bright foam of closed cells; doubled clean outline round the zone; single bright dots in the zone; field too full of vessel."
+ },
+ {
+  "tile": "tile_058.png",
+  "p_real": 4,
+  "anatomy": 4,
+  "instrument": 3,
+  "why": "Bright tangle of closed cells, polygon ring, salt in the zone; the amount of grain is about right but it sits as dots between the lines, not on the vessels."
+ },
+ {
+  "tile": "tile_059.png",
+  "p_real": 2,
+  "anatomy": 3,
+  "instrument": 2,
+  "why": "Crumpled polygons from one even thin line; zone with a clean outline and grain only in a disc in its middle."
+ },
+ {
+  "tile": "tile_060.png",
+  "p_real": 88,
+  "anatomy": 8,
+  "instrument": 8,
+  "why": "Worm segments in parallel groups and fans, black clipped gaps, zone a grey textured pad with a soft edge."
+ },
+ {
+  "tile": "tile_061.png",
+  "p_real": 3,
+  "anatomy": 3,
+  "instrument": 3,
+  "why": "Bright foam with thick even lines; looping trunks; zone with a clean polygon outline and salt."
+ },
+ {
+  "tile": "tile_062.png",
+  "p_real": 92,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Wide vessel along the top, thin wavy tapering trunks, worm capillaries, grey textured zone pad with a ring of blobs, a bright line at the bottom edge of the scan."
+ },
+ {
+  "tile": "tile_063.png",
+  "p_real": 96,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Natural branching and tapering, beaded bed, soft speckled zone; a dark blot (floater shadow) upper right that deep tile 053 has at the same place."
+ },
+ {
+  "tile": "tile_064.png",
+  "p_real": 88,
+  "anatomy": 8,
+  "instrument": 8,
+  "why": "Dim curly fragments in fans, big soft dark zone, faint straight ghost of a superficial vessel lower left."
+ },
+ {
+  "tile": "tile_065.png",
+  "p_real": 2,
+  "anatomy": 3,
+  "instrument": 2,
+  "why": "Even grey foam; doubled clean outline with a black moat round the zone; banded trunks; no grain on any vessel."
+ },
+ {
+  "tile": "tile_066.png",
+  "p_real": 4,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Looping trunks that cross, strings of pearls along them, capillaries nearly absent, even row noise."
+ },
+ {
+  "tile": "tile_067.png",
+  "p_real": 90,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "A wide branch across the upper right and a long arching vessel below, radial tapering trunks, worm capillaries with fringes, grey zone with a thin ring."
+ },
+ {
+  "tile": "tile_068.png",
+  "p_real": 2,
+  "anatomy": 3,
+  "instrument": 2,
+  "why": "Soft grey wool of strands in one brightness; banded trunks; streaky zone with a scalloped clean border."
+ },
+ {
+  "tile": "tile_069.png",
+  "p_real": 2,
+  "anatomy": 3,
+  "instrument": 2,
+  "why": "Crumpled closed polygons; big dark zone with a ghost net and a central noise disc."
+ },
+ {
+  "tile": "tile_070.png",
+  "p_real": 4,
+  "anatomy": 3,
+  "instrument": 3,
+  "why": "Radial trunks from all sides that end blind at an empty centre 1.3 mm wide; pearls on the trunks; row noise."
+ },
+ {
+  "tile": "tile_071.png",
+  "p_real": 8,
+  "anatomy": 4,
+  "instrument": 4,
+  "why": "Best drawn deep: thin dim mesh with varying brightness and soft spiders. Still closed polygons three times too wide, and the zone is a pad with single-pixel salt."
+ },
+ {
+  "tile": "tile_072.png",
+  "p_real": 8,
+  "anatomy": 3,
+  "instrument": 5,
+  "why": "Smooth tube trunks that loop back and run in pairs, over a dim mesh of small round closed cells; soft empty zone without ring; too clean."
+ }
+]

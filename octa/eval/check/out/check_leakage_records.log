@@ -1,0 +1,31 @@
+== A. The split tables
+giarratano: train 21, validation 9, test 25; overlaps 0, 0, 0
+rose1_svc: train folder 01-25, validation = train folder 26-30, test folder 01-09 (train and test folders number their own subjects)
+rose1_dvc: train folder 01-25, validation = train folder 26-30, test folder 01-09 (train and test folders number their own subjects)
+rose1_svc_thick: train folder 01-25, validation = train folder 26-30, test folder 01-09 (train and test folders number their own subjects)
+rose1_svc_dvc: train folder 01-25, validation = train folder 26-30, test folder 01-09 (train and test folders number their own subjects)
+octa500_3m: train 140, validation 10, test 50; overlaps 0, 0, 0
+octa500_6m: train 180, validation 20, test 100; overlaps 0, 0, 0
+octa500_3m test identifiers: 10451 to 10500 (50); the task names 10451 to 10500 as the official test eyes
+
+== B. Few-label draws: are the k images taken from the training part only?
+giarratano: 15 draws, 0 with an identifier outside the training part or repeated
+rose1_svc: 15 draws, 0 with an identifier outside the training part or repeated
+rose1_dvc: 15 draws, 0 with an identifier outside the training part or repeated
+octa500_3m: 15 draws, 0 with an identifier outside the training part or repeated
+
+== C. Every run record: what it trained on, selected on and scored on
+records checked: {'filter': 8, 'supervised': 9, 'simulated': 7, 'few_labels': 120, 'other': 20}
+few-label pairs (scratch, pre-trained) on the same images and steps: 60 of 60
+
+== D. Saved weights: does any come from a run that saw real images or labels?
+   kreitner__giarratano__frnet__s0.pt: simulated-only run sim__kreitner__giarratano__frnet__s0.json
+   kreitner__giarratano__unet__s0.pt: simulated-only run sim__kreitner__giarratano__unet__s0.json
+   kreitner__octa500_3m__frnet__s0.pt: simulated-only run sim__kreitner__octa500_3m__frnet__s0.json
+   kreitner__octa500_3m__unet__s0.pt: simulated-only run sim__kreitner__octa500_3m__unet__s0.json
+   kreitner__rose1_dvc__unet__s0.pt: simulated-only run sim__kreitner__rose1_dvc__unet__s0.json
+   kreitner__rose1_svc__unet__s0.pt: simulated-only run sim__kreitner__rose1_svc__unet__s0.json
+   kreitnerstroke__octa500_3m__unet__s0.pt: simulated-only run sim__kreitnerstroke__octa500_3m__unet__s0.json
+   weight files under restricted/: 0
+
+no fault found by this part

@@ -1,0 +1,176 @@
+=== 17:19:30 start (waited 30 s for the load; load 3.82 5.15 4.84): fit_core.py plex_3mm
+plex_3mm b 0.55 eye 9001 cv 0.14: wide grain 0.0573, beading 0.1379, ridges over V 0.5525, ridge width 21.8 um | 28 s
+plex_3mm b 0.55 eye 9001 cv 0.19: wide grain 0.0756, beading 0.1438, ridges over V 0.5384, ridge width 21.8 um | 31 s
+plex_3mm b 0.55 eye 9001 cv 0.24: wide grain 0.0930, beading 0.1490, ridges over V 0.5217, ridge width 21.7 um | 35 s
+plex_3mm b 0.55 eye 9001 cv 0.3: wide grain 0.1203, beading 0.1604, ridges over V 0.5139, ridge width 21.3 um | 38 s
+plex_3mm b 0.55 eye 9001 cv 0.35: wide grain 0.1292, beading 0.1795, ridges over V 0.5128, ridge width 21.0 um | 42 s
+plex_3mm b 0.55 eye 9002 cv 0.14: wide grain 0.0516, beading 0.1398, ridges over V 0.4912, ridge width 21.0 um | 71 s
+plex_3mm b 0.55 eye 9002 cv 0.19: wide grain 0.0714, beading 0.1504, ridges over V 0.4772, ridge width 20.9 um | 75 s
+plex_3mm b 0.55 eye 9002 cv 0.24: wide grain 0.0714, beading 0.1636, ridges over V 0.4707, ridge width 20.8 um | 80 s
+plex_3mm b 0.55 eye 9002 cv 0.3: wide grain 0.0967, beading 0.1756, ridges over V 0.4616, ridge width 20.4 um | 84 s
+plex_3mm b 0.55 eye 9002 cv 0.35: wide grain 0.1110, beading 0.1852, ridges over V 0.4551, ridge width 20.5 um | 88 s
+plex_3mm b 0.55 eye 9003 cv 0.14: wide grain 0.0454, beading 0.1425, ridges over V 0.4559, ridge width 20.7 um | 114 s
+plex_3mm b 0.55 eye 9003 cv 0.19: wide grain 0.0860, beading 0.1538, ridges over V 0.4419, ridge width 20.5 um | 116 s
+plex_3mm b 0.55 eye 9003 cv 0.24: wide grain nan, beading 0.1606, ridges over V 0.4310, ridge width 20.3 um | 119 s
+plex_3mm b 0.55 eye 9003 cv 0.3: wide grain nan, beading 0.1735, ridges over V 0.4164, ridge width 20.1 um | 123 s
+plex_3mm b 0.55 eye 9003 cv 0.35: wide grain nan, beading 0.1842, ridges over V 0.4112, ridge width 20.0 um | 127 s
+plex_3mm b 0.44 eye 9001 cv 0.14: wide grain 0.0584, beading 0.1321, ridges over V 0.5878, ridge width 22.5 um | 154 s
+plex_3mm b 0.44 eye 9001 cv 0.19: wide grain 0.0759, beading 0.1427, ridges over V 0.5728, ridge width 22.3 um | 158 s
+plex_3mm b 0.44 eye 9001 cv 0.24: wide grain 0.0942, beading 0.1457, ridges over V 0.5567, ridge width 22.1 um | 162 s
+plex_3mm b 0.44 eye 9001 cv 0.3: wide grain 0.1206, beading 0.1589, ridges over V 0.5430, ridge width 21.8 um | 166 s
+plex_3mm b 0.44 eye 9001 cv 0.35: wide grain 0.1332, beading 0.1732, ridges over V 0.5431, ridge width 21.5 um | 169 s
+plex_3mm b 0.44 eye 9002 cv 0.14: wide grain 0.0407, beading 0.1338, ridges over V 0.5225, ridge width 21.5 um | 192 s
+plex_3mm b 0.44 eye 9002 cv 0.19: wide grain 0.0580, beading 0.1474, ridges over V 0.5074, ridge width 21.4 um | 196 s
+plex_3mm b 0.44 eye 9002 cv 0.24: wide grain 0.0816, beading 0.1595, ridges over V 0.5003, ridge width 21.2 um | 198 s
+plex_3mm b 0.44 eye 9002 cv 0.3: wide grain 0.0990, beading 0.1698, ridges over V 0.4944, ridge width 21.0 um | 201 s
+plex_3mm b 0.44 eye 9002 cv 0.35: wide grain 0.1133, beading 0.1853, ridges over V 0.4854, ridge width 20.9 um | 204 s
+plex_3mm b 0.44 eye 9003 cv 0.14: wide grain 0.0461, beading 0.1335, ridges over V 0.4928, ridge width 21.2 um | 224 s
+plex_3mm b 0.44 eye 9003 cv 0.19: wide grain 0.0750, beading 0.1453, ridges over V 0.4810, ridge width 21.1 um | 227 s
+plex_3mm b 0.44 eye 9003 cv 0.24: wide grain nan, beading 0.1524, ridges over V 0.4646, ridge width 20.9 um | 229 s
+plex_3mm b 0.44 eye 9003 cv 0.3: wide grain nan, beading 0.1726, ridges over V 0.4505, ridge width 20.6 um | 232 s
+plex_3mm b 0.44 eye 9003 cv 0.35: wide grain nan, beading 0.1848, ridges over V 0.4417, ridge width 20.5 um | 235 s
+plex_3mm b 0.34 eye 9001 cv 0.14: wide grain 0.0612, beading 0.1204, ridges over V 0.6219, ridge width 23.1 um | 259 s
+plex_3mm b 0.34 eye 9001 cv 0.19: wide grain 0.0786, beading 0.1311, ridges over V 0.6036, ridge width 23.0 um | 262 s
+plex_3mm b 0.34 eye 9001 cv 0.24: wide grain 0.0987, beading 0.1334, ridges over V 0.5888, ridge width 22.8 um | 266 s
+plex_3mm b 0.34 eye 9001 cv 0.3: wide grain 0.1226, beading 0.1565, ridges over V 0.5769, ridge width 22.3 um | 270 s
+plex_3mm b 0.34 eye 9001 cv 0.35: wide grain 0.1214, beading 0.1686, ridges over V 0.5730, ridge width 22.2 um | 274 s
+plex_3mm b 0.34 eye 9002 cv 0.14: wide grain 0.0466, beading 0.1255, ridges over V 0.5619, ridge width 22.1 um | 306 s
+plex_3mm b 0.34 eye 9002 cv 0.19: wide grain 0.0651, beading 0.1419, ridges over V 0.5437, ridge width 21.9 um | 310 s
+plex_3mm b 0.34 eye 9002 cv 0.24: wide grain 0.0935, beading 0.1513, ridges over V 0.5321, ridge width 21.8 um | 314 s
+plex_3mm b 0.34 eye 9002 cv 0.3: wide grain 0.1022, beading 0.1638, ridges over V 0.5293, ridge width 21.7 um | 317 s
+plex_3mm b 0.34 eye 9002 cv 0.35: wide grain 0.1160, beading 0.1814, ridges over V 0.5199, ridge width 21.4 um | 321 s
+plex_3mm b 0.34 eye 9003 cv 0.14: wide grain 0.0467, beading 0.1274, ridges over V 0.5303, ridge width 21.9 um | 347 s
+plex_3mm b 0.34 eye 9003 cv 0.19: wide grain 0.0626, beading 0.1398, ridges over V 0.5196, ridge width 21.7 um | 349 s
+plex_3mm b 0.34 eye 9003 cv 0.24: wide grain 0.0747, beading 0.1524, ridges over V 0.4976, ridge width 21.5 um | 353 s
+plex_3mm b 0.34 eye 9003 cv 0.3: wide grain 0.0858, beading 0.1717, ridges over V 0.4958, ridge width 21.3 um | 355 s
+plex_3mm b 0.34 eye 9003 cv 0.35: wide grain 0.0939, beading 0.1819, ridges over V 0.4766, ridge width 21.0 um | 358 s
+plex_3mm b 0.26 eye 9001 cv 0.14: wide grain 0.0630, beading 0.1102, ridges over V 0.6605, ridge width 23.8 um | 384 s
+plex_3mm b 0.26 eye 9001 cv 0.19: wide grain 0.0806, beading 0.1222, ridges over V 0.6474, ridge width 23.7 um | 388 s
+plex_3mm b 0.26 eye 9001 cv 0.24: wide grain 0.1011, beading 0.1368, ridges over V 0.6189, ridge width 23.3 um | 393 s
+plex_3mm b 0.26 eye 9001 cv 0.3: wide grain 0.1198, beading 0.1511, ridges over V 0.6119, ridge width 22.9 um | 397 s
+plex_3mm b 0.26 eye 9001 cv 0.35: wide grain 0.1405, beading 0.1656, ridges over V 0.6088, ridge width 22.6 um | 402 s
+plex_3mm b 0.26 eye 9002 cv 0.14: wide grain 0.0417, beading 0.1172, ridges over V 0.5934, ridge width 22.6 um | 437 s
+plex_3mm b 0.26 eye 9002 cv 0.19: wide grain 0.0664, beading 0.1337, ridges over V 0.5812, ridge width 22.6 um | 440 s
+plex_3mm b 0.26 eye 9002 cv 0.24: wide grain 0.0953, beading 0.1490, ridges over V 0.5721, ridge width 22.3 um | 443 s
+plex_3mm b 0.26 eye 9002 cv 0.3: wide grain 0.1059, beading 0.1652, ridges over V 0.5583, ridge width 22.1 um | 446 s
+plex_3mm b 0.26 eye 9002 cv 0.35: wide grain 0.1198, beading 0.1764, ridges over V 0.5423, ridge width 21.7 um | 449 s
+plex_3mm b 0.26 eye 9003 cv 0.14: wide grain 0.0478, beading 0.1217, ridges over V 0.5759, ridge width 22.5 um | 468 s
+plex_3mm b 0.26 eye 9003 cv 0.19: wide grain 0.0628, beading 0.1322, ridges over V 0.5583, ridge width 22.3 um | 471 s
+plex_3mm b 0.26 eye 9003 cv 0.24: wide grain 0.0773, beading 0.1523, ridges over V 0.5418, ridge width 22.0 um | 474 s
+plex_3mm b 0.26 eye 9003 cv 0.3: wide grain 0.0886, beading 0.1681, ridges over V 0.5258, ridge width 21.9 um | 477 s
+plex_3mm b 0.26 eye 9003 cv 0.35: wide grain 0.0985, beading 0.1762, ridges over V 0.5238, ridge width 21.7 um | 480 s
+plex_3mm: real wide_grain_cv 0.0757 (SD 0.0143), ridge_beading_cv 0.1710 (SD 0.0085), ridge_brightness_rel 0.5140 (SD 0.0379)
+  b 0.26 cv 0.14: grain 0.0472 (12) beading 0.1172 ridges 0.5934 width 22.6 | cost 47.90
+  b 0.26 cv 0.19: grain 0.0732 (12) beading 0.1322 ridges 0.5812 width 22.6 | cost 23.80
+  b 0.26 cv 0.24: grain 0.0932 (10) beading 0.1490 ridges 0.5721 width 22.3 | cost 10.47
+  b 0.26 cv 0.30: grain 0.1040 (10) beading 0.1652 ridges 0.5583 width 22.1 | cost 5.77
+  b 0.26 cv 0.35: grain 0.1179 (10) beading 0.1762 ridges 0.5423 width 21.7 | cost 9.63
+  b 0.34 cv 0.14: grain 0.0472 (12) beading 0.1255 ridges 0.5619 width 22.1 | cost 33.79
+  b 0.34 cv 0.19: grain 0.0732 (12) beading 0.1398 ridges 0.5437 width 21.9 | cost 13.96
+  b 0.34 cv 0.24: grain 0.0932 (10) beading 0.1513 ridges 0.5321 width 21.8 | cost 7.03
+  b 0.34 cv 0.30: grain 0.1040 (10) beading 0.1638 ridges 0.5293 width 21.7 | cost 4.80
+  b 0.34 cv 0.35: grain 0.1179 (10) beading 0.1814 ridges 0.5199 width 21.4 | cost 10.22
+  b 0.44 cv 0.14: grain 0.0472 (12) beading 0.1335 ridges 0.5225 width 21.5 | cost 23.24
+  b 0.44 cv 0.19: grain 0.0732 (12) beading 0.1453 ridges 0.5074 width 21.4 | cost 9.08
+  b 0.44 cv 0.24: grain 0.0932 (10) beading 0.1524 ridges 0.5003 width 21.2 | cost 6.35
+  b 0.44 cv 0.30: grain 0.1040 (10) beading 0.1698 ridges 0.4944 width 21.0 | cost 4.22
+  b 0.44 cv 0.35: grain 0.1179 (10) beading 0.1848 ridges 0.4854 width 20.9 | cost 11.88
+  b 0.55 cv 0.14: grain 0.0472 (12) beading 0.1398 ridges 0.4912 width 21.0 | cost 17.57
+  b 0.55 cv 0.19: grain 0.0732 (12) beading 0.1504 ridges 0.4772 width 20.9 | cost 6.77
+  b 0.55 cv 0.24: grain 0.0932 (10) beading 0.1606 ridges 0.4707 width 20.8 | cost 4.29
+  b 0.55 cv 0.30: grain 0.1040 (10) beading 0.1735 ridges 0.4616 width 20.4 | cost 5.93
+  b 0.55 cv 0.35: grain 0.1179 (10) beading 0.1842 ridges 0.4551 width 20.5 | cost 13.50
+plex_3mm: chosen {'overlap_b': 0.44, 'speckle_cv': 0.3, 'cost': 4.218137026206761}, 480 s, peak 704 MB
+=== 17:27:31 end, exit code 0
+=== 17:44:21 start (waited 120 s for the load; load 5.74 5.98 5.80): fit_core.py plex_3mm pairs=1 b=0.55,0.44 cv=0.24,0.30,0.35,0.41
+plex_3mm pairs 1 b 0.55 eye 9001 cv 0.24: wide grain 0.0771, beading 0.1465, ridges over V 0.5340, ridge width 21.8 um | 41 s
+plex_3mm pairs 1 b 0.55 eye 9001 cv 0.3: wide grain 0.0956, beading 0.1514, ridges over V 0.5174, ridge width 21.3 um | 47 s
+plex_3mm pairs 1 b 0.55 eye 9001 cv 0.35: wide grain 0.1193, beading 0.1645, ridges over V 0.5191, ridge width 21.0 um | 53 s
+plex_3mm pairs 1 b 0.55 eye 9001 cv 0.41: wide grain 0.1306, beading 0.1759, ridges over V 0.5094, ridge width 20.8 um | 59 s
+plex_3mm pairs 1 b 0.55 eye 9002 cv 0.24: wide grain 0.0640, beading 0.1589, ridges over V 0.4723, ridge width 20.9 um | 98 s
+plex_3mm pairs 1 b 0.55 eye 9002 cv 0.3: wide grain 0.0828, beading 0.1712, ridges over V 0.4693, ridge width 20.5 um | 102 s
+plex_3mm pairs 1 b 0.55 eye 9002 cv 0.35: wide grain 0.0951, beading 0.1773, ridges over V 0.4638, ridge width 20.5 um | 107 s
+plex_3mm pairs 1 b 0.55 eye 9002 cv 0.41: wide grain 0.1109, beading 0.1904, ridges over V 0.4576, ridge width 20.4 um | 111 s
+plex_3mm pairs 1 b 0.55 eye 9003 cv 0.24: wide grain 0.0902, beading 0.1532, ridges over V 0.4377, ridge width 20.4 um | 150 s
+plex_3mm pairs 1 b 0.55 eye 9003 cv 0.3: wide grain nan, beading 0.1679, ridges over V 0.4255, ridge width 20.2 um | 155 s
+plex_3mm pairs 1 b 0.55 eye 9003 cv 0.35: wide grain nan, beading 0.1764, ridges over V 0.4143, ridge width 19.9 um | 160 s
+plex_3mm pairs 1 b 0.55 eye 9003 cv 0.41: wide grain nan, beading 0.1848, ridges over V 0.4223, ridge width 20.0 um | 164 s
+plex_3mm pairs 1 b 0.44 eye 9001 cv 0.24: wide grain 0.0783, beading 0.1424, ridges over V 0.5621, ridge width 22.2 um | 204 s
+plex_3mm pairs 1 b 0.44 eye 9001 cv 0.3: wide grain 0.0980, beading 0.1478, ridges over V 0.5519, ridge width 22.0 um | 209 s
+plex_3mm pairs 1 b 0.44 eye 9001 cv 0.35: wide grain 0.1187, beading 0.1602, ridges over V 0.5451, ridge width 21.8 um | 214 s
+plex_3mm pairs 1 b 0.44 eye 9001 cv 0.41: wide grain 0.1327, beading 0.1754, ridges over V 0.5373, ridge width 21.3 um | 219 s
+plex_3mm pairs 1 b 0.44 eye 9002 cv 0.24: wide grain 0.0605, beading 0.1509, ridges over V 0.5021, ridge width 21.4 um | 251 s
+plex_3mm pairs 1 b 0.44 eye 9002 cv 0.3: wide grain 0.0844, beading 0.1689, ridges over V 0.5007, ridge width 21.2 um | 254 s
+plex_3mm pairs 1 b 0.44 eye 9002 cv 0.35: wide grain 0.0979, beading 0.1698, ridges over V 0.4945, ridge width 21.0 um | 258 s
+plex_3mm pairs 1 b 0.44 eye 9002 cv 0.41: wide grain 0.1128, beading 0.1870, ridges over V 0.4808, ridge width 20.8 um | 263 s
+plex_3mm pairs 1 b 0.44 eye 9003 cv 0.24: wide grain 0.0616, beading 0.1509, ridges over V 0.4741, ridge width 21.0 um | 293 s
+plex_3mm pairs 1 b 0.44 eye 9003 cv 0.3: wide grain nan, beading 0.1630, ridges over V 0.4654, ridge width 20.6 um | 297 s
+plex_3mm pairs 1 b 0.44 eye 9003 cv 0.35: wide grain nan, beading 0.1782, ridges over V 0.4516, ridge width 20.5 um | 300 s
+plex_3mm pairs 1 b 0.44 eye 9003 cv 0.41: wide grain nan, beading 0.1870, ridges over V 0.4385, ridge width 20.4 um | 303 s
+plex_3mm: real wide_grain_cv 0.0757 (SD 0.0143), ridge_beading_cv 0.1710 (SD 0.0085), ridge_brightness_rel 0.5140 (SD 0.0379)
+  pairs 1 b 0.44 cv 0.24: grain 0.0705 (6) beading 0.1509 ridges 0.5021 width 21.4 | cost 5.73
+  pairs 1 b 0.44 cv 0.30: grain 0.0900 (4) beading 0.1630 ridges 0.5007 width 21.2 | cost 2.00
+  pairs 1 b 0.44 cv 0.35: grain 0.1083 (4) beading 0.1698 ridges 0.4945 width 21.0 | cost 5.47
+  pairs 1 b 0.44 cv 0.41: grain 0.1217 (4) beading 0.1870 ridges 0.4808 width 20.8 | cost 14.65
+  pairs 1 b 0.55 cv 0.24: grain 0.0705 (6) beading 0.1532 ridges 0.4723 width 20.9 | cost 5.65
+  pairs 1 b 0.55 cv 0.30: grain 0.0900 (4) beading 0.1679 ridges 0.4693 width 20.5 | cost 2.52
+  pairs 1 b 0.55 cv 0.35: grain 0.1083 (4) beading 0.1764 ridges 0.4638 width 20.5 | cost 7.35
+  pairs 1 b 0.55 cv 0.41: grain 0.1217 (4) beading 0.1848 ridges 0.4576 width 20.4 | cost 15.21
+  pairs 3 b 0.26 cv 0.14: grain 0.0472 (12) beading 0.1172 ridges 0.5934 width 22.6 | cost 47.90
+  pairs 3 b 0.26 cv 0.19: grain 0.0732 (12) beading 0.1322 ridges 0.5812 width 22.6 | cost 23.80
+  pairs 3 b 0.26 cv 0.24: grain 0.0932 (10) beading 0.1490 ridges 0.5721 width 22.3 | cost 10.47
+  pairs 3 b 0.26 cv 0.30: grain 0.1040 (10) beading 0.1652 ridges 0.5583 width 22.1 | cost 5.77
+  pairs 3 b 0.26 cv 0.35: grain 0.1179 (10) beading 0.1762 ridges 0.5423 width 21.7 | cost 9.63
+  pairs 3 b 0.34 cv 0.14: grain 0.0472 (12) beading 0.1255 ridges 0.5619 width 22.1 | cost 33.79
+  pairs 3 b 0.34 cv 0.19: grain 0.0732 (12) beading 0.1398 ridges 0.5437 width 21.9 | cost 13.96
+  pairs 3 b 0.34 cv 0.24: grain 0.0932 (10) beading 0.1513 ridges 0.5321 width 21.8 | cost 7.03
+  pairs 3 b 0.34 cv 0.30: grain 0.1040 (10) beading 0.1638 ridges 0.5293 width 21.7 | cost 4.80
+  pairs 3 b 0.34 cv 0.35: grain 0.1179 (10) beading 0.1814 ridges 0.5199 width 21.4 | cost 10.22
+  pairs 3 b 0.44 cv 0.14: grain 0.0472 (12) beading 0.1335 ridges 0.5225 width 21.5 | cost 23.24
+  pairs 3 b 0.44 cv 0.19: grain 0.0732 (12) beading 0.1453 ridges 0.5074 width 21.4 | cost 9.08
+  pairs 3 b 0.44 cv 0.24: grain 0.0932 (10) beading 0.1524 ridges 0.5003 width 21.2 | cost 6.35
+  pairs 3 b 0.44 cv 0.30: grain 0.1040 (10) beading 0.1698 ridges 0.4944 width 21.0 | cost 4.22
+  pairs 3 b 0.44 cv 0.35: grain 0.1179 (10) beading 0.1848 ridges 0.4854 width 20.9 | cost 11.88
+  pairs 3 b 0.55 cv 0.14: grain 0.0472 (12) beading 0.1398 ridges 0.4912 width 21.0 | cost 17.57
+  pairs 3 b 0.55 cv 0.19: grain 0.0732 (12) beading 0.1504 ridges 0.4772 width 20.9 | cost 6.77
+  pairs 3 b 0.55 cv 0.24: grain 0.0932 (10) beading 0.1606 ridges 0.4707 width 20.8 | cost 4.29
+  pairs 3 b 0.55 cv 0.30: grain 0.1040 (10) beading 0.1735 ridges 0.4616 width 20.4 | cost 5.93
+  pairs 3 b 0.55 cv 0.35: grain 0.1179 (10) beading 0.1842 ridges 0.4551 width 20.5 | cost 13.50
+plex_3mm: chosen {'overlap_b': 0.44, 'speckle_cv': 0.3, 'speckle_pairs': 1, 'cost': 1.996672222237719}, 303 s, peak 690 MB
+=== 17:49:26 end, exit code 0
+=== 17:50:55 start (waited 60 s for the load; load 4.19 5.88 5.97): fit_core.py plex_3mm pairs=1 b=0.34 cv=0.30
+plex_3mm pairs 1 b 0.34 eye 9001 cv 0.3: wide grain 0.1014, beading 0.1480, ridges over V 0.5846, ridge width 22.5 um | 24 s
+plex_3mm pairs 1 b 0.34 eye 9002 cv 0.3: wide grain 0.0860, beading 0.1570, ridges over V 0.5330, ridge width 21.9 um | 46 s
+plex_3mm pairs 1 b 0.34 eye 9003 cv 0.3: wide grain 0.0753, beading 0.1608, ridges over V 0.5003, ridge width 21.3 um | 72 s
+plex_3mm: real wide_grain_cv 0.0757 (SD 0.0143), ridge_beading_cv 0.1710 (SD 0.0085), ridge_brightness_rel 0.5140 (SD 0.0379)
+  pairs 1 b 0.34 cv 0.30: grain 0.0860 (7) beading 0.1570 ridges 0.5330 width 21.9 | cost 3.43
+  pairs 1 b 0.44 cv 0.24: grain 0.0705 (6) beading 0.1509 ridges 0.5021 width 21.4 | cost 5.73
+  pairs 1 b 0.44 cv 0.30: grain 0.0860 (7) beading 0.1630 ridges 0.5007 width 21.2 | cost 1.52
+  pairs 1 b 0.44 cv 0.35: grain 0.1083 (4) beading 0.1698 ridges 0.4945 width 21.0 | cost 5.47
+  pairs 1 b 0.44 cv 0.41: grain 0.1217 (4) beading 0.1870 ridges 0.4808 width 20.8 | cost 14.65
+  pairs 1 b 0.55 cv 0.24: grain 0.0705 (6) beading 0.1532 ridges 0.4723 width 20.9 | cost 5.65
+  pairs 1 b 0.55 cv 0.30: grain 0.0860 (7) beading 0.1679 ridges 0.4693 width 20.5 | cost 2.04
+  pairs 1 b 0.55 cv 0.35: grain 0.1083 (4) beading 0.1764 ridges 0.4638 width 20.5 | cost 7.35
+  pairs 1 b 0.55 cv 0.41: grain 0.1217 (4) beading 0.1848 ridges 0.4576 width 20.4 | cost 15.21
+  pairs 3 b 0.26 cv 0.14: grain 0.0472 (12) beading 0.1172 ridges 0.5934 width 22.6 | cost 47.90
+  pairs 3 b 0.26 cv 0.19: grain 0.0732 (12) beading 0.1322 ridges 0.5812 width 22.6 | cost 23.80
+  pairs 3 b 0.26 cv 0.24: grain 0.0932 (10) beading 0.1490 ridges 0.5721 width 22.3 | cost 10.47
+  pairs 3 b 0.26 cv 0.30: grain 0.1040 (10) beading 0.1652 ridges 0.5583 width 22.1 | cost 5.77
+  pairs 3 b 0.26 cv 0.35: grain 0.1179 (10) beading 0.1762 ridges 0.5423 width 21.7 | cost 9.63
+  pairs 3 b 0.34 cv 0.14: grain 0.0472 (12) beading 0.1255 ridges 0.5619 width 22.1 | cost 33.79
+  pairs 3 b 0.34 cv 0.19: grain 0.0732 (12) beading 0.1398 ridges 0.5437 width 21.9 | cost 13.96
+  pairs 3 b 0.34 cv 0.24: grain 0.0932 (10) beading 0.1513 ridges 0.5321 width 21.8 | cost 7.03
+  pairs 3 b 0.34 cv 0.30: grain 0.1040 (10) beading 0.1638 ridges 0.5293 width 21.7 | cost 4.80
+  pairs 3 b 0.34 cv 0.35: grain 0.1179 (10) beading 0.1814 ridges 0.5199 width 21.4 | cost 10.22
+  pairs 3 b 0.44 cv 0.14: grain 0.0472 (12) beading 0.1335 ridges 0.5225 width 21.5 | cost 23.24
+  pairs 3 b 0.44 cv 0.19: grain 0.0732 (12) beading 0.1453 ridges 0.5074 width 21.4 | cost 9.08
+  pairs 3 b 0.44 cv 0.24: grain 0.0932 (10) beading 0.1524 ridges 0.5003 width 21.2 | cost 6.35
+  pairs 3 b 0.44 cv 0.30: grain 0.1040 (10) beading 0.1698 ridges 0.4944 width 21.0 | cost 4.22
+  pairs 3 b 0.44 cv 0.35: grain 0.1179 (10) beading 0.1848 ridges 0.4854 width 20.9 | cost 11.88
+  pairs 3 b 0.55 cv 0.14: grain 0.0472 (12) beading 0.1398 ridges 0.4912 width 21.0 | cost 17.57
+  pairs 3 b 0.55 cv 0.19: grain 0.0732 (12) beading 0.1504 ridges 0.4772 width 20.9 | cost 6.77
+  pairs 3 b 0.55 cv 0.24: grain 0.0932 (10) beading 0.1606 ridges 0.4707 width 20.8 | cost 4.29
+  pairs 3 b 0.55 cv 0.30: grain 0.1040 (10) beading 0.1735 ridges 0.4616 width 20.4 | cost 5.93
+  pairs 3 b 0.55 cv 0.35: grain 0.1179 (10) beading 0.1842 ridges 0.4551 width 20.5 | cost 13.50
+plex_3mm: chosen {'overlap_b': 0.44, 'speckle_cv': 0.3, 'speckle_pairs': 1, 'cost': 1.5176861662510914}, 72 s, peak 627 MB
+=== 17:52:08 end, exit code 0

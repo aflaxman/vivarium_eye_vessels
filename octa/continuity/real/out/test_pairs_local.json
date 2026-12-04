@@ -1,0 +1,124 @@
+[
+ {
+  "test": "local: the same tissue twice, stretches missing as wholes",
+  "measured": 0.0,
+  "expected": 0.0,
+  "tolerance": 0.02,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "local: the same tissue twice, missing after the best move",
+  "measured": 0.0,
+  "expected": 0.0,
+  "tolerance": 0.01,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "local: the same tissue twice, unmatched share of the long stretches",
+  "measured": 0.01873661670235546,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "local: another tissue (B moved by 150 um): stretches missing as wholes as B lies",
+  "measured": 0.7554655870445344,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "local: another tissue: missing after the best of 25 places",
+  "measured": 0.4631578947368421,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "local: B displaced by 22 um, stretches missing as wholes as B lies",
+  "measured": 0.31370449678800855,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "local: B displaced by 22 um, a large part of the stretches is missing as B lies",
+  "measured": 1.0,
+  "expected": 1.0,
+  "tolerance": 0.0,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "local: B displaced by 22 um, missing after the best move",
+  "measured": 0.0,
+  "expected": 0.0,
+  "tolerance": 0.02,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "local: B displaced by 22 um, the stretches that were missing are found displaced",
+  "measured": 0.31370449678800855,
+  "expected": 0.31370449678800855,
+  "tolerance": 0.02,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "local: a quarter of the segments missing and B displaced by 22 um, missing as B lies",
+  "measured": 0.5042826552462527,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "local: a quarter of the segments missing and B displaced: missing after the best move (lower than what is built in: the best of 25 places finds some of them by chance)",
+  "measured": 0.15738758029978586,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "local: the same, chance (another tissue, best of 25 places)",
+  "measured": 0.5554655870445344,
+  "note": true,
+  "unit": ""
+ },
+ {
+  "test": "local: a quarter of the segments missing and B displaced: absent = missing after the best move over its chance value (built in: the share of the length of the segments of 80 um and more that is lost)",
+  "measured": 0.2833435301315387,
+  "expected": 0.2598965917158139,
+  "tolerance": 0.08,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "local: the same tissue twice: absent",
+  "measured": 0.0,
+  "expected": 0.0,
+  "tolerance": 0.02,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "local: B displaced by 22 um and nothing missing: absent",
+  "measured": 0.0,
+  "expected": 0.0,
+  "tolerance": 0.03,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "local: another tissue as B: missing after the best move is that of the chance control",
+  "measured": 0.5224839400428265,
+  "expected": 0.6024291497975709,
+  "tolerance": 0.1,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "test": "local: another tissue as B: absent",
+  "measured": 0.8672952499366811,
+  "expected": 1.0,
+  "tolerance": 0.15,
+  "unit": "",
+  "pass": true
+ }
+]

@@ -1,0 +1,184 @@
+--- octa_render.py (round3/render_v1)
++++ octa_render.py (looks by height; the estimate's law)
+@@ -52,6 +52,7 @@
+ from scipy.signal import lfilter
+ from scipy.sparse import coo_matrix
+ from scipy.sparse.csgraph import connected_components
++from scipy.special import gamma as gamma_fn
+ from scipy.special import ndtr, ndtri
+ 
+ ARTERY, VEIN, CAPILLARY = 1, 2, 3
+@@ -114,6 +115,7 @@
+     # core, judging mode (specification 3.4, 3.7)
+     overlap_b: float = 0.32
+     speckle_cv: float = 0.45
++    speckle_pairs: int = 0  # pairs of repeats behind one look: the look is the estimate's (mean of so many Weibull variates); 0: log-normal, as chapter 3 stood
+     speckle_corr: float = 0.15  # AR(1) of the speckle along the fast axis
+     looks_max: float = 8.0  # an A-scan sees this many looks of blood, from the top
+     # display, judging mode (3.11)
+@@ -158,7 +160,7 @@
+     "angiovue_3mm": Device(
+         name="angiovue_3mm", field_mm=3.0, pixels=304, volumes=2, interscan_ms=5.0, smooth_px=0.5,
+         slabs=ANGIOVUE_CUT, beds=_TWO_BEDS,
+-        overlap_b=0.32, speckle_cv=0.45, speckle_corr=0.15, looks_max=8.0,
++        overlap_b=0.32, speckle_cv=0.60, speckle_pairs=1, speckle_corr=0.15, looks_max=8.0,
+         white=1.243, levels=84, gain={"superficial": 1.0, "deep": 1.25, "all": 1.05},
+         noise_inner=Noise("laplace", 0.03084, 0.0, 1.607, 0.07, 0.7349),
+         noise_outer=Noise("laplace", 0.05966, 0.0, 6.758, 0.0, 0.613),
+@@ -168,7 +170,7 @@
+     "triton_3mm": Device(
+         name="triton_3mm", field_mm=3.0, pixels=320, volumes=1, interscan_ms=3.7, smooth_px=0.55,
+         slabs=ANGIOVUE_CUT, beds=_TWO_BEDS,
+-        overlap_b=0.50, speckle_cv=0.30, speckle_corr=0.15, looks_max=8.0,
++        overlap_b=0.50, speckle_cv=0.35, speckle_pairs=3, speckle_corr=0.15, looks_max=8.0,
+         white=None, white_at=(99.0, 240.0), jpeg=75, gain={"superficial": 1.0, "deep": 1.25, "all": 1.05},
+         noise_inner=Noise("laplace", 0.05116, 0.0, 0.5494, 0.1, 0.6521),
+         noise_outer=Noise("laplace", 0.02136, 0.0, 23.76, 0.4, 0.6181),
+@@ -178,7 +180,7 @@
+     "plex_3mm": Device(
+         name="plex_3mm", field_mm=3.0, pixels=300, volumes=1, interscan_ms=3.5, smooth_px=0.58,
+         slabs=ZEISS_CUT, beds=_THREE_BEDS,
+-        overlap_b=0.55, speckle_cv=0.30, speckle_corr=0.5, looks_max=8.0,
++        overlap_b=0.55, speckle_cv=0.35, speckle_pairs=3, speckle_corr=0.5, looks_max=8.0,
+         white=0.8546, local_background=(0.5825, 60.0), row_offset_removal=0.65,
+         noise_inner=Noise("normal", 0.03221, 0.1839, 1.0, 0.0, 0.7501, 0.563),
+         noise_outer=Noise("normal", 0.03087, 0.1026, 1.0, 0.0, 0.7142, 0.5589),
+@@ -202,11 +204,65 @@
+     return replace(base, **changes) if changes else base
+ 
+ 
+-def looks_gain(cv: float, looks: float | np.ndarray) -> float | np.ndarray:
+-    """Expected largest of `looks` independent log-normal looks of mean 1 (specification 3.7); looks may be
+-    fractional. For an array of looks: from a table in steps of an eighth of a look, up to 16."""
++def weibull_shape(cv: float) -> float:
++    """Shape of the Weibull law whose coefficient of variation is `cv`."""
++    lo, hi = 0.3, 50.0
++    for _ in range(80):
++        k = 0.5 * (lo + hi)
++        c = np.sqrt(gamma_fn(1.0 + 2.0 / k) / gamma_fn(1.0 + 1.0 / k) ** 2 - 1.0)
++        lo, hi = (k, hi) if c > cv else (lo, k)
++    return 0.5 * (lo + hi)
++
++
++class LookLaw:
++    """The distribution of one look as a table of quantiles: the mean of `pairs` independent Weibull variates,
++    scaled to mean 1 and to the coefficient of variation `cv` of the look (each variate has cv x sqrt(pairs)).
++    It has the low values of the decorrelation estimate of one pair of repeats, which a log-normal law of
++    the same spread has not (continuity/model: experiments 6 and 8). The same table on every machine."""
++
++    def __init__(self, cv: float, pairs: int, samples: int = 2_000_000):
++        self.cv, self.pairs = cv, pairs
++        self.shape = weibull_shape(cv * np.sqrt(pairs))
++        rng = np.random.default_rng([20261203, pairs, int(round(1000 * cv))])
++        x = rng.weibull(self.shape, size=(samples, pairs)).mean(axis=1)
++        x.sort()
++        self.table = (x / x.mean()).astype(np.float64)
++
++    def quantile(self, u: np.ndarray) -> np.ndarray:
++        return np.interp(u * (len(self.table) - 1), np.arange(len(self.table)), self.table)
++
++    def gain(self, looks: float, points: int = 200001) -> float:
++        """Expected largest of `looks` looks (looks may be fractional)."""
++        u = (np.arange(points) + 0.5) / points
++        return float(np.mean(self.quantile(u ** (1.0 / looks))))
++
++
++_LOOK_LAWS: dict = {}
++
++
++def look_law(cv: float, pairs: int) -> LookLaw:
++    key = (round(float(cv), 6), int(pairs))
++    if key not in _LOOK_LAWS:
++        _LOOK_LAWS[key] = LookLaw(float(cv), int(pairs))
++    return _LOOK_LAWS[key]
++
++
++def looks_gain(cv: float, looks: float | np.ndarray, pairs: int = 0) -> float | np.ndarray:
++    """Expected largest of `looks` independent looks of mean 1 (specification 3.7); looks may be fractional.
++    pairs 0: log-normal looks; from 1 on: the estimate's law (LookLaw). For an array of looks: from a table
++    in steps of an eighth of a look, up to 16."""
+     if cv <= 0:
+         return 1.0 if np.isscalar(looks) else np.ones_like(np.asarray(looks, dtype=float))
++    if pairs > 0:
++        law = look_law(cv, pairs)
++        if np.isscalar(looks):
++            return law.gain(float(looks))
++        key = (round(float(cv), 6), int(pairs))
++        if key not in _GAIN_TABLES:
++            steps = np.arange(1, 129) / 8.0
++            _GAIN_TABLES[key] = (steps, np.array([law.gain(n, 10001) for n in steps]))
++        steps, table = _GAIN_TABLES[key]
++        return np.interp(np.asarray(looks, dtype=float), steps, table, left=table[0])
+     sd = np.sqrt(np.log(1.0 + cv * cv))
+     u = (np.arange(200001) + 0.5) / 200001.0
+     if np.isscalar(looks):
+@@ -223,10 +279,10 @@
+ _GAIN_TABLES: dict = {}
+ 
+ 
+-def plateau_gain(cv: float = 0.45, cells: float = 8.0) -> float:
++def plateau_gain(cv: float = 0.45, cells: float = 8.0, pairs: int = 0) -> float:
+     """The signal of a vessel with at least `cells` looks after the maximum over its cells: the unit "V"
+     of noise and display (specification 3.7)."""
+-    return float(looks_gain(cv, float(cells)))
++    return float(looks_gain(cv, float(cells), pairs))
+ 
+ 
+ # ----------------------------------------------------------------------------- network
+@@ -527,7 +583,7 @@
+         value = np.round(cov * 255.0).astype(np.uint8)
+         wvalues = [np.round(cov * w[i] * 255.0).astype(np.uint8) for w in weights]
+         if final:
+-            per_um = 1.0 / DZ_UM + 1.0 / np.maximum(2.0 * h, 1e-9)
++            per_um = np.maximum(1.0 / DZ_UM, 1.0 / np.maximum(2.0 * h, 1e-9))  # one look per 5 um of height and at least one
+         for k in range(max(k_first, 0), min(k_last, CELLS - 1) + 1):
+             m = mask & (klo <= k) & (khi >= k)
+             if m.any():
+@@ -882,7 +938,8 @@
+ def _looks_speckle(scene: Scene, seed: int, stream: int, cv: float) -> list[np.ndarray]:
+     """xi of 3.7 per volume: the largest of n log-normal looks of mean 1 in every cell (n may be fractional),
+     AR(1) along the fast axis. stream 0: the flow; 7: the tail (as chain2 has them). Kept for the last seed."""
+-    key = ("speckle", seed, stream, cv)
++    pairs = scene.device.speckle_pairs
++    key = ("speckle", seed, stream, cv, pairs)
+     if key not in scene.cache:
+         for old in [k for k in scene.cache if k[0] == "speckle" and (k[1] != seed or k[3] != cv)]:
+             scene.cache.pop(old)
+@@ -896,6 +953,13 @@
+                 out.append(np.ones(n.shape, dtype=np.float32))
+                 continue
+             zf = _normal_field(n.shape, dev.speckle_corr, rng, fast_axis, stationary=True).astype(np.float64)
++            if pairs > 0:  # the largest of n looks of the estimate's law: its quantile at N(z)^(1/n)
++                xi = np.ones(n.shape, dtype=np.float32)
++                seen = n > 0
++                u = np.clip(ndtr(zf[seen]), 1e-300, 1.0)
++                xi[seen] = look_law(cv, pairs).quantile(u ** (1.0 / n[seen].astype(np.float64)))
++                out.append(xi)
++                continue
+             fractional = (n > 0) & (np.abs(n - 1.0) > 1e-6)
+             if fractional.any():
+                 u = np.clip(ndtr(zf[fractional]), 1e-300, 1.0)
+@@ -951,7 +1015,7 @@
+                     n = _seen_looks(scene)[volume][pick]
+                     clean = np.where(n > 0, s[pick], 0.0).max(axis=0)
+                     looks = np.minimum(dev.looks_max, n.sum(axis=0))
+-                    total = total + clean * looks_gain(dev.speckle_cv, np.maximum(looks, 0.125)) / len(sig)
++                    total = total + clean * looks_gain(dev.speckle_cv, np.maximum(looks, 0.125), dev.speckle_pairs) / len(sig)
+                 else:
+                     clean = s[pick].max(axis=0)
+                     looks = np.clip((s[pick] >= 0.5 * np.maximum(clean, 1e-6)[None]).sum(axis=0), 1, 8)
+@@ -985,12 +1049,12 @@
+     base = scene.device
+     if dev is None:
+         dev = base
+-    elif (dev.pixels, dev.field_mm, dev.volumes, dev.slabs, dev.overlap_b, dev.speckle_cv, dev.speckle_corr, dev.looks_max) != (base.pixels, base.field_mm, base.volumes, base.slabs, base.overlap_b, base.speckle_cv, base.speckle_corr, base.looks_max):
++    elif (dev.pixels, dev.field_mm, dev.volumes, dev.slabs, dev.overlap_b, dev.speckle_cv, dev.speckle_pairs, dev.speckle_corr, dev.looks_max) != (base.pixels, base.field_mm, base.volumes, base.slabs, base.overlap_b, base.speckle_cv, base.speckle_pairs, base.speckle_corr, base.looks_max):
+         raise ValueError("render(dev=...) may change numbers of the floor and the display, not the grid, the slabs or the core of the scene.")
+     start = time.time()
+     experiment = scene.mode == "experiment"
+     cv = (E3_SPECKLE_CV if experiment else dev.speckle_cv) if speckle else 0.0
+-    gain_v = plateau_gain(E3_SPECKLE_CV, 8.0) if experiment else plateau_gain(dev.speckle_cv, dev.looks_max)
++    gain_v = plateau_gain(E3_SPECKLE_CV, 8.0) if experiment else plateau_gain(dev.speckle_cv, dev.looks_max, dev.speckle_pairs)
+     key = ("projection", form, seed, bool(speckle), bool(tails))
+     if key not in scene.cache:
+         old = [k for k in scene.cache if k[0] == "projection"]

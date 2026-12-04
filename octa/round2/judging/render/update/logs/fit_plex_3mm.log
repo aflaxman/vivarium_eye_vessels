@@ -1,0 +1,220 @@
+=== 15:52:48 start (waited 0 s for the load; load 3.39 3.44 3.62): fit_vl.py plex_3mm
+[    19 s] plex_3mm: scene of eye 9001: {'occupancy': 15.51, 'beam_and_law': 3.71}, left out {'drawn_pieces': 6112, 'drawn_pieces_of': 16332, 'drawn_mm': 64.21206103017039, 'drawn_mm_of': 169.89336293634528, 'nerve_fibre_bed_pieces': 26882, 'nerve_fibre_bed_mm': 173.3499780145038}
+[    38 s] plex_3mm: scene of eye 9002: {'occupancy': 14.64, 'beam_and_law': 3.52}, left out {'drawn_pieces': 5727, 'drawn_pieces_of': 15295, 'drawn_mm': 59.86924803718229, 'drawn_mm_of': 159.1259668773626, 'nerve_fibre_bed_pieces': 31440, 'nerve_fibre_bed_mm': 202.0918377505484}
+[    53 s] plex_3mm: scene of eye 9003: {'occupancy': 12.65, 'beam_and_law': 3.1}, left out {'drawn_pieces': 5941, 'drawn_pieces_of': 15751, 'drawn_mm': 62.06758318860687, 'drawn_mm_of': 163.39170092594333, 'nerve_fibre_bed_pieces': 15921, 'nerve_fibre_bed_mm': 103.2120596340306}
+[    71 s] plex_3mm: scene of eye 9004: {'occupancy': 13.75, 'beam_and_law': 3.77}, left out {'drawn_pieces': 5912, 'drawn_pieces_of': 14467, 'drawn_mm': 62.15573158718969, 'drawn_mm_of': 150.7891714908281, 'nerve_fibre_bed_pieces': 33629, 'nerve_fibre_bed_mm': 217.09425681489353}
+[    84 s] plex_3mm: baseline: superficial.V 205 (real 206, -0.1 SD); superficial.cont_W 206 (real 215, -0.7 SD); superficial.cont_floor_level 0.0512 (real 0.0724, -1.3 SD); superficial.cont_floor_grain 0.0216 (real 0.0214, +0.0 SD); superficial.cont_black_share 0.201 (real 0.213, -0.4 SD); superficial.zone_mean_rel 0.114 (real 0.108, +0.3 SD); superficial.ring_mean_rel 0.109 (real 0.0947, +0.9 SD); superficial.ridge_gap_rel 0.0578 (real 0.0726, -1.5 SD); superficial.ridge_brightness_rel 0.456 (real 0.514, -1.5 SD); deep.cont_W 138 (real 125, +1.1 SD); deep.cont_floor_level 0.0287 (real 0.0517, -1.8 SD); deep.cont_floor_grain 0.0107 (real 0.0203, -0.8 SD); deep.cont_black_share 0.309 (real 0.268, +1.3 SD); deep.ridge_brightness_rel 0.385 (real 0.382, +0.1 SD); deep.ridge_gap_rel 0.0245 (real 0.0368, -1.8 SD); deep.pair_copy_of_wide_vessels 0.00142 (real -0.0176, +0.8 SD); deep.pair_correlation 0.0281 (real -0.0165, +5.6 SD); all.ridge_brightness_rel 0.488
+[    85 s] plex_3mm: white: 0.8546 -> 0.8494143203883495
+[    92 s] plex_3mm:    inner.offset 0.12, local_amount 0.25, white 1.04206: cost 61.77
+[    93 s] plex_3mm:    inner.offset 0.12, local_amount 0.4, white 0.956877: cost 10.97
+[    95 s] plex_3mm:    inner.offset 0.12, local_amount 0.5, white 0.900956: cost 12.62
+[    96 s] plex_3mm:    inner.offset 0.12, local_amount 0.5825, white 0.857636: cost 62.88
+[    98 s] plex_3mm:    inner.offset 0.12, local_amount 0.68, white 0.808181: cost 211.10
+[    99 s] plex_3mm:    inner.offset 0.15, local_amount 0.25, white 1.04206: cost 84.49
+[   100 s] plex_3mm:    inner.offset 0.15, local_amount 0.4, white 0.951215: cost 31.60
+[   102 s] plex_3mm:    inner.offset 0.15, local_amount 0.5, white 0.896943: cost 3.19
+[   103 s] plex_3mm:    inner.offset 0.15, local_amount 0.5825, white 0.852507: cost 16.43
+[   105 s] plex_3mm:    inner.offset 0.15, local_amount 0.68, white 0.801077: cost 95.69
+[   106 s] plex_3mm:    inner.offset 0.184, local_amount 0.25, white 1.03703: cost 116.19
+[   107 s] plex_3mm:    inner.offset 0.184, local_amount 0.4, white 0.948375: cost 65.44
+[   109 s] plex_3mm:    inner.offset 0.184, local_amount 0.5, white 0.890648: cost 22.49
+[   110 s] plex_3mm:    inner.offset 0.184, local_amount 0.5825, white 0.849414: cost 2.47
+[   112 s] plex_3mm:    inner.offset 0.184, local_amount 0.68, white 0.79478: cost 40.81
+[   113 s] plex_3mm:    inner.offset 0.21, local_amount 0.25, white 1.03748: cost 148.22
+[   115 s] plex_3mm:    inner.offset 0.21, local_amount 0.4, white 0.946314: cost 91.94
+[   116 s] plex_3mm:    inner.offset 0.21, local_amount 0.5, white 0.89271: cost 48.34
+[   117 s] plex_3mm:    inner.offset 0.21, local_amount 0.5825, white 0.84426: cost 11.84
+[   119 s] plex_3mm:    inner.offset 0.21, local_amount 0.68, white 0.787564: cost 14.79
+[   120 s] plex_3mm:    inner.offset 0.24, local_amount 0.25, white 1.03792: cost 196.35
+[   121 s] plex_3mm:    inner.offset 0.24, local_amount 0.4, white 0.946544: cost 125.25
+[   123 s] plex_3mm:    inner.offset 0.24, local_amount 0.5, white 0.887555: cost 81.21
+[   124 s] plex_3mm:    inner.offset 0.24, local_amount 0.5825, white 0.841108: cost 37.74
+[   126 s] plex_3mm:    inner.offset 0.24, local_amount 0.68, white 0.780263: cost 4.14
+[   126 s] plex_3mm: inner: {'inner.offset': 0.184, 'local_amount': 0.5825, 'white': 0.8494143203883495}, cost 2.47
+[   142 s] plex_3mm: deep gain: [{'gain': 1.0, 'ridges_over_V': 0.3854334257975035}, {'gain': 0.9920373156378901, 'ridges_over_V': 0.3821868161504084}] -> {'gain.deep': 0.9924981147874109}
+[   143 s] plex_3mm:    outer.offset 0.06, outer.scale 0.02: cost 101.13
+[   144 s] plex_3mm:    outer.offset 0.06, outer.scale 0.03087: cost 92.95
+[   144 s] plex_3mm:    outer.offset 0.06, outer.scale 0.045: cost 105.73
+[   145 s] plex_3mm:    outer.offset 0.06, outer.scale 0.065: cost 153.54
+[   146 s] plex_3mm:    outer.offset 0.08, outer.scale 0.02: cost 53.65
+[   147 s] plex_3mm:    outer.offset 0.08, outer.scale 0.03087: cost 40.01
+[   148 s] plex_3mm:    outer.offset 0.08, outer.scale 0.045: cost 58.16
+[   148 s] plex_3mm:    outer.offset 0.08, outer.scale 0.065: cost 116.91
+[   149 s] plex_3mm:    outer.offset 0.1026, outer.scale 0.02: cost 17.18
+[   150 s] plex_3mm:    outer.offset 0.1026, outer.scale 0.03087: cost 6.03
+[   151 s] plex_3mm:    outer.offset 0.1026, outer.scale 0.045: cost 27.27
+[   152 s] plex_3mm:    outer.offset 0.1026, outer.scale 0.065: cost 94.20
+[   153 s] plex_3mm:    outer.offset 0.13, outer.scale 0.02: cost 31.51
+[   154 s] plex_3mm:    outer.offset 0.13, outer.scale 0.03087: cost 12.16
+[   155 s] plex_3mm:    outer.offset 0.13, outer.scale 0.045: cost 26.25
+[   155 s] plex_3mm:    outer.offset 0.13, outer.scale 0.065: cost 96.14
+[   156 s] plex_3mm:    outer.offset 0.16, outer.scale 0.02: cost 97.71
+[   157 s] plex_3mm:    outer.offset 0.16, outer.scale 0.03087: cost 67.96
+[   158 s] plex_3mm:    outer.offset 0.16, outer.scale 0.045: cost 69.38
+[   159 s] plex_3mm:    outer.offset 0.16, outer.scale 0.065: cost 131.40
+[   159 s] plex_3mm: outer: {'outer.offset': 0.1026, 'outer.scale': 0.03087}, cost 6.03
+[   160 s] plex_3mm:    removal_residue 0.1: cost 13.16
+[   160 s] plex_3mm:    removal_residue 0.18: cost 11.03
+[   161 s] plex_3mm:    removal_residue 0.26: cost 9.93
+[   162 s] plex_3mm:    removal_residue 0.33: cost 35.69
+[   163 s] plex_3mm:    removal_residue 0.4: cost 100.17
+[   163 s] plex_3mm:    removal_residue 0.48: cost 231.89
+[   164 s] plex_3mm:    removal_residue 0.55: cost 400.08
+[   165 s] plex_3mm:    removal_residue 0.65: cost 728.55
+[   166 s] plex_3mm:    removal_residue 0.8: cost 1396.26
+[   166 s] plex_3mm: residue: {'removal_residue': 0.26}, cost 9.93
+[   174 s] plex_3mm: gains: {'gain.deep': 0.9931849464638353}
+[   188 s] plex_3mm: final: superficial.V 207 (real 206, +0.1 SD); superficial.cont_W 207 (real 215, -0.6 SD); superficial.cont_floor_level 0.0513 (real 0.0724, -1.3 SD); superficial.cont_floor_grain 0.0215 (real 0.0214, +0.0 SD); superficial.cont_black_share 0.203 (real 0.213, -0.3 SD); superficial.zone_mean_rel 0.113 (real 0.108, +0.2 SD); superficial.ring_mean_rel 0.107 (real 0.0947, +0.8 SD); superficial.ridge_gap_rel 0.0577 (real 0.0726, -1.5 SD); superficial.ridge_brightness_rel 0.447 (real 0.514, -1.8 SD); deep.cont_W 138 (real 125, +1.1 SD); deep.cont_floor_level 0.0296 (real 0.0517, -1.7 SD); deep.cont_floor_grain 0.0107 (real 0.0203, -0.8 SD); deep.cont_black_share 0.305 (real 0.268, +1.2 SD); deep.ridge_brightness_rel 0.377 (real 0.382, -0.2 SD); deep.ridge_gap_rel 0.025 (real 0.0368, -1.7 SD); deep.pair_copy_of_wide_vessels -0.00144 (real -0.0176, +0.7 SD); deep.pair_correlation 0.0296 (real -0.0165, +5.8 SD); all.ridge_brightness_rel 0.486
+[   189 s] plex_3mm: white x 0.7: W 255, share at 255 0.0333, cut for 15 mm/mm2 0.2999839639846254, floor 0.056 / 0.0174
+[   190 s] plex_3mm: white x 0.85: W 248, share at 255 0.0080, cut for 15 mm/mm2 0.252240305525786, floor 0.047 / 0.0120
+[   191 s] plex_3mm: white x 1.0: W 211, share at 255 0.0010, cut for 15 mm/mm2 0.2520553215254136, floor 0.047 / 0.0141
+[   192 s] plex_3mm: white x 1.15: W 183, share at 255 0.0001, cut for 15 mm/mm2 0.2532125176781583, floor 0.047 / 0.0162
+[   194 s] plex_3mm: white x 1.3: W 162, share at 255 0.0000, cut for 15 mm/mm2 0.25251236222193835, floor 0.047 / 0.0092
+[   194 s] plex_3mm: done; peak memory 857 MB
+=== 15:56:03 end, exit code 0
+=== 16:23:42 start (waited 0 s for the load; load 2.28 3.29 3.51): fit_vl.py plex_3mm
+[    20 s] plex_3mm: scene of eye 9001: {'occupancy': 15.71, 'beam_and_law': 3.88}, left out {'drawn_pieces': 6112, 'drawn_pieces_of': 16332, 'drawn_mm': 64.21206103017039, 'drawn_mm_of': 169.89336293634528, 'nerve_fibre_bed_pieces': 26882, 'nerve_fibre_bed_mm': 173.3499780145038}
+[    37 s] plex_3mm: scene of eye 9002: {'occupancy': 14.35, 'beam_and_law': 3.35}, left out {'drawn_pieces': 5727, 'drawn_pieces_of': 15295, 'drawn_mm': 59.86924803718229, 'drawn_mm_of': 159.1259668773626, 'nerve_fibre_bed_pieces': 31440, 'nerve_fibre_bed_mm': 202.0918377505484}
+[    54 s] plex_3mm: scene of eye 9003: {'occupancy': 12.92, 'beam_and_law': 3.75}, left out {'drawn_pieces': 5941, 'drawn_pieces_of': 15751, 'drawn_mm': 62.06758318860687, 'drawn_mm_of': 163.39170092594333, 'nerve_fibre_bed_pieces': 15921, 'nerve_fibre_bed_mm': 103.2120596340306}
+[    73 s] plex_3mm: scene of eye 9004: {'occupancy': 13.82, 'beam_and_law': 4.46}, left out {'drawn_pieces': 5912, 'drawn_pieces_of': 14467, 'drawn_mm': 62.15573158718969, 'drawn_mm_of': 150.7891714908281, 'nerve_fibre_bed_pieces': 33629, 'nerve_fibre_bed_mm': 217.09425681489353}
+[    86 s] plex_3mm:    inner.offset 0.12, local_amount 0.25, white 1.04206: cost 63.37
+[    87 s] plex_3mm:    inner.offset 0.12, local_amount 0.4, white 0.956877: cost 12.32
+[    89 s] plex_3mm:    inner.offset 0.12, local_amount 0.5, white 0.900956: cost 17.62
+[    90 s] plex_3mm:    inner.offset 0.12, local_amount 0.5825, white 0.857636: cost 71.55
+[    92 s] plex_3mm:    inner.offset 0.12, local_amount 0.68, white 0.808181: cost 236.46
+[    93 s] plex_3mm:    inner.offset 0.15, local_amount 0.25, white 1.04206: cost 88.91
+[    95 s] plex_3mm:    inner.offset 0.15, local_amount 0.4, white 0.951215: cost 34.97
+[    96 s] plex_3mm:    inner.offset 0.15, local_amount 0.5, white 0.896943: cost 8.47
+[    98 s] plex_3mm:    inner.offset 0.15, local_amount 0.5825, white 0.852507: cost 27.30
+[   100 s] plex_3mm:    inner.offset 0.15, local_amount 0.68, white 0.801077: cost 123.71
+[   101 s] plex_3mm:    inner.offset 0.184, local_amount 0.25, white 1.03703: cost 126.65
+[   102 s] plex_3mm:    inner.offset 0.184, local_amount 0.4, white 0.948375: cost 73.20
+[   104 s] plex_3mm:    inner.offset 0.184, local_amount 0.5, white 0.890648: cost 30.20
+[   105 s] plex_3mm:    inner.offset 0.184, local_amount 0.5825, white 0.849414: cost 15.17
+[   107 s] plex_3mm:    inner.offset 0.184, local_amount 0.68, white 0.79478: cost 69.19
+[   108 s] plex_3mm:    inner.offset 0.21, local_amount 0.25, white 1.03748: cost 165.04
+[   110 s] plex_3mm:    inner.offset 0.21, local_amount 0.4, white 0.946314: cost 102.82
+[   111 s] plex_3mm:    inner.offset 0.21, local_amount 0.5, white 0.89271: cost 58.89
+[   113 s] plex_3mm:    inner.offset 0.21, local_amount 0.5825, white 0.84426: cost 24.30
+[   114 s] plex_3mm:    inner.offset 0.21, local_amount 0.68, white 0.787564: cost 43.67
+[   116 s] plex_3mm:    inner.offset 0.24, local_amount 0.25, white 1.03792: cost 219.00
+[   117 s] plex_3mm:    inner.offset 0.24, local_amount 0.4, white 0.946544: cost 142.47
+[   119 s] plex_3mm:    inner.offset 0.24, local_amount 0.5, white 0.887555: cost 94.84
+[   120 s] plex_3mm:    inner.offset 0.24, local_amount 0.5825, white 0.841108: cost 51.94
+[   122 s] plex_3mm:    inner.offset 0.24, local_amount 0.68, white 0.780263: cost 29.50
+[   122 s] plex_3mm: inner: {'inner.offset': 0.15, 'local_amount': 0.5, 'white': 0.8969431709812926}, cost 8.47
+[   139 s] plex_3mm: deep gain: [{'gain': 0.9932, 'ridges_over_V': 0.3822232853537455}, {'gain': 0.9935665306587006, 'ridges_over_V': 0.381736979720381}] -> {'gain.deep': 0.9951993964482291}
+[   140 s] plex_3mm:    outer.offset 0.06, outer.scale 0.02: cost 86.39
+[   141 s] plex_3mm:    outer.offset 0.06, outer.scale 0.03087: cost 66.64
+[   142 s] plex_3mm:    outer.offset 0.06, outer.scale 0.045: cost 72.88
+[   143 s] plex_3mm:    outer.offset 0.06, outer.scale 0.065: cost 116.79
+[   144 s] plex_3mm:    outer.offset 0.08, outer.scale 0.02: cost 46.03
+[   144 s] plex_3mm:    outer.offset 0.08, outer.scale 0.03087: cost 23.39
+[   145 s] plex_3mm:    outer.offset 0.08, outer.scale 0.045: cost 32.22
+[   147 s] plex_3mm:    outer.offset 0.08, outer.scale 0.065: cost 83.02
+[   148 s] plex_3mm:    outer.offset 0.1026, outer.scale 0.02: cost 46.37
+[   149 s] plex_3mm:    outer.offset 0.1026, outer.scale 0.03087: cost 17.20
+[   149 s] plex_3mm:    outer.offset 0.1026, outer.scale 0.045: cost 22.38
+[   150 s] plex_3mm:    outer.offset 0.1026, outer.scale 0.065: cost 78.25
+[   152 s] plex_3mm:    outer.offset 0.13, outer.scale 0.02: cost 99.23
+[   152 s] plex_3mm:    outer.offset 0.13, outer.scale 0.03087: cost 60.80
+[   153 s] plex_3mm:    outer.offset 0.13, outer.scale 0.045: cost 52.63
+[   154 s] plex_3mm:    outer.offset 0.13, outer.scale 0.065: cost 108.71
+[   155 s] plex_3mm:    outer.offset 0.16, outer.scale 0.02: cost 173.00
+[   156 s] plex_3mm:    outer.offset 0.16, outer.scale 0.03087: cost 139.53
+[   157 s] plex_3mm:    outer.offset 0.16, outer.scale 0.045: cost 128.93
+[   158 s] plex_3mm:    outer.offset 0.16, outer.scale 0.065: cost 182.38
+[   158 s] plex_3mm: outer: {'outer.offset': 0.1026, 'outer.scale': 0.03087}, cost 17.20
+[   160 s] plex_3mm:    removal_residue 0.1: cost 10.81
+[   161 s] plex_3mm:    removal_residue 0.18: cost 8.44
+[   162 s] plex_3mm:    removal_residue 0.26: cost 11.54
+[   163 s] plex_3mm:    removal_residue 0.33: cost 41.71
+[   164 s] plex_3mm:    removal_residue 0.4: cost 110.71
+[   165 s] plex_3mm:    removal_residue 0.48: cost 246.81
+[   166 s] plex_3mm:    removal_residue 0.55: cost 421.03
+[   167 s] plex_3mm:    removal_residue 0.65: cost 758.30
+[   168 s] plex_3mm:    removal_residue 0.8: cost 1430.90
+[   168 s] plex_3mm: residue: {'removal_residue': 0.18}, cost 8.44
+[   176 s] plex_3mm: gains: {'gain.deep': 0.9890519481370105}
+[   192 s] plex_3mm: final: superficial.V 208 (real 206, +0.1 SD); superficial.cont_W 207 (real 215, -0.6 SD); superficial.cont_floor_level 0.0593 (real 0.0724, -0.8 SD); superficial.cont_floor_grain 0.0215 (real 0.0214, +0.0 SD); superficial.cont_black_share 0.179 (real 0.213, -1.1 SD); superficial.zone_mean_rel 0.104 (real 0.108, -0.2 SD); superficial.ring_mean_rel 0.0992 (real 0.0947, +0.3 SD); superficial.ridge_gap_rel 0.0654 (real 0.0726, -0.7 SD); superficial.ridge_brightness_rel 0.451 (real 0.514, -1.7 SD); deep.cont_W 135 (real 125, +0.8 SD); deep.cont_floor_level 0.0476 (real 0.0517, -0.3 SD); deep.cont_floor_grain 0.022 (real 0.0203, +0.1 SD); deep.cont_black_share 0.206 (real 0.268, -2.0 SD); deep.ridge_brightness_rel 0.377 (real 0.382, -0.2 SD); deep.ridge_gap_rel 0.0339 (real 0.0368, -0.4 SD); deep.pair_copy_of_wide_vessels -0.0408 (real -0.0176, -1.0 SD); deep.pair_correlation 0.0131 (real -0.0165, +3.7 SD); all.ridge_brightness_rel 0.496
+[   193 s] plex_3mm: white x 0.7: W 255, share at 255 0.0349, cut for 15 mm/mm2 0.33583274000443586, floor 0.068 / 0.0233
+[   194 s] plex_3mm: white x 0.85: W 248, share at 255 0.0080, cut for 15 mm/mm2 0.2842391126355803, floor 0.058 / 0.0179
+[   195 s] plex_3mm: white x 1.0: W 211, share at 255 0.0009, cut for 15 mm/mm2 0.2840693411188574, floor 0.057 / 0.0211
+[   197 s] plex_3mm: white x 1.15: W 183, share at 255 0.0001, cut for 15 mm/mm2 0.2845815042905798, floor 0.058 / 0.0162
+[   198 s] plex_3mm: white x 1.3: W 162, share at 255 0.0000, cut for 15 mm/mm2 0.2852078689910099, floor 0.058 / 0.0183
+[   198 s] plex_3mm: done; peak memory 859 MB
+=== 16:27:01 end, exit code 0
+=== 18:14:21 start (waited 180 s for the load; load 4.66 4.70 5.06): fit_vl.py plex_3mm
+[    23 s] plex_3mm: scene of eye 9001: {'occupancy': 17.9, 'beam_and_law': 4.54}, left out {'drawn_pieces': 6112, 'drawn_pieces_of': 16332, 'drawn_mm': 64.21206103017039, 'drawn_mm_of': 169.89336293634528, 'nerve_fibre_bed_pieces': 26882, 'nerve_fibre_bed_mm': 173.3499780145038}
+[    42 s] plex_3mm: scene of eye 9002: {'occupancy': 14.86, 'beam_and_law': 4.27}, left out {'drawn_pieces': 5727, 'drawn_pieces_of': 15295, 'drawn_mm': 59.86924803718229, 'drawn_mm_of': 159.1259668773626, 'nerve_fibre_bed_pieces': 31440, 'nerve_fibre_bed_mm': 202.0918377505484}
+[    59 s] plex_3mm: scene of eye 9003: {'occupancy': 13.49, 'beam_and_law': 3.94}, left out {'drawn_pieces': 5941, 'drawn_pieces_of': 15751, 'drawn_mm': 62.06758318860687, 'drawn_mm_of': 163.39170092594333, 'nerve_fibre_bed_pieces': 15921, 'nerve_fibre_bed_mm': 103.2120596340306}
+[    78 s] plex_3mm: scene of eye 9004: {'occupancy': 14.11, 'beam_and_law': 4.16}, left out {'drawn_pieces': 5912, 'drawn_pieces_of': 14467, 'drawn_mm': 62.15573158718969, 'drawn_mm_of': 150.7891714908281, 'nerve_fibre_bed_pieces': 33629, 'nerve_fibre_bed_mm': 217.09425681489353}
+[    92 s] plex_3mm: baseline: superficial.V 204 (real 206, -0.1 SD); superficial.cont_W 204 (real 215, -0.8 SD); superficial.cont_floor_level 0.0627 (real 0.0724, -0.6 SD); superficial.cont_floor_grain 0.0218 (real 0.0214, +0.0 SD); superficial.cont_black_share 0.214 (real 0.213, +0.0 SD); superficial.zone_mean_rel 0.108 (real 0.108, -0.0 SD); superficial.ring_mean_rel 0.0993 (real 0.0947, +0.3 SD); superficial.ridge_gap_rel 0.0696 (real 0.0726, -0.3 SD); superficial.ridge_brightness_rel 0.498 (real 0.514, -0.4 SD); deep.cont_W 146 (real 125, +1.8 SD); deep.cont_floor_level 0.0371 (real 0.0517, -1.1 SD); deep.cont_floor_grain 0.0152 (real 0.0203, -0.4 SD); deep.cont_black_share 0.26 (real 0.268, -0.3 SD); deep.ridge_brightness_rel 0.433 (real 0.382, +1.5 SD); deep.ridge_gap_rel 0.0312 (real 0.0368, -0.8 SD); deep.pair_copy_of_wide_vessels -0.0555 (real -0.0176, -1.6 SD); deep.pair_correlation 0.0154 (real -0.0165, +4.0 SD); all.ridge_brightness_rel 0.531
+[    92 s] plex_3mm: white: 0.8969 -> 0.8892886296422848
+[   100 s] plex_3mm:    inner.offset 0.12, local_amount 0.25, white 1.0447: cost 65.17
+[   102 s] plex_3mm:    inner.offset 0.12, local_amount 0.4, white 0.952963: cost 7.13
+[   103 s] plex_3mm:    inner.offset 0.12, local_amount 0.5, white 0.89359: cost 14.69
+[   104 s] plex_3mm:    inner.offset 0.12, local_amount 0.5825, white 0.846009: cost 59.81
+[   106 s] plex_3mm:    inner.offset 0.12, local_amount 0.68, white 0.791917: cost 216.06
+[   107 s] plex_3mm:    inner.offset 0.15, local_amount 0.25, white 1.04381: cost 88.52
+[   109 s] plex_3mm:    inner.offset 0.15, local_amount 0.4, white 0.950805: cost 24.02
+[   110 s] plex_3mm:    inner.offset 0.15, local_amount 0.5, white 0.889289: cost 1.00
+[   112 s] plex_3mm:    inner.offset 0.15, local_amount 0.5825, white 0.841802: cost 20.95
+[   113 s] plex_3mm:    inner.offset 0.15, local_amount 0.68, white 0.786636: cost 97.47
+[   115 s] plex_3mm:    inner.offset 0.184, local_amount 0.25, white 1.04038: cost 121.78
+[   117 s] plex_3mm:    inner.offset 0.184, local_amount 0.4, white 0.947567: cost 59.98
+[   118 s] plex_3mm:    inner.offset 0.184, local_amount 0.5, white 0.884972: cost 12.27
+[   120 s] plex_3mm:    inner.offset 0.184, local_amount 0.5825, white 0.834313: cost 4.18
+[   122 s] plex_3mm:    inner.offset 0.184, local_amount 0.68, white 0.779207: cost 55.23
+[   123 s] plex_3mm:    inner.offset 0.21, local_amount 0.25, white 1.03822: cost 156.19
+[   125 s] plex_3mm:    inner.offset 0.21, local_amount 0.4, white 0.94325: cost 90.04
+[   127 s] plex_3mm:    inner.offset 0.21, local_amount 0.5, white 0.880655: cost 37.93
+[   128 s] plex_3mm:    inner.offset 0.21, local_amount 0.5825, white 0.833168: cost 6.65
+[   130 s] plex_3mm:    inner.offset 0.21, local_amount 0.68, white 0.772731: cost 36.04
+[   131 s] plex_3mm:    inner.offset 0.24, local_amount 0.25, white 1.03606: cost 211.29
+[   132 s] plex_3mm:    inner.offset 0.24, local_amount 0.4, white 0.937527: cost 130.36
+[   134 s] plex_3mm:    inner.offset 0.24, local_amount 0.5, white 0.876338: cost 76.70
+[   135 s] plex_3mm:    inner.offset 0.24, local_amount 0.5825, white 0.824535: cost 28.76
+[   136 s] plex_3mm:    inner.offset 0.24, local_amount 0.68, white 0.764098: cost 20.55
+[   136 s] plex_3mm: inner: {'inner.offset': 0.15, 'local_amount': 0.5, 'white': 0.8892886296422848}, cost 1.00
+[   153 s] plex_3mm: deep gain: [{'gain': 0.9891, 'ridges_over_V': 0.433411430173415}, {'gain': 0.8726040511117097, 'ridges_over_V': 0.38252913916286496}] -> {'gain.deep': 0.8722281229655863}
+[   154 s] plex_3mm:    outer.offset 0.06, outer.scale 0.02: cost 96.22
+[   155 s] plex_3mm:    outer.offset 0.06, outer.scale 0.03087: cost 76.95
+[   156 s] plex_3mm:    outer.offset 0.06, outer.scale 0.045: cost 79.50
+[   157 s] plex_3mm:    outer.offset 0.06, outer.scale 0.065: cost 125.62
+[   158 s] plex_3mm:    outer.offset 0.08, outer.scale 0.02: cost 49.13
+[   159 s] plex_3mm:    outer.offset 0.08, outer.scale 0.03087: cost 25.12
+[   160 s] plex_3mm:    outer.offset 0.08, outer.scale 0.045: cost 33.24
+[   160 s] plex_3mm:    outer.offset 0.08, outer.scale 0.065: cost 89.71
+[   161 s] plex_3mm:    outer.offset 0.1026, outer.scale 0.02: cost 42.90
+[   162 s] plex_3mm:    outer.offset 0.1026, outer.scale 0.03087: cost 13.45
+[   163 s] plex_3mm:    outer.offset 0.1026, outer.scale 0.045: cost 19.46
+[   164 s] plex_3mm:    outer.offset 0.1026, outer.scale 0.065: cost 82.09
+[   165 s] plex_3mm:    outer.offset 0.13, outer.scale 0.02: cost 96.28
+[   166 s] plex_3mm:    outer.offset 0.13, outer.scale 0.03087: cost 58.65
+[   167 s] plex_3mm:    outer.offset 0.13, outer.scale 0.045: cost 53.45
+[   168 s] plex_3mm:    outer.offset 0.13, outer.scale 0.065: cost 116.21
+[   169 s] plex_3mm:    outer.offset 0.16, outer.scale 0.02: cost 178.17
+[   171 s] plex_3mm:    outer.offset 0.16, outer.scale 0.03087: cost 144.93
+[   172 s] plex_3mm:    outer.offset 0.16, outer.scale 0.045: cost 137.06
+[   173 s] plex_3mm:    outer.offset 0.16, outer.scale 0.065: cost 200.31
+[   173 s] plex_3mm: outer: {'outer.offset': 0.1026, 'outer.scale': 0.03087}, cost 13.45
+[   174 s] plex_3mm:    removal_residue 0.1: cost 10.77
+[   175 s] plex_3mm:    removal_residue 0.18: cost 8.95
+[   176 s] plex_3mm:    removal_residue 0.26: cost 13.82
+[   177 s] plex_3mm:    removal_residue 0.33: cost 49.66
+[   178 s] plex_3mm:    removal_residue 0.4: cost 130.22
+[   179 s] plex_3mm:    removal_residue 0.48: cost 288.80
+[   180 s] plex_3mm:    removal_residue 0.55: cost 493.16
+[   181 s] plex_3mm:    removal_residue 0.65: cost 890.68
+[   182 s] plex_3mm:    removal_residue 0.8: cost 1666.43
+[   182 s] plex_3mm: residue: {'removal_residue': 0.18}, cost 8.95
+[   190 s] plex_3mm: gains: {'gain.deep': 0.8727718992280336}
+[   206 s] plex_3mm: final: superficial.V 206 (real 206, +0.0 SD); superficial.cont_W 206 (real 215, -0.6 SD); superficial.cont_floor_level 0.0631 (real 0.0724, -0.6 SD); superficial.cont_floor_grain 0.0215 (real 0.0214, +0.0 SD); superficial.cont_black_share 0.214 (real 0.213, +0.0 SD); superficial.zone_mean_rel 0.109 (real 0.108, +0.0 SD); superficial.ring_mean_rel 0.0976 (real 0.0947, +0.2 SD); superficial.ridge_gap_rel 0.0682 (real 0.0726, -0.4 SD); superficial.ridge_brightness_rel 0.49 (real 0.514, -0.6 SD); deep.cont_W 129 (real 125, +0.3 SD); deep.cont_floor_level 0.0496 (real 0.0517, -0.2 SD); deep.cont_floor_grain 0.023 (real 0.0203, +0.2 SD); deep.cont_black_share 0.211 (real 0.268, -1.8 SD); deep.ridge_brightness_rel 0.38 (real 0.382, -0.1 SD); deep.ridge_gap_rel 0.0341 (real 0.0368, -0.4 SD); deep.pair_copy_of_wide_vessels -0.0426 (real -0.0176, -1.0 SD); deep.pair_correlation 0.0166 (real -0.0165, +4.2 SD); all.ridge_brightness_rel 0.529
+[   207 s] plex_3mm: white x 0.7: W 255, share at 255 0.0402, cut for 15 mm/mm2 0.40047989714945187, floor 0.077 / 0.0116
+[   209 s] plex_3mm: white x 0.85: W 245, share at 255 0.0059, cut for 15 mm/mm2 0.34358516742641776, floor 0.066 / 0.0121
+[   210 s] plex_3mm: white x 1.0: W 208, share at 255 0.0002, cut for 15 mm/mm2 0.34470913337693543, floor 0.066 / 0.0143
+[   212 s] plex_3mm: white x 1.15: W 181, share at 255 0.0000, cut for 15 mm/mm2 0.34400647331228995, floor 0.066 / 0.0082
+[   213 s] plex_3mm: white x 1.3: W 160, share at 255 0.0000, cut for 15 mm/mm2 0.3442394507760731, floor 0.066 / 0.0093
+[   213 s] plex_3mm: done; peak memory 902 MB
+=== 18:17:55 end, exit code 0

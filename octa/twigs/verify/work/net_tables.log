@@ -1,0 +1,108 @@
+=== fitted 6002 T6+T3@20: drawn pieces 11927 (off their rows by at most 4.4e-16 mm), treated 7227
+  A  nodes moved 6984 (largest 19.5 um, rms 7.7), in depth 288; bed changed 187; lumen changed 0; role pathway 4590 (pieces below 15 um: 4590); t3 {'twigs_that_dive': 27, 'pieces': 187, 'to_the_deep_bed': 0}
+     treated pieces: length x 1.030 in all (median 1.014, 99th percentile 1.38, largest 2.6, least 0.27; 16 more than doubled, 9 less than half); turned in the plane by 9.2 deg in the median, 28 at the 99th percentile, 94 at most; 8 by more than 45, 1 by more than 90
+     turns between two consecutive treated pieces over 45 deg: 46 before, 58 after; over 90 deg: 30 before, 32 after (of 6991)
+     other pieces whose length changed 1457 (their length x 1.205; 136 more than doubled); other pieces under 1 um before / after [68, 71]
+  B  held nodes 4734; blood from the held arterial nodes 0.04471 -> 0.04408 mm3/s (x 0.9860); unsolved pieces [575, 575]
+     bed 1: capillary flow x 0.9996; mean speed 0.514 -> 0.509 mm/s, median 0.320 -> 0.319; SD over mean 1.159 -> 1.156; slow share 0.106 -> 0.106; tiles of 0.5 mm: x 0.987 to 1.013
+     bed 2: capillary flow x 0.9891; mean speed 0.238 -> 0.236 mm/s, median 0.166 -> 0.164; SD over mean 1.048 -> 1.048; slow share 0.098 -> 0.095; tiles of 0.5 mm: x 0.966 to 1.003
+     bed 3: capillary flow x 0.9854; mean speed 0.148 -> 0.146 mm/s, median 0.102 -> 0.101; SD over mean 1.041 -> 1.040; slow share 0.084 -> 0.086; tiles of 0.5 mm: x 0.933 to 1.000
+  C  target (label cut 15 um): before -> after
+     kept_length_superficial_mm_per_mm2                                3.947 ->    3.958   <-- moved
+     kept_length_all_beds_mm_per_mm2                                   3.947 ->    3.990   <-- moved
+     below_cut_length_superficial_mm_per_mm2                           2.987 ->    2.931   <-- moved
+     drawn_length_not_superficial_mm_per_mm2                           0.000 ->    0.160   <-- moved
+     kept_across_1.2mm_superficial_arterial                           14.000 ->   14.000
+     kept_across_1.2mm_all_beds_arterial                              14.000 ->   14.000
+     kept_across_1.2mm_superficial_venous                             16.000 ->   16.000
+     kept_across_1.2mm_all_beds_venous                                16.000 ->   16.000
+     twigs_below_cut_per_mm2_arterial                                  7.111 ->    7.111
+     twigs_below_cut_on_a_superficial_kept_vessel_per_mm2_arterial     7.111 ->    7.111
+     twigs_below_cut_themselves_superficial_per_mm2_arterial           7.111 ->    7.000   <-- moved
+     twigs_below_cut_per_mm2_venous                                    7.333 ->    7.333
+     twigs_below_cut_on_a_superficial_kept_vessel_per_mm2_venous       7.333 ->    7.222   <-- moved
+     twigs_below_cut_themselves_superficial_per_mm2_venous             7.333 ->    6.778   <-- moved
+     artery_vein_crossings_kept_superficial                           21.000 ->   19.000   <-- moved
+     piece_pairs_crossing                                             21.000 ->   19.000   <-- moved
+     of_them_lumens_overlap_in_depth                                   0.000 ->    0.000
+=== lobules 6003 T6+T3@20: drawn pieces 10256 (off their rows by at most 4.0e-16 mm), treated 6361
+  A  nodes moved 6136 (largest 19.4 um, rms 7.4), in depth 1443; bed changed 1106; lumen changed 0; role pathway 4169 (pieces below 15 um: 4169); t3 {'twigs_that_dive': 72, 'pieces': 1106, 'to_the_deep_bed': 6}
+     treated pieces: length x 1.051 in all (median 1.014, 99th percentile 1.96, largest 11.0, least 0.29; 51 more than doubled, 11 less than half); turned in the plane by 9.3 deg in the median, 27 at the 99th percentile, 143 at most; 14 by more than 45, 2 by more than 90
+     turns between two consecutive treated pieces over 45 deg: 39 before, 62 after; over 90 deg: 26 before, 33 after (of 6126)
+     other pieces whose length changed 1012 (their length x 0.879; 32 more than doubled); other pieces under 1 um before / after [32, 32]
+  B  held nodes 3925; blood from the held arterial nodes 0.01470 -> 0.01450 mm3/s (x 0.9867); unsolved pieces [414, 414]
+     bed 1: capillary flow x 0.9937; mean speed 0.258 -> 0.255 mm/s, median 0.136 -> 0.136; SD over mean 1.334 -> 1.331; slow share 0.147 -> 0.147; tiles of 0.5 mm: x 0.971 to 1.024
+     bed 2: capillary flow x 0.9896; mean speed 0.163 -> 0.162 mm/s, median 0.088 -> 0.087; SD over mean 1.264 -> 1.263; slow share 0.113 -> 0.116; tiles of 0.5 mm: x 0.964 to 1.043
+     bed 3: capillary flow x 0.9893; mean speed 0.119 -> 0.117 mm/s, median 0.068 -> 0.067; SD over mean 1.249 -> 1.249; slow share 0.112 -> 0.112; tiles of 0.5 mm: x 0.940 to 1.066
+  C  target (label cut 15 um): before -> after
+     kept_length_superficial_mm_per_mm2                                4.091 ->    3.891   <-- moved
+     kept_length_all_beds_mm_per_mm2                                   4.091 ->    4.128   <-- moved
+     below_cut_length_superficial_mm_per_mm2                           3.176 ->    2.746   <-- moved
+     drawn_length_not_superficial_mm_per_mm2                           0.000 ->    0.740   <-- moved
+     kept_across_1.2mm_superficial_arterial                           15.000 ->   16.000   <-- moved
+     kept_across_1.2mm_all_beds_arterial                              15.000 ->   16.000   <-- moved
+     kept_across_1.2mm_superficial_venous                             14.000 ->   13.000   <-- moved
+     kept_across_1.2mm_all_beds_venous                                14.000 ->   14.000
+     twigs_below_cut_per_mm2_arterial                                  6.444 ->    6.444
+     twigs_below_cut_on_a_superficial_kept_vessel_per_mm2_arterial     6.444 ->    5.889   <-- moved
+     twigs_below_cut_themselves_superficial_per_mm2_arterial           6.444 ->    5.778   <-- moved
+     twigs_below_cut_per_mm2_venous                                    7.778 ->    7.778
+     twigs_below_cut_on_a_superficial_kept_vessel_per_mm2_venous       7.778 ->    6.889   <-- moved
+     twigs_below_cut_themselves_superficial_per_mm2_venous             7.778 ->    6.000   <-- moved
+     artery_vein_crossings_kept_superficial                           20.000 ->   21.000   <-- moved
+     piece_pairs_crossing                                             20.000 ->   21.000   <-- moved
+     of_them_lumens_overlap_in_depth                                   0.000 ->    0.000
+=== lobules 6003 T6@20: drawn pieces 10256 (off their rows by at most 4.0e-16 mm), treated 6361
+  A  nodes moved 6136 (largest 19.4 um, rms 7.4), in depth 0; bed changed 0; lumen changed 0; role pathway 4169 (pieces below 15 um: 4169); t3 None
+     treated pieces: length x 1.026 in all (median 1.014, 99th percentile 1.27, largest 2.2, least 0.29; 2 more than doubled, 8 less than half); turned in the plane by 9.3 deg in the median, 27 at the 99th percentile, 143 at most; 14 by more than 45, 2 by more than 90
+     turns between two consecutive treated pieces over 45 deg: 39 before, 62 after; over 90 deg: 26 before, 33 after (of 6126)
+     other pieces whose length changed 591 (their length x 1.231; 32 more than doubled); other pieces under 1 um before / after [32, 32]
+  B  held nodes 3925; blood from the held arterial nodes 0.01470 -> 0.01449 mm3/s (x 0.9854); unsolved pieces [414, 414]
+     bed 1: capillary flow x 0.9939; mean speed 0.258 -> 0.255 mm/s, median 0.136 -> 0.137; SD over mean 1.334 -> 1.330; slow share 0.147 -> 0.147; tiles of 0.5 mm: x 0.971 to 1.027
+     bed 2: capillary flow x 0.9874; mean speed 0.163 -> 0.161 mm/s, median 0.088 -> 0.087; SD over mean 1.264 -> 1.264; slow share 0.113 -> 0.117; tiles of 0.5 mm: x 0.964 to 0.998
+     bed 3: capillary flow x 0.9868; mean speed 0.119 -> 0.117 mm/s, median 0.068 -> 0.067; SD over mean 1.249 -> 1.249; slow share 0.112 -> 0.113; tiles of 0.5 mm: x 0.962 to 1.010
+  C  target (label cut 15 um): before -> after
+     kept_length_superficial_mm_per_mm2                                4.091 ->    4.128   <-- moved
+     kept_length_all_beds_mm_per_mm2                                   4.091 ->    4.128   <-- moved
+     below_cut_length_superficial_mm_per_mm2                           3.176 ->    3.249   <-- moved
+     drawn_length_not_superficial_mm_per_mm2                           0.000 ->    0.000
+     kept_across_1.2mm_superficial_arterial                           15.000 ->   16.000   <-- moved
+     kept_across_1.2mm_all_beds_arterial                              15.000 ->   16.000   <-- moved
+     kept_across_1.2mm_superficial_venous                             14.000 ->   14.000
+     kept_across_1.2mm_all_beds_venous                                14.000 ->   14.000
+     twigs_below_cut_per_mm2_arterial                                  6.444 ->    6.444
+     twigs_below_cut_on_a_superficial_kept_vessel_per_mm2_arterial     6.444 ->    6.444
+     twigs_below_cut_themselves_superficial_per_mm2_arterial           6.444 ->    6.444
+     twigs_below_cut_per_mm2_venous                                    7.778 ->    7.778
+     twigs_below_cut_on_a_superficial_kept_vessel_per_mm2_venous       7.778 ->    7.778
+     twigs_below_cut_themselves_superficial_per_mm2_venous             7.778 ->    7.778
+     artery_vein_crossings_kept_superficial                           20.000 ->   22.000   <-- moved
+     piece_pairs_crossing                                             20.000 ->   22.000   <-- moved
+     of_them_lumens_overlap_in_depth                                   0.000 ->    0.000
+=== sprouts 6001 T6+T3@20: drawn pieces 10966 (off their rows by at most 3.1e-16 mm), treated 6779
+  A  nodes moved 6534 (largest 19.5 um, rms 7.7), in depth 1602; bed changed 1318; lumen changed 0; role pathway 4332 (pieces below 15 um: 4332); t3 {'twigs_that_dive': 74, 'pieces': 1318, 'to_the_deep_bed': 3}
+     treated pieces: length x 1.046 in all (median 1.015, 99th percentile 1.88, largest 7.4, least 0.34; 48 more than doubled, 9 less than half); turned in the plane by 9.5 deg in the median, 28 at the 99th percentile, 123 at most; 15 by more than 45, 5 by more than 90
+     turns between two consecutive treated pieces over 45 deg: 42 before, 63 after; over 90 deg: 35 before, 43 after (of 6540)
+     other pieces whose length changed 1579 (their length x 1.014; 43 more than doubled); other pieces under 1 um before / after [88, 102]
+  B  held nodes 4216; blood from the held arterial nodes 0.03223 -> 0.03197 mm3/s (x 0.9920); unsolved pieces [470, 470]
+     bed 1: capillary flow x 0.9971; mean speed 0.336 -> 0.333 mm/s, median 0.176 -> 0.174; SD over mean 1.433 -> 1.425; slow share 0.154 -> 0.153; tiles of 0.5 mm: x 0.976 to 1.021
+     bed 2: capillary flow x 1.0049; mean speed 0.234 -> 0.236 mm/s, median 0.141 -> 0.141; SD over mean 1.241 -> 1.243; slow share 0.101 -> 0.100; tiles of 0.5 mm: x 0.949 to 1.066
+     bed 3: capillary flow x 1.0145; mean speed 0.198 -> 0.201 mm/s, median 0.126 -> 0.127; SD over mean 1.150 -> 1.157; slow share 0.099 -> 0.100; tiles of 0.5 mm: x 0.971 to 1.085
+  C  target (label cut 15 um): before -> after
+     kept_length_superficial_mm_per_mm2                                4.184 ->    3.781   <-- moved
+     kept_length_all_beds_mm_per_mm2                                   4.184 ->    4.234   <-- moved
+     below_cut_length_superficial_mm_per_mm2                           3.248 ->    2.670   <-- moved
+     drawn_length_not_superficial_mm_per_mm2                           0.000 ->    1.112   <-- moved
+     kept_across_1.2mm_superficial_arterial                           15.000 ->   14.000   <-- moved
+     kept_across_1.2mm_all_beds_arterial                              15.000 ->   15.000
+     kept_across_1.2mm_superficial_venous                             13.000 ->   11.000   <-- moved
+     kept_across_1.2mm_all_beds_venous                                13.000 ->   14.000   <-- moved
+     twigs_below_cut_per_mm2_arterial                                  7.889 ->    7.889
+     twigs_below_cut_on_a_superficial_kept_vessel_per_mm2_arterial     7.889 ->    6.889   <-- moved
+     twigs_below_cut_themselves_superficial_per_mm2_arterial           7.889 ->    6.667   <-- moved
+     twigs_below_cut_per_mm2_venous                                    7.778 ->    7.778
+     twigs_below_cut_on_a_superficial_kept_vessel_per_mm2_venous       7.778 ->    6.333   <-- moved
+     twigs_below_cut_themselves_superficial_per_mm2_venous             7.778 ->    6.000   <-- moved
+     artery_vein_crossings_kept_superficial                           11.000 ->   10.000   <-- moved
+     piece_pairs_crossing                                             11.000 ->   10.000   <-- moved
+     of_them_lumens_overlap_in_depth                                   0.000 ->    0.000

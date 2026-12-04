@@ -1,0 +1,717 @@
+{
+ "device": "triton_3mm",
+ "target": "B",
+ "sets": [
+  [
+   "octagon",
+   "self_w"
+  ]
+ ],
+ "fixed": {},
+ "cost_statistics": {
+  "scan": [
+   "ridge_over_V",
+   "ridge_beading_cv",
+   "wide_grain_cv",
+   "wide_edge_um",
+   "V_over_W"
+  ],
+  "region": [
+   "ridge_over_W",
+   "ridge_beading_cv"
+  ]
+ },
+ "dropped_from_the_cost": null,
+ "forms": {
+  "W-D17": {
+   "form": "W-D17",
+   "device": "triton_3mm",
+   "sets": [
+    "octagon self_w (10 pictures, target B)"
+   ],
+   "fixed": {},
+   "free": [
+    "cv",
+    "lnb",
+    "depth",
+    "smooth",
+    "lmax"
+   ],
+   "theta": {
+    "cv": 0.38111719404278477,
+    "B": 0.7108223842058997,
+    "depth": 5.0919933963444155,
+    "smooth": 0.16995656853934868,
+    "lmax": 10.193277836919123,
+    "pairs": 3.0
+   },
+   "cost": 0.017853867390647683,
+   "misses_in_sd": {
+    "octagon:ridge_over_V": 0.09,
+    "octagon:ridge_beading_cv": -0.062,
+    "octagon:wide_grain_cv": 0.074,
+    "octagon:wide_edge_um": -0.007,
+    "octagon:V_over_W": 0.019
+   },
+   "cost_by_pairs": {
+    "1": 0.027235971369108807,
+    "2": 0.062211242214886414,
+    "3": 0.017853867390647683
+   },
+   "theta_by_pairs": {
+    "1": {
+     "cv": 0.3374923948794176,
+     "B": 0.7117385630357141,
+     "depth": 12.970024603020034,
+     "smooth": 0.18277408916977822,
+     "lmax": 8.353439469619996
+    },
+    "2": {
+     "cv": 0.40131819242526023,
+     "B": 0.6395026439514387,
+     "depth": 2.6784172832726205,
+     "smooth": 0.16247726221321923,
+     "lmax": 10.000924027336637
+    },
+    "3": {
+     "cv": 0.38111719404278477,
+     "B": 0.7108223842058997,
+     "depth": 5.0919933963444155,
+     "smooth": 0.16995656853934868,
+     "lmax": 10.193277836919123
+    }
+   },
+   "surface_residual_sd": {
+    "octagon:ridge_over_V": 0.713,
+    "octagon:ridge_beading_cv": 0.417,
+    "octagon:wide_grain_cv": 0.927,
+    "octagon:wide_edge_um": 0.382,
+    "octagon:V_over_W": 0.493
+   },
+   "surface_degree": {
+    "octagon:ridge_over_V": "with squares",
+    "octagon:ridge_beading_cv": "with squares and products",
+    "octagon:wide_grain_cv": "first degree",
+    "octagon:wide_edge_um": "first degree",
+    "octagon:V_over_W": "with squares and products"
+   },
+   "surface_left_out_error_sd": {
+    "octagon:ridge_over_V": [
+     0.8419037642584575,
+     0.7102335631736708,
+     0.7977721276522663
+    ],
+    "octagon:ridge_beading_cv": [
+     0.8680152600703711,
+     0.8211615225853334,
+     0.5470727505248528
+    ],
+    "octagon:wide_grain_cv": [
+     0.9203529903593691,
+     0.9722919482976331,
+     0.9991552502933178
+    ],
+    "octagon:wide_edge_um": [
+     0.37812819316731444,
+     0.4101018625503613,
+     0.40205274046348943
+    ],
+    "octagon:V_over_W": [
+     0.8102909207615089,
+     0.7558621571480671,
+     0.604927099715084
+    ]
+   },
+   "interval": {
+    "cv": [
+     0.25056856379690934,
+     0.42922418566964293
+    ],
+    "B": [
+     0.32411370478339374,
+     0.8
+    ],
+    "depth": [
+     0.0,
+     16.338469580273333
+    ],
+    "smooth": [
+     0.09213797642264387,
+     0.2717436540703182
+    ],
+    "lmax": [
+     6.594609157491845,
+     12.713797142758596
+    ],
+    "pairs": [
+     3.0,
+     3.0
+    ]
+   },
+   "interval_68": {
+    "cv": [
+     0.28563753977053163,
+     0.39000726688526033
+    ],
+    "B": [
+     0.43487371377923056,
+     0.7380508861152951
+    ],
+    "depth": [
+     1.9869652802561601,
+     12.752063540529777
+    ],
+    "smooth": [
+     0.14798655132875202,
+     0.21749558893120832
+    ],
+    "lmax": [
+     8.044008108287185,
+     11.405487117685581
+    ],
+    "pairs": [
+     3.0,
+     3.0
+    ]
+   },
+   "bootstrap_median": {
+    "cv": 0.33971202392118244,
+    "B": 0.5877516282197511,
+    "depth": 8.16566546994656,
+    "smooth": 0.17660750828650265,
+    "lmax": 10.046414874128143,
+    "pairs": 3.0
+   },
+   "at_the_box": {
+    "cv": 0.0,
+    "B": 0.08666666666666667,
+    "depth": 0.09333333333333334,
+    "smooth": 0.0,
+    "lmax": 0.006666666666666667,
+    "pairs": 1.0
+   },
+   "pairs_lowest_cost_share": {
+    "1": 0.49333333333333335,
+    "2": 0.22666666666666666,
+    "3": 0.28
+   },
+   "bootstrap_cost_median": 0.03585374601801939,
+   "boot": 150,
+   "sd_between_real_pictures": {
+    "octagon:ridge_over_V": 0.020926732620937732,
+    "octagon:ridge_beading_cv": 0.007188773355007844,
+    "octagon:wide_grain_cv": 0.014247415806574012,
+    "octagon:wide_edge_um": 1.9589668455938976,
+    "octagon:V_over_W": 0.019598428990731206
+   },
+   "rows": {
+    "octagon": 80
+   }
+  },
+  "W-I1": {
+   "form": "W-I1",
+   "device": "triton_3mm",
+   "sets": [
+    "octagon self_w (10 pictures, target B)"
+   ],
+   "fixed": {},
+   "free": [
+    "cv",
+    "lnb",
+    "depth",
+    "smooth",
+    "lmax"
+   ],
+   "theta": {
+    "cv": 0.38267441229662297,
+    "B": 0.3049369986314714,
+    "depth": 0.9980536521583706,
+    "smooth": 0.2068658415646937,
+    "lmax": 11.582462785678,
+    "pairs": 3.0
+   },
+   "cost": 1.891262989637384e-11,
+   "misses_in_sd": {
+    "octagon:ridge_over_V": -0.0,
+    "octagon:ridge_beading_cv": -0.0,
+    "octagon:wide_grain_cv": 0.0,
+    "octagon:wide_edge_um": -0.0,
+    "octagon:V_over_W": -0.0
+   },
+   "cost_by_pairs": {
+    "1": 3.204228833052718e-14,
+    "2": 2.478468413945887e-13,
+    "3": 1.891262989637384e-11
+   },
+   "theta_by_pairs": {
+    "1": {
+     "cv": 0.34486316265488304,
+     "B": 0.5656679425929512,
+     "depth": 6.978386469110786,
+     "smooth": 0.2082891175306879,
+     "lmax": 5.970066002324586
+    },
+    "2": {
+     "cv": 0.3802841699902249,
+     "B": 0.5856442416008509,
+     "depth": 1.4387269437135688,
+     "smooth": 0.20863898974298084,
+     "lmax": 6.4672009369175125
+    },
+    "3": {
+     "cv": 0.38267441229662297,
+     "B": 0.3049369986314714,
+     "depth": 0.9980536521583706,
+     "smooth": 0.2068658415646937,
+     "lmax": 11.582462785678
+    }
+   },
+   "surface_residual_sd": {
+    "octagon:ridge_over_V": 0.709,
+    "octagon:ridge_beading_cv": 0.519,
+    "octagon:wide_grain_cv": 0.965,
+    "octagon:wide_edge_um": 0.429,
+    "octagon:V_over_W": 0.443
+   },
+   "surface_degree": {
+    "octagon:ridge_over_V": "with squares",
+    "octagon:ridge_beading_cv": "with squares and products",
+    "octagon:wide_grain_cv": "first degree",
+    "octagon:wide_edge_um": "first degree",
+    "octagon:V_over_W": "with squares and products"
+   },
+   "surface_left_out_error_sd": {
+    "octagon:ridge_over_V": [
+     0.8507947699510864,
+     0.7297843280769981,
+     0.742577991518899
+    ],
+    "octagon:ridge_beading_cv": [
+     0.9442792839360082,
+     0.8176863191992112,
+     0.6449092546674264
+    ],
+    "octagon:wide_grain_cv": [
+     0.9591992431477384,
+     1.0076762237388028,
+     0.972373450706531
+    ],
+    "octagon:wide_edge_um": [
+     0.4178204019596124,
+     0.4566918075105675,
+     0.4724307943119208
+    ],
+    "octagon:V_over_W": [
+     0.7383436350643103,
+     0.6701923543289735,
+     0.5453537557464692
+    ]
+   },
+   "interval": {
+    "cv": [
+     0.19351596988792336,
+     0.43914059899177577
+    ],
+    "B": [
+     0.2371776706588227,
+     0.8
+    ],
+    "depth": [
+     0.0,
+     20.0
+    ],
+    "smooth": [
+     0.09947171897379169,
+     0.26873251492722905
+    ],
+    "lmax": [
+     4.487667572336013,
+     13.246482805627958
+    ],
+    "pairs": [
+     3.0,
+     3.0
+    ]
+   },
+   "interval_68": {
+    "cv": [
+     0.2524225508755555,
+     0.36854112739784994
+    ],
+    "B": [
+     0.31268959922770045,
+     0.6226240078078623
+    ],
+    "depth": [
+     2.186666215466916,
+     17.759973626972155
+    ],
+    "smooth": [
+     0.14121153007362827,
+     0.22279717287188724
+    ],
+    "lmax": [
+     5.638999040628449,
+     12.25488098773408
+    ],
+    "pairs": [
+     3.0,
+     3.0
+    ]
+   },
+   "bootstrap_median": {
+    "cv": 0.3155492872961676,
+    "B": 0.4853024195435306,
+    "depth": 7.531854747214316,
+    "smooth": 0.1854155263557435,
+    "lmax": 10.231750517550985,
+    "pairs": 3.0
+   },
+   "at_the_box": {
+    "cv": 0.006666666666666667,
+    "B": 0.05333333333333334,
+    "depth": 0.14,
+    "smooth": 0.0,
+    "lmax": 0.0,
+    "pairs": 1.0
+   },
+   "pairs_lowest_cost_share": {
+    "1": 0.41333333333333333,
+    "2": 0.22666666666666666,
+    "3": 0.36
+   },
+   "bootstrap_cost_median": 8.007657051660776e-11,
+   "boot": 150,
+   "misses_at_the_planted_point": {
+    "octagon:ridge_over_V": -0.470851820176869,
+    "octagon:ridge_beading_cv": -0.05145182696593317,
+    "octagon:wide_grain_cv": 1.0609219463849264,
+    "octagon:wide_edge_um": 0.1378067378092116,
+    "octagon:V_over_W": -0.3392148411245567
+   },
+   "sd_between_real_pictures": {
+    "octagon:ridge_over_V": 0.020926732620937732,
+    "octagon:ridge_beading_cv": 0.007188773355007844,
+    "octagon:wide_grain_cv": 0.014247415806574012,
+    "octagon:wide_edge_um": 1.9589668455938976,
+    "octagon:V_over_W": 0.019598428990731206
+   },
+   "rows": {
+    "octagon": 80
+   }
+  },
+  "W-light": {
+   "form": "W-light",
+   "device": "triton_3mm",
+   "sets": [
+    "octagon self_w (10 pictures, target B)"
+   ],
+   "fixed": {},
+   "free": [
+    "cv",
+    "lnb",
+    "smooth",
+    "wcap",
+    "twide"
+   ],
+   "theta": {
+    "cv": 0.5516455920194313,
+    "B": 0.6919423145758478,
+    "smooth": 0.19058377207536048,
+    "wcap": 0.4,
+    "twide": 0.758100553922107,
+    "pairs": 3.0
+   },
+   "cost": 0.006043928154127952,
+   "misses_in_sd": {
+    "octagon:ridge_over_V": -0.004,
+    "octagon:ridge_beading_cv": -0.003,
+    "octagon:wide_grain_cv": 0.038,
+    "octagon:wide_edge_um": -0.041,
+    "octagon:V_over_W": 0.054
+   },
+   "cost_by_pairs": {
+    "1": 0.3630534468232717,
+    "2": 0.1085063475613099,
+    "3": 0.006043928154127952
+   },
+   "theta_by_pairs": {
+    "1": {
+     "cv": 0.6,
+     "B": 0.6824372574175042,
+     "smooth": 0.10266249972424289,
+     "wcap": 0.38803574020388537,
+     "twide": 0.8755325597183334
+    },
+    "2": {
+     "cv": 0.6,
+     "B": 0.7618132946268509,
+     "smooth": 0.1524143894758606,
+     "wcap": 0.4,
+     "twide": 0.8012010005594791
+    },
+    "3": {
+     "cv": 0.5516455920194313,
+     "B": 0.6919423145758478,
+     "smooth": 0.19058377207536048,
+     "wcap": 0.4,
+     "twide": 0.758100553922107
+    }
+   },
+   "surface_residual_sd": {
+    "octagon:ridge_over_V": 0.512,
+    "octagon:ridge_beading_cv": 0.489,
+    "octagon:wide_grain_cv": 0.428,
+    "octagon:wide_edge_um": 0.255,
+    "octagon:V_over_W": 0.25
+   },
+   "surface_degree": {
+    "octagon:ridge_over_V": "with squares and products",
+    "octagon:ridge_beading_cv": "with squares and products",
+    "octagon:wide_grain_cv": "first degree",
+    "octagon:wide_edge_um": "first degree",
+    "octagon:V_over_W": "with squares and products"
+   },
+   "surface_left_out_error_sd": {
+    "octagon:ridge_over_V": [
+     1.0350258088154762,
+     0.8553570208665674,
+     0.5996084193535942
+    ],
+    "octagon:ridge_beading_cv": [
+     0.6868438345301566,
+     0.7176307459427762,
+     0.583255367322651
+    ],
+    "octagon:wide_grain_cv": [
+     0.4222445059565232,
+     0.4268555882775214,
+     0.5286807391262645
+    ],
+    "octagon:wide_edge_um": [
+     0.2457515288584538,
+     0.2660812214323713,
+     0.26649207792147284
+    ],
+    "octagon:V_over_W": [
+     0.34786693757566023,
+     0.32673726817431115,
+     0.3029417982144314
+    ]
+   },
+   "interval": {
+    "cv": [
+     0.45737716602599193,
+     0.6
+    ],
+    "B": [
+     0.272437503072442,
+     0.8
+    ],
+    "smooth": [
+     0.1220663521870238,
+     0.25821441583234167
+    ],
+    "wcap": [
+     0.0,
+     0.4
+    ],
+    "twide": [
+     0.6,
+     1.315487992971244
+    ],
+    "pairs": [
+     3.0,
+     3.0
+    ]
+   },
+   "interval_68": {
+    "cv": [
+     0.49064603797019535,
+     0.5590006064285375
+    ],
+    "B": [
+     0.36161441817432133,
+     0.6676218792780418
+    ],
+    "smooth": [
+     0.16016728397534172,
+     0.23403944240059482
+    ],
+    "wcap": [
+     0.10189140319024433,
+     0.38722759212797564
+    ],
+    "twide": [
+     0.7291096532721902,
+     0.98759854171376
+    ],
+    "pairs": [
+     3.0,
+     3.0
+    ]
+   },
+   "bootstrap_median": {
+    "cv": 0.5234959582475727,
+    "B": 0.5085971950762744,
+    "smooth": 0.19577148195532884,
+    "wcap": 0.27334808285815765,
+    "twide": 0.8753999134481191,
+    "pairs": 3.0
+   },
+   "at_the_box": {
+    "cv": 0.06666666666666667,
+    "B": 0.05333333333333334,
+    "smooth": 0.0,
+    "wcap": 0.18,
+    "twide": 0.06,
+    "pairs": 1.0
+   },
+   "pairs_lowest_cost_share": {
+    "1": 0.08,
+    "2": 0.10666666666666667,
+    "3": 0.8133333333333334
+   },
+   "bootstrap_cost_median": 7.804031265873071e-05,
+   "boot": 150,
+   "sd_between_real_pictures": {
+    "octagon:ridge_over_V": 0.020926732620937732,
+    "octagon:ridge_beading_cv": 0.007188773355007844,
+    "octagon:wide_grain_cv": 0.014247415806574012,
+    "octagon:wide_edge_um": 1.9589668455938976,
+    "octagon:V_over_W": 0.019598428990731206
+   },
+   "rows": {
+    "octagon": 80
+   }
+  },
+  "LN-D17": {
+   "form": "LN-D17",
+   "device": "triton_3mm",
+   "sets": [
+    "octagon self_w (10 pictures, target B)"
+   ],
+   "fixed": {},
+   "free": [
+    "cv",
+    "lnb",
+    "smooth"
+   ],
+   "theta": {
+    "cv": 0.44530163212812024,
+    "B": 0.5779426527192162,
+    "smooth": 0.2278624707961579
+   },
+   "cost": 0.23621012692678506,
+   "misses_in_sd": {
+    "octagon:ridge_over_V": 0.221,
+    "octagon:ridge_beading_cv": -0.013,
+    "octagon:wide_grain_cv": 0.154,
+    "octagon:wide_edge_um": 0.358,
+    "octagon:V_over_W": -0.187
+   },
+   "cost_by_pairs": null,
+   "theta_by_pairs": null,
+   "surface_residual_sd": {
+    "octagon:ridge_over_V": 0.677,
+    "octagon:ridge_beading_cv": 0.465,
+    "octagon:wide_grain_cv": 0.448,
+    "octagon:wide_edge_um": 0.279,
+    "octagon:V_over_W": 0.331
+   },
+   "surface_degree": {
+    "octagon:ridge_over_V": "with squares and products",
+    "octagon:ridge_beading_cv": "with squares and products",
+    "octagon:wide_grain_cv": "with squares and products",
+    "octagon:wide_edge_um": "with squares",
+    "octagon:V_over_W": "with squares"
+   },
+   "surface_left_out_error_sd": {
+    "octagon:ridge_over_V": [
+     0.7797117149258201,
+     0.7001559451113709,
+     0.6615216954139115
+    ],
+    "octagon:ridge_beading_cv": [
+     0.5514451970524368,
+     0.583474842408754,
+     0.4777614485450793
+    ],
+    "octagon:wide_grain_cv": [
+     0.5251966912726824,
+     0.5459754145729984,
+     0.4866679679504242
+    ],
+    "octagon:wide_edge_um": [
+     0.26745985479209866,
+     0.256057636066138,
+     0.2667920034051713
+    ],
+    "octagon:V_over_W": [
+     0.33731573860024966,
+     0.33545686779709644,
+     0.351796548736993
+    ]
+   },
+   "interval": {
+    "cv": [
+     0.383767047775885,
+     0.4917370329070375
+    ],
+    "B": [
+     0.43198011219988713,
+     0.8
+    ],
+    "smooth": [
+     0.17380691275205912,
+     0.2667859098433509
+    ]
+   },
+   "interval_68": {
+    "cv": [
+     0.4135790167314127,
+     0.46297659591851087
+    ],
+    "B": [
+     0.5280468069179717,
+     0.6753740464222855
+    ],
+    "smooth": [
+     0.1973240871988152,
+     0.23852638635455503
+    ]
+   },
+   "bootstrap_median": {
+    "cv": 0.4405639459599848,
+    "B": 0.6002563405271011,
+    "smooth": 0.2203873943582102
+   },
+   "at_the_box": {
+    "cv": 0.02666666666666667,
+    "B": 0.04,
+    "smooth": 0.0
+   },
+   "bootstrap_cost_median": 0.22389999177676304,
+   "boot": 150,
+   "sd_between_real_pictures": {
+    "octagon:ridge_over_V": 0.020926732620937732,
+    "octagon:ridge_beading_cv": 0.007188773355007844,
+    "octagon:wide_grain_cv": 0.014247415806574012,
+    "octagon:wide_edge_um": 1.9589668455938976,
+    "octagon:V_over_W": 0.019598428990731206
+   },
+   "rows": {
+    "octagon": 50
+   }
+  }
+ },
+ "planted": {
+  "form": "W-I1",
+  "cv": 0.4,
+  "B": 0.36,
+  "depth": 10.0,
+  "smooth": 0.22,
+  "lmax": 8.0,
+  "pairs": 3.0
+ }
+}

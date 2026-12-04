@@ -1,0 +1,3750 @@
+{
+ "lobules_6001_3/none": {
+  "record": {
+   "law": "none",
+   "pieces": 187481,
+   "vessels": 22149,
+   "junctions": 15961,
+   "rounds": 0,
+   "last_step": null,
+   "sources": 836,
+   "held_pressures": 945,
+   "prescribed_outflows": 257,
+   "unsolved_junctions": 0,
+   "parts_held_at_their_largest_outflow": 31,
+   "pieces_outside_a_vessel": 0
+  },
+  "seconds": 0.3,
+  "vessels": 13142,
+  "capillary_mm_in_field": 816.9045660783753,
+  "speed_red_mm_s": {
+   "mean": 0.8413709848121785,
+   "median": 0.4793206420350433,
+   "sd_over_mean": 1.2439590941318661
+  },
+  "blood_flow_pl_s": {
+   "mean": 16.340936672425656,
+   "median": 8.44140371340623
+  },
+  "hd": {
+   "mean": 0.4,
+   "q10": 0.4,
+   "q50": 0.4,
+   "q90": 0.4
+  },
+  "cells_per_mm_as_solved": 136.50949694147252,
+  "red_flux_cells_s": {
+   "mean": 87.15166225293686,
+   "sd_over_mean": 1.406696656036172
+  },
+  "share_of_length": {
+   "no_cells": 0.0,
+   "line_density_under_0.1_of_mean": 0.0,
+   "line_density_under_0.2_of_mean": 0.0,
+   "line_density_under_0.33_of_mean": 0.0,
+   "line_density_under_0.5_of_mean": 0.001927969596019596,
+   "red_flux_under_0.1_of_mean": 0.12303895517870587,
+   "red_flux_under_0.2_of_mean": 0.23468913062328753,
+   "red_flux_under_0.33_of_mean": 0.36674457064452376,
+   "speed_under_0.1_of_mean": 0.10163080016632166,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.0924684260338752
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0
+  },
+  "by_bed_mm": {
+   "0": 116.44390535620721,
+   "1": 286.11509822497806,
+   "2": 196.4135122060202,
+   "3": 202.25078124200974,
+   "4": 15.681269049160122
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.28275926030746623,
+   "share_of_them_with_line_under_0.33": 0.0,
+   "share_of_the_longer_with_line_under_0.33": 0.0,
+   "share_of_the_low_length_that_is_short": 0.0
+  },
+  "cross_links_of_the_design": {
+   "share_of_length": 0.21348224818305245,
+   "share_of_them_with_line_under_0.33": 0.0,
+   "share_of_the_ways_with_line_under_0.33": 0.0,
+   "share_of_the_low_length_that_is_cross_link": 0.0,
+   "median_line_density_over_mean_cross": 0.9699114835799528,
+   "median_line_density_over_mean_ways": 0.9680963984240001,
+   "median_red_flux_over_mean_cross": 0.4095065016917933,
+   "median_red_flux_over_mean_ways": 0.5625356517851863
+  },
+  "against_the_table": {
+   "pieces": 187478,
+   "median": 2.8169305374230786e-14,
+   "p99": 7.062015678091955e-13,
+   "largest": 2.453422862368466e-11
+  }
+ },
+ "lobules_6001_3/human": {
+  "record": {
+   "law": "human",
+   "pieces": 187481,
+   "vessels": 22149,
+   "junctions": 15961,
+   "rounds": 18,
+   "last_step": [
+    0.0033487029669375017,
+    1.9011740463255874e-05
+   ],
+   "sources": 836,
+   "held_pressures": 945,
+   "prescribed_outflows": 257,
+   "unsolved_junctions": 0,
+   "parts_held_at_their_largest_outflow": 31,
+   "pieces_outside_a_vessel": 0
+  },
+  "seconds": 11.0,
+  "vessels": 13142,
+  "capillary_mm_in_field": 816.9045660783753,
+  "speed_red_mm_s": {
+   "mean": 0.9154123489541292,
+   "median": 0.5611174912283081,
+   "sd_over_mean": 1.1560232429489612
+  },
+  "blood_flow_pl_s": {
+   "mean": 17.28618486503879,
+   "median": 9.88517868238993
+  },
+  "hd": {
+   "mean": 0.33625313309414046,
+   "q10": 0.17670598049678649,
+   "q50": 0.3343778251244744,
+   "q90": 0.489279091137786
+  },
+  "cells_per_mm_as_solved": 117.07983472337368,
+  "red_flux_cells_s": {
+   "mean": 86.52705940225428,
+   "sd_over_mean": 1.414113742118869
+  },
+  "share_of_length": {
+   "no_cells": 0.0,
+   "line_density_under_0.1_of_mean": 0.006316535932527793,
+   "line_density_under_0.2_of_mean": 0.026920461650325255,
+   "line_density_under_0.33_of_mean": 0.07232681413886172,
+   "line_density_under_0.5_of_mean": 0.17757608074832715,
+   "red_flux_under_0.1_of_mean": 0.13122194472185322,
+   "red_flux_under_0.2_of_mean": 0.2465089977114249,
+   "red_flux_under_0.33_of_mean": 0.37523170421699126,
+   "speed_under_0.1_of_mean": 0.06728787097319099,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.06401641277745114
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.11488987874035096,
+   "1": 0.062439758802043895,
+   "2": 0.08129271731284234,
+   "3": 0.05333144936676121,
+   "4": 0.06935697639824952
+  },
+  "by_bed_mm": {
+   "0": 116.44390535620721,
+   "1": 286.11509822497806,
+   "2": 196.4135122060202,
+   "3": 202.25078124200974,
+   "4": 15.681269049160122
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.28275926030746623,
+   "share_of_them_with_line_under_0.33": 0.057682226795926994,
+   "share_of_the_longer_with_line_under_0.33": 0.07810017928035018,
+   "share_of_the_low_length_that_is_short": 0.22550673599959173
+  },
+  "cross_links_of_the_design": {
+   "share_of_length": 0.21348224818305245,
+   "share_of_them_with_line_under_0.33": 0.08560708992030076,
+   "share_of_the_ways_with_line_under_0.33": 0.06872218713106293,
+   "share_of_the_low_length_that_is_cross_link": 0.2526807551830895,
+   "median_line_density_over_mean_cross": 0.8246886467228632,
+   "median_line_density_over_mean_ways": 0.9159923519826708,
+   "median_red_flux_over_mean_cross": 0.4047237645151979,
+   "median_red_flux_over_mean_ways": 0.5612574118100128
+  }
+ },
+ "lobules_6001_3/rat_refit": {
+  "record": {
+   "law": "rat_refit",
+   "pieces": 187481,
+   "vessels": 22149,
+   "junctions": 15961,
+   "rounds": 17,
+   "last_step": [
+    0.0034329216460009093,
+    2.029037058965526e-05
+   ],
+   "sources": 836,
+   "held_pressures": 945,
+   "prescribed_outflows": 257,
+   "unsolved_junctions": 0,
+   "parts_held_at_their_largest_outflow": 31,
+   "pieces_outside_a_vessel": 0
+  },
+  "seconds": 12.6,
+  "vessels": 13142,
+  "capillary_mm_in_field": 816.9045660783753,
+  "speed_red_mm_s": {
+   "mean": 0.9009039366062626,
+   "median": 0.5558647462190783,
+   "sd_over_mean": 1.1390914930425726
+  },
+  "blood_flow_pl_s": {
+   "mean": 17.17263246446174,
+   "median": 9.867035611403923
+  },
+  "hd": {
+   "mean": 0.3324119018745538,
+   "q10": 0.17151395099730354,
+   "q50": 0.3442612328662378,
+   "q90": 0.47314752843491
+  },
+  "cells_per_mm_as_solved": 114.00326775148272,
+  "red_flux_cells_s": {
+   "mean": 86.52119002375058,
+   "sd_over_mean": 1.4219660013752453
+  },
+  "share_of_length": {
+   "no_cells": 0.0005651864056710042,
+   "line_density_under_0.1_of_mean": 0.011760536375378277,
+   "line_density_under_0.2_of_mean": 0.03458198882616494,
+   "line_density_under_0.33_of_mean": 0.07431905283060007,
+   "line_density_under_0.5_of_mean": 0.16512540725949107,
+   "red_flux_under_0.1_of_mean": 0.13394745881298337,
+   "red_flux_under_0.2_of_mean": 0.2463251862348538,
+   "red_flux_under_0.33_of_mean": 0.3765062317152471,
+   "speed_under_0.1_of_mean": 0.06330865686500328,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.0589845004828929
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.10981955283308951,
+   "1": 0.05985234130887655,
+   "2": 0.07686344492563224,
+   "3": 0.07378142354306821,
+   "4": 0.04972351036901502
+  },
+  "by_bed_mm": {
+   "0": 116.44390535620721,
+   "1": 286.11509822497806,
+   "2": 196.4135122060202,
+   "3": 202.25078124200974,
+   "4": 15.681269049160122
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.28275926030746623,
+   "share_of_them_with_line_under_0.33": 0.06069239866100662,
+   "share_of_the_longer_with_line_under_0.33": 0.07969111612849866,
+   "share_of_the_low_length_that_is_short": 0.23091437657028493
+  },
+  "cross_links_of_the_design": {
+   "share_of_length": 0.21348224818305245,
+   "share_of_them_with_line_under_0.33": 0.09427797480485098,
+   "share_of_the_ways_with_line_under_0.33": 0.06890166012136996,
+   "share_of_the_low_length_that_is_cross_link": 0.2708144580550658,
+   "median_line_density_over_mean_cross": 0.8552068907759466,
+   "median_line_density_over_mean_ways": 0.9691152274155822,
+   "median_red_flux_over_mean_cross": 0.3971688173607883,
+   "median_red_flux_over_mean_ways": 0.5608633894438777
+  }
+ },
+ "lobules_6001_3/rat": {
+  "record": {
+   "law": "rat",
+   "pieces": 187481,
+   "vessels": 22149,
+   "junctions": 15961,
+   "rounds": 27,
+   "last_step": [
+    0.00365775286905065,
+    2.5638264825480902e-05
+   ],
+   "sources": 836,
+   "held_pressures": 945,
+   "prescribed_outflows": 257,
+   "unsolved_junctions": 0,
+   "parts_held_at_their_largest_outflow": 31,
+   "pieces_outside_a_vessel": 0
+  },
+  "seconds": 14.8,
+  "vessels": 13142,
+  "capillary_mm_in_field": 816.9045660783753,
+  "speed_red_mm_s": {
+   "mean": 0.9412775658227058,
+   "median": 0.6001335045022375,
+   "sd_over_mean": 1.1010865654194484
+  },
+  "blood_flow_pl_s": {
+   "mean": 17.691351394432388,
+   "median": 10.566504723185393
+  },
+  "hd": {
+   "mean": 0.32267967404253894,
+   "q10": 0.10874275670587356,
+   "q50": 0.32762593787848987,
+   "q90": 0.5241918753380022
+  },
+  "cells_per_mm_as_solved": 113.71383718454635,
+  "red_flux_cells_s": {
+   "mean": 86.11184210268577,
+   "sd_over_mean": 1.4289109202806256
+  },
+  "share_of_length": {
+   "no_cells": 0.01627589410758628,
+   "line_density_under_0.1_of_mean": 0.044005878558781734,
+   "line_density_under_0.2_of_mean": 0.08299309395082786,
+   "line_density_under_0.33_of_mean": 0.14995753856474497,
+   "line_density_under_0.5_of_mean": 0.24902847499303557,
+   "red_flux_under_0.1_of_mean": 0.1461659133220254,
+   "red_flux_under_0.2_of_mean": 0.2609503186365297,
+   "red_flux_under_0.33_of_mean": 0.38002675071783903,
+   "speed_under_0.1_of_mean": 0.052767148628405154,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.050392113713100664
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.23061506108779672,
+   "1": 0.11364973349561391,
+   "2": 0.15930354073263853,
+   "3": 0.1490946503945653,
+   "4": 0.10754853406992423
+  },
+  "by_bed_mm": {
+   "0": 116.44390535620721,
+   "1": 286.11509822497806,
+   "2": 196.4135122060202,
+   "3": 202.25078124200974,
+   "4": 15.681269049160122
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.28275926030746623,
+   "share_of_them_with_line_under_0.33": 0.11216959763342023,
+   "share_of_the_longer_with_line_under_0.33": 0.16485475456904497,
+   "share_of_the_low_length_that_is_short": 0.21150648883262402
+  },
+  "cross_links_of_the_design": {
+   "share_of_length": 0.21348224818305245,
+   "share_of_them_with_line_under_0.33": 0.18990592381992916,
+   "share_of_the_ways_with_line_under_0.33": 0.1391144634073717,
+   "share_of_the_low_length_that_is_cross_link": 0.27035348771648404,
+   "median_line_density_over_mean_cross": 0.7764668841004841,
+   "median_line_density_over_mean_ways": 0.929975662140116,
+   "median_red_flux_over_mean_cross": 0.39292271350657,
+   "median_red_flux_over_mean_ways": 0.5592312296256433
+  }
+ },
+ "lobules_6002_3/none": {
+  "record": {
+   "law": "none",
+   "pieces": 168612,
+   "vessels": 18923,
+   "junctions": 13669,
+   "rounds": 0,
+   "last_step": null,
+   "sources": 775,
+   "held_pressures": 761,
+   "prescribed_outflows": 245,
+   "unsolved_junctions": 0,
+   "parts_held_at_their_largest_outflow": 28,
+   "pieces_outside_a_vessel": 0
+  },
+  "seconds": 0.2,
+  "vessels": 11008,
+  "capillary_mm_in_field": 715.1925566637162,
+  "speed_red_mm_s": {
+   "mean": 0.7238857965169264,
+   "median": 0.40968702690283676,
+   "sd_over_mean": 1.27373857747822
+  },
+  "blood_flow_pl_s": {
+   "mean": 13.581319820062186,
+   "median": 6.85001451512098
+  },
+  "hd": {
+   "mean": 0.39999999999999997,
+   "q10": 0.4,
+   "q50": 0.4,
+   "q90": 0.4
+  },
+  "cells_per_mm_as_solved": 132.71069282557204,
+  "red_flux_cells_s": {
+   "mean": 72.43370570699834,
+   "sd_over_mean": 1.4361442012922199
+  },
+  "share_of_length": {
+   "no_cells": 0.0,
+   "line_density_under_0.1_of_mean": 0.0,
+   "line_density_under_0.2_of_mean": 0.0,
+   "line_density_under_0.33_of_mean": 0.0,
+   "line_density_under_0.5_of_mean": 0.002296502151523927,
+   "red_flux_under_0.1_of_mean": 0.1306741773725811,
+   "red_flux_under_0.2_of_mean": 0.24359064282012224,
+   "red_flux_under_0.33_of_mean": 0.3771098025274233,
+   "speed_under_0.1_of_mean": 0.11114792129170704,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.09933896574235809
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0
+  },
+  "by_bed_mm": {
+   "0": 91.74851036170486,
+   "1": 240.3523485166324,
+   "2": 185.82771999288104,
+   "3": 183.55331952470232,
+   "4": 13.710658267795635
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.2466412686574881,
+   "share_of_them_with_line_under_0.33": 0.0,
+   "share_of_the_longer_with_line_under_0.33": 0.0,
+   "share_of_the_low_length_that_is_short": 0.0
+  },
+  "cross_links_of_the_design": {
+   "share_of_length": 0.2182712418774644,
+   "share_of_them_with_line_under_0.33": 0.0,
+   "share_of_the_ways_with_line_under_0.33": 0.0,
+   "share_of_the_low_length_that_is_cross_link": 0.0,
+   "median_line_density_over_mean_cross": 0.96830825039773,
+   "median_line_density_over_mean_ways": 0.961341507334524,
+   "median_red_flux_over_mean_cross": 0.3587691989935829,
+   "median_red_flux_over_mean_ways": 0.5533464074634138
+  },
+  "against_the_table": {
+   "pieces": 168608,
+   "median": 2.99088290669601e-14,
+   "p99": 5.615088482905999e-13,
+   "largest": 7.135491231163746e-12
+  }
+ },
+ "lobules_6002_3/human": {
+  "record": {
+   "law": "human",
+   "pieces": 168612,
+   "vessels": 18923,
+   "junctions": 13669,
+   "rounds": 19,
+   "last_step": [
+    0.003830644230833389,
+    1.289011750343262e-05
+   ],
+   "sources": 775,
+   "held_pressures": 761,
+   "prescribed_outflows": 245,
+   "unsolved_junctions": 0,
+   "parts_held_at_their_largest_outflow": 28,
+   "pieces_outside_a_vessel": 0
+  },
+  "seconds": 9.6,
+  "vessels": 11008,
+  "capillary_mm_in_field": 715.1925566637162,
+  "speed_red_mm_s": {
+   "mean": 0.7851937633542926,
+   "median": 0.4812651296331314,
+   "sd_over_mean": 1.1788495434302912
+  },
+  "blood_flow_pl_s": {
+   "mean": 14.339158951527393,
+   "median": 7.982665344900489
+  },
+  "hd": {
+   "mean": 0.3367004011101476,
+   "q10": 0.17310879467647572,
+   "q50": 0.33652650475374496,
+   "q90": 0.49371244977570716
+  },
+  "cells_per_mm_as_solved": 113.79877482434644,
+  "red_flux_cells_s": {
+   "mean": 71.97990846302099,
+   "sd_over_mean": 1.4492363681390545
+  },
+  "share_of_length": {
+   "no_cells": 0.0,
+   "line_density_under_0.1_of_mean": 0.005174088735923645,
+   "line_density_under_0.2_of_mean": 0.02730340057550873,
+   "line_density_under_0.33_of_mean": 0.07451069476055525,
+   "line_density_under_0.5_of_mean": 0.18163660779526317,
+   "red_flux_under_0.1_of_mean": 0.14228124536081713,
+   "red_flux_under_0.2_of_mean": 0.25581376206553014,
+   "red_flux_under_0.33_of_mean": 0.38720468001786046,
+   "speed_under_0.1_of_mean": 0.07497595452714857,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.07131458092298168
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.16485663914592427,
+   "1": 0.05723111923667847,
+   "2": 0.07607778177227449,
+   "3": 0.05349859330275127,
+   "4": 0.03291630311615391
+  },
+  "by_bed_mm": {
+   "0": 91.74851036170486,
+   "1": 240.3523485166324,
+   "2": 185.82771999288104,
+   "3": 183.55331952470232,
+   "4": 13.710658267795635
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.2466412686574881,
+   "share_of_them_with_line_under_0.33": 0.05519910511166433,
+   "share_of_the_longer_with_line_under_0.33": 0.08083309439918072,
+   "share_of_the_low_length_that_is_short": 0.1827170899056783
+  },
+  "cross_links_of_the_design": {
+   "share_of_length": 0.2182712418774644,
+   "share_of_them_with_line_under_0.33": 0.09317948259065949,
+   "share_of_the_ways_with_line_under_0.33": 0.0692980689466984,
+   "share_of_the_low_length_that_is_cross_link": 0.2729594918947077,
+   "median_line_density_over_mean_cross": 0.8101640391177934,
+   "median_line_density_over_mean_ways": 0.9334123285770135,
+   "median_red_flux_over_mean_cross": 0.3492844619940731,
+   "median_red_flux_over_mean_ways": 0.5493409701620727
+  }
+ },
+ "lobules_6002_3/rat_refit": {
+  "record": {
+   "law": "rat_refit",
+   "pieces": 168612,
+   "vessels": 18923,
+   "junctions": 13669,
+   "rounds": 16,
+   "last_step": [
+    0.0037845065770559815,
+    3.533627373894665e-05
+   ],
+   "sources": 775,
+   "held_pressures": 761,
+   "prescribed_outflows": 245,
+   "unsolved_junctions": 0,
+   "parts_held_at_their_largest_outflow": 28,
+   "pieces_outside_a_vessel": 0
+  },
+  "seconds": 8.2,
+  "vessels": 11008,
+  "capillary_mm_in_field": 715.1925566637162,
+  "speed_red_mm_s": {
+   "mean": 0.77617928320024,
+   "median": 0.48064697933608674,
+   "sd_over_mean": 1.1654755016608358
+  },
+  "blood_flow_pl_s": {
+   "mean": 14.283458600692738,
+   "median": 7.909685264798097
+  },
+  "hd": {
+   "mean": 0.3339943903662539,
+   "q10": 0.16758562582203965,
+   "q50": 0.34225689987679103,
+   "q90": 0.479277162601003
+  },
+  "cells_per_mm_as_solved": 111.47793284772663,
+  "red_flux_cells_s": {
+   "mean": 71.9066953118151,
+   "sd_over_mean": 1.4529327629431692
+  },
+  "share_of_length": {
+   "no_cells": 0.001816949690256124,
+   "line_density_under_0.1_of_mean": 0.014027279098203544,
+   "line_density_under_0.2_of_mean": 0.03655758018939872,
+   "line_density_under_0.33_of_mean": 0.08041148319275301,
+   "line_density_under_0.5_of_mean": 0.16569855070625125,
+   "red_flux_under_0.1_of_mean": 0.14396193405579025,
+   "red_flux_under_0.2_of_mean": 0.25564997509458665,
+   "red_flux_under_0.33_of_mean": 0.3877471378653726,
+   "speed_under_0.1_of_mean": 0.07082141482315685,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.06702605845871185
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.15824243319624573,
+   "1": 0.06146176740678036,
+   "2": 0.07595138710957326,
+   "3": 0.07450525136576683,
+   "4": 0.03130026817947276
+  },
+  "by_bed_mm": {
+   "0": 91.74851036170486,
+   "1": 240.3523485166324,
+   "2": 185.82771999288104,
+   "3": 183.55331952470232,
+   "4": 13.710658267795635
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.2466412686574881,
+   "share_of_them_with_line_under_0.33": 0.057794862889680935,
+   "share_of_the_longer_with_line_under_0.33": 0.08781591310405683,
+   "share_of_the_low_length_that_is_short": 0.17727067999513238
+  },
+  "cross_links_of_the_design": {
+   "share_of_length": 0.2182712418774644,
+   "share_of_them_with_line_under_0.33": 0.0991476517728921,
+   "share_of_the_ways_with_line_under_0.33": 0.07518004358979619,
+   "share_of_the_low_length_that_is_cross_link": 0.2691292365522978,
+   "median_line_density_over_mean_cross": 0.8400913699369609,
+   "median_line_density_over_mean_ways": 0.9713917197074515,
+   "median_red_flux_over_mean_cross": 0.34756332072178514,
+   "median_red_flux_over_mean_ways": 0.5497043242897799
+  }
+ },
+ "lobules_6002_3/rat": {
+  "record": {
+   "law": "rat",
+   "pieces": 168612,
+   "vessels": 18923,
+   "junctions": 13669,
+   "rounds": 27,
+   "last_step": [
+    0.003328815814662607,
+    2.4476647236204855e-05
+   ],
+   "sources": 775,
+   "held_pressures": 761,
+   "prescribed_outflows": 245,
+   "unsolved_junctions": 0,
+   "parts_held_at_their_largest_outflow": 28,
+   "pieces_outside_a_vessel": 0
+  },
+  "seconds": 14.2,
+  "vessels": 11008,
+  "capillary_mm_in_field": 715.1925566637162,
+  "speed_red_mm_s": {
+   "mean": 0.8106893357528955,
+   "median": 0.525339101944371,
+   "sd_over_mean": 1.1259622016650699
+  },
+  "blood_flow_pl_s": {
+   "mean": 14.699742319370946,
+   "median": 8.59423420220993
+  },
+  "hd": {
+   "mean": 0.3269183557065775,
+   "q10": 0.1047908097358602,
+   "q50": 0.3261327296862863,
+   "q90": 0.5408496802043671
+  },
+  "cells_per_mm_as_solved": 112.45239186795642,
+  "red_flux_cells_s": {
+   "mean": 71.56856335383092,
+   "sd_over_mean": 1.4610494133474827
+  },
+  "share_of_length": {
+   "no_cells": 0.014288822188511168,
+   "line_density_under_0.1_of_mean": 0.05399946986880355,
+   "line_density_under_0.2_of_mean": 0.08969831970452417,
+   "line_density_under_0.33_of_mean": 0.15127972667572517,
+   "line_density_under_0.5_of_mean": 0.25178490085535976,
+   "red_flux_under_0.1_of_mean": 0.1530094049459247,
+   "red_flux_under_0.2_of_mean": 0.2622760130480798,
+   "red_flux_under_0.33_of_mean": 0.3927743025877177,
+   "speed_under_0.1_of_mean": 0.059601021658116954,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.0594475550684931
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.2611487556618393,
+   "1": 0.11657538896074653,
+   "2": 0.1561227082742669,
+   "3": 0.1433878804558573,
+   "4": 0.06445411223831303
+  },
+  "by_bed_mm": {
+   "0": 91.74851036170486,
+   "1": 240.3523485166324,
+   "2": 185.82771999288104,
+   "3": 183.55331952470232,
+   "4": 13.710658267795635
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.2466412686574881,
+   "share_of_them_with_line_under_0.33": 0.12009154106527134,
+   "share_of_the_longer_with_line_under_0.33": 0.16149039172287954,
+   "share_of_the_low_length_that_is_short": 0.1957931224113204
+  },
+  "cross_links_of_the_design": {
+   "share_of_length": 0.2182712418774644,
+   "share_of_them_with_line_under_0.33": 0.19515892033675483,
+   "share_of_the_ways_with_line_under_0.33": 0.1390279500927874,
+   "share_of_the_low_length_that_is_cross_link": 0.2815815498971546,
+   "median_line_density_over_mean_cross": 0.7586187727491883,
+   "median_line_density_over_mean_ways": 0.9323831244254629,
+   "median_red_flux_over_mean_cross": 0.3374535720276557,
+   "median_red_flux_over_mean_ways": 0.5480983779698761
+  }
+ },
+ "lobules_6003_3/none": {
+  "record": {
+   "law": "none",
+   "pieces": 163882,
+   "vessels": 18809,
+   "junctions": 13533,
+   "rounds": 0,
+   "last_step": null,
+   "sources": 786,
+   "held_pressures": 716,
+   "prescribed_outflows": 195,
+   "unsolved_junctions": 2,
+   "parts_held_at_their_largest_outflow": 22,
+   "pieces_outside_a_vessel": 0
+  },
+  "seconds": 0.3,
+  "vessels": 10728,
+  "capillary_mm_in_field": 689.9978397777139,
+  "speed_red_mm_s": {
+   "mean": 0.9318077753728472,
+   "median": 0.5255715407941247,
+   "sd_over_mean": 1.30894476585464
+  },
+  "blood_flow_pl_s": {
+   "mean": 16.9828367806379,
+   "median": 8.453976030983474
+  },
+  "hd": {
+   "mean": 0.39999999999999997,
+   "q10": 0.4,
+   "q50": 0.4,
+   "q90": 0.4
+  },
+  "cells_per_mm_as_solved": 130.02801018496953,
+  "red_flux_cells_s": {
+   "mean": 90.57512949673549,
+   "sd_over_mean": 1.509779284925411
+  },
+  "share_of_length": {
+   "no_cells": 0.0,
+   "line_density_under_0.1_of_mean": 0.0,
+   "line_density_under_0.2_of_mean": 0.0,
+   "line_density_under_0.33_of_mean": 0.0,
+   "line_density_under_0.5_of_mean": 0.000450660888484993,
+   "red_flux_under_0.1_of_mean": 0.13688412679037656,
+   "red_flux_under_0.2_of_mean": 0.2539490338566924,
+   "red_flux_under_0.33_of_mean": 0.37820146399679266,
+   "speed_under_0.1_of_mean": 0.11323644100935043,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.0995534223251199
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0
+  },
+  "by_bed_mm": {
+   "0": 61.28854351893803,
+   "1": 229.26325904796553,
+   "2": 182.1360793679446,
+   "3": 203.98596945212438,
+   "4": 13.323988390741372
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.25248264960301625,
+   "share_of_them_with_line_under_0.33": 0.0,
+   "share_of_the_longer_with_line_under_0.33": 0.0,
+   "share_of_the_low_length_that_is_short": 0.0
+  },
+  "cross_links_of_the_design": {
+   "share_of_length": 0.22832476214623895,
+   "share_of_them_with_line_under_0.33": 0.0,
+   "share_of_the_ways_with_line_under_0.33": 0.0,
+   "share_of_the_low_length_that_is_cross_link": 0.0,
+   "median_line_density_over_mean_cross": 0.9693269515799159,
+   "median_line_density_over_mean_ways": 0.9630324199463942,
+   "median_red_flux_over_mean_cross": 0.35692650174679813,
+   "median_red_flux_over_mean_ways": 0.5578412670883227
+  },
+  "against_the_table": {
+   "pieces": 163881,
+   "median": 3.043141593496453e-14,
+   "p99": 5.646649876110607e-13,
+   "largest": 5.462947061234812e-12
+  }
+ },
+ "lobules_6003_3/human": {
+  "record": {
+   "law": "human",
+   "pieces": 163882,
+   "vessels": 18809,
+   "junctions": 13533,
+   "rounds": 16,
+   "last_step": [
+    0.0035752687331364213,
+    2.371226360122755e-05
+   ],
+   "sources": 786,
+   "held_pressures": 716,
+   "prescribed_outflows": 195,
+   "unsolved_junctions": 2,
+   "parts_held_at_their_largest_outflow": 22,
+   "pieces_outside_a_vessel": 0
+  },
+  "seconds": 8.1,
+  "vessels": 10728,
+  "capillary_mm_in_field": 689.9978397777139,
+  "speed_red_mm_s": {
+   "mean": 1.0142050091076737,
+   "median": 0.6306645551927358,
+   "sd_over_mean": 1.1995668080330208
+  },
+  "blood_flow_pl_s": {
+   "mean": 17.982872206585633,
+   "median": 9.912305995931783
+  },
+  "hd": {
+   "mean": 0.3286528554023112,
+   "q10": 0.1708876406257041,
+   "q50": 0.3290412969181488,
+   "q90": 0.4818965459975602
+  },
+  "cells_per_mm_as_solved": 108.10133806478241,
+  "red_flux_cells_s": {
+   "mean": 89.85556079464186,
+   "sd_over_mean": 1.5263495365512385
+  },
+  "share_of_length": {
+   "no_cells": 0.0,
+   "line_density_under_0.1_of_mean": 0.0037578202127306775,
+   "line_density_under_0.2_of_mean": 0.021402776142814627,
+   "line_density_under_0.33_of_mean": 0.07518802767255517,
+   "line_density_under_0.5_of_mean": 0.17905039393450853,
+   "red_flux_under_0.1_of_mean": 0.14807500357855266,
+   "red_flux_under_0.2_of_mean": 0.26594112316392027,
+   "red_flux_under_0.33_of_mean": 0.38367931813786305,
+   "speed_under_0.1_of_mean": 0.07401075293518224,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.06911521994429337
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.09232938626505724,
+   "1": 0.06129400221044734,
+   "2": 0.09367215437249458,
+   "3": 0.07177203910170737,
+   "4": 0.03503548812896561
+  },
+  "by_bed_mm": {
+   "0": 61.28854351893803,
+   "1": 229.26325904796553,
+   "2": 182.1360793679446,
+   "3": 203.98596945212438,
+   "4": 13.323988390741372
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.25248264960301625,
+   "share_of_them_with_line_under_0.33": 0.04991992488190549,
+   "share_of_the_longer_with_line_under_0.33": 0.08372262227378618,
+   "share_of_the_low_length_that_is_short": 0.16763193944995136
+  },
+  "cross_links_of_the_design": {
+   "share_of_length": 0.22832476214623895,
+   "share_of_them_with_line_under_0.33": 0.10532131646006852,
+   "share_of_the_ways_with_line_under_0.33": 0.0662721318946518,
+   "share_of_the_low_length_that_is_cross_link": 0.3198310326000427,
+   "median_line_density_over_mean_cross": 0.8026476762608106,
+   "median_line_density_over_mean_ways": 0.93927897085958,
+   "median_red_flux_over_mean_cross": 0.3397233491179628,
+   "median_red_flux_over_mean_ways": 0.5506916837336555
+  }
+ },
+ "lobules_6003_3/rat_refit": {
+  "record": {
+   "law": "rat_refit",
+   "pieces": 163882,
+   "vessels": 18809,
+   "junctions": 13533,
+   "rounds": 14,
+   "last_step": [
+    0.0039112625164575525,
+    4.191117060293227e-05
+   ],
+   "sources": 786,
+   "held_pressures": 716,
+   "prescribed_outflows": 195,
+   "unsolved_junctions": 2,
+   "parts_held_at_their_largest_outflow": 22,
+   "pieces_outside_a_vessel": 0
+  },
+  "seconds": 8.6,
+  "vessels": 10728,
+  "capillary_mm_in_field": 689.9978397777139,
+  "speed_red_mm_s": {
+   "mean": 1.0055898106302334,
+   "median": 0.6257683835412523,
+   "sd_over_mean": 1.180271101580001
+  },
+  "blood_flow_pl_s": {
+   "mean": 17.97897891568113,
+   "median": 10.112495026019934
+  },
+  "hd": {
+   "mean": 0.321977791612284,
+   "q10": 0.16116926425786815,
+   "q50": 0.33199766109449935,
+   "q90": 0.46508218751955627
+  },
+  "cells_per_mm_as_solved": 104.47397620518436,
+  "red_flux_cells_s": {
+   "mean": 89.80615435982482,
+   "sd_over_mean": 1.5300628191178076
+  },
+  "share_of_length": {
+   "no_cells": 0.0011598280851697579,
+   "line_density_under_0.1_of_mean": 0.012325464615529204,
+   "line_density_under_0.2_of_mean": 0.03209554562951128,
+   "line_density_under_0.33_of_mean": 0.08448284554803914,
+   "line_density_under_0.5_of_mean": 0.16947503558588217,
+   "red_flux_under_0.1_of_mean": 0.1537607830087866,
+   "red_flux_under_0.2_of_mean": 0.2688388718454946,
+   "red_flux_under_0.33_of_mean": 0.38485188855826097,
+   "speed_under_0.1_of_mean": 0.06584898247905534,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.06167985040799151
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.12502813127147278,
+   "1": 0.06289892837791844,
+   "2": 0.0910985866939103,
+   "3": 0.09388806452535384,
+   "4": 0.03494361141127572
+  },
+  "by_bed_mm": {
+   "0": 61.28854351893803,
+   "1": 229.26325904796553,
+   "2": 182.1360793679446,
+   "3": 203.98596945212438,
+   "4": 13.323988390741372
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.25248264960301625,
+   "share_of_them_with_line_under_0.33": 0.05928010204852196,
+   "share_of_the_longer_with_line_under_0.33": 0.09299536429110773,
+   "share_of_the_low_length_that_is_short": 0.17716256048024895
+  },
+  "cross_links_of_the_design": {
+   "share_of_length": 0.22832476214623895,
+   "share_of_them_with_line_under_0.33": 0.11647564243620345,
+   "share_of_the_ways_with_line_under_0.33": 0.07501675491618272,
+   "share_of_the_low_length_that_is_cross_link": 0.31478903418273635,
+   "median_line_density_over_mean_cross": 0.8205712704597754,
+   "median_line_density_over_mean_ways": 0.9773208418812839,
+   "median_red_flux_over_mean_cross": 0.33718933007469143,
+   "median_red_flux_over_mean_ways": 0.5541629570692583
+  }
+ },
+ "lobules_6003_3/rat": {
+  "record": {
+   "law": "rat",
+   "pieces": 163882,
+   "vessels": 18809,
+   "junctions": 13533,
+   "rounds": 22,
+   "last_step": [
+    0.0034219875321037786,
+    4.197774750635918e-05
+   ],
+   "sources": 786,
+   "held_pressures": 716,
+   "prescribed_outflows": 195,
+   "unsolved_junctions": 2,
+   "parts_held_at_their_largest_outflow": 22,
+   "pieces_outside_a_vessel": 0
+  },
+  "seconds": 13.2,
+  "vessels": 10728,
+  "capillary_mm_in_field": 689.9978397777139,
+  "speed_red_mm_s": {
+   "mean": 1.055033306226142,
+   "median": 0.6818421037876828,
+   "sd_over_mean": 1.1336661784054567
+  },
+  "blood_flow_pl_s": {
+   "mean": 18.577659382258176,
+   "median": 10.950366316354192
+  },
+  "hd": {
+   "mean": 0.30936927277455933,
+   "q10": 0.09616590092597821,
+   "q50": 0.3111060950998826,
+   "q90": 0.5139795634154856
+  },
+  "cells_per_mm_as_solved": 102.91103096656826,
+  "red_flux_cells_s": {
+   "mean": 89.3279637166556,
+   "sd_over_mean": 1.5406060318105106
+  },
+  "share_of_length": {
+   "no_cells": 0.015195699776520726,
+   "line_density_under_0.1_of_mean": 0.043917796764170604,
+   "line_density_under_0.2_of_mean": 0.09435532891129976,
+   "line_density_under_0.33_of_mean": 0.15807249389360298,
+   "line_density_under_0.5_of_mean": 0.2587172847573239,
+   "red_flux_under_0.1_of_mean": 0.1654983902007572,
+   "red_flux_under_0.2_of_mean": 0.2776433048124184,
+   "red_flux_under_0.33_of_mean": 0.3905248080054429,
+   "speed_under_0.1_of_mean": 0.05318538328308021,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.05254368999214917
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.23620988720196867,
+   "1": 0.12605395909350575,
+   "2": 0.17776532659504135,
+   "3": 0.1582451418737948,
+   "4": 0.07774770929148825
+  },
+  "by_bed_mm": {
+   "0": 61.28854351893803,
+   "1": 229.26325904796553,
+   "2": 182.1360793679446,
+   "3": 203.98596945212438,
+   "4": 13.323988390741372
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.25248264960301625,
+   "share_of_them_with_line_under_0.33": 0.1166211986534524,
+   "share_of_the_longer_with_line_under_0.33": 0.1720731493247473,
+   "share_of_the_low_length_that_is_short": 0.1862742119810066
+  },
+  "cross_links_of_the_design": {
+   "share_of_length": 0.22832476214623895,
+   "share_of_them_with_line_under_0.33": 0.21415431933968668,
+   "share_of_the_ways_with_line_under_0.33": 0.14147889489291743,
+   "share_of_the_low_length_that_is_cross_link": 0.30933107222775624,
+   "median_line_density_over_mean_cross": 0.7437074589927446,
+   "median_line_density_over_mean_ways": 0.9284332642458661,
+   "median_red_flux_over_mean_cross": 0.3290328821290485,
+   "median_red_flux_over_mean_ways": 0.544724658935045
+  }
+ },
+ "lobules_6004_3/none": {
+  "record": {
+   "law": "none",
+   "pieces": 150542,
+   "vessels": 17109,
+   "junctions": 12359,
+   "rounds": 0,
+   "last_step": null,
+   "sources": 699,
+   "held_pressures": 696,
+   "prescribed_outflows": 217,
+   "unsolved_junctions": 0,
+   "parts_held_at_their_largest_outflow": 19,
+   "pieces_outside_a_vessel": 28
+  },
+  "seconds": 0.2,
+  "vessels": 10187,
+  "capillary_mm_in_field": 665.408175623432,
+  "speed_red_mm_s": {
+   "mean": 0.7171105114915374,
+   "median": 0.443128996776767,
+   "sd_over_mean": 1.1733918985982672
+  },
+  "blood_flow_pl_s": {
+   "mean": 13.870467630108179,
+   "median": 7.706506920972579
+  },
+  "hd": {
+   "mean": 0.4,
+   "q10": 0.4,
+   "q50": 0.4,
+   "q90": 0.4
+  },
+  "cells_per_mm_as_solved": 135.82975174744982,
+  "red_flux_cells_s": {
+   "mean": 73.97582736057696,
+   "sd_over_mean": 1.3212157344976954
+  },
+  "share_of_length": {
+   "no_cells": 0.0,
+   "line_density_under_0.1_of_mean": 0.0,
+   "line_density_under_0.2_of_mean": 0.0,
+   "line_density_under_0.33_of_mean": 0.0,
+   "line_density_under_0.5_of_mean": 0.0027517145213298622,
+   "red_flux_under_0.1_of_mean": 0.1211410200582701,
+   "red_flux_under_0.2_of_mean": 0.2376810041716604,
+   "red_flux_under_0.33_of_mean": 0.35390030496847896,
+   "speed_under_0.1_of_mean": 0.10044556229186531,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.09575352570411727
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0
+  },
+  "by_bed_mm": {
+   "0": 49.29314835397602,
+   "1": 247.3728696035447,
+   "2": 178.72545381609666,
+   "3": 177.3511325152803,
+   "4": 12.665571334534404
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.23659209740153123,
+   "share_of_them_with_line_under_0.33": 0.0,
+   "share_of_the_longer_with_line_under_0.33": 0.0,
+   "share_of_the_low_length_that_is_short": 0.0
+  },
+  "cross_links_of_the_design": {
+   "share_of_length": 0.23066962563286314,
+   "share_of_them_with_line_under_0.33": 0.0,
+   "share_of_the_ways_with_line_under_0.33": 0.0,
+   "share_of_the_low_length_that_is_cross_link": 0.0,
+   "median_line_density_over_mean_cross": 0.9612283394259437,
+   "median_line_density_over_mean_ways": 0.9799853014948277,
+   "median_red_flux_over_mean_cross": 0.36058866567611975,
+   "median_red_flux_over_mean_ways": 0.641189704887556
+  },
+  "against_the_table": {
+   "pieces": 150540,
+   "median": 2.935605146596838e-14,
+   "p99": 5.311501121266006e-13,
+   "largest": 4.9957534734783415e-12
+  }
+ },
+ "lobules_6004_3/human": {
+  "record": {
+   "law": "human",
+   "pieces": 150542,
+   "vessels": 17109,
+   "junctions": 12359,
+   "rounds": 18,
+   "last_step": [
+    0.003965594142930258,
+    1.5019199927355702e-05
+   ],
+   "sources": 699,
+   "held_pressures": 696,
+   "prescribed_outflows": 217,
+   "unsolved_junctions": 0,
+   "parts_held_at_their_largest_outflow": 19,
+   "pieces_outside_a_vessel": 28
+  },
+  "seconds": 7.1,
+  "vessels": 10187,
+  "capillary_mm_in_field": 665.408175623432,
+  "speed_red_mm_s": {
+   "mean": 0.7730659536686045,
+   "median": 0.500771398021786,
+   "sd_over_mean": 1.0860373809890707
+  },
+  "blood_flow_pl_s": {
+   "mean": 14.627721696095723,
+   "median": 8.739708639083865
+  },
+  "hd": {
+   "mean": 0.33901701116313865,
+   "q10": 0.17989613243824032,
+   "q50": 0.3398481833822079,
+   "q90": 0.48964257314549675
+  },
+  "cells_per_mm_as_solved": 116.92905003780731,
+  "red_flux_cells_s": {
+   "mean": 73.46565248743059,
+   "sd_over_mean": 1.3349839159083272
+  },
+  "share_of_length": {
+   "no_cells": 0.0,
+   "line_density_under_0.1_of_mean": 0.0036907023936134154,
+   "line_density_under_0.2_of_mean": 0.02510072372309229,
+   "line_density_under_0.33_of_mean": 0.07619191987825098,
+   "line_density_under_0.5_of_mean": 0.17066505618639835,
+   "red_flux_under_0.1_of_mean": 0.13489654457714104,
+   "red_flux_under_0.2_of_mean": 0.24684709962830978,
+   "red_flux_under_0.33_of_mean": 0.3613221031838039,
+   "speed_under_0.1_of_mean": 0.06306166128608569,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.06265163096737031
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.11602893925363969,
+   "1": 0.07367512858891039,
+   "2": 0.09370888121269978,
+   "3": 0.052886290476494624,
+   "4": 0.04946171487863749
+  },
+  "by_bed_mm": {
+   "0": 49.29314835397602,
+   "1": 247.3728696035447,
+   "2": 178.72545381609666,
+   "3": 177.3511325152803,
+   "4": 12.665571334534404
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.23659209740153123,
+   "share_of_them_with_line_under_0.33": 0.06725631981100264,
+   "share_of_the_longer_with_line_under_0.33": 0.07896120266174807,
+   "share_of_the_low_length_that_is_short": 0.20884516091758762
+  },
+  "cross_links_of_the_design": {
+   "share_of_length": 0.23066962563286314,
+   "share_of_them_with_line_under_0.33": 0.10998118079635277,
+   "share_of_the_ways_with_line_under_0.33": 0.06606082870327787,
+   "share_of_the_low_length_that_is_cross_link": 0.3329659869641455,
+   "median_line_density_over_mean_cross": 0.7954563754517601,
+   "median_line_density_over_mean_ways": 0.9665191667357625,
+   "median_red_flux_over_mean_cross": 0.3505867898664592,
+   "median_red_flux_over_mean_ways": 0.6331228082785079
+  }
+ },
+ "lobules_6004_3/rat_refit": {
+  "record": {
+   "law": "rat_refit",
+   "pieces": 150542,
+   "vessels": 17109,
+   "junctions": 12359,
+   "rounds": 15,
+   "last_step": [
+    0.003619917368499778,
+    3.499778022313206e-05
+   ],
+   "sources": 699,
+   "held_pressures": 696,
+   "prescribed_outflows": 217,
+   "unsolved_junctions": 0,
+   "parts_held_at_their_largest_outflow": 19,
+   "pieces_outside_a_vessel": 28
+  },
+  "seconds": 6.8,
+  "vessels": 10187,
+  "capillary_mm_in_field": 665.408175623432,
+  "speed_red_mm_s": {
+   "mean": 0.7609046488980957,
+   "median": 0.4926586028595008,
+   "sd_over_mean": 1.07987249320295
+  },
+  "blood_flow_pl_s": {
+   "mean": 14.512487392616261,
+   "median": 8.657956415802003
+  },
+  "hd": {
+   "mean": 0.3380358145706441,
+   "q10": 0.17859818898293542,
+   "q50": 0.34936886504273557,
+   "q90": 0.47671583100116854
+  },
+  "cells_per_mm_as_solved": 115.17937426851283,
+  "red_flux_cells_s": {
+   "mean": 73.47476213366048,
+   "sd_over_mean": 1.3361688372406404
+  },
+  "share_of_length": {
+   "no_cells": 0.001602188796499797,
+   "line_density_under_0.1_of_mean": 0.010171950082352613,
+   "line_density_under_0.2_of_mean": 0.030541638173812752,
+   "line_density_under_0.33_of_mean": 0.0739258498306793,
+   "line_density_under_0.5_of_mean": 0.16050026421189761,
+   "red_flux_under_0.1_of_mean": 0.13585598276383254,
+   "red_flux_under_0.2_of_mean": 0.24678333789769738,
+   "red_flux_under_0.33_of_mean": 0.36155442917497693,
+   "speed_under_0.1_of_mean": 0.057953733984026305,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.05766144226434552
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.10949418199884017,
+   "1": 0.05964476328954188,
+   "2": 0.08779740255437105,
+   "3": 0.07241836977931161,
+   "4": 0.03978858389673006
+  },
+  "by_bed_mm": {
+   "0": 49.29314835397602,
+   "1": 247.3728696035447,
+   "2": 178.72545381609666,
+   "3": 177.3511325152803,
+   "4": 12.665571334534404
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.23659209740153123,
+   "share_of_them_with_line_under_0.33": 0.06363166353224704,
+   "share_of_the_longer_with_line_under_0.33": 0.07711617982215334,
+   "share_of_the_low_length_that_is_short": 0.20364661036328216
+  },
+  "cross_links_of_the_design": {
+   "share_of_length": 0.23066962563286314,
+   "share_of_them_with_line_under_0.33": 0.11214514199973419,
+   "share_of_the_ways_with_line_under_0.33": 0.06246649490290705,
+   "share_of_the_low_length_that_is_cross_link": 0.3499246607360274,
+   "median_line_density_over_mean_cross": 0.8160284928643535,
+   "median_line_density_over_mean_ways": 1.0055108462705877,
+   "median_red_flux_over_mean_cross": 0.3509574807656279,
+   "median_red_flux_over_mean_ways": 0.6334507883818804
+  }
+ },
+ "lobules_6004_3/rat": {
+  "record": {
+   "law": "rat",
+   "pieces": 150542,
+   "vessels": 17109,
+   "junctions": 12359,
+   "rounds": 22,
+   "last_step": [
+    0.003856644173713972,
+    5.5370226321538266e-05
+   ],
+   "sources": 699,
+   "held_pressures": 696,
+   "prescribed_outflows": 217,
+   "unsolved_junctions": 0,
+   "parts_held_at_their_largest_outflow": 19,
+   "pieces_outside_a_vessel": 28
+  },
+  "seconds": 9.2,
+  "vessels": 10187,
+  "capillary_mm_in_field": 665.408175623432,
+  "speed_red_mm_s": {
+   "mean": 0.7917792697456085,
+   "median": 0.5211018821951765,
+   "sd_over_mean": 1.0436502189779624
+  },
+  "blood_flow_pl_s": {
+   "mean": 14.915695665248553,
+   "median": 9.142967967349962
+  },
+  "hd": {
+   "mean": 0.3288538748609839,
+   "q10": 0.11552377801953659,
+   "q50": 0.3328086965087332,
+   "q90": 0.5309621835569215
+  },
+  "cells_per_mm_as_solved": 114.85528837927163,
+  "red_flux_cells_s": {
+   "mean": 73.1271975721812,
+   "sd_over_mean": 1.3444405503447159
+  },
+  "share_of_length": {
+   "no_cells": 0.01264664515800147,
+   "line_density_under_0.1_of_mean": 0.04543053075425588,
+   "line_density_under_0.2_of_mean": 0.0841845328592797,
+   "line_density_under_0.33_of_mean": 0.14842368380800852,
+   "line_density_under_0.5_of_mean": 0.23592173562237007,
+   "red_flux_under_0.1_of_mean": 0.1496645518755034,
+   "red_flux_under_0.2_of_mean": 0.25245968497388627,
+   "red_flux_under_0.33_of_mean": 0.36431786243013825,
+   "speed_under_0.1_of_mean": 0.04610979256314513,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.047263848025098636
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.25259416449993527,
+   "1": 0.12901121875892874,
+   "2": 0.1597110890288154,
+   "3": 0.1386133023374219,
+   "4": 0.1002428229732274
+  },
+  "by_bed_mm": {
+   "0": 49.29314835397602,
+   "1": 247.3728696035447,
+   "2": 178.72545381609666,
+   "3": 177.3511325152803,
+   "4": 12.665571334534404
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.23659209740153123,
+   "share_of_them_with_line_under_0.33": 0.11848436553608957,
+   "share_of_the_longer_with_line_under_0.33": 0.15770234870080693,
+   "share_of_the_low_length_that_is_short": 0.18886786685428286
+  },
+  "cross_links_of_the_design": {
+   "share_of_length": 0.23066962563286314,
+   "share_of_them_with_line_under_0.33": 0.2099825803901183,
+   "share_of_the_ways_with_line_under_0.33": 0.1299663758658278,
+   "share_of_the_low_length_that_is_cross_link": 0.32634012285172564,
+   "median_line_density_over_mean_cross": 0.7360753710704496,
+   "median_line_density_over_mean_ways": 0.9666394168451483,
+   "median_red_flux_over_mean_cross": 0.3443477074532523,
+   "median_red_flux_over_mean_ways": 0.6304659517961252
+  }
+ },
+ "sprouts_6001_3/none": {
+  "record": {
+   "law": "none",
+   "pieces": 144464,
+   "vessels": 22344,
+   "junctions": 15808,
+   "rounds": 0,
+   "last_step": null,
+   "sources": 946,
+   "held_pressures": 1049,
+   "prescribed_outflows": 65,
+   "unsolved_junctions": 4,
+   "parts_held_at_their_largest_outflow": 9,
+   "pieces_outside_a_vessel": 112
+  },
+  "seconds": 0.2,
+  "vessels": 12565,
+  "capillary_mm_in_field": 850.3614324747351,
+  "speed_red_mm_s": {
+   "mean": 0.7378788750804027,
+   "median": 0.46802857611198767,
+   "sd_over_mean": 1.2095318827647827
+  },
+  "blood_flow_pl_s": {
+   "mean": 12.70869225321706,
+   "median": 7.435164553105806
+  },
+  "hd": {
+   "mean": 0.4,
+   "q10": 0.4,
+   "q50": 0.4,
+   "q90": 0.4
+  },
+  "cells_per_mm_as_solved": 127.0062194533546,
+  "red_flux_cells_s": {
+   "mean": 67.77969201715767,
+   "sd_over_mean": 1.4177001454067728
+  },
+  "share_of_length": {
+   "no_cells": 0.0,
+   "line_density_under_0.1_of_mean": 0.0,
+   "line_density_under_0.2_of_mean": 0.0,
+   "line_density_under_0.33_of_mean": 0.0,
+   "line_density_under_0.5_of_mean": 0.0005224937918426157,
+   "red_flux_under_0.1_of_mean": 0.12076892923196825,
+   "red_flux_under_0.2_of_mean": 0.22243303215338153,
+   "red_flux_under_0.33_of_mean": 0.3326729655707538,
+   "speed_under_0.1_of_mean": 0.10904427996614136,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.10622257954644118
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0
+  },
+  "by_bed_mm": {
+   "0": 113.2651911227299,
+   "1": 314.2690046563412,
+   "2": 201.38538834269684,
+   "3": 190.05535881682033,
+   "4": 31.386489536146847
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.26837939123885857,
+   "share_of_them_with_line_under_0.33": 0.0,
+   "share_of_the_longer_with_line_under_0.33": 0.0,
+   "share_of_the_low_length_that_is_short": 0.0
+  },
+  "against_the_table": {
+   "pieces": 144423,
+   "median": 4.5455061762013604e-14,
+   "p99": 8.909549153412304e-12,
+   "largest": 2.472326157604562e-09
+  }
+ },
+ "sprouts_6001_3/human": {
+  "record": {
+   "law": "human",
+   "pieces": 144464,
+   "vessels": 22344,
+   "junctions": 15808,
+   "rounds": 16,
+   "last_step": [
+    0.003708469667242854,
+    2.96763298960307e-05
+   ],
+   "sources": 946,
+   "held_pressures": 1049,
+   "prescribed_outflows": 65,
+   "unsolved_junctions": 4,
+   "parts_held_at_their_largest_outflow": 9,
+   "pieces_outside_a_vessel": 112
+  },
+  "seconds": 8.8,
+  "vessels": 12565,
+  "capillary_mm_in_field": 850.3614324747351,
+  "speed_red_mm_s": {
+   "mean": 0.8259726912585418,
+   "median": 0.5572343789018824,
+   "sd_over_mean": 1.1138735761541982
+  },
+  "blood_flow_pl_s": {
+   "mean": 14.008040398823415,
+   "median": 8.77029046731401
+  },
+  "hd": {
+   "mean": 0.332921743497407,
+   "q10": 0.16751678654138547,
+   "q50": 0.3278918194435462,
+   "q90": 0.49475220935988484
+  },
+  "cells_per_mm_as_solved": 106.20436539083569,
+  "red_flux_cells_s": {
+   "mean": 67.15077783118797,
+   "sd_over_mean": 1.439392832184711
+  },
+  "share_of_length": {
+   "no_cells": 0.0,
+   "line_density_under_0.1_of_mean": 0.004036879306118759,
+   "line_density_under_0.2_of_mean": 0.023024718731721697,
+   "line_density_under_0.33_of_mean": 0.07125523883357401,
+   "line_density_under_0.5_of_mean": 0.17122143432290454,
+   "red_flux_under_0.1_of_mean": 0.13154589982897963,
+   "red_flux_under_0.2_of_mean": 0.2346228294905223,
+   "red_flux_under_0.33_of_mean": 0.34526631452302153,
+   "speed_under_0.1_of_mean": 0.07729716134138453,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.0810187742705848
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.0622086409779962,
+   "1": 0.08811186180505601,
+   "2": 0.06781776592639183,
+   "3": 0.05605162525248158,
+   "4": 0.049237343637002204
+  },
+  "by_bed_mm": {
+   "0": 113.2651911227299,
+   "1": 314.2690046563412,
+   "2": 201.38538834269684,
+   "3": 190.05535881682033,
+   "4": 31.386489536146847
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.26837939123885857,
+   "share_of_them_with_line_under_0.33": 0.05787707302191836,
+   "share_of_the_longer_with_line_under_0.33": 0.07616273317344005,
+   "share_of_the_low_length_that_is_short": 0.2179911804181698
+  }
+ },
+ "sprouts_6001_3/rat_refit": {
+  "record": {
+   "law": "rat_refit",
+   "pieces": 144464,
+   "vessels": 22344,
+   "junctions": 15808,
+   "rounds": 16,
+   "last_step": [
+    0.0028573206938657864,
+    2.1713089337717027e-05
+   ],
+   "sources": 946,
+   "held_pressures": 1049,
+   "prescribed_outflows": 65,
+   "unsolved_junctions": 4,
+   "parts_held_at_their_largest_outflow": 9,
+   "pieces_outside_a_vessel": 112
+  },
+  "seconds": 8.9,
+  "vessels": 12565,
+  "capillary_mm_in_field": 850.3614324747351,
+  "speed_red_mm_s": {
+   "mean": 0.8008645893630807,
+   "median": 0.5475477246730349,
+   "sd_over_mean": 1.0970539708971605
+  },
+  "blood_flow_pl_s": {
+   "mean": 13.644402976505502,
+   "median": 8.606781992843784
+  },
+  "hd": {
+   "mean": 0.33089467532445893,
+   "q10": 0.17452000493395994,
+   "q50": 0.3385316156846706,
+   "q90": 0.4700664220894298
+  },
+  "cells_per_mm_as_solved": 104.35110947792586,
+  "red_flux_cells_s": {
+   "mean": 67.14445518657539,
+   "sd_over_mean": 1.4393859415534476
+  },
+  "share_of_length": {
+   "no_cells": 0.0011123122364850566,
+   "line_density_under_0.1_of_mean": 0.011815464264583879,
+   "line_density_under_0.2_of_mean": 0.03059940196370484,
+   "line_density_under_0.33_of_mean": 0.06494793901212835,
+   "line_density_under_0.5_of_mean": 0.14446594063742332,
+   "red_flux_under_0.1_of_mean": 0.13185356939763074,
+   "red_flux_under_0.2_of_mean": 0.23357078125483727,
+   "red_flux_under_0.33_of_mean": 0.34595337541953497,
+   "speed_under_0.1_of_mean": 0.07090314584724189,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.0742690804325207
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.0464523116529579,
+   "1": 0.0683170632940359,
+   "2": 0.0683811443452889,
+   "3": 0.06721619141355807,
+   "4": 0.062195433667831646
+  },
+  "by_bed_mm": {
+   "0": 113.2651911227299,
+   "1": 314.2690046563412,
+   "2": 201.38538834269684,
+   "3": 190.05535881682033,
+   "4": 31.386489536146847
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.26837939123885857,
+   "share_of_them_with_line_under_0.33": 0.05290466879265416,
+   "share_of_the_longer_with_line_under_0.33": 0.06936575542041762,
+   "share_of_the_low_length_that_is_short": 0.21861390862017246
+  }
+ },
+ "sprouts_6001_3/rat": {
+  "record": {
+   "law": "rat",
+   "pieces": 144464,
+   "vessels": 22344,
+   "junctions": 15808,
+   "rounds": 23,
+   "last_step": [
+    0.0037482317956964092,
+    3.0329293537369874e-05
+   ],
+   "sources": 946,
+   "held_pressures": 1049,
+   "prescribed_outflows": 65,
+   "unsolved_junctions": 4,
+   "parts_held_at_their_largest_outflow": 9,
+   "pieces_outside_a_vessel": 112
+  },
+  "seconds": 12.5,
+  "vessels": 12565,
+  "capillary_mm_in_field": 850.3614324747351,
+  "speed_red_mm_s": {
+   "mean": 0.8496186631087341,
+   "median": 0.5933069239365271,
+   "sd_over_mean": 1.0577494326849237
+  },
+  "blood_flow_pl_s": {
+   "mean": 14.345149200167752,
+   "median": 9.302992546268522
+  },
+  "hd": {
+   "mean": 0.3185958949833,
+   "q10": 0.10597359564760485,
+   "q50": 0.3152729077384644,
+   "q90": 0.523525077207742
+  },
+  "cells_per_mm_as_solved": 102.70441118246804,
+  "red_flux_cells_s": {
+   "mean": 66.717557972217,
+   "sd_over_mean": 1.4545675307626325
+  },
+  "share_of_length": {
+   "no_cells": 0.016951925111651018,
+   "line_density_under_0.1_of_mean": 0.04713148547707527,
+   "line_density_under_0.2_of_mean": 0.08219451839895156,
+   "line_density_under_0.33_of_mean": 0.14110243314069637,
+   "line_density_under_0.5_of_mean": 0.2364254965509295,
+   "red_flux_under_0.1_of_mean": 0.14288981784049962,
+   "red_flux_under_0.2_of_mean": 0.2427473808261468,
+   "red_flux_under_0.33_of_mean": 0.351829527506877,
+   "speed_under_0.1_of_mean": 0.05848833733624836,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.06489013600786232
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.1205723820633385,
+   "1": 0.15244838386890555,
+   "2": 0.14410609284992298,
+   "3": 0.1377984904580373,
+   "4": 0.10231817704461846
+  },
+  "by_bed_mm": {
+   "0": 113.2651911227299,
+   "1": 314.2690046563412,
+   "2": 201.38538834269684,
+   "3": 190.05535881682033,
+   "4": 31.386489536146847
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.26837939123885857,
+   "share_of_them_with_line_under_0.33": 0.12175410966425565,
+   "share_of_the_longer_with_line_under_0.33": 0.14819995228370206,
+   "share_of_the_low_length_that_is_short": 0.2315785284860389
+  }
+ },
+ "sprouts_6002_3/none": {
+  "record": {
+   "law": "none",
+   "pieces": 132402,
+   "vessels": 19383,
+   "junctions": 13765,
+   "rounds": 0,
+   "last_step": null,
+   "sources": 849,
+   "held_pressures": 909,
+   "prescribed_outflows": 55,
+   "unsolved_junctions": 2,
+   "parts_held_at_their_largest_outflow": 13,
+   "pieces_outside_a_vessel": 108
+  },
+  "seconds": 0.2,
+  "vessels": 10644,
+  "capillary_mm_in_field": 764.2699094107593,
+  "speed_red_mm_s": {
+   "mean": 0.5979841129596785,
+   "median": 0.36853812973212124,
+   "sd_over_mean": 1.247377151886815
+  },
+  "blood_flow_pl_s": {
+   "mean": 9.688545500704182,
+   "median": 5.62921678927435
+  },
+  "hd": {
+   "mean": 0.4,
+   "q10": 0.4,
+   "q50": 0.4,
+   "q90": 0.4
+  },
+  "cells_per_mm_as_solved": 123.43719694422713,
+  "red_flux_cells_s": {
+   "mean": 51.6722426704223,
+   "sd_over_mean": 1.3574116746112348
+  },
+  "share_of_length": {
+   "no_cells": 0.0,
+   "line_density_under_0.1_of_mean": 0.0,
+   "line_density_under_0.2_of_mean": 0.0,
+   "line_density_under_0.33_of_mean": 0.0,
+   "line_density_under_0.5_of_mean": 0.00029810879070956466,
+   "red_flux_under_0.1_of_mean": 0.118831735320222,
+   "red_flux_under_0.2_of_mean": 0.2224425144379539,
+   "red_flux_under_0.33_of_mean": 0.3362643048034303,
+   "speed_under_0.1_of_mean": 0.10980194238834448,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.1044095034714266
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0
+  },
+  "by_bed_mm": {
+   "0": 91.87487138329357,
+   "1": 266.6265512171016,
+   "2": 189.94442747036155,
+   "3": 179.65143527451963,
+   "4": 36.17262406548291
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.23889522021328427,
+   "share_of_them_with_line_under_0.33": 0.0,
+   "share_of_the_longer_with_line_under_0.33": 0.0,
+   "share_of_the_low_length_that_is_short": 0.0
+  },
+  "against_the_table": {
+   "pieces": 132385,
+   "median": 4.375683366401928e-14,
+   "p99": 7.091199092343139e-13,
+   "largest": 5.889624884738364e-11
+  }
+ },
+ "sprouts_6002_3/human": {
+  "record": {
+   "law": "human",
+   "pieces": 132402,
+   "vessels": 19383,
+   "junctions": 13765,
+   "rounds": 19,
+   "last_step": [
+    0.0031318015561453004,
+    8.911669457185594e-06
+   ],
+   "sources": 849,
+   "held_pressures": 909,
+   "prescribed_outflows": 55,
+   "unsolved_junctions": 2,
+   "parts_held_at_their_largest_outflow": 13,
+   "pieces_outside_a_vessel": 108
+  },
+  "seconds": 9.6,
+  "vessels": 10644,
+  "capillary_mm_in_field": 764.2699094107593,
+  "speed_red_mm_s": {
+   "mean": 0.6683298438204907,
+   "median": 0.4383624385731821,
+   "sd_over_mean": 1.1466274021235932
+  },
+  "blood_flow_pl_s": {
+   "mean": 10.650206284718072,
+   "median": 6.726531712274097
+  },
+  "hd": {
+   "mean": 0.331335222338865,
+   "q10": 0.16478185426226566,
+   "q50": 0.3267416007294962,
+   "q90": 0.49520186071216427
+  },
+  "cells_per_mm_as_solved": 103.05617825020964,
+  "red_flux_cells_s": {
+   "mean": 51.13800172053096,
+   "sd_over_mean": 1.381531243626457
+  },
+  "share_of_length": {
+   "no_cells": 0.0,
+   "line_density_under_0.1_of_mean": 0.0047524343076281225,
+   "line_density_under_0.2_of_mean": 0.02239793041996832,
+   "line_density_under_0.33_of_mean": 0.07020290553732075,
+   "line_density_under_0.5_of_mean": 0.1776994528531929,
+   "red_flux_under_0.1_of_mean": 0.12713733590266926,
+   "red_flux_under_0.2_of_mean": 0.2347313031174727,
+   "red_flux_under_0.33_of_mean": 0.3492962582906587,
+   "speed_under_0.1_of_mean": 0.07764127376546212,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.07826819081865398
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.06290824639965832,
+   "1": 0.08614233835582591,
+   "2": 0.07547487790435438,
+   "3": 0.04828715798582776,
+   "4": 0.05240307990986733
+  },
+  "by_bed_mm": {
+   "0": 91.87487138329357,
+   "1": 266.6265512171016,
+   "2": 189.94442747036155,
+   "3": 179.65143527451963,
+   "4": 36.17262406548291
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.23889522021328427,
+   "share_of_them_with_line_under_0.33": 0.06127669632895871,
+   "share_of_the_longer_with_line_under_0.33": 0.07300466000153404,
+   "share_of_the_low_length_that_is_short": 0.20852000001149548
+  }
+ },
+ "sprouts_6002_3/rat_refit": {
+  "record": {
+   "law": "rat_refit",
+   "pieces": 132402,
+   "vessels": 19383,
+   "junctions": 13765,
+   "rounds": 15,
+   "last_step": [
+    0.003919304850471136,
+    2.920212987861638e-05
+   ],
+   "sources": 849,
+   "held_pressures": 909,
+   "prescribed_outflows": 55,
+   "unsolved_junctions": 2,
+   "parts_held_at_their_largest_outflow": 13,
+   "pieces_outside_a_vessel": 108
+  },
+  "seconds": 8.1,
+  "vessels": 10644,
+  "capillary_mm_in_field": 764.2699094107593,
+  "speed_red_mm_s": {
+   "mean": 0.6514786486192161,
+   "median": 0.4341548226295769,
+   "sd_over_mean": 1.1271026982932555
+  },
+  "blood_flow_pl_s": {
+   "mean": 10.445472538267182,
+   "median": 6.6594624282136925
+  },
+  "hd": {
+   "mean": 0.327688546590352,
+   "q10": 0.16874945773743408,
+   "q50": 0.33245373127712374,
+   "q90": 0.4703688932832541
+  },
+  "cells_per_mm_as_solved": 100.4836132780119,
+  "red_flux_cells_s": {
+   "mean": 51.12457444550997,
+   "sd_over_mean": 1.3817915968325696
+  },
+  "share_of_length": {
+   "no_cells": 0.0014589921510097619,
+   "line_density_under_0.1_of_mean": 0.013661147091254064,
+   "line_density_under_0.2_of_mean": 0.030679258114934712,
+   "line_density_under_0.33_of_mean": 0.06619563286794887,
+   "line_density_under_0.5_of_mean": 0.15048394355358302,
+   "red_flux_under_0.1_of_mean": 0.1299316607932165,
+   "red_flux_under_0.2_of_mean": 0.2357362591952794,
+   "red_flux_under_0.33_of_mean": 0.3481709343907369,
+   "speed_under_0.1_of_mean": 0.06914592228515727,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.07219470506717729
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.027572682831388442,
+   "1": 0.0730780978497718,
+   "2": 0.08187335354613154,
+   "3": 0.06118043014500042,
+   "4": 0.056147242539593044
+  },
+  "by_bed_mm": {
+   "0": 91.87487138329357,
+   "1": 266.6265512171016,
+   "2": 189.94442747036155,
+   "3": 179.65143527451963,
+   "4": 36.17262406548291
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.23889522021328427,
+   "share_of_them_with_line_under_0.33": 0.05935656578107957,
+   "share_of_the_longer_with_line_under_0.33": 0.06834227611755361,
+   "share_of_the_low_length_that_is_short": 0.2142135249565849
+  }
+ },
+ "sprouts_6002_3/rat": {
+  "record": {
+   "law": "rat",
+   "pieces": 132402,
+   "vessels": 19383,
+   "junctions": 13765,
+   "rounds": 21,
+   "last_step": [
+    0.0038442154017133585,
+    4.425448397490052e-05
+   ],
+   "sources": 849,
+   "held_pressures": 909,
+   "prescribed_outflows": 55,
+   "unsolved_junctions": 2,
+   "parts_held_at_their_largest_outflow": 13,
+   "pieces_outside_a_vessel": 108
+  },
+  "seconds": 10.4,
+  "vessels": 10644,
+  "capillary_mm_in_field": 764.2699094107593,
+  "speed_red_mm_s": {
+   "mean": 0.6913395183892436,
+   "median": 0.4708612466844531,
+   "sd_over_mean": 1.0909340839087152
+  },
+  "blood_flow_pl_s": {
+   "mean": 10.986905634889684,
+   "median": 7.241069114427261
+  },
+  "hd": {
+   "mean": 0.31658281268589655,
+   "q10": 0.10401774769354162,
+   "q50": 0.3121044020775101,
+   "q90": 0.5302155801191732
+  },
+  "cells_per_mm_as_solved": 99.40422964206248,
+  "red_flux_cells_s": {
+   "mean": 50.78286054131171,
+   "sd_over_mean": 1.3974613292302158
+  },
+  "share_of_length": {
+   "no_cells": 0.014995062737320895,
+   "line_density_under_0.1_of_mean": 0.04219532621487801,
+   "line_density_under_0.2_of_mean": 0.07996843927283577,
+   "line_density_under_0.33_of_mean": 0.1450821209289665,
+   "line_density_under_0.5_of_mean": 0.2437020487451464,
+   "red_flux_under_0.1_of_mean": 0.14179927855610996,
+   "red_flux_under_0.2_of_mean": 0.24500427332573146,
+   "red_flux_under_0.33_of_mean": 0.3534740832892945,
+   "speed_under_0.1_of_mean": 0.06235647423452098,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.06666200063700402
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.1229386427556666,
+   "1": 0.15489144130838306,
+   "2": 0.16132207013208055,
+   "3": 0.12440013397394253,
+   "4": 0.14646064225986732
+  },
+  "by_bed_mm": {
+   "0": 91.87487138329357,
+   "1": 266.6265512171016,
+   "2": 189.94442747036155,
+   "3": 179.65143527451963,
+   "4": 36.17262406548291
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.23889522021328427,
+   "share_of_them_with_line_under_0.33": 0.12399936500505074,
+   "share_of_the_longer_with_line_under_0.33": 0.15169956671686205,
+   "share_of_the_low_length_that_is_short": 0.20417991837665941
+  }
+ },
+ "sprouts_6003_3/none": {
+  "record": {
+   "law": "none",
+   "pieces": 125938,
+   "vessels": 18296,
+   "junctions": 13032,
+   "rounds": 0,
+   "last_step": null,
+   "sources": 873,
+   "held_pressures": 891,
+   "prescribed_outflows": 69,
+   "unsolved_junctions": 2,
+   "parts_held_at_their_largest_outflow": 9,
+   "pieces_outside_a_vessel": 143
+  },
+  "seconds": 0.2,
+  "vessels": 9953,
+  "capillary_mm_in_field": 713.839544594691,
+  "speed_red_mm_s": {
+   "mean": 0.8194529743795358,
+   "median": 0.49466375741033025,
+   "sd_over_mean": 1.22903948025449
+  },
+  "blood_flow_pl_s": {
+   "mean": 13.02813911957452,
+   "median": 7.233360650085575
+  },
+  "hd": {
+   "mean": 0.40000000000000013,
+   "q10": 0.4,
+   "q50": 0.4,
+   "q90": 0.4
+  },
+  "cells_per_mm_as_solved": 121.09737118342004,
+  "red_flux_cells_s": {
+   "mean": 69.48340863773078,
+   "sd_over_mean": 1.3636825573158518
+  },
+  "share_of_length": {
+   "no_cells": 0.0,
+   "line_density_under_0.1_of_mean": 0.0,
+   "line_density_under_0.2_of_mean": 0.0,
+   "line_density_under_0.33_of_mean": 0.0,
+   "line_density_under_0.5_of_mean": 0.00013137716239667438,
+   "red_flux_under_0.1_of_mean": 0.13489640682127027,
+   "red_flux_under_0.2_of_mean": 0.23577495971516635,
+   "red_flux_under_0.33_of_mean": 0.34701790391931886,
+   "speed_under_0.1_of_mean": 0.1194217694624861,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.11214263791666214
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0
+  },
+  "by_bed_mm": {
+   "0": 62.934386138843095,
+   "1": 244.98221685829236,
+   "2": 186.37324823404265,
+   "3": 185.5273515918718,
+   "4": 34.02234177164114
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.2343189757993318,
+   "share_of_them_with_line_under_0.33": 0.0,
+   "share_of_the_longer_with_line_under_0.33": 0.0,
+   "share_of_the_low_length_that_is_short": 0.0
+  },
+  "against_the_table": {
+   "pieces": 125890,
+   "median": 4.1421341544099183e-14,
+   "p99": 7.546873424315119e-13,
+   "largest": 1.2659556956153204e-11
+  }
+ },
+ "sprouts_6003_3/human": {
+  "record": {
+   "law": "human",
+   "pieces": 125938,
+   "vessels": 18296,
+   "junctions": 13032,
+   "rounds": 18,
+   "last_step": [
+    0.003962050753899092,
+    1.4491392840570062e-05
+   ],
+   "sources": 873,
+   "held_pressures": 891,
+   "prescribed_outflows": 69,
+   "unsolved_junctions": 2,
+   "parts_held_at_their_largest_outflow": 9,
+   "pieces_outside_a_vessel": 143
+  },
+  "seconds": 7.0,
+  "vessels": 9953,
+  "capillary_mm_in_field": 713.839544594691,
+  "speed_red_mm_s": {
+   "mean": 0.9002379711925128,
+   "median": 0.5760235238089283,
+   "sd_over_mean": 1.1400125416039302
+  },
+  "blood_flow_pl_s": {
+   "mean": 14.075659179815792,
+   "median": 8.430326106886085
+  },
+  "hd": {
+   "mean": 0.33318798062908916,
+   "q10": 0.16909926740755557,
+   "q50": 0.3301303020594465,
+   "q90": 0.4922195295881223
+  },
+  "cells_per_mm_as_solved": 101.69150223641971,
+  "red_flux_cells_s": {
+   "mean": 68.84668816285884,
+   "sd_over_mean": 1.3844182325428225
+  },
+  "share_of_length": {
+   "no_cells": 0.0,
+   "line_density_under_0.1_of_mean": 0.005016641333859372,
+   "line_density_under_0.2_of_mean": 0.024087066168729823,
+   "line_density_under_0.33_of_mean": 0.06661792598797203,
+   "line_density_under_0.5_of_mean": 0.172101139554219,
+   "red_flux_under_0.1_of_mean": 0.1457588657625632,
+   "red_flux_under_0.2_of_mean": 0.24543641500185168,
+   "red_flux_under_0.33_of_mean": 0.35735632240899684,
+   "speed_under_0.1_of_mean": 0.08262039992728697,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.0817207970414338
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.015510105476828732,
+   "1": 0.06898790822915879,
+   "2": 0.06564513279165485,
+   "3": 0.08288923868850864,
+   "4": 0.06069137577143322
+  },
+  "by_bed_mm": {
+   "0": 62.934386138843095,
+   "1": 244.98221685829236,
+   "2": 186.37324823404265,
+   "3": 185.5273515918718,
+   "4": 34.02234177164114
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.2343189757993318,
+   "share_of_them_with_line_under_0.33": 0.05070287950815015,
+   "share_of_the_longer_with_line_under_0.33": 0.07148835802570433,
+   "share_of_the_low_length_that_is_short": 0.17834008820046038
+  }
+ },
+ "sprouts_6003_3/rat_refit": {
+  "record": {
+   "law": "rat_refit",
+   "pieces": 125938,
+   "vessels": 18296,
+   "junctions": 13032,
+   "rounds": 17,
+   "last_step": [
+    0.003718715822990733,
+    1.618289220066109e-05
+   ],
+   "sources": 873,
+   "held_pressures": 891,
+   "prescribed_outflows": 69,
+   "unsolved_junctions": 2,
+   "parts_held_at_their_largest_outflow": 9,
+   "pieces_outside_a_vessel": 143
+  },
+  "seconds": 7.7,
+  "vessels": 9953,
+  "capillary_mm_in_field": 713.839544594691,
+  "speed_red_mm_s": {
+   "mean": 0.8818928905480498,
+   "median": 0.577352235157391,
+   "sd_over_mean": 1.1235928577773695
+  },
+  "blood_flow_pl_s": {
+   "mean": 13.87262980510237,
+   "median": 8.405901112299444
+  },
+  "hd": {
+   "mean": 0.3286890917861681,
+   "q10": 0.16593699838690973,
+   "q50": 0.3360851148674991,
+   "q90": 0.47427359598072377
+  },
+  "cells_per_mm_as_solved": 99.05055039907988,
+  "red_flux_cells_s": {
+   "mean": 68.84866308764195,
+   "sd_over_mean": 1.3844222873566399
+  },
+  "share_of_length": {
+   "no_cells": 0.0018283188837337576,
+   "line_density_under_0.1_of_mean": 0.01405484954543076,
+   "line_density_under_0.2_of_mean": 0.03166868711817208,
+   "line_density_under_0.33_of_mean": 0.07338808910922563,
+   "line_density_under_0.5_of_mean": 0.1551877106534779,
+   "red_flux_under_0.1_of_mean": 0.14817917955608062,
+   "red_flux_under_0.2_of_mean": 0.24533346592281402,
+   "red_flux_under_0.33_of_mean": 0.3586904143618423,
+   "speed_under_0.1_of_mean": 0.07586648516084848,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.07644072784296976
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.043210549566128714,
+   "1": 0.06757643322607385,
+   "2": 0.07596099444955103,
+   "3": 0.08942448851525357,
+   "4": 0.06951551122402883
+  },
+  "by_bed_mm": {
+   "0": 62.934386138843095,
+   "1": 244.98221685829236,
+   "2": 186.37324823404265,
+   "3": 185.5273515918718,
+   "4": 34.02234177164114
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.2343189757993318,
+   "share_of_them_with_line_under_0.33": 0.05252568533716878,
+   "share_of_the_longer_with_line_under_0.33": 0.07977254546908354,
+   "share_of_the_low_length_that_is_short": 0.16770793381805277
+  }
+ },
+ "sprouts_6003_3/rat": {
+  "record": {
+   "law": "rat",
+   "pieces": 125938,
+   "vessels": 18296,
+   "junctions": 13032,
+   "rounds": 28,
+   "last_step": [
+    0.0036416686460114004,
+    1.7985323916401512e-05
+   ],
+   "sources": 873,
+   "held_pressures": 891,
+   "prescribed_outflows": 69,
+   "unsolved_junctions": 2,
+   "parts_held_at_their_largest_outflow": 9,
+   "pieces_outside_a_vessel": 143
+  },
+  "seconds": 13.0,
+  "vessels": 9953,
+  "capillary_mm_in_field": 713.839544594691,
+  "speed_red_mm_s": {
+   "mean": 0.9289356987124646,
+   "median": 0.619243924489899,
+   "sd_over_mean": 1.0911467896423135
+  },
+  "blood_flow_pl_s": {
+   "mean": 14.480886490055767,
+   "median": 9.04370284411805
+  },
+  "hd": {
+   "mean": 0.3202667646288925,
+   "q10": 0.09992232675716721,
+   "q50": 0.31595115135202745,
+   "q90": 0.538467142189266
+  },
+  "cells_per_mm_as_solved": 99.1190920240066,
+  "red_flux_cells_s": {
+   "mean": 68.42695285812957,
+   "sd_over_mean": 1.3982018513931829
+  },
+  "share_of_length": {
+   "no_cells": 0.014617293779503939,
+   "line_density_under_0.1_of_mean": 0.04583264771980527,
+   "line_density_under_0.2_of_mean": 0.08844488032626774,
+   "line_density_under_0.33_of_mean": 0.1513960648393037,
+   "line_density_under_0.5_of_mean": 0.25650385167333617,
+   "red_flux_under_0.1_of_mean": 0.1568807781985205,
+   "red_flux_under_0.2_of_mean": 0.253542883827297,
+   "red_flux_under_0.33_of_mean": 0.3655806565086789,
+   "speed_under_0.1_of_mean": 0.06389655421662839,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.06474106135288066
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.1252584760234175,
+   "1": 0.13931583240307002,
+   "2": 0.14086777194472777,
+   "3": 0.18438820135192896,
+   "4": 0.16449462422822214
+  },
+  "by_bed_mm": {
+   "0": 62.934386138843095,
+   "1": 244.98221685829236,
+   "2": 186.37324823404265,
+   "3": 185.5273515918718,
+   "4": 34.02234177164114
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.2343189757993318,
+   "share_of_them_with_line_under_0.33": 0.11850694636797841,
+   "share_of_the_longer_with_line_under_0.33": 0.16146101918917682,
+   "share_of_the_low_length_that_is_short": 0.1834157732403764
+  }
+ },
+ "sprouts_6004_3/none": {
+  "record": {
+   "law": "none",
+   "pieces": 117866,
+   "vessels": 17186,
+   "junctions": 12259,
+   "rounds": 0,
+   "last_step": null,
+   "sources": 773,
+   "held_pressures": 905,
+   "prescribed_outflows": 50,
+   "unsolved_junctions": 4,
+   "parts_held_at_their_largest_outflow": 8,
+   "pieces_outside_a_vessel": 184
+  },
+  "seconds": 0.2,
+  "vessels": 9606,
+  "capillary_mm_in_field": 686.8417371652745,
+  "speed_red_mm_s": {
+   "mean": 0.570829931544613,
+   "median": 0.3475984396619605,
+   "sd_over_mean": 1.240188724448317
+  },
+  "blood_flow_pl_s": {
+   "mean": 9.538487558843821,
+   "median": 5.398135523576998
+  },
+  "hd": {
+   "mean": 0.4,
+   "q10": 0.4,
+   "q50": 0.4,
+   "q90": 0.4
+  },
+  "cells_per_mm_as_solved": 125.5456191804959,
+  "red_flux_cells_s": {
+   "mean": 50.871933647167054,
+   "sd_over_mean": 1.3714208226924836
+  },
+  "share_of_length": {
+   "no_cells": 0.0,
+   "line_density_under_0.1_of_mean": 0.0,
+   "line_density_under_0.2_of_mean": 0.0,
+   "line_density_under_0.33_of_mean": 0.0,
+   "line_density_under_0.5_of_mean": 0.00033698317394154683,
+   "red_flux_under_0.1_of_mean": 0.12464851091601213,
+   "red_flux_under_0.2_of_mean": 0.22211954938924194,
+   "red_flux_under_0.33_of_mean": 0.34098634119121146,
+   "speed_under_0.1_of_mean": 0.11410241052203872,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.10768626880652415
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0
+  },
+  "by_bed_mm": {
+   "0": 48.85685749342266,
+   "1": 266.5933223104922,
+   "2": 177.0291242926283,
+   "3": 153.06193138504185,
+   "4": 41.30050168368941
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.22720625525187804,
+   "share_of_them_with_line_under_0.33": 0.0,
+   "share_of_the_longer_with_line_under_0.33": 0.0,
+   "share_of_the_low_length_that_is_short": 0.0
+  },
+  "against_the_table": {
+   "pieces": 117765,
+   "median": 4.7155865340709016e-14,
+   "p99": 9.972020674752182e-13,
+   "largest": 1.2511643626167319e-11
+  }
+ },
+ "sprouts_6004_3/human": {
+  "record": {
+   "law": "human",
+   "pieces": 117866,
+   "vessels": 17186,
+   "junctions": 12259,
+   "rounds": 60,
+   "last_step": [
+    0.03956705480115677,
+    3.5731478741335097e-09
+   ],
+   "sources": 773,
+   "held_pressures": 905,
+   "prescribed_outflows": 50,
+   "unsolved_junctions": 4,
+   "parts_held_at_their_largest_outflow": 8,
+   "pieces_outside_a_vessel": 184
+  },
+  "seconds": 22.7,
+  "vessels": 9606,
+  "capillary_mm_in_field": 686.8417371652745,
+  "speed_red_mm_s": {
+   "mean": 0.6419764545447437,
+   "median": 0.4125053372515438,
+   "sd_over_mean": 1.1321325135644986
+  },
+  "blood_flow_pl_s": {
+   "mean": 10.563688800100405,
+   "median": 6.3567859749948505
+  },
+  "hd": {
+   "mean": 0.3290063081855851,
+   "q10": 0.1713898234130388,
+   "q50": 0.3260285729202886,
+   "q90": 0.4866182837259508
+  },
+  "cells_per_mm_as_solved": 103.5468297349613,
+  "red_flux_cells_s": {
+   "mean": 50.3862574776508,
+   "sd_over_mean": 1.3954592413151385
+  },
+  "share_of_length": {
+   "no_cells": 0.0,
+   "line_density_under_0.1_of_mean": 0.004421150972370088,
+   "line_density_under_0.2_of_mean": 0.0202507578330133,
+   "line_density_under_0.33_of_mean": 0.061460836221876834,
+   "line_density_under_0.5_of_mean": 0.1661135965787537,
+   "red_flux_under_0.1_of_mean": 0.13458485775890022,
+   "red_flux_under_0.2_of_mean": 0.23350260688467644,
+   "red_flux_under_0.33_of_mean": 0.35227788903996377,
+   "speed_under_0.1_of_mean": 0.08358570249760372,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.08298734920305542
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.038033233188301645,
+   "1": 0.06795008507444057,
+   "2": 0.07000445074187728,
+   "3": 0.05387010285366849,
+   "4": 0.03879748839981121
+  },
+  "by_bed_mm": {
+   "0": 48.85685749342266,
+   "1": 266.5933223104922,
+   "2": 177.0291242926283,
+   "3": 153.06193138504185,
+   "4": 41.30050168368941
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.22720625525187804,
+   "share_of_them_with_line_under_0.33": 0.054377395626852634,
+   "share_of_the_longer_with_line_under_0.33": 0.0635434126180136,
+   "share_of_the_low_length_that_is_short": 0.2010204414747183
+  }
+ },
+ "sprouts_6004_3/rat_refit": {
+  "record": {
+   "law": "rat_refit",
+   "pieces": 117866,
+   "vessels": 17186,
+   "junctions": 12259,
+   "rounds": 60,
+   "last_step": [
+    0.018075035372415435,
+    6.960098585560771e-06
+   ],
+   "sources": 773,
+   "held_pressures": 905,
+   "prescribed_outflows": 50,
+   "unsolved_junctions": 4,
+   "parts_held_at_their_largest_outflow": 8,
+   "pieces_outside_a_vessel": 184
+  },
+  "seconds": 22.2,
+  "vessels": 9606,
+  "capillary_mm_in_field": 686.8417371652745,
+  "speed_red_mm_s": {
+   "mean": 0.6229459265365673,
+   "median": 0.4060986265257519,
+   "sd_over_mean": 1.1159595933236235
+  },
+  "blood_flow_pl_s": {
+   "mean": 10.300891116678896,
+   "median": 6.30807304196064
+  },
+  "hd": {
+   "mean": 0.3278721931805567,
+   "q10": 0.1690947001459867,
+   "q50": 0.3337935502820215,
+   "q90": 0.46542090877162334
+  },
+  "cells_per_mm_as_solved": 102.02788920463766,
+  "red_flux_cells_s": {
+   "mean": 50.334288815583996,
+   "sd_over_mean": 1.396029506905232
+  },
+  "share_of_length": {
+   "no_cells": 0.001511894175881406,
+   "line_density_under_0.1_of_mean": 0.01072457185967043,
+   "line_density_under_0.2_of_mean": 0.02735912516764978,
+   "line_density_under_0.33_of_mean": 0.06305204867514312,
+   "line_density_under_0.5_of_mean": 0.1420203745869644,
+   "red_flux_under_0.1_of_mean": 0.13536175957542607,
+   "red_flux_under_0.2_of_mean": 0.23638640056188304,
+   "red_flux_under_0.33_of_mean": 0.35231337758175185,
+   "speed_under_0.1_of_mean": 0.07712987371268967,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.07740644016934671
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.04136703776331827,
+   "1": 0.06440549159643544,
+   "2": 0.0720432581400692,
+   "3": 0.06291369146963201,
+   "4": 0.04194126216288628
+  },
+  "by_bed_mm": {
+   "0": 48.85685749342266,
+   "1": 266.5933223104922,
+   "2": 177.0291242926283,
+   "3": 153.06193138504185,
+   "4": 41.30050168368941
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.22720625525187804,
+   "share_of_them_with_line_under_0.33": 0.056858166004679134,
+   "share_of_the_longer_with_line_under_0.33": 0.06487308940766655,
+   "share_of_the_low_length_that_is_short": 0.20488677608195827
+  }
+ },
+ "sprouts_6004_3/rat": {
+  "record": {
+   "law": "rat",
+   "pieces": 117866,
+   "vessels": 17186,
+   "junctions": 12259,
+   "rounds": 60,
+   "last_step": [
+    0.006664449439736902,
+    1.3845922588253353e-06
+   ],
+   "sources": 773,
+   "held_pressures": 905,
+   "prescribed_outflows": 50,
+   "unsolved_junctions": 4,
+   "parts_held_at_their_largest_outflow": 8,
+   "pieces_outside_a_vessel": 184
+  },
+  "seconds": 23.8,
+  "vessels": 9606,
+  "capillary_mm_in_field": 686.8417371652745,
+  "speed_red_mm_s": {
+   "mean": 0.6623404153721587,
+   "median": 0.4392327669708164,
+   "sd_over_mean": 1.0712480647468707
+  },
+  "blood_flow_pl_s": {
+   "mean": 10.862064113270929,
+   "median": 6.832480233363149
+  },
+  "hd": {
+   "mean": 0.314480648000608,
+   "q10": 0.10408625031652868,
+   "q50": 0.308908056516776,
+   "q90": 0.5170409524606349
+  },
+  "cells_per_mm_as_solved": 99.92210207362469,
+  "red_flux_cells_s": {
+   "mean": 49.97730817801604,
+   "sd_over_mean": 1.4130489978319942
+  },
+  "share_of_length": {
+   "no_cells": 0.012271686613616259,
+   "line_density_under_0.1_of_mean": 0.04226447954276367,
+   "line_density_under_0.2_of_mean": 0.07581573543037504,
+   "line_density_under_0.33_of_mean": 0.14131840965108639,
+   "line_density_under_0.5_of_mean": 0.23574334024674337,
+   "red_flux_under_0.1_of_mean": 0.14462287852662972,
+   "red_flux_under_0.2_of_mean": 0.24414679758429852,
+   "red_flux_under_0.33_of_mean": 0.35928566012084057,
+   "speed_under_0.1_of_mean": 0.06433355261412207,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.06488512001261104
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.10484077540185782,
+   "1": 0.14734386605886712,
+   "2": 0.1493625938399221,
+   "3": 0.13564840361105576,
+   "4": 0.1321089168939554
+  },
+  "by_bed_mm": {
+   "0": 48.85685749342266,
+   "1": 266.5933223104922,
+   "2": 177.0291242926283,
+   "3": 153.06193138504185,
+   "4": 41.30050168368941
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.22720625525187804,
+   "share_of_them_with_line_under_0.33": 0.126503090431743,
+   "share_of_the_longer_with_line_under_0.33": 0.14567420733069275,
+   "share_of_the_low_length_that_is_short": 0.20338675991153893
+  }
+ },
+ "units_6001_3/none": {
+  "record": {
+   "law": "none",
+   "pieces": 191612,
+   "vessels": 18860,
+   "junctions": 10355,
+   "rounds": 0,
+   "last_step": null,
+   "sources": 312,
+   "held_pressures": 445,
+   "prescribed_outflows": 0,
+   "unsolved_junctions": 0,
+   "parts_held_at_their_largest_outflow": 0,
+   "pieces_outside_a_vessel": 195
+  },
+  "seconds": 0.3,
+  "vessels": 7721,
+  "capillary_mm_in_field": 683.1908889832356,
+  "speed_red_mm_s": {
+   "mean": 0.4449422000534212,
+   "median": 0.2515061361656498,
+   "sd_over_mean": 1.2590557382902927
+  },
+  "blood_flow_pl_s": {
+   "mean": 8.05303889908545,
+   "median": 3.6695559040187695
+  },
+  "hd": {
+   "mean": 0.4000000000000001,
+   "q10": 0.4,
+   "q50": 0.4,
+   "q90": 0.4
+  },
+  "cells_per_mm_as_solved": 117.52886097395492,
+  "red_flux_cells_s": {
+   "mean": 42.9495407951224,
+   "sd_over_mean": 1.676044988871576
+  },
+  "share_of_length": {
+   "no_cells": 0.0,
+   "line_density_under_0.1_of_mean": 0.0,
+   "line_density_under_0.2_of_mean": 0.0,
+   "line_density_under_0.33_of_mean": 0.0,
+   "line_density_under_0.5_of_mean": 0.0,
+   "red_flux_under_0.1_of_mean": 0.22406619025084784,
+   "red_flux_under_0.2_of_mean": 0.33421194129836185,
+   "red_flux_under_0.33_of_mean": 0.42039176853685617,
+   "speed_under_0.1_of_mean": 0.11997222510280348,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.10465524050338564
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0
+  },
+  "by_bed_mm": {
+   "0": 112.97344624350077,
+   "1": 209.22468590515996,
+   "2": 173.08024728839166,
+   "3": 171.61378503925732,
+   "4": 16.298724506925904
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.1435982698520756,
+   "share_of_them_with_line_under_0.33": 0.0,
+   "share_of_the_longer_with_line_under_0.33": 0.0,
+   "share_of_the_low_length_that_is_short": 0.0
+  },
+  "against_the_table": {
+   "pieces": 191546,
+   "median": 0.4443776040320705,
+   "p99": 2.2486782762700366,
+   "largest": 24.588582605748915
+  }
+ },
+ "units_6001_3/human": {
+  "record": {
+   "law": "human",
+   "pieces": 191612,
+   "vessels": 18860,
+   "junctions": 10355,
+   "rounds": 17,
+   "last_step": [
+    0.003669187353388052,
+    2.8268346215261065e-05
+   ],
+   "sources": 312,
+   "held_pressures": 445,
+   "prescribed_outflows": 0,
+   "unsolved_junctions": 0,
+   "parts_held_at_their_largest_outflow": 0,
+   "pieces_outside_a_vessel": 195
+  },
+  "seconds": 9.2,
+  "vessels": 7721,
+  "capillary_mm_in_field": 683.1908889832356,
+  "speed_red_mm_s": {
+   "mean": 0.5866609033490036,
+   "median": 0.39849411039625066,
+   "sd_over_mean": 1.021719292728389
+  },
+  "blood_flow_pl_s": {
+   "mean": 9.852895571652494,
+   "median": 5.731853543152172
+  },
+  "hd": {
+   "mean": 0.2540672491161007,
+   "q10": 0.08452230224998507,
+   "q50": 0.22940464188783466,
+   "q90": 0.4490027532528267
+  },
+  "cells_per_mm_as_solved": 79.82758061168069,
+  "red_flux_cells_s": {
+   "mean": 42.76009843660478,
+   "sd_over_mean": 1.6821565970613854
+  },
+  "share_of_length": {
+   "no_cells": 0.0,
+   "line_density_under_0.1_of_mean": 0.03713745765891743,
+   "line_density_under_0.2_of_mean": 0.11945569677332915,
+   "line_density_under_0.33_of_mean": 0.22958954479687263,
+   "line_density_under_0.5_of_mean": 0.3495674686699844,
+   "red_flux_under_0.1_of_mean": 0.24913962279569682,
+   "red_flux_under_0.2_of_mean": 0.3522082719944358,
+   "red_flux_under_0.33_of_mean": 0.4337512725819296,
+   "speed_under_0.1_of_mean": 0.04602509537366282,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.04979335323950391
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.36429900132724047,
+   "1": 0.19536234885292894,
+   "2": 0.20082403028040643,
+   "3": 0.21878663438356438,
+   "4": 0.15444584179344525
+  },
+  "by_bed_mm": {
+   "0": 112.97344624350077,
+   "1": 209.22468590515996,
+   "2": 173.08024728839166,
+   "3": 171.61378503925732,
+   "4": 16.298724506925904
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.1435982698520756,
+   "share_of_them_with_line_under_0.33": 0.15763064077875677,
+   "share_of_the_longer_with_line_under_0.33": 0.24165534727448812,
+   "share_of_the_low_length_that_is_short": 0.09859110662695926
+  }
+ },
+ "units_6001_3/rat_refit": {
+  "record": {
+   "law": "rat_refit",
+   "pieces": 191612,
+   "vessels": 18860,
+   "junctions": 10355,
+   "rounds": 15,
+   "last_step": [
+    0.0037207018012747404,
+    1.3053347719744052e-05
+   ],
+   "sources": 312,
+   "held_pressures": 445,
+   "prescribed_outflows": 0,
+   "unsolved_junctions": 0,
+   "parts_held_at_their_largest_outflow": 0,
+   "pieces_outside_a_vessel": 195
+  },
+  "seconds": 7.4,
+  "vessels": 7721,
+  "capillary_mm_in_field": 683.1908889832356,
+  "speed_red_mm_s": {
+   "mean": 0.5327338424115393,
+   "median": 0.3649184073359842,
+   "sd_over_mean": 1.0229964898146007
+  },
+  "blood_flow_pl_s": {
+   "mean": 9.122550835063524,
+   "median": 5.192643022632483
+  },
+  "hd": {
+   "mean": 0.26590410375139983,
+   "q10": 0.09055420395986419,
+   "q50": 0.2687094839929551,
+   "q90": 0.42859356454960307
+  },
+  "cells_per_mm_as_solved": 81.52867519388296,
+  "red_flux_cells_s": {
+   "mean": 42.43913472573271,
+   "sd_over_mean": 1.7033902683010034
+  },
+  "share_of_length": {
+   "no_cells": 0.007838994180901724,
+   "line_density_under_0.1_of_mean": 0.03970647938781425,
+   "line_density_under_0.2_of_mean": 0.10422154777333464,
+   "line_density_under_0.33_of_mean": 0.1938650812552379,
+   "line_density_under_0.5_of_mean": 0.2904085308398176,
+   "red_flux_under_0.1_of_mean": 0.2456303845723895,
+   "red_flux_under_0.2_of_mean": 0.3515945263387647,
+   "red_flux_under_0.33_of_mean": 0.4338557892403917,
+   "speed_under_0.1_of_mean": 0.04187827540854869,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.04476281234134685
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.33091399588645154,
+   "1": 0.1464646837598158,
+   "2": 0.1628068493430559,
+   "3": 0.19735533980659162,
+   "4": 0.14545853675614961
+  },
+  "by_bed_mm": {
+   "0": 112.97344624350077,
+   "1": 209.22468590515996,
+   "2": 173.08024728839166,
+   "3": 171.61378503925732,
+   "4": 16.298724506925904
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.1435982698520756,
+   "share_of_them_with_line_under_0.33": 0.12822676326285284,
+   "share_of_the_longer_with_line_under_0.33": 0.20487107128059526,
+   "share_of_the_low_length_that_is_short": 0.09497915371894682
+  }
+ },
+ "units_6001_3/rat": {
+  "record": {
+   "law": "rat",
+   "pieces": 191612,
+   "vessels": 18860,
+   "junctions": 10355,
+   "rounds": 60,
+   "last_step": [
+    0.15851511757189965,
+    9.242350634445602e-05
+   ],
+   "sources": 312,
+   "held_pressures": 445,
+   "prescribed_outflows": 0,
+   "unsolved_junctions": 0,
+   "parts_held_at_their_largest_outflow": 0,
+   "pieces_outside_a_vessel": 195
+  },
+  "seconds": 29.0,
+  "vessels": 7721,
+  "capillary_mm_in_field": 683.1908889832356,
+  "speed_red_mm_s": {
+   "mean": 0.6335221162582794,
+   "median": 0.47198419989618345,
+   "sd_over_mean": 0.894812150278877
+  },
+  "blood_flow_pl_s": {
+   "mean": 10.245172697115798,
+   "median": 6.472147493694452
+  },
+  "hd": {
+   "mean": 0.23160656773404412,
+   "q10": 0.007819758334067037,
+   "q50": 0.20858602432155152,
+   "q90": 0.476380772539266
+  },
+  "cells_per_mm_as_solved": 75.5279189400911,
+  "red_flux_cells_s": {
+   "mean": 42.03001799243004,
+   "sd_over_mean": 1.7218047107566734
+  },
+  "share_of_length": {
+   "no_cells": 0.0750369000879529,
+   "line_density_under_0.1_of_mean": 0.16995002942388748,
+   "line_density_under_0.2_of_mean": 0.24335683462812646,
+   "line_density_under_0.33_of_mean": 0.31806191782068544,
+   "line_density_under_0.5_of_mean": 0.4063357359764283,
+   "red_flux_under_0.1_of_mean": 0.2774187477076614,
+   "red_flux_under_0.2_of_mean": 0.36517540554797784,
+   "red_flux_under_0.33_of_mean": 0.4482168872113234,
+   "speed_under_0.1_of_mean": 0.02890367399728144,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.036677269966464345
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.5247855419249015,
+   "1": 0.2693615414298195,
+   "2": 0.27688542813197875,
+   "3": 0.29008908842869824,
+   "4": 0.24212964884921842
+  },
+  "by_bed_mm": {
+   "0": 112.97344624350077,
+   "1": 209.22468590515996,
+   "2": 173.08024728839166,
+   "3": 171.61378503925732,
+   "4": 16.298724506925904
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.1435982698520756,
+   "share_of_them_with_line_under_0.33": 0.22586891727086092,
+   "share_of_the_longer_with_line_under_0.33": 0.3335204986541684,
+   "share_of_the_low_length_that_is_short": 0.10197506811155821
+  }
+ },
+ "units_6002_3/none": {
+  "record": {
+   "law": "none",
+   "pieces": 184676,
+   "vessels": 17311,
+   "junctions": 9416,
+   "rounds": 0,
+   "last_step": null,
+   "sources": 266,
+   "held_pressures": 358,
+   "prescribed_outflows": 0,
+   "unsolved_junctions": 0,
+   "parts_held_at_their_largest_outflow": 0,
+   "pieces_outside_a_vessel": 164
+  },
+  "seconds": 0.2,
+  "vessels": 7048,
+  "capillary_mm_in_field": 641.5173641501683,
+  "speed_red_mm_s": {
+   "mean": 0.4103356133378097,
+   "median": 0.2321884040226899,
+   "sd_over_mean": 1.2830310099967397
+  },
+  "blood_flow_pl_s": {
+   "mean": 6.959544320132074,
+   "median": 3.0996159208865226
+  },
+  "hd": {
+   "mean": 0.39999999999999997,
+   "q10": 0.4,
+   "q50": 0.4,
+   "q90": 0.4
+  },
+  "cells_per_mm_as_solved": 111.05441647502491,
+  "red_flux_cells_s": {
+   "mean": 37.11756970737106,
+   "sd_over_mean": 1.5759624256097704
+  },
+  "share_of_length": {
+   "no_cells": 0.0,
+   "line_density_under_0.1_of_mean": 0.0,
+   "line_density_under_0.2_of_mean": 0.0,
+   "line_density_under_0.33_of_mean": 0.0,
+   "line_density_under_0.5_of_mean": 0.0,
+   "red_flux_under_0.1_of_mean": 0.24180879259623006,
+   "red_flux_under_0.2_of_mean": 0.35211808756567875,
+   "red_flux_under_0.33_of_mean": 0.4415661210898316,
+   "speed_under_0.1_of_mean": 0.12030845582357633,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.10517481674469084
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0
+  },
+  "by_bed_mm": {
+   "0": 90.91262707585724,
+   "1": 204.68217591686505,
+   "2": 170.38272856394428,
+   "3": 159.52329229161037,
+   "4": 16.016540301891293
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.1255925608004934,
+   "share_of_them_with_line_under_0.33": 0.0,
+   "share_of_the_longer_with_line_under_0.33": 0.0,
+   "share_of_the_low_length_that_is_short": 0.0
+  },
+  "against_the_table": {
+   "pieces": 184657,
+   "median": 0.4120309063450877,
+   "p99": 1.6909507594759896,
+   "largest": 10.982427939651204
+  }
+ },
+ "units_6002_3/human": {
+  "record": {
+   "law": "human",
+   "pieces": 184676,
+   "vessels": 17311,
+   "junctions": 9416,
+   "rounds": 16,
+   "last_step": [
+    0.0035610499132479297,
+    1.9776234602142676e-05
+   ],
+   "sources": 266,
+   "held_pressures": 358,
+   "prescribed_outflows": 0,
+   "unsolved_junctions": 0,
+   "parts_held_at_their_largest_outflow": 0,
+   "pieces_outside_a_vessel": 164
+  },
+  "seconds": 9.2,
+  "vessels": 7048,
+  "capillary_mm_in_field": 641.5173641501683,
+  "speed_red_mm_s": {
+   "mean": 0.5223702277446876,
+   "median": 0.35124009043225096,
+   "sd_over_mean": 1.0264436007115523
+  },
+  "blood_flow_pl_s": {
+   "mean": 8.282889357475137,
+   "median": 4.652039120749745
+  },
+  "hd": {
+   "mean": 0.2568429013873469,
+   "q10": 0.08679439428798011,
+   "q50": 0.24070229777147645,
+   "q90": 0.4490634470808456
+  },
+  "cells_per_mm_as_solved": 76.60603320094371,
+  "red_flux_cells_s": {
+   "mean": 36.71186316114684,
+   "sd_over_mean": 1.6101280422839972
+  },
+  "share_of_length": {
+   "no_cells": 0.0,
+   "line_density_under_0.1_of_mean": 0.033828596185396645,
+   "line_density_under_0.2_of_mean": 0.12022155473603734,
+   "line_density_under_0.33_of_mean": 0.23675883648207563,
+   "line_density_under_0.5_of_mean": 0.3516916496954293,
+   "red_flux_under_0.1_of_mean": 0.2649642722338135,
+   "red_flux_under_0.2_of_mean": 0.3714692875812146,
+   "red_flux_under_0.33_of_mean": 0.45435757627269346,
+   "speed_under_0.1_of_mean": 0.049646988615548684,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.0506958857397307
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.36026148952935244,
+   "1": 0.19895964740225308,
+   "2": 0.21884740526470894,
+   "3": 0.2395386321218926,
+   "4": 0.18164243911804273
+  },
+  "by_bed_mm": {
+   "0": 90.91262707585724,
+   "1": 204.68217591686505,
+   "2": 170.38272856394428,
+   "3": 159.52329229161037,
+   "4": 16.016540301891293
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.1255925608004934,
+   "share_of_them_with_line_under_0.33": 0.17271212361488417,
+   "share_of_the_longer_with_line_under_0.33": 0.24595796988287136,
+   "share_of_the_low_length_that_is_short": 0.09161794426932347
+  }
+ },
+ "units_6002_3/rat_refit": {
+  "record": {
+   "law": "rat_refit",
+   "pieces": 184676,
+   "vessels": 17311,
+   "junctions": 9416,
+   "rounds": 13,
+   "last_step": [
+    0.0033179089623048994,
+    3.0409706602969146e-05
+   ],
+   "sources": 266,
+   "held_pressures": 358,
+   "prescribed_outflows": 0,
+   "unsolved_junctions": 0,
+   "parts_held_at_their_largest_outflow": 0,
+   "pieces_outside_a_vessel": 164
+  },
+  "seconds": 7.7,
+  "vessels": 7048,
+  "capillary_mm_in_field": 641.5173641501683,
+  "speed_red_mm_s": {
+   "mean": 0.4878118542602694,
+   "median": 0.32577755065686126,
+   "sd_over_mean": 1.0428077027991693
+  },
+  "blood_flow_pl_s": {
+   "mean": 7.845037910975011,
+   "median": 4.350060250523897
+  },
+  "hd": {
+   "mean": 0.2666273748029625,
+   "q10": 0.09104548197081884,
+   "q50": 0.2712752801684184,
+   "q90": 0.4329474572144971
+  },
+  "cells_per_mm_as_solved": 78.13384767255808,
+  "red_flux_cells_s": {
+   "mean": 36.6475863406973,
+   "sd_over_mean": 1.6083042718157174
+  },
+  "share_of_length": {
+   "no_cells": 0.003999224047399643,
+   "line_density_under_0.1_of_mean": 0.04340341800225641,
+   "line_density_under_0.2_of_mean": 0.10953992952003574,
+   "line_density_under_0.33_of_mean": 0.20559166860283484,
+   "line_density_under_0.5_of_mean": 0.30916447021279897,
+   "red_flux_under_0.1_of_mean": 0.2623183485448424,
+   "red_flux_under_0.2_of_mean": 0.36852620507972456,
+   "red_flux_under_0.33_of_mean": 0.4512118460522042,
+   "speed_under_0.1_of_mean": 0.04116916246850956,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.042380797861697815
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.30796304636831173,
+   "1": 0.1638876874823098,
+   "2": 0.1949357490027136,
+   "3": 0.2157556417646593,
+   "4": 0.16959169084655037
+  },
+  "by_bed_mm": {
+   "0": 90.91262707585724,
+   "1": 204.68217591686505,
+   "2": 170.38272856394428,
+   "3": 159.52329229161037,
+   "4": 16.016540301891293
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.1255925608004934,
+   "share_of_them_with_line_under_0.33": 0.14354147571213208,
+   "share_of_the_longer_with_line_under_0.33": 0.21450403859644124,
+   "share_of_the_low_length_that_is_short": 0.08768712097276066
+  }
+ },
+ "units_6002_3/rat": {
+  "record": {
+   "law": "rat",
+   "pieces": 184676,
+   "vessels": 17311,
+   "junctions": 9416,
+   "rounds": 60,
+   "last_step": [
+    0.207328641505234,
+    0.00033672851043777577
+   ],
+   "sources": 266,
+   "held_pressures": 358,
+   "prescribed_outflows": 0,
+   "unsolved_junctions": 0,
+   "parts_held_at_their_largest_outflow": 0,
+   "pieces_outside_a_vessel": 164
+  },
+  "seconds": 22.6,
+  "vessels": 7048,
+  "capillary_mm_in_field": 641.5173641501683,
+  "speed_red_mm_s": {
+   "mean": 0.5717391620258883,
+   "median": 0.4219902324690157,
+   "sd_over_mean": 0.9105339824045829
+  },
+  "blood_flow_pl_s": {
+   "mean": 8.71177176550381,
+   "median": 5.3144675117152875
+  },
+  "hd": {
+   "mean": 0.2336740670854706,
+   "q10": 0.012357018130474162,
+   "q50": 0.21484440417257958,
+   "q90": 0.480034286019144
+  },
+  "cells_per_mm_as_solved": 72.78486366913432,
+  "red_flux_cells_s": {
+   "mean": 36.24281814367497,
+   "sd_over_mean": 1.6378487604416136
+  },
+  "share_of_length": {
+   "no_cells": 0.06478755987885654,
+   "line_density_under_0.1_of_mean": 0.17992760396779775,
+   "line_density_under_0.2_of_mean": 0.2461343729436863,
+   "line_density_under_0.33_of_mean": 0.3241061062122753,
+   "line_density_under_0.5_of_mean": 0.4046863964333056,
+   "red_flux_under_0.1_of_mean": 0.28892878066226607,
+   "red_flux_under_0.2_of_mean": 0.3901434993767894,
+   "red_flux_under_0.33_of_mean": 0.4620101222705866,
+   "speed_under_0.1_of_mean": 0.028927483944755437,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.035713763845556974
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.5136260111414589,
+   "1": 0.2775030168482485,
+   "2": 0.2931491986379568,
+   "3": 0.31562950885846985,
+   "4": 0.25766269290207744
+  },
+  "by_bed_mm": {
+   "0": 90.91262707585724,
+   "1": 204.68217591686505,
+   "2": 170.38272856394428,
+   "3": 159.52329229161037,
+   "4": 16.016540301891293
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.1255925608004934,
+   "share_of_them_with_line_under_0.33": 0.23704108824788792,
+   "share_of_the_longer_with_line_under_0.33": 0.3366113961630319,
+   "share_of_the_low_length_that_is_short": 0.09185447826302151
+  }
+ },
+ "units_6003_3/none": {
+  "record": {
+   "law": "none",
+   "pieces": 174819,
+   "vessels": 17129,
+   "junctions": 9426,
+   "rounds": 0,
+   "last_step": null,
+   "sources": 316,
+   "held_pressures": 361,
+   "prescribed_outflows": 0,
+   "unsolved_junctions": 2,
+   "parts_held_at_their_largest_outflow": 0,
+   "pieces_outside_a_vessel": 277
+  },
+  "seconds": 0.2,
+  "vessels": 6673,
+  "capillary_mm_in_field": 587.7441849069139,
+  "speed_red_mm_s": {
+   "mean": 0.5218705827035426,
+   "median": 0.31534653729610307,
+   "sd_over_mean": 1.1792771282391628
+  },
+  "blood_flow_pl_s": {
+   "mean": 8.674333466469648,
+   "median": 4.298941088601725
+  },
+  "hd": {
+   "mean": 0.40000000000000013,
+   "q10": 0.4,
+   "q50": 0.4,
+   "q90": 0.4
+  },
+  "cells_per_mm_as_solved": 112.49648513439325,
+  "red_flux_cells_s": {
+   "mean": 46.263111821171464,
+   "sd_over_mean": 1.487536821607872
+  },
+  "share_of_length": {
+   "no_cells": 0.0,
+   "line_density_under_0.1_of_mean": 0.0,
+   "line_density_under_0.2_of_mean": 0.0,
+   "line_density_under_0.33_of_mean": 0.0,
+   "line_density_under_0.5_of_mean": 0.0,
+   "red_flux_under_0.1_of_mean": 0.2123626237724226,
+   "red_flux_under_0.2_of_mean": 0.3260886871409423,
+   "red_flux_under_0.33_of_mean": 0.4113057830154602,
+   "speed_under_0.1_of_mean": 0.10361474800452372,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.09517339675157505
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0
+  },
+  "by_bed_mm": {
+   "0": 61.49917239682485,
+   "1": 181.53101014317622,
+   "2": 166.3651525939191,
+   "3": 161.2490275290023,
+   "4": 17.09982224399158
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.13061730800885776,
+   "share_of_them_with_line_under_0.33": 0.0,
+   "share_of_the_longer_with_line_under_0.33": 0.0,
+   "share_of_the_low_length_that_is_short": 0.0
+  },
+  "against_the_table": {
+   "pieces": 174750,
+   "median": 0.4192180441596895,
+   "p99": 2.3473251639123283,
+   "largest": 48.78404345910508
+  }
+ },
+ "units_6003_3/human": {
+  "record": {
+   "law": "human",
+   "pieces": 174819,
+   "vessels": 17129,
+   "junctions": 9426,
+   "rounds": 25,
+   "last_step": [
+    0.003860829366532006,
+    3.6462964468760354e-05
+   ],
+   "sources": 316,
+   "held_pressures": 361,
+   "prescribed_outflows": 0,
+   "unsolved_junctions": 2,
+   "parts_held_at_their_largest_outflow": 0,
+   "pieces_outside_a_vessel": 277
+  },
+  "seconds": 8.6,
+  "vessels": 6673,
+  "capillary_mm_in_field": 587.7441849069139,
+  "speed_red_mm_s": {
+   "mean": 0.6597631101093783,
+   "median": 0.4520232212988454,
+   "sd_over_mean": 0.9857830293292127
+  },
+  "blood_flow_pl_s": {
+   "mean": 10.32038094996924,
+   "median": 6.051439360349223
+  },
+  "hd": {
+   "mean": 0.2720380315061709,
+   "q10": 0.09716625449780394,
+   "q50": 0.25123067163529944,
+   "q90": 0.47278450381591663
+  },
+  "cells_per_mm_as_solved": 81.42780570382901,
+  "red_flux_cells_s": {
+   "mean": 45.63873357476945,
+   "sd_over_mean": 1.52261266760296
+  },
+  "share_of_length": {
+   "no_cells": 0.0,
+   "line_density_under_0.1_of_mean": 0.02636545761415395,
+   "line_density_under_0.2_of_mean": 0.10168307091791551,
+   "line_density_under_0.33_of_mean": 0.21139522910608788,
+   "line_density_under_0.5_of_mean": 0.33579843390462183,
+   "red_flux_under_0.1_of_mean": 0.240340621748617,
+   "red_flux_under_0.2_of_mean": 0.34178990870869985,
+   "red_flux_under_0.33_of_mean": 0.4267177067482029,
+   "speed_under_0.1_of_mean": 0.04702143625821028,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.0497386094432818
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.2914480327303475,
+   "1": 0.18399282025213534,
+   "2": 0.18386441987248142,
+   "3": 0.24694711194463012,
+   "4": 0.14698909371090096
+  },
+  "by_bed_mm": {
+   "0": 61.49917239682485,
+   "1": 181.53101014317622,
+   "2": 166.3651525939191,
+   "3": 161.2490275290023,
+   "4": 17.09982224399158
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.13061730800885776,
+   "share_of_them_with_line_under_0.33": 0.1617910919411628,
+   "share_of_the_longer_with_line_under_0.33": 0.21884782612955223,
+   "share_of_the_low_length_that_is_short": 0.09996780428078118
+  }
+ },
+ "units_6003_3/rat_refit": {
+  "record": {
+   "law": "rat_refit",
+   "pieces": 174819,
+   "vessels": 17129,
+   "junctions": 9426,
+   "rounds": 14,
+   "last_step": [
+    0.0031701895027065594,
+    2.2677202499230105e-05
+   ],
+   "sources": 316,
+   "held_pressures": 361,
+   "prescribed_outflows": 0,
+   "unsolved_junctions": 2,
+   "parts_held_at_their_largest_outflow": 0,
+   "pieces_outside_a_vessel": 277
+  },
+  "seconds": 5.0,
+  "vessels": 6673,
+  "capillary_mm_in_field": 587.7441849069139,
+  "speed_red_mm_s": {
+   "mean": 0.6153160216570851,
+   "median": 0.42349315573040924,
+   "sd_over_mean": 0.9747009086932262
+  },
+  "blood_flow_pl_s": {
+   "mean": 9.758372558956843,
+   "median": 5.740635811265153
+  },
+  "hd": {
+   "mean": 0.2767356876356375,
+   "q10": 0.10658373561035168,
+   "q50": 0.2807161967474073,
+   "q90": 0.4376332524580715
+  },
+  "cells_per_mm_as_solved": 80.94164833488063,
+  "red_flux_cells_s": {
+   "mean": 45.62834743989194,
+   "sd_over_mean": 1.518262898919959
+  },
+  "share_of_length": {
+   "no_cells": 0.0041097953243900975,
+   "line_density_under_0.1_of_mean": 0.03257473350170684,
+   "line_density_under_0.2_of_mean": 0.08658523961028247,
+   "line_density_under_0.33_of_mean": 0.17623176048602082,
+   "line_density_under_0.5_of_mean": 0.2901475700380792,
+   "red_flux_under_0.1_of_mean": 0.23565969118026003,
+   "red_flux_under_0.2_of_mean": 0.3410393286052238,
+   "red_flux_under_0.33_of_mean": 0.42376983256654616,
+   "speed_under_0.1_of_mean": 0.0374257239375348,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.041017398424551425
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.23728742057651375,
+   "1": 0.12961425891345246,
+   "2": 0.15666560672519592,
+   "3": 0.23147146604282123,
+   "4": 0.12099299558327944
+  },
+  "by_bed_mm": {
+   "0": 61.49917239682485,
+   "1": 181.53101014317622,
+   "2": 166.3651525939191,
+   "3": 161.2490275290023,
+   "4": 17.09982224399158
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.13061730800885776,
+   "share_of_them_with_line_under_0.33": 0.13164952795626544,
+   "share_of_the_longer_with_line_under_0.33": 0.1829298593229377,
+   "share_of_the_low_length_that_is_short": 0.09757439235051088
+  }
+ },
+ "units_6003_3/rat": {
+  "record": {
+   "law": "rat",
+   "pieces": 174819,
+   "vessels": 17129,
+   "junctions": 9426,
+   "rounds": 60,
+   "last_step": [
+    0.20125326706716748,
+    0.00022010084797227536
+   ],
+   "sources": 316,
+   "held_pressures": 361,
+   "prescribed_outflows": 0,
+   "unsolved_junctions": 2,
+   "parts_held_at_their_largest_outflow": 0,
+   "pieces_outside_a_vessel": 277
+  },
+  "seconds": 21.7,
+  "vessels": 6673,
+  "capillary_mm_in_field": 587.7441849069139,
+  "speed_red_mm_s": {
+   "mean": 0.7154463297085989,
+   "median": 0.5343863729139342,
+   "sd_over_mean": 0.877368013021412
+  },
+  "blood_flow_pl_s": {
+   "mean": 10.821654331830347,
+   "median": 6.865870696247561
+  },
+  "hd": {
+   "mean": 0.24614486097498148,
+   "q10": 0.025526775966726933,
+   "q50": 0.22843288029348988,
+   "q90": 0.48663958531494
+  },
+  "cells_per_mm_as_solved": 75.97893779508858,
+  "red_flux_cells_s": {
+   "mean": 45.04439865207638,
+   "sd_over_mean": 1.547790959445886
+  },
+  "share_of_length": {
+   "no_cells": 0.04714361032533253,
+   "line_density_under_0.1_of_mean": 0.145826047517262,
+   "line_density_under_0.2_of_mean": 0.21980528852662823,
+   "line_density_under_0.33_of_mean": 0.30004540765135157,
+   "line_density_under_0.5_of_mean": 0.3884126334281197,
+   "red_flux_under_0.1_of_mean": 0.2686158902521933,
+   "red_flux_under_0.2_of_mean": 0.35658610643925176,
+   "red_flux_under_0.33_of_mean": 0.4361178563930768,
+   "speed_under_0.1_of_mean": 0.027386736387417086,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.036027362804652775
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.4860917918421322,
+   "1": 0.23493849825698035,
+   "2": 0.2583314944383706,
+   "3": 0.3517601600698586,
+   "4": 0.24027942819658282
+  },
+  "by_bed_mm": {
+   "0": 61.49917239682485,
+   "1": 181.53101014317622,
+   "2": 166.3651525939191,
+   "3": 161.2490275290023,
+   "4": 17.09982224399158
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.13061730800885776,
+   "share_of_them_with_line_under_0.33": 0.22129296258603884,
+   "share_of_the_longer_with_line_under_0.33": 0.31187728844252266,
+   "share_of_the_low_length_that_is_short": 0.09633438911979653
+  }
+ },
+ "units_6004_3/none": {
+  "record": {
+   "law": "none",
+   "pieces": 161800,
+   "vessels": 16193,
+   "junctions": 8955,
+   "rounds": 0,
+   "last_step": null,
+   "sources": 289,
+   "held_pressures": 365,
+   "prescribed_outflows": 0,
+   "unsolved_junctions": 0,
+   "parts_held_at_their_largest_outflow": 0,
+   "pieces_outside_a_vessel": 302
+  },
+  "seconds": 0.1,
+  "vessels": 6661,
+  "capillary_mm_in_field": 591.6451489216615,
+  "speed_red_mm_s": {
+   "mean": 0.4237529446216434,
+   "median": 0.24199000595701875,
+   "sd_over_mean": 1.2105478938294703
+  },
+  "blood_flow_pl_s": {
+   "mean": 7.300590758114831,
+   "median": 3.3609380542276828
+  },
+  "hd": {
+   "mean": 0.4,
+   "q10": 0.4,
+   "q50": 0.4,
+   "q90": 0.4
+  },
+  "cells_per_mm_as_solved": 112.73282414363831,
+  "red_flux_cells_s": {
+   "mean": 38.9364840432791,
+   "sd_over_mean": 1.5659883964103074
+  },
+  "share_of_length": {
+   "no_cells": 0.0,
+   "line_density_under_0.1_of_mean": 0.0,
+   "line_density_under_0.2_of_mean": 0.0,
+   "line_density_under_0.33_of_mean": 0.0,
+   "line_density_under_0.5_of_mean": 0.0,
+   "red_flux_under_0.1_of_mean": 0.24272101472874857,
+   "red_flux_under_0.2_of_mean": 0.3538111208580127,
+   "red_flux_under_0.33_of_mean": 0.4380266379640709,
+   "speed_under_0.1_of_mean": 0.11863229958646385,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.1070570261861369
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0
+  },
+  "by_bed_mm": {
+   "0": 48.751950014840894,
+   "1": 207.3684951497658,
+   "2": 165.73969448836158,
+   "3": 155.12365718491884,
+   "4": 14.66135208377441
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.12402272049217909,
+   "share_of_them_with_line_under_0.33": 0.0,
+   "share_of_the_longer_with_line_under_0.33": 0.0,
+   "share_of_the_low_length_that_is_short": 0.0
+  },
+  "against_the_table": {
+   "pieces": 161737,
+   "median": 0.40190380456276736,
+   "p99": 1.9946531464412516,
+   "largest": 12.622492823632935
+  }
+ },
+ "units_6004_3/human": {
+  "record": {
+   "law": "human",
+   "pieces": 161800,
+   "vessels": 16193,
+   "junctions": 8955,
+   "rounds": 17,
+   "last_step": [
+    0.0035617769336190297,
+    2.244550904067519e-05
+   ],
+   "sources": 289,
+   "held_pressures": 365,
+   "prescribed_outflows": 0,
+   "unsolved_junctions": 0,
+   "parts_held_at_their_largest_outflow": 0,
+   "pieces_outside_a_vessel": 302
+  },
+  "seconds": 5.3,
+  "vessels": 6661,
+  "capillary_mm_in_field": 591.6451489216615,
+  "speed_red_mm_s": {
+   "mean": 0.5351904088408787,
+   "median": 0.36565992691579263,
+   "sd_over_mean": 1.0103321243218177
+  },
+  "blood_flow_pl_s": {
+   "mean": 8.627545348379435,
+   "median": 5.044331669201319
+  },
+  "hd": {
+   "mean": 0.2673163473478172,
+   "q10": 0.08907034184163605,
+   "q50": 0.24941612399592644,
+   "q90": 0.46154057599753706
+  },
+  "cells_per_mm_as_solved": 81.55632313228037,
+  "red_flux_cells_s": {
+   "mean": 38.50476843496607,
+   "sd_over_mean": 1.5798531220649716
+  },
+  "share_of_length": {
+   "no_cells": 0.0,
+   "line_density_under_0.1_of_mean": 0.03699584907854365,
+   "line_density_under_0.2_of_mean": 0.12275519664119058,
+   "line_density_under_0.33_of_mean": 0.23283592600061634,
+   "line_density_under_0.5_of_mean": 0.3533572791021804,
+   "red_flux_under_0.1_of_mean": 0.2615502053204006,
+   "red_flux_under_0.2_of_mean": 0.3640913342045182,
+   "red_flux_under_0.33_of_mean": 0.4489299141722444,
+   "speed_under_0.1_of_mean": 0.055484943444407395,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.06056488371898147
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.31844488388308384,
+   "1": 0.2172054743192256,
+   "2": 0.23664937273669928,
+   "3": 0.22822511609666518,
+   "4": 0.17491942627560328
+  },
+  "by_bed_mm": {
+   "0": 48.751950014840894,
+   "1": 207.3684951497658,
+   "2": 165.73969448836158,
+   "3": 155.12365718491884,
+   "4": 14.66135208377441
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.12402272049217909,
+   "share_of_them_with_line_under_0.33": 0.16542270754158395,
+   "share_of_the_longer_with_line_under_0.33": 0.24238043240050877,
+   "share_of_the_low_length_that_is_short": 0.08811429822232435
+  }
+ },
+ "units_6004_3/rat_refit": {
+  "record": {
+   "law": "rat_refit",
+   "pieces": 161800,
+   "vessels": 16193,
+   "junctions": 8955,
+   "rounds": 16,
+   "last_step": [
+    0.0027629269996449855,
+    1.1256360707846567e-05
+   ],
+   "sources": 289,
+   "held_pressures": 365,
+   "prescribed_outflows": 0,
+   "unsolved_junctions": 0,
+   "parts_held_at_their_largest_outflow": 0,
+   "pieces_outside_a_vessel": 302
+  },
+  "seconds": 5.2,
+  "vessels": 6661,
+  "capillary_mm_in_field": 591.6451489216615,
+  "speed_red_mm_s": {
+   "mean": 0.4994663255676107,
+   "median": 0.3452986681295137,
+   "sd_over_mean": 0.9994045413011438
+  },
+  "blood_flow_pl_s": {
+   "mean": 8.162574554228385,
+   "median": 4.600196276368445
+  },
+  "hd": {
+   "mean": 0.273217158821274,
+   "q10": 0.09685454198731519,
+   "q50": 0.2780528166960521,
+   "q90": 0.43614360869053237
+  },
+  "cells_per_mm_as_solved": 81.48557856593827,
+  "red_flux_cells_s": {
+   "mean": 38.47803988367709,
+   "sd_over_mean": 1.5917891774932875
+  },
+  "share_of_length": {
+   "no_cells": 0.008478781134771648,
+   "line_density_under_0.1_of_mean": 0.044779261546707125,
+   "line_density_under_0.2_of_mean": 0.10526584579946775,
+   "line_density_under_0.33_of_mean": 0.19427673456042677,
+   "line_density_under_0.5_of_mean": 0.3076115935845321,
+   "red_flux_under_0.1_of_mean": 0.2605037712545455,
+   "red_flux_under_0.2_of_mean": 0.36332926642842595,
+   "red_flux_under_0.33_of_mean": 0.44704666791672226,
+   "speed_under_0.1_of_mean": 0.046701729154371166,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.05007395278528946
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.22334630883221754,
+   "1": 0.1625691760011756,
+   "2": 0.20455426351061526,
+   "3": 0.21903242553121638,
+   "4": 0.16797373370684904
+  },
+  "by_bed_mm": {
+   "0": 48.751950014840894,
+   "1": 207.3684951497658,
+   "2": 165.73969448836158,
+   "3": 155.12365718491884,
+   "4": 14.66135208377441
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.12402272049217909,
+   "share_of_them_with_line_under_0.33": 0.12607370357296058,
+   "share_of_the_longer_with_line_under_0.33": 0.20393306429266667,
+   "share_of_the_low_length_that_is_short": 0.08048315067175371
+  }
+ },
+ "units_6004_3/rat": {
+  "record": {
+   "law": "rat",
+   "pieces": 161800,
+   "vessels": 16193,
+   "junctions": 8955,
+   "rounds": 60,
+   "last_step": [
+    0.29909471710912083,
+    0.00032294244185412105
+   ],
+   "sources": 289,
+   "held_pressures": 365,
+   "prescribed_outflows": 0,
+   "unsolved_junctions": 0,
+   "parts_held_at_their_largest_outflow": 0,
+   "pieces_outside_a_vessel": 302
+  },
+  "seconds": 20.1,
+  "vessels": 6661,
+  "capillary_mm_in_field": 591.6451489216615,
+  "speed_red_mm_s": {
+   "mean": 0.5806375260379583,
+   "median": 0.43251687967061575,
+   "sd_over_mean": 0.8929786622023005
+  },
+  "blood_flow_pl_s": {
+   "mean": 8.992820013117944,
+   "median": 5.740653218366825
+  },
+  "hd": {
+   "mean": 0.24295865748570955,
+   "q10": 0.015520004183318756,
+   "q50": 0.2242098013674703,
+   "q90": 0.4829150645588047
+  },
+  "cells_per_mm_as_solved": 76.97413366896936,
+  "red_flux_cells_s": {
+   "mean": 38.09087961099045,
+   "sd_over_mean": 1.6101933115337674
+  },
+  "share_of_length": {
+   "no_cells": 0.06046828173271028,
+   "line_density_under_0.1_of_mean": 0.15881357713306501,
+   "line_density_under_0.2_of_mean": 0.23275717483565556,
+   "line_density_under_0.33_of_mean": 0.3181807807621271,
+   "line_density_under_0.5_of_mean": 0.4055965234924355,
+   "red_flux_under_0.1_of_mean": 0.2829220628501807,
+   "red_flux_under_0.2_of_mean": 0.3800658995488268,
+   "red_flux_under_0.33_of_mean": 0.4580597490508278,
+   "speed_under_0.1_of_mean": 0.037848112384617986,
+   "speed_under_0.2_mm_s_when_the_median_is_1.3": 0.04279018898934265
+  },
+  "by_bed_share_line_under_0.33": {
+   "0": 0.4757747307147732,
+   "1": 0.2790941431769087,
+   "2": 0.31864438170902104,
+   "3": 0.3239277649715421,
+   "4": 0.2809396423764564
+  },
+  "by_bed_mm": {
+   "0": 48.751950014840894,
+   "1": 207.3684951497658,
+   "2": 165.73969448836158,
+   "3": 155.12365718491884,
+   "4": 14.66135208377441
+  },
+  "short_vessels_under_60um": {
+   "share_of_length": 0.12402272049217909,
+   "share_of_them_with_line_under_0.33": 0.22171866268566637,
+   "share_of_the_longer_with_line_under_0.33": 0.33183809195974434,
+   "share_of_the_low_length_that_is_short": 0.0864230443595581
+  }
+ }
+}

@@ -1,0 +1,390 @@
+[
+ {
+  "check": "the probe leaves out the pieces that run_models.drawn_mask leaves out (pieces that differ)",
+  "got": 0,
+  "want": 0,
+  "pass": true
+ },
+ {
+  "check": "the probe leaves out drawn pieces and nerve fibre bed (pieces left out)",
+  "got": 24804,
+  "want": 24804,
+  "pass": true
+ },
+ {
+  "check": "the experiment's network with flow is the delivered network piece for piece",
+  "got": true,
+  "want": true,
+  "pass": true
+ },
+ {
+  "check": "vessels of the delivered network come from",
+  "got": "the wiring",
+  "want": "the wiring",
+  "pass": true
+ },
+ {
+  "check": "vessels of the experiment's network, read as the experiment did, come from",
+  "got": "rbc.arcs (the flow of the table)",
+  "want": "rbc.arcs (the flow of the table)",
+  "pass": true
+ },
+ {
+  "check": "by default a network with a flow in its tables is read as one without (the same vessels, piece for piece)",
+  "got": [
+   "the wiring",
+   true,
+   true
+  ],
+  "want": [
+   "the wiring",
+   true,
+   true
+  ],
+  "pass": true
+ },
+ {
+  "check": "the flow of a table that carries none is refused as the source of the vessels",
+  "got": true,
+  "want": true,
+  "pass": true
+ },
+ {
+  "check": "share of the pieces that are on a vessel by the wiring and by the flow alike",
+  "got": 1.0,
+  "want": 1.0,
+  "pass": true
+ },
+ {
+  "check": "form VL, delivered network, against the record VL: rater's closed share (picture enlarged twice, cut 0.4 W)",
+  "got": 0.15306678196807869,
+  "want": 0.15306678196807869,
+  "pass": true
+ },
+ {
+  "check": "form VL, delivered network, against the record VL: closed share at the cut that leaves 15 mm/mm2 of line",
+  "got": 0.26882645077893874,
+  "want": 0.26882645077893874,
+  "pass": true
+ },
+ {
+  "check": "form VL, delivered network, against the record VL: the cut that leaves 15 mm/mm2 of line (W)",
+  "got": 0.3800320112237611,
+  "want": 0.3800320112237611,
+  "pass": true
+ },
+ {
+  "check": "form VL, delivered network, against the record VL: share of the line in links at 14 mm/mm2",
+  "got": 0.38731608752054997,
+  "want": 0.38731608752054997,
+  "pass": true
+ },
+ {
+  "check": "form VL, delivered network, against the record VL: largest piece, share of the line, at 15 mm/mm2",
+  "got": 0.12559957293398255,
+  "want": 0.12559957293398255,
+  "pass": true
+ },
+ {
+  "check": "form VL, delivered network, against the record VL: length of line at 0.5 W (mm/mm2)",
+  "got": 8.013678055399097,
+  "want": 8.013678055399097,
+  "pass": true
+ },
+ {
+  "check": "form VL, delivered network, against the record VL: alignment between strands (300 um blocks, 0.3 W)",
+  "got": -0.1329421984052084,
+  "want": -0.1329421984052084,
+  "pass": true
+ },
+ {
+  "check": "form VL, delivered network, against the record VL: beading: SD over the mean brightness along a line",
+  "got": 0.17000121685584552,
+  "want": 0.17000121685584552,
+  "pass": true
+ },
+ {
+  "check": "form VL, delivered network, against the record VL: floor level (W)",
+  "got": 0.20753516101757594,
+  "want": 0.20753516101757594,
+  "pass": true
+ },
+ {
+  "check": "form VL, delivered network, against the record VL: grain of the floor (W)",
+  "got": 0.047570053475935827,
+  "want": 0.047570053475935827,
+  "pass": true
+ },
+ {
+  "check": "form VL, delivered network, against the record VL: tracer (0.25 W): free ends per mm",
+  "got": 6.807472800926619,
+  "want": 6.807472800926619,
+  "pass": true
+ },
+ {
+  "check": "form VLB with vessels from the wiring: four acquisitions and the record, row by row",
+  "got": {
+   "rater's closed share (picture enlarged twice, cut 0.4 W)": {
+    "acquisitions": [
+     0.14113177942481986,
+     0.15346976381285976,
+     0.17824092333879973,
+     0.1516874154430474
+    ],
+    "record": 0.1440204467346846,
+    "t": -0.68946934186431,
+    "p": 0.5400711500314493
+   },
+   "closed share at the cut that leaves 15 mm/mm2 of line": {
+    "acquisitions": [
+     0.24912824719446208,
+     0.24385488841305006,
+     0.26647762597271885,
+     0.27951391828296696
+    ],
+    "record": 0.26131680627878245,
+    "t": 0.08609164419030942,
+    "p": 0.9368175905147303
+   },
+   "the cut that leaves 15 mm/mm2 of line (W)": {
+    "acquisitions": [
+     0.37697069235583525,
+     0.3820223898669415,
+     0.3788831319203397,
+     0.3781762881457233
+    ],
+    "record": 0.3767771926031054,
+    "t": -0.9276079890135731,
+    "p": 0.42203188171049094
+   },
+   "share of the line in links at 14 mm/mm2": {
+    "acquisitions": [
+     0.3719244885810679,
+     0.3944175384931562,
+     0.3662097600860804,
+     0.3812458409882564
+    ],
+    "record": 0.3796141634339095,
+    "t": 0.08457594468616442,
+    "p": 0.9379263996274818
+   },
+   "largest piece, share of the line, at 15 mm/mm2": {
+    "acquisitions": [
+     0.22188575230659463,
+     0.0844406997148715,
+     0.09318732051049547,
+     0.10958262349702173
+    ],
+    "record": 0.11253231340594505,
+    "t": -0.20624975518491617,
+    "p": 0.8497999215355438
+   },
+   "length of line at 0.5 W (mm/mm2)": {
+    "acquisitions": [
+     8.197951226152723,
+     8.308464806204734,
+     8.272761028593223,
+     8.171770856683084
+    ],
+    "record": 8.315256570221624,
+    "t": 1.088897521128688,
+    "p": 0.3558515647281551
+   },
+   "alignment between strands (300 um blocks, 0.3 W)": {
+    "acquisitions": [
+     -0.1265158935367045,
+     -0.17696134648335882,
+     -0.11101686985341191,
+     -0.13419112996846566
+    ],
+    "record": -0.16353383944350078,
+    "t": -0.8354473557368304,
+    "p": 0.464774449162189
+   },
+   "beading: SD over the mean brightness along a line": {
+    "acquisitions": [
+     0.17628382416323118,
+     0.18003214504527076,
+     0.1780485423428393,
+     0.17863663635454874
+    ],
+    "record": 0.17474468401449317,
+    "t": -2.019483517543578,
+    "p": 0.13672437571106755
+   },
+   "floor level (W)": {
+    "acquisitions": [
+     0.20101895982239162,
+     0.20144904627014606,
+     0.19998848611515624,
+     0.20015279587366383
+    ],
+    "record": 0.20012454493527776,
+    "t": -0.4720581756658483,
+    "p": 0.6690985749596732
+   },
+   "grain of the floor (W)": {
+    "acquisitions": [
+     0.047570053475935827,
+     0.047570053475935827,
+     0.047570053475935827,
+     0.047570053475935827
+    ],
+    "record": 0.047570053475935827,
+    "t": 0.0,
+    "p": 1.0
+   },
+   "tracer (0.25 W): free ends per mm": {
+    "acquisitions": [
+     7.512646038276612,
+     7.4034958562801565,
+     7.478825814214131,
+     7.581080170983566
+    ],
+    "record": 7.832557330581794,
+    "t": 4.101460735673877,
+    "p": 0.026225805715377193
+   }
+  },
+  "want": "reported",
+  "pass": true
+ },
+ {
+  "check": "form VLB with vessels from the wiring: rows whose record is no fifth acquisition (t with 3 degrees of freedom, p below 0.00091)",
+  "got": [],
+  "want": [],
+  "pass": true
+ },
+ {
+  "check": "form VLB, the experiment's network, against the record VLB: rater's closed share (picture enlarged twice, cut 0.4 W)",
+  "got": 0.1440204467346846,
+  "want": 0.1440204467346846,
+  "pass": true
+ },
+ {
+  "check": "form VLB, the experiment's network, against the record VLB: closed share at the cut that leaves 15 mm/mm2 of line",
+  "got": 0.26131680627878245,
+  "want": 0.26131680627878245,
+  "pass": true
+ },
+ {
+  "check": "form VLB, the experiment's network, against the record VLB: the cut that leaves 15 mm/mm2 of line (W)",
+  "got": 0.3767771926031054,
+  "want": 0.3767771926031054,
+  "pass": true
+ },
+ {
+  "check": "form VLB, the experiment's network, against the record VLB: share of the line in links at 14 mm/mm2",
+  "got": 0.3796141634339095,
+  "want": 0.3796141634339095,
+  "pass": true
+ },
+ {
+  "check": "form VLB, the experiment's network, against the record VLB: largest piece, share of the line, at 15 mm/mm2",
+  "got": 0.11253231340594505,
+  "want": 0.11253231340594505,
+  "pass": true
+ },
+ {
+  "check": "form VLB, the experiment's network, against the record VLB: length of line at 0.5 W (mm/mm2)",
+  "got": 8.315256570221624,
+  "want": 8.315256570221624,
+  "pass": true
+ },
+ {
+  "check": "form VLB, the experiment's network, against the record VLB: alignment between strands (300 um blocks, 0.3 W)",
+  "got": -0.16353383944350078,
+  "want": -0.16353383944350078,
+  "pass": true
+ },
+ {
+  "check": "form VLB, the experiment's network, against the record VLB: beading: SD over the mean brightness along a line",
+  "got": 0.17474468401449317,
+  "want": 0.17474468401449317,
+  "pass": true
+ },
+ {
+  "check": "form VLB, the experiment's network, against the record VLB: floor level (W)",
+  "got": 0.20012454493527776,
+  "want": 0.20012454493527776,
+  "pass": true
+ },
+ {
+  "check": "form VLB, the experiment's network, against the record VLB: grain of the floor (W)",
+  "got": 0.047570053475935827,
+  "want": 0.047570053475935827,
+  "pass": true
+ },
+ {
+  "check": "form VLB, the experiment's network, against the record VLB: tracer (0.25 W): free ends per mm",
+  "got": 7.832557330581794,
+  "want": 7.832557330581794,
+  "pass": true
+ },
+ {
+  "check": "form VLB, the probe no_nfl+drawnlt15, against the record FD15_VLB: rater's closed share (picture enlarged twice, cut 0.4 W)",
+  "got": 0.00863366308386885,
+  "want": 0.00863366308386885,
+  "pass": true
+ },
+ {
+  "check": "form VLB, the probe no_nfl+drawnlt15, against the record FD15_VLB: closed share at the cut that leaves 15 mm/mm2 of line",
+  "got": 0.10510292569019211,
+  "want": 0.10510292569019211,
+  "pass": true
+ },
+ {
+  "check": "form VLB, the probe no_nfl+drawnlt15, against the record FD15_VLB: the cut that leaves 15 mm/mm2 of line (W)",
+  "got": 0.3091154352464787,
+  "want": 0.3091154352464787,
+  "pass": true
+ },
+ {
+  "check": "form VLB, the probe no_nfl+drawnlt15, against the record FD15_VLB: share of the line in links at 14 mm/mm2",
+  "got": 0.2211433911984471,
+  "want": 0.2211433911984471,
+  "pass": true
+ },
+ {
+  "check": "form VLB, the probe no_nfl+drawnlt15, against the record FD15_VLB: largest piece, share of the line, at 15 mm/mm2",
+  "got": 0.039677496968905025,
+  "want": 0.039677496968905025,
+  "pass": true
+ },
+ {
+  "check": "form VLB, the probe no_nfl+drawnlt15, against the record FD15_VLB: length of line at 0.5 W (mm/mm2)",
+  "got": 5.219368219760202,
+  "want": 5.219368219760202,
+  "pass": true
+ },
+ {
+  "check": "form VLB, the probe no_nfl+drawnlt15, against the record FD15_VLB: alignment between strands (300 um blocks, 0.3 W)",
+  "got": -0.09357135845083499,
+  "want": -0.09357135845083499,
+  "pass": true
+ },
+ {
+  "check": "form VLB, the probe no_nfl+drawnlt15, against the record FD15_VLB: beading: SD over the mean brightness along a line",
+  "got": 0.20649742479075822,
+  "want": 0.20649742479075822,
+  "pass": true
+ },
+ {
+  "check": "form VLB, the probe no_nfl+drawnlt15, against the record FD15_VLB: floor level (W)",
+  "got": 0.1512834395917978,
+  "want": 0.1512834395917978,
+  "pass": true
+ },
+ {
+  "check": "form VLB, the probe no_nfl+drawnlt15, against the record FD15_VLB: grain of the floor (W)",
+  "got": 0.047570053475935827,
+  "want": 0.047570053475935827,
+  "pass": true
+ },
+ {
+  "check": "form VLB, the probe no_nfl+drawnlt15, against the record FD15_VLB: tracer (0.25 W): free ends per mm",
+  "got": 13.297296041320894,
+  "want": 13.297296041320894,
+  "pass": true
+ }
+]

@@ -1,0 +1,5 @@
+== I. Filter parameters again, searched on the training part only (harness functions, called from here)
+   rose1_dvc   adaptive_threshold: stored {'sigma_pre': 1.0, 'sigma_win': 16.0} cut 1.1 min 10; again {'sigma_pre': 1.0, 'sigma_win': 16.0} cut 1.1 min 10; same True; training score 0.2335 (stored 0.2335); test cl_f1 0.2549 (stored 0.2549)
+   rose1_dvc   vesselness        : stored {'sigmas': [1.5, 2.5, 3.5], 'beta': 0.5, 'c_rel': 0.5} cut 0.4 min 0; again {'sigmas': [1.5, 2.5, 3.5], 'beta': 0.5, 'c_rel': 0.5} cut 0.4 min 0; same True; training score 0.2906 (stored 0.2906); test cl_f1 0.2910 (stored 0.2910)
+
+no fault found by this part

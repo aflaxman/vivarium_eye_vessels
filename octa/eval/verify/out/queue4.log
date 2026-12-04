@@ -1,0 +1,8 @@
+== 06:48:01 I: corrected code, development mode, seed 2 (load 4.27)
+exit 0; 208 s; peak 1129 MB; log /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/out/queue4/I_dev_seed2.log
+== 06:51:29 J: sequence with the corrected code
+selftest: exit 0; 4 s; peak 266 MB; log /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/out/sequence_corrected_code_after_new_run/selftest.log | all checks passed
+report: exit 0; 0 s; peak 62 MB; log /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/out/sequence_corrected_code_after_new_run/report.log |   Giarratano, k = 20: 'kverify' minus 'nullcurves' on the same 3 draws: Dice -0.001 +- 0.001
+fill_protocol: exit 0; 1 s; peak 74 MB; log /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/out/sequence_corrected_code_after_new_run/fill_protocol.log | protocol.md filled; 643 values
+check_protocol --data: exit 0; 9 s; peak 435 MB; log /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/out/sequence_corrected_code_after_new_run/check_protocol.log | 164 checks passed, 0 failed
+== 06:51:43 end of queue 4

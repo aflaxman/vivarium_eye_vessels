@@ -1,0 +1,34 @@
+22:38:35 octa step starts (pid 21357)
+base 7001 60383 rows 213 steps refine rounds 0
+{'variant': 'base', 'seed': 7001, 'seconds': 15.7, 'peak_memory_mb': 373.5}
+22:39:04 base_7001: eye 7001, 132653 pieces (10140 drawn), field 3 mm about (0.0, 0.0)
+22:39:04 pictures of angiovue_3mm: forms VL, seeds (1,)
+22:40:04    angiovue_3mm VL seed 1: acquired in 17 s, measured in 3 s
+22:40:06 network: 2 s
+22:40:06 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/octa/out/base_7001.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/octa/out/base_7001.md (62 s, peak 1155 MB)
+22:40:07 done base 7001
+best 7001 59947 rows 213 steps refine rounds 40
+{'variant': 'best', 'seed': 7001, 'seconds': 19.3, 'peak_memory_mb': 386.2}
+22:40:43 best_7001: eye 7001, 134674 pieces (8882 drawn), field 3 mm about (0.0, 0.0)
+22:40:43 pictures of angiovue_3mm: forms VL, seeds (1,)
+22:41:38    angiovue_3mm VL seed 1: acquired in 17 s, measured in 3 s
+22:41:40 network: 2 s
+22:41:40 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/octa/out/best_7001.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/octa/out/best_7001.md (57 s, peak 1152 MB)
+22:41:40 done best 7001
+base 7005 60773 rows 227 steps refine rounds 0
+{'variant': 'base', 'seed': 7005, 'seconds': 12.7, 'peak_memory_mb': 365.7}
+22:42:05 base_7005: eye 7005, 130818 pieces (10026 drawn), field 3 mm about (0.0, 0.0)
+22:42:05 pictures of angiovue_3mm: forms VL, seeds (1,)
+22:42:51    angiovue_3mm VL seed 1: acquired in 16 s, measured in 3 s
+22:42:52 network: 1 s
+22:42:52 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/octa/out/base_7005.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/octa/out/base_7005.md (47 s, peak 1150 MB)
+22:42:52 done base 7005
+best 7005 60363 rows 227 steps refine rounds 40
+{'variant': 'best', 'seed': 7005, 'seconds': 12.1, 'peak_memory_mb': 382.8}
+22:43:16 best_7005: eye 7005, 133762 pieces (8979 drawn), field 3 mm about (0.0, 0.0)
+22:43:16 pictures of angiovue_3mm: forms VL, seeds (1,)
+22:43:55    angiovue_3mm VL seed 1: acquired in 13 s, measured in 2 s
+22:43:56 network: 1 s
+22:43:56 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/octa/out/best_7005.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine_verify/work/octa/out/best_7005.md (41 s, peak 1166 MB)
+22:43:57 done best 7005
+22:43:57 octa step ended

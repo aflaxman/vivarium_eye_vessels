@@ -1,0 +1,17 @@
+{
+ "all (Giarratano, mask)": 0.433718034973922,
+ "all: skeleton pixels per pixel": 0.2163874848333247,
+ "large (OCTA-500, mask)": 0.06571736186683814,
+ "large: skeleton pixels per pixel": 0.024040286777799767,
+ "thick or thin (ROSE-1 superficial gt)": 0.19742815096952906,
+ "thin (ROSE-1 superficial thin_gt)": 0.08217364958448753,
+ "thick (ROSE-1 superficial thick_gt)": 0.1560387811634349,
+ "thick: skeleton pixels per pixel": 0.052886080332409977,
+ "thin inside thick, share of thin": 0.49631822347698756,
+ "thin grown by one pixel (ROSE-1 deep)": 0.03596476800554017,
+ "n": {
+  "giarratano": 21,
+  "octa500_3m": 140,
+  "rose1": 25
+ }
+}

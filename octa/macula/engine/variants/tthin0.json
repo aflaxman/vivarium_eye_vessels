@@ -1,0 +1,8 @@
+{
+ "name": "tthin0",
+ "note": "channels below 0.485 mm2 do not feel the foveal template while the eye develops; wider ones feel all of it",
+ "plexus": {
+  "template_thin": 0.0
+ },
+ "geometry": {}
+}

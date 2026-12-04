@@ -1,0 +1,14 @@
+18:21:15 probe no_nfl on r1_c20
+18:22:23 r2_e1: build (--set cut_um=23.5 --set cut_inner_um=15 --set cut_radii=[0.8,1.2])
+18:22:49 r2_e1: quick
+18:23:51 r2_e1: flow
+18:23:59 r2_e1: done
+18:23:59 r2_e2: build (--set cut_um=20 --set cut_inner_um=15 --set cut_radii=[0.7,1.0])
+18:24:16 r2_e2: quick
+18:24:55 r2_e2: flow
+18:25:02 r2_e2: done
+18:25:02 r2_f: build (--set cut_um=20 --bed landings=[1,4] --bed flow_per_landing=1.2e-4 --bed arms={"icp_feed":[5,0.085],"icp_drain":[4,0.085]})
+18:25:17 r2_f: quick
+18:26:09 r2_f: flow
+18:26:17 r2_f: done
+18:26:17 q2 finished

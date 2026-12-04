@@ -1,0 +1,10 @@
+{
+ "name": "ref40_f3_tm1",
+ "note": "closing stage only (the middle way): 40 rounds; channels below 0.485 mm2 within 2.4 mm of the fovea select again under the fine law (gain 3); the thin ones feel the foveal template turned, by their flow",
+ "plexus": {
+  "fine_gain": 3.0,
+  "refine_rounds": 40,
+  "refine_template": -1.0
+ },
+ "geometry": {}
+}

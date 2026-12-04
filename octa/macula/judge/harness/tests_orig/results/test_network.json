@@ -1,0 +1,1340 @@
+[
+ {
+  "check": "synthetic: drawn pieces across 0.45 mm",
+  "got": 1,
+  "want": 1,
+  "pass": true
+ },
+ {
+  "check": "synthetic: of 20 um and more across 0.45 mm",
+  "got": 1,
+  "want": 1,
+  "pass": true
+ },
+ {
+  "check": "synthetic: of 25 um and more across 0.45 mm",
+  "got": 1,
+  "want": 1,
+  "pass": true
+ },
+ {
+  "check": "synthetic: drawn pieces across 0.60 mm",
+  "got": 3,
+  "want": 3,
+  "pass": true
+ },
+ {
+  "check": "synthetic: of 20 um and more across 0.60 mm",
+  "got": 3,
+  "want": 3,
+  "pass": true
+ },
+ {
+  "check": "synthetic: of 25 um and more across 0.60 mm",
+  "got": 1,
+  "want": 1,
+  "pass": true
+ },
+ {
+  "check": "synthetic: drawn pieces across 0.80 mm",
+  "got": 4,
+  "want": 4,
+  "pass": true
+ },
+ {
+  "check": "synthetic: of 20 um and more across 0.80 mm",
+  "got": 4,
+  "want": 4,
+  "pass": true
+ },
+ {
+  "check": "synthetic: of 25 um and more across 0.80 mm",
+  "got": 1,
+  "want": 1,
+  "pass": true
+ },
+ {
+  "check": "synthetic: drawn pieces across 1.00 mm",
+  "got": 2,
+  "want": 2,
+  "pass": true
+ },
+ {
+  "check": "synthetic: of 20 um and more across 1.00 mm",
+  "got": 2,
+  "want": 2,
+  "pass": true
+ },
+ {
+  "check": "synthetic: of 25 um and more across 1.00 mm",
+  "got": 1,
+  "want": 1,
+  "pass": true
+ },
+ {
+  "check": "synthetic: drawn pieces across 1.20 mm",
+  "got": 2,
+  "want": 2,
+  "pass": true
+ },
+ {
+  "check": "synthetic: of 20 um and more across 1.20 mm",
+  "got": 2,
+  "want": 2,
+  "pass": true
+ },
+ {
+  "check": "synthetic: of 25 um and more across 1.20 mm",
+  "got": 1,
+  "want": 1,
+  "pass": true
+ },
+ {
+  "check": "synthetic: drawn length in the ring, under 12 um (mm)",
+  "got": 0.0,
+  "want": 0.0,
+  "pass": true
+ },
+ {
+  "check": "synthetic: drawn length in the ring, 12 to 15 um (mm)",
+  "got": 0.8,
+  "want": 0.8,
+  "pass": true
+ },
+ {
+  "check": "synthetic: drawn length in the ring, 15 to 20 um (mm)",
+  "got": 0.20000000000000007,
+  "want": 0.2,
+  "pass": true
+ },
+ {
+  "check": "synthetic: drawn length in the ring, 20 to 25 um (mm)",
+  "got": 2.3500000000000005,
+  "want": 2.35,
+  "pass": true
+ },
+ {
+  "check": "synthetic: drawn length in the ring, 25 and more um (mm)",
+  "got": 0.9,
+  "want": 0.9,
+  "pass": true
+ },
+ {
+  "check": "synthetic: bed of the nerve fibre layer in the ring (mm)",
+  "got": 0.3999999999999999,
+  "want": 0.4,
+  "pass": true
+ },
+ {
+  "check": "synthetic: drawn length below the slab (mm)",
+  "got": 0.1,
+  "want": 0.1,
+  "pass": true
+ },
+ {
+  "check": "synthetic: other arterioles in the ring (mm)",
+  "got": 0.05,
+  "want": 0.05,
+  "pass": true
+ },
+ {
+  "check": "synthetic: kept length in the field (mm)",
+  "got": 3.8499999999999996,
+  "want": 3.8500000000000005,
+  "pass": true
+ },
+ {
+  "check": "synthetic: kept length at 20 um (mm)",
+  "got": 3.65,
+  "want": 3.6500000000000004,
+  "pass": true
+ },
+ {
+  "check": "synthetic: artery-vein crossings among kept",
+  "got": 1,
+  "want": 1,
+  "pass": true
+ },
+ {
+  "check": "synthetic: crossings among all drawn",
+  "got": 1,
+  "want": 1,
+  "pass": true
+ },
+ {
+  "check": "synthetic: crossings with lumens that overlap (both at one depth)",
+  "got": 1,
+  "want": 1,
+  "pass": true
+ },
+ {
+  "check": "synthetic: bifurcations, every branch kept",
+  "got": 3,
+  "want": 3,
+  "pass": true
+ },
+ {
+  "check": "synthetic: bifurcations, the parent kept",
+  "got": 8,
+  "want": 8,
+  "pass": true
+ },
+ {
+  "check": "synthetic: arterial pathway twigs in the ring",
+  "got": 5.0,
+  "want": 5,
+  "pass": true
+ },
+ {
+  "check": "synthetic: venous pathway twigs in the ring",
+  "got": 0.0,
+  "want": 0.0,
+  "pass": true
+ },
+ {
+  "check": "synthetic: kept arteries across 1.2 mm",
+  "got": 1,
+  "want": 1,
+  "pass": true
+ },
+ {
+  "check": "synthetic: kept veins across 1.2 mm",
+  "got": 1,
+  "want": 1,
+  "pass": true
+ },
+ {
+  "check": "synthetic: supplying vessels",
+  "got": 2,
+  "want": 2,
+  "pass": true
+ },
+ {
+  "check": "synthetic: one supplying artery",
+  "got": 1,
+  "want": 1,
+  "pass": true
+ },
+ {
+  "check": "synthetic: artery followed (mm)",
+  "got": 1.19,
+  "want": 1.19,
+  "pass": true
+ },
+ {
+  "check": "synthetic: artery ends before 1.2 mm",
+  "got": true,
+  "want": true,
+  "pass": true
+ },
+ {
+  "check": "synthetic: artery forks with a drawn branch",
+  "got": 6,
+  "want": 6,
+  "pass": true
+ },
+ {
+  "check": "synthetic: artery drawn side branches",
+  "got": 6,
+  "want": 6,
+  "pass": true
+ },
+ {
+  "check": "synthetic: artery side branches added by the network",
+  "got": 1,
+  "want": 1,
+  "pass": true
+ },
+ {
+  "check": "synthetic: artery capillaries that leave it",
+  "got": 0,
+  "want": 0,
+  "pass": true
+ },
+ {
+  "check": "synthetic: artery forks of any kind",
+  "got": 7,
+  "want": 7,
+  "pass": true
+ },
+ {
+  "check": "synthetic: artery orders dropped among drawn vessels",
+  "got": 1,
+  "want": 1,
+  "pass": true
+ },
+ {
+  "check": "synthetic: artery order at entry among drawn vessels",
+  "got": 2,
+  "want": 2,
+  "pass": true
+ },
+ {
+  "check": "synthetic: one supplying vein",
+  "got": 1,
+  "want": 1,
+  "pass": true
+ },
+ {
+  "check": "synthetic: vein followed (mm)",
+  "got": 0.94,
+  "want": 0.94,
+  "pass": true
+ },
+ {
+  "check": "synthetic: vein ends before 1.2 mm",
+  "got": true,
+  "want": true,
+  "pass": true
+ },
+ {
+  "check": "synthetic: vein forks with a drawn branch",
+  "got": 2,
+  "want": 2,
+  "pass": true
+ },
+ {
+  "check": "synthetic: vein drawn side branches",
+  "got": 2,
+  "want": 2,
+  "pass": true
+ },
+ {
+  "check": "synthetic: vein side branches added by the network",
+  "got": 0,
+  "want": 0,
+  "pass": true
+ },
+ {
+  "check": "synthetic: vein capillaries that leave it",
+  "got": 2,
+  "want": 2,
+  "pass": true
+ },
+ {
+  "check": "synthetic: vein forks of any kind",
+  "got": 4,
+  "want": 4,
+  "pass": true
+ },
+ {
+  "check": "synthetic: vein orders dropped among drawn vessels",
+  "got": 1,
+  "want": 1,
+  "pass": true
+ },
+ {
+  "check": "synthetic: vein order at entry among drawn vessels",
+  "got": 2,
+  "want": 2,
+  "pass": true
+ },
+ {
+  "check": "synthetic: drawn side branches per mm of the artery",
+  "got": 5.042016806722689,
+  "want": 5.042016806722689,
+  "pass": true
+ },
+ {
+  "check": "synthetic: generations per 1.2 mm of the artery, any fork",
+  "got": 7.058823529411765,
+  "want": 7.058823529411765,
+  "pass": true
+ },
+ {
+  "check": "synthetic: one arterial tree, rooted at the outer end of A",
+  "got": [
+   1.803,
+   0.0
+  ],
+  "want": [
+   1.803,
+   0.0
+  ],
+  "pass": true
+ },
+ {
+  "check": "synthetic: places on arteries",
+  "got": 3,
+  "want": 3,
+  "pass": true
+ },
+ {
+  "check": "synthetic: share of them on arteries under 15 um",
+  "got": 0.6666666666666666,
+  "want": 0.6666666666666666,
+  "pass": true
+ },
+ {
+  "check": "synthetic: places on veins",
+  "got": 2,
+  "want": 2,
+  "pass": true
+ },
+ {
+  "check": "synthetic: share of them on veins under 15 um",
+  "got": 0.0,
+  "want": 0.0,
+  "pass": true
+ },
+ {
+  "check": "synthetic: way through the superficial bed, median (mm)",
+  "got": 1.364337934679475,
+  "want": 1.3643379346774758,
+  "pass": true
+ },
+ {
+  "check": "synthetic: the longest way (mm)",
+  "got": 1.3643379346794757,
+  "want": 1.3643379346774758,
+  "pass": true
+ },
+ {
+  "check": "synthetic: no piece of the superficial bed without a way",
+  "got": 0.0,
+  "want": 0.0,
+  "pass": true
+ },
+ {
+  "check": "synthetic: share of everything not drawn without a way (the blind arteriole and the nerve fibre capillary)",
+  "got": 0.15516364503637003,
+  "want": 0.15516364503637015,
+  "pass": true
+ },
+ {
+  "check": "synthetic: way from kept artery to kept vein, the twig being part of it, median (mm)",
+  "got": 1.564337934679475,
+  "want": 1.5643379346774757,
+  "pass": true
+ },
+ {
+  "check": "synthetic: the same, longest (mm)",
+  "got": 1.5643379346794757,
+  "want": 1.5643379346774757,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: arterial drawn pieces pointed as the node table points them (of 5343)",
+  "got": 5343,
+  "want": 5343,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: venous drawn pieces pointed as the node table points them (of 5623)",
+  "got": 5623,
+  "want": 5623,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: kept pieces are those above the cut of the node table",
+  "got": 0,
+  "want": 0,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: labels.py crossings",
+  "got": 11,
+  "want": 11,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: labels.py crossings_of_all_drawn",
+  "got": 75,
+  "want": 75,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: labels.py crossings_with_lumens_that_overlap",
+  "got": 0,
+  "want": 0,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: labels.py bifurcations_all_branches_kept",
+  "got": 45,
+  "want": 45,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: labels.py kept_across_1.2mm_arteries",
+  "got": 15,
+  "want": 15,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: labels.py kept_across_1.2mm_veins",
+  "got": 13,
+  "want": 13,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: labels.py kept_length_mm_per_mm2",
+  "got": 4.184265915135368,
+  "want": 4.184265915135368,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: labels.py below_length_mm_per_mm2",
+  "got": 3.2476621411539557,
+  "want": 3.2476621411539557,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: labels.py pathways_per_mm2_arterial",
+  "got": 9.12116048128991,
+  "want": 9.12116048128991,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: labels.py pathways_per_mm2_venous",
+  "got": 9.493452745832355,
+  "want": 9.493452745832355,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: labels.py crossings at a cut of 18 um",
+  "got": 5,
+  "want": 5,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: labels.py kept length at a cut of 18 um",
+  "got": 2.9687312000846284,
+  "want": 2.9687312000846284,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: labels.py crossings at a cut of 20 um",
+  "got": 1,
+  "want": 1,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: labels.py kept length at a cut of 20 um",
+  "got": 2.4540578810528806,
+  "want": 2.4540578810528806,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: bifurcations with the parent kept, counted on the node table",
+  "got": 108,
+  "want": 108,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: network_circles.json 0.45 mm all",
+  "got": 4,
+  "want": 4,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: network_circles.json 0.45 mm ge15",
+  "got": 3,
+  "want": 3,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: network_circles.json 0.45 mm ge20",
+  "got": 2,
+  "want": 2,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: network_circles.json 0.45 mm ge25",
+  "got": 2,
+  "want": 2,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: network_circles.json 0.60 mm all",
+  "got": 17,
+  "want": 17,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: network_circles.json 0.60 mm ge15",
+  "got": 5,
+  "want": 5,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: network_circles.json 0.60 mm ge20",
+  "got": 2,
+  "want": 2,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: network_circles.json 0.60 mm ge25",
+  "got": 1,
+  "want": 1,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: network_circles.json 0.80 mm all",
+  "got": 31,
+  "want": 31,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: network_circles.json 0.80 mm ge15",
+  "got": 10,
+  "want": 10,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: network_circles.json 0.80 mm ge20",
+  "got": 4,
+  "want": 4,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: network_circles.json 0.80 mm ge25",
+  "got": 3,
+  "want": 3,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: network_circles.json 1.00 mm all",
+  "got": 37,
+  "want": 37,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: network_circles.json 1.00 mm ge15",
+  "got": 19,
+  "want": 19,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: network_circles.json 1.00 mm ge20",
+  "got": 10,
+  "want": 10,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: network_circles.json 1.00 mm ge25",
+  "got": 4,
+  "want": 4,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: network_circles.json 1.20 mm all",
+  "got": 52,
+  "want": 52,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: network_circles.json 1.20 mm ge15",
+  "got": 26,
+  "want": 26,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: network_circles.json 1.20 mm ge20",
+  "got": 17,
+  "want": 17,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: network_circles.json 1.20 mm ge25",
+  "got": 8,
+  "want": 8,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: tree_tables.json number of supplying arterial vessels",
+  "got": 12,
+  "want": 12,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: their lumens at entry agree (largest difference, um)",
+  "got": 0.0,
+  "want": 0.0,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: arterial drawn side branches, vessel by vessel",
+  "got": [
+   [
+    22.468,
+    1
+   ],
+   [
+    23.295,
+    1
+   ],
+   [
+    23.295,
+    2
+   ],
+   [
+    23.681,
+    0
+   ],
+   [
+    23.681,
+    2
+   ],
+   [
+    25.999,
+    2
+   ],
+   [
+    26.569,
+    2
+   ],
+   [
+    29.652,
+    3
+   ],
+   [
+    30.637,
+    4
+   ],
+   [
+    32.546,
+    4
+   ],
+   [
+    34.607,
+    5
+   ],
+   [
+    36.263,
+    7
+   ]
+  ],
+  "want": [
+   [
+    22.468,
+    1
+   ],
+   [
+    23.295,
+    1
+   ],
+   [
+    23.295,
+    2
+   ],
+   [
+    23.681,
+    0
+   ],
+   [
+    23.681,
+    2
+   ],
+   [
+    25.999,
+    2
+   ],
+   [
+    26.569,
+    2
+   ],
+   [
+    29.652,
+    3
+   ],
+   [
+    30.637,
+    4
+   ],
+   [
+    32.546,
+    4
+   ],
+   [
+    34.607,
+    5
+   ],
+   [
+    36.263,
+    7
+   ]
+  ],
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: arterial orders dropped, vessel by vessel",
+  "got": [
+   [
+    22.468,
+    1
+   ],
+   [
+    23.295,
+    1
+   ],
+   [
+    23.295,
+    1
+   ],
+   [
+    23.681,
+    0
+   ],
+   [
+    23.681,
+    1
+   ],
+   [
+    25.999,
+    1
+   ],
+   [
+    26.569,
+    1
+   ],
+   [
+    29.652,
+    2
+   ],
+   [
+    30.637,
+    2
+   ],
+   [
+    32.546,
+    2
+   ],
+   [
+    34.607,
+    2
+   ],
+   [
+    36.263,
+    2
+   ]
+  ],
+  "want": [
+   [
+    22.468,
+    1
+   ],
+   [
+    23.295,
+    1
+   ],
+   [
+    23.295,
+    1
+   ],
+   [
+    23.681,
+    0
+   ],
+   [
+    23.681,
+    1
+   ],
+   [
+    25.999,
+    1
+   ],
+   [
+    26.569,
+    1
+   ],
+   [
+    29.652,
+    2
+   ],
+   [
+    30.637,
+    2
+   ],
+   [
+    32.546,
+    2
+   ],
+   [
+    34.607,
+    2
+   ],
+   [
+    36.263,
+    2
+   ]
+  ],
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: arterial order at entry, vessel by vessel",
+  "got": [
+   [
+    22.468,
+    2
+   ],
+   [
+    23.295,
+    2
+   ],
+   [
+    23.295,
+    2
+   ],
+   [
+    23.681,
+    1
+   ],
+   [
+    23.681,
+    2
+   ],
+   [
+    25.999,
+    2
+   ],
+   [
+    26.569,
+    2
+   ],
+   [
+    29.652,
+    3
+   ],
+   [
+    30.637,
+    3
+   ],
+   [
+    32.546,
+    3
+   ],
+   [
+    34.607,
+    3
+   ],
+   [
+    36.263,
+    3
+   ]
+  ],
+  "want": [
+   [
+    22.468,
+    2
+   ],
+   [
+    23.295,
+    2
+   ],
+   [
+    23.295,
+    2
+   ],
+   [
+    23.681,
+    1
+   ],
+   [
+    23.681,
+    2
+   ],
+   [
+    25.999,
+    2
+   ],
+   [
+    26.569,
+    2
+   ],
+   [
+    29.652,
+    3
+   ],
+   [
+    30.637,
+    3
+   ],
+   [
+    32.546,
+    3
+   ],
+   [
+    34.607,
+    3
+   ],
+   [
+    36.263,
+    3
+   ]
+  ],
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: tree_tables.json number of supplying venous vessels",
+  "got": 13,
+  "want": 13,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: their lumens at entry agree (largest difference, um)",
+  "got": 0.0,
+  "want": 0.0,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: venous drawn side branches, vessel by vessel",
+  "got": [
+   [
+    20.717,
+    0
+   ],
+   [
+    21.596,
+    1
+   ],
+   [
+    21.596,
+    1
+   ],
+   [
+    23.826,
+    1
+   ],
+   [
+    24.656,
+    2
+   ],
+   [
+    25.794,
+    2
+   ],
+   [
+    26.829,
+    1
+   ],
+   [
+    27.472,
+    3
+   ],
+   [
+    28.083,
+    2
+   ],
+   [
+    28.378,
+    3
+   ],
+   [
+    30.016,
+    3
+   ],
+   [
+    34.577,
+    5
+   ],
+   [
+    41.73,
+    6
+   ]
+  ],
+  "want": [
+   [
+    20.717,
+    0
+   ],
+   [
+    21.596,
+    1
+   ],
+   [
+    21.596,
+    1
+   ],
+   [
+    23.826,
+    1
+   ],
+   [
+    24.656,
+    2
+   ],
+   [
+    25.794,
+    2
+   ],
+   [
+    26.829,
+    1
+   ],
+   [
+    27.472,
+    3
+   ],
+   [
+    28.083,
+    2
+   ],
+   [
+    28.378,
+    3
+   ],
+   [
+    30.016,
+    3
+   ],
+   [
+    34.577,
+    5
+   ],
+   [
+    41.73,
+    6
+   ]
+  ],
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: venous orders dropped, vessel by vessel",
+  "got": [
+   [
+    20.717,
+    0
+   ],
+   [
+    21.596,
+    1
+   ],
+   [
+    21.596,
+    1
+   ],
+   [
+    23.826,
+    1
+   ],
+   [
+    24.656,
+    1
+   ],
+   [
+    25.794,
+    1
+   ],
+   [
+    26.829,
+    1
+   ],
+   [
+    27.472,
+    1
+   ],
+   [
+    28.083,
+    1
+   ],
+   [
+    28.378,
+    1
+   ],
+   [
+    30.016,
+    1
+   ],
+   [
+    34.577,
+    2
+   ],
+   [
+    41.73,
+    1
+   ]
+  ],
+  "want": [
+   [
+    20.717,
+    0
+   ],
+   [
+    21.596,
+    1
+   ],
+   [
+    21.596,
+    1
+   ],
+   [
+    23.826,
+    1
+   ],
+   [
+    24.656,
+    1
+   ],
+   [
+    25.794,
+    1
+   ],
+   [
+    26.829,
+    1
+   ],
+   [
+    27.472,
+    1
+   ],
+   [
+    28.083,
+    1
+   ],
+   [
+    28.378,
+    1
+   ],
+   [
+    30.016,
+    1
+   ],
+   [
+    34.577,
+    2
+   ],
+   [
+    41.73,
+    1
+   ]
+  ],
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: venous order at entry, vessel by vessel",
+  "got": [
+   [
+    20.717,
+    1
+   ],
+   [
+    21.596,
+    2
+   ],
+   [
+    21.596,
+    2
+   ],
+   [
+    23.826,
+    2
+   ],
+   [
+    24.656,
+    2
+   ],
+   [
+    25.794,
+    2
+   ],
+   [
+    26.829,
+    2
+   ],
+   [
+    27.472,
+    2
+   ],
+   [
+    28.083,
+    2
+   ],
+   [
+    28.378,
+    2
+   ],
+   [
+    30.016,
+    2
+   ],
+   [
+    34.577,
+    3
+   ],
+   [
+    41.73,
+    3
+   ]
+  ],
+  "want": [
+   [
+    20.717,
+    1
+   ],
+   [
+    21.596,
+    2
+   ],
+   [
+    21.596,
+    2
+   ],
+   [
+    23.826,
+    2
+   ],
+   [
+    24.656,
+    2
+   ],
+   [
+    25.794,
+    2
+   ],
+   [
+    26.829,
+    2
+   ],
+   [
+    27.472,
+    2
+   ],
+   [
+    28.083,
+    2
+   ],
+   [
+    28.378,
+    2
+   ],
+   [
+    30.016,
+    2
+   ],
+   [
+    34.577,
+    3
+   ],
+   [
+    41.73,
+    3
+   ]
+  ],
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: net_calibre.json drawn length in the slab (mm/mm2)",
+  "got": 7.8465111154272815,
+  "want": 7.8465111154272815,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: net_calibre.json median lumen of the drawn pieces (um)",
+  "got": 14.453837137160114,
+  "want": 14.453837137160114,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: net_calibre.json capillaries (roles capillary and capillary between beds)",
+  "got": 33.40162610884958,
+  "want": 33.40162610884958,
+  "pass": true
+ },
+ {
+  "check": "sprouts 6001: net_calibre.json bed of the nerve fibre layer (its capillaries; mine counts its 0.17 mm/mm2 of arterioles and venules too)",
+  "got": 9.241814608370099,
+  "want": 9.07130771788047,
+  "pass": true
+ }
+]

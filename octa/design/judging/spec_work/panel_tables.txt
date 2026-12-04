@@ -1,0 +1,94 @@
+TABLE A
+| Group | Slab | Tiles | Mean probability of being real (lowest to highest score) | Scored above 50 | Anatomy | Instrument |
+|---|---|---|---|---|---|---|
+| real exports | superficial | 16 | 92.2 (85 to 97) | 100 % | 9.0 | 8.3 |
+| real exports | deep | 16 | 87.0 (68 to 96) | 100 % | 8.3 | 7.9 |
+| real exports | both | 32 | 89.6 (68 to 97) | 100 % | 8.7 | 8.1 |
+| mesh | superficial | 4 | 5.5 (3 to 8) | 0 % | 2.8 | 3.8 |
+| mesh | deep | 4 | 10.3 (4 to 15) | 0 % | 3.4 | 4.3 |
+| mesh | both | 8 | 7.9 (3 to 15) | 0 % | 3.1 | 4.1 |
+| units | superficial | 4 | 6.0 (4 to 10) | 0 % | 2.5 | 3.9 |
+| units | deep | 4 | 9.1 (4 to 12) | 0 % | 3.1 | 4.1 |
+| units | both | 8 | 7.5 (4 to 12) | 0 % | 2.8 | 4.0 |
+| growth | superficial | 4 | 5.1 (3 to 8) | 0 % | 2.5 | 3.8 |
+| growth | deep | 4 | 7.2 (3 to 10) | 0 % | 2.6 | 4.0 |
+| growth | both | 8 | 6.2 (3 to 10) | 0 % | 2.5 | 3.9 |
+| stand-in | superficial | 4 | 4.8 (2 to 8) | 0 % | 2.6 | 3.8 |
+| stand-in | deep | 4 | 4.9 (2 to 10) | 0 % | 2.4 | 3.7 |
+| stand-in | both | 8 | 4.9 (2 to 10) | 0 % | 2.5 | 3.7 |
+
+TABLE B
+| Group | Slab | Topcon (real: Triton; simulated: preset triton_3mm) | Zeiss (real: PLEX Elite; simulated: preset plex_3mm) |
+|---|---|---|---|
+| real exports | superficial | 94.3; 100 %; 9.0; 8.8 (8 tiles) | 90.0; 100 %; 9.0; 7.9 (8 tiles) |
+| real exports | deep | 92.8; 100 %; 9.0; 8.5 (8 tiles) | 81.2; 100 %; 7.7; 7.3 (8 tiles) |
+| mesh | superficial | 4.8; 0 %; 2.7; 3.7 (2 tiles) | 6.2; 0 %; 2.8; 4.0 (2 tiles) |
+| mesh | deep | 9.3; 0 %; 3.5; 4.0 (2 tiles) | 11.3; 0 %; 3.3; 4.7 (2 tiles) |
+| units | superficial | 4.8; 0 %; 2.2; 3.8 (2 tiles) | 7.2; 0 %; 2.8; 4.0 (2 tiles) |
+| units | deep | 7.7; 0 %; 3.2; 3.7 (2 tiles) | 10.5; 0 %; 3.0; 4.5 (2 tiles) |
+| growth | superficial | 4.2; 0 %; 2.3; 3.5 (2 tiles) | 6.0; 0 %; 2.7; 4.0 (2 tiles) |
+| growth | deep | 6.0; 0 %; 2.7; 3.7 (2 tiles) | 8.5; 0 %; 2.5; 4.3 (2 tiles) |
+| stand-in | superficial | 3.2; 0 %; 2.5; 3.5 (2 tiles) | 6.5; 0 %; 2.7; 4.0 (2 tiles) |
+| stand-in | deep | 2.0; 0 %; 2.0; 3.0 (2 tiles) | 7.8; 0 %; 2.8; 4.3 (2 tiles) |
+
+TABLE C
+| Group | Slab | Rater 1 | Rater 2 | Rater 3 |
+|---|---|---|---|---|
+| real exports | superficial | 92.5; 100 %; 9.0; 8.1 | 93.6; 100 %; 8.9; 8.4 | 90.5; 100 %; 9.0; 8.5 |
+| real exports | deep | 89.8; 100 %; 8.5; 8.0 | 87.9; 100 %; 8.4; 8.0 | 83.4; 100 %; 8.2; 7.7 |
+| mesh | superficial | 5.0; 0 %; 3.2; 4.0 | 5.5; 0 %; 2.5; 4.0 | 6.0; 0 %; 2.5; 3.5 |
+| mesh | deep | 8.2; 0 %; 3.0; 4.0 | 11.8; 0 %; 4.2; 4.5 | 11.0; 0 %; 3.0; 4.5 |
+| units | superficial | 5.2; 0 %; 2.5; 4.0 | 6.0; 0 %; 2.5; 4.2 | 6.8; 0 %; 2.5; 3.5 |
+| units | deep | 8.0; 0 %; 3.0; 4.0 | 8.8; 0 %; 3.2; 4.0 | 10.5; 0 %; 3.0; 4.2 |
+| growth | superficial | 5.2; 0 %; 3.0; 4.0 | 4.5; 0 %; 2.0; 3.8 | 5.5; 0 %; 2.5; 3.5 |
+| growth | deep | 5.8; 0 %; 2.0; 4.0 | 7.5; 0 %; 3.0; 4.0 | 8.5; 0 %; 2.8; 4.0 |
+| stand-in | superficial | 5.2; 0 %; 3.2; 4.2 | 4.2; 0 %; 2.0; 3.5 | 5.0; 0 %; 2.5; 3.5 |
+| stand-in | deep | 6.0; 0 %; 2.5; 4.0 | 3.8; 0 %; 2.2; 3.5 | 5.0; 0 %; 2.5; 3.5 |
+
+TABLE D (matched tiles: same eye, preset and slab)
+| Pair | Slab | First higher | Second higher | Equal | Mean difference |
+|---|---|---|---|---|---|
+| mesh against units | superficial | 1 | 6 | 5 | -0.50 |
+| mesh against units | deep | 6 | 0 | 6 | +1.25 |
+| mesh against units | both | 7 | 6 | 11 | +0.38 |
+| mesh against growth | superficial | 5 | 3 | 4 | +0.42 |
+| mesh against growth | deep | 12 | 0 | 0 | +3.08 |
+| mesh against growth | both | 17 | 3 | 4 | +1.75 |
+| units against growth | superficial | 7 | 1 | 4 | +0.92 |
+| units against growth | deep | 10 | 0 | 2 | +1.83 |
+| units against growth | both | 17 | 1 | 6 | +1.38 |
+
+TABLE E (matched rows)
+| Eye | Preset | Slab | mesh (tile: r1, r2, r3) | units | growth |
+|---|---|---|---|---|---|
+| seed 2001 | plex_3mm | deep | 035: 12, 10, 12 | 045: 12, 8, 10 | 016: 8, 8, 10 |
+| seed 2001 | plex_3mm | superficial | 033: 5, 5, 8 | 028: 6, 5, 8 | 046: 6, 5, 8 |
+| seed 2001 | triton_3mm | deep | 057: 5, 12, 10 | 023: 4, 10, 10 | 027: 3, 8, 8 |
+| seed 2001 | triton_3mm | superficial | 062: 6, 3, 4 | 021: 4, 4, 4 | 044: 4, 3, 3 |
+| seed 57 | plex_3mm | deep | 050: 12, 10, 12 | 051: 12, 9, 12 | 040: 9, 8, 8 |
+| seed 57 | plex_3mm | superficial | 048: 5, 6, 8 | 047: 7, 7, 10 | 056: 6, 4, 7 |
+| seed 57 | triton_3mm | deep | 029: 4, 15, 10 | 053: 4, 8, 10 | 038: 3, 6, 8 |
+| seed 57 | triton_3mm | superficial | 019: 4, 8, 4 | 003: 4, 8, 5 | 022: 5, 6, 4 |
+
+TABLE F (mean rank among the 16 simulated tiles of a slab, 1 = judged most real)
+| Group | Slab | Rater 1 | Rater 2 | Rater 3 |
+|---|---|---|---|---|
+| mesh | superficial | 9.1 | 7.4 | 8.0 |
+| mesh | deep | 6.2 | 2.8 | 4.2 |
+| units | superficial | 8.5 | 6.1 | 6.5 |
+| units | deep | 6.8 | 7.0 | 5.4 |
+| growth | superficial | 8.0 | 9.9 | 9.5 |
+| growth | deep | 10.5 | 9.9 | 10.6 |
+| stand-in | superficial | 8.4 | 10.6 | 10.0 |
+| stand-in | deep | 10.5 | 14.4 | 13.8 |
+
+separation {'rater_1': {'lowest_real': 80, 'highest_simulated': 12, 'auc': 1.0}, 'rater_2': {'lowest_real': 68, 'highest_simulated': 15, 'auc': 1.0}, 'rater_3': {'lowest_real': 70, 'highest_simulated': 12, 'auc': 1.0}}
+agreement {'simulated|rater_1_vs_2': 0.3, 'simulated|rater_1_vs_3': 0.55, 'simulated|rater_2_vs_3': 0.82, 'real|rater_1_vs_2': 0.83, 'real|rater_1_vs_3': 0.88, 'real|rater_2_vs_3': 0.94}
+tile_001.png Zeiss superficial seed 2001 [5, 5, 8]
+tile_005.png Zeiss deep seed 2003 [10, 6, 8]
+tile_014.png Zeiss superficial seed 2003 [7, 6, 8]
+tile_026.png Topcon superficial seed 2003 [5, 3, 2]
+tile_037.png Topcon superficial seed 2001 [4, 3, 2]
+tile_041.png Zeiss deep seed 2001 [10, 5, 8]
+tile_042.png Topcon deep seed 2003 [2, 2, 2]
+tile_060.png Topcon deep seed 2001 [2, 2, 2]

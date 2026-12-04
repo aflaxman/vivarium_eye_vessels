@@ -1,0 +1,17 @@
+18:58:12 r5_Cw_6001: build (--set cut_um=23.5 --set cut_inner_um=15 --set cut_radii=[0.8,1.2] --set wave_um=8)
+18:58:45 r5_Cw_6001: quick
+19:00:08 r5_Cw_6001: flow
+19:00:30 r5_Cw_6001: done
+19:00:30 r5_Cw_6002: build (--set cut_um=23.5 --set cut_inner_um=15 --set cut_radii=[0.8,1.2] --set wave_um=8)
+19:01:04 r5_Cw_6002: quick
+19:02:30 r5_Cw_6002: flow
+19:02:46 r5_Cw_6002: done
+19:02:46 r5_Cw_6003: build (--set cut_um=23.5 --set cut_inner_um=15 --set cut_radii=[0.8,1.2] --set wave_um=8)
+19:03:11 r5_Cw_6003: quick
+19:04:16 r5_Cw_6003: flow
+19:04:31 r5_Cw_6003: done
+19:04:31 r5_Cw_6004: build (--set cut_um=23.5 --set cut_inner_um=15 --set cut_radii=[0.8,1.2] --set wave_um=8)
+19:04:55 r5_Cw_6004: quick
+19:06:04 r5_Cw_6004: flow
+19:06:20 r5_Cw_6004: done
+19:06:20 q5 finished

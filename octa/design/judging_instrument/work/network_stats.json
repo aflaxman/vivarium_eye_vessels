@@ -1,0 +1,710 @@
+{
+ "standin_2001_3": {
+  "field_mm": 3.0,
+  "segments_in_field": 14321,
+  "length_mm_per_mm2": {
+   "capillaries, bed 0 (nerve fibre layer)": 0.0,
+   "capillaries, bed 1 (superficial)": 24.679442091741013,
+   "capillaries, bed 2 (intermediate)": 24.60040485424238,
+   "capillaries, bed 3 (deep)": 22.57850054041194,
+   "capillaries, connecting": 0.0,
+   "arteries and veins, beds 0 and 1": 6.972752412999807,
+   "arteries and veins, beds 2 and 3": 0.0,
+   "all vessels, beds 0 and 1": 31.65219450474082,
+   "all vessels, beds 2 and 3": 47.17890539465432,
+   "all vessels": 78.83109989939514
+  },
+  "capillary_lumen_um": {
+   "all beds": {
+    "median": 5.601565147017058,
+    "p05": 3.9501758516129963,
+    "p95": 7.198538901769299,
+    "mean": 5.596303524665256
+   },
+   "beds 0 and 1": {
+    "median": 5.600198759324636,
+    "p05": 4.012313224354857,
+    "p95": 7.166260857825999,
+    "mean": 5.601414541636076
+   },
+   "beds 2 and 3": {
+    "median": 5.6026247056386,
+    "p05": 3.929043430996106,
+    "p95": 7.220618953438829,
+    "mean": 5.59362993471428
+   }
+  },
+  "capillary_speed_mm_s": {
+   "all beds": "no speeds",
+   "beds 0 and 1": "no speeds",
+   "beds 2 and 3": "no speeds"
+  }
+ },
+ "standin_2003_3": {
+  "field_mm": 3.0,
+  "segments_in_field": 14437,
+  "length_mm_per_mm2": {
+   "capillaries, bed 0 (nerve fibre layer)": 0.0,
+   "capillaries, bed 1 (superficial)": 25.455513234358598,
+   "capillaries, bed 2 (intermediate)": 24.530937160587353,
+   "capillaries, bed 3 (deep)": 22.573655959806054,
+   "capillaries, connecting": 0.0,
+   "arteries and veins, beds 0 and 1": 6.79804091240052,
+   "arteries and veins, beds 2 and 3": 0.0,
+   "all vessels, beds 0 and 1": 32.253554146759114,
+   "all vessels, beds 2 and 3": 47.1045931203934,
+   "all vessels": 79.35814726715252
+  },
+  "capillary_lumen_um": {
+   "all beds": {
+    "median": 5.624684019559457,
+    "p05": 3.9693872182490364,
+    "p95": 7.256833659440789,
+    "mean": 5.622598039537173
+   },
+   "beds 0 and 1": {
+    "median": 5.60774498702364,
+    "p05": 3.99110944512447,
+    "p95": 7.271562037624579,
+    "mean": 5.610080206805258
+   },
+   "beds 2 and 3": {
+    "median": 5.6342185819273665,
+    "p05": 3.965076149324738,
+    "p95": 7.248363450095527,
+    "mean": 5.629362727132675
+   }
+  },
+  "capillary_speed_mm_s": {
+   "all beds": "no speeds",
+   "beds 0 and 1": "no speeds",
+   "beds 2 and 3": "no speeds"
+  }
+ },
+ "standin_2001_6": {
+  "field_mm": 6.0,
+  "segments_in_field": 57078,
+  "length_mm_per_mm2": {
+   "capillaries, bed 0 (nerve fibre layer)": 0.0,
+   "capillaries, bed 1 (superficial)": 24.029689506706042,
+   "capillaries, bed 2 (intermediate)": 25.04142277280938,
+   "capillaries, bed 3 (deep)": 23.139475482616366,
+   "capillaries, connecting": 0.0,
+   "arteries and veins, beds 0 and 1": 6.667445206527624,
+   "arteries and veins, beds 2 and 3": 0.0,
+   "all vessels, beds 0 and 1": 30.697134713233666,
+   "all vessels, beds 2 and 3": 48.180898255425745,
+   "all vessels": 78.8780329686594
+  },
+  "capillary_lumen_um": {
+   "all beds": {
+    "median": 5.60050297660151,
+    "p05": 3.9400177178210862,
+    "p95": 7.23935603871181,
+    "mean": 5.5982396239886
+   },
+   "beds 0 and 1": {
+    "median": 5.594130827432595,
+    "p05": 3.9176131169686306,
+    "p95": 7.240334632939627,
+    "mean": 5.592644513569576
+   },
+   "beds 2 and 3": {
+    "median": 5.603889447247289,
+    "p05": 3.952097031298721,
+    "p95": 7.2391913870849365,
+    "mean": 5.601030123356462
+   }
+  },
+  "capillary_speed_mm_s": {
+   "all beds": "no speeds",
+   "beds 0 and 1": "no speeds",
+   "beds 2 and 3": "no speeds"
+  }
+ },
+ "mesh_2001_3": {
+  "field_mm": 3.0,
+  "segments_in_field": 77772,
+  "length_mm_per_mm2": {
+   "capillaries, bed 0 (nerve fibre layer)": 0.403664976512055,
+   "capillaries, bed 1 (superficial)": 21.742211527689296,
+   "capillaries, bed 2 (intermediate)": 16.427833902763794,
+   "capillaries, bed 3 (deep)": 16.33099652826042,
+   "capillaries, connecting": 0.4731462354456121,
+   "arteries and veins, beds 0 and 1": 10.124531691965739,
+   "arteries and veins, beds 2 and 3": 2.428535029459087,
+   "all vessels, beds 0 and 1": 32.2704081961671,
+   "all vessels, beds 2 and 3": 35.187365460483306,
+   "all vessels": 69.51979832149976
+  },
+  "capillary_lumen_um": {
+   "all beds": {
+    "median": 6.517702670920266,
+    "p05": 4.809788996324322,
+    "p95": 8.984725217619259,
+    "mean": 6.645723025525893
+   },
+   "beds 0 and 1": {
+    "median": 6.505603267442093,
+    "p05": 4.7894702668562905,
+    "p95": 8.93510508473997,
+    "mean": 6.63134499258045
+   },
+   "beds 2 and 3": {
+    "median": 6.550428787661473,
+    "p05": 4.828756073718458,
+    "p95": 9.01776652410472,
+    "mean": 6.657547698074692
+   }
+  },
+  "capillary_speed_mm_s": {
+   "all beds": {
+    "median": 0.30831339588506096,
+    "p10": 0.04336143230590644,
+    "p25": 0.1236976871359037,
+    "p75": 0.6360323179745638,
+    "share_of_length_at_zero": 0.0004853119277414703,
+    "share_of_length_without_speed": 0.0,
+    "share_of_length_below_0p05": 0.11414115305013418
+   },
+   "beds 0 and 1": {
+    "median": 0.282650108915077,
+    "p10": 0.039830539714781205,
+    "p25": 0.11832311729191301,
+    "p75": 0.5977476055162627,
+    "share_of_length_at_zero": 0.000720505083741179,
+    "share_of_length_without_speed": 0.0,
+    "share_of_length_below_0p05": 0.12227177837627659
+   },
+   "beds 2 and 3": {
+    "median": 0.31987643597977927,
+    "p10": 0.045098073458588406,
+    "p25": 0.12520458050432903,
+    "p75": 0.6562167101714415,
+    "share_of_length_at_zero": 0.00033332435644344607,
+    "share_of_length_without_speed": 0.0,
+    "share_of_length_below_0p05": 0.10973625773530105
+   }
+  }
+ },
+ "mesh_57_3": {
+  "field_mm": 3.0,
+  "segments_in_field": 84963,
+  "length_mm_per_mm2": {
+   "capillaries, bed 0 (nerve fibre layer)": 0.27804754167230505,
+   "capillaries, bed 1 (superficial)": 23.553419034522545,
+   "capillaries, bed 2 (intermediate)": 17.71301851600618,
+   "capillaries, bed 3 (deep)": 18.755526417034943,
+   "capillaries, connecting": 0.5155994507815455,
+   "arteries and veins, beds 0 and 1": 9.730216293108453,
+   "arteries and veins, beds 2 and 3": 2.737809650667571,
+   "all vessels, beds 0 and 1": 33.561682869303304,
+   "all vessels, beds 2 and 3": 39.206354583708695,
+   "all vessels": 74.62111173751593
+  },
+  "capillary_lumen_um": {
+   "all beds": {
+    "median": 6.375948719735314,
+    "p05": 4.668540422596854,
+    "p95": 8.741996051882117,
+    "mean": 6.47496539776031
+   },
+   "beds 0 and 1": {
+    "median": 6.360683752893222,
+    "p05": 4.638696632649985,
+    "p95": 8.778259172291147,
+    "mean": 6.469301911156245
+   },
+   "beds 2 and 3": {
+    "median": 6.367007510612045,
+    "p05": 4.677365077048883,
+    "p95": 8.740374113417042,
+    "mean": 6.478312429147721
+   }
+  },
+  "capillary_speed_mm_s": {
+   "all beds": {
+    "median": 0.30599300966277365,
+    "p10": 0.040804394855725165,
+    "p25": 0.12072442586527055,
+    "p75": 0.6596184125644712,
+    "share_of_length_at_zero": 0.00038005092045828657,
+    "share_of_length_without_speed": 0.0,
+    "share_of_length_below_0p05": 0.12053214251508694
+   },
+   "beds 0 and 1": {
+    "median": 0.27667459704453295,
+    "p10": 0.03627676532221125,
+    "p25": 0.11078147841238264,
+    "p75": 0.5970143154981203,
+    "share_of_length_at_zero": 0.0006921747836463431,
+    "share_of_length_without_speed": 0.0,
+    "share_of_length_below_0p05": 0.12984529174336082
+   },
+   "beds 2 and 3": {
+    "median": 0.32068651674341847,
+    "p10": 0.044547926049530444,
+    "p25": 0.12673231700345475,
+    "p75": 0.6854564346748562,
+    "share_of_length_at_zero": 0.0001814574372074668,
+    "share_of_length_without_speed": 0.0,
+    "share_of_length_below_0p05": 0.11573918627378063
+   }
+  }
+ },
+ "mesh_2001_6": {
+  "field_mm": 6.0,
+  "segments_in_field": 344866,
+  "length_mm_per_mm2": {
+   "capillaries, bed 0 (nerve fibre layer)": 7.761425464307692,
+   "capillaries, bed 1 (superficial)": 19.796762592108198,
+   "capillaries, bed 2 (intermediate)": 16.64313286266948,
+   "capillaries, bed 3 (deep)": 17.238619608528992,
+   "capillaries, connecting": 0.6196624530737823,
+   "arteries and veins, beds 0 and 1": 9.869519711186033,
+   "arteries and veins, beds 2 and 3": 2.6448360974089717,
+   "all vessels, beds 0 and 1": 37.42770776760192,
+   "all vessels, beds 2 and 3": 36.526588568607444,
+   "all vessels": 76.20037166503637
+  },
+  "capillary_lumen_um": {
+   "all beds": {
+    "median": 6.516818459795651,
+    "p05": 4.819410497222521,
+    "p95": 8.920436642658945,
+    "mean": 6.647650582851782
+   },
+   "beds 0 and 1": {
+    "median": 6.510963643155496,
+    "p05": 4.784525994395761,
+    "p95": 8.894839801473974,
+    "mean": 6.634859629210324
+   },
+   "beds 2 and 3": {
+    "median": 6.5473434922741145,
+    "p05": 4.837950170321223,
+    "p95": 8.959231957901673,
+    "mean": 6.660754657932233
+   }
+  },
+  "capillary_speed_mm_s": {
+   "all beds": {
+    "median": 0.22585434801280246,
+    "p10": 0.03187864311813058,
+    "p25": 0.0892675461208708,
+    "p75": 0.4760601204843442,
+    "share_of_length_at_zero": 0.000221599847042574,
+    "share_of_length_without_speed": 0.0,
+    "share_of_length_below_0p05": 0.15054925405459124
+   },
+   "beds 0 and 1": {
+    "median": 0.18292969618755342,
+    "p10": 0.023020529371365058,
+    "p25": 0.07047208590546106,
+    "p75": 0.3939774361504449,
+    "share_of_length_at_zero": 0.0004781257903366101,
+    "share_of_length_without_speed": 0.0,
+    "share_of_length_below_0p05": 0.1892134648462291
+   },
+   "beds 2 and 3": {
+    "median": 0.26383854039959,
+    "p10": 0.04083486324079839,
+    "p25": 0.11013143428703484,
+    "p75": 0.5359473277919508,
+    "share_of_length_at_zero": 1.7003786442697135e-05,
+    "share_of_length_without_speed": 0.0,
+    "share_of_length_below_0p05": 0.12090956676709251
+   }
+  }
+ },
+ "units_2001_3": {
+  "field_mm": 3.0,
+  "segments_in_field": 76645,
+  "length_mm_per_mm2": {
+   "capillaries, bed 0 (nerve fibre layer)": 3.413004467294443,
+   "capillaries, bed 1 (superficial)": 19.86881402751409,
+   "capillaries, bed 2 (intermediate)": 18.515191848895835,
+   "capillaries, bed 3 (deep)": 17.194922403533216,
+   "capillaries, connecting": 1.2076281926431893,
+   "arteries and veins, beds 0 and 1": 9.663240365093705,
+   "arteries and veins, beds 2 and 3": 8.472912829567134,
+   "all vessels, beds 0 and 1": 32.94505885990223,
+   "all vessels, beds 2 and 3": 44.18302708199618,
+   "all vessels": 79.71912509495898
+  },
+  "capillary_lumen_um": {
+   "all beds": {
+    "median": 6.069751019087885,
+    "p05": 4.239404238835059,
+    "p95": 7.9167999478746545,
+    "mean": 6.032371379875309
+   },
+   "beds 0 and 1": {
+    "median": 6.087085359423049,
+    "p05": 4.239404238835059,
+    "p95": 7.968721187045953,
+    "mean": 6.082179594351429
+   },
+   "beds 2 and 3": {
+    "median": 6.059835711898094,
+    "p05": 4.239404238835059,
+    "p95": 7.845184911822137,
+    "mean": 5.9967899756515495
+   }
+  },
+  "capillary_speed_mm_s": {
+   "all beds": {
+    "median": 0.23640777483265626,
+    "p10": 0.0643309354121664,
+    "p25": 0.12756541588722758,
+    "p75": 0.4784981233182913,
+    "share_of_length_at_zero": 0.0004511553168642078,
+    "share_of_length_without_speed": 0.0,
+    "share_of_length_below_0p05": 0.07437350703852687
+   },
+   "beds 0 and 1": {
+    "median": 0.254554970348392,
+    "p10": 0.06901421353300845,
+    "p25": 0.13195636616522266,
+    "p75": 0.5166570136442847,
+    "share_of_length_at_zero": 0.00042588501652531246,
+    "share_of_length_without_speed": 0.0,
+    "share_of_length_below_0p05": 0.06413131723592073
+   },
+   "beds 2 and 3": {
+    "median": 0.2257758590398261,
+    "p10": 0.06094836205589075,
+    "p25": 0.1256200335132184,
+    "p75": 0.4536501138630761,
+    "share_of_length_at_zero": 0.00048288768315392,
+    "share_of_length_without_speed": 0.0,
+    "share_of_length_below_0p05": 0.0811614201220465
+   }
+  }
+ },
+ "units_57_3": {
+  "field_mm": 3.0,
+  "segments_in_field": 81195,
+  "length_mm_per_mm2": {
+   "capillaries, bed 0 (nerve fibre layer)": 6.482634926543287,
+   "capillaries, bed 1 (superficial)": 19.05409437543055,
+   "capillaries, bed 2 (intermediate)": 18.129836229681366,
+   "capillaries, bed 3 (deep)": 17.649068640231935,
+   "capillaries, connecting": 1.2197127462196633,
+   "arteries and veins, beds 0 and 1": 10.57605004126746,
+   "arteries and veins, beds 2 and 3": 8.175874050135523,
+   "all vessels, beds 0 and 1": 36.1127793432413,
+   "all vessels, beds 2 and 3": 43.954778920048824,
+   "all vessels": 82.89618915387922
+  },
+  "capillary_lumen_um": {
+   "all beds": {
+    "median": 6.297602073379228,
+    "p05": 4.392586764198906,
+    "p95": 8.218513557439152,
+    "mean": 6.254033015385261
+   },
+   "beds 0 and 1": {
+    "median": 6.350270708838183,
+    "p05": 4.392586764198906,
+    "p95": 8.329568127217422,
+    "mean": 6.345995487521672
+   },
+   "beds 2 and 3": {
+    "median": 6.252686379348269,
+    "p05": 4.392586764198906,
+    "p95": 8.164365604448967,
+    "mean": 6.1856147578616225
+   }
+  },
+  "capillary_speed_mm_s": {
+   "all beds": {
+    "median": 0.22165072541707218,
+    "p10": 0.06055781266774019,
+    "p25": 0.11861285529659132,
+    "p75": 0.4856291638269277,
+    "share_of_length_at_zero": 0.00041084872161446383,
+    "share_of_length_without_speed": 0.0,
+    "share_of_length_below_0p05": 0.08314658332402304
+   },
+   "beds 0 and 1": {
+    "median": 0.27258639304723264,
+    "p10": 0.06552161688454979,
+    "p25": 0.12991126963185426,
+    "p75": 0.617162954086249,
+    "share_of_length_at_zero": 0.00038388441420209805,
+    "share_of_length_without_speed": 0.0,
+    "share_of_length_below_0p05": 0.0792562043129509
+   },
+   "beds 2 and 3": {
+    "median": 0.1985676256721048,
+    "p10": 0.057428745215874696,
+    "p25": 0.11362083204253498,
+    "p75": 0.4101714320364655,
+    "share_of_length_at_zero": 0.0004441000926682054,
+    "share_of_length_without_speed": 0.0,
+    "share_of_length_below_0p05": 0.08530933915634434
+   }
+  }
+ },
+ "units_2001_6": {
+  "field_mm": 6.0,
+  "segments_in_field": 315548,
+  "length_mm_per_mm2": {
+   "capillaries, bed 0 (nerve fibre layer)": 8.810796614107002,
+   "capillaries, bed 1 (superficial)": 19.118331334460006,
+   "capillaries, bed 2 (intermediate)": 18.470773450193192,
+   "capillaries, bed 3 (deep)": 17.60918890253139,
+   "capillaries, connecting": 1.118575801690666,
+   "arteries and veins, beds 0 and 1": 8.866987588467156,
+   "arteries and veins, beds 2 and 3": 6.012935167019177,
+   "all vessels, beds 0 and 1": 36.79611553703416,
+   "all vessels, beds 2 and 3": 42.092897519743765,
+   "all vessels": 81.03141634179866
+  },
+  "capillary_lumen_um": {
+   "all beds": {
+    "median": 5.921611264663837,
+    "p05": 4.239404238835059,
+    "p95": 7.9149490345922695,
+    "mean": 5.908198531065677
+   },
+   "beds 0 and 1": {
+    "median": 5.908947106955488,
+    "p05": 4.239404238835059,
+    "p95": 7.90621698815481,
+    "mean": 5.899697481865679
+   },
+   "beds 2 and 3": {
+    "median": 5.934105821770101,
+    "p05": 4.239404238835059,
+    "p95": 7.9149490345922695,
+    "mean": 5.9118163206020515
+   }
+  },
+  "capillary_speed_mm_s": {
+   "all beds": {
+    "median": 0.19067384293842954,
+    "p10": 0.049541321170744314,
+    "p25": 0.10405704795581362,
+    "p75": 0.3885480301535943,
+    "share_of_length_at_zero": 0.0005320446575601645,
+    "share_of_length_without_speed": 0.0,
+    "share_of_length_below_0p05": 0.10100494090845782
+   },
+   "beds 0 and 1": {
+    "median": 0.19132666484262514,
+    "p10": 0.0459953960900666,
+    "p25": 0.10252235073712378,
+    "p75": 0.40400316378164713,
+    "share_of_length_at_zero": 0.0006652219272681315,
+    "share_of_length_without_speed": 0.0,
+    "share_of_length_below_0p05": 0.10664691543123733
+   },
+   "beds 2 and 3": {
+    "median": 0.18998946340386824,
+    "p10": 0.051631996788104005,
+    "p25": 0.10541891798211518,
+    "p75": 0.3759202251595791,
+    "share_of_length_at_zero": 0.00044544831647742227,
+    "share_of_length_without_speed": 0.0,
+    "share_of_length_below_0p05": 0.09730499279568192
+   }
+  }
+ },
+ "growth_2001_3": {
+  "field_mm": 3.0,
+  "segments_in_field": 42589,
+  "length_mm_per_mm2": {
+   "capillaries, bed 0 (nerve fibre layer)": 4.148979410942336,
+   "capillaries, bed 1 (superficial)": 18.18050033697935,
+   "capillaries, bed 2 (intermediate)": 16.050362830380422,
+   "capillaries, bed 3 (deep)": 13.82639516542262,
+   "capillaries, connecting": 0.0,
+   "arteries and veins, beds 0 and 1": 11.143961402384239,
+   "arteries and veins, beds 2 and 3": 9.8552748084776,
+   "all vessels, beds 0 and 1": 33.47344115030593,
+   "all vessels, beds 2 and 3": 39.73203280428064,
+   "all vessels": 73.37329223150007
+  },
+  "capillary_lumen_um": {
+   "all beds": {
+    "median": 6.825474950446441,
+    "p05": 5.44177281146735,
+    "p95": 8.475489822202917,
+    "mean": 6.874875482101563
+   },
+   "beds 0 and 1": {
+    "median": 6.781084345904481,
+    "p05": 5.451096837904647,
+    "p95": 8.439163159712859,
+    "mean": 6.842984506587438
+   },
+   "beds 2 and 3": {
+    "median": 6.862049609453616,
+    "p05": 5.432092072311238,
+    "p95": 8.494265525320737,
+    "mean": 6.898710360436897
+   }
+  },
+  "capillary_speed_mm_s": {
+   "all beds": {
+    "median": 0.17730284953463987,
+    "p10": 0.028235276410479643,
+    "p25": 0.07701466972205788,
+    "p75": 0.33870951082288453,
+    "share_of_length_at_zero": 0.00032397998015232325,
+    "share_of_length_without_speed": 0.0,
+    "share_of_length_below_0p05": 0.17227707341795645
+   },
+   "beds 0 and 1": {
+    "median": 0.18674680432403257,
+    "p10": 0.026070926192886937,
+    "p25": 0.07754820751329576,
+    "p75": 0.37172108968075573,
+    "share_of_length_at_zero": 0.0,
+    "share_of_length_without_speed": 0.0,
+    "share_of_length_below_0p05": 0.17489484204180308
+   },
+   "beds 2 and 3": {
+    "median": 0.17218316073828518,
+    "p10": 0.02959776701336238,
+    "p25": 0.07666354723158815,
+    "p75": 0.3163580341031252,
+    "share_of_length_at_zero": 0.0005661181802394819,
+    "share_of_length_without_speed": 0.0,
+    "share_of_length_below_0p05": 0.17032058900023145
+   }
+  }
+ },
+ "growth_57_3": {
+  "field_mm": 3.0,
+  "segments_in_field": 51844,
+  "length_mm_per_mm2": {
+   "capillaries, bed 0 (nerve fibre layer)": 5.056059745883461,
+   "capillaries, bed 1 (superficial)": 24.66223146603433,
+   "capillaries, bed 2 (intermediate)": 22.412810911184245,
+   "capillaries, bed 3 (deep)": 18.56912187836007,
+   "capillaries, connecting": 0.0,
+   "arteries and veins, beds 0 and 1": 8.71230119228903,
+   "arteries and veins, beds 2 and 3": 5.358752731808869,
+   "all vessels, beds 0 and 1": 38.43059240420682,
+   "all vessels, beds 2 and 3": 46.34068552135319,
+   "all vessels": 84.88761547182118
+  },
+  "capillary_lumen_um": {
+   "all beds": {
+    "median": 5.845728800030589,
+    "p05": 4.634307101500166,
+    "p95": 7.449046704135456,
+    "mean": 5.917498756342955
+   },
+   "beds 0 and 1": {
+    "median": 5.827968320815112,
+    "p05": 4.617828350585217,
+    "p95": 7.438216791630318,
+    "mean": 5.901473881879781
+   },
+   "beds 2 and 3": {
+    "median": 5.857499088811972,
+    "p05": 4.64706015371147,
+    "p95": 7.454426925653616,
+    "mean": 5.929119288941468
+   }
+  },
+  "capillary_speed_mm_s": {
+   "all beds": {
+    "median": 0.19563841017863326,
+    "p10": 0.03190780949433104,
+    "p25": 0.08549016299121891,
+    "p75": 0.3887739123295013,
+    "share_of_length_at_zero": 0.0,
+    "share_of_length_without_speed": 0.0,
+    "share_of_length_below_0p05": 0.153183127206402
+   },
+   "beds 0 and 1": {
+    "median": 0.17702774309155317,
+    "p10": 0.02735665820676621,
+    "p25": 0.07405338893178964,
+    "p75": 0.37321695186632087,
+    "share_of_length_at_zero": 0.0,
+    "share_of_length_without_speed": 0.0,
+    "share_of_length_below_0p05": 0.17430705967593538
+   },
+   "beds 2 and 3": {
+    "median": 0.20804638764815414,
+    "p10": 0.03581682878171725,
+    "p25": 0.09486715372680192,
+    "p75": 0.3983731002806395,
+    "share_of_length_at_zero": 0.0,
+    "share_of_length_without_speed": 0.0,
+    "share_of_length_below_0p05": 0.13786498250360654
+   }
+  }
+ },
+ "growth_2001_6": {
+  "field_mm": 6.0,
+  "segments_in_field": 199389,
+  "length_mm_per_mm2": {
+   "capillaries, bed 0 (nerve fibre layer)": 13.34381957111777,
+   "capillaries, bed 1 (superficial)": 19.358698695044737,
+   "capillaries, bed 2 (intermediate)": 16.331932471255328,
+   "capillaries, bed 3 (deep)": 14.580913846863204,
+   "capillaries, connecting": 0.0,
+   "arteries and veins, beds 0 and 1": 10.192598139309387,
+   "arteries and veins, beds 2 and 3": 8.183696421806694,
+   "all vessels, beds 0 and 1": 42.895116405471896,
+   "all vessels, beds 2 and 3": 39.096542739925226,
+   "all vessels": 82.14207956416277
+  },
+  "capillary_lumen_um": {
+   "all beds": {
+    "median": 6.796788600258234,
+    "p05": 5.395140844790963,
+    "p95": 8.506975790723795,
+    "mean": 6.851358403224954
+   },
+   "beds 0 and 1": {
+    "median": 6.7669623004941295,
+    "p05": 5.390544859787648,
+    "p95": 8.456977162773635,
+    "mean": 6.822820903072285
+   },
+   "beds 2 and 3": {
+    "median": 6.827880429191955,
+    "p05": 5.399998053001423,
+    "p95": 8.566042015234045,
+    "mean": 6.881548056756351
+   }
+  },
+  "capillary_speed_mm_s": {
+   "all beds": {
+    "median": 0.14682416436597823,
+    "p10": 0.023086965505767307,
+    "p25": 0.06338346265085014,
+    "p75": 0.2864901312622573,
+    "share_of_length_at_zero": 0.0,
+    "share_of_length_without_speed": 0.0,
+    "share_of_length_below_0p05": 0.20252632423440767
+   },
+   "beds 0 and 1": {
+    "median": 0.12843845400820644,
+    "p10": 0.01922969418165307,
+    "p25": 0.05370621026297316,
+    "p75": 0.2756440745982005,
+    "share_of_length_at_zero": 0.0,
+    "share_of_length_without_speed": 0.0,
+    "share_of_length_below_0p05": 0.23424479024392156
+   },
+   "beds 2 and 3": {
+    "median": 0.16349735513861605,
+    "p10": 0.02958415457160461,
+    "p25": 0.07527343731640507,
+    "p75": 0.2965829866636722,
+    "share_of_length_at_zero": 0.0,
+    "share_of_length_without_speed": 0.0,
+    "share_of_length_below_0p05": 0.16897154563600916
+   }
+  }
+ }
+}

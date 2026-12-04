@@ -1,0 +1,19 @@
+18:38:41 combined 6001_fovea3 exit 0 load 5.08 "seconds_make": 17.14, "seconds_process": 29.38 "peak_memory_mb": 447.6
+18:39:01 combined 6001_fovea3_hash4242 exit 0 load 5.34 "seconds_make": 18.56, "seconds_process": 19.33 "peak_memory_mb": 450.0
+18:39:26 combined 6101_fovea3 exit 0 load 5.69 "seconds_make": 13.17, "seconds_process": 24.57 "peak_memory_mb": 379.1
+18:39:44 combined 6101_m4 exit 0 load 5.56 "seconds_make": 16.57, "seconds_process": 17.44 "peak_memory_mb": 471.5
+18:40:20 combined 6101_fovea6 exit 0 load 6.55 "seconds_make": 34.06, "seconds_process": 34.89 "peak_memory_mb": 638.7
+18:40:41 combined 6101_odd3 exit 0 load 6.88 "seconds_make": 20.01, "seconds_process": 21.01 "peak_memory_mb": 375.3
+18:41:00 eye 6101: same_field 79155:0+0+0/79155:0+0+0  same_saved 129080:0+0+0/129080:0+0+0  shift_field 79155:0+0+0/79155:0+0+0  shift_saved 129080:0+0+0/129080:0+0+0  odd_field 79321:0+0+0/79321:0+0+0  odd_saved 130289:0+0+0/130289:0+0+0  
+18:41:39 combined 6102_fovea3 exit 0 load 8.67 "seconds_make": 21.88, "seconds_process": 37.55 "peak_memory_mb": 426.7
+18:42:12 combined 6102_m4 exit 0 load 9.03 "seconds_make": 31.55, "seconds_process": 33.2 "peak_memory_mb": 488.6
+18:43:09 combined 6102_fovea6 exit 0 load 8.45 "seconds_make": 44.5, "seconds_process": 45.77 "peak_memory_mb": 621.5
+18:43:29 combined 6102_odd3 exit 0 load 8.38 "seconds_make": 18.04, "seconds_process": 19.2 "peak_memory_mb": 426.5
+18:43:46 eye 6102: same_field 87508:0+0+0/87508:0+0+0  same_saved 140123:0+0+0/140123:0+0+0  shift_field 87508:0+0+0/87508:0+0+0  shift_saved 140123:0+0+0/140123:0+0+0  odd_field 86670:0+0+0/86670:0+0+0  odd_saved 140350:0+0+0/140350:0+0+0  
+18:44:08 combined 6001_m4 exit 0 load 7.43 "seconds_make": 20.03, "seconds_process": 20.96 "peak_memory_mb": 509.7
+18:46:41 combined 6001_fovea6 exit 0 load 6.23 "seconds_make": 37.5, "seconds_process": 38.31 "peak_memory_mb": 682.5
+18:49:13 combined 6001_odd3 exit 0 load 7.20 "seconds_make": 21.87, "seconds_process": 22.96 "peak_memory_mb": 453.4
+18:58:15 eye 6001: same_field 95477:0+0+0/95477:0+0+0  same_saved 155275:0+0+0/155275:0+0+0  shift_field 95477:0+0+0/95477:0+0+0  shift_saved 155275:0+0+0/155275:0+0+0  odd_field 95337:0+0+0/95337:0+0+0  odd_saved 156291:0+0+0/156291:0+0+0  
+18:59:39 combined 6002_m4 exit 0 load 7.78 "seconds_make": 31.63, "seconds_process": 47.99 "peak_memory_mb": 505.0
+19:01:27 combined 6002_fovea6 exit 0 load 8.52 "seconds_make": 59.55, "seconds_process": 61.21 "peak_memory_mb": 669.6
+19:02:39 combined 6002_odd3 exit 0 load 7.73 "seconds_make": 22.91, "seconds_process": 24.38 "peak_memory_mb": 442.8

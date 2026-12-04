@@ -1,0 +1,4 @@
+{"side_mm": 4.5, "beds": 3, "mode": "junctions", "unknowns": 21831, "pieces": 32310, "seconds_mesh": 0.54, "seconds_solve": 0.06, "peak_mb": 169, "solved": 1.0, "max_pressure_mmHg": 17.850518389721366}
+{"side_mm": 4.5, "beds": 3, "mode": "pieces", "unknowns": 177669, "pieces": 188148, "seconds_mesh": 0.42, "seconds_solve": 0.31, "peak_mb": 214, "solved": 1.0, "max_pressure_mmHg": 17.8505183897214}
+{"side_mm": 9.0, "beds": 3, "mode": "junctions", "unknowns": 87303, "pieces": 130062, "seconds_mesh": 1.47, "seconds_solve": 0.32, "peak_mb": 383, "solved": 1.0, "max_pressure_mmHg": 15.511320185008673}
+{"side_mm": 9.0, "beds": 3, "mode": "pieces", "unknowns": 716193, "pieces": 758952, "seconds_mesh": 1.43, "seconds_solve": 1.55, "peak_mb": 660, "solved": 1.0, "max_pressure_mmHg": 15.511320185008591}

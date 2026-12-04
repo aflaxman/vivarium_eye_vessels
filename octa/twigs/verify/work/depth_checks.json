@@ -1,0 +1,162 @@
+{
+ "lobules 6003": {
+  "as delivered": {
+   "drawn_length_mm": 65.39854212155015,
+   "centre_below_ipl_inl_share": 0.0,
+   "wall_within_6um_of_inl_opl_or_below_share": 0.0,
+   "wall_below_inl_opl_share": 0.0,
+   "wall_below_inl_opl_mm": 0.0,
+   "kept_15_centre_below_ipl_inl_mm": 0.0,
+   "artery_vein_crossings_all_drawn": 70,
+   "of_them_lumens_overlap_in_depth": 0
+  },
+  "T6@20": {
+   "drawn_length_mm": 66.39594771461644,
+   "centre_below_ipl_inl_share": 0.0,
+   "wall_within_6um_of_inl_opl_or_below_share": 0.0,
+   "wall_below_inl_opl_share": 0.0,
+   "wall_below_inl_opl_mm": 0.0,
+   "kept_15_centre_below_ipl_inl_mm": 0.0,
+   "artery_vein_crossings_all_drawn": 85,
+   "of_them_lumens_overlap_in_depth": 3
+  },
+  "T6+T3@20": {
+   "drawn_length_mm": 66.39594771461644,
+   "centre_below_ipl_inl_share": 0.08260767034344485,
+   "wall_within_6um_of_inl_opl_or_below_share": 0.008584587241855153,
+   "wall_below_inl_opl_share": 0.008411494807327986,
+   "wall_below_inl_opl_mm": 0.5584891694291166,
+   "kept_15_centre_below_ipl_inl_mm": 1.518381483408866,
+   "artery_vein_crossings_all_drawn": 85,
+   "of_them_lumens_overlap_in_depth": 3
+  }
+ },
+ "fitted 6002": {
+  "as delivered": {
+   "drawn_length_mm": 62.40347505573228,
+   "centre_below_ipl_inl_share": 0.0,
+   "wall_within_6um_of_inl_opl_or_below_share": 0.0,
+   "wall_below_inl_opl_share": 0.0,
+   "wall_below_inl_opl_mm": 0.0,
+   "kept_15_centre_below_ipl_inl_mm": 0.0,
+   "artery_vein_crossings_all_drawn": 68,
+   "of_them_lumens_overlap_in_depth": 0
+  },
+  "T6@20": {
+   "drawn_length_mm": 63.44482937742595,
+   "centre_below_ipl_inl_share": 0.0,
+   "wall_within_6um_of_inl_opl_or_below_share": 0.0,
+   "wall_below_inl_opl_share": 0.0,
+   "wall_below_inl_opl_mm": 0.0,
+   "kept_15_centre_below_ipl_inl_mm": 0.0,
+   "artery_vein_crossings_all_drawn": 71,
+   "of_them_lumens_overlap_in_depth": 2
+  },
+  "T6+T3@20": {
+   "drawn_length_mm": 63.44482937742595,
+   "centre_below_ipl_inl_share": 0.016171075920855954,
+   "wall_within_6um_of_inl_opl_or_below_share": 0.0,
+   "wall_below_inl_opl_share": 0.0,
+   "wall_below_inl_opl_mm": 0.0,
+   "kept_15_centre_below_ipl_inl_mm": 0.1637047532746563,
+   "artery_vein_crossings_all_drawn": 71,
+   "of_them_lumens_overlap_in_depth": 2
+  }
+ },
+ "sprouts 6001": {
+  "as delivered": {
+   "drawn_length_mm": 66.88735250660392,
+   "centre_below_ipl_inl_share": 0.0,
+   "wall_within_6um_of_inl_opl_or_below_share": 0.0,
+   "wall_below_inl_opl_share": 0.0,
+   "wall_below_inl_opl_mm": 0.0,
+   "kept_15_centre_below_ipl_inl_mm": 0.0,
+   "artery_vein_crossings_all_drawn": 72,
+   "of_them_lumens_overlap_in_depth": 0
+  },
+  "T6@20": {
+   "drawn_length_mm": 68.06758336007127,
+   "centre_below_ipl_inl_share": 0.0,
+   "wall_within_6um_of_inl_opl_or_below_share": 0.0,
+   "wall_below_inl_opl_share": 0.0,
+   "wall_below_inl_opl_mm": 0.0,
+   "kept_15_centre_below_ipl_inl_mm": 0.0,
+   "artery_vein_crossings_all_drawn": 84,
+   "of_them_lumens_overlap_in_depth": 3
+  },
+  "T6+T3@20": {
+   "drawn_length_mm": 68.06758336007127,
+   "centre_below_ipl_inl_share": 0.12976233872875778,
+   "wall_within_6um_of_inl_opl_or_below_share": 0.0,
+   "wall_below_inl_opl_share": 0.0,
+   "wall_below_inl_opl_mm": 0.0,
+   "kept_15_centre_below_ipl_inl_mm": 3.1935765889518417,
+   "artery_vein_crossings_all_drawn": 84,
+   "of_them_lumens_overlap_in_depth": 6
+  }
+ },
+ "lobules 6001": {
+  "as delivered": {
+   "drawn_length_mm": 66.88735250660392,
+   "centre_below_ipl_inl_share": 0.0,
+   "wall_within_6um_of_inl_opl_or_below_share": 0.0,
+   "wall_below_inl_opl_share": 0.0,
+   "wall_below_inl_opl_mm": 0.0,
+   "kept_15_centre_below_ipl_inl_mm": 0.0,
+   "artery_vein_crossings_all_drawn": 72,
+   "of_them_lumens_overlap_in_depth": 0
+  },
+  "T6@20": {
+   "drawn_length_mm": 68.06758336007127,
+   "centre_below_ipl_inl_share": 0.0,
+   "wall_within_6um_of_inl_opl_or_below_share": 0.0,
+   "wall_below_inl_opl_share": 0.0,
+   "wall_below_inl_opl_mm": 0.0,
+   "kept_15_centre_below_ipl_inl_mm": 0.0,
+   "artery_vein_crossings_all_drawn": 84,
+   "of_them_lumens_overlap_in_depth": 3
+  },
+  "T6+T3@20": {
+   "drawn_length_mm": 68.06758336007127,
+   "centre_below_ipl_inl_share": 0.11720295036942789,
+   "wall_within_6um_of_inl_opl_or_below_share": 0.0,
+   "wall_below_inl_opl_share": 0.0,
+   "wall_below_inl_opl_mm": 0.0,
+   "kept_15_centre_below_ipl_inl_mm": 2.860199410822602,
+   "artery_vein_crossings_all_drawn": 84,
+   "of_them_lumens_overlap_in_depth": 6
+  }
+ },
+ "fitted 6001": {
+  "as delivered": {
+   "drawn_length_mm": 66.88735250660392,
+   "centre_below_ipl_inl_share": 0.0,
+   "wall_within_6um_of_inl_opl_or_below_share": 0.0,
+   "wall_below_inl_opl_share": 0.0,
+   "wall_below_inl_opl_mm": 0.0,
+   "kept_15_centre_below_ipl_inl_mm": 0.0,
+   "artery_vein_crossings_all_drawn": 72,
+   "of_them_lumens_overlap_in_depth": 0
+  },
+  "T6@20": {
+   "drawn_length_mm": 68.06758336007127,
+   "centre_below_ipl_inl_share": 0.0,
+   "wall_within_6um_of_inl_opl_or_below_share": 0.0,
+   "wall_below_inl_opl_share": 0.0,
+   "wall_below_inl_opl_mm": 0.0,
+   "kept_15_centre_below_ipl_inl_mm": 0.0,
+   "artery_vein_crossings_all_drawn": 84,
+   "of_them_lumens_overlap_in_depth": 3
+  },
+  "T6+T3@20": {
+   "drawn_length_mm": 68.06758336007127,
+   "centre_below_ipl_inl_share": 0.0024378892705168007,
+   "wall_within_6um_of_inl_opl_or_below_share": 0.0,
+   "wall_below_inl_opl_share": 0.0,
+   "wall_below_inl_opl_mm": 0.0,
+   "kept_15_centre_below_ipl_inl_mm": 0.057182318136336265,
+   "artery_vein_crossings_all_drawn": 84,
+   "of_them_lumens_overlap_in_depth": 3
+  }
+ }
+}

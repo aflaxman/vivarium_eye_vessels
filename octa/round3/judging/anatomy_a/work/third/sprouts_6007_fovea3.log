@@ -1,0 +1,4 @@
+{"round2_same_bed_at_one_depth": 29, "this_module": 29, "agree": true, "round2_same_bed_cross_en_face_per_mm2": 15.444444444444445, "this_module_per_mm2": 15.444444444444445}
+superficial en face per mm2 0.89 at one depth 4 gap um {'least': -7.755928178216117, '1 %': -7.595453075725102, '5 %': -6.9535526657610385, 'median': 1.711895229099322} in space {'least': -7.832319899741853, '1 %': -7.679744934928711, '5 %': -7.069445075676144, 'median': -3.3717129205700225}
+intermediate en face per mm2 0.0 at one depth 0 gap um None in space None
+deep en face per mm2 0.0 at one depth 0 gap um None in space None

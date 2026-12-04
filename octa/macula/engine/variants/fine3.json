@@ -1,0 +1,9 @@
+{
+ "name": "fine3",
+ "note": "fine law while the eye develops: capillary-level channels round the fovea conduct 4 times worse (gain 3, half gone at 0.25 mm2)",
+ "plexus": {
+  "fine_gain": 3.0,
+  "fine_during": 1
+ },
+ "geometry": {}
+}

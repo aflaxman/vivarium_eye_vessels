@@ -1,0 +1,392 @@
+[
+ {
+  "check": "two ways 3 : 1: median (mm)",
+  "got": 0.3,
+  "want": 0.3,
+  "pass": true
+ },
+ {
+  "check": "two ways 3 : 1: mean (mm)",
+  "got": 0.39913999999999994,
+  "want": 0.4,
+  "pass": true
+ },
+ {
+  "check": "two ways 3 : 1: mean by the identity (mm)",
+  "got": 0.4,
+  "want": 0.4,
+  "pass": true
+ },
+ {
+  "check": "two ways 3 : 1: 95th percentile (mm)",
+  "got": 0.7,
+  "want": 0.7,
+  "pass": true
+ },
+ {
+  "check": "two ways 3 : 1: longest (mm)",
+  "got": 0.7,
+  "want": 0.7,
+  "pass": true
+ },
+ {
+  "check": "two ways 3 : 1: no way lost",
+  "got": 0,
+  "want": 0,
+  "pass": true
+ },
+ {
+  "check": "pieces stored against the flow: median (mm)",
+  "got": 0.3,
+  "want": 0.3,
+  "pass": true
+ },
+ {
+  "check": "pieces stored against the flow: longest (mm)",
+  "got": 0.7,
+  "want": 0.7,
+  "pass": true
+ },
+ {
+  "check": "a way with a trillionth of the blood does not count as the longest (mm)",
+  "got": 0.7,
+  "want": 0.7,
+  "pass": true
+ },
+ {
+  "check": "a way that splits twice: mean (mm)",
+  "got": 0.425,
+  "want": 0.425,
+  "pass": true
+ },
+ {
+  "check": "a way that splits twice: mean by the identity (mm)",
+  "got": 0.42500000000000004,
+  "want": 0.425,
+  "pass": true
+ },
+ {
+  "check": "a way that splits twice: median (mm)",
+  "got": 0.2,
+  "want": 0.2,
+  "pass": true
+ },
+ {
+  "check": "a way that splits twice: 95th percentile (mm)",
+  "got": 0.9000000000000001,
+  "want": 0.9,
+  "pass": true
+ },
+ {
+  "check": "a way that splits twice: longest (mm)",
+  "got": 0.9,
+  "want": 0.9,
+  "pass": true
+ },
+ {
+  "check": "a node that keeps half: mean (mm)",
+  "got": 0.50045,
+  "want": 0.5,
+  "pass": true
+ },
+ {
+  "check": "a node that keeps half: mean by the identity (mm)",
+  "got": 0.5,
+  "want": 0.5,
+  "pass": true
+ },
+ {
+  "check": "a node that keeps half: longest (mm)",
+  "got": 0.8,
+  "want": 0.8,
+  "pass": true
+ },
+ {
+  "check": "the judge's table, sprouts: F3 speed of red cells there (mm/s): median",
+  "got": 0.51931,
+  "want": 0.52,
+  "pass": true
+ },
+ {
+  "check": "the judge's table, sprouts: F3 speed of red cells there (mm/s): mean",
+  "got": 0.82253,
+  "want": 0.823,
+  "pass": true
+ },
+ {
+  "check": "the judge's table, sprouts: F3 flow per capillary within 0.75 mm of the fovea (pL/s, mean per vessel)",
+  "got": 15.185,
+  "want": 15.2,
+  "pass": true
+ },
+ {
+  "check": "the judge's table, sprouts: speed of red cells in the ring, three beds (mm/s): median",
+  "got": 0.59374,
+  "want": 0.59,
+  "pass": true
+ },
+ {
+  "check": "the judge's table, sprouts: speed of red cells in the ring, three beds (mm/s): mean",
+  "got": 0.93931,
+  "want": 0.939,
+  "pass": true
+ },
+ {
+  "check": "the judge's table, sprouts: F4 SD over mean of capillary speed per vessel, superficial bed",
+  "got": 1.2915,
+  "want": 1.3,
+  "pass": true
+ },
+ {
+  "check": "the judge's table, sprouts: F4 SD over mean of capillary speed per vessel, intermediate bed",
+  "got": 1.0544,
+  "want": 1.1,
+  "pass": true
+ },
+ {
+  "check": "the judge's table, sprouts: F4 SD over mean of capillary speed per vessel, deep bed",
+  "got": 0.89885,
+  "want": 0.9,
+  "pass": true
+ },
+ {
+  "check": "the judge's table, sprouts: F5 share of the capillary length below a tenth of the mean speed, superficial bed",
+  "got": 0.12573,
+  "want": 0.13,
+  "pass": true
+ },
+ {
+  "check": "the judge's table, sprouts: F5 share of the capillary length below a tenth of the mean speed, intermediate bed",
+  "got": 0.088236,
+  "want": 0.088,
+  "pass": true
+ },
+ {
+  "check": "the judge's table, sprouts: F5 share of the capillary length below a tenth of the mean speed, deep bed",
+  "got": 0.093955,
+  "want": 0.094,
+  "pass": true
+ },
+ {
+  "check": "the judge's table, sprouts: F6 speed in the deep bed over that in the two beds above",
+  "got": 0.64395,
+  "want": 0.64,
+  "pass": true
+ },
+ {
+  "check": "the judge's table, sprouts: F7 pressure the solve needs at the arterial roots (mmHg, weighted by inflow): mean",
+  "got": 58.432,
+  "want": 58.4,
+  "pass": true
+ },
+ {
+  "check": "the judge's table, sprouts: F7 the same: highest",
+  "got": 205.55,
+  "want": 206.0,
+  "pass": true
+ },
+ {
+  "check": "the judge's table, sprouts: F7 pressure the arterial tree has there (mmHg, weighted by inflow): mean",
+  "got": 46.035,
+  "want": 46.0,
+  "pass": true
+ },
+ {
+  "check": "the judge's table, sprouts: F7 share of arterial roots whose tree pressure lies below the solved one",
+  "got": 0.62768,
+  "want": 0.63,
+  "pass": true
+ },
+ {
+  "check": "the judge's table, sprouts: F8 share of venous roots that give blood to the beds",
+  "got": 0.054146,
+  "want": 0.054,
+  "pass": true
+ },
+ {
+  "check": "the judge's table, sprouts: arterial roots per mm2 of what is saved",
+  "got": 35.873,
+  "want": 35.9,
+  "pass": true
+ },
+ {
+  "check": "the judge's table, sprouts: venous roots per mm2 of what is saved",
+  "got": 40.928,
+  "want": 40.9,
+  "pass": true
+ },
+ {
+  "check": "solved again from the harness: F3 flow per capillary within 0.75 mm of the fovea (pL/s, mean per vessel)",
+  "got": 15.185,
+  "want": 15.185,
+  "pass": true
+ },
+ {
+  "check": "solved again from the harness: F3 speed of red cells there (mm/s): mean",
+  "got": 0.82253,
+  "want": 0.82253,
+  "pass": true
+ },
+ {
+  "check": "solved again from the harness: F3 speed of red cells there (mm/s): median",
+  "got": 0.51931,
+  "want": 0.51931,
+  "pass": true
+ },
+ {
+  "check": "solved again from the harness: speed of red cells in the ring, three beds (mm/s): mean",
+  "got": 0.93931,
+  "want": 0.93931,
+  "pass": true
+ },
+ {
+  "check": "solved again from the harness: speed of red cells in the ring, three beds (mm/s): median",
+  "got": 0.59374,
+  "want": 0.59374,
+  "pass": true
+ },
+ {
+  "check": "solved again from the harness: F6 speed in the deep bed over that in the two beds above",
+  "got": 0.64395,
+  "want": 0.64395,
+  "pass": true
+ },
+ {
+  "check": "solved again from the harness: F7 pressure the solve needs at the arterial roots (mmHg, weighted by inflow): mean",
+  "got": 58.432,
+  "want": 58.432,
+  "pass": true
+ },
+ {
+  "check": "solved again from the harness: F7 the same: highest",
+  "got": 205.55,
+  "want": 205.55,
+  "pass": true
+ },
+ {
+  "check": "solved again from the harness: F7 pressure the arterial tree has there (mmHg, weighted by inflow): mean",
+  "got": 46.035,
+  "want": 46.035,
+  "pass": true
+ },
+ {
+  "check": "solved again from the harness: F7 share of arterial roots whose tree pressure lies below the solved one",
+  "got": 0.62768,
+  "want": 0.62768,
+  "pass": true
+ },
+ {
+  "check": "solved again from the harness: F7 pressure from an arterial root to the nearest venous root, as solved (mmHg, weighted by inflow): mean",
+  "got": 30.211,
+  "want": 30.211,
+  "pass": true
+ },
+ {
+  "check": "solved again from the harness: F7 what the trees leave there (mmHg, weighted by inflow): mean",
+  "got": 17.814,
+  "want": 17.814,
+  "pass": true
+ },
+ {
+  "check": "solved again from the harness: F8 share of venous roots that give blood to the beds",
+  "got": 0.054146,
+  "want": 0.054146,
+  "pass": true
+ },
+ {
+  "check": "solved again from the harness: share of the length that is not drawn without a pressure (field proper)",
+  "got": 0.0,
+  "want": 0.0,
+  "pass": true
+ },
+ {
+  "check": "solved again from the harness: largest imbalance at a free node over its throughput",
+  "got": 2.3995e-09,
+  "want": 2.3995e-09,
+  "pass": true
+ },
+ {
+  "check": "solved again from the harness: arterial roots per mm2 of what is saved",
+  "got": 35.873,
+  "want": 35.873,
+  "pass": true
+ },
+ {
+  "check": "solved again from the harness: venous roots per mm2 of what is saved",
+  "got": 40.928,
+  "want": 40.928,
+  "pass": true
+ },
+ {
+  "check": "solved again from the harness: blood flow of the eye (uL/min)",
+  "got": 47.462,
+  "want": 47.462,
+  "pass": true
+ },
+ {
+  "check": "solved again from the harness: F4 SD over mean of capillary speed per vessel, superficial bed",
+  "got": 1.2915,
+  "want": 1.2915,
+  "pass": true
+ },
+ {
+  "check": "solved again from the harness: F5 share of the capillary length below a tenth of the mean speed, superficial bed",
+  "got": 0.12573,
+  "want": 0.12573,
+  "pass": true
+ },
+ {
+  "check": "solved again from the harness: F4 SD over mean of capillary speed per vessel, intermediate bed",
+  "got": 1.0544,
+  "want": 1.0544,
+  "pass": true
+ },
+ {
+  "check": "solved again from the harness: F5 share of the capillary length below a tenth of the mean speed, intermediate bed",
+  "got": 0.088236,
+  "want": 0.088236,
+  "pass": true
+ },
+ {
+  "check": "solved again from the harness: F4 SD over mean of capillary speed per vessel, deep bed",
+  "got": 0.89885,
+  "want": 0.89885,
+  "pass": true
+ },
+ {
+  "check": "solved again from the harness: F5 share of the capillary length below a tenth of the mean speed, deep bed",
+  "got": 0.093955,
+  "want": 0.093955,
+  "pass": true
+ },
+ {
+  "check": "ways down the flow of sprouts 6001: the mean of the followed ways is the mean by the identity (ratio)",
+  "got": 0.9982893354623589,
+  "want": 1.0,
+  "pass": true
+ },
+ {
+  "check": "ways down the flow: none lost",
+  "got": 0,
+  "want": 0,
+  "pass": true
+ },
+ {
+  "check": "ways down the flow: no ring of flow",
+  "got": 0,
+  "want": 0,
+  "pass": true
+ },
+ {
+  "check": "ways down the flow: the longest way is at least the longest followed",
+  "got": true,
+  "want": true,
+  "pass": true
+ },
+ {
+  "check": "ways down the flow: the same numbers when asked again",
+  "got": true,
+  "want": true,
+  "pass": true
+ }
+]

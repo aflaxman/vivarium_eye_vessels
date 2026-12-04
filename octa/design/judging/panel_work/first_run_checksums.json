@@ -1,0 +1,30 @@
+{
+ "mesh2001__triton_3mm": {
+  "deep_bed_alone.png": "a03c423f8376abe069bf4bc2e6f02612",
+  "deep_complex.png": "57017bf220c0320c5616da157132d02c",
+  "deep_complex_no_removal.png": "d19e28746cdac5bb17f7b05ebc20717b",
+  "superficial.png": "318ed2144368b122885af0846ae28bda",
+  "superficial_with_intermediate.png": "46879d6a4cdc35ba4cc872907975d2a3"
+ },
+ "mesh57__triton_3mm": {
+  "deep_bed_alone.png": "47c2799c958e7fded3821db326f0041e",
+  "deep_complex.png": "ad1ba23584ba537aad73bad4e387b46e",
+  "deep_complex_no_removal.png": "915e2e6e50cefff59875646397a36801",
+  "superficial.png": "9131b6188767b52fb9cf48a0157e64d6",
+  "superficial_with_intermediate.png": "d03181a583d5c32a4d198eca5024c80e"
+ },
+ "standin2001__triton_3mm": {
+  "deep_bed_alone.png": "afe71bd329ad958188a4b86e090a5472",
+  "deep_complex.png": "fd40e10886e32b8ed4a2aa5dc6f69839",
+  "deep_complex_no_removal.png": "8593a630d8a61068408b5b45fb8827b2",
+  "superficial.png": "97f61367859349a203c7d2a975290675",
+  "superficial_with_intermediate.png": "d22177214caa729728acd12315413a4c"
+ },
+ "standin2003__triton_3mm": {
+  "deep_bed_alone.png": "a15738e4ebea3cc8528f16f357e13242",
+  "deep_complex.png": "6d1b261b3c2aa25baaf89479a024270b",
+  "deep_complex_no_removal.png": "38ad785d78f26d87b343555d2f1b3824",
+  "superficial.png": "8b352b85f6f4b8707757d670d08f3e10",
+  "superficial_with_intermediate.png": "a022a0cbbf962c2c4d610c5b113525f8"
+ }
+}

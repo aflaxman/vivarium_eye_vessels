@@ -1,0 +1,589 @@
+{
+ "6001": {
+  "traits": {
+   "density_x_bed": 1.174,
+   "nfl_scale": 1.105
+  },
+  "rule": {
+   "field 3 mm": {
+    "mm_per_mm2": 9.56,
+    "nfl_um": 25.2,
+    "present": 0.79
+   },
+   "ring": {
+    "mm_per_mm2": 7.55,
+    "nfl_um": 23.6,
+    "present": 0.8
+   },
+   "ring nasal": {
+    "mm_per_mm2": 9.31,
+    "nfl_um": 25.3,
+    "present": 0.82
+   },
+   "ring temporal": {
+    "mm_per_mm2": 3.21,
+    "nfl_um": 19.1,
+    "present": 0.68
+   },
+   "ring superior": {
+    "mm_per_mm2": 7.97,
+    "nfl_um": 24.0,
+    "present": 0.83
+   },
+   "ring inferior": {
+    "mm_per_mm2": 9.72,
+    "nfl_um": 26.0,
+    "present": 0.87
+   },
+   "window (2, 0)": {
+    "mm_per_mm2": 26.13,
+    "nfl_um": 51.6,
+    "present": 1.0
+   }
+  }
+ },
+ "6002": {
+  "traits": {
+   "density_x_bed": 1.17,
+   "nfl_scale": 1.221
+  },
+  "rule": {
+   "field 3 mm": {
+    "mm_per_mm2": 7.87,
+    "nfl_um": 22.7,
+    "present": 0.71
+   },
+   "ring": {
+    "mm_per_mm2": 5.35,
+    "nfl_um": 20.7,
+    "present": 0.67
+   },
+   "ring nasal": {
+    "mm_per_mm2": 7.35,
+    "nfl_um": 22.8,
+    "present": 0.72
+   },
+   "ring temporal": {
+    "mm_per_mm2": 2.86,
+    "nfl_um": 18.0,
+    "present": 0.58
+   },
+   "ring superior": {
+    "mm_per_mm2": 6.82,
+    "nfl_um": 22.4,
+    "present": 0.73
+   },
+   "ring inferior": {
+    "mm_per_mm2": 4.35,
+    "nfl_um": 19.6,
+    "present": 0.64
+   },
+   "window (2, 0)": {
+    "mm_per_mm2": 25.68,
+    "nfl_um": 50.6,
+    "present": 1.0
+   }
+  }
+ },
+ "6003": {
+  "traits": {
+   "density_x_bed": 1.129,
+   "nfl_scale": 0.998
+  },
+  "rule": {
+   "field 3 mm": {
+    "mm_per_mm2": 6.31,
+    "nfl_um": 21.6,
+    "present": 0.72
+   },
+   "ring": {
+    "mm_per_mm2": 4.35,
+    "nfl_um": 20.2,
+    "present": 0.67
+   },
+   "ring nasal": {
+    "mm_per_mm2": 6.35,
+    "nfl_um": 22.4,
+    "present": 0.76
+   },
+   "ring temporal": {
+    "mm_per_mm2": 1.41,
+    "nfl_um": 17.6,
+    "present": 0.57
+   },
+   "ring superior": {
+    "mm_per_mm2": 4.55,
+    "nfl_um": 20.2,
+    "present": 0.67
+   },
+   "ring inferior": {
+    "mm_per_mm2": 5.09,
+    "nfl_um": 20.8,
+    "present": 0.69
+   },
+   "window (2, 0)": {
+    "mm_per_mm2": 22.41,
+    "nfl_um": 44.9,
+    "present": 1.0
+   }
+  }
+ },
+ "6004": {
+  "traits": {
+   "density_x_bed": 0.989,
+   "nfl_scale": 0.975
+  },
+  "rule": {
+   "field 3 mm": {
+    "mm_per_mm2": 4.24,
+    "nfl_um": 20.0,
+    "present": 0.55
+   },
+   "ring": {
+    "mm_per_mm2": 2.79,
+    "nfl_um": 18.6,
+    "present": 0.49
+   },
+   "ring nasal": {
+    "mm_per_mm2": 5.33,
+    "nfl_um": 22.0,
+    "present": 0.75
+   },
+   "ring temporal": {
+    "mm_per_mm2": 0.02,
+    "nfl_um": 14.2,
+    "present": 0.03
+   },
+   "ring superior": {
+    "mm_per_mm2": 3.29,
+    "nfl_um": 19.6,
+    "present": 0.64
+   },
+   "ring inferior": {
+    "mm_per_mm2": 2.52,
+    "nfl_um": 18.6,
+    "present": 0.54
+   },
+   "window (2, 0)": {
+    "mm_per_mm2": 15.32,
+    "nfl_um": 35.5,
+    "present": 1.0
+   }
+  }
+ },
+ "6005": {
+  "traits": {
+   "density_x_bed": 1.027,
+   "nfl_scale": 1.059
+  },
+  "rule": {
+   "field 3 mm": {
+    "mm_per_mm2": 7.85,
+    "nfl_um": 24.7,
+    "present": 0.79
+   },
+   "ring": {
+    "mm_per_mm2": 6.15,
+    "nfl_um": 23.2,
+    "present": 0.79
+   },
+   "ring nasal": {
+    "mm_per_mm2": 8.27,
+    "nfl_um": 25.6,
+    "present": 0.85
+   },
+   "ring temporal": {
+    "mm_per_mm2": 2.23,
+    "nfl_um": 18.7,
+    "present": 0.67
+   },
+   "ring superior": {
+    "mm_per_mm2": 6.88,
+    "nfl_um": 23.9,
+    "present": 0.83
+   },
+   "ring inferior": {
+    "mm_per_mm2": 7.22,
+    "nfl_um": 24.4,
+    "present": 0.82
+   },
+   "window (2, 0)": {
+    "mm_per_mm2": 21.65,
+    "nfl_um": 47.9,
+    "present": 1.0
+   }
+  }
+ },
+ "6006": {
+  "traits": {
+   "density_x_bed": 0.87,
+   "nfl_scale": 1.051
+  },
+  "rule": {
+   "field 3 mm": {
+    "mm_per_mm2": 6.85,
+    "nfl_um": 25.0,
+    "present": 0.77
+   },
+   "ring": {
+    "mm_per_mm2": 5.33,
+    "nfl_um": 23.3,
+    "present": 0.77
+   },
+   "ring nasal": {
+    "mm_per_mm2": 7.11,
+    "nfl_um": 25.7,
+    "present": 0.83
+   },
+   "ring temporal": {
+    "mm_per_mm2": 1.54,
+    "nfl_um": 17.9,
+    "present": 0.59
+   },
+   "ring superior": {
+    "mm_per_mm2": 6.47,
+    "nfl_um": 24.8,
+    "present": 0.83
+   },
+   "ring inferior": {
+    "mm_per_mm2": 6.2,
+    "nfl_um": 24.6,
+    "present": 0.83
+   },
+   "window (2, 0)": {
+    "mm_per_mm2": 18.53,
+    "nfl_um": 48.5,
+    "present": 1.0
+   }
+  }
+ },
+ "6007": {
+  "traits": {
+   "density_x_bed": 0.866,
+   "nfl_scale": 1.095
+  },
+  "rule": {
+   "field 3 mm": {
+    "mm_per_mm2": 6.51,
+    "nfl_um": 24.7,
+    "present": 0.78
+   },
+   "ring": {
+    "mm_per_mm2": 5.16,
+    "nfl_um": 23.2,
+    "present": 0.78
+   },
+   "ring nasal": {
+    "mm_per_mm2": 7.3,
+    "nfl_um": 26.1,
+    "present": 0.86
+   },
+   "ring temporal": {
+    "mm_per_mm2": 1.36,
+    "nfl_um": 18.1,
+    "present": 0.62
+   },
+   "ring superior": {
+    "mm_per_mm2": 6.1,
+    "nfl_um": 24.4,
+    "present": 0.82
+   },
+   "ring inferior": {
+    "mm_per_mm2": 5.89,
+    "nfl_um": 24.2,
+    "present": 0.83
+   },
+   "window (2, 0)": {
+    "mm_per_mm2": 17.06,
+    "nfl_um": 44.2,
+    "present": 1.0
+   }
+  }
+ },
+ "6008": {
+  "traits": {
+   "density_x_bed": 1.09,
+   "nfl_scale": 0.944
+  },
+  "rule": {
+   "field 3 mm": {
+    "mm_per_mm2": 4.33,
+    "nfl_um": 19.3,
+    "present": 0.59
+   },
+   "ring": {
+    "mm_per_mm2": 2.64,
+    "nfl_um": 17.9,
+    "present": 0.49
+   },
+   "ring nasal": {
+    "mm_per_mm2": 3.9,
+    "nfl_um": 19.5,
+    "present": 0.64
+   },
+   "ring temporal": {
+    "mm_per_mm2": 0.13,
+    "nfl_um": 14.7,
+    "present": 0.12
+   },
+   "ring superior": {
+    "mm_per_mm2": 3.92,
+    "nfl_um": 19.5,
+    "present": 0.62
+   },
+   "ring inferior": {
+    "mm_per_mm2": 2.59,
+    "nfl_um": 18.1,
+    "present": 0.57
+   },
+   "window (2, 0)": {
+    "mm_per_mm2": 18.05,
+    "nfl_um": 37.7,
+    "present": 1.0
+   }
+  }
+ },
+ "mean_of_eight": {
+  "field 3 mm": 6.6899999999999995,
+  "ring": 4.915,
+  "ring nasal": 6.865,
+  "ring temporal": 1.595,
+  "ring superior": 5.75,
+  "ring inferior": 5.4475,
+  "window (2, 0)": 20.603749999999998
+ },
+ "sd_of_eight": {
+  "field 3 mm": 1.802751864709696,
+  "ring": 1.6431850604411977,
+  "ring nasal": 1.683923988783342,
+  "ring temporal": 1.1545561917897282,
+  "ring superior": 1.6401916264353293,
+  "ring inferior": 2.397199258658797,
+  "window (2, 0)": 3.999342579903423
+ },
+ "eye_6001_with_other_traits": {
+  "6001 as it is": {
+   "field 3 mm": {
+    "mm_per_mm2": 9.56,
+    "nfl_um": 25.2,
+    "present": 0.79
+   },
+   "ring": {
+    "mm_per_mm2": 7.55,
+    "nfl_um": 23.6,
+    "present": 0.8
+   },
+   "ring nasal": {
+    "mm_per_mm2": 9.31,
+    "nfl_um": 25.3,
+    "present": 0.82
+   },
+   "ring temporal": {
+    "mm_per_mm2": 3.21,
+    "nfl_um": 19.1,
+    "present": 0.68
+   },
+   "ring superior": {
+    "mm_per_mm2": 7.97,
+    "nfl_um": 24.0,
+    "present": 0.83
+   },
+   "ring inferior": {
+    "mm_per_mm2": 9.72,
+    "nfl_um": 26.0,
+    "present": 0.87
+   },
+   "window (2, 0)": {
+    "mm_per_mm2": 26.13,
+    "nfl_um": 51.6,
+    "present": 1.0
+   }
+  },
+  "6001, nfl_scale 1": {
+   "field 3 mm": {
+    "mm_per_mm2": 7.54,
+    "nfl_um": 22.8,
+    "present": 0.74
+   },
+   "ring": {
+    "mm_per_mm2": 5.52,
+    "nfl_um": 21.4,
+    "present": 0.72
+   },
+   "ring nasal": {
+    "mm_per_mm2": 7.21,
+    "nfl_um": 22.9,
+    "present": 0.76
+   },
+   "ring temporal": {
+    "mm_per_mm2": 1.56,
+    "nfl_um": 17.3,
+    "present": 0.54
+   },
+   "ring superior": {
+    "mm_per_mm2": 5.82,
+    "nfl_um": 21.7,
+    "present": 0.76
+   },
+   "ring inferior": {
+    "mm_per_mm2": 7.48,
+    "nfl_um": 23.5,
+    "present": 0.81
+   },
+   "window (2, 0)": {
+    "mm_per_mm2": 24.17,
+    "nfl_um": 46.7,
+    "present": 1.0
+   }
+  },
+  "6001, density 1": {
+   "field 3 mm": {
+    "mm_per_mm2": 8.14,
+    "nfl_um": 25.2,
+    "present": 0.79
+   },
+   "ring": {
+    "mm_per_mm2": 6.43,
+    "nfl_um": 23.6,
+    "present": 0.8
+   },
+   "ring nasal": {
+    "mm_per_mm2": 7.93,
+    "nfl_um": 25.3,
+    "present": 0.82
+   },
+   "ring temporal": {
+    "mm_per_mm2": 2.73,
+    "nfl_um": 19.1,
+    "present": 0.68
+   },
+   "ring superior": {
+    "mm_per_mm2": 6.78,
+    "nfl_um": 24.0,
+    "present": 0.83
+   },
+   "ring inferior": {
+    "mm_per_mm2": 8.27,
+    "nfl_um": 26.0,
+    "present": 0.87
+   },
+   "window (2, 0)": {
+    "mm_per_mm2": 22.25,
+    "nfl_um": 51.6,
+    "present": 1.0
+   }
+  },
+  "6001, nfl_scale 1 and density 1": {
+   "field 3 mm": {
+    "mm_per_mm2": 6.42,
+    "nfl_um": 22.8,
+    "present": 0.74
+   },
+   "ring": {
+    "mm_per_mm2": 4.7,
+    "nfl_um": 21.4,
+    "present": 0.72
+   },
+   "ring nasal": {
+    "mm_per_mm2": 6.14,
+    "nfl_um": 22.9,
+    "present": 0.76
+   },
+   "ring temporal": {
+    "mm_per_mm2": 1.33,
+    "nfl_um": 17.3,
+    "present": 0.54
+   },
+   "ring superior": {
+    "mm_per_mm2": 4.96,
+    "nfl_um": 21.7,
+    "present": 0.76
+   },
+   "ring inferior": {
+    "mm_per_mm2": 6.37,
+    "nfl_um": 23.5,
+    "present": 0.81
+   },
+   "window (2, 0)": {
+    "mm_per_mm2": 20.58,
+    "nfl_um": 46.7,
+    "present": 1.0
+   }
+  },
+  "6001, nfl_scale 0.9": {
+   "field 3 mm": {
+    "mm_per_mm2": 5.55,
+    "nfl_um": 20.5,
+    "present": 0.66
+   },
+   "ring": {
+    "mm_per_mm2": 3.66,
+    "nfl_um": 19.2,
+    "present": 0.58
+   },
+   "ring nasal": {
+    "mm_per_mm2": 5.16,
+    "nfl_um": 20.6,
+    "present": 0.68
+   },
+   "ring temporal": {
+    "mm_per_mm2": 0.39,
+    "nfl_um": 15.6,
+    "present": 0.26
+   },
+   "ring superior": {
+    "mm_per_mm2": 3.78,
+    "nfl_um": 19.5,
+    "present": 0.66
+   },
+   "ring inferior": {
+    "mm_per_mm2": 5.3,
+    "nfl_um": 21.2,
+    "present": 0.72
+   },
+   "window (2, 0)": {
+    "mm_per_mm2": 21.9,
+    "nfl_um": 42.1,
+    "present": 1.0
+   }
+  }
+ },
+ "mean_of_eight_with_another_number": {
+  "threshold 17.9 -> 20 um": {
+   "field 3 mm": 5.3774999999999995,
+   "ring": 3.5875,
+   "ring nasal": 5.39625,
+   "ring temporal": 0.615,
+   "ring superior": 4.29375,
+   "ring inferior": 4.039999999999999,
+   "window (2, 0)": 19.637500000000003
+  },
+  "threshold 17.9 -> 16 um": {
+   "field 3 mm": 7.950000000000001,
+   "ring": 6.26875,
+   "ring nasal": 8.2525,
+   "ring temporal": 2.8062500000000004,
+   "ring superior": 7.163749999999999,
+   "ring inferior": 6.8462499999999995,
+   "window (2, 0)": 21.41
+  },
+  "rise 24 -> 30 um": {
+   "field 3 mm": 5.625,
+   "ring": 4.08,
+   "ring nasal": 5.7225,
+   "ring temporal": 1.295,
+   "ring superior": 4.77375,
+   "ring inferior": 4.5287500000000005,
+   "window (2, 0)": 18.169999999999998
+  },
+  "rise 24 -> 18 um": {
+   "field 3 mm": 8.24375,
+   "ring": 6.1725,
+   "ring nasal": 8.5625,
+   "ring temporal": 2.0725000000000002,
+   "ring superior": 7.22625,
+   "ring inferior": 6.83125,
+   "window (2, 0)": 23.621250000000003
+  }
+ }
+}

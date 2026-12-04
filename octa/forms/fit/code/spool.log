@@ -1,0 +1,71 @@
+21:53:10 start fit_device.py angiovue_3mm target=A sets=giarratano:hand_w fixed=depth:8,smooth:0.15,pairs:1 boot=100 tag=regions_A_cvB
+21:53:18 end 0 fit_device.py angiovue_3mm target=A sets=giarratano:hand_w fixed=depth:8,smooth:0.15,pairs:1 boot=100 tag=regions_A_cvB
+21:53:18 start fit_device.py angiovue_3mm target=B sets=giarratano:hand_w fixed=depth:13,smooth:0.25,pairs:1 boot=100 tag=regions_B_cvB
+21:53:24 end 0 fit_device.py angiovue_3mm target=B sets=giarratano:hand_w fixed=depth:13,smooth:0.25,pairs:1 boot=100 tag=regions_B_cvB
+21:53:24 start run_design.py rose1 self_w n=10 m=8 mln=5
+22:09:52 end 0 run_design.py rose1 self_w n=10 m=8 mln=5
+22:09:52 start real_stats.py rose1
+22:10:41 end 0 real_stats.py rose1
+22:10:41 start fit_device.py angiovue_3mm target=A boot=40 tag=A_first
+22:11:02 end 0 fit_device.py angiovue_3mm target=A boot=40 tag=A_first
+22:11:02 start run_design.py giarratano hand_w n=21 m=12 mln=8 batch=1 truths=0
+22:15:22 end 0 run_design.py giarratano hand_w n=21 m=12 mln=8 batch=1 truths=0
+22:15:22 start fit_device.py angiovue_3mm target=A boot=150
+22:17:00 end 0 fit_device.py angiovue_3mm target=A boot=150
+22:17:00 start fit_device.py angiovue_3mm target=B boot=150
+22:18:28 end 0 fit_device.py angiovue_3mm target=B boot=150
+22:18:28 start fit_device.py angiovue_3mm target=real boot=200
+22:20:11 end 0 fit_device.py angiovue_3mm target=real boot=200
+22:20:11 start fit_device.py angiovue_3mm target=A boot=150 fixed=lmax:8,twide:1 tag=A_l8
+22:21:12 end 0 fit_device.py angiovue_3mm target=A boot=150 fixed=lmax:8,twide:1 tag=A_l8
+22:21:12 start fit_device.py angiovue_3mm target=B boot=150 fixed=lmax:8,twide:1 tag=B_l8
+22:22:40 end 0 fit_device.py angiovue_3mm target=B boot=150 fixed=lmax:8,twide:1 tag=B_l8
+22:22:40 start fit_device.py angiovue_3mm target=real boot=200 fixed=lmax:8,twide:1 tag=real_l8
+22:23:59 end 0 fit_device.py angiovue_3mm target=real boot=200 fixed=lmax:8,twide:1 tag=real_l8
+22:23:59 start tables.py angiovue_3mm tags=real,real_l8,A,A_l8,B,B_l8
+22:24:01 end 0 tables.py angiovue_3mm tags=real,real_l8,A,A_l8,B,B_l8
+22:24:01 start make_check_forms.py angiovue_3mm extra=fit8:real_l8
+22:24:03 end 0 make_check_forms.py angiovue_3mm extra=fit8:real_l8
+22:24:03 start run_check.py giarratano hand_w part=check labels=all seeds=3 truth_seeds=11,12
+22:26:40 end 0 run_check.py giarratano hand_w part=check labels=all seeds=3 truth_seeds=11,12
+22:26:40 start choose.py giarratano hand_w target=real
+22:26:41 end 0 choose.py giarratano hand_w target=real
+22:26:41 start choose.py giarratano hand_w target=A
+22:26:43 end 0 choose.py giarratano hand_w target=A
+22:26:43 start choose.py giarratano hand_w target=B
+22:26:45 end 0 choose.py giarratano hand_w target=B
+22:26:45 start beam_probe.py giarratano hand_w fit:W-D17 seeds=2 beams=8.6,12,16
+22:28:39 end 0 beam_probe.py giarratano hand_w fit:W-D17 seeds=2 beams=8.6,12,16
+22:28:39 start run_design.py octagon self_w n=10 m=8 mln=5
+22:40:05 end 0 run_design.py octagon self_w n=10 m=8 mln=5
+22:40:05 start real_stats.py octagon
+22:41:27 end 0 real_stats.py octagon
+22:41:28 start fit_device.py angiovue_3mm target=real boot=200 fixed=lmax:8,twide:1,smooth:0 drop=wide_edge_um tag=real_noedge
+22:42:07 end 0 fit_device.py angiovue_3mm target=real boot=200 fixed=lmax:8,twide:1,smooth:0 drop=wide_edge_um tag=real_noedge
+22:42:07 start make_check_forms.py angiovue_3mm extra=fit8:real_l8,ne:real_noedge lumen=fit8:W-D17,fit8:W-I1
+22:42:09 end 0 make_check_forms.py angiovue_3mm extra=fit8:real_l8,ne:real_noedge lumen=fit8:W-D17,fit8:W-I1
+22:42:09 start run_check.py giarratano hand_w part=check labels=ne:W-D17,ne:W-I1,ne:W-light,ne:LN-D17 seeds=3
+22:42:48 end 0 run_check.py giarratano hand_w part=check labels=ne:W-D17,ne:W-I1,ne:W-light,ne:LN-D17 seeds=3
+22:42:48 start choose.py giarratano hand_w target=real
+22:42:50 end 0 choose.py giarratano hand_w target=real
+22:42:50 start fit_device.py triton_3mm target=A boot=150
+22:43:36 end 0 fit_device.py triton_3mm target=A boot=150
+22:43:36 start fit_device.py triton_3mm target=B boot=150
+22:44:24 end 0 fit_device.py triton_3mm target=B boot=150
+22:44:24 start fit_device.py triton_3mm target=real boot=200
+22:45:38 end 0 fit_device.py triton_3mm target=real boot=200
+22:45:38 start fit_device.py triton_3mm target=real boot=200 fixed=lmax:8,twide:1 tag=real_l8
+22:46:15 end 0 fit_device.py triton_3mm target=real boot=200 fixed=lmax:8,twide:1 tag=real_l8
+22:46:15 start fit_device.py triton_3mm target=real boot=200 fixed=lmax:8,twide:1,smooth:0 drop=wide_edge_um tag=real_noedge
+22:46:39 end 0 fit_device.py triton_3mm target=real boot=200 fixed=lmax:8,twide:1,smooth:0 drop=wide_edge_um tag=real_noedge
+22:46:39 start tables.py triton_3mm tags=real,real_l8,real_noedge,A,B
+22:46:40 end 0 tables.py triton_3mm tags=real,real_l8,real_noedge,A,B
+22:46:40 start tables.py angiovue_3mm tags=real,real_l8,real_noedge,A,A_l8,B,B_l8
+22:46:42 end 0 tables.py angiovue_3mm tags=real,real_l8,real_noedge,A,A_l8,B,B_l8
+22:46:42 start make_check_forms.py triton_3mm extra=fit8:real_l8,ne:real_noedge lumen=fit8:W-D17,fit8:W-I1
+22:46:44 end 0 make_check_forms.py triton_3mm extra=fit8:real_l8,ne:real_noedge lumen=fit8:W-D17,fit8:W-I1
+22:46:44 start run_check.py octagon self_w part=check labels=spec,vl,fit:W-D17,fit:W-I1,fit:W-light,fit:LN-D17,fit8:W-D17,fit8:W-I1,ne:W-D17,ne:W-I1,ne:W-light seeds=1
+22:53:37 end 0 run_check.py octagon self_w part=check labels=spec,vl,fit:W-D17,fit:W-I1,fit:W-light,fit:LN-D17,fit8:W-D17,fit8:W-I1,ne:W-D17,ne:W-I1,ne:W-light seeds=1
+22:53:37 start choose.py octagon self_w target=real
+22:53:39 end 0 choose.py octagon self_w target=real
+22:53:39 start run_check.py rose1 self_w part=check labels=spec,vl,fit:W-D17,fit:W-I1,fit:W-light,fit:LN-D17,fit8:W-D17,fit8:W-I1,ne:W-D17,ne:W-I1,ne:W-light seeds=1

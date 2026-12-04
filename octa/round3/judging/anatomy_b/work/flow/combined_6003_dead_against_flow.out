@@ -1,0 +1,5 @@
+combined median flow of a capillary pL/s 10.6
+  vessels between junctions in the field proper with less than 1e-9 of the median flow: 1 length mm 0.064
+  below 1e-06 of the median: 1 vessels, 0.06 mm (0.01 % of the length)
+  below 0.001 of the median: 6 vessels, 0.48 mm (0.06 % of the length)
+  below 0.01 of the median: 68 vessels, 5.51 mm (0.69 % of the length)

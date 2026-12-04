@@ -1,0 +1,8 @@
+{
+ "name": "wave0",
+ "note": "probe: the foveal core opens all at once (no wave of maturation towards the fovea)",
+ "plexus": {
+  "macula_wave": 0.0
+ },
+ "geometry": {}
+}

@@ -1,0 +1,11 @@
+deep (63 s): graders 1.120 mm/mm2 in 13.4 connected lines; zone found in 1.00 of the pictures
+  D_RING 25 S_DEEP 1.50 L_DEEP 0: cost 0.1808 = miss 0.152 + length 0.029 | found 0.848 precision 0.763 L 1.153 cl-F1@3 0.833 connected lines 31
+  D_RING 22 S_DEEP 1.25 L_DEEP 8: cost 0.2034 = miss 0.178 + length 0.025 | found 0.822 precision 0.806 L 1.149 cl-F1@3 0.841 connected lines 12
+  D_RING 22 S_DEEP 1.25 L_DEEP 0: cost 0.2081 = miss 0.153 + length 0.055 | found 0.847 precision 0.795 L 1.183 cl-F1@3 0.847 connected lines 19
+  D_RING 25 S_DEEP 1.50 L_DEEP 8: cost 0.2104 = miss 0.194 + length 0.016 | found 0.806 precision 0.775 L 1.102 cl-F1@3 0.821 connected lines 21
+  D_RING 19 S_DEEP 1.00 L_DEEP 0: cost 0.2146 = miss 0.211 + length 0.003 | found 0.789 precision 0.817 L 1.124 cl-F1@3 0.831 connected lines 10
+  D_RING 22 S_DEEP 1.25 L_DEEP 16: cost 0.2194 = miss 0.207 + length 0.013 | found 0.793 precision 0.815 L 1.106 cl-F1@3 0.830 connected lines 8
+  D_RING 19 S_DEEP 1.00 L_DEEP 8: cost 0.2366 = miss 0.225 + length 0.012 | found 0.775 precision 0.823 L 1.107 cl-F1@3 0.827 connected lines 7
+  D_RING 28 S_DEEP 1.75 L_DEEP 0: cost 0.2529 = miss 0.193 + length 0.059 | found 0.807 precision 0.727 L 1.056 cl-F1@3 0.803 connected lines 45
+  D_RING 28 S_DEEP 1.50 L_DEEP 16: cost 0.2604 = miss 0.231 + length 0.030 | found 0.769 precision 0.737 L 1.154 cl-F1@3 0.782 connected lines 13
+  D_RING 19 S_DEEP 1.00 L_DEEP 16: cost 0.2750 = miss 0.240 + length 0.035 | found 0.760 precision 0.830 L 1.082 cl-F1@3 0.821 connected lines 4

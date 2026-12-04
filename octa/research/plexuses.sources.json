@@ -1,0 +1,677 @@
+[
+ {
+  "citation": "Campbell JP, Zhang M, Hwang TS, Bailey ST, Wilson DJ, Jia Y, Huang D. 2017. Detailed Vascular Anatomy of the Human Retina by Projection-Resolved Optical Coherence Tomography Angiography. Sci Rep 7:42201",
+  "doi": "10.1038/srep42201",
+  "pmid": "28186181",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5301488/",
+  "read_as": "full text",
+  "what_it_says": "PR-OCTA (RTVue-XR, SSADA) in 9 healthy eyes: 4 plexuses around the disc (RPCP in NFL, SVP in GCL, ICP at inner and DCP at outer border of INL), 3 in the macula, 1 at the FAZ edge, 2 in the periphery (ICP and DCP merge about 6-7 mm temporal of the fovea). Peak flow-pixel fraction in single-voxel planes: SVP 0.28 parafoveal, 0.31 perifoveal, 0.17 peripheral; ICP 0.22; DCP 0.13-0.15; RPCP 0.30.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "An D, Yu P, Freund KB, Yu DY, Balaratnasingam C. 2020. Three-Dimensional Characterization of the Normal Human Parafoveal Microvasculature Using Structural Criteria and High-Resolution Confocal Microscopy. Invest Ophthalmol Vis Sci 61(10):3",
+  "doi": "10.1167/iovs.61.10.3",
+  "pmid": "32749461",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7443114/",
+  "read_as": "full text",
+  "what_it_says": "Perfusion-labelled confocal histology of 16 human donor eyes, parafovea 0.5-1.4 mm: DCP capillary 6.9 +- 0.9 um; a1 8.4, a2 10.9, a3 17.9, a4 31.5 um; v1 9.8, v2 12.1, v3 18.8, v4 36.7 um. DCP is supplied only from the ICP (a1); 79% of inflow paths go artery-SVP-ICP-DCP, 21% artery-ICP directly; seven venous outflow patterns (34% SVP venule direct), about 11 outflow pathways per mm2; arteries and veins lie in the SVP, never in the DCP.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Balaratnasingam C, An D, Sakurada Y, Lee CS, Lee AY, McAllister IL, Freund KB, Sarunic M, Yu DY. 2018. Comparisons Between Histology and Optical Coherence Tomography Angiography of the Periarterial Capillary-Free Zone. Am J Ophthalmol 189:55-64",
+  "doi": "10.1016/j.ajo.2018.02.007",
+  "pmid": "29470970",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6132062/",
+  "read_as": "full text",
+  "what_it_says": "Human donor histology (5 eyes) of the perifovea: capillary-free zone of about 30-50 um on either side of the arterial lumen, only in the superficial plexus; intermediate and deep capillaries bridge beneath the artery; none beside veins. OCTA (4 devices, 16 subjects) shows about one third as many capillaries crossing the zone (0.60 vs 1.80 per 100 units of artery length) and shows the zone in deep slabs too.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Yu PK, Balaratnasingam C, Xu J, Morgan WH, Mammo Z, Han S, Mackenzie P, Merkur A, Kirker A, Albiani D, Sarunic MV, Yu DY. 2015. Label-Free Density Measurements of Radial Peripapillary Capillaries in the Human Retina. PLoS One 10(8):e0135151",
+  "doi": "10.1371/journal.pone.0135151",
+  "pmid": "26252395",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4529151/",
+  "read_as": "full text",
+  "what_it_says": "Radial peripapillary capillaries within 1 mm of the disc edge in 16 healthy eyes (speckle-variance OCT) and 9 donor retinas (confocal): intercapillary distance 30 to 42 um in both, smaller in the superotemporal and inferotemporal (arcuate) sectors; spacing falls as the RNFL thickens (slope -0.065 um per um); RPCs run parallel with few anastomoses.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Tan PE, Yu PK, Balaratnasingam C, Cringle SJ, Morgan WH, McAllister IL, Yu DY. 2012. Quantitative confocal imaging of the retinal microvasculature in the human retina. Invest Ophthalmol Vis Sci 53(9):5728-5736",
+  "doi": "10.1167/iovs.12-10017",
+  "pmid": "22836777",
+  "url": "https://api.research-repository.uwa.edu.au/ws/files/2143115/34451_NHMRC%20PID%2034451%20YU%20and%20CRINGLE.pdf",
+  "read_as": "full text",
+  "what_it_says": "Perfusion-labelled confocal histology, 16 human donor eyes, 3 mm superior to the disc: four capillary networks (NFL, RGC layer, IPL/superficial INL, deep INL/OPL); capillary diameter 8.47, 8.01, 7.99, 8.56 um (SE 0.05-0.06, n 540 each); projected area fraction 13.7%, 26.7%, 11.3%, 16.1%.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Chan G, Balaratnasingam C, Yu PK, Morgan WH, McAllister IL, Cringle SJ, Yu DY. 2012. Quantitative morphometry of perifoveal capillary networks in the human retina. Invest Ophthalmol Vis Sci 53(9):5502-5514",
+  "doi": "10.1167/iovs.12-10265",
+  "pmid": "22815351",
+  "url": "https://api.research-repository.uwa.edu.au/ws/files/2143155/34452_NHMRC%20PID%2034452%20YU%20_%20CRINGLE.pdf",
+  "read_as": "full text",
+  "what_it_says": "Perfusion-labelled confocal histology, 17 human donor eyes, 2 mm nasal of the fovea: four networks; capillary diameter 8.25-8.30 um in all; loop area 4940 (NFL), 3954 (RGCL/sIPL), 5424 (dIPL/sINL), 6867 um2 (dINL); projected area fraction 17.4%, 22.3%, 19.6%, 18.0%; per-donor table gives a between-donor CV of density of about 20%.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Lavia C, Mecê P, Nassisi M, Bonnin S, Marie-Louise J, Couturier A, Erginay A, Tadayoni R, Gaudric A. 2020. Retinal Capillary Plexus Pattern and Density from Fovea to Periphery Measured in Healthy Eyes with Swept-Source Optical Coherence Tomography Angiography. Sci Rep 10(1):1474",
+  "doi": "10.1038/s41598-020-58359-y",
+  "pmid": "32001769",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6992636/",
+  "read_as": "full text",
+  "what_it_says": "PLEX Elite montages of 3x3 mm scans to 11 mm in 10 healthy eyes: SVP and DCP exist everywhere; the ICP thins from 2 mm and vanishes at about 8-9 mm (10 mm nasally); three plexuses in 100% of eyes to 3 mm, two in all eyes at 9 mm temporal. Flow-pixel density at 2 mm temporal SVP 32.7%, ICP 19.0%, DCP 18.4%; at 8 mm 15.9%, 1.9%, 15.2%. Peak depths below the ILM at 1 mm: SVP 67 um, ICP +48 um, DCP +42 um.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Hirano T, Chanwimol K, Weichsel J, Tepelus T, Sadda S. 2018. Distinct Retinal Capillary Plexuses in Normal Eyes as Observed in Optical Coherence Tomography Angiography Axial Profile Analysis. Sci Rep 8(1):9380",
+  "doi": "10.1038/s41598-018-27536-5",
+  "pmid": "29925927",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6010462/",
+  "read_as": "full text",
+  "what_it_says": "Spectralis full-spectrum OCTA axial profiles in 22 healthy eyes: ICP and DCP are sharp peaks at the inner and outer INL borders everywhere from 12.5 deg nasal to 22.5 deg temporal (still about 25 um apart at 22.5 deg temporal); the parafoveal SVP has two peaks (NFL-GCL junction and GCL), so four layers in the parafovea and three in the perifovea.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Nesper PL, Fawzi AA. 2018. Human Parafoveal Capillary Vascular Anatomy and Connectivity Revealed by Optical Coherence Tomography Angiography. Invest Ophthalmol Vis Sci 59(10):3858-3867",
+  "doi": "10.1167/iovs.18-24710",
+  "pmid": "30073360",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6071478/",
+  "read_as": "full text",
+  "what_it_says": "Cirrus AngioPlex OCTA in 20 healthy eyes (qualitative): each of the three parafoveal plexuses has arteriolar and venular connections to the superficial vessels; arterioles lie more superficially than neighbouring venules; DCP vortices drain through a central channel to superficial venules, connect to arterioles too and cross the horizontal raphe.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Cabral D, Pereira T, Ledesma-Gil G, Rodrigues C, Coscas F, Sarraf D, Freund KB. 2020. Volume Rendering of Dense B-Scan Optical Coherence Tomography Angiography to Evaluate the Connectivity of Macular Blood Flow. Invest Ophthalmol Vis Sci 61(6):44",
+  "doi": "10.1167/iovs.61.6.44",
+  "pmid": "32561927",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7415320/",
+  "read_as": "full text",
+  "what_it_says": "Dense B-scan OCTA graphs of 14 healthy eyes: all 126 shortest artery-to-vein paths ran through the deep vascular complex (ICP, DCP), none stayed in the superficial complex; most reach the DCP through the ICP; paths leave the DCP at vortices.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Linderman RE, Muthiah MN, Omoba SB, Litts K, Tarima S, Visotcky A, Kim JE, Carroll J. 2018. Variability of Foveal Avascular Zone Metrics Derived From Optical Coherence Tomography Angiography Images. Transl Vis Sci Technol 7(5):20",
+  "doi": "10.1167/tvst.7.5.20",
+  "pmid": "30280005",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6166903/",
+  "read_as": "full text",
+  "what_it_says": "350 eyes of 175 healthy subjects, AngioVue 3x3 mm superficial slab, manual, scaled for axial length: FAZ area 0.278 +- 0.101 mm2 (0.073-0.659), axis ratio 1.19 +- 0.119 (1.02-2.16), acircularity 1.19 +- 0.095 (1.02-1.54), major-axis angle -7 +- 36 deg (nearly uniform). 93% of the variance of area is between subjects; more than half of the variance of axis ratio, acircularity and angle is between the two eyes of a subject.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Linderman R, Salmon AE, Strampe M, Russillo M, Khan J, Carroll J. 2017. Assessing the Accuracy of Foveal Avascular Zone Measurements Using Optical Coherence Tomography Angiography: Segmentation and Scaling. Transl Vis Sci Technol 6(3):16",
+  "doi": "10.1167/tvst.6.3.16",
+  "pmid": "28616362",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5469394/",
+  "read_as": "full text",
+  "what_it_says": "116 healthy Caucasian right eyes, AngioVue: FAZ area 0.257 +- 0.104 mm2 manual (0.036-0.57), 0.234 +- 0.093 automatic full-thickness; women 0.279 vs men 0.230 mm2; no age effect; acircularity 1.19 +- 0.11; area must be scaled by (axial length / 23.95 mm)^2, error up to 31% otherwise.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Shiihara H, Terasaki H, Sonoda S, Kakiuchi N, Shinohara Y, Tomita M, Sakamoto T. 2018. Objective evaluation of size and shape of superficial foveal avascular zone in normal subjects by optical coherence tomography angiography. Sci Rep 8(1):10143",
+  "doi": "10.1038/s41598-018-28530-7",
+  "pmid": "29973663",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6031610/",
+  "read_as": "full text",
+  "what_it_says": "70 healthy Japanese eyes, Triton 3x3 mm superficial slab, manual: FAZ area 0.329 +- 0.115 mm2 (0.073-0.656), perimeter 2.279 +- 0.418 mm, Feret diameter 0.749 +- 0.129 mm, circularity 0.769 +- 0.064, axial ratio 1.147 +- 0.103, solidity 0.925 +- 0.029; women 0.390 vs men 0.274 mm2; area vs central macular thickness r = -0.756; no age effect.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Chui TY, Zhong Z, Song H, Burns SA. 2012. Foveal avascular zone and its relationship to foveal pit shape. Optom Vis Sci 89(5):602-610",
+  "doi": "10.1097/OPX.0b013e3182504227",
+  "pmid": "22426172",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3348263/",
+  "read_as": "full text",
+  "what_it_says": "AOSLO motion-contrast maps in 15 healthy eyes: FAZ area 0.33 +- 0.19 mm2 (0.04-0.66), effective diameter 622 +- 203 um (231-916); pit depth 122 +- 29 um, width at half depth 912 +- 148 um; central foveal thickness falls with FAZ diameter (r = -0.80); fellow eyes differ by 8.75% in diameter.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Tam J, Martin JA, Roorda A. 2010. Noninvasive visualization and analysis of parafoveal capillaries in humans. Invest Ophthalmol Vis Sci 51(3):1691-1698",
+  "doi": "10.1167/iovs.09-4483",
+  "pmid": "19907024",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2868418/",
+  "read_as": "full text",
+  "what_it_says": "AOSLO motion contrast in 10 healthy subjects: FAZ area 0.323 +- 0.107 mm2, effective diameter 633 +- 103 um; capillary length per area within 0.15 deg of the FAZ edge 30.3-34.0 mm-1, the same in all four directions. (Body read through a page-reading tool, not directly.)",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Dubis AM, Hansen BR, Cooper RF, Beringer J, Dubra A, Carroll J. 2012. Relationship between the foveal avascular zone and foveal pit morphology. Invest Ophthalmol Vis Sci 53(3):1628-1636",
+  "doi": "10.1167/iovs.11-8488",
+  "pmid": "22323466",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3339921/",
+  "read_as": "full text",
+  "what_it_says": "42 healthy subjects, motion-contrast fundus camera or AOSLO: FAZ area 0.43 +- 0.25 mm2 (0.05-1.05), diameter 0.66 +- 0.22 mm (0.20-1.08); pit depth 0.116 +- 0.026 mm, diameter 1.85 +- 0.23 mm, volume 0.081 +- 0.035 mm3; FAZ area vs pit volume rho2 = 0.46; no relation to axial length. (Body read through a page-reading tool.)",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Chui TY, VanNasdale DA, Elsner AE, Burns SA. 2014. The association between the foveal avascular zone and retinal thickness. Invest Ophthalmol Vis Sci 55(10):6870-6877",
+  "doi": "10.1167/iovs.14-15446",
+  "pmid": "25270194",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4214206/",
+  "read_as": "full text",
+  "what_it_says": "AOSLO in 32 healthy subjects: FAZ area 0.32 +- 0.16 mm2 (0.02-0.63), effective diameter 614 +- 184 um, horizontal/vertical ratio 1.03 +- 0.27; the inner retina is 66-68 +- 9 um thick at the FAZ edge whatever the FAZ size (capillaries appear where the inner retina exceeds about 60 um). (Body read through a page-reading tool.)",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Mo S, Krawitz B, Efstathiadis E, Geyman L, Weitz R, Chui TY, Carroll J, Dubra A, Rosen RB. 2016. Imaging Foveal Microvasculature: Optical Coherence Tomography Angiography Versus Adaptive Optics Scanning Light Ophthalmoscope Fluorescein Angiography. Invest Ophthalmol Vis Sci 57(9):OCT130-40",
+  "doi": "10.1167/iovs.15-18932",
+  "pmid": "27409463",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4968918/",
+  "read_as": "full text",
+  "what_it_says": "Same vessels in AOSLO fluorescein angiography and AngioVue OCTA (15 subjects, 4 healthy): skeleton length per area within 100-300 um of the FAZ about 31-34 mm-1 in both; OCTA lumen diameters larger by a constant 5.7 +- 3.2 um (minimum 11 um on OCTA, 3.6 um on AOSLO FA); FAZ area agrees within 1.8%.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Arthur E, Elsner AE, Sapoznik KA, Papay JA, Muller MS, Burns SA. 2019. Distances From Capillaries to Arterioles or Venules Measured Using OCTA and AOSLO. Invest Ophthalmol Vis Sci 60(6):1833-1844",
+  "doi": "10.1167/iovs.18-25294",
+  "pmid": "31042789",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6892442/",
+  "read_as": "full text",
+  "what_it_says": "Spectralis OCTA superficial slab in 20 healthy young adults at 8-20 deg: vessel edge to centre of nearest capillary 67.2 +- 25.3 um beside arterioles (about 100 um wide) and 42.7 +- 14.4 um beside venules (about 129 um); the arteriolar zone does not depend on arteriole diameter or eccentricity; AOSLO gives 50-59 um for the same arterioles; between-subject CV 0.38.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Neriyanuri S, Bedggood P, Symons RCA, Metha AB. 2023. Flow Heterogeneity and Factors Contributing to the Variability in Retinal Capillary Blood Flow. Invest Ophthalmol Vis Sci 64(10):15",
+  "doi": "10.1167/iovs.64.10.15",
+  "pmid": "37450310",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10353743/",
+  "read_as": "full text",
+  "what_it_says": "Adaptive optics imaging of 72 parafoveal capillaries in 3 healthy young adults: in vivo lumen diameter 4.33 +- 0.90 um (3.00-7.75), tortuosity 1.31 +- 0.40, segment length 230 +- 128 um, red cell velocity 1.18 +- 0.46 mm/s (0.26-2.30).",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Neriyanuri S, Bedggood P, Symons RCA, Metha A. 2023. Mapping the human parafoveal vascular network to understand flow variability in capillaries. PLoS One 18(10):e0292962",
+  "doi": "10.1371/journal.pone.0292962",
+  "pmid": "37831712",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10575526/",
+  "read_as": "full text",
+  "what_it_says": "Network tracing near the FAZ in 3 healthy subjects: path from feeding arteriole to a capillary 447 um (178-817); branch order median 6 (1-9); capillary depths bimodal (about 150 and 200 um above the IS/OS line); junction exponents about 2.1-2.2 (0.75-5.84), rarely 3; 59% of vessels are terminal capillaries.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Bedggood P, Ding Y, Metha A. 2024. Changes to the shape, orientation and packing of red cells as a function of retinal capillary size. Biomed Opt Express 15(2):558-578",
+  "doi": "10.1364/BOE.511093",
+  "pmid": "38404337",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10890884/",
+  "read_as": "full text",
+  "what_it_says": "Adaptive optics in 3 healthy subjects, 121 capillary segments 1.1-2.2 deg from the foveal centre (lumen <= 8 um selected): lumen diameter 5.04 +- 1.00 um (3.2-7.9).",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Mase T, Ishibazawa A, Nagaoka T, Yokota H, Yoshida A. 2016. Radial Peripapillary Capillary Network Visualized Using Wide-Field Montage Optical Coherence Tomography Angiography. Invest Ophthalmol Vis Sci 57(9):OCT504-10",
+  "doi": "10.1167/iovs.15-18877",
+  "pmid": "27454659",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/27454659/",
+  "read_as": "abstract",
+  "what_it_says": "AngioVue montages in 20 healthy eyes: RPCs reach 7.6 +- 0.7 mm temporal of the disc edge and are absent within 0.9 +- 0.1 mm of the fovea; skeleton density 13.6, 11.9, 10.4 mm-1 at 0.5, 2.5, 5 mm from the disc edge; correlates with RNFL thickness (r = 0.64); densest inferotemporally.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Yu PK, Cringle SJ, Yu DY. 2014. Correlation between the radial peripapillary capillaries and the retinal nerve fibre layer in the normal human retina. Exp Eye Res 129:83-92",
+  "doi": "10.1016/j.exer.2014.10.020",
+  "pmid": "25447563",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/25447563/",
+  "read_as": "abstract",
+  "what_it_says": "Perfusion-labelled confocal histology of 11 human donor eyes: mean RPC diameter 8.9 um within 2.5 mm of the disc (smaller temporally); RPCs of the arcuate bundles extend furthest; RPC volume follows RNFL thickness.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Scoles D, Gray DC, Hunter JJ, Wolfe R, Gee BP, Geng Y, Masella BD, Libby RT, Russell S, Williams DR, Merigan WH. 2009. In-vivo imaging of retinal nerve fiber layer vasculature: imaging histology comparison. BMC Ophthalmol 9:9",
+  "doi": "10.1186/1471-2415-9-9",
+  "pmid": "19698151",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2744910/",
+  "read_as": "full text",
+  "what_it_says": "MACAQUE (2 animals), fluorescence AOSLO and histology: the RPC bed is 104-140 um thick near the disc and about 80 um at 5 mm along the arcade, fills the NFL except its innermost 10-20 um; RPCs about 5 um wide, about 20 um apart in depth, not layered.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Henkind P. 1967. Radial peripapillary capillaries of the retina. I. Anatomy: human and comparative. Br J Ophthalmol 51(2):115-123",
+  "doi": "10.1136/bjo.51.2.115",
+  "pmid": "4959937",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC506341/",
+  "read_as": "secondary",
+  "what_it_says": "Known here only through Campbell 2017 and Yu 2015: RPCs are long, straight, rarely anastomosing capillaries of the nerve fibre layer, confined to the posterior pole around the disc and along the arcades (scanned article, not machine-readable).",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Snodderly DM, Weinhaus RS, Choi JC. 1992. Neural-vascular relationships in central retina of macaque monkeys (Macaca fascicularis). J Neurosci 12(4):1169-1193",
+  "doi": "10.1523/JNEUROSCI.12-04-01169.1992",
+  "pmid": "1556592",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/1556592/",
+  "read_as": "abstract",
+  "what_it_says": "MACAQUE: two capillary planes bracket the INL everywhere in the central retina, two more bracket the GCL near the fovea, multilayered where the NFL is thick; median capillary diameter 4.5-4.7 um (NFL) to 5.0 um (outer INL border); 60-70% of light paths cross a capillary in the peripapillary retina.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Weinhaus RS, Burke JM, Delori FC, Snodderly DM. 1995. Comparison of fluorescein angiography with microvascular anatomy of macaque retinas. Exp Eye Res 61(1):1-16",
+  "doi": "10.1016/s0014-4835(95)80053-0",
+  "pmid": "7556462",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/7556462/",
+  "read_as": "abstract",
+  "what_it_says": "MACAQUE: fluorescein angiography shows nearly all capillaries at the FAZ edge but under 40% by 900 um; modal capillary diameter 4.1-4.5 um; visibility falls with depth.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Snodderly DM, Weinhaus RS. 1990. Retinal vasculature of the fovea of the squirrel monkey, Saimiri sciureus: three-dimensional architecture, visual screening, and relationships to the neuronal layers. J Comp Neurol 297(1):145-163",
+  "doi": "10.1002/cne.902970111",
+  "pmid": "2376631",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/2376631/",
+  "read_as": "abstract",
+  "what_it_says": "SQUIRREL MONKEY: the FAZ is ringed by terminal capillaries in the INL; with eccentricity four capillary planes appear in a fixed order, the deep INL-border plane first.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Heidarzadeh HR, Abrishami M, Ebrahimi Miandehi E, Shoeibi N, Ansari Astaneh MR, Hosseini SM, Abrishami M, Eslami S, Bolouki A. 2024. The central retina vessel density and foveal avascular zone values of 792 healthy adults using optical coherence tomography angiography. Eye (Lond) 38(18):3434-3442",
+  "doi": "10.1038/s41433-024-03320-w",
+  "pmid": "39289520",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11621524/",
+  "read_as": "full text",
+  "what_it_says": "792 healthy Iranian adults, AngioVue 3x3 mm, automatic: FAZ area 0.281 +- 0.100 mm2 (men 0.253, women 0.304), perimeter 2.1 +- 0.4 mm, acircularity 1.131 +- 0.038, FD-300 50.4 +- 3.3%; device vessel density SCP 45.8 +- 2.6%, DCP 50.2 +- 3.0%; no axial-length scaling. (Body read through a page-reading tool.)",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Provis JM, Dubis AM, Maddess T, Carroll J. 2013. Adaptation of the central retina for high acuity vision: cones, the fovea and the avascular zone. Prog Retin Eye Res 35:63-81",
+  "doi": "10.1016/j.preteyeres.2013.01.005",
+  "pmid": "23500068",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3658155/",
+  "read_as": "secondary",
+  "what_it_says": "Review: fixation lies 65 +- 50 um from the centre of the FAZ; the FAZ forms before the pit; pit diameters 1.12-2.57 mm. (First 100,000 characters read through a page-reading tool.)",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "An D, Pulford R, Morgan WH, Yu DY, Balaratnasingam C. 2021. Associations Between Capillary Diameter, Capillary Density, and Microaneurysms in Diabetic Retinopathy: A High-Resolution Confocal Microscopy Study. Transl Vis Sci Technol 10(2):6",
+  "doi": "10.1167/tvst.10.2.6",
+  "pmid": "34003893",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7873504/",
+  "read_as": "full text",
+  "what_it_says": "Control human donor eyes (6 eyes, 76 +- 10 y), lectin perfusion labelling, at 3, 6, 9 mm from the disc centre and in the parafovea: three plexuses analysed at the parafovea and 3 mm, two (SVP, DCP) at 6 mm, one at 9 mm; luminal capillary diameter 7.37 um parafovea, 7.35 um at 3 mm, 7.36 um at 6 mm, 8.50 um at 9 mm; grid-count density falls to 69% at 6 mm and 45% at 9 mm.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Lavia C, Bonnin S, Maule M, Erginay A, Tadayoni R, Gaudric A. 2019. VESSEL DENSITY OF SUPERFICIAL, INTERMEDIATE, AND DEEP CAPILLARY PLEXUSES USING OPTICAL COHERENCE TOMOGRAPHY ANGIOGRAPHY. Retina 39(2):247-258",
+  "doi": "10.1097/IAE.0000000000002413",
+  "pmid": "30550527",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6358199/",
+  "read_as": "full text",
+  "what_it_says": "148 eyes of 84 healthy subjects aged 22-76, AngioVue 3x3 mm with projection removal: device vessel density SVP 47.8 +- 2.8%, ICP 45.4 +- 4.2%, DCP 31.6 +- 4.4%; falls 0.06-0.09 points per year; FAZ 0.25 +- 0.11 mm2, acircularity 1.14 +- 0.05, FD-300 50.8 +- 3.4%; density rises with signal strength.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Li Q, Gong P, Ho PH, Kennedy BF, Mackey DA, Chen FK, Charng J. 2022. Evaluating Distribution of Foveal Avascular Zone Parameters Corrected by Lateral Magnification and Their Associations with Retinal Thickness. Ophthalmol Sci 2(2):100134",
+  "doi": "10.1016/j.xops.2022.100134",
+  "pmid": "36249684",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9560651/",
+  "read_as": "full text",
+  "what_it_says": "504 healthy adults aged 28, AngioVue 3x3 mm full retina slab, magnification corrected: FAZ area 0.22 +- 0.10 mm2 (right-skewed), FD-300 51.9 +- 3.2%; fellow eyes agree within -0.05 to +0.07 mm2; FAZ area falls 0.0029 mm2 per um of central retinal thickness.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Rosen RB, Andrade Romo JS, Krawitz BD, Mo S, Fawzi AA, Linderman RE, Carroll J, Pinhas A, Chui TYP. 2019. Earliest Evidence of Preclinical Diabetic Retinopathy Revealed Using Optical Coherence Tomography Angiography Perfused Capillary Density. Am J Ophthalmol 203:103-115",
+  "doi": "10.1016/j.ajo.2019.01.012",
+  "pmid": "30689991",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6612596/",
+  "read_as": "full text",
+  "what_it_says": "40 healthy controls (60 +- 8 y), AngioVue 3x3 mm full slab, axial-length corrected: perfused capillary density 33.6% in the first 200 um from the FAZ margin, 41.0% at 200-400 um, then 42-43% out to 1400 um; FAZ 0.27 +- 0.09 mm2, perimeter 2.27 +- 0.44 mm. (Body read through a page-reading tool.)",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Wang Q, Kocaoglu OP, Cense B, Bruestle J, Jonnal RS, Gao W, Miller DT. 2011. Imaging retinal capillaries using ultrahigh-resolution optical coherence tomography and adaptive optics. Invest Ophthalmol Vis Sci 52(9):6292-6299",
+  "doi": "10.1167/iovs.10-6424",
+  "pmid": "21245397",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3175997/",
+  "read_as": "full text",
+  "what_it_says": "Adaptive optics ultrahigh-resolution OCT in 7 subjects: capillary diameter (FWHM) near the FAZ edge 5.1 +- 1.4 um (5.4 +- 1.3 in eyes with a FAZ); the capillary bed is 24-37 um thick at 1.25 deg. (Body read through a page-reading tool.)",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Yu PK, Balaratnasingam C, Cringle SJ, McAllister IL, Provis J, Yu DY. 2010. Microstructure and network organization of the microvasculature in the human macula. Invest Ophthalmol Vis Sci 51(12):6735-6743",
+  "doi": "10.1167/iovs.10-5415",
+  "pmid": "20688746",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/20688746/",
+  "read_as": "abstract",
+  "what_it_says": "16 human donor eyes: about nine pairs of arterioles and venules supply the parafovea; each arteriole has about 10 generations and 3.5 Strahler orders within 1.2 mm; on average about 2.9 arterioles supply the terminal capillary ring.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Yu PK, Mammo Z, Balaratnasingam C, Yu DY. 2018. Quantitative Study of the Macular Microvasculature in Human Donor Eyes. Invest Ophthalmol Vis Sci 59(1):108-116",
+  "doi": "10.1167/iovs.17-22542",
+  "pmid": "29332122",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/29332122/",
+  "read_as": "abstract",
+  "what_it_says": "18 human donor eyes, confocal: projected vessel area fraction about 31% for everything above the deep layer and about 17% for the deep layer; rises from fovea to parafovea; inferior > superior > temporal > nasal; deep layer planar and independent of age.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Chandrasekera E, An D, McAllister IL, Yu DY, Balaratnasingam C. 2018. Three-Dimensional Microscopy Demonstrates Series and Parallel Organization of Human Peripapillary Capillary Plexuses. Invest Ophthalmol Vis Sci 59(11):4327-4344",
+  "doi": "10.1167/iovs.18-24105",
+  "pmid": "30193305",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/30193305/",
+  "read_as": "abstract",
+  "what_it_says": "5 human donor eyes: four peripapillary plexuses (RPCP in NFL, SCP in GCL, ICP and DCP at the inner and outer INL borders); only the SCP is fed and drained directly by precapillary arterioles and postcapillary venules; the others connect through it in series and parallel.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "An D, Balaratnasingam C, Heisler M, Francke A, Ju M, McAllister IL, Sarunic M, Yu DY. 2018. Quantitative comparisons between optical coherence tomography angiography and matched histology in the human eye. Exp Eye Res 170:13-19",
+  "doi": "10.1016/j.exer.2018.02.006",
+  "pmid": "29448042",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/29448042/",
+  "read_as": "abstract",
+  "what_it_says": "Same human donor retinas by OCTA (red cell perfusion) and histology, 23 matched fields: vessel area 40.2 +- 10.1% on OCTA against 52.1 +- 9.3% on histology; capillary diameter 10.2 +- 2.4 um on OCTA against 8.2 +- 2.4 um.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Tan PE, Balaratnasingam C, Xu J, Mammo Z, Han SX, Mackenzie P, Kirker AW, Albiani D, Merkur AB, Sarunic MV, Yu DY. 2015. Quantitative Comparison of Retinal Capillary Images Derived By Speckle Variance Optical Coherence Tomography With Histology. Invest Ophthalmol Vis Sci 56(6):3989-3996",
+  "doi": "10.1167/iovs.14-15879",
+  "pmid": "26098464",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/26098464/",
+  "read_as": "abstract",
+  "what_it_says": "Speckle-variance OCT shows the same four capillary networks as histology 3 mm superior of the disc; diameters agree except in the RGC network, densities are larger in vivo except in the RGC network.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Chan G, Balaratnasingam C, Xu J, Mammo Z, Han S, Mackenzie P, Merkur A, Kirker A, Albiani D, Sarunic MV, Yu DY. 2015. In vivo optical imaging of human retinal capillary networks using speckle variance optical coherence tomography with quantitative clinico-histological correlation. Microvasc Res 100:32-39",
+  "doi": "10.1016/j.mvr.2015.04.006",
+  "pmid": "25917012",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/25917012/",
+  "read_as": "abstract",
+  "what_it_says": "Perifovea of 9 subjects by speckle-variance OCT: four networks as in histology; density not different from histology, diameters larger in vivo.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Mammo Z, Balaratnasingam C, Yu P, Xu J, Heisler M, Mackenzie P, Merkur A, Kirker A, Albiani D, Freund KB, Sarunic MV, Yu DY. 2015. Quantitative Noninvasive Angiography of the Fovea Centralis Using Speckle Variance Optical Coherence Tomography. Invest Ophthalmol Vis Sci 56(9):5074-5086",
+  "doi": "10.1167/iovs.15-16773",
+  "pmid": "26237197",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/26237197/",
+  "read_as": "abstract",
+  "what_it_says": "FAZ metrics are smaller in donor-eye histology (15 eyes) than in vivo by speckle-variance OCT (25 eyes); foveal capillary density 31.2 +- 1.6% on svOCT against 19.3 +- 1.9% on fluorescein angiography.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Mendis KR, Balaratnasingam C, Yu P, Barry CJ, McAllister IL, Cringle SJ, Yu DY. 2010. Correlation of histologic and clinical images to determine the diagnostic value of fluorescein angiography for studying retinal capillary detail. Invest Ophthalmol Vis Sci 51(11):5864-5869",
+  "doi": "10.1167/iovs.10-5333",
+  "pmid": "20505200",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/20505200/",
+  "read_as": "abstract",
+  "what_it_says": "Fluorescein angiography shows only the superficial capillary network and at lower density than histology; only 30% of high-resolution angiograms of young healthy subjects show capillaries clearly.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Garrity ST, Iafe NA, Phasukkijwatana N, Chen X, Sarraf D. 2017. Quantitative Analysis of Three Distinct Retinal Capillary Plexuses in Healthy Eyes Using Optical Coherence Tomography Angiography. Invest Ophthalmol Vis Sci 58(12):5548-5555",
+  "doi": "10.1167/iovs.17-22036",
+  "pmid": "29075766",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/29075766/",
+  "read_as": "abstract",
+  "what_it_says": "152 normal eyes, AngioVue 3x3 mm with projection removal: skeleton length density SCP 15.48 +- 2.04, ICP 15.28 +- 1.82, DCP 16.33 +- 2.32 mm-1; FAZ 0.270 +- 0.101 mm2; density -0.22 to -0.30% and FAZ +0.72% per year of age.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Iafe NA, Phasukkijwatana N, Chen X, Sarraf D. 2016. Retinal Capillary Density and Foveal Avascular Zone Area Are Age-Dependent: Quantitative Analysis Using Optical Coherence Tomography Angiography. Invest Ophthalmol Vis Sci 57(13):5780-5787",
+  "doi": "10.1167/iovs.16-20045",
+  "pmid": "27792812",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/27792812/",
+  "read_as": "abstract",
+  "what_it_says": "113 normal eyes, AngioVue: skeleton density 13.4 (SCP) and 18.8 mm-1 (DCP) on 3x3 mm but 5.9 and 10.4 mm-1 on 6x6 mm scans; FAZ 0.289 +- 0.108 mm2 (superficial slab); density -0.26% per year.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Coscas F, Sellam A, Glacet-Bernard A, Jung C, Goudot M, Miere A, Souied EH. 2016. Normative Data for Vascular Density in Superficial and Deep Capillary Plexuses of Healthy Adults Assessed by Optical Coherence Tomography Angiography. Invest Ophthalmol Vis Sci 57(9):OCT211-23",
+  "doi": "10.1167/iovs.15-18793",
+  "pmid": "27409475",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/27409475/",
+  "read_as": "abstract",
+  "what_it_says": "135 healthy eyes, AngioVue without projection removal: vessel density 52.58 +- 3.22% (superficial) and 57.87 +- 2.82% (deep); FAZ 0.28 +- 0.1 and 0.37 +- 0.12 mm2.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Shahlaee A, Pefkianaki M, Hsu J, Ho AC. 2016. Measurement of Foveal Avascular Zone Dimensions and its Reliability in Healthy Eyes Using Optical Coherence Tomography Angiography. Am J Ophthalmol 161:50-5.e1",
+  "doi": "10.1016/j.ajo.2015.09.026",
+  "pmid": "26423672",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/26423672/",
+  "read_as": "abstract",
+  "what_it_says": "Healthy eyes, AngioVue superficial slab: FAZ area 0.27 +- 0.101 mm2, perimeter 2.21 +- 0.451 mm, maximum horizontal 0.59 +- 0.126 mm and vertical 0.56 +- 0.118 mm.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Sampson DM, Gong P, An D, Menghini M, Hansen A, Mackey DA, Sampson DD, Chen FK. 2017. Axial Length Variation Impacts on Superficial Retinal Vessel Density and Foveal Avascular Zone Area Measurements Using Optical Coherence Tomography Angiography. Invest Ophthalmol Vis Sci 58(7):3065-3072",
+  "doi": "10.1167/iovs.17-21551",
+  "pmid": "28622398",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/28622398/",
+  "read_as": "abstract",
+  "what_it_says": "Correcting image size for axial length (21.3-28.9 mm) changes FAZ area by -20% to +51% and foveal vessel density by -20% to +10%; parafoveal density changes by less than 5%.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Chen FK, Menghini M, Hansen A, Mackey DA, Constable IJ, Sampson DM. 2018. Intrasession Repeatability and Interocular Symmetry of Foveal Avascular Zone and Retinal Vessel Density in OCT Angiography. Transl Vis Sci Technol 7(1):6",
+  "doi": "10.1167/tvst.7.1.6",
+  "pmid": "29367891",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/29367891/",
+  "read_as": "abstract",
+  "what_it_says": "Interocular limits of agreement: FAZ area 0.039-0.059 mm2, foveal superficial vessel density -4.5% to +3.8%.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Liu M, Fujiwara A, Morizane Y, Kawasaki R, Kimura S, Morizane-Hosokawa M, Shiode Y, Hirano M, Doi S, Toshima S, Takahashi K, Hosogi M, Ma X, Shiraga F. 2020. Interocular symmetry of the foveal avascular zone area in healthy eyes: a swept-source optical coherence tomography angiography study. Jpn J Ophthalmol 64(2):171-179",
+  "doi": "10.1007/s10384-020-00719-2",
+  "pmid": "32016665",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/32016665/",
+  "read_as": "abstract",
+  "what_it_says": "236 eyes of 118 healthy subjects: right-left difference of superficial FAZ area 0.002 +- 0.037 mm2, R2 between eyes 0.884.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Magrath GN, Say EAT, Sioufi K, Ferenczy S, Samara WA, Shields CL. 2017. VARIABILITY IN FOVEAL AVASCULAR ZONE AND CAPILLARY DENSITY USING OPTICAL COHERENCE TOMOGRAPHY ANGIOGRAPHY MACHINES IN HEALTHY EYES. Retina 37(11):2102-2111",
+  "doi": "10.1097/IAE.0000000000001458",
+  "pmid": "27997512",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/27997512/",
+  "read_as": "abstract",
+  "what_it_says": "The same 50 healthy eyes give capillary densities of 48% to 59% depending on device and method, while the superficial FAZ area agrees (0.27-0.29 mm2).",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Bonnin S, Mané V, Couturier A, Julien M, Paques M, Tadayoni R, Gaudric A. 2015. NEW INSIGHT INTO THE MACULAR DEEP VASCULAR PLEXUS IMAGED BY OPTICAL COHERENCE TOMOGRAPHY ANGIOGRAPHY. Retina 35(11):2347-2352",
+  "doi": "10.1097/IAE.0000000000000839",
+  "pmid": "26469532",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/26469532/",
+  "read_as": "abstract",
+  "what_it_says": "41 normal eyes: on average 7 pairs of arterioles and venules per 3x3 mm macular scan; the deep plexus consists of capillary vortices whose centres lie along the superficial venules.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Muraoka Y, Uji A, Ishikura M, Iida Y, Ooto S, Tsujikawa A. 2018. Segmentation of the Four-Layered Retinal Vasculature Using High-Resolution Optical Coherence Tomography Angiography Reveals the Microcirculation Unit. Invest Ophthalmol Vis Sci 59(15):5847-5853",
+  "doi": "10.1167/iovs.18-25301",
+  "pmid": "30535425",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/30535425/",
+  "read_as": "abstract",
+  "what_it_says": "10 healthy eyes, averaged high-resolution OCTA: four slabs in the macula; RPCs extend to the central macula; capillary-free zones around arteries in the GCL slab; vortices at the top and bottom of the INL centred on the venules.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Fouquet S, Vacca O, Sennlaub F, Paques M. 2017. The 3D Retinal Capillary Circulation in Pigs Reveals a Predominant Serial Organization. Invest Ophthalmol Vis Sci 58(13):5754-5763",
+  "doi": "10.1167/iovs.17-22097",
+  "pmid": "29114842",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/29114842/",
+  "read_as": "abstract",
+  "what_it_says": "PIG: arteries feed only the superficial plexus; RPCs and the deeper plexuses are fed from it in series; the deep plexus is a mosaic of watersheds about 300-600 um wide, each drained by one or two venules.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "McLeod D. 2010. Krogh cylinders in retinal development, panretinal hypoperfusion and diabetic retinopathy. Acta Ophthalmol 88(8):817-835",
+  "doi": "10.1111/j.1755-3768.2009.01796.x",
+  "pmid": "20064121",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/20064121/",
+  "read_as": "abstract",
+  "what_it_says": "Review: the periarterial capillary-free zone is the Krogh cylinder of the artery, set during development by arterial oxygen tension.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Krawitz BD, Mo S, Geyman LS, Agemy SA, Scripsema NK, Garcia PM, Chui TYP, Rosen RB. 2017. Acircularity index and axis ratio of the foveal avascular zone in diabetic eyes and healthy controls measured by optical coherence tomography angiography. Vision Res 139:177-186",
+  "doi": "10.1016/j.visres.2016.09.019",
+  "pmid": "28212983",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/28212983/",
+  "read_as": "abstract",
+  "what_it_says": "Acircularity index and axis ratio of the FAZ need no axial-length scaling; no numbers for healthy eyes in the abstract.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Arend O, Wolf S, Jung F, et al. 1991; Bresnick GH, et al. 1984; Laatikainen L, Larinkari J. 1977 (fluorescein angiographic FAZ sizes, as tabulated in Tam 2010, Table 1)",
+  "doi": "",
+  "pmid": "",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2868418/",
+  "read_as": "secondary",
+  "what_it_says": "FAZ by fluorescein angiography in non-diabetics: 0.231 mm2 (542 um), 0.350 mm2 (730 um), 0.221 mm2 (530 um) at age 10-39 and 0.292 mm2 (610 um) above 40; not opened at the primary sources.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Bonnin S, Gocho K, Norberg N, Gofas E, Lejoyeux R, Chaumette C, Grieve K, Couturier A, Paques M. 2024. Spatially resolved imaging of human macular capillaries using adaptive optics-enhanced optical coherence tomography angiography. Sci Rep 14(1):15540",
+  "doi": "10.1038/s41598-024-65534-y",
+  "pmid": "38969668",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11226425/",
+  "read_as": "full text",
+  "topic": "plexuses",
+  "what_it_says": "Adaptive-optics OCTA in 10 healthy eyes: central capillary-free zone 515 +- 228 um (SVP), 522 +- 240 um (ICP), 740 +- 184 um (DCP) in diameter; the innermost ring is supplied by the SVP in 8 of 10 eyes; no direct artery-to-DCP connections; the DCP is a mosaic of interconnected venous confluences; RPCs only in the nasal half of the macula."
+ },
+ {
+  "citation": "Cabral D, Fradinho AC, Pereira T, Ramakrishnan MS, Bacci T, An D, Tenreiro S, Seabra MC, Balaratnasingam C, Freund KB. 2022. Macular Vascular Imaging and Connectivity Analysis Using High-Resolution Optical Coherence Tomography. Transl Vis Sci Technol 11(6):2",
+  "doi": "10.1167/tvst.11.6.2",
+  "pmid": "35648637",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9172017/",
+  "read_as": "full text",
+  "topic": "plexuses",
+  "what_it_says": "High-resolution OCT in 8 healthy eyes: 9 +- 3 inflow and 10 +- 3 outflow pathways per mm2; arteriolar branches go to the superficial complex (78%) or directly to the ICP (22%); the DCP is fed only from the ICP; 75% of outflow through superficial venules, 21% through venules formed in the deep complex; DCP draining venules 20.5 +- 2.5 um."
+ },
+ {
+  "citation": "Tam J, Tiruveedhula P, Roorda A. 2011. Characterization of single-file flow through human retinal parafoveal capillaries using an adaptive optics scanning laser ophthalmoscope. Biomed Opt Express 2(4):781-793",
+  "doi": "10.1364/BOE.2.000781",
+  "pmid": "21483603",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3072121/",
+  "read_as": "full text",
+  "topic": "plexuses",
+  "what_it_says": "Only its Introduction was used: capillaries at the FAZ edge are single-layered and run tangentially, arterioles and venules approach radially, capillary density is lowest beside arterioles and highest at venules (its summary of earlier work, no numbers)."
+ },
+ {
+  "citation": "Jia Y, Simonett JM, Wang J, Hua X, Liu L, Hwang TS, Huang D. 2017. Wide-Field OCT Angiography Investigation of the Relationship Between Radial Peripapillary Capillary Plexus Density and Nerve Fiber Layer Thickness. Invest Ophthalmol Vis Sci 58(12):5188-5194",
+  "doi": "10.1167/iovs.17-22593",
+  "pmid": "29049718",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5637456/",
+  "read_as": "full text",
+  "what_it_says": "[added in verification] AngioVue montage of 8 x 8 mm on the disc in 10 healthy eyes: density of the radial peripapillary capillary plexus follows NFL thickness (R2 0.85) by a stacked-layer curve: none below an NFL thickness of 17.9 um, ceiling 84% of pixels, 19% apparent area density per 9 um layer at 15 um resolution, half the ceiling (42%) at 48 um; dense bed to about 5.0 mm superotemporally and 5.5 mm inferotemporally from the disc centre and above and below the macula.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Pinhas A, Razeen M, Dubow M, Gan A, Chui TY, Shah N, Mehta M, Gentile RC, Weitz R, Walsh JB, Sulai YN, Carroll J, Dubra A, Rosen RB. 2014. Assessment of perfused foveal microvascular density and identification of nonperfused capillaries in healthy and vasculopathic eyes. Invest Ophthalmol Vis Sci 55(12):8056-66",
+  "doi": "10.1167/iovs.14-15136",
+  "pmid": "25414179",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4266074/",
+  "read_as": "full text",
+  "what_it_says": "[added in verification] AOSLO fluorescein angiography within 800 um of the foveal centre in 16 healthy eyes (21 to 29 y): capillary length per area 42.0 +- 4.2 mm-1 (33 to 50) over 300 to 800 um, 35 mm-1 at 300 to 400 um, 46 mm-1 at 400 to 800 um; men 45.0 +- 3.0, women 40.0 +- 2.0; inferior 44.0 +- 4.2, temporal 39.0 +- 5.4; rises with inner retinal thickness up to about 100 um; fellow eyes agree. (PubMed Central page read directly.)",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Popovic Z, Knutsson P, Thaung J, Owner-Petersen M, Sjöstrand J. 2011. Noninvasive imaging of human foveal capillary network using dual-conjugate adaptive optics. Invest Ophthalmol Vis Sci 52(5):2649-55",
+  "doi": "10.1167/iovs.10-6054",
+  "pmid": "21228372",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/21228372/",
+  "read_as": "abstract",
+  "what_it_says": "[added in verification] Dual-conjugate adaptive optics in 5 healthy subjects: FAZ area 0.302 +- 0.100 mm2; capillary length per area 38.0 +- 4.0 mm-1 from the FAZ to 500 um and 36.4 +- 4.0 mm-1 to 750 um from the foveal centre; no difference between quadrants.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Welzel AM, Wagner FM, Lenz K, Gericke A, Fieß A, Wild PS, Lackner KJ, Beutel ME, Schmidtmann I, Münzel T, Tüscher O, Schattenberg J, Konstantinides S, Pfeiffer N, Schuster AK. 2026. Foveal Avascular Zone and Its Associations - An Analysis Using OCTA: Results From the Gutenberg Health Study. Transl Vis Sci Technol 15(10):39",
+  "doi": "10.1167/tvst.15.10.39",
+  "pmid": "42929705",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13722972/",
+  "read_as": "full text",
+  "what_it_says": "[added in verification] Population-based (Gutenberg Health Study), 1004 Caucasian adults of 45 to 84 y, Spectralis OCTA 10 x 10 deg, FAZ of the total retina measured manually: 0.27 +- 0.12 mm2, 5th to 95th percentile 0.08 to 0.47; women +0.04 mm2 (95% CI 0.03 to 0.06); -0.02 mm2 per mm of axial length, -0.01 after correction for magnification (P = 0.002); no association with age.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Teo ZL, Sun CZ, Chong CCY, Tham YC, Takahashi K, Majithia S, Teo CL, Rim TH, Chua J, Schmetterer L, Cheung CMG, Wong TY, Cheng CY, Tan ACS. 2022. Normative Data and Associations of OCT Angiography Measurements of the Macula: The Singapore Malay Eye Study. Ophthalmol Retina 6(11):1080-1088",
+  "doi": "10.1016/j.oret.2022.05.010",
+  "pmid": "35580772",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/35580772/",
+  "read_as": "abstract",
+  "what_it_says": "[added in verification] Population-based (Singapore Malay Eye Study), 1184 eyes of 749 adults over 50 y, Optovue OCTA: FAZ area 0.32 +- 0.11 mm2, perimeter 2.14 +- 0.38 mm; superficial vessel density 45.1 +- 4.2%, deep 44.4 +- 5.2%; larger FAZ in women and in shorter eyes.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Torres-Villaros H, Gaudric A, Dulière C, Erginay A, Lavia C, Le Boité H, Couturier A. 2026. Retinal Capillary Loss Is More Severe in the Midperiphery Than in the Macula in Eyes With Diabetic Retinopathy Compared to Healthy Eyes. Transl Vis Sci Technol 15(10):19",
+  "doi": "10.1167/tvst.15.10.19",
+  "pmid": "42878569",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13676227/",
+  "read_as": "full text",
+  "what_it_says": "[added in verification] PLEX Elite 200 kHz montage of 3 x 3 mm scans to 9 mm temporal, 10 healthy control eyes: flow-pixel density at 1 to 3 / 4 to 6 / 7 to 9 mm: SVP 38.2 +- 4.3 / 24.4 +- 4.1 / 20.6 +- 4.2%; ICP 27.8 +- 4.1 / 13.7 +- 5.5 / 4.1 +- 2.9%; DCP 30.6 +- 5.1 / 22.4 +- 7.0 / 22.7 +- 5.2%; the DCP plateaus beyond about 6 mm; the ICP is nearly absent at 7 to 9 mm. Same slabs as Lavia 2020, levels 5 to 12 points higher.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Tang W, Guo J, Zhuang X, Zhang T, Wang L, Wang K, Chang Q, Liu W, Xu G. 2021. Wide-Field Swept-Source Optical Coherence Tomography Angiography Analysis of the Periarterial Capillary-Free Zone in Branch Retinal Vein Occlusion. Transl Vis Sci Technol 10(2):9",
+  "doi": "10.1167/tvst.10.2.9",
+  "pmid": "34003897",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7881276/",
+  "read_as": "full text",
+  "what_it_says": "[added in verification] 12 x 12 mm swept-source OCTA, superficial slab; 35 healthy control eyes: periarterial capillary-free zone area over artery area 0.83 +- 0.16 beside first-order arteries (calibre 94.1 +- 16.1 um) and 1.14 +- 0.29 beside second-order arteries (62.4 +- 9.4 um). Its Discussion quotes (not opened at source) an older histological zone width of 50 um posteriorly and 120 um peripherally and Mase 2016's zone areas of 0.050 +- 0.007 and 0.070 +- 0.009 mm2 per 0.5 x 0.5 mm beside first- and second-order branches.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Hormel TT, Jia Y, Jian Y, Hwang TS, Bailey ST, Pennesi ME, Wilson DJ, Morrison JC, Huang D. 2021. Plexus-specific retinal vascular anatomy and pathologies as seen by projection-resolved optical coherence tomographic angiography. Prog Retin Eye Res 80:100878",
+  "doi": "10.1016/j.preteyeres.2020.100878",
+  "pmid": "32712135",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7855241/",
+  "read_as": "full text",
+  "what_it_says": "[added in verification] Review by the projection-resolved OCTA group (section 6 read): the NFL plexus is absent where the NFL is thinner than 18 um and stacks about every 47 um where it is thick; the lower limit of the ganglion cell layer plexus is 67% of the GCL + IPL thickness below the NFL/GCL border; ICP and DCP merge peripherally where the INL is thin; the plexuses form one ring at the fovea and the FAZ should be measured on the whole inner retina; the capillary network is neither strictly serial nor parallel.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Lombardo M, Parravano M, Serrao S, Ducoli P, Stirpe M, Lombardo G. 2013. Analysis of retinal capillaries in patients with type 1 diabetes and nonproliferative diabetic retinopathy using adaptive optics imaging. Retina 33(8):1630-9",
+  "doi": "10.1097/IAE.0b013e3182899326",
+  "pmid": "23492950",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/23492950/",
+  "read_as": "abstract",
+  "what_it_says": "[added in verification] Adaptive optics imaging of parafoveal capillaries: lumen calibre 7.31 +- 1.59 um in 8 healthy control eyes against 6.27 +- 1.63 um in 8 eyes with nonproliferative diabetic retinopathy.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Sobczak M, Walker BR, Gast T, Cassavaugh N, Carmichael-Martins A, Burns SA. 2025. Response of capillaries and small arterioles to full-field flicker is not dependent on local ganglion cell thickness. Biomed Opt Express 16(1):42-56",
+  "doi": "10.1364/BOE.544772",
+  "pmid": "39816155",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11729286/",
+  "read_as": "full text",
+  "what_it_says": "[added in verification] AOSLO in healthy eyes, two locations (within 2.5 deg and 4.5 to 8.5 deg of the fovea): baseline lumen of the analysed capillaries 6.0 +- 1.5 um, of arterioles 14.4 +- 4.8 um. (Results searched for diameters only.)",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Warner RL, de Castro A, Sawides L, Gast T, Sapoznik K, Luo T, Burns SA. 2020. Full-field flicker evoked changes in parafoveal retinal blood flow. Sci Rep 10(1):16051",
+  "doi": "10.1038/s41598-020-73032-0",
+  "pmid": "32994535",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7524838/",
+  "read_as": "full text",
+  "what_it_says": "[added in verification] AOSLO in nine healthy young subjects: baseline diameters of the measured capillaries 6.01 to 9.17 um, arterioles 13.66 to 32.09 um, venules 17.22 to 41.24 um (a few selected vessels). (Searched for diameters only.)",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Xu X, Yannuzzi NA, Fernández-Avellaneda P, Echegaray JJ, Tran KD, Russell JF, Patel NA, Hussain RM, Sarraf D, Freund KB. 2019. Differentiating Veins From Arteries on Optical Coherence Tomography Angiography by Identifying Deep Capillary Plexus Vortices. Am J Ophthalmol 207:363-372",
+  "doi": "10.1016/j.ajo.2019.06.009",
+  "pmid": "31226248",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/31226248/",
+  "read_as": "abstract",
+  "what_it_says": "[added in verification] Graders tell retinal veins from arteries on AngioVue en face slabs with 94.7 +- 2.6% accuracy when they mark veins by the vortices of the deep capillary plexus, 75.4 +- 6.0% with the periarterial capillary-free zone alone, 50.4 +- 17.0% unaided.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Spaide RF, Curcio CA. 2017. Evaluation of Segmentation of the Superficial and Deep Vascular Layers of the Retina by Optical Coherence Tomography Angiography Instruments in Normal Eyes. JAMA Ophthalmol 135(3):259-262",
+  "doi": "10.1001/jamaophthalmol.2016.5327",
+  "pmid": "28097291",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/28097291/",
+  "read_as": "abstract",
+  "what_it_says": "[added in verification] One normal eye on three OCTA instruments against one histological section: default slabs for the superficial plexus include the deep plexus in the central macula on all three; none follows the anatomical layers.",
+  "topic": "plexuses"
+ },
+ {
+  "citation": "Barbosa M, Maddess T, Ahn S, Chan-Ling T. 2019. Novel morphometric analysis of higher order structure of human radial peri-papillary capillaries: relevance to retinal perfusion efficiency and age. Sci Rep 9(1):13464",
+  "doi": "10.1038/s41598-019-49443-z",
+  "pmid": "31530831",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6748979/",
+  "read_as": "full text",
+  "what_it_says": "[added in verification] Confocal stacks of radial peripapillary capillaries from 62 human donor retinas (9 to 84 y), shape measures against age; no capillary lengths or spacings found in the text searched.",
+  "topic": "plexuses"
+ }
+]

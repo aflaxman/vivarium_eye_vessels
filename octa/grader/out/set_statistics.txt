@@ -1,0 +1,230 @@
+g1_sprouts_dvc | removed: {'thin': 0.001, 'zone_found': 1.0}
+    thin          lines, mm/mm2                                              real    1.120  before    3.490  now    1.523
+    thin          lines grown by a pixel, marked fraction                    real    0.036  before    0.077  now    0.050
+g1_sprouts_inner | removed: {'large': 0.0, 'large_pieces_removed_share': 0.0}
+    large         marked fraction                                            real    0.066  before    0.062  now    0.059
+    large         skeleton, mm/mm2                                           real    2.809  before    2.744  now    2.038
+    large         stroke, px (area over skeleton)                            real    2.371  before    2.274  now    2.947
+    large         skeleton 1-2 px wide                                       real    0.712  before    0.935  now    0.574
+    large         skeleton 3-4 px wide                                       real    0.255  before    0.065  now    0.396
+    large         skeleton 5+ px wide                                        real    0.033  before    0.000  now    0.029
+g1_sprouts_svc | removed: {'all': 0.0, 'thick': 0.0, 'thin': 0.011}
+    all           marked fraction                                            real    0.434  before    0.537  now    0.513
+    all           skeleton, mm/mm2                                           real   26.060  before   35.156  now   30.654
+    all           stroke, px (area over skeleton)                            real    1.694  before    1.550  now    1.698
+    all           skeleton 1-2 px wide                                       real    0.868  before    0.865  now    0.776
+    all           skeleton 3-4 px wide                                       real    0.130  before    0.124  now    0.179
+    all           skeleton 5+ px wide                                        real    0.002  before    0.011  now    0.045
+    thick         marked fraction                                            real    0.157  before    0.224  now    0.171
+    thick         skeleton, mm/mm2                                           real    6.207  before    7.380  now    6.179
+    thick         stroke, px (area over skeleton)                            real    2.573  before    3.077  now    2.809
+    thick         skeleton 1-2 px wide                                       real    0.587  before    0.397  now    0.527
+    thick         skeleton 3-4 px wide                                       real    0.376  before    0.533  now    0.409
+    thick         skeleton 5+ px wide                                        real    0.037  before    0.069  now    0.064
+    thin          lines, mm/mm2                                              real    9.986  before   17.822  now   13.428
+    thin          lines off thick, mm/mm2                                    real    4.529  before    8.209  now    7.604
+    thin          share of line pixels on thick                              real    0.514  before    0.467  now    0.408
+    thick_or_thin thick or thin, marked fraction                             real    0.198  before    0.309  now    0.241
+    all           marked fraction, regions beside the fovea (91 px)          real    0.473  before    0.541  now    0.513
+    all           marked fraction, region on the fovea (91 px)               real    0.268  before    0.305  now    0.257
+    all           skeleton, mm/mm2, regions beside the fovea (91 px)         real   28.491  before   35.783  now   31.059
+    all           skeleton, mm/mm2, region on the fovea (91 px)              real   15.727  before   19.960  now   17.232
+    all           stroke, px (area over skeleton), regions beside the fovea (91 px) real    1.681  before    1.535  now    1.676
+    all           stroke, px (area over skeleton), region on the fovea (91 px) real    1.746  before    1.555  now    1.514
+g1_units_dvc | removed: {'thin': 0.0, 'zone_found': 1.0}
+    thin          lines, mm/mm2                                              real    1.120  before    3.048  now    1.315
+    thin          lines grown by a pixel, marked fraction                    real    0.036  before    0.067  now    0.043
+g1_units_inner | removed: {'large': 0.0, 'large_pieces_removed_share': 0.0}
+    large         marked fraction                                            real    0.066  before    0.061  now    0.061
+    large         skeleton, mm/mm2                                           real    2.809  before    2.731  now    2.010
+    large         stroke, px (area over skeleton)                            real    2.371  before    2.267  now    3.067
+    large         skeleton 1-2 px wide                                       real    0.712  before    0.935  now    0.528
+    large         skeleton 3-4 px wide                                       real    0.255  before    0.065  now    0.434
+    large         skeleton 5+ px wide                                        real    0.033  before    0.000  now    0.038
+g1_units_svc | removed: {'all': 0.0, 'thick': 0.0, 'thin': 0.005}
+    all           marked fraction                                            real    0.434  before    0.469  now    0.448
+    all           skeleton, mm/mm2                                           real   26.060  before   28.586  now   24.867
+    all           stroke, px (area over skeleton)                            real    1.694  before    1.662  now    1.824
+    all           skeleton 1-2 px wide                                       real    0.868  before    0.846  now    0.750
+    all           skeleton 3-4 px wide                                       real    0.130  before    0.142  now    0.207
+    all           skeleton 5+ px wide                                        real    0.002  before    0.011  now    0.044
+    thick         marked fraction                                            real    0.157  before    0.251  now    0.190
+    thick         skeleton, mm/mm2                                           real    6.207  before    8.460  now    6.743
+    thick         stroke, px (area over skeleton)                            real    2.573  before    3.005  now    2.860
+    thick         skeleton 1-2 px wide                                       real    0.587  before    0.409  now    0.501
+    thick         skeleton 3-4 px wide                                       real    0.376  before    0.516  now    0.432
+    thick         skeleton 5+ px wide                                        real    0.037  before    0.075  now    0.068
+    thin          lines, mm/mm2                                              real    9.986  before   18.172  now   13.323
+    thin          lines off thick, mm/mm2                                    real    4.529  before    6.839  now    6.556
+    thin          share of line pixels on thick                              real    0.514  before    0.577  now    0.478
+    thick_or_thin thick or thin, marked fraction                             real    0.198  before    0.314  now    0.250
+    all           marked fraction, regions beside the fovea (91 px)          real    0.473  before    0.460  now    0.442
+    all           marked fraction, region on the fovea (91 px)               real    0.268  before    0.248  now    0.202
+    all           skeleton, mm/mm2, regions beside the fovea (91 px)         real   28.491  before   28.164  now   24.664
+    all           skeleton, mm/mm2, region on the fovea (91 px)              real   15.727  before   15.305  now   12.722
+    all           stroke, px (area over skeleton), regions beside the fovea (91 px) real    1.681  before    1.656  now    1.818
+    all           stroke, px (area over skeleton), region on the fovea (91 px) real    1.746  before    1.648  now    1.602
+g1l_sprouts_dvc | removed: {'thin': 0.001, 'zone_found': 1.0}
+    thin          lines, mm/mm2                                              real    1.120  before    3.490  now    1.905
+    thin          lines grown by a pixel, marked fraction                    real    0.036  before    0.077  now    0.062
+g1l_sprouts_svc | removed: {'all': 0.0, 'thick': 0.0, 'thin': 0.002}
+    all           marked fraction                                            real    0.434  before    0.537  now    0.548
+    all           skeleton, mm/mm2                                           real   26.060  before   35.156  now   31.124
+    all           stroke, px (area over skeleton)                            real    1.694  before    1.550  now    1.787
+    all           skeleton 1-2 px wide                                       real    0.868  before    0.865  now    0.736
+    all           skeleton 3-4 px wide                                       real    0.130  before    0.124  now    0.204
+    all           skeleton 5+ px wide                                        real    0.002  before    0.011  now    0.060
+    thick         marked fraction                                            real    0.157  before    0.224  now    0.211
+    thick         skeleton, mm/mm2                                           real    6.207  before    7.380  now    8.547
+    thick         stroke, px (area over skeleton)                            real    2.573  before    3.077  now    2.502
+    thick         skeleton 1-2 px wide                                       real    0.587  before    0.397  now    0.618
+    thick         skeleton 3-4 px wide                                       real    0.376  before    0.533  now    0.332
+    thick         skeleton 5+ px wide                                        real    0.037  before    0.069  now    0.050
+    thin          lines, mm/mm2                                              real    9.986  before   17.822  now   20.856
+    thin          lines off thick, mm/mm2                                    real    4.529  before    8.209  now   11.881
+    thin          share of line pixels on thick                              real    0.514  before    0.467  now    0.397
+    thick_or_thin thick or thin, marked fraction                             real    0.198  before    0.309  now    0.317
+    all           marked fraction, regions beside the fovea (91 px)          real    0.473  before    0.541  now    0.550
+    all           marked fraction, region on the fovea (91 px)               real    0.268  before    0.305  now    0.282
+    all           skeleton, mm/mm2, regions beside the fovea (91 px)         real   28.491  before   35.783  now   31.755
+    all           skeleton, mm/mm2, region on the fovea (91 px)              real   15.727  before   19.960  now   17.913
+    all           stroke, px (area over skeleton), regions beside the fovea (91 px) real    1.681  before    1.535  now    1.759
+    all           stroke, px (area over skeleton), region on the fovea (91 px) real    1.746  before    1.555  now    1.595
+g1l_units_dvc | removed: {'thin': 0.0, 'zone_found': 1.0}
+    thin          lines, mm/mm2                                              real    1.120  before    3.048  now    1.672
+    thin          lines grown by a pixel, marked fraction                    real    0.036  before    0.067  now    0.054
+g1l_units_svc | removed: {'all': 0.0, 'thick': 0.0, 'thin': 0.002}
+    all           marked fraction                                            real    0.434  before    0.469  now    0.477
+    all           skeleton, mm/mm2                                           real   26.060  before   28.586  now   25.661
+    all           stroke, px (area over skeleton)                            real    1.694  before    1.662  now    1.887
+    all           skeleton 1-2 px wide                                       real    0.868  before    0.846  now    0.716
+    all           skeleton 3-4 px wide                                       real    0.130  before    0.142  now    0.228
+    all           skeleton 5+ px wide                                        real    0.002  before    0.011  now    0.055
+    thick         marked fraction                                            real    0.157  before    0.251  now    0.234
+    thick         skeleton, mm/mm2                                           real    6.207  before    8.460  now    9.323
+    thick         stroke, px (area over skeleton)                            real    2.573  before    3.005  now    2.544
+    thick         skeleton 1-2 px wide                                       real    0.587  before    0.409  now    0.593
+    thick         skeleton 3-4 px wide                                       real    0.376  before    0.516  now    0.353
+    thick         skeleton 5+ px wide                                        real    0.037  before    0.075  now    0.054
+    thin          lines, mm/mm2                                              real    9.986  before   18.172  now   19.002
+    thin          lines off thick, mm/mm2                                    real    4.529  before    6.839  now    8.892
+    thin          share of line pixels on thick                              real    0.514  before    0.577  now    0.496
+    thick_or_thin thick or thin, marked fraction                             real    0.198  before    0.314  now    0.315
+    all           marked fraction, regions beside the fovea (91 px)          real    0.473  before    0.460  now    0.472
+    all           marked fraction, region on the fovea (91 px)               real    0.268  before    0.248  now    0.222
+    all           skeleton, mm/mm2, regions beside the fovea (91 px)         real   28.491  before   28.164  now   25.493
+    all           skeleton, mm/mm2, region on the fovea (91 px)              real   15.727  before   15.305  now   13.642
+    all           stroke, px (area over skeleton), regions beside the fovea (91 px) real    1.681  before    1.656  now    1.879
+    all           stroke, px (area over skeleton), region on the fovea (91 px) real    1.746  before    1.648  now    1.646
+g1lumen_sprouts_inner | removed: {}
+    large         marked fraction                                            real    0.066  before    0.062  now    0.084
+    large         skeleton, mm/mm2                                           real    2.809  before    2.744  now    3.284
+    large         stroke, px (area over skeleton)                            real    2.371  before    2.274  now    2.579
+    large         skeleton 1-2 px wide                                       real    0.712  before    0.935  now    0.734
+    large         skeleton 3-4 px wide                                       real    0.255  before    0.065  now    0.262
+    large         skeleton 5+ px wide                                        real    0.033  before    0.000  now    0.005
+g1lumen_units_inner | removed: {}
+    large         marked fraction                                            real    0.066  before    0.061  now    0.082
+    large         skeleton, mm/mm2                                           real    2.809  before    2.731  now    3.220
+    large         stroke, px (area over skeleton)                            real    2.371  before    2.267  now    2.569
+    large         skeleton 1-2 px wide                                       real    0.712  before    0.935  now    0.729
+    large         skeleton 3-4 px wide                                       real    0.255  before    0.065  now    0.266
+    large         skeleton 5+ px wide                                        real    0.033  before    0.000  now    0.005
+g1s_sprouts_dvc | removed: {'thin': 0.001, 'zone_found': 1.0}
+    thin          lines, mm/mm2                                              real    1.120  before    3.490  now    1.149
+    thin          lines grown by a pixel, marked fraction                    real    0.036  before    0.077  now    0.038
+g1s_sprouts_svc | removed: {'all': 0.0, 'thick': 0.0, 'thin': 0.024}
+    all           marked fraction                                            real    0.434  before    0.537  now    0.475
+    all           skeleton, mm/mm2                                           real   26.060  before   35.156  now   29.174
+    all           stroke, px (area over skeleton)                            real    1.694  before    1.550  now    1.652
+    all           skeleton 1-2 px wide                                       real    0.868  before    0.865  now    0.806
+    all           skeleton 3-4 px wide                                       real    0.130  before    0.124  now    0.160
+    all           skeleton 5+ px wide                                        real    0.002  before    0.011  now    0.034
+    thick         marked fraction                                            real    0.157  before    0.224  now    0.138
+    thick         skeleton, mm/mm2                                           real    6.207  before    7.380  now    4.477
+    thick         stroke, px (area over skeleton)                            real    2.573  before    3.077  now    3.117
+    thick         skeleton 1-2 px wide                                       real    0.587  before    0.397  now    0.431
+    thick         skeleton 3-4 px wide                                       real    0.376  before    0.533  now    0.489
+    thick         skeleton 5+ px wide                                        real    0.037  before    0.069  now    0.080
+    thin          lines, mm/mm2                                              real    9.986  before   17.822  now    7.878
+    thin          lines off thick, mm/mm2                                    real    4.529  before    8.209  now    3.883
+    thin          share of line pixels on thick                              real    0.514  before    0.467  now    0.482
+    thick_or_thin thick or thin, marked fraction                             real    0.198  before    0.309  now    0.174
+    all           marked fraction, regions beside the fovea (91 px)          real    0.473  before    0.541  now    0.473
+    all           marked fraction, region on the fovea (91 px)               real    0.268  before    0.305  now    0.231
+    all           skeleton, mm/mm2, regions beside the fovea (91 px)         real   28.491  before   35.783  now   29.289
+    all           skeleton, mm/mm2, region on the fovea (91 px)              real   15.727  before   19.960  now   15.814
+    all           stroke, px (area over skeleton), regions beside the fovea (91 px) real    1.681  before    1.535  now    1.638
+    all           stroke, px (area over skeleton), region on the fovea (91 px) real    1.746  before    1.555  now    1.480
+g1s_units_dvc | removed: {'thin': 0.0, 'zone_found': 1.0}
+    thin          lines, mm/mm2                                              real    1.120  before    3.048  now    0.982
+    thin          lines grown by a pixel, marked fraction                    real    0.036  before    0.067  now    0.032
+g1s_units_svc | removed: {'all': 0.0, 'thick': 0.0, 'thin': 0.013}
+    all           marked fraction                                            real    0.434  before    0.469  now    0.416
+    all           skeleton, mm/mm2                                           real   26.060  before   28.586  now   23.476
+    all           stroke, px (area over skeleton)                            real    1.694  before    1.662  now    1.796
+    all           skeleton 1-2 px wide                                       real    0.868  before    0.846  now    0.775
+    all           skeleton 3-4 px wide                                       real    0.130  before    0.142  now    0.189
+    all           skeleton 5+ px wide                                        real    0.002  before    0.011  now    0.035
+    thick         marked fraction                                            real    0.157  before    0.251  now    0.150
+    thick         skeleton, mm/mm2                                           real    6.207  before    8.460  now    4.758
+    thick         stroke, px (area over skeleton)                            real    2.573  before    3.005  now    3.205
+    thick         skeleton 1-2 px wide                                       real    0.587  before    0.409  now    0.396
+    thick         skeleton 3-4 px wide                                       real    0.376  before    0.516  now    0.518
+    thick         skeleton 5+ px wide                                        real    0.037  before    0.075  now    0.086
+    thin          lines, mm/mm2                                              real    9.986  before   18.172  now    8.745
+    thin          lines off thick, mm/mm2                                    real    4.529  before    6.839  now    4.198
+    thin          share of line pixels on thick                              real    0.514  before    0.577  now    0.494
+    thick_or_thin thick or thin, marked fraction                             real    0.198  before    0.314  now    0.189
+    all           marked fraction, regions beside the fovea (91 px)          real    0.473  before    0.460  now    0.410
+    all           marked fraction, region on the fovea (91 px)               real    0.268  before    0.248  now    0.181
+    all           skeleton, mm/mm2, regions beside the fovea (91 px)         real   28.491  before   28.164  now   23.232
+    all           skeleton, mm/mm2, region on the fovea (91 px)              real   15.727  before   15.305  now   11.474
+    all           stroke, px (area over skeleton), regions beside the fovea (91 px) real    1.681  before    1.656  now    1.791
+    all           stroke, px (area over skeleton), region on the fovea (91 px) real    1.746  before    1.648  now    1.593
+g1w_sprouts_svc | removed: {'all': 0.0, 'thick': 0.0, 'thin': 0.011}
+    all           marked fraction                                            real    0.434  before    0.537  now    0.513
+    all           skeleton, mm/mm2                                           real   26.060  before   35.156  now   30.654
+    all           stroke, px (area over skeleton)                            real    1.694  before    1.550  now    1.698
+    all           skeleton 1-2 px wide                                       real    0.868  before    0.865  now    0.776
+    all           skeleton 3-4 px wide                                       real    0.130  before    0.124  now    0.179
+    all           skeleton 5+ px wide                                        real    0.002  before    0.011  now    0.045
+    thick         marked fraction                                            real    0.157  before    0.224  now    0.171
+    thick         skeleton, mm/mm2                                           real    6.207  before    7.380  now    6.179
+    thick         stroke, px (area over skeleton)                            real    2.573  before    3.077  now    2.809
+    thick         skeleton 1-2 px wide                                       real    0.587  before    0.397  now    0.527
+    thick         skeleton 3-4 px wide                                       real    0.376  before    0.533  now    0.409
+    thick         skeleton 5+ px wide                                        real    0.037  before    0.069  now    0.064
+    thin          lines, mm/mm2                                              real    9.986  before   17.822  now   13.619
+    thin          lines off thick, mm/mm2                                    real    4.529  before    8.209  now    8.032
+    thin          share of line pixels on thick                              real    0.514  before    0.467  now    0.403
+    thick_or_thin thick or thin, marked fraction                             real    0.198  before    0.309  now    0.242
+    all           marked fraction, regions beside the fovea (91 px)          real    0.473  before    0.541  now    0.513
+    all           marked fraction, region on the fovea (91 px)               real    0.268  before    0.305  now    0.257
+    all           skeleton, mm/mm2, regions beside the fovea (91 px)         real   28.491  before   35.783  now   31.059
+    all           skeleton, mm/mm2, region on the fovea (91 px)              real   15.727  before   19.960  now   17.232
+    all           stroke, px (area over skeleton), regions beside the fovea (91 px) real    1.681  before    1.535  now    1.676
+    all           stroke, px (area over skeleton), region on the fovea (91 px) real    1.746  before    1.555  now    1.514
+g1w_units_svc | removed: {'all': 0.0, 'thick': 0.0, 'thin': 0.005}
+    all           marked fraction                                            real    0.434  before    0.469  now    0.448
+    all           skeleton, mm/mm2                                           real   26.060  before   28.586  now   24.867
+    all           stroke, px (area over skeleton)                            real    1.694  before    1.662  now    1.824
+    all           skeleton 1-2 px wide                                       real    0.868  before    0.846  now    0.750
+    all           skeleton 3-4 px wide                                       real    0.130  before    0.142  now    0.207
+    all           skeleton 5+ px wide                                        real    0.002  before    0.011  now    0.044
+    thick         marked fraction                                            real    0.157  before    0.251  now    0.190
+    thick         skeleton, mm/mm2                                           real    6.207  before    8.460  now    6.743
+    thick         stroke, px (area over skeleton)                            real    2.573  before    3.005  now    2.860
+    thick         skeleton 1-2 px wide                                       real    0.587  before    0.409  now    0.501
+    thick         skeleton 3-4 px wide                                       real    0.376  before    0.516  now    0.432
+    thick         skeleton 5+ px wide                                        real    0.037  before    0.075  now    0.068
+    thin          lines, mm/mm2                                              real    9.986  before   18.172  now   13.354
+    thin          lines off thick, mm/mm2                                    real    4.529  before    6.839  now    6.861
+    thin          share of line pixels on thick                              real    0.514  before    0.577  now    0.473
+    thick_or_thin thick or thin, marked fraction                             real    0.198  before    0.314  now    0.252
+    all           marked fraction, regions beside the fovea (91 px)          real    0.473  before    0.460  now    0.442
+    all           marked fraction, region on the fovea (91 px)               real    0.268  before    0.248  now    0.202
+    all           skeleton, mm/mm2, regions beside the fovea (91 px)         real   28.491  before   28.164  now   24.664
+    all           skeleton, mm/mm2, region on the fovea (91 px)              real   15.727  before   15.305  now   12.722
+    all           stroke, px (area over skeleton), regions beside the fovea (91 px) real    1.681  before    1.656  now    1.818
+    all           stroke, px (area over skeleton), region on the fovea (91 px) real    1.746  before    1.648  now    1.602

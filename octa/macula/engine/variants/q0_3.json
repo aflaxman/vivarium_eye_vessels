@@ -1,0 +1,8 @@
+{
+ "name": "q0_3",
+ "note": "adaptation to flow takes over at 3 mm2 instead of 6.93 (everywhere)",
+ "plexus": {
+  "q0": 3.0
+ },
+ "geometry": {}
+}

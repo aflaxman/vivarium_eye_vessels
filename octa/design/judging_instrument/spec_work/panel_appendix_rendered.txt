@@ -1,0 +1,48 @@
+| 040 | export | plex | superficial | growth | 2001 | 5 / 2 / 2 | 3.0 | 3.0 | 2.3 |
+| 065 | export | plex | superficial | growth | 57 | 4 / 2 / 2 | 2.7 | 3.0 | 2.3 |
+| 025 | export | plex | superficial | mesh | 2001 | 4 / 3 / 2 | 3.0 | 3.0 | 2.3 |
+| 018 | export | plex | superficial | mesh | 57 | 5 / 3 / 2 | 3.3 | 3.3 | 2.3 |
+| 068 | export | plex | superficial | units | 2001 | 3 / 3 / 2 | 2.7 | 3.0 | 2.3 |
+| 004 | export | plex | superficial | units | 57 | 4 / 3 / 2 | 3.0 | 3.0 | 2.3 |
+| 029 | thin volume | plex | superficial | growth | 2001 | 3 / 5 / 3 | 3.7 | 2.0 | 2.7 |
+| 070 | thin volume | plex | superficial | growth | 57 | 3 / 4 / 4 | 3.7 | 2.3 | 2.7 |
+| 041 | thin volume | plex | superficial | mesh | 2001 | 4 / 5 / 4 | 4.3 | 2.3 | 2.7 |
+| 005 | thin volume | plex | superficial | mesh | 57 | 4 / 5 / 5 | 4.7 | 3.0 | 3.0 |
+| 066 | thin volume | plex | superficial | units | 2001 | 4 / 4 / 4 | 4.0 | 2.3 | 2.7 |
+| 015 | thin volume | plex | superficial | units | 57 | 4 / 6 / 5 | 5.0 | 3.0 | 3.0 |
+| 061 | export | triton | superficial | growth | 2001 | 9 / 7 / 3 | 6.3 | 3.3 | 4.7 |
+| 057 | export | triton | superficial | growth | 57 | 8 / 7 / 3 | 6.0 | 3.3 | 4.7 |
+| 007 | export | triton | superficial | mesh | 2001 | 10 / 10 / 3 | 7.7 | 3.7 | 4.7 |
+| 058 | export | triton | superficial | mesh | 57 | 11 / 12 / 4 | 9.0 | 4.0 | 4.7 |
+| 026 | export | triton | superficial | units | 2001 | 8 / 15 / 3 | 8.7 | 3.3 | 4.7 |
+| 023 | export | triton | superficial | units | 57 | 10 / 18 / 3 | 10.3 | 4.0 | 4.7 |
+| 072 | thin volume | triton | superficial | growth | 2001 | 22 / 7 / 8 | 12.3 | 3.7 | 5.0 |
+| 001 | thin volume | triton | superficial | growth | 57 | 12 / 6 / 9 | 9.0 | 3.7 | 4.3 |
+| 035 | thin volume | triton | superficial | mesh | 2001 | 15 / 10 / 8 | 11.0 | 3.3 | 4.3 |
+| 013 | thin volume | triton | superficial | mesh | 57 | 24 / 12 / 12 | 16.0 | 4.3 | 5.0 |
+| 044 | thin volume | triton | superficial | units | 2001 | 9 / 10 / 7 | 8.7 | 3.3 | 4.3 |
+| 011 | thin volume | triton | superficial | units | 57 | 10 / 15 / 7 | 10.7 | 3.3 | 4.3 |
+| 055 | export | plex | deep | growth | 2001 | 3 / 2 / 1 | 2.0 | 2.0 | 2.3 |
+| 056 | export | plex | deep | growth | 57 | 3 / 2 / 1 | 2.0 | 2.0 | 2.3 |
+| 059 | export | plex | deep | mesh | 2001 | 4 / 4 / 2 | 3.3 | 3.0 | 2.7 |
+| 002 | export | plex | deep | mesh | 57 | 4 / 4 / 1 | 3.0 | 2.7 | 2.7 |
+| 049 | export | plex | deep | units | 2001 | 3 / 4 / 2 | 3.0 | 2.0 | 2.7 |
+| 069 | export | plex | deep | units | 57 | 3 / 3 / 2 | 2.7 | 2.3 | 2.7 |
+| 051 | thin volume | plex | deep | growth | 2001 | 3 / 4 / 3 | 3.3 | 2.0 | 2.7 |
+| 021 | thin volume | plex | deep | growth | 57 | 3 / 4 / 3 | 3.3 | 2.0 | 2.7 |
+| 022 | thin volume | plex | deep | mesh | 2001 | 3 / 6 / 4 | 4.3 | 2.0 | 2.7 |
+| 009 | thin volume | plex | deep | mesh | 57 | 3 / 5 / 3 | 3.7 | 2.0 | 2.7 |
+| 050 | thin volume | plex | deep | units | 2001 | 4 / 7 / 5 | 5.3 | 2.0 | 2.7 |
+| 006 | thin volume | plex | deep | units | 57 | 4 / 7 / 4 | 5.0 | 2.0 | 2.7 |
+| 043 | export | triton | deep | growth | 2001 | 5 / 3 / 2 | 3.3 | 2.3 | 3.3 |
+| 036 | export | triton | deep | growth | 57 | 5 / 3 / 1 | 3.0 | 2.3 | 3.3 |
+| 042 | export | triton | deep | mesh | 2001 | 8 / 8 / 5 | 7.0 | 3.3 | 4.3 |
+| 038 | export | triton | deep | mesh | 57 | 8 / 9 / 4 | 7.0 | 3.3 | 4.7 |
+| 045 | export | triton | deep | units | 2001 | 9 / 10 / 4 | 7.7 | 3.7 | 4.3 |
+| 016 | export | triton | deep | units | 57 | 10 / 12 / 5 | 9.0 | 3.7 | 4.3 |
+| 048 | thin volume | triton | deep | growth | 2001 | 5 / 3 / 5 | 4.3 | 2.7 | 3.3 |
+| 019 | thin volume | triton | deep | growth | 57 | 4 / 3 / 4 | 3.7 | 2.7 | 3.0 |
+| 003 | thin volume | triton | deep | mesh | 2001 | 6 / 6 / 6 | 6.0 | 3.0 | 4.0 |
+| 071 | thin volume | triton | deep | mesh | 57 | 7 / 6 / 8 | 7.0 | 3.3 | 4.0 |
+| 054 | thin volume | triton | deep | units | 2001 | 7 / 8 / 8 | 7.7 | 3.0 | 4.0 |
+| 024 | thin volume | triton | deep | units | 57 | 7 / 10 / 6 | 7.7 | 3.0 | 4.0 |

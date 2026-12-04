@@ -1,0 +1,8 @@
+{
+ "name": "fg0",
+ "note": "no template round the fovea",
+ "plexus": {
+  "foveal_gain": 0.0
+ },
+ "geometry": {}
+}

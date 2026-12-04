@@ -1,0 +1,15 @@
+{
+ "preset": "triton_3mm",
+ "field_mm": 3.0,
+ "mine_s": 12.801146186000551,
+ "mine_cpu_s": 10.502315208999999,
+ "mine_peak_mb": 591.78125,
+ "mine_computed": true,
+ "theirs_s": 28.895903071999783,
+ "theirs_cpu_s": 24.833092879,
+ "theirs_peak_mb": 1626.5234375,
+ "same_key": true,
+ "identical": true,
+ "largest_difference": 0.0,
+ "rows": 15
+}

@@ -1,0 +1,20 @@
+stage 1 finer (23 s)
+  Z_HI 1.375 Z_LO 1.250 L 0: cost 0.1697 = miss 0.153 + length 0.017 (L 4.65); precision 0.809
+  Z_HI 1.500 Z_LO 1.000 L 4: cost 0.1768 = miss 0.175 + length 0.001 (L 4.57); precision 0.841
+  Z_HI 1.375 Z_LO 1.250 L 4: cost 0.1786 = miss 0.166 + length 0.013 (L 4.51); precision 0.831
+  Z_HI 1.375 Z_LO 1.125 L 6: cost 0.1800 = miss 0.174 + length 0.006 (L 4.54); precision 0.841
+  Z_HI 1.500 Z_LO 1.000 L 0: cost 0.1840 = miss 0.165 + length 0.019 (L 4.66); precision 0.826
+  Z_HI 1.500 Z_LO 0.875 L 6: cost 0.1895 = miss 0.185 + length 0.004 (L 4.59); precision 0.842
+stage 2 (74 s): graders F 0.1567
+   {'form': 'bright pixels beside the line', 'sigma': 0.5, 'reach': 2.5, 'level': 0.4, 'cost': 0.3096, 'miss': 0.2593, 'fraction': 0.0203, 'width': 0.03, 'found': 0.7407, 'precision': 0.7218, 'F': 0.1599, 'dice': 0.7294}
+   {'form': 'bright pixels beside the line', 'sigma': 0.5, 'reach': 2.0, 'level': 0.4, 'cost': 0.3401, 'miss': 0.2832, 'fraction': 0.0405, 'width': 0.0164, 'found': 0.7168, 'precision': 0.7423, 'F': 0.1505, 'dice': 0.7277}
+   {'form': 'bright pixels beside the line', 'sigma': 0.7, 'reach': 3.0, 'level': 0.6, 'cost': 0.3609, 'miss': 0.2767, 'fraction': 0.0433, 'width': 0.0409, 'found': 0.7233, 'precision': 0.7503, 'F': 0.15, 'dice': 0.7348}
+   {'form': 'bright pixels beside the line', 'sigma': 0.7, 'reach': 2.0, 'level': 0.4, 'cost': 0.3669, 'miss': 0.2628, 'fraction': 0.0071, 'width': 0.0969, 'found': 0.7372, 'precision': 0.7383, 'F': 0.1556, 'dice': 0.7359}
+   {'form': 'bright pixels beside the line', 'sigma': 0.5, 'reach': 3.0, 'level': 0.4, 'cost': 0.3769, 'miss': 0.2474, 'fraction': 0.0728, 'width': 0.0567, 'found': 0.7526, 'precision': 0.696, 'F': 0.1685, 'dice': 0.7215}
+   {'form': 'bright pixels beside the line', 'sigma': 0.7, 'reach': 2.5, 'level': 0.6, 'cost': 0.3949, 'miss': 0.286, 'fraction': 0.0768, 'width': 0.0322, 'found': 0.714, 'precision': 0.7659, 'F': 0.1451, 'dice': 0.7374}
+   {'form': 'bright pixels beside the line', 'sigma': 0.7, 'reach': 2.5, 'level': 0.4, 'cost': 0.4001, 'miss': 0.2374, 'fraction': 0.053, 'width': 0.1096, 'found': 0.7626, 'precision': 0.7191, 'F': 0.1652, 'dice': 0.7384}
+   {'form': 'bright pixels beside the line', 'sigma': 0.7, 'reach': 3.0, 'level': 0.4, 'cost': 0.4061, 'miss': 0.2255, 'fraction': 0.0996, 'width': 0.0809, 'found': 0.7745, 'precision': 0.6971, 'F': 0.1731, 'dice': 0.732}
+   {'form': 'bright pixels beside the line', 'sigma': 1.0, 'reach': 3.0, 'level': 0.6, 'cost': 0.4065, 'miss': 0.2738, 'fraction': 0.0494, 'width': 0.0833, 'found': 0.7262, 'precision': 0.7576, 'F': 0.1491, 'dice': 0.7397}
+   {'form': 'bright pixels beside the line', 'sigma': 0.5, 'reach': 3.0, 'level': 0.6, 'cost': 0.4292, 'miss': 0.291, 'fraction': 0.0471, 'width': 0.091, 'found': 0.709, 'precision': 0.7387, 'F': 0.1495, 'dice': 0.7219}
+   best band: {'form': 'band', 'M_THICK': 0.5, 'cost': 0.4328, 'miss': 0.2882, 'fraction': 0.009, 'width': 0.1355, 'found': 0.7118, 'precision': 0.7149, 'F': 0.1553, 'dice': 0.7119}
+   best Dice: {'form': 'bright pixels beside the line', 'sigma': 1.0, 'reach': 2.5, 'level': 0.6, 'cost': 0.4404, 'miss': 0.2818, 'fraction': 0.0788, 'width': 0.0798, 'found': 0.7182, 'precision': 0.7716, 'F': 0.1448, 'dice': 0.7421}

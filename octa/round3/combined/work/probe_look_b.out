@@ -1,0 +1,5 @@
+as it is {'spread_between_crossings_V': 0.05155778133978173, 'bed_brightness_V': 0.3944955457969424, 'vessels_that_stand_out_per_circle': 12.5, 'share_of_crossings_within_20deg_of_the_radius': 0.4002177068214804, 'cos2_of_all_crossings': 0.4054558301746456}
+without drawn pieces under 15 um and the nerve fibre bed {'spread_between_crossings_V': 0.04580552552947273, 'bed_brightness_V': 0.3829807149779685, 'vessels_that_stand_out_per_circle': 10.0, 'share_of_crossings_within_20deg_of_the_radius': 0.396636587366694, 'cos2_of_all_crossings': 0.4080469941480982}
+without drawn pieces under 20 um and the nerve fibre bed {'spread_between_crossings_V': 0.04170243257923743, 'bed_brightness_V': 0.3830161059322232, 'vessels_that_stand_out_per_circle': 6.5, 'share_of_crossings_within_20deg_of_the_radius': 0.38790760869565216, 'cos2_of_all_crossings': 0.3938344286024552}
+wrote sheet
+{"spread_between_crossings_V": 0.07993582010314691, "bed_brightness_V": 0.3857545253834623, "vessels_that_stand_out_per_circle": 7.25, "share_of_crossings_within_20deg_of_the_radius": 0.3093073593073593, "cos2_of_all_crossings": 0.2181599708114065}

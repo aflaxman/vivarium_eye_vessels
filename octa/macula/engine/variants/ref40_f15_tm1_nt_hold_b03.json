@@ -1,0 +1,13 @@
+{
+ "name": "ref40_f15_tm1_nt_hold_b03",
+ "note": "as ref40_f15_tm1_nt_hold with the limit at 0.3 mm2 (18 um): nothing that the most sensitive labeller draws at half visibility changes its course",
+ "plexus": {
+  "fine_gain": 1.5,
+  "refine_rounds": 40,
+  "refine_template": -1.0,
+  "refine_touch": 0.0,
+  "refine_hold": 1,
+  "refine_below": 0.3
+ },
+ "geometry": {}
+}

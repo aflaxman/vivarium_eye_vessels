@@ -1,0 +1,318 @@
+{
+ "spec": {
+  "form": "LN-D17",
+  "theta": {
+   "cv": 0.3,
+   "lnb": -0.6931471805599453,
+   "smooth": 0.0
+  },
+  "what": "the specification's preset as it stands"
+ },
+ "vl": {
+  "form": "W-I1",
+  "theta": {
+   "cv": 0.41,
+   "lnb": -0.916290731874155,
+   "smooth": 0.0,
+   "depth": 0.0,
+   "lmax": 8.0,
+   "pairs": 3.0
+  },
+  "what": "the renderer update's vl as it stands"
+ },
+ "fit:W-D17": {
+  "form": "W-D17",
+  "theta": {
+   "cv": 0.5069100302228708,
+   "depth": 3.448547587443679,
+   "smooth": 0.1334163573285658,
+   "lmax": 9.904359736728612,
+   "pairs": 3.0,
+   "lnb": -0.46771206822924466
+  },
+  "what": "fitted to real",
+  "cost": 1.2069623350463945
+ },
+ "fit:W-I1": {
+  "form": "W-I1",
+  "theta": {
+   "cv": 0.5458874099920753,
+   "depth": 0.0,
+   "smooth": 0.2106999546002567,
+   "lmax": 6.014179676659891,
+   "pairs": 3.0,
+   "lnb": -0.2231435513142097
+  },
+  "what": "fitted to real",
+  "cost": 0.4591179199067882
+ },
+ "fit:W-light": {
+  "form": "W-light",
+  "theta": {
+   "cv": 0.6,
+   "smooth": 0.13459224926293517,
+   "wcap": 0.20673944929872368,
+   "twide": 0.6,
+   "pairs": 3.0,
+   "lnb": -1.4998665535240896
+  },
+  "what": "fitted to real",
+  "cost": 0.9460843120190733
+ },
+ "fit:LN-D17": {
+  "form": "LN-D17",
+  "theta": {
+   "cv": 0.49443615724646156,
+   "smooth": 0.13781511373132782,
+   "lnb": -0.6357030488892486
+  },
+  "what": "fitted to real",
+  "cost": 0.702913850694312
+ },
+ "A:W-D17": {
+  "form": "W-D17",
+  "theta": {
+   "cv": 0.32152724853893594,
+   "depth": 2.5850888025841106,
+   "smooth": 0.1140802572747395,
+   "lmax": 12.023327672440901,
+   "pairs": 3.0,
+   "lnb": -0.6374009938027844
+  },
+  "what": "fitted to A",
+  "cost": 4.141301569345714e-12
+ },
+ "A:W-I1": {
+  "form": "W-I1",
+  "theta": {
+   "cv": 0.29081204574627206,
+   "depth": 0.0,
+   "smooth": 0.17336425508963832,
+   "lmax": 5.697127858367555,
+   "pairs": 3.0,
+   "lnb": -0.6505133413874149
+  },
+  "what": "fitted to A",
+  "cost": 0.023095045623379357
+ },
+ "A:W-light": {
+  "form": "W-light",
+  "theta": {
+   "cv": 0.4152503561241263,
+   "smooth": 0.09600621501541026,
+   "wcap": 0.4,
+   "twide": 0.7036409007989306,
+   "pairs": 3.0,
+   "lnb": -0.5897689395503739
+  },
+  "what": "fitted to A",
+  "cost": 0.03948920163012029
+ },
+ "A:LN-D17": {
+  "form": "LN-D17",
+  "theta": {
+   "cv": 0.32064494104383384,
+   "smooth": 0.1481205571965925,
+   "lnb": -0.6481315427907666
+  },
+  "what": "fitted to A",
+  "cost": 0.13278723594038644
+ },
+ "truth:A": {
+  "form": "W-D17",
+  "theta": {
+   "cv": 0.36,
+   "lnb": -0.7985076962177716,
+   "depth": 6.0,
+   "smooth": 0.15,
+   "lmax": 8.0,
+   "pairs": 3.0
+  },
+  "what": "planted truth"
+ },
+ "B:W-D17": {
+  "form": "W-D17",
+  "theta": {
+   "cv": 0.38111719404278477,
+   "depth": 5.0919933963444155,
+   "smooth": 0.16995656853934868,
+   "lmax": 10.193277836919123,
+   "pairs": 3.0,
+   "lnb": -0.3413326916303827
+  },
+  "what": "fitted to B",
+  "cost": 0.017853867390647683
+ },
+ "B:W-I1": {
+  "form": "W-I1",
+  "theta": {
+   "cv": 0.38267441229662297,
+   "depth": 0.9980536521583706,
+   "smooth": 0.2068658415646937,
+   "lmax": 11.582462785678,
+   "pairs": 3.0,
+   "lnb": -1.1876500855755938
+  },
+  "what": "fitted to B",
+  "cost": 1.891262989637384e-11
+ },
+ "B:W-light": {
+  "form": "W-light",
+  "theta": {
+   "cv": 0.5516455920194313,
+   "smooth": 0.19058377207536048,
+   "wcap": 0.4,
+   "twide": 0.758100553922107,
+   "pairs": 3.0,
+   "lnb": -0.3682526872786684
+  },
+  "what": "fitted to B",
+  "cost": 0.006043928154127952
+ },
+ "B:LN-D17": {
+  "form": "LN-D17",
+  "theta": {
+   "cv": 0.44530163212812024,
+   "smooth": 0.2278624707961579,
+   "lnb": -0.5482806319808277
+  },
+  "what": "fitted to B",
+  "cost": 0.23621012692678506
+ },
+ "truth:B": {
+  "form": "W-I1",
+  "theta": {
+   "cv": 0.4,
+   "lnb": -1.0216512475319814,
+   "depth": 10.0,
+   "smooth": 0.22,
+   "lmax": 8.0,
+   "pairs": 3.0
+  },
+  "what": "planted truth"
+ },
+ "fit8:W-D17": {
+  "form": "W-D17",
+  "theta": {
+   "lmax": 8.0,
+   "cv": 0.48395471288732417,
+   "depth": 6.138075399180468,
+   "smooth": 0.1515966965494323,
+   "pairs": 3.0,
+   "lnb": -0.38435051489175015
+  },
+  "what": "fitted to the real pictures, fit real_l8",
+  "cost": 1.320319389201231
+ },
+ "fit8:W-I1": {
+  "form": "W-I1",
+  "theta": {
+   "lmax": 8.0,
+   "cv": 0.4180743011912815,
+   "depth": 20.0,
+   "smooth": 0.20296764200079315,
+   "pairs": 3.0,
+   "lnb": -0.7714219583485115
+  },
+  "what": "fitted to the real pictures, fit real_l8",
+  "cost": 0.8920343712676958
+ },
+ "fit8:W-light": {
+  "form": "W-light",
+  "theta": {
+   "twide": 1.0,
+   "cv": 0.6,
+   "smooth": 0.13383250108200745,
+   "wcap": 0.3495442712649744,
+   "pairs": 3.0,
+   "lnb": -1.6094379124341003
+  },
+  "what": "fitted to the real pictures, fit real_l8",
+  "cost": 1.5660362167241526
+ },
+ "fit8:LN-D17": {
+  "form": "LN-D17",
+  "theta": {
+   "cv": 0.49443615724646156,
+   "smooth": 0.13781511373132782,
+   "lnb": -0.6357030488892486
+  },
+  "what": "fitted to the real pictures, fit real_l8",
+  "cost": 0.702913850694312
+ },
+ "ne:W-D17": {
+  "form": "W-D17",
+  "theta": {
+   "lmax": 8.0,
+   "smooth": 0.0,
+   "cv": 0.30301568751259633,
+   "depth": 5.819356620153529,
+   "pairs": 3.0,
+   "lnb": -0.5265410472603665
+  },
+  "what": "fitted to the real pictures, fit real_noedge",
+  "cost": 1.2914802763602513
+ },
+ "ne:W-I1": {
+  "form": "W-I1",
+  "theta": {
+   "lmax": 8.0,
+   "smooth": 0.0,
+   "cv": 0.28093083574659794,
+   "depth": 9.162478391767205,
+   "pairs": 3.0,
+   "lnb": -0.7311258567496226
+  },
+  "what": "fitted to the real pictures, fit real_noedge",
+  "cost": 1.3218357093081472
+ },
+ "ne:W-light": {
+  "form": "W-light",
+  "theta": {
+   "twide": 1.0,
+   "smooth": 0.0,
+   "cv": 0.5586928897726092,
+   "wcap": 0.0,
+   "pairs": 3.0,
+   "lnb": -0.8344841514922289
+  },
+  "what": "fitted to the real pictures, fit real_noedge",
+  "cost": 0.532458779676629
+ },
+ "ne:LN-D17": {
+  "form": "LN-D17",
+  "theta": {
+   "smooth": 0.0,
+   "cv": 0.3365206280011034,
+   "lnb": -0.42544935821136853
+  },
+  "what": "fitted to the real pictures, fit real_noedge",
+  "cost": 2.448191120678683
+ },
+ "fit8:W-D17+1um": {
+  "form": "W-D17",
+  "theta": {
+   "lmax": 8.0,
+   "cv": 0.48395471288732417,
+   "depth": 6.138075399180468,
+   "smooth": 0.1515966965494323,
+   "pairs": 3.0,
+   "lnb": -0.38435051489175015,
+   "dlum": 1.0
+  },
+  "what": "fitted to the real pictures, fit real_l8, thin lumens + 1 um"
+ },
+ "fit8:W-I1+1um": {
+  "form": "W-I1",
+  "theta": {
+   "lmax": 8.0,
+   "cv": 0.4180743011912815,
+   "depth": 20.0,
+   "smooth": 0.20296764200079315,
+   "pairs": 3.0,
+   "lnb": -0.7714219583485115,
+   "dlum": 1.0
+  },
+  "what": "fitted to the real pictures, fit real_l8, thin lumens + 1 um"
+ }
+}

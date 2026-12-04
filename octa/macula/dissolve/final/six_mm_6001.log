@@ -1,0 +1,8 @@
+field smaller_in_larger {'pieces': 93733, 'without_the_same_piece': 0, 'with_another_lumen': 0, 'with_another_kind_bed_or_role': 0} without by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0}
+field larger_in_smaller {'pieces': 93733, 'without_the_same_piece': 0, 'with_another_lumen': 0, 'with_another_kind_bed_or_role': 0} without by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0}
+saved smaller_in_larger {'pieces': 153065, 'without_the_same_piece': 0, 'with_another_lumen': 0, 'with_another_kind_bed_or_role': 0} without by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0}
+saved larger_in_smaller {'pieces': 153065, 'without_the_same_piece': 0, 'with_another_lumen': 0, 'with_another_kind_bed_or_role': 0} without by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0}
+largest count of differing pieces in the field proper: 0
+19:30:36 dissolve_6001_6mm_network: eye 6001, 441199 pieces (16311 drawn), field 6 mm about (0.0, 0.0)
+19:30:50 network: 14 s
+19:30:50 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/dissolve/final/dissolve_6001_6mm_network.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/dissolve/final/dissolve_6001_6mm_network.md (15 s, peak 484 MB)

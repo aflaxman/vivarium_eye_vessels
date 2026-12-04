@@ -1,0 +1,12 @@
+{"proto": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/protos/spec", "seed": 6101, "centre": [0.0, 0.0], "side": 3.0, "margin": 0.4, "flow": false, "seconds_make": 24.7, "seconds_process": 24.9, "peak_memory_mb": 369.5, "pythonhashseed": null}
+21:45:58 spec_6101: eye 6101, 117062 pieces (10028 drawn), field 3 mm about (0.0, 0.0)
+21:46:01 network: 3 s
+21:46:01 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/spec_6101.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/spec_6101.md (3 s, peak 288 MB)
+{"seed": 6101, "centre": [0.0, 0.0], "side": 3.0, "seconds_make": 29.2, "peak_memory_mb": 368.1, "pieces": 123308}
+21:46:35 dissolve_6101: eye 6101, 123308 pieces (5069 drawn), field 3 mm about (0.0, 0.0)
+21:46:37 network: 2 s
+21:46:37 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/dissolve_6101.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/dissolve_6101.md (2 s, peak 246 MB)
+{"proto": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/protos/branches", "seed": 6101, "centre": [0.0, 0.0], "side": 3.0, "margin": 0.4, "flow": false, "seconds_make": 36.1, "seconds_process": 36.3, "peak_memory_mb": 411.4, "pythonhashseed": null}
+21:47:18 branches_6101: eye 6101, 126587 pieces (10656 drawn), field 3 mm about (0.0, 0.0)
+21:47:21 network: 3 s
+21:47:21 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/branches_6101.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/judge/out/branches_6101.md (3 s, peak 303 MB)

@@ -1,0 +1,6 @@
+00:50:40 mesh 6001 {'wall_s': 18.9, 'cpu_s': 8.3, 'peak_mb': 411, 'segments': 149906, 'segments_in_field': 91330, 'megabytes': 13.3, 'load_start': 10.1}
+00:50:48 units 6001 {'wall_s': 6.1, 'cpu_s': 3.8, 'peak_mb': 326, 'segments': 207866, 'segments_in_field': 94819, 'megabytes': 12.9, 'load_start': 10.3}
+00:51:27 growth 6001 {'wall_s': 37.5, 'cpu_s': 17.3, 'peak_mb': 345, 'segments': 78140, 'segments_in_field': 45381, 'megabytes': 8.0, 'load_start': 10.1}
+00:51:44 meshnotwigs 6001 {'wall_s': 15.6, 'cpu_s': 7.7, 'peak_mb': 410, 'segments': 151937, 'segments_in_field': 91753, 'megabytes': 13.4, 'load_start': 9.4}
+00:51:45 trees 6001 {'wall_s': 0.5, 'cpu_s': 0.2, 'peak_mb': 189, 'segments': 2950, 'segments_in_field': 1730, 'megabytes': 2.7, 'load_start': 9.2}
+exit 0

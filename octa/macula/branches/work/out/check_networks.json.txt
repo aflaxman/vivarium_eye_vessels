@@ -1,0 +1,80 @@
+{
+ "network": "networks/eye6001_3mm_fovea",
+ "eye": 6001,
+ "pieces of role 'drawn vessel'": 3432,
+ "pieces of role 'branch arteriole or venule'": 6802,
+ "largest distance of an end of a drawn piece from the row of the node table it lies on (mm)": 3.1401849173675503e-16,
+ "drawn pieces whose ends lie outside the two nodes of that row by more than 1e-9": 0,
+ "drawn pieces with another radius than that row": 0,
+ "thinnest drawn piece (um, lumen of the eye)": 22.89183265596151,
+ "rows of 0.485 mm2 and more wholly inside what is saved": 914,
+ "of them not covered over their whole length (to 1e-9 mm)": 0,
+ "branch pieces: lumen of the eye, thinnest and widest (um)": [
+  10.08818973305893,
+  17.20208433690686
+ ],
+ "branch pieces of kind 1 / 2": [
+  3476,
+  3326
+ ]
+}
+{
+ "network": "networks/eye6002_3mm_fovea",
+ "eye": 6002,
+ "pieces of role 'drawn vessel'": 3054,
+ "pieces of role 'branch arteriole or venule'": 7647,
+ "largest distance of an end of a drawn piece from the row of the node table it lies on (mm)": 3.1401849173675503e-16,
+ "drawn pieces whose ends lie outside the two nodes of that row by more than 1e-9": 0,
+ "drawn pieces with another radius than that row": 0,
+ "thinnest drawn piece (um, lumen of the eye)": 20.895822456181982,
+ "rows of 0.485 mm2 and more wholly inside what is saved": 814,
+ "of them not covered over their whole length (to 1e-9 mm)": 0,
+ "branch pieces: lumen of the eye, thinnest and widest (um)": [
+  9.195102238004198,
+  16.54113737567662
+ ],
+ "branch pieces of kind 1 / 2": [
+  3771,
+  3876
+ ]
+}
+{
+ "network": "networks/eye6003_3mm_fovea",
+ "eye": 6003,
+ "pieces of role 'drawn vessel'": 2824,
+ "pieces of role 'branch arteriole or venule'": 7444,
+ "largest distance of an end of a drawn piece from the row of the node table it lies on (mm)": 3.1401849173675503e-16,
+ "drawn pieces whose ends lie outside the two nodes of that row by more than 1e-9": 0,
+ "drawn pieces with another radius than that row": 0,
+ "thinnest drawn piece (um, lumen of the eye)": 20.667490378229036,
+ "rows of 0.485 mm2 and more wholly inside what is saved": 758,
+ "of them not covered over their whole length (to 1e-9 mm)": 0,
+ "branch pieces: lumen of the eye, thinnest and widest (um)": [
+  9.094625848266682,
+  16.27858229412138
+ ],
+ "branch pieces of kind 1 / 2": [
+  3590,
+  3854
+ ]
+}
+{
+ "network": "networks/eye6004_3mm_fovea",
+ "eye": 6004,
+ "pieces of role 'drawn vessel'": 2988,
+ "pieces of role 'branch arteriole or venule'": 7594,
+ "largest distance of an end of a drawn piece from the row of the node table it lies on (mm)": 3.1401849173675503e-16,
+ "drawn pieces whose ends lie outside the two nodes of that row by more than 1e-9": 0,
+ "drawn pieces with another radius than that row": 0,
+ "thinnest drawn piece (um, lumen of the eye)": 21.320421385712415,
+ "rows of 0.485 mm2 and more wholly inside what is saved": 803,
+ "of them not covered over their whole length (to 1e-9 mm)": 0,
+ "branch pieces: lumen of the eye, thinnest and widest (um)": [
+  9.381944874869367,
+  16.758852549292225
+ ],
+ "branch pieces of kind 1 / 2": [
+  3736,
+  3858
+ ]
+}

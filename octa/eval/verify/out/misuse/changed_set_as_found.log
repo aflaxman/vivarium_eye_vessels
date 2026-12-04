@@ -1,0 +1,4 @@
+05:34:55 dev__sim__changing__giarratano__unet__s0: dice 0.5574 +- 0.0985  dice 0.5574 cldice 0.5664 clF1 0.8251 pred/label fraction 0.1828/0.4150 thr 0.45 train 5 s eval 0 s
+first call: Dice 0.5574, written 2026-12-03 05:34:55, fingerprint in the record: False
+every picture of the set replaced by noise; same folder, same tag, same call:
+second call: Dice 0.5574, written 2026-12-03 05:34:55: THE OLD RECORD, no word of the change

@@ -1,0 +1,4 @@
+PASS wander of SD 0.6 px lasting 4.0 px: sideways SD of the moved line 0.64 px (20 draws), share of its pixels still on the line 0.61 (a Gaussian offset of that SD leaves 0.60), connected lines 1 to 1, pixels 285 (284 before)
+PASS wander of SD 1.0 px lasting 8.0 px: sideways SD of the moved line 0.99 px (20 draws), share of its pixels still on the line 0.40 (a Gaussian offset of that SD leaves 0.38), connected lines 1 to 1, pixels 285 (284 before)
+PASS wander of SD 1.2 px lasting 8.0 px: sideways SD of the moved line 1.17 px (20 draws), share of its pixels still on the line 0.33 (a Gaussian offset of that SD leaves 0.32), connected lines 1 to 1, pixels 285 (284 before)
+PASS a crossing stays a crossing: one connected line in 20 of 20 draws

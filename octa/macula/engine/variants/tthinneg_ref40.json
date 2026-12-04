@@ -1,0 +1,12 @@
+{
+ "name": "tthinneg_ref40",
+ "note": "both: thin channels with the template turned while the eye develops, and the closing stage (fine law gain 3, thin template turned, no touch penalty in the stage)",
+ "plexus": {
+  "template_thin": -1.0,
+  "fine_gain": 3.0,
+  "refine_rounds": 40,
+  "refine_template": -1.0,
+  "refine_touch": 0.0
+ },
+ "geometry": {}
+}

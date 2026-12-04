@@ -1,0 +1,13 @@
+grew eye 6101 in 17.0 s (60790 rows)
+{"proto": "branches", "seed": 6101, "centre": [0.0, 0.0], "side": 3.0, "margin": 0.4, "halo": 1.0, "flow": false, "seconds_make": 32.3, "seconds_process": 33.9, "peak_memory_mb": 402.7, "pythonhashseed": "0", "pieces": 126587}
+{"proto": "branches", "seed": 6101, "centre": [0.5, 0.0], "side": 4.0, "margin": 0.4, "halo": 1.0, "flow": false, "seconds_make": 44.6, "seconds_process": 46.0, "peak_memory_mb": 502.2, "pythonhashseed": "4242", "pieces": 204659}
+{"proto": "branches", "seed": 6101, "centre": [0.137, -0.291], "side": 3.0, "margin": 0.4, "halo": 1.0, "flow": false, "seconds_make": 29.6, "seconds_process": 30.9, "peak_memory_mb": 400.3, "pythonhashseed": "11", "pieces": 126784}
+branches: 3 mm at the fovea in 4 mm about (0.5, 0) | field proper: pieces 77655 without 0 / 0 lumen 0 label 0 | field and margin: pieces 126587 without 4 / 0 lumen 0 label 0 | bytes None
+branches: 3 mm about (0.137, -0.291) in 4 mm about (0.5, 0) | field proper: pieces 78219 without 0 / 0 lumen 0 label 0 | field and margin: pieces 126784 without 0 / 0 lumen 0 label 0 | bytes None
+branches: 3 mm about (0.137, -0.291) and 3 mm at the fovea | field proper: pieces 66610 without 0 / 0 lumen 0 label 0 | field and margin: pieces 112350 without 0 / 4 lumen 0 label 0 | bytes None
+{"proto": "spec", "seed": 6101, "centre": [0.0, 0.0], "side": 3.0, "margin": 0.4, "halo": 1.0, "flow": false, "seconds_make": 27.5, "seconds_process": 29.7, "peak_memory_mb": 360.0, "pythonhashseed": "0", "pieces": 117062}
+{"proto": "spec", "seed": 6101, "centre": [0.5, 0.0], "side": 4.0, "margin": 0.4, "halo": 1.0, "flow": false, "seconds_make": 31.9, "seconds_process": 33.5, "peak_memory_mb": 436.6, "pythonhashseed": "4242", "pieces": 186125}
+{"proto": "spec", "seed": 6101, "centre": [0.137, -0.291], "side": 3.0, "margin": 0.4, "halo": 1.0, "flow": false, "seconds_make": 20.2, "seconds_process": 21.3, "peak_memory_mb": 380.5, "pythonhashseed": "11", "pieces": 117940}
+spec: 3 mm at the fovea in 4 mm about (0.5, 0) | field proper: pieces 72814 without 0 / 0 lumen 0 label 0 | field and margin: pieces 117062 without 0 / 0 lumen 0 label 0 | bytes None
+spec: 3 mm about (0.137, -0.291) in 4 mm about (0.5, 0) | field proper: pieces 72149 without 0 / 0 lumen 0 label 0 | field and margin: pieces 117940 without 0 / 0 lumen 0 label 0 | bytes None
+spec: 3 mm about (0.137, -0.291) and 3 mm at the fovea | field proper: pieces 62453 without 0 / 0 lumen 0 label 0 | field and margin: pieces 105169 without 0 / 0 lumen 0 label 0 | bytes None

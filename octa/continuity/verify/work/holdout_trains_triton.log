@@ -1,0 +1,5 @@
+triton_3mm lobules_6006_3: scene in 26 s
+   A0: render 6 s | sup: cut15 0.404, rater 0.329, tracer 3.80, bead 0.150 | deep: cut15 0.527, rater 0.854, tracer 2.17, bead 0.168
+   VL: render 7 s | sup: cut15 0.367, rater 0.172, tracer 6.08, bead 0.160 | deep: cut15 0.491, rater 0.795, tracer 2.52, bead 0.181
+   VLB: render 15 s | sup: cut15 0.368, rater 0.150, tracer 8.71, bead 0.168 | deep: cut15 0.474, rater 0.469, tracer 3.89, bead 0.195
+   FD15_VLB: render 15 s | sup: cut15 0.305, rater 0.009, tracer 13.63, bead 0.190 | deep: cut15 0.475, rater 0.456, tracer 3.83, bead 0.196

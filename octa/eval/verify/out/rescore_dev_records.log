@@ -1,0 +1,30 @@
+dev__filter__giarratano__adaptive_threshold           30 images, ids same, largest difference 0.00e+00, differ > 1e-6: 0; mean 0.847627 / mine 0.847627
+dev__filter__giarratano__vesselness                   30 images, ids same, largest difference 0.00e+00, differ > 1e-6: 0; mean 0.861442 / mine 0.861442
+dev__filter__octa500_3m__adaptive_threshold          150 images, ids same, largest difference 8.08e-05, differ > 1e-6: 2; mean 0.812177 / mine 0.812176
+dev__filter__octa500_3m__vesselness                  150 images, ids same, largest difference 0.00e+00, differ > 1e-6: 0; mean 0.808678 / mine 0.808678
+dev__filter__rose1_dvc__adaptive_threshold            30 images, ids same, largest difference 0.00e+00, differ > 1e-6: 0; mean 0.370070 / mine 0.370070
+dev__filter__rose1_dvc__vesselness                    30 images, ids same, largest difference 0.00e+00, differ > 1e-6: 0; mean 0.366610 / mine 0.366610
+dev__filter__rose1_svc__adaptive_threshold            30 images, ids same, largest difference 2.35e-05, differ > 1e-6: 1; mean 0.708980 / mine 0.708979
+dev__filter__rose1_svc__vesselness                    30 images, ids same, largest difference 0.00e+00, differ > 1e-6: 0; mean 0.739832 / mine 0.739832
+dev__sim__kreitner__giarratano__frnet__s0             30 images, ids same, largest difference 0.00e+00, differ > 1e-6: 0; mean 0.838181 / mine 0.838181   | test record: largest difference 0.00e+00, differ > 1e-6: 0 of 25
+dev__sim__kreitner__giarratano__unet__s0              30 images, ids same, largest difference 0.00e+00, differ > 1e-6: 0; mean 0.836927 / mine 0.836927   | test record: largest difference 0.00e+00, differ > 1e-6: 0 of 25
+dev__sim__kreitner__giarratano__unet__s1              30 images, ids same, largest difference 0.00e+00, differ > 1e-6: 0; mean 0.838826 / mine 0.838826
+dev__sim__kreitner__giarratano__unet__s2              30 images, ids same, largest difference 0.00e+00, differ > 1e-6: 0; mean 0.840878 / mine 0.840878
+dev__sim__kreitner__octa500_3m__frnet__s0            150 images, ids same, largest difference 0.00e+00, differ > 1e-6: 0; mean 0.797943 / mine 0.797943   | test record: largest difference 0.00e+00, differ > 1e-6: 0 of 50
+dev__sim__kreitner__octa500_3m__unet__s0             150 images, ids same, largest difference 0.00e+00, differ > 1e-6: 0; mean 0.788207 / mine 0.788207   | test record: largest difference 0.00e+00, differ > 1e-6: 0 of 50
+dev__sim__kreitner__octa500_3m__unet__s1             150 images, ids same, largest difference 0.00e+00, differ > 1e-6: 0; mean 0.791360 / mine 0.791360
+dev__sim__kreitner__octa500_3m__unet__s2             150 images, ids same, largest difference 8.68e-05, differ > 1e-6: 5; mean 0.792660 / mine 0.792660
+dev__sim__kreitner__rose1_dvc__unet__s0               30 images, ids same, largest difference 0.00e+00, differ > 1e-6: 0; mean 0.167778 / mine 0.167778   | test record: largest difference 0.00e+00, differ > 1e-6: 0 of 9
+dev__sim__kreitner__rose1_svc__unet__s0               30 images, ids same, largest difference 0.00e+00, differ > 1e-6: 0; mean 0.686834 / mine 0.686834   | test record: largest difference 1.74e-05, differ > 1e-6: 1 of 9
+dev__sim__kreitner__rose1_svc__unet__s1               30 images, ids same, largest difference 1.96e-05, differ > 1e-6: 4; mean 0.687931 / mine 0.687934
+dev__sim__kreitnerstroke__octa500_3m__unet__s0       150 images, ids same, largest difference 0.00e+00, differ > 1e-6: 0; mean 0.831490 / mine 0.831490   | test record: largest difference 0.00e+00, differ > 1e-6: 0 of 50
+dev__sim__nullcurves__giarratano__unet__s0            30 images, ids same, largest difference 0.00e+00, differ > 1e-6: 0; mean 0.841644 / mine 0.841644   | test record: largest difference 0.00e+00, differ > 1e-6: 0 of 25
+dev__sim__nullcurves__giarratano__unet__s1            30 images, ids same, largest difference 0.00e+00, differ > 1e-6: 0; mean 0.833658 / mine 0.833658
+dev__sim__nullcurves__giarratano__unet__s2            30 images, ids same, largest difference 0.00e+00, differ > 1e-6: 0; mean 0.834098 / mine 0.834098
+dev__sim__nullcurves__octa500_3m__unet__s0           150 images, ids same, largest difference 0.00e+00, differ > 1e-6: 0; mean 0.614598 / mine 0.614598   | test record: largest difference 0.00e+00, differ > 1e-6: 0 of 50
+dev__sim__nullcurves__octa500_3m__unet__s1           150 images, ids same, largest difference 0.00e+00, differ > 1e-6: 0; mean 0.597552 / mine 0.597552
+dev__sim__nullcurves__octa500_3m__unet__s2           150 images, ids same, largest difference 1.62e-04, differ > 1e-6: 6; mean 0.621703 / mine 0.621700
+dev__sim__nullcurves__rose1_dvc__unet__s0             30 images, ids same, largest difference 0.00e+00, differ > 1e-6: 0; mean 0.189634 / mine 0.189634   | test record: largest difference 0.00e+00, differ > 1e-6: 0 of 9
+dev__sim__nullcurves__rose1_svc__unet__s0             30 images, ids same, largest difference 0.00e+00, differ > 1e-6: 0; mean 0.509073 / mine 0.509073   | test record: largest difference 5.96e-05, differ > 1e-6: 1 of 9
+dev__sim__nullcurves__rose1_svc__unet__s1             30 images, ids same, largest difference 6.22e-05, differ > 1e-6: 1; mean 0.531931 / mine 0.531929
+done in 242 s

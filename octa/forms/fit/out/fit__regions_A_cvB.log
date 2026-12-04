@@ -1,0 +1,18 @@
+planted: {'form': 'W-D17', 'cv': 0.55, 'B': 0.27, 'depth': 8.0, 'smooth': 0.15, 'lmax': 8.0, 'pairs': 1.0}
+W-D17    cost 0.00 | cv 0.583 [0.453, 0.676]; B 0.194 [0.114, 0.443] (1 s)
+    misses (SD): {'giarratano:ridge_over_W': 0.0, 'giarratano:ridge_beading_cv': -0.0}
+    surface residual (SD): {'giarratano:ridge_over_W': 0.844, 'giarratano:ridge_beading_cv': 0.573}
+    misses at the planted point (SD): {'giarratano:ridge_over_W': -0.25, 'giarratano:ridge_beading_cv': 0.07}
+    share of bootstrap minima at the box: {'cv': 0.0, 'B': 0.04}
+W-I1     cost 0.00 | cv 0.461 [0.363, 0.65]; B 0.225 [0.08, 0.413] (3 s)
+    misses (SD): {'giarratano:ridge_over_W': -0.0, 'giarratano:ridge_beading_cv': -0.0}
+    surface residual (SD): {'giarratano:ridge_over_W': 0.837, 'giarratano:ridge_beading_cv': 0.637}
+    share of bootstrap minima at the box: {'cv': 0.01, 'B': 0.07}
+W-light  cost 0.00 | cv 0.715 [0.618, 0.867]; B 0.24 [0.0909, 0.41]; wcap 0.259 [0.0114, 0.381] (4 s)
+    misses (SD): {'giarratano:ridge_over_W': -0.0, 'giarratano:ridge_beading_cv': -0.0}
+    surface residual (SD): {'giarratano:ridge_over_W': 0.732, 'giarratano:ridge_beading_cv': 0.515}
+    share of bootstrap minima at the box: {'cv': 0.0, 'B': 0.01, 'wcap': 0.02}
+LN-D17   cost 0.00 | cv 0.585 [0.494, 0.693]; B 0.135 [0.0817, 0.221] (5 s)
+    misses (SD): {'giarratano:ridge_over_W': 0.0, 'giarratano:ridge_beading_cv': 0.0}
+    surface residual (SD): {'giarratano:ridge_over_W': 0.848, 'giarratano:ridge_beading_cv': 0.541}
+    share of bootstrap minima at the box: {'cv': 0.0, 'B': 0.05}

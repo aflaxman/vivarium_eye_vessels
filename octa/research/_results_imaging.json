@@ -1,0 +1,689 @@
+{
+ "prior_work|research": {
+  "report_path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/research/prior_work.md",
+  "sources_count": 48,
+  "full_text_read": 33,
+  "searches_count": 53,
+  "headline": "Two simulators of retinal OCTA exist (Menten 2022; Kreitner 2024), plus one whole-retina model that relies on a GAN (Brown 2024). Trained with no real label, the best reaches Dice 0.866 against 0.912 supervised on OCTA-500 large vessels and 0.845 against 0.907 on capillary-level labels, above Frangi and OOF filters. What made it work: simulating the small vessels (+14 Dice on capillary labels), a randomised hand-made noise model (+11), and labels cut by calibre to each data set's policy; a GAN added at most 2.5 points. None models closed capillary meshes, plexus depths, a capillary ring at the avascular zone or artery/vein cues, and no synthetic-data result exists for FAZ, artery/vein or depth labels. Label policies differ from 6.6% to 40% of pixels; two human graders agree only at Dice 0.67-0.74 on capillaries. The one reported pre-training gain for OCTA is +2 Dice; large-vessel tasks are nearly solved with five labels.",
+  "key_numbers": [
+   {
+    "quantity": "Synthetic-only vs supervised training, OCTA-500 3 mm large-vessel label (Dice; clDice)",
+    "value": "0.866 (GAN) and 0.841 (hand-made noise model) vs 0.912 supervised; clDice 0.916 / 0.880 vs 0.940; Frangi 0.807, OOF 0.734; Menten's data 0.765",
+    "source": "Kreitner 2024, Table IV, 5-fold, full text (PubMed; https://doi.org/10.1109/TMI.2024.3354408)",
+    "sure": "high"
+   },
+   {
+    "quantity": "Synthetic-only vs supervised, capillary-level labels (Giarratano, superficial slab)",
+    "value": "Dice 0.845 (noise model), 0.842 (GAN) vs 0.907; clDice 0.936 vs 0.954; OOF 0.812, Frangi 0.769; Menten's data 0.638",
+    "source": "Kreitner 2024, Table IV (https://doi.org/10.1109/TMI.2024.3354408)",
+    "sure": "high"
+   },
+   {
+    "quantity": "Synthetic-only vs supervised, ROSE-1",
+    "value": "Kreitner: 0.670 vs 0.717 (Frangi 0.670). Menten: 0.54-0.57 with 32-3,200 synthetic images vs 0.69 real; 0.71 after fine-tuning on the real images (+2 Dice, +2 clDice)",
+    "source": "Kreitner 2024 Table IV; Menten 2022 Tables 1-2 (arXiv:2207.11102), full texts",
+    "sure": "high"
+   },
+   {
+    "quantity": "Which ingredient matters (ablations)",
+    "value": "Simulating small vessels: Giarratano Dice 0.638 -> 0.777 (+13.9), OCTA-500 0.765 -> 0.792. Noise model on OCTA-500: 0.734 -> 0.805 (simulated capillary background) -> 0.819 (speckle) -> 0.836 (contrast) -> 0.841 (blur). GAN over noise model: +2.5, +2.0, -0.3 on the three sets",
+    "source": "Kreitner 2024, Tables IV-VI",
+    "sure": "high"
+   },
+   {
+    "quantity": "Risk of learned image translation",
+    "value": "NICE-GAN 0.336 Dice; own GAN 0.866 at 50 epochs, 0.826 at 100; Brown 2024: OCTA Dice 0.35 (SD 0.12) at sensitivity 87.1%, 0.67% hallucinated vessels; OCT-to-OCTA synthesis: capillary Dice 0.798 -> 0.635 at PSNR 31 dB",
+    "source": "Kreitner 2024 Table VII; Brown 2024 Results (PubMed; https://doi.org/10.1038/s41467-024-50911-y); arXiv:2608.15626 abstract (preprint)",
+    "sure": "high"
+   },
+   {
+    "quantity": "How earlier simulators make vessels",
+    "value": "Menten: angiogenesis model, about 8 h per image, r_min 2.25 um (SVC) / 1.5 um (DVC), no capillary mesh. Kreitner: space colonisation, under 1 min, every terminal radius 2.5 um, radii by r^k sum with k 2.55 / 2.9, 3 x 3 x 0.039 mm slab, depth not modelled, trees only",
+    "source": "Menten 2022 Sec. 3.1 and suppl. Table 4; Kreitner 2024 Sec. II-A, Table I; repository config",
+    "sure": "high"
+   },
+   {
+    "quantity": "Avascular zone in Kreitner's simulator",
+    "value": "no oxygen sinks within r ~ N(0.45, 0.021) mm (paper) or N(0.44, 0.04) (config); text says 'about 0.35 mm in diameter'; measured vessel-free centre of the public labels 0.366 +- 0.064 mm^2, equivalent diameter 0.68 +- 0.06 mm (n = 100)",
+    "source": "Kreitner 2024 Table I and Sec. II-A; github.com/TUM-AIMED/OCTA-seg config; own flood-fill measurement",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Content of Kreitner's public synthetic set (500 graphs)",
+    "value": "projected vessel length 57.6 +- 1.0 mm per mm^2; 69.3% of length at radius 2.5 um, 5.3% at >= 10 um; max radius 54 um; label marks 35.1 +- 0.5% of pixels at 1216x1216; z extent 91 +- 6 um",
+    "source": "own measurement on the repository's graph and label files (MIT licence)",
+    "sure": "high"
+   },
+   {
+    "quantity": "Label definition used to match each test set",
+    "value": "image always shows all vessels; label keeps radius > 9.9 um for OCTA-500, > 4.5 um for ROSE-1, all for Giarratano; label rasterised at 2.5 um/px (1216x1216) for a 10 um/px image (304x304)",
+    "source": "Kreitner 2024 Sec. II-B, III-B; repository configs (min_radius 0.0033 / 0.0015 / 0 of 3 mm)",
+    "sure": "high"
+   },
+   {
+    "quantity": "Fraction of pixels marked vessel by different labelling policies",
+    "value": "OCTA-500 large vessels: 6.6 +- 0.9% (3 mm, n = 200), 9.2 +- 1.4% (6 mm, n = 300); ROSSA 10.5-10.9% manual, 12.2% model-assisted; Giarratano capillary-level 40.3 +- 10.6% (n = 55, range 14.8-52.5%)",
+    "source": "own measurement on the public label files (FRNet repository copy; Edinburgh DataShare doi 10.7488/ds/2729)",
+    "sure": "high"
+   },
+   {
+    "quantity": "Agreement of two human graders on vessel pixels",
+    "value": "kappa 0.77 between raters, 0.80 same rater twice (superficial slab, 20 ROIs); Dice 0.67 (superficial) and 0.74 (deep) on 6x6 mm PlexElite images",
+    "source": "Giarratano 2020, Results (PubMed; https://doi.org/10.1167/tvst.9.13.5); Lo 2020 Tables 3-4 (PubMed; https://doi.org/10.1167/tvst.9.2.38)",
+    "sure": "high"
+   },
+   {
+    "quantity": "Agreement of two experts on the FAZ outline",
+    "value": "Jaccard 0.83 (3 mm superficial), 0.72 (3 mm deep), 0.72 (6 mm superficial), 0.68 (6 mm deep); area correlation 0.93 / 0.54 / 0.68 / 0.74",
+    "source": "Diaz 2019 (OCTAGON), Tables 3 and 5 (https://doi.org/10.1371/journal.pone.0212364; arXiv:1811.10374)",
+    "sure": "high"
+   },
+   {
+    "quantity": "Artery/vein in a 3 mm OCTA field: human accuracy and cues",
+    "value": "readers 95.1% and 92.3% correct against fundus/NIR, kappa 0.84 (465 vessels, 20 healthy eyes); no artery-vein difference in diameter (p = 0.261) and 1.5% in intensity; cues are the peri-arterial capillary-free zone, crossings, alternation",
+    "source": "Alfauri 2026, abstract and criteria section (PubMed; https://doi.org/10.1117/1.JMI.13.2.025501)",
+    "sure": "medium"
+   },
+   {
+    "quantity": "OCTA-500 composition and labels",
+    "value": "Optovue RTVue-XR; 3 mm: 200 eyes (about 160 normal), 304x304x640; 6 mm: 300 eyes (about 91 normal), 400x400x640; large vessels by hand; capillary label made by networks; artery/vein partly by networks; FAZ by hand; CC BY 4.0, password by e-mail; projections and large-vessel labels also in a public GitHub repository",
+    "source": "Li 2024 Sec. 3 (PubMed; https://doi.org/10.1016/j.media.2024.103092; arXiv:2012.07261); IEEE DataPort page; github.com/nhjydywd/OCTA-FRNet",
+    "sure": "high"
+   },
+   {
+    "quantity": "Supervised reference values on OCTA-500 (Dice, 3 mm / 6 mm)",
+    "value": "large vessels 0.920-0.927 / 0.891-0.897; artery 0.908 / 0.873; vein 0.897 / 0.873; FAZ 0.977-0.984 / 0.901-0.908; capillary (machine-made label) 0.956 / 0.948; untuned Segment Anything: vessels 0.537 / 0.310, FAZ 0.922 / 0.780",
+    "source": "OCTA-500 Tables S4-S8; SAM-OCTA Table 8 (arXiv:2310.07183)",
+    "sure": "high"
+   },
+   {
+    "quantity": "ROSE-1 data and best values",
+    "value": "117 images of 39 subjects (13 healthy), Optovue 3x3 mm 304x304, SVC / DVC / SVC+DVC; mixed pixel and centre-line labels, no grader agreement reported; Dice SVC 0.790 (70 k parameters), 0.770 (OCTA-Net); DVC 0.708; SVC+DVC 0.785; ROSE-2 0.708",
+    "source": "Ma 2021 Sec. III, Tables I-IV (PubMed; https://doi.org/10.1109/TMI.2020.3042802); Galdran 2022 Tables 6-7 (PubMed; https://doi.org/10.1038/s41598-022-09675-y)",
+    "sure": "high"
+   },
+   {
+    "quantity": "Giarratano data set",
+    "value": "55 ROIs of 91x91 px (9.9 um/px) from 11 healthy subjects, superficial slab, Optovue 3x3 mm; every vessel pixel labelled; U-Net / CS-Net Dice 0.89, OOF 0.86, adaptive threshold 0.86; vessel-density error 6-25% depending on method; CC BY 4.0, 0.44 MB, no login",
+    "source": "Giarratano 2020, Methods, Table 1 (https://doi.org/10.1167/tvst.9.13.5); DataShare record",
+    "sure": "high"
+   },
+   {
+    "quantity": "Small networks suffice",
+    "value": "0.12 M parameters, no down-sampling: Dice 91.15 (OCTA-500 3 mm), 88.85 (6 mm) vs 14.3 M U-Net 88.35 / 85.03; 70 k-parameter cascade at state of the art on ROSE; 0.05 M in DeepVesselNet",
+    "source": "Ning 2024 Table 1 (arXiv:2309.09483); Galdran 2022; Tetteh 2020 Table I (https://doi.org/10.3389/fnins.2020.592352)",
+    "sure": "high"
+   },
+   {
+    "quantity": "Five real labels, OCTA-500 6 mm large vessels",
+    "value": "U-Net 77.7 +- 5.5 Dice, nnU-Net 80.9 +- 5.0; all labels 83.0 / 85.8; Kreitner's synthetic set with the same U-Net 80.8 +- 4.6; best method of the paper 81.7",
+    "source": "UniVG, Table 1 (arXiv:2604.10737, 2026 preprint, own re-implementations)",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Effect of simulated artefacts and of graph realism in 3D OCTA (mouse brain)",
+    "value": "Dice / clDice: no artefacts 50.9 / 30.0; + noise 52.7 / 46.2; + projection tails 70.4 / 72.8; + angle-dependent loss 74.8 / 80.9; real labels 79.5 / 85.3; simulated trees instead of measured graphs 60.0 / 74.5",
+    "source": "Wittmann 2024, Table 1 (arXiv:2403.07116), full text; animal",
+    "sure": "high"
+   },
+   {
+    "quantity": "Pre-training gain with few real labels in 3D vessel segmentation",
+    "value": "mouse-brain OCTA, one labelled patch: 72.1 / 83.7 (Dice / clDice) vs 65.6 / 73.8 from scratch; three patches 75.7 / 84.0 vs 67.4 / 75.8; zero-shot MRA: real data 65.5, + domain-randomised 69.4, + generated 74.7, generated alone 14.3",
+    "source": "vesselFM, Tables 2-3 (arXiv:2411.17386v2); 3D, not retina",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Pre-training gain in brain MRA",
+    "value": "pre-trained on synthetic trees only 81.5 Dice; fine-tuned 86.68; from scratch 86.39 with about 50% more iterations",
+    "source": "Tetteh 2020 (DeepVesselNet), Tables II-III (arXiv:1803.09340)",
+    "sure": "high"
+   },
+   {
+    "quantity": "Domain randomisation vs realism (brain MRI)",
+    "value": "variants narrowed to the target contrast/resolution 1.4 and 2.6 Dice points worse; tighter intensity priors -2.1; no bias field -3.7; no spatial deformation -4.3; five label maps suffice",
+    "source": "Billot 2023 (SynthSeg), Sec. 5.2 (https://doi.org/10.1016/j.media.2023.102789; arXiv:2107.09559)",
+    "sure": "high"
+   },
+   {
+    "quantity": "Variation of synthetic curvilinear structures (X-ray angiography)",
+    "value": "Dice: synthesis only 0.615; without varied widths 0.354, lengths 0.358, angles 0.415; without real background statistics 0.459; 15 synthetic images 0.629, 150 images 0.661; supervised 0.724",
+    "source": "FreeCOS, Tables 1, 5, 6 (arXiv:2307.07245)",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Image-model parameters used by earlier work",
+    "value": "Menten: flow projection for radius >= 10 um with weight 0.5; 2-5 motion cuts with shift 0-5 px; binomial background rate 0.01, weight 0.33; floaters. Kreitner: 9x9 control grid, Beta parameters 0.1-10, speckle weight 0.7, contrast exponent 0.7-1.3, down-sampling factor U(0.25, 1)",
+    "source": "Menten 2022 supplement Algorithms 1-4; Kreitner 2024 Sec. II-C1, III-C4 and repository defaults",
+    "sure": "high"
+   },
+   {
+    "quantity": "Transfer across instruments with real labels",
+    "value": "FAZ Dice 93.8 on the training device, 74.3 +- 23.4 on an unseen one, vessels 78.6; a 3D U-Net trained on another set-up's labels 54.1 vs 79.5",
+    "source": "Hao 2022 (ROSE-O/Z/H), Table I (arXiv:2208.10745); Wittmann 2024 Table 1",
+    "sure": "high"
+   },
+   {
+    "quantity": "Artefact frequency in clinical OCTA",
+    "value": "projection artefacts in every eye below the superficial layer; segmentation artefacts 55%, motion artefacts 49% of 75 mostly diseased eyes",
+    "source": "Enders 2019, abstract (PubMed; https://doi.org/10.1371/journal.pone.0210505)",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Labels at the resolution limit lower overlap scores",
+    "value": "capillaries of about 3 um radius at the voxel size make correct thickness 'difficult' and reduce F1 (0.76 +- 0.01 for the network; annotators 'disagreed substantially'); manual capillary annotations are inflated relative to true calibre",
+    "source": "Todorov 2020 preprint text (https://doi.org/10.1038/s41592-020-0792-1); Wittmann 2024 suppl. Fig. 6; animal",
+    "sure": "medium"
+   }
+  ],
+  "disputed_or_unknown": [
+   "Whether a GAN is needed on top of a randomised hand-made image model: +2.5 and +2.0 Dice on two sets, -0.3 on the capillary-level set (Kreitner); it also moved or invented vessels in several studies. For a CPU project the hand-made model loses at most 2.5 points.",
+   "Whether geometric realism matters for segmentation: yes in Wittmann (-15 Dice with simulated trees that lacked large vessels) and Kreitner (+14 with capillaries), no in Chollet (wide random splines equal simulated trees, one test volume). For artery/vein, FAZ and plexus labels it is untested.",
+   "No synthetic-data result exists for FAZ, artery/vein, junction, plexus or depth labels in OCTA, and no simulator read models closed capillary meshes, a capillary ring at the FAZ or plexus depths. Whether these transfer is the main open question.",
+   "How much synthetic pre-training helps when a few real labels exist in 2D retinal OCTA: one value (+2 Dice, Menten); +0.3 in brain MRA; +6 to +8 in a 3D foundation-model study. On large vessels a U-Net with five labels is already within 5 points of full supervision (preprint).",
+   "Claims that synthetic-trained networks are 'better than the labels' (Menten, Kreitner, Brown, Wittmann, Chollet) are not tested against an independent reference; Dice against capillary labels has a ceiling near the human-human agreement (0.67-0.74 Dice, kappa 0.77).",
+   "Label policies are mostly undocumented: no data set states the smallest labelled calibre; ROSE-1 mixes pixel and centre-line labels; OCTA-500 capillary labels are network output and its artery/vein labels partly so; ROSSA names no device; none except Giarratano, Lo and OCTAGON reports grader agreement.",
+   "Kreitner's paper and repository disagree on parameters (FAZ radius N(0.45, 0.021) vs N(0.44, 0.04) mm, text '0.35 mm diameter', DVC iterations 100 vs 150, sink spacing 0.045 vs 0.0675 mm, 16 stumps vs N_trees 8); the public labels have a vessel-free centre of 0.68 mm equivalent diameter.",
+   "Counts that differ between sources: ROSE-1 117 images of 39 subjects vs '40 samples' in Kreitner; OCTAGON 168 images in its paper vs 213 elsewhere; OCTA-500 6 mm split 240/10/50 vs 180/20/100 in later work.",
+   "Two preprints have numbers that cannot be reconciled with the rest and are not used as references: VAMAE (U-Net baseline 69.2 Dice, 23 points below the data set's own) and X-GAN (Dice near 99%). UniVG is a preprint with its own re-implementations.",
+   "Access and licence: OCTA-500 is CC BY 4.0 but password-gated; ROSE is 'academic research use only' on its page and CC BY / restricted on Zenodo; OCTA-25K is restricted without licence; ROSSA has no data licence.",
+   "A public retinal OCTA set with manual 3D vessel labels is announced (Luo 2026, abstract only; https://doi.org/10.1016/j.media.2026.103988); its content was not verified. Until then depth can only be tested through slab images of the same eyes (ROSE-1) and OCTA-500 layer surfaces.",
+   "Not opened, so not asserted: the name 'OCTA-SS' for the Giarratano set, FAZID details (search-result description only), the semi-supervised numbers of DCSS-Net (abstract only), Rauch and Harders 2021."
+  ],
+  "design_implications": [
+   "Model capillaries as labelled vessels in closed meshes, not as background texture: simulating small vessels gave +14 Dice on capillary-level labels and the capillary background was the largest step of the noise model (Kreitner Tables V-VI); every earlier simulator has trees only.",
+   "Build a hand-made, physics-structured image model and randomise its strengths widely per image (noise, speckle, local contrast, blur, projection and motion artefacts down to zero); do not depend on a GAN: it added at most 2.5 Dice, needs real images and a GPU, and can move or invent vessels. Domain-specific realism cost 1.4-2.6 Dice in SynthSeg.",
+   "Make the label definition an explicit parameter and export several labels per image from the same graph: exact lumen at 2.5 um/px, centre lines, vessels above a calibre cut, the grader's footprint (blurred and thresholded), plus per-vessel calibre, type and plexus. Calibrate the calibre cut so that the large-vessel label marks 6.6 +- 0.9% of a 3 mm field (9.2 +- 1.4% at 6 mm) and the all-vessel footprint about 40% of a superficial 3 mm ROI.",
+   "Include projection artefacts under vessels once deep slabs are rendered (present in every real eye; +17.7 Dice in 3D OCTA when modelled; Menten used radius >= 10 um with weight 0.5) and line artefacts from eye motion (Kreitner's network took them for vessels because they were not simulated).",
+   "Depth and plexus labels are open ground: Kreitner gives up depth, Menten shows 3D only as pictures, Brown is planar. Per-slab en face images (SVC, DVC, combined) with exact per-plexus labels would be new and can be tested on ROSE-1 slabs and OCTA-500 volumes.",
+   "The developmental simulator's likely advantage is in tasks that need anatomy: artery/vein (cues in a 3 mm field are the peri-arterial capillary-free zone, alternation and crossings, not width or brightness), the FAZ ring, junction types and plexus membership. No synthetic-data result exists for any of them, so design the capillary model to reproduce these cues and test them first.",
+   "Evaluate with small full-resolution networks on a CPU: about 0.1 M parameters without down-sampling reach Dice 91 on OCTA-500 3 mm; capillaries are one to two pixels wide, so avoid down-sampling.",
+   "Do not judge by Dice against human labels alone: report clDice, a centre-line score with tolerance (3 px as in ROSE), the predicted against labelled pixel fraction, and the error of derived measures (density error ranged 6-25% by method; FAZ area).",
+   "Judge usefulness by the downstream task, never by image similarity (PSNR 31 dB with capillary Dice 0.635; FID 3.06 with Dice 0.35).",
+   "Few synthetic eyes are needed if each varies widely: 32 -> 3,200 images moved Dice 0.54 -> 0.57 (Menten); 15 -> 150 moved 0.629 -> 0.661 (FreeCOS); Kreitner used 500. Put the effort into variation of geometry and image parameters, not volume.",
+   "Experiment 1 (no login needed): train only on simulated 3 mm en face images and test on OCTA-500 3 mm large vessels (test IDs 10451-10500; references Frangi 0.807, Kreitner 0.841 / 0.866, supervised 0.912) and on Giarratano (references adaptive threshold and OOF 0.86 / 0.812, Kreitner 0.845, supervised 0.89-0.907); baselines on the same machine: classical filters and the same network trained on Kreitner's 500 public synthetic images; ablate capillaries, depth/projection and each noise term.",
+   "Experiment 2: label-efficiency curves (k = 0, 1, 2, 5, 10, 20, 50, 140 real images; at least five draws, since the spread at k = 5 is about 5 Dice) against training from scratch and against pre-training on Kreitner's set; anchors: 77.7 / 80.9 with five labels vs 83.0 / 85.8 with all (6 mm), Menten's +2 Dice. Expect small gains on large vessels; look at clDice and at capillary-level labels.",
+   "Experiment 3 (needs registered data: full OCTA-500 labels, ROSE): synthetic-only FAZ, artery/vein and per-slab (SVC vs DVC) training against supervised references (FAZ 0.975-0.984 at 3 mm, human-human Jaccard 0.83; artery/vein Dice 0.87-0.91; DVC centre lines 0.66-0.71).",
+   "Public data already copied to the scratchpad for these tests: Giarratano (CC BY 4.0), the OCTA-500 projections with large-vessel labels and ROSSA from the FRNet repository, and Kreitner's 500 synthetic images, labels and graphs (MIT)."
+  ]
+ },
+ "imaging|research": {
+  "report_path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/research/imaging.md",
+  "sources_count": 68,
+  "full_text_read": 45,
+  "searches_count": 30,
+  "headline": "According to PubMed and the manufacturer documents I opened, a clinical en face OCTA image is close to a binary map of where red cells moved between 2 to 7 B-scans taken 3 to 7 ms apart. It is blurred by a 9 to 20 um beam, sampled every 6 to 26 um, projected over a slab (maximum on Optovue, Zeiss, Canon; sum or mean on Heidelberg), then thresholded and contrast-stretched by unpublished software. Measured consequences: a vessel is drawn about 5 um wider than its lumen at every calibre and never narrower than about 11 um; small vessels are almost as bright as large ones; static tissue has a small non-zero value that rises with signal strength; superficial vessels reappear in every deeper slab. \"Vessel density\" of the same healthy eyes runs from 35 % to 52 % with the threshold rule, so it is a target only for a named device, pattern, slab and method. Other files: imaging.sources.json and imaging.searches.json beside the report.",
+  "key_numbers": [
+   {
+    "quantity": "Commercial SSADA configuration (Optovue AngioVue)",
+    "value": "2 repeated B-scans about 5 ms apart, 304 A-scans at 70 kHz, 11 spectral splits; angiogram axial resolution about 18 um; value = 1 - normalised amplitude product (0 to 1); zero where reflectance is below threshold; maximum projection; x-fast and y-fast volumes merged",
+    "source": "PubMed: Gao 2015 Opt Lett https://doi.org/10.1364/OL.40.002305 ; Jia 2012 Opt Express Eq. 4-6 https://doi.org/10.1364/OE.20.004710 ; Su 2016 Sec. 2.4 https://doi.org/10.1117/1.JBO.21.8.086015",
+    "sure": "high"
+   },
+   {
+    "quantity": "Decorrelation of static scatterers against saturated flow (AngioVue phantom)",
+    "value": "static 0.030 +/- 0.0047 (paper), 0.036 +/- 0.0045 (blood at rest); saturated flow 0.278 (8 um channel) to 0.362 (64 um channel)",
+    "source": "PubMed: Su 2016 J Biomed Opt, Sec. 3.1 and Table 1 https://doi.org/10.1117/1.JBO.21.8.086015 (read through page extracts)",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Speed at which the signal saturates at clinical interscan times",
+    "value": "5.83 +/- 1.33 mm/s measured on the commercial AngioVue with blood in 8-64 um channels; 0.2-0.3 mm/s by extrapolation from bench systems (blood in a 200 um tube; Intralipid)",
+    "source": "PubMed: Su 2016 https://doi.org/10.1117/1.JBO.21.8.086015 ; Tokayer 2013 Sec. 5.4 https://doi.org/10.1364/BOE.4.001909 ; Choi WJ 2016 Sec. 5.4 https://doi.org/10.1364/BOE.7.002709",
+    "sure": "low"
+   },
+   {
+    "quantity": "Apparent width on OCTA minus true lumen, capillaries to small arterioles",
+    "value": "+5.7 +/- 3.2 um, independent of calibre; lumen 14.2 +/- 6.3 um (3.6-38.7) by AOSLO fluorescein against 19.9 +/- 5.9 um (11-42) on AngioVue 3x3 mm; 273 segments, 15 subjects (4 healthy)",
+    "source": "PubMed: Mo 2016 IOVS, Results and Fig. 5 https://doi.org/10.1167/iovs.15-18932",
+    "sure": "high"
+   },
+   {
+    "quantity": "Width of arterioles and venules after Otsu binarisation minus adaptive-optics lumen",
+    "value": "+4.7 um (95 % CI 4.0-5.4) at 10 um sampling, +4.2 um (3.5-4.9) at 18 um sampling; 240 sites, 27 healthy eyes, PLEX Elite 9000",
+    "source": "PubMed: Yao 2021 Br J Ophthalmol, Tables 2-3 https://doi.org/10.1136/bjophthalmol-2020-316111",
+    "sure": "high"
+   },
+   {
+    "quantity": "Mean vessel width of a binarised en face image (vessel diameter index)",
+    "value": "24.1 +/- 0.6 um; area fraction 0.505 +/- 0.010; skeleton fraction 0.143 +/- 0.004; 5 normal eyes, OMAG",
+    "source": "PubMed: Chu 2016 J Biomed Opt, Table 7 https://doi.org/10.1117/1.JBO.21.6.066008 (page extracts)",
+    "sure": "medium"
+   },
+   {
+    "quantity": "A-scan spacing by device and pattern",
+    "value": "AngioVue 9.9 um (3 mm, 304), 15 um (6 mm HD, 400), 19.7 um (6 mm, 304); Solix 7.5 um (3 mm, 400), 12.5 um (6.4 mm, 512); Cirrus AngioPlex 12.2 um (3 mm, 245), 17.1 um (6 mm, 350); PLEX Elite 10 um (3 mm, 300), 12 um (6 mm, 500), 18 um (9 mm); Spectralis 5.7 um (10 deg, 512) to 11.4 um; Triton 9.4-19 um (320)",
+    "source": "PubMed: Li 2018 Int J Ophthalmol Table 1 https://doi.org/10.18240/ijo.2018.11.09 ; Yao 2021 https://doi.org/10.1136/bjophthalmol-2020-316111 ; FDA 510(k) K222166 https://www.accessdata.fda.gov/cdrh_docs/pdf22/K222166.pdf ; Heidelberg Engineering OCTA tutorial 2018",
+    "sure": "high"
+   },
+   {
+    "quantity": "A-scan rate and repeated B-scans by device",
+    "value": "AngioVue 70 kHz, 2 repeats, two volumes; Solix 120 kHz; Cirrus AngioPlex 68 kHz, 4 repeats (3 mm) or 2 (6 mm); PLEX Elite 100 kHz, 4 (3 mm); Spectralis 85 kHz, 4-7; Triton 100 kHz, 4; Nidek 53 kHz, 2-8",
+    "source": "PubMed: Li 2018 Table 1 https://doi.org/10.18240/ijo.2018.11.09 ; Munk 2017 https://doi.org/10.1371/journal.pone.0177059 ; Lim 2018 https://doi.org/10.1038/s41598-018-31321-9 ; FDA K222166",
+    "sure": "high"
+   },
+   {
+    "quantity": "Lateral beam size",
+    "value": "AngioVue measured 14.6 um (1/e2) = 8.6 um FWHM, nominal 15 um; Cirrus 15 um; Spectralis 14 um; PLEX Elite, Triton, Nidek 20 um",
+    "source": "PubMed: Su 2016 Appendix https://doi.org/10.1117/1.JBO.21.8.086015 ; Li 2018 Table 1 https://doi.org/10.18240/ijo.2018.11.09 ; Yao 2021 https://doi.org/10.1136/bjophthalmol-2020-316111",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Noise inside the FAZ of the en face maximum projection (AngioVue 6 mm)",
+    "value": "about normal; 97.5th percentile 0.0347 at SSI 61-78; mean and SD rise linearly with log reflectance (coefficients are in equation images, not read)",
+    "source": "PubMed: Gao 2016 IOVS, Results and Fig. 2 https://doi.org/10.1167/iovs.16-20080",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Slope of device vessel density on signal strength",
+    "value": "AngioVue 3 mm: 0.51 % per SSI unit (absorbing filter), 0.44 (defocus), 0.38 (repeat scans), 0.15 (between people); 0.83 on 6 mm with a fixed threshold; Cirrus 6 mm length density 12.7 / 14.6 / 16.2 / 17.2 mm^-1 at signal strength 7 / 8 / 9 / 10",
+    "source": "PubMed: Yu 2019 Ophthalmol Retina https://doi.org/10.1016/j.oret.2019.04.029 ; Gao 2016 https://doi.org/10.1167/iovs.16-20080 ; Lim 2018 Table 2 https://doi.org/10.1038/s41598-018-31321-9",
+    "sure": "high"
+   },
+   {
+    "quantity": "Effect of defocus",
+    "value": "almost no change of vessel density up to 1 D, steep drop beyond 2 D; vessels broaden",
+    "source": "PubMed: Yu 2019 https://doi.org/10.1016/j.oret.2019.04.029 ; Hormel 2021 https://doi.org/10.21037/qims-20-730 (page extracts; plot not read)",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Spread of 'vessel density' with the binarisation rule on identical healthy images",
+    "value": "superficial 35.1 % (multilevel), 38.8 % (Otsu), 41.1 % (default), 45.9 % (mean), 46.2 % (adaptive), 47.5 % (fixed), 51.6 % (manual); deep 31.7-46.4 %; 44 eyes, PLEX Elite 6 mm",
+    "source": "PubMed: Rabiolo 2018 PLoS One, Table 2 https://doi.org/10.1371/journal.pone.0205773",
+    "sure": "high"
+   },
+   {
+    "quantity": "Maximum against mean projection of the same volume (Otsu density)",
+    "value": "0.46 against 0.36 (superficial complex), 0.51 against 0.45 (intermediate), 0.46 against 0.42 (deep); slab thickness 52.9 um (superficial), 31.8 um (intermediate)",
+    "source": "PubMed: Hormel 2018 Biomed Opt Express, Table 2 https://doi.org/10.1364/BOE.9.006412 (page extracts)",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Effect of sampling density on the same eyes",
+    "value": "skeleton density 13.4 +/- 1.8 mm^-1 at 3 mm against 5.9 +/- 1.3 at 6 mm (AngioVue, 304x304); mean intercapillary area 2003 / 2612 / 7820 um2, end points 1872 / 1535 / 484, area density 49.0 / 49.3 / 42.8 % at 3 / 6 HD / 8 mm; FAZ area unchanged",
+    "source": "PubMed: Iafe 2016 (abstract) https://doi.org/10.1167/iovs.16-20045 ; Kraker 2020 TVST Table 2 https://doi.org/10.1167/tvst.9.11.7",
+    "sure": "high"
+   },
+   {
+    "quantity": "FAZ area in healthy adults, superficial or whole-retina slab",
+    "value": "0.266 +/- 0.097 mm2 (range 0.071-0.527, n = 70); 0.240 +/- 0.097 manual against 0.216-0.218 device (n = 116); 0.270 +/- 0.101 (n = 152); OCTA against AOSLO fluorescein +1.8 +/- 1.2 %",
+    "source": "PubMed: Samara 2015 (abstract) https://doi.org/10.1097/IAE.0000000000000847 ; Linderman 2017 (abstract) https://doi.org/10.1167/tvst.6.3.16 ; Garrity 2017 (abstract) https://doi.org/10.1167/iovs.17-22036 ; Mo 2016 https://doi.org/10.1167/iovs.15-18932",
+    "sure": "high"
+   },
+   {
+    "quantity": "Device density in healthy eyes (not anatomy)",
+    "value": "AngioVue 3 mm: superficial 46-53 %, deep 52-58 %; Solix 6.4 mm: SVC 47.5 +/- 1.8 %, DVC 51.8 +/- 1.7 %, centre 29.7 +/- 5.4 %; Cirrus 3 mm: perfusion density 0.419 +/- 0.007, length density 22.5 +/- 0.7 mm^-1; Cirrus 6 mm at signal strength 10: 0.410 and 17.2 mm^-1",
+    "source": "PubMed: Coscas 2016 (abstract) https://doi.org/10.1167/iovs.15-18793 ; Durbin 2017 Table 2 https://doi.org/10.1001/jamaophthalmol.2017.0080 ; Lim 2018 https://doi.org/10.1038/s41598-018-31321-9 ; FDA K222166 R&R table",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Vessel length density next to the FAZ, all layers (anatomical, confirmed with fluorescein)",
+    "value": "31.5 +/- 4.2, 32.3 +/- 6.0, 34.4 +/- 7.1 mm^-1 in annuli 100, 200, 300 um from the FAZ margin (AOSLO FA); 31.4, 31.7, 33.6 on OCTA; 15 subjects, only 4 healthy",
+    "source": "PubMed: Mo 2016 IOVS, Results https://doi.org/10.1167/iovs.15-18932",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Projection replica of superficial vessels in deeper slabs",
+    "value": "pattern correlation above 0.44 without removal; -0.2 to -0.3 after slab subtraction (dark shadows, broken deep capillaries); within 0.1 of zero after projection-resolved processing; strength follows the reflectance of the receiving layer, no ratio published",
+    "source": "PubMed: Zhang M 2016 Biomed Opt Express, Sec. 3-4, Fig. 6 https://doi.org/10.1364/BOE.7.000816 (page extracts)",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Motion lines per scan in healthy young eyes (line = correlation with the neighbouring line below 0.4)",
+    "value": "3 mm: AngioVue 0.78 +/- 1.09, Spectralis 1.04 +/- 1.13, Nidek 1.56 +/- 1.99, Triton 1.93 +/- 2.32, AngioPlex 4.93 +/- 4.05; 6 mm: 0.33, -, 7.89, 2.67, 5.74; n = 27",
+    "source": "PubMed: Li 2018 Int J Ophthalmol, Results https://doi.org/10.18240/ijo.2018.11.09",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Share of scans with a visible artifact in healthy adults",
+    "value": "any 46.4 %; motion 16.0 %, blink 9.9 %, Z offset 4.4 %, shadow 3.9 %, tilt 3.9 %, defocus 2.2 %, segmentation 1.1 % (181 eyes, Triton 4.5 mm); severe motion in 5.5 % of images of healthy eyes and poor quality in 16.4 % (AngioVue); projection artifacts in 100 % of deeper slabs",
+    "source": "PubMed: Abu-Yaghi 2022 Table 1 https://doi.org/10.1155/2022/7286252 ; Kamalipour 2021 https://doi.org/10.1016/j.ophtha.2021.03.036 ; Enders 2019 https://doi.org/10.1371/journal.pone.0210505",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Tracking and orthogonal registration (AngioVue)",
+    "value": "tracker (30 Hz infrared video) rescans after motion above 60 um; tracking alone -42 % bright lines, registration alone -65 % line artifacts, both -76 %; 55 % of healthy 3 mm scans then free of line artifacts; quilting or banding in 20 % of healthy tracked scans, vessel doubling 2 %",
+    "source": "PubMed: Camino 2016 https://doi.org/10.1364/BOE.7.003905 (page extracts) ; Mihailovic 2019 (abstract) https://doi.org/10.1055/a-0838-5880",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Fragmentation of a single frame against five averaged frames",
+    "value": "32 % fewer skeleton end points and 14 % longer vessels after averaging; automatic FAZ area error 9.9 % (one frame) against 2.0 %; no gain beyond five frames; 19 healthy subjects",
+    "source": "PubMed: Schmidt 2019 TVST, abstract and Table 2 https://doi.org/10.1167/tvst.8.1.10",
+    "sure": "high"
+   },
+   {
+    "quantity": "Repeatability of device density in healthy eyes",
+    "value": "CV 2.6-3.3 % (Cirrus, 3 scans); repeatability SD 1.2 points on 47.5 % (Solix); within-visit CV 4.4 % and between-subject CV 8.5 % (AngioVue, fixed threshold; 1.8 % and 4.8 % with a reflectance-adjusted threshold)",
+    "source": "PubMed: Lei 2017 Table 1 https://doi.org/10.1001/jamaophthalmol.2017.3431 ; Gao 2016 https://doi.org/10.1167/iovs.16-20080 ; FDA K222166",
+    "sure": "high"
+   },
+   {
+    "quantity": "Agreement between devices on the same healthy eyes",
+    "value": "area density by one external method 46.5-48.7 % on four devices, but correlation between devices only -0.16 to 0.35; normalised vessel visibility 0.054 (AngioPlex) to 0.111 (AngioVue); seven devices 'not interchangeable'",
+    "source": "PubMed: Munk 2017 https://doi.org/10.1371/journal.pone.0177059 ; Li 2018 https://doi.org/10.18240/ijo.2018.11.09 ; Corvi 2018 (abstract) https://doi.org/10.1016/j.ajo.2017.11.011",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Default slab boundaries",
+    "value": "AngioVue 2016: superficial 3 um below ILM to 15 um below IPL, deep 15-70 um below IPL; Cirrus: superficial ILM to 70 % of (ILM to RPE - 110 um), deep the remaining 30 %; Triton: 2.6 um below ILM to 15.6 um below IPL, deep 15.6-70.2 um below IPL; Nidek: ILM to 8 um below IPL, deep 13-88 um below IPL; Spectralis: constant offsets from the IPL (numbers not read)",
+    "source": "PubMed: Li 2018 Table 1 https://doi.org/10.18240/ijo.2018.11.09 ; Lei 2017 https://doi.org/10.1001/jamaophthalmol.2017.3431 ; Kraker 2020 https://doi.org/10.1167/tvst.9.11.7",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Exported en face image",
+    "value": "Zeiss: 1024x1024 pixels for a 245x245 (AngioPlex 3 mm) or 500x500 (PLEX 6 mm, 5.9 um spacing) acquisition; Canon: 928x928, 8-bit bitmap, vessel pixels at 151 of 255; AngioVue and Spectralis: acquisition grid; Spectralis unfiltered, sum projection with contrast setting 1:40 to 1:10",
+    "source": "PubMed: Kraker 2020 https://doi.org/10.1167/tvst.9.11.7 ; Rabiolo 2018 https://doi.org/10.1371/journal.pone.0205773 ; Pappelis 2019 https://doi.org/10.1167/tvst.8.3.3 ; Heidelberg Engineering OCTA tutorial 2018",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Mean en face value of perfused retina (flow index) against the noise threshold",
+    "value": "parafoveal flow index 0.099 +/- 0.013 with a noise threshold (mean + 2 SD) of 0.08; 76 healthy eyes, RTVue research protocol 216x216 with 5 repeats, whole retina",
+    "source": "PubMed: Yu J 2015 IOVS https://doi.org/10.1167/iovs.14-16270 (page extracts)",
+    "sure": "medium"
+   },
+   {
+    "quantity": "Contrast-to-noise by algorithm and gain from averaging",
+    "value": "speckle variance 0.77, amplitude decorrelation 1.01, SSADA 1.05, phase variance 1.34 (one volume, 5 repeats at 4 ms); 1.19, 1.41, 1.43, 1.94 after averaging four volumes; SSADA against full spectrum with 8 repeats: 6.78 +/- 0.82 against 3.30 +/- 0.81",
+    "source": "PubMed: Gorczynska 2016 Tables 5-6 https://doi.org/10.1364/BOE.7.000911 ; Jia 2012 Table 1 https://doi.org/10.1364/OE.20.004710",
+    "sure": "medium"
+   }
+  ],
+  "disputed_or_unknown": [
+   "Saturation of the flow signal: 5.8 +/- 1.3 mm/s measured on the commercial AngioVue with blood in capillary-sized channels (Su 2016) against 0.2-0.3 mm/s extrapolated from bench systems (Tokayer 2013, Choi WJ 2016, repeated in reviews). It decides whether capillary brightness varies with speed (two- to three-fold) or is flat; in vivo evidence (VISTA ratios, missing slow capillaries) favours the first. Keep it as one parameter with two presets.",
+   "Strength of projection tails: only the ordering is published (weaker than in situ flow, proportional to the reflectance of the layer below); no ratio. Must be fitted on real volumes; a pattern correlation of 0.44 between slabs is the usable target.",
+   "Everything between the decorrelation volume and the exported picture is proprietary: reflectance threshold, smoothing, upsampling (Zeiss exports 4 times the acquisition grid), contrast curve, bit depth. Has to be fitted per device on real exported images.",
+   "Texture of the noise and of the beading along vessels: no correlation length or spectrum published; only that speckle size equals the resolution element and that averaging five frames removes a third of the skeleton end points.",
+   "Dark centre or halo of large retinal vessels in en face images: not documented in any source I opened (only rat cross-sections and choroidal vessels). Default should be none.",
+   "Default slab offsets differ by software version; AngioVue is given three ways in my sources and the Spectralis numbers sit in a figure I could not read. Triton, Nidek and Canon come from one table or paper each.",
+   "'Vessel density' has no device-independent value: 35-52 % with the threshold rule, 36 % or 46 % with the projection, 5.9 or 13.4 mm^-1 with scan size, plus 5-15 % with signal strength.",
+   "Artifact rates in healthy adults span 5.5 % (severe motion) to 46 % (any artifact) and 0.3 to 8 lines per scan by device; no study gives the distributions of line width, shadow size or amount of defocus.",
+   "Not opened: any fractal dimension of healthy eyes; the OCTARA formula; specifications of Canon, SVision and Solix beyond what is in the table; the numbers of Tan 2015 (OCT against histology); Corvi 2018 values for seven devices.",
+   "No source reports a brightness or texture difference between arteries and veins on OCTA; artery/vein labelling cannot rest on intensity.",
+   "Three key targets (widening, length density at the FAZ, FAZ agreement) come from a sample of 4 healthy and 11 diseased subjects; interscan times of most devices are derived from A-scan counts, not measured.",
+   "Eighteen full texts were read through WebFetch extracts of the PubMed Central page (figures unread, five pages truncated at 100,000 characters); equations and one table of Gao 2016 are images and were not read."
+  ],
+  "design_implications": [
+   "Build the image model as a chain of physical steps with few parameters: rasterise perfused lumens of a slab at 1-2 um, convolve with a Gaussian beam (FWHM 9-20 um), apply a saturating flow response D = D0 + (Dsat(width) - D0)(1 - exp(-3 v / Vsat)), add a static background near 0.03 tied to a reflectance map, take the maximum (or sum) over the depth samples of the slab, sample at the device pitch, merge volumes, add projection replicas and the removal mode, resample to the export grid, apply a fitted display curve.",
+   "First unit tests of the image model are synthetic straight channels, before any eye: widening of about +5 um with a floor near 11 um, plateau 0.278 at 8 um against 0.362 at 64 um, background 0.030-0.036.",
+   "Labels must come from the graph, in two forms: the true lumen mask (with centre lines, plexus, depth, artery or vein, FAZ polygon) and the 'visible' mask widened by the point spread and cut at the detection threshold, because graders of real OCTA draw the widened vessel.",
+   "Use device presets instead of one generic camera: AngioVue 3 mm (304, 2 repeats, two merged volumes, maximum projection), AngioVue 6 mm HD (400), AngioPlex 3 mm (245, 4 repeats, export 1024) and 6 mm (350, 2 repeats), PLEX Elite 3 and 6 mm, Spectralis 10 deg (512, 5.7 um, sum projection, near-binary), Triton, Solix. Which come first depends on the public data sets chosen for validation.",
+   "The capillary mesh has to be dense enough that sampling matters as in real eyes: the same eye must lose about half its skeleton length between 9.9 and 19.7 um sampling and its intercapillary areas must grow from about 2000 to 7800 um2 between 3 and 8 mm scans.",
+   "Validate with matched measurements only: the same analysis on real and simulated images of one device, pattern, slab and projection. Robust targets are the FAZ area and outline, the additive widening, length density at the FAZ margin, and the ratios under changed sampling, projection, threshold rule and signal strength. No absolute vessel density target.",
+   "Simulate scan-to-scan variation (signal strength, focus, noise, intermittent capillaries, motion): repeatability CV is 2.6-4.4 % against a between-subject CV of 4-9 %, and density moves 0.4-0.5 points per SSI unit.",
+   "Artifacts belong in the dataset generator as switchable, labelled augmentations with rates from healthy cohorts: projection replica in every deeper slab; motion lines in about 16 % of scans (0.3-8 lines per scan by device); blink bands about 10 %; defocus, shadow, tilt and Z offset 2-4 % each; quilting and doubling only for the two-volume Optovue mode.",
+   "Three parameters have no published value and must be fitted on real exported images before the look can be right: the weight of projection tails, the noise texture, and the display mapping of each device.",
+   "Do not expect brightness to carry artery/vein or speed information in a 3-5 ms instrument; treat the flow response as a parameter (Vsat) and fit the capillary to large-vessel brightness ratio on real images."
+  ]
+ },
+ "prior_work|verify": {
+  "verified_path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/research/prior_work_verified.md",
+  "checked": 42,
+  "confirmed": 35,
+  "corrected": [
+   {
+    "claim": "Share of vessel length at the terminal radius in Kreitner's public synthetic graphs (report section 1.A and summary)",
+    "was": "69.3% of the length has the terminal radius (2.5 um)",
+    "now": "49.5% (SD 0.3) of the projected length has radius 2.5 um; 69.3% is the share below 4 um (the report's own target row 8 had this right)",
+    "source": "Re-measured on all 500 graph files of github.com/TUM-AIMED/OCTA-seg (commit 9cdc3137) with a new script (verify_prior_work/scripts/kreitner_graphs.py)"
+   },
+   {
+    "claim": "Root stumps in Kreitner's simulator: paper against repository",
+    "was": "16 root stumps in the paper against N_trees: 8 in the config, listed as a disagreement",
+    "now": "No disagreement: the generator builds an arterial and a venous forest with N_trees = 8 stumps each, 16 in all",
+    "source": "generate_vessel_graph.py and vessel_graph_generation/forest.py at commit 9cdc3137 (read, not copied)"
+   },
+   {
+    "claim": "Avascular zone parameter of Kreitner's simulator (table of 1.A, target row 9, disputed item)",
+    "was": "No oxygen sinks inside a circle of RADIUS r_FAZ ~ N(0.45, 0.021) mm (config N(0.44, 0.04)); text '0.35 mm in diameter' and measured 0.68 mm left unexplained",
+    "now": "The public code halves the drawn value when it builds the sink mask, so the sink-free circle has a DIAMETER of N(0.44, SD 0.04) mm. The labels agree: largest vessel-free disc 0.52 +- 0.05 mm in diameter, nearest vessel 0.24 mm from the centre; the report's flood-fill area 0.366 mm^2 (equivalent diameter 0.68 mm) is confirmed and falls to 0.30 mm^2 when gaps up to 30 um are closed",
+    "source": "vessel_graph_generation/greenhouse.py and simulation_space.py at commit 9cdc3137; re-measurement on 100 labels (kreitner_labels.py)"
+   },
+   {
+    "claim": "Slab thickness and meaning of Kreitner's Table I lengths",
+    "was": "3 x 3 x 0.039 mm slab; Table I lengths (sink spacing 0.045 mm etc.) quoted as parameters",
+    "now": "The paper prints 3 x 3 x 1/76 mm^3 (13 um if literal), the repository 1/76 of the 3 mm side (39 um); nodes of the published graphs span 91 +- 6 um. Table I lengths are starting values divided by 1 + 0.02 t during growth, so the final sink spacing of the dense phase is about 0.015-0.017 mm; not to be read as capillary spacings",
+    "source": "Kreitner 2024 Sec. II-A and II-A4 (arXiv:2306.10941v2); repository README and config; re-measured graphs"
+   },
+   {
+    "claim": "Synthetic training against classical filters (1.A, 1.D, summary)",
+    "was": "Synthetic training beats the classical filters on all three sets once a noise model is used; above every classical filter",
+    "now": "True on OCTA-500 only (0.841 vs Frangi 0.807). On ROSE-1 the hand-made noise model gives 0.650 and the adversarial one 0.644 against Frangi 0.670; the GAN ties at 0.670. On the Giarratano labels a plain adaptive threshold and OOF reach 0.86 in the data set's own paper, above every synthetic-data result (0.845); COSFIRE scores 0.7517 on ROSE-1 SVC in the ROSE paper",
+    "source": "Kreitner 2024 Table IV; Giarratano 2020 Table 1 (https://doi.org/10.1167/tvst.9.13.5); Ma 2021 Table I (arXiv:2007.05201)"
+   },
+   {
+    "claim": "Distance of synthetic-only training to supervised training",
+    "was": "5 points of Dice (OCTA-500, ROSE-1) to 6 points (Giarratano) below supervised",
+    "now": "That is the GAN variant (4.6, 4.7, 6.5 points), which needs unlabelled real images of the test domain; simulation with the hand-made noise model alone is 7.1, 6.7 and 6.2 points below",
+    "source": "Kreitner 2024 Table IV"
+   },
+   {
+    "claim": "Agreement between two human graders in Lo 2020 (target row 5)",
+    "was": "Dice 0.67 (superficial) and 0.74 (deep) on 6x6 mm PlexElite images; n not stated",
+    "now": "n = 3 images segmented by a second rater. Values confirmed (accuracy 0.8300 / Dice 0.6700; 0.6874 / 0.7416), but the superficial pair is printed identically for the older 2x2 and 3x3 mm set of other instruments (Table 5) and the 6x6 mm superficial ground truth was automated, so it is not shown to be a 6x6 mm PlexElite measurement; deep labels were made on averaged images by Otsu thresholding plus manual correction",
+    "source": "Lo 2020, Methods and Tables 2-5, PubMed Central full text (https://doi.org/10.1167/tvst.9.2.38)"
+   },
+   {
+    "claim": "Human ceiling for scores against capillary-level labels (lesson 6, summary)",
+    "was": "Human-human Dice 0.67-0.74 and kappa 0.77 treated as one ceiling near 0.67-0.74",
+    "now": "Two different levels. With equal label fractions, Dice = 1 - (1 - kappa)(1 - p): kappa 0.77 at the 40% prevalence of the Giarratano ROIs is a Dice of about 0.86 (0.84-0.89), same grader twice about 0.88; Lo's pairs correspond to kappa of about 0.56 and 0.35. Kreitner's synthetic-only 0.845 is within 2 points of a second human grader",
+    "source": "Giarratano 2020 Results (kappa on 20 ROIs each); derivation by the checker; Lo 2020"
+   },
+   {
+    "claim": "Five labelled images on OCTA-500 6 mm (lesson 13, Experiment 2, target row 16)",
+    "was": "With five labels a U-Net is within 5 Dice points of full supervision; the spread at k = 5 is about +-5 Dice, so use at least five draws",
+    "now": "Values confirmed (77.70 +- 5.45, 80.88 +- 4.99; all labels 83.01, 85.77), but UniVG's own full-supervision runs are 3-6 points below published U-Nets on the same labels (89.11 in OCTA-500 Table S4, 88.13 in LSENet Table 1; other test images), so five labels are 7-11 points short. The paper does not define its +-; the same size appears for the fully supervised runs, so it is most likely the spread between test images, not between draws",
+    "source": "UniVG Tables 1 and 8 (arXiv:2604.10737); OCTA-500 Table S4 (arXiv:2012.07261); LSENet Table 1 (arXiv:2605.20651)"
+   },
+   {
+    "claim": "ROSE-1 test-set size and best supervised value (target rows 14-15)",
+    "was": "27 test images for the superficial and for the deep slab; best supervised Dice 0.7903; remembered: recent networks at 0.77-0.80",
+    "now": "9 test images per slab (27 counts the three slabs). A 2026 comparison with the stated official split reports 0.8675 for a plain U-Net and 0.8822 for the best network on ROSE-1 SVC, against 0.7116 (U-Net) and 0.7697 in the ROSE paper: two incompatible groups of values, so the label file and scoring must be fixed before any comparison",
+    "source": "Ma 2021 Sec. V-A; Hao 2022 (arXiv:2208.10745); LSENet Table 1 (arXiv:2605.20651)"
+   },
+   {
+    "claim": "Recipe of target rows 1-3: calibrate the calibre cut by the fraction of labelled pixels",
+    "was": "Area of the union of the lumens above a calibre cut; find the cut that gives 0.066 (Kreitner used radius > 9.9 um)",
+    "now": "The label is a set of strokes, not lumens: OCTA-500 strokes are about 2.3 px wide at both samplings (22 um in the 3 mm set, 34 um in the 6 mm set) along 2.98 and 2.72 mm of centre line per mm^2 (about 2.8 and 2.6 after the estimator's 6% bias); Giarratano 26 mm/mm^2 (about 23) at 15.5 um. Fix the cut by labelled length and the stroke by its width in pixels. Kreitner's 9.9 um cut gives 3.1 mm/mm^2 of length but 9.4% of lumen area in their graphs",
+    "source": "Checker's measurements on the public label files and graphs (label_length.py, kreitner_label_at_cut.py); label fractions themselves confirmed (0.0660 +- 0.0091, 0.0922 +- 0.0140, 0.4030 +- 0.107)"
+   },
+   {
+    "claim": "Size of the OCTA-500 6 mm test set in the FAZ and artery/vein rows",
+    "was": "50 / 100 test eyes",
+    "now": "50 and 50 in the OCTA-500 paper (IDs 10251-10300, 10451-10500); 100 belongs to the 180 / 20 / 100 split of the FRNet repository",
+    "source": "OCTA-500 Sec. 5.1 (arXiv:2012.07261)"
+   },
+   {
+    "claim": "Disease preprint built on Kreitner's simulator (1.B)",
+    "was": "A vision-language model trained on 100,000 synthetic pairs reaches 89.67% balanced accuracy",
+    "now": "89.67% is the 75,000-pair model; with 100,000 pairs 82.62%; below 25,000 pairs at chance (0.48-0.52). Fine-tuning on real data alone 0.531, synthetic then real 0.913",
+    "source": "arXiv:2512.11060 Tables 1-2"
+   },
+   {
+    "claim": "Few synthetic eyes are needed (lesson 11)",
+    "was": "Stated as general",
+    "now": "Supported for segmentation by two studies (Menten 32 to 3,200 images: 0.54 to 0.57; FreeCOS 15 to 150: 0.629 to 0.661); not general: the classification study above needed tens of thousands and vesselFM used 500,000 randomised pairs",
+    "source": "Menten 2022 Table 2; FreeCOS; arXiv:2512.11060 Table 2; vesselFM"
+   },
+   {
+    "claim": "No result without real labels exists for anatomy or depth tasks (1.E, section 3)",
+    "was": "No synthetic-data result exists for FAZ, artery/vein, plexus or depth labels",
+    "now": "Still true for simulation-based training as far as both passes searched, but label-free results of other kinds were missed: adaptation from fundus labels (AdaptDiff) and self-supervised 3D segmentation of foveal OCTA volumes (LIFE, Dice 0.7736 against three manually labelled vessel trees in one human volume)",
+    "source": "arXiv:2410.04648; arXiv:2107.04282"
+   }
+  ],
+  "not_in_source": [
+   "That the '+-' of UniVG Table 1 is a spread between draws of the five training images: the paper (arXiv:2604.10737) does not define it; fully supervised rows carry the same size of spread",
+   "That Lo 2020's superficial inter-rater pair (accuracy 0.83, Dice 0.67) was measured on 6x6 mm PlexElite images: the paper does not say so and prints the same pair for its 2x2 and 3x3 mm set",
+   "No number of the report was found to be absent from its source; no animal value is presented as human and no device-specific image measure is presented as anatomy"
+  ],
+  "not_accessible": [
+   "DCSS-Net (Chen 2022, https://doi.org/10.1364/BOE.458004): the PubMed full-text tool returns no full text for PMC9203111; its few-label numbers remain unknown",
+   "ROSE label files (Zenodo 10.5281/zenodo.12775880, access restricted): the label variants behind the two incompatible groups of ROSE-1 numbers (0.71-0.79 against 0.86-0.88) could not be examined",
+   "Full OCTA-500 labels (IEEE DataPort, password by e-mail): capillary, artery/vein and FAZ label statistics and the per-eye diagnoses could not be measured; only the projections and large-vessel labels redistributed in the FRNet repository were",
+   "GitHub API for the two repositories (not enabled in this session): replaced by git ls-remote and fresh raw-file fetches, which matched the local clones (36 of 36 and 9 of 9 files identical)",
+   "Second grader's masks of the Giarratano data set (not published): the kappa-to-Dice conversion is therefore a derivation, not a measurement",
+   "Not re-opened (abstract only or not at all): the criteria list of Alfauri 2026, Table 1 with confidence intervals of Manjaly 2026, Luo 2026 full text, Rauch and Harders 2021, and the data-set sections of OCTA-25K-IQA-SEG, DRAC and Soul"
+  ],
+  "contrary_or_missed": [
+   "AdaptDiff (arXiv:2410.04648, Table 2): no OCTA label, adaptation from fundus labels: Dice 72.7% on OCTA-500 3 mm, 81.9% on 6 mm, 76.2% on ROSE (30 images) against 87.6 / 84.8 / 78.7 trained on target labels; a fundus-trained network with no adaptation already gives 66.0 / 73.2 / 67.4; CycleGAN and CUT translation collapse to 15-40%. A baseline class the report lacks, and one this project can build from its fundus simulator",
+   "arXiv:2604.01553 (Table 1): fundus-to-OCTA adaptation without target labels reaches 78.3% on OCTA-500 and 75.3% on ROSE; its no-adaptation baseline is 6.6% and 11.9%, contradicting AdaptDiff's 66-73%, so that number depends on preprocessing",
+   "LSENet (arXiv:2605.20651, Table 1, official splits): OCTA-500 3 mm U-Net 91.02, best 92.03; 6 mm 88.13, 89.14; ROSE-1 SVC U-Net 86.75, best 88.22; ROSSA 90.6-91.6. Confirms the OCTA-500 references, contradicts the ROSE-1 ones (0.71-0.79). A 'U-Net' on OCTA-500 6 mm ranges from 83.0 (UniVG) to 89.1 (OCTA-500 paper) between papers",
+   "WOIVES (arXiv:2609.12574; Zenodo 10.5281/zenodo.21904672, open, CC BY 4.0, 2.4 GB): 206 eyes of 152 participants, TowardPi swept source, 24x20 mm at 1536x1280 px, soft vessel labels from five annotators on the inner-retina image (ILM-OPL), plus 160 outer-retina images (OPL to Bruch's membrane: projection artefacts only in healthy eyes), 63 fundus photographs, 128 SLO images. A second redistributable labelled OCTA set besides Giarratano; wide field, model-assisted labels, many myopic eyes, no separate superficial and deep plexus images",
+   "LIFE (Hu et al., MICCAI 2021, arXiv:2107.04282): self-supervised 3D vessel segmentation of human foveal OCTA volumes, Dice 0.7736 against three manually labelled vessel trees in one volume, more than 0.20 above Otsu, k-means, Frangi and OOF: the only quantitative 3D retinal result without labels found",
+   "Holmen 2020 (https://doi.org/10.1001/jamaophthalmol.2019.4971, abstract): 406 images of 234 eyes, several devices, 3 and 6 mm: at least one artefact in 97.3%, severe in 53.5%; shadow 26.9%, defocus 20.9%, movement 16.0%. Movement artefacts three times rarer than the 49% of Enders 2019 (75 eyes, one device) used by the report; neither cohort is healthy",
+   "arXiv:2512.11060 Tables 1-2 (the report read the abstract): pre-training on simulated OCTA for diabetic-retinopathy classification: real data alone 0.531 balanced accuracy, synthetic only 0.897, synthetic then real 0.913; non-monotonic in the number of synthetic pairs (0.48 at 1 k, 0.61 at 25 k, 0.78 at 50 k, 0.897 at 75 k, 0.826 at 100 k)",
+   "OCTA-500 Table S4 itself implies the label prevalence (from accuracy, sensitivity, specificity): 6.8% for the 3 mm and 9.4% for the 6 mm test set, an independent confirmation of the report's label fractions",
+   "SAM-OCTA Table 7 (already a source of the report): on 'ROSE' Dice 0.83-0.84 for vessels and 0.95-0.97 for the FAZ after fine-tuning, another ROSE value far above 0.79",
+   "BioVessel-Net and RetinaMix (arXiv:2509.23617), from the group of X-GAN: Dice above 99% on OCTA-500 and ROSE for an 'unsupervised' method; not usable, same reason as X-GAN; announces a 550-image data set whose access was not checked",
+   "AV-Net (arXiv:2006.03742): artery/vein accuracy 86.75%, IoU 70.72% on 6x6 mm OCTA of 50 subjects; Prentasic 2016 (https://doi.org/10.1117/1.JBO.21.7.075008, abstract): network accuracy 0.83 'comparable' to inter- and intra-rater accuracy on 80 foveal images, possibly the origin of Lo 2020's superficial inter-rater pair (a guess)",
+   "New label-policy measures from this check: labelled centre-line length 2.98 +- 0.36 mm/mm^2 (OCTA-500 3 mm), 2.72 +- 0.35 (6 mm), 26.0 +- 6.8 (Giarratano superficial ROIs), stroke widths 22, 34 and 15.5 um (2.25, 2.26, 1.57 px); Kreitner's graphs hold 57.6 mm/mm^2, 2.2-2.5 times the labelled length of real superficial ROIs"
+  ],
+  "still_uncertain": [
+   "Which label file and scoring the ROSE-1 numbers refer to (0.71-0.79 or 0.86-0.88): matters only if ROSE is used for the deep-slab test; compare simulated-data results on ROSE only with a network trained on the real labels in the same code",
+   "The human ceiling on capillary-level labels: kappa 0.77 on 20 ROIs (Dice about 0.86, derived) against Dice 0.67-0.74 on three images of unclear provenance. Matters for reading Experiment 1 b: at 0.84-0.86 Dice the label cannot tell more; look at clDice, density error and FAZ area instead",
+   "What the labelled centre line is anatomically (2.6-3.0 mm/mm^2 for 'large vessels', 23-26 mm/mm^2 for all visible superficial vessels at 10 um pixels): decides the calibre cut and how many simulated capillaries a capillary-level label keeps; must come from the anatomy pass. The skeleton estimator reads 6-11% long on drawn lines and was not calibrated on dense meshes",
+   "Healthy against diseased in the label statistics: OCTA-500 3 mm has 20% and 6 mm 69.7% diseased eyes and the per-eye diagnosis is not in the openly redistributed files; small effect expected at 3 mm, unknown at 6 mm",
+   "How much synthetic pre-training helps with few real labels in 2D OCTA segmentation: still one value (+2 Dice with 32 real images, within one SD). The five-label anchor is weaker than reported, so there is more room than 2 points, but it is unmeasured; Experiment 2 remains the most informative",
+   "Whether a randomised hand-made image model suffices: the GAN adds 2.5, 2.0 and -0.3 Dice in the only study; unconstrained translation ruins labels in three studies. A CPU project loses at most 2.5 points on large-vessel labels",
+   "Frequency and strength of artefacts in healthy eyes: movement artefacts in 16% to 49% of patient cohorts, no healthy cohort; matters little if strengths are randomised down to zero",
+   "Depth: no public retinal OCTA set with verified manual 3D vessel labels (Luo 2026 announces one, abstract only). Tests stay indirect: superficial and deep slabs of ROSE-1 (on request), OCTA-500 layer surfaces (password), one volume in LIFE, outer-retina images of WOIVES for projection artefacts",
+   "Published filter and transfer baselines are not reliable floors (OOF 0.81 or 0.86 on the same ROIs; fundus-trained transfer 0.07 or 0.66-0.73 on OCTA-500): every baseline must be run locally",
+   "The meaning of UniVG's spread, and DCSS-Net's few-label numbers (not accessible)"
+  ],
+  "verdict": "The report quotes its sources accurately: of 42 claims checked against sources fetched again in this session (all key tables of Kreitner 2024, Menten 2022 with its supplement page, OCTA-500, ROSE, Giarratano, OCTAGON, Galdran, FRNet, UniVG, SAM-OCTA, Hao, Wittmann, vesselFM, DeepVesselNet, SynthSeg, FreeCOS, Brown, and every 'own measurement', redone with new scripts on files verified against GitHub and DataShare), 35 are confirmed as written and 7 needed correction; no number is missing from its source, none is an animal value presented as human, none a device measure presented as anatomy. The weaknesses are in the conclusions. Five change a design decision or a test: (1) synthetic training does not beat classical filters everywhere (ROSE-1: 0.650 vs Frangi 0.670; Giarratano: threshold and OOF reach 0.86 vs 0.845); (2) the human ceiling on capillary labels is about 0.86 Dice (kappa 0.77), not 0.67-0.74, which rests on three images of unclear provenance; (3) a pixel fraction cannot fix the calibre cut, because the large-vessel labels are strokes about 2.3 px wide at both samplings: match labelled centre-line length (about 2.6-3.0 mm/mm^2) and stroke width instead; (4) the five-label anchor from UniVG is 7-11 points, not 5, below published full supervision and its spread is undefined; (5) Kreitner's 'FAZ radius' acts as a diameter in the public code, their 16 stumps and N_trees 8 agree, and 49.5% (not 69.3%) of their vessel length is at the terminal radius. Important missed sources: label-free results by adaptation from fundus labels (AdaptDiff), a 2026 comparison that puts ROSE-1 SVC at 0.87-0.88 (incompatible with the report's 0.71-0.79), the open CC BY 4.0 WOIVES data set, LIFE (3D, label-free), and Holmen 2020 on artefact frequency. The report's main recommendations (model capillaries as labelled vessels, randomised hand-made image model, explicit label definitions, small full-resolution networks, usefulness judged on the task) stand; its targets should be used in the corrected form of prior_work_verified.md, section (a). Sources (14) and searches (33) were appended to the two JSON logs, which remain valid with all earlier entries unchanged."
+ },
+ "imaging|verify": {
+  "verified_path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/research/imaging_verified.md",
+  "checked": 35,
+  "confirmed": 27,
+  "corrected": [
+   {
+    "claim": "FAZ area in healthy adults, manual against device tool (Linderman 2017; report sections C5 and E, target 14, key numbers)",
+    "was": "manual 0.240 +/- 0.097 mm2 against 0.216 to 0.218 mm2 by the device, errors up to 25 % without axial length (taken from the PubMed abstract)",
+    "now": "manual 0.257 +/- 0.104 mm2, semi-automatic 0.231 +/- 0.0939, automatic 0.234 +/- 0.0933; errors up to 31 % (mean 8.3 %); repeatability 0.022 / 0.046 / 0.060 mm2; n = 116 subjects. The PubMed abstract still shows the values that the erratum replaced",
+    "source": "According to PubMed: erratum, Transl Vis Sci Technol 6(4):17, https://doi.org/10.1167/tvst.6.4.17 , and the corrected full text of https://doi.org/10.1167/tvst.6.3.16 (PMC5469394)"
+   },
+   {
+    "claim": "Flow response of the instrument model (report A2, section 3 item 1, section 7): Su 2016 as working model, capillaries at 0.2 to 0.55 of the brightness of large vessels, 'in vivo evidence favours non-saturation at 1.5 to 3 ms'",
+    "was": "D = D0 + (Dsat - D0)(1 - exp(-3 v / Vsat)) with Vsat 5.83 mm/s as the default; saturation of all perfused vessels only as second hypothesis",
+    "now": "Su's numbers are right for the phantom, but in healthy human capillaries OCTA(t) = beta (1 - exp(-alpha t)) with alpha about 2 per ms (superficial + intermediate), deep plexus 0.7 to 0.85 of that, range shown 0.1 to 2.5 per ms: more than 99 % saturated at 3 ms. Su's law would need about 19 mm/s in a capillary to give that decay rate (derived). Default should be saturated, brightness set by the share of the beam on the lumen; keep Su's speed law as the alternative preset",
+    "source": "According to PubMed: Hwang 2023, Biomed Opt Express 14:2658, Sec. 3.1 and 4.4, https://doi.org/10.1364/BOE.488103 (PMC page read through WebFetch, twice); Hwang 2025, Retina 45:35, https://doi.org/10.1097/IAE.0000000000004279 (full text)"
+   },
+   {
+    "claim": "Static background of the image model: 0.030 to 0.036 as 'raw voxel value of static scatterers' (Su 2016; report A5, target 5, parameter table, design item 1)",
+    "was": "voxel value 0.030 +/- 0.0047 (paper) and 0.036 +/- 0.0045 (blood at rest); 'static background near 0.03'",
+    "now": "the numbers are right but are en face maximum-projection values over a phantom (mean of pixels above half maximum), not voxel values and not tissue. In real eyes on the same device the en face mean inside the FAZ is 0.012 to 0.029 with SD 0.007 to 0.009 (0.021 and 0.008 at S = 1067, derived)",
+    "source": "According to PubMed: Su 2016 Sec. 2.4 and 3.1, https://doi.org/10.1117/1.JBO.21.8.086015 ; Gao 2016 Eq. 1 to 2 and Fig. 2, https://doi.org/10.1167/iovs.16-20080"
+   },
+   {
+    "claim": "Noise inside the FAZ of the AngioVue en face image: 'mean and SD rise linearly with log reflectance (coefficients are in equation images, not read)' (target 8)",
+    "was": "only the fixed 97.5th percentile 0.0347; coefficients and the table of densities unread",
+    "now": "mean Da = 5.60e-5 S - 0.0391; SD Dsd = 5.58e-6 S + 0.00215; threshold Dt = 6.69e-5 (S - Soffset) - 0.035 with a minimum at S - Soffset = 787; R = 6.88e-7 x 10^(S/800); table: density 73.2 % with the fixed threshold and 70.7 % adjusted (macula, 25 eyes), 87.2 and 85.1 % round the disc. 0.0347, SSI 61 to 78, 16 scans of 8 participants, slope 0.83 and the CVs 8.5/4.8 and 4.4/1.8 % are confirmed",
+    "source": "According to PubMed: Gao 2016, Invest Ophthalmol Vis Sci 57:4485, Eq. 1 to 5, Table and Fig. 2, read from the image files of the article in the PMC open-data collection, https://doi.org/10.1167/iovs.16-20080"
+   },
+   {
+    "claim": "Choi WJ 2016: saturation speed 7.5 mm/s at 0.05 ms down to 1.3 mm/s at 0.28 ms presented as result of the Intralipid phantom (A2 table)",
+    "was": "measured on the phantom",
+    "now": "Table 2 is 'Simulated time interval-saturation velocity pairs' from the authors' model (820 nm, 5 % concentration). The experiment (Intralipid, channels 15 to 120 um wide and 40 um high, 4 ms, 0.5 to 8 mm/s) showed no dependence on speed; 'below 0.3 mm/s at 3.8 ms' is the model. The 'less than 20 %' difference between channel widths is confirmed",
+    "source": "According to PubMed: Choi WJ 2016, Biomed Opt Express 7:2709, Table 2, Sec. 2.2, 4.2, 4.4, 5.4, https://doi.org/10.1364/BOE.7.002709"
+   },
+   {
+    "claim": "Contrast-to-noise by algorithm and gain from averaging (Gorczynska 2016; A1, A6, key numbers)",
+    "was": "speckle variance 0.77, amplitude decorrelation 1.01, SSADA 1.05, phase variance 1.34; 1.19 / 1.41 / 1.43 / 1.94 after averaging four volumes; 'one subject', read as contrast of retinal angiograms",
+    "now": "values right for subject N1 of three (N2: 0.85 / 1.05 / 1.12 / 1.46; N3: 0.70 / 1.13 / 1.16 / 1.48), but the ratio is choriocapillaris against the photoreceptor layer (their Eq. 9), not retinal vessels against background",
+    "source": "According to PubMed: Gorczynska 2016, Biomed Opt Express 7:911, abstract and Tables 5 and 6 (PMC page through WebFetch), https://doi.org/10.1364/BOE.7.000911"
+   },
+   {
+    "claim": "Projection replica: Pearson correlation of deeper slabs 'with the superficial slab' (target 24)",
+    "was": "r above 0.44 without removal, -0.2 to -0.3 after slab subtraction, within 0.1 of zero after projection-resolved processing, each against the superficial slab",
+    "now": "numbers confirmed (deep slab -0.2 after projection-resolved processing), but each slab is correlated with all shallower slabs together: intermediate against superficial, deep against superficial + intermediate, outer retina against the three; 13 healthy eyes",
+    "source": "According to PubMed: Zhang M 2016, Biomed Opt Express 7:816, Sec. 4.3 and Fig. 6 (PMC page through WebFetch), https://doi.org/10.1364/BOE.7.000816"
+   },
+   {
+    "claim": "AngioVue superficial slab of the 2017 software: '3 um above ILM to 16 um below IPL [Kraker2020]' listed as default (table B)",
+    "was": "default slab of the 2017 software",
+    "now": "Kraker calls it a custom slab. Predefined slabs of the AngioVue software with projection removal ('phase 7'): superficial plexus ILM to 9 um above the IPL/INL junction; deep complex from there to 9 um below the OPL/ONL junction. Kraker's Table 2 values (2003 / 2612 / 7820 um2, 1872 / 1535 / 484 end points, 49.0 / 49.3 / 42.8 %) are confirmed; the same paper gives the assumed axial length of the AngioPlex, 24.46 mm, which the report called unpublished",
+    "source": "According to PubMed: Kraker 2020, https://doi.org/10.1167/tvst.9.11.7 ; Lavia 2019, Retina 39:247, Methods and Fig. 1, https://doi.org/10.1097/IAE.0000000000002413"
+   },
+   {
+    "claim": "Width of arterioles and venules after Otsu minus adaptive-optics lumen, 'vessels 25 to 100 um', the same at all calibres (target 3)",
+    "was": "+4.7 um (10 um sampling) and +4.2 um (18 um), macula, vessels 25 to 100 um",
+    "now": "+4.7 (95 % CI 4.0 to 5.4) and +4.2 (3.5 to 4.9) confirmed, 240 sites, 27 eyes of 15 subjects; the range 25 to 100 um is not in the text or tables (AO lumen 50.5 +/- 15.6; classes 37.7 +/- 5.1 and 60.8 +/- 13.5). At 18 um sampling the widening is +6.1 um below 45 um and +2.7 um above: not independent of calibre",
+    "source": "According to PubMed: Yao 2021, Br J Ophthalmol 105:426, Tables 2 and 3, https://doi.org/10.1136/bjophthalmol-2020-316111"
+   },
+   {
+    "claim": "Four devices on the same healthy eyes at 3x3 mm (Munk 2017; E, target 28)",
+    "was": "all four devices scanned 3x3 mm",
+    "now": "means 48.7 / 47.9 / 48.3 / 46.5 % and r from -0.16 to 0.35 confirmed (19 eyes), but the Heidelberg prototype scanned 4.3 x 1.5 mm with 11 um between B-scans",
+    "source": "According to PubMed: Munk 2017, PLoS One 12:e0177059, Methods, https://doi.org/10.1371/journal.pone.0177059"
+   },
+   {
+    "claim": "Spectralis default slab offsets 'are in Figure 3 of the Heidelberg tutorial, an image that was not read'",
+    "was": "numbers exist in the figure",
+    "now": "the figure (page 4, rendered and read) is a schematic without any number; the Spectralis offsets remain unsourced. The text statements (4 to 7 repeats, 5.7 to 11.4 um laterally and 3.9 um in depth, 512x512 for 10 deg, sum projection, contrast 1:40 to 1:10) are confirmed",
+    "source": "Heidelberg Engineering Academy tutorial 'SPECTRALIS OCTA: principles and clinical applications' (2018), PDF, page 4"
+   },
+   {
+    "claim": "'Zeiss exports 4 times the acquisition grid' and 'interscan times 3 to 7 ms' (headline, table B)",
+    "was": "export = 4 x acquisition; 2 to 7 B-scans 3 to 7 ms apart",
+    "now": "the Zeiss export is a fixed 1024x1024 grid: 4.2 times for 245 A-scans (AngioPlex 3 mm), 3.4 for 300 and 2.05 for 500 (PLEX Elite: 2.9 um per pixel at 3 mm, 5.9 um at 6 mm); Triton 6x6 mm images are analysed at 1024x1024 too. Spectralis patterns with 768 A-scans per 15 deg (B-scans 12 um apart) give about 10 ms between repeats (derived). PLEX Elite 12x12 mm uses 2 repeats",
+    "source": "According to PubMed: Rabiolo 2018 https://doi.org/10.1371/journal.pone.0205773 ; Chu 2021 https://doi.org/10.1016/j.ajo.2020.08.045 ; Song 2022 https://doi.org/10.1167/tvst.11.5.1 ; Corvi 2020 Table 1 https://doi.org/10.1167/tvst.9.10.29 ; De Pretto 2019 https://doi.org/10.1038/s41598-019-43958-1"
+   },
+   {
+    "claim": "Design conclusion: the widening (+5 um, floor 11 um) 'comes out of' Gaussian blur and flow response; vessels are 'about 5 um wider at every calibre'",
+    "was": "asserted, not computed; presented as calibre independent in general",
+    "now": "a linear blur with the measured 8.6 um FWHM beam widens a 4 um lumen by 3.7 um, an 8 um lumen by 1.1 um and nothing from 20 um on (derived, scripts in work_verify_imaging/scripts). The overlap law fitted by Su (Eq. 5, s = o / (B (1 - o) + o), B = 0.32) gives 6.1 to 6.8 um for lumens of 4 to 60 um and a smallest width near 11 um, as Mo measured. Measured widenings: +2.0 um capillaries in donor eyes, +5.7 um for 3.6 to 38.7 um, +4.7 um near 50 um, +17.6 um against fundus photographs near 95 um",
+    "source": "According to PubMed: Su 2016 Eq. 5 and Table 2 https://doi.org/10.1117/1.JBO.21.8.086015 ; Mo 2016 https://doi.org/10.1167/iovs.15-18932 ; An 2018 (abstract) https://doi.org/10.1016/j.exer.2018.02.006 ; Ghasemi Falavarjani 2017 (abstract) https://doi.org/10.1136/bjophthalmol-2016-309678"
+   },
+   {
+    "claim": "Design conclusion: variation between scans is 'as large as variation between people'",
+    "was": "repeatability CV 2.6 to 4.4 % set equal to between-subject CV 4 to 9 %",
+    "now": "about half: 4.4 against 8.5 % (fixed threshold) or 1.8 against 4.8 % (adjusted) in the one study with both; between-subject SD 6.5 to 6.8 % of the mean at signal strength 10 on the Cirrus. Durbin's between-subject SD (0.007 on 0.419, 1.7 %) is below the repeatability of the same measure (2.8 to 3.3 %) and should not be used as population spread",
+    "source": "According to PubMed: Gao 2016 Table https://doi.org/10.1167/iovs.16-20080 ; Lim 2018 Tables 2 and 3 https://doi.org/10.1038/s41598-018-31321-9 ; Lei 2017 Table 1 https://doi.org/10.1001/jamaophthalmol.2017.3431 ; Durbin 2017 Table 2 https://doi.org/10.1001/jamaophthalmol.2017.0080"
+   }
+  ],
+  "not_in_source": [
+   "Yao 2021: the vessel range '25 to 100 um' is not in the text or tables (only means and SDs of two size classes).",
+   "Heidelberg tutorial: no numeric slab offsets anywhere; Figure 3 is a schematic. The Spectralis offsets in the report's memory section stay unverified.",
+   "Gao 2015 describes the optimisation of SSADA on the commercial RTVue-XR hardware (11 bands of 12.4 nm, about 18 um axial); it does not state that the shipped AngioVue software uses these values.",
+   "Kraker 2020 does not give '3 um above ILM to 16 um below IPL' as a device default; it calls it a custom slab.",
+   "No opened source states the en face projection rule, the repeats of the 6x6 mm pattern or the default slab offsets of the PLEX Elite 9000; none states the repeats or lateral resolution of the Solix (FDA K222166 does not).",
+   "Mo 2016 gives the length density next to the FAZ only for the mixed sample (4 healthy, 11 with vascular disease), not for the healthy eyes: the report's label 'anatomical' for target 13 has no healthy-eye value behind it.",
+   "Neither Zhang M 2016 nor Wang J 2017 gives a ratio of projected to in situ signal (the report said so; confirmed)."
+  ],
+  "not_accessible": [
+   "Tan 2015 full text (ARVO site answered HTTP 403 to WebFetch, as it did for the researcher); only the PubMed abstract was read.",
+   "Full texts behind abstract-only sources: Samara 2015, Shahlaee 2016, Coscas 2016, Iafe 2016, Garrity 2017, You 2019, Magrath 2017, Corvi 2018, Uji 2017, An 2018, Say 2017, Ghasemi Falavarjani 2017 (both papers), Mihailovic 2019, Lauermann 2018, Spaide and Curcio 2017, Lu 2021, Mehta 2019, Zahid 2016. Their abstracts were read through PubMed and agree with the report.",
+   "PMC does not serve the XML of these articles (Europe PMC and the PubMed full-text tool return none): Tokayer 2013, Li 2018, Lei 2017, Durbin 2017, Zhang M 2016, Hormel 2018, Camino 2016, Chu 2016, Yu J 2015, Gorczynska 2016, Holmen 2020, Richter 2020, Zhang A 2015, Hwang 2023, Wang J 2017. They were read as WebFetch extracts of the PMC page (a small model restates tables, quotes limited to 125 characters; figures unread; for Gorczynska 2016, Zhang A 2015 and Hwang 2023 only the first 100,000 characters). All numbers agreed with the report and with the PubMed abstracts where these carry them.",
+   "Direct download of PMC article pages: three succeeded and were read whole (Su 2016, Choi WJ 2016, Gao 2015); the fourth met a browser check, and an automated retry was not permitted in this session, so I stopped using that route.",
+   "FDA K222166: the FDA site refused a direct download ('excessive requests'); the PDF saved by WebFetch was read with pdftotext.",
+   "Publisher page of Hwang 2023 (opg.optica.org) returned only a wait page."
+  ],
+  "contrary_or_missed": [
+   "Hwang 2023 (Biomed Opt Express 14:2658, https://doi.org/10.1364/BOE.488103) and Hwang 2025 (Retina 45:35, https://doi.org/10.1097/IAE.0000000000004279): in vivo decay of the capillary OCTA signal with interscan time, alpha about 2 per ms in superficial + intermediate capillaries, deep plexus 0.7 to 0.85 of that, examples 0.88 and 1.99 per ms, display range 0.1 to 2.5 per ms; more than 99 % saturated at 3 ms; vessels above 40 um decayed at 1 ms. Contradicts the report's working model (Su's Vsat 5.8 mm/s).",
+   "Ghasemi Falavarjani 2017 (Br J Ophthalmol 101:989, https://doi.org/10.1136/bjophthalmol-2016-309678, abstract): OCTA 112.2 um against 94.5 um on fundus photographs, +17.6 um (arteries +18.2, veins +15.1; larger for smaller vessels), 312 peripapillary vessels of 49 eyes. Three times the '+5 um at every calibre'.",
+   "Erratum to Linderman 2017 (https://doi.org/10.1167/tvst.6.4.17): replaces the FAZ values the report took from the abstract; confirms 23.95 mm as the model eye length of the AngioVue.",
+   "Lavia 2019 (Retina 39:247, https://doi.org/10.1097/IAE.0000000000002413): default AngioVue slabs with projection removal; device density 47.8 +/- 2.8 % superficial, 52.7 +/- 3.3 % deep complex, 45.4 +/- 4.2 % intermediate, 31.6 +/- 4.4 % deep plexus; FAZ 0.25 +/- 0.11 mm2, acircularity 1.14 +/- 0.05; 148 healthy eyes; of 182 screened eyes 4 excluded for quilting or motion, 9 for tilt, 12 for low signal.",
+   "Corvi 2020 (Transl Vis Sci Technol 9(10):29, https://doi.org/10.1167/tvst.9.10.29): Spectralis 15 x 10 deg, 768 or 384 A-scans x 256 B-scans (5.73 or 11.46 um by 12 um); superficial density 32.2 +/- 2.8 % (high resolution) and 33.1 +/- 2.9 % (high speed), length density 8.30 and 7.38; deep 26.5 and 27.8 %; CV 1 to 4 %; 41 healthy eyes. Fills the report's gap for Spectralis values.",
+   "Fractal dimension in healthy eyes (the report found none): 1.694 +/- 0.010 superficial and 1.695 +/- 0.007 deep, PLEX Elite 12x12 mm, 43 eyes (Arnould 2022, https://doi.org/10.3390/diagnostics12071769); 1.790 +/- 0.009 and 1.865 +/- 0.003 on skeletons, Triton 6x6 mm, 2189 eyes (Song 2022, https://doi.org/10.1167/tvst.11.5.1).",
+   "Camino 2016 Table 1 (in the report's sources, not used; https://doi.org/10.1364/BOE.7.003905, page extract): bright motion lines on 2.0 % of B-scan positions of an untracked AngioVue volume in healthy eyes (about 6 lines per 2.9 s volume, derived), drift lines 0.31 % with tracking, residual lines 0.10 %, distorted 0.05 %, stretch 0.21 % after tracking and merging: a generative rate for the motion model.",
+   "De Pretto 2019 (Sci Rep 9:9096, https://doi.org/10.1038/s41598-019-43958-1): PLEX Elite 12x12 mm = 500x500 at 24 um with two repeats; how low signal in wide fields (vignetting, defocus, tilt) turns into dark regions of the angiogram. Chu 2021 (https://doi.org/10.1016/j.ajo.2020.08.045): PLEX export 1024x1024, 2.9 and 5.9 um per pixel.",
+   "Wang J 2017 (https://doi.org/10.1364/BOE.8.001536, page extract): gives no ratio of projection to in situ signal either; connectivity of the three plexuses 0.96 / 0.93 / 0.80 after projection-resolved processing, 0.98 / 0.98 / 0.95 after the reflectance-based version, 15 healthy eyes.",
+   "Support for conclusions of the report (abstracts): Courtie 2024, 197 distinct ways of measuring macular perfusion in 191 studies (https://doi.org/10.1038/s41598-024-54306-3); Lu 2021, FAZ consistent across four devices (ICC above 0.95) while density and fractal dimension differ (https://doi.org/10.1007/s00417-020-04945-9); Mehta 2019 (https://doi.org/10.1016/j.ajo.2019.03.008) and Arrigo 2021 (https://doi.org/10.1038/s41598-021-94333-y) on threshold rules.",
+   "Internal contradictions: the headline 'small vessel almost as bright as a large one' against the working model 'capillaries at 0.2 to 0.55'; Su's 0.030 called a raw voxel value in A5 and a maximum projection in target 5; projection 'in 100 % of deeper slabs' against graded rates of 0 to 6.7 % (graders count only the residue after device removal); global threshold (FDA) against 'adaptive thresholding binarization' (Lavia 2019) for the Optovue density.",
+   "If Iafe's skeleton was computed on the 304x304 grid, it fills 13.3 % of the pixels at 3 mm and 11.7 % at 6 mm (derived): the 'halving' of length density between 3 and 6 mm is mostly the doubled pixel, not lost capillaries."
+  ],
+  "still_uncertain": [
+   "Brightness of slow capillaries: the mean capillary is saturated at 3 to 5 ms, but the distribution of the decay rate between capillaries is published only as a colour range (0.1 to 2.5 per ms) and there is no calibration to mm/s. Decides which capillaries fade or drop out in a single frame; fit on real single frames against averaged frames.",
+   "The key in vivo source (Hwang 2023) was read only as page extracts (two consistent readings) and comes from one research instrument at 1050 nm with four subjects; the second paper of the group, read in full, supports the model and the range but gives group means only in a figure.",
+   "Weight of projection tails into deeper slabs: still no published ratio; must be fitted on real volumes.",
+   "Beam size in the eye and the overlap constant B: only a bench value (8.6 um FWHM) for one device and three fitted B values on a phantom. They set the widening and which capillaries merge; fit the pair to the measured widening.",
+   "Widening of vessels above 40 um and at the disc: +4.7 um against adaptive optics, +17.6 um against fundus photographs (abstract only, device not named). Matters for the look of large vessels.",
+   "Everything between the decorrelation volume and the exported picture stays proprietary (threshold, smoothing, display curve); two descriptions of the Optovue threshold disagree. Matters most for looks.",
+   "Default slab offsets of Spectralis, Solix, PLEX Elite and current Triton software; repeats of Solix and of the PLEX Elite 6x6 mm pattern; interscan times are measured or stated only for the AngioVue (about 5 ms) and a Cirrus prototype (3.7 ms). Small effect once the response is saturated.",
+   "Artifact rates per scan are sourced for healthy adults, but widths of lines, sizes of shadows, amounts of defocus and the texture of noise and beading are not published.",
+   "Targets that rest on abstracts only (FAZ norms of four cohorts, AngioVue densities, Iafe's sampling effect, An 2018, the +17.6 um widening) carry the risk shown by the Linderman erratum."
+  ],
+  "verdict": "Based on articles retrieved from PubMed and PubMed Central (DOI links in the verified file), one FDA summary and one manufacturer tutorial: the report is an accurate transcription of its sources but not yet a safe basis for the instrument model. Of the 35 claims that matter most, 27 are right as written and 8 need a correction; no value was invented, none came from animals unmarked. The corrections that change the design: (1) the flow response should default to saturated (in vivo capillary decay rate about 2 per ms, more than 99 % saturated at 3 ms), with Su's phantom law as the alternative preset; (2) the en face background of a real eye is about 0.02 +/- 0.008 and rises linearly with log reflectance (coefficients now read), not the phantom's 0.03; (3) the additive widening of about 5 um comes from the saturating beam-overlap law (Su's Eq. 5 with B near 0.3 and an 8.6 um beam reproduces Mo's +5.7 um), not from blur, and is established only up to about 50 um at 10 um sampling; (4) FAZ area by manual tracing is 0.257 +/- 0.104 mm2 (erratum), device tools 0.23; (5) the AngioVue default slabs, Spectralis and PLEX patterns, the fixed 1024 export grids and the assumed axial lengths are now sourced or corrected. New targets were added for fractal dimension, Spectralis metrics, the raw rate of motion lines and the default slabs. Files: verified report /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/research/imaging_verified.md ; 18 sources appended to /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/research/imaging.sources.json (now 86) and 27 searches to /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/research/imaging.searches.json (now 57), both valid JSON with the old entries unchanged; downloads and the two small scripts behind the derived widening numbers are in /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/research/work_verify_imaging/ ."
+ }
+}

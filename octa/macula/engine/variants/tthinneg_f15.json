@@ -1,0 +1,10 @@
+{
+ "name": "tthinneg_f15",
+ "note": "while the eye develops: thin channels with the template turned and the fine law at gain 1.5",
+ "plexus": {
+  "fine_gain": 1.5,
+  "fine_during": 1,
+  "template_thin": -1.0
+ },
+ "geometry": {}
+}

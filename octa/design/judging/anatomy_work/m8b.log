@@ -1,0 +1,160 @@
+2001 crossings 72 thinner>=15um 30 | bifurcations widest>=20 98 | circle 1.2 mm A/V 23 18 >=15um 12 13 | circle 0.6 mm 9 7 | pathways<20um {'feeding': 5.58, 'draining': 8.0}
+57 crossings 68 thinner>=15um 15 | bifurcations widest>=20 71 | circle 1.2 mm A/V 26 23 >=15um 16 9 | circle 0.6 mm 4 7 | pathways<20um {'feeding': 6.14, 'draining': 5.03}
+1 crossings 91 thinner>=15um 30 | bifurcations widest>=20 93 | circle 1.2 mm A/V 30 19 >=15um 20 13 | circle 0.6 mm 6 10 | pathways<20um {'feeding': 7.07, 'draining': 7.63}
+2 crossings 82 thinner>=15um 27 | bifurcations widest>=20 89 | circle 1.2 mm A/V 30 22 >=15um 16 11 | circle 0.6 mm 6 10 | pathways<20um {'feeding': 7.07, 'draining': 8.19}
+3 crossings 75 thinner>=15um 21 | bifurcations widest>=20 80 | circle 1.2 mm A/V 23 24 >=15um 16 16 | circle 0.6 mm 5 3 | pathways<20um {'feeding': 5.4, 'draining': 7.26}
+4 crossings 86 thinner>=15um 26 | bifurcations widest>=20 89 | circle 1.2 mm A/V 26 23 >=15um 15 16 | circle 0.6 mm 6 8 | pathways<20um {'feeding': 6.7, 'draining': 7.07}
+5 crossings 82 thinner>=15um 20 | bifurcations widest>=20 86 | circle 1.2 mm A/V 24 25 >=15um 16 15 | circle 0.6 mm 1 2 | pathways<20um {'feeding': 8.0, 'draining': 7.07}
+6 crossings 83 thinner>=15um 20 | bifurcations widest>=20 96 | circle 1.2 mm A/V 21 29 >=15um 14 15 | circle 0.6 mm 10 7 | pathways<20um {'feeding': 6.7, 'draining': 7.63}
+{
+"crossings": {
+"mean": 79.9,
+"sd": 7.62,
+"min": 68.0,
+"max": 91.0
+},
+"crossings_thinner_at_least_12um": {
+"mean": 47.2,
+"sd": 8.7,
+"min": 30.0,
+"max": 56.0
+},
+"crossings_thinner_at_least_15um": {
+"mean": 23.6,
+"sd": 5.42,
+"min": 15.0,
+"max": 30.0
+},
+"crossings_thinner_at_least_20um": {
+"mean": 6.62,
+"sd": 3.7,
+"min": 4.0,
+"max": 15.0
+},
+"bifurcations_all": {
+"mean": 98.9,
+"sd": 7.41,
+"min": 84.0,
+"max": 109.0
+},
+"bifurcations_widest_at_least_15um": {
+"mean": 98.9,
+"sd": 7.41,
+"min": 84.0,
+"max": 109.0
+},
+"bifurcations_widest_at_least_20um": {
+"mean": 87.8,
+"sd": 8.84,
+"min": 71.0,
+"max": 98.0
+},
+"bifurcations_every_branch_at_least_15um": {
+"mean": 40.4,
+"sd": 10.2,
+"min": 22.0,
+"max": 54.0
+},
+"arteries_crossing_1.2mm": {
+"mean": 25.4,
+"sd": 3.29,
+"min": 21.0,
+"max": 30.0
+},
+"veins_crossing_1.2mm": {
+"mean": 22.9,
+"sd": 3.44,
+"min": 18.0,
+"max": 29.0
+},
+"arteries_crossing_1.2mm_at_least_15um": {
+"mean": 15.6,
+"sd": 2.26,
+"min": 12.0,
+"max": 20.0
+},
+"veins_crossing_1.2mm_at_least_15um": {
+"mean": 13.5,
+"sd": 2.51,
+"min": 9.0,
+"max": 16.0
+},
+"arteries_crossing_1.2mm_at_least_20um": {
+"mean": 9.75,
+"sd": 1.16,
+"min": 8.0,
+"max": 11.0
+},
+"veins_crossing_1.2mm_at_least_20um": {
+"mean": 8.88,
+"sd": 1.36,
+"min": 6.0,
+"max": 11.0
+},
+"arteries_crossing_0.6mm": {
+"mean": 5.88,
+"sd": 2.8,
+"min": 1.0,
+"max": 10.0
+},
+"veins_crossing_0.6mm": {
+"mean": 6.75,
+"sd": 2.92,
+"min": 2.0,
+"max": 10.0
+},
+"arteries_crossing_0.6mm_at_least_15um": {
+"mean": 2.38,
+"sd": 2.67,
+"min": 0.0,
+"max": 8.0
+},
+"veins_crossing_0.6mm_at_least_15um": {
+"mean": 2.38,
+"sd": 1.41,
+"min": 0.0,
+"max": 4.0
+},
+"feeding_pathways_thinner_than_20um_per_mm2": {
+"mean": 6.58,
+"sd": 0.856,
+"min": 5.4,
+"max": 8.0
+},
+"draining_pathways_thinner_than_20um_per_mm2": {
+"mean": 7.24,
+"sd": 0.982,
+"min": 5.03,
+"max": 8.19
+},
+"feeding_pathways_thinner_than_15um_per_mm2": {
+"mean": 7.98,
+"sd": 0.512,
+"min": 7.45,
+"max": 8.94
+},
+"draining_pathways_thinner_than_15um_per_mm2": {
+"mean": 8.35,
+"sd": 0.887,
+"min": 6.89,
+"max": 9.12
+},
+"feeding_pathways_thinner_than_24um_per_mm2": {
+"mean": 5.03,
+"sd": 1.12,
+"min": 2.98,
+"max": 6.14
+},
+"draining_pathways_thinner_than_24um_per_mm2": {
+"mean": 5.31,
+"sd": 1.47,
+"min": 2.98,
+"max": 7.45
+},
+"drawn_length_mm_per_mm2": {
+"mean": 7.3,
+"sd": 0.373,
+"min": 6.8,
+"max": 7.79
+}
+}

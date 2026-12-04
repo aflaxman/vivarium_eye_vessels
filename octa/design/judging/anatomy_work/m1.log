@@ -1,0 +1,40 @@
+mesh 0.64 all capillaries 68.2
+   nerve fibre layer  cal  10.19 label   8.65 all  10.28 | area   7.1% at8.3   8.2% | lumen 7.21+-1.39 | loops n 5 mean 3792 med 2368 share 0.05 | depth 26+-8
+   superficial        cal  20.43 label  18.33 all  20.45 | area  13.4% at8.3  16.1% | lumen 6.85+-1.35 | loops n 35 mean 4820 med 4206 share 0.41 | depth 83+-6
+   intermediate       cal  18.48 label  17.75 all  18.83 | area  12.2% at8.3  14.9% | lumen 6.75+-1.07 | loops n 16 mean 13282 med 10524 share 0.52 | depth 128+-3
+   deep               cal  19.05 label  18.56 all  19.74 | area  11.8% at8.3  15.3% | lumen 6.31+-1.06 | loops n 20 mean 10632 med 9465 share 0.52 | depth 164+-4
+   connecting         cal   1.77 label   0.81 all   2.10 | area   0.0% at8.3   0.0% | lumen 7.46+-1.13 | loops n 0 mean nan med nan share 0.00 | depth 98+-30
+mesh 1.0 all capillaries 71.6
+   nerve fibre layer  cal  10.99 label   9.93 all  11.15 | area   7.4% at8.3   8.8% | lumen 6.96+-1.38 | loops n 22 mean 9155 med 4990 share 0.20 | depth 25+-7
+   superficial        cal  22.93 label  20.64 all  23.17 | area  14.8% at8.3  18.0% | lumen 6.74+-1.31 | loops n 126 mean 3737 med 2710 share 0.47 | depth 83+-5
+   intermediate       cal  18.09 label  17.38 all  18.60 | area  12.0% at8.3  14.6% | lumen 6.76+-1.25 | loops n 55 mean 13157 med 13204 share 0.72 | depth 127+-5
+   deep               cal  19.63 label  18.71 all  20.03 | area  12.4% at8.3  15.8% | lumen 6.44+-1.19 | loops n 63 mean 10473 med 9231 share 0.66 | depth 163+-5
+   connecting         cal   2.00 label   0.83 all   2.43 | area   0.0% at8.3   0.0% | lumen 7.57+-1.15 | loops n 0 mean nan med nan share 0.00 | depth 98+-30
+units 0.64 all capillaries 82.2
+   nerve fibre layer  cal  21.30 label  21.30 all  21.30 | area  12.3% at8.3  17.0% | lumen 5.79+-1.28 | loops n 11 mean 1519 med 534 share 0.04 | depth 31+-17
+   superficial        cal  19.97 label  19.14 all  21.09 | area  11.4% at8.3  15.3% | lumen 6.09+-1.35 | loops n 31 mean 4847 med 2664 share 0.37 | depth 71+-7
+   intermediate       cal  22.14 label  20.03 all  23.36 | area  13.2% at8.3  17.1% | lumen 6.29+-1.29 | loops n 34 mean 7192 med 4749 share 0.60 | depth 112+-5
+   deep               cal  18.79 label  16.40 all  19.30 | area  10.9% at8.3  14.7% | lumen 6.10+-1.35 | loops n 23 mean 7294 med 2487 share 0.41 | depth 142+-2
+   connecting         cal   2.05 label   1.74 all   2.46 | area   0.0% at8.3   0.0% | lumen 6.67+-1.39 | loops n 0 mean nan med nan share 0.00 | depth 126+-12
+units 1.0 all capillaries 83.3
+   nerve fibre layer  cal  19.28 label  19.28 all  19.28 | area  11.1% at8.3  15.4% | lumen 5.84+-1.29 | loops n 18 mean 3472 med 554 share 0.06 | depth 31+-16
+   superficial        cal  21.08 label  20.22 all  22.08 | area  12.1% at8.3  16.0% | lumen 6.12+-1.31 | loops n 89 mean 4609 med 3444 share 0.41 | depth 71+-7
+   intermediate       cal  22.19 label  20.07 all  22.99 | area  13.3% at8.3  17.2% | lumen 6.28+-1.35 | loops n 88 mean 7713 med 4630 share 0.68 | depth 112+-5
+   deep               cal  20.80 label  18.49 all  21.34 | area  12.2% at8.3  16.0% | lumen 6.19+-1.36 | loops n 73 mean 8522 med 3573 share 0.62 | depth 142+-3
+   connecting         cal   1.66 label   1.35 all   2.19 | area   0.0% at8.3   0.0% | lumen 6.62+-1.40 | loops n 0 mean nan med nan share 0.00 | depth 125+-15
+growth 0.64 all capillaries 84.2
+   nerve fibre layer  cal  23.35 label  23.35 all  23.35 | area  14.1% at8.3  18.3% | lumen 6.33+-0.67 | loops n 17 mean 3135 med 2596 share 0.13 | depth 40+-17
+   superficial        cal  22.86 label  21.53 all  23.75 | area  14.0% at8.3  17.7% | lumen 6.47+-0.96 | loops n 36 mean 6274 med 5448 share 0.55 | depth 82+-11
+   intermediate       cal  20.55 label  17.41 all  20.92 | area  12.9% at8.3  15.9% | lumen 6.70+-1.17 | loops n 22 mean 9643 med 6824 share 0.52 | depth 124+-6
+   deep               cal  17.42 label  14.82 all  18.55 | area  11.2% at8.3  13.6% | lumen 6.81+-1.22 | loops n 19 mean 7957 med 5777 share 0.37 | depth 160+-4
+   connecting         cal   0.00 label   0.00 all   0.07 | area   0.0% at8.3   0.0% | lumen nan+-nan | loops n 0 mean nan med nan share 0.00 | depth nan+-nan
+growth 1.0 all capillaries 82.5
+   nerve fibre layer  cal  21.22 label  21.19 all  21.22 | area  13.4% at8.3  16.6% | lumen 6.64+-0.88 | loops n 41 mean 3791 med 4330 share 0.16 | depth 40+-17
+   superficial        cal  22.51 label  21.09 all  23.77 | area  14.3% at8.3  17.4% | lumen 6.75+-1.01 | loops n 85 mean 6640 med 5368 share 0.56 | depth 82+-12
+   intermediate       cal  20.51 label  17.24 all  21.23 | area  13.6% at8.3  16.0% | lumen 7.01+-1.17 | loops n 70 mean 9728 med 6824 share 0.68 | depth 123+-6
+   deep               cal  18.30 label  14.99 all  20.13 | area  12.2% at8.3  14.2% | lumen 7.11+-1.25 | loops n 65 mean 11076 med 6978 share 0.72 | depth 160+-5
+   connecting         cal   0.00 label   0.00 all   0.10 | area   0.0% at8.3   0.0% | lumen nan+-nan | loops n 0 mean nan med nan share 0.00 | depth nan+-nan
+
+real	1m7.716s
+user	0m40.620s
+sys	0m4.031s

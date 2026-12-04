@@ -1,0 +1,31 @@
+| | Target or real | Delivered | Variant with longer strands |
+|---|---|---|---|
+| B1 superficial bed in its largest part | at least 0.95 | **0.956 +- 0.017** (0.921 to 0.988); unseen eyes 0.933 (0.883 to 0.977); intermediate 0.973, deep 0.992 | **0.900 +- 0.037** (0.844 to 0.970); unseen eyes 0.881 (0.766 to 0.945); intermediate 0.978, deep 0.992 |
+| B2 same-bed crossings at one depth, per field | at most 10 | 4.4 +- 3.9 (most 13); planes of the intermediate bed cross en face 77 times per mm2 | 5.8 +- 4.6 (most 16); planes of the intermediate bed cross en face 85 times per mm2 |
+| B3 arteries 20 to 30 um: within 20 um over plateau; width a side | at most 0.10; 25 to 45 um | 0.045 +- 0.029; 29.9 +- 3.6 um (n 8) | 0.044 +- 0.020; 30.2 +- 3.2 um (n 8) |
+| B3 arteries 30 to 45 um | the same | 0.057 +- 0.000; 26.0 +- 0.0 um (n 1) | 0.066 +- 0.000; 28.9 +- 0.0 um (n 1) |
+| B3 veins 20 to 30 um; 15 to 20 um; arteries under 12 um; 12 to 15 um; 15 to 20 um (within 20 um over plateau) | no zone (at least 0.5) | 1.03 ; 0.89 ; 0.83 ; 0.80 ; 0.49 | 1.17 ; 1.02 ; 0.90 ; 0.86 ; 0.55 |
+| B4 length at 2 mm nasal (mm/mm2) | 26.9 / 23.6 / 21.7 +- 12 % | 27.6 +- 3.9 / 20.6 +- 4.6 / 22.4 +- 3.4; intermediate by eye 24.9, 23.4, 19.1, 21.6, 20.7, 12.6, 15.1, 27.3 | 25.8 +- 3.9 / 20.9 +- 4.7 / 22.6 +- 2.8; intermediate by eye 24.6, 24.7, 19.4, 22.2, 21.8, 13.8, 13.6, 27.4 |
+| B4 ring 0.5 to 1.4 mm | - | 26.9 +- 2.7 / 24.4 +- 3.8 / 22.3 +- 2.5 | 25.1 +- 2.8 / 25.2 +- 3.8 / 22.3 +- 2.5 |
+| B4 beds 1 + 2 at 300 to 400 um; 400 to 800 um; first 200 um over plateau | 35 +- 20 %; 46 +- 20 %; 0.78 +- 0.08 | 30.1 +- 7.5; 55.1 +- 5.2; 0.70 +- 0.07 | 31.0 +- 7.6; 54.6 +- 5.2; 0.72 +- 0.07 |
+| B5 loops wall to wall (um2) | 3,954 / 5,424 / 6,867 +- 25 % | 3,183 +- 511 / 5,557 +- 1,520 / 8,895 +- 2,056 | 3,943 +- 789 / 5,221 +- 1,631 / 8,198 +- 1,447 |
+| B6 lumen (um); SD | 6.5 +- 0.4; 0.9 +- 0.3 | 6.48 / 6.71 / 6.74; 0.95 / 1.11 / 1.18 | 6.48 / 6.70 / 6.73; 0.95 / 1.10 / 1.18 |
+| B6 junctions of four or more; length over chord; vessel between junctions (um); share of vessels under 25 um | at most 0.10; at least 1.10; 40 to 230 | 0.049; 1.169 / 1.132 / 1.124; 67 / 56 / 73; 0.18 / 0.37 / 0.17 | 0.052; 1.211 / 1.119 / 1.121; 83 / 54 / 73; 0.16 / 0.38 / 0.17 |
+| B7 zone of the graph over declared; deepest vessel inside; ring | within 5 %; at most 3 um; one closed chain | 1.008 +- 0.002; unseen 1.005 to 1.018; deepest inside 1.0 um (most 2.23); ring closed in 14 of 14 | 1.008 +- 0.002; unseen 1.005 to 1.018; deepest inside 1.0 um (most 2.23); ring closed in 14 of 14 |
+| B7 behind the ring by the one code: within 100 um; within 300 um | tracings 0.255 +- 0.037; 0.323 +- 0.053; bands 0.34 / 0.35 / 0.39 / 0.41 | 0.277 +- 0.032; 0.403 +- 0.048; by band 15-60 / 60-100 / 100-200 / 200-300 um: 0.30 / 0.43 / 0.40 / 0.49 | 0.251 +- 0.055; 0.391 +- 0.047; by band 15-60 / 60-100 / 100-200 / 200-300 um: 0.29 / 0.40 / 0.39 / 0.48 |
+| B8 direction from artery to vein; through vessel a random place lies on (um); share of length in through vessels over 200 um; neighbours side by side | keep 0.63; lobules 228, sprouts 181; -; sprouts 0.087 | 0.661; 190 +- 13 / 252 +- 28 / 243 +- 22; 0.37 / 0.51 / 0.51; 0.092 +- 0.014 | 0.718; 241 +- 17 / 246 +- 25 / 239 +- 17; 0.50 / 0.50 / 0.51; 0.174 +- 0.021 |
+| B9 collecting venules per mm2; lumen (um) | 3 to 5; 15 to 21 | 4.33 +- 0.65; 19.1 +- 1.0 | 4.33 +- 0.65; 19.1 +- 1.0 |
+| B9 order to the foot at 15-50 / 50-100 / 100-150 / 150-250 um; segments at a foot; vessels across circles of 50 and 100 um | lobules 0.69 / 0.65 / 0.62 / 0.62 (sprouts 0.57 / 0.59 / 0.60 / 0.61); lobules 2.8; 6.6 and 10.1 | 0.660 / 0.615 / 0.602 / 0.596; 3.7; 6.7 and 11.0 | 0.660 / 0.616 / 0.599 / 0.596; 3.7; 6.6 and 11.0 |
+| B9 bright centres of a deep slab per mm2 (the sprouts designer's counter) | real OCTAGON 39.1 (37.6 to 40.7), real AROMA 52.7 | eye6001 triton_3mm: 25.3; eye6001 plex_3mm: 39.2; eye6002 triton_3mm: 24.7; eye6002 plex_3mm: 40.4; sprouts as delivered eye6001 triton_3mm: 28.9 | eye6001 triton_3mm: 25.1; eye6001 plex_3mm: 38.7; eye6002 triton_3mm: 27.2; eye6002 plex_3mm: 40.4; sprouts as delivered eye6001 triton_3mm: 28.9 |
+| B10 inclination (degrees): superficial / intermediate / deep; share of the intermediate bed steeper than 20 degrees | the intermediate the largest (was 7 to 9) | 21.9 +- 1.3 / 17.1 +- 0.7 / 4.2 +- 0.3; 0.27 | 22.1 +- 1.4 / 17.3 +- 0.7 / 4.2 +- 0.3; 0.27 |
+| B10 closed share: superficial own / intermediate / deep | the intermediate the smallest (was 0.96 to 1.00) | 0.64 +- 0.10 / 0.62 +- 0.26 / 0.90 +- 0.07 | 0.56 +- 0.12 / 0.59 +- 0.27 / 0.88 +- 0.11 |
+| B10 draining places per collecting venule; share of collecting venules that drain it too; order round them | 1.53; 0.85 to 0.97; none (0.5) | 1.56; 0.87; 0.52 | 1.57; 0.87; 0.51 |
+| F3 speed within 0.75 mm (mm/s); flow per capillary (pL/s) | 1.0 to 1.6; 19.9 +- 25 % | 0.85 +- 0.24; 15.9 +- 4.2 | 0.87 +- 0.24; 16.5 +- 4.4 |
+| F4 SD over mean of the speed per vessel | at most 0.90 / 0.90 / 0.95 | 1.34 / 1.15 / 1.07 | 1.38 / 1.15 / 1.06 |
+| F5 length below a tenth of the mean speed | at most 0.06 | 0.129 / 0.109 / 0.098 | 0.134 / 0.110 / 0.101 |
+| F6 deep over upper beds | 0.7 +- 0.15 | 0.64 +- 0.07 | 0.65 +- 0.07 |
+| F8 venous places that give blood | at most 0.01 | 0.039 +- 0.015 | 0.044 +- 0.010 |
+| F7 pressure needed at the arterial roots (mmHg); the tree has; highest root | reported (sprouts 58, lobules 63) | 68 +- 15; 47; 108 to 840 | 73 +- 17; 47; 195 to 1113 |
+
+delivered {'A1': 'meets', 'A2': 'meets', 'A3': 'meets', 'A4': 'meets', 'A5': 'meets', 'B1': 'meets', 'B2': 'meets', 'B3': 'meets', 'B4': 'near', 'B5': 'near', 'B6': 'meets', 'B7': 'meets', 'B8': 'meets', 'B9': 'near', 'B10': 'misses', 'C1': 'misses', 'C2': 'reported', 'C3': 'meets'} {'F3': 'near', 'F4': 'misses', 'F5': 'misses', 'F6': 'meets', 'F8': 'misses'}
+variant {'A1': 'misses', 'A2': 'meets', 'A3': 'meets', 'A4': 'meets', 'A5': 'meets', 'B1': 'misses', 'B2': 'meets', 'B3': 'meets', 'B4': 'meets', 'B5': 'meets', 'B6': 'meets', 'B7': 'meets', 'B8': 'meets', 'B9': 'near', 'B10': 'misses', 'C1': 'misses', 'C2': 'reported', 'C3': 'meets'} {'F3': 'near', 'F4': 'misses', 'F5': 'misses', 'F6': 'meets', 'F8': 'misses'}

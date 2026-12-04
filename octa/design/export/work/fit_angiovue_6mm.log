@@ -1,0 +1,13 @@
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/export/proto/analysis.py:228: RuntimeWarning: All-NaN slice encountered
+  middle = np.nanmedian(a[reach : n - reach] - 0.5 * (a[: n - 2 * reach] + a[2 * reach :]), axis=1)
+round 0 superficial V  135.0/ 201.0 p99  144.0/ 202.0 zone mean   6.5/  5.6 sd   9.1/  8.5 zeros 0.421/0.418 p99  37.0/ 36.9 -> white 1.356 scale 0.0436 {'scale': 0.04364319628000153, 'cells': 1.18926459683822, 'cells_tissue': 6.6}
+round 0 deep_raw    V   83.0/ 192.0 p99  108.0/ 193.0 zone mean  22.4/ 16.4 sd  16.9/ 12.5 zeros 0.037/0.065 p99  77.0/ 55.0 -> white 1.356 scale 0.0586 {'scale': 0.058579233089998246, 'cells': 4.123657939927247, 'cells_tissue': 7.640942241879656}
+round 1 superficial V  203.0/ 201.0 p99  215.0/ 202.0 zone mean   6.3/  5.6 sd   8.7/  8.5 zeros 0.412/0.418 p99  37.6/ 36.9 -> white 1.370 scale 0.0426 {'scale': 0.04263253880067815, 'cells': 1.1683465437641516, 'cells_tissue': 6.6}
+round 1 deep_raw    V  123.0/ 192.0 p99  157.0/ 193.0 zone mean  16.0/ 16.4 sd  12.8/ 12.5 zeros 0.074/0.065 p99  55.0/ 55.0 -> white 1.370 scale 0.0577 {'scale': 0.05771016710932874, 'cells': 4.326450790152076, 'cells_tissue': 7.640942241879656}
+round 2 superficial V  200.0/ 201.0 p99  212.0/ 202.0 zone mean   6.0/  5.6 sd   8.4/  8.5 zeros 0.422/0.418 p99  34.7/ 36.9 -> white 1.363 scale 0.0426 {'scale': 0.04257300078495708, 'cells': 1.1822847791067068, 'cells_tissue': 6.6}
+round 2 deep_raw    V  123.0/ 192.0 p99  154.0/ 193.0 zone mean  16.0/ 16.4 sd  12.6/ 12.5 zeros 0.065/0.065 p99  55.0/ 55.0 -> white 1.363 scale 0.0572 {'scale': 0.057178673238157285, 'cells': 4.341805025850591, 'cells_tissue': 7.640942241879656}
+round 3 superficial V  200.0/ 201.0 p99  212.0/ 202.0 zone mean   6.1/  5.6 sd   8.5/  8.5 zeros 0.421/0.418 p99  34.7/ 36.9 -> white 1.356 scale 0.0422 {'scale': 0.042246684807331944, 'cells': 1.1921789027032372, 'cells_tissue': 6.6}
+round 3 deep_raw    V  123.0/ 192.0 p99  154.0/ 193.0 zone mean  15.9/ 16.4 sd  12.5/ 12.5 zeros 0.064/0.065 p99  53.0/ 55.0 -> white 1.356 scale 0.0571 {'scale': 0.05709315302453151, 'cells': 4.3210530236802684, 'cells_tissue': 7.640942241879656}
+round 4 superficial V  203.0/ 201.0 p99  215.0/ 202.0 zone mean   6.1/  5.6 sd   8.5/  8.5 zeros 0.414/0.418 p99  34.6/ 36.9 -> white 1.370 scale 0.0427 {'scale': 0.04269099744517631, 'cells': 1.179460807827499, 'cells_tissue': 6.6}
+round 4 deep_raw    V  123.0/ 192.0 p99  157.0/ 193.0 zone mean  16.0/ 16.4 sd  12.5/ 12.5 zeros 0.065/0.065 p99  55.0/ 55.0 -> white 1.370 scale 0.0576 {'scale': 0.057592701240511954, 'cells': 4.334308742671138, 'cells_tissue': 7.640942241879656}
+saved angiovue_6mm

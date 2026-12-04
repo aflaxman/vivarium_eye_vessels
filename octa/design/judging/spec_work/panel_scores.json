@@ -1,0 +1,3334 @@
+{
+ "by_group_slab": {
+  "real|superficial": {
+   "n_tiles": 16,
+   "n_scores": 48,
+   "p_real_mean": 92.2,
+   "p_real_min": 85,
+   "p_real_max": 97,
+   "share_above_50": 1.0,
+   "anatomy_mean": 8.98,
+   "instrument_mean": 8.35
+  },
+  "real|deep": {
+   "n_tiles": 16,
+   "n_scores": 48,
+   "p_real_mean": 87.0,
+   "p_real_min": 68,
+   "p_real_max": 96,
+   "share_above_50": 1.0,
+   "anatomy_mean": 8.35,
+   "instrument_mean": 7.9
+  },
+  "mesh|superficial": {
+   "n_tiles": 4,
+   "n_scores": 12,
+   "p_real_mean": 5.5,
+   "p_real_min": 3,
+   "p_real_max": 8,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.75,
+   "instrument_mean": 3.83
+  },
+  "mesh|deep": {
+   "n_tiles": 4,
+   "n_scores": 12,
+   "p_real_mean": 10.3,
+   "p_real_min": 4,
+   "p_real_max": 15,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3.42,
+   "instrument_mean": 4.33
+  },
+  "units|superficial": {
+   "n_tiles": 4,
+   "n_scores": 12,
+   "p_real_mean": 6,
+   "p_real_min": 4,
+   "p_real_max": 10,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.5,
+   "instrument_mean": 3.92
+  },
+  "units|deep": {
+   "n_tiles": 4,
+   "n_scores": 12,
+   "p_real_mean": 9.1,
+   "p_real_min": 4,
+   "p_real_max": 12,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3.08,
+   "instrument_mean": 4.08
+  },
+  "growth|superficial": {
+   "n_tiles": 4,
+   "n_scores": 12,
+   "p_real_mean": 5.1,
+   "p_real_min": 3,
+   "p_real_max": 8,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.5,
+   "instrument_mean": 3.75
+  },
+  "growth|deep": {
+   "n_tiles": 4,
+   "n_scores": 12,
+   "p_real_mean": 7.2,
+   "p_real_min": 3,
+   "p_real_max": 10,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.58,
+   "instrument_mean": 4
+  },
+  "standin|superficial": {
+   "n_tiles": 4,
+   "n_scores": 12,
+   "p_real_mean": 4.8,
+   "p_real_min": 2,
+   "p_real_max": 8,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.58,
+   "instrument_mean": 3.75
+  },
+  "standin|deep": {
+   "n_tiles": 4,
+   "n_scores": 12,
+   "p_real_mean": 4.9,
+   "p_real_min": 2,
+   "p_real_max": 10,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.42,
+   "instrument_mean": 3.67
+  }
+ },
+ "by_group_slab_device": {
+  "real|superficial|Topcon": {
+   "n_tiles": 8,
+   "n_scores": 24,
+   "p_real_mean": 94.3,
+   "p_real_min": 93,
+   "p_real_max": 97,
+   "share_above_50": 1.0,
+   "anatomy_mean": 9,
+   "instrument_mean": 8.79
+  },
+  "real|superficial|Zeiss": {
+   "n_tiles": 8,
+   "n_scores": 24,
+   "p_real_mean": 90.0,
+   "p_real_min": 85,
+   "p_real_max": 93,
+   "share_above_50": 1.0,
+   "anatomy_mean": 8.96,
+   "instrument_mean": 7.92
+  },
+  "real|deep|Topcon": {
+   "n_tiles": 8,
+   "n_scores": 24,
+   "p_real_mean": 92.8,
+   "p_real_min": 90,
+   "p_real_max": 96,
+   "share_above_50": 1.0,
+   "anatomy_mean": 9,
+   "instrument_mean": 8.5
+  },
+  "real|deep|Zeiss": {
+   "n_tiles": 8,
+   "n_scores": 24,
+   "p_real_mean": 81.2,
+   "p_real_min": 68,
+   "p_real_max": 92,
+   "share_above_50": 1.0,
+   "anatomy_mean": 7.71,
+   "instrument_mean": 7.29
+  },
+  "mesh|superficial|Topcon": {
+   "n_tiles": 2,
+   "n_scores": 6,
+   "p_real_mean": 4.8,
+   "p_real_min": 3,
+   "p_real_max": 8,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.67,
+   "instrument_mean": 3.67
+  },
+  "mesh|superficial|Zeiss": {
+   "n_tiles": 2,
+   "n_scores": 6,
+   "p_real_mean": 6.2,
+   "p_real_min": 5,
+   "p_real_max": 8,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.83,
+   "instrument_mean": 4
+  },
+  "mesh|deep|Topcon": {
+   "n_tiles": 2,
+   "n_scores": 6,
+   "p_real_mean": 9.3,
+   "p_real_min": 4,
+   "p_real_max": 15,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3.5,
+   "instrument_mean": 4
+  },
+  "mesh|deep|Zeiss": {
+   "n_tiles": 2,
+   "n_scores": 6,
+   "p_real_mean": 11.3,
+   "p_real_min": 10,
+   "p_real_max": 12,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3.33,
+   "instrument_mean": 4.67
+  },
+  "units|superficial|Topcon": {
+   "n_tiles": 2,
+   "n_scores": 6,
+   "p_real_mean": 4.8,
+   "p_real_min": 4,
+   "p_real_max": 8,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.17,
+   "instrument_mean": 3.83
+  },
+  "units|superficial|Zeiss": {
+   "n_tiles": 2,
+   "n_scores": 6,
+   "p_real_mean": 7.2,
+   "p_real_min": 5,
+   "p_real_max": 10,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.83,
+   "instrument_mean": 4
+  },
+  "units|deep|Topcon": {
+   "n_tiles": 2,
+   "n_scores": 6,
+   "p_real_mean": 7.7,
+   "p_real_min": 4,
+   "p_real_max": 10,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3.17,
+   "instrument_mean": 3.67
+  },
+  "units|deep|Zeiss": {
+   "n_tiles": 2,
+   "n_scores": 6,
+   "p_real_mean": 10.5,
+   "p_real_min": 8,
+   "p_real_max": 12,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3,
+   "instrument_mean": 4.5
+  },
+  "growth|superficial|Topcon": {
+   "n_tiles": 2,
+   "n_scores": 6,
+   "p_real_mean": 4.2,
+   "p_real_min": 3,
+   "p_real_max": 6,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.33,
+   "instrument_mean": 3.5
+  },
+  "growth|superficial|Zeiss": {
+   "n_tiles": 2,
+   "n_scores": 6,
+   "p_real_mean": 6,
+   "p_real_min": 4,
+   "p_real_max": 8,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.67,
+   "instrument_mean": 4
+  },
+  "growth|deep|Topcon": {
+   "n_tiles": 2,
+   "n_scores": 6,
+   "p_real_mean": 6,
+   "p_real_min": 3,
+   "p_real_max": 8,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.67,
+   "instrument_mean": 3.67
+  },
+  "growth|deep|Zeiss": {
+   "n_tiles": 2,
+   "n_scores": 6,
+   "p_real_mean": 8.5,
+   "p_real_min": 8,
+   "p_real_max": 10,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.5,
+   "instrument_mean": 4.33
+  },
+  "standin|superficial|Topcon": {
+   "n_tiles": 2,
+   "n_scores": 6,
+   "p_real_mean": 3.2,
+   "p_real_min": 2,
+   "p_real_max": 5,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.5,
+   "instrument_mean": 3.5
+  },
+  "standin|superficial|Zeiss": {
+   "n_tiles": 2,
+   "n_scores": 6,
+   "p_real_mean": 6.5,
+   "p_real_min": 5,
+   "p_real_max": 8,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.67,
+   "instrument_mean": 4
+  },
+  "standin|deep|Topcon": {
+   "n_tiles": 2,
+   "n_scores": 6,
+   "p_real_mean": 2,
+   "p_real_min": 2,
+   "p_real_max": 2,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2,
+   "instrument_mean": 3
+  },
+  "standin|deep|Zeiss": {
+   "n_tiles": 2,
+   "n_scores": 6,
+   "p_real_mean": 7.8,
+   "p_real_min": 5,
+   "p_real_max": 10,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.83,
+   "instrument_mean": 4.33
+  }
+ },
+ "by_group_slab_rater": {
+  "real|superficial|rater_1": {
+   "n_tiles": 16,
+   "n_scores": 16,
+   "p_real_mean": 92.5,
+   "p_real_min": 88,
+   "p_real_max": 95,
+   "share_above_50": 1.0,
+   "anatomy_mean": 9,
+   "instrument_mean": 8.12
+  },
+  "real|superficial|rater_2": {
+   "n_tiles": 16,
+   "n_scores": 16,
+   "p_real_mean": 93.6,
+   "p_real_min": 88,
+   "p_real_max": 97,
+   "share_above_50": 1.0,
+   "anatomy_mean": 8.94,
+   "instrument_mean": 8.44
+  },
+  "real|superficial|rater_3": {
+   "n_tiles": 16,
+   "n_scores": 16,
+   "p_real_mean": 90.5,
+   "p_real_min": 85,
+   "p_real_max": 95,
+   "share_above_50": 1.0,
+   "anatomy_mean": 9,
+   "instrument_mean": 8.5
+  },
+  "real|superficial|Topcon|rater_1": {
+   "n_tiles": 8,
+   "n_scores": 8,
+   "p_real_mean": 93.6,
+   "p_real_min": 93,
+   "p_real_max": 95,
+   "share_above_50": 1.0,
+   "anatomy_mean": 9,
+   "instrument_mean": 8.38
+  },
+  "real|superficial|Topcon|rater_2": {
+   "n_tiles": 8,
+   "n_scores": 8,
+   "p_real_mean": 95.6,
+   "p_real_min": 95,
+   "p_real_max": 97,
+   "share_above_50": 1.0,
+   "anatomy_mean": 9,
+   "instrument_mean": 9
+  },
+  "real|superficial|Topcon|rater_3": {
+   "n_tiles": 8,
+   "n_scores": 8,
+   "p_real_mean": 93.8,
+   "p_real_min": 93,
+   "p_real_max": 95,
+   "share_above_50": 1.0,
+   "anatomy_mean": 9,
+   "instrument_mean": 9
+  },
+  "real|superficial|Zeiss|rater_1": {
+   "n_tiles": 8,
+   "n_scores": 8,
+   "p_real_mean": 91.4,
+   "p_real_min": 88,
+   "p_real_max": 92,
+   "share_above_50": 1.0,
+   "anatomy_mean": 9,
+   "instrument_mean": 7.88
+  },
+  "real|superficial|Zeiss|rater_2": {
+   "n_tiles": 8,
+   "n_scores": 8,
+   "p_real_mean": 91.5,
+   "p_real_min": 88,
+   "p_real_max": 93,
+   "share_above_50": 1.0,
+   "anatomy_mean": 8.88,
+   "instrument_mean": 7.88
+  },
+  "real|superficial|Zeiss|rater_3": {
+   "n_tiles": 8,
+   "n_scores": 8,
+   "p_real_mean": 87.2,
+   "p_real_min": 85,
+   "p_real_max": 90,
+   "share_above_50": 1.0,
+   "anatomy_mean": 9,
+   "instrument_mean": 8
+  },
+  "real|deep|rater_1": {
+   "n_tiles": 16,
+   "n_scores": 16,
+   "p_real_mean": 89.8,
+   "p_real_min": 80,
+   "p_real_max": 95,
+   "share_above_50": 1.0,
+   "anatomy_mean": 8.5,
+   "instrument_mean": 8
+  },
+  "real|deep|rater_2": {
+   "n_tiles": 16,
+   "n_scores": 16,
+   "p_real_mean": 87.9,
+   "p_real_min": 68,
+   "p_real_max": 96,
+   "share_above_50": 1.0,
+   "anatomy_mean": 8.38,
+   "instrument_mean": 8
+  },
+  "real|deep|rater_3": {
+   "n_tiles": 16,
+   "n_scores": 16,
+   "p_real_mean": 83.4,
+   "p_real_min": 70,
+   "p_real_max": 95,
+   "share_above_50": 1.0,
+   "anatomy_mean": 8.19,
+   "instrument_mean": 7.69
+  },
+  "real|deep|Topcon|rater_1": {
+   "n_tiles": 8,
+   "n_scores": 8,
+   "p_real_mean": 92.1,
+   "p_real_min": 91,
+   "p_real_max": 95,
+   "share_above_50": 1.0,
+   "anatomy_mean": 9,
+   "instrument_mean": 8.25
+  },
+  "real|deep|Topcon|rater_2": {
+   "n_tiles": 8,
+   "n_scores": 8,
+   "p_real_mean": 95,
+   "p_real_min": 94,
+   "p_real_max": 96,
+   "share_above_50": 1.0,
+   "anatomy_mean": 9,
+   "instrument_mean": 9
+  },
+  "real|deep|Topcon|rater_3": {
+   "n_tiles": 8,
+   "n_scores": 8,
+   "p_real_mean": 91.4,
+   "p_real_min": 90,
+   "p_real_max": 95,
+   "share_above_50": 1.0,
+   "anatomy_mean": 9,
+   "instrument_mean": 8.25
+  },
+  "real|deep|Zeiss|rater_1": {
+   "n_tiles": 8,
+   "n_scores": 8,
+   "p_real_mean": 87.5,
+   "p_real_min": 80,
+   "p_real_max": 92,
+   "share_above_50": 1.0,
+   "anatomy_mean": 8,
+   "instrument_mean": 7.75
+  },
+  "real|deep|Zeiss|rater_2": {
+   "n_tiles": 8,
+   "n_scores": 8,
+   "p_real_mean": 80.9,
+   "p_real_min": 68,
+   "p_real_max": 86,
+   "share_above_50": 1.0,
+   "anatomy_mean": 7.75,
+   "instrument_mean": 7
+  },
+  "real|deep|Zeiss|rater_3": {
+   "n_tiles": 8,
+   "n_scores": 8,
+   "p_real_mean": 75.4,
+   "p_real_min": 70,
+   "p_real_max": 85,
+   "share_above_50": 1.0,
+   "anatomy_mean": 7.38,
+   "instrument_mean": 7.12
+  },
+  "mesh|superficial|rater_1": {
+   "n_tiles": 4,
+   "n_scores": 4,
+   "p_real_mean": 5,
+   "p_real_min": 4,
+   "p_real_max": 6,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3.25,
+   "instrument_mean": 4
+  },
+  "mesh|superficial|rater_2": {
+   "n_tiles": 4,
+   "n_scores": 4,
+   "p_real_mean": 5.5,
+   "p_real_min": 3,
+   "p_real_max": 8,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.5,
+   "instrument_mean": 4
+  },
+  "mesh|superficial|rater_3": {
+   "n_tiles": 4,
+   "n_scores": 4,
+   "p_real_mean": 6,
+   "p_real_min": 4,
+   "p_real_max": 8,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.5,
+   "instrument_mean": 3.5
+  },
+  "mesh|superficial|Topcon|rater_1": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 5,
+   "p_real_min": 4,
+   "p_real_max": 6,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3.5,
+   "instrument_mean": 4
+  },
+  "mesh|superficial|Topcon|rater_2": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 5.5,
+   "p_real_min": 3,
+   "p_real_max": 8,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.5,
+   "instrument_mean": 4
+  },
+  "mesh|superficial|Topcon|rater_3": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 4,
+   "p_real_min": 4,
+   "p_real_max": 4,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2,
+   "instrument_mean": 3
+  },
+  "mesh|superficial|Zeiss|rater_1": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 5,
+   "p_real_min": 5,
+   "p_real_max": 5,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3,
+   "instrument_mean": 4
+  },
+  "mesh|superficial|Zeiss|rater_2": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 5.5,
+   "p_real_min": 5,
+   "p_real_max": 6,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.5,
+   "instrument_mean": 4
+  },
+  "mesh|superficial|Zeiss|rater_3": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 8,
+   "p_real_min": 8,
+   "p_real_max": 8,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3,
+   "instrument_mean": 4
+  },
+  "mesh|deep|rater_1": {
+   "n_tiles": 4,
+   "n_scores": 4,
+   "p_real_mean": 8.2,
+   "p_real_min": 4,
+   "p_real_max": 12,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3,
+   "instrument_mean": 4
+  },
+  "mesh|deep|rater_2": {
+   "n_tiles": 4,
+   "n_scores": 4,
+   "p_real_mean": 11.8,
+   "p_real_min": 10,
+   "p_real_max": 15,
+   "share_above_50": 0.0,
+   "anatomy_mean": 4.25,
+   "instrument_mean": 4.5
+  },
+  "mesh|deep|rater_3": {
+   "n_tiles": 4,
+   "n_scores": 4,
+   "p_real_mean": 11,
+   "p_real_min": 10,
+   "p_real_max": 12,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3,
+   "instrument_mean": 4.5
+  },
+  "mesh|deep|Topcon|rater_1": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 4.5,
+   "p_real_min": 4,
+   "p_real_max": 5,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3,
+   "instrument_mean": 3
+  },
+  "mesh|deep|Topcon|rater_2": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 13.5,
+   "p_real_min": 12,
+   "p_real_max": 15,
+   "share_above_50": 0.0,
+   "anatomy_mean": 4.5,
+   "instrument_mean": 5
+  },
+  "mesh|deep|Topcon|rater_3": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 10,
+   "p_real_min": 10,
+   "p_real_max": 10,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3,
+   "instrument_mean": 4
+  },
+  "mesh|deep|Zeiss|rater_1": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 12,
+   "p_real_min": 12,
+   "p_real_max": 12,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3,
+   "instrument_mean": 5
+  },
+  "mesh|deep|Zeiss|rater_2": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 10,
+   "p_real_min": 10,
+   "p_real_max": 10,
+   "share_above_50": 0.0,
+   "anatomy_mean": 4,
+   "instrument_mean": 4
+  },
+  "mesh|deep|Zeiss|rater_3": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 12,
+   "p_real_min": 12,
+   "p_real_max": 12,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3,
+   "instrument_mean": 5
+  },
+  "units|superficial|rater_1": {
+   "n_tiles": 4,
+   "n_scores": 4,
+   "p_real_mean": 5.2,
+   "p_real_min": 4,
+   "p_real_max": 7,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.5,
+   "instrument_mean": 4
+  },
+  "units|superficial|rater_2": {
+   "n_tiles": 4,
+   "n_scores": 4,
+   "p_real_mean": 6,
+   "p_real_min": 4,
+   "p_real_max": 8,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.5,
+   "instrument_mean": 4.25
+  },
+  "units|superficial|rater_3": {
+   "n_tiles": 4,
+   "n_scores": 4,
+   "p_real_mean": 6.8,
+   "p_real_min": 4,
+   "p_real_max": 10,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.5,
+   "instrument_mean": 3.5
+  },
+  "units|superficial|Topcon|rater_1": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 4,
+   "p_real_min": 4,
+   "p_real_max": 4,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2,
+   "instrument_mean": 4
+  },
+  "units|superficial|Topcon|rater_2": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 6,
+   "p_real_min": 4,
+   "p_real_max": 8,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.5,
+   "instrument_mean": 4.5
+  },
+  "units|superficial|Topcon|rater_3": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 4.5,
+   "p_real_min": 4,
+   "p_real_max": 5,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2,
+   "instrument_mean": 3
+  },
+  "units|superficial|Zeiss|rater_1": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 6.5,
+   "p_real_min": 6,
+   "p_real_max": 7,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3,
+   "instrument_mean": 4
+  },
+  "units|superficial|Zeiss|rater_2": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 6,
+   "p_real_min": 5,
+   "p_real_max": 7,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.5,
+   "instrument_mean": 4
+  },
+  "units|superficial|Zeiss|rater_3": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 9,
+   "p_real_min": 8,
+   "p_real_max": 10,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3,
+   "instrument_mean": 4
+  },
+  "units|deep|rater_1": {
+   "n_tiles": 4,
+   "n_scores": 4,
+   "p_real_mean": 8,
+   "p_real_min": 4,
+   "p_real_max": 12,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3,
+   "instrument_mean": 4
+  },
+  "units|deep|rater_2": {
+   "n_tiles": 4,
+   "n_scores": 4,
+   "p_real_mean": 8.8,
+   "p_real_min": 8,
+   "p_real_max": 10,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3.25,
+   "instrument_mean": 4
+  },
+  "units|deep|rater_3": {
+   "n_tiles": 4,
+   "n_scores": 4,
+   "p_real_mean": 10.5,
+   "p_real_min": 10,
+   "p_real_max": 12,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3,
+   "instrument_mean": 4.25
+  },
+  "units|deep|Topcon|rater_1": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 4,
+   "p_real_min": 4,
+   "p_real_max": 4,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3,
+   "instrument_mean": 3
+  },
+  "units|deep|Topcon|rater_2": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 9,
+   "p_real_min": 8,
+   "p_real_max": 10,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3.5,
+   "instrument_mean": 4
+  },
+  "units|deep|Topcon|rater_3": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 10,
+   "p_real_min": 10,
+   "p_real_max": 10,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3,
+   "instrument_mean": 4
+  },
+  "units|deep|Zeiss|rater_1": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 12,
+   "p_real_min": 12,
+   "p_real_max": 12,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3,
+   "instrument_mean": 5
+  },
+  "units|deep|Zeiss|rater_2": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 8.5,
+   "p_real_min": 8,
+   "p_real_max": 9,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3,
+   "instrument_mean": 4
+  },
+  "units|deep|Zeiss|rater_3": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 11,
+   "p_real_min": 10,
+   "p_real_max": 12,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3,
+   "instrument_mean": 4.5
+  },
+  "growth|superficial|rater_1": {
+   "n_tiles": 4,
+   "n_scores": 4,
+   "p_real_mean": 5.2,
+   "p_real_min": 4,
+   "p_real_max": 6,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3,
+   "instrument_mean": 4
+  },
+  "growth|superficial|rater_2": {
+   "n_tiles": 4,
+   "n_scores": 4,
+   "p_real_mean": 4.5,
+   "p_real_min": 3,
+   "p_real_max": 6,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2,
+   "instrument_mean": 3.75
+  },
+  "growth|superficial|rater_3": {
+   "n_tiles": 4,
+   "n_scores": 4,
+   "p_real_mean": 5.5,
+   "p_real_min": 3,
+   "p_real_max": 8,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.5,
+   "instrument_mean": 3.5
+  },
+  "growth|superficial|Topcon|rater_1": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 4.5,
+   "p_real_min": 4,
+   "p_real_max": 5,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3,
+   "instrument_mean": 4
+  },
+  "growth|superficial|Topcon|rater_2": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 4.5,
+   "p_real_min": 3,
+   "p_real_max": 6,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2,
+   "instrument_mean": 3.5
+  },
+  "growth|superficial|Topcon|rater_3": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 3.5,
+   "p_real_min": 3,
+   "p_real_max": 4,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2,
+   "instrument_mean": 3
+  },
+  "growth|superficial|Zeiss|rater_1": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 6,
+   "p_real_min": 6,
+   "p_real_max": 6,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3,
+   "instrument_mean": 4
+  },
+  "growth|superficial|Zeiss|rater_2": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 4.5,
+   "p_real_min": 4,
+   "p_real_max": 5,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2,
+   "instrument_mean": 4
+  },
+  "growth|superficial|Zeiss|rater_3": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 7.5,
+   "p_real_min": 7,
+   "p_real_max": 8,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3,
+   "instrument_mean": 4
+  },
+  "growth|deep|rater_1": {
+   "n_tiles": 4,
+   "n_scores": 4,
+   "p_real_mean": 5.8,
+   "p_real_min": 3,
+   "p_real_max": 9,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2,
+   "instrument_mean": 4
+  },
+  "growth|deep|rater_2": {
+   "n_tiles": 4,
+   "n_scores": 4,
+   "p_real_mean": 7.5,
+   "p_real_min": 6,
+   "p_real_max": 8,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3,
+   "instrument_mean": 4
+  },
+  "growth|deep|rater_3": {
+   "n_tiles": 4,
+   "n_scores": 4,
+   "p_real_mean": 8.5,
+   "p_real_min": 8,
+   "p_real_max": 10,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.75,
+   "instrument_mean": 4
+  },
+  "growth|deep|Topcon|rater_1": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 3,
+   "p_real_min": 3,
+   "p_real_max": 3,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2,
+   "instrument_mean": 3
+  },
+  "growth|deep|Topcon|rater_2": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 7,
+   "p_real_min": 6,
+   "p_real_max": 8,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3,
+   "instrument_mean": 4
+  },
+  "growth|deep|Topcon|rater_3": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 8,
+   "p_real_min": 8,
+   "p_real_max": 8,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3,
+   "instrument_mean": 4
+  },
+  "growth|deep|Zeiss|rater_1": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 8.5,
+   "p_real_min": 8,
+   "p_real_max": 9,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2,
+   "instrument_mean": 5
+  },
+  "growth|deep|Zeiss|rater_2": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 8,
+   "p_real_min": 8,
+   "p_real_max": 8,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3,
+   "instrument_mean": 4
+  },
+  "growth|deep|Zeiss|rater_3": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 9,
+   "p_real_min": 8,
+   "p_real_max": 10,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.5,
+   "instrument_mean": 4
+  },
+  "standin|superficial|rater_1": {
+   "n_tiles": 4,
+   "n_scores": 4,
+   "p_real_mean": 5.2,
+   "p_real_min": 4,
+   "p_real_max": 7,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3.25,
+   "instrument_mean": 4.25
+  },
+  "standin|superficial|rater_2": {
+   "n_tiles": 4,
+   "n_scores": 4,
+   "p_real_mean": 4.2,
+   "p_real_min": 3,
+   "p_real_max": 6,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2,
+   "instrument_mean": 3.5
+  },
+  "standin|superficial|rater_3": {
+   "n_tiles": 4,
+   "n_scores": 4,
+   "p_real_mean": 5,
+   "p_real_min": 2,
+   "p_real_max": 8,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.5,
+   "instrument_mean": 3.5
+  },
+  "standin|superficial|Topcon|rater_1": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 4.5,
+   "p_real_min": 4,
+   "p_real_max": 5,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3.5,
+   "instrument_mean": 4.5
+  },
+  "standin|superficial|Topcon|rater_2": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 3,
+   "p_real_min": 3,
+   "p_real_max": 3,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2,
+   "instrument_mean": 3
+  },
+  "standin|superficial|Topcon|rater_3": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 2,
+   "p_real_min": 2,
+   "p_real_max": 2,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2,
+   "instrument_mean": 3
+  },
+  "standin|superficial|Zeiss|rater_1": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 6,
+   "p_real_min": 5,
+   "p_real_max": 7,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3,
+   "instrument_mean": 4
+  },
+  "standin|superficial|Zeiss|rater_2": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 5.5,
+   "p_real_min": 5,
+   "p_real_max": 6,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2,
+   "instrument_mean": 4
+  },
+  "standin|superficial|Zeiss|rater_3": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 8,
+   "p_real_min": 8,
+   "p_real_max": 8,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3,
+   "instrument_mean": 4
+  },
+  "standin|deep|rater_1": {
+   "n_tiles": 4,
+   "n_scores": 4,
+   "p_real_mean": 6,
+   "p_real_min": 2,
+   "p_real_max": 10,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.5,
+   "instrument_mean": 4
+  },
+  "standin|deep|rater_2": {
+   "n_tiles": 4,
+   "n_scores": 4,
+   "p_real_mean": 3.8,
+   "p_real_min": 2,
+   "p_real_max": 6,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.25,
+   "instrument_mean": 3.5
+  },
+  "standin|deep|rater_3": {
+   "n_tiles": 4,
+   "n_scores": 4,
+   "p_real_mean": 5,
+   "p_real_min": 2,
+   "p_real_max": 8,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.5,
+   "instrument_mean": 3.5
+  },
+  "standin|deep|Topcon|rater_1": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 2,
+   "p_real_min": 2,
+   "p_real_max": 2,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2,
+   "instrument_mean": 3
+  },
+  "standin|deep|Topcon|rater_2": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 2,
+   "p_real_min": 2,
+   "p_real_max": 2,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2,
+   "instrument_mean": 3
+  },
+  "standin|deep|Topcon|rater_3": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 2,
+   "p_real_min": 2,
+   "p_real_max": 2,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2,
+   "instrument_mean": 3
+  },
+  "standin|deep|Zeiss|rater_1": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 10,
+   "p_real_min": 10,
+   "p_real_max": 10,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3,
+   "instrument_mean": 5
+  },
+  "standin|deep|Zeiss|rater_2": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 5.5,
+   "p_real_min": 5,
+   "p_real_max": 6,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.5,
+   "instrument_mean": 4
+  },
+  "standin|deep|Zeiss|rater_3": {
+   "n_tiles": 2,
+   "n_scores": 2,
+   "p_real_mean": 8,
+   "p_real_min": 8,
+   "p_real_max": 8,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3,
+   "instrument_mean": 4
+  }
+ },
+ "by_group": {
+  "real": {
+   "n_tiles": 32,
+   "n_scores": 96,
+   "p_real_mean": 89.6,
+   "p_real_min": 68,
+   "p_real_max": 97,
+   "share_above_50": 1.0,
+   "anatomy_mean": 8.67,
+   "instrument_mean": 8.12
+  },
+  "mesh": {
+   "n_tiles": 8,
+   "n_scores": 24,
+   "p_real_mean": 7.9,
+   "p_real_min": 3,
+   "p_real_max": 15,
+   "share_above_50": 0.0,
+   "anatomy_mean": 3.08,
+   "instrument_mean": 4.08
+  },
+  "units": {
+   "n_tiles": 8,
+   "n_scores": 24,
+   "p_real_mean": 7.5,
+   "p_real_min": 4,
+   "p_real_max": 12,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.79,
+   "instrument_mean": 4
+  },
+  "growth": {
+   "n_tiles": 8,
+   "n_scores": 24,
+   "p_real_mean": 6.2,
+   "p_real_min": 3,
+   "p_real_max": 10,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.54,
+   "instrument_mean": 3.88
+  },
+  "standin": {
+   "n_tiles": 8,
+   "n_scores": 24,
+   "p_real_mean": 4.9,
+   "p_real_min": 2,
+   "p_real_max": 10,
+   "share_above_50": 0.0,
+   "anatomy_mean": 2.5,
+   "instrument_mean": 3.71
+  }
+ },
+ "separation": {
+  "rater_1": {
+   "lowest_real": 80,
+   "highest_simulated": 12,
+   "auc": 1.0
+  },
+  "rater_2": {
+   "lowest_real": 68,
+   "highest_simulated": 15,
+   "auc": 1.0
+  },
+  "rater_3": {
+   "lowest_real": 70,
+   "highest_simulated": 12,
+   "auc": 1.0
+  }
+ },
+ "matched": {
+  "n_triples": 8,
+  "pairs": {
+   "mesh_minus_units|superficial": {
+    "higher": 1,
+    "lower": 6,
+    "equal": 5,
+    "mean_difference": -0.5
+   },
+   "mesh_minus_units|deep": {
+    "higher": 6,
+    "lower": 0,
+    "equal": 6,
+    "mean_difference": 1.25
+   },
+   "mesh_minus_units|both": {
+    "higher": 7,
+    "lower": 6,
+    "equal": 11,
+    "mean_difference": 0.38
+   },
+   "mesh_minus_growth|superficial": {
+    "higher": 5,
+    "lower": 3,
+    "equal": 4,
+    "mean_difference": 0.42
+   },
+   "mesh_minus_growth|deep": {
+    "higher": 12,
+    "lower": 0,
+    "equal": 0,
+    "mean_difference": 3.08
+   },
+   "mesh_minus_growth|both": {
+    "higher": 17,
+    "lower": 3,
+    "equal": 4,
+    "mean_difference": 1.75
+   },
+   "units_minus_growth|superficial": {
+    "higher": 7,
+    "lower": 1,
+    "equal": 4,
+    "mean_difference": 0.92
+   },
+   "units_minus_growth|deep": {
+    "higher": 10,
+    "lower": 0,
+    "equal": 2,
+    "mean_difference": 1.83
+   },
+   "units_minus_growth|both": {
+    "higher": 17,
+    "lower": 1,
+    "equal": 6,
+    "mean_difference": 1.38
+   }
+  },
+  "rows": [
+   {
+    "eye": "seed 2001",
+    "preset": "plex_3mm",
+    "slab": "deep",
+    "mesh": {
+     "tile": "tile_035.png",
+     "p_real": [
+      12,
+      10,
+      12
+     ]
+    },
+    "units": {
+     "tile": "tile_045.png",
+     "p_real": [
+      12,
+      8,
+      10
+     ]
+    },
+    "growth": {
+     "tile": "tile_016.png",
+     "p_real": [
+      8,
+      8,
+      10
+     ]
+    }
+   },
+   {
+    "eye": "seed 2001",
+    "preset": "plex_3mm",
+    "slab": "superficial",
+    "mesh": {
+     "tile": "tile_033.png",
+     "p_real": [
+      5,
+      5,
+      8
+     ]
+    },
+    "units": {
+     "tile": "tile_028.png",
+     "p_real": [
+      6,
+      5,
+      8
+     ]
+    },
+    "growth": {
+     "tile": "tile_046.png",
+     "p_real": [
+      6,
+      5,
+      8
+     ]
+    }
+   },
+   {
+    "eye": "seed 2001",
+    "preset": "triton_3mm",
+    "slab": "deep",
+    "mesh": {
+     "tile": "tile_057.png",
+     "p_real": [
+      5,
+      12,
+      10
+     ]
+    },
+    "units": {
+     "tile": "tile_023.png",
+     "p_real": [
+      4,
+      10,
+      10
+     ]
+    },
+    "growth": {
+     "tile": "tile_027.png",
+     "p_real": [
+      3,
+      8,
+      8
+     ]
+    }
+   },
+   {
+    "eye": "seed 2001",
+    "preset": "triton_3mm",
+    "slab": "superficial",
+    "mesh": {
+     "tile": "tile_062.png",
+     "p_real": [
+      6,
+      3,
+      4
+     ]
+    },
+    "units": {
+     "tile": "tile_021.png",
+     "p_real": [
+      4,
+      4,
+      4
+     ]
+    },
+    "growth": {
+     "tile": "tile_044.png",
+     "p_real": [
+      4,
+      3,
+      3
+     ]
+    }
+   },
+   {
+    "eye": "seed 57",
+    "preset": "plex_3mm",
+    "slab": "deep",
+    "mesh": {
+     "tile": "tile_050.png",
+     "p_real": [
+      12,
+      10,
+      12
+     ]
+    },
+    "units": {
+     "tile": "tile_051.png",
+     "p_real": [
+      12,
+      9,
+      12
+     ]
+    },
+    "growth": {
+     "tile": "tile_040.png",
+     "p_real": [
+      9,
+      8,
+      8
+     ]
+    }
+   },
+   {
+    "eye": "seed 57",
+    "preset": "plex_3mm",
+    "slab": "superficial",
+    "mesh": {
+     "tile": "tile_048.png",
+     "p_real": [
+      5,
+      6,
+      8
+     ]
+    },
+    "units": {
+     "tile": "tile_047.png",
+     "p_real": [
+      7,
+      7,
+      10
+     ]
+    },
+    "growth": {
+     "tile": "tile_056.png",
+     "p_real": [
+      6,
+      4,
+      7
+     ]
+    }
+   },
+   {
+    "eye": "seed 57",
+    "preset": "triton_3mm",
+    "slab": "deep",
+    "mesh": {
+     "tile": "tile_029.png",
+     "p_real": [
+      4,
+      15,
+      10
+     ]
+    },
+    "units": {
+     "tile": "tile_053.png",
+     "p_real": [
+      4,
+      8,
+      10
+     ]
+    },
+    "growth": {
+     "tile": "tile_038.png",
+     "p_real": [
+      3,
+      6,
+      8
+     ]
+    }
+   },
+   {
+    "eye": "seed 57",
+    "preset": "triton_3mm",
+    "slab": "superficial",
+    "mesh": {
+     "tile": "tile_019.png",
+     "p_real": [
+      4,
+      8,
+      4
+     ]
+    },
+    "units": {
+     "tile": "tile_003.png",
+     "p_real": [
+      4,
+      8,
+      5
+     ]
+    },
+    "growth": {
+     "tile": "tile_022.png",
+     "p_real": [
+      5,
+      6,
+      4
+     ]
+    }
+   }
+  ]
+ },
+ "rank_among_simulated": {
+  "mesh|superficial|rater_1": 9.12,
+  "units|superficial|rater_1": 8.5,
+  "growth|superficial|rater_1": 8.0,
+  "standin|superficial|rater_1": 8.38,
+  "mesh|superficial|rater_2": 7.38,
+  "units|superficial|rater_2": 6.12,
+  "growth|superficial|rater_2": 9.88,
+  "standin|superficial|rater_2": 10.62,
+  "mesh|superficial|rater_3": 8.0,
+  "units|superficial|rater_3": 6.5,
+  "growth|superficial|rater_3": 9.5,
+  "standin|superficial|rater_3": 10.0,
+  "mesh|deep|rater_1": 6.25,
+  "units|deep|rater_1": 6.75,
+  "growth|deep|rater_1": 10.5,
+  "standin|deep|rater_1": 10.5,
+  "mesh|deep|rater_2": 2.75,
+  "units|deep|rater_2": 7.0,
+  "growth|deep|rater_2": 9.88,
+  "standin|deep|rater_2": 14.38,
+  "mesh|deep|rater_3": 4.25,
+  "units|deep|rater_3": 5.38,
+  "growth|deep|rater_3": 10.62,
+  "standin|deep|rater_3": 13.75
+ },
+ "agreement_spearman": {
+  "simulated|rater_1_vs_2": 0.3,
+  "simulated|rater_1_vs_3": 0.55,
+  "simulated|rater_2_vs_3": 0.82,
+  "real|rater_1_vs_2": 0.83,
+  "real|rater_1_vs_3": 0.88,
+  "real|rater_2_vs_3": 0.94
+ },
+ "tiles": [
+  {
+   "tile": "tile_001.png",
+   "group": "standin",
+   "device": "Zeiss",
+   "slab": "superficial",
+   "eye": "seed 2001",
+   "p_real": [
+    5,
+    5,
+    8
+   ],
+   "anatomy": [
+    3,
+    2,
+    3
+   ],
+   "instrument": [
+    4,
+    4,
+    4
+   ],
+   "why": [
+    "Thick smooth trunks with beads of brightness on blotchy noise; no capillary bed; FAZ a round shaded disc without capillary ring; trunks end bluntly.",
+    "Beaded smooth vessels closing into arcades, almost no capillary bed, zone only a smudge",
+    "Even-width tubes with bright lumps along them, capillaries only as twig scraps, no perifoveal ring, blob noise; trunks pass close to the centre"
+   ]
+  },
+  {
+   "tile": "tile_002.png",
+   "group": "real",
+   "device": "Topcon",
+   "slab": "deep",
+   "eye": "OCTAGON health_labeled/60-69/2/right eye",
+   "p_real": [
+    95,
+    96,
+    95
+   ],
+   "anatomy": [
+    9,
+    9,
+    9
+   ],
+   "instrument": [
+    9,
+    9,
+    9
+   ],
+   "why": [
+    "Grainy dotted capillaries in lobules; black sharp shadow of a large superficial vessel across the top; white motion lines uneven along their length.",
+    "Granular fans, dark shadow band of a large vessel, saturated uneven motion line",
+    "Grainy dotted capillaries on grey haze, vortex units with stems, zone with ragged gradual edge; black shadow band of a large superficial vessel; saturated white motion line"
+   ]
+  },
+  {
+   "tile": "tile_003.png",
+   "group": "units",
+   "device": "Topcon",
+   "slab": "superficial",
+   "eye": "seed 57",
+   "p_real": [
+    4,
+    8,
+    5
+   ],
+   "anatomy": [
+    2,
+    3,
+    2
+   ],
+   "instrument": [
+    4,
+    5,
+    3
+   ],
+   "why": [
+    "Hair-thin capillaries crossing like loose fibres with free ends; trunks smooth without grain; one faint uniform line across the full width; soft round dark centre.",
+    "Smooth tubes in a sunburst with free ends, sparse cobweb, no ring round the zone, uniform hairline",
+    "Smooth white tubes on black with salt noise, dim capillary scraps, no ring, bright dots at junctions, thin grey line through the centre"
+   ]
+  },
+  {
+   "tile": "tile_004.png",
+   "group": "real",
+   "device": "Zeiss",
+   "slab": "deep",
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_4, right eye",
+   "p_real": [
+    88,
+    82,
+    72
+   ],
+   "anatomy": [
+    8,
+    8,
+    7
+   ],
+   "instrument": [
+    8,
+    7,
+    7
+   ],
+   "why": [
+    "Worm-like tapering segments in feathery combs; large irregular FAZ with scalloped edge; fine even grain with black halo beside bright segments.",
+    "Thick worm-like pieces of uneven width, large ragged zone, one saturated spot",
+    "Dim blunt broken capillary pieces, leaf-like units, large ragged dark zone, row-wise streaked noise"
+   ]
+  },
+  {
+   "tile": "tile_005.png",
+   "group": "standin",
+   "device": "Zeiss",
+   "slab": "deep",
+   "eye": "seed 2003",
+   "p_real": [
+    10,
+    6,
+    8
+   ],
+   "anatomy": [
+    3,
+    3,
+    3
+   ],
+   "instrument": [
+    5,
+    4,
+    4
+   ],
+   "why": [
+    "Even honeycomb of blurred polygons right up to a small round shaded FAZ; no lobules, no terminal ring, no vessel shadow; horizontal banding and blotchy noise.",
+    "Even fine net edge to edge, no lobules or fans, zone only a round dim patch",
+    "Fine even polygon mesh from edge to edge, zone a small soft blob without border, blob noise"
+   ]
+  },
+  {
+   "tile": "tile_006.png",
+   "group": "real",
+   "device": "Topcon",
+   "slab": "deep",
+   "eye": "OCTAGON health_labeled/60-69/1/right eye",
+   "p_real": [
+    92,
+    94,
+    90
+   ],
+   "anatomy": [
+    9,
+    9,
+    9
+   ],
+   "instrument": [
+    8,
+    9,
+    8
+   ],
+   "why": [
+    "Bright grainy branching channels (in part the superficial trunks showing through) among dotted capillary lobules; soft-edged FAZ darkest in its centre; grain at the native pixel.",
+    "Granular strings fanning from bright centres, soft zone that grades in",
+    "Grainy dotted capillaries on grey haze, vortex units with stems, zone with ragged gradual edge; strong stellate stems"
+   ]
+  },
+  {
+   "tile": "tile_007.png",
+   "group": "real",
+   "device": "Zeiss",
+   "slab": "superficial",
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_3, right eye",
+   "p_real": [
+    92,
+    92,
+    85
+   ],
+   "anatomy": [
+    9,
+    9,
+    9
+   ],
+   "instrument": [
+    8,
+    8,
+    8
+   ],
+   "why": [
+    "Small FAZ inside concentric capillary rings; tapering trunks; dense wavy capillary bed everywhere; crisp processed look with black halos.",
+    "Dense wiggly bed joined to the vessels, small zone inside concentric arcs, sharpening rims",
+    "Natural tapering trees with capillary-free strips, crisp grey zone ringed by terminal loops, smeared bed, row-wise streaks; thick vessel crossing a corner; small zone"
+   ]
+  },
+  {
+   "tile": "tile_008.png",
+   "group": "real",
+   "device": "Topcon",
+   "slab": "deep",
+   "eye": "OCTAGON health_labeled/40-49/1/right eye",
+   "p_real": [
+    94,
+    96,
+    94
+   ],
+   "anatomy": [
+    9,
+    9,
+    9
+   ],
+   "instrument": [
+    9,
+    9,
+    9
+   ],
+   "why": [
+    "Dotted lobular capillaries; two white motion lines of uneven brightness; FAZ floor fades in gradually.",
+    "Granular lobules, two motion lines of uneven brightness, soft zone",
+    "Grainy dotted capillaries on grey haze, vortex units with stems, zone with ragged gradual edge; two white dashed motion lines across the full width"
+   ]
+  },
+  {
+   "tile": "tile_009.png",
+   "group": "real",
+   "device": "Zeiss",
+   "slab": "deep",
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_7, right eye",
+   "p_real": [
+    92,
+    86,
+    85
+   ],
+   "anatomy": [
+    9,
+    8,
+    8
+   ],
+   "instrument": [
+    8,
+    8,
+    8
+   ],
+   "why": [
+    "Curly worm-like loops; scalloped large FAZ; dark shadow of a superficial vessel across the lower field with the capillaries interrupted.",
+    "Wiggly capillaries in curved parallel bundles, notched zone, faint shadow of a vessel",
+    "Dim blunt broken capillary pieces, leaf-like units, large ragged dark zone, row-wise streaked noise; dark curved shadow band of a superficial vessel"
+   ]
+  },
+  {
+   "tile": "tile_010.png",
+   "group": "real",
+   "device": "Zeiss",
+   "slab": "deep",
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_5, right eye",
+   "p_real": [
+    89,
+    83,
+    80
+   ],
+   "anatomy": [
+    8,
+    8,
+    8
+   ],
+   "instrument": [
+    8,
+    7,
+    7
+   ],
+   "why": [
+    "Feathery combs converging on short collecting channels; very large irregular FAZ; fine grain.",
+    "Worm pieces fanning above a large ragged zone, soft irregular mottle",
+    "Dim blunt broken capillary pieces, leaf-like units, large ragged dark zone, row-wise streaked noise; darker shadow band upper right"
+   ]
+  },
+  {
+   "tile": "tile_011.png",
+   "group": "real",
+   "device": "Zeiss",
+   "slab": "superficial",
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_9, right eye",
+   "p_real": [
+    92,
+    92,
+    88
+   ],
+   "anatomy": [
+    9,
+    9,
+    9
+   ],
+   "instrument": [
+    8,
+    8,
+    8
+   ],
+   "why": [
+    "Round FAZ with terminal capillary ring and finely grained grey floor; long tapering trunks; dense wavy capillary bed.",
+    "Large zone with complete ring of loops, flat grey plateau of a processed export, dense natural bed",
+    "Natural tapering trees with capillary-free strips, crisp grey zone ringed by terminal loops, smeared bed, row-wise streaks; concentric capillaries around the zone"
+   ]
+  },
+  {
+   "tile": "tile_012.png",
+   "group": "real",
+   "device": "Zeiss",
+   "slab": "superficial",
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_7, right eye",
+   "p_real": [
+    92,
+    92,
+    90
+   ],
+   "anatomy": [
+    9,
+    9,
+    9
+   ],
+   "instrument": [
+    8,
+    8,
+    8
+   ],
+   "why": [
+    "Small FAZ with concentric capillary rings; large vessel cut by the bottom edge; capillary-free strips beside arterioles.",
+    "Ring vessel round a small zone, concentric capillary arcs, vessels taper naturally",
+    "Natural tapering trees with capillary-free strips, crisp grey zone ringed by terminal loops, smeared bed, row-wise streaks; thick vessel along the bottom; double ring at the zone"
+   ]
+  },
+  {
+   "tile": "tile_013.png",
+   "group": "real",
+   "device": "Zeiss",
+   "slab": "deep",
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_2, right eye",
+   "p_real": [
+    80,
+    68,
+    70
+   ],
+   "anatomy": [
+    7,
+    6,
+    7
+   ],
+   "instrument": [
+    6,
+    6,
+    7
+   ],
+   "why": [
+    "Noisy and low in contrast, but tangled worm-like segments and a very large irregular FAZ as in a poor real deep slab; fine grain, not blotches.",
+    "Very dim and mottled, very large zone, worms barely defined: reads as a poor scan, not a drawing",
+    "Dim blunt broken capillary pieces, leaf-like units, large ragged dark zone, row-wise streaked noise; very large zone, noisier than the others of its look"
+   ]
+  },
+  {
+   "tile": "tile_014.png",
+   "group": "standin",
+   "device": "Zeiss",
+   "slab": "superficial",
+   "eye": "seed 2003",
+   "p_real": [
+    7,
+    6,
+    8
+   ],
+   "anatomy": [
+    3,
+    2,
+    3
+   ],
+   "instrument": [
+    4,
+    4,
+    4
+   ],
+   "why": [
+    "Smooth beaded trunks meeting in a star near the centre; noise in place of capillaries; FAZ a faint round shaded disc; blunt vessel ends.",
+    "Beaded tubes, faint cobweb instead of a bed, vessels pass the centre, no bordered zone",
+    "Lightly beaded smooth tubes, fine grey speckle ground, capillary scraps, zone only a soft darkening, trunk passes near the centre"
+   ]
+  },
+  {
+   "tile": "tile_015.png",
+   "group": "real",
+   "device": "Topcon",
+   "slab": "superficial",
+   "eye": "OCTAGON health_labeled/10-19/3/right eye",
+   "p_real": [
+    93,
+    95,
+    95
+   ],
+   "anatomy": [
+    9,
+    9,
+    9
+   ],
+   "instrument": [
+    8,
+    9,
+    9
+   ],
+   "why": [
+    "Dense dotted capillary mesh; small off-centre FAZ with terminal ring; large vessel cut by the top edge; grain at the native pixel.",
+    "Grainy bed fills every gap, vessels of many calibers taper to a small off-centre zone",
+    "Natural tapering trees, dense capillary bed radial at the fovea, black zone ringed by terminal arcades, grainy with hard contrast; saturated wall of a big vessel cut by the top edge"
+   ]
+  },
+  {
+   "tile": "tile_016.png",
+   "group": "growth",
+   "device": "Zeiss",
+   "slab": "deep",
+   "eye": "seed 2001",
+   "p_real": [
+    8,
+    8,
+    10
+   ],
+   "anatomy": [
+    2,
+    3,
+    3
+   ],
+   "instrument": [
+    5,
+    4,
+    4
+   ],
+   "why": [
+    "Broken network with asterisk-like bright nodes and empty patches of noise; round shaded centre; horizontal banding over the whole frame.",
+    "Net in islands with star nodes, wide empty areas, crosshatch weave, zone a dim patch",
+    "Dim net with asterisk nodes of straight spokes, zone a soft darkening without border, blob noise"
+   ]
+  },
+  {
+   "tile": "tile_017.png",
+   "group": "real",
+   "device": "Zeiss",
+   "slab": "superficial",
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_8, right eye",
+   "p_real": [
+    92,
+    90,
+    88
+   ],
+   "anatomy": [
+    9,
+    9,
+    9
+   ],
+   "instrument": [
+    8,
+    8,
+    8
+   ],
+   "why": [
+    "Irregular FAZ with a spur and capillary loops at its edge; a trunk running up to the FAZ; dense wavy capillary bed; crisp processing.",
+    "Large irregular zone with a capillary spur and a bright dot, natural loops, dense bed",
+    "Natural tapering trees with capillary-free strips, crisp grey zone ringed by terminal loops, smeared bed, row-wise streaks; large star-shaped zone"
+   ]
+  },
+  {
+   "tile": "tile_018.png",
+   "group": "real",
+   "device": "Topcon",
+   "slab": "superficial",
+   "eye": "OCTAGON health_labeled/60-69/1/right eye",
+   "p_real": [
+    94,
+    95,
+    93
+   ],
+   "anatomy": [
+    9,
+    9,
+    9
+   ],
+   "instrument": [
+    9,
+    9,
+    9
+   ],
+   "why": [
+    "Wavy tapering trunks, arteries and veins alternating; dense capillaries as chains of dots; polygonal FAZ with terminal ring; grain at the native pixel.",
+    "Grainy dense bed, long tapering radial vessels, ragged ring round the zone",
+    "Natural tapering trees, dense capillary bed radial at the fovea, black zone ringed by terminal arcades, grainy with hard contrast; wide vessels at the edges"
+   ]
+  },
+  {
+   "tile": "tile_019.png",
+   "group": "mesh",
+   "device": "Topcon",
+   "slab": "superficial",
+   "eye": "seed 57",
+   "p_real": [
+    4,
+    8,
+    4
+   ],
+   "anatomy": [
+    3,
+    3,
+    2
+   ],
+   "instrument": [
+    4,
+    5,
+    3
+   ],
+   "why": [
+    "Polygon cells plus odd concentric arcs beside a trunk; trunks smooth and constant in width; faint uniform line through the centre; wide soft dark centre.",
+    "Smooth tubes, cobweb that thins toward the middle, no terminal ring, uniform hairline",
+    "Smooth tubes, even polygon foam in patches, centre dark without ring or border, thin grey line through the centre"
+   ]
+  },
+  {
+   "tile": "tile_020.png",
+   "group": "real",
+   "device": "Topcon",
+   "slab": "superficial",
+   "eye": "OCTAGON health_labeled/40-49/2/right eye",
+   "p_real": [
+    93,
+    95,
+    93
+   ],
+   "anatomy": [
+    9,
+    9,
+    9
+   ],
+   "instrument": [
+    8,
+    9,
+    9
+   ],
+   "why": [
+    "Hexagonal FAZ with spoke-like terminal vessels; dense irregular dotted capillaries; tapering trunks; grainy.",
+    "Grainy bed, tapering vessels from all sides, faint dark band at the level of the zone",
+    "Natural tapering trees, dense capillary bed radial at the fovea, black zone ringed by terminal arcades, grainy with hard contrast; small zone, thick vessel lower left"
+   ]
+  },
+  {
+   "tile": "tile_021.png",
+   "group": "units",
+   "device": "Topcon",
+   "slab": "superficial",
+   "eye": "seed 2001",
+   "p_real": [
+    4,
+    4,
+    4
+   ],
+   "anatomy": [
+    2,
+    2,
+    2
+   ],
+   "instrument": [
+    4,
+    4,
+    3
+   ],
+   "why": [
+    "Hair-like free-ending sprouts instead of a capillary mesh; trunks smooth, without grain, constant in width; FAZ a round shaded disc.",
+    "Thick smooth trunks, many small vessels crossing without joining, haze for a bed, no zone",
+    "Smooth white tubes on black, tangle of thin twigs crossing each other and the trunks, no capillary bed, no ring"
+   ]
+  },
+  {
+   "tile": "tile_022.png",
+   "group": "growth",
+   "device": "Topcon",
+   "slab": "superficial",
+   "eye": "seed 57",
+   "p_real": [
+    5,
+    6,
+    4
+   ],
+   "anatomy": [
+    3,
+    2,
+    2
+   ],
+   "instrument": [
+    4,
+    4,
+    3
+   ],
+   "why": [
+    "Faint regular polygon mesh in patches; smooth trunks of constant width ending bluntly; even grey hairline across the centre; soft round dark centre.",
+    "Fine honeycomb between smooth tubes, no ring round the zone, uniform hairline",
+    "Smooth tubes over a dim fine polygon mesh, salt noise, centre dark without border, thin line through the centre"
+   ]
+  },
+  {
+   "tile": "tile_023.png",
+   "group": "units",
+   "device": "Topcon",
+   "slab": "deep",
+   "eye": "seed 2001",
+   "p_real": [
+    4,
+    10,
+    10
+   ],
+   "anatomy": [
+    3,
+    4,
+    3
+   ],
+   "instrument": [
+    3,
+    4,
+    4
+   ],
+   "why": [
+    "Disc of bright speckle inside a hard-edged dark FAZ; glowing smooth network of one line width; transparent grey bands along superficial trunks.",
+    "Smooth closed loops with very bright clumps, dotted disc in the zone, light-grey ribbons",
+    "Tangle of glowing wiggly wires with saturated stretches, no lobules, round speckle disc in the zone, grey line and ghost bands"
+   ]
+  },
+  {
+   "tile": "tile_024.png",
+   "group": "real",
+   "device": "Zeiss",
+   "slab": "deep",
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_6, right eye",
+   "p_real": [
+    88,
+    82,
+    72
+   ],
+   "anatomy": [
+    8,
+    8,
+    7
+   ],
+   "instrument": [
+    8,
+    7,
+    7
+   ],
+   "why": [
+    "Worm-like beaded segments on black; large FAZ with a definite scalloped border; fine even grain; processing halo.",
+    "Short worm pieces with local direction, large flat zone with ragged border",
+    "Dim blunt broken capillary pieces, leaf-like units, large ragged dark zone, row-wise streaked noise; hooked and curly pieces"
+   ]
+  },
+  {
+   "tile": "tile_025.png",
+   "group": "real",
+   "device": "Topcon",
+   "slab": "superficial",
+   "eye": "OCTAGON health_labeled/60-69/2/right eye",
+   "p_real": [
+    95,
+    96,
+    95
+   ],
+   "anatomy": [
+    9,
+    9,
+    9
+   ],
+   "instrument": [
+    9,
+    9,
+    9
+   ],
+   "why": [
+    "Double white motion line uneven along its length; very large vessel across the top; FAZ below the centre; dense grainy capillaries.",
+    "Wide ragged-edged vessel at the top, saturated uneven motion line, diamond-shaped zone",
+    "Natural tapering trees, dense capillary bed radial at the fovea, black zone ringed by terminal arcades, grainy with hard contrast; very wide vessel across the top; two white motion lines"
+   ]
+  },
+  {
+   "tile": "tile_026.png",
+   "group": "standin",
+   "device": "Topcon",
+   "slab": "superficial",
+   "eye": "seed 2003",
+   "p_real": [
+    5,
+    3,
+    2
+   ],
+   "anatomy": [
+    4,
+    2,
+    2
+   ],
+   "instrument": [
+    5,
+    3,
+    3
+   ],
+   "why": [
+    "Closed polygon mesh like cracked glaze over the whole field, cells too regular; smooth trunks; FAZ a shaded round disc without capillary ring.",
+    "Honeycomb of equal cells edge to edge, smooth even tubes, fuzzy round zone with dot grid",
+    "Even-width smooth tubes, polygon foam of even brightness, no perifoveal ring, zone only a soft blob, too clean; dot lattice inside the zone; trunk passes close above the centre"
+   ]
+  },
+  {
+   "tile": "tile_027.png",
+   "group": "growth",
+   "device": "Topcon",
+   "slab": "deep",
+   "eye": "seed 2001",
+   "p_real": [
+    3,
+    8,
+    8
+   ],
+   "anatomy": [
+    2,
+    3,
+    3
+   ],
+   "instrument": [
+    3,
+    4,
+    4
+   ],
+   "why": [
+    "Asterisk nodes with straight spokes and clusters of closed polygons; disc of bright speckle in the FAZ; faint uniform line; smooth glowing lines.",
+    "Asterisk nodes with straight spokes, round zone with dotted disc, uniform hairline",
+    "Spider nodes with straight spokes and saturated hubs, zone bounded by a near-circular loop with a round speckle disc, ghost bands"
+   ]
+  },
+  {
+   "tile": "tile_028.png",
+   "group": "units",
+   "device": "Zeiss",
+   "slab": "superficial",
+   "eye": "seed 2001",
+   "p_real": [
+    6,
+    5,
+    8
+   ],
+   "anatomy": [
+    3,
+    2,
+    3
+   ],
+   "instrument": [
+    4,
+    4,
+    4
+   ],
+   "why": [
+    "Smooth beaded trunks and a few curly twigs on blotchy noise; no capillary bed; FAZ a round shaded disc; fine streak texture over the frame.",
+    "Beaded tubes at a regular pitch, hardly any capillaries, free-ending twigs, no zone border",
+    "Even-width tubes with bright lumps along them, capillaries only as twig scraps, no perifoveal ring, blob noise; grey streaky ground"
+   ]
+  },
+  {
+   "tile": "tile_029.png",
+   "group": "mesh",
+   "device": "Topcon",
+   "slab": "deep",
+   "eye": "seed 57",
+   "p_real": [
+    4,
+    15,
+    10
+   ],
+   "anatomy": [
+    3,
+    5,
+    3
+   ],
+   "instrument": [
+    3,
+    5,
+    4
+   ],
+   "why": [
+    "Disc of bright speckle in the FAZ with a uniform line straight through it; smooth glowing tortuous network; wide empty ring round the FAZ.",
+    "Most even of its kind, yet smooth closed loops, dotted disc in the zone, grey ribbon, hairline",
+    "Even glowing wire loops edge to edge with no lobules, round speckle disc inside the zone, faint grey ghost bands; thin line across the full width through the zone"
+   ]
+  },
+  {
+   "tile": "tile_030.png",
+   "group": "real",
+   "device": "Zeiss",
+   "slab": "deep",
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_3, right eye",
+   "p_real": [
+    88,
+    84,
+    80
+   ],
+   "anatomy": [
+    8,
+    8,
+    8
+   ],
+   "instrument": [
+    8,
+    7,
+    7
+   ],
+   "why": [
+    "Feathery worm-like branches; elongated irregular FAZ; fine grain and black halos.",
+    "Worm pieces fanning from centres, large flat zone with ragged border",
+    "Dim blunt broken capillary pieces, leaf-like units, large ragged dark zone, row-wise streaked noise; clear stem-and-rib units around the zone"
+   ]
+  },
+  {
+   "tile": "tile_031.png",
+   "group": "real",
+   "device": "Zeiss",
+   "slab": "superficial",
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_4, right eye",
+   "p_real": [
+    92,
+    93,
+    87
+   ],
+   "anatomy": [
+    9,
+    9,
+    9
+   ],
+   "instrument": [
+    8,
+    8,
+    8
+   ],
+   "why": [
+    "Small oval FAZ with capillary loops at its edge; tapering trunks; dense wavy capillaries; crisp processing with black halos.",
+    "Dense wiggly bed, loops with curled ends round the zone, capillary-free margin along the arteriole",
+    "Natural tapering trees with capillary-free strips, crisp grey zone ringed by terminal loops, smeared bed, row-wise streaks; scalloped zone edge; thick vessel in a corner"
+   ]
+  },
+  {
+   "tile": "tile_032.png",
+   "group": "real",
+   "device": "Zeiss",
+   "slab": "superficial",
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_6, right eye",
+   "p_real": [
+    91,
+    93,
+    87
+   ],
+   "anatomy": [
+    9,
+    9,
+    9
+   ],
+   "instrument": [
+    8,
+    8,
+    8
+   ],
+   "why": [
+    "Irregular FAZ with grainy grey floor; long tapering trunks from the top; whorl of small branches on the right; dense capillary bed.",
+    "Dense bed with capillaries reaching into the zone as fingers, natural taper, sharpening rims",
+    "Natural tapering trees with capillary-free strips, crisp grey zone ringed by terminal loops, smeared bed, row-wise streaks; long artery and vein pairs; bright band at the bottom edge"
+   ]
+  },
+  {
+   "tile": "tile_033.png",
+   "group": "mesh",
+   "device": "Zeiss",
+   "slab": "superficial",
+   "eye": "seed 2001",
+   "p_real": [
+    5,
+    5,
+    8
+   ],
+   "anatomy": [
+    3,
+    2,
+    3
+   ],
+   "instrument": [
+    4,
+    4,
+    4
+   ],
+   "why": [
+    "Trunks only: smooth, beaded, blunt-ended; background blotchy noise with streaks; FAZ a round shaded disc.",
+    "Beaded tubes, grey haze where the bed should be, zone not bordered",
+    "Even-width tubes with bright lumps along them, capillaries only as twig scraps, no perifoveal ring, blob noise; grey streaky ground"
+   ]
+  },
+  {
+   "tile": "tile_034.png",
+   "group": "real",
+   "device": "Topcon",
+   "slab": "superficial",
+   "eye": "OCTAGON health_labeled/20-29/3/right eye",
+   "p_real": [
+    93,
+    96,
+    93
+   ],
+   "anatomy": [
+    9,
+    9,
+    9
+   ],
+   "instrument": [
+    8,
+    9,
+    9
+   ],
+   "why": [
+    "Irregular black FAZ with terminal ring; tapering trunks; dense dotted capillary mesh; native-pixel grain.",
+    "Large clear zone with ragged terminal ring, grainy radial bed, many calibers",
+    "Natural tapering trees, dense capillary bed radial at the fovea, black zone ringed by terminal arcades, grainy with hard contrast; polygonal zone outline"
+   ]
+  },
+  {
+   "tile": "tile_035.png",
+   "group": "mesh",
+   "device": "Zeiss",
+   "slab": "deep",
+   "eye": "seed 2001",
+   "p_real": [
+    12,
+    10,
+    12
+   ],
+   "anatomy": [
+    3,
+    4,
+    3
+   ],
+   "instrument": [
+    5,
+    4,
+    5
+   ],
+   "why": [
+    "Sparse wavy network thinning out towards a round shaded centre; no lobules or collecting channels; horizontal banding; blotchy noise.",
+    "Thin even net with bright node dots, regular weave in the background, zone not marked",
+    "Thin unbroken closed cells of even dim brightness, no zone border, blob noise with bright dots; wiggly cells, bright blobs on the lines"
+   ]
+  },
+  {
+   "tile": "tile_036.png",
+   "group": "real",
+   "device": "Topcon",
+   "slab": "deep",
+   "eye": "OCTAGON health_labeled/30-39/3/right eye",
+   "p_real": [
+    91,
+    95,
+    90
+   ],
+   "anatomy": [
+    9,
+    9,
+    9
+   ],
+   "instrument": [
+    8,
+    9,
+    8
+   ],
+   "why": [
+    "Dotted feathery lobules; large soft-edged FAZ; grain at the native pixel.",
+    "Granular beaded strings in fans, large soft zone, brightness drifts across the field",
+    "Grainy dotted capillaries on grey haze, vortex units with stems, zone with ragged gradual edge; wide zone"
+   ]
+  },
+  {
+   "tile": "tile_037.png",
+   "group": "standin",
+   "device": "Topcon",
+   "slab": "superficial",
+   "eye": "seed 2001",
+   "p_real": [
+    4,
+    3,
+    2
+   ],
+   "anatomy": [
+    3,
+    2,
+    2
+   ],
+   "instrument": [
+    4,
+    3,
+    3
+   ],
+   "why": [
+    "Even closed polygon mesh of large cells over the whole field; trunks smooth and constant in width; FAZ a shaded round disc; faint uniform line.",
+    "Thick smooth tubes on an even honeycomb, zone a fuzzy smudge without ring",
+    "Even-width smooth tubes, polygon foam of even brightness, no perifoveal ring, zone only a soft blob, too clean; twigs ending blind in the bed; faint line through the zone"
+   ]
+  },
+  {
+   "tile": "tile_038.png",
+   "group": "growth",
+   "device": "Topcon",
+   "slab": "deep",
+   "eye": "seed 57",
+   "p_real": [
+    3,
+    6,
+    8
+   ],
+   "anatomy": [
+    2,
+    3,
+    3
+   ],
+   "instrument": [
+    3,
+    4,
+    4
+   ],
+   "why": [
+    "Many asterisk nodes; disc of bright speckle in the FAZ with a uniform line through it; smooth grey bands along superficial trunks.",
+    "Many asterisk nodes, disc of grain inside a dark ring, hairline of constant grey",
+    "Asterisk nodes at regular spacing, round speckle disc in the zone, thin line across the full width, grey ghost band"
+   ]
+  },
+  {
+   "tile": "tile_039.png",
+   "group": "real",
+   "device": "Topcon",
+   "slab": "superficial",
+   "eye": "OCTAGON health_labeled/20-29/2/right eye",
+   "p_real": [
+    93,
+    96,
+    93
+   ],
+   "anatomy": [
+    9,
+    9,
+    9
+   ],
+   "instrument": [
+    8,
+    9,
+    9
+   ],
+   "why": [
+    "Large irregular FAZ with terminal arcade; tapering trunks from the left; dense grainy dotted capillaries.",
+    "Irregular zone with grain, capillaries run radially, ragged vessel edges, natural branching",
+    "Natural tapering trees, dense capillary bed radial at the fovea, black zone ringed by terminal arcades, grainy with hard contrast; round zone; long paired vessels"
+   ]
+  },
+  {
+   "tile": "tile_040.png",
+   "group": "growth",
+   "device": "Zeiss",
+   "slab": "deep",
+   "eye": "seed 57",
+   "p_real": [
+    9,
+    8,
+    8
+   ],
+   "anatomy": [
+    2,
+    3,
+    2
+   ],
+   "instrument": [
+    5,
+    4,
+    4
+   ],
+   "why": [
+    "Sparse broken network with asterisks, mostly noise centrally; round shaded disc for FAZ; horizontal banding.",
+    "Net in islands with star nodes, wide empty areas, crosshatch, no zone",
+    "Capillaries only in scattered clusters with star nodes, rest speckle; no zone border; pattern fits no real dropout"
+   ]
+  },
+  {
+   "tile": "tile_041.png",
+   "group": "standin",
+   "device": "Zeiss",
+   "slab": "deep",
+   "eye": "seed 2001",
+   "p_real": [
+    10,
+    5,
+    8
+   ],
+   "anatomy": [
+    3,
+    2,
+    3
+   ],
+   "instrument": [
+    5,
+    4,
+    4
+   ],
+   "why": [
+    "Uniform blurred honeycomb; small shaded FAZ without border ring; no lobules; horizontal banding.",
+    "Even honeycomb edge to edge, small dark patch for a zone, horizontal banding",
+    "Even fine polygon mesh from edge to edge, small soft central darkening without border, blob noise"
+   ]
+  },
+  {
+   "tile": "tile_042.png",
+   "group": "standin",
+   "device": "Topcon",
+   "slab": "deep",
+   "eye": "seed 2003",
+   "p_real": [
+    2,
+    2,
+    2
+   ],
+   "anatomy": [
+    2,
+    2,
+    2
+   ],
+   "instrument": [
+    3,
+    3,
+    3
+   ],
+   "why": [
+    "Honeycomb of equal small cells edge to edge; circular FAZ with sharp edge and speckled interior; smooth glowing lines.",
+    "Polygon net of equal cells, sharp-edged round hole with a grainy disc inside",
+    "Perfectly even polygon foam, zone a sharp near-circle filled with speckle; cells of constant size and brightness"
+   ]
+  },
+  {
+   "tile": "tile_043.png",
+   "group": "real",
+   "device": "Topcon",
+   "slab": "deep",
+   "eye": "OCTAGON health_labeled/20-29/3/right eye",
+   "p_real": [
+    91,
+    95,
+    90
+   ],
+   "anatomy": [
+    9,
+    9,
+    9
+   ],
+   "instrument": [
+    8,
+    9,
+    8
+   ],
+   "why": [
+    "Dotted lobular plexus with branching channels; oval soft-edged FAZ; grainy.",
+    "Granular fans, soft dark zone of individual shape, grain in every gap",
+    "Grainy dotted capillaries on grey haze, vortex units with stems, zone with ragged gradual edge; black zone"
+   ]
+  },
+  {
+   "tile": "tile_044.png",
+   "group": "growth",
+   "device": "Topcon",
+   "slab": "superficial",
+   "eye": "seed 2001",
+   "p_real": [
+    4,
+    3,
+    3
+   ],
+   "anatomy": [
+    3,
+    2,
+    2
+   ],
+   "instrument": [
+    4,
+    3,
+    3
+   ],
+   "why": [
+    "Polygon mesh in patches with empty areas between; smooth trunks of constant width; FAZ a round shaded disc; faint uniform line.",
+    "Honeycomb in islands between thick smooth tubes, zone not bordered, dark hairline",
+    "Even-width smooth tubes, foam only in patches, twigs ending blind, no perifoveal ring, too clean"
+   ]
+  },
+  {
+   "tile": "tile_045.png",
+   "group": "units",
+   "device": "Zeiss",
+   "slab": "deep",
+   "eye": "seed 2001",
+   "p_real": [
+    12,
+    8,
+    10
+   ],
+   "anatomy": [
+    3,
+    3,
+    3
+   ],
+   "instrument": [
+    5,
+    4,
+    4
+   ],
+   "why": [
+    "Sparse tortuous lines with gaps of pure noise; round shaded centre; no feathery lobules; horizontal banding.",
+    "Broken polygon net with bright blobs and short horizontal streaks, crosshatch weave",
+    "Sparse thin lines with bright blobs, zone without border, blob noise"
+   ]
+  },
+  {
+   "tile": "tile_046.png",
+   "group": "growth",
+   "device": "Zeiss",
+   "slab": "superficial",
+   "eye": "seed 2001",
+   "p_real": [
+    6,
+    5,
+    8
+   ],
+   "anatomy": [
+    3,
+    2,
+    3
+   ],
+   "instrument": [
+    4,
+    4,
+    4
+   ],
+   "why": [
+    "Smooth beaded trunks with a few straight thin twigs; no capillary bed; FAZ a round shaded disc; blotchy noise.",
+    "Beaded tubes, crosshatch haze instead of a bed, zone not bordered",
+    "Even-width tubes with bright lumps along them, capillaries only as twig scraps, no perifoveal ring, blob noise; grey streaky ground"
+   ]
+  },
+  {
+   "tile": "tile_047.png",
+   "group": "units",
+   "device": "Zeiss",
+   "slab": "superficial",
+   "eye": "seed 57",
+   "p_real": [
+    7,
+    7,
+    10
+   ],
+   "anatomy": [
+    3,
+    3,
+    3
+   ],
+   "instrument": [
+    4,
+    4,
+    4
+   ],
+   "why": [
+    "Radial trunks with tufts of twigs; noise in place of capillaries; round disc FAZ inside a wide empty zone; beaded smooth vessels.",
+    "Radial beaded tubes with scraps of capillaries, zone a dark blob without ring",
+    "Even-width tubes with bright lumps along them, capillaries only as twig scraps, no perifoveal ring, blob noise; centre grey and ill-defined"
+   ]
+  },
+  {
+   "tile": "tile_048.png",
+   "group": "mesh",
+   "device": "Zeiss",
+   "slab": "superficial",
+   "eye": "seed 57",
+   "p_real": [
+    5,
+    6,
+    8
+   ],
+   "anatomy": [
+    3,
+    3,
+    3
+   ],
+   "instrument": [
+    4,
+    4,
+    4
+   ],
+   "why": [
+    "Radial trunks with very few small branches; wide empty centre with a round shaded disc; no capillary bed.",
+    "Radial beaded tubes, hardly any bed, scan-line haze, zone a blob",
+    "Even-width tubes with bright lumps along them, capillaries only as twig scraps, no perifoveal ring, blob noise; cleaner ground"
+   ]
+  },
+  {
+   "tile": "tile_049.png",
+   "group": "real",
+   "device": "Topcon",
+   "slab": "deep",
+   "eye": "OCTAGON health_labeled/20-29/2/right eye",
+   "p_real": [
+    92,
+    95,
+    90
+   ],
+   "anatomy": [
+    9,
+    9,
+    9
+   ],
+   "instrument": [
+    8,
+    9,
+    8
+   ],
+   "why": [
+    "Vortex-like lobules on branching bright channels; large soft-edged FAZ; grainy dotted capillaries.",
+    "Clear vortex fans round a large soft zone, granular strings, grain in every gap",
+    "Grainy dotted capillaries on grey haze, vortex units with stems, zone with ragged gradual edge; big round zone"
+   ]
+  },
+  {
+   "tile": "tile_050.png",
+   "group": "mesh",
+   "device": "Zeiss",
+   "slab": "deep",
+   "eye": "seed 57",
+   "p_real": [
+    12,
+    10,
+    12
+   ],
+   "anatomy": [
+    3,
+    4,
+    3
+   ],
+   "instrument": [
+    5,
+    4,
+    5
+   ],
+   "why": [
+    "Wavy sparse network almost absent centrally; shaded round disc for FAZ; horizontal banding; blotchy noise.",
+    "Thin smooth wiggly loops, regular weave between them, zone only a dimming",
+    "Thin unbroken closed cells of even dim brightness, no zone border, blob noise with bright dots; wiggly cells"
+   ]
+  },
+  {
+   "tile": "tile_051.png",
+   "group": "units",
+   "device": "Zeiss",
+   "slab": "deep",
+   "eye": "seed 57",
+   "p_real": [
+    12,
+    9,
+    12
+   ],
+   "anatomy": [
+    3,
+    3,
+    3
+   ],
+   "instrument": [
+    5,
+    4,
+    5
+   ],
+   "why": [
+    "Sparse tortuous network fading into blotchy noise; shaded centre without border ring; horizontal banding.",
+    "Sparse broken net with node blobs, crosshatch, dark blotch for a zone",
+    "Thin unbroken closed cells of even dim brightness, no zone border, blob noise with bright dots; brighter scraps"
+   ]
+  },
+  {
+   "tile": "tile_052.png",
+   "group": "real",
+   "device": "Topcon",
+   "slab": "superficial",
+   "eye": "OCTAGON health_labeled/40-49/1/right eye",
+   "p_real": [
+    95,
+    97,
+    95
+   ],
+   "anatomy": [
+    9,
+    9,
+    9
+   ],
+   "instrument": [
+    9,
+    9,
+    9
+   ],
+   "why": [
+    "Two white motion lines, grainy and broken into dashes where one crosses the FAZ; dense grainy capillaries; small off-centre FAZ.",
+    "Two saturated motion lines of uneven brightness, grainy bed, natural tree",
+    "Natural tapering trees, dense capillary bed radial at the fovea, black zone ringed by terminal arcades, grainy with hard contrast; two white motion lines across the full width"
+   ]
+  },
+  {
+   "tile": "tile_053.png",
+   "group": "units",
+   "device": "Topcon",
+   "slab": "deep",
+   "eye": "seed 57",
+   "p_real": [
+    4,
+    8,
+    10
+   ],
+   "anatomy": [
+    3,
+    3,
+    3
+   ],
+   "instrument": [
+    3,
+    4,
+    4
+   ],
+   "why": [
+    "Disc of bright speckle in the FAZ; hard FAZ outline; glowing smooth network with thick bright stretches; uniform line through the centre.",
+    "Clumps of thick bright net, polygon zone with dotted disc, uniform hairline",
+    "Even glowing wire loops edge to edge with no lobules, round speckle disc inside the zone, faint grey ghost bands; grey line at mid height"
+   ]
+  },
+  {
+   "tile": "tile_054.png",
+   "group": "real",
+   "device": "Zeiss",
+   "slab": "deep",
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_9, right eye",
+   "p_real": [
+    88,
+    82,
+    72
+   ],
+   "anatomy": [
+    8,
+    8,
+    7
+   ],
+   "instrument": [
+    8,
+    7,
+    7
+   ],
+   "why": [
+    "Very large dark FAZ with scalloped edge; worm-like feathery segments; fine grain.",
+    "Soft worm pieces of uneven width, large irregular zone a little lighter inside",
+    "Dim blunt broken capillary pieces, leaf-like units, large ragged dark zone, row-wise streaked noise"
+   ]
+  },
+  {
+   "tile": "tile_055.png",
+   "group": "real",
+   "device": "Zeiss",
+   "slab": "superficial",
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_5, right eye",
+   "p_real": [
+    92,
+    92,
+    88
+   ],
+   "anatomy": [
+    9,
+    9,
+    9
+   ],
+   "instrument": [
+    8,
+    8,
+    8
+   ],
+   "why": [
+    "Round FAZ within a double capillary ring; large tapering vessel across the upper right; dense wavy capillary bed.",
+    "Large zone with complete ring, crisp wiggly bed, flat grey plateau of a processed export",
+    "Natural tapering trees with capillary-free strips, crisp grey zone ringed by terminal loops, smeared bed, row-wise streaks; thick vessel upper right; double ring at the zone"
+   ]
+  },
+  {
+   "tile": "tile_056.png",
+   "group": "growth",
+   "device": "Zeiss",
+   "slab": "superficial",
+   "eye": "seed 57",
+   "p_real": [
+    6,
+    4,
+    7
+   ],
+   "anatomy": [
+    3,
+    2,
+    3
+   ],
+   "instrument": [
+    4,
+    4,
+    4
+   ],
+   "why": [
+    "Radial beaded trunks with connected middle branches but no capillary bed; FAZ a round shaded disc; blotchy noise.",
+    "Radial beaded tubes and no capillary bed at all, round dark blob for a zone",
+    "Even-width tubes with bright lumps, no capillaries at all, small soft central blob, no perifoveal ring"
+   ]
+  },
+  {
+   "tile": "tile_057.png",
+   "group": "mesh",
+   "device": "Topcon",
+   "slab": "deep",
+   "eye": "seed 2001",
+   "p_real": [
+    5,
+    12,
+    10
+   ],
+   "anatomy": [
+    3,
+    4,
+    3
+   ],
+   "instrument": [
+    3,
+    5,
+    4
+   ],
+   "why": [
+    "Open-loop network, less regular than the polygon kind, yet the same disc of bright speckle in the FAZ, smooth glowing lines and faint uniform line.",
+    "Even smooth net, dotted disc in the zone, light-grey ribbons from the bottom, hairline",
+    "Even glowing wire loops edge to edge with no lobules, round speckle disc inside the zone, faint grey ghost bands; grey line near mid height"
+   ]
+  },
+  {
+   "tile": "tile_058.png",
+   "group": "real",
+   "device": "Topcon",
+   "slab": "superficial",
+   "eye": "OCTAGON health_labeled/30-39/3/right eye",
+   "p_real": [
+    93,
+    95,
+    93
+   ],
+   "anatomy": [
+    9,
+    9,
+    9
+   ],
+   "instrument": [
+    8,
+    9,
+    9
+   ],
+   "why": [
+    "Small black off-centre FAZ with terminal ring; faint horizontal streaks near the bottom edge; dense grainy capillary mesh.",
+    "Grainy bed, off-centre zone, wide vessel in a corner, fine streaks at the bottom",
+    "Natural tapering trees, dense capillary bed radial at the fovea, black zone ringed by terminal arcades, grainy with hard contrast; thick vessel bottom right"
+   ]
+  },
+  {
+   "tile": "tile_059.png",
+   "group": "real",
+   "device": "Topcon",
+   "slab": "deep",
+   "eye": "OCTAGON health_labeled/10-19/3/right eye",
+   "p_real": [
+    91,
+    94,
+    92
+   ],
+   "anatomy": [
+    9,
+    9,
+    9
+   ],
+   "instrument": [
+    8,
+    9,
+    8
+   ],
+   "why": [
+    "Dense dotted plexus with lobules; small soft-edged FAZ; dark blob at the top edge; grainy.",
+    "Granular lobules, small soft zone, dark mark at the top edge",
+    "Grainy dotted capillaries on grey haze, vortex units with stems, zone with ragged gradual edge; dark shadow blob of a big vessel at the top edge"
+   ]
+  },
+  {
+   "tile": "tile_060.png",
+   "group": "standin",
+   "device": "Topcon",
+   "slab": "deep",
+   "eye": "seed 2001",
+   "p_real": [
+    2,
+    2,
+    2
+   ],
+   "anatomy": [
+    2,
+    2,
+    2
+   ],
+   "instrument": [
+    3,
+    3,
+    3
+   ],
+   "why": [
+    "Honeycomb of equal cells edge to edge; small round FAZ with speckle inside; smooth grey bands along superficial trunks.",
+    "Honeycomb edge to edge, sharp round hole with dotted disc, grey ribbons",
+    "Perfectly even polygon foam, zone a sharp near-circle filled with speckle; ghost bands and a faint line"
+   ]
+  },
+  {
+   "tile": "tile_061.png",
+   "group": "real",
+   "device": "Topcon",
+   "slab": "deep",
+   "eye": "OCTAGON health_labeled/40-49/2/right eye",
+   "p_real": [
+    91,
+    95,
+    90
+   ],
+   "anatomy": [
+    9,
+    9,
+    9
+   ],
+   "instrument": [
+    8,
+    9,
+    8
+   ],
+   "why": [
+    "Dotted lobules on branching channels; soft-edged pentagon-like FAZ off the centre; native-pixel grain.",
+    "Granular fans, soft zone, uneven grain",
+    "Grainy dotted capillaries on grey haze, vortex units with stems, zone with ragged gradual edge; wide oval zone"
+   ]
+  },
+  {
+   "tile": "tile_062.png",
+   "group": "mesh",
+   "device": "Topcon",
+   "slab": "superficial",
+   "eye": "seed 2001",
+   "p_real": [
+    6,
+    3,
+    4
+   ],
+   "anatomy": [
+    4,
+    2,
+    2
+   ],
+   "instrument": [
+    4,
+    3,
+    3
+   ],
+   "why": [
+    "Fine irregular mesh in patches, the least artificial of the drawn capillary beds; trunks smooth and constant in width; FAZ a round shaded disc.",
+    "Very thick tubes over a fine honeycomb, zone a smudge without border",
+    "Smooth even-width tubes, faint wiggly net in patches, no perifoveal ring, faint line through the centre"
+   ]
+  },
+  {
+   "tile": "tile_063.png",
+   "group": "real",
+   "device": "Zeiss",
+   "slab": "deep",
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_8, right eye",
+   "p_real": [
+    87,
+    80,
+    72
+   ],
+   "anatomy": [
+    8,
+    8,
+    7
+   ],
+   "instrument": [
+    8,
+    7,
+    7
+   ],
+   "why": [
+    "Very large off-centre FAZ; feathery worm-like branches; fine grain.",
+    "Dim worm pieces, large zone, irregular mottle rather than a weave",
+    "Dim blunt broken capillary pieces, leaf-like units, large ragged dark zone, row-wise streaked noise; soft zone edge"
+   ]
+  },
+  {
+   "tile": "tile_064.png",
+   "group": "real",
+   "device": "Zeiss",
+   "slab": "superficial",
+   "eye": "AROMA AROMA_train, scan folder aroma_scan_2, right eye",
+   "p_real": [
+    88,
+    88,
+    85
+   ],
+   "anatomy": [
+    9,
+    8,
+    9
+   ],
+   "instrument": [
+    7,
+    7,
+    8
+   ],
+   "why": [
+    "Polygonal FAZ with capillary ring and grainy grey floor; thick tapering trunks; dense capillaries; slightly soft with grey haze.",
+    "Sharp-bordered large zone, hazier and noisier bed, still natural loops and joins",
+    "Natural tapering trees with capillary-free strips, crisp grey zone ringed by terminal loops, smeared bed, row-wise streaks; thick tortuous vessel upper right"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,990 @@
+{
+ "angiovue_3mm/superficial/cut15/A0": {
+  "claimed": 0.408,
+  "recomputed": 0.40838281891541783,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "angiovue_3mm/superficial/cut15/VLB": {
+  "claimed": 0.341,
+  "recomputed": 0.3406373800001446,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "angiovue_3mm/superficial/cut15/D20_VLB": {
+  "claimed": 0.289,
+  "recomputed": 0.2885178408904447,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "angiovue_3mm/superficial/cut15/FD15_VLB": {
+  "claimed": 0.287,
+  "recomputed": 0.2868180395864254,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "angiovue_3mm/superficial/rater/A0": {
+  "claimed": 0.44,
+  "recomputed": 0.44044870977564443,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "angiovue_3mm/superficial/rater/VLB": {
+  "claimed": 0.13,
+  "recomputed": 0.1301496456971219,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "angiovue_3mm/superficial/rater/D20_VLB": {
+  "claimed": 0.004,
+  "recomputed": 0.0037749530301981393,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "angiovue_3mm/superficial/rater/FD15_VLB": {
+  "claimed": 0.008,
+  "recomputed": 0.008366493380162416,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "angiovue_3mm/superficial/closed15/A0": {
+  "claimed": 0.403,
+  "recomputed": 0.40292879229000567,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "angiovue_3mm/superficial/closed15/VLB": {
+  "claimed": 0.284,
+  "recomputed": 0.28414632563034,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "angiovue_3mm/superficial/closed15/D20_VLB": {
+  "claimed": 0.168,
+  "recomputed": 0.1679100147309167,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "angiovue_3mm/superficial/closed15/FD15_VLB": {
+  "claimed": 0.109,
+  "recomputed": 0.10882670968810754,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "angiovue_3mm/superficial/tracer/A0": {
+  "claimed": 3.24,
+  "recomputed": 3.236805602068775,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "angiovue_3mm/superficial/tracer/VLB": {
+  "claimed": 9.41,
+  "recomputed": 9.410115718365766,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "angiovue_3mm/superficial/tracer/D20_VLB": {
+  "claimed": 12.34,
+  "recomputed": 12.339923076047409,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "angiovue_3mm/superficial/tracer/FD15_VLB": {
+  "claimed": 13.57,
+  "recomputed": 13.565217065711398,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "angiovue_3mm/superficial/bead/A0": {
+  "claimed": 0.161,
+  "recomputed": 0.16128886505163234,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "angiovue_3mm/superficial/bead/VLB": {
+  "claimed": 0.184,
+  "recomputed": 0.18389277916438684,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "angiovue_3mm/superficial/bead/D20_VLB": {
+  "claimed": 0.214,
+  "recomputed": 0.21403635545706529,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "angiovue_3mm/superficial/bead/FD15_VLB": {
+  "claimed": 0.205,
+  "recomputed": 0.2053068722796782,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "angiovue_3mm/superficial/floor_grain/A0": {
+  "claimed": 0.031,
+  "recomputed": 0.031212631578947367,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "angiovue_3mm/superficial/floor_grain/VLB": {
+  "claimed": 0.028,
+  "recomputed": 0.028100136014192784,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "angiovue_3mm/superficial/floor_grain/D20_VLB": {
+  "claimed": 0.025,
+  "recomputed": 0.025416,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "angiovue_3mm/superficial/floor_grain/FD15_VLB": {
+  "claimed": 0.025,
+  "recomputed": 0.0249876404494382,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "angiovue_3mm/deep/closed15/A0": {
+  "claimed": 0.276,
+  "recomputed": 0.27640756068208594,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "angiovue_3mm/deep/closed15/VLB": {
+  "claimed": 0.075,
+  "recomputed": 0.07469676588163385,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "angiovue_3mm/deep/rater/A0": {
+  "claimed": 0.774,
+  "recomputed": 0.7739506233488674,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "angiovue_3mm/deep/rater/VLB": {
+  "claimed": 0.454,
+  "recomputed": 0.4536186344902531,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "triton_3mm/superficial/cut15/A0": {
+  "claimed": 0.397,
+  "recomputed": 0.3974430908350993,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "triton_3mm/superficial/cut15/VLB": {
+  "claimed": 0.362,
+  "recomputed": 0.36218900787594444,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "triton_3mm/superficial/cut15/D20_VLB": {
+  "claimed": 0.308,
+  "recomputed": 0.3075448686133898,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "triton_3mm/superficial/cut15/FD15_VLB": {
+  "claimed": 0.306,
+  "recomputed": 0.3061752840606864,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "triton_3mm/superficial/rater/A0": {
+  "claimed": 0.301,
+  "recomputed": 0.3005551962954195,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "triton_3mm/superficial/rater/VLB": {
+  "claimed": 0.163,
+  "recomputed": 0.16325863249095462,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "triton_3mm/superficial/rater/D20_VLB": {
+  "claimed": 0.007,
+  "recomputed": 0.007214742056673544,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "triton_3mm/superficial/rater/FD15_VLB": {
+  "claimed": 0.011,
+  "recomputed": 0.011244843978904833,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "triton_3mm/superficial/closed15/A0": {
+  "claimed": 0.364,
+  "recomputed": 0.36389509798522346,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "triton_3mm/superficial/closed15/VLB": {
+  "claimed": 0.29,
+  "recomputed": 0.29003356546226655,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "triton_3mm/superficial/closed15/D20_VLB": {
+  "claimed": 0.159,
+  "recomputed": 0.1585518372843601,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "triton_3mm/superficial/closed15/FD15_VLB": {
+  "claimed": 0.115,
+  "recomputed": 0.11511989975521998,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "triton_3mm/superficial/tracer/A0": {
+  "claimed": 4.65,
+  "recomputed": 4.648329580299669,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "triton_3mm/superficial/tracer/VLB": {
+  "claimed": 9.92,
+  "recomputed": 9.920631284577798,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "triton_3mm/superficial/tracer/D20_VLB": {
+  "claimed": 14.25,
+  "recomputed": 14.250706493343174,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "triton_3mm/superficial/tracer/FD15_VLB": {
+  "claimed": 14.79,
+  "recomputed": 14.794592634350234,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "triton_3mm/superficial/bead/A0": {
+  "claimed": 0.148,
+  "recomputed": 0.14757959132196988,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "triton_3mm/superficial/bead/VLB": {
+  "claimed": 0.164,
+  "recomputed": 0.1639241383278336,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "triton_3mm/superficial/bead/D20_VLB": {
+  "claimed": 0.199,
+  "recomputed": 0.19949737035946705,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "triton_3mm/superficial/bead/FD15_VLB": {
+  "claimed": 0.189,
+  "recomputed": 0.1892437073970908,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "triton_3mm/deep/closed15/A0": {
+  "claimed": 0.26,
+  "recomputed": 0.26041291937975214,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "triton_3mm/deep/closed15/VLB": {
+  "claimed": 0.083,
+  "recomputed": 0.0828172224635971,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "triton_3mm/deep/tracer/A0": {
+  "claimed": 1.83,
+  "recomputed": 1.8254260426320421,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ },
+ "triton_3mm/deep/tracer/VLB": {
+  "claimed": 3.68,
+  "recomputed": 3.67520970462426,
+  "n": 12,
+  "eyes_by_design": [
+   "lobules_6001_3",
+   "lobules_6002_3",
+   "lobules_6003_3",
+   "lobules_6004_3",
+   "sprouts_6001_3",
+   "sprouts_6002_3",
+   "sprouts_6003_3",
+   "sprouts_6004_3",
+   "units_6001_3",
+   "units_6002_3",
+   "units_6003_3",
+   "units_6004_3"
+  ]
+ }
+}

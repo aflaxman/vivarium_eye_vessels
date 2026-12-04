@@ -1,0 +1,4 @@
+05:35:58 dev__sim__changing__giarratano__unet__s0: dice 0.5574 +- 0.0985  dice 0.5574 cldice 0.5664 clF1 0.8251 pred/label fraction 0.1828/0.4150 thr 0.45 train 4 s eval 0 s
+first call: Dice 0.5574, written 2026-12-03 05:35:58, fingerprint in the record: True
+every picture of the set replaced by noise; same folder, same tag, same call:
+second call REFUSED: SetMismatch: the tag 'changing' is taken: the record dev__sim__changing__giarratano__unet__s0 was made from this folder (/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/verify/tmp/changing_set) when it held other images or labels: the set has changed since. A tag names one set, and a run that has a record is not made again: choose another --tag for this set.

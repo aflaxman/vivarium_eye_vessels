@@ -1,0 +1,23 @@
+2026-12-03 22:18:02 queue started (pid 13797, --check-sets): 30 jobs, 0 have a record; 0 trainings started so far (limit 30); load average 6.20
+2026-12-03 22:18:02 scheduling group of this queue: /autogroup-11663 nice -5
+2026-12-03 22:18:02 waiting before the check of g1_units_svc: another process with PyTorch: [(13675, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I /tmp/claude-0/-home-user-vivarium-eye')]
+2026-12-03 22:18:54 signal 15: the queue stops
+2026-12-03 22:19:31 queue started (pid 14256, --check-sets): 30 jobs, 0 have a record; 0 trainings started so far (limit 30); load average 6.03
+2026-12-03 22:19:31 the queue does not lead a session of its own (start it with setsid): the weight of its scheduling group is left as it is
+2026-12-03 22:19:31 waiting before the check of g1_units_svc: another process with PyTorch: [(13675, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I /tmp/claude-0/-home-user-vivarium-eye')]
+2026-12-03 22:23:55 waited 263 s before the check of g1_units_svc; load average now 5.32
+2026-12-03 22:24:05 check  g1_units_svc on giarratano,rose1_svc: exit 0
+2026-12-03 22:24:15 check  g1_units_dvc on rose1_dvc: exit 0
+2026-12-03 22:24:20 check  g1_units_inner on octa500_3m: exit 0
+2026-12-03 22:24:20 waiting before the check of g1_sprouts_svc: another process with PyTorch: [(15820, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I v3_compare_retrained.py ')]
+2026-12-03 22:24:26 waited 6 s before the check of g1_sprouts_svc; load average now 5.44
+2026-12-03 22:24:31 check  g1_sprouts_svc on giarratano,rose1_svc: exit 0
+2026-12-03 22:24:36 check  g1_sprouts_dvc on rose1_dvc: exit 0
+2026-12-03 22:24:36 waiting before the check of g1_sprouts_inner: another process with PyTorch: [(15929, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I v4_rescore.py --only dev__sim__r2_uni')]
+2026-12-03 22:24:51 waited 15 s before the check of g1_sprouts_inner; load average now 5.14
+2026-12-03 22:24:56 check  g1_sprouts_inner on octa500_3m: exit 0
+2026-12-03 22:24:56 waiting before the check of g1old_units_dvc: another process with PyTorch: [(16027, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I v4_rescore.py --only dev__sim__r2_uni')]
+2026-12-03 22:25:47 waited 51 s before the check of g1old_units_dvc; load average now 5.11
+2026-12-03 22:25:52 check  g1old_units_dvc on rose1_dvc: exit 0
+2026-12-03 22:25:57 check  g1old_sprouts_dvc on rose1_dvc: exit 0
+2026-12-03 22:25:57 waiting before the check of g1lumen_units_inner: another process with PyTorch: [(16463, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I v4_rescore.py ')]

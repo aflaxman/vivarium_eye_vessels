@@ -1,0 +1,5 @@
+results.json of the real folder is what report.build() gives from a copy of runs/: True
+the test tables are the same with an empty runs_dev/ (no development record enters results.json): True
+the development tables without runs/: identical but for the 6 rows 'all real labels, validation part only' (the only thing read from runs/): True
+  what those rows hold of a test record: ['detail', 'method', 'n', 'net', 'primary_by_part', 'run', 'seeds', 'spread', 'stage', 'steps']
+  their scores: [('sup__giarratano__frnet__s0', {'val': {'mean': 0.890630777188326, 'sd': None, 'n': 9}}), ('sup__giarratano__unet__s0', {'val': {'mean': 0.8844009859583554, 'sd': None, 'n': 9}})]

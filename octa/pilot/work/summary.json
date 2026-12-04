@@ -1,0 +1,244 @@
+{
+ "eyes": {
+  "n": 32,
+  "wall_s": 428,
+  "cpu_s": 232,
+  "peak_mb": 259,
+  "load": [
+   3.6,
+   9.8
+  ]
+ },
+ "networks": {
+  "mesh": {
+   "n": 32,
+   "wall_s": 540,
+   "cpu_s": 241,
+   "peak_mb": 456,
+   "megabytes": 412,
+   "segments_median": 145339
+  },
+  "units": {
+   "n": 32,
+   "wall_s": 153,
+   "cpu_s": 90,
+   "peak_mb": 397,
+   "megabytes": 376,
+   "segments_median": 187308
+  },
+  "growth": {
+   "n": 32,
+   "wall_s": 861,
+   "cpu_s": 589,
+   "peak_mb": 479,
+   "megabytes": 277,
+   "segments_median": 85843
+  },
+  "trees": {
+   "n": 32,
+   "wall_s": 3,
+   "cpu_s": 1,
+   "peak_mb": 239,
+   "megabytes": 84,
+   "segments_median": 2750
+  },
+  "meshnotwigs": {
+   "n": 32,
+   "wall_s": 395,
+   "cpu_s": 210,
+   "peak_mb": 461,
+   "megabytes": 415,
+   "segments_median": 146563
+  }
+ },
+ "renders": {
+  "mesh_physics": {
+   "n": 128,
+   "wall_s": 2088,
+   "cpu_s_acquisitions": 1950,
+   "peak_mb": 1266,
+   "render_s_median": 11.95,
+   "labels_s_median": 0.5,
+   "load": [
+    3.0,
+    5.3
+   ],
+   "render_s_first_of_eye_median": 25.5,
+   "render_s_later_median": 11.5,
+   "clean_scans": 12,
+   "removal_none": 36,
+   "with_motion_events": 67
+  },
+  "mesh_export": {
+   "n": 128,
+   "wall_s": 1092,
+   "cpu_s_acquisitions": 673,
+   "peak_mb": 836,
+   "render_s_median": 4.5,
+   "labels_s_median": 2.25,
+   "load": [
+    4.7,
+    7.6
+   ],
+   "defocus": 21,
+   "tilt": 10,
+   "floaters": 20,
+   "blinks": 6,
+   "with_breaks": 84,
+   "with_lines": 40
+  },
+  "units_physics": {
+   "n": 128,
+   "wall_s": 2289,
+   "cpu_s_acquisitions": 2109,
+   "peak_mb": 1282,
+   "render_s_median": 12.75,
+   "labels_s_median": 0.7,
+   "load": [
+    3.1,
+    5.5
+   ],
+   "render_s_first_of_eye_median": 27.7,
+   "render_s_later_median": 12.3,
+   "clean_scans": 12,
+   "removal_none": 36,
+   "with_motion_events": 67
+  },
+  "units_export": {
+   "n": 128,
+   "wall_s": 1169,
+   "cpu_s_acquisitions": 847,
+   "peak_mb": 954,
+   "render_s_median": 4.8,
+   "labels_s_median": 2.4,
+   "load": [
+    4.2,
+    8.0
+   ],
+   "defocus": 21,
+   "tilt": 10,
+   "floaters": 20,
+   "blinks": 6,
+   "with_breaks": 84,
+   "with_lines": 40
+  },
+  "growth_physics": {
+   "n": 128,
+   "wall_s": 2136,
+   "cpu_s_acquisitions": 2053,
+   "peak_mb": 1261,
+   "render_s_median": 13.3,
+   "labels_s_median": 0.4,
+   "load": [
+    3.0,
+    5.3
+   ],
+   "render_s_first_of_eye_median": 25.3,
+   "render_s_later_median": 12.8,
+   "clean_scans": 12,
+   "removal_none": 36,
+   "with_motion_events": 67
+  },
+  "growth_export": {
+   "n": 128,
+   "wall_s": 911,
+   "cpu_s_acquisitions": 720,
+   "peak_mb": 895,
+   "render_s_median": 3.8499999999999996,
+   "labels_s_median": 1.9,
+   "load": [
+    4.1,
+    7.9
+   ],
+   "defocus": 21,
+   "tilt": 10,
+   "floaters": 20,
+   "blinks": 6,
+   "with_breaks": 84,
+   "with_lines": 40
+  },
+  "trees_physics": {
+   "n": 128,
+   "wall_s": 1189,
+   "cpu_s_acquisitions": 1141,
+   "peak_mb": 969,
+   "render_s_median": 8.9,
+   "labels_s_median": 0.1,
+   "load": [
+    1.0,
+    4.4
+   ],
+   "render_s_first_of_eye_median": 10.4,
+   "render_s_later_median": 8.6,
+   "clean_scans": 12,
+   "removal_none": 36,
+   "with_motion_events": 67
+  },
+  "trees_export": {
+   "n": 128,
+   "wall_s": 205,
+   "cpu_s_acquisitions": 165,
+   "peak_mb": 419,
+   "render_s_median": 0.5,
+   "labels_s_median": 0.7,
+   "load": [
+    3.6,
+    7.8
+   ],
+   "defocus": 21,
+   "tilt": 10,
+   "floaters": 20,
+   "blinks": 6,
+   "with_breaks": 84,
+   "with_lines": 40
+  },
+  "meshnotwigs_physics": {
+   "n": 128,
+   "wall_s": 2216,
+   "cpu_s_acquisitions": 2100,
+   "peak_mb": 1275,
+   "render_s_median": 13.1,
+   "labels_s_median": 0.5,
+   "load": [
+    0.5,
+    5.3
+   ],
+   "render_s_first_of_eye_median": 27.0,
+   "render_s_later_median": 12.8,
+   "clean_scans": 12,
+   "removal_none": 36,
+   "with_motion_events": 67
+  }
+ },
+ "disk_mb": {
+  "sets": {
+   "growth_export_dvc": 10.6,
+   "growth_export_svc": 14.2,
+   "growth_physics_dvc": 9.3,
+   "growth_physics_svc": 12.5,
+   "mesh_export_dvc": 10.6,
+   "mesh_export_svc": 14.6,
+   "mesh_physics_dvc": 9.4,
+   "mesh_physics_svc": 12.8,
+   "meshnotwigs_physics_dvc": 9.4,
+   "meshnotwigs_physics_svc": 12.8,
+   "trees_export_dvc": 8.6,
+   "trees_export_svc": 11.4,
+   "trees_physics_dvc": 7.9,
+   "trees_physics_svc": 9.3,
+   "units_export_dvc": 10.5,
+   "units_export_svc": 14.2,
+   "units_physics_dvc": 9.3,
+   "units_physics_svc": 12.6
+  },
+  "sets_total": 200.0,
+  "eyes": 350,
+  "networks": 1565,
+  "records": 2.9,
+  "logs": 0.7,
+  "physics_responses": 0.3,
+  "sheets": 10.3,
+  "code": 2.1,
+  "pilot_total": 2131
+ }
+}

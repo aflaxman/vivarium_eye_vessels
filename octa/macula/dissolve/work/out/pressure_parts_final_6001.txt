@@ -1,0 +1,26 @@
+dissipation by role (share), field proper; length mm; median lumen um
+  precapillary arteriole            0.067       79.5 mm     8.0 um
+  postcapillary venule              0.042       21.5 mm     9.3 um
+  capillary                         0.530      688.1 mm     6.3 um
+  terminal ring                     0.002        2.1 mm     6.1 um
+  collecting venule                 0.003        3.8 mm    17.1 um
+  descending arteriole              0.043       38.2 mm    10.4 um
+  ascending venule                  0.059        3.7 mm    11.5 um
+  capillary between beds            0.009       16.5 mm     6.6 um
+  radial peripapillary capillary    0.019      106.4 mm     6.5 um
+  border arcade                     0.003        4.2 mm     6.2 um
+  dissolving stem                   0.224       10.1 mm    13.2 um
+dissipation by bed (not stems): {0: 0.019, 1: 0.254, 2: 0.167, 3: 0.225, 4: 0.111}
+  stems of 0-8 um: share 0.063, length 0.5 mm, median |dp| per piece 2.683 mmHg
+  stems of 8-10 um: share 0.075, length 1.7 mm, median |dp| per piece 0.967 mmHg
+  stems of 10-12 um: share 0.043, length 2.0 mm, median |dp| per piece 0.327 mmHg
+  stems of 12-15 um: share 0.024, length 2.3 mm, median |dp| per piece 0.144 mmHg
+  stems of 15-20 um: share 0.019, length 3.1 mm, median |dp| per piece 0.079 mmHg
+  stems of 20-30 um: share 0.002, length 0.5 mm, median |dp| per piece 0.045 mmHg
+  pressure at nodes of arterial stems mmHg: p5 53.6 median 60.4 p95 83.8
+  pressure at nodes of venous stems mmHg: p5 22.8 median 26.1 p95 32.0
+  pressure at capillary nodes of svp: p5 27.5 median 41.1 p95 62.7
+  pressure at capillary nodes of icp: p5 33.3 median 50.3 p95 69.4
+  pressure at capillary nodes of dcp: p5 33.8 median 50.9 p95 70.2
+  pressure at capillary nodes of between: p5 33.2 median 49.4 p95 68.6
+  pressure at capillary nodes of nfl: p5 27.6 median 38.3 p95 60.8

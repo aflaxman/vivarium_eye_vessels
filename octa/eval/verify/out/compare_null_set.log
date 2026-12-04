@@ -1,0 +1,12 @@
+on disk 1501 files, made again 1501; same names: True; differ in bytes: 0 []; PNG files that differ in pixels: 0
+label fractions measured on the files: {'all': 0.4365, 'large': 0.0673, 'thick': 0.1605, 'thin': 0.083} meta: {'all': 0.4365, 'large': 0.0673, 'thick': 0.1605, 'thin': 0.083}
+null_curves                    all    mean label by distance from the centre: {'0-20 px': 0.5012, '20-40 px': 0.4984, '40-70 px': 0.4946, '70-110 px': 0.4682, '110-150 px': 0.425}; 16 blocks: 0.3867 to 0.4948
+null_curves                    large  mean label by distance from the centre: {'0-20 px': 0.0804, '20-40 px': 0.0812, '40-70 px': 0.0825, '70-110 px': 0.0746, '110-150 px': 0.0632}; 16 blocks: 0.0557 to 0.0835
+null_curves                    thick  mean label by distance from the centre: {'0-20 px': 0.1899, '20-40 px': 0.1891, '40-70 px': 0.1902, '70-110 px': 0.1752, '110-150 px': 0.1535}; 16 blocks: 0.1362 to 0.1902
+null_curves                    thin   mean label by distance from the centre: {'0-20 px': 0.0997, '20-40 px': 0.0958, '40-70 px': 0.0961, '70-110 px': 0.0901, '110-150 px': 0.0807}; 16 blocks: 0.0714 to 0.0962
+kreitner2024 (holds a fovea)   all    mean label by distance from the centre: {'0-20 px': 0.0001, '20-40 px': 0.1679, '40-70 px': 0.4052, '70-110 px': 0.4463, '110-150 px': 0.4441}; 16 blocks: 0.3559 to 0.4464
+kreitner2024 (holds a fovea)   large  mean label by distance from the centre: {'0-20 px': 0.0001, '20-40 px': 0.0122, '40-70 px': 0.0505, '70-110 px': 0.1036, '110-150 px': 0.1108}; 16 blocks: 0.0522 to 0.1140
+kreitner2024 (holds a fovea)   thick  mean label by distance from the centre: {'0-20 px': 0.0001, '20-40 px': 0.0546, '40-70 px': 0.1615, '70-110 px': 0.2181, '110-150 px': 0.2248}; 16 blocks: 0.1488 to 0.2246
+kreitner2024 (holds a fovea)   thin   mean label by distance from the centre: {'0-20 px': 0.0, '20-40 px': 0.0385, '40-70 px': 0.1013, '70-110 px': 0.12, '110-150 px': 0.1221}; 16 blocks: 0.0901 to 0.1194
+null_curves                    mean grey by distance from the centre: {'0-20 px': 0.3819, '20-40 px': 0.3805, '40-70 px': 0.3792, '70-110 px': 0.3671, '110-150 px': 0.3467}
+kreitner2024 (holds a fovea)   mean grey by distance from the centre: {'0-20 px': 0.0592, '20-40 px': 0.1756, '40-70 px': 0.3278, '70-110 px': 0.4008, '110-150 px': 0.4245}

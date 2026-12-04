@@ -1,0 +1,5 @@
+== 10:36:36 giarratano, load average 5.00
+giarratano: 1000 steps on 21 training images in 180 s; loader asked for [('giarratano', 'train'), ('giarratano', 'val')]; threshold 0.55 (colleague 0.55), validation score 0.8836106882 (colleague 0.8836106882); weights: 32 of 32 tensors identical, largest difference of a weight 0
+== 10:39:43 octa500_3m, load average 7.04
+octa500_3m: 2000 steps on 140 training images in 361 s; loader asked for [('octa500_3m', 'train'), ('octa500_3m', 'val')]; threshold 0.3 (colleague 0.3), validation score 0.9094788989 (colleague 0.9094788989); weights: 32 of 32 tensors identical, largest difference of a weight 0
+== 10:45:53 end

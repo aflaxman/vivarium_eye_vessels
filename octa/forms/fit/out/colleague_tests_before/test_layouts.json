@@ -1,0 +1,121 @@
+{
+ "checks": [
+  {
+   "name": "a cross and a lone line: pairs and stretches",
+   "ok": true,
+   "detail": "66 pairs, 5 stretches"
+  },
+  {
+   "name": "width of a stroke as area over length",
+   "ok": true,
+   "detail": "7.00 px for a stroke of 7"
+  },
+  {
+   "name": "a hand's strokes: thin one a capillary, wide one its width less the widening",
+   "ok": true,
+   "detail": "wide lumen 55.1 um (stroke 7 px = 69.1 um less 14.0); 49 thin and 45 wide pieces"
+  },
+  {
+   "name": "planted lumens of wide vessels come back within 4 um with layouts.SELF_WIDENING_UM",
+   "ok": true,
+   "detail": "widening -5.9 to -0.3 um, median -2.0; the constant is -2.0"
+  },
+  {
+   "name": "the tracer on a rendered hand layout finds the layout's lines",
+   "ok": true,
+   "detail": "at one pixel: of the tracer's pixels 0.886 lie on the layout, of the layout's 0.927 are found (four regions, base form)"
+  },
+  {
+   "name": "a tenth of the thin length is taken away",
+   "ok": true,
+   "detail": "shares 0.103, 0.102, 0.102, 0.102, 0.101, 0.102, 0.102, 0.104"
+  },
+  {
+   "name": "'dimmest' takes dim stretches",
+   "ok": true,
+   "detail": "mean brightness of the pieces rises by 0.020 W, 0.022 W, 0.022 W, 0.020 W"
+  },
+  {
+   "name": "the line set at the cut c* has the length asked for",
+   "ok": true,
+   "detail": "largest miss 1.7 % of 15 mm/mm2 (four real regions)"
+  },
+  {
+   "name": "statistics at equal length do not move with the brightness of the display (a picture shown at 0.8)",
+   "ok": true,
+   "detail": "cut_15 0.3 %; ends_per_mm 2.7 %; closed_share 2.6 %; run_median_um 12.8 %; bead_cv 1.2 %; ridge_over_W 1.7 %; floor_level 0.4 %"
+  }
+ ],
+ "planted_lumens": {
+  "angiovue_3mm": {
+   "lumen_um": [
+    25.0,
+    35.0,
+    45.0,
+    60.0,
+    80.0
+   ],
+   "apparent_width_um": [
+    NaN,
+    32.69411536059433,
+    44.74196223078144,
+    59.21052631578948,
+    78.94736842105264
+   ],
+   "widening_um": [
+    NaN,
+    -2.3058846394056687,
+    -0.2580377692185607,
+    -0.7894736842105203,
+    -1.0526315789473557
+   ]
+  },
+  "triton_3mm": {
+   "lumen_um": [
+    25.0,
+    35.0,
+    45.0,
+    60.0,
+    80.0
+   ],
+   "apparent_width_um": [
+    NaN,
+    29.057319713368628,
+    43.39775890143818,
+    56.52990556750759,
+    76.73611111111113
+   ],
+   "widening_um": [
+    NaN,
+    -5.942680286631372,
+    -1.6022410985618194,
+    -3.4700944324924095,
+    -3.2638888888888715
+   ]
+  }
+ },
+ "tracer_on_rendered_hand_layouts": {
+  "precision": [
+   0.6945578231292517,
+   0.9505642127888232,
+   0.9494252873563218,
+   0.9510204081632653
+  ],
+  "recall": [
+   0.9461952344350499,
+   0.9309623430962343,
+   0.9051249470563321,
+   0.927224901359053
+  ]
+ },
+ "display_gain_0.8_moves": {
+  "cut_15": 0.0027217086015912514,
+  "ends_per_mm": 0.027017082967890255,
+  "closed_share": 0.026040567611748406,
+  "run_median_um": 0.12773958089728288,
+  "bead_cv": 0.011511716335954608,
+  "ridge_over_W": 0.016734279918864038,
+  "floor_level": 0.003686197156409295
+ },
+ "failed": []
+}

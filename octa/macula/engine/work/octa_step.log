@@ -1,0 +1,64 @@
+base 6001 kept: 61108 rows, 234 steps, 20.9 s
+{"variant": "base", "seed": 6001, "centre": [0.0, 0.0], "side": 3.0, "seconds_make": 32.1, "peak_memory_mb": 441.2}
+21:22:34 base_6001: eye 6001, 155155 pieces (10966 drawn), field 3 mm about (0.0, 0.0)
+21:22:34 pictures of angiovue_3mm: forms VL, seeds (1,)
+21:24:14    angiovue_3mm VL seed 1: acquired in 27 s, measured in 4 s
+21:24:15 network: 1 s
+21:24:15 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine/work/harness_out/base_6001.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine/work/harness_out/base_6001.md (101 s, peak 1138 MB)
+done base 6001 21:24:16
+ref40_f15_tm1_nt 6001 kept: 60572 rows, 234 steps, 17.0 s
+{"variant": "ref40_f15_tm1_nt", "seed": 6001, "centre": [0.0, 0.0], "side": 3.0, "seconds_make": 19.4, "peak_memory_mb": 446.4}
+21:24:56 ref40_f15_tm1_nt_6001: eye 6001, 156796 pieces (9350 drawn), field 3 mm about (0.0, 0.0)
+21:24:56 pictures of angiovue_3mm: forms VL, seeds (1,)
+21:26:06    angiovue_3mm VL seed 1: acquired in 23 s, measured in 5 s
+21:26:08 network: 2 s
+21:26:08 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine/work/harness_out/ref40_f15_tm1_nt_6001.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine/work/harness_out/ref40_f15_tm1_nt_6001.md (72 s, peak 1155 MB)
+done ref40_f15_tm1_nt 6001 21:26:09
+tthinneg_f15 6001 kept: 60459 rows, 231 steps, 18.5 s
+{"variant": "tthinneg_f15", "seed": 6001, "centre": [0.0, 0.0], "side": 3.0, "seconds_make": 24.5, "peak_memory_mb": 455.7}
+21:26:57 tthinneg_f15_6001: eye 6001, 155515 pieces (9007 drawn), field 3 mm about (0.0, 0.0)
+21:26:57 pictures of angiovue_3mm: forms VL, seeds (1,)
+21:28:22    angiovue_3mm VL seed 1: acquired in 25 s, measured in 4 s
+21:28:24 network: 2 s
+21:28:24 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine/work/harness_out/tthinneg_f15_6001.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine/work/harness_out/tthinneg_f15_6001.md (88 s, peak 1140 MB)
+done tthinneg_f15 6001 21:28:25
+base 6002 kept: 59823 rows, 211 steps, 13.5 s
+{"variant": "base", "seed": 6002, "centre": [0.0, 0.0], "side": 3.0, "seconds_make": 24.3, "peak_memory_mb": 401.4}
+21:29:08 base_6002: eye 6002, 137309 pieces (9863 drawn), field 3 mm about (0.0, 0.0)
+21:29:08 pictures of angiovue_3mm: forms VL, seeds (1,)
+21:30:34    angiovue_3mm VL seed 1: acquired in 26 s, measured in 5 s
+21:30:37 network: 2 s
+21:30:37 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine/work/harness_out/base_6002.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine/work/harness_out/base_6002.md (89 s, peak 1106 MB)
+done base 6002 21:30:37
+ref40_f15_tm1_nt 6002 kept: 59399 rows, 211 steps, 21.2 s
+{"variant": "ref40_f15_tm1_nt", "seed": 6002, "centre": [0.0, 0.0], "side": 3.0, "seconds_make": 28.0, "peak_memory_mb": 426.3}
+21:31:34 ref40_f15_tm1_nt_6002: eye 6002, 139878 pieces (8547 drawn), field 3 mm about (0.0, 0.0)
+21:31:34 pictures of angiovue_3mm: forms VL, seeds (1,)
+21:32:59    angiovue_3mm VL seed 1: acquired in 24 s, measured in 5 s
+21:33:01 network: 2 s
+21:33:01 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine/work/harness_out/ref40_f15_tm1_nt_6002.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine/work/harness_out/ref40_f15_tm1_nt_6002.md (87 s, peak 1130 MB)
+done ref40_f15_tm1_nt 6002 21:33:01
+tthinneg_f15 6002 kept: 59522 rows, 209 steps, 18.8 s
+{"variant": "tthinneg_f15", "seed": 6002, "centre": [0.0, 0.0], "side": 3.0, "seconds_make": 28.3, "peak_memory_mb": 390.1}
+21:33:53 tthinneg_f15_6002: eye 6002, 137491 pieces (8526 drawn), field 3 mm about (0.0, 0.0)
+21:33:53 pictures of angiovue_3mm: forms VL, seeds (1,)
+21:35:13    angiovue_3mm VL seed 1: acquired in 25 s, measured in 5 s
+21:35:15 network: 2 s
+21:35:15 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine/work/harness_out/tthinneg_f15_6002.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine/work/harness_out/tthinneg_f15_6002.md (82 s, peak 1113 MB)
+done tthinneg_f15 6002 21:35:16
+ref40_f15_tm1_nt_hold 6001 kept: 60589 rows, 234 steps, 21.3 s
+{"variant": "ref40_f15_tm1_nt_hold", "seed": 6001, "centre": [0.0, 0.0], "side": 3.0, "seconds_make": 33.4, "peak_memory_mb": 447.6}
+21:46:35 ref40_f15_tm1_nt_hold_6001: eye 6001, 155833 pieces (9266 drawn), field 3 mm about (0.0, 0.0)
+21:46:35 pictures of angiovue_3mm: forms VL, seeds (1,)
+21:48:08    angiovue_3mm VL seed 1: acquired in 22 s, measured in 5 s
+21:48:11 network: 2 s
+21:48:11 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine/work/harness_out/ref40_f15_tm1_nt_hold_6001.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine/work/harness_out/ref40_f15_tm1_nt_hold_6001.md (96 s, peak 1156 MB)
+done ref40_f15_tm1_nt_hold 6001 21:48:12
+ref40_f15_tm1_nt_hold 6002 kept: 59450 rows, 211 steps, 18.1 s
+{"variant": "ref40_f15_tm1_nt_hold", "seed": 6002, "centre": [0.0, 0.0], "side": 3.0, "seconds_make": 22.9, "peak_memory_mb": 393.8}
+21:48:58 ref40_f15_tm1_nt_hold_6002: eye 6002, 138323 pieces (8639 drawn), field 3 mm about (0.0, 0.0)
+21:48:58 pictures of angiovue_3mm: forms VL, seeds (1,)
+21:50:07    angiovue_3mm VL seed 1: acquired in 22 s, measured in 5 s
+21:50:09 network: 2 s
+21:50:09 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine/work/harness_out/ref40_f15_tm1_nt_hold_6002.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/engine/work/harness_out/ref40_f15_tm1_nt_hold_6002.md (72 s, peak 1100 MB)
+done ref40_f15_tm1_nt_hold 6002 21:50:10

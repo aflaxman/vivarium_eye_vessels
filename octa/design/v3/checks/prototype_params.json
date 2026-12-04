@@ -1,0 +1,829 @@
+{
+ "PARAMS": {
+  "points": {
+   "svp": 240.0,
+   "icp": 200.0,
+   "dcp": 140.0
+  },
+  "packing": 0.62,
+  "path_noise": {
+   "svp": [
+    0.25,
+    0.2
+   ],
+   "icp": [
+    0.35,
+    0.3
+   ],
+   "dcp": [
+    0.3,
+    0.1
+   ]
+  },
+  "extra_links": {
+   "svp": 0.7,
+   "icp": 0.4,
+   "dcp": 0.3
+  },
+  "forward": 0.5,
+  "crossing_cost": 8.0,
+  "straighten": [
+   3,
+   0.5,
+   0.018
+  ],
+  "piece": 0.0125,
+  "tree_piece": 0.012,
+  "warp_um": 4.5,
+  "sinuous": 0.05,
+  "warp_lengths": [
+   0.045,
+   0.14
+  ],
+  "icp_from_um": 2.0,
+  "dcp_from_um": 32.0,
+  "foveal_rise": {
+   "svp": [
+    0.3,
+    60.0
+   ],
+   "icp": [
+    0.25,
+    60.0
+   ],
+   "dcp": [
+    0.25,
+    60.0
+   ]
+  },
+  "foveal_reach": [
+   0.9,
+   1.5
+  ],
+  "ring_ease": 0.35,
+  "icp_axes": [
+   7.9,
+   10.0,
+   8.5,
+   7.0
+  ],
+  "icp_fade": [
+   0.685,
+   2.2
+  ],
+  "svp_fall": [
+   [
+    2.5,
+    1.0
+   ],
+   [
+    4.0,
+    0.77
+   ],
+   [
+    8.0,
+    0.5
+   ],
+   [
+    10.0,
+    0.36
+   ],
+   [
+    13.0,
+    0.3
+   ]
+  ],
+  "dcp_fall": [
+   [
+    2.5,
+    1.0
+   ],
+   [
+    4.5,
+    0.88
+   ],
+   [
+    8.0,
+    0.79
+   ],
+   [
+    10.0,
+    0.66
+   ],
+   [
+    13.0,
+    0.6
+   ]
+  ],
+  "ring_spacing": 0.032,
+  "ring_wobble": 0.09,
+  "svp_level": [
+   0.9,
+   0.18
+  ],
+  "svp_level_thin": [
+   0.15,
+   15.0,
+   40.0
+  ],
+  "icp_spread_um": 5.0,
+  "dcp_spread_um": 2.0,
+  "vessel_cover_um": 6.0,
+  "artery_above_um": 3.0,
+  "vein_below_um": 8.0,
+  "crossing_gap_um": 2.0,
+  "artery_on_top": [
+   0.77,
+   0.62
+  ],
+  "free_zone_taper": [
+   6.0,
+   22.0,
+   0.25
+  ],
+  "vein_clearance_um": 7.0,
+  "vein_strip_from_um": 15.0,
+  "twig_reach": 0.3,
+  "branches": {
+   "svp_feed": 2,
+   "svp_drain": 2,
+   "icp_feed": 2,
+   "icp_drain": 2,
+   "dcp_feed": 2,
+   "dcp_path": 2,
+   "dcp_start": 0
+  },
+  "arms": {
+   "icp_feed": [
+    3,
+    0.085
+   ],
+   "icp_drain": [
+    2,
+    0.085
+   ],
+   "dcp_feed": [
+    2,
+    0.085
+   ],
+   "dcp_drain": [
+    3,
+    0.085
+   ],
+   "dcp_foot": [
+    3,
+    0.085
+   ]
+  },
+  "landings": [
+   1,
+   2
+  ],
+  "flow_per_landing": 0.0006,
+  "apart": 0.1,
+  "spare_drains": [
+   0.12,
+   0.25
+  ],
+  "bridges": {
+   "svp_icp": 9.0,
+   "icp_dcp": 1.7
+  },
+  "bridges_edge": 8.5,
+  "deep_inlets": [
+   25.0,
+   0.09
+  ],
+  "points_per_capillary": 2.0,
+  "trunk_exponent": 0.12,
+  "junction_exponent": 2.15,
+  "capillary_flow": [
+   6e-06,
+   4e-05
+  ],
+  "narrow_exponent": 0.25,
+  "narrowest": 0.65,
+  "widest": 2.7,
+  "regress_below": 0.0,
+  "regress_rounds": 3,
+  "lumen_sd": 0.1,
+  "a1": 1.22,
+  "a2": 1.58,
+  "a3": 2.2,
+  "v1": 1.42,
+  "v2": 1.75,
+  "v3": 2.9,
+  "collecting_begins": 0.8,
+  "rpc_from_um": 17.9,
+  "rpc_full_um": 38.0,
+  "rpc_spacing_um": [
+   46.0,
+   0.065,
+   30.0
+  ],
+  "rpc_more": 0.75,
+  "rpc_length": [
+   0.45,
+   0.35
+  ],
+  "rpc_join": 0.09,
+  "rpc_reach": 0.3,
+  "rpc_depth": [
+   0.25,
+   0.9
+  ],
+  "halo": 1.0,
+  "length": {
+   "svp": 26.9,
+   "icp": 23.6,
+   "dcp": 21.7
+  },
+  "rise_power": {
+   "svp": 0.75,
+   "icp": 0.5,
+   "dcp": 0.5
+  },
+  "density_noise": 0.12,
+  "density_lengths": [
+   0.25,
+   0.7
+  ],
+  "grow": {
+   "all": {
+    "lumen_base": 0.95,
+    "lattice": 0.02,
+    "hard": 0.45,
+    "least_length": 3.0,
+    "response": 0.55,
+    "room": 0.81,
+    "tiny": 0.0006,
+    "ring_depth": 0.08,
+    "gather": 0.8,
+    "gather_reach": 0.3,
+    "gather_power": 0.4,
+    "widest_venous": 1.75,
+    "widest_arterial": 1.3,
+    "ripple": 0.11,
+    "ripple_lengths": [
+     0.025,
+     0.07
+    ],
+    "second_dev_deg": 25.0,
+    "second_turn_deg": 0.0,
+    "seed_dev_tight": 0.5,
+    "far_even": 0.0
+   },
+   "svp": {
+    "drive": 1.3,
+    "seed_c": 0.15,
+    "third": 0.1,
+    "third_angle_deg": [
+     70.0,
+     110.0
+    ],
+    "seed_dev_deg": 18.0,
+    "far": 1.15,
+    "branch_mean": 14.0,
+    "dive": true,
+    "life": [
+     12,
+     30
+    ],
+    "wobble_deg": 4.0,
+    "wobble_steps": 6,
+    "cone_deg": 45.0,
+    "align": 0.35,
+    "lumen_sd": 0.14,
+    "stop_turn_deg": [],
+    "stop_turn_share": 1.0
+   },
+   "icp": {
+    "drive": 0.53,
+    "seed_c": 0.3,
+    "third": 0.4,
+    "third_angle_deg": [
+     60.0,
+     120.0
+    ],
+    "seed_dev_deg": 45.0,
+    "far": 1.05,
+    "dive": true,
+    "life": [
+     12,
+     30
+    ],
+    "wobble_deg": 12.0,
+    "rim_ends": true,
+    "far_even": 0.5
+   },
+   "dcp": {
+    "drive": 0.4,
+    "response": 0.78,
+    "seed_c": 0.3,
+    "third": 0.25,
+    "third_angle_deg": [
+     60.0,
+     110.0
+    ],
+    "seed_dev_deg": 18.0,
+    "far": 1.0,
+    "branch_angle_deg": [
+     40.0,
+     70.0
+    ],
+    "wobble_deg": 12.0,
+    "wobble_steps": 6,
+    "cone_deg": 55.0,
+    "rim_ends": true,
+    "far_even": 0.5,
+    "align": 0.35
+   }
+  },
+  "vessel_band": 0.012,
+  "thin_clearance_um": 4.0,
+  "ring_band": 0.004,
+  "ring_shift": 1.0,
+  "ring_warp": 0.15,
+  "rim_site_every": 2,
+  "axis_rim_share": [
+   0.5,
+   0.5
+  ],
+  "axis_rim_lengths": [
+   0.15,
+   0.4
+  ],
+  "axis_rim_always": 0.0,
+  "edge_band": {
+   "icp": 0.02,
+   "dcp": 0.045
+  },
+  "edge_shift": 0.15,
+  "edge_rough": {
+   "icp": 0.02,
+   "dcp": 0.022
+  },
+  "edge_rough_lengths": [
+   0.06,
+   0.18
+  ],
+  "axis_pitch": 0.02,
+  "axis_lengths": [
+   0.4,
+   1.0
+  ],
+  "axis_noise": {
+   "svp": 0.25,
+   "icp": 0.35,
+   "dcp": 0.1
+  },
+  "axis_av": {
+   "svp": 1.0,
+   "icp": 0.5
+  },
+  "axis_av_reach": 0.3,
+  "axis_radial": {
+   "svp": 0.25
+  },
+  "axis_around": {
+   "icp": 0.3,
+   "dcp": 0.6
+  },
+  "axis_radial_reach": [
+   0.35,
+   0.7
+  ],
+  "rise_reach": 0.05,
+  "axis_rim": [
+   0.08,
+   0.16
+  ],
+  "ring_twig_reach": 0.035,
+  "twig_ports_under_um": 15.0,
+  "axis_vortex": 2.5,
+  "axis_vortex_reach": [
+   0.3,
+   0.5
+  ],
+  "swirl_deg": 30.0,
+  "drop_undrained": false,
+  "sleeve_kept_um": [
+   12.0,
+   20.0
+  ],
+  "sleeve_twig_um": [
+   15.0,
+   20.0
+  ],
+  "sleeve_scale": 1.0,
+  "sleeve_ragged": [
+   0.3,
+   0.1,
+   0.3
+  ],
+  "sleeve_from_ring": [
+   0.05,
+   0.15
+  ],
+  "sleeve_least_um": 2.0,
+  "sleeve_band": 0.002,
+  "under_gap_um": 2.0,
+  "under_reach_um": [
+   4.0,
+   20.0
+  ],
+  "ring_offset": 0.0015,
+  "ring_arc_nodes": 6,
+  "ring_warp_reach": [
+   0.004,
+   0.034
+  ],
+  "icp_planes_um": [
+   13.0,
+   8.0
+  ],
+  "icp_plane_lengths": [
+   0.04,
+   0.12
+  ],
+  "icp_link_reach": 0.007,
+  "icp_link_share": 0.6,
+  "icp_dive_share": 0.35,
+  "axis_foot_lean": 0.5,
+  "tip_tie_reach": 0.08,
+  "ring_spoke_every": 0.11,
+  "ring_spoke_dev_deg": 35.0,
+  "axis_across": 0.0,
+  "axis_rim_from": [
+   0.02,
+   0.08
+  ],
+  "prune_check_shrink": [
+   0.3
+  ],
+  "zone_keep_deep": 0.015,
+  "icp_keep_um": 4.5,
+  "icp_levels": [
+   0.8,
+   0.2
+  ],
+  "icp_level_run": 0.025,
+  "prune_reach": 0.5,
+  "ring_spoke_lean_deg": [
+   35.0,
+   70.0
+  ],
+  "foveal_dip": {
+   "svp": [
+    0.17,
+    0.03,
+    0.27,
+    0.75
+   ],
+   "icp": [
+    0.0,
+    0.03,
+    0.27,
+    0.75
+   ]
+  },
+  "under_artery_every": 0.0,
+  "under_artery_probe": 0.012,
+  "under_artery_reach": 0.05,
+  "rpc_length_range": [
+   0.25,
+   0.7
+  ]
+ },
+ "GROW": {
+  "step": 0.01,
+  "cell": 0.012,
+  "reach": 0.024,
+  "cone_deg": 75.0,
+  "link": 0.024,
+  "tip_reach": 0.011,
+  "rounds": 24,
+  "last_reach": 0.024,
+  "own_after": 6,
+  "birth_clear": 0.004,
+  "align": 0.22,
+  "align_cross": 0.06,
+  "wobble_deg": 7.0,
+  "wobble_steps": 4,
+  "turn_cap_deg": 40.0,
+  "seek_cap_deg": 50.0,
+  "rim_split": 0.3,
+  "rim_arrive_sin": 0.35,
+  "stop_turn_share": 1.0,
+  "stop_turn_deg": [],
+  "rim_ends": false,
+  "rim_far": 0.045,
+  "barrier_turn_deg": 38.0,
+  "branch_mean": 9.0,
+  "branch_least": 4,
+  "branch_angle_deg": [
+   50.0,
+   85.0
+  ],
+  "branch_room": [
+   0.016,
+   0.03
+  ],
+  "room_probes": [
+   0.4,
+   0.7,
+   1.0
+  ],
+  "room_least": 0.02,
+  "room_most": 0.08,
+  "branch_until": 14,
+  "start_spread": 0,
+  "second_at": 12,
+  "dive": false,
+  "life": [
+   10,
+   26
+  ]
+ },
+ "STREAMS_hashing": {
+  "seeds_svp": 51001,
+  "seeds_icp": 51002,
+  "seeds_dcp": 51003,
+  "place": 51010,
+  "wobble": 51011,
+  "branch": 51012,
+  "prune": 51013,
+  "lumen": 51014,
+  "inlet": 51015,
+  "bridge": 51016,
+  "axis": 51020,
+  "swirl": 51021,
+  "lumen_noise": 51022,
+  "density_noise": 51023,
+  "vortex": 51024,
+  "edge": 51025,
+  "wave2": 51026,
+  "rim": 51027,
+  "sleeve": 51030,
+  "ring_lumen": 51031,
+  "planes": 51032,
+  "tie": 51033
+ },
+ "STREAMS_beds": {
+  "svp": 41101,
+  "icp": 41102,
+  "dcp": 41103,
+  "rpc": 41104,
+  "warp": 41120,
+  "depth": 41121,
+  "ring": 41122,
+  "lumen": 41123,
+  "turn": 41124
+ },
+ "per_bed": {
+  "svp": {
+   "step": 0.01,
+   "cell": 0.012,
+   "reach": 0.024,
+   "cone_deg": 45.0,
+   "link": 0.024,
+   "tip_reach": 0.011,
+   "rounds": 24,
+   "last_reach": 0.024,
+   "own_after": 6,
+   "birth_clear": 0.004,
+   "align": 0.35,
+   "align_cross": 0.06,
+   "wobble_deg": 4.0,
+   "wobble_steps": 6,
+   "turn_cap_deg": 40.0,
+   "seek_cap_deg": 50.0,
+   "rim_split": 0.3,
+   "rim_arrive_sin": 0.35,
+   "stop_turn_share": 1.0,
+   "stop_turn_deg": [],
+   "rim_ends": false,
+   "rim_far": 0.045,
+   "barrier_turn_deg": 38.0,
+   "branch_mean": 14.0,
+   "branch_least": 4,
+   "branch_angle_deg": [
+    50.0,
+    85.0
+   ],
+   "branch_room": [
+    0.016,
+    0.03
+   ],
+   "room_probes": [
+    0.4,
+    0.7,
+    1.0
+   ],
+   "room_least": 0.02,
+   "room_most": 0.08,
+   "branch_until": 14,
+   "start_spread": 0,
+   "second_at": 12,
+   "dive": true,
+   "life": [
+    12,
+    30
+   ],
+   "lumen_base": 0.95,
+   "lattice": 0.02,
+   "hard": 0.45,
+   "least_length": 3.0,
+   "response": 0.55,
+   "room": 0.81,
+   "tiny": 0.0006,
+   "ring_depth": 0.08,
+   "gather": 0.8,
+   "gather_reach": 0.3,
+   "gather_power": 0.4,
+   "widest_venous": 1.75,
+   "widest_arterial": 1.3,
+   "ripple": 0.11,
+   "ripple_lengths": [
+    0.025,
+    0.07
+   ],
+   "second_dev_deg": 25.0,
+   "second_turn_deg": 0.0,
+   "seed_dev_tight": 0.5,
+   "far_even": 0.0,
+   "drive": 1.3,
+   "seed_c": 0.15,
+   "third": 0.1,
+   "third_angle_deg": [
+    70.0,
+    110.0
+   ],
+   "seed_dev_deg": 18.0,
+   "far": 1.15,
+   "lumen_sd": 0.14
+  },
+  "icp": {
+   "step": 0.01,
+   "cell": 0.012,
+   "reach": 0.024,
+   "cone_deg": 75.0,
+   "link": 0.024,
+   "tip_reach": 0.011,
+   "rounds": 24,
+   "last_reach": 0.024,
+   "own_after": 6,
+   "birth_clear": 0.004,
+   "align": 0.22,
+   "align_cross": 0.06,
+   "wobble_deg": 12.0,
+   "wobble_steps": 4,
+   "turn_cap_deg": 40.0,
+   "seek_cap_deg": 50.0,
+   "rim_split": 0.3,
+   "rim_arrive_sin": 0.35,
+   "stop_turn_share": 1.0,
+   "stop_turn_deg": [],
+   "rim_ends": true,
+   "rim_far": 0.045,
+   "barrier_turn_deg": 38.0,
+   "branch_mean": 9.0,
+   "branch_least": 4,
+   "branch_angle_deg": [
+    50.0,
+    85.0
+   ],
+   "branch_room": [
+    0.016,
+    0.03
+   ],
+   "room_probes": [
+    0.4,
+    0.7,
+    1.0
+   ],
+   "room_least": 0.02,
+   "room_most": 0.08,
+   "branch_until": 14,
+   "start_spread": 0,
+   "second_at": 12,
+   "dive": true,
+   "life": [
+    12,
+    30
+   ],
+   "lumen_base": 0.95,
+   "lattice": 0.02,
+   "hard": 0.45,
+   "least_length": 3.0,
+   "response": 0.55,
+   "room": 0.81,
+   "tiny": 0.0006,
+   "ring_depth": 0.08,
+   "gather": 0.8,
+   "gather_reach": 0.3,
+   "gather_power": 0.4,
+   "widest_venous": 1.75,
+   "widest_arterial": 1.3,
+   "ripple": 0.11,
+   "ripple_lengths": [
+    0.025,
+    0.07
+   ],
+   "second_dev_deg": 25.0,
+   "second_turn_deg": 0.0,
+   "seed_dev_tight": 0.5,
+   "far_even": 0.5,
+   "drive": 0.53,
+   "seed_c": 0.3,
+   "third": 0.4,
+   "third_angle_deg": [
+    60.0,
+    120.0
+   ],
+   "seed_dev_deg": 45.0,
+   "far": 1.05
+  },
+  "dcp": {
+   "step": 0.01,
+   "cell": 0.012,
+   "reach": 0.024,
+   "cone_deg": 55.0,
+   "link": 0.024,
+   "tip_reach": 0.011,
+   "rounds": 24,
+   "last_reach": 0.024,
+   "own_after": 6,
+   "birth_clear": 0.004,
+   "align": 0.35,
+   "align_cross": 0.06,
+   "wobble_deg": 12.0,
+   "wobble_steps": 6,
+   "turn_cap_deg": 40.0,
+   "seek_cap_deg": 50.0,
+   "rim_split": 0.3,
+   "rim_arrive_sin": 0.35,
+   "stop_turn_share": 1.0,
+   "stop_turn_deg": [],
+   "rim_ends": true,
+   "rim_far": 0.045,
+   "barrier_turn_deg": 38.0,
+   "branch_mean": 9.0,
+   "branch_least": 4,
+   "branch_angle_deg": [
+    40.0,
+    70.0
+   ],
+   "branch_room": [
+    0.016,
+    0.03
+   ],
+   "room_probes": [
+    0.4,
+    0.7,
+    1.0
+   ],
+   "room_least": 0.02,
+   "room_most": 0.08,
+   "branch_until": 14,
+   "start_spread": 0,
+   "second_at": 12,
+   "dive": false,
+   "life": [
+    10,
+    26
+   ],
+   "lumen_base": 0.95,
+   "lattice": 0.02,
+   "hard": 0.45,
+   "least_length": 3.0,
+   "response": 0.78,
+   "room": 0.81,
+   "tiny": 0.0006,
+   "ring_depth": 0.08,
+   "gather": 0.8,
+   "gather_reach": 0.3,
+   "gather_power": 0.4,
+   "widest_venous": 1.75,
+   "widest_arterial": 1.3,
+   "ripple": 0.11,
+   "ripple_lengths": [
+    0.025,
+    0.07
+   ],
+   "second_dev_deg": 25.0,
+   "second_turn_deg": 0.0,
+   "seed_dev_tight": 0.5,
+   "far_even": 0.5,
+   "drive": 0.4,
+   "seed_c": 0.3,
+   "third": 0.25,
+   "third_angle_deg": [
+    60.0,
+    110.0
+   ],
+   "seed_dev_deg": 18.0,
+   "far": 1.0
+  }
+ }
+}

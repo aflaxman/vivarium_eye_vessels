@@ -1,0 +1,68 @@
+ok   tracing_0_3 angiovue_3mm seed 1: all (version 1): 0 of 92416 pixels differ, largest linear difference 0.00e+00 V, mean grey 42.1
+ok   tracing_0_3 angiovue_3mm seed 1: all (version 2): 0 of 92416 pixels differ, largest linear difference 0.00e+00 V, mean grey 42.1
+ok   tracing_0_3 angiovue_3mm seed 1: vl (version 2): 0 of 92416 pixels differ, largest linear difference 0.00e+00 V, mean grey 49.5
+ok   tracing_0_3 angiovue_3mm seed 1: all without speckle (version 1): 0 of 92416 pixels differ, largest linear difference 0.00e+00 V, mean grey 34.4
+ok   tracing_0_3 angiovue_3mm seed 1: vl without floor (version 2): 0 of 92416 pixels differ, largest linear difference 0.00e+00 V, mean grey 36.5
+ok   tracing_0_3 angiovue_3mm seed 2: all (version 1): 0 of 92416 pixels differ, largest linear difference 0.00e+00 V, mean grey 42.1
+ok   tracing_0_3 angiovue_3mm seed 2: all (version 2): 0 of 92416 pixels differ, largest linear difference 0.00e+00 V, mean grey 42.1
+ok   tracing_0_3 angiovue_3mm seed 2: vl (version 2): 0 of 92416 pixels differ, largest linear difference 0.00e+00 V, mean grey 49.5
+ok   tracing_0_3 angiovue_3mm seed 2: all without speckle (version 1): 0 of 92416 pixels differ, largest linear difference 0.00e+00 V, mean grey 34.4
+ok   tracing_0_3 angiovue_3mm seed 2: vl without floor (version 2): 0 of 92416 pixels differ, largest linear difference 0.00e+00 V, mean grey 36.4
+   scenes: mine 14 s, the two references 23 s
+ok   tracing_0_3 triton_3mm seed 1: all (version 1): 0 of 102400 pixels differ, largest linear difference 0.00e+00 V, mean grey 67.6
+ok   tracing_0_3 triton_3mm seed 1: all (version 2): 0 of 102400 pixels differ, largest linear difference 0.00e+00 V, mean grey 67.6
+ok   tracing_0_3 triton_3mm seed 1: vl (version 2): 0 of 102400 pixels differ, largest linear difference 0.00e+00 V, mean grey 79.7
+ok   tracing_0_3 triton_3mm seed 1: all without speckle (version 1): 0 of 102400 pixels differ, largest linear difference 0.00e+00 V, mean grey 82.4
+ok   tracing_0_3 triton_3mm seed 1: vl without floor (version 2): 0 of 102400 pixels differ, largest linear difference 0.00e+00 V, mean grey 47.9
+ok   tracing_0_3 triton_3mm seed 2: all (version 1): 0 of 102400 pixels differ, largest linear difference 0.00e+00 V, mean grey 68.6
+ok   tracing_0_3 triton_3mm seed 2: all (version 2): 0 of 102400 pixels differ, largest linear difference 0.00e+00 V, mean grey 68.6
+ok   tracing_0_3 triton_3mm seed 2: vl (version 2): 0 of 102400 pixels differ, largest linear difference 0.00e+00 V, mean grey 80.7
+ok   tracing_0_3 triton_3mm seed 2: all without speckle (version 1): 0 of 102400 pixels differ, largest linear difference 0.00e+00 V, mean grey 82.5
+ok   tracing_0_3 triton_3mm seed 2: vl without floor (version 2): 0 of 102400 pixels differ, largest linear difference 0.00e+00 V, mean grey 48.6
+   scenes: mine 13 s, the two references 22 s
+ok   tracing_0_3 plex_3mm seed 1: all (version 1): 0 of 90000 pixels differ, largest linear difference 0.00e+00 V, mean grey 32.8
+ok   tracing_0_3 plex_3mm seed 1: all (version 2): 0 of 90000 pixels differ, largest linear difference 0.00e+00 V, mean grey 32.8
+ok   tracing_0_3 plex_3mm seed 1: vl (version 2): 0 of 90000 pixels differ, largest linear difference 0.00e+00 V, mean grey 34.9
+ok   tracing_0_3 plex_3mm seed 1: all without speckle (version 1): 0 of 90000 pixels differ, largest linear difference 0.00e+00 V, mean grey 29.7
+ok   tracing_0_3 plex_3mm seed 1: vl without floor (version 2): 0 of 90000 pixels differ, largest linear difference 0.00e+00 V, mean grey 30.7
+ok   tracing_0_3 plex_3mm seed 2: all (version 1): 0 of 90000 pixels differ, largest linear difference 0.00e+00 V, mean grey 32.8
+ok   tracing_0_3 plex_3mm seed 2: all (version 2): 0 of 90000 pixels differ, largest linear difference 0.00e+00 V, mean grey 32.8
+ok   tracing_0_3 plex_3mm seed 2: vl (version 2): 0 of 90000 pixels differ, largest linear difference 0.00e+00 V, mean grey 34.9
+ok   tracing_0_3 plex_3mm seed 2: all without speckle (version 1): 0 of 90000 pixels differ, largest linear difference 0.00e+00 V, mean grey 29.7
+ok   tracing_0_3 plex_3mm seed 2: vl without floor (version 2): 0 of 90000 pixels differ, largest linear difference 0.00e+00 V, mean grey 30.7
+   scenes: mine 10 s, the two references 16 s
+ok   6001_fovea3mm angiovue_3mm seed 1: all (version 1): 0 of 92416 pixels differ, largest linear difference 0.00e+00 V, mean grey 73.7
+ok   6001_fovea3mm angiovue_3mm seed 1: all (version 2): 0 of 92416 pixels differ, largest linear difference 0.00e+00 V, mean grey 73.7
+ok   6001_fovea3mm angiovue_3mm seed 1: vl (version 2): 0 of 92416 pixels differ, largest linear difference 0.00e+00 V, mean grey 78.8
+ok   6001_fovea3mm angiovue_3mm seed 1: all without speckle (version 1): 0 of 92416 pixels differ, largest linear difference 0.00e+00 V, mean grey 55.7
+ok   6001_fovea3mm angiovue_3mm seed 1: vl without floor (version 2): 0 of 92416 pixels differ, largest linear difference 0.00e+00 V, mean grey 74.4
+   scenes: mine 80 s, the two references 145 s
+ok   6001_fovea3mm triton_3mm seed 1: all (version 1): 0 of 102400 pixels differ, largest linear difference 0.00e+00 V, mean grey 85.7
+ok   6001_fovea3mm triton_3mm seed 1: all (version 2): 0 of 102400 pixels differ, largest linear difference 0.00e+00 V, mean grey 85.7
+ok   6001_fovea3mm triton_3mm seed 1: vl (version 2): 0 of 102400 pixels differ, largest linear difference 0.00e+00 V, mean grey 87.7
+ok   6001_fovea3mm triton_3mm seed 1: all without speckle (version 1): 0 of 102400 pixels differ, largest linear difference 0.00e+00 V, mean grey 106.8
+ok   6001_fovea3mm triton_3mm seed 1: vl without floor (version 2): 0 of 102400 pixels differ, largest linear difference 0.00e+00 V, mean grey 76.8
+   scenes: mine 78 s, the two references 90 s
+ok   light rule with the numbers of i1 is i1: largest difference of looks 0.0000, 0 pixels of the picture differ
+ok   light rule with the numbers of d17 is d17: largest difference of looks 0.0000, 0 pixels of the picture differ
+ok   looks of a lumen summed over its cells, d17: found 2.00, 2.30, 2.60, 3.80, 9.02; rule 2.00, 2.30, 2.60, 3.80, 9.00
+ok   looks of a lumen summed over its cells, i1: found 1.00, 1.30, 1.60, 2.80, 8.00; rule 1.00, 1.30, 1.60, 2.80, 8.00
+ok   looks of a lumen summed over its cells, light: found 2.12, 2.22, 2.34, 2.94, 6.40; rule 2.11, 2.21, 2.34, 2.95, 6.40
+ok   unit V, Weibull 0.60, 8 looks, 0 / 11 / 18 um along depth: 1.960, 1.727, 1.557 (amendment: 1.96, 1.72, 1.56)
+   D4 + D17                   V 1.741  capillary 0.559 V (noise-free signal 0.782)  40 um 0.999 V  60 um 1.002 V  capillary / 40 um 0.559
+   I2 + D17                   V 1.960  capillary 0.535 V (noise-free signal 0.782)  40 um 0.998 V  60 um 1.002 V  capillary / 40 um 0.536
+   I2 + I1                    V 1.960  capillary 0.422 V (noise-free signal 0.782)  40 um 0.993 V  60 um 1.002 V  capillary / 40 um 0.425
+   I2 + I1, 11 um             V 1.727  capillary 0.407 V (noise-free signal 0.782)  40 um 0.985 V  60 um 0.999 V  capillary / 40 um 0.413
+   I2 + I1, 18 um             V 1.557  capillary 0.424 V (noise-free signal 0.782)  40 um 0.986 V  60 um 1.001 V  capillary / 40 um 0.430
+   I2 + D17, 18 um            V 1.557  capillary 0.561 V (noise-free signal 0.782)  40 um 0.994 V  60 um 0.995 V  capillary / 40 um 0.565
+   light, follow              V 1.891  capillary 0.564 V (noise-free signal 0.782)  40 um 0.993 V  60 um 1.077 V  capillary / 40 um 0.568
+   light, follow, tail 0.61   V 1.886  capillary 0.631 V (noise-free signal 0.782)  40 um 0.993 V  60 um 1.074 V  capillary / 40 um 0.636
+ok   a vessel of 40 and of 60 um read one V under a limit of 8 looks (D4 + D17)
+ok   ... and under a correlation of 18 um along depth (I2 + I1): 1.001
+ok   capillary over plateau, Weibull 0.60: D17's looks above I1's (amendment: 0.71 to 0.79 and 0.58 to 0.62 as gains): 0.536 and 0.425 with the overlap law in (a 6.5 um lumen under B 0.32)
+ok   the gains alone: 2.3 looks over 8: 0.714, 1.3 looks over 8: 0.574
+ok   follow: a vessel of 40 um reads the unit V of the form: 0.993; 60 um: 1.077
+ok   black point of the display
+ok   the same scene, form and seed give the same picture
+ok   a rule of looks painted later is the same array
+54 of 54 checks hold; 616.9 s

@@ -1,0 +1,21 @@
+### 4.7 Fit with the package, tests, cost
+
+- **Pattern.** As a function it fits the shape of `vnv/observation.py` as well (`render(scene, seed, strengths)`; named streams; labels from the network; the sentence of its design, "no step creates a vessel", is the package's rule for an observation model). Its split into `Scene` and `render` is the package's `grow_eye` once, draw many. What does not fit yet: presets as a JSON file of unrounded optimiser output without evidence beside the numbers, read at import and duplicated in the code; `strengths` as a dict in which unknown names pass; the layer interface.
+- **Rules of the package it would have to meet.** Type hints: 3 functions lack them. Black at 94 characters: 281 lines to reflow, `# fmt: skip` to remove. Imports: all are requirements already. `presets_fitted.json` would become package data (`PACKAGE_DATA`, `MANIFEST.in`) or, better, a Python table like `PARAMS` with a comment per number. Data rules: numbers only, as required; the numbers fitted on ROSE-1 need the citation. The fit scripts read the restricted folder by a fixed path.
+- **Tests that could hold each part** (`channels.py` computes the bench tests and writes numbers; it asserts nothing):
+  - raster: drawn width of straight lumens within 0.1 um of the true width at any angle (`raster.calibrate`), so that a new Pillow cannot move it unseen;
+  - law: Su's channels; Mo's widening; plateau of a wide vessel equals 1 in a field without artifacts;
+  - background: mean, SD and share of zeros of a slab without vessels against the numbers the preset was fitted to; the slope of Gao's law;
+  - slabs: a wide vessel across a boundary is in both slabs (fails today outside the fovea, section 4.1);
+  - `QUIET` gives the display of the noise-free signal, and every artifact map is empty;
+  - determinism and independence as in section 4.2, plus: slabs of one acquisition share their background (fails today), a seed is the same scan at every `amount` (fails today), the cache of a `Scene` stays bounded (fails today);
+  - labels: every label within 0.2 px of the picture, at the right orientation and under displacement (passes), of the picture's size for every preset (fails for `export_pixels` other than `pixels`);
+  - presets: the file and the code agree, every name is known;
+  - input: the 17 cases of `tools/edge_cases.py`, each either refused with a message that names the entry or accepted on purpose; none may cost memory before it is refused;
+  - depth: no segment is left in no slab without a count of them being returned;
+  - the folder layout of the harness (`--check-only`).
+- **Cost of 10,000 scans of 3 mm with all labels** (27 runs of section 4.1; `out/time_export_labels.json`; profile in `out/profile_export.json`).
+  - Scene 3.6 CPU s (median; 2.8 to 4.6), first acquisition 3.9, each further one 2.2 (1.7 to 2.9), labels 7.8 (5.9 to 9.8). A new eye for every scan: about 15 CPU s, **43 CPU hours for 10,000**. Four acquisitions of each eye: about 11 CPU s per scan, 31 CPU hours. A 6 mm scan with labels: 13 to 35 CPU s after a scene of 5 to 13.
+  - **What dominates is the labels**, two thirds of a scan. Most label arrays do not depend on the acquisition unless B-scans are displaced, and could be made once per scene. Within a further acquisition all of the time (2.97 of 2.99 CPU s) is the drawing of 49 fields of gamma random numbers on the fine grid, the speckle and background of every layer.
+  - Memory: 0.84 to 1.14 GB per process at 3 mm; 1.1 to 2.45 GB at 6 mm, the labels with the fine grid being the peak; plus the cache of section 4.4, which grows in a long run.
+  - Disk: with the fine grid 67 arrays, 110 MB raw, 8.1 MB as compressed npz (the fine arrays are float32 where one byte would do): 8.4 MB per scan with four pictures, **84 GB for 10,000**. Without the fine grid 45 arrays, 10.6 MB raw, 1.6 MB compressed: 1.9 MB per scan, 19 GB. In the layout of the harness under 0.4 MB per scan.

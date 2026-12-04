@@ -1,0 +1,202 @@
+{
+ "design": "units",
+ "seed": 6301,
+ "checks": [
+  {
+   "name": "T1 labels of the renderer the same for two noise seeds, form loss",
+   "ok": true,
+   "detail": {
+    "arrays": 44,
+    "differing": []
+   }
+  },
+  {
+   "name": "T1 labels of the renderer the same for two noise seeds, form all",
+   "ok": true,
+   "detail": {
+    "arrays": 44,
+    "differing": []
+   }
+  },
+  {
+   "name": "T4 the same seed gives the same pictures",
+   "ok": true,
+   "detail": {
+    "superficial": 0,
+    "deep": 0,
+    "all": 0
+   }
+  },
+  {
+   "name": "T5 in the form 'all' every vessel is shown",
+   "ok": true,
+   "detail": {
+    "pieces": 99230,
+    "not_shown": 0
+   }
+  },
+  {
+   "name": "T3 every label within 0.2 px of its picture (shift of the label in pixels: dx, dy)",
+   "ok": true,
+   "detail": {
+    "worst_px": 0.047,
+    "labels": {
+     "loss svc all": {
+      "noise_free": [
+       -0.001,
+       0.001
+      ],
+      "picture": [
+       -0.003,
+       -0.0
+      ],
+      "peak": 0.675
+     },
+     "loss svc large": {
+      "noise_free": [
+       -0.007,
+       -0.002
+      ],
+      "picture": [
+       -0.012,
+       -0.016
+      ],
+      "peak": 0.567
+     },
+     "loss svc thick": {
+      "noise_free": [
+       0.005,
+       -0.006
+      ],
+      "picture": [
+       0.002,
+       -0.007
+      ],
+      "peak": 0.769
+     },
+     "loss svc thin": {
+      "noise_free": [
+       0.014,
+       0.018
+      ],
+      "picture": [
+       0.01,
+       0.016
+      ],
+      "peak": 0.507
+     },
+     "loss inner large": {
+      "noise_free": [
+       -0.007,
+       -0.005
+      ],
+      "picture": [
+       -0.012,
+       -0.019
+      ],
+      "peak": 0.5
+     },
+     "loss dvc thin": {
+      "noise_free": [
+       0.037,
+       0.01
+      ],
+      "picture": [
+       0.041,
+       -0.002
+      ],
+      "peak": 0.169
+     },
+     "all svc all": {
+      "noise_free": [
+       -0.001,
+       0.0
+      ],
+      "picture": [
+       -0.004,
+       -0.0
+      ],
+      "peak": 0.739
+     },
+     "all svc large": {
+      "noise_free": [
+       -0.005,
+       0.0
+      ],
+      "picture": [
+       -0.011,
+       -0.015
+      ],
+      "peak": 0.523
+     },
+     "all svc thick": {
+      "noise_free": [
+       0.003,
+       -0.01
+      ],
+      "picture": [
+       -0.001,
+       -0.011
+      ],
+      "peak": 0.703
+     },
+     "all svc thin": {
+      "noise_free": [
+       0.01,
+       0.011
+      ],
+      "picture": [
+       0.008,
+       0.009
+      ],
+      "peak": 0.514
+     },
+     "all inner large": {
+      "noise_free": [
+       -0.004,
+       -0.003
+      ],
+      "picture": [
+       -0.011,
+       -0.019
+      ],
+      "peak": 0.452
+     },
+     "all dvc thin": {
+      "noise_free": [
+       0.045,
+       0.012
+      ],
+      "picture": [
+       0.047,
+       0.006
+      ],
+      "peak": 0.164
+     }
+    }
+   }
+  },
+  {
+   "name": "T2 'loss' beside a form of forms.WEIGHTS is the renderer's own 'loss' (pixels that differ per slab; labels that differ)",
+   "ok": true,
+   "detail": {
+    "pixels": {
+     "superficial": 0,
+     "deep": 0,
+     "all": 0
+    },
+    "labels": [],
+    "forms_of_the_scene": [
+     "all",
+     "loss",
+     "half"
+    ],
+    "median_grey_superficial": {
+     "loss": 37.0,
+     "half": 31.0
+    }
+   }
+  }
+ ],
+ "failures": 0
+}

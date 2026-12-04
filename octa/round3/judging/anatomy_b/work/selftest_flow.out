@@ -1,0 +1,2 @@
+flow test: inflow 0.6000 uL/min of 0.6; capillaries share it 4.000 : 1; venous root 21.115 mmHg (expected 21.115); arterial root 2499.46 mmHg (expected 2499.46); red cells in the short capillary 461.1 mm/s
+ok

@@ -1,0 +1,170 @@
+--- test_skeleton_length
+PASS  skeleton length of a straight bar 200 px long at 0 deg: measured 198, built in 200 (tolerance 17) px
+PASS  skeleton length of a straight bar 200 px long at 20 deg: measured 216.2, built in 200 (tolerance 17) px
+PASS  skeleton length of a straight bar 200 px long at 45 deg: measured 200.8, built in 200 (tolerance 17) px
+PASS  skeleton length of a straight bar 200 px long at 70 deg: measured 216.6, built in 200 (tolerance 17) px
+PASS  skeleton length of a circle of radius 80 px: measured 528.2, built in 502.7 (tolerance 40.2) px
+--- test_paths
+PASS  pieces of a skeleton with one junction: measured 3, built in 3 (tolerance 0) 
+PASS  largest step between consecutive pixels of a traced piece: measured 1, built in 1 (tolerance 0) px
+--- test_plateau_and_wide
+PASS  plateau V of wide vessels (built 200, capillaries at 110, gamma noise CV 0.10): measured 199.1, built in 200 (tolerance 6) grey
+PASS  10 to 90 % edge width of wide vessels (edge SD 6 um, with the stated interpolation blur): measured 19.19, built in 18.52 (tolerance 2.5) um
+PASS  plateau from the mean profiles: measured 200.4, built in 200 (tolerance 6) grey
+PASS  width at half height of the narrowest wide pieces (55 um vessel): measured 52.26, built in 55 (tolerance 4) um
+PASS  grain along wide vessels: CV (gamma noise 0.10 on a plateau of 200 over background 30, plus normal noise 4): measured 0.07952, built in 0.08732 (tolerance 0.02) 
+PASS  grain along wide vessels: autocorrelation at 1 px (white noise): measured -0.1055, built in 0 (tolerance 0.15) 
+PASS  10 to 90 % edge width, edge SD 3 um, no noise: measured 13.35, built in 12.88 (tolerance 2) um
+PASS  10 to 90 % edge width, edge SD 10 um, no noise: measured 25.94, built in 27.63 (tolerance 2) um
+PASS  grain along wide vessels: autocorrelation at 1 px, noise smoothed with SD 1.5 px (expectation: same estimator on straight runs): measured 0.7396, built in 0.8089 (tolerance 0.12) 
+PASS  grain along wide vessels: CV, multiplicative 0.08 smoothed (expectation: same estimator on straight runs): measured 0.06489, built in 0.05656 (tolerance 0.015) 
+PASS  series: CV of a long AR(1) series (SD 7 on 100): measured 0.07057, built in 0.07 (tolerance 0.004) 
+PASS  series: autocorrelation at 1 sample (0.6): measured 0.6012, built in 0.6 (tolerance 0.02) 
+PASS  series: autocorrelation at 2 samples (0.36): measured 0.3632, built in 0.36 (tolerance 0.03) 
+      (known bias of pieces of 24 samples for that series: CV 0.057 for 0.070, r1 0.41 for 0.60)
+--- test_mask_zone_density
+PASS  zone centre, row: measured 160, built in 158.1 (tolerance 6) px
+PASS  zone centre, column: measured 142, built in 142.9 (tolerance 6) px
+PASS  inscribed radius of the zone (hole of 260 um for centre lines): measured 266.7, built in 260 (tolerance 25) um
+PASS  zone background mean / V (built 30 / 200): measured 0.1503, built in 0.15 (tolerance 0.01) 
+PASS  zone share of black pixels: measured 0, built in 0 (tolerance 0) 
+PASS  area density of stripes 4 px wide every 10 px (after the rule's smoothing): measured 0.4, built in 0.4 (tolerance 0.005) 
+PASS  skeleton length per area of lines every 10 px: measured 10.08, built in 10.13 (tolerance 0.405) mm/mm2
+PASS  mean distance of background pixels to the nearest vessel (gaps between stripes): measured 20.23, built in 19.74 (tolerance 1) um
+PASS  zone area of a round hole of 28 px radius in a mesh with 6 px cells: measured 0.2439, built in 0.2399 (tolerance 0.0288) mm2
+PASS  zone area behind a ring with a gap of 49 um (must stay the disc inside the ring): measured 0.2495, built in 0.2486 (tolerance 0.0298) mm2
+--- test_thin_vessels
+PASS  ridge brightness / V, lines of peak 110 on 30, FWHM 22 um (true 0.550; pixels up to 0.5 px beside the line): measured 0.5311, built in 0.532 (tolerance 0.03) 
+PASS  ridge width at half height, FWHM 22 um (with the stated interpolation blur): measured 23.45, built in 23.96 (tolerance 2.5) um
+PASS  width between steepest points, FWHM 22 um (Gaussian: 2 SD, with blur): measured 20.72, built in 20.35 (tolerance 4) um
+PASS  ridge brightness / V, lines of peak 140 on 30, FWHM 30 um (true 0.700; pixels up to 0.5 px beside the line): measured 0.6842, built in 0.6864 (tolerance 0.03) 
+PASS  ridge width at half height, FWHM 30 um (with the stated interpolation blur): measured 29.98, built in 31.46 (tolerance 2.5) um
+PASS  width between steepest points, FWHM 30 um (Gaussian: 2 SD, with blur): measured 26.96, built in 26.72 (tolerance 4) um
+PASS  ridge brightness / V, lines of peak 90 on 30, FWHM 16 um (true 0.450; pixels up to 0.5 px beside the line): measured 0.4244, built in 0.4254 (tolerance 0.03) 
+PASS  ridge width at half height, FWHM 16 um (with the stated interpolation blur): measured 18.31, built in 18.6 (tolerance 2.5) um
+PASS  width between steepest points, FWHM 16 um (Gaussian: 2 SD, with blur): measured 16.32, built in 15.8 (tolerance 4) um
+PASS  ridge contrast (peak - gap) / peak: lines of 110 on 30 every 70 um, FWHM 22 um: measured 0.7092, built in 0.7089 (tolerance 0.07) 
+PASS  ridge length per area of lines every 70 um (1000 / spacing; a skeleton is up to 8 % long): measured 12.57, built in 14.29 (tolerance 2.14) mm/mm2
+PASS  ridge contrast (peak - gap) / peak: lines of 110 on 30 every 40 um, FWHM 22 um: measured 0.5548, built in 0.5849 (tolerance 0.07) 
+PASS  ridge length per area of lines every 40 um (1000 / spacing; a skeleton is up to 8 % long): measured 22.03, built in 25 (tolerance 3.75) mm/mm2
+PASS  ridge contrast (peak - gap) / peak: lines of 70 on 30 every 40 um, FWHM 22 um: measured 0.4344, built in 0.4534 (tolerance 0.07) 
+      (dim lines, contrast 0.13 V: ridge length found 19.3 of 25.0 mm/mm2: the rule's limit)
+FAIL  Mo's rule on a line one pixel wide in a bicubic enlargement (peak and trough of the kernel: 10/9 pixel): measured 1, built in 1.111 (tolerance 0.08) px
+PASS  Mo's rule on lines of FWHM 30 um (Gaussian: 2 SD = 25.5 um; the enlargement does not blur): measured 25.79, built in 25.48 (tolerance 2.5) um
+PASS  Mo's rule on lines of FWHM 45 um (Gaussian: 2 SD = 38.2 um; the enlargement does not blur): measured 37.21, built in 38.22 (tolerance 2.5) um
+PASS  beading: CV along ridges, gamma noise CV 0.15 on (110 - 30) over 30: measured 0.1084, built in 0.1091 (tolerance 0.035) 
+PASS  beading: autocorrelation at 1 px, white noise: measured -0.07863, built in 0 (tolerance 0.2) 
+PASS  beading: CV along ridges under a 30 % modulation (upper bound 0.3 / sqrt 2 x 80 / 110; lines at all angles to the wave): measured 0.1462, built in 0.07714 (tolerance 0.0771) 
+PASS  beading: autocorrelation at 1 px under a slow modulation (positive): measured 1, built in 1 (tolerance 0) 
+--- test_texture
+PASS  autocorrelation along rows at 1 px, AR(1) with 0.6: measured 0.6013, built in 0.6 (tolerance 0.03) 
+PASS  autocorrelation along rows at 2 px: measured 0.363, built in 0.36 (tolerance 0.03) 
+PASS  autocorrelation along columns at 1 px: measured 0.002486, built in 0 (tolerance 0.03) 
+PASS  the same inside a disc of 14 px radius (as in a zone): measured 0.6221, built in 0.6 (tolerance 0.12) 
+PASS  autocorrelation at 1 px of white noise smoothed with SD 0.8 px (exp(-1 / (4 x 0.64))): measured 0.672, built in 0.6766 (tolerance 0.03) 
+PASS  share of the power of a 17 cycles/mm wave in the ring 15 to 20: measured 1, built in 1 (tolerance 0.03) 
+PASS  spectral centroid of that wave: measured 17, built in 17 (tolerance 0.5) cycles/mm
+PASS  white noise: power at high frequency across rows over along rows: measured 1.02, built in 1 (tolerance 0.1) 
+PASS  white noise SD 10 plus an offset per row of SD 6: that ratio ((12.5 + 18) / 12.5): measured 2.539, built in 2.44 (tolerance 0.45) 
+PASS  share of variance in whole rows: pixel noise SD 10, row offsets SD 6 (running median of 9 takes a little off): measured 0.2428, built in 0.2647 (tolerance 0.07) 
+PASS  share of variance in whole columns of the same picture: measured 0.002547, built in 0.002451 (tolerance 0.004) 
+--- test_slabs
+PASS  copy of wide superficial vessels in the deep slab, built +0.4 of (plateau - background): measured 0.4474, built in 0.448 (tolerance 0.02) 
+PASS  copy of wide superficial vessels in the deep slab, built +0.0 of (plateau - background): measured -0.0435, built in -0.04359 (tolerance 0.02) 
+PASS  copy of wide superficial vessels in the deep slab, built -0.2 of (plateau - background): measured -0.2893, built in -0.2894 (tolerance 0.02) 
+PASS  correlation of two slabs with independent patterns: measured 0.01148, built in 0 (tolerance 0.06) 
+PASS  correlation of a slab with a scaled copy of itself: measured 1, built in 1 (tolerance 1e-06) 
+--- test_lines
+PASS  line events in a picture without lines (rows): measured 0, built in 0 (tolerance 0) 
+PASS  line events in a picture without lines (columns): measured 0, built in 0 (tolerance 0) 
+PASS  bright line events found of 3 planted (one of them two rows wide), share 0.2: measured 3, built in 3 (tolerance 0) 
+PASS  they are found where they were planted: measured 1, built in 1 (tolerance 0) 
+PASS  no event along columns in that picture: measured 0, built in 0 (tolerance 0) 
+PASS  breaks found of 2 planted (4 and 3 px): measured 2, built in 2 (tolerance 0) 
+PASS  dark line found of 1 planted: measured 1, built in 1 (tolerance 0) 
+73 of 74 checks pass
+--- test_skeleton_length
+PASS  skeleton length of a straight bar 200 px long at 0 deg: measured 198, built in 200 (tolerance 17) px
+PASS  skeleton length of a straight bar 200 px long at 20 deg: measured 216.2, built in 200 (tolerance 17) px
+PASS  skeleton length of a straight bar 200 px long at 45 deg: measured 200.8, built in 200 (tolerance 17) px
+PASS  skeleton length of a straight bar 200 px long at 70 deg: measured 216.6, built in 200 (tolerance 17) px
+PASS  skeleton length of a circle of radius 80 px: measured 528.2, built in 502.7 (tolerance 40.2) px
+--- test_paths
+PASS  pieces of a skeleton with one junction: measured 3, built in 3 (tolerance 0) 
+PASS  largest step between consecutive pixels of a traced piece: measured 1, built in 1 (tolerance 0) px
+--- test_plateau_and_wide
+PASS  plateau V of wide vessels (built 200, capillaries at 110, gamma noise CV 0.10): measured 199.1, built in 200 (tolerance 6) grey
+PASS  10 to 90 % edge width of wide vessels (edge SD 6 um, with the stated interpolation blur): measured 19.19, built in 18.52 (tolerance 2.5) um
+PASS  plateau from the mean profiles: measured 200.4, built in 200 (tolerance 6) grey
+PASS  width at half height of the narrowest wide pieces (55 um vessel): measured 52.26, built in 55 (tolerance 4) um
+PASS  grain along wide vessels: CV (gamma noise 0.10 on a plateau of 200 over background 30, plus normal noise 4): measured 0.07952, built in 0.08732 (tolerance 0.02) 
+PASS  grain along wide vessels: autocorrelation at 1 px (white noise): measured -0.1055, built in 0 (tolerance 0.15) 
+PASS  10 to 90 % edge width, edge SD 3 um, no noise: measured 13.35, built in 12.88 (tolerance 2) um
+PASS  10 to 90 % edge width, edge SD 10 um, no noise: measured 25.94, built in 27.63 (tolerance 2) um
+PASS  grain along wide vessels: autocorrelation at 1 px, noise smoothed with SD 1.5 px (expectation: same estimator on straight runs): measured 0.7396, built in 0.8089 (tolerance 0.12) 
+PASS  grain along wide vessels: CV, multiplicative 0.08 smoothed (expectation: same estimator on straight runs): measured 0.06489, built in 0.05656 (tolerance 0.015) 
+PASS  series: CV of a long AR(1) series (SD 7 on 100): measured 0.07057, built in 0.07 (tolerance 0.004) 
+PASS  series: autocorrelation at 1 sample (0.6): measured 0.6012, built in 0.6 (tolerance 0.02) 
+PASS  series: autocorrelation at 2 samples (0.36): measured 0.3632, built in 0.36 (tolerance 0.03) 
+      (known bias of pieces of 24 samples for that series: CV 0.057 for 0.070, r1 0.41 for 0.60)
+--- test_mask_zone_density
+PASS  zone centre, row: measured 160, built in 158.1 (tolerance 6) px
+PASS  zone centre, column: measured 142, built in 142.9 (tolerance 6) px
+PASS  inscribed radius of the zone (hole of 260 um for centre lines): measured 266.7, built in 260 (tolerance 25) um
+PASS  zone background mean / V (built 30 / 200): measured 0.1503, built in 0.15 (tolerance 0.01) 
+PASS  zone share of black pixels: measured 0, built in 0 (tolerance 0) 
+PASS  area density of stripes 4 px wide every 10 px (after the rule's smoothing): measured 0.4, built in 0.4 (tolerance 0.005) 
+PASS  skeleton length per area of lines every 10 px: measured 10.08, built in 10.13 (tolerance 0.405) mm/mm2
+PASS  mean distance of background pixels to the nearest vessel (gaps between stripes): measured 20.23, built in 19.74 (tolerance 1) um
+PASS  zone area of a round hole of 28 px radius in a mesh with 6 px cells: measured 0.2439, built in 0.2399 (tolerance 0.0288) mm2
+PASS  zone area behind a ring with a gap of 49 um (must stay the disc inside the ring): measured 0.2495, built in 0.2486 (tolerance 0.0298) mm2
+--- test_thin_vessels
+PASS  ridge brightness / V, lines of peak 110 on 30, FWHM 22 um (true 0.550; pixels up to 0.5 px beside the line): measured 0.5311, built in 0.532 (tolerance 0.03) 
+PASS  ridge width at half height, FWHM 22 um (with the stated interpolation blur): measured 23.45, built in 23.96 (tolerance 2.5) um
+PASS  width between steepest points, FWHM 22 um (Gaussian: 2 SD, with blur): measured 20.72, built in 20.35 (tolerance 4) um
+PASS  ridge brightness / V, lines of peak 140 on 30, FWHM 30 um (true 0.700; pixels up to 0.5 px beside the line): measured 0.6842, built in 0.6864 (tolerance 0.03) 
+PASS  ridge width at half height, FWHM 30 um (with the stated interpolation blur): measured 29.98, built in 31.46 (tolerance 2.5) um
+PASS  width between steepest points, FWHM 30 um (Gaussian: 2 SD, with blur): measured 26.96, built in 26.72 (tolerance 4) um
+PASS  ridge brightness / V, lines of peak 90 on 30, FWHM 16 um (true 0.450; pixels up to 0.5 px beside the line): measured 0.4244, built in 0.4254 (tolerance 0.03) 
+PASS  ridge width at half height, FWHM 16 um (with the stated interpolation blur): measured 18.31, built in 18.6 (tolerance 2.5) um
+PASS  width between steepest points, FWHM 16 um (Gaussian: 2 SD, with blur): measured 16.32, built in 15.8 (tolerance 4) um
+PASS  ridge contrast (peak - gap) / peak: lines of 110 on 30 every 70 um, FWHM 22 um: measured 0.7092, built in 0.7089 (tolerance 0.07) 
+PASS  ridge length per area of lines every 70 um (1000 / spacing; a skeleton is up to 8 % long): measured 12.57, built in 14.29 (tolerance 2.14) mm/mm2
+PASS  ridge contrast (peak - gap) / peak: lines of 110 on 30 every 40 um, FWHM 22 um: measured 0.5548, built in 0.5849 (tolerance 0.07) 
+PASS  ridge length per area of lines every 40 um (1000 / spacing; a skeleton is up to 8 % long): measured 22.03, built in 25 (tolerance 3.75) mm/mm2
+PASS  ridge contrast (peak - gap) / peak: lines of 70 on 30 every 40 um, FWHM 22 um: measured 0.4344, built in 0.4534 (tolerance 0.07) 
+      (dim lines, contrast 0.13 V: ridge length found 19.3 of 25.0 mm/mm2: the rule's limit)
+PASS  Mo's rule on a line one pixel wide in a bicubic enlargement (peak and trough of the kernel: 10/9 pixel): measured 1.111, built in 1.111 (tolerance 0.08) px
+PASS  Mo's rule on lines of FWHM 30 um (Gaussian: 2 SD = 25.5 um; the enlargement does not blur): measured 25.79, built in 25.48 (tolerance 2.5) um
+PASS  Mo's rule on lines of FWHM 45 um (Gaussian: 2 SD = 38.2 um; the enlargement does not blur): measured 37.21, built in 38.22 (tolerance 2.5) um
+PASS  beading: CV along ridges, gamma noise CV 0.15 on (110 - 30) over 30: measured 0.1084, built in 0.1091 (tolerance 0.035) 
+PASS  beading: autocorrelation at 1 px, white noise: measured -0.07863, built in 0 (tolerance 0.2) 
+PASS  beading: CV along ridges under a 30 % modulation (upper bound 0.3 / sqrt 2 x 80 / 110; lines at all angles to the wave): measured 0.1462, built in 0.07714 (tolerance 0.0771) 
+PASS  beading: autocorrelation at 1 px under a slow modulation (positive): measured 1, built in 1 (tolerance 0) 
+--- test_texture
+PASS  autocorrelation along rows at 1 px, AR(1) with 0.6: measured 0.6013, built in 0.6 (tolerance 0.03) 
+PASS  autocorrelation along rows at 2 px: measured 0.363, built in 0.36 (tolerance 0.03) 
+PASS  autocorrelation along columns at 1 px: measured 0.002486, built in 0 (tolerance 0.03) 
+PASS  the same inside a disc of 14 px radius (as in a zone): measured 0.6221, built in 0.6 (tolerance 0.12) 
+PASS  autocorrelation at 1 px of white noise smoothed with SD 0.8 px (exp(-1 / (4 x 0.64))): measured 0.672, built in 0.6766 (tolerance 0.03) 
+PASS  share of the power of a 17 cycles/mm wave in the ring 15 to 20: measured 1, built in 1 (tolerance 0.03) 
+PASS  spectral centroid of that wave: measured 17, built in 17 (tolerance 0.5) cycles/mm
+PASS  white noise: power at high frequency across rows over along rows: measured 1.02, built in 1 (tolerance 0.1) 
+PASS  white noise SD 10 plus an offset per row of SD 6: that ratio ((12.5 + 18) / 12.5): measured 2.539, built in 2.44 (tolerance 0.45) 
+PASS  share of variance in whole rows: pixel noise SD 10, row offsets SD 6 (running median of 9 takes a little off): measured 0.2428, built in 0.2647 (tolerance 0.07) 
+PASS  share of variance in whole columns of the same picture: measured 0.002547, built in 0.002451 (tolerance 0.004) 
+--- test_slabs
+PASS  copy of wide superficial vessels in the deep slab, built +0.4 of (plateau - background): measured 0.4474, built in 0.448 (tolerance 0.02) 
+PASS  copy of wide superficial vessels in the deep slab, built +0.0 of (plateau - background): measured -0.0435, built in -0.04359 (tolerance 0.02) 
+PASS  copy of wide superficial vessels in the deep slab, built -0.2 of (plateau - background): measured -0.2893, built in -0.2894 (tolerance 0.02) 
+PASS  correlation of two slabs with independent patterns: measured 0.01148, built in 0 (tolerance 0.06) 
+PASS  correlation of a slab with a scaled copy of itself: measured 1, built in 1 (tolerance 1e-06) 
+--- test_lines
+PASS  line events in a picture without lines (rows): measured 0, built in 0 (tolerance 0) 
+PASS  line events in a picture without lines (columns): measured 0, built in 0 (tolerance 0) 
+PASS  bright line events found of 3 planted (one of them two rows wide), share 0.2: measured 3, built in 3 (tolerance 0) 
+PASS  they are found where they were planted: measured 1, built in 1 (tolerance 0) 
+PASS  no event along columns in that picture: measured 0, built in 0 (tolerance 0) 
+PASS  breaks found of 2 planted (4 and 3 px): measured 2, built in 2 (tolerance 0) 
+PASS  dark line found of 1 planted: measured 1, built in 1 (tolerance 0) 
+74 of 74 checks pass

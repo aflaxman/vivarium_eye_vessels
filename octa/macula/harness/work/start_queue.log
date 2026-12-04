@@ -1,0 +1,65 @@
+16:46:36 queue: sprouts 6001 as delivered
+16:46:37 sprouts_6001: eye 6001, 155542 pieces (10966 drawn), field 3 mm about (0.0, 0.0)
+16:46:37 pictures of angiovue_3mm: forms VL, VLB, seeds (1, 2)
+16:47:18    angiovue_3mm VL seed 1: acquired in 11 s, measured in 2 s
+16:47:33    angiovue_3mm VL seed 2: acquired in 12 s, measured in 3 s
+16:47:58    angiovue_3mm VLB seed 1: acquired in 23 s, measured in 2 s
+16:48:27    angiovue_3mm VLB seed 2: acquired in 26 s, measured in 3 s
+16:48:27 pictures of triton_3mm: forms VL, VLB, seeds (1, 2)
+16:49:07    triton_3mm VL seed 1: acquired in 8 s, measured in 2 s
+16:49:16    triton_3mm VL seed 2: acquired in 6 s, measured in 2 s
+16:49:36    triton_3mm VLB seed 1: acquired in 17 s, measured in 3 s
+16:49:57    triton_3mm VLB seed 2: acquired in 18 s, measured in 3 s
+16:49:58 network: 1 s
+16:50:03 flow: 5 s
+16:50:03 rules: two fields by the builder
+16:50:17    built 3 mm about (0, 0) in 14 s
+16:50:33    built 4 mm about (0.5, 0) in 16 s
+16:50:46    built 3 mm about (0.137, -0.291) in 13 s
+16:50:50 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/harness/out/sprouts_6001.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/harness/out/sprouts_6001.md (253 s, peak 1478 MB)
+16:50:50 queue: sprouts 6001, the probe
+16:50:51 sprouts_6001__probe: eye 6001, 155542 pieces (10966 drawn), field 3 mm about (0.0, 0.0)
+16:50:51 pictures of angiovue_3mm: forms VL, VLB, seeds (1, 2), probe no_nfl+drawnlt15
+16:51:34    angiovue_3mm VL seed 1: acquired in 13 s, measured in 2 s
+16:51:46    angiovue_3mm VL seed 2: acquired in 10 s, measured in 2 s
+16:52:08    angiovue_3mm VLB seed 1: acquired in 20 s, measured in 2 s
+16:52:36    angiovue_3mm VLB seed 2: acquired in 25 s, measured in 3 s
+16:52:36 pictures of triton_3mm: forms VL, VLB, seeds (1, 2), probe no_nfl+drawnlt15
+16:53:15    triton_3mm VL seed 1: acquired in 6 s, measured in 2 s
+16:53:23    triton_3mm VL seed 2: acquired in 6 s, measured in 2 s
+16:53:39    triton_3mm VLB seed 1: acquired in 15 s, measured in 2 s
+16:54:00    triton_3mm VLB seed 2: acquired in 17 s, measured in 3 s
+16:54:00 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/harness/out/sprouts_6001__probe.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/harness/out/sprouts_6001__probe.md (190 s, peak 1479 MB)
+16:54:01 queue: the bed generator, eye 6001
+16:54:02 bed_generator_6001: eye 6001, 155155 pieces (10966 drawn), field 3 mm about (0.0, 0.0)
+16:54:02 pictures of angiovue_3mm: forms VL, VLB, seeds (1, 2)
+16:54:49    angiovue_3mm VL seed 1: acquired in 12 s, measured in 2 s
+16:55:02    angiovue_3mm VL seed 2: acquired in 11 s, measured in 2 s
+16:55:31    angiovue_3mm VLB seed 1: acquired in 25 s, measured in 4 s
+16:56:08    angiovue_3mm VLB seed 2: acquired in 33 s, measured in 4 s
+16:56:08 pictures of triton_3mm: forms VL, VLB, seeds (1, 2)
+16:56:52    triton_3mm VL seed 1: acquired in 7 s, measured in 2 s
+16:57:00    triton_3mm VL seed 2: acquired in 6 s, measured in 2 s
+16:57:20    triton_3mm VLB seed 1: acquired in 17 s, measured in 2 s
+16:57:39    triton_3mm VLB seed 2: acquired in 16 s, measured in 2 s
+16:57:40 network: 1 s
+16:57:45 flow: 5 s
+16:57:45 rules: two fields by the builder
+16:57:58    built 3 mm about (0, 0) in 13 s
+16:58:18    built 4 mm about (0.5, 0) in 20 s
+16:58:36    built 3 mm about (0.137, -0.291) in 18 s
+16:58:40 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/harness/out/bed_generator_6001.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/harness/out/bed_generator_6001.md (279 s, peak 1463 MB)
+16:58:41 queue: the bed generator, eye 6001, the probe
+16:58:42 bed_generator_6001__probe: eye 6001, 155155 pieces (10966 drawn), field 3 mm about (0.0, 0.0)
+16:58:42 pictures of angiovue_3mm: forms VL, VLB, seeds (1, 2), probe no_nfl+drawnlt15
+16:59:27    angiovue_3mm VL seed 1: acquired in 12 s, measured in 2 s
+16:59:40    angiovue_3mm VL seed 2: acquired in 11 s, measured in 2 s
+17:00:01    angiovue_3mm VLB seed 1: acquired in 19 s, measured in 2 s
+17:00:22    angiovue_3mm VLB seed 2: acquired in 19 s, measured in 2 s
+17:00:22 pictures of triton_3mm: forms VL, VLB, seeds (1, 2), probe no_nfl+drawnlt15
+17:01:00    triton_3mm VL seed 1: acquired in 6 s, measured in 2 s
+17:01:08    triton_3mm VL seed 2: acquired in 6 s, measured in 3 s
+17:01:27    triton_3mm VLB seed 1: acquired in 17 s, measured in 2 s
+17:01:44    triton_3mm VLB seed 2: acquired in 16 s, measured in 2 s
+17:01:44 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/harness/out/bed_generator_6001__probe.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/harness/out/bed_generator_6001__probe.md (183 s, peak 1476 MB)
+17:01:45 queue: done

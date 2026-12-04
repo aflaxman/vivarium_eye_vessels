@@ -1,0 +1,450 @@
+[
+ {
+  "tile": "tile_001.png",
+  "p_real": 5,
+  "anatomy": 2,
+  "instrument": 4,
+  "why": "Beaded smooth vessels closing into arcades, almost no capillary bed, zone only a smudge"
+ },
+ {
+  "tile": "tile_002.png",
+  "p_real": 96,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Granular fans, dark shadow band of a large vessel, saturated uneven motion line"
+ },
+ {
+  "tile": "tile_003.png",
+  "p_real": 8,
+  "anatomy": 3,
+  "instrument": 5,
+  "why": "Smooth tubes in a sunburst with free ends, sparse cobweb, no ring round the zone, uniform hairline"
+ },
+ {
+  "tile": "tile_004.png",
+  "p_real": 82,
+  "anatomy": 8,
+  "instrument": 7,
+  "why": "Thick worm-like pieces of uneven width, large ragged zone, one saturated spot"
+ },
+ {
+  "tile": "tile_005.png",
+  "p_real": 6,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Even fine net edge to edge, no lobules or fans, zone only a round dim patch"
+ },
+ {
+  "tile": "tile_006.png",
+  "p_real": 94,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Granular strings fanning from bright centres, soft zone that grades in"
+ },
+ {
+  "tile": "tile_007.png",
+  "p_real": 92,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Dense wiggly bed joined to the vessels, small zone inside concentric arcs, sharpening rims"
+ },
+ {
+  "tile": "tile_008.png",
+  "p_real": 96,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Granular lobules, two motion lines of uneven brightness, soft zone"
+ },
+ {
+  "tile": "tile_009.png",
+  "p_real": 86,
+  "anatomy": 8,
+  "instrument": 8,
+  "why": "Wiggly capillaries in curved parallel bundles, notched zone, faint shadow of a vessel"
+ },
+ {
+  "tile": "tile_010.png",
+  "p_real": 83,
+  "anatomy": 8,
+  "instrument": 7,
+  "why": "Worm pieces fanning above a large ragged zone, soft irregular mottle"
+ },
+ {
+  "tile": "tile_011.png",
+  "p_real": 92,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Large zone with complete ring of loops, flat grey plateau of a processed export, dense natural bed"
+ },
+ {
+  "tile": "tile_012.png",
+  "p_real": 92,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Ring vessel round a small zone, concentric capillary arcs, vessels taper naturally"
+ },
+ {
+  "tile": "tile_013.png",
+  "p_real": 68,
+  "anatomy": 6,
+  "instrument": 6,
+  "why": "Very dim and mottled, very large zone, worms barely defined: reads as a poor scan, not a drawing"
+ },
+ {
+  "tile": "tile_014.png",
+  "p_real": 6,
+  "anatomy": 2,
+  "instrument": 4,
+  "why": "Beaded tubes, faint cobweb instead of a bed, vessels pass the centre, no bordered zone"
+ },
+ {
+  "tile": "tile_015.png",
+  "p_real": 95,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Grainy bed fills every gap, vessels of many calibers taper to a small off-centre zone"
+ },
+ {
+  "tile": "tile_016.png",
+  "p_real": 8,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Net in islands with star nodes, wide empty areas, crosshatch weave, zone a dim patch"
+ },
+ {
+  "tile": "tile_017.png",
+  "p_real": 90,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Large irregular zone with a capillary spur and a bright dot, natural loops, dense bed"
+ },
+ {
+  "tile": "tile_018.png",
+  "p_real": 95,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Grainy dense bed, long tapering radial vessels, ragged ring round the zone"
+ },
+ {
+  "tile": "tile_019.png",
+  "p_real": 8,
+  "anatomy": 3,
+  "instrument": 5,
+  "why": "Smooth tubes, cobweb that thins toward the middle, no terminal ring, uniform hairline"
+ },
+ {
+  "tile": "tile_020.png",
+  "p_real": 95,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Grainy bed, tapering vessels from all sides, faint dark band at the level of the zone"
+ },
+ {
+  "tile": "tile_021.png",
+  "p_real": 4,
+  "anatomy": 2,
+  "instrument": 4,
+  "why": "Thick smooth trunks, many small vessels crossing without joining, haze for a bed, no zone"
+ },
+ {
+  "tile": "tile_022.png",
+  "p_real": 6,
+  "anatomy": 2,
+  "instrument": 4,
+  "why": "Fine honeycomb between smooth tubes, no ring round the zone, uniform hairline"
+ },
+ {
+  "tile": "tile_023.png",
+  "p_real": 10,
+  "anatomy": 4,
+  "instrument": 4,
+  "why": "Smooth closed loops with very bright clumps, dotted disc in the zone, light-grey ribbons"
+ },
+ {
+  "tile": "tile_024.png",
+  "p_real": 82,
+  "anatomy": 8,
+  "instrument": 7,
+  "why": "Short worm pieces with local direction, large flat zone with ragged border"
+ },
+ {
+  "tile": "tile_025.png",
+  "p_real": 96,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Wide ragged-edged vessel at the top, saturated uneven motion line, diamond-shaped zone"
+ },
+ {
+  "tile": "tile_026.png",
+  "p_real": 3,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Honeycomb of equal cells edge to edge, smooth even tubes, fuzzy round zone with dot grid"
+ },
+ {
+  "tile": "tile_027.png",
+  "p_real": 8,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Asterisk nodes with straight spokes, round zone with dotted disc, uniform hairline"
+ },
+ {
+  "tile": "tile_028.png",
+  "p_real": 5,
+  "anatomy": 2,
+  "instrument": 4,
+  "why": "Beaded tubes at a regular pitch, hardly any capillaries, free-ending twigs, no zone border"
+ },
+ {
+  "tile": "tile_029.png",
+  "p_real": 15,
+  "anatomy": 5,
+  "instrument": 5,
+  "why": "Most even of its kind, yet smooth closed loops, dotted disc in the zone, grey ribbon, hairline"
+ },
+ {
+  "tile": "tile_030.png",
+  "p_real": 84,
+  "anatomy": 8,
+  "instrument": 7,
+  "why": "Worm pieces fanning from centres, large flat zone with ragged border"
+ },
+ {
+  "tile": "tile_031.png",
+  "p_real": 93,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Dense wiggly bed, loops with curled ends round the zone, capillary-free margin along the arteriole"
+ },
+ {
+  "tile": "tile_032.png",
+  "p_real": 93,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Dense bed with capillaries reaching into the zone as fingers, natural taper, sharpening rims"
+ },
+ {
+  "tile": "tile_033.png",
+  "p_real": 5,
+  "anatomy": 2,
+  "instrument": 4,
+  "why": "Beaded tubes, grey haze where the bed should be, zone not bordered"
+ },
+ {
+  "tile": "tile_034.png",
+  "p_real": 96,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Large clear zone with ragged terminal ring, grainy radial bed, many calibers"
+ },
+ {
+  "tile": "tile_035.png",
+  "p_real": 10,
+  "anatomy": 4,
+  "instrument": 4,
+  "why": "Thin even net with bright node dots, regular weave in the background, zone not marked"
+ },
+ {
+  "tile": "tile_036.png",
+  "p_real": 95,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Granular beaded strings in fans, large soft zone, brightness drifts across the field"
+ },
+ {
+  "tile": "tile_037.png",
+  "p_real": 3,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Thick smooth tubes on an even honeycomb, zone a fuzzy smudge without ring"
+ },
+ {
+  "tile": "tile_038.png",
+  "p_real": 6,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Many asterisk nodes, disc of grain inside a dark ring, hairline of constant grey"
+ },
+ {
+  "tile": "tile_039.png",
+  "p_real": 96,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Irregular zone with grain, capillaries run radially, ragged vessel edges, natural branching"
+ },
+ {
+  "tile": "tile_040.png",
+  "p_real": 8,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Net in islands with star nodes, wide empty areas, crosshatch, no zone"
+ },
+ {
+  "tile": "tile_041.png",
+  "p_real": 5,
+  "anatomy": 2,
+  "instrument": 4,
+  "why": "Even honeycomb edge to edge, small dark patch for a zone, horizontal banding"
+ },
+ {
+  "tile": "tile_042.png",
+  "p_real": 2,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Polygon net of equal cells, sharp-edged round hole with a grainy disc inside"
+ },
+ {
+  "tile": "tile_043.png",
+  "p_real": 95,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Granular fans, soft dark zone of individual shape, grain in every gap"
+ },
+ {
+  "tile": "tile_044.png",
+  "p_real": 3,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Honeycomb in islands between thick smooth tubes, zone not bordered, dark hairline"
+ },
+ {
+  "tile": "tile_045.png",
+  "p_real": 8,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Broken polygon net with bright blobs and short horizontal streaks, crosshatch weave"
+ },
+ {
+  "tile": "tile_046.png",
+  "p_real": 5,
+  "anatomy": 2,
+  "instrument": 4,
+  "why": "Beaded tubes, crosshatch haze instead of a bed, zone not bordered"
+ },
+ {
+  "tile": "tile_047.png",
+  "p_real": 7,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Radial beaded tubes with scraps of capillaries, zone a dark blob without ring"
+ },
+ {
+  "tile": "tile_048.png",
+  "p_real": 6,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Radial beaded tubes, hardly any bed, scan-line haze, zone a blob"
+ },
+ {
+  "tile": "tile_049.png",
+  "p_real": 95,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Clear vortex fans round a large soft zone, granular strings, grain in every gap"
+ },
+ {
+  "tile": "tile_050.png",
+  "p_real": 10,
+  "anatomy": 4,
+  "instrument": 4,
+  "why": "Thin smooth wiggly loops, regular weave between them, zone only a dimming"
+ },
+ {
+  "tile": "tile_051.png",
+  "p_real": 9,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Sparse broken net with node blobs, crosshatch, dark blotch for a zone"
+ },
+ {
+  "tile": "tile_052.png",
+  "p_real": 97,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Two saturated motion lines of uneven brightness, grainy bed, natural tree"
+ },
+ {
+  "tile": "tile_053.png",
+  "p_real": 8,
+  "anatomy": 3,
+  "instrument": 4,
+  "why": "Clumps of thick bright net, polygon zone with dotted disc, uniform hairline"
+ },
+ {
+  "tile": "tile_054.png",
+  "p_real": 82,
+  "anatomy": 8,
+  "instrument": 7,
+  "why": "Soft worm pieces of uneven width, large irregular zone a little lighter inside"
+ },
+ {
+  "tile": "tile_055.png",
+  "p_real": 92,
+  "anatomy": 9,
+  "instrument": 8,
+  "why": "Large zone with complete ring, crisp wiggly bed, flat grey plateau of a processed export"
+ },
+ {
+  "tile": "tile_056.png",
+  "p_real": 4,
+  "anatomy": 2,
+  "instrument": 4,
+  "why": "Radial beaded tubes and no capillary bed at all, round dark blob for a zone"
+ },
+ {
+  "tile": "tile_057.png",
+  "p_real": 12,
+  "anatomy": 4,
+  "instrument": 5,
+  "why": "Even smooth net, dotted disc in the zone, light-grey ribbons from the bottom, hairline"
+ },
+ {
+  "tile": "tile_058.png",
+  "p_real": 95,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Grainy bed, off-centre zone, wide vessel in a corner, fine streaks at the bottom"
+ },
+ {
+  "tile": "tile_059.png",
+  "p_real": 94,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Granular lobules, small soft zone, dark mark at the top edge"
+ },
+ {
+  "tile": "tile_060.png",
+  "p_real": 2,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Honeycomb edge to edge, sharp round hole with dotted disc, grey ribbons"
+ },
+ {
+  "tile": "tile_061.png",
+  "p_real": 95,
+  "anatomy": 9,
+  "instrument": 9,
+  "why": "Granular fans, soft zone, uneven grain"
+ },
+ {
+  "tile": "tile_062.png",
+  "p_real": 3,
+  "anatomy": 2,
+  "instrument": 3,
+  "why": "Very thick tubes over a fine honeycomb, zone a smudge without border"
+ },
+ {
+  "tile": "tile_063.png",
+  "p_real": 80,
+  "anatomy": 8,
+  "instrument": 7,
+  "why": "Dim worm pieces, large zone, irregular mottle rather than a weave"
+ },
+ {
+  "tile": "tile_064.png",
+  "p_real": 88,
+  "anatomy": 8,
+  "instrument": 7,
+  "why": "Sharp-bordered large zone, hazier and noisier bed, still natural loops and joins"
+ }
+]

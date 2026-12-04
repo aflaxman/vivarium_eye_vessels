@@ -1,0 +1,4 @@
+g1w_units_svc: of the line pixels off thick, 0.292 lie on the line before (the graders' lines: 0.324 on a centre line of their picture)
+g1w_units_svc: 96 pictures; share of the wandered line pixels that lie on the line before 0.627; lines 13.35 mm/mm2
+g1w_sprouts_svc: of the line pixels off thick, 0.291 lie on the line before (the graders' lines: 0.324 on a centre line of their picture)
+g1w_sprouts_svc: 96 pictures; share of the wandered line pixels that lie on the line before 0.577; lines 13.62 mm/mm2

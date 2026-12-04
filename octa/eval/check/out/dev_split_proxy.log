@@ -1,0 +1,12 @@
+kreitner       giarratano  unet : real training and validation part (n = 30): Dice 0.837 +- 0.033, clDice 0.869; test part (n = 25, stored): Dice 0.846 +- 0.011, clDice 0.879
+kreitner       giarratano  frnet: real training and validation part (n = 30): Dice 0.838 +- 0.032, clDice 0.869; test part (n = 25, stored): Dice 0.848 +- 0.010, clDice 0.880
+kreitner       octa500_3m  unet : real training and validation part (n = 150): Dice 0.788 +- 0.025, clDice 0.864; test part (n = 50, stored): Dice 0.785 +- 0.025, clDice 0.862
+kreitner       octa500_3m  frnet: real training and validation part (n = 150): Dice 0.798 +- 0.026, clDice 0.869; test part (n = 50, stored): Dice 0.795 +- 0.025, clDice 0.868
+kreitnerstroke octa500_3m  unet : real training and validation part (n = 150): Dice 0.831 +- 0.020, clDice 0.872; test part (n = 50, stored): Dice 0.830 +- 0.023, clDice 0.870
+kreitner       rose1_svc   unet : real training and validation part (n = 30): Dice 0.687 +- 0.025, clDice 0.615; test part (n = 9, stored): Dice 0.671 +- 0.030, clDice 0.589
+filter adaptive_threshold giarratano : training images 0.860 (parameters chosen on them); test part 0.840
+filter vesselness         giarratano : training images 0.866 (parameters chosen on them); test part 0.868
+filter adaptive_threshold rose1_svc  : training images 0.709 (parameters chosen on them); test part 0.703
+filter vesselness         rose1_svc  : training images 0.738 (parameters chosen on them); test part 0.723
+filter adaptive_threshold octa500_3m : training images 0.794 (parameters chosen on them); test part 0.800
+filter vesselness         octa500_3m : training images 0.790 (parameters chosen on them); test part 0.794

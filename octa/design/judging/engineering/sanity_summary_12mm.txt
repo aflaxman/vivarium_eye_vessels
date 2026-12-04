@@ -1,0 +1,208 @@
+## segments
+  mesh    3011_fovea12=1219888
+  units   3011_fovea12=1135959
+  growth  3011_fovea12=654416
+## bad_numbers
+  mesh    3011_fovea12=0
+  units   3011_fovea12=4254
+  growth  3011_fovea12=25
+## zero_len
+  mesh    3011_fovea12=0
+  units   3011_fovea12=0
+  growth  3011_fovea12=0
+## dup
+  mesh    3011_fovea12=0
+  units   3011_fovea12=0
+  growth  3011_fovea12=25
+## selfloop
+  mesh    3011_fovea12=0
+  units   3011_fovea12=0
+  growth  3011_fovea12=0
+## longest_piece_um
+  mesh    3011_fovea12=171
+  units   3011_fovea12=32.4
+  growth  3011_fovea12=242
+## lumen_min
+  mesh    3011_fovea12=4.2
+  units   3011_fovea12=4.43
+  growth  3011_fovea12=3.14
+## lumen_med
+  mesh    3011_fovea12=6.24
+  units   3011_fovea12=6.13
+  growth  3011_fovea12=5.79
+## lumen_max
+  mesh    3011_fovea12=14.7
+  units   3011_fovea12=18.3
+  growth  3011_fovea12=10.7
+## cap_mm_per_mm2
+  mesh    3011_fovea12=52
+  units   3011_fovea12=51.8
+  growth  3011_fovea12=56.3
+## by_bed
+  mesh    3011_fovea12=8.55/13.9/13.9/14.1/1.46
+  units   3011_fovea12=8.7/15.1/11.5/15.7/0.74
+  growth  3011_fovea12=11.7/17.5/11.9/15.2/0
+## art_len
+  mesh    3011_fovea12=5.75
+  units   3011_fovea12=7.16
+  growth  3011_fovea12=6.66
+## vein_len
+  mesh    3011_fovea12=6.44
+  units   3011_fovea12=6
+  growth  3011_fovea12=6.77
+## nontable_av_share
+  mesh    3011_fovea12=0.0981
+  units   3011_fovea12=0.11
+  growth  3011_fovea12=0.108
+## drawn_len_ratio_a
+  mesh    3011_fovea12=1
+  units   3011_fovea12=1.0004
+  growth  3011_fovea12=1
+## drawn_len_ratio_v
+  mesh    3011_fovea12=1
+  units   3011_fovea12=0.99974
+  growth  3011_fovea12=1
+## drawn_off_um
+  mesh    3011_fovea12=8.88e-13
+  units   3011_fovea12=24
+  growth  3011_fovea12=8.88e-13
+## drawn_other_radius
+  mesh    3011_fovea12=0
+  units   3011_fovea12=2
+  growth  3011_fovea12=0
+## cap_both
+  mesh    3011_fovea12=1
+  units   3011_fovea12=1
+  growth  3011_fovea12=0.999975
+## cap_one
+  mesh    3011_fovea12=0
+  units   3011_fovea12=0
+  growth  3011_fovea12=0
+## cap_none
+  mesh    3011_fovea12=0
+  units   3011_fovea12=0
+  growth  3011_fovea12=2.48e-05
+## seg_none
+  mesh    3011_fovea12=0
+  units   3011_fovea12=0
+  growth  3011_fovea12=14
+## seg_one
+  mesh    3011_fovea12=0
+  units   3011_fovea12=0
+  growth  3011_fovea12=0
+## blind_in_field
+  mesh    3011_fovea12=0
+  units   3011_fovea12=0
+  growth  3011_fovea12=0
+## blind_inside
+  mesh    3011_fovea12=0
+  units   3011_fovea12=0
+  growth  3011_fovea12=0
+## blind_any_inside
+  mesh    3011_fovea12=335
+  units   3011_fovea12=39
+  growth  3011_fovea12=359
+## zone_area
+  mesh    3011_fovea12=0.343
+  units   3011_fovea12=0.504
+  growth  3011_fovea12=0.341
+## zone_nodes_inside
+  mesh    3011_fovea12=235
+  units   3011_fovea12=152
+  growth  3011_fovea12=96
+## zone_deepest_um
+  mesh    3011_fovea12=42.7
+  units   3011_fovea12=27.9
+  growth  3011_fovea12=28.2
+## zone_by_kind
+  mesh    3011_fovea12={"1": 0, "2": 2, "3": 258}
+  units   3011_fovea12={"1": 0, "2": 2, "3": 203}
+  growth  3011_fovea12={"1": 2, "2": 0, "3": 122}
+## ring_gap_um
+  mesh    3011_fovea12={"median": -14, "largest": 36, "smallest": -43}
+  units   3011_fovea12={"median": -7, "largest": 3, "smallest": -28}
+  growth  3011_fovea12={"median": -6, "largest": 15, "smallest": -28}
+## engine_zone
+  mesh    3011_fovea12={"drawn": 5, "other_arteries_veins": 118, "capillary": 2639}
+  units   3011_fovea12={"drawn": 27, "other_arteries_veins": 134, "capillary": 2035}
+  growth  3011_fovea12={"drawn": 5, "other_arteries_veins": 91, "capillary": 2182}
+## above_ilm
+  mesh    3011_fovea12=0
+  units   3011_fovea12=7
+  growth  3011_fovea12=0
+## depth_max_um
+  mesh    3011_fovea12=307
+  units   3011_fovea12=376
+  growth  3011_fovea12=325
+## bed_depth_med
+  mesh    3011_fovea12=27.3/51.3/96.4/114/71.6
+  units   3011_fovea12=29.9/32.6/81.6/92.1/99.1
+  growth  3011_fovea12=28.8/43.7/86.2/104/-
+## crossings
+  mesh    3011_fovea12=639
+  units   3011_fovea12=639
+  growth  3011_fovea12=639
+## cross15
+  mesh    3011_fovea12=137
+  units   3011_fovea12=136
+  growth  3011_fovea12=137
+## a_on_top
+  mesh    3011_fovea12=0.808
+  units   3011_fovea12=0.706
+  growth  3011_fovea12=0.707
+## overlap
+  mesh    3011_fovea12=218
+  units   3011_fovea12=1
+  growth  3011_fovea12=60
+## overlap15
+  mesh    3011_fovea12=52
+  units   3011_fovea12=0
+  growth  3011_fovea12=15
+## min_gap_um
+  mesh    3011_fovea12=-91.2
+  units   3011_fovea12=-19
+  growth  3011_fovea12=-77.7
+## deepest_cross_um
+  mesh    3011_fovea12=362
+  units   3011_fovea12=337
+  growth  3011_fovea12=279
+## no_flow_share
+  mesh    3011_fovea12=1.15e-05
+  units   3011_fovea12=0
+  growth  3011_fovea12=2.62e-05
+## zero_flow_share
+  mesh    3011_fovea12=0.000374
+  units   3011_fovea12=0.00113
+  growth  3011_fovea12=0.000145
+## unbalanced
+  mesh    3011_fovea12=3300
+  units   3011_fovea12=184
+  growth  3011_fovea12=28
+## junctions
+  mesh    3011_fovea12=1002493
+  units   3011_fovea12=827194
+  growth  3011_fovea12=505408
+## imbalance_max
+  mesh    3011_fovea12=2
+  units   3011_fovea12=2
+  growth  3011_fovea12=2
+## rbc_speed
+  mesh    3011_fovea12=0.804
+  units   3011_fovea12=0.536
+  growth  3011_fovea12=0.552
+## rbc_cv
+  mesh    3011_fovea12=1.24
+  units   3011_fovea12=1.04
+  growth  3011_fovea12=1.08
+## flow_pl
+  mesh    3011_fovea12=13.5
+  units   3011_fovea12=9.73
+  growth  3011_fovea12=7.86
+## slow_share
+  mesh    3011_fovea12=0.0751
+  units   3011_fovea12=0.0425
+  growth  3011_fovea12=0.0912
+## pressure
+  mesh    3011_fovea12={"min": 17.0, "median": 41.3, "max": 382.9}
+  units   3011_fovea12={"min": 0.0, "median": 10.8, "max": 220.1}
+  growth  3011_fovea12={"min": 18.0, "median": 35.6, "max": 127.0}

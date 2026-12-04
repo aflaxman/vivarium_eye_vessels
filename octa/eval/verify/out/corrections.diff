@@ -1,0 +1,540 @@
+--- verify/out/code_as_found_tree/experiments.py	2026-12-03 06:28:59.274956857 +0000
++++ code/experiments.py	2026-12-03 06:27:48.399336649 +0000
+@@ -18,6 +18,12 @@
+ other part: its weights are loaded, shown to be the network of the first record (same threshold,
+ same score on the simulated validation images) and scored.
+ 
++A tag names ONE simulated set. A record of a run on a simulated set carries a fingerprint of the
++images and labels it was made from (simset.fingerprint), and simulated() refuses (SetMismatch) to
++return, to continue or to add to the records of a tag that were made from another set: another
++folder under a tag that is taken (a baseline's, say), or the same folder with images or labels that
++have changed.
++
+ Sizes of the runs (fixed after timing pilot runs; see protocol.md):
+   STEPS_FULL   steps of batch 4 for training on all real labels of a set
+   STEPS_SIM    steps for training on a simulated set
+@@ -26,6 +32,7 @@
+ """
+ from __future__ import annotations
+ 
++import json
+ import os
+ import sys
+ import time
+@@ -57,6 +64,10 @@
+ DEV_NOTE = "development part: the real training and validation parts, no test image"
+ 
+ 
++class SetMismatch(ValueError):
++    """A record of this tag was made from another simulated set than the one that is given now."""
++
++
+ def steps_few(k: int) -> int:
+     return STEPS_FEW[k]
+ 
+@@ -171,6 +182,49 @@
+     return record
+ 
+ 
++def same_set(rec: dict, folder: Path, fingerprints: dict[str, str] | None = None) -> None:
++    """Raise SetMismatch unless the record `rec` of a run on a simulated set was made from the set in `folder`.
++
++    A record with a fingerprint: the fingerprint of the folder, for the label policy of the record's test, must
++    be the record's. A record from before fingerprints were written (3 December 2026): the folder must be the
++    record's, or have its name and its number of images, and the set's name must be the record's where the
++    record has one; a change of such a set in place cannot be seen. `fingerprints` keeps the fingerprints of
++    the folder, one per label policy, for a caller that looks at several records.
++    """
++    folder = Path(folder)
++    meta = simset.read_meta(folder)
++    old = Path(rec["sim_folder"])
++    if "sim_fingerprint" in rec:
++        policy = datasets.INFO[rec["test_set"]].policy
++        fingerprints = {} if fingerprints is None else fingerprints
++        if policy not in fingerprints:
++            fingerprints[policy] = simset.fingerprint(folder, policy)
++        same = rec["sim_fingerprint"] == fingerprints[policy]
++    else:
++        same_folder = old.resolve() == folder.resolve() or (old.name == folder.resolve().name and rec["n_train"] + rec["n_select"] == len(simset.identifiers(folder)))
++        same = same_folder and rec.get("sim_name", meta["name"]) == meta["name"]
++    if not same:
++        what = (f"was made from this folder ({folder}) when it held other images or labels: the set has changed since" if old.resolve() == folder.resolve()
++                else f"was made from {old}, and {folder} is another set")
++        raise SetMismatch(f"the tag {rec['sim_tag']!r} is taken: the record {rec['name']} {what}. A tag names one set, and a run that has a record is "
++                          "not made again: choose another --tag for this set.")
++
++
++def check_tag(folder: Path, tag: str) -> None:
++    """Raise SetMismatch if any record of this tag was made from another set than the one in `folder`.
++
++    Every record of the tag is looked at, whatever its test, network and seed, in runs/ and in runs_dev/: a
++    second seed or a further test under a tag whose set has changed would otherwise be pooled with the old
++    runs into one row.
++    """
++    fingerprints: dict[str, str] = {}
++    for runs, prefix in ((paths.RUNS, ""), (paths.RUNS_DEV, paths.DEV_PREFIX)):
++        for p in sorted(runs.glob(f"{prefix}sim__{tag}__*.json")):
++            rec = json.loads(p.read_text())
++            if rec.get("sim_tag") == tag:
++                same_set(rec, folder, fingerprints)
++
++
+ def simulated(folder: Path, tag: str, test: str, net: str, seed: int = SEED, steps: int | None = None, curve_every: int = 0,
+               part: str = "test") -> dict:
+     """A network trained on a simulated set only, scored on the real test part or, with part="dev", on the development part.
+@@ -184,17 +238,20 @@
+     name = (paths.DEV_PREFIX if part == "dev" else "") + base
+     other = base if part == "dev" else paths.DEV_PREFIX + base
+     weights = weights_path(tag, test, net, seed)
++    folder = Path(folder)
++    check_tag(folder, tag)  # a record of this tag that was made from another set is neither returned nor continued nor added to
+     if train.have(name) and (weights.exists() or part == "dev"):  # a test-part record without weights is made again: the few-label runs need them
++        log(f"{name}: has a record (written {train.load_record(name).get('written')}); not run again")
+         return train.load_record(name)
+     info = datasets.INFO[test]
+-    folder = Path(folder)
+     meta = simset.read_meta(folder)
++    fingerprint = simset.fingerprint(folder, info.policy)  # before the images are read
+     val_s, warnings = simset.load(folder, info, "val")
+     scored = dev_part(test) if part == "dev" else list(real(test, "test"))
+     extra = {"stage": "simulated_dev" if part == "dev" else "simulated", "train_source": f"simulated set {tag}, no real label",
+              "select_on": "simulated validation part", "sim_tag": tag, "sim_folder": str(folder), "sim_name": meta["name"],
+-             "sim_role": meta.get("role", "simulator"), "sim_policy": info.policy, "warnings": warnings,
+-             "scored_on": DEV_NOTE if part == "dev" else "test part"}
++             "sim_role": meta.get("role", "simulator"), "sim_policy": info.policy, "sim_fingerprint": fingerprint,
++             "warnings": warnings, "scored_on": DEV_NOTE if part == "dev" else "test part"}
+     if part == "dev":
+         extra["dev_parts"] = dev_ids(test)
+     if steps is None and curve_every == 0 and not train.have(name) and weights.exists() and train.have(other):
+--- verify/out/code_as_found_tree/evaluate_simulated.py	2026-12-03 06:28:59.276270600 +0000
++++ code/evaluate_simulated.py	2026-12-03 06:27:48.399739692 +0000
+@@ -34,7 +34,10 @@
+ 
+ At the end the simulated set is printed next to the stored baselines. Weights go to eval/weights/
+ (they come from simulated images only; nothing that was trained on ROSE is saved). Runs that exist
+-are not repeated, so a set that has changed needs a new --tag.
++are not repeated, so a set that has changed needs a new --tag. The command refuses, before anything is
++trained, a tag whose records were made from another set: another folder, or this folder with other
++images or labels (a record carries a fingerprint of what it was made from; for the records made before
++3 December 2026 the folder and the name of the set are compared).
+ """
+ from __future__ import annotations
+ 
+@@ -49,6 +52,7 @@
+ import simset  # noqa: E402
+ 
+ RESERVED_TAGS = {"scratch": "it names the few-label runs without pre-training"}
++MAX_SEED = 2**32 - 1  # NumPy's and PyTorch's generators both take it
+ 
+ 
+ def parse_seeds(text: str) -> list[int]:
+@@ -56,6 +60,8 @@
+     for part in text.split(","):
+         if not part.strip().isdigit():
+             raise ValueError(f"a seed is a whole number from 0 up, not {part!r}")
++        if int(part) > MAX_SEED:
++            raise ValueError(f"a seed is a whole number from 0 to {MAX_SEED}, not {part!r}")
+         if int(part) not in seeds:
+             seeds.append(int(part))
+     return seeds
+@@ -86,8 +92,12 @@
+     if args.few_labels and ex.SEED not in seeds:
+         ap.error(f"--few-labels trains the network of seed {ex.SEED} further; add {ex.SEED} to --seeds")
+     nets = args.nets.split(",")
++    for net in nets:
++        if net not in ex.NETS:
++            ap.error(f"--nets: unknown network {net!r}; known: {', '.join(ex.NETS)}")
+     if args.few_labels and "unet" not in nets:
+         ap.error("--few-labels needs the U-Net (the stored from-scratch baseline is a U-Net)")
++    args.folder = args.folder.resolve()  # the records name the folder; a relative path would mean nothing later
+     got = simset.check(args.folder)
+     meta = got["meta"]
+     print(f"set {meta['name']}: {len(got['ids'])} images, {meta['pixel_size_um']:.2f} um per pixel, device {meta['device']}, "
+@@ -109,6 +119,10 @@
+         tests.append(test)
+     print(f"  mode: {'DEVELOPMENT (real training and validation parts; records in runs_dev/)' if args.dev else 'TEST (real test parts; records in runs/)'}; "
+           f"seeds {seeds}; {ex.STEPS_SIM} steps per training")
++    try:  # a tag names one set: a tag with a record that was made from another set is refused before anything is trained
++        ex.check_tag(args.folder, args.tag)
++    except ex.SetMismatch as exc:
++        ap.error(f"--tag: {exc}")
+     if args.check_only:
+         return 0
+     for net in nets:
+--- verify/out/code_as_found_tree/simset.py	2026-12-03 06:28:59.277651116 +0000
++++ code/simset.py	2026-12-03 06:25:13.335090885 +0000
+@@ -44,6 +44,7 @@
+ """
+ from __future__ import annotations
+ 
++import hashlib
+ import json
+ import sys
+ from pathlib import Path
+@@ -141,6 +142,25 @@
+     return {"meta": meta, "ids": ids, "policies": present, "min_side": min_side}
+ 
+ 
++def fingerprint(folder: Path, policy: str) -> str:
++    """What a run on this set reads for one label policy, as one md5 sum.
++
++    It covers the entries of meta.json that enter a run (pixel size, device, slab, role) and the name and
++    the bytes of every image and of every label file of the policy's folders. A set that is rendered again,
++    relabelled or given other images has another fingerprint; a folder that is moved or copied keeps it.
++    experiments.simulated() writes it into the run record ("sim_fingerprint") and refuses a tag whose
++    records were made from another set. Read from the files at every call (a fraction of a second).
++    """
++    folder = Path(folder)
++    meta = read_meta(folder)
++    h = hashlib.md5(json.dumps([meta["pixel_size_um"], meta["device"], meta["slab"], meta.get("role", "simulator")]).encode())
++    for sub in ["images"] + [f"labels/{s}" for s in POLICY_FOLDERS[policy]]:
++        for p in sorted((folder / sub).glob("*.png")):
++            h.update(f"{sub}/{p.name}".encode())
++            h.update(p.read_bytes())
++    return h.hexdigest()
++
++
+ def _grey(path: Path) -> np.ndarray:
+     im = Image.open(path)
+     if im.mode == "I;16":
+--- verify/out/code_as_found_tree/selftest.py	2026-12-03 06:28:59.278963755 +0000
++++ code/selftest.py	2026-12-03 06:32:58.065699058 +0000
+@@ -224,6 +224,76 @@
+         except simset.LayoutError as exc:
+             check("layout: an unknown role is refused", "role" in str(exc))
+ 
++        # a tag names one set: the fingerprint of what a run reads, and the refusal of a record made from another set
++        import shutil
++
++        import experiments as ex_
++
++        meta.pop("role")
++        (root / "meta.json").write_text(json.dumps(meta))
++        Image.fromarray(lines((96, 96), rows=(20, 48, 76), width=5).astype(np.uint8) * 255).save(root / "labels/all" / "s03.png")
++        first = simset.fingerprint(root, "all")
++        copy = Path(tmp) / "elsewhere" / "set"
++        shutil.copytree(root, copy)
++        (copy / "meta.json").write_text(json.dumps({**meta, "source": "a key that no run reads"}))
++        check("fingerprint of a set: a copy in another folder, with another free key in meta.json, has the same", simset.fingerprint(copy, "all") == first)
++        changed = Path(tmp) / "changed" / "set"
++        shutil.copytree(root, changed)
++        pic = np.asarray(Image.open(changed / "images" / "s07.png")).copy()
++        pic[5, 5] ^= 1
++        Image.fromarray(pic).save(changed / "images" / "s07.png")
++        check("fingerprint of a set: one grey value of one image changed gives another", simset.fingerprint(changed, "all") != first)
++        relabelled = Path(tmp) / "relabelled" / "set"
++        shutil.copytree(root, relabelled)
++        Image.fromarray(lines((96, 96), rows=(20, 48, 76), width=3).astype(np.uint8) * 255).save(relabelled / "labels/thin" / "s00.png")
++        check("fingerprint of a set: a changed label changes it for the policies that read the label and for no other",
++              simset.fingerprint(relabelled, "thin") != simset.fingerprint(root, "thin") and simset.fingerprint(relabelled, "all") == first)
++        rec = {"name": "sim__toy__giarratano__unet__s0", "sim_tag": "toy", "test_set": "giarratano", "sim_folder": str(root), "sim_name": "toy", "sim_fingerprint": first,
++               "n_train": 9, "n_select": 1}
++        try:
++            ex_.same_set(rec, root)
++            ex_.same_set(rec, copy)
++            check("a tag names one set: the set of the record is accepted, also from another folder", True)
++        except ex_.SetMismatch as exc:
++            check("a tag names one set: the set of the record is accepted, also from another folder", False, str(exc))
++        try:
++            ex_.same_set(rec, changed)
++            check("a tag names one set: a set whose images have changed is refused", False)
++        except ex_.SetMismatch as exc:
++            check("a tag names one set: a set whose images have changed is refused", "toy" in str(exc) and "another --tag" in str(exc))
++        old = {k: v for k, v in rec.items() if k not in ("sim_fingerprint", "sim_name")}  # a record from before fingerprints were written
++        other = Path(tmp) / "elsewhere" / "other_set"
++        shutil.copytree(root, other)
++        verdicts = []
++        for place in (root, other):
++            try:
++                ex_.same_set(old, place)
++                verdicts.append("accepted")
++            except ex_.SetMismatch:
++                verdicts.append("refused")
++        check("a tag names one set: a record without a fingerprint accepts its own folder and refuses another", verdicts == ["accepted", "refused"], str(verdicts))
++        # every record of a tag is looked at, whatever its test, network and seed (records in a folder of their own for this check)
++        import paths as paths_
++
++        keep = paths_.RUNS, paths_.RUNS_DEV
++        paths_.RUNS, paths_.RUNS_DEV = Path(tmp) / "runs", Path(tmp) / "runs_dev"
++        for d in (paths_.RUNS, paths_.RUNS_DEV):
++            d.mkdir()
++        try:
++            (paths_.RUNS_DEV / "dev__sim__toy__giarratano__unet__s0.json").write_text(json.dumps({**rec, "name": "dev__sim__toy__giarratano__unet__s0"}))
++            (paths_.RUNS / "sim__toy2__giarratano__unet__s0.json").write_text(json.dumps({**rec, "name": "sim__toy2__giarratano__unet__s0", "sim_tag": "toy2", "sim_fingerprint": "of another set"}))
++            verdicts = []
++            for place, tag_ in ((root, "toy"), (copy, "toy"), (changed, "toy"), (root, "toy2"), (changed, "unused")):
++                try:
++                    ex_.check_tag(place, tag_)
++                    verdicts.append("accepted")
++                except ex_.SetMismatch:
++                    verdicts.append("refused")
++            check("a tag names one set: a tag is refused for a changed set whatever seed or test is asked for, and tags do not mix",
++                  verdicts == ["accepted", "accepted", "refused", "refused", "accepted"], str(verdicts))
++        finally:
++            paths_.RUNS, paths_.RUNS_DEV = keep
++
+     # the null set: the same picture every time, labels of the four policies, nothing but curves
+     import make_null_set
+ 
+@@ -248,6 +318,11 @@
+ 
+     check("seeds of the command: a list of whole numbers, each once", evaluate_simulated.parse_seeds("0,2,2,10") == [0, 2, 10])
+     try:
++        evaluate_simulated.parse_seeds(str(2**32))
++        check("seeds of the command: a seed that the generators do not take is refused", False)
++    except ValueError:
++        check("seeds of the command: a seed that the generators do not take is refused", evaluate_simulated.parse_seeds(str(2**32 - 1)) == [2**32 - 1])
++    try:
+         evaluate_simulated.parse_seeds("0,-1")
+         check("seeds of the command: a negative seed is refused", False)
+     except ValueError:
+@@ -278,6 +353,10 @@
+     check("tables: every simulated row states its steps", all(r["steps"] in (2000, 6000) for r in rows))
+     check("tables: a null set is named NULL SET and never 'simulated set'", "NULL SET" in by[("n", 2000)]["method"] and "simulated set" not in by[("n", 2000)]["method"]
+           and "simulated set 'a'" in by[("a", 2000)]["method"])
++    two_nulls = report.simulated_rows([fake("anull", 0, 2000, 0.20, "null"), fake(report.NULL_TAG, 0, 2000, 0.30, "null"), fake("znull", 0, 2000, 0.40, "null")])
++    check("tables: of several null sets the harness's own stands in the fixed columns, whatever the tags of the others",
++          [r["tag"] for r in two_nulls][0] == "anull" and report.pick(two_nulls, "simulated", "unet", role="null")["tag"] == report.NULL_TAG
++          and report.pick(two_nulls[:1] + two_nulls[2:], "simulated", "unet", role="null")["tag"] == "anull")
+ 
+     def few(init: str, draw: int, value: float) -> dict:
+         return {"net": "unet", "k": 1, "draw": draw, "init": init, "summary": {k: {"mean": value, "sd": 0.0, "n": 3} for k in report.GAIN_KEYS}}
+--- verify/out/code_as_found_tree/fill_protocol.py	2026-12-03 06:28:59.280307180 +0000
++++ code/fill_protocol.py	2026-12-03 06:33:54.641353615 +0000
+@@ -26,6 +26,7 @@
+ FILTERS = (("adaptive_threshold", "adaptive threshold", "ADAPT"), ("vesselness", "vesselness filter", "VESSEL"))
+ TWO_STEP = "filter_search_two_step"  # folder under runs_superseded/ with the filter records of the search in two steps
+ NULL_TAG = "nullcurves"
++BAR_TAGS = ("kreitner", "kreitnerstroke", NULL_TAG)  # the simulated sets of the bar; every other tag in runs_dev/ is a set that was evaluated since
+ NAMES = {"giarratano": "Giarratano", "rose1_svc": "ROSE-1 superficial", "rose1_dvc": "ROSE-1 deep", "octa500_3m": "OCTA-500"}
+ READING_ORDER = ("giarratano", "octa500_3m", "rose1_svc", "rose1_dvc")  # the order of the sentences in the text
+ KS = (1, 2, 5, 10, 20)
+@@ -361,7 +362,9 @@
+         null = null_row(doc, test)
+         for key in ("dice", "cldice", "cl_f1", "cl_f1_t1", "cl_recall", "cl_precision", "zone_cl_f1", "dice_rose_tol", "pred_fraction", "label_fraction"):
+             values[f"{t}_NULL_UNET_{key.upper()}"] = pm(null["scores"].get(key)) if null else "not run"
+-        # the row of seed 0 of the earlier simulator's U-Net: the network that the few-label runs continue
++        # the row of seed 0 of the earlier simulator's U-Net: the network that the few-label runs continue. The sentences on that
++        # network (section 7; the last row of the few-label table and the paragraph under it in section 9.3) quote these values,
++        # so that they stay true when the row of the tables becomes a mean over several seeds
+         rec0 = extra(f"sim__kreitner__{test}__unet__s0")
+         values[f"{t}_SIM0_UNET_DICE"] = f"{rec0['summary']['dice']['mean']:.3f}" if rec0 else "not run"
+         values[f"{t}_SIM0_UNET_PRIMARY"] = f"{rec0['summary'][p]['mean']:.3f}" if rec0 else "not run"
+@@ -379,7 +382,7 @@
+         if d:
+             values[f"{t}_NULL_BELOW_FILTER"] = f"{-d['primary']['mean']:.3f}"
+             values[f"{t}_NULL_WINS"] = f"{d['primary']['a_better_on']} of the {d['primary']['n']}"
+-        d = paired_row(doc, test, "unet, earlier simulator only", "unet, null set")
++        d = paired_row(doc, test, "unet, earlier simulator only", f"unet, null set '{NULL_TAG}'")  # the harness's own null set, whatever others have rows
+         if d:
+             values[f"{t}_SIM_ABOVE_NULL"] = f"{d['primary']['mean']:+.3f} +- {d['primary']['sd']:.3f}"
+             values[f"{t}_SIM_ABOVE_NULL_POINTS"] = f"{100 * d['primary']['mean']:.1f}"
+@@ -470,18 +473,23 @@
+         recs = [json.loads(q.read_text()) for q in sorted(folder.glob(pattern))]
+         return f"{sum(r.get('train_time_s', r.get('search_time_s', 0.0)) + r['eval_time_s'] for r in recs) / 60:.0f}", len(recs)
+ 
++    def bar_records() -> list[dict]:
++        """The development records of the bar's simulated sets. Sets evaluated since (any other tag) are not the bar: counted
++        with it, they made the sentences of section 8 on the third session's queue false after the first new set."""
++        recs = [json.loads(q.read_text()) for q in sorted(paths.RUNS_DEV.glob(f"{paths.DEV_PREFIX}sim__*.json"))]
++        return [r for r in recs if r["sim_tag"] in BAR_TAGS]
++
+     values["NULL_SIM_MIN"], n_null = minutes(f"sim__{NULL_TAG}__*__unet__s0.json")
+     values["NULL_FEW_MIN"], n_null_few = minutes(f"few__giarratano__unet__k*__d*__{NULL_TAG}.json")
+     values["NULL_RUNS"] = f"{n_null} and {n_null_few}"
+     values["FILTER_SEARCH_MIN"], _ = minutes("filter__*.json")
+-    values["DEV_BAR_MIN"], n_bar = minutes(f"{paths.DEV_PREFIX}*__s0.json", paths.RUNS_DEV)
+-    f_min, n_f = minutes(f"{paths.DEV_PREFIX}filter__*.json", paths.RUNS_DEV)
+-    values["DEV_BAR_MIN"] = f"{float(values['DEV_BAR_MIN']) + float(f_min):.0f}"
+-    values["DEV_BAR_RECORDS"] = str(n_bar + n_f)
+-    saved = [json.loads(q.read_text()) for q in sorted(paths.RUNS_DEV.glob(f"{paths.DEV_PREFIX}sim__*.json"))]
+-    saved = [r["eval_time_s"] for r in saved if r.get("weights_from_run")]
++    bar0 = [r for r in bar_records() if r["seed"] == 0]
++    bar_filters = [json.loads(q.read_text()) for q in sorted(paths.RUNS_DEV.glob(f"{paths.DEV_PREFIX}filter__*.json"))]
++    values["DEV_BAR_MIN"] = f"{sum(r.get('train_time_s', 0.0) + r['eval_time_s'] for r in bar0 + bar_filters) / 60:.0f}"
++    values["DEV_BAR_RECORDS"] = str(len(bar0) + len(bar_filters))
++    saved = [r["eval_time_s"] for r in bar_records() if r.get("weights_from_run")]
+     values["DEV_SCORE_MIN_S"], values["DEV_SCORE_MAX_S"] = (f"{min(saved):.0f}", f"{max(saved):.0f}") if saved else ("not made", "not made")
+-    extra_seeds = [json.loads(q.read_text()) for q in sorted(paths.RUNS_DEV.glob(f"{paths.DEV_PREFIX}sim__*.json")) if not q.stem.endswith("__s0")]
++    extra_seeds = [r for r in bar_records() if r["seed"] != 0]
+     values["DEV_SEED_RUNS"] = str(len(extra_seeds))
+     values["DEV_SEED_MIN"] = f"{sum(r['train_time_s'] + r['eval_time_s'] for r in extra_seeds) / 60:.0f}"
+     return values
+--- verify/out/code_as_found_tree/check_protocol.py	2026-12-03 06:28:59.281728048 +0000
++++ code/check_protocol.py	2026-12-03 06:33:54.641878338 +0000
+@@ -183,8 +183,8 @@
+     t.says("the null set: its curves", f"({mk.STEPS[0]} to {mk.STEPS[1]} steps of {mk.STEP:.0f} px with a random turn at every step) of {WORDS[len(mk.CLASSES)]} width classes "
+            f"between {min(widths)} and {max(widths)} px")
+     t.says("the null set: its strokes", f"`large` the centre lines of the widest class drawn {mk.STROKE_LARGE} px wide")
+-    check("the null set: one tag in the script, the queue and the protocol; pictures of 304 px at 9.87 um",
+-          mk.TAG == fp.NULL_TAG == run_all.NULL_TAG and mk.SIZE == 304 and mk.PIXEL_UM == 9.87 and mk.NAME == run_all.NULL.name)
++    check("the null set: one tag in the script, the queue, the tables and the protocol; pictures of 304 px at 9.87 um",
++          mk.TAG == fp.NULL_TAG == run_all.NULL_TAG == report.NULL_TAG and mk.SIZE == 304 and mk.PIXEL_UM == 9.87 and mk.NAME == run_all.NULL.name)
+     null_recs = [json.loads(p.read_text()) for p in sorted(paths.RUNS.glob(f"sim__{mk.TAG}__*__unet__s{ex.SEED}.json"))]
+     check("the null set has a row on each of the four tests, each marked as a null set in its record",
+           sorted(r["test_set"] for r in null_recs) == sorted(fp.TESTS) and all(r["sim_role"] == "null" for r in null_recs))
+@@ -290,6 +290,15 @@
+     peak = max(rss for rss, _ in memory) / 1e6
+     t.says("memory of the last queue", f"The process stayed below {np.ceil(peak * 10) / 10:.1f} GB.")
+     check("... which is below the 2 GB allowed", peak < 2.0, f"{peak:.2f} GB")
++    # the third session's queue: the sentence counts the records of the bar (its three sets), not the sets evaluated since
++    dev_recs = [json.loads(p.read_text()) for p in sorted(paths.RUNS_DEV.glob("*.json"))]
++    bar = [r for r in dev_recs if r["stage"] == "filter_dev" or (r["sim_tag"] in fp.BAR_TAGS and r["seed"] == ex.SEED)]
++    bar_seeds = [r for r in dev_recs if r["stage"] == "simulated_dev" and r["sim_tag"] in fp.BAR_TAGS and r["seed"] != ex.SEED]
++    t.says("the bar of the development mode in section 8: the records of its own sets only",
++           f"the bar of the development mode ({len(bar)} records, {sum(r.get('train_time_s', 0.0) + r['eval_time_s'] for r in bar) / 60:.0f} minutes of scoring, no training)")
++    check("... none of them was trained for the bar (saved networks and stored filter parameters)", all(r.get("train_time_s", 0.0) == 0.0 for r in bar))
++    t.says("... and the further trainings of the bar's U-Nets", f"and {len(bar_seeds)} further trainings of the bar's U-Nets with seeds 1 and 2")
++    check("... which have seeds 1 and 2", {r["seed"] for r in bar_seeds} <= {1, 2})
+     # section 9.1
+     shared = json.loads((paths.EVAL / "giarratano_shared_lines.json").read_text())
+     t.says("shared lines of Giarratano", f"so {shared['all']['lines']} lines of 91 pixels were labelled twice by the same rater")
+@@ -323,7 +332,7 @@
+         return fp.net_row(doc, test, "simulated", "unet")["scores"][key]["mean"]
+ 
+     def against_null(test: str) -> dict:
+-        return fp.paired_row(doc, test, "unet, earlier simulator only", "unet, null set")["primary"]
++        return fp.paired_row(doc, test, "unet, earlier simulator only", f"unet, null set '{fp.NULL_TAG}'")["primary"]
+ 
+     check("Giarratano: null set and earlier simulator are 'level' in Dice (within a point), the null set ahead in clDice and cl-F1@1, both below the filter",
+           abs(null("giarratano", "dice") - earlier("giarratano", "dice")) < 0.01 and null("giarratano", "cldice") > earlier("giarratano", "cldice")
+@@ -352,11 +361,15 @@
+     check("null set, few labels: 'about a point with one, two and five regions and nothing from ten on'",
+           all(0.005 <= ng[k]["mean"] <= 0.015 for k in (1, 2, 5)) and all(abs(ng[k]["mean"]) < 0.005 for k in (10, 20)), str({k: round(v["mean"], 4) for k, v in ng.items()}))
+     pairs = {g["k"]: g["difference"]["dice"] for g in fp.block(doc, "giarratano")["few_label_pairs"] if (g["a"], g["b"]) == ("kreitner", fp.NULL_TAG)}
+-    check("... the earlier simulator minus the null set: positive in every draw at k = 1 and 2, in two of three at k = 5, nothing from ten on",
+-          all(x > 0 for k in (1, 2) for x in pairs[k]["per_draw"]) and sum(x > 0 for x in pairs[5]["per_draw"]) == 2 and len(pairs[5]["per_draw"]) == 3
+-          and all(abs(pairs[k]["mean"]) < 0.005 for k in (10, 20)))
+-    check("... 'uncertain by nearly its own amount': the spread over draws is more than half the difference at k = 1, 2 and 5",
+-          all(pairs[k]["sd"] > 0.5 * pairs[k]["mean"] for k in (1, 2, 5)))
++    # section 9.3 quotes this pair; `report.py --forget-pairs` drops it (this check then crashed with a KeyError instead of saying so)
++    named = all(k in pairs for k in ex.KS)
++    check(f"the pair 'kreitner' minus '{fp.NULL_TAG}' on the same draws is in the tables (if not: report.py --pair kreitner {fp.NULL_TAG})", named)
++    if named:
++        check("... the earlier simulator minus the null set: positive in every draw at k = 1 and 2, in two of three at k = 5, nothing from ten on",
++              all(x > 0 for k in (1, 2) for x in pairs[k]["per_draw"]) and sum(x > 0 for x in pairs[5]["per_draw"]) == 2 and len(pairs[5]["per_draw"]) == 3
++              and all(abs(pairs[k]["mean"]) < 0.005 for k in (10, 20)))
++        check("... 'uncertain by nearly its own amount': the spread over draws is more than half the difference at k = 1, 2 and 5",
++              all(pairs[k]["sd"] > 0.5 * pairs[k]["mean"] for k in (1, 2, 5)))
+     check("... the null set's network is worse after one labelled region than before any, by more than the earlier simulator's",
+           fp.few_row(doc, "giarratano", 1, fp.NULL_TAG)["scores"]["dice"]["mean"] < null("giarratano", "dice") - 0.02
+           and null("giarratano", "dice") - fp.few_row(doc, "giarratano", 1, fp.NULL_TAG)["scores"]["dice"]["mean"]
+--- verify/out/code_as_found_tree/report.py	2026-12-03 06:32:57.990552003 +0000
++++ code/report.py	2026-12-03 06:32:58.061018872 +0000
+@@ -61,6 +61,7 @@
+ GAIN_KEYS = ("dice", "cldice", "cl_f1", "cl_recall", "cl_precision")
+ PAIRS_FILE = "_few_label_pairs.json"
+ EARLIER = "kreitner"  # the tag of the earlier simulator's set with its authors' label cuts
++NULL_TAG = "nullcurves"  # the tag of the harness's own null set (make_null_set.TAG): the one the fixed columns and the protocol speak of
+ 
+ 
+ def load_records(runs: Path | None = None) -> list[dict]:
+@@ -246,11 +247,19 @@
+ 
+ 
+ def pick(rows: list[dict], stage: str, net: str | None = None, tag: str | None = None, role: str | None = None) -> dict | None:
+-    """The row of a stage (and network, tag or role); of several that fit (two null sets, one set at two step counts) the first of the table."""
++    """The row of a stage (and network, tag or role); of several that fit (one set at two step counts) the first of the table.
++
++    Of several null sets the harness's own (NULL_TAG) is taken where it has a row: the column "NULL SET" of the summaries and
++    the sentences of the protocol speak of that set, and a second set that declares "role": "null" must not take its place
++    because its tag comes earlier in the alphabet (it did, until the verification of 3 December 2026). Every null set keeps
++    its own row, named by its tag, in the tables below the summaries.
++    """
+     if stage == "filter":
+         return best_filter(rows)
+     c = [r for r in rows if r["stage"] == stage and (net is None or r["net"] == net) and (tag is None or r.get("tag") == tag)
+          and (role is None or r.get("role") == role)]
++    if role == "null":
++        c.sort(key=lambda r: r.get("tag") != NULL_TAG)  # stable: the harness's own null set first, the others in the order of the table
+     return c[0] if c else None
+ 
+ 
+@@ -452,7 +461,7 @@
+                      f"| {cell(pick(rows, 'simulated', 'frnet', tag=EARLIER))} | {cell(pick(rows, 'supervised', 'frnet'))} |")
+         by = {(r["k"], r["init"]): r for r in block["few_labels"]}
+         gains = {(g["k"], g["init"]): g for g in block["few_label_gains"]}
+-        nulls = sorted({r["init"] for r in block["few_labels"] if r["role"] == "null"})
++        nulls = sorted({r["init"] for r in block["few_labels"] if r["role"] == "null"}, key=lambda t: (t != NULL_TAG, t))  # the harness's own null set first
+         for k in sorted({k for k, _ in by}):
+             def one(init: str | None) -> tuple[str, str]:
+                 r, g = by.get((k, init)), gains.get((k, init))
+--- verify/out/code_as_found_tree/README.md	2026-12-03 06:28:59.283058628 +0000
++++ code/README.md	2026-12-03 06:31:12.181925037 +0000
+@@ -59,14 +59,20 @@
+   Compare sets with two or three seeds each; a difference under about a point of Dice is nothing
+   (another seed moved the earlier simulator's rows by 0.002 to 0.005 and the null set's by up to 0.02;
+   three times the steps moved a row by about a point).
+-- A run whose record exists is not repeated, so a set that has changed needs a new `--tag`.
++- A run whose record exists is not repeated, so a set that has changed needs a new `--tag`. A tag names one set:
++  the command refuses, before anything is trained, a tag whose records were made from another set (another folder,
++  or the same folder with other images or labels). Records carry a fingerprint of what they were made from
++  (`sim_fingerprint`); for the records made before 3 December 2026, 06:00, the folder and the name of the set are compared.
+ - A superficial set also satisfies the label policy of ROSE-1 deep; pass `--tests` to choose
+   (`--tests giarratano,rose1_svc,octa500_3m` for a superficial set, `--tests rose1_dvc` for a deep one).
+ - Without `--nets unet` the command trains the full-resolution network as well, which costs three times
+   as much per step.
+ - `--few-labels` belongs to the test mode and continues the network of seed 0.
+ - Adding seeds to a set that `../protocol.md` quotes (the earlier simulator, the null set) in TEST mode turns
+-  its row into a mean over seeds; `check_protocol.py` then names the sentences that have to be read again.
++  its row into a mean over seeds, and the numbers of the protocol follow it at the next `fill_protocol.py` (its
++  section 4 then names the rows with several seeds; the sentences on the network that the few-label runs continue
++  keep the row of seed 0). `check_protocol.py` fails only where a statement of the text no longer holds, so read
++  sections 5, 9.2 and 9.3 again after such a run.
+ 
+ ## The baselines again
+ 
+@@ -80,4 +86,6 @@
+ well), `fill_protocol.py`, then `check_protocol.py`. The work of 2 to 3 December 2026 was done in three sessions (the machine restarted
+ once; the third session made the changes that an independent check, `../check/`, called for); the second and
+ third kept a log, `../worklog.md`. Records of superseded runs are kept in `../runs_superseded/` (the filter
+-rows of the search in two steps: `filter_search_two_step/`).
++rows of the search in two steps: `filter_search_two_step/`). The third session's changes were verified in turn
++(`../verify/`, log `../verify/worklog.md`, corrections `../verify/out/corrections.diff`): that session added the
++refusal of a tag whose records were made from another set.
+--- verify/out/code_as_found_tree/protocol_template.md	2026-12-03 06:28:59.284351419 +0000
++++ code/protocol_template.md	2026-12-03 06:25:13.362609197 +0000
+@@ -311,9 +311,12 @@
+ A network that one mode has trained is not trained again by the other: its saved weights are loaded,
+ shown to be the network of the first record (the same threshold and the same score on the simulated
+ validation images, or nothing is written) and scored. Runs that exist are not repeated, so a set that
+-has changed needs a new `--tag`. A set with several seeds stands in the tables as the mean over its
+-seeds with the standard deviation between them. The earlier simulator's rows were made by this code
+-path with `--set eval/simsets/kreitner2024 --tag kreitner`.
++has changed needs a new `--tag`; the command refuses a tag whose records were made from another set
++(a record carries a fingerprint of the images and labels it was made from; for the records of the
++baselines, which were made before that, the folder and the name of the set are compared). A set with
++several seeds stands in the tables as the mean over its seeds with the standard deviation between
++them. The earlier simulator's rows were made by this code path with
++`--set eval/simsets/kreitner2024 --tag kreitner`.
+ 
+ The null set. `code/make_null_set.py` writes `eval/simsets/null_curves`: {NULL_N} pictures of 304 x 304 px
+ at 9.87 um per pixel that hold no anatomy. A picture is about {NULL_CURVES} random walks (40 to 160 steps
+@@ -370,7 +373,7 @@
+ graders' strokes. 3e-4 is the compromise used for every set. Note the first column against the
+ others for Giarratano: with one labelled region, training further makes the network of the earlier
+ simulator worse on the validation part than leaving it alone, at every rate tried; on the test regions
+-the two are level ({GIARRATANO_FEW1_PRE} after one region, {GIARRATANO_SIM_UNET_DICE} with none).
++the two are level ({GIARRATANO_FEW1_PRE} after one region, {GIARRATANO_SIM0_UNET_DICE} with none).
+ 
+ The rate decides what the Giarratano column of section 9.3 shows, and it was not the first one used.
+ The queue began with 1e-3. {LR1E3_RUNS} pre-trained runs on Giarratano (draws 0 and 1) were made with
+--- verify/out/code_as_found_tree/protocol_parts/READING.md	2026-12-03 06:28:59.286960013 +0000
++++ code/protocol_parts/READING.md	2026-12-03 06:25:13.367099655 +0000
+@@ -121,14 +121,14 @@
+ | 5 | {GIARRATANO_FEW5_SCRATCH} / {GIARRATANO_FEW5_PRE} / {GIARRATANO_GAIN5} | {OCTA500_3M_FEW5_SCRATCH} / {OCTA500_3M_FEW5_PRE} / {OCTA500_3M_GAIN5} | {ROSE1_SVC_FEW5_SCRATCH} / {ROSE1_SVC_FEW5_PRE} / {ROSE1_SVC_GAIN5} | {ROSE1_DVC_FEW5_SCRATCH} / {ROSE1_DVC_FEW5_PRE} / {ROSE1_DVC_GAIN5} |
+ | 10 | {GIARRATANO_FEW10_SCRATCH} / {GIARRATANO_FEW10_PRE} / {GIARRATANO_GAIN10} | {OCTA500_3M_FEW10_SCRATCH} / {OCTA500_3M_FEW10_PRE} / {OCTA500_3M_GAIN10} | {ROSE1_SVC_FEW10_SCRATCH} / {ROSE1_SVC_FEW10_PRE} / {ROSE1_SVC_GAIN10} | {ROSE1_DVC_FEW10_SCRATCH} / {ROSE1_DVC_FEW10_PRE} / {ROSE1_DVC_GAIN10} |
+ | 20 | {GIARRATANO_FEW20_SCRATCH} / {GIARRATANO_FEW20_PRE} / {GIARRATANO_GAIN20} | {OCTA500_3M_FEW20_SCRATCH} / {OCTA500_3M_FEW20_PRE} / {OCTA500_3M_GAIN20} | {ROSE1_SVC_FEW20_SCRATCH} / {ROSE1_SVC_FEW20_PRE} / {ROSE1_SVC_GAIN20} | {ROSE1_DVC_FEW20_SCRATCH} / {ROSE1_DVC_FEW20_PRE} / {ROSE1_DVC_GAIN20} |
+-| no real label / all real labels | {GIARRATANO_SIM_UNET_DICE} / {GIARRATANO_SUP_UNET_DICE} | {OCTA500_3M_SIM_UNET_DICE} / {OCTA500_3M_SUP_UNET_DICE} | {ROSE1_SVC_SIM_UNET_DICE} / {ROSE1_SVC_SUP_UNET_DICE} | {ROSE1_DVC_SIM_UNET_CL_F1} / {ROSE1_DVC_SUP_UNET_CL_F1} |
++| no real label / all real labels | {GIARRATANO_SIM0_UNET_DICE} / {GIARRATANO_SUP_UNET_DICE} | {OCTA500_3M_SIM0_UNET_DICE} / {OCTA500_3M_SUP_UNET_DICE} | {ROSE1_SVC_SIM0_UNET_DICE} / {ROSE1_SVC_SUP_UNET_DICE} | {ROSE1_DVC_SIM0_UNET_PRIMARY} / {ROSE1_DVC_SUP_UNET_CL_F1} |
+ 
+ Giarratano (capillary level). Pre-training on the earlier simulator's images is worth
+ {GIARRATANO_GAIN1}, {GIARRATANO_GAIN2} and {GIARRATANO_GAIN5} in Dice with 1, 2 and 5 labelled regions
+ and nothing from 10 regions on (ten regions are about the area of one 3 mm image). The spread between
+ draws is as large as the gain: three draws show the direction, not the size. And the gain hangs on the
+ learning rate for training further: with the first rate tried there was none (section 7). Two further readings:
+-the pre-trained network that has seen no real label ({GIARRATANO_SIM_UNET_DICE}) is as good as the one
++the pre-trained network that has seen no real label ({GIARRATANO_SIM0_UNET_DICE}) is as good as the one
+ trained further on one region ({GIARRATANO_FEW1_PRE}), so the first label adds nothing; and from
+ scratch it takes between two and five regions to reach the label-free network. clDice moves with Dice
+ ({GIARRATANO_GAIN1_CLDICE} at k = 1, {GIARRATANO_GAIN20_CLDICE} at k = 20).

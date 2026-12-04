@@ -1,0 +1,24 @@
+17:00:14 6001 built and measured
+17:00:50 6002
+r2 6001 triton_3mm 29.5 s
+r2 6001 plex_3mm 22.1 s
+r2 6002 triton_3mm 22.9 s
+r2 6002 plex_3mm 19.8 s
+r2        triton_3mm all  sup  n=2 | spread_V 0.083 | bed_brightness_V 0.406 | stand_out 9.000 | stand_out_thin 9.000 | closed_share_at_15 0.393 | largest_piece_at_15 0.167 | alignment_between_300_at_14 -0.190 | share_in_links_at_14 0.456
+r2        triton_3mm all  deep n=2 | bright_centres_per_mm2 26.958 | alignment_150um 0.214 | radial_cos2 0.447
+r2        triton_3mm loss sup  n=2 | spread_V 0.104 | bed_brightness_V 0.382 | stand_out 7.750 | stand_out_thin 7.500 | closed_share_at_15 0.387 | largest_piece_at_15 0.180 | alignment_between_300_at_14 -0.161 | share_in_links_at_14 0.471
+r2        triton_3mm loss deep n=2 | bright_centres_per_mm2 28.720 | alignment_150um 0.227 | radial_cos2 0.445
+r2        plex_3mm   all  sup  n=2 | spread_V 0.103 | bed_brightness_V 0.396 | stand_out 3.750 | stand_out_thin 3.750 | closed_share_at_15 0.292 | largest_piece_at_15 0.197 | alignment_between_300_at_14 -0.148 | share_in_links_at_14 0.406
+r2        plex_3mm   all  deep n=2 | bright_centres_per_mm2 39.145 | alignment_150um 0.300 | radial_cos2 0.467
+r2        plex_3mm   loss sup  n=2 | spread_V 0.103 | bed_brightness_V 0.396 | stand_out 3.750 | stand_out_thin 3.750 | closed_share_at_15 0.292 | largest_piece_at_15 0.197 | alignment_between_300_at_14 -0.148 | share_in_links_at_14 0.406
+r2        plex_3mm   loss deep n=2 | bright_centres_per_mm2 39.145 | alignment_150um 0.300 | radial_cos2 0.467
+wrote work/look/r2_triton.png
+wrote work/look/r2_plex.png
+17:02:44 LOOK DONE
+17:03:13 6104
+17:03:41 6102
+17:04:16 6001 m4
+17:05:02 6006 m4
+17:05:06 third
+17:05:23 planes
+17:05:23 Q2 DONE

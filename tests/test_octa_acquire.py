@@ -1842,6 +1842,9 @@ def test_a_volume_is_projected_by_the_rule(eye: Tables, depth_um: float) -> None
     made = build_scene(*eye, FLAT, small(speckle_depth_um=depth_um))
     device = made.preset
     slabs = list(device.slabs)
+    # the looks that an A-scan sees, as the table beside the tests of the notice has them
+    sees = device.looks_max
+    assert sees == UNDER_NOTICE[device.name]["looks_max"] > 1
 
     for volume in (0, 1):
         sampled = cells_at_a_scans(made, 8.6, volume)
@@ -1854,7 +1857,7 @@ def test_a_volume_is_projected_by_the_rule(eye: Tables, depth_um: float) -> None
         for number, k in enumerate(sampled.cells):
             blood = sampled.lumen[number].astype(np.float64) * sampled.looks[number]
             with np.errstate(divide="ignore", invalid="ignore"):
-                left = np.where(blood > 0, np.clip((8.0 - above) / blood, 0.0, 1.0), 0.0)
+                left = np.where(blood > 0, np.clip((sees - above) / blood, 0.0, 1.0), 0.0)
             seen = sampled.looks[number] * left
             above += blood
             normals = speckle_normals(
@@ -1878,7 +1881,7 @@ def test_a_volume_is_projected_by_the_rule(eye: Tables, depth_um: float) -> None
             assert found.flow[slab].max() > 1.0
             assert found.flow[slab] == pytest.approx(flow[slab], rel=1e-12, abs=1e-15), slab
             assert found.clean[slab] == pytest.approx(clean[slab], rel=1e-12, abs=1e-15), slab
-            assert found.looks[slab] == pytest.approx(np.minimum(looks[slab], 8.0), abs=1e-9)
+            assert found.looks[slab] == pytest.approx(np.minimum(looks[slab], sees), abs=1e-9)
             # without speckle the flow is the noise-free signal itself
             assert np.array_equal(
                 project(made, sampled, 13, volume, 0.0, [slab]).flow[slab], found.clean[slab]
@@ -1887,7 +1890,8 @@ def test_a_volume_is_projected_by_the_rule(eye: Tables, depth_um: float) -> None
     assert np.array_equal(
         found.clean["all"], np.maximum(found.clean["superficial"], found.clean["deep"])
     )
-    assert found.looks["all"].max() <= 8.0 and found.looks["superficial"].max() > 7.9
+    assert found.looks["all"].max() <= sees
+    assert found.looks["superficial"].max() > sees - 0.1
     # the stream of a second speckle gives another flow under the same looks
     second = project(made, sampled, 13, 1, 0.45, ["all"], stream="tail")
     assert np.array_equal(second.clean["all"], found.clean["all"])
@@ -1904,7 +1908,7 @@ def test_a_volume_is_projected_by_the_rule(eye: Tables, depth_um: float) -> None
     # a slab that is named twice is one slab: its looks and its lumen are counted once
     twice = project(made, sampled, 13, 1, 0.45, ["deep", "all", "deep"])
     assert list(twice.flow) == list(twice.looks) == ["deep", "all"]
-    assert 0 < found.looks["deep"].max() < 8.0
+    assert 0 < found.looks["deep"].max() < sees
     assert np.array_equal(twice.looks["deep"], found.looks["deep"])
     assert twice.lumen["deep"] == found.lumen["deep"] > 0
     assert twice.unseen["all"] == found.unseen["all"] > 0

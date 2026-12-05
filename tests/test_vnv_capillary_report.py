@@ -217,7 +217,13 @@ def test_what_a_field_does_not_hold_is_not_measured_and_says_why(small_run: Run)
     for key in ("A9.ratio", "A1.bed1", "M2.bed2", "K1.Optovue"):
         assert rows.loc[key, "reading"] == "not measured" and rows.loc[key, "n"] == 0, key
         assert math.isnan(rows.loc[key, "mean"])
-    for key in ("A7.length_over_chord", "D2.area_mm2", "H5.largest", "L2.bed1"):
+    for key in (
+        "A7.length_over_chord",
+        "D2.area_mm2",
+        "H5.in_the_field_alone",
+        "H5.largest",
+        "L2.bed1",
+    ):
         assert rows.loc[key, "n"] == 2 and math.isfinite(rows.loc[key, "sd"]), key
     # the area of the zone over eyes that are not grown stands with the first field
     assert rows.loc["D1.mean", "n"] == 3 and rows.loc["D1.mean", "reading"] in READINGS
@@ -423,7 +429,13 @@ def test_every_target_has_its_rows_and_every_tolerance_stands_in_its_target() ->
     assert shown | {"D1"} == set(ca.TARGETS)
     for names in (cr.SECOND_MEASUREMENT, cr.READ_OTHERWISE, cr.SECOND_READING, cr.SET_ON):
         assert set(names) <= set(ca.TARGETS)
-    assert set(cr.NOT_CARRIED) == {"L2", "H1", "H5"}
+    assert set(cr.NOT_CARRIED) == {"L2", "H1"}
+    # a row is read as its number was measured: the largest part of a bed is joined
+    # through the field alone, and the reading through the whole network stands beside
+    of_key = {row.key: row for row in cr.ROWS}
+    measured, beside = of_key["H5.in_the_field_alone"], of_key["H5.largest"]
+    assert measured.tolerance is not None and measured.tolerance.stated == ("0.95",)
+    assert not measured.beside and beside.beside and beside.tolerance is None
     assert set(cr.OVER_EYES) <= set(keys)
     assert cr.TABLES == {cr.EVERY_ROW: 0, cr.STEMS: 1}
     assert cr.DEFAULT_SEEDS == tuple(range(2001, 2009))
@@ -474,7 +486,8 @@ def test_the_rows_over_eyes_are_means_spreads_and_counts() -> None:
         {
             "B1.bed1": [30.0, 33.0, 36.0, math.nan],
             "F6.ratio": [0.50, 0.52, 0.99, 0.79],
-            "H5.largest": [0.90, 0.92, 0.94, 0.92],
+            "H5.in_the_field_alone": [0.90, 0.92, 0.94, 0.92],
+            "H5.largest": [0.96, 0.97, 0.98, 0.97],
             "ring.bed1": [20.0, 25.0, 30.0, 25.0],
             "ring.bed2": [10.0, 10.0, 10.0, 10.0],
             "ring.bed3": [30.0, 25.0, 20.0, 25.0],
@@ -493,10 +506,14 @@ def test_the_rows_over_eyes_are_means_spreads_and_counts() -> None:
     speed = rows.loc["F6.ratio"]
     assert speed["mean"] == pytest.approx(0.70) and speed["reading"] == "inside"
     assert speed["eyes_outside"] == 3 and speed["n"] == 4
-    part = rows.loc["H5.largest"]
+    part = rows.loc["H5.in_the_field_alone"]
     assert part["mean"] == pytest.approx(0.92)
     assert part["sd"] == pytest.approx(math.sqrt(0.0008 / 3))
     assert part["reading"] == "outside" and part["eyes_outside"] == 4
+    # the other reading of the same quantity is no part of the target and is not read
+    other = rows.loc["H5.largest"]
+    assert other["mean"] == pytest.approx(0.97) and bool(other["beside"])
+    assert other["reading"] == "reported"
 
     assert rows.loc["A8.bed1", "mean"] == pytest.approx(np.std([20, 25, 30, 25], ddof=1) / 25)
     assert rows.loc["A8.bed2", "mean"] == 0 and rows.loc["A8.bed1", "n"] == 4

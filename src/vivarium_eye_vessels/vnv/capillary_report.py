@@ -464,11 +464,17 @@ ROWS: tuple[Row, ...] = (
     Row("H2", "drawn length with its wall below", "H2.wall_below_mm", "mm", at_most("0")),
     Row("H3", "length taken out", "H3.removed_share", "%", at_most("0.5")),
     Row("H3", "pieces left standing", "H3.left_standing", "", at_most("0")),
-    Row("H5", "largest part of bed 1", "H5.largest", "", at_least("0.95")),
     Row(
         "H5",
-        "every vessel of the label, joined in the field alone",
+        "largest part of bed 1, joined in the field alone",
         "H5.in_the_field_alone",
+        "",
+        at_least("0.95"),
+    ),
+    Row(
+        "H5",
+        "the capillaries of the label, joined through the whole network",
+        "H5.largest",
         beside=True,
     ),
     Row("H6", "crossings within a bed", "H6.crossings", "", at_most("10")),
@@ -648,10 +654,11 @@ READ_OTHERWISE: dict[str, str] = {
     "beside a drawn lumen; the package measures the centreline inside a drawn lumen.",
     "H3": "The package reads the record of the maker of the network; the measurement "
     "gave the mean of 50 fields.",
-    "H5": "The package joins the capillaries of the label, by role, through the "
-    "whole network with its margin and takes the projected length in the field; the "
-    "measurement joined every made vessel of the label through the field alone, by "
-    "length in space, which stands beside.",
+    "H5": "The number of the row is read as the measurement read it: every made vessel "
+    "of the label joined through the field alone, by length in space. The number "
+    "beside it is read otherwise: the capillaries of the label, by role, joined "
+    "through the whole network with its margin, by the projected length in the field, "
+    "so that it does not hang on where the field was cut.",
     "I1": "The package gives the arteries of 20 to 70 um together, each eye by itself; "
     "the measurement gave the classes, which stand beside.",
     "H9": "The package takes every node within 25 um of the edge of a network as a "
@@ -676,10 +683,6 @@ NOT_CARRIED: dict[str, str] = {
     "H1": "The second measurement gave a length of 0.44 ± 0.15 mm per mm2. It was taken "
     "with a function that is not in the package; the length of the row is that of the "
     "centrelines of made vessels inside a drawn lumen (`inside_drawn_lumens`).",
-    "H5": "The second measurement gave 0.948 ± 0.022 (0.916 to 0.985), with the vessels "
-    "of the bed joined through the field alone. The number of the row joins the "
-    "capillaries of the bed through the whole network, so that it does not hang on "
-    "where the field was cut; the other reading stands beside.",
 }
 
 # What the second measurement read of the pattern, on the eyes on which the pattern

@@ -3559,33 +3559,41 @@ made.
 **The truth in depth of a scene** (`truth.py`, which draws with `tubes.py`; no data set holds it
 yet). Measured with a script, each run a process of its own, on the dense network as a network of
 the exchange format, with its four depths as the four beds, on the same machine at a load of 5 to
-6: the scene, then what a data set is to make of it before its first scan, in that order. The
+7: the scene, then what a data set is to make of it before its first scan, in that order. The
 truth is drawn, checked and measured while the scene is alive, and dropped before the cover of
 the cells is made. The first time is again the work of the processor, the second the time by the
 clock; a peak is that of the whole process up to that step.
 
 | | `plex_3mm`: 300 A-scans of 10 um, 4 x 4 sample lines, 135,135 pieces in the tables | `angiovue_6mm_hd` at the largest pattern that a data set takes: 512 A-scans of 11.7 um, 8 x 8 sample lines, 431,500 pieces |
 |---|---|---|
-| `build_scene` | 1.3 to 1.7 s (2.4 to 2.5 s) | 3.3 s (6.2 s) |
-| `truth.volume`: the tubes on 64 depth cells, the labels of a voxel and its layer | 1.9 s (3.0 s) | 18.3 s (35.1 s) |
-| `truth.check` | 0.2 s (0.3 s) | 0.9 s (1.8 s) |
-| `truth.measures`: every kind and every bed drawn by itself, eight drawings here | 4.5 s (7.9 to 9.8 s) | 37.4 s (104 s) |
-| `truth.against_cells`, `truth.flipped`, `truth.digest` and, with the truth dropped, `truth.cells` | 0.4 to 0.5 s (0.5 to 0.8 s) | 1.5 s (3.2 s) |
+| `build_scene` | 1.1 to 1.7 s (1.5 to 2.6 s) | 2.9 to 3.3 s (3.9 to 6.2 s) |
+| `truth.volume`: the tubes on 64 depth cells, the labels of a voxel and its layer | 1.9 s (3.0 s) | 13.9 to 18.3 s (19.8 to 35.1 s) |
+| `truth.check` | 0.2 s (0.3 s) | 0.7 to 0.9 s (1.0 to 1.8 s) |
+| `truth.measures`: every kind and every bed drawn by itself, eight drawings here | 4.1 to 4.5 s (6.1 to 9.8 s) | 29.0 to 37.4 s (49 to 104 s) |
+| `truth.against_cells`, `truth.flipped`, `truth.digest` and, with the truth dropped, `truth.cells` | 0.4 to 0.5 s (0.5 to 1.4 s) | 1.3 to 1.5 s (2.6 to 3.2 s) |
 | the arrays of the truth; the cover of all cells | 115 MB; 92 MB | 336 MB; 268 MB |
-| peak after `truth.volume` | 461 MB | 900 MB |
-| peak after the measures, which is that of all the steps above | 530 to 533 MB | 1,204 MB |
+| peak after `truth.volume` | 461 MB | 900 to 908 MB |
+| peak after the measures, which is that of all the steps above | 530 to 537 MB | 1,204 to 1,213 MB |
 | peak after one scan without motion more, with its labels and `truth.shown` (0.03 and 0.2 s) | 581 MB | 1,279 MB |
 
-The 3 mm scene was measured twice, once by the test that holds its process under 1.0 GB and 60 s
-of work (`tests/test_octa_truth.py`), and the largest pattern once. The measures draw the pieces
-of every kind, of every bed and of arteries and veins together, each group by itself: every piece
-is drawn three times in all, which is why they take two to three times as long as the truth. At
-the largest pattern the process stays 0.8 GB under the 2 GB that a data set is held to, where
-1.5 GB had been estimated for it; one band of 16 rows of A-scans with 8 x 8 sample lines is what
-stands beside the arrays while they are drawn. No file was packed or written in these runs, the
-network lists no crossing, and neither a scan that moved nor the scan with every setting off its
-nominal value was taken with the truth in the same process: that is the cost of the data set
-command, which does not write a truth yet.
+The 3 mm scene was measured six times, five of them by the test that holds its process under
+1.0 GB and 60 s of work (`tests/test_octa_truth.py`), and the largest pattern twice. The measures
+draw the pieces of every kind, of every bed and of arteries and veins together, each group by
+itself: every piece is drawn three times in all, which is why they take two to three times as
+long as the truth. One band of 16 rows of A-scans with 8 x 8 sample lines is what stands beside
+the arrays while they are drawn. No file was packed or written in these runs, and the network
+lists no crossing.
+
+The second run at the largest pattern took the scans as the test of that bound takes them (13.8):
+the same scene with pictures of 1,024 pixels and the capillaries of a line as one strand, its
+truth, measures and cells as above, and then, with the truth dropped, the nominal scan and a scan
+with every setting off its nominal value, each with its labels and with `truth.shown`. The peak of
+the process was 1,853 MB: 1,213 MB up to the cells, 1,450 MB after the labels of the first scan,
+in which no A-scan was displaced, and 1,853 MB after those of the second, in which 18,208 A-scans
+read another place, 64 of them beside the field. `truth.shown` took 0.2 and 0.9 s of work. So a
+scene at the bound stays under the 2 GB that a data set is held to with its truth drawn in the
+same process, in one run on a machine that other jobs shared. The data set command does not write
+a truth yet, and what a truth costs there, packed and written, is not measured.
 
 ## 14. References
 

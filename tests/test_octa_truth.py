@@ -268,6 +268,15 @@ def test_the_types_of_the_file_and_the_values_without_a_vessel() -> None:
             len(entry["shape"]),
         )
 
+    # a network without a piece in its tables gives a file without a vessel
+    nodes, segments, meta, grid = the_eye()
+    none = truth.volume(nodes, segments.iloc[:0], meta, grid, CENTRE, FIELD_MM, A_SCANS)
+    truth.check(none, segments.iloc[:0])
+    assert list(none) == list(arrays) and axis_of(none) == (first_cell, cells)
+    for name, value in {**without, "lumen": 0, "vessel": 0, "centreline": -1}.items():
+        assert (none[name] == value).all() and none[name].dtype == arrays[name].dtype
+    assert np.array_equal(none["layer"], arrays["layer"])
+
     # and the two files beside the truth have the arrays that the table gives them
     for name in DEVICES:
         made = the_scene(name)

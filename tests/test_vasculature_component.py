@@ -6,7 +6,8 @@ specification is built through the V&V helpers.
 
 The observer also writes the vessels of the square fields that it is asked for in depth,
 with their capillary beds. One coarse eye is grown with two small fields, and what is
-written of each is held to the network that the package builds of that field by itself.
+written of each is held to the network that the package builds of that field by itself;
+a second, of the longest seed whose field files can be named, is grown with one field.
 The shipped specification asks for no field: its run writes the files that it wrote
 before the package had capillary beds, and no other.
 """
@@ -1688,6 +1689,47 @@ def test_the_fields_are_held_to_the_eye_wherever_the_observer_stands() -> None:
     assert all(type(number) is float for field in listed.capillary_fields for number in field)
     with pytest.raises(ValueError, match="capillary_fields, field 0: A field of 1.0 mm"):
         observer_first([13.0, 3.0, 1.0])
+
+
+def test_a_field_is_written_of_the_eye_of_the_longest_seed(tmp_path: Path) -> None:
+    """What builds a field takes a seed as the growth engine does: a whole number of
+    any length, far beyond 64 bits. The eye of a seed of 215 digits, the longest whose
+    field files can be named, is grown to its end and its field is written. One of the
+    files has a name of the 255 characters that a file system holds, the four read
+    back as a network, and the seed stands in the description digit for digit: that of
+    the network, that of its layers and that of the eye of which it is a field."""
+    seed = 10**214 + 3
+    assert len(str(seed)) == 215 and seed >= 2**64 and int(float(seed)) != seed
+    try:
+        held = os.pathconf(tmp_path, "PC_NAME_MAX")
+    except (AttributeError, OSError, ValueError):
+        held = LONGEST_FILE_NAME
+    if held < LONGEST_FILE_NAME:
+        pytest.skip(f"the file system of {tmp_path} holds names of {held} characters")
+
+    directory = tmp_path / "results"
+    sim, vasculature = build(
+        seed=seed,
+        observer={"output_directory": str(directory), "capillary_fields": [0.0, 0.0, 0.2]},
+    )
+    simulation.run_development(sim)
+    sim.finalize()
+    assert vasculature.seed == seed and not dataset.unfinished(vasculature.state)
+    written = sorted(path.name for path in directory.iterdir())
+    assert written == sorted(eye_files(seed) + field_files(seed, 0))
+    assert max(map(len, written)) == LONGEST_FILE_NAME
+
+    nodes, segments, meta, layer_grid = interchange.load(
+        directory / f"capillaries_seed{seed}_field0"
+    )
+    interchange.validate(nodes, segments, meta, layer_grid)
+    assert (segments["kind"] == interchange.CAPILLARY).sum() > 2000
+    of_the_layers = meta["parameters"]["layers"]["seed"]
+    for said in (meta["seed"], meta["provenance"]["seed"], of_the_layers):
+        assert said == seed and type(said) is int
+    eye = network.load_network(directory / f"vessel_network_seed{seed}.parquet")
+    assert eye.attrs["metadata"]["seed"] == seed
+    pd.testing.assert_frame_equal(eye, vasculature.vessel_nodes())
 
 
 ##########################

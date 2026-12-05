@@ -1,10 +1,12 @@
 *.csv.bz2
 *.npz
 
-# What vnv_report and vnv_blind_panel write where they are run unless told otherwise
+# What vnv_report, vnv_blind_panel and vnv_capillary_report write where they are run unless
+# told otherwise
 vnv_report/
 blind_panel/
 blind_panel_key/
+vnv_capillary_report/
 
 # The results directory of the README's `simulate run ... -o results`
 /results/

@@ -463,16 +463,17 @@ def waves(
     component c are the hashes of (c, n, 0) for the wavelength, (c, n, 1) for the
     direction and (c, n, 2) for the phase. Without a component they are those of
     (n, 3), (n, 1) and (n, 2): another noise than component 0 of the same stream. The
-    noises of the layer model are made without a component, each in a stream of its
-    own, and every noise of the pattern of the capillary beds with one, 0 where it has
-    no other.
+    noises of the layer model and the two of the waviness of the tissue (``warp_x``,
+    ``warp_y``) are made without a component, each in a stream of its own, and every
+    other noise of the pattern of the capillary beds with one, 0 where it has no other.
 
     The two are also computed in two ways, each as the tissue that reads it was made.
     With a wavelength between a and b at the share s of the way, in the logarithm, a
     wave vector without a component is 2 pi / (a (b / a)^s), one wave at a time with
     the functions of the C library. With a component it is 2 pi / exp(ln a + (ln b -
     ln a) s) and the direction is taken with numpy's functions over all waves at once,
-    which is the arithmetic that the pattern of the beds was built and measured with.
+    which is the arithmetic that those noises of the pattern were built and measured
+    with.
     The two differ in their last digits only, which is enough to matter: grown from a
     noise that differs in its sixteenth digit, a capillary bed comes out as another
     bed. Neither way of computing may therefore be exchanged for the other.

@@ -25,6 +25,13 @@ the same eyes with calibers that differ more from eye to eye; the calibrated spr
 been judged by a panel. The judges were AI vision models, not ophthalmologists or trained
 graders; no human has graded these images.
 
+**The capillary beds.** On a finished eye the package builds the capillary beds of a square
+field, in three dimensions ([model.md](model.md), section 12). They have been measured, row
+by row, on fields of eight eyes (section 3.9), and they have not been judged: no panel has
+seen them, and the package makes no image of an instrument in which they could be held
+beside a real one. Everything above is said of the arterioles and venules of the eye, which
+the beds do not change.
+
 Contents: [1. The reference data](#1-the-reference-data) ·
 [2. The observation model](#2-the-observation-model) ·
 [3. The scorecards](#3-the-scorecards) ·
@@ -135,9 +142,9 @@ that were trained on simulated images. Four rules follow, and they have no excep
 - Commercial use, by anyone, needs the permission of the dataset's authors.
 
 The package does not download ROSE. Whoever wants to repeat a step that uses it asks the
-authors for the data and puts it into the cache directory. One number measured on ROSE-O is in
-the package, with its citation: the crossings of an artery and a vein that are marked on the
-images (section 3.9).
+authors for the data and puts it into the cache directory. Two numbers measured on ROSE-O are
+in the package, each with its citation: the crossings of an artery and a vein that are marked
+on the images, and the length of the vessels that are labelled on them (section 3.9).
 
 ## 2. The observation model
 
@@ -396,9 +403,9 @@ calibers that they had there.
 ## 3. The scorecards
 
 Two sets of numbers are computed for a simulated eye, both against the 15 real eyes. They are
-diagnostics. There is no composite score and none should be made (section 5). A third set, for
-a three-dimensional network with its capillary beds, is in the package and has no network of
-the model to measure yet (3.9).
+diagnostics. There is no composite score and none should be made (section 5). A third set is
+read on the capillary beds of a field, a three-dimensional network, with a command of its
+own (3.9).
 
 ### 3.1 The anatomy scorecard (`vnv/anatomy.py`)
 
@@ -1307,112 +1314,139 @@ the refinement was aimed at, a bar of trunk across the disc, rails, and one eye 
 are not among its 49 quantities, while the new nerve head, which the judges still fault first,
 costs it three counts of veins at the disc and the alternation round it.
 
-### 3.9 Measurements on a network with its capillary beds (`vnv/capillary_anatomy.py`)
+### 3.9 The capillary beds: measurements on a network (`vnv/capillary_anatomy.py`, `vnv/capillary_report.py`)
 
-The scorecards above read the arterioles and venules of the node table. `capillary_anatomy`
-is their counterpart for a **network**: the three-dimensional vessels of one field of one eye,
-drawn vessels and capillaries, as the exchange format holds them ([model.md](model.md),
-section 12.4). **The package makes no such network yet.** Nothing has been measured with this
-module on an eye of the model, and this section has no table of results. What exists is the
-measurements, their targets and their tests, one of which measures three networks that
-earlier generators of capillary beds made.
+The scorecards above read the arterioles and venules of the node table. The capillary beds
+are read on a **network**: the three-dimensional vessels of one field of one eye, drawn
+vessels and capillaries, as the package builds them and as the exchange format holds them
+([model.md](model.md), section 12). `capillary_anatomy` measures a network, and the command
+`vnv_capillary_report` grows eyes, builds fields of them and writes what it measured beside
+the value of every quantity, row by row. What stands in this section is diagnostics in the
+sense of section 5: there is no sum of the rows and no count of how many are met, and none
+is to be made. Whether the beds look like those of a retina is not decided here: the
+package makes no image of an instrument, no picture of the beds has been judged by anyone,
+and no panel has seen them.
 
     from vivarium_eye_vessels.vnv import capillary_anatomy as ca
 
-    net = ca.load("out/eye2001_fovea3mm")        # or ca.network(nodes, segments, meta, layer_grid)
+    net = ca.load("out/eye2001_fovea6mm")        # or ca.network(nodes, segments, meta, layer_grid)
     ca.bed_lengths(net)                          # mm of vessel per mm^2, by bed
     ca.bed_loops(net, bed=3)["wall_to_wall"]     # the loops of the deep bed
     ca.avascular_zone(net)["area_mm2"]
+    ca.crossings_without_a_junction(net)         # lumens that run through each other
     ca.capillary_flow(net)["beds"]               # speed and its unevenness, bed by bed
 
-**What is measured.** `TARGETS` lists 53 quantities in eleven groups, each with the value
+**What is measured.** `TARGETS` lists 72 quantities in twelve groups, each with the value
 that it has in real eyes or that any network must have, a tolerance for the mean of eight
 eyes, its source where it names one, what kind of value it is (`kind`, below) and the
-functions that measure it: 43 functions in all, which with three that they share (`loops`,
-`depth_layer`,
-`vessels_between_junctions`) and the two that make a `Network` (`network`, `load`) are the
-public functions of the module. They never change a network and do not validate it: a
-network that breaks a rule of the format can be measured too, and part of what is measured
-is whether it does.
+functions that measure it: 56 functions in all, which with `network` and `load`, which make
+a `Network`, and with `loops`, `whole_loops`, `depth_layer`, `vessels_between_junctions`,
+`labelled` and `compare_fields` are the 64 public functions of the module. They never change
+a network and do not validate it: a network that breaks a rule of the format can be
+measured too, and part of what is measured is whether it does.
 
 | Group | Quantities | What |
 |---|---|---|
-| A | 7 | how much of each bed there is and how it is meshed, in a window of 1 mm at 2 mm nasal of the fovea: length per area by bed label and by depth, the area of the loops and how closed the mesh is, the lumen of the capillaries, the junctions, the length of a capillary over its chord |
-| B | 3 | the beds about the fovea: capillary length in bands outside the outline of the avascular zone and in rings about the foveal centre |
+| A | 10 | how much of each bed there is and how it is meshed, in a window of 1 mm at 2 mm nasal of the fovea: length per area by bed label and by depth, the area of the loops and how closed the mesh is, the lumen of the capillaries, the junctions, the length of a capillary over its chord, loops that are slivers; and in the ring 0.5 to 1.4 mm about the fovea how much a bed differs between eyes and the intermediate bed over the superficial |
+| B | 4 | the beds about the fovea: capillary length in bands outside the outline of the avascular zone and in rings about the foveal centre, and the direction of the superficial capillaries to the radius |
 | C | 7 | depth and eccentricity: the maxima of the depth profile and the separations of the beds at 1 mm temporal, where the intermediate bed ends, the bed of the nerve fibre layer about the nerve head, the deep bed in the temporal periphery |
-| D | 6 | the avascular zone: its area and its shape, whether a vessel reaches into the zone that a network declares, the inner retina at the innermost capillaries, the zone of each bed, whether the innermost ring of capillaries is one closed chain |
-| E | 6 | how the beds hang on the drawn vessels: bare tips, the first bed that the blood of an arterial pathway meets, where the blood of the deep bed comes from, collecting venules, pathways per area |
-| F | 9 | flow: whether blood is kept at every node, what the beds deliver to the veins, flow and speed in the capillaries and how uneven the speed is, the pressures of the drawn trees where the beds hang on them, ties through which blood runs the wrong way, the speed in the innermost ring |
-| G | 4 | the trees: crossings of an artery and a vein in a field of 3 mm at the fovea, vessels across a circle of 1.2 mm about it, lumens of an artery and a vein that run through each other |
-| H | 5 | what cannot be: capillaries inside the lumen of a drawn vessel, drawn vessels below the inner retina, what the maker of a network took out of it, places that found no junction, a bed that does not hang together |
+| D | 7 | the avascular zone: its area and its shape, whether a vessel reaches into the zone that a network declares, the inner retina at the innermost capillaries, the zone of each bed, whether the terminal ring is one closed chain, the zone on the graph over the one that is declared |
+| E | 8 | how the beds hang on the drawn vessels: bare terminals, the first bed that the blood of an arterial pathway meets, where the blood of the deep bed comes from, collecting venules, the share of venous pathways with blood of the deep bed, pathways per area, the draining places of the intermediate bed, the order of the deep bed about its venules |
+| F | 9 | flow: whether blood is kept at every node, what the beds deliver to the veins, flow and speed in the capillaries and how uneven the speed is, the pressures of the trees where the beds hang on them, roots through which blood runs the wrong way, the speed in the terminal ring |
+| G | 8 | the trees in a field of 3 mm at the fovea: crossings of an artery and a vein among the labelled vessels and by lumen, vessels across a circle of 1.2 mm, lumens of an artery and a vein that run through each other, whether every vessel that a fundus photograph shows is kept whole, drawn vessels of one kind that cross, the length of the labelled vessels |
+| H | 8 | what cannot be: capillaries inside the lumen of a drawn vessel, drawn vessels below the inner retina, what the removal took out and left, a bed that does not hang together, lumens that run through each other within a bed, between beds and between a bed and a vessel between beds, and vessels on no way from an artery to a vein |
 | I | 4 | the capillary-free zone beside the drawn vessels, by class of vessel |
-| J | 1 | two fields of one eye: whether the smaller is a part of the larger, piece for piece |
 | K | 1 | whether the deep bed lies in the slab that each of three devices calls deep (`SLAB_RULES`) |
+| L | 3 | order in a bed: the direction of the capillaries to the way from the nearest artery to the nearest vein, capillaries that run side by side, and how far a vessel runs straight on through junctions |
+| M | 3 | the intermediate bed in depth: whether it lies in the thickness in which it belongs, how steep its capillaries are, and its loops level by level |
 
 **How.** A length per area is the projected length of the centrelines in a region over the
 area of the region, taken exactly: every piece is cut into parts of at most 2 um, and a part
 counts where its middle lies. Loops and the avascular zone are found on a picture of the
 projected centrelines (pixels of 0.5 and of 1 um), on which a line is drawn wide enough to
-close. The loops of a window are those of its own vessels: of the chosen pieces those are
-drawn of which a part lies in the window, so a vessel whose axis runs outside it closes no
-loop at its border, however far its lumen reaches in. A bed is read twice: by the label that
-the files give its vessels, and by depth, in the slabs in which histology counted the beds
-(`DEPTH_LAYERS`) and as an instrument finds them, as the maxima of the profile along depth
-blurred to an axial resolution of 6.3 um.
+close. A bed is read twice: by the label that the files give its vessels, and by depth, in
+the slabs in which histology counted the beds (`DEPTH_LAYERS`) and as an instrument finds
+them, as the maxima of the profile along depth blurred to an axial resolution of 6.3 um.
 Where blood is followed through a network (which bed it came through, what share of it
 passed a vessel of some kind), it is mixed at every node in proportion to the flows that
 arrive. What a function counts, it counts in the window that it is given or, where it takes
 none, in the field without its margin, because a node in the margin may have lost a piece to
 the cut.
 
+**Two readings.** The roles of the format say what a vessel was made as (model.md, 12.4). A
+reader who does not know them takes a network by lumens and labels: a *capillary by lumen*
+is a vessel that is not drawn and thinner than 10 um, whatever its role; a *vessel between
+junctions* is a chain of pieces between two nodes at which three or more pieces meet or a
+drawn vessel stands, found on the graph and not read from the column `strand`; a
+*collecting venule of the deep bed* is a vein between beds of 10 um or more that stands on
+a node of the deep bed. The two readings differ where an arteriole or a venule of a bed is
+thinner than 10 um, or a capillary wider. A function says which one it takes; those rows
+that were measured on networks of several makers read by lumen. A drawn vessel is
+*labelled*, an arteriole or a venule to whoever labels the large vessels of an image, when
+its lumen is 15 um or more in an eye of average caliber (`labelled`), for which a network
+has to say whose eye it is (the traits `caliber` and `vein_to_artery` in its description).
+
 **What a network holds.** A network ends where its field and its margin end, and a
 measurement is of a place: a window, a ring or a circle about the fovea, a band about the
-avascular zone, the fovea itself.
-A place that the network does not hold is refused with a `ValueError` that names the place
-and the field. No vessel there is not a bed of length 0: the windows of the sources lie 2 mm
-nasal and 1 mm temporal of the fovea, and a field of 3 mm at the fovea does not hold the
-first. A length is taken as far as field and margin, where the network has every piece;
-nodes are counted as far as the field. A zone is looked for where the field holds the
-fovea. Where one entry of a larger answer is of a ring that the field does not hold (the
-collecting venules per area of the parafovea), that entry is NaN. A bed label that the
-format does not have, a choice of pieces that is not one truth value for each piece, and
-what is no `Network` (a table, say) are refused as well.
+avascular zone, the fovea itself. A place that the network does not hold is refused with a
+`ValueError` that names the place and the field. No vessel there is not a bed of length 0:
+the windows of the sources lie 2 mm nasal and 1 mm temporal of the fovea, and a field of
+3 mm at the fovea does not hold the first, which is why the report builds a field of 4 mm
+at (0.5, 0) beside it. A length is taken as far as field and margin, where the network has
+every piece; nodes are counted as far as the field. Where one entry of a larger answer is
+of a ring that the field does not hold, that entry is NaN. A bed label that the format does
+not have, a choice of pieces that is not one truth value for each piece, what is no
+`Network` and what is no box are refused as well.
 
-**Two definitions in full**, because they differ from what their short names say:
+**Three definitions in full**, because they differ from what their short names say:
 
 - **Blood is kept (F1)** at a node when what arrives and what leaves differ by no more than
-  1e-9 of its throughput, half the sum of the sizes of its flows. Looked at are the nodes
-  of the field whose pieces are all solved, also a node at which one piece ends: blood that
-  runs into a blind end, or out of the tip of an artery on which nothing hangs, is lost
-  there. Left out are the nodes on venous vessels of the node table, whose flows are
-  nominal; a node of the node table without a parent, the root of a tree, where blood
-  enters; and a node whose flows add up to no more than 0.004 pL per second, where a
-  difference is the last digit of a solver.
-- **The pressures (F7)** are those of the drawn trees at the nodes where the beds hang on
-  them. By the format a node of a drawn vessel carries the pressure of its tree, and at an
-  arterial root the beds are given a flow, not a pressure: the difference is what the trees
-  leave between their roots, not what a solve of the beds found. The pressure that the beds
-  need at each arterial root is in the report of the maker, `meta["flow"]["roots"]`.
+  1e-9 of its throughput. The beds are solved with the stems, and the kept segments carry
+  the flow of their tree, which a solve of the beds does not balance; looked at are
+  therefore the nodes of the field on which a made piece or a piece of a stem stands and no
+  kept segment, and whose pieces are all solved. A node at which one piece ends is looked at
+  as any other: blood that runs into a blind end is lost there. Left out is a node whose
+  flows add up to no more than 0.004 pL per second, where a difference is the last digit of
+  a solver.
+- **The pressures (F7)** are those of the trees at the roots: the nodes of kept segments on
+  which a piece stands that is no kept segment. By the format a node of a kept segment
+  carries the pressure of its tree, and at an arterial root the beds are given a flow, not a
+  pressure: the difference between the arterial and the venous roots is what the trees
+  leave between them, not what the solve of the beds found. The pressure that the beds need
+  at each arterial root is in the description of the network, `meta["flow"]["roots"]`,
+  beside that of the tree, and the row reports both.
+- **Blood delivered over blood labelled (F2)** counts, tile by tile, what the vessels of
+  the solve deliver into the nodes of kept veins on which they stand, over the flow with
+  which the vein is labelled at those nodes. The label of a kept vein grows at every row of
+  the vein, and the solve delivers only where one of its vessels stands on the vein, so with
+  the solve of the package the row cannot read 1 whatever the beds do: it is printed and is
+  not read as a finding about the beds.
 
 **What the targets are, and are not.**
 
-- **Sources.** Eighteen of the 53 name the publication or the dataset in which their value was
-  measured, by author and year (`kind` is `"measured"`). Twenty-one state what must or should
-  hold of any network: a count of 0, a share of 1, a ring that is closed (`"required"`); such
-  a value is a condition and no measurement of an eye, and a report must not print it as
-  one. Fourteen give a measured or an estimated value without naming where it was measured
-  (`"unsourced"`).
-- **Five are conditions of one design of the beds** (`first_design`): a mesh of closed loops
-  (A4), junctions of three vessels (A6), a ring that is one chain of its role (D6), and two
-  reports of the maker of a network (H3, H4). They stand until a generator of beds is in
-  the package, which may meet them, change them or leave them out.
-- **One number is from ROSE-O** (section 1): the crossings of an artery and a vein in a field
-  of 3 mm at the fovea, 17.2 with a standard deviation of 8.4, marked on 39 images (Ma et al.
-  2021; Hao et al. 2022; doi:10.5281/zenodo.12775880). G1 and G2 hold it. No image and no
-  label of the dataset is in the package, and a test requires the citation beside the number.
-- **Values and tolerances are text.** No function holds a measurement against its target,
-  and there is no sum of the 53 and none is to be made (section 5). The test file states
-  the 53 values, tolerances, sources and kinds a second time, so that a slip in one of them
+- **Sources.** Twenty-four of the 72 name the publication or the dataset in which their
+  value was measured, by author and year (`kind` is `"measured"`). Twenty-seven state what
+  must or should hold of any network: a count of 0, a share of 1, a ring that is closed
+  (`"required"`); such a value is a condition and no measurement of an eye, and a report
+  must not print it as one. Twenty-one give a measured or an estimated value without naming
+  where it was measured (`"unsourced"`). The references of this document list only the
+  sources that were checked for it; the others are named in `TARGETS` as they were given.
+- **Three rows are held against numbers from ROSE-O** (section 1): the crossings of an
+  artery and a vein in a field of 3 mm at the fovea, 17.2 with a standard deviation of 8.4,
+  marked on 39 images (G1 among the labelled vessels and G2 by lumen), and the length of
+  the labelled vessels, 4.4 mm per mm^2 for vessels drawn three pixels wide or wider (G7;
+  Ma et al. 2021; Hao et al. 2022; doi:10.5281/zenodo.12775880). No image and no label of
+  the dataset is in the package, and a test requires the citation beside each number.
+- **One row is held against hand tracings of capillaries** (B4, the direction of the
+  superficial capillaries to the radius): regions 1 to 30 of a set of tracings, measured
+  twice, each time with other code, and not verified since. Regions 31 to 55 of that set,
+  the test folders of ROSE-1 and all of OCTA-500 were not read for any number here or in
+  the model.
+- **Values and tolerances are text** in `TARGETS`, and no function of `capillary_anatomy`
+  holds a measurement against its target. The report does: `capillary_report.ROWS` has 209
+  numbers of the 72 targets, each with a tolerance that is made of the numbers that stand in
+  the text of its target, which a test holds. The test file of the measurements states the
+  72 values, tolerances, sources and kinds a second time, so that a slip in one of them
   fails a test.
 - **The definition on the side of the real eyes is not tested.** For the anatomy scorecard a
   target and its measurement on the network are one definition, held to each other on
@@ -1422,59 +1456,353 @@ what is no `Network` (a table, say) are refused as well.
 - **A target says what its function measures.** F6 is the mean speed in the capillaries of
   the deep bed over that in the capillaries of the beds above it taken together, the labels
   0 to 2: a mean over the vessels of the three labels, not the mean of their three means.
-  In a field at the fovea, which has no bed of the nerve fibre layer, that is the speed in
-  bed 3 over that in beds 1 and 2.
-- **Four quantities read what the maker of a network reports about its own work**, under
-  keys of the description that the format does not fix: what was taken out of the beds
-  (`meta["removed"]`, H3), the places that found no junction (`meta["flow"]["places_far"]`,
-  H4), the layer without red cells at the wall of a capillary
+  H5 is the share of the superficial bed in its largest part when the bed is joined through
+  the pieces of the field alone, as it was measured; the reading through the whole network
+  with its margin stands beside it and is not the row.
+- **Three quantities read what the maker of a network reports about its own work**, under
+  keys of the description that the format does not fix: what the removal took out and left
+  (`meta["removed"]`, H3), the layer without red cells at the wall of a capillary
   (`meta["flow"]["cell_free_layer_um"]`, F3; 0.9 um where a network does not say) and the
   share of arterial roots whose pressure in the tree lies below the one that the beds need
-  (`meta["flow"]["roots_below"]`, F7). No maker of networks is in the package: whoever
-  writes one writes these keys so, or the functions follow.
+  (`meta["flow"]["roots_below"]`, F7).
+
+**The report** (`vnv_capillary_report`, `capillary_report.evaluate`). In this order: the
+measuring functions on networks of another maker, where such networks and the report of a
+measurement that was made on them are given (`--networks`, `--measured`); every eye as a
+field of 3 mm at the fovea and as one of 4 mm at (0.5, 0), under both rules for what a
+network draws of the node table (model.md, 12.6) and with the blood solved; every field a
+second time with a halo of 0.6 mm, for the reach of the rules; the fields away from the
+fovea (6 mm at the fovea, 4.5 mm on the nerve head, 3 mm at (-4.24, 4.24), and that field
+with a critical thickness two standard deviations above the mean), which the command builds
+with every row drawn; and pictures of the superficial vessels and of the deep bed, the
+lumens projected by the rule of the masks of a dataset: geometry, no images of an
+instrument. A row is read by itself, of the mean over the eyes against the tolerance of its
+target: *inside*; *near*, outside by less than the standard deviation between the eyes;
+*outside*; *reported*, for a number without a tolerance; *not measured*. Beside it stands
+the number of single eyes outside the tolerance. The reading is of the mean alone: a row
+can read inside while most single eyes lie outside. The command writes `summary.md`,
+`rows.csv`, `values.csv` with every number of every network, `reach_and_cost.csv`,
+`report.json`, `refused.json` with what a network did not allow to be measured and why,
+`pictures/` and `networks/`, the record from which `--resume` goes on.
+
+**The run of this section.** Eight eyes, the seeds 2001 to 2008, with the defaults of the
+package (a halo of 1.0 mm); the far fields of the eyes 2001 and 2002; and, as networks of
+another maker, the networks that the prototype of the pattern saved (model.md, 12.13): 3 mm
+at the fovea of its eyes 6001 to 6008 and 6 mm at the fovea of eye 6001. The run took 45
+minutes (4 to 5 December 2026) and measured 39 networks of the package. The far fields
+under the rule of kept segments and stems were measured beside the command, through
+`capillary_report.evaluate`, for the same two eyes. For this document the 3 mm field of eye
+2001 with kept segments and stems was grown, built and measured again: all 155 numbers of
+it came out as the run has them, to the last digit. A cell of the tables is the mean ± the
+standard deviation between the eyes, then the reading of the mean and the number of single
+eyes outside the tolerance. "The prototype's networks" are measured by the same functions
+of the package; they are not eyes of the package, and their column is there to show what a
+row reads on the pattern as it was built and measured.
+
+*Table 1: 3 mm at the fovea, the rows with a tolerance.*
+
+| Row | Number | Tolerance | Kept segments and stems | Every row drawn | The prototype's networks |
+|---|---|---|---|---|---|
+| A6 | share of junctions of four or more | at most 0.1 | 0.0342 ± 0.00493 (inside; 0 of 8) | 0.0408 ± 0.00484 (inside; 0 of 8) | 0.0431 ± 0.00564 (inside; 0 of 8) |
+| A7 | length over chord | at least 1.1 | 1.15 ± 0.00995 (inside; 0 of 8) | 1.16 ± 0.0117 (inside; 0 of 8) | 1.16 ± 0.00856 (inside; 0 of 8) |
+| B1 | superficial bed, 0 to 45 um, mm per mm^2 | 28 to 37 | 32.7 ± 2.43 (inside; 1 of 8) | 32.8 ± 2.97 (inside; 0 of 8) | 33.6 ± 2.46 (inside; 1 of 8) |
+| B2 | first 200 um over the plateau | 0.7 to 0.86 | 0.858 ± 0.0598 (inside; 3 of 8) | 0.917 ± 0.0554 (outside; 7 of 8) | 0.914 ± 0.069 (near; 7 of 8) |
+| B3 | 300 to 400 um, mm per mm^2 | 28 to 42 | 42.9 ± 8.81 (near; 5 of 8) | 43.8 ± 8.28 (near; 3 of 8) | 34 ± 9.4 (inside; 3 of 8) |
+| B3 | 400 to 800 um, mm per mm^2 | 36.8 to 55.2 | 48.3 ± 7.22 (inside; 1 of 8) | 47.5 ± 6.24 (inside; 1 of 8) | 48.3 ± 2.96 (inside; 0 of 8) |
+| C1 | first maximum, um | 55 to 79 | 78 ± 18.5 (inside; 2 of 8) | 81.9 ± 20 (near; 3 of 8) | 75.4 ± 21 (inside; 2 of 8) |
+| C1 | second maximum, um | 103 to 127 | 121 ± 10.7 (inside; 2 of 8) | 121.5 ± 11.4 (inside; 3 of 8) | 115.2 ± 12.2 (inside; 2 of 8) |
+| C1 | third maximum, um | 145 to 169 | 156.1 ± 7.54 (inside; 0 of 8) | 156.2 ± 7.07 (inside; 0 of 8) | 152.5 ± 7.48 (inside; 1 of 8) |
+| C2 | bed 1 to bed 2, um | 40 to 56 | 52.7 ± 4.09 (inside; 2 of 8) | 57.2 ± 4.97 (near; 5 of 8) | 53.6 ± 3.74 (inside; 2 of 8) |
+| C2 | bed 2 to bed 3, um | 34 to 50 | 40 ± 1.66 (inside; 0 of 8) | 39.5 ± 2.35 (inside; 0 of 8) | 38.8 ± 3.17 (inside; 0 of 8) |
+| D1 | mean area, mm^2 | 0.253 to 0.303 | 0.259 (inside; 0 of 300) | 0.259 (inside; 0 of 300) | not measured |
+| D1 | standard deviation of the area, mm^2 | 0.08 to 0.12 | 0.104 (inside; 0 of 300) | 0.104 (inside; 0 of 300) | not measured |
+| D2 | acircularity at 10 um | 1.1 to 1.22 | 1.08 ± 0.027 (near; 6 of 8) | 1.08 ± 0.027 (near; 6 of 8) | 1.1 ± 0.0221 (near; 4 of 8) |
+| D2 | axis ratio | 1.12 to 1.24 | 1.14 ± 0.106 (inside; 7 of 8) | 1.14 ± 0.106 (inside; 7 of 8) | 1.19 ± 0.0852 (inside; 5 of 8) |
+| D2 | interquartile range of the long axis, degrees | 40 to 56 | 32.4 (outside; 0 of 8) | 32.4 (outside; 0 of 8) | 56.6 (outside; 0 of 8) |
+| D3 | deepest point inside the outline, um | at most 3 | 0.17 ± 0.133 (inside; 0 of 8) | 0.153 ± 0.111 (inside; 0 of 8) | 1.21 ± 2.25 (inside; 2 of 8) |
+| D4 | inner retina at the ring, um | 62 to 72 | 65.6 ± 9.12 (inside; 4 of 8) | 65.5 ± 9.29 (inside; 4 of 8) | 71 ± 6.63 (inside; 5 of 8) |
+| D5 | bed 1, um | 395 to 635 | 412 ± 63.1 (inside; 3 of 8) | 412 ± 63.1 (inside; 3 of 8) | 497.5 ± 81.3 (inside; 1 of 8) |
+| D5 | bed 2, um | 402 to 642 | 515.9 ± 70.1 (inside; 1 of 8) | 519.6 ± 66.3 (inside; 1 of 8) | 590.1 ± 73.9 (inside; 2 of 8) |
+| D5 | bed 3, um | 620 to 860 | 648.7 ± 67.9 (inside; 3 of 8) | 640 ± 67.6 (inside; 3 of 8) | 728.6 ± 99.8 (inside; 2 of 8) |
+| D6 | eyes with a closed chain (1 is yes) | at least 1 | 1 ± 0 (inside; 0 of 8) | 1 ± 0 (inside; 0 of 8) | 1 ± 0 (inside; 0 of 8) |
+| E1 | bare terminals | at most 0 | 0 ± 0 (inside; 0 of 8) | 0 ± 0 (inside; 0 of 8) | 0 ± 0 (inside; 0 of 8) |
+| E2 | superficial first, % | 72 to 86 | 63.5 ± 7.93 (outside; 7 of 8) | 75.4 ± 2.74 (inside; 0 of 8) | 78.2 ± 6.97 (inside; 3 of 8) |
+| E2 | intermediate first, % | 14 to 28 | 36.5 ± 7.93 (outside; 7 of 8) | 24.6 ± 2.74 (inside; 0 of 8) | 21.6 ± 7.14 (inside; 3 of 8) |
+| E2 | deep first, % | -7 to 7 | 0 ± 0 (inside; 0 of 8) | 0 ± 0 (inside; 0 of 8) | 0.169 ± 0.478 (inside; 0 of 8) |
+| E3 | inlets not from the intermediate bed, % | at most 1 | 0.0477 ± 0.135 (inside; 0 of 8) | 0 ± 0 (inside; 0 of 8) | 0.452 ± 0.719 (inside; 2 of 8) |
+| E4 | collecting venules, per mm^2 | 3 to 5 | 2.84 ± 0.515 (near; 5 of 8) | 3.86 ± 0.395 (inside; 0 of 8) | 4.33 ± 0.695 (inside; 1 of 8) |
+| E4 | their lumen, um | 15 to 21 | 19.3 ± 0.765 (inside; 0 of 8) | 19.4 ± 0.762 (inside; 0 of 8) | 19.2 ± 1.07 (inside; 1 of 8) |
+| E5 | venous pathways with deep blood, % | 28 to 46 | 44 ± 6.62 (inside; 4 of 8) | 40.6 ± 6.71 (inside; 2 of 8) | 43.7 ± 11.8 (inside; 6 of 8) |
+| E6 | feeding pathways, per mm^2 | 7 to 13 | 5.96 ± 0.954 (outside; 7 of 8) | 6.63 ± 1.28 (near; 5 of 8) | 6.4 ± 0.985 (near; 6 of 8) |
+| E6 | draining pathways, per mm^2 | 7 to 13 | 6.31 ± 1.09 (near; 6 of 8) | 6.93 ± 1.08 (near; 4 of 8) | 6.03 ± 0.901 (outside; 7 of 8) |
+| F1 | nodes out of balance | at most 0 | 0.125 ± 0.354 (near; 1 of 8) | 0.125 ± 0.354 (near; 1 of 8) | 0.25 ± 0.707 (near; 1 of 8) |
+| F2 | least of the tiles | 0.9 to 1.1 | 1.1 ± 0.327 (inside; 8 of 8) | 1.56 ± 0.139 (outside; 8 of 8) | 1.64 ± 0.102 (outside; 8 of 8) |
+| F2 | most of the tiles | 0.9 to 1.1 | 3.09 ± 0.987 (outside; 8 of 8) | 2.87 ± 0.353 (outside; 8 of 8) | 2.87 ± 0.273 (outside; 8 of 8) |
+| F3 | flow per capillary, pL per s | 14.92 to 24.88 | 28.4 ± 7.98 (near; 6 of 8) | 17 ± 4.09 (inside; 1 of 8) | 14.8 ± 3.41 (near; 4 of 8) |
+| F3 | speed of red cells, mm per s | 1 to 1.6 | 1.61 ± 0.344 (near; 5 of 8) | 0.99 ± 0.179 (near; 3 of 8) | 0.887 ± 0.235 (near; 6 of 8) |
+| F4 | bed 1 | at most 0.9 | 1.35 ± 0.148 (outside; 8 of 8) | 1.47 ± 0.0886 (outside; 8 of 8) | 1.43 ± 0.127 (outside; 8 of 8) |
+| F4 | bed 2 | at most 0.9 | 1.2 ± 0.0633 (outside; 8 of 8) | 1.21 ± 0.0667 (outside; 8 of 8) | 1.18 ± 0.0496 (outside; 8 of 8) |
+| F4 | bed 3 | at most 0.95 | 1.13 ± 0.0581 (outside; 8 of 8) | 1.1 ± 0.0419 (outside; 8 of 8) | 1.14 ± 0.0481 (outside; 8 of 8) |
+| F5 | bed 1, % | at most 6 | 14.2 ± 1.45 (outside; 8 of 8) | 15.2 ± 1.3 (outside; 8 of 8) | 14.4 ± 1.25 (outside; 8 of 8) |
+| F5 | bed 2, % | at most 6 | 11.4 ± 0.73 (outside; 8 of 8) | 11.5 ± 0.912 (outside; 8 of 8) | 11.4 ± 0.685 (outside; 8 of 8) |
+| F5 | bed 3, % | at most 6 | 11.5 ± 1.12 (outside; 8 of 8) | 11.7 ± 1.46 (outside; 8 of 8) | 11.8 ± 1.11 (outside; 8 of 8) |
+| F6 | deep over upper | 0.55 to 0.85 | 1.27 ± 0.113 (outside; 8 of 8) | 0.738 ± 0.0599 (inside; 0 of 8) | 0.7 ± 0.0649 (inside; 0 of 8) |
+| F8 | venous roots that give blood, % | at most 1 | 0.524 ± 1 (inside; 2 of 8) | 4.28 ± 1.01 (outside; 8 of 8) | 4.46 ± 1.65 (outside; 8 of 8) |
+| F9 | ring over plateau | at least 0.6 | 0.713 ± 0.342 (inside; 4 of 8) | 0.213 ± 0.0866 (outside; 8 of 8) | 0.342 ± 0.253 (outside; 7 of 8) |
+| G1 | crossings among labelled vessels | 10 to 28 | 7.62 ± 4.03 (near; 5 of 8) | 20.2 ± 5.01 (inside; 1 of 8) | 20.4 ± 4.9 (inside; 0 of 8) |
+| G2 | crossings of 15 um and more | 10 to 28 | 11.5 ± 5.95 (inside; 4 of 8) | 30.1 ± 9.8 (near; 4 of 8) | 22.6 ± 6.07 (inside; 2 of 8) |
+| G4 | pairs with overlapping lumens | at most 0 | 0.125 ± 0.354 (near; 1 of 8) | 0.5 ± 1.07 (near; 2 of 8) | 0.75 ± 1.16 (near; 3 of 8) |
+| G5 | segments not whole | at most 0 | 0 ± 0 (inside; 0 of 8) | 0 ± 0 (inside; 0 of 8) | not measured |
+| G5 | wide pieces of stems | at most 0 | 0 ± 0 (inside; 0 of 8) | 0 ± 0 (inside; 0 of 8) | not measured |
+| G6 | crossings of drawn pieces of one kind | at most 0 | 0 ± 0 (inside; 0 of 8) | 0 ± 0 (inside; 0 of 8) | 0 ± 0 (inside; 0 of 8) |
+| H1 | crossings at one depth, per mm^2 | at most 0 | 4.19 ± 1.77 (outside; 8 of 8) | 10.7 ± 3.72 (outside; 8 of 8) | 14.2 ± 4.8 (outside; 8 of 8) |
+| H1 | length inside a drawn lumen, mm per mm^2 | at most 0 | 0.0967 ± 0.0379 (outside; 8 of 8) | 0.194 ± 0.0558 (outside; 8 of 8) | 0.253 ± 0.0784 (outside; 8 of 8) |
+| H2 | drawn length with its wall below, mm | at most 0 | 0 ± 0 (inside; 0 of 8) | 0 ± 0 (inside; 0 of 8) | 0 ± 0 (inside; 0 of 8) |
+| H3 | length taken out, % | at most 0.5 | 0.551 ± 0.057 (near; 6 of 8) | 0.484 ± 0.0769 (inside; 2 of 8) | 0.445 ± 0.141 (inside; 2 of 8) |
+| H3 | pieces left standing | at most 0 | 0 ± 0 (inside; 0 of 8) | 19.5 ± 55.2 (near; 1 of 8) | 0 ± 0 (inside; 0 of 8) |
+| H5 | largest part of bed 1, joined in the field alone | at least 0.95 | 0.901 ± 0.184 (near; 2 of 8) | 0.928 ± 0.0592 (near; 3 of 8) | 0.948 ± 0.0221 (near; 4 of 8) |
+| H6 | crossings within a bed | at most 10 | 5.5 ± 4.17 (inside; 1 of 8) | 5 ± 5.71 (inside; 1 of 8) | 4.5 ± 3.85 (inside; 0 of 8) |
+| H7 | superficial with intermediate | at most 0 | 6 ± 3.02 (outside; 8 of 8) | 5.75 ± 5.18 (outside; 8 of 8) | 8.88 ± 5.87 (outside; 8 of 8) |
+| H7 | intermediate with deep | at most 0 | 0 ± 0 (inside; 0 of 8) | 0 ± 0 (inside; 0 of 8) | 0 ± 0 (inside; 0 of 8) |
+| H7 | superficial with deep | at most 0 | 0 ± 0 (inside; 0 of 8) | 0 ± 0 (inside; 0 of 8) | 0 ± 0 (inside; 0 of 8) |
+| H8 | bed 1 | at most 0 | 9.12 ± 3.4 (outside; 8 of 8) | 12.6 ± 5.13 (outside; 8 of 8) | 16.8 ± 7.55 (outside; 8 of 8) |
+| H8 | bed 2 | at most 0 | 33.9 ± 10.6 (outside; 8 of 8) | 40.2 ± 8.41 (outside; 8 of 8) | 33.2 ± 9.65 (outside; 8 of 8) |
+| H8 | bed 3 | at most 0 | 22.6 ± 9.56 (outside; 8 of 8) | 27.9 ± 13.3 (outside; 8 of 8) | 24.9 ± 5.64 (outside; 8 of 8) |
+| H9 | blind ends | at most 0 | 0 ± 0 (inside; 0 of 8) | 0 ± 0 (inside; 0 of 8) | 0 ± 0 (inside; 0 of 8) |
+| H9 | islands | at most 0 | 0 ± 0 (inside; 0 of 8) | 0.125 ± 0.354 (near; 1 of 8) | 0 ± 0 (inside; 0 of 8) |
+| H9 | on no way | at most 0 | 0 ± 0 (inside; 0 of 8) | 1.88 ± 5.3 (near; 1 of 8) | 0 ± 0 (inside; 0 of 8) |
+| H9 | arteries only | at most 0 | 0 ± 0 (inside; 0 of 8) | 0 ± 0 (inside; 0 of 8) | 0 ± 0 (inside; 0 of 8) |
+| H9 | veins only | at most 0 | 0 ± 0 (inside; 0 of 8) | 0 ± 0 (inside; 0 of 8) | 0 ± 0 (inside; 0 of 8) |
+| H9 | neither | at most 0 | 0 ± 0 (inside; 0 of 8) | 0.125 ± 0.354 (near; 1 of 8) | 0 ± 0 (inside; 0 of 8) |
+| I1 | arteries of 20 to 70 um | at most 0.1 | 0.0309 ± 0.0169 (inside; 0 of 8) | 0.0324 ± 0.0199 (inside; 0 of 8) | 0.0398 ± 0.0247 (inside; 0 of 8) |
+| I2 | arteries of 20-30 um, um | 25 to 45 | 37.8 ± 4.37 (inside; 0 of 8) | 29.5 ± 5.41 (inside; 2 of 8) | 30.2 ± 3.6 (inside; 0 of 8) |
+| I2 | arteries of 30-45 um, um | 25 to 45 | 39.4 ± 2.31 (inside; 0 of 8) | 31 ± 1.94 (inside; 0 of 5) | 26 (inside; 0 of 1) |
+| I2 | spread between the classes, um | at most 8 | 4.48 ± 2.71 (inside; 1 of 8) | 2.59 ± 1.13 (inside; 0 of 5) | 0.00938 (inside; 0 of 1) |
+| I3 | arterial twigs under 15 um, um | at most 5 | 0 ± 0 (inside; 0 of 8) | 0 ± 0 (inside; 0 of 8) | 0 ± 0 (inside; 0 of 8) |
+| I4 | kept veins under 45 um, um | at most 5 | 0 ± 0 (inside; 0 of 8) | 0 ± 0 (inside; 0 of 8) | 0 ± 0 (inside; 0 of 8) |
+| M1 | length with its centre outside | at most 0 | 0 ± 0 (inside; 0 of 8) | 0 ± 0 (inside; 0 of 8) | 0 ± 0 (inside; 0 of 8) |
+| M1 | length with its lumen outside | at most 0 | 0.00306 ± 0.00143 (outside; 8 of 8) | 0.00349 ± 0.00165 (outside; 8 of 8) | 0.0026 ± 0.00241 (outside; 8 of 8) |
+
+D1 is read on eyes that are not grown (below). *Table 2: the same fields, what is reported
+without a tolerance.*
+
+| Row | Number | Kept segments and stems | Every row drawn | The prototype's networks |
+|---|---|---|---|---|
+| A6 | length between junctions, um | 78.6 ± 4.23 | 78.3 ± 4.32 | 80.1 ± 3.72 |
+| A8 | bed 1, spread between the eyes | 0.174 | 0.195 | 0.101 |
+| A8 | bed 2, spread between the eyes | 0.0688 | 0.064 | 0.0563 |
+| A8 | bed 3, spread between the eyes | 0.0771 | 0.0867 | 0.078 |
+| A8 | the three together, spread between the eyes | 0.106 | 0.112 | 0.0685 |
+| A9 | intermediate over superficial | 0.924 ± 0.101 | 0.985 ± 0.122 | 0.925 ± 0.0758 |
+| B4 | 30 to 300 um outside the zone, cos^2 | 0.47 ± 0.0276 | 0.445 ± 0.0534 | 0.454 ± 0.0283 |
+| B4 | 10 to 30 um, cos^2 | 0.522 ± 0.0955 | 0.469 ± 0.132 | 0.433 ± 0.0851 |
+| B4 | 30 to 60 um, cos^2 | 0.467 ± 0.0928 | 0.431 ± 0.0659 | 0.422 ± 0.0552 |
+| B4 | 60 to 100 um, cos^2 | 0.421 ± 0.0595 | 0.403 ± 0.0739 | 0.387 ± 0.0551 |
+| B4 | 100 to 150 um, cos^2 | 0.431 ± 0.0517 | 0.41 ± 0.0549 | 0.416 ± 0.0369 |
+| D6 | pieces of the role off the chain, pieces | 36.6 ± 43.4 | 36.6 ± 46.6 | 6 ± 11.3 |
+| D7 | measured over declared area | 0.993 ± 0.00115 | 0.993 ± 0.00115 | 0.983 ± 0.0209 |
+| E7 | draining places per collecting venule | 1.46 ± 0.152 | 1.54 ± 0.166 | 1.56 ± 0.226 |
+| E7 | collecting venules with one near | 0.859 ± 0.0817 | 0.86 ± 0.0568 | 0.868 ± 0.105 |
+| E8 | 15 to 50 um from a foot, cos^2 | 0.674 ± 0.05 | 0.691 ± 0.0534 | 0.667 ± 0.0721 |
+| E8 | 50 to 100 um from a foot, cos^2 | 0.64 ± 0.0157 | 0.637 ± 0.013 | 0.636 ± 0.024 |
+| E8 | 100 to 150 um from a foot, cos^2 | 0.634 ± 0.0117 | 0.635 ± 0.0123 | 0.631 ± 0.0161 |
+| E8 | 150 to 250 um from a foot, cos^2 | 0.633 ± 0.0083 | 0.625 ± 0.0119 | 0.621 ± 0.00714 |
+| F7 | between the roots of the trees, mmHg | 26.1 ± 3.29 | 21.1 ± 4.41 | 17.6 ± 6.48 |
+| F7 | arterial roots below the solve | 0.937 ± 0.0305 | 0.578 ± 0.118 | 0.584 ± 0.242 |
+| F7 | highest pressure of a node, mmHg | 148.8 ± 33.2 | 536.9 ± 277.3 | 384.4 ± 234.6 |
+| G3 | labelled arteries | 7.88 ± 1.46 | 13.8 ± 2.49 | 14.2 ± 1.04 |
+| G3 | labelled veins | 8.88 ± 1.13 | 15 ± 2.2 | 13.4 ± 1.92 |
+| G7 | labelled length, mm per mm^2 | 2.71 ± 0.356 | 3.97 ± 0.334 | 4.12 ± 0.173 |
+| G8 | drawn pieces of 20 um and more | 13.8 ± 2.05 | 18.8 ± 3.37 | 16.9 ± 2.7 |
+| G8 | drawn pieces under 20 um | 5.88 ± 1.81 | 29.2 ± 5.01 | 31.1 ± 4.49 |
+| L1 | bed 1, cos^2 | 0.704 ± 0.0122 | 0.662 ± 0.00865 | 0.66 ± 0.00369 |
+| L1 | bed 2, cos^2 | 0.558 ± 0.00852 | 0.548 ± 0.00681 | 0.551 ± 0.00469 |
+| L1 | bed 3, cos^2 | 0.521 ± 0.011 | 0.51 ± 0.00588 | 0.509 ± 0.00966 |
+| L2 | bed 1 | 0.166 ± 0.0201 | 0.0943 ± 0.0177 | 0.0895 ± 0.0129 |
+| L2 | bed 2 | 0.00154 ± 0.00938 | -0.00292 ± 0.00748 | -0.00318 ± 0.00646 |
+| L2 | bed 3 | 0.09 ± 0.0103 | 0.0871 ± 0.0191 | 0.0776 ± 0.0107 |
+| L3 | bed 1, um | 241.1 ± 26.1 | 200.8 ± 17.7 | 193 ± 15.1 |
+| L3 | bed 2, um | 221.9 ± 14.8 | 217.3 ± 10.8 | 215.4 ± 11.7 |
+| L3 | bed 3, um | 247.3 ± 16.5 | 242.4 ± 11.6 | 237.2 ± 12.1 |
+| M2 | bed 1, degrees | 17.3 ± 1.21 | 22.6 ± 1.46 | 22.1 ± 1.41 |
+| M2 | bed 2, degrees | 17.9 ± 0.999 | 18.1 ± 1.15 | 17.1 ± 1.08 |
+| M2 | bed 3, degrees | 4.19 ± 0.184 | 4.18 ± 0.221 | 4.18 ± 0.247 |
+
+*Table 3: 4 mm at (0.5, 0), which holds the window of 1 mm at 2 mm nasal of the fovea. The
+prototype's network is the 6 mm field of its eye 6001 alone, a dense eye (its density trait
+is 1.16), and is not held against a target of the mean.*
+
+| Row | Number | Tolerance | Kept segments and stems | Every row drawn | The prototype's network of eye 6001 |
+|---|---|---|---|---|---|
+| A1 | bed 0, mm per mm^2 | 18.48 to 23.52 | 17.9 ± 3.29 (near; 5 of 8) | 19.6 ± 3.5 (inside; 7 of 8) | 30.2 (outside; 1 of 1) |
+| A1 | bed 1, mm per mm^2 | 23.67 to 30.13 | 26.8 ± 4.56 (inside; 3 of 8) | 24.5 ± 5.29 (inside; 7 of 8) | 30.8 (outside; 1 of 1) |
+| A1 | bed 2, mm per mm^2 | 20.77 to 26.43 | 25.9 ± 1.48 (inside; 3 of 8) | 26.3 ± 1.49 (inside; 4 of 8) | 26.1 (inside; 0 of 1) |
+| A1 | bed 3, mm per mm^2 | 19.1 to 24.3 | 25.1 ± 1.9 (near; 6 of 8) | 25 ± 2.06 (near; 5 of 8) | 26.6 (outside; 1 of 1) |
+| A2 | layer 0, mm per mm^2 | 18.48 to 23.52 | 16.6 ± 3.1 (near; 5 of 8) | 17.1 ± 3.14 (near; 5 of 8) | 26.4 (outside; 1 of 1) |
+| A2 | layer 1, mm per mm^2 | 23.67 to 30.13 | 28.3 ± 4.58 (inside; 5 of 8) | 27.3 ± 5.45 (inside; 4 of 8) | 34.8 (outside; 1 of 1) |
+| A2 | layer 2, mm per mm^2 | 20.77 to 26.43 | 27 ± 1.45 (near; 6 of 8) | 27.3 ± 1.37 (near; 7 of 8) | 27 (outside; 1 of 1) |
+| A2 | layer 3, mm per mm^2 | 19.1 to 24.3 | 26.1 ± 1.9 (near; 6 of 8) | 26.1 ± 1.97 (near; 6 of 8) | 27.5 (outside; 1 of 1) |
+| A3 | bed 0, um^2 | 3705 to 6175 | 3702 ± 1906 (near; 6 of 8) | 5825 ± 1776 (inside; 4 of 8) | 5433 (inside; 0 of 1) |
+| A3 | bed 1, um^2 | 2966 to 4942 | 3834 ± 812.1 (inside; 2 of 8) | 3704 ± 904.6 (inside; 2 of 8) | 2833 (outside; 1 of 1) |
+| A3 | bed 2, um^2 | 4068 to 6780 | 7036 ± 1087 (near; 4 of 8) | 6778 ± 1068 (inside; 3 of 8) | 6622 (inside; 0 of 1) |
+| A3 | bed 3, um^2 | 5150 to 8584 | 7817 ± 1420 (inside; 2 of 8) | 7628 ± 1044 (inside; 2 of 8) | 6687 (inside; 0 of 1) |
+| A4 | bed 0 | at least 0.6 | 0.0122 ± 0.00855 (outside; 8 of 8) | 0.0598 ± 0.0404 (outside; 8 of 8) | 0.262 (outside; 1 of 1) |
+| A4 | bed 1 | at least 0.85 | 0.603 ± 0.131 (outside; 8 of 8) | 0.708 ± 0.0905 (outside; 8 of 8) | 0.786 (outside; 1 of 1) |
+| A4 | bed 2 | at least 0.85 | 0.792 ± 0.0922 (near; 5 of 8) | 0.838 ± 0.0432 (near; 4 of 8) | 0.774 (outside; 1 of 1) |
+| A4 | bed 3 | at least 0.85 | 0.764 ± 0.0619 (outside; 7 of 8) | 0.792 ± 0.11 (near; 4 of 8) | 0.814 (outside; 1 of 1) |
+| A5 | mean, um | 6.1 to 6.9 | 6.58 ± 0.263 (inside; 1 of 8) | 6.57 ± 0.26 (inside; 1 of 8) | 6.39 (inside; 0 of 1) |
+| A5 | standard deviation, um | 0.6 to 1.2 | 0.961 ± 0.0568 (inside; 0 of 8) | 0.96 ± 0.0441 (inside; 0 of 8) | 0.932 (inside; 0 of 1) |
+| A10 | bed 1, per mm^2 | at most 0 | 27.1 ± 7.86 (outside; 8 of 8) | 50.4 ± 13.3 (outside; 8 of 8) | 80 (outside; 1 of 1) |
+| A10 | bed 2, per mm^2 | at most 0 | 8.62 ± 5.6 (outside; 8 of 8) | 7.5 ± 2.78 (outside; 8 of 8) | 6 (outside; 1 of 1) |
+| A10 | bed 3, per mm^2 | at most 0 | 10.1 ± 5.54 (outside; 8 of 8) | 10.8 ± 4.13 (outside; 8 of 8) | 8 (outside; 1 of 1) |
+
+Of the loops of the intermediate bed in that window (M3, reported), 0.97 of the window lies
+inside closed loops when both levels of the bed are projected together (0.98 with every row
+drawn), and less than 0.01 for the upper or the lower level alone: the bed closes its loops
+across its two levels and not within one.
+
+*Table 4: the fields away from the fovea, the eyes 2001 and 2002.*
+
+| Field | Row | Number | Tolerance | Kept segments and stems | Every row drawn |
+|---|---|---|---|---|---|
+| 6 mm at the fovea | E1 | bare terminals | at most 0 | 0 ± 0 (inside; 0 of 2) | 0 ± 0 (inside; 0 of 2) |
+| 6 mm at the fovea | H2 | drawn length with its wall below, mm | at most 0 | 1.2 ± 1.69 (near; 1 of 2) | 1.2 ± 1.69 (near; 1 of 2) |
+| 6 mm at the fovea | H3 | length taken out, % | at most 0.5 | 0.458 ± 0.0113 (inside; 0 of 2) | 0.511 ± 0.0258 (near; 1 of 2) |
+| 6 mm at the fovea | H3 | pieces left standing | at most 0 | 0 ± 0 (inside; 0 of 2) | 0 ± 0 (inside; 0 of 2) |
+| 6 mm at the fovea | H5 | largest part of bed 1, joined in the field alone | at least 0.95 | 0.719 ± 0.385 (near; 1 of 2) | 0.856 ± 0.115 (near; 2 of 2) |
+| 6 mm at the fovea | H9 | blind ends | at most 0 | 0 ± 0 (inside; 0 of 2) | 0 ± 0 (inside; 0 of 2) |
+| 6 mm at the fovea | H9 | islands | at most 0 | 0 ± 0 (inside; 0 of 2) | 0 ± 0 (inside; 0 of 2) |
+| 6 mm at the fovea | H9 | on no way | at most 0 | 0 ± 0 (inside; 0 of 2) | 0 ± 0 (inside; 0 of 2) |
+| 6 mm at the fovea | H9 | arteries only | at most 0 | 0 ± 0 (inside; 0 of 2) | 0 ± 0 (inside; 0 of 2) |
+| 6 mm at the fovea | H9 | veins only | at most 0 | 0 ± 0 (inside; 0 of 2) | 0 ± 0 (inside; 0 of 2) |
+| 6 mm at the fovea | H9 | neither | at most 0 | 0 ± 0 (inside; 0 of 2) | 0 ± 0 (inside; 0 of 2) |
+| 6 mm at the fovea | I1 | arteries of 20 to 70 um | at most 0.1 | 0.0139 ± 0.00427 (inside; 0 of 2) | 0.0114 ± 0.00487 (inside; 0 of 2) |
+| 6 mm at the fovea | I2 | arteries of 20-30 um, um | 25 to 45 | 41.4 ± 2.51 (inside; 0 of 2) | 35.6 ± 0.0954 (inside; 0 of 2) |
+| 6 mm at the fovea | I2 | arteries of 30-45 um, um | 25 to 45 | 43 ± 2.71 (inside; 0 of 2) | 36.1 ± 3.5 (inside; 0 of 2) |
+| 6 mm at the fovea | I2 | arteries of 45-70 um, um | 25 to 45 | 42.2 ± 1.57 (inside; 0 of 2) | 27 ± 12.7 (inside; 1 of 2) |
+| 6 mm at the fovea | I2 | spread between the classes, um | at most 8 | 1.56 ± 0.187 (inside; 0 of 2) | 10.3 ± 10.4 (near; 1 of 2) |
+| 6 mm at the fovea | K1 | Optovue | at least 0.95 | 1 ± 0 (inside; 0 of 2) | 1 ± 0 (inside; 0 of 2) |
+| 6 mm at the fovea | K1 | Topcon | at least 0.95 | 1 ± 0 (inside; 0 of 2) | 1 ± 0 (inside; 0 of 2) |
+| 6 mm at the fovea | K1 | Zeiss | at least 0.95 | 1 ± 0.000216 (inside; 0 of 2) | 1 ± 9.99e-05 (inside; 0 of 2) |
+| 4.5 mm on the nerve head | C4 | 0.25 mm beyond the disc, um | 30 to 42 | 58 ± 12.1 (outside; 2 of 2) | 57.3 ± 16.5 (near; 2 of 2) |
+| 4.5 mm on the nerve head | C4 | 0.5 mm beyond the disc, um | 30 to 42 | 58.1 ± 10.4 (outside; 2 of 2) | 56.1 ± 13.2 (outside; 2 of 2) |
+| 4.5 mm on the nerve head | C4 | 0.75 mm beyond the disc, um | 30 to 42 | 56.4 ± 9.04 (outside; 2 of 2) | 53.4 ± 7.47 (outside; 2 of 2) |
+| 4.5 mm on the nerve head | C4 | 1 mm beyond the disc, um | 30 to 42 | 59.2 ± 16.8 (outside; 2 of 2) | 54.4 ± 15.6 (near; 2 of 2) |
+| 4.5 mm on the nerve head | C5 | share below the layer, % | at most 1 | 2.93 ± 0.427 (outside; 2 of 2) | 5.26 ± 0.512 (outside; 2 of 2) |
+| 4.5 mm on the nerve head | C6 | capillaries on the nerve head, mm per mm^2 | at least 5 | 12.7 ± 2.19 (inside; 0 of 2) | 13.1 ± 1.47 (inside; 0 of 2) |
+| 4.5 mm on the nerve head | E1 | bare terminals | at most 0 | 25.5 ± 2.12 (outside; 2 of 2) | 20 ± 0 (outside; 2 of 2) |
+| 4.5 mm on the nerve head | H2 | drawn length with its wall below, mm | at most 0 | 1.62 ± 1.66 (near; 2 of 2) | 3.02 ± 2.49 (outside; 2 of 2) |
+| 4.5 mm on the nerve head | H3 | length taken out, % | at most 0.5 | 0.324 ± 0.12 (inside; 0 of 2) | 0.359 ± 0.232 (inside; 1 of 2) |
+| 4.5 mm on the nerve head | H3 | pieces left standing | at most 0 | 0 ± 0 (inside; 0 of 2) | 19 ± 26.9 (near; 1 of 2) |
+| 3 mm at (-4.24, 4.24) | C7 | share of the field with the deep bed | at least 0.99 | 0.983 ± 0.00884 (near; 2 of 2) | 0.979 ± 0.0208 (near; 1 of 2) |
+| 3 mm at (-4.24, 4.24) | C7 | intermediate bed at the centre, mm per mm^2 |  | 15.9 ± 2.94 | 15.8 ± 1.9 |
+| 3 mm at (-4.24, 4.24) | E1 | bare terminals | at most 0 | 0 ± 0 (inside; 0 of 2) | 0 ± 0 (inside; 0 of 2) |
+| 3 mm at (-4.24, 4.24) | H2 | drawn length with its wall below, mm | at most 0 | 7.76 ± 3.06 (outside; 2 of 2) | 8.5 ± 3.53 (outside; 2 of 2) |
+| 3 mm at (-4.24, 4.24) | H3 | length taken out, % | at most 0.5 | 0.548 ± 0.00983 (outside; 2 of 2) | 0.967 ± 0.148 (outside; 2 of 2) |
+| 3 mm at (-4.24, 4.24) | H3 | pieces left standing | at most 0 | 0 ± 0 (inside; 0 of 2) | 0 ± 0 (inside; 0 of 2) |
+| the same, critical thickness two standard deviations above the mean | C7 | share of the field with the deep bed | at least 0.99 | 0.976 (outside; 1 of 1) | 0.964 (outside; 1 of 1) |
+| the same, critical thickness two standard deviations above the mean | C7 | intermediate bed at the centre, mm per mm^2 |  | 18 | 14.5 |
+
+**How the rows read.** Each row stands for itself; what follows names the ones that are
+outside or near under the default rule, and what the other rule and the prototype's
+networks read there.
+
+- *What the pattern does not meet under either rule, and did not when it was built.* The
+  mesh is less closed than a closed mesh of its loop size (A4), and the vessels of a bed
+  enclose slivers (A10). Vessels that are not drawn pass through the lumens of drawn ones
+  (H1), vessels of the superficial and of the intermediate bed through each other (H7), and
+  a vessel of a bed through one between beds (H8); a small share of the intermediate bed
+  reaches out of the thickness in which it belongs (M1). The speed is more uneven than
+  measured and more of the length is slow (F4, F5). The deep bed is longer at 2 mm nasal
+  than measured (A1, A2). Pathways are fewer than the target (E6). The long axes of the
+  zones of the eight eyes lie closer together than in real eyes (D2, an interquartile range
+  of 32 degrees where 40 to 56 are tolerated), which is a number of eight eyes: over 300
+  outlines it is 41 to 46 degrees (below), and the prototype's eight networks read 57.
+- *What the rule of kept segments and stems moves.* It draws fewer vessels, and so the
+  labelled length (G7, 2.71 against 3.97 mm per mm^2 with every row drawn) and the crossings
+  of labelled vessels (G1, 7.6 against 20.2) fall below what graders label, the pathways
+  are fewer still (E6), more arterial pathways meet the intermediate bed first (E2) and the
+  collecting venules are fewer (E4). The same inflow enters through fewer roots: a
+  capillary near the fovea carries more and its red cells run faster (F3), and the deep bed
+  runs faster than the beds above it (F6, 1.27 where 0.7 was measured and 0.74 is read with
+  every row drawn). Under this rule fewer lumens run through drawn vessels (H1), venous
+  roots hardly give blood (F8, 0.5 % of them where every row drawn has 4.3 %; none in six
+  of the eight eyes), the terminal ring runs at 0.71 of the speed of the bed beside it where
+  every row drawn has 0.21 (F9), the first 200 um outside the zone are in tolerance (B2)
+  and the capillary-free zone beside arteries is wider (I2, 38 and 39 um where every row
+  drawn has 30 and 31). In one eye of the eight the superficial bed falls into parts in the
+  field (H5: 0.45 of its length in the largest part in eye 2001, where 0.95 is asked).
+- *Where the eyes of the package read otherwise than the prototype's networks*, by the same
+  functions and with every row drawn, as the prototype built: the capillaries 300 to 400 um
+  from the foveal centre (B3, 43.8 against 34 mm per mm^2), the first maximum of the depth
+  profile (C1, 82 against 75 um), the separation of the superficial and the intermediate
+  bed (C2, 57 against 54 um) and the crossings by lumen (G2, 30 against 23) read near where
+  the prototype's networks read inside. The superficial bed varies about twice as much
+  between the eyes of the package (A8, 0.20 against 0.10). One eye of the eight, seed 2005,
+  keeps an island of 156 pieces that the removal left standing with every row drawn (H3,
+  H9); none does with stems. The eyes of the package are other eyes than the prototype's:
+  the difference is of the eyes, not of the rules, which the reference test holds (model.md,
+  12.13).
+- *Away from the fovea*, in two eyes: on the nerve head the capillaries of the nerve fibre
+  layer are too far apart (C4) and some lie below their layer (C5), 24 and 27 terminals
+  have no vessel at them (E1), and wide drawn vessels reach below the inner retina there and
+  in the temporal field (H2), where the removal also takes out more than half a per cent
+  (H3) and the deep bed does not cover quite all of the field (C7).
+- *The flow* is that of a treatment (model.md, 12.12). The solve gives every arterial root
+  its inflow whatever its vessels can carry, and the pressure that this needs lies above
+  that of the tree at 94 % of the arterial roots with stems and at 58 % with every row
+  drawn (F7). A speed or a pressure of these rows is a number of the treatment and of the
+  rule by which the trees are drawn, not of the eye.
+
+The model document lists what follows from these rows as known differences from real beds
+(model.md, section 10), and has the reach of the rules and the cost of a field (12.11).
 
 **The one quantity that needs no network.** D1 is the area of the avascular zone over at
-least 200 eyes that are not grown: the outline on which the layer model lays the innermost
-ring of capillaries ([model.md](model.md), section 12.2). Over the seeds 0 to 299,
-`outline_measures` gives 0.270 ± 0.102 mm^2, against 0.278 ± 0.101 mm^2 in 350 eyes of 175
-people (Linderman et al. 2018) and inside the tolerance (the mean within 0.025 mm^2, the
-standard deviation between 0.08 and 0.12). The same outlines have 1.13 ± 0.04 times the
-perimeter of the circle of their area, also when they are followed in steps of 10 um, and an
-axis ratio of 1.16 ± 0.09, and the direction of their long axis has an interquartile range of
-41 degrees. D2 asks for these three of the zone of a network, read on its picture, and has
-1.13 to 1.19, 1.19 with a standard deviation of 0.12, and 47.6 degrees. All of this is said of
-the outline of the layer model, not of a bed: a ring of capillaries that lies on it, and
-gives way where a drawn vessel reaches inside, has yet to be made.
+least 200 eyes that are not grown: the outline on which the layer model lays the terminal
+ring ([model.md](model.md), section 12.2). Over the seeds 0 to 299, `outline_measures`
+gives 0.270 ± 0.102 mm^2, and over the 300 seeds from 2001 on, which the report reads,
+0.259 ± 0.104 mm^2, against 0.278 ± 0.101 mm^2 in 350 eyes of 175 people (Linderman et al.
+2018): both inside the tolerance (the mean within 0.025 mm^2, the standard deviation
+between 0.08 and 0.12). The outlines of the seeds 0 to 299 have 1.13 ± 0.04 times the
+perimeter of the circle of their area and an axis ratio of 1.16 ± 0.09, and the direction of
+their long axis has an interquartile range of 41 degrees. D2 asks for these three of the
+zone of a network, read on its picture, and has 1.13 to 1.19, 1.19 with a standard deviation
+of 0.12, and 47.6 degrees; on the eight grown eyes the zone of the network reads 1.08, 1.14
+and 32 degrees (table 1), and its area on the graph is 0.993 of the area that the network
+declares (D7).
 
-**Tests** (`tests/test_vnv_capillary_anatomy.py`, 74 tests). The networks are drawn by hand:
-a honeycomb, whose length per area and whose loops follow from the length of its edges;
-sheets of it at the depths of the beds; rings and circles about the fovea; straight vessels
-with capillaries at known distances; rungs whose speeds Poiseuille's law gives; and small
-graphs in which the blood can be followed with a pencil. They are written out by the rules of
-the exchange format, and the format accepts them, but for a few that break one of its rules
-on purpose. What a measurement should give is computed from the geometry that was drawn,
-never by the function that is tested, and every test runs with numpy raising where it would
-otherwise warn, as it does in a simulation. The rules that a short name does not say are
-each held by a sketch of their own: a threshold, a default, a border that is included or
-not, a vessel that counts or does not.
+**Tests** (`tests/test_vnv_capillary_anatomy.py`, 104 tests; `tests/test_vnv_capillary_report.py`,
+19 tests). The networks of the first file are drawn by hand: a honeycomb, whose length per
+area and whose loops follow from the length of its edges; sheets of it at the depths of the
+beds; a mesh of squares, a ladder and rows, in which a vessel runs straight on or does not;
+rings and circles about the fovea; straight vessels with capillaries at known distances;
+rungs whose speeds Poiseuille's law gives; vessels that cross at depths that were chosen;
+and small graphs in which the blood, or the way that it cannot take, can be followed with a
+pencil. They are written out by the rules of the exchange format, and the format accepts
+them. What a measurement should give is computed from the geometry that was drawn, never by
+the function that is tested, and every test runs with numpy raising where it would
+otherwise warn, as it does in a simulation. The second file runs the command once, on a
+field of 1.2 mm of two eyes with one network of another maker beside them: no test asks a
+number of a bed to lie anywhere; what is asked is that the report measures what it says,
+under both rules and with the blood of every field, reads a row as its words say, adds
+nothing up, keeps what it found and goes on where a run was cut.
 
-**Networks that a model made.** One test measures the field of 6 mm at the fovea of eye 2001
-as each of three earlier generators of capillary beds made it (236,000 to 441,000 nodes), and
-holds 54 numbers of each to what an earlier implementation of the same definitions gave, to
-the four digits that it reported: the capillary length and the lumen of each bed in
-the window of 1 mm at 2 mm nasal, count, mean area and enclosed share of its loops between
-centrelines and from wall to wall, the avascular zone, the junctions, the ties through which
-blood runs the wrong way, the pressures at the roots and the lumens of an artery and a vein
-that run through each other. The three generators and their networks are not in the package
-(63 MB), and nothing downloads them: the test reads
+**Networks that earlier generators made.** One test measures the field of 6 mm at the fovea
+of eye 2001 as each of three earlier generators of capillary beds made it (236,000 to
+441,000 nodes), and holds 54 numbers of each to what an earlier implementation of the same
+definitions gave, to the four digits that it reported. The three generators and their
+networks are not in the package (63 MB), and nothing downloads them: the test reads
 `capillary_networks/<mesh|units|growth>/fovea6_2001{_nodes.parquet,_segments.parquet,.json}`
 from the cache directory of section 1 and is skipped where they are not. The files are those
-of a first draft of the format, which the test reads through a small adapter: a piece of the
-role 0 is a drawn vessel, a vessel that is not drawn and has a lumen under 10 um is a
-capillary, and the vessels between junctions are found. Such a network shows what a
-honeycomb drawn by hand cannot: with every lumen that reaches into the window drawn, the
-deep bed of the first of the three has 64 loops from wall to wall there, and 63 with those
-of the window alone.
+of a first draft of the format, which the test reads through a small adapter.
+
+**What is not known.** Whether the beds look like those of a retina: no picture of them has
+been judged, and none can be held beside a real one without a model of the instrument,
+which the package does not have. Whether eight eyes are enough for a row: the tolerances
+are said for the mean of eight eyes, and several rows read inside by their mean with half of
+the single eyes outside. What the rows read away from the fovea in more than two eyes. And
+what a network of the package reads on another machine: the numbers of this section are of
+one machine and numerical library (model.md, 12.13).
 
 ## 4. The blind panels
 
@@ -1964,7 +2292,9 @@ again on the real labels with the same code that measures the network.
   accepting a real eye that was left out (section 3.3).
 - *No composite score.* `vnv_report` counts quantities off target and prints, at the top of
   every summary, that the numbers are diagnostics. Nothing is summed and nothing is to be
-  optimised: a model tuned until its table is clean has been fitted to the table.
+  optimised: a model tuned until its table is clean has been fitted to the table. The
+  report on the capillary beds goes a step further and does not count: a row is read by
+  itself, and its summary says so in its first lines (section 3.9).
 - *The blind panel is the arbiter*, with the limits of section 4.2.
 
 The corrected scorecard is not sufficient either. The faults that the judges of panels 3 and 4
@@ -2023,8 +2353,9 @@ the calibrated eyes look to a judge. The panel that named the sparse eyes has no
 ## 6. How to repeat each step
 
 Install the package with its development extras (`pip install -e ".[dev]"`). Every command
-takes a model specification as an optional argument and uses the default model without one.
-Times are for a four-core machine shared with other jobs.
+but that of the capillary beds (6.5) takes a model specification as an optional argument and
+uses the default model without one. Times are for a four-core machine shared with other
+jobs.
 
 ### 6.1 Scorecards
 
@@ -2172,15 +2503,60 @@ fetches them):
 
 Both reproduce the packaged files exactly, on any machine: they take the field of view in its
 analytic form, and the files record that (`field_of_view`). `structure.write_reference` and
-`anatomy.write_hrf_reference` store them. The 17 tests (of 1366) that need the data are
+`anatomy.write_hrf_reference` store them. The 17 tests (of 2525) that need the data are
 skipped where it is not cached, as on the continuous integration of the repository. Fourteen
 need the masks and labels and, where these are cached, compare three of the 15 eyes with the
 packaged values. Three compare the analytic field with the dataset's own masks of the field,
 which no command fetches (`reference_data.fetch_hrf_fov_masks()` does).
 
-### 6.5 The avascular zone of the layer model
+### 6.5 The capillary beds
 
-The one quantity of section 3.9 that needs no network, over 300 eyes that are not grown:
+    vnv_capillary_report                                  # eight eyes, seeds 2001 to 2008 -> vnv_capillary_report/
+    vnv_capillary_report --seeds 2001-2004 --no-far-fields --output-dir out/four
+    vnv_capillary_report --seeds 11,12 --field 0,0,1.2 --no-far-fields    # one small field of two eyes
+    vnv_capillary_report --networks DIRECTORY --measured report.json
+    vnv_capillary_report --resume                         # go on where a run was cut
+
+The command grows its eyes with the defaults of the package and takes no model
+specification. `--field X,Y,SIDE` (several) puts other fields in the place of the two at the
+fovea; `--far-eyes N` builds the fields away from the fovea for the first N eyes and
+`--no-far-fields` for none; `--no-reach` leaves out the second build of every field;
+`--pictures N` and `--zone-eyes N` set how many eyes are drawn and over how many outlines D1
+is read. It writes the directory that section 3.9 describes (default
+`vnv_capillary_report/`, which git ignores). The run of section 3.9, eight eyes with the far
+fields of two, took 45 minutes; a field of 3 mm is built in 8 to 12 s, by how busy the
+machine is, and measured in 40 s.
+`--resume` takes a record for made by the same code whenever the installation records the
+same version, which for an installation in place is not the code that runs: after a change
+to a measuring function, run into an empty directory.
+
+One field, from Python:
+
+    from vivarium_eye_vessels.retina import capillaries, interchange, network, plexus
+    from vivarium_eye_vessels.vnv import capillary_anatomy as ca
+
+    state = plexus.run(2001)
+    table = network.vessel_network(state, 2001)
+    made = capillaries.network(state, table, (0.0, 0.0), 3.0, flow=True)
+    interchange.save("out/eye2001_fovea3mm", *made)
+
+    net = ca.network(*made)                      # or ca.load("out/eye2001_fovea3mm")
+    ca.lengths_about_the_zone(net)               # B1 and B2
+    ca.labelled_length(net)                      # G7: 2.77 mm per mm^2 in this eye
+    ca.capillary_flow(net)["deep_over_upper"]    # F6: 1.35 in this eye
+    ca.TARGETS["F6"]                             # the value, the tolerance, the source, the functions
+
+The rows of section 3.9 that are read on the networks of the prototype need the reference
+of the beds, which is not distributed (model.md, 12.13). Where it is cached, from the
+directory `tests` of the repository:
+
+    python -m reference.convert DIRECTORY        # the reference networks as files of the exchange format
+    vnv_capillary_report --networks DIRECTORY --measured ~/.cache/vivarium_eye_vessels/capillary_reference/measurement/report.json
+
+and the reference test itself is `pytest tests/test_retina_capillaries.py -k prototype`,
+which builds the three fields in 41 s and is skipped where the reference is not cached.
+
+The one quantity that needs no network, over 300 eyes that are not grown:
 
     import numpy as np
 
@@ -2192,10 +2568,6 @@ The one quantity of section 3.9 that needs no network, over 300 eyes that are no
         for seed in range(300)
     ]
     print(np.mean(areas), np.std(areas, ddof=1))    # 0.270 and 0.102 mm^2; half a minute
-
-The other measurements of that section wait for a network: `capillary_anatomy.load(prefix)`
-reads one, and `capillary_anatomy.TARGETS` names for every quantity the functions that
-measure it (`measured_by`).
 
 ## 7. References
 

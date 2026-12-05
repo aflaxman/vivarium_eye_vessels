@@ -101,6 +101,7 @@ from octa_helpers import (
     vessel,
     with_roles,
 )
+from octa_presets_noncommercial import NUMBERS as UNDER_NOTICE
 from scipy import ndimage
 from scipy.spatial import cKDTree
 
@@ -1469,7 +1470,7 @@ def test_a_quiet_shot_is_drawn_where_its_picture_stands_at_half_of_the_ridge(
     device = made.preset
     start, end = ends_on_picture(tables, device)
     level = one_grey_level(device, shot)
-    assert level == pytest.approx(1.3 / 255.0)
+    assert level == pytest.approx(device.display.white / 255.0)
     for slab, of_slab in reaches_by_hand(tables).items():
         picture = shot.linear[slab]
         drawn = found[f"visible_{slab}"]
@@ -1692,7 +1693,7 @@ def test_a_vessel_under_the_level_is_not_drawn_and_none_is_drawn_below_it(
     for shift in (0.2, 0.5, 0.9):
         shot = acquire(made, 0, dataclasses.replace(QUIET, black_shift=shift))
         level = one_grey_level(device, shot)
-        assert level == pytest.approx(shift + (1.3 - shift) / 255.0)
+        assert level == pytest.approx(shift + (device.display.white - shift) / 255.0)
         at_shift = labels(made, shot, ["superficial"], policies=False)
         drawn = at_shift["visible_superficial"]
         picture = shot.linear["superficial"]
@@ -2602,7 +2603,7 @@ def test_the_labels_of_where_a_scan_left_its_marks_are_the_maps_of_its_record(
         bright_share=0.4,
         dark_share=0.4,
         raise_share=0.2,
-        raise_mean=0.02,
+        raise_mean=0.025,
     )
     made = build_scene(*eye, FLAT, small(name, motion=of_device))
     scan = Acquisition(motion=3.0, blinks=2, floaters=3, tilt=0.2, tails=1.5)
@@ -3757,7 +3758,7 @@ def on_row(row: int, device: Preset) -> float:
     return device.field_mm / 2 - (row + 0.5) * device.field_mm / device.a_scans
 
 
-def black_for(one_grey_level_v: float, white_v: float = 1.3) -> float:
+def black_for(one_grey_level_v: float, white_v: float) -> float:
     """The black at which one grey level above it, of a display with a given white,
     stands at a given level: black + (white - black) / 255."""
     return (one_grey_level_v - white_v / 255.0) / (1.0 - 1.0 / 255.0)
@@ -3791,11 +3792,12 @@ def test_a_vessel_is_seen_from_the_level_that_hides_it_and_not_from_below() -> N
     )
     shot = acquire(made, 0, QUIET)
     ridge = float(shot.linear["superficial"].max())
-    assert 0.6 < ridge < 0.8 and shot.record["white"] == 1.3
+    white = device.display.white
+    assert 0.6 < ridge < 0.8 and shot.record["white"] == white
     records = four_records("superficial")
 
     def chosen(share_of_the_level: float) -> dict[str, np.ndarray]:
-        moved = with_settings(shot, black_shift=black_for(ridge / share_of_the_level))
+        moved = with_settings(shot, black_shift=black_for(ridge / share_of_the_level, white))
         assert one_grey_level(device, moved) == pytest.approx(ridge / share_of_the_level)
         return labels(made, moved, ["superficial"], policies=records)
 
@@ -3830,7 +3832,7 @@ def test_the_level_of_a_display_is_one_grey_level_over_its_gain() -> None:
         moved = with_settings(
             shot,
             display_gain=display_gain,
-            black_shift=black_for(one_grey_over_ridge * ridge),
+            black_shift=black_for(one_grey_over_ridge * ridge, device.display.white),
         )
         level = one_grey_level(device, moved)
         assert level == pytest.approx(one_grey_over_ridge * ridge / display_gain)
@@ -3906,9 +3908,9 @@ def test_a_piece_at_the_level_of_its_record_is_kept_and_its_grey_holds_the_gain_
 ):
     """A level in standard deviations is that of the grey that the display gives the
     expected ridge of a vessel in the picture of its slab, and the picture of a slab
-    holds its flow gain. The deep slab of the device has a gain of 1.25. A capillary
-    whose ridge is expected near 0.7 V stands near 0.87 V there: a display with its
-    white at 0.77 V shows it white, and would show it grey without the gain. So its
+    holds its flow gain. The deep slab of the device has a gain above 1. A capillary
+    whose ridge is expected near 0.7 V stands that much higher there: a display with
+    its white at 0.77 V shows it white, and would show it grey without the gain. So its
     level is that of white, a number that is known to the last digit: a record with
     exactly that level keeps the piece, and one with the next number above it drops
     it. A whole vessel is asked the same where the mean over its pieces is known to the
@@ -3919,14 +3921,16 @@ def test_a_piece_at_the_level_of_its_record_is_kept_and_its_grey_holds_the_gain_
     shown = dataclasses.replace(
         device, display=dataclasses.replace(device.display, white=white)
     )
-    assert shown.slabs["deep"].gain == 1.25 and shown.display.black == 0.0
+    gain = shown.slabs["deep"].gain
+    assert gain == UNDER_NOTICE[shown.name]["slabs.deep.gain"] > 1
+    assert shown.display.black == 0.0
     tables = network([vessel((0.0, on_row(30, device)), 0.0, 8.0, 150.0, speed=2.0, bed=3)])
     made = build_scene(*tables, FLAT, shown)
     shot = acquire(made, 0, QUIET)
-    of_the_picture = float(shot.linear["deep"].max()) / 1.25
+    of_the_picture = float(shot.linear["deep"].max()) / gain
     # the ridge that the labels expect of a capillary on the centres of a row is that
     # of the picture or up to 7 % less: either is white with the gain and grey without
-    assert white / 1.25 < 0.9 * of_the_picture and of_the_picture < 0.95 * white
+    assert white / gain < 0.9 * of_the_picture and of_the_picture < 0.95 * white
     picture = shot.images["deep"].astype(np.float64)
     mean, spread = float(picture.mean()), float(picture.std())
     of_white = (255.0 - mean) / spread

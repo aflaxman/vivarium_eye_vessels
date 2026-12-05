@@ -106,6 +106,7 @@ from octa_helpers import (
     tables_of_roles,
     vessel,
 )
+from octa_presets_noncommercial import GREATEST_AT_THE_SHAPE, MOTION_SHAPE
 from scipy import ndimage, stats
 from scipy.special import ndtri
 from skimage.morphology import skeletonize
@@ -1455,7 +1456,7 @@ def test_every_number_of_the_motion_of_a_preset_acts_on_what_is_drawn() -> None:
     assert list(acts_on) == [field.name for field in dataclasses.fields(Motion)]
     # a device with two volumes and every kind of line, given raises as well
     of_device = dataclasses.replace(
-        PRESETS["angiovue_6mm_hd"].motion, raise_share=0.3, raise_mean=0.02
+        PRESETS["angiovue_6mm_hd"].motion, raise_share=0.2, raise_mean=0.015
     )
     device = dataclasses.replace(PRESETS["angiovue_6mm_hd"], motion=of_device)
 
@@ -1491,7 +1492,7 @@ def test_a_plan_is_drawn_for_every_scan_that_the_randomiser_draws() -> None:
     that the randomiser can draw lies far below that on every preset, so no scan that is
     drawn is refused its plan. That motion is the one of the shape with which the scans
     of the preset are drawn: the shape that the preset brings, or the randomiser's."""
-    greatest_with = {1.5: (25.0, 27.0), 1.0: (36.0, 37.0)}
+    greatest_with = {MOTION_SHAPE: GREATEST_AT_THE_SHAPE, 1.0: (36.0, 37.0)}
     for device in PRESETS.values():
         shape = parameters(None, device)["motion_shape"]
         greatest = float(stats.gamma.ppf(1.0 - 2.0**-53, shape, scale=1.0 / shape))
@@ -1519,7 +1520,7 @@ def test_a_plan_is_drawn_for_every_scan_that_the_randomiser_draws() -> None:
         greatest_with
     )
     with pytest.raises(ValueError, match="events on its 320 lines"):
-        motion.plan(PRESETS["triton_6mm"], 7, 0, 10.0 * greatest_with[1.5][0], 0)
+        motion.plan(PRESETS["triton_6mm"], 7, 0, 10.0 * GREATEST_AT_THE_SHAPE[0], 0)
 
 
 def test_a_b_scan_displaced_by_its_reach_has_its_beam_on_the_fine_grid_of_a_scene() -> None:
@@ -1884,7 +1885,7 @@ def test_the_unit_of_a_speckle_that_is_correlated_in_depth_has_a_stream_of_its_o
 
     unit = plateau_gain(device)
     assert cell == 8 and unit == pytest.approx(float(largest.mean()), rel=1e-12)
-    assert 1.2 < unit < looks_gain(0.30, 8) - 0.05
+    assert 1.2 < unit < looks_gain(device.speckle_cv, device.looks_max) - 0.05
     # the unit of a scan is that number, whatever the seed of the scan
     nodes, segments, meta, _ = om.parallel_vessels([6.5, 45.0], device.field_mm, 10.0)
     made = scene.build_scene(nodes, segments, meta, flat(FLAT_UM), device)
@@ -2199,15 +2200,18 @@ def test_the_picture_of_a_bench_network_lies_where_the_bench_reads_it(name: str)
     assert (0.99 if um < 11.0 else 0.9) < read["peak"] < 1.001
     assert lumens[-1] + 3.0 < read["fwhm_um"] < lumens[-1] + 8.0
     # the exported picture is the display of that signal: from black to the white of
-    # the preset, or, on a device that sets its white by the brightest hundredth of the
-    # pixels of each picture, to a white that this picture of two vessels reaches
+    # the preset, or, on a device that sets its white by a percentile of each picture,
+    # to a white that this picture of two vessels reaches
     shown = shot.images[om.SUPERFICIAL].astype(float)
     white = shot.record["white"]
     if device.display.white_percentile is None:
         assert white == device.display.white
         assert np.corrcoef(shown.ravel(), picture.ravel())[0, 1] > 0.99
     else:
-        assert white == pytest.approx(np.percentile(picture, 99.0) * 255.0 / 240.0, rel=1e-6)
+        percentile, grey = device.display.white_percentile, device.display.white_grey
+        assert white == pytest.approx(
+            np.percentile(picture, percentile) * 255.0 / grey, rel=1e-6
+        )
         assert (picture >= white).sum() > 100 and shown[picture >= white].min() > 220.0
         assert shown[picture == 0.0].max() < 30.0
 
@@ -2292,7 +2296,8 @@ def test_the_measures_take_the_pictures_of_a_shot() -> None:
         in_v[scan.speckle] = read[om.SUPERFICIAL]["V"] / 255.0 * shot.record["white"]
         # no vessel of the bench lies in the deep slab: its picture is black
         assert not shot.images["deep"].any() and read["deep"]["grey_p99"] == 0.0
-    # without speckle the plateau is the signal of free flow, to a grey level of 84
+    # without speckle the plateau is the signal of free flow, to a grey level of the
+    # display
     assert in_v[0.0] == pytest.approx(1.0, abs=0.01)
     assert 0.94 < in_v[1.0] < 1.0
 

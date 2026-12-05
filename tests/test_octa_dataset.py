@@ -58,7 +58,9 @@ from octa_helpers import (
     network,
     vessel,
 )
-from octa_presets_noncommercial import IN_A_README, SET_OF_THE_NOISE, SET_OF_THE_TRITONS
+from octa_presets_noncommercial import IN_A_README, MOTION_SHAPE
+from octa_presets_noncommercial import NUMBERS as UNDER_NOTICE
+from octa_presets_noncommercial import SET_OF_THE_NOISE, SET_OF_THE_TRITONS
 from PIL import Image
 
 from vivarium_eye_vessels.octa import acquire, dataset, labels, presets, randomise
@@ -1563,7 +1565,7 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
     )
     assert (
         "With the preset goes a number of the randomiser, with which its scans were drawn "
-        "in the place of the randomiser's own: `motion_shape` = 1.5 "
+        f"in the place of the randomiser's own: `motion_shape` = {MOTION_SHAPE} "
         "(`presets.triton_3mm.randomise` in `dataset.json`)." in sentences(forms)
     )
     assert sentences(forms).count("With the preset goes a number of the randomiser") == 3
@@ -1991,7 +1993,9 @@ def test_run_json_holds_what_every_scan_shares(two_eyes: Path) -> None:
     assert settings["randomise"] == json.loads(json.dumps(randomise.parameters({})))
     assert list(settings["randomise"]) == list(randomise.PARAMS)
     assert (
-        of_device["randomise"] == {"motion_shape": 1.5} == presets.RANDOMISER["angiovue_3mm"]
+        of_device["randomise"]
+        == {"motion_shape": MOTION_SHAPE}
+        == presets.RANDOMISER["angiovue_3mm"]
     )
     assert {**settings["randomise"], **of_device["randomise"]} == json.loads(
         json.dumps(randomise.parameters({}, SMALL_DEVICE))
@@ -3300,7 +3304,10 @@ def test_the_white_of_a_row_is_the_white_of_its_shot(
         assert row["beam_um"] == record["beam_um"]
     # of every picture on a Triton, and that of the display on the others
     of_its_own = small["triton_3mm"].display
-    assert of_its_own.white_percentile == 99.0
+    assert (
+        of_its_own.white_percentile == UNDER_NOTICE["triton_3mm"]["display.white_percentile"]
+    )
+    assert of_its_own.white_percentile is not None
     assert rows.loc["triton_3mm"]["white"] not in (
         of_its_own.white,
         rows.loc["triton_3mm"]["plateau_gain"],
@@ -3414,7 +3421,7 @@ def test_every_entry_of_evidence_that_names_a_real_set_cites_it() -> None:
     assert not without, "\n".join(without)
     assert all(count >= 2 for count in naming.values()), naming
     # the reading finds an entry that names a set without citing it
-    planted = "D: 0. Between the pictures of AROMA the plateau varies by 0.013."
+    planted = "D: 0. Between the pictures of AROMA the plateau varies by 0.05."
     assert "AROMA" in planted and not re.search(r"AROMA \([^()]*doi:", planted)
 
 

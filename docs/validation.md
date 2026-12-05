@@ -235,7 +235,15 @@ Four things follow for whoever fits a preset, calibrates a label or repeats a nu
   carries the notice exactly if its evidence names one of the two sets; outside the module and
   its text file no source of the package names one of them, but for two lines of a list that
   hold no number; no file of the repository says the words of the notice a second time; and the
-  move changed no number of any preset. The numbers of ROSE are covered by the rules above.
+  move changed no number of any preset. The numbers themselves follow the same rule: those of
+  the three presets whose evidence names one of the two sets are read from the module, and no
+  line of a source or of a test and no sentence of a document outside the module, its text file
+  and the two files of the tests of the notice holds one of them together with the name of its
+  preset or of its field. So the tests take such a number from the table beside the tests of the
+  notice or read the preset, and the documents show the scan patterns of all six presets and the
+  other numbers of the three presets without a notice. A bare number that stands far from both
+  names is beyond that reading and is held by review. The numbers of ROSE are covered by the
+  rules above.
 
 ## 2. The observation model
 
@@ -2270,7 +2278,7 @@ fetches them):
 
 Both reproduce the packaged files exactly, on any machine: they take the field of view in its
 analytic form, and the files record that (`field_of_view`). `structure.write_reference` and
-`anatomy.write_hrf_reference` store them. The 17 tests (of 3161) that need the data are
+`anatomy.write_hrf_reference` store them. The 17 tests (of 3163) that need the data are
 skipped where it is not cached, as on the continuous integration of the repository. Fourteen
 need the masks and labels and, where these are cached, compare three of the 15 eyes with the
 packaged values. Three compare the analytic field with the dataset's own masks of the field,
@@ -2518,8 +2526,8 @@ to lie in a window:
 The windows hold the chain where it is, and they say nothing about realism: they were laid
 round what the chain gives. By the account of the test, single seeds differ by 0.002, 0.002,
 0.004, 0.02 um and 0.2 um (standard deviations over 24 seeds), and the windows are failed by a
-speckle of 0.35 or 0.55 in place of 0.45, by an overlap constant of 0.60, by a smoothing of 0.8
-pixels, by one volume in place of two, by 4 or 16 looks seen in place of 8, by a beam of 11.8 um
+speckle 0.10 below or above that of the preset, by an overlap constant of 0.60, by a smoothing
+of 0.8 pixels, by one volume in place of two, by half or twice the looks seen, by a beam of 11.8 um
 and, only just, by a beam that does not travel along the fast axis; they are not failed by
 another correlation of the speckle along the fast axis.
 
@@ -2529,14 +2537,15 @@ windows of their own. They are test networks of capillary beds that are not part
 surfaces and with the response to flow off. In the mean of four seeds their capillary ridges
 stand at 0.547 to 0.550 V with a beading of 0.156 to 0.161, the grain of their wide vessels is
 0.117 to 0.118, and the median grey of the picture is 0.246 to 0.277 V. The evidence of
-`speckle_cv` of `angiovue_3mm` quotes the same three measures for 16 seeds (0.543 to 0.548,
-0.154 to 0.161, 0.113 to 0.117) beside their medians in the 30 scans of the training folder of
-ROSE-1 (Ma et al. 2021): 0.563, 0.176 and 0.099. That is what the start value of the speckle was
-chosen against, and of all that the evidence of the presets sets beside real pictures it is what
-the package itself gives again. It is not a result about eyes of the model: the networks are
-test networks, the pictures have no static noise, the real medians are quoted from the evidence
-and were not measured again for this document, and the three measures are those that the speckle
-was chosen by.
+`speckle_cv` of `angiovue_3mm` quotes the same three measures for 16 seeds beside their medians
+in the 30 scans of the training folder of ROSE-1 (Ma et al. 2021); the numbers stand in that
+entry, which the module of the preset holds under its notice (section 1;
+`presets.EVIDENCE["angiovue_3mm"]["speckle_cv"]`). That is what the start value of the speckle
+was chosen against, and of all that the evidence of the presets sets beside real pictures it is
+what the package itself gives again. It is not a result about eyes of the model: the networks
+are test networks, the pictures have no static noise, the real medians stand in the evidence
+and were not measured again for this document, and the three measures are those that the
+speckle was chosen by.
 
 **The steps beside the flow.** Each of the following was measured with the package for this
 document, by the test that is named; each says that a step does what its rule says, and none
@@ -2544,8 +2553,8 @@ that a picture looks like the picture of a device.
 
 | Step | What was measured | Found |
 |---|---|---|
-| static noise (`tests/test_octa_compose.py`) | the noise of a field without vessels in a retina with a pit, over eight scans, against the law of the largest of K values: the mean and the standard deviation of each of the three slabs, in the pit and in the tissue beside it, on `angiovue_3mm`, `triton_3mm` and `plex_3mm` | every mean and every standard deviation within 0.5 % of its law (the test allows 3 %). Where the superficial slab has no thickness, the share of pixels without noise is that of the law: 0.266 for 0.266 on `angiovue_3mm` and 0.626 for 0.624 on `triton_3mm`. The deep slab is the outer zone alone at every A-scan, over the pit as beside it: the inner zone, which has no thickness there, gives it nothing, and with it the mean of the deep slab over the pit would be more than 5 % higher. At every A-scan the slab of both complexes shows the larger of the two single slabs |
-| tails | a vessel of 60 um and a capillary, each alone above a deep slab without a vessel, on `angiovue_3mm` (tail weight 0.61, residue 0.55), eight scans | under the wide vessel the deep slab reads 0.609 V before the removal of projections and 0.335 V after it; the copy of the capillary is 0.611 of what the capillary reads in its own slab; the grain of a copy is not that of its vessel (a correlation below 0.1) |
+| static noise (`tests/test_octa_compose.py`) | the noise of a field without vessels in a retina with a pit, over eight scans, against the law of the largest of K values: the mean and the standard deviation of each of the three slabs, in the pit and in the tissue beside it, on `angiovue_3mm`, `triton_3mm` and `plex_3mm` | every mean and every standard deviation within 0.5 % of its law (the test allows 3 %). Where the superficial slab has no thickness, the share of pixels without noise is that of the law, one half to the power of the least cells of the inner zone of the preset: within 0.001 of it on `angiovue_3mm` and within 0.002 on `triton_3mm`. The deep slab is the outer zone alone at every A-scan, over the pit as beside it: the inner zone, which has no thickness there, gives it nothing, and with it the mean of the deep slab over the pit would be more than 5 % higher. At every A-scan the slab of both complexes shows the larger of the two single slabs |
+| tails | a vessel of 60 um and a capillary, each alone above a deep slab without a vessel, on `angiovue_3mm`, with the tail weight of every preset (0.61) and the residue of this one, eight scans | under the wide vessel the deep slab reads 0.609 V before the removal of projections and that times the residue of the preset after it; the copy of the capillary is 0.611 of what the capillary reads in its own slab; the grain of a copy is not that of its vessel (a correlation below 0.1) |
 | removal | a deep capillary right under a vessel of 20 um, eight scans | the capillary is kept at 0.97 of the A-scans on its axis under the nominal tail, and where it does not stand out from what is left of the tail the record marks its flow as removed |
 | a tail by the calibre, the form that no preset holds | vessels of 28.9, 37.5, 47 and 100 um and a capillary, with a rise over 37.5 um | without the smoothing of the preset the copy over the vessel is 0.546, 0.638, 0.719 and 0.943, and 0.161 under the capillary, for weights of 0.540, 0.636, 0.718, 0.936 and 0.160; with the smoothing 0.544, 0.637, 0.719 and 0.941, and 0.153 |
 | the trunks of a wide field (`tests/test_octa_acquire.py`) | a test network of a field of 6 mm with its layer file, where it is cached, in the nominal scan without motion, two scans, with the response to flow off | on `angiovue_6mm_hd`, which removes nothing, the deep picture reads 0.63 V where the superficial one has a wide vessel, a copy of +0.42 (the window of the test: 0.55 to 0.70 V); on `triton_6mm`, which removes projections, the deep picture is over those vessels neither brighter nor darker than beside them, a copy of +0.01 (the window: -0.2 to +0.2). With the speeds that the network has: 0.64 V and +0.44, and +0.06. A deep slab shows of a trunk what its tail is, not the trunk |
@@ -2563,12 +2572,12 @@ is in [model.md](model.md), section 13.11.
 
 ### 7.5 The tests of the modules, and of what one hands another
 
-Of the 3161 tests of the package 1790 are of the instrument and its measures.
+Of the 3163 tests of the package 1792 are of the instrument and its measures.
 
 | File | Tests | What it holds |
 |---|---|---|
 | `tests/test_octa_presets.py` | 205 | every number of the six presets a second time (`SPECIFIED`: three presets in the file, the three that carry a notice in `tests/octa_presets_noncommercial.py`); that every number has its evidence, that an `F` or `E` entry names its data set or experiment and its statistic, and that a number that a fit is to set says "start value"; the forms, and what the other law of a look computes; what a record refuses, and what is said of a name that is none; the digest of a preset; what a preset must not be taken to claim; that importing the package opens no file but its own code |
-| `tests/test_octa_presets_noncommercial.py` | 23 | that the three presets under the notice are the presets that they were, by the digests of all six; where the two data sets behind the notice may be named, in the package and among the tests, with fifteen spellings of a name that are planted in a copy of a source and have to be found (with an accent, with other hyphens, cut in two by quotes or by the end of a line, as the number of a record or of the article); that the notice stands at the head of its module and in the file beside it, and nowhere else in the repository; what a data set says of the notice, made with such presets, with both kinds and without; that the scans of a preset are drawn with the shape of the motion that it brings |
+| `tests/test_octa_presets_noncommercial.py` | 25 | that the three presets under the notice are the presets that they were, by the digests of all six; where the two data sets behind the notice may be named, in the package and among the tests, with fifteen spellings of a name that are planted in a copy of a source and have to be found (with an accent, with other hyphens, cut in two by quotes or by the end of a line, as the number of a record or of the article); that no number of the three presets whose evidence names one of the two sets stands outside the four files under the notice together with the name of its preset or of its field, in a source, a test or a document, with fourteen copies that are planted and have to be found; that the notice stands at the head of its module and in the file beside it, and nowhere else in the repository; what a data set says of the notice, made with such presets, with both kinds and without; that the scans of a preset are drawn with the shape of the motion that it brings |
 | `tests/test_octa_surfaces.py` | 72 | the depth of every surface at any place against the arrays of a layer grid, computed a second time; the rule of the Zeiss software; the bounds of a slab, also in a pit; what is refused |
 | `tests/test_octa_raster.py` | 97 | the rule of the occupancy on vessels whose cover, cells and looks can be worked out by hand, under both rules of the looks, and the function against the same rule written out one piece and one cell at a time, to the last value; lines and strokes against their rules written out point by point |
 | `tests/test_octa_scene.py` | 171 | what `check_network` refuses, entry by entry, and a preset by the one field that is wrong; the grids and the depth axis; the cells against one call of the raster; the slabs; the flow weights, and that a speed below 0 has none; counts and notes, a network without a solved flow among them; the node numbers of the pieces; that a role is read by what it is; that no result depends on what a scene keeps, and that the description it keeps of its network cannot be written to at any depth; networks of before the exchange format had a version, and that a network of the format is not taken for one |
@@ -2599,7 +2608,7 @@ rules give the numbers of 7.3 and 7.4, and that the measures read what is in a p
 
 ### 7.6 How to repeat it
 
-    pytest tests/test_octa_*.py tests/test_vnv_octa_*.py      # 1790 tests, about 20 minutes
+    pytest tests/test_octa_*.py tests/test_vnv_octa_*.py      # 1792 tests, about 20 minutes
     pytest tests/test_octa_acquire.py -k "first_check or channels_of_the_bench or scan_costs or trunks_of or thirty_drawn"
     pytest tests/test_octa_compose.py -k "without_vessels_follows or in_the_empty_slab or removal_keeps or by_its_calibre or background_of_a_scan"
     pytest tests/test_octa_labels.py -k "labels_of_a_scan_cost"
@@ -2614,7 +2623,7 @@ half a minute.
 directory (`~/.cache/vivarium_eye_vessels`, or `$VEV_DATA_DIR`): six networks, each as
 `NAME_nodes.parquet`, `NAME_segments.parquet` and `NAME.json`, some with `NAME_layers.npz`. They
 are not part of the repository, and the package neither makes nor downloads them; four of the
-six are held to MD5 sums that `tests/octa_helpers.py` carries. Without them 18 of the 1790 tests
+six are held to MD5 sums that `tests/octa_helpers.py` carries. Without them 18 of the 1792 tests
 are skipped (8 of the scene, 5 of the acquisition, 2 of the labels, 2 of the surfaces, 1 of the
 raster), and with an empty cache one more, which looks for copies of cached files in the
 repository. No test of the instrument needs a real OCTA picture.
@@ -2682,7 +2691,7 @@ than 2 GB.
                             speeds=speeds, readings=("linear",))
     om.brightness_relative_to_no_speed(rows["linear"])   # 1, 0, 0.537, 0.901, 1.000
 
-With `smooth_px=0.5` in `chip`, the smoothing of `angiovue_3mm`, the channels read 0.607, 0.714,
+With the smoothing of `angiovue_3mm` in `chip` (its `smooth_px`), the channels read 0.607, 0.714,
 0.876 and 0.922 and the plateaus 0.967 and 0.929. B6 and B7 are read by the test of the third
 line above, on a field without vessels that the test builds.
 

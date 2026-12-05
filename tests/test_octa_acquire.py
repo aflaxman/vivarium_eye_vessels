@@ -74,6 +74,8 @@ from octa_helpers import (
     vessel,
     with_roles,
 )
+from octa_presets_noncommercial import NUMBERS as UNDER_NOTICE
+from octa_presets_noncommercial import UNIT_V
 from PIL import Image
 from scipy import ndimage
 from scipy.optimize import brentq
@@ -1960,7 +1962,7 @@ def test_a_wide_vessel_reads_the_unit_of_its_picture(
     assert (
         shot.record["plateau_gain"]
         == plateau_gain(made.preset)
-        == pytest.approx(1.741, abs=0.001)
+        == pytest.approx(UNIT_V[made.preset.name], abs=0.001)
     )
     assert along_axes == pytest.approx(np.ones(len(rows)), abs=0.02)
     assert along_axes.mean() == pytest.approx(1.0, abs=0.005)
@@ -1977,15 +1979,23 @@ def test_without_a_limit_a_vessel_reads_the_largest_of_all_its_looks(
 
     for seed in range(1, 5):
         volumes = [
-            project(made, samples[volume], seed, volume, 0.45, ["all"], looks_max=math.inf)
+            project(
+                made,
+                samples[volume],
+                seed,
+                volume,
+                device.speckle_cv,
+                ["all"],
+                looks_max=math.inf,
+            )
             for volume in (0, 1)
         ]
         flow = merged([volume.flow["all"] for volume in volumes], device.smooth_px)
         along_axes += flow[rows, 20:-20].mean(axis=1) / 4
 
-    expected = [looks_gain(0.45, 1.0 + lumen / 5.0) for lumen in lumens]
+    expected = [looks_gain(device.speckle_cv, 1.0 + lumen / 5.0) for lumen in lumens]
     assert along_axes == pytest.approx(expected, rel=0.03)
-    assert expected[0] > 1.74 and along_axes[-1] > 1.1 * along_axes[0]
+    assert expected[0] > plateau_gain(device) and along_axes[-1] > 1.1 * along_axes[0]
     # every look was seen: as many as the lumen has, and more than an A-scan sees
     assert volumes[0].looks["all"][rows[-1], 150] == pytest.approx(21.0, abs=1.5)
     assert volumes[0].unseen["all"] == 0.0
@@ -2584,16 +2594,18 @@ def test_a_capillary_against_a_wide_vessel_under_each_form_of_a_look(
         ({"look_law": "weibull", "speckle_cv": 0.35, "speckle_pairs": 3}, 1.536),
         ({"speckle_depth_um": 11.0}, 1.54),
         ({"look_law": "weibull", "speckle_cv": 0.60, "speckle_depth_um": 11.0}, 1.72),
-        ({"looks_rule": "at_least_one"}, 1.741),
+        ({"looks_rule": "at_least_one"}, None),
     ],
 )
 def test_a_wide_vessel_reads_the_unit_of_its_picture_under_every_form(
-    forms: dict[str, Any], unit: float
+    forms: dict[str, Any], unit: float | None
 ) -> None:
     """Whatever the law of a look, the pairs of a look, the rule of the looks and the
     correlation of the speckle along depth: a picture is in units of the plateau of its
-    own wide vessels, which read one V along their axes."""
+    own wide vessels, which read one V along their axes. No unit is given where the
+    form leaves the unit of the preset as it is."""
     device = dataclasses.replace(PRESETS["angiovue_3mm"], **forms)
+    unit = UNIT_V[device.name] if unit is None else unit
     made, rows, _ = wide_vessels_of(device)
     along_axes = np.zeros(len(rows))
 
@@ -2634,8 +2646,10 @@ def test_the_unit_of_a_picture_with_a_speckle_that_is_correlated_along_depth() -
     values, and the largest of them is lower: the unit V is then the plateau of a
     reference lumen, and no longer the expected largest of independent looks."""
     device = PRESETS["angiovue_3mm"]
-    independent = looks_gain(0.45, 8)
-    assert plateau_gain(device) == independent == looks_gain(0.45, 8, "lognormal", 1)
+    independent = looks_gain(device.speckle_cv, device.looks_max)
+    assert plateau_gain(device) == independent
+    assert independent == looks_gain(device.speckle_cv, device.looks_max, "lognormal", 1)
+    assert independent == pytest.approx(UNIT_V[device.name], abs=0.001)
     assert device.speckle_depth_um == 0.0
 
     units = {}
@@ -2683,7 +2697,7 @@ def test_the_unit_of_a_picture_with_a_speckle_that_is_correlated_along_depth() -
     # last is seen in part, and of twelve by the other
     twelve = dataclasses.replace(eleven, looks_max=12.0)
     assert plateau_gain(twelve) == pytest.approx(reference_column(twelve), rel=1e-12)
-    assert units[11.0] < plateau_gain(twelve) < looks_gain(0.45, 12)
+    assert units[11.0] < plateau_gain(twelve) < looks_gain(device.speckle_cv, 12)
     # without a limit on the looks there is no unit, with or without the correlation
     assert plateau_gain(dataclasses.replace(eleven, looks_max=math.inf)) == math.inf
     # and none for a correlation that no acquisition takes, or for a column of blood
@@ -2854,7 +2868,9 @@ def test_a_trunk_leaves_its_tail_in_the_slabs_under_it(under_a_trunk: Scene) -> 
     made = under_a_trunk
     device = made.preset
     over_axis = (35, slice(20, -20))
-    assert (device.tail_weight, device.removal_residue) == (0.61, 0.55)
+    held = UNDER_NOTICE[device.name]
+    assert device.tail_weight == held["tail_weight"]
+    assert device.removal_residue == held["removal_residue"]
     assert device.slabs["deep"].removal and not device.slabs["below"].removal
 
     shots = [acquire(made, seed, WITH_TAILS) for seed in range(1, 9)]
@@ -3394,7 +3410,8 @@ def test_a_blink_band_is_zero_in_the_first_volume(eye: Tables) -> None:
     ]
     without_the_blink = [plan_of(bright={42: 0.8, 60: 0.8}, offset={(38, 44): (20.0, 0.0)})]
     outside = np.r_[0:40, 46:100]
-    for smooth_px, of_band in ((0.0, slice(40, 46)), (0.55, slice(42, 44))):
+    of_the_preset = PRESETS["triton_3mm"].smooth_px
+    for smooth_px, of_band in ((0.0, slice(40, 46)), (of_the_preset, slice(42, 44))):
         device = shown(small("triton_3mm", smooth_px=smooth_px), jpeg_quality=None)
         made = build_scene(*eye, FLAT, device)
 
@@ -3762,8 +3779,9 @@ def test_the_events_of_the_second_volume_run_along_columns() -> None:
             assert set(np.flatnonzero(of_b_scans.any(axis=1))) <= lines
             held[volume] += len(lines)
 
-    of_device = device.motion
-    assert (of_device.event_rate, of_device.strip_rate) == (0.35, (0.18, 0.22))
+    of_device, table = device.motion, UNDER_NOTICE[device.name]
+    assert of_device.event_rate == table["motion.event_rate"]
+    assert of_device.strip_rate == table["motion.strip_rate"]
     print(f"\nover {seeds} scans: events {events}, strips {strips} per volume and axis")
     for volume in (0, 1):
         expected = of_device.event_rate
@@ -3901,7 +3919,7 @@ def test_the_record_of_a_scan_with_motion(few: Tables) -> None:
         bright_share=0.4,
         dark_share=0.4,
         raise_share=0.2,
-        raise_mean=0.02,
+        raise_mean=0.025,
     )
     device = small(motion=of_device)
     made = build_scene(*few, FLAT, device)
@@ -4056,17 +4074,20 @@ def test_the_display_is_monotone_and_has_the_grey_levels_of_the_device() -> None
 
 def test_the_picture_of_an_angiovue_has_its_grey_levels(scene_of_eye: Scene) -> None:
     shot = acquire(scene_of_eye, 3, CORE)
+    display = scene_of_eye.preset.display
+    levels = display.levels
+    assert levels < 256
 
     for slab, picture in shot.images.items():
         steps = np.unique(picture)
-        assert 40 < len(steps) <= 84
+        assert 40 < len(steps) <= levels
         assert set(steps.tolist()) <= {
-            int(round(255.0 * level / 83.0)) for level in range(84)
+            int(round(255.0 * level / (levels - 1.0))) for level in range(levels)
         }
         # the picture rises with what stood before the display
         order = np.argsort(shot.linear[slab], axis=None)
         assert (np.diff(picture.ravel()[order].astype(int)) >= 0).all()
-    assert shot.record["white"] == 1.30
+    assert shot.record["white"] == display.white
 
 
 def bicubic(picture: np.ndarray, pixels: int) -> np.ndarray:
@@ -4121,8 +4142,11 @@ def test_export_pixels_gives_the_shape_of_the_pictures(few: Tables) -> None:
 
 
 def test_the_gain_of_a_slab_scales_its_flow(few: Tables) -> None:
-    rules = PRESETS["angiovue_3mm"].slabs
-    assert [rule.gain for rule in rules.values()] == [1.0, 1.25, 1.05]
+    rules, held = PRESETS["angiovue_3mm"].slabs, UNDER_NOTICE["angiovue_3mm"]
+    assert list(rules) == ["superficial", "deep", "all"]
+    assert [rule.gain for rule in rules.values()] == [
+        held[f"slabs.{slab}.gain"] for slab in rules
+    ]
     doubled = {
         name: dataclasses.replace(rule, gain=2.0 * rule.gain) for name, rule in rules.items()
     }
@@ -4141,11 +4165,12 @@ def test_the_gain_of_a_slab_scales_its_flow(few: Tables) -> None:
         assert not shots[0.0].linear[slab].any() and not shots[0.0].images[slab].any()
         # the noise-free signal has no gain
         assert np.array_equal(shots[2.0].clean[slab], shots[1.0].clean[slab])
-    # of the same vessels, the slab of both shows 1.05 times what the superficial slab
-    # shows, where the deep slab holds nothing
+    # of the same vessels, the slab of both shows what the superficial slab shows, by
+    # the ratio of their gains, where the deep slab holds nothing
     upper = shots[1.0].clean["deep"] == 0.0
-    assert shots[1.0].linear["all"][upper] == pytest.approx(
-        1.05 * shots[1.0].linear["superficial"][upper], rel=1e-6
+    ratio = rules["all"].gain / rules["superficial"].gain
+    assert ratio > 1 and shots[1.0].linear["all"][upper] == pytest.approx(
+        ratio * shots[1.0].linear["superficial"][upper], rel=1e-6
     )
     # on a field without vessels the picture of a slab is the same for every gain: black
     # without static noise, and with it the noise, on which the gain does not act
@@ -4192,17 +4217,21 @@ def test_the_display_gain_and_the_black_of_a_scan(few: Tables) -> None:
     # a black that is raised by 0.1 V shows what lies below it as black
     assert np.array_equal(raised.linear["superficial"], nominal.linear["superficial"])
     linear = nominal.linear["superficial"].astype(np.float64)
-    by_hand = grey_levels(linear, 0.1, 1.30, 1.0, 84)
-    assert_greys_alike(raised.images["superficial"], by_hand, 84)
+    display = made.preset.display
+    by_hand = grey_levels(linear, 0.1, display.white, display.gamma, display.levels)
+    assert_greys_alike(raised.images["superficial"], by_hand, display.levels)
     assert not raised.images["superficial"][linear <= 0.1].any()
     assert (raised.images["superficial"] <= nominal.images["superficial"]).all()
 
 
 def test_a_white_for_every_picture_puts_its_percentile_at_its_grey_level(eye: Tables) -> None:
-    """A Triton shows the 99th percentile of the superficial picture at grey 240,
-    whatever the picture: there the display gain of a scan changes nothing."""
-    device = small("triton_3mm")
-    assert device.display.white_percentile == 99.0 and device.display.white_grey == 240
+    """A Triton shows a percentile of the superficial picture at a grey level of its
+    display, whatever the picture: there the display gain of a scan changes
+    nothing."""
+    device, held = small("triton_3mm"), UNDER_NOTICE["triton_3mm"]
+    percentile, grey = device.display.white_percentile, device.display.white_grey
+    assert percentile == held["display.white_percentile"]
+    assert grey == held["display.white_grey"]
     before_file = build_scene(*eye, FLAT, shown(device, jpeg_quality=None))
 
     shots = {
@@ -4211,10 +4240,11 @@ def test_a_white_for_every_picture_puts_its_percentile_at_its_grey_level(eye: Ta
     }
 
     nominal = shots[1.0]
-    assert np.percentile(nominal.images["superficial"], 99.0) == pytest.approx(240.0, abs=1.0)
-    level = float(np.percentile(nominal.linear["superficial"].astype(np.float64), 99.0))
-    assert nominal.record["white"] == pytest.approx(level * 255.0 / 240.0, rel=1e-6)
-    assert (nominal.images["superficial"] == 255).mean() < 0.01
+    of_picture = np.percentile(nominal.images["superficial"], percentile)
+    assert of_picture == pytest.approx(grey, abs=1.0)
+    level = float(np.percentile(nominal.linear["superficial"].astype(np.float64), percentile))
+    assert nominal.record["white"] == pytest.approx(level * 255.0 / grey, rel=1e-6)
+    assert (nominal.images["superficial"] == 255).mean() < 1 - percentile / 100
     for gain in (0.7, 1.6):
         assert shots[gain].record["white"] == pytest.approx(
             gain * nominal.record["white"], rel=1e-9
@@ -4229,9 +4259,10 @@ def test_a_white_for_every_picture_puts_its_percentile_at_its_grey_level(eye: Ta
     raised = acquire(
         before_file, 2, dataclasses.replace(CORE, black_shift=0.08), ["superficial"]
     )
-    assert np.percentile(raised.images["superficial"], 99.0) == pytest.approx(240.0, abs=1.0)
+    of_picture = np.percentile(raised.images["superficial"], percentile)
+    assert of_picture == pytest.approx(grey, abs=1.0)
     assert raised.record["white"] == pytest.approx(
-        0.08 + (level - 0.08) * 255.0 / 240.0, rel=1e-6
+        0.08 + (level - 0.08) * 255.0 / grey, rel=1e-6
     )
     # where the software of a device takes a local background away, the white is that
     # of the picture which is left
@@ -4241,10 +4272,11 @@ def test_a_white_for_every_picture_puts_its_percentile_at_its_grey_level(eye: Ta
         left.linear["superficial"].astype(np.float64), busy.display, 1.0, 10.0
     )
     assert left.record["white"] == pytest.approx(
-        float(np.percentile(of_left, 99.0)) * 255.0 / 240.0, rel=1e-6
+        float(np.percentile(of_left, percentile)) * 255.0 / grey, rel=1e-6
     )
     assert left.record["white"] < 0.9 * nominal.record["white"]
-    assert np.percentile(left.images["superficial"], 99.0) == pytest.approx(240.0, abs=1.0)
+    of_picture = np.percentile(left.images["superficial"], percentile)
+    assert of_picture == pytest.approx(grey, abs=1.0)
     # the device writes its pictures through a JPEG file, which moves grey levels a little
     through_file = acquire(build_scene(*eye, FLAT, device), 2, CORE)
     for slab in device.slabs:
@@ -4252,9 +4284,10 @@ def test_a_white_for_every_picture_puts_its_percentile_at_its_grey_level(eye: Ta
         assert 0 < np.abs(apart).max() < 60 and np.abs(apart).mean() < 6
         assert np.array_equal(through_file.linear[slab], nominal.linear[slab])
         # a file of the quality of the preset, and of no other
-        assert device.display.jpeg_quality == 75
+        quality = device.display.jpeg_quality
+        assert quality == held["display.jpeg_quality"] != 90
         assert np.array_equal(
-            through_file.images[slab], exported(nominal.images[slab], 100, 75)
+            through_file.images[slab], exported(nominal.images[slab], 100, quality)
         )
         assert not np.array_equal(
             through_file.images[slab], exported(nominal.images[slab], 100, 90)
@@ -4263,8 +4296,11 @@ def test_a_white_for_every_picture_puts_its_percentile_at_its_grey_level(eye: Ta
     # by hand: the white of a display by the level of a percentile
     display = device.display
     picture = np.linspace(0.0, 2.0, 201)
-    assert white_of_shot(display, 0.0, picture) == pytest.approx(1.98 * 255.0 / 240.0)
-    assert white_of_shot(display, 0.2, picture) == pytest.approx(0.2 + 1.78 * 255.0 / 240.0)
+    at_percentile = 2.0 * percentile / 100.0
+    assert white_of_shot(display, 0.0, picture) == pytest.approx(at_percentile * 255.0 / grey)
+    assert white_of_shot(display, 0.2, picture) == pytest.approx(
+        0.2 + (at_percentile - 0.2) * 255.0 / grey
+    )
     assert white_of_shot(PRESETS["plex_6mm"].display, 0.045) == 1.55
     with pytest.raises(ValueError, match="takes its white from the picture"):
         white_of_shot(display, 0.0)
@@ -4402,8 +4438,9 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
     assert type(record["preset_changes"]["slabs"]) is dict
     assert record["acquisition"] == dataclasses.asdict(scan)
     assert record["beam_um"] == math.hypot(8.6, 4.0)
-    assert record["plateau_gain"] == plateau_gain(device, 1.1) == looks_gain(0.45 * 1.1, 8)
-    assert record["white"] == 1.30
+    of_looks = looks_gain(device.speckle_cv * 1.1, device.looks_max)
+    assert record["plateau_gain"] == plateau_gain(device, 1.1) == of_looks
+    assert record["white"] == device.display.white
     # the forms with which the pictures were made, also where they are those of the
     # preset of the name
     assert record["forms"] == {
@@ -4705,7 +4742,7 @@ def test_the_first_check_of_the_core_on_the_synthetic_network(
     the five measures are 0.454, 0.168, 0.113, 18.3 um and 63.5 um, with standard
     deviations between single seeds of 0.002, 0.002, 0.004, 0.02 um and 0.2 um.
 
-    The windows are failed by a speckle of 0.35 or 0.55 in place of 0.45, by an overlap
+    The windows are failed by a speckle 0.10 below or above that of the preset, by an overlap
     constant of 0.60, by a smoothing of 0.8 pixels, by one volume in place of two, by
     4 or 16 looks seen in place of 8, by a beam of 11.8 um (ridges 20.6 um wide) and,
     only just, by a beam that does not travel along the fast axis (ridges 17.6 um wide).

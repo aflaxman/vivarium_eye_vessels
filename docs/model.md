@@ -3556,6 +3556,37 @@ scan in the quickest of four runs and up to 1.0 s in the others, on a machine th
 shared, so that a thousand such scans are checked for ten minutes or more before the first is
 made.
 
+**The truth in depth of a scene** (`truth.py`, which draws with `tubes.py`; no data set holds it
+yet). Measured with a script, each run a process of its own, on the dense network as a network of
+the exchange format, with its four depths as the four beds, on the same machine at a load of 5 to
+6: the scene, then what a data set is to make of it before its first scan, in that order. The
+truth is drawn, checked and measured while the scene is alive, and dropped before the cover of
+the cells is made. The first time is again the work of the processor, the second the time by the
+clock; a peak is that of the whole process up to that step.
+
+| | `plex_3mm`: 300 A-scans of 10 um, 4 x 4 sample lines, 135,135 pieces in the tables | `angiovue_6mm_hd` at the largest pattern that a data set takes: 512 A-scans of 11.7 um, 8 x 8 sample lines, 431,500 pieces |
+|---|---|---|
+| `build_scene` | 1.3 to 1.7 s (2.4 to 2.5 s) | 3.3 s (6.2 s) |
+| `truth.volume`: the tubes on 64 depth cells, the labels of a voxel and its layer | 1.9 s (3.0 s) | 18.3 s (35.1 s) |
+| `truth.check` | 0.2 s (0.3 s) | 0.9 s (1.8 s) |
+| `truth.measures`: every kind and every bed drawn by itself, eight drawings here | 4.5 s (7.9 to 9.8 s) | 37.4 s (104 s) |
+| `truth.against_cells`, `truth.flipped`, `truth.digest` and, with the truth dropped, `truth.cells` | 0.4 to 0.5 s (0.5 to 0.8 s) | 1.5 s (3.2 s) |
+| the arrays of the truth; the cover of all cells | 115 MB; 92 MB | 336 MB; 268 MB |
+| peak after `truth.volume` | 461 MB | 900 MB |
+| peak after the measures, which is that of all the steps above | 530 to 533 MB | 1,204 MB |
+| peak after one scan without motion more, with its labels and `truth.shown` (0.03 and 0.2 s) | 581 MB | 1,279 MB |
+
+The 3 mm scene was measured twice, once by the test that holds its process under 1.0 GB and 60 s
+of work (`tests/test_octa_truth.py`), and the largest pattern once. The measures draw the pieces
+of every kind, of every bed and of arteries and veins together, each group by itself: every piece
+is drawn three times in all, which is why they take two to three times as long as the truth. At
+the largest pattern the process stays 0.8 GB under the 2 GB that a data set is held to, where
+1.5 GB had been estimated for it; one band of 16 rows of A-scans with 8 x 8 sample lines is what
+stands beside the arrays while they are drawn. No file was packed or written in these runs, the
+network lists no crossing, and neither a scan that moved nor the scan with every setting off its
+nominal value was taken with the truth in the same process: that is the cost of the data set
+command, which does not write a truth yet.
+
 ## 14. References
 
 Only sources whose statements were checked against the publication or its abstract are cited.

@@ -752,10 +752,10 @@ class VesselNetworkObserver(Component):
     by the seed: a seed so long that one of their names would have more than
     ``LONGEST_FILE_NAME`` characters, which file systems do not hold, is refused. A
     seed can have 228 digits, 219 where the growing network is written too, and 215
-    where up to ten fields are. What only the finished eye can say of a field is
-    refused when the field is built, after the network of the eye has been written: a
-    field beside the fovea for which ``retinal_vasculature.capillaries.halo`` is too
-    small, and parameters of the beds with which a rule says nothing.
+    where up to ten fields are. What is found only where a field is built is refused
+    there, when the eye has been grown and its network written: a field beside the
+    fovea for which ``retinal_vasculature.capillaries.halo`` is too small, and
+    parameters of the beds with which a rule of the beds says nothing.
     """
 
     CONFIGURATION_DEFAULTS = {
@@ -927,8 +927,8 @@ class VesselNetworkObserver(Component):
             try:
                 made = capillaries.network(state, nodes, (x, y), side, plan=plan)
             except ValueError as error:
-                # what only the finished eye can say of a field, such as a halo that
-                # is too small for one beside the fovea
+                # what is found only where a field is built, such as a halo that is
+                # too small for a field beside the fovea
                 raise ValueError(
                     f"{self.name}.capillary_fields, field {number}: {error}"
                 ) from error

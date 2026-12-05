@@ -84,6 +84,10 @@ LAYER_OVERRIDES = {"length_dcp": 15.0}
 BED_OVERRIDES = {"margin": 0.2}
 assert LAYER_OVERRIDES["length_dcp"] < layers.LAYER_PARAMS["length_dcp"], "no override"
 assert BED_OVERRIDES["margin"] < bed_params.PARAMS["margin"], "no override"
+# The halo that is built about a field by default, mm, as a message quotes it. It
+# follows the reach of the rules of the beds as that is measured, so no test here holds
+# its value.
+HALO = repr(bed_params.PARAMS["halo"])
 # What the description of a node table holds: nothing of the layers or of the beds.
 DESCRIPTION_OF_AN_EYE = [
     "table",
@@ -1060,11 +1064,11 @@ def test_overrides_reach_the_engine_in_its_own_form() -> None:
         ),
         (
             {"retinal_vasculature": {"capillaries": {"halo": "wide"}}},
-            "retinal_vasculature.capillaries.halo must be a number like 1.0, got 'wide'",
+            f"retinal_vasculature.capillaries.halo must be a number like {HALO}, got 'wide'",
         ),
         (
             {"retinal_vasculature": {"capillaries": {"halo": [1.0]}}},
-            r"retinal_vasculature.capillaries.halo must be a number like 1.0, got \[1.0\]",
+            rf"retinal_vasculature.capillaries.halo must be a number like {HALO}, got \[1.0\]",
         ),
         (
             {"retinal_vasculature": {"capillaries": {"rounds": 2.5}}},
@@ -1146,7 +1150,7 @@ def test_overrides_reach_the_engine_in_its_own_form() -> None:
                 "observer": {"capillary_fields": [0.0, 0.0, 1.0]},
             },
             "vessel_network_observer.capillary_fields, field 0: Parameter 'halo' of the "
-            "capillary beds is a distance from 0 mm up, like 1.0; got -0.5",
+            f"capillary beds is a distance from 0 mm up, like {HALO}; got -0.5",
         ),
         (
             {
@@ -1629,14 +1633,15 @@ def test_nothing_of_the_beds_is_built_where_nothing_is_asked_for_or_written(
         finalized(tmp_path / "with_fields", FIELDS)
 
 
-def test_what_only_the_grown_eye_says_of_a_field_is_refused_when_the_field_is_built(
+def test_what_is_found_only_where_a_field_is_built_is_refused_there(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Whether the halo is wide enough for a field beside the fovea depends on where
-    the beds of this eye end about it, and whether the shares of the pathways add up is
-    for the plan of the eye to say: neither is known when the model is set up. Both
-    are refused where the fields are built, the first with the name of the entry and
-    the number of the field, and by then the network of the eye is written."""
+    """Whether the halo is wide enough for a field beside the fovea is found where the
+    field is built, against the lines at which the beds of this eye end about the
+    fovea, and whether the shares of the pathways add up is for the plan of the eye to
+    say: neither is looked at when the model is set up. Both are refused where the
+    fields are built, the first with the name of the entry and the number of the field,
+    and by then the network of the eye is written."""
     # the eye passes for a finished one after its first steps
     monkeypatch.setattr(dataset, "unfinished", lambda state: "")
     refused = (

@@ -1992,9 +1992,9 @@ by their depths, which the inner surface makes equal there. So over a pit the su
 and the slab of both complexes show the noise of the inner zone, and the deep slab, which
 begins where that zone ends, shows the noise of the outer zone alone, as the chain did on whose
 deep pictures the numbers of the outer zone were set. (Taken by depths, the deep slab of a pit
-showed the larger of the two zones. On a stand-in network with a pit, in a field of 3 mm, one A-scan
-in a hundred has no inner tissue, and at one in seven of those the deep slab then differed, with
-a mean of 0.09 to 0.10 V in the place of 0.05 V.)
+would show the larger of the two zones. On a stand-in network with a pit, in a field of 3 mm, one
+A-scan in a hundred has no inner tissue, and at one in seven of those the deep slab would then
+differ, with a mean of 0.09 to 0.10 V in the place of 0.05 V.)
 With the form `scale_per_um` of a zone above 0 (no preset has it) its scale grows with the
 tissue of the zone that the slab holds. A B-scan that a blink took has no noise. Given a number
 in the place of each field, `static_noise` is the level below which the noise of a place stays

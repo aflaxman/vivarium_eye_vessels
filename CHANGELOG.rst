@@ -251,7 +251,10 @@
      refused by name. ``check_scan(preset, seed, acquisition, slabs)``
      is the door of ``acquire`` without a scene: it refuses what the
      chain would refuse of a preset and of the settings of a scan, in
-     milliseconds and without a picture, so that whoever makes many
+     milliseconds and without a picture (with the six presets: with a
+     speckle that is correlated in depth, ``speckle_depth_um`` above 0,
+     which no preset has, the unit V is computed for every drawn scan,
+     at about 0.6 to 0.7 s a scan), so that whoever makes many
      scans can ask it of each before the first is taken. A seed fixes
      every array, each random part from a generator of its own, so that
      a setting that switches one part off leaves the others as they

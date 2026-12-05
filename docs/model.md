@@ -1748,7 +1748,10 @@ preset, and the steps behind it trust their caller (what they refuse by themselv
 this section). `check_scan(preset, seed, acquisition, slabs)` is the same door without a scene: it
 raises what `acquire` would raise for the preset and for the settings of a scan, and computes for
 that only what a scan computes before it reads a cell, the unit V, the plan of the motion of every
-volume and the strips, in milliseconds and without a picture. Whoever makes many scans asks it of
+volume and the strips, in milliseconds and without a picture. The milliseconds are those of the
+six presets: with a speckle that is correlated in depth (`speckle_depth_um` above 0, which no
+preset has) the unit V is a mean over 200,000 columns, computed for the speckle setting of every
+drawn scan, at about 0.6 to 0.7 s a scan (12.11). Whoever makes many scans asks it of
 each before the first is taken, as the data set command does (12.8). The steps follow in the order
 in which a scan passes through them.
 
@@ -2693,7 +2696,9 @@ pixels. A directory that cannot take the data set is refused in the same way.
 the run is held against the acquisition, by its name, and then every scan that the command is
 still to make: its settings are drawn as the run draws them, and `acquire.check_scan` says
 whether the chain takes the scan. That check draws the plan of the motion of the scan and makes
-no picture; it takes milliseconds a scan. So a number of a params file with which the chain
+no picture; it takes milliseconds a scan with the six presets, and about 0.6 to 0.7 s with a
+speckle that is correlated in depth (`speckle_depth_um` above 0, which no preset has), where the
+unit V is computed for every drawn scan (12.5). So a number of a params file with which the chain
 cannot compute (a rate of events below 0, a least hold above the greatest, a smoothing beyond
 its bound, a gamma of 0) ends the command with the name of the preset, and a rate of events
 with which only some of the drawn scans have more events than B-scans with the name of the
@@ -2914,7 +2919,12 @@ for the acquisition, 3.3 to 9.8 s for the labels and 0.2 s for writing its files
 has the seconds of every scan). With `plex_6mm` on the dense network of 6 mm the command wrote 2
 scans with the labels on the fine grid, the labels as pictures and the networks in 57 s, with a peak
 of 1,601 MB (one run). Before its first scan a command checks every scan that it is to make (12.8),
-at about 7 ms a scan.
+at about 7 ms a scan. That is the cost with the six presets. With a speckle that is correlated in
+depth (`speckle_depth_um` above 0, which no preset has) the check computes the unit V for the
+speckle setting of every drawn scan: on a copy of `plex_3mm` with 20 um, 0.6 to 0.7 s of work a
+scan in the quickest of four runs and up to 1.0 s in the others, on a machine that other jobs
+shared, so that a thousand such scans are checked for ten minutes or more before the first is
+made.
 
 ## 13. References
 

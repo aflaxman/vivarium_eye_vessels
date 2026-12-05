@@ -1451,7 +1451,12 @@ def check_scan(
     the preset. What is computed on the way is what a scan computes before it reads a
     cell: the unit V of its pictures, the plan of the motion of every volume and the
     strips. That takes milliseconds and a few megabytes, whatever the pattern of the
-    preset: no picture is made, and no shadow of a floater is laid.
+    preset: no picture is made, and no shadow of a floater is laid. The milliseconds
+    are those of the six presets. With a speckle that is correlated in depth
+    (``speckle_depth_um`` above 0, which no preset has) the unit is a mean over 200,000
+    A-scans, computed for the speckle setting of the scan, and every scan that the
+    randomiser draws has a setting of its own: about 0.6 to 0.7 s and 12 MB a scan,
+    measured on a copy of ``plex_3mm`` with 20 um.
 
     ``ValueError`` is raised for what is no preset and for a preset whose pattern
     cannot be laid out (:func:`~vivarium_eye_vessels.octa.scene.check_preset`), and

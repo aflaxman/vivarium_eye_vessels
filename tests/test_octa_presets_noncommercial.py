@@ -485,8 +485,11 @@ def test_no_other_file_says_the_words_of_the_notice_again() -> None:
     }
     assert {"README.rst", "setup.py", "tests/test_packaging.py"} <= set(of_the_repository)
     if by_git:
-        # a checkout has its documents, which a source distribution leaves out
-        assert "CLAUDE.md" in of_the_repository and "CHANGELOG.rst" in of_the_repository
+        # a checkout has its documents, of which a source distribution leaves some out:
+        # those at its top, a Markdown file among them, and those under docs/
+        at_the_top = [place for place in of_the_repository if "/" not in place]
+        assert "CHANGELOG.rst" in at_the_top
+        assert [place for place in at_the_top if place.endswith(".md")]
         assert sum(place.startswith("docs/") for place in of_the_repository) >= 2
     assert len(of_the_repository) > 60
     again = [

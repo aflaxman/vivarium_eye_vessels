@@ -85,8 +85,10 @@ which skips the scans that have their row. A row holds no time, so two runs of o
 data set give the same rows and tables to the byte. The closing step
 (:func:`finish_dataset`) reads ``run.json`` and the rows, renders nothing, and writes
 what the scans share; it may be run again at any time, by the version of the package
-that made the scans. It refuses a data set in which an eye lacks scans: a run was
-stopped, or is still at work.
+that made the scans. Other code that records the same version is refused as well,
+where its ``run.json`` holds other entries of a preset than this code records. The
+step refuses a data set in which an eye lacks scans: a run was stopped, or is still at
+work.
 
 **The data dictionary.** ``TABLES`` (the columns of the two tables), ``PICTURES``
 (every kind of picture file), ``labels.LABELS`` and :func:`other_files` are the one
@@ -319,6 +321,18 @@ _RUN_FILE, _DATASET_FILE, _LABELS_FILE = "run.json", "dataset.json", "labels.jso
 # The name under which a command that begins a data set writes its run.json, before the
 # file is given its name: with the number of its process.
 _RUN_UNDER_WAY = r"run\.json\.\d+\.part"
+# What run.json holds of every preset of a run. The closing step reads these entries: a
+# data set whose run.json holds others of a preset was begun by other code than this.
+_OF_A_PRESET = (
+    "number",
+    "digest",
+    "replaced",
+    "randomise",
+    "slabs",
+    "policies",
+    "forms",
+    "fields",
+)
 _README, _DICTIONARY = "README.md", "DATA_DICTIONARY.md"
 _ROWS, _TIMES = "scans", "times"
 _FOLDERS = (
@@ -2981,7 +2995,10 @@ def _settings_of(out: Path) -> tuple[dict[str, Any], str]:
     data set of another format version or of another version of the package: the
     closing step writes what the package says of its presets, of its labels and of
     what its pictures do not show, which holds for the version that made the
-    pictures."""
+    pictures. A version names the code that ran only where the package runs as it
+    was installed, so a data set of other code can record the version of this one: it
+    is refused where its ``run.json`` does not hold of a preset what this code records
+    of one, the number of the randomiser that the preset brings among it."""
     recorded = _run_of(out)
     settings, digest = recorded["settings"], recorded["digest"]
     if settings.get("format_version") != FORMAT_VERSION:
@@ -3000,6 +3017,21 @@ def _settings_of(out: Path) -> tuple[dict[str, Any], str]:
             "them, and holds for the version that made the pictures: close and check "
             "the data set with that version."
         )
+    for name, of_device in settings["presets"].items():
+        lacking = [entry for entry in _OF_A_PRESET if entry not in of_device]
+        unknown = [entry for entry in of_device if entry not in _OF_A_PRESET]
+        if lacking or unknown:
+            other = [f"lacks {_joined(lacking)}"] if lacking else []
+            if unknown:
+                other.append(f"holds {_joined(unknown)}, which this code does not record")
+            raise DatasetError(
+                f"{_RUN_FILE} of the data set in {out} does not hold of the preset "
+                f"{name!r} what this code records of every preset of a run: it "
+                f"{' and '.join(other)}. The data set was begun by other code than "
+                "this, which records the same version of the package: a version names "
+                "the code that ran only where the package runs as it was installed. "
+                "Close and check the data set with the code that made its scans."
+            )
     return settings, digest
 
 
@@ -4575,11 +4607,14 @@ def finish_dataset(out: Path) -> None:
 
     A :class:`~vivarium_eye_vessels.retina.dataset.DatasetError` is raised for a
     directory that holds no data set, for a data set of another format version or of
-    another version of the package, for rows of another run, for an eye that lacks
-    scans (a run was stopped: the command that began the data set takes it up again)
-    and for a data set that does not fit its data dictionary. A data set that is
-    refused is left without a README. A file under the directory that is no file of
-    a data set does not stop the step: it is named in a note on the error stream.
+    another version of the package, for one whose ``run.json`` does not hold of a
+    preset what this code records of one (other code began it, under the same
+    version), for rows of another run, for an eye that lacks scans (a run was
+    stopped: the command that began the data set takes it up again) and for a data
+    set that does not fit its data dictionary. A data set that is refused is left
+    without a README, and one that other code or another version began is left as it
+    is. A file under the directory that is no file of a data set does not stop the
+    step: it is named in a note on the error stream.
     """
     directory = Path(out)
     # a directory that is no data set of this version of the package is left as it is

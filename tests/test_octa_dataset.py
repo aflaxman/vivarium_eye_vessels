@@ -2448,6 +2448,96 @@ def test_a_data_set_is_closed_by_the_version_of_the_package_that_made_it(
     assert files_of(out) == before
 
 
+# What run.json holds of every preset of a run.
+OF_A_PRESET = [
+    "number",
+    "digest",
+    "replaced",
+    "randomise",
+    "slabs",
+    "policies",
+    "forms",
+    "fields",
+]
+
+
+def as_other_code_left_it(of: Path, out: Path, of_a_preset: dict[str, Any]) -> Path:
+    """A copy of a data set as code that records other entries of a preset would have
+    left it: with those entries in its run.json, under the digest of the settings that
+    the file then holds, which every row carries."""
+    shutil.copytree(of, out)
+    recorded = read_json(out / "run.json")
+    settings = recorded["settings"]
+    settings["presets"] = {name: dict(of_a_preset) for name in settings["presets"]}
+    as_json = json.dumps(settings, sort_keys=True).encode("utf-8")
+    digest = hashlib.sha256(as_json).hexdigest()
+    as_written = json.dumps({"digest": digest, "settings": settings}, indent=1)
+    (out / "run.json").write_text(as_written + "\n", encoding="utf-8")
+    for path in sorted((out / "scans").glob("*.json")):
+        row = read_json(path)
+        assert row["run"] == recorded["digest"]
+        path.write_text(json.dumps({**row, "run": digest}), encoding="utf-8")
+    return out
+
+
+@pytest.mark.parametrize(
+    "without, more, said",
+    [
+        ("randomise", {}, "it lacks `randomise`"),
+        (
+            "forms",
+            {"notes": []},
+            "it lacks `forms` and holds `notes`, which this code does not record",
+        ),
+        (None, {"notes": []}, "it holds `notes`, which this code does not record"),
+    ],
+)
+def test_a_data_set_of_other_code_under_the_same_version_is_not_closed(
+    two_eyes: Path,
+    networks: Path,
+    tmp_path: Path,
+    without: str | None,
+    more: dict[str, Any],
+    said: str,
+) -> None:
+    """A version names the code that ran only where the package runs as it was
+    installed: an installation in place records one version whatever code it runs. So
+    a data set of other code can record the version of this one. The closing step reads
+    of every preset what the run recorded of it, the number of the randomiser that the
+    preset brings among it: a run.json that lacks such an entry, or holds one that this
+    code does not record, is refused by the name of the entry and of the preset. Such
+    a data set is neither closed nor checked nor given a scan, and is left as it is,
+    with its README."""
+    (of_device,) = read_json(two_eyes / "run.json")["settings"]["presets"].values()
+    assert list(of_device) == OF_A_PRESET
+    other = {entry: held for entry, held in of_device.items() if entry != without}
+    out = as_other_code_left_it(two_eyes, tmp_path / "other", {**other, **more})
+    before = files_of(out)
+    assert "README.md" in before
+
+    refusal = (
+        "run.json of the data set in .* does not hold of the preset 'angiovue_3mm' what "
+        f"this code records of every preset of a run: {re.escape(said)}\\. The data set "
+        "was begun by other code than this, which records the same version of the package"
+    )
+    with pytest.raises(DatasetError, match=refusal):
+        dataset.finish_dataset(out)
+    with pytest.raises(DatasetError, match=refusal):
+        dataset.check_dictionary(out)
+    with pytest.raises(UnusableDirectory, match="they differ in \\['presets'\\]"):
+        written(out, [0, 1], networks, scans_per_scene=2)
+    assert files_of(out) == before
+
+    # with the entries of this code the same copy is a data set of this code again
+    as_it_was = as_other_code_left_it(two_eyes, tmp_path / "same", of_device)
+    assert read_json(as_it_was / "run.json") == read_json(two_eyes / "run.json")
+    dataset.finish_dataset(as_it_was)
+    dataset.check_dictionary(as_it_was)
+    assert {
+        name: held for name, held in files_of(as_it_was).items() if name.endswith(".md")
+    } == {name: held for name, held in files_of(two_eyes).items() if name.endswith(".md")}
+
+
 def test_the_package_is_named_as_far_as_its_version_is_known() -> None:
     named = "the Python package `vivarium_eye_vessels`"
     said = dataset._made_with

@@ -30,7 +30,7 @@ Vivarium dependency:
 
 Four more modules are the base for the capillary beds of an eye and for the depth of its
 vessels. No capillary bed is made yet: nothing in the package draws one, and nothing
-writes a network.
+makes the network of an eye.
 
 - :mod:`~vivarium_eye_vessels.retina.tissue` is randomness that is fixed in the tissue of
   an eye: hashes of the eye, of a use and of whole numbers that name something in the

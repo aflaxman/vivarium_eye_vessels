@@ -9,9 +9,10 @@ PACKAGE_DIR = BASE_DIR / "src" / "vivarium_eye_vessels"
 # The constants below are data: tests/test_packaging.py reads them and checks them
 # against the imports under src/ and against the modules the console scripts name.
 
-# Everything the package imports directly. pyarrow is needed twice: pandas writes and
-# reads the vessel network as parquet with it, and the exchange format of a
-# three-dimensional network (retina/interchange.py) writes its tables with it itself.
+# Everything the package imports directly. pyarrow is needed three times: pandas writes
+# and reads the vessel network as parquet with it, and the exchange format of a
+# three-dimensional network (retina/interchange.py) and the data set of the OCTA
+# instrument (octa/dataset.py) write their tables with it themselves.
 # pygame draws the viewer that the default model specification includes; the viewer
 # switches itself off where there is no display.
 INSTALL_REQUIREMENTS = [

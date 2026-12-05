@@ -126,12 +126,12 @@ the two tables, so files that pandas wrote, with its own record of an index, are
 networks as well if their tables are. Nothing that a file holds is run: a layer file
 with anything but arrays of numbers in it is refused.
 
-**What may still change.** No network has been written in this format: nothing in the
-package makes one. The roles, the labels that follow from them and the keys of the
-description are those of one design of the capillary beds and of the vessels that tie
-them to the drawn ones. Until a generator of beds is in the package and has written its
-first network, they may change without a new version number; from then on a change is
-a new version.
+**What may still change.** No generator of beds has written a network in this format:
+nothing in the package makes the network of an eye. The roles, the labels that follow
+from them and the keys of the description are those of one design of the capillary beds
+and of the vessels that tie them to the drawn ones. Until a generator of beds is in the
+package and has written its first network, they may change without a new version
+number; from then on a change is a new version.
 """
 
 from __future__ import annotations

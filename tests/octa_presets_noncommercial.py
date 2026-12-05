@@ -17,11 +17,12 @@ from here, and one that computes with a number of a preset reads the preset, als
 a helper hands it the preset. What the other files write out beside the name of one of
 the three presets is its scan pattern, which the papers on the devices give, with what
 follows from it (a pitch, a border, a reach, the B-scan of a planted event), the cut of
-its slabs, a nought where it has none of a thing, how many of its numbers are of a kind
-of evidence, and what was measured on pictures and plans that were made with it. Below
-the table stand the numbers that follow from it and that tests hold by hand: the shape
-of the motion that the three presets bring to the randomiser, with what their evidence
-quotes for it, and the unit V of their pictures.
+its slabs, a nought where it has none of a thing, how many entries of evidence and
+lines of what is not claimed it has of a kind, numbers that a test puts in the place of
+its own or gives a scan of it, and what was measured on scenes, pictures and plans that
+were made with it. Below the table stand the numbers that follow from it and that tests
+hold by hand: the shape of the motion that the three presets bring to the randomiser,
+with what their evidence quotes for it, and the unit V of their pictures.
 
 Beside them stand the names of the two data sets, how a text of any spelling names each
 (``MARKS``), and the words with which an entry of evidence and the README of a data set

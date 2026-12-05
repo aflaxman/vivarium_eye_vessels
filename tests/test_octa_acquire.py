@@ -2572,7 +2572,7 @@ def test_a_capillary_against_a_wide_vessel_under_each_form_of_a_look(
     twenty depths within a cell. The forms of a look move it by a fifth, which is why a
     preset changes none of them alone. The chain renders a little less than the
     quotient of the gains of the looks under the axis of the capillary (2.3 by the one
-    rule, 1.3 by the other) and of the eight that an A-scan sees: the beam averages the
+    rule, 1.3 by the other) and of the looks that an A-scan sees: the beam averages the
     looks over the width of the lumen, and the largest value is taken over two cells of
     unequal signal. The first of the four numbers was measured before a preset had its
     forms."""
@@ -2583,7 +2583,12 @@ def test_a_capillary_against_a_wide_vessel_under_each_form_of_a_look(
 
     assert wide == pytest.approx(plateau_gain(device), rel=0.02)
     assert capillary / wide == pytest.approx(rendered, abs=0.02)
-    of_gains = looks_gain(speckle_cv, on_axis, law, 1) / looks_gain(speckle_cv, 8, law, 1)
+    seen, pairs = device.looks_max, device.speckle_pairs
+    held = UNDER_NOTICE[device.name]
+    assert (seen, pairs) == (held["looks_max"], held["speckle_pairs"])
+    of_gains = looks_gain(speckle_cv, on_axis, law, pairs) / looks_gain(
+        speckle_cv, seen, law, pairs
+    )
     assert of_gains == pytest.approx(by_the_gains, abs=0.001)
     assert 0.01 < of_gains - capillary / wide < 0.06
 

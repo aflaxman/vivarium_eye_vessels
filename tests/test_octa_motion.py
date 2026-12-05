@@ -24,7 +24,9 @@ dy above it. The reach of a displacement takes the end of the beam from the step
 lays the beam: the tests ask that step as well, with a lumen of their own, and compute
 no end by a formula.
 
-The rates of the six presets and their reach out of focus stand here a second time.
+The rates of three presets and the reach out of focus of all six stand here a second
+time; the rates of the three presets that carry a notice of their own are those of
+the table beside the tests of that notice.
 """
 
 import ast
@@ -45,6 +47,7 @@ from typing import Any
 
 import numpy as np
 import pytest
+from octa_presets_noncommercial import NUMBERS as UNDER_NOTICE
 
 from vivarium_eye_vessels.octa import acquire, motion
 from vivarium_eye_vessels.octa.motion import (
@@ -72,22 +75,19 @@ P6 = PRESETS["plex_6mm"]
 # The streams of random numbers that a plan, the strips and the texture are drawn from.
 STREAM_NUMBERS = {"plan": 7001, "strips": 7002, "texture": 7006}
 # The mean number of events in a volume of the nominal scan, and of strips of its merged
-# picture along the rows and along the columns.
+# picture along the rows and along the columns: of three presets here, and of the three
+# that carry a notice of their own as the table beside the tests of the notice has them.
 EVENT_RATE = {
-    "angiovue_3mm": 0.35,
     "angiovue_6mm_hd": 0.45,
-    "triton_3mm": 1.0,
-    "triton_6mm": 1.4,
     "plex_3mm": 0.95,
     "plex_6mm": 0.9,
+    **{name: held["motion.event_rate"] for name, held in UNDER_NOTICE.items()},
 }
 STRIP_RATE = {
-    "angiovue_3mm": (0.18, 0.22),
     "angiovue_6mm_hd": (0.11, 0.20),
-    "triton_3mm": (0.0, 0.0),
-    "triton_6mm": (0.0, 0.0),
     "plex_3mm": (0.0, 0.0),
     "plex_6mm": (0.0, 0.0),
+    **{name: held["motion.strip_rate"] for name, held in UNDER_NOTICE.items()},
 }
 # How far an A-scan may be displaced along an axis, in fine pixels: in a scan in focus,
 # and in the scan that is furthest out of focus among those that are drawn, by 20 um.
@@ -715,11 +715,12 @@ def test_the_strips_of_each_axis_and_the_texture_have_generators_of_their_own(
 def test_the_streams_of_the_motion_are_those_of_the_instrument() -> None:
     assert {name: STREAMS[name] for name in STREAM_NUMBERS} == STREAM_NUMBERS
     # the numbers of a part are those of the generator of its stream and key
-    lines = T3.b_scans
+    lines, share, mean = T3.b_scans, T3.motion.raise_share, T3.motion.raise_mean
     two = generator_of(4, "plan", 1, 1).random((lines, 2))
+    assert 0 < share < 1 and mean > 0
     assert same(
-        plan(T3, 4, 1, 1.0, 0).rise[two[:, 0] < 0.3],
-        -0.02 * np.log(1 - two[two[:, 0] < 0.3, 1]),
+        plan(T3, 4, 1, 1.0, 0).rise[two[:, 0] < share],
+        -mean * np.log(1 - two[two[:, 0] < share, 1]),
     )
     normals = generator_of(4, "texture", 1, 0).standard_normal((3, 5))
     sd = math.sqrt(math.log(1 + TEXTURE_CV**2))
@@ -739,9 +740,9 @@ def test_the_count_of_events_is_read_from_the_upper_tail_of_the_poisson_law(
             made = plant({("plan", (0, 0)): [uniform]})
             assert len(plan(T6, 1, 0, 1.0, 0).events) == expected, (count, uniform)
             assert made["plan", (0, 0)].sizes == [None] + [8] * expected
-    assert more_than(0, mean) == pytest.approx(1 - math.exp(-1.4), rel=1e-12)
+    assert more_than(0, mean) == pytest.approx(1 - math.exp(-mean), rel=1e-12)
     # with twice the motion the mean is twice as large
-    plant({("plan", (0, 0)): [0.5 * (more_than(2, 2.8) + more_than(3, 2.8))]})
+    plant({("plan", (0, 0)): [0.5 * (more_than(2, 2 * mean) + more_than(3, 2 * mean))]})
     assert len(plan(T6, 1, 0, 2.0, 0).events) == 3
     # the least uniform number gives a count that ends, and the greatest gives none
     plant({("plan", (0, 0)): [0.0]})
@@ -751,10 +752,10 @@ def test_the_count_of_events_is_read_from_the_upper_tail_of_the_poisson_law(
 
 
 def test_a_planted_event_begins_on_the_b_scan_of_its_first_number(plant: Planting) -> None:
-    lines = T3.b_scans
+    lines, rate = T3.b_scans, T3.motion.event_rate
     assert lines == 320
     for at, line in ((0.0, 2), (GREATEST, 317), (0.5, 160), (1.5 / 316, 3), (0.999, 317)):
-        plant({("plan", (0, 0)): [uniform_for(1, 1.0), an_event(at=at, along_x=1.0)]})
+        plant({("plan", (0, 0)): [uniform_for(1, rate), an_event(at=at, along_x=1.0)]})
         one = plan(T3, 0, 0, 1.0, 0)
         assert [event["line"] for event in one.events] == [line]
         # held for two B-scans, from its own on
@@ -762,9 +763,11 @@ def test_a_planted_event_begins_on_the_b_scan_of_its_first_number(plant: Plantin
 
 
 def test_a_planted_event_has_the_line_of_its_second_number(plant: Planting) -> None:
-    of = T3.motion
+    of, held = T3.motion, UNDER_NOTICE["triton_3mm"]
     dark_from, none_from = of.bright_share, of.bright_share + of.dark_share
-    assert (dark_from, none_from) == (0.7, pytest.approx(0.85))
+    bright, dark = held["motion.bright_share"], held["motion.dark_share"]
+    assert (dark_from, none_from) == (bright, pytest.approx(bright + dark))
+    assert 0 < dark_from < none_from < 1
     kinds = (
         (0.0, "bright"),
         (float(np.nextafter(dark_from, 0)), "bright"),
@@ -775,13 +778,13 @@ def test_a_planted_event_has_the_line_of_its_second_number(plant: Planting) -> N
     )
     for uniform, kind in kinds:
         numbers = an_event(kind=uniform, strength=0.25, gain=0.5)
-        plant({("plan", (0, 0)): [uniform_for(1, 1.0), numbers]})
+        plant({("plan", (0, 0)): [uniform_for(1, of.event_rate), numbers]})
         one = plan(T3, 0, 0, 1.0, 0)
         (event,) = one.events
         assert event["kind"] == kind, uniform
         # a bright line has its strength and a dark one its gain, a quarter and half of
         # the way through their ranges; the other is as if there were no line
-        strength = 0.15 + 0.25 * 0.85 if kind == "bright" else 0.0
+        strength = between(of.bright_strength, 0.25) if kind == "bright" else 0.0
         gain = 0.75 if kind == "dark" else 1.0
         assert event["strength"] == pytest.approx(strength, rel=1e-12)
         assert event["gain"] == pytest.approx(gain, rel=1e-12)
@@ -790,8 +793,10 @@ def test_a_planted_event_has_the_line_of_its_second_number(plant: Planting) -> N
         assert np.count_nonzero(one.bright) == (kind == "bright")
         assert np.count_nonzero(one.gain != 1.0) == (kind == "dark")
     # the shares of a preset may come to more than 1: then no event is without a line
-    assert T6.motion.bright_share + T6.motion.dark_share == pytest.approx(1.05)
-    plant({("plan", (0, 0)): [uniform_for(1, 1.4), an_event(kind=GREATEST)]})
+    held = UNDER_NOTICE["triton_6mm"]
+    both = held["motion.bright_share"] + held["motion.dark_share"]
+    assert T6.motion.bright_share + T6.motion.dark_share == pytest.approx(both) and both > 1
+    plant({("plan", (0, 0)): [uniform_for(1, T6.motion.event_rate), an_event(kind=GREATEST)]})
     assert plan(T6, 0, 0, 1.0, 0).events[0]["kind"] == "dark"
 
 
@@ -799,13 +804,14 @@ def test_a_planted_line_covers_two_b_scans_in_one_event_of_six(plant: Planting) 
     for wide, width in ((0.0, 2), (float(np.nextafter(1 / 6, 0)), 2), (1 / 6, 1), (0.9, 1)):
         for kind, name in ((0.0, "bright"), (0.75, "dark")):
             numbers = an_event(kind=kind, strength=1.0, gain=0.0, wide=wide)
-            plant({("plan", (0, 0)): [uniform_for(1, 1.0), numbers]})
+            plant({("plan", (0, 0)): [uniform_for(1, T3.motion.event_rate), numbers]})
             one = plan(T3, 0, 0, 1.0, 0)
             assert one.events[0]["width"] == width, wide
             lined = one.bright > 0 if name == "bright" else one.gain < 1
             assert np.flatnonzero(lined).tolist() == list(range(160, 160 + width))
             # the strongest line of the preset, and its darkest
-            assert set(one.bright[lined]) == ({1.0} if name == "bright" else {0.0})
+            strongest = T3.motion.bright_strength[1]
+            assert set(one.bright[lined]) == ({strongest} if name == "bright" else {0.0})
             assert set(one.gain[lined]) == ({1.0} if name == "bright" else {0.6})
 
 
@@ -813,21 +819,26 @@ def test_a_planted_event_displaces_the_eye_and_holds_it(plant: Planting) -> None
     """The two numbers of a step are the displacement along x and along y, from the
     offset of the preset to the left and downward to as much to the right and upward,
     times the motion of the scan. The step is held from the B-scan of the event on."""
-    offset_um = T3.motion.offset_um
-    assert offset_um == 12.0 and T3.motion.hold_lines == (2, 11)
+    offset_um, table = T3.motion.offset_um, UNDER_NOTICE["triton_3mm"]
+    assert offset_um == table["motion.offset_um"] > 0
+    assert T3.motion.hold_lines == table["motion.hold_lines"]
+    # of a case: the three numbers of its step and of its hold, the step as a part of
+    # the offset of the preset along x and along y, and the B-scans that it is held
     cases = (
-        (0.75, 0.0, 0.0, (6.0, -12.0), 2),
-        (0.0, 1.0, GREATEST, (-12.0, 12.0), 11),
-        (0.5, 0.25, 0.35, (0.0, -6.0), 5),
-        (0.125, 0.5, 0.95, (-9.0, 0.0), 11),
+        (0.75, 0.0, 0.0, (0.5, -1.0), 2),
+        (0.0, 1.0, GREATEST, (-1.0, 1.0), 11),
+        (0.5, 0.25, 0.35, (0.0, -0.5), 5),
+        (0.125, 0.5, 0.95, (-0.75, 0.0), 11),
     )
     for along_x, along_y, hold, step, held in cases:
         for amount in (1.0, 0.5, 3.0):
             numbers = an_event(at=0.5, along_x=along_x, along_y=along_y, hold=hold)
-            plant({("plan", (0, 0)): [uniform_for(1, amount), numbers]})
+            plant(
+                {("plan", (0, 0)): [uniform_for(1, T3.motion.event_rate * amount), numbers]}
+            )
             one = plan(T3, 0, 0, amount, 0)
             (event,) = one.events
-            expected = (step[0] * amount, step[1] * amount)
+            expected = (step[0] * offset_um * amount, step[1] * offset_um * amount)
             assert event["step_um"] == pytest.approx(expected, abs=1e-12)
             assert event["hold"] == held and event["kind"] == "none"
             displaced = np.zeros((320, 2))
@@ -837,7 +848,7 @@ def test_a_planted_event_displaces_the_eye_and_holds_it(plant: Planting) -> None
     plant(
         {
             ("plan", (0, 0)): [
-                uniform_for(1, 1.0),
+                uniform_for(1, T3.motion.event_rate),
                 an_event(at=GREATEST, along_x=1.0, hold=0.9),
             ]
         }
@@ -851,16 +862,18 @@ def test_planted_events_that_meet_add_their_steps_and_keep_the_stronger_line(
     plant: Planting,
 ) -> None:
     def planned(*events: list[float]) -> Plan:
-        plant({("plan", (0, 0)): [uniform_for(len(events), 1.0), *events]})
+        plant({("plan", (0, 0)): [uniform_for(len(events), T3.motion.event_rate), *events]})
         return plan(T3, 0, 0, 1.0, 0)
 
-    # two bright lines on one B-scan, the first two B-scans wide: strengths 0.49 and 0.83
+    # two bright lines on one B-scan, the first two B-scans wide: their strengths lie at
+    # 0.4 and at 0.8 of the way through the range of the preset
+    weaker, stronger = (between(T3.motion.bright_strength, place) for place in (0.4, 0.8))
     one = planned(
         an_event(kind=0.0, strength=0.4, wide=0.0, along_x=0.75, hold=0.15),
         an_event(kind=0.0, strength=0.8, along_x=1.0, along_y=0.0, hold=0.35),
     )
     assert [event["hold"] for event in one.events] == [3, 5]
-    assert one.bright[159:163].tolist() == pytest.approx([0.0, 0.83, 0.49, 0.0])
+    assert one.bright[159:163].tolist() == pytest.approx([0.0, stronger, weaker, 0.0])
     assert same(
         one.offset_um[159:166],
         [[0, 0], [18, -12], [18, -12], [18, -12], [12, -12], [12, -12], [0, 0]],
@@ -877,7 +890,7 @@ def test_planted_events_that_meet_add_their_steps_and_keep_the_stronger_line(
     assert not dark.bright.any()
     # a bright line and a dark line on one B-scan are both there
     both = planned(an_event(kind=0.0, strength=1.0), an_event(kind=0.75, gain=0.0))
-    assert (both.bright[160], both.gain[160]) == (1.0, 0.6)
+    assert (both.bright[160], both.gain[160]) == (T3.motion.bright_strength[1], 0.6)
     # steps against each other leave the B-scans that have both where they were
     back = planned(an_event(along_x=1.0, hold=0.35), an_event(along_x=0.0, hold=0.15))
     assert np.flatnonzero(back.offset_um[:, 0]).tolist() == [163, 164]
@@ -887,22 +900,27 @@ def test_planted_raises(plant: Planting) -> None:
     """A B-scan is raised where the first of its two numbers is below the share of the
     preset times the motion of the scan, by an exponential number that is made of the
     second: -mean x ln(1 - u)."""
-    of = T3.motion
-    assert (of.raise_share, of.raise_mean) == (0.3, 0.02)
+    of, held = T3.motion, UNDER_NOTICE["triton_3mm"]
+    share, mean = of.raise_share, of.raise_mean
+    assert (share, mean) == (held["motion.raise_share"], held["motion.raise_mean"])
+    # the share is all of the B-scans from four times the motion on, and not at twice
+    assert 0.25 <= share < 0.5 and mean > 0
     numbers = np.tile([GREATEST, 0.5], (320, 1))
-    numbers[5] = (0.1, 0.5)
-    numbers[6] = (float(np.nextafter(0.3, 0)), 1 - math.exp(-2.0))
-    numbers[7] = (0.3, 0.5)
+    numbers[5] = (share / 3, 0.5)
+    numbers[6] = (float(np.nextafter(share, 0)), 1 - math.exp(-2.0))
+    numbers[7] = (share, 0.5)
     numbers[8] = (0.0, 0.0)
-    numbers[9] = (0.2, GREATEST)
+    numbers[9] = (2 * share / 3, GREATEST)
     raised = {}
     for amount in (1.0, 0.5, 2.0, 4.0, 0.0):
         made = plant({("plan", (0, 1)): [numbers]})
         raised[amount] = plan(T3, 0, 0, amount, 0).rise
         assert made["plan", (0, 1)].sizes == [(320, 2)]
     assert np.flatnonzero(raised[1.0]).tolist() == [5, 6, 9]
-    assert raised[1.0][[5, 6, 8]].tolist() == pytest.approx([0.02 * math.log(2), 0.04, 0.0])
-    assert raised[1.0][9] == pytest.approx(0.02 * 53 * math.log(2))
+    assert raised[1.0][[5, 6, 8]].tolist() == pytest.approx(
+        [mean * math.log(2), 2 * mean, 0.0]
+    )
+    assert raised[1.0][9] == pytest.approx(mean * 53 * math.log(2))
     # with half the motion half as many B-scans are raised, each by as much
     assert np.flatnonzero(raised[0.5]).tolist() == [5]
     assert raised[0.5][5] == raised[1.0][5]
@@ -910,7 +928,7 @@ def test_planted_raises(plant: Planting) -> None:
     assert np.flatnonzero(raised[2.0]).tolist() == [5, 6, 7, 9]
     # from the motion at which the share is all of them, every B-scan is raised
     assert np.count_nonzero(raised[4.0]) == 319 and raised[4.0][8] == 0.0
-    assert raised[4.0][0] == pytest.approx(0.02 * math.log(2))
+    assert raised[4.0][0] == pytest.approx(mean * math.log(2))
     assert not raised[0.0].any()
     # a preset without raises has none, whatever is drawn
     plant({("plan", (0, 1)): [(0.0, 0.5)]})
@@ -920,7 +938,7 @@ def test_planted_raises(plant: Planting) -> None:
 def test_planted_blinks(plant: Planting) -> None:
     """A blink begins on a B-scan from the first to the one that has four after it, and
     is a whole number of B-scans long, from the least to the greatest of the preset."""
-    assert T3.motion.blink_lines == (3, 12)
+    assert T3.motion.blink_lines == UNDER_NOTICE["triton_3mm"]["motion.blink_lines"]
     cases = (
         ((0.0, 0.0), 0, 3, 3),
         ((0.5, 0.55), 158, 8, 8),
@@ -942,16 +960,24 @@ def test_planted_blinks(plant: Planting) -> None:
 
 
 def test_planted_strips(plant: Planting) -> None:
-    of = A3.motion
-    assert (of.strip_rate, of.offset_um, A3.b_scans) == ((0.18, 0.22), 30.0, 304)
+    of, held = A3.motion, UNDER_NOTICE["angiovue_3mm"]
+    along_rows, along_columns = of.strip_rate
+    assert (of.strip_rate, of.offset_um) == (
+        held["motion.strip_rate"],
+        held["motion.offset_um"],
+    )
+    assert A3.b_scans == 304 and min(of.strip_rate) > 0
     made = plant(
         {
             ("strips", (0, 0)): [
-                uniform_for(2, 0.18),
+                uniform_for(2, along_rows),
                 [0.0, 0.75, 0.0, 0.0],
                 [0.0, 1.0, 0.5, 0.35],
             ],
-            ("strips", (0, 1)): [uniform_for(1, 0.22), [GREATEST, 0.5, 0.25, GREATEST]],
+            ("strips", (0, 1)): [
+                uniform_for(1, along_columns),
+                [GREATEST, 0.5, 0.25, GREATEST],
+            ],
         }
     )
     rows, columns = strips(A3, 0, 1.0)
@@ -967,11 +993,14 @@ def test_planted_strips(plant: Planting) -> None:
     plant(
         {
             ("strips", (0, 0)): [
-                uniform_for(2, 0.18),
+                uniform_for(2, along_rows),
                 [0.0, 0.75, 0.0, 0.0],
                 [0.0, 1.0, 0.5, 0.35],
             ],
-            ("strips", (0, 1)): [uniform_for(1, 0.22), [GREATEST, 0.5, 0.25, GREATEST]],
+            ("strips", (0, 1)): [
+                uniform_for(1, along_columns),
+                [GREATEST, 0.5, 0.25, GREATEST],
+            ],
         }
     )
     assert strips_drawn(A3, 0, 1.0) == (
@@ -1262,7 +1291,8 @@ def test_the_raises_are_exponential_numbers_on_a_share_of_the_b_scans(name: str)
     if share == 0:
         assert not raises.any() and name not in ("triton_3mm", "triton_6mm")
         return
-    assert (share, mean) == {"triton_3mm": (0.3, 0.02), "triton_6mm": (0.8, 0.02)}[name]
+    held = UNDER_NOTICE[name]
+    assert (share, mean) == (held["motion.raise_share"], held["motion.raise_mean"])
     raised = raises[raises > 0]
     assert abs(len(raised) / len(raises) - share) < 3 * standard_error(share, len(raises))
     # an exponential number has a standard deviation as large as its mean, and a median
@@ -2003,8 +2033,8 @@ def test_blinks_that_are_no_whole_number_of_0_or_more_are_refused(blinks: Any) -
         ("hold_lines", (11, 2), "the least first"),
         ("hold_lines", (-1, 2), "of 0 or more"),
         ("raise_share", 1.5, "a share from 0 to 1"),
-        ("raise_share", -0.3, "a share from 0 to 1"),
-        ("raise_mean", -0.02, "0 or more"),
+        ("raise_share", -0.4, "a share from 0 to 1"),
+        ("raise_mean", -0.01, "0 or more"),
         ("blink_lines", (12, 3), "the least first"),
     ],
 )

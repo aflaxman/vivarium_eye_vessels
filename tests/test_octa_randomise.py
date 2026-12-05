@@ -14,7 +14,9 @@ The rates, spreads and ranges of the settings stand here a second time as well
 (``NUMBERS``): a change of one is a change of two places. A preset may bring a number
 of them of its own, and three bring the shape of the motion (``MOTION_SHAPE``): the
 scans of a preset are drawn with its number, and the numbers of a call stand in the
-place of both. The scans of two seeds are held as they are
+place of both. What the three presets that carry a notice of their own bring, and the
+spread of their display gain, are read from the file beside the tests of that notice.
+The scans of two seeds are held as they are
 (``THE_SCAN_OF_THE_SEED``): a change that is not meant to alter the scans of the seeds
 must leave them.
 """
@@ -37,6 +39,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+import octa_presets_noncommercial as under_notice
 import pytest
 from octa_presets_noncommercial import SET_OF_THE_NOISE, SET_OF_THE_TRITONS
 from scipy import stats
@@ -118,24 +121,22 @@ NUMBERS = {
     "tails_sd": 0.11,
     "wide_field_mm": 4.0,
 }
-# The spread of the display gain is a number of the device.
+# The spread of the display gain is a number of the device: of three presets here, and
+# of the three that carry a notice of their own as the table beside its tests has them.
 DISPLAY_GAIN_SD = {
-    "angiovue_3mm": 0.034,
     "angiovue_6mm_hd": 0.034,
-    "triton_3mm": 0.0,
-    "triton_6mm": 0.0,
     "plex_3mm": 0.063,
     "plex_6mm": 0.063,
+    **{name: held["display_gain_sd"] for name, held in under_notice.NUMBERS.items()},
 }
 # The shape of the motion with which the scans of a preset are drawn: the number that
-# the preset brings, and that of the randomiser for a preset that brings none.
+# the preset brings, which stands beside the tests of the notice, and that of the
+# randomiser for a preset that brings none.
 MOTION_SHAPE = {
-    "angiovue_3mm": 1.5,
     "angiovue_6mm_hd": 1.0,
-    "triton_3mm": 1.5,
-    "triton_6mm": 1.5,
     "plex_3mm": 1.0,
     "plex_6mm": 1.0,
+    **dict.fromkeys(under_notice.NAMES, under_notice.MOTION_SHAPE),
 }
 # What is drawn for a scan, in this order: the setting, the law, how many numbers.
 DRAWN = (
@@ -1168,7 +1169,7 @@ def test_the_signal_is_a_normal_number_that_is_cut() -> None:
     [
         ("angiovue_3mm", "speckle", 0.10),
         ("angiovue_3mm", "background", 0.15),
-        ("angiovue_3mm", "display_gain", 0.034),
+        ("angiovue_3mm", "display_gain", None),
         ("angiovue_6mm_hd", "display_gain", 0.034),
         ("plex_3mm", "display_gain", 0.063),
         ("plex_6mm", "display_gain", 0.063),
@@ -1176,8 +1177,10 @@ def test_the_signal_is_a_normal_number_that_is_cut() -> None:
     ],
 )
 def test_a_factor_is_log_normal_with_the_spread_of_the_table(
-    name: str, factor: str, spread: float
+    name: str, factor: str, spread: float | None
 ) -> None:
+    # no spread is given where it is a number of a preset that carries the notice
+    spread = DISPLAY_GAIN_SD[name] if spread is None else spread
     for amount in (1.0, 0.5):
         logarithm = np.log(values_of(scans_of(name, "healthy", amount), factor))
         count, sd = len(logarithm), spread * amount
@@ -1267,9 +1270,9 @@ def test_a_scan_of_planted_numbers_of_no_account_is_the_nominal_scan(
     plant: Planting,
 ) -> None:
     plant(motion=0.5)
-    # the median of a gamma number of mean 1: of the shape 1.5, and of the shape 1,
-    # which is an exponential number
-    by_hand = {1.5: 0.78866, 1.0: math.log(2)}
+    # the median of a gamma number of mean 1: of the shape that three presets bring,
+    # and of the shape 1, which is an exponential number
+    by_hand = {under_notice.MOTION_SHAPE: under_notice.MEDIAN_AT_THE_SHAPE, 1.0: math.log(2)}
 
     for device in PRESETS.values():
         shape = MOTION_SHAPE[device.name]
@@ -1492,7 +1495,8 @@ def test_the_numbers_of_a_scan_of_a_preset_are_those_that_it_brings() -> None:
         assert parameters({"speckle_sd": 0.3}, device) == {**of_the_preset, "speckle_sd": 0.3}
     assert parameters(None, None) == PARAMS
     # the numbers of the presets and of the randomiser are left as they were
-    assert presets.RANDOMISER["triton_3mm"] == {"motion_shape": 1.5} and PARAMS == NUMBERS
+    brought = {"motion_shape": under_notice.MOTION_SHAPE}
+    assert presets.RANDOMISER["triton_3mm"] == brought and PARAMS == NUMBERS
     for no_preset in ("triton_3mm", 7, {"name": "triton_3mm"}, Preset):
         with pytest.raises(ValueError, match="those of a scan of a Preset, or of no preset"):
             parameters(None, no_preset)  # type: ignore[arg-type]
@@ -1541,7 +1545,7 @@ REFUSED_NUMBERS = [
     ({"signal_range": "wide"}, "'signal_range' .* takes 2 numbers"),
     ({"signal_range": {-0.35, 0.2}}, "'signal_range' .* takes 2 numbers"),
     ({"signal_sd": (0.1, 0.2)}, "'signal_sd' .* takes one number, like 0.1"),
-    ({"motion_shape": [1.5]}, "'motion_shape' .* takes one number"),
+    ({"motion_shape": [2.5]}, "'motion_shape' .* takes one number"),
     # what is no finite number, or below 0
     ({"signal_sd": "0.1"}, "'signal_sd' .* takes numbers of 0 or more; got '0.1'"),
     ({"signal_sd": True}, "'signal_sd' .* takes numbers of 0 or more; got True"),
@@ -1714,10 +1718,11 @@ def test_a_fitted_number_names_its_data_and_its_statistic() -> None:
             assert entry.startswith("F: Data: ") and "Statistic: " in entry, (name, entry)
             # the number that a preset brings is not what the two numbers of its
             # statistic give by the rule of the default, and its entry says so
-            mean, variance = 0.56, 0.91
+            mean, variance = under_notice.LINES_BEHIND_THE_SHAPE
             assert f"mean {mean}, variance {variance}" in entry, name
             assert f"a shape of {mean**2 / (variance - mean):.2f} as" in entry, name
-            assert "The 1.5 is a start value" in entry and "To be fitted again." in entry
+            assert f"The {under_notice.MOTION_SHAPE} is a start value" in entry
+            assert "To be fitted again." in entry
             assert "Fitted in an earlier form" not in entry, name
 
 

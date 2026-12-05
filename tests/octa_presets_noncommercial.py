@@ -1,3 +1,5 @@
+from typing import Any
+
 from vivarium_eye_vessels.octa.presets import NOTICE
 
 __doc__ = f"""{NOTICE}
@@ -8,13 +10,20 @@ and of the two data sets that it names.
 The numbers of the three presets are written down here a second time, as the table
 ``SPECIFIED``: one row per number and one column per preset, with the rows of the table
 that ``tests/test_octa_presets.py`` has of the three other presets. A change of a preset
-is then a change of two places, and a slip in one of them fails a test. Beside the table
-stand the names of the two data sets, how a text of any spelling names each (``MARKS``),
-and the words with which an entry of evidence and the README of a data set cite them.
+is then a change of two places, and a slip in one of them fails a test. ``NUMBERS`` is
+that table by preset and place. A test of another file that holds one of the three
+presets to a number takes the number from here, and one that computes with a number of
+a preset reads the preset; what the other files write out of the three presets is their
+scan pattern, which the papers on the devices give. Below the table stand the numbers
+that follow from it and that tests hold by hand: the shape of the motion that the three
+presets bring to the randomiser, with what their evidence quotes for it, and the unit V
+of their pictures.
 
-No other file of the tests names the two data sets: the tests of the notice read the
-sources of the tests for that. This is no test file. The test files import it by its
-name.
+Beside them stand the names of the two data sets, how a text of any spelling names each
+(``MARKS``), and the words with which an entry of evidence and the README of a data set
+cite them. No other file of the tests names the two data sets: the tests of the notice
+read the sources of the tests for both rules. This is no test file. The test files
+import it by its name.
 """
 
 # The presets of the table, in its columns.
@@ -106,6 +115,42 @@ display.local_background    0,0        0,0        0,0
 display.row_offset_removal  0          0          0
 display_gain_sd             0.034      0          0
 """
+
+
+def cell(text: str) -> Any:
+    """What a cell of the table says where it is a number, a pair of numbers or none;
+    any other cell as its text."""
+    if text == "none":
+        return None
+    if "," in text:
+        return tuple(float(part) for part in text.split(","))
+    try:
+        return float(text)
+    except ValueError:
+        return text
+
+
+# The table by preset and place: ``NUMBERS["triton_3mm"]["motion.event_rate"]``.
+NUMBERS: dict[str, dict[str, Any]] = {name: {} for name in NAMES}
+for _line in SPECIFIED.strip().splitlines():
+    _place, *_cells = _line.split()
+    for _name, _text in zip(NAMES, _cells, strict=True):
+        NUMBERS[_name][_place] = cell(_text)
+
+# The shape of the gamma number of the motion with which the scans of the three presets
+# are drawn in the place of the randomiser's own; the mean and the variance of a count
+# of lines that the evidence of the shape quotes; and the median of a gamma number of
+# mean 1 with that shape, by hand, with two numbers between which the greatest such
+# number lies that a generator gives.
+MOTION_SHAPE = 1.5
+LINES_BEHIND_THE_SHAPE = (0.56, 0.91)
+MEDIAN_AT_THE_SHAPE = 0.78866
+GREATEST_AT_THE_SHAPE = (25.0, 27.0)
+# The unit V of an acquisition with each preset, to three decimals: how many times the
+# signal of free flow a wide vessel reads. And that of angiovue_3mm by the speckle
+# setting of an acquisition, to two.
+UNIT_V = {"angiovue_3mm": 1.741, "triton_3mm": 1.479, "triton_6mm": 1.479}
+UNIT_V_BY_SPECKLE = {0.82: 1.60, 1: 1.74, 1.22: 1.92}
 
 # The two data sets that the notice is about, by their names: the set on whose pictures
 # the two presets of a Triton rest, and the set on which the noise of angiovue_3mm

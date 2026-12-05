@@ -46,6 +46,8 @@ from octa_helpers import (
     network,
     vessel,
 )
+from octa_presets_noncommercial import NUMBERS as UNDER_NOTICE
+from octa_presets_noncommercial import UNIT_V
 from scipy import ndimage
 from scipy.special import ndtr, ndtri
 from scipy.stats import poisson
@@ -429,7 +431,8 @@ def test_the_fields_of_the_noise_zones_by_the_rule() -> None:
         assert field.shape == (100, 100) and field.dtype == np.float64
         assert field == pytest.approx(ndtr(both / both.std()), abs=1e-12)
         assert 1e-9 <= field.min() and field.max() <= 1.0 - 1e-9
-    assert (device.noise[0].corr_fast_px, device.noise[0].corr_slow_px) == (0.85, 0.6)
+    assert device.noise[0].corr_fast_px == 0.85
+    assert device.noise[0].corr_slow_px == 0.6
     # the same seed, the same fields, whatever the scene keeps and whatever it holds
     again = zone_fields(made.without_cache(), seed)
     with_a_vessel = build_scene(*level_vessels(device, [30.0], [60.0], [50]), FLAT, device)
@@ -484,7 +487,7 @@ def test_a_noise_that_is_correlated_over_too_many_pixels_is_refused() -> None:
     pixels is refused before an array is made, by the name of its number."""
     tables = om.empty_field(1.0)
     for number, name in ((0, "corr_fast_px"), (1, "corr_slow_px")):
-        lengths = [0.6, 0.6]
+        lengths = [0.5, 0.5]
         lengths[number] = 1e12
         device = with_zones(small(), **{name: (lengths[0], lengths[1])})
         made = build_scene(*tables, FLAT, device)
@@ -495,7 +498,7 @@ def test_a_noise_that_is_correlated_over_too_many_pixels_is_refused() -> None:
         ):
             zone_fields(made, 1)
     # 256 pixels are taken, and so is a zone that is not correlated at all
-    at_most = with_zones(small(), corr_fast_px=(256.0, 0.0), corr_slow_px=(0.6, 0.0))
+    at_most = with_zones(small(), corr_fast_px=(256.0, 0.0), corr_slow_px=(0.5, 0.0))
     inner, outer = zone_fields(build_scene(*tables, FLAT, at_most), 1)
     assert inner.std(axis=1).max() < 0.02 < inner.std(axis=0).min()
     drawn = generator(1, "noise", 0, 1).standard_normal((100, 100))
@@ -800,9 +803,7 @@ def test_the_law_of_the_largest_of_some_values() -> None:
     assert law([(laplace, 2.0)])[2] == pytest.approx(0.25)
     assert law([(laplace, 1.0), (laplace, 1.0)]) == pytest.approx(law([(laplace, 2.0)]))
     assert (
-        law([(laplace, 1.91)])[2]
-        == pytest.approx(0.5**1.91)
-        == pytest.approx(0.2661, abs=1e-4)
+        law([(laplace, 1.7)])[2] == pytest.approx(0.5**1.7) == pytest.approx(0.3078, abs=1e-4)
     )
     assert law([(normal, 1.0)]) == pytest.approx((0.3, 0.04, 0.0), abs=1e-6)
 
@@ -901,7 +902,8 @@ def test_the_noise_of_a_field_without_vessels_follows_the_law_of_its_place(
         print(f"\nstatic noise of {name}, {len(SEEDS)} scans, of V:\n" + "\n".join(lines))
     assert regions["pit"].sum() > 20_000 and regions["tissue"].sum() > 20_000
     if name == "angiovue_3mm":
-        assert laws["superficial", "pit"][2] == pytest.approx(0.266, abs=0.001)
+        cells = UNDER_NOTICE[name]["noise.0.cells_min"]
+        assert laws["superficial", "pit"][2] == pytest.approx(0.5**cells, abs=0.001)
         # more tissue, more cells, more noise
         assert laws["superficial", "tissue"][0] > 2.0 * laws["superficial", "pit"][0]
     if name != "plex_3mm":
@@ -927,7 +929,7 @@ def test_the_noise_of_a_scan_is_in_the_unit_of_its_picture_and_follows_its_setti
     nominal = acquire(made, 4, NOISY)
 
     unit = nominal.record["plateau_gain"]
-    assert unit == pytest.approx(1.741, abs=0.001)
+    assert unit == pytest.approx(UNIT_V[device.name], abs=0.001)
     for slab in device.slabs:
         in_v = static_noise(made, fields, slab, 1.0, 1.0, 1.0)
         assert nominal.linear[slab] == pytest.approx(in_v, rel=1e-6, abs=1e-9), slab
@@ -1082,7 +1084,8 @@ def test_the_weight_of_a_tail_is_one_number_or_follows_the_calibre() -> None:
 
     for slab in A3.slabs:
         weight = tail_weights(plain, slab)
-        assert type(weight) is float and weight == A3.tail_weight == 0.61
+        assert type(weight) is float and weight == A3.tail_weight
+    assert A3.tail_weight == UNDER_NOTICE["angiovue_3mm"]["tail_weight"]
     weights = tail_weights(made, "deep")
 
     assert isinstance(weights, np.ndarray) and weights.shape == (304, 304)
@@ -1339,30 +1342,32 @@ def test_the_gain_of_a_slab_is_a_factor_on_its_own_flow_and_on_nothing_else() ->
     noise = numbers.exponential(0.1, size=(40, 50))
     nothing = np.zeros((40, 50))
     rule = SlabRule(top=("IPL_INL", -9.0), bottom=("OPL_ONL", 9.0), removal=True, gain=1.25)
+    # the residue of a preset and the unit V of its pictures
+    residue, unit = A3.removal_residue, UNIT_V[A3.name]
 
     for removal in (True, False):
         of_rule = dataclasses.replace(rule, removal=removal)
         for no_tail in (None, nothing):
-            alone = composed(flow, no_tail, nothing, of_rule, 0.55, 1.741)
+            alone = composed(flow, no_tail, nothing, of_rule, residue, unit)
             assert np.array_equal(alone.linear, 1.25 * flow)
             assert np.array_equal(alone.raw, 1.25 * flow)
             assert not np.signbit(alone.linear).any()
             assert not (alone.replica.any() or alone.replica_left.any())
             assert not alone.removed_flow.any()
-    once = composed(flow, tail, noise, rule, 0.55, 1.741)
-    twice = composed(flow, tail, noise, dataclasses.replace(rule, gain=2.5), 0.55, 1.741)
-    stands_out = flow > 0.55 * tail
+    once = composed(flow, tail, noise, rule, residue, unit)
+    twice = composed(flow, tail, noise, dataclasses.replace(rule, gain=2.5), residue, unit)
+    stands_out = flow > residue * tail
     assert 0.2 < stands_out.mean() < 0.8
     tail_or_noise = once.linear > 1.25 * np.where(stands_out, flow, 0.0)
     assert np.array_equal(
-        once.linear[tail_or_noise], np.maximum(0.55 * tail, noise)[tail_or_noise]
+        once.linear[tail_or_noise], np.maximum(residue * tail, noise)[tail_or_noise]
     )
-    of_flow = twice.linear > np.maximum(0.55 * tail, noise)
+    of_flow = twice.linear > np.maximum(residue * tail, noise)
     assert np.array_equal(twice.linear[of_flow], 2.5 * flow[of_flow])
     assert (stands_out[of_flow]).all()
     # a gain of 0 leaves tail and noise
-    without = composed(flow, tail, noise, dataclasses.replace(rule, gain=0.0), 0.55, 1.741)
-    assert np.array_equal(without.linear, np.maximum(0.55 * tail, noise))
+    without = composed(flow, tail, noise, dataclasses.replace(rule, gain=0.0), residue, unit)
+    assert np.array_equal(without.linear, np.maximum(residue * tail, noise))
     assert np.array_equal(without.raw, np.maximum(tail, noise))
 
 
@@ -1384,7 +1389,9 @@ def test_a_vessel_leaves_its_tail_in_the_empty_slab_under_it(
     tables = level_vessels(A3, [60.0, 6.5], [40.0, 55.0], [100, 200])
     scenes = [build_scene(*tables, FLAT, device) for device in (removing, keeping)]
     wide, capillary = (100, slice(20, -20)), (200, slice(20, -20))
-    assert (A3.tail_weight, A3.removal_residue) == (0.61, 0.55)
+    held = UNDER_NOTICE["angiovue_3mm"]
+    assert A3.tail_weight == held["tail_weight"]
+    assert A3.removal_residue == held["removal_residue"]
 
     read: dict[str, list[np.ndarray]] = {
         key: [] for key in ("raw", "left", "own", "copy", "of")

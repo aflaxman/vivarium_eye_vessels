@@ -10,7 +10,8 @@ carry a notice of their own in a table beside the tests of that notice
 change of two places, and a slip in one of them fails a test. Numbers that follow from
 those of a preset and that the description of the instrument quotes (pitches, borders,
 the flow response, the plateau gain) are computed from the presets and held against the
-quoted values.
+quoted values. Where a test holds one of the three presets under the notice to a
+number, the number is that of the table beside the tests of the notice.
 
 No preset is fitted. The tests hold the start values, and that the evidence of every
 number says what kind of number it is, on which pictures or in which experiment it was
@@ -393,7 +394,8 @@ def test_where_the_table_gives_no_number_a_preset_has_none_or_does_not_read_it()
         if name.startswith("triton"):
             # a white for every picture: the white of the preset is not read
             assert left_open[name] == sorted([*no_retina, "display.white"])
-            assert record.display.white_percentile == 99.0
+            percentile = under_notice.NUMBERS[name]["display.white_percentile"]
+            assert record.display.white_percentile == percentile is not None
             assert record.display.white == reference.display.white
         else:
             # one white for every picture, which is shown at grey 255
@@ -455,7 +457,8 @@ def test_the_overlap_constant_of_a_6_mm_preset_is_the_function_at_its_pitch() ->
     # at 3 mm every pitch lies under the first step of the published table
     for name in ("angiovue_3mm", "triton_3mm", "plex_3mm"):
         assert overlap_b(pitch_um(name)) == 0.32
-    assert PRESETS["angiovue_3mm"].overlap_b == 0.32
+    held = under_notice.NUMBERS["angiovue_3mm"]["overlap_b"]
+    assert PRESETS["angiovue_3mm"].overlap_b == held == overlap_b(pitch_um("angiovue_3mm"))
 
 
 @pytest.mark.parametrize("name", NAMES)
@@ -573,7 +576,8 @@ def test_a_preset_keeps_the_name_of_the_one_it_was_made_from() -> None:
     # the one name may be given by its word, and is then the preset that is changed
     by_word = preset(name="triton_3mm", speckle_cv=0.4)
     assert by_word == preset("triton_3mm", speckle_cv=0.4) and by_word.name == "triton_3mm"
-    assert by_word.display.white_percentile == 99.0 and by_word.speckle_cv == 0.4
+    percentile = under_notice.NUMBERS["triton_3mm"]["display.white_percentile"]
+    assert by_word.display.white_percentile == percentile and by_word.speckle_cv == 0.4
     assert preset(name="plex_6mm") == PRESETS["plex_6mm"]
     with pytest.raises(ValueError, match="Unknown preset 'triton'"):
         preset(name="triton")
@@ -616,7 +620,7 @@ def test_preset_takes_a_number_in_any_form_and_keeps_it_in_the_form_of_the_field
         speckle_cv=np.float32(0.25),
         looks_max=12,
         display=dataclasses.replace(
-            plex.display, local_background=[np.float64(0.2), 72], white_percentile=99
+            plex.display, local_background=[np.float64(0.2), 72], white_percentile=98
         ),
         motion=dataclasses.replace(
             plex.motion, strip_rate=np.array([0.1, 0.2]), hold_lines=[np.int32(2), 5.0]
@@ -629,7 +633,7 @@ def test_preset_takes_a_number_in_any_form_and_keeps_it_in_the_form_of_the_field
     assert changed.looks_max == 12.0 and type(changed.looks_max) is float
     assert changed.display.local_background == (0.2, 72.0)
     assert [type(value) for value in changed.display.local_background] == [float, float]
-    assert changed.display.white_percentile == 99.0
+    assert changed.display.white_percentile == 98.0
     assert type(changed.display.white_percentile) is float
     assert changed.motion.strip_rate == (0.1, 0.2)
     assert type(changed.motion.strip_rate) is tuple
@@ -675,7 +679,8 @@ def test_preset_refuses_a_field_that_a_preset_does_not_have() -> None:
     # the message says what a preset does have
     for field in dataclasses.fields(Preset):
         assert repr(field.name) in str(refusal.value)
-    assert PRESETS["angiovue_3mm"].speckle_cv == 0.45
+    held = under_notice.NUMBERS["angiovue_3mm"]["speckle_cv"]
+    assert PRESETS["angiovue_3mm"].speckle_cv == held
 
 
 ANOTHER_KIND = [
@@ -778,7 +783,7 @@ RECORDS_OF_ANOTHER_KIND = [
     (Motion, {"blink_lines": "3 to 12"}, "'blink_lines' of a Motion takes 2 values"),
     (Motion, {"bright_strength": {0.3, 0.9}}, "'bright_strength' of a Motion takes 2 values"),
     (Motion, {"dark_gain": {0.6: 0.9}}, "'dark_gain' of a Motion takes 2 values"),
-    (Display, {"white_percentile": "99"}, "'white_percentile' of a Display takes a finite"),
+    (Display, {"white_percentile": "98"}, "'white_percentile' of a Display takes a finite"),
     (Display, {"white_grey": None}, "'white_grey' of a Display takes a whole number"),
     (Display, {"jpeg_quality": 75.5}, "'jpeg_quality' of a Display takes a whole number"),
     (Display, {"levels": 84.2}, "'levels' of a Display takes a whole number; got 84.2"),
@@ -861,7 +866,12 @@ def test_a_preset_may_be_given_another_form() -> None:
     )
     assert type(other.speckle_pairs) is int and other.tail_by_calibre_um == 37.5
     assert other.noise[0].scale_per_um == 0.008 and other.noise[1].scale_per_um == 0.0
-    assert (other.speckle_cv, other.overlap_b, other.looks_max) == (0.30, 0.50, 8.0)
+    held = under_notice.NUMBERS["triton_3mm"]
+    assert (other.speckle_cv, other.overlap_b, other.looks_max) == (
+        held["speckle_cv"],
+        held["overlap_b"],
+        held["looks_max"],
+    )
     assert holds_only_plain_values(other) and other != triton
     for pairs in (1, 2, 3):
         assert preset("plex_6mm", speckle_pairs=pairs).speckle_pairs == pairs
@@ -1353,7 +1363,12 @@ def test_the_digest_of_a_preset_is_one_text_for_all_its_fields() -> None:
     for same in (
         preset("triton_3mm"),
         copy.deepcopy(reference),
-        preset("triton_3mm", looks_max=8, speckle_pairs=np.int64(3), a_scans=320.0),
+        preset(
+            "triton_3mm",
+            looks_max=int(reference.looks_max),
+            speckle_pairs=np.int64(reference.speckle_pairs),
+            a_scans=float(reference.a_scans),
+        ),
     ):
         assert digest(same) == digests["triton_3mm"]
     script = "\n".join(
@@ -1388,7 +1403,7 @@ def test_the_digest_of_a_preset_is_one_text_for_all_its_fields() -> None:
         preset("triton_3mm", speckle_depth_um=11.0),
         preset("triton_3mm", tail_by_calibre_um=37.5),
         preset("triton_3mm", noise=(reference.noise[0], grows)),
-        preset("triton_3mm", display=dataclasses.replace(reference.display, white_grey=239)),
+        preset("triton_3mm", display=dataclasses.replace(reference.display, white_grey=200)),
         preset("triton_3mm", slabs=slabs),
         dataclasses.replace(reference, name="triton"),
     ]
@@ -1829,19 +1844,18 @@ def test_the_plateau_gains_of_the_start_values() -> None:
 
     assert gains == pytest.approx(
         {
-            "angiovue_3mm": 1.741,
             "angiovue_6mm_hd": 1.893,
-            "triton_3mm": 1.479,
-            "triton_6mm": 1.479,
             "plex_3mm": 1.479,
             "plex_6mm": 1.479,
+            **under_notice.UNIT_V,
         },
         abs=0.002,
     )
     # the unit follows the speckle setting of an acquisition
     angiovue = PRESETS["angiovue_3mm"]
-    assert [plateau_gain(angiovue, setting) for setting in (0.82, 1, 1.22)] == pytest.approx(
-        [1.60, 1.74, 1.92], abs=0.005
+    by_setting = under_notice.UNIT_V_BY_SPECKLE
+    assert [plateau_gain(angiovue, setting) for setting in by_setting] == pytest.approx(
+        list(by_setting.values()), abs=0.005
     )
 
 

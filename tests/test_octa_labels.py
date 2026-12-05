@@ -3911,7 +3911,9 @@ def test_a_piece_at_the_level_of_its_record_is_kept_and_its_grey_holds_the_gain_
     white at 0.77 V shows it white, and would show it grey without the gain. So its
     level is that of white, a number that is known to the last digit: a record with
     exactly that level keeps the piece, and one with the next number above it drops
-    it."""
+    it. A whole vessel is asked the same where the mean over its pieces is known to the
+    last digit as well: at the level 1, which white has in a picture that is half black
+    and half white."""
     device = small()
     white = 0.77
     shown = dataclasses.replace(
@@ -3930,11 +3932,11 @@ def test_a_piece_at_the_level_of_its_record_is_kept_and_its_grey_holds_the_gain_
     of_white = (255.0 - mean) / spread
     assert picture.max() == 255.0 and spread > 10.0 and of_white > 1.0
 
-    def marked(level: float, whole: bool = False) -> np.ndarray:
+    def marked(level: float, whole: bool = False, of_shot: Shot = shot) -> np.ndarray:
         record = Policy(
             slab="deep", kinds=(3,), level=level, level_unit="sd", whole=whole, seen=False
         )
-        return labels(made, shot, ["deep"], policies={"asked": record})["asked"]
+        return labels(made, of_shot, ["deep"], policies={"asked": record})["asked"]
 
     at_the_level = marked(of_white)
     assert at_the_level.sum() == 100 and at_the_level[30].all()
@@ -3942,6 +3944,19 @@ def test_a_piece_at_the_level_of_its_record_is_kept_and_its_grey_holds_the_gain_
     # the whole vessel has the level of its pieces: kept a hair below it, dropped above
     assert np.array_equal(marked(of_white - 1e-9, whole=True), at_the_level)
     assert not marked(of_white + 1e-9, whole=True).any()
+    # and exactly at its level it is kept, as a piece is. The level of a whole vessel is
+    # the mean of the levels of its pieces, weighed by their lengths, and where all
+    # pieces have one level, as here, the mean need not be that level to the last
+    # digit: a length times the level is rounded. At the level 1 it is not rounded, and
+    # with a picture that is half black and half white, white stands one standard
+    # deviation above the mean
+    half_white = np.zeros_like(shot.images["deep"])
+    half_white[:, ::2] = 255
+    assert (float(half_white.mean()), float(half_white.std())) == (127.5, 127.5)
+    in_halves = with_picture(shot, "deep", half_white)
+    for whole in (False, True):
+        assert np.array_equal(marked(1.0, whole, in_halves), at_the_level), whole
+        assert not marked(float(np.nextafter(1.0, math.inf)), whole, in_halves).any(), whole
     # in units of the noise the level of the same vessel is far from that of white
     in_noise = Policy(slab="deep", kinds=(3,), level=of_white, whole=False, seen=False)
     assert labels(made, shot, ["deep"], policies={"asked": in_noise})["asked"].sum() == 100

@@ -1,16 +1,469 @@
 **Unreleased**
 
+ - A model of an OCT angiography (OCTA) instrument: device presets, the
+   scene of a network, the chain of an acquisition, the labels of a
+   shot, a command that writes scans with their labels as a data set,
+   and the measures of a picture. It is under construction: no preset is
+   fitted, no rule of a label is calibrated, and no eye of the model has
+   been rendered
+
+   - **What is not there.** The fit of the presets, the calibration of
+     the labels, a report that holds rendered pictures against real
+     ones, and a generator of the capillary beds of an eye. Every number
+     of a preset is therefore published, derived, assumed or a start
+     value, as its entry in ``EVIDENCE`` says, and so is every number of
+     the five rules by which labels imitate the graders of public label
+     sets. The instrument takes a network in the exchange format of
+     ``retina/interchange.py``, and nothing in the package makes such a
+     network of an eye: it has run on networks made by hand and on test
+     networks, ``octa_dataset`` refuses a run without the networks that
+     it is to render, and no data set of eyes of the model can be made.
+     Nothing here says how real a picture looks: no picture of the
+     instrument has been held against a real one or shown to a panel. No
+     component and no model specification reads the new modules, no
+     output of the model has changed, and the eye of seed 11 that the
+     tests hold is the eye it was
+   - **The measures of a picture** (``vnv/octa_measures.py``).
+     ``measure_picture`` and ``measure_scan`` read an exported en face
+     picture by one code for the export of a device and for a rendering:
+     the plateau V of wide vessels, the vessel mask by one fixed rule
+     with density, skeleton and the avascular zone, the widths, edges
+     and grain of wide vessels, the brightness, width and beading of
+     capillary ridges, texture, the relation of a deeper slab to the
+     superficial one, and the lines that eye motion leaves.
+     ``QUANTITIES`` names the 123 numbers of a scan: 118 of a
+     superficial picture and 111 of a deeper slab. No function is told
+     what kind of picture it reads, none opens a file, and the mask of
+     the icon that an AngioVue stamps into its exports is chosen by
+     whoever calls (``valid_mask``, which takes the name of a preset,
+     refuses a name that it does not know and takes None for a picture
+     of another device). What cannot be read is refused where it comes
+     in, with a ``ValueError`` that names the argument: a picture that
+     is no 2-D array, a size of a pixel that is not above 0, a mask of
+     another shape, a scan without its superficial picture, a phantom
+     without a vessel. ``spread``, ``near`` and ``rate_near`` are the
+     one rule by which a rendered number is to be held against the real
+     pictures of a set. With them: the measures of a vessel label, the
+     plateau of wide vessels against their width, the lumen that a
+     network has under a place of a rendering (``LumenLookup``), and a
+     bench: phantoms of straight vessels as networks of the exchange
+     format, the readings of four published bench and comparison
+     studies, and their numbers with tolerances (``BENCH``, B1 to B8).
+     The numbers are diagnostics; no score is made of them
+   - **A capillary bed at equal length of line**
+     (``vnv/octa_continuity.py``). How many closed cells a bed shows at
+     a fixed share of the white of a picture is a switch on brightness:
+     a picture whose capillaries are a little dimmer shows fewer lines
+     at that cut. ``continuity(picture, pixel_um, valid,
+     line_mm_per_mm2)`` follows the centre lines of everything line-like
+     in a picture, whatever its brightness, and reads the picture at the
+     cut that leaves a given length of line, 15 mm/mm2 unless another is
+     asked for. ``QUANTITIES`` names its ten numbers: the white of the
+     picture, the cut, the length of line at it, the share of the dark
+     ground that lies in closed cells, the free ends per mm of line, the
+     run along a strand that holds a random point of the visible line,
+     the depth of a gap between two runs, the share of the largest
+     connected piece, the level of the floor between the lines, and the
+     beading along strands. ``parafovea`` is the region of a scan in
+     which a bed is read, ``trace`` the line set at one cut and
+     ``tracing_measures`` the measures of any drawing of lines, a hand
+     tracing among them. As the measures of a picture they are not told
+     what kind of picture they read and open no file; their doors refuse
+     what they cannot read, pixels of more than 80 um among it and
+     pixels so small that a filter would take memory without bound, and
+     those of a drawing (``tracing_measures``, ``agreement``) what is no
+     drawing: a grey picture, a size of a pixel that is not above 0, two
+     drawings of two shapes; and they are diagnostics, of which no score
+     is made and on which no number of the instrument is fitted
+   - **Presets and surfaces** (``octa/presets.py``,
+     ``octa/presets_noncommercial.py``, ``octa/surfaces.py``). A device,
+     its scan pattern and its export software are a frozen record of 32
+     fields, ``Preset``; ``PRESETS`` holds six (AngioVue, Triton and
+     PLEX Elite at 3 and at 6 mm) and ``EVIDENCE`` says for every number
+     of every preset where it comes from, in 488 entries: published,
+     derived, fitted on real pictures or read from them, a start value
+     from an experiment, or assumed. **No preset is fitted.** A preset
+     has forms: rules of the chain between which the evidence has not
+     decided, each a word or a number whose 0 means that the rule is
+     off. They are the law of one look (``look_law``: log-normal, or the
+     mean of ``speckle_pairs`` Weibull variates), the rule by which a
+     lumen is given its looks (``looks_rule``), a speckle that is
+     correlated along depth (``speckle_depth_um``), a weight of the tail
+     that rises with the calibre of the vessel (``tail_by_calibre_um``)
+     and a scale of the static noise that grows with the tissue
+     (``scale_per_um`` of a noise zone). Every preset holds the forms
+     with which its numbers were set; the other form of each is built
+     and tested, and none is to be switched alone. ``preset(name,
+     **changes)`` gives a preset with fields replaced and refuses, by
+     the name of the entry, what a preset cannot hold, a second name
+     among the changes too, and what is no name by its kind.
+     ``digest(preset)`` is the SHA-256 of all fields of a preset, by
+     which what was made for its pictures knows it again. ``looks_gain``
+     and ``plateau_gain`` give the unit V of a picture (1.741 for
+     ``angiovue_3mm``, 1.893 for ``angiovue_6mm_hd``, 1.479 for the
+     other four) and ``overlap_b`` the overlap constant at a sampling
+     step. ``rests_on_all_scans(name)`` gives the numbers of a preset
+     that rest on all 39 scans of ROSE-1, its test folder among them,
+     and ``NOT_CLAIMED`` holds 16 lines of what a preset must not be
+     taken to claim, which whatever hands its pictures on prints. A
+     preset may bring a number of the randomiser of its own
+     (``RANDOMISER``, ``RANDOMISER_EVIDENCE``). ``Surfaces`` gives the
+     depth of thirteen surfaces at any place, from the layer file of a
+     network (``from_layer_grid``) or as constants (``flat``), and
+     ``slab_bounds`` the top and the bottom of a slab by the rule of a
+     preset. A preset holds no array and reads no file
+   - **Three presets carry a notice of their own.** The numbers of
+     ``angiovue_3mm``, ``triton_3mm`` and ``triton_6mm`` rest in part on
+     pictures of two public data sets whose terms are for non-commercial
+     use, OCTAGON and UT-FSOCTA. By a decision of the owner of the
+     repository of 4 December 2026 these three presets, with their
+     evidence and with what else rests on those pictures, are held in a
+     module of their own, ``octa/presets_noncommercial.py``, whose first
+     statement is a notice; the text file
+     ``presets_noncommercial_notice.txt`` beside it holds the same words
+     and is shipped with the package. ``presets.NONCOMMERCIAL`` names
+     the three, ``presets.NOTICE`` has the words and
+     ``presets.terms(name)`` gives them for a preset that carries them
+     and None for the others. A data set in which one of the three
+     rendered a scan holds the notice in its README and in
+     ``dataset.json``, with the presets and the scans of each, and in
+     ``meta.json`` of the harness folders of such a preset; the help of
+     ``octa_dataset --presets`` marks the three with a star, and a run
+     with one of them prints a line that names them and says where the
+     notice stands. The package follows names: what is made of one of
+     the three under another name is its maker's own to mark. No number
+     of any preset changed with the move: the six digests are those of
+     before, which a test holds. Outside that module and its text file
+     no source of the package names one of the two sets, but for two
+     lines of a list that hold no number, and among the tests the two
+     files of the tests of the notice alone, of which one holds the
+     numbers of the three presets a second time; and no file of the
+     repository says the words of the notice a second time. Tests read
+     the sources and the documents for both, a source as its letters and
+     digits alone and by the string constants of its syntax tree, so
+     that a name is found with an accent, with other hyphens and cut in
+     two by quotes or by the end of a line. A number of a set that
+     stands without its name is beyond such a search and is held by
+     review. The scans of a preset that carries no notice draw nothing
+     that was fitted on the two sets: the shape of the motion number of
+     the randomiser, which had been fitted on one of them, is now 1.0
+     and assumed, and the three presets bring the 1.5 with which every
+     scan was drawn before. So a scan that is drawn for one of them is
+     the scan that it was, and one that is drawn for another preset has
+     another motion than the same seed gave it before
+   - **The raster** (``octa/raster.py``). ``occupancy`` draws the
+     straight pieces of a network on a grid, with numpy alone: for every
+     depth cell of 5 um the share of each pixel that lies over lumen,
+     the same weighted by flow, and the looks of the lumen there, by the
+     rule of the looks that it is given: one and one more for every 5 um
+     of its height (``plus_one``, which every preset holds), or one for
+     every 5 um and one at the least (``at_least_one``). ``coverage`` is
+     the cover without depth by kind or bed, and ``lines`` and
+     ``strokes`` are what the labels are made of. It is worked out for
+     all pieces of a size at once, and its arithmetic is sums, products,
+     quotients and square roots, which every processor rounds alike
+   - **The scene** (``octa/scene.py``). ``build_scene`` makes, once for
+     a network, its surfaces, a preset and a field, all of a picture
+     that does not depend on a single scan: the A-scans, a fine grid of
+     four fine pixels to an A-scan, depth cells that hold every lumen of
+     the field, the slabs and the two noise zones of the preset at every
+     A-scan, and the flow weight of every piece, ``1 - exp(-alpha t v /
+     v_ref)`` with the speed of the red cells. ``check_network`` refuses
+     by the name of the entry a network that the instrument cannot read,
+     and a field that does not lie in its network with a border of 86 to
+     161 um raises, where it would have given a picture of nothing
+     without a word. A preset that cannot be laid out is refused by the
+     name of the one field that is wrong (``check_preset`` is that
+     refusal by itself), and a speed below 0 has no flow weight. A
+     network that was made without a solve of its flow says so in its
+     description and is rendered with the full signal of every vessel,
+     which a note of the scene says. A scene keeps a copy of the
+     description of its network that cannot be written to at any depth,
+     so that the record of every shot says of the eye what the network
+     said; it keeps only the pixels on which something lies and what was
+     computed for the widths of two beams; and it carries for every
+     piece the numbers of its two nodes, by which the labels find whole
+     vessels. A role of the exchange format is read by what it is, never
+     by its number or its name. ``legacy_network`` reads test networks
+     of before the exchange format had a version, refuses a network of
+     the format, which read as an old one would lose its roles and its
+     strands and with them every label of a policy, and goes when the
+     capillary model writes networks
+   - **The settings of a scan** (``octa/randomise.py``). ``Acquisition``
+     is a frozen record of fourteen settings; ``Acquisition()`` is the
+     nominal scan and ``QUIET`` the scan that shows the noise-free
+     signal. ``draw(preset, seed, amount, population, only, params)``
+     gives the settings of the scan of a seed for training data: every
+     random number is drawn before one is used, so a seed is the same
+     scan at every amount and for both populations, only weaker or with
+     fewer of its artifacts. Its 21 rates, spreads and ranges are
+     ``PARAMS``, each with its evidence; ``parameters(params, preset)``
+     gives the numbers with which the scans of a preset are drawn, what
+     the preset brings in the place of the defaults and the entries of
+     ``params`` in the place of both. ``STREAMS``, ``generator`` and
+     ``checked_seed`` are the nine streams of random numbers of the
+     whole instrument: a seed is a whole number from 0 up of any size,
+     and 2^64 + 5 is a seed of its own
+   - **The chain of an acquisition** (``octa/acquire.py``,
+     ``octa/compose.py``, ``octa/motion.py``). ``acquire(scene, seed,
+     acquisition, slabs)`` returns a ``Shot``: the exported picture of
+     every slab, the same before the display curve in units of V, the
+     noise-free signal, the picture before the removal of projections
+     where a device removes them, and a record of what acted where. It
+     takes every scan, the nominal scan of a device and every scan that
+     the randomiser draws. Each step is a function that another can take
+     the place of, in this order: the plan of the motion, which is drawn
+     before a cell is read; the beam with its travel along the fast axis
+     and the overlap law ``s = m / (B (1 - o) + o)`` in every depth
+     cell; the reading at the A-scans, each at the place to which it is
+     displaced; the first ``looks_max`` looks of blood that an A-scan
+     sees, counted from the top; speckle as the largest of the looks of
+     a cell, by the law of a look of the preset and from a generator of
+     that cell; the projection of every slab, and a second one of the
+     cells above a slab for the tail that the vessels above leave in it;
+     the reflectance of the scan (signal strength, tilt, vignette, the
+     shadows of floaters), which takes flow where it is low; dark lines
+     and blinks; the mean of two volumes and a smoothing; the static
+     noise of two depth zones that the slabs share, as the largest of K
+     values of a family, K growing with the thickness of the zone (a
+     zone that has no thickness at an A-scan, as the inner zone in a
+     pit, gives its noise there only to a slab whose rule holds the rule
+     of the zone, so the deep slab of a pit has the noise of the outer
+     zone alone); the composition of a slab as the largest of its flow,
+     its tail and its noise, with the removal of projections where a
+     device has it; bright lines, which lift tissue and vessel towards
+     free flow; and row offsets, local background, black and white, grey
+     levels, resizing and JPEG. The movement of the eye is a plan
+     (``motion.plan``, ``strips``): events that displace a few B-scans,
+     with a bright line, a dark line or none, small raises of single
+     B-scans, blinks, and strips of the merged picture of a device with
+     two volumes. One convention holds for every displacement: an A-scan
+     with the shift (sx, sy) reads the fine grid sx columns to the right
+     of its place and sy rows above it (``motion.shifts``), and a shift
+     is cut to the reach that the beam of the scan leaves it on the fine
+     grid (``motion.reach_px``: 24 fine pixels in focus), which the
+     record counts (``limited``). ``acquire`` checks what it is given,
+     and the steps behind it trust their caller, but for what would give
+     a wrong array without a word or take memory without bound: a filter
+     with a sigma of more than 256 pixels, a speckle that is correlated
+     over more than 500 um of depth, more than 1,000 floaters, and a
+     scan with more events, strips or blinks than it has lines are
+     refused by name. ``check_scan(preset, seed, acquisition, slabs)``
+     is the door of ``acquire`` without a scene: it refuses what the
+     chain would refuse of a preset and of the settings of a scan, in
+     milliseconds and without a picture (with the six presets: with a
+     speckle that is correlated in depth, ``speckle_depth_um`` above 0,
+     which no preset has, the unit V is computed for every drawn scan,
+     at about 0.6 to 0.7 s a scan), so that whoever makes many
+     scans can ask it of each before the first is taken. A seed fixes
+     every array, each random part from a generator of its own, so that
+     a setting that switches one part off leaves the others as they
+     were, and one slab asked for alone is the slab that it is with the
+     others. On another export grid the maps before the display and of
+     the noise-free signal are resized as the picture is and cut back to
+     their range. The scans that the chain took before it had forms are
+     the scans that it makes of the same settings now, which stored
+     digests hold
+   - **The labels of a shot** (``octa/labels.py``). ``labels(scene,
+     shot, slabs, fine, policies)`` returns arrays on the grid of the
+     exported picture, each drawn from the network and the record of the
+     shot and never detected in the picture: the share of every pixel
+     over lumen by slab, by kind of vessel and by bed, the calibre,
+     centre lines thinned to one pixel, the avascular zone, where the
+     scan left its marks (copies of the vessels above a slab before and
+     after the removal, bright and dark lines, blinks, displaced and
+     doubled A-scans, the reflectance), ``visible_<slab>`` and one label
+     for every policy: 50 arrays for a preset of three slabs and 59 for
+     a PLEX Elite preset. ``LABELS`` is their data dictionary. A label
+     lies where the picture has what it marks: it follows the scan
+     through displaced B-scans and strips by the shifts of the record.
+     ``visible_<slab>`` **is the most that a scan can show**: the
+     vessels whose expected ridge stands above the level that hides a
+     vessel in this scan (the level that its static noise stays below in
+     97.5 of 100 scans, not below one grey level above black over the
+     display gain nor below 0.001 V, and what the removal of projections
+     leaves of a tail), each as wide as its expected cross-section is at
+     half height. It is never what a grader draws, who marks less. The
+     labels that imitate a grader are the policies: a ``Policy`` is a
+     frozen record of words and numbers that says which vessels the
+     graders of one public label set mark and how they draw them, the
+     code that draws reads the record and no function names a policy.
+     ``POLICIES`` holds five (``policy_all``, ``policy_large``,
+     ``policy_thick``, ``policy_thin``, ``policy_deep``), all tagged as
+     start values, with ``POLICY_EVIDENCE``; ``CALIBRATIONS``, the
+     calibrations of the large-vessel label that were run for pictures
+     of this chain, is empty. Known limits: the bounds of a slab do not
+     follow a displaced B-scan, in the labels as in the acquisition;
+     lines, strokes and calibres are drawn as the first of two volumes
+     read, and ``doubling_um`` says where the second read another place;
+     the thinning can take the last pixel of a line that ends at a
+     break; a policy that keeps or drops whole vessels draws a vessel
+     through a dark line, the band of a blink or a shadow; the labels do
+     not follow the bright lines of a scan or what the software of a
+     device takes away after the composition; and five limits more,
+     which ``docs/model.md``, section 13.7, states with their sizes: the
+     ridge that the labels expect of a capillary is one number wherever
+     it lies between the A-scans (0.93 to 1.19 of the ridge of the
+     picture on ``angiovue_3mm``), a tail by the calibre is weighed
+     after the smoothing where the chain weighs it before, the removal
+     is an event of one scan (a deep label on about 0.4 % of the pixels
+     of a deep picture that most scans do not show), under deep shadows
+     of floaters part of ``visible`` is left, and the expected footprint
+     is wider than a picture that is cut at the same level
+   - **A command writes scans with their labels as a data set**
+     (``octa_dataset``, ``octa/dataset.py``). ``octa_dataset OUT --eyes
+     0-99 --presets angiovue_3mm,plex_3mm --fields fovea --networks
+     DIR`` builds one scene for every eye, field of view and preset from
+     the networks of ``DIR``, draws the scans of each with the
+     randomiser and writes, for every scan, the picture of every slab,
+     the picture before the removal of projections where there is one,
+     one file with all labels and a row. The closing step (``--finish``,
+     ``finish_dataset``) renders nothing and writes what the scans
+     share: two tables, the data dictionary, folders in the layout of an
+     evaluation harness with whole eyes on either side of its cut,
+     ``dataset.json`` and, last, a README that is computed from the run.
+     Several commands with eyes of their own may fill one directory, and
+     a run that was stopped is taken up again. The seed of a scan
+     depends on its eye, field, preset and number alone, so a scan does
+     not depend on what else a command names. The centre of a scene lies
+     off the centre of its field by a fixation offset, and half of the
+     eyes are written as left eyes. The layout is format version 1
+     (``dataset.FORMAT_VERSION``); ``TABLES``, ``PICTURES``,
+     ``labels.LABELS`` and ``other_files`` are the one source of its
+     data dictionary, and a data set that they do not describe is
+     refused and left without its README. The README says what the
+     pictures are not, in the sentences of ``KNOWN_MISSES`` and of
+     ``NOT_CLAIMED`` among others, which numbers behind the pictures
+     have seen the test part of a label set, what each label rule rests
+     on, which numbers of a preset and of the randomiser the params of
+     the run replaced, the terms of every real set behind a number, and
+     two things that follow from the run: that ``visible_<slab>`` is
+     wider than what stands above the noise of a picture whose display
+     subtracts, and that a label of whole vessels runs through dark
+     lines, blinks and shadows, with the maps that mask them. **The
+     command stops without the networks that it is to render**
+     (``--networks``): the package has no generator of capillary beds,
+     and what a run does with one has run with stand-ins only. What is
+     wrong with an argument is a usage error before a table of a network
+     is read or a file written, and so is what a run cannot be made
+     with: a preset with more than 512 A-scans a side or a picture of
+     more than 1,024 pixels, which is what keeps the scene, the scans
+     and the labels of a field of 6 mm within 2 GB (1.7 to 1.9 GB at the
+     bound, 2.1 GB with 640 A-scans); a preset or a drawn scan that the
+     chain would refuse, asked of ``acquire.check_scan`` for every scan
+     of the run; and networks that do not hold the scenes of the run, as
+     far as the names of their files and their descriptions say (none or
+     more than one for an eye and a field, the other kind than
+     ``--legacy-networks`` says, a flow that is solved or not against
+     ``--flow``). The directory is then as it was and takes the
+     corrected command. A scene or a scan that runs out of memory all
+     the same ends the command with one sentence that names the preset
+     and its pattern
+   - **A first check, a bench, and what was measured on the chain.** On
+     a synthetic network of a capillary mesh and three wide vessels, as
+     ``angiovue_3mm`` scans it with speckle and nothing else, the mean
+     of four seeds has capillary ridges at 0.454 V, a beading of 0.168,
+     a grain of wide vessels of 0.113 and widths of 18.3 and 63.6 um,
+     each inside a window that a test holds; three test networks of
+     capillary beds that are not part of the package pass the same check
+     where they are cached (``octa_gate/`` in the cache directory). On
+     phantoms the widening of a vessel by the reading of Mo et al. 2016
+     is +6.9 um without speckle and +5.9 um with it (published +5.7),
+     the channels of Su et al. 2016 read 0.71, 0.81, 0.92 and 0.95 of
+     the widest without the smoothing of a preset (published 0.77, 0.84,
+     0.93, 0.95), and a vessel whose red cells move at 0.1 mm/s gives
+     0.54 of its full signal on an AngioVue. The mean of the background
+     follows the signal strength of a scan along the line of Gao et al.
+     2016, which is the rule of the chain read back. Not met: that the
+     widening does not depend on the lumen (-0.14 um per um), the fall
+     of the plateau with the sampling step (0.97 and 0.93 against 0.89
+     and 0.84), the thin channels once a picture is smoothed, the
+     widening by Otsu's threshold of Yao et al. 2021 as a PLEX Elite
+     shows a picture (+2.2 um against +4.7), and the fall of the spread
+     of the background against its mean with the signal strength (one
+     number at every strength, where the published ones fall from 0.59
+     to 0.31). Of the new steps: the static noise of a field without
+     vessels has the mean, the spread and the share of black pixels of
+     its law, within 0.5 %, on three presets; under a vessel of 60 um an
+     empty deep slab of ``angiovue_3mm`` reads 0.61 V before the removal
+     of projections and 0.33 V after it, the weight of the tail and its
+     residue read back; and in a field of 6 mm of a test network the
+     deep picture of ``angiovue_6mm_hd``, which removes nothing, reads
+     0.63 V where the superficial one has a wide vessel.
+     ``docs/validation.md``, section 7, has the tables. None of this
+     says that a picture looks like the picture of a device
+   - **Real pictures.** The numbers of the presets, of the randomiser
+     and of the label rules that were fitted on, or read from, real
+     exports and public labels carry the citation of their data set in
+     their evidence, and a test holds that every entry that names a real
+     set cites it. Those measured on all 39 scans of ROSE-1 (Ma et al.
+     2021, doi:10.5281/zenodo.12775880), nine of which are its test
+     folder, are marked as start values until they are measured again on
+     its training folder, and so are four numbers of the label rules
+     that rest on all pictures of their sets: until then a method that
+     was trained on such pictures or labels has not left that test part
+     unseen, and the README of every data set names the numbers of its
+     run of which this holds. No picture of a real data set is in the
+     repository, and three tests are safety nets for that: no file is a
+     copy of a file of the cache directory, every file that is no Python
+     source and no document is named in a list with what it holds,
+     whatever its kind, and no source of the instrument holds a large
+     array of numbers. The forms of a preset are named after what a raw
+     volume of one research system shows of the law of a look; no number
+     of a preset is a number of that volume. The registry entry of its
+     record names the MIT License (DataCite, read on 5 December 2026)
+   - **Documents.** ``docs/model.md``, section 13, describes the
+     instrument as far as it is built, what it assumes and what a scan
+     and its labels cost; ``docs/validation.md``, section 7, the
+     measures, the bench and the tests, and its section 1 the real sets
+     and their terms; ``README.rst`` has a section on licences
+   - **Packaging.** The instrument adds one console script,
+     ``octa_dataset``, one file that is no Python module, the text of
+     the notice (``octa/presets_noncommercial_notice.txt``, in
+     ``PACKAGE_DATA`` and in ``MANIFEST.in``), and no requirement.
+     ``tests/test_packaging.py`` holds that the file is shipped beside
+     its module and that the command is declared and starts, and fails
+     for a file of the package that is no Python module and lies outside
+     the data directories that it checks
+   - **Tests.** 3161 tests (1366 before), about 34 minutes on four
+     cores that other jobs shared; 1790 of them are of the instrument
+     and its measures and take 20 of those minutes. They run
+     with numpy set to raise, as Vivarium sets it for a whole process.
+     Eighteen read test networks from the cache directory and are
+     skipped without them, and seven run a scene, its scans or its
+     labels in a process of their own to hold time and memory, the
+     largest pattern that a data set takes among them. What several test
+     files share is in ``tests/octa_helpers.py`` and
+     ``tests/octa_presets_noncommercial.py``, which are no test files,
+     so that no test file imports another. In one process a run of all
+     tests reaches 2.0 to 2.1 GB where the real data are cached, in the
+     label tests of ``tests/test_vnv_anatomy.py``; as two processes the
+     tests of the instrument reach 1.4 GB and all others 1.8 GB. The
+     numbers of the bench stand a second time in the tests, as those of
+     the presets, of the randomiser and of the policies do, and tests
+     hold the 128 names that the eleven modules give to others, type
+     hints on every function of the instrument, that no call under
+     ``src/`` leaves the law of a look to a default, and that no test
+     file of the instrument loads another; these rules of the sources
+     are run once more with a copy of the package outside the checkout,
+     as an installed package lies. ``hemo.relative_viscosity`` gives its
+     number for a lumen of many millimetres also where numpy is set to
+     raise: an ``exp`` of the law is too small for a number there, which
+     it now takes for 0 as the law does, and no value changes
+
  - A base for capillary beds and for the depth of the vessels:
    randomness that is fixed in the tissue, the layers of the retina,
    blood, a file format for the vessels of a field, and measurements on
    them. No capillary bed is built yet
 
    - **What is not there.** Nothing in the package draws a capillary,
-     gives a vessel of the node table a depth or writes a network, and
-     no component, command or model specification reads the modules
-     below. The model is the one it was, one layer of arterioles and
-     venules, and no output of it has changed. What the base waits for
-     is listed in ``docs/model.md``, section 12.5
+     gives a vessel of the node table a depth or makes the network of an
+     eye, and no component or model specification reads the modules
+     below; of the commands only ``octa_dataset`` of the entry above
+     does, which takes its networks in the format of
+     ``retina/interchange.py``. The model is the one it was, one layer
+     of arterioles and venules, and no output of it has changed. What
+     the base waits for is listed in ``docs/model.md``, section 12.5
    - **The engine interface** (``retina/plexus.py``).
      ``eye_anatomy(seed, params)`` gives the anatomy of the eye of a
      seed without its tissue and its vessels, in 0.7 ms: entry for entry
@@ -90,10 +543,10 @@
      in field and margin, so a small field holds what a larger one holds
      there. A file that is missing or cannot be read is named, and
      nothing that a file holds is run. This version is not that of a
-     dataset (``dataset.FORMAT_VERSION``). Nothing writes a network yet:
-     the roles and the keys of the description are those of one design
-     of the beds and may change until a generator has written its first
-     network
+     dataset (``dataset.FORMAT_VERSION``). Nothing makes the network of
+     an eye yet: the roles and the keys of the description are those of
+     one design of the beds and may change until a generator has
+     written its first network
    - **Measurements on a network** (``vnv/capillary_anatomy.py``).
      ``TARGETS`` lists 53 quantities with the value that each has in
      real eyes or that any network must have (18 name the source of

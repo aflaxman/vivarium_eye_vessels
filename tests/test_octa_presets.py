@@ -1,0 +1,1869 @@
+"""The presets of the OCTA instrument: six devices as numbers, each number with the place
+it comes from.
+
+The numbers of the six presets are written down a second time, one row per number and
+one column per preset, in the order in which the instrument uses them (pattern, lumen
+and flow, beam and law, speckle and looks, tails, slabs, noise, motion, display): those
+of three presets here, as the table ``SPECIFIED``, and those of the three presets that
+carry a notice of their own in a table beside the tests of that notice
+(``octa_presets_noncommercial``), with the same rows. A change of a preset is then a
+change of two places, and a slip in one of them fails a test. Numbers that follow from
+those of a preset and that the description of the instrument quotes (pitches, borders,
+the flow response, the plateau gain) are computed from the presets and held against the
+quoted values.
+
+No preset is fitted. The tests hold the start values, and that the evidence of every
+number says what kind of number it is, on which pictures or in which experiment it was
+found, and that it is a start value where a fit is to set it.
+
+A preset also says which of two rules it holds where the evidence has not decided
+between them: its forms. Every preset holds the form with which its numbers were set,
+and the tests hold that, what the other forms compute (the law of a look that is the
+mean of Weibull variates), and what a preset must not be taken to claim.
+"""
+
+import ast
+import copy
+import dataclasses
+import hashlib
+import json
+import math
+import os
+import pickle
+import re
+import subprocess
+import sys
+import typing
+from collections.abc import Iterator
+from pathlib import Path
+from typing import Any, Dict, List, Set
+
+import numpy as np
+import octa_presets_noncommercial as under_notice
+import pytest
+from octa_helpers import SOURCE
+from octa_presets_noncommercial import (
+    RECORD_OF_THE_TRITON_SET,
+    SET_OF_THE_TRITONS,
+    TERMS_OF_THE_TRITON_SET,
+)
+from scipy.optimize import brentq
+from scipy.special import gamma, ndtri
+
+from vivarium_eye_vessels.octa import presets
+from vivarium_eye_vessels.octa.presets import (
+    EVIDENCE,
+    LOOK_LAWS,
+    LOOKS_RULES,
+    NONCOMMERCIAL,
+    NOT_CLAIMED,
+    PRESETS,
+    Display,
+    Motion,
+    Noise,
+    Preset,
+    SlabRule,
+    digest,
+    looks_gain,
+    overlap_b,
+    plateau_gain,
+    preset,
+    rests_on_all_scans,
+)
+
+NAMES = [
+    "angiovue_3mm",
+    "angiovue_6mm_hd",
+    "triton_3mm",
+    "triton_6mm",
+    "plex_3mm",
+    "plex_6mm",
+]
+DEVICES = {
+    "angiovue_3mm": "optovue_rtvue_xr",
+    "angiovue_6mm_hd": "optovue_rtvue_xr",
+    "triton_3mm": "topcon_triton",
+    "triton_6mm": "topcon_triton",
+    "plex_3mm": "zeiss_plex_elite",
+    "plex_6mm": "zeiss_plex_elite",
+}
+RECORDS = (SlabRule, Noise, Motion, Display)
+SURFACE_NAMES = (
+    "ILM",
+    "NFL_GCL",
+    "GCL_IPL",
+    "IPL_INL",
+    "INL_OPL",
+    "OPL_ONL",
+    "HFL_ONL",
+    "ELM",
+    "EZ",
+    "RPE",
+    "BM",
+    "ZEISS_OPL",
+    "ZEISS_IPL",
+)
+ROSE_DOI = "doi:10.5281/zenodo.12775880"
+
+# The numbers of three of the presets, in the columns angiovue_6mm_hd, plex_3mm and
+# plex_6mm; those of the three others stand beside the tests of their notice. A pair is
+# written a,b and the bound of a slab as a surface with its offset in um. "-" stands
+# where a preset has no such number: a slab that it does not have, or a number that it
+# does not read.
+COLUMNS = ("angiovue_6mm_hd", "plex_3mm", "plex_6mm")
+SPECIFIED = """
+field_mm                    6          3          6
+a_scans                     400        300        500
+b_scans                     400        300        500
+export_pixels               400        300        500
+volumes                     2          1          1
+repeats                     2          4          2
+interscan_ms                5.0        3.5        3.5
+scatter_inset_um            0          0          0
+flow_alpha_per_ms           2.0        2.0        2.0
+flow_v_ref                  1.3        1.3        1.3
+flow_coupling               0          1          1
+beam_fwhm_um                8.6        8.6        8.6
+scan_duty                   0.85       0.85       0.85
+overlap_b                   0.41       0.55       0.33
+speckle_cv                  0.45       0.30       0.30
+speckle_corr                0.15       0.5        0.1
+speckle_depth_um            0          0          0
+look_law                    lognormal  lognormal  lognormal
+speckle_pairs               1          3          1
+looks_max                   12         8          8
+looks_rule                  plus_one   plus_one   plus_one
+tail_weight                 0.61       0.61       0.61
+tail_by_calibre_um          0          0          0
+removal_residue             0.55       0.26       0.26
+smooth_px                   0.5        0.58       0.42
+slabs.superficial.top       ILM        ILM        ILM
+slabs.superficial.bottom    IPL_INL-9  ZEISS_IPL  ZEISS_IPL
+slabs.superficial.removal   no         no         no
+slabs.superficial.gain      1.0        1.0        1.0
+slabs.deep.top              IPL_INL-9  ZEISS_IPL  ZEISS_IPL
+slabs.deep.bottom           OPL_ONL+9  ZEISS_OPL  ZEISS_OPL
+slabs.deep.removal          no         yes        yes
+slabs.deep.gain             1.25       1.0        1.0
+slabs.all.top               ILM        ILM        ILM
+slabs.all.bottom            OPL_ONL+9  ZEISS_OPL  ZEISS_OPL
+slabs.all.removal           no         no         no
+slabs.all.gain              1.05       1.0        1.0
+slabs.retina.top            -          ILM        ILM
+slabs.retina.bottom         -          RPE        RPE
+slabs.retina.removal        -          no         no
+slabs.retina.gain           -          1.0        1.0
+noise.0.top                 ILM        ILM        ILM
+noise.0.bottom              IPL_INL-9  ZEISS_IPL  ZEISS_IPL
+noise.0.family              laplace    normal     normal
+noise.0.scale               0.0422     0.0549     0.124
+noise.0.offset              0          0.1333     0.2878
+noise.0.cells_min           1.19       1          1
+noise.0.cells_per_um        0.053      0          0
+noise.0.corr_fast_px        0.75       0.85       0.4
+noise.0.corr_slow_px        0.75       0.6        0.3
+noise.0.scale_per_um        0          0          0
+noise.1.top                 IPL_INL-9  ZEISS_IPL  ZEISS_IPL
+noise.1.bottom              OPL_ONL+9  ZEISS_OPL  ZEISS_OPL
+noise.1.family              laplace    normal     normal
+noise.1.scale               0.0571     0.0413     0.0902
+noise.1.offset              0          0.0776     0.2016
+noise.1.cells_min           4.32       1          1
+noise.1.cells_per_um        0.038      0          0
+noise.1.corr_fast_px        0.7        0.7        0.4
+noise.1.corr_slow_px        0.7        0.5        0.3
+noise.1.scale_per_um        0          0          0
+motion.event_rate           0.45       0.95       0.9
+motion.strip_rate           0.11,0.20  0,0        0,0
+motion.bright_share         0.5        0          0
+motion.dark_share           0.05       0          0
+motion.bright_strength      0.3,0.9    -          -
+motion.dark_gain            0.6,0.9    -          -
+motion.offset_um            30         30         30
+motion.hold_lines           2,11       2,11       2,11
+motion.raise_share          0          0          0
+motion.raise_mean           0          0          0
+motion.blink_lines          3,12       3,12       3,12
+display.black               0          0          0.045
+display.white               1.36       1.08       1.55
+display.white_percentile    none       none       none
+display.white_grey          -          -          -
+display.gamma               1          1          1
+display.levels              84         256        256
+display.jpeg_quality        none       none       none
+display.local_background    0,0        0.35,60    0,0
+display.row_offset_removal  0          0.65       0.9
+display_gain_sd             0.034      0.063      0.063
+"""
+NOT_GIVEN = object()
+# The overlap constant of three presets is a function of their pitch, which the table
+# has to two decimals.
+TO_TWO_DECIMALS = ("overlap_b",)
+
+# The numbers that a fit of the instrument is to set, and the presets in which a number
+# is not one of them: a strip of a device with one volume would be an event without a
+# line, a preset whose white is set for every picture has no white of its own, and the
+# overlap constant is fitted only where no published number gives it.
+TO_BE_FITTED = [
+    "smooth_px",
+    "speckle_cv",
+    "looks_max",
+    "speckle_corr",
+    "overlap_b",
+    "tail_weight",
+    "removal_residue",
+    "slabs.deep.gain",
+    "slabs.all.gain",
+    "noise.0.family",
+    "noise.0.scale",
+    "noise.0.offset",
+    "noise.0.cells_min",
+    "noise.0.cells_per_um",
+    "noise.0.corr_fast_px",
+    "noise.0.corr_slow_px",
+    "noise.1.family",
+    "noise.1.scale",
+    "noise.1.offset",
+    "noise.1.cells_min",
+    "noise.1.cells_per_um",
+    "noise.1.corr_fast_px",
+    "noise.1.corr_slow_px",
+    "motion.event_rate",
+    "motion.strip_rate",
+    "motion.bright_share",
+    "motion.dark_share",
+    "motion.raise_share",
+    "motion.raise_mean",
+    "display.white",
+    "display.black",
+    "display.local_background",
+    "display.row_offset_removal",
+]
+NOT_FITTED = {
+    "motion.strip_rate": ("triton_3mm", "triton_6mm", "plex_3mm", "plex_6mm"),
+    "display.white": ("triton_3mm", "triton_6mm"),
+    "overlap_b": ("angiovue_3mm", "angiovue_6mm_hd", "triton_6mm", "plex_6mm"),
+}
+
+
+@pytest.fixture(autouse=True)
+def numpy_raises() -> Iterator[None]:
+    """Every test runs with numpy set as Vivarium sets it for the whole process: to raise
+    where it would otherwise warn. In a run of all tests that is so anyway, because the
+    tests of the simulation are collected with these; this file run alone is no other."""
+    with np.errstate(all="raise"):
+        yield
+
+
+def cell(text: str) -> Any:
+    """What a cell of the table says: nothing, None, a truth value, a pair of numbers,
+    the bound of a slab, a number, or a name."""
+    if text == "-":
+        return NOT_GIVEN
+    if text == "none":
+        return None
+    if text in ("yes", "no"):
+        return text == "yes"
+    if "," in text:
+        return tuple(float(part) for part in text.split(","))
+    bound = re.fullmatch(r"([A-Z_]+)([+-]\d+)?", text)
+    if bound and bound.group(1) in SURFACE_NAMES:
+        return (bound.group(1), float(bound.group(2) or 0))
+    try:
+        return float(text)
+    except ValueError:
+        return text
+
+
+def specified() -> Dict[str, Dict[str, Any]]:
+    """The two tables by preset: every place of a preset with what its table says of
+    it. The two have the same rows in the same order."""
+    table: Dict[str, Dict[str, Any]] = {
+        name: {"name": name, "device": DEVICES[name]} for name in NAMES
+    }
+    tables = ((COLUMNS, SPECIFIED), (under_notice.NAMES, under_notice.SPECIFIED))
+    assert sorted(name for columns, _ in tables for name in columns) == sorted(NAMES)
+    for columns, rows in tables:
+        for line in rows.strip().splitlines():
+            place, *cells = line.split()
+            assert len(cells) == len(columns), line
+            for name, text in zip(columns, cells):
+                table[name][place] = cell(text)
+    assert len({tuple(of_preset) for of_preset in table.values()}) == 1
+    return table
+
+
+def numbers_of(record: Any, prefix: str = "") -> Dict[str, Any]:
+    """Every number and name of a preset by its place: the field, or the way to it
+    through the records (display.white, noise.0.scale, slabs.deep.gain)."""
+    numbers: Dict[str, Any] = {}
+    for field in dataclasses.fields(record):
+        value = getattr(record, field.name)
+        if field.name == "slabs":
+            for slab, rule in value.items():
+                numbers.update(numbers_of(rule, f"slabs.{slab}."))
+        elif field.name == "noise":
+            for zone, noise in enumerate(value):
+                numbers.update(numbers_of(noise, f"noise.{zone}."))
+        elif dataclasses.is_dataclass(value):
+            numbers.update(numbers_of(value, f"{prefix}{field.name}."))
+        else:
+            numbers[f"{prefix}{field.name}"] = value
+    return numbers
+
+
+def pitch_um(name: str) -> float:
+    return 1000.0 * PRESETS[name].field_mm / PRESETS[name].a_scans
+
+
+def an_intermediate_slab() -> SlabRule:
+    return SlabRule(top=("IPL_INL", -9.0), bottom=("INL_OPL", 6.0), removal=True, gain=1.25)
+
+
+def holds_only_plain_values(value: Any) -> bool:
+    """Whether a value is text, a whole number, a number, a truth value, None, a pair
+    of such values or of noise zones, one of the four records, a preset, or the dict of
+    the slab rules of a preset, and holds nothing else."""
+    if type(value) in (str, int, float, bool, type(None)):
+        return True
+    if type(value) is tuple:
+        return len(value) == 2 and all(holds_only_plain_values(entry) for entry in value)
+    if isinstance(value, dict):
+        return all(
+            type(slab) is str and type(rule) is SlabRule and holds_only_plain_values(rule)
+            for slab, rule in value.items()
+        )
+    if type(value) in (*RECORDS, Preset):
+        return all(
+            holds_only_plain_values(getattr(value, field.name))
+            for field in dataclasses.fields(value)
+        )
+    return False
+
+
+# ----------------------------------------------------------------------------
+# the six presets
+# ----------------------------------------------------------------------------
+def test_there_are_six_presets_in_a_fixed_order_under_their_names() -> None:
+    # the place of a preset in PRESETS is its number wherever presets are counted
+    assert list(PRESETS) == NAMES
+    for name, record in PRESETS.items():
+        assert isinstance(record, Preset)
+        assert record.name == name
+        assert record.device == DEVICES[name]
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_a_preset_holds_the_numbers_of_the_table(name: str) -> None:
+    held = numbers_of(PRESETS[name])
+    table = specified()[name]
+    given = {place: value for place, value in table.items() if value is not NOT_GIVEN}
+
+    assert sorted(set(held) - set(table)) == [], f"numbers of {name} that the table lacks"
+    assert sorted(set(given) - set(held)) == [], f"numbers that {name} lacks"
+    for place, value in given.items():
+        if place in TO_TWO_DECIMALS:
+            assert held[place] == pytest.approx(value, abs=0.005), place
+        else:
+            assert held[place] == value, place
+
+
+def test_where_the_table_gives_no_number_a_preset_has_none_or_does_not_read_it() -> None:
+    reference = PRESETS["angiovue_3mm"]
+    no_retina = [f"slabs.retina.{part}" for part in ("top", "bottom", "removal", "gain")]
+    left_open = {
+        name: sorted(
+            place for place, value in specified()[name].items() if value is NOT_GIVEN
+        )
+        for name in NAMES
+    }
+
+    for name in NAMES:
+        record = PRESETS[name]
+        if name.startswith("plex"):
+            # no bright and no dark lines: their ranges are not read, and are AngioVue's
+            assert left_open[name] == sorted(
+                ["motion.bright_strength", "motion.dark_gain", "display.white_grey"]
+            )
+            assert record.motion.bright_share == record.motion.dark_share == 0
+            assert record.motion.bright_strength == reference.motion.bright_strength
+            assert record.motion.dark_gain == reference.motion.dark_gain
+        else:
+            assert "retina" not in record.slabs
+        if name.startswith("triton"):
+            # a white for every picture: the white of the preset is not read
+            assert left_open[name] == sorted([*no_retina, "display.white"])
+            assert record.display.white_percentile == 99.0
+            assert record.display.white == reference.display.white
+        else:
+            # one white for every picture, which is shown at grey 255
+            assert record.display.white_percentile is None
+            assert record.display.white_grey == 255
+        if name.startswith("angiovue"):
+            assert left_open[name] == sorted([*no_retina, "display.white_grey"])
+
+
+def test_every_pattern_is_square_and_exported_on_its_own_grid() -> None:
+    for record in PRESETS.values():
+        assert record.b_scans == record.a_scans == record.export_pixels
+
+    assert {name: pitch_um(name) for name in NAMES} == pytest.approx(
+        {
+            "angiovue_3mm": 9.87,
+            "angiovue_6mm_hd": 15.0,
+            "triton_3mm": 9.375,
+            "triton_6mm": 18.75,
+            "plex_3mm": 10.0,
+            "plex_6mm": 12.0,
+        },
+        abs=0.005,
+    )
+
+
+def test_pitch_and_beam_give_the_border_that_a_field_needs() -> None:
+    # eight pitches and three sigmas of the beam, in um
+    borders = {
+        name: 8 * pitch_um(name) + 3 * PRESETS[name].beam_fwhm_um / 2.3548 for name in NAMES
+    }
+
+    assert {name: round(border) for name, border in borders.items()} == {
+        "angiovue_3mm": 90,
+        "angiovue_6mm_hd": 131,
+        "triton_3mm": 86,
+        "triton_6mm": 161,
+        "plex_3mm": 91,
+        "plex_6mm": 107,
+    }
+
+
+def test_the_flow_numbers_give_the_response_to_slow_blood() -> None:
+    def response(name: str, speed_of_red_cells: float) -> float:
+        record = PRESETS[name]
+        decay = record.flow_alpha_per_ms * record.interscan_ms
+        return 1.0 - math.exp(-decay * speed_of_red_cells / record.flow_v_ref)
+
+    speeds = (0.0, 0.1, 0.3, 1.0)
+    assert [response("angiovue_3mm", speed) for speed in speeds] == pytest.approx(
+        [0.0, 0.54, 0.90, 1.00], abs=0.005
+    )
+    assert response("plex_3mm", 0.1) == pytest.approx(0.42, abs=0.005)
+
+
+def test_the_overlap_constant_of_a_6_mm_preset_is_the_function_at_its_pitch() -> None:
+    for name in ("angiovue_6mm_hd", "triton_6mm", "plex_6mm"):
+        assert PRESETS[name].overlap_b == pytest.approx(overlap_b(pitch_um(name)), abs=1e-12)
+    # at 3 mm every pitch lies under the first step of the published table
+    for name in ("angiovue_3mm", "triton_3mm", "plex_3mm"):
+        assert overlap_b(pitch_um(name)) == 0.32
+    assert PRESETS["angiovue_3mm"].overlap_b == 0.32
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_the_noise_zones_are_those_of_the_superficial_and_of_the_deep_slab(name: str) -> None:
+    slabs = PRESETS[name].slabs
+    inner, outer = PRESETS[name].noise
+
+    assert (inner.top, inner.bottom) == (
+        slabs["superficial"].top,
+        slabs["superficial"].bottom,
+    )
+    assert (outer.top, outer.bottom) == (slabs["deep"].top, slabs["deep"].bottom)
+    assert inner.bottom == outer.top
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_the_slabs_of_a_preset(name: str) -> None:
+    slabs = PRESETS[name].slabs
+    with_retina = ["retina"] if name.startswith("plex") else []
+
+    assert list(slabs) == ["superficial", "deep", "all", *with_retina]
+    # the slab of both complexes is the two single slabs together
+    assert slabs["all"].top == slabs["superficial"].top == ("ILM", 0.0)
+    assert slabs["all"].bottom == slabs["deep"].bottom
+    assert slabs["superficial"].bottom == slabs["deep"].top
+    # only a slab that lies under another has projections to remove
+    removed = [slab for slab, rule in slabs.items() if rule.removal]
+    assert removed == ([] if name == "angiovue_6mm_hd" else ["deep"])
+    for rule in slabs.values():
+        assert rule.top[0] in SURFACE_NAMES and rule.bottom[0] in SURFACE_NAMES
+
+
+# ----------------------------------------------------------------------------
+# frozen, and what preset() refuses
+# ----------------------------------------------------------------------------
+@pytest.mark.parametrize("name", NAMES)
+def test_a_preset_and_its_records_are_frozen(name: str) -> None:
+    record = PRESETS[name]
+    before = copy.deepcopy(record)
+    parts = [record, *record.slabs.values(), *record.noise, record.motion, record.display]
+
+    for part in parts:
+        for field in dataclasses.fields(part):
+            with pytest.raises(dataclasses.FrozenInstanceError):
+                setattr(part, field.name, getattr(part, field.name))
+            with pytest.raises(dataclasses.FrozenInstanceError):
+                delattr(part, field.name)
+        with pytest.raises(dataclasses.FrozenInstanceError):
+            part.another = 1
+
+    assert record == before
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_the_slabs_of_a_preset_cannot_be_changed_in_place(name: str) -> None:
+    slabs = PRESETS[name].slabs
+    before = dict(slabs)
+    rule = an_intermediate_slab()
+
+    with pytest.raises(TypeError, match="slabs of a preset cannot be changed"):
+        slabs["intermediate"] = rule
+    with pytest.raises(TypeError, match=r"preset\(name, slabs="):
+        del slabs["deep"]
+    for change in (
+        lambda: slabs.update(intermediate=rule),
+        lambda: slabs.pop("deep"),
+        lambda: slabs.popitem(),
+        lambda: slabs.clear(),
+        lambda: slabs.setdefault("intermediate", rule),
+        lambda: slabs.__ior__({"intermediate": rule}),
+    ):
+        with pytest.raises(TypeError, match="cannot be changed"):
+            change()
+
+    assert dict(slabs) == before and list(slabs) == list(before)
+    # what is made of them is a dict of its own
+    assert type({**slabs, "intermediate": rule}) is dict
+    assert type(slabs | {"intermediate": rule}) is dict
+    assert type(dict(slabs)) is dict
+
+
+def test_preset_returns_the_named_preset_with_fields_replaced() -> None:
+    zeiss = preset("plex_3mm", export_pixels=1024)
+
+    assert zeiss.export_pixels == 1024
+    assert dataclasses.replace(zeiss, export_pixels=300) == PRESETS["plex_3mm"]
+    assert PRESETS["plex_3mm"].export_pixels == 300
+
+    for name in NAMES:
+        assert preset(name) == PRESETS[name]
+
+    several = preset("triton_3mm", speckle_cv=0.4, overlap_b=0.6, looks_max=16)
+    assert (several.speckle_cv, several.overlap_b, several.looks_max) == (0.4, 0.6, 16.0)
+    assert several.name == "triton_3mm"
+    assert preset(name="triton_3mm", speckle_cv=0.4, overlap_b=0.6, looks_max=16) == several
+
+    # a device of one's own gets its name in a second step
+    mine = dataclasses.replace(preset("angiovue_3mm", device="mine"), name="my_device")
+    assert (mine.name, mine.device, mine.a_scans) == ("my_device", "mine", 304)
+
+
+def test_a_preset_keeps_the_name_of_the_one_it_was_made_from() -> None:
+    """A second name among the fields to replace is refused. Taken, it would give the
+    preset of the second name without a word, under whatever the first was meant to
+    say."""
+    with pytest.raises(
+        ValueError, match="made of 'angiovue_3mm' keeps that name; got name = 'triton_3mm'"
+    ) as refusal:
+        preset("angiovue_3mm", name="triton_3mm")
+    assert "dataclasses.replace(made, name=...)" in str(refusal.value)
+    # also where the second name is the first, is no preset, or is nothing
+    for second in ("angiovue_3mm", "my_device", None):
+        with pytest.raises(ValueError, match="keeps that name"):
+            preset("angiovue_3mm", name=second, speckle_cv=0.4)
+    # the one name may be given by its word, and is then the preset that is changed
+    by_word = preset(name="triton_3mm", speckle_cv=0.4)
+    assert by_word == preset("triton_3mm", speckle_cv=0.4) and by_word.name == "triton_3mm"
+    assert by_word.display.white_percentile == 99.0 and by_word.speckle_cv == 0.4
+    assert preset(name="plex_6mm") == PRESETS["plex_6mm"]
+    with pytest.raises(ValueError, match="Unknown preset 'triton'"):
+        preset(name="triton")
+    assert PRESETS["angiovue_3mm"].name == "angiovue_3mm"
+
+
+def test_a_slab_rule_is_replaced_through_preset() -> None:
+    hd = PRESETS["angiovue_6mm_hd"]
+    with_removal = preset(
+        "angiovue_6mm_hd",
+        slabs={**hd.slabs, "deep": dataclasses.replace(hd.slabs["deep"], removal=True)},
+    )
+
+    assert with_removal.slabs["deep"].removal is True
+    assert hd.slabs["deep"].removal is False
+    assert with_removal.slabs["deep"] == PRESETS["angiovue_3mm"].slabs["deep"]
+    assert with_removal.slabs["superficial"] is hd.slabs["superficial"]
+
+    # the custom split of the deep complex of AngioVue, as two slabs more
+    split = preset(
+        "angiovue_3mm",
+        slabs={
+            **PRESETS["angiovue_3mm"].slabs,
+            "intermediate": an_intermediate_slab(),
+            "deep_plexus": SlabRule(("INL_OPL", 6.0), ("OPL_ONL", 9.0), True, 1.25),
+        },
+    )
+    assert list(split.slabs) == ["superficial", "deep", "all", "intermediate", "deep_plexus"]
+    assert list(PRESETS["angiovue_3mm"].slabs) == ["superficial", "deep", "all"]
+    with pytest.raises(TypeError, match="cannot be changed"):
+        split.slabs["another"] = an_intermediate_slab()
+
+
+def test_preset_takes_a_number_in_any_form_and_keeps_it_in_the_form_of_the_field() -> None:
+    plex = PRESETS["plex_3mm"]
+    changed = preset(
+        "plex_3mm",
+        a_scans=np.int64(256),
+        b_scans=256.0,
+        speckle_cv=np.float32(0.25),
+        looks_max=12,
+        display=dataclasses.replace(
+            plex.display, local_background=[np.float64(0.2), 72], white_percentile=99
+        ),
+        motion=dataclasses.replace(
+            plex.motion, strip_rate=np.array([0.1, 0.2]), hold_lines=[np.int32(2), 5.0]
+        ),
+    )
+
+    assert (changed.a_scans, changed.b_scans) == (256, 256)
+    assert type(changed.a_scans) is int and type(changed.b_scans) is int
+    assert changed.speckle_cv == pytest.approx(0.25) and type(changed.speckle_cv) is float
+    assert changed.looks_max == 12.0 and type(changed.looks_max) is float
+    assert changed.display.local_background == (0.2, 72.0)
+    assert [type(value) for value in changed.display.local_background] == [float, float]
+    assert changed.display.white_percentile == 99.0
+    assert type(changed.display.white_percentile) is float
+    assert changed.motion.strip_rate == (0.1, 0.2)
+    assert type(changed.motion.strip_rate) is tuple
+    assert changed.motion.hold_lines == (2, 5)
+    assert [type(value) for value in changed.motion.hold_lines] == [int, int]
+    assert holds_only_plain_values(changed)
+
+
+def test_an_a_scan_may_see_every_look() -> None:
+    without_limit = preset("angiovue_3mm", looks_max=math.inf)
+
+    assert without_limit.looks_max == math.inf
+    assert plateau_gain(without_limit) == math.inf
+
+
+@pytest.mark.parametrize(
+    "name", ["angiovue", "ANGIOVUE_3MM", "angiovue_6mm", "", None, 0, PRESETS["plex_3mm"]]
+)
+def test_preset_refuses_a_name_that_is_no_preset(name: Any) -> None:
+    """A text that is no name is quoted; what is no text is named by its kind and not
+    written out, so that a record given in the place of its name is answered in one
+    sentence and not with the 1,700 characters of the record."""
+    with pytest.raises(ValueError) as refusal:
+        preset(name)
+
+    said = str(refusal.value)
+    if isinstance(name, str):
+        assert said.startswith(f"Unknown preset {name!r}.")
+    else:
+        assert said.startswith("A preset is named by a text, one of the names of")
+        assert f"got a value of the type {type(name).__name__}." in said
+        assert "Unknown preset" not in said and "Preset(" not in said
+    assert said.endswith(f"presets.PRESETS has: {list(NAMES)}.")
+    assert len(said) < 260
+
+
+def test_preset_refuses_a_field_that_a_preset_does_not_have() -> None:
+    with pytest.raises(ValueError, match=r"Unknown fields of a preset: \['speckle'\]"):
+        preset("angiovue_3mm", speckle=0.4)
+    with pytest.raises(ValueError, match=r"\['beam_fwhm', 'white'\]") as refusal:
+        preset("angiovue_3mm", white=1.2, beam_fwhm=9.0, speckle_cv=0.4)
+
+    # the message says what a preset does have
+    for field in dataclasses.fields(Preset):
+        assert repr(field.name) in str(refusal.value)
+    assert PRESETS["angiovue_3mm"].speckle_cv == 0.45
+
+
+ANOTHER_KIND = [
+    # text, a truth value, nothing or a list where a number stands
+    ({"speckle_cv": "0.4"}, "'speckle_cv' of a Preset takes a finite number; got '0.4'"),
+    ({"speckle_cv": True}, "'speckle_cv' of a Preset takes a finite number; got True"),
+    ({"speckle_cv": None}, "'speckle_cv' of a Preset takes a finite number; got None"),
+    ({"smooth_px": [0.5]}, "'smooth_px' of a Preset takes a finite number"),
+    ({"field_mm": np.array([3.0])}, "'field_mm' of a Preset takes a finite number"),
+    # a number that is none, or not finite
+    ({"tail_weight": math.nan}, "'tail_weight' of a Preset takes a finite number; got nan"),
+    ({"smooth_px": math.inf}, "'smooth_px' of a Preset takes a finite number; got inf"),
+    ({"looks_max": math.nan}, "'looks_max' of a Preset takes a number; got nan"),
+    ({"looks_max": "8"}, "'looks_max' of a Preset takes a number; got '8'"),
+    # a fraction, text or a truth value where the instrument counts
+    ({"a_scans": 304.5}, "'a_scans' of a Preset takes a whole number; got 304.5"),
+    ({"volumes": "2"}, "'volumes' of a Preset takes a whole number; got '2'"),
+    ({"repeats": False}, "'repeats' of a Preset takes a whole number; got False"),
+    ({"export_pixels": math.inf}, "'export_pixels' of a Preset takes a whole number"),
+    # a number or nothing where a name stands
+    ({"device": 3}, "'device' of a Preset takes text; got 3"),
+    ({"device": None}, "'device' of a Preset takes text; got None"),
+    # something else where a record stands
+    ({"display": {"white": 1.2}}, "'display' of a Preset takes a Display; got"),
+    ({"display": 1.2}, "'display' of a Preset takes a Display; got 1.2"),
+    ({"motion": PRESETS["plex_3mm"].display}, "'motion' of a Preset takes a Motion"),
+    ({"slabs": None}, "'slabs' of a Preset takes a dict with the SlabRule of every slab"),
+    ({"slabs": {}}, "'slabs' of a Preset takes a dict .* one slab or more"),
+    ({"slabs": [an_intermediate_slab()]}, "'slabs' of a Preset takes a dict"),
+    ({"slabs": {"deep": ("ILM", "RPE")}}, "slab 'deep' of field 'slabs' .* takes a SlabRule"),
+    ({"slabs": {"deep": {"removal": True}}}, "slab 'deep' of field 'slabs'"),
+    (
+        {"slabs": {"a slab": an_intermediate_slab()}},
+        "name of a slab is a word .* got 'a slab'",
+    ),
+    ({"slabs": {"../deep": an_intermediate_slab()}}, "name of a slab is a word"),
+    ({"slabs": {7: an_intermediate_slab()}}, "name of a slab is a word .* got 7"),
+    (
+        {"noise": (PRESETS["plex_3mm"].noise[0], "normal")},
+        "'noise' of a Preset takes a Noise",
+    ),
+]
+
+
+@pytest.mark.parametrize("changes, message", ANOTHER_KIND)
+def test_preset_refuses_a_value_of_another_kind(
+    changes: Dict[str, Any], message: str
+) -> None:
+    before = copy.deepcopy(PRESETS["plex_3mm"])
+
+    with pytest.raises(ValueError, match=message):
+        preset("plex_3mm", **changes)
+
+    assert PRESETS["plex_3mm"] == before
+
+
+ANOTHER_LENGTH = [
+    (
+        {"noise": PRESETS["plex_3mm"].noise[:1]},
+        "'noise' of a Preset takes 2 values, the Noise",
+    ),
+    ({"noise": PRESETS["plex_3mm"].noise * 2}, "'noise' of a Preset takes 2 values"),
+    ({"noise": PRESETS["plex_3mm"].noise[0]}, "'noise' of a Preset takes 2 values"),
+]
+
+
+@pytest.mark.parametrize("changes, message", ANOTHER_LENGTH)
+def test_preset_refuses_a_pair_of_another_length(
+    changes: Dict[str, Any], message: str
+) -> None:
+    with pytest.raises(ValueError, match=message):
+        preset("plex_3mm", **changes)
+
+
+RECORDS_OF_ANOTHER_KIND = [
+    (SlabRule, {"top": "ILM"}, "'top' of a SlabRule takes 2 values, the name of a surface"),
+    (SlabRule, {"top": ("ILM",)}, "'top' of a SlabRule takes 2 values"),
+    (SlabRule, {"top": ("ILM", 0.0, 0.0)}, "'top' of a SlabRule takes 2 values"),
+    (SlabRule, {"bottom": (9.0, "OPL_ONL")}, "'bottom' of a SlabRule takes text; got 9.0"),
+    (SlabRule, {"bottom": ("OPL_ONL", "9")}, "'bottom' of a SlabRule takes a finite number"),
+    (SlabRule, {"bottom": ("OPL", 9.0)}, "'bottom' of a SlabRule begins with the name of a"),
+    (SlabRule, {"top": ("ipl_inl", -9.0)}, "name of a surface; got 'ipl_inl'"),
+    (SlabRule, {"removal": 1}, "'removal' of a SlabRule takes True or False; got 1"),
+    (SlabRule, {"removal": "yes"}, "'removal' of a SlabRule takes True or False"),
+    (SlabRule, {"gain": "1.25"}, "'gain' of a SlabRule takes a finite number"),
+    (Noise, {"family": "gamma"}, "'family' of a Noise takes one of .* got 'gamma'"),
+    (Noise, {"family": 2}, "'family' of a Noise takes text; got 2"),
+    (Noise, {"scale": None}, "'scale' of a Noise takes a finite number; got None"),
+    (Noise, {"top": ("PIT", 0.0)}, "'top' of a Noise begins with the name of a surface"),
+    (Motion, {"strip_rate": 0.2}, "'strip_rate' of a Motion takes 2 values, two numbers"),
+    (Motion, {"strip_rate": (0.2,)}, "'strip_rate' of a Motion takes 2 values"),
+    (Motion, {"strip_rate": (0.2, "0.3")}, "'strip_rate' of a Motion takes a finite number"),
+    (Motion, {"strip_rate": np.array(0.2)}, "'strip_rate' of a Motion takes 2 values"),
+    (
+        Motion,
+        {"hold_lines": (2, 11, 3)},
+        "'hold_lines' of a Motion takes 2 values, two whole",
+    ),
+    (Motion, {"hold_lines": (2.5, 11)}, "'hold_lines' of a Motion takes a whole number"),
+    (Motion, {"blink_lines": "3 to 12"}, "'blink_lines' of a Motion takes 2 values"),
+    (Motion, {"bright_strength": {0.3, 0.9}}, "'bright_strength' of a Motion takes 2 values"),
+    (Motion, {"dark_gain": {0.6: 0.9}}, "'dark_gain' of a Motion takes 2 values"),
+    (Display, {"white_percentile": "99"}, "'white_percentile' of a Display takes a finite"),
+    (Display, {"white_grey": None}, "'white_grey' of a Display takes a whole number"),
+    (Display, {"jpeg_quality": 75.5}, "'jpeg_quality' of a Display takes a whole number"),
+    (Display, {"levels": 84.2}, "'levels' of a Display takes a whole number; got 84.2"),
+    (Display, {"local_background": (0.35, 60, 1)}, "'local_background' of a Display takes 2"),
+    (Display, {"local_background": 0.35}, "'local_background' of a Display takes 2 values"),
+]
+
+
+@pytest.mark.parametrize("record_type, changes, message", RECORDS_OF_ANOTHER_KIND)
+def test_no_record_is_made_with_a_value_of_another_kind_or_a_pair_of_another_length(
+    record_type: type, changes: Dict[str, Any], message: str
+) -> None:
+    reference = PRESETS["triton_3mm"]
+    whole = {
+        SlabRule: reference.slabs["deep"],
+        Noise: reference.noise[0],
+        Motion: reference.motion,
+        Display: reference.display,
+    }[record_type]
+
+    with pytest.raises(ValueError, match=message):
+        dataclasses.replace(whole, **changes)
+    with pytest.raises(ValueError, match=message):
+        record_type(**{**dataclasses.asdict(whole), **changes})
+
+
+# ----------------------------------------------------------------------------
+# the forms of a preset
+# ----------------------------------------------------------------------------
+def test_every_preset_holds_the_forms_with_which_its_numbers_were_set() -> None:
+    """Where two rules of the instrument are open, a preset says which it holds. Every
+    number of every preset was set with the log-normal law of a look, with one look
+    more than the height of a lumen gives, with speckle that is independent from cell
+    to cell, with one weight of the tail and with one scale of the noise: no preset
+    holds another form, and with these every picture is the picture that it was."""
+    assert LOOK_LAWS == ("lognormal", "weibull")
+    assert LOOKS_RULES == ("plus_one", "at_least_one")
+    for name in NAMES:
+        record = PRESETS[name]
+        assert record.look_law == LOOK_LAWS[0] and record.looks_rule == LOOKS_RULES[0]
+        assert record.speckle_depth_um == 0.0 and record.tail_by_calibre_um == 0.0
+        assert [zone.scale_per_um for zone in record.noise] == [0.0, 0.0]
+        # one pair of two repeats; all six pairs of four repeats, taken as three
+        assert record.speckle_pairs == {2: 1, 4: 3}[record.repeats]
+    # a preset has 32 fields, none with a default; of the records the growth of a noise
+    # scale alone need not be given, and is then none
+    assert len(dataclasses.fields(Preset)) == 32
+    with_default = [
+        f"{record_type.__name__}.{field.name}"
+        for record_type in (Preset, *RECORDS)
+        for field in dataclasses.fields(record_type)
+        if field.default is not dataclasses.MISSING
+    ]
+    assert with_default == ["Noise.scale_per_um"]
+    assert dataclasses.fields(Noise)[-1].name == "scale_per_um"
+    whole = dataclasses.asdict(PRESETS["triton_3mm"].noise[0])
+    del whole["scale_per_um"]
+    assert Noise(**whole) == PRESETS["triton_3mm"].noise[0]
+
+
+def test_a_preset_may_be_given_another_form() -> None:
+    """``preset`` takes a form as it takes any field, without a word: the numbers of the
+    preset stay those that were set with the form it had."""
+    triton = PRESETS["triton_3mm"]
+    grows = dataclasses.replace(triton.noise[0], scale_per_um=0.008)
+    other = preset(
+        "triton_3mm",
+        look_law="weibull",
+        speckle_pairs=np.int64(2),
+        looks_rule="at_least_one",
+        tail_by_calibre_um=37.5,
+        scatter_inset_um=0,
+        noise=(grows, triton.noise[1]),
+    )
+
+    assert (other.look_law, other.speckle_pairs, other.looks_rule) == (
+        "weibull",
+        2,
+        "at_least_one",
+    )
+    assert type(other.speckle_pairs) is int and other.tail_by_calibre_um == 37.5
+    assert other.noise[0].scale_per_um == 0.008 and other.noise[1].scale_per_um == 0.0
+    assert (other.speckle_cv, other.overlap_b, other.looks_max) == (0.30, 0.50, 8.0)
+    assert holds_only_plain_values(other) and other != triton
+    for pairs in (1, 2, 3):
+        assert preset("plex_6mm", speckle_pairs=pairs).speckle_pairs == pairs
+
+
+NOT_A_FORM = [
+    # a word that is none of the list, and what is no word
+    (
+        {"look_law": "gamma"},
+        r"'look_law' of a Preset takes one of \['lognormal', 'weibull'\]; got 'gamma'",
+    ),
+    ({"look_law": "Weibull"}, "'look_law' of a Preset takes one of .* got 'Weibull'"),
+    ({"look_law": 2}, "'look_law' of a Preset takes text; got 2"),
+    (
+        {"looks_rule": "at_least_two"},
+        r"'looks_rule' of a Preset takes one of \['plus_one', 'at_least_one'\]; got",
+    ),
+    ({"looks_rule": None}, "'looks_rule' of a Preset takes text; got None"),
+    # pairs of a look other than 1, 2 or 3
+    ({"speckle_pairs": 0}, "'speckle_pairs' of a Preset takes 1, 2 or 3.* got 0"),
+    ({"speckle_pairs": 4}, "'speckle_pairs' of a Preset takes 1, 2 or 3.* got 4"),
+    ({"speckle_pairs": -1}, "'speckle_pairs' of a Preset takes 1, 2 or 3"),
+    ({"speckle_pairs": 1.5}, "'speckle_pairs' of a Preset takes a whole number; got 1.5"),
+    ({"speckle_pairs": True}, "'speckle_pairs' of a Preset takes a whole number"),
+    # a number below 0 where 0 says that a rule is off, or that nothing is taken away
+    (
+        {"tail_by_calibre_um": -37.5},
+        "'tail_by_calibre_um' of a Preset takes a number of 0 or more; got -37.5",
+    ),
+    ({"tail_by_calibre_um": math.inf}, "'tail_by_calibre_um' of a Preset takes a finite"),
+    (
+        {"scatter_inset_um": -1.0},
+        "'scatter_inset_um' of a Preset takes a number of 0 or more; got -1.0",
+    ),
+    ({"scatter_inset_um": -1e6}, "'scatter_inset_um' of a Preset takes a number of 0 or"),
+    ({"scatter_inset_um": -1e-12}, "'scatter_inset_um' of a Preset takes a number of 0 or"),
+]
+
+
+@pytest.mark.parametrize("changes, message", NOT_A_FORM)
+def test_preset_refuses_a_form_that_is_not_one_of_its_words_and_a_number_below_0(
+    changes: Dict[str, Any], message: str
+) -> None:
+    before = copy.deepcopy(PRESETS["triton_6mm"])
+
+    with pytest.raises(ValueError, match=message):
+        preset("triton_6mm", **changes)
+    with pytest.raises(ValueError, match=message):
+        dataclasses.replace(PRESETS["triton_6mm"], **changes)
+
+    assert PRESETS["triton_6mm"] == before
+
+
+def test_the_scale_of_a_noise_zone_does_not_shrink_with_the_tissue() -> None:
+    zone = PRESETS["angiovue_3mm"].noise[1]
+
+    for growth in (-0.016, -1e-9):
+        with pytest.raises(
+            ValueError, match="'scale_per_um' of a Noise takes a number of 0 or more"
+        ):
+            dataclasses.replace(zone, scale_per_um=growth)
+    with pytest.raises(ValueError, match="'scale_per_um' of a Noise takes a finite number"):
+        dataclasses.replace(zone, scale_per_um="0.016")
+    assert dataclasses.replace(zone, scale_per_um=0.016).scale_per_um == 0.016
+
+
+def test_a_preset_made_without_preset_is_held_to_the_same() -> None:
+    reference = PRESETS["angiovue_3mm"]
+
+    with pytest.raises(ValueError, match="'speckle_cv' of a Preset takes a finite number"):
+        dataclasses.replace(reference, speckle_cv="0.4")
+    with pytest.raises(ValueError, match="'name' of a Preset takes text; got 3"):
+        dataclasses.replace(reference, name=3)
+    made = dataclasses.replace(reference, slabs={"only": an_intermediate_slab()}, a_scans=8.0)
+
+    assert type(made.a_scans) is int
+    with pytest.raises(TypeError, match="cannot be changed"):
+        made.slabs["another"] = an_intermediate_slab()
+
+
+# ----------------------------------------------------------------------------
+# the evidence
+# ----------------------------------------------------------------------------
+def test_every_number_of_every_preset_has_its_evidence_and_no_other_has() -> None:
+    assert list(EVIDENCE) == NAMES
+    for name in NAMES:
+        assert sorted(EVIDENCE[name]) == sorted(numbers_of(PRESETS[name])), name
+        # every field of the preset, by itself or through its records
+        for field in dataclasses.fields(Preset):
+            places = [place for place in EVIDENCE[name] if place.split(".")[0] == field.name]
+            assert places, (name, field.name)
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_an_entry_begins_with_the_kind_of_its_number(name: str) -> None:
+    for place, entry in EVIDENCE[name].items():
+        assert isinstance(entry, str)
+        assert re.match(r"[PDFEA]: \S", entry), (place, entry)
+        assert entry == entry.strip() and "  " not in entry and "{" not in entry, place
+        assert entry.endswith("."), (place, entry)
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_a_fitted_number_and_a_start_value_name_their_data_and_their_statistic(
+    name: str,
+) -> None:
+    for place, entry in EVIDENCE[name].items():
+        if entry[0] not in "FE":
+            continue
+        assert "Data: " in entry or "Experiment: " in entry, (place, entry)
+        assert "Statistic: " in entry, (place, entry)
+        if "Data: " in entry:
+            data = entry.split("Data: ")[1].split("Statistic: ")[0]
+            assert re.search(f"ROSE-1|Edmond|AROMA|{SET_OF_THE_TRITONS}", data), (place, data)
+        # the statistic is said, not only announced
+        assert len(entry.split("Statistic: ")[1]) > 20, (place, entry)
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_an_entry_that_names_rose_holds_its_citation_and_the_part_of_the_set(
+    name: str,
+) -> None:
+    for place, entry in EVIDENCE[name].items():
+        if "ROSE" not in entry:
+            continue
+        assert f"ROSE-1 (Ma et al. 2021, {ROSE_DOI})" in entry, (place, entry)
+        assert entry.count("ROSE") == entry.count(ROSE_DOI), (place, entry)
+        for mention in entry.split(f"{ROSE_DOI})")[1:]:
+            assert mention.startswith(
+                (", all 39 scans", ", training folder, 30 scans")
+            ), place
+        # what was measured on all scans, nine of which are a test part, is not final
+        if "all 39 scans" in entry:
+            assert "of which 9 are its test folder" in entry, (place, entry)
+            assert "start value until it is measured again on the 30 scans" in entry, place
+
+
+def test_the_numbers_that_rest_on_all_scans_of_rose_are_known() -> None:
+    """``rests_on_all_scans`` gives them, for whoever hands pictures of a preset on: by
+    the words of the evidence, in the order of the preset."""
+    on_all_scans = {name: sorted(rests_on_all_scans(name)) for name in NAMES}
+    for name in NAMES:
+        by_the_words = [
+            place for place, entry in EVIDENCE[name].items() if "all 39 scans" in entry
+        ]
+        assert rests_on_all_scans(name) == tuple(by_the_words), name
+    assert [len(places) for places in on_all_scans.values()] == [23, 4, 1, 1, 0, 0]
+    for no_preset in ("angiovue", "optovue_rtvue_xr", "", None, PRESETS["plex_3mm"]):
+        with pytest.raises(ValueError, match="PRESETS has") as refusal:
+            rests_on_all_scans(no_preset)  # type: ignore[arg-type]
+        with pytest.raises(ValueError) as of_preset:
+            preset(no_preset)  # type: ignore[arg-type]
+        assert str(refusal.value) == str(of_preset.value)
+        assert all(known in str(refusal.value) for known in NAMES)
+    # the seven numbers of each zone; the bounds of a zone are those of a slab
+    of_the_zones = [
+        f"noise.{zone}.{number}"
+        for zone in (0, 1)
+        for number in (
+            "family",
+            "scale",
+            "offset",
+            "cells_min",
+            "cells_per_um",
+            "corr_fast_px",
+            "corr_slow_px",
+        )
+    ]
+
+    assert on_all_scans["angiovue_3mm"] == sorted(
+        [
+            "smooth_px",
+            "speckle_cv",
+            "speckle_corr",
+            "removal_residue",
+            "slabs.deep.gain",
+            "slabs.all.gain",
+            "display.white",
+            "display.levels",
+            "display_gain_sd",
+            *of_the_zones,
+        ]
+    )
+    # what another preset carries from it
+    assert on_all_scans["angiovue_6mm_hd"] == sorted(
+        ["removal_residue", "slabs.deep.gain", "slabs.all.gain", "display_gain_sd"]
+    )
+    assert on_all_scans["triton_3mm"] == on_all_scans["triton_6mm"] == ["slabs.all.gain"]
+    assert on_all_scans["plex_3mm"] == on_all_scans["plex_6mm"] == []
+    for name in NAMES[1:]:
+        for place in on_all_scans[name]:
+            assert "carried from angiovue_3mm" in EVIDENCE[name][place], (name, place)
+
+
+def test_the_reference_speed_of_the_flow_response_is_assumed_on_every_preset() -> None:
+    for name in NAMES:
+        assert EVIDENCE[name]["flow_v_ref"].startswith("A: "), name
+
+
+def test_the_kinds_of_the_numbers() -> None:
+    kinds = {
+        place: "".join(EVIDENCE[name][place][0] for name in NAMES)
+        for place in numbers_of(PRESETS["angiovue_3mm"])
+    }
+
+    assert kinds["flow_alpha_per_ms"] == "PPPPPP"
+    assert kinds["interscan_ms"] == "PPDDDD"
+    assert kinds["repeats"] == "PPPPPA"
+    assert kinds["beam_fwhm_um"] == "PPAAAA"
+    assert kinds["overlap_b"] == "PDEDED"
+    assert kinds["scan_duty"] == kinds["scatter_inset_um"] == "AAAAAA"
+    assert kinds["speckle_cv"] == kinds["looks_max"] == kinds["speckle_depth_um"] == "EEEEEE"
+    assert kinds["speckle_corr"] == kinds["smooth_px"] == "FFFFFF"
+    assert kinds["tail_weight"] == kinds["removal_residue"] == "FFFFFF"
+    # the forms: assumed, but for the pairs of a look, which follow from two repeats
+    assert kinds["look_law"] == kinds["looks_rule"] == kinds["tail_by_calibre_um"] == "AAAAAA"
+    assert kinds["speckle_pairs"] == "DDAAAD"
+    assert kinds["noise.0.scale_per_um"] == kinds["noise.1.scale_per_um"] == "AAAAAA"
+    assert kinds["slabs.deep.gain"] == "EEEEEE"
+    assert kinds["slabs.all.gain"] == "EEEEAA"
+    for number in ("family", "scale", "offset", "cells_min", "corr_fast_px", "corr_slow_px"):
+        assert kinds[f"noise.0.{number}"] == kinds[f"noise.1.{number}"] == "FFFFFF"
+    assert kinds["noise.0.cells_per_um"] == kinds["noise.1.cells_per_um"] == "DDDDDD"
+    assert kinds["motion.event_rate"] == "EEEEEE"
+    assert kinds["motion.strip_rate"] == "EEAAAA"
+    assert kinds["motion.bright_share"] == kinds["motion.dark_share"] == "EEEEEE"
+    assert kinds["motion.bright_strength"] == "AAFFAA"
+    assert kinds["motion.hold_lines"] == kinds["motion.blink_lines"] == "AAAAAA"
+    assert kinds["motion.raise_share"] == kinds["motion.raise_mean"] == "AAFFAA"
+    assert kinds["display.white"] == "EFAAEF"
+    assert kinds["display.white_percentile"] == "AAEEAA"
+    assert kinds["display.white_grey"] == "AAFFAA"
+    assert kinds["display.gamma"] == "AAAAAA"
+    assert kinds["display.levels"] == "FFAAAA"
+    assert kinds["display.jpeg_quality"] == "AAFFAA"
+    assert kinds["display.local_background"] == "AAAAEE"
+    assert kinds["display.row_offset_removal"] == "AAAAFF"
+    assert kinds["display_gain_sd"] == "FFDDFF"
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_a_number_that_a_fit_is_to_set_is_marked_as_a_start_value(name: str) -> None:
+    for place, entry in EVIDENCE[name].items():
+        # a start value from an experiment says so in its first words
+        assert entry.startswith("E: start value") == (entry[0] == "E"), (place, entry)
+    for place in TO_BE_FITTED:
+        if name in NOT_FITTED.get(place, ()):
+            assert "start value" not in EVIDENCE[name][place], (place, EVIDENCE[name][place])
+        else:
+            assert "start value" in EVIDENCE[name][place], (place, EVIDENCE[name][place])
+
+
+def test_a_number_that_is_carried_from_another_preset_is_the_number_of_that_preset() -> None:
+    carried = 0
+    for name in NAMES:
+        held = numbers_of(PRESETS[name])
+        for place, entry in EVIDENCE[name].items():
+            source = re.search(r"[Cc]arried from (\w+)", entry) or re.search(
+                r"[Hh]olds the values? of (\w+)", entry
+            )
+            if source and source.group(1) in NAMES:
+                assert source.group(1) != name, (name, place)
+                assert held[place] == numbers_of(PRESETS[source.group(1)])[place], (
+                    name,
+                    place,
+                )
+                carried += 1
+
+    assert carried >= 20
+
+
+# ----------------------------------------------------------------------------
+# the evidence of the forms, and what a preset must not be taken to claim
+# ----------------------------------------------------------------------------
+THE_FORMS = (
+    "look_law",
+    "speckle_pairs",
+    "looks_rule",
+    "tail_by_calibre_um",
+    "noise.0.scale_per_um",
+    "noise.1.scale_per_um",
+)
+RAW_VOLUME_DOI = "doi:10.6084/m9.figshare.30334420.v1"
+# The numbers that the description of the instrument names as start values of
+# experiments, by preset.
+NAMED_AS_START_VALUES = {
+    "angiovue_3mm": ("speckle_cv", "looks_max"),
+    "triton_3mm": (
+        "speckle_cv",
+        "overlap_b",
+        "motion.event_rate",
+        "motion.bright_share",
+        "motion.dark_share",
+    ),
+    "plex_3mm": ("speckle_cv", "overlap_b", "display.local_background"),
+}
+# What an entry may say with the word "fitted" without naming a fit of numbers that was
+# made: a fit that is yet to be made, and the surface that a device fits to a layer.
+NO_FIT_THAT_WAS_MADE = ("to be fitted", "not fitted", "surface fitted to")
+
+
+def names_a_fit(entry: str, of_a_number: bool = False) -> bool:
+    """Whether an entry names a fit of numbers on pictures, made or expected; with
+    ``of_a_number``, whether it says that a number was fitted."""
+    text = entry.lower()
+    for phrase in NO_FIT_THAT_WAS_MADE:
+        text = text.replace(phrase, "")
+    return bool(re.search(r"\bfitted\b" if of_a_number else r"\bfit(s|ted)?\b", text))
+
+
+def test_every_form_of_every_preset_has_its_evidence() -> None:
+    """Six places more for every preset, each of the kind that its number is: none of
+    them fitted and none read on the raw volume, since every preset holds the form with
+    which its numbers were set."""
+    for name in NAMES:
+        entries = EVIDENCE[name]
+        assert set(THE_FORMS) <= set(entries)
+        assert len(entries) == (84 if name.startswith("plex") else 80)
+        # the kind of a number that is read on a raw volume stands before no entry
+        assert not [place for place, entry in entries.items() if entry.startswith("R")]
+
+        law = entries["look_law"]
+        assert law.startswith("A: lognormal") and "Weibull" in law
+        # the raw volume with its citation, and no number of it: beside the citation
+        # the entry holds no digit
+        assert RAW_VOLUME_DOI in law and "Jie et al." in law
+        without_citation = re.sub(r"\(Jie et al\.[^)]*\)", "", law)
+        assert without_citation != law and not re.search(r"\d", without_citation)
+        # no other entry names that volume
+        assert [
+            place
+            for place, entry in entries.items()
+            if "figshare" in entry or "raw OCT volume" in entry
+        ] == ["look_law"]
+
+        pairs = entries["speckle_pairs"]
+        assert pairs.endswith("Not read under the law lognormal.")
+        assert pairs.startswith("D: 1: " if PRESETS[name].repeats == 2 else "A: 3: ")
+        assert entries["looks_rule"].startswith("A: plus_one: ")
+        assert "is open" in entries["looks_rule"]
+        for place in THE_FORMS[3:]:
+            assert entries[place].startswith("A: 0: off. "), (name, place)
+        assert "no law of the instrument" in entries["noise.0.scale_per_um"]
+        assert entries["noise.1.scale_per_um"] == entries["noise.0.scale_per_um"]
+
+
+def test_no_start_value_of_an_experiment_is_said_to_be_fitted() -> None:
+    """A start value from an experiment may say that it is to be fitted, which is what
+    it is for, and never that it was."""
+    start_values = 0
+    for name in NAMES:
+        for place, entry in EVIDENCE[name].items():
+            if entry.startswith("E: "):
+                assert not names_a_fit(entry, of_a_number=True), (name, place, entry)
+                start_values += 1
+    assert start_values > 50
+    for name, places in NAMED_AS_START_VALUES.items():
+        for place in places:
+            assert EVIDENCE[name][place].startswith("E: start value"), (name, place)
+    # the reading finds the claim where there is one
+    assert names_a_fit("F: Data: a set. Fitted in an earlier form.", of_a_number=True)
+    assert names_a_fit("F: with the fitted mean of 0.03.", of_a_number=True)
+    assert not names_a_fit("E: start value. To be fitted on ridges.", of_a_number=True)
+    assert not names_a_fit("A: 1; not fitted and not rendered.")
+    assert not names_a_fit("P: above the surface fitted to the pigment epithelium.")
+    assert names_a_fit("E: start value: none. A fit is expected to end above 0.")
+
+
+@pytest.mark.parametrize("name", ["plex_3mm", "plex_6mm"])
+def test_no_number_of_a_plex_elite_preset_is_given_as_supported_by_a_fit(name: str) -> None:
+    """The two presets hold numbers that were fitted on real pictures in an earlier
+    form of the chain. None of them is given as a number that a fit supports: wherever
+    an entry names a fit, the number is a start value, and a fit that was made is the
+    one of that earlier form."""
+    with_a_fit = {
+        place: entry for place, entry in EVIDENCE[name].items() if names_a_fit(entry)
+    }
+
+    assert len(with_a_fit) >= 15
+    for place, entry in with_a_fit.items():
+        assert "start value" in entry, (place, entry)
+        if names_a_fit(entry, of_a_number=True):
+            assert "earlier form of the chain" in entry, (place, entry)
+    # and a number that is of the kind F without being a start value was read off the
+    # pictures, not fitted
+    read = [
+        place
+        for place, entry in EVIDENCE[name].items()
+        if entry.startswith("F: ") and "start value" not in entry
+    ]
+    assert read == ["display_gain_sd"] and "display_gain_sd" not in with_a_fit
+
+
+def test_what_a_preset_must_not_be_taken_to_claim() -> None:
+    """Sixteen lines, each with the presets that it holds for: what the trials of the
+    forms on real pictures allow to be said of a preset, and four things that follow
+    from how the presets were made. Two of what the trials allow stand in two wordings,
+    which between them hold for every preset: with the statistics of the real pictures
+    for the presets that carry a notice, as the module of those presets has them, and
+    without a number for the others. Whatever hands pictures of a preset on prints the
+    lines of that preset."""
+    assert len(NOT_CLAIMED) == 16
+    for line, holds_for in NOT_CLAIMED:
+        assert isinstance(line, str) and line.startswith(("that ", "any "))
+        assert line.endswith(".") and line == line.strip() and "  " not in line
+        assert type(holds_for) is tuple and holds_for
+        assert set(holds_for) <= set(NAMES) and len(set(holds_for)) == len(holds_for)
+        # a number of a real data set stands with the citation of the set
+        if "ROSE" in line:
+            assert f"ROSE-1 (Ma et al. 2021, {ROSE_DOI})" in line
+            assert "training folder, 30 scans" in line or "all 39 scans" in line
+        if SET_OF_THE_TRITONS in line:
+            assert RECORD_OF_THE_TRITON_SET in line and TERMS_OF_THE_TRITON_SET in line
+        if "raw OCT volume" in line:
+            assert RAW_VOLUME_DOI in line
+    lines = [line for line, _ in NOT_CLAIMED]
+    assert len(set(lines)) == 16
+
+    def of(words: str) -> tuple[str, ...]:
+        (found,) = [holds_for for line, holds_for in NOT_CLAIMED if words in line]
+        return found
+
+    everyone, angiovue, triton, plex = (
+        tuple(NAMES),
+        tuple(NAMES[:2]),
+        tuple(NAMES[2:4]),
+        tuple(NAMES[4:]),
+    )
+    assert [holds_for for _, holds_for in NOT_CLAIMED].count(everyone) == 8
+    under_the_notice = tuple(NONCOMMERCIAL)
+    the_others = tuple(name for name in NAMES if name not in NONCOMMERCIAL)
+    assert under_the_notice == ("angiovue_3mm", "triton_3mm", "triton_6mm")
+    for words in ("the continuity of a real capillary bed", "'as beaded as real' is one"):
+        (without, first), (with_statistics, second) = [
+            (line, holds_for) for line, holds_for in NOT_CLAIMED if words in line
+        ]
+        assert (first, second) == (the_others, under_the_notice)
+        # the one names the set of the real pictures and gives their statistics, the
+        # other names no set and holds no number
+        assert SET_OF_THE_TRITONS in with_statistics and re.search(r"\d", with_statistics)
+        assert SET_OF_THE_TRITONS not in without and not re.search(r"\d", without)
+        assert "real" in without and "Triton" in without
+    assert [line for line in lines if SET_OF_THE_TRITONS in line] == [
+        line for line, holds_for in NOT_CLAIMED if holds_for == under_the_notice
+    ]
+    assert of("pictures chose its count of looks") == everyone
+    assert of("its law of a look is what its device does") == everyone
+    assert of("that it is fitted") == everyone
+    assert of("scale_per_um is physics") == everyone
+    assert of("grain of wide vessels is known to 0.02") == angiovue
+    assert of("slabs are the published ones") == triton
+    assert of("any number as supported by a fit on real pictures") == plex
+    # the test folder of ROSE-1 is not unseen for the presets that hold a number of all
+    # its scans, and for no other
+    assert of("test folder of ROSE-1") == (*angiovue, *triton)
+    assert set(of("test folder of ROSE-1")) == {
+        name for name in NAMES if rests_on_all_scans(name)
+    }
+    by_preset = {
+        name: sum(name in holds_for for _, holds_for in NOT_CLAIMED) for name in NAMES
+    }
+    assert by_preset == {
+        "angiovue_3mm": 12,
+        "angiovue_6mm_hd": 12,
+        "triton_3mm": 12,
+        "triton_6mm": 12,
+        "plex_3mm": 11,
+        "plex_6mm": 11,
+    }
+    # the line on the law says what the presets hold, and the line on the fits what the
+    # evidence says
+    assert {record.look_law for record in PRESETS.values()} == {"lognormal"}
+    (of_the_law,) = [line for line in lines if "its law of a look" in line]
+    assert "log-normal law" in of_the_law and "Weibull law" in of_the_law
+
+
+def test_the_digest_of_a_preset_is_one_text_for_all_its_fields() -> None:
+    digests = {name: digest(PRESETS[name]) for name in NAMES}
+
+    assert all(re.fullmatch(r"[0-9a-f]{64}", text) for text in digests.values())
+    assert len(set(digests.values())) == len(NAMES)
+    # the rule a second time: SHA-256 of the fields as JSON with sorted keys
+    for name in NAMES:
+        fields = json.dumps(dataclasses.asdict(PRESETS[name]), sort_keys=True)
+        assert digests[name] == hashlib.sha256(fields.encode("utf-8")).hexdigest()
+    # the same fields give the same text: of a preset that is made again, of a copy, of
+    # a number given in another form, and in a fresh process
+    reference = PRESETS["triton_3mm"]
+    for same in (
+        preset("triton_3mm"),
+        copy.deepcopy(reference),
+        preset("triton_3mm", looks_max=8, speckle_pairs=np.int64(3), a_scans=320.0),
+    ):
+        assert digest(same) == digests["triton_3mm"]
+    script = "\n".join(
+        [
+            "import json",
+            f"from {INSTRUMENT}.presets import PRESETS, digest",
+            "print(json.dumps({name: digest(record) for name, record in PRESETS.items()}))",
+        ]
+    )
+    printed = subprocess.run(
+        [sys.executable, "-c", script],
+        check=True,
+        capture_output=True,
+        text=True,
+        env=os.environ,
+    ).stdout
+    assert json.loads(printed) == digests
+
+    # another text when one field is another: a number, each of the forms, a number of
+    # a record, a slab, the name
+    slabs = {
+        **reference.slabs,
+        "deep": dataclasses.replace(reference.slabs["deep"], gain=1.3),
+    }
+    grows = dataclasses.replace(reference.noise[1], scale_per_um=0.008)
+    others = [
+        preset("triton_3mm", speckle_cv=0.31),
+        preset("triton_3mm", look_law="weibull"),
+        preset("triton_3mm", speckle_pairs=2),
+        preset("triton_3mm", looks_rule="at_least_one"),
+        preset("triton_3mm", looks_max=math.inf),
+        preset("triton_3mm", speckle_depth_um=11.0),
+        preset("triton_3mm", tail_by_calibre_um=37.5),
+        preset("triton_3mm", noise=(reference.noise[0], grows)),
+        preset("triton_3mm", display=dataclasses.replace(reference.display, white_grey=239)),
+        preset("triton_3mm", slabs=slabs),
+        dataclasses.replace(reference, name="triton"),
+    ]
+    texts = [digest(other) for other in others]
+    assert digests["triton_3mm"] not in texts and len(set(texts)) == len(others)
+    for no_preset in ("triton_3mm", dataclasses.asdict(reference), reference.display, None):
+        with pytest.raises(ValueError, match="digest is that of a Preset"):
+            digest(no_preset)  # type: ignore[arg-type]
+
+
+# ----------------------------------------------------------------------------
+# what a preset holds, and that it is code
+# ----------------------------------------------------------------------------
+@pytest.mark.parametrize("name", NAMES)
+def test_a_preset_holds_names_numbers_pairs_and_the_four_records_and_nothing_else(
+    name: str,
+) -> None:
+    record = PRESETS[name]
+
+    assert holds_only_plain_values(record)
+    for other in (np.float64(0.45), np.int64(8), (0.3, 0.6, 0.9), [0.3, 0.9], {"deep": 1.25}):
+        assert not holds_only_plain_values(other)
+        assert not holds_only_plain_values((0.3, other))
+
+    # every number is of the kind that its field says
+    for part in (
+        record,
+        *record.slabs.values(),
+        *record.noise,
+        record.motion,
+        record.display,
+    ):
+        for field, kind in typing.get_type_hints(type(part)).items():
+            value = getattr(part, field)
+            if kind in (int, float, str, bool):
+                assert type(value) is kind, (field, value)
+            elif kind in (tuple[float, float], tuple[int, int], tuple[str, float]):
+                kinds = typing.get_args(kind)
+                assert tuple(type(entry) for entry in value) == kinds, (field, value)
+    assert type(record.noise) is tuple and all(type(zone) is Noise for zone in record.noise)
+    assert type(record.motion) is Motion and type(record.display) is Display
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_a_preset_is_a_value_that_can_be_written_copied_and_compared(name: str) -> None:
+    record = PRESETS[name]
+
+    as_text = json.dumps(dataclasses.asdict(record), allow_nan=False)
+    assert json.loads(as_text)["slabs"]["deep"]["top"] == list(record.slabs["deep"].top)
+    assert json.loads(as_text)["noise"][1]["scale"] == record.noise[1].scale
+    for copied in (
+        copy.copy(record),
+        copy.deepcopy(record),
+        pickle.loads(pickle.dumps(record)),
+    ):
+        assert copied == record and hash(copied) == hash(record)
+        assert type(copied.slabs) is type(record.slabs)
+        with pytest.raises(TypeError, match="cannot be changed"):
+            copied.slabs.clear()
+    assert record != preset(name, speckle_cv=record.speckle_cv + 0.01)
+    assert len({PRESETS[other] for other in NAMES} | {preset(name)}) == len(NAMES)
+
+
+INSTRUMENT = "vivarium_eye_vessels.octa"
+
+
+def modules_of_the_instrument() -> List[str]:
+    """The modules of the package of the instrument, by the files of its directory."""
+    directory = Path(presets.__file__).parent
+    return sorted(path.stem for path in directory.glob("*.py") if path.stem != "__init__")
+
+
+def imported_from_outside(module: str) -> Set[str]:
+    """What a module of the instrument imports that is not part of its package: every
+    name that an import statement gives, at any depth of the module. Of ``from a import
+    b`` both ``a`` and ``a.b`` are among them, because ``b`` may be a module."""
+    source = Path(presets.__file__).with_name(f"{module}.py").read_text(encoding="utf-8")
+    names: Set[str] = set()
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.Import):
+            names.update(alias.name for alias in node.names)
+        elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+            names.add(node.module)
+            names.update(f"{node.module}.{alias.name}" for alias in node.names)
+    return {name for name in names if not f"{name}.".startswith(f"{INSTRUMENT}.")}
+
+
+def test_importing_the_package_opens_no_file_but_its_own_code() -> None:
+    # every module that the package has, whichever they are
+    modules = modules_of_the_instrument()
+    assert {"presets", "surfaces"} <= set(modules)
+    outside = sorted(
+        set().union(*(imported_from_outside(module) for module in ["__init__", *modules]))
+    )
+    assert "numpy" in outside
+    script = "\n".join(
+        [
+            "import importlib, os, sys",
+            "# what the modules import from outside the package may open what it needs",
+            f"for name in {outside!r}:",
+            "    try:",
+            "        importlib.import_module(name)",
+            "    except ImportError:  # the name of a function or a class",
+            "        pass",
+            "opened = []",
+            "def note(event, arguments):",
+            "    if event == 'open':",
+            "        opened.append(str(arguments[0]))",
+            "# a module that is compiled here is not kept: the interpreter would open the",
+            "# file that it writes for it, by a number and not by a name",
+            "sys.dont_write_bytecode = True",
+            "sys.addaudithook(note)",
+            f"import {INSTRUMENT}",
+            f"for module in {modules!r}:",
+            f"    importlib.import_module('{INSTRUMENT}.' + module)",
+            f"{INSTRUMENT}.presets.preset('plex_6mm', speckle_cv=0.4)",
+            "open(os.devnull).close()  # shows that the list would have held a file",
+            "print('\\n'.join(opened))",
+        ]
+    )
+
+    listing = subprocess.run(
+        [sys.executable, "-c", script],
+        check=True,
+        capture_output=True,
+        text=True,
+        env=os.environ,
+    ).stdout.splitlines()
+
+    assert listing[-1] == os.devnull
+    other_than_code = [name for name in listing[:-1] if ".py" not in os.path.basename(name)]
+    assert other_than_code == []
+    # each module was loaded while the files were watched: from its source, or compiled
+    for module in modules:
+        own = [name for name in listing if os.path.basename(name).startswith(f"{module}.")]
+        assert own and all(".py" in os.path.basename(name) for name in own), module
+
+
+def test_the_module_of_the_presets_holds_no_array() -> None:
+    arrays = [
+        name for name, value in vars(presets).items() if isinstance(value, (np.ndarray, list))
+    ]
+
+    assert arrays == []
+
+
+# ----------------------------------------------------------------------------
+# looks and the plateau gain
+# ----------------------------------------------------------------------------
+def test_the_expected_largest_of_eight_looks() -> None:
+    gains = [looks_gain(speckle, 8) for speckle in (0, 0.27, 0.30, 0.45, 0.60)]
+
+    assert gains == pytest.approx([1.000, 1.427, 1.479, 1.741, 2.005], abs=0.002)
+    assert gains[0] == 1.0
+
+
+def test_the_expected_largest_of_some_looks_at_a_speckle_of_0_45() -> None:
+    gains = {looks: looks_gain(0.45, looks) for looks in (1, 2, 2.3, 3, 4, 8, 12, 16)}
+
+    assert gains == pytest.approx(
+        {1: 1.000, 2: 1.239, 2.3: 1.288, 3: 1.383, 4: 1.487, 8: 1.741, 12: 1.893, 16: 2.003},
+        abs=0.002,
+    )
+
+
+def test_looks_gain_is_the_mean_of_the_largest_of_so_many_looks() -> None:
+    # by drawing the looks, which the function does not do
+    rng = np.random.default_rng(20261203)
+    speckle = 0.45
+    sd = math.sqrt(math.log(1.0 + speckle**2))
+    looks = np.exp(sd * rng.standard_normal((400_000, 12)) - sd**2 / 2)
+
+    assert looks.mean() == pytest.approx(1.0, abs=0.002)
+    for count in (1, 2, 4, 8, 12):
+        drawn = looks[:, :count].max(axis=1).mean()
+        assert looks_gain(speckle, count) == pytest.approx(drawn, abs=0.004), count
+
+    # more looks give more, a fraction of a look lies between its neighbours, and so
+    # does more speckle
+    by_looks = [looks_gain(speckle, n) for n in (0.5, 1, 1.5, 2, 2.3, 2.5, 3, 8, 8.5, 40)]
+    by_speckle = [looks_gain(cv, 8) for cv in (0.1, 0.3, 0.45, 1.0)]
+    assert by_looks == sorted(set(by_looks))
+    assert by_speckle == sorted(set(by_speckle))
+
+
+def test_looks_gain_at_the_ends() -> None:
+    assert looks_gain(0.45, 0) == 0.0
+    assert looks_gain(0, 0) == 0.0
+    assert looks_gain(0, 2.3) == 1.0
+    assert looks_gain(0.45, 1) == pytest.approx(1.0, abs=1e-4)
+    assert looks_gain(0.45, math.inf) == math.inf
+    assert 0.0 < looks_gain(0.45, 1e-3) < 0.01
+    assert looks_gain(np.float64(0.45), np.int64(8)) == looks_gain(0.45, 8.0)
+    assert type(looks_gain(np.float64(0.45), 8)) is float
+    # the same whatever numpy is set to do with a number that is too small to hold
+    with np.errstate(all="raise"):
+        assert 0.0 < looks_gain(0.6, 0.004) < 0.05
+        assert 2.2 < looks_gain(0.45, 30) < 2.3
+
+    for speckle, looks in ((-0.1, 8), (0.45, -1), (math.nan, 8), (0.45, math.nan)):
+        with pytest.raises(ValueError, match="numbers of 0 or more"):
+            looks_gain(speckle, looks)
+    for speckle, looks in (("0.45", 8), (0.45, "8"), (None, 8), (0.45, True)):
+        with pytest.raises(ValueError, match="numbers of 0 or more"):
+            looks_gain(speckle, looks)
+
+
+# The log-normal gain of some speckles and numbers of looks, as it was before the law of
+# a look was a word of a preset.
+LOG_NORMAL_GAINS = {
+    (0.45, 8.0): 1.7414123462057174,
+    (0.30, 8.0): 1.4788519932764852,
+    (0.45, 12.0): 1.8934065803161193,
+    (0.45, 2.3): 1.2879421477844182,
+    (0.36, 1.3): 1.0737084732727498,
+    (0.5625, 16.0): 2.295555472628428,
+    (0.135, 0.5): 0.9141790685718746,
+}
+
+
+def test_looks_gain_with_two_arguments_is_the_log_normal_gain_that_it_was() -> None:
+    """The rule of the log-normal gain a second time, with its operations in their
+    order: the mean over 200,001 points of exp(sd q - sd^2 / 2), q the normal quantile
+    of u^(1 / n). The function gives that number to the last bit, with two arguments,
+    with the law named, and whatever the pairs, which that law does not read."""
+    u = (np.arange(200_001) + 0.5) / 200_001
+    for (speckle, looks), held in LOG_NORMAL_GAINS.items():
+        sd = math.sqrt(math.log(1.0 + speckle * speckle))
+        with np.errstate(all="ignore"):
+            by_hand = float(np.mean(np.exp(sd * ndtri(u ** (1.0 / looks)) - 0.5 * sd * sd)))
+        assert looks_gain(speckle, looks) == by_hand
+        assert looks_gain(speckle, looks, "lognormal") == by_hand
+        assert looks_gain(speckle, looks, law="lognormal", pairs=3) == by_hand
+        # and the number that it was, to what another numerical library leaves of it
+        assert by_hand == pytest.approx(held, rel=1e-12), (speckle, looks)
+
+
+# The expected largest of some looks of the Weibull law, by its speckle and its pairs.
+WEIBULL_GAINS = {
+    (0.60, 1): {1: 1.000, 1.3: 1.125, 2.3: 1.399, 8: 1.961, 12: 2.129},
+    (0.35, 3): {1: 1.000, 1.3: 1.076, 2.3: 1.234, 8: 1.536, 12: 1.624},
+}
+
+
+def test_the_expected_largest_of_some_looks_of_the_weibull_law() -> None:
+    for (speckle, pairs), gains in WEIBULL_GAINS.items():
+        found = {looks: looks_gain(speckle, looks, "weibull", pairs) for looks in gains}
+        assert found == pytest.approx(gains, abs=0.003), (speckle, pairs)
+    # the law is another law: the same speckle gives another largest look
+    assert looks_gain(0.45, 8, "weibull", 1) < looks_gain(0.45, 8) - 0.02
+    # one Weibull variate of this speckle has a shorter upper tail than the mean of two
+    # or three, which comes nearer to a normal number
+    by_pairs = [looks_gain(0.35, 8, "weibull", pairs) for pairs in (1, 2, 3)]
+    assert by_pairs == sorted(by_pairs) and 0.02 < by_pairs[2] - by_pairs[0] < 0.04
+
+
+def weibull_shape(speckle: float) -> float:
+    """The shape k of the Weibull variate with a coefficient of variation, by the gamma
+    function itself: Gamma(1 + 2 / k) / Gamma(1 + 1 / k)^2 - 1 = speckle^2."""
+
+    def excess(shape: float) -> float:
+        return float(gamma(1 + 2 / shape) / gamma(1 + 1 / shape) ** 2 - 1 - speckle**2)
+
+    return float(brentq(excess, 0.2, 200.0, xtol=1e-13))
+
+
+@pytest.mark.parametrize("pairs", [1, 2, 3])
+def test_one_look_of_the_weibull_law_has_mean_1_and_the_speckle_asked_for(pairs: int) -> None:
+    """The quantile function of the mean of one, two or three Weibull variates, read at
+    200,001 points of the unit interval."""
+    u = (np.arange(200_001) + 0.5) / 200_001
+    for speckle in (0.30, 0.35, 0.60):
+        one = presets._weibull_quantile(u, speckle, pairs)
+        assert one.shape == u.shape and (np.diff(one) >= 0).all() and one.min() > 0
+        assert one.mean() == pytest.approx(1.0, abs=0.002), (speckle, pairs)
+        assert one.std() / one.mean() == pytest.approx(speckle, abs=0.002), (speckle, pairs)
+        assert looks_gain(speckle, 1, "weibull", pairs) == float(one.mean())
+    # each of the variates has the speckle of the look times the root of their number
+    shape = presets._weibull_law(0.35, pairs)[0]
+    assert shape == pytest.approx(weibull_shape(0.35 * math.sqrt(pairs)), rel=1e-9)
+    if pairs == 1:
+        closed = (-np.log1p(-u)) ** (1.0 / shape) / gamma(1.0 + 1.0 / shape)
+        assert presets._weibull_quantile(u, 0.35, 1) == pytest.approx(closed, rel=1e-12)
+
+
+def test_looks_gain_of_the_weibull_law_is_the_mean_of_the_largest_of_so_many_looks() -> None:
+    # by drawing the looks, which the function does not do
+    rng = np.random.default_rng(20261204)
+    for speckle, pairs in ((0.60, 1), (0.45, 2), (0.35, 3)):
+        shape = weibull_shape(speckle * math.sqrt(pairs))
+        variates = rng.weibull(shape, (200_000, 12, pairs)) / gamma(1.0 + 1.0 / shape)
+        looks = variates.mean(axis=2)
+        assert looks.mean() == pytest.approx(1.0, abs=0.003)
+        assert looks.std() == pytest.approx(speckle, abs=0.004)
+        for count in (1, 2, 4, 8, 12):
+            drawn = looks[:, :count].max(axis=1).mean()
+            gain = looks_gain(speckle, count, "weibull", pairs)
+            assert gain == pytest.approx(drawn, abs=0.006), (speckle, pairs, count)
+        by_looks = [
+            looks_gain(speckle, n, "weibull", pairs) for n in (0.5, 1, 1.3, 2.3, 8, 12, 40)
+        ]
+        assert by_looks == sorted(set(by_looks))
+
+
+def test_looks_gain_refuses_a_law_that_is_not_known_and_pairs_other_than_1_to_3() -> None:
+    for law in ("gamma", "Lognormal", "", None, 1):
+        with pytest.raises(
+            ValueError, match=r"law of a look is one of \['lognormal', 'weibull'\]; got"
+        ):
+            looks_gain(0.45, 8, law)  # type: ignore[arg-type]
+    for pairs in (0, 4, -1, 1.5, "2", None, True):
+        for law in LOOK_LAWS:
+            with pytest.raises(ValueError, match="mean of 1, 2 or 3 pairs of repeats"):
+                looks_gain(0.45, 8, law, pairs)  # type: ignore[arg-type]
+    for speckle, looks in ((-0.1, 8), (0.45, -1), ("0.6", 8), (0.6, None)):
+        with pytest.raises(ValueError, match="numbers of 0 or more"):
+            looks_gain(speckle, looks, "weibull", 2)  # type: ignore[arg-type]
+    # the ends, as under the other law
+    assert looks_gain(0.0, 8, "weibull", 2) == 1.0
+    assert looks_gain(0.6, 0, "weibull", 3) == 0.0
+    assert looks_gain(0.6, math.inf, "weibull", 1) == math.inf
+    assert looks_gain(np.float64(0.6), np.int64(8), "weibull", np.int64(1)) == looks_gain(
+        0.6, 8.0, "weibull", 1
+    )
+    with np.errstate(all="raise"):
+        assert 0.0 < looks_gain(0.6, 0.004, "weibull", 1) < 0.05
+        assert 2.5 < looks_gain(0.6, 40, "weibull", 1) < 2.7
+    # a speckle so near 0, or so large, that no Weibull variate has it
+    for speckle in (1e-5, 1e6):
+        with pytest.raises(ValueError, match="No Weibull variate has the coefficient"):
+            looks_gain(speckle, 8, "weibull", 1)
+
+
+def test_the_weibull_laws_of_the_last_two_speckles_are_kept() -> None:
+    """A table of the mean of three variates has two million values, and the speckle of
+    a scan is another number in every scan: the laws of the two pairs of speckle and
+    number of variates that were asked for last are kept, and no more."""
+    kept = presets._weibull_law
+    assert kept.cache_info().maxsize == 2
+    for speckle in (0.31, 0.32, 0.33, 0.34):
+        looks_gain(speckle, 8, "weibull", 2)
+        assert kept.cache_info().currsize <= 2
+    _, below, values = kept(0.34, 2)
+    assert below is not None and values is not None
+    # the mean of two variates at 1,024 nodes each, in rising order, with the share of
+    # all looks that lies below each value; neither can be written to
+    assert len(values) == len(below) == 1024**2
+    assert (np.diff(values) >= 0).all() and (np.diff(below) > 0).all()
+    assert 0.0 < below[0] < below[-1] < 1.0
+    assert not values.flags.writeable and not below.flags.writeable
+    of_three = kept(0.35, 3)[2]
+    assert of_three is not None and len(of_three) == 128**3 == 2_097_152
+    assert kept(0.35, 1)[1:] == (None, None)
+    assert kept.cache_info().currsize == 2
+
+
+def calls_of_a_look(source: str) -> list[tuple[int, str, bool]]:
+    """The calls of ``looks_gain`` and ``largest_look`` in a source: the line of each,
+    its name, and whether it says the law of a look and its pairs, by their place or by
+    their names."""
+    place_of_the_law = {"looks_gain": 2, "largest_look": 3}
+    found = []
+    for node in ast.walk(ast.parse(source)):
+        if not isinstance(node, ast.Call):
+            continue
+        called = node.func
+        name = called.attr if isinstance(called, ast.Attribute) else getattr(called, "id", "")
+        if name not in place_of_the_law:
+            continue
+        named = {keyword.arg for keyword in node.keywords}
+        unpacked = None in named or any(isinstance(arg, ast.Starred) for arg in node.args)
+        law = len(node.args) > place_of_the_law[name] or "law" in named
+        pairs = len(node.args) > place_of_the_law[name] + 1 or "pairs" in named
+        found.append((node.lineno, name, law and pairs and not unpacked))
+    return found
+
+
+def test_no_source_of_the_package_leaves_the_law_of_a_look_to_a_default() -> None:
+    """A preset of another law must not be rendered with the unit of the log-normal one,
+    nor its unit computed for one pair where it holds three: wherever a source of the
+    package calls ``looks_gain`` or ``largest_look``, it says the law and the pairs."""
+    sources = sorted(SOURCE.rglob("*.py"))
+    assert len(sources) > 25 and SOURCE / "octa" / "presets.py" in sources
+    calls = []
+    for source in sources:
+        of_source = calls_of_a_look(source.read_text(encoding="utf-8"))
+        left_open = [(line, name) for line, name, said in of_source if not said]
+        assert not left_open, f"{source.relative_to(SOURCE)}: {left_open}"
+        calls += [name for _, name, _ in of_source]
+    # the unit of a picture and the speckle of a projection, and the unit again where
+    # the speckle is correlated in depth
+    assert calls.count("looks_gain") >= 1 and calls.count("largest_look") >= 2
+
+    # The reading finds a call that leaves them open. A test may make one: this file
+    # asks for the log-normal gain with two arguments, as the tests of the gain do.
+    assert looks_gain(0.45, 8) == looks_gain(0.45, 8, "lognormal", 1)
+    here = calls_of_a_look(Path(__file__).read_text(encoding="utf-8"))
+    assert sum(not said for _, _, said in here) > 20 and sum(said for _, _, said in here) > 10
+    planted = "\n".join(
+        [
+            "a = looks_gain(cv, n)",
+            "b = presets.looks_gain(cv, n, 'weibull')",
+            "c = looks_gain(cv, n, pairs=2)",
+            "d = largest_look(z, n, cv)",
+            "e = chain.largest_look(z, n, cv, law)",
+            "f = looks_gain(*numbers)",
+            "g = looks_gain(cv, n, law, pairs)",
+            "h = looks_gain(cv, n, pairs=pairs, law=law)",
+            "i = acquire.largest_look(z, n, cv, law, pairs)",
+            "j = largest_look(z, n, cv, pairs=3, law='weibull')",
+        ]
+    )
+    assert [said for _, _, said in calls_of_a_look(planted)] == [False] * 6 + [True] * 4
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_the_plateau_gain_is_the_gain_of_the_looks_that_an_a_scan_sees(name: str) -> None:
+    record = PRESETS[name]
+
+    assert plateau_gain(record) == looks_gain(record.speckle_cv, record.looks_max)
+    for setting in (0.0, 0.8, 1.0, 1.25):
+        expected = looks_gain(record.speckle_cv * setting, record.looks_max)
+        assert plateau_gain(record, setting) == expected
+        assert plateau_gain(record, speckle=setting) == expected
+    assert plateau_gain(record, 0.0) == 1.0
+    with pytest.raises(ValueError, match="numbers of 0 or more"):
+        plateau_gain(record, -1.0)
+    # under the other law the unit is the gain of that law, with the pairs of the preset
+    other = preset(name, look_law="weibull", speckle_cv=0.6)
+    assert plateau_gain(other, 0.9) == looks_gain(
+        0.6 * 0.9, record.looks_max, "weibull", record.speckle_pairs
+    )
+    assert plateau_gain(other) != plateau_gain(preset(name, speckle_cv=0.6))
+
+
+def test_the_plateau_gains_of_the_start_values() -> None:
+    gains = {name: plateau_gain(PRESETS[name]) for name in NAMES}
+
+    assert gains == pytest.approx(
+        {
+            "angiovue_3mm": 1.741,
+            "angiovue_6mm_hd": 1.893,
+            "triton_3mm": 1.479,
+            "triton_6mm": 1.479,
+            "plex_3mm": 1.479,
+            "plex_6mm": 1.479,
+        },
+        abs=0.002,
+    )
+    # the unit follows the speckle setting of an acquisition
+    angiovue = PRESETS["angiovue_3mm"]
+    assert [plateau_gain(angiovue, setting) for setting in (0.82, 1, 1.22)] == pytest.approx(
+        [1.60, 1.74, 1.92], abs=0.005
+    )
+
+
+# ----------------------------------------------------------------------------
+# the overlap constant against the sampling step
+# ----------------------------------------------------------------------------
+def test_the_overlap_constant_against_the_sampling_step() -> None:
+    for step in (0.5, 5.0, 9.375, 9.87, 10.0, 11.5):
+        assert overlap_b(step) == 0.32
+    assert overlap_b(17.4) == pytest.approx(0.47, abs=0.01)
+    for step in (23.0, 23.5, 30.0, 1000.0):
+        assert overlap_b(step) == 0.63
+
+    # between the two, a straight line that rises
+    steps = np.linspace(11.5, 22.9, 58)
+    values = [overlap_b(float(step)) for step in steps]
+    assert values == sorted(values) and np.allclose(np.diff(values, 2), 0.0, atol=1e-12)
+    assert np.diff(values).mean() / np.diff(steps).mean() == pytest.approx(0.027)
+    assert type(overlap_b(np.float64(15.0))) is float and overlap_b(15) == overlap_b(15.0)
+
+
+@pytest.mark.parametrize("step", [0, 0.0, -9.87, math.nan, "9.87", None, True, [9.87]])
+def test_a_sampling_step_is_a_length_above_nothing(step: Any) -> None:
+    with pytest.raises(ValueError, match="sampling step is a length in um above 0"):
+        overlap_b(step)

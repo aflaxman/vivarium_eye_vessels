@@ -1,0 +1,5290 @@
+"""Data sets of the OCTA instrument: simulated en face pictures with their labels.
+
+For every eye, every field of view and every preset a run builds one scene
+(:mod:`~vivarium_eye_vessels.octa.scene`), takes one scan of it or more
+(:mod:`~vivarium_eye_vessels.octa.acquire`) and writes, for every scan, the exported
+picture of every slab and the labels of the shot
+(:mod:`~vivarium_eye_vessels.octa.labels`)::
+
+    octa_dataset OUTPUT_DIRECTORY --eyes 0-99 --presets angiovue_3mm,plex_3mm \\
+        --fields fovea --networks NETWORKS_DIRECTORY
+    octa_dataset OUTPUT_DIRECTORY --finish
+
+or, from Python, ``write_dataset(out, eyes, presets, fields, networks=...)`` and
+``finish_dataset(out)``. ``scene_of(eye, field, preset, ...)`` gives the scene of one
+eye, field and preset in memory, as a run builds it.
+
+**Where the vessels come from.** A scene is made of a network of the exchange format
+(:mod:`~vivarium_eye_vessels.retina.interchange`): the vessels of one field of one eye
+with their depths, and the surfaces between its layers. The package has no generator
+of capillary beds yet, so the command cannot grow the network of an eye. It reads the
+networks that it is given (``networks``), from the files whose names begin with
+``e<eye>_f<field>_p<number of the preset>`` or, where there are none, with
+``e<eye>_f<field>``, and a run without them is refused with a sentence that says so.
+What a run does with a generator is written here as far as it is decided: the eye is
+grown, its plan is made once (``retina.wiring.eye_plan``) and every scene asks for its
+own network (``retina.capillaries.network``), because the side of a network is the
+field of its preset and its centre holds the fixation offset of its scene. Neither of
+the two modules exists yet; that part has run with stand-ins of them only.
+
+**What is written** (format version 1)::
+
+    run.json                  the settings that every scan shares, and their digest
+    scans/<id>.json           the row of one scan, written last
+    times/<id>.json           the seconds that the steps of the scan took; in no table
+    images/<slab>/<id>.png    the exported picture of a slab, 8-bit grey
+    raw/<slab>/<id>.png       the same before the removal of projections, where a
+                              preset removes them
+    labels/<id>.npz           every label of the scan on the grid of the picture
+    labels_fine/<id>.npz      the labels on the fine grid (``fine_labels``)
+    labels_png/<name>/<id>.png  the labels of truth values and codes as pictures
+                              (``png_labels``)
+    networks/<prefix>...      the four files of the network of a scene
+                              (``keep_networks``)
+    scans.parquet             one row per scan      \\
+    eyes.parquet              one row per eye        |
+    dataset.json              presets with their evidence, policies, counts, the
+                              split of the harness folders
+    labels.json               the data dictionary of the labels       > the closing step
+    harness/<preset>__<slab>/ pictures and labels in the layout of the
+                              evaluation harness                       |
+    DATA_DICTIONARY.md        every file, column, picture and label    |
+    README.md                 what the data are, and what they are not /
+
+``<id>`` is ``e<eye>_f<field>_p<number of the preset>_s<scan>``: the eye padded with
+zeros (``eye_digits``), so that names sort by eye; the field as ``fovea``, ``disc``,
+``temporal`` or ``c<x>_<y>`` with the signed whole micrometres of a centre given in
+mm; the number of the preset, its place in ``presets.PRESETS``; and the scan in three
+digits.
+
+**Seeds.** Every random number of the command comes from
+``numpy.random.SeedSequence([seed, DATASET_STREAMS[name], eye, ...])``: the seed of a
+scan (``scan``: then the three numbers of the field, the number of the preset and the
+number of the scan; its first 64-bit word is the seed), the fixation offset of a scene
+(``fixation``: the field and the preset) and the side of an eye (``side``). So a scan
+does not depend on which other eyes, fields or presets a command names, or in which
+order. The scan of a seed is drawn by :func:`~vivarium_eye_vessels.octa.randomise.draw`
+with the numbers of the randomiser, with those that its preset brings in their place
+(``presets.RANDOMISER``) and with those of a params file in the place of both.
+
+**Fixation and side.** A real picture is not centred on the fovea to the pixel, and
+half of all pictures are of left eyes. The centre of a scene is the centre of its
+field plus an offset of two normal numbers with a standard deviation of
+``FIXATION_SD_MM`` per axis, each cut at 0.3 mm, and for a network that is given at
+what the margin of the network leaves beyond the border that the preset reads. With
+probability one half an eye is written as a left eye: every picture and every label
+of it is flipped left to right as it is written. The places of a row are in the frame
+of the eye before the flip. ``fixation=False`` and ``mirror=False`` switch each off.
+
+**Work in pieces.** The unit of work is an eye, and no two eyes write a file of one
+name: several processes with disjoint eyes may fill one directory at the same time,
+each with ``finish=False``. The first writes ``run.json``; a later command is taken
+only if its settings have the same digest. A scan is finished when its row exists, and
+the row is written last: a run that was stopped is taken up again by the same command,
+which skips the scans that have their row. A row holds no time, so two runs of one
+data set give the same rows and tables to the byte. The closing step
+(:func:`finish_dataset`) reads ``run.json`` and the rows, renders nothing, and writes
+what the scans share; it may be run again at any time, by the version of the package
+that made the scans. Other code that records the same version is refused as well,
+where its ``run.json`` holds other entries of a preset than this code records. The
+step refuses a data set in which an eye lacks scans: a run was stopped, or is still at
+work.
+
+**The data dictionary.** ``TABLES`` (the columns of the two tables), ``PICTURES``
+(every kind of picture file), ``labels.LABELS`` and :func:`other_files` are the one
+source of ``DATA_DICTIONARY.md`` and ``labels.json``. :func:`check_dictionary` refuses
+a data set in which a table has a column, a label file a key or a directory a file
+that the dictionary does not describe, or the reverse, and the closing step then
+leaves the data set without a README. Held against the dictionary are the files in
+the folders of a data set that end as its files do, and the files that the scans
+share; anything else under the directory is something else's, and the closing step
+names it in a note. Files of a scan without a row are refused: a run that was stopped
+leaves them, and the command that began the data set writes them again.
+
+**The notice of a preset.** Some presets carry a notice of their own
+(``presets.NONCOMMERCIAL``, ``presets.NOTICE``). A data set says what it was made
+with: where such a preset rendered a scan, the README holds the notice, names those
+presets and counts the scans of each, ``dataset.json`` holds their names
+(``noncommercial_presets``) and the notice (``notice``), and ``meta.json`` of every
+harness folder of such a preset holds the notice as well (``notice``). In a data set
+of the other presets the list is empty, the notice is None, there and in the folders
+of the harness, and the README has no such section. The help of the command marks the
+presets that carry the notice, and a run with one of them prints a line that names
+them and says where the notice stands. No preset is refused: which presets a data set
+holds is the choice of whoever makes it.
+
+**Every setting of a scan is rendered.** A scan is rendered as the randomiser draws
+it, with its motion and its blinks: the acquisition takes every scan, and the labels
+follow it through displaced B-scans, strips, dark lines, blinks and shadows.
+``settings_not_rendered``, in ``run.json``, in ``dataset.json`` and in the row of
+every scan, names the settings that a run left out of a scan, and is empty.
+
+**What is refused.** What is wrong with the arguments is a ``ValueError`` that names
+the entry, raised before an eye is grown, a table of a network read or a file
+written; the command makes a usage error of it. Among it:
+
+- a preset whose pattern has more than 512 A-scans a side or whose picture more than
+  1,024 pixels: a scene and a picture take memory with the square of them, a params
+  file can give any number, and at these bounds a scene of 6 mm with its scans and
+  their labels stays within 2 GB;
+- a run of which the chain would refuse a scan. The acquisition is asked whether it
+  takes the nominal scan of every preset without motion, and then every scan that
+  the command is to make, with the settings that the randomiser draws for it
+  (``acquire.check_scan``): a rate of the motion below 0 or a smoothing that no filter
+  takes is refused by the name of the preset, and a rate of events that gives one scan
+  in some more events than a volume has B-scans by the name of that scan;
+- a run whose networks are given and do not hold what its scenes need, as far as the
+  names of their files and their descriptions say: no network of an eye in a field,
+  more than one, a description that cannot be read, a network of the exchange format
+  where the run reads those of before the format had a version, or the other way
+  round, and a flow that is solved where the run asks for none, or the other way round.
+
+A directory that cannot take the data set is an
+:class:`~vivarium_eye_vessels.retina.dataset.UnusableDirectory`. A network whose
+tables or layer file cannot be read or that does not hold the field of its scene, a
+scan whose labels are refused, a scene or a scan that needs more memory than the
+process may take, and a data set that is not what its documents say, are a
+:class:`~vivarium_eye_vessels.retina.dataset.DatasetError`: the run ends there, by
+the name of the scene or of the scan, and what it wrote before stays.
+
+The command reads no real picture and writes none. Lengths are mm in the tables and
+um where a name says so; places are in the frame of the growth engine (the fovea at
+the origin, the optic disc at positive x, +y superior).
+"""
+
+from __future__ import annotations
+
+import contextlib
+import copy
+import dataclasses
+import hashlib
+import importlib
+import io
+import json
+import math
+import operator
+import os
+import re
+import tempfile
+import textwrap
+import time
+import zipfile
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+import click
+import numpy as np
+import pandas as pd
+import pyarrow as pa
+import pyarrow.parquet as pq
+import yaml
+from PIL import Image
+
+from vivarium_eye_vessels.octa import acquire, labels, randomise
+from vivarium_eye_vessels.octa.presets import EVIDENCE as PRESET_EVIDENCE
+from vivarium_eye_vessels.octa.presets import (
+    NOT_CLAIMED,
+    NOTICE,
+    PRESETS,
+    RANDOMISER,
+    RANDOMISER_EVIDENCE,
+    Preset,
+    SlabRule,
+    digest,
+    preset,
+    rests_on_all_scans,
+    terms,
+)
+from vivarium_eye_vessels.octa.scene import (
+    FINE_PER_A_SCAN,
+    Scene,
+    border_um,
+    build_scene,
+    legacy_network,
+)
+from vivarium_eye_vessels.octa.surfaces import Surfaces, from_layer_grid
+from vivarium_eye_vessels.retina import interchange, network
+from vivarium_eye_vessels.retina.dataset import (
+    MAX_EYES,
+    Column,
+    DatasetError,
+    UnusableDirectory,
+    prepared_directory,
+    seed_text,
+    unfinished,
+)
+
+FORMAT_VERSION = 1
+# The streams of random numbers of the command. Their numbers lie above those of the
+# instrument (randomise.STREAMS) and, as those, above everything that an eye, a field,
+# a preset or a scan can be in the key that follows them, and none is 0: numpy takes a
+# seed in words of 32 bits, so that after a long seed a small number would spell the
+# stream and the key of another seed.
+DATASET_STREAMS: dict[str, int] = {"scan": 7101, "fixation": 7102, "side": 7103}
+# Standard deviation of the fixation offset of a scene along each axis, mm.
+FIXATION_SD_MM = 0.12
+
+# The offset is cut at this distance along each axis, mm, and an eye is written as a
+# left eye where its uniform number lies below this share.
+_FIXATION_MOST_MM = 0.3
+_LEFT_EYES = 0.5
+# The fields that are named after a landmark, each with the first number of its code;
+# a field that is given by its centre has the code _CENTRE_FIELD, and then the whole
+# micrometres of its centre along x and along y, each shifted so that it is not below 0.
+_NAMED_FIELDS: dict[str, int] = {"fovea": 0, "disc": 1, "temporal": 2}
+_CENTRE_FIELD = 3
+_CENTRE_SHIFT_UM = 1_000_000
+# The centre of the field `temporal` in mm, and the widest field of a preset for which
+# it is offered: a wider one would reach beyond what a network can be built for.
+_TEMPORAL_MM = (-4.24, 4.24)
+_TEMPORAL_WIDEST_MM = 3.0
+# A scene has at most so many scans: the number of a scan has three digits in a name.
+_MOST_SCANS = 1000
+# The pattern of a preset of a data set has at most so many A-scans a side, and its
+# picture so many pixels: a scene and a picture take memory with the square of them.
+# The densest pattern of the six presets has 500 A-scans. The bounds are what 2 GB
+# allow a process. At them a scene of 6 mm with 430,000 pieces of vessel, two of its
+# scans and their labels take 1.9 GB on a device with two volumes and 1.7 GB on one
+# with one; with 640 A-scans and as many pixels a device with one volume takes 2.1 GB,
+# and with pictures of 4,096 pixels the labels of 500 A-scans more than 4 GB.
+_MOST_A_SCANS = 512
+_MOST_PIXELS = 1024
+# The name of an eye has at least so many digits, and an eye is at most this number,
+# the largest that a column of whole numbers holds.
+_LEAST_EYE_DIGITS = 5
+_MOST_EYE = 2**63 - 1
+# The sections of a params file: those of the eye and of its networks, and those of
+# the instrument.
+_OF_THE_EYE = ("plexus", "geometry", "layers", "capillaries")
+_SECTIONS = (*_OF_THE_EYE, "presets", "randomise", "labels")
+# The two modules that a generator of capillary beds will bring.
+_GENERATOR = ("capillaries", "wiring")
+
+# The folders of the evaluation harness: the name of the slab as the harness knows it,
+# the slab of the preset whose picture it holds, its label folders with the policy of
+# each, and the tests of the harness that it is for.
+_HARNESS_LAYOUT = "octa-simset-1"
+_HARNESS: tuple[tuple[str, str, dict[str, str], tuple[str, ...]], ...] = (
+    (
+        "svc",
+        "superficial",
+        {"all": "policy_all", "thick": "policy_thick", "thin": "policy_thin"},
+        ("giarratano", "rose1_svc"),
+    ),
+    ("inner_retina", "all", {"large": "policy_large"}, ("octa500_3m",)),
+    ("dvc", "deep", {"thin": "policy_deep"}, ("rose1_dvc",)),
+)
+# The harness takes the last tenth of the sorted names of a folder for its threshold
+# and trains on the rest; it needs pictures of this many pixels a side at the least.
+_HARNESS_SHARE = 10
+_HARNESS_LEAST_PX = 96
+# The beds of a network, with the label of a vessel between beds.
+_BEDS = (*interchange.BEDS, interchange.CONNECTING)
+# The words by which the evidence of a number says that it rests on a measurement over
+# a whole label set, test part included: of a preset and of the randomiser, and of a
+# policy.
+_ALL_SCANS = "all 39 scans"
+_ALL_PICTURES = "all pictures of the set"
+# The real data sets that the evidence of a number can name, each by the words before
+# its citation, which stands in brackets after them.
+_REAL_SETS = (
+    "ROSE-1",
+    "UT-FSOCTA",
+    "the Edmond controls",
+    "OCTAGON",
+    "AROMA",
+    "the traced regions of Giarratano et al. 2020",
+    "OCTA-500",
+)
+_ROSE_TERMS = (
+    "ROSE-1 is released by its authors on request, for academic research use only. "
+    "Numbers that were measured on it are given here with its citation, as its terms "
+    "allow; no picture and no label of it is in this data set, and commercial use of "
+    "what rests on it needs the permission of its authors."
+)
+# The kinds of evidence of a number, by the letter with which its entry begins.
+_KINDS_OF_EVIDENCE = {
+    "P": "published",
+    "D": "derived",
+    "F": "read from real pictures in an earlier form of the chain and carried over",
+    "E": "start values of experiments",
+    "A": "assumed",
+    "R": "read on a raw volume of a research system",
+}
+# The raw volume that the evidence of the forms names, by the words before its citation.
+_RAW_VOLUME = "a raw OCT volume of one research system"
+# What is said of the terms of real data whose citation does not carry them.
+_TERMS = {
+    "ROSE-1": _ROSE_TERMS,
+    "OCTA-500": "The page of the set at its host, IEEE DataPort, names the licence "
+    "Creative Commons Attribution, with a link to version 4.0 of it, and obliges whoever "
+    "uses the set to cite one of its papers (read on 5 December 2026).",
+    _RAW_VOLUME: "The registry entry of its record names the MIT License (DataCite, read "
+    "on 5 December 2026). No number of a preset is a number of that volume: the entries "
+    "name it for what it shows of the law of a look.",
+}
+# The test part of a real label set, by the name of the set.
+_TEST_PARTS = {
+    "the traced regions of Giarratano et al. 2020": "its regions 31 to 55",
+    "ROSE-1": "its test folder",
+}
+_NO_REAL_PICTURE = (
+    "No picture and no label of a real data set is in this data set, and none was read "
+    "to make it: what the real sets gave is numbers, which stand with their citations."
+)
+# The policy whose cut is calibrated on pictures (labels.CALIBRATIONS); a calibration
+# is one for pictures whose pixel has its size to this many um, a nanometre.
+_CALIBRATED_POLICY = "policy_large"
+_SAME_PIXEL_UM = 1e-3
+# The place of a preset at which its superficial slab ends and its deep one begins.
+_CUT = "slabs.superficial.bottom"
+
+# The files that the scans of a data set share, the folders of the files of its scans
+# and the endings of those files: what lies there is held against the data dictionary.
+_RUN_FILE, _DATASET_FILE, _LABELS_FILE = "run.json", "dataset.json", "labels.json"
+# The name under which a command that begins a data set writes its run.json, before the
+# file is given its name: with the number of its process.
+_RUN_UNDER_WAY = r"run\.json\.\d+\.part"
+# What run.json holds of every preset of a run. The closing step reads these entries: a
+# data set whose run.json holds others of a preset was begun by other code than this.
+_OF_A_PRESET = (
+    "number",
+    "digest",
+    "replaced",
+    "randomise",
+    "slabs",
+    "policies",
+    "forms",
+    "fields",
+)
+_README, _DICTIONARY = "README.md", "DATA_DICTIONARY.md"
+_ROWS, _TIMES = "scans", "times"
+_FOLDERS = (
+    "images",
+    "raw",
+    "labels",
+    "labels_fine",
+    "labels_png",
+    _ROWS,
+    _TIMES,
+    "networks",
+    "harness",
+)
+_ENDINGS = (".png", ".npz", ".json", ".parquet")
+# How the names of the four files of a network end, and how the name of a label on the
+# fine grid does.
+_NETWORK_FILES = ("_nodes.parquet", "_segments.parquet", "_layers.npz", ".json")
+_FINE = "_fine"
+# What is held against a file of a data set, by its kind, and how many of the things
+# that do not fit a refusal names.
+_TABLE, _PICTURE, _ARRAYS, _FILE = "table", "picture", "arrays", "file"
+_MOST_PROBLEMS = 5
+
+
+# ----------------------------------------------------------------------------
+# the data dictionary
+# ----------------------------------------------------------------------------
+_TEXT, _WHOLE, _NUMBER, _TRUTH, _JSON = (
+    "text",
+    "whole number",
+    "number",
+    "true or false",
+    "JSON text",
+)
+# How a column of each kind is held in a table.
+_ARROW = {
+    _TEXT: pa.string(),
+    _JSON: pa.string(),
+    _WHOLE: pa.int64(),
+    _NUMBER: pa.float64(),
+    _TRUTH: pa.bool_(),
+}
+_SETTINGS = (
+    Column(
+        "signal",
+        _NUMBER,
+        "log10",
+        "Setting of the scan: the logarithm, base 10, of its reflectance relative to "
+        "the median scan of the device.",
+    ),
+    Column(
+        "display_gain",
+        _NUMBER,
+        "factor",
+        "Setting of the scan: a factor on the picture before the display curve.",
+    ),
+    Column(
+        "black_shift",
+        _NUMBER,
+        "V",
+        "Setting of the scan: what is added to the black level of the display.",
+    ),
+    Column("speckle", _NUMBER, "factor", "Setting of the scan: a factor on the speckle."),
+    Column(
+        "background",
+        _NUMBER,
+        "factor",
+        "Setting of the scan: a factor on the static noise.",
+    ),
+    Column(
+        "defocus_um",
+        _NUMBER,
+        "um",
+        "Setting of the scan: a width that is added in quadrature to the beam.",
+    ),
+    Column(
+        "tilt",
+        _NUMBER,
+        "log10",
+        "Setting of the scan: the loss of reflectance from one edge of the field to the "
+        "other.",
+    ),
+    Column(
+        "tilt_angle",
+        _NUMBER,
+        "radians",
+        "Setting of the scan: the direction across the field in which the tilt falls.",
+    ),
+    Column(
+        "vignette",
+        _NUMBER,
+        "log10",
+        "Setting of the scan: the loss of reflectance in the corners of the field.",
+    ),
+    Column("floaters", _WHOLE, "count", "Setting of the scan: the shadows of opacities."),
+    Column(
+        "blinks",
+        _WHOLE,
+        "count",
+        "Setting of the scan: the bands of B-scans without signal.",
+    ),
+    Column(
+        "motion",
+        _NUMBER,
+        "factor",
+        "Setting of the scan: a factor on the rates of the events and strips of "
+        "residual motion and on their offsets.",
+    ),
+    Column(
+        "tails",
+        _NUMBER,
+        "factor",
+        "Setting of the scan: a factor on the weight of the copy that a vessel leaves "
+        "in a deeper slab.",
+    ),
+    Column(
+        "processing",
+        _NUMBER,
+        "factor",
+        "Setting of the scan: a factor on what the software of the device takes away "
+        "(row offsets, a local background).",
+    ),
+)
+_COUNTS_OF_SCENE = (
+    Column(
+        "segments_in_field",
+        _WHOLE,
+        "count",
+        "Pieces of the network that can reach the grid of the scene: the field and "
+        "eight A-scans beyond it on every side.",
+    ),
+    Column(
+        "segments_too_thin",
+        _WHOLE,
+        "count",
+        "Of those, pieces that are too thin to be drawn.",
+    ),
+    Column(
+        "segments_outside_depth_axis",
+        _WHOLE,
+        "count",
+        "Of those, pieces whose lumen the depth cells of the scene do not hold. " "Always 0.",
+    ),
+    Column(
+        "segments_over_15um",
+        _WHOLE,
+        "count",
+        "Of those, pieces that are longer than 15 um in space: a label takes the "
+        "slab of a piece from the depth cells at its middle, which a longer piece "
+        "leaves along its course.",
+    ),
+    Column(
+        "segments_without_speed",
+        _WHOLE,
+        "count",
+        "Of those, pieces without a speed of their blood: each is rendered with its "
+        "full signal.",
+    ),
+    Column(
+        "segments_with_speed_0",
+        _WHOLE,
+        "count",
+        "Of those, pieces whose blood is at rest: each gives no signal.",
+    ),
+)
+
+# The two tables by the names of their files, each with what a row of it is and with
+# its columns in their order. In the name of a column <slab> stands for the name of a
+# slab and <name> for the name of a landmark or of a trait: such a column is there
+# once for each of them.
+TABLES: dict[str, tuple[str, tuple[Column, ...]]] = {
+    "scans.parquet": (
+        "One row per scan: one acquisition of a scene, which is an eye, a field of view "
+        "and a preset. The row of a scan is also the file scans/<id>.json.",
+        (
+            Column(
+                "id",
+                _TEXT,
+                "",
+                "Name of the scan and of its files: e<eye>_f<field>_p<number of the "
+                "preset>_s<scan>, the eye padded with zeros so that names sort by eye.",
+            ),
+            Column(
+                "eye",
+                _WHOLE,
+                "",
+                "Number of the eye. An eye that the package grows has it as its seed.",
+            ),
+            Column(
+                "field",
+                _TEXT,
+                "",
+                "Field of view: fovea, disc, temporal, or c<x>_<y> for a centre that "
+                "was given in mm, with its signed whole micrometres.",
+            ),
+            Column(
+                "preset",
+                _TEXT,
+                "",
+                "Name of the preset: a device, its scan pattern and its export "
+                "software. dataset.json has every number of it.",
+            ),
+            Column(
+                "scan", _WHOLE, "", "Number of the scan among those of its scene, from 0."
+            ),
+            Column(
+                "seed",
+                _TEXT,
+                "",
+                "Seed of the scan, a whole number below 2^64 written in digits. With "
+                "its scene it fixes every random number of the pictures.",
+            ),
+            Column("field_mm", _NUMBER, "mm", "Side of the square field of the picture."),
+            Column(
+                "pixels",
+                _WHOLE,
+                "count",
+                "Pixels along a side of every picture and of every label of the scan.",
+            ),
+            Column("pixel_um", _NUMBER, "um", "Side of one pixel: 1000 field_mm / pixels."),
+            Column(
+                "centre_x_mm",
+                _NUMBER,
+                "mm",
+                "x of the centre of the picture in the frame of the eye, before an eye "
+                "is mirrored: the centre of the field with the fixation offset.",
+            ),
+            Column("centre_y_mm", _NUMBER, "mm", "y of the centre of the picture."),
+            Column(
+                "fixation_x_mm",
+                _NUMBER,
+                "mm",
+                "Fixation offset along x: how far the centre of the picture lies from "
+                "the centre of its field.",
+            ),
+            Column("fixation_y_mm", _NUMBER, "mm", "Fixation offset along y."),
+            Column(
+                "mirrored",
+                _TRUTH,
+                "",
+                "True for an eye that is written as a left eye: every picture and "
+                "every label of it is flipped left to right.",
+            ),
+            *_SETTINGS,
+            Column(
+                "settings_not_rendered",
+                _TEXT,
+                "",
+                "The settings of the scan that were drawn and not rendered: their "
+                "names with commas between, each of which would stand in its column at "
+                "the value at which its step does nothing. Empty where every setting "
+                "was rendered, as it is in every scan of this version of the format.",
+            ),
+            Column(
+                "events",
+                _JSON,
+                "",
+                "The events of residual motion, a list for each volume of the scan: "
+                "for each event the B-scan at which it begins, the kind of its line, "
+                "the strength or the gain of that line, its width, its step in um "
+                "along x and y, and the B-scans for which it is held. The B-scans of "
+                "the first volume are the rows of A-scans, counted from 0 at the "
+                "superior edge, and those of the second the columns of A-scans, "
+                "counted from 0 at the edge of the smallest x. B-scans and steps are "
+                "in the frame of the eye, before an eye is mirrored. In the pictures "
+                "and the labels of an eye that is written as a left eye a row of "
+                "A-scans keeps its number, and column c of the A-scans lies at column "
+                "pixels - 1 - c where a picture has one pixel for an A-scan, as the "
+                "pictures of the six presets of the package have; x runs from right "
+                "to left there, so a step along x is seen the other way round.",
+            ),
+            Column(
+                "strips",
+                _JSON,
+                "",
+                "The strips of the merged picture of a device with two volumes: for "
+                "each its axis (0: rows of A-scans, 1: columns), its first line, its "
+                "step in um along x and y, and the lines for which it is held. Lines "
+                "and steps are counted as those of the events.",
+            ),
+            Column(
+                "blink_bands",
+                _JSON,
+                "",
+                "The bands of B-scans that blinks took, a list for each volume: for "
+                "each band its first B-scan and the B-scans that it was drawn to "
+                "cover, of which those within the scan are lost. B-scans are counted "
+                "as those of the events.",
+            ),
+            Column(
+                "plateau_gain",
+                _NUMBER,
+                "factor",
+                "The unit V of the scan over the signal of free flow: the level at "
+                "which the picture shows the plateau of its wide vessels.",
+            ),
+            Column(
+                "white",
+                _NUMBER,
+                "V",
+                "The level that the display of the scan shows as white.",
+            ),
+            Column(
+                "beam_um",
+                _NUMBER,
+                "um",
+                "Full width at half maximum of the beam of the scan: that of the "
+                "preset with the defocus of the scan.",
+            ),
+            Column(
+                "limited",
+                _WHOLE,
+                "count",
+                "A-scans, counted in every volume of the scan, whose displacement was "
+                "cut to what the beam of the scan lets an A-scan be displaced by.",
+            ),
+            Column("network_nodes", _WHOLE, "count", "Nodes of the network of the scene."),
+            Column(
+                "network_segments",
+                _WHOLE,
+                "count",
+                "Straight pieces of vessel of the network of the scene.",
+            ),
+            *_COUNTS_OF_SCENE,
+            Column(
+                "lumen_outside_slabs",
+                _NUMBER,
+                "share",
+                "Share of the lumen under the beam that lies in none of the slabs of "
+                "the scan.",
+            ),
+            Column(
+                "lumen_fraction_<slab>",
+                _NUMBER,
+                "share",
+                "Share of the field that lies over lumen in the slab. Empty for a "
+                "preset that was not rendered in that slab.",
+            ),
+            Column(
+                "lumen_unseen_<slab>",
+                _NUMBER,
+                "share",
+                "Share of the lumen of the slab that no A-scan sees, because it lies "
+                "under as many looks of blood as the device sees.",
+            ),
+            Column(
+                "flow_solved",
+                _TRUTH,
+                "",
+                "Whether the network of the scene carries a solved flow. Without one "
+                "every vessel is rendered as if its blood were fast.",
+            ),
+            Column(
+                "network_parameters",
+                _TEXT,
+                "",
+                "SHA-256 of the parameters with which the network of the scene was "
+                "made, as its description gives them, written as JSON with sorted keys.",
+            ),
+            Column(
+                "notes",
+                _JSON,
+                "",
+                "What the scene says of its network, a list of sentences: a slab that "
+                "is nearly empty, a flow that is not solved.",
+            ),
+            Column(
+                "run",
+                _TEXT,
+                "",
+                "Digest of the settings that every scan of the data set shares "
+                "(run.json).",
+            ),
+        ),
+    ),
+    "eyes.parquet": (
+        "One row per eye.",
+        (
+            Column("eye", _WHOLE, "", "Number of the eye."),
+            Column(
+                "seed",
+                _TEXT,
+                "",
+                "Seed of the eye as the description of its networks gives it, written "
+                "in digits.",
+            ),
+            Column(
+                "mirrored",
+                _TRUTH,
+                "",
+                "True for an eye that is written as a left eye.",
+            ),
+            Column(
+                "fovea_x_mm",
+                _NUMBER,
+                "mm",
+                "x of the centre of the fovea, which is the origin of the frame.",
+            ),
+            Column("fovea_y_mm", _NUMBER, "mm", "y of the centre of the fovea."),
+            Column(
+                "disc_x_mm",
+                _NUMBER,
+                "mm",
+                "x of the centre of the optic disc. Empty where the description of "
+                "the networks names no disc.",
+            ),
+            Column("disc_y_mm", _NUMBER, "mm", "y of the centre of the optic disc."),
+            Column("disc_radius_mm", _NUMBER, "mm", "Radius of the optic disc."),
+            Column(
+                "anat_<name>",
+                _NUMBER,
+                "",
+                "Every other number that the description of the networks gives among "
+                "the landmarks of the eye, under its name there: a place as two "
+                "columns, <name>_x and <name>_y, and what lies inside an entry under "
+                "the names of both. Lengths are mm.",
+            ),
+            Column(
+                "trait_<name>",
+                _NUMBER,
+                "",
+                "Every number that the description of the networks gives among the "
+                "traits of the eye, under its name there.",
+            ),
+            Column(
+                "scenes",
+                _WHOLE,
+                "count",
+                "Scenes of the eye in the data set: its fields of view times its " "presets.",
+            ),
+            Column("scans", _WHOLE, "count", "Scans of the eye in the data set."),
+            Column(
+                "network_nodes",
+                _WHOLE,
+                "count",
+                "Nodes of the networks of those scenes, a network counted once for "
+                "every scene that was made of it.",
+            ),
+            Column(
+                "network_segments",
+                _WHOLE,
+                "count",
+                "Straight pieces of vessel of the networks of those scenes, counted in "
+                "the same way.",
+            ),
+        ),
+    ),
+}
+_SCANS, _EYES = TABLES
+_SHARED = (_README, _DICTIONARY, _RUN_FILE, _DATASET_FILE, _LABELS_FILE, _SCANS, _EYES)
+# What the row of a scan holds beside the columns of its table.
+_ROW_NETWORK = "network"
+
+# Every kind of picture file by the pattern of its place, with the depth of a pixel
+# and the meaning of its values. <slab> stands for the name of a slab, <id> for the
+# name of a scan, <name> for the name of a label, <folder> for a folder of the harness
+# and <label> for one of its label folders.
+PICTURES: dict[str, tuple[str, str]] = {
+    "images/<slab>/<id>.png": (
+        "8 bit",
+        "The exported picture of the slab: grey levels from 0, the black of the "
+        "display, to 255, its white.",
+    ),
+    "raw/<slab>/<id>.png": (
+        "8 bit",
+        "The picture of a slab from which the device removes projections, before that "
+        "removal: the same grey levels.",
+    ),
+    "labels_png/<name>/<id>.png": (
+        "8 bit",
+        "A label as a picture. A label of truth values: 0 False, 255 True. A label of "
+        "codes: the code of every pixel, as labels.json gives the codes.",
+    ),
+    "harness/<folder>/images/<id>.png": (
+        "8 bit",
+        "The picture of the slab of the folder: the file under images/ once more.",
+    ),
+    "harness/<folder>/labels/<label>/<id>.png": (
+        "8 bit",
+        "The label of a policy as the harness reads it: 0 background, 255 vessel.",
+    ),
+}
+
+
+def other_files(
+    fine_labels: bool = False, keep_networks: bool = False, harness: bool = True
+) -> dict[str, str]:
+    """The files of a data set that are neither tables nor pictures, by the patterns
+    of their places, with what they hold.
+
+    ``<id>`` stands for the name of a scan, ``<prefix>`` for the beginning of the names
+    of the files of a network and ``<folder>`` for a folder of the harness. The label
+    files on the fine grid, the networks and the harness folders are among them if the
+    data set has them.
+    """
+    files = {
+        "README.md": "What the data set is, how it was made and what it is not.",
+        "DATA_DICTIONARY.md": "This description of every file, column, picture and label.",
+        "run.json": "The settings that every scan of the data set shares, and their "
+        "digest: the format, the package, the presets with all their numbers, the "
+        "fields, the slabs, the seed, the numbers of the randomiser and those that a "
+        "preset brings in their place, the policies of the labels and the overrides of "
+        "a params file.",
+        "dataset.json": "What the scans share, for a program to read: the command, "
+        "every preset with all its numbers and where each comes from, the presets that "
+        "carry a notice of their own with that notice, the policies of the labels with "
+        "their evidence, counts, and for every harness folder its training eyes, its "
+        "validation eyes and the scans that were left out.",
+        "labels.json": "The data dictionary of the labels: for every label its type, "
+        "the type in which a file holds it, its unit, its definition, the slabs that it "
+        "exists for and whether it has a form on the fine grid.",
+        "scans/<id>.json": "The row of one scan: the columns of scans.parquet under "
+        "their names, and under `network` what the description of its network says of "
+        "the eye (seed, landmarks, traits), of which eyes.parquet is made.",
+        "times/<id>.json": "The seconds that the steps of the scan took. No table "
+        "reads them: two runs of one data set differ in these files alone.",
+        "labels/<id>.npz": "Every label of the scan on the grid of its pictures, as a "
+        "compressed archive of arrays that numpy.load reads, under the names of "
+        "labels.json. A label of truth values is held as bytes: 0 False, 1 True.",
+    }
+    if fine_labels:
+        files["labels_fine/<id>.npz"] = (
+            "The labels that have a form on the fine grid, four times as many pixels "
+            "a side as there are A-scans: each under its name with _fine after it."
+        )
+    if keep_networks:
+        holds = (
+            "The nodes of the network of a scene.",
+            "Its straight pieces of vessel.",
+            "The surfaces between the layers of its retina.",
+            "Its description. <prefix> is e<eye>_f<field>_p<number of the preset>; the "
+            "four files are a network of the exchange format of the package.",
+        )
+        files.update(
+            {
+                f"networks/<prefix>{ending}": said
+                for ending, said in zip(_NETWORK_FILES, holds)
+            }
+        )
+    if harness:
+        files["harness/<folder>/meta.json"] = (
+            "What the evaluation harness reads of a folder: its layout, its name, the "
+            "size of a pixel, the device, the slab, and for every label folder how "
+            "its label was made. Under `notice` the notice that the preset of the "
+            "folder carries, which goes with a copy of the folder, or null for a "
+            "preset that carries none."
+        )
+    return files
+
+
+# What the pictures are known not to show as real ones do. Each sentence stands for a
+# finding of the experiments with which the instrument was designed, on networks that
+# stood in for those of a capillary model; none was measured again for a data set.
+KNOWN_MISSES: tuple[str, ...] = (
+    "The brightness of capillaries against wide vessels and the fullness of a slab are "
+    "not met together: with every vessel rendered as if its blood were fast, the slabs "
+    "of a 3 mm field hold more vessel than real ones do.",
+    "The beading of capillaries and the grain of wide vessels are not met together: on "
+    "the AngioVue presets both lie at the edge of what real pictures have, and no "
+    "preset of a device that scans one volume has both.",
+    "The slab of both complexes is not met together with the two single slabs: it is "
+    "fuller and brighter than a real one, more so than either of them.",
+    "One rule does not cut the deep slab of a Triton and of a PLEX Elite: every device "
+    "has a slab rule of its own, and with it the deep slabs of the AngioVue and Triton "
+    "presets are still too full.",
+    "The share of black pixels of a picture is near the real one on angiovue_3mm and "
+    "on the Triton presets, half of it on plex_3mm and far too small on "
+    "angiovue_6mm_hd and plex_6mm.",
+    "The capillaries of the deep slab are less beaded than real ones on the AngioVue "
+    "and Triton presets, and the contrast between a ridge and the gap beside it has "
+    "not been measured there.",
+    "The mix of bright lines, dark lines and breaks that the movement of an eye leaves "
+    "in a picture is not met: every rate is a start value, and those of the Triton "
+    "presets give too many bright lines.",
+    "Four targets on the straight channels of a bench are not met, and nothing in the "
+    "instrument mends them: the widening of a vessel changes with its lumen, the "
+    "plateau of a wide channel falls too little with the sampling step, wide vessels "
+    "are too narrow as a PLEX Elite shows a picture, and the spread of the background "
+    "does not fall against its mean with the signal strength of a scan.",
+    "A scan of low signal strength does not lose capillaries, as real scans do: a "
+    "weaker signal lowers the noise alone.",
+    "How much the labels of the policies mark has not been held against the labels of "
+    "the public data sets whose graders they follow.",
+    "No panel has judged a picture of this instrument. Pictures of two earlier forms "
+    "of the chain were told from real ones at once, by judges that were AI vision "
+    "models, not ophthalmologists or trained graders.",
+    "The plateau of a wide vessel does not change with its width: real AngioVue and "
+    "PLEX Elite pictures show a wider vessel darker and real Triton pictures brighter. "
+    "Only the local background of plex_3mm gives a fall.",
+    "After the removal of projections the deep picture of a Triton preset correlates "
+    "less with the superficial one than real pairs do.",
+    "The removal of projections of plex_6mm leaves too little of a wide superficial "
+    "vessel in the deep picture.",
+    "Measured on the chain as it is built, with the smoothing of a preset: a thin "
+    "vessel is widened more than a wide one, the plateau of a wide channel falls too "
+    "little with the sampling step, channels of 8 to 24 um read darker against a wide "
+    "channel than a published bench has them, and the local background and the row "
+    "offsets of plex_3mm narrow a wide vessel.",
+    "The edge of a wide vessel is sharper than in real pictures under every form of "
+    "the instrument that was tried, and the smoothing of a preset must not be fitted "
+    "on it.",
+    "Capillary ridges are about a micrometre narrower than real ones where real "
+    "layouts of vessels were rendered; whether the beam or the blur is too small is "
+    "open.",
+    "Rendered capillary beds are too closed and real ones are open: at equal length of "
+    "centre line far more of the dark ground of a rendered superficial slab is "
+    "enclosed by vessels, under every form of the instrument that was tried. How much "
+    "of that is the network's and how much the instrument's has not been separated.",
+    "The capillaries of rendered networks are less beaded than real ones. A network "
+    "may lack a source of beading that a real bed has; what a rendering keeps of the "
+    "beading of its network without speckle has not been measured.",
+    "What the floor between the vessels of a real capillary bed holds, and whether the "
+    "floor of a preset and the density of the bed have to be set together, is open.",
+    "What differs between two scans of one eye beyond noise, motion and settings is "
+    "not modelled: real pairs of scans differ in more.",
+)
+
+
+# ----------------------------------------------------------------------------
+# plain values, digests and the bytes of a file
+# ----------------------------------------------------------------------------
+def _plain(value: Any) -> Any:
+    """A value as a JSON file holds it: dicts with text for keys, lists, text, finite
+    numbers, truth values and None. A number that is not finite becomes its name."""
+    if isinstance(value, Mapping):
+        return {str(key): _plain(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_plain(item) for item in value]
+    if isinstance(value, np.ndarray):
+        return _plain(value.tolist())
+    if isinstance(value, np.generic):
+        return _plain(value.item())
+    if isinstance(value, float) and not math.isfinite(value):
+        return repr(value)
+    return value
+
+
+def _json(value: Any) -> bytes:
+    """The bytes of a JSON file that holds ``value``."""
+    return (json.dumps(_plain(value), indent=1, allow_nan=False) + "\n").encode("utf-8")
+
+
+def _sha256(value: Any) -> str:
+    """SHA-256 of a value written as JSON with sorted keys."""
+    written = json.dumps(_plain(value), sort_keys=True, allow_nan=False)
+    return hashlib.sha256(written.encode("utf-8")).hexdigest()
+
+
+def _png(picture: np.ndarray) -> bytes:
+    """The bytes of a PNG file that holds an 8-bit grey picture."""
+    buffer = io.BytesIO()
+    Image.fromarray(np.ascontiguousarray(picture, dtype=np.uint8)).save(buffer, format="PNG")
+    return buffer.getvalue()
+
+
+def _npz(arrays: Mapping[str, np.ndarray]) -> bytes:
+    """The bytes of a compressed archive of arrays, as ``numpy.load`` reads one,
+    without the time of writing: the same arrays give the same bytes."""
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        for name, array in arrays.items():
+            member = zipfile.ZipInfo(f"{name}.npy")
+            member.compress_type = zipfile.ZIP_DEFLATED
+            with archive.open(member, "w", force_zip64=True) as file:
+                np.lib.format.write_array(
+                    file, np.ascontiguousarray(array), allow_pickle=False
+                )
+    return buffer.getvalue()
+
+
+def _parquet(columns: Sequence[Column], rows: Sequence[Mapping[str, Any]]) -> bytes:
+    """The bytes of a parquet file with these columns, each of the type of its kind,
+    and one row for each of ``rows``: nothing else, so that the same rows give the
+    same bytes."""
+    arrays = [
+        pa.array([row.get(column.name) for row in rows], type=_ARROW[column.kind])
+        for column in columns
+    ]
+    table = pa.Table.from_arrays(arrays, names=[column.name for column in columns])
+    buffer = io.BytesIO()
+    pq.write_table(table, buffer)
+    return buffer.getvalue()
+
+
+def _write(path: Path, data: bytes) -> None:
+    """Write a file of a scan; its directory is made."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+
+
+def _write_whole(path: Path, data: bytes, own: bool = False) -> None:
+    """Write a file so that it is there whole or not at all: under another name beside
+    it, which is then given its name. With ``own`` that other name is this process's
+    alone, for a file that several processes may write at the same time."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    part = path.with_name(f"{path.name}.{os.getpid()}.part" if own else f"{path.name}.part")
+    part.write_bytes(data)
+    os.replace(part, path)
+
+
+def _put(path: Path, data: bytes) -> bool:
+    """Write a file of the closing step unless it holds these bytes already; whether
+    it was written."""
+    if path.is_file() and path.read_bytes() == data:
+        return False
+    _write_whole(path, data)
+    return True
+
+
+def _wrapped(text: str, first: str = "", rest: str = "") -> list[str]:
+    """A paragraph as lines of a document."""
+    return textwrap.wrap(
+        text,
+        width=88,
+        initial_indent=first,
+        subsequent_indent=rest,
+        break_long_words=False,
+        break_on_hyphens=False,
+    )
+
+
+def _counted(number: int, thing: str) -> str:
+    return f"{number:,} {thing}" if number == 1 else f"{number:,} {thing}s"
+
+
+def _shortened(value: Any, length: int = 80) -> str:
+    """A value as a message shows it: written out, or the beginning of it with its
+    length where it is long."""
+    text = repr(value)
+    return (
+        text if len(text) <= length else f"{text[: length - 20]}... ({len(text)} characters)"
+    )
+
+
+def _listed(names: Sequence[Any], limit: int = 3) -> str:
+    """The first names of a list, in quotes, and how many more there are."""
+    shown = ", ".join(repr(str(name)) for name in names[:limit])
+    return shown + (f" and {len(names) - limit} more" if len(names) > limit else "")
+
+
+def _joined(names: Sequence[str], mark: str = "`") -> str:
+    """Names in a sentence: `a`, `b` and `c`, each between two of ``mark``."""
+    quoted = [f"{mark}{name}{mark}" for name in names]
+    if len(quoted) <= 1:
+        return "".join(quoted)
+    return f"{', '.join(quoted[:-1])} and {quoted[-1]}"
+
+
+# ----------------------------------------------------------------------------
+# fields, names and seeds
+# ----------------------------------------------------------------------------
+@dataclass(frozen=True)
+class _Field:
+    """A field of view: its name in the names of files, the three numbers that stand
+    for it in a seed, and its centre in mm where it was given by one."""
+
+    name: str
+    code: tuple[int, int, int]
+    centre_mm: tuple[float, float] | None
+
+
+def _is_number(value: Any) -> bool:
+    """Whether a value is a finite number, which a truth value is not."""
+    try:
+        return not isinstance(value, (bool, np.bool_, str)) and math.isfinite(value)
+    except (TypeError, ValueError):
+        return False
+
+
+def _field(given: Any) -> _Field:
+    """The field that an entry of ``fields`` names: ``fovea``, ``disc``, ``temporal``,
+    or a centre (x, y) in mm, which is rounded to whole micrometres."""
+    if isinstance(given, str):
+        if given not in _NAMED_FIELDS:
+            raise ValueError(
+                f"Unknown field {given!r}. A field is one of {list(_NAMED_FIELDS)} or a "
+                "centre (x, y) in mm."
+            )
+        return _Field(given, (_NAMED_FIELDS[given], 0, 0), None)
+    if not _is_pair(given):
+        raise ValueError(
+            f"A field is one of {list(_NAMED_FIELDS)} or a centre (x, y) in mm, two "
+            f"finite numbers; got {given!r}."
+        )
+    x_um, y_um = (int(np.rint(1000.0 * float(value))) for value in given)
+    if max(abs(x_um), abs(y_um)) > _CENTRE_SHIFT_UM:
+        raise ValueError(
+            f"The centre of a field lies within {_CENTRE_SHIFT_UM // 1000:,} mm of the "
+            f"fovea along each axis; got {given!r}."
+        )
+    return _Field(
+        f"c{x_um:+05d}_{y_um:+05d}",
+        (_CENTRE_FIELD, x_um + _CENTRE_SHIFT_UM, y_um + _CENTRE_SHIFT_UM),
+        (x_um / 1000.0, y_um / 1000.0),
+    )
+
+
+def _scan_id(eye: int, field: str, number: int, scan: int, digits: int) -> str:
+    """The name of a scan: the eye padded with zeros, the name of the field, the
+    number of the preset and the number of the scan."""
+    return f"{_scene_prefix(eye, field, number, digits)}_s{scan:03d}"
+
+
+def _scene_prefix(eye: int, field: str, number: int, digits: int) -> str:
+    """The name of a scene, with which the names of its scans and of the files of its
+    network begin."""
+    return f"e{eye:0{digits}d}_f{field}_p{number}"
+
+
+def _generator_of(stream: str, seed: int, *key: int) -> np.random.Generator:
+    """The generator of one stream of random numbers of the command."""
+    words = [seed, DATASET_STREAMS[stream], *key]
+    return np.random.default_rng(np.random.SeedSequence(words))
+
+
+def _scan_seed(seed: int, eye: int, field: _Field, number: int, scan: int) -> int:
+    """The seed of one scan: the first 64-bit word of the seed sequence of the seed of
+    the data set, the stream of the scans, the eye, the field, the number of the
+    preset and the number of the scan."""
+    words = [seed, DATASET_STREAMS["scan"], eye, *field.code, number, scan]
+    return int(np.random.SeedSequence(words).generate_state(1, np.uint64)[0])
+
+
+def _fixation(
+    seed: int, eye: int, field: _Field, number: int, most_mm: tuple[float, float]
+) -> tuple[float, float]:
+    """The fixation offset of a scene in mm, along x and along y: two normal numbers
+    with the standard deviation ``FIXATION_SD_MM``, x first, each cut at what
+    ``most_mm`` allows along its axis."""
+    drawn = _generator_of("fixation", seed, eye, *field.code, number).standard_normal(2)
+    along_x, along_y = (
+        float(np.clip(FIXATION_SD_MM * value, -most, most))
+        for value, most in zip(drawn, most_mm)
+    )
+    return along_x, along_y
+
+
+def _is_left(seed: int, eye: int) -> bool:
+    """Whether an eye is written as a left eye: one uniform number below one half."""
+    return bool(_generator_of("side", seed, eye).random() < _LEFT_EYES)
+
+
+def _named_centre(field: _Field, anat: Mapping[str, Any], where: str) -> tuple[float, float]:
+    """The centre of a field in mm, without a fixation offset: a landmark of the eye,
+    the place of the field ``temporal``, or the centre that was given."""
+    if field.centre_mm is not None:
+        return field.centre_mm
+    if field.name == "temporal":
+        return _TEMPORAL_MM
+    place = anat.get(field.name) if isinstance(anat, Mapping) else None
+    if not _is_pair(place):
+        raise DatasetError(
+            f"{where}: the landmarks of the eye name no {field.name} (x and y in mm), "
+            f"about which the field {field.name!r} lies."
+        )
+    return float(place[0]), float(place[1])
+
+
+def _number_of(device: Preset) -> int:
+    """The number of a preset: the place of its name in ``PRESETS``. A preset whose
+    pattern or whose picture is larger than a data set takes is refused by the name of
+    the field: a scene would take memory without a bound."""
+    if not isinstance(device, Preset) or device.name not in PRESETS:
+        name = getattr(device, "name", device)
+        raise ValueError(
+            f"A scene of a data set is that of a preset of presets.PRESETS, or of one "
+            f"that was made of it and has its name; got {name!r}. presets.PRESETS has: "
+            f"{list(PRESETS)}."
+        )
+    for field, most in (
+        ("a_scans", _MOST_A_SCANS),
+        ("b_scans", _MOST_A_SCANS),
+        ("export_pixels", _MOST_PIXELS),
+    ):
+        if getattr(device, field) > most:
+            raise ValueError(
+                f"Field {field!r} of the preset {device.name!r} is "
+                f"{getattr(device, field):,}; a data set takes {most:,} at the most, "
+                "because a scene and a picture take memory with the square of it."
+            )
+    return list(PRESETS).index(device.name)
+
+
+# ----------------------------------------------------------------------------
+# what a run is asked for: the door
+# ----------------------------------------------------------------------------
+@dataclass(frozen=True)
+class _Run:
+    """The settings of a run, checked: what every scan of a data set shares.
+
+    ``settings`` is what ``run.json`` holds of them, in plain values, and ``digest``
+    its digest. ``devices`` are the presets as they are used, by their names in the
+    order of ``PRESETS``; ``slabs`` the slabs that are rendered of each and
+    ``policies`` the policies whose labels are made for each. ``fields`` are the
+    fields of view, ``randomiser`` the numbers of the randomiser that the params give,
+    which stand in the place of its own and of those that a preset brings, and
+    ``of_the_eye`` the sections of the params that are for the eye and its networks.
+    """
+
+    settings: dict[str, Any]
+    digest: str
+    devices: dict[str, Preset]
+    slabs: dict[str, tuple[str, ...]]
+    policies: dict[str, dict[str, labels.Policy]]
+    fields: tuple[_Field, ...]
+    randomiser: dict[str, Any]
+    of_the_eye: dict[str, dict[str, Any]]
+
+    @property
+    def seed(self) -> int:
+        return int(self.settings["seed"])
+
+    @property
+    def digits(self) -> int:
+        return int(self.settings["eye_digits"])
+
+
+def _names(given: Any, what: str, known: Sequence[str]) -> list[str]:
+    """Names that are given as a list or as one text with commas between: each once,
+    each one of ``known``, and one at the least."""
+    if isinstance(given, str):
+        names = [name.strip() for name in given.split(",") if name.strip()]
+    elif isinstance(given, Sequence):
+        names = list(given)
+    else:
+        names = [given]
+    for name in names:
+        if not isinstance(name, str):
+            raise ValueError(
+                f"A {what} is named by a text; got a value of the type "
+                f"{type(name).__name__}. The {what}s are: {list(known)}."
+            )
+        if name not in known:
+            raise ValueError(f"Unknown {what} {name!r}. The {what}s are: {list(known)}.")
+        if names.count(name) > 1:
+            raise ValueError(f"The {what} {name!r} is named twice.")
+    if not names:
+        raise ValueError(
+            f"A data set needs one {what} or more. The {what}s are: {list(known)}."
+        )
+    return names
+
+
+def _eyes(given: Any) -> list[int]:
+    """The eyes that are asked for, in their order: whole numbers from 0 up, as a
+    list, or as text with ranges (``"0-99,205"``). A ``ValueError`` names an entry that
+    is no eye, a range that runs backwards, an eye that is named twice, a command
+    without an eye and one with more eyes than a command takes."""
+
+    def refused(reason: str) -> ValueError:
+        return ValueError(
+            "The eyes of a data set are whole numbers from 0 up, each named once: a "
+            f"list of them, or text with ranges such as 0-99,205. {reason}"
+        )
+
+    shown = _shortened(given)
+    too_many = refused(
+        f"A command takes {MAX_EYES:,} eyes at the most, and {shown} names more: more "
+        "are taken for a slip of the pen."
+    )
+    most_digits = len(str(_MOST_EYE))
+    numbers: list[int] = []
+    if isinstance(given, str):
+        for entry in given.split(","):
+            entry = entry.strip()
+            if not entry:
+                continue
+            ends = [end.strip() for end in entry.split("-")]
+            in_digits = all(end.isascii() and end.isdigit() for end in ends)
+            if len(ends) > 2 or not in_digits:
+                raise refused(
+                    "An eye is a whole number written in digits, and a range of eyes is "
+                    f"two of them with a hyphen between, like 0-99; got {entry!r} in "
+                    f"{shown}."
+                )
+            if any(len(end.lstrip("0")) > most_digits for end in ends):
+                raise refused(
+                    f"An eye is a whole number from 0 to {_MOST_EYE:,}, which a column of "
+                    f"whole numbers holds; got {_shortened(entry)}."
+                )
+            first, last = int(ends[0]), int(ends[-1])
+            if last < first:
+                raise refused(
+                    "A range of eyes runs from its smaller to its larger end; got "
+                    f"{entry!r} in {shown}."
+                )
+            if len(numbers) + (last - first + 1) > MAX_EYES:
+                raise too_many
+            numbers.extend(range(first, last + 1))
+    else:
+        entries = list(given) if isinstance(given, (Sequence, np.ndarray)) else [given]
+        if len(entries) > MAX_EYES:
+            raise too_many
+        for entry in entries:
+            try:
+                if isinstance(entry, (bool, np.bool_)):
+                    raise TypeError
+                number = operator.index(entry)
+            except TypeError:
+                number = -1
+            if number < 0:
+                raise refused(f"Got {_shortened(entry)} for an eye.")
+            numbers.append(number)
+    if not numbers:
+        raise refused(f"A data set needs one eye or more; got {shown}.")
+    seen: set[int] = set()
+    for number in numbers:
+        if number in seen:
+            raise refused(f"Eye {number} is named twice in {shown}.")
+        seen.add(number)
+    if max(numbers) > _MOST_EYE:
+        raise refused(
+            f"An eye is a whole number from 0 to {_MOST_EYE:,}, which a column of whole "
+            f"numbers holds; got {max(numbers)}."
+        )
+    return numbers
+
+
+def _is_pair(value: Any) -> bool:
+    """Whether a value is two finite numbers in a row."""
+    in_a_row = isinstance(value, (tuple, list, np.ndarray)) and len(value) == 2
+    return in_a_row and all(_is_number(entry) for entry in value)
+
+
+def _fields(given: Any) -> tuple[_Field, ...]:
+    """The fields of view that are asked for, each once: a list of names and of
+    centres (x, y) in mm, or one text with commas between, in which the two numbers
+    of a centre stand one after the other (``"fovea,1.5,-0.25"``)."""
+    if isinstance(given, str):
+        entries: list[Any] = []
+        words = [word.strip() for word in given.split(",") if word.strip()]
+        while words:
+            word = words.pop(0)
+            if word in _NAMED_FIELDS:
+                entries.append(word)
+                continue
+            try:
+                entries.append((float(word), float(words.pop(0))))
+            except (ValueError, IndexError):
+                raise ValueError(
+                    f"A field is one of {list(_NAMED_FIELDS)} or the x and the y of a "
+                    f"centre in mm, two numbers with a comma between; got {word!r} in "
+                    f"{given!r}."
+                ) from None
+    elif _is_pair(given):
+        entries = [given]
+    elif isinstance(given, Sequence):
+        entries = list(given)
+    else:
+        entries = [given]
+    made = [_field(entry) for entry in entries]
+    if not made:
+        raise ValueError(
+            f"A data set needs one field or more: {list(_NAMED_FIELDS)}, or a centre "
+            "(x, y) in mm."
+        )
+    for field in made:
+        if sum(other.name == field.name for other in made) > 1:
+            raise ValueError(f"The field {field.name!r} is named twice.")
+    return tuple(made)
+
+
+def _whole(value: Any, name: str, least: int, most: int) -> int:
+    """An argument that is a whole number between two bounds."""
+    try:
+        if isinstance(value, (bool, np.bool_)):
+            raise TypeError
+        number = operator.index(value)
+    except TypeError:
+        number = least - 1
+    if not least <= number <= most:
+        raise ValueError(
+            f"{name} takes a whole number from {least:,} to {most:,}; got {value!r}."
+        )
+    return number
+
+
+def _switch(value: Any, name: str) -> bool:
+    """An argument that is True or False."""
+    if not isinstance(value, (bool, np.bool_)):
+        raise ValueError(f"{name} takes True or False; got {value!r}.")
+    return bool(value)
+
+
+def _sections(params: Any) -> dict[str, dict[str, Any]]:
+    """The overrides of a params file by their sections, each a dict: every section
+    that there is, empty where none was given."""
+    if params is None:
+        params = {}
+    if not isinstance(params, Mapping):
+        raise ValueError(
+            f"The params of a data set are a dict of sections ({list(_SECTIONS)}), each "
+            f"a dict of names and values; got {params!r}."
+        )
+    unknown = sorted(str(name) for name in params if name not in _SECTIONS)
+    if unknown:
+        raise ValueError(
+            f"Unknown sections of the params: {unknown}. The sections are: "
+            f"{list(_SECTIONS)}."
+        )
+    made = {}
+    for name in _SECTIONS:
+        section = params.get(name)
+        if section is not None and not isinstance(section, Mapping):
+            raise ValueError(
+                f"Section {name!r} of the params is a dict of names and values; got "
+                f"{section!r}."
+            )
+        made[name] = dict(section or {})
+    fault = _not_plain(made, "params")
+    if fault:
+        raise ValueError(
+            f"The params hold what a JSON file does not hold: {fault}. They may hold "
+            "dicts, lists, text, finite numbers, True, False and None."
+        )
+    return made
+
+
+def _not_plain(value: Any, where: str) -> str | None:
+    """What a value holds that a JSON file does not, with its place, in words."""
+    if value is None or isinstance(value, (str, bool, int)):
+        return None
+    if isinstance(value, float):
+        return None if math.isfinite(value) else f"{where} is {value!r}"
+    if isinstance(value, (list, tuple)):
+        faults = (_not_plain(item, f"{where}[{number}]") for number, item in enumerate(value))
+        return next((fault for fault in faults if fault), None)
+    if isinstance(value, Mapping):
+        for key, item in value.items():
+            if not isinstance(key, (str, int)) or isinstance(key, bool):
+                return f"{where} has the key {key!r}"
+            fault = _not_plain(item, f"{where}[{key!r}]")
+            if fault:
+                return fault
+        return None
+    return f"{where} is of the type {type(value).__name__}"
+
+
+def _replaced(record: Any, changes: Any, place: str) -> tuple[Any, list[str]]:
+    """A record of a preset with the entries of ``changes`` in the place of its own,
+    and the places of the numbers that were replaced."""
+    kind = type(record).__name__
+    if not isinstance(changes, Mapping):
+        raise ValueError(
+            f"{place!r} takes a dict of fields of a {kind} and their values; got "
+            f"{changes!r}."
+        )
+    known = [field.name for field in dataclasses.fields(record)]
+    unknown = sorted(str(name) for name in changes if name not in known)
+    if unknown:
+        raise ValueError(f"Unknown fields {unknown} of {place!r}. A {kind} has: {known}.")
+    return dataclasses.replace(record, **changes), [f"{place}.{name}" for name in changes]
+
+
+def _device(name: str, changes: Any) -> tuple[Preset, list[str]]:
+    """The preset ``name`` with the overrides of a params file, whose nested entries
+    are made into the records of a preset, and the places of the numbers that were
+    replaced (``speckle_cv``, ``display.white``, ``noise.0.scale``,
+    ``slabs.deep.gain``), in the order of their names: the order in which a file
+    lists them is nothing that two commands for one data set have to share."""
+    base = PRESETS[name]
+    if not isinstance(changes, Mapping):
+        raise ValueError(
+            f"takes a dict of fields of a preset and their values; got {changes!r}."
+        )
+    given: dict[str, Any] = {}
+    places: list[str] = []
+    for field, value in changes.items():
+        if field == "name":
+            raise ValueError("a preset keeps its name, by which its device is known.")
+        if field in ("display", "motion"):
+            given[field], replaced = _replaced(getattr(base, field), value, field)
+        elif field == "noise":
+            if not isinstance(value, Mapping):
+                raise ValueError(
+                    "'noise' takes a dict with the zones 0 and 1, each a dict of fields "
+                    f"of a Noise and their values; got {value!r}."
+                )
+            zones, replaced = list(base.noise), []
+            for zone, of_zone in value.items():
+                if str(zone) not in ("0", "1"):
+                    raise ValueError(
+                        f"'noise' has the zones 0 (inner) and 1 (outer); got {zone!r}."
+                    )
+                number = int(str(zone))
+                zones[number], more = _replaced(zones[number], of_zone, f"noise.{number}")
+                replaced += more
+            given[field] = tuple(zones)
+        elif field == "slabs":
+            if not isinstance(value, Mapping):
+                raise ValueError(
+                    "'slabs' takes a dict of slabs, each a dict of fields of a SlabRule "
+                    f"and their values; got {value!r}."
+                )
+            slabs, replaced = dict(base.slabs), []
+            for slab, of_slab in value.items():
+                if slab in slabs:
+                    slabs[slab], more = _replaced(slabs[slab], of_slab, f"slabs.{slab}")
+                else:
+                    rule_fields = [entry.name for entry in dataclasses.fields(SlabRule)]
+                    if not isinstance(of_slab, Mapping) or sorted(of_slab) != sorted(
+                        rule_fields
+                    ):
+                        raise ValueError(
+                            f"the new slab {slab!r} takes the fields of a SlabRule, "
+                            f"{rule_fields}, each with its value; got {of_slab!r}."
+                        )
+                    slabs[slab] = SlabRule(**of_slab)
+                    more = [f"slabs.{slab}.{entry}" for entry in rule_fields]
+                replaced += more
+            given[field] = slabs
+        else:
+            given[str(field)], replaced = value, [str(field)]
+        places += replaced
+    return preset(name, **given), sorted(places)
+
+
+def _policies(section: Mapping[str, Any]) -> dict[str, labels.Policy]:
+    """The policies of a run: those of ``labels.POLICIES`` with the overrides of a
+    params file, field by field, and the policies that it gives under names of their
+    own. A record of the table that is changed has to have a tag of its own."""
+    made = dict(labels.POLICIES)
+    for name in section:
+        if not isinstance(name, str) or not re.fullmatch(r"\w+", name, flags=re.ASCII):
+            raise ValueError(
+                f"A policy has a name of letters, digits and underscores; got {name!r}."
+            )
+    # in the order of their names, whatever the order in which a file lists them
+    for name, fields in sorted(section.items()):
+        if not isinstance(fields, Mapping):
+            raise ValueError(
+                f"The policy {name!r} takes a dict of fields of a labels.Policy and their "
+                f"values; got {fields!r}."
+            )
+        known = [field.name for field in dataclasses.fields(labels.Policy)]
+        unknown = sorted(str(field) for field in fields if field not in known)
+        if unknown:
+            raise ValueError(
+                f"Unknown fields {unknown} of the policy {name!r}. A labels.Policy has: "
+                f"{known}."
+            )
+        if name in labels.POLICIES:
+            of_table = labels.POLICIES[name]
+            record = dataclasses.replace(of_table, **fields)
+            changed = dataclasses.replace(record, tag=of_table.tag) != of_table
+            if changed and record.tag == of_table.tag:
+                raise ValueError(
+                    f"The policy {name!r} is changed and keeps the tag {of_table.tag!r} of "
+                    "the record of the package. A rule that is changed gets a tag of "
+                    "its own (tag), by which a result that rests on it is told from "
+                    "one that rests on the other."
+                )
+        else:
+            missing = [field for field in ("slab", "kinds") if field not in fields]
+            if missing:
+                raise ValueError(
+                    f"The new policy {name!r} lacks {missing}: a labels.Policy needs its "
+                    "slab and its kinds of vessel."
+                )
+            record = labels.Policy(**fields)
+        made[name] = record
+    for name, record in made.items():
+        absent = [added for added in record.add if added not in made]
+        if absent:
+            raise ValueError(
+                f"The policy {name!r} adds the vessels of {absent}, which are no policies "
+                f"of the run: {list(made)}."
+            )
+    return made
+
+
+def _labels_described(
+    slabs: Sequence[str], policies: Mapping[str, Mapping[str, Any]]
+) -> dict[str, dict[str, str]]:
+    """What ``labels.LABELS`` says of every label of a scan with pictures of ``slabs``
+    and with the policies ``policies`` (their records in plain values), by the names
+    of the labels: its entries for a slab once for every slab, its entries for a bed
+    once for every bed, the entries that need neither, and the policies. A policy that
+    is not the record of the package has the entry of a policy that was given under a
+    name of its own."""
+    described: dict[str, dict[str, str]] = {}
+    for pattern, entry in labels.LABELS.items():
+        if pattern in labels.POLICIES or pattern == "<policy>":
+            continue
+        if "<slab>" in pattern:
+            names = [pattern.replace("<slab>", slab) for slab in slabs]
+        elif "<n>" in pattern:
+            names = [pattern.replace("<n>", str(bed)) for bed in _BEDS]
+        else:
+            names = [pattern]
+        described.update({name: dict(entry) for name in names})
+    for name, record in policies.items():
+        of_table = labels.POLICIES.get(name)
+        if of_table is not None and _plain(dataclasses.asdict(of_table)) == record:
+            described[name] = dict(labels.LABELS[name])
+        else:
+            described[name] = dict(labels.LABELS["<policy>"])
+            described[name]["slabs"] = f"{record['slab']}: the slab of its record"
+    return described
+
+
+def _stored_as(entry: Mapping[str, str]) -> str:
+    """The type in which a label file holds a label: a label of truth values is
+    held as bytes."""
+    return "uint8" if entry["dtype"] == "bool" else entry["dtype"]
+
+
+def _forms(fields: Mapping[str, Any]) -> dict[str, Any]:
+    """The forms of a preset, from its fields in plain values: the rules of the chain
+    between which the evidence has not decided, as the record of a shot names them."""
+    return {
+        "look_law": fields["look_law"],
+        "speckle_pairs": fields["speckle_pairs"],
+        "looks_rule": fields["looks_rule"],
+        "speckle_depth_um": fields["speckle_depth_um"],
+        "looks_max": fields["looks_max"],
+        "tail_by_calibre_um": fields["tail_by_calibre_um"],
+        "scale_per_um": [zone["scale_per_um"] for zone in fields["noise"]],
+    }
+
+
+def _policies_of(
+    policies: Mapping[str, labels.Policy], slabs: Sequence[str]
+) -> dict[str, labels.Policy]:
+    """The policies whose labels are made for a preset that is rendered in ``slabs``:
+    those for one of these slabs, without those that add the vessels of a policy
+    whose label is not made."""
+    kept = {name: record for name, record in policies.items() if record.slab in slabs}
+    while True:
+        fewer = {
+            name: record
+            for name, record in kept.items()
+            if all(added in kept for added in record.add)
+        }
+        if len(fewer) == len(kept):
+            return kept
+        kept = fewer
+
+
+def _run(
+    numbers: Sequence[int],
+    *,
+    presets: Any,
+    fields: Any,
+    scans_per_scene: Any,
+    amount: Any,
+    population: Any,
+    seed: Any,
+    slabs: Any,
+    given: bool,
+    legacy_networks: Any,
+    keep_networks: Any,
+    flow: Any,
+    harness: Any,
+    fine_labels: Any,
+    png_labels: Any,
+    fixation: Any,
+    mirror: Any,
+    eye_digits: Any,
+    params: Any,
+    recorded_digits: int | None = None,
+) -> _Run:
+    """The settings of a run, each checked by its name: ``ValueError`` for what a run
+    cannot be made with. ``given`` says whether the networks are given, and
+    ``recorded_digits`` are the digits of an eye in the names of a data set that is
+    taken up again. Every argument but the eyes is given by its name. Among what is
+    refused is a preset with a number that the chain cannot compute with: the
+    acquisition is asked whether it takes the nominal scan of each without motion
+    (``acquire.check_scan``)."""
+    names = _names(presets, "preset", list(PRESETS))
+    names = [name for name in PRESETS if name in names]
+    of_fields = tuple(sorted(_fields(fields), key=lambda field: field.code))
+    sections = _sections(params)
+    legacy = _switch(legacy_networks, "legacy_networks")
+    kept = _switch(keep_networks, "keep_networks")
+    with_flow = _switch(flow, "flow")
+    with_harness = _switch(harness, "harness") and not legacy
+    if legacy and not given:
+        raise ValueError(
+            "legacy_networks says how the networks of a directory are read: it needs "
+            "that directory (networks)."
+        )
+    if legacy and kept:
+        raise ValueError(
+            "A network of before the exchange format had a version is no network of "
+            "the format and cannot be kept as one (keep_networks with legacy_networks)."
+        )
+    acting_on_nothing = [name for name in _OF_THE_EYE if sections[name]]
+    if given and acting_on_nothing:
+        raise ValueError(
+            f"The sections {acting_on_nothing} of the params are for an eye that is "
+            "grown and for the networks that are made of it; the networks of this run "
+            "are given, so these sections would act on nothing."
+        )
+
+    unused = sorted(str(name) for name in sections["presets"] if name not in names)
+    if unused:
+        raise ValueError(
+            f"Section 'presets' of the params names {unused}, which are no presets of "
+            f"this run: {names}."
+        )
+    devices, replaced = {}, {}
+    for name in names:
+        try:
+            devices[name], replaced[name] = _device(name, sections["presets"].get(name, {}))
+        except (ValueError, TypeError) as error:
+            raise ValueError(
+                f"Section 'presets' of the params, preset {name!r}: {error}"
+            ) from None
+    numbers_of = {name: _number_of(device) for name, device in devices.items()}
+
+    of_slabs: dict[str, tuple[str, ...]] = {}
+    for name, device in devices.items():
+        if slabs is None:
+            of_slabs[name] = tuple(device.slabs)
+            continue
+        try:
+            asked = _names(slabs, "slab", list(device.slabs))
+        except ValueError as error:
+            raise ValueError(f"The slabs of the preset {name!r}: {error}") from None
+        of_slabs[name] = tuple(slab for slab in device.slabs if slab in asked)
+    for name, device in devices.items():
+        wide = device.field_mm > _TEMPORAL_WIDEST_MM
+        if wide and any(field.name == "temporal" for field in of_fields):
+            raise ValueError(
+                f"The field 'temporal' is offered for a preset with a field of up to "
+                f"{_TEMPORAL_WIDEST_MM:g} mm; the preset {name!r} has {device.field_mm:g} "
+                "mm, whose corners would lie beyond what a network can be built for."
+            )
+
+    for name, device in devices.items():
+        try:
+            acquire.check_scan(
+                device, 0, randomise.Acquisition(motion=0.0), list(of_slabs[name])
+            )
+        except ValueError as error:
+            of_params = (
+                "Section 'presets' of the params, preset" if replaced[name] else "Preset"
+            )
+            raise ValueError(f"{of_params} {name!r}: {error}") from None
+
+    count = _whole(scans_per_scene, "scans_per_scene", 1, _MOST_SCANS)
+    of_seed = randomise.checked_seed(seed)
+    try:
+        randomiser = randomise.parameters(sections["randomise"])
+    except ValueError as error:
+        raise ValueError(f"Section 'randomise' of the params: {error}") from None
+    randomise.draw(devices[names[0]], 0, amount, population, params=sections["randomise"])
+
+    policies: dict[str, labels.Policy] = {}
+    if legacy and sections["labels"]:
+        raise ValueError(
+            "Section 'labels' of the params gives policies, and no label of a policy "
+            "can be made for a network of before the exchange format had a version "
+            "(legacy_networks)."
+        )
+    if not legacy:
+        try:
+            policies = _policies(sections["labels"])
+        except (ValueError, TypeError) as error:
+            raise ValueError(f"Section 'labels' of the params: {error}") from None
+    every_slab = list(dict.fromkeys(slab for name in names for slab in devices[name].slabs))
+    taken = _labels_described(every_slab, {})
+    for name in policies:
+        if name in taken or name.endswith("_fine"):
+            raise ValueError(
+                f"Section 'labels' of the params gives a policy the name {name!r}, which "
+                "is the name of another label, or ends as the name of a label on the "
+                "fine grid does."
+            )
+    of_policies = {name: _policies_of(policies, of_slabs[name]) for name in names}
+
+    needed = len(str(max(numbers)))
+    if eye_digits is not None:
+        digits = _whole(eye_digits, "eye_digits", 1, len(str(_MOST_EYE)))
+    elif recorded_digits is not None:
+        digits = recorded_digits
+    else:
+        digits = max(_LEAST_EYE_DIGITS, needed)
+    if digits < needed:
+        raise ValueError(
+            f"The largest eye of this command, {max(numbers)}, has {needed} digits, and "
+            f"the names of the data set give an eye {digits} (eye_digits): they would "
+            "no longer sort by eye. A data set that is to hold such eyes is begun with "
+            "that many digits."
+        )
+
+    recorded = network.package_version()
+    plain_devices = {}
+    for name, device in devices.items():
+        of_device = _plain(dataclasses.asdict(device))
+        plain_devices[name] = {
+            "number": numbers_of[name],
+            "digest": digest(device),
+            "replaced": replaced[name],
+            "randomise": {
+                place: value
+                for place, value in RANDOMISER[name].items()
+                if place not in sections["randomise"]
+            },
+            "slabs": list(of_slabs[name]),
+            "policies": list(of_policies[name]),
+            "forms": _forms(of_device),
+            "fields": of_device,
+        }
+    settings = {
+        "format_version": FORMAT_VERSION,
+        "package": {
+            "version": recorded.split("+")[0],
+            "as_installed": bool(network.runs_as_installed()),
+        },
+        "seed": str(of_seed),
+        "presets": plain_devices,
+        "fields": [field.name for field in of_fields],
+        "scans_per_scene": count,
+        "amount": float(amount) + 0.0,
+        "population": population,
+        "fixation": _switch(fixation, "fixation"),
+        "mirror": _switch(mirror, "mirror"),
+        "networks": {"given": given, "legacy": legacy, "kept": kept, "flow": with_flow},
+        "labels": {
+            "fine": _switch(fine_labels, "fine_labels"),
+            "png": _switch(png_labels, "png_labels"),
+            "harness": with_harness,
+            "policies": {
+                name: _plain(dataclasses.asdict(record)) for name, record in policies.items()
+            },
+        },
+        "randomise": _plain(randomiser),
+        "settings_not_rendered": {},
+        "params": _plain({name: section for name, section in sections.items() if section}),
+        "eye_digits": digits,
+    }
+    return _Run(
+        settings=settings,
+        digest=_sha256(settings),
+        devices=devices,
+        slabs=of_slabs,
+        policies=of_policies,
+        fields=of_fields,
+        randomiser=dict(sections["randomise"]),
+        of_the_eye={name: sections[name] for name in _OF_THE_EYE},
+    )
+
+
+# ----------------------------------------------------------------------------
+# the networks of the scenes
+# ----------------------------------------------------------------------------
+@dataclass(frozen=True)
+class _Network:
+    """The network of a scene with its surfaces: nodes, segments and description as
+    the instrument reads them, the layer grid where it is a network of the exchange
+    format, and the name by which a message knows it."""
+
+    nodes: pd.DataFrame
+    segments: pd.DataFrame
+    meta: dict[str, Any]
+    surfaces: Surfaces
+    layer_grid: dict[str, np.ndarray] | None
+    name: str
+
+
+@dataclass(frozen=True)
+class _Made:
+    """A scene as a run builds it: the scene, its network, the centre of its field
+    with the fixation offset that it holds (mm), whether the network carries a solved
+    flow, and the seconds that network and scene took."""
+
+    scene: Scene
+    network: _Network
+    centre_mm: tuple[float, float]
+    fixation_mm: tuple[float, float]
+    flow_solved: bool
+    seconds: dict[str, float]
+
+
+def _generator() -> tuple[Any, Any]:
+    """The two modules of the generator of capillary beds, or a ``ValueError`` that
+    says that the package has none yet."""
+    wanted = [f"vivarium_eye_vessels.retina.{name}" for name in _GENERATOR]
+    try:
+        capillaries, wiring = (importlib.import_module(name) for name in wanted)
+    except ModuleNotFoundError as error:
+        if error.name not in wanted:
+            raise
+        raise ValueError(
+            "The package has no generator of capillary beds yet (retina.capillaries, "
+            "retina.wiring), so the network of an eye cannot be grown. A data set is "
+            "made of networks that are given: the files of the exchange format of "
+            "each scene, in a directory (networks, --networks)."
+        ) from None
+    return capillaries, wiring
+
+
+def _networks_directory(networks: Any) -> Path | None:
+    """The directory of the networks that are given, or None after the check that
+    the package can grow one."""
+    if networks is None:
+        _generator()
+        return None
+    try:
+        directory = Path(networks)
+    except TypeError:
+        raise ValueError(
+            f"networks takes the directory that holds the networks; got {networks!r}."
+        ) from None
+    if not directory.is_dir():
+        raise ValueError(f"The directory of the networks, {directory}, is no directory.")
+    return directory
+
+
+def _description_of(prefix: Path) -> dict[str, Any]:
+    """What the description of the network with the names ``prefix`` holds. A
+    :class:`DatasetError` names a description that cannot be read or that is no
+    description: a JSON file that holds entries by their names."""
+    path = prefix.with_name(f"{prefix.name}{_NETWORK_FILES[-1]}")
+    try:
+        described = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        raise DatasetError(
+            f"The network {prefix.name} cannot be read: its description {path.name} is no "
+            f"JSON file that can be read ({error})."
+        ) from None
+    if not isinstance(described, dict):
+        raise DatasetError(
+            f"The network {prefix.name} cannot be read: its description {path.name} holds "
+            "no entries by their names, as the description of a network does."
+        )
+    return described
+
+
+def _read_network(prefix: Path, legacy: bool) -> _Network:
+    """The network whose files begin with ``prefix``: the four files of the exchange
+    format, or the three or four of a network of before the format had a version. A
+    :class:`DatasetError` names the file that is missing or cannot be read, and says
+    what a network breaks of the rules of the format."""
+    of_nodes, of_segments, of_layers, description = (
+        prefix.with_name(f"{prefix.name}{ending}") for ending in _NETWORK_FILES
+    )
+    needed = [of_nodes, of_segments, description, *(() if legacy else (of_layers,))]
+    missing = [path.name for path in needed if not path.is_file()]
+    if missing:
+        raise DatasetError(
+            f"The network {prefix.name} cannot be read: "
+            + ("the file" if len(missing) == 1 else "the files")
+            + f" {_listed(missing, limit=len(missing))} "
+            + ("is" if len(missing) == 1 else "are")
+            + f" missing in {prefix.parent}."
+        )
+    described = _description_of(prefix)
+    if of_layers.is_file():
+        try:
+            held = _arrays_of(of_layers)
+        except (OSError, ValueError, zipfile.BadZipFile) as error:
+            raise DatasetError(
+                f"The network {prefix.name} cannot be read: its layer file "
+                f"{of_layers.name} is no archive of arrays that numpy.load reads "
+                f"({error})."
+            ) from None
+        no_numbers = [name for name, (kind, _) in held.items() if kind == "object"]
+        if no_numbers:
+            raise DatasetError(
+                f"The network {prefix.name} cannot be read: its layer file "
+                f"{of_layers.name} holds {_listed(no_numbers)} as arrays of objects. A "
+                "layer file holds arrays of numbers, and nothing else is read from one."
+            )
+    try:
+        if not legacy:
+            nodes, segments, meta, grid = interchange.load(prefix)
+            return _Network(nodes, segments, meta, from_layer_grid(grid), grid, prefix.name)
+        old_grid = None
+        if of_layers.is_file():
+            with np.load(of_layers, allow_pickle=False) as arrays:
+                old_grid = {name: arrays[name] for name in arrays.files}
+        nodes, segments, meta, surfaces = legacy_network(
+            pd.read_parquet(of_nodes),
+            pd.read_parquet(of_segments),
+            described,
+            layer_grid=old_grid,
+        )
+        return _Network(nodes, segments, meta, surfaces, None, prefix.name)
+    except (ValueError, OSError, KeyError, zipfile.BadZipFile) as error:
+        raise DatasetError(f"The network {prefix.name} cannot be read. {error}") from None
+
+
+def _flow_said(described: Mapping[str, Any]) -> bool | None:
+    """Whether the description of a network says that it carries a solved flow, or
+    None where it does not say."""
+    flow = described.get("flow")
+    solved = flow.get("solved") if isinstance(flow, Mapping) else None
+    return bool(solved) if isinstance(solved, (bool, np.bool_)) else None
+
+
+def _flow_solved(read: _Network) -> bool:
+    """Whether a network carries a solved flow: what its description says, and where
+    it says nothing, whether a piece has a speed."""
+    said = _flow_said(read.meta)
+    if said is not None:
+        return said
+    return bool(np.isfinite(read.segments["speed"].to_numpy(dtype=float)).any())
+
+
+def _other_flow(where: str, name: str, asked: bool) -> str:
+    """What is said of a network that carries a solved flow where the data set is
+    asked for without one, or the other way round."""
+    return (
+        f"{where}: the network {name} "
+        + (
+            "carries no solved flow, and the data set is asked for with flow"
+            if asked
+            else "carries a solved flow, and the data set is not asked for with flow "
+            "(flow, --flow)"
+        )
+        + ". Every scan of a data set shares that choice."
+    )
+
+
+def _room_mm(
+    field: Mapping[str, Any], centre: tuple[float, float], device: Preset
+) -> tuple[float, float]:
+    """How far the field of a preset about ``centre`` can be moved along x and along
+    y inside a network that is given, mm: what its field and margin leave beyond the
+    field of the preset, less the border that the preset reads; not below 0 and not
+    above the most that a fixation offset is."""
+    held = field["side"] / 2.0 + field["margin"]
+    reach = device.field_mm / 2.0 + border_um(device) / 1000.0
+    room = []
+    for axis in (0, 1):
+        beside = held - abs(centre[axis] - field["centre"][axis]) - reach
+        room.append(float(min(_FIXATION_MOST_MM, max(0.0, beside))))
+    return room[0], room[1]
+
+
+class _Source:
+    """Where the scenes of a run come from: the networks of a directory, or the
+    growth engine with the generator of capillary beds.
+
+    ``directory`` holds the networks that are given (None: they are grown), ``legacy``
+    says that they are of before the exchange format had a version, ``flow`` whether
+    the data set is asked for with a solved flow, and ``of_the_eye`` holds the
+    parameters of the growth engine, of the vessel geometry, of the layer model and
+    of the capillary model by their sections. One eye is held at a time. ``ahead``
+    takes a scene that was made before its turn, by its eye, its field and its preset.
+    """
+
+    def __init__(
+        self,
+        directory: Path | None,
+        legacy: bool,
+        flow: bool,
+        of_the_eye: Mapping[str, Mapping[str, Any]],
+    ) -> None:
+        self.directory, self.legacy, self.flow = directory, legacy, flow
+        self.of_the_eye = of_the_eye
+        self.ahead: dict[tuple[int, str, str], _Made] = {}
+        self._grown: tuple[int, Any, Any, Any] | None = None
+        self._given: dict[tuple[int, str], list[Path]] | None = None
+        self._checked: dict[Path, bool] = {}
+
+    def scene(
+        self, seed: int, eye: int, field: _Field, device: Preset, fixation: bool
+    ) -> _Made:
+        """The scene of an eye, a field and a preset: its network, read or grown, the
+        centre of its field with the fixation offset of the scene, and the scene that
+        the instrument builds of them. A :class:`DatasetError` names the scene that
+        cannot be made."""
+        ahead = self.ahead.pop((eye, field.name, device.name), None)
+        if ahead is not None:
+            return ahead
+        number = _number_of(device)
+        where = f"Eye {eye}, field {field.name!r}, preset {device.name!r}"
+        started = time.perf_counter()
+        if self.directory is not None:
+            read = _read_network(self._prefix(eye, field.name, number), self.legacy)
+            named = _named_centre(field, read.meta.get("anat", {}), where)
+            most = _room_mm(read.meta["field"], named, device)
+            offset = _fixation(seed, eye, field, number, most) if fixation else (0.0, 0.0)
+            centre = (named[0] + offset[0], named[1] + offset[1])
+        else:
+            state, nodes, plan = self._eye(eye)
+            named = _named_centre(field, state["anat"], where)
+            most = (_FIXATION_MOST_MM, _FIXATION_MOST_MM)
+            offset = _fixation(seed, eye, field, number, most) if fixation else (0.0, 0.0)
+            centre = (named[0] + offset[0], named[1] + offset[1])
+            read = self._grow(state, nodes, plan, field, centre, device, where)
+        solved = _flow_solved(read)
+        if solved != self.flow:
+            raise DatasetError(_other_flow(where, read.name, self.flow))
+        read_in = time.perf_counter()
+        try:
+            made = build_scene(
+                read.nodes, read.segments, read.meta, read.surfaces, device, centre
+            )
+        except ValueError as error:
+            raise DatasetError(f"{where}, network {read.name}: {error}") from None
+        seconds = {"network": read_in - started, "scene": time.perf_counter() - read_in}
+        return _Made(made, read, centre, offset, solved, seconds)
+
+    def check(self, eye: int, field: _Field, device: Preset) -> None:
+        """Refuse the scene of an eye, a field and a preset of which the directory of
+        the networks cannot give the network, as far as the names of its files and its
+        description say: no network or more than one, a description that cannot be
+        read, a network of the exchange format where the run reads networks of before
+        the format had a version, or the other way round, and a network that carries a
+        solved flow where the data set is asked for without one, or the other way
+        round. Where the description does not say whether the flow is solved, the
+        speeds of the pieces do. A :class:`DatasetError` names the network or the
+        scene; no table of nodes and no layer file is read."""
+        assert self.directory is not None
+        prefix = self._prefix(eye, field.name, _number_of(device))
+        if prefix not in self._checked:
+            described = _description_of(prefix)
+            if self.legacy and "format_version" in described:
+                raise DatasetError(
+                    f"The network {prefix.name} is of format version "
+                    f"{_shortened(described['format_version'])} of the exchange format: "
+                    "it is read as it is, without legacy_networks (--legacy-networks), "
+                    "which reads the networks of before the format had a version."
+                )
+            if not self.legacy and "format_version" not in described:
+                raise DatasetError(
+                    f"The description of the network {prefix.name} names no "
+                    "format_version: it is no network of the exchange format. A network "
+                    "of before the format had a version is read with legacy_networks "
+                    "(--legacy-networks)."
+                )
+            solved = _flow_said(described)
+            if solved is None:
+                segments = prefix.with_name(f"{prefix.name}{_NETWORK_FILES[1]}")
+                try:
+                    speed = pq.read_table(segments, columns=["speed"]).column("speed")
+                    solved = bool(np.isfinite(speed.to_numpy().astype(float)).any())
+                except (OSError, ValueError, KeyError, pa.ArrowException):
+                    # a table that cannot be read is named when the scene is made
+                    solved = self.flow
+            self._checked[prefix] = solved
+        if self._checked[prefix] != self.flow:
+            where = f"Eye {eye}, field {field.name!r}, preset {device.name!r}"
+            raise DatasetError(_other_flow(where, prefix.name, self.flow))
+
+    def _prefix(self, eye: int, field: str, number: int) -> Path:
+        """The beginning of the names of the files of the network of a scene in the
+        directory of the networks: ``e<eye>_f<field>_p<number of the preset>`` where a
+        description of that name is there, else ``e<eye>_f<field>``, the eye with any
+        number of zeros before it. The directory is listed once."""
+        if self._given is None:
+            self._given = {}
+            assert self.directory is not None
+            for path in sorted(self.directory.glob("e*.json")):
+                named = re.fullmatch(r"e(\d+)_f(.+)\.json", path.name)
+                if named:
+                    key = (int(named.group(1)), named.group(2))
+                    prefix = path.with_name(path.name.removesuffix(".json"))
+                    self._given.setdefault(key, []).append(prefix)
+        for ending in (f"{field}_p{number}", field):
+            found = self._given.get((eye, ending), [])
+            if len(found) > 1:
+                raise DatasetError(
+                    f"The directory of the networks holds more than one network of eye "
+                    f"{eye} in the field {field!r}: "
+                    f"{_listed([f'{path.name}.json' for path in found])}."
+                )
+            if found:
+                return found[0]
+        raise DatasetError(
+            f"The directory of the networks holds no network of eye {eye} in the field "
+            f"{field!r}: no description e<eye>_f{field}_p{number}.json and no "
+            f"e<eye>_f{field}.json."
+        )
+
+    def _eye(self, eye: int) -> tuple[Any, Any, Any]:
+        """The growth state of an eye, its node table and the plan of its capillary
+        beds, which is made once for an eye. An eye whose development is not
+        finished is refused."""
+        if self._grown is not None and self._grown[0] == eye:
+            return self._grown[1:]
+        capillaries, wiring = _generator()
+        plexus = importlib.import_module("vivarium_eye_vessels.retina.plexus")
+        geometry = importlib.import_module("vivarium_eye_vessels.retina.geometry")
+        state = plexus.run(eye, dict(self.of_the_eye["plexus"]))
+        reason = unfinished(state)
+        if reason:
+            raise DatasetError(
+                f"Eye {eye} is not a finished eye: {reason}. A data set holds finished "
+                "eyes: leave the eye out, or give the growth engine more steps."
+            )
+        nodes = geometry.vessel_nodes(state, dict(self.of_the_eye["geometry"]))
+        bed_params = dict(self.of_the_eye["capillaries"])
+        if self.of_the_eye["layers"]:
+            layers = capillaries.eye_layers(state, dict(self.of_the_eye["layers"]))
+            plan = wiring.eye_plan(state, nodes, bed_params, layers=layers)
+        else:
+            plan = wiring.eye_plan(state, nodes, bed_params)
+        self._grown = (eye, state, nodes, plan)
+        return state, nodes, plan
+
+    def _grow(
+        self,
+        state: Any,
+        nodes: Any,
+        plan: Any,
+        field: _Field,
+        centre: tuple[float, float],
+        device: Preset,
+        where: str,
+    ) -> _Network:
+        """The network of one scene of a grown eye: its side is the field of the
+        preset and its centre holds the fixation offset. A field that was given by its
+        centre is first asked of the capillary model. A field that cannot be built is
+        a :class:`DatasetError` that names the scene."""
+        capillaries, _ = _generator()
+        bed_params = dict(self.of_the_eye["capillaries"])
+        try:
+            if field.centre_mm is not None:
+                capillaries.check_field(state, centre, device.field_mm, bed_params)
+            made_nodes, segments, meta, grid = capillaries.network(
+                state, nodes, centre, device.field_mm, bed_params, plan=plan, flow=self.flow
+            )
+        except ValueError as error:
+            raise DatasetError(f"{where}: {error}") from None
+        return _Network(made_nodes, segments, meta, from_layer_grid(grid), grid, "of the eye")
+
+
+def scene_of(
+    eye: int,
+    field: str | tuple[float, float],
+    preset: Preset,
+    seed: int = 0,
+    networks: Path | None = None,
+    flow: bool = False,
+    fixation: bool = True,
+    params: dict[str, Any] | None = None,
+) -> tuple[Scene, dict[str, Any]]:
+    """The scene of one eye, one field of view and one preset, as a run of
+    :func:`write_dataset` builds it, with the description of its network.
+
+    ``eye`` is the number of the eye and ``field`` its field of view: ``"fovea"``,
+    ``"disc"``, ``"temporal"`` or a centre (x, y) in mm. ``preset`` is a preset of
+    ``presets.PRESETS`` or one that was made of it. ``seed`` is the seed of the data
+    set, of which the fixation offset of the scene is drawn; ``fixation=False`` leaves
+    the field at its centre. ``networks`` is the directory of the networks that are
+    given; without it the eye is grown and its network made, which needs the
+    generator of capillary beds. ``flow`` says whether the network is to carry a
+    solved flow, and ``params`` holds parameters of the growth engine, the vessel
+    geometry, the layer model and the capillary model under ``plexus``, ``geometry``,
+    ``layers`` and ``capillaries``, for an eye that is grown.
+
+    The description is a copy that is the caller's own. ``ValueError`` is raised for
+    what is no eye, no field, no preset of the package and no seed, for sections of
+    ``params`` that would act on nothing, and where no network can be had; a
+    ``DatasetError`` names a network that cannot be read, that does not agree with
+    ``flow`` or that does not hold the field.
+    """
+    try:
+        (number,) = _eyes([eye])
+    except ValueError:
+        raise ValueError(
+            f"The eye of a scene is one whole number from 0 up; got {eye!r}."
+        ) from None
+    of_fields = _fields(field)
+    if len(of_fields) != 1:
+        raise ValueError(f"A scene is that of one field of view; got {field!r}.")
+    _number_of(preset)
+    of_seed = randomise.checked_seed(seed)
+    sections = _sections(params)
+    other = [name for name in _SECTIONS if name not in _OF_THE_EYE and sections[name]]
+    if other:
+        raise ValueError(
+            f"scene_of takes the sections {list(_OF_THE_EYE)} of the params; got {other} "
+            "as well. The preset of a scene is given as a record."
+        )
+    directory = _networks_directory(networks)
+    acting_on_nothing = [name for name in _OF_THE_EYE if sections[name]]
+    if directory is not None and acting_on_nothing:
+        raise ValueError(
+            f"The sections {acting_on_nothing} of the params are for an eye that is "
+            "grown; the network of this scene is given."
+        )
+    if of_fields[0].name == "temporal" and preset.field_mm > _TEMPORAL_WIDEST_MM:
+        raise ValueError(
+            f"The field 'temporal' is offered for a preset with a field of up to "
+            f"{_TEMPORAL_WIDEST_MM:g} mm; the preset {preset.name!r} has "
+            f"{preset.field_mm:g} mm."
+        )
+    source = _Source(
+        directory,
+        False,
+        _switch(flow, "flow"),
+        {name: sections[name] for name in _OF_THE_EYE},
+    )
+    made = source.scene(of_seed, number, of_fields[0], preset, _switch(fixation, "fixation"))
+    return made.scene, copy.deepcopy(dict(made.scene.meta))
+
+
+# ----------------------------------------------------------------------------
+# the directory of a data set, and the run that fills it
+# ----------------------------------------------------------------------------
+def _directory(out: Any) -> Path:
+    """The directory of a data set as a path, or a ``ValueError`` for what names none."""
+    try:
+        return Path(out)
+    except TypeError:
+        raise ValueError(f"out takes the directory of the data set; got {out!r}.") from None
+
+
+def _read_json(path: Path) -> Any:
+    """What a JSON file of a data set holds; a :class:`DatasetError` names a file that
+    cannot be read."""
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        raise DatasetError(
+            f"{path.name} of the data set in {path.parent} cannot be read. {error}"
+        ) from None
+
+
+def _run_of(out: Path) -> dict[str, Any]:
+    """What ``run.json`` of a data set holds: the settings that its scans share
+    (``settings``) and their digest (``digest``). A :class:`DatasetError` says that a
+    directory holds no data set, or one whose settings are not those of its digest."""
+    path = out / _RUN_FILE
+    if not path.is_file():
+        raise DatasetError(f"{out} holds no data set: it has no {_RUN_FILE}.")
+    recorded = _read_json(path)
+    settings = recorded.get("settings") if isinstance(recorded, dict) else None
+    if not isinstance(settings, dict) or recorded.get("digest") != _sha256(settings):
+        raise DatasetError(
+            f"{_RUN_FILE} of the data set in {out} does not hold the settings of a run "
+            "with their digest: it was changed, or it is no file of a data set."
+        )
+    return recorded
+
+
+def _begun(out: Path) -> dict[str, Any] | None:
+    """What ``run.json`` holds of the data set that a directory holds already, or None
+    for a directory that does not exist yet or is empty. A directory that holds
+    something and no data set, and a file, are refused."""
+    try:
+        if out.is_symlink() and not out.exists():
+            raise UnusableDirectory(
+                f"The output directory {out} is a link to a place that does not exist."
+            )
+        if out.exists() and not out.is_dir():
+            raise UnusableDirectory(f"The output directory {out} is a file.")
+        held = sorted(path.name for path in out.iterdir()) if out.is_dir() else []
+    except OSError as error:
+        raise UnusableDirectory(
+            f"The output directory {out} cannot be read: {error.strerror or error}."
+        ) from None
+    # a command that begins the data set at this moment has its run.json under way
+    held = [name for name in held if not re.fullmatch(_RUN_UNDER_WAY, name)]
+    if not held:
+        return None
+    if _RUN_FILE not in held:
+        raise UnusableDirectory(
+            f"The output directory {out} is not empty and holds no data set: it has no "
+            f"{_RUN_FILE}, and holds {_listed(held)}. A data set is written to a "
+            "directory that does not exist yet, that is empty, or that holds a data "
+            "set with the same settings, which is then taken up again."
+        )
+    return _run_of(out)
+
+
+@dataclass(frozen=True)
+class _Job:
+    """A run that is ready to be made: the directory of its data set, which holds its
+    ``run.json``, its settings, its eyes in their order, and where its scenes come
+    from."""
+
+    out: Path
+    run: _Run
+    eyes: tuple[int, ...]
+    source: _Source
+
+
+def _made_ahead(source: _Source, run: _Run, eye: int) -> None:
+    """Make the first scene of a run before anything of the run is written. Where the
+    networks are asked for with a solved flow, only the generator of capillary beds
+    can say whether it has a solve, and it says so when it is asked for a network: a
+    generator without one makes the run a ``ValueError``. The scene is kept for its
+    turn."""
+    field, device = run.fields[0], next(iter(run.devices.values()))
+    try:
+        made = source.scene(run.seed, eye, field, device, run.settings["fixation"])
+    except NotImplementedError as error:
+        raise ValueError(
+            "The data set is asked for with a solved flow (flow, --flow), and the "
+            f"generator of capillary beds has no solve of the flow yet. {error}"
+        ) from None
+    source.ahead[(eye, field.name, device.name)] = made
+
+
+def _scans_to_make(
+    out: Path, run: _Run, eyes: Sequence[int]
+) -> list[tuple[int, _Field, Preset, list[int]]]:
+    """The scenes of the eyes of a command that have a scan without a row, in the order
+    in which a run makes them, each with the numbers of those scans: the eye, the
+    field, the preset and the scans that are still to be made."""
+    count = run.settings["scans_per_scene"]
+    to_make = []
+    for eye in eyes:
+        for field in run.fields:
+            for device in run.devices.values():
+                number = _number_of(device)
+                missing = [
+                    scan
+                    for scan in range(count)
+                    if not (
+                        out
+                        / _ROWS
+                        / f"{_scan_id(eye, field.name, number, scan, run.digits)}.json"
+                    ).is_file()
+                ]
+                if missing:
+                    to_make.append((eye, field, device, missing))
+    return to_make
+
+
+def _drawn(
+    run: _Run, eye: int, field: _Field, device: Preset, scan: int
+) -> tuple[int, randomise.Acquisition]:
+    """The seed of one scan of a run and the settings that the randomiser draws for it."""
+    settings = run.settings
+    scan_seed = _scan_seed(run.seed, eye, field, _number_of(device), scan)
+    drawn = randomise.draw(
+        device, scan_seed, settings["amount"], settings["population"], params=run.randomiser
+    )
+    return scan_seed, drawn
+
+
+def _check_scans(run: _Run, to_make: Sequence[tuple[int, _Field, Preset, list[int]]]) -> None:
+    """Refuse a run of which the chain would refuse a scan. The settings of every scan
+    that is still to be made are drawn as the run draws them, and the acquisition is
+    asked whether it takes the scan (``acquire.check_scan``): the plan of its motion is
+    drawn, and no picture is made. A ``ValueError`` names the first scan that is
+    refused, as the scan with a rate of events that gives a volume more events than it
+    has B-scans."""
+    for eye, field, device, missing in to_make:
+        for scan in missing:
+            scan_seed, drawn = _drawn(run, eye, field, device, scan)
+            try:
+                acquire.check_scan(device, scan_seed, drawn, list(run.slabs[device.name]))
+            except ValueError as error:
+                raise ValueError(
+                    f"Eye {eye}, field {field.name!r}, preset {device.name!r}, scan {scan}: "
+                    f"{error}"
+                ) from None
+
+
+def _check_networks(
+    source: _Source, to_make: Sequence[tuple[int, _Field, Preset, list[int]]]
+) -> None:
+    """Refuse a run whose networks are given and do not hold what its scenes need, as
+    far as their descriptions say (:meth:`_Source.check`), with a ``ValueError`` that
+    names the scene."""
+    for eye, field, device, _ in to_make:
+        try:
+            source.check(eye, field, device)
+        except DatasetError as error:
+            raise ValueError(str(error)) from None
+
+
+def _same_settings(directory: Path, begun: Mapping[str, Any], run: _Run) -> None:
+    """Refuse a directory whose data set was begun with other settings than those of a
+    run, by the names of the settings that differ."""
+    if begun["digest"] == run.digest:
+        return
+    differ = sorted(
+        name
+        for name in {*begun["settings"], *run.settings}
+        if _sha256(begun["settings"].get(name)) != _sha256(run.settings.get(name))
+    )
+    raise UnusableDirectory(
+        f"The output directory {directory} holds a data set that was begun with "
+        f"other settings than those of this command: they differ in {differ} "
+        f"({_RUN_FILE} has those of the data set). A data set is taken up again, "
+        "or filled by several commands at once, with the same settings; another "
+        "data set is written to a directory of its own."
+    )
+
+
+def _prepared(
+    out: Any,
+    eyes: Any,
+    *,
+    presets: Any,
+    fields: Any,
+    scans_per_scene: Any,
+    amount: Any,
+    population: Any,
+    seed: Any,
+    slabs: Any,
+    networks: Any,
+    legacy_networks: Any,
+    keep_networks: Any,
+    flow: Any,
+    harness: Any,
+    fine_labels: Any,
+    png_labels: Any,
+    fixation: Any,
+    mirror: Any,
+    eye_digits: Any,
+    params: Any,
+) -> _Job:
+    """A run with its arguments checked and its directory ready: ``run.json`` is there,
+    written by this run or by one with the same settings, and the directory takes
+    files. Every argument but the directory and the eyes is given by its name.
+
+    ``ValueError`` names what a run cannot be made with, before an eye is grown, a
+    table of a network read or a scan written; an :class:`UnusableDirectory`, which is
+    one, the directory that cannot take the data set. Among what is refused there is a
+    run whose networks are given and do not hold what its scenes need, as far as the
+    names of their files and their descriptions say: no network of an eye in a field,
+    more than one, a description that cannot be read, a network of the other kind than
+    ``legacy_networks`` says, or a flow that is solved where the run asks for none, or
+    the other way round (:func:`_check_networks`). And a run of which the chain would
+    refuse a scan: the settings of every scan that the command is still to make are
+    drawn and held against the acquisition (:func:`_check_scans`). With a solved flow
+    asked of the generator of capillary beds, the first network is made before the
+    directory is made and ``run.json`` written.
+    """
+    directory = _directory(out)
+    numbers = _eyes(eyes)
+    given = _networks_directory(networks)
+
+    def settled(begun: Mapping[str, Any] | None) -> _Run:
+        digits = None if begun is None else begun["settings"].get("eye_digits")
+        return _run(
+            numbers,
+            presets=presets,
+            fields=fields,
+            scans_per_scene=scans_per_scene,
+            amount=amount,
+            population=population,
+            seed=seed,
+            slabs=slabs,
+            given=given is not None,
+            legacy_networks=legacy_networks,
+            keep_networks=keep_networks,
+            flow=flow,
+            harness=harness,
+            fine_labels=fine_labels,
+            png_labels=png_labels,
+            fixation=fixation,
+            mirror=mirror,
+            eye_digits=eye_digits,
+            params=params,
+            recorded_digits=digits,
+        )
+
+    begun = _begun(directory)
+    run = settled(begun)
+    if begun is not None:
+        _same_settings(directory, begun, run)
+    source = _Source(
+        given,
+        run.settings["networks"]["legacy"],
+        run.settings["networks"]["flow"],
+        run.of_the_eye,
+    )
+    to_make = _scans_to_make(directory, run, numbers)
+    if given is not None:
+        _check_networks(source, to_make)
+    _check_scans(run, to_make)
+    if begun is None:
+        if run.settings["networks"]["flow"] and given is None:
+            _made_ahead(source, run, numbers[0])
+        try:
+            prepared_directory(directory)
+        except UnusableDirectory:
+            # another command may have begun the data set since this one looked
+            begun = _begun(directory)
+            if begun is None:
+                raise
+            run = settled(begun)
+            _same_settings(directory, begun, run)
+    if begun is not None:
+        try:
+            with tempfile.TemporaryFile(dir=directory):
+                pass
+        except OSError as error:
+            raise UnusableDirectory(
+                f"The output directory {directory} cannot be written to: "
+                f"{error.strerror or error}."
+            ) from None
+        return _Job(directory, run, tuple(numbers), source)
+    recorded = {"digest": run.digest, "settings": run.settings}
+    _write_whole(directory / _RUN_FILE, _json(recorded), own=True)
+    if _run_of(directory)["digest"] != run.digest:
+        raise UnusableDirectory(
+            f"Another command began a data set with other settings in {directory} at "
+            "the same time. A data set is filled by commands with the same settings."
+        )
+    return _Job(directory, run, tuple(numbers), source)
+
+
+def _as_written(array: np.ndarray, left: bool) -> np.ndarray:
+    """A picture or a label as its file holds it: truth values as bytes, 0 and 1, and
+    for an eye that is written as a left eye flipped left to right."""
+    stored = array.astype(np.uint8) if array.dtype == bool else array
+    return np.ascontiguousarray(stored[:, ::-1] if left else stored)
+
+
+def _text(value: Any) -> str:
+    """A value as the text of a column that holds JSON."""
+    return json.dumps(_plain(value), allow_nan=False)
+
+
+def _columns(table: str, in_place: Mapping[str, Sequence[str]]) -> list[Column]:
+    """The columns of a table of a data set in their order: those of ``TABLES``, and
+    in the place of a column that stands for several, those whose names ``in_place``
+    gives under its name."""
+    made = []
+    for column in TABLES[table][1]:
+        names = in_place.get(column.name, [column.name])
+        made += [dataclasses.replace(column, name=name) for name in names]
+    return made
+
+
+def _scan_columns(slabs: Sequence[str]) -> list[Column]:
+    """The columns of ``scans.parquet`` for scans with pictures of ``slabs``."""
+    per_slab = [column.name for column in TABLES[_SCANS][1] if "<slab>" in column.name]
+    return _columns(
+        _SCANS,
+        {name: [name.replace("<slab>", slab) for slab in slabs] for name in per_slab},
+    )
+
+
+def _row(
+    run: _Run,
+    made: _Made,
+    shot: acquire.Shot,
+    eye: int,
+    field: _Field,
+    device: Preset,
+    scan: int,
+    scan_seed: int,
+    left: bool,
+) -> dict[str, Any]:
+    """The row of one scan: the columns of ``scans.parquet`` for the slabs of its
+    preset, under their names and in their order, and under ``network`` what the
+    description of its network says of the eye."""
+    record, scene = shot.record, made.scene
+    counts = record["counts"]
+    number = _number_of(device)
+    pixel_um = 1000.0 * device.field_mm / device.export_pixels
+    described = dict(record["network"])
+    if "drawn" in scene.meta:
+        described["drawn"] = copy.deepcopy(scene.meta["drawn"])
+    parameters = scene.meta.get("parameters")
+    values: dict[str, Any] = {
+        "id": _scan_id(eye, field.name, number, scan, run.digits),
+        "eye": eye,
+        "field": field.name,
+        "preset": device.name,
+        "scan": scan,
+        "seed": str(scan_seed),
+        "field_mm": float(device.field_mm),
+        "pixels": int(device.export_pixels),
+        "pixel_um": pixel_um,
+        "centre_x_mm": made.centre_mm[0],
+        "centre_y_mm": made.centre_mm[1],
+        "fixation_x_mm": made.fixation_mm[0],
+        "fixation_y_mm": made.fixation_mm[1],
+        "mirrored": left,
+        **record["acquisition"],
+        "settings_not_rendered": "",
+        "events": _text([volume["events"] for volume in record["volumes"]]),
+        "strips": _text(record["strips"]),
+        "blink_bands": _text([volume["blinks"] for volume in record["volumes"]]),
+        "plateau_gain": float(record["plateau_gain"]),
+        "white": float(record["white"]),
+        "beam_um": float(record["beam_um"]),
+        "limited": int(record["limited"]),
+        "network_nodes": len(made.network.nodes),
+        "network_segments": len(made.network.segments),
+        **{column.name: int(scene.counts[column.name]) for column in _COUNTS_OF_SCENE},
+        "lumen_outside_slabs": float(counts["lumen_outside_slabs"]),
+        "flow_solved": made.flow_solved,
+        "network_parameters": "" if parameters is None else _sha256(parameters),
+        "notes": _text(list(scene.notes)),
+        "run": run.digest,
+    }
+    for name, share in counts["lumen_fraction"].items():
+        values[f"lumen_fraction_{name}"] = float(share)
+    for name, share in counts["lumen_unseen"].items():
+        values[f"lumen_unseen_{name}"] = float(share)
+    row = {}
+    for column in _scan_columns(run.slabs[device.name]):
+        value = values[column.name]
+        # a number that is not defined is no number of a row
+        undefined = column.kind == _NUMBER and not math.isfinite(value)
+        row[column.name] = None if undefined else value
+    row[_ROW_NETWORK] = described
+    return _plain(row)
+
+
+def _write_scan(
+    out: Path,
+    run: _Run,
+    made: _Made,
+    eye: int,
+    field: _Field,
+    device: Preset,
+    scan: int,
+    left: bool,
+) -> None:
+    """Draw one scan of a scene, render it, make its labels and write its files: the
+    pictures, the labels, the seconds that it took and, last, its row. A scan that the
+    acquisition or the labels refuse is a :class:`DatasetError` that names it."""
+    settings = run.settings
+    number = _number_of(device)
+    scan_id = _scan_id(eye, field.name, number, scan, run.digits)
+    started = time.perf_counter()
+    scan_seed, drawn = _drawn(run, eye, field, device, scan)
+    try:
+        shot = acquire.acquire(made.scene, scan_seed, drawn, list(run.slabs[device.name]))
+        scanned = time.perf_counter()
+        arrays = labels.labels(
+            made.scene,
+            shot,
+            fine=settings["labels"]["fine"],
+            policies=dict(run.policies[device.name]),
+        )
+    except ValueError as error:
+        raise DatasetError(
+            f"Eye {eye}, field {field.name!r}, preset {device.name!r}, scan {scan}: {error}"
+        ) from error
+    labelled = time.perf_counter()
+
+    for slab, picture in shot.images.items():
+        _write(out / "images" / slab / f"{scan_id}.png", _png(_as_written(picture, left)))
+    for slab, picture in shot.raw.items():
+        _write(out / "raw" / slab / f"{scan_id}.png", _png(_as_written(picture, left)))
+    stored = {name: _as_written(array, left) for name, array in arrays.items()}
+    on_picture = {name: array for name, array in stored.items() if not name.endswith(_FINE)}
+    _write(out / "labels" / f"{scan_id}.npz", _npz(on_picture))
+    if settings["labels"]["fine"]:
+        on_fine_grid = {name: array for name, array in stored.items() if name.endswith(_FINE)}
+        _write(out / "labels_fine" / f"{scan_id}.npz", _npz(on_fine_grid))
+    if settings["labels"]["png"]:
+        for name, array in on_picture.items():
+            if arrays[name].dtype == bool:
+                array = array * np.uint8(255)
+            elif array.dtype != np.uint8:
+                continue
+            _write(out / "labels_png" / name / f"{scan_id}.png", _png(array))
+    seconds = {
+        **made.seconds,
+        "acquisition": scanned - started,
+        "labels": labelled - scanned,
+        "files": time.perf_counter() - labelled,
+    }
+    _write(out / _TIMES / f"{scan_id}.json", _json(seconds))
+    row = _row(run, made, shot, eye, field, device, scan, scan_seed, left)
+    _write_whole(out / _ROWS / f"{scan_id}.json", _json(row))
+
+
+def _out_of_memory(eye: int, field: _Field, device: Preset) -> DatasetError:
+    """What is said of a scene whose scans or labels need more memory than the process
+    may take, by the name of the preset and by its pattern."""
+    return DatasetError(
+        f"Eye {eye}, field {field.name!r}, preset {device.name!r}: the scene, a scan of "
+        "it or its labels need more memory than this process may take. The pattern of "
+        f"the preset has {device.a_scans:,} A-scans a side over {device.field_mm:g} mm, "
+        f"and its pictures have {device.export_pixels:,} pixels a side; a scene and a "
+        "picture take memory with the square of those, and with the vessels of the "
+        "network. What was written before stays."
+    )
+
+
+def _fill(job: _Job) -> int:
+    """Write the scans of a run that have no row yet, eye by eye and scene by scene,
+    and return how many were written. A scene whose scans all have their rows is not
+    built, and an eye whose scenes are all done is not grown. A scene or a scan that
+    runs out of memory is a :class:`DatasetError` that names the preset and its
+    pattern."""
+    run, out, settings = job.run, job.out, job.run.settings
+    written = 0
+    mirrored = bool(settings["mirror"])
+    for eye, field, device, missing in _scans_to_make(out, run, job.eyes):
+        left = mirrored and _is_left(run.seed, eye)
+        started = time.perf_counter()
+        prefix = _scene_prefix(eye, field.name, _number_of(device), run.digits)
+        try:
+            made = job.source.scene(run.seed, eye, field, device, settings["fixation"])
+            if settings["networks"]["kept"]:
+                read = made.network
+                assert read.layer_grid is not None
+                interchange.save(
+                    out / "networks" / prefix,
+                    read.nodes,
+                    read.segments,
+                    read.meta,
+                    read.layer_grid,
+                )
+            for scan in missing:
+                _write_scan(out, run, made, eye, field, device, scan, left)
+        except MemoryError:
+            raise _out_of_memory(eye, field, device) from None
+        written += len(missing)
+        click.echo(
+            f"{prefix}: {_counted(len(missing), 'scan')} of {device.name} "
+            f"({time.perf_counter() - started:.0f} s)"
+        )
+    return written
+
+
+def write_dataset(
+    out: Path,
+    eyes: Sequence[int],
+    presets: Sequence[str],
+    fields: Sequence[str | tuple[float, float]],
+    scans_per_scene: int = 1,
+    amount: float = 1.0,
+    population: str = "healthy",
+    seed: int = 0,
+    slabs: Sequence[str] | None = None,
+    networks: Path | None = None,
+    legacy_networks: bool = False,
+    keep_networks: bool = False,
+    flow: bool = False,
+    harness: bool = True,
+    fine_labels: bool = False,
+    png_labels: bool = False,
+    fixation: bool = True,
+    mirror: bool = True,
+    eye_digits: int | None = None,
+    params: dict[str, Any] | None = None,
+    finish: bool = True,
+) -> None:
+    """Write the scans of ``eyes`` to the directory ``out`` as a data set: for every
+    eye, every field of view and every preset one scene, and of every scene
+    ``scans_per_scene`` scans with their pictures and their labels.
+
+    ``eyes`` are whole numbers from 0 up, as a list or as text with ranges
+    (``"0-99,205"``). ``presets`` are names of ``presets.PRESETS`` and ``fields``
+    fields of view: ``"fovea"``, ``"disc"``, ``"temporal"`` (for a preset of 3 mm) or a
+    centre (x, y) in mm; the side of a field is that of its preset. ``amount`` and
+    ``population`` are those of
+    :func:`~vivarium_eye_vessels.octa.randomise.draw`, which draws the settings of
+    every scan, and ``seed`` is the seed of the data set, of which every scan has a
+    seed of its own. ``slabs`` names the slabs that are rendered, by default all of
+    each preset.
+
+    ``networks`` is the directory of the networks of the scenes. Without it the eyes
+    are grown and their networks made, for which the package has no generator yet:
+    the call is then refused. ``legacy_networks`` reads networks of before the
+    exchange format had a version, for which no label of a policy and no harness
+    folder is made; ``keep_networks`` writes the network of every scene beside its
+    scans; ``flow`` says that the networks carry a solved flow, which every network
+    of a data set does or none. ``harness`` adds the folders in the layout of the
+    evaluation harness, ``fine_labels`` the labels on the fine grid and ``png_labels``
+    the labels as pictures. ``fixation`` and ``mirror`` are the fixation offset of a
+    scene and the eyes that are written as left eyes, both on by default.
+    ``eye_digits`` is the number of digits of an eye in the names of the files, by
+    default those of the largest eye of the command that begins a data set, 5 at the
+    least. ``params`` holds overrides in sections: ``plexus``, ``geometry``, ``layers``
+    and ``capillaries`` for an eye that is grown, ``presets`` (by the name of a preset
+    its fields, a record as a dict of its fields), ``randomise`` (numbers of
+    ``randomise.PARAMS``) and ``labels`` (records of ``labels.POLICIES`` field by
+    field, each with a ``tag`` of its own where a rule is changed, and records under
+    names of their own).
+
+    ``out`` does not exist yet, is empty, or holds a data set with the same settings:
+    that one is then taken up again, and a scan that has its row is not made a second
+    time. Several calls with disjoint eyes may fill one directory at the same time,
+    each with ``finish=False``; with ``finish`` the closing step is run at the end
+    (:func:`finish_dataset`).
+
+    What is wrong with the arguments is a ``ValueError`` that names the entry, raised
+    before an eye is grown, a table of a network read or a file written; a directory
+    that cannot take the data set is among it (``UnusableDirectory``). So is a run of
+    which the chain would refuse a scan: a preset with a number of ``params`` that the
+    acquisition cannot compute with, by the name of the preset, and a scan whose
+    settings, as the randomiser draws them, the acquisition does not take, by the name
+    of the scan (``acquire.check_scan`` is asked of every scan that is still to be
+    made). And so is a run whose ``networks`` do not hold what its scenes need, as far
+    as their descriptions say: no network of an eye in a field, one that disagrees
+    with ``flow``, or one of the exchange format where ``legacy_networks`` is set, or
+    the other way round. A network whose tables cannot be read or that does not hold its
+    field, an eye that is not finished, a scan whose labels are refused, a scene or a
+    scan that runs out of memory and a data set that does not fit its data dictionary
+    are a ``DatasetError``; what was written before stays, and the same call goes on
+    from there. The same arguments give the same files, but for the seconds under
+    ``times/``.
+    """
+    closing = _switch(finish, "finish")
+    job = _prepared(
+        out,
+        eyes,
+        presets=presets,
+        fields=fields,
+        scans_per_scene=scans_per_scene,
+        amount=amount,
+        population=population,
+        seed=seed,
+        slabs=slabs,
+        networks=networks,
+        legacy_networks=legacy_networks,
+        keep_networks=keep_networks,
+        flow=flow,
+        harness=harness,
+        fine_labels=fine_labels,
+        png_labels=png_labels,
+        fixation=fixation,
+        mirror=mirror,
+        eye_digits=eye_digits,
+        params=params,
+    )
+    _fill(job)
+    if closing:
+        finish_dataset(job.out)
+
+
+# ----------------------------------------------------------------------------
+# the closing step: the tables and the harness folders
+# ----------------------------------------------------------------------------
+@dataclass(frozen=True)
+class _Closed:
+    """What the closing step knows of a data set: the settings of its run with their
+    digest, the rows of its scans in the order of their names, the rows and the
+    columns of the table of its eyes, the slabs of its pictures, and for every
+    harness folder what it holds (``harness``) or why it was not written
+    (``not_written``)."""
+
+    settings: dict[str, Any]
+    digest: str
+    rows: list[dict[str, Any]]
+    eyes: list[dict[str, Any]]
+    eye_columns: list[Column]
+    slabs: list[str]
+    harness: dict[str, dict[str, Any]]
+    not_written: dict[str, str]
+
+
+def _rows(out: Path, digest: str) -> list[dict[str, Any]]:
+    """The rows of the scans of a data set that are finished, in the order of their
+    names. A row of another run, and a file that is no row of the scan that it is
+    named after, are refused."""
+    rows = []
+    for path in sorted((out / _ROWS).glob("*.json")):
+        row = _read_json(path)
+        if not isinstance(row, dict) or row.get("id") != path.stem:
+            raise DatasetError(
+                f"{_ROWS}/{path.name} of the data set in {out} is not the row of the "
+                f"scan {path.stem}."
+            )
+        if row.get("run") != digest:
+            raise DatasetError(
+                f"{_ROWS}/{path.name} of the data set in {out} is the row of a scan of "
+                f"another run: it has the digest {row.get('run')!r}, and {_RUN_FILE} "
+                f"has {digest!r}. A data set holds the scans of one run."
+            )
+        rows.append(row)
+    return sorted(rows, key=lambda row: row["id"])
+
+
+def _slabs_of(settings: Mapping[str, Any]) -> list[str]:
+    """The slabs of the pictures of a run, each once, in the order of its presets."""
+    of_presets = settings["presets"].values()
+    return list(dict.fromkeys(slab for device in of_presets for slab in device["slabs"]))
+
+
+def _flat(name: str, value: Any) -> dict[str, float]:
+    """The numbers that an entry of the description of a network holds, by the names
+    of their columns: a number under the name of the entry, a place as its x and its
+    y, and what a dict holds under the name of the entry with those of its own."""
+    if _is_number(value):
+        return {name: float(value)}
+    if _is_pair(value):
+        return {f"{name}_x": float(value[0]), f"{name}_y": float(value[1])}
+    found: dict[str, float] = {}
+    if isinstance(value, Mapping):
+        for key, item in value.items():
+            found.update(_flat(f"{name}_{key}", item))
+    return found
+
+
+def _eye_rows(rows: Sequence[Mapping[str, Any]]) -> tuple[list[dict[str, Any]], list[Column]]:
+    """The rows of ``eyes.parquet``, one for every eye of the scans in the order of the
+    eyes, and the columns of that table: those of ``TABLES``, with a column for every
+    landmark and for every trait that the networks describe. Scans of one eye whose
+    networks do not describe one and the same eye are refused."""
+    by_eye: dict[int, list[Mapping[str, Any]]] = {}
+    for row in rows:
+        by_eye.setdefault(int(row["eye"]), []).append(row)
+    made = []
+    landmarks: dict[str, None] = {}
+    traits: dict[str, None] = {}
+    for eye in sorted(by_eye):
+        of_eye = by_eye[eye]
+        described = of_eye[0][_ROW_NETWORK]
+        other = [row["id"] for row in of_eye if row[_ROW_NETWORK] != described]
+        if other or len({bool(row["mirrored"]) for row in of_eye}) > 1:
+            raise DatasetError(
+                f"The scans of eye {eye} do not describe one eye: the network of "
+                f"{_listed(other or [of_eye[-1]['id']])} gives it another seed, other "
+                f"landmarks or other traits than that of {of_eye[0]['id']!r}, or it is "
+                "mirrored in one and not in the other."
+            )
+        anat = described.get("anat") or {}
+        fovea, disc = anat.get("fovea"), anat.get("disc")
+        radius = anat.get("disc_radius")
+        row_of_eye: dict[str, Any] = {
+            "eye": eye,
+            "seed": None if described.get("seed") is None else str(described["seed"]),
+            "mirrored": bool(of_eye[0]["mirrored"]),
+            "fovea_x_mm": float(fovea[0]) if _is_pair(fovea) else None,
+            "fovea_y_mm": float(fovea[1]) if _is_pair(fovea) else None,
+            "disc_x_mm": float(disc[0]) if _is_pair(disc) else None,
+            "disc_y_mm": float(disc[1]) if _is_pair(disc) else None,
+            "disc_radius_mm": float(radius) if _is_number(radius) else None,
+        }
+        for key, value in anat.items():
+            if key not in ("fovea", "disc", "disc_radius"):
+                found = _flat(f"anat_{key}", value)
+                row_of_eye.update(found)
+                landmarks.update(dict.fromkeys(found))
+        for key, value in (described.get("traits") or {}).items():
+            found = _flat(f"trait_{key}", value)
+            row_of_eye.update(found)
+            traits.update(dict.fromkeys(found))
+        scenes = {(row["field"], row["preset"]): row for row in of_eye}
+        row_of_eye.update(
+            {
+                "scenes": len(scenes),
+                "scans": len(of_eye),
+                "network_nodes": sum(int(row["network_nodes"]) for row in scenes.values()),
+                "network_segments": sum(
+                    int(row["network_segments"]) for row in scenes.values()
+                ),
+            }
+        )
+        made.append(row_of_eye)
+    columns = _columns(_EYES, {"anat_<name>": list(landmarks), "trait_<name>": list(traits)})
+    return made, columns
+
+
+def _harness_split(ids_by_eye: Mapping[int, Sequence[str]]) -> dict[str, Any] | None:
+    """Which scans of one preset go into a harness folder, so that no eye has pictures
+    on both sides of the cut of the harness, which takes the last tenth of the sorted
+    names, one at the least, for its threshold and trains on the rest.
+
+    ``ids_by_eye`` holds the names of the scans of every eye. The validation eyes are
+    the last tenth of the eyes, rounded, one at the least. Of their scans the first v
+    are taken and of those of the other eyes the first t, with v the lesser of their
+    number and of a ninth of the number of the others, and t at most 9 v + 9: then a
+    tenth of the t + v names is v, and the cut lies between the two groups. Returned
+    are the names on either side (``training``, ``validation``), the names that are
+    left out, and the eyes on either side that have a picture; None where the other
+    eyes have fewer than nine scans.
+    """
+    eyes = sorted(ids_by_eye)
+    kept_back = max(1, (len(eyes) + _HARNESS_SHARE // 2) // _HARNESS_SHARE)
+    of_training = sorted(name for eye in eyes[:-kept_back] for name in ids_by_eye[eye])
+    of_validation = sorted(name for eye in eyes[-kept_back:] for name in ids_by_eye[eye])
+    validation = min(len(of_validation), len(of_training) // (_HARNESS_SHARE - 1))
+    if validation < 1:
+        return None
+    training = min(len(of_training), _HARNESS_SHARE * (validation + 1) - validation - 1)
+    taken = {*of_training[:training], *of_validation[:validation]}
+    return {
+        "training": of_training[:training],
+        "validation": of_validation[:validation],
+        "left_out": [*of_training[training:], *of_validation[validation:]],
+        "training_eyes": [
+            eye for eye in eyes[:-kept_back] if taken.intersection(ids_by_eye[eye])
+        ],
+        "validation_eyes": [
+            eye for eye in eyes[-kept_back:] if taken.intersection(ids_by_eye[eye])
+        ],
+    }
+
+
+def _calibration(
+    of_device: Mapping[str, Any], record: Mapping[str, Any], networks: set[str]
+) -> dict[str, Any] | None:
+    """The calibration of ``labels.CALIBRATIONS`` that was run for the pictures of a
+    preset of a run and for the record of a policy, or None: the one that has the
+    digest of the preset, the slab of the record, the size of a pixel to a nanometre
+    and the digest of the parameters of the networks of the scans, ``networks``, and
+    that gave the cut and the stroke of the record."""
+    fields = of_device["fields"]
+    pixel_um = 1000.0 * fields["field_mm"] / fields["export_pixels"]
+    for entry in labels.CALIBRATIONS:
+        of_pixel = entry.get("pixel_um")
+        fits = (
+            entry.get("preset") == of_device["digest"]
+            and entry.get("slab") == record["slab"]
+            and _is_number(of_pixel)
+            and abs(of_pixel - pixel_um) < _SAME_PIXEL_UM
+            and networks == {entry.get("network")}
+            and entry.get("cut_um") == record["lumen_um"]
+            and list(entry.get("stroke", ())) == list(record["stroke"])
+        )
+        if fits:
+            return dict(entry)
+    return None
+
+
+def _calibration_of(closed: _Closed, name: str, policy: str) -> dict[str, Any] | None:
+    """The calibration that was run for the label of a policy in the pictures of one
+    preset of a data set, or None."""
+    of_device = closed.settings["presets"][name]
+    record = closed.settings["labels"]["policies"][policy]
+    networks = {row["network_parameters"] for row in closed.rows if row["preset"] == name}
+    return _calibration(of_device, record, networks)
+
+
+def _calibrated(closed: _Closed, name: str, policy: str) -> str:
+    """What is said of the cut of the label of a policy in the pictures of a preset:
+    that it was calibrated for these pictures, and by which calibration, or that it
+    was not."""
+    record = closed.settings["labels"]["policies"][policy]
+    found = _calibration_of(closed, name, policy)
+    if found is None:
+        return (
+            "not calibrated for these pictures: the cut and the width curve of its "
+            "record are start values, which no calibration on pictures of this preset, "
+            "of this slab and of networks with these parameters has given."
+        )
+    eyes = [int(eye) for eye in found.get("eyes", ())]
+    return (
+        "calibrated for these pictures: the cut and the width curve of its record are "
+        f"those of a calibration on pictures of this preset, of the slab "
+        f"`{record['slab']}`, of this size of a pixel and of networks with these parameters"
+        + (f", read on the eyes {seed_text(eyes)}" if eyes else "")
+        + f", with version {found.get('package', 'unknown')} of the package."
+    )
+
+
+def _how_a_label_was_made(closed: _Closed, name: str, policy: str) -> str:
+    """How the label of a policy was made, for the description of a harness folder:
+    what the data dictionary says of the label, its record with its tag, and for the
+    label of the large vessels whether its cut was calibrated for the pictures of the
+    preset."""
+    settings = closed.settings
+    record = settings["labels"]["policies"][policy]
+    said = (
+        f"{_labels_of(settings, name)[policy]['definition']} The label `{policy}` of "
+        f"the data set, with the tag `{record['tag']}`; its record: {json.dumps(record)}."
+    )
+    if policy != _CALIBRATED_POLICY:
+        return said
+    return f"{said} The label is {_calibrated(closed, name, policy)}"
+
+
+def _harness_folders(
+    settings: Mapping[str, Any], rows: Sequence[Mapping[str, Any]]
+) -> tuple[dict[str, dict[str, Any]], dict[str, str]]:
+    """The harness folders of a data set by their names, each with the slab of its
+    pictures, the label folders with their policies, the tests that it is for and the
+    scans on either side of the cut; and by the names of the folders that are not
+    written, why."""
+    folders: dict[str, dict[str, Any]] = {}
+    not_written: dict[str, str] = {}
+    if not settings["labels"]["harness"]:
+        return folders, not_written
+    for name, of_device in settings["presets"].items():
+        ids_by_eye: dict[int, list[str]] = {}
+        for row in rows:
+            if row["preset"] == name:
+                ids_by_eye.setdefault(int(row["eye"]), []).append(row["id"])
+        pixels = of_device["fields"]["export_pixels"]
+        for known_as, slab, label_folders, tests in _HARNESS:
+            folder = f"{name}__{known_as}"
+            missing = [
+                policy
+                for policy in label_folders.values()
+                if policy not in of_device["policies"]
+            ]
+            split = _harness_split(ids_by_eye)
+            if slab not in of_device["slabs"]:
+                not_written[folder] = f"the slab `{slab}` of its pictures is not rendered"
+            elif missing:
+                not_written[folder] = (
+                    f"the labels of {_joined(missing)} are not made for this preset"
+                )
+            elif pixels < _HARNESS_LEAST_PX:
+                not_written[folder] = (
+                    f"its pictures have {pixels} pixels a side, and the harness takes "
+                    f"pictures of {_HARNESS_LEAST_PX} pixels a side or more"
+                )
+            elif split is None:
+                not_written[folder] = (
+                    "the eyes that are not kept for the threshold of the harness have "
+                    f"fewer than {_HARNESS_SHARE - 1} scans of this preset"
+                )
+            else:
+                folders[folder] = {
+                    "preset": name,
+                    "slab": slab,
+                    "known_as": known_as,
+                    "labels": dict(label_folders),
+                    "tests": list(tests),
+                    **split,
+                }
+    return folders, not_written
+
+
+def _write_harness(out: Path, closed: _Closed) -> None:
+    """Write the harness folders of a data set from the files of its scans, and take
+    away the pictures and labels of scans that a folder no longer holds."""
+    settings = closed.settings
+    known = {row["id"] for row in closed.rows}
+    wanted: set[Path] = set()
+    by_scan: dict[str, list[tuple[str, dict[str, Any]]]] = {}
+    for folder, held in closed.harness.items():
+        of_device = settings["presets"][held["preset"]]["fields"]
+        meta = {
+            "layout": _HARNESS_LAYOUT,
+            "name": f"vevocta_{closed.digest[:8]}_{held['preset']}_{held['known_as']}",
+            "pixel_size_um": 1000.0 * of_device["field_mm"] / of_device["export_pixels"],
+            "device": of_device["device"],
+            "slab": held["known_as"],
+            "labels": {
+                label: _how_a_label_was_made(closed, held["preset"], policy)
+                for label, policy in held["labels"].items()
+            },
+            # a folder is made to be copied by itself: it says what goes with it
+            "notice": terms(held["preset"]),
+        }
+        _put(out / "harness" / folder / "meta.json", _json(meta))
+        wanted.add(out / "harness" / folder / "meta.json")
+        for scan_id in (*held["training"], *held["validation"]):
+            by_scan.setdefault(scan_id, []).append((folder, held))
+    for scan_id, of_scan in by_scan.items():
+        with np.load(out / "labels" / f"{scan_id}.npz", allow_pickle=False) as arrays:
+            for folder, held in of_scan:
+                picture = out / "images" / held["slab"] / f"{scan_id}.png"
+                copy_of = out / "harness" / folder / "images" / f"{scan_id}.png"
+                _put(copy_of, picture.read_bytes())
+                wanted.add(copy_of)
+                for label, policy in held["labels"].items():
+                    marked = out / "harness" / folder / "labels" / label / f"{scan_id}.png"
+                    _put(marked, _png(arrays[policy] * np.uint8(255)))
+                    wanted.add(marked)
+    for folder in closed.harness:
+        for path in (out / "harness" / folder).rglob("*.png"):
+            if path not in wanted and path.stem in known:
+                path.unlink()
+
+
+# ----------------------------------------------------------------------------
+# the closing step: what a data set says of itself
+# ----------------------------------------------------------------------------
+def _expected_ids(settings: Mapping[str, Any], eye: int) -> list[str]:
+    """The names of the scans that a run with these settings makes of an eye."""
+    return [
+        _scan_id(eye, field, of_device["number"], scan, settings["eye_digits"])
+        for field in settings["fields"]
+        for of_device in settings["presets"].values()
+        for scan in range(settings["scans_per_scene"])
+    ]
+
+
+def _settings_of(out: Path) -> tuple[dict[str, Any], str]:
+    """The settings of the run of a data set that this package can close, with their
+    digest. A :class:`DatasetError` names a directory that holds no data set, and a
+    data set of another format version or of another version of the package: the
+    closing step writes what the package says of its presets, of its labels and of
+    what its pictures do not show, which holds for the version that made the
+    pictures. A version names the code that ran only where the package runs as it
+    was installed, so a data set of other code can record the version of this one: it
+    is refused where its ``run.json`` does not hold of a preset what this code records
+    of one, the number of the randomiser that the preset brings among it."""
+    recorded = _run_of(out)
+    settings, digest = recorded["settings"], recorded["digest"]
+    if settings.get("format_version") != FORMAT_VERSION:
+        raise DatasetError(
+            f"The data set in {out} has the format version "
+            f"{settings.get('format_version')!r}; this package reads and closes version "
+            f"{FORMAT_VERSION}."
+        )
+    running = network.package_version().split("+")[0]
+    of_run = settings["package"]["version"]
+    if of_run != running:
+        raise DatasetError(
+            f"The data set in {out} was begun with version {of_run} of the package, and "
+            f"this is version {running}. What a data set says of its presets, of its "
+            "labels and of what its pictures do not show is what the package says of "
+            "them, and holds for the version that made the pictures: close and check "
+            "the data set with that version."
+        )
+    for name, of_device in settings["presets"].items():
+        lacking = [entry for entry in _OF_A_PRESET if entry not in of_device]
+        unknown = [entry for entry in of_device if entry not in _OF_A_PRESET]
+        if lacking or unknown:
+            other = [f"lacks {_joined(lacking)}"] if lacking else []
+            if unknown:
+                other.append(f"holds {_joined(unknown)}, which this code does not record")
+            raise DatasetError(
+                f"{_RUN_FILE} of the data set in {out} does not hold of the preset "
+                f"{name!r} what this code records of every preset of a run: it "
+                f"{' and '.join(other)}. The data set was begun by other code than "
+                "this, which records the same version of the package: a version names "
+                "the code that ran only where the package runs as it was installed. "
+                "Close and check the data set with the code that made its scans."
+            )
+    return settings, digest
+
+
+def _closed(out: Path) -> _Closed:
+    """What the closing step knows of the data set in a directory, read from its
+    ``run.json`` and from the rows of its scans. A :class:`DatasetError` says why a
+    data set cannot be closed: beside what :func:`_settings_of` refuses, it has no
+    scan, a row is of another run or does not have the columns of the data
+    dictionary, or an eye lacks scans, which a run that was stopped leaves behind."""
+    settings, digest = _settings_of(out)
+    rows = _rows(out, digest)
+    if not rows:
+        raise DatasetError(
+            f"The data set in {out} has no finished scan: {_ROWS}/ holds no row. The "
+            "command that began it takes it up again."
+        )
+    columns: dict[str, list[str]] = {}
+    by_eye: dict[int, list[str]] = {}
+    for row in rows:
+        of_device = settings["presets"].get(row.get("preset"))
+        if of_device is None:
+            raise DatasetError(
+                f"{_ROWS}/{row['id']}.json of the data set in {out} names the preset "
+                f"{row.get('preset')!r}, which is no preset of its run: "
+                f"{list(settings['presets'])}."
+            )
+        name = row["preset"]
+        if name not in columns:
+            of_table = _scan_columns(of_device["slabs"])
+            columns[name] = [*(column.name for column in of_table), _ROW_NETWORK]
+        if list(row) != columns[name]:
+            added = [key for key in row if key not in columns[name]]
+            lacking = [key for key in columns[name] if key not in row]
+            raise DatasetError(
+                f"{_ROWS}/{row['id']}.json of the data set in {out} and the data "
+                "dictionary do not fit: the row "
+                + (
+                    f"has the columns {added}, which the dictionary does not describe"
+                    if added
+                    else (
+                        f"lacks the columns {lacking}"
+                        if lacking
+                        else "has its columns in another order than the dictionary"
+                    )
+                )
+                + "."
+            )
+        by_eye.setdefault(int(row["eye"]), []).append(row["id"])
+    for eye, have in sorted(by_eye.items()):
+        want = _expected_ids(settings, eye)
+        not_of_the_run = sorted(set(have) - set(want))
+        if not_of_the_run:
+            raise DatasetError(
+                f"{_ROWS}/{not_of_the_run[0]}.json of the data set in {out} is the row "
+                f"of no scan that a run with the settings of {_RUN_FILE} makes of eye "
+                f"{eye}."
+            )
+        missing = sorted(set(want) - set(have))
+        if missing:
+            raise DatasetError(
+                f"The data set in {out} is not finished: eye {eye} lacks the scans "
+                f"{_listed(missing)}. A run was stopped, or is still at work. The "
+                "command that began the data set takes it up again; a scan that has "
+                "its row is not made a second time."
+            )
+    flow = bool(settings["networks"]["flow"])
+    other = [row["id"] for row in rows if bool(row["flow_solved"]) != flow]
+    if other:
+        raise DatasetError(
+            f"The scans {_listed(other)} of the data set in {out} are of networks that "
+            + ("carry no solved flow" if flow else "carry a solved flow")
+            + f", against what {_RUN_FILE} says of the data set."
+        )
+    eyes, eye_columns = _eye_rows(rows)
+    harness, not_written = _harness_folders(settings, rows)
+    return _Closed(
+        settings=settings,
+        digest=digest,
+        rows=rows,
+        eyes=eyes,
+        eye_columns=eye_columns,
+        slabs=_slabs_of(settings),
+        harness=harness,
+        not_written=not_written,
+    )
+
+
+def _policies_used(settings: Mapping[str, Any]) -> list[str]:
+    """The policies whose labels a data set holds: those of one of its presets."""
+    of_presets = settings["presets"].values()
+    used = {policy for of_device in of_presets for policy in of_device["policies"]}
+    return [name for name in settings["labels"]["policies"] if name in used]
+
+
+def _of_the_package(settings: Mapping[str, Any], policy: str) -> bool:
+    """Whether the record of a policy of a run is the record of the package."""
+    of_table = labels.POLICIES.get(policy)
+    record = settings["labels"]["policies"][policy]
+    return of_table is not None and _plain(dataclasses.asdict(of_table)) == record
+
+
+def _labels_of(settings: Mapping[str, Any], name: str) -> dict[str, dict[str, str]]:
+    """What the data dictionary says of every label of a scan of one preset of a run,
+    by the names of the labels."""
+    of_device = settings["presets"][name]
+    policies = settings["labels"]["policies"]
+    return _labels_described(
+        of_device["slabs"], {policy: policies[policy] for policy in of_device["policies"]}
+    )
+
+
+def _labels_file(closed: _Closed) -> dict[str, Any]:
+    """What ``labels.json`` holds: the data dictionary of the labels of a data set."""
+    settings = closed.settings
+    policies = settings["labels"]["policies"]
+    described = _labels_described(
+        closed.slabs, {name: policies[name] for name in _policies_used(settings)}
+    )
+    return {
+        "format_version": FORMAT_VERSION,
+        "labels": {
+            name: {
+                "type": entry["dtype"],
+                "type_in_the_file": _stored_as(entry),
+                "unit": entry["unit"],
+                "definition": entry["definition"],
+                "slabs": entry["slabs"],
+                "on_the_fine_grid": entry["fine"] == "yes",
+            }
+            for name, entry in described.items()
+        },
+    }
+
+
+def _made_with(package: Mapping[str, Any]) -> str:
+    """Which package wrote a data set, as far as its version is known to be that of the
+    code that ran. The version is named without its local part, which holds a commit
+    in a build between two releases."""
+    version = package["version"]
+    named = "the Python package `vivarium_eye_vessels`"
+    if version == network.NO_VERSION:
+        return (
+            f"Made with {named}, which was run from its source without an installation "
+            "and so names no version."
+        )
+    if package["as_installed"]:
+        return f"Made with {named}, version `{version}`."
+    return (
+        f"Made with {named}. Its installation records version `{version}`, but the "
+        "package was installed in place or run from another copy of its source, so the "
+        "code that wrote this data set may be newer than that version."
+    )
+
+
+def _field_as_asked(name: str) -> str:
+    """The name of a field as a command takes it: a field that was given by its centre
+    as the x and the y of that centre in mm."""
+    centre = re.fullmatch(r"c([+-]\d+)_([+-]\d+)", name)
+    if centre is None:
+        return name
+    return ",".join(repr(int(part) / 1000.0) for part in centre.groups())
+
+
+def _command(settings: Mapping[str, Any], eyes: Sequence[int]) -> str:
+    """The command that makes the scans of a data set again, with ``OUTPUT_DIRECTORY``,
+    ``NETWORKS_DIRECTORY`` and ``PARAMS_FILE`` in the place of the paths of a
+    machine."""
+    of_presets, networks, of_labels = (
+        settings["presets"],
+        settings["networks"],
+        settings["labels"],
+    )
+    words = [
+        "octa_dataset OUTPUT_DIRECTORY",
+        f"--eyes {seed_text(eyes)}",
+        f"--presets {','.join(of_presets)}",
+        f"--fields {','.join(_field_as_asked(name) for name in settings['fields'])}",
+    ]
+    if settings["scans_per_scene"] != 1:
+        words.append(f"--scans-per-scene {settings['scans_per_scene']}")
+    if settings["amount"] != 1.0:
+        words.append(f"--amount {settings['amount']!r}")
+    if settings["population"] != "healthy":
+        words.append(f"--population {settings['population']}")
+    if int(settings["seed"]) != 0:
+        words.append(f"--seed {settings['seed']}")
+    every_slab = all(
+        of_device["slabs"] == list(of_device["fields"]["slabs"])
+        for of_device in of_presets.values()
+    )
+    if not every_slab:
+        words.append(f"--slabs {','.join(next(iter(of_presets.values()))['slabs'])}")
+    switches = (
+        (networks["given"], "--networks NETWORKS_DIRECTORY"),
+        (networks["legacy"], "--legacy-networks"),
+        (networks["kept"], "--keep-networks"),
+        (networks["flow"], "--flow"),
+        (of_labels["fine"], "--fine-labels"),
+        (of_labels["png"], "--png-labels"),
+        (not of_labels["harness"] and not networks["legacy"], "--no-harness"),
+        (not settings["fixation"], "--no-fixation"),
+        (not settings["mirror"], "--no-mirror"),
+    )
+    words += [word for chosen, word in switches if chosen]
+    if settings["eye_digits"] != max(_LEAST_EYE_DIGITS, len(str(max(eyes)))):
+        words.append(f"--eye-digits {settings['eye_digits']}")
+    if settings["params"]:
+        words.append("--params PARAMS_FILE")
+    return " ".join(words)
+
+
+_CITATION = re.compile(r"\(([^()]*doi:[^()]*)\)")
+
+
+def _cited(entries: Mapping[str, str]) -> dict[str, dict[str, Any]]:
+    """The real data that entries of evidence name, by the names of ``_REAL_SETS`` and
+    of the raw volume: for each its citation, as it stands in brackets after the name,
+    and the places of the entries that name it. A citation after other words is found
+    under those words."""
+    found: dict[str, dict[str, Any]] = {}
+    for place, entry in entries.items():
+        for cited in _CITATION.finditer(entry):
+            before = entry[: cited.start()].rstrip()
+            known = (*_REAL_SETS, _RAW_VOLUME)
+            name = next((name for name in known if before.endswith(name)), None)
+            if name is None:
+                name = " ".join(before.split()[-4:])
+            of_set = found.setdefault(name, {"citation": cited.group(1), "places": []})
+            if place not in of_set["places"]:
+                of_set["places"].append(place)
+    return found
+
+
+def _evidence_of(closed: _Closed) -> dict[str, str]:
+    """Every entry of evidence that holds for a number of a data set, by its place: the
+    numbers of its presets and of the randomiser that the params of its run did not
+    replace, and the numbers of the policies whose records are those of the package.
+
+    Where a preset has an entry of its own for a number of the randomiser
+    (``presets.RANDOMISER_EVIDENCE``), that entry holds for its scans, under the place
+    ``<preset>.randomise.<number>``, and the entry of the randomiser for the scans of
+    the presets that have none."""
+    settings = closed.settings
+    entries: dict[str, str] = {}
+    for name, of_device in settings["presets"].items():
+        for place, entry in PRESET_EVIDENCE[name].items():
+            if place not in of_device["replaced"]:
+                entries[f"{name}.{place}"] = entry
+    replaced = settings["params"].get("randomise", {})
+    for place, entry in randomise.EVIDENCE.items():
+        if place in replaced:
+            continue
+        of_their_own = {
+            name: RANDOMISER_EVIDENCE[name][place]
+            for name in settings["presets"]
+            if place in RANDOMISER_EVIDENCE[name]
+        }
+        if len(of_their_own) < len(settings["presets"]):
+            entries[f"randomise.{place}"] = entry
+        for name, own in of_their_own.items():
+            entries[f"{name}.randomise.{place}"] = own
+    for policy in _policies_used(settings):
+        if _of_the_package(settings, policy):
+            for place, entry in labels.POLICY_EVIDENCE.get(policy, {}).items():
+                entries[f"{policy}.{place}"] = entry
+    return entries
+
+
+def _under_the_notice(closed: _Closed) -> dict[str, int]:
+    """The presets of a data set that carry the notice of the package
+    (``presets.terms``) and rendered a scan of it, each with the number of its scans."""
+    scans = {
+        name: sum(row["preset"] == name for row in closed.rows)
+        for name in closed.settings["presets"]
+    }
+    return {name: count for name, count in scans.items() if count and terms(name)}
+
+
+def _dataset_file(closed: _Closed) -> dict[str, Any]:
+    """What ``dataset.json`` holds: what the scans of a data set share, for a program
+    to read."""
+    settings, rows = closed.settings, closed.rows
+    under_the_notice = list(_under_the_notice(closed))
+    eyes = [int(row["eye"]) for row in closed.eyes]
+    scenes = {(row["eye"], row["field"], row["preset"]): row for row in rows}
+    of_presets = {}
+    for name, of_device in settings["presets"].items():
+        of_rows = [row for row in rows if row["preset"] == name]
+        fields = of_device["fields"]
+        of_presets[name] = {
+            "number": of_device["number"],
+            "device": fields["device"],
+            "digest": of_device["digest"],
+            "field_mm": fields["field_mm"],
+            "pixels": fields["export_pixels"],
+            "pixel_um": 1000.0 * fields["field_mm"] / fields["export_pixels"],
+            "slabs": of_device["slabs"],
+            "labels_of_policies": of_device["policies"],
+            "forms": of_device["forms"],
+            "fields": fields,
+            "replaced_by_the_params": of_device["replaced"],
+            "evidence": dict(PRESET_EVIDENCE[name]),
+            "randomise": {
+                "parameters": of_device["randomise"],
+                "evidence": dict(RANDOMISER_EVIDENCE[name]),
+            },
+            "rests_on_all_scans_of_rose_1": [
+                place
+                for place in rests_on_all_scans(name)
+                if place not in of_device["replaced"]
+            ],
+            "does_not_claim": [line for line, names in NOT_CLAIMED if name in names],
+            "eyes": len({row["eye"] for row in of_rows}),
+            "scenes": len({(row["eye"], row["field"]) for row in of_rows}),
+            "scans": len(of_rows),
+        }
+    of_policies = {}
+    for policy in _policies_used(settings):
+        of_package = _of_the_package(settings, policy)
+        of_policies[policy] = {
+            "record": settings["labels"]["policies"][policy],
+            "record_of_the_package": of_package,
+            "evidence": dict(labels.POLICY_EVIDENCE.get(policy, {})) if of_package else None,
+        }
+        if policy == _CALIBRATED_POLICY:
+            of_policies[policy]["calibration"] = {
+                name: _calibration_of(closed, name, policy)
+                for name, of_device in settings["presets"].items()
+                if policy in of_device["policies"]
+            }
+    drawn = [
+        row[_ROW_NETWORK]["drawn"] for row in scenes.values() if "drawn" in row[_ROW_NETWORK]
+    ]
+    return {
+        "format_version": FORMAT_VERSION,
+        "package": {
+            "name": "vivarium_eye_vessels",
+            **settings["package"],
+            "note": _made_with(settings["package"]),
+        },
+        "command": _command(settings, eyes),
+        "run": closed.digest,
+        "seed": str(settings["seed"]),
+        "streams": dict(DATASET_STREAMS),
+        "counts": {
+            "eyes": len(eyes),
+            "eyes_written_as_left_eyes": sum(bool(row["mirrored"]) for row in closed.eyes),
+            "scenes": len(scenes),
+            "scans": len(rows),
+            "network_nodes": sum(int(row["network_nodes"]) for row in scenes.values()),
+            "network_segments": sum(int(row["network_segments"]) for row in scenes.values()),
+        },
+        "fields": settings["fields"],
+        "scans_per_scene": settings["scans_per_scene"],
+        "amount": settings["amount"],
+        "population": settings["population"],
+        "fixation": {
+            "drawn": settings["fixation"],
+            "sd_mm": FIXATION_SD_MM,
+            "most_mm": _FIXATION_MOST_MM,
+        },
+        "mirror": settings["mirror"],
+        "networks": {
+            **settings["networks"],
+            "drawn": [
+                entry for number, entry in enumerate(drawn) if entry not in drawn[:number]
+            ],
+        },
+        "presets": of_presets,
+        "noncommercial_presets": under_the_notice,
+        "notice": NOTICE if under_the_notice else None,
+        "randomise": {
+            "parameters": settings["randomise"],
+            "replaced_by_the_params": sorted(settings["params"].get("randomise", {})),
+            "evidence": dict(randomise.EVIDENCE),
+        },
+        "labels": {
+            "fine": settings["labels"]["fine"],
+            "png": settings["labels"]["png"],
+            "policies": of_policies,
+        },
+        "harness": {
+            folder: {
+                "preset": held["preset"],
+                "slab": held["known_as"],
+                "pictures_of_the_slab": held["slab"],
+                "labels": held["labels"],
+                "tests": held["tests"],
+                "training_eyes": held["training_eyes"],
+                "validation_eyes": held["validation_eyes"],
+                "training_scans": len(held["training"]),
+                "validation_scans": len(held["validation"]),
+                "left_out": held["left_out"],
+            }
+            for folder, held in closed.harness.items()
+        },
+        "harness_folders_not_written": dict(closed.not_written),
+        "params": settings["params"],
+        "settings_not_rendered": settings["settings_not_rendered"],
+        "known_misses": list(KNOWN_MISSES),
+        "real_data": {
+            name: {**of_set, "terms": _TERMS.get(name)}
+            for name, of_set in _cited(_evidence_of(closed)).items()
+        },
+        "restricted_data": _NO_REAL_PICTURE,
+    }
+
+
+def _cell(text: Any) -> str:
+    """Text as the cell of a table of a document."""
+    return " ".join(str(text).split()).replace("|", "\\|")
+
+
+def _shown(value: Any) -> str:
+    """A number of a record as a document shows it; a number without a bound, which a
+    JSON file holds by its name, as that name."""
+    return f"{value:g}" if _is_number(value) else str(value)
+
+
+def _pictures_of(closed: _Closed) -> dict[str, tuple[str, str]]:
+    """The kinds of picture file that a data set has, of those of ``PICTURES``."""
+    settings = closed.settings
+    removes = any(
+        of_device["fields"]["slabs"][slab]["removal"]
+        for of_device in settings["presets"].values()
+        for slab in of_device["slabs"]
+    )
+    has = {
+        "raw/": removes,
+        "labels_png/": settings["labels"]["png"],
+        "harness/": bool(closed.harness),
+    }
+    return {
+        place: described
+        for place, described in PICTURES.items()
+        if all(wanted for folder, wanted in has.items() if place.startswith(folder))
+    }
+
+
+def _other_files_of(closed: _Closed) -> dict[str, str]:
+    """The files of a data set that are neither tables nor pictures."""
+    settings = closed.settings
+    return other_files(
+        fine_labels=settings["labels"]["fine"],
+        keep_networks=settings["networks"]["kept"],
+        harness=bool(closed.harness),
+    )
+
+
+def _dictionary(closed: _Closed) -> str:
+    """The text of ``DATA_DICTIONARY.md`` for a data set."""
+    settings = closed.settings
+    lines = [
+        "# Data dictionary",
+        "",
+        *_wrapped(
+            f"Simulated OCTA pictures with labels, format version {FORMAT_VERSION} of the "
+            "data set. Lengths are mm in the tables, and um where the name of a column "
+            "or the unit of a label says so. Places are in the frame of the eye: the "
+            "fovea is the origin, the optic disc lies at positive x and positive y is "
+            "superior. A number that is not defined for a row is empty there. "
+            "`README.md` says how the data were made and what they are not."
+        ),
+        "",
+    ]
+    by_a_name = [
+        column.name
+        for column in closed.eye_columns
+        if column.name.startswith(("anat_", "trait_"))
+    ]
+    in_place = {
+        _SCANS: f"`<slab>` stands for the name of a slab: {_joined(closed.slabs)}.",
+        _EYES: "`<name>` stands for a name of the description of the networks: this "
+        + (
+            f"data set has {_joined(by_a_name)}."
+            if by_a_name
+            else "data set has no such column."
+        ),
+    }
+    for place, (row, columns) in TABLES.items():
+        lines += [f"## `{place}`", "", *_wrapped(f"{row} {in_place[place]}"), ""]
+        lines += ["| Column | Type | Unit | Meaning |", "|---|---|---|---|"]
+        lines += [
+            f"| `{column.name}` | {column.kind} | {column.unit} | {_cell(column.meaning)} |"
+            for column in columns
+        ]
+        lines.append("")
+    lines += [
+        "## Pictures",
+        "",
+        *_wrapped(
+            "Single-channel PNG, as many pixels a side as the column `pixels` of the "
+            "scan says. Row 0 is the superior edge of the field and column 0 the edge "
+            "of the smallest x. An eye that is written as a left eye (`mirrored`) has "
+            "every picture and every label flipped left to right: column 0 is then the "
+            "edge of the largest x. `<id>` stands for the name of a scan, `<slab>` for "
+            "the name of a slab, `<name>` for the name of a label, `<folder>` for a "
+            "folder of the harness and `<label>` for one of its label folders."
+        ),
+        "",
+        "| File | Depth | Values |",
+        "|---|---|---|",
+    ]
+    lines += [
+        f"| `{place}` | {depth} | {_cell(values)} |"
+        for place, (depth, values) in _pictures_of(closed).items()
+    ]
+    policies = settings["labels"]["policies"]
+    described = _labels_described(
+        closed.slabs, {name: policies[name] for name in _policies_used(settings)}
+    )
+    lines += [
+        "",
+        "## Labels",
+        "",
+        *_wrapped(
+            "`labels/<id>.npz` holds one array for every label below that exists for "
+            "the slabs of the preset of the scan, on the grid of its pictures and "
+            "flipped as they are. A label of truth values is held as bytes: 0 False, 1 "
+            "True. A label that has a form on the fine grid is there under its name "
+            "with `_fine` after it, in `labels_fine/<id>.npz`, where a data set has "
+            "those files. `labels.json` holds this table for a program to read."
+        ),
+        "",
+        "| Label | Type in the file | Unit | Definition | Slabs | On the fine grid |",
+        "|---|---|---|---|---|---|",
+    ]
+    lines += [
+        f"| `{name}` | {_stored_as(entry)} | {_cell(entry['unit'])} | "
+        f"{_cell(entry['definition'])} | {_cell(entry['slabs'])} | {entry['fine']} |"
+        for name, entry in described.items()
+    ]
+    lines += ["", "## Other files", "", "| File | Content |", "|---|---|"]
+    lines += [
+        f"| `{place}` | {_cell(holds)} |" for place, holds in _other_files_of(closed).items()
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def _depth_of(cut: Sequence[Any]) -> str:
+    """The cut of a slab rule in words: a surface, or so many um above or below one."""
+    surface, offset = cut[0], float(cut[1])
+    if offset == 0.0:
+        return f"`{surface}`"
+    return f"{abs(offset):g} um {'below' if offset > 0 else 'above'} `{surface}`"
+
+
+def _about(closed: _Closed) -> list[str]:
+    """The head of a README: what the data set is, in one paragraph."""
+    settings = closed.settings
+    return [
+        "# Simulated OCTA pictures with labels",
+        "",
+        *_wrapped(
+            f"{_counted(len(closed.rows), 'scan')} of {_counted(len(closed.eyes), 'eye')} "
+            "of a model: simulated en face pictures of OCT angiography, each with "
+            "labels that are drawn from the vessels of the model. This is format "
+            f"version {FORMAT_VERSION} of the data set. "
+            f"{_made_with(settings['package'])} `DATA_DICTIONARY.md` describes every "
+            "file, column, picture and label, and `dataset.json` holds what the scans "
+            "share for a program to read."
+        ),
+        "",
+    ]
+
+
+def _of_the_notice(closed: _Closed) -> list[str]:
+    """The section of a README on the presets that carry the notice of the package:
+    which of them rendered scans of the data set, how many each, and the notice in its
+    words. A data set without a scan of such a preset has no such section."""
+    under = _under_the_notice(closed)
+    if not under:
+        return []
+    of_them, of_all = sum(under.values()), len(closed.rows)
+    if of_them == of_all:
+        share = f"Every scan of this data set ({of_all:,}) was"
+    else:
+        share = f"{of_them:,} of the {of_all:,} scans of this data set " + (
+            "was" if of_them == 1 else "were"
+        )
+    rendered = [f"`{name}` ({_counted(count, 'scan')})" for name, count in under.items()]
+    listed = (
+        rendered[0]
+        if len(rendered) == 1
+        else f"{', '.join(rendered[:-1])} and {rendered[-1]}"
+    )
+    return [
+        "## Notice",
+        "",
+        *_wrapped(
+            f"{share} rendered with a preset that carries a notice of its own: "
+            f"{listed}. The column `preset` of `scans.parquet` says which preset "
+            "rendered a scan. The notice is that of the package (`presets.NOTICE`), "
+            "where it stands at the head of the file that holds these presets; "
+            "`dataset.json` holds it (`notice`) with the names of the presets "
+            "(`noncommercial_presets`). It reads:"
+        ),
+        "",
+        *_wrapped(NOTICE, "> ", "> "),
+        "",
+    ]
+
+
+def _of_what_moved(closed: _Closed) -> list[str]:
+    """The paragraph of a README on what the movement of an eye leaves in a scan, and
+    on what the count of the A-scans whose displacement was cut means."""
+    rows = closed.rows
+    cut = sum(int(row["limited"]) > 0 for row in rows)
+    if cut:
+        counted = (
+            f"{cut:,} of the {_counted(len(rows), 'scan')} of this data set "
+            + ("has" if cut == 1 else "have")
+            + " such A-scans"
+        )
+    else:
+        counted = "No scan of this data set has such an A-scan"
+    return [
+        *_wrapped(
+            "The movement of an eye and its blinks leave their marks in a scan: B-scans "
+            "that were taken beside their place, strips of the merged picture of a "
+            "device with two volumes, bright and dark lines, and the bands of B-scans "
+            "that a blink took, which are without signal. A device with two volumes "
+            "takes the mean of the two, so a mark of one volume lies at half weight over "
+            "what the other volume read at the place: in its pictures the band of a "
+            "blink is dimmer and not empty. "
+            "`events`, `strips` and `blink_bands` of a row list them as they were drawn, "
+            "and the labels of the scan say where each acted in its pictures. The "
+            "displacement of an A-scan is cut to what the beam of its scan lets an "
+            "A-scan be displaced by. `limited` counts the A-scans of a scan whose "
+            "displacement was cut, in every volume of the scan: a B-scan that was cut "
+            "counts with each of its A-scans, and on a device with two volumes an "
+            f"A-scan can count twice. {counted}. Where a row has them, the steps of its "
+            "`events` and `strips` are those that were drawn, and the label "
+            "`displacement_um` holds how far every A-scan did read from its place."
+        ),
+        "",
+    ]
+
+
+def _what_the_pictures_are(closed: _Closed) -> list[str]:
+    """The section of a README on the presets, the eyes, the scans, what moved in them
+    and the networks."""
+    settings, rows = closed.settings, closed.rows
+    lines = [
+        "## What the pictures are",
+        "",
+        "| Preset | Device | Field | Picture | Pixel | Eyes | Scenes | Scans |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for name, of_device in settings["presets"].items():
+        fields = of_device["fields"]
+        of_rows = [row for row in rows if row["preset"] == name]
+        lines.append(
+            f"| `{name}` | {fields['device']} | {fields['field_mm']:g} mm | "
+            f"{fields['export_pixels']} x {fields['export_pixels']} px | "
+            f"{1000.0 * fields['field_mm'] / fields['export_pixels']:.3f} um | "
+            f"{len({row['eye'] for row in of_rows})} | "
+            f"{len({(row['eye'], row['field']) for row in of_rows})} | {len(of_rows)} |"
+        )
+    scenes = {(row["eye"], row["field"], row["preset"]): row for row in rows}
+    nodes = sum(int(row["network_nodes"]) for row in scenes.values())
+    segments = sum(int(row["network_segments"]) for row in scenes.values())
+    networks = settings["networks"]
+    if networks["given"]:
+        source = (
+            "The networks of this data set were given to the command, which grew no "
+            "eye: what it knows of an eye is what the description of its network says "
+            "(`eyes.parquet`)."
+        )
+        if networks["legacy"]:
+            source += (
+                " They are networks of before the exchange format had a version: their "
+                "pieces have no strand, the name of a whole vessel of a bed, so no "
+                "label of a policy and no harness folder is made of them."
+            )
+        if len(scenes) == 1:
+            size = (
+                f"The network of the one scene of this data set has {nodes:,} nodes and "
+                f"{segments:,} pieces."
+            )
+        else:
+            size = (
+                "A network is counted once for every scene that was made of it, and two "
+                "presets of a field may have been given one: so counted, the networks "
+                f"of the {len(scenes):,} scenes have {nodes:,} nodes and {segments:,} "
+                "pieces."
+            )
+    else:
+        source = (
+            f"The eyes of this data set were grown by the growth engine of the package, "
+            f"and their {_counted(len(scenes), 'network')} made by its capillary model."
+        )
+        size = f"Together they have {nodes:,} nodes and {segments:,} pieces."
+    lines += [
+        "",
+        *_wrapped(
+            "A preset is a device with its scan pattern and its export software, as "
+            "numbers; `dataset.json` has every number of each and where it comes from. "
+            "A scene is an eye, a field of view and a preset. Of every scene the data "
+            f"set has {_counted(settings['scans_per_scene'], 'scan')}, each with "
+            "settings of its own: the strength of its signal, its speckle, its noise, a "
+            "defocus, a tilt and what else the columns of `scans.parquet` name. They "
+            f"were drawn for the population `{settings['population']}` at the amount "
+            f"{settings['amount']:g} (from 0, the nominal scan without motion, to 1), "
+            f"from the seed {settings['seed']} of the data set."
+        ),
+        "",
+        *_of_what_moved(closed),
+        *_wrapped(
+            "The vessels of a scene are a network of the exchange format of the "
+            "package: nodes, straight pieces of vessel with their depths, and the "
+            f"surfaces between the layers of the retina. {source} {size}"
+            + (
+                " The four files of the network of every scene are in `networks/`."
+                if networks["kept"]
+                else ""
+            )
+        ),
+        "",
+    ]
+    left = sum(bool(row["mirrored"]) for row in closed.eyes)
+    flipped = "every picture and every label flipped left to right (`mirrored`)"
+    if not settings["mirror"]:
+        side = "No eye is written as a left eye: no picture and no label is flipped."
+    elif len(closed.eyes) == 1:
+        as_it_is = "written as it is, where an eye that is written as a left eye has"
+        side = "Half of all real pictures are of left eyes: the eye of this data set is " + (
+            f"written as a left eye, with {flipped}." if left else f"{as_it_is} {flipped}."
+        )
+    else:
+        side = (
+            f"Half of all real pictures are of left eyes: {left:,} of the "
+            f"{len(closed.eyes):,} eyes "
+            + ("is written as a left eye" if left == 1 else "are written as left eyes")
+            + f", with {flipped}."
+        )
+    lines += [
+        *_wrapped(
+            f"{side} The places of a row are in the frame of the eye before the flip: "
+            "the fovea at the origin, the optic disc at positive x, positive y "
+            "superior."
+        ),
+        "",
+    ]
+    return lines
+
+
+def _what_the_pictures_are_not(closed: _Closed) -> list[str]:
+    """The section of a README on what the data are not, with the known misses."""
+    given = closed.settings["networks"]["given"]
+    lines = [
+        "## What the pictures are not",
+        "",
+        *_wrapped(
+            "They are not pictures of a device and not pictures of a person. No real "
+            "picture was read to make them, and none is in the data set.",
+            "- ",
+            "  ",
+        ),
+        *_wrapped(
+            "They show no disease. The population of a scan chooses how often a scan "
+            "has a defocus, a tilt or the shadow of an opacity, not what its eye has.",
+            "- ",
+            "  ",
+        ),
+        *_wrapped(
+            "They are the pictures of one model of the vessels"
+            + (", that of the networks that were given," if given else "")
+            + " and of one model of the instrument, and both are known to miss what "
+            "real pictures show (below).",
+            "- ",
+            "  ",
+        ),
+        *_wrapped(
+            "The labels are exact for the model. They are not gradings: no person has "
+            "marked a picture.",
+            "- ",
+            "  ",
+        ),
+        *_wrapped(
+            "Nothing of it was validated by ophthalmologists or trained graders.",
+            "- ",
+            "  ",
+        ),
+        "",
+        *_wrapped(
+            f"What the pictures are known not to show as real ones do, in "
+            f"{_counted(len(KNOWN_MISSES), 'point')}. Each stands for a finding of the "
+            "experiments with which the instrument was designed, on networks that stood "
+            "in for those of a capillary model; none was measured again for this data "
+            "set."
+        ),
+        "",
+    ]
+    for number, miss in enumerate(KNOWN_MISSES, start=1):
+        lines += _wrapped(miss, f"{number}. ", " " * (len(str(number)) + 2))
+    lines.append("")
+    return lines
+
+
+def _of_the_forms(closed: _Closed) -> list[str]:
+    """The section of a README on the forms of the presets, on where their numbers come
+    from and on what a preset does not claim."""
+    settings = closed.settings
+    lines = [
+        "## The forms of the presets",
+        "",
+        *_wrapped(
+            "A form is a choice between two rules of the instrument that the evidence "
+            "has not decided. A preset says which it holds, and the pictures of this "
+            "data set were made with these:"
+        ),
+        "",
+        "| Preset | `look_law` | `speckle_pairs` | `looks_rule` | `looks_max` | "
+        "`speckle_depth_um` | `tail_by_calibre_um` | `scale_per_um` |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    changed = []
+    for name, of_device in settings["presets"].items():
+        forms = of_device["forms"]
+        lines.append(
+            f"| `{name}` | {forms['look_law']} | {forms['speckle_pairs']} | "
+            f"{forms['looks_rule']} | {_shown(forms['looks_max'])} | "
+            f"{_shown(forms['speckle_depth_um'])} | {_shown(forms['tail_by_calibre_um'])} | "
+            f"{' and '.join(_shown(scale) for scale in forms['scale_per_um'])} |"
+        )
+        set_with = _forms(_plain(dataclasses.asdict(PRESETS[name])))
+        changed += [
+            (name, form, set_with[form], value)
+            for form, value in forms.items()
+            if value != set_with[form]
+        ]
+    lines += [
+        "",
+        *_wrapped(
+            "`look_law` is the law of one look, a reading of the signal of moving "
+            "blood, and `speckle_pairs` the pairs of repeats whose mean a look of the "
+            "Weibull law is; `looks_rule` is the rule by which a lumen is given its "
+            "looks and `looks_max` the most that an A-scan sees of them; "
+            "`speckle_depth_um` is the depth over which the looks are correlated; "
+            "`tail_by_calibre_um` gives the tail of a vessel a weight that rises with "
+            "its calibre; `scale_per_um` lets the scale of the static noise grow with "
+            "the tissue, in the inner and in the outer zone. A 0 in one of the last "
+            "three says that its rule is off."
+        ),
+        "",
+    ]
+    for name, form, was, value in changed:
+        lines += [
+            *_wrapped(
+                f"**The preset `{name}` of this data set holds `{form}` = {value!r}, "
+                f"and its numbers were set with {was!r}.** No number of it was fitted "
+                "under that form, and nobody has held such a picture against a real "
+                "one."
+            ),
+            "",
+        ]
+    lines += [
+        *_wrapped(
+            "No number of a preset is fitted for this instrument: every one is "
+            "published, derived, assumed or a start value, and `dataset.json` has the "
+            "entry of each (`presets.<name>.evidence`), which begins with the letter of "
+            "its kind."
+        ),
+        "",
+    ]
+    for name, of_device in settings["presets"].items():
+        kinds: dict[str, int] = {}
+        for place, entry in PRESET_EVIDENCE[name].items():
+            if place not in of_device["replaced"]:
+                kinds[entry[0]] = kinds.get(entry[0], 0) + 1
+        counted = [
+            f"{kinds[letter]} {words} ({letter})"
+            for letter, words in _KINDS_OF_EVIDENCE.items()
+            if kinds.get(letter)
+        ]
+        text = f"`{name}`: of {sum(kinds.values())} numbers, {', '.join(counted)}."
+        if of_device["replaced"]:
+            text += (
+                f" The params of the run replaced {_joined(of_device['replaced'])}: "
+                "for these values there is no evidence."
+            )
+        if of_device["randomise"]:
+            brought = ", ".join(
+                f"`{place}` = {_shown(value)}"
+                for place, value in of_device["randomise"].items()
+            )
+            text += (
+                " With the preset goes a number of the randomiser, with which its "
+                f"scans were drawn in the place of the randomiser's own: {brought} "
+                f"(`presets.{name}.randomise` in `dataset.json`)."
+            )
+        lines += _wrapped(text, "- ", "  ")
+    of_randomiser = sorted(settings["params"].get("randomise", {}))
+    if of_randomiser:
+        lines += [
+            "",
+            *_wrapped(
+                "The settings of every scan were drawn by the randomiser, and the params "
+                f"of the run replaced {_joined(of_randomiser)} of its numbers: for these "
+                "values there is no evidence (`randomise` in `dataset.json` has every "
+                "number with which the scans were drawn)."
+            ),
+        ]
+    lines += ["", "A preset of this data set does not claim", ""]
+    for line, names in NOT_CLAIMED:
+        holds_for = [name for name in settings["presets"] if name in names]
+        if len(holds_for) == len(settings["presets"]):
+            lines += _wrapped(line, "- ", "  ")
+        elif holds_for:
+            lines += _wrapped(f"{line} (Of {_joined(holds_for)}.)", "- ", "  ")
+    lines.append("")
+    return lines
+
+
+def _subtracting(settings: Mapping[str, Any]) -> list[str]:
+    """The presets of a run whose display takes the offsets of rows or a local
+    background away from a picture, which the labels do not follow."""
+    found = []
+    for name, of_device in settings["presets"].items():
+        display = of_device["fields"]["display"]
+        if display["row_offset_removal"] > 0 or display["local_background"][0] > 0:
+            found.append(name)
+    return found
+
+
+def _of_the_labels(closed: _Closed) -> list[str]:
+    """The section of a README on the labels and on the policies behind them: what a
+    label file holds, where the display of a preset takes away what the labels do not
+    follow, the policies of the run, and which of them draw a whole vessel through
+    what a scan took away."""
+    settings = closed.settings
+    names = {name: len(_labels_of(settings, name)) for name in settings["presets"]}
+    counts = sorted(set(names.values()))
+    used = _policies_used(settings)
+    of_the_scan = (
+        "where the scan left its marks (the copies of the vessels above a slab, bright "
+        "and dark lines, blinks, displaced B-scans and the reflectance)"
+    )
+    lines = [
+        "## The labels",
+        "",
+        *_wrapped(
+            "Every label is drawn from the vessels of the model, and none is read from "
+            "a picture. `labels/<id>.npz` holds "
+            + (f"{counts[0]}" if len(counts) == 1 else f"{counts[0]} to {counts[-1]}")
+            + " arrays for a scan, on the grid of its pictures: how much of a pixel "
+            "lies over lumen, by slab, by kind of vessel and by bed; centre lines; the "
+            "avascular zone; the most that the scan can show of a slab, which is more "
+            "than a grader draws; "
+            + (
+                f"{of_the_scan}; and the labels of the policies below, which are the "
+                "labels that imitate a grader."
+                if used
+                else f"and {of_the_scan}."
+            )
+            + " Every label follows its scan: it lies where the picture has what it "
+            "marks, also in a B-scan that the movement of the eye displaced. "
+            "`labels.json` and `DATA_DICTIONARY.md` define each."
+        ),
+        "",
+        *_wrapped(
+            "`lumen_artery`, `lumen_vein` and `centreline_kind` go by the kind that the "
+            "network gives a vessel, whatever its lumen. The label of the large vessels "
+            f"(`{_CALIBRATED_POLICY}`) goes by a cut that is to be calibrated on "
+            "pictures: where the graders of one label set stop. These are two things."
+        ),
+        "",
+    ]
+    subtracting = _subtracting(settings)
+    if subtracting:
+        one = len(subtracting) == 1
+        lines += [
+            *_wrapped(
+                f"The display of {_joined(subtracting)} takes something away from a "
+                "picture before it shows it: the offsets of its rows, a local "
+                "background, or both (`display.row_offset_removal` and "
+                "`display.local_background` of the preset in `dataset.json`). The "
+                "labels do not follow these two subtractions. In the pictures of "
+                + ("this preset" if one else "these presets")
+                + " `visible_<slab>` is therefore wider than what stands above the "
+                "noise of the exported picture."
+            ),
+            "",
+        ]
+    if not used:
+        lines += [
+            *_wrapped(
+                "This data set has no label of a policy: "
+                + (
+                    "none can be made for a network of before the exchange format had "
+                    "a version."
+                    if settings["networks"]["legacy"]
+                    else "no policy is for a slab of its pictures."
+                )
+            ),
+            "",
+        ]
+        return lines
+    lines += [
+        *_wrapped(
+            "A policy marks what the graders of a public label set would mark: which "
+            "vessels, and how they are drawn. Its record is the rule, and its tag "
+            "names the state of the rule. The policies of this data set:"
+        ),
+        "",
+    ]
+    for policy in used:
+        record = settings["labels"]["policies"][policy]
+        of_package = _of_the_package(settings, policy)
+        text = (
+            f"`{policy}` (slab `{record['slab']}`, tag `{record['tag']}`): "
+            f"{json.dumps(record)}. "
+        )
+        if of_package and policy == _CALIBRATED_POLICY:
+            text += "The record of the package."
+        elif of_package:
+            text += (
+                "The record of the package: its numbers are start values, which no "
+                "training has used."
+            )
+        elif policy in labels.POLICIES:
+            text += (
+                "The record of the package with fields that the params of the run "
+                "replaced: for these there is no evidence."
+            )
+        else:
+            text += "A record that the params of the run gave: there is no evidence for it."
+        lines += _wrapped(text, "- ", "  ")
+        if policy == _CALIBRATED_POLICY:
+            for name, of_device in settings["presets"].items():
+                if policy in of_device["policies"]:
+                    lines += _wrapped(
+                        f"In the pictures of `{name}` the label is "
+                        f"{_calibrated(closed, name, policy)}",
+                        "  - ",
+                        "    ",
+                    )
+            if of_package:
+                lines += _wrapped(
+                    "Its rule was read off 140 real labels of the training part of "
+                    "OCTA-500 (`dataset.json` has the entries, with the citation). What "
+                    "a method gains from this label is a gain of knowing how those "
+                    "graders label.",
+                    "  - ",
+                    "    ",
+                )
+    through = [
+        policy
+        for policy in used
+        if settings["labels"]["policies"][policy]["whole"]
+        and settings["labels"]["policies"][policy]["draw"] != "expected"
+    ]
+    if through:
+        one = len(through) == 1
+        lines += [
+            "",
+            *_wrapped(
+                f"{_joined(through)} "
+                + ("keeps or drops" if one else "keep or drop")
+                + " a vessel as a whole. A vessel that is kept is drawn along its whole "
+                "course: the label runs through a dark line, through the band of a "
+                "blink and through a shadow that takes the vessel out of the picture "
+                "in places. The maps `dark_lines`, `blink` and `reflectance_log10` of "
+                "a label file say where those are, and are there to mask such places."
+            ),
+        ]
+    lines.append("")
+    return lines
+
+
+def _of_the_slabs(closed: _Closed) -> list[str]:
+    """The section of a README on the slab rules, on where they come from and on which
+    slab is the picture of which test of the evaluation harness."""
+    settings = closed.settings
+    lines = [
+        "## The slabs",
+        "",
+        *_wrapped(
+            "A slab is the part of the depth of the retina whose flow a picture shows. "
+            "Every preset cuts its slabs between two surfaces of the layers, as the "
+            "software of its device does:"
+        ),
+        "",
+    ]
+    for name, of_device in settings["presets"].items():
+        rules = of_device["fields"]["slabs"]
+        parts = [
+            f"`{slab}` from {_depth_of(rules[slab]['top'])} to "
+            f"{_depth_of(rules[slab]['bottom'])}"
+            + (", with the removal of projections" if rules[slab]["removal"] else "")
+            for slab in of_device["slabs"]
+        ]
+        lines += _wrapped(f"`{name}`: {'; '.join(parts)}.", "- ", "  ")
+    lines += ["", "Where the cut between the superficial and the deep slab comes from:", ""]
+    for name, of_device in settings["presets"].items():
+        if _CUT in of_device["replaced"]:
+            entry = "replaced by the params of the run: there is no evidence for it."
+        else:
+            entry = PRESET_EVIDENCE[name].get(_CUT, "A: no entry.").split(":", 1)[1].strip()
+        lines += _wrapped(f"`{name}`: {entry}", "- ", "  ")
+    tests = [
+        f"`{slab}` for {_joined(list(of_tests))} (`harness/<preset>__{known_as}`)"
+        for known_as, slab, _, of_tests in _HARNESS
+    ]
+    lines += [
+        "",
+        *_wrapped(
+            "The tests of the evaluation harness on real label sets take the pictures "
+            f"of one slab each: {'; '.join(tests)}."
+            + (
+                f" This data set has the folders {_joined(list(closed.harness))}: "
+                "pictures and labels once more, in the layout of the harness, with "
+                "whole eyes on either side of its cut (`dataset.json` has the split)."
+                if closed.harness
+                else " This data set has no folder of the harness."
+            )
+        ),
+    ]
+    by_reason: dict[str, list[str]] = {}
+    for folder, reason in closed.not_written.items():
+        by_reason.setdefault(reason, []).append(folder)
+    if by_reason:
+        lines.append("")
+    for reason, folders in by_reason.items():
+        lines += _wrapped(
+            f"{_joined(folders)} "
+            + ("is" if len(folders) == 1 else "are")
+            + f" not written: {reason}.",
+            "- ",
+            "  ",
+        )
+    lines.append("")
+    return lines
+
+
+def _of_the_flow(closed: _Closed) -> list[str]:
+    """The section of a README on whether the networks carry a solved flow."""
+    if closed.settings["networks"]["flow"]:
+        text = (
+            "The networks of this data set carry a solved flow: every vessel has the "
+            "speed of its blood, and a slow vessel gives less signal than a fast one "
+            "(`flow_solved` is true in every row)."
+        )
+    else:
+        text = (
+            "The networks of this data set carry no solved flow (`flow_solved` is false "
+            "in every row): every vessel is rendered as if its blood were fast, with "
+            "its full signal. The slabs are then fuller than real ones."
+        )
+    return ["## The flow", "", *_wrapped(text), ""]
+
+
+def _of_the_fields(closed: _Closed) -> list[str]:
+    """The section of a README on the fields of view and on the fixation offset."""
+    settings, rows = closed.settings, closed.rows
+    fields = settings["fields"]
+    away = [name for name in fields if name != "fovea"]
+    text = f"Fields of view: {_joined(fields)}; the side of a field is that of its preset."
+    if away:
+        text += (
+            f" {_joined(away)} "
+            + ("lies" if len(away) == 1 else "lie")
+            + " away from the fovea. The capillary pattern of the model was built and "
+            "measured on fields within 0.5 mm of the fovea only: of a picture away "
+            "from it less is known, and nothing of it was held against a real one."
+        )
+    else:
+        text += " Every picture is of a field about the fovea."
+    if settings["fixation"]:
+        scenes = {(row["eye"], row["field"], row["preset"]): row for row in rows}
+        offsets = sorted(
+            1000.0 * math.hypot(row["fixation_x_mm"], row["fixation_y_mm"])
+            for row in scenes.values()
+        )
+        text += (
+            " A real picture is not centred to the pixel: the centre of a scene lies "
+            "off the centre of its field by a fixation offset, two normal numbers "
+            f"with a standard deviation of {FIXATION_SD_MM:g} mm along each axis, each "
+            f"cut at {_FIXATION_MOST_MM:g} mm and at what a network that is given "
+            f"leaves room for. In this data set it is {float(np.median(offsets)):.0f} "
+            f"um in the median and {offsets[-1]:.0f} um at the most (`fixation_x_mm`, "
+            "`fixation_y_mm`)."
+        )
+    else:
+        text += " The centre of every picture is the centre of its field."
+    return ["## The fields", "", *_wrapped(text), ""]
+
+
+def _of_test_data(closed: _Closed) -> list[str]:
+    """The section of a README on what the numbers behind the pictures and the labels
+    have seen of the test parts of real label sets."""
+    settings = closed.settings
+    entries = _evidence_of(closed)
+    lines = ["## What the pictures have seen of test data", ""]
+    of_presets = []
+    for name, of_device in settings["presets"].items():
+        places = [
+            place for place in rests_on_all_scans(name) if place not in of_device["replaced"]
+        ]
+        if places:
+            of_presets.append(f"`{name}` {len(places)} ({_joined(places)})")
+    of_randomiser = [
+        place.split(".", 1)[1]
+        for place, entry in entries.items()
+        if place.startswith("randomise.") and _ALL_SCANS in entry
+    ]
+    if of_presets or of_randomiser:
+        named = "; ".join(of_presets)
+        if of_randomiser:
+            named += ("; " if named else "") + f"the randomiser {_joined(of_randomiser)}"
+        lines += [
+            *_wrapped(
+                "Numbers behind these pictures rest on statistics of all 39 scans of "
+                "ROSE-1, nine of which are its test folder: "
+                f"{named}. So a result on the ROSE-1 test folder is not one on unseen "
+                "data for a method that saw these pictures, until those numbers are "
+                "measured again on the training folder alone."
+            ),
+            "",
+        ]
+    else:
+        lines += [
+            *_wrapped(
+                "No number of the presets and of the randomiser of this data set rests "
+                "on a statistic that holds the test folder of ROSE-1."
+            ),
+            "",
+        ]
+    marked: dict[str, list[str]] = {}
+    for place, entry in entries.items():
+        if not place.startswith("randomise.") and _ALL_PICTURES in entry:
+            of_set = next((name for name in _TEST_PARTS if name in entry), None)
+            if of_set is not None:
+                marked.setdefault(of_set, []).append(place)
+    if marked:
+        parts = [
+            f"{_joined(places)} on {name}, {_TEST_PARTS[name]} among them"
+            for name, places in marked.items()
+        ]
+        lines += [
+            *_wrapped(
+                "Numbers of the label rules rest on measurements over all pictures of "
+                f"their sets: {'; '.join(parts)}. The consequence is the same for "
+                + ("both test parts" if len(marked) > 1 else "that test part")
+                + ": a result on it is not one on unseen data for a method that was "
+                "trained on these labels."
+            ),
+            "",
+        ]
+    else:
+        lines += [
+            *_wrapped(
+                "No label rule of this data set rests on a measurement that holds a "
+                "test part of its label set."
+            ),
+            "",
+        ]
+    if of_presets or of_randomiser or marked:
+        lines += [
+            *_wrapped(
+                "The validation parts of ROSE-1 and of the traced regions of Giarratano "
+                "et al. 2020 are no cleaner than their training parts for pictures of a "
+                "preset whose numbers were read on the whole development part."
+            ),
+            "",
+        ]
+    return lines
+
+
+def _of_the_real_data(closed: _Closed) -> list[str]:
+    """The section of a README on the real data sets that the evidence of the numbers
+    names, each with its citation and its terms."""
+    lines = [
+        "## The real data behind the numbers",
+        "",
+        *_wrapped(
+            f"{_NO_REAL_PICTURE} The evidence of the numbers names these sets "
+            "(`dataset.json` has every entry); after each, the numbers whose entries "
+            "name it:"
+        ),
+        "",
+    ]
+    for name, of_set in _cited(_evidence_of(closed)).items():
+        by_owner: dict[str, list[str]] = {}
+        for place in of_set["places"]:
+            owner, number = place.split(".", 1)
+            by_owner.setdefault(owner, []).append(number)
+        owners = "; ".join(
+            f"`{owner}`: {_joined(numbers)}" for owner, numbers in by_owner.items()
+        )
+        text = f"{name} ({of_set['citation']}): {owners}."
+        if name in _TERMS:
+            text += f" {_TERMS[name]}"
+        lines += _wrapped(text, "- ", "  ")
+    lines.append("")
+    return lines
+
+
+def _how_to_read(closed: _Closed) -> list[str]:
+    """The section of a README with the lines of code that read a scan and with the
+    place of a pixel."""
+    slab = closed.slabs[0]
+    return [
+        "## Reading the data",
+        "",
+        "From the directory of the data set, with numpy, pandas, pyarrow and Pillow:",
+        "",
+        "    import numpy as np",
+        "    import pandas as pd",
+        "    from PIL import Image",
+        "",
+        '    scans = pd.read_parquet("scans.parquet")',
+        "    scan = scans.iloc[0]",
+        f"    picture = np.asarray(Image.open(f\"images/{slab}/{{scan['id']}}.png\"))",
+        "    labels = np.load(f\"labels/{scan['id']}.npz\")",
+        f'    lumen = labels["lumen_{slab}"]',
+        f'    visible = labels["visible_{slab}"] > 0',
+        "",
+        *_wrapped(
+            "The centre of the pixel in row `row` and column `column` of a picture or "
+            "of a label, both counted from 0, lies at"
+        ),
+        "",
+        "    row, column = 0, 0",
+        '    step_mm = scan["pixel_um"] / 1000.0',
+        '    across_mm = (column + 0.5) * step_mm - scan["field_mm"] / 2.0',
+        '    x_mm = scan["centre_x_mm"] + (-across_mm if scan["mirrored"] else across_mm)',
+        '    y_mm = scan["centre_y_mm"] + scan["field_mm"] / 2.0 - (row + 0.5) * step_mm',
+        "",
+        *_wrapped(
+            "in the frame of the eye. Row 0 is the superior edge. Column 0 is the edge "
+            "of the smallest x, and of the largest x for an eye that is written as a "
+            "left eye."
+        ),
+        "",
+    ]
+
+
+def _how_it_was_made(closed: _Closed) -> list[str]:
+    """The section of a README with the command that makes the data set again."""
+    settings = closed.settings
+    eyes = [int(row["eye"]) for row in closed.eyes]
+    lines = [
+        "## How it was made",
+        "",
+        f"    {_command(settings, eyes)}",
+        "",
+    ]
+    places = ["`OUTPUT_DIRECTORY` stands for the directory of the data set"]
+    if settings["networks"]["given"]:
+        places.append("`NETWORKS_DIRECTORY` for the directory of the networks")
+    if settings["params"]:
+        places.append(
+            "`PARAMS_FILE` for a YAML file with the overrides that `dataset.json` holds "
+            "under `params`"
+        )
+    lines += [
+        *_wrapped(
+            f"{', '.join(places)}. With the same versions of the package and of the "
+            "libraries that it uses"
+            + (", and with the same networks," if settings["networks"]["given"] else "")
+            + " this makes the same files again on a processor of the same kind, but "
+            "for the seconds under `times/`. The command reads no real picture and "
+            "writes none."
+        ),
+        "",
+    ]
+    return lines
+
+
+def _readme(closed: _Closed) -> str:
+    """The text of ``README.md`` for a data set. Every number in it is computed from
+    the rows of the scans, from ``run.json`` or from constants of the modules of the
+    instrument."""
+    lines = [
+        *_about(closed),
+        *_of_the_notice(closed),
+        *_what_the_pictures_are(closed),
+        *_what_the_pictures_are_not(closed),
+        *_of_the_forms(closed),
+        *_of_the_labels(closed),
+        *_of_the_slabs(closed),
+        *_of_the_flow(closed),
+        *_of_the_fields(closed),
+        *_of_test_data(closed),
+        *_of_the_real_data(closed),
+        *_how_to_read(closed),
+        *_how_it_was_made(closed),
+    ]
+    return "\n".join(lines).rstrip("\n") + "\n"
+
+
+# ----------------------------------------------------------------------------
+# a data set against its data dictionary
+# ----------------------------------------------------------------------------
+def _described(closed: _Closed) -> dict[str, tuple[str, Any]]:
+    """Every file that the data dictionary describes for the scans of a data set, by
+    its place under the directory, with what is held against it: of a table its
+    columns, of a picture the pixels of its sides, of a label file the type and the
+    shape of every array, of any other file nothing."""
+    settings = closed.settings
+    files: dict[str, tuple[str, Any]] = {
+        _SCANS: (_TABLE, _scan_columns(closed.slabs)),
+        _EYES: (_TABLE, closed.eye_columns),
+    }
+    files.update(
+        {place: (_FILE, None) for place in _other_files_of(closed) if "<" not in place}
+    )
+    of_labels = {name: _labels_of(settings, name) for name in settings["presets"]}
+    for row in closed.rows:
+        scan_id, name = row["id"], row["preset"]
+        of_device = settings["presets"][name]
+        fields = of_device["fields"]
+        side = (fields["export_pixels"], fields["export_pixels"])
+        files[f"{_ROWS}/{scan_id}.json"] = (_FILE, None)
+        files[f"{_TIMES}/{scan_id}.json"] = (_FILE, None)
+        files[f"labels/{scan_id}.npz"] = (
+            _ARRAYS,
+            {label: (_stored_as(entry), side) for label, entry in of_labels[name].items()},
+        )
+        if settings["labels"]["fine"]:
+            fine_side = (FINE_PER_A_SCAN * fields["a_scans"],) * 2
+            files[f"labels_fine/{scan_id}.npz"] = (
+                _ARRAYS,
+                {
+                    f"{label}{_FINE}": (_stored_as(entry), fine_side)
+                    for label, entry in of_labels[name].items()
+                    if entry["fine"] == "yes"
+                },
+            )
+        for slab in of_device["slabs"]:
+            files[f"images/{slab}/{scan_id}.png"] = (_PICTURE, side)
+            if fields["slabs"][slab]["removal"]:
+                files[f"raw/{slab}/{scan_id}.png"] = (_PICTURE, side)
+        if settings["labels"]["png"]:
+            for label, entry in of_labels[name].items():
+                if _stored_as(entry) == "uint8":
+                    files[f"labels_png/{label}/{scan_id}.png"] = (_PICTURE, side)
+        if settings["networks"]["kept"]:
+            prefix = _scene_prefix(
+                int(row["eye"]), row["field"], of_device["number"], settings["eye_digits"]
+            )
+            files.update(
+                {f"networks/{prefix}{ending}": (_FILE, None) for ending in _NETWORK_FILES}
+            )
+    for folder, held in closed.harness.items():
+        pixels = settings["presets"][held["preset"]]["fields"]["export_pixels"]
+        files[f"harness/{folder}/meta.json"] = (_FILE, None)
+        for scan_id in (*held["training"], *held["validation"]):
+            files[f"harness/{folder}/images/{scan_id}.png"] = (_PICTURE, (pixels, pixels))
+            for label in held["labels"]:
+                place = f"harness/{folder}/labels/{label}/{scan_id}.png"
+                files[place] = (_PICTURE, (pixels, pixels))
+    return files
+
+
+def _arrays_of(path: Path) -> dict[str, tuple[str, tuple[int, ...]]]:
+    """The arrays of a label file by their names, each with its type and its shape,
+    read from the heads of its members: no array is read."""
+    found = {}
+    with zipfile.ZipFile(path) as archive:
+        for member in archive.namelist():
+            with archive.open(member) as file:
+                version = np.lib.format.read_magic(file)
+                if version == (1, 0):
+                    shape, _, dtype = np.lib.format.read_array_header_1_0(file)
+                else:
+                    shape, _, dtype = np.lib.format.read_array_header_2_0(file)
+            found[member.removesuffix(".npy")] = (dtype.name, tuple(shape))
+    return found
+
+
+def _of_a_data_set(place: str) -> bool:
+    """Whether a file under the directory of a data set is held against the data
+    dictionary: a file of one of the folders of a data set with one of the endings of
+    its files, or one of the files that the scans share. Any other file is something
+    else's, and is named in a note."""
+    folder, _, rest = place.partition("/")
+    if not rest:
+        return place in _SHARED
+    return folder in _FOLDERS and place.endswith(_ENDINGS)
+
+
+def _check(out: Path, closed: _Closed, awaited: Sequence[str] = ()) -> list[str]:
+    """Hold the files of a data set against its data dictionary, and return the files
+    under its directory that are no files of a data set. A :class:`DatasetError` names
+    what does not fit; files that are ``awaited`` are still to be written."""
+    described = _described(closed)
+    there = sorted(
+        path.relative_to(out).as_posix() for path in out.rglob("*") if path.is_file()
+    )
+    ours = [place for place in there if _of_a_data_set(place)]
+    patterns = {
+        pattern: re.compile(re.sub(r"<\w+>", "[^/]+", re.escape(pattern)))
+        for pattern in (*TABLES, *_pictures_of(closed), *_other_files_of(closed))
+    }
+    problems = []
+    not_described = [
+        place
+        for place in ours
+        if not any(pattern.fullmatch(place) for pattern in patterns.values())
+    ]
+    if not_described:
+        problems.append(
+            f"the data dictionary does not describe the files {_listed(not_described)}"
+        )
+    of_no_scan = [
+        place for place in ours if place not in described and place not in not_described
+    ]
+    with_a_row = {row["id"] for row in closed.rows}
+    of_another_split = [
+        place
+        for place in of_no_scan
+        if place.startswith("harness/") and Path(place).stem in with_a_row
+    ]
+    if of_another_split:
+        of_no_scan = [place for place in of_no_scan if place not in of_another_split]
+        problems.append(
+            f"the files {_listed(of_another_split)} are of scans that their folder of "
+            "the harness does not hold (the closing step takes such files out)"
+        )
+    if of_no_scan:
+        problems.append(
+            f"the files {_listed(of_no_scan)} are of no scan that has its row (a run "
+            "that was stopped leaves such files, and the command that began the data "
+            "set writes them again with their row)"
+        )
+    present = {*there, *awaited}
+    missing = [place for place in described if place not in present]
+    if missing:
+        problems.append(f"the files {_listed(missing)} are not there")
+    for place, pattern in patterns.items():
+        if not any(pattern.fullmatch(file) for file in described):
+            problems.append(
+                f"the data dictionary describes {place}, and the data set has no such file"
+            )
+    for place, (kind, held) in described.items():
+        if place not in there:
+            continue
+        try:
+            if kind == _TABLE:
+                has = list(pq.read_schema(out / place).names)
+                expected = [column.name for column in held]
+                if has != expected:
+                    problems.append(
+                        f"{place} has the columns {has} and the data dictionary {expected}"
+                    )
+            elif kind == _ARRAYS:
+                arrays = _arrays_of(out / place)
+                added = [name for name in arrays if name not in held]
+                lacking = [name for name in held if name not in arrays]
+                other = [
+                    name for name in held if name in arrays and arrays[name] != held[name]
+                ]
+                if added:
+                    problems.append(
+                        f"{place} has the arrays {added}, which the data dictionary does "
+                        "not describe"
+                    )
+                if lacking:
+                    problems.append(f"{place} lacks the arrays {lacking}")
+                if other:
+                    problems.append(
+                        f"{place} holds {_listed(other)} in another type or size than "
+                        f"the data dictionary gives: {arrays[other[0]]} for "
+                        f"{held[other[0]]}"
+                    )
+            elif kind == _PICTURE:
+                with Image.open(out / place) as picture:
+                    mode, size = picture.mode, picture.size
+                if mode != "L" or size != held:
+                    problems.append(
+                        f"{place} is a picture of mode {mode} with {size[0]} x {size[1]} "
+                        f"pixels, and the data dictionary has 8 bit and {held[0]} x "
+                        f"{held[1]}"
+                    )
+        except (OSError, ValueError, zipfile.BadZipFile, pa.ArrowInvalid) as error:
+            problems.append(f"{place} cannot be read ({error})")
+    if _LABELS_FILE in there:
+        named = _read_json(out / _LABELS_FILE)
+        of_file = list(named.get("labels", {})) if isinstance(named, dict) else []
+        if of_file != list(_labels_file(closed)["labels"]):
+            problems.append(
+                f"{_LABELS_FILE} does not name the labels of the data set, each once and "
+                "in their order"
+            )
+    if problems:
+        shown = "; ".join(problems[:_MOST_PROBLEMS])
+        more = len(problems) - _MOST_PROBLEMS
+        raise DatasetError(
+            f"The data set in {out} and its data dictionary do not fit: {shown}"
+            + (f"; and {more} more" if more > 0 else "")
+            + "."
+        )
+    return [place for place in there if place not in ours]
+
+
+def check_dictionary(out: Path) -> None:
+    """Refuse a data set whose files and data dictionary do not describe each other.
+
+    ``out`` is the directory of a data set that the closing step has written. Its
+    scans are those of the rows under ``scans/``. Every scan has to have its files:
+    the pictures of the slabs of its preset, its label file with one array for every
+    label of ``labels.LABELS`` that exists for those slabs and for the policies of
+    the run, each of the type and the size that the dictionary gives, and what else
+    :func:`other_files` and ``PICTURES`` name. The two tables have to have the columns
+    of ``TABLES`` in their order, as every row has, and the data set has to have its
+    shared files, the harness folders that its scans fill among them, and no file of
+    a data set besides. A :class:`~vivarium_eye_vessels.retina.dataset.DatasetError`
+    names what does not fit, and a directory that holds no data set; what names no
+    directory is a ``ValueError``.
+
+    Held against the dictionary are the files in the folders of a data set that end
+    as its files do, and the files that the scans share. Anything else under the
+    directory is something else's and is passed over.
+    """
+    directory = _directory(out)
+    _check(directory, _closed(directory))
+
+
+def finish_dataset(out: Path) -> None:
+    """The closing step of a data set: write what its scans share.
+
+    ``out`` is the directory of a data set whose scans are written
+    (:func:`write_dataset`). The step reads ``run.json`` and the rows of the scans,
+    reads no network and renders nothing. It writes ``scans.parquet`` and
+    ``eyes.parquet``, ``labels.json``, the harness folders with whole eyes on either
+    side of the cut of the harness, ``dataset.json`` and ``DATA_DICTIONARY.md``, holds
+    the data set against its data dictionary (:func:`check_dictionary`) and writes
+    ``README.md`` last. It may be run again at any time, also after a data set got
+    more eyes: a file that holds what the step would write is not written a second
+    time, and a harness folder gives up the pictures and labels of the scans that its
+    split then leaves out.
+
+    A :class:`~vivarium_eye_vessels.retina.dataset.DatasetError` is raised for a
+    directory that holds no data set, for a data set of another format version or of
+    another version of the package, for one whose ``run.json`` does not hold of a
+    preset what this code records of one (other code began it, under the same
+    version), for rows of another run, for an eye that lacks scans (a run was
+    stopped: the command that began the data set takes it up again) and for a data
+    set that does not fit its data dictionary. A data set that is refused is left
+    without a README, and one that other code or another version began is left as it
+    is. A file under the directory that is no file of a data set does not stop the
+    step: it is named in a note on the error stream. What names no directory is a
+    ``ValueError``.
+    """
+    directory = _directory(out)
+    # a directory that is no data set of this version of the package is left as it is
+    _settings_of(directory)
+    readme = directory / _README
+    try:
+        closed = _closed(directory)
+        _put(directory / _SCANS, _parquet(_scan_columns(closed.slabs), closed.rows))
+        _put(directory / _EYES, _parquet(closed.eye_columns, closed.eyes))
+        _put(directory / _LABELS_FILE, _json(_labels_file(closed)))
+        _write_harness(directory, closed)
+        _put(directory / _DATASET_FILE, _json(_dataset_file(closed)))
+        _put(directory / _DICTIONARY, _dictionary(closed).encode("utf-8"))
+        not_ours = _check(directory, closed, awaited=(_README,))
+    except DatasetError:
+        # a data set that is not what its documents say has no README
+        with contextlib.suppress(FileNotFoundError):
+            readme.unlink()
+        raise
+    _put(readme, _readme(closed).encode("utf-8"))
+    if not_ours:
+        click.echo(
+            f"Note: {directory} also holds {_listed(not_ours)}, which are no files of a "
+            "data set: its data dictionary does not describe them.",
+            err=True,
+        )
+
+
+# ----------------------------------------------------------------------------
+# command line
+# ----------------------------------------------------------------------------
+def _params_of(path: Path | None) -> Any:
+    """What a params file holds, or None without one. A file that cannot be read, or
+    that is no YAML, is a ``ValueError``."""
+    if path is None:
+        return None
+    try:
+        with open(path, encoding="utf-8") as file:
+            return yaml.safe_load(file)
+    except (OSError, UnicodeDecodeError, yaml.YAMLError) as error:
+        raise ValueError(f"The params file {path} cannot be read. {error}") from None
+
+
+@click.command()
+@click.argument("output_directory", type=click.Path(file_okay=False, path_type=Path))
+@click.option(
+    "--eyes",
+    default=None,
+    help="The eyes: whole numbers from 0 up and ranges of them, separated by commas, "
+    "such as 0-99,205.",
+)
+@click.option(
+    "--presets",
+    default=None,
+    help="Presets, separated by commas: "
+    + ", ".join(f"{name}*" if terms(name) else name for name in PRESETS)
+    + ". A preset with a star carries a notice of its own, which goes with the pictures "
+    "and labels that it renders (presets.NOTICE): the command prints which of its "
+    "presets do, and the README of the data set holds the notice.",
+)
+@click.option(
+    "--fields",
+    default=None,
+    help="Fields of view, separated by commas: fovea, disc, temporal (for a preset of "
+    "3 mm), or the x and the y of a centre in mm, as in fovea,1.5,-0.25.",
+)
+@click.option(
+    "--scans-per-scene",
+    type=int,
+    default=1,
+    show_default=True,
+    help="Scans of every scene, which is an eye, a field of view and a preset.",
+)
+@click.option(
+    "--amount",
+    type=float,
+    default=1.0,
+    show_default=True,
+    help="How far a scan departs from the nominal one, from 0 to 1.",
+)
+@click.option(
+    "--population",
+    default="healthy",
+    show_default=True,
+    help=f"The rates of defocus, tilt and floaters: {' or '.join(randomise.POPULATIONS)}.",
+)
+@click.option(
+    "--seed",
+    type=int,
+    default=0,
+    show_default=True,
+    help="Seed of the data set, of which every scan has a seed of its own.",
+)
+@click.option(
+    "--slabs",
+    default=None,
+    help="Slabs to render, separated by commas. Default: every slab of each preset.",
+)
+@click.option(
+    "--networks",
+    type=click.Path(file_okay=False, path_type=Path),
+    default=None,
+    help="Directory of the networks of the scenes, in the exchange format: for every "
+    "scene the files that begin with e<eye>_f<field>_p<number of the preset>, or with "
+    "e<eye>_f<field>. The package has no generator of capillary beds yet, so a run "
+    "needs this option.",
+)
+@click.option(
+    "--legacy-networks",
+    is_flag=True,
+    help="The networks are of before the exchange format had a version. No label of a "
+    "policy and no harness folder is made of them.",
+)
+@click.option(
+    "--keep-networks", is_flag=True, help="Write the network of every scene to networks/."
+)
+@click.option(
+    "--flow",
+    is_flag=True,
+    help="The networks carry a solved flow. Without it every vessel is rendered as if "
+    "its blood were fast.",
+)
+@click.option(
+    "--fine-labels", is_flag=True, help="Write the labels on the fine grid as well."
+)
+@click.option(
+    "--png-labels",
+    is_flag=True,
+    help="Write the labels of truth values and of codes as pictures as well.",
+)
+@click.option(
+    "--no-harness",
+    is_flag=True,
+    help="Leave out the folders in the layout of the evaluation harness.",
+)
+@click.option(
+    "--no-fixation",
+    is_flag=True,
+    help="Centre every picture on the centre of its field, without a fixation offset.",
+)
+@click.option("--no-mirror", is_flag=True, help="Write no eye as a left eye.")
+@click.option(
+    "--eye-digits",
+    type=int,
+    default=None,
+    help="Digits of an eye in the names of the files. Default: those of the largest "
+    "eye of the command that begins the data set, 5 at the least.",
+)
+@click.option(
+    "--params",
+    "params_file",
+    type=click.Path(dir_okay=False, path_type=Path),
+    default=None,
+    help="YAML file with overrides, in the sections plexus, geometry, layers, "
+    "capillaries, presets, randomise and labels.",
+)
+@click.option(
+    "--no-finish",
+    is_flag=True,
+    help="Leave out the closing step: for commands that fill one directory at the same "
+    "time, each with eyes of its own.",
+)
+@click.option(
+    "--finish",
+    "finish_only",
+    is_flag=True,
+    help="Run the closing step alone, on a directory whose scans are written: the "
+    "tables, the harness folders, the data dictionary and the README.",
+)
+@click.pass_context
+def main(
+    context: click.Context,
+    output_directory: Path,
+    eyes: str | None,
+    presets: str | None,
+    fields: str | None,
+    scans_per_scene: int,
+    amount: float,
+    population: str,
+    seed: int,
+    slabs: str | None,
+    networks: Path | None,
+    legacy_networks: bool,
+    keep_networks: bool,
+    flow: bool,
+    fine_labels: bool,
+    png_labels: bool,
+    no_harness: bool,
+    no_fixation: bool,
+    no_mirror: bool,
+    eye_digits: int | None,
+    params_file: Path | None,
+    no_finish: bool,
+    finish_only: bool,
+) -> None:
+    """Write simulated OCTA pictures with their labels to OUTPUT_DIRECTORY as a data
+    set: for every eye, every field of view and every preset a scene, and of every
+    scene one scan or more.
+
+    OUTPUT_DIRECTORY must not exist yet, be empty, or hold a data set with the same
+    settings, which is then taken up again. Several commands with eyes of their own
+    may fill one directory at the same time, each with --no-finish; --finish alone
+    then closes the data set.
+    """
+    if finish_only:
+        asked = [
+            "--params" if name == "params_file" else f"--{name.replace('_', '-')}"
+            for name in context.params
+            if name not in ("output_directory", "finish_only")
+            and context.get_parameter_source(name) is click.core.ParameterSource.COMMANDLINE
+        ]
+        if asked:
+            raise click.UsageError(
+                "--finish runs the closing step on a data set as it is, and takes the "
+                f"directory alone; got {', '.join(asked)} as well."
+            )
+        try:
+            finish_dataset(output_directory)
+        except DatasetError as error:
+            raise click.ClickException(str(error)) from None
+        click.echo(f"Closed the data set in {output_directory}")
+        return
+    lacking = [
+        option
+        for option, value in (("--eyes", eyes), ("--presets", presets), ("--fields", fields))
+        if value is None
+    ]
+    if lacking:
+        raise click.UsageError(
+            f"A run needs {', '.join(lacking)}. (--finish alone closes a data set whose "
+            "scans are written.)"
+        )
+    try:
+        job = _prepared(
+            output_directory,
+            eyes,
+            presets=presets,
+            fields=fields,
+            scans_per_scene=scans_per_scene,
+            amount=amount,
+            population=population,
+            seed=seed,
+            slabs=slabs,
+            networks=networks,
+            legacy_networks=legacy_networks,
+            keep_networks=keep_networks,
+            flow=flow,
+            harness=not no_harness,
+            fine_labels=fine_labels,
+            png_labels=png_labels,
+            fixation=not no_fixation,
+            mirror=not no_mirror,
+            eye_digits=eye_digits,
+            params=_params_of(params_file),
+        )
+    except ValueError as error:
+        raise click.UsageError(str(error)) from None
+    under_the_notice = [name for name in job.run.devices if terms(name)]
+    if under_the_notice:
+        one = len(under_the_notice) == 1
+        click.echo(
+            "Note: "
+            + ("the preset " if one else "the presets ")
+            + _joined(under_the_notice, mark="")
+            + (" carries a notice of its own" if one else " carry a notice of their own")
+            + ", which goes with the pictures and labels that "
+            + ("it renders" if one else "they render")
+            + " (presets.NOTICE). The README of the data set holds it."
+        )
+    try:
+        written = _fill(job)
+        if not no_finish:
+            finish_dataset(job.out)
+    except DatasetError as error:
+        raise click.ClickException(str(error)) from None
+    click.echo(
+        f"Wrote {_counted(written, 'scan')} of {_counted(len(job.eyes), 'eye')} to "
+        f"{job.out}" + (" (not closed: --finish closes it)" if no_finish else "")
+    )
+
+
+if __name__ == "__main__":
+    main()

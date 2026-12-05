@@ -40,16 +40,20 @@ EXTRA_REQUIREMENTS = {
 
 CONSOLE_SCRIPTS = {
     "vessel_dataset": "vivarium_eye_vessels.retina.dataset:main",
+    "octa_dataset": "vivarium_eye_vessels.octa.dataset:main",
     "vnv_growth_gif": "vivarium_eye_vessels.vnv.animate:main",
     "vnv_contact_sheet": "vivarium_eye_vessels.vnv.contact_sheet:main",
     "vnv_report": "vivarium_eye_vessels.vnv.report:main",
     "vnv_blind_panel": "vivarium_eye_vessels.vnv.panel:main",
 }
 
-# The files that the package reads at run time and that are not Python modules, by the
-# package whose directory holds them. MANIFEST.in puts the same files into the sdist.
+# The files of the package that are not Python modules, by the package whose directory
+# holds them: what it reads at run time, and the text of the notice that goes with the
+# presets of octa/presets_noncommercial.py. MANIFEST.in puts the same files into the
+# sdist.
 PACKAGE_DATA = {
     "vivarium_eye_vessels.model_specifications": ["*.yaml"],
+    "vivarium_eye_vessels.octa": ["presets_noncommercial_notice.txt"],
     "vivarium_eye_vessels.vnv.data": ["*.json"],
 }
 

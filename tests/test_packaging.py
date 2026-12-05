@@ -30,8 +30,13 @@ SETUP = runpy.run_path(str(REPOSITORY / "setup.py"), run_name="setup_constants")
 # Import names that differ from the name of the distribution providing them.
 DISTRIBUTION_OF = {"PIL": "pillow", "skimage": "scikit-image", "yaml": "pyyaml"}
 
-# Directories of the package whose files are read at run time and are not Python modules.
-DATA_DIRECTORIES = ["model_specifications", "vnv/data"]
+# Directories of the package with files that are not Python modules: what the package
+# reads at run time, and beside the modules of the OCTA instrument the text file with the
+# notice that three of its presets carry.
+DATA_DIRECTORIES = ["model_specifications", "octa", "vnv/data"]
+# The module of the presets that carry a notice, and the text file with that notice.
+MODULE_UNDER_THE_NOTICE = "octa/presets_noncommercial.py"
+NOTICE_FILE = "octa/presets_noncommercial_notice.txt"
 
 
 def normalized(distribution: str) -> str:
@@ -130,6 +135,50 @@ def test_every_data_file_is_packaged(directory: str) -> None:
     assert not absent, f"data files that the package under test lacks: {absent}"
 
 
+def test_every_data_file_lies_in_a_directory_that_is_checked() -> None:
+    """A file of the package that is no Python module lies in one of the data
+    directories, where the test above holds that it is packaged. The subpackages that
+    hold code alone have no such file, and the OCTA instrument has one: the notice of
+    three of its presets."""
+    checked = {path for directory in DATA_DIRECTORIES for path in data_files(directory)}
+    elsewhere = sorted(
+        path.relative_to(SOURCE).as_posix()
+        for path in data_files("")
+        if path not in checked
+        and "__pycache__" not in path.parts
+        and not path.name.startswith(".")
+    )
+
+    assert not elsewhere, (
+        f"files of the package that no packaging check sees: {elsewhere}. A directory "
+        "with files that the package reads is named in DATA_DIRECTORIES of this test, in "
+        "PACKAGE_DATA of setup.py and in MANIFEST.in."
+    )
+
+
+def test_the_notice_of_the_presets_is_shipped_beside_their_module() -> None:
+    """The presets that carry a notice are held in a module of their own, and the notice
+    stands a second time in a text file beside it. Both go where the package goes: into
+    the sdist, into the wheel, and into the package under test, which may be an
+    installed copy."""
+    module, notice = SOURCE / MODULE_UNDER_THE_NOTICE, SOURCE / NOTICE_FILE
+    assert module.is_file() and notice.is_file() and module.parent == notice.parent
+    assert notice in data_files("octa")
+
+    assert in_source_distribution(module) and in_source_distribution(notice)
+    assert in_wheel(notice)
+    # a module goes into the wheel with its package, which setup.py finds by its
+    # directory: the file is a module of a package that has its __init__.py
+    assert (module.parent / "__init__.py").is_file()
+    assert SETUP["PACKAGE_DATA"]["vivarium_eye_vessels.octa"] == [notice.name]
+    for shipped in (MODULE_UNDER_THE_NOTICE, NOTICE_FILE):
+        assert (PACKAGE / shipped).is_file(), shipped
+    # the checks do not take the file for packaged by its kind: another text file
+    # beside it is in neither
+    other = notice.with_name("another_notice.txt")
+    assert not in_source_distribution(other) and not in_wheel(other)
+
+
 def test_the_checks_tell_a_packaged_file_from_one_that_is_not() -> None:
     assert in_source_distribution(REPOSITORY / "python_versions.json")
     assert in_source_distribution(SOURCE / "vnv" / "data" / "new_reference.json")
@@ -138,6 +187,36 @@ def test_the_checks_tell_a_packaged_file_from_one_that_is_not() -> None:
     assert in_wheel(SOURCE / "vnv" / "data" / "new_reference.json")
     assert not in_wheel(SOURCE / "vnv" / "data" / "measurements.npz")
     assert not in_wheel(SOURCE / "vnv" / "new_reference.json")
+
+
+def test_the_command_of_the_octa_data_sets_is_declared() -> None:
+    """The module that writes OCTA data sets is a command of the package, and what it
+    imports from outside the package is declared: the test of the console scripts
+    starts it, and the test of the imports reads it, with every other module."""
+    assert (
+        SETUP["CONSOLE_SCRIPTS"]["octa_dataset"] == "vivarium_eye_vessels.octa.dataset:main"
+    )
+    module = PACKAGE / "octa" / "dataset.py"
+    assert module in sorted(PACKAGE.rglob("*.py"))
+    needed = third_party_imports(module)
+    assert {"click", "numpy", "pandas", "pillow", "pyarrow", "pyyaml"} <= needed
+    assert needed <= distribution_names(SETUP["INSTALL_REQUIREMENTS"])
+    # the command says what it writes and how a data set is closed
+    result = CliRunner().invoke(
+        getattr(importlib.import_module("vivarium_eye_vessels.octa.dataset"), "main"),
+        ["--help"],
+    )
+    assert result.exit_code == 0, result.output
+    for option in (
+        "--eyes",
+        "--presets",
+        "--fields",
+        "--networks",
+        "--no-finish",
+        "--finish",
+    ):
+        assert option in result.output, option
+    assert "OUTPUT_DIRECTORY" in result.output
 
 
 @pytest.mark.parametrize("script", sorted(SETUP["CONSOLE_SCRIPTS"]))

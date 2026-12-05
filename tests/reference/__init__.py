@@ -21,7 +21,11 @@ which bytes they are.
     or the rule of the package with the prototype's draws
     (``reference_radial_capillaries``).
 :mod:`~reference.convert`
-    A network that the prototype saved as tables of the exchange format (``as_format``).
+    A network that the prototype saved as tables of the exchange format (``as_format``),
+    and the reference networks as files of the format in a directory, each with the
+    layers of its eye, its blood as the package solves it and strands as the format
+    defines them (``as_networks``; ``python -m reference.convert DIRECTORY`` from
+    ``tests``), for whatever reads networks from files.
 :mod:`~reference.compare`
     A network against a reference network, node for node and piece for piece
     (``compare``), and what a stage of a build made against what the prototype made at

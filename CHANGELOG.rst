@@ -436,7 +436,7 @@
      files share is in ``tests/octa_helpers.py`` and
      ``tests/octa_presets_noncommercial.py``, which are no test files,
      so that no test file imports another. In one process a run of all
-     tests reaches 2.0 to 2.1 GB where the real data are cached, in the
+     tests reaches 2.0 GB where the real data are cached, in the
      label tests of ``tests/test_vnv_anatomy.py``; as two processes the
      tests of the instrument reach 1.4 GB and all others 1.8 GB. The
      numbers of the bench stand a second time in the tests, as those of

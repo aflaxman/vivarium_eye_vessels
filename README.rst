@@ -491,7 +491,7 @@ these are not distributed, and the tests are skipped without them. Eighteen test
 OCTA instrument read test networks that are not part of the repository (``octa_gate/`` in the
 cache directory) and are skipped without them, and one more, which looks for copies of cached
 files in the repository, is skipped while the cache directory holds no data set; no test needs
-a real OCTA picture. In one process the tests take 2.0 to 2.1 GB of memory where the HRF data
+a real OCTA picture. In one process the tests take 2.0 GB of memory where the HRF data
 are cached, most of it in the tests that measure the real labels. As two processes they take
 1.4 and 1.8 GB::
 

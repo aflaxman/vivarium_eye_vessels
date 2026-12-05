@@ -61,7 +61,7 @@ from vivarium_eye_vessels.octa.acquire import (
     looks_seen,
 )
 from vivarium_eye_vessels.octa.presets import PRESETS, preset
-from vivarium_eye_vessels.octa.randomise import Acquisition
+from vivarium_eye_vessels.octa.randomise import QUIET, Acquisition
 from vivarium_eye_vessels.octa.scene import Scene, build_scene, legacy_network
 from vivarium_eye_vessels.octa.surfaces import from_layer_grid
 from vivarium_eye_vessels.retina import interchange
@@ -267,6 +267,22 @@ def test_the_types_of_the_file_and_the_values_without_a_vessel() -> None:
             0,
             len(entry["shape"]),
         )
+    # the numbers in the sentences are those of the module, and the rule of a shift is
+    # the one that a file of a scan is read by
+    assert (truth.UNITS, truth.UNITS // 2, f"{truth.UNITS:,}") == (20480, 10240, "20,480")
+    assert described["lumen"]["unit"] == "units; the share is `lumen / 20480`"
+    assert (
+        "1 where `lumen >= 10240` (half of the 20,480 units of a voxel) or"
+        in described["vessel"]["definition"]
+    )
+    assert truth.VOLUMES["cells"]["cover"]["unit"] == "share x 255"
+    assert truth.VOLUMES["cells"]["cover"]["shape"] == ("cells", "4 a_scans", "4 a_scans")
+    assert "the depths from 5 (first_cell + k) um" in described["first_cell"]["definition"]
+    said = truth.VOLUMES["shown"]["shift_px"]["definition"]
+    assert "at the fine columns C + x and the fine rows R - y of its own fine pixels" in said
+    assert "lies outside 0 to 4 `a_scans` - 1" in said
+    # and the dictionary says the one limit of the two lines that find a voxel
+    assert "they may give either neighbour" in described["step_mm"]["definition"]
 
     # a network without a piece in its tables gives a file without a vessel
     nodes, segments, meta, grid = the_eye()
@@ -327,6 +343,9 @@ def test_the_arrays_are_of_one_mind() -> None:
     empty = tuple(int(n) for n in np.argwhere(~has & (arrays["centreline"] < 0))[0])
     full = tuple(int(n) for n in np.argwhere(has & (lumen < 10240) & (kind == CAPILLARY))[0])
     two = tuple(int(n) for n in np.argwhere((arrays["kinds"] == 5) & (kind == ARTERY))[0])
+    wide = tuple(
+        int(n) for n in np.argwhere((lumen >= 10240) & (arrays["centreline"] < 0))[0]
+    )
     broken: list[tuple[str, str, tuple[int, ...], Any]] = [
         ("lumen", "piece", empty, 7),
         ("piece", "piece", full, -1),
@@ -345,6 +364,10 @@ def test_the_arrays_are_of_one_mind() -> None:
         ("centreline", "centreline", empty, len(segments)),
         ("layer", "layer", empty, 12),
         ("lines", "lines", (0,), 6),
+        ("lumen", "lumen", wide, truth.UNITS + 1),
+        ("piece", "piece", wide, len(segments)),
+        ("piece", "piece", empty, -2),
+        ("centreline", "centreline", empty, -2),
     ]
     for changed, named, voxel, value in broken:
         other = {name: array.copy() for name, array in arrays.items()}
@@ -423,6 +446,12 @@ def test_vessel_is_half_lumen_or_a_centre_line() -> None:
     # the voxels on the centre line of a capillary alone: every one of them is vessel
     of_capillary = on_line & np.isin(centreline, capillary)
     assert (lumen[of_capillary] < truth.UNITS // 2).mean() > 0.6
+    # a voxel of exactly half off every centre line is vessel: beside a lumen of 20 um
+    # along the beam about the centre of an A-scan, 8 of the 16 lines of a neighbour lie
+    # inside it
+    beside = truth.volume(*along_the_beam(0.005, -0.005, 20.0), CENTRE, FIELD_MM, A_SCANS)
+    assert beside["lumen"][24, 50, 51] == 10240 and beside["centreline"][24, 50, 51] == -1
+    assert beside["vessel"][24, 50, 51] == 1 and beside["lumen"][24, 50, 50] == truth.UNITS
 
 
 def layers_read_plainly(
@@ -488,6 +517,15 @@ def test_the_layer_of_a_voxel_is_that_of_the_layer_file_read_plainly() -> None:
     assert all(
         np.array_equal(of_thin[name], arrays[name]) for name in arrays if name != "layer"
     )
+    # the inner surface is that of the layer file and not the zero of depth: with it
+    # 12 um above, the centres at -17.5 and -12.5 um lie above it, those at -7.5 and
+    # -2.5 um below, and nothing changes from the zero of depth down
+    raised = {**grid, "z_ilm": np.full_like(grid["z_ilm"], -0.012)}
+    of_raised = truth.volume(
+        nodes, segments.iloc[:0], meta, raised, CENTRE, FIELD_MM, A_SCANS
+    )
+    assert (of_raised["layer"][:2] == 0).all() and (of_raised["layer"][2:4] == 1).all()
+    assert np.array_equal(of_raised["layer"][4:], arrays["layer"][4:])
     # "at or above": a surface exactly at the centre of a voxel is counted. 62.5 um is
     # the centre of the cell from 60 to 65 um and 0.0625 mm a number of a layer file;
     # on a grid whose points are the centres of the A-scans a surface is read as it is
@@ -520,8 +558,16 @@ def one_vessel(depth_um: float, y_mm: float = 0.0, lumen_um: float = 10.0) -> Ne
     return nodes, segments, {**meta, "crossings": []}, flat_layer_grid(meta["field"])
 
 
+def along_the_beam(x_mm: float, y_mm: float, lumen_um: float) -> Network:
+    """A network of one piece along the beam at a place, from 40 to 140 um of depth,
+    with a flat layer grid and a description that lists no crossing."""
+    _, segments, meta, grid = one_vessel(100.0)
+    nodes = pd.DataFrame({"x": [x_mm, x_mm], "y": [y_mm, y_mm], "depth": [0.040, 0.140]})
+    return nodes, segments.iloc[:1].assign(a=0, b=1, radius=lumen_um / 2000.0), meta, grid
+
+
 def test_the_standard_axis_and_how_it_grows() -> None:
-    nodes, segments, _, _ = the_eye()
+    nodes, segments, meta, grid = the_eye()
 
     assert (truth.FIRST_CELL, truth.CELLS, truth.BLOCK_CELLS, truth.MOST_CELLS) == (
         -4,
@@ -533,7 +579,9 @@ def test_the_standard_axis_and_how_it_grows() -> None:
     planted_depths = {
         150.0: (-4, 64),
         -14.9: (-4, 64),
+        -15.0: (-4, 64),
         -15.1: (-20, 80),
+        -95.0: (-20, 80),
         294.9: (-4, 64),
         295.1: (-4, 80),
         -180.0: (-52, 112),
@@ -556,6 +604,13 @@ def test_the_standard_axis_and_how_it_grows() -> None:
         half_um = math.sqrt(5.0 * 5.0 - 1.25 * 1.25)
         assert planes[0] == (depth_um - half_um) // 5.0 - axis[0]
         assert planes[-1] == (depth_um + half_um) // 5.0 - axis[0]
+    # "until it holds every lumen": the lumens planted at -15 and -95 um end exactly
+    # at the top of an axis, which holds them and does not grow
+    for depth_um, top_um in ((-15.0, -20.0), (-95.0, -100.0)):
+        pieces, _ = truth.tubes_of(*one_vessel(depth_um)[:2], CENTRE, FIELD_MM, A_SCANS)
+        tops = pieces.ends_um[:, :, 2].min(axis=1) - pieces.radius_um
+        assert float(tops.min()) == float(tops.max()) == top_um
+        assert top_um == 5.0 * planted_depths[depth_um][0]
     # a lumen above and one below grow the axis at both ends
     above, below = one_vessel(-40.0), one_vessel(330.0, y_mm=0.1)
     both_nodes = pd.concat([above[0], below[0]], ignore_index=True)
@@ -574,6 +629,26 @@ def test_the_standard_axis_and_how_it_grows() -> None:
     reaching = one_vessel(625.0, y_mm=0.504)
     with pytest.raises(ValueError, match="would need 144 cells"):
         truth.depth_axis(reaching[0], reaching[1], CENTRE, FIELD_MM)
+    # what cannot be drawn as tubes has no axis: the tables that the truth refuses are
+    # refused here, by the row of the piece
+    for column, wrong in (("depth", np.nan), ("x", np.nan), ("y", np.inf)):
+        astray = nodes.copy()
+        astray.loc[int(segments["b"].iloc[7]), column] = wrong
+        with pytest.raises(ValueError, match="ends_um of row 7 is "):
+            truth.depth_axis(astray, segments, CENTRE, FIELD_MM)
+    for column, wrong, named in (
+        ("radius", np.nan, "radius_um of row 3 is nan"),
+        ("radius", -0.0065, "radius_um of row 3 is -6.5: a lumen radius is not"),
+        ("kind", 4, "kind of row 3 is 4"),
+        ("bed", 5, "bed of row 3 is 5"),
+    ):
+        other = segments.assign(
+            **{column: segments[column].where(segments.index != 3, wrong)}
+        )
+        with pytest.raises(ValueError, match=named):
+            truth.depth_axis(nodes, other, CENTRE, FIELD_MM)
+        with pytest.raises(ValueError, match=named):
+            truth.volume(nodes, other, meta, grid, CENTRE, FIELD_MM, A_SCANS)
 
 
 def test_the_arrays_of_the_helper_network_have_this_digest() -> None:
@@ -666,6 +741,27 @@ def test_a_field_at_the_edge_of_a_network_is_refused() -> None:
     assert truth.volume(nodes, segments, meta, grid, near, FIELD_MM, A_SCANS)["lumen"].any()
     with pytest.raises(ValueError, match="and 20 um for the shifts"):
         truth.volume(nodes, segments, meta, grid, near, FIELD_MM, A_SCANS, shifts)
+    # a shift is counted in fine pixels, a quarter of an A-scan, also where an A-scan
+    # has 8 x 8 sample lines: on 80 A-scans of 12.5 um 8 fine pixels are 25 um
+    coarse = truth.volume(nodes, segments, meta, grid, CENTRE, FIELD_MM, 80)
+    truth.check(coarse, segments)
+    assert coarse["lines"].tolist() == [8] and int(coarse["lumen"].max()) == truth.UNITS
+    assert float(coarse["lumen"].sum(dtype=np.int64)) * 1.25**2 == pytest.approx(
+        float(the_truth()["lumen"].sum(dtype=np.int64)), rel=1e-3
+    )
+    with pytest.raises(ValueError, match="and 25 um for the shifts"):
+        truth.volume(nodes, segments, meta, grid, (0.39, 0.0), FIELD_MM, 80, shifts[:80, :80])
+    # and 4 fine pixels down are one A-scan there too
+    level = one_vessel(100.0, y_mm=0.003)
+    down = np.zeros((80, 80, 2), dtype=np.int64)
+    down[:, 20:30, 1] = -4
+    still = truth.volume(*level, CENTRE, FIELD_MM, 80)
+    moved = truth.volume(*level, CENTRE, FIELD_MM, 80, down)
+    assert still["lines"].tolist() == [8]
+    assert still["lumen"][:, 39].any() and still["lumen"][:, 40].any()
+    assert np.array_equal(moved["lumen"][:, :-1, 20:30], still["lumen"][:, 1:, 20:30])
+    assert np.array_equal(moved["lumen"][:, :, :20], still["lumen"][:, :, :20])
+    assert not np.array_equal(moved["lumen"], still["lumen"])
 
     # the other doors: a column, the field of the description, the shifts, the pitch
     with pytest.raises(ValueError, match="nodes of the network lack the column 'depth'"):
@@ -797,6 +893,32 @@ def test_the_truth_is_drawn_again_from_the_tables(tmp_path: Path) -> None:
     assert np.array_equal(pieces.ends_um[:, 0], by_hand[segments["a"].to_numpy()])
     assert np.array_equal(pieces.ends_um[:, 1], by_hand[segments["b"].to_numpy()])
     assert np.array_equal(pieces.radius_um, segments["radius"].to_numpy() * 1000.0)
+    # by the operations of the rule, in their order. The nodes of the eye are whole
+    # steps of 2^-20 mm in a round field, where every order gives the same ends: nodes
+    # off those steps in a field that is not round tell the orders apart, in plain
+    # Python numbers and one operation at a time
+    off = nodes.assign(
+        x=nodes["x"] * 1.0000001, y=nodes["y"] * 0.9999999, depth=nodes["depth"] * 1.0000003
+    )
+    centre, side = (0.0371, -0.0213), 0.9
+    left, top = centre[0] - side / 2.0, centre[1] + side / 2.0
+    of_rule, _ = truth.tubes_of(off, segments, centre, side, 90)
+    by_rule = [
+        [(x - left) * 1000.0 for x in off["x"].tolist()],
+        [(top - y) * 1000.0 for y in off["y"].tolist()],
+        [depth * 1000.0 for depth in off["depth"].tolist()],
+    ]
+    for end, column in enumerate(("a", "b")):
+        joined = segments[column].tolist()
+        for axis, values in enumerate(by_rule):
+            assert of_rule.ends_um[:, end, axis].tolist() == [values[n] for n in joined]
+    assert by_rule[0] != [x * 1000.0 - left * 1000.0 for x in off["x"].tolist()]
+    assert by_rule[1] != [top * 1000.0 - y * 1000.0 for y in off["y"].tolist()]
+    # and the pitch, on patterns where the order decides
+    for side, scans in ((2.9, 300), (5.9, 320)):
+        assert side * 1000.0 / scans != side / scans * 1000.0
+        _, of_pattern = truth.tubes_of(nodes, segments, CENTRE, side, scans)
+        assert of_pattern.pitch_um == side * 1000.0 / scans
     drawn = tubes.shares(pieces, plane, 5.0 * truth.FIRST_CELL, 5.0, truth.CELLS, band=7)
     for name in ("lumen", "piece", "centreline", "kinds", "beds"):
         assert np.array_equal(drawn[name], arrays[name]), name
@@ -877,6 +999,14 @@ def test_the_cover_is_the_scene_s_and_0_outside_its_cells(name: str) -> None:
         int((covered & ~(lumen > 0)).sum()),
     )
     assert parted[0] > 0 and parted[1] > 100
+    # lumen in a cell that the scene does not hold is in the truth only: the same lumen
+    # laid 40 cells higher, above every cell of the scene
+    high = truth.cells(made, first_cell - 40, cells)["cover"]
+    over = high.reshape(cells, A_SCANS, FINE, A_SCANS, FINE).max(axis=(2, 4)) > 0
+    apart = (int(((lumen > 0) & ~over).sum()), int((over & ~(lumen > 0)).sum()))
+    assert not over[: grid.k_top - (first_cell - 40)].any() and over.any()
+    assert truth.against_cells(made, lumen, first_cell - 40) == apart
+    assert apart[0] == int((lumen > 0).sum()) > 10_000
     with pytest.raises(ValueError, match=r"of the shape \(cells, 100, 100\)"):
         truth.against_cells(made, lumen[:, :50], first_cell)
     with pytest.raises(ValueError, match="first_cell of a depth axis is a whole number"):
@@ -1140,6 +1270,33 @@ def test_the_numbers_of_a_row_are_those_of_the_arrays() -> None:
         == measured
     )
 
+    # the centre and the field are those with which the arrays were drawn: the numbers
+    # of a row are of one grid, and arrays of another are refused
+    for given, centre, side in (
+        (arrays, (0.05, 0.0), FIELD_MM),
+        (truth.flipped(arrays), (0.05, 0.0), FIELD_MM),
+        (arrays, (0.0, 1e-9), FIELD_MM),
+        (arrays, CENTRE, 1.1),
+        ({**arrays, "first_cell": arrays["first_cell"] + 1}, CENTRE, FIELD_MM),
+    ):
+        with pytest.raises(ValueError, match="are not those of the truth of a field of"):
+            truth.measures(nodes, segments, meta, grid, given, centre, side)
+
+    # a centre-line voxel of exactly half is not below half: of the A-scan that has the
+    # axis of a lumen of 10.8 um along the beam on its face of smaller x, 8 of the 16
+    # lines lie inside the lumen
+    upright = along_the_beam(0.0, -0.005, 10.8)
+    of_it = truth.volume(*upright, CENTRE, FIELD_MM, A_SCANS)
+    on_axis = of_it["centreline"] >= 0
+    assert np.unique(np.argwhere(on_axis)[:, 1:], axis=0).tolist() == [[50, 50]]
+    assert int((of_it["lumen"][on_axis] == 10240).sum()) >= 15
+    counted = truth.measures(*upright, of_it, CENTRE, FIELD_MM)
+    assert (
+        counted["centreline_voxels_below_half"]
+        == int((of_it["lumen"][on_axis] < 10240).sum())
+        < counted["voxels_centreline"]
+    )
+
     # a hair between the sample lines: no lumen in any voxel, a centre line in each that
     # its axis passes, and every piece of it over the field is counted
     hair = one_vessel(52.5, y_mm=0.0, lumen_um=1.0)
@@ -1155,6 +1312,18 @@ def test_the_numbers_of_a_row_are_those_of_the_arrays() -> None:
     assert counted["lumen_mm3_capillary"] == counted["lumen_mm3_bed1"] == 0.0
     assert np.argwhere(of_hair["centreline"] >= 0)[:, :2].tolist() == [[14, 50]] * 100
     truth.check(of_hair, hair[1])
+    # and the pieces of every kind are counted: a second hair, an artery
+    tables = network(
+        [
+            vessel((0.0, 0.0), 0.0, 1.0, 52.5, kind=ARTERY),
+            vessel((0.0, 0.1), 0.0, 1.0, 52.5),
+        ]
+    )
+    hairs = (*tables[:2], {**tables[2], "crossings": []}, hair[3])
+    of_hairs = truth.volume(*hairs, beside, FIELD_MM, A_SCANS)
+    counted = truth.measures(*hairs, of_hairs, beside, FIELD_MM)
+    assert counted["pieces_without_a_line"] == 2 * 101 and counted["lumen_units"] == 0
+    assert counted["voxels_centreline"] == 2 * 100
 
 
 # ----------------------------------------------------------------------------
@@ -1201,6 +1370,19 @@ def test_shown_is_what_the_two_functions_of_the_acquisition_give(
     if not moving:
         assert ((of_scan["shown"] > 0) & (lumen == 0)).sum() > 10_000
         assert ((of_scan["shown"] == 0) & (the_truth()["vessel"] > 0)).any()
+        # out of focus the beam of a scan is wider than that of its preset, and what the
+        # scan could show is read under the beam of the scan
+        blurred = acquire(made, 11, Acquisition(motion=0.0, defocus_um=20.0))
+        assert blurred.record["beam_um"] > shot.record["beam_um"]
+        assert shot.record["beam_um"] == made.preset.beam_fwhm_um
+        of_blurred = truth.shown(made, blurred, first_cell, cells)["shown"]
+        under_its_beam = read_by_volume(made, blurred, first_cell, cells)
+        assert np.array_equal(of_blurred > 0, np.logical_or.reduce(under_its_beam))
+        assert int(of_blurred.sum()) > int(of_scan["shown"].sum())
+        # the noise, the speckle, the tails and the display of a scan change nothing,
+        # and neither does its seed
+        quiet = truth.shown(made, acquire(made, 12, QUIET), first_cell, cells)
+        assert np.array_equal(quiet["shown"], of_scan["shown"])
 
 
 def test_shown_is_0_where_a_volume_left_no_flow() -> None:
@@ -1257,8 +1439,29 @@ def test_shown_is_0_where_a_volume_left_no_flow() -> None:
         shot = scan_with(one, 23, Acquisition(motion=0.0), [dark])
         of_scan = truth.shown(one, shot, first_cell, cells)["shown"] > 0
         read = read_by_volume(one, shot, first_cell, cells)[0]
-        assert read[:, 70:72].any() and of_scan[:, 70:72].any() == left
+        assert read[:, 70:72].any() and read[:, 72].any()
+        assert np.array_equal(of_scan[:, 70:72], read[:, 70:72] & left)
+        # its two B-scans and no other
         assert np.array_equal(of_scan[:, :70], read[:, :70])
+        assert np.array_equal(of_scan[:, 72:], read[:, 72:])
+
+    # and nothing is shown of a vessel without flow: it has lumen and looks under the
+    # beam, and no signal
+    tables = network(
+        [
+            vessel((0.0, 0.2), 0.0, 20.0, 60.0, kind=ARTERY, speed=0.0),
+            vessel((0.0, -0.2), 0.0, 20.0, 60.0, kind=VEIN, speed=2.0),
+        ]
+    )
+    surfaces = from_layer_grid(flat_layer_grid(tables[2]["field"]))
+    stalled = build_scene(*tables, surfaces, preset("plex_3mm", **PATTERN))
+    shot = acquire(stalled, 5, Acquisition(motion=0.0))
+    of_scan = truth.shown(stalled, shot, first_cell, cells)["shown"] > 0
+    under_beam = cells_at_a_scans(stalled, shot.record["beam_um"], 0, None)
+    assert (under_beam.lumen[:, 29:31] > 0).any() and (under_beam.looks[:, 29:31] > 0).any()
+    assert not (under_beam.signal[:, 25:35] > 0).any()
+    assert (under_beam.signal[:, 65:75] > 0).any()
+    assert not of_scan[:, 25:35].any() and of_scan[:, 65:75].any()
 
     # a record that does not say how its scan read is refused
     shot = a_shot("plex_3mm", False)
@@ -1276,6 +1479,12 @@ def test_shown_is_0_where_a_volume_left_no_flow() -> None:
         truth.shown(one, None, -4, 64)  # type: ignore[arg-type]
     with pytest.raises(ValueError, match="are not the 2 of the preset"):
         truth.shown(two, shot, -4, 64)
+    # nor is a shift that the bytes of a file of a scan do not hold
+    far = [dict(volume) for volume in shot.record["volumes"]]
+    far[0]["shift_px"] = np.full((A_SCANS, A_SCANS, 2), 128)
+    record = {**shot.record, "volumes": far}
+    with pytest.raises(ValueError, match="a shift of more than 127 fine pixels"):
+        truth.shown(one, Shot(shot.images, shot.linear, shot.clean, shot.raw, record), -4, 64)
 
 
 def test_an_a_scan_that_read_beside_the_field_is_counted() -> None:
@@ -1507,6 +1716,57 @@ def test_a_planted_crossing_is_measured_not_copied() -> None:
     as_left = truth.crossings(nodes, segments, meta, truth.flipped(arrays))
     for row, turned in zip(rows, as_left):
         assert turned == {**row, "column": A_SCANS - 1 - row["column"]}
+
+    # which A-scan holds a place is decided as the tubes are drawn, in the frame of
+    # the eye: a voxel has its superior face and its face of smaller x. So has the
+    # field: a place on its superior border or on its border of smaller x lies in it
+    # and a place on the two others does not; and the arrays of a left eye give the
+    # same crossings, each in the A-scan counted from the other side
+    def a_scans_of(x: float, y: float) -> list[tuple[int, int]]:
+        at = {**meta, "crossings": [{"x": x, "y": y, "artery_on_top": True}]}
+        found = [
+            [
+                (each["row"], each["column"])
+                for each in truth.crossings(nodes, segments, at, of)
+            ]
+            for of in (arrays, truth.flipped(arrays))
+        ]
+        assert found[1] == [(i, A_SCANS - 1 - j) for i, j in found[0]]
+        return found[0]
+
+    assert a_scans_of(0.0, 0.1025) == [(39, 50)] and a_scans_of(0.1025, 0.0) == [(50, 60)]
+    assert a_scans_of(-0.5, 0.1025) == [(39, 0)] and a_scans_of(0.1025, 0.5) == [(0, 60)]
+    assert a_scans_of(0.5, 0.1025) == [] and a_scans_of(0.1025, -0.5) == []
+    # nor does a place in the first A-scan beyond an edge
+    for x, y in ((0.503, 0.1025), (0.1025, -0.503), (-0.503, 0.1025), (0.1025, 0.503)):
+        assert a_scans_of(x, y) == [], (x, y)
+    # a crossing on a node that two pieces of each vessel share: an end of a piece is
+    # part of it, so four pairs cross there at one distance, and the earlier rows of
+    # the table have it
+    on_a_node = pd.DataFrame(
+        {
+            "x": [-0.01, 0.0, 0.01, 0.0, 0.0, 0.0],
+            "y": [0.0, 0.0, 0.0, -0.01, 0.0, 0.01],
+            "depth": [0.05, 0.05, 0.05, 0.09, 0.09, 0.09],
+        }
+    )
+    four = pd.DataFrame(
+        {
+            "a": [0, 1, 3, 4],
+            "b": [1, 2, 4, 5],
+            "radius": 0.01,
+            "kind": np.int8([ARTERY, ARTERY, VEIN, VEIN]),
+            "bed": np.int8(1),
+            "role": np.int8(interchange.TREE_ROLES[0]),
+        }
+    )
+    at_the_node = {"crossings": [{"x": 0.0, "y": 0.0, "artery_on_top": True}]}
+    (row,) = truth.crossings(on_a_node, four, at_the_node, arrays)
+    assert (row["artery_piece"], row["vein_piece"], row["artery_above"]) == (0, 2, 1)
+    assert (row["artery_depth_um"], row["vein_depth_um"], row["gap_um"]) == (50.0, 90.0, 20.0)
+    turned_round = four.iloc[::-1].reset_index(drop=True)
+    (row,) = truth.crossings(on_a_node, turned_round, at_the_node, arrays)
+    assert (row["artery_piece"], row["vein_piece"]) == (2, 0)
     # the pieces are found by their roles: a capillary is no drawn vessel
     as_capillaries = segments.assign(kind=np.int8(CAPILLARY))
     assert all(
@@ -1558,6 +1818,15 @@ def test_a_crossing_without_pieces_is_counted() -> None:
     ):
         with pytest.raises(ValueError, match="crossings"):
             truth.crossings(nodes, segments, described, arrays)
+    # and so is a place that is no finite number, by its entry: a description is read
+    # from a file, which can hold both
+    for wrong in (math.nan, math.inf, -math.inf):
+        for place in ({"x": wrong, "y": 0.0}, {"x": 0.0, "y": wrong}):
+            listed = [meta["crossings"][0], {**place, "artery_on_top": True}]
+            with pytest.raises(
+                ValueError, match="Entry 1 of 'crossings' .* no finite number"
+            ):
+                truth.crossings(nodes, segments, {**meta, "crossings": listed}, arrays)
     # two axes at one depth: neither is on top, and the lumens lie through each other
     level = network(
         [

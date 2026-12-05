@@ -64,7 +64,9 @@ where a drawn artery crosses a drawn vein in the plane, each with the order that
 eye planned. The order in the volume is measured: for every listed place in the
 field, the pair of a drawn artery piece and a drawn vein piece whose axes cross in the
 plane nearest the place, within ``CROSSING_REACH_UM`` = 2 um, gives the depth of each
-axis at the crossing point, and the shallower one is on top.
+axis at the crossing point, and the shallower one is on top. The A-scan of a place is
+the one whose half-open box holds it in the frame of the eye, counted from the other
+side for the arrays of a left eye.
 
 **The numbers of a scene** (:func:`measures`): counts of voxels and sums of units from
 the arrays, and the lumen and the length of every kind and every bed drawn by itself.
@@ -75,12 +77,14 @@ of a bed is not the volume of that bed; the volume of a bed is the bed drawn alo
 description without its field, a layer file without one of the eleven surfaces, shifts
 of another shape than the A-scans, a field at the edge of its network, a depth axis of
 more than ``MOST_CELLS`` cells, and what :func:`~vivarium_eye_vessels.octa.tubes.check_tubes`
-refuses. A network holds the pieces whose middle lies in its field and margin, so a
-piece just outside can reach in by half its length and its radius, and the tables do
-not have it: the field of a truth has to lie inside field and margin with the widest
-lumen radius and half the longest piece of the tables to spare on every side.
-:func:`cells`, :func:`against_cells` and :func:`shown` refuse the scene of a network
-of before the exchange format.
+refuses, which has no depth axis either. :func:`measures` refuses arrays that are not
+on the grid of the centre and the field that it is given, and :func:`crossings` a
+listed place that is no finite number. A network holds the pieces whose middle lies in
+its field and margin, so a piece just outside can reach in by half its length and its
+radius, and the tables do not have it: the field of a truth has to lie inside field
+and margin with the widest lumen radius and half the longest piece of the tables to
+spare on every side. :func:`cells`, :func:`against_cells` and :func:`shown` refuse the
+scene of a network of before the exchange format.
 
 Lengths are um unless a name ends in ``_mm``; places are mm in the frame of the growth
 engine. The module loads no Vivarium and no growth engine.
@@ -122,6 +126,9 @@ THIN_LUMEN_UM = 6.0
 _UM_PER_MM = 1000.0
 # The largest shift of an A-scan that a file of a scan holds, fine pixels.
 _MOST_SHIFT_PX = 127
+# A plane of one A-scan: the door of the tubes asks for one, and the pieces of a
+# network are held to it also where no A-scan is asked for.
+_ONE_A_SCAN = tubes.Plane(1, 1, 10.0, 4)
 _KIND_NAMES = interchange.KIND_NAMES
 _BEDS = (*interchange.BEDS, interchange.CONNECTING)
 _NODE_COLUMNS = ("x", "y", "depth")
@@ -210,8 +217,8 @@ _FIRST_CELL_ENTRY = _entry(
     (1,),
     "",
     "The instrument's number of the first depth cell of the file: index k along depth "
-    "is the cell first_cell + k, which holds the depths from 5 (first_cell + k) um "
-    "below the inner limiting membrane.",
+    f"is the cell first_cell + k, which holds the depths from {raster.DZ_UM:g} "
+    "(first_cell + k) um below the inner limiting membrane.",
 )
 
 # For every array of a volume file, by the folder of the file and the name of the
@@ -223,7 +230,7 @@ VOLUMES: dict[str, dict[str, dict[str, Any]]] = {
     "truth": {
         "lumen": _of_voxels(
             "uint16",
-            "units; the share is `lumen / 20480`",
+            f"units; the share is `lumen / {UNITS}`",
             "The part of the voxel that lies inside the lumen of any piece: the steps "
             "of its sample lines that do, each place counted once. A lumen of less "
             "than one step on every line can be 0.",
@@ -233,8 +240,9 @@ VOLUMES: dict[str, dict[str, dict[str, Any]]] = {
         "vessel": _of_voxels(
             "uint8",
             "0, 1",
-            "The hard label of the data set: 1 where `lumen >= 10240` (half of the "
-            "20,480 units of a voxel) or a centre line passes (`centreline >= 0`).",
+            f"The hard label of the data set: 1 where `lumen >= {UNITS // 2}` (half of "
+            f"the {UNITS:,} units of a voxel) or a centre line passes (`centreline >= "
+            "0`).",
             0,
             "either makes it 1",
         ),
@@ -316,7 +324,11 @@ VOLUMES: dict[str, dict[str, dict[str, Any]]] = {
             "mm",
             "What one step along each axis adds to the depth, to y (negative: rows run "
             "from superior down) and to x (negative in an eye that is written as a "
-            "left eye).",
+            "left eye). The centre of voxel (k, i, j) lies at `origin_mm + (k, i, j) * "
+            "step_mm`, and a place lies in the voxel `floor((place - origin_mm) / "
+            "step_mm + 0.5)`. The two lines compute in mm: for a place on a face "
+            "between two voxels, or within a last digit of one, they may give either "
+            "neighbour.",
         ),
         "first_cell": _FIRST_CELL_ENTRY,
         "lines": _entry(
@@ -331,8 +343,8 @@ VOLUMES: dict[str, dict[str, dict[str, Any]]] = {
         "cover": _entry(
             "uint8",
             ("depth", "fine row", "fine column"),
-            ("cells", "4 a_scans", "4 a_scans"),
-            "share x 255",
+            ("cells", f"{FINE_PER_A_SCAN} a_scans", f"{FINE_PER_A_SCAN} a_scans"),
+            f"share x {raster.COVER_FULL}",
             "The share of the fine pixel that lies over lumen in the depth cell, as "
             "the instrument draws it: level tubes, the radius that the preset draws. "
             "Where pieces overlap the larger value stands.",
@@ -376,8 +388,8 @@ VOLUMES: dict[str, dict[str, dict[str, Any]]] = {
             "whole fine pixels",
             "Where each A-scan read: at the fine columns C + x and the fine rows R - y "
             "of its own fine pixels (R, C), in the frame of the picture as written. "
-            "Where C + x or R - y lies outside 0 to 4 `a_scans` - 1, it read beside the "
-            "field, which no file holds.",
+            f"Where C + x or R - y lies outside 0 to {FINE_PER_A_SCAN} `a_scans` - 1, "
+            "it read beside the field, which no file holds.",
         ),
         "first_cell": _FIRST_CELL_ENTRY,
     },
@@ -469,6 +481,20 @@ def _ends_um(
         radius = segments["radius"].to_numpy(dtype=np.float64) * _UM_PER_MM
     place = np.column_stack([x, y, z])
     return place[joined], radius
+
+
+def _tubes(
+    nodes: pd.DataFrame, segments: pd.DataFrame, centre_x: float, centre_y: float, side: float
+) -> tubes.Tubes:
+    """Every piece of the segment table as a tube over a field, under its row."""
+    ends, radius = _ends_um(nodes, segments, centre_x, centre_y, side)
+    return tubes.Tubes(
+        ends_um=ends,
+        radius_um=radius,
+        kind=segments["kind"].to_numpy(),
+        bed=segments["bed"].to_numpy(),
+        row=np.arange(len(segments), dtype=np.int64),
+    )
 
 
 def _field_of_network(meta: Any) -> tuple[float, float, float]:
@@ -644,12 +670,15 @@ def depth_axis(
     above or below, by the depths of its two nodes less or plus its radius, the axis
     grows by blocks of ``BLOCK_CELLS`` = 16 cells, upward or downward, until it holds
     every such lumen. ``ValueError`` is raised for more than ``MOST_CELLS`` = 128
-    cells, with the depth that asks for them, and for tables without a column that is
-    read.
+    cells, with the depth that asks for them, for tables without a column that is
+    read, and for pieces that cannot be drawn as tubes, by the row of the first (a
+    place or a radius that is not finite, a radius below 0, a kind or a bed that the
+    format does not have): what :func:`volume` refuses of the tables has no axis.
     """
     centre_x, centre_y, side, _ = _pattern(centre_mm, field_mm, 1)
-    ends, radius = _ends_um(nodes, segments, centre_x, centre_y, side)
-    return _reach_of_axis(ends, radius, side * _UM_PER_MM, 0.0)
+    pieces = _tubes(nodes, segments, centre_x, centre_y, side)
+    tubes.check_tubes(pieces, _ONE_A_SCAN)
+    return _reach_of_axis(pieces.ends_um, pieces.radius_um, side * _UM_PER_MM, 0.0)
 
 
 def tubes_of(
@@ -671,22 +700,44 @@ def tubes_of(
     its pitch, and a pitch above 20 um is refused there.
     """
     centre_x, centre_y, side, scans = _pattern(centre_mm, field_mm, a_scans)
-    ends, radius = _ends_um(nodes, segments, centre_x, centre_y, side)
+    pieces = _tubes(nodes, segments, centre_x, centre_y, side)
     pitch_um = side * _UM_PER_MM / scans
     plane = tubes.Plane(scans, scans, pitch_um, tubes.lines_per_a_scan(pitch_um))
-    pieces = tubes.Tubes(
-        ends_um=ends,
-        radius_um=radius,
-        kind=segments["kind"].to_numpy(),
-        bed=segments["bed"].to_numpy(),
-        row=np.arange(len(segments), dtype=np.int64),
-    )
     return pieces, plane
 
 
 # ----------------------------------------------------------------------------
 # the truth of a scene
 # ----------------------------------------------------------------------------
+def _grid_numbers(
+    pattern: tuple[float, float, float, int], first_cell: int
+) -> tuple[np.ndarray, np.ndarray]:
+    """``origin_mm`` and ``step_mm`` of the arrays of a field in the frame of the eye:
+    the place of the centre of voxel (0, 0, 0) and what one step along each axis adds."""
+    centre_x, centre_y, side, scans = pattern
+    pitch_mm = side / scans
+    step_mm = np.array([raster.DZ_UM / _UM_PER_MM, 0.0 - pitch_mm, pitch_mm])
+    origin_mm = np.array(
+        [
+            (raster.DZ_UM * first_cell + raster.DZ_UM / 2.0) / _UM_PER_MM,
+            (centre_y + side / 2.0) - pitch_mm / 2.0,
+            (centre_x - side / 2.0) + pitch_mm / 2.0,
+        ]
+    )
+    return origin_mm, step_mm
+
+
+def _as_left_eye(
+    origin_mm: np.ndarray, step_mm: np.ndarray, columns: int
+) -> tuple[np.ndarray, np.ndarray]:
+    """``origin_mm`` and ``step_mm`` of arrays whose columns are turned round: the
+    centre of the last column, and a step along x of the other sign."""
+    origin, step = np.array(origin_mm), np.array(step_mm)
+    origin[2] = origin[2] + (columns - 1) * step[2]
+    step[2] = 0.0 - step[2]
+    return origin, step
+
+
 def _layer(
     layer_grid: Mapping[str, np.ndarray],
     origin_mm: np.ndarray,
@@ -764,7 +815,7 @@ def volume(
     tables and could reach in.
     """
     pattern = _pattern(centre_mm, field_mm, a_scans)
-    centre_x, centre_y, side, scans = pattern
+    _, _, side, scans = pattern
     pieces, plane = tubes_of(nodes, segments, centre_mm, field_mm, a_scans)
     tubes.check_tubes(pieces, plane)
     _surfaces_of(layer_grid)
@@ -777,15 +828,7 @@ def volume(
         pieces, plane, raster.DZ_UM * first_cell, raster.DZ_UM, cells, shifts=shifts
     )
     lumen, piece, centreline = made["lumen"], made["piece"], made["centreline"]
-    pitch_mm = side / scans
-    step_mm = np.array([raster.DZ_UM / _UM_PER_MM, 0.0 - pitch_mm, pitch_mm])
-    origin_mm = np.array(
-        [
-            (raster.DZ_UM * first_cell + raster.DZ_UM / 2.0) / _UM_PER_MM,
-            (centre_y + side / 2.0) - pitch_mm / 2.0,
-            (centre_x - side / 2.0) + pitch_mm / 2.0,
-        ]
-    )
+    origin_mm, step_mm = _grid_numbers(pattern, first_cell)
     with np.errstate(under="ignore"):
         calibre_um = (2.0 * pieces.radius_um).astype(np.float32)
     return {
@@ -884,7 +927,7 @@ def check(arrays: Mapping[str, np.ndarray], segments: pd.DataFrame) -> None:
         _refuse("beds", "lacks the bit of `bed` in a voxel")
     hard = (lumen >= UNITS // 2) | (arrays["centreline"] >= 0)
     if not np.array_equal(arrays["vessel"], hard.astype(np.uint8)):
-        _refuse("vessel", "is not (lumen >= 10240) | (centreline >= 0)")
+        _refuse("vessel", f"is not (lumen >= {UNITS // 2}) | (centreline >= 0)")
     if int(arrays["layer"].max(initial=0)) > len(_SURFACES):
         _refuse("layer", f"is above {len(_SURFACES)} in a voxel")
     if int(arrays["lines"][0]) not in (4, 8):
@@ -968,19 +1011,39 @@ def measures(
     ``crossings_order_not_as_planned`` (the measured order is not the planned one),
     ``crossings_lumens_overlap`` and ``crossings_without_pieces``.
 
-    The description and the layer grid are held to the doors of :func:`volume`.
+    The description and the layer grid are held to the doors of :func:`volume`, and
+    the arrays to their grid: ``ValueError`` is raised unless their ``origin_mm`` and
+    ``step_mm`` are, to the last bit, those that :func:`volume` gives for
+    ``centre_mm``, ``field_mm`` and the A-scans and the first cell of the arrays, as
+    they are or as :func:`flipped` turns them. Every kind and bed is so drawn on the
+    grid of the arrays that are counted, and on no other.
     """
-    centre_x, centre_y, side, scans = _pattern(centre_mm, field_mm, 1)
+    centre_x, centre_y, side, _ = _pattern(centre_mm, field_mm, 1)
     lumen = arrays["lumen"]
     cells, scans, _ = lumen.shape
     first_cell = int(arrays["first_cell"][0])
+    pattern = (centre_x, centre_y, side, scans)
+    as_left_eye = float(arrays["step_mm"][2]) < 0.0
+    of_field = _grid_numbers(pattern, first_cell)
+    if as_left_eye:
+        of_field = _as_left_eye(*of_field, scans)
+    of_arrays = (np.asarray(arrays["origin_mm"]), np.asarray(arrays["step_mm"]))
+    if not all(np.array_equal(given, own) for given, own in zip(of_arrays, of_field)):
+        raise ValueError(
+            f"The arrays are not those of the truth of a field of {side:g} mm about "
+            f"({centre_x:g}, {centre_y:g}): their origin_mm and step_mm are "
+            f"{of_arrays[0].tolist()} and {of_arrays[1].tolist()}, and those of that "
+            f"field on their {scans} A-scans from cell {first_cell} are "
+            f"{of_field[0].tolist()} and {of_field[1].tolist()}"
+            f"{' as a left eye is written' if as_left_eye else ''}. The numbers of a row "
+            "are those of one grid: centre_mm and field_mm are the two with which the "
+            "arrays were drawn."
+        )
     pieces, plane = tubes_of(nodes, segments, centre_mm, field_mm, scans)
     tubes.check_tubes(pieces, plane)
     _surfaces_of(layer_grid)
-    _check_edge(
-        meta, (centre_x, centre_y, side, scans), pieces.ends_um, pieces.radius_um, 0.0
-    )
-    as_left_eye = float(arrays["step_mm"][2]) < 0.0
+    _check_edge(meta, pattern, pieces.ends_um, pieces.radius_um, 0.0)
+    of_crossings = _counts_of_crossings(crossings(nodes, segments, meta, arrays))
     layer = arrays["layer"][:, :, ::-1] if as_left_eye else arrays["layer"]
 
     has = lumen > 0
@@ -1047,7 +1110,7 @@ def measures(
                 )
         by_layer.append([int(value) for value in in_layers])
     made["lumen_units_by_bed_and_layer"] = by_layer
-    made.update(_counts_of_crossings(crossings(nodes, segments, meta, arrays)))
+    made.update(of_crossings)
     return made
 
 
@@ -1313,6 +1376,12 @@ def _listed(meta: Any) -> list[tuple[float, float, bool]]:
                 f"Entry {number} of 'crossings' of the description is not 'x', 'y' (mm) "
                 f"and 'artery_on_top': {entry!r}."
             ) from None
+        if not (math.isfinite(x) and math.isfinite(y)):
+            raise ValueError(
+                f"Entry {number} of 'crossings' of the description has a place that is "
+                f"no finite number: its 'x' and 'y' (mm) are {entry['x']!r} and "
+                f"{entry['y']!r}."
+            )
         if not isinstance(planned, (bool, np.bool_)):
             raise ValueError(
                 f"'artery_on_top' of entry {number} of 'crossings' is True or False; "
@@ -1382,26 +1451,43 @@ def crossings(
     ``arrays`` are those of a truth file, as they are or as an eye is written as a
     left eye; only their grid numbers are read. A crossing has ``crossing`` (its
     number in the field), ``x_mm`` and ``y_mm`` (the place as the description lists
-    it), ``row`` and ``column`` (the A-scan of the arrays that holds the place, by
-    their ``origin_mm`` and ``step_mm``) and ``artery_on_top`` (the order that the eye
-    planned: the entry of the description). The rest is measured. Of the pairs of a
-    drawn artery piece and a drawn vein piece (pieces of the roles
-    ``interchange.TREE_ROLES``) whose axes cross in the plane, an end of a piece
-    counting as part of it, the pair is taken whose crossing point lies nearest the
-    listed place, within ``CROSSING_REACH_UM`` = 2 um; among pairs at one distance the
-    one with the smaller artery row, then the smaller vein row. ``artery_piece`` and
-    ``vein_piece`` are their rows, ``artery_depth_um`` and ``vein_depth_um`` the depth
-    of each axis at the crossing point, ``artery_calibre_um`` and ``vein_calibre_um``
-    the two lumen diameters, and ``gap_um`` the distance of the two axes along depth
-    less both radii: below 0 the lumens lie through each other. ``artery_above`` is 1
-    where the axis of the artery is the shallower and 0 where that of the vein is. It
-    is -1 where the two axes have one depth, and where no two pieces cross within the
-    reach: then the rows are -1 and the measured numbers NaN.
+    it), ``row`` and ``column`` (the A-scan of the arrays that holds the place) and
+    ``artery_on_top`` (the order that the eye planned: the entry of the description).
+    Which A-scan holds a place is decided in the frame of the eye, as the tubes are
+    drawn: an A-scan has its superior edge and its edge of smaller x, so a place on
+    the superior border of the field or on its border of smaller x lies in the field,
+    and one on either of the two other borders does not. For arrays that are written
+    as a left eye the column is that A-scan counted from the other side, so that a
+    left eye has the crossings of the eye. The two edges of the field are computed in
+    mm from ``origin_mm`` and ``step_mm``, for a left eye from those numbers turned
+    back, which gives them to a last digit: for a place within a last digit of an
+    edge of an A-scan either neighbour may be given, and the two forms of the arrays
+    may then part. A place that is no finite number is refused by its entry.
+
+    The rest is measured. Of the pairs of a drawn artery piece and a drawn vein piece
+    (pieces of the roles ``interchange.TREE_ROLES``) whose axes cross in the plane, an
+    end of a piece counting as part of it, the pair is taken whose crossing point lies
+    nearest the listed place, within ``CROSSING_REACH_UM`` = 2 um; among pairs at one
+    distance, as on a node that two pieces of a vessel share, the one with the smaller
+    artery row, then the smaller vein row. ``artery_piece`` and ``vein_piece`` are
+    their rows, ``artery_depth_um`` and ``vein_depth_um`` the depth of each axis at
+    the crossing point, ``artery_calibre_um`` and ``vein_calibre_um`` the two lumen
+    diameters, and ``gap_um`` the distance of the two axes along depth less both
+    radii: below 0 the lumens lie through each other. ``artery_above`` is 1 where the
+    axis of the artery is the shallower and 0 where that of the vein is. It is -1
+    where the two axes have one depth, and where no two pieces cross within the reach:
+    then the rows are -1 and the measured numbers NaN.
     """
     joined = _joined(nodes, segments, (*_SEGMENT_COLUMNS, "role"))
     listed = _listed(meta)
     origin, step = np.asarray(arrays["origin_mm"]), np.asarray(arrays["step_mm"])
     rows, columns = np.shape(arrays["lumen"])[1:]
+    as_left_eye = float(step[2]) < 0.0
+    if as_left_eye:
+        origin, step = _as_left_eye(origin, step, columns)
+    pitch_y, pitch_x = 0.0 - float(step[1]), float(step[2])
+    top = float(origin[1]) + pitch_y / 2.0
+    left = float(origin[2]) - pitch_x / 2.0
     of_tree = np.isin(segments["role"].to_numpy(), interchange.TREE_ROLES)
     kind = segments["kind"].to_numpy()
     drawn = {each: np.flatnonzero(of_tree & (kind == each)) for each in (ARTERY, VEIN)}
@@ -1409,17 +1495,16 @@ def crossings(
     radius_um = segments["radius"].to_numpy(dtype=np.float64) * _UM_PER_MM
     made: list[dict[str, Any]] = []
     for x, y, planned in listed:
-        with np.errstate(under="ignore"):
-            row = math.floor((y - origin[1]) / step[1] + 0.5)
-            column = math.floor((x - origin[2]) / step[2] + 0.5)
-        if not (0 <= row < rows and 0 <= column < columns):
+        down, along = (top - y) / pitch_y, (x - left) / pitch_x
+        if not (0.0 <= down < rows and 0.0 <= along < columns):
             continue
+        column = math.floor(along)
         crossing: dict[str, Any] = {
             "crossing": len(made),
             "x_mm": x,
             "y_mm": y,
-            "row": int(row),
-            "column": int(column),
+            "row": math.floor(down),
+            "column": columns - 1 - column if as_left_eye else column,
             "artery_on_top": planned,
             "artery_piece": -1,
             "vein_piece": -1,
@@ -1504,10 +1589,9 @@ def flipped(arrays: Mapping[str, np.ndarray]) -> dict[str, np.ndarray]:
     if "shift_px" in made:
         made["shift_px"] = made["shift_px"] * np.array([-1, 1], dtype=made["shift_px"].dtype)
     if folders[0] == "truth":
-        origin, step = (np.array(arrays[name]) for name in ("origin_mm", "step_mm"))
-        origin[2] = origin[2] + (np.shape(arrays["lumen"])[2] - 1) * step[2]
-        step[2] = 0.0 - step[2]
-        made["origin_mm"], made["step_mm"] = origin, step
+        made["origin_mm"], made["step_mm"] = _as_left_eye(
+            arrays["origin_mm"], arrays["step_mm"], np.shape(arrays["lumen"])[2]
+        )
     return made
 
 

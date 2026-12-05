@@ -165,6 +165,21 @@ that retina. The package has no Vivarium dependency.
   projections, what is left of the tail of the vessels above; what a vessel is
   expected to show is its flow less what the reflectance of the scan, a dark line and
   a blink take of it. The labels ask the composition for all three.
+- :mod:`~vivarium_eye_vessels.octa.tubes` holds the rule of the truth in depth and
+  nothing else. A piece of vessel is every point within its lumen radius of the
+  straight line between its two nodes, and the lumen of a network is the union of its
+  pieces. ``shares(tubes, plane, top_um, step_um, count, use, shifts, band)`` draws
+  that union on the voxels of a plane of A-scans and of depth cells: the lumen of
+  every voxel in whole units of sample lines along the beam (20,480 to a voxel of
+  5 um), the widest piece with lumen in it, the widest piece whose axis passes through
+  it, and the kinds and the beds that are there. ``Tubes`` holds the pieces as arrays
+  in um and ``Plane`` the A-scans with their sample lines (``lines_per_a_scan``);
+  ``check_tubes`` refuses by name what cannot be drawn, and ``lines_inside`` says how
+  many sample lines a lumen along the beam can have inside it (at ``PLACES`` places a
+  side). The module knows no scene, no file and no table, computes with sums,
+  differences, products, quotients and square roots of 64-bit numbers and imports numpy
+  alone. No other module reads it yet: no scene, no label and no data set holds a
+  truth in depth.
 - :mod:`~vivarium_eye_vessels.octa.dataset` writes scans with their labels as a data
   set, and is the command ``octa_dataset``. ``write_dataset(out, eyes, presets, fields,
   ...)`` builds one scene for every eye, field of view and preset (``scene_of`` gives

@@ -1625,6 +1625,84 @@ REFUSED_AT_THE_DOORS: dict[str, tuple[Callable[[], Any], str]] = {
         lambda: oc.crests(np.zeros((120, 120)), 81.0),
         r"size of a pixel \(um\) is above 0 and at most 80 um.*got 81.0",
     ),
+    "a tracing at a cut below 0": (
+        lambda: oc.trace(np.zeros((32, 32)), 10.0, cut=-1.0),
+        r"cut of the tracer \(cut\) is a share of the white.*got -1.0",
+    ),
+    "a tracing at a cut that is no number": (
+        lambda: oc.trace(np.zeros((32, 32)), 10.0, cut=float("nan")),
+        r"cut of the tracer \(cut\).*got nan",
+    ),
+    "a tracing without the pieces below a length that is no length": (
+        lambda: oc.trace(np.zeros((32, 32)), 10.0, least_um=-5.0),
+        r"least length of a piece of the tracer \(least_um\).*got -5.0",
+    ),
+    "a drawing on pixels of no size": (
+        lambda: oc.tracing_measures(a_drawing(), 0),
+        r"size of a pixel \(um\) is a number of micrometres above 0; got 0",
+    ),
+    "a drawing on pixels of a size below 0": (
+        lambda: oc.tracing_measures(a_drawing(), -10.0),
+        r"size of a pixel \(um\).*got -10.0",
+    ),
+    "a drawing on pixels of a size that is no number": (
+        lambda: oc.tracing_measures(a_drawing(), float("nan")),
+        r"size of a pixel \(um\).*got nan",
+    ),
+    "a row in the place of a drawing": (
+        lambda: oc.tracing_measures(a_drawing()[10], 10.0),
+        r"A drawing \(lines\) is a 2-D array of truth values.*shape \(60,\)",
+    ),
+    "a text in the place of a drawing": (
+        lambda: oc.tracing_measures("lines", 10.0),
+        r"A drawing \(lines\) is a 2-D array of truth values.*type str",
+    ),
+    "a table of texts in the place of a drawing": (
+        lambda: oc.tracing_measures(np.full((40, 60), "x"), 10.0),
+        r"A drawing \(lines\) holds truth values, or 0 and 1; got an array of the type <U1",
+    ),
+    "a grey picture in the place of a drawing": (
+        lambda: oc.tracing_measures(np.where(a_drawing(), 200, 13).astype(np.uint8), 10.0),
+        r"A drawing \(lines\) holds truth values, or 0 and 1; 2400 of its pixels hold "
+        r"another value \(an array of the type uint8\)\. The lines of a grey picture",
+    ),
+    "a drawing with a pixel that is no number": (
+        lambda: oc.tracing_measures(np.where(a_drawing(), 1.0, np.nan), 10.0),
+        r"A drawing \(lines\) holds truth values, or 0 and 1; 2350 of its pixels",
+    ),
+    "a drawing with a region of another shape": (
+        lambda: oc.tracing_measures(a_drawing(), 10.0, np.ones((40, 61), dtype=bool)),
+        r"region of a drawing \(region\) has the shape of the drawing, \(40, 60\); got "
+        r"\(40, 61\)",
+    ),
+    "a drawing with a margin of half a pixel": (
+        lambda: oc.tracing_measures(a_drawing(), 10.0, None, 1.5),
+        r"margin inside the region \(margin_px\) is a whole number.*got 1.5",
+    ),
+    "a drawing with a margin below 0": (
+        lambda: oc.tracing_measures(a_drawing(), 10.0, None, -1),
+        r"margin inside the region \(margin_px\).*got -1",
+    ),
+    "two drawings of two shapes": (
+        lambda: oc.agreement(a_drawing(), a_drawing()[:20], 2.0),
+        r"compared \(a, b\) lie on one grid; got the shapes \(40, 60\) and \(20, 60\)",
+    ),
+    "a grey picture compared with a drawing": (
+        lambda: oc.agreement(a_drawing(), 7 * a_drawing().astype(int), 2.0),
+        r"A drawing \(b\) holds truth values, or 0 and 1; 50 of its pixels",
+    ),
+    "no drawing compared with a drawing": (
+        lambda: oc.agreement(None, a_drawing(), 2.0),
+        r"A drawing \(a\) is a 2-D array of truth values.*type NoneType",
+    ),
+    "two drawings compared within a tolerance below 0": (
+        lambda: oc.agreement(a_drawing(), a_drawing(), -1.0),
+        r"tolerance of an agreement \(tolerance_px\).*got -1.0",
+    ),
+    "two drawings compared within a tolerance that is no number": (
+        lambda: oc.agreement(a_drawing(), a_drawing(), float("nan")),
+        r"tolerance of an agreement \(tolerance_px\).*got nan",
+    ),
 }
 
 
@@ -1982,6 +2060,9 @@ def test_the_tracer_draws_the_lines_above_a_quarter_of_the_white() -> None:
     assert np.array_equal(oc.trace(img, UM, region, crest=crest), drawn)
     assert oc.trace(img, UM, region, cut=0.15)[115:135].any()
     assert not oc.trace(img, UM, region, cut=0.45)[65:105].any()
+    # a cut and a least length of 0 are taken: every crest of the region is drawn
+    every = oc.trace(img, UM, region, cut=0, least_um=0)
+    assert every[115:135].any() and not (drawn & ~every).any()
     assert np.array_equal(oc.trace(img, UM, region, w=2 * WHITE, cut=0.125), drawn)
     # a picture without a white has no drawing
     assert not oc.trace(np.zeros(shape), UM).any()
@@ -2053,6 +2134,38 @@ def test_a_tracing_is_measured_as_a_drawing_with_one_pen() -> None:
     assert one_cell["cell_area_median_um2"] == 30 * 30 * UM * UM > oc.CELL_MOST_UM2
     assert one_cell["cells_per_mm2"] == pytest.approx(1 / 0.64)
     assert oc.closed_cells(oc.redraw(square), UM)["share"] == 0.0
+
+
+def test_a_drawing_of_0_and_1_is_measured_as_the_drawing_of_truth_values_that_it_is() -> None:
+    """The doors of a drawing take what a file of a tracing holds: truth values, or the
+    numbers 0 and 1 of any type. A tolerance and a margin of 0 are taken too."""
+    net = np.zeros((83, 83), dtype=bool)
+    net[11::20, 11:72] = True
+    net[11:72, 11::20] = True
+    region = np.zeros(net.shape, dtype=bool)
+    region[5:78, 5:78] = True
+    of_truth = oc.tracing_measures(net, UM, region)
+    assert of_truth["cells_per_mm2"] > 0 and of_truth["ends_per_mm"] == 0.0
+    for kind in (np.uint8, np.int64, np.float32, np.float64):
+        of_numbers = oc.tracing_measures(net.astype(kind), UM, region.astype(kind))
+        assert of_numbers == of_truth, kind
+    as_lists = oc.tracing_measures(net.tolist(), UM, region.tolist(), margin_px=np.int64(2))
+    assert as_lists == of_truth
+    assert oc.tracing_measures(net, UM, region, 0)["area_mm2"] > of_truth["area_mm2"]
+
+    shifted = np.roll(net, 1, axis=0)
+    agreed = oc.agreement(net, shifted, 1.0)
+    assert 0.0 < oc.agreement(net, shifted, 0)["f1"] < agreed["f1"] == 1.0
+    assert (
+        oc.agreement(net.astype(np.uint8), shifted.astype(float), np.float64(1.0)) == agreed
+    )
+
+
+def a_drawing() -> np.ndarray:
+    """A drawing of one line of 50 pixels on a grid of 40 by 60."""
+    drawn = np.zeros((40, 60), dtype=bool)
+    drawn[10, 5:55] = True
+    return drawn
 
 
 def test_two_drawings_agree_by_the_share_of_each_that_lies_near_the_other() -> None:

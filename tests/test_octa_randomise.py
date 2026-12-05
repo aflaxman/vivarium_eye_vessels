@@ -38,6 +38,7 @@ from typing import Any
 
 import numpy as np
 import pytest
+from octa_presets_noncommercial import SET_OF_THE_NOISE, SET_OF_THE_TRITONS
 from scipy import stats
 from scipy.special import ndtri
 
@@ -1711,6 +1712,32 @@ def test_a_fitted_number_names_its_data_and_its_statistic() -> None:
         if "motion_shape" in of_the_preset:
             entry = of_the_preset["motion_shape"]
             assert entry.startswith("F: Data: ") and "Statistic: " in entry, (name, entry)
+            # the number that a preset brings is not what the two numbers of its
+            # statistic give by the rule of the default, and its entry says so
+            mean, variance = 0.56, 0.91
+            assert f"mean {mean}, variance {variance}" in entry, name
+            assert f"a shape of {mean**2 / (variance - mean):.2f} as" in entry, name
+            assert "The 1.5 is a start value" in entry and "To be fitted again." in entry
+            assert "Fitted in an earlier form" not in entry, name
+
+
+def test_the_assumed_shape_of_the_motion_is_seen_between_what_open_pictures_give() -> None:
+    """The entry of the default gives every count from which a shape could be read, each
+    with its mean and its variance, and the shape that the two give: the square of the
+    mean over the variance less the mean. The 1 is none of them."""
+    entry = EVIDENCE["motion_shape"]
+    assert entry.startswith("A: assumed: 1,") and PARAMS["motion_shape"] == 1.0
+
+    counts = (
+        ("0.54 a picture with a variance of 0.80 in the 95 superficial pictures", "1.1"),
+        ("over all 144 superficial pictures, 0.71 a picture with a variance of 1.62", "0.55"),
+        ("0.475 bright lines a picture", "0.42"),
+    )
+    for words, shape in counts:
+        assert words in entry and f"a shape of {shape}" in entry, words
+    for mean, variance, shape in ((0.54, 0.80, 1.1), (0.71, 1.62, 0.55), (0.475, 1.01, 0.42)):
+        assert mean**2 / (variance - mean) == pytest.approx(shape, abs=0.03)
+    assert "The 1 lies between the three, and none of them is taken for it." in entry
 
 
 def test_a_number_that_rests_on_rose_says_on_which_part_and_is_a_start_value() -> None:
@@ -1733,7 +1760,7 @@ def test_a_data_set_is_cited_as_the_presets_cite_it() -> None:
     of_the_presets = " ".join(
         entry for name in NAMES for entry in presets.EVIDENCE[name].values()
     )
-    citation = r"(?:ROSE-1|AROMA|OCTAGON|the Edmond controls) \([^)]*\)"
+    citation = rf"(?:ROSE-1|AROMA|{SET_OF_THE_TRITONS}|the Edmond controls) \([^)]*\)"
     cited = {found for entry in EVIDENCE.values() for found in re.findall(citation, entry)}
 
     assert len(cited) == 3
@@ -1742,19 +1769,23 @@ def test_a_data_set_is_cited_as_the_presets_cite_it() -> None:
     # every mention of a data set in an entry of evidence comes with its citation, but
     # for the name in brackets behind a number of that set
     for name, entry in EVIDENCE.items():
-        mentions = len(re.findall(r"ROSE-1|AROMA|OCTAGON|Edmond", entry))
+        mentions = len(re.findall(rf"ROSE-1|AROMA|{SET_OF_THE_TRITONS}|Edmond", entry))
         behind_a_number = len(re.findall(r"\((?:ROSE-1|AROMA)\)", entry))
         assert mentions - behind_a_number == len(re.findall(citation, entry)), name
     # the randomiser names no set whose numbers stand under the notice of a preset:
     # what it held of one, the presets under the notice bring, with the same citation
-    assert not re.search("OCTAGON|UT-FSOCTA", " ".join(EVIDENCE.values()))
+    assert not re.search(
+        f"{SET_OF_THE_TRITONS}|{SET_OF_THE_NOISE}", " ".join(EVIDENCE.values())
+    )
     brought = {
         found
         for name in NAMES
         for entry in presets.RANDOMISER_EVIDENCE[name].values()
         for found in re.findall(citation, entry)
     }
-    assert len(brought) == 1 and all(found.startswith("OCTAGON (") for found in brought)
+    assert len(brought) == 1 and all(
+        found.startswith(f"{SET_OF_THE_TRITONS} (") for found in brought
+    )
     assert all(found in of_the_presets for found in brought)
 
 

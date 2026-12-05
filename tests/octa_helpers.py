@@ -15,6 +15,13 @@ the test files import it by its name, and so do the scripts that a test runs in 
 process of its own, which is why nothing here needs a test to be running but ``cached``,
 which skips one. The scans that such a script makes are made here for that reason: a
 script imports no test file.
+
+What a test plants in a scan is made here as well, for the tests of the acquisition and
+for those of the labels: a plan of the motion of a volume, strips of the merged picture
+and a reflectance, each put in the place of what a scan draws (``scan_with``). A plan is
+made from the lists of its events and its blinks (``planted``), as the labels need it,
+or from its arrays alone (``plan_of``), which the acquisition takes and the labels
+refuse.
 """
 
 import dataclasses
@@ -29,7 +36,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from vivarium_eye_vessels.octa import compose, motion
 from vivarium_eye_vessels.octa.acquire import Shot, acquire
+from vivarium_eye_vessels.octa.motion import Plan
 from vivarium_eye_vessels.octa.presets import Preset, preset
 from vivarium_eye_vessels.octa.randomise import Acquisition
 from vivarium_eye_vessels.octa.scene import (
@@ -535,6 +544,127 @@ def a_busy_shot(name: str = "angiovue_3mm") -> Shot:
         tails=0.9,
     )
     return acquire(build_scene(*tables, FLAT, device), 2**70 + 9, scan)
+
+
+# ----------------------------------------------------------------------------
+# motion and reflectance of the tests' own
+# ----------------------------------------------------------------------------
+def plan_of(
+    lines: int = 100,
+    offset: dict[tuple[int, int], tuple[float, float]] | None = None,
+    bright: dict[int, float] | None = None,
+    gain: dict[int, float] | None = None,
+    raised: dict[int, float] | None = None,
+    blink: tuple[int, int] | None = None,
+) -> Plan:
+    """A plan of a test's own for one volume of so many B-scans. ``offset`` displaces
+    the B-scans from a first to the one before a last by (dx, dy) um; ``bright``,
+    ``gain`` and ``raised`` give single B-scans a bright line of a strength, a dark
+    line of a gain and a raise; ``blink`` takes the B-scans from a first to the one
+    before a last. Without any of them nothing happens in the volume.
+
+    The plan lists none of what it plants: it has no events and no blinks. That serves
+    the acquisition, which reads the arrays of a plan. The record of a shot then holds
+    maps of lines and blinks that its lists do not name, and the labels refuse such a
+    shot: a plan for them is made by :func:`planted`, from its lists."""
+    arrays = {
+        "offset_um": np.zeros((lines, 2)),
+        "bright": np.zeros(lines),
+        "gain": np.ones(lines),
+        "rise": np.zeros(lines),
+        "blink": np.zeros(lines, dtype=bool),
+    }
+    for (first, last), step in (offset or {}).items():
+        arrays["offset_um"][first:last] += step
+    for name, of_lines in (("bright", bright), ("gain", gain), ("rise", raised)):
+        for line, value in (of_lines or {}).items():
+            arrays[name][line] = value
+    if blink is not None:
+        arrays["blink"][blink[0] : blink[1]] = True
+    return Plan(**arrays, events=())
+
+
+def event(
+    line: int, step_um: tuple[float, float] = (0.0, 0.0), hold: int = 1, **its_line: Any
+) -> dict[str, Any]:
+    """An event as the plan of the motion lists it: from the B-scan ``line`` on the eye
+    is displaced by a step (um along x, along y) for ``hold`` B-scans. It has no line
+    of its own unless ``kind`` ("bright" or "dark"), ``strength``, ``gain`` and
+    ``width`` give it one."""
+    return {
+        "line": line,
+        "kind": "none",
+        "strength": 0.0,
+        "gain": 1.0,
+        "width": 0,
+        "step_um": step_um,
+        "hold": hold,
+        **its_line,
+    }
+
+
+def planted(
+    lines: int = 100,
+    events: Sequence[dict[str, Any]] = (),
+    blinks: Sequence[dict[str, int]] = (),
+) -> Plan:
+    """A plan of the tests' own for one volume of so many B-scans. Its arrays are what
+    its events and its blinks say, laid as the plan that is drawn lays them: the steps
+    of events that share a B-scan add, the gains of their dark lines multiply, and a
+    bright line has the strength of the strongest. A blink is given by its first
+    B-scan (``line``) and by the B-scans that it takes (``lines``). Without events and
+    blinks nothing happens in the volume."""
+    offset, bright, gain = np.zeros((lines, 2)), np.zeros(lines), np.ones(lines)
+    for one in events:
+        offset[one["line"] : one["line"] + one["hold"]] += one["step_um"]
+        covered = slice(one["line"], one["line"] + one["width"])
+        bright[covered] = np.maximum(bright[covered], one["strength"])
+        gain[covered] *= one["gain"]
+    blink = np.zeros(lines, dtype=bool)
+    for band in blinks:
+        blink[band["line"] : band["line"] + band["lines"]] = True
+    return Plan(offset, bright, gain, np.zeros(lines), blink, tuple(events), tuple(blinks))
+
+
+def strip(axis: int, line: int, step_um: tuple[float, float], hold: int) -> dict[str, Any]:
+    """A strip of the merged picture as the plan of the motion lists it: so many rows
+    (axis 0) or columns (axis 1) from a first one, displaced by a step in um."""
+    return {"axis": axis, "line": line, "step_um": step_um, "hold": hold}
+
+
+def scan_with(
+    made: Scene,
+    seed: int,
+    scan: Acquisition,
+    plans: Sequence[Plan] | None = None,
+    strips: Sequence[dict[str, Any]] = (),
+    slabs: Sequence[str] | None = None,
+    reflectance: np.ndarray | None = None,
+) -> Shot:
+    """One scan of a scene with what a test plants in it: a plan for each volume in the
+    place of the plan that is drawn, with strips in the place of those that are drawn,
+    and a reflectance, its logarithm (base 10) at every A-scan, in the place of the
+    one that is drawn. Everything else of the scan is that of its seed and its
+    settings, and what is not given is drawn."""
+    with pytest.MonkeyPatch.context() as patch:
+        if plans is not None:
+            assert len(plans) == made.preset.volumes
+            patch.setattr(
+                motion, "plan", lambda device, seed, volume, amount, blinks: plans[volume]
+            )
+            patch.setattr(motion, "strips_drawn", lambda device, seed, amount: tuple(strips))
+        if reflectance is not None:
+            nothing = np.zeros(reflectance.shape)
+            parts = {"signal": nothing, "vignette": nothing, "tilt": nothing}
+            patch.setattr(
+                compose,
+                "reflectance",
+                lambda shape, acquisition, seed: (
+                    reflectance.astype(np.float64),
+                    {**parts, "floaters": reflectance.astype(np.float64)},
+                ),
+            )
+        return acquire(made, seed, scan, slabs)
 
 
 # ----------------------------------------------------------------------------

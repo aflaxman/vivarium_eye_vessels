@@ -2411,6 +2411,18 @@ def test_the_adapter_names_what_keeps_an_old_network_from_being_read(eye: Tables
         legacy_network(None, segments, meta)  # type: ignore[arg-type]
     with pytest.raises(ValueError, match=r"description of a network \(meta\) is a dict"):
         legacy_network(nodes, segments, "old")  # type: ignore[arg-type]
+    # a network of the exchange format is no old network. It has its roles and its
+    # strands, which the adapter would replace without a word, and then no label of a
+    # policy could be made of it: it is refused by what marks it, its version
+    assert eye[2]["format_version"] == 1 and "strand" in eye[1]
+    for of_the_format in (eye, (nodes, segments, {**meta, "format_version": 1})):
+        with pytest.raises(
+            ValueError,
+            match=r"description of the network has a format_version \(1\): it is a "
+            "network of the exchange format, which the instrument reads as it is, with "
+            "the roles and the strands of its pieces",
+        ):
+            legacy_network(*of_the_format)
     assert fingerprint(nodes, segments, meta, grid) == fingerprint(
         *old_network(eye), old_layer_grid(meta)
     )

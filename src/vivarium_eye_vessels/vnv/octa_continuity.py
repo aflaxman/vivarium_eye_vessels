@@ -114,17 +114,23 @@ Where the line set is longer than was asked for at every cut of ``LENGTH_CUTS``,
 cut is the last of them; where it is shorter at every one, there is no cut.
 
 **What is refused, and what is NaN.** :func:`continuity`, :func:`parafovea` and
-:func:`trace` are the doors of the module: each refuses, with a ``ValueError`` that
-names the argument, a picture that is no 2-D array of finite numbers, a size of a pixel
-or a length of line that is not above 0 and a mask of another shape than the picture.
-Whatever finds crests (:func:`continuity`, :func:`trace`, :func:`crests`) also refuses
-pixels of more than 80 um, which the Gaussian of 10 um does not span, and pixels so
-small that the Gaussian of 20 um, which reaches 80 um to either side, is longer than the
-shorter side of the picture: a picture of 304 pixels a side is read with pixels of more
-than 0.53 um, and one with pixels of 10 um has at least 17 pixels a side. Ever smaller
-pixels would take memory without bound. The other functions trust their caller. What a
-picture does not have is NaN and no error: the numbers at the cut where no cut leaves
-the length of line, the beading where no strand is long and bright enough, and
+:func:`trace` are the doors of the module for a picture: each refuses, with a
+``ValueError`` that names the argument, a picture that is no 2-D array of finite
+numbers, a size of a pixel or a length of line that is not above 0 and a mask of another
+shape than the picture; the tracer also a cut and a least length that are no finite
+numbers of 0 or more. :func:`tracing_measures` and :func:`agreement` are the doors for a
+drawing, which may come from anywhere: a drawing is a 2-D array of truth values, or of 0
+and 1, and a grey picture is none; the size of a pixel is a finite number above 0, a
+region has the shape of its drawing, a margin is a whole number of 0 or more, two
+drawings that are compared have one shape, and a tolerance is a finite number of 0 or
+more. Whatever finds crests (:func:`continuity`, :func:`trace`, :func:`crests`) also
+refuses pixels of more than 80 um, which the Gaussian of 10 um does not span, and pixels
+so small that the Gaussian of 20 um, which reaches 80 um to either side, is longer than
+the shorter side of the picture: a picture of 304 pixels a side is read with pixels of
+more than 0.53 um, and one with pixels of 10 um has at least 17 pixels a side. Ever
+smaller pixels would take memory without bound. The other functions trust their caller.
+What a picture does not have is NaN and no error: the numbers at the cut where no cut
+leaves the length of line, the beading where no strand is long and bright enough, and
 everything but W for a region without a pixel and for a picture whose white is 0.
 
 **The tracer.** :func:`trace` is the line set at one cut, ``TRACER_CUT``, and
@@ -283,6 +289,50 @@ def _checked(
             f"{mask.shape}."
         )
     return img, mask.astype(bool, copy=False)
+
+
+def _is_amount(value: Any) -> bool:
+    """Whether a value is one finite number of 0 or more."""
+    number = isinstance(value, (int, float, np.integer, np.floating))
+    return number and not isinstance(value, bool) and bool(0 <= value < np.inf)
+
+
+def _checked_drawing(drawing: Any, named: str) -> np.ndarray:
+    """A drawing as its measures read it: a 2-D array of truth values.
+
+    ``ValueError`` is raised, with the name of the argument, for what is no 2-D array
+    and for an array that holds anything but truth values, or 0 and 1: a grey picture
+    is no drawing, and its lines are those of :func:`trace` or :func:`centre_lines`."""
+    try:
+        given = np.asarray(drawing)
+    except (TypeError, ValueError):
+        given = np.zeros(0)
+    if given.ndim != 2 or not given.size:
+        shape = getattr(drawing, "shape", None)
+        what = (
+            f"a value of the type {type(drawing).__name__}"
+            if shape is None
+            else f"an array of the shape {tuple(shape)}"
+        )
+        raise ValueError(
+            f"A drawing ({named}) is a 2-D array of truth values, rows by columns, true "
+            f"on its lines; got {what}."
+        )
+    if given.dtype.kind not in "biuf":
+        raise ValueError(
+            f"A drawing ({named}) holds truth values, or 0 and 1; got an array of the "
+            f"type {given.dtype}."
+        )
+    if given.dtype == bool:
+        return given
+    other = ~np.isin(given, (0, 1))
+    if other.any():
+        raise ValueError(
+            f"A drawing ({named}) holds truth values, or 0 and 1; {int(other.sum())} of "
+            f"its pixels hold another value (an array of the type {given.dtype}). The "
+            "lines of a grey picture are drawn first (trace, centre_lines)."
+        )
+    return given.astype(bool)
 
 
 def _checked_scale(um: float, shape: tuple[int, ...], named: str) -> None:
@@ -1600,10 +1650,21 @@ def trace(
     already (:func:`crests`). A picture whose white is 0 has no line.
 
     ``ValueError`` is raised for what :func:`continuity` refuses of a picture, of the
-    size of a pixel and of a mask.
+    size of a pixel and of a mask, and for a cut and a least length that are no finite
+    numbers of 0 or more.
     """
     img, region = _checked(picture, pixel_um, valid)
     _checked_scale(pixel_um, img.shape, "pixel_um")
+    if not _is_amount(cut):
+        raise ValueError(
+            "The cut of the tracer (cut) is a share of the white of the picture, a "
+            f"finite number of 0 or more; got {cut!r}."
+        )
+    if not _is_amount(least_um):
+        raise ValueError(
+            "The least length of a piece of the tracer (least_um) is a finite number of "
+            f"micrometres of 0 or more; got {least_um!r}."
+        )
     w = white(img) if w is None else w
     if not w > 0:
         return np.zeros(img.shape, dtype=bool)
@@ -1638,7 +1699,31 @@ def tracing_measures(
     that is drawn, the cells that the drawing closes, of any size, per mm2, the share
     of the picture and of the ground that lies in them, and the median and the mean of
     their areas and the median of their elongation where there are any.
+
+    ``ValueError`` is raised, with the name of the argument, for lines that are no 2-D
+    array of truth values or of 0 and 1 (a grey picture is no drawing), for a size of a
+    pixel that is no finite number above 0, for a region of another shape than the
+    drawing and for a margin that is no whole number of 0 or more.
     """
+    lines = _checked_drawing(lines, "lines")
+    if not _is_size(um):
+        raise ValueError(
+            f"The size of a pixel (um) is a number of micrometres above 0; got {um!r}."
+        )
+    if region is not None:
+        region = np.asarray(region)
+        if region.shape != lines.shape:
+            raise ValueError(
+                "The region of a drawing (region) has the shape of the drawing, "
+                f"{lines.shape}; got {region.shape}."
+            )
+        region = region.astype(bool, copy=False)
+    whole = isinstance(margin_px, (int, np.integer)) and not isinstance(margin_px, bool)
+    if not whole or margin_px < 0:
+        raise ValueError(
+            "The margin inside the region (margin_px) is a whole number of pixels, 0 or "
+            f"more; got {margin_px!r}."
+        )
     measured = set_measures(lines, region, um, margin_px)
     out = {name: value for name, value in measured.items() if not name.startswith("_")}
     drawn = redraw(lines)
@@ -1660,7 +1745,23 @@ def tracing_measures(
 def agreement(a: np.ndarray, b: np.ndarray, tolerance_px: float) -> dict[str, float]:
     """How far two sets of lines agree: the share of the pixels of ``a`` within the
     tolerance of ``b`` (``a_in_b``), the reverse (``b_in_a``) and their harmonic mean
-    (``f1``); NaN where either set is empty."""
+    (``f1``); NaN where either set is empty.
+
+    ``ValueError`` is raised, with the name of the argument, for a set that is no 2-D
+    array of truth values or of 0 and 1, for two sets of two shapes and for a tolerance
+    that is no finite number of 0 or more.
+    """
+    a, b = _checked_drawing(a, "a"), _checked_drawing(b, "b")
+    if a.shape != b.shape:
+        raise ValueError(
+            "Two drawings that are compared (a, b) lie on one grid; got the shapes "
+            f"{a.shape} and {b.shape}."
+        )
+    if not _is_amount(tolerance_px):
+        raise ValueError(
+            "The tolerance of an agreement (tolerance_px) is a finite number of pixels, "
+            f"0 or more; got {tolerance_px!r}."
+        )
     if not a.any() or not b.any():
         return {"a_in_b": float("nan"), "b_in_a": float("nan"), "f1": float("nan")}
     to_b = ndimage.distance_transform_edt(~b)

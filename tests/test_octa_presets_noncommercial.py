@@ -6,9 +6,14 @@ notice a second time. What is held:
 
 - that the move changed no preset: every preset has the digest that it had;
 - where the two data sets that the notice names may be named: in that module and in its
-  text file, and outside them in the lines of a list alone, which hold no number. The
-  rule is read off the source, and a name that is planted in a copy of the source is
-  found. A preset carries the notice exactly if its evidence names one of the two sets;
+  text file, and outside them in the lines of a list alone, which hold no number; and
+  among the tests in the two files of the tests of the notice, this one and the file
+  beside it that holds the numbers of the three presets a second time. The rule is read
+  off the sources, and a name that is planted in a copy of a source is found, however
+  it is spelt, wrapped or cut in two. A number that stands without a name of its set
+  is beyond what a reading of the sources can hold: that no such number is copied out
+  of the module is held by review. A preset carries the notice exactly if its evidence
+  names one of the two sets;
 - which presets carry the notice, the notice, and the file that is shipped with it;
 - what a data set says of the notice: one that was made with such presets, one that was
   made with both kinds and one that was made without;
@@ -23,10 +28,12 @@ its words again.
 
 import ast
 import dataclasses
+import functools
 import json
 import re
 import shutil
 import subprocess
+import unicodedata
 from collections.abc import Iterator, Mapping, Sequence
 from pathlib import Path
 
@@ -34,6 +41,7 @@ import numpy as np
 import pandas as pd
 import pytest
 from octa_helpers import PATTERN, REPOSITORY, SOURCE, as_format, forked_tree
+from octa_presets_noncommercial import MARKS, SET_OF_THE_NOISE, SET_OF_THE_TRITONS
 from scipy import stats
 
 from vivarium_eye_vessels.octa import dataset, presets, presets_noncommercial, randomise
@@ -54,25 +62,21 @@ DIGESTS = {
 # The presets that carry the notice, and the three others.
 UNDER_THE_NOTICE = ("angiovue_3mm", "triton_3mm", "triton_6mm")
 THE_OTHERS = ("angiovue_6mm_hd", "plex_3mm", "plex_6mm")
-# The two data sets that the notice is about, each with what a text names it by: its
-# name however it is written, the first author of its paper, and its records.
-MARKS = {
-    "OCTAGON": r"octagon|diaz|pone\.0212364|zenodo\.24341401",
-    "UT-FSOCTA": r"fsocta|zenodo\.6476639",
-}
-# The module under the notice and its text file, by their places in the package.
+# The module under the notice and its text file, by their places in the package, and
+# the two files of the tests of the notice, by their places among the tests.
 MODULE = "octa/presets_noncommercial.py"
 NOTICE_FILE = "octa/presets_noncommercial_notice.txt"
+TESTS_OF_THE_NOTICE = ("test_octa_presets_noncommercial.py", "octa_presets_noncommercial.py")
 # Where else in the package the name of one of the two sets may stand, by the file and
 # the line: the names by which the README of a data set finds the citation of a real
 # set in an entry of evidence. Such a line names a set and holds no number.
 ALLOWED = {"octa/dataset.py": ('"UT-FSOCTA",', '"OCTAGON",')}
 # How many entries of the evidence of a preset name each of the two sets.
 NAMING = {
-    "angiovue_3mm": {"UT-FSOCTA": 14},
+    "angiovue_3mm": {SET_OF_THE_NOISE: 14},
     "angiovue_6mm_hd": {},
-    "triton_3mm": {"OCTAGON": 36},
-    "triton_6mm": {"OCTAGON": 35},
+    "triton_3mm": {SET_OF_THE_TRITONS: 36},
+    "triton_6mm": {SET_OF_THE_TRITONS: 35},
     "plex_3mm": {},
     "plex_6mm": {},
 }
@@ -103,21 +107,67 @@ def numpy_raises() -> Iterator[None]:
         yield
 
 
-def named(text: str) -> list[tuple[int, str, str]]:
-    """The lines of a text that name one of the two sets: the number of the line, the
-    set, and the line without the blanks around it."""
-    found = []
-    for number, line in enumerate(text.splitlines(), start=1):
-        for name, marks in MARKS.items():
-            if re.search(marks, line, re.IGNORECASE):
-                found.append((number, name, line.strip()))
-    return found
-
-
 def squeezed(text: str) -> str:
-    """A text as its letters and digits alone, in lower case: by this a sentence is
-    found however it is wrapped, quoted or marked up."""
-    return re.sub(r"[^a-z0-9]+", "", text.lower())
+    """A text as its letters and digits alone, in lower case and without accents: by
+    this a sentence or a name is found however it is wrapped, quoted, marked up or cut
+    in two."""
+    return re.sub(r"[^a-z0-9]+", "", unicodedata.normalize("NFKD", text).lower())
+
+
+def sets_named(text: str) -> list[str]:
+    """The sets of the two that a text names, in any spelling."""
+    letters = squeezed(text)
+    return [name for name, marks in MARKS.items() if re.search(marks, letters)]
+
+
+def named(text: str) -> list[tuple[int, str, str]]:
+    """Where a text names one of the two sets: the number of the line on which the name
+    begins, the set, and that line without the blanks around it.
+
+    The text is read as its letters and digits alone, so a name is found with an accent
+    or without, with hyphens or without, between quotes that cut it in two, and where a
+    line ends inside it."""
+    if not sets_named(text):
+        return []
+    folded = unicodedata.normalize("NFKD", text).lower()
+    kept = [(match.start(), match.group()) for match in re.finditer("[a-z0-9]", folded)]
+    letters = "".join(letter for _, letter in kept)
+    lines = text.split("\n")
+    found = set()
+    for name, marks in MARKS.items():
+        for match in re.finditer(marks, letters):
+            number = folded.count("\n", 0, kept[match.start()][0]) + 1
+            found.add((number, name, lines[number - 1].strip()))
+    return sorted(found)
+
+
+@functools.lru_cache(maxsize=None)
+def named_in_strings(source: str) -> tuple[tuple[int, str, str], ...]:
+    """Where a string constant of a Python source names one of the two sets, read as
+    the syntax tree joins the pieces in which it is written: the line on which the
+    constant begins, the set, and that line. Kept for a source that was read before."""
+    lines = source.split("\n")
+    try:
+        nodes = list(ast.walk(ast.parse(source)))
+    except SyntaxError:
+        return ()
+    found = set()
+    for node in nodes:
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            for name in sets_named(node.value):
+                found.add((node.lineno, name, lines[node.lineno - 1].strip()))
+    return tuple(sorted(found))
+
+
+def named_in(path: Path) -> list[tuple[int, str, str]]:
+    """Where a file names one of the two sets (:func:`named`). In a Python source a
+    name is also found where a string is written in pieces with something between
+    them, a comment or a line break (:func:`named_in_strings`)."""
+    text = as_text(path)
+    found = set(named(text))
+    if path.suffix == ".py":
+        found.update(named_in_strings(text))
+    return sorted(found)
 
 
 def sentences_of(notice: str) -> list[str]:
@@ -152,19 +202,24 @@ def test_every_preset_is_the_preset_that_it_was() -> None:
 # ----------------------------------------------------------------------------
 # where the two data sets are named
 # ----------------------------------------------------------------------------
-def names_out_of_place(package: Path) -> list[str]:
-    """Where a tree of the package names one of the two sets outside the module under
-    the notice and its text file, but for the lines of the list: the file, the number
-    of the line and the line."""
+def names_out_of_place(
+    tree: Path,
+    under_the_notice: Sequence[str] = (MODULE, NOTICE_FILE),
+    in_a_list: Mapping[str, Sequence[str]] = ALLOWED,
+) -> list[str]:
+    """Where a tree of files names one of the two sets outside the files that stand
+    under the notice, but for the lines of a list: the file, the number of the line and
+    the line. By default the tree is one of the package, with its module under the
+    notice, the text file of that module and the list of this test."""
     found = []
-    for path in sorted(package.rglob("*")):
-        place = path.relative_to(package).as_posix()
-        if not path.is_file() or path.suffix in NO_TEXT or place in (MODULE, NOTICE_FILE):
+    for path in sorted(tree.rglob("*")):
+        place = path.relative_to(tree).as_posix()
+        if not path.is_file() or path.suffix in NO_TEXT or place in under_the_notice:
             continue
-        for number, _, line in named(as_text(path)):
-            if line not in ALLOWED.get(place, ()):
+        for number, _, line in named_in(path):
+            if line not in in_a_list.get(place, ()):
                 found.append(f"{place}:{number}: {line}")
-    return found
+    return sorted(set(found))
 
 
 def test_the_two_sets_are_named_under_the_notice_and_in_the_lines_of_a_list_alone() -> None:
@@ -192,21 +247,36 @@ def test_the_two_sets_are_named_under_the_notice_and_in_the_lines_of_a_list_alon
         assert not [line for line in lines if re.search(r"\d", line)]
 
 
-# What is planted in a copy of the package: the file, and a line that names one of the
-# two sets. Each is found, whatever the kind of the file and however the name is written:
-# a number beside the name, the name in small letters, a record without a name, a number
-# beside a name of the list, the author of the paper, a file that is new.
+# What is planted in a copy of the package: the file, and lines that name one of the
+# two sets, of which the name begins on the last but so many (0: on the last). Each is
+# found, whatever the kind of the file and however the name is written: a number beside
+# the name, the name in small letters, a record without a name, a number beside a name
+# of the list, the author of the paper, a file that is new; the author as the documents
+# spell the name, the set with hyphens and without its first letters, a name between
+# quotes that cut it in two, a record whose number a line break cuts, the number of a
+# record and that of the article alone (where no digit follows it: a number that stands
+# among other numbers is not told from a part of a longer one), and a name whose halves
+# are joined by the syntax tree alone, with a comment between them.
 PLANTED = [
     (
         "octa/randomise.py",
         '_SPREAD = "0.55 of the spread between the 36 pictures of OCTAGON"',
+        0,
     ),
-    ("octa/presets.py", "# the scale was fitted on the pictures of ut-fsocta"),
-    ("octa/labels.py", '_DATA = "doi:10.5281/zenodo.24341401"'),
-    ("octa/dataset.py", '"OCTAGON",  # 36 eyes of 3 mm'),
-    ("vnv/octa_measures.py", "# the line counts of Diaz et al. 2019"),
-    ("octa/fitted.json", '{"UT_FSOCTA": {"scale": 0.12}}'),
-    ("model_specifications/model_spec.yaml", "# noise as in zenodo.6476639"),
+    ("octa/presets.py", "# the scale was fitted on the pictures of ut-fsocta", 0),
+    ("octa/labels.py", '_DATA = "doi:10.5281/zenodo.24341401"', 0),
+    ("octa/dataset.py", '"OCTAGON",  # 36 eyes of 3 mm', 0),
+    ("vnv/octa_measures.py", "# the line counts of Diaz et al. 2019", 0),
+    ("octa/fitted.json", '{"UT_FSOCTA": {"scale": 0.12}}', 0),
+    ("model_specifications/model_spec.yaml", "# noise as in zenodo.6476639", 0),
+    ("octa/acquire.py", "# 0.013, the spread of the plateau (D\u00edaz et al. 2019)", 0),
+    ("octa/compose.py", "# the scale 0.0381 of UT-FS-OCTA", 0),
+    ("octa/motion.py", '_FITTED_ON = "FS-OCTA"', 0),
+    ("octa/scene.py", '_FITTED_ON = "OCTA" "GON 0.91"', 0),
+    ("octa/surfaces.py", '_RECORD = (\n    "doi:10.5281/zenodo.2434"\n    "1401"\n)', 2),
+    ("octa/raster.py", "# 0.12, as in the pictures of the record 6476639", 0),
+    ("docs.md", "the article e0212364 has the counts", 0),
+    ("octa/labels.py", '_NAME = (\n    "OCTA"  # the first half\n    "GON"\n)', 2),
 ]
 
 
@@ -215,16 +285,18 @@ def test_a_name_that_is_planted_in_a_copy_of_the_source_is_found(tmp_path: Path)
     shutil.copytree(SOURCE, copy, ignore=shutil.ignore_patterns("__pycache__"))
     assert names_out_of_place(copy) == []
 
-    for place, line in PLANTED:
+    for place, planted, before_the_last in PLANTED:
         path = copy / place
         before = path.read_bytes() if path.is_file() else None
         text = "" if before is None else before.decode("utf-8")
-        path.write_text(f"{text}{line}\n", encoding="utf-8")
+        path.write_text(f"{text}{planted}\n", encoding="utf-8")
 
         found = names_out_of_place(copy)
 
-        number = len(text.splitlines()) + 1
-        assert found == [f"{place}:{number}: {line}"], place
+        lines = planted.split("\n")
+        number = len(text.split("\n")) + len(lines) - 1 - before_the_last
+        line = lines[len(lines) - 1 - before_the_last].strip()
+        assert found == [f"{place}:{number}: {line}"], (place, planted)
         if before is None:
             path.unlink()
         else:
@@ -235,6 +307,58 @@ def test_a_name_that_is_planted_in_a_copy_of_the_source_is_found(tmp_path: Path)
         with (copy / place).open("a", encoding="utf-8") as file:
             file.write("# OCTAGON, 36 eyes; UT-FSOCTA\n")
     assert names_out_of_place(copy) == []
+    # the reading does not take a part of a longer number for the number of a record
+    for no_name in (
+        "0.2434140136 and 164766390 are numbers",
+        "digests 9a6476639123 and 024341401",
+        "0.0212364 and 0212364.5",
+    ):
+        assert named(no_name) == [], no_name
+    # it does take two words for a name where the end of one and the beginning of the
+    # next make it: that is the price of finding a name that is cut in two, and such a
+    # line is worded anew
+    assert sets_named("the refs: OCTA, gone since") == [SET_OF_THE_TRITONS, SET_OF_THE_NOISE]
+
+
+def test_no_other_file_of_the_tests_names_one_of_the_two_sets(tmp_path: Path) -> None:
+    """The rule holds for the tests as for the package. The numbers of the three presets
+    are written down a second time for the tests, and what the tests know of the two
+    sets (their names, their marks, their citations) stands beside them: in the file
+    whose head is the notice, and in this file. No other file of the tests names one of
+    the two sets; a test that needs a name takes it from there."""
+    tests = REPOSITORY / "tests"
+    assert all((tests / name).is_file() for name in TESTS_OF_THE_NOTICE)
+
+    assert names_out_of_place(tests, TESTS_OF_THE_NOTICE, {}) == []
+
+    # the file beside this one has the notice for its head, by the constant, and holds
+    # the three columns of the table of the presets
+    import octa_presets_noncommercial as beside
+
+    assert (beside.__doc__ or "").startswith(presets.NOTICE + "\n\n")
+    assert squeezed(sentences_of(presets.NOTICE)[0]) not in squeezed(
+        as_text(tests / TESTS_OF_THE_NOTICE[1])
+    )
+    assert beside.NAMES == UNDER_THE_NOTICE == presets.NONCOMMERCIAL
+    assert len(beside.SPECIFIED.strip().splitlines()) > 80
+    # both sets are named where they may be, and a name that is planted elsewhere among
+    # the tests is found
+    for name in TESTS_OF_THE_NOTICE:
+        assert {of_set for _, of_set, _ in named_in(tests / name)} == set(MARKS), name
+    copy = tmp_path / "tests"
+    copy.mkdir()
+    for name in ("test_octa_presets.py", "octa_helpers.py", *TESTS_OF_THE_NOTICE):
+        shutil.copyfile(tests / name, copy / name)
+    assert names_out_of_place(copy, TESTS_OF_THE_NOTICE, {}) == []
+    with (copy / "test_octa_presets.py").open("a", encoding="utf-8") as file:
+        file.write('OCTAGON_DOI = "doi:10.5281/zenodo.24341401"\n')
+    with (copy / "octa_helpers.py").open("a", encoding="utf-8") as file:
+        file.write("# as in UT-FSOCTA\n")
+    found = names_out_of_place(copy, TESTS_OF_THE_NOTICE, {})
+    assert [entry.split(":")[0] for entry in found] == [
+        "octa_helpers.py",
+        "test_octa_presets.py",
+    ]
 
 
 def presets_out_of_place(
@@ -381,12 +505,15 @@ def test_terms_gives_the_notice_of_a_preset_and_none_for_a_preset_without() -> N
     unknown: list[object] = ["triton", "TRITON_3MM", "", "plex_3mm ", None, 3]
     unknown += [("triton_3mm",), ["triton_3mm"], presets.PRESETS["triton_3mm"]]
     for name in unknown:
-        with pytest.raises(ValueError, match="Unknown preset") as of_terms:
+        said = "Unknown preset" if isinstance(name, str) else "A preset is named by a text"
+        with pytest.raises(ValueError, match=said) as of_terms:
             presets.terms(name)  # type: ignore[arg-type]
-        with pytest.raises(ValueError, match="Unknown preset") as of_preset:
+        with pytest.raises(ValueError, match=said) as of_preset:
             presets.preset(name)  # type: ignore[arg-type]
         assert str(of_terms.value) == str(of_preset.value)
         assert all(repr(known) in str(of_terms.value) for known in presets.PRESETS)
+        # a record in the place of its name is named by its kind, not written out
+        assert len(str(of_terms.value)) < 260
 
 
 def test_the_notice_stands_at_the_head_of_its_module_and_in_the_file_beside_it() -> None:

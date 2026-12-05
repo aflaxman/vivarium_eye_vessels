@@ -104,10 +104,14 @@ leaves them, and the command that began the data set writes them again.
 **The notice of a preset.** Some presets carry a notice of their own
 (``presets.NONCOMMERCIAL``, ``presets.NOTICE``). A data set says what it was made
 with: where such a preset rendered a scan, the README holds the notice, names those
-presets and counts the scans of each, and ``dataset.json`` holds their names
-(``noncommercial_presets``) and the notice (``notice``). In a data set of the other
-presets the list is empty, the notice is None and the README has no such section. No
-preset is refused: which presets a data set holds is the choice of whoever makes it.
+presets and counts the scans of each, ``dataset.json`` holds their names
+(``noncommercial_presets``) and the notice (``notice``), and ``meta.json`` of every
+harness folder of such a preset holds the notice as well (``notice``). In a data set
+of the other presets the list is empty, the notice is None, there and in the folders
+of the harness, and the README has no such section. The help of the command marks the
+presets that carry the notice, and a run with one of them prints a line that names
+them and says where the notice stands. No preset is refused: which presets a data set
+holds is the choice of whoever makes it.
 
 **Every setting of a scan is rendered.** A scan is rendered as the randomiser draws
 it, with its motion and its blinks: the acquisition takes every scan, and the labels
@@ -116,18 +120,32 @@ follow it through displaced B-scans, strips, dark lines, blinks and shadows.
 every scan, names the settings that a run left out of a scan, and is empty.
 
 **What is refused.** What is wrong with the arguments is a ``ValueError`` that names
-the entry, raised before anything is read, grown or written; the command makes a usage
-error of it. Among it is a preset whose pattern has more than 1,024 A-scans a side or
-whose picture more than 4,096 pixels: a scene and a picture take memory with the
-square of them, and a params file can give any number. A directory that cannot take
-the data set is an
-:class:`~vivarium_eye_vessels.retina.dataset.UnusableDirectory`. A network that cannot
-be read or does not hold the field of its scene, a scan that the acquisition or the
-labels refuse, and a data set that is not what its documents say, are a
-:class:`~vivarium_eye_vessels.retina.dataset.DatasetError`. Whether the chain can
-compute with a number of a preset, the acquisition says when a scan is made: a number
-of the params that it refuses, as a rate of the motion below 0 or a smoothing that no
-filter takes, ends the run at its first scan, by the name of the scan and of the field.
+the entry, raised before an eye is grown, a table of a network read or a file
+written; the command makes a usage error of it. Among it:
+
+- a preset whose pattern has more than 512 A-scans a side or whose picture more than
+  1,024 pixels: a scene and a picture take memory with the square of them, a params
+  file can give any number, and at these bounds a scene of 6 mm with its scans and
+  their labels stays within 2 GB;
+- a run of which the chain would refuse a scan. The acquisition is asked whether it
+  takes the nominal scan of every preset without motion, and then every scan that
+  the command is to make, with the settings that the randomiser draws for it
+  (``acquire.check_scan``): a rate of the motion below 0 or a smoothing that no filter
+  takes is refused by the name of the preset, and a rate of events that gives one scan
+  in some more events than a volume has B-scans by the name of that scan;
+- a run whose networks are given and do not hold what its scenes need, as far as the
+  names of their files and their descriptions say: no network of an eye in a field,
+  more than one, a description that cannot be read, a network of the exchange format
+  where the run reads those of before the format had a version, or the other way
+  round, and a flow that is solved where the run asks for none, or the other way round.
+
+A directory that cannot take the data set is an
+:class:`~vivarium_eye_vessels.retina.dataset.UnusableDirectory`. A network whose
+tables or layer file cannot be read or that does not hold the field of its scene, a
+scan whose labels are refused, a scene or a scan that needs more memory than the
+process may take, and a data set that is not what its documents say, are a
+:class:`~vivarium_eye_vessels.retina.dataset.DatasetError`: the run ends there, by
+the name of the scene or of the scan, and what it wrote before stays.
 
 The command reads no real picture and writes none. Lengths are mm in the tables and
 um where a name says so; places are in the frame of the growth engine (the fovea at
@@ -189,11 +207,11 @@ from vivarium_eye_vessels.octa.scene import (
 from vivarium_eye_vessels.octa.surfaces import Surfaces, from_layer_grid
 from vivarium_eye_vessels.retina import interchange, network
 from vivarium_eye_vessels.retina.dataset import (
+    MAX_EYES,
     Column,
     DatasetError,
     UnusableDirectory,
     prepared_directory,
-    seed_list,
     seed_text,
     unfinished,
 )
@@ -226,9 +244,13 @@ _TEMPORAL_WIDEST_MM = 3.0
 _MOST_SCANS = 1000
 # The pattern of a preset of a data set has at most so many A-scans a side, and its
 # picture so many pixels: a scene and a picture take memory with the square of them.
-# The densest pattern of the six presets has 500 A-scans.
-_MOST_A_SCANS = 1024
-_MOST_PIXELS = 4096
+# The densest pattern of the six presets has 500 A-scans. The bounds are what 2 GB
+# allow a process. At them a scene of 6 mm with 430,000 pieces of vessel, two of its
+# scans and their labels take 1.9 GB on a device with two volumes and 1.7 GB on one
+# with one; with 640 A-scans and as many pixels a device with one volume takes 2.1 GB,
+# and with pictures of 4,096 pixels the labels of 500 A-scans more than 4 GB.
+_MOST_A_SCANS = 512
+_MOST_PIXELS = 1024
 # The name of an eye has at least so many digits, and an eye is at most this number,
 # the largest that a column of whole numbers holds.
 _LEAST_EYE_DIGITS = 5
@@ -296,6 +318,9 @@ _RAW_VOLUME = "a raw OCT volume of one research system"
 # What is said of the terms of real data whose citation does not carry them.
 _TERMS = {
     "ROSE-1": _ROSE_TERMS,
+    "OCTA-500": "The page of the set at its host, IEEE DataPort, names the licence "
+    "Creative Commons Attribution, with a link to version 4.0 of it, and obliges whoever "
+    "uses the set to cite one of its papers (read on 5 December 2026).",
     _RAW_VOLUME: "The registry entry of its record names the MIT License (DataCite, read "
     "on 5 December 2026). No number of a preset is a number of that volume: the entries "
     "name it for what it shows of the law of a look.",
@@ -877,7 +902,9 @@ def other_files(
         files["harness/<folder>/meta.json"] = (
             "What the evaluation harness reads of a folder: its layout, its name, the "
             "size of a pixel, the device, the slab, and for every label folder how "
-            "its label was made."
+            "its label was made. Under `notice` the notice that the preset of the "
+            "folder carries, which goes with a copy of the folder, or null for a "
+            "preset that carries none."
         )
     return files
 
@@ -1057,15 +1084,24 @@ def _counted(number: int, thing: str) -> str:
     return f"{number:,} {thing}" if number == 1 else f"{number:,} {thing}s"
 
 
+def _shortened(value: Any, length: int = 80) -> str:
+    """A value as a message shows it: written out, or the beginning of it with its
+    length where it is long."""
+    text = repr(value)
+    return (
+        text if len(text) <= length else f"{text[: length - 20]}... ({len(text)} characters)"
+    )
+
+
 def _listed(names: Sequence[Any], limit: int = 3) -> str:
     """The first names of a list, in quotes, and how many more there are."""
     shown = ", ".join(repr(str(name)) for name in names[:limit])
     return shown + (f" and {len(names) - limit} more" if len(names) > limit else "")
 
 
-def _joined(names: Sequence[str]) -> str:
-    """Names in a sentence: `a`, `b` and `c`."""
-    quoted = [f"`{name}`" for name in names]
+def _joined(names: Sequence[str], mark: str = "`") -> str:
+    """Names in a sentence: `a`, `b` and `c`, each between two of ``mark``."""
+    quoted = [f"{mark}{name}{mark}" for name in names]
     if len(quoted) <= 1:
         return "".join(quoted)
     return f"{', '.join(quoted[:-1])} and {quoted[-1]}"
@@ -1250,7 +1286,12 @@ def _names(given: Any, what: str, known: Sequence[str]) -> list[str]:
     else:
         names = [given]
     for name in names:
-        if not isinstance(name, str) or name not in known:
+        if not isinstance(name, str):
+            raise ValueError(
+                f"A {what} is named by a text; got a value of the type "
+                f"{type(name).__name__}. The {what}s are: {list(known)}."
+            )
+        if name not in known:
             raise ValueError(f"Unknown {what} {name!r}. The {what}s are: {list(known)}.")
         if names.count(name) > 1:
             raise ValueError(f"The {what} {name!r} is named twice.")
@@ -1263,16 +1304,73 @@ def _names(given: Any, what: str, known: Sequence[str]) -> list[str]:
 
 def _eyes(given: Any) -> list[int]:
     """The eyes that are asked for, in their order: whole numbers from 0 up, as a
-    list, or as text with ranges (``"0-99,205"``)."""
-    try:
-        numbers = seed_list(given)
-    except ValueError as error:
-        raise ValueError(
+    list, or as text with ranges (``"0-99,205"``). A ``ValueError`` names an entry that
+    is no eye, a range that runs backwards, an eye that is named twice, a command
+    without an eye and one with more eyes than a command takes."""
+
+    def refused(reason: str) -> ValueError:
+        return ValueError(
             "The eyes of a data set are whole numbers from 0 up, each named once: a "
-            f"list of them, or text with ranges such as 0-99,205. {error}"
-        ) from None
+            f"list of them, or text with ranges such as 0-99,205. {reason}"
+        )
+
+    shown = _shortened(given)
+    too_many = refused(
+        f"A command takes {MAX_EYES:,} eyes at the most, and {shown} names more: more "
+        "are taken for a slip of the pen."
+    )
+    most_digits = len(str(_MOST_EYE))
+    numbers: list[int] = []
+    if isinstance(given, str):
+        for entry in given.split(","):
+            entry = entry.strip()
+            if not entry:
+                continue
+            ends = [end.strip() for end in entry.split("-")]
+            in_digits = all(end.isascii() and end.isdigit() for end in ends)
+            if len(ends) > 2 or not in_digits:
+                raise refused(
+                    "An eye is a whole number written in digits, and a range of eyes is "
+                    f"two of them with a hyphen between, like 0-99; got {entry!r} in "
+                    f"{shown}."
+                )
+            if any(len(end.lstrip("0")) > most_digits for end in ends):
+                raise refused(
+                    f"An eye is a whole number from 0 to {_MOST_EYE:,}, which a column of "
+                    f"whole numbers holds; got {_shortened(entry)}."
+                )
+            first, last = int(ends[0]), int(ends[-1])
+            if last < first:
+                raise refused(
+                    "A range of eyes runs from its smaller to its larger end; got "
+                    f"{entry!r} in {shown}."
+                )
+            if len(numbers) + (last - first + 1) > MAX_EYES:
+                raise too_many
+            numbers.extend(range(first, last + 1))
+    else:
+        entries = list(given) if isinstance(given, (Sequence, np.ndarray)) else [given]
+        if len(entries) > MAX_EYES:
+            raise too_many
+        for entry in entries:
+            try:
+                if isinstance(entry, (bool, np.bool_)):
+                    raise TypeError
+                number = operator.index(entry)
+            except TypeError:
+                number = -1
+            if number < 0:
+                raise refused(f"Got {_shortened(entry)} for an eye.")
+            numbers.append(number)
+    if not numbers:
+        raise refused(f"A data set needs one eye or more; got {shown}.")
+    seen: set[int] = set()
+    for number in numbers:
+        if number in seen:
+            raise refused(f"Eye {number} is named twice in {shown}.")
+        seen.add(number)
     if max(numbers) > _MOST_EYE:
-        raise ValueError(
+        raise refused(
             f"An eye is a whole number from 0 to {_MOST_EYE:,}, which a column of whole "
             f"numbers holds; got {max(numbers)}."
         )
@@ -1602,6 +1700,7 @@ def _policies_of(
 
 def _run(
     numbers: Sequence[int],
+    *,
     presets: Any,
     fields: Any,
     scans_per_scene: Any,
@@ -1625,7 +1724,10 @@ def _run(
     """The settings of a run, each checked by its name: ``ValueError`` for what a run
     cannot be made with. ``given`` says whether the networks are given, and
     ``recorded_digits`` are the digits of an eye in the names of a data set that is
-    taken up again."""
+    taken up again. Every argument but the eyes is given by its name. Among what is
+    refused is a preset with a number that the chain cannot compute with: the
+    acquisition is asked whether it takes the nominal scan of each without motion
+    (``acquire.check_scan``)."""
     names = _names(presets, "preset", list(PRESETS))
     names = [name for name in PRESETS if name in names]
     of_fields = tuple(sorted(_fields(fields), key=lambda field: field.code))
@@ -1686,6 +1788,17 @@ def _run(
                 f"{_TEMPORAL_WIDEST_MM:g} mm; the preset {name!r} has {device.field_mm:g} "
                 "mm, whose corners would lie beyond what a network can be built for."
             )
+
+    for name, device in devices.items():
+        try:
+            acquire.check_scan(
+                device, 0, randomise.Acquisition(motion=0.0), list(of_slabs[name])
+            )
+        except ValueError as error:
+            of_params = (
+                "Section 'presets' of the params, preset" if replaced[name] else "Preset"
+            )
+            raise ValueError(f"{of_params} {name!r}: {error}") from None
 
     count = _whole(scans_per_scene, "scans_per_scene", 1, _MOST_SCANS)
     of_seed = randomise.checked_seed(seed)
@@ -1857,17 +1970,65 @@ def _networks_directory(networks: Any) -> Path | None:
     return directory
 
 
+def _description_of(prefix: Path) -> dict[str, Any]:
+    """What the description of the network with the names ``prefix`` holds. A
+    :class:`DatasetError` names a description that cannot be read or that is no
+    description: a JSON file that holds entries by their names."""
+    path = prefix.with_name(f"{prefix.name}{_NETWORK_FILES[-1]}")
+    try:
+        described = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        raise DatasetError(
+            f"The network {prefix.name} cannot be read: its description {path.name} is no "
+            f"JSON file that can be read ({error})."
+        ) from None
+    if not isinstance(described, dict):
+        raise DatasetError(
+            f"The network {prefix.name} cannot be read: its description {path.name} holds "
+            "no entries by their names, as the description of a network does."
+        )
+    return described
+
+
 def _read_network(prefix: Path, legacy: bool) -> _Network:
     """The network whose files begin with ``prefix``: the four files of the exchange
-    format, or the three or four of a network of before the format had a version."""
+    format, or the three or four of a network of before the format had a version. A
+    :class:`DatasetError` names the file that is missing or cannot be read, and says
+    what a network breaks of the rules of the format."""
+    of_nodes, of_segments, of_layers, description = (
+        prefix.with_name(f"{prefix.name}{ending}") for ending in _NETWORK_FILES
+    )
+    needed = [of_nodes, of_segments, description, *(() if legacy else (of_layers,))]
+    missing = [path.name for path in needed if not path.is_file()]
+    if missing:
+        raise DatasetError(
+            f"The network {prefix.name} cannot be read: "
+            + ("the file" if len(missing) == 1 else "the files")
+            + f" {_listed(missing, limit=len(missing))} "
+            + ("is" if len(missing) == 1 else "are")
+            + f" missing in {prefix.parent}."
+        )
+    described = _description_of(prefix)
+    if of_layers.is_file():
+        try:
+            held = _arrays_of(of_layers)
+        except (OSError, ValueError, zipfile.BadZipFile) as error:
+            raise DatasetError(
+                f"The network {prefix.name} cannot be read: its layer file "
+                f"{of_layers.name} is no archive of arrays that numpy.load reads "
+                f"({error})."
+            ) from None
+        no_numbers = [name for name, (kind, _) in held.items() if kind == "object"]
+        if no_numbers:
+            raise DatasetError(
+                f"The network {prefix.name} cannot be read: its layer file "
+                f"{of_layers.name} holds {_listed(no_numbers)} as arrays of objects. A "
+                "layer file holds arrays of numbers, and nothing else is read from one."
+            )
     try:
         if not legacy:
             nodes, segments, meta, grid = interchange.load(prefix)
             return _Network(nodes, segments, meta, from_layer_grid(grid), grid, prefix.name)
-        of_nodes, of_segments, of_layers, description = (
-            prefix.with_name(f"{prefix.name}{ending}") for ending in _NETWORK_FILES
-        )
-        described = json.loads(description.read_text(encoding="utf-8"))
         old_grid = None
         if of_layers.is_file():
             with np.load(of_layers, allow_pickle=False) as arrays:
@@ -1883,14 +2044,36 @@ def _read_network(prefix: Path, legacy: bool) -> _Network:
         raise DatasetError(f"The network {prefix.name} cannot be read. {error}") from None
 
 
+def _flow_said(described: Mapping[str, Any]) -> bool | None:
+    """Whether the description of a network says that it carries a solved flow, or
+    None where it does not say."""
+    flow = described.get("flow")
+    solved = flow.get("solved") if isinstance(flow, Mapping) else None
+    return bool(solved) if isinstance(solved, (bool, np.bool_)) else None
+
+
 def _flow_solved(read: _Network) -> bool:
     """Whether a network carries a solved flow: what its description says, and where
     it says nothing, whether a piece has a speed."""
-    flow = read.meta.get("flow")
-    solved = flow.get("solved") if isinstance(flow, Mapping) else None
-    if isinstance(solved, (bool, np.bool_)):
-        return bool(solved)
+    said = _flow_said(read.meta)
+    if said is not None:
+        return said
     return bool(np.isfinite(read.segments["speed"].to_numpy(dtype=float)).any())
+
+
+def _other_flow(where: str, name: str, asked: bool) -> str:
+    """What is said of a network that carries a solved flow where the data set is
+    asked for without one, or the other way round."""
+    return (
+        f"{where}: the network {name} "
+        + (
+            "carries no solved flow, and the data set is asked for with flow"
+            if asked
+            else "carries a solved flow, and the data set is not asked for with flow "
+            "(flow, --flow)"
+        )
+        + ". Every scan of a data set shares that choice."
+    )
 
 
 def _room_mm(
@@ -1933,6 +2116,7 @@ class _Source:
         self.ahead: dict[tuple[int, str, str], _Made] = {}
         self._grown: tuple[int, Any, Any, Any] | None = None
         self._given: dict[tuple[int, str], list[Path]] | None = None
+        self._checked: dict[Path, bool] = {}
 
     def scene(
         self, seed: int, eye: int, field: _Field, device: Preset, fixation: bool
@@ -1962,16 +2146,7 @@ class _Source:
             read = self._grow(state, nodes, plan, field, centre, device, where)
         solved = _flow_solved(read)
         if solved != self.flow:
-            raise DatasetError(
-                f"{where}: the network {read.name} "
-                + (
-                    "carries no solved flow, and the data set is asked for with flow"
-                    if self.flow
-                    else "carries a solved flow, and the data set is not asked for "
-                    "with flow (flow, --flow)"
-                )
-                + ". Every scan of a data set shares that choice."
-            )
+            raise DatasetError(_other_flow(where, read.name, self.flow))
         read_in = time.perf_counter()
         try:
             made = build_scene(
@@ -1981,6 +2156,48 @@ class _Source:
             raise DatasetError(f"{where}, network {read.name}: {error}") from None
         seconds = {"network": read_in - started, "scene": time.perf_counter() - read_in}
         return _Made(made, read, centre, offset, solved, seconds)
+
+    def check(self, eye: int, field: _Field, device: Preset) -> None:
+        """Refuse the scene of an eye, a field and a preset of which the directory of
+        the networks cannot give the network, as far as the names of its files and its
+        description say: no network or more than one, a description that cannot be
+        read, a network of the exchange format where the run reads networks of before
+        the format had a version, or the other way round, and a network that carries a
+        solved flow where the data set is asked for without one, or the other way
+        round. Where the description does not say whether the flow is solved, the
+        speeds of the pieces do. A :class:`DatasetError` names the network or the
+        scene; no table of nodes and no layer file is read."""
+        assert self.directory is not None
+        prefix = self._prefix(eye, field.name, _number_of(device))
+        if prefix not in self._checked:
+            described = _description_of(prefix)
+            if self.legacy and "format_version" in described:
+                raise DatasetError(
+                    f"The network {prefix.name} is of format version "
+                    f"{_shortened(described['format_version'])} of the exchange format: "
+                    "it is read as it is, without legacy_networks (--legacy-networks), "
+                    "which reads the networks of before the format had a version."
+                )
+            if not self.legacy and "format_version" not in described:
+                raise DatasetError(
+                    f"The description of the network {prefix.name} names no "
+                    "format_version: it is no network of the exchange format. A network "
+                    "of before the format had a version is read with legacy_networks "
+                    "(--legacy-networks)."
+                )
+            solved = _flow_said(described)
+            if solved is None:
+                segments = prefix.with_name(f"{prefix.name}{_NETWORK_FILES[1]}")
+                try:
+                    speed = pq.read_table(segments, columns=["speed"]).column("speed")
+                    solved = bool(np.isfinite(speed.to_numpy().astype(float)).any())
+                except (OSError, ValueError, KeyError, pa.ArrowException):
+                    # a table that cannot be read is named when the scene is made
+                    solved = self.flow
+            self._checked[prefix] = solved
+        if self._checked[prefix] != self.flow:
+            where = f"Eye {eye}, field {field.name!r}, preset {device.name!r}"
+            raise DatasetError(_other_flow(where, prefix.name, self.flow))
 
     def _prefix(self, eye: int, field: str, number: int) -> Path:
         """The beginning of the names of the files of the network of a scene in the
@@ -2139,6 +2356,14 @@ def scene_of(
 # ----------------------------------------------------------------------------
 # the directory of a data set, and the run that fills it
 # ----------------------------------------------------------------------------
+def _directory(out: Any) -> Path:
+    """The directory of a data set as a path, or a ``ValueError`` for what names none."""
+    try:
+        return Path(out)
+    except TypeError:
+        raise ValueError(f"out takes the directory of the data set; got {out!r}.") from None
+
+
 def _read_json(path: Path) -> Any:
     """What a JSON file of a data set holds; a :class:`DatasetError` names a file that
     cannot be read."""
@@ -2226,9 +2451,99 @@ def _made_ahead(source: _Source, run: _Run, eye: int) -> None:
     source.ahead[(eye, field.name, device.name)] = made
 
 
+def _scans_to_make(
+    out: Path, run: _Run, eyes: Sequence[int]
+) -> list[tuple[int, _Field, Preset, list[int]]]:
+    """The scenes of the eyes of a command that have a scan without a row, in the order
+    in which a run makes them, each with the numbers of those scans: the eye, the
+    field, the preset and the scans that are still to be made."""
+    count = run.settings["scans_per_scene"]
+    to_make = []
+    for eye in eyes:
+        for field in run.fields:
+            for device in run.devices.values():
+                number = _number_of(device)
+                missing = [
+                    scan
+                    for scan in range(count)
+                    if not (
+                        out
+                        / _ROWS
+                        / f"{_scan_id(eye, field.name, number, scan, run.digits)}.json"
+                    ).is_file()
+                ]
+                if missing:
+                    to_make.append((eye, field, device, missing))
+    return to_make
+
+
+def _drawn(
+    run: _Run, eye: int, field: _Field, device: Preset, scan: int
+) -> tuple[int, randomise.Acquisition]:
+    """The seed of one scan of a run and the settings that the randomiser draws for it."""
+    settings = run.settings
+    scan_seed = _scan_seed(run.seed, eye, field, _number_of(device), scan)
+    drawn = randomise.draw(
+        device, scan_seed, settings["amount"], settings["population"], params=run.randomiser
+    )
+    return scan_seed, drawn
+
+
+def _check_scans(run: _Run, to_make: Sequence[tuple[int, _Field, Preset, list[int]]]) -> None:
+    """Refuse a run of which the chain would refuse a scan. The settings of every scan
+    that is still to be made are drawn as the run draws them, and the acquisition is
+    asked whether it takes the scan (``acquire.check_scan``): the plan of its motion is
+    drawn, and no picture is made. A ``ValueError`` names the first scan that is
+    refused, as the scan with a rate of events that gives a volume more events than it
+    has B-scans."""
+    for eye, field, device, missing in to_make:
+        for scan in missing:
+            scan_seed, drawn = _drawn(run, eye, field, device, scan)
+            try:
+                acquire.check_scan(device, scan_seed, drawn, list(run.slabs[device.name]))
+            except ValueError as error:
+                raise ValueError(
+                    f"Eye {eye}, field {field.name!r}, preset {device.name!r}, scan {scan}: "
+                    f"{error}"
+                ) from None
+
+
+def _check_networks(
+    source: _Source, to_make: Sequence[tuple[int, _Field, Preset, list[int]]]
+) -> None:
+    """Refuse a run whose networks are given and do not hold what its scenes need, as
+    far as their descriptions say (:meth:`_Source.check`), with a ``ValueError`` that
+    names the scene."""
+    for eye, field, device, _ in to_make:
+        try:
+            source.check(eye, field, device)
+        except DatasetError as error:
+            raise ValueError(str(error)) from None
+
+
+def _same_settings(directory: Path, begun: Mapping[str, Any], run: _Run) -> None:
+    """Refuse a directory whose data set was begun with other settings than those of a
+    run, by the names of the settings that differ."""
+    if begun["digest"] == run.digest:
+        return
+    differ = sorted(
+        name
+        for name in {*begun["settings"], *run.settings}
+        if _sha256(begun["settings"].get(name)) != _sha256(run.settings.get(name))
+    )
+    raise UnusableDirectory(
+        f"The output directory {directory} holds a data set that was begun with "
+        f"other settings than those of this command: they differ in {differ} "
+        f"({_RUN_FILE} has those of the data set). A data set is taken up again, "
+        "or filled by several commands at once, with the same settings; another "
+        "data set is written to a directory of its own."
+    )
+
+
 def _prepared(
     out: Any,
     eyes: Any,
+    *,
     presets: Any,
     fields: Any,
     scans_per_scene: Any,
@@ -2250,15 +2565,22 @@ def _prepared(
 ) -> _Job:
     """A run with its arguments checked and its directory ready: ``run.json`` is there,
     written by this run or by one with the same settings, and the directory takes
-    files. ``ValueError`` names what a run cannot be made with, before an eye is grown,
-    a network read or a scan written; an :class:`UnusableDirectory`, which is one, the
-    directory that cannot take the data set. With a solved flow asked of the
-    generator of capillary beds, the first network is made before the directory is
-    made and ``run.json`` written."""
-    try:
-        directory = Path(out)
-    except TypeError:
-        raise ValueError(f"out takes the directory of the data set; got {out!r}.") from None
+    files. Every argument but the directory and the eyes is given by its name.
+
+    ``ValueError`` names what a run cannot be made with, before an eye is grown, a
+    table of a network read or a scan written; an :class:`UnusableDirectory`, which is
+    one, the directory that cannot take the data set. Among what is refused there is a
+    run whose networks are given and do not hold what its scenes need, as far as the
+    names of their files and their descriptions say: no network of an eye in a field,
+    more than one, a description that cannot be read, a network of the other kind than
+    ``legacy_networks`` says, or a flow that is solved where the run asks for none, or
+    the other way round (:func:`_check_networks`). And a run of which the chain would
+    refuse a scan: the settings of every scan that the command is still to make are
+    drawn and held against the acquisition (:func:`_check_scans`). With a solved flow
+    asked of the generator of capillary beds, the first network is made before the
+    directory is made and ``run.json`` written.
+    """
+    directory = _directory(out)
     numbers = _eyes(eyes)
     given = _networks_directory(networks)
 
@@ -2266,35 +2588,41 @@ def _prepared(
         digits = None if begun is None else begun["settings"].get("eye_digits")
         return _run(
             numbers,
-            presets,
-            fields,
-            scans_per_scene,
-            amount,
-            population,
-            seed,
-            slabs,
-            given is not None,
-            legacy_networks,
-            keep_networks,
-            flow,
-            harness,
-            fine_labels,
-            png_labels,
-            fixation,
-            mirror,
-            eye_digits,
-            params,
+            presets=presets,
+            fields=fields,
+            scans_per_scene=scans_per_scene,
+            amount=amount,
+            population=population,
+            seed=seed,
+            slabs=slabs,
+            given=given is not None,
+            legacy_networks=legacy_networks,
+            keep_networks=keep_networks,
+            flow=flow,
+            harness=harness,
+            fine_labels=fine_labels,
+            png_labels=png_labels,
+            fixation=fixation,
+            mirror=mirror,
+            eye_digits=eye_digits,
+            params=params,
             recorded_digits=digits,
         )
 
     begun = _begun(directory)
     run = settled(begun)
+    if begun is not None:
+        _same_settings(directory, begun, run)
     source = _Source(
         given,
         run.settings["networks"]["legacy"],
         run.settings["networks"]["flow"],
         run.of_the_eye,
     )
+    to_make = _scans_to_make(directory, run, numbers)
+    if given is not None:
+        _check_networks(source, to_make)
+    _check_scans(run, to_make)
     if begun is None:
         if run.settings["networks"]["flow"] and given is None:
             _made_ahead(source, run, numbers[0])
@@ -2306,20 +2634,8 @@ def _prepared(
             if begun is None:
                 raise
             run = settled(begun)
+            _same_settings(directory, begun, run)
     if begun is not None:
-        if begun["digest"] != run.digest:
-            differ = sorted(
-                name
-                for name in {*begun["settings"], *run.settings}
-                if _sha256(begun["settings"].get(name)) != _sha256(run.settings.get(name))
-            )
-            raise UnusableDirectory(
-                f"The output directory {directory} holds a data set that was begun with "
-                f"other settings than those of this command: they differ in {differ} "
-                f"({_RUN_FILE} has those of the data set). A data set is taken up again, "
-                "or filled by several commands at once, with the same settings; another "
-                "data set is written to a directory of its own."
-            )
         try:
             with tempfile.TemporaryFile(dir=directory):
                 pass
@@ -2456,11 +2772,8 @@ def _write_scan(
     settings = run.settings
     number = _number_of(device)
     scan_id = _scan_id(eye, field.name, number, scan, run.digits)
-    scan_seed = _scan_seed(run.seed, eye, field, number, scan)
     started = time.perf_counter()
-    drawn = randomise.draw(
-        device, scan_seed, settings["amount"], settings["population"], params=run.randomiser
-    )
+    scan_seed, drawn = _drawn(run, eye, field, device, scan)
     try:
         shot = acquire.acquire(made.scene, scan_seed, drawn, list(run.slabs[device.name]))
         scanned = time.perf_counter()
@@ -2504,48 +2817,53 @@ def _write_scan(
     _write_whole(out / _ROWS / f"{scan_id}.json", _json(row))
 
 
+def _out_of_memory(eye: int, field: _Field, device: Preset) -> DatasetError:
+    """What is said of a scene whose scans or labels need more memory than the process
+    may take, by the name of the preset and by its pattern."""
+    return DatasetError(
+        f"Eye {eye}, field {field.name!r}, preset {device.name!r}: the scene, a scan of "
+        "it or its labels need more memory than this process may take. The pattern of "
+        f"the preset has {device.a_scans:,} A-scans a side over {device.field_mm:g} mm, "
+        f"and its pictures have {device.export_pixels:,} pixels a side; a scene and a "
+        "picture take memory with the square of those, and with the vessels of the "
+        "network. What was written before stays."
+    )
+
+
 def _fill(job: _Job) -> int:
     """Write the scans of a run that have no row yet, eye by eye and scene by scene,
     and return how many were written. A scene whose scans all have their rows is not
-    built, and an eye whose scenes are all done is not grown."""
+    built, and an eye whose scenes are all done is not grown. A scene or a scan that
+    runs out of memory is a :class:`DatasetError` that names the preset and its
+    pattern."""
     run, out, settings = job.run, job.out, job.run.settings
     written = 0
-    for eye in job.eyes:
-        left = bool(settings["mirror"]) and _is_left(run.seed, eye)
-        for field in run.fields:
-            for device in run.devices.values():
-                number = _number_of(device)
-                missing = [
-                    scan
-                    for scan in range(settings["scans_per_scene"])
-                    if not (
-                        out
-                        / _ROWS
-                        / f"{_scan_id(eye, field.name, number, scan, run.digits)}.json"
-                    ).is_file()
-                ]
-                if not missing:
-                    continue
-                started = time.perf_counter()
-                made = job.source.scene(run.seed, eye, field, device, settings["fixation"])
-                prefix = _scene_prefix(eye, field.name, number, run.digits)
-                if settings["networks"]["kept"]:
-                    read = made.network
-                    assert read.layer_grid is not None
-                    interchange.save(
-                        out / "networks" / prefix,
-                        read.nodes,
-                        read.segments,
-                        read.meta,
-                        read.layer_grid,
-                    )
-                for scan in missing:
-                    _write_scan(out, run, made, eye, field, device, scan, left)
-                written += len(missing)
-                click.echo(
-                    f"{prefix}: {_counted(len(missing), 'scan')} of {device.name} "
-                    f"({time.perf_counter() - started:.0f} s)"
+    mirrored = bool(settings["mirror"])
+    for eye, field, device, missing in _scans_to_make(out, run, job.eyes):
+        left = mirrored and _is_left(run.seed, eye)
+        started = time.perf_counter()
+        prefix = _scene_prefix(eye, field.name, _number_of(device), run.digits)
+        try:
+            made = job.source.scene(run.seed, eye, field, device, settings["fixation"])
+            if settings["networks"]["kept"]:
+                read = made.network
+                assert read.layer_grid is not None
+                interchange.save(
+                    out / "networks" / prefix,
+                    read.nodes,
+                    read.segments,
+                    read.meta,
+                    read.layer_grid,
                 )
+            for scan in missing:
+                _write_scan(out, run, made, eye, field, device, scan, left)
+        except MemoryError:
+            raise _out_of_memory(eye, field, device) from None
+        written += len(missing)
+        click.echo(
+            f"{prefix}: {_counted(len(missing), 'scan')} of {device.name} "
+            f"({time.perf_counter() - started:.0f} s)"
+        )
     return written
 
 
@@ -2612,38 +2930,44 @@ def write_dataset(
     (:func:`finish_dataset`).
 
     What is wrong with the arguments is a ``ValueError`` that names the entry, raised
-    before anything is read, grown or written; a directory that cannot take the data
-    set is among it (``UnusableDirectory``). A network that cannot be read, that does
-    not hold its field or that disagrees with ``flow``, an eye that is not finished, a
-    scan that the acquisition or the labels refuse and a data set that does not fit
-    its data dictionary are a ``DatasetError``; what was written before stays, and
-    the same call goes on from there. Among the scans that are refused is every scan
-    of a preset with a number of ``params`` that the chain cannot compute with: the
-    acquisition says so when the first scan is made, by the name of the field. The
-    same arguments give the same files, but for the seconds under ``times/``.
+    before an eye is grown, a table of a network read or a file written; a directory
+    that cannot take the data set is among it (``UnusableDirectory``). So is a run of
+    which the chain would refuse a scan: a preset with a number of ``params`` that the
+    acquisition cannot compute with, by the name of the preset, and a scan whose
+    settings, as the randomiser draws them, the acquisition does not take, by the name
+    of the scan (``acquire.check_scan`` is asked of every scan that is still to be
+    made). And so is a run whose ``networks`` do not hold what its scenes need, as far
+    as their descriptions say: no network of an eye in a field, one that disagrees
+    with ``flow``, or one of the exchange format where ``legacy_networks`` is set, or
+    the other way round. A network whose tables cannot be read or that does not hold its
+    field, an eye that is not finished, a scan whose labels are refused, a scene or a
+    scan that runs out of memory and a data set that does not fit its data dictionary
+    are a ``DatasetError``; what was written before stays, and the same call goes on
+    from there. The same arguments give the same files, but for the seconds under
+    ``times/``.
     """
     closing = _switch(finish, "finish")
     job = _prepared(
         out,
         eyes,
-        presets,
-        fields,
-        scans_per_scene,
-        amount,
-        population,
-        seed,
-        slabs,
-        networks,
-        legacy_networks,
-        keep_networks,
-        flow,
-        harness,
-        fine_labels,
-        png_labels,
-        fixation,
-        mirror,
-        eye_digits,
-        params,
+        presets=presets,
+        fields=fields,
+        scans_per_scene=scans_per_scene,
+        amount=amount,
+        population=population,
+        seed=seed,
+        slabs=slabs,
+        networks=networks,
+        legacy_networks=legacy_networks,
+        keep_networks=keep_networks,
+        flow=flow,
+        harness=harness,
+        fine_labels=fine_labels,
+        png_labels=png_labels,
+        fixation=fixation,
+        mirror=mirror,
+        eye_digits=eye_digits,
+        params=params,
     )
     _fill(job)
     if closing:
@@ -2955,6 +3279,8 @@ def _write_harness(out: Path, closed: _Closed) -> None:
                 label: _how_a_label_was_made(closed, held["preset"], policy)
                 for label, policy in held["labels"].items()
             },
+            # a folder is made to be copied by itself: it says what goes with it
+            "notice": terms(held["preset"]),
         }
         _put(out / "harness" / folder / "meta.json", _json(meta))
         wanted.add(out / "harness" / folder / "meta.json")
@@ -3926,6 +4252,17 @@ def _of_the_forms(closed: _Closed) -> list[str]:
                 f"(`presets.{name}.randomise` in `dataset.json`)."
             )
         lines += _wrapped(text, "- ", "  ")
+    of_randomiser = sorted(settings["params"].get("randomise", {}))
+    if of_randomiser:
+        lines += [
+            "",
+            *_wrapped(
+                "The settings of every scan were drawn by the randomiser, and the params "
+                f"of the run replaced {_joined(of_randomiser)} of its numbers: for these "
+                "values there is no evidence (`randomise` in `dataset.json` has every "
+                "number with which the scans were drawn)."
+            ),
+        ]
     lines += ["", "A preset of this data set does not claim", ""]
     for line, names in NOT_CLAIMED:
         holds_for = [name for name in settings["presets"] if name in names]
@@ -3937,8 +4274,22 @@ def _of_the_forms(closed: _Closed) -> list[str]:
     return lines
 
 
+def _subtracting(settings: Mapping[str, Any]) -> list[str]:
+    """The presets of a run whose display takes the offsets of rows or a local
+    background away from a picture, which the labels do not follow."""
+    found = []
+    for name, of_device in settings["presets"].items():
+        display = of_device["fields"]["display"]
+        if display["row_offset_removal"] > 0 or display["local_background"][0] > 0:
+            found.append(name)
+    return found
+
+
 def _of_the_labels(closed: _Closed) -> list[str]:
-    """The section of a README on the labels and on the policies behind them."""
+    """The section of a README on the labels and on the policies behind them: what a
+    label file holds, where the display of a preset takes away what the labels do not
+    follow, the policies of the run, and which of them draw a whole vessel through
+    what a scan took away."""
     settings = closed.settings
     names = {name: len(_labels_of(settings, name)) for name in settings["presets"]}
     counts = sorted(set(names.values()))
@@ -3977,6 +4328,22 @@ def _of_the_labels(closed: _Closed) -> list[str]:
         ),
         "",
     ]
+    subtracting = _subtracting(settings)
+    if subtracting:
+        one = len(subtracting) == 1
+        lines += [
+            *_wrapped(
+                f"The display of {_joined(subtracting)} takes something away from a "
+                "picture before it shows it: the offsets of its rows, a local "
+                "background, or both (`display.row_offset_removal` and "
+                "`display.local_background` of the preset in `dataset.json`). The "
+                "labels do not follow these two subtractions. In the pictures of "
+                + ("this preset" if one else "these presets")
+                + " `visible_<slab>` is therefore wider than what stands above the "
+                "noise of the exported picture."
+            ),
+            "",
+        ]
     if not used:
         lines += [
             *_wrapped(
@@ -4039,6 +4406,26 @@ def _of_the_labels(closed: _Closed) -> list[str]:
                     "  - ",
                     "    ",
                 )
+    through = [
+        policy
+        for policy in used
+        if settings["labels"]["policies"][policy]["whole"]
+        and settings["labels"]["policies"][policy]["draw"] != "expected"
+    ]
+    if through:
+        one = len(through) == 1
+        lines += [
+            "",
+            *_wrapped(
+                f"{_joined(through)} "
+                + ("keeps or drops" if one else "keep or drop")
+                + " a vessel as a whole. A vessel that is kept is drawn along its whole "
+                "course: the label runs through a dark line, through the band of a "
+                "blink and through a shadow that takes the vessel out of the picture "
+                "in places. The maps `dark_lines`, `blink` and `reflectance_log10` of "
+                "a label file say where those are, and are there to mask such places."
+            ),
+        ]
     lines.append("")
     return lines
 
@@ -4582,13 +4969,14 @@ def check_dictionary(out: Path) -> None:
     of ``TABLES`` in their order, as every row has, and the data set has to have its
     shared files, the harness folders that its scans fill among them, and no file of
     a data set besides. A :class:`~vivarium_eye_vessels.retina.dataset.DatasetError`
-    names what does not fit, and a directory that holds no data set.
+    names what does not fit, and a directory that holds no data set; what names no
+    directory is a ``ValueError``.
 
     Held against the dictionary are the files in the folders of a data set that end
     as its files do, and the files that the scans share. Anything else under the
     directory is something else's and is passed over.
     """
-    directory = Path(out)
+    directory = _directory(out)
     _check(directory, _closed(directory))
 
 
@@ -4615,9 +5003,10 @@ def finish_dataset(out: Path) -> None:
     set that does not fit its data dictionary. A data set that is refused is left
     without a README, and one that other code or another version began is left as it
     is. A file under the directory that is no file of a data set does not stop the
-    step: it is named in a note on the error stream.
+    step: it is named in a note on the error stream. What names no directory is a
+    ``ValueError``.
     """
-    directory = Path(out)
+    directory = _directory(out)
     # a directory that is no data set of this version of the package is left as it is
     _settings_of(directory)
     readme = directory / _README
@@ -4668,7 +5057,13 @@ def _params_of(path: Path | None) -> Any:
     "such as 0-99,205.",
 )
 @click.option(
-    "--presets", default=None, help=f"Presets, separated by commas: {', '.join(PRESETS)}."
+    "--presets",
+    default=None,
+    help="Presets, separated by commas: "
+    + ", ".join(f"{name}*" if terms(name) else name for name in PRESETS)
+    + ". A preset with a star carries a notice of its own, which goes with the pictures "
+    "and labels that it renders (presets.NOTICE): the command prints which of its "
+    "presets do, and the README of the data set holds the notice.",
 )
 @click.option(
     "--fields",
@@ -4846,27 +5241,39 @@ def main(
         job = _prepared(
             output_directory,
             eyes,
-            presets,
-            fields,
-            scans_per_scene,
-            amount,
-            population,
-            seed,
-            slabs,
-            networks,
-            legacy_networks,
-            keep_networks,
-            flow,
-            not no_harness,
-            fine_labels,
-            png_labels,
-            not no_fixation,
-            not no_mirror,
-            eye_digits,
-            _params_of(params_file),
+            presets=presets,
+            fields=fields,
+            scans_per_scene=scans_per_scene,
+            amount=amount,
+            population=population,
+            seed=seed,
+            slabs=slabs,
+            networks=networks,
+            legacy_networks=legacy_networks,
+            keep_networks=keep_networks,
+            flow=flow,
+            harness=not no_harness,
+            fine_labels=fine_labels,
+            png_labels=png_labels,
+            fixation=not no_fixation,
+            mirror=not no_mirror,
+            eye_digits=eye_digits,
+            params=_params_of(params_file),
         )
     except ValueError as error:
         raise click.UsageError(str(error)) from None
+    under_the_notice = [name for name in job.run.devices if terms(name)]
+    if under_the_notice:
+        one = len(under_the_notice) == 1
+        click.echo(
+            "Note: "
+            + ("the preset " if one else "the presets ")
+            + _joined(under_the_notice, mark="")
+            + (" carries a notice of its own" if one else " carry a notice of their own")
+            + ", which goes with the pictures and labels that "
+            + ("it renders" if one else "they render")
+            + " (presets.NOTICE). The README of the data set holds it."
+        )
     try:
         written = _fill(job)
         if not no_finish:

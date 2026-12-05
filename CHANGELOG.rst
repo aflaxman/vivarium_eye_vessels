@@ -70,9 +70,11 @@
      tracing among them. As the measures of a picture they are not told
      what kind of picture they read and open no file; their doors refuse
      what they cannot read, pixels of more than 80 um among it and
-     pixels so small that a filter would take memory without bound; and
-     they are diagnostics, of which no score is made and on which no
-     number of the instrument is fitted
+     pixels so small that a filter would take memory without bound, and
+     those of a drawing (``tracing_measures``, ``agreement``) what is no
+     drawing: a grey picture, a size of a pixel that is not above 0, two
+     drawings of two shapes; and they are diagnostics, of which no score
+     is made and on which no number of the instrument is fitted
    - **Presets and surfaces** (``octa/presets.py``,
      ``octa/presets_noncommercial.py``, ``octa/surfaces.py``). A device,
      its scan pattern and its export software are a frozen record of 32
@@ -94,15 +96,16 @@
      and tested, and none is to be switched alone. ``preset(name,
      **changes)`` gives a preset with fields replaced and refuses, by
      the name of the entry, what a preset cannot hold, a second name
-     among the changes too. ``digest(preset)`` is the SHA-256 of all
-     fields of a preset, by which what was made for its pictures knows
-     it again. ``looks_gain`` and ``plateau_gain`` give the unit V of a
-     picture (1.741 for ``angiovue_3mm``, 1.893 for ``angiovue_6mm_hd``,
-     1.479 for the other four) and ``overlap_b`` the overlap constant at
-     a sampling step. ``rests_on_all_scans(name)`` gives the numbers of
-     a preset that rest on all 39 scans of ROSE-1, its test folder among
-     them, and ``NOT_CLAIMED`` holds 16 lines of what a preset must not
-     be taken to claim, which whatever hands its pictures on prints. A
+     among the changes too, and what is no name by its kind.
+     ``digest(preset)`` is the SHA-256 of all fields of a preset, by
+     which what was made for its pictures knows it again. ``looks_gain``
+     and ``plateau_gain`` give the unit V of a picture (1.741 for
+     ``angiovue_3mm``, 1.893 for ``angiovue_6mm_hd``, 1.479 for the
+     other four) and ``overlap_b`` the overlap constant at a sampling
+     step. ``rests_on_all_scans(name)`` gives the numbers of a preset
+     that rest on all 39 scans of ROSE-1, its test folder among them,
+     and ``NOT_CLAIMED`` holds 16 lines of what a preset must not be
+     taken to claim, which whatever hands its pictures on prints. A
      preset may bring a number of the randomiser of its own
      (``RANDOMISER``, ``RANDOMISER_EVIDENCE``). ``Surfaces`` gives the
      depth of thirteen surfaces at any place, from the layer file of a
@@ -123,19 +126,31 @@
      ``presets.terms(name)`` gives them for a preset that carries them
      and None for the others. A data set in which one of the three
      rendered a scan holds the notice in its README and in
-     ``dataset.json``, with the presets and the scans of each. No number
+     ``dataset.json``, with the presets and the scans of each, and in
+     ``meta.json`` of the harness folders of such a preset; the help of
+     ``octa_dataset --presets`` marks the three with a star, and a run
+     with one of them prints a line that names them and says where the
+     notice stands. The package follows names: what is made of one of
+     the three under another name is its maker's own to mark. No number
      of any preset changed with the move: the six digests are those of
      before, which a test holds. Outside that module and its text file
      no source of the package names one of the two sets, but for two
-     lines of a list that hold no number, and no file of the repository
-     says the words of the notice a second time; tests read the sources
-     and the documents for both. The scans of a preset that carries no
-     notice draw nothing that was fitted on the two sets: the shape of
-     the motion number of the randomiser, which had been fitted on one
-     of them, is now 1.0 and assumed, and the three presets bring the
-     1.5 with which every scan was drawn before. So a scan that is drawn
-     for one of them is the scan that it was, and one that is drawn for
-     another preset has another motion than the same seed gave it before
+     lines of a list that hold no number, and among the tests the two
+     files of the tests of the notice alone, of which one holds the
+     numbers of the three presets a second time; and no file of the
+     repository says the words of the notice a second time. Tests read
+     the sources and the documents for both, a source as its letters and
+     digits alone and by the string constants of its syntax tree, so
+     that a name is found with an accent, with other hyphens and cut in
+     two by quotes or by the end of a line. A number of a set that
+     stands without its name is beyond such a search and is held by
+     review. The scans of a preset that carries no notice draw nothing
+     that was fitted on the two sets: the shape of the motion number of
+     the randomiser, which had been fitted on one of them, is now 1.0
+     and assumed, and the three presets bring the 1.5 with which every
+     scan was drawn before. So a scan that is drawn for one of them is
+     the scan that it was, and one that is drawn for another preset has
+     another motion than the same seed gave it before
    - **The raster** (``octa/raster.py``). ``occupancy`` draws the
      straight pieces of a network on a grid, with numpy alone: for every
      depth cell of 5 um the share of each pixel that lies over lumen,
@@ -158,19 +173,22 @@
      and a field that does not lie in its network with a border of 86 to
      161 um raises, where it would have given a picture of nothing
      without a word. A preset that cannot be laid out is refused by the
-     name of the one field that is wrong, and a speed below 0 has no
-     flow weight. A network that was made without a solve of its flow
-     says so in its description and is rendered with the full signal of
-     every vessel, which a note of the scene says. A scene keeps a copy
-     of the description of its network that cannot be written to at any
-     depth, so that the record of every shot says of the eye what the
-     network said; it keeps only the pixels on which something lies and
-     what was computed for the widths of two beams; and it carries for
-     every piece the numbers of its two nodes, by which the labels find
-     whole vessels. A role of the exchange format is read by what it is,
-     never by its number or its name. ``legacy_network`` reads test
-     networks of before the exchange format had a version and goes when
-     the capillary model writes networks
+     name of the one field that is wrong (``check_preset`` is that
+     refusal by itself), and a speed below 0 has no flow weight. A
+     network that was made without a solve of its flow says so in its
+     description and is rendered with the full signal of every vessel,
+     which a note of the scene says. A scene keeps a copy of the
+     description of its network that cannot be written to at any depth,
+     so that the record of every shot says of the eye what the network
+     said; it keeps only the pixels on which something lies and what was
+     computed for the widths of two beams; and it carries for every
+     piece the numbers of its two nodes, by which the labels find whole
+     vessels. A role of the exchange format is read by what it is, never
+     by its number or its name. ``legacy_network`` reads test networks
+     of before the exchange format had a version, refuses a network of
+     the format, which read as an old one would lose its roles and its
+     strands and with them every label of a policy, and goes when the
+     capillary model writes networks
    - **The settings of a scan** (``octa/randomise.py``). ``Acquisition``
      is a frozen record of fourteen settings; ``Acquisition()`` is the
      nominal scan and ``QUIET`` the scan that shows the noise-free
@@ -207,12 +225,15 @@
      shadows of floaters), which takes flow where it is low; dark lines
      and blinks; the mean of two volumes and a smoothing; the static
      noise of two depth zones that the slabs share, as the largest of K
-     values of a family, K growing with the thickness of the zone; the
-     composition of a slab as the largest of its flow, its tail and its
-     noise, with the removal of projections where a device has it;
-     bright lines, which lift tissue and vessel towards free flow; and
-     row offsets, local background, black and white, grey levels,
-     resizing and JPEG. The movement of the eye is a plan
+     values of a family, K growing with the thickness of the zone (a
+     zone that has no thickness at an A-scan, as the inner zone in a
+     pit, gives its noise there only to a slab whose rule holds the rule
+     of the zone, so the deep slab of a pit has the noise of the outer
+     zone alone); the composition of a slab as the largest of its flow,
+     its tail and its noise, with the removal of projections where a
+     device has it; bright lines, which lift tissue and vessel towards
+     free flow; and row offsets, local background, black and white, grey
+     levels, resizing and JPEG. The movement of the eye is a plan
      (``motion.plan``, ``strips``): events that displace a few B-scans,
      with a bright line, a dark line or none, small raises of single
      B-scans, blinks, and strips of the merged picture of a device with
@@ -227,14 +248,19 @@
      with a sigma of more than 256 pixels, a speckle that is correlated
      over more than 500 um of depth, more than 1,000 floaters, and a
      scan with more events, strips or blinks than it has lines are
-     refused by name. A seed fixes every array, each random part from a
-     generator of its own, so that a setting that switches one part off
-     leaves the others as they were, and one slab asked for alone is the
-     slab that it is with the others. On another export grid the maps
-     before the display and of the noise-free signal are resized as the
-     picture is and cut back to their range. The scans that the chain
-     took before it had forms are the scans that it makes of the same
-     settings now, which stored digests hold
+     refused by name. ``check_scan(preset, seed, acquisition, slabs)``
+     is the door of ``acquire`` without a scene: it refuses what the
+     chain would refuse of a preset and of the settings of a scan, in
+     milliseconds and without a picture, so that whoever makes many
+     scans can ask it of each before the first is taken. A seed fixes
+     every array, each random part from a generator of its own, so that
+     a setting that switches one part off leaves the others as they
+     were, and one slab asked for alone is the slab that it is with the
+     others. On another export grid the maps before the display and of
+     the noise-free signal are resized as the picture is and cut back to
+     their range. The scans that the chain took before it had forms are
+     the scans that it makes of the same settings now, which stored
+     digests hold
    - **The labels of a shot** (``octa/labels.py``). ``labels(scene,
      shot, slabs, fine, policies)`` returns arrays on the grid of the
      exported picture, each drawn from the network and the record of the
@@ -251,26 +277,36 @@
      ``visible_<slab>`` **is the most that a scan can show**: the
      vessels whose expected ridge stands above the level that hides a
      vessel in this scan (the level that its static noise stays below in
-     97.5 of 100 scans, and what the removal of projections leaves of a
-     tail), each as wide as its expected cross-section is at half
-     height. It is never what a grader draws, who marks less. The labels
-     that imitate a grader are the policies: a ``Policy`` is a frozen
-     record of words and numbers that says which vessels the graders of
-     one public label set mark and how they draw them, the code that
-     draws reads the record and no function names a policy. ``POLICIES``
-     holds five (``policy_all``, ``policy_large``, ``policy_thick``,
-     ``policy_thin``, ``policy_deep``), all tagged as start values, with
-     ``POLICY_EVIDENCE``; ``CALIBRATIONS``, the calibrations of the
-     large-vessel label that were run for pictures of this chain, is
-     empty. Known limits: the bounds of a slab do not follow a displaced
-     B-scan, in the labels as in the acquisition; lines, strokes and
-     calibres are drawn as the first of two volumes read, and
-     ``doubling_um`` says where the second read another place; the
-     thinning can take the last pixel of a line that ends at a break; a
-     policy that keeps or drops whole vessels draws a vessel through a
-     dark line, the band of a blink or a shadow; and the labels do not
-     follow the bright lines of a scan or what the software of a device
-     takes away after the composition
+     97.5 of 100 scans, not below one grey level above black over the
+     display gain nor below 0.001 V, and what the removal of projections
+     leaves of a tail), each as wide as its expected cross-section is at
+     half height. It is never what a grader draws, who marks less. The
+     labels that imitate a grader are the policies: a ``Policy`` is a
+     frozen record of words and numbers that says which vessels the
+     graders of one public label set mark and how they draw them, the
+     code that draws reads the record and no function names a policy.
+     ``POLICIES`` holds five (``policy_all``, ``policy_large``,
+     ``policy_thick``, ``policy_thin``, ``policy_deep``), all tagged as
+     start values, with ``POLICY_EVIDENCE``; ``CALIBRATIONS``, the
+     calibrations of the large-vessel label that were run for pictures
+     of this chain, is empty. Known limits: the bounds of a slab do not
+     follow a displaced B-scan, in the labels as in the acquisition;
+     lines, strokes and calibres are drawn as the first of two volumes
+     read, and ``doubling_um`` says where the second read another place;
+     the thinning can take the last pixel of a line that ends at a
+     break; a policy that keeps or drops whole vessels draws a vessel
+     through a dark line, the band of a blink or a shadow; the labels do
+     not follow the bright lines of a scan or what the software of a
+     device takes away after the composition; and five limits more,
+     which ``docs/model.md``, section 12.7, states with their sizes: the
+     ridge that the labels expect of a capillary is one number wherever
+     it lies between the A-scans (0.93 to 1.19 of the ridge of the
+     picture on ``angiovue_3mm``), a tail by the calibre is weighed
+     after the smoothing where the chain weighs it before, the removal
+     is an event of one scan (a deep label on about 0.4 % of the pixels
+     of a deep picture that most scans do not show), under deep shadows
+     of floaters part of ``visible`` is left, and the expected footprint
+     is wider than a picture that is cut at the same level
    - **A command writes scans with their labels as a data set**
      (``octa_dataset``, ``octa/dataset.py``). ``octa_dataset OUT --eyes
      0-99 --presets angiovue_3mm,plex_3mm --fields fovea --networks
@@ -295,13 +331,31 @@
      refused and left without its README. The README says what the
      pictures are not, in the sentences of ``KNOWN_MISSES`` and of
      ``NOT_CLAIMED`` among others, which numbers behind the pictures
-     have seen the test part of a label set, and what each label rule
-     rests on. **The command stops without the networks that it is to
-     render** (``--networks``): the package has no generator of
-     capillary beds, and what a run does with one has run with stand-ins
-     only. What is wrong with an argument is a usage error before
-     anything is read or written, a preset with more than 1,024 A-scans
-     a side or a picture of more than 4,096 pixels among it
+     have seen the test part of a label set, what each label rule rests
+     on, which numbers of a preset and of the randomiser the params of
+     the run replaced, the terms of every real set behind a number, and
+     two things that follow from the run: that ``visible_<slab>`` is
+     wider than what stands above the noise of a picture whose display
+     subtracts, and that a label of whole vessels runs through dark
+     lines, blinks and shadows, with the maps that mask them. **The
+     command stops without the networks that it is to render**
+     (``--networks``): the package has no generator of capillary beds,
+     and what a run does with one has run with stand-ins only. What is
+     wrong with an argument is a usage error before a table of a network
+     is read or a file written, and so is what a run cannot be made
+     with: a preset with more than 512 A-scans a side or a picture of
+     more than 1,024 pixels, which is what keeps the scene, the scans
+     and the labels of a field of 6 mm within 2 GB (1.7 to 1.9 GB at the
+     bound, 2.1 GB with 640 A-scans); a preset or a drawn scan that the
+     chain would refuse, asked of ``acquire.check_scan`` for every scan
+     of the run; and networks that do not hold the scenes of the run, as
+     far as the names of their files and their descriptions say (none or
+     more than one for an eye and a field, the other kind than
+     ``--legacy-networks`` says, a flow that is solved or not against
+     ``--flow``). The directory is then as it was and takes the
+     corrected command. A scene or a scan that runs out of memory all
+     the same ends the command with one sentence that names the preset
+     and its pattern
    - **A first check, a bench, and what was measured on the chain.** On
      a synthetic network of a capillary mesh and three wide vessels, as
      ``angiovue_3mm`` scans it with speckle and nothing else, the mean
@@ -338,7 +392,8 @@
    - **Real pictures.** The numbers of the presets, of the randomiser
      and of the label rules that were fitted on, or read from, real
      exports and public labels carry the citation of their data set in
-     their evidence. Those measured on all 39 scans of ROSE-1 (Ma et al.
+     their evidence, and a test holds that every entry that names a real
+     set cites it. Those measured on all 39 scans of ROSE-1 (Ma et al.
      2021, doi:10.5281/zenodo.12775880), nine of which are its test
      folder, are marked as start values until they are measured again on
      its training folder, and so are four numbers of the label rules
@@ -353,8 +408,7 @@
      array of numbers. The forms of a preset are named after what a raw
      volume of one research system shows of the law of a look; no number
      of a preset is a number of that volume. The registry entry of its
-     record names the MIT License (DataCite, read on 5 December 2026),
-     where the package had said that its record states none
+     record names the MIT License (DataCite, read on 5 December 2026)
    - **Documents.** ``docs/model.md``, section 12, describes the
      instrument as far as it is built, what it assumes and what a scan
      and its labels cost; ``docs/validation.md``, section 7, the
@@ -368,24 +422,31 @@
      its module and that the command is declared and starts, and fails
      for a file of the package that is no Python module and lies outside
      the data directories that it checks
-   - **Tests.** 3012 tests, about 23 minutes on four cores that other
-     jobs shared, at a load of 1.5 to 3.7; 1738 of them are of the
-     instrument and its measures and take 14 of those minutes. They run
+   - **Tests.** 3064 tests, about 29 minutes on four cores that other
+     jobs shared, at a load of 3.2 to 4.6; 1790 of them are of the
+     instrument and its measures and take 18 of those minutes. They run
      with numpy set to raise, as Vivarium sets it for a whole process.
      Eighteen read test networks from the cache directory and are
-     skipped without them, and six run a scene, its scans or its labels
-     in a process of their own to hold time and memory. What several
-     test files share is in ``tests/octa_helpers.py``, which is no test
-     file, so that no test file imports another. The numbers of the
-     bench stand a second time in the tests, as those of the presets, of
-     the randomiser and of the policies do, and tests hold the 125 names
-     that the eleven modules give to others, type hints on every
-     function of the instrument, that no call under ``src/`` leaves the
-     law of a look to a default, and that no test file of the instrument
-     loads another. ``hemo.relative_viscosity`` gives its number for a
-     lumen of many millimetres also where numpy is set to raise: an
-     ``exp`` of the law is too small for a number there, which it now
-     takes for 0 as the law does, and no value changes
+     skipped without them, and seven run a scene, its scans or its
+     labels in a process of their own to hold time and memory, the
+     largest pattern that a data set takes among them. What several test
+     files share is in ``tests/octa_helpers.py`` and
+     ``tests/octa_presets_noncommercial.py``, which are no test files,
+     so that no test file imports another. In one process a run of all
+     tests reaches 2.0 to 2.1 GB where the real data are cached, in the
+     label tests of ``tests/test_vnv_anatomy.py``; as two processes the
+     tests of the instrument reach 1.4 GB and all others 1.8 GB. The
+     numbers of the bench stand a second time in the tests, as those of
+     the presets, of the randomiser and of the policies do, and tests
+     hold the 128 names that the eleven modules give to others, type
+     hints on every function of the instrument, that no call under
+     ``src/`` leaves the law of a look to a default, and that no test
+     file of the instrument loads another; these rules of the sources
+     are run once more with a copy of the package outside the checkout,
+     as an installed package lies. ``hemo.relative_viscosity`` gives its
+     number for a lumen of many millimetres also where numpy is set to
+     raise: an ``exp`` of the law is too small for a number there, which
+     it now takes for 0 as the law does, and no value changes
 
  - A command writes eyes as a dataset for testing image-analysis
    algorithms: ``vessel_dataset``

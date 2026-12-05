@@ -704,18 +704,23 @@ def plateau_gain(preset: Preset, speckle: float = 1.0) -> float:
     what ``looks_max`` leaves, cell after cell, until nothing is left. The speckle of
     the cells is that of the chain, on the normal numbers of the stream "plateau". The
     value is kept for the numbers that it was made of. A preset without a limit on the
-    looks has no unit: the result is infinite. A correlation over more than 500 um,
-    which no acquisition takes, raises ``ValueError``.
+    looks has no unit: the result is infinite. A correlation over a depth below 0, and
+    one over more than 500 um where the unit is computed with it, which no acquisition
+    takes either, raise ``ValueError``; so do a speckle and a number of looks below 0
+    (:func:`looks_gain`).
     """
+    out_of_range = ValueError(
+        f"Field 'speckle_depth_um' of the preset {preset.name!r} is "
+        f"{preset.speckle_depth_um!r}; the unit V of a picture takes 0 to "
+        f"{_MOST_SPECKLE_DEPTH_UM:g} um."
+    )
+    if preset.speckle_depth_um < 0:
+        raise out_of_range
     cv = preset.speckle_cv * speckle
     unit = looks_gain(cv, preset.looks_max, preset.look_law, preset.speckle_pairs)
     if preset.speckle_depth_um > 0 and cv > 0 and 0 < preset.looks_max < math.inf:
         if preset.speckle_depth_um > _MOST_SPECKLE_DEPTH_UM:
-            raise ValueError(
-                f"Field 'speckle_depth_um' of the preset {preset.name!r} is "
-                f"{preset.speckle_depth_um!r}; the unit V of a picture takes 0 to "
-                f"{_MOST_SPECKLE_DEPTH_UM:g} um."
-            )
+            raise out_of_range
         unit = _plateau_of_reference_lumen(
             float(cv),
             preset.look_law,
@@ -766,6 +771,17 @@ def _plateau_of_reference_lumen(
     return float(largest.mean())
 
 
+def _no_such_preset(name: Any) -> str:
+    """What is said of a name that ``PRESETS`` does not have, and of what is no name: a
+    value of another kind is named by its kind, not written out."""
+    if not isinstance(name, str):
+        return (
+            "A preset is named by a text, one of the names of presets.PRESETS; got a "
+            f"value of the type {type(name).__name__}. presets.PRESETS has: {list(PRESETS)}."
+        )
+    return f"Unknown preset {name!r}. presets.PRESETS has: {list(PRESETS)}."
+
+
 def preset(name: str | None = None, /, **changes: Any) -> Preset:
     """The preset ``name`` of ``PRESETS`` with the given fields replaced.
 
@@ -793,7 +809,7 @@ def preset(name: str | None = None, /, **changes: Any) -> Preset:
             )
         name = changes.pop("name")
     if not isinstance(name, str) or name not in PRESETS:
-        raise ValueError(f"Unknown preset {name!r}. presets.PRESETS has: {list(PRESETS)}.")
+        raise ValueError(_no_such_preset(name))
     unknown = sorted(set(changes) - set(_kinds(Preset)))
     if unknown:
         raise ValueError(
@@ -833,7 +849,7 @@ def rests_on_all_scans(name: str) -> tuple[str, ...]:
     ``ValueError`` is raised for a name that ``PRESETS`` does not have.
     """
     if not isinstance(name, str) or name not in EVIDENCE:
-        raise ValueError(f"Unknown preset {name!r}. presets.PRESETS has: {list(PRESETS)}.")
+        raise ValueError(_no_such_preset(name))
     return tuple(place for place, entry in EVIDENCE[name].items() if _ALL_SCANS in entry)
 
 
@@ -841,12 +857,14 @@ def terms(name: str) -> str | None:
     """The notice that the preset ``name`` carries: ``NOTICE`` for a preset of
     ``NONCOMMERCIAL``, None for a preset that carries none.
 
-    A preset that was made of one of ``PRESETS`` has the name of that preset, and with
-    the name its notice. ``ValueError`` is raised for a name that ``PRESETS`` does not
-    have.
+    The package follows names. A preset that was made of one of ``PRESETS`` and has
+    its name carries what that name carries; what is made of one of ``NONCOMMERCIAL``
+    under another name (``dataclasses.replace(made, name=...)``) is no preset that the
+    package knows, and is its maker's own to mark. ``ValueError`` is raised for a name
+    that ``PRESETS`` does not have, and for what is no name.
     """
     if not isinstance(name, str) or name not in PRESETS:
-        raise ValueError(f"Unknown preset {name!r}. presets.PRESETS has: {list(PRESETS)}.")
+        raise ValueError(_no_such_preset(name))
     return NOTICE if name in NONCOMMERCIAL else None
 
 
@@ -1229,7 +1247,7 @@ _CUT = _by_device(
     "and the deep one begins, 9 um above the border of inner plexiform and inner "
     "nuclear layer; the deep slab ends 9 um below the border of outer plexiform and "
     "outer nuclear layer.",
-    "P: the rule of the Zeiss software, as the record of AROMA gives it: the deep slab "
+    f"P: the rule of the Zeiss software, as the record of {_AROMA} gives it: the deep slab "
     "ends 110 um above the surface fitted to the pigment epithelium (ZEISS_OPL), and "
     "the superficial slab ends, and the deep one begins, at 0.7 of that depth "
     "(ZEISS_IPL).",
@@ -1252,7 +1270,8 @@ _row(
         "A: off: the only real pictures of this pattern and slab, the deep pictures of "
         f"{_EDMOND}, were exported without removal of projections. preset() with the "
         "rule replaced gives the other.",
-        "P: on: the record of AROMA gives its deep picture with the projections removed.",
+        f"P: on: the record of {_AROMA} gives its deep picture with the projections "
+        "removed.",
     ),
 )
 _GAIN_DATA = (
@@ -1287,11 +1306,11 @@ _row(
         "superficial picture, more at higher grey levels, which one gain cannot "
         f"be.{_GAIN_FIT}",
         "A: start value: 1, as the gains of its two slabs. No real picture of this slab "
-        "was measured; AROMA exports the whole retina instead.",
+        f"was measured; {_AROMA} exports the whole retina instead.",
     ),
 )
 _WHOLE_RETINA = (
-    "P: the slab of the whole retina as AROMA exports it, from the inner surface to "
+    f"P: the slab of the whole retina as {_AROMA} exports it, from the inner surface to "
     "the surface fitted to the pigment epithelium. Not rendered yet."
 )
 _row("slabs.retina.top", (_NO_SLAB, _ILM, _ILM), _WHOLE_RETINA)

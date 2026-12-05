@@ -345,10 +345,12 @@ EVIDENCE: dict[str, str] = {
         "does not fix one. The line detector of the measures finds no bright line in the "
         f"144 scans of 6 mm of {_AROMA}, in any of their three slabs; their breaks along "
         "rows, 0.54 a picture with a variance of 0.80 in the 95 superficial pictures "
-        "graded Good, are those of a shape of 1.1. In the 80 superficial pictures of "
-        f"{_EDMOND} it finds 0.475 bright lines a picture, along rows and along columns "
-        "together, with a variance of 1.01: a shape of 0.42, and of 0.2 to 1.6 when the "
-        "pictures are drawn again from among themselves."
+        "graded Good, are those of a shape of 1.1, and over all 144 superficial "
+        "pictures, 0.71 a picture with a variance of 1.62, those of a shape of 0.55. In "
+        f"the 80 superficial pictures of {_EDMOND} it finds 0.475 bright lines a "
+        "picture, along rows and along columns together, with a variance of 1.01: a "
+        "shape of 0.42, and of 0.2 to 1.6 when the pictures are drawn again from among "
+        "themselves. The 1 lies between the three, and none of them is taken for it."
     ),
     "tails_sd": (
         f"F: Data: {_EDMOND}, 80 pairs of a superficial and a deep picture without "

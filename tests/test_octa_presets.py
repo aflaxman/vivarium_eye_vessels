@@ -1,13 +1,16 @@
 """The presets of the OCTA instrument: six devices as numbers, each number with the place
 it comes from.
 
-The numbers of the six presets are written down here a second time, as the table
-``SPECIFIED``: one row per number, one column per preset, in the order in which the
-instrument uses them (pattern, lumen and flow, beam and law, speckle and looks, tails,
-slabs, noise, motion, display). A change of a preset is then a change of two places, and
-a slip in one of them fails a test. Numbers that follow from those of a preset and that
-the description of the instrument quotes (pitches, borders, the flow response, the
-plateau gain) are computed from the presets and held against the quoted values.
+The numbers of the six presets are written down a second time, one row per number and
+one column per preset, in the order in which the instrument uses them (pattern, lumen
+and flow, beam and law, speckle and looks, tails, slabs, noise, motion, display): those
+of three presets here, as the table ``SPECIFIED``, and those of the three presets that
+carry a notice of their own in a table beside the tests of that notice
+(``octa_presets_noncommercial``), with the same rows. A change of a preset is then a
+change of two places, and a slip in one of them fails a test. Numbers that follow from
+those of a preset and that the description of the instrument quotes (pitches, borders,
+the flow response, the plateau gain) are computed from the presets and held against the
+quoted values.
 
 No preset is fitted. The tests hold the start values, and that the evidence of every
 number says what kind of number it is, on which pictures or in which experiment it was
@@ -36,8 +39,14 @@ from pathlib import Path
 from typing import Any, Dict, List, Set
 
 import numpy as np
+import octa_presets_noncommercial as under_notice
 import pytest
 from octa_helpers import SOURCE
+from octa_presets_noncommercial import (
+    RECORD_OF_THE_TRITON_SET,
+    SET_OF_THE_TRITONS,
+    TERMS_OF_THE_TRITON_SET,
+)
 from scipy.optimize import brentq
 from scipy.special import gamma, ndtri
 
@@ -96,93 +105,95 @@ SURFACE_NAMES = (
 )
 ROSE_DOI = "doi:10.5281/zenodo.12775880"
 
-# The numbers of the presets, in the columns angiovue_3mm, angiovue_6mm_hd, triton_3mm,
-# triton_6mm, plex_3mm, plex_6mm. A pair is written a,b and the bound of a slab as a
-# surface with its offset in um. "-" stands where a preset has no such number: a slab
-# that it does not have, or a number that it does not read.
+# The numbers of three of the presets, in the columns angiovue_6mm_hd, plex_3mm and
+# plex_6mm; those of the three others stand beside the tests of their notice. A pair is
+# written a,b and the bound of a slab as a surface with its offset in um. "-" stands
+# where a preset has no such number: a slab that it does not have, or a number that it
+# does not read.
+COLUMNS = ("angiovue_6mm_hd", "plex_3mm", "plex_6mm")
 SPECIFIED = """
-field_mm                    3          6          3          6          3          6
-a_scans                     304        400        320        320        300        500
-b_scans                     304        400        320        320        300        500
-export_pixels               304        400        320        320        300        500
-volumes                     2          2          1          1          1          1
-repeats                     2          2          4          4          4          2
-interscan_ms                5.0        5.0        3.7        3.7        3.5        3.5
-scatter_inset_um            0          0          0          0          0          0
-flow_alpha_per_ms           2.0        2.0        2.0        2.0        2.0        2.0
-flow_v_ref                  1.3        1.3        1.3        1.3        1.3        1.3
-flow_coupling               0          0          0          0          1          1
-beam_fwhm_um                8.6        8.6        8.6        8.6        8.6        8.6
-scan_duty                   0.85       0.85       0.85       0.85       0.85       0.85
-overlap_b                   0.32       0.41       0.50       0.52       0.55       0.33
-speckle_cv                  0.45       0.45       0.30       0.30       0.30       0.30
-speckle_corr                0.15       0.15       0.15       0.15       0.5        0.1
-speckle_depth_um            0          0          0          0          0          0
-look_law                    lognormal  lognormal  lognormal  lognormal  lognormal  lognormal
-speckle_pairs               1          1          3          3          3          1
-looks_max                   8          12         8          8          8          8
-looks_rule                  plus_one   plus_one   plus_one   plus_one   plus_one   plus_one
-tail_weight                 0.61       0.61       0.61       0.61       0.61       0.61
-tail_by_calibre_um          0          0          0          0          0          0
-removal_residue             0.55       0.55       0.48       0.48       0.26       0.26
-smooth_px                   0.5        0.5        0.55       0.55       0.58       0.42
-slabs.superficial.top       ILM        ILM        ILM        ILM        ILM        ILM
-slabs.superficial.bottom    IPL_INL-9  IPL_INL-9  IPL_INL-9  IPL_INL-9  ZEISS_IPL  ZEISS_IPL
-slabs.superficial.removal   no         no         no         no         no         no
-slabs.superficial.gain      1.0        1.0        1.0        1.0        1.0        1.0
-slabs.deep.top              IPL_INL-9  IPL_INL-9  IPL_INL-9  IPL_INL-9  ZEISS_IPL  ZEISS_IPL
-slabs.deep.bottom           OPL_ONL+9  OPL_ONL+9  OPL_ONL+9  OPL_ONL+9  ZEISS_OPL  ZEISS_OPL
-slabs.deep.removal          yes        no         yes        yes        yes        yes
-slabs.deep.gain             1.25       1.25       1.25       1.25       1.0        1.0
-slabs.all.top               ILM        ILM        ILM        ILM        ILM        ILM
-slabs.all.bottom            OPL_ONL+9  OPL_ONL+9  OPL_ONL+9  OPL_ONL+9  ZEISS_OPL  ZEISS_OPL
-slabs.all.removal           no         no         no         no         no         no
-slabs.all.gain              1.05       1.05       1.05       1.05       1.0        1.0
-slabs.retina.top            -          -          -          -          ILM        ILM
-slabs.retina.bottom         -          -          -          -          RPE        RPE
-slabs.retina.removal        -          -          -          -          no         no
-slabs.retina.gain           -          -          -          -          1.0        1.0
-noise.0.top                 ILM        ILM        ILM        ILM        ILM        ILM
-noise.0.bottom              IPL_INL-9  IPL_INL-9  IPL_INL-9  IPL_INL-9  ZEISS_IPL  ZEISS_IPL
-noise.0.family              laplace    laplace    laplace    laplace    normal     normal
-noise.0.scale               0.0381     0.0422     0.062      0.0602     0.0549     0.124
-noise.0.offset              0          0          0          0          0.1333     0.2878
-noise.0.cells_min           1.91       1.19       0.68       1.14       1          1
-noise.0.cells_per_um        0.046      0.053      0.058      0.054      0          0
-noise.0.corr_fast_px        0.6        0.75       0.55       0.55       0.85       0.4
-noise.0.corr_slow_px        0.6        0.75       0.55       0.55       0.6        0.3
-noise.0.scale_per_um        0          0          0          0          0          0
-noise.1.top                 IPL_INL-9  IPL_INL-9  IPL_INL-9  IPL_INL-9  ZEISS_IPL  ZEISS_IPL
-noise.1.bottom              OPL_ONL+9  OPL_ONL+9  OPL_ONL+9  OPL_ONL+9  ZEISS_OPL  ZEISS_OPL
-noise.1.family              laplace    laplace    laplace    laplace    normal     normal
-noise.1.scale               0.0586     0.0571     0.0366     0.0376     0.0413     0.0902
-noise.1.offset              0          0          0          0          0.0776     0.2016
-noise.1.cells_min           5.94       4.32       14         14         1          1
-noise.1.cells_per_um        0.036      0.038      0          0          0          0
-noise.1.corr_fast_px        0.55       0.7        0.55       0.55       0.7        0.4
-noise.1.corr_slow_px        0.55       0.7        0.55       0.55       0.5        0.3
-noise.1.scale_per_um        0          0          0          0          0          0
-motion.event_rate           0.35       0.45       1.0        1.4        0.95       0.9
-motion.strip_rate           0.18,0.22  0.11,0.20  0,0        0,0        0,0        0,0
-motion.bright_share         0.3        0.5        0.7        0.8        0          0
-motion.dark_share           0          0.05       0.15       0.25       0          0
-motion.bright_strength      0.3,0.9    0.3,0.9    0.15,1.0   0.15,0.85  -          -
-motion.dark_gain            0.6,0.9    0.6,0.9    0.6,0.9    0.6,0.9    -          -
-motion.offset_um            30         30         12         12         30         30
-motion.hold_lines           2,11       2,11       2,11       2,11       2,11       2,11
-motion.raise_share          0          0          0.3        0.8        0          0
-motion.raise_mean           0          0          0.02       0.02       0          0
-motion.blink_lines          3,12       3,12       3,12       3,12       3,12       3,12
-display.black               0          0          0          0          0          0.045
-display.white               1.30       1.36       -          -          1.08       1.55
-display.white_percentile    none       none       99         99         none       none
-display.white_grey          -          -          240        240        -          -
-display.gamma               1          1          1          1          1          1
-display.levels              84         84         256        256        256        256
-display.jpeg_quality        none       none       75         75         none       none
-display.local_background    0,0        0,0        0,0        0,0        0.35,60    0,0
-display.row_offset_removal  0          0          0          0          0.65       0.9
-display_gain_sd             0.034      0.034      0          0          0.063      0.063
+field_mm                    6          3          6
+a_scans                     400        300        500
+b_scans                     400        300        500
+export_pixels               400        300        500
+volumes                     2          1          1
+repeats                     2          4          2
+interscan_ms                5.0        3.5        3.5
+scatter_inset_um            0          0          0
+flow_alpha_per_ms           2.0        2.0        2.0
+flow_v_ref                  1.3        1.3        1.3
+flow_coupling               0          1          1
+beam_fwhm_um                8.6        8.6        8.6
+scan_duty                   0.85       0.85       0.85
+overlap_b                   0.41       0.55       0.33
+speckle_cv                  0.45       0.30       0.30
+speckle_corr                0.15       0.5        0.1
+speckle_depth_um            0          0          0
+look_law                    lognormal  lognormal  lognormal
+speckle_pairs               1          3          1
+looks_max                   12         8          8
+looks_rule                  plus_one   plus_one   plus_one
+tail_weight                 0.61       0.61       0.61
+tail_by_calibre_um          0          0          0
+removal_residue             0.55       0.26       0.26
+smooth_px                   0.5        0.58       0.42
+slabs.superficial.top       ILM        ILM        ILM
+slabs.superficial.bottom    IPL_INL-9  ZEISS_IPL  ZEISS_IPL
+slabs.superficial.removal   no         no         no
+slabs.superficial.gain      1.0        1.0        1.0
+slabs.deep.top              IPL_INL-9  ZEISS_IPL  ZEISS_IPL
+slabs.deep.bottom           OPL_ONL+9  ZEISS_OPL  ZEISS_OPL
+slabs.deep.removal          no         yes        yes
+slabs.deep.gain             1.25       1.0        1.0
+slabs.all.top               ILM        ILM        ILM
+slabs.all.bottom            OPL_ONL+9  ZEISS_OPL  ZEISS_OPL
+slabs.all.removal           no         no         no
+slabs.all.gain              1.05       1.0        1.0
+slabs.retina.top            -          ILM        ILM
+slabs.retina.bottom         -          RPE        RPE
+slabs.retina.removal        -          no         no
+slabs.retina.gain           -          1.0        1.0
+noise.0.top                 ILM        ILM        ILM
+noise.0.bottom              IPL_INL-9  ZEISS_IPL  ZEISS_IPL
+noise.0.family              laplace    normal     normal
+noise.0.scale               0.0422     0.0549     0.124
+noise.0.offset              0          0.1333     0.2878
+noise.0.cells_min           1.19       1          1
+noise.0.cells_per_um        0.053      0          0
+noise.0.corr_fast_px        0.75       0.85       0.4
+noise.0.corr_slow_px        0.75       0.6        0.3
+noise.0.scale_per_um        0          0          0
+noise.1.top                 IPL_INL-9  ZEISS_IPL  ZEISS_IPL
+noise.1.bottom              OPL_ONL+9  ZEISS_OPL  ZEISS_OPL
+noise.1.family              laplace    normal     normal
+noise.1.scale               0.0571     0.0413     0.0902
+noise.1.offset              0          0.0776     0.2016
+noise.1.cells_min           4.32       1          1
+noise.1.cells_per_um        0.038      0          0
+noise.1.corr_fast_px        0.7        0.7        0.4
+noise.1.corr_slow_px        0.7        0.5        0.3
+noise.1.scale_per_um        0          0          0
+motion.event_rate           0.45       0.95       0.9
+motion.strip_rate           0.11,0.20  0,0        0,0
+motion.bright_share         0.5        0          0
+motion.dark_share           0.05       0          0
+motion.bright_strength      0.3,0.9    -          -
+motion.dark_gain            0.6,0.9    -          -
+motion.offset_um            30         30         30
+motion.hold_lines           2,11       2,11       2,11
+motion.raise_share          0          0          0
+motion.raise_mean           0          0          0
+motion.blink_lines          3,12       3,12       3,12
+display.black               0          0          0.045
+display.white               1.36       1.08       1.55
+display.white_percentile    none       none       none
+display.white_grey          -          -          -
+display.gamma               1          1          1
+display.levels              84         256        256
+display.jpeg_quality        none       none       none
+display.local_background    0,0        0.35,60    0,0
+display.row_offset_removal  0          0.65       0.9
+display_gain_sd             0.034      0.063      0.063
 """
 NOT_GIVEN = object()
 # The overlap constant of three presets is a function of their pitch, which the table
@@ -265,15 +276,20 @@ def cell(text: str) -> Any:
 
 
 def specified() -> Dict[str, Dict[str, Any]]:
-    """The table by preset: every place of a preset with what the table says of it."""
+    """The two tables by preset: every place of a preset with what its table says of
+    it. The two have the same rows in the same order."""
     table: Dict[str, Dict[str, Any]] = {
         name: {"name": name, "device": DEVICES[name]} for name in NAMES
     }
-    for line in SPECIFIED.strip().splitlines():
-        place, *cells = line.split()
-        assert len(cells) == len(NAMES), line
-        for name, text in zip(NAMES, cells):
-            table[name][place] = cell(text)
+    tables = ((COLUMNS, SPECIFIED), (under_notice.NAMES, under_notice.SPECIFIED))
+    assert sorted(name for columns, _ in tables for name in columns) == sorted(NAMES)
+    for columns, rows in tables:
+        for line in rows.strip().splitlines():
+            place, *cells = line.split()
+            assert len(cells) == len(columns), line
+            for name, text in zip(columns, cells):
+                table[name][place] = cell(text)
+    assert len({tuple(of_preset) for of_preset in table.values()}) == 1
     return table
 
 
@@ -633,12 +649,21 @@ def test_an_a_scan_may_see_every_look() -> None:
     "name", ["angiovue", "ANGIOVUE_3MM", "angiovue_6mm", "", None, 0, PRESETS["plex_3mm"]]
 )
 def test_preset_refuses_a_name_that_is_no_preset(name: Any) -> None:
-    with pytest.raises(ValueError, match="Unknown preset") as refusal:
+    """A text that is no name is quoted; what is no text is named by its kind and not
+    written out, so that a record given in the place of its name is answered in one
+    sentence and not with the 1,700 characters of the record."""
+    with pytest.raises(ValueError) as refusal:
         preset(name)
 
-    assert repr(name) in str(refusal.value)
-    for known in NAMES:
-        assert known in str(refusal.value)
+    said = str(refusal.value)
+    if isinstance(name, str):
+        assert said.startswith(f"Unknown preset {name!r}.")
+    else:
+        assert said.startswith("A preset is named by a text, one of the names of")
+        assert f"got a value of the type {type(name).__name__}." in said
+        assert "Unknown preset" not in said and "Preset(" not in said
+    assert said.endswith(f"presets.PRESETS has: {list(NAMES)}.")
+    assert len(said) < 260
 
 
 def test_preset_refuses_a_field_that_a_preset_does_not_have() -> None:
@@ -950,7 +975,7 @@ def test_a_fitted_number_and_a_start_value_name_their_data_and_their_statistic(
         assert "Statistic: " in entry, (place, entry)
         if "Data: " in entry:
             data = entry.split("Data: ")[1].split("Statistic: ")[0]
-            assert re.search("ROSE-1|Edmond|OCTAGON|AROMA", data), (place, data)
+            assert re.search(f"ROSE-1|Edmond|AROMA|{SET_OF_THE_TRITONS}", data), (place, data)
         # the statistic is said, not only announced
         assert len(entry.split("Statistic: ")[1]) > 20, (place, entry)
 
@@ -985,8 +1010,11 @@ def test_the_numbers_that_rest_on_all_scans_of_rose_are_known() -> None:
         assert rests_on_all_scans(name) == tuple(by_the_words), name
     assert [len(places) for places in on_all_scans.values()] == [23, 4, 1, 1, 0, 0]
     for no_preset in ("angiovue", "optovue_rtvue_xr", "", None, PRESETS["plex_3mm"]):
-        with pytest.raises(ValueError, match="Unknown preset") as refusal:
+        with pytest.raises(ValueError, match="PRESETS has") as refusal:
             rests_on_all_scans(no_preset)  # type: ignore[arg-type]
+        with pytest.raises(ValueError) as of_preset:
+            preset(no_preset)  # type: ignore[arg-type]
+        assert str(refusal.value) == str(of_preset.value)
         assert all(known in str(refusal.value) for known in NAMES)
     # the seven numbers of each zone; the bounds of a zone are those of a slab
     of_the_zones = [
@@ -1117,7 +1145,6 @@ THE_FORMS = (
     "noise.1.scale_per_um",
 )
 RAW_VOLUME_DOI = "doi:10.6084/m9.figshare.30334420.v1"
-OCTAGON_DOI = "doi:10.5281/zenodo.24341401"
 # The numbers that the description of the instrument names as start values of
 # experiments, by preset.
 NAMED_AS_START_VALUES = {
@@ -1246,8 +1273,8 @@ def test_what_a_preset_must_not_be_taken_to_claim() -> None:
         if "ROSE" in line:
             assert f"ROSE-1 (Ma et al. 2021, {ROSE_DOI})" in line
             assert "training folder, 30 scans" in line or "all 39 scans" in line
-        if "OCTAGON" in line:
-            assert OCTAGON_DOI in line and "CC BY-NC 4.0" in line
+        if SET_OF_THE_TRITONS in line:
+            assert RECORD_OF_THE_TRITON_SET in line and TERMS_OF_THE_TRITON_SET in line
         if "raw OCT volume" in line:
             assert RAW_VOLUME_DOI in line
     lines = [line for line, _ in NOT_CLAIMED]
@@ -1274,10 +1301,10 @@ def test_what_a_preset_must_not_be_taken_to_claim() -> None:
         assert (first, second) == (the_others, under_the_notice)
         # the one names the set of the real pictures and gives their statistics, the
         # other names no set and holds no number
-        assert "OCTAGON" in with_statistics and re.search(r"\d", with_statistics)
-        assert "OCTAGON" not in without and not re.search(r"\d", without)
+        assert SET_OF_THE_TRITONS in with_statistics and re.search(r"\d", with_statistics)
+        assert SET_OF_THE_TRITONS not in without and not re.search(r"\d", without)
         assert "real" in without and "Triton" in without
-    assert [line for line in lines if "OCTAGON" in line] == [
+    assert [line for line in lines if SET_OF_THE_TRITONS in line] == [
         line for line, holds_for in NOT_CLAIMED if holds_for == under_the_notice
     ]
     assert of("pictures chose its count of looks") == everyone

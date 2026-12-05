@@ -123,22 +123,24 @@ A-scan, and maps of where a line was raised, dimmed or lost.
 
 **What a step checks.** ``acquire`` is the door: it refuses what is no scene, no seed
 and no acquisition, a slab that the preset does not have, and a preset with a number
-that the chain cannot compute with, each with a sentence that names it. The steps
-behind it trust their caller, who gives them what ``acquire`` would: a step that is
-called by itself with a preset, a picture or a number that ``acquire`` would have
-refused raises whatever numpy, scipy or Pillow make of it. Four things a step refuses
-by itself, because the wrong value would give a wrong array without a word: a beam of a
-width below 0 (:func:`beam_sigmas_px`), an overlap constant below 0
-(:func:`cell_under_beam`), shifts that are not whole fine pixels for every A-scan or
-that read beyond the fine grid of the scene (:func:`cells_at_a_scans`), and a slab that
-the preset of the scene does not have (:func:`project`). And two because they would
-take memory without bound: a speckle that is correlated over more than 500 um of depth
-(:func:`speckle_normals`, :func:`project`), and a Gaussian filter with a sigma of more
-than 256 pixels of the grid that it filters, which is refused wherever the chain
+that the chain cannot compute with, each with a sentence that names it.
+:func:`check_scan` is the same door without a scene: it says of a preset, a seed and the
+settings of a scan whether the chain takes that scan, before a network is read or a
+picture made. The steps behind the door trust their caller, who gives them what
+``acquire`` would: a step that is called by itself with a preset, a picture or a number
+that ``acquire`` would have refused raises whatever numpy, scipy or Pillow make of it.
+Four things a step refuses by itself, because the wrong value would give a wrong array
+without a word: a beam of a width below 0 (:func:`beam_sigmas_px`), an overlap constant
+below 0 (:func:`cell_under_beam`), shifts that are not whole fine pixels for every
+A-scan or that read beyond the fine grid of the scene (:func:`cells_at_a_scans`), and a
+slab that the preset of the scene does not have (:func:`project`). And two because they
+would take memory without bound: a speckle that is correlated over more than 500 um of
+depth (:func:`speckle_normals`, :func:`project`), and a Gaussian filter with a sigma of
+more than 256 pixels of the grid that it filters, which is refused wherever the chain
 filters: the beam (:func:`cell_under_beam`), the smoothing (:func:`merged`) and the
 local background (:func:`processed`). The plan of the motion has refusals of its own,
-which ``acquire`` hands on: a number of the motion of a preset with which no plan can
-be drawn, and a scan with more events, strips or blinks than it has lines.
+which ``acquire`` hands on: a number of the motion of a preset with which no plan can be
+drawn, and a scan with more events, strips or blinks than it has lines.
 
 **What a seed fixes.** ``acquire`` is a function of its arguments: the same call gives
 the same arrays. A seed is a whole number from 0 up, of any size
@@ -204,7 +206,13 @@ from vivarium_eye_vessels.octa.randomise import (
     checked_seed,
     generator,
 )
-from vivarium_eye_vessels.octa.scene import FINE_PER_A_SCAN, Cell, Grid, Scene
+from vivarium_eye_vessels.octa.scene import (
+    FINE_PER_A_SCAN,
+    Cell,
+    Grid,
+    Scene,
+    check_preset,
+)
 
 # The index of a depth cell in the key of its random numbers: the number of the cell,
 # counted from the inner limiting membrane of the layer model, plus this. A cell above
@@ -429,9 +437,15 @@ def _under_gaussian(fine_map: np.ndarray, sigma_px: tuple[float, float]) -> np.n
     return ndimage.gaussian_filter(fine_map, sigma_px, mode="constant")
 
 
-def _ends_of_filter(sigma_px: tuple[float, float]) -> tuple[int, int]:
+def ends_of_filter(sigma_px: tuple[float, float]) -> tuple[int, int]:
     """How many pixels from its centre the filter of a beam ends along each of its two
-    axes: beyond that the beam finds nothing of what lies there."""
+    axes: beyond that the beam finds nothing of what lies there.
+
+    ``sigma_px`` are the two sigmas of the beam (:func:`beam_sigmas_px`), in the order
+    of the axes of the grid. Whatever lays a part of a grid under the beam again takes
+    this many pixels about the part, as :func:`cell_under_beam` does about the lumen of
+    a cell.
+    """
     return (
         int(_FILTER_SIGMAS * sigma_px[0] + 0.5),
         int(_FILTER_SIGMAS * sigma_px[1] + 0.5),
@@ -470,7 +484,7 @@ def cell_under_beam(
         return signal, lumen, looks
     # Beyond the reach of the filter from the nearest lumen every map is 0: the part
     # of the grid within that reach is all that has to be filtered.
-    reach = _ends_of_filter(sigma_px)
+    reach = ends_of_filter(sigma_px)
     part = (
         slice(max(int(rows[0]) - reach[0], 0), int(rows[-1]) + reach[0] + 1),
         slice(max(int(columns[0]) - reach[1], 0), int(columns[-1]) + reach[1] + 1),
@@ -589,7 +603,7 @@ def _read_displaced(
     the maps of every cell under the beam, laid again in the parts of the fine grid
     that those A-scans read."""
     overlap_b = scene.preset.overlap_b
-    parts = _parts_to_lay_again(rows, columns, moved, _ends_of_filter(sigma_px))
+    parts = _parts_to_lay_again(rows, columns, moved, ends_of_filter(sigma_px))
     signal, lumen, looks = (np.array(kept) for kept in still[1:])
     for number, k in enumerate(still.cells):
         cell = scene.cell(int(k))
@@ -1386,6 +1400,78 @@ def _lumen_outside(scene: Scene, sampled: Sampled, names: Sequence[str]) -> floa
 # ----------------------------------------------------------------------------
 # one scan
 # ----------------------------------------------------------------------------
+def _settled(
+    preset: Preset,
+    seed: Any,
+    acquisition: Any,
+    slabs: Sequence[str] | None,
+) -> tuple[int, Acquisition, list[str], float, float]:
+    """What a scan is made with, checked: its seed, its settings, the names of the slabs
+    that were asked for, the unit V of its pictures and the width of its beam in um.
+    ``ValueError`` names what is no seed, no acquisition and no slab of the preset, a
+    number of the preset that the chain cannot compute with, and a beam that is wider
+    than a filter of the chain may be."""
+    seed = checked_seed(seed)
+    if acquisition is None:
+        acquisition = Acquisition()
+    if not isinstance(acquisition, Acquisition):
+        raise ValueError(
+            "The settings of a scan are an Acquisition (randomise.Acquisition, "
+            "randomise.draw) or None for the nominal scan; got a value of the type "
+            f"{type(acquisition).__name__}."
+        )
+    names = _asked(preset, slabs)
+    _check_preset(preset)
+    speckle_cv = preset.speckle_cv * acquisition.speckle
+    unit = plateau_gain(preset, acquisition.speckle)
+    if not 0 < unit < math.inf:
+        raise ValueError(
+            f"The preset {preset.name!r} sees looks_max = {preset.looks_max} looks, and "
+            f"the largest of so many looks with a speckle of {speckle_cv:g} is {unit}: "
+            "that is the unit V of a picture, which has to be a number above 0."
+        )
+    width_um = beam_um(preset, acquisition)
+    _check_beam(preset, acquisition, width_um)
+    return seed, acquisition, names, unit, width_um
+
+
+def check_scan(
+    preset: Preset,
+    seed: int,
+    acquisition: Acquisition | None = None,
+    slabs: Sequence[str] | None = None,
+) -> None:
+    """Refuse the scan of a seed that :func:`acquire` would refuse for its preset or for
+    its settings, with the same ``ValueError``, without a scene and without a picture.
+
+    ``preset`` is the preset whose scenes are to be scanned, ``seed`` the seed of the
+    scan, ``acquisition`` its settings (by default those of the nominal scan) and
+    ``slabs`` the slabs that are wanted (by default all of the preset). A call that
+    returns says that the chain takes this scan of every scene that can be built for
+    the preset. What is computed on the way is what a scan computes before it reads a
+    cell: the unit V of its pictures, the plan of the motion of every volume and the
+    strips. That takes milliseconds and a few megabytes, whatever the pattern of the
+    preset: no picture is made, and no shadow of a floater is laid.
+
+    ``ValueError`` is raised for what is no preset and for a preset whose pattern
+    cannot be laid out (:func:`~vivarium_eye_vessels.octa.scene.check_preset`), and
+    then for everything that :func:`acquire` refuses but for what is no scene: what is
+    no seed and no acquisition, a slab that the preset does not have, a number of the
+    preset that the chain cannot compute with, a beam that is wider than a filter of
+    the chain may be, a scan whose plan cannot be drawn and a scan with more than 1,000
+    floaters. Whoever makes many scans, as a data set does, asks this of each before
+    the first is taken.
+    """
+    check_preset(preset)
+    seed, acquisition, _, _, _ = _settled(preset, seed, acquisition, slabs)
+    for volume in range(preset.volumes):
+        motion.plan(preset, seed, volume, acquisition.motion, acquisition.blinks)
+    motion.strips_drawn(preset, seed, acquisition.motion)
+    # the step that lays the shadows of the floaters refuses too many of them before it
+    # lays one: it is asked for a picture of one A-scan
+    compose.reflectance((1, 1), acquisition, seed)
+
+
 def acquire(
     scene: Scene,
     seed: int,
@@ -1414,33 +1500,14 @@ def acquire(
             "An acquisition is a scan of a Scene (scene.build_scene); got a value of the "
             f"type {type(scene).__name__}."
         )
-    seed = checked_seed(seed)
-    if acquisition is None:
-        acquisition = Acquisition()
-    if not isinstance(acquisition, Acquisition):
-        raise ValueError(
-            "The settings of a scan are an Acquisition (randomise.Acquisition, "
-            "randomise.draw) or None for the nominal scan; got a value of the type "
-            f"{type(acquisition).__name__}."
-        )
     preset, grid = scene.preset, scene.grid
-    names = _asked(preset, slabs)
-    _check_preset(preset)
+    seed, acquisition, names, unit, width_um = _settled(preset, seed, acquisition, slabs)
     display = preset.display
     speckle_cv = preset.speckle_cv * acquisition.speckle
-    unit = plateau_gain(preset, acquisition.speckle)
-    if not 0 < unit < math.inf:
-        raise ValueError(
-            f"The preset {preset.name!r} sees looks_max = {preset.looks_max} looks, and "
-            f"the largest of so many looks with a speckle of {speckle_cv:g} is {unit}: "
-            "that is the unit V of a picture, which has to be a number above 0."
-        )
     computed = list(names)
     if display.white_percentile is not None and _WHITE_SLAB not in computed:
         computed.append(_WHITE_SLAB)
 
-    width_um = beam_um(preset, acquisition)
-    _check_beam(preset, acquisition, width_um)
     shape = (grid.a_scans, grid.a_scans)
     moved = _motion_of_scan(scene, seed, acquisition, width_um)
     log_reflectance, parts = compose.reflectance(shape, acquisition, seed)

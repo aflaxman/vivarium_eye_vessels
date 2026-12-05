@@ -68,6 +68,9 @@ from octa_helpers import (
     gate_network,
     little_eye,
     network,
+    plan_of,
+    scan_with,
+    strip,
     vessel,
     with_roles,
 )
@@ -86,6 +89,8 @@ from vivarium_eye_vessels.octa.acquire import (
     beam_um,
     cell_under_beam,
     cells_at_a_scans,
+    check_scan,
+    ends_of_filter,
     exported,
     grey_levels,
     largest_look,
@@ -96,7 +101,6 @@ from vivarium_eye_vessels.octa.acquire import (
     speckle_normals,
     white_of_shot,
 )
-from vivarium_eye_vessels.octa.motion import Plan
 from vivarium_eye_vessels.octa.presets import (
     PRESETS,
     Display,
@@ -235,62 +239,6 @@ def variance_across(profile: np.ndarray, places_um: np.ndarray) -> float:
     weight = profile / profile.sum()
     mean = float((weight * places_um).sum())
     return float((weight * (places_um - mean) ** 2).sum())
-
-
-def plan_of(
-    lines: int = 100,
-    offset: dict[tuple[int, int], tuple[float, float]] | None = None,
-    bright: dict[int, float] | None = None,
-    gain: dict[int, float] | None = None,
-    raised: dict[int, float] | None = None,
-    blink: tuple[int, int] | None = None,
-) -> Plan:
-    """A plan of a test's own for one volume of so many B-scans. ``offset`` displaces
-    the B-scans from a first to the one before a last by (dx, dy) um; ``bright``,
-    ``gain`` and ``raised`` give single B-scans a bright line of a strength, a dark
-    line of a gain and a raise; ``blink`` takes the B-scans from a first to the one
-    before a last. Without any of them nothing happens in the volume."""
-    arrays = {
-        "offset_um": np.zeros((lines, 2)),
-        "bright": np.zeros(lines),
-        "gain": np.ones(lines),
-        "rise": np.zeros(lines),
-        "blink": np.zeros(lines, dtype=bool),
-    }
-    for (first, last), step in (offset or {}).items():
-        arrays["offset_um"][first:last] += step
-    for name, of_lines in (("bright", bright), ("gain", gain), ("rise", raised)):
-        for line, value in (of_lines or {}).items():
-            arrays[name][line] = value
-    if blink is not None:
-        arrays["blink"][blink[0] : blink[1]] = True
-    return Plan(**arrays, events=())
-
-
-def strip_of(axis: int, line: int, step_um: tuple[float, float], hold: int) -> dict[str, Any]:
-    """A strip of the merged picture as the plan of the motion lists it: so many rows
-    (axis 0) or columns (axis 1) from a first one, displaced by a step in um."""
-    return {"axis": axis, "line": line, "step_um": step_um, "hold": hold}
-
-
-def scan_with(
-    made: Scene,
-    seed: int,
-    scan: Acquisition,
-    plans: Sequence[Plan],
-    strips: Sequence[dict[str, Any]] = (),
-    slabs: Sequence[str] | None = None,
-) -> Shot:
-    """One scan of a scene with the motion that a test gives it: a plan for each volume
-    in the place of the plan that is drawn, and strips in the place of those that are
-    drawn. Everything else of the scan is that of its seed and its settings."""
-    assert len(plans) == made.preset.volumes
-    with pytest.MonkeyPatch.context() as patch:
-        patch.setattr(
-            motion, "plan", lambda device, seed, volume, amount, blinks: plans[volume]
-        )
-        patch.setattr(motion, "strips_drawn", lambda device, seed, amount: tuple(strips))
-        return acquire(made, seed, scan, slabs)
 
 
 def touched(shot: Shot) -> np.ndarray:
@@ -743,6 +691,187 @@ def test_a_scan_whose_plan_cannot_be_drawn_is_refused(few: Tables) -> None:
     assert record["blink"].mean() > 0.9 and record["limited"] > 10_000
     assert sum(len(volume["events"]) for volume in record["volumes"]) > 100
     assert max(np.abs(volume["shift_px"]).max() for volume in record["volumes"]) == 24
+
+
+def test_the_check_of_a_scan_refuses_what_the_acquisition_refuses_in_its_words(
+    few: Tables,
+) -> None:
+    """``check_scan`` is the door of the acquisition without a scene. Whatever
+    ``acquire`` refuses of a preset, of a seed, of the settings of a scan and of its
+    slabs, the check refuses with the same sentence: every case of the tests above.
+    Whoever makes many scans asks it of each before the first is taken."""
+    device = small()
+    wide_margin = network([vessel((0.0, 0.0), 0.0, 6.5, 60.0)], margin=2.2)
+    rules = PRESETS["triton_3mm"].slabs
+    Case = tuple[Tables, Preset, Any, Any, Any]
+    cases: list[Case] = [
+        (few, shown(small(**of_preset), **of_display), 1, QUIET, None)
+        for of_preset, of_display in REFUSED_PRESETS.values()
+    ]
+    cases += [
+        (few, noisy(device, zone, **{number: -0.5}), 1, scan, None)
+        for zone in (0, 1)
+        for number in ("scale", "cells_min", "cells_per_um", "corr_fast_px", "corr_slow_px")
+        for scan in (QUIET, NOISY)
+    ]
+    of_motion = device.motion
+    cases += [
+        (few, small(smooth_px=1e9), 1, QUIET, None),
+        (few, small(smooth_px=1000.0), 1, NOISY, None),
+        (few, shown(device, local_background=(0.3, 1e12)), 1, QUIET, None),
+        (few, noisy(device, 1, corr_slow_px=257.0), 1, NOISY, None),
+        (
+            wide_margin,
+            small(beam_fwhm_um=257.5 * FWHM_PER_SIGMA * 2.5, scan_duty=0.0),
+            1,
+            QUIET,
+            None,
+        ),
+        (few, small(scan_duty=1e9), 1, QUIET, None),
+        (few, device, 1, dataclasses.replace(QUIET, defocus_um=1e9), None),
+        (few, small(looks_max=math.inf), 1, CORE, None),
+        (few, small(speckle_depth_um=-1.0), 1, CORE, None),
+        (
+            few,
+            small(slabs={**rules, "deep": dataclasses.replace(rules["deep"], gain=-1.0)}),
+            1,
+            QUIET,
+            None,
+        ),
+        (
+            few,
+            small("triton_3mm", slabs={"inner": rules["superficial"], "deep": rules["deep"]}),
+            1,
+            QUIET,
+            None,
+        ),
+        (few, device, 1, dataclasses.replace(QUIET, motion=1000.0), None),
+        (few, device, 1, dataclasses.replace(QUIET, blinks=101), None),
+        (few, device, 1, dataclasses.replace(QUIET, floaters=1001), None),
+        (few, small(motion=dataclasses.replace(of_motion, event_rate=-1.0)), 1, QUIET, None),
+        (
+            few,
+            small(motion=dataclasses.replace(of_motion, hold_lines=(5, 2))),
+            1,
+            Acquisition(),
+            None,
+        ),
+        (few, small(motion=dataclasses.replace(of_motion, dark_share=1.5)), 1, NOISY, None),
+        (few, device, -1, QUIET, None),
+        (few, device, 1.5, QUIET, None),
+        (few, device, "3", QUIET, None),
+        (few, device, True, QUIET, None),
+        (few, device, 1, {"speckle": 0.0}, None),
+        (few, device, 1, "quiet", None),
+        (few, device, 1, QUIET, ["deep", "retina"]),
+        (few, device, 1, QUIET, "deep"),
+        (few, device, 1, QUIET, []),
+        (few, device, 1, QUIET, [3]),
+    ]
+    assert len(cases) > 60
+    sentences = set()
+    for tables, of_scene, seed, scan, slabs in cases:
+        made = build_scene(*tables, FLAT, of_scene)
+        with pytest.raises(ValueError) as of_the_scan:
+            acquire(made, seed, scan, slabs)
+        with pytest.raises(ValueError) as of_the_check:
+            check_scan(of_scene, seed, scan, slabs)
+        assert str(of_the_check.value) == str(of_the_scan.value)
+        sentences.add(str(of_the_scan.value))
+    assert len(sentences) > 45
+
+    # what is no preset, and a preset whose pattern cannot be laid out, the scene
+    # refuses before there is a scan: the check says of them what the scene says
+    for no_pattern in (
+        dataclasses.replace(device, a_scans=0),
+        dataclasses.replace(device, field_mm=-1.0),
+        dataclasses.replace(device, b_scans=99),
+        "angiovue_3mm",
+        None,
+    ):
+        with pytest.raises(ValueError) as of_the_scene:
+            build_scene(*few, FLAT, no_pattern)  # type: ignore[arg-type]
+        with pytest.raises(ValueError) as of_the_check:
+            check_scan(no_pattern, 1)  # type: ignore[arg-type]
+        assert str(of_the_check.value) == str(of_the_scene.value)
+
+
+def test_the_check_of_a_scan_takes_what_the_acquisition_takes_and_makes_no_picture(
+    few: Tables,
+) -> None:
+    """A call that returns says that the chain takes the scan: the scans of the tests
+    above that are taken, and every scan that the randomiser draws for each of the six
+    presets. The check computes the unit of the pictures and draws the plan of the
+    motion, and makes no picture: with a pattern of 2,000 lines, of which one picture
+    in the numbers of the chain is 32 MB, it takes the few megabytes that it takes
+    with the densest pattern of the presets, and a thousand floaters cost nothing."""
+    device = small()
+    taken = [
+        (device, 1, None, None),
+        (device, 2**64 + 5, QUIET, ("deep", "superficial", "deep")),
+        (device, np.int64(5), MOVING, ["all"]),
+        (device, 1, dataclasses.replace(QUIET, motion=214.0, blinks=100), None),
+        (device, 1, dataclasses.replace(QUIET, floaters=1000), None),
+        (small(looks_max=math.inf), 1, QUIET, None),
+        (noisy(small(smooth_px=256.0), 0, corr_fast_px=256.0), 1, NOISY, None),
+    ]
+    for of_scene, seed, scan, slabs in taken:
+        assert check_scan(of_scene, seed, scan, slabs) is None
+        made = build_scene(*few, FLAT, of_scene)
+        if scan is None or scan.floaters < 1000:
+            assert isinstance(acquire(made, seed, scan, slabs), Shot)
+    for name, of_device in PRESETS.items():
+        for seed in range(40):
+            for population in ("healthy", "clinic"):
+                drawn = draw(of_device, seed, 1.0, population)
+                assert check_scan(of_device, seed, drawn) is None, (name, seed)
+
+    densest = max(PRESETS.values(), key=lambda of_device: of_device.a_scans)
+    larger = dataclasses.replace(densest, a_scans=2000, b_scans=2000, export_pixels=2000)
+    assert densest.a_scans == 500
+    peaks = []
+    for number, of_device in enumerate((densest, larger)):
+        # a speckle setting of its own, so that the unit is computed and not looked up
+        busy = dataclasses.replace(MOVING, floaters=1000, blinks=3, speckle=1.21 + number)
+        tracemalloc.start()
+        try:
+            check_scan(of_device, 11, busy)
+            peaks.append(tracemalloc.get_traced_memory()[1])
+        finally:
+            tracemalloc.stop()
+    assert max(peaks) < 8 * MB < 8 * larger.a_scans**2
+    assert abs(peaks[1] - peaks[0]) < MB
+
+
+def test_the_filter_of_a_beam_ends_four_sigmas_from_its_centre() -> None:
+    """``ends_of_filter`` says how far the Gaussian of a beam reaches along each axis,
+    in whole pixels: four sigmas, rounded. That is where the filter of scipy ends, so a
+    part of a grid that is laid under the beam with that many pixels about it is the
+    whole grid laid under the beam, to the last bit; one pixel fewer is not."""
+    assert ends_of_filter((1.0, 2.0)) == (4, 8)
+    assert ends_of_filter((0.0, 0.1)) == (0, 0)
+    assert ends_of_filter((0.124, 0.125)) == (0, 1)
+    assert ends_of_filter((2.3, 7.61)) == (9, 30)
+    assert all(type(reach) is int for reach in ends_of_filter((2.3, 7.61)))
+
+    rng = np.random.default_rng(3)
+    sigma = (2.3, 3.7)
+    reach = ends_of_filter(sigma)
+    whole = np.zeros((90, 110), dtype=np.float32)
+    whole[40:50, 50:65] = rng.random((10, 15), dtype=np.float32)
+    under_beam = ndimage.gaussian_filter(whole, sigma, mode="constant")
+    lit = np.argwhere(under_beam != 0)
+    assert tuple(lit.min(axis=0)) == (40 - reach[0], 50 - reach[1])
+    assert tuple(lit.max(axis=0)) == (49 + reach[0], 64 + reach[1])
+    part = (
+        slice(40 - reach[0], 50 + reach[0]),
+        slice(50 - reach[1], 65 + reach[1]),
+    )
+    of_part = ndimage.gaussian_filter(whole[part], sigma, mode="constant")
+    assert np.array_equal(of_part, under_beam[part])
+    assert not under_beam[: part[0].start].any() and not under_beam[part[0].stop :].any()
+    assert not under_beam[:, : part[1].start].any()
+    assert not under_beam[:, part[1].stop :].any()
 
 
 # ----------------------------------------------------------------------------
@@ -2556,6 +2685,16 @@ def test_the_unit_of_a_picture_with_a_speckle_that_is_correlated_along_depth() -
     with pytest.raises(ValueError, match="looks_max = 1e\\+06 looks, which is taller than"):
         plateau_gain(dataclasses.replace(eleven, looks_max=1e6))
     assert plateau_gain(dataclasses.replace(device, speckle_depth_um=1e12), 0.0) == 1.0
+    # a depth below 0 is no depth, and is not read as no correlation: it is refused
+    # whatever the speckle of the scan, by the same sentence
+    below = dataclasses.replace(device, speckle_depth_um=-1.0)
+    for speckle in (1.0, 0.0):
+        with pytest.raises(
+            ValueError,
+            match=r"'speckle_depth_um' of the preset 'angiovue_3mm' is -1\.0; the unit V "
+            r"of a picture takes 0 to 500 um\.",
+        ):
+            plateau_gain(below, speckle)
 
 
 def test_the_unit_of_a_picture_is_the_same_number_in_a_fresh_process() -> None:
@@ -2984,7 +3123,7 @@ def test_the_lines_that_differ_are_those_of_the_plan(scene_of_eye: Scene) -> Non
         raised={85: 0.05},
     )
     of_columns = plan_of(offset={(10, 14): (-20.0, 15.0)}, bright={22: 0.5})
-    strips = [strip_of(0, 60, (12.0, 20.0), 4), strip_of(1, 90, (-15.0, 5.0), 3)]
+    strips = [strip(0, 60, (12.0, 20.0), 4), strip(1, 90, (-15.0, 5.0), 3)]
 
     still = scan_with(made, 3, Acquisition(), [plan_of(), plan_of()])
     moved = scan_with(made, 3, Acquisition(), [of_rows, of_columns], strips)
@@ -3361,7 +3500,7 @@ def test_a_displaced_b_scan_shows_what_lies_at_the_place_that_it_reads(eye: Tabl
     device = small(smooth_px=0.0, tail_by_calibre_um=37.5)
     made = build_scene(*eye, FLAT, device)
     scan = Acquisition(speckle=0.0, background=0.0, processing=0.0)
-    strips = [strip_of(0, 30, (10.0, 0.0), 10), strip_of(1, 60, (0.0, 20.0), 5)]
+    strips = [strip(0, 30, (10.0, 0.0), 10), strip(1, 60, (0.0, 20.0), 5)]
     off_the_columns, off_the_rows = np.r_[0:60, 65:99], np.r_[2:30, 40:100]
 
     still = scan_with(made, 1, scan, [plan_of(), plan_of()])
@@ -3471,7 +3610,7 @@ def test_a_strip_shifts_a_vessel_and_an_event_of_one_volume_shows_it_twice() -> 
     made = build_scene(*tables, FLAT, device)
     of_rows = plan_of(offset={(60, 70): (50.0, 0.0)})
     of_columns = plan_of(offset={(20, 30): (0.0, 40.0)})
-    strips = [strip_of(0, 30, (50.0, 0.0), 10)]
+    strips = [strip(0, 30, (50.0, 0.0), 10)]
 
     shot = scan_with(made, 2, QUIET, [of_rows, of_columns], strips, ["superficial"])
 
@@ -3550,29 +3689,31 @@ def test_an_event_of_one_volume_is_half_a_strip_and_half_the_scan_at_rest() -> N
     for volume, lines, step in ((0, (30, 40), (10.0, 0.0)), (1, (60, 65), (0.0, 20.0))):
         of_one = list(still)
         of_one[volume] = plan_of(offset={lines: step})
-        of_both = [strip_of(volume, lines[0], step, lines[1] - lines[0])]
+        of_both = [strip(volume, lines[0], step, lines[1] - lines[0])]
 
-        event = scan_with(made, 1, scan, of_one, slabs=slabs)
-        strip = scan_with(made, 1, scan, still, of_both, slabs=slabs)
+        of_event = scan_with(made, 1, scan, of_one, slabs=slabs)
+        of_strip = scan_with(made, 1, scan, still, of_both, slabs=slabs)
 
         for slab in slabs:
             for part in ("linear", "clean"):
                 moved, halved, unmoved = (
                     getattr(shot, part)[slab].astype(np.float64)
-                    for shot in (strip, event, at_rest)
+                    for shot in (of_strip, of_event, at_rest)
                 )
                 assert halved == pytest.approx((moved + unmoved) / 2.0, abs=1e-6), (
                     slab,
                     part,
                 )
-            assert np.abs(strip.linear[slab] - at_rest.linear[slab]).max() > 0.2, slab
+            assert np.abs(of_strip.linear[slab] - at_rest.linear[slab]).max() > 0.2, slab
         in_lines = (
             (slice(*lines), slice(None)) if volume == 0 else (slice(None), slice(*lines))
         )
         far = np.float32(math.hypot(*step))
-        assert (event.record["doubling_um"][in_lines] == far).all()
-        assert (event.record["displacement_um"] == strip.record["displacement_um"]).all()
-        assert not strip.record["doubling_um"].any()
+        assert (of_event.record["doubling_um"][in_lines] == far).all()
+        assert (
+            of_event.record["displacement_um"] == of_strip.record["displacement_um"]
+        ).all()
+        assert not of_strip.record["doubling_um"].any()
 
 
 def test_the_events_of_the_second_volume_run_along_columns() -> None:
@@ -3688,7 +3829,7 @@ def test_the_record_counts_the_a_scans_whose_shift_the_reach_cut(scene_of_eye: S
     it, and is cut along y."""
     made = scene_of_eye
     of_columns = plan_of(offset={(50, 52): (-90.0, -300.0)})
-    strips = [strip_of(0, 10, (200.0, 0.0), 5)]
+    strips = [strip(0, 10, (200.0, 0.0), 5)]
 
     record = scan_with(made, 1, QUIET, [plan_of(), of_columns], strips, ["deep"]).record
 

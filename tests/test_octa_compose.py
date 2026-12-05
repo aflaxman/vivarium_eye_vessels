@@ -50,6 +50,7 @@ from scipy import ndimage
 from scipy.special import ndtr, ndtri
 from scipy.stats import poisson
 
+from vivarium_eye_vessels.octa import compose
 from vivarium_eye_vessels.octa.acquire import acquire, cells_at_a_scans, merged, project
 from vivarium_eye_vessels.octa.compose import (
     Composition,
@@ -64,7 +65,7 @@ from vivarium_eye_vessels.octa.compose import (
 from vivarium_eye_vessels.octa.presets import PRESETS, Noise, Preset, SlabRule, preset
 from vivarium_eye_vessels.octa.randomise import Acquisition, generator
 from vivarium_eye_vessels.octa.scene import FLAT_DEPTHS_UM, Scene, build_scene
-from vivarium_eye_vessels.octa.surfaces import flat, from_layer_grid
+from vivarium_eye_vessels.octa.surfaces import SURFACES, flat, from_layer_grid
 from vivarium_eye_vessels.vnv import octa_measures as om
 
 A3 = PRESETS["angiovue_3mm"]
@@ -509,21 +510,24 @@ def noise_of_a_place(
     zones_um: Sequence[tuple[float, float]],
     slab_um: tuple[float, float],
     shares: Sequence[float],
+    whole: Sequence[bool],
     inner_um: float = 0.0,
 ) -> float:
     """The static noise of a slab at one A-scan, in units of V, from the numbers of the
     place: the bounds of the two zones and of the slab, the two fields there, and the
-    depth of the inner surface, above which nothing is tissue."""
+    depth of the inner surface, above which nothing is tissue. ``whole`` says of each
+    zone whether the slab takes all of it where it has no thickness: whether the rule
+    of the slab holds the rule of the zone."""
     slab_top, slab_bottom = (max(bound, inner_um) for bound in slab_um)
     largest = 0.0
-    for rule, bounds, share in zip(rules, zones_um, shares):
+    for rule, bounds, share, takes_all in zip(rules, zones_um, shares, whole, strict=True):
         top, bottom = (max(bound, inner_um) for bound in bounds)
         thickness = bottom - top
         held = max(min(slab_bottom, bottom) - max(slab_top, top), 0.0)
-        if slab_top <= top and bottom <= slab_bottom:
-            of_zone = 1.0
+        if thickness > 0:
+            of_zone = held / thickness
         else:
-            of_zone = held / thickness if thickness > 0 else 0.0
+            of_zone = 1.0 if takes_all else 0.0
         cells = of_zone * (rule.cells_min + rule.cells_per_um * thickness)
         if cells <= 0:
             continue
@@ -547,6 +551,19 @@ PARTS_OF_ZONES = {
         top=("GCL_IPL", 0.0), bottom=("INL_OPL", 0.0), removal=False, gain=1.0
     ),
 }
+# Whether the rule of a slab holds the rule of the inner and of the outer zone of its
+# preset, written down slab by slab: the superficial slab is the inner zone and the deep
+# slab the outer one, the slab of both complexes and that of the whole retina reach from
+# the inner surface to the lower bound of the outer zone or beyond it, and the two slabs
+# of the tests end inside a zone or begin inside one.
+HOLDS_THE_ZONES = {
+    "superficial": (True, False),
+    "deep": (False, True),
+    "all": (True, True),
+    "retina": (True, True),
+    "upper": (False, False),
+    "across": (False, False),
+}
 
 
 @pytest.mark.parametrize(
@@ -567,9 +584,12 @@ def test_the_static_noise_of_a_place_by_the_rule(
     the share of the zone that lies in the slab; the values have the scale of the zone,
     which with ``scale_per_um`` grows with the tissue of the zone that the slab holds,
     about its offset; and the slab shows the largest over its zones. Also for a slab
-    that holds a part of a zone, and for one across the bound of the two. No preset has
-    an offset in a zone of the Laplace family, where it lifts the lower half of the
-    values above 0: the Triton of this test is given one."""
+    that holds a part of a zone, and for one across the bound of the two. Where a zone
+    has no thickness, as the inner zone of an AngioVue and of a Triton in the pit, the
+    slabs whose rule holds its rule take all of it, its least number of cells, and the
+    others nothing: the deep slab shows the noise of the outer zone alone there. No
+    preset has an offset in a zone of the Laplace family, where it lifts the lower
+    half of the values above 0: the Triton of this test is given one."""
     device = small(name)
     device = with_zones(
         dataclasses.replace(device, slabs={**device.slabs, **PARTS_OF_ZONES}),
@@ -604,7 +624,9 @@ def test_the_static_noise_of_a_place_by_the_rule(
                 float(of_slab.bottom_um[row, column]),
             )
             shares = [float(field[row, column]) for field in fields]
-            expected = noise_of_a_place(device.noise, zones_um, slab_um, shares)
+            expected = noise_of_a_place(
+                device.noise, zones_um, slab_um, shares, HOLDS_THE_ZONES[slab]
+            )
             assert noise[row, column] == pytest.approx(
                 expected * unit * gain * background, rel=1e-9, abs=1e-12
             ), (slab, row, column)
@@ -614,6 +636,18 @@ def test_the_static_noise_of_a_place_by_the_rule(
     assert min(of_inner_zone) < 15.0 and max(of_inner_zone) > 100.0
     assert sum(15.0 < thickness < 90.0 for thickness in of_inner_zone) > 100
     assert (min(of_inner_zone) == 0.0) == (name != "plex_3mm")
+    # where the inner zone has no thickness, the deep slab has the noise of the outer
+    # zone alone, which the slab of both complexes has beside that of the superficial
+    # slab; the Triton of this test has an offset there, so its superficial slab is
+    # nowhere without noise
+    no_inner = (made.zones[0].bottom_um <= 0.0) & (made.zones[0].top_um <= 0.0)
+    assert no_inner.any() == (name != "plex_3mm")
+    if no_inner.any():
+        of_outer_alone = static_noise(made, (1e-9, fields[1]), "all", unit, gain, background)
+        assert (found["deep"][no_inner] == of_outer_alone[no_inner]).all()
+        both = np.maximum(found["superficial"], found["deep"])
+        assert found["all"][no_inner] == pytest.approx(both[no_inner], rel=1e-12)
+        assert (found["superficial"][no_inner] > found["deep"][no_inner]).any()
     # a factor on unit, gain or background is a factor on the noise, and a gain may be
     # a map of its own
     plain = static_noise(made, fields, "all", 1.0, 1.0, 1.0)
@@ -631,6 +665,50 @@ def test_the_static_noise_of_a_place_by_the_rule(
         tissue = mm_from_the_centre(made) > 0.42
         assert (found["upper"][tissue] <= found["superficial"][tissue]).all()
         assert found["upper"][tissue].mean() < 0.9 * found["superficial"][tissue].mean()
+
+
+def test_which_slab_takes_a_zone_that_has_no_thickness() -> None:
+    """A zone without thickness goes to the slabs whose rule holds its rule: the slab
+    begins at the upper bound of the zone or further in and ends at its lower bound or
+    further out. Two bounds at one surface are compared by their offsets, and two at
+    different surfaces by the surfaces, from the inside. For the slabs of every preset
+    and of these tests the answer is the one that is written down beside them; a slab
+    that is cut at a border of the layers does not hold a zone that is cut by the
+    Zeiss rule, of which no rule says where it lies among those borders."""
+    holds = compose._holds_the_rule
+    for name, device in PRESETS.items():
+        slabs = {**device.slabs, **PARTS_OF_ZONES}
+        for slab, rule in slabs.items():
+            expected = HOLDS_THE_ZONES[slab]
+            if name.startswith("plex") and slab in PARTS_OF_ZONES:
+                expected = (False, False)
+            found = tuple(holds(rule, zone) for zone in device.noise)
+            assert found == expected, (name, slab)
+        # a zone is held by the slab that it is the zone of, and by no other single slab
+        assert device.noise[0].top == device.slabs["superficial"].top
+        assert device.noise[1].bottom == device.slabs["deep"].bottom
+    # every surface has its place in an order from the inside, the borders of the
+    # layers as the surfaces list them
+    orders = compose._FROM_THE_INSIDE
+    assert {surface for order in orders for surface in order} == set(SURFACES)
+    assert orders[0] == SURFACES[: len(orders[0])]
+    inner_zone = A3.noise[0]
+    for top, bottom, expected in (
+        (("ILM", 0.0), ("IPL_INL", -9.0), True),
+        (("ILM", 0.0), ("IPL_INL", -9.5), False),
+        (("ILM", 0.5), ("IPL_INL", -9.0), False),
+        (("ILM", -3.0), ("IPL_INL", 0.0), True),
+        (("ILM", 0.0), ("GCL_IPL", 400.0), False),
+        (("ILM", 0.0), ("BM", -400.0), True),
+        (("NFL_GCL", -50.0), ("RPE", 0.0), False),
+        (("ILM", 0.0), ("ZEISS_OPL", 0.0), False),
+    ):
+        rule = SlabRule(top=top, bottom=bottom, removal=False, gain=1.0)
+        assert holds(rule, inner_zone) is expected, (top, bottom)
+    zeiss_inner = PRESETS["plex_3mm"].noise[0]
+    for bottom, expected in ((("ZEISS_IPL", 0.0), True), (("RPE", -20.0), True)):
+        rule = SlabRule(top=("ILM", 0.0), bottom=bottom, removal=False, gain=1.0)
+        assert holds(rule, zeiss_inner) is expected, bottom
 
 
 def laplace_quantile(share: np.ndarray) -> np.ndarray:
@@ -658,18 +736,24 @@ def test_the_thickness_of_tissue_is_counted_from_the_inner_surface() -> None:
     # 12 um, not from the 5.22 um of its rule, down to 24.62 um
     assert made.zones[1].top_um[0, 0] == pytest.approx(5.22)
     assert made.zones[1].bottom_um[0, 0] == pytest.approx(24.62)
-    of_inner = inner.scale * laplace_quantile(fields[0] ** (1.0 / inner.cells_min))
+    of_inner = np.maximum(
+        inner.scale * laplace_quantile(fields[0] ** (1.0 / inner.cells_min)), 0.0
+    )
     by_thickness = {}
     for thickness in (12.62, 19.4):
         cells = outer.cells_min + outer.cells_per_um * thickness
         of_outer = outer.scale * laplace_quantile(fields[1] ** (1.0 / cells))
-        by_thickness[thickness] = np.maximum(np.maximum(of_inner, of_outer), 0.0)
-    assert found["superficial"] == pytest.approx(
-        np.maximum(of_inner, 0.0), rel=1e-9, abs=1e-12
+        by_thickness[thickness] = np.maximum(of_outer, 0.0)
+    assert found["superficial"] == pytest.approx(of_inner, rel=1e-9, abs=1e-12)
+    # the deep slab begins where the inner zone ends: of a zone without thickness it
+    # has nothing, and shows the outer zone alone, as thick as the tissue that it holds
+    assert found["deep"] == pytest.approx(by_thickness[12.62], rel=1e-9, abs=1e-12)
+    assert np.abs(found["deep"] - by_thickness[19.4]).max() > 1e-3
+    assert (found["deep"] < of_inner).mean() > 0.02
+    # the slab of both complexes holds both zones by its rule
+    assert found["all"] == pytest.approx(
+        np.maximum(of_inner, by_thickness[12.62]), rel=1e-9, abs=1e-12
     )
-    for slab in ("deep", "all"):
-        assert found[slab] == pytest.approx(by_thickness[12.62], rel=1e-9, abs=1e-12)
-        assert np.abs(found[slab] - by_thickness[19.4]).max() > 1e-3
 
 
 def distribution(rule: Noise, level: np.ndarray) -> np.ndarray:
@@ -740,8 +824,10 @@ def test_the_noise_of_a_field_without_vessels_follows_the_law_of_its_place(
     the tissue beside it, where it has that and so many more for every um. Where the
     superficial slab has no thickness, the share of pixels without noise is the share
     of the cases in which the largest of so few values lies below 0, half to the power
-    of that number in the Laplace family. And at every A-scan of every scan the slab of
-    both complexes shows no less than either of the two."""
+    of that number in the Laplace family. The deep slab over the pit shows the outer
+    zone alone, with the cells of the nine um of tissue that it holds there and
+    nothing of the inner zone, which has no thickness. And at every A-scan of every
+    scan the slab of both complexes shows no less than either of the two."""
     device = PRESETS[name]
     made = empty_with_a_pit(device, PIT_MM, RIM_MM)
     inner, outer = device.noise
@@ -763,7 +849,7 @@ def test_the_noise_of_a_field_without_vessels_follows_the_law_of_its_place(
         for_inner = (inner, inner.cells_min + inner.cells_per_um * cut)
         for_outer = (outer, outer.cells_min + outer.cells_per_um * (bottom - cut))
         laws["superficial", region] = law([for_inner])
-        laws["deep", region] = law([for_outer] if cut > 0 else [for_inner, for_outer])
+        laws["deep", region] = law([for_outer])
         laws["all", region] = law([for_inner, for_outer])
     deep = made.slabs["deep"]
     assert cuts["tissue"] == pytest.approx(
@@ -783,6 +869,13 @@ def test_the_noise_of_a_field_without_vessels_follows_the_law_of_its_place(
         }
         assert (noise["all"] >= noise["superficial"]).all(), seed
         assert (noise["all"] >= noise["deep"]).all(), seed
+        # the deep slab is the outer zone, in the pit as in the tissue, and the slab of
+        # both complexes the larger of the two single slabs
+        of_outer = static_noise(made, (1e-9, fields[1]), "all", 1.0, 1.0, 1.0)
+        assert (noise["deep"] == of_outer).all(), seed
+        assert noise["all"] == pytest.approx(
+            np.maximum(noise["superficial"], noise["deep"]), rel=1e-12, abs=1e-15
+        ), seed
         for slab, region in laws:
             values = noise[slab][regions[region]]
             sums[slab, region] += [
@@ -811,6 +904,14 @@ def test_the_noise_of_a_field_without_vessels_follows_the_law_of_its_place(
         assert laws["superficial", "pit"][2] == pytest.approx(0.266, abs=0.001)
         # more tissue, more cells, more noise
         assert laws["superficial", "tissue"][0] > 2.0 * laws["superficial", "pit"][0]
+    if name != "plex_3mm":
+        # with the least cells of the inner zone beside those of the outer one, the deep
+        # slab over the pit would have a mean that the 3 % of this test tell from the
+        # mean of the outer zone alone
+        assert cuts["pit"] == (0.0, 9.0)
+        of_outer = (outer, outer.cells_min + outer.cells_per_um * 9.0)
+        with_inner = law([(inner, inner.cells_min), of_outer])
+        assert with_inner[0] > 1.05 * laws["deep", "pit"][0]
 
 
 def test_the_noise_of_a_scan_is_in_the_unit_of_its_picture_and_follows_its_settings() -> None:

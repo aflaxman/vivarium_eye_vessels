@@ -363,36 +363,37 @@ Real data from several sources are used with this package, and their terms diffe
   - network weights trained or fine-tuned on ROSE are not distributed;
   - commercial use, by anyone, needs the permission of the dataset's authors.
 
-- **Real OCTA pictures behind the numbers of the instrument.** The numbers of the device
-  presets, of the randomiser and of the label rules are published values, assumptions and
-  start values, and some of the start values were fitted on, or read from, the exports of real
-  devices and the labels of public sets: ROSE-1 (above), OCTAGON (Díaz et al. 2019;
-  CC BY-NC 4.0), AROMA (CC BY 4.0), the control eyes of a study on Edmond (CC0 1.0),
-  UT-FSOCTA (free for non-commercial scientific research), the traced regions of Giarratano
-  et al. 2020 (CC BY 4.0) and OCTA-500 (Li et al. 2024). The package holds numbers of them
-  and no picture, cites each where its number stands (``EVIDENCE`` and
+- **Real OCTA pictures behind the numbers of the instrument.** The numbers of the device presets,
+  of the randomiser and of the label rules are published values, assumptions and start values, and
+  some of the start values were fitted on, or read from, the exports of real devices and the
+  labels of public sets: ROSE-1 (above), OCTAGON (Díaz et al. 2019; CC BY-NC 4.0), AROMA (CC BY
+  4.0), the control eyes of a study on Edmond (CC0 1.0), UT-FSOCTA (free for non-commercial
+  scientific research), the traced regions of Giarratano et al. 2020 (CC BY 4.0) and OCTA-500 (Li
+  et al. 2024; Creative Commons Attribution, by the page of the set at its host). The package
+  holds numbers of them and no picture, cites each where its number stands (``EVIDENCE`` and
   ``RANDOMISER_EVIDENCE`` of ``octa.presets``, ``octa.randomise.EVIDENCE``,
-  ``octa.labels.POLICY_EVIDENCE``) and downloads none of them. The presets whose numbers rest
-  on OCTAGON or on UT-FSOCTA carry a notice of their own (`Licences`_). Numbers that were
-  measured on a whole label set, its test part included, are marked as start values that are
-  to be measured again on the training part: those of ``angiovue_3mm`` and of the presets
-  that carry them, which rest on all 39 scans of ROSE-1, nine of which are its test folder,
-  and four numbers of the label rules. Until they are, a method that was trained on
-  renderings of such a preset, or on such a label, has not left that test part unseen, and a
-  result on it is not to be reported as if it had; the ``README.md`` of every data set names
-  the numbers of its run of which this holds.
+  ``octa.labels.POLICY_EVIDENCE``) and downloads none of them. The presets whose numbers rest on
+  OCTAGON or on UT-FSOCTA carry a notice of their own (`Licences`_). Numbers that were measured on
+  a whole label set, its test part included, are marked as start values that are to be measured
+  again on the training part: those of ``angiovue_3mm`` and of the presets that carry them, which
+  rest on all 39 scans of ROSE-1, nine of which are its test folder, and four numbers of the label
+  rules. Until they are, a method that was trained on renderings of such a preset, or on such a
+  label, has not left that test part unseen, and a result on it is not to be reported as if it
+  had; the ``README.md`` of every data set names the numbers of its run of which this holds.
   `docs/validation.md <docs/validation.md>`__, section 1, has the records and their terms.
 
 Licences
 --------
 
 The package is under the BSD 3-Clause licence of ``LICENSE``. Three presets of the OCTA
-instrument, ``angiovue_3mm``, ``triton_3mm`` and ``triton_6mm``, carry a notice of their own.
-It stands at the head of ``src/vivarium_eye_vessels/octa/presets_noncommercial.py``, the module
-that holds these presets, and in ``presets_noncommercial_notice.txt`` beside it, which is
-shipped with the package. ``vivarium_eye_vessels.octa.presets.terms(name)`` gives the notice of
-a preset (``NOTICE``; None for the three other presets), and a data set in which one of the
-three rendered a scan holds it in its ``README.md`` and in its ``dataset.json``.
+instrument, ``angiovue_3mm``, ``triton_3mm`` and ``triton_6mm``, carry a notice of their own. It
+stands at the head of ``src/vivarium_eye_vessels/octa/presets_noncommercial.py``, the module that
+holds these presets, and in ``presets_noncommercial_notice.txt`` beside it, which is shipped with
+the package. ``vivarium_eye_vessels.octa.presets.terms(name)`` gives the notice of a preset
+(``NOTICE``; None for the three other presets), and a data set in which one of the three rendered
+a scan holds it in its ``README.md``, in its ``dataset.json`` and in the folders of its harness.
+The help of ``octa_dataset`` marks the three presets, and a run with one of them prints a line
+that says so.
 
 Documentation
 -------------
@@ -433,7 +434,7 @@ Development
 
 ::
 
-  (vivarium_eye_vessels) :~$ pytest                # all tests, about 23 minutes on four shared cores
+  (vivarium_eye_vessels) :~$ pytest                # all tests, about 29 minutes on four shared cores
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
@@ -445,4 +446,9 @@ masks of the field, which no command fetches
 OCTA instrument read test networks that are not part of the repository (``octa_gate/`` in the
 cache directory) and are skipped without them, and one more, which looks for copies of cached
 files in the repository, is skipped while the cache directory holds no data set; no test needs
-a real OCTA picture.
+a real OCTA picture. In one process the tests take 2.0 to 2.1 GB of memory where the HRF data
+are cached, most of it in the tests that measure the real labels. As two processes they take
+1.4 and 1.8 GB::
+
+  (vivarium_eye_vessels) :~$ pytest tests/test_octa_*.py tests/test_vnv_octa_*.py
+  (vivarium_eye_vessels) :~$ pytest tests --ignore-glob='tests/test_octa_*' --ignore-glob='tests/test_vnv_octa_*'

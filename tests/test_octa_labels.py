@@ -87,12 +87,17 @@ from octa_helpers import (
     cached,
     digest,
     digests,
+    event,
     fingerprint,
     forked_tree,
     gate_network,
     little_eye,
     network,
+    plan_of,
+    planted,
     roles,
+    scan_with,
+    strip,
     vessel,
     with_roles,
 )
@@ -120,7 +125,6 @@ from vivarium_eye_vessels.octa.labels import (
     Policy,
     labels,
 )
-from vivarium_eye_vessels.octa.motion import Plan
 from vivarium_eye_vessels.octa.presets import Preset, preset
 from vivarium_eye_vessels.octa.randomise import QUIET, Acquisition
 from vivarium_eye_vessels.octa.scene import Scene, build_scene, legacy_network
@@ -759,6 +763,41 @@ def test_a_record_that_does_not_say_what_happened_in_its_scan_is_refused(
     set_to_move = labels(scene_of_eye, with_settings(shot_of_eye, motion=1.0, blinks=1))
     for name, array in set_to_move.items():
         assert np.array_equal(array, labels_of_eye[name]), name
+
+
+def test_a_plan_whose_lists_do_not_name_what_its_arrays_hold_gives_a_shot_without_labels(
+    eye: Tables,
+) -> None:
+    """A plan of the motion that is made by hand may hold a dark line or a blink in its
+    arrays and name neither in its lists: the acquisition reads the arrays and takes
+    it. The record of its shot then says two things, a map with the line and lists
+    without it, and the labels refuse the shot. The same line and the same blink in a
+    plan that lists them give a shot with labels, which say where they lie."""
+    made = build_scene(*eye, FLAT, small("triton_3mm"))
+    by_arrays = {
+        "a dark line": plan_of(gain={35: 0.6}),
+        "a blink": plan_of(blink=(40, 46)),
+    }
+    for what, plan in by_arrays.items():
+        assert plan.events == () and plan.blinks == (), what
+        shot = scan_with(made, 3, QUIET, [plan])
+        assert (shot.record["line_gain"] != 1).any() or shot.record["blink"].any(), what
+        with pytest.raises(
+            ValueError,
+            match="does not say what happened in its scan.*lists .'events' and 'blinks' "
+            "of every volume. are not those of its maps",
+        ):
+            labels(made, shot)
+    # a plan without a line and without a blink lists all that it holds, which is nothing
+    assert not labels(made, scan_with(made, 3, QUIET, [plan_of()]))["blink"].any()
+
+    dark = event(35, kind="dark", gain=0.6, width=1)
+    listed = planted(100, [dark], [{"line": 40, "lines": 6}])
+    assert np.array_equal(listed.gain, by_arrays["a dark line"].gain)
+    assert np.array_equal(listed.blink, by_arrays["a blink"].blink)
+    found = labels(made, scan_with(made, 3, QUIET, [listed]))
+    assert (found["dark_lines"][35] == np.float32(0.6)).all() and found["blink"][40:46].all()
+    assert found["blink"].sum() == 600 and (found["dark_lines"] != 1).sum() == 100
 
 
 def test_a_filter_that_an_acquisition_does_not_take_is_refused(eye: Tables) -> None:
@@ -1845,89 +1884,6 @@ def test_the_labels_ask_the_composition_for_the_noise_level_and_for_the_tails(
 # ----------------------------------------------------------------------------
 # through the scan: motion and reflectance of the tests' own
 # ----------------------------------------------------------------------------
-def event(
-    line: int, step_um: tuple[float, float] = (0.0, 0.0), hold: int = 1, **its_line: Any
-) -> dict[str, Any]:
-    """An event as the plan of the motion lists it: from the B-scan ``line`` on the eye
-    is displaced by a step (um along x, along y) for ``hold`` B-scans. It has no line
-    of its own unless ``kind`` ("bright" or "dark"), ``strength``, ``gain`` and
-    ``width`` give it one."""
-    return {
-        "line": line,
-        "kind": "none",
-        "strength": 0.0,
-        "gain": 1.0,
-        "width": 0,
-        "step_um": step_um,
-        "hold": hold,
-        **its_line,
-    }
-
-
-def planted(
-    lines: int = 100,
-    events: Sequence[dict[str, Any]] = (),
-    blinks: Sequence[dict[str, int]] = (),
-) -> Plan:
-    """A plan of the tests' own for one volume of so many B-scans. Its arrays are what
-    its events and its blinks say, laid as the plan that is drawn lays them: the steps
-    of events that share a B-scan add, the gains of their dark lines multiply, and a
-    bright line has the strength of the strongest. A blink is given by its first
-    B-scan (``line``) and by the B-scans that it takes (``lines``). Without events and
-    blinks nothing happens in the volume."""
-    offset, bright, gain = np.zeros((lines, 2)), np.zeros(lines), np.ones(lines)
-    for one in events:
-        offset[one["line"] : one["line"] + one["hold"]] += one["step_um"]
-        covered = slice(one["line"], one["line"] + one["width"])
-        bright[covered] = np.maximum(bright[covered], one["strength"])
-        gain[covered] *= one["gain"]
-    blink = np.zeros(lines, dtype=bool)
-    for band in blinks:
-        blink[band["line"] : band["line"] + band["lines"]] = True
-    return Plan(offset, bright, gain, np.zeros(lines), blink, tuple(events), tuple(blinks))
-
-
-def strip(axis: int, line: int, step_um: tuple[float, float], hold: int) -> dict[str, Any]:
-    """A strip of the merged picture as the plan of the motion lists it: so many rows
-    (axis 0) or columns (axis 1) from a first one, displaced by a step in um."""
-    return {"axis": axis, "line": line, "step_um": step_um, "hold": hold}
-
-
-def scan_with(
-    made: Scene,
-    seed: int,
-    scan: Acquisition,
-    plans: Sequence[Plan] | None = None,
-    strips: Sequence[dict[str, Any]] = (),
-    slabs: Sequence[str] | None = None,
-    reflectance: np.ndarray | None = None,
-) -> Shot:
-    """One scan of a scene with what a test plants in it: a plan for each volume in the
-    place of the plan that is drawn, with strips in the place of those that are drawn,
-    and a reflectance, its logarithm (base 10) at every A-scan, in the place of the
-    one that is drawn. Everything else of the scan is that of its seed and its
-    settings, and what is not given is drawn."""
-    with pytest.MonkeyPatch.context() as patch:
-        if plans is not None:
-            assert len(plans) == made.preset.volumes
-            patch.setattr(
-                motion, "plan", lambda device, seed, volume, amount, blinks: plans[volume]
-            )
-            patch.setattr(motion, "strips_drawn", lambda device, seed, amount: tuple(strips))
-        if reflectance is not None:
-            nothing = np.zeros(reflectance.shape)
-            parts = {"signal": nothing, "vignette": nothing, "tilt": nothing}
-            patch.setattr(
-                compose,
-                "reflectance",
-                lambda shape, acquisition, seed: (
-                    reflectance.astype(np.float64),
-                    {**parts, "floaters": reflectance.astype(np.float64)},
-                ),
-            )
-        return acquire(made, seed, scan, slabs)
-
-
 def marked_by_the_record(found: dict[str, np.ndarray]) -> np.ndarray:
     """The pixels at which the labels of a shot say that the movement of the eye or a
     blink acted: on a bright or a dark line, in the band of a blink, or where an
@@ -3793,6 +3749,308 @@ def test_a_level_in_standard_deviations_reads_two_numbers_of_the_picture_and_no_
     # a picture without a spread has no level: nothing is marked
     flat = with_picture(shot, "superficial", np.full(picture.shape, 40.0))
     assert not marked(flat, 1.0).any() and not marked(flat, -1.0).any()
+
+
+def on_row(row: int, device: Preset) -> float:
+    """The y (mm) of the centres of the A-scans of a row of a picture of a preset about
+    the origin: a vessel along it has its ridge on that row."""
+    return device.field_mm / 2 - (row + 0.5) * device.field_mm / device.a_scans
+
+
+def black_for(one_grey_level_v: float, white_v: float = 1.3) -> float:
+    """The black at which one grey level above it, of a display with a given white,
+    stands at a given level: black + (white - black) / 255."""
+    return (one_grey_level_v - white_v / 255.0) / (1.0 - 1.0 / 255.0)
+
+
+def four_records(slab: str) -> dict[str, Policy]:
+    """The records of a slab that ask a vessel as a whole or piece by piece, and whether
+    it is seen or not, under the names ``whole_seen`` to ``pieces_all``."""
+    whole = Policy(slab=slab, kinds=(3,))
+    return {
+        "whole_seen": whole,
+        "whole_all": dataclasses.replace(whole, seen=False),
+        "pieces_seen": dataclasses.replace(whole, whole=False),
+        "pieces_all": dataclasses.replace(whole, whole=False, seen=False),
+    }
+
+
+def test_a_vessel_is_seen_from_the_level_that_hides_it_and_not_from_below() -> None:
+    """A record that asks whether a vessel is seen keeps it where its ridge stands at
+    the level of its place or above, piece by piece as for a whole vessel. A capillary
+    along a row of the picture has one ridge in all its pieces. With the black of the
+    shot so high that one grey level above it stands at the ridge over 0.7, the vessel
+    is expected at 0.7 of the level, give or take the tenth by which the expected ridge
+    and the ridge of the picture differ: no record with ``seen`` chooses it, and one
+    without does. At the ridge over 1.4 every record chooses it."""
+    device = small()
+    made = build_scene(
+        *network([vessel((0.0, on_row(30, device)), 0.0, 8.0, 50.0, speed=2.0)]),
+        FLAT,
+        device,
+    )
+    shot = acquire(made, 0, QUIET)
+    ridge = float(shot.linear["superficial"].max())
+    assert 0.6 < ridge < 0.8 and shot.record["white"] == 1.3
+    records = four_records("superficial")
+
+    def chosen(share_of_the_level: float) -> dict[str, np.ndarray]:
+        moved = with_settings(shot, black_shift=black_for(ridge / share_of_the_level))
+        assert one_grey_level(device, moved) == pytest.approx(ridge / share_of_the_level)
+        return labels(made, moved, ["superficial"], policies=records)
+
+    below, above = chosen(0.7), chosen(1.4)
+    line = above["centreline_superficial"] > 0
+    assert line.sum() == 100 and np.array_equal(below["centreline_superficial"] > 0, line)
+    assert all(np.array_equal(above[name], line) for name in records)
+    assert not below["whole_seen"].any() and not below["pieces_seen"].any()
+    assert np.array_equal(below["whole_all"], line)
+    assert np.array_equal(below["pieces_all"], line)
+    # what the scan can show follows the same level
+    assert not below["visible_superficial"].any() and above["visible_superficial"].any()
+
+
+def test_the_level_of_a_display_is_one_grey_level_over_its_gain() -> None:
+    """The level that hides a vessel in a scan without static noise is one grey level
+    above the black of the shot, in the units before the display gain: over the gain.
+    With a gain of 2 and one grey level at 1.4 of its ridge, a vessel stands at 1.4 of
+    the level; with a gain of a half and one grey level at 0.7 of its ridge, at 0.7 of
+    it. Without the division the two would be the other way round."""
+    device = small()
+    made = build_scene(
+        *network([vessel((0.0, on_row(30, device)), 0.0, 8.0, 50.0, speed=2.0)]),
+        FLAT,
+        device,
+    )
+    shot = acquire(made, 0, QUIET)
+    ridge = float(shot.linear["superficial"].max())
+    record = {"asked": Policy(slab="superficial", kinds=(3,), whole=False)}
+
+    def found(display_gain: float, one_grey_over_ridge: float) -> dict[str, np.ndarray]:
+        moved = with_settings(
+            shot,
+            display_gain=display_gain,
+            black_shift=black_for(one_grey_over_ridge * ridge),
+        )
+        level = one_grey_level(device, moved)
+        assert level == pytest.approx(one_grey_over_ridge * ridge / display_gain)
+        return labels(made, moved, ["superficial"], policies=record)
+
+    bright, dim = found(2.0, 1.4), found(0.5, 0.7)
+    assert bright["asked"].sum() == 100 and bright["visible_superficial"].any()
+    assert not dim["asked"].any() and not dim["visible_superficial"].any()
+    # the same two blacks at a gain of 1: the vessel below the level, and above it
+    assert not found(1.0, 1.4)["asked"].any() and found(1.0, 0.7)["asked"].sum() == 100
+
+
+def test_the_level_has_a_floor_of_a_thousandth_of_the_unit(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """One grey level above the black is a level above 0 only while the black is. The
+    randomiser shifts the black of a scan to either side, and where it lies a grey
+    level or more below 0, as where the white of a display lies next to its black, the
+    level would be 0 or below: a vessel whose blood is at rest would then stand at its
+    level, and a vessel with flow at a level below 0, which no ratio can be read from.
+    So the level is not taken below 0.001 V. With the black at -0.01 V a vessel with
+    flow is seen and one at rest is not; and a trace of flow, which a stand-in for the
+    composition leaves of the vessel, is seen from 0.001 V on."""
+    device = small()
+    tables = network(
+        [
+            vessel((0.0, on_row(30, device)), 0.0, 8.0, 50.0, speed=2.0),
+            vessel((0.0, on_row(70, device)), 0.0, 8.0, 50.0, speed=0.0),
+        ]
+    )
+    made = build_scene(*tables, FLAT, device)
+    shot = acquire(made, 0, dataclasses.replace(QUIET, black_shift=-0.01))
+    assert one_grey_level(device, shot) < -0.004
+    records = four_records("superficial")
+
+    found = labels(made, shot, ["superficial"], policies=records)
+
+    lines = found["centreline_superficial"] > 0
+    assert lines[30].sum() == lines[70].sum() == 100 and lines.sum() == 200
+    for name in ("whole_seen", "pieces_seen"):
+        assert np.array_equal(found[name][:50], lines[:50]), name
+        assert not found[name][50:].any(), name
+    assert np.array_equal(found["whole_all"], lines)
+    visible = found["visible_superficial"]
+    assert visible[:50].sum() > 100 and not visible[50:].any()
+
+    # a trace of flow: the composition is asked what the reflectance leaves of the flow,
+    # and a stand-in leaves so little that the ridge of the picture would stand at
+    # 0.0007 V, and then at 0.0014 V
+    ridge = float(shot.linear["superficial"].max())
+    shape = (device.a_scans, device.a_scans)
+    stand_in = types.ModuleType(lb.compose.__name__)
+    left_of_the_flow = [1.0]
+
+    def a_trace(log10_reflectance: Any, signal: float, flow_coupling: float) -> np.ndarray:
+        return np.full(shape, left_of_the_flow[0])
+
+    stand_in.flow_factor = a_trace  # type: ignore[attr-defined]
+    monkeypatch.setattr(lb, "compose", stand_in)
+    seen = {}
+    for trace_v in (0.0007, 0.0014):
+        left_of_the_flow[0] = trace_v / ridge
+        seen[trace_v] = labels(made, shot, ["superficial"], policies=records)
+    assert not seen[0.0007]["pieces_seen"].any() and not seen[0.0007]["whole_seen"].any()
+    assert not seen[0.0007]["visible_superficial"].any()
+    assert np.array_equal(seen[0.0014]["pieces_seen"][:50], lines[:50])
+    assert np.array_equal(seen[0.0014]["whole_seen"][:50], lines[:50])
+    assert not seen[0.0014]["pieces_seen"][50:].any()
+
+
+def test_a_piece_at_the_level_of_its_record_is_kept_and_its_grey_holds_the_gain_of_its_slab() -> (
+    None
+):
+    """A level in standard deviations is that of the grey that the display gives the
+    expected ridge of a vessel in the picture of its slab, and the picture of a slab
+    holds its flow gain. The deep slab of the device has a gain of 1.25. A capillary
+    whose ridge is expected near 0.7 V stands near 0.87 V there: a display with its
+    white at 0.77 V shows it white, and would show it grey without the gain. So its
+    level is that of white, a number that is known to the last digit: a record with
+    exactly that level keeps the piece, and one with the next number above it drops
+    it."""
+    device = small()
+    white = 0.77
+    shown = dataclasses.replace(
+        device, display=dataclasses.replace(device.display, white=white)
+    )
+    assert shown.slabs["deep"].gain == 1.25 and shown.display.black == 0.0
+    tables = network([vessel((0.0, on_row(30, device)), 0.0, 8.0, 150.0, speed=2.0, bed=3)])
+    made = build_scene(*tables, FLAT, shown)
+    shot = acquire(made, 0, QUIET)
+    of_the_picture = float(shot.linear["deep"].max()) / 1.25
+    # the ridge that the labels expect of a capillary on the centres of a row is that
+    # of the picture or up to 7 % less: either is white with the gain and grey without
+    assert white / 1.25 < 0.9 * of_the_picture and of_the_picture < 0.95 * white
+    picture = shot.images["deep"].astype(np.float64)
+    mean, spread = float(picture.mean()), float(picture.std())
+    of_white = (255.0 - mean) / spread
+    assert picture.max() == 255.0 and spread > 10.0 and of_white > 1.0
+
+    def marked(level: float, whole: bool = False) -> np.ndarray:
+        record = Policy(
+            slab="deep", kinds=(3,), level=level, level_unit="sd", whole=whole, seen=False
+        )
+        return labels(made, shot, ["deep"], policies={"asked": record})["asked"]
+
+    at_the_level = marked(of_white)
+    assert at_the_level.sum() == 100 and at_the_level[30].all()
+    assert not marked(float(np.nextafter(of_white, math.inf))).any()
+    # the whole vessel has the level of its pieces: kept a hair below it, dropped above
+    assert np.array_equal(marked(of_white - 1e-9, whole=True), at_the_level)
+    assert not marked(of_white + 1e-9, whole=True).any()
+    # in units of the noise the level of the same vessel is far from that of white
+    in_noise = Policy(slab="deep", kinds=(3,), level=of_white, whole=False, seen=False)
+    assert labels(made, shot, ["deep"], policies={"asked": in_noise})["asked"].sum() == 100
+
+
+def test_the_level_of_a_whole_vessel_weighs_its_pieces_by_their_lengths() -> None:
+    """A capillary of one strand: 400 um of it in 40 pieces with fast blood, and 200 um
+    in 100 pieces of 2 um with blood that is nearly at rest. Two thirds of its length
+    are bright and five sevenths of its pieces are dim, so the mean of the levels of
+    its pieces is less than half of the mean along its length. The level of the whole
+    vessel is the mean along its length: a cut between the two keeps it."""
+    device = small()
+    y = on_row(30, device)
+    fast = np.column_stack([np.linspace(-0.30, 0.10, 41), np.full(41, y)])
+    slow = np.column_stack([np.linspace(0.10, 0.30, 101)[1:], np.full(100, y)])
+    speed = np.concatenate([np.full(40, 2.0), np.full(100, 0.001)])
+    tables = courses([course(np.concatenate([fast, slow]), 8.0, 50.0, speed=speed)])
+    lengths_um = 1000.0 * np.hypot(*np.diff(tables[0][["x", "y"]].to_numpy(), axis=0).T)
+    assert np.allclose(lengths_um[:40], 10.0) and np.allclose(lengths_um[40:], 2.0)
+    made = build_scene(*tables, FLAT, device)
+    shot = acquire(made, 0, QUIET)
+
+    # the level of every piece, read from the picture: the pixel of the row that holds
+    # it, over one grey level; a pixel holds one piece of 10 um or five of 2 um
+    row = shot.linear["superficial"][30].astype(np.float64) / one_grey_level(device, shot)
+    bright, dim = row[20:60], row[60:80]
+    assert bright.min() > 100.0 and dim[3:].max() < 3.0
+    along_the_length = (bright.sum() + dim.sum()) / 60.0
+    of_the_pieces = (bright.sum() + 5.0 * dim.sum()) / 140.0
+    assert of_the_pieces < 0.5 * along_the_length
+
+    def marked(level: float) -> np.ndarray:
+        record = Policy(slab="superficial", kinds=(3,), level=level)
+        return labels(made, shot, ["superficial"], policies={"asked": record})["asked"]
+
+    kept = marked(math.sqrt(of_the_pieces * along_the_length))
+    assert kept[30, 20:80].all() and kept.sum() == 61
+    assert not marked(1.15 * along_the_length).any()
+    # asked piece by piece, the same cut leaves the bright stretch alone
+    by_piece = Policy(
+        slab="superficial",
+        kinds=(3,),
+        level=math.sqrt(of_the_pieces * along_the_length),
+        whole=False,
+    )
+    pieces = labels(made, shot, ["superficial"], policies={"asked": by_piece})["asked"]
+    assert pieces[30, 20:58].all() and not pieces[30, 62:].any()
+
+
+def under_another(covered_to_mm: float, device: Preset) -> Tables:
+    """Two deep capillaries along rows 30 and 70 of the picture of a preset, from x =
+    -0.45 to 0.45 mm, and a superficial one of the same lumen and speed above the
+    first of them, from its left end to ``covered_to_mm``."""
+    upper, lower = on_row(30, device), on_row(70, device)
+    return courses(
+        [
+            course(straight((-0.45, upper), (0.45, upper)), 8.0, 150.0, speed=2.0, bed=3),
+            course(straight((-0.45, upper), (covered_to_mm, upper)), 8.0, 50.0, speed=2.0),
+            course(straight((-0.45, lower), (0.45, lower)), 8.0, 150.0, speed=2.0, bed=3),
+        ]
+    )
+
+
+def test_the_removal_takes_a_whole_vessel_that_lies_under_another_for_most_of_its_length() -> (
+    None
+):
+    """Where the device removes projections from a slab, a vessel is taken for the
+    projection of the vessel above it where its ridge does not stand above the residue
+    times the weight of the tail times the tails setting of the scan times the value
+    of the vessel above. With the residue and the weight of the device, a deep vessel
+    under one that is as bright is its own at a tails setting of 1.5, where the product
+    is a half, and a projection at 6, where it is 2.
+
+    A record that asks whether a vessel is seen drops a whole vessel that is a
+    projection along more than half of its length: with a third of it under the other
+    it is kept whole, with two thirds it is dropped. Piece by piece, the pieces under
+    the other vessel are dropped. A record that does not ask keeps all of it."""
+    device = small()
+    assert device.slabs["deep"].removal and not device.slabs["superficial"].removal
+    of_a_tail = device.removal_residue * device.tail_weight
+    assert 1.5 * of_a_tail == pytest.approx(0.5, abs=0.01) and 6.0 * of_a_tail > 2.0
+    assert device.tail_by_calibre_um == 0.0
+    records = four_records("deep")
+    marked = {}
+    for covered, covered_to in (("a third", -0.15), ("two thirds", 0.15)):
+        made = build_scene(*under_another(covered_to, device), FLAT, device)
+        shot = acquire(made, 0, QUIET)
+        for tails in (1.5, 6.0):
+            found = labels(made, with_settings(shot, tails=tails), ["deep"], policies=records)
+            line = found["centreline_deep"] > 0
+            assert line[30].sum() == line[70].sum() == 92 and line.sum() == 184
+            # the vessel that lies alone is chosen by every record, at any setting
+            assert all(np.array_equal(found[name][50:], line[50:]) for name in records)
+            marked[covered, tails] = {name: found[name][30] for name in records}
+            for name in ("whole_all", "pieces_all"):
+                assert np.array_equal(found[name], line), (covered, tails, name)
+    whole, under = line[30], np.arange(100)
+    for covered in ("a third", "two thirds"):
+        # with light tails nothing is taken for a projection
+        assert np.array_equal(marked[covered, 1.5]["whole_seen"], whole), covered
+        assert np.array_equal(marked[covered, 1.5]["pieces_seen"], whole), covered
+    assert np.array_equal(marked["a third", 6.0]["whole_seen"], whole)
+    assert not marked["two thirds", 6.0]["whole_seen"].any()
+    # piece by piece: dropped under the other vessel, kept beside it, but for the two
+    # pixels at its end over which the smoothing spreads it
+    for covered, ends_at in (("a third", 35), ("two thirds", 65)):
+        pieces = marked[covered, 6.0]["pieces_seen"]
+        assert not pieces[under < ends_at - 2].any(), covered
+        assert np.array_equal(pieces[ends_at + 2 :], whole[ends_at + 2 :]), covered
 
 
 def test_the_labels_of_a_shot_do_not_read_its_noise(

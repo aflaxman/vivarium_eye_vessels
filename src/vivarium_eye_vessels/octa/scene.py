@@ -1158,7 +1158,10 @@ def legacy_network(
 
     A scene of such a network says in its notes what it is, and no label that keeps or
     drops a whole vessel can be made for it. ``ValueError`` names what keeps a network
-    from being read even so.
+    from being read even so. A network of the exchange format is refused: its
+    description has a ``format_version``, its pieces have their roles and their
+    strands, and the instrument reads it as it is; taken through here it would lose
+    both.
     """
     if depths_um is not None and layer_grid is not None:
         raise ValueError(
@@ -1172,6 +1175,14 @@ def legacy_network(
             )
     if not isinstance(meta, Mapping):
         raise ValueError(f"The description of a network (meta) is a dict; got {_kind(meta)}.")
+    if "format_version" in meta:
+        raise ValueError(
+            "The description of the network has a format_version "
+            f"({_shortened(meta['format_version'])}): it is a network of the exchange "
+            "format, which the instrument reads as it is, with the roles and the strands "
+            "of its pieces, and no network of before the format had a version "
+            "(legacy_network; for a data set legacy_networks, --legacy-networks)."
+        )
     if "kind" not in segments.columns:
         raise ValueError(
             "The segments lack the column 'kind', from which the role of a piece is made."
@@ -1297,7 +1308,7 @@ def build_scene(
     the surfaces are the same afterwards, and the same arguments give the same scene.
     """
     check_network(nodes, segments, meta)
-    _check_preset(preset)
+    check_preset(preset)
     if not callable(getattr(surfaces, "boundary", None)):
         raise ValueError(
             "The surfaces of a scene are those of surfaces.from_layer_grid or "
@@ -1400,9 +1411,11 @@ def build_scene(
     )
 
 
-def _check_preset(preset: Any) -> None:
+def check_preset(preset: Any) -> None:
     """Refuse what is no preset, and a preset whose pattern cannot be laid out or whose
-    lumens cannot be drawn, by the name of the field that is wrong."""
+    lumens cannot be drawn, by the name of the field that is wrong: a pattern that is
+    not square, without A-scans or without a field, and a beam or an inset of the lumen
+    below 0. :func:`build_scene` asks this of its preset, with a ``ValueError``."""
     if not isinstance(preset, Preset):
         raise ValueError(
             "A scene is built for a Preset (presets.PRESETS, presets.preset); got "

@@ -38,6 +38,10 @@ these presets are drawn in the place of the randomiser's own, and
 ``RANDOMISER_EVIDENCE`` where that number comes from and against what two more numbers
 of the randomiser were set.
 
+The package follows names: it knows these presets by theirs. What is made of one of
+them under another name is no preset that the package knows, and is its maker's own to
+mark.
+
 The module holds numbers and text. It reads no file and imports nothing of the package.
 """
 
@@ -649,8 +653,8 @@ _row(
         f"F: Data: {_ROSE_ALL}. Statistic: the plateau of wide vessels between the "
         "pictures of the device, as the standard deviation of its logarithm: 0.034.",
         "D: 0: the white of this preset is set for every picture, so a gain before the "
-        "display changes no picture. Between the pictures of OCTAGON the plateau varies "
-        "by 0.013.",
+        f"display changes no picture. Between the pictures of {_OCTAGON} the plateau "
+        "varies by 0.013.",
     ),
 )
 
@@ -696,7 +700,10 @@ RANDOMISER_EVIDENCE: dict[str, str] = {
     "motion_shape": (
         f"F: Data: {_OCTAGON}, 36 eyes of 6 mm. Statistic: the count of bright lines "
         "per picture, which varies more between pictures than a Poisson number does: "
-        f"mean 0.56, variance 0.91. {_EARLIER}"
+        "mean 0.56, variance 0.91. The 1.5 is a start value: the number that an "
+        "earlier form of the chain held for that spread, carried over as it was. It is "
+        "not what these two numbers give by themselves, a shape of 0.90 as the square "
+        "of the mean over the variance less the mean. To be fitted again."
     ),
     "background_sd": _SPREAD_ASSUMED,
     "black_shift_sd": _SPREAD_ASSUMED,

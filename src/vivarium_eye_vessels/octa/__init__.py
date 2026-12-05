@@ -52,17 +52,18 @@ that retina. The package has no Vivarium dependency.
   raster draw every cell, cuts the slabs of the preset at every A-scan and gives every
   piece of the network the weight of its flow (``flow_weight``). A ``Scene`` is not
   changed afterwards: it has the cells (``Scene.cell``), the slabs, the pieces, each
-  with the numbers of its two nodes, counts and notes, and it keeps for later scans
-  what was computed for the width of a beam.
-  ``check_network`` refuses, by the name of the entry, a network that the instrument
-  cannot read; ``border_um`` says how far beyond its field a preset reads one; and
-  ``legacy_network`` makes a network of before the exchange format had a version into
-  one that is read. The counts of a scene say how many of its pieces are longer than
-  the 15 um that a piece is to be at most (``segments_over_15um``), and its notes that
-  a network was made without a solve of its flow. A role of the exchange format is
-  read by what it is and never by its number or its name: of a piece the instrument
-  asks whether it is a drawn vessel, and where it writes a role itself, it finds the
-  role in the tables of the format.
+  with the numbers of its two nodes, counts and notes, and it keeps for later scans what
+  was computed for the width of a beam. ``check_network`` refuses, by the name of the
+  entry, a network that the instrument cannot read, and ``check_preset`` a preset whose
+  pattern cannot be laid out; ``border_um`` says how far beyond its field a preset reads
+  a network; and ``legacy_network`` makes a network of before the exchange format had a
+  version into one that is read, and refuses a network of the format, which is read as
+  it is. The counts of a scene say how many of its pieces are longer than the 15 um that
+  a piece is to be at most (``segments_over_15um``), and its notes that a network was
+  made without a solve of its flow. A role of the exchange format is read by what it is
+  and never by its number or its name: of a piece the instrument asks whether it is a
+  drawn vessel, and where it writes a role itself, it finds the role in the tables of
+  the format.
 - :mod:`~vivarium_eye_vessels.octa.randomise` holds what differs between two scans with
   one device: the frozen record ``Acquisition`` with the fourteen settings of a scan
   (``Acquisition()`` is the nominal scan, ``QUIET`` the scan that shows the noise-free
@@ -98,40 +99,45 @@ that retina. The package has no Vivarium dependency.
 - :mod:`~vivarium_eye_vessels.octa.acquire` is one scan of a scene. ``acquire(scene,
   seed, acquisition, slabs)`` draws the motion of the scan, lays the beam of the scan
   over every depth cell (``cell_under_beam``), reads the cells at the A-scans, each at
-  the place to which it is displaced (``cells_at_a_scans``, which a scene keeps for
-  the width of a beam and the scan without a displacement), counts from the top the
-  looks of blood that each A-scan sees (``looks_seen``), gives every cell the speckle
-  of the largest of its looks (``speckle_normals``, ``largest_look``), projects every
-  slab (``project``) and, a second time, the cells above a slab for the tail that the
-  vessels above leave in it, dims the B-scans of dark lines and takes those of a blink
-  away, merges the volumes and smooths them (``merged``), composes every slab of its
-  flow, its tail and its static noise, raises the bright lines, and displays and
-  exports the pictures (``processed``, ``white_of_shot``, ``grey_levels``,
-  ``exported``). It returns a ``Shot``: the exported picture of every slab that was
-  asked for, the same before the display curve in units of V, the noise-free signal,
-  for a slab from which the device removes projections the picture before the
-  removal, and a record of what acted where, with the forms of the preset that the
-  pictures were made with (``forms``), the reflectance of the scan, the masks of
-  where a tail acted and what moved: the events and the blinks of every volume, the
-  strips, the shift with which every A-scan read its cells (``shift_px``), and maps
-  of the lines that were raised, dimmed or lost. ``acquire`` takes every scan:
-  ``Acquisition()`` is the nominal scan of the device, ``Acquisition(motion=0)`` the
-  nominal scan without motion and ``Acquisition(background=0, tails=0, motion=0)`` the
-  scan with speckle and nothing else.
+  the place to which it is displaced (``cells_at_a_scans``, which a scene keeps for the
+  width of a beam and the scan without a displacement), counts from the top the looks of
+  blood that each A-scan sees (``looks_seen``), gives every cell the speckle of the
+  largest of its looks (``speckle_normals``, ``largest_look``), projects every slab
+  (``project``) and, a second time, the cells above a slab for the tail that the vessels
+  above leave in it, dims the B-scans of dark lines and takes those of a blink away,
+  merges the volumes and smooths them (``merged``), composes every slab of its flow, its
+  tail and its static noise, raises the bright lines, and displays and exports the
+  pictures (``processed``, ``white_of_shot``, ``grey_levels``, ``exported``). It returns
+  a ``Shot``: the exported picture of every slab that was asked for, the same before the
+  display curve in units of V, the noise-free signal, for a slab from which the device
+  removes projections the picture before the removal, and a record of what acted where,
+  with the forms of the preset that the pictures were made with (``forms``), the
+  reflectance of the scan, the masks of where a tail acted and what moved: the events
+  and the blinks of every volume, the strips, the shift with which every A-scan read its
+  cells (``shift_px``), and maps of the lines that were raised, dimmed or lost.
+  ``acquire`` takes every scan: ``Acquisition()`` is the nominal scan of the device,
+  ``Acquisition(motion=0)`` the nominal scan without motion and
+  ``Acquisition(background=0, tails=0, motion=0)`` the scan with speckle and nothing
+  else. ``check_scan(preset, seed, acquisition, slabs)`` refuses what ``acquire`` would
+  refuse of a preset and of the settings of a scan, without a scene and without a
+  picture: whoever makes many scans asks it of each before the first is taken.
+  ``ends_of_filter`` says how many pixels from its centre the filter of a beam ends.
 - :mod:`~vivarium_eye_vessels.octa.compose` is what a scan lays beside the flow of a
   slab, and the rule by which a slab is composed. ``reflectance`` gives the reflectance
   of a scan at every A-scan from its signal strength, its tilt, its vignette and the
   shadows of its floaters; ``flow_factor`` and ``noise_gain`` what that makes of flow
   and of noise. ``zone_fields`` draws the random fields of the two noise zones of a
-  preset for a scan, and ``static_noise`` gives the noise of a slab from them: at
-  every A-scan the largest of K values, K growing with the thickness of the tissue
-  there. Given a number in the place of a field it is the level that the noise of a
-  place stays below in that share of all scans. ``tail_weights`` is the weight of the
-  copy that the vessels above a slab leave in it, one number or by the calibre of the
-  vessel. ``composed`` makes the slab of the three: the largest of flow times the flow
-  gain of the slab, tail and noise, and where the device removes projections the flow
-  that stands out from what is left of the tail (``Composition``, with the slab before
-  the removal and three masks).
+  preset for a scan, and ``static_noise`` gives the noise of a slab from them: at every
+  A-scan the largest of K values, K growing with the thickness of the tissue there; a
+  zone that has no thickness at an A-scan, as the inner zone in a pit, gives its noise
+  there only to a slab whose rule holds the rule of the zone, so the deep slab of a pit
+  has the noise of the outer zone alone. Given a number in the place of a field it is
+  the level that the noise of a place stays below in that share of all scans.
+  ``tail_weights`` is the weight of the copy that the vessels above a slab leave in it,
+  one number or by the calibre of the vessel. ``composed`` makes the slab of the three:
+  the largest of flow times the flow gain of the slab, tail and noise, and where the
+  device removes projections the flow that stands out from what is left of the tail
+  (``Composition``, with the slab before the removal and three masks).
 - :mod:`~vivarium_eye_vessels.octa.labels` gives a shot its truth. ``labels(scene,
   shot, slabs, fine, policies)`` returns arrays on the grid of the exported picture,
   each drawn from the network and the record of the shot and never detected in the
@@ -162,24 +168,29 @@ that retina. The package has no Vivarium dependency.
 - :mod:`~vivarium_eye_vessels.octa.dataset` writes scans with their labels as a data
   set, and is the command ``octa_dataset``. ``write_dataset(out, eyes, presets, fields,
   ...)`` builds one scene for every eye, field of view and preset (``scene_of`` gives
-  one in memory), draws and takes its scans, and writes for every scan the pictures
-  of its slabs, one file with all its labels and, last, its row.
-  ``finish_dataset(out)`` writes from the rows what the scans share: two tables, the
-  folders in the layout of the evaluation harness with whole eyes on either side of
-  its cut, a data dictionary and a README that is computed from the run. Several
-  commands with eyes of their own may fill one directory, and a run that was stopped
-  is taken up again. ``TABLES``, ``PICTURES``, ``labels.LABELS`` and ``other_files``
-  are the one source of the data dictionary, and ``check_dictionary(out)`` refuses a
-  data set that they do not describe. ``KNOWN_MISSES`` lists what the pictures are
-  known not to show as real ones do, ``DATASET_STREAMS`` numbers the streams of random
-  numbers of the command, ``FIXATION_SD_MM`` is the spread of the fixation offset of a
-  scene, and ``FORMAT_VERSION`` the version of the layout of a data set. The package
-  has no generator of capillary beds yet: the command reads the networks that it is
-  given and refuses a run without them. Every scan of a data set is rendered as the
-  randomiser draws it, with its motion and its blinks. A data set in which a preset
-  that carries the notice rendered a scan says so: its README holds the notice, those
-  presets and the number of scans of each, and ``dataset.json`` their names
-  (``noncommercial_presets``) and the notice (``notice``).
+  one in memory), draws and takes its scans, and writes for every scan the pictures of
+  its slabs, one file with all its labels and, last, its row. ``finish_dataset(out)``
+  writes from the rows what the scans share: two tables, the folders in the layout of
+  the evaluation harness with whole eyes on either side of its cut, a data dictionary
+  and a README that is computed from the run. Several commands with eyes of their own
+  may fill one directory, and a run that was stopped is taken up again. ``TABLES``,
+  ``PICTURES``, ``labels.LABELS`` and ``other_files`` are the one source of the data
+  dictionary, and ``check_dictionary(out)`` refuses a data set that they do not
+  describe. ``KNOWN_MISSES`` lists what the pictures are known not to show as real ones
+  do, ``DATASET_STREAMS`` numbers the streams of random numbers of the command,
+  ``FIXATION_SD_MM`` is the spread of the fixation offset of a scene, and
+  ``FORMAT_VERSION`` the version of the layout of a data set. The package has no
+  generator of capillary beds yet: the command reads the networks that it is given and
+  refuses a run without them. Every scan of a data set is rendered as the randomiser
+  draws it, with its motion and its blinks. A run that cannot be made is refused before
+  anything is written: one whose networks do not hold its scenes, as far as their
+  descriptions say, one of which the chain would refuse a scan (``acquire.check_scan``),
+  and a preset with more than 512 A-scans a side or with pictures of more than 1,024
+  pixels, which is what keeps a process within 2 GB. A data set in which a preset that
+  carries the notice rendered a scan says so: its README holds the notice, those presets
+  and the number of scans of each, ``dataset.json`` their names
+  (``noncommercial_presets``) and the notice (``notice``), and the folders of the
+  harness of such a preset the notice as well.
 
 The interface, in the order of its use: ``scene.check_network(nodes, segments, meta)``,
 ``surfaces.from_layer_grid(grid) -> Surfaces`` or ``surfaces.flat(depths_um) ->

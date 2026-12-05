@@ -158,7 +158,11 @@ with displaced A-scans it is the mean over the volumes. The label does not follo
 the software of a device takes away after the composition (row offsets, a local
 background), nor the bright lines of a scan, which lift tissue and vessel towards free
 flow alike and are marked by ``bright_lines``. The level is not taken below a
-thousandth of V, where the black of a shot lies a grey level or more below 0.
+thousandth of V. That floor is for the shots in which one grey level above the black is
+no level above 0: where the black of a shot lies a grey level or more below 0, which
+the black shift of a scan can bring about, and where the white of a display lies next
+to its black. Without it a vessel whose blood is at rest would stand at its level
+there, and the ratio of a ridge to its level could not be read.
 
 The labels read the record of a shot and none of its noise. Two scans of a scene with
 the same settings have the same labels, but for what the seed of a scan puts into its
@@ -255,10 +259,10 @@ from vivarium_eye_vessels.octa import compose, raster
 from vivarium_eye_vessels.octa.acquire import (
     FAST_AXES,
     Shot,
-    _ends_of_filter,
     beam_sigmas_px,
     beam_um,
     cell_under_beam,
+    ends_of_filter,
     grey_levels,
     looks_seen,
 )
@@ -293,7 +297,8 @@ _HALF_HEIGHT = 0.5
 # The level of the static noise at a place is the value that it stays below in this
 # share of the scans.
 _NOISE_SHARE = 0.975
-# The level that hides a vessel is not taken below this, in units of V.
+# The level that hides a vessel is not taken below this, in units of V: one grey level
+# above the black of a shot is 0 or less where that black lies below 0.
 _LEAST_LEVEL_V = 1e-3
 # The kinds of vessel, the units of a level and the ways of drawing that a policy names.
 _KINDS = tuple(interchange.KIND_NAMES)
@@ -1306,7 +1311,7 @@ def _read_displaced(
     grid, preset = scene.grid, scene.preset
     f, margin = FINE_PER_A_SCAN, grid.margin_px
     sigma_px = _sigmas_on_grid(preset, beam_fwhm_um, volume)
-    reach = _ends_of_filter(sigma_px)
+    reach = ends_of_filter(sigma_px)
 
     i, j = np.nonzero(moved)
     within = np.arange(f)
@@ -1644,7 +1649,8 @@ def _tail_weight(scan: _Scan, slab: str) -> np.ndarray | float:
 def _level(scan: _Scan, slab: str) -> np.ndarray:
     """The level that hides a vessel of a slab at every A-scan, in units of V before
     the display gain: the level of the static noise, and not below one grey level
-    above the black of the shot."""
+    above the black of the shot, nor below the floor of a thousandth of V, which keeps
+    it above 0 where the black of a shot lies below 0."""
     grid, gain = scan.scene.grid, scan.acquisition.display_gain
     shape = (grid.a_scans, grid.a_scans)
     if gain == 0:

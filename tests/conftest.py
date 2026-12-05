@@ -10,10 +10,11 @@ desktop the viewers would open windows, where a test can only fail or wait.
 The session also has one eye of the default model, which takes several seconds to grow,
 for the tests that look at an eye at its full resolution.
 
-What several test files share lies beside them in a module that is no test file
-(``octa_helpers``) and is imported by its name. The directory of the tests is put on
-the path here for that, so that the import does not depend on the import mode of pytest:
-in the mode "importlib" pytest leaves the path as it is.
+What several test files share lies beside them in modules that are no test files
+(``octa_helpers``, ``octa_presets_noncommercial``) and are imported by their names. The
+directory of the tests is put on the path here for that, so that the import does not
+depend on the import mode of pytest: in the mode "importlib" pytest leaves the path as
+it is.
 """
 
 import os

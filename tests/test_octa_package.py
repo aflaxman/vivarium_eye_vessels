@@ -84,6 +84,7 @@ import inspect
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
 from collections.abc import Iterator
@@ -96,6 +97,7 @@ import pytest
 from octa_helpers import (
     REPOSITORY,
     ROLE_TABLES,
+    SOURCE,
     gate_network,
     instrument_sources,
     little_eye,
@@ -267,6 +269,7 @@ PUBLIC = {
         "check_network",
         "legacy_network",
         "build_scene",
+        "check_preset",
     ),
     "randomise": (
         "STREAMS",
@@ -308,6 +311,7 @@ PUBLIC = {
         "Projection",
         "beam_um",
         "beam_sigmas_px",
+        "ends_of_filter",
         "cell_under_beam",
         "cells_at_a_scans",
         "looks_seen",
@@ -319,6 +323,7 @@ PUBLIC = {
         "white_of_shot",
         "grey_levels",
         "exported",
+        "check_scan",
         "acquire",
     ),
     "labels": (
@@ -355,15 +360,12 @@ PUBLIC = {
 # is also where the labels refuse the smoothing and the beam of a shot. And the tissue
 # that a slab holds at an A-scan, by which a bright line of the acquisition raises it,
 # is counted as the composition counts it for the static noise of the slab: between
-# its bounds and not above the inner surface. And the labels lay the depth cells under
-# the beam again for the A-scans that the eye displaced, in the parts of the fine grid
-# that those read, with as many fine pixels about a part as the filter of the beam
-# reaches: how far that is, the step that lays the beam says, to the acquisition and to
-# the labels.
+# its bounds and not above the inner surface. How far the filter of a beam reaches,
+# which the labels ask of the step that lays the beam, is no name of this list: it is a
+# public name of the acquisition (ends_of_filter).
 TAKEN_FROM_ANOTHER_MODULE = {
     ("acquire", "compose"): ("_MOST_SIGMA_PX", "_inner_surface", "_tissue_between"),
     ("acquire", "presets"): ("_MOST_SPECKLE_DEPTH_UM", "_weibull_quantile"),
-    ("labels", "acquire"): ("_ends_of_filter",),
     ("labels", "compose"): ("_MOST_SIGMA_PX",),
 }
 
@@ -656,7 +658,10 @@ def test_no_test_of_the_instrument_loads_a_test_file() -> None:
     file as a module, neither in an import of its own nor in the text of a script."""
     tests = [source for source in instrument_sources() if source.parent.name == "tests"]
     names = {source.stem for source in tests if source.stem.startswith("test_")}
-    assert len(names) >= 12 and len(tests) == len(names) + 1
+    # beside the test files lie the two modules that they share: the helpers, and the
+    # numbers of the presets that carry a notice
+    shared = sorted(source.stem for source in tests if source.stem not in names)
+    assert len(names) >= 12 and shared == ["octa_helpers", "octa_presets_noncommercial"]
     loaded = re.compile(r"\b(?:import|from)\s+(test_\w+)")
     found = {
         source.name: sorted(names & set(loaded.findall(source.read_text(encoding="utf-8"))))
@@ -726,9 +731,9 @@ def test_no_source_of_the_instrument_finds_a_role_by_its_name() -> None:
     list of the roles would then fail, or find another role: none does."""
     by_name = re.compile(r"roles[\w'\"\])]*\s*\.\s*index\s*\(", flags=re.IGNORECASE)
     sources = instrument_sources()
-    assert (
-        Path(scene.__file__).resolve() in sources and Path(om.__file__).resolve() in sources
-    )
+    # the sources of the checkout, wherever the package that runs was installed
+    assert SOURCE / "octa" / "scene.py" in sources
+    assert SOURCE / "vnv" / "octa_measures.py" in sources
 
     found = {
         source.relative_to(REPOSITORY).as_posix(): by_name.findall(text)
@@ -744,6 +749,64 @@ def test_no_source_of_the_instrument_finds_a_role_by_its_name() -> None:
     ):
         assert by_name.search(lookup), lookup
     assert not by_name.search("fits.index(True)")
+
+
+# The tests of this file that read sources, and a script that runs tests of a file by
+# their names with the package that lies in a given place.
+RULES_OF_THE_SOURCES = (
+    "test_the_names_that_a_module_gives_to_others_are_those_of_a_list",
+    "test_a_name_that_is_a_modules_own_is_taken_by_no_other_but_for_those_of_a_list",
+    "test_every_function_of_the_instrument_says_what_it_takes_and_what_it_gives",
+    "test_no_test_of_the_instrument_loads_a_test_file",
+    "test_no_source_of_the_instrument_finds_a_role_by_its_name",
+)
+WITH_THE_PACKAGE_OF_A_PLACE = """
+import sys
+from pathlib import Path
+
+import pytest
+
+import vivarium_eye_vessels
+
+place, file, *names = sys.argv[1:]
+loaded_from = Path(vivarium_eye_vessels.__file__).resolve().parent
+assert loaded_from == Path(place).resolve(), loaded_from
+tests = [f"{file}::{name}" for name in names]
+sys.exit(pytest.main(["-q", "-p", "no:cacheprovider", *tests]))
+"""
+
+
+def test_the_rules_of_the_sources_hold_with_a_package_that_lies_outside_the_checkout(
+    tmp_path: Path,
+) -> None:
+    """The tests of a checkout are also run with the package as it is installed, which
+    then lies outside the checkout. A test that takes the place of a module that runs
+    for a place of the checkout passes from the source and fails there, and so did the
+    test of the roles. The tests that read sources are therefore run once more, in a
+    process of its own, with a copy of the package that lies elsewhere."""
+    elsewhere = tmp_path / "site" / SOURCE.name
+    shutil.copytree(SOURCE, elsewhere, ignore=shutil.ignore_patterns("__pycache__"))
+    assert REPOSITORY not in elsewhere.parents
+
+    run = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            WITH_THE_PACKAGE_OF_A_PLACE,
+            str(elsewhere),
+            str(Path(__file__).resolve()),
+            *RULES_OF_THE_SOURCES,
+        ],
+        capture_output=True,
+        text=True,
+        cwd=tmp_path,
+        env={**os.environ, "PYTHONPATH": str(elsewhere.parent)},
+    )
+
+    assert run.returncode == 0, run.stdout[-4000:] + run.stderr[-4000:]
+    assert f"{len(RULES_OF_THE_SOURCES)} passed" in run.stdout, run.stdout[-2000:]
+    # every one of them is a test of this file, so a test that is renamed is not lost
+    assert all(callable(globals().get(name)) for name in RULES_OF_THE_SOURCES)
 
 
 # ----------------------------------------------------------------------------
@@ -2365,7 +2428,7 @@ def test_the_labels_take_every_shot_that_the_acquisition_makes() -> None:
     # the filter of a beam reaches is asked of the step that lays the beam
     assert lb._LEAST_LUMEN == chain._LEAST_LUMEN
     assert lb._MOST_SIGMA_PX is chain._MOST_SIGMA_PX is compose._MOST_SIGMA_PX
-    assert lb._ends_of_filter is chain._ends_of_filter
+    assert lb.ends_of_filter is chain.ends_of_filter and "ends_of_filter" in PUBLIC["acquire"]
     assert (lb.FINE_PER_A_SCAN, lb.A_SCANS_BEYOND) == (FINE_PER_A_SCAN, A_SCANS_BEYOND)
 
     device = small_pattern("triton_3mm")

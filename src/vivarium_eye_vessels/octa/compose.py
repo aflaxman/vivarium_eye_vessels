@@ -52,7 +52,7 @@ picture with the two lengths of the zone, wrapped at the edges, as the share of 
 distribution that lies below each (u, between 0 and 1). At an A-scan a zone is the
 largest of K values of its family, K growing as a straight line with the thickness of
 the zone there. A slab takes of a zone the share psi of its thickness that lies in the
-slab, and all of a zone that has no thickness at a place inside the slab:
+slab:
 
     x      the quantile of the family at u^(1 / (psi K)); nothing where psi K is 0
     noise  (offset + scale x) x unit x gain x background, not below 0
@@ -63,10 +63,22 @@ a weaker form of the same field. With ``scale_per_um`` of a zone above 0 its sca
 with the tissue of the zone that the slab holds, t um of it: ``scale`` x (1 +
 ``scale_per_um`` x t). Thicknesses are counted from the inner surface down: where the
 rule of a zone or of a slab puts a bound above that surface, as the rule of the deep
-slab of an AngioVue does in the foveal pit, the part above it is no tissue. Given
-constants in the place of the fields, :func:`static_noise` is the level below which the
-noise of each zone stays in that share of all scans, which is what a label of the
-visible vessels asks for.
+slab of an AngioVue does in the foveal pit, the part above it is no tissue.
+
+Where a zone has no thickness, as the inner zone of an AngioVue has none in the pit,
+no share of it can be measured, and the rules decide: all of the zone, which is its
+least number of cells, goes to a slab whose rule holds the rule of the zone, and
+nothing of it to any other slab. The rule of a slab holds that of a zone when the slab
+begins at the upper bound of the zone or further in and ends at its lower bound or
+further out; two bounds at one surface are compared by their offsets, two at different
+surfaces by the surfaces, in the order in which a retina has them. So the superficial
+slab and the slab of both complexes show the noise of the inner zone in the pit, and
+the deep slab, which begins where that zone ends, shows there the noise of the outer
+zone alone: the numbers of the outer zone were set on deep pictures so.
+
+Given constants in the place of the fields, :func:`static_noise` is the level below
+which the noise of each zone stays in that share of all scans, which is what a label of
+the visible vessels asks for.
 
 **Tails** (:func:`tail_weights`). The tail of the vessels above a slab is a second
 projection of the cells above its top, with a speckle of its own, times a weight. The
@@ -114,7 +126,7 @@ from scipy import ndimage
 from scipy.special import ndtr, ndtri
 
 from vivarium_eye_vessels.octa import raster
-from vivarium_eye_vessels.octa.presets import SlabRule
+from vivarium_eye_vessels.octa.presets import Noise, SlabRule
 from vivarium_eye_vessels.octa.randomise import Acquisition, generator
 from vivarium_eye_vessels.octa.scene import (
     A_SCANS_BEYOND,
@@ -164,6 +176,27 @@ _CALIBRE_OF_TAIL_WEIGHT_UM = 35.0
 # Flow that the removal of projections took away is marked where it was above this level,
 # in units of V.
 _LEAST_REMOVED_FLOW = 0.2
+# The surfaces in the orders in which every retina has them, from the inside: the borders
+# of the layers, and the two surfaces of the Zeiss rule, which lie between the inner
+# surface and the surface fitted to the pigment epithelium, the inner plexiform one above
+# the outer. Where those two lie among the borders of the layers between is not the same
+# in every retina.
+_FROM_THE_INSIDE = (
+    (
+        "ILM",
+        "NFL_GCL",
+        "GCL_IPL",
+        "IPL_INL",
+        "INL_OPL",
+        "OPL_ONL",
+        "HFL_ONL",
+        "ELM",
+        "EZ",
+        "RPE",
+        "BM",
+    ),
+    ("ILM", "ZEISS_IPL", "ZEISS_OPL", "RPE", "BM"),
+)
 
 
 # ----------------------------------------------------------------------------
@@ -323,6 +356,26 @@ def _tissue_between(
     return np.maximum(top_um, inner_um), np.maximum(bottom_um, inner_um)
 
 
+def _not_below(bound: tuple[str, float], other: tuple[str, float]) -> bool:
+    """Whether a bound of a rule, a surface and an offset, lies at another or above it by
+    the rules alone: two bounds at one surface by their offsets, and two at different
+    surfaces where the first surface is the inner one in every retina, whatever their
+    offsets."""
+    (surface, offset), (other_surface, other_offset) = bound, other
+    if surface == other_surface:
+        return offset <= other_offset
+    for order in _FROM_THE_INSIDE:
+        if surface in order and other_surface in order:
+            return order.index(surface) < order.index(other_surface)
+    return False
+
+
+def _holds_the_rule(slab: SlabRule, zone: Noise) -> bool:
+    """Whether the rule of a slab holds the rule of a noise zone: the slab begins at the
+    upper bound of the zone or further in, and ends at its lower bound or further out."""
+    return _not_below(slab.top, zone.top) and _not_below(zone.bottom, slab.bottom)
+
+
 def _quantile(family: str, share: np.ndarray) -> np.ndarray:
     """The quantile of one value of a noise family at shares of 0 to 1: of a number with
     the median 0 whose tails fall as those of the Laplace law, or of the normal law."""
@@ -351,11 +404,15 @@ def static_noise(
     ``background`` the background setting of the scan. From each zone the slab takes
     the largest of psi K values of the family of the zone, at the place u of its field:
     K is ``cells_min`` of the zone and ``cells_per_um`` more for every um of its
-    thickness, and psi the share of that thickness which lies in the slab, or 1 where
-    the zone has no thickness and lies inside the slab. A value is ``offset`` + ``scale``
-    x the quantile, with the scale grown by ``scale_per_um`` for every um of the zone
-    that the slab holds, times unit, gain and background, and not below 0. The slab has
-    the largest value of its zones, and 0 where it holds nothing of either.
+    thickness, and psi the share of that thickness which lies in the slab. Where the
+    zone has no thickness, psi is 1 for a slab whose rule holds the rule of the zone
+    (it begins at the upper bound of the zone or further in and ends at its lower bound
+    or further out, by the surfaces and, at one surface, by the offsets) and 0 for
+    every other slab: in a foveal pit the deep slab of an AngioVue has nothing of the
+    inner zone. A value is ``offset`` + ``scale`` x the quantile, with the scale grown
+    by ``scale_per_um`` for every um of the zone that the slab holds, times unit, gain
+    and background, and not below 0. The slab has the largest value of its zones, and 0
+    where it holds nothing of either.
 
     A field may be one number in the place of an array: with 0.975 for both zones and
     the unit 1 the result is the level, in units of V, below which the noise of each
@@ -365,6 +422,7 @@ def static_noise(
     """
     of_slab = _slab(scene, slab)
     zones, rules = scene.zones, scene.preset.noise
+    slab_rule = scene.preset.slabs[slab]
     if len(fields) != len(zones):
         raise ValueError(
             f"The static noise of a scene has a field for each of its {len(zones)} "
@@ -377,7 +435,12 @@ def static_noise(
         top, bottom = _tissue_between(zone.top_um, zone.bottom_um, inner_um)
         thickness = bottom - top
         held = np.clip(np.minimum(slab_bottom, bottom) - np.maximum(slab_top, top), 0.0, None)
-        share = np.where((slab_top <= top) & (bottom <= slab_bottom), 1.0, 0.0)
+        whole = (slab_top <= top) & (bottom <= slab_bottom)
+        if not _holds_the_rule(slab_rule, rule):
+            # a zone without thickness lies on the bound of two slabs, and is in the
+            # one whose rule holds its rule
+            whole &= thickness > 0
+        share = np.where(whole, 1.0, 0.0)
         np.divide(held, thickness, out=share, where=(thickness > 0) & (share == 0))
         cells = share * (rule.cells_min + rule.cells_per_um * thickness)
         drawn = cells > 0

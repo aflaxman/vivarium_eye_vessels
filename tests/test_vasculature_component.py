@@ -1,16 +1,24 @@
 """The retinal vasculature model as a Vivarium simulation.
 
 ``RetinalVasculature`` and ``VesselNetworkObserver`` are run in process, with a coarse
-plexus that takes a few seconds to grow, and once through ``simulate run``. The shipped
+plexus that takes a few seconds to grow, and through ``simulate run``. The shipped
 specification is built through the V&V helpers.
+
+The observer also writes the vessels of the square fields that it is asked for in depth,
+with their capillary beds. One coarse eye is grown with two small fields, and what is
+written of each is held to the network that the package builds of that field by itself.
+The shipped specification asks for no field: its run writes the files that it wrote
+before the package had capillary beds, and no other.
 """
 
+import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
 from types import SimpleNamespace
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 import numpy as np
 import pandas as pd
@@ -24,6 +32,7 @@ from vivarium_eye_vessels.components.vasculature import (
     ELEMENT_DTYPES,
     EXACT_FLOAT_LIMIT,
     LONGEST_FILE_NAME,
+    NETWORK_FILE_ENDINGS,
     RetinalVasculature,
     VesselNetworkObserver,
     configuration_defaults_of,
@@ -33,9 +42,15 @@ from vivarium_eye_vessels.retina import (
     ARTERY,
     VEIN,
     VESSEL_TYPES,
+    bed_params,
+    capillaries,
+    dataset,
     geometry,
+    interchange,
+    layers,
     network,
     plexus,
+    wiring,
 )
 from vivarium_eye_vessels.vnv import simulation
 
@@ -58,6 +73,36 @@ SNAPSHOT_INTERVAL = MIDWAY_STEP
 EVERY_STEP = {"geometry_interval": 1}
 VOLUME_SHAPE = [60, 50, 6]
 VOLUME_EXTENT = [[-9.0, 9.0], [-7.5, 7.5], [-0.9, 0.9]]
+# Two fields as a model specification lists them, x and y of the centre and the side of
+# each in mm: one that holds the fovea and the terminal ring about it, and one nasal of
+# it, at a centre on no lattice.
+FIELDS = [0.0, 0.0, 0.5, 2.03, 0.47, 0.2]
+# Overrides of the layer model and of the capillary beds that leave their mark on a
+# network: less is asked of the deep bed (mm per mm^2), and less is saved about a field
+# (mm).
+LAYER_OVERRIDES = {"length_dcp": 15.0}
+BED_OVERRIDES = {"margin": 0.2}
+assert LAYER_OVERRIDES["length_dcp"] < layers.LAYER_PARAMS["length_dcp"], "no override"
+assert BED_OVERRIDES["margin"] < bed_params.PARAMS["margin"], "no override"
+# The halo that is built about a field by default, mm, as a message quotes it. It
+# follows the reach of the rules of the beds as that is measured, so no test here holds
+# its value.
+HALO = repr(bed_params.PARAMS["halo"])
+# What the description of a node table holds: nothing of the layers or of the beds.
+DESCRIPTION_OF_AN_EYE = [
+    "table",
+    "seed",
+    "step",
+    "developmental_time_days",
+    "development_complete",
+    "plexus_parameters",
+    "geometry_parameters",
+    "package_version",
+    "units",
+    "anatomy",
+    "geometry_stats",
+    "summary",
+]
 
 
 def configuration(
@@ -94,6 +139,19 @@ def build(
         components=components, configuration=configuration(**settings), logging_verbosity=0
     )
     return sim, vasculature
+
+
+def field_files(seed: int, number: int) -> List[str]:
+    """The names of the four files of the network of a field, as the observer writes
+    them: the fields of a specification are numbered from 0."""
+    return sorted(
+        f"capillaries_seed{seed}_field{number}{ending}" for ending in NETWORK_FILE_ENDINGS
+    )
+
+
+def eye_files(seed: int) -> List[str]:
+    """The names of the two files of the vessel network of an eye."""
+    return [f"vessel_network_seed{seed}.json", f"vessel_network_seed{seed}.parquet"]
 
 
 def expected_elements(vasculature: RetinalVasculature) -> pd.DataFrame:
@@ -533,8 +591,8 @@ def test_a_seed_that_a_floating_point_number_holds_may_come_as_one() -> None:
 
 def test_a_seed_is_as_long_as_the_names_of_its_files_may_be(tmp_path: Path) -> None:
     """The result files are named by the seed. The longest seed whose files a file
-    system can hold is set up, without the growing network and with it, and a longer
-    one where nothing is written
+    system can hold is set up, without the growing network, with it and with the
+    networks of fields, and a longer one where nothing is written
     (``test_configuration_mistakes_are_named`` has the refusals)."""
     directory = tmp_path / "results"
     _, vasculature = build(seed=10**227, observer={"output_directory": str(directory)})
@@ -546,7 +604,19 @@ def test_a_seed_is_as_long_as_the_names_of_its_files_may_be(tmp_path: Path) -> N
     last_step = vasculature.plexus_params["max_steps"]
     longest = f"vessel_network_seed{vasculature.seed}_step{last_step:04d}.parquet"
     assert len(longest) == LONGEST_FILE_NAME
-    for observer in (None, {}):
+    # the longest name of a field is that of its segments; ten fields are numbered with
+    # one digit, and the eleventh takes one from the seed
+    for fields, digits in ((10, 215), (11, 214)):
+        _, vasculature = build(
+            seed=10 ** (digits - 1),
+            observer={
+                "output_directory": str(directory),
+                "snapshot_interval": SNAPSHOT_INTERVAL,
+                "capillary_fields": fields * [0.0, 0.0, 1.0],
+            },
+        )
+        assert max(map(len, field_files(vasculature.seed, fields - 1))) == LONGEST_FILE_NAME
+    for observer in (None, {}, {"capillary_fields": [0.0, 0.0, 1.0]}):
         _, vasculature = build(seed=10**400, observer=observer)
         assert vasculature.seed == 10**400
     assert not directory.exists()
@@ -586,22 +656,112 @@ def test_defaults_are_the_parameters_of_the_engine() -> None:
 
 
 def test_every_parameter_of_the_engine_can_be_written_in_a_model_specification() -> None:
-    """A specification that spells out every default grows the eye of the defaults."""
+    """A specification that spells out every default grows the eye of the defaults, and
+    one that spells out those of the layers and of the capillary beds has the defaults
+    of both in force."""
     defaults = RetinalVasculature.CONFIGURATION_DEFAULTS["retinal_vasculature"]
     written = yaml.safe_load(yaml.safe_dump(defaults))
     assert written == defaults, "a default has a form that YAML does not keep"
     _, vasculature = build(
         plexus_parameters={**written["plexus"], **COARSE_PLEXUS},
-        retinal_vasculature={"geometry": written["geometry"]},
+        retinal_vasculature={
+            name: written[name] for name in ("geometry", "layers", "capillaries")
+        },
     )
     step = plexus.PARAMS["front_speed_mm_per_day"] * STEP_DAYS
     in_force = vasculature.plexus_params
     assert in_force == {**plexus.PARAMS, **COARSE_PLEXUS, "dt": step}
     assert vasculature.geometry_params == geometry.GEOMETRY_PARAMS
+    assert vasculature.layer_params == layers.LAYER_PARAMS
+    assert vasculature.capillary_params == bed_params.PARAMS
     for name, default in plexus.PARAMS.items():
         assert same_form(in_force[name], default), name
     for name, default in geometry.GEOMETRY_PARAMS.items():
         assert same_form(vasculature.geometry_params[name], default), name
+    for name, default in layers.LAYER_PARAMS.items():
+        assert same_form(vasculature.layer_params[name], default), name
+    for name, default in bed_params.PARAMS.items():
+        assert same_form(vasculature.capillary_params[name], default), name
+
+
+def test_the_layers_and_the_capillary_beds_have_their_parameters_as_defaults() -> None:
+    """The defaults of the sections ``layers`` and ``capillaries`` are made of the
+    dictionary of the layer model and of that of the capillary beds, name for name and
+    in their order, so a parameter that either gains can be configured without a line
+    here. Without a word in a specification, the two dictionaries are in force."""
+    defaults = RetinalVasculature.CONFIGURATION_DEFAULTS["retinal_vasculature"]
+    for section, parameters in (
+        ("layers", layers.LAYER_PARAMS),
+        ("capillaries", bed_params.PARAMS),
+    ):
+        assert list(defaults[section]) == list(parameters), section
+        assert defaults[section] == configuration_defaults_of(parameters), section
+        for name, default in parameters.items():
+            listed = isinstance(default, tuple)
+            assert defaults[section][name] == (list(default) if listed else default)
+    assert len(defaults["layers"]) == 77 and len(defaults["capillaries"]) == 164
+    # the four dictionaries are apart: a name that two of them have is two parameters
+    assert not set(layers.LAYER_PARAMS) & set(bed_params.PARAMS)
+    assert set(plexus.PARAMS) & set(bed_params.PARAMS) == {"halo"}
+    assert set(plexus.PARAMS) & set(layers.LAYER_PARAMS) == {"foveal_reach"}
+
+    sim, vasculature = build()
+    assert vasculature.layer_params == layers.LAYER_PARAMS == layers.parameters()
+    assert vasculature.capillary_params == bed_params.PARAMS == capillaries.parameters()
+    assert vasculature.layer_params is not layers.LAYER_PARAMS
+    assert vasculature.capillary_params is not bed_params.PARAMS
+    tree = sim.configuration.retinal_vasculature.to_dict()
+    for section, parameters in (
+        ("layers", layers.LAYER_PARAMS),
+        ("capillaries", bed_params.PARAMS),
+    ):
+        for name, default in parameters.items():
+            assert isinstance(tree[section][name], list) is isinstance(default, tuple)
+
+
+def test_overrides_of_the_layers_and_of_the_beds_are_held_in_their_own_form() -> None:
+    """What a file states of the layers and of the capillary beds comes back as the
+    dictionaries have it: lists as tuples, whole numbers where something is counted and
+    fractions elsewhere, also where the file has a whole number for a fraction, a
+    fraction without a remainder for a count, or a number as text. Everything that it
+    does not state is the default, and the engine is given none of it: the eye is the
+    eye of the seed."""
+    as_yaml = yaml.safe_dump(
+        {
+            "layers": {"length_svp": 25, "rise_svp": [0.3, 55, 0], "zone_cap": "0.9"},
+            "capillaries": {
+                "halo": "1.2",
+                "rounds": 20.0,
+                "drive": [1, 0.5, 0.4],
+                "arms_icp_feed": [2.0, 0.09],
+                "life": [10, 26],
+                "stems": 0,
+            },
+        }
+    )
+    _, vasculature = build(retinal_vasculature=yaml.safe_load(as_yaml))
+    of_layers, of_beds = vasculature.layer_params, vasculature.capillary_params
+    expected_layers = {"length_svp": 25.0, "rise_svp": (0.3, 55.0, 0.0), "zone_cap": 0.9}
+    expected_beds = {
+        "halo": 1.2,
+        "rounds": 20,
+        "drive": (1.0, 0.5, 0.4),
+        "arms_icp_feed": (2, 0.09),
+        "life": (10, 26),
+        "stems": 0,
+    }
+    assert of_layers == {**layers.LAYER_PARAMS, **expected_layers}
+    assert of_beds == {**bed_params.PARAMS, **expected_beds}
+    for name, default in layers.LAYER_PARAMS.items():
+        assert same_form(of_layers[name], default), name
+    for name, default in bed_params.PARAMS.items():
+        assert same_form(of_beds[name], default), name
+    assert [type(value) for value in of_beds["arms_icp_feed"]] == [int, float]
+
+    _, by_default = build()
+    assert vasculature.plexus_params == by_default.plexus_params
+    np.testing.assert_array_equal(vasculature.state["pts"], by_default.state["pts"])
+    pd.testing.assert_frame_equal(vasculature.vessel_nodes(), by_default.vessel_nodes())
 
 
 def test_parameters_of_any_shape_keep_their_form_through_a_configuration() -> None:
@@ -723,11 +883,13 @@ def test_overrides_reach_the_engine_in_its_own_form() -> None:
     [
         (
             {"plexus_parameters": {"hh": 0.3}},
-            "Unknown parameters in retinal_vasculature.plexus",
+            r"Unknown parameters in retinal_vasculature.plexus: \['hh'\]. "
+            r"The engine has: \['",
         ),
         (
             {"retinal_vasculature": {"geometry": {"q_minimum": 1.0}}},
-            "Unknown parameters in retinal_vasculature.geometry",
+            r"Unknown parameters in retinal_vasculature.geometry: \['q_minimum'\]. "
+            r"The engine has: \['",
         ),
         ({"plexus_parameters": {"dt": 0.1}}, "time.step_size"),
         ({"plexus_parameters": {"disc": 4.7}}, "must be a list"),
@@ -850,6 +1012,167 @@ def test_overrides_reach_the_engine_in_its_own_form() -> None:
         (
             {"observer": {"volume_extent": [[-9.0, 9.0], [-9.0, 9.0]]}},
             "vessel_network_observer.volume_extent.*three .min, max. pairs",
+        ),
+        # the layers of the retina and the capillary beds: a name that neither has, a
+        # name that only the other has, and values that they cannot use
+        (
+            {"retinal_vasculature": {"layers": {"t_critical": 50.0}}},
+            r"Unknown parameters in retinal_vasculature.layers: \['t_critical'\]. "
+            r"The layer model has: \['blood_flow', ",
+        ),
+        (
+            {"retinal_vasculature": {"capillaries": {"hallo": 1.0}}},
+            r"Unknown parameters in retinal_vasculature.capillaries: \['hallo'\]. "
+            r"The capillary beds have: \['a1', ",
+        ),
+        (
+            {"retinal_vasculature": {"layers": {"halo": 1.0}}},
+            r"Unknown parameters in retinal_vasculature.layers: \['halo'\]",
+        ),
+        (
+            {"retinal_vasculature": {"capillaries": {"length_svp": 26.9}}},
+            r"Unknown parameters in retinal_vasculature.capillaries: \['length_svp'\]",
+        ),
+        (
+            {"retinal_vasculature": {"capillaries": {"h": 0.2}}},
+            r"Unknown parameters in retinal_vasculature.capillaries: \['h'\]",
+        ),
+        (
+            {"retinal_vasculature": {"layerz": {"zone_cap": 0.9}}},
+            r"retinal_vasculature takes values for .*got \['layerz'\]",
+        ),
+        (
+            {"retinal_vasculature": {"layers": {"length_svp": True}}},
+            "retinal_vasculature.layers.length_svp must be a number like 26.9, got True",
+        ),
+        (
+            {"retinal_vasculature": {"layers": {"length_svp": float("inf")}}},
+            "'length_svp' of the layer model takes finite numbers, like 26.9; got inf",
+        ),
+        (
+            {"retinal_vasculature": {"layers": {"rise_power": 0.5}}},
+            r"retinal_vasculature.layers.rise_power must be a list like "
+            r"\[0.75, 0.5, 0.5\], got 0.5",
+        ),
+        (
+            {"retinal_vasculature": {"layers": {"rise_power": [0.75, 0.5]}}},
+            "'rise_power' of the layer model takes 3 values",
+        ),
+        (
+            {"retinal_vasculature": {"layers": {"zone_cap": 0}}},
+            "'zone_cap' of the layer model takes a share above 0",
+        ),
+        (
+            {"retinal_vasculature": {"capillaries": {"halo": "wide"}}},
+            f"retinal_vasculature.capillaries.halo must be a number like {HALO}, got 'wide'",
+        ),
+        (
+            {"retinal_vasculature": {"capillaries": {"halo": [1.0]}}},
+            rf"retinal_vasculature.capillaries.halo must be a number like {HALO}, got \[1.0\]",
+        ),
+        (
+            {"retinal_vasculature": {"capillaries": {"rounds": 2.5}}},
+            "retinal_vasculature.capillaries.rounds must be a whole number like 24, "
+            "got 2.5",
+        ),
+        (
+            {"retinal_vasculature": {"capillaries": {"drive": [1.3, 0.53]}}},
+            "'drive' of the capillary beds takes 3 values",
+        ),
+        (
+            {"retinal_vasculature": {"capillaries": {"arms_icp_feed": [3.5, 0.085]}}},
+            "retinal_vasculature.capillaries.arms_icp_feed must be a whole number like 3, "
+            "got 3.5",
+        ),
+        (
+            {"retinal_vasculature": {"capillaries": {"arms_icp_feed": [3, 0.085, 1.5]}}},
+            "'arms_icp_feed' of the capillary beds takes 2 values",
+        ),
+        (
+            {"retinal_vasculature": {"capillaries": {"stems": 2}}},
+            "'stems' of the capillary beds is a switch and takes 0 or 1",
+        ),
+        # the fields of the capillary beds
+        (
+            {"observer": {"capillary_fields": 3.0}},
+            "vessel_network_observer.capillary_fields takes the fields .* as one flat "
+            "list of numbers in threes.*got 3.0",
+        ),
+        (
+            {"observer": {"capillary_fields": None}},
+            "vessel_network_observer.capillary_fields takes the fields .*got None",
+        ),
+        (
+            {"observer": {"capillary_fields": [0.0, 0.0]}},
+            r"vessel_network_observer.capillary_fields takes the fields .*in threes"
+            r".*got \[0.0, 0.0\]",
+        ),
+        (
+            {"observer": {"capillary_fields": [[0.0, 0.0, 3.0]]}},
+            r"vessel_network_observer.capillary_fields takes the fields .*one flat list"
+            r".*got \[\[0.0, 0.0, 3.0\]\]",
+        ),
+        (
+            {"observer": {"capillary_fields": [0.0, 0.0, "wide"]}},
+            "vessel_network_observer.capillary_fields takes the fields .*got .*'wide'",
+        ),
+        (
+            {"observer": {"capillary_fields": [0.0, float("nan"), 3.0]}},
+            "vessel_network_observer.capillary_fields takes the fields .*got .*nan",
+        ),
+        (
+            {"observer": {"capillary_fields": [0.0, 0.0, True]}},
+            "vessel_network_observer.capillary_fields takes the fields .*got .*True",
+        ),
+        (
+            {"observer": {"capillary_fields": [0.0, 0.0, 0]}},
+            "vessel_network_observer.capillary_fields: the side of a field is a length "
+            "above 0 mm, and that of field 0 is 0.0",
+        ),
+        (
+            {"observer": {"capillary_fields": [0.0, 0.0, 1.0, 2.0, 0.5, -2.0]}},
+            "vessel_network_observer.capillary_fields: the side of a field is a length "
+            "above 0 mm, and that of field 1 is -2.0",
+        ),
+        (
+            {"observer": {"capillary_fields": [13.0, 3.0, 1.0]}},
+            r"vessel_network_observer.capillary_fields, field 0: A field of 1.0 mm at "
+            r"\(13.0, 3.0\) .* does not lie on the finely meshed part of the retina",
+        ),
+        (
+            {"observer": {"capillary_fields": [0.0, 0.0, 1.0, 3.0, 0.0, 12.0]}},
+            "vessel_network_observer.capillary_fields, field 1: A field of 12.0 mm at "
+            ".* does not lie on the finely meshed part of the retina",
+        ),
+        (
+            {
+                "retinal_vasculature": {"capillaries": {"halo": -0.5}},
+                "observer": {"capillary_fields": [0.0, 0.0, 1.0]},
+            },
+            "vessel_network_observer.capillary_fields, field 0: Parameter 'halo' of the "
+            f"capillary beds is a distance from 0 mm up, like {HALO}; got -0.5",
+        ),
+        (
+            {
+                "seed": 10**215,
+                "observer": {
+                    "output_directory": "results",
+                    "capillary_fields": [0.0, 0.0, 1.0],
+                },
+            },
+            "randomness.random_seed has 216 digits.*capillaries_seed1.*segments.parquet "
+            "would have 256 characters.*a seed has 215 digits at most",
+        ),
+        (
+            {
+                "seed": 10**214,
+                "observer": {
+                    "output_directory": "results",
+                    "capillary_fields": 11 * [0.0, 0.0, 1.0],
+                },
+            },
+            "randomness.random_seed has 215 digits.*would have 256 characters.*a seed "
+            "has 214 digits at most",
         ),
     ],
 )
@@ -1020,6 +1343,351 @@ def test_observer_needs_a_vasculature() -> None:
             configuration={"population": {"population_size": 0}},
             logging_verbosity=0,
         )
+
+
+###################
+# Fields in depth #
+###################
+
+
+@pytest.fixture(scope="module")
+def with_fields(tmp_path_factory: pytest.TempPathFactory) -> SimpleNamespace:
+    """One coarse eye grown in process to its end, with two fields listed for the
+    observer and with overrides of the layers of the retina and of the capillary beds.
+    ``made`` counts what the end of the simulation makes of the eye: its layers, its
+    plan and the networks of its fields."""
+    output_directory = tmp_path_factory.mktemp("field_files")
+    sim, vasculature = build(
+        observer={"output_directory": str(output_directory), "capillary_fields": FIELDS},
+        retinal_vasculature={"layers": LAYER_OVERRIDES, "capillaries": BED_OVERRIDES},
+    )
+    messages: List[str] = []
+    sink = logger.add(
+        lambda message: messages.append(message.record["message"]), level="INFO"
+    )
+    made: Dict[str, int] = {}
+
+    def counted(function: Callable[..., Any]) -> Callable[..., Any]:
+        def call(*args: Any, **kwargs: Any) -> Any:
+            made[function.__name__] = made.get(function.__name__, 0) + 1
+            return function(*args, **kwargs)
+
+        return call
+
+    try:
+        simulation.run_development(sim)
+        with pytest.MonkeyPatch.context() as patched:
+            for module, name in (
+                (capillaries, "eye_layers"),
+                (wiring, "eye_plan"),
+                (capillaries, "network"),
+            ):
+                patched.setattr(module, name, counted(getattr(module, name)))
+            sim.finalize()
+    finally:
+        logger.remove(sink)
+    observer = next(
+        component
+        for component in sim.list_components().values()
+        if isinstance(component, VesselNetworkObserver)
+    )
+    return SimpleNamespace(
+        sim=sim,
+        vasculature=vasculature,
+        observer=observer,
+        output_directory=output_directory,
+        messages=messages,
+        made=made,
+    )
+
+
+def test_observer_writes_the_networks_of_the_listed_fields(
+    with_fields: SimpleNamespace,
+) -> None:
+    """Four files per field beside the two of the eye, named by the seed and by the
+    number of the field in the list, from 0. Each is a network of the exchange format,
+    of its field of this eye: drawn vessels in depth and, between them, the capillaries
+    of the superficial, the intermediate and the deep bed. No flow is solved for it."""
+    directory, observer = with_fields.output_directory, with_fields.observer
+    assert observer.capillary_fields == [(0.0, 0.0, 0.5), (2.03, 0.47, 0.2)]
+    written = sorted(path.name for path in directory.iterdir())
+    assert written == sorted(eye_files(SEED) + field_files(SEED, 0) + field_files(SEED, 1))
+    assert sorted(observer.written) == sorted(directory.iterdir())
+    assert len(set(observer.written)) == len(observer.written)
+
+    told = [message for message in with_fields.messages if "its capillary beds" in message]
+    assert len(told) == len(observer.capillary_fields)
+    for number, (x, y, side) in enumerate(observer.capillary_fields):
+        prefix = directory / f"capillaries_seed{SEED}_field{number}"
+        nodes, segments, meta, layer_grid = interchange.load(prefix)
+        interchange.validate(nodes, segments, meta, layer_grid)
+        assert meta["seed"] == SEED
+        assert meta["field"]["centre"] == [x, y] and meta["field"]["side"] == side
+        assert told[number].startswith(f"Wrote the network of field {number}, {side:g} mm")
+        assert f"{len(segments)} pieces of vessel between {len(nodes)} nodes" in told[number]
+        assert f"{prefix.name}{NETWORK_FILE_ENDINGS[0]}" in told[number]
+
+        # drawn vessels and, by far most of the pieces, capillaries
+        roles = segments["role"].to_numpy()
+        drawn = np.isin(roles, interchange.TREE_ROLES)
+        capillary = segments["kind"].to_numpy() == interchange.CAPILLARY
+        assert drawn.sum() > 50 and capillary.sum() > 2000 and capillary.mean() > 0.8
+        assert set(segments["bed"]) >= set(interchange.BEDS) - {interchange.NFL_BED}
+        assert (nodes["depth"] > 0.0).mean() > 0.99
+        # of the finished eye, and no flow is solved for it
+        assert meta["provenance"]["development_complete"] is True
+        assert meta["provenance"]["step"] == with_fields.vasculature.state["step"]
+        assert meta["flow"]["solved"] is False
+        assert segments[["flow", "speed"]].isna().all().all()
+        assert nodes["pressure"].isna().all()
+    # the first field holds the terminal ring about the fovea, the second none of it
+    ring = [
+        interchange.load(directory / f"capillaries_seed{SEED}_field{number}")[2][
+            "avascular_zone"
+        ]["outline_mm"]
+        for number in (0, 1)
+    ]
+    assert ring[0] is not None and len(ring[0]) > 20 and ring[1] is None
+
+
+def test_the_layers_and_the_plan_of_an_eye_serve_all_of_its_fields(
+    with_fields: SimpleNamespace,
+) -> None:
+    """The layer model of an eye and its plan are made once when a simulation ends,
+    however many fields are listed, and one network is built for each field."""
+    fields = len(with_fields.observer.capillary_fields)
+    assert fields > 1
+    assert with_fields.made == {"eye_layers": 1, "eye_plan": 1, "network": fields}
+
+
+def test_the_network_of_a_field_is_the_one_that_the_package_builds_of_the_eye(
+    with_fields: SimpleNamespace, grown: SimpleNamespace
+) -> None:
+    """What the observer writes of a field is, to the last bit and to the last entry of
+    its description, the network that ``capillaries.network`` builds of that field by
+    itself, of the eye that another simulation grew of the seed, with the layers and the
+    capillary beds of the two sections. So a field does not depend on the fields that
+    are listed with it, and a simulation adds nothing of its own to a network. The two
+    sections are given as they were configured for the first field and, for the second,
+    as the two dictionaries that the component holds for whoever builds a field."""
+    state, table = grown.vasculature.state, grown.final_nodes
+    vasculature = with_fields.vasculature
+    assert state is not vasculature.state
+    sections = (
+        (BED_OVERRIDES, LAYER_OVERRIDES),
+        (vasculature.capillary_params, vasculature.layer_params),
+    )
+    assert len(sections) == len(with_fields.observer.capillary_fields)
+    for number, (x, y, side) in enumerate(with_fields.observer.capillary_fields):
+        beds, of_layers = sections[number]
+        expected = capillaries.network(
+            state, table, (x, y), side, beds, capillaries.eye_layers(state, of_layers)
+        )
+        written = interchange.load(
+            with_fields.output_directory / f"capillaries_seed{SEED}_field{number}"
+        )
+        for table_written, table_expected in zip(written[:2], expected[:2]):
+            pd.testing.assert_frame_equal(table_written, table_expected, check_exact=True)
+        assert written[2] == expected[2]
+        assert list(written[3]) == list(expected[3])
+        for name, surface in expected[3].items():
+            assert written[3][name].dtype == surface.dtype, name
+            np.testing.assert_array_equal(written[3][name], surface)
+
+
+def test_the_two_sections_say_how_a_field_is_built(with_fields: SimpleNamespace) -> None:
+    """The layers of the retina and the capillary beds of a written network are those of
+    ``retinal_vasculature.layers`` and ``retinal_vasculature.capillaries``: the
+    description names every parameter in force, less is saved about the field than by
+    default, and less is asked of the deep bed."""
+    vasculature = with_fields.vasculature
+    assert vasculature.layer_params == {**layers.LAYER_PARAMS, **LAYER_OVERRIDES}
+    assert vasculature.capillary_params == {**bed_params.PARAMS, **BED_OVERRIDES}
+    margin = BED_OVERRIDES["margin"]
+    for number, (x, y, side) in enumerate(with_fields.observer.capillary_fields):
+        nodes, segments, meta, layer_grid = interchange.load(
+            with_fields.output_directory / f"capillaries_seed{SEED}_field{number}"
+        )
+        in_force = meta["parameters"]
+        assert in_force["fields"] == json.loads(json.dumps(vasculature.capillary_params))
+        of_layers = in_force["layers"]["parameters"]
+        assert of_layers == json.loads(json.dumps(vasculature.layer_params))
+        assert of_layers["length_dcp"] == LAYER_OVERRIDES["length_dcp"]
+        assert meta["field"]["margin"] == margin
+
+        # what is saved is the field and its margin, to the nanometre to which the
+        # middle of a piece is rounded; with the default margin it would reach farther
+        reach, step = side / 2 + margin, interchange.GRID_STEP
+        places = nodes[["x", "y"]].to_numpy()
+        middle = (places[segments["a"]] + places[segments["b"]]) / 2
+        from_centre = np.abs(middle - [x, y]).max(axis=0)
+        assert (from_centre <= reach + 1e-6).all() and (from_centre > reach - 0.01).all()
+        for axis, centre in zip("xy", (x, y)):
+            low, high = layer_grid[axis].min(), layer_grid[axis].max()
+            assert centre - reach - step < low <= centre - reach + 1e-9
+            assert centre + reach - 1e-9 <= high < centre + reach + step
+
+
+def test_asking_for_fields_changes_nothing_else_that_is_written(
+    with_fields: SimpleNamespace, grown: SimpleNamespace
+) -> None:
+    """The two files of the eye are, byte for byte, those of a simulation of the same
+    seed that asks for no field and has the layers and the beds of the defaults; and
+    the eye in the simulation is the same after its fields were built: its vessels and
+    its state table."""
+    for name in eye_files(SEED):
+        with_them = (with_fields.output_directory / name).read_bytes()
+        assert with_them == (grown.output_directory / name).read_bytes(), name
+    description = json.loads((with_fields.output_directory / eye_files(SEED)[0]).read_text())
+    assert list(description) == DESCRIPTION_OF_AN_EYE
+    pd.testing.assert_frame_equal(
+        with_fields.vasculature.vessel_nodes(), grown.final_nodes, check_exact=True
+    )
+    pd.testing.assert_frame_equal(
+        with_fields.sim.get_population(ELEMENT_COLUMNS), grown.final, check_exact=True
+    )
+    pd.testing.assert_frame_equal(with_fields.vasculature.elements(), grown.final)
+
+
+@pytest.mark.parametrize(
+    "plexus_parameters, steps, reason",
+    [
+        (COARSE_PLEXUS, 6, "its development is not complete at step 6"),
+        (
+            {**COARSE_PLEXUS, "max_steps": 5},
+            None,
+            r"its development was ended by the step limit of the growth engine "
+            r"\(max_steps = 5\)",
+        ),
+    ],
+    ids=["ends early", "step limit"],
+)
+def test_fields_are_written_of_a_finished_eye_only(
+    plexus_parameters: Dict[str, Any], steps: Optional[int], reason: str, tmp_path: Path
+) -> None:
+    """The capillary beds are those of a finished eye. Where the simulation ends before
+    development is complete, and where the step limit of the engine ended development,
+    the network of the eye is written as before and no field, and a warning says why."""
+    sim, vasculature = build(
+        plexus_parameters=plexus_parameters,
+        observer={"output_directory": str(tmp_path / "results"), "capillary_fields": FIELDS},
+    )
+    said: List[str] = []
+    sink = logger.add(lambda message: said.append(message.record["message"]), level="WARNING")
+    try:
+        if steps is None:
+            simulation.run_development(sim)
+        else:
+            sim.take_steps(steps)
+        sim.finalize()
+    finally:
+        logger.remove(sink)
+    assert dataset.unfinished(vasculature.state)
+    assert sorted(path.name for path in (tmp_path / "results").iterdir()) == eye_files(SEED)
+    about_fields = [message for message in said if "capillary_fields" in message]
+    assert len(about_fields) == 1
+    assert about_fields[0].startswith(
+        "No network of the 2 field(s) of vessel_network_observer.capillary_fields is "
+        "written: the capillary beds are those of a finished eye"
+    )
+    assert re.search(reason, about_fields[0]), about_fields[0]
+
+
+def test_nothing_of_the_beds_is_built_where_nothing_is_asked_for_or_written(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Without a field in the list, the end of a simulation makes no plan, no layers and
+    no network, whatever the eye; and with fields but nowhere to write, as in a
+    simulation that configures no directory, none is built either. With both, the end
+    of the simulation builds the fields."""
+
+    def not_to_be_built(*args: Any, **kwargs: Any) -> None:
+        pytest.fail("the capillary beds of a field are built")
+
+    def finalized(directory: Optional[Path], fields: List[float]) -> None:
+        observer: Dict[str, Any] = {"capillary_fields": fields}
+        if directory is not None:
+            observer["output_directory"] = str(directory)
+        sim, _ = build(observer=observer)
+        sim.take_steps(3)
+        with monkeypatch.context() as patched:
+            # the eye passes for a finished one, so that nothing but the list and the
+            # directory decides
+            patched.setattr(dataset, "unfinished", lambda state: "")
+            for module, name in (
+                (capillaries, "network"),
+                (capillaries, "eye_layers"),
+                (wiring, "eye_plan"),
+            ):
+                patched.setattr(module, name, not_to_be_built)
+            sim.finalize()
+
+    monkeypatch.chdir(tmp_path)
+    finalized(tmp_path / "no_field", [])
+    assert sorted(path.name for path in (tmp_path / "no_field").iterdir()) == eye_files(SEED)
+    finalized(None, FIELDS)
+    assert [path.name for path in tmp_path.iterdir()] == ["no_field"]
+    with pytest.raises(
+        pytest.fail.Exception, match="the capillary beds of a field are built"
+    ):
+        finalized(tmp_path / "with_fields", FIELDS)
+
+
+def test_what_is_found_only_where_a_field_is_built_is_refused_there(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Whether the halo is wide enough for a field beside the fovea is found where the
+    field is built, against the lines at which the beds of this eye end about the
+    fovea, and whether the shares of the pathways add up is for the plan of the eye to
+    say: neither is looked at when the model is set up. Both are refused where the
+    fields are built, the first with the name of the entry and the number of the field,
+    and by then the network of the eye is written."""
+    # the eye passes for a finished one after its first steps
+    monkeypatch.setattr(dataset, "unfinished", lambda state: "")
+    refused = (
+        (
+            {"halo": 0.1},
+            r"vessel_network_observer.capillary_fields, field 0: A field of 0.3 mm at "
+            r"\(0.8, 0.0\) .*the halo of 0.1 mm is too small for this field",
+        ),
+        (
+            {"venous_kinds": [0.5, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]},
+            "Parameter 'venous_kinds' of the capillary beds takes the shares",
+        ),
+    )
+    for case, (beds, message) in enumerate(refused):
+        directory = tmp_path / f"results_{case}"
+        sim, _ = build(
+            observer={
+                "output_directory": str(directory),
+                "capillary_fields": [0.8, 0.0, 0.3],
+            },
+            retinal_vasculature={"capillaries": beds},
+        )
+        sim.take_steps(3)
+        with pytest.raises(ValueError, match=message):
+            sim.finalize()
+        assert sorted(path.name for path in directory.iterdir()) == eye_files(SEED)
+
+
+def test_the_fields_are_held_to_the_eye_wherever_the_observer_stands() -> None:
+    """The observer checks its fields against the eye when every component is set up,
+    so it may be listed before the component that grows the eye."""
+
+    def observer_first(fields: List[Any]) -> VesselNetworkObserver:
+        observer = VesselNetworkObserver()
+        InteractiveContext(
+            components=[observer, RetinalVasculature()],
+            configuration=configuration(vessel_network_observer={"capillary_fields": fields}),
+            logging_verbosity=0,
+        )
+        return observer
+
+    listed = observer_first([0.0, 0.0, "1.5", 2, 0.5, 3])
+    assert listed.capillary_fields == [(0.0, 0.0, 1.5), (2.0, 0.5, 3.0)]
+    assert all(type(number) is float for field in listed.capillary_fields for number in field)
+    with pytest.raises(ValueError, match="capillary_fields, field 0: A field of 1.0 mm"):
+        observer_first([13.0, 3.0, 1.0])
 
 
 ##########################
@@ -1243,10 +1911,12 @@ def test_the_default_model_takes_its_first_steps_whatever_the_seed(
 #######################
 
 
-def test_simulate_run_writes_the_network_of_the_default_specification(
-    shipped: SimpleNamespace, tmp_path: Path
-) -> None:
-    working_directory = tmp_path / "working_directory"
+def simulate_run(specification: Path, directory: Path) -> Path:
+    """Run a model specification with ``simulate run`` in a process of its own, from an
+    empty working directory, and give the results directory of the run. The run has to
+    end by itself, complete the development of its eye and leave its working directory
+    empty."""
+    working_directory = directory / "working_directory"
     working_directory.mkdir()
     run = subprocess.run(
         [
@@ -1254,9 +1924,9 @@ def test_simulate_run_writes_the_network_of_the_default_specification(
             "-c",
             "from vivarium.interface.cli import simulate; simulate()",
             "run",
-            str(simulation.DEFAULT_SPEC),
+            str(specification),
             "-o",
-            str(tmp_path / "output"),
+            str(directory / "output"),
         ],
         cwd=working_directory,
         # the viewer of the specification would keep a window open after the last step
@@ -1268,13 +1938,23 @@ def test_simulate_run_writes_the_network_of_the_default_specification(
     assert run.returncode == 0, run.stdout[-2000:] + run.stderr[-2000:]
     assert "Development complete" in run.stdout + run.stderr
     assert list(working_directory.iterdir()) == []
+    (results,) = (directory / "output" / specification.stem).glob("*/results")
+    return results
+
+
+def test_simulate_run_writes_the_network_of_the_default_specification(
+    shipped: SimpleNamespace, tmp_path: Path
+) -> None:
+    """The shipped specification asks for no field of the capillary beds. Its run writes
+    the two files of the eye that it wrote before the package had capillary beds, and
+    no other; the eye is the one of the engine, and its description holds nothing of
+    the layers or of the beds."""
+    observer = shipped.spec["configuration"]["vessel_network_observer"]
+    assert observer["capillary_fields"] == []
+    results = simulate_run(simulation.DEFAULT_SPEC, tmp_path)
 
     seed = shipped.vasculature.seed
-    (results,) = (tmp_path / "output" / simulation.DEFAULT_SPEC.stem).glob("*/results")
-    assert sorted(path.name for path in results.iterdir()) == [
-        f"vessel_network_seed{seed}.json",
-        f"vessel_network_seed{seed}.parquet",
-    ]
+    assert sorted(path.name for path in results.iterdir()) == eye_files(seed)
     # the command line runner and the interactive context grow the same eye
     from_cli = network.load_network(results / f"vessel_network_seed{seed}.parquet")
     pd.testing.assert_frame_equal(from_cli, shipped.nodes)
@@ -1283,3 +1963,46 @@ def test_simulate_run_writes_the_network_of_the_default_specification(
     assert metadata["developmental_time_days"] == pytest.approx(
         shipped.vasculature.developmental_day
     )
+    assert list(metadata) == DESCRIPTION_OF_AN_EYE
+
+
+def test_simulate_run_writes_the_network_of_a_field_that_a_specification_asks_for(
+    tmp_path: Path,
+) -> None:
+    """A specification that lists one field: the run writes the two files of the eye and
+    the four of the field. They are a network of the exchange format, which reads back
+    and passes its rules, and it is the network that the package builds of that field of
+    the eye of the seed in this process."""
+    with open(simulation.DEFAULT_SPEC) as f:
+        spec = yaml.safe_load(f)
+    settings = spec["configuration"]
+    settings["retinal_vasculature"]["plexus"].update(COARSE_PLEXUS)
+    centre, side = (0.0, 0.0), 0.5
+    settings["vessel_network_observer"]["capillary_fields"] = [*centre, side]
+    path = tmp_path / "with_a_field.yaml"
+    path.write_text(yaml.safe_dump(spec))
+    results = simulate_run(path, tmp_path)
+
+    seed = settings["randomness"]["random_seed"]
+    assert sorted(path.name for path in results.iterdir()) == sorted(
+        eye_files(seed) + field_files(seed, 0)
+    )
+    nodes, segments, meta, layer_grid = interchange.load(
+        results / f"capillaries_seed{seed}_field0"
+    )
+    interchange.validate(nodes, segments, meta, layer_grid)
+    assert meta["seed"] == seed and meta["format_version"] == interchange.FORMAT_VERSION
+    assert meta["field"]["centre"] == list(centre) and meta["field"]["side"] == side
+    assert (segments["kind"] == interchange.CAPILLARY).sum() > 5000
+
+    state = plexus.run(seed, COARSE_PLEXUS)
+    table = network.vessel_network(state, seed)
+    pd.testing.assert_frame_equal(
+        network.load_network(results / f"vessel_network_seed{seed}.parquet"), table
+    )
+    expected = capillaries.network(state, table, centre, side)
+    pd.testing.assert_frame_equal(nodes, expected[0], check_exact=True)
+    pd.testing.assert_frame_equal(segments, expected[1], check_exact=True)
+    assert meta == expected[2]
+    for name, surface in expected[3].items():
+        np.testing.assert_array_equal(layer_grid[name], surface)

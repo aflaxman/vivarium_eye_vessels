@@ -18,7 +18,10 @@ import yaml
 from vivarium import InteractiveContext
 
 import vivarium_eye_vessels
-from vivarium_eye_vessels.components.vasculature import RetinalVasculature
+from vivarium_eye_vessels.components.vasculature import (
+    RetinalVasculature,
+    VesselNetworkObserver,
+)
 from vivarium_eye_vessels.components.vessel_visualizer import (
     MEMORY_VIDEO_DRIVERS,
     VesselVisualizer,
@@ -51,6 +54,17 @@ def listed_components(specification: Path) -> List[str]:
 def test_default_specification_ships() -> None:
     assert DEFAULT_SPECIFICATION in SPECIFICATIONS
     assert "VesselVisualizer" in listed_components(DEFAULT_SPECIFICATION)
+
+
+def test_default_specification_asks_for_no_field_of_the_capillary_beds() -> None:
+    """The default model writes the arterioles and venules of its eye. It shows the
+    option that adds the vessels of a field in depth, with their capillary beds, and
+    lists no field, which is the default of the option: what its run writes is what it
+    wrote before the package had capillary beds."""
+    configuration = yaml.safe_load(DEFAULT_SPECIFICATION.read_text())["configuration"]
+    assert configuration["vessel_network_observer"]["capillary_fields"] == []
+    defaults = VesselNetworkObserver.CONFIGURATION_DEFAULTS["vessel_network_observer"]
+    assert defaults["capillary_fields"] == []
 
 
 def test_the_session_draws_to_memory() -> None:
@@ -115,6 +129,10 @@ def test_specification_runs_from_setup_to_report(
     assert not pygame.display.get_init(), "a window outlives the run"
     assert list(results_directory.iterdir()), "the run wrote no results"
     assert list(working_directory.iterdir()) == []
+    # the capillary beds of a field are written of a finished eye only, and this run
+    # ends while its eye develops
+    assert not any(vasculature.development_complete for vasculature in vasculatures)
+    assert list(results_directory.glob("capillaries_*")) == []
     # what is written says which eye it is: its landmarks and its traits
     for vasculature in vasculatures:
         description = results_directory / f"vessel_network_seed{vasculature.seed}.json"

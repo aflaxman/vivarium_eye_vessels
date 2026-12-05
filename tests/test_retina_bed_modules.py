@@ -10,7 +10,8 @@ vessels and the fields of the box (``fields``), the three beds grown from those 
 (``beds``), and the bed of the nerve fibre layer laid on the superficial bed and the
 drawn vessels (``nerve_fibre``). The order in which the modules stand on each other is
 read from their syntax trees, the module of the places (``places``) and that of a field
-(``capillaries``) among them.
+(``capillaries``) among them, and so is what stands apart from all of them: the modules
+that make the eye of a seed, its node table and a dataset import none.
 
 No rule of the pattern is stated a second time here and no number of a bed is held: the
 tests of the modules do that. The places that the superficial bed is given are made up,
@@ -22,12 +23,13 @@ is another box.
 import ast
 import functools
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterable
 
 import numpy as np
 import pandas as pd
 import pytest
 
+import vivarium_eye_vessels
 from vivarium_eye_vessels import retina
 from vivarium_eye_vessels.retina import (
     ARTERY,
@@ -96,24 +98,36 @@ IMPORTS = {
 }
 
 
-def imported(module: str) -> set[str]:
-    """The modules of ``ORDER`` that a module of the package ``retina`` imports, read
-    from its syntax tree."""
-    package = retina.__name__
-    path = Path(retina.__file__).with_name(f"{module}.py")
+# The modules that make the eye of a seed, its node table and a dataset of eyes: what
+# every output of the package came from before it had capillary beds.
+EYE_MODULES = ("plexus", "geometry", "network", "dataset")
+
+
+def from_the_package(path: Path) -> set[str]:
+    """Every name that a file of the package imports of the package itself, in full
+    (``vivarium_eye_vessels.retina.plexus``), read from its syntax tree: an import
+    counts wherever it stands, inside a function too."""
+    root = vivarium_eye_vessels.__name__
     read: set[str] = set()
     for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
         if isinstance(node, ast.Import):
             names = [alias.name for alias in node.names]
         elif isinstance(node, ast.ImportFrom):
-            assert node.level == 0 and node.module is not None, module
+            assert node.level == 0 and node.module is not None, path.name
             names = [f"{node.module}.{alias.name}" for alias in node.names]
         else:
             continue
-        for name in names:
-            if name.startswith(f"{package}."):
-                read.add(name.split(".")[2])
-    return read & set(ORDER)
+        read.update(name for name in names if name.split(".")[0] == root)
+    return read
+
+
+def imported(module: str, among: Iterable[str] = ORDER) -> set[str]:
+    """The modules of ``among``, which are those of ``ORDER`` unless others are given,
+    that a module of the package ``retina`` imports, read from its syntax tree."""
+    package = retina.__name__
+    names = from_the_package(Path(retina.__file__).with_name(f"{module}.py"))
+    read = {name.split(".")[2] for name in names if name.startswith(f"{package}.")}
+    return read & set(among)
 
 
 def test_no_module_of_the_beds_imports_one_that_stands_on_it() -> None:
@@ -132,6 +146,31 @@ def test_no_module_of_the_beds_imports_one_that_stands_on_it() -> None:
     for module in (fields, capillaries):
         assert module.PARAMS is bed_params.PARAMS, module.__name__
         assert module.parameters is bed_params.parameters, module.__name__
+
+
+def test_what_makes_an_eye_and_its_dataset_reads_nothing_of_the_beds() -> None:
+    """The growth engine, the vessel geometry, the module of the node table and the
+    dataset command import no module of the beds. Of this package they import
+    ``retina`` and each other alone, and neither ``retina`` nor the package above it
+    imports a module of the package when it is loaded: so none of the four reaches a
+    module of the beds by way of another, be it a component or a module of the
+    validation. The eye of a seed, its node table and every file of a dataset are
+    therefore made without the layers and the capillary beds, and are what they were
+    before the package had them: a field is built on a finished eye and changes nothing
+    of it."""
+    every_module = {path.stem for path in Path(retina.__file__).parent.glob("*.py")}
+    assert set(ORDER) < every_module
+    for name in EYE_MODULES:
+        assert name in every_module and name not in ORDER, name
+        assert imported(name) == set(), name
+        assert imported(name, every_module) <= set(EYE_MODULES), name
+        of_the_package = from_the_package(Path(retina.__file__).with_name(f"{name}.py"))
+        elsewhere = {
+            full for full in of_the_package if not full.startswith(f"{retina.__name__}.")
+        }
+        assert of_the_package and not elsewhere, name
+    for package in (vivarium_eye_vessels, retina):
+        assert from_the_package(Path(package.__file__)) == set(), package.__name__
 
 
 @pytest.fixture(scope="module")

@@ -164,12 +164,14 @@ networks as well if their tables are. Nothing that a file holds is run: a layer 
 with anything but arrays of numbers in it is refused.
 
 **What may still change.** The package builds networks of this format
-(:mod:`~vivarium_eye_vessels.retina.capillaries`) and has written none yet: no command,
-no component and no model specification saves one. The roles, the labels that follow
-from them and the keys of the description are those of the capillary beds as they are
-grown and of the vessels that tie them to the drawn ones. Until the package has written
-its first network, they may change without a new version number; from then on a change
-is a new version.
+(:mod:`~vivarium_eye_vessels.retina.capillaries`), and a simulation saves those of the
+fields that its model specification lists (``capillary_fields`` of the observer in
+:mod:`vivarium_eye_vessels.components.vasculature`). The shipped specification lists
+none, and no release of the package has written a network. The roles, the labels that
+follow from them and the keys of the description are those of the capillary beds as they
+are grown and of the vessels that tie them to the drawn ones. Until a release of the
+package writes networks, they may change without a new version number; from then on a
+change is a new version.
 """
 
 from __future__ import annotations

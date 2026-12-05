@@ -296,8 +296,9 @@ _RAW_VOLUME = "a raw OCT volume of one research system"
 # What is said of the terms of real data whose citation does not carry them.
 _TERMS = {
     "ROSE-1": _ROSE_TERMS,
-    _RAW_VOLUME: "Its record states no licence. No number of a preset is a number of "
-    "that volume: the entries name it for what it shows of the law of a look.",
+    _RAW_VOLUME: "The registry entry of its record names the MIT License (DataCite, read "
+    "on 5 December 2026). No number of a preset is a number of that volume: the entries "
+    "name it for what it shows of the law of a look.",
 }
 # The test part of a real label set, by the name of the set.
 _TEST_PARTS = {

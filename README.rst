@@ -190,16 +190,19 @@ spacing of the tissue sites).
 An OCTA instrument: what is there
 ---------------------------------
 
-The package holds the first parts of a model of an OCT angiography (OCTA) instrument: the device
-that shows the vessels of the retina, capillaries included, as en face pictures of slabs of its
-depth. **It is under construction, and no eye of the model can be rendered yet.** The instrument
-takes the vessels of a field with their depths, and nothing in the package makes such a network
-of an eye. No command, no simulation and no dataset reads these modules. What is there, in
-``vivarium_eye_vessels.octa`` and ``vivarium_eye_vessels.vnv.octa_measures``:
+The package holds a model of an OCT angiography (OCTA) instrument: the device that shows the
+vessels of the retina, capillaries included, as en face pictures of slabs of its depth. **It is
+under construction, and no eye of the model can be rendered yet.** The instrument takes the
+vessels of a field with their depths, and nothing in the package makes such a network of an
+eye: every picture so far is of a network made by hand or of a test network. No device preset
+is fitted, no rule of a label is calibrated, and no picture of the instrument has been held
+against a real one. What is there, in ``vivarium_eye_vessels.octa`` and
+``vivarium_eye_vessels.vnv``:
 
 - ``octa.presets``: six devices as numbers (AngioVue, Triton and PLEX Elite, each at 3 and at
   6 mm), with the source of every number (``EVIDENCE``). **No preset is fitted**: the numbers
-  are published values, assumptions and start values.
+  are published values, assumptions and start values. Three of the six carry a notice of
+  their own (`Licences`_).
 - ``octa.surfaces`` and ``octa.scene``: the surfaces between the layers of a retina, and the
   scene of a network for a preset: its A-scans, the lumen of every vessel in depth cells of
   5 um, the slabs that the device cuts, and the share of its full signal that each vessel gives
@@ -207,23 +210,38 @@ of an eye. No command, no simulation and no dataset reads these modules. What is
 - ``octa.randomise``: the settings of a single scan (``Acquisition``) and a randomiser that
   draws them for training data (``draw``), by which a seed is the same scan at every amount of
   randomisation.
-- ``octa.acquire``: one scan of a scene. It has the core of the chain: the beam, the law by
-  which a vessel that fills a part of the beam gives a part of the signal, speckle, the
-  projection of every slab and the display of the device. It has **no static noise, no copies
-  of vessels in deeper slabs, no shadows and no motion yet**: a picture is black where no
-  vessel is seen, and a scan that asks for one of the missing parts is refused, the nominal
-  scan of a device among them.
-- ``vnv.octa_measures``: the measurements of such a picture, 123 numbers a scan (118 of its
-  superficial picture and 111 of a deeper slab), by one code for the export of a device and for
-  a rendering, with the rule by which the two are to be compared and a bench of straight
-  vessels with the published numbers that it is held against.
+- ``octa.acquire``, with ``octa.compose`` and ``octa.motion``: one scan of a scene. The chain
+  has the beam, the law by which a vessel that fills a part of the beam gives a part of the
+  signal, speckle, the projection of every slab, the copies that vessels leave in the slabs
+  below them and their removal, the reflectance of a scan (signal strength, tilt, vignette,
+  shadows), the static noise of the tissue, what the movement of the eye leaves (B-scans that
+  were taken beside their place, bright and dark lines, blinks) and the display of the device.
+  ``acquire(scene, seed)`` gives the nominal scan of a device, and the record of the shot says
+  what acted where.
+- ``octa.labels``: the labels of a shot. They are drawn from the network, never detected in
+  the picture, and lie where the scan acquired what they mark: the lumen, the kind and the bed
+  of the vessels, their centre lines, the avascular zone, the most that the scan can show of a
+  slab (``visible_<slab>``, which is more than a grader draws), a label by each of five rules
+  that imitate the graders of public label sets (``POLICIES``: records of words and numbers,
+  all start values), and maps of where the scan left its marks.
+- ``octa.dataset`` and the command ``octa_dataset``: scans with their labels as a data set,
+  from networks that the command is given.
+- ``vnv.octa_measures`` and ``vnv.octa_continuity``: the measurements of such a picture, by one
+  code for the export of a device and for a rendering: 123 numbers a scan (118 of its
+  superficial picture and 111 of a deeper slab) with the rule by which the two are to be
+  compared and a bench of straight vessels with the published numbers that it is held against,
+  and ten numbers on how open and how broken a capillary bed is, read at equal length of line.
 
-Not there: labels, fitted presets, a command that writes pictures, and any comparison with real
-pictures. A network can be made by hand; the bench makes one of straight vessels:
+Not there: fitted presets, calibrated label rules, a report that holds rendered pictures
+against real ones, and a generator of the capillary beds of an eye. So ``octa_dataset`` needs
+the networks that it renders, no data set of eyes of the model can be made, and nothing here
+says how real a picture looks. A network can be made by hand; the bench makes one of straight
+vessels:
 
 .. code-block:: python
 
    from vivarium_eye_vessels.octa.acquire import acquire
+   from vivarium_eye_vessels.octa.labels import labels
    from vivarium_eye_vessels.octa.presets import PRESETS
    from vivarium_eye_vessels.octa.randomise import Acquisition
    from vivarium_eye_vessels.octa.scene import FLAT_DEPTHS_UM, build_scene
@@ -238,6 +256,22 @@ pictures. A network can be made by hand; the bench makes one of straight vessels
    shot.images["superficial"]   # the picture as the device exports it: 304 x 304 grey levels
    shot.linear["superficial"]   # before the display, in units of V, the plateau of wide vessels:
                                 # along their axes the three vessels read 0.40, 0.80 and 1.00
+
+   shot = acquire(scene, seed=1)        # the nominal scan: noise, tails and the motion of the device
+   made = labels(scene, shot)           # 50 arrays on the grid of the pictures
+   made["lumen_superficial"]            # the share of every pixel that lies over lumen
+   made["visible_superficial"]          # the most that this scan can show of the slab
+   made["displacement_um"]              # how far every A-scan read from its place
+
+A data set is written from networks in the exchange format of the package
+(``vivarium_eye_vessels.retina.interchange``), one for every eye and field of view::
+
+  (vivarium_eye_vessels) :~$ octa_dataset scans --eyes 0-9 --presets angiovue_3mm,plex_3mm --fields fovea --networks networks
+
+For every scan it holds the picture of every slab, one file with all labels and a row of a
+table, and with them a ``README.md`` that is computed from the run and says what the pictures
+are not, and a ``DATA_DICTIONARY.md``. Without ``--networks`` the command stops with the
+sentence that the package cannot grow the network of an eye yet.
 
 `docs/model.md <docs/model.md>`__, section 12, describes the chain as far as it is built and
 what it assumes, and `docs/validation.md <docs/validation.md>`__, section 7, how it is tested.
@@ -329,18 +363,36 @@ Real data from several sources are used with this package, and their terms diffe
   - network weights trained or fine-tuned on ROSE are not distributed;
   - commercial use, by anyone, needs the permission of the dataset's authors.
 
-- **Real OCTA pictures behind the presets of the instrument.** The numbers of the device
-  presets are published values, assumptions and start values, and some of the start values
-  were fitted on, or read from, the exports of real devices: ROSE-1 (above), OCTAGON (Díaz et
-  al. 2019; CC BY-NC 4.0), AROMA (CC BY 4.0), the control eyes of a study on Edmond (CC0 1.0)
-  and, in part, UT-FSOCTA (free for non-commercial scientific research). The package holds
-  numbers of them and no picture, cites each where its number stands
-  (``octa.presets.EVIDENCE``, ``octa.randomise.EVIDENCE``) and downloads none of them. The
-  numbers that were measured on all 39 scans of ROSE-1, nine of which are its test folder, are
-  marked as start values that are to be measured again on its training folder. Until they are,
-  a method that was trained on renderings of ``angiovue_3mm`` has not left that test folder
-  unseen, and a result on it is not to be reported as if it had.
+- **Real OCTA pictures behind the numbers of the instrument.** The numbers of the device
+  presets, of the randomiser and of the label rules are published values, assumptions and
+  start values, and some of the start values were fitted on, or read from, the exports of real
+  devices and the labels of public sets: ROSE-1 (above), OCTAGON (Díaz et al. 2019;
+  CC BY-NC 4.0), AROMA (CC BY 4.0), the control eyes of a study on Edmond (CC0 1.0),
+  UT-FSOCTA (free for non-commercial scientific research), the traced regions of Giarratano
+  et al. 2020 (CC BY 4.0) and OCTA-500 (Li et al. 2024). The package holds numbers of them
+  and no picture, cites each where its number stands (``EVIDENCE`` and
+  ``RANDOMISER_EVIDENCE`` of ``octa.presets``, ``octa.randomise.EVIDENCE``,
+  ``octa.labels.POLICY_EVIDENCE``) and downloads none of them. The presets whose numbers rest
+  on OCTAGON or on UT-FSOCTA carry a notice of their own (`Licences`_). Numbers that were
+  measured on a whole label set, its test part included, are marked as start values that are
+  to be measured again on the training part: those of ``angiovue_3mm`` and of the presets
+  that carry them, which rest on all 39 scans of ROSE-1, nine of which are its test folder,
+  and four numbers of the label rules. Until they are, a method that was trained on
+  renderings of such a preset, or on such a label, has not left that test part unseen, and a
+  result on it is not to be reported as if it had; the ``README.md`` of every data set names
+  the numbers of its run of which this holds.
   `docs/validation.md <docs/validation.md>`__, section 1, has the records and their terms.
+
+Licences
+--------
+
+The package is under the BSD 3-Clause licence of ``LICENSE``. Three presets of the OCTA
+instrument, ``angiovue_3mm``, ``triton_3mm`` and ``triton_6mm``, carry a notice of their own.
+It stands at the head of ``src/vivarium_eye_vessels/octa/presets_noncommercial.py``, the module
+that holds these presets, and in ``presets_noncommercial_notice.txt`` beside it, which is
+shipped with the package. ``vivarium_eye_vessels.octa.presets.terms(name)`` gives the notice of
+a preset (``NOTICE``; None for the three other presets), and a data set in which one of the
+three rendered a scan holds it in its ``README.md`` and in its ``dataset.json``.
 
 Documentation
 -------------
@@ -381,7 +433,7 @@ Development
 
 ::
 
-  (vivarium_eye_vessels) :~$ pytest                # all tests, about 30 minutes on four busy cores
+  (vivarium_eye_vessels) :~$ pytest                # all tests, about 23 minutes on four shared cores
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
@@ -389,6 +441,8 @@ The tests need no display and no downloaded data. The 17 tests that need the HRF
 skipped until it is in the cache: 14 need the expert masks and labels, which any command that
 shows real masks fetches, and 3 compare the analytic field of view with the dataset's own
 masks of the field, which no command fetches
-(``vivarium_eye_vessels.vnv.reference_data.fetch_hrf_fov_masks()`` does). Fourteen tests of the
+(``vivarium_eye_vessels.vnv.reference_data.fetch_hrf_fov_masks()`` does). Eighteen tests of the
 OCTA instrument read test networks that are not part of the repository (``octa_gate/`` in the
-cache directory) and are skipped without them; no test needs a real OCTA picture.
+cache directory) and are skipped without them, and one more, which looks for copies of cached
+files in the repository, is skipped while the cache directory holds no data set; no test needs
+a real OCTA picture.

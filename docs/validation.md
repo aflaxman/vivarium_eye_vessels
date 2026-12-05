@@ -25,12 +25,15 @@ the same eyes with calibers that differ more from eye to eye; the calibrated spr
 been judged by a panel. The judges were AI vision models, not ophthalmologists or trained
 graders; no human has graded these images.
 
-**The OCTA instrument is not validated.** The package also holds the first parts of a model of
-an OCT angiography instrument ([model.md](model.md), section 12). No eye of the model has been
-rendered with it, no picture of it has been compared with a real one or shown to a panel, and
-none of its presets is fitted. Section 7 says how such a picture is measured, how the parts
-that are built are tested and what a bench of straight vessels gives; section 1 names the real
-pictures on which the start values of its presets rest, and their terms.
+**The OCTA instrument is not validated.** The package also holds a model of an OCT angiography
+instrument ([model.md](model.md), section 12): the chain of an acquisition, the labels of a
+shot and a command that writes scans with their labels as a data set. No eye of the model has
+been rendered with it, because nothing in the package makes the network of an eye with its
+capillaries. No picture of it has been compared with a real one or shown to a panel, none of
+its presets is fitted, and no rule of its labels is calibrated. Section 7 says how such a
+picture is measured, how the parts are tested, what a bench of straight vessels gives and what
+was measured on the steps of the chain; section 1 names the real pictures and labels on which
+the start values of its presets and of its label rules rest, and their terms.
 
 Contents: [1. The reference data](#1-the-reference-data) ·
 [2. The observation model](#2-the-observation-model) ·
@@ -145,64 +148,92 @@ that were trained on simulated images. Four rules follow, and they have no excep
 The package does not download ROSE. Whoever wants to repeat a step that uses it asks the
 authors for the data and puts it into the cache directory.
 
-**Real OCTA pictures behind the instrument.** The presets of the OCTA instrument
-([model.md](model.md), section 12.3) and its randomiser hold numbers that were fitted on, or read
-from, the exports of real devices; the entry of each in `EVIDENCE` names the set, the part of it
-and the statistic. Only numbers are in the package. No picture or label of these sets is in the
-repository, as a file, as an array in a source or as part of a figure; the package downloads
-none of them, and no test of the instrument needs one. Three tests are safety nets for that,
-and are not the rule: no file of the repository is a byte copy of a file of the cache directory;
-every file of the repository that is no Python source and no document (`.md`, `.rst`) is named
-in a list with what it holds and where it is from, whatever its kind, because a histogram as
-JSON, profiles as a table or a patch as text would carry numbers of a picture as well as a
-picture file does (22 files today: the three figures, the three files of HRF measurements and
-the model specification among them); and no source of the instrument holds an array of more
-than 64 numbers or a text of more than 512 characters without a blank, which is how a picture,
-a profile or encoded data would be written out (`tests/test_vnv_octa_measures.py`).
+**Real OCTA pictures and labels behind the instrument.** The presets of the OCTA instrument
+([model.md](model.md), section 12.3), its randomiser and the rules of its labels hold numbers
+that were fitted on, or read from, the exports of real devices and the labels of public sets.
+The entry of each number in its evidence (`presets.EVIDENCE`, `presets.RANDOMISER_EVIDENCE`,
+`randomise.EVIDENCE`, `labels.POLICY_EVIDENCE`) names the set, the part of it and the statistic.
+Only numbers are in the package. No picture or label of these sets is in the repository, as a
+file, as an array in a source or as part of a figure; the package downloads none of them, and no
+test of the instrument needs one. Three tests are safety nets for that, and are not the rule: no
+file of the repository is a byte copy of a file of the cache directory; every file of the
+repository that is no Python source and no document (`.md`, `.rst`) is named in a list with what
+it holds and where it is from, whatever its kind, because a histogram as JSON, profiles as a
+table or a patch as text would carry numbers of a picture as well as a picture file does (23
+files today: the three figures, the three files of HRF measurements, the model specification and
+the text of the notice of three presets among them); and no source of the instrument holds an
+array of more than 64 numbers or a text of more than 512 characters without a blank, which is
+how a picture, a profile or encoded data would be written out
+(`tests/test_vnv_octa_measures.py`).
 
 | Set | What the evidence names of it | Terms |
 |---|---|---|
-| ROSE-1 (Ma et al. 2021; doi:10.5281/zenodo.12775880) | AngioVue, 3 mm, 304 x 304 pixels: 39 scans, 30 in its training folder and 9 in its test folder | on request, for academic research use only (above) |
-| OCTAGON (Díaz et al. 2019; doi:10.5281/zenodo.24341401) | Triton: 36 eyes at 3 mm and 36 at 6 mm, superficial and deep pictures | CC BY-NC 4.0 |
+| ROSE-1 (Ma et al. 2021; doi:10.5281/zenodo.12775880) | AngioVue, 3 mm, 304 x 304 pixels: 39 scans, 30 in its training folder and 9 in its test folder, with the thick and the thin labels of their superficial pictures and the labels of their deep pictures | on request, for academic research use only (above) |
+| OCTAGON (Díaz et al. 2019; doi:10.5281/zenodo.24341401) | Triton, 3 mm and 6 mm: superficial and deep pictures | CC BY-NC 4.0 |
 | AROMA (doi:10.5281/zenodo.18258095) | PLEX Elite: 137 scans of 3 mm and 144 of 6 mm with the grades of its graders, 109 and 95 of them graded Good | CC BY 4.0 |
 | The control eyes of a study on Edmond (doi:10.17617/3.06MNJD) | 80 superficial and 79 deep pictures of 400 x 400 pixels, the deep ones exported without removal of projections. The pictures do not name their device: by their form they are taken for exports of AngioVue HD at 6 mm | CC0 1.0 |
-| UT-FSOCTA (doi:10.5281/zenodo.6476639) | a part of the evidence of the fourteen noise numbers of `angiovue_3mm` | non-commercial scientific research, by its user agreement |
+| UT-FSOCTA (doi:10.5281/zenodo.6476639) | a part of the evidence of the noise numbers of `angiovue_3mm` | non-commercial scientific research, by its user agreement |
+| The traced regions of Giarratano et al. (2020; doi:10.1167/tvst.9.13.5) | AngioVue, 3 mm: 55 regions of 91 x 91 pixels of superficial pictures with hand tracings of their vessels, which `policy_all` is to imitate | CC BY 4.0 |
+| OCTA-500 (Li et al. 2024; doi:10.1016/j.media.2024.103092) | 3 mm, projections of the inner retina with labels of the large vessels, which `policy_large` is to imitate: the eyes 10301 to 10440 | not read for this document; its paper calls the data set publicly available |
+| A raw OCT volume of one research system (Jie et al., figshare 2026; doi:10.6084/m9.figshare.30334420.v1) | the law of one look, read as no exported picture shows it. The forms of a preset are named after it, and no number of a preset is a number of that volume | The registry entry of its record names the MIT License (DataCite, read on 5 December 2026) |
 
-Three things follow for whoever fits a preset or repeats a number.
+Four things follow for whoever fits a preset, calibrates a label or repeats a number.
 
 - **Which part of a set a number may rest on.** The test folder of ROSE-1 is kept for testing
   methods that were trained on simulated pictures, and no number is to be fitted on it. The
-  numbers of `angiovue_3mm` that rest on ROSE-1 were measured on all 39 scans: 23 of the 74
-  entries of that preset, what three other presets carry of them, and the spread of the
-  speckle in the randomiser. Each of these entries says that the number stands as a start
-  value until it is measured again on the 30 scans of the training folder. Until then these
-  numbers are shaped, however faintly, by the nine scans of the test folder: a method that has
-  been trained on renderings of `angiovue_3mm` has not left that folder unseen, no result on it
-  should be reported from such a method as if it had, and the description of any set of
-  pictures that is rendered with the preset before that has to say so. An entry that sets
-  a rendering beside ROSE-1 names the part that it used, which is the training folder
-  (`speckle_cv`, the rates of motion). The same rule holds for the other label sets on which
-  such methods are to be tested: a part of the labelled cut-outs of Giarratano et al. (2020),
-  the regions 31 to 55, and all of OCTA-500 (Li et al. 2024). The package reads neither of the
-  two sets, and no number in its code or in these documents is fitted on them; the measures
-  have the size of those cut-outs, 91 pixels a side, so that a picture can be cut the same way
+  numbers of `angiovue_3mm` that rest on ROSE-1 were measured on all 39 scans: 23 of the 80
+  entries of that preset, what three other presets carry of them (four entries of
+  `angiovue_6mm_hd` and one of each Triton preset), and the spread of the speckle in the
+  randomiser. Each of these entries says that the number stands as a start value until it is
+  measured again on the 30 scans of the training folder, and `presets.rests_on_all_scans(name)`
+  gives their places. Until then these numbers are shaped, however faintly, by the nine scans of
+  the test folder: a method that has been trained on renderings of such a preset has not left
+  that folder unseen, no result on it should be reported from such a method as if it had, and
+  the README of every data set that is rendered with such a preset says so, with the numbers. An
+  entry that sets a rendering beside ROSE-1 names the part that it used, which is the training
+  folder (`speckle_cv`, the rates of motion).
+- **The label sets.** The same rule holds for the label sets on which such methods are to be
+  tested. Of the regions of Giarratano et al. the regions 31 to 55 are kept for testing. No
+  number of a preset rests on OCTA-500, and none is to. The rules of the labels are to rest on
+  the training parts proper: the pictures 01 to 25 of the training folder of ROSE-1, the regions
+  1 to 21, and the eyes 10301 to 10440 of OCTA-500, which are what the evidence of the five
+  policies names for the statistics that a fit is to aim at; no other eye of OCTA-500 is to
+  shape a number. Four numbers do not keep to that yet, and their entries say so:
+  `expected_level` of `policy_all` was chosen against a statistic over all 55 regions, and
+  `level` of `policy_thin` and `level` and `ring_um` of `policy_deep` against statistics over
+  all 39 pictures of ROSE-1. They stand as start values until they are measured again on the
+  training parts, and until then a method that was taught such a label has not left those test
+  parts unseen, which the README of a data set says as well. The measures have the size of the
+  regions, 91 pixels a side, so that a picture can be cut the same way
   (`octa_measures.REGION_PX`).
 - **The icon of the slab.** The export of an AngioVue stamps an icon into the lower left corner
   of a picture. Its place was read on the pictures: rows 273 to 296 and columns 7 to 21 of 304
-  in the 30 scans of the training folder of ROSE-1, and rows 358 to 389 and columns 10 to 29
-  of 400 in the 159 pictures of the Edmond controls. `octa_measures.valid_mask` leaves that
-  place and a few pixels round it out of every picture of the two AngioVue presets, real or
-  rendered (`SLAB_ICONS`). It is given the name of a preset and refuses a name that it does
-  not know: the device of a preset or a misspelt name would otherwise pass for a device
-  without an icon, and the icon would stay in what is measured. For a picture of a device that
-  is none of the presets it is given None.
-- **What is not settled.** OCTAGON is licensed for non-commercial use and UT-FSOCTA for
-  non-commercial scientific research, while the package is distributed under a licence that
-  allows commercial use (BSD 3-Clause). Whether numbers that rest on these two sets (start
-  values of the Triton presets, the shape of the motion number of the randomiser, and a part
-  of the evidence of the noise numbers of `angiovue_3mm`) may be distributed with the package
-  under its own licence has not been settled. The numbers of ROSE are covered by the rules
-  above.
+  in the 30 scans of the training folder of ROSE-1, and rows 358 to 389 and columns 10 to 29 of
+  400 in the 159 pictures of the Edmond controls. `octa_measures.valid_mask` leaves that place
+  and a few pixels round it out of every picture of the two AngioVue presets, real or rendered
+  (`SLAB_ICONS`). It is given the name of a preset and refuses a name that it does not know: the
+  device of a preset or a misspelt name would otherwise pass for a device without an icon, and
+  the icon would stay in what is measured. For a picture of a device that is none of the presets
+  it is given None.
+- **Three presets carry a notice of their own.** The terms of OCTAGON and of UT-FSOCTA are for
+  non-commercial use (the table above). How numbers that rest on these two sets are held in the
+  package was decided by the owner of the repository on 4 December 2026: the three presets whose
+  evidence names one of the two, `angiovue_3mm`, `triton_3mm` and `triton_6mm`, carry a notice
+  of their own. The notice stands at the head of the module that holds these presets,
+  `octa/presets_noncommercial.py`, and in the text file `presets_noncommercial_notice.txt`
+  beside it, which is shipped with the package; `presets.NOTICE` has its words,
+  `presets.NONCOMMERCIAL` names the three presets and `presets.terms(name)` gives the notice of
+  a preset. This document does not repeat the words. With the presets the module holds what else
+  rests on those pictures: two lines of what a preset must not be taken to claim, and the shape
+  of the motion number with which the scans of these three presets are drawn. The three other
+  presets name neither set, and their scans draw no number that was fitted on one: the shape of
+  the motion number of the randomiser is assumed ([model.md](model.md), section 12.6). A data
+  set in which one of the three rendered a scan holds the notice, in its README and in
+  `dataset.json`. Tests hold the rule (`tests/test_octa_presets_noncommercial.py`): a preset
+  carries the notice exactly if its evidence names one of the two sets; outside the module and
+  its text file no source of the package names one of them, but for two lines of a list that
+  hold no number; no file of the repository says the words of the notice a second time; and the
+  move changed no number of any preset. The numbers of ROSE are covered by the rules above.
 
 ## 2. The observation model
 
@@ -2066,7 +2097,7 @@ fetches them):
 
 Both reproduce the packaged files exactly, on any machine: they take the field of view in its
 analytic form, and the files record that (`field_of_view`). `structure.write_reference` and
-`anatomy.write_hrf_reference` store them. The 17 tests (of 2210) that need the data are
+`anatomy.write_hrf_reference` store them. The 17 tests (of 3012) that need the data are
 skipped where it is not cached, as on the continuous integration of the repository. Fourteen
 need the masks and labels and, where these are cached, compare three of the 15 eyes with the
 packaged values. Three compare the analytic field with the dataset's own masks of the field,
@@ -2074,18 +2105,20 @@ which no command fetches (`reference_data.fetch_hrf_fov_masks()` does).
 
 ## 7. The OCTA instrument: what is measured, and what is tested
 
-The package holds the first parts of a model of an OCT angiography (OCTA) instrument
-([model.md](model.md), section 12). **Nothing in this section validates it against real eyes.**
-No eye of the model has been rendered, because nothing in the package makes a network with
-depths of an eye. No rendered picture has been compared with a real one. No number of a preset
-is fitted: where a number is to be fitted, the package holds a start value. And no panel has
-seen a picture of the instrument. What exists is the yardstick for such a comparison and the
-tests of the parts that are built: the measures of a picture (7.1) and how they are held (7.2),
-a bench of straight vessels against published numbers (7.3), a first check of the chain as a
-whole (7.4), the tests of each module and of what one module hands another (7.5), how to repeat
-all of it (7.6), and what a validation still needs (7.7).
+The package holds a model of an OCT angiography (OCTA) instrument ([model.md](model.md), section
+12): the chain of an acquisition, the labels of a shot and a command that writes scans with
+their labels as a data set. **Nothing in this section validates it against real eyes.** No eye
+of the model has been rendered, because nothing in the package makes a network with depths of an
+eye: every network that the instrument has run on stood in for one. No rendered picture has been
+compared with a real one. No number of a preset is fitted: where a number is to be fitted, the
+package holds a start value. No rule of a label is calibrated. And no panel has seen a picture
+of the instrument. What exists is the yardstick for such a comparison and the tests of the
+parts: the measures of a picture (7.1) and how they are held (7.2), a bench of straight vessels
+against published numbers (7.3), a first check of the chain and what was measured on its steps
+(7.4), the tests of each module and of what one module hands another (7.5), how to repeat all of
+it (7.6), and what a validation still needs (7.7).
 
-### 7.1 The measures of a picture (`vnv/octa_measures.py`)
+### 7.1 The measures of a picture (`vnv/octa_measures.py`, `vnv/octa_continuity.py`)
 
 A picture is a two-dimensional array of grey levels from 0 to 255, with the size of its pixels
 in um and a mask of the pixels that belong to it. `measure_scan(pictures, um, valid)` measures
@@ -2149,7 +2182,48 @@ rendering only: the study of Mo et al. (2016) done inside a simulated eye. `meas
 measures five cut-outs of 91 x 91 pixels as small pictures without a zone and without wide
 vessels. None of these has been applied to an eye of the model.
 
-### 7.2 How the measures are held (`tests/test_vnv_octa_measures.py`)
+**A capillary bed at equal length of line** (`vnv/octa_continuity.py`). How many closed cells a
+capillary bed shows at a fixed share of the white of a picture is a switch on brightness: a
+picture whose capillaries are a little dimmer shows fewer lines at that cut, and so fewer closed
+cells. The measures of this module do not hang on one threshold. They follow the centre lines of
+everything line-like in a picture, whatever its brightness, and read the picture at the cut that
+leaves a given length of line. `continuity(picture, pixel_um, valid, line_mm_per_mm2)` gives ten
+numbers (`QUANTITIES`), at the cut that leaves 15 mm of line per mm2 unless another length is
+asked for:
+
+| Number | What it is |
+|---|---|
+| `W` | the white of the whole picture: the 99th percentile of its grey. A cut c is the grey c W |
+| `cut` | the cut at which the line set of the region has the length of line that was asked for. The line set at a cut is the crests that are at least that bright, without twigs of one or two pixels at a junction; a crest is the centre line of anything line-like, a maximum across the line of the picture under a Gaussian of 10 um, thinned to one pixel, with no cut on brightness |
+| `line_mm_per_mm2` | the length of the line set per area of the region at that cut |
+| `closed_share` | of the dark ground of the whole picture, the pixels below the cut, the share that lies in closed cells of 265 to 66,000 um2 that do not touch the frame |
+| `ends_per_mm` | free ends of the line set per mm of its length |
+| `run_weighted_um` | the run that holds a random point of the visible line. A run is a stretch of a strand whose brightness stays at or above the cut, and a strand a crest that is followed straight on through junctions and crossings |
+| `gap_depth` | the mean brightness of a gap between two runs of a strand over that of the two runs, median over the gaps |
+| `largest_piece_share` | the length of the largest connected piece of the line set over that of all its pieces |
+| `floor_level` | the level of the gaps between the lines, over W: the median over the region of the 20th percentile of the lightly smoothed picture in windows of 5 x 5 pixels |
+| `strand_beading_cv` | the beading along strands of 17 pixels and more that are at least 0.3 W bright: the standard deviation of the brightness less its running mean, over the mean brightness |
+
+W and the closed share are of the whole picture, as a viewer of a tile sees them; the rest is
+read inside a region. For a scan that is `parafovea`: the pixels between 0.5 and 1.4 mm from the
+centre of the avascular zone, without those beside a wide vessel, the zone and the frame, found
+on the superficial picture of the scan for all its slabs; a small cut-out is read whole. `trace`
+is the line set at one cut, a quarter of the white, and `tracing_measures` measures any drawing
+of lines, a hand tracing among them, as a drawing with one pen. As the measures of a picture,
+these are not told whether a picture is the export of a device or a rendering and open no file.
+Their doors refuse what they cannot read, pixels of more than 80 um among it and pixels so small
+that a filter would take memory without bound; what a picture does not have is NaN and no error.
+Their known biases are the same for a real and for a rendered picture: a run is longer and a gap
+shorter than the axis by one width of a line, a crest on a grid of pixels is up to 8 % longer
+than the line it follows, two parallel lines nearer than about 30 um give one crest, and noise
+breaks crests where the picture does not dip. **No picture has been compared by these measures
+with this package**, and no number of the instrument is fitted on them: they depend on the
+network and on the instrument together. What earlier experiments found with them, on networks
+that stood in for those of a capillary model, is among the sentences that every data set prints
+of itself: rendered capillary beds were too closed where real ones are open
+([model.md](model.md), section 12.10).
+
+### 7.2 How the measures are held (`tests/test_vnv_octa_measures.py`, `tests/test_vnv_octa_continuity.py`)
 
 - **Each measure reads what was built into a picture.** A synthetic picture is built
   analytically from straight bands with error-function edges (wide vessels), lines with Gaussian
@@ -2162,8 +2236,8 @@ vessels. None of these has been applied to an eye of the model.
   superficial and twelve of the deep picture of one synthetic scan are held to six digits
   (`REFERENCE_NUMBERS`), with the SHA-256 digests of the two pictures. A change of a definition,
   or of a library under one, moves these numbers, and with them every comparison of a rendered
-  picture with a real one: the real pictures then have to be measured again. The two digests
-  are the only stored digests of a picture that the tests carry from machine to machine
+  picture with a real one: the real pictures then have to be measured again. These digests are
+  carried from machine to machine, as a few others of the tests of the instrument are
   ([model.md](model.md), section 12.6). Where one moves and the picture is built as before, a
   library has rounded a pixel to another grey level: the pictures of the two machines are
   compared, and the numbers are then held for each with the tolerance that those pixels need.
@@ -2185,44 +2259,61 @@ vessels. None of these has been applied to an eye of the model.
   (`PUBLISHED`) and are compared by equality, so that the table by which a bench target will
   be called met cannot drift.
 - **What cannot be read is refused**, argument by argument (7.1): 33 calls with a picture, a
-  scan, a label, a phantom or a target that is none, each with the sentence that it has to
-  give.
+  scan, a label, a phantom or a target that is none, each with the sentence that it has to give.
+- **The measures at equal length of line** are held in the same ways
+  (`tests/test_vnv_octa_continuity.py`). Fifty-eight checks hold them on synthetic pictures of
+  lines with a Gaussian cross-section, 20 um wide at half height, on a flat floor. A planted net
+  with meshes of 80 um whose walls have brightnesses of their own has to return what the graph
+  of its walls says at the cut for 15 mm of line per mm2. A dimmer bed is more open at a fixed
+  cut and not at equal length, and what is read at equal length does not move with the display
+  of a picture: that is what the reading is for. Thirty-three numbers of one synthetic scan are
+  held as they were when real pictures were read, with the digest of the picture. The limits of
+  the measures are held where they are stated: a gap is two free ends in a coarse net and none
+  in a bed of real meshes, noise breaks crests, and a smooth line that is turned against the
+  grid reads some beading. What the doors cannot read is refused by the name of the argument,
+  and the rules of the module are read from its source: no function is told what kind of picture
+  it reads, the module opens no file and loads nothing of the instrument, and its constants are
+  definitions that nothing overrides.
 
 ### 7.3 A bench of straight vessels against published numbers
 
 `octa_measures.BENCH` holds eight published numbers, each with a tolerance of its own, and the
-phantoms and readings by which a renderer is held against them: long straight round vessels
-side by side, level in a flat retina, as a network of the exchange format
-(`parallel_vessels`), read as the study read its pictures. The core of the chain gives, with
-`angiovue_3mm` unless another device is named (the lines that give these numbers are in 7.6):
+phantoms and readings by which a renderer is held against them: long straight round vessels side
+by side, level in a flat retina, as a network of the exchange format (`parallel_vessels`), read
+as the study read its pictures. The chain gives, with `angiovue_3mm` unless another device is
+named (the lines that give these numbers are in 7.6):
 
-| | What is read | Published | The core of the chain | |
+| | What is read | Published | The chain | |
 |---|---|---|---|---|
 | B1 | The widening of a vessel by the rule of Mo et al. (2016): the width between the steepest points of the picture enlarged eight times, less the lumen, weighted to the lumens of the study (3.6 to 38.7 um, mean 14.2 um) | +5.7 um, within 0.8 | +6.9 um without speckle; +5.9 um with speckle (three seeds, pieces of 100 um); +6.3 um without speckle and without the smoothing of the preset | met with speckle; 0.4 um outside the tolerance without |
 | B2 | The slope of that widening against the lumen; the study found none | 0 um per um, within 0.1 | -0.14 without speckle, -0.24 with it, -0.07 without the smoothing | **not met** with the smoothing of the preset: a thin vessel is widened more than a wide one (+10.9 um at 3.6 um and +5.8 um at 38.7 um without speckle; +10.8 um and +3.7 um with it) |
 | B3 | The channels of 8, 12, 24 and 32 um of the chip of Su et al. (2016) over its channel of 64 um, at a sampling step of 11.5 um: the mean of the pixels above half of the maximum | 0.768, 0.837, 0.934, 0.945, within 0.05 | 0.713, 0.810, 0.919, 0.949 without the smoothing of a preset; 0.607, 0.714, 0.876, 0.922 with it | without the smoothing the channel of 8 um is 0.005 outside the tolerance and the others are inside; with it only the channel of 32 um is inside |
 | B4 | The plateau of the channel of 64 um at sampling steps of 17.4 and 23.0 um over that at 11.5 um | 0.892, 0.838, within 0.05 | 0.984, 0.966 without the smoothing; 0.967, 0.929 with it | **not met**: the plateau of a wide channel falls less with a coarser step than on the chip |
 | B5 | The width by Otsu's threshold less the lumen, for lumens of 30 to 75 um at a sampling of 10 um, as Yao et al. (2021) read a PLEX Elite (`plex_3mm`) | +4.7 um, within 1 | +5.8 um without speckle; +4.5 um with speckle and with nothing taken away by the software (`processing` 0); +2.2 um as the preset shows a picture | 0.1 um outside the tolerance without speckle, met with speckle where nothing is taken away, and **not met** as the preset shows a picture: what the software of `plex_3mm` takes away (a local background and the offsets of rows) narrows a wide vessel as this reading takes it, from +3.3 um at 30 um to +0.8 um at 75 um |
-| B6, B7 | The mean of the background, and its standard deviation over its mean, by the signal strength of a scan (Gao et al. 2016) | 0.55 to 1.41 of the mean at a strength of 1067, within 0.05; 0.59, 0.39, 0.31, within 0.1 | not run | the chain has no static noise and no reflectance |
+| B6, B7 | The mean of the background, and its standard deviation over its mean, by the signal strength of a scan (Gao et al. 2016); read on the superficial pictures of eight scans of a field without vessels | 0.55 to 1.41 of the mean at a strength of 1067, within 0.05; 0.59, 0.39, 0.31, within 0.1 | the mean over that at a strength of 1067: 0.550, 0.594, 0.797, 1.203 and 1.406 at strengths of 767, 917, 992, 1142 and 1217 (published 0.55, 0.59, 0.80, 1.20 and 1.41); the standard deviation over the mean: 1.22 in the pit of the field, where the superficial slab has no thickness, and 0.66 beside it, at every strength | B6 is met, and it is the rule of the instrument read back: the gain of the noise is the line of that paper with its floor ([model.md](model.md), section 12.5). B7 is **not met**, in its level and in its fall: one gain is a factor on the mean and on the spread alike, so their ratio does not fall with the strength as the published one does, and nothing in the chain is built to make it |
 | B8 | A vessel whose red cells move at 0, 0.1, 0.3 and 1 mm/s over the same vessel without a speed | 0, 0.54, 0.90, 1.00, within 0.03 | 0.000, 0.537, 0.901, 1.000 | met. This is the rule of the instrument read back through the chain, not a measurement: the rule is 1 - exp(-2 per ms x 5 ms x speed / 1.3 mm/s), whose rate is published and whose speed is assumed ([model.md](model.md), section 12.4) |
 
-What the bench says about the core. The smoothing of a preset stands for the blur of a living
+What the bench says about the chain. The smoothing of a preset stands for the blur of a living
 eye beyond the beam, which a chip does not have: without it the law that was fitted on the chip
 gives the channels of the chip, the thinnest a little low. The smoothing also adds to what
 widens a thin vessel more than a wide one (a slope of -0.07 without it, -0.14 with it), and it
 is a start value that was fitted on real pictures through an earlier form of the chain. Speckle
-narrows what the rule of Mo et al. reads of a wide vessel and leaves a thin one as wide, so
-with speckle the mean is right and the slope is worse. Nothing was changed in the chain to meet
-a number of this table. And the bench is not a living eye: its vessels have saturated flow, or
-the speed that is asked for, and no neighbours.
+narrows what the rule of Mo et al. reads of a wide vessel and leaves a thin one as wide, so with
+speckle the mean is right and the slope is worse. Nothing was changed in the chain to meet a
+number of this table, and the four targets that it does not meet are among what every data set
+says of itself (`dataset.KNOWN_MISSES`). And the bench is not a living eye: its vessels have
+saturated flow, or the speed that is asked for, and no neighbours. B1 to B5 and B8 are read on
+scans that show the noise-free signal or have speckle and nothing else, as they were before the
+chain had static noise, tails and motion: the numbers did not move when it got them.
 
-### 7.4 A first check of the chain as a whole
+### 7.4 A first check of the chain, and what was measured on its steps
 
-`tests/test_octa_acquire.py` holds the core as a whole on a network that the test builds: a mesh of
-capillaries of 6.5 um with three vessels of 60 um in a flat retina (24,722 pieces, of which 17,374
-reach the fine grid of the scene), as `angiovue_3mm` scans it with speckle and nothing else, with
-the response to flow off. The superficial picture of each of the seeds 1 to 4 is measured with the
-measures of 7.1, and the mean of the four has to lie in a window:
+**The core.** `tests/test_octa_acquire.py` holds the core of the chain as a whole on a network
+that the test builds: a mesh of capillaries of 6.5 um with three vessels of 60 um in a flat
+retina (24,722 pieces, of which 17,374 reach the fine grid of the scene), as `angiovue_3mm`
+scans it with speckle and nothing else, with the response to flow off. The superficial picture
+of each of the seeds 1 to 4 is measured with the measures of 7.1, and the mean of the four has
+to lie in a window:
 
 | Measure | Window | Found |
 |---|---|---|
@@ -2242,67 +2333,103 @@ another correlation of the speckle along the fast axis.
 
 Where they are cached (7.6), three test networks of one field of 3 mm pass the same check with
 windows of their own. They are test networks of capillary beds that are not part of the package
-(`octa_gate/` in the cache directory), and are read through `scene.legacy_network`, on flat surfaces
-and with the response to flow off. In the mean of four seeds their capillary ridges stand at 0.547
-to 0.550 V with a beading of 0.156 to 0.161, the grain of their wide vessels is 0.117 to 0.118, and
-the median grey of the picture is 0.246 to 0.277 V. The evidence of `speckle_cv` of `angiovue_3mm`
-quotes the same three measures for 16 seeds (0.543 to 0.548, 0.154 to 0.161, 0.113 to 0.117) beside
-their medians in the 30 scans of the training folder of ROSE-1 (Ma et al. 2021): 0.563, 0.176 and
-0.099. That is what the start value of the speckle was chosen against, and of all that the evidence
-of the presets sets beside real pictures it is what the package itself gives again. It is not a
-result about eyes of the model: the networks are test networks, the pictures have no static noise,
-the real medians are quoted from the evidence and were not measured again for this document, and the
-three measures are those that the speckle was chosen by.
+(`octa_gate/` in the cache directory), and are read through `scene.legacy_network`, on flat
+surfaces and with the response to flow off. In the mean of four seeds their capillary ridges
+stand at 0.547 to 0.550 V with a beading of 0.156 to 0.161, the grain of their wide vessels is
+0.117 to 0.118, and the median grey of the picture is 0.246 to 0.277 V. The evidence of
+`speckle_cv` of `angiovue_3mm` quotes the same three measures for 16 seeds (0.543 to 0.548,
+0.154 to 0.161, 0.113 to 0.117) beside their medians in the 30 scans of the training folder of
+ROSE-1 (Ma et al. 2021): 0.563, 0.176 and 0.099. That is what the start value of the speckle was
+chosen against, and of all that the evidence of the presets sets beside real pictures it is what
+the package itself gives again. It is not a result about eyes of the model: the networks are
+test networks, the pictures have no static noise, the real medians are quoted from the evidence
+and were not measured again for this document, and the three measures are those that the speckle
+was chosen by.
+
+**The steps beside the flow.** Each of the following was measured with the package for this
+document, by the test that is named; each says that a step does what its rule says, and none
+that a picture looks like the picture of a device.
+
+| Step | What was measured | Found |
+|---|---|---|
+| static noise (`tests/test_octa_compose.py`) | the noise of a field without vessels in a retina with a pit, over eight scans, against the law of the largest of K values: the mean and the standard deviation of each of the three slabs, in the pit and in the tissue beside it, on `angiovue_3mm`, `triton_3mm` and `plex_3mm` | every mean and every standard deviation within 0.5 % of its law (the test allows 3 %). Where the superficial slab has no thickness, the share of pixels without noise is that of the law: 0.266 for 0.266 on `angiovue_3mm` and 0.626 for 0.624 on `triton_3mm`. At every A-scan the slab of both complexes shows no less than either single slab |
+| tails | a vessel of 60 um and a capillary, each alone above a deep slab without a vessel, on `angiovue_3mm` (tail weight 0.61, residue 0.55), eight scans | under the wide vessel the deep slab reads 0.609 V before the removal of projections and 0.335 V after it; the copy of the capillary is 0.611 of what the capillary reads in its own slab; the grain of a copy is not that of its vessel (a correlation below 0.1) |
+| removal | a deep capillary right under a vessel of 20 um, eight scans | the capillary is kept at 0.97 of the A-scans on its axis under the nominal tail, and where it does not stand out from what is left of the tail the record marks its flow as removed |
+| a tail by the calibre, the form that no preset holds | vessels of 28.9, 37.5, 47 and 100 um and a capillary, with a rise over 37.5 um | the copy over the vessel is 0.546, 0.638, 0.719 and 0.943, and 0.161 under the capillary, for weights of 0.540, 0.636, 0.718, 0.936 and 0.160 |
+| the trunks of a wide field (`tests/test_octa_acquire.py`) | a test network of a field of 6 mm with its layer file, where it is cached, in the nominal scan without motion, two scans, with the response to flow off | on `angiovue_6mm_hd`, which removes nothing, the deep picture reads 0.63 V where the superficial one has a wide vessel, a copy of +0.42 (the window of the test: 0.55 to 0.70 V); on `triton_6mm`, which removes projections, the deep picture is over those vessels neither brighter nor darker than beside them, a copy of +0.01 (the window: -0.2 to +0.2). With the speeds that the network has: 0.64 V and +0.44, and +0.06. A deep slab shows of a trunk what its tail is, not the trunk |
+| reflectance | a tilt of 1.2 decades over capillaries; a scan that is weaker as a whole | flow is whole down to half a decade below the median scan and lost at one decade, and a weaker scan has less noise and the same flow, as the rules say |
+| motion in a picture | scans whose plans the test plants: displaced B-scans, strips, bright and dark lines, blinks | what an A-scan shows is what the eye has at the place that its shift names, to the bit of the whole grid read through the shifts; a line of one of two volumes shows at half weight; the lines of a picture that differ from the scan without motion are those that the record marks |
+| labels against pictures (`tests/test_octa_labels.py`) | a cached test network of 87,000 pieces in a field of 3 mm, in the nominal scan without motion: `visible_<slab>`, made once of the network and the record of the first scan, against the pixels that stand above the noise in half of twenty scans or more | a Dice of 0.90 or more in the superficial and in the deep slab, on `angiovue_3mm` and on `plex_3mm`, before the display. After what the software of a PLEX Elite takes away, 0.83 or more in the superficial slab: the label ends at the composition of a picture. Of the pixels that the label shows more than half over an artery, 95 of 100 or more have the kind of an artery, and so for the veins |
+| labels through motion | twenty events and five strips of 30 um, planted in a scan | every label that a picture can be asked about fits the picture of its slab best within a fifth of a pixel of where it lies, in the displaced B-scans and in the others |
+| a data set (`tests/test_octa_dataset.py`) | data sets of stand-in networks on a small pattern | two commands with eyes of their own and a closing step give the files of one run, byte for byte but for the seconds; a second run writes nothing; the data dictionary describes every file, column and label and nothing else; the formulas and the lines of code of the README give what they say |
+
+The windows and limits of these tests hold the chain where it is. Those of the trunks of a wide
+field were set with networks that stood in for an eye; the test names what real pictures of the
+two devices show there, from the experiments with which the instrument was designed, and nothing
+was measured again on a real picture for this document. What a scene, a scan and its labels cost
+is in [model.md](model.md), section 12.11.
 
 ### 7.5 The tests of the modules, and of what one hands another
 
-Of the 2210 tests of the package 940 are of the instrument and its measures.
+Of the 3012 tests of the package 1738 are of the instrument and its measures.
 
 | File | Tests | What it holds |
 |---|---|---|
-| `tests/test_octa_presets.py` | 171 | every number of the six presets a second time (`SPECIFIED`); that every number has its evidence, that an `F` or `E` entry names its data set or experiment and its statistic, and that a number that a fit is to set says "start value"; what a record refuses; that importing the package opens no file but its own code |
+| `tests/test_octa_presets.py` | 205 | every number of the six presets a second time (`SPECIFIED`); that every number has its evidence, that an `F` or `E` entry names its data set or experiment and its statistic, and that a number that a fit is to set says "start value"; the forms, and what the other law of a look computes; what a record refuses; the digest of a preset; what a preset must not be taken to claim; that importing the package opens no file but its own code |
+| `tests/test_octa_presets_noncommercial.py` | 22 | that the three presets under the notice are the presets that they were, by the digests of all six; where the two data sets behind the notice may be named, with a name that is planted in a copy of a source and has to be found; that the notice stands at the head of its module and in the file beside it, and nowhere else in the repository; what a data set says of the notice, made with such presets, with both kinds and without; that the scans of a preset are drawn with the shape of the motion that it brings |
 | `tests/test_octa_surfaces.py` | 72 | the depth of every surface at any place against the arrays of a layer grid, computed a second time; the rule of the Zeiss software; the bounds of a slab, also in a pit; what is refused |
-| `tests/test_octa_raster.py` | 90 | the rule of the occupancy on vessels whose cover, cells and looks can be worked out by hand, and the function against the same rule written out one piece and one cell at a time, to the last value; lines and strokes against their rules written out point by point |
-| `tests/test_octa_scene.py` | 153 | what `check_network` refuses, entry by entry, and a preset by the one field that is wrong; the grids and the depth axis; the cells against one call of the raster; the slabs; the flow weights, and that a speed below 0 has none; counts and notes; that no result depends on what a scene keeps, and that the description it keeps of its network cannot be written to at any depth; networks of before the exchange format had a version |
-| `tests/test_octa_randomise.py` | 225 | the record of the settings; the rule of `draw` written out a second time; that the generator ends in the same state whatever is asked; every setting against planted numbers; the numbers a second time (`NUMBERS`); the scan of a seed as it is (`THE_SCAN_OF_THE_SEED`) |
-| `tests/test_octa_acquire.py` | 96 | what is refused, the settings without a step among them; what a seed fixes, in a fresh process too; each step of the chain against its rule (the error function for the share of a beam over a vessel, the expected largest of so many looks, the variance of the travel of a beam, the generator of a cell above the inner surface, the bicubic rule of another export grid); the unit V; the display; the record, with the lumen that no A-scan sees as the mean of the volumes; the channels of the bench (7.3); the first check (7.4); what a scan costs |
-| `tests/test_octa_package.py` | 48 | what one module hands another: the names by which the measures know a device and a slab, numbers that two modules hold each in its own form, a vessel of the bench drawn and pictured where the bench reads it and on the side where the bench puts it, slabs cut where a layer file puts its surfaces, the beam of every scan that the randomiser draws inside the fine grid, every setting of a scan acted on or refused by its name, and that a picture is made without Vivarium and without the growth engine; and three rules of the sources: the 74 names that the six modules give to others are those of a list (`PUBLIC`), every function says with type hints what it takes and gives, and no source and none of four documents says how the work was organised |
-| `tests/test_vnv_octa_measures.py` | 85 | 7.2 |
+| `tests/test_octa_raster.py` | 97 | the rule of the occupancy on vessels whose cover, cells and looks can be worked out by hand, under both rules of the looks, and the function against the same rule written out one piece and one cell at a time, to the last value; lines and strokes against their rules written out point by point |
+| `tests/test_octa_scene.py` | 171 | what `check_network` refuses, entry by entry, and a preset by the one field that is wrong; the grids and the depth axis; the cells against one call of the raster; the slabs; the flow weights, and that a speed below 0 has none; counts and notes, a network without a solved flow among them; the node numbers of the pieces; that a role is read by what it is; that no result depends on what a scene keeps, and that the description it keeps of its network cannot be written to at any depth; networks of before the exchange format had a version |
+| `tests/test_octa_randomise.py` | 227 | the record of the settings; the rule of `draw` written out a second time; that the generator ends in the same state whatever is asked; every setting against planted numbers; the numbers a second time (`NUMBERS`); what a preset brings; the scan of a seed as it is (`THE_SCAN_OF_THE_SEED`) |
+| `tests/test_octa_motion.py` | 207 | the plan of a volume against its rule written out a second time; every generator of the module by its stream, its key and the numbers that each call takes; every part of an event, a raise, a blink and a strip against planted numbers; that a scan with less motion is the first part of the same scan with more; the one convention of a displacement; the reach, asked of the step that lays the beam; the plan of one seed as it is (`THE_PLAN_OF_THE_SEED`); what is refused |
+| `tests/test_octa_compose.py` | 43 | the reflectance and the shadows of floaters place by place; the static noise of an A-scan from the numbers of its zones, and against its law over scans; the weight of a tail; the three cases of the composition number by number; tails and their removal in whole scans; the background against the signal strength of a scan (B6, B7); a fresh process |
+| `tests/test_octa_acquire.py` | 173 | what is refused; what a seed fixes, in a fresh process too, with motion; each step of the chain against its rule (the error function for the share of a beam over a vessel, the expected largest of so many looks, the variance of the travel of a beam, the generator of a cell above the inner surface, the bicubic rule of another export grid); the unit V, also with a speckle that is correlated in depth; the forms, with one shot of every preset as it was before a preset had forms; what a plan does to a picture; the display; the record; the channels of the bench (7.3); the first check and the trunks of a wide field (7.4); what a scan costs, and that thirty drawn scans leave a process as large as three |
+| `tests/test_octa_labels.py` | 128 | every label against its rule on vessels whose answer can be worked out; what a scan can show against planted answers of the composition, and against pictures (7.4); the policies as records, their start values a second time, and that no function names one; the labels through displaced B-scans, strips, dark lines, blinks and shadows, with a motion and a reflectance of the tests' own; three shots as their labels were before the labels followed a scan; what is refused; what the labels cost |
+| `tests/test_octa_dataset.py` | 135 | the tree of a run, that a second run writes nothing, and that commands with eyes of their own give the files of one run; that every scan is rendered as the randomiser drew it; the harness folders, with whole eyes on either side of the cut; that no real picture is read and Vivarium is not loaded; the data dictionary against the files, and the README as it is written: its versions, its lines of code, its formulas and the sentences that follow from a run; fixation and side; what is refused, by the name of the argument |
+| `tests/test_octa_package.py` | 86 | what one module hands another: the names by which the measures know a device and a slab, numbers that two modules hold each in its own form, a vessel of the bench drawn and pictured where the bench reads it, slabs cut where a layer file puts its surfaces, the beam of every scan that the randomiser draws inside the fine grid, a displaced B-scan with all of its beam on the grid, every setting of a scan and every number of the motion of a preset acted on, the labels of a scan with much motion on every preset, a data set that holds every scan as it was drawn, and that a picture and its labels are made without Vivarium and without the growth engine; and rules of the sources: the 125 names that the eleven modules give to others are those of a list (`PUBLIC`), no module takes a name that another marks as its own but for the few of a second list, every function says with type hints what it takes and gives, no source finds a role of the exchange format by its name, and no test file of the instrument loads another |
+| `tests/test_vnv_octa_measures.py` | 87 | 7.2 |
+| `tests/test_vnv_octa_continuity.py` | 85 | 7.2 |
 
 Every one of these tests runs with numpy set to raise where it would warn, as Vivarium sets it
-for a whole process, so that a file passes alone exactly when it passes with the others. Four
-tests build a dense scene in a process of their own and hold its memory (under 0.9 GB at 3 mm
-with 90,000 pieces, under 2 GB at 6 mm with 370,000); they are skipped on a system that does not
-keep the peak of a process. Fourteen tests read networks from the cache directory and are
-skipped without them (7.6). The tests of the growth engine hold, as before, that the eye of a
-seed is the eye it was: nothing of the instrument draws from the generator of an eye.
+for a whole process, so that a file passes alone exactly when it passes with the others. Six
+tests run a scene, its scans or its labels in a process of their own and hold its time or its
+memory (a dense scene under 0.9 GB at 3 mm with 90,000 pieces and under 2 GB at 6 mm with
+370,000, with its scans; the labels of such a scan under 1.2 GB; thirty drawn scans in a process
+that grows by less than 50 MB after the third); they are skipped on a system that does not keep
+the size of a process. Eighteen tests read networks from the cache directory and are skipped
+without them (7.6). The tests of the growth engine hold, as before, that the eye of a seed is
+the eye it was: nothing of the instrument draws from the generator of an eye.
 
-What these tests do not show: that a picture looks like the picture of a device. They show
-that the code does what its rules say, that the rules give the numbers of 7.3 and 7.4, and that
-the measures read what is in a picture.
+What these tests do not show: that a picture looks like the picture of a device, or that a label
+is what a grader would have drawn. They show that the code does what its rules say, that the
+rules give the numbers of 7.3 and 7.4, and that the measures read what is in a picture.
 
 ### 7.6 How to repeat it
 
-    pytest tests/test_octa_*.py tests/test_vnv_octa_measures.py      # 940 tests, about 5 minutes
-    pytest tests/test_octa_acquire.py -k "first_check or bench or costs"
+    pytest tests/test_octa_*.py tests/test_vnv_octa_*.py      # 1738 tests, about 14 minutes
+    pytest tests/test_octa_acquire.py -k "first_check or channels_of_the_bench or scan_costs or trunks_of or thirty_drawn"
+    pytest tests/test_octa_compose.py -k "without_vessels_follows or in_the_empty_slab or removal_keeps or by_its_calibre or background_of_a_scan"
+    pytest tests/test_octa_labels.py -k "labels_of_a_scan_cost"
 
-The second line takes two to three minutes and prints the channels of B3, the numbers of the
-first check for each network, and what a scene and a scan cost ([model.md](model.md), section
-12.9).
+The second line takes about three minutes and prints the channels of B3, the numbers of the
+first check for each network, the trunks of a wide field, and what a scene and a scan cost
+([model.md](model.md), section 12.11); the third takes half a minute and prints the static noise
+against its law, the tails, and B6 and B7; the fourth prints what the labels of a scan cost, in
+half a minute.
 
-**The cached networks.** Fourteen tests read test networks from `octa_gate/` in the cache
+**The cached networks.** Eighteen tests read test networks from `octa_gate/` in the cache
 directory (`~/.cache/vivarium_eye_vessels`, or `$VEV_DATA_DIR`): six networks, each as
 `NAME_nodes.parquet`, `NAME_segments.parquet` and `NAME.json`, some with `NAME_layers.npz`. They
 are not part of the repository, and the package neither makes nor downloads them; four of the
-six are held to MD5 sums that `tests/test_octa_scene.py` carries. Without them 14 of the 940
-tests are skipped (8 of the scene, 3 of the acquisition, 2 of the surfaces, 1 of the raster),
-and with an empty cache one more, which looks for copies of cached files in the repository. No
-test of the instrument needs a real OCTA picture.
+six are held to MD5 sums that `tests/octa_helpers.py` carries. Without them 18 of the 1738 tests
+are skipped (8 of the scene, 5 of the acquisition, 2 of the labels, 2 of the surfaces, 1 of the
+raster), and with an empty cache one more, which looks for copies of cached files in the
+repository. No test of the instrument needs a real OCTA picture.
 
-**The bench**, from Python (about two minutes). The widening by Otsu's threshold takes 0.8 GB
-above what the process holds, which then stands at about 1 GB: the reading enlarges a picture
-to 0.8 um a pixel and takes 0.09 GB for every mm2 of the field, so a field wider than 4.7 mm
-takes more than 2 GB.
+**The bench**, from Python (about a minute). The widening by Otsu's threshold takes 0.8 GB above
+what the process holds, which then stands at about 1 GB: the reading enlarges a picture to 0.8
+um a pixel and takes 0.09 GB for every mm2 of the field, so a field wider than 4.7 mm takes more
+than 2 GB.
 
     import dataclasses
 
@@ -2363,30 +2490,55 @@ takes more than 2 GB.
     om.brightness_relative_to_no_speed(rows["linear"])   # 1, 0, 0.537, 0.901, 1.000
 
 With `smooth_px=0.5` in `chip`, the smoothing of `angiovue_3mm`, the channels read 0.607, 0.714,
-0.876 and 0.922 and the plateaus 0.967 and 0.929.
+0.876 and 0.922 and the plateaus 0.967 and 0.929. B6 and B7 are read by the test of the third
+line above, on a field without vessels that the test builds.
+
+**A data set of stand-ins.** The command needs the networks that it renders, and the package
+makes none. The tests make stand-ins, and so can a reader, with the directory `tests/` of the
+repository on the Python path:
+
+    from pathlib import Path
+
+    from octa_helpers import as_format, forked_tree
+    from vivarium_eye_vessels.retina import interchange
+
+    Path("networks").mkdir()
+    interchange.save(Path("networks") / "e00003_ffovea", *as_format(forked_tree()))
+
+and then, with a file `small.yaml` that holds the line `presets: {plex_3mm: {field_mm: 1.0,
+a_scans: 100, b_scans: 100, export_pixels: 100}}`:
+
+    octa_dataset scans --eyes 3 --presets plex_3mm --fields fovea --networks networks --params small.yaml
+
+This writes one scan of a tree of vessels in a field of 1 mm, with its 59 labels, the two
+tables, the data dictionary and a README that says what the pictures are not, and that the
+networks of the data set were given to the command, which grew no eye. It is a data set of a
+stand-in.
 
 ### 7.7 What a validation of the instrument still needs
 
 None of the following is in the package.
 
 - **Eyes.** A network of an eye of the model with its capillary beds and their depths, in the
-  exchange format. Until then the instrument has nothing of the model to render.
-- **The rest of the chain**: static noise, the tails of vessels in deeper slabs and their
-  removal, reflectance and motion. Without static noise no statistic of a picture that depends
-  on its background can be held against a real picture: its black pixels, the level of the
-  avascular zone, the gap beside a capillary, the density of the mask.
+  exchange format. Until then the instrument has nothing of the model to render, and every
+  number of this section is of a stand-in.
 - **A fit of every preset**, on the development part of each set of real pictures (section 1),
-  that sets what is a start value now, and that measures again with the package what the
-  evidence quotes of the whole chain. Two of the numbers that a fit sets move the bench of 7.3,
-  and a fit has to report the bench beside its own statistics: the smoothing of a preset
-  (`smooth_px`) moves B1, B2 and B3, and the local background of `plex_3mm` moves B5. What the
-  bench does not meet with the start values (B2 and B4, B3 once a picture is smoothed, B5 as
-  `plex_3mm` shows a picture) stands until then.
+  that sets what is a start value now, decides the forms that the evidence has left open, and
+  measures again with the package what the evidence quotes of the whole chain. Numbers that a
+  fit sets move the bench of 7.3, and a fit has to report the bench beside its own statistics:
+  the smoothing of a preset (`smooth_px`) moves B1, B2 and B3, and the local background of
+  `plex_3mm` moves B5. What the bench does not meet with the start values (B2, B4 and B7, B3
+  once a picture is smoothed, B5 as `plex_3mm` shows a picture) stands until then, and B7 beyond
+  it, since no number of a preset moves it.
+- **A calibration of the labels.** The numbers of the five policies are to be set on the
+  training parts of their label sets (section 1), the four that rest on whole sets among them,
+  and the cut and the width curve of the large-vessel label on pictures of this chain and of the
+  networks that it will render (`labels.CALIBRATIONS` is empty). How much the labels of the
+  policies mark has to be held against the public labels whose graders they imitate.
 - **The comparison**: the medians of rendered pictures of at least eight eyes against the real
   pictures of each device, number by number, by the rule of 7.1, with what is not met listed
-  beside what is.
-- **Labels** of what a picture shows, and a command that writes pictures and labels as a data
-  set under the rules that the datasets of the package have.
+  beside what is; and the spread between rendered scans against the spread between real ones,
+  which the randomiser is to give.
 - **A blind panel.** The scorecards of the fundus model were passed by eyes that no judge took
   for real (section 5): numbers that are met will not say that a picture of the instrument
   passes for the picture of a device.
@@ -2394,15 +2546,19 @@ None of the following is in the package.
 ## 8. References
 
 Only sources whose statements were checked against the publication or its abstract are cited.
-The numbers of the presets of the OCTA instrument have their sources in `octa/presets.py` and
-`octa/randomise.py` (`EVIDENCE`); of those sources the ones that this document quotes are listed
-here, and the others were not checked again for it. Three sets of real pictures have no
-publication that is cited here and are named by the DOI of their record in section 1: AROMA
-(doi:10.5281/zenodo.18258095), UT-FSOCTA (doi:10.5281/zenodo.6476639) and the control eyes of a
-study on Edmond (doi:10.17617/3.06MNJD). The terms of OCTAGON, AROMA and UT-FSOCTA were read on
-their records; those of the Edmond record are given as the evidence of the presets has them.
-Giarratano et al. and Li et al. are cited for their label sets; which part of a set is kept for
-testing (section 1) is a rule of this project and no statement of theirs.
+The numbers of the presets, of the randomiser and of the label rules of the OCTA instrument have
+their sources in `octa/presets.py`, `octa/presets_noncommercial.py`, `octa/randomise.py`
+(`EVIDENCE`) and `octa/labels.py` (`POLICY_EVIDENCE`); of those sources the ones that this
+document quotes are listed here, and the others were not checked again for it. Four sets of
+real data have no publication that is cited here and are named by the DOI of their record in
+section 1: AROMA (doi:10.5281/zenodo.18258095), UT-FSOCTA (doi:10.5281/zenodo.6476639), the
+control eyes of a study on Edmond (doi:10.17617/3.06MNJD) and the raw volume of one research
+system (doi:10.6084/m9.figshare.30334420.v1). The terms of OCTAGON, AROMA and UT-FSOCTA were
+read on their records; those of the Edmond record are given as the evidence of the presets has
+them, and of the raw volume section 1 says what the registry entry of its record named on the
+day that it was read, and no more. Giarratano et al. and Li et al. are cited for their label
+sets; which part of a set is kept for testing (section 1) is a rule of this project and no
+statement of theirs.
 
 - Budai A, Bock R, Maier A, Hornegger J, Michelson G. 2013. Robust vessel segmentation in fundus
   images. Int J Biomed Imaging 2013:154860. doi:10.1155/2013/154860. The HRF database:

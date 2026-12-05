@@ -932,8 +932,8 @@ _AROMA = "AROMA (doi:10.5281/zenodo.18258095, CC BY 4.0)"
 _AROMA_3MM = f"{_AROMA}, 109 scans of 3 mm graded Good"
 _AROMA_6MM = f"{_AROMA}, 95 scans of 6 mm graded Good"
 # A raw volume, on which the law of one look can be read as no exported picture shows
-# it. Its record states no licence: forms are named after it, and no number of it is a
-# number of a preset.
+# it. The registry entry of its record names the MIT License (DataCite, read on 5
+# December 2026). Forms are named after it, and no number of it is a number of a preset.
 _RAW_VOLUME = (
     "a raw OCT volume of one research system (Jie et al., figshare 2026, "
     "doi:10.6084/m9.figshare.30334420.v1; preprint bioRxiv 2026, "

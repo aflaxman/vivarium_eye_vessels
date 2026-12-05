@@ -10,10 +10,14 @@ notice a second time. What is held:
   among the tests in the two files of the tests of the notice, this one and the file
   beside it that holds the numbers of the three presets a second time. The rule is read
   off the sources, and a name that is planted in a copy of a source is found, however
-  it is spelt, wrapped or cut in two. A number that stands without a name of its set
-  is beyond what a reading of the sources can hold: that no such number is copied out
-  of the module is held by review. A preset carries the notice exactly if its evidence
-  names one of the two sets;
+  it is spelt, wrapped or cut in two. A preset carries the notice exactly if its
+  evidence names one of the two sets;
+- where a number of the two sets may stand without the name of its set: the numbers
+  of the three presets whose evidence names one of the two sets are read from the
+  module, and none of them stands in a line of a source, of a test or of a document
+  outside the four files under the notice together with the name of its preset or
+  of its field; a copy that is planted is found. A bare number far from both names
+  is beyond such a reading, and is held by review;
 - which presets carry the notice, the notice, and the file that is shipped with it;
 - what a data set says of the notice: one that was made with such presets, one that was
   made with both kinds and one that was made without;
@@ -35,16 +39,25 @@ import shutil
 import subprocess
 import unicodedata
 from collections.abc import Iterator, Mapping, Sequence
+from decimal import ROUND_HALF_EVEN, ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import pytest
 from octa_helpers import PATTERN, REPOSITORY, SOURCE, as_format, forked_tree
-from octa_presets_noncommercial import MARKS, SET_OF_THE_NOISE, SET_OF_THE_TRITONS
+from octa_presets_noncommercial import MARKS
+from octa_presets_noncommercial import MOTION_SHAPE as SHAPE_OF_THE_PRESETS
+from octa_presets_noncommercial import SET_OF_THE_NOISE, SET_OF_THE_TRITONS
 from scipy import stats
 
-from vivarium_eye_vessels.octa import dataset, presets, presets_noncommercial, randomise
+from vivarium_eye_vessels.octa import (
+    dataset,
+    labels,
+    presets,
+    presets_noncommercial,
+    randomise,
+)
 from vivarium_eye_vessels.retina import interchange
 
 # The digest of every preset (``presets.digest``: SHA-256 of all its fields), as it was
@@ -81,8 +94,8 @@ NAMING = {
     "plex_6mm": {},
 }
 # The shape of the motion with which the scans of the presets under the notice are
-# drawn, and the randomiser's, with which those of the others are.
-SHAPE_OF_THE_PRESETS = 1.5
+# drawn stands in the file beside this one (``SHAPE_OF_THE_PRESETS``); this is the
+# randomiser's, with which those of the others are.
 SHAPE_OF_THE_RANDOMISER = 1.0
 # The motion of the scans of four seeds at the rates of the clinic as it was before a
 # preset brought its shape, when every scan was drawn with the shape that the three
@@ -467,6 +480,517 @@ def test_a_real_set_is_cited_in_one_way_by_the_presets_of_both_modules() -> None
 
 
 # ----------------------------------------------------------------------------
+# where a number of the three presets stands
+# ----------------------------------------------------------------------------
+# A number as a text writes it: 0.35, .35, 3.5e-1, 35 % or 35th; no part of a name, of a
+# longer number or of a version.
+A_NUMBER = re.compile(
+    r"(?<![A-Za-z0-9_.])(\d+\.\d+|\.\d+|\d+)(?:[eE]([-+]?\d+))?"
+    r"(?:(?=(?:st|nd|rd|th)\b)|(?![A-Za-z0-9_]|\.\d))"
+)
+# How far from a number the words of its field may stand in a sentence, in characters.
+NEAR = 200
+# The documents of the repository: what is read by sentences as well as by lines.
+DOCUMENTS = (".md", ".rst")
+# The places of a preset that are its scan pattern, which the papers on the devices and
+# the makers' documents give: a document shows them for all six presets.
+SCAN_PATTERN = (
+    "field_mm",
+    "a_scans",
+    "b_scans",
+    "export_pixels",
+    "volumes",
+    "repeats",
+    "interscan_ms",
+    "beam_fwhm_um",
+)
+
+
+@dataclasses.dataclass(frozen=True)
+class Held:
+    """A number that the module under the notice holds on the evidence of one of the
+    two sets: the preset, the place in it, the number without its sign, whether it is
+    the number as it stands or a rounding of it, whether one of the three other presets
+    holds the same number at the same place, and whether the rest of the instrument
+    holds it anywhere (the three other presets, the randomiser, the label policies)."""
+
+    name: str
+    place: str
+    number: float
+    rounding: bool
+    of_another_at_its_place: bool
+    of_another: bool
+
+
+def numbers_in(value: object) -> list[float]:
+    """The numbers that a value of a preset holds, without their signs: of a number,
+    of a pair, of the bound of a slab, of a record. A word and a truth value hold
+    none."""
+    if value is None or isinstance(value, (bool, str)):
+        return []
+    if isinstance(value, (int, float)):
+        return [abs(float(value))]
+    if dataclasses.is_dataclass(value) and not isinstance(value, type):
+        return numbers_in(dataclasses.asdict(value))
+    if isinstance(value, Mapping):
+        return [number for part in value.values() for number in numbers_in(part)]
+    if isinstance(value, (tuple, list)):
+        return [number for part in value for number in numbers_in(part)]
+    return []
+
+
+def at(record: object, place: str) -> object:
+    """What a preset holds at a place, None where it has no such place."""
+    value = record
+    for step in place.split("."):
+        if isinstance(value, Mapping):
+            value = value.get(step)
+        elif isinstance(value, (tuple, list)):
+            value = value[int(step)]
+        else:
+            value = getattr(value, step, None)
+        if value is None:
+            return None
+    return value
+
+
+def digits_of(number: float) -> int:
+    """The significant digits of a number: 3 of 0.0381, 2 of 99, 1 of 0.3."""
+    return len(Decimal(repr(number)).normalize().as_tuple().digits)
+
+
+def roundings(number: float) -> list[float]:
+    """A number of three digits or more rounded to fewer, down to two, by either rule
+    for a five."""
+    digits = Decimal(repr(number)).normalize()
+    found = set()
+    for kept in range(2, digits_of(number)):
+        step = Decimal(1).scaleb(digits.adjusted() - kept + 1)
+        for rule in (ROUND_HALF_EVEN, ROUND_HALF_UP):
+            found.add(float(digits.quantize(step, rounding=rule)))
+    return sorted(found - {number})
+
+
+def same(value: float, number: float) -> bool:
+    return abs(value - number) <= 1e-9 * max(1.0, number)
+
+
+@functools.lru_cache(maxsize=None)
+def numbers_of_the_sets() -> tuple[Held, ...]:
+    """Every number of the module whose entry of evidence names one of the two sets,
+    read from the module: those of the three presets, each under its preset and its
+    place, and the number that they bring to the randomiser, under each of the three.
+    A nought and a one are no numbers that a search can hold, and stand in every
+    file."""
+    module = presets_noncommercial
+    found = []
+    for name in module.NAMES:
+        for place, value in module.VALUES[name].items():
+            if sets_named(module.EVIDENCE[name][place]):
+                found += [(name, place, number) for number in numbers_in(value)]
+    for place, value in module.RANDOMISER.items():
+        if sets_named(module.RANDOMISER_EVIDENCE[place]):
+            found += [(name, place, float(value)) for name in module.NAMES]
+
+    others = [presets.PRESETS[name] for name in THE_OTHERS]
+    elsewhere = numbers_in([*others, dict(randomise.PARAMS), dict(labels.POLICIES)])
+
+    def at_its_place(place: str, number: float) -> bool:
+        if place in randomise.PARAMS:
+            return same(float(randomise.PARAMS[place]), number)
+        return any(
+            same(held, number) for other in others for held in numbers_in(at(other, place))
+        )
+
+    held = []
+    for name, place, number in found:
+        for form in (number, *roundings(number)):
+            if form in (0.0, 1.0):
+                continue
+            held.append(
+                Held(
+                    name,
+                    place,
+                    form,
+                    form != number,
+                    at_its_place(place, form) or at_its_place(place, number),
+                    any(same(other, form) for other in elsewhere)
+                    or any(same(other, number) for other in elsewhere),
+                )
+            )
+    return tuple(dict.fromkeys(held))
+
+
+def numbers_written(text: str) -> list[tuple[float, int, int]]:
+    """The numbers that a text writes: each with where it stands and how many
+    significant digits it is written with, and a number in per cent also as the share
+    that it is."""
+    found = []
+    for match in A_NUMBER.finditer(text):
+        value = float(match.group(1) + "e" + (match.group(2) or "0"))
+        digits = len(match.group(1).replace(".", "").lstrip("0")) or 1
+        found.append((value, match.start(), digits))
+        if re.match(r"\s?%", text[match.end() :]):
+            found.append((value / 100.0, match.start(), digits))
+    return found
+
+
+def names(name: str, text: str) -> bool:
+    """Whether a text names a preset under the notice: by its name, and a preset of
+    the Triton also by the word for its device, in any case."""
+    return name in text or (name.startswith("triton") and "triton" in text.lower())
+
+
+def says_the_field(place: str, text: str, where: int, in_words: bool) -> bool:
+    """Whether a text says the field of a place beside a number of it: by its name as
+    the code writes it, or, where that is asked, by all the words of that name near the
+    number (the raise of a share, the shape of the motion)."""
+    field = place.split(".")[-1]
+    if re.search(rf"(?<![A-Za-z0-9_]){re.escape(field)}(?![A-Za-z0-9_])", text):
+        return True
+    words = field.split("_")
+    if not in_words or len(words) < 2:
+        return False
+    near = text[max(where - NEAR, 0) : where + NEAR]
+    return all(
+        re.search(rf"(?<![A-Za-z0-9_]){re.escape(word)}s?(?![A-Za-z0-9_])", near, re.I)
+        for word in words
+    )
+
+
+def copies_in(text: str) -> list[str]:
+    """The numbers of the sets that a line or a sentence holds as a copy, each with its
+    preset and its place.
+
+    A number is a copy where it stands with the name of its field, as the code writes
+    it or in its words; and, where it is told from every other number of the instrument
+    by its digits (it is not whole, has two digits or more, and nothing else of the
+    instrument holds it), also where it stands with the name of its preset alone. A
+    whole number stands in many places as another thing: the words of its field count
+    for it only beside the name of its preset. A number that one of the three other
+    presets holds at the same place is that preset's as well: it is a copy where the
+    name of a preset under the notice and the name of the field both stand with it. So
+    is a rounding, unless it is still told apart by its digits."""
+    of_the_sets = numbers_of_the_sets()
+    looked_for = {round(held.number, 9) for held in of_the_sets}
+    written = [one for one in numbers_written(text) if round(one[0], 9) in looked_for]
+    found = []
+    for held in of_the_sets if written else ():
+        for value, where, digits in written:
+            if not same(value, held.number) or (held.rounding and digits < 2):
+                continue
+            whole = held.number == int(held.number)
+            named = names(held.name, text)
+            worded = says_the_field(held.place, text, where, named or not whole)
+            told_apart = not (whole or held.of_another) and digits_of(held.number) >= 2
+            if held.of_another_at_its_place or (held.rounding and not told_apart):
+                copy = named and worded
+            else:
+                copy = worded or (named and told_apart)
+            if copy:
+                found.append(f"{held.number:g} ({held.place} of {held.name})")
+    return sorted(set(found))
+
+
+def sentences_of_a_document(text: str) -> list[tuple[int, str]]:
+    """The sentences of a document, each as one line with the number of the line on
+    which it begins: a sentence that runs over several lines is read as one, and so is
+    a row of a table."""
+    found = []
+    block: list[tuple[int, str]] = []
+    for number, line in enumerate([*text.split("\n"), ""], start=1):
+        if line.strip() and not line.lstrip().startswith("|"):
+            block.append((number, line.strip()))
+            continue
+        if line.strip():
+            found.append((number, line.strip()))
+        starts, joined = [], ""
+        for first, part in block:
+            starts.append((len(joined), first))
+            joined += part + " "
+        begin = 0
+        for match in [*re.finditer(r"(?<=[.?!])\s+(?=[A-Z`*\[(])", joined), None]:
+            end = len(joined) if match is None else match.start()
+            if joined[begin:end].strip():
+                first = max(line for offset, line in starts if offset <= begin)
+                found.append((first, joined[begin:end].strip()))
+            begin = end if match is None else match.end()
+        block = []
+    return found
+
+
+def presets_named(node: ast.AST, known: Mapping[str, str]) -> str | None:
+    """The preset under the notice that an expression of a test is a part of: an entry
+    of ``PRESETS`` by its name, what a call makes that is given such a name or such a
+    preset first, a name that was bound to one, and any field or entry of these."""
+    while True:
+        if isinstance(node, ast.Name):
+            return known.get(node.id)
+        if isinstance(node, ast.Constant):
+            return node.value if node.value in UNDER_THE_NOTICE else None
+        if isinstance(node, ast.Subscript):
+            base = getattr(node.value, "id", getattr(node.value, "attr", None))
+            if base == "PRESETS" and isinstance(node.slice, ast.Constant):
+                return node.slice.value if node.slice.value in UNDER_THE_NOTICE else None
+            node = node.value
+        elif isinstance(node, ast.Attribute):
+            node = node.value
+        elif isinstance(node, ast.Call) and (node.args or node.keywords):
+            by_word = [keyword.value for keyword in node.keywords if keyword.arg == "name"]
+            node = node.args[0] if node.args else (by_word[0] if by_word else ast.Pass())
+        else:
+            return None
+
+
+def literals_of(node: ast.AST) -> list[float]:
+    """The numbers that an expression writes out, without their signs."""
+    return [
+        abs(float(part.value))
+        for part in ast.walk(node)
+        if isinstance(part, ast.Constant)
+        and isinstance(part.value, (int, float))
+        and not isinstance(part.value, bool)
+    ]
+
+
+def pinned_in(source: str) -> list[tuple[int, str]]:
+    """Where a Python source holds a preset under the notice to a number of the sets
+    that it writes out, by its syntax tree: an entry of a dict under the name of the
+    preset, and a comparison of a field of the preset with the number. The line on
+    which each begins, and the number with its preset."""
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return []
+    of_a_preset: dict[str, list[float]] = {name: [] for name in UNDER_THE_NOTICE}
+    for held in numbers_of_the_sets():
+        if not held.rounding:
+            of_a_preset[held.name].append(held.number)
+
+    def bound(scope: ast.AST, known: dict[str, str]) -> dict[str, str]:
+        known = dict(known)
+        for _ in range(2):
+            for node in ast.walk(scope):
+                if not isinstance(node, ast.Assign):
+                    continue
+                for target in node.targets:
+                    pairs = [(target, node.value)]
+                    if isinstance(target, ast.Tuple) and isinstance(node.value, ast.Tuple):
+                        pairs = list(zip(target.elts, node.value.elts))
+                    for one, value in pairs:
+                        of = presets_named(value, known)
+                        if (
+                            isinstance(one, ast.Name)
+                            and of
+                            and not isinstance(value, ast.Constant)
+                        ):
+                            known[one.id] = of
+        return known
+
+    def copies(of: str, node: ast.AST) -> list[str]:
+        return [
+            f"{number:g} (of {of})"
+            for number in literals_of(node)
+            if any(same(number, held) for held in of_a_preset[of])
+        ]
+
+    found = []
+    at_the_top = bound(
+        ast.Module(body=[n for n in tree.body if isinstance(n, ast.Assign)], type_ignores=[]),
+        {},
+    )
+    scopes = [tree, *(n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef))]
+    for scope in scopes:
+        known = at_the_top if scope is tree else bound(scope, at_the_top)
+        for node in ast.walk(scope):
+            if isinstance(node, ast.Dict):
+                for key, value in zip(node.keys, node.values):
+                    if isinstance(key, ast.Constant) and key.value in UNDER_THE_NOTICE:
+                        found += [(key.lineno, copy) for copy in copies(key.value, value)]
+            elif isinstance(node, ast.Compare):
+                operands = [node.left, *node.comparators]
+                parts = [
+                    part
+                    for operand in operands
+                    for part in (
+                        operand.elts if isinstance(operand, ast.Tuple) else [operand]
+                    )
+                ]
+                fields = {
+                    presets_named(part, known)
+                    for part in parts
+                    if isinstance(part, (ast.Attribute, ast.Subscript))
+                }
+                for of in sorted(fields - {None}):
+                    found += [(node.lineno, copy) for copy in copies(of, node)]
+    return sorted(set(found))
+
+
+def texts_of_the_repository() -> tuple[dict[str, str], bool]:
+    """Every file of the repository that is read as text, by its place, but for the
+    four that stand under the notice: the module and its text file, and the two files
+    of the tests of the notice. And whether git answers for the tree: a tree that was
+    unpacked from an archive may have left some of its documents out."""
+    under = [f"src/vivarium_eye_vessels/{place}" for place in (MODULE, NOTICE_FILE)]
+    under += [f"tests/{name}" for name in TESTS_OF_THE_NOTICE]
+    files, by_git = files_of_the_repository()
+    texts = {path.relative_to(REPOSITORY).as_posix(): path for path in files}
+    return {
+        place: as_text(path) for place, path in texts.items() if place not in under
+    }, by_git
+
+
+def numbers_out_of_place(texts: Mapping[str, str]) -> list[str]:
+    """Where texts hold a number of the sets as a copy: the file, the line, the number
+    with its preset and its place, and the line. A file is read by its lines, a
+    document by its sentences as well, and a Python source by its syntax tree as
+    well."""
+    found = []
+    for place, text in texts.items():
+        units = list(enumerate(text.split("\n"), start=1))
+        if place.endswith(DOCUMENTS):
+            units += sentences_of_a_document(text)
+        for number, unit in units:
+            for copy in copies_in(unit):
+                found.append(f"{place}:{number}: {copy}: {unit.strip()[:120]}")
+        if place.endswith(".py"):
+            lines = text.split("\n")
+            for number, copy in pinned_in(text):
+                found.append(f"{place}:{number}: {copy}: {lines[number - 1].strip()[:120]}")
+    return sorted(set(found))
+
+
+def test_no_number_of_the_two_sets_stands_outside_the_files_under_the_notice() -> None:
+    """The rule of the names, for the numbers. The numbers of the three presets whose
+    evidence names one of the two sets, and the number that the presets bring to the
+    randomiser, are read from the module. None of them stands in a source of the
+    package outside the module, in a file of the tests outside the two of the notice
+    or in a document of the repository, written in any way (0.35, .35, 3.5e-1, 35 %,
+    with or without its sign), together with the name of its field or, where its digits
+    tell it from every other number of the instrument, with the name of its preset; and
+    no test holds one of the three presets to such a number that it writes out, in a
+    table by the names of the presets or in a comparison. A test that needs such a
+    number takes it from the file beside this one, or reads the preset.
+
+    Beyond this reading, and held by review: a bare number that stands far from the
+    name of its preset and of its field; a nought and a one; a number in words; a
+    number that follows from one of these (a sum, a power, the unit V of a preset); a
+    rounding to one digit; a preset that reaches a test through a helper; and a number
+    whose name and whose field stand in another line or sentence than it does. The
+    numbers of the three presets that rest on no data set, or on ROSE-1 alone, are not
+    numbers of the two sets: what the documents show of them is the scan pattern,
+    which the papers on the devices give."""
+    held = numbers_of_the_sets()
+    # the numbers are those of the module: of every preset of it, on both sets
+    assert {one.name for one in held} == set(UNDER_THE_NOTICE)
+    assert len({(one.place, one.number) for one in held if not one.rounding}) > 40
+    assert not [one for one in held if one.place in SCAN_PATTERN]
+    named = {
+        of_set
+        for name in UNDER_THE_NOTICE
+        for one in held
+        if one.name == name and one.place in presets_noncommercial.EVIDENCE[name]
+        for of_set in sets_named(presets_noncommercial.EVIDENCE[name][one.place])
+    }
+    assert named == set(MARKS)
+    shape = presets_noncommercial.RANDOMISER["motion_shape"]
+    assert [one.number for one in held if one.place == "motion_shape"] == [shape] * 3
+
+    texts, by_git = texts_of_the_repository()
+    assert {"README.rst", "src/vivarium_eye_vessels/octa/presets.py"} <= set(texts)
+    assert "tests/test_octa_presets.py" in texts and len(texts) > 60
+    if by_git:
+        # a checkout has its documents: those under docs/, and those at its top, a
+        # Markdown file among them
+        assert {"CHANGELOG.rst", "docs/model.md", "docs/validation.md"} <= set(texts)
+        assert [place for place in texts if "/" not in place and place.endswith(".md")]
+    assert not [place for place in texts if place.endswith((MODULE, NOTICE_FILE))]
+    assert not [place for place in texts if place.split("/")[-1] in TESTS_OF_THE_NOTICE]
+
+    out_of_place = numbers_out_of_place(texts)
+
+    assert not out_of_place, (
+        "Numbers that rest on a data set under the notice of three presets stand outside "
+        f"{MODULE} and the two files of the tests of the notice:\n" + "\n".join(out_of_place)
+    )
+    # the module itself holds every one of them beside the name of its field
+    module = as_text(SOURCE / MODULE)
+    assert len(copies_in(" ".join(module.split()))) > 40
+
+
+# Copies that are planted, one at a time, at the end of a file of the repository: a
+# table of a test by the names of the presets, a comparison of a test through a name
+# that was bound to a preset, a row of the table of the presets and a sentence of the
+# description of the instrument, the shape of the motion in the Markdown file at the top
+# of the repository and in the list of changes, a constant and a comment of a source, a
+# number in per cent and one with an exponent, and two rounded forms. Each is found, on
+# the lines on which it is planted.
+AT_THE_TOP = "the Markdown file at the top"
+PLANTED_NUMBERS = [
+    ("tests/test_octa_motion.py", 'EVENT_RATE = {"triton_3mm": 1.0, "triton_6mm": 1.4}'),
+    ("tests/test_octa_randomise.py", 'SHAPES = {\n    "angiovue_3mm": 1.5,\n}'),
+    (
+        "tests/test_octa_presets.py",
+        'T3 = PRESETS["triton_3mm"]\nassert T3.speckle_cv == 0.30',
+    ),
+    ("tests/test_octa_acquire.py", "assert (of.raise_share, of.raise_mean) == (0.3, 0.02)"),
+    ("docs/model.md", "| `overlap_b` | 0.32 | 0.41 | 0.50 | 0.52 | 0.55 | 0.33 |"),
+    (
+        "docs/model.md",
+        "The Triton presets raise a share of all B-scans a little (0.3 and 0.8 of them, by"
+        "\nan exponential number of mean 0.02), which the other presets do not.",
+    ),
+    (
+        "docs/model.md",
+        "The Triton presets set their white for every picture: the 99th percentile of the"
+        "\nsuperficial picture is shown at grey 240.",
+    ),
+    (AT_THE_TOP, "the fitted shape of the motion (`motion_shape` 1.5, which they bring)"),
+    ("CHANGELOG.rst", "     and the three presets bring the motion shape 1.5 with which"),
+    ("src/vivarium_eye_vessels/octa/motion.py", "_RAISED = 0.8  # raise_share at 6 mm"),
+    (
+        "src/vivarium_eye_vessels/octa/compose.py",
+        "# the inner zone of angiovue_3mm has 1.91 cells at the least",
+    ),
+    ("src/vivarium_eye_vessels/octa/acquire.py", "# on a Triton 68 % of a cell: 6.8e-1"),
+    ("docs/validation.md", "The inner noise of `triton_6mm` has a scale of about 0.060 V."),
+    ("README.rst", "``angiovue_3mm`` has about 1.9 cells in the pit and 5.9 below it."),
+]
+
+
+def test_a_number_that_is_planted_in_a_copy_of_a_file_is_found() -> None:
+    texts, _ = texts_of_the_repository()
+    at_the_top = sorted(name for name in texts if "/" not in name and name.endswith(".md"))
+    for place, planted in PLANTED_NUMBERS:
+        if place == AT_THE_TOP:
+            place = at_the_top[0] if at_the_top else "notes.md"
+        # a document that an archive of the sources left out is read as an empty one
+        text = texts.get(place, "")
+        first = len(text.split("\n")) + 1
+
+        found = numbers_out_of_place({place: f"{text}\n{planted}\n"})
+
+        assert found, (place, planted)
+        lines = {int(entry.split(":")[1]) for entry in found}
+        assert lines <= set(range(first, first + len(planted.split("\n")))), (place, found)
+    # what the reading does not take for a copy: a number of one of the three other
+    # presets beside its field, a number of the three beside another field or another
+    # preset, a part of a longer number, and a number without the name of its preset
+    # and of its field, which is beyond it
+    for no_copy in (
+        "speckle_cv=0.30,  # the speckle of plex_3mm",
+        '"plex_6mm": 0.9, "angiovue_6mm_hd": 0.45,',
+        "draw(PRESETS['triton_3mm'], 7, amount=0.5)",
+        "raise_share=0.4, raise_mean=0.015",
+        "the 99th percentile of the grey of a picture is its white",
+        "0.0621 and 10.68 are numbers, and triton_3mm is a name",
+        "law([(laplace, 1.91)])[2]",
+    ):
+        assert copies_in(no_copy) == [], no_copy
+        assert pinned_in(no_copy) == [], no_copy
+
+
+# ----------------------------------------------------------------------------
 # which presets carry the notice, the notice, and the file that is shipped
 # ----------------------------------------------------------------------------
 def test_three_presets_carry_the_notice_and_the_package_says_which() -> None:
@@ -829,7 +1353,10 @@ def test_a_data_set_says_which_number_of_the_randomiser_its_presets_bring(
                 "parameters": brought,
                 "evidence": presets.RANDOMISER_EVIDENCE[name],
             }
-            says = f"`motion_shape` = 1.5 (`presets.{name}.randomise` in `dataset.json`)"
+            says = (
+                f"`motion_shape` = {SHAPE_OF_THE_PRESETS} "
+                f"(`presets.{name}.randomise` in `dataset.json`)"
+            )
             assert (says in forms) == under, name
             for place in ("motion_shape", "background_sd", "black_shift_sd"):
                 assert (f"{name}.randomise.{place}" in places) == under, (name, place)

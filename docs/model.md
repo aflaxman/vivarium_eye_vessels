@@ -1257,8 +1257,8 @@ the default one.
 
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
-minutes, and the test suite (3161 tests) about 34 minutes on those four cores, of which the
-1790 tests of the OCTA instrument and its measures take 20.
+minutes, and the test suite (3163 tests) about 34 minutes on those four cores, of which the
+1792 tests of the OCTA instrument and its measures take 20.
 What a scene, a scan and its labels cost in the OCTA instrument is in
 [section 13.11](#1311-what-a-scene-a-scan-and-its-labels-cost).
 
@@ -2046,6 +2046,9 @@ package writes networks.
 chain, four of which hold records themselves (`SlabRule` for every slab, `Noise` for two depth
 zones, `Motion`, `Display`).
 
+The scan pattern of each is that of its device, as the papers on the devices and the makers'
+documents give it:
+
 | | `angiovue_3mm` | `angiovue_6mm_hd` | `triton_3mm` | `triton_6mm` | `plex_3mm` | `plex_6mm` |
 |---|---|---|---|---|---|---|
 | device | Optovue AngioVue | Optovue AngioVue | Topcon Triton | Topcon Triton | Zeiss PLEX Elite | Zeiss PLEX Elite |
@@ -2056,34 +2059,46 @@ zones, `Motion`, `Display`).
 | `volumes` | 2 | 2 | 1 | 1 | 1 | 1 |
 | `interscan_ms` | 5.0 | 5.0 | 3.7 | 3.7 | 3.5 | 3.5 |
 | `beam_fwhm_um` | 8.6 | 8.6 | 8.6 | 8.6 | 8.6 | 8.6 |
-| `overlap_b` | 0.32 | 0.41 | 0.50 | 0.52 | 0.55 | 0.33 |
-| `speckle_cv` | 0.45 | 0.45 | 0.30 | 0.30 | 0.30 | 0.30 |
-| `looks_max` | 8 | 12 | 8 | 8 | 8 | 8 |
-| `speckle_corr` | 0.15 | 0.15 | 0.15 | 0.15 | 0.5 | 0.1 |
-| `smooth_px` | 0.5 | 0.5 | 0.55 | 0.55 | 0.58 | 0.42 |
-| the unit V, `plateau_gain` | 1.741 | 1.893 | 1.479 | 1.479 | 1.479 | 1.479 |
-| `removal_residue` | 0.55 | 0.55 | 0.48 | 0.48 | 0.26 | 0.26 |
-| `flow_coupling` | 0 | 0 | 0 | 0 | 1 | 1 |
-| family of the static noise | Laplace | Laplace | Laplace | Laplace | normal | normal |
-| events of motion in a volume, `motion.event_rate` | 0.35 | 0.45 | 1.0 | 1.4 | 0.95 | 0.9 |
-| strips of the merged picture along rows and along columns, `motion.strip_rate` | 0.18, 0.22 | 0.11, 0.20 | none | none | none | none |
-| share of the events with a bright and with a dark line | 0.3, 0 | 0.5, 0.05 | 0.7, 0.15 | 0.8, 0.25 | 0, 0 | 0, 0 |
-| largest step of an event along an axis, `motion.offset_um` | 30 | 30 | 12 | 12 | 30 | 30 |
-| white of the display, V | 1.30 | 1.36 | per picture | per picture | 1.08 | 1.55 |
-| grey levels | 84 | 84 | 256, JPEG 75 | 256, JPEG 75 | 256 | 256 |
+
+The other numbers of a preset are start values: published, assumed, set by an experiment on
+renderings, or fitted on real pictures (13.10). The table shows them for the three presets that
+carry no notice:
+
+| | `angiovue_6mm_hd` | `plex_3mm` | `plex_6mm` |
+|---|---|---|---|
+| `overlap_b` | 0.41 | 0.55 | 0.33 |
+| `speckle_cv` | 0.45 | 0.30 | 0.30 |
+| `looks_max` | 12 | 8 | 8 |
+| `speckle_corr` | 0.15 | 0.5 | 0.1 |
+| `smooth_px` | 0.5 | 0.58 | 0.42 |
+| the unit V, `plateau_gain` | 1.893 | 1.479 | 1.479 |
+| `removal_residue` | 0.55 | 0.26 | 0.26 |
+| `flow_coupling` | 0 | 1 | 1 |
+| family of the static noise | Laplace | normal | normal |
+| events of motion in a volume, `motion.event_rate` | 0.45 | 0.95 | 0.9 |
+| strips of the merged picture along rows and along columns, `motion.strip_rate` | 0.11, 0.20 | none | none |
+| share of the events with a bright and with a dark line | 0.5, 0.05 | 0, 0 | 0, 0 |
+| largest step of an event along an axis, `motion.offset_um` | 30 | 30 | 30 |
+| white of the display, V | 1.36 | 1.08 | 1.55 |
+| grey levels | 84 | 256 | 256 |
+
+The values of `triton_3mm`, `triton_6mm` and `angiovue_3mm` in these rows stand in
+`octa/presets_noncommercial.py`, under its notice (`VALUES[name][place]`, each with its
+`EVIDENCE[name][place]`), and this document does not repeat them.
 
 `overlap_b` is given to two decimals. The three 6 mm presets hold the value of
 `overlap_b(pitch)` at their pitch, as it is, and that is what a preset has to be given to be one
-of them: 0.4145 (`angiovue_6mm_hd`), 0.51575 (`triton_6mm`) and 0.3335 (`plex_6mm`).
+of them: 0.4145 for `angiovue_6mm_hd` and 0.3335 for `plex_6mm`.
 
 On every preset `scan_duty` is 0.85, `scatter_inset_um` 0, `flow_alpha_per_ms` 2.0, `flow_v_ref`
 1.3 mm/s, `tail_weight` 0.61 and the gamma of the display 1; an event of motion is held for 2 to
-11 B-scans and a blink covers 3 to 12. The Triton presets set their white for every picture: the
-99th percentile of the superficial picture is shown at grey 240. `plex_3mm` subtracts a local
+11 B-scans and a blink covers 3 to 12. The Triton presets set their white for every picture: a
+percentile of the superficial picture is shown at a grey level below white, both numbers of
+the presets, and they write their pictures through a JPEG file. `plex_3mm` subtracts a local
 background (0.35 of a Gaussian mean of 60 um) and 0.65 of the offset of every row, `plex_6mm`
 0.9 of the offset of every row and nothing else, with a black level of 0.045 V. The Triton
-presets raise a share of all B-scans a little (0.3 and 0.8 of them, by an exponential number of
-mean 0.02), which the other presets do not.
+presets raise a share of all B-scans a little, by an exponential number, which the other
+presets do not.
 
 **Three presets carry a notice of their own.** The numbers of `angiovue_3mm`, `triton_3mm` and
 `triton_6mm` rest in part on pictures of two public data sets whose terms are for non-commercial
@@ -2140,8 +2155,8 @@ rules of each are built and tested.
 A form is not a switch that can be thrown alone. The speckle of a preset, the looks that it sees
 and its overlap constant belong to the law and to the rule that they were set with, and a
 speckle does not carry from one law to the other: at 2.3, 8 and 12 looks a log-normal look of
-0.45 gives a largest look of 1.29, 1.74 and 1.89, and a Weibull look of 0.60 one of 1.40, 1.96
-and 2.13. `preset()` takes another form without a word; the numbers beside it then were not set
+0.45, the speckle of `angiovue_6mm_hd`, gives a largest look of 1.29, 1.74 and 1.89, and a
+Weibull look of 0.60 one of 1.40, 1.96 and 2.13. `preset()` takes another form without a word; the numbers beside it then were not set
 for it. No number of a preset changes without a fit that returned it together with the numbers
 that it depends on, and none has been run. A raw volume of one research system, on which the law
 of one look can be read as no exported picture shows it, shows the Weibull law; the forms are
@@ -2521,7 +2536,8 @@ below changes no picture above it.
 the cells of the slab that the A-scan sees, F = max of S xi, and its noise-free signal the
 largest S over the same cells. So a lumen reads, on average, the expected largest of its looks
 times its noise-free signal: `looks_gain(c, n, law, pairs)`, which under the log-normal law at c
-= 0.45 is 1.24 for 2 looks, 1.29 for 2.3, 1.74 for 8 and 1.89 for 12. That, not the overlap law,
+= 0.45, the speckle of `angiovue_6mm_hd`, is 1.24 for 2 looks, 1.29 for 2.3, 1.74 for 8 and 1.89
+for 12. That, not the overlap law,
 sets a capillary against a wide vessel. A vessel with `looks_max` looks or more reads
 `plateau_gain(preset, speckle)` times the signal of free flow, and that is **the unit V** of the
 picture: the level in which a preset gives black, white and noise. Where the speckle of the
@@ -2609,7 +2625,8 @@ share psi of its thickness that lies in the slab:
     noise  (offset + scale x) x V x noise gain of the reflectance x background, not below 0
 
 and shows the largest noise of its zones. The family says how the upper tail of one value falls:
-as that of the Laplace law (the AngioVue and Triton presets) or of the normal law (PLEX Elite).
+as that of the Laplace law (`angiovue_6mm_hd`) or of the normal law (PLEX Elite); the family
+of the three presets under the notice stands with their numbers (13.3).
 So the slab of both complexes shows the noise of the two single slabs where each is the larger,
 a slab that holds a part of a zone shows a weaker form of the same field, and a thicker retina
 has more noise in a zone whose K grows with its thickness. Thicknesses are counted from the
@@ -2807,7 +2824,7 @@ randomiser (below). With z a standard normal and u a uniform number, and the num
 | Setting | How it is made | Numbers |
 |---|---|---|
 | `signal` | sd x z, cut to a range, times `amount` | `signal_sd` 0.10, `signal_range` -0.35 to 0.20 |
-| `display_gain` | exp(sd x z) to the power `amount` | `display_gain_sd` of the preset: 0.034 (AngioVue), 0 (Triton), 0.063 (PLEX Elite) |
+| `display_gain` | exp(sd x z) to the power `amount` | `display_gain_sd` of the preset: 0.034 (`angiovue_6mm_hd`), 0.063 (PLEX Elite); that of the three presets under the notice stands with their numbers (13.3) |
 | `speckle`, `background` | exp(sd x z) to the power `amount` | `speckle_sd` 0.10, `background_sd` 0.15 |
 | `black_shift` | sd x z times `amount` | `black_shift_sd` 0.01 V |
 | `defocus_um` | where u is below the rate times `amount`: a uniform number of 3 to 10 um, or in one such scan of six, by a uniform number of its own, of 10 to 20 um | rate 0.022 (healthy); 0.190 and 0.271 (clinic, fields up to 4 mm and wider) |
@@ -2815,7 +2832,7 @@ randomiser (below). With z a standard normal and u a uniform number, and the num
 | `vignette` | on a field wider than 4 mm, by its rate: uniform from 0 to 0.2 | rate 0.3 |
 | `floaters` | a Poisson number that is above 0 in the share of scans that the rate times `amount` gives, read from one uniform number | rate 0.039; 0.153 and 0.326 |
 | `blinks` | 1 by its rate | rate 0.099 |
-| `motion` | a gamma number of mean 1 at the place of one uniform number, times `amount` | `motion_shape` 1.0; 1.5 for the scans of the three presets that bring it |
+| `motion` | a gamma number of mean 1 at the place of one uniform number, times `amount` | `motion_shape` 1.0; a number of their own for the scans of the three presets that bring one (below) |
 | `tails` | 1 + sd x z, not below 0; its distance from 1 times `amount` | `tails_sd` 0.11 |
 | `processing` | 1 | not varied |
 
@@ -2825,12 +2842,13 @@ The sizes of defocus, tilt and vignette are not scaled by `amount`, only their r
 `presets.RANDOMISER[name]` holds it, and `parameters(params, preset)` gives the numbers with
 which the scans of a preset are drawn, what the preset brings in the place of the defaults and
 the entries of `params` in the place of both. Three presets bring one number, the shape of the
-motion: the scans of `angiovue_3mm`, `triton_3mm` and `triton_6mm` are drawn with `motion_shape`
-1.5, which was fitted on pictures of one of the two data sets behind the notice of those presets
-(13.3) and is held with them in their module. The default of the randomiser, with which the
+motion: the scans of `angiovue_3mm`, `triton_3mm` and `triton_6mm` are drawn with a shape of
+their own, which was fitted on pictures of one of the two data sets behind the notice of those
+presets (13.3) and is held with them in their module (`presets_noncommercial.RANDOMISER`,
+under its notice). The default of the randomiser, with which the
 scans of the other three presets are drawn, is 1.0 and assumed: with it the motion of a scan is
 an exponential number of mean 1. Until the three presets brought their number, every scan was
-drawn with 1.5; so the scans of the three are the scans that they were, which a test holds for
+drawn with it; so the scans of the three are the scans that they were, which a test holds for
 four seeds, and a drawn scan of `angiovue_6mm_hd`, `plex_3mm` or `plex_6mm` has another motion
 than the same seed gave before.
 
@@ -3385,8 +3403,8 @@ across each vessel):
   real picture with this chain, and the levels are start values of the presets.
 - A deeper slab shows the copies of the vessels above it. The phantom has no vessel in its deep
   slab: what the deep picture shows under a vessel is what the removal of projections leaves of
-  its tail, the weight 0.61 times the residue of the preset, 0.55 and 0.26, times what the
-  vessel shows. Under the vessel of 6.5 um the noise of the deep slab stands above that.
+  its tail, the weight 0.61 times the residue of the preset (0.26 on `plex_3mm`), times what
+  the vessel shows. Under the vessel of 6.5 um the noise of the deep slab stands above that.
 - A vessel that lies under `looks_max` looks of blood, as it does right under the axis of a
   vessel of 35 um on a preset that sees 8 looks, is in no picture; of the lumen of the
   superficial slab of this phantom 29 % is seen by no A-scan, the lower part of the vessel of 64
@@ -3409,7 +3427,7 @@ and what else was measured on it, with what is met and what is not, are in
 | Depth cells | every A-scan is a stack of cells of 5 um, and all slabs of an acquisition are cut from the same cells | each device cuts its own slabs from the surfaces of the eye, and a lumen is in every slab that it reaches; a vessel is not sorted into one slab by the depth of its axis |
 | Scene, acquisition, shot | the geometry is computed once per eye, field and device; a scan is cheap; a shot records what acted where | the cost of a picture is mostly geometry that no scan changes (13.11) |
 | The overlap law in the plane of a cell | s = m / (B (1 - o) + o), with no axial dilution of a lumen | the brightness of a capillary against a wide vessel is then set by the share of the beam on its lumen and by its looks; a gate deeper than a capillary would dim it by the tissue above and below |
-| The constants of the law | a beam of 8.6 um on every device; B a number of the preset: the published table on AngioVue at 3 mm and, by its line, at the pitch of every 6 mm preset; 0.50 and 0.55 on Triton and PLEX Elite at 3 mm | the beam is published for one device and carried to the others; the last two are start values: with the published 0.32 capillaries are brighter against wide vessels than in real pictures of those devices, and with these they are nearer (`EVIDENCE`, `overlap_b`). A fitted constant moves with the lumen that is given to a capillary, and no preset claims its constant to better than a factor of 2 (`NOT_CLAIMED`) |
+| The constants of the law | a beam of 8.6 um on every device; B a number of the preset: the published table on AngioVue at 3 mm and, by its line, at the pitch of every 6 mm preset; start values of their own on Triton and PLEX Elite at 3 mm (0.55 on `plex_3mm`) | the beam is published for one device and carried to the others; the last two are start values: with the published 0.32 capillaries are brighter against wide vessels than in real pictures of those devices, and with these they are nearer (`EVIDENCE`, `overlap_b`). A fitted constant moves with the lumen that is given to a capillary, and no preset claims its constant to better than a factor of 2 (`NOT_CLAIMED`) |
 | Speckle per cell and A-scan, before the maximum | the largest of the looks of a cell multiplies its signal, and a slab keeps the largest cell | one source gives the beading of capillaries, the grain of wide vessels and the brightness of one against the other. On the devices that scan one volume no pair of speckle and overlap constant that was tried has the real beading and the real grain together (`EVIDENCE`, `speckle_cv` of `triton_3mm`): open |
 | The law of one look | a form of the preset: log-normal on all six, or the mean of one to three Weibull variates | the numbers of every preset were set with the log-normal law; a raw volume of one research system shows the other. Which law the device of a preset has is not known, and a speckle does not carry from one law to the other (13.3) |
 | Looks by the height of a lumen | 1 + 2 h / 5 looks, shared out over the cells; an A-scan sees the first `looks_max` | with one whole look for every touched cell the brightness of a capillary steps with its depth modulo 5 um (the greatest mean 1.12 times the least; now below 1.06). Without a limit the plateau of a vessel rises with its calibre and a trunk shows at full brightness in every slab that its lumen reaches (`EVIDENCE`, `looks_max`). The limit is a model of an effect, and why one device should see 8 looks in one pattern and 12 in another is not explained. The other rule of the looks, one for every 5 um and one at the least, is a form: fits with either rule on layouts of real pictures did not decide between the two (`NOT_CLAIMED`) |

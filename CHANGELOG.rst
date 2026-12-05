@@ -99,9 +99,9 @@
      among the changes too, and what is no name by its kind.
      ``digest(preset)`` is the SHA-256 of all fields of a preset, by
      which what was made for its pictures knows it again. ``looks_gain``
-     and ``plateau_gain`` give the unit V of a picture (1.741 for
-     ``angiovue_3mm``, 1.893 for ``angiovue_6mm_hd``, 1.479 for the
-     other four) and ``overlap_b`` the overlap constant at a sampling
+     and ``plateau_gain`` give the unit V of a picture (1.893 for
+     ``angiovue_6mm_hd``, 1.479 for the two PLEX Elite presets)
+     and ``overlap_b`` the overlap constant at a sampling
      step. ``rests_on_all_scans(name)`` gives the numbers of a preset
      that rest on all 39 scans of ROSE-1, its test folder among them,
      and ``NOT_CLAIMED`` holds 16 lines of what a preset must not be
@@ -143,11 +143,16 @@
      digits alone and by the string constants of its syntax tree, so
      that a name is found with an accent, with other hyphens and cut in
      two by quotes or by the end of a line. A number of a set that
-     stands without its name is beyond such a search and is held by
-     review. The scans of a preset that carries no notice draw nothing
+     stands without its name is held by a reading of its own: outside
+     the module and those two files of the tests, no line of a source,
+     of a test or of a document holds a number of the three presets
+     whose evidence names one of the two sets together with the name
+     of its preset or of its field; a number that stands far from
+     both is beyond it. The scans of a preset that carries no notice
+     draw nothing
      that was fitted on the two sets: the shape of the motion number of
      the randomiser, which had been fitted on one of them, is now 1.0
-     and assumed, and the three presets bring the 1.5 with which every
+     and assumed, and the three presets bring the shape with which every
      scan was drawn before. So a scan that is drawn for one of them is
      the scan that it was, and one that is drawn for another preset has
      another motion than the same seed gave it before
@@ -386,8 +391,9 @@
      vessels has the mean, the spread and the share of black pixels of
      its law, within 0.5 %, on three presets; under a vessel of 60 um an
      empty deep slab of ``angiovue_3mm`` reads 0.61 V before the removal
-     of projections and 0.33 V after it, the weight of the tail and its
-     residue read back; and in a field of 6 mm of a test network the
+     of projections and that times the residue of the preset after it,
+     the weight of the tail and its residue read back; and in a field
+     of 6 mm of a test network the
      deep picture of ``angiovue_6mm_hd``, which removes nothing, reads
      0.63 V where the superficial one has a wide vessel.
      ``docs/validation.md``, section 7, has the tables. None of this
@@ -425,8 +431,8 @@
      its module and that the command is declared and starts, and fails
      for a file of the package that is no Python module and lies outside
      the data directories that it checks
-   - **Tests.** 3161 tests (1366 before), about 34 minutes on four
-     cores that other jobs shared; 1790 of them are of the instrument
+   - **Tests.** 3163 tests (1366 before), about 34 minutes on four
+     cores that other jobs shared; 1792 of them are of the instrument
      and its measures and take 20 of those minutes. They run
      with numpy set to raise, as Vivarium sets it for a whole process.
      Eighteen read test networks from the cache directory and are

@@ -676,6 +676,15 @@ def test_a_field_at_the_edge_of_a_network_is_refused() -> None:
         truth.volume(nodes, segments, meta, grid, CENTRE, FIELD_MM, A_SCANS, shifts * 0.5)
     with pytest.raises(ValueError, match="A pitch of 25 um is above 20 um"):
         truth.volume(nodes, segments, meta, grid, CENTRE, FIELD_MM, 40)
+    astray = nodes.copy()
+    astray.loc[int(segments["b"].iloc[7]), "depth"] = np.nan
+    with pytest.raises(ValueError, match="ends_um of row 7 is "):
+        truth.volume(astray, segments, meta, grid, CENTRE, FIELD_MM, A_SCANS)
+    with pytest.raises(ValueError, match="radius_um of row 3 is -6.5: a lumen radius is not"):
+        narrow = segments.assign(
+            radius=segments["radius"].where(segments.index != 3, -0.0065)
+        )
+        truth.volume(nodes, narrow, meta, grid, CENTRE, FIELD_MM, A_SCANS)
     with pytest.raises(ValueError, match="joins the nodes"):
         truth.volume(nodes.iloc[:100], segments, meta, grid, CENTRE, FIELD_MM, A_SCANS)
     for centre, field, scans, named in (
@@ -782,6 +791,11 @@ def test_the_truth_is_drawn_again_from_the_tables(tmp_path: Path) -> None:
     drawn = tubes.shares(pieces, plane, 5.0 * truth.FIRST_CELL, 5.0, truth.CELLS, band=7)
     for name in ("lumen", "piece", "centreline", "kinds", "beds"):
         assert np.array_equal(drawn[name], arrays[name]), name
+    # units are conserved: no lumen lies outside the axis, so the sum of the file is the
+    # steps of merged chord over the field, which a far longer axis holds as well
+    longer = tubes.shares(pieces, plane, -400.0, 5.0, 240)["lumen"]
+    assert int(longer.sum(dtype=np.int64)) == int(arrays["lumen"].sum(dtype=np.int64))
+    assert np.array_equal(longer[76:140], arrays["lumen"])
     # a scan that moved: its truth is what lies where each A-scan read
     shifts = np.zeros((A_SCANS, A_SCANS, 2), dtype=np.int64)
     shifts[30:36, :, 0], shifts[30:36, :, 1] = 8, -4
@@ -1489,6 +1503,11 @@ def test_a_planted_crossing_is_measured_not_copied() -> None:
     assert all(
         row["artery_piece"] == -1
         for row in truth.crossings(nodes, as_capillaries, meta, arrays)
+    )
+    # and an artery or a vein of another role than those of the node table is none either
+    of_a_bed = segments.assign(role=np.int8(max(interchange.TREE_ROLES) + 1))
+    assert all(
+        row["vein_piece"] == -1 for row in truth.crossings(nodes, of_a_bed, meta, arrays)
     )
     with pytest.raises(ValueError, match="lack the column 'role'"):
         truth.crossings(nodes, segments.drop(columns="role"), meta, arrays)

@@ -127,9 +127,20 @@ _BEDS = (*interchange.BEDS, interchange.CONNECTING)
 _NODE_COLUMNS = ("x", "y", "depth")
 _SEGMENT_COLUMNS = ("a", "b", "radius", "kind", "bed")
 # The surfaces of a layer file from the inside, by the names under which the
-# instrument reads them: a voxel whose centre lies below n of them is in layer n.
-_SURFACES = ("ILM", "NFL_GCL", "GCL_IPL", "IPL_INL", "INL_OPL", "OPL_ONL")
-_SURFACES += ("HFL_ONL", "ELM", "EZ", "RPE", "BM")
+# instrument reads them: a voxel is in layer n when n of them lie at or above its centre.
+_SURFACES = (
+    "ILM",
+    "NFL_GCL",
+    "GCL_IPL",
+    "IPL_INL",
+    "INL_OPL",
+    "OPL_ONL",
+    "HFL_ONL",
+    "ELM",
+    "EZ",
+    "RPE",
+    "BM",
+)
 _LAYERS = (
     (0, "above z_ilm"),
     (1, "z_ilm to z_nfl_gcl: the nerve fibre layer"),
@@ -744,7 +755,8 @@ def volume(
 
     ``ValueError`` names what is refused: tables without a column that is read, a
     description without its ``field``, a layer grid without one of the eleven
-    surfaces, shifts of another shape than the A-scans, a pitch above 20 um, a depth
+    surfaces, shifts of another shape than the A-scans, a pitch above 20 um and what
+    else cannot be drawn as tubes (a place that is not finite, a radius below 0), a depth
     axis of more than ``MOST_CELLS`` cells, and a field at the edge of its network:
     one that does not lie inside field and margin of the network with the widest lumen
     radius and half the longest piece of the tables to spare on every side (and the
@@ -754,6 +766,7 @@ def volume(
     pattern = _pattern(centre_mm, field_mm, a_scans)
     centre_x, centre_y, side, scans = pattern
     pieces, plane = tubes_of(nodes, segments, centre_mm, field_mm, a_scans)
+    tubes.check_tubes(pieces, plane)
     _surfaces_of(layer_grid)
     beside_um = _largest_shift(shifts, scans) * plane.pitch_um / FINE_PER_A_SCAN
     _check_edge(meta, pattern, pieces.ends_um, pieces.radius_um, beside_um)
@@ -962,6 +975,7 @@ def measures(
     cells, scans, _ = lumen.shape
     first_cell = int(arrays["first_cell"][0])
     pieces, plane = tubes_of(nodes, segments, centre_mm, field_mm, scans)
+    tubes.check_tubes(pieces, plane)
     _surfaces_of(layer_grid)
     _check_edge(
         meta, (centre_x, centre_y, side, scans), pieces.ends_um, pieces.radius_um, 0.0

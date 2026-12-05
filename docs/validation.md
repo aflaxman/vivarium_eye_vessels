@@ -146,6 +146,19 @@ authors for the data and puts it into the cache directory. Two numbers measured 
 in the package, each with its citation: the crossings of an artery and a vein that are marked
 on the images, and the length of the vessels that are labelled on them (section 3.9).
 
+**Hand tracings of capillaries.** One row of the capillary beds (B4, section 3.9) is read
+beside numbers that were measured on hand tracings of the capillaries of OCT angiograms: the
+set of Giarratano et al. 2020, 55 regions of interest from 3 x 3 mm angiograms of the
+superficial layer of 11 participants, in each of which one rater marked the vessels by hand,
+pixel by pixel (the article calls them manual segmentations), 30 regions for training and 25
+for testing. The article gives the data at doi:10.7488/ds/2729 and is itself published under
+CC BY 4.0. The terms of the data record are not stated here because they were not read for
+this document: whoever uses the images or the tracings reads them on the record. The
+package holds numbers measured on regions 1 to 30, with the citation
+(`capillary_anatomy.TARGETS`, B4, which a test requires), and no image and no tracing; it
+does not download the set. Regions 31 to 55 shape no number of the package, like the test
+folders of ROSE-1 and all of OCTA-500 ([model.md](model.md), 12.13).
+
 ## 2. The observation model
 
 `src/vivarium_eye_vessels/vnv/observation.py` models how a camera and an expert labeller turn
@@ -1471,10 +1484,12 @@ measuring functions on networks of another maker, where such networks and the re
 measurement that was made on them are given (`--networks`, `--measured`); every eye as a
 field of 3 mm at the fovea and as one of 4 mm at (0.5, 0), under both rules for what a
 network draws of the node table (model.md, 12.6) and with the blood solved; every field a
-second time with a halo of 0.6 mm, for the reach of the rules; the fields away from the
-fovea (6 mm at the fovea, 4.5 mm on the nerve head, 3 mm at (-4.24, 4.24), and that field
-with a critical thickness two standard deviations above the mean), which the command builds
-with every row drawn; and pictures of the superficial vessels and of the deep bed, the
+second time with a halo of 0.6 mm, for the reach of the rules, and the fields of the first
+eye a third time with a halo 0.5 mm wider than the default, to see whether the default halo
+saves what a wider one saves; the fields away from the fovea (6 mm at the fovea, 4.5 mm on
+the nerve head, 3 mm at (-4.24, 4.24), under both rules, and that last field with a critical
+thickness two standard deviations above the mean); and pictures of the superficial vessels
+and of the deep bed, the
 lumens projected by the rule of the masks of a dataset: geometry, no images of an
 instrument. A row is read by itself, of the mean over the eyes against the tolerance of its
 target: *inside*; *near*, outside by less than the standard deviation between the eyes;
@@ -1486,18 +1501,20 @@ can read inside while most single eyes lie outside. The command writes `summary.
 `pictures/` and `networks/`, the record from which `--resume` goes on.
 
 **The run of this section.** Eight eyes, the seeds 2001 to 2008, with the defaults of the
-package (a halo of 1.0 mm); the far fields of the eyes 2001 and 2002; and, as networks of
-another maker, the networks that the prototype of the pattern saved (model.md, 12.13): 3 mm
-at the fovea of its eyes 6001 to 6008 and 6 mm at the fovea of eye 6001. The run took 45
-minutes (4 to 5 December 2026) and measured 39 networks of the package. The far fields
-under the rule of kept segments and stems were measured beside the command, through
-`capillary_report.evaluate`, for the same two eyes. For this document the 3 mm field of eye
-2001 with kept segments and stems was grown, built and measured again: all 155 numbers of
-it came out as the run has them, to the last digit. A cell of the tables is the mean ± the
-standard deviation between the eyes, then the reading of the mean and the number of single
-eyes outside the tolerance. "The prototype's networks" are measured by the same functions
-of the package; they are not eyes of the package, and their column is there to show what a
-row reads on the pattern as it was built and measured.
+package (a halo of 1.5 mm); the far fields of the eyes 2001 and 2002, under both rules; and,
+as networks of another maker, the networks that the prototype of the pattern saved
+(model.md, 12.13): 3 mm at the fovea of its eyes 6001 to 6008 and 6 mm at the fovea of eye
+6001. The run took 75 minutes (5 December 2026, on four cores shared with other jobs) and
+measured 45 networks of the package. It is the second run of this section. The first was
+made with a halo of 1.0 mm, which a field had until the reach of the rules was measured
+with kept segments and stems (model.md, 12.11); its far fields under that rule were
+measured beside the command. All 907 rows of the second run are the rows of the first,
+number for number: the wider halo changes no network in what it saves, so the tables below
+stand as they were. A cell of the tables is the mean ± the standard deviation between the
+eyes, then the reading of the mean and the number of single eyes outside the tolerance.
+"The prototype's networks" are measured by the same functions of the package; they are not
+eyes of the package, and their column is there to show what a row reads on the pattern as
+it was built and measured.
 
 *Table 1: 3 mm at the fovea, the rows with a tolerance.*
 
@@ -1743,6 +1760,16 @@ networks read there.
   H9); none does with stems. The eyes of the package are other eyes than the prototype's:
   the difference is of the eyes, not of the rules, which the reference test holds (model.md,
   12.13).
+- *Two rows of the column of the prototype's networks hang on their converter.* D3 and D7
+  are read against the outline that a network declares, and the prototype's networks
+  declare none: converted to the format, their outline is the polygon that the converter
+  draws through the nodes of the ring, and the two rows read 1.21 ± 2.25 um and 0.983 ±
+  0.021 on it. Built by the package with the prototype's numbers fed in, the same eight eyes
+  declare the chain of their ring and read 0.25 ± 0.04 um (0.19 to 0.30) and 0.994 ± 0.001
+  (0.993 to 0.995). The measurement of the pattern itself, 0.96 ± 0.62 um and 1.008 ± 0.002,
+  was taken against the outline of the layer model on which the ring was laid; the report
+  prints it beside the two rows and carries it over to neither, as it does with L2 and the
+  length of H1, which were measured by other definitions (`capillary_report.NOT_CARRIED`).
 - *Away from the fovea*, in two eyes: on the nerve head the capillaries of the nerve fibre
   layer are too far apart (C4) and some lie below their layer (C5), 24 and 27 terminals
   have no vessel at them (E1), and wide drawn vessels reach below the inner retina there and
@@ -1771,8 +1798,8 @@ of 0.12, and 47.6 degrees; on the eight grown eyes the zone of the network reads
 and 32 degrees (table 1), and its area on the graph is 0.993 of the area that the network
 declares (D7).
 
-**Tests** (`tests/test_vnv_capillary_anatomy.py`, 104 tests; `tests/test_vnv_capillary_report.py`,
-19 tests). The networks of the first file are drawn by hand: a honeycomb, whose length per
+**Tests** (`tests/test_vnv_capillary_anatomy.py`, 105 tests; `tests/test_vnv_capillary_report.py`,
+23 tests). The networks of the first file are drawn by hand: a honeycomb, whose length per
 area and whose loops follow from the length of its edges; sheets of it at the depths of the
 beds; a mesh of squares, a ladder and rows, in which a vessel runs straight on or does not;
 rings and circles about the fovea; straight vessels with capillaries at known distances;
@@ -2503,7 +2530,7 @@ fetches them):
 
 Both reproduce the packaged files exactly, on any machine: they take the field of view in its
 analytic form, and the files record that (`field_of_view`). `structure.write_reference` and
-`anatomy.write_hrf_reference` store them. The 17 tests (of 2525) that need the data are
+`anatomy.write_hrf_reference` store them. The 17 tests (of 2634) that need the data are
 skipped where it is not cached, as on the continuous integration of the repository. Fourteen
 need the masks and labels and, where these are cached, compare three of the 15 eyes with the
 packaged values. Three compare the analytic field with the dataset's own masks of the field,
@@ -2520,15 +2547,22 @@ which no command fetches (`reference_data.fetch_hrf_fov_masks()` does).
 The command grows its eyes with the defaults of the package and takes no model
 specification. `--field X,Y,SIDE` (several) puts other fields in the place of the two at the
 fovea; `--far-eyes N` builds the fields away from the fovea for the first N eyes and
-`--no-far-fields` for none; `--no-reach` leaves out the second build of every field;
-`--pictures N` and `--zone-eyes N` set how many eyes are drawn and over how many outlines D1
-is read. It writes the directory that section 3.9 describes (default
-`vnv_capillary_report/`, which git ignores). The run of section 3.9, eight eyes with the far
-fields of two, took 45 minutes; a field of 3 mm is built in 8 to 12 s, by how busy the
-machine is, and measured in 40 s.
-`--resume` takes a record for made by the same code whenever the installation records the
-same version, which for an installation in place is not the code that runs: after a change
-to a measuring function, run into an empty directory.
+`--no-far-fields` for none; `--no-reach` leaves out the second build of every field and the
+third of the fields of the first eye; `--pictures N` and `--zone-eyes N` set how many eyes
+are drawn and over how many outlines D1 is read. It writes the directory that section 3.9
+describes (default `vnv_capillary_report/`, which git ignores). The run of section 3.9, eight
+eyes with the far fields of two, took 75 minutes; a field of 3 mm is built in
+10 to 15 s, by how busy the machine is, and measured in 40 s.
+
+Before an eye is grown the command refuses, as an error of usage, a field that does not lie
+on the fine mesh of an eye, a directory that cannot be made or written to, and a directory
+that holds what an earlier run left: without `--resume` nothing is written into an earlier
+report. With `--resume` a run goes on with a record only where the record was made with the
+same settings, under the same version of the package and by the same code. The version
+cannot tell two states of an installation in place apart, so a record carries the SHA-256
+of the source of the two measuring modules and of the modules of `retina/`; a record of
+other code is built and measured again, and the run says so. The summary says where the
+version that it prints is not that of the code that ran.
 
 One field, from Python:
 
@@ -2556,6 +2590,22 @@ directory `tests` of the repository:
 and the reference test itself is `pytest tests/test_retina_capillaries.py -k prototype`,
 which builds the three fields in 41 s and is skipped where the reference is not cached.
 
+Where the reference is not cached, most of it can be made again. Its thirteen source files
+are kept in the repository, on a branch of working material at commit 552a88cf0022
+(`tests/reference/__init__.py` has their paths there); with them in the data directory,
+three more commands of the harness, from `tests` as well:
+
+    python -m reference.remake                   # the eyes, the networks and the stage records that are not there
+    python -m reference.record_stages            # the stage records alone
+    python -m reference.other_environment        # what another numerical environment does to a network
+
+The first writes over nothing and records the checksums of what it made, which are the
+recorded ones where numpy computes as it did when the reference was made, but for the
+descriptions of the networks. The measurement (`measurement/report.json` and the flows)
+cannot be made from the repository, and neither can the three networks of earlier
+generators under `capillary_networks/`: the tests that read them are skipped without them.
+`tests/reference/__init__.py` says where each file comes from.
+
 The one quantity that needs no network, over 300 eyes that are not grown:
 
     import numpy as np
@@ -2579,6 +2629,10 @@ Only sources whose statements were checked against the publication or its abstra
 - Hemelings R, Elen B, Stalmans I, Van Keer K, De Boever P, Blaschko MB. 2019. Artery-vein
   segmentation in fundus images using a fully convolutional network. Comput Med Imaging Graph
   76:101636. doi:10.1016/j.compmedimag.2019.05.004
+- Giarratano Y, Bianchi E, Gray C, Morris A, MacGillivray T, Dhillon B, Bernabeu MO. 2020.
+  Automated segmentation of optical coherence tomography angiography images: benchmark data
+  and clinically relevant metrics. Transl Vis Sci Technol 9(13):5. doi:10.1167/tvst.9.13.5.
+  The data: doi:10.7488/ds/2729
 - Hao J, Shen T, Zhu X, Liu Y, Behera A, Zhang D, Chen B, Liu J, Zhang J, Zhao Y. 2022. Retinal
   structure detection in OCTA image via voting-based multitask learning. IEEE Trans Med Imaging
   41:3969-80. doi:10.1109/TMI.2022.3202183. The ROSE-O dataset:

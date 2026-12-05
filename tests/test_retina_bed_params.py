@@ -22,7 +22,7 @@ from vivarium_eye_vessels.retina import bed_params, geometry, layers, plexus
 # without a point is a whole number.
 THE_TABLE = """
     margin 0.4
-    halo 1.0
+    halo 1.5
     fine_inset 0.2
     piece 0.0125
     tree_piece 0.012
@@ -384,7 +384,7 @@ def test_parameters_that_the_beds_do_not_have_are_refused() -> None:
     merged = bed_params.parameters()
     assert merged is not bed_params.PARAMS
     merged["halo"] = 5.0
-    assert bed_params.PARAMS["halo"] == 1.0 and bed_params.parameters()["halo"] == 1.0
+    assert bed_params.PARAMS["halo"] == 1.5 and bed_params.parameters()["halo"] == 1.5
 
 
 def test_what_is_no_dictionary_of_overrides_is_refused_by_name() -> None:
@@ -574,7 +574,7 @@ def test_parameters_come_back_as_numbers_and_tuples_of_the_kind_of_their_default
     default measures, a whole number where it counts, so that equal settings are
     equal."""
     given = {
-        "halo": np.float32(1.5),
+        "halo": np.float32(2.25),
         "margin": 1,
         "rounds": np.int64(20),
         "second_at": 10.0,
@@ -587,7 +587,7 @@ def test_parameters_come_back_as_numbers_and_tuples_of_the_kind_of_their_default
     }
     kept = {name: repr(value) for name, value in given.items()}
     merged = bed_params.parameters(given)
-    assert merged["halo"] == 1.5 and type(merged["halo"]) is float
+    assert merged["halo"] == 2.25 and type(merged["halo"]) is float
     assert merged["margin"] == 1.0 and type(merged["margin"]) is float
     assert merged["rounds"] == 20 and type(merged["rounds"]) is int
     assert merged["second_at"] == 10 and type(merged["second_at"]) is int

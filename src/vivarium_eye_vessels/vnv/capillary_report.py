@@ -33,9 +33,15 @@ of each quantity (``capillary_anatomy.TARGETS``). In this order:
    that its definition names.
 3. **Reach and cost.** Every field is built a second time with less tissue about it (a
    halo of 0.6 mm), and the place of the innermost vessel that differs says how far
-   the rules of the beds reached; the time of every build, and the memory of one.
+   the rules of the beds reached into what that smaller build saved. That is a reach
+   from a halo of 0.6 mm, and no difference between two builds with the halo that a
+   field has by default. Whether the default halo holds the rules is asked apart: the
+   fields of the first eye are built a third time with a halo that is 0.5 mm wider than
+   the default, and what the two builds do not share is counted. With them the time of
+   every build, and the memory of one.
 4. **The fields away from the fovea**: 6 mm at the fovea, 4.5 mm on the nerve head and
-   3 mm far temporal and superior, each with what can be measured there.
+   3 mm far temporal and superior, each under both rules, with what can be measured
+   there.
 5. **Pictures** of the superficial vessels and of the deep bed alone: the pieces of a
    field projected as lines of their lumen. They are geometry, no images of an
    instrument.
@@ -64,12 +70,24 @@ of every network; ``rows.csv`` with the rows over the eyes of each field and tab
 ``pictures/``; and ``networks/`` with what was found of each network, kept as soon as
 it is found, so that a run that was cut goes on where it stopped (``--resume``). It
 changes no default of the model and writes nothing elsewhere.
+
+**The directory of a run** is made, and a file is put into it, before an eye is grown;
+one that cannot take files is refused then. A directory that holds what an earlier run
+left is refused unless the run is to go on with it (``--resume``): records and pictures
+of other eyes would otherwise stay beside the new summary. A record that an earlier
+run kept is taken again only where it was made as this run would make it: with the same
+settings, by the same version of the package and by the same code, which is told by
+the SHA-256 of the source of the two modules that measure and of the modules that
+build a field. The version alone cannot tell two states of an installation in place
+apart. A record of other code is measured again, and the run says so.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
+import operator
 import os
 import pickle
 import subprocess
@@ -87,6 +105,7 @@ import pandas as pd
 from PIL import Image
 from scipy.spatial import cKDTree
 
+from vivarium_eye_vessels import retina
 from vivarium_eye_vessels.retina import (
     ARTERY,
     VEIN,
@@ -110,14 +129,33 @@ CAVEAT = (
 )
 
 DEFAULT_SEEDS = tuple(range(2001, 2009))
+# Where the command writes unless it is told otherwise: a directory below the working
+# directory that the repository does not track (``.gitignore`` names it), because a
+# report is data.
+DEFAULT_DIRECTORY = "vnv_capillary_report"
 # The two rules for what a network draws of the node table, by the value of the
 # parameter ``stems``.
 EVERY_ROW, STEMS = "every row drawn", "kept segments and stems"
 TABLES = {EVERY_ROW: 0, STEMS: 1}
 # mm: the halo with which a field is built a second time, to see how far the rules
-# reach; and the reach above which the halo of a build is to be raised
+# reach from it; what the largest such reach is to leave of the halo with which a field
+# is built by default; and how much wider than that default the halo is with which the
+# fields of the first eye are built a third time
 REACH_HALO = 0.6
-RAISE_THE_HALO_ABOVE = 0.9
+ROOM_TO_SPARE = 0.1
+WIDER_BY = 0.5
+# What a run writes into its directory: a directory that holds one of these holds what
+# an earlier run left.
+WRITTEN = (
+    "summary.md",
+    "values.csv",
+    "rows.csv",
+    "reach_and_cost.csv",
+    "report.json",
+    "refused.json",
+    "pictures",
+    "networks",
+)
 # What a build may cost on an idle machine, by the side of the field in mm: seconds and
 # GB of memory
 REQUIRED_COST = {3.0: (20.0, 1.0), 6.0: (60.0, 2.0)}
@@ -200,6 +238,33 @@ def field_of(text: str) -> Field:
             f"A field has a centre of two finite numbers and a side above 0; got {text!r}."
         )
     return Field(f"{side:g} mm at ({x:g}, {y:g})", (x, y), side, tuple(ca.TARGETS))
+
+
+def on_the_fine_mesh(fields: Iterable[Field]) -> None:
+    """Hold fields to the tissue on which capillary beds are grown, before an eye is
+    grown: every field that lies at a point, with its margin, has to lie on the finely
+    meshed part of the retina as the growth engine lays it by default
+    (``capillaries.check_field``), or ``ValueError`` names the field that does not. A
+    field on the nerve head lies where the eye has its disc and is held when it is
+    built."""
+    of_the_default_eye = {"params": plexus.parameters()}
+    for named in fields:
+        if not isinstance(named.centre, str):
+            capillaries.check_field(of_the_default_eye, named.centre, named.side, None)
+
+
+def _fields(given: Any, what: str) -> tuple[Field, ...]:
+    """Fields of the report as a tuple, or an error that says what they have to be."""
+    try:
+        listed = tuple(given)
+    except TypeError:
+        listed = (given,)
+    if not all(isinstance(named, Field) for named in listed):
+        raise ValueError(
+            f"{what} are given as capillary_report.Field, each a name, a centre, a side "
+            f"and the targets that it shows (field_of makes one of a text); got {given!r}."
+        )
+    return listed
 
 
 FOVEA = Field("3 mm at the fovea", (0.0, 0.0), 3.0, _AT_THE_FOVEA)
@@ -631,7 +696,8 @@ READ_OTHERWISE: dict[str, str] = {
     "against the outline of the layer model on which the ring was laid. In networks "
     "that were written from the files of another generator the polygon runs through "
     "every node of a piece with the role of the ring, grown capillaries that carry the "
-    "role among them, which is not the chain in every eye.",
+    "role among them, which is not the chain in every eye: in two of the eight eyes "
+    "the number of this column is of that polygon and not of the zone.",
     "D7": "As D3: the area of another outline.",
     "E3": "The inlets and those from the intermediate and from the superficial bed are "
     "the same numbers. For those by an arteriole between beds or from a drawn artery "
@@ -683,6 +749,16 @@ NOT_CARRIED: dict[str, str] = {
     "H1": "The second measurement gave a length of 0.44 ± 0.15 mm per mm2. It was taken "
     "with a function that is not in the package; the length of the row is that of the "
     "centrelines of made vessels inside a drawn lumen (`inside_drawn_lumens`).",
+    "D3": "The second measurement gave 0.96 ± 0.62 um, against the outline of the layer "
+    "model on which the ring was laid. The package measures against the outline that a "
+    "network declares, and the networks of the generator declare none: on them the "
+    "number hangs on the polygon that their converter draws. On the package's own "
+    "builds of the same eight eyes, which declare the chain of the ring, the row reads "
+    "0.25 ± 0.04 um (0.19 to 0.30).",
+    "D7": "The second measurement gave 1.008 ± 0.002, the zone of the graph over the "
+    "outline of the layer model. As D3: on the package's own builds of the same eight "
+    "eyes the row reads 0.994 ± 0.001 (0.993 to 0.995), the zone of the graph over the "
+    "outline that the network declares.",
 }
 
 # What the second measurement read of the pattern, on the eyes on which the pattern
@@ -1257,8 +1333,20 @@ def measure(net: ca.Network, table: pd.DataFrame | None = None) -> Measured:
     ``table`` is the node table of the eye of the network, which one measurement
     reads (what the network keeps of it). A measurement of a place that the network
     does not hold, of a flow that it does not have or of a zone that is not closed is
-    left out, with its reason; nothing else is caught.
+    left out, with its reason; nothing else is caught. What is no network, or no
+    table, is refused with ``ValueError``.
     """
+    if not isinstance(net, ca.Network):
+        raise ValueError(
+            "The report measures a network of the exchange format as "
+            "capillary_anatomy.network and capillary_anatomy.load give it, a "
+            f"capillary_anatomy.Network; got {type(net).__name__}."
+        )
+    if table is not None and not isinstance(table, pd.DataFrame):
+        raise ValueError(
+            "The node table of the eye of a network is a DataFrame, as "
+            f"network.vessel_network gives it, or None; got {type(table).__name__}."
+        )
     values: dict[str, float] = {}
     refused: dict[str, str] = {}
     for what, function in _MEASURES.items():
@@ -1281,6 +1369,18 @@ def grown(seed: int) -> Eye:
     return state, network.vessel_network(state, seed)
 
 
+def _eye(eye: Any) -> Eye:
+    """An eye as its growth state and its node table, or an error that says what an
+    eye of the report is."""
+    pair = isinstance(eye, (tuple, list)) and len(eye) == 2
+    if not (pair and isinstance(eye[0], dict) and isinstance(eye[1], pd.DataFrame)):
+        raise ValueError(
+            "An eye of the report is its growth state and its node table, (state, table) "
+            f"as capillary_report.grown gives them; got {type(eye).__name__}."
+        )
+    return eye[0], eye[1]
+
+
 @dataclass(frozen=True)
 class Built:
     """One field of an eye as it was built: the network, and the seconds that the build
@@ -1297,9 +1397,11 @@ def build(
     params: Mapping[str, Any] | None = None,
     layers: Layers | None = None,
 ) -> Built:
-    """Build one field of an eye as a network, with its flow. ``params`` are overrides
-    of the parameters of the beds."""
-    state, table = eye
+    """Build one field of an eye as a network, with its flow. ``eye`` is the growth
+    state of a finished eye and its node table, as :func:`grown` gives them, and
+    ``params`` are overrides of the parameters of the beds. What ``capillaries.network``
+    refuses is refused here in its words."""
+    state, table = _eye(eye)
     start = time.perf_counter()
     made = capillaries.network(
         state, table, centre, side, dict(params or {}), layers, flow=True
@@ -1336,7 +1438,8 @@ def cost_in_a_process(
 ) -> dict[str, float]:
     """What one field costs in a process of its own, which holds nothing else: the
     ``seconds`` of the build, with the plan of the eye and without its flow, and
-    ``peak_bytes``, the most memory that the process held.
+    ``peak_bytes``, the most memory that the process held. ``eye`` is the growth state
+    of a finished eye and its node table.
 
     Where the system keeps it, the most memory is the high-water mark of the process
     itself (``VmHWM`` of ``/proc/self/status``). What ``resource.getrusage`` counts
@@ -1344,10 +1447,11 @@ def cost_in_a_process(
     what the process that started it held at that moment: after a large field, the
     memory of this process and not that of the field.
     """
+    state, table = _eye(eye)
     with tempfile.TemporaryDirectory() as directory:
         given = Path(directory) / "field.pkl"
         with open(given, "wb") as file:
-            pickle.dump((*eye, centre, side, dict(params or {})), file)
+            pickle.dump((state, table, centre, side, dict(params or {})), file)
         run = subprocess.run(
             [sys.executable, "-c", _IN_A_PROCESS, json.dumps(sys.path), str(given)],
             capture_output=True,
@@ -1379,7 +1483,12 @@ def _ends(net: ca.Network) -> np.ndarray:
 @whatever_numpy_reports
 def reach(less: ca.Network, default: ca.Network, halo: float) -> dict[str, float]:
     """How far the rules of the beds reached: a field that was built with less tissue
-    about it, a halo of ``halo`` mm, against the same field as it is built by default.
+    about it, a halo of ``halo`` mm, against the same field built with more.
+
+    The reach is a reach from the smaller halo: how far inside the box of the smaller
+    build the rules still read what lay beyond it. It says nothing of two builds that
+    both have more tissue than that; whether a build with the default halo saves what
+    a build with a wider one saves is asked by giving these two.
 
     A piece is the same in both when a piece of the other has both its ends within
     1 nm, and it has the same lumen when the radii agree to 1e-9 mm. For the grown
@@ -1392,6 +1501,18 @@ def reach(less: ca.Network, default: ca.Network, halo: float) -> dict[str, float
     field; NaN where nothing differs, in which case the rules reached less than the
     halo.
     """
+    for net in (less, default):
+        if not isinstance(net, ca.Network):
+            raise ValueError(
+                "The reach is taken on two networks, each a capillary_anatomy.Network; "
+                f"got {type(net).__name__}."
+            )
+    a_number = isinstance(halo, (int, float)) and not isinstance(halo, bool)
+    if not (a_number and 0.0 <= halo < math.inf):
+        raise ValueError(
+            "The halo of the smaller of two builds is a distance from 0 mm up; got "
+            f"{halo!r}."
+        )
     if not (
         np.allclose(less.centre, default.centre)
         and less.side == default.side
@@ -1448,9 +1569,29 @@ def picture(
     The drawn vessels carry the label of the superficial bed. The picture is drawn by
     ``dataset.rasterise``, by the rule of the masks of a dataset: a pixel is vessel
     when at least half of it lies in a lumen or a centreline runs through it. It is
-    geometry and no image of an instrument.
+    geometry and no image of an instrument. A bed label that the format does not
+    have (0 to 4), a pixel that is no size above 0 and what is no network are refused
+    with ``ValueError``.
     """
-    chosen = np.isin(net.bed, tuple(beds))
+    if not isinstance(net, ca.Network):
+        raise ValueError(
+            "A picture is drawn of a network, a capillary_anatomy.Network; got "
+            f"{type(net).__name__}."
+        )
+    labels = (*interchange.BEDS, interchange.CONNECTING)
+    try:
+        beds = tuple(operator.index(label) for label in beds)
+    except TypeError:
+        beds = (-1,)
+    if not beds or not all(label in labels for label in beds):
+        raise ValueError(
+            f"The bed labels of a picture are some of {labels}, the labels of the "
+            f"format; got {beds!r}."
+        )
+    a_number = isinstance(um_per_pixel, (int, float)) and not isinstance(um_per_pixel, bool)
+    if not (a_number and 0.0 < um_per_pixel < math.inf):
+        raise ValueError(f"A pixel of a picture has a size above 0 um; got {um_per_pixel!r}.")
+    chosen = np.isin(net.bed, beds)
     pieces = pd.DataFrame(
         {
             "x0": net.x[net.a[chosen]],
@@ -1517,6 +1658,11 @@ def summarise(
     taken over the eyes (``OVER_EYES``), or given in ``more`` with the number of eyes
     that it was taken over, has itself as its mean and no spread.
     """
+    if not isinstance(values, pd.DataFrame):
+        raise ValueError(
+            "The rows over eyes are taken of a table of values, a DataFrame with one row "
+            f"per eye and one column per key; got {type(values).__name__}."
+        )
     over = {
         key: (value, int(values[OVER_EYES[key][1][0]].notna().sum()))
         for key, value in over_eyes(values).items()
@@ -1722,6 +1868,34 @@ def _plain(value: Any) -> Any:
     return number if math.isfinite(number) else None
 
 
+def _source_digest(files: Iterable[Path]) -> str:
+    """The SHA-256 of the source of some modules: of their names and their bytes, in
+    the order of their names."""
+    digest = hashlib.sha256()
+    for path in sorted(files, key=lambda file: file.name):
+        digest.update(path.name.encode("utf-8") + b"\0")
+        digest.update(path.read_bytes())
+    return digest.hexdigest()
+
+
+def code_that_measures() -> str:
+    """The SHA-256 of the source of the two modules that measure a network: the
+    measuring functions and this module. A record of a run carries it, so that a
+    record that other code made is not taken for one of this code."""
+    return _source_digest([Path(ca.__file__), Path(__file__)])
+
+
+def code_that_builds() -> str:
+    """The SHA-256 of the source of the modules that grow an eye and build a field of
+    it: every module of the package ``retina``. A record of a field that the package
+    built carries it beside :func:`code_that_measures`."""
+    return _source_digest(Path(retina.__file__).parent.glob("*.py"))
+
+
+# The entries of what a record was made with that name code and not a setting.
+_CODE = ("package_version", "measured_by", "built_by")
+
+
 def _record_file(output: Path | None, name: str) -> Path | None:
     """Where a run keeps what it found of one network."""
     return None if output is None else output / "networks" / f"{_file_name(name)}.json"
@@ -1729,18 +1903,26 @@ def _record_file(output: Path | None, name: str) -> Path | None:
 
 def _recorded(
     output: Path | None, name: str, made_with: Mapping[str, Any], resume: bool
-) -> dict[str, Any] | None:
+) -> tuple[dict[str, Any] | None, str]:
     """What an earlier run kept of one network, where a run is to go on with it and
     the record was made as this run would make it, with its pictures still there;
-    None otherwise."""
+    None otherwise. With it, why a record that is there is not taken: nothing where
+    none is there or the run does not go on with what it finds, else that it was made
+    by other code, with other settings, or that its pictures are gone."""
     path = _record_file(output, name)
     if not resume or output is None or path is None or not path.is_file():
-        return None
+        return None, ""
     record = json.loads(path.read_text(encoding="utf-8"))
+    kept, asked = record.get("made_with") or {}, _plain(made_with)
+    if kept != asked:
+        settings = [key for key in {*kept, *asked} if key not in _CODE]
+        if all(kept.get(key) == asked.get(key) for key in settings):
+            return None, "other code than this run has"
+        return None, "other settings than this run has"
     pictures = [output / "pictures" / f"{shown}.png" for shown in record.get("pictures", ())]
-    if record.get("made_with") != _plain(made_with) or not all(p.is_file() for p in pictures):
-        return None
-    return dict(record)
+    if not all(picture.is_file() for picture in pictures):
+        return None, "pictures that are no longer there"
+    return dict(record), ""
 
 
 def _record(output: Path | None, name: str, record: Mapping[str, Any]) -> dict[str, Any]:
@@ -1773,13 +1955,15 @@ def _of_another_maker(
         files = sorted(Path(directory).glob(f"{name}[_.]*"))
         made_with = {
             "package_version": network.package_version(),
+            "measured_by": code_that_measures(),
             "files": {path.name: path.stat().st_size for path in files},
             "last_change": max(path.stat().st_mtime_ns for path in files),
         }
         kept_as = f"another maker {name}"
-        record = _recorded(output, kept_as, made_with, resume)
+        record, why_not = _recorded(output, kept_as, made_with, resume)
         if record is None:
-            say(f"measuring {name} of {directory}")
+            again = f", which an earlier run kept with {why_not}" if why_not else ""
+            say(f"measuring {name} of {directory}{again}")
             net = ca.load(Path(directory) / name)
             found = measure(net)
             record = _record(
@@ -1800,6 +1984,52 @@ def _of_another_maker(
         evaluation.of_another_maker[of_field] = summarise(frame)
 
 
+def prepared_directory(output_directory: str | Path, resume: bool = False) -> Path:
+    """The directory of a run, made and ready to be written to, before an eye is grown.
+
+    A path that is no directory, a directory that cannot be made and one that takes no
+    file are refused with ``ValueError`` and the reason that the operating system
+    gives. So is a directory that holds what an earlier run left (one of ``WRITTEN``),
+    unless the run is to go on with it (``resume``): the records and the pictures of
+    that run would otherwise stay beside the new summary, and nothing would say which
+    is which.
+    """
+    directory = Path(output_directory)
+    left = sorted(name for name in WRITTEN if (directory / name).exists())
+    if left and not resume:
+        raise ValueError(
+            f"The output directory {directory} holds what an earlier run of the report "
+            f"left ({', '.join(left)}). Go on with it (--resume, or resume=True), which "
+            "takes every record that was made as this run would make it and measures "
+            "the others again, or name another directory."
+        )
+    try:
+        directory.mkdir(parents=True, exist_ok=True)
+        # a file without a name, which is gone when it is closed
+        with tempfile.TemporaryFile(dir=directory):
+            pass
+    except OSError as error:
+        reason = error.strerror or str(error)
+        raise ValueError(
+            f"The output directory {directory} cannot be made or written to: {reason}."
+        ) from None
+    return directory
+
+
+def _seeds(seeds: Any) -> list[int]:
+    """The seeds of the eyes of a run as whole numbers, or an error: text is none, so
+    that ``"11"`` is not taken for the eyes 1 and 1."""
+    try:
+        if isinstance(seeds, (str, bytes)):
+            raise TypeError
+        return [operator.index(seed) for seed in seeds]
+    except TypeError:
+        raise ValueError(
+            "The eyes of a run are given by their seeds, whole numbers from 0 up in a "
+            f"list or a tuple (dataset.seed_list reads them from a text); got {seeds!r}."
+        ) from None
+
+
 def _one_field(
     eye: Eye,
     named: Field,
@@ -1807,10 +2037,15 @@ def _one_field(
     layers: Layers | None,
     reach_halo: float | None,
     alone: bool,
+    wider_halo: float | None = None,
 ) -> tuple[dict[str, Any], ca.Network]:
     """One field of an eye, built and measured: its ``values`` and what it ``refused``
     and the row of its ``cost`` with its reach; and the network. ``alone`` asks for
-    the build in a process of its own as well."""
+    the build in a process of its own as well, and ``wider_halo`` for a build with
+    that halo, against which the build with the default halo is held: the row then
+    counts the pieces of either that the other lacks or has with another lumen
+    (``wider.differ``) and how deep in what is saved the farthest of them lies, from
+    the edge of the box of the default build (``wider.reach_mm``; NaN for none)."""
     centre = named.centre_of(eye[0]["anat"])
     params = {"stems": TABLES[rule]}
     built = build(eye, centre, named.side, params, layers)
@@ -1823,6 +2058,21 @@ def _one_field(
     if reach_halo is not None:
         less = build(eye, centre, named.side, {**params, "halo": reach_halo}, layers)
         cost |= {"seconds_with_less": less.seconds, **reach(less.net, built.net, reach_halo)}
+        del less
+    if wider_halo is not None:
+        more = build(eye, centre, named.side, {**params, "halo": wider_halo}, layers)
+        held = reach(built.net, more.net, capillaries.PARAMS["halo"])
+        differ = sum(
+            count
+            for key, count in held.items()
+            if key.endswith((".without", ".another_lumen"))
+        )
+        cost |= {
+            "seconds_with_more": more.seconds,
+            "wider.halo": wider_halo,
+            "wider.differ": differ,
+            "wider.reach_mm": held["reach_mm"],
+        }
     if alone:
         by_itself = cost_in_a_process(eye, centre, named.side, params)
         cost |= {
@@ -1855,25 +2105,35 @@ def evaluate(
 
     ``seeds`` are the eyes. Each is built as every field of ``fields`` under every
     rule of ``tables``, and the first ``far_eyes`` of them (all, by default) as the
-    ``far_fields`` under the first rule; the first eye also as
-    every far field that shows the cover of the deeper beds (C7), with a critical
-    thickness two standard deviations above the mean (:func:`thick_layers`).
+    ``far_fields``, under every rule as well; the first eye also, under the first
+    rule, as every far field that shows the cover of the deeper beds (C7), with a
+    critical thickness two standard deviations above the mean (:func:`thick_layers`).
     ``networks`` is a directory with networks of another maker in the exchange
     format and ``measured`` the report of the measurement that was made on them
     (step 1 of the module). ``reach_halo`` is the halo of the second build of every
-    field (None: no second build); ``pictures`` the number of eyes of which pictures
-    are drawn, of the first field and of the first far field; ``memory`` whether the
+    field (None: no second build, and no third: with a second build the fields of the
+    first eye are also built with a halo that is ``WIDER_BY`` wider than the default,
+    and held against their default build); ``pictures`` the number of eyes of which
+    pictures are drawn, of the first field and of the first far field; ``memory`` whether the
     fields of the first eye are also built in processes of their own, for the memory
     that a field takes; ``zone_eyes`` the number of eyes that are not grown over which
     the area of the zone is taken (0: none).
 
     With a directory, what is found of a network is kept there as soon as it is found
     (``networks/``), and with ``resume`` a run goes on with what an earlier run kept
-    under the same version of the package and the same settings: a network that was
-    measured is not built again, and an eye of which every network was measured is
-    not grown. ``grow`` gives the eye of a seed (:func:`grown`, by default) and
-    ``say`` is told what is being done. A rule that is none is refused before an eye
-    is grown.
+    with the same settings, under the same version of the package and by the same
+    code (:func:`code_that_measures`, :func:`code_that_builds`): a network that was
+    measured so is not built again, and an eye of which every network was measured is
+    not grown; a record that was made otherwise is measured again, and ``say`` is told
+    so. ``grow`` gives the eye of a seed (:func:`grown`, by default) and ``say`` is
+    told what is being done.
+
+    Refused with ``ValueError`` before an eye is grown: a rule that is none; seeds that
+    are no whole numbers; fields that are no ``Field`` or, where the run grows its eyes
+    itself, do not lie on the fine mesh on which the beds are grown
+    (:func:`on_the_fine_mesh`); and a directory that cannot be written to or that holds
+    what an earlier run left, unless the run goes on with it
+    (:func:`prepared_directory`).
     """
     unknown = [name for name in tables if name not in TABLES]
     if unknown or not tables:
@@ -1881,16 +2141,31 @@ def evaluate(
             f"The rules for what a network draws are {list(TABLES)}; got {list(tables)}."
         )
     rules = list(tables)
-    output = None if output_directory is None else Path(output_directory)
+    seeds = _seeds(seeds)
+    fields = _fields(fields, "The fields of a run")
+    far_fields = _fields(far_fields, "The fields of a run away from the fovea")
+    if grow is None:
+        on_the_fine_mesh((*fields, *far_fields))
+    output = None
+    if output_directory is not None:
+        output = prepared_directory(output_directory, resume)
     evaluation = Evaluation()
     shows = {named.name: list(named.shows) for named in (*fields, *far_fields)}
+    measured_by, built_by = code_that_measures(), code_that_builds()
+    default_halo = float(capillaries.PARAMS["halo"])
+    wider_halo = None if reach_halo is None else default_halo + WIDER_BY
     evaluation.settings = {
-        "seeds": [int(seed) for seed in seeds],
+        "seeds": seeds,
         "fields": [named.name for named in fields],
         "far_fields": [named.name for named in far_fields],
         "tables": rules,
         "reach_halo": reach_halo,
+        "default_halo": default_halo,
+        "wider_halo": wider_halo,
         "package_version": network.package_version(),
+        "runs_as_installed": network.runs_as_installed(),
+        "measured_by": measured_by,
+        "built_by": built_by,
         "load_at_the_start": _load(),
         "shows": shows,
     }
@@ -1903,10 +2178,10 @@ def evaluate(
     values: dict[tuple[str, str, str], dict[str, float]] = {}
     cost: list[dict[str, Any]] = []
     far_count = len(seeds) if far_eyes is None else far_eyes
-    for number, seed in enumerate(int(seed) for seed in seeds):
+    for number, seed in enumerate(seeds):
         chosen = [(named, rule, False) for rule in rules for named in fields]
         if number < far_count:
-            chosen += [(named, rules[0], False) for named in far_fields]
+            chosen += [(named, rule, False) for rule in rules for named in far_fields]
             if number == 0:
                 chosen += [
                     (named, rules[0], True) for named in far_fields if "C7" in named.shows
@@ -1919,14 +2194,22 @@ def evaluate(
             shown = shown and named in (*fields[:1], *far_fields[:1])
             made_with = {
                 "package_version": network.package_version(),
+                "measured_by": measured_by,
+                "built_by": built_by,
                 "stems": TABLES[rule],
                 "reach_halo": None if thick else reach_halo,
+                "wider_halo": wider_halo if number == 0 and not thick else None,
                 "alone": memory and number == 0 and rule == rules[0] and not thick,
                 "pictures": sorted(PICTURES) if shown else [],
             }
             kept_as = f"eye {seed} {name} {rule}"
-            record = _recorded(output, kept_as, made_with, resume)
+            record, why_not = _recorded(output, kept_as, made_with, resume)
             if record is None:
+                if why_not:
+                    say(
+                        f"eye {seed}: {name}, {rule}: an earlier run kept it with "
+                        f"{why_not}; it is built and measured again"
+                    )
                 if eye is None:
                     say(f"eye {seed}: growing")
                     eye = (grow or grown)(seed)
@@ -1938,6 +2221,7 @@ def evaluate(
                     thick_layers(eye) if thick else None,
                     made_with["reach_halo"],
                     made_with["alone"],
+                    made_with["wider_halo"],
                 )
                 drawn_pictures = []
                 for of_beds in made_with["pictures"]:
@@ -1979,7 +2263,7 @@ def evaluate(
     more: dict[str, tuple[float, int]] = {}
     if zone_eyes:
         say(f"the zone of {zone_eyes} eyes that are not grown")
-        first = int(seeds[0]) if len(seeds) else DEFAULT_SEEDS[0]
+        first = seeds[0] if seeds else DEFAULT_SEEDS[0]
         evaluation.zone = zone_of_eyes_not_grown(range(first, first + zone_eyes))
         more = {key: (evaluation.zone[key], zone_eyes) for key in ("D1.mean", "D1.sd")}
     if values:
@@ -2137,17 +2421,24 @@ def _reach_told(value: float, halo: float) -> str:
     return _told(value) if math.isfinite(value) else f"under {halo:g}"
 
 
-def _reach_and_cost_lines(cost: pd.DataFrame, halo: float | None) -> list[str]:
-    """Reach and cost of the builds as lines of a summary."""
+def _reach_and_cost_lines(cost: pd.DataFrame, settings: Mapping[str, Any]) -> list[str]:
+    """Reach and cost of the builds as lines of a summary. ``settings`` are those of
+    the run, of which the halo of the second builds, the default halo and the halo of
+    the third builds are read."""
     lines = []
+    halo = settings.get("reach_halo")
+    default = settings.get("default_halo", capillaries.PARAMS["halo"])
     if halo is not None and "reach_mm" in cost:
         compared = cost[cost["beds.without"].notna()]
         lines += [
-            f"Every field was built a second time with a halo of {halo:g} mm. The reach "
-            "is the distance from the edge of that smaller box to the farthest piece of "
-            "what is saved that the two builds do not share, or share with another "
-            "lumen; where the two builds differ in nothing, the rules reached less than "
-            "that halo.",
+            f"Every field was built a second time with a halo of {halo:g} mm, where a "
+            f"field has {default:g} mm by default. The reach is the distance from the "
+            "edge of that smaller box to the farthest piece of what is saved that the "
+            "two builds do not share, or share with another lumen; where the two builds "
+            "differ in nothing, the rules reached less than that halo. It is a reach "
+            f"from a halo of {halo:g} mm: it says how far the rules read into what a "
+            "build with so little tissue about it saves, and it is no difference "
+            "between two builds with the default halo.",
             "",
             "| field | table | fields | fields that differ | largest reach (mm) | of the "
             "grown beds | of the bed of the nerve fibre layer | of the drawn vessels | "
@@ -2168,17 +2459,42 @@ def _reach_and_cost_lines(cost: pd.DataFrame, halo: float | None) -> list[str]:
         lines.append("")
         if compared["reach_mm"].notna().any():
             farthest = compared.loc[compared["reach_mm"].idxmax()]
+            largest = float(farthest["reach_mm"])
             lines.append(
-                f"The largest reach is {_told(farthest['reach_mm'])} mm ({farthest['field']}, "
-                f"{farthest['table']}, eye {farthest['eye']})."
+                f"The largest reach is {_told(largest)} mm ({farthest['field']}, "
+                f"{farthest['table']}, eye {farthest['eye']}). The default halo of "
+                f"{default:g} mm is {_told(default - largest)} mm more than that."
             )
-            if farthest["reach_mm"] > RAISE_THE_HALO_ABOVE:
+            if largest > default - ROOM_TO_SPARE:
                 lines.append(
-                    f"A reach above {RAISE_THE_HALO_ABOVE:g} mm is a reason to raise the "
-                    "halo with which a field is built."
+                    f"A reach that comes within {ROOM_TO_SPARE:g} mm of the halo with "
+                    "which a field is built by default, or passes it, is a reason to "
+                    "raise that halo."
                 )
         else:
             lines.append(f"No field differs: every reach is under {halo:g} mm.")
+        lines.append("")
+    if "wider.differ" in cost and cost["wider.differ"].notna().any():
+        held = cost[cost["wider.differ"].notna()]
+        wider = float(held["wider.halo"].iloc[0])
+        lines += [
+            f"Whether the default halo holds the rules: the fields of eye "
+            f"{held['eye'].iloc[0]} were built a third time with a halo of {wider:g} mm "
+            f"in place of the default {default:g} mm, and the pieces of what is saved "
+            "that only one of the two builds has, or that the two have with another "
+            "lumen, were counted. A field in which that count is not 0 is a field that "
+            "the default halo does not hold.",
+            "",
+            "| field | table | pieces that differ | the farthest of them, from the edge "
+            "of the box of the default build (mm) |",
+            "|---|---|---|---|",
+        ]
+        lines += [
+            f"| {row['field']} | {row['table']} | {int(row['wider.differ'])} | "
+            + (_told(row["wider.reach_mm"]) if row["wider.differ"] else "none")
+            + " |"
+            for _, row in held.iterrows()
+        ]
         lines.append("")
     required = "; ".join(
         f"a field of {side:g} mm in at most {seconds:g} s and {memory:g} GB"
@@ -2215,11 +2531,49 @@ def _reach_and_cost_lines(cost: pd.DataFrame, halo: float | None) -> list[str]:
     return lines
 
 
+def _made_with(settings: Mapping[str, Any]) -> str:
+    """What a summary says of the code that ran: the version that the installation
+    of the package records, as far as it is known to be that of the code that ran,
+    and the digests of the source by which a record of the run is told from one of
+    other code."""
+    recorded = settings.get("package_version")
+    if recorded == network.NO_VERSION:
+        version = "run from its source without an installation, and so without a version"
+    elif settings.get("runs_as_installed"):
+        version = f"version {recorded}"
+    else:
+        version = (
+            f"its installation records version {recorded}, but the package was installed "
+            "in place or run from another copy of its source, so the code that ran may be "
+            "newer than that version"
+        )
+    digests = [
+        f"{what} {str(settings[key])[:12]}"
+        for key, what in (
+            ("measured_by", "measuring modules"),
+            ("built_by", "modules of the eye and its beds"),
+        )
+        if settings.get(key)
+    ]
+    told = f" (SHA-256 of the source: {'; '.join(digests)})" if digests else ""
+    return f"- package: {version}{told}"
+
+
+def _evaluation(evaluation: Any) -> Evaluation:
+    """What a run found, or an error for what is no such thing."""
+    if not isinstance(evaluation, Evaluation):
+        raise ValueError(
+            "A report is written of what a run found, a capillary_report.Evaluation as "
+            f"evaluate gives it; got {type(evaluation).__name__}."
+        )
+    return evaluation
+
+
 def summary_markdown(evaluation: Evaluation) -> str:
     """The summary of a run: what was run, the functions of the package on the
     networks of another maker, the eyes of the package row by row, reach and cost, the
     fields away from the fovea, and the pictures."""
-    settings = evaluation.settings
+    settings = _evaluation(evaluation).settings
     shows = settings.get("shows", {})
     lines = [
         "# The capillary beds, measured",
@@ -2240,7 +2594,7 @@ def summary_markdown(evaluation: Evaluation) -> str:
         f"- eyes: seeds {', '.join(str(seed) for seed in settings.get('seeds', []))}",
         f"- fields: {'; '.join([*settings.get('fields', []), *settings.get('far_fields', [])])}",
         f"- what a network draws of the node table: {'; '.join(settings.get('tables', []))}",
-        f"- package version: {settings.get('package_version')}",
+        _made_with(settings),
         f"- the machine had {settings.get('load_at_the_start')} at the start and "
         f"{settings.get('load_at_the_end')} at the end",
         "",
@@ -2313,7 +2667,7 @@ def summary_markdown(evaluation: Evaluation) -> str:
     ]
     lines += ["", "## 3. Reach and cost", ""]
     if len(evaluation.reach_and_cost):
-        lines += _reach_and_cost_lines(evaluation.reach_and_cost, settings.get("reach_halo"))
+        lines += _reach_and_cost_lines(evaluation.reach_and_cost, settings)
     lines += ["## 4. The fields away from the fovea", ""]
     for field_name in settings.get("far_fields", []):
         of_field = {
@@ -2352,7 +2706,8 @@ def summary_markdown(evaluation: Evaluation) -> str:
 
 def write_report(evaluation: Evaluation, output_directory: str | Path) -> Path:
     """Write a run as the directory that the module describes; returns the path of
-    ``summary.md``."""
+    ``summary.md``. What is no run is refused before the directory is made."""
+    evaluation = _evaluation(evaluation)
     output = Path(output_directory)
     output.mkdir(parents=True, exist_ok=True)
     evaluation.values.to_csv(output / "values.csv")
@@ -2442,11 +2797,17 @@ def write_report(evaluation: Evaluation, output_directory: str | Path) -> Path:
     "--resume",
     is_flag=True,
     help="Go on with what an earlier run left in the output directory: a network that "
-    "it measured, with this version of the package and these settings, is not built "
-    "again.",
+    "it measured with these settings and with this code of the package is not built "
+    "again, and one that other code measured is measured again. Without it a directory "
+    "that holds what an earlier run left is refused.",
 )
 @click.option(
-    "--output-dir", default="vnv_capillary_report", show_default=True, type=click.Path()
+    "--output-dir",
+    default=DEFAULT_DIRECTORY,
+    show_default=True,
+    type=click.Path(),
+    help="Where the report is written. The directory is made and tried before an eye "
+    "is grown.",
 )
 def main(
     seeds: str,
@@ -2466,20 +2827,23 @@ def main(
 
     The numbers are diagnostics: there is no sum of them, and none is to be made.
     """
+    far_fields = () if no_far_fields else FAR_FIELDS
     try:
         eyes = dataset.seed_list(seeds)
         chosen = tuple(field_of(text) for text in fields) or FIELDS
+        on_the_fine_mesh((*chosen, *far_fields))
         if networks is not None:
             network_names(networks)
         if measured is not None:
             second_measurement(measured)
+        prepared_directory(output_dir, resume)
     except ValueError as error:
         raise click.UsageError(str(error)) from None
     evaluation = evaluate(
         output_dir,
         seeds=eyes,
         fields=chosen,
-        far_fields=() if no_far_fields else FAR_FIELDS,
+        far_fields=far_fields,
         networks=networks,
         measured=measured,
         reach_halo=None if no_reach else REACH_HALO,

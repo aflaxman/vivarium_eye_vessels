@@ -903,6 +903,20 @@ def test_without_a_node_of_the_superficial_bed_in_reach_the_tie_goes_deeper() ->
     assert one_tie(ARTERY, standing, a1=3.0)["radius"] == pytest.approx(1.5 * LUMEN)
 
 
+@pytest.mark.parametrize("bed", [1, 2, 3])
+def test_a_bare_terminal_is_tied_to_a_node_80_um_away_and_to_none_farther(bed: int) -> None:
+    """How far a bare terminal is tied, in the numbers of the default: a node of a
+    bed 79.9 um from it in the plane ties it, and one 80.1 um away leaves it bare, in
+    every direction and for each of the three beds. With a reach of 81 um in the
+    parameters the farther node ties it too."""
+    for angle in np.linspace(0.0, 2 * np.pi, 7):
+        inside = nodes_at((50, -3.0 + 0.0799 * np.cos(angle), 3.0 + 0.0799 * np.sin(angle)))
+        outside = nodes_at((60, -3.0 + 0.0801 * np.cos(angle), 3.0 + 0.0801 * np.sin(angle)))
+        assert one_tie(ARTERY, {bed: inside})["node"] == 50
+        assert one_tie(VEIN, {bed: outside})["node"] == -1
+        assert one_tie(VEIN, {bed: outside}, tip_tie_reach=0.081)["node"] == 60
+
+
 def test_of_two_nodes_at_one_distance_the_one_of_the_smaller_x_is_taken() -> None:
     """The nearest node is taken; of nodes at one distance, rounded to 1e-9
     mm, the one of the smaller x, then of the smaller y, then the first listed. So a

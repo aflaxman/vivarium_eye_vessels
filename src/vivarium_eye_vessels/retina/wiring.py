@@ -1042,6 +1042,12 @@ class EyePlan:
         )
 
         rule = _rule_of(self.params) if drawn_rule is None else drawn_rule
+        if not callable(rule):
+            raise ValueError(
+                "A rule for what is drawn is a function of the node table, the layer "
+                "model and the parameters of the beds that returns the drawn table, as "
+                f"wiring.drawn_table and wiring.every_row are; got {rule!r}."
+            )
         drawn, self.drawn_record = _contract(
             rule(nodes, self.layers, dict(self.params)), tree
         )

@@ -887,10 +887,14 @@ def reference_nerve_fibre_bed(request: NerveFibreRequest) -> NerveFibreBed:
 
 
 @contextmanager
-def nerve_fibre_draws_of_the_prototype(seed: int) -> Iterator[None]:
+def nerve_fibre_draws_of_the_prototype(seed: int) -> Iterator[dict[str, int]]:
     """For as long as the block runs, the rule of the package for the bed of the nerve
     fibre layer (``nerve_fibre.radial_capillaries``) draws for the eye of ``seed`` the
-    numbers of the prototype where it draws its own.
+    numbers of the prototype where it draws its own. The block is given a count: how
+    often the rule has asked for each of its three draws so far, under the name of the
+    function of ``nerve_fibre`` through which it asks. A rule that no longer draws
+    through one of these names would lay a bed of its own numbers without a word, and
+    the count of that name stays 0.
 
     The rule draws through three functions of its module, and each is given the
     prototype's numbers: the candidates of a box with their marks, which the prototype
@@ -908,6 +912,7 @@ def nerve_fibre_draws_of_the_prototype(seed: int) -> Iterator[None]:
         its_tissue, its_beds = modules["tissue"], modules["beds"]
     stream = int(its_beds.STREAMS["rpc"])
     asked_last: list[np.ndarray] = []
+    asked = {"_candidates": 0, "_capillary_draws": 0, "_swing_waves": 0}
 
     def refuse_another(eye: np.uint64) -> None:
         """Raise ``ValueError`` where the rule draws for another eye than this one."""
@@ -922,6 +927,7 @@ def nerve_fibre_draws_of_the_prototype(seed: int) -> Iterator[None]:
     ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         """The prototype's candidates of a box, each named by its number there."""
         refuse_another(eye)
+        asked["_candidates"] += 1
         x0, x1, y0, y1 = box
         with np.errstate(all="ignore"):
             places, marks = its_tissue.candidates(
@@ -938,6 +944,7 @@ def nerve_fibre_draws_of_the_prototype(seed: int) -> Iterator[None]:
         """The prototype's three numbers of the capillaries of candidates, which are
         named by their number among the candidates that were asked for last."""
         refuse_another(eye)
+        asked["_capillary_draws"] += 1
         (places,) = asked_last
         at = places[names[:, 2]]
         with np.errstate(all="ignore"):
@@ -950,6 +957,7 @@ def nerve_fibre_draws_of_the_prototype(seed: int) -> Iterator[None]:
         """The waves of the prototype's noise of the swing, as the package holds the
         waves of a noise: their vectors (n, 2) and their phases."""
         refuse_another(eye)
+        asked["_swing_waves"] += 1
         with np.errstate(all="ignore"):
             ((along_x, along_y, phase),) = its_tissue.Noise(
                 seed, stream + 1, SWING_LENGTHS
@@ -965,7 +973,7 @@ def nerve_fibre_draws_of_the_prototype(seed: int) -> Iterator[None]:
     for name, function in fed.items():
         setattr(nerve_fibre, name, function)
     try:
-        yield
+        yield asked
     finally:
         for name, function in own.items():
             setattr(nerve_fibre, name, function)
@@ -992,8 +1000,19 @@ def reference_radial_capillaries(request: NerveFibreRequest) -> NerveFibreBed:
             "The draws of the prototype belong to the layers of the reference "
             f"(reference_layers); the request has {type(request.layers).__name__}."
         )
-    with nerve_fibre_draws_of_the_prototype(request.layers.seed):
-        return nerve_fibre.radial_capillaries(request)
+    with nerve_fibre_draws_of_the_prototype(request.layers.seed) as asked:
+        bed = nerve_fibre.radial_capillaries(request)
+    # a rule that lays capillaries draws their numbers and the waves of their swing
+    drawn = asked["_candidates"] == 1 and (
+        bed.record["asked_for"] == 0 or min(asked.values()) == 1
+    )
+    if not drawn:
+        raise RuntimeError(
+            "The rule of the bed of the nerve fibre layer did not ask for its draws "
+            f"through the three functions that are fed the prototype's numbers: {asked}. "
+            "The bed that it laid is not the prototype's."
+        )
+    return bed
 
 
 # ----------------------------------------------------------------------------

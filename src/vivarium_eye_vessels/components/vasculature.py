@@ -352,7 +352,10 @@ class RetinalVasculature(Component):
     of a field in depth, :attr:`layer_params` and :attr:`capillary_params`, the two
     dictionaries in force: ``capillaries.network(state, vessel_nodes(), centre, side,
     capillary_params, capillaries.eye_layers(state, layer_params))`` is the network of
-    a field of the finished eye as the observer writes it.
+    a field of the finished eye as the observer writes it. The state can be read at any
+    step, but a field is built on a finished eye only: while the eye still develops, or
+    where the step limit of the engine ended its development, that call is refused
+    with ``ValueError`` (``capillaries.unfinished(state)`` says why).
 
     **Configuration** (section ``retinal_vasculature``): ``plexus`` and ``geometry``
     hold every parameter of the growth engine and of the vessel geometry, with the

@@ -97,8 +97,9 @@ except (OSError, IndexError, ValueError):
 # What a process of its own runs to build one field of a pickled eye and to save it as
 # the four files of a network. It is given where the package and the tests lie, the file
 # of the eye, the centre and the side of the field, the beginning of the names of the
-# files and overrides of the parameters of the beds, and prints what it took and where
-# numpy computes as the reference of the capillary beds was made.
+# files, overrides of the parameters of the beds and whether the blood is solved ("1"),
+# and prints what it took and where numpy computes as the reference of the capillary
+# beds was made.
 FIELD_IN_A_PROCESS = (
     """
 import json, pickle, sys, time
@@ -109,7 +110,9 @@ with open(sys.argv[3], "rb") as file:
     state, table = pickle.load(file)
 centre, side = (float(sys.argv[4]), float(sys.argv[5])), float(sys.argv[6])
 start = time.perf_counter()
-made = capillaries.network(state, table, centre, side, json.loads(sys.argv[8]))
+made = capillaries.network(
+    state, table, centre, side, json.loads(sys.argv[8]), flow=sys.argv[9] == "1"
+)
 seconds = time.perf_counter() - start
 interchange.save(sys.argv[7], *made)
 """
@@ -127,12 +130,14 @@ def field_in_a_process(
     side: float,
     prefix: Path,
     params: dict[str, Any] | None = None,
+    flow: bool = False,
     **environment: str,
 ) -> dict[str, Any]:
     """Build a field of a pickled eye in a fresh process and save it under ``prefix``
     as the four files of a network. ``params`` are overrides of the parameters of the
-    beds, the defaults without them; ``environment`` is set for that process beside
-    what this one has. Given: what the process reports of itself: ``seconds`` for the
+    beds, the defaults without them; with ``flow`` the blood of the field is solved;
+    ``environment`` is set for that process beside what this one has. Given: what the
+    process reports of itself: ``seconds`` for the
     build, ``peak_bytes``, the most memory that it held itself (``PEAK_OF_A_PROCESS``),
     and ``environment``, the mark of how its numpy computes
     (``reference.sources.environment``)."""
@@ -140,6 +145,7 @@ def field_in_a_process(
     tests = Path(os.path.abspath(__file__)).parent
     overrides = json.dumps(params or {})
     arguments = [package, tests, eye, centre[0], centre[1], side, prefix, overrides]
+    arguments.append("1" if flow else "0")
     run = subprocess.run(
         [
             sys.executable,

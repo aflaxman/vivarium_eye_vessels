@@ -130,7 +130,7 @@ THE_TARGETS = {
     "B4": (
         "below 0.5 (0.30, and 0.39 to 0.46); about 0.4 in the bands (0.40 and 0.41 within 60 um of the border)",
         NO_TOLERANCE,
-        "hand tracings of capillaries, regions 1 to 30 of Giarratano's set: measured twice, each time with another code, and not verified since",
+        "hand tracings of capillaries, regions 1 to 30 of Giarratano 2020, doi:10.1167/tvst.9.13.5: measured twice, each time with another code, and not verified since",
         "measured",
     ),
     "C1": ("67, 115 and 157 um", "within 12 um", "Lavia 2020", "measured"),
@@ -477,7 +477,7 @@ class Sketch:
             "collecting_venules": [],
             "crossings": [],
             "removed": {},
-            "flow": {},
+            "flow": {"solved": False, "note": "the flows of a sketch are written by hand"},
             "parameters": {},
             "provenance": {},
         }
@@ -642,9 +642,10 @@ def lines(
     box: tuple[float, float, float, float],
     keep: Any = None,
 ) -> None:
-    """Capillaries along x, ``spacing`` apart, over the box x0, y0, x1, y1; with ``keep``
-    each runs only between the two x that it gives for its y."""
-    x0, y0, x1, y1 = box
+    """Capillaries along x, ``spacing`` apart, over the box x0, x1, y0, y1, as every box
+    of the package is given; with ``keep`` each runs only between the two x that it
+    gives for its y."""
+    x0, x1, y0, y1 = box
     count = int(round((y1 - y0) / spacing))
     for k in range(count):
         y = y0 + (k + 0.5) * spacing
@@ -790,6 +791,14 @@ def test_every_target_is_listed_with_the_functions_that_measure_it() -> None:
     # numbers measured on the ROSE-O images are given with the citation of the dataset
     for name in ("G1", "G2", "G7"):
         assert "doi:10.5281/zenodo.12775880" in ca.TARGETS[name].source
+    # and so is the number measured on hand tracings of capillaries: by author and year,
+    # with the regions that were measured, which are the part that shapes something
+    assert "regions 1 to 30 of Giarratano 2020, doi:10.1167/tvst.9.13.5" in (
+        ca.TARGETS["B4"].source
+    )
+    # a source that is a set of labels is named so that it can be found, never as "X's set"
+    for name, target in ca.TARGETS.items():
+        assert "'s set" not in target.source and "'s data" not in target.source, name
     # the rows that were added, each with its kind and with the functions that measure it
     assert len(ca.TARGETS) == 72 and set(THE_ROWS_ADDED) <= set(ca.TARGETS)
     for name, (kind, functions) in THE_ROWS_ADDED.items():
@@ -2211,7 +2220,7 @@ def test_a_ring_with_an_opening_encloses_no_zone_until_the_opening_is_closed() -
 
     # vessels all over the centre leave no zone to find
     sketch = about_the_fovea()
-    lines(sketch, 0.001, SUPERFICIAL, (-0.12, -0.12, 0.12, 0.12))
+    lines(sketch, 0.001, SUPERFICIAL, (-0.12, 0.12, -0.12, 0.12))
     covered = ca.avascular_zone(sketch.network())
     assert covered == {
         "closed": False,
@@ -2564,7 +2573,7 @@ def test_a_bed_is_counted_in_rings_of_distance_from_the_fovea() -> None:
         reach = math.sqrt(max(3.2**2 - y**2, 0.0))
         return max(-3.25, -reach), min(0.25, reach)
 
-    lines(sketch, 0.02, INTERMEDIATE, (-3.25, -0.25, 0.25, 3.25), keep=as_far_as_the_bed_goes)
+    lines(sketch, 0.02, INTERMEDIATE, (-3.25, 0.25, -0.25, 3.25), keep=as_far_as_the_bed_goes)
     net = sketch.network()
     edges = [1.0, 1.5, 2.0, 2.5, 3.0, 3.4, 3.8, 4.4, 5.0]
     table = ca.lengths_by_eccentricity(net, edges)
@@ -2694,7 +2703,7 @@ def test_the_bed_of_the_nerve_fibre_layer_is_measured_about_the_disc() -> None:
 def test_capillaries_of_any_bed_count_on_the_nerve_head() -> None:
     # sixteen capillaries of the superficial bed, each 1 mm long, on the disc
     sketch = Sketch(centre=DISC, side=2.0, margin=0.1)
-    lines(sketch, 0.05, SUPERFICIAL, (4.0, 0.0, 5.0, 0.8))
+    lines(sketch, 0.05, SUPERFICIAL, (4.0, 5.0, 0.0, 0.8))
     found = ca.nerve_fibre_bed(sketch.network())
     assert found["on_the_head"] == pytest.approx(16.0 / (math.pi * DISC_RADIUS**2), rel=5e-3)
     assert found["length_mm"] == 0 and math.isnan(found["below_the_layer"])
@@ -4503,6 +4512,46 @@ def test_blood_that_runs_out_of_a_vein_or_into_an_artery_is_counted() -> None:
     assert (everywhere["vein_roots"], everywhere["vein_roots_giving"]) == (3, 1)
     assert everywhere["vein_roots_giving_share"] == pytest.approx(1 / 3)
     assert (everywhere["on_arteries"], everywhere["artery_roots"]) == (2, 2)
+
+
+def test_a_root_at_which_a_kept_artery_and_a_kept_vein_end_is_a_venous_root() -> None:
+    """A node of a kept segment on which a vessel of the solve stands is a root of the
+    solve: venous where it is a node of a kept vein, arterial where it is a node of a
+    kept artery and of no kept vein. So a node at which a kept artery ends and from
+    which a kept vein leaves is a venous root and no arterial one, as the solve of the
+    package takes it: it holds the pressure of the venous tree, and blood that leaves
+    it into the beds is blood given by a vein. By tie such a node counts for neither:
+    a tie is counted on an artery or on a vein where its node is a node of one of the
+    two alone."""
+    d, bed = ON_TOP, BED_DEPTH[SUPERFICIAL]
+
+    def meeting(parts: float) -> dict[str, float]:
+        """The sketch of two beds with its artery drawn on to the node (0.3, 0.05), a
+        kept vein that begins there, and one capillary on that node through which so
+        many parts of blood leave it."""
+        sketch = supplied()
+        sketch.drawn([(0.1, 0.2, d), (0.3, 0.05, d)], ARTERY, 0.02, flow=Q)
+        sketch.drawn([(0.3, 0.05, d), (0.45, 0.05, d)], VEIN, 0.02, flow=-Q)
+        sketch.vessel([(0.3, 0.05, d), (0.35, 0.0, bed)], flow=parts * Q)
+        return ca.ties_against_the_flow(sketch.network())
+
+    right = ca.ties_against_the_flow(supplied().network())
+    assert (right["vein_roots"], right["artery_roots"]) == (2, 2)
+    # blood arrives there from the beds: the node is one more venous root and no
+    # arterial root, and no root runs the wrong way
+    taking = meeting(-1.0)
+    assert (taking["vein_roots"], taking["artery_roots"]) == (3, 2)
+    assert (taking["vein_roots_giving"], taking["artery_roots_taking"]) == (0, 0)
+    # blood leaves it into the beds: a vein gives, and no artery is counted as one
+    # that hands blood on
+    giving = meeting(1.0)
+    assert (giving["vein_roots"], giving["artery_roots"]) == (3, 2)
+    assert (giving["vein_roots_giving"], giving["artery_roots_taking"]) == (1, 0)
+    assert giving["vein_roots_giving_share"] == pytest.approx(1 / 3)
+    # by tie the capillary on that node is counted on neither vessel
+    for found in (taking, giving):
+        assert (found["on_veins"], found["on_arteries"]) == (2, 2)
+        assert (found["veins_giving"], found["arteries_taking"]) == (0, 0)
 
 
 def test_the_speed_of_a_rung_is_the_one_that_poiseuille_gives_it() -> None:

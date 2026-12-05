@@ -1643,8 +1643,10 @@ def test_what_is_found_only_where_a_field_is_built_is_refused_there(
     say: neither is looked at when the model is set up. Both are refused where the
     fields are built, the first with the name of the entry and the number of the field,
     and by then the network of the eye is written."""
-    # the eye passes for a finished one after its first steps
+    # the eye passes for a finished one after its first steps, with the observer and
+    # with the module that builds a field
     monkeypatch.setattr(dataset, "unfinished", lambda state: "")
+    monkeypatch.setattr(capillaries, "unfinished", lambda state: "")
     refused = (
         (
             {"halo": 0.1},
@@ -1990,10 +1992,30 @@ def test_simulate_run_writes_the_network_of_the_default_specification(
     """The shipped specification asks for no field of the capillary beds. Its run writes
     the two files of the eye that it wrote before the package had capillary beds, and
     no other; the eye is the one of the engine, and its description holds nothing of
-    the layers or of the beds."""
+    the layers or of the beds.
+
+    What has grown with the beds is the complete specification that the command writes
+    beside a run: its sections of the layers and of the beds hold the names of the two
+    dictionaries, every one and no other, each with its default, and its list of fields
+    is empty."""
     observer = shipped.spec["configuration"]["vessel_network_observer"]
     assert observer["capillary_fields"] == []
     results = simulate_run(simulation.DEFAULT_SPEC, tmp_path)
+
+    complete = yaml.safe_load((tmp_path / "output" / "model_specification.yaml").read_text())
+    configured = complete["configuration"]
+    component = configured["retinal_vasculature"]
+    assert sorted(component) == ["capillaries", "geometry", "geometry_interval"] + [
+        "layers",
+        "plexus",
+    ]
+    for section, defaults in (
+        ("layers", layers.LAYER_PARAMS),
+        ("capillaries", bed_params.PARAMS),
+    ):
+        assert sorted(component[section]) == sorted(defaults), section
+        assert component[section] == json.loads(json.dumps(defaults)), section
+    assert configured["vessel_network_observer"]["capillary_fields"] == []
 
     seed = shipped.vasculature.seed
     assert sorted(path.name for path in results.iterdir()) == eye_files(seed)

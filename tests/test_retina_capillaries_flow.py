@@ -34,7 +34,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 import pytest
-from conftest import SMALL_FIELD
+from conftest import SMALL_FIELD, field_in_a_process
 from reference import convert, sources
 from scipy import sparse
 from scipy.sparse import csgraph
@@ -97,6 +97,10 @@ FLOW_KEYS = {
 }
 ROOT_KEYS = {"node", "vessel", "x", "y", "inflow_mm3_s", "tree_mmhg", "solved_mmhg"}
 UNSOLVED_KEYS = {"parts", "pieces", "length_mm"}
+# They are the keys that the format gives the description of a flow, and of a solve.
+assert FLOW_KEYS == {*interchange.DESCRIPTION_KEYS["flow"], *interchange.SOLVED_FLOW_KEYS}
+assert ROOT_KEYS == set(interchange.ROOT_KEYS)
+assert UNSOLVED_KEYS == set(interchange.UNSOLVED_KEYS)
 
 
 def conducts(radius: Any, length: Any, haematocrit: float) -> Any:
@@ -1335,6 +1339,34 @@ def test_the_blood_of_a_field_is_the_same_however_numpy_reports_and_changes_noth
     assert small_field.result[2]["flow"]["solved"] is False
 
 
+def test_a_field_with_its_blood_is_the_same_bytes_from_every_process(
+    small_field_with_blood: Network, capillary_eye_file: Path, tmp_path: Path
+) -> None:
+    """The four files of the small field with its blood are byte for byte the same from
+    two fresh processes that hash their text otherwise (``PYTHONHASHSEED`` 0 and 4242)
+    and from this process, which was given the plan of the eye: the solve numbers its
+    nodes and its roots by nothing that the order of a set or a dictionary decides, and
+    what it records of itself stands in one order."""
+    endings = ("_nodes.parquet", "_segments.parquet", "_layers.npz", ".json")
+    interchange.save(tmp_path / "here", *small_field_with_blood)
+    centre, side = SMALL_FIELD
+    for seed in ("0", "4242"):
+        field_in_a_process(
+            capillary_eye_file,
+            centre,
+            side,
+            tmp_path / f"apart_{seed}",
+            flow=True,
+            PYTHONHASHSEED=seed,
+        )
+    here = {ending: Path(f"{tmp_path / 'here'}{ending}").read_bytes() for ending in endings}
+    assert all(len(held) > 10_000 for held in here.values())
+    assert b'"solved": true' in here[".json"]
+    for apart in ("apart_0", "apart_4242"):
+        for ending, held in here.items():
+            assert Path(f"{tmp_path / apart}{ending}").read_bytes() == held, apart + ending
+
+
 def test_a_field_refuses_what_its_blood_cannot_be_solved_with(
     capillary_eye: Eye, capillary_plan: Any
 ) -> None:
@@ -1352,7 +1384,8 @@ def test_a_field_refuses_what_its_blood_cannot_be_solved_with(
                 state, table, centre, side, plan=capillary_plan, flow=no_answer
             )
 
-    without_tissue = {name: state[name] for name in ("seed", "anat", "params")}
+    told = ("seed", "anat", "params", "done", "step", "time_days")
+    without_tissue = {name: state[name] for name in told}
     for not_grown in (without_tissue, {**without_tissue, "pts": state["pts"]}):
         with pytest.raises(ValueError, match="what the tissue of its eye asks for"):
             capillaries.network(

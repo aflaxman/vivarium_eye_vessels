@@ -138,10 +138,26 @@ KEYS_OF_DICTS: Dict[str, List[str]] = {
         "smooth_outline_deg_mm",
         "moved_by_vessels",
     ],
-    "flow": [],
+    "flow": ["solved", "note"],
     "parameters": [],
     "provenance": [],
 }
+# What the description of a flow that was solved has beside these two, the keys of each
+# of its roots, and those of what was not solved.
+SOLVED_FLOW_KEYS = [
+    "blood_flow_mm3_s",
+    "haematocrit",
+    "artery_pressure_mmhg",
+    "vein_pressure_mmhg",
+    "cell_free_layer_um",
+    "roots",
+    "roots_below",
+    "veins_giving",
+    "largest_imbalance",
+    "unsolved",
+]
+ROOT_KEYS = ["node", "vessel", "x", "y", "inflow_mm3_s", "tree_mmhg", "solved_mmhg"]
+UNSOLVED_KEYS = ["parts", "pieces", "length_mm"]
 KEYS_OF_ENTRIES: Dict[str, List[str]] = {
     "pathways": ["key", "vessel", "kind", "widened", "x", "y", "flow_mm3_s"],
     "collecting_venules": ["x", "y", "pathway"],
@@ -349,8 +365,34 @@ def description() -> Dict[str, Any]:
         "flow": {
             "solved": True,
             "note": "red cells: abs(flow) / (pi (radius - 0.0009)^2)",
-            "total_mm3_s": 2.0e-3,
+            "blood_flow_mm3_s": 2.0e-3,
             "haematocrit": [0.42, 0.36],
+            "artery_pressure_mmhg": 62.0,
+            "vein_pressure_mmhg": 18.0,
+            "cell_free_layer_um": 0.9,
+            "roots": [
+                {
+                    "node": 3,
+                    "vessel": ARTERY,
+                    "x": 0.0,
+                    "y": 0.01,
+                    "inflow_mm3_s": 5.0e-4,
+                    "tree_mmhg": 41.0,
+                    "solved_mmhg": 47.5,
+                },
+                {
+                    "node": 9,
+                    "vessel": VEIN,
+                    "x": 0.05,
+                    "y": -0.08,
+                    "inflow_mm3_s": None,
+                    "tree_mmhg": 21.0,
+                    "solved_mmhg": 21.0,
+                },
+            ],
+            "roots_below": 1.0,
+            "veins_giving": 0.0,
+            "largest_imbalance": 1.5e-9,
             "unsolved": {"parts": 0, "pieces": 1, "length_mm": 0.02},
         },
         "parameters": {"margin": 0.05, "halo": 1.1, "length": [21.0, 26.9, 23.6, 21.7]},
@@ -438,6 +480,9 @@ def test_the_format_is_the_one_written_down_here() -> None:
         inner = KEYS_OF_DICTS.get(key, KEYS_OF_ENTRIES.get(key, []))
         assert list(interchange.DESCRIPTION_KEYS[key]) == inner, key
     assert list(interchange.CALIBER_TRAITS) == CALIBER_TRAITS
+    assert list(interchange.SOLVED_FLOW_KEYS) == SOLVED_FLOW_KEYS
+    assert list(interchange.ROOT_KEYS) == ROOT_KEYS
+    assert list(interchange.UNSOLVED_KEYS) == UNSOLVED_KEYS
     assert (interchange.ARTERY, interchange.VEIN, interchange.CAPILLARY) == (1, 2, 3)
     beds = (interchange.NFL_BED, interchange.SUPERFICIAL, interchange.INTERMEDIATE)
     assert beds + (interchange.DEEP, interchange.CONNECTING) == (0, 1, 2, 3, 4)
@@ -632,8 +677,8 @@ breaking(
 )
 breaking(
     "an_infinite_number_in_the_description",
-    r"meta\['flow'\]\['total_mm3_s'\] is inf\.",
-    described(float("inf"), "flow", "total_mm3_s"),
+    r"meta\['flow'\]\['blood_flow_mm3_s'\] is inf\.",
+    described(float("inf"), "flow", "blood_flow_mm3_s"),
 )
 breaking(
     "a_key_that_is_no_text",
@@ -679,6 +724,63 @@ breaking(
     "a_flow_that_is_nothing",
     "'flow' of the description is None, not a dict",
     described(None, "flow"),
+)
+
+# A description says whether the flow of its network was solved, and how; one that
+# was solved has what the format gives the description of a solve.
+for number, no_answer in enumerate(("yes", 1, 0, None, [True])):
+    breaking(
+        f"a_flow_that_does_not_say_whether_it_was_solved_{number}",
+        f"'solved' of 'flow' of the description is {re.escape(repr(no_answer))}; it says "
+        "with True or False whether the flow of the network was solved",
+        described(no_answer, "flow", "solved"),
+    )
+
+for number, no_text in enumerate((None, 7, ["solved by hand"])):
+    breaking(
+        f"a_flow_whose_note_is_no_text_{number}",
+        "'note' of 'flow' of the description is .*; it is text, in which the maker of a "
+        "network says how its flow was solved, or that it was not",
+        described(no_text, "flow", "note"),
+    )
+
+for missing in SOLVED_FLOW_KEYS:
+    breaking(
+        f"a_solved_flow_without_{missing}",
+        f"'flow' of the description says that the flow was solved and lacks "
+        f"\\['{missing}'\\]; format version 1 gives a solved flow",
+        not_described("flow", missing),
+    )
+
+breaking(
+    "a_solved_flow_whose_roots_are_a_dict",
+    "'roots' of 'flow' of the description is of the type dict, not a list",
+    described({}, "flow", "roots"),
+)
+breaking(
+    "a_root_that_is_a_list",
+    "Root 1 of 'flow' of the description is of the type list; a root is a dict with "
+    "the keys \\['node', 'vessel', 'x', 'y', 'inflow_mm3_s', 'tree_mmhg', 'solved_mmhg'\\]",
+    described([9, VEIN], "flow", "roots", 1),
+)
+for missing in ROOT_KEYS:
+    breaking(
+        f"a_root_without_{missing}",
+        f"Root 0 of 'flow' of the description lacks \\['{missing}'\\]; a root is a dict",
+        not_described("flow", "roots", 0, missing),
+    )
+
+for missing in UNSOLVED_KEYS:
+    breaking(
+        f"what_was_not_solved_without_{missing}",
+        f"'unsolved' of 'flow' of the description lacks \\['{missing}'\\]; it is a dict "
+        "with the keys \\['parts', 'pieces', 'length_mm'\\]",
+        not_described("flow", "unsolved", missing),
+    )
+breaking(
+    "what_was_not_solved_as_a_number",
+    "'unsolved' of 'flow' of the description lacks \\['parts', 'pieces', 'length_mm'\\]",
+    described(0, "flow", "unsolved"),
 )
 
 for part, keys in KEYS_OF_ENTRIES.items():
@@ -1663,7 +1765,19 @@ def entries_of_the_maker_s_own(net: Network) -> None:
     net.meta["field"]["name"] = "fovea"
     net.meta["anat"]["cup_center"] = [4.6, 0.5]
     net.meta["pathways"][0]["note"] = None
-    net.meta["flow"]["cell_free_layer_um"] = 0.9
+    net.meta["flow"]["solver"] = "one sparse direct solve"
+    net.meta["flow"]["roots"][0]["note"] = None
+
+
+@keeps
+def a_description_of_a_flow_that_was_not_solved(net: Network) -> None:
+    # it says so, and needs nothing of what the description of a solve has
+    net.meta["flow"] = {"solved": False, "note": "not solved"}
+
+
+@keeps
+def a_solved_flow_without_a_root(net: Network) -> None:
+    net.meta["flow"]["roots"] = []
 
 
 @keeps

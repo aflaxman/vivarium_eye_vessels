@@ -26,7 +26,7 @@ is x0, x1, y0, y1 is another piece of tissue and fails.
 
 import ast
 import random
-from collections.abc import Callable
+import types
 from pathlib import Path
 from typing import Any
 
@@ -384,6 +384,9 @@ def test_a_dictionary_without_a_rule_or_with_a_rule_of_another_length_is_refused
     without = {name: value for name, value in bed_params.PARAMS.items() if name != "reach"}
     with pytest.raises(ValueError, match="lack these rules of a tip: .'reach'."):
         beds.rules(without, 1)
+    for no_dictionary in (None, 1.22, "reach", [("reach", 0.024)]):
+        with pytest.raises(ValueError, match="taken out of a dictionary of parameters"):
+            beds.rules(no_dictionary, 1)  # type: ignore[arg-type]
     for name, value in (
         ("cone_deg", 45.0),
         ("cone_deg", (45.0, 75.0)),
@@ -634,7 +637,6 @@ def two_boxes() -> tuple[dict[str, Any], dict[str, Any]]:
 
 def test_the_bed_of_a_box_is_that_of_a_larger_box_deep_inside_it(
     two_boxes: tuple[dict[str, Any], dict[str, Any]],
-    record_property: Callable[[str, Any], None],
 ) -> None:
     """The nodes and pieces of the part of the smaller box that lies more than 1.4 mm
     inside it are those of the larger box, to the last bit, made by tips of the same
@@ -667,14 +669,14 @@ def test_the_bed_of_a_box_is_that_of_a_larger_box_deep_inside_it(
     assert len(pieces(small)) > 300
     np.testing.assert_array_equal(pieces(small), pieces(large))
 
-    # reported and not asserted: how far inside the smaller box the first difference lies
+    # printed, and held only to the bound: how far inside the smaller box the first
+    # difference lies
     def places(bed: dict[str, Any]) -> set[tuple[float, float]]:
         inside = deep(bed, 0.0)
         return set(zip(bed["x"][inside].tolist(), bed["y"][inside].tolist()))
 
     differing = np.array(sorted(places(small) ^ places(large)))
     deepest = float(depth_inside(FIELD, differing[:, 0], differing[:, 1]).max())
-    record_property("deepest_difference_inside_the_smaller_box_mm", round(deepest, 4))
     print(f"\nthe first difference lies {deepest:.3f} mm inside the smaller box")
     assert len(differing) > 0 and deepest < COMPARED_FROM
 
@@ -935,6 +937,38 @@ def test_a_tip_that_has_taken_no_step_finds_nothing() -> None:
     assert bed["tip_end"].tolist() == [FUSED] and ages(bed).tolist() == [1]
     assert bed["a"].tolist() == [0, 2] and bed["b"].tolist() == [2, 1]
     assert bed["node_round"].tolist() == [0, 0, 0]
+
+
+@pytest.mark.parametrize("side", (1.0, -1.0))
+def test_after_the_last_round_a_tip_fuses_with_what_lies_within_24_um_of_its_end(
+    side: float,
+) -> None:
+    """After the last round a tip that is still alive fuses with the nearest node
+    within ``last_reach`` of its end, in any direction, and no farther than its
+    filopodia reach. With the defaults both are 24 um, so that a longer ``last_reach``
+    alone changes no bed; what the number is shows where the filopodia reach farther.
+
+    A tip takes five steps along x and ends beside a node, to its left or to its
+    right, which it never had in front of it. With filopodia of 30 um it fuses with a
+    node 23.9 um from its end and is left unfused 24.1 um from one: the 24 um of
+    ``last_reach``. With filopodia of 20 um it fuses 19.9 um from its end and not
+    20.1 um: the reach of the filopodia."""
+    assert bed_params.PARAMS["last_reach"] == bed_params.PARAMS["reach"] == REACH
+
+    def beside(apart: float, reach: float) -> dict[str, Any]:
+        fixed = fixed_nodes([0.0, 0.050], [0.6, 0.6 + side * apart])
+        tips = tips_at([0], [0.0], place_names([0.0], [0.6]))
+        return lone(fixed, tips, straight(1, rounds=5, reach=reach), box=WIDE)
+
+    for reach, near, far in ((0.030, 0.0239, 0.0241), (0.020, 0.0199, 0.0201)):
+        fused, unfused = beside(near, reach), beside(far, reach)
+        assert fused["tip_end"].tolist() == [FUSED] and ages(fused).tolist() == [5]
+        assert (fused["a"][-1], fused["b"][-1]) == (6, 1) and len(fused["a"]) == 6
+        assert unfused["tip_end"].tolist() == [UNFUSED] and ages(unfused).tolist() == [5]
+        assert len(unfused["a"]) == 5
+        end = ends(unfused)[0]
+        assert unfused["x"][end] == pytest.approx(0.050, abs=1e-12)
+        assert unfused["y"][end] == pytest.approx(0.6, abs=1e-12)
 
 
 def test_a_tip_fuses_with_its_own_course_only_some_steps_back() -> None:
@@ -3011,9 +3045,10 @@ def test_the_lumen_of_a_piece_is_that_of_its_strand_with_a_ripple_and_what_it_ga
 ) -> None:
     """The rule of the lumens stated a second time: half the capillary lumen of the
     eye, times ``lumen_base``, times a number of the strand that is drawn from its name
-    mixed again and held within 0.62 and 1.45, times a ripple along the vessel, times
-    the factor of the piece."""
+    mixed again and held within the two factors of ``lumen_clip``, 0.62 and 1.45,
+    times a ripple along the vessel, times the factor of the piece."""
     bed, _ = between_two_places
+    assert bed_params.PARAMS["lumen_clip"] == (0.62, 1.45)
     key = tissue.hash_u64(EYE, tissue.STREAMS["bed"], 1)
     of_strand = np.exp(0.14 * tissue.normal_of(tissue.rehash(bed.strand)))
     waves = tissue.waves(key, tissue.STREAMS["ripple"], (0.025, 0.07), component=0)
@@ -3032,6 +3067,38 @@ def test_the_lumen_of_a_piece_is_that_of_its_strand_with_a_ripple_and_what_it_ga
     twice = a_bed(1, SQUARE, between_two_places[1], lumen=2 * LUMEN)
     np.testing.assert_allclose(twice.radius, 2.0 * bed.radius, rtol=1e-15)
     np.testing.assert_array_equal(twice.x, bed.x)
+
+
+def test_the_own_number_of_a_grown_strand_is_held_within_lumen_clip(
+    between_two_places: tuple[beds.Bed, beds.Places],
+) -> None:
+    """The two factors of ``lumen_clip`` hold the number of a strand in the bed that
+    is grown, as they hold the lumen of a capillary that a rule lays: with the factors
+    0.9 and 1.1, and a spread of the strands that is three times the default so that
+    many strands meet a limit, the lumen of every piece without its ripple and without
+    what it gathers lies between 0.9 and 1.1 of ``lumen_base`` capillary lumens, and
+    strands stand at both limits. The same bed with the default factors has strands
+    beyond either. Nothing else of the bed hangs on the two factors: the nodes, the
+    pieces and their names are the same."""
+    bed, places = between_two_places
+    wide_spread = dict(bed_params.PARAMS, lumen_sd=(0.42, 0.10, 0.10), ripple=0.0)
+    free = a_bed(1, SQUARE, places, params=wide_spread)
+    held = a_bed(1, SQUARE, places, params=dict(wide_spread, lumen_clip=(0.9, 1.1)))
+    base = 0.5 * LUMEN * bed_params.PARAMS["lumen_base"]
+    own = held.radius / (base * held.factor)
+    assert own.min() == pytest.approx(0.9, rel=1e-12)
+    assert own.max() == pytest.approx(1.1, rel=1e-12)
+    at_a_limit = np.isclose(own, 0.9, rtol=1e-12) | np.isclose(own, 1.1, rtol=1e-12)
+    assert 0.5 < at_a_limit.mean() < 0.95
+    own_free = free.radius / (base * free.factor)
+    assert own_free.min() < 0.7 and own_free.max() > 1.4
+    np.testing.assert_allclose(own, np.clip(own_free, 0.9, 1.1), rtol=1e-12)
+    for name in ("x", "y", "a", "b", "name", "strand", "factor", "role"):
+        np.testing.assert_array_equal(getattr(held, name), getattr(free, name), name)
+        np.testing.assert_array_equal(getattr(held, name), getattr(bed, name), name)
+    # one pair of factors that are equal gives every strand one number
+    one = a_bed(1, SQUARE, places, params=dict(wide_spread, lumen_clip=(1.0, 1.0)))
+    np.testing.assert_allclose(one.radius, base * one.factor, rtol=1e-15)
 
 
 ######################################
@@ -4342,6 +4409,17 @@ def test_a_bed_refuses_what_it_cannot_be_made_of() -> None:
     for value in (0.0, -1.22, "1.22", True, np.nan):
         with pytest.raises(ValueError, match="'a1' of a bed is one finite number above 0"):
             with_rules(a1=value)
+    without = {
+        name: value for name, value in bed_params.PARAMS.items() if name != "lumen_clip"
+    }
+    with pytest.raises(ValueError, match="lack 'lumen_clip', the two factors within which"):
+        grow(params=without)
+    for value in ((0.0, 1.45), (1.45, 0.62), (0.62, np.inf), (0.62,), 0.62, ("a", 1.45)):
+        with pytest.raises(ValueError, match="'lumen_clip' of a bed is two finite factors"):
+            with_rules(lumen_clip=value)
+    for value in ((True, 1.45), (0.62, np.nan), None):
+        with pytest.raises(ValueError, match="'lumen_clip' of a bed is two finite factors"):
+            with_rules(lumen_clip=value)
     for name, value, message in (
         ("drive", (0.0, 0.53, 0.40), "'drive' of a tip is one finite number above 0"),
         ("response", (-0.55, 0.55, 0.78), "'response' of a tip is one finite number above"),
@@ -4375,6 +4453,67 @@ def test_a_bed_refuses_what_it_cannot_be_made_of() -> None:
     for key in (SEED, int(EYE), np.array([EYE]), float(EYE)):
         with pytest.raises(TypeError, match="The key of a bed is that of its eye"):
             grow(key=key)
+
+
+def test_a_bed_refuses_what_it_is_told_of_the_tissue_where_that_is_no_function_of_places() -> (
+    None
+):
+    """What a bed is told of the tissue is a function of places that returns one array
+    for the places it is asked for, or three: a number where a function is asked for,
+    a function that returns one number for many places, a barrier that returns one
+    array and an axis that returns two are refused in a sentence that names the
+    argument, where growth would otherwise fail somewhere inside in words of its own.
+    The functions that are given are called as they are, so a bed that is told the
+    same in another way is the same bed."""
+
+    def grow(**changed: Any) -> beds.Bed:
+        given = dict(key=EYE, bed=2, box=SMALL, length=uniform(23.6), depth=level)
+        given |= dict(barrier=nothing_barred, axis=no_axis, places=beds.Places())
+        given |= dict(params=bed_params.PARAMS, lumen=LUMEN, plateau=23.6)
+        return beds.grow_bed(**(given | changed))
+
+    def one_number(x: np.ndarray, y: np.ndarray) -> float:
+        return 23.6
+
+    def one_array(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        return np.zeros(np.shape(x))
+
+    def two_arrays(x: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        return np.ones(np.shape(x)), np.zeros(np.shape(x))
+
+    def of_another_shape(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        return np.zeros(len(np.atleast_1d(x)) + 1)
+
+    whole = grow()
+    for name, given, gives in (
+        ("length", 23.6, "one number"),
+        ("length", one_number, "one number"),
+        ("length", of_another_shape, "one number"),
+        ("depth", 0.05, "one number"),
+        ("depth", two_arrays, "one number"),
+        ("barrier", one_array, "3 numbers"),
+        ("barrier", two_arrays, "3 numbers"),
+        ("axis", two_arrays, "3 numbers"),
+        ("axis", "radial", "3 numbers"),
+        ("can_dive", True, "one number"),
+        ("can_dive", one_number, "one number"),
+        ("rim", one_array, "3 numbers"),
+        ("stop", "at the sleeve", "one number"),
+        ("rise", 0.05, "one number"),
+        ("warp", one_number, "one number"),
+    ):
+        words = f"told of the tissue as `{name}` is a function of places, .* returns {gives}"
+        with pytest.raises(ValueError, match=words):
+            grow(**{name: given})
+    # told the same by other functions, the bed is the same to the last bit
+    again = grow(
+        length=lambda x, y: np.full(np.shape(x), 23.6),
+        depth=lambda x, y: level(x, y),
+        barrier=lambda x, y: nothing_barred(x, y),
+        axis=lambda x, y: no_axis(x, y),
+    )
+    for name in ("x", "y", "depth", "a", "b", "radius", "name", "role"):
+        np.testing.assert_array_equal(getattr(again, name), getattr(whole, name), name)
 
 
 def test_a_bed_refuses_places_that_are_not_what_places_hold() -> None:
@@ -4691,6 +4830,687 @@ def test_the_generator_saves_its_networks_with_the_beds_of_the_package(seed: int
             differs = compare.stage_difference(record, f"bed{label}.{stage}", **columns)
             assert differs is None, differs
         assert len(bed.x) > 50000 and bed.counts["pieces_kept"] == len(bed.a)
+
+
+#########################################################
+# Growth and whole beds against the generator, on       #
+# tissue that the eyes of the reference do not have     #
+#########################################################
+
+# What the generator's growth returns, by the names under which ``beds.grow`` returns it.
+AS_THE_GENERATOR_NAMES_IT = dict(
+    x="x",
+    y="y",
+    own="node_tip",
+    order="node_step",
+    made="node_round",
+    ea="a",
+    eb="b",
+    es="piece_tip",
+    earm="piece_arm",
+    key="tip_name",
+    parent="tip_parent",
+    ended="tip_end",
+    born="tip_born",
+    rank="tip_rank",
+    dive_node="dive_node",
+    dive_hx="dive_hx",
+    dive_hy="dive_hy",
+    rise_node="rise_node",
+    second_made="far_places",
+)
+SCENES_OF_GROWTH = 12
+SCENES_OF_A_BED = 24
+
+
+def the_generator() -> None:
+    """Skip a test where the modules of the generator are not in the data directory.
+    A test that runs the generator and the package side by side on the same tissue
+    asks nothing of how numpy computes: both compute here."""
+    absent = sources.missing(sources.MODULE_FILES.values())
+    if absent:
+        pytest.skip(f"not in the data directory: {sources.directory() / absent[0]}")
+
+
+def differences(what: str, ours: Any, theirs: Any) -> list[str]:
+    """In words, how two arrays differ: not at all, in their shapes, or in so many
+    entries. Numbers with a point are held bit for bit, and none is equal to none."""
+    ours, theirs = np.asarray(ours), np.asarray(theirs)
+    if ours.shape != theirs.shape:
+        return [f"{what}: shapes {ours.shape} and {theirs.shape}"]
+    if "f" in (ours.dtype.kind, theirs.dtype.kind):
+        same = ours.astype(float).tobytes() == theirs.astype(float).tobytes()
+    else:
+        same = bool(np.array_equal(ours, theirs))
+    return [] if same else [f"{what}: {int((ours != theirs).sum())} of {ours.size} differ"]
+
+
+def grown_by_the_generator(sprout: Any, given: dict[str, Any]) -> dict[str, Any]:
+    """What the generator's growth makes of what ``beds.grow`` is given: the same
+    tissue under its names, a box as it writes one, and the rules that it has beside
+    those of the package set so that they open nothing."""
+    rules = given["rules"]
+    its_rules = dict(sprout.GROW, **rules)
+    its_rules.update(
+        link=rules["reach"],
+        rim_ends=True,
+        dive=bool(rules["dive"]),
+        stop_turn_deg=(),
+        start_spread=0,
+    )
+    x0, x1, y0, y1 = given["box"]
+    fixed, tips, second = given["fixed"], given["tips"], given["second"]
+    count = len(tips["node"])
+    far = None
+    if second is not None:
+        far = {name: second[name] for name in ("x", "y", "far", "rank", "hx", "hy")}
+        far["key"] = second["name"]
+    with np.errstate(all="ignore"):
+        made: dict[str, Any] = sprout.grow(
+            given["key"],
+            (x0, y0, x1, y1),
+            dict(
+                x=fixed["x"],
+                y=fixed["y"],
+                capture=np.ones(len(fixed["x"]), bool),
+                port=fixed["port"],
+                ea=fixed["a"],
+                eb=fixed["b"],
+            ),
+            dict(
+                node=tips["node"],
+                hx=tips["hx"],
+                hy=tips["hy"],
+                key=tips["name"],
+                start=np.zeros(count, np.int64),
+                cross=tips["across"],
+                free=tips["free"],
+                arm=tips["arm"],
+                stays=np.zeros(count, bool),
+            ),
+            given["axis"],
+            given["barrier"],
+            its_rules,
+            far,
+            side_room=given["side_room"],
+            can_dive=given.get("can_dive"),
+            rim=given.get("rim"),
+            rise=given.get("rise"),
+            stop=given.get("stop"),
+        )
+    return made
+
+
+def a_scene_of_growth(number: int) -> dict[str, Any]:
+    """What growth is given in a scene that is made up by its number: a box somewhere,
+    with a disc that may not be entered and a ring of places about it, some of them
+    inside its margin, vessels between the places and ports among them; a second disc
+    that is a seam; a strip along one side with a pocket from which a tip cannot step;
+    tips with free steps, arm steps and births across the axis; and, by the number, the
+    rules of one of the three beds with tips that leave the plane or not, fewer rounds,
+    a second wave or none, an inner edge, a bed above, a seam and a bed below or none.
+    The places and what the tips are given are drawn from a generator of the test."""
+    draw = np.random.default_rng([2026, number])
+    bed = 1 + number % 3
+    rules = rules_of(bed)
+    if number % 4 == 1:
+        rules["dive"] = 1 - rules["dive"]
+    if number % 5 == 2:
+        rules.update(rounds=17, second_at=6, branch_until=9)
+    key = tissue.hash_u64(tissue.seed_key(7000 + number), tissue.STREAMS["bed"], bed)
+    stream = tissue.STREAMS[f"seeds_{bed}"]
+    x0, y0 = draw.uniform(-2.0, 1.0, 2)
+    width, height = draw.uniform(0.5, 0.9, 2)
+    box = (float(x0), float(x0 + width), float(y0), float(y0 + height))
+    cx, cy = x0 + 0.5 * width, y0 + 0.5 * height
+    hole, seam = ((cx - 0.18, cy + 0.05), 0.07), ((cx + 0.2, cy - 0.1), 0.05)
+    wall = x0 + 0.08
+
+    def barrier(x: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        x, y = np.asarray(x, dtype=float), np.asarray(y, dtype=float)
+        beside = np.clip(1.0 - (x - wall) / 0.015, 0.0, None)
+        pocket = (np.abs(y - cy) < 0.012) & (x > wall - 0.05)
+        barred = (
+            disc(hole[0], hole[1], 0.02)(x, y),
+            disc(seam[0], seam[1], 0.004)(x, y),
+            (np.where(pocket, 0.0, beside), np.ones(x.shape), np.zeros(x.shape)),
+        )
+        depth, out_x, out_y = barred[0]
+        for other, other_x, other_y in barred[1:]:
+            deeper = other > depth
+            depth = np.where(deeper, other, depth)
+            out_x, out_y = np.where(deeper, other_x, out_x), np.where(deeper, other_y, out_y)
+        return depth, out_x, out_y
+
+    def axis(x: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        x, y = np.asarray(x), np.asarray(y)
+        angle = 0.7 * np.sin(3.1 * x) + 0.5 * np.cos(2.3 * y) + 0.01 * number
+        return (
+            np.cos(angle),
+            np.sin(angle),
+            np.clip(0.5 + 0.5 * np.sin(5.0 * x + 1.3 * y), 0, 1),
+        )
+
+    found = beds.seeds(
+        key, stream, box, PITCH, uniform((60.0, 180.0, 320.0)[number % 3]), HARD
+    )
+    keep = barrier(found["x"], found["y"])[0] < 0.3
+    seed_x, seed_y, i, j = (found[name][keep] for name in ("x", "y", "i", "j"))
+    seeds, ring = len(seed_x), 14
+    turn = np.linspace(0.0, 2.0 * np.pi, ring, endpoint=False)
+    from_centre = hole[1] + np.where(np.arange(ring) % 3 == 0, -0.01, 0.012)
+    place_x = hole[0][0] + from_centre * np.cos(turn)
+    place_y = hole[0][1] + from_centre * np.sin(turn)
+    fixed = fixed_nodes(
+        np.r_[place_x, seed_x],
+        np.r_[place_y, seed_y],
+        port=np.r_[np.arange(ring) % 2 == 0, np.zeros(seeds, bool)],
+        a=np.arange(ring),
+        b=(np.arange(ring) + 1) % ring,
+    )
+    heading = 2.0 * np.pi * tissue.hash01(key, stream, i, j, 5)
+    leaving = turn + draw.uniform(-0.6, 0.6, ring)
+    of_seed = ring + np.r_[np.arange(seeds), np.arange(seeds)]
+    arm = np.r_[np.zeros(seeds, np.int64), np.ones(seeds, np.int64)]
+    cell_i, cell_j = tissue.cell_names(place_x, place_y)
+    both = np.r_[np.arange(ring), np.arange(ring)]
+    numbered = np.r_[np.zeros(ring, np.int64), np.ones(ring, np.int64)]
+    names = np.r_[
+        tissue.hash_u64(key, stream, np.r_[i, i], np.r_[j, j], 10 + arm),
+        tissue.hash_u64(key, tissue.STREAMS["place"], cell_i[both], cell_j[both], numbered),
+    ]
+    tips = tips_at(
+        np.r_[of_seed, both],
+        np.r_[heading, heading + np.pi, leaving, leaving + np.pi],
+        names,
+        free=np.r_[
+            np.zeros(2 * seeds, np.int64), draw.integers(0, 6, ring), np.zeros(ring, int)
+        ],
+        arm=np.r_[np.zeros(2 * seeds + ring, np.int64), draw.integers(0, 9, ring)],
+        across=np.r_[np.zeros(2 * seeds, bool), draw.random(2 * ring) < 0.3],
+    )
+    second = None
+    if number % 7 != 3:
+        places = beds.lattice_places(key, SECOND, box, PITCH)
+        free = barrier(places["x"], places["y"])[0] <= 0.0
+        x, y, i, j, rank = (places[name][free] for name in ("x", "y", "i", "j", "rank"))
+        turned = 2.0 * np.pi * tissue.hash01(key, SECOND, i, j, 5)
+        second = dict(x=x, y=y, rank=rank, hx=np.cos(turned), hy=np.sin(turned))
+        second["name"] = tissue.hash_u64(key, SECOND, i, j, 9)
+        second["far"] = 0.03 + 0.05 * tissue.hash01(key, SECOND, i, j, 6)
+    return dict(
+        key=key,
+        box=box,
+        fixed=fixed,
+        tips=tips,
+        axis=axis,
+        barrier=barrier,
+        rules=rules,
+        side_room=lambda x, y: 0.05 + 0.03 * np.sin(4.0 * np.asarray(x)) * np.cos(3.0 * y),
+        second=second,
+        can_dive=(
+            None
+            if number % 5 == 4
+            else lambda x, y: np.asarray(x) + 0.3 * np.asarray(y) > cx + 0.3 * cy - 0.1
+        ),
+        rim=disc(hole[0], hole[1], 0.04) if number % 2 == 0 else None,
+        rise=(lambda x, y: np.asarray(y) > hole[0][1]) if number % 4 == 0 else None,
+        stop=(
+            None
+            if number % 3 == 2
+            else lambda x, y: np.hypot(np.asarray(x) - seam[0][0], np.asarray(y) - seam[0][1])
+            < seam[1]
+        ),
+    )
+
+
+def what_growth_is_given(case: str) -> dict[str, Any]:
+    """The arguments of ``beds.grow`` for a case of the test below."""
+    if case == "the bed of a field":
+        fixed, tips = seeded(FIELD)
+        return dict(
+            key=KEY,
+            box=FIELD,
+            fixed=fixed,
+            tips=tips,
+            axis=no_axis,
+            barrier=nothing_barred,
+            rules=rules_of(1),
+            side_room=uniform(0.02),
+            second=second_wave(FIELD),
+        )
+    kind, number = case.rsplit(" ", 1)
+    return (
+        all_of_it(int(number))
+        if kind == "the tissue of bed"
+        else a_scene_of_growth(int(number))
+    )
+
+
+@pytest.mark.parametrize(
+    "case",
+    [f"the tissue of bed {bed}" for bed in (1, 2, 3)]
+    + ["the bed of a field"]
+    + [f"scene {number}" for number in range(SCENES_OF_GROWTH)],
+)
+def test_growth_is_the_growth_of_the_generator_on_tissue_made_for_the_tests(
+    case: str,
+) -> None:
+    """The reference holds growth to the generator on three eyes, and an eye does not
+    open every path of the rules. Here both grow the same made-up tissue side by side,
+    and every array that growth returns is the generator's, bit for bit: the four beds
+    that this file holds as they are, which are thereby beds of the pattern and not of
+    the package alone, and scenes with what the eyes lack: an inner edge without a bed
+    above, tips with free steps that start inside what is barred, ports, arms, a seam,
+    a pocket from which a tip cannot step, a box that tips leave, no second wave."""
+    the_generator()
+    given = what_growth_is_given(case)
+
+    ours = beds.grow(**given)
+    with sources.prototype(only=("sprout",)) as generator:
+        theirs = grown_by_the_generator(generator["sprout"], given)
+
+    differing = [
+        said
+        for its, name in AS_THE_GENERATOR_NAMES_IT.items()
+        for said in differences(name, ours[name], theirs[its])
+    ]
+    assert differing == []
+    assert len(ours["x"]) > 300 and len(ours["tip_name"]) == theirs["sprouts"] > 50
+    held = {f"the tissue of bed {bed}": THE_BEDS_OF_THE_TISSUE[bed] for bed in (1, 2, 3)}
+    held["the bed of a field"] = THE_BED_OF_THE_FIELD
+    if case in held:
+        held_as_it_is(ours, held[case], places_to=1e-8)
+
+
+def test_the_scenes_of_growth_open_what_the_eyes_do_not() -> None:
+    """Taken together the scenes end tips in every way that the rules name, make nodes
+    beyond their boxes, start tips inside what is barred and have places of a second
+    wave; one scene has none."""
+    ended = np.zeros(6, np.int64)
+    beyond = inside_barred = far_places = without_a_second_wave = 0
+    for number in range(SCENES_OF_GROWTH):
+        given = a_scene_of_growth(number)
+        bed = beds.grow(**given)
+        ended += np.bincount(bed["tip_end"], minlength=6)
+        beyond += int((depth_inside(given["box"], bed["x"], bed["y"]) < 0).sum())
+        free = given["tips"]["free"]
+        born_at = bed["tip_born"][: len(free)][free > 0]
+        inside_barred += int(
+            (given["barrier"](bed["x"][born_at], bed["y"][born_at])[0] >= 1.0).sum()
+        )
+        far_places += int(bed["far_places"])
+        without_a_second_wave += given["second"] is None
+    assert ended[ALIVE] == 0 and np.all(ended[1:] > 0), ended.tolist()
+    assert beyond > 50 and inside_barred > 3 and far_places > 50
+    assert without_a_second_wave >= 1
+
+
+BED_NAMES = {1: "svp", 2: "icp", 3: "dcp"}
+COLLECTING = 6
+# What a bed counts of itself, by the names under which the generator counts it where
+# these are others.
+AS_THE_GENERATOR_COUNTS = dict(
+    seeds="lattice_seeds",
+    tips="sprouts",
+    far_places="second_wave_places",
+    crossings="crossings_made_junctions",
+    ended="barred",
+    junctions_of_three="junctions_three",
+    junctions_of_four_or_more="junctions_four_or_more",
+)
+# The name of a pathway that a table of floating-point numbers cannot hold stands in
+# the generator's list of arms under a small number of this kind.
+STAND_IN = 1_000_000
+
+
+def whole_bed_of_the_generator(
+    generator: dict[str, Any], given: dict[str, Any]
+) -> tuple[dict[str, Any], np.ndarray]:
+    """What the generator's ``grow_bed`` makes of what ``beds.grow_bed`` is given: its
+    own variables where it hands the bed on, and the node of every place.
+
+    The places go into its list as it writes one, the roles under its numbers, the
+    box as it writes a box. It is given the rules of the tip and the two numbers of a
+    whole bed that the package was given, so that both grow by the same rules whatever
+    the defaults of either are. The generator keeps the pathway of an arm in a table of
+    floating-point numbers: a name beyond 2^53 is handed to it as a small number and
+    put back in what it made."""
+    its_beds, its_field, bedgrow = (generator[name] for name in ("beds", "field", "bedgrow"))
+    bed, places, params = given["bed"], given["places"], given["params"]
+    name = BED_NAMES[bed]
+    as_it_numbers = {int(ours): theirs for theirs, ours in enumerate(convert.ROLE_OF)}
+    long_names = sorted({int(n) for n in places.arms["pathway"] if int(n) > 2**53})
+    short = {name_: STAND_IN + k for k, name_ in enumerate(long_names)}
+    listed = types.SimpleNamespace(
+        xy=[np.asarray(point, dtype=float) for point in places.xy],
+        ident=places.node.tolist(),
+        what=places.what.tolist(),
+        port=places.port.tolist(),
+        capture=[True] * len(places.xy),
+        links=[
+            (int(v.a), int(v.b), float(v.radius), int(v.kind), bed)
+            + (as_it_numbers[int(v.role)], int(v.pathway), -1, -1)
+            for v in places.links.itertuples()
+        ],
+        sprouts=[],
+        arm_attrs=[
+            (float(v.radius), int(v.kind), as_it_numbers[int(v.role)])
+            + (short.get(int(v.pathway), int(v.pathway)),)
+            for v in places.arms.itertuples()
+        ],
+    )
+    sent: dict[int, int] = {}
+    for tip in places.tips.itertuples():
+        number = sent.get(int(tip.place), 0)
+        sent[int(tip.place)] = number + 1
+        listed.sprouts.append(
+            (int(tip.place), float(tip.angle), int(tip.free), int(tip.arm))
+            + (int(tip.attribute), number, False)
+        )
+
+    its_rules = its_beds.PARAMS["grow"]
+    known = {**generator["sprout"].GROW, **its_rules["all"], **its_rules[name]}
+    rules = {
+        rule: value
+        for rule, value in beds.rules(params, bed).items()
+        if rule in known or rule == "lumen_sd"
+    }
+    assert set(beds.rules(params, bed)) - set(rules) == {"ring_warp"}
+    rules["dive"] = bool(rules["dive"])
+    assert tuple(params["lumen_clip"]) == (0.62, 1.45), "the generator has these two alone"
+    its_params = its_field.merged(
+        its_beds.PARAMS,
+        {"grow": {name: rules}, "a1": params["a1"], "ring_warp": params["ring_warp"]},
+    )
+    assert not its_params["drop_undrained"]
+    roles = {
+        role: getattr(its_beds, role)
+        for role in ("ARTERY", "VEIN", "CAPILLARY", "MESH", "A1", "V1", "RING", "BORDER")
+    }
+    net = its_beds.Net()
+    standing = int(places.node.max(initial=-1)) + 1
+    net.add_nodes(np.zeros(standing), np.zeros(standing), np.zeros(standing))
+    scope: dict[str, Any] = {}
+
+    def record(border: str, variables: dict[str, Any]) -> None:
+        if border == "bed_handed":
+            scope.update(variables)
+
+    bedgrow.record = record
+    x0, x1, y0, y1 = given["box"]
+    with np.errstate(all="ignore"):
+        nodes_of_places = bedgrow.grow_bed(
+            key=given["key"],
+            net=net,
+            name=name,
+            label=bed,
+            box=(x0, y0, x1, y1),
+            length_fn=given["length"],
+            depth_fn=given["depth"],
+            barrier=given["barrier"],
+            axis=given["axis"],
+            special=listed,
+            p=its_params,
+            lumen=given["lumen"],
+            roles=roles,
+            centre=given.get("centre"),
+            stats={},
+            out={},
+            inner_limit=given.get("inner_limit"),
+            can_dive=given.get("can_dive"),
+            rim=given.get("rim"),
+            rise=given.get("rise"),
+            stop=given.get("stop"),
+            plateau=given["plateau"],
+            warp_fn=given.get("warp"),
+            depth_nodes=given.get("node_depth"),
+        )
+    unit = scope["unit"]
+    for name_, stand_in in short.items():
+        unit = np.where(unit == stand_in, name_, unit)
+    return dict(scope, unit=unit), nodes_of_places
+
+
+def whole_bed_differences(
+    bed: beds.Bed, places: beds.Places, scope: dict[str, Any], nodes_of_places: np.ndarray
+) -> list[str]:
+    """How a bed of the package differs from what the generator's ``grow_bed`` held
+    where it handed its bed on (``scope``: its own variables there): every array of
+    the bed against the variable that it is in the generator, bit for bit."""
+    used = scope["used"]
+    number = np.cumsum(used) - 1
+    depth, warp = np.full(len(used), np.nan), np.full(len(used), np.nan)
+    depth[scope["new"]], warp[scope["new"]] = scope["net"].z[-1], scope["net"].warp[-1]
+    node = np.full(len(bed.x), -1, np.int64)
+    reached = np.flatnonzero(bed.place_node >= 0)
+    node[bed.place_node[reached]] = places.node[reached]
+    new = node < 0
+    node[new] = scope["net"].count - int(scope["new"].sum()) + np.arange(int(new.sum()))
+    strand, strands, _, _, _ = beds.chains(len(bed.x), bed.a, bed.b, held_nodes(bed))
+    dives, rises, left = bed.dives, bed.rises, scope["dives"]
+    pairs = {
+        "x": (bed.x, scope["x"][used]),
+        "y": (bed.y, scope["y"][used]),
+        "a": (bed.a, number[scope["fa"]]),
+        "b": (bed.b, number[scope["fb"]]),
+        "radius": (bed.radius, scope["radius"]),
+        "kind": (bed.kind, scope["kind"]),
+        "role": (bed.role, convert.ROLE_OF[scope["role"]]),
+        "pathway": (bed.pathway, scope["unit"]),
+        "factor": (bed.factor, np.maximum(scope["wide_v"], scope["wide_a"])),
+        "name": (bed.name, scope["piece_hash"]),
+        "strand": (bed.strand, scope["chain_hash"][scope["chain"]]),
+        "lean": (bed.lean, scope["lean"][used]),
+        "way_out": (bed.way_out, scope["cost_v"][used]),
+        "on_edge": (bed.on_edge, scope["ring_node"][used]),
+        "of_place": (bed.of_place, np.flatnonzero(used) < scope["n_sp"]),
+        "depth": (bed.depth, depth[used]),
+        "warp": (bed.warp, warp[used]),
+        "the nodes of the tips that joined the bed above": (
+            rises["node"].to_numpy(),
+            number[scope["rn"]],
+        ),
+        "the places that a piece came to": (bed.place_node >= 0, nodes_of_places >= 0),
+        "the nodes in the graph of the field": (node, scope["ids"][used]),
+        "the nodes of the places in that graph": (
+            np.where(bed.place_node >= 0, node[np.maximum(bed.place_node, 0)], -1),
+            nodes_of_places,
+        ),
+        "the nodes of the tips that left the plane": (
+            node[dives["node"].to_numpy()],
+            left["id"],
+        ),
+        "the numbers of the strands": (strand, scope["chain"]),
+        "the number of strands": (strands, scope["n_chain"]),
+    }
+    for column in ("x", "y", "hx", "hy"):
+        pairs[f"dives.{column}"] = (dives[column].to_numpy(), left[column])
+    for column in ("x", "y"):
+        pairs[f"rises.{column}"] = (rises[column].to_numpy(), scope[column][scope["rn"]])
+    differing = [
+        said
+        for what, (ours, theirs) in pairs.items()
+        for said in differences(what, ours, theirs)
+    ]
+    counted = scope["stats"][scope["store"]]
+    ours = {
+        AS_THE_GENERATOR_COUNTS.get(name, name): count for name, count in bed.counts.items()
+    }
+    ours["length_mm"] = float(long(bed).sum())
+    return differing + ([] if ours == counted else [f"counts: {ours} against {counted}"])
+
+
+def a_scene_of_a_bed(number: int) -> dict[str, Any]:
+    """What ``grow_bed`` is given in a scene that is made up by its number, for what
+    the eyes of the reference do not have: places that stand at one point, to the bit
+    or within a nanometre; places inside what is barred; vessels laid between places
+    in chains that cross themselves; arms without an attribute; a bed without places,
+    a part where no bed stands, no second wave; and every function of the place that
+    a bed may be told or none of them. Drawn from a generator of the test."""
+    draw = np.random.default_rng([4052, number])
+
+    def chance(share: float) -> bool:
+        return bool(draw.random() < share)
+
+    bed = int(draw.integers(1, 4))
+    x0, y0 = draw.uniform(-2.0, 2.0, 2)
+    width, height = draw.uniform(0.35, 0.8, 2)
+    box = (float(x0), float(x0 + width), float(y0), float(y0 + height))
+    cx, cy = x0 + 0.5 * width, y0 + 0.5 * height
+    base, waves = float(draw.uniform(8.0, 30.0)), draw.uniform(3.0, 9.0, 2)
+    with_a_gap, barred = chance(0.5), chance(0.7)
+    hole = (cx + draw.uniform(-0.2, 0.2) * width, cy + draw.uniform(-0.2, 0.2) * height)
+    radius, band = float(draw.uniform(0.04, 0.12)), float(draw.uniform(0.004, 0.03))
+    seam = x0 + 0.75 * width if chance(0.4) else None
+
+    def length(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        x, y = np.asarray(x, dtype=float), np.asarray(y, dtype=float)
+        asked = base * (1.0 + 0.4 * np.sin(waves[0] * x) * np.cos(waves[1] * y))
+        return np.where(x - x0 < 0.2 * width, 1.0, asked) if with_a_gap else asked
+
+    def on_the_seam(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        return np.abs(np.asarray(x) - seam) < 0.02
+
+    def barrier(x: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        depth, out_x, out_y = disc(hole, radius, band)(x, y)
+        depth = depth if barred else np.zeros(np.shape(x))
+        if seam is not None:
+            depth = np.where(on_the_seam(x, y), np.maximum(depth, 1.0), depth)
+        return depth, out_x, out_y
+
+    standing = int(draw.integers(0, 12))
+    count = int(draw.integers(0, 40)) if chance(0.85) else 0
+    points: list[np.ndarray] = []
+    for k in range(count):
+        if k and chance(0.12):
+            point = points[int(draw.integers(0, k))] + (1e-9 if chance(0.5) else 0.0)
+        elif barred and chance(0.3):
+            turn = draw.uniform(0.0, 2.0 * np.pi)
+            out = radius + draw.uniform(-0.5, 1.5) * band
+            point = np.array(hole) + out * np.array([np.cos(turn), np.sin(turn)])
+        else:
+            point = np.array([draw.uniform(box[0], box[1]), draw.uniform(box[2], box[3])])
+        points.append(np.asarray(point, dtype=float))
+    node = [
+        int(draw.integers(0, standing)) if standing and chance(0.4) else -1 for _ in points
+    ]
+    what = draw.choice([PASSING, DRAINING, FEEDING], size=count, p=[0.3, 0.35, 0.35])
+    port = draw.random(count) < 0.5
+
+    laid: list[tuple[int, int, float, int, int, int]] = []
+    for _ in range(int(draw.integers(0, 6)) if count > 1 else 0):
+        many = int(draw.integers(2, min(count, 8) + 1))
+        chain = draw.choice(count, size=many, replace=chance(0.2))
+        for a, b in zip(chain[:-1].tolist(), chain[1:].tolist()):
+            # two vessels between the same two places are told apart by the order of a
+            # sort, which is no rule: a scene has one at most
+            if a != b and {a, b} not in [{v[0], v[1]} for v in laid]:
+                role = int(draw.choice([RING, COLLECTING, OF_A_BED]))
+                lumen = float(draw.uniform(0.002, 0.01))
+                laid.append((a, b, lumen, int(draw.integers(1, 4)), role))
+                laid[-1] += (int(draw.integers(-1, 50)),)
+    arms = [
+        (float(draw.uniform(0.003, 0.008)), int(draw.integers(1, 3)))
+        + (int(draw.choice([ARTERIOLE, VENULE])), int(draw.integers(0, 50)))
+        for _ in range(int(draw.integers(0, 4)))
+    ]
+    tips: list[tuple[int, float, int, int, int]] = []
+    for _ in range(int(draw.integers(0, 2 * count + 1)) if count else 0):
+        attribute = int(draw.integers(0, len(arms))) if arms and chance(0.5) else -1
+        free = int(draw.integers(0, 5)) if chance(0.4) else 0
+        steps = int(draw.integers(1, 10)) if attribute >= 0 or chance(0.15) else 0
+        tips.append((int(draw.integers(0, count)), float(draw.uniform(0.0, 2.0 * np.pi))))
+        tips[-1] += (free, steps, attribute)
+    places = places_at(
+        np.array(points).reshape(-1, 2),
+        what,
+        port=port,
+        node=np.array(node, dtype=np.int64),
+        links=pd.DataFrame(laid, columns=["a", "b", "radius", "kind", "role", "pathway"]),
+        tips=pd.DataFrame(tips, columns=["place", "angle", "free", "arm", "attribute"]),
+        arms=pd.DataFrame(arms, columns=["radius", "kind", "role", "pathway"]),
+    )
+
+    def side(sign: float) -> beds.Mask:
+        return lambda x, y: sign * (np.asarray(x) - cx) + 0.3 * (np.asarray(y) - cy) > 0
+
+    changed: dict[str, Any] = {}
+    if chance(0.2):
+        changed["far"] = tuple(
+            0.0 if k + 1 == bed else value for k, value in enumerate(bed_params.PARAMS["far"])
+        )
+    if chance(0.3) and bed < 3:
+        leaves = int(chance(0.5))
+        changed["dive"] = tuple(
+            leaves if k + 1 == bed else value
+            for k, value in enumerate(bed_params.PARAMS["dive"])
+        )
+    if chance(0.3):
+        changed["gather"] = 0.2
+    given = dict(
+        key=tissue.seed_key(1000 + number),
+        bed=bed,
+        box=box,
+        length=length,
+        depth=lambda x, y: 0.05 + 0.01 * np.sin(5.0 * np.asarray(x)) + 0.002 * np.asarray(y),
+        barrier=barrier,
+        axis=a_swirl,
+        places=places,
+        params=bed_params.parameters(changed),
+        lumen=float(draw.uniform(0.005, 0.008)),
+        plateau=PLATEAU[bed],
+        centre=hole if chance(0.6) else None,
+        inner_limit=(
+            (lambda direction: radius + 0.01 * np.cos(3.0 * np.asarray(direction)))
+            if chance(0.7)
+            else None
+        ),
+        can_dive=side(1.0) if chance(0.6) else None,
+        rim=disc(hole, radius, 3.0 * band) if chance(0.5) and bed > 1 else None,
+        rise=side(-1.0) if chance(0.5) else None,
+        stop=on_the_seam if seam is not None else None,
+        warp=(
+            (
+                lambda x, y: 0.15
+                + 0.85
+                * np.clip(
+                    np.hypot(np.asarray(x) - hole[0], np.asarray(y) - hole[1]) / 0.3, 0, 1
+                )
+            )
+            if chance(0.5)
+            else None
+        ),
+    )
+    return {name: value for name, value in given.items() if value is not None}
+
+
+@pytest.mark.parametrize(
+    "case",
+    [f"the tissue of bed {bed}" for bed in (1, 2, 3)]
+    + [f"scene {number}" for number in range(SCENES_OF_A_BED)],
+)
+def test_a_whole_bed_is_the_bed_of_the_generator_on_tissue_made_for_the_tests(
+    case: str,
+) -> None:
+    """``grow_bed`` and the generator's function of that name, side by side on the same
+    made-up tissue: every array of the bed that the package hands on is what the
+    generator held where it handed its bed on, bit for bit, with the same counts. Held
+    for the three whole beds that this file keeps as they are, which are thereby beds
+    of the pattern, and for scenes with what the eyes of the reference lack."""
+    pytest.importorskip("networkx")
+    the_generator()
+    kind, number = case.rsplit(" ", 1)
+    pinned = kind == "the tissue of bed"
+    given = all_of_a_bed(int(number)) if pinned else a_scene_of_a_bed(int(number))
+
+    ours = beds.grow_bed(**given)
+    with sources.prototype({"bedgrow": record_stages.with_records()["bedgrow"]}) as generator:
+        scope, nodes_of_places = whole_bed_of_the_generator(generator, given)
+
+    assert whole_bed_differences(ours, given["places"], scope, nodes_of_places) == []
+    if pinned:
+        assert facts_of(ours)["nodes"] == THE_BEDS_OF_AN_EYE[int(number)]["nodes"] > 1000
 
 
 ##############

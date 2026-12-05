@@ -18,6 +18,14 @@ tests of the modules do that. The places that the superficial bed is given are m
 every row of the twigs of the box, where a field has the places of its pathways. The box
 is not square about the origin, so that a box read in another order than x0, x1, y0, y1
 is another box.
+
+One seam is held on a field as well, because the request that is made up here cannot
+show what ``capillaries`` itself hands on: the request that a field of the session gives
+the generator of the bed of the nerve fibre layer is read as that generator reads it.
+The lean of a node is large near where its bed is fed and small near where it is
+drained, blood runs along a piece from its first node to its second, the feeding nodes
+are the first six rows of the arterial twigs and the draining ones lie on veins, and
+the box is the one in which the beds were grown.
 """
 
 import ast
@@ -28,6 +36,7 @@ from typing import Any, Iterable
 import numpy as np
 import pandas as pd
 import pytest
+from scipy.spatial import cKDTree
 
 import vivarium_eye_vessels
 from vivarium_eye_vessels import retina
@@ -47,6 +56,7 @@ from vivarium_eye_vessels.retina import (
 from vivarium_eye_vessels.retina.tissue import Box
 
 SEED = 11
+VEIN = retina.VEIN
 # mm between tissue sites: about a quarter of the sites of the default plexus
 COARSE_PLEXUS = {"h": 0.4, "h_macula": 0.3, "h_coarse": 1.0}
 # The built box, x0, x1, y0, y1 in mm: it holds the fovea, and nasal of it tissue whose
@@ -468,6 +478,46 @@ def request_of_the_box(
     )
 
 
+def assert_the_lean_says_which_way_the_blood_runs(
+    request: nerve_fibre.NerveFibreRequest, fed_at: np.ndarray, drained_at: np.ndarray
+) -> None:
+    """Hold the sign of the lean of a request, and the direction of its pieces.
+
+    The lean of a node is the way along its bed to where the bed is drained less the
+    way from where it is fed, so it is large beside a feeding place and small beside a
+    draining one: of the nodes whose lean is among the largest twentieth of those that
+    have one, more than four in five lie nearer in the plane to a place that feeds the
+    bed (``fed_at``, (n, 2)) than to one that drains it (``drained_at``), and of those
+    of the least twentieth fewer than one in five. A piece runs from its node a to its
+    node b as its blood does, away from the feed and towards the drain, so the lean
+    falls along it: among the pieces whose two ends both have a lean, those along
+    which it falls are several times those along which it rises (a piece on no way of
+    the blood stands as it was made, and is either).
+    """
+    nodes = request.nodes
+    lean = nodes["lean"].to_numpy()
+    at = nodes[["x", "y"]].to_numpy()
+    has = lean != 0.0
+    assert (lean > 0.0).sum() > 300 and (lean < 0.0).sum() > 300
+    to_feed, _ = cKDTree(fed_at).query(at)
+    to_drain, _ = cKDTree(drained_at).query(at)
+    nearer_to_the_feed = to_feed < to_drain
+    low, high = np.quantile(lean[has], [0.05, 0.95])
+    largest, least = has & (lean >= high), has & (lean <= low)
+    assert largest.sum() > 30 and least.sum() > 30
+    assert nearer_to_the_feed[largest].mean() > 0.8
+    assert nearer_to_the_feed[least].mean() < 0.2
+
+    of_node = pd.Series(lean, index=nodes["node"].to_numpy())
+    pieces = request.pieces
+    first = of_node.reindex(pieces["a"].to_numpy()).to_numpy()
+    second = of_node.reindex(pieces["b"].to_numpy()).to_numpy()
+    with np.errstate(invalid="ignore"):
+        both = (first != 0.0) & (second != 0.0) & np.isfinite(first) & np.isfinite(second)
+    falls, rises = (first[both] > second[both]).sum(), (first[both] < second[both]).sum()
+    assert both.sum() > 1000 and falls > 0.5 * both.sum() and falls > 5 * rises
+
+
 def test_the_bed_of_the_nerve_fibre_layer_is_laid_on_a_grown_bed_and_the_drawn_vessels(
     eye: wiring.EyePlan,
     box: tuple[fields.Drawn, fields.BedFields],
@@ -487,9 +537,11 @@ def test_the_bed_of_the_nerve_fibre_layer_is_laid_on_a_grown_bed_and_the_drawn_v
     assert request.drawn is drawn and isinstance(request.drawn, fields.Drawn)
     assert np.isfinite(request.nodes["depth"]).all() and len(request.nodes) > 5000
     # the lean of a node is the way to where its bed is drained less the way from where
-    # it is fed: with places of both kinds in the box it is no one number
-    lean = request.nodes["lean"].to_numpy()
-    assert (lean > 0.0).sum() > 300 and (lean < 0.0).sum() > 300
+    # it is fed: large beside the places that feed the bed as it was grown here, small
+    # beside those that drain it, and falling along a piece as its blood runs
+    assert_the_lean_says_which_way_the_blood_runs(
+        request, places.xy[places.what == FEEDING], places.xy[places.what == DRAINING]
+    )
 
     assert bed.record["rule"] == "radial capillaries" and bed.record["capillaries"] > 20
     assert len(bed.x) == bed.record["nodes"] and len(bed.a) == bed.record["pieces"]
@@ -518,3 +570,78 @@ def test_the_bed_of_the_nerve_fibre_layer_is_laid_on_a_grown_bed_and_the_drawn_v
     assert set(joins["role"][joins["pathway"] >= 0]) <= set(interchange.PATHWAY_ROLES)
     names = np.r_[bed.name, joins["name"].to_numpy()]
     assert names.dtype == np.uint64 and len(np.unique(names)) == len(names)
+
+
+@pytest.mark.parametrize("fixture", ("small_field", "small_field_under_the_other_rule"))
+def test_a_field_hands_the_bed_of_the_nerve_fibre_layer_what_its_rule_reads(
+    fixture: str, request: pytest.FixtureRequest
+) -> None:
+    """The request that ``capillaries`` makes for the generator of the bed of the nerve
+    fibre layer, held on a field of the session under either rule for what a network
+    draws, as the generator reads it.
+
+    Its nodes are the nodes of the superficial bed of the field, each with the lean
+    that growth gave it, and its pieces run as growth turned them: the lean is large
+    beside the places that feed that bed and small beside those that drain it, and
+    falls along a piece. Its feeding nodes are, for every arterial pathway of the
+    field, the first six rows of its twig that are nodes of the box, counted from the
+    terminal, each under the name of its pathway; its draining nodes lie on veins. And
+    its box is the one in which the beds were grown, which is wider than the built box
+    by the pad of the lattices.
+    """
+    build = request.getfixturevalue(fixture)
+    asked = build.nerve_fibre.request
+    grown, drawn, plan = build.beds[interchange.SUPERFICIAL], build.drawn, build.plan
+
+    # nodes and pieces are those of the grown bed, with its lean and in its direction
+    of_bed = ~grown.bed.of_place
+    assert np.array_equal(asked.nodes["node"], grown.node[of_bed])
+    assert np.array_equal(asked.nodes["lean"], grown.bed.lean[of_bed])
+    assert np.array_equal(asked.pieces["a"], grown.node[grown.bed.a])
+    assert np.array_equal(asked.pieces["b"], grown.node[grown.bed.b])
+    assert np.array_equal(asked.pieces["name"], grown.bed.name)
+    standing = grown.places
+    what = np.asarray(standing.what)
+    assert_the_lean_says_which_way_the_blood_runs(
+        asked, standing.xy[what == FEEDING], standing.xy[what == DRAINING]
+    )
+
+    # the feeding nodes: the first six rows of every arterial twig, from its terminal
+    of_row = np.full(len(plan.table), -1, dtype=np.int64)
+    rows = np.flatnonzero(drawn.row >= 0)
+    of_row[drawn.row[rows]] = rows
+    expected: list[tuple[int, int]] = []
+    longer_twigs = 0
+    for name, pathway in sorted(build.pathways.items(), key=lambda named: named[1].terminal):
+        if pathway.vessel != ARTERY:
+            continue
+        on_twig = [
+            int(of_row[row]) for row in plan.twig(pathway.terminal) if of_row[row] >= 0
+        ]
+        longer_twigs += len(on_twig) > 6
+        expected += [(node, int(name)) for node in on_twig[:6]]
+    fed = asked.feeding
+    assert longer_twigs > 10 and len(expected) > 200
+    assert list(zip(fed["node"].tolist(), fed["pathway"].tolist())) == expected
+    assert fed.groupby("pathway").size().max() == 6
+    assert (drawn.vtype[fed["node"].to_numpy()] == ARTERY).all()
+    assert np.array_equal(fed["x"], drawn.x[fed["node"].to_numpy()])
+
+    # the draining nodes: rows of venous twigs, each once
+    drained = asked.draining["node"].to_numpy()
+    assert len(drained) > 50 and len(np.unique(drained)) == len(drained)
+    assert (drawn.vtype[drained] == VEIN).all()
+    venous = {
+        int(of_row[row])
+        for pathway in build.pathways.values()
+        if pathway.vessel == VEIN
+        for row in plan.twig(pathway.terminal)
+    }
+    assert set(drained.tolist()) <= venous
+
+    # the box is that of the growth of the beds, beyond the built box on every side
+    assert asked.box == build.fields.padded_box
+    (x0, x1, y0, y1), (bx0, bx1, by0, by1) = asked.box, build.box
+    assert x0 < bx0 and bx1 < x1 and y0 < by0 and by1 < y1
+    assert asked.plan is plan and asked.layers is build.layers and asked.drawn is drawn
+    assert asked.params == build.params and asked.lumen == build.lumen

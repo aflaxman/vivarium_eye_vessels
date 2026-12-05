@@ -4854,6 +4854,7 @@ class Target:
 
 _CHAN_WINDOW = "in a window of 1 mm at 2 mm nasal of the fovea"
 _ROSE_O = "ROSE-O: Ma 2021, Hao 2022, doi:10.5281/zenodo.12775880"
+_TRACINGS = "Giarratano 2020, doi:10.1167/tvst.9.13.5"
 _CROSSINGS_MARKED = "17.2 with a standard deviation of 8.4, marked on 39 images"
 _RING = "the ring 0.5 to 1.4 mm about the fovea"
 _NO_TOLERANCE = "none is given"
@@ -5002,7 +5003,7 @@ TARGETS: dict[str, Target] = {
         "below 0.5 (0.30, and 0.39 to 0.46); about 0.4 in the bands (0.40 and 0.41 within "
         "60 um of the border)",
         _NO_TOLERANCE,
-        "hand tracings of capillaries, regions 1 to 30 of Giarratano's set: measured "
+        f"hand tracings of capillaries, regions 1 to 30 of {_TRACINGS}: measured "
         "twice, each time with another code, and not verified since",
         ("direction_to_the_radius",),
         MEASURED,

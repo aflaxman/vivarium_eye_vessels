@@ -38,9 +38,9 @@ PARAMS: dict[str, Any] = dict(
     # mm: what is saved beyond the field, on every side
     margin=0.4,
     # mm: what is built beyond the margin and not saved, so that what is saved does not
-    # depend on where the field ends: more than growth, a way and the removal of dead
-    # branches read of the tissue about a place
-    halo=1.0,
+    # depend on where the field ends: more than growth, a way, the removal of dead
+    # branches and the bed of the nerve fibre layer read of the tissue about a place
+    halo=1.5,
     # mm: field and margin keep this far inside the finely meshed part of the retina
     fine_inset=0.2,
     # mm: longest straight piece, in space, of a vessel that is not drawn
@@ -362,7 +362,8 @@ PARAMS: dict[str, Any] = dict(
     v1=1.42,
     v2=1.75,
     v3=2.9,
-    # the factor on its lumen that a capillary has by its own number is held within these
+    # the factor on its lumen that a capillary has by its own number is held within
+    # these: a grown one by the number of its strand, one that a rule lays by its own
     lumen_clip=(0.62, 1.45),
     # relative: standard deviation of the logarithm of the lumen between capillaries that
     # no bed grew: those of the terminal ring, between beds and of the nerve fibre layer

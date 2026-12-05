@@ -150,9 +150,18 @@ network says by which rule its drawn vessels were taken from the node table:
     the drawn vessels moved, and how far; None where nothing moves it.
 ``pathways``, ``collecting_venules``, ``crossings``
     Lists of dicts with the keys that ``DESCRIPTION_KEYS`` gives for each.
-``removed``, ``flow``, ``parameters``, ``provenance``
-    What the maker took out, the flow and how it was solved, the parameters, and how to
-    make the network again.
+``flow``
+    ``solved``, True or False, and ``note``, in which the maker says how the flow was
+    solved or that it was not. Where ``solved`` is True the entry also has the keys of
+    ``SOLVED_FLOW_KEYS``: ``blood_flow_mm3_s``, ``haematocrit``,
+    ``artery_pressure_mmhg``, ``vein_pressure_mmhg`` and ``cell_free_layer_um``, with
+    which it was solved; ``roots``, a list of dicts with the keys of ``ROOT_KEYS``
+    (``node``, ``vessel``, ``x``, ``y``, ``inflow_mm3_s``, which is None on a vein,
+    ``tree_mmhg`` and ``solved_mmhg``); ``roots_below``, ``veins_giving`` and
+    ``largest_imbalance``; and ``unsolved`` with the keys of ``UNSOLVED_KEYS``
+    (``parts``, ``pieces``, ``length_mm``).
+``removed``, ``parameters``, ``provenance``
+    What the maker took out, the parameters, and how to make the network again.
 
 **Files.** A table is written as a parquet file of its columns and nothing else. It has
 no index and no column of row numbers: the id of a node is the number of its row, and
@@ -284,10 +293,35 @@ DESCRIPTION_KEYS: dict[str, tuple[str, ...]] = {
     "collecting_venules": ("x", "y", "pathway"),
     "crossings": ("x", "y", "artery_on_top"),
     "removed": (),
-    "flow": (),
+    "flow": ("solved", "note"),
     "parameters": (),
     "provenance": (),
 }
+# What the entry ``flow`` of a description has beside ``solved`` and ``note`` where the
+# flow was solved, in the order in which a maker writes them; the keys of each of its
+# ``roots``; and those of ``unsolved``.
+SOLVED_FLOW_KEYS: tuple[str, ...] = (
+    "blood_flow_mm3_s",
+    "haematocrit",
+    "artery_pressure_mmhg",
+    "vein_pressure_mmhg",
+    "cell_free_layer_um",
+    "roots",
+    "roots_below",
+    "veins_giving",
+    "largest_imbalance",
+    "unsolved",
+)
+ROOT_KEYS: tuple[str, ...] = (
+    "node",
+    "vessel",
+    "x",
+    "y",
+    "inflow_mm3_s",
+    "tree_mmhg",
+    "solved_mmhg",
+)
+UNSOLVED_KEYS: tuple[str, ...] = ("parts", "pieces", "length_mm")
 _DICTS = ("field", "anat", "traits", "avascular_zone", "flow", "parameters", "provenance")
 _LISTS_OF_DICTS = ("pathways", "collecting_venules", "crossings")
 # The traits that the eye of every description has, under ``eye`` of its anatomy, as
@@ -539,6 +573,7 @@ def _check_description(meta: dict[str, Any]) -> None:
             _check_keys(entry, key, f"Entry {number} of {key!r} of the description")
     _check_field(meta["field"])
     _check_eye(meta["anat"]["eye"])
+    _check_flow(meta["flow"])
     if meta["roles"] != list(ROLES):
         raise ValueError(
             f"The roles of the description are {meta['roles']!r}; format version "
@@ -573,6 +608,53 @@ def _check_field(field: dict[str, Any]) -> None:
         value = field[name]
         if not _is_number(value) or value < least or (name == "side" and value == 0):
             raise ValueError(f"{name!r} of the field is {value!r}; it is {demand}.")
+
+
+def _check_flow(flow: dict[str, Any]) -> None:
+    """Refuse a flow that does not say whether it was solved, and one that was solved
+    and lacks what the format gives the description of a solve."""
+    name = "'flow' of the description"
+    if not isinstance(flow["solved"], bool):
+        raise ValueError(
+            f"'solved' of {name} is {flow['solved']!r}; it says with True or False whether "
+            "the flow of the network was solved."
+        )
+    if not isinstance(flow["note"], str):
+        raise ValueError(
+            f"'note' of {name} is {_kind(flow['note'])}; it is text, in which the maker "
+            "of a network says how its flow was solved, or that it was not."
+        )
+    if not flow["solved"]:
+        return
+    missing = [key for key in SOLVED_FLOW_KEYS if key not in flow]
+    if missing:
+        raise ValueError(
+            f"{name} says that the flow was solved and lacks {missing}; format version "
+            f"{FORMAT_VERSION} gives a solved flow {list(SOLVED_FLOW_KEYS)}."
+        )
+    roots, unsolved = flow["roots"], flow["unsolved"]
+    if not isinstance(roots, list):
+        raise ValueError(f"'roots' of {name} is {_kind(roots)}, not a list.")
+    for number, root in enumerate(roots):
+        lacks = (
+            [key for key in ROOT_KEYS if key not in root] if isinstance(root, dict) else None
+        )
+        if lacks is None or lacks:
+            what = f"lacks {lacks}" if lacks else f"is {_kind(root)}"
+            raise ValueError(
+                f"Root {number} of {name} {what}; a root is a dict with the keys "
+                f"{list(ROOT_KEYS)}."
+            )
+    lacks = (
+        [key for key in UNSOLVED_KEYS if key not in unsolved]
+        if isinstance(unsolved, dict)
+        else list(UNSOLVED_KEYS)
+    )
+    if lacks:
+        raise ValueError(
+            f"'unsolved' of {name} lacks {lacks}; it is a dict with the keys "
+            f"{list(UNSOLVED_KEYS)}."
+        )
 
 
 def _check_eye(eye: Any) -> None:

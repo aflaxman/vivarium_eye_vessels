@@ -1400,6 +1400,16 @@ def test_parameters_that_the_layer_model_does_not_have_are_refused() -> None:
         layers.parameters({"t_critical": (67.0, 9.0)})
     with pytest.raises(ValueError, match="Unknown parameters of the layer model.*faz_radius"):
         layers_of(SEED, {"faz_radius": 0.5})
+    # what is no dictionary is refused by its kind, as the parameters of the beds are
+    for no_dictionary in (3, "t_crit", [("t_crit", (67.0, 9.0))], 67.0):
+        with pytest.raises(ValueError, match="given as a dictionary of overrides of layers"):
+            layers.parameters(no_dictionary)  # type: ignore[arg-type]
+        with pytest.raises(ValueError, match="given as a dictionary of overrides of layers"):
+            layers_of(SEED, no_dictionary)
+    with pytest.raises(
+        ValueError, match="Unknown parameters of the layer model: .7, 'eight'."
+    ):
+        layers.parameters({7: 1.0, "eight": 2.0})  # type: ignore[dict-item]
     # the appendix of names is the dictionary itself
     assert set(layers.parameters()) == set(layers.LAYER_PARAMS)
     assert layers.parameters() == layers.parameters({}) == layers.parameters(None)

@@ -57,7 +57,7 @@ from __future__ import annotations
 
 import math
 import operator
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from numbers import Integral, Real
 from typing import Any
@@ -178,6 +178,11 @@ def rules(params: dict[str, Any], bed: int) -> dict[str, Any]:
         raise ValueError(
             "The beds that are grown are 1 (superficial), 2 (intermediate) and 3 (deep); "
             f"got {bed!r}."
+        )
+    if not isinstance(params, Mapping):
+        raise ValueError(
+            "The rules of a tip are taken out of a dictionary of parameters, which holds "
+            f"each under its name; got {type(params).__name__}."
         )
     missing = [name for name in GROW_NAMES if name not in params]
     if missing:
@@ -1704,11 +1709,16 @@ def regress(
     of the ``passes``: of every mesh that is smaller than ``tiny`` mm^2 a side may go.
     A strand may go when it borders such a mesh, is no bridge, holds no fixed piece and
     each of its two junctions is the end of three strands or more. At every junction
-    the longest of the strands that may go is its candidate, lengths rounded to 1e-9 mm,
-    and of several of one length the one with the least ``rank`` among its pieces (one
-    number per piece, in [0, 1)). A strand goes when it is the candidate at both of
-    its junctions, so that a junction loses one strand in a pass at most; blind ends go
-    again. The graph is a plane graph: its crossings have their nodes.
+    the candidate is the strand, of those that may go, with the least value of one
+    sum: minus its length in mm, rounded to 1e-9, plus 1e-6 times the least ``rank``
+    among its pieces (one number per piece, in [0, 1)). That is the longest strand,
+    and of several of one length the one with the least rank; but the two are weighed
+    in one sum and not one after the other, a rank of 1 like a length of 1e-6 mm, so
+    of two strands whose lengths differ by less than a nanometre the shorter is the
+    candidate where its rank is the smaller by more than their difference over 1e-6
+    mm. A strand goes when it is the candidate at both of its junctions, so that a
+    junction loses one strand in a pass at most; blind ends go again. The graph is a
+    plane graph: its crossings have their nodes.
     """
     x, y, a, b = _graph(x, y, a, b)
     nodes = len(x)
@@ -1784,8 +1794,6 @@ _SEED_MARGIN, _SEED_FROM_PLACE = 0.3, 0.016
 # Nodes whose coordinates agree when they are rounded to so many decimals of a mm are
 # one node.
 _SAME_NODE_DECIMALS = 7
-# What a vessel is wider by than the capillary lumen of the eye for its own number.
-_OWN_LUMEN = (0.62, 1.45)
 # A grown piece is an arteriole or a venule of its bed from this share of the lumen of
 # such a vessel on.
 _WIDE_FROM = 0.98
@@ -1942,12 +1950,15 @@ class _BedRules:
     ring_warp: float
     # the lumen of a short arteriole of a bed, in capillary lumens
     wide: float
+    # what the factor on its lumen that a vessel has by its own number is held within
+    own_lumen: tuple[float, float]
 
 
 def _bed_rules(rules: dict[str, Any], params: dict[str, Any]) -> _BedRules:
-    """The rules of one bed that ``grow_bed`` reads beside those of growth, with the
-    lumen of a short arteriole of a bed out of the parameters (``a1``), or an error
-    that names what it cannot use."""
+    """The rules of one bed that ``grow_bed`` reads beside those of growth, with two
+    entries out of the parameters that are no rules of a tip: the lumen of a short
+    arteriole of a bed (``a1``) and the two factors within which a vessel is held by
+    its own number (``lumen_clip``); or an error that names what it cannot use."""
 
     def number(name: str, above: float = -math.inf) -> float:
         return _rule_number(rules, name, above)
@@ -1962,6 +1973,25 @@ def _bed_rules(rules: dict[str, Any], params: dict[str, Any]) -> _BedRules:
     if not (a_number and 0.0 < wide < math.inf):
         raise ValueError(
             f"The parameter 'a1' of a bed is one finite number above 0, got {wide!r}."
+        )
+    if "lumen_clip" not in params:
+        raise ValueError(
+            "The parameters of a bed lack 'lumen_clip', the two factors within which the "
+            "lumen of a vessel is held by its own number."
+        )
+    held = params["lumen_clip"]
+    try:
+        numbers = all(
+            isinstance(value, Real) and not isinstance(value, (bool, np.bool_))
+            for value in held
+        )
+        narrowest, widest = (float(value) if numbers else math.nan for value in held)
+    except (TypeError, ValueError):
+        narrowest = widest = math.nan
+    if not 0.0 < narrowest <= widest < math.inf:
+        raise ValueError(
+            "The parameter 'lumen_clip' of a bed is two finite factors above 0 of which "
+            f"the second is not the smaller, got {held!r}."
         )
     return _BedRules(
         step=number("step", above=0.0),
@@ -1992,6 +2022,7 @@ def _bed_rules(rules: dict[str, Any], params: dict[str, Any]) -> _BedRules:
         ring_depth=number("ring_depth"),
         ring_warp=number("ring_warp"),
         wide=float(wide),
+        own_lumen=(narrowest, widest),
     )
 
 
@@ -2102,6 +2133,46 @@ def _standing_places(places: Places) -> _Standing:
         tips=tips,
         arms=arms,
     )
+
+
+def _of_places(function: Any, name: str, gives: int = 1) -> Any:
+    """What a bed is told of the tissue as a function of places that is held, the first
+    time it is called, to what such a function returns: for every place one number, or
+    one truth value, as an array of the shape of x; or, with ``gives`` 3, three such
+    arrays (a barrier, an axis). What is no function, or returns something else, is
+    refused with ``ValueError`` and the name under which it was given, where the rule
+    that reads it would otherwise fail in words of its own. None stays None."""
+    if function is None:
+        return None
+    one = "one number" if gives == 1 else f"{gives} numbers"
+    takes = (
+        f"What a bed is told of the tissue as `{name}` is a function of places, "
+        f"{name}(x, y), that returns {one} for every place"
+    )
+    if not callable(function):
+        raise ValueError(f"{takes}; got {function!r}.")
+    held = False
+
+    def of_places(x: np.ndarray, y: np.ndarray) -> Any:
+        nonlocal held
+        found = function(x, y)
+        if not held:
+            parts = (found,) if gives == 1 else found
+            fits = isinstance(parts, (tuple, list)) and len(parts) == gives
+            if not (fits and all(np.shape(part) == np.shape(x) for part in parts)):
+                shapes = (
+                    [np.shape(part) for part in parts]
+                    if isinstance(parts, (tuple, list))
+                    else type(found).__name__
+                )
+                raise ValueError(
+                    f"{takes}, {gives} array(s) of the shape of x; for places of the "
+                    f"shape {np.shape(x)} it returned {shapes}."
+                )
+            held = True
+        return found
+
+    return of_places
 
 
 def _drive(read: _BedRules, plateau: float, length: Field) -> Field:
@@ -2452,9 +2523,9 @@ def grow_bed(
     drawn under a key of its own that is made of it, so two beds of one eye share
     none. ``box`` is the box that is grown, x0, x1, y0, y1; nothing holds a tip inside
     it. ``params`` is a dictionary of parameters, of which the rules of a tip
-    (``GROW_NAMES``, for this bed) and ``a1`` are read. ``lumen`` is the capillary
-    lumen of the eye in mm and ``plateau`` the length of the bed where it is whole, in
-    mm per mm^2.
+    (``GROW_NAMES``, for this bed), ``a1`` and ``lumen_clip`` are read. ``lumen`` is
+    the capillary lumen of the eye in mm and ``plateau`` the length of the bed where
+    it is whole, in mm per mm^2.
 
     What the bed is told of the tissue, as functions of places: ``length(x, y)``, the
     mm of vessel per mm^2 that are asked for, and ``axis(x, y)``, the axis to which
@@ -2492,18 +2563,22 @@ def grow_bed(
     power ``gather_power``, from 1 to ``widest_venous`` or ``widest_arterial``; on both
     ways it takes the larger of the two. The name of a piece is a hash of the 1 um
     cell of its middle, and that of a strand the least name of its pieces. The lumen of
-    a piece is that of the eye times ``lumen_base``, times a number of its strand,
-    times a ripple along it, times what it gathers. A piece that is wider from the
-    feeding side by 0.98 of ``a1`` or more, and by no less than from the draining side,
-    is an arteriole of the bed; another that is wider by as much from the draining side
-    is a venule of the bed; the rest are its capillaries. A vessel that was laid
-    between places is what its place says, and the first steps of an arm of a pathway
-    are a vessel of that pathway, at least as wide as its arm.
+    a piece is that of the eye times ``lumen_base``, times a number of its strand
+    that is held within the two factors of ``lumen_clip``, times a ripple along it,
+    times what it gathers. A piece that is wider from the feeding side by 0.98 of
+    ``a1`` or more, and by no less than from the draining side, is an arteriole of the
+    bed; another that is wider by as much from the draining side is a venule of the
+    bed; the rest are its capillaries. A vessel that was laid between places is what
+    its place says, and the first steps of an arm of a pathway are a vessel of that
+    pathway, at least as wide as its arm.
 
     Raises ``ValueError`` for a bed that is none of the three, for parameters that
     lack a rule or hold one that cannot be followed, for a lumen or a plateau that is
-    no length above 0, for a box that is none, and for places that are not what
-    ``Places`` holds; ``TypeError`` for a key that is not one unsigned 64-bit number.
+    no length above 0, for a box that is none, for places that are not what
+    ``Places`` holds, and for what it is told of the tissue where that is no function
+    of places or does not return one array for the places that it is asked for, or
+    three (the barrier, the axis, the rim); ``TypeError`` for a key that is not one
+    unsigned 64-bit number.
     """
     of_bed = rules(params, bed)
     bed = int(bed)
@@ -2530,6 +2605,11 @@ def grow_bed(
     standing = _standing_places(places)
     count = len(standing.xy)
     bed_key = tissue.hash_u64(key, tissue.STREAMS["bed"], bed)
+    length, depth = _of_places(length, "length"), _of_places(depth, "depth")
+    barrier, axis = _of_places(barrier, "barrier", 3), _of_places(axis, "axis", 3)
+    can_dive, rim = _of_places(can_dive, "can_dive"), _of_places(rim, "rim", 3)
+    rise, stop = _of_places(rise, "rise"), _of_places(stop, "stop")
+    warp = _of_places(warp, "warp")
 
     fixed, tips, second = _before_the_first_round(
         bed_key,
@@ -2598,7 +2678,7 @@ def grow_bed(
     strand_name = np.full(strands, np.iinfo(np.uint64).max, np.uint64)
     np.minimum.at(strand_name, strand, name)
     of_strand = tissue.normal_of(tissue.rehash(strand_name)[strand])
-    own = np.clip(np.exp(read.lumen_sd * of_strand), *_OWN_LUMEN)
+    own = np.clip(np.exp(read.lumen_sd * of_strand), *read.own_lumen)
     ripple = tissue.noise(
         np.stack([middle_x, middle_y], axis=-1),
         tissue.waves(bed_key, tissue.STREAMS["ripple"], read.ripple_lengths, component=0),

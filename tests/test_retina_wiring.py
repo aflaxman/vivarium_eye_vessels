@@ -1204,6 +1204,9 @@ def test_a_row_that_a_rule_lays_off_its_segment_is_refused() -> None:
     for no_table in (None, {"x": [0.0]}, np.zeros((3, 11))):
         with pytest.raises(ValueError, match="returns the drawn table, a pandas DataFrame"):
             wiring.eye_plan(state, nodes, drawn_rule=lambda *given: no_table)
+    for no_rule in (3, "every_row", (wiring.every_row,)):
+        with pytest.raises(ValueError, match="A rule for what is drawn is a function of"):
+            wiring.eye_plan(state, nodes, drawn_rule=no_rule)  # type: ignore[arg-type]
 
 
 #######################

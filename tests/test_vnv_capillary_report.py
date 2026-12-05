@@ -5,8 +5,9 @@ maker beside them: the same field of the first eye, saved and read again. The nu
 of a bed are diagnostics, and no test here asks one of them to lie anywhere. What is
 asked is that the report measures what it says, under both rules for what a network
 draws of the node table and with the blood of every field, reads a row as its words
-say, keeps what it found and goes on where a run was cut. Its small parts (the reading of a row, the rows over eyes, the reach of two builds, a picture)
-are held to tables and vessels that are written out by hand, whose answer is known.
+say, keeps what it found and goes on where a run was cut. Its small parts (the reading
+of a row, the rows over eyes, the reach of two builds, a picture) are held to tables
+and vessels that are written out by hand, whose answer is known.
 
 Every test runs with numpy raising where it would otherwise warn, as it does in a
 simulation.
@@ -15,6 +16,7 @@ simulation.
 import dataclasses
 import json
 import math
+import os
 import re
 import shutil
 from pathlib import Path
@@ -28,7 +30,7 @@ from conftest import CAPILLARY_EYE_SEED, DEFAULT_EYE_SEED, Eye
 from PIL import Image
 from reference import convert, sources
 
-from vivarium_eye_vessels.retina import capillaries, interchange
+from vivarium_eye_vessels.retina import capillaries, interchange, network
 from vivarium_eye_vessels.retina.interchange import DEEP, NFL_BED, SUPERFICIAL
 from vivarium_eye_vessels.vnv import capillary_anatomy as ca
 from vivarium_eye_vessels.vnv import capillary_report as cr
@@ -191,7 +193,12 @@ def test_a_row_is_read_and_nothing_is_added_up(small_run: Run) -> None:
         "far_fields",
         "tables",
         "reach_halo",
+        "default_halo",
+        "wider_halo",
         "package_version",
+        "runs_as_installed",
+        "measured_by",
+        "built_by",
         "load_at_the_start",
         "load_at_the_end",
         "shows",
@@ -317,9 +324,26 @@ def test_the_reach_and_the_cost_of_every_build_are_kept(small_run: Run) -> None:
     assert list(cost.index[alone]) == [0]
     assert cost.loc[0, "peak_gb"] > 0 and cost.loc[0, "seconds_alone"] > 0
     summary = small_run.summary()
-    assert f"with a halo of {cr.REACH_HALO:g} mm" in summary
+    default = capillaries.PARAMS["halo"]
+    assert f"with a halo of {cr.REACH_HALO:g} mm, where a field has {default:g} mm" in summary
+    assert f"It is a reach from a halo of {cr.REACH_HALO:g} mm" in summary
+    assert "no difference between two builds with the default halo" in summary
     assert "In a process of its own" in summary
     assert "a field of 3 mm in at most 20 s and 1 GB" in summary
+    # the fields of the first eye were built a third time, with a wider halo, and held
+    # against their default build: under both rules nothing differs
+    record = small_run.record("report.json")
+    assert record["default_halo"] == default
+    assert record["wider_halo"] == pytest.approx(default + cr.WIDER_BY)
+    third = cost["wider.differ"].notna()
+    assert list(cost.loc[third, "eye"]) == [DEFAULT_EYE_SEED] * 2
+    assert set(cost.loc[third, "table"]) == {cr.EVERY_ROW, cr.STEMS}
+    assert (cost.loc[third, "wider.halo"] == record["wider_halo"]).all()
+    assert (cost.loc[third, "wider.differ"] == 0).all()
+    assert cost.loc[third, "wider.reach_mm"].isna().all()
+    assert (cost.loc[third, "seconds_with_more"] > 0).all()
+    assert f"a third time with a halo of {record['wider_halo']:g} mm" in summary
+    assert f"| {SMALL_NAME} | {cr.STEMS} | 0 | none |" in summary
 
 
 def test_the_pictures_are_the_lumens_of_the_first_eye(small_run: Run) -> None:
@@ -397,8 +421,119 @@ def test_a_run_goes_on_with_what_an_earlier_run_kept(small_run: Run, tmp_path: P
 
     with pytest.raises(Grown):
         cr.evaluate(directory, **{**asked, "reach_halo": None})
-    with pytest.raises(Grown):
+    # without going on with it, a directory that holds an earlier run is refused
+    # before an eye is asked for
+    with pytest.raises(ValueError, match="holds what an earlier run of the report left"):
         cr.evaluate(directory, **{**asked, "resume": False})
+
+
+def test_a_record_of_other_code_is_measured_again_and_the_run_says_so(
+    small_run: Run, tmp_path: Path
+) -> None:
+    """A record that an earlier run kept carries the SHA-256 of the source of the two
+    modules that measure and of the modules that build a field, beside the version of
+    the package. The version cannot tell two states of an installation in place apart,
+    so a record with another digest is not taken: the run says that other code made
+    it and asks for the eye again, while the records of this code are taken."""
+    directory = tmp_path / "report"
+    shutil.copytree(small_run.directory, directory)
+    records = sorted((directory / "networks").glob("eye_*.json"))
+    assert len(records) == 4
+    measured_by, built_by = cr.code_that_measures(), cr.code_that_builds()
+    assert len(measured_by) == len(built_by) == 64 and measured_by != built_by
+    for path in (*records, *(directory / "networks").glob("another_maker_*.json")):
+        made_with = json.loads(path.read_text(encoding="utf-8"))["made_with"]
+        assert made_with["measured_by"] == measured_by, path.name
+        assert made_with["package_version"] == network.package_version()
+        assert ("built_by" in made_with) == path.name.startswith("eye_")
+    assert small_run.record("report.json")["measured_by"] == measured_by
+    assert small_run.record("report.json")["built_by"] == built_by
+    assert f"measuring modules {measured_by[:12]}" in small_run.summary()
+
+    # the last record, of the second eye, as other measuring code would have left it
+    changed = json.loads(records[-1].read_text(encoding="utf-8"))
+    changed["made_with"]["measured_by"] = "0" * 64
+    records[-1].write_text(json.dumps(changed), encoding="utf-8")
+    said: list[str] = []
+
+    def grow(seed: int) -> Eye:
+        raise Grown(seed)
+
+    asked: dict[str, Any] = dict(
+        seeds=(DEFAULT_EYE_SEED, CAPILLARY_EYE_SEED),
+        fields=(cr.field_of(SMALL_FIELD),),
+        far_fields=(),
+        networks=small_run.another,
+        measured=small_run.measured,
+        pictures=1,
+        zone_eyes=3,
+        resume=True,
+        grow=grow,
+    )
+    with pytest.raises(Grown, match=str(CAPILLARY_EYE_SEED)):
+        cr.evaluate(directory, say=said.append, **asked)
+    assert sum("as an earlier run found it" in line for line in said) == 3
+    assert said[-1] == f"eye {CAPILLARY_EYE_SEED}: growing"
+    assert said[-2].startswith(f"eye {CAPILLARY_EYE_SEED}: {SMALL_NAME}, ")
+    assert said[-2].endswith(
+        ": an earlier run kept it with other code than this run has; it is built and "
+        "measured again"
+    )
+    # other settings are told from other code, and a record whose picture is gone
+    name = f"eye {DEFAULT_EYE_SEED} {SMALL_NAME} {cr.EVERY_ROW}"
+    kept = cr._record_file(directory, name)
+    assert kept is not None and kept in records
+    again = json.loads(kept.read_text(encoding="utf-8"))["made_with"]
+    record, why_not = cr._recorded(directory, name, again, True)
+    assert record is not None and why_not == ""
+    assert cr._recorded(directory, name, again, False) == (None, "")
+    assert cr._recorded(directory, name, {**again, "stems": 7}, True) == (
+        None,
+        "other settings than this run has",
+    )
+    assert cr._recorded(directory, name, {**again, "built_by": "1" * 64}, True) == (
+        None,
+        "other code than this run has",
+    )
+    for picture in (directory / "pictures").glob("*.png"):
+        picture.unlink()
+    assert cr._recorded(directory, name, again, True) == (
+        None,
+        "pictures that are no longer there",
+    )
+
+
+def test_the_summary_says_where_the_version_is_not_that_of_the_code_that_ran() -> None:
+    """The version that a summary prints is the one that the installation of the
+    package records. Where the package was installed in place or run from another copy
+    of its source, that is not known to be the version of the code that ran, and the
+    summary says so, as the README of a dataset does; where it was run without an
+    installation it names no version."""
+    digests = {"measured_by": "ab" * 32, "built_by": "cd" * 32}
+    installed = cr._made_with(
+        {"package_version": "1.2.3", "runs_as_installed": True, **digests}
+    )
+    assert installed.startswith("- package: version 1.2.3 (SHA-256 of the source: ")
+    assert "measuring modules abababababab; modules of the eye and its beds cdcdcdcdcdcd" in (
+        installed
+    )
+    in_place = cr._made_with({"package_version": "1.2.3", "runs_as_installed": False})
+    assert in_place == (
+        "- package: its installation records version 1.2.3, but the package was installed "
+        "in place or run from another copy of its source, so the code that ran may be "
+        "newer than that version"
+    )
+    without = cr._made_with({"package_version": network.NO_VERSION})
+    assert "without an installation, and so without a version" in without
+    # a run says of itself which of the three it is
+    settings = cr.evaluate(seeds=(), zone_eyes=0).settings
+    assert settings["runs_as_installed"] is network.runs_as_installed()
+    assert settings["package_version"] == network.package_version()
+    line = cr._made_with(settings)
+    assert line in cr.summary_markdown(cr.Evaluation(settings=settings))
+    assert ("may be newer than that version" in line) == (
+        settings["package_version"] != network.NO_VERSION and not network.runs_as_installed()
+    )
 
 
 # ----------------------------------------------------------------------------
@@ -429,7 +564,7 @@ def test_every_target_has_its_rows_and_every_tolerance_stands_in_its_target() ->
     assert shown | {"D1"} == set(ca.TARGETS)
     for names in (cr.SECOND_MEASUREMENT, cr.READ_OTHERWISE, cr.SECOND_READING, cr.SET_ON):
         assert set(names) <= set(ca.TARGETS)
-    assert set(cr.NOT_CARRIED) == {"L2", "H1"}
+    assert set(cr.NOT_CARRIED) == {"L2", "H1", "D3", "D7"}
     # a row is read as its number was measured: the largest part of a bed is joined
     # through the field alone, and the reading through the whole network stands beside
     of_key = {row.key: row for row in cr.ROWS}
@@ -621,6 +756,53 @@ def test_the_reach_is_the_farthest_piece_that_two_builds_do_not_share() -> None:
         cr.reach(by_hand(shared, side=1.2), default, 0.6)
 
 
+def test_a_reach_that_comes_near_the_halo_of_a_field_is_a_reason_to_raise_it() -> None:
+    """The summary gives the largest reach with its field, and how much more the halo
+    is with which a field is built by default. Where the reach comes within 0.1 mm of
+    that halo, or passes it, the summary says that this is a reason to raise the halo,
+    and where it leaves more room it does not. Held on a table of two builds that is
+    written by hand, with the reach of 1.083 mm that the fields of eight eyes gave:
+    against a halo of 1.5 mm and of 1.19 mm nothing is said, against one of 1.18 mm
+    and of 1.0 mm it is; and where no field differs, every reach is under the halo of
+    the second builds."""
+    field = "4 mm at (0.5, 0)"
+    cost = pd.DataFrame(
+        {
+            "eye": [2001, 2005],
+            "field": [field] * 2,
+            "table": [cr.STEMS] * 2,
+            "beds.without": [12, 0],
+            "nerve_fibre_bed.without": [3, 4],
+            "drawn.without": [0, 0],
+            "reach_mm": [1.083, 0.949],
+            "beds.reach_mm": [0.823, math.nan],
+            "nerve_fibre_bed.reach_mm": [1.083, 0.949],
+            "drawn.reach_mm": [math.nan, math.nan],
+            "seconds": [14.0, 15.0],
+            "pieces": [250_000, 260_000],
+        }
+    )
+    assert cr.ROOM_TO_SPARE == 0.1
+    to_raise = "is a reason to raise that halo"
+    for default, said in ((1.5, False), (1.19, False), (1.18, True), (1.0, True)):
+        settings = {"reach_halo": cr.REACH_HALO, "default_halo": default}
+        told = "\n".join(cr._reach_and_cost_lines(cost, settings))
+        assert f"The largest reach is 1.08 mm ({field}, {cr.STEMS}, eye 2001)." in told
+        more = f"{default - 1.083:.3g}"
+        assert f"The default halo of {default:g} mm is {more} mm more than that." in told
+        assert (to_raise in told) == said, default
+        assert (
+            f"| {field} | {cr.STEMS} | 2 | 2 | 1.08 | 0.823 | 1.08 | under 0.6 | 15 |" in told
+        )
+
+    nothing = cost.assign(
+        **{name: math.nan for name in cost.columns if name.endswith("reach_mm")}
+    )
+    told = "\n".join(cr._reach_and_cost_lines(nothing, {"reach_halo": cr.REACH_HALO}))
+    assert "No field differs: every reach is under 0.6 mm." in told
+    assert to_raise not in told and "The largest reach" not in told
+
+
 def test_a_picture_is_the_lumens_of_the_chosen_bed_labels() -> None:
     """A field of 1 mm at 10 um per pixel, with a superficial vessel of 30 um that runs
     along y = 0.205 mm and a deep one that runs along x = -0.205 mm: each stands in the
@@ -681,9 +863,18 @@ def test_the_report_of_a_measurement_is_read_by_target(tmp_path: Path) -> None:
         cr.second_measurement(tmp_path / "nothing.json")
 
 
-def test_what_the_command_cannot_run_is_a_usage_error(tmp_path: Path) -> None:
-    """Seeds and fields that are none, a directory without a network and a file that
-    is no report are refused before an eye is grown, each with what is wrong."""
+def test_what_the_command_cannot_run_is_a_usage_error(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Seeds and fields that are none, a field that does not lie on the fine mesh on
+    which the beds are grown, a directory without a network, a file that is no report,
+    an output directory that cannot take files and one that holds an earlier run are
+    refused before an eye is grown, each with what is wrong."""
+
+    def no_eye(seed: int) -> Eye:
+        pytest.fail(f"the eye of seed {seed} is grown")
+
+    monkeypatch.setattr(cr, "grown", no_eye)
     empty = tmp_path / "empty"
     empty.mkdir()
     no_report = tmp_path / "no_report.json"
@@ -696,6 +887,9 @@ def test_what_the_command_cannot_run_is_a_usage_error(tmp_path: Path) -> None:
         ("--field", "0,0,wide"): "A field is X,Y,SIDE",
         ("--field", "0,0,-1"): "a side above 0",
         ("--field=nan,0,1"): "two finite numbers",
+        ("--field", "0,0,40"): "A field of 40.0 mm at (0.0, 0.0) with its margin",
+        ("--field", "2.4,0,12"): "does not lie on the finely meshed part of the retina",
+        ("--field", "0,0,1", "--field", "9,0,3"): "A field of 3.0 mm at (9.0, 0.0)",
         ("--networks", str(empty)): "holds no network of the exchange format",
         ("--measured", str(no_report)): "is not the report of a measurement",
         ("--pictures", "-1"): "-1",
@@ -707,6 +901,45 @@ def test_what_the_command_cannot_run_is_a_usage_error(tmp_path: Path) -> None:
         assert message in result.output and "Usage:" in result.output, arguments
     assert not (tmp_path / "out").exists()
 
+    # an output directory that cannot take files: a file, and a directory below one
+    a_file = tmp_path / "a_file"
+    a_file.write_text("no directory", encoding="utf-8")
+    for no_directory in (a_file, a_file / "below"):
+        result = CliRunner().invoke(cr.main, ["--output-dir", str(no_directory)])
+        assert result.exit_code == 2, result.output
+        assert f"The output directory {no_directory} cannot be made or written" in (
+            result.output
+        )
+    assert a_file.read_text(encoding="utf-8") == "no directory"
+    with pytest.raises(ValueError, match="cannot be made or written to"):
+        cr.evaluate(a_file / "below", seeds=())
+    if os.name == "posix" and os.geteuid() != 0:
+        locked = tmp_path / "locked"
+        locked.mkdir(mode=0o500)
+        result = CliRunner().invoke(cr.main, ["--output-dir", str(locked)])
+        assert result.exit_code == 2 and "cannot be made or written to" in result.output
+
+    # a directory that holds what an earlier run left, unless the run goes on with it
+    for left in ("summary.md", "networks", "pictures", "report.json"):
+        earlier = tmp_path / f"earlier_{left}"
+        earlier.mkdir()
+        (earlier / left).mkdir() if "." not in left else (earlier / left).write_text("")
+        result = CliRunner().invoke(cr.main, ["--output-dir", str(earlier)])
+        assert result.exit_code == 2, result.output
+        assert f"holds what an earlier run of the report left ({left})" in result.output
+        assert "--resume" in result.output
+        assert cr.prepared_directory(earlier, resume=True) == earlier
+    # a directory that holds other files is taken, and so is a new one below new ones
+    other = tmp_path / "other"
+    other.mkdir()
+    (other / "notes.txt").write_text("mine", encoding="utf-8")
+    assert cr.prepared_directory(other) == other
+    new = tmp_path / "new" / "below"
+    assert cr.prepared_directory(new) == new and new.is_dir() and not any(new.iterdir())
+    assert cr.DEFAULT_DIRECTORY == "vnv_capillary_report"
+    (default,) = (option for option in cr.main.params if option.name == "output_dir")
+    assert default.default == cr.DEFAULT_DIRECTORY
+
     with pytest.raises(ValueError, match="holds no network of the exchange format"):
         cr.network_names(empty)
     for rules in ((), ("every twig",), (cr.EVERY_ROW, "every twig")):
@@ -715,6 +948,76 @@ def test_what_the_command_cannot_run_is_a_usage_error(tmp_path: Path) -> None:
     nothing = cr.evaluate(seeds=(), zone_eyes=0)
     assert nothing.values.empty and not nothing.summaries and not nothing.pictures
     assert "## 2. The eyes of the package" in cr.summary_markdown(nothing)
+
+
+def test_the_functions_of_the_report_refuse_in_words_what_they_cannot_use(
+    tmp_path: Path,
+) -> None:
+    """What is no eye, no network, no table of values, no run, no field and no seed is
+    refused with a ``ValueError`` that says what was asked for, where Python would
+    otherwise say that a tuple has no attribute or divide by zero; and a picture is
+    drawn of bed labels that the format has, at a pixel size above 0."""
+    net = by_hand([((-0.3, 0.0), (0.3, 0.0), CAPILLARY, SUPERFICIAL, 0.003)])
+    parts = (pd.DataFrame(), pd.DataFrame(), dict(net.meta), {})
+    not_an_eye: list[Any] = [None, ({"seed": 1},), ("state", "table"), ({}, None)]
+    for no_eye in not_an_eye:
+        with pytest.raises(ValueError, match="An eye of the report is its growth state"):
+            cr.build(no_eye, (0.0, 0.0), 1.0)
+        with pytest.raises(ValueError, match="An eye of the report is its growth state"):
+            cr.cost_in_a_process(no_eye, (0.0, 0.0), 1.0)
+    for no_network in (parts, None, "a network"):
+        with pytest.raises(ValueError, match="measures a network of the exchange format"):
+            cr.measure(no_network)  # type: ignore[arg-type]
+        with pytest.raises(ValueError, match="A picture is drawn of a network"):
+            cr.picture(no_network, [SUPERFICIAL])  # type: ignore[arg-type]
+        with pytest.raises(ValueError, match="The reach is taken on two networks"):
+            cr.reach(net, no_network, 0.6)  # type: ignore[arg-type]
+    with pytest.raises(ValueError, match="node table of the eye of a network is a DataFrame"):
+        cr.measure(net, "the table")  # type: ignore[arg-type]
+    for no_halo in ("x", -0.1, math.inf, None, True):
+        with pytest.raises(ValueError, match="a distance from 0 mm up"):
+            cr.reach(net, net, no_halo)  # type: ignore[arg-type]
+    no_labels: list[Any] = [[9], [-1], [SUPERFICIAL, 5], [], 1, ["deep"], [1.5]]
+    for no_label in no_labels:
+        with pytest.raises(ValueError, match="bed labels of a picture are some of"):
+            cr.picture(net, no_label)
+    for no_size in (0, 0.0, -3.0, math.nan, math.inf, "3", None, True):
+        with pytest.raises(ValueError, match="A pixel of a picture has a size above 0 um"):
+            cr.picture(net, [SUPERFICIAL], um_per_pixel=no_size)  # type: ignore[arg-type]
+    assert cr.picture(net, (NFL_BED, SUPERFICIAL, 4), um_per_pixel=10).shape == (100, 100)
+
+    for no_table in (None, {"A1.bed1": [1.0]}, [1.0]):
+        with pytest.raises(ValueError, match="taken of a table of values, a DataFrame"):
+            cr.summarise(no_table)  # type: ignore[arg-type]
+    assert len(cr.summarise(pd.DataFrame())) == len(cr.ROWS)
+    for no_run in (None, {}, "summary"):
+        with pytest.raises(ValueError, match="written of what a run found"):
+            cr.write_report(no_run, tmp_path / "not_written")  # type: ignore[arg-type]
+        with pytest.raises(ValueError, match="written of what a run found"):
+            cr.summary_markdown(no_run)  # type: ignore[arg-type]
+    assert not (tmp_path / "not_written").exists()
+
+    no_fields: list[Any] = [[(0, 0, 1)], ["0,0,1"], [cr.FOVEA, None], cr.FOVEA.name]
+    for no_field in no_fields:
+        with pytest.raises(ValueError, match="The fields of a run are given as"):
+            cr.evaluate(seeds=(), fields=no_field, zone_eyes=0)
+        with pytest.raises(ValueError, match="away from the fovea are given as"):
+            cr.evaluate(seeds=(), far_fields=no_field, zone_eyes=0)
+    # one field alone is a field
+    assert cr.evaluate(seeds=(), fields=cr.FOVEA, zone_eyes=0).settings["fields"] == [
+        cr.FOVEA.name
+    ]
+    for no_seeds in ("11", b"11", 11, [1.5], ["11"], None):
+        with pytest.raises(ValueError, match="given by their seeds, whole numbers"):
+            cr.evaluate(seeds=no_seeds, zone_eyes=0)  # type: ignore[arg-type]
+    assert cr.evaluate(seeds=np.array([], dtype=int), zone_eyes=0).settings["seeds"] == []
+    # a field off the fine mesh is refused where the run grows its eyes itself
+    far_out = cr.field_of("0,0,40")
+    with pytest.raises(ValueError, match="does not lie on the finely meshed part"):
+        cr.evaluate(seeds=(), fields=(far_out,), zone_eyes=0)
+    with pytest.raises(ValueError, match="does not lie on the finely meshed part"):
+        cr.on_the_fine_mesh([cr.FOVEA, far_out])
+    cr.on_the_fine_mesh([*cr.FIELDS, *cr.FAR_FIELDS, cr.field_of("0,0,12")])
 
 
 def test_a_field_is_a_square_at_a_point_or_on_the_nerve_head() -> None:

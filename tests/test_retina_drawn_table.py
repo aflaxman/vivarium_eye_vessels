@@ -1588,27 +1588,21 @@ def fields_with_stems(
 
 @pytest.mark.parametrize("one, other", PAIRS_OF_THE_DESIGN)
 def test_two_fields_of_an_eye_hold_the_same_pieces_with_stems(
-    one: str,
-    other: str,
-    fields_with_stems: dict[str, Network],
-    record_property: Callable[[str, Any], None],
+    one: str, other: str, fields_with_stems: dict[str, Network]
 ) -> None:
     """With stems as with every row drawn, every piece of a field whose middle lies in
     what another field saves is a piece of that field, to the last bit and with the
     same labels, the kept segments and the stems among them; a strand that both hold
     whole has one number, the layer grids agree and the terminal ring is one polygon.
-    Held on the four fields of the design, pair by pair. Of the bed of the nerve fibre
-    layer, whose rule has no room to spare in the default halo, nothing may differ in
-    a field proper."""
+    Held on the four fields of the design, pair by pair, in every bed and in the
+    margins as in the fields proper: the bed of the nerve fibre layer, whose rule reads
+    farthest, among them."""
     first, second = fields_with_stems[one], fields_with_stems[other]
     for network in (first, second):
         assert network[2]["drawn"]["rule"] == "stems"
         assert network[2]["parameters"]["fields"]["stems"] == 1
         assert (network[1]["role"] == STEM).sum() > 1500
-    of_nerve_fibre = held_together(first, second, record_property)
-    margin = first[2]["field"]["margin"]
-    in_a_field = of_nerve_fibre[of_nerve_fibre["inside"] >= margin]
-    assert not len(in_a_field), f"{len(in_a_field)} pieces of the nerve fibre bed differ"
+    held_together(first, second)
 
 
 def test_a_field_with_stems_is_the_same_bytes_from_every_process(

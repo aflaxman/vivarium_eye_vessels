@@ -116,7 +116,7 @@ writes ``vessel_volume_seed<seed>.npz``, the lumen of arteries and veins as a vo
 ``capillaries_seed<seed>_field0_nodes.parquet``, ``_segments.parquet``, ``_layers.npz`` and
 ``.json`` (`Depth and capillary beds`_). The list takes three numbers per field, x and y of its
 centre and its side in mm, and the fields are counted from 0. For the default eye that field
-has 141,131 nodes and 148,525 pieces of vessel in 9.0 MB, and the run takes about 9 seconds
+has 141,131 nodes and 148,525 pieces of vessel in 9.0 MB, and the run takes about 14 seconds
 longer with it. The fields are written when the simulation ends, of a finished eye only and
 without their blood flow; the two files of the eye are the same bytes with and without them.
 
@@ -232,7 +232,7 @@ into straight pieces.
    nodes["depth"].max()                            # 0.170 mm below the inner limiting membrane
 
 ``capillaries.network(state, table, centre, side)`` builds the field of ``side`` mm about
-``centre`` (mm; the fovea is the origin) in about 10 seconds, and ``interchange.save`` writes it
+``centre`` (mm; the fovea is the origin) in 10 to 15 seconds, and ``interchange.save`` writes it
 as four files whose names begin alike: the nodes (``x``, ``y`` and ``depth`` in mm, and a
 ``pressure``), the segments (one row per straight piece: its two nodes, the ``radius`` of its
 lumen, its ``kind``: 1 artery, 2 vein, 3 capillary; its ``bed``: 0 to 3, or 4 between beds; its
@@ -247,13 +247,16 @@ What a field is, and what it is not:
   bed meets the arterioles and venules and from seeds that are fixed in the tissue. Nothing is
   drawn from a random generator: every choice is a hash of the eye and of a place in its
   tissue, so the eye of a seed stays the eye it was, and the same place of an eye holds the
-  same capillaries in every field that holds it, as far as that was measured (one bed reached
-  farther than the tissue that is built about a field, in one field of sixteen).
+  same capillaries in every field that holds it, as far as that was measured: a field is
+  built with 1.5 mm of tissue about what it saves, and in the fields of eight eyes no rule
+  read as far as that.
 - **The pattern was built and measured outside the package**, with a generator that the tests
   call the prototype, and was carried in rule for rule: given that generator's random numbers,
   the package builds its networks of three eyes piece for piece. The bed of a seed is the same
-  on one machine and numerical library, in every field and every process, and can differ
-  between machines in a few nodes of ten thousand.
+  on one machine and numerical library, in every field and every process. Another machine
+  that is handed the node table of the eye can build beds that differ in a few nodes of ten
+  thousand; one that grows the eye itself can grow a node table with a node more or fewer,
+  and then the beds differ in a few nodes of a thousand.
 - **What a field draws of the node table** has two rules. By default a field keeps the vessels
   that a fundus photograph shows and lets the thinner ones end in short stems that hand their
   blood to the beds (``retinal_vasculature.capillaries.stems: 1``); with ``stems: 0`` it draws
@@ -267,7 +270,7 @@ What a field is, and what it is not:
   first rule, long parallel capillaries); a flow that is even; capillaries in the masks of
   ``vessel_dataset`` and a command that writes a dataset of networks; and any image of an
   instrument. A field lies on the finely meshed part of the retina, and the largest that was
-  built so far has 6 mm (438,854 nodes).
+  built so far has 12 mm, at the fovea (1,255,670 nodes, in a minute and 1.5 GB).
 
 The modules, all in ``vivarium_eye_vessels.retina``: ``tissue`` (random numbers that are fixed
 in the tissue of an eye), ``layers`` (the layers of the retina of one eye, the avascular zone
@@ -331,10 +334,12 @@ blood, under both rules for what a field draws of the node table, and measures e
 with ``vnv.capillary_anatomy``: 72 quantities, each with the value that it has in real eyes
 or that any network must have. It writes ``summary.md``, tables of every row and of every
 number, and pictures of two beds, which are geometry (the lumens of a bed, drawn by the rule
-of the masks of a dataset) and no images of a device. Eight eyes take 45 minutes;
+of the masks of a dataset) and no images of a device. Eight eyes take 75 minutes;
 ``vnv_capillary_report --seeds 11,12 --field 0,0,1.2 --no-far-fields`` measures one small
-field of two eyes in about two minutes. A row is read by itself: the report adds nothing up and
-does not count how many rows are met. Its directory is data and stays out of the repository.
+field of two eyes in three to four minutes. A row is read by itself: the report adds nothing
+up and does not count how many rows are met. Its directory is data and stays out of the
+repository, and the command does not write into a directory that holds an earlier report
+unless ``--resume`` tells it to go on with that one.
 
 How realistic is it?
 --------------------
@@ -455,18 +460,19 @@ Development
 
 ::
 
-  (vivarium_eye_vessels) :~$ pytest                # all tests, about half an hour
+  (vivarium_eye_vessels) :~$ pytest                # all tests, about 35 minutes on a busy machine
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
-The tests need no display and no downloaded data: with nothing in the cache, 81 of the
-2525 tests are skipped and the others pass, in 21 minutes. The 17 tests that need the HRF
-data are skipped until it is in the cache: 14 need the expert masks and labels, which any
-command that shows real masks fetches, and 3 compare the analytic field of view with the
-dataset's own masks of the field, which no command fetches
-(``vivarium_eye_vessels.vnv.reference_data.fetch_hrf_fov_masks()`` does). Sixty-four more
-tests read data that is not distributed and are skipped without it: 61 hold the capillary beds
-to the generator with which their pattern was built and measured (its modules, three of its
-eyes and its networks, 370 MB), and 3 hold the measurements on a network to networks that
-earlier generators of capillary beds made. The Python lines of this page are run by a test as
-they are written.
+The tests need no display and no downloaded data: with nothing in the cache, 124 of the
+2634 tests are skipped and the others pass, in about 35 minutes on four cores that other
+jobs share (48 minutes with the data of every test). The 17 tests that need the HRF data
+are skipped until it is in the cache: 14 need the expert masks and labels, which any command
+that shows real masks fetches, and 3 compare the analytic field of view with the dataset's
+own masks of the field, which no command fetches
+(``vivarium_eye_vessels.vnv.reference_data.fetch_hrf_fov_masks()`` does). One hundred and
+seven more tests read data that is not distributed and are skipped without it: 104 hold the
+capillary beds to the generator with which their pattern was built and measured (its
+modules, three of its eyes and its networks, 370 MB), and 3 hold the measurements on a
+network to networks that earlier generators of capillary beds made. The Python lines of this
+page are run by a test as they are written.

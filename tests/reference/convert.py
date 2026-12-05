@@ -19,10 +19,13 @@ whatever reads networks from a directory, the report of the capillary beds among
     python -m reference.convert DIRECTORY [SEED ...]
 
 run from ``tests``. Each network is given the layer grid that the layer model of the
-package makes with the prototype's traits, its blood as the package solves it, and
-strands as the format defines them: the prototype's ``link``, which :func:`as_format`
-carries, names a strand of growth, several of which can make one vessel between two
-junctions.
+package makes with the prototype's traits and its blood as the package solves it.
+
+The strands of a converted network are those of the format (:func:`finished_strands`):
+the vessels between two junctions of the finished network. The prototype's ``link`` is
+not carried under that name, because it names a strand of growth, several of which can
+make one vessel between two junctions and one of which can run through a junction;
+``attrs["row"]`` of the segments leads to it in the prototype's file.
 """
 
 from __future__ import annotations
@@ -139,18 +142,23 @@ def as_format(
     grid.
 
     The roles are those of the format (``ROLE_OF``); ``tree_segment`` and ``tree_node``
-    are found in the node table; the prototype's ``link`` is ``strand`` and its ``unit``
-    is ``pathway``; nodes and segments stand in the order of the format, a drawn piece
-    runs from the side of the parent and every other piece has a < b. ``attrs["row"]``
-    of either table gives, for every row, its row in the prototype's file, and
-    ``attrs["turned"]`` of the segments the pieces whose two ends were exchanged, whose
-    flow therefore has the other sign.
+    are found in the node table; the prototype's ``unit`` is ``pathway``, and ``strand``
+    is the vessel between two junctions of the network as it stands
+    (:func:`finished_strands`), not the prototype's ``link``; nodes and segments stand
+    in the order of the format, a drawn piece runs from the side of the parent and every
+    other piece has a < b. ``attrs["row"]`` of either table gives, for every row, its row
+    in the prototype's file, and ``attrs["turned"]`` of the segments the pieces whose two
+    ends were exchanged, whose flow therefore has the other sign.
 
     The description has the keys of the format. What the prototype's description does
     not state is None or empty, and ``converted`` in it says which entries these are and
-    which stand in for something else. Raises ``ValueError`` when the package's format
-    has other roles than ``FORMAT_ROLES``, when a drawn piece lies on no segment of the
-    node table or on several, and when a piece of a role without pathways has a unit.
+    which stand in for something else. Of a flow the prototype's description says only
+    whether it was solved: a network that was saved with its flow is converted with
+    that word and without what the format asks of a solved flow, and
+    ``interchange.validate`` refuses it by the keys that it lacks. Raises ``ValueError``
+    when the package's format has other roles than ``FORMAT_ROLES``, when a drawn piece
+    lies on no segment of the node table or on several, and when a piece of a role
+    without pathways has a unit.
     """
     if tuple(interchange.ROLES) != FORMAT_ROLES:
         raise ValueError(
@@ -183,8 +191,6 @@ def as_format(
             f"and the unit {unit[stray[0]]}; the format gives a piece of that role no "
             f"pathway ({len(stray)} such pieces)."
         )
-    strand = pieces["link"].to_numpy(np.int64).copy()
-    strand[drawn] = -1
 
     # the order of the format: nodes by their places rounded to 1 nm, then as they are
     rounded = np.rint(interchange.NM_PER_MM * np.column_stack([x, y, depth]))
@@ -220,12 +226,13 @@ def as_format(
             "role": role,
             "flow": flow,
             "speed": pieces["speed"].to_numpy(dtype=float),
-            "strand": strand,
+            "strand": -1,
             "pathway": unit,
             "tree_segment": tree_segment,
         }
     )
     out_segments = out_segments.iloc[in_order].reset_index(drop=True)
+    out_segments["strand"] = finished_strands(out_nodes, out_segments)
     out_nodes = out_nodes.astype(interchange.NODE_COLUMNS)
     out_segments = out_segments.astype(interchange.SEGMENT_COLUMNS)
     out_nodes.attrs["row"] = order
@@ -543,10 +550,8 @@ def as_networks(
     eye that the package grows of that seed. The layer grid of a network is that of
     the layer model of the package with the prototype's traits. Each network is
     solved as a field of the package is, with the pinned parameters and the blood flow
-    that the prototype gave its eye. The strands are those of the finished network
-    (:func:`finished_strands`), so that what is measured per vessel between two
-    junctions is measured on such vessels. A file of the reference that is absent
-    raises ``reference.sources.Missing``.
+    that the prototype gave its eye. A file of the reference that is absent raises
+    ``reference.sources.Missing``.
     """
     from reference import sources  # which imports this module
 
@@ -585,9 +590,7 @@ def as_networks(
             )
             speed = np.abs(blood.flow) / (np.pi * segments["radius"].to_numpy() ** 2)
             nodes = nodes.assign(pressure=blood.pressure)
-            segments = segments.assign(
-                flow=blood.flow, speed=speed, strand=finished_strands(nodes, segments)
-            )
+            segments = segments.assign(flow=blood.flow, speed=speed)
             meta = {**meta, "flow": blood.record}
             prefix = out / f"eye{seed}_{field}"
             interchange.save(

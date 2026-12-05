@@ -13,8 +13,12 @@
      nodes and straight pieces with lumens, kinds, bed labels and
      roles. ``retina.interchange.save`` writes it as four files. A
      field of 3 mm at the fovea of the default eye has 141,131 nodes
-     and 148,525 pieces, 133,139 of them capillaries, takes about 10
-     seconds and fills 9.0 MB; one of 6 mm has 438,854 nodes
+     and 148,525 pieces, 133,139 of them capillaries, takes 10 to 15
+     seconds and fills 9.0 MB; one of 6 mm has 438,854 nodes and one
+     of 12 mm 1,255,670 (58 s and 1.5 GB in a process of its own).
+     A field is built on a finished eye only: one whose development is
+     not complete, or was ended by the step limit of the engine, is
+     refused, and ``capillaries.unfinished(state)`` says why
    - **What is not there.** A bed of the nerve fibre layer in sheets:
      the bed that is built is a first rule behind an interface, long
      parallel capillaries. A flow that is even: the solve forces the
@@ -51,8 +55,10 @@
      for a field beside the fovea, and parameters of the right form
      with which a rule of the beds says nothing, are found where the
      field is built and refused there, when the eye has been written.
-     With one field of 3 mm the run of the default eye takes 25 s
-     where it took 16. Where fields are listed a seed can have 215
+     With one field of 3 mm the run of the default eye takes 35 s
+     where it takes 21 without, and holds 0.65 GB at its peak where it
+     holds 0.41; with one field of 12 mm it takes 83 s and 1.6 GB.
+     Where fields are listed a seed can have 215
      digits, and 214 with eleven to a hundred fields, where it can
      have 228 without them and 219 with snapshots: the files of a
      field have the longest names
@@ -63,10 +69,25 @@
      nodes) at every stage of the build and piece for piece, bit for
      bit where numpy computes as it did when they were made. The bed
      of a seed is the same on one machine and numerical library, in
-     every field and every process, and can differ between machines in
-     a few nodes of ten thousand: with numpy's AVX-512 code switched
-     off a field of 140,000 nodes has 2 to 4 nodes more or fewer and
-     22 to 85 without a partner
+     every field and every process. Another numerical environment
+     that is handed the node table of the eye builds beds that differ
+     in a few nodes of ten thousand: with numpy's AVX-512 code
+     switched off a field of 140,000 nodes has 2 to 4 nodes more or
+     fewer and 22 to 85 without a partner. One that grows the eye
+     itself can grow a node table with a node more or fewer, and then
+     a few nodes of a thousand have no partner (146 of 46,400 in one
+     field that was measured). Beside the three eyes, the growth of a
+     bed and a whole bed are run side by side with the generator's own
+     functions on made-up tissue, 43 cases, bit for bit
+   - **What is built about a field.** A field is built on its square,
+     a margin of 0.4 mm that is saved with it and a halo of 1.5 mm
+     beyond the margin that is built and not saved, so that the same
+     place of an eye holds the same vessels in every field that saves
+     it. That the halo is wide enough is measured and not proven:
+     built with a halo of 0.6 mm, the fields of eight eyes differ as
+     far as 1.08 mm from the edge of that smaller box, and the
+     fields that were built with a halo of 2.0 mm save what the
+     default saves, piece for piece
    - **What a field draws of the node table** has two rules
      (``retina/wiring.py``). ``drawn_table``, the default (``stems``
      1), keeps a segment whose lumen in an eye of average caliber is
@@ -217,7 +238,13 @@
      of the eye under ``eye``, with ``caliber`` and ``vein_to_artery``
      as numbers above 0, and a description without them is refused. A
      description may say under ``drawn`` by which rule the drawn
-     vessels were taken from the node table
+     vessels were taken from the node table. Under ``flow`` a
+     description says whether the flow was solved (``solved``) and has
+     a ``note``; where the flow was solved it has ten further keys
+     (``SOLVED_FLOW_KEYS``), every root of the solve seven
+     (``ROOT_KEYS``) and what was not solved three
+     (``UNSOLVED_KEYS``), and a description that says its flow was
+     solved and lacks one of them is refused
    - **Measurements on a network** (``vnv/capillary_anatomy.py``).
      ``TARGETS`` lists 72 quantities with the value that each has in
      real eyes or that any network must have (24 name the source of
@@ -241,29 +268,44 @@
      an instrument. A row is read by itself: inside its tolerance, near
      it, outside, reported or not measured, with the number of single
      eyes outside. Nothing is added up and nothing is counted. On
-     eight eyes (seeds 2001 to 2008, 45 minutes) the default rule
+     eight eyes (seeds 2001 to 2008, 75 minutes) the default rule
      draws fewer labelled vessels than graders label (2.71 mm per
      mm^2 where 4.4 were drawn), and the rows that read outside are,
      among others, the pathways per area, the closedness of the
      meshes, lumens that run through each other and the rows of the
-     flow; ``docs/validation.md``, section 3.9, has every row
+     flow; ``docs/validation.md``, section 3.9, has every row. The
+     command writes into ``vnv_capillary_report/`` unless it is told
+     otherwise, and refuses before an eye is grown a field that does
+     not lie on the fine mesh, a directory that cannot be written to
+     and a directory that holds an earlier report, unless ``--resume``
+     says to go on with it. A record that ``--resume`` reuses carries
+     the SHA-256 of the source of the measuring modules and of the
+     modules of ``retina/``: one of other code is built and measured
+     again, and the run says so. The summary says where the version
+     that it prints is not that of the code that ran
    - **Documents.** ``docs/model.md``, section 12, describes the beds
      rule by rule, what they were measured against and what is not
      there, and its section 10 the known differences from real beds;
      ``docs/validation.md``, section 3.9, the measurements and their
      results. ``README.rst`` has the lines that build, save and read a
      field, and a test runs them as they are written
-   - **Tests.** 2525 tests (682 before the beds and their base),
-     about half an hour; with nothing in the data directory 81 of
-     them are skipped and the others pass, in 21 minutes. The
-     reference of the beds (the modules of the prototype, three of
-     its eyes, its networks and the records of its builds, 370 MB) is
-     data and is not distributed: 61 tests read it, each file only
-     after its bytes were held against a checksum in
+   - **Tests.** 2634 tests (682 before the beds and their base), 48
+     minutes on four cores that other jobs share; with nothing in the
+     data directory 124 of them are skipped and the others pass, in
+     about 35 minutes. The reference of the beds (the modules of the
+     prototype, three of its eyes, its networks and the records of its
+     builds, 370 MB) is data and is not distributed: 104 tests read
+     it, each file only after its bytes were held against a checksum in
      ``tests/reference/``. No test fails for want of AVX-512 or for
      another numpy: a test that asks for the bytes of a reference
      network is skipped outside the environment in which the reference
-     was made
+     was made. The reference can be made again from the thirteen
+     source files of the generator, which are kept on a branch of the
+     repository (``python -m reference.remake``, from ``tests``). The
+     documents are held to the code: tests read the table of the
+     parameters of the beds, the numbers of the layer model and the
+     counts of the README and hold them against the dictionaries, the
+     targets and the suite itself
 
  - A command writes eyes as a dataset for testing image-analysis
    algorithms: ``vessel_dataset``

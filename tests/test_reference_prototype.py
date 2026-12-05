@@ -31,6 +31,7 @@ the stand-in, where what it is given is known, and to the prototype itself, whos
 layers, plan and bed it has to give.
 """
 
+import contextlib
 import dataclasses
 import hashlib
 import json
@@ -39,14 +40,14 @@ import pickle
 import shutil
 import sys
 import types
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 import pandas as pd
 import pytest
-from reference import compare, convert, record_stages, sources
+from reference import compare, convert, record_stages, remake, sources
 
 from vivarium_eye_vessels.retina import (
     ARTERY,
@@ -711,15 +712,63 @@ def test_a_network_made_by_hand_becomes_a_network_of_the_format(tmp_path: Path) 
             assert (piece["tree_segment"], piece["strand"], piece["pathway"]) == (2, -1, -1)
         else:
             assert piece["a"] < piece["b"]
-            assert (piece["tree_segment"], piece["strand"], piece["pathway"]) == (
-                -1,
-                link,
-                unit,
-            )
+            assert (piece["tree_segment"], piece["pathway"]) == (-1, unit)
     assert segments[["a", "b"]].to_numpy().tolist() == sorted(
         segments[["a", "b"]].to_numpy().tolist()
     )
     assert np.isnan(segments["flow"]).all() and np.isnan(nodes["pressure"]).all()
+
+
+def test_the_strands_of_a_converted_network_are_those_of_the_format(tmp_path: Path) -> None:
+    """A strand of the format is the vessel between two junctions of the network as it
+    stands. The prototype's link names a strand of growth and is not carried under that
+    name: in the network made by hand the link 0 runs through a node at which a venule
+    leaves, and so is two strands, where the ring, which closes on itself without a
+    junction, is one."""
+    prefix = save_by_hand(tmp_path / "saved")
+
+    nodes, segments, _ = convert.as_format(prefix, STATE, NODE_TABLE)
+
+    strand, row = segments["strand"].to_numpy(), segments.attrs["row"]
+    together: dict[int, set[int]] = {}
+    for was, name in zip(row.tolist(), strand.tolist()):
+        together.setdefault(name, set()).add(was)
+    drawn = together.pop(-1)
+    assert drawn == {0, 1} and sorted(together) == list(range(8))
+    assert sorted(map(sorted, together.values())) == [
+        [2],
+        [3],
+        [4],
+        [5],
+        [6, 7, 8],
+        [9],
+        [10],
+        [11],
+    ]
+    # the links of the same pieces, which the prototype's file still holds
+    link = convert.delivered(prefix)[1]["link"].to_numpy()[row]
+    assert link[strand >= 0].tolist() != strand[strand >= 0].tolist()
+    assert len(set(link[np.isin(row, (2, 3))])) == 1
+    assert np.array_equal(strand, convert.finished_strands(nodes, segments))
+
+
+def test_a_network_saved_with_its_flow_lacks_what_the_format_asks_of_a_solved_flow(
+    tmp_path: Path,
+) -> None:
+    """The prototype's description says of a flow only whether it was solved. A network
+    that says so is converted with that word, nothing is made up for it, and the format
+    refuses it by the keys that it lacks."""
+    prefix = save_by_hand(tmp_path / "saved", built={"halo": 0.2, "flow_solved": True})
+
+    nodes, segments, meta = convert.as_format(prefix, STATE, NODE_TABLE)
+
+    assert meta["flow"] == {
+        "solved": True,
+        "note": "the prototype's own solve of this field",
+    }
+    with pytest.raises(ValueError, match="says that the flow was solved and lacks") as told:
+        interchange.validate(nodes, segments, meta)
+    assert all(name in str(told.value) for name in interchange.SOLVED_FLOW_KEYS)
 
 
 def test_the_description_says_what_the_prototypes_says_and_no_more(tmp_path: Path) -> None:
@@ -1518,6 +1567,101 @@ def test_the_reference_is_copied_once_and_not_written_over(
         sources.collect({"networks/three.txt": origin / "three.txt"})
 
 
+# A stand-in for the module of the generator that builds and saves a field: it asks for
+# the eye as the generator does and writes four small files.
+ASSEMBLE_THAT_SAVES = (
+    "from pathlib import Path\n\nfrom plan import eye_plan\n\n\n"
+    "def make(seed, centre, side, margin, prefix=None):\n"
+    "    state, nodes = eye_plan(seed)\n"
+    "    for ending in ('_nodes.parquet', '_segments.parquet', '.json', '_layers.npz'):\n"
+    "        Path(f'{prefix}{ending}').write_text(f'{state[\"seed\"]} {side} {len(nodes)}')\n"
+)
+
+
+def test_the_reference_is_made_again_of_what_is_absent_and_nothing_is_written_over(
+    stand_in: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """``reference.remake`` with a stand-in for the generator: it asks for every source
+    file first; then makes the eyes that are not cached, the networks, for which the
+    generator is handed the cached eyes and grown ones, and the stage records, in that
+    order; records the checksum of every file that it made; leaves a file that is
+    there as it is; makes nothing a second time; and refuses a network of which only
+    some files are there."""
+    grown: list[int] = []
+    recorded: list[int] = []
+
+    def an_eye(seed: int) -> tuple[dict[str, Any], pd.DataFrame]:
+        grown.append(seed)
+        return {"params": {}, "seed": seed}, NODE_TABLE
+
+    def a_stage_record(arguments: list[str]) -> None:
+        (seed,) = arguments
+        name = record_stages.record_name(int(seed))
+        (stand_in / name).parent.mkdir(parents=True, exist_ok=True)
+        (stand_in / name).write_text(f"stages of {seed}")
+        sources.record_checksums([name])
+        recorded.append(int(seed))
+
+    monkeypatch.setattr(remake, "grown_as_the_generator_keeps_it", an_eye)
+    monkeypatch.setattr(record_stages, "main", a_stage_record)
+    (stand_in / "proto" / "assemble.py").write_text(ASSEMBLE_THAT_SAVES)
+    sources.record_checksums(["proto/assemble.py"])
+
+    # the rule for what a network draws is a source file too, and it is not there yet
+    with pytest.raises(ValueError, match="'drawn_table/dissolve.py' is no file of the"):
+        remake.remake(say=lambda line: None)
+    (stand_in / "drawn_table").mkdir()
+    (stand_in / "drawn_table" / "dissolve.py").write_text("RULE = 1\n")
+    sources.record_checksums(["drawn_table/dissolve.py"])
+    (stand_in / "proto" / "wire.py").rename(stand_in / "wire.py")
+    with pytest.raises(sources.Missing, match="wire.py is not there"):
+        remake.remake(say=lambda line: None)
+    (stand_in / "wire.py").rename(stand_in / "proto" / "wire.py")
+    assert grown == [] and recorded == []
+
+    cached = (stand_in / "cache" / "eye6001.pkl").read_bytes()
+    said: list[str] = []
+    made = remake.remake(say=said.append)
+
+    networks = [
+        name for seed in sources.EYES for name in sources.network_files(seed, sources.FIELD)
+    ] + sources.network_files(sources.WIDE_EYE, sources.WIDE_FIELD)
+    stages = [record_stages.record_name(seed) for seed in sources.REFERENCE_EYES]
+    assert made == ["cache/eye6002.pkl", "cache/eye6003.pkl", *networks, *stages]
+    assert len(made) == 2 + 36 + 3 and sources.missing(made) == []
+    # the eye that was there is the eye that it was, and each other eye was grown once
+    assert (stand_in / "cache" / "eye6001.pkl").read_bytes() == cached
+    assert grown == [6002, 6003, 6004, 6005, 6006, 6007, 6008] and recorded == [
+        6001,
+        6002,
+        6003,
+    ]
+    # the generator was handed the eye of every network, and the side of its field
+    assert (stand_in / "networks" / "eye6001_6mm_fovea.json").read_text() == "6001 6.0 4"
+    assert (stand_in / "networks" / "eye6007_3mm_fovea.json").read_text() == "6007 3.0 4"
+    assert set(made) <= set(sources.checksums())
+    assert said[0].startswith("numpy computes here ")
+    assert said[1] == "made cache/eye6002.pkl: no checksum was recorded for it before"
+    assert all(name in " ".join(said) for name in made)
+
+    # nothing is made a second time, and nothing is written over
+    assert remake.remake(say=lambda line: None) == []
+    assert len(grown) == 7 and len(recorded) == 3
+    # a file that is made again with the bytes that were recorded is said to have them
+    (stand_in / "cache" / "eye6002.pkl").unlink()
+    said.clear()
+    assert remake.remake(say=said.append) == ["cache/eye6002.pkl"]
+    assert said[1] == "made cache/eye6002.pkl: the bytes that were recorded"
+    (stand_in / "networks" / "eye6004_3mm_fovea_layers.npz").unlink()
+    with pytest.raises(ValueError, match="eye 6004, 3mm_fovea, some are in .* whole or not"):
+        remake.remake(say=lambda line: None)
+    assert remake.source_files() == [
+        *sources.MODULE_FILES.values(),
+        "drawn_table/dissolve.py",
+    ]
+    assert len(remake.source_files()) == 13
+
+
 def test_the_copies_are_the_files_that_the_checksums_name() -> None:
     there = Path("/there")
     origin = sources.copies(
@@ -1886,7 +2030,7 @@ def a_request_without_vessels(
 
 
 def test_the_rule_of_the_nerve_fibre_bed_is_fed_the_draws_of_the_prototype(
-    stand_in: Path,
+    stand_in: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """For as long as its block runs, the rule of the package for the bed of the nerve
     fibre layer draws what the prototype drew, through the three functions through
@@ -1894,16 +2038,20 @@ def test_the_rule_of_the_nerve_fibre_bed_is_fed_the_draws_of_the_prototype(
     reads a box, under its stream of that bed and at 520 per mm^2, each named by its
     number in the box; the three numbers of a capillary as the prototype's sine of the
     place of its candidate; and the waves of the swing as those of the prototype's
-    noise of the stream after. Afterwards the rule draws as the package has it."""
+    noise of the stream after. Afterwards the rule draws as the package has it. And
+    the rule does ask through these three names while it lays a bed, each once: the
+    block counts it, and the generator of the reference refuses a bed for which a
+    draw was not asked for."""
     key = tissue.seed_key(EYE)
     box = (1.0, 2.0, -0.5, 0.25)
     drawing = ("_candidates", "_capillary_draws", "_swing_waves")
     own = [getattr(nerve_fibre, name) for name in drawing]
 
-    with sources.nerve_fibre_draws_of_the_prototype(EYE):
+    with sources.nerve_fibre_draws_of_the_prototype(EYE) as asked:
         assert all(
             getattr(nerve_fibre, name) is not function for name, function in zip(drawing, own)
         )
+        assert asked == dict.fromkeys(drawing, 0)
         names, places, marks = nerve_fibre._candidates(key, box)
         assert places.tolist() == [[1.0, -0.5], [2.0, -0.5], [1.0, 0.25], [1.5, -0.125]]
         stream = ITS_STREAM_OF_THE_NERVE_FIBRE_BED
@@ -1924,6 +2072,7 @@ def test_the_rule_of_the_nerve_fibre_bed_is_fed_the_draws_of_the_prototype(
 
         with pytest.raises(ValueError, match="the rule draws for another eye"):
             nerve_fibre._candidates(tissue.seed_key(EYE + 1), box)
+        assert asked == dict.fromkeys(drawing, 1)
     assert [getattr(nerve_fibre, name) for name in drawing] == own
 
     # the rule draws as the package has it also after a block that was left by an error
@@ -1944,6 +2093,26 @@ def test_the_rule_of_the_nerve_fibre_bed_is_fed_the_draws_of_the_prototype(
     assert isinstance(bed, nerve_fibre.NerveFibreBed)
     assert (bed.record["rule"], bed.record["candidates"]) == ("radial capillaries", 4)
     assert [getattr(nerve_fibre, name) for name in drawing] == own
+    # while it lays that request, the rule asks for each of its three draws through the
+    # name under which the prototype's numbers stand, once: a rule that drew one of them
+    # by another way would lay a bed of its own numbers
+    assert bed.record["asked_for"] > 0
+    with sources.nerve_fibre_draws_of_the_prototype(EYE) as asked:
+        again = nerve_fibre.radial_capillaries(request)
+        assert asked == dict.fromkeys(drawing, 1)
+    assert again.record == bed.record and np.array_equal(again.x, bed.x)
+    # and the generator says so where a rule does not
+    fed = sources.nerve_fibre_draws_of_the_prototype
+
+    @contextlib.contextmanager
+    def unread(seed: int) -> Iterator[dict[str, int]]:
+        with fed(seed) as asked:
+            yield {**asked, "_swing_waves": 0, "_candidates": 1, "_capillary_draws": 1}
+
+    monkeypatch.setattr(sources, "nerve_fibre_draws_of_the_prototype", unread)
+    with pytest.raises(RuntimeError, match="did not ask for its draws through"):
+        sources.reference_radial_capillaries(request)
+    monkeypatch.setattr(sources, "nerve_fibre_draws_of_the_prototype", fed)
     assert nerve_fibre.radial_capillaries(request).record["candidates"] == len(of_the_package)
     own_layers = layers.Layers.of_state(state)
     with pytest.raises(ValueError, match="belong to the layers of the reference"):
@@ -2037,8 +2206,10 @@ def test_what_the_tests_read_beside_their_code_is_in_the_source_distribution() -
         "compare.py",
         "convert.py",
         "layer_params.json",
+        "other_environment.py",
         "params.json",
         "record_stages.py",
+        "remake.py",
         "sources.py",
     ]
 

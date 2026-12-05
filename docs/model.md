@@ -1376,11 +1376,14 @@ named with its eyes.
     nanometres from each other, which are not merged: the shortest piece of the 3 mm field
     at the fovea of the default eye is 60 nm long, and that of its 6 mm field 5 nm. The flow
     of such a piece is the last digits of two pressures (12.12).
-12. **What two fields share.** A field is built with a halo of 1.0 mm so that it holds what
-    a larger field holds there. That reach is measured, not proven: built with a halo of
-    0.6 mm instead, the 4 mm field of eye 2001 differs in pieces of the bed of the nerve
-    fibre layer as far as 1.08 mm from the edge, more than the halo (12.11). Where two
-    fields of such an eye overlap, capillaries of that bed can differ in a margin.
+12. **What two fields share.** A field is built with a halo of 1.5 mm so that it holds what
+    a larger field holds there. That the halo is wide enough is measured, not proven: built
+    with a halo of 0.6 mm instead, the 4 mm field of eye 2001 differs in pieces of the bed
+    of the nerve fibre layer as far as 1.08 mm from the edge of that smaller box, and the
+    grown beds of the fields that were measured as far as 0.82 mm (12.11). The fields that
+    were built with a halo of 2.0 mm save what the default saves. An eye or a field that
+    was not measured can reach farther, and then two fields of it differ near their edges
+    without a word.
 
 ## 11. Performance
 
@@ -1401,10 +1404,11 @@ Measured on a four-core machine shared with other jobs, one process at a time.
 | `bed_present` at 100,000 places within 0.8 mm of the fovea, where the line of a bed is found by halving: bed 1; bed 2 or 3. `bed_length` there | 4 to 6 s; 2 to 3 s. 0.05 s |
 | `hemo.solve` on a square mesh of 87,025 junctions | 0.9 s |
 | `interchange.save` and `load` of a network of 300,000 nodes | 0.7 s and 0.4 s |
-| `wiring.eye_plan`, the plan of the default eye for its capillary beds | 0.9 s |
-| `capillaries.network`, the field of 3 mm at the fovea of the default eye with the plan given, with or without its blood | 8 to 11 s, by how busy the machine is |
-| The same for 6 mm at the fovea | 18 to 23 s |
-| `simulate run` of the default specification with one field of 3 mm at the fovea listed, the viewer drawing to memory | 25 s, where the run without the field took 16 s; 0.58 GB at its peak, where it held 0.41 GB |
+| `wiring.eye_plan`, the plan of the default eye for its capillary beds | 0.9 to 1.1 s |
+| `capillaries.network`, the field of 3 mm at the fovea of the default eye with the plan given, with or without its blood | 10 to 13 s, by how busy the machine is |
+| The same for 6 mm at the fovea | 24 to 30 s |
+| `simulate run` of the default specification with one field of 3 mm at the fovea listed, the viewer drawing to memory | 35 s, where the run without the field took 21 s; 0.65 GB at its peak, where it held 0.41 GB |
+| The same run with one field of 6 mm at the fovea; with one of 12 mm | 50 s and 0.92 GB; 83 s and 1.61 GB |
 
 Where a default run goes: building the eye 0.65 s, 231 engine steps 5.2 s, nine geometry
 computations about 30 % of the run, the viewer's 117 pictures 3.6 to 4.0 s. With
@@ -1420,9 +1424,12 @@ the seconds and the memory of fields of several sizes, each in a process of its 
 
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
-minutes, `vnv_capillary_report` with eight eyes and the far fields of two of them 45
-minutes. The test suite (2525 tests) takes about half an hour with the data of every test
-cached and 21 minutes with an empty data directory, in which 81 tests are skipped.
+minutes, `vnv_capillary_report` with eight eyes and the far fields of two of them
+75 minutes. The test suite (2,634 tests) took 48 minutes with the data of every test cached
+and takes about 35 minutes with an empty data directory, in which 124 tests are skipped,
+on four cores that other jobs kept at a load of 4 to 7. Where the machine is less busy it
+is faster: the tests of the Vivarium components took 269 s in that run and 149 s in an
+earlier one.
 
 ## 12. Depth and capillary beds
 
@@ -1484,12 +1491,17 @@ by a build and not changed, and the two result files of a run of the shipped spe
 are the bytes that they were before the package had the beds.
 
 **How far a bed is determined.** The bed of a seed is the same on one machine and numerical
-library, in every field and every process, and can differ between machines in a few nodes of
-ten thousand. The documents promise nothing more. Growth turns the last digit of a noise, of
+library, in every field and every process. Between machines it can differ, and by how much
+depends on what the other machine is handed. Handed the node table of the eye, it builds
+beds that differ in a few nodes of ten thousand: growth turns the last digit of a noise, of
 a depth or of a length that is asked for into another course of a few capillaries, and
-numerical libraries differ in last digits (12.13 has what was measured). "In every field"
-holds as far as the tissue that is built about a field reaches, which is measured and not
-proven: 12.11 has the one field of sixteen in which a bed reached farther.
+numerical libraries differ in last digits. Where the other machine grows the eye itself,
+its node table can have a node more or fewer, because the geometry computes some functions
+with other instructions there (section 8), and the beds about such a node are other beds:
+a few nodes of a thousand have no partner then, each within some hundredths of a millimetre
+of one (12.13 has what was measured in both cases). The documents promise nothing more.
+"In every field" holds as far as the tissue that is built about a field reaches, which is
+measured and not proven (12.11).
 
 A simulation makes numpy raise where it otherwise warns or says nothing: Vivarium sets that
 for the whole process when it is imported, also for an exponential that is too small for a
@@ -2130,6 +2142,12 @@ The other rules, in short:
   lumen in an eye of average caliber, which is its lumen over these. A description without
   them is refused. A network that holds a piece of the terminal ring has `outline_mm`, the
   closed polygon through the nodes of the ring, which is the label of the avascular zone.
+  Under `flow` a description says whether the flow of the network was solved (`solved`,
+  True or False) and, in a `note`, how it was solved or that it was not. Where it was
+  solved the entry also has the ten keys of `SOLVED_FLOW_KEYS`, each root of the solve the
+  seven of `ROOT_KEYS` and what was not solved the three of `UNSOLVED_KEYS` (12.12 says
+  what they hold), and a description that says its flow was solved and lacks one of them
+  is refused.
 
 **What may still change.** The format is fixed with the first release of the package that
 writes networks; until that release a change of it needs no new version number, and each
@@ -2138,13 +2156,12 @@ this format and a simulation saves those of the fields that its specification li
 shipped specification lists none, and no release has written a network. `load` reads files
 of this version and of no other. **This format version is not that of a dataset**:
 `dataset.FORMAT_VERSION` (section 8) and `interchange.FORMAT_VERSION` are both 1 and number
-two different layouts. The keys of the description of a solved flow (12.12) are not held by
-the format: `DESCRIPTION_KEYS` asks for the entry `flow` and for none of its keys.
+two different layouts.
 
 A network of 300,000 nodes and 375,000 pieces is validated in 0.14 s, saved in 0.7 s and
-loaded in 0.4 s, in files of 10 and 15 MB for nodes and segments. Of the 385 tests of the
-module, 314 break one rule each in a network made by hand (24 nodes, 25 pieces, all twelve
-roles, in a field of 0.2 mm) and require the refusal to name it, and 32 make a change that
+loaded in 0.4 s, in files of 10 and 15 MB for nodes and segments. Of the 420 tests of the
+module, 347 break one rule each in a network made by hand (24 nodes, 25 pieces, all twelve
+roles, in a field of 0.2 mm) and require the refusal to name it, and 34 make a change that
 keeps the rules and require it to pass. A field without a vessel is a network too, and every
 field that the tests build of the package is held to `validate`.
 
@@ -2179,7 +2196,7 @@ The ones a user is most likely to change:
 
 | Parameter | Default | What it does |
 |---|---|---|
-| `margin`, `halo` | 0.4 mm; 1.0 mm | What is saved beyond the field on every side, and what is built beyond that and not saved (12.11). |
+| `margin`, `halo` | 0.4 mm; 1.5 mm | What is saved beyond the field on every side, and what is built beyond that and not saved (12.11). |
 | `stems` | 1 | Which rule draws the node table: 1 keeps the wider segments and lets the thinner vessels end in stems, 0 draws every row (12.6). |
 | `keep_um`, `keep_radii` | (15, 23.5) um; (0.8, 1.2) mm | The lumen, in an eye of average caliber, from which a segment of the node table is kept: the first within 0.8 mm of the fovea, the second beyond 1.2 mm. |
 | `stem_give`, `stem_tip_share` | 1.2 mm^2 per mm; 0.5 | What a stem hands to the beds along its course, and the share of its blood at which it ends. |
@@ -2187,12 +2204,14 @@ The ones a user is most likely to change:
 | `rounds`, `step` | 24; 0.010 mm | The rounds of growth and what a tip advances in one. |
 | `dive` | (1, 1, 0) | Whether a tip that has met no vessel when its life is over leaves its plane for the bed below. |
 | `lumen_base`, `lumen_sd`, `ripple` | 0.95; (0.14, 0.10, 0.10); 0.11 | The lumen of a grown vessel in capillary lumens of the eye, how it varies between the vessels of a bed and along one vessel. |
+| `vessel_lumen_sd`, `lumen_clip` | 0.10; (0.62, 1.45) | How the lumen varies between the capillaries that no bed grew (those of the terminal ring, between beds and of the nerve fibre layer), and the two factors within which the own number of every capillary is held, of a grown one as of one that a rule lays. |
 | `a1`, `a2`, `a3`, `v1`, `v2`, `v3` | 1.22, 1.58, 2.2; 1.42, 1.75, 2.9 | Lumens of the arterioles and venules that a rule lays, in capillary lumens. |
 | `artery_fed_straight`, `venous_kinds` | 0.21; (0.33, 0.25, 0.155, 0.18, 0.05, 0.025, 0.01) | Which beds a pathway feeds or drains (12.6). |
 | `artery_on_top` | (0.77, 0.62) | Share of the crossings at which the artery lies above the vein, temporal and nasal of the centre of the disc. |
 | `foveal_dip` | (0.17, 0.03, 0.27, 0.75) | The superficial bed is asked for less in a band outside the avascular zone: by 17 % at most, 0.27 mm outside the outline. |
 | `warp_um`, `sinuous` | 4.5 um; 0.05 | The waviness of the tissue, and the sideways swing of a vessel between two nodes as a share of its length. |
 | `prune_reach` | 0.5 mm | How far across a branch on no way from an artery to a vein may be to go (12.9). |
+| `tip_tie_reach` | 0.08 mm | How far from a terminal at which nothing stands the node of a bed may lie to which it is tied (12.9). |
 | `rpc_spacing_um`, `rpc_length_range` | (46, 0.065, 30) um; (0.25, 0.70) mm | Spacing across the fibres and length of the capillaries of the nerve fibre layer (12.10). |
 | `haematocrit`, `artery_pressure`, `vein_pressure`, `demand_kernel` | (0.42, 0.36); 62 mmHg; 18 mmHg; 0.35 mm | The blood of a field (12.12). |
 
@@ -2393,9 +2412,10 @@ before it (12.9). The module knows nothing of the retina and imports `tissue` al
   three. Each of these steps is a function of its own (`resolve_crossings`, `regress`,
   `split_junctions`, with `chains` and `faces`).
 - **Lumens, kinds and names.** The lumen of a piece is that of the eye times `lumen_base`,
-  times a number of its strand, times a ripple along it, times what it gathers: a piece on
-  a way to a draining place, or from a feeding place, is wider by the length of bed that it
-  gathers from, up to 1.75 capillary lumens on the draining and 1.3 on the feeding side. A
+  times a number of its strand that is held within the two factors of `lumen_clip`, times
+  a ripple along it, times what it gathers: a piece on a way to a draining place, or from a
+  feeding place, is wider by the length of bed that it gathers from, up to 1.75 capillary
+  lumens on the draining and 1.3 on the feeding side. A
   piece that is wide enough from the feeding side is an arteriole of the bed, one from the
   draining side a venule, the rest are its capillaries; the first steps of a vessel that a
   pathway sends into the bed are a vessel of that pathway. The innermost capillary of a bed
@@ -2412,7 +2432,7 @@ several it is the first in that order, or the one of the highest rank, which is 
 place then holds the same bed in every box that holds it with room to spare; how much room
 that is, is measured in 12.11.
 
-The 174 tests of the module hold the steps one by one on graphs drawn by hand and, as they
+The 222 tests of the module hold the steps one by one on graphs drawn by hand and, as they
 are, four grown beds and three whole beds (`THE_BEDS_OF_THE_TISSUE`, `THE_BED_OF_THE_FIELD`,
 `THE_BEDS_OF_AN_EYE`); where the reference is cached, growth is held to the prototype's
 round by round.
@@ -2438,6 +2458,19 @@ on the nerve head and has the kind S there, whatever the plan drew.
   lumen for every six nodes and a vessel that leaves it outward about every 0.11 mm. Every
   field that holds a piece of the ring writes the whole chain into its description
   (`outline_mm`), which is the label of the avascular zone.
+
+  Two limits of these rules are the prototype's and are kept (12.13). Places can stand at
+  one point. A node of a venous twig of 15 um and more can be listed twice, as a row of its
+  twig with two tips and as a vein that takes capillaries directly with one: none and one
+  such node in the 3 mm fields at the fovea of the eyes 11 and 12 with every row drawn, one
+  and four with kept segments and stems. And with every row drawn, where an artery and a
+  vein of the node table cross, a node of each can be a place: 19 and 25 such pairs in the
+  same two fields, none with kept segments and stems. Of the places at one point only the
+  one that is listed first gets a node of the bed, so a capillary that comes to such a point
+  joins the vessel of that place: the vein in 16 of the 19 pairs and in 20 of the 25, the
+  artery in the others. The second limit: the distance along a twig is summed from row to
+  row over the rows that are nodes of the built box, so a twig that leaves the box and comes
+  back is measured straight across what lies outside.
 - **The intermediate bed** has the ends of the tips that left the superficial bed, a
   draining place beside the terminal of a venous pathway and a hub beside that of an
   arterial one. A place of a pathway sends arms: tips whose first steps are a vessel of the
@@ -2476,7 +2509,7 @@ intermediate, then of the deep bed (`bare_terminal_ties`); one with no node in r
 bare. Of the 66 bare terminals of the built box of that field 64 are tied.
 
 The places of one seed are held as they are (`THE_PLACES_OF_THE_SEED`,
-`tests/test_retina_places.py`, 91 tests).
+`tests/test_retina_places.py`, 94 tests).
 
 ### 12.10 The bed of the nerve fibre layer (`nerve_fibre.py`)
 
@@ -2541,7 +2574,7 @@ field of 12 mm at the fovea does; one of 12 mm about (2.4, 0), the posterior pol
 dataset (section 8), does not, and is refused.
 
 **What is built and what is saved.** A field is built on its square, a margin that is saved
-with it (0.4 mm) and a halo beyond the margin that is built and not saved (1.0 mm), so that
+with it (0.4 mm) and a halo beyond the margin that is built and not saved (1.5 mm), so that
 what is saved does not depend on where the field ends. In this order:
 
 1. the plan of the eye, if none is given (12.6);
@@ -2596,11 +2629,13 @@ That is 8,338 pieces of arteries, 7,048 of veins and 133,139 of capillaries, and
 label of the bed 10,847 (nerve fibre layer), 54,911 (superficial, the drawn vessels among
 them), 42,569 (intermediate), 35,178 (deep) and 5,020 between beds. The centres of the
 lumens lie 10 to 170 um below the inner limiting membrane, and the lumens have 3.2 to
-54.5 um. The description lists 368 pathways, 87 collecting venules and 29 crossings of an
-artery and a vein; the label of the avascular zone is a polygon of 282 points, and the layer
-grid has 191 by 191 points. With every row drawn the same field has 145,621 nodes and
-153,412 pieces, 10,760 of them kept segments, and 276 crossings. The field of 6 mm at the
-fovea has 438,854 nodes and 461,440 pieces, 421,266 of them capillaries.
+54.5 um. The description lists what the built box holds, the halo with it: 476 pathways,
+110 collecting venules and 38 crossings of an artery and a vein. The label of the avascular
+zone is a polygon of 282 points, and the layer grid has 191 by 191 points. With every row
+drawn the same field has 145,621 nodes and 153,412 pieces, 10,760 of them kept segments,
+and 333 crossings in its built box. The field of 6 mm at the fovea has 438,854 nodes and
+461,440 pieces, 421,266 of them capillaries; that of 9 mm 826,073 nodes and 866,329 pieces;
+and that of 12 mm 1,255,670 nodes and 1,315,009 pieces, 1,206,386 of them capillaries.
 
 **What is refused**, with `ValueError`: a field that does not lie on the fine mesh; a field
 whose saved square comes so near the fovea that it holds innermost vessels of a bed while
@@ -2612,50 +2647,85 @@ piece that is no length.
 
 **What two fields share, and the reach.** The same place of an eye is to hold the same
 vessels in every field that saves it, and a field is to be the same bytes from every
-process. The tests hold both on fields of one eye: a field built in two processes, two
-fields that overlap, and a field built with a wider halo, under both rules
-(`tests/test_retina_capillaries_rules.py`, `tests/test_retina_drawn_table.py`). That the
-halo is wide enough is measured and not proven. Every field of the eight eyes 2001 to 2008
-was built a second time with a halo of 0.6 mm; the reach is the distance from the edge of
-that smaller box to the farthest saved piece that the two builds do not share, or share
-with another lumen:
+process. The tests hold both on fields of one eye: a field built in two processes, with its
+blood and without; two fields that overlap, which may differ in no piece, in any bed, in
+their margins as in the fields proper; and a field built with a halo of 2.0 mm against the
+default, under both rules (`tests/test_retina_capillaries_rules.py`,
+`tests/test_retina_capillaries_flow.py`, `tests/test_retina_drawn_table.py`). That the halo
+is wide enough is measured and not proven. Every field of the eight eyes 2001 to 2008 was
+built a second time with a halo of 0.6 mm; the reach is the distance from the edge of that
+smaller box to the farthest saved piece that the two builds do not share, or share with
+another lumen. It is a reach from a halo of 0.6 mm: how far into what a build with too
+little tissue saves the rules still read what lay beyond it. It is no difference between two
+builds with the default halo.
 
 | Field | Rule | Fields | Largest reach, mm | Of the grown beds | Of the bed of the nerve fibre layer |
 |---|---|---|---|---|---|
 | 3 mm at the fovea | kept segments and stems | 8 | 0.774 | 0.774 | 0.650 |
 | 4 mm at (0.5, 0) | kept segments and stems | 8 | 1.083 | 0.791 | 1.083 |
+| 6 mm at the fovea | kept segments and stems | 2 | 0.813 | 0.813 | under 0.6 |
+| 4.5 mm on the nerve head | kept segments and stems | 2 | 0.690 | 0.690 | 0.601 |
+| 3 mm at (-4.24, 4.24) | kept segments and stems | 2 | 0.693 | 0.693 | under 0.6 |
 | 3 mm at the fovea | every row drawn | 8 | 0.778 | 0.778 | 0.697 |
 | 4 mm at (0.5, 0) | every row drawn | 8 | 0.753 | 0.753 | 0.724 |
 | 6 mm at the fovea | every row drawn | 2 | 0.774 | 0.774 | under 0.6 |
 | 4.5 mm on the nerve head | every row drawn | 2 | 0.823 | 0.823 | 0.810 |
 | 3 mm at (-4.24, 4.24) | every row drawn | 2 | 0.674 | 0.674 | under 0.6 |
 
-The drawn vessels reach less than 0.6 mm everywhere. With kept segments and stems the bed
-of the nerve fibre layer reached 1.083 mm in the 4 mm field of eye 2001 and 0.949 mm in
-that of eye 2005: more than the halo of 1.0 mm in one field of sixteen. Where two fields of
-such an eye overlap, pieces of that bed can differ in a margin; the grown beds reached
-0.79 mm at most in these fields. The default halo has not been raised.
+The drawn vessels reach less than 0.6 mm everywhere, and the grown beds 0.82 mm at most.
+With kept segments and stems the bed of the nerve fibre layer reached 1.083 mm in the 4 mm
+field of eye 2001 and 0.949 mm in that of eye 2005. That is why a field is built with a
+halo of 1.5 mm, 0.42 mm more than the largest reach, where it was built with 1.0 mm before.
+The raise put room between the halo and the reach; it did not mend a difference that was
+seen. Built with 1.0 mm against 1.5 mm, every field that was compared so saves the same
+network, node for node and piece for piece: the two 4 mm fields with the largest reach,
+that of eye 2001 under either rule, the 3 mm field of the default eye and the small field
+of the tests under both rules. And the ten fields of eye 2001 that the report builds a
+third time, with a halo of 2.0 mm, save what the default saves: no piece differs in any of
+them. An eye or a field that was not measured can still reach farther than the halo, and
+then two fields of it differ near their edges without a word.
 
-**Cost** (four cores shared with other jobs). The plan of the default eye takes 0.9 s, its
-3 mm field at the fovea 8 to 11 s and its 6 mm field 18 to 23 s, each with the plan given and
-by how busy the machine is; the blood adds a few tenths of a second. The four files of the
-3 mm field have 9.0 MB (nodes 4.2, segments 3.5, layers 1.2, description 0.13) and are
-written in 0.5 s and read back in 0.4 s, and those of the 6 mm field 25.0 MB. A run of the
-shipped specification with that 3 mm field listed took 25 s where the run without it took
-16 s, and held 0.58 GB at its peak where that held 0.41 GB; the four files that it wrote are
-byte for byte those that `capillaries.network` and `interchange.save` make of the same eye in
-another process. In a process of its own, which holds nothing else, a field of eye 2001 with
-every row drawn took 7.5 s and 0.37 GB at its peak for 3 mm at the fovea, 10.5 s and 0.46 GB
-for 4 mm at (0.5, 0), 15.7 s and 0.63 GB for 6 mm at the fovea, 9.7 s and 0.49 GB for 4.5 mm
-on the nerve head and 4.5 s and 0.30 GB for 3 mm at (-4.24, 4.24). The largest field that
-was built for these numbers has 6 mm.
+**Cost** (four cores shared with other jobs, at a load of 3 to 4). The plan of the default
+eye takes about 1 s, its 3 mm field at the fovea 10 to 13 s and its 6 mm field 24 to 30 s,
+each with the plan given and by how busy the machine is. In a process of its own, which
+makes the plan as well and holds nothing else:
 
-The tests of a field (`tests/test_retina_capillaries.py`, 67 tests; `_rules.py`, 23;
-`_flow.py`, 45) build four fields of one eye once for the session, seed 12: 3 mm at the
+| Field at the fovea of the default eye | Seconds | Most memory, GB | Four files, MB |
+|---|---|---|---|
+| 3 mm | 12 to 15 | 0.48 | 9.0 |
+| 3 mm, with its blood | 15 | 0.52 | 13.0 |
+| 6 mm | 25 to 28 | 0.76 | 25.0 |
+| 6 mm, with its blood | 30 | 0.96 | 36.0 |
+| 9 mm | 44 | 1.12 | 46.5 |
+| 12 mm | 58 | 1.48 | 72.7 |
+
+The blood costs little time and up to a quarter more memory, and its three columns make
+the files larger. The halo costs time by the area of the built box: with the halo of
+1.0 mm that a field had before, the 3 mm field took 10 to 11 s and 0.40 GB and the 6 mm
+field 23 s and 0.68 GB. The four files of the 3 mm field (nodes 4.2 MB, segments 3.5,
+layers 1.2, description 0.16) are written in 0.5 s and read back in 0.2 s. A run of the
+shipped specification with that 3 mm field listed took 35 s where the run without it took
+21 s, and held 0.65 GB at its peak where that held 0.41 GB; with a field of 6 mm it took
+50 s and 0.92 GB, with one of 12 mm 83 s and 1.61 GB. The four files that such a run writes
+are byte for byte those that `capillaries.network` and `interchange.save` make of the same
+eye in another process. In a process of its own, a field of eye 2001 with every row drawn
+took 10.1 s and 0.46 GB at its peak for 3 mm at the fovea, 14.0 s and 0.53 GB for 4 mm at
+(0.5, 0), 23.3 s and 0.66 GB for 6 mm at the fovea, 14.6 s and 0.54 GB for 4.5 mm on the
+nerve head and 8.9 s and 0.34 GB for 3 mm at (-4.24, 4.24).
+
+The tests of a field (`tests/test_retina_capillaries.py`, 76 tests; `_rules.py`, 21;
+`_flow.py`, 46) build four fields of one eye once for the session, seed 12: 3 mm at the
 fovea, 1.5 mm at (0.6137, -0.4051), 1.5 mm at the edge of the nerve head and 1.5 mm at
 (-4.24, 4.24), under the default rule and, the first two, under the other rule as well.
 They hold every field to the format, its kept pieces to the node table to the last bit, and
-one field as it is (`THE_SMALL_FIELD`).
+one field as it is (`THE_SMALL_FIELD`). Two rules are stated a second time in full, in the
+numbers of the defaults, and held on every vessel of two fields that they speak of: every
+capillary between two beds is laid by one of four rules, in their order and with its lumen
+(a tip that left its bed, a tip that joined the bed above, a node that the tissue chooses,
+an inlet of the deep bed), and the rules lay no other; and every point between the two
+nodes of a vessel lies where its course puts it, with its pieces, bow, swing and waviness.
+The pin of the small field is the one guard of the defaults of fourteen parameters where
+the data directory is empty, and its test names them (`THE_PIN_ALONE_GUARDS`).
 
 ### 12.12 The blood of a field
 
@@ -2734,6 +2804,19 @@ measured on its networks. `tests/reference/checksums.json` has the SHA-256 of ea
 file is used only after its bytes were held against it. It holds no image and no label of
 a restricted dataset.
 
+A data directory is no archive, so the reference can be made again. Thirteen of its files
+are source files, which nothing makes: the eleven modules of the prototype, the module
+with which it writes its files and the prototype of the rule for what a network draws.
+They are kept in the repository, on a branch of working material at commit 552a88cf0022,
+byte for byte the files of the checksums. The three eyes, the nine networks and the three stage records
+follow from them and from the package: `python -m reference.remake`, run from `tests`,
+makes those that are not there, writes over nothing and records what it made. Where numpy
+computes as it did when the reference was made, all of them come out with the recorded
+bytes but the nine descriptions of the networks, which hold the seconds and the memory of
+their run. The measurement, a report and six files of flows, was made by the code of a
+measurer that is not among the source files, and cannot be made from the repository.
+`tests/reference/__init__.py` has the particulars.
+
 **The reference test.** The package is given the numbers that the prototype draws
 otherwise, through the three things that a build is given anyway: a layer model with the
 prototype's traits and noises, a plan with the prototype's draws, and the generator of the
@@ -2766,6 +2849,31 @@ for the bytes only in the reference environment (`sources.in_reference_environme
 That is what "the same on one machine and numerical library" means at the head of this
 section, and no test fails for want of AVX-512 or for another numpy.
 
+In all of this the other environment is handed the eye: the cached node table of the
+reference, or the node table that a test session grew. An eye that is grown in the other
+environment as well can have a node table with a node more or fewer (section 8), and the
+beds about that node are other beds. Measured on the package alone, for the field of 1.5 mm
+at (0.6137, -0.4051) of eye 31337, grown and built with numpy's AVX-512 code and without
+it: the node table has 61,281 rows with it and 61,282 without; of the 46,411 and 46,402
+nodes of the two fields 146 and 137 have no partner within 1e-9 mm, 3 in a thousand, the
+farthest 0.035 mm from any node of the other; 193 and 184 pieces are alone, and 34 matched
+pieces have another lumen. No test holds this second case. `python -m
+reference.other_environment`, run from `tests`, makes both measurements, and whoever
+changes a tolerance of the tests makes them again.
+
+**Beside the three eyes.** An eye does not open every path of the rules. The growth of a
+bed and a whole bed are therefore also run side by side with the prototype's own functions
+on tissue that is made up for it, with what the eyes of the reference lack: an inner edge
+without a bed above, tips that start inside what is barred, a pocket from which a tip
+cannot step, places that stand at one point, arms without an attribute, a bed without
+places, a part where no bed stands, no second wave. In 16 cases of growth and 27 of a
+whole bed every array that the package makes is the prototype's, bit for bit
+(`tests/test_retina_beds.py`). Among the cases are the four grown beds and the three whole
+beds that the tests hold as they are (`THE_BEDS_OF_THE_TISSUE`, `THE_BED_OF_THE_FIELD`,
+`THE_BEDS_OF_AN_EYE`): what is pinned there is the pattern's and not the package's alone.
+These tests need the modules of the prototype and no numerical environment, because both
+sides compute in one process.
+
 **What the package does otherwise than the prototype**, each named where it stands: the
 reach of the rules of the fovea follows the eye (12.7), a thin drawn vessel sinks to its
 border over 0.3 mm outside the rim of the disc where the prototype had a step (12.2), and
@@ -2776,10 +2884,11 @@ reference.
 
 **What was set on data.** The numbers of the pattern were set on measurements that
 `capillary_anatomy.TARGETS` and the comments of `bed_params.PARAMS` name, with the eyes
-6001 to 6008 of the prototype, on hand tracings of capillaries (regions 1 to 30 of the set
-that `TARGETS` names under B4) and on pictures beside scans of the training parts of public
-sets. No number leans on a test part of a real label set: not on the test folders of
-ROSE-1, not on regions 31 to 55 of those tracings, and not on OCTA-500.
+6001 to 6008 of the prototype, on hand tracings of capillaries (regions 1 to 30 of the
+tracings of Giarratano et al. 2020, which `TARGETS` names under B4) and on pictures beside
+scans of the training parts of public sets. No number leans on a test part of a real label
+set: not on the test folders of ROSE-1, not on regions 31 to 55 of those tracings, and not
+on OCTA-500.
 
 ### 12.14 What is not in the package
 
@@ -2799,8 +2908,8 @@ ROSE-1, not on regions 31 to 55 of those tracings, and not on OCTA-500.
   a field beside the fovea, and parameters of the right form with which a rule of the beds
   says nothing, are refused when the eye has been grown and written (section 7).
 - **The whole eye.** Fields lie on the fine mesh (12.11), and the largest that was built
-  for this document has 6 mm; the node table, a dataset and the voxel volume know no depth
-  and no capillary (section 8), and no command writes a dataset of networks.
+  for this document has 12 mm, at the fovea; the node table, a dataset and the voxel volume
+  know no depth and no capillary (section 8), and no command writes a dataset of networks.
 - **An instrument.** A network is geometry. What an OCT angiography device would show of
   it (its slabs, its resolution, its noise, the shadows of the vessels above) is not
   modelled, and no picture of the beds has been judged by anyone.
@@ -2822,6 +2931,11 @@ Only sources whose statements were checked against the publication or its abstra
 - Gabriele ML et al. 2007. Invest Ophthalmol Vis Sci 48:3154-60. doi:10.1167/iovs.06-1416
 - Gariano RF, Iruela-Arispe ML, Hendrickson AE. 1994. Invest Ophthalmol Vis Sci 35:3442-55.
 - Garrity ST et al. 2017. Invest Ophthalmol Vis Sci 58:5548-55. doi:10.1167/iovs.17-22036
+- Giarratano Y et al. 2020. Transl Vis Sci Technol 9(13):5. doi:10.1167/tvst.9.13.5 (55
+  regions of OCT angiograms of 11 participants in which one rater marked the vessels by
+  hand, pixel by pixel: the hand tracings of capillaries of this document, with the data
+  at doi:10.7488/ds/2729; the numbers of B4 were measured on regions 1 to 30, and
+  [validation.md](validation.md), section 1, says what is known of the terms of the data)
 - Hao J et al. 2022. IEEE Trans Med Imaging 41:3969-80. doi:10.1109/TMI.2022.3202183 (the
   ROSE-O dataset; [validation.md](validation.md), section 1, has the terms of its use)
 - Hood DC et al. 2008. J Glaucoma 17:519-28. doi:10.1097/IJG.0b013e3181629a02

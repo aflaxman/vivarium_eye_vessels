@@ -790,6 +790,15 @@ def superficial_places(
        ring between neighbours and the tips that leave the ring outward: one per
        ``ring_spoke_every`` of ring, ``ring_spoke_lean_deg`` off the direction from
        the fovea to either side, with one free step.
+
+    Two limits are those of the generator with which the pattern was built and
+    measured, and are kept. Places can stand at one point: a node of a venous twig of
+    ``vein_strip_from_um`` and more can be listed by 1, with two tips, and again by 2,
+    with one; and where an artery and a vein of the drawn table cross, a node of each
+    can be a place, which happens with every row drawn. A capillary that comes to such
+    a point joins the place that is listed first. And the distance along a twig is
+    summed from row to row over the rows that are nodes of the box, so a twig that
+    leaves the box and comes back is measured straight across what lies outside.
     """
     eye = _eye(plan, drawn, fields, params)
     p, key, layers = eye.p, eye.key, plan.layers

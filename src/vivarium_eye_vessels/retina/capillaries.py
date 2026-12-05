@@ -88,8 +88,10 @@ above that of its tree: the description of the network lists both for every root
 (``flow``). Near the border of what is saved a flow depends on where the field was
 cut; flows are to be read in the field proper.
 
-**What is refused**, with ``ValueError``: a field that does not lie on the finely meshed
-part of the retina (:func:`check_field`); a field whose saved square comes so near the
+**What is refused**, with ``ValueError``: a field of an eye that is not finished, whose
+development is not complete or was ended by the step limit of the growth engine
+(:func:`unfinished`); a field that does not lie on the finely meshed part of the retina
+(:func:`check_field`); a field whose saved square comes so near the
 fovea that it holds innermost vessels of a bed while its built box does not hold the
 fovea, which a halo that is too small does; a plan of another eye, of another node
 table or made with other parameters, and a layer model that is not the plan's;
@@ -577,6 +579,38 @@ def check_field(
     return float((1.0 - reach) * min(axis_x, axis_y))
 
 
+def unfinished(state: dict[str, Any]) -> str:
+    """Why the eye of a growth state is no finished eye; nothing if it is one.
+
+    An eye is finished when its development is complete and was not ended by the step
+    limit of the growth engine (``max_steps``), which stops development whatever its
+    state: the engine calls that complete as well, but the retina may then not be
+    vascularised. The capillary beds are those of a finished eye, so a field of any
+    other is refused (:func:`network`). The words are those in which a dataset and a
+    simulation say the same of an eye (``dataset.unfinished``), and a test holds the
+    two together. A state that does not say whether its eye is finished is refused
+    with ``ValueError``.
+    """
+    try:
+        done, step, day = bool(state["done"]), int(state["step"]), state["time_days"]
+        limit = int(state["params"]["max_steps"])
+    except (KeyError, IndexError, TypeError, ValueError):
+        raise ValueError(
+            "A field is built on the eye of a growth state, as plexus.init_state and "
+            "plexus.run give it; this one does not say whether the development of its "
+            "eye is complete (state['done'], state['step'], state['time_days'] and "
+            "state['params']['max_steps'])."
+        ) from None
+    if not done:
+        return f"its development is not complete at step {step}"
+    if step >= limit:
+        return (
+            f"its development was ended by the step limit of the growth engine (max_steps "
+            f"= {limit}) on day {day:g}, which may be before its retina was vascularised"
+        )
+    return ""
+
+
 def _begin(
     state: dict[str, Any],
     nodes: pd.DataFrame,
@@ -595,6 +629,13 @@ def _begin(
             "Whether the flow of a network is solved is said with True or False "
             f"(flow); got {flow!r}."
         )
+    try:
+        seed = operator.index(state["seed"])
+    except (KeyError, IndexError, TypeError):
+        raise ValueError(
+            "A field is built on the eye of a growth state, as plexus.init_state and "
+            f"plexus.run give it; got {type(state).__name__} without the seed of an eye."
+        ) from None
     if plan is not None:
         if not isinstance(plan, EyePlan):
             raise ValueError(
@@ -627,18 +668,20 @@ def _begin(
                 "The layers of a field are the layer model of its eye, a layers.Layers; "
                 f"got {type(layers).__name__}."
             )
-    try:
-        seed = operator.index(state["seed"])
-    except (KeyError, IndexError, TypeError):
-        raise ValueError(
-            "A field is built on the eye of a growth state, as plexus.init_state and "
-            f"plexus.run give it; got {type(state).__name__} without the seed of an eye."
-        ) from None
     if layers.seed != seed or (plan is not None and plan.seed != seed):
-        whose = "plan" if plan is not None and plan.seed != seed else "layers"
+        of_the_plan = plan is not None and plan.seed != seed
+        whose = "The plan of this field is that" if of_the_plan else "The layers are those"
         raise ValueError(
-            f"The {whose} of this field are those of another eye than the growth state, "
-            f"which is the eye of seed {seed}."
+            f"{whose} of another eye than the growth state, which is the eye of seed "
+            f"{seed}."
+        )
+    not_finished = unfinished(state)
+    if not_finished:
+        raise ValueError(
+            f"A field is built on a finished eye, and the eye of seed {seed} is none: "
+            f"{not_finished}. The capillary beds are grown between the arterioles and "
+            "venules of an eye whose development is complete: grow the eye to its end "
+            "(plexus.run), or give the growth engine more steps."
         )
     if not isinstance(nodes, pd.DataFrame):
         raise ValueError(
@@ -2300,8 +2343,8 @@ def network(
     format (:mod:`~vivarium_eye_vessels.retina.interchange`), which
     ``interchange.save`` writes as four files.
 
-    ``state`` is the growth state of the eye and ``nodes`` its node table; both are
-    read and not changed. ``centre`` is the centre of the field, (x, y) in mm, and
+    ``state`` is the growth state of a finished eye and ``nodes`` its node table; both
+    are read and not changed. ``centre`` is the centre of the field, (x, y) in mm, and
     ``side`` its side in mm. What is saved is the field and a margin about it
     (``margin`` of the parameters); it is built with a halo beyond the margin
     (``halo``), so that the same place holds the same vessels in every field of the
@@ -2326,7 +2369,9 @@ def network(
     flow is conserved and uneven, and near the border of what is saved it depends on
     where the field was cut (the module says more).
 
-    Raises ``ValueError`` for a field that cannot be built: one that does not lie on
+    Raises ``ValueError`` for a field that cannot be built: one of an eye that is not
+    finished, whose development is not complete or was ended by the step limit of the
+    growth engine (:func:`unfinished`); one that does not lie on
     the fine mesh of the eye (:func:`check_field`); one that saves tissue so near the
     fovea that it can hold the innermost vessels of a bed while its built box does not
     hold the fovea, for which the halo is too small; a plan or layers of another eye,

@@ -106,6 +106,7 @@ from __future__ import annotations
 
 import math
 import operator
+from collections.abc import Mapping
 from numbers import Integral, Real
 from typing import Any, Self
 
@@ -434,7 +435,9 @@ def _number(value: Any, name: str, default: Any) -> float:
 def parameters(params: dict[str, Any] | None = None) -> dict[str, Any]:
     """``LAYER_PARAMS`` with the entries of ``params`` in place of the defaults.
 
-    A name that the layer model does not have is an error: it would otherwise make the
+    ``params`` is a dictionary of overrides, each under its name, or None for the
+    defaults; anything else is an error. A name that the layer model does not have is
+    an error: it would otherwise make the
     retina of the defaults without a word. So is a value of another kind than its
     default (text, true or false, a list for a number, a number that is not finite) and
     a list of another length than its default has. Two values are held to what they
@@ -442,8 +445,14 @@ def parameters(params: dict[str, Any] | None = None) -> dict[str, Any]:
     above 0. Every value comes back as a number or as a tuple of numbers, whatever kind
     of whole number, list or array it was given as.
     """
+    if params is not None and not isinstance(params, Mapping):
+        raise ValueError(
+            "The parameters of the layer model are given as a dictionary of overrides of "
+            "layers.LAYER_PARAMS, each under its name, or as None for the defaults; got "
+            f"{type(params).__name__}."
+        )
     given = dict(params or {})
-    unknown = sorted(set(given) - set(LAYER_PARAMS))
+    unknown = sorted(set(given) - set(LAYER_PARAMS), key=str)
     if unknown:
         raise ValueError(
             f"Unknown parameters of the layer model: {unknown}. "

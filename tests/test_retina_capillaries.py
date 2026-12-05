@@ -35,7 +35,6 @@ import ast
 import copy
 import dataclasses
 import hashlib
-import importlib
 import json
 import math
 import random
@@ -54,6 +53,7 @@ from conftest import (
     field_in_a_process,
 )
 from reference import compare, convert, record_stages, sources
+from reference.other_environment import matched, numpy_features_beyond_avx2
 from scipy import sparse
 from scipy.sparse import csgraph
 from scipy.spatial import cKDTree
@@ -65,9 +65,12 @@ from vivarium_eye_vessels.retina import (
     bed_params,
     beds,
     capillaries,
+    dataset,
     interchange,
     nerve_fibre,
+    network,
     places,
+    plexus,
     tissue,
     wiring,
 )
@@ -122,48 +125,6 @@ def ends_of(count: int, a: np.ndarray, b: np.ndarray, pieces: np.ndarray) -> np.
     return at
 
 
-def matched(ours: Tables, theirs: Tables, within: float = 1e-9) -> dict[str, Any]:
-    """Two networks of the format held together by the places of their nodes.
-
-    A node has a partner when a node of the other network lies within ``within`` mm of
-    it in (x, y, depth); a piece when a piece of the other joins the partners of its
-    two ends. Given: the numbers of nodes and of pieces without a partner in either
-    network (``nodes_alone``, ``pieces_alone``), how far the loneliest node lies from
-    any node of the other (``farthest``, mm), and the matched pieces as rows of the two
-    segment tables (``ours``, ``theirs``).
-    """
-    (nodes, pieces), (other_nodes, other_pieces) = ours, theirs
-    place = nodes[["x", "y", "depth"]].to_numpy()
-    other_place = other_nodes[["x", "y", "depth"]].to_numpy()
-    tree, other_tree = cKDTree(place), cKDTree(other_place)
-    far, partner = other_tree.query(place, distance_upper_bound=within)
-    partner = np.where(np.isfinite(far), partner, -1)
-    back, _ = tree.query(other_place, distance_upper_bound=within)
-    lone, other_lone = partner < 0, ~np.isfinite(back)
-    farthest = 0.0
-    if lone.any():
-        farthest = max(farthest, float(other_tree.query(place[lone])[0].max()))
-    if other_lone.any():
-        farthest = max(farthest, float(tree.query(other_place[other_lone])[0].max()))
-    count = len(other_place)
-    a, b = (partner[end] for end in columns(pieces, "a", "b"))
-    other_a, other_b = columns(other_pieces, "a", "b")
-    pair = np.where((a >= 0) & (b >= 0), np.minimum(a, b) * count + np.maximum(a, b), -1)
-    other_pair = np.minimum(other_a, other_b) * count + np.maximum(other_a, other_b)
-    order = np.argsort(other_pair, kind="stable")
-    at = np.minimum(np.searchsorted(other_pair[order], pair), len(order) - 1)
-    found = (pair >= 0) & (other_pair[order][at] == pair)
-    met = np.zeros(len(other_pair), dtype=bool)
-    met[order[at[found]]] = True
-    return {
-        "nodes_alone": (int(lone.sum()), int(other_lone.sum())),
-        "farthest": farthest,
-        "pieces_alone": (int((~found).sum()), int((~met).sum())),
-        "ours": np.flatnonzero(found),
-        "theirs": order[at[found]],
-    }
-
-
 def labels_agree(ours: Tables, theirs: Tables, pairs: dict[str, Any]) -> bool:
     """Whether the matched pieces of two networks are the same vessels: kind, bed and
     role equal, and the same groups by pathway, whatever the pathways are called."""
@@ -192,7 +153,10 @@ def labels_agree(ours: Tables, theirs: Tables, pairs: dict[str, Any]) -> bool:
 # with another lumen, in eyes of 132,000 to 148,000 nodes and 138,000 to 155,000
 # pieces). The package differs from the saved networks by as much there: 2 to 4 nodes
 # more or fewer, 22 to 85 nodes without a partner, the farthest 0.032 mm away, 33 to
-# 110 pieces alone and 6 to 17 matched pieces with another lumen.
+# 110 pieces alone and 6 to 17 matched pieces with another lumen. The prototype's
+# numbers are measured by ``python -m reference.other_environment``, run from
+# ``tests`` with numpy's AVX-512 code switched off; whoever changes a tolerance
+# measures again.
 ELSEWHERE = {
     "nodes_more_or_fewer": 3 * 4 / 132_000,
     "nodes_alone": 3 * 0.62e-3,
@@ -1116,7 +1080,7 @@ def test_the_description_of_a_field_says_what_it_was_built_of(
         "centre": list(build.centre),
         "side": build.side,
         "margin": 0.4,
-        "built_beyond": 1.0,
+        "built_beyond": 1.5,
         "to_fine_edge": room,
     }
     assert room > 0
@@ -1363,6 +1327,57 @@ def test_a_field_refuses_what_it_cannot_be_built_of(
         capillaries.check_field({}, centre, side, {})
     with pytest.raises(ValueError, match="The side of a field"):
         capillaries.check_field(state, centre, 0.0, {})
+
+
+COARSE_PLEXUS = {"h": 0.4, "h_macula": 0.3, "h_coarse": 1.0}
+
+
+def test_a_field_is_built_on_a_finished_eye_and_on_no_other() -> None:
+    """The capillary beds are those of a finished eye. A field of an eye whose
+    development is not complete, or was ended by the step limit of the growth engine,
+    is refused with ``ValueError`` before anything is built, in the words in which a
+    dataset and a simulation say the same of such an eye (``dataset.unfinished``); so
+    is a state that does not say whether its eye is finished. The plan of an eye can
+    still be made of an unfinished one: it is the field that is refused. Shown on an
+    eye of a coarse plexus, which takes a second to grow."""
+    seed, centre, side = 7, (0.0, 0.0), 1.0
+    growing = plexus.init_state(seed, COARSE_PLEXUS)
+    for _ in range(3):
+        plexus.step(growing)
+    cut_short = plexus.run(seed, {**COARSE_PLEXUS, "max_steps": 5})
+    finished = plexus.run(seed, COARSE_PLEXUS)
+    assert capillaries.unfinished(finished) == dataset.unfinished(finished) == ""
+    for state, words in (
+        (growing, "its development is not complete at step 3"),
+        (cut_short, "ended by the step limit of the growth engine .max_steps = 5. on day"),
+    ):
+        reason = dataset.unfinished(state)
+        assert reason and capillaries.unfinished(state) == reason
+        table = network.vessel_network(state, seed)
+        assert len(table) > 100
+        with pytest.raises(ValueError, match=words) as refused:
+            capillaries.network(state, table, centre, side)
+        message = str(refused.value)
+        assert message.startswith(
+            f"A field is built on a finished eye, and the eye of seed {seed} is none: "
+        )
+        assert reason in message
+        # before anything is built, and with a plan as without one
+        plan = wiring.eye_plan(state, table)
+        with pytest.raises(ValueError, match="A field is built on a finished eye"):
+            capillaries._begin(state, table, centre, side, None, None, plan, False, None)
+    for missing in ("done", "step", "time_days"):
+        silent = {name: value for name, value in finished.items() if name != missing}
+        with pytest.raises(ValueError, match="does not say whether the development"):
+            capillaries.unfinished(silent)
+        with pytest.raises(ValueError, match="does not say whether the development"):
+            capillaries.network(silent, network.vessel_network(finished, seed), centre, side)
+    # the field of the finished eye is begun
+    table = network.vessel_network(finished, seed)
+    assert (
+        capillaries._begin(finished, table, centre, side, None, None, None, False, None).side
+        == side
+    )
 
 
 def test_the_parameters_and_the_layers_of_a_field_are_those_of_the_beds(
@@ -1899,6 +1914,340 @@ def test_the_vessels_between_the_beds_run_from_an_upper_bed_to_a_lower(
         assert set(zip(ends[came].tolist(), arrival[came].tolist())) <= joined
 
 
+@pytest.mark.parametrize("lower", (INTERMEDIATE, DEEP))
+def test_a_tip_at_the_inner_edge_joins_a_vessel_of_a_bed_above_within_50_um(
+    lower: int, fovea_field: Any
+) -> None:
+    """How far a tip that arrives at the inner edge of a deeper bed looks for a vessel
+    of a bed above (``rise_reach``), in the numbers of the default. Growth is told
+    that such a vessel is near where a node of a bed above lies within 50 um in the
+    plane: 49.9 um away it is, 50.1 um away it is not, in every direction. And the end
+    of a tip that joined the bed above gets its capillary from the nearest such node
+    within that reach and one ten-thousandth more, which is there so that the last
+    digit of a distance does not untie what growth saw: with one node above that lies
+    49.9 um from the end of one such tip, that end has its capillary, and with the
+    node 50.1 um from it, it has none. A field has few such ends and none of them
+    near the limit, so no pinned field notices a reach that is a tenth longer or
+    shorter: this test is what holds the number."""
+    build = fovea_field
+    assert build.fields.near_fovea and build.params["rise_reach"] == 0.05
+    at = np.array([[0.31, 0.22]])
+    near = capillaries._in_reach_of(build, cKDTree(at))
+    assert near is not None and capillaries._in_reach_of(build, None) is None
+    around = np.linspace(0.0, 2 * np.pi, 13)
+    for away, found in ((0.0499, True), (0.0501, False)):
+        x, y = at[0, 0] + away * np.cos(around), at[0, 1] + away * np.sin(around)
+        assert (near(x, y) == found).all(), away
+
+    grown = build.beds[lower]
+    rises = grown.bed.rises
+    ends = rises[["x", "y"]].to_numpy()
+    of_end = grown.node[rises["node"].to_numpy()]
+    assert len(rises) >= 5
+    above = np.array([0], dtype=np.int64)
+    arrivals = int((grown.place_node[: len(build.beds[lower - 1].bed.dives)] >= 0).sum())
+    before = len(build.graph.a)
+    for away, tied in ((0.0499, True), (0.0501, False)):
+        one = ends[0] + np.array([away, 0.0])
+        trial = dataclasses.replace(build, graph=copy.deepcopy(build.graph))
+        standing = len(trial.graph.a)
+        capillaries._capillaries_of_tips(trial, lower, cKDTree(one[None, :]), above)
+        added = slice(standing + arrivals, None)
+        assert len(trial.graph.a) >= standing + arrivals
+        assert (trial.graph.a[added] == above[0]).all()
+        assert (trial.graph.role[added] == BETWEEN).all()
+        in_reach = np.hypot(*(ends - one).T) <= 0.05 * 1.0001
+        assert set(trial.graph.b[added].tolist()) == set(of_end[in_reach].tolist())
+        assert bool(in_reach[0]) == tied == (of_end[0] in trial.graph.b[added])
+    # the graph of the fixture is as it was: every trial wrote into a copy
+    assert len(build.graph.a) == before
+
+
+@pytest.mark.parametrize("fixture", ("small_field", "small_field_under_the_other_rule"))
+def test_an_inlet_of_the_deep_bed_comes_from_the_node_of_the_largest_lean(
+    fixture: str, request: pytest.FixtureRequest
+) -> None:
+    """An inlet of the deep bed is a capillary from the intermediate bed to a node of
+    the deep bed that is far from where that bed is drained. It leaves the node of the
+    intermediate bed within 0.06 mm in the plane that has the largest lean, the one
+    that lies nearest to where the intermediate bed is fed and farthest from where it
+    is drained, and of several such nodes the first made. Held on the capillaries from
+    the intermediate to the deep bed that are longer in the plane than 0.05 mm, which
+    no other rule lays (a capillary at a hashed node comes from within 0.045 mm, and
+    one of a tip that changed beds from within ``rise_reach``): each leaves the node of
+    the largest lean in its reach, and in dozens of them the nodes in reach differ in
+    their lean, so that the least would be another node."""
+    build = request.getfixturevalue(fixture)
+    graph, between = build.graph, build.between
+    top, low = build.beds[INTERMEDIATE], build.beds[DEEP]
+    of_top = np.full(len(graph.x), -1, dtype=np.int64)
+    of_top[top.nodes] = np.arange(len(top.nodes))
+    of_low = np.full(len(graph.x), -1, dtype=np.int64)
+    of_low[low.nodes] = np.arange(len(low.nodes))
+    a, b, role = columns(between, "a", "b", "role")
+    apart = np.hypot(graph.x[a] - graph.x[b], graph.y[a] - graph.y[b])
+    assert build.params["rise_reach"] <= 0.05
+    inlets = np.flatnonzero(
+        (role == BETWEEN) & (of_top[a] >= 0) & (of_low[b] >= 0) & (apart > 0.05 + 1e-9)
+    )
+    assert len(inlets) > 100 and apart[inlets].max() <= 0.06 + 1e-12
+    lean = top.bed.lean[top.of_bed]
+    tree = cKDTree(top.xy)
+    told_apart = 0
+    for inlet in inlets:
+        in_reach = sorted(tree.query_ball_point(low.xy[of_low[b[inlet]]], 0.06))
+        leans = lean[in_reach]
+        assert in_reach[int(np.argmax(leans))] == of_top[a[inlet]]
+        told_apart += in_reach[int(np.argmin(leans))] != of_top[a[inlet]]
+    assert told_apart > 50
+    # and such a node of the deep bed lies far from where its bed is drained
+    far = build.params["deep_inlets"][1]
+    assert (low.bed.way_out[low.of_bed][of_low[b[inlets]]] > far).all()
+
+
+def lumen_of_a_cell(build: Any, x: np.ndarray, y: np.ndarray, draw: int) -> np.ndarray:
+    """The radius (mm) of a capillary between beds that is named by the 1 um cell of a
+    place and the number of a draw, in the numbers of the defaults: half the capillary
+    lumen of the eye times exp(0.10 n), held within 0.62 and 1.45, where n is the
+    normal number that the tissue has for the cell and the draw among its lumens."""
+    own = tissue.hash_normal(
+        build.key, tissue.STREAMS["lumen"], *tissue.cell_names(x, y), draw
+    )
+    return 0.5 * build.lumen * np.clip(np.exp(0.10 * own), 0.62, 1.45)
+
+
+def number_of_a_cell(build: Any, xy: np.ndarray, draw: int) -> np.ndarray:
+    """The number in [0, 1) that the tissue has for the 1 um cell of a place and a
+    draw among the numbers by which capillaries between beds are chosen."""
+    cells = tissue.cell_names(xy[:, 0], xy[:, 1])
+    return tissue.hash01(build.key, tissue.STREAMS["bridge"], *cells, draw)
+
+
+@pytest.mark.parametrize("fixture", ("fovea_field", "small_field"))
+def test_every_capillary_between_two_beds_is_laid_by_one_of_four_rules(
+    fixture: str, request: pytest.FixtureRequest
+) -> None:
+    """The capillaries between the beds of a field, as they stand before the bed of
+    the nerve fibre layer is laid: every one of them is laid by one of four rules, in
+    this order, and the rules lay no other. In the numbers of the defaults:
+
+    where a tip left a bed, from its end to the node that its arrival became in the
+    bed below, if a piece came to it, with the lumen of the end under the draw 11;
+    and to the end of a tip of the intermediate or the deep bed that joined the bed
+    above, from the nearest node of the beds above it within 50 um and one
+    ten-thousandth more, with the lumen of the end under the draw 12: for the
+    intermediate bed first, then for the deep bed;
+
+    at a node of the intermediate bed that the tissue chooses: its number under the
+    draw 11 is below the share that a step of a tip, 0.010 mm, has of 9.0 mm of
+    vessel per mm^2 in the length that is asked of the bed there, or the node lies on
+    the inner edge of its bed and its number under the draw 12 is below 0.085, which
+    is 8.5 nodes on a mm of edge. It gets a capillary from the nearest node of the
+    superficial bed where that lies within 0.045 mm in the plane, and none where it
+    lies farther, with the lumen of the node under the draw 11;
+
+    at a node of the deep bed likewise, with 1.7 per mm^2, the draws 13 and 14, and
+    the nearest node of the intermediate bed;
+
+    and at a node of the deep bed whose way to a draining place is longer than 0.09
+    mm and whose number under the draw 15 is below the share that a step has of 25
+    per mm^2: from the node of the intermediate bed within 0.06 mm that has the
+    largest lean, of equal ones the first made, with the lumen of the node under the
+    draw 16.
+
+    Each runs from its node of the upper bed to its node of the lower. Either bed of
+    a field has a dozen nodes that the edge alone chooses, and the intermediate bed
+    dozens of chosen nodes with no node above them in reach."""
+    build = request.getfixturevalue(fixture)
+    a, b, role, radius = columns(build.between, "a", "b", "role", "radius")
+    laid = role == BETWEEN
+    expected: list[tuple[np.ndarray, np.ndarray, np.ndarray]] = []
+
+    for lower in (INTERMEDIATE, DEEP):
+        grown, upper = build.beds[lower], build.beds[lower - 1]
+        left = upper.bed.dives
+        arrival = grown.place_node[: len(left)]
+        came = arrival >= 0
+        ends = left[["x", "y"]].to_numpy()[came]
+        expected.append(
+            (
+                upper.node[left["node"].to_numpy()][came],
+                arrival[came],
+                lumen_of_a_cell(build, ends[:, 0], ends[:, 1], 11),
+            )
+        )
+        above = [build.beds[bed] for bed in range(lower - 1, 0, -1)]
+        tree = cKDTree(np.vstack([bed.xy for bed in above]))
+        numbers = np.concatenate([bed.nodes for bed in above])
+        rises = grown.bed.rises
+        ends = rises[["x", "y"]].to_numpy().reshape(-1, 2)
+        apart, nearest = tree.query(ends, distance_upper_bound=0.05 * 1.0001)
+        tied = np.isfinite(apart)
+        assert tied.sum() >= 5
+        expected.append(
+            (
+                numbers[nearest[tied]],
+                grown.node[rises["node"].to_numpy()][tied],
+                lumen_of_a_cell(build, ends[tied, 0], ends[tied, 1], 12),
+            )
+        )
+
+    by_the_edge_alone, out_of_reach = {}, {}
+    for lower, per_mm2, draw in ((INTERMEDIATE, 9.0, 11), (DEEP, 1.7, 13)):
+        low, top = build.beds[lower], build.beds[lower - 1]
+        asked = build.fields.length(lower, low.xy[:, 0], low.xy[:, 1])
+        on_edge = low.bed.on_edge[low.of_bed]
+        assert on_edge.sum() > 100 and asked[on_edge].min() >= 1.0
+        by_area = number_of_a_cell(build, low.xy, draw) < per_mm2 * 0.010 / np.maximum(
+            asked, 1.0
+        )
+        by_edge = on_edge & (number_of_a_cell(build, low.xy, draw + 1) < 0.085)
+        chosen = np.flatnonzero(by_area | by_edge)
+        apart, nearest = cKDTree(top.xy).query(low.xy[chosen])
+        near = apart <= 0.045
+        by_the_edge_alone[lower] = int((by_edge & ~by_area)[chosen[near]].sum())
+        out_of_reach[lower] = int((~near).sum())
+        at = low.xy[chosen[near]]
+        expected.append(
+            (
+                top.nodes[nearest[near]],
+                low.nodes[chosen[near]],
+                lumen_of_a_cell(build, at[:, 0], at[:, 1], draw),
+            )
+        )
+    assert min(by_the_edge_alone.values()) >= 10 and out_of_reach[INTERMEDIATE] >= 40
+
+    low, top = build.beds[DEEP], build.beds[INTERMEDIATE]
+    asked = build.fields.length(DEEP, low.xy[:, 0], low.xy[:, 1])
+    far = low.bed.way_out[low.of_bed] > 0.09
+    drawn = number_of_a_cell(build, low.xy, 15) < 25.0 * 0.010 / np.maximum(asked, 1.0)
+    lean = top.bed.lean[top.of_bed]
+    tree = cKDTree(top.xy)
+    inlets = []
+    for node in np.flatnonzero(far & drawn):
+        in_reach = sorted(tree.query_ball_point(low.xy[node], 0.06))
+        if in_reach:
+            inlets.append((in_reach[int(np.argmax(lean[in_reach]))], node))
+    assert len(inlets) > 100
+    from_node, to_node = (np.array(column) for column in zip(*inlets))
+    at = low.xy[to_node]
+    expected.append(
+        (
+            top.nodes[from_node],
+            low.nodes[to_node],
+            lumen_of_a_cell(build, at[:, 0], at[:, 1], 16),
+        )
+    )
+
+    first, second, lumen = (np.concatenate(column) for column in zip(*expected))
+    assert laid.sum() == len(first) > 2000
+    assert np.array_equal(a[laid], first) and np.array_equal(b[laid], second)
+    assert radius[laid] == pytest.approx(lumen, rel=1e-12, abs=0.0)
+
+
+@pytest.mark.parametrize("fixture", ("fovea_field", "small_field"))
+def test_the_points_between_two_nodes_lie_on_the_course_of_their_vessel(
+    fixture: str, request: pytest.FixtureRequest
+) -> None:
+    """The course of a vessel that is not drawn, in the numbers of the defaults. It is
+    cut into as many pieces as its length in space between its two nodes as grown
+    holds 12.5 um, and into one at least; a drawn piece is one piece. Every node is
+    displaced by the waviness of the tissue: 4.5 um times its share of the waviness
+    times the two noises of the plan at its place, where a node of a drawn vessel has
+    no share and a node of the bed of the nerve fibre layer 0.35.
+
+    Where a vessel names no node before or after it, its points between lie on its
+    straight line at the shares t = k / pieces from its first node, are moved to its
+    left by bow and swing times its length in the plane, and are then displaced by
+    the waviness with a share that lies between those of its two ends as t does;
+    their depth lies on the straight line. The swing is 0.05 x (0.5 + h_3) x
+    sin(pi t) x sin(2 pi ((0.7 + 0.8 h_2) t + h_4)), times the sum of the shares of
+    the waviness of the two ends where that is less than one: a vessel of the
+    terminal ring, whose ends take 0.15 each, swings by three tenths of what a vessel
+    of the open bed does. The bow, 0.16 x (2 h_1 - 1) x sin(pi t), is that of a
+    vessel between beds and of a join of the bed of the nerve fibre layer; it is held
+    here where it is whole, farther than 34 um outside the declared outline of the
+    avascular zone. h_1 to h_4 are the four numbers that the plan has for the middle
+    of the straight line.
+
+    Every such vessel of a field is held, tens of thousands, each point to 1e-12 mm.
+    Dozens of them have ends that take less than the whole waviness between them, and
+    with the whole swing a point of theirs would lie up to 10 um elsewhere."""
+    build = request.getfixturevalue(fixture)
+    graph, course, plan = build.graph, build.courses, build.plan
+    nodes = len(graph.x)
+    a, b, share = graph.a, graph.b, graph.warp
+    xa, ya, xb, yb = graph.x[a], graph.y[a], graph.x[b], graph.y[b]
+    flat = np.hypot(xb - xa, yb - ya)
+    span = np.hypot(flat, graph.depth[b] - graph.depth[a])
+    drawn = np.isin(graph.role, (KEPT, STEM))
+    pieces = np.bincount(course.vessel, minlength=len(a))
+    stated = np.where(drawn, 1, np.maximum(1, np.ceil(span / 0.0125).astype(int)))
+    assert np.array_equal(pieces, stated) and (pieces[~drawn] >= 2).sum() > 20_000
+
+    assert (share[: len(build.drawn.x)] == 0.0).all()
+    assert (share[build.nerve_fibre.node] == 0.35).all() and len(build.nerve_fibre.node)
+    wave_x, wave_y = plan.warp(graph.x, graph.y)
+    assert np.abs(course.x[:nodes] - (graph.x + 0.0045 * share * wave_x)).max() <= 1e-12
+    assert np.abs(course.y[:nodes] - (graph.y + 0.0045 * share * wave_y)).max() <= 1e-12
+    assert np.array_equal(course.depth[:nodes], graph.depth)
+
+    # the pieces of a vessel stand together, from its first node through its points
+    # to its second: piece k of a vessel ends at its point k
+    first = np.cumsum(pieces) - pieces
+    number = np.arange(len(course.vessel)) - first[course.vessel]
+    assert np.array_equal(course.vessel, np.repeat(np.arange(len(a)), pieces))
+    assert np.array_equal(course.a[first], a)
+    assert np.array_equal(course.b[first + pieces - 1], b)
+    inner = np.flatnonzero(number < pieces[course.vessel] - 1)
+    assert np.array_equal(course.b[inner], course.a[inner + 1])
+    assert (course.b[inner] >= nodes).all()
+
+    middle_x, middle_y = 0.5 * (xa + xb), 0.5 * (ya + yb)
+    h = plan.course_draws(middle_x, middle_y)
+    bows = np.isin(graph.bed, (NERVE_FIBRE, BETWEEN_BEDS))
+    outline = build.fields.outline
+    whole = (
+        np.hypot(middle_x, middle_y) > np.hypot(outline[:, 0], outline[:, 1]).max() + 0.034
+    )
+    free = (graph.before < 0) & (graph.after < 0)
+    held = ~drawn & free & (~bows | whole)
+    assert (held & bows & (pieces >= 2)).sum() > 2000
+
+    rows = inner[held[course.vessel[inner]]]
+    of, point = course.vessel[rows], course.b[rows]
+    t = (number[rows] + 1) / pieces[of]
+    both = np.minimum(1.0, share[a[of]] + share[b[of]])
+    bow = np.where(bows[of], 0.16 * (2.0 * h[of, 0] - 1.0) * np.sin(np.pi * t), 0.0)
+    swing = (
+        0.05
+        * (0.5 + h[of, 2])
+        * np.sin(np.pi * t)
+        * np.sin(2.0 * np.pi * ((0.7 + 0.8 * h[of, 1]) * t + h[of, 3]))
+    )
+    part = share[a[of]] * (1.0 - t) + share[b[of]] * t
+    depth = graph.depth[a[of]] * (1.0 - t) + graph.depth[b[of]] * t
+    assert np.abs(course.depth[point] - depth).max() <= 1e-12
+
+    def placed(sideways: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        """The points at t of their vessels, moved to the left by a share of the
+        length in the plane and displaced by the waviness."""
+        x = xa[of] + t * (xb[of] - xa[of]) - sideways * (yb[of] - ya[of])
+        y = ya[of] + t * (yb[of] - ya[of]) + sideways * (xb[of] - xa[of])
+        wave_x, wave_y = plan.warp(x, y)
+        return x + 0.0045 * part * wave_x, y + 0.0045 * part * wave_y
+
+    x, y = placed(bow + swing * both)
+    assert len(rows) > 20_000
+    assert np.hypot(course.x[point] - x, course.y[point] - y).max() <= 1e-12
+
+    less = both < 1.0
+    assert len(np.unique(of[less])) >= 60
+    x, y = placed(bow + swing)
+    elsewhere = np.hypot(course.x[point] - x, course.y[point] - y)
+    assert elsewhere[less].max() > 0.008 and elsewhere[~less].max() <= 1e-12
+
+
 def no_row_under_15_um(
     nodes: pd.DataFrame, layers: Layers, params: dict[str, Any]
 ) -> pd.DataFrame:
@@ -2289,36 +2638,25 @@ def test_a_layer_model_of_ones_own_thins_the_bed_of_which_it_asks_nothing(
 OTHERWISE = {"nodes_alone": 3 * 5 / 39_475, "pieces_alone": 3 * 6 / 41_223}
 
 
-def numpy_features_beyond_avx2() -> list[str]:
-    """The sets of instructions beyond AVX2 for which numpy has code of its own and
-    which this processor has: what a process can be told to leave unused. None where
-    numpy does not say what it was built for."""
-    built: Any = None
-    for package in ("numpy._core", "numpy.core"):
-        try:
-            built = importlib.import_module(f"{package}._multiarray_umath")
-            break
-        except ImportError:
-            continue
-    has = getattr(built, "__cpu_features__", {})
-    return [
-        name
-        for name in getattr(built, "__cpu_dispatch__", [])
-        if has.get(name) and (name.startswith("AVX512") or name == "X86_V4")
-    ]
-
-
 def test_a_field_is_the_same_but_for_a_few_capillaries_where_numpy_computes_otherwise(
     capillary_eye_file: Path,
     small_field: Any,
     tmp_path: Path,
-    record_property: Callable[[str, object], None],
 ) -> None:
     """The small field is built in a process whose numpy is told to leave its AVX-512
     code unused, which gives an exponential or a cosine another last digit. It has
     the same number of nodes and of pieces within one in a thousand; all but a few
     have a partner within 1e-9 mm; and a piece with a partner has its labels, and its
     lumen within 1e-12 mm but for a few whose strand gathers other blood.
+
+    That process is handed the eye of this one: its growth state and its node table,
+    as a file. So the test holds what one node table gives in two numerical
+    environments, a few nodes of ten thousand. An eye that is grown in the other
+    environment as well can have a node table with a node more or fewer (the geometry
+    computes some functions with other instructions), and the beds about such a node
+    differ in more: a few nodes of a thousand were measured, each within some
+    hundredths of a millimetre of a partner (``python -m reference.other_environment``,
+    run from ``tests``, measures it for an eye). No test holds that case.
 
     Skipped where the processor has no such instructions or numpy computes the same
     without them: there the test says nothing."""
@@ -2341,16 +2679,18 @@ def test_a_field_is_the_same_but_for_a_few_capillaries_where_numpy_computes_othe
     assert abs(len(theirs[0]) - count) <= 1e-3 * count
     assert abs(len(theirs[1]) - pieces) <= 1e-3 * pieces
     pairs = matched(ours[:2], theirs[:2])
-    record_property("nodes_without_a_partner", pairs["nodes_alone"])
-    record_property("pieces_without_a_partner", pairs["pieces_alone"])
-    record_property("farthest_mm", pairs["farthest"])
+    print(
+        f"\nwithout a partner: {pairs['nodes_alone']} of {count} nodes and "
+        f"{pairs['pieces_alone']} of {pieces} pieces; the farthest partner "
+        f"{pairs['farthest']:.2e} mm away"
+    )
     assert max(pairs["nodes_alone"]) <= OTHERWISE["nodes_alone"] * count
     assert max(pairs["pieces_alone"]) <= OTHERWISE["pieces_alone"] * pieces
     mine, other = ours[1].iloc[pairs["ours"]], theirs[1].iloc[pairs["theirs"]]
     for name in ("kind", "bed", "role", "pathway", "tree_segment"):
         assert np.array_equal(mine[name].to_numpy(), other[name].to_numpy()), name
     lumen = np.abs(mine["radius"].to_numpy() - other["radius"].to_numpy())
-    record_property("pieces_with_another_lumen", int((lumen > 1e-12).sum()))
+    print(f"{int((lumen > 1e-12).sum())} pieces with a partner have another lumen")
     assert (lumen > 1e-12).sum() <= ELSEWHERE["other_lumen"] * pieces
     for name in ("seed", "field", "anat", "drawn"):
         assert theirs[2][name] == ours[2][name], name
@@ -2408,6 +2748,25 @@ def sampled(network: Any) -> np.ndarray:
     )
 
 
+# The parameters of the beds whose defaults the pin of the small field guards and no
+# other test where the data directory is empty: no test states what each of them
+# does to a field.
+THE_PIN_ALONE_GUARDS = (
+    "seed_dev_tight",
+    "second_dev_deg",
+    "room",
+    "gather_power",
+    "widest_arterial",
+    "density_lengths",
+    "edge_shift",
+    "edge_rough_lengths",
+    "axis_av_reach",
+    "axis_rim_from",
+    "axis_rim_share",
+    "axis_rim_lengths",
+    "axis_radial_reach",
+    "axis_vortex_reach",
+)
 # The small field of the eye of the fixtures as the package builds it, with every draw
 # its own, under each of the two rules for what a network draws of the node table:
 # measured where numpy computes as it did when the reference networks were made.
@@ -2530,7 +2889,18 @@ def test_the_small_field_is_the_field_that_is_pinned(
     of their nodes within 1e-9 mm and their lumen within 1e-12 mm, with their labels.
     Where numpy computes as it did when the numbers were taken, every count is the
     pinned one, lengths and lumens are the pinned ones to their last stored digit, and
-    so is the hash of what is whole in the field."""
+    so is the hash of what is whole in the field.
+
+    For the defaults of fourteen parameters of the beds this test is the one guard
+    where the data directory is empty: no test states what each of them does to a
+    field, and a default of one that is moved shows here and nowhere else. They are
+    ``seed_dev_tight``, ``second_dev_deg``, ``room``, ``gather_power``,
+    ``widest_arterial``, ``density_lengths``, ``edge_shift``, ``edge_rough_lengths``,
+    ``axis_av_reach``, ``axis_rim_from``, ``axis_rim_share``, ``axis_rim_lengths``,
+    ``axis_radial_reach`` and ``axis_vortex_reach``. Whoever sets one of them anew
+    measures the pin again and says so."""
+    for name in THE_PIN_ALONE_GUARDS:
+        assert name in bed_params.PARAMS, name
     build = request.getfixturevalue(fixture)
     in_force = capillary_fields.in_force() == build.params["stems"]
     assert (request.getfixturevalue("small_field") is build) == in_force

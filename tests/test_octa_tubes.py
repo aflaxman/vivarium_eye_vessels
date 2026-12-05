@@ -1,13 +1,15 @@
 """The rule of the truth in depth: pieces of vessel as tubes in space, laid on voxels.
 
-Three kinds of test. Planted tubes whose voxels can be worked out by hand: a level tube,
+Four kinds of test. Planted tubes whose voxels can be worked out by hand: a level tube,
 one at 45 degrees, one along the beam, two that cross, a free end, a bend, a shoulder
 where the radius changes. The function, which works on all pieces at once and draws the
 rows in bands, held against the same rule asked point by point (``by_points``): is this
 point within the radius of the piece? The question is asked every 0.01 um along every
 sample line, an end is then narrowed by halving, and the chords are rounded, merged and
-laid on the voxels one line at a time. And the volume that the voxels hold against the
-union of the tubes counted on lattice points, which knows no sample line.
+laid on the voxels one line at a time. The volume that the voxels hold against the
+union of the tubes counted on lattice points, which knows no sample line. And the chords
+of the module before their rounding against the closed form of a chord written out with
+Python's own numbers, to the last bit.
 
 The plane of most tests has 8 x 8 A-scans of 10 um with 4 x 4 sample lines each: line n
 of a side lies at 2.5 n + 1.25 um, and A-scan j holds the lines 4 j to 4 j + 3. A depth
@@ -20,6 +22,7 @@ package.
 
 import ast
 import hashlib
+import inspect
 import math
 import subprocess
 import sys
@@ -400,6 +403,102 @@ def steps(depth_um: float) -> int:
     return math.floor(depth_um * STEPS_PER_UM + 0.5)
 
 
+def chord_as_written(
+    a: Sequence[float], b: Sequence[float], r: float, qx: float, qy: float
+) -> tuple[float, float] | None:
+    """Top and bottom, um, of the lumen of the piece from a to b with the radius r on the
+    sample line at (qx, qy), or None where the line misses it: the closed form of a
+    chord with Python's own 64-bit numbers, one piece and one line at a time, every
+    operation in the order and with the brackets in which the rule is written."""
+    dx, dy, dz = b[0] - a[0], b[1] - a[1], b[2] - a[2]
+    long = math.sqrt((dx * dx + dy * dy) + dz * dz)
+    ux, uy, uz = (dx / long, dy / long, dz / long) if long > 0.0 else (0.0, 0.0, 0.0)
+    f = ux * ux + uy * uy
+    rr = r * r
+    wx, wy = qx - a[0], qy - a[1]
+    ww = wx * wx + wy * wy
+    parts = []
+    s = rr - ww
+    if s >= 0.0:
+        parts.append((a[2] - math.sqrt(s), a[2] + math.sqrt(s)))
+    vx, vy = qx - b[0], qy - b[1]
+    s = rr - (vx * vx + vy * vy)
+    if s >= 0.0:
+        parts.append((b[2] - math.sqrt(s), b[2] + math.sqrt(s)))
+    if f > 1e-12 and long > 0.0:
+        c = wx * ux + wy * uy
+        d = f * rr - (f * ww - c * c)
+        if d >= 0.0:
+            enter, leave = (c * uz - math.sqrt(d)) / f, (c * uz + math.sqrt(d)) / f
+            if abs(uz) > 1e-12:
+                p, q = (0.0 - c) / uz, (long - c) / uz
+                enter, leave = max(enter, min(p, q)), min(leave, max(p, q))
+                kept = True
+            else:
+                kept = 0.0 <= c <= long
+            if kept and leave > enter:
+                parts.append((a[2] + enter, a[2] + leave))
+    if not parts:
+        return None
+    top, bottom = min(part[0] for part in parts), max(part[1] for part in parts)
+    return (top, bottom) if bottom > top else None
+
+
+def the_chords_differ_from_the_form_as_written() -> int:
+    """How many chords of the module, before their rounding, are not those of
+    ``chord_as_written`` to the last bit, or are in one of the two alone: of 60 pieces
+    at random on each of four planes, two of them with a distance of the sample lines
+    that is no binary fraction, so that the order of the operations shows. Of every
+    eight pieces one is a ball, one runs along the beam, one is level, one is nearly
+    along the beam and one nearly level, on both sides of the two limits of the rule."""
+    differ = compared = 0
+    for pitch, rows in ((9.3, 8), (13.7, 6), (10.0, 8), (20.0, 4)):
+        plane = tubes.Plane(rows, rows, pitch, tubes.lines_per_a_scan(pitch))
+        rng = np.random.default_rng(int(pitch * 10))
+        count, side = 60, rows * pitch
+        a = rng.uniform([-8.0, -8.0, 5.0], [side + 8.0, side + 8.0, 70.0], size=(count, 3))
+        along = rng.uniform(-1.0, 1.0, size=(count, 3)) * [30.0, 30.0, 14.0]
+        sort = np.arange(count) % 8
+        along[sort == 0] = 0.0
+        along[sort == 1, :2] = 0.0
+        along[sort == 2, 2] = 0.0
+        along[sort == 3, :2] *= 1e-6
+        along[sort == 4, 2] *= 3e-12
+        pieces = tubes.Tubes(
+            np.stack([a, a + along], axis=1),
+            rng.uniform(0.3, 9.0, size=count),
+            np.full(count, 3),
+            np.full(count, 1),
+            np.arange(count),
+        )
+        ends, radius, _, _, _ = tubes._checked(pieces, plane)
+        lumens = tubes._lumens(ends, radius, np.ones(count, dtype=np.bool_), plane.line_um)
+        on_a_side = plane.lines * rows
+        batches = tubes._chords(lumens, plane.line_um, (0, on_a_side), (0, on_a_side))
+        of_the_module = {
+            (int(piece), int(row), int(column)): (float(top), float(bottom))
+            for batch in batches
+            for piece, row, column, top, bottom in zip(*batch)
+        }
+        as_written = {}
+        for piece in range(count):
+            first, second, r = ends[piece, 0].tolist(), ends[piece, 1].tolist(), radius[piece]
+            for row in range(on_a_side):
+                for column in range(on_a_side):
+                    qx, qy = (column + 0.5) * plane.line_um, (row + 0.5) * plane.line_um
+                    chord = chord_as_written(first, second, float(r), qx, qy)
+                    if chord is not None:
+                        as_written[(piece, row, column)] = chord
+        compared += len(of_the_module)
+        differ += len(set(of_the_module) ^ set(as_written))
+        differ += sum(
+            of_the_module[line] != as_written[line]
+            for line in set(of_the_module) & set(as_written)
+        )
+    assert compared > 5000
+    return differ
+
+
 def planted_network() -> tubes.Tubes:
     """Tubes whose numbers are the same on every machine: the three that are worked out
     by hand, a piece without length, a hair between the sample lines, two of one
@@ -473,6 +572,17 @@ def test_a_level_tube_has_the_units_of_the_plain_rule() -> None:
     agree_with_points(made, by_points(pieces), pieces)
     askew = planted(((8.3, 17.9, 33.4), (71.6, 58.2, 33.4), 3.7, 1, 1))
     agree_with_points(drawn(askew), by_points(askew), askew)
+    # every radius above 0 is drawn: the same tube with a lumen of 0.3 um, which the
+    # raster of the instrument would leave out, lies on the 24 lines under its axis
+    # from 39.85 to 40.15 um
+    thin = drawn(planted((*LEVEL[:2], 0.15)))
+    above, below = 40 * STEPS_PER_UM - steps(39.85), steps(40.15) - 40 * STEPS_PER_UM
+    assert (above, below) == (38, 38)
+    assert (thin["lumen"][7, 3, 1:7] == 4 * above).all()
+    assert (thin["lumen"][8, 3, 1:7] == 4 * below).all()
+    assert thin["lumen"].sum() == 24 * (above + below)
+    assert (thin["piece"][7:9, 3, 1:7] == 100).all()
+    assert thin["pieces_without_a_line"].tolist() == [0]
 
 
 def test_a_tube_at_45_degrees_has_its_true_height() -> None:
@@ -529,7 +639,8 @@ def test_a_tube_nearly_along_the_beam_is_the_tube_along_it() -> None:
     """A piece whose axis is nearer to the beam than a millionth of a radian is drawn as
     the span of its two balls, any other as a cylinder between two end planes. Across
     that limit nothing jumps: turned from the beam by a little less and by a little
-    more, a tube of 8 um has the shares of the tube along the beam."""
+    more, a tube of 8 um has the shares of the tube along the beam. Where the limit
+    lies shows on a tube that is long enough: a squared sine of 1e-12."""
     top, length, radius = np.array([33.1, 36.7, 20.3]), 40.4, 4.0
 
     def turned(angle: float, towards: float) -> dict[str, np.ndarray]:
@@ -558,6 +669,22 @@ def test_a_tube_nearly_along_the_beam_is_the_tube_along_it() -> None:
         abs(int(made["lumen"].sum()) - int(along["lumen"].sum()))
         < 1e-5 * along["lumen"].sum()
     )
+
+    def on_the_line(angle: float, beside: float) -> int:
+        """The units in the cell from 50 to 55 um of the one sample line that lies
+        ``beside`` um from the first node of a tube of 6 um and 4 mm, which begins
+        10 um deep and is turned from the beam, away from the line, by ``angle``."""
+        a = np.array([31.25 - beside, 31.25, 10.0])
+        b = a + 4000.0 * np.array([-math.sin(angle), 0.0, math.cos(angle)])
+        return int(drawn(planted((a, b, 3.0)))["lumen"][10, 3, 3])
+
+    # turned by 2e-6 rad, a squared sine of 4e-12, the tube is a cylinder: its axis
+    # leaves the line by 2 nm a mm, so a line 2.995 um beside it is inside for 2.5 mm
+    assert on_the_line(2e-6, 2.995) == 5 * STEPS_PER_UM
+    # turned by 0.5e-6 rad, 2.5e-13, it is the span of its two balls: a line 2.999 um
+    # beside the first node is in that ball, 10 um deep, and 3.001 um from the second,
+    # where a cylinder would hold it for 2 mm
+    assert on_the_line(0.5e-6, 2.999) == 0
 
 
 def test_two_tubes_that_cross_are_counted_once_and_the_wider_has_the_voxel() -> None:
@@ -763,8 +890,9 @@ def test_a_piece_of_no_length_is_a_ball_and_two_nodes_5_nm_apart_change_nothing(
     with_it = drawn(planted((a, middle, 3.3), (next_to, c, 3.3), (middle, next_to, 3.3)))
     for name in ("lumen", "piece", "kinds", "beds", "centreline"):
         assert np.array_equal(with_it[name], without[name]), name
-    # and a piece without a lumen has an axis and nothing else, also where it runs along
-    # the beam on a sample line, which passes through both of its nodes
+    # a piece with a radius of 0 is a piece all the same: it has no lumen and is named
+    # in no voxel, its axis is marked, and it is counted as a piece that no sample line
+    # meets, also where it runs along the beam on a line that passes through its nodes
     for ends in ((a, c), UPRIGHT[:2]):
         bare = drawn(planted((*ends, 0.0)))
         assert not bare["lumen"].any() and (bare["piece"] == -1).all()
@@ -948,6 +1076,17 @@ def test_a_tube_between_the_sample_lines_is_counted_and_its_centre_line_is_marke
         met["lumen"][8, 2:4, 3].tolist() == [met["lumen"][8, 2, 3]] * 2 and met["lumen"].any()
     )
     assert met["pieces_without_a_line"].tolist() == [0]
+    # a lumen that reaches the two rows of lines by a thousandth of a um has a chord of
+    # a quarter of a step on them, which is none: no line meets it
+    grazing = drawn(planted((*hair[:2], 1.2500001)))
+    assert not grazing["lumen"].any() and (grazing["piece"] == -1).all()
+    assert grazing["pieces_without_a_line"].tolist() == [1]
+    # lines run through every depth: the hair above the depth cells is counted, with
+    # no voxel on its centre line, and the wider one, which the lines meet there, is not
+    high = tuple((x, y, -31.0) for x, y, _ in hair[:2])
+    above = drawn(planted((*high, 1.0)))
+    assert above["pieces_without_a_line"].tolist() == [1] and not marked(above)
+    assert drawn(planted((*high, 1.3)))["pieces_without_a_line"].tolist() == [0]
     # with a wider vessel beside it, the count is of the hair alone; a piece that is
     # not drawn is not counted
     pair = planted(hair, LEVEL)
@@ -1025,6 +1164,15 @@ def test_units_are_conserved() -> None:
     layers = drawn(pieces, top_um=-25.0, step_um=2.5, count=50)["lumen"].astype(np.int64)
     assert np.array_equal(layers.reshape(10, 5, 8, 8).sum(axis=1), in_samples["lumen"])
     assert np.array_equal(layers[2:].reshape(24, 2, 8, 8).sum(axis=1), in_cells["lumen"])
+    # a chord end at exactly half a step is rounded upward, at the top as at the bottom.
+    # A ball of 2.5 um + 1/512 um on a sample line, 10 um deep, reaches from 1919.5 to
+    # 3200.5 steps under its centre: the steps 1920 to 3201, of which 2560 is the face
+    # between two cells. The two lines of its A-scan 2.5 um beside the centre have 25
+    # steps in either cell.
+    ball = ((31.25, 31.25, 10.0), (31.25, 31.25, 10.0), 2.5 + 1.0 / 512.0)
+    halves = drawn(planted(ball))["lumen"]
+    assert halves[1, 3, 3] == (2560 - 1920) + 2 * 25
+    assert halves[2, 3, 3] == (3201 - 2560) + 2 * 25
 
 
 # ---------------------------------------------------------------------------------------
@@ -1064,6 +1212,14 @@ def test_all_axis_length_lies_in_marked_voxels() -> None:
     # an axis that ends on a face has no length beyond it
     to_a_face = drawn(planted(((35.0, 35.0, 7.0), (35.0, 35.0, 10.0), 2.0)))
     assert marked(to_a_face) == {(1, 3, 3)}
+    # an axis that enters the depth cells through their top and leaves through their
+    # bottom is marked from the first cell to the last: along the beam, and sloped
+    upright = ((36.0, 37.0, -12.0), (36.0, 37.0, 93.0))
+    assert marked(drawn(planted((*upright, 2.0)))) == {(cell, 3, 3) for cell in range(16)}
+    sloped = ((11.3, 9.1, -17.0), (60.9, 51.7, 96.0))
+    through = marked(drawn(planted((*sloped, 2.0))))
+    assert through == set(passed(*sloped)[0])
+    assert {cell for cell, _, _ in through} == set(range(16))
     # and the lumen follows the same faces: a chord from 5 to 10 um is in cell 1 alone
     flat = drawn(planted(((31.25, 31.25, 7.5), (31.25, 31.25, 7.5), 2.5)))
     assert np.flatnonzero(flat["lumen"][:, 3, 3]).tolist() == [1]
@@ -1217,6 +1373,17 @@ def test_a_depth_step_of_12_5_um_is_3200_steps() -> None:
         assert np.array_equal(layers.reshape(20, 2, rows, columns).sum(axis=1), cells)
         assert np.array_equal(cells[0::5] + cells[1::5] + layers[4::10], made["lumen"][0::2])
         agree_with_points(made, by_points(pieces, plane, step_um=12.5, count=8), pieces)
+        # the centre line is found on the grid that is asked for: the voxels that the
+        # second axis passes by exact fractions, in samples of 12.5 um and in cells of
+        # 5 um from another top
+        a, b = pieces.ends_um[1]
+        alone = planted((a, b, 4.4))
+        in_samples = marked(drawn(alone, plane, step_um=12.5, count=8))
+        assert in_samples == set(passed(a, b, plane, step_um=12.5, count=8)[0])
+        in_cells = marked(drawn(alone, plane, top_um=-5.0, count=20))
+        assert in_cells == set(passed(a, b, plane, top_um=-5.0, count=20)[0])
+        assert len(in_cells) > len(in_samples) > 4
+        assert marked(made) == in_samples | {(sample, 2, 2) for sample in range(8)}
     # a top or a step that is no whole number of steps is refused, and so is a voxel of
     # more units than 16 bits hold
     pieces = planted(LEVEL)
@@ -1275,7 +1442,11 @@ def test_the_module_computes_with_five_operations() -> None:
     """Sums, differences, products, quotients and square roots of 64-bit numbers have one
     correctly rounded result; a power, a hypotenuse, a mean or a product of matrices of
     a numerical library need not have. The module uses exactly these names of numpy,
-    no power operator and no matrix product, and imports nothing but numpy."""
+    no power operator and no matrix product; it reaches numpy as ``np`` alone, imports
+    nothing else that computes and calls no builtin that does. The names say what the
+    operations are called, not in which order they stand: the chords of the module
+    before their rounding are those of the closed form written out with Python's own
+    numbers (``chord_as_written``), to the last bit."""
     source = Path(tubes.__file__)
     tree = ast.parse(source.read_text(encoding="utf-8"))
     of_numpy = {
@@ -1338,14 +1509,33 @@ def test_the_module_computes_with_five_operations() -> None:
     ]
     assert sorted(sums) == ["inside", "over & ~met", "pairs"]
 
+    # numpy comes in as ``np`` and by no name of its own, and beside it stand five
+    # modules of the standard library, none of which computes with a number
     imported = set()
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
-            imported |= {alias.name.split(".")[0] for alias in node.names}
+            imported |= {(alias.name, alias.asname) for alias in node.names}
         elif isinstance(node, ast.ImportFrom):
             assert node.level == 0, "a relative import"
-            imported.add((node.module or "").split(".")[0])
-    assert imported - set(sys.stdlib_module_names) == {"numpy"}
+            imported.add((node.module, None))
+    assert imported == {
+        ("__future__", None),
+        ("operator", None),
+        ("collections.abc", None),
+        ("dataclasses", None),
+        ("typing", None),
+        ("numpy", "np"),
+    }
+    assert {name.split(".")[0] for name, _ in imported} - set(sys.stdlib_module_names) == {
+        "numpy"
+    }
+    called = {
+        node.func.id
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+    }
+    assert not called & {"pow", "sum", "divmod", "round", "complex"}
+    assert the_chords_differ_from_the_form_as_written() == 0
     script = (
         "import importlib.util, sys;"
         f"spec = importlib.util.spec_from_file_location('tubes_alone', {str(source)!r});"
@@ -1367,8 +1557,10 @@ def test_the_module_computes_with_five_operations() -> None:
 
 
 def test_what_tubes_cannot_be_is_refused_by_name() -> None:
-    """The door names the entry and the first piece that has it, before anything is
-    drawn; ``shares`` goes through the same door and has one for each of its own
+    """The door names the entry and the first row that has it, before anything is
+    drawn: the row of the segment table, which is the smallest row among the pieces
+    with such an entry wherever they stand in the arrays, and the place of its piece.
+    ``shares`` goes through the same door and has one for each of its own
     arguments."""
     pieces = planted(LEVEL, SLOPE, UPRIGHT)
     tubes.check_tubes(pieces, PLANE)
@@ -1389,13 +1581,13 @@ def test_what_tubes_cannot_be_is_refused_by_name() -> None:
         refused(
             with_entry("ends_um", 1, [[1.0, 2.0, 3.0], [4.0, value, 6.0]]),
             PLANE,
-            "ends_um of piece 1 ",
+            r"ends_um of row 101 is \[\[1.0, 2.0, 3.0\], \[4.0, .*\(entry 1 of the arrays\)",
         )
-        refused(with_entry("radius_um", 2, value), PLANE, "radius_um of piece 2 ")
+        refused(with_entry("radius_um", 2, value), PLANE, "radius_um of row 102 is ")
     refused(
         with_entry("radius_um", 1, -0.5),
         PLANE,
-        "radius_um of piece 1 is -0.5: .* not below 0",
+        r"radius_um of row 101 is -0.5: .* not below 0 \(entry 1 of the arrays\)",
     )
     tubes.check_tubes(with_entry("radius_um", 1, 0.0), PLANE)
     kinds, beds = sorted(interchange.KIND_NAMES), sorted(
@@ -1410,15 +1602,51 @@ def test_what_tubes_cannot_be_is_refused_by_name() -> None:
         refused(
             with_entry("kind", 2, kind),
             PLANE,
-            rf"kind of piece 2 is {kind}: a kind is one of \[1, 2, 3\]",
+            rf"kind of row 102 is {kind}: a kind is one of \[1, 2, 3\]",
         )
     for bed in (-1, 5):
         refused(
-            with_entry("bed", 0, bed), PLANE, rf"bed of piece 0 is {bed}: a bed is one of"
+            with_entry("bed", 0, bed), PLANE, rf"bed of row 100 is {bed}: a bed is one of"
         )
-    refused(with_entry("row", 1, -1), PLANE, "row of piece 1 is -1")
-    refused(with_entry("row", 1, 2**31), PLANE, "row of piece 1 is 2147483648")
+    # a row that cannot be is named by its place in the arrays, the first such place
+    refused(with_entry("row", 1, -1), PLANE, "row of entry 1 of the arrays is -1")
+    refused(with_entry("row", 1, 2**31), PLANE, "row of entry 1 of the arrays is 2147483648")
     refused(with_entry("row", 2, 100), PLANE, "row 100 stands for more than one piece")
+    refused(pieces._replace(row=np.array([5, -3, -1])), PLANE, "row of entry 1 of the arrays")
+    # of several pieces with an entry that cannot be, the first row is named
+    four = planted(SLOPE, SLOPE, SLOPE, SLOPE)
+    below_0 = four._replace(radius_um=np.array([4.0, -1.0, 4.0, -2.0]))
+    no_kind = four._replace(kind=np.array([3, 3, 9, 7]))
+    no_bed = four._replace(bed=np.array([1, 8, 1, -2]))
+    ends = np.array(four.ends_um)
+    ends[1, 1, 2], ends[3, 0, 0] = math.nan, math.inf
+    refused(below_0, PLANE, r"radius_um of row 101 is -1.0: .*\(entry 1 of the arrays\)")
+    refused(no_kind, PLANE, r"kind of row 102 is 9: .*\(entry 2 of the arrays\)")
+    refused(no_bed, PLANE, r"bed of row 101 is 8: .*\(entry 1 of the arrays\)")
+    refused(four._replace(ends_um=ends), PLANE, "ends_um of row 101 is ")
+    # which is the smallest row, wherever its piece stands: the rows turned round
+    turned = np.array([103, 102, 101, 100])
+    refused(
+        below_0._replace(row=turned),
+        PLANE,
+        r"radius_um of row 100 is -2.0: .*\(entry 3 of the arrays\)",
+    )
+    refused(no_kind._replace(row=turned), PLANE, "kind of row 100 is 7")
+    refused(no_bed._replace(row=turned), PLANE, "bed of row 100 is -2")
+    refused(four._replace(ends_um=ends, row=turned), PLANE, r"ends_um of row 100 is \[\[inf")
+    # whole numbers of any whole type are taken, and one that is too large for 64 bits
+    # with a sign is named as it is
+    small = pieces._replace(
+        kind=pieces.kind.astype(np.int8),
+        bed=pieces.bed.astype(np.uint8),
+        row=pieces.row.astype(np.uint16),
+    )
+    tubes.check_tubes(small, PLANE)
+    assert digest(drawn(small)) == digest(drawn(pieces))
+    huge = np.array([1, 2**63 + 5, 2], dtype=np.uint64)
+    refused(pieces._replace(row=huge), PLANE, f"row of entry 1 of the arrays is {2**63 + 5}:")
+    refused(pieces._replace(kind=huge), PLANE, f"kind of row 101 is {2**63 + 5}:")
+    refused(pieces._replace(bed=huge), PLANE, f"bed of row 101 is {2**63 + 5}:")
     # arrays of another shape or kind
     refused(
         pieces._replace(ends_um=pieces.ends_um[:, :, :2]),
@@ -1459,7 +1687,27 @@ def test_what_tubes_cannot_be_is_refused_by_name() -> None:
     )
     refused(pieces, tubes.Plane(0, 8, 10.0, 4), "rows of plane must be at least 1")
     refused(pieces, tubes.Plane(8, 2.5, 10.0, 4), "columns of plane must be a whole number")
+    for lines in (4.0, "4", True, None):
+        refused(
+            pieces,
+            tubes.Plane(8, 8, 10.0, lines),
+            f"lines of plane must be a whole number, not {lines!r}",
+        )
     refused(pieces, (8, 8, 10.0, 4), "plane must be a Plane")
+    # a plane that passes the door is drawn, whatever kind of number its numbers are:
+    # they are taken as three whole numbers and a 64-bit pitch
+    as_given = digest(drawn(pieces))
+    for plane in (
+        tubes.Plane(np.int64(8), np.int32(8), np.float64(10.0), np.int16(4)),
+        tubes.Plane(8, 8, 10, 4),
+        tubes.Plane(8, 8, Fraction(10), 4),
+    ):
+        tubes.check_tubes(pieces, plane)
+        assert digest(drawn(pieces, plane)) == as_given
+    in_32_bits = tubes.Plane(8, 8, np.float32(9.3), 4)
+    assert digest(drawn(pieces, in_32_bits)) == digest(
+        drawn(pieces, tubes.Plane(8, 8, float(np.float32(9.3)), 4))
+    )
     with pytest.raises(ValueError, match="lines of plane must be one of"):
         tubes.Plane(8, 8, 10.0, 6).steps_per_um
     # what ``shares`` is asked for
@@ -1480,6 +1728,8 @@ def test_what_tubes_cannot_be_is_refused_by_name() -> None:
     far[4, 6] = (0, -200)
     with pytest.raises(ValueError, match=r"row 4 and column 6 are \[0, -200\]"):
         drawn(pieces, shifts=far)
+    # the rows that are drawn at a time unless a number is given, which bound the memory
+    assert inspect.signature(tubes.shares).parameters["band"].default == 16
     # tubes without a piece are drawn, as nothing
     none = tubes.Tubes(np.zeros((0, 2, 3)), np.zeros(0), *(np.zeros(0, dtype=np.int64),) * 3)
     made = drawn(none)

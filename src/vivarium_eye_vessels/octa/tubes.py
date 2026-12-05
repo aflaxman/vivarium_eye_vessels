@@ -79,9 +79,13 @@ the fine pixel and cell that hold the middle of each stretch between two of them
 marked. A piece without length marks the voxel of its node. Where an axis passes
 through an edge of a voxel, or within a last digit of one, a voxel that it only
 touches may be marked and one that it passes for less than a last digit of its length
-may not be. A centre line is marked whether or not a sample line meets the lumen;
-``pieces_without_a_line`` counts the pieces whose axis passes over an A-scan of the
-plane and whose lumen no sample line meets, at any depth.
+may not be. A centre line is marked whether or not a sample line meets the lumen, and
+so is that of a piece with a radius of 0, which has no lumen and is a piece all the
+same. ``pieces_without_a_line`` counts the pieces whose axis passes over an A-scan of
+the plane and whose lumen no sample line meets. A sample line runs through every
+depth, so the count does not look at the depth cells: a piece above or below them is
+counted if no line meets it there. A piece with a radius of 0 is counted wherever its
+axis passes over an A-scan.
 
 **A displaced scan.** With ``shifts``, the shift (sx, sy) of every A-scan in whole fine
 pixels, an A-scan reads the sample lines and the fine pixels that lie sx fine pixels
@@ -271,58 +275,64 @@ def _positive(value: Any, name: str) -> float:
 
 
 def _numbers(values: Any, name: str, shape: tuple[int, ...]) -> np.ndarray:
-    """``values`` as 64-bit numbers of the given shape, all finite and none beyond
-    ``_FARTHEST_UM``."""
+    """``values`` as 64-bit numbers of the given shape."""
     try:
         array = np.asarray(values, dtype=np.float64)
     except (TypeError, ValueError):
         raise ValueError(f"{name} must hold numbers") from None
     if array.shape != shape:
         raise ValueError(f"{name} must have the shape {shape}, not {array.shape}")
-    unusable = ~(np.abs(array) <= _FARTHEST_UM)
-    if unusable.any():
-        piece = int(np.argwhere(unusable)[0][0])
-        raise ValueError(
-            f"{name} of piece {piece} is {array[piece].tolist()}: it must be finite and "
-            f"within {_FARTHEST_UM:g} um of zero"
-        )
     return array
 
 
-def _whole_numbers(
-    values: Any, name: str, pieces: int, allowed: tuple[int, int], what: str
-) -> np.ndarray:
-    """``values`` as whole numbers, one for every piece and none outside ``allowed``."""
+def _whole_numbers(values: Any, name: str, pieces: int) -> np.ndarray:
+    """``values`` as an array of whole numbers of the kind that was given, one for
+    every piece."""
     array = np.asarray(values)
     if array.shape != (pieces,) or array.dtype.kind not in "iu":
         raise ValueError(f"{name} must hold a whole number for each of the {pieces} pieces")
-    outside = (array < allowed[0]) | (array > allowed[1])
-    if outside.any():
-        piece = int(np.flatnonzero(outside)[0])
-        raise ValueError(f"{name} of piece {piece} is {int(array[piece])}: {what}")
-    return array.astype(np.int64)
+    return array
 
 
-def _check_plane(plane: Any) -> None:
-    """Refuse a plane that tubes cannot be drawn on."""
+def _refuse_first(
+    wrong: np.ndarray, row: np.ndarray, name: str, values: np.ndarray, why: str
+) -> None:
+    """Raise for the first of the pieces that are ``wrong``, if there is one: the piece
+    with the smallest row among them, wherever it stands in the arrays. The message has
+    the entry, the row, the value, why it cannot be and the place in the arrays."""
+    places = np.flatnonzero(wrong)
+    if len(places):
+        piece = int(places[np.argsort(row[places])[0]])
+        raise ValueError(
+            f"{name} of row {int(row[piece])} is {values[piece].tolist()}: {why} "
+            f"(entry {piece} of the arrays)"
+        )
+
+
+def _check_plane(plane: Any) -> Plane:
+    """The plane with its numbers as Python's own, three whole numbers and a 64-bit
+    pitch, if tubes can be drawn on it."""
     if not isinstance(plane, Plane):
         raise ValueError(f"plane must be a Plane, not {type(plane).__name__}")
-    _whole(plane.rows, "rows of plane", 1)
-    _whole(plane.columns, "columns of plane", 1)
-    lines = lines_per_a_scan(plane.pitch_um)
-    if isinstance(plane.lines, (bool, np.bool_)) or plane.lines != lines:
+    rows = _whole(plane.rows, "rows of plane", 1)
+    columns = _whole(plane.columns, "columns of plane", 1)
+    pitch = _positive(plane.pitch_um, "pitch_um")
+    lines = lines_per_a_scan(pitch)
+    if _whole(plane.lines, "lines of plane") != lines:
         raise ValueError(
-            f"lines of plane must be {lines} for a pitch of {float(plane.pitch_um):g} um, "
+            f"lines of plane must be {lines} for a pitch of {pitch:g} um, "
             f"not {plane.lines!r}: the smallest multiple of 4 that leaves the sample "
             f"lines at most {_LINES_APART_UM:g} um apart"
         )
+    return Plane(rows, columns, pitch, lines)
 
 
 def _checked(
     tubes: Any, plane: Any
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """The arrays of tubes that can be drawn on the plane: ends and radius as 64-bit
-    numbers, kind, bed and row as 64-bit whole numbers."""
+    numbers, kind, bed and row as 64-bit whole numbers. The rows are held first,
+    because every other entry that cannot be is named by its row."""
     _check_plane(plane)
     try:
         ends_um, radius_um, kind, bed, row = tubes
@@ -332,24 +342,33 @@ def _checked(
             "tubes must be a Tubes: ends_um, radius_um, kind, bed and row, each with an "
             "entry for every piece"
         ) from None
-    ends = _numbers(ends_um, "ends_um", (pieces, 2, 3))
-    radius = _numbers(radius_um, "radius_um", (pieces,))
-    if (radius < 0.0).any():
-        piece = int(np.flatnonzero(radius < 0.0)[0])
+    row = _whole_numbers(row, "row", pieces)
+    outside = np.flatnonzero((row < 0) | (row > _MOST_ROW))
+    if len(outside):
+        piece = int(outside[0])
         raise ValueError(
-            f"radius_um of piece {piece} is {radius[piece]}: a lumen radius is not below 0"
+            f"row of entry {piece} of the arrays is {int(row[piece])}: a row lies in 0 "
+            f"to {_MOST_ROW}"
         )
-    kinds, beds = (_KINDS[0], _KINDS[-1]), (_BEDS[0], _BEDS[-1])
-    kind = _whole_numbers(kind, "kind", pieces, kinds, f"a kind is one of {list(_KINDS)}")
-    bed = _whole_numbers(bed, "bed", pieces, beds, f"a bed is one of {list(_BEDS)}")
-    row = _whole_numbers(
-        row, "row", pieces, (0, _MOST_ROW), f"a row lies in 0 to {_MOST_ROW}"
-    )
+    row = row.astype(np.int64)
     in_order = np.sort(row)
     twice = np.flatnonzero(in_order[1:] == in_order[:-1])
     if len(twice):
         raise ValueError(f"row {int(in_order[twice[0]])} stands for more than one piece")
-    return ends, radius, kind, bed, row
+    ends = _numbers(ends_um, "ends_um", (pieces, 2, 3))
+    radius = _numbers(radius_um, "radius_um", (pieces,))
+    kind = _whole_numbers(kind, "kind", pieces)
+    bed = _whole_numbers(bed, "bed", pieces)
+    finite = f"it must be finite and within {_FARTHEST_UM:g} um of zero"
+    far = ~(np.abs(ends) <= _FARTHEST_UM)
+    _refuse_first(far.any(axis=(1, 2)), row, "ends_um", ends, finite)
+    _refuse_first(~(np.abs(radius) <= _FARTHEST_UM), row, "radius_um", radius, finite)
+    _refuse_first(radius < 0.0, row, "radius_um", radius, "a lumen radius is not below 0")
+    no_kind = (kind < _KINDS[0]) | (kind > _KINDS[-1])
+    _refuse_first(no_kind, row, "kind", kind, f"a kind is one of {list(_KINDS)}")
+    no_bed = (bed < _BEDS[0]) | (bed > _BEDS[-1])
+    _refuse_first(no_bed, row, "bed", bed, f"a bed is one of {list(_BEDS)}")
+    return ends, radius, kind.astype(np.int64), bed.astype(np.int64), row
 
 
 def _steps(value: Any, name: str, steps_per_um: int) -> int:
@@ -811,11 +830,14 @@ def _standing(radius: np.ndarray, row: np.ndarray) -> tuple[np.ndarray, np.ndarr
 # ----------------------------------------------------------------------------
 def check_tubes(tubes: Tubes, plane: Plane) -> None:
     """Refuse tubes that cannot be drawn on a plane, with a ``ValueError`` that names
-    the entry and the first piece that has it: an array of another shape, an end or a
-    radius that is not finite or lies beyond 10^9 um, a radius below 0, a kind or a bed
-    that the exchange format does not have, a row below 0, above 2^31 - 1 or of two
-    pieces; and of the plane a pitch above 20 um, rows, columns or a pitch that are not
-    above 0, and lines that are not those of :func:`lines_per_a_scan` for its pitch."""
+    the entry and the first row that has it: of the pieces with such an entry the one
+    with the smallest row, and where it stands in the arrays. Refused are an array of
+    another shape, a row below 0, above 2^31 - 1 or of two pieces (a row that cannot
+    be is named by its place in the arrays), an end or a radius that is not finite or
+    lies beyond 10^9 um, a radius below 0, a kind or a bed that the exchange format
+    does not have; and of the plane a pitch above 20 um, rows, columns or a pitch that
+    are not above 0, rows, columns or lines that are no whole numbers, and lines that
+    are not those of :func:`lines_per_a_scan` for its pitch."""
     _checked(tubes, plane)
 
 
@@ -850,7 +872,7 @@ def shares(
         among equal radii the smallest row; -1 for none.
     ``centreline`` (int32)
         the row of the widest piece whose axis passes through the voxel, among equal
-        radii the smallest row; -1 for none.
+        radii the smallest row; -1 for none. A piece with a radius of 0 has an axis.
     ``kinds`` (uint8)
         a bit for every kind with a chord of at least one step in the voxel: 1 artery,
         2 vein, 4 capillary.
@@ -858,11 +880,13 @@ def shares(
         a bit for every bed with such a chord: 1 << bed.
     ``pieces_without_a_line`` (int64, one number)
         the pieces that are drawn whose axis passes over an A-scan of the plane, as
-        the A-scans read, and whose lumen no sample line meets at any depth.
+        the A-scans read, and whose lumen no sample line meets: at any depth, also
+        above and below the cells, and a piece with a radius of 0 among them.
 
     What cannot be drawn is refused with a ``ValueError`` that names it
     (:func:`check_tubes`), before anything is drawn.
     """
+    plane = _check_plane(plane)
     ends, radius, kind, bed, row = _checked(tubes, plane)
     pieces = len(radius)
     top = _steps(top_um, "top_um", plane.steps_per_um)

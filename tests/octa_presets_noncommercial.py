@@ -14,15 +14,17 @@ is then a change of two places, and a slip in one of them fails a test. ``NUMBER
 that table by preset and place, and ``FORMS`` what it holds of the forms of a preset. A
 test of another file that holds one of the three presets to a number takes the number
 from here, and one that computes with a number of a preset reads the preset, also where
-a helper hands it the preset. What the other files write out beside the name of one of
-the three presets is its scan pattern, which the papers on the devices give, with what
-follows from it (a pitch, a border, a reach, the B-scan of a planted event), the cut of
-its slabs, a nought where it has none of a thing, how many entries of evidence and
-lines of what is not claimed it has of a kind, numbers that a test puts in the place of
-its own or gives a scan of it, and what was measured on scenes, pictures and plans that
-were made with it. Below the table stand the numbers that follow from it and that tests
-hold by hand: the shape of the motion that the three presets bring to the randomiser,
-with what their evidence quotes for it, and the unit V of their pictures.
+a helper hands it the preset. What the other files write out of one of the three
+presets is its scan pattern, which the papers on the devices give, with what follows
+from it (a pitch, a border, a reach, the B-scan of a planted event), the cut of its
+slabs, a nought where it has none of a thing, how many entries of evidence and lines of
+what is not claimed it has of a kind, and what was measured on scenes, pictures and
+plans that were made with it. What else stands beside its name there is no number of
+the preset: one that a test puts in the place of its own, the settings and the seed of
+a scan, a number of the randomiser. Below the table stand the numbers that follow from
+it and that tests hold by hand: the shape of the motion that the three presets bring to
+the randomiser, with what their evidence quotes for it, and the unit V of their
+pictures.
 
 Beside them stand the names of the two data sets, how a text of any spelling names each
 (``MARKS``), and the words with which an entry of evidence and the README of a data set

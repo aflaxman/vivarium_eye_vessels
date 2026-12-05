@@ -894,8 +894,8 @@ def test_no_number_of_the_two_sets_stands_outside_the_files_under_the_notice() -
     documents do write out of the three presets is their scan pattern, which the
     papers on the devices give, with what follows from it, the rules of their slabs,
     which a preset without a notice has as well, noughts, how many entries of evidence
-    they have of a kind, numbers that a test puts in the place of their own, and what
-    was measured on pictures that were rendered with them."""
+    they have of a kind, and what was measured on pictures that were rendered with
+    them."""
     held = numbers_of_the_sets()
     # the numbers are those of the module: of every preset of it, on both sets
     assert {one.name for one in held} == set(UNDER_THE_NOTICE)

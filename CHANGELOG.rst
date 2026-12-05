@@ -147,9 +147,10 @@
      the module and those two files of the tests, no line of a source,
      of a test or of a document holds a number of the three presets
      whose evidence names one of the two sets together with the name
-     of its preset or of its field; a number that stands far from
-     both is beyond it. The scans of a preset that carries no notice
-     draw nothing
+     of its field, or, where its digits tell it from every other
+     number of the instrument, with the name of its preset; what is
+     beyond that reading the test lists, and review holds it. The
+     scans of a preset that carries no notice draw nothing
      that was fitted on the two sets: the shape of the motion number of
      the randomiser, which had been fitted on one of them, is now 1.0
      and assumed, and the three presets bring the shape with which every
@@ -390,8 +391,9 @@
      to 0.31). Of the new steps: the static noise of a field without
      vessels has the mean, the spread and the share of black pixels of
      its law, within 0.5 %, on three presets; under a vessel of 60 um an
-     empty deep slab of ``angiovue_3mm`` reads 0.61 V before the removal
-     of projections and that times the residue of the preset after it,
+     empty deep slab of ``angiovue_3mm`` reads its tail weight in V
+     before the removal of projections and that times the residue of the
+     preset after it,
      the weight of the tail and its residue read back; and in a field
      of 6 mm of a test network the
      deep picture of ``angiovue_6mm_hd``, which removes nothing, reads

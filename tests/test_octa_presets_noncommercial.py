@@ -15,9 +15,10 @@ notice a second time. What is held:
 - where a number of the two sets may stand without the name of its set: the numbers
   of the three presets whose evidence names one of the two sets are read from the
   module, and none of them stands in a line of a source, of a test or of a document
-  outside the four files under the notice together with the name of its preset or
-  of its field; a copy that is planted is found. A bare number far from both names
-  is beyond such a reading, and is held by review;
+  outside the four files under the notice together with the name of its field, or,
+  where its digits tell it from every other number of the instrument, with the name
+  of its preset; a copy that is planted is found. What is beyond such a reading is
+  listed at its test, and is held by review;
 - which presets carry the notice, the notice, and the file that is shipped with it;
 - what a data set says of the notice: one that was made with such presets, one that was
   made with both kinds and one that was made without;
@@ -482,7 +483,7 @@ def test_a_real_set_is_cited_in_one_way_by_the_presets_of_both_modules() -> None
 # ----------------------------------------------------------------------------
 # where a number of the three presets stands
 # ----------------------------------------------------------------------------
-# A number as a text writes it: 0.35, .35, 3.5e-1, 35 % or 35th; no part of a name, of a
+# A number as a text writes it: 0.37, .37, 3.7e-1, 37 % or 37th; no part of a name, of a
 # longer number or of a version.
 A_NUMBER = re.compile(
     r"(?<![A-Za-z0-9_.])(\d+\.\d+|\.\d+|\d+)(?:[eE]([-+]?\d+))?"
@@ -643,10 +644,12 @@ def names(name: str, text: str) -> bool:
 
 def says_the_field(place: str, text: str, where: int, in_words: bool) -> bool:
     """Whether a text says the field of a place beside a number of it: by its name as
-    the code writes it, or, where that is asked, by all the words of that name near the
-    number (the raise of a share, the shape of the motion)."""
+    the code writes it, in small letters or in capitals, alone or as a part of a longer
+    name whose parts underscores join (``_TRITON_SMOOTH_PX``); or, where that is asked,
+    by all the words of that name near the number (the raise of a share, the shape of
+    the motion)."""
     field = place.split(".")[-1]
-    if re.search(rf"(?<![A-Za-z0-9_]){re.escape(field)}(?![A-Za-z0-9_])", text):
+    if re.search(rf"(?<![A-Za-z0-9]){re.escape(field)}(?![A-Za-z0-9])", text, re.I):
         return True
     words = field.split("_")
     if not in_words or len(words) < 2:
@@ -663,9 +666,10 @@ def copies_in(text: str) -> list[str]:
     preset and its place.
 
     A number is a copy where it stands with the name of its field, as the code writes
-    it or in its words; and, where it is told from every other number of the instrument
-    by its digits (it is not whole, has two digits or more, and nothing else of the
-    instrument holds it), also where it stands with the name of its preset alone. A
+    it, in any case and also inside a longer name, or in its words; and, where it is
+    told from every other number of the instrument by its digits (it is not whole, has
+    two digits or more, and nothing else of the instrument holds it), also where it
+    stands with the name of its preset alone. A
     whole number stands in many places as another thing: the words of its field count
     for it only beside the name of its preset. A number that one of the three other
     presets holds at the same place is that preset's as well: it is a copy where the
@@ -865,7 +869,7 @@ def test_no_number_of_the_two_sets_stands_outside_the_files_under_the_notice() -
     evidence names one of the two sets, and the number that the presets bring to the
     randomiser, are read from the module. None of them stands in a source of the
     package outside the module, in a file of the tests outside the two of the notice
-    or in a document of the repository, written in any way (0.35, .35, 3.5e-1, 35 %,
+    or in a document of the repository, written in any way (0.37, .37, 3.7e-1, 37 %,
     with or without its sign), together with the name of its field or, where its digits
     tell it from every other number of the instrument, with the name of its preset; and
     no test holds one of the three presets to such a number that it writes out, in a
@@ -874,12 +878,23 @@ def test_no_number_of_the_two_sets_stands_outside_the_files_under_the_notice() -
 
     Beyond this reading, and held by review: a bare number that stands far from the
     name of its preset and of its field; a nought and a one; a number in words; a
-    number that follows from one of these (a sum, a power, the unit V of a preset); a
-    rounding to one digit; a preset that reaches a test through a helper; and a number
-    whose name and whose field stand in another line or sentence than it does. The
+    number that follows from one of these (a sum, a product, a power, the unit V of a
+    preset, what a planted number gives in a plan); a rounding to one digit; a number
+    of one digit, a whole number or a number that one of the three other presets holds
+    at the same place, where it stands beside the name of its preset and its field is
+    said in other words than those of its name (so many per cent of the events with a
+    bright line, the speckle of a preset); a field whose name is written as the code
+    does not write it, without its underscores or shortened; a number whose preset and
+    whose field are named in another line or sentence than it stands in, as on the
+    line before it in a source or in the head of a table; and a preset that reaches a
+    test through a helper that names it, where the test compares no field of it. The
     numbers of the three presets that rest on no data set, or on ROSE-1 alone, are not
-    numbers of the two sets: what the documents show of them is the scan pattern,
-    which the papers on the devices give."""
+    numbers of the two sets, and this reading does not look for them: that none is
+    written out as a value of its preset is held by review. What the tests and the
+    documents do write out of the three presets is their scan pattern, which the
+    papers on the devices give, with what follows from it, the rules of their slabs,
+    which a preset without a notice has as well, noughts, and what was measured on
+    pictures that were rendered with them."""
     held = numbers_of_the_sets()
     # the numbers are those of the module: of every preset of it, on both sets
     assert {one.name for one in held} == set(UNDER_THE_NOTICE)
@@ -923,8 +938,9 @@ def test_no_number_of_the_two_sets_stands_outside_the_files_under_the_notice() -
 # that was bound to a preset, a row of the table of the presets and a sentence of the
 # description of the instrument, the shape of the motion in the Markdown file at the top
 # of the repository and in the list of changes, a constant and a comment of a source, a
-# number in per cent and one with an exponent, and two rounded forms. Each is found, on
-# the lines on which it is planted.
+# number in per cent and one with an exponent, two rounded forms, and two constants in
+# capitals whose names hold the name of the field. Each is found, on the lines on which
+# it is planted.
 AT_THE_TOP = "the Markdown file at the top"
 PLANTED_NUMBERS = [
     ("tests/test_octa_motion.py", 'EVENT_RATE = {"triton_3mm": 1.0, "triton_6mm": 1.4}'),
@@ -955,6 +971,8 @@ PLANTED_NUMBERS = [
     ("src/vivarium_eye_vessels/octa/acquire.py", "# on a Triton 68 % of a cell: 6.8e-1"),
     ("docs/validation.md", "The inner noise of `triton_6mm` has a scale of about 0.060 V."),
     ("README.rst", "``angiovue_3mm`` has about 1.9 cells in the pit and 5.9 below it."),
+    ("src/vivarium_eye_vessels/octa/acquire.py", "_TRITON_SMOOTH_PX = 0.55"),
+    ("tests/test_octa_motion.py", "RAISE_SHARE_OF_TRITON_6MM = 0.8"),
 ]
 
 
@@ -975,8 +993,9 @@ def test_a_number_that_is_planted_in_a_copy_of_a_file_is_found() -> None:
         assert lines <= set(range(first, first + len(planted.split("\n")))), (place, found)
     # what the reading does not take for a copy: a number of one of the three other
     # presets beside its field, a number of the three beside another field or another
-    # preset, a part of a longer number, and a number without the name of its preset
-    # and of its field, which is beyond it
+    # preset, a part of a longer number, a number without the name of its preset and
+    # of its field, which is beyond it, and a number beside a word that only holds the
+    # letters of the name of its field
     for no_copy in (
         "speckle_cv=0.30,  # the speckle of plex_3mm",
         '"plex_6mm": 0.9, "angiovue_6mm_hd": 0.45,',
@@ -985,6 +1004,8 @@ def test_a_number_that_is_planted_in_a_copy_of_a_file_is_found() -> None:
         "the 99th percentile of the grey of a picture is its white",
         "0.0621 and 10.68 are numbers, and triton_3mm is a name",
         "law([(laplace, 1.91)])[2]",
+        "a picture that is upscaled by 0.062",
+        "the Topcon software cuts 9 um above, unlike triton_3mm",
     ):
         assert copies_in(no_copy) == [], no_copy
         assert pinned_in(no_copy) == [], no_copy

@@ -698,8 +698,10 @@ def test_the_check_of_a_scan_refuses_what_the_acquisition_refuses_in_its_words(
 ) -> None:
     """``check_scan`` is the door of the acquisition without a scene. Whatever
     ``acquire`` refuses of a preset, of a seed, of the settings of a scan and of its
-    slabs, the check refuses with the same sentence: every case of the tests above.
-    Whoever makes many scans asks it of each before the first is taken."""
+    slabs, the check refuses with the same sentence: every case of the tests above, and
+    a device of two volumes with more strips than lines, which the plan of no volume
+    refuses, because the strips are those of the merged picture. Whoever makes many
+    scans asks it of each before the first is taken."""
     device = small()
     wide_margin = network([vessel((0.0, 0.0), 0.0, 6.5, 60.0)], margin=2.2)
     rules = PRESETS["triton_3mm"].slabs
@@ -757,6 +759,13 @@ def test_the_check_of_a_scan_refuses_what_the_acquisition_refuses_in_its_words(
             None,
         ),
         (few, small(motion=dataclasses.replace(of_motion, dark_share=1.5)), 1, NOISY, None),
+        (
+            few,
+            small(motion=dataclasses.replace(of_motion, strip_rate=(150.0, 0.0))),
+            1,
+            Acquisition(),
+            None,
+        ),
         (few, device, -1, QUIET, None),
         (few, device, 1.5, QUIET, None),
         (few, device, "3", QUIET, None),
@@ -779,6 +788,9 @@ def test_the_check_of_a_scan_refuses_what_the_acquisition_refuses_in_its_words(
         assert str(of_the_check.value) == str(of_the_scan.value)
         sentences.add(str(of_the_scan.value))
     assert len(sentences) > 45
+    # one of the scans is refused for its strips and for nothing else
+    assert device.volumes == 2
+    assert sum("150 strips on its 100 lines" in sentence for sentence in sentences) == 1
 
     # what is no preset, and a preset whose pattern cannot be laid out, the scene
     # refuses before there is a scan: the check says of them what the scene says

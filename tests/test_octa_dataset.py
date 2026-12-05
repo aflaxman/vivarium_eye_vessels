@@ -58,7 +58,7 @@ from octa_helpers import (
     network,
     vessel,
 )
-from octa_presets_noncommercial import IN_A_README, MOTION_SHAPE
+from octa_presets_noncommercial import FORMS, IN_A_README, MOTION_SHAPE
 from octa_presets_noncommercial import NUMBERS as UNDER_NOTICE
 from octa_presets_noncommercial import SET_OF_THE_NOISE, SET_OF_THE_TRITONS
 from PIL import Image
@@ -1979,15 +1979,7 @@ def test_run_json_holds_what_every_scan_shares(two_eyes: Path) -> None:
     assert of_device["digest"] == presets.digest(SMALL_DEVICE)
     assert of_device["replaced"] == sorted(PATTERN)
     assert of_device["slabs"] == list(SLABS)
-    assert of_device["forms"] == {
-        "look_law": "lognormal",
-        "speckle_pairs": 1,
-        "looks_rule": "plus_one",
-        "speckle_depth_um": 0.0,
-        "looks_max": 8.0,
-        "tail_by_calibre_um": 0.0,
-        "scale_per_um": [0.0, 0.0],
-    }
+    assert of_device["forms"] == json.loads(json.dumps(FORMS["angiovue_3mm"]))
     # the numbers of the randomiser, the number that the preset brings in the place of
     # one of them, with which its scans are drawn, and every policy record with its tag
     assert settings["randomise"] == json.loads(json.dumps(randomise.parameters({})))
@@ -2543,8 +2535,8 @@ NOT_COMPUTED = [
         "takes 0 or more.",
     ),
     (
-        {"motion": {"hold_lines": [11, 2]}},
-        "Field 'motion.hold_lines' of the preset 'angiovue_3mm' is (11, 2); a scan plan "
+        {"motion": {"hold_lines": [7, 4]}},
+        "Field 'motion.hold_lines' of the preset 'angiovue_3mm' is (7, 4); a scan plan "
         "takes a least and a greatest value of 0 or more, the least first.",
     ),
     (
@@ -2804,7 +2796,11 @@ def test_a_policy_of_ones_own_gives_a_label_under_its_name(
         "What the pictures have seen of test data",
     )
     # the form that the preset of this run holds, and what nobody has done with it
-    assert "| `angiovue_3mm` | lognormal | 1 | at_least_one | 8 | 0 | 0 | 0 and 0 |" in readme
+    forms = FORMS["angiovue_3mm"]
+    assert (
+        f"| `angiovue_3mm` | {forms['look_law']} | {forms['speckle_pairs']:g} | at_least_one "
+        f"| {forms['looks_max']:g} | 0 | 0 | 0 and 0 |" in readme
+    )
     assert (
         "**The preset `angiovue_3mm` of this data set holds `looks_rule` = 'at_least_one', "
         "and its numbers were set with 'plus_one'.** No number of it was fitted under that "

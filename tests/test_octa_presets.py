@@ -445,9 +445,10 @@ def test_the_flow_numbers_give_the_response_to_slow_blood() -> None:
         return 1.0 - math.exp(-decay * speed_of_red_cells / record.flow_v_ref)
 
     speeds = (0.0, 0.1, 0.3, 1.0)
-    assert [response("angiovue_3mm", speed) for speed in speeds] == pytest.approx(
-        [0.0, 0.54, 0.90, 1.00], abs=0.005
-    )
+    of_6_mm = [response("angiovue_6mm_hd", speed) for speed in speeds]
+    assert of_6_mm == pytest.approx([0.0, 0.54, 0.90, 1.00], abs=0.005)
+    # an AngioVue has one response at 3 and at 6 mm
+    assert [response("angiovue_3mm", speed) for speed in speeds] == of_6_mm
     assert response("plex_3mm", 0.1) == pytest.approx(0.42, abs=0.005)
 
 

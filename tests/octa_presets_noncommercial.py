@@ -11,13 +11,17 @@ The numbers of the three presets are written down here a second time, as the tab
 ``SPECIFIED``: one row per number and one column per preset, with the rows of the table
 that ``tests/test_octa_presets.py`` has of the three other presets. A change of a preset
 is then a change of two places, and a slip in one of them fails a test. ``NUMBERS`` is
-that table by preset and place. A test of another file that holds one of the three
-presets to a number takes the number from here, and one that computes with a number of
-a preset reads the preset; what the other files write out of the three presets is their
-scan pattern, which the papers on the devices give. Below the table stand the numbers
-that follow from it and that tests hold by hand: the shape of the motion that the three
-presets bring to the randomiser, with what their evidence quotes for it, and the unit V
-of their pictures.
+that table by preset and place, and ``FORMS`` what it holds of the forms of a preset. A
+test of another file that holds one of the three presets to a number takes the number
+from here, and one that computes with a number of a preset reads the preset, also where
+a helper hands it the preset. What the other files write out beside the name of one of
+the three presets is its scan pattern, which the papers on the devices give, with what
+follows from it (a pitch, a border, a reach, the B-scan of a planted event), the cut of
+its slabs, a nought where it has none of a thing, how many of its numbers are of a kind
+of evidence, and what was measured on pictures and plans that were made with it. Below
+the table stand the numbers that follow from it and that tests hold by hand: the shape
+of the motion that the three presets bring to the randomiser, with what their evidence
+quotes for it, and the unit V of their pictures.
 
 Beside them stand the names of the two data sets, how a text of any spelling names each
 (``MARKS``), and the words with which an entry of evidence and the README of a data set
@@ -137,6 +141,22 @@ for _line in SPECIFIED.strip().splitlines():
     for _name, _text in zip(NAMES, _cells, strict=True):
         NUMBERS[_name][_place] = cell(_text)
 
+# The forms of each preset as the record of a shot and the settings of a data set hold
+# them: the rules of the chain between which the evidence has not decided, a pair for
+# the two noise zones.
+FORMS: dict[str, dict[str, Any]] = {
+    name: {
+        "look_law": held["look_law"],
+        "speckle_pairs": held["speckle_pairs"],
+        "looks_rule": held["looks_rule"],
+        "speckle_depth_um": held["speckle_depth_um"],
+        "looks_max": held["looks_max"],
+        "tail_by_calibre_um": held["tail_by_calibre_um"],
+        "scale_per_um": (held["noise.0.scale_per_um"], held["noise.1.scale_per_um"]),
+    }
+    for name, held in NUMBERS.items()
+}
+
 # The shape of the gamma number of the motion with which the scans of the three presets
 # are drawn in the place of the randomiser's own; the mean and the variance of a count
 # of lines that the evidence of the shape quotes; and the median of a gamma number of
@@ -145,7 +165,7 @@ for _line in SPECIFIED.strip().splitlines():
 MOTION_SHAPE = 1.5
 LINES_BEHIND_THE_SHAPE = (0.56, 0.91)
 MEDIAN_AT_THE_SHAPE = 0.78866
-GREATEST_AT_THE_SHAPE = (25.0, 27.0)
+GREATEST_AT_THE_SHAPE = (25.0, 26.0)
 # The unit V of an acquisition with each preset, to three decimals: how many times the
 # signal of free flow a wide vessel reads. And that of angiovue_3mm by the speckle
 # setting of an acquisition, to two.

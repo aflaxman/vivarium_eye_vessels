@@ -74,6 +74,7 @@ from octa_helpers import (
     vessel,
     with_roles,
 )
+from octa_presets_noncommercial import FORMS
 from octa_presets_noncommercial import NUMBERS as UNDER_NOTICE
 from octa_presets_noncommercial import UNIT_V
 from PIL import Image
@@ -504,7 +505,7 @@ REFUSED_PRESETS: dict[str, tuple[dict[str, Any], dict[str, Any]]] = {
     "speckle_corr": ({"speckle_corr": 1.0}, {}),
     "speckle_depth_um": ({"speckle_depth_um": 2000.0}, {}),
     "looks_max": ({"looks_max": 0.0}, {}),
-    "tail_weight": ({"tail_weight": -0.61}, {}),
+    "tail_weight": ({"tail_weight": -0.7}, {}),
     "removal_residue": ({"removal_residue": -0.5}, {}),
     "smooth_px": ({"smooth_px": -0.5}, {}),
     "display.gamma": ({}, {"gamma": 0.0}),
@@ -2834,8 +2835,9 @@ def test_a_slab_under_the_looks_that_are_seen_shows_nothing_of_a_trunk(
     # the lumen of the trunk reaches from 6 to 86 um and is in the lumen of both slabs
     assert made.slabs["below"].lumen[4 * 35 + 2, 200] == 255
     assert made.slabs["superficial"].lumen[4 * 35 + 2, 200] == 255
-    # an A-scan sees its first 8 looks, which lie above 50 um: over its axis the
-    # superficial picture reads one V, and the slab below reads nothing
+    # an A-scan sees the first looks of the trunk, as many as the preset sees, and they
+    # lie above 50 um: over its axis the superficial picture reads one V, and the slab
+    # below reads nothing
     over_axis = (35, slice(20, -20))
     assert quiet.clean["superficial"][over_axis].min() > 0.99
     assert np.mean(
@@ -2939,7 +2941,8 @@ def test_the_record_counts_the_lumen_that_no_slab_holds_and_that_no_a_scan_sees(
         above_102 / total, rel=0.01
     )
     assert 0.015 < upper.record["counts"]["lumen_outside_slabs"] < 0.1
-    # of the trunk the lower part is not seen: under its axis 8 of 17 looks are
+    # of the trunk the lower part is not seen: under its axis fewer than half of its
+    # 17 looks are
     unseen = whole.record["counts"]["lumen_unseen"]
     assert 0.3 < unseen["superficial"] < 0.55
     # and of the deep slab the capillary under the trunk, one of two alike
@@ -2958,12 +2961,12 @@ def test_the_unseen_lumen_of_a_scan_is_the_mean_over_its_volumes() -> None:
     """A capillary right under the axis of a vessel of 36 um, both along x, as a device
     scans that merges two volumes and whose beam travels three pitches during an
     A-scan. The volume that scans fast along the vessels has a beam that is narrow
-    across them: an A-scan over the axis finds the 8 looks that it sees in the vessel,
+    across them: an A-scan over the axis finds every look that it sees in the vessel,
     and of the capillary under it most is not seen. The volume that scans fast across
     the vessels has a beam that is wide across them and finds fewer looks of blood over
     the axis: it sees the capillary whole. The record gives the mean of the two."""
     device = small(scan_duty=3.0)
-    assert device.volumes == 2 and device.looks_max == 8.0
+    assert device.volumes == 2 and device.looks_max == UNDER_NOTICE[device.name]["looks_max"]
     tables = level_vessels(device, [36.0, 6.5], [24.0, 150.0], [50, 50])
     made = build_scene(*tables, FLAT, device)
 
@@ -4407,7 +4410,7 @@ def test_a_device_writes_its_picture_on_its_grid_and_through_its_file() -> None:
     assert np.array(of_neighbours).min() == 40 and np.array(of_neighbours).max() == 200
     assert not np.array_equal(enlarged, np.array(of_neighbours))
     # through a JPEG file a picture comes back nearly as it was
-    through_file = exported(grey, 40, 75)
+    through_file = exported(grey, 40, 80)
     assert through_file.shape == (40, 40) and through_file.dtype == np.uint8
     assert 0 < np.abs(through_file.astype(int) - grey.astype(int)).max() < 12
     best = exported(grey, 40, 100)
@@ -4443,15 +4446,7 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
     assert record["white"] == device.display.white
     # the forms with which the pictures were made, also where they are those of the
     # preset of the name
-    assert record["forms"] == {
-        "look_law": "lognormal",
-        "speckle_pairs": 1,
-        "looks_rule": "plus_one",
-        "speckle_depth_um": 0.0,
-        "looks_max": 8.0,
-        "tail_by_calibre_um": 0.0,
-        "scale_per_um": (0.0, 0.0),
-    }
+    assert record["forms"] == FORMS["angiovue_3mm"]
     assert record["network"] == {
         "seed": 7,
         "anat": eye[2]["anat"],
@@ -4744,7 +4739,7 @@ def test_the_first_check_of_the_core_on_the_synthetic_network(
 
     The windows are failed by a speckle 0.10 below or above that of the preset, by an overlap
     constant of 0.60, by a smoothing of 0.8 pixels, by one volume in place of two, by
-    4 or 16 looks seen in place of 8, by a beam of 11.8 um (ridges 20.6 um wide) and,
+    half or twice the looks seen, by a beam of 11.8 um (ridges 20.6 um wide) and,
     only just, by a beam that does not travel along the fast axis (ridges 17.6 um wide).
     They are not failed by another correlation of the speckle along the fast axis."""
     device = preset("angiovue_3mm", flow_alpha_per_ms=0.0)

@@ -201,19 +201,29 @@ that retina. The package has no Vivarium dependency.
   its B-scan or the reflectance took the flow to nothing; and ``displaced`` counts the
   A-scans of a scan that read another place. ``flipped`` gives the arrays of any of
   these files as an eye is written as a left eye, ``digest`` the SHA-256 of the arrays
-  of a file, and ``VOLUMES`` describes every array of the three files. No data set
-  holds a truth in depth yet: the command that writes data sets does not call the
-  module.
+  of a file, and ``VOLUMES`` describes every array of the three files. The command
+  that writes data sets writes all three for every data set of networks of the
+  exchange format.
 - :mod:`~vivarium_eye_vessels.octa.dataset` writes scans with their labels as a data
-  set, and is the command ``octa_dataset``. ``write_dataset(out, eyes, presets, fields,
+  set, with the truth in depth of every scene, and is the command ``octa_dataset``.
+  ``write_dataset(out, eyes, presets, fields,
   ...)`` builds one scene for every eye, field of view and preset (``scene_of`` gives
-  one in memory), draws and takes its scans, and writes for every scan the pictures of
-  its slabs, one file with all its labels and, last, its row. ``finish_dataset(out)``
-  writes from the rows what the scans share: two tables, the folders in the layout of
+  one in memory) and writes, before its first scan, the four files of its network, its
+  truth volume, the depth cells of the instrument over its field and, last, its row
+  with the rows of its crossings: the truth is drawn, measured, written and let go
+  before the cells are made. It then draws and takes the scans of the scene, and
+  writes for every scan the pictures of
+  its slabs, one file with all its labels, what the scan could show in depth and,
+  last, its row. No option leaves the network or a volume out; a run of networks of
+  before the exchange format writes none of them. ``finish_dataset(out)``
+  writes from the rows what the scans share: four tables (scans, eyes, scenes and
+  crossings), the folders in the layout of
   the evaluation harness with whole eyes on either side of its cut, a data dictionary
   and a README that is computed from the run. Several commands with eyes of their own
-  may fill one directory, and a run that was stopped is taken up again. ``TABLES``,
-  ``PICTURES``, ``labels.LABELS`` and ``other_files`` are the one source of the data
+  may fill one directory, and a run that was stopped is taken up again: a scan or a
+  scene without its row is made again. ``TABLES``,
+  ``PICTURES``, ``labels.LABELS``, ``truth.VOLUMES`` and ``other_files`` are the one
+  source of the data
   dictionary, and ``check_dictionary(out)`` refuses a data set that they do not
   describe. ``KNOWN_MISSES`` lists what the pictures are known not to show as real ones
   do, ``DATASET_STREAMS`` numbers the streams of random numbers of the command,
@@ -224,11 +234,15 @@ that retina. The package has no Vivarium dependency.
   draws it, with its motion and its blinks. A run that cannot be made is refused before
   anything is written: one whose networks do not hold its scenes, as far as their
   descriptions say, one of which the chain would refuse a scan (``acquire.check_scan``),
-  and a preset with more than 512 A-scans a side or with pictures of more than 1,024
-  pixels, which is what keeps a process within 2 GB. A data set in which a preset that
+  a preset with more than 512 A-scans a side or with pictures of more than 1,024
+  pixels, which is what keeps a process within 2 GB, and a preset whose A-scans lie
+  more than 20 um apart, on which no truth in depth is drawn. A data set in which a
+  preset that
   carries the notice rendered a scan says so: its README holds the notice, those presets
-  and the number of scans of each, ``dataset.json`` their names
-  (``noncommercial_presets``) and the notice (``notice``), and the folders of the
+  and the number of scans of each, and names the folders of the volumes of their
+  scenes and scans; ``dataset.json`` holds their names
+  (``noncommercial_presets``), the scenes of each (``noncommercial_scenes``) and the
+  notice (``notice``), and the folders of the
   harness of such a preset the notice as well.
 
 The interface, in the order of its use: ``scene.check_network(nodes, segments, meta)``,

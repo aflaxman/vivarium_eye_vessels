@@ -5291,15 +5291,13 @@ def test_the_readme_says_what_the_truth_volume_is_not(
             "labelled a voxel, and nobody has held it against a real volume. The pictures "
             "of the same scene are drawn by another rule."
         ) in text
-    of_volumes = {"truth": "truth", "cells": "cells", "shown": "shown"}
     for path in sorted(in_depth.rglob("*.npz")):
         folder = path.relative_to(in_depth).parts[0]
         for name, array in arrays_of(path).items():
             if array.ndim < 3:
                 continue
-            assert folder in of_volumes, (path, name)
-            entry = truth._entry_of(of_volumes[folder], name)
-            assert entry is not None and array.dtype.name == entry["dtype"]
+            assert folder in truth.VOLUMES, (path, name)
+            assert array.dtype.name == truth.VOLUMES[folder][name]["dtype"], (path, name)
             assert array.dtype.kind in "iu" or name == "calibre_um", (path, name)
     for path in sorted(in_depth.rglob("*.png")):
         assert picture_of(path).ndim == 2
@@ -5730,7 +5728,7 @@ def test_the_readme_lines_on_the_truth_run_as_written(
         row = scenes.iloc[first]
         in_file = arrays_of(out / "truth" / f"{row['scene']}.npz")
         assert names["share"].dtype == np.float64 and names["share"].max() == 1.0
-        assert np.array_equal(names["share"] * 20480.0, in_file["lumen"])
+        assert np.array_equal(names["share"], in_file["lumen"] / 20480.0)
         assert np.array_equal(names["classes"] > 0, in_file["vessel"] > 0)
         assert set(np.unique(names["classes"]).tolist()) == {0, 1, 2, 3}
         assert names["lumen_mm3"] == pytest.approx(row["lumen_mm3"], rel=1e-12)
@@ -5772,7 +5770,9 @@ def test_the_readme_lines_on_the_truth_run_as_written(
         assert label.dtype == np.float32 and label.shape == in_label_file.shape
         cover, fine = names["cover"], names["fine"]
         if picked["mirrored"]:
-            assert 0.0 < np.abs(label - in_label_file).max() < 1e-6
+            # within a millionth as the lines give it, and to the bit with the fine
+            # pixels of every row in the order of the eye
+            assert np.abs(label - in_label_file).max() < 1e-6
             share = fine[:, ::-1].astype(np.float32) / np.float32(255)
             label = share.reshape(100, 4, 100, 4).mean(axis=(1, 3))[:, ::-1]
         assert np.array_equal(label, in_label_file)

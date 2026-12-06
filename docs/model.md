@@ -4677,7 +4677,7 @@ and nothing was changed for them.
 - *A vessel below the cut of a slab.* Where two wide vessels cross in a thin retina, the one
   that passes below can lie deeper than the bottom of the slabs that a preset cuts by the rule
   of the Zeiss software (`ZEISS_OPL`, 13.2). In the field `temporal` of one eye the slabs
-  `superficial` and `all` of `plex_3mm` show such a vessel with a gap of about 0.2 mm, in the
+  `superficial` and `all` of `plex_3mm` show such a vessel with a gap, in the
   pictures and in the lumen labels, and the slab `retina` has it whole. The record of a shot
   counts the lumen that lies in none of the slabs of the scan (`lumen_outside_slabs`). Where the
   wide drawn vessels of the capillary model reach below the inner retina is said in

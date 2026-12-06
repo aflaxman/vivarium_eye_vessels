@@ -517,10 +517,11 @@ Real data from several sources are used with this package, and their terms diffe
 
   - no ROSE image or label goes into this repository, into the package, into a dataset made
     with it, or into anything public, as a file or as part of a figure;
-  - numbers measured on ROSE may be published, with a citation of the dataset (the package
-    holds two, the crossings of an artery and a vein that are marked on the images of ROSE-O
-    and the length of the vessels that are labelled on them, as values that the capillary beds
-    are measured against);
+  - numbers measured on ROSE may be published, with a citation of the dataset (of ROSE-O the
+    package holds two, the crossings of an artery and a vein that are marked on its images and
+    the length of the vessels that are labelled on them, as values that the capillary beds are
+    measured against; what the OCTA instrument holds of ROSE-1 is said below, with the real
+    OCTA pictures behind its numbers);
   - network weights trained or fine-tuned on ROSE are not distributed;
   - commercial use, by anyone, needs the permission of the dataset's authors.
 

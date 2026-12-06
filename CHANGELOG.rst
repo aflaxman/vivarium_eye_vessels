@@ -10,10 +10,10 @@
      once, and the capillary model builds the field of every scene,
      whose side is the field of the preset and whose centre holds the
      fixation offset of the scene. ``write_dataset`` and ``scene_of``
-     do the same without ``networks``. The option ``--networks`` stays,
-     and so do ``scene.legacy_network`` and the stand-in networks of
-     the tests, until the tests that read cached test networks have
-     been measured again on networks of the package. A network that
+     do the same without ``networks``. The option ``--networks`` stays.
+     ``scene.legacy_network`` and the stand-in networks of the tests
+     stay until the tests that read cached test networks have been
+     measured again on networks of the package. A network that
      the command keeps (``--keep-networks``) says how its eye was made:
      the node table that the generator is handed carries its
      provenance. Of the files of a data set that changes the

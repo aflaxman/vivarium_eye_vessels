@@ -615,7 +615,7 @@ Development
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
-The tests need no display and no downloaded data: with nothing in the cache, 143 of the 4556
+The tests need no display and no downloaded data: with nothing in the cache, 143 of the 4558
 tests are skipped and the others pass, in 51 minutes as the three processes named below, on
 four cores that other jobs shared (60 minutes with the data of every test; one run each). The
 17 tests that need the HRF data are skipped until it is in the cache: 14 need the expert masks
@@ -635,9 +635,9 @@ As one process the tests of everything but the OCTA instrument take 2.8 GB of me
 every data set is cached: the fields of the capillary beds that the tests share stay in the
 process while the tests that measure the real labels take theirs. As three processes the tests
 took 1.3, 1.6 and 1.7 GB in the run of 60 minutes, and one process that a test of the first
-starts 1,979 MB, with the truth of its scene on the most depth cells that a volume may have,
-which a test holds under 2,048 MB. The second command leaves out the two files of the measures
-of the instrument, which the first runs::
+starts 1,658 to 1,689 MB in three runs of that test alone, with the truth of its scene on the
+most depth cells that a volume may have, which the test holds under 2,048 MB. The second
+command leaves out the two files of the measures of the instrument, which the first runs::
 
   (vivarium_eye_vessels) :~$ pytest tests/test_octa_*.py tests/test_vnv_octa_*.py
   (vivarium_eye_vessels) :~$ pytest tests/test_vnv_*.py --deselect tests/test_vnv_octa_continuity.py --deselect tests/test_vnv_octa_measures.py

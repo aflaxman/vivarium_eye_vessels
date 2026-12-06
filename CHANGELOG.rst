@@ -161,33 +161,41 @@
      largest pattern that a data set takes (512 A-scans, 8 x 8 sample
      lines, 430,000 pieces) the truth takes 14 to 18 s and those draws
      29 to 37 s, and the scene with its truth, its files, two scans and
-     their labels reaches 1,916 to 1,935 MB on the standard depth axis
-     of 64 cells and 1,956 to 1,981 MB (ten runs) on the 128 cells that
-     a volume may have at the most, which a test holds under 2,048 MB.
-     The closing step reads every truth file for its digest: 0.34 s a
-     scene of 3 mm on about 300 A-scans and 1.2 s for one of 6 mm on
-     500. A tube along the beam is counted by whole sample lines (a
-     lumen of 6 um as 0.88 to 1.33 of its volume on lines 2.5 um apart),
-     while the lumen of a bed is the volume of the union of its tubes
-     within 1 %; a sum of ``lumen`` over the voxels of a bed is not the
-     volume of that bed, because the wider vessel has a voxel; and the
-     faults of depth of a network are shown and counted, not mended.
-     ``docs/model.md``, sections 13.7, 13.11 and 13.12, has the limits
-     with their sizes and every cost
+     their labels reaches 1,658 to 1,689 MB (three runs) on the 128
+     depth cells that a volume may have at the most, which a test holds
+     under 2,048 MB. A run takes the scans of a scene that are in focus
+     first, by their numbers, and has the scene let go of what it keeps
+     for beams before each of the others (``Scene.forget_beams``, a new
+     method): before it did, the labels of a scan out of focus were made
+     beside what the scene kept for the beam of the preset, 348 MB at
+     that pattern, and the same reached 1,956 to 1,981 MB (fifteen
+     runs), and 1,916 to 1,935 MB on the standard axis of 64 cells. The
+     order changes no byte of a file, which a test holds. The closing
+     step reads every truth file for its digest: 0.34 s a scene of 3 mm
+     on about 300 A-scans and 1.2 s for one of 6 mm on 500. A tube along
+     the beam is counted by whole sample lines (a lumen of 6 um as 0.88
+     to 1.33 of its volume on lines 2.5 um apart), while the lumen of a
+     bed is the volume of the union of its tubes within 1 %; a sum of
+     ``lumen`` over the voxels of a bed is not the volume of that bed,
+     because the wider vessel has a voxel; and the faults of depth of a
+     network are shown and counted, not mended. ``docs/model.md``,
+     sections 13.7, 13.11 and 13.12, has the limits with their sizes and
+     every cost
    - **Tests.** 29 tests of the rule on planted tubes
      (``tests/test_octa_tubes.py``), 35 of the truth of a scene
-     (``tests/test_octa_truth.py``), 47 more of the data set
-     (``tests/test_octa_dataset.py``, 209 now) and one of packaging: the
-     truth in depth adds no requirement, no console script and no data
-     file. Stored digests hold the arrays of one planted set of tubes
-     and of the truth of a stand-in network, on three Python versions
-     with two versions of numpy on one machine. The suite has 4556 tests
-     with them, 1912 of them of the instrument and its measures; eight
-     tests run a scene, its truth in depth, its scans or its labels in a
-     process of their own, and the largest of those processes, a scene
-     at the bound of a data set with its truth on the most depth cells,
-     reaches 1.96 to 1.98 GB; and tests hold the 159 names that the
-     thirteen modules of the instrument give to others
+     (``tests/test_octa_truth.py``), 48 more of the data set
+     (``tests/test_octa_dataset.py``, 210 now), one of the scene and one
+     of packaging: the truth in depth adds no requirement, no console
+     script and no data file. Stored digests hold the arrays of one
+     planted set of tubes and of the truth of a stand-in network, on
+     three Python versions with two versions of numpy on one machine.
+     The suite has 4558 tests with them, 1914 of them of the instrument
+     and its measures; eight tests run a scene, its truth in depth, its
+     scans or its labels in a process of their own, and the largest of
+     those processes, a scene at the bound of a data set with its truth
+     on the most depth cells, reaches 1.66 to 1.69 GB; and tests hold
+     the 159 names that the thirteen modules of the instrument give to
+     others
 
  - The capillary beds meet the OCTA instrument: ``octa_dataset`` grows
    the eyes of the scenes for which it is given no networks, and the
@@ -689,8 +697,8 @@
      with: a preset with more than 512 A-scans a side or a picture of
      more than 1,024 pixels, which is what keeps the scene, the scans
      and the labels of a field of 6 mm within 2 GB (1.7 to 1.9 GB at the
-     bound before a scene had its truth in depth, 1.92 to 1.94 GB with
-     it and 1.96 to 1.97 GB with a truth on the most depth cells, 2.1 GB
+     bound before a scene had its truth in depth, 1.66 to 1.69 GB with
+     it on the most depth cells, as the entry of the truth says, 2.1 GB
      with 640 A-scans); a preset or a drawn scan that the chain would
      refuse, asked of ``acquire.check_scan`` for every scan of the run;
      and networks that do not hold the scenes of the run, as far as the

@@ -81,13 +81,17 @@ and the depth cells of the instrument over the field (``truth.cells``), then the
 the scene with the numbers of its truth and its crossings; and for every scan what it
 could show (``truth.shown``). The truth is measured, written and let go before the cells
 are made, and both before the first scan, which is what keeps the largest pattern within
-the memory of a process. No option leaves these files out. A run of networks of before
-the exchange format writes none of them: such a network cannot be saved as one of the
-format and has no layer file of eleven surfaces. A volume has the axes (depth, row,
-column); of an eye that is written as a left eye it is flipped along its columns, as the
-pictures are, and the files of a network never are. The README of such a data set has a
-section on the truth in depth, every number of which is computed from ``run.json``, from
-the rows of the scenes and of the scans or from constants of the truth: the rule and the
+the memory of a process. For the same reason the scans of a scene whose beam is that of
+the preset are taken first, by their numbers, and before each of the others, which lays
+its beam again, the scene lets go of what it keeps for beams: what was kept for one beam
+does not stand beside the scan of another, and no file depends on the order in which
+scans are taken. No option leaves these files out. A run of networks of before the
+exchange format writes none of them: such a network cannot be saved as one of the format
+and has no layer file of eleven surfaces. A volume has the axes (depth, row, column); of
+an eye that is written as a left eye it is flipped along its columns, as the pictures
+are, and the files of a network never are. The README of such a data set has a section
+on the truth in depth, every number of which is computed from ``run.json``, from the
+rows of the scenes and of the scans or from constants of the truth: the rule and the
 sample lines of every preset of the run, the voxel of each, the hard label and how much
 of the lumen it holds, what the truth is not (no picture of a device, no signal, not
 curved as a retina is, no grading), where the truth and the cells of the instrument
@@ -243,7 +247,7 @@ import textwrap
 import time
 import zipfile
 import zlib
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -322,9 +326,12 @@ _MOST_SCANS = 1000
 # allow a process. At them a scene of 6 mm with 430,000 pieces of vessel, two of its
 # scans and their labels take 1.9 GB on a device with two volumes and 1.7 GB on one
 # with one; with 640 A-scans and as many pixels a device with one volume takes 2.1 GB,
-# and with pictures of 4,096 pixels the labels of 500 A-scans more than 4 GB. The truth
-# in depth of such a scene, which is drawn, measured and let go before its first scan,
-# stays below what its scans take.
+# and with pictures of 4,096 pixels the labels of 500 A-scans more than 4 GB. That was
+# before a scene had a truth in depth, which is drawn, measured and let go before its
+# first scan, and before a run had a scene let go of what it keeps for beams ahead of a
+# scan out of focus. With both, the same scene on the most depth cells that a volume
+# may have takes 1.7 GB on a device with two volumes, in a drawing of the measures of
+# its truth, and its scans stay below that.
 _MOST_A_SCANS = 512
 _MOST_PIXELS = 1024
 # The name of an eye has at least so many digits, and an eye is at most this number,
@@ -3925,6 +3932,24 @@ def _write_scan(
     _write_whole(out / _ROWS / f"{scan_id}.json", _json(row))
 
 
+def _in_order(scene: Scene, beams: Mapping[int, float]) -> Iterator[int]:
+    """The scans of a scene in the order in which a run takes them, by their numbers:
+    first those whose beam has the width of the beam of the preset, which share what
+    the scene keeps for that beam, and then the others, each of which lays its beam
+    again. Before each of the others the scene lets go of what it keeps for beams
+    (``Scene.forget_beams``): no scan still to come has a beam of those widths, and
+    what was kept for one beam would stand in memory beside the scan of another, which
+    at the largest pattern of a data set is a third of a gigabyte. ``beams`` holds the
+    width of the beam of every scan, um. A scan does not depend on what was taken
+    before it, so the order changes no file."""
+    of_preset = scene.preset.beam_fwhm_um
+    yield from (scan for scan in sorted(beams) if beams[scan] == of_preset)
+    for scan in sorted(beams):
+        if beams[scan] != of_preset:
+            scene.forget_beams()
+            yield scan
+
+
 def _out_of_memory(eye: int, field: _Field, device: Preset) -> DatasetError:
     """What is said of a scene whose truth, scans or labels need more memory than the
     process may take, by the name of the preset and by its pattern."""
@@ -3968,9 +3993,12 @@ def _fill(job: _Job) -> int:
     files of a scene are written before its first scan, where the scene has no row
     yet: its network, its truth, the cells of the instrument and its row. A scene that
     has its row and whose scans all have theirs is not built, and an eye whose scenes
-    are all done is not grown. A scene or a scan that runs out of memory is a
-    :class:`DatasetError` that names the preset and its pattern, and a file of a scene
-    or of a scan that cannot be written one that names the file."""
+    are all done is not grown. Of the scans of a scene those whose beam is that of the
+    preset are taken first, and the scene lets go of what it keeps for beams before
+    each of the others (:func:`_in_order`); a scene is let go before the next is
+    built. A scene or a scan that runs out of memory is a :class:`DatasetError` that
+    names the preset and its pattern, and a file of a scene or of a scan that cannot be
+    written one that names the file."""
     run, out, settings = job.run, job.out, job.run.settings
     written = 0
     mirrored = bool(settings["mirror"])
@@ -3988,7 +4016,11 @@ def _fill(job: _Job) -> int:
                     axis = _write_scene(out, run, made, eye, field, device, left)
                 in_depth = {"truth": time.perf_counter() - built}
                 made = dataclasses.replace(made, seconds={**made.seconds, **in_depth})
-            for scan in missing:
+            beams = {
+                scan: acquire.beam_um(device, _drawn(run, eye, field, device, scan)[1])
+                for scan in missing
+            }
+            for scan in _in_order(made.scene, beams):
                 _write_scan(out, run, made, eye, field, device, scan, left, axis)
         except MemoryError:
             raise _out_of_memory(eye, field, device) from None
@@ -3999,6 +4031,8 @@ def _fill(job: _Job) -> int:
             f"{prefix}: {_counted(len(missing), 'scan')} of {device.name} "
             f"({time.perf_counter() - started:.0f} s)"
         )
+        # the scene, with what it keeps, does not stand beside the next one
+        del made
     return written
 
 

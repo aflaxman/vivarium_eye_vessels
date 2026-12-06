@@ -1223,6 +1223,9 @@ def measures(
         "lumen_units_in_vessel": int(lumen[arrays["vessel"] > 0].sum(dtype=np.int64)),
         "lumen_mm3": units / float(UNITS) * voxel_mm3,
     }
+    # the two maps of truth values are let go before the tubes are drawn again: every
+    # drawing lays arrays of its own on the voxels
+    del has, on_line
 
     top_um = raster.DZ_UM * first_cell
 
@@ -1260,6 +1263,8 @@ def measures(
                     layers.reshape(-1), weights=of_cell.reshape(-1), minlength=len(in_layers)
                 )
         by_layer.append([int(value) for value in in_layers])
+        # the lumen of a bed is let go before the next bed is drawn
+        del drawn
     made["lumen_units_by_bed_and_layer"] = by_layer
     made.update(of_crossings)
     return made

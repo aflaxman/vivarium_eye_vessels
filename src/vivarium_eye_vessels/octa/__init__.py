@@ -53,7 +53,8 @@ that retina. The package has no Vivarium dependency.
   piece of the network the weight of its flow (``flow_weight``). A ``Scene`` is not
   changed afterwards: it has the cells (``Scene.cell``), the slabs, the pieces, each
   with the numbers of its two nodes, counts and notes, and it keeps for later scans what
-  was computed for the width of a beam. ``check_network`` refuses, by the name of the
+  was computed for the width of a beam, until it is told to let go of it
+  (``Scene.forget_beams``). ``check_network`` refuses, by the name of the
   entry, a network that the instrument cannot read, and ``check_preset`` a preset whose
   pattern cannot be laid out; ``border_um`` says how far beyond its field a preset reads
   a network; and ``legacy_network`` makes a network of before the exchange format had a

@@ -1436,10 +1436,10 @@ the seconds and the memory of fields of several sizes, each in a process of its 
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
 minutes, `vnv_capillary_report` with eight eyes and the far fields of two of them 75 minutes.
-The test suite (4,556 tests) took 60 minutes with the data of every test cached and 51 minutes
+The test suite (4,558 tests) took 60 minutes with the data of every test cached and 51 minutes
 with an empty data directory, in which 143 tests are skipped, on four cores that other jobs
 shared (a load of 1 to 2 in the first run and of 1 to 3 in the second, the tests among it), run
-as the three processes that the README names; the 1,912 tests of the OCTA instrument and its
+as the three processes that the README names; the 1,914 tests of the OCTA instrument and its
 measures take 23 of the 60 minutes. Where the machine is less busy it is faster: the tests of
 the Vivarium components took 269 s in one run at a load of 4 to 7 and 149 s in an earlier one.
 What a scene, a scan, its labels and the truth in depth of a scene cost in the OCTA instrument
@@ -3481,7 +3481,11 @@ was computed for the width of a beam, for at most two widths, of which the beam 
 always one; another width takes the place of the one that was kept before it. `Scene.kept(name,
 make)` keeps what depends on the scene alone. What is kept cannot be written to, no result may
 depend on whether something was kept, and `Scene.without_cache()` gives the same scene keeping
-nothing, for the test of that.
+nothing, for the test of that. `Scene.forget_beams()` lets go of everything that is kept for
+beams, that of the preset among them, and of nothing that is kept for the scene alone: what is
+asked for again is made again. It is for whoever takes many scans of a scene and knows that no
+scan still to come has a beam of a width that is kept, as a data set does before each scan that
+is out of focus (13.8).
 
 ### 13.5 The acquisition (`acquire.py`, `compose.py`, `motion.py`)
 
@@ -4760,13 +4764,25 @@ before a scene had a truth in depth. With it, a test holds the device of two vol
 MB in a process of its own, on the longest depth axis that a volume may have: one capillary line
 of the network is sunk to 615 um, so that the truth, the cells and what a scan could show have
 128 depth cells. The scene, the files of its network, its truth drawn, checked, measured and
-written, the cells, the row, and then two scans with their labels and what each could show
-reached 1,956 to 1,966 MB in three runs so, and 1,916 to 1,935 MB in six runs on the standard
-axis of 64 cells (13.11). Beyond the bounds, in the measurement of before the truth: 2.1 GB with
-640 A-scans and as many pixels, 2.3 GB with 768, 3.7 GB with 1,024; and with pictures of 4,096
+written, the cells, the row, and then two scans with their labels and what each could show reach
+1,658 to 1,689 MB in three runs so, and the largest step is a drawing of the measures of the
+truth (13.11). Beyond the bounds, in the measurement of before the truth: 2.1 GB with 640
+A-scans and as many pixels, 2.3 GB with 768, 3.7 GB with 1,024; and with pictures of 4,096
 pixels the labels of 500 A-scans did not fit into 4 GB. A larger pattern is rendered by
 `acquire` and `labels` from Python, which have no such bound, and `truth.volume` draws a truth
 on any pattern whose A-scans lie at most 20 um apart.
+
+**The order of the scans of a scene.** A scene keeps what was computed for the beam of its
+preset and for one other width (13.4): at the largest pattern, on a device of two volumes, 348
+MB a beam. A scan that is out of focus lays a beam of its own, and its labels were made beside
+what the scene kept for the beam of the preset, which was the largest step of a run: 1,956 to
+1,981 MB in fifteen runs of the test of the bound, and 1,916 to 1,935 MB in six on the standard
+axis of 64 cells. A run knows the scans that it is to take. It takes those whose beam is that of
+the preset first, by their numbers, and before each of the others the scene lets go of what it
+keeps for beams (`Scene.forget_beams`), so that a scan out of focus begins with nothing kept for
+another beam. A scan does not depend on what was taken before it, and the order changes no file:
+a test holds a run of eight drawn scans, two of them out of focus, against a run that takes them
+by their numbers and lets go of nothing, file by file.
 
 **The layout is format version 1.** File names, columns, units, pixel values, the names and
 definitions of the labels and the names, types, axes, units and codes of the arrays of the
@@ -4982,14 +4998,15 @@ tables and at a load of about 4.
 The tests hold the two processes of the scans under 0.9 and 2 GB, that of the labels at 3 mm under
 1.2 GB, and under 2 GB a scene of 6 mm with its truth in depth, two scans and their labels at the
 largest pattern that a data set takes (512 A-scans a side, pictures of 1,024 pixels, two volumes, on
-the 128 depth cells that a volume may have at the most: 1.96 to 1.97 GB as measured, below). A scan
+the 128 depth cells that a volume may have at the most: 1.66 to 1.69 GB as measured, below). A scan
 whose beam has another width than the last two, as a scan that is out of focus has, lays the beam
 again and costs as much as a first scan, and its labels cost what the first labels of a scene cost
 (11.2 s against 2.8 s at 3 mm). Thirty scans of one scene
 with the pattern of `angiovue_3mm`, each as the randomiser draws it for a clinic, eight of them out
 of focus, 21 with displaced A-scans and three with a blink, leave a process as large as three do
 (324 to 325 MB resident after the third and 321 to 322 MB after the last, in the two runs), which a
-test holds: a scene keeps what was computed for two beams and no more.
+test holds: a scene keeps what was computed for two beams and no more, and a data set has it let go
+of them before each scan that is out of focus (13.8).
 
 The data set command, on a stand-in network of 135,135 pieces in a field of 3 mm, wrote 8 scans of 2
 eyes with `angiovue_3mm` and `plex_3mm`, two scans of a scene, in 76 s by the clock and 74 s of
@@ -5081,7 +5098,29 @@ field: the arrays of the truth, each drawing of the measures, the cover of the c
 scan could show then have twice their voxels, and the peak of the process was 1,956 to 1,966 MB
 in three runs, under the 2,048 MB of the test (226 s of the test alone): in the first of these
 runs 1,746 MB up to the row of the scene, and the rest in the second scan. Without the files of
-the scene the same reached 1,853 MB, as above. The files of that scene, which is no eye: 7.2 MB
+the scene the same reached 1,853 MB, as above.
+
+Where that peak arose was then measured step by step, by a script that takes the steps of the
+test and reads the high-water mark of its process around each of them: 1,716 MB in the largest
+drawing of the measures of the truth, 1,545 MB in the labels of the first scan and 1,953 MB in
+the labels of the second, which is out of focus. The scene then kept what it had computed for
+two beams, for each the cells at the A-scans and what the A-scans see of them for the labels,
+348 MB a beam, so that the labels of the scan out of focus were made beside what was kept for
+the beam of the preset. A run now takes the scans of a scene that are in focus first and has the
+scene let go of what it keeps for beams before each of the others (13.8), and the measures of a
+truth let go of two maps of truth values before the tubes are drawn again, and of the lumen of a
+bed before the next bed is drawn. With both the same script gave 1,679 MB in that drawing of the
+measures, which is now the largest step, 1,538 MB in the labels of the first scan and 1,605 MB
+in those of the second; and on the standard axis of 64 cells 1,244 MB in the drawing and 1,586
+MB in the labels of the second scan, the largest step there. The test alone reached 1,960, 1,963
+and 1,967 MB in three runs before and 1,658, 1,688 and 1,689 MB in three runs after (191 to 217
+s of the test, at a load of 3.4 to 4.1). The command itself, writing two scans of that scene at
+the bound from the files of its network, the second of them out of focus, reached 1,928 MB
+before and 1,617 MB after, one run each. No byte of a file changed by it: not in the 29 files of
+that run but the seconds of its steps, not in the seven files of the scene as the script writes
+them, and not in the files of two small data sets of eight drawn scans a scene, on a device of
+one volume and on one of two, in which three scenes of four had a scan out of focus that was
+taken later than its number says. The files of the scene of the test, which is no eye: 7.2 MB
 for the truth (965,881 voxels with lumen in 64 depth cells), 4.4 MB for the cells and 7.7 MB for
 the four files of the network. On the small pattern of the tests (`plex_3mm` on 100 A-scans of
 10 um over 1 mm, a stand-in of 20,008 pieces): 0.31 MB for the truth, 0.19 MB for the cells,

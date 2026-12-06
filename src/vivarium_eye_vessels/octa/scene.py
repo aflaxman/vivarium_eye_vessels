@@ -103,7 +103,9 @@ preset is always one; another width takes the place of the one that was kept bef
 And it may keep what depends on the scene alone and is made on first use
 (``Scene.kept``). What is kept cannot be written to, and no result may depend on whether
 something was kept: ``Scene.without_cache`` gives the same scene keeping nothing, for
-the test of that.
+the test of that. ``Scene.forget_beams`` lets go of what is kept for the widths of
+beams, for whoever takes many scans of a scene and knows that no scan still to come has
+a beam of those widths: at the largest pattern that is hundreds of megabytes a beam.
 
 **What is refused.** :func:`check_network` raises ``ValueError``, with a message that
 names the entry, for a network that the instrument cannot read: a column or a key that
@@ -828,6 +830,19 @@ class Scene:
     def cached_beams(self) -> tuple[float, ...]:
         """The widths of the beams, um, for which something is kept now."""
         return tuple(self._store.beams)
+
+    def forget_beams(self) -> None:
+        """Let go of everything that :meth:`cached` keeps, for every width of a beam,
+        that of the preset among them: what is asked for again is made again, and no
+        result changes by it. What :meth:`kept` keeps for the scene alone stays.
+
+        It is for whoever takes many scans of a scene and knows that no scan still to
+        come has a beam of a width that is kept: what was kept for one beam would
+        otherwise stand in memory beside the scan of another. A data set takes the
+        scans whose beam is that of the preset first, and has the scene let go before
+        each of the others.
+        """
+        self._store.beams.clear()
 
     def without_cache(self) -> Scene:
         """This scene, keeping nothing: :meth:`kept` and :meth:`cached` make what they

@@ -2033,6 +2033,43 @@ def test_a_scene_without_cache_is_the_same_scene_keeping_nothing(scene_of_eye: S
     assert maker.calls == 4 and scene_of_eye.cached_beams == (8.6,)
 
 
+def test_a_scene_lets_go_of_what_it_keeps_for_beams_and_of_nothing_else(
+    eye: Tables,
+) -> None:
+    """Whoever takes many scans of a scene and knows that no scan still to come has a
+    beam of a width that is kept has the scene let go of it. What is asked for again is
+    made again, for the beam of the preset as for another; what the scene keeps for
+    itself stays, and so does what was handed out before."""
+    made = build_scene(*eye, FLAT, small())
+    nominal = made.preset.beam_fwhm_um
+    makers = {name: Maker() for name in ("of the scene", "of the preset", "of another")}
+    own = made.kept("lumen by kind", makers["of the scene"])
+    of_preset = made.cached(nominal, "signal", makers["of the preset"])
+    other = made.cached(11.0, "signal", makers["of another"])
+    assert made.cached_beams == (nominal, 11.0)
+
+    made.forget_beams()
+
+    assert made.cached_beams == ()
+    assert made.kept("lumen by kind", makers["of the scene"]) is own
+    assert makers["of the scene"].calls == 1
+    assert of_preset["signal"][0, 0] == 1.0 and other["signal"][0, 0] == 1.0
+    again = made.cached(nominal, "signal", makers["of the preset"])
+    assert again is not of_preset and makers["of the preset"].calls == 2
+    assert made.cached(nominal, "signal", makers["of the preset"]) is again
+    assert made.cached_beams == (nominal,)
+    made.cached(11.0, "signal", makers["of another"])
+    assert makers["of another"].calls == 2 and made.cached_beams == (nominal, 11.0)
+    # a scene that keeps nothing for a beam has nothing to let go, and neither has one
+    # that keeps nothing at all
+    made.forget_beams()
+    made.forget_beams()
+    assert made.cached_beams == () and made.kept("lumen by kind", Maker()) is own
+    plain = made.without_cache()
+    plain.forget_beams()
+    assert plain.cached_beams == ()
+
+
 def test_what_fails_to_be_made_is_not_kept(eye: Tables) -> None:
     made = build_scene(*eye, FLAT, small())
 

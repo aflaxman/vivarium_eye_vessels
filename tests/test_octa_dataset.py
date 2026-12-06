@@ -4331,7 +4331,9 @@ def test_every_entry_of_evidence_that_names_a_real_set_cites_it() -> None:
 # that writes them (the network, the truth in depth with its measures, written as that
 # of a left eye, and then the cells of the instrument), and of the scene two scans with
 # their labels and with what each could show: the nominal scan, and a scan with every
-# setting away from its nominal value. The four depths of the dense network are its
+# setting away from its nominal value. They are taken in the order of a run, which has
+# the scene let go of what it keeps for the beam of the first before the second lays
+# its own (``dataset._in_order``). The four depths of the dense network are its
 # four beds, so that every bed is drawn by itself, and one capillary line of the
 # deepest bed is sunk to the depth that it is given, through the middle of the field:
 # the depth axis of the truth grows for it. Prints the volumes of the device, the
@@ -4347,7 +4349,7 @@ import numpy as np
 sys.path.insert(0, sys.argv[1])
 import octa_helpers
 from vivarium_eye_vessels.octa import dataset, truth
-from vivarium_eye_vessels.octa.acquire import acquire
+from vivarium_eye_vessels.octa.acquire import acquire, beam_um
 from vivarium_eye_vessels.octa.labels import labels
 from vivarium_eye_vessels.octa.presets import preset
 from vivarium_eye_vessels.octa.randomise import Acquisition
@@ -4384,7 +4386,10 @@ busy = Acquisition(
     motion=3.0, tails=1.1, processing=1.0,
 )
 counts = []
-for seed, scan in ((1, Acquisition()), (2, busy)):
+scans = {0: (1, Acquisition()), 1: (2, busy)}
+beams = {number: beam_um(device, scan) for number, (_, scan) in scans.items()}
+for number in dataset._in_order(made, beams):
+    seed, scan = scans[number]
     shot = acquire(made, seed, scan)
     counts.append(len(labels(made, shot)))
     shown = int(truth.shown(made, shot, *axis)["shown"].sum())
@@ -4420,8 +4425,9 @@ def test_the_largest_pattern_of_a_data_set_stays_within_the_memory_of_the_machin
     lines an A-scan and with every kind and bed drawn by itself, and the cells of the
     instrument, each let go before the next is made; and then two scans with all their
     labels and with what each could show, the second with every setting away from its
-    nominal value, so that its beam is laid again. That is also the cost of the truth
-    and of the labels at 6 mm, which no other test holds."""
+    nominal value, so that its beam is laid again, after the scene has let go of what
+    it kept for the beam of the first, as a run has it do. That is also the cost of
+    the truth and of the labels at 6 mm, which no other test holds."""
     # the lumen of the sunk line ends in the last cell of an axis of the most cells
     deepest_um = 5.0 * (truth.FIRST_CELL + truth.MOST_CELLS) - 5.0
     ran = subprocess.run(
@@ -4466,6 +4472,65 @@ def test_the_largest_pattern_of_a_data_set_stays_within_the_memory_of_the_machin
     if math.isnan(peak_mb):
         pytest.skip("This system does not keep the peak of the memory of a process.")
     assert peak_mb < 2048.0
+
+
+def test_the_scans_in_focus_are_taken_first_and_the_order_changes_no_file(
+    networks: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A scene keeps what was computed for the beam of its preset and for one other
+    width, which at the largest pattern of a data set is a third of a gigabyte a beam.
+    A run knows the scans that it is to take: those whose beam is that of the preset
+    are taken first, by their numbers, and before each of the others, which lays its
+    beam again, the scene lets go of what it keeps for beams. So a scan out of focus
+    begins with nothing kept for another beam. No file depends on that: a run that
+    takes the scans by their numbers and lets go of nothing writes the same bytes."""
+    asked = {**PLEX_SMALL, "amount": 1.0, "population": "clinic", "scans_per_scene": 8}
+    of_preset = preset("plex_3mm", **PATTERN).beam_fwhm_um
+    taken: list[tuple[int, float, tuple[float, ...]]] = []
+    write_scan = dataset._write_scan
+
+    def recorded(
+        out: Path,
+        run: Any,
+        made: Any,
+        eye: int,
+        field: Any,
+        device: Any,
+        scan: int,
+        *more: Any,
+    ) -> None:
+        width = acquire.beam_um(device, dataset._drawn(run, eye, field, device, scan)[1])
+        taken.append((scan, width, made.scene.cached_beams))
+        write_scan(out, run, made, eye, field, device, scan, *more)
+
+    monkeypatch.setattr(dataset, "_write_scan", recorded)
+
+    in_order = written(tmp_path / "in_order", [1], networks, **asked)
+
+    in_focus = sorted(scan for scan, width, _ in taken if width == of_preset)
+    others = sorted(scan for scan, width, _ in taken if width != of_preset)
+    assert [scan for scan, _, _ in taken] == in_focus + others
+    assert sorted(in_focus + others) == list(range(8))
+    # two scans are out of focus, each with a beam of its own, and the first of them is
+    # not the last scan by its number: the order is not that of the numbers
+    assert len(others) == 2 and others[0] < in_focus[-1]
+    assert len({width for _, width, _ in taken}) == 3
+    kept = {scan: beams for scan, _, beams in taken}
+    assert kept[in_focus[0]] == ()
+    assert all(kept[scan] == (of_preset,) for scan in in_focus[1:])
+    assert all(kept[scan] == () for scan in others)
+
+    # by their numbers and with nothing let go, the files are the same: there the scene
+    # holds what it kept for the beam of the preset beside a scan out of focus
+    def by_their_numbers(scene: Any, beams: dict[int, float]) -> Iterator[int]:
+        return iter(sorted(beams))
+
+    monkeypatch.setattr(dataset, "_in_order", by_their_numbers)
+    taken.clear()
+    by_number = written(tmp_path / "by_number", [1], networks, **asked)
+    assert [scan for scan, _, _ in taken] == list(range(8))
+    assert {scan: beams for scan, _, beams in taken}[others[0]] == (of_preset,)
+    same_data_set(in_order, by_number)
 
 
 # ----------------------------------------------------------------------------

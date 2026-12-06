@@ -141,6 +141,21 @@
      directory 143 tests are skipped and the others pass. The far fields
      of ``vnv_capillary_report`` are built by a test under both rules
      for what a network draws
+   - **The pin of a field, between machines.** The first build on
+     GitHub's machines failed in three tests of the beds that the
+     machine of the reference passes. The pin of the small field asked
+     for its bytes wherever numpy computes its exponential, cosine and
+     sine as on that machine; the geometry of an eye computes with the
+     linear algebra of the machine as well, and with another of its
+     kernels the node table has other last digits and the beds a few
+     capillaries more or fewer. The pin now asks for its bytes only
+     where the eye that is grown is also the pinned eye in every digit
+     of its node table, and holds the field within tolerances
+     everywhere else. Two tolerances are wider, each by what was
+     measured: the length of a bed of the small field may move by 0.28
+     mm whatever its size, and of its pieces with a partner three times
+     the 15 of 38,910 of that build may have another lumen where numpy
+     computes otherwise. No code of the package changed
 
  - A model of an OCT angiography (OCTA) instrument: device presets, the
    scene of a network, the chain of an acquisition, the labels of a

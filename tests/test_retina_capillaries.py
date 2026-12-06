@@ -2634,8 +2634,17 @@ def test_a_layer_model_of_ones_own_thins_the_bed_of_which_it_asks_nothing(
 # in on the machine of the reference with numpy's AVX-512 code switched off (5 nodes of
 # 39,475 and 6 pieces of 41,223 without a partner within 1e-9 mm). The field with
 # stems, which the fixture is by default, differs in less there: 1 node of 37,315 and 3
-# pieces of 38,912.
-OTHERWISE = {"nodes_alone": 3 * 5 / 39_475, "pieces_alone": 3 * 6 / 41_223}
+# pieces of 38,912. Of the pieces with a partner, those with another lumen: three times
+# the 15 of 38,910 that the field with stems had on a machine of the build on GitHub (6
+# December 2026; 2 nodes and 8 pieces without a partner there), where the machine of the
+# reference has 5 of 38,912. A strand that gathers other blood changes the lumen of
+# every piece of it, so these pieces come by the strand, and the share that whole eyes
+# gave (``ELSEWHERE``) is too small a number for a field of this size.
+OTHERWISE = {
+    "nodes_alone": 3 * 5 / 39_475,
+    "pieces_alone": 3 * 6 / 41_223,
+    "other_lumen": 3 * 15 / 38_910,
+}
 
 
 def test_a_field_is_the_same_but_for_a_few_capillaries_where_numpy_computes_otherwise(
@@ -2691,7 +2700,7 @@ def test_a_field_is_the_same_but_for_a_few_capillaries_where_numpy_computes_othe
         assert np.array_equal(mine[name].to_numpy(), other[name].to_numpy()), name
     lumen = np.abs(mine["radius"].to_numpy() - other["radius"].to_numpy())
     print(f"{int((lumen > 1e-12).sum())} pieces with a partner have another lumen")
-    assert (lumen > 1e-12).sum() <= ELSEWHERE["other_lumen"] * pieces
+    assert (lumen > 1e-12).sum() <= OTHERWISE["other_lumen"] * pieces
     for name in ("seed", "field", "anat", "drawn"):
         assert theirs[2][name] == ours[2][name], name
     assert theirs[2]["parameters"]["fields"] == ours[2]["parameters"]["fields"]
@@ -2746,6 +2755,38 @@ def sampled(network: Any) -> np.ndarray:
     return np.column_stack(
         [place[a[at]], place[b[at]], radius[at], role[at], label[at], kind[at]]
     )
+
+
+# The eye on which the small field was pinned, as the SHA-256 of its node table: the
+# columns x, y, z, radius and flow as 64-bit floats and parent, vtype and site as whole
+# numbers of 64 bit, each with the low byte first. The geometry of an eye computes with
+# the linear algebra of the machine, which the probe of ``sources.environment`` does
+# not read: with another kernel of that library the node table has other last digits,
+# and the beds on it a few capillaries more or fewer. With five kernels of one library
+# the small field with stems had 37,302 to 37,315 nodes on the machine of the
+# reference, and 37,313 on a machine of the build on GitHub, where numpy computes its
+# exponential, cosine and sine as on the machine of the reference.
+THE_EYE_OF_THE_SMALL_FIELD = (
+    "46d15f29fdf55f68f300c47421df23935f6376ede6a76296fd416983cd368b14"
+)
+
+
+# How far the length of a bed of the small field may lie from the pinned one whatever
+# the size of the bed, in mm: three times the 0.092 mm by which the bed of the nerve
+# fibre layer, 13 mm long in this field, moved with another kernel of the linear
+# algebra. Half a per cent of so short a bed is less than one capillary.
+A_BED_MAY_MOVE_MM = 3 * 0.092
+
+
+def node_table_of(eye: Eye) -> str:
+    """The SHA-256 of the node table of an eye, column by column."""
+    nodes = eye[1]
+    made = hashlib.sha256()
+    for name in ("x", "y", "z", "radius", "flow"):
+        made.update(np.ascontiguousarray(nodes[name].to_numpy(dtype="<f8")).tobytes())
+    for name in ("parent", "vtype", "site"):
+        made.update(np.ascontiguousarray(nodes[name].to_numpy(dtype="<i8")).tobytes())
+    return made.hexdigest()
 
 
 # The parameters of the beds whose defaults the pin of the small field guards and no
@@ -2887,9 +2928,12 @@ def test_the_small_field_is_the_field_that_is_pinned(
     every role are the pinned ones within what another numerical library moves, and
     of the stored pieces, two of every role, all but one at most are in it, the places
     of their nodes within 1e-9 mm and their lumen within 1e-12 mm, with their labels.
-    Where numpy computes as it did when the numbers were taken, every count is the
-    pinned one, lengths and lumens are the pinned ones to their last stored digit, and
-    so is the hash of what is whole in the field.
+    Where numpy computes as it did when the numbers were taken and the eye that is
+    grown here is the eye of that machine in every digit of its node table
+    (``THE_EYE_OF_THE_SMALL_FIELD``), every count is the pinned one, lengths and lumens
+    are the pinned ones to their last stored digit, and so is the hash of what is whole
+    in the field. On another machine the geometry can give the node table other last
+    digits though numpy computes the same, and the field is then held as everywhere.
 
     For the defaults of fourteen parameters of the beds this test is the one guard
     where the data directory is empty: no test states what each of them does to a
@@ -2911,7 +2955,9 @@ def test_the_small_field_is_the_field_that_is_pinned(
     assert found["nodes"] == pytest.approx(pinned["nodes"], rel=2e-3)
     moved = np.abs(np.array(found["pieces_by_role"]) - by_role)
     assert (moved <= np.maximum(5, 0.01 * by_role)).all()
-    assert found["length_by_bed_mm"] == pytest.approx(pinned["length_by_bed_mm"], rel=5e-3)
+    assert found["length_by_bed_mm"] == pytest.approx(
+        pinned["length_by_bed_mm"], rel=5e-3, abs=A_BED_MAY_MOVE_MM
+    )
     assert found["radius_by_role_um"] == pytest.approx(pinned["radius_by_role_um"], rel=2e-3)
 
     lines = PIECES_OF_THE_SMALL_FIELD[fixture].strip().splitlines()
@@ -2934,7 +2980,9 @@ def test_the_small_field_is_the_field_that_is_pinned(
         there &= labels[at] == stored[:, column]
     assert there.sum() >= len(stored) - 1
 
-    if sources.in_reference_environment():
+    eye = node_table_of(capillary_fields.eye)
+    print(f"\nnumpy computes as {sources.environment()[:16]}, the node table is {eye[:16]}")
+    if sources.in_reference_environment() and eye == THE_EYE_OF_THE_SMALL_FIELD:
         assert there.all() and np.array_equal(sampled(made)[:, 7:], stored[:, 7:])
         assert found["nodes"] == pinned["nodes"] and found["pieces_by_role"] == list(by_role)
         for name in ("length_by_bed_mm", "radius_by_role_um"):

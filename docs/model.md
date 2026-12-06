@@ -2870,7 +2870,15 @@ pieces alone and 6 to 17 matched pieces with another lumen, with the labels of a
 pieces equal. The test holds three times the prototype's own differences there and asks
 for the bytes only in the reference environment (`sources.in_reference_environment()`).
 That is what "the same on one machine and numerical library" means at the head of this
-section, and no test fails for want of AVX-512 or for another numpy.
+section, and no test fails for want of AVX-512 or for another numpy. The linear algebra of
+a machine is part of that library: the geometry of an eye computes with it, and with
+another of its kernels the node table has other last digits though numpy computes the
+same. Five kernels of one library gave the small field with stems of the tests 37,302 to
+37,315 nodes on one machine, and a machine of the build on GitHub 37,313. So the pin of
+the small field asks for its bytes only where the eye that is grown is also the pinned
+eye in every digit of its node table (`THE_EYE_OF_THE_SMALL_FIELD` in
+`tests/test_retina_capillaries.py`), and holds the field within tolerances everywhere
+else.
 
 In all of this the other environment is handed the eye: the cached node table of the
 reference, or the node table that a test session grew. An eye that is grown in the other

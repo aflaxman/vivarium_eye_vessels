@@ -56,6 +56,7 @@ from octa_helpers import (
     vessel,
     with_roles,
 )
+from octa_presets_noncommercial import NUMBERS as UNDER_NOTICE
 
 from vivarium_eye_vessels.octa import raster, scene
 from vivarium_eye_vessels.octa.presets import PRESETS, Preset, SlabRule, preset
@@ -1573,7 +1574,7 @@ def test_the_response_to_the_speed_of_the_red_cells() -> None:
     """1 - exp(-2 per ms x the time between two repeats x v / 1.3 mm/s): a vessel whose
     red cells move at 0.1 mm/s gives 0.54 of its full signal on the AngioVue (5 ms) and
     0.42 on the PLEX Elite (3.5 ms); at 1 mm/s it is saturated."""
-    angiovue, plex = PRESETS["angiovue_3mm"], PRESETS["plex_3mm"]
+    angiovue, plex = PRESETS["angiovue_6mm_hd"], PRESETS["plex_3mm"]
     speeds = np.array([0.0, 0.1, 0.3, 1.0])
     radius = np.full(4, 0.01)
 
@@ -1585,6 +1586,9 @@ def test_the_response_to_the_speed_of_the_red_cells() -> None:
     assert on_plex[1] == pytest.approx(0.42, abs=0.005)
     assert on_plex == pytest.approx(1.0 - np.exp(-2.0 * 3.5 * speeds / 1.3), rel=1e-12)
     assert on_angiovue[0] == 0.0 and (np.diff(on_angiovue) > 0).all()
+    # an AngioVue responds at 3 mm as it does at 6 mm
+    at_3_mm = flow_weight(speeds, radius, PRESETS["angiovue_3mm"], cell_free_layer_um=0.0)
+    assert np.array_equal(at_3_mm, on_angiovue)
 
 
 def test_the_red_cells_run_faster_than_the_mean_over_the_lumen() -> None:
@@ -1699,7 +1703,13 @@ def test_the_pieces_of_a_scene_have_the_weights_of_their_speeds(
         pieces.weight,
         flow_weight(pieces.speed_mm_s, pieces.radius_um / 1000.0, device, thickness_um),
     )
-    per_speed = 2.0 * 5.0 / 1.3 * (3.25 / (3.25 - thickness_um)) ** 2
+    held = UNDER_NOTICE[device.name]
+    assert (device.flow_alpha_per_ms, device.flow_v_ref) == (
+        held["flow_alpha_per_ms"],
+        held["flow_v_ref"],
+    )
+    per_speed = device.flow_alpha_per_ms * device.interscan_ms / device.flow_v_ref
+    per_speed *= (3.25 / (3.25 - thickness_um)) ** 2
     by_strand = {
         int(strand): float(pieces.weight[pieces.strand == strand][0])
         for strand in np.unique(pieces.strand)

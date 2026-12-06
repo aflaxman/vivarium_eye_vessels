@@ -1053,9 +1053,12 @@ LUMENS_UM = (28.9, 37.5, 47.0, 6.5, 100.0)
 ROWS_OF_LUMENS = (40, 90, 140, 190, 250)
 
 
-def weight_by_calibre(lumen_um: float, rise_um: float = 37.5, weight: float = 0.61) -> float:
+def weight_by_calibre(
+    lumen_um: float, rise_um: float = 37.5, weight: float = A3.tail_weight
+) -> float:
     """The weight of the tail of a vessel of a calibre, with a rise over ``rise_um``:
-    the tail weight of the preset at 35 um."""
+    the tail weight of the preset at 35 um. Left to itself, of the preset of these
+    tests."""
     return weight * (1.0 - math.exp(-lumen_um / rise_um)) / (1.0 - math.exp(-35.0 / rise_um))
 
 
@@ -1094,10 +1097,13 @@ def test_the_weight_of_a_tail_is_one_number_or_follows_the_calibre() -> None:
     assert on_axes == pytest.approx(
         [weight_by_calibre(lumen) for lumen in LUMENS_UM], rel=1e-6
     )
-    assert on_axes == pytest.approx([0.540, 0.635, 0.718, 0.160, 0.935], abs=0.0006)
+    # by hand, as parts of the weight of the preset
+    by_hand = [0.8855, 1.0418, 1.1775, 0.2623, 1.5336]
+    assert on_axes == pytest.approx([part * A3.tail_weight for part in by_hand], abs=0.0006)
     # at 35 um it is the weight of the preset, and it is not held there
-    assert weight_by_calibre(35.0) == pytest.approx(0.61, rel=1e-12)
-    assert weights.max() == pytest.approx(on_axes[-1]) and on_axes[-1] > 1.5 * 0.61
+    assert weight_by_calibre(35.0) == pytest.approx(A3.tail_weight, rel=1e-12)
+    assert weights.max() == pytest.approx(on_axes[-1])
+    assert on_axes[-1] > 1.5 * A3.tail_weight
     # a tail is as wide as its vessel: the A-scans that have the centre of one of the
     # four fine pixels round their own centre in the lumen
     pitch_um, fine_um = made.grid.pitch_um, made.grid.fine_um
@@ -1116,10 +1122,10 @@ def test_the_weight_of_a_tail_is_one_number_or_follows_the_calibre() -> None:
     # the weight of the preset is a factor on all of them; and with a rise over next to
     # no length every vessel has the weight of the preset
     lighter = tail_weights(by_calibre(A3, tail_weight=0.5)[0], "deep")
-    assert lighter == pytest.approx(weights * 0.5 / 0.61, rel=1e-12)
+    assert lighter == pytest.approx(weights * 0.5 / A3.tail_weight, rel=1e-12)
     at_once = dataclasses.replace(device, tail_by_calibre_um=1e-6)
     of_any = tail_weights(build_scene(*five_vessels(device), FLAT, at_once), "deep")
-    assert set(np.unique(of_any)) == {0.0, 0.61}
+    assert set(np.unique(of_any)) == {0.0, A3.tail_weight}
 
 
 def test_a_vessel_counts_for_the_tail_of_a_slab_when_it_has_lumen_above_it() -> None:
@@ -1255,7 +1261,8 @@ def test_the_weights_of_a_volume_whose_b_scans_are_displaced() -> None:
         with pytest.raises(ValueError, match=r"whole fine pixels .* \(100, 100, 2\); got"):
             tail_weights(made, "deep", no_shifts)
     # a preset with one weight has it wherever its A-scans read
-    assert tail_weights(build_scene(*crossed, FLAT, small()), "deep", halves) == 0.61
+    one_weight = tail_weights(build_scene(*crossed, FLAT, small()), "deep", halves)
+    assert one_weight == UNDER_NOTICE["angiovue_3mm"]["tail_weight"]
 
 
 # ----------------------------------------------------------------------------
@@ -1520,11 +1527,11 @@ def test_the_removal_keeps_the_flow_that_stands_out_from_the_tail_above_it(
 def test_the_tail_of_a_vessel_by_its_calibre(capsys: pytest.CaptureFixture[str]) -> None:
     """With a weight that rises with the calibre over 37.5 um, the copy of a vessel in
     the empty deep slab under it is its weight times what the vessel reads in its own
-    slab: 0.540 at 28.9 um, 0.635 at 37.5 um, 0.718 at 47 um and 0.935 at 100 um, on
-    either side of the 35 um at which the weight is that of the preset, and 0.160 under
-    a capillary. The copy of a capillary is one A-scan wide where the capillary is
-    wider, so the smoothing of a picture lowers it a little more than the capillary:
-    it is read without the smoothing as well."""
+    slab: 0.886 of the weight of the preset at 28.9 um, 1.042 at 37.5 um, 1.177 at 47
+    um and 1.534 at 100 um, on either side of the 35 um at which the weight is that of
+    the preset, and 0.262 of it under a capillary. The copy of a capillary is one
+    A-scan wide where the capillary is wider, so the smoothing of a picture lowers it
+    a little more than the capillary: it is read without the smoothing as well."""
     found = {}
     for smoothing in (A3.smooth_px, 0.0):
         made, _ = by_calibre(A3, smooth_px=smoothing)
@@ -1546,7 +1553,8 @@ def test_the_tail_of_a_vessel_by_its_calibre(capsys: pytest.CaptureFixture[str])
     wide = [0, 1, 2, 4]
     assert found[A3.smooth_px][wide] == pytest.approx(np.array(expected)[wide], rel=0.05)
     assert found[A3.smooth_px][3] == pytest.approx(expected[3], rel=0.08)
-    assert found[0.0][2] > 1.25 * found[0.0][0] and found[0.0][4] > 0.61 * 1.4
+    assert found[0.0][2] > 1.25 * found[0.0][0]
+    assert found[0.0][4] > A3.tail_weight * 1.4
 
 
 # ----------------------------------------------------------------------------

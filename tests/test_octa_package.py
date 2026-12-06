@@ -107,6 +107,7 @@ from octa_helpers import (
     vessel,
 )
 from octa_presets_noncommercial import GREATEST_AT_THE_SHAPE, MOTION_SHAPE
+from octa_presets_noncommercial import NUMBERS as UNDER_NOTICE
 from scipy import ndimage, stats
 from scipy.special import ndtri
 from skimage.morphology import skeletonize
@@ -1879,12 +1880,16 @@ def test_the_unit_of_a_speckle_that_is_correlated_in_depth_has_a_stream_of_its_o
             for away, weight in zip(range(-reach, reach + 1), weights)
         )
         seen = np.full(columns, min(in_a_cell, device.looks_max - cell * in_a_cell))
-        look = chain.largest_look(normals, seen, device.speckle_cv, device.look_law, 3)
+        look = chain.largest_look(
+            normals, seen, device.speckle_cv, device.look_law, device.speckle_pairs
+        )
         largest = np.maximum(largest, look)
         cell += 1
 
     unit = plateau_gain(device)
-    assert cell == 8 and unit == pytest.approx(float(largest.mean()), rel=1e-12)
+    # the looks that an A-scan sees are used up in as many cells as it sees looks
+    assert device.looks_max == UNDER_NOTICE[device.name]["looks_max"] == cell
+    assert unit == pytest.approx(float(largest.mean()), rel=1e-12)
     assert 1.2 < unit < looks_gain(device.speckle_cv, device.looks_max) - 0.05
     # the unit of a scan is that number, whatever the seed of the scan
     nodes, segments, meta, _ = om.parallel_vessels([6.5, 45.0], device.field_mm, 10.0)
@@ -1939,13 +1944,15 @@ def test_a_full_cell_of_the_reference_lumen_has_the_looks_that_the_raster_gives_
     # the two cells at its ends hold half as much lumen, and half the looks
     assert looks[[2, 14]] == pytest.approx(in_a_cell / 2, abs=0.005)
     assert looks.sum() == pytest.approx(in_all, abs=0.005 * 13)
-    # under either rule the eight looks that an A-scan sees are used up in the eighth
-    # cell of such a column; the unit of a preset is that of its rule, a little apart
-    # from that of the other
+    # under either rule the looks that an A-scan sees are used up in as many cells of
+    # such a column as it sees looks; the unit of a preset is that of its rule, a
+    # little apart from that of the other
     device = dataclasses.replace(
         small_pattern("angiovue_3mm"), speckle_depth_um=11.0, looks_rule=rule
     )
-    assert device.looks_max == 8.0 and math.ceil(device.looks_max / in_a_cell) == 8
+    looks = device.looks_max
+    assert looks == UNDER_NOTICE[device.name]["looks_max"]
+    assert math.ceil(looks / in_a_cell) == looks
     other = dataclasses.replace(device, looks_rule=LOOKS_RULES[1 - LOOKS_RULES.index(rule)])
     assert 0.002 < abs(plateau_gain(device) - plateau_gain(other)) < 0.01
 

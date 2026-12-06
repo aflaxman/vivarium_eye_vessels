@@ -2060,9 +2060,9 @@ documents give it:
 | `interscan_ms` | 5.0 | 5.0 | 3.7 | 3.7 | 3.5 | 3.5 |
 | `beam_fwhm_um` | 8.6 | 8.6 | 8.6 | 8.6 | 8.6 | 8.6 |
 
-The other numbers of a preset are start values: published, assumed, set by an experiment on
-renderings, or fitted on real pictures (13.10). The table shows them for the three presets that
-carry no notice:
+The other numbers of a preset are published, derived, fitted on real pictures or read from them,
+start values of experiments, or assumed (below, and 13.10). The table shows them for the three
+presets that carry no notice:
 
 | | `angiovue_6mm_hd` | `plex_3mm` | `plex_6mm` |
 |---|---|---|---|
@@ -2090,15 +2090,15 @@ The values of `triton_3mm`, `triton_6mm` and `angiovue_3mm` in these rows stand 
 `overlap_b(pitch)` at their pitch, as it is, and that is what a preset has to be given to be one
 of them: 0.4145 for `angiovue_6mm_hd` and 0.3335 for `plex_6mm`.
 
-On every preset `scan_duty` is 0.85, `scatter_inset_um` 0, `flow_alpha_per_ms` 2.0, `flow_v_ref`
-1.3 mm/s, `tail_weight` 0.61 and the gamma of the display 1; an event of motion is held for 2 to
-11 B-scans and a blink covers 3 to 12. The Triton presets set their white for every picture: a
-percentile of the superficial picture is shown at a grey level below white, both numbers of
-the presets, and they write their pictures through a JPEG file. `plex_3mm` subtracts a local
-background (0.35 of a Gaussian mean of 60 um) and 0.65 of the offset of every row, `plex_6mm`
-0.9 of the offset of every row and nothing else, with a black level of 0.045 V. The Triton
-presets raise a share of all B-scans a little, by an exponential number, which the other
-presets do not.
+On each of the three presets of the table `scan_duty` is 0.85, `scatter_inset_um` 0,
+`flow_alpha_per_ms` 2.0, `flow_v_ref` 1.3 mm/s, `tail_weight` 0.61 and the gamma of the display 1;
+an event of motion is held for 2 to 11 B-scans and a blink covers 3 to 12. The Triton presets set
+their white for every picture: a percentile of the superficial picture is shown at a grey level
+below white, both numbers of the presets, and they write their pictures through a JPEG file.
+`plex_3mm` subtracts a local background (0.35 of a Gaussian mean of 60 um) and 0.65 of the offset of
+every row, `plex_6mm` 0.9 of the offset of every row and nothing else, with a black level of 0.045
+V. The Triton presets raise a share of all B-scans a little, by an exponential number, which the
+other presets do not.
 
 **Three presets carry a notice of their own.** The numbers of `angiovue_3mm`, `triton_3mm` and
 `triton_6mm` rest in part on pictures of two public data sets whose terms are for non-commercial
@@ -2563,7 +2563,7 @@ stream `tail`, times the weight of the tail and the `tails` setting of the scan:
 
 So the copy of a vessel is that share of a picture value which the vessel could have had, with a
 grain of its own, and it is as wide and as beaded as the vessel. The weight is `tail_weight` of
-the preset, 0.61 on all six, for every vessel. With the form `tail_by_calibre_um` above 0 (no
+the preset (13.3), one number for every vessel. With the form `tail_by_calibre_um` above 0 (no
 preset has it) the weight rises with the calibre d of the widest vessel that has lumen above the
 slab under the A-scan,
 
@@ -3403,8 +3403,8 @@ across each vessel):
   real picture with this chain, and the levels are start values of the presets.
 - A deeper slab shows the copies of the vessels above it. The phantom has no vessel in its deep
   slab: what the deep picture shows under a vessel is what the removal of projections leaves of
-  its tail, the weight 0.61 times the residue of the preset (0.26 on `plex_3mm`), times what
-  the vessel shows. Under the vessel of 6.5 um the noise of the deep slab stands above that.
+  its tail, the tail weight times the residue of the preset (0.61 and 0.26 on `plex_3mm`), times
+  what the vessel shows. Under the vessel of 6.5 um the noise of the deep slab stands above that.
 - A vessel that lies under `looks_max` looks of blood, as it does right under the axis of a
   vessel of 35 um on a preset that sees 8 looks, is in no picture; of the lumen of the
   superficial slab of this phantom 29 % is seen by no A-scan, the lower part of the vessel of 64
@@ -3413,7 +3413,8 @@ across each vessel):
   the seeds 1 to 12, ten of `angiovue_3mm` have an event or a strip, and nine of `plex_3mm` an
   event. Of the 200 scans that the randomiser draws for healthy eyes under the seeds 1 to 200, 4
   are out of focus, 8 tilted, 10 have a shadow and 22 a blink; the median of their motion
-  setting is 0.80 for `angiovue_3mm` and 0.71 for `plex_3mm`, and the largest 4.4 and 5.4.
+  setting is that of the shape with which the scans of each preset are drawn (13.6), 0.71 for
+  `plex_3mm`, whose largest is 5.4.
 
 These are numbers of a phantom and of the start values of two presets, read with this package.
 They say what the chain does, not what a device does. The bench, the first check of the chain
@@ -3427,7 +3428,7 @@ and what else was measured on it, with what is met and what is not, are in
 | Depth cells | every A-scan is a stack of cells of 5 um, and all slabs of an acquisition are cut from the same cells | each device cuts its own slabs from the surfaces of the eye, and a lumen is in every slab that it reaches; a vessel is not sorted into one slab by the depth of its axis |
 | Scene, acquisition, shot | the geometry is computed once per eye, field and device; a scan is cheap; a shot records what acted where | the cost of a picture is mostly geometry that no scan changes (13.11) |
 | The overlap law in the plane of a cell | s = m / (B (1 - o) + o), with no axial dilution of a lumen | the brightness of a capillary against a wide vessel is then set by the share of the beam on its lumen and by its looks; a gate deeper than a capillary would dim it by the tissue above and below |
-| The constants of the law | a beam of 8.6 um on every device; B a number of the preset: the published table on AngioVue at 3 mm and, by its line, at the pitch of every 6 mm preset; start values of their own on Triton and PLEX Elite at 3 mm (0.55 on `plex_3mm`) | the beam is published for one device and carried to the others; the last two are start values: with the published 0.32 capillaries are brighter against wide vessels than in real pictures of those devices, and with these they are nearer (`EVIDENCE`, `overlap_b`). A fitted constant moves with the lumen that is given to a capillary, and no preset claims its constant to better than a factor of 2 (`NOT_CLAIMED`) |
+| The constants of the law | a beam of 8.6 um on every device; B a number of the preset: the published table on AngioVue at 3 mm and, by its line, at the pitch of every 6 mm preset; start values of their own on Triton and PLEX Elite at 3 mm (0.55 on `plex_3mm`) | the beam is published for one device and carried to the others; the last two are start values: with the published constant capillaries are brighter against wide vessels than in real pictures of those devices, and with these they are nearer (`EVIDENCE`, `overlap_b`). A fitted constant moves with the lumen that is given to a capillary, and no preset claims its constant to better than a factor of 2 (`NOT_CLAIMED`) |
 | Speckle per cell and A-scan, before the maximum | the largest of the looks of a cell multiplies its signal, and a slab keeps the largest cell | one source gives the beading of capillaries, the grain of wide vessels and the brightness of one against the other. On the devices that scan one volume no pair of speckle and overlap constant that was tried has the real beading and the real grain together (`EVIDENCE`, `speckle_cv` of `triton_3mm`): open |
 | The law of one look | a form of the preset: log-normal on all six, or the mean of one to three Weibull variates | the numbers of every preset were set with the log-normal law; a raw volume of one research system shows the other. Which law the device of a preset has is not known, and a speckle does not carry from one law to the other (13.3) |
 | Looks by the height of a lumen | 1 + 2 h / 5 looks, shared out over the cells; an A-scan sees the first `looks_max` | with one whole look for every touched cell the brightness of a capillary steps with its depth modulo 5 um (the greatest mean 1.12 times the least; now below 1.06). Without a limit the plateau of a vessel rises with its calibre and a trunk shows at full brightness in every slab that its lumen reaches (`EVIDENCE`, `looks_max`). The limit is a model of an effect, and why one device should see 8 looks in one pattern and 12 in another is not explained. The other rule of the looks, one for every 5 um and one at the least, is a form: fits with either rule on layouts of real pictures did not decide between the two (`NOT_CLAIMED`) |

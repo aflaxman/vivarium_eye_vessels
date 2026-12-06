@@ -126,7 +126,7 @@ from vivarium_eye_vessels.octa.labels import (
     Policy,
     labels,
 )
-from vivarium_eye_vessels.octa.presets import Preset, preset
+from vivarium_eye_vessels.octa.presets import Preset, plateau_gain, preset
 from vivarium_eye_vessels.octa.randomise import QUIET, Acquisition
 from vivarium_eye_vessels.octa.scene import Scene, build_scene, legacy_network
 from vivarium_eye_vessels.octa.surfaces import SURFACES, Surfaces, from_layer_grid
@@ -658,11 +658,14 @@ def test_a_shot_of_another_scene_is_refused(
     """The labels are those of the scan that made the shot: of another device, of
     another pattern, under another beam or with another speckle they would lie beside
     its picture or be those of another picture."""
+    less_speckled = small(speckle_cv=0.4)
     others = {
         "preset 'triton_3mm'": build_scene(*eye, FLAT, small("triton_3mm")),
         "pictures of 80 pixels": build_scene(*eye, FLAT, small(export_pixels=80)),
         "a beam of 12 um": build_scene(*eye, FLAT, small(beam_fwhm_um=12.0)),
-        "a unit V of 1.47": build_scene(*eye, FLAT, small(speckle_cv=0.3)),
+        f"a unit V of {plateau_gain(less_speckled):g} and": build_scene(
+            *eye, FLAT, less_speckled
+        ),
     }
     for what, other in others.items():
         with pytest.raises(ValueError, match=f"not a scan of this scene.*{what}"):
@@ -1646,7 +1649,7 @@ def test_the_gain_of_the_looks_is_tabled_as_far_as_a_scan_sees_looks(
     of_kinds: tuple[Tables, Scene, Shot, dict[str, np.ndarray]],
 ) -> None:
     """The gain of the looks is read from a table at steps of 0.05 looks. For a preset
-    that sees 8 looks the table ends there. One that sees ten million has no table of
+    that sees a few looks the table ends there. One that sees ten million has no table of
     two hundred million entries: it ends at the looks of its deepest vessel. And one
     that sees every look has no unit for a scan with speckle, which is refused."""
     tables, made, _, _ = of_kinds
@@ -1659,7 +1662,8 @@ def test_the_gain_of_the_looks_is_tabled_as_far_as_a_scan_sees_looks(
 
     monkeypatch.setattr(lb, "_gain_table", recorded)
     labels(made, acquire(made, 0, CORE), ["superficial"], policies=False)
-    assert set(tabled_up_to) == {8.0}
+    sees = made.preset.looks_max
+    assert sees == UNDER_NOTICE[made.preset.name]["looks_max"] and set(tabled_up_to) == {sees}
 
     tabled_up_to.clear()
     seeing_all = build_scene(*tables, FLAT, small(looks_max=1e7))

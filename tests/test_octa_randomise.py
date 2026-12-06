@@ -1453,7 +1453,8 @@ def test_the_greatest_uniform_number_gives_no_artifact_and_much_motion(
     assert scan.motion == pytest.approx(53 * math.log(2), rel=1e-12)
     assert 36 < scan.motion < 37
     # and with the shape that a preset brings
-    assert 25 < draw(T3, 0, 1.0, "clinic").motion < 26
+    least, most = under_notice.GREATEST_AT_THE_SHAPE
+    assert least < draw(T3, 0, 1.0, "clinic").motion < most
     # unless every scan has the artifact
     every = {"blinks_rate": 1.0, "vignette_rate": 1.0, "tilt_rate_clinic": (1.0, 1.0)}
     scan = draw(P6, 0, 1.0, "clinic", params=every)

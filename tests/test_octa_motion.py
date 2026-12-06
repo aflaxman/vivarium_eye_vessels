@@ -24,9 +24,10 @@ dy above it. The reach of a displacement takes the end of the beam from the step
 lays the beam: the tests ask that step as well, with a lumen of their own, and compute
 no end by a formula.
 
-The rates of three presets and the reach out of focus of all six stand here a second
-time; the rates of the three presets that carry a notice of their own are those of
-the table beside the tests of that notice.
+The rates and the holds of three presets and the reach out of focus of all six stand
+here a second time; the rates and the holds of the three presets that carry a notice of
+their own are those of the table beside the tests of that notice, and what a planted
+number gives on one of them is worked out from the numbers of that preset.
 """
 
 import ast
@@ -88,6 +89,13 @@ STRIP_RATE = {
     "plex_3mm": (0.0, 0.0),
     "plex_6mm": (0.0, 0.0),
     **{name: held["motion.strip_rate"] for name, held in UNDER_NOTICE.items()},
+}
+# For how many B-scans an event or a strip is held, from the least to the greatest.
+HOLD_LINES = {
+    "angiovue_6mm_hd": (2, 11),
+    "plex_3mm": (2, 11),
+    "plex_6mm": (2, 11),
+    **{name: held["motion.hold_lines"] for name, held in UNDER_NOTICE.items()},
 }
 # How far an A-scan may be displaced along an axis, in fine pixels: in a scan in focus,
 # and in the scan that is furthest out of focus among those that are drawn, by 20 um.
@@ -211,6 +219,13 @@ def uniform_for(count: int, mean: float) -> float:
 def between(limits: tuple[float, float], place: float) -> float:
     """The number at a place from 0 to 1 between two limits."""
     return limits[0] + (limits[1] - limits[0]) * place
+
+
+def whole_between(limits: tuple[int, int], uniform: float) -> int:
+    """The whole number that a uniform number gives from the least to the greatest of
+    two limits, each as likely as another."""
+    least, most = limits
+    return least + math.floor(uniform * (most - least + 1))
 
 
 def b_scans_of(device: Preset, volume: int) -> int:
@@ -753,13 +768,15 @@ def test_the_count_of_events_is_read_from_the_upper_tail_of_the_poisson_law(
 
 def test_a_planted_event_begins_on_the_b_scan_of_its_first_number(plant: Planting) -> None:
     lines, rate = T3.b_scans, T3.motion.event_rate
-    assert lines == 320
+    least = T3.motion.hold_lines[0]
+    assert least == UNDER_NOTICE["triton_3mm"]["motion.hold_lines"][0]
+    assert lines == 320 and 0 < least <= 3
     for at, line in ((0.0, 2), (GREATEST, 317), (0.5, 160), (1.5 / 316, 3), (0.999, 317)):
         plant({("plan", (0, 0)): [uniform_for(1, rate), an_event(at=at, along_x=1.0)]})
         one = plan(T3, 0, 0, 1.0, 0)
         assert [event["line"] for event in one.events] == [line]
-        # held for two B-scans, from its own on
-        assert np.flatnonzero(one.offset_um[:, 0]).tolist() == [line, line + 1]
+        # held for as few B-scans as the preset holds an event, from its own on
+        assert np.flatnonzero(one.offset_um[:, 0]).tolist() == list(range(line, line + least))
 
 
 def test_a_planted_event_has_the_line_of_its_second_number(plant: Planting) -> None:
@@ -768,6 +785,7 @@ def test_a_planted_event_has_the_line_of_its_second_number(plant: Planting) -> N
     bright, dark = held["motion.bright_share"], held["motion.dark_share"]
     assert (dark_from, none_from) == (bright, pytest.approx(bright + dark))
     assert 0 < dark_from < none_from < 1
+    assert of.dark_gain == held["motion.dark_gain"]
     kinds = (
         (0.0, "bright"),
         (float(np.nextafter(dark_from, 0)), "bright"),
@@ -785,7 +803,7 @@ def test_a_planted_event_has_the_line_of_its_second_number(plant: Planting) -> N
         # a bright line has its strength and a dark one its gain, a quarter and half of
         # the way through their ranges; the other is as if there were no line
         strength = between(of.bright_strength, 0.25) if kind == "bright" else 0.0
-        gain = 0.75 if kind == "dark" else 1.0
+        gain = between(of.dark_gain, 0.5) if kind == "dark" else 1.0
         assert event["strength"] == pytest.approx(strength, rel=1e-12)
         assert event["gain"] == pytest.approx(gain, rel=1e-12)
         assert event["width"] == (0 if kind == "none" else 1)
@@ -810,9 +828,10 @@ def test_a_planted_line_covers_two_b_scans_in_one_event_of_six(plant: Planting) 
             lined = one.bright > 0 if name == "bright" else one.gain < 1
             assert np.flatnonzero(lined).tolist() == list(range(160, 160 + width))
             # the strongest line of the preset, and its darkest
-            strongest = T3.motion.bright_strength[1]
+            strongest, darkest = T3.motion.bright_strength[1], T3.motion.dark_gain[0]
+            assert darkest == UNDER_NOTICE["triton_3mm"]["motion.dark_gain"][0]
             assert set(one.bright[lined]) == ({strongest} if name == "bright" else {0.0})
-            assert set(one.gain[lined]) == ({1.0} if name == "bright" else {0.6})
+            assert set(one.gain[lined]) == ({1.0} if name == "bright" else {darkest})
 
 
 def test_a_planted_event_displaces_the_eye_and_holds_it(plant: Planting) -> None:
@@ -821,16 +840,21 @@ def test_a_planted_event_displaces_the_eye_and_holds_it(plant: Planting) -> None
     times the motion of the scan. The step is held from the B-scan of the event on."""
     offset_um, table = T3.motion.offset_um, UNDER_NOTICE["triton_3mm"]
     assert offset_um == table["motion.offset_um"] > 0
-    assert T3.motion.hold_lines == table["motion.hold_lines"]
-    # of a case: the three numbers of its step and of its hold, the step as a part of
-    # the offset of the preset along x and along y, and the B-scans that it is held
+    least, most = limits = T3.motion.hold_lines
+    assert limits == table["motion.hold_lines"] and 0 < least < most
+    # of a case: the three numbers of its step and of its hold, and the step as a part of
+    # the offset of the preset along x and along y. It is held for a whole number of
+    # B-scans from the least of the preset to the greatest, each for as many of the
+    # numbers as another: the least for the least number, the greatest for the greatest
     cases = (
-        (0.75, 0.0, 0.0, (0.5, -1.0), 2),
-        (0.0, 1.0, GREATEST, (-1.0, 1.0), 11),
-        (0.5, 0.25, 0.35, (0.0, -0.5), 5),
-        (0.125, 0.5, 0.95, (-0.75, 0.0), 11),
+        (0.75, 0.0, 0.0, (0.5, -1.0)),
+        (0.0, 1.0, GREATEST, (-1.0, 1.0)),
+        (0.5, 0.25, 0.35, (0.0, -0.5)),
+        (0.125, 0.5, 0.95, (-0.75, 0.0)),
     )
-    for along_x, along_y, hold, step, held in cases:
+    holds = [whole_between(limits, hold) for _, _, hold, _ in cases]
+    assert holds[:2] == [least, most] and least < holds[2] < holds[3] <= most
+    for (along_x, along_y, hold, step), held in zip(cases, holds):
         for amount in (1.0, 0.5, 3.0):
             numbers = an_event(at=0.5, along_x=along_x, along_y=along_y, hold=hold)
             plant(
@@ -854,7 +878,7 @@ def test_a_planted_event_displaces_the_eye_and_holds_it(plant: Planting) -> None
         }
     )
     one = plan(T3, 0, 0, 1.0, 0)
-    assert one.events[0]["hold"] == 11
+    assert one.events[0]["hold"] == whole_between(limits, 0.9) > 3
     assert np.flatnonzero(one.offset_um[:, 0]).tolist() == [317, 318, 319]
 
 
@@ -872,28 +896,43 @@ def test_planted_events_that_meet_add_their_steps_and_keep_the_stronger_line(
         an_event(kind=0.0, strength=0.4, wide=0.0, along_x=0.75, hold=0.15),
         an_event(kind=0.0, strength=0.8, along_x=1.0, along_y=0.0, hold=0.35),
     )
-    assert [event["hold"] for event in one.events] == [3, 5]
-    assert one.bright[159:163].tolist() == pytest.approx([0.0, stronger, weaker, 0.0])
-    assert same(
-        one.offset_um[159:166],
-        [[0, 0], [18, -12], [18, -12], [18, -12], [12, -12], [12, -12], [0, 0]],
+    # they are held for the B-scans that their numbers give of those of the preset, the
+    # first for fewer; the first steps half the offset of the preset to the right, the
+    # second all of it to the right and downward, and where both are held the steps add
+    offset_um, table = T3.motion.offset_um, UNDER_NOTICE["triton_3mm"]
+    assert (offset_um, T3.motion.hold_lines, T3.motion.dark_gain) == (
+        table["motion.offset_um"],
+        table["motion.hold_lines"],
+        table["motion.dark_gain"],
     )
+    short, long = (whole_between(T3.motion.hold_lines, hold) for hold in (0.15, 0.35))
+    assert [event["hold"] for event in one.events] == [short, long] and 0 < short < long
+    assert one.bright[159:163].tolist() == pytest.approx([0.0, stronger, weaker, 0.0])
+    displaced = np.zeros((320, 2))
+    displaced[160 : 160 + long] = (offset_um, -offset_um)
+    displaced[160 : 160 + short] += (0.5 * offset_um, 0.0)
+    assert same(one.offset_um, displaced) and offset_um > 0
     # in the other order the stronger line stands as well
     other = planned(
         an_event(kind=0.0, strength=0.8, along_x=1.0, along_y=0.0, hold=0.35),
         an_event(kind=0.0, strength=0.4, wide=0.0, along_x=0.75, hold=0.15),
     )
     assert same(other.bright, one.bright) and same(other.offset_um, one.offset_um)
-    # two dark lines multiply their gains: 0.69 and 0.81
+    # two dark lines multiply their gains, which lie at 0.3 and at 0.7 of the way
+    # through the range of the preset
+    first, second = (between(T3.motion.dark_gain, place) for place in (0.3, 0.7))
     dark = planned(an_event(kind=0.75, gain=0.3, wide=0.0), an_event(kind=0.75, gain=0.7))
-    assert dark.gain[159:163].tolist() == pytest.approx([1.0, 0.69 * 0.81, 0.69, 1.0])
-    assert not dark.bright.any()
+    assert dark.gain[159:163].tolist() == pytest.approx([1.0, first * second, first, 1.0])
+    assert not dark.bright.any() and 0 < first < second < 1
     # a bright line and a dark line on one B-scan are both there
     both = planned(an_event(kind=0.0, strength=1.0), an_event(kind=0.75, gain=0.0))
-    assert (both.bright[160], both.gain[160]) == (T3.motion.bright_strength[1], 0.6)
+    strongest, darkest = T3.motion.bright_strength[1], T3.motion.dark_gain[0]
+    assert (both.bright[160], both.gain[160]) == (strongest, darkest)
     # steps against each other leave the B-scans that have both where they were
     back = planned(an_event(along_x=1.0, hold=0.35), an_event(along_x=0.0, hold=0.15))
-    assert np.flatnonzero(back.offset_um[:, 0]).tolist() == [163, 164]
+    assert np.flatnonzero(back.offset_um[:, 0]).tolist() == list(
+        range(160 + short, 160 + long)
+    )
 
 
 def test_planted_raises(plant: Planting) -> None:
@@ -938,35 +977,53 @@ def test_planted_raises(plant: Planting) -> None:
 def test_planted_blinks(plant: Planting) -> None:
     """A blink begins on a B-scan from the first to the one that has four after it, and
     is a whole number of B-scans long, from the least to the greatest of the preset."""
-    assert T3.motion.blink_lines == UNDER_NOTICE["triton_3mm"]["motion.blink_lines"]
+    least, most = limits = T3.motion.blink_lines
+    assert limits == UNDER_NOTICE["triton_3mm"]["motion.blink_lines"] and 0 < least < most
+    # of a case: its two numbers and the B-scan on which it begins. It is as many
+    # B-scans long as its second number gives from the least of the preset to the
+    # greatest: the least for the least number, the greatest for the greatest
     cases = (
-        ((0.0, 0.0), 0, 3, 3),
-        ((0.5, 0.55), 158, 8, 8),
-        ((GREATEST, GREATEST), 315, 12, 5),
-        ((GREATEST, 0.0), 315, 3, 3),
+        ((0.0, 0.0), 0),
+        ((0.5, 0.55), 158),
+        ((GREATEST, GREATEST), 315),
+        ((GREATEST, 0.0), 315),
     )
-    for numbers, line, count, covered in cases:
+    counts = [whole_between(limits, length) for (_, length), _ in cases]
+    assert counts[::3] == [least, least] and counts[2] == most and least < counts[1] < most
+    # the third is drawn beyond the last B-scan, and the fourth is not
+    assert 315 + least <= 320 < 315 + most
+    for (numbers, line), count in zip(cases, counts):
         made = plant({("plan", (0, 2)): [numbers]})
         one = plan(T3, 0, 0, 1.0, 1)
         assert one.blinks == ({"line": line, "lines": count},)
         # a band that is drawn beyond the last B-scan ends there
+        covered = min(count, 320 - line)
         assert np.flatnonzero(one.blink).tolist() == list(range(line, line + covered))
         assert made["plan", (0, 2)].sizes == [2]
     # bands that meet are one band
     plant({("plan", (0, 2)): [(0.5, 0.55), (0.51, 0.0), (0.0, 0.0)]})
     one = plan(T3, 0, 0, 1.0, 3)
     assert [band["line"] for band in one.blinks] == [158, 161, 0]
-    assert np.flatnonzero(one.blink).tolist() == [0, 1, 2, *range(158, 166)]
+    assert 161 < 158 + counts[1] and least < 158
+    end = max(158 + counts[1], 161 + least)
+    assert np.flatnonzero(one.blink).tolist() == [*range(least), *range(158, end)]
 
 
 def test_planted_strips(plant: Planting) -> None:
     of, held = A3.motion, UNDER_NOTICE["angiovue_3mm"]
     along_rows, along_columns = of.strip_rate
-    assert (of.strip_rate, of.offset_um) == (
+    assert (of.strip_rate, of.offset_um, of.hold_lines) == (
         held["motion.strip_rate"],
         held["motion.offset_um"],
+        held["motion.hold_lines"],
     )
     assert A3.b_scans == 304 and min(of.strip_rate) > 0
+    # a strip is held as an event is: the first for the least B-scans of the preset, the
+    # second for more of them and the third for the greatest
+    offset_um, (least, most) = of.offset_um, of.hold_lines
+    longer = whole_between(of.hold_lines, 0.35)
+    assert offset_um > 0 and 0 < least < longer < most > 3
+    assert whole_between(of.hold_lines, GREATEST) == most
     made = plant(
         {
             ("strips", (0, 0)): [
@@ -983,12 +1040,18 @@ def test_planted_strips(plant: Planting) -> None:
     rows, columns = strips(A3, 0, 1.0)
     assert made["strips", (0, 0)].sizes == [None, 4, 4]
     assert made["strips", (0, 1)].sizes == [None, 4]
-    # two strips along the rows that begin on one row: their steps add where both are
-    assert same(rows[1:8], [[0, 0], [45, -30], [45, -30], [30, 0], [30, 0], [30, 0], [0, 0]])
-    assert np.flatnonzero(rows.any(axis=1)).tolist() == [2, 3, 4, 5, 6]
-    # one along the columns, on the last column on which a strip begins
+    # two strips along the rows that begin on one row: the first steps half the offset
+    # of the preset to the right and all of it downward, the second all of it to the
+    # right, and their steps add where both are
+    displaced = np.zeros((304, 2))
+    displaced[2 : 2 + longer] = (offset_um, 0.0)
+    displaced[2 : 2 + least] += (0.5 * offset_um, -offset_um)
+    assert same(rows, displaced)
+    assert np.flatnonzero(rows.any(axis=1)).tolist() == list(range(2, 2 + longer))
+    # one along the columns, on the last column on which a strip begins: half the
+    # offset downward, held to the last column
     assert np.flatnonzero(columns.any(axis=1)).tolist() == [301, 302, 303]
-    assert columns[301].tolist() == pytest.approx([0.0, -15.0])
+    assert columns[301].tolist() == pytest.approx([0.0, -0.5 * offset_um])
 
     plant(
         {
@@ -1004,9 +1067,9 @@ def test_planted_strips(plant: Planting) -> None:
         }
     )
     assert strips_drawn(A3, 0, 1.0) == (
-        {"axis": 0, "line": 2, "step_um": (15.0, -30.0), "hold": 2},
-        {"axis": 0, "line": 2, "step_um": (30.0, 0.0), "hold": 5},
-        {"axis": 1, "line": 301, "step_um": (0.0, -15.0), "hold": 11},
+        {"axis": 0, "line": 2, "step_um": (0.5 * offset_um, -offset_um), "hold": least},
+        {"axis": 0, "line": 2, "step_um": (offset_um, 0.0), "hold": longer},
+        {"axis": 1, "line": 301, "step_um": (0.0, -0.5 * offset_um), "hold": most},
     )
 
 
@@ -1119,7 +1182,9 @@ def test_a_blink_moves_no_event_and_no_raise() -> None:
             # the blink of a scan with one is the first of a scan with three
             assert three.blinks[:1] == one.blinks and len(three.blinks) == 3
             assert not without.blink.any() and (one.blink <= three.blink).all()
-            assert 3 <= one.blink.sum() <= 12
+            least, most = device.motion.blink_lines
+            assert (least, most) == UNDER_NOTICE[device.name]["motion.blink_lines"]
+            assert 0 < least <= one.blink.sum() <= most
 
 
 def test_the_second_volume_has_no_blink() -> None:
@@ -1266,12 +1331,15 @@ def test_the_places_the_steps_and_the_holds_of_the_events(name: str) -> None:
     assert places.min() < 12 and places.max() > lines - 13
     spread = (lines - 4) / math.sqrt(12)
     assert abs(places.mean() - (lines - 1) / 2) < 3 * spread / math.sqrt(count)
-    # held for 2 to 11 B-scans, each number as often as another
+    # held for the B-scans of the preset, from the least to the greatest, each number
+    # as often as another
     holds = np.array([event["hold"] for event in events])
     least, most = of.hold_lines
-    assert sorted(set(holds.tolist())) == list(range(least, most + 1)) == list(range(2, 12))
+    assert (least, most) == HOLD_LINES[name] and 0 < least < most
+    assert sorted(set(holds.tolist())) == list(range(least, most + 1))
+    share = 1 / (most - least + 1)
     for hold in range(least, most + 1):
-        assert abs(np.mean(holds == hold) - 0.1) < 3.5 * standard_error(0.1, count), hold
+        assert abs(np.mean(holds == hold) - share) < 3.5 * standard_error(share, count), hold
     # a step lies within the offset of the preset times the motion, along either axis,
     # and is as often to the one side as to the other
     steps = np.array([event["step_um"] for event in events])

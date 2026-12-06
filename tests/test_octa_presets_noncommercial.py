@@ -1337,7 +1337,9 @@ def test_a_data_set_of_the_other_presets_holds_neither_the_notice_nor_its_terms(
     assert told["noncommercial_presets"] == [] and told["notice"] is None
     assert set(told["real_data"]) & set(MARKS) == set()
     as_written = (out / "dataset.json").read_text(encoding="utf-8")
+    assert told["noncommercial_scenes"] == {}
     without_the_key = as_written.replace('"noncommercial_presets"', "")
+    without_the_key = without_the_key.replace('"noncommercial_scenes"', "")
     assert re.findall(OF_SUCH_TERMS, without_the_key, re.IGNORECASE) == ["commercial"]
 
     # no file of the data set names one of the two sets, and none but the two says a

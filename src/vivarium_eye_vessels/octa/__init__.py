@@ -165,35 +165,89 @@ that retina. The package has no Vivarium dependency.
   projections, what is left of the tail of the vessels above; what a vessel is
   expected to show is its flow less what the reflectance of the scan, a dark line and
   a blink take of it. The labels ask the composition for all three.
+- :mod:`~vivarium_eye_vessels.octa.tubes` holds the rule of the truth in depth and
+  nothing else. A piece of vessel is every point within its lumen radius of the
+  straight line between its two nodes, and the lumen of a network is the union of its
+  pieces. ``shares(tubes, plane, top_um, step_um, count, use, shifts, band)`` draws
+  that union on the voxels of a plane of A-scans and of depth cells: the lumen of every
+  voxel in whole units of sample lines along the beam (20,480 to a voxel of 5 um), the
+  widest piece with lumen in it, the widest piece whose axis passes through it, and the
+  kinds and the beds that are there. ``Tubes`` holds the pieces as arrays in um and
+  ``Plane`` the A-scans with their sample lines (``lines_per_a_scan``); ``check_tubes``
+  refuses by name what cannot be drawn, and ``lines_inside`` says how many sample lines
+  a lumen along the beam can have inside it (at ``PLACES`` places a side, for a lumen
+  of at most 400 um and 320 lines across). The module knows no scene, no file and no
+  table, computes with sums, differences, products, quotients and square roots of
+  64-bit numbers and imports numpy alone.
+- :mod:`~vivarium_eye_vessels.octa.truth` makes the truth in depth of a scene: what the
+  network has in every voxel of a field, one A-scan wide and 5 um deep. ``volume(nodes,
+  segments, meta, layer_grid, centre_mm, field_mm, a_scans)`` gives the arrays of a
+  truth file from the tables of a network, drawn by the rule of the tubes and by
+  nothing else: of a preset it reads the field and the A-scans. With the shifts of one
+  volume of a scan, in the frame of the eye, it draws the truth as that volume read it.
+  They are the lumen of a voxel in whole units (``UNITS`` = 20,480 to a voxel), the
+  hard label ``vessel``, the widest piece with its kind, bed and calibre, the centre
+  line, every kind and bed that is there, and the layer of the voxel among the eleven
+  surfaces of the layer file, on a depth axis of ``CELLS`` = 64 cells from cell
+  ``FIRST_CELL`` = -4 that grows in blocks only where a lumen needs it
+  (``depth_axis``), with the place of every voxel in two arrays. ``check`` holds that
+  the arrays are of one mind, ``tubes_of`` is the one place where the numbers of the
+  tables become those of the rule, ``measures`` gives the numbers of the row of a
+  scene, with every kind and every bed drawn by itself, and ``crossings`` measures at
+  every listed crossing of a drawn artery and a drawn vein which of the two is on top
+  in the volume. Beside the truth, and never truth: ``cells`` gives what the depth
+  cells of the instrument hold over the field, level tubes with the radius that a
+  preset draws, with the cells of every slab; ``against_cells`` counts where the two
+  rasters part; ``shown`` says for one scan where an A-scan could have shown flow,
+  which it could not where a blink took its B-scan or the reflectance took the flow to
+  nothing; ``shown_beyond`` counts the voxels that a scan could have shown in depth
+  cells of the scene outside the axis of the truth; and ``displaced`` counts the
+  A-scans of a scan that read another place. ``flipped`` gives the arrays of any of
+  these files as an eye is written as a left eye, and turns those of such a file back,
+  the shifts of its scan among them, ``digest`` the SHA-256 of the arrays of a file,
+  and ``VOLUMES`` describes every array of the three files. The command that writes
+  data sets writes all three for every data set of networks of the exchange format.
 - :mod:`~vivarium_eye_vessels.octa.dataset` writes scans with their labels as a data
-  set, and is the command ``octa_dataset``. ``write_dataset(out, eyes, presets, fields,
-  ...)`` builds one scene for every eye, field of view and preset (``scene_of`` gives
-  one in memory), draws and takes its scans, and writes for every scan the pictures of
-  its slabs, one file with all its labels and, last, its row. ``finish_dataset(out)``
-  writes from the rows what the scans share: two tables, the folders in the layout of
-  the evaluation harness with whole eyes on either side of its cut, a data dictionary
-  and a README that is computed from the run. Several commands with eyes of their own
-  may fill one directory, and a run that was stopped is taken up again. ``TABLES``,
-  ``PICTURES``, ``labels.LABELS`` and ``other_files`` are the one source of the data
-  dictionary, and ``check_dictionary(out)`` refuses a data set that they do not
-  describe. ``KNOWN_MISSES`` lists what the pictures are known not to show as real ones
-  do, ``DATASET_STREAMS`` numbers the streams of random numbers of the command,
-  ``FIXATION_SD_MM`` is the spread of the fixation offset of a scene, and
-  ``FORMAT_VERSION`` the version of the layout of a data set. The command reads the
-  networks that it is given. For a run that is given none it grows its eyes: the eye
-  of a number is the eye of that seed, grown by the growth engine, and the network of
-  every scene is made by the capillary model of the package
+  set, with the truth in depth of every scene, and is the command ``octa_dataset``.
+  ``write_dataset(out, eyes, presets, fields, ...)`` builds one scene for every eye,
+  field of view and preset (``scene_of`` gives one in memory) and writes, before its
+  first scan, the four files of its network, its truth volume, the depth cells of the
+  instrument over its field and, last, its row with the rows of its crossings: the truth
+  is drawn, measured, written and let go before the cells are made. It then draws and
+  takes the scans of the scene, and writes for every scan the pictures of its slabs, one
+  file with all its labels, what the scan could show in depth and, last, its row. No
+  option leaves the network or a volume out; a run of networks of before the exchange
+  format writes none of them. ``finish_dataset(out)`` writes from the rows what the
+  scans share: four tables (scans, eyes, scenes and crossings), the folders in the
+  layout of the evaluation harness with whole eyes on either side of its cut, a data
+  dictionary and a README that is computed from the run, with a section on the truth in
+  depth: what a truth volume is and what it is not, in numbers of the run, and the lines
+  of code that read one. Several commands with eyes of their own may fill one directory,
+  and a run that was stopped is taken up again: a scan or a scene without its row is
+  made again. It holds every truth file against the digest of its row. ``TABLES``,
+  ``NETWORK_TABLES`` (the columns of the two tables of a network and the keys of its
+  description), ``PICTURES``, ``labels.LABELS``, ``truth.VOLUMES`` and ``other_files``
+  are the one source of the data dictionary, and ``check_dictionary(out)`` refuses a
+  data set that they do not describe. ``KNOWN_MISSES`` lists what the pictures are known
+  not to show as real ones do, ``DATASET_STREAMS`` numbers the streams of random numbers
+  of the command, ``FIXATION_SD_MM`` is the spread of the fixation offset of a scene,
+  and ``FORMAT_VERSION`` the version of the layout of a data set. The command reads the
+  networks that it is given. For a run that is given none it grows its eyes: the eye of
+  a number is the eye of that seed, grown by the growth engine, and the network of every
+  scene is made by the capillary model of the package
   (:mod:`~vivarium_eye_vessels.retina.capillaries`), without a solved flow. Every scan
   of a data set is rendered as the randomiser draws it, with its motion and its blinks.
   A run that cannot be made is refused before anything is written: one whose networks
-  do not hold its scenes, as far as their descriptions say, one that is to grow its
-  eyes with a solved flow or with a parameter that a model of the eye does not take,
-  one of which the chain would refuse a scan (``acquire.check_scan``), and a preset
-  with more than 512 A-scans a side or with pictures of more than 1,024 pixels, which
-  is what keeps a process within 2 GB. A data set in which a preset that
+  do not hold its scenes, as far as their descriptions say, one that is to grow its eyes
+  with a solved flow or with a parameter that a model of the eye does not take, one of
+  which the chain would refuse a scan (``acquire.check_scan``), a preset with more than
+  512 A-scans a side or with pictures of more than 1,024 pixels, which is what keeps a
+  process within 2 GB, and a preset whose A-scans lie more than 20 um apart, on which no
+  truth in depth is drawn. A data set in which a preset that
   carries the notice rendered a scan says so: its README holds the notice, those presets
-  and the number of scans of each, ``dataset.json`` their names
-  (``noncommercial_presets``) and the notice (``notice``), and the folders of the
+  and the number of scans of each, and names the folders of the volumes of their scenes
+  and scans; ``dataset.json`` holds their names (``noncommercial_presets``), the scenes
+  of each (``noncommercial_scenes``) and the notice (``notice``), and the folders of the
   harness of such a preset the notice as well.
 
 The interface, in the order of its use: ``scene.check_network(nodes, segments, meta)``,

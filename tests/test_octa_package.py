@@ -198,8 +198,10 @@ OF_A_PICTURE = (
     "motion",
     "acquire",
 )
-# The module that makes the labels of a picture.
-OF_THE_LABELS = ("labels",)
+# The modules that make what is exact of a scene and of a scan: the labels of a picture,
+# the rule that draws a piece of vessel as a tube in space, and the truth in depth of a
+# scene, which is drawn by that rule.
+OF_THE_LABELS = ("labels", "tubes", "truth")
 # The module that writes pictures and labels as a data set.
 OF_A_DATA_SET = ("dataset",)
 # What each of them gives to others: the names that it defines without an underscore
@@ -336,11 +338,45 @@ PUBLIC = {
         "CALIBRATIONS",
         "labels",
     ),
+    "tubes": (
+        "PLACES",
+        "Tubes",
+        "Plane",
+        "lines_per_a_scan",
+        "lines_inside",
+        "check_tubes",
+        "shares",
+    ),
+    "truth": (
+        "FIRST_CELL",
+        "CELLS",
+        "BLOCK_CELLS",
+        "MOST_CELLS",
+        "UNITS",
+        "CROSSING_REACH_UM",
+        "VOLUME_TOLERANCE",
+        "THIN_LUMEN_UM",
+        "VOLUMES",
+        "depth_axis",
+        "tubes_of",
+        "volume",
+        "check",
+        "measures",
+        "against_cells",
+        "cells",
+        "shown",
+        "shown_beyond",
+        "displaced",
+        "crossings",
+        "flipped",
+        "digest",
+    ),
     "dataset": (
         "FORMAT_VERSION",
         "DATASET_STREAMS",
         "FIXATION_SD_MM",
         "TABLES",
+        "NETWORK_TABLES",
         "PICTURES",
         "other_files",
         "KNOWN_MISSES",

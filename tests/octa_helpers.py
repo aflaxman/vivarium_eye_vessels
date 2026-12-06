@@ -10,11 +10,14 @@ their pieces are read from the tables of the exchange format as they stand when 
 network is made, and two tables of roles are held here for the tests that put one of
 them in the place of the format's own. A network that is made here has what the
 instrument reads and not all that the exchange format asks: ``as_format`` makes it a
-network of the format, for what reads a network from its files. This is no test file:
-the test files import it by its name, and so do the scripts that a test runs in a
-process of its own, which is why nothing here needs a test to be running but ``cached``,
-which skips one. The scans that such a script makes are made here for that reason: a
-script imports no test file.
+network of the format, for what reads a network from its files. One network is made as
+a network of the format from the start, for the truth in depth: an eye whose vessels
+sink along their course, with capillaries of every bed and between the beds, a layer
+grid of eleven sloped surfaces and a list of crossings (``eye_in_depth``). This is no
+test file: the test files import it by its name, and so do the scripts that a test runs
+in a process of its own, which is why nothing here needs a test to be running but
+``cached``, which skips one. The scans that such a script makes are made here for that
+reason: a script imports no test file.
 
 What a test plants in a scan is made here as well, for the tests of the acquisition and
 for those of the labels: a plan of the motion of a volume, strips of the merged picture
@@ -166,6 +169,24 @@ def with_roles(patch: pytest.MonkeyPatch, table: str) -> tuple[str, ...]:
     for constant in ("TREE_ROLES", "PATHWAY_ROLES", "RING_ROLE"):
         patch.setattr(interchange, constant, ROLE_TABLES[table][constant])
     return names
+
+
+def capillaries_by_their_beds(segments: pd.DataFrame) -> None:
+    """Give every capillary of a table of the tests the role that the exchange format
+    has for a capillary in its bed, in place: the first role whose only kind is the
+    capillary and whose beds hold the bed of the piece, read from the tables of the
+    format as they stand and never by a number or a name. :func:`network` makes every
+    capillary a capillary of a bed, whatever its bed, and the format need not give that
+    role every bed: a capillary of the bed of the nerve fibre layer or one between the
+    beds can have a role of its own."""
+    capillary = segments["kind"].to_numpy() == CAPILLARY
+    bed = segments["bed"].to_numpy()
+    for label in np.unique(bed[capillary]):
+        role = [
+            tuple(kinds) == (CAPILLARY,) and int(label) in beds
+            for kinds, beds in zip(interchange.ROLE_KINDS, interchange.ROLE_BEDS)
+        ].index(True)
+        segments.loc[capillary & (bed == label), "role"] = np.int8(role)
 
 
 def vessel(
@@ -946,5 +967,151 @@ def as_format(tables: Tables, layer_grid: dict[str, np.ndarray] | None = None) -
         "provenance": {},
     }
     grid = flat_layer_grid(field) if layer_grid is None else layer_grid
+    interchange.validate(made_nodes, made, described, grid)
+    return made_nodes, made, described, grid
+
+
+# ----------------------------------------------------------------------------
+# a network for the truth in depth
+# ----------------------------------------------------------------------------
+# The drawn vessels of the eye in depth, each through a point (mm) at an angle, with its
+# lumen (um), its depth at the point (um) and how fast it sinks along its course (um per
+# mm): two arteries and a vein that crosses both, and a thin artery and a thin vein
+# whose lumens lie through each other where they cross.
+DEPTH_VESSELS: dict[str, tuple[tuple[float, float], float, float, float, float, int]] = {
+    "artery_above": ((0.0, 0.25), 8.0, 44.0, 20.0, 10.0, ARTERY),
+    "vein": ((-0.15, 0.0), 97.0, 52.0, 85.0, 15.0, VEIN),
+    "artery_below": ((0.0, -0.22), -6.0, 30.0, 140.0, -10.0, ARTERY),
+    "thin_artery": ((0.28, 0.0), 80.0, 20.0, 60.0, 12.0, ARTERY),
+    "thin_vein": ((0.3, -0.05), -15.0, 24.0, 70.0, -8.0, VEIN),
+}
+# The crossings that the description of the eye in depth lists, each as the two vessels
+# that cross, how far from their crossing point the place is listed (um along x), and
+# the order that is planned: three as they cross, the third a second time within the
+# reach of a crossing and a third time beyond it, where no two pieces are found.
+DEPTH_CROSSINGS: tuple[tuple[str, str, float, bool], ...] = (
+    ("artery_above", "vein", 0.0, True),
+    ("artery_below", "vein", 0.0, True),
+    ("thin_artery", "thin_vein", 0.0, True),
+    ("thin_artery", "thin_vein", 1.5, True),
+    ("thin_artery", "thin_vein", 3.0, False),
+)
+# The capillaries of the four beds: the bed, the depth of its lines at their feet (um),
+# their lumen (um), their distance (mm), the angle of the first of its two families
+# (degrees) and how fast its lines sink, one way and the other in turn (um per mm).
+DEPTH_BEDS: tuple[tuple[int, float, float, float, float, float], ...] = (
+    (0, 14.0, 6.0, 0.17, 15.0, 8.0),
+    (1, 50.0, 6.5, 0.11, 30.0, 22.0),
+    (2, 98.0, 6.0, 0.15, 45.0, 26.0),
+    (3, 150.0, 6.0, 0.13, 20.0, 18.0),
+)
+# Steep capillaries between the beds: lines that sink this fast (um per mm), of which
+# the stretch between these two depths (um) is kept.
+STEEP_SINK = 520.0
+STEEP_BETWEEN = (50.0, 150.0)
+# The coordinates of the nodes of the eye in depth are whole numbers of this many steps
+# to a mm.
+DEPTH_STEPS_PER_MM = float(2**20)
+
+
+def sloped_layer_grid(field: dict[str, Any]) -> dict[str, np.ndarray]:
+    """A layer grid with the eleven surfaces of the exchange format over field and
+    margin of a network: the layers of the flat retina, which sink towards positive x
+    by 10 um per mm and towards positive y by 5, and are warped by 6 um per mm^2 of
+    x y, under an inner surface that stays at depth 0."""
+    grid = flat_layer_grid(field)
+    x, y = np.meshgrid(grid["x"], grid["y"])
+    sunk_um = 10.0 * x + 5.0 * y + 6.0 * x * y
+    for name, array in zip(FLAT_DEPTHS_UM, interchange.SURFACES):
+        if name != "ILM":
+            grid[array] = ((FLAT_DEPTHS_UM[name] + sunk_um) / 1000.0).astype(np.float32)
+    return grid
+
+
+def crossing_of(first: str, second: str) -> tuple[float, float, float, float]:
+    """Where two of the drawn vessels of the eye in depth cross in the plane: x and y
+    (mm), and the depth of the axis of each there (um)."""
+    lines = []
+    for name in (first, second):
+        point, degrees, _, depth_um, sinks, _ = DEPTH_VESSELS[name]
+        angle = math.radians(degrees)
+        lines.append((point, (math.cos(angle), math.sin(angle)), depth_um, sinks))
+    (p, d, _, _), (q, e, _, _) = lines
+    turn = d[0] * e[1] - d[1] * e[0]
+    along = [
+        ((q[0] - p[0]) * e[1] - (q[1] - p[1]) * e[0]) / turn,
+        ((q[0] - p[0]) * d[1] - (q[1] - p[1]) * d[0]) / turn,
+    ]
+    depths = [depth_um + sinks * s for (_, _, depth_um, sinks), s in zip(lines, along)]
+    return p[0] + along[0] * d[0], p[1] + along[0] * d[1], depths[0], depths[1]
+
+
+def eye_in_depth() -> Network:
+    """A network of the exchange format for the truth in depth, in a field of 1 mm
+    with a margin of 0.4 mm: the drawn vessels of ``DEPTH_VESSELS``, a mesh of
+    capillaries for each of the four beds (``DEPTH_BEDS``), none of them level, and
+    six steep capillaries between the beds. Its layer grid has the eleven surfaces,
+    sloped and warped (:func:`sloped_layer_grid`); the widest artery rises above the
+    inner surface. Its description lists the crossings of ``DEPTH_CROSSINGS`` and one
+    more in the margin, which no field of 1 mm about the centre holds. About 20,000
+    pieces, none with a speed.
+
+    Every coordinate of a node is a whole number of steps of 2^-20 mm, about a
+    nanometre: a cosine may differ in its last digit between numerical libraries, and
+    the eye is to be the same numbers wherever it is made."""
+    vessels = [
+        vessel(point, degrees, lumen, depth, kind=kind, sinks_um_per_mm=sinks)
+        for point, degrees, lumen, depth, sinks, kind in DEPTH_VESSELS.values()
+    ]
+    for bed, depth, lumen, spacing, first_degrees, sinks in DEPTH_BEDS:
+        for degrees in (first_degrees, first_degrees + 90.0):
+            angle = math.radians(degrees)
+            for m in range(-math.ceil(1.3 / spacing), math.ceil(1.3 / spacing)):
+                offset = (m + 0.5) * spacing
+                foot = (-offset * math.sin(angle), offset * math.cos(angle))
+                way = sinks if m % 2 else -sinks
+                vessels.append(
+                    vessel(foot, degrees, lumen, depth, bed=bed, sinks_um_per_mm=way)
+                )
+    first_steep = len(vessels)
+    for number in range(6):
+        foot = (-0.36 + 0.15 * number, 0.31 - 0.12 * number)
+        vessels.append(
+            vessel(
+                foot,
+                25.0 + 61.0 * number,
+                6.0,
+                sum(STEEP_BETWEEN) / 2.0,
+                bed=interchange.CONNECTING,
+                sinks_um_per_mm=STEEP_SINK,
+            )
+        )
+    nodes, segments, meta = network(vessels)
+    for column in ("x", "y", "depth"):
+        nodes[column] = np.rint(nodes[column].to_numpy() * DEPTH_STEPS_PER_MM) / (
+            DEPTH_STEPS_PER_MM
+        )
+    # a capillary has the role that the format gives a capillary in its bed
+    capillaries_by_their_beds(segments)
+    # of a steep line the stretch between two depths is a vessel, and it runs between beds
+    between_beds = [
+        tuple(kinds) == (CAPILLARY,) and tuple(beds) == (interchange.CONNECTING,)
+        for kinds, beds in zip(interchange.ROLE_KINDS, interchange.ROLE_BEDS)
+    ].index(True)
+    steep = segments["strand"].to_numpy() >= first_steep
+    depth_um = 1000.0 * nodes["depth"].to_numpy()
+    middle = (depth_um[segments["a"].to_numpy()] + depth_um[segments["b"].to_numpy()]) / 2.0
+    kept = ~steep | ((middle >= STEEP_BETWEEN[0]) & (middle <= STEEP_BETWEEN[1]))
+    segments.loc[steep, "role"] = np.int8(between_beds)
+    segments = segments[kept].reset_index(drop=True)
+
+    made_nodes, made, described, _ = as_format((nodes, segments, meta))
+    listed = []
+    for first, second, beside_um, planned in DEPTH_CROSSINGS:
+        x, y, _, _ = crossing_of(first, second)
+        listed.append({"x": x + beside_um / 1000.0, "y": y, "artery_on_top": planned})
+    listed.append({"x": 0.62, "y": 0.6, "artery_on_top": True})
+    described["crossings"] = listed
+    grid = sloped_layer_grid(described["field"])
     interchange.validate(made_nodes, made, described, grid)
     return made_nodes, made, described, grid

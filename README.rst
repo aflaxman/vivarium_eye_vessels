@@ -346,18 +346,27 @@ pictures. What is there, in ``vivarium_eye_vessels.octa`` and ``vivarium_eye_ves
   slab (``visible_<slab>``, which is more than a grader draws), a label by each of five rules
   that imitate the graders of public label sets (``POLICIES``: records of words and numbers,
   all start values), and maps of where the scan left its marks.
+- ``octa.truth``, with ``octa.tubes``: the truth in depth of a scene. For every voxel of a
+  field, one A-scan wide and 5 um deep, it says how much of the voxel is lumen and which vessel
+  is the widest in it, with its kind, its bed and its calibre, and where the centre lines run.
+  It is drawn from the network as tubes in space, by one rule and from nothing else, and it is
+  geometry: no picture of a device, no signal and no noise. Beside it, and never called truth,
+  are what the depth cells of the instrument hold and what one scan could show.
 - ``octa.dataset`` and the command ``octa_dataset``: scans with their labels as a data set,
-  of eyes that the command grows or from networks that it is given.
+  with the network and the truth in depth of every scene, of eyes that the command grows or
+  from networks that it is given.
 - ``vnv.octa_measures`` and ``vnv.octa_continuity``: the measurements of such a picture, by one
   code for the export of a device and for a rendering: 123 numbers a scan (118 of its
   superficial picture and 111 of a deeper slab) with the rule by which the two are to be
   compared and a bench of straight vessels with the published numbers that it is held against,
   and ten numbers on how open and how broken a capillary bed is, read at equal length of line.
 
-Not there: fitted presets, calibrated label rules, and a report that holds rendered pictures
-against real ones. So every number of a preset and of a label rule is a published value, an
-assumption or a start value, and nothing here says how real a picture looks. A network can
-also be made by hand; the bench makes one of straight vessels:
+Not there: fitted presets, calibrated label rules, a report that holds rendered pictures
+against real ones, and a picture in depth (the instrument makes no volume of signal). So every
+number of a preset and of a label rule is a published value, an assumption or a start value,
+every number that the documents give for a truth volume is of a network that stood in for an
+eye, and nothing here says how real a picture looks. A network can also be made by hand; the
+bench makes one of straight vessels:
 
 .. code-block:: python
 
@@ -393,15 +402,18 @@ instead, one for every eye and field of view::
   (vivarium_eye_vessels) :~$ octa_dataset scans --eyes 0-9 --presets plex_3mm --fields fovea
   (vivarium_eye_vessels) :~$ octa_dataset scans_of_networks --eyes 0-9 --presets angiovue_3mm,plex_3mm --fields fovea --networks networks
 
-For every scan a data set holds the picture of every slab, one file with all labels and a
-row of a table, and with them a ``README.md`` that is computed from the run and says what
-the pictures are not, and a ``DATA_DICTIONARY.md``. An eye that the command grows is scanned
-without a solved flow, so that every vessel gives its full signal, and ``--flow`` is for
-networks that are given. One eye with one scene of 3 mm at the fovea and two scans of
-``plex_3mm`` took 40 to 65 seconds and 0.64 to 0.67 GB in four runs, on four cores that
-other jobs shared. ``--keep-networks`` writes the network of every scene beside its scans,
-and ``--params`` takes a file with other parameters of the eye, of its beds, of a preset, of
-the randomiser or of the label rules.
+For every scan a data set holds the picture of every slab, one file with all labels, what the
+scan could show in depth (``shown/``) and a row of a table. For every scene (an eye, a field
+and a preset) it holds the four files of its network (``networks/``), a truth volume
+(``truth/``), the depth cells of the instrument (``cells/``) and a row, and the places where a
+drawn artery crosses a drawn vein are a table of their own, with which of the two is on top in
+the volume. With them come a ``README.md`` that is computed from the run and says what the
+pictures and the truth volumes are not, with the lines of code that read a volume, and a
+``DATA_DICTIONARY.md``. An eye that the command grows is scanned without a solved flow, so that
+every vessel gives its full signal, and ``--flow`` is for networks that are given. One eye with
+one scene of 3 mm at the fovea and two scans of ``plex_3mm`` took 50 to 56 seconds and 0.66 to
+0.67 GB in four runs, on four cores that other jobs shared. ``--params`` takes a file with
+other parameters of the eye, of its beds, of a preset, of the randomiser or of the label rules.
 
 `docs/model.md <docs/model.md>`__, section 13, describes the chain as far as it is built and
 what it assumes, and `docs/validation.md <docs/validation.md>`__, section 7, how it is tested.
@@ -599,33 +611,33 @@ Development
 
 ::
 
-  (vivarium_eye_vessels) :~$ pytest                # all tests: 49 minutes as the three processes below, on four shared cores
+  (vivarium_eye_vessels) :~$ pytest                # all tests: 60 minutes as the three processes below, on four shared cores
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
-The tests need no display and no downloaded data: with nothing in the cache, 143
-of the 4444 tests are skipped and the others pass, in 40 minutes as the three
-processes named below, on four cores that other jobs shared (49 minutes with the
-data of every test; one run each). The 17 tests that need the HRF data
-are skipped until it is in the cache: 14 need the expert masks and labels, which any command
-that shows real masks fetches, and 3 compare the analytic field of view with the dataset's
-own masks of the field, which no command fetches
+The tests need no display and no downloaded data: with nothing in the cache, 143 of the 4554
+tests are skipped and the others pass, in 51 minutes as the three processes named below, on
+four cores that other jobs shared (60 minutes with the data of every test; one run each). The
+17 tests that need the HRF data are skipped until it is in the cache: 14 need the expert masks
+and labels, which any command that shows real masks fetches, and 3 compare the analytic field
+of view with the dataset's own masks of the field, which no command fetches
 (``vivarium_eye_vessels.vnv.reference_data.fetch_hrf_fov_masks()`` does). One hundred and
-twenty-five more tests read data that is not distributed and are skipped without it: 104
-hold the capillary beds to the generator with which their pattern was built and measured (its
+twenty-five more tests read data that is not distributed and are skipped without it: 104 hold
+the capillary beds to the generator with which their pattern was built and measured (its
 modules, three of its eyes and its networks, 370 MB), 3 hold the measurements on a network to
 networks that earlier generators of capillary beds made, and 18 tests of the OCTA instrument
-read test networks that are not part of the repository (``octa_gate/`` in the cache
-directory). One more, which looks for copies of cached files in the repository, is skipped
-while the cache directory holds no data set; no test needs a real OCTA picture. The Python
-lines of this page are run by a test as they are written.
+read test networks that are not part of the repository (``octa_gate/`` in the cache directory).
+One more, which looks for copies of cached files in the repository, is skipped while the cache
+directory holds no data set; no test needs a real OCTA picture. The Python lines of this page
+are run by a test as they are written.
 
 As one process the tests of everything but the OCTA instrument take 2.8 GB of memory where
 every data set is cached: the fields of the capillary beds that the tests share stay in the
-process while the tests that measure the real labels take theirs. As three processes the
-tests took 1.5, 1.6 and 1.6 GB in the run of 49 minutes, and one process that a test of the
-first starts 1.9 GB. The second command leaves out the two files of the measures of the
-instrument, which the first runs::
+process while the tests that measure the real labels take theirs. As three processes the tests
+took 1.3, 1.6 and 1.7 GB in the run of 60 minutes, and one process that a test of the first
+starts 1,979 MB, with the truth of its scene on the most depth cells that a volume may have,
+which a test holds under 2,048 MB. The second command leaves out the two files of the measures
+of the instrument, which the first runs::
 
   (vivarium_eye_vessels) :~$ pytest tests/test_octa_*.py tests/test_vnv_octa_*.py
   (vivarium_eye_vessels) :~$ pytest tests/test_vnv_*.py --deselect tests/test_vnv_octa_continuity.py --deselect tests/test_vnv_octa_measures.py

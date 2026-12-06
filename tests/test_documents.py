@@ -509,6 +509,8 @@ COUNTED_IN_THE_VALIDATION = {
         "octa_compose",
         "octa_acquire",
         "octa_labels",
+        "octa_tubes",
+        "octa_truth",
         "octa_dataset",
         "octa_package",
         "vnv_octa_measures",

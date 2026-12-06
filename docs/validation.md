@@ -2649,11 +2649,11 @@ fetches them):
 
 Both reproduce the packaged files exactly, on any machine: they take the field of view in its
 analytic form, and the files record that (`field_of_view`). `structure.write_reference` and
-`anatomy.write_hrf_reference` store them. The 17 tests (of 4444) that need the data are
-skipped where it is not cached, as on the continuous integration of the repository. Fourteen
-need the masks and labels and, where these are cached, compare three of the 15 eyes with the
-packaged values. Three compare the analytic field with the dataset's own masks of the field,
-which no command fetches (`reference_data.fetch_hrf_fov_masks()` does).
+`anatomy.write_hrf_reference` store them. The 17 tests (of 4554) that need the data are skipped
+where it is not cached, as on the continuous integration of the repository. Fourteen need the
+masks and labels and, where these are cached, compare three of the 15 eyes with the packaged
+values. Three compare the analytic field with the dataset's own masks of the field, which no
+command fetches (`reference_data.fetch_hrf_fov_masks()` does).
 
 ### 6.5 The capillary beds
 
@@ -2740,16 +2740,18 @@ The one quantity that needs no network, over 300 eyes that are not grown:
 
 ## 7. The OCTA instrument: what is measured, and what is tested
 
-The package holds a model of an OCT angiography (OCTA) instrument ([model.md](model.md), section
-13): the chain of an acquisition, the labels of a shot and a command that writes scans with
-their labels as a data set. **Nothing in this section validates it against real eyes.** The
-package makes the network of a field of an eye ([model.md](model.md), section 12), and the
-command of the data sets renders the eyes that it grows; one test renders one small field of
-one eye and holds of its pictures only that they are there (7.5), and what the
-command costs on an eye of the model was timed ([model.md](model.md), section
-13.11). Every picture of which anything else was measured is of a network that
-stood in for that of an eye, and every number of this section is of a stand-in. No
-rendered picture has been compared with a real one. No number of a preset is fitted: where a
+The package holds a model of an OCT angiography (OCTA) instrument ([model.md](model.md),
+section 13): the chain of an acquisition, the labels of a shot, the truth in depth of a scene
+(what the network has in every voxel of a field) and a command that writes scans with their
+labels and that truth as a data set. **Nothing in this section validates it against real
+eyes.** The package makes the network of a field of an eye ([model.md](model.md), section 12),
+and the command of the data sets renders the eyes that it grows and writes the truth in depth
+of their scenes; one test renders one small field of one eye and holds of its pictures only
+that they are there, and of its truth in depth that it is the rule of the tubes applied to the
+network of its files (7.5), and what the command costs on an eye of the model was timed
+([model.md](model.md), section 13.11). Every picture of which anything else was measured is of
+a network that stood in for that of an eye, and every number of this section is of a stand-in.
+No rendered picture has been compared with a real one. No number of a preset is fitted: where a
 number is to be fitted, the package holds a start value. No rule of a label is calibrated. And
 no panel has seen a picture of the instrument. What exists is the yardstick for such a
 comparison and the tests of the parts: the measures of a picture (7.1) and how they are held
@@ -3011,7 +3013,7 @@ is in [model.md](model.md), section 13.11.
 
 ### 7.5 The tests of the modules, and of what one hands another
 
-Of the 4444 tests of the package 1801 are of the instrument and its measures.
+Of the 4554 tests of the package 1910 are of the instrument and its measures.
 
 | File | Tests | What it holds |
 |---|---|---|
@@ -3025,21 +3027,45 @@ Of the 4444 tests of the package 1801 are of the instrument and its measures.
 | `tests/test_octa_compose.py` | 44 | the reflectance and the shadows of floaters place by place; the static noise of an A-scan from the numbers of its zones, in a pit as well, where the deep slab has the noise of the outer zone alone, and against its law over scans; the weight of a tail; the three cases of the composition number by number; tails and their removal in whole scans; the background against the signal strength of a scan (B6, B7); a fresh process |
 | `tests/test_octa_acquire.py` | 176 | what is refused, by `acquire` and in the same words by the check of a scan without a scene, which makes no picture; what a seed fixes, in a fresh process too, with motion; each step of the chain against its rule (the error function for the share of a beam over a vessel, the expected largest of so many looks, the variance of the travel of a beam, the generator of a cell above the inner surface, the bicubic rule of another export grid); the unit V, also with a speckle that is correlated in depth; the forms, with one shot of every preset as it was before a preset had forms; what a plan does to a picture; the display; the record; the channels of the bench (7.3); the first check and the trunks of a wide field (7.4); what a scan costs, and that thirty drawn scans leave a process as large as three |
 | `tests/test_octa_labels.py` | 135 | every label against its rule on vessels whose answer can be worked out; what a scan can show against planted answers of the composition, and against pictures (7.4); the level that hides a vessel (one grey level over the display gain, its floor, and that a vessel is seen from that level and not from below); the policies as records, their start values a second time, and that no function names one; what a record chooses on hand-made vessels: a piece and a whole vessel exactly at their level, a level in standard deviations on a slab with a gain, a whole vessel weighed by the lengths of its pieces, and the removal clause for a vessel that lies under another for a third and for two thirds of its length; the labels through displaced B-scans, strips, dark lines, blinks and shadows, with a motion and a reflectance of the tests' own; three shots as their labels were before the labels followed a scan; what is refused; what the labels cost |
-| `tests/test_octa_dataset.py` | 162 | the tree of a run, that a second run writes nothing, and that commands with eyes of their own give the files of one run; a run that is given no networks: one that grows its eye with the growth engine and the capillary model of the package, what such a run asks of them, counted by a stand-in in their place, that a kept network says how its eye was made, that a solved flow and a parameter that a model of the eye does not take are refused before an eye is grown, and that a value which only a build refuses, or cannot compute with, ends the run in one sentence; that every scan is rendered as the randomiser drew it; the harness folders, with whole eyes on either side of the cut, also where the cap on the training scans binds, from pictures of 96 pixels on, and with the size of a pixel of the exported picture; that no real picture is read and Vivarium is not loaded; the data dictionary against the files, and the README as it is written: its versions, its lines of code, its formulas and the sentences that follow from a run; fixation and side; that the command hands every option on to the run, by its help and as a module; what is refused, by the name of the argument, and that a run which its networks or the chain would refuse ends before anything is written; that every entry of evidence that names a real set cites it; and the largest pattern that a data set takes, in a process of its own |
-| `tests/test_octa_package.py` | 87 | what one module hands another: the names by which the measures know a device and a slab, numbers that two modules hold each in its own form, a vessel of the bench drawn and pictured where the bench reads it, slabs cut where a layer file puts its surfaces, the beam of every scan that the randomiser draws inside the fine grid, a displaced B-scan with all of its beam on the grid, every setting of a scan and every number of the motion of a preset acted on, the labels of a scan with much motion on every preset, a data set that holds every scan as it was drawn, and that a picture and its labels are made without Vivarium and without the growth engine; and rules of the sources, which are run once more with a copy of the package outside the checkout: the 128 names that the eleven modules give to others are those of a list (`PUBLIC`), no module takes a name that another marks as its own but for the few of a second list, every function says with type hints what it takes and gives, no source finds a role of the exchange format by its name, and no test file of the instrument loads another |
+| `tests/test_octa_tubes.py` | 28 | the rule of the truth in depth on planted tubes (below): every sample line of a level tube and of one at 45 degrees against "is this point within the radius?" asked every 0.01 um, within one step an end; a tube along the beam and one nearly along it on both sides of the limit; two tubes that cross counted once, with the wider in `piece`; the earlier row among equal radii, with the rows turned round; a round free end, a tube that leaves the field, a vessel in four pieces as the vessel in one, the rounded shoulder of two radii, a piece without length and two nodes 5 nm apart, a tube above the membrane; random tubes against the rule asked point by point, and their volume against their union on lattice points, with a planted branch and a free end for which pi r^2 times the length is wrong; the whole sample lines of a tube along the beam (5, 6 and 4 lines for a lumen of 6 um in three places); a tube between the lines, which is counted and on the centre line; the lines of every pitch; units conserved, on two depth grids and with a chord end at half a step; the centre line of axes planted off edges and of axes through edges; bands of 1, 7 and all rows and a shuffled order, to the byte; a displaced A-scan against a plain reading of the lines; a depth step of 12.5 um; the chords before their rounding against the closed form written out with Python's own numbers (6,763 chords, to the last bit); three stored digests of one planted set of tubes; the exact set of numpy names of the module; what the door refuses, by the smallest row that has it; and that the count of the sample lines inside a lumen refuses, before an array is made, a lumen of more than 400 um, lines that lie no distance apart and a lumen that is more than 320 lines across |
+| `tests/test_octa_truth.py` | 35 | the truth of a scene on a stand-in network with eleven surfaces: the types of a file and the values without a vessel; that the arrays are of one mind, and that `check` names the one that is not; kind, bed and calibre against the segment table; the hard label; the layer of every voxel against the layer file read one A-scan and one surface at a time, also with the inner surface above the zero of depth; the standard axis and how it grows; a stored digest of all arrays; the door at the edge of a network, with a piece planted just outside; the two lines that find the voxel of a node, in a right and in a left eye; the truth drawn again from saved files, byte for byte; the cover against the scene, and the largest cover over a slab against the lumen label of two presets, in a scan that did not move and in one that did; the volume of every kind and bed against the union of its tubes; every number of a row by a second, plain computation; `shown` against the two functions of the acquisition, with a blink in one and in two volumes, a reflectance at and below a decade, a dark line that dims and one that takes its B-scans, a beam out of focus and a vessel without flow; the A-scans that read beside the field; a left eye; three planted crossings (depths against the planned order, lumens through each other, one beyond the reach), a crossing on a node, on a face and on the borders of the field; a crossing on a node of one vessel at which the quotient of each piece rounds beyond its end, and on a node that two pieces of either vessel share, with the smaller rows whichever way the table is turned; a crossing at one depth, which is counted; places off the faces of the A-scans and on them in a field whose numbers are not round, from the arrays of an eye and of the same eye as a left eye (off the faces the same A-scan, on a face either neighbour and never another); what a scan could have shown in depth cells beyond the axis of the truth, on a device of one volume and on one of two, against the same scan on an axis that holds every cell of the scene; arrays that are not those of a volume file, refused by name by `measures`, `crossings` and `flipped`; that text is no number for the centre or the side of a field or in a column of a table; the scene of a network of before the format, which is refused; and a scene of 3 mm in a process of its own, under 1.0 GB and 60 s of work |
+| `tests/test_octa_dataset.py` | 208 | the tree of a run, that a second run writes nothing, and that commands with eyes of their own give the files of one run; a run that is given no networks: one that grows its eye with the growth engine and the capillary model of the package and holds the truth in depth of its scene, drawn again from the files of its network, what such a run asks of them, counted by a stand-in in their place, that the network of its scene says how its eye was made, that a solved flow and a parameter that a model of the eye does not take are refused before an eye is grown, and that a value which only a build refuses, or cannot compute with, ends the run in one sentence; that every scan is rendered as the randomiser drew it; the harness folders, with whole eyes on either side of the cut, also where the cap on the training scans binds, from pictures of 96 pixels on, and with the size of a pixel of the exported picture; that no real picture is read and Vivarium is not loaded; the data dictionary against the files, and the README as it is written: its versions, its lines of code, its formulas and the sentences that follow from a run; fixation and side; that the command hands every option on to the run, by its help and as a module; what is refused, by the name of the argument, and that a run which its networks or the chain would refuse ends before anything is written; that every entry of evidence that names a real set cites it; the truth in depth in a data set: that every scene has its network, its truth and its cells and every scan what it could show, on every preset; that two runs give the same bytes in every file of the truth and that a scene that was stopped is written again with them; that a truth volume is the rule applied to its network (drawn again from the files byte for byte, and voxels against the rule asked point by point); that the truth is written before the cover of the cells is made, and what a scan could show before its row; that two presets of one pattern have the same truth and other cells; that the dictionary describes every array of a volume file, with its codes and divisors read from its sentences; that the files of a network are not flipped; every sentence of the section of the README on the truth against the rows and the arrays, in a run on two patterns and in one without lumen as well, and its lines of code run as they are written, for a left and for a right eye, with the first scan of the data set that did not move, whichever scene it is of, and stopping only where no scan of a scene of one pixel an A-scan is still; the truth of a scan that moved, drawn from the shifts of its file in a right and in a left eye, against a plain reading of the truth at rest (turned back with `truth.flipped` the shifts of a left eye give that reading in every displaced A-scan, and as the file has them they give another truth in more than half of the voxels with lumen); that the dictionary describes every column of the two tables of a network and every key of its description, and none that the exchange format does not have; that a file which cannot be written, as on a full disk, ends the run in one sentence that names it (a truth file, of which a part is left, the labels of a scan and the files of a network), by the function and by the command, and that the same command then gives the files of a run that was never stopped; that the closing step refuses a truth file that cannot be read or that holds other arrays than its row says, with the way out, and closes the data set once the scene is written again; that a scan which could show flow in depth cells outside the axis of its scene counts those voxels in its row, and that a crossing at one depth is counted in the row of its scene and said in the README; that a pitch above 20 um is a usage error, that a scene whose truth cannot be drawn stops a run by its name, and that a run of networks of before the format writes none of it; and the largest pattern that a data set takes, with its truth on the most depth cells that a volume may have, in a process of its own |
+| `tests/test_octa_package.py` | 87 | what one module hands another: the names by which the measures know a device and a slab, numbers that two modules hold each in its own form, a vessel of the bench drawn and pictured where the bench reads it, slabs cut where a layer file puts its surfaces, the beam of every scan that the randomiser draws inside the fine grid, a displaced B-scan with all of its beam on the grid, every setting of a scan and every number of the motion of a preset acted on, the labels of a scan with much motion on every preset, a data set that holds every scan as it was drawn, and that a picture and its labels are made without Vivarium and without the growth engine; and rules of the sources, which are run once more with a copy of the package outside the checkout: the 158 names that the thirteen modules give to others are those of a list (`PUBLIC`), no module takes a name that another marks as its own but for the few of a second list, every function says with type hints what it takes and gives, no source finds a role of the exchange format by its name, and no test file of the instrument loads another |
 | `tests/test_vnv_octa_measures.py` | 87 | 7.2 |
 | `tests/test_vnv_octa_continuity.py` | 105 | 7.2, and what the doors of a drawing refuse |
 
 Every one of these tests runs with numpy set to raise where it would warn, as Vivarium sets it for a
-whole process, so that a file passes alone exactly when it passes with the others. Seven tests run a
-scene, its scans or its labels in a process of their own and hold its time or its memory (a dense
-scene under 0.9 GB at 3 mm with 90,000 pieces and under 2 GB at 6 mm with 370,000, with its scans;
-the labels of such a scan at 3 mm under 1.2 GB; thirty drawn scans in a process that grows by less
-than 50 MB after the third; and under 2 GB a scene of 6 mm with two scans and their labels at the
-largest pattern that a data set takes); they are skipped on a system that does not keep the size of
-a process. Eighteen tests read networks from the cache directory and are skipped without them (7.6).
-The tests of the growth engine hold, as before, that the eye of a seed is the eye it was: nothing of
-the instrument draws from the generator of an eye.
+whole process, so that a file passes alone exactly when it passes with the others. Eight tests run a
+scene, its truth, its scans or its labels in a process of their own and hold its time or its memory
+(a dense scene under 0.9 GB at 3 mm with 90,000 pieces and under 2 GB at 6 mm with 370,000, with its
+scans; the labels of such a scan at 3 mm under 1.2 GB; thirty drawn scans in a process that grows by
+less than 50 MB after the third; a scene of 3 mm with its truth, the numbers of its row and its
+cells under 1.0 GB and 60 s of work; and under 2 GB a scene of 6 mm with its truth, two scans and
+their labels at the largest pattern that a data set takes, on the 128 depth cells that a volume may
+have at the most); they are skipped on a system that does not keep the size of a process. Eighteen
+tests read networks from the cache directory and are skipped without them (7.6). The tests of the
+growth engine hold, as before, that the eye of a seed is the eye it was: nothing of the instrument
+draws from the generator of an eye.
+
+**What the planted tubes hold.** The rule of the truth in depth ([model.md](model.md), section
+13.12) is held where its answer is known without the code that draws it. A second, plain rule of
+the tests asks "is this point within the lumen radius of the line between the two nodes?" every
+0.01 um along a sample line and narrows an end by halving: a level tube and a tube at 45 degrees
+have its units within one step an end, and random tubes have its shares. The union of tubes is
+counted on lattice points 0.5 um apart, each once: the voxels of 90 planted tubes hold 0.997 to
+1.003 of it on 4 x 4 lines of 10 um and 0.999 to 1.001 on 8 x 8 lines of 12.5 um (six draws with
+a script, one of them the draw of the test, which holds 1 %), where pi r^2 times the length gives
+1.04 for a vessel with two branches and 0.72 for four short vessels with free ends. What the rule
+cannot give is held as a limit and not mended: a lumen of 6 um along the beam has 5, 6 or 4
+sample lines by where it stands; a tube between the lines has no lumen, is counted
+(`pieces_without_a_line`) and is on the centre line; of the 116 voxels that nine axes through
+edges mark, 2 are only touched, and no voxel that an axis passes is left out (the test holds
+fewer than 20). The truth of a scene is held the same way on a stand-in network of 20,008 pieces
+in a field of 1 mm, whose nodes are whole numbers of steps of 2^-20 mm, so that a cosine that
+differs in its last digit between numerical libraries moves no node: every number of its row is
+computed a second time, each kind and bed as the truth of a network that has no other piece.
+None of this says that a network is right: a truth volume shows the network as it is, with its
+faults, and nothing here holds a truth volume against a real one.
 
 What these tests do not show: that a picture looks like the picture of a device, or that a label
 is what a grader would have drawn. They show that the code does what its rules say, that the
@@ -3047,24 +3073,32 @@ rules give the numbers of 7.3 and 7.4, and that the measures read what is in a p
 
 ### 7.6 How to repeat it
 
-    pytest tests/test_octa_*.py tests/test_vnv_octa_*.py      # 1801 tests, about 18 minutes
+    pytest tests/test_octa_*.py tests/test_vnv_octa_*.py      # 1910 tests, about 23 minutes
     pytest tests/test_octa_acquire.py -k "first_check or channels_of_the_bench or scan_costs or trunks_of or thirty_drawn"
     pytest tests/test_octa_compose.py -k "without_vessels_follows or in_the_empty_slab or removal_keeps or by_its_calibre or background_of_a_scan"
     pytest tests/test_octa_labels.py -k "labels_of_a_scan_cost"
+    pytest tests/test_octa_tubes.py tests/test_octa_truth.py
+    pytest tests/test_octa_truth.py -k "process_of_its_own"
+    pytest tests/test_octa_dataset.py -k "largest_pattern"
 
 The second line takes about three minutes and prints the channels of B3, the numbers of the
 first check for each network, the trunks of a wide field, and what a scene and a scan cost
 ([model.md](model.md), section 13.11); the third takes half a minute and prints the static noise
 against its law, the tails, and B6 and B7; the fourth prints what the labels of a scan cost, in
-half a minute.
+half a minute. The fifth runs the tests of the truth in depth, in three quarters of a minute to
+two minutes (11 to 35 s for the tubes and 35 to 62 s for the truth, by the load of a shared
+machine, from 1.5 to 7 on its four cores). The sixth prints what the truth of a scene of 3 mm
+costs and the seventh the peak of a scene at the largest pattern of a data set with its truth on
+the most depth cells, its scans and their labels, which takes three to five minutes; both need a
+system that keeps the peak of a process.
 
 **The cached networks.** Eighteen tests read test networks from `octa_gate/` in the cache
 directory (`~/.cache/vivarium_eye_vessels`, or `$VEV_DATA_DIR`): six networks, each as
-`NAME_nodes.parquet`, `NAME_segments.parquet` and `NAME.json`, some with `NAME_layers.npz`. They
-are not part of the repository, and the package neither makes nor downloads them; four of the
-six are held to MD5 sums that `tests/octa_helpers.py` carries. Without them 18 of the 1801 tests
-are skipped (8 of the scene, 5 of the acquisition, 2 of the labels, 2 of the surfaces, 1 of the
-raster), and with an empty cache one more, which looks for copies of cached files in the
+`NAME_nodes.parquet`, `NAME_segments.parquet` and `NAME.json`, some with `NAME_layers.npz`.
+They are not part of the repository, and the package neither makes nor downloads them; four of
+the six are held to MD5 sums that `tests/octa_helpers.py` carries. Without them 18 of the 1910
+tests are skipped (8 of the scene, 5 of the acquisition, 2 of the labels, 2 of the surfaces, 1
+of the raster), and with an empty cache one more, which looks for copies of cached files in the
 repository. No test of the instrument needs a real OCTA picture.
 
 **The bench**, from Python (about a minute). The widening by Otsu's threshold takes 0.8 GB above
@@ -3151,15 +3185,21 @@ a_scans: 100, b_scans: 100, export_pixels: 100}}`:
 
     octa_dataset scans --eyes 3 --presets plex_3mm --fields fovea --networks networks --params small.yaml
 
-This writes one scan of a tree of vessels in a field of 1 mm, with its 59 labels, the two
-tables, the data dictionary and a README that says what the pictures are not, and that the
-networks of the data set were given to the command, which grew no eye. It is a data set of a
-stand-in. Without `--networks networks` the same command grows eye 3 of the model and makes
-the network of its scene with the capillary model, without a solved flow (17 to 18 s and
-0.34 GB here): the README of that data set says that its eye was grown by the growth engine
-of the package from its number, which is its seed, and the network of its scene made by the
-capillary model, with which parameters, and by which rule the network draws the arterioles
-and venules of the eye. Nothing of such a data set has been measured.
+This writes one scan of a tree of vessels in a field of 1 mm, with its 59 labels; the four
+files of the network of its scene, its truth volume (100 x 100 A-scans on 64 depth cells), the
+depth cells of the instrument and what the scan could show; the four tables, the data
+dictionary and a README that says what the pictures and the truth volume are not, and that the
+networks of the data set were given to the command, which grew no eye. The section "The truth
+in depth" of that README ends with the lines of code that read the volume, and they run from
+the directory `scans` as they are written. It is a data set of a stand-in: a tree of arteries
+with three capillaries, whose network lists no crossing. Without `--networks networks` the same
+command grows eye 3 of the model and makes the network of its scene with the capillary model,
+without a solved flow (18 to 19 s and 0.33 to 0.34 GB here): the README of that data set says
+that its eye was grown by the growth engine of the package from its number, which is its seed,
+and the network of its scene made by the capillary model, with which parameters, and by which
+rule the network draws the arterioles and venules of the eye, and the data set holds the
+network of that scene, its truth volume and the cells of the instrument as any other does.
+Nothing of such a data set has been measured.
 
 ### 7.7 What a validation of the instrument still needs
 
@@ -3170,6 +3210,14 @@ None of the following is in the package.
   eye of the model has been rendered for a fit, a calibration or a report, and every number of
   this section is of a stand-in. Section 3.9 names the seeds that are kept for a fit and a
   calibration.
+- **The truth in depth on such eyes.** The rule that draws it is held on planted tubes and on
+  stand-ins (7.5). What a truth volume shows of an eye of the model has not been counted: how
+  far its lumen reaches in depth, whether the standard depth axis holds it at 6 mm and about
+  the disc, which vessel is on top at its crossings and how often that is the order that the
+  eye planned, and its faults of depth (lumens of an artery and a vein through each other, a
+  bed outside its layer), which the truth shows and counts and does not mend. No truth volume
+  has been held against a real volume, and the instrument makes no picture in depth to hold one
+  against.
 - **A fit of every preset**, on the development part of each set of real pictures (section 1),
   that sets what is a start value now, decides the forms that the evidence has left open, and
   measures again with the package what the evidence quotes of the whole chain. Numbers that a

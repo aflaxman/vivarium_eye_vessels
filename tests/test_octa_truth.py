@@ -700,7 +700,7 @@ def test_a_field_at_the_edge_of_a_network_is_refused() -> None:
             ):
                 truth.volume(nodes, segments, meta, grid, tuple(centre), FIELD_MM, A_SCANS)
     with pytest.raises(
-        ValueError, match=r"26\.0 um\) and half their longest piece \(11\.\d um"
+        ValueError, match=r"26\.0 um\) and half of their longest piece of 11\.\d um\. A"
     ):
         truth.volume(nodes, segments, meta, grid, (0.39, 0.0), FIELD_MM, A_SCANS)
     with pytest.raises(
@@ -797,9 +797,36 @@ def test_a_field_at_the_edge_of_a_network_is_refused() -> None:
         (CENTRE, 0.0, A_SCANS, "field_mm"),
         (CENTRE, FIELD_MM, 100.0, "a_scans"),
         (CENTRE, FIELD_MM, 0, "a_scans"),
+        # text is no number, also where it spells one
+        (CENTRE, "1", A_SCANS, "field_mm is the side of a field, above 0 mm; got '1'"),
+        (("0.0", "0.0"), FIELD_MM, A_SCANS, "centre_mm is the centre of a field"),
+        ((0.0, b"0"), FIELD_MM, A_SCANS, "centre_mm is the centre of a field"),
+        (CENTRE, FIELD_MM, "100", "a_scans"),
     ):
         with pytest.raises(ValueError, match=named):
             truth.volume(nodes, segments, meta, grid, centre, field, scans)
+        if named != "a_scans":
+            with pytest.raises(ValueError, match=named):
+                truth.depth_axis(nodes, segments, centre, field)
+    # and a column of places or of radii that holds text is refused by its name, not in
+    # the words of a conversion
+    as_text = nodes.assign(depth=nodes["depth"].astype(str))
+    for refused in (
+        lambda: truth.volume(as_text, segments, meta, grid, CENTRE, FIELD_MM, A_SCANS),
+        lambda: truth.depth_axis(as_text, segments, CENTRE, FIELD_MM),
+        lambda: truth.crossings(as_text, segments, meta, the_truth()),
+    ):
+        with pytest.raises(
+            ValueError, match="The column 'depth' of the nodes of the network holds numbers"
+        ):
+            refused()
+    in_words = segments.assign(radius="wide")
+    with pytest.raises(
+        ValueError, match="The column 'radius' of the segments of the network holds numbers"
+    ):
+        truth.volume(nodes, in_words, meta, grid, CENTRE, FIELD_MM, A_SCANS)
+    with pytest.raises(ValueError, match="The column 'radius' of the segments"):
+        truth.check(the_truth(), in_words)
 
 
 def test_origin_and_step_find_the_voxel_of_a_node() -> None:
@@ -1244,6 +1271,7 @@ def test_the_numbers_of_a_row_are_those_of_the_arrays() -> None:
         crossings_order_not_as_planned=1,
         crossings_lumens_overlap=sum(row["gap_um"] < 0 for row in rows),
         crossings_without_pieces=sum(row["artery_piece"] == -1 for row in rows),
+        crossings_at_one_depth=0,
     )
 
     assert sorted(measured) == sorted(expected)
@@ -1507,9 +1535,12 @@ def test_an_a_scan_that_read_beside_the_field_is_counted() -> None:
         one[0][at] = (-shift[0], -shift[1])
         assert truth.displaced(one) == (1, 0), at
         # as an eye is written as a left eye the counts are the same
-        assert truth.displaced(
-            truth.flipped({"shown": np.zeros((1, 8, 8)), "shift_px": one})["shift_px"]
-        ) == (1, 0)
+        of_a_file = {
+            "shown": np.zeros((1, 8, 8), dtype=np.uint8),
+            "shift_px": one,
+            "first_cell": np.array([0]),
+        }
+        assert truth.displaced(truth.flipped(of_a_file)["shift_px"]) == (1, 0)
     # at the far edge the last fine pixel of an A-scan decides: 4 j + 3 + x above 31
     edge = np.zeros((1, 8, 8, 2), dtype=np.int8)
     edge[0, :, 6, 0] = 4
@@ -1534,6 +1565,73 @@ def test_an_a_scan_that_read_beside_the_field_is_counted() -> None:
     ):
         with pytest.raises(ValueError, match=named):
             truth.displaced(wrong)
+
+
+@pytest.mark.parametrize("name", DEVICES)
+def test_what_a_scan_showed_beyond_the_axis_of_the_truth_is_counted(
+    name: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A capillary that runs 12 um beside the border of the field, below the standard
+    depth axis or above it, has no lumen over the field: the axis of the truth does not
+    grow for it. The scene holds it, and the beam of the A-scans at the border reads
+    it, in depth cells that the axis does not have. What a scan could show leaves
+    those voxels out of its array, and they are counted: as many as an axis that holds
+    every cell of the scene has more. At 30 um beside the field nothing is read."""
+    device = preset(name, **PATTERN)
+    still = Acquisition(motion=0.0)
+    cases = ((12.0, 330.0, True), (12.0, -45.0, True), (30.0, 330.0, False))
+    for beside_um, depth_um, read in cases:
+        over_the_field = vessel((0.0, 0.0), 0.0, 10.0, 100.0)
+        beside = vessel((0.0, 0.5 + beside_um / 1000.0), 0.0, 10.0, depth_um)
+        nodes, segments, meta = network([over_the_field, beside])
+        meta, grid = {**meta, "crossings": []}, flat_layer_grid(meta["field"])
+        arrays = truth.volume(nodes, segments, meta, grid, CENTRE, FIELD_MM, A_SCANS)
+        first_cell, cells = axis_of(arrays)
+        assert (first_cell, cells) == (truth.FIRST_CELL, truth.CELLS)
+        made = build_scene(nodes, segments, meta, from_layer_grid(grid), device)
+        shot = acquire(made, 5, still)
+        # the scene holds the capillary in cells that the axis of the truth does not have
+        at = made.grid
+        assert at.k_top < first_cell or at.k_bottom > first_cell + cells
+
+        on_the_axis = truth.shown(made, shot, first_cell, cells)["shown"]
+        beyond = truth.shown_beyond(made, shot, first_cell, cells)
+
+        whole = truth.shown(made, shot, at.k_top - 2, at.k_bottom - at.k_top + 4)["shown"]
+        assert beyond == int(whole.sum()) - int(on_the_axis.sum())
+        assert (beyond > 0) == read, (beside_um, depth_um)
+        if read:
+            # two depth cells of the capillary, under the beam of the A-scans of one row
+            assert beyond == 2 * A_SCANS and int(on_the_axis.sum()) > 2 * beyond
+            outside = np.flatnonzero(whole.any(axis=(1, 2))) + at.k_top - 2
+            cut = outside[(outside < first_cell) | (outside >= first_cell + cells)]
+            assert cut.tolist() == [int(depth_um // 5) - 1, int(depth_um // 5)]
+        # on an axis that holds every cell of the scene nothing lies beyond it
+        assert truth.shown_beyond(made, shot, at.k_top - 2, at.k_bottom - at.k_top + 4) == 0
+        # and the truth has no lumen that the cells of the instrument lack
+        assert truth.against_cells(made, arrays["lumen"], first_cell) == (0, 0)
+
+    # a scene whose cells with lumen all lie on the axis has nothing beyond it, and no
+    # cell is read to say so
+    made, shot = the_scene(name), a_shot(name, True)
+    first_cell, cells = axis_of(the_truth())
+
+    def not_read(*args: Any, **kwargs: Any) -> None:
+        raise AssertionError("a cell was read")
+
+    monkeypatch.setattr(truth.acquire, "cells_at_a_scans", not_read)
+    assert truth.shown_beyond(made, shot, first_cell, cells) == 0
+    monkeypatch.undo()
+    # on a shorter axis the cells that it lacks are counted, in a scan that moved too
+    of_scan = truth.shown(made, shot, first_cell, cells)["shown"]
+    short = truth.shown(made, shot, 8, 12)["shown"]
+    assert truth.shown_beyond(made, shot, 8, 12) == int(of_scan.sum()) - int(short.sum()) > 0
+    # what is no axis and a record that does not say how its scan read are refused
+    with pytest.raises(ValueError, match="A depth axis has 1 to MOST_CELLS"):
+        truth.shown_beyond(made, shot, first_cell, 0)
+    record = {key: value for key, value in shot.record.items() if key != "beam_um"}
+    with pytest.raises(ValueError, match="does not say how its scan read.*beam"):
+        truth.shown_beyond(made, Shot({}, {}, {}, {}, record), first_cell, cells)
 
 
 @pytest.mark.parametrize("name", DEVICES)
@@ -1808,7 +1906,17 @@ def test_a_crossing_without_pieces_is_counted() -> None:
         "crossings_order_not_as_planned": 1,
         "crossings_lumens_overlap": 2,
         "crossings_without_pieces": 1,
+        "crossings_at_one_depth": 0,
     }
+    # every listed crossing is one of four: the artery above, the vein above, no two
+    # pieces, or two at one depth
+    vein_above = sum(row["artery_above"] == 0 for row in rows)
+    assert vein_above == 1 and measured["crossings"] == (
+        measured["crossings_artery_above"]
+        + vein_above
+        + measured["crossings_without_pieces"]
+        + measured["crossings_at_one_depth"]
+    )
     # a network that lists none has none, and one without its list is refused
     assert truth.crossings(nodes, segments, {**meta, "crossings": []}, arrays) == []
     for described in (
@@ -1853,6 +1961,284 @@ def test_a_crossing_without_pieces_is_counted() -> None:
     assert (
         counted["crossings_artery_above"] == 0 and counted["lumen_units_artery_and_vein"] > 0
     )
+    # it is counted: the one listed crossing has neither vessel above
+    assert counted["crossings_at_one_depth"] == 1
+
+
+def drawn_pieces(
+    places: list[tuple[float, float, float]], joined: list[tuple[int, int, int, float]]
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Nodes at places (x, y in mm, depth in um) and drawn pieces between them, each as
+    its two nodes, its kind and its lumen radius in um."""
+    nodes = pd.DataFrame(
+        {
+            "x": [x for x, _, _ in places],
+            "y": [y for _, y, _ in places],
+            "depth": [depth / 1000.0 for _, _, depth in places],
+        }
+    )
+    segments = pd.DataFrame(
+        {
+            "a": [a for a, _, _, _ in joined],
+            "b": [b for _, b, _, _ in joined],
+            "radius": [radius / 1000.0 for _, _, _, radius in joined],
+            "kind": np.int8([kind for _, _, kind, _ in joined]),
+            "bed": np.int8(1),
+            "role": np.int8(interchange.TREE_ROLES[0]),
+        }
+    )
+    return nodes, segments
+
+
+def test_a_crossing_on_a_node_is_found_whichever_way_its_quotient_rounds() -> None:
+    """An end of a piece is part of it, so a crossing on a node of a vessel is one of
+    both pieces that end there. Computed, the point lies at 1 of the piece that ends
+    on the node and at 0 of the one that begins there, to a last digit either way: at
+    this node the first quotient rounds above 1 and the second below 0. The crossing
+    is found all the same, with the depths of the node, and of the pairs at the node
+    the one with the smaller rows is taken, whichever lies nearer by a last digit."""
+    arrays = the_truth()
+    # an artery with a node where a vein passes, and the place as a description lists
+    # it, rounded to a nanometre
+    node = (-0.15828907797418512, -0.28848423481514196)
+    places = [
+        (-0.150856953864229, -0.29671829090681257, 48.0),
+        (*node, 52.0),
+        (-0.16533820700977347, -0.2806744992647488, 55.0),
+        (-0.15376590043259558, -0.2902267935498636, 90.0),
+        (-0.16349135095547904, -0.2864800538736231, 90.0),
+    ]
+    joined = [(0, 1, ARTERY, 10.0), (1, 2, ARTERY, 8.0), (3, 4, VEIN, 12.0)]
+    nodes, segments = drawn_pieces(places, joined)
+    listed = {"crossings": [{"x": -0.158289, "y": -0.288484, "artery_on_top": False}]}
+
+    (row,) = truth.crossings(nodes, segments, listed, arrays)
+
+    assert (row["artery_piece"], row["vein_piece"], row["artery_above"]) == (0, 2, 1)
+    assert row["artery_depth_um"] == pytest.approx(52.0, abs=1e-9)
+    assert row["vein_depth_um"] == 90.0 and row["artery_calibre_um"] == 20.0
+    assert row["gap_um"] == pytest.approx(38.0 - 22.0, abs=1e-9)
+    # the same pieces in the other order of the table: the smaller rows again
+    turned_round = segments.iloc[::-1].reset_index(drop=True)
+    (row,) = truth.crossings(nodes, turned_round, listed, arrays)
+    assert (row["artery_piece"], row["vein_piece"]) == (1, 0)
+    assert row["artery_calibre_um"] == 16.0 and row["artery_above"] == 1
+
+    # a node that two pieces of either vessel share, none along an axis of the frame,
+    # and the place listed a few tenths of a nanometre beside it: four pairs cross on
+    # the node, their points differ in their last digits, and the earlier rows have it
+    shared = (0.0123456789, -0.0456789123)
+    places = [
+        (0.001156, -0.047251, 48.0),
+        (*shared, 50.0),
+        (0.020179, -0.044578, 51.0),
+        (0.013528, -0.055307, 93.0),
+        (*shared, 90.0),
+        (0.011518, -0.038939, 88.5),
+    ]
+    joined = [
+        (0, 1, ARTERY, 10.0),
+        (1, 2, ARTERY, 8.0),
+        (3, 4, VEIN, 12.0),
+        (4, 5, VEIN, 11.0),
+    ]
+    nodes, segments = drawn_pieces(places, joined)
+    for beside in ((0.0, 0.0), (1e-7, -2e-7), (-3e-7, 1e-7)):
+        at = {"x": shared[0] + beside[0], "y": shared[1] + beside[1], "artery_on_top": True}
+        (row,) = truth.crossings(nodes, segments, {"crossings": [at]}, arrays)
+        assert (row["artery_piece"], row["vein_piece"]) == (0, 2), beside
+        assert row["artery_depth_um"] == pytest.approx(50.0, abs=1e-3)
+        assert row["vein_depth_um"] == pytest.approx(90.0, abs=1e-3)
+        assert (row["artery_calibre_um"], row["vein_calibre_um"]) == (20.0, 24.0)
+        turned_round = segments.iloc[::-1].reset_index(drop=True)
+        (row,) = truth.crossings(nodes, turned_round, {"crossings": [at]}, arrays)
+        assert (row["artery_piece"], row["vein_piece"]) == (2, 0), beside
+    # a piece that ends a millionth of its length short of the place does not reach it:
+    # an end counts to a billionth of a piece, not further
+    short = [
+        (-0.01, 0.0, 50.0),
+        (-1e-8, 0.0, 50.0),
+        (0.0, -0.01, 90.0),
+        (0.0, 0.01, 90.0),
+    ]
+    nodes, segments = drawn_pieces(short, [(0, 1, ARTERY, 10.0), (2, 3, VEIN, 10.0)])
+    at_the_vein = {"crossings": [{"x": 0.0, "y": 0.0, "artery_on_top": True}]}
+    (row,) = truth.crossings(nodes, segments, at_the_vein, arrays)
+    assert (row["artery_piece"], row["vein_piece"], row["artery_above"]) == (-1, -1, -1)
+
+
+def test_a_place_beside_a_face_in_a_field_that_is_not_round() -> None:
+    """Which A-scan holds a listed place is computed in mm from the grid numbers of
+    the arrays, for a left eye from those numbers turned back. In a field whose centre
+    and side are no round numbers that turn is not exact: away from the faces of the
+    A-scans the arrays of a left eye still give the A-scan of the eye counted from the
+    other side, at every place; within a last digit of a face either form may give
+    either neighbour, and never another A-scan."""
+    nodes, segments, meta, grid = the_eye()
+    centre, side, scans = (0.0457, -0.0213), 0.95, 95
+    of_eye = truth.volume(nodes, segments, meta, grid, centre, side, scans)
+    of_left = truth.flipped(of_eye)
+    origin, step = of_eye["origin_mm"], of_eye["step_mm"]
+    # turned twice, the place of the first column is another number by a last digit
+    assert truth.flipped(of_left)["origin_mm"][2] != origin[2]
+
+    def a_scans_at(places: list[tuple[float, float]], arrays: Any) -> list[tuple[int, int]]:
+        listed = [{"x": x, "y": y, "artery_on_top": True} for x, y in places]
+        rows = truth.crossings(nodes, segments, {"crossings": listed}, arrays)
+        assert len(rows) == len(places)
+        return [(row["row"], row["column"]) for row in rows]
+
+    # off the faces: a third and three quarters of the way through an A-scan
+    inside = [
+        (
+            float(origin[2] + (j - 0.5 + part) * step[2]),
+            float(origin[1] + (i - 0.5 + part) * step[1]),
+        )
+        for i in range(0, scans, 7)
+        for j in range(0, scans, 3)
+        for part in (1.0 / 3.0, 0.75)
+    ]
+    expected = [(i, j) for i in range(0, scans, 7) for j in range(0, scans, 3) for _ in "ab"]
+    assert a_scans_at(inside, of_eye) == expected
+    assert a_scans_at(inside, of_left) == [(i, scans - 1 - j) for i, j in expected]
+    # on the faces between two columns, as the numbers of each form give them, and a
+    # last digit to either side
+    turned, back = float(of_left["origin_mm"][2]), float(of_left["step_mm"][2])
+    faces = []
+    for j in range(1, scans):
+        for face in (
+            float(origin[2] - step[2] / 2.0 + j * step[2]),
+            turned - back / 2.0 + (scans - j) * back,
+        ):
+            for nudged in (face, math.nextafter(face, -1.0), math.nextafter(face, 1.0)):
+                faces.append((j, nudged))
+    on_a_face = [(x, float(origin[1])) for _, x in faces]
+    in_eye, in_left = a_scans_at(on_a_face, of_eye), a_scans_at(on_a_face, of_left)
+    parted = 0
+    for (j, x), (_, column), (_, from_the_other_side) in zip(faces, in_eye, in_left):
+        assert column in (j - 1, j), (j, x)
+        assert scans - 1 - from_the_other_side in (j - 1, j), (j, x)
+        parted += column != scans - 1 - from_the_other_side
+    # the two forms part at some of these places, as the function says they may
+    assert 0 < parted < len(faces)
+
+
+def without(arrays: Mapping[str, np.ndarray], name: str) -> dict[str, np.ndarray]:
+    """The arrays of a file but for one."""
+    return {key: array for key, array in arrays.items() if key != name}
+
+
+def test_arrays_that_are_not_those_of_a_volume_file_are_refused_by_name() -> None:
+    """The three functions that take the arrays of a volume file from whoever read one
+    refuse what is no such set of arrays with a sentence that names the array: what is
+    no mapping, a missing array, an array of another type or of other axes, volume
+    arrays of two shapes, and a ``shift_px`` of another shape than the A-scans of
+    ``shown``. Nothing of it is left to the words of numpy or of a dict."""
+    arrays = the_truth()
+    nodes, segments, meta, grid = the_eye()
+    held = the_cells("plex_3mm")
+    made, shot = the_scene("plex_3mm"), a_shot("plex_3mm", True)
+    of_scan = truth.shown(made, shot, *axis_of(arrays))
+    half = {
+        name: array[:, :, :50] if array.ndim == 3 else array for name, array in arrays.items()
+    }
+
+    def measured(given: Any) -> Any:
+        return truth.measures(nodes, segments, meta, grid, given, CENTRE, FIELD_MM)
+
+    def crossed(given: Any) -> Any:
+        return truth.crossings(nodes, segments, meta, given)
+
+    not_of_a_truth_file = [
+        (None, "are a mapping from their names to the arrays.*NoneType"),
+        ([arrays["lumen"]], "are a mapping from their names to the arrays.*type list"),
+        (without(arrays, "step_mm"), "not those of a truth file: 'step_mm' is missing"),
+        (without(arrays, "lumen"), "'lumen' is missing|those of no volume file"),
+        (
+            {**arrays, "lumen": arrays["lumen"].astype(np.float32)},
+            "'lumen' is not an array of the type uint16",
+        ),
+        (
+            {**arrays, "origin_mm": arrays["origin_mm"].tolist()},
+            "'origin_mm' is not an array of the type float64",
+        ),
+        (
+            {**arrays, "lumen": arrays["lumen"][0]},
+            r"'lumen' has 2 axes \(the shape \(100, 100\)\), not the 3 of depth, row, column",
+        ),
+        (
+            {**arrays, "origin_mm": arrays["origin_mm"][:2]},
+            r"'origin_mm' has the shape \(2,\), not \(3,\)",
+        ),
+    ]
+    for wrong, said in not_of_a_truth_file:
+        for door in (measured, crossed, truth.flipped):
+            with pytest.raises(ValueError, match=said):
+                door(wrong)
+    of_all_arrays = [
+        (without(arrays, "calibre_um"), "'calibre_um' is missing"),
+        (without(arrays, "first_cell"), "'first_cell' is missing"),
+        (
+            {**arrays, "first_cell": [truth.FIRST_CELL]},
+            "'first_cell' is not an array of the type int64",
+        ),
+        (
+            {**arrays, "kinds": arrays["kinds"][:, :50]},
+            r"'kinds' has the shape \(64, 50, 100\), and the arrays over \(depth, row, "
+            r"column\) before it the shape \(64, 100, 100\)",
+        ),
+        (half, "'lumen' has 100 rows and 50 columns"),
+        ({**arrays, "speed": arrays["lumen"]}, "describes no array 'speed'"),
+    ]
+    for wrong, said in of_all_arrays:
+        for door in (measured, truth.flipped):
+            with pytest.raises(ValueError, match=said):
+                door(wrong)
+    # the crossings read the grid numbers alone, and take them alone
+    of_the_grid = {name: arrays[name] for name in ("lumen", "origin_mm", "step_mm")}
+    assert crossed(of_the_grid) == crossed(arrays)
+
+    not_of_a_scan = [
+        (without(of_scan, "first_cell"), "not those of a file of a scan: 'first_cell' is"),
+        (without(of_scan, "shift_px"), "'shift_px' is missing"),
+        (
+            {**of_scan, "shown": of_scan["shown"] > 0},
+            "'shown' is not an array of the type uint8",
+        ),
+        ({**of_scan, "shift_px": of_scan["shift_px"][0]}, "'shift_px' has 3 axes"),
+        (
+            {**of_scan, "shift_px": of_scan["shift_px"][:, :50]},
+            r"'shift_px' has the shape \(1, 50, 100, 2\), not \(volumes, 100, 100, 2\)",
+        ),
+        (
+            {**of_scan, "shift_px": of_scan["shift_px"][..., :1]},
+            r"'shift_px' has the shape \(1, 100, 100, 1\), not \(volumes, 100, 100, 2\)",
+        ),
+        (
+            {**of_scan, "shift_px": of_scan["shift_px"].astype(np.int64)},
+            "'shift_px' is not an array of the type int8",
+        ),
+    ]
+    not_of_cells = [
+        (without(held, "first_cell"), "not those of a cells file: 'first_cell' is missing"),
+        ({**held, "cover": held["cover"][0]}, "'cover' has 2 axes"),
+        (
+            {**held, "slab_first_deep": held["cover"]},
+            "'slab_first_deep' is not an array of the type int16",
+        ),
+        (
+            {**held, "slab_end_deep": held["slab_end_deep"][:50]},
+            r"'slab_end_deep' has the shape \(50, 100\), and the arrays over \(row, "
+            r"column\) before it the shape \(100, 100\)",
+        ),
+        ({**held, "slab": held["slab_end_deep"]}, "describes no array 'slab'"),
+    ]
+    for wrong, said in (*not_of_a_scan, *not_of_cells):
+        with pytest.raises(ValueError, match=said):
+            truth.flipped(wrong)
+    # what is given is not changed, and the arrays of a file are taken as they are
+    assert not arrays["lumen"].flags.writeable and len(truth.flipped(of_scan)) == 3
+    assert list(truth.flipped(held)) == list(held)
 
 
 def test_a_legacy_network_is_refused_before_an_array_is_made(
@@ -1880,6 +2266,7 @@ def test_a_legacy_network_is_refused_before_an_array_is_made(
         lambda: truth.cells(made, -4, 64),
         lambda: truth.against_cells(made, the_truth()["lumen"], -4),
         lambda: truth.shown(made, shot, -4, 64),
+        lambda: truth.shown_beyond(made, shot, -4, 64),
     ):
         with pytest.raises(ValueError, match="before the exchange format"):
             refused()

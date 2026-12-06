@@ -57,15 +57,26 @@ could have shown flow: where it read a signal above 0 in a depth cell before any
 noise and saw looks there, in a volume that left some of the flow, which a blink does
 not and a reflectance a decade below the median scan does not. Both are the
 instrument's: they follow the beam, the inset, the looks and the slabs of a preset,
-and a scan. :func:`displaced` counts the A-scans of a scan that read another place.
+and a scan. :func:`displaced` counts the A-scans of a scan that read another place,
+and :func:`shown_beyond` the voxels in which a scan could have shown flow in depth
+cells of the instrument that the axis of the truth does not hold.
+
+**A left eye.** :func:`volume` gives arrays in the frame of the eye and takes the
+shifts of a scan in that frame. A data set writes the volumes of an eye that is
+written as a left eye turned along their columns, as its pictures are
+(:func:`flipped`), and with them the shifts of a scan, whose x then has the other
+sign. Whoever draws the truth of a scan that moved from the ``shift_px`` of such a
+file turns the arrays of the file back first, with :func:`flipped`: given as the file
+has them, the shifts draw another truth, and nothing refuses them.
 
 **The crossings** (:func:`crossings`). The description of a network lists the places
-where a drawn artery crosses a drawn vein in the plane, each with the order that the
-eye planned. The order in the volume is measured: for every listed place in the
-field, the pair of a drawn artery piece and a drawn vein piece whose axes cross in the
-plane nearest the place, within ``CROSSING_REACH_UM`` = 2 um, gives the depth of each
-axis at the crossing point, and the shallower one is on top. The A-scan of a place is
-the one whose half-open box holds it in the frame of the eye, counted from the other
+where a drawn artery crosses a drawn vein in the plane, each with the order that the eye
+planned. The order in the volume is measured: for every listed place in the field, the
+pair of a drawn artery piece and a drawn vein piece whose axes cross in the plane
+nearest the place, within ``CROSSING_REACH_UM`` = 2 um, gives the depth of each axis at
+the crossing point, and the shallower one is on top; where the two axes have one depth
+neither is, and the row of a scene counts such a crossing apart. The A-scan of a place
+is the one whose half-open box holds it in the frame of the eye, counted from the other
 side for the arrays of a left eye.
 
 **The numbers of a scene** (:func:`measures`): counts of voxels and sums of units from
@@ -76,15 +87,22 @@ of a bed is not the volume of that bed; the volume of a bed is the bed drawn alo
 **What is refused.** ``ValueError`` names it: tables without a column that is read, a
 description without its field, a layer file without one of the eleven surfaces, shifts
 of another shape than the A-scans, a field at the edge of its network, a depth axis of
-more than ``MOST_CELLS`` cells, and what :func:`~vivarium_eye_vessels.octa.tubes.check_tubes`
-refuses, which has no depth axis either. :func:`measures` refuses arrays that are not
-on the grid of the centre and the field that it is given, and :func:`crossings` a
-listed place that is no finite number. A network holds the pieces whose middle lies in
-its field and margin, so a piece just outside can reach in by half its length and its
-radius, and the tables do not have it: the field of a truth has to lie inside field
-and margin with the widest lumen radius and half the longest piece of the tables to
-spare on every side. :func:`cells`, :func:`against_cells` and :func:`shown` refuse the
-scene of a network of before the exchange format.
+more than ``MOST_CELLS`` cells, and what
+:func:`~vivarium_eye_vessels.octa.tubes.check_tubes` refuses, which has no depth axis
+either. :func:`measures` refuses arrays that are not on the grid of the centre and the
+field that it is given, and :func:`crossings` a listed place that is no finite number.
+The three functions that take the arrays of a volume file from whoever read one,
+:func:`measures`, :func:`crossings` and :func:`flipped`, refuse what is no such set of
+arrays, by the name of the first array: what is no mapping, a missing array, an array of
+another type or of other axes than ``VOLUMES`` gives it, a ``shift_px`` of another shape
+than the A-scans of ``shown``. Text is no number: a centre or a side of a field that is
+given as text is refused, and so is a column of places or of radii that holds text. A
+network holds the pieces whose middle lies in its field and margin, so a piece just
+outside can reach in by half its length and its radius, and the tables do not have it:
+the field of a truth has to lie inside field and margin with the widest lumen radius and
+half the longest piece of the tables to spare on every side. :func:`cells`,
+:func:`against_cells`, :func:`shown` and :func:`shown_beyond` refuse the scene of a
+network of before the exchange format.
 
 Lengths are um unless a name ends in ``_mm``; places are mm in the frame of the growth
 engine. The module loads no Vivarium and no growth engine.
@@ -94,7 +112,7 @@ from __future__ import annotations
 
 import hashlib
 import math
-from collections.abc import Mapping
+from collections.abc import Iterator, Mapping
 from typing import Any
 
 import numpy as np
@@ -116,6 +134,12 @@ MOST_CELLS = 128
 UNITS = 20480
 # How far from a listed crossing the axes of its two pieces may cross, um.
 CROSSING_REACH_UM = 2.0
+# An end of a piece is part of it: the point at which two axes cross may lie this share
+# of a piece beyond its end, which is what the rounding of a quotient can make of a
+# point on a node. And two pairs of pieces whose crossing points lie this near to each
+# other in their distance from a listed place, um, are at one distance from it.
+_AT_AN_END = 1e-9
+_ONE_DISTANCE_UM = 1e-6
 # How near the lumen of a kind or of a bed in its voxels is to the volume of the union
 # of its tubes, as a share: the bound that the tests hold.
 VOLUME_TOLERANCE = 0.01
@@ -378,7 +402,9 @@ VOLUMES: dict[str, dict[str, dict[str, Any]]] = {
             "above 0 without noise in the depth cell, saw looks above 0 there, and the "
             "volume left some of its flow: no blink took its B-scan and the "
             "reflectance did not take the flow to nothing. 0 in a cell that the scene "
-            "does not hold.",
+            "does not hold. A depth cell of the instrument outside the cells of the "
+            "file is not in it: where a scan read flow there, the row of the scan "
+            "counts the voxels (`voxels_shown_outside_axis`).",
             0,
         ),
         "shift_px": _entry(
@@ -389,7 +415,13 @@ VOLUMES: dict[str, dict[str, dict[str, Any]]] = {
             "Where each A-scan read: at the fine columns C + x and the fine rows R - y "
             "of its own fine pixels (R, C), in the frame of the picture as written. "
             f"Where C + x or R - y lies outside 0 to {FINE_PER_A_SCAN} `a_scans` - 1, "
-            "it read beside the field, which no file holds.",
+            "it read beside the field, which no file holds. For an eye that is written "
+            "as it is, that is the frame of the eye, in which the network lies: x "
+            "towards greater x and y towards superior. For an eye that is written as a "
+            "left eye (`mirrored`) the columns are turned round and the x of every "
+            "shift has the other sign than in the eye: `truth.flipped` of the arrays "
+            "of the file gives the shifts in the frame of the eye, which is the frame "
+            "in which `truth.volume` takes shifts.",
         ),
         "first_cell": _FIRST_CELL_ENTRY,
     },
@@ -414,24 +446,31 @@ def _columns(table: Any, name: str, columns: tuple[str, ...]) -> None:
         )
 
 
+def _number(value: Any) -> float:
+    """A number as a 64-bit number; text, bytes and a truth value are none, and are NaN."""
+    if isinstance(value, (str, bytes, bool, np.bool_)):
+        return math.nan
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return math.nan
+
+
 def _pattern(centre_mm: Any, field_mm: Any, a_scans: Any) -> tuple[float, float, float, int]:
     """The centre of a field, its side and its A-scans as numbers, or a ``ValueError``
-    that names what is none."""
+    that names what is none. Text is no number, also where it spells one."""
     try:
-        centre_x, centre_y = (float(value) for value in centre_mm)
+        centre_x, centre_y = (_number(value) for value in centre_mm)
     except (TypeError, ValueError):
         raise ValueError(
             f"centre_mm is the centre of a field, x and y in mm; got {centre_mm!r}."
         ) from None
-    try:
-        side = float(field_mm)
-    except (TypeError, ValueError):
-        side = math.nan
+    side = _number(field_mm)
     if not (math.isfinite(centre_x) and math.isfinite(centre_y)):
         raise ValueError(
             f"centre_mm is the centre of a field, x and y in mm; got {centre_mm!r}."
         )
-    if isinstance(field_mm, (bool, np.bool_)) or not 0.0 < side < math.inf:
+    if not 0.0 < side < math.inf:
         raise ValueError(f"field_mm is the side of a field, above 0 mm; got {field_mm!r}.")
     whole = isinstance(a_scans, (int, np.integer)) and not isinstance(a_scans, bool)
     if not whole or a_scans < 1:
@@ -442,13 +481,26 @@ def _pattern(centre_mm: Any, field_mm: Any, a_scans: Any) -> tuple[float, float,
     return centre_x, centre_y, side, int(a_scans)
 
 
+def _hold_numbers(table: pd.DataFrame, name: str, columns: tuple[str, ...]) -> None:
+    """Refuse a table in which one of these columns holds no numbers, by its name."""
+    for column in columns:
+        kind = getattr(table[column].dtype, "kind", "O")
+        if kind not in "fiu":
+            raise ValueError(
+                f"The column {column!r} of the {name} of the network holds numbers; it "
+                f"is of the type {table[column].dtype}."
+            )
+
+
 def _joined(
     nodes: pd.DataFrame, segments: pd.DataFrame, columns: tuple[str, ...]
 ) -> np.ndarray:
     """The rows of the two nodes of every piece, (pieces, 2), of tables that have the
-    columns that are read."""
+    columns that are read, with numbers where places and radii are read."""
     _columns(nodes, "nodes", _NODE_COLUMNS)
     _columns(segments, "segments", columns)
+    _hold_numbers(nodes, "nodes", _NODE_COLUMNS)
+    _hold_numbers(segments, "segments", ("radius",))
     joined = segments[["a", "b"]].to_numpy()
     if joined.dtype.kind not in "iu":
         raise ValueError(
@@ -556,8 +608,8 @@ def _check_edge(
                 f"the edge of its network on the side of {name}: field and margin of "
                 f"the network end {room_mm * _UM_PER_MM:.1f} um beyond it, and the "
                 f"truth needs {spare_um:.1f} um to spare: the widest lumen radius of "
-                f"the tables ({widest:.1f} um) and half their longest piece "
-                f"({longest:.1f} um){more}. A piece whose middle lies outside field "
+                f"the tables ({widest:.1f} um) and half of their longest piece of "
+                f"{longest:.1f} um{more}. A piece whose middle lies outside field "
                 "and margin is not in the tables and could reach into the field."
             )
 
@@ -609,6 +661,89 @@ def _refuse_legacy(scene: Any, what: str) -> None:
             "of eleven surfaces and gets no truth in depth, so there is no depth axis "
             "to lay them on."
         )
+
+
+_FILES = {"truth": "a truth file", "cells": "a cells file", "shown": "a file of a scan"}
+
+
+def _not_of_a_file(folder: str, name: str, what: str) -> ValueError:
+    """What is said of arrays that are not those of a volume file, by the first array
+    that is not."""
+    return ValueError(f"The arrays are not those of {_FILES[folder]}: {name!r} {what}.")
+
+
+def _held(arrays: Any, folder: str, read: tuple[str, ...] = ()) -> dict[str, dict[str, Any]]:
+    """Refuse what is no set of arrays of a volume file of one of the folders of
+    ``VOLUMES``, by the name of the first array that is not: what is no mapping, a
+    missing array, an array of another type than its entry gives, an array of other
+    axes, and volume arrays of two shapes. With ``read``, only the arrays of those
+    names are held; without, every array of the file has to be there, and no other.
+    Returned is the entry of ``VOLUMES`` for every array that was held, by its name."""
+    if not isinstance(arrays, Mapping):
+        raise ValueError(
+            f"The arrays of {_FILES[folder]} are a mapping from their names to the "
+            f"arrays, as numpy.load reads the file; got a value of the type "
+            f"{type(arrays).__name__}."
+        )
+    entries = VOLUMES[folder]
+    asked = read or tuple(name for name in entries if "<slab>" not in name)
+    for name in asked:
+        if name not in arrays:
+            raise _not_of_a_file(folder, name, "is missing")
+    shared: dict[tuple[str, ...], tuple[int, ...]] = {}
+    held = {}
+    for name in asked if read else arrays:
+        entry = _entry_of(folder, name)
+        if entry is None:
+            raise ValueError(
+                f"VOLUMES[{folder!r}] describes no array {name!r}: its arrays are "
+                f"{list(entries)}."
+            )
+        held[name] = entry
+        array = arrays[name]
+        if not isinstance(array, np.ndarray) or array.dtype != np.dtype(entry["dtype"]):
+            raise _not_of_a_file(
+                folder, name, f"is not an array of the type {entry['dtype']}"
+            )
+        axes = entry["axes"]
+        if not axes and array.shape != tuple(entry["shape"]):
+            raise _not_of_a_file(
+                folder, name, f"has the shape {array.shape}, not {tuple(entry['shape'])}"
+            )
+        if axes and array.ndim != len(axes):
+            raise _not_of_a_file(
+                folder,
+                name,
+                f"has {array.ndim} axes (the shape {array.shape}), not the "
+                f"{len(axes)} of {', '.join(axes)}",
+            )
+        if axes and shared.setdefault(axes, array.shape) != array.shape:
+            raise _not_of_a_file(
+                folder,
+                name,
+                f"has the shape {array.shape}, and the arrays over ({', '.join(axes)}) "
+                f"before it the shape {shared[axes]}",
+            )
+    if folder == "truth" and "lumen" in asked:
+        _, rows, columns = arrays["lumen"].shape
+        if rows != columns:
+            raise _not_of_a_file(
+                folder,
+                "lumen",
+                f"has {rows} rows and {columns} columns, and a field has as many A-scans "
+                "along either side",
+            )
+    if folder == "shown" and {"shown", "shift_px"} <= set(asked):
+        of_shifts = (*arrays["shown"].shape[1:], 2)
+        if arrays["shift_px"].shape[1:] != of_shifts or not len(arrays["shift_px"]):
+            raise _not_of_a_file(
+                folder,
+                "shift_px",
+                f"has the shape {arrays['shift_px'].shape}, not (volumes, "
+                f"{', '.join(str(side) for side in of_shifts)}): x and y for every A-scan "
+                "of `shown` in every volume",
+            )
+    return held
 
 
 def _axis_numbers(first_cell: Any, cells: Any) -> tuple[int, int]:
@@ -802,7 +937,15 @@ def volume(
     record of a shot has it), the voxels of an A-scan hold what lies where the A-scan
     read: the truth as that volume read it. ``layer`` and the grid numbers stay those
     of the A-scan's own place, and the depth axis holds the lumens of every place that
-    a displaced A-scan can read.
+    a displaced A-scan can read. The shifts stand in the frame of the eye, as the
+    arrays that are returned do. ``shift_px`` of the file of a scan stands in the frame
+    of the picture as written: for an eye that is written as it is, that is the frame
+    of the eye, and one volume of it is taken as it is; for an eye that is written as
+    a left eye, :func:`flipped` of the arrays of the file gives the shifts of the eye
+    (its columns turned back, the x of a shift with its sign back), and
+    :func:`flipped` of what is drawn lies under ``shown`` of the file. Given as such a
+    file has them, the shifts of a left eye draw another truth than the scan read, and
+    nothing here can tell: the two are shifts of one shape.
 
     ``ValueError`` names what is refused: tables without a column that is read, a
     description without its ``field``, a layer grid without one of the eleven
@@ -876,6 +1019,7 @@ def check(arrays: Mapping[str, np.ndarray], segments: pd.DataFrame) -> None:
             "than VOLUMES['truth'] describes."
         )
     _columns(segments, "segments", ("radius", "kind", "bed"))
+    _hold_numbers(segments, "segments", ("radius",))
     shape = np.shape(arrays["lumen"])
     for name, entry in described.items():
         array = arrays[name]
@@ -971,6 +1115,7 @@ def _counts_of_crossings(rows: list[dict[str, Any]]) -> dict[str, int]:
         ),
         "crossings_lumens_overlap": sum(row["gap_um"] < 0.0 for row in found),
         "crossings_without_pieces": len(rows) - len(found),
+        "crossings_at_one_depth": len(found) - len(measured),
     }
 
 
@@ -1009,15 +1154,21 @@ def measures(
 
     From :func:`crossings`: ``crossings``, ``crossings_artery_above``,
     ``crossings_order_not_as_planned`` (the measured order is not the planned one),
-    ``crossings_lumens_overlap`` and ``crossings_without_pieces``.
+    ``crossings_lumens_overlap``, ``crossings_without_pieces`` and
+    ``crossings_at_one_depth`` (two pieces whose axes have one depth where they cross,
+    so that neither is on top): a listed crossing has the artery above, the vein
+    above, no two pieces, or two at one depth.
 
-    The description and the layer grid are held to the doors of :func:`volume`, and
-    the arrays to their grid: ``ValueError`` is raised unless their ``origin_mm`` and
-    ``step_mm`` are, to the last bit, those that :func:`volume` gives for
-    ``centre_mm``, ``field_mm`` and the A-scans and the first cell of the arrays, as
-    they are or as :func:`flipped` turns them. Every kind and bed is so drawn on the
-    grid of the arrays that are counted, and on no other.
+    ``ValueError`` names what is no set of arrays of a truth file: what is no mapping,
+    a missing array, an array of another type or of other axes than
+    ``VOLUMES["truth"]`` gives it. The description and the layer grid are held to the
+    doors of :func:`volume`, and the arrays to their grid: ``ValueError`` is raised
+    unless their ``origin_mm`` and ``step_mm`` are, to the last bit, those that
+    :func:`volume` gives for ``centre_mm``, ``field_mm`` and the A-scans and the first
+    cell of the arrays, as they are or as :func:`flipped` turns them. Every kind and
+    bed is so drawn on the grid of the arrays that are counted, and on no other.
     """
+    _held(arrays, "truth")
     centre_x, centre_y, side, _ = _pattern(centre_mm, field_mm, 1)
     lumen = arrays["lumen"]
     cells, scans, _ = lumen.shape
@@ -1271,6 +1422,42 @@ def _left_of_volumes(
     return made
 
 
+def _beam_of(record: Mapping[str, Any]) -> float:
+    """The width of the beam of a scan, from the record of its shot."""
+    try:
+        return float(record["beam_um"])
+    except (KeyError, TypeError, ValueError) as error:
+        raise ValueError(_not_said(f"it lacks the width of its beam ({error!r})")) from error
+
+
+def _flow_by_cell(
+    scene: Scene,
+    beam_um: float,
+    of_volumes: list[tuple[np.ndarray, np.ndarray]],
+    first_cell: int,
+    cells: int,
+    on_the_axis: bool,
+) -> Iterator[tuple[int, np.ndarray]]:
+    """For every volume of a scan and every depth cell that it read, where its A-scans
+    read flow in the cell that the volume left: the index of the cell along a depth
+    axis of ``cells`` cells from ``first_cell``, and a map of truth values over the
+    A-scans. Given are the cells on that axis, or with ``on_the_axis`` False those
+    that the scene holds beyond it, above and below."""
+    grid, looks_max = scene.grid, scene.preset.looks_max
+    for number, (shift, left) in enumerate(of_volumes):
+        read = acquire.cells_at_a_scans(scene, beam_um, number, shift)
+        blood_above = np.zeros((grid.a_scans, grid.a_scans))
+        for nth, k in enumerate(read.cells):
+            under_beam = read.lumen[nth].astype(np.float64)
+            of_lumen = read.looks[nth]
+            seen = acquire.looks_seen(under_beam, of_lumen, blood_above, looks_max)
+            with np.errstate(under="ignore"):
+                blood_above += under_beam * of_lumen
+            index = int(k) - first_cell
+            if (0 <= index < cells) == on_the_axis:
+                yield index, (read.signal[nth] > 0) & (seen > 0) & left
+
+
 def shown(scene: Scene, shot: Shot, first_cell: int, cells: int) -> dict[str, np.ndarray]:
     """What one scan of a scene could show, on a depth axis of ``cells`` cells from
     ``first_cell``: the arrays of a file of a scan, in the frame of the eye.
@@ -1284,10 +1471,12 @@ def shown(scene: Scene, shot: Shot, first_cell: int, cells: int) -> dict[str, np
     volume is above 0, which it is not where a blink took the B-scan and not where the
     reflectance of the scan lies a decade or more below the median scan
     (``compose.flow_factor``, on the reflectance of the record). It is 0 in a cell that
-    the scene does not hold. A dark line and a shadow that only dim a vessel change
-    nothing, and neither do the noise, the speckle, the tails, the removal, the display
-    or the slabs. ``shift_px`` holds the shift of every A-scan in every volume, whole
-    fine pixels along x and along y, as the record of the shot has it.
+    the scene does not hold; a cell that the scene holds and the axis does not is not
+    in the array, and :func:`shown_beyond` counts what the scan showed there. A dark
+    line and a shadow that only dim a vessel change nothing, and neither do the noise,
+    the speckle, the tails, the removal, the display or the slabs. ``shift_px`` holds
+    the shift of every A-scan in every volume, whole fine pixels along x and along y,
+    as the record of the shot has it.
 
     It is the instrument's and follows a preset: computed from the cells of the scene
     (level tubes), not from the true tubes, and 1 beside a vessel as far as the beam
@@ -1298,30 +1487,45 @@ def shown(scene: Scene, shot: Shot, first_cell: int, cells: int) -> dict[str, np
     first_cell, cells = _axis_numbers(first_cell, cells)
     record = getattr(shot, "record", None)
     of_volumes = _left_of_volumes(scene, record)
-    try:
-        beam_um = float(record["beam_um"])
-    except (KeyError, TypeError, ValueError) as error:
-        raise ValueError(_not_said(f"it lacks the width of its beam ({error!r})")) from error
-    grid, looks_max = scene.grid, scene.preset.looks_max
-    shape = (grid.a_scans, grid.a_scans)
-    could = np.zeros((cells, *shape), dtype=bool)
-    for number, (shift, left) in enumerate(of_volumes):
-        read = acquire.cells_at_a_scans(scene, beam_um, number, shift)
-        blood_above = np.zeros(shape)
-        for nth, k in enumerate(read.cells):
-            under_beam = read.lumen[nth].astype(np.float64)
-            of_lumen = read.looks[nth]
-            seen = acquire.looks_seen(under_beam, of_lumen, blood_above, looks_max)
-            with np.errstate(under="ignore"):
-                blood_above += under_beam * of_lumen
-            index = int(k) - first_cell
-            if 0 <= index < cells:
-                could[index] |= (read.signal[nth] > 0) & (seen > 0) & left
+    beam_um = _beam_of(record)
+    could = np.zeros((cells, scene.grid.a_scans, scene.grid.a_scans), dtype=bool)
+    for index, flow in _flow_by_cell(scene, beam_um, of_volumes, first_cell, cells, True):
+        could[index] |= flow
     return {
         "shown": could.astype(np.uint8),
         "shift_px": np.stack([shift for shift, _ in of_volumes]).astype(np.int8),
         "first_cell": np.array([first_cell], dtype=np.int64),
     }
+
+
+def shown_beyond(scene: Scene, shot: Shot, first_cell: int, cells: int) -> int:
+    """The voxels in which a scan could have shown flow in depth cells that a depth
+    axis of ``cells`` cells from ``first_cell`` does not hold: what :func:`shown`
+    leaves out of its array for that axis.
+
+    The depth axis of a truth holds the lumen of every piece that can reach the field
+    (:func:`depth_axis`). The scene of the instrument reaches eight A-scans further on
+    every side, and the beam of an A-scan at the border reads beside the field, as a
+    displaced A-scan does: a lumen that lies there above or below the axis is in a
+    depth cell of the scene that the axis does not have, and a scan can show flow in
+    it. Counted are the voxels, a depth cell at an A-scan, for which that holds in at
+    least one volume of the scan, by the rule of :func:`shown`. It is 0 for a scene
+    whose cells with lumen all lie on the axis, as nearly every scene has them, and
+    then no cell is read. The scene of a network of before the exchange format is
+    refused, and so is a record that does not say how its scan read.
+    """
+    _refuse_legacy(scene, "The cells that a scan could show")
+    first_cell, cells = _axis_numbers(first_cell, cells)
+    record = getattr(shot, "record", None)
+    of_volumes = _left_of_volumes(scene, record)
+    beam_um = _beam_of(record)
+    of_scene = scene.grid.k_top + np.flatnonzero(scene.occupied)
+    if not ((of_scene < first_cell) | (of_scene >= first_cell + cells)).any():
+        return 0
+    beyond: dict[int, np.ndarray] = {}
+    for index, flow in _flow_by_cell(scene, beam_um, of_volumes, first_cell, cells, False):
+        beyond[index] = beyond[index] | flow if index in beyond else flow
+    return sum(int(flow.sum()) for flow in beyond.values())
 
 
 def displaced(shift_px: np.ndarray) -> tuple[int, int]:
@@ -1399,7 +1603,9 @@ def _crossing_pair(
     """The drawn artery piece and the drawn vein piece whose axes cross in the plane
     nearest a place, within the reach: the distance of the crossing point (um), the
     two rows, and how far along each axis the point lies, from 0 at its first node to
-    1 at its second. None where no two cross within the reach."""
+    1 at its second. Among the pairs whose points lie as near as the nearest, within
+    ``_ONE_DISTANCE_UM``, it is the one with the smaller artery row, then the smaller
+    vein row. None where no two cross within the reach."""
     near = {}
     for kind, rows in drawn.items():
         relative = (ends_mm[rows, :, :2] - np.array(place)) * _UM_PER_MM
@@ -1423,7 +1629,11 @@ def _crossing_pair(
         divisor = np.where(crosses, turn, 1.0)
         t = (w[..., 0] * d2[..., 1] - w[..., 1] * d2[..., 0]) / divisor
         s = (w[..., 0] * d1[..., 1] - w[..., 1] * d1[..., 0]) / divisor
-        crosses &= (t >= 0.0) & (t <= 1.0) & (s >= 0.0) & (s <= 1.0)
+        # a point on a node lies at 0 or at 1 of a piece, and its quotient may round to
+        # either side of that: it is part of both pieces that end there
+        for along in (t, s):
+            crosses &= (along >= 0.0 - _AT_AN_END) & (along <= 1.0 + _AT_AN_END)
+        t, s = np.clip(t, 0.0, 1.0), np.clip(s, 0.0, 1.0)
         x, y = p0[..., 0] + t * d1[..., 0], p0[..., 1] + t * d1[..., 1]
         distance = np.sqrt(x * x + y * y)
     crosses &= distance <= CROSSING_REACH_UM
@@ -1434,7 +1644,9 @@ def _crossing_pair(
         (float(distance[i, j]), int(artery[i]), int(vein[j]), float(t[i, j]), float(s[i, j]))
         for i, j in pairs.tolist()
     ]
-    return min(found, key=lambda pair: pair[:3])
+    nearest = min(pair[0] for pair in found)
+    as_near = [pair for pair in found if pair[0] - nearest <= _ONE_DISTANCE_UM]
+    return min(as_near, key=lambda pair: pair[1:3])
 
 
 def crossings(
@@ -1449,7 +1661,9 @@ def crossings(
     order of the description.
 
     ``arrays`` are those of a truth file, as they are or as an eye is written as a
-    left eye; only their grid numbers are read. A crossing has ``crossing`` (its
+    left eye; only their grid numbers are read (``origin_mm``, ``step_mm`` and the
+    shape of ``lumen``), and ``ValueError`` names what is no mapping and which of the
+    three is missing, of another type or of other axes. A crossing has ``crossing`` (its
     number in the field), ``x_mm`` and ``y_mm`` (the place as the description lists
     it), ``row`` and ``column`` (the A-scan of the arrays that holds the place) and
     ``artery_on_top`` (the order that the eye planned: the entry of the description).
@@ -1469,15 +1683,20 @@ def crossings(
     end of a piece counting as part of it, the pair is taken whose crossing point lies
     nearest the listed place, within ``CROSSING_REACH_UM`` = 2 um; among pairs at one
     distance, as on a node that two pieces of a vessel share, the one with the smaller
-    artery row, then the smaller vein row. ``artery_piece`` and ``vein_piece`` are
-    their rows, ``artery_depth_um`` and ``vein_depth_um`` the depth of each axis at
-    the crossing point, ``artery_calibre_um`` and ``vein_calibre_um`` the two lumen
-    diameters, and ``gap_um`` the distance of the two axes along depth less both
-    radii: below 0 the lumens lie through each other. ``artery_above`` is 1 where the
-    axis of the artery is the shallower and 0 where that of the vein is. It is -1
-    where the two axes have one depth, and where no two pieces cross within the reach:
-    then the rows are -1 and the measured numbers NaN.
+    artery row, then the smaller vein row. A crossing point on a node is computed for
+    each of the pieces that end there, and the results differ in their last digits: an
+    end counts as part of its piece to a billionth of the length of the piece, whichever
+    way a quotient rounds, and pairs whose points lie as near to the listed place as the
+    nearest, within a millionth of a um, are at one distance. ``artery_piece`` and
+    ``vein_piece`` are their rows, ``artery_depth_um`` and ``vein_depth_um`` the depth
+    of each axis at the crossing point, ``artery_calibre_um`` and ``vein_calibre_um``
+    the two lumen diameters, and ``gap_um`` the distance of the two axes along depth
+    less both radii: below 0 the lumens lie through each other. ``artery_above`` is 1
+    where the axis of the artery is the shallower and 0 where that of the vein is. It is
+    -1 where the two axes have one depth, and where no two pieces cross within the
+    reach: then the rows are -1 and the measured numbers NaN.
     """
+    _held(arrays, "truth", ("lumen", "origin_mm", "step_mm"))
     joined = _joined(nodes, segments, (*_SEGMENT_COLUMNS, "role"))
     listed = _listed(meta)
     origin, step = np.asarray(arrays["origin_mm"]), np.asarray(arrays["step_mm"])
@@ -1564,27 +1783,35 @@ def flipped(arrays: Mapping[str, np.ndarray]) -> dict[str, np.ndarray]:
     that an A-scan read ``cover`` at the fine columns C + x of the file as written. The
     volume arrays come back as views, and nothing of them is copied; what is given is
     not changed. Turning twice gives the arrays that were given, but for a last digit
-    of ``origin_mm[2]``.
+    of ``origin_mm[2]``: so the arrays of the file of an eye that is written as a left
+    eye come back as those of the eye, the shifts of a scan among them.
+
+    ``ValueError`` names what is no set of arrays of one of the three files: what is
+    no mapping, arrays of no file or of two, an array that ``VOLUMES`` does not
+    describe for the file, a missing array, an array of another type or of other axes
+    than its entry gives, and a ``shift_px`` of another shape than the A-scans of
+    ``shown`` in every volume.
     """
+    if not isinstance(arrays, Mapping):
+        raise ValueError(
+            "The arrays of a volume file are a mapping from their names to the arrays, "
+            f"as numpy.load reads the file; got a value of the type {type(arrays).__name__}."
+        )
     folders = [
         folder
         for folder, key in (("truth", "lumen"), ("cells", "cover"), ("shown", "shown"))
-        if isinstance(arrays, Mapping) and key in arrays
+        if key in arrays
     ]
     if len(folders) != 1:
         raise ValueError(
             "The arrays are those of no volume file: a truth file has 'lumen', a cells "
             f"file 'cover' and a file of a scan 'shown'; got {sorted(arrays)}."
         )
+    entries = _held(arrays, folders[0])
     made = {}
     for name, array in arrays.items():
-        entry = _entry_of(folders[0], name)
-        if entry is None:
-            raise ValueError(
-                f"VOLUMES[{folders[0]!r}] describes no array {name!r}: its arrays are "
-                f"{list(VOLUMES[folders[0]])}."
-            )
-        along = [axis for axis, of in enumerate(entry["axes"]) if of.endswith("column")]
+        axes = entries[name]["axes"]
+        along = [axis for axis, of in enumerate(axes) if of.endswith("column")]
         made[name] = np.flip(array, axis=along[0]) if along else array
     if "shift_px" in made:
         made["shift_px"] = made["shift_px"] * np.array([-1, 1], dtype=made["shift_px"].dtype)

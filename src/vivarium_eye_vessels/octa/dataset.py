@@ -115,34 +115,38 @@ of it is flipped left to right as it is written. The places of a row are in the 
 of the eye before the flip. ``fixation=False`` and ``mirror=False`` switch each off.
 
 **Work in pieces.** The unit of work is an eye, and no two eyes write a file of one
-name: several processes with disjoint eyes may fill one directory at the same time,
-each with ``finish=False``. The first writes ``run.json``; a later command is taken
-only if its settings have the same digest. A scan is finished when its row exists, and
-the row is written last: a run that was stopped is taken up again by the same command,
-which skips the scans that have their row. A scene is finished when its row exists: a
-scene without one is drawn again and its files are written again, with the same bytes.
-A row holds no time, so two runs of one data set give the same rows and tables to the
-byte. The closing step (:func:`finish_dataset`) reads ``run.json`` and the rows,
-renders nothing, and writes what the scans share; it may be run again at any time, by
-the version of the package that made the scans. Other code that records the same
-version is refused as well, where its ``run.json`` holds other entries of a preset
-than this code records. The step refuses a data set in which an eye lacks scans: a run
-was stopped, or is still at work.
+name: several processes with disjoint eyes may fill one directory at the same time, each
+with ``finish=False``. The first writes ``run.json``; a later command is taken only if
+its settings have the same digest. A scan is finished when its row exists, and the row
+is written last: a run that was stopped is taken up again by the same command, which
+skips the scans that have their row. A scene is finished when its row exists: a scene
+without one is drawn again and its files are written again, with the same bytes. A row
+holds no time, so two runs of one data set give the same rows and tables to the byte.
+The closing step (:func:`finish_dataset`) reads ``run.json``, the rows and the truth
+files, renders nothing, and writes what the scans share; it may be run again at any
+time, by the version of the package that made the scans. It holds the digest of the
+arrays of every truth file against ``truth_sha256`` of the row of its scene, and refuses
+a file that cannot be read or that holds other arrays in one sentence that says how it
+is written again: without the row of its scene the command that made the data set draws
+the scene again. Other code that records the same version is refused as well, where its
+``run.json`` holds other entries of a preset than this code records. The step refuses a
+data set in which an eye lacks scans: a run was stopped, or is still at work.
 
 **The data dictionary.** ``TABLES`` (the columns of the four tables), ``PICTURES``
 (every kind of picture file), ``labels.LABELS``, ``truth.VOLUMES`` (every array of a
-volume file) and :func:`other_files` are the one source of ``DATA_DICTIONARY.md``,
-``labels.json`` and ``volumes.json``. :func:`check_dictionary` refuses a data set in
-which a table has a column, a label file or a volume file an array, a type or a shape,
-or a directory a file that the dictionary does not describe, or the reverse, and the
-closing step then leaves the data set without a README. Held against the dictionary
-are the files in the folders of a data set that end as its files do, and the files
-that the scans share; anything else under the directory is something else's, and the
-closing step names it in a note. Files of a scan or of a scene without a row are
-refused: a run that was stopped leaves them, and the command that began the data set
-writes them again. The dictionary of a run of networks of before the exchange format
-describes neither the files of the truth nor the tables of the scenes and of the
-crossings.
+volume file), ``NETWORK_TABLES`` (every column of the two tables of the network of a
+scene and the keys of its description, which are those of the exchange format) and
+:func:`other_files` are the one source of ``DATA_DICTIONARY.md``, ``labels.json`` and
+``volumes.json``. :func:`check_dictionary` refuses a data set in which a table, one of a
+network among them, has a column, a label file or a volume file an array, a type or a
+shape, or a directory a file that the dictionary does not describe, or the reverse, and
+the closing step then leaves the data set without a README. Held against the dictionary
+are the files in the folders of a data set that end as its files do, and the files that
+the scans share; anything else under the directory is something else's, and the closing
+step names it in a note. Files of a scan or of a scene without a row are refused: a run
+that was stopped leaves them, and the command that began the data set writes them again.
+The dictionary of a run of networks of before the exchange format describes neither the
+files of the truth nor the tables of the scenes and of the crossings.
 
 **The notice of a preset.** Some presets carry a notice of their own
 (``presets.NONCOMMERCIAL``, ``presets.NOTICE``). A data set says what it was made
@@ -188,14 +192,17 @@ written; the command makes a usage error of it. Among it:
   round, and a flow that is solved where the run asks for none, or the other way round.
 
 A directory that cannot take the data set is an
-:class:`~vivarium_eye_vessels.retina.dataset.UnusableDirectory`. A network whose
-tables or layer file cannot be read or that does not hold the field of its scene, a
-scene whose truth cannot be drawn (a field at the edge of its network, lumens that need
-a depth axis of more cells than a volume may have, a truth that is not of one mind), a
-scan whose labels are refused, a scene or a scan that needs more memory than the
-process may take, and a data set that is not what its documents say, are a
-:class:`~vivarium_eye_vessels.retina.dataset.DatasetError`: the run ends there, by
-the name of the scene or of the scan, and what it wrote before stays.
+:class:`~vivarium_eye_vessels.retina.dataset.UnusableDirectory`. A network whose tables
+or layer file cannot be read or that does not hold the field of its scene, a scene whose
+truth cannot be drawn (a field at the edge of its network, lumens that need a depth axis
+of more cells than a volume may have, a truth that is not of one mind), a scan whose
+labels are refused, a scene or a scan that needs more memory than the process may take,
+a file of a scene or of a scan that cannot be written, as on a disk that is full, and a
+data set that is not what its documents say, are a
+:class:`~vivarium_eye_vessels.retina.dataset.DatasetError`: the run ends there, by the
+name of the scene or of the scan, and what it wrote before stays. Where a write failed,
+a part of that file may stay as well: its scene or its scan has no row, and the same
+command writes it again.
 
 The command reads no real picture and writes none. Lengths are mm in the tables and
 um where a name says so; places are in the frame of the growth engine (the fovea at
@@ -219,6 +226,7 @@ import tempfile
 import textwrap
 import time
 import zipfile
+import zlib
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -794,6 +802,18 @@ TABLES: dict[str, tuple[str, tuple[Column, ...]]] = {
                 "its file under shown/. -1 in a data set of networks of before the "
                 "exchange format, which has no such file.",
             ),
+            Column(
+                "voxels_shown_outside_axis",
+                _WHOLE,
+                "voxels",
+                "Voxels in which the scan could have shown flow by the same rule, in "
+                "depth cells of the instrument that the volumes of its scene do not "
+                "hold: its file under shown/ leaves them out. The depth axis of a scene "
+                "holds every lumen over its field; the beam of an A-scan at the border, "
+                "and an A-scan that was displaced, also read a vessel beside the field, "
+                "which can lie above or below that axis. 0 in nearly every scan; -1 in a "
+                "data set of networks of before the exchange format.",
+            ),
             Column("network_nodes", _WHOLE, "count", "Nodes of the network of the scene."),
             Column(
                 "network_segments",
@@ -1177,6 +1197,16 @@ TABLES: dict[str, tuple[str, tuple[Column, ...]]] = {
                 f"{_COUNT_OF_CROSSINGS} for which no two pieces were found.",
             ),
             Column(
+                "crossings_at_one_depth",
+                _WHOLE,
+                "count",
+                f"{_COUNT_OF_CROSSINGS} with two pieces whose axes have one depth where "
+                "they cross, so that neither vessel is on top (`artery_above` -1 with "
+                "pieces). A row has the artery above, the vein above, no two pieces, or "
+                "two at one depth: the four counts add up to `crossings`, that of the "
+                "vein by subtraction.",
+            ),
+            Column(
                 "truth_sha256",
                 _TEXT,
                 "",
@@ -1301,6 +1331,189 @@ _SHARED = (
 # scene does: the rows of its crossings.
 _ROW_NETWORK = "network"
 _ROW_CROSSINGS = "crossing_rows"
+
+# The files of the network of a scene whose entries a data dictionary describes one by
+# one, by the patterns of their places: the table of the nodes and that of the
+# segments, each with what a row of it is and with its columns in their order, and the
+# description, with what it is and with its keys in theirs. They are the exchange
+# format of the package (retina.interchange), in the words of a data dictionary; the
+# columns and the keys are those of the format and no others, which a test holds.
+_DICT, _LIST = "entries by their names", "list"
+_NODES_FILE, _SEGMENTS_FILE, _, _DESCRIPTION_FILE = (
+    f"{_NETWORKS}/<prefix>{ending}" for ending in _NETWORK_FILES
+)
+_NODE_TABLE = (
+    "the node table of the eye, which is the table of its drawn arteries and veins and "
+    "is not in this data set"
+)
+NETWORK_TABLES: dict[str, tuple[str, tuple[Column, ...]]] = {
+    _NODES_FILE: (
+        "One row per node of the network of a scene: a point at which pieces of vessel "
+        "end. The number of a row, from 0, is the id of its node; the file has no column "
+        "for it.",
+        (
+            Column(
+                "x",
+                _NUMBER,
+                "mm",
+                "x of the node in the frame of the eye: the fovea is the origin and the "
+                "optic disc lies at positive x.",
+            ),
+            Column("y", _NUMBER, "mm", "y of the node; positive y is superior."),
+            Column(
+                "depth",
+                _NUMBER,
+                "mm",
+                "Depth of the centre of the lumen below the inner limiting membrane of "
+                "the layer model at the same place; negative where a wide vessel in a "
+                "thin retina rises above it.",
+            ),
+            Column(
+                "pressure",
+                _NUMBER,
+                "mmHg",
+                "Blood pressure at the node; NaN where the flow is not solved.",
+            ),
+            Column(
+                "tree_node",
+                _WHOLE,
+                "",
+                f"The row of {_NODE_TABLE}, that this node is; -1 for any other node.",
+            ),
+        ),
+    ),
+    _SEGMENTS_FILE: (
+        "One row per straight piece of vessel of the network of a scene: the lumen "
+        "within `radius` of the straight line between its two nodes. The number of a "
+        "row, from 0, is what `piece` and `centreline` of a truth file name.",
+        (
+            Column("a", _WHOLE, "row of the nodes", "The node at which the piece begins."),
+            Column("b", _WHOLE, "row of the nodes", "The node at which the piece ends."),
+            Column("radius", _NUMBER, "mm", "Radius of the lumen."),
+            Column(
+                "kind",
+                _WHOLE,
+                "code",
+                "; ".join(f"{kind} {name}" for kind, name in interchange.KIND_NAMES.items())
+                + ". It follows from the role, never from the lumen.",
+            ),
+            Column(
+                "bed",
+                _WHOLE,
+                "code",
+                "The capillary bed in whose plane the vessel lies: "
+                f"{interchange.NFL_BED} of the nerve fibre layer, {interchange.SUPERFICIAL} "
+                f"superficial, {interchange.INTERMEDIATE} intermediate, {interchange.DEEP} "
+                f"deep; {interchange.CONNECTING} for a vessel that runs between beds or "
+                "between a bed and the drawn vessels. Every drawn artery and vein has "
+                f"bed {interchange.SUPERFICIAL}.",
+            ),
+            Column(
+                "role",
+                _WHOLE,
+                "code",
+                "What the vessel is: its number, from 0, in the list `roles` of the "
+                "description of the network.",
+            ),
+            Column(
+                "flow",
+                _NUMBER,
+                "mm^3/s",
+                "Flow of blood, positive from `a` to `b`; NaN where it is not solved.",
+            ),
+            Column(
+                "speed",
+                _NUMBER,
+                "mm/s",
+                "Mean speed of the blood over the lumen, abs(flow) / (pi radius^2); NaN "
+                "where the flow is not solved.",
+            ),
+            Column(
+                "strand",
+                _WHOLE,
+                "",
+                "For a piece of a capillary bed and of the vessels that tie the beds to "
+                "the drawn ones: the vessel between two junctions that the piece belongs "
+                "to, by a number that is the same in every field of the eye and not "
+                "negative. -1 for a piece of a drawn artery or vein, which has no strand "
+                "and names its vessel in `tree_segment`.",
+            ),
+            Column(
+                "pathway",
+                _WHOLE,
+                "",
+                f"For a piece of the roles {interchange.PATHWAY_ROLES[0]} to "
+                f"{interchange.PATHWAY_ROLES[-1]}, the pathway between the drawn vessels "
+                "and the beds that the vessel belongs to, by a number that is not "
+                "negative; -1 for every other piece.",
+            ),
+            Column(
+                "tree_segment",
+                _WHOLE,
+                "",
+                f"For a piece of a drawn artery or vein: the row of {_NODE_TABLE}, on whose "
+                "segment the piece lies. The pieces with one number are one stretch of a "
+                "drawn vessel, between two nodes of that table. -1 for every other piece.",
+            ),
+        ),
+    ),
+    _DESCRIPTION_FILE: (
+        "The description of the network of a scene: a JSON file with what the maker of "
+        "the network says of it, under these keys and, where a maker adds some, others.",
+        (
+            Column("format_version", _WHOLE, "", "the version of the exchange format"),
+            Column("seed", _WHOLE, "", "the seed of the eye"),
+            Column(
+                "field",
+                _DICT,
+                "mm",
+                "the square that the files hold, by its `centre` (x, y), its `side` and "
+                "the `margin` about it: a piece is in the files when its middle lies in "
+                "field and margin",
+            ),
+            Column(
+                "anat",
+                _DICT,
+                "mm",
+                "the landmarks of the eye, `fovea`, `disc` and `disc_radius` among them",
+            ),
+            Column("traits", _DICT, "", "the traits of its layers and of its capillaries"),
+            Column(
+                "roles", _LIST, "", "the names of the roles, in the order of their numbers"
+            ),
+            Column(
+                "avascular_zone",
+                _DICT,
+                "mm",
+                "the zone without capillaries about the fovea: `outline_mm`, a closed "
+                "polygon or null, and its outline by direction",
+            ),
+            Column(
+                "pathways",
+                _LIST,
+                "",
+                "the pathways between the drawn vessels and the beds",
+            ),
+            Column("collecting_venules", _LIST, "mm", "the places of the collecting venules"),
+            Column(
+                "crossings",
+                _LIST,
+                "mm",
+                "the places where a drawn artery crosses a drawn vein in the plane (`x`, "
+                "`y`), each with the order that the eye planned (`artery_on_top`)",
+            ),
+            Column("removed", _DICT, "", "what the maker took out"),
+            Column(
+                "flow",
+                _DICT,
+                "",
+                "the flow of the blood and how it was solved (`solved`: whether it was)",
+            ),
+            Column("parameters", _DICT, "", "the parameters with which the network was made"),
+            Column("provenance", _DICT, "", "how to make it again"),
+        ),
+    ),
+}
 
 # Every kind of picture file by the pattern of its place, with the depth of a pixel
 # and the meaning of its values. <slab> stands for the name of a slab, <id> for the
@@ -1559,20 +1772,38 @@ def _parquet(columns: Sequence[Column], rows: Sequence[Mapping[str, Any]]) -> by
     return buffer.getvalue()
 
 
+class _NotWritten(OSError):
+    """A file of a data set that could not be written, with its name: the disk is
+    full, the directory takes no files, or a file may not be so large."""
+
+
+def _not_written(path: Path | str, error: OSError) -> _NotWritten:
+    """The failure of a write as one that names its file."""
+    return _NotWritten(error.errno, error.strerror or str(error), str(path))
+
+
 def _write(path: Path, data: bytes) -> None:
-    """Write a file of a scan; its directory is made."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(data)
+    """Write a file of a scan or of a scene; its directory is made. A write that fails
+    is a :class:`_NotWritten`, which names the file."""
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    except OSError as error:
+        raise _not_written(path, error) from error
 
 
 def _write_whole(path: Path, data: bytes, own: bool = False) -> None:
     """Write a file so that it is there whole or not at all: under another name beside
     it, which is then given its name. With ``own`` that other name is this process's
-    alone, for a file that several processes may write at the same time."""
-    path.parent.mkdir(parents=True, exist_ok=True)
+    alone, for a file that several processes may write at the same time. A write that
+    fails is a :class:`_NotWritten`, which names the file."""
     part = path.with_name(f"{path.name}.{os.getpid()}.part" if own else f"{path.name}.part")
-    part.write_bytes(data)
-    os.replace(part, path)
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        part.write_bytes(data)
+        os.replace(part, path)
+    except OSError as error:
+        raise _not_written(path, error) from error
 
 
 def _put(path: Path, data: bytes) -> bool:
@@ -3261,13 +3492,14 @@ def _row(
     scan: int,
     scan_seed: int,
     left: bool,
-    in_depth: tuple[int, int, int],
+    in_depth: tuple[int, int, int, int],
 ) -> dict[str, Any]:
     """The row of one scan: the columns of ``scans.parquet`` for the slabs of its
     preset, under their names and in their order, and under ``network`` what the
     description of its network says of the eye. ``in_depth`` are the A-scans that read
-    another place, those of them that read beside the field, and the voxels in which
-    the scan could have shown flow."""
+    another place, those of them that read beside the field, the voxels in which the
+    scan could have shown flow, and those of them in depth cells that the volumes of
+    the scene do not hold."""
     record, scene = shot.record, made.scene
     counts = record["counts"]
     number = _number_of(device)
@@ -3304,6 +3536,7 @@ def _row(
         "a_scans_displaced": int(in_depth[0]),
         "a_scans_beside_field": int(in_depth[1]),
         "voxels_shown": int(in_depth[2]),
+        "voxels_shown_outside_axis": int(in_depth[3]),
         "network_nodes": len(made.network.nodes),
         "network_segments": len(made.network.segments),
         **{column.name: int(scene.counts[column.name]) for column in _COUNTS_OF_SCENE},
@@ -3428,9 +3661,13 @@ def _write_scene(
                 "The network has no layer grid of the exchange format, without which "
                 "it is not saved and no layer of a voxel is read."
             )
-        interchange.save(
-            out / _NETWORKS / prefix, net.nodes, net.segments, net.meta, net.layer_grid
-        )
+        try:
+            interchange.save(
+                out / _NETWORKS / prefix, net.nodes, net.segments, net.meta, net.layer_grid
+            )
+        except OSError as error:
+            # the format does not say which of its four files it could not write
+            raise _not_written(out / _NETWORKS / f"{prefix}{_NETWORK_FILES[0]}", error)
         arrays = truth.volume(
             net.nodes, net.segments, net.meta, net.layer_grid, *of_field, grid.a_scans
         )
@@ -3494,12 +3731,13 @@ def _write_scan(
         labelled = time.perf_counter()
         if axis is None:
             shifts = np.stack([volume["shift_px"] for volume in shot.record["volumes"]])
-            voxels_shown = -1
+            voxels_shown = outside_axis = -1
         else:
             could = truth.shown(made.scene, shot, *axis)
             shifts = could["shift_px"]
             voxels_shown = int(could["shown"].sum(dtype=np.int64))
-        in_depth = (*truth.displaced(shifts), voxels_shown)
+            outside_axis = truth.shown_beyond(made.scene, shot, *axis)
+        in_depth = (*truth.displaced(shifts), voxels_shown, outside_axis)
     except ValueError as error:
         raise DatasetError(
             f"Eye {eye}, field {field.name!r}, preset {device.name!r}, scan {scan}: {error}"
@@ -3554,6 +3792,30 @@ def _out_of_memory(eye: int, field: _Field, device: Preset) -> DatasetError:
     )
 
 
+def _file_not_written(
+    out: Path, eye: int, field: _Field, device: Preset, error: _NotWritten
+) -> DatasetError:
+    """What is said of a file of a scene or of a scan that could not be written, by
+    the name of the file under the directory of the data set."""
+    place = Path(str(error.filename))
+    with contextlib.suppress(ValueError):
+        place = place.relative_to(out)
+    if place.parent.name == _NETWORKS:
+        prefix = place.name.removesuffix(_NETWORK_FILES[0])
+        said = (
+            f"the four files of its network, {place.parent.as_posix()}/{prefix}..., "
+            "could not all be written"
+        )
+    else:
+        said = f"the file {place.as_posix()} could not be written"
+    return DatasetError(
+        f"Eye {eye}, field {field.name!r}, preset {device.name!r}: {said} "
+        f"({error.strerror}). What was written before stays, and a part of a file may "
+        "be there: once the directory takes files again, the same command writes the "
+        "scene or the scan that has no row again and goes on from there."
+    )
+
+
 def _fill(job: _Job) -> int:
     """Write the scans of a run that have no row yet, eye by eye and scene by scene,
     and return how many were written. In a run that writes the truth in depth the
@@ -3561,7 +3823,8 @@ def _fill(job: _Job) -> int:
     yet: its network, its truth, the cells of the instrument and its row. A scene that
     has its row and whose scans all have theirs is not built, and an eye whose scenes
     are all done is not grown. A scene or a scan that runs out of memory is a
-    :class:`DatasetError` that names the preset and its pattern."""
+    :class:`DatasetError` that names the preset and its pattern, and a file of a scene
+    or of a scan that cannot be written one that names the file."""
     run, out, settings = job.run, job.out, job.run.settings
     written = 0
     mirrored = bool(settings["mirror"])
@@ -3583,6 +3846,8 @@ def _fill(job: _Job) -> int:
                 _write_scan(out, run, made, eye, field, device, scan, left, axis)
         except MemoryError:
             raise _out_of_memory(eye, field, device) from None
+        except _NotWritten as error:
+            raise _file_not_written(out, eye, field, device, error) from None
         written += len(missing)
         click.echo(
             f"{prefix}: {_counted(len(missing), 'scan')} of {device.name} "
@@ -3662,18 +3927,17 @@ def write_dataset(
     settings, as the randomiser draws them, the acquisition does not take, by the name
     of the scan (``acquire.check_scan`` is asked of every scan that is still to be
     made). And so is a run whose ``networks`` do not hold what its scenes need, as far
-    as their descriptions say: no network of an eye in a field, one that disagrees
-    with ``flow``, or one of the exchange format where ``legacy_networks`` is set, or
-    the other way round. And so is a preset whose A-scans lie more than 20 um apart,
-    on which no truth in depth is drawn, unless ``legacy_networks`` is set. A network
-    whose tables cannot be read or that does not hold its
-    field, an eye that is not finished, a scene whose truth cannot be drawn (a field at
-    the edge of its network, lumens beyond the depth axis that a volume may have), a
-    scan whose labels are refused, a scene or a
-    scan that runs out of memory and a data set that does not fit its data dictionary
-    are a ``DatasetError``; what was written before stays, and the same call goes on
-    from there. The same arguments give the same files, but for the seconds under
-    ``times/``.
+    as their descriptions say: no network of an eye in a field, one that disagrees with
+    ``flow``, or one of the exchange format where ``legacy_networks`` is set, or the
+    other way round. And so is a preset whose A-scans lie more than 20 um apart, on
+    which no truth in depth is drawn, unless ``legacy_networks`` is set. A network whose
+    tables cannot be read or that does not hold its field, an eye that is not finished,
+    a scene whose truth cannot be drawn (a field at the edge of its network, lumens
+    beyond the depth axis that a volume may have), a scan whose labels are refused, a
+    scene or a scan that runs out of memory, a file of a scene or of a scan that cannot
+    be written and a data set that does not fit its data dictionary are a
+    ``DatasetError``; what was written before stays, and the same call goes on from
+    there. The same arguments give the same files, but for the seconds under ``times/``.
     """
     closing = _switch(finish, "finish")
     job = _prepared(
@@ -4737,6 +5001,45 @@ def _of_the_volumes(closed: _Closed) -> list[str]:
     return lines
 
 
+def _of_the_networks(closed: _Closed) -> list[str]:
+    """The section of a data dictionary on the files of the network of a scene, from
+    ``NETWORK_TABLES``: a table of the columns of the nodes and of the segments, and
+    the keys of the description in one paragraph. A data set without the truth in
+    depth holds no network and has no such section."""
+    if not closed.settings["truth"]["written"]:
+        return []
+    lines = [
+        "## Networks",
+        "",
+        *_wrapped(
+            f"The four files `{_NETWORKS}/<prefix>...` are the network of a scene in the "
+            "exchange format of the package: the vessels of its field and of a margin "
+            "about it as straight pieces between nodes. They stand in the frame of the "
+            "eye and are never flipped, also for an eye that is written as a left eye. "
+            "Lengths are mm. A number that is not solved is NaN in a table, not empty."
+        ),
+        "",
+    ]
+    for place, (row, columns) in NETWORK_TABLES.items():
+        lines += [f"### `{place}`", ""]
+        if place == _DESCRIPTION_FILE:
+            keys = "; ".join(f"`{column.name}`, {column.meaning}" for column in columns)
+            lines += [*_wrapped(f"{row} {keys}."), ""]
+            continue
+        lines += [
+            *_wrapped(row),
+            "",
+            "| Column | Type | Unit | Meaning |",
+            "|---|---|---|---|",
+        ]
+        lines += [
+            f"| `{column.name}` | {column.kind} | {column.unit} | {_cell(column.meaning)} |"
+            for column in columns
+        ]
+        lines.append("")
+    return lines
+
+
 def _dictionary(closed: _Closed) -> str:
     """The text of ``DATA_DICTIONARY.md`` for a data set."""
     settings = closed.settings
@@ -4824,7 +5127,7 @@ def _dictionary(closed: _Closed) -> str:
         f"{_cell(entry['definition'])} | {_cell(entry['slabs'])} | {entry['fine']} |"
         for name, entry in described.items()
     ]
-    lines += ["", *_of_the_volumes(closed)]
+    lines += ["", *_of_the_volumes(closed), *_of_the_networks(closed)]
     lines += ["## Other files", "", "| File | Content |", "|---|---|"]
     lines += [
         f"| `{place}` | {_cell(holds)} |" for place, holds in _other_files_of(closed).items()
@@ -5703,7 +6006,9 @@ def _of_the_faults(closed: _Closed) -> list[str]:
 
 
 def _of_the_crossings(closed: _Closed) -> str:
-    """What a README says of the table of the crossings, in counts of its rows."""
+    """What a README says of the table of the crossings, in counts of its rows. Where
+    two axes have one depth at a crossing, it says in how many: the artery is then on
+    top in fewer crossings than are neither without pieces nor under a vein."""
     listed = _summed(closed.scenes, "crossings")
     if not listed:
         return (
@@ -5717,13 +6022,20 @@ def _of_the_crossings(closed: _Closed) -> str:
     other = _summed(closed.scenes, "crossings_order_not_as_planned")
     overlap = _summed(closed.scenes, "crossings_lumens_overlap")
     without = _summed(closed.scenes, "crossings_without_pieces")
+    level = _summed(closed.scenes, "crossings_at_one_depth")
+    at_one_depth = ""
+    if level:
+        at_one_depth = (
+            f" In {level:,} of the crossings with pieces the two axes have one depth and "
+            "neither vessel is on top (`artery_above` -1); where it is 0, the vein is."
+        )
     return (
         f"`{_CROSSINGS}` lists the {_counted(listed, 'place')} where a drawn artery "
         "crosses a drawn vein in a field; no crossing of a capillary is listed. "
         "`artery_above` says which of the two is on top in the volume: the artery in "
         f"{above:,}. `artery_on_top` is the order that the eye planned; the two differ "
         f"in {_counted(other, 'crossing')}, the lumens lie through each other in "
-        f"{overlap:,}, and for {without:,} no two pieces were found."
+        f"{overlap:,}, and for {without:,} no two pieces were found.{at_one_depth}"
     )
 
 
@@ -5771,7 +6083,9 @@ def _of_what_was_shown(closed: _Closed) -> str:
         )
     not_in_a_file = (
         "the truth as such a scan read it is in no file, and `truth.volume` of the "
-        "package draws it from the shifts."
+        "package draws it from the shifts; for an eye that is written as a left eye the "
+        "arrays of the file are turned back with `truth.flipped` before the truth is "
+        "drawn from their shifts, and what is drawn is turned with it to lie under them."
     )
     if still < len(rows):
         beside = _summed(rows, "a_scans_beside_field")
@@ -5796,15 +6110,25 @@ def _of_what_was_shown(closed: _Closed) -> str:
 def _lines_on_the_truth(closed: _Closed) -> list[str]:
     """The lines of code of a README that read the truth in depth: a truth file with
     its share, its hard label and its lumen volume, the place of a voxel and the voxel
-    of every node, the strand of a voxel, the lumen label of a slab from the cells of
-    a scene whose pictures have one pixel an A-scan, what a scan that did not move
-    could not have shown, and the digest of a truth file. The slab is the first slab
-    of the preset of the scene that the lines pick."""
+    of every node, the strand of a voxel, the first scan of the table that did not
+    move among the scenes whose pictures have one pixel an A-scan, the lumen label of
+    a slab from the cells of its scene, what that scan could not have shown, and the
+    digest of a truth file. The slab is the first slab of the preset of the scan that
+    the lines pick, or of the first preset where the data set has no such scan."""
+    one_pixel = {
+        scene["scene"]
+        for scene in closed.scenes
+        if int(scene["pixels"]) == int(scene["a_scans"])
+    }
     picked = next(
-        (scene for scene in closed.scenes if int(scene["pixels"]) == int(scene["a_scans"])),
-        closed.scenes[0],
+        (
+            row["preset"]
+            for row in closed.rows
+            if row["scene"] in one_pixel and int(row["a_scans_displaced"]) == 0
+        ),
+        closed.scenes[0]["preset"],
     )
-    slab = closed.settings["presets"][picked["preset"]]["slabs"][0]
+    slab = closed.settings["presets"][picked]["slabs"][0]
     kinds = ", ".join(f"{kind} {name}" for kind, name in interchange.KIND_NAMES.items())
     fine, full = FINE_PER_A_SCAN, raster.COVER_FULL
     k, i, j = _A_VOXEL
@@ -5840,8 +6164,12 @@ def _lines_on_the_truth(closed: _Closed) -> list[str]:
         'piece = truth["piece"]',
         'strand = np.where(piece >= 0, segments["strand"].to_numpy()[piece], -1)',
         "",
-        'one_pixel_an_a_scan = scenes[scenes["pixels"] == scenes["a_scans"]]',
-        'scene = one_pixel_an_a_scan.iloc[0]["scene"]',
+        f'scans = pd.read_parquet("{_SCANS}")',
+        'one_pixel_an_a_scan = scenes[scenes["pixels"] == scenes["a_scans"]]["scene"]',
+        'of_those = scans[scans["scene"].isin(one_pixel_an_a_scan)]',
+        'still = of_those[of_those["a_scans_displaced"] == 0]',
+        "scan = still.iloc[0]  # the first scan that did not move",
+        'scene = scan["scene"]',
         f'truth = np.load(f"{_TRUTHS}/{{scene}}.npz")',
         'vessel = truth["vessel"] > 0',
         f'cells = np.load(f"{_CELLS}/{{scene}}.npz")',
@@ -5857,9 +6185,6 @@ def _lines_on_the_truth(closed: _Closed) -> list[str]:
         f"cover_a_scans = cover.reshape(cover.shape[0], a, {fine}, a, {fine})"
         ".sum(axis=(2, 4), dtype=np.uint16)",
         "",
-        f'scans = pd.read_parquet("{_SCANS}")',
-        'still = scans[(scans["scene"] == scene) & (scans["a_scans_displaced"] == 0)]',
-        "scan = still.iloc[0]  # a scan that did not move",
         f'shown = np.load(f"{_SHOWN}/{{scan[\'id\']}}.npz")["shown"] > 0',
         "not_shown = vessel & ~shown  # vessel that this scan could not have shown",
         "",
@@ -5920,12 +6245,16 @@ def _of_the_truth(closed: _Closed) -> list[str]:
         *_wrapped(
             "`voxels` has the voxel of every node that lies in the volume and of no "
             "other: a network holds field and margin, and an index outside a volume "
-            "would read the other side of an array without an error. `label` is right "
+            "would read the other side of an array without an error. `strand` names, "
+            "for a voxel, the vessel between two junctions that its piece belongs to; a "
+            "piece of a drawn artery or vein has no strand (-1) and names its stretch of "
+            "the drawn vessel in the column `tree_segment` of the segments, and "
+            f"`{_DICTIONARY}` describes every column of the two tables of a network. "
+            "`label` is right "
             "for a scene whose pictures have one pixel an A-scan and `not_shown` for a "
-            f"scan that did not move: the lines pick the first such scene of `{_SCENES}` "
-            "and a scan of it that did not move, and stop with an `IndexError` where "
-            "the data set has no such scene, or where that scene has no such scan, "
-            "though another scene may have one. `same` is true "
+            f"scan that did not move: among the scans of such scenes the lines pick the "
+            f"first of `{_SCANS}` that did not move, whichever scene it is of, and stop "
+            "with an `IndexError` only where the data set has no such scan. `same` is true "
             "where the truth file is the one that the row of its scene describes; the "
             "digest is of the arrays and not of the packed file, so it does not depend "
             "on what packed the file. A network that takes (channel, depth, height, "
@@ -6266,8 +6595,9 @@ def _readme(closed: _Closed) -> str:
 def _described(closed: _Closed) -> dict[str, tuple[str, Any]]:
     """Every file that the data dictionary describes for the scans and the scenes of
     a data set, by its place under the directory, with what is held against it: of a
-    table its columns, of a picture the pixels of its sides, of a label file and of a
-    volume file the type and the shape of every array, of any other file nothing."""
+    table its columns, the two tables of a network among them, of a picture the pixels
+    of its sides, of a label file and of a volume file the type and the shape of every
+    array, of any other file nothing."""
     settings = closed.settings
     files: dict[str, tuple[str, Any]] = {
         _SCANS: (_TABLE, _scan_columns(closed.slabs)),
@@ -6283,9 +6613,12 @@ def _described(closed: _Closed) -> dict[str, tuple[str, Any]]:
         }
         axis_of[prefix] = numbers
         slabs = list(of_device["fields"]["slabs"])
-        files.update(
-            {f"{_NETWORKS}/{prefix}{ending}": (_FILE, None) for ending in _NETWORK_FILES}
-        )
+        for ending in _NETWORK_FILES:
+            of_table = NETWORK_TABLES.get(f"{_NETWORKS}/<prefix>{ending}")
+            is_table = of_table is not None and ending.endswith(".parquet")
+            files[f"{_NETWORKS}/{prefix}{ending}"] = (
+                (_TABLE, list(of_table[1])) if is_table else (_FILE, None)
+            )
         for folder in (_TRUTHS, _CELLS):
             files[f"{folder}/{prefix}.npz"] = (
                 _ARRAYS,
@@ -6383,6 +6716,49 @@ def _arrays_of(path: Path) -> dict[str, tuple[str, tuple[int, ...]]]:
                     shape, _, dtype = np.lib.format.read_array_header_2_0(file)
             found[member.removesuffix(".npy")] = (dtype.name, tuple(shape))
     return found
+
+
+def _written_again(place: str) -> str:
+    """How a volume file of a data set that is damaged is written again, as a part of
+    a sentence: by which row to remove. Nothing for any other file."""
+    folder, _, name = place.partition("/")
+    if folder in (_TRUTHS, _CELLS):
+        row = f"the row of its scene, {_SCENE_ROWS}/{name.removesuffix('.npz')}.json"
+    elif folder == _SHOWN:
+        row = f"the row of its scan, {_ROWS}/{name.removesuffix('.npz')}.json"
+    else:
+        return ""
+    return (
+        f": remove {row}, and run the command that made the data set again, which then "
+        "writes the file again"
+    )
+
+
+def _check_truths(out: Path, closed: _Closed) -> None:
+    """Hold every truth file of a data set against the row of its scene: the SHA-256 of
+    its arrays (``truth.digest``) is ``truth_sha256`` of the row. A file that cannot
+    be read, and one that holds other arrays than its row describes, is a
+    :class:`DatasetError` that names the file and says how it is written again. A file
+    that is not there is left to the check of the data dictionary. Every array of every
+    truth file is read for this, one at a time."""
+    for scene in closed.scenes:
+        place = f"{_TRUTHS}/{scene['scene']}.npz"
+        if not (out / place).is_file():
+            continue
+        try:
+            with np.load(out / place, allow_pickle=False) as arrays:
+                found = truth.digest(arrays)
+        except (OSError, ValueError, EOFError, zipfile.BadZipFile, zlib.error) as error:
+            raise DatasetError(
+                f"{place} of the data set in {out} cannot be read ({error}), so it is not "
+                f"the truth that the row of its scene describes{_written_again(place)}."
+            ) from None
+        if found != scene["truth_sha256"]:
+            raise DatasetError(
+                f"{place} of the data set in {out} holds other arrays than the row of its "
+                "scene describes (their SHA-256 is not its `truth_sha256`): the file was "
+                f"changed or damaged after it was written{_written_again(place)}."
+            )
 
 
 def _of_a_data_set(place: str) -> bool:
@@ -6497,7 +6873,7 @@ def _check(out: Path, closed: _Closed, awaited: Sequence[str] = ()) -> list[str]
                         f"{held[1]}"
                     )
         except (OSError, ValueError, zipfile.BadZipFile, pa.ArrowInvalid) as error:
-            problems.append(f"{place} cannot be read ({error})")
+            problems.append(f"{place} cannot be read ({error}){_written_again(place)}")
     if _LABELS_FILE in there:
         named = _read_json(out / _LABELS_FILE)
         of_file = list(named.get("labels", {})) if isinstance(named, dict) else []
@@ -6520,22 +6896,22 @@ def _check(out: Path, closed: _Closed, awaited: Sequence[str] = ()) -> list[str]
 def check_dictionary(out: Path) -> None:
     """Refuse a data set whose files and data dictionary do not describe each other.
 
-    ``out`` is the directory of a data set that the closing step has written. Its
-    scans are those of the rows under ``scans/``. Every scan has to have its files:
-    the pictures of the slabs of its preset, its label file with one array for every
-    label of ``labels.LABELS`` that exists for those slabs and for the policies of
-    the run, each of the type and the size that the dictionary gives, and what else
-    :func:`other_files` and ``PICTURES`` name. In a data set with the truth in depth
-    its scenes are those of the rows under ``scenes/``, and every scene has to have
-    the four files of its network, its truth file and its cells file, and every scan
-    its file of what it could show: each with the arrays of ``truth.VOLUMES``, in the
-    types and in the shapes that follow from the depth cells and the A-scans of the
-    row of the scene. The tables have to have the columns
-    of ``TABLES`` in their order, as every row has, and the data set has to have its
-    shared files, the harness folders that its scans fill among them, and no file of
-    a data set besides. A :class:`~vivarium_eye_vessels.retina.dataset.DatasetError`
-    names what does not fit, and a directory that holds no data set; what names no
-    directory is a ``ValueError``.
+    ``out`` is the directory of a data set that the closing step has written. Its scans
+    are those of the rows under ``scans/``. Every scan has to have its files: the
+    pictures of the slabs of its preset, its label file with one array for every label
+    of ``labels.LABELS`` that exists for those slabs and for the policies of the run,
+    each of the type and the size that the dictionary gives, and what else
+    :func:`other_files` and ``PICTURES`` name. In a data set with the truth in depth its
+    scenes are those of the rows under ``scenes/``, and every scene has to have the four
+    files of its network, its truth file and its cells file, and every scan its file of
+    what it could show: each with the arrays of ``truth.VOLUMES``, in the types and in
+    the shapes that follow from the depth cells and the A-scans of the row of the scene.
+    The tables have to have the columns of ``TABLES`` in their order, as every row has,
+    and the two tables of every network those of ``NETWORK_TABLES``, and the data set
+    has to have its shared files, the harness folders that its scans fill among them,
+    and no file of a data set besides. A
+    :class:`~vivarium_eye_vessels.retina.dataset.DatasetError` names what does not fit,
+    and a directory that holds no data set; what names no directory is a ``ValueError``.
 
     Held against the dictionary are the files in the folders of a data set that end
     as its files do, and the files that the scans share. Anything else under the
@@ -6549,29 +6925,30 @@ def finish_dataset(out: Path) -> None:
     """The closing step of a data set: write what its scans share.
 
     ``out`` is the directory of a data set whose scans are written
-    (:func:`write_dataset`). The step reads ``run.json`` and the rows of the scans and
-    of the scenes, reads no network and renders nothing. It writes ``scans.parquet``
-    and ``eyes.parquet``, for a data set with the truth in depth ``scenes.parquet``,
-    ``crossings.parquet`` and ``volumes.json``, then ``labels.json``, the harness
-    folders with whole eyes on either
-    side of the cut of the harness, ``dataset.json`` and ``DATA_DICTIONARY.md``, holds
-    the data set against its data dictionary (:func:`check_dictionary`) and writes
-    ``README.md`` last. It may be run again at any time, also after a data set got
-    more eyes: a file that holds what the step would write is not written a second
-    time, and a harness folder gives up the pictures and labels of the scans that its
-    split then leaves out.
+    (:func:`write_dataset`). The step reads ``run.json``, the rows of the scans and of
+    the scenes and the arrays of the truth files, reads no network and renders nothing.
+    It writes ``scans.parquet`` and ``eyes.parquet``, for a data set with the truth in
+    depth ``scenes.parquet``, ``crossings.parquet`` and ``volumes.json``, then
+    ``labels.json``, the harness folders with whole eyes on either side of the cut of
+    the harness, ``dataset.json`` and ``DATA_DICTIONARY.md``, holds the digest of every
+    truth file against the row of its scene and the data set against its data dictionary
+    (:func:`check_dictionary`), and writes ``README.md`` last. It may be run again at
+    any time, also after a data set got more eyes: a file that holds what the step would
+    write is not written a second time, and a harness folder gives up the pictures and
+    labels of the scans that its split then leaves out.
 
     A :class:`~vivarium_eye_vessels.retina.dataset.DatasetError` is raised for a
     directory that holds no data set, for a data set of another format version or of
-    another version of the package, for one whose ``run.json`` does not hold of a
-    preset what this code records of one (other code began it, under the same
-    version), for rows of another run, for an eye that lacks scans (a run was
-    stopped: the command that began the data set takes it up again) and for a data
-    set that does not fit its data dictionary. A data set that is refused is left
-    without a README, and one that other code or another version began is left as it
-    is. A file under the directory that is no file of a data set does not stop the
-    step: it is named in a note on the error stream. What names no directory is a
-    ``ValueError``.
+    another version of the package, for one whose ``run.json`` does not hold of a preset
+    what this code records of one (other code began it, under the same version), for
+    rows of another run, for an eye that lacks scans (a run was stopped: the command
+    that began the data set takes it up again), for a truth file that cannot be read or
+    that holds other arrays than the row of its scene describes, by its ``truth_sha256``
+    (the sentence says how the file is written again), and for a data set that does not
+    fit its data dictionary. A data set that is refused is left without a README, and
+    one that other code or another version began is left as it is. A file under the
+    directory that is no file of a data set does not stop the step: it is named in a
+    note on the error stream. What names no directory is a ``ValueError``.
     """
     directory = _directory(out)
     # a directory that is no data set of this version of the package is left as it is
@@ -6590,6 +6967,7 @@ def finish_dataset(out: Path) -> None:
         _write_harness(directory, closed)
         _put(directory / _DATASET_FILE, _json(_dataset_file(closed)))
         _put(directory / _DICTIONARY, _dictionary(closed).encode("utf-8"))
+        _check_truths(directory, closed)
         not_ours = _check(directory, closed, awaited=(_README,))
     except DatasetError:
         # a data set that is not what its documents say has no README

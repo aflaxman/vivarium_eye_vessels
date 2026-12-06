@@ -169,41 +169,44 @@ that retina. The package has no Vivarium dependency.
   nothing else. A piece of vessel is every point within its lumen radius of the
   straight line between its two nodes, and the lumen of a network is the union of its
   pieces. ``shares(tubes, plane, top_um, step_um, count, use, shifts, band)`` draws
-  that union on the voxels of a plane of A-scans and of depth cells: the lumen of
-  every voxel in whole units of sample lines along the beam (20,480 to a voxel of
-  5 um), the widest piece with lumen in it, the widest piece whose axis passes through
-  it, and the kinds and the beds that are there. ``Tubes`` holds the pieces as arrays
-  in um and ``Plane`` the A-scans with their sample lines (``lines_per_a_scan``);
-  ``check_tubes`` refuses by name what cannot be drawn, and ``lines_inside`` says how
-  many sample lines a lumen along the beam can have inside it (at ``PLACES`` places a
-  side). The module knows no scene, no file and no table, computes with sums,
-  differences, products, quotients and square roots of 64-bit numbers and imports numpy
-  alone.
-- :mod:`~vivarium_eye_vessels.octa.truth` makes the truth in depth of a scene: what
-  the network has in every voxel of a field, one A-scan wide and 5 um deep.
-  ``volume(nodes, segments, meta, layer_grid, centre_mm, field_mm, a_scans)`` gives the
-  arrays of a truth file from the tables of a network, drawn by the rule of the tubes
-  and by nothing else: of a preset it reads the field and the A-scans. They are the
-  lumen of a voxel in whole units (``UNITS`` = 20,480 to a voxel), the hard label
-  ``vessel``, the widest piece with its kind, bed and calibre, the centre line, every
-  kind and bed that is there, and the layer of the voxel among the eleven surfaces of
-  the layer file, on a depth axis of ``CELLS`` = 64 cells from cell ``FIRST_CELL`` = -4
-  that grows in blocks only where a lumen needs it (``depth_axis``), with the place of
-  every voxel in two arrays. ``check`` holds that the arrays are of one mind,
-  ``tubes_of`` is the one place where the numbers of the tables become those of the
-  rule, ``measures`` gives the numbers of the row of a scene, with every kind and
-  every bed drawn by itself, and ``crossings`` measures at every listed crossing of a
-  drawn artery and a drawn vein which of the two is on top in the volume. Beside the
-  truth, and never truth: ``cells`` gives what the depth cells of the instrument hold
-  over the field, level tubes with the radius that a preset draws, with the cells of
-  every slab; ``against_cells`` counts where the two rasters part; ``shown`` says for
-  one scan where an A-scan could have shown flow, which it could not where a blink took
-  its B-scan or the reflectance took the flow to nothing; and ``displaced`` counts the
+  that union on the voxels of a plane of A-scans and of depth cells: the lumen of every
+  voxel in whole units of sample lines along the beam (20,480 to a voxel of 5 um), the
+  widest piece with lumen in it, the widest piece whose axis passes through it, and the
+  kinds and the beds that are there. ``Tubes`` holds the pieces as arrays in um and
+  ``Plane`` the A-scans with their sample lines (``lines_per_a_scan``); ``check_tubes``
+  refuses by name what cannot be drawn, and ``lines_inside`` says how many sample lines
+  a lumen along the beam can have inside it (at ``PLACES`` places a side, for a lumen
+  of at most 400 um and 320 lines across). The module knows no scene, no file and no
+  table, computes with sums, differences, products, quotients and square roots of
+  64-bit numbers and imports numpy alone.
+- :mod:`~vivarium_eye_vessels.octa.truth` makes the truth in depth of a scene: what the
+  network has in every voxel of a field, one A-scan wide and 5 um deep. ``volume(nodes,
+  segments, meta, layer_grid, centre_mm, field_mm, a_scans)`` gives the arrays of a
+  truth file from the tables of a network, drawn by the rule of the tubes and by
+  nothing else: of a preset it reads the field and the A-scans. With the shifts of one
+  volume of a scan, in the frame of the eye, it draws the truth as that volume read it.
+  They are the lumen of a voxel in whole units (``UNITS`` = 20,480 to a voxel), the
+  hard label ``vessel``, the widest piece with its kind, bed and calibre, the centre
+  line, every kind and bed that is there, and the layer of the voxel among the eleven
+  surfaces of the layer file, on a depth axis of ``CELLS`` = 64 cells from cell
+  ``FIRST_CELL`` = -4 that grows in blocks only where a lumen needs it
+  (``depth_axis``), with the place of every voxel in two arrays. ``check`` holds that
+  the arrays are of one mind, ``tubes_of`` is the one place where the numbers of the
+  tables become those of the rule, ``measures`` gives the numbers of the row of a
+  scene, with every kind and every bed drawn by itself, and ``crossings`` measures at
+  every listed crossing of a drawn artery and a drawn vein which of the two is on top
+  in the volume. Beside the truth, and never truth: ``cells`` gives what the depth
+  cells of the instrument hold over the field, level tubes with the radius that a
+  preset draws, with the cells of every slab; ``against_cells`` counts where the two
+  rasters part; ``shown`` says for one scan where an A-scan could have shown flow,
+  which it could not where a blink took its B-scan or the reflectance took the flow to
+  nothing; ``shown_beyond`` counts the voxels that a scan could have shown in depth
+  cells of the scene outside the axis of the truth; and ``displaced`` counts the
   A-scans of a scan that read another place. ``flipped`` gives the arrays of any of
-  these files as an eye is written as a left eye, ``digest`` the SHA-256 of the arrays
-  of a file, and ``VOLUMES`` describes every array of the three files. The command
-  that writes data sets writes all three for every data set of networks of the
-  exchange format.
+  these files as an eye is written as a left eye, and turns those of such a file back,
+  the shifts of its scan among them, ``digest`` the SHA-256 of the arrays of a file,
+  and ``VOLUMES`` describes every array of the three files. The command that writes
+  data sets writes all three for every data set of networks of the exchange format.
 - :mod:`~vivarium_eye_vessels.octa.dataset` writes scans with their labels as a data
   set, with the truth in depth of every scene, and is the command ``octa_dataset``.
   ``write_dataset(out, eyes, presets, fields, ...)`` builds one scene for every eye,
@@ -221,13 +224,14 @@ that retina. The package has no Vivarium dependency.
   depth: what a truth volume is and what it is not, in numbers of the run, and the lines
   of code that read one. Several commands with eyes of their own may fill one directory,
   and a run that was stopped is taken up again: a scan or a scene without its row is
-  made again. ``TABLES``, ``PICTURES``, ``labels.LABELS``, ``truth.VOLUMES`` and
-  ``other_files`` are the one source of the data dictionary, and
-  ``check_dictionary(out)`` refuses a data set that they do not describe.
-  ``KNOWN_MISSES`` lists what the pictures are known not to show as real ones do,
-  ``DATASET_STREAMS`` numbers the streams of random numbers of the command,
-  ``FIXATION_SD_MM`` is the spread of the fixation offset of a scene, and
-  ``FORMAT_VERSION`` the version of the layout of a data set. The package has no
+  made again. It holds every truth file against the digest of its row. ``TABLES``,
+  ``NETWORK_TABLES`` (the columns of the two tables of a network and the keys of its
+  description), ``PICTURES``, ``labels.LABELS``, ``truth.VOLUMES`` and ``other_files``
+  are the one source of the data dictionary, and ``check_dictionary(out)`` refuses a
+  data set that they do not describe. ``KNOWN_MISSES`` lists what the pictures are known
+  not to show as real ones do, ``DATASET_STREAMS`` numbers the streams of random numbers
+  of the command, ``FIXATION_SD_MM`` is the spread of the fixation offset of a scene,
+  and ``FORMAT_VERSION`` the version of the layout of a data set. The package has no
   generator of capillary beds yet: the command reads the networks that it is given and
   refuses a run without them. Every scan of a data set is rendered as the randomiser
   draws it, with its motion and its blinks. A run that cannot be made is refused before

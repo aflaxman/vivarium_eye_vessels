@@ -24,6 +24,7 @@ import ast
 import hashlib
 import inspect
 import math
+import re
 import subprocess
 import sys
 from collections.abc import Iterator, Sequence
@@ -1057,6 +1058,47 @@ def test_a_tube_along_the_beam_is_counted_by_whole_sample_lines() -> None:
         tubes.lines_inside(6.0, 20.5)
 
 
+def test_the_count_of_the_lines_inside_a_lumen_has_a_bound(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The count takes memory and time with the square of the sample lines across a
+    lumen: a lumen of 100 mm on lines 2.5 um apart would ask for terabytes. What has no
+    bound is refused by name before an array is made: a diameter above 400 um, the
+    widest lumen that the instrument reads; a pitch whose lines are no distance above 0
+    apart; and a lumen that is more than 320 of its lines wide, which a small pitch
+    makes of any lumen. What lies at the bounds is taken."""
+
+    class ArrayMade(Exception):
+        pass
+
+    def no_array(*asked: object, **named: object) -> None:
+        raise ArrayMade
+
+    refused = (
+        (400.0001, 10.0, "diameter_um must be at most 400 um, the widest lumen"),
+        (1e5, 10.0, "diameter_um must be at most 400 um, the widest lumen"),
+        (6.0, 5e-324, "pitch_um must leave the sample lines a distance above 0 apart"),
+        (6.0, 1e-9, "pitch_um of 1e-09 leaves the sample lines 2.5e-10 um apart, and a"),
+        (6.0, 0.07, "a diameter_um of 6.0 is more than 320 of them wide"),
+        (400.0, 4.9, "a diameter_um of 400.0 is more than 320 of them wide"),
+    )
+    taken = ((400.0, 10.0), (400.0, 10.000001), (400.0, 5.0), (6.0, 0.076), (6.0, 10.0))
+    with monkeypatch.context() as patch:
+        patch.setattr(np, "arange", no_array)
+        for diameter, pitch, said in refused:
+            with pytest.raises(ValueError, match=re.escape(said)):
+                tubes.lines_inside(diameter, pitch)
+        # at the bounds the count begins: it makes its first array
+        for diameter, pitch in taken:
+            with pytest.raises(ArrayMade):
+                tubes.lines_inside(diameter, pitch)
+    # a lumen of 8 um on lines 0.125 um apart is 64 lines wide, and is counted: by so
+    # many lines its area is met within a hundredth, wherever it stands
+    least, most = tubes.lines_inside(8.0, 0.5)
+    area = math.pi * 16.0
+    assert 0.99 < least * 0.125**2 / area < 1.0 < most * 0.125**2 / area < 1.01
+
+
 def test_a_tube_between_the_sample_lines_is_counted_and_its_centre_line_is_marked() -> None:
     """A lumen of 2 um that runs level between two rows of sample lines, 1.25 um from
     each, meets no line: it has no lumen in any voxel. It is counted, and its centre
@@ -1133,6 +1175,16 @@ def test_sample_lines_are_at_most_2_5_um_apart() -> None:
             tubes.lines_per_a_scan(pitch)
         with pytest.raises(ValueError, match="above 20 um"):
             tubes.check_tubes(planted(LEVEL), tubes.Plane(8, 8, pitch, 8))
+    # a pitch is said in the digits that tell it from the bound: a last digit above 20
+    # um is not "20 um is above 20 um"
+    a_hair_above = math.nextafter(20.0, 21.0)
+    for pitch, said in (
+        (a_hair_above, "A pitch of 20.000000000000004 um is above 20 um"),
+        (6000.0 / 256, "A pitch of 23.4375 um is above 20 um"),
+        (25.0, "A pitch of 25 um is above 20 um"),
+    ):
+        with pytest.raises(ValueError, match=re.escape(said)):
+            tubes.lines_per_a_scan(pitch)
     for pitch in (0.0, -10.0, math.nan, math.inf, "wide", None, True):
         with pytest.raises(ValueError, match="pitch_um"):
             tubes.lines_per_a_scan(pitch)

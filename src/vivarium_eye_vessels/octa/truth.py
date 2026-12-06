@@ -95,14 +95,14 @@ The three functions that take the arrays of a volume file from whoever read one,
 :func:`measures`, :func:`crossings` and :func:`flipped`, refuse what is no such set of
 arrays, by the name of the first array: what is no mapping, a missing array, an array of
 another type or of other axes than ``VOLUMES`` gives it, a ``shift_px`` of another shape
-than the A-scans of ``shown``. Text is no number: a centre or a side of a field that is
-given as text is refused, and so is a column of places or of radii that holds text. A
-network holds the pieces whose middle lies in its field and margin, so a piece just
-outside can reach in by half its length and its radius, and the tables do not have it:
-the field of a truth has to lie inside field and margin with the widest lumen radius and
-half the longest piece of the tables to spare on every side. :func:`cells`,
-:func:`against_cells`, :func:`shown` and :func:`shown_beyond` refuse the scene of a
-network of before the exchange format.
+than the A-scans of ``shown``. Text is no number, nor a truth value: a centre or a side
+of a field that is given as text is refused, and so is a column of places or of radii
+that holds text. A network holds the pieces whose middle lies in its field and margin,
+so a piece just outside can reach in by half its length and its radius, and the tables
+do not have it: the field of a truth has to lie inside field and margin with the widest
+lumen radius and half the longest piece of the tables to spare on every side.
+:func:`cells`, :func:`against_cells`, :func:`shown` and :func:`shown_beyond` refuse the
+scene of a network of before the exchange format.
 
 Lengths are um unless a name ends in ``_mm``; places are mm in the frame of the growth
 engine. The module loads no Vivarium and no growth engine.

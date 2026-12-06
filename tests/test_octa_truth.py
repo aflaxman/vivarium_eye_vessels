@@ -802,6 +802,9 @@ def test_a_field_at_the_edge_of_a_network_is_refused() -> None:
         (("0.0", "0.0"), FIELD_MM, A_SCANS, "centre_mm is the centre of a field"),
         ((0.0, b"0"), FIELD_MM, A_SCANS, "centre_mm is the centre of a field"),
         (CENTRE, FIELD_MM, "100", "a_scans"),
+        # nor is a truth value a number: not 1.0 for a centre or for the side of a field
+        ((True, 0.0), FIELD_MM, A_SCANS, "centre_mm is the centre of a field"),
+        (CENTRE, True, A_SCANS, "field_mm is the side of a field"),
     ):
         with pytest.raises(ValueError, match=named):
             truth.volume(nodes, segments, meta, grid, centre, field, scans)

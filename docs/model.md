@@ -5408,13 +5408,13 @@ on the grid of the centre and the field that `measures` is given, what is no set
 volume file where `measures`, `crossings` and `flipped` take one (what is no mapping, a missing
 array, an array of another type or of other axes than `VOLUMES` gives it, a `shift_px` of
 another shape than the A-scans of `shown`), a centre or a side of a field that is given as text
-and a column of places or of radii that holds text, a listed crossing whose place is no finite
-number, and the scene of a network of before the exchange format, which has six surfaces and
-gets no truth. A network holds the pieces whose middle lies in its field and margin, so a piece
-just outside can reach in by half its length and its radius, and the tables do not have it: the
-field of a truth has to lie inside the field and margin of its network with the widest lumen
-radius and half the longest piece of the tables to spare on every side, and with the largest
-shift for a truth that is drawn through shifts.
+(text is no number, nor a truth value) and a column of places or of radii that holds text, a
+listed crossing whose place is no finite number, and the scene of a network of before the
+exchange format, which has six surfaces and gets no truth. A network holds the pieces whose
+middle lies in its field and margin, so a piece just outside can reach in by half its length
+and its radius, and the tables do not have it: the field of a truth has to lie inside the field
+and margin of its network with the widest lumen radius and half the longest piece of the tables
+to spare on every side, and with the largest shift for a truth that is drawn through shifts.
 
 **What waits.** For networks of eyes of the model: every size and every second of a truth of an
 eye, the reach of the depth axis at 6 mm and about the disc, and the 2 um within which the

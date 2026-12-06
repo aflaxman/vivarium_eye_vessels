@@ -490,24 +490,24 @@ Development
 
 ::
 
-  (vivarium_eye_vessels) :~$ pytest                # all tests, about 34 minutes on four shared cores
+  (vivarium_eye_vessels) :~$ pytest                # all tests, about 35 minutes on four shared cores
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
 The tests need no display and no downloaded data. The 17 tests that need the HRF data are
 skipped until it is in the cache: 14 need the expert masks and labels, which any command that
-shows real masks fetches, and 3 compare the analytic field of view with the dataset's own
-masks of the field, which no command fetches
+shows real masks fetches, and 3 compare the analytic field of view with the dataset's own masks
+of the field, which no command fetches
 (``vivarium_eye_vessels.vnv.reference_data.fetch_hrf_fov_masks()`` does). Three more tests hold
-the measurements on a network to networks that earlier generators of capillary beds made;
-these are not distributed, and the tests are skipped without them. Eighteen tests of the
-OCTA instrument read test networks that are not part of the repository (``octa_gate/`` in the
-cache directory) and are skipped without them, and one more, which looks for copies of cached
-files in the repository, is skipped while the cache directory holds no data set; no test needs
-a real OCTA picture. In one process the tests take 2.0 GB of memory where the HRF data
-are cached, most of it in the tests that measure the real labels. As two processes they took
-1.4 and 1.8 GB before the tests of the truth in depth were written, which was not measured
-again; the largest process that a test starts by itself takes 1.9 GB::
+the measurements on a network to networks that earlier generators of capillary beds made; these
+are not distributed, and the tests are skipped without them. Eighteen tests of the OCTA
+instrument read test networks that are not part of the repository (``octa_gate/`` in the cache
+directory) and are skipped without them, and one more, which looks for copies of cached files
+in the repository, is skipped while the cache directory holds no data set; no test needs a real
+OCTA picture. In one process the tests take 2.0 GB of memory where the HRF data are cached,
+most of it in the tests that measure the real labels. As two processes they take 1.4 and 1.8
+GB; the largest process that a test starts by itself takes 1,956 to 1,966 MB, which a test
+holds under 2,048 MB::
 
   (vivarium_eye_vessels) :~$ pytest tests/test_octa_*.py tests/test_vnv_octa_*.py
   (vivarium_eye_vessels) :~$ pytest tests --ignore-glob='tests/test_octa_*' --ignore-glob='tests/test_vnv_octa_*'

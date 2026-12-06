@@ -4676,12 +4676,14 @@ and nothing was changed for them.
   to is not settled.
 - *A vessel below the cut of a slab.* Where two wide vessels cross in a thin retina, the one
   that passes below can lie deeper than the bottom of the slabs that a preset cuts by the rule
-  of the Zeiss software (`ZEISS_OPL`, 13.2). In the field `temporal` of one eye the slabs
-  `superficial` and `all` of `plex_3mm` show such a vessel with a gap, in the
-  pictures and in the lumen labels, and the slab `retina` has it whole. The record of a shot
-  counts the lumen that lies in none of the slabs of the scan (`lumen_outside_slabs`). Where the
-  wide drawn vessels of the capillary model reach below the inner retina is said in
-  [section 10](#10-known-differences-from-real-eyes), in point 6 of its capillary beds.
+  of the Zeiss software (`ZEISS_OPL`, 13.2). In the field `temporal` of eye 2001 the slabs
+  `superficial` and `all` of `plex_3mm` show such a vessel with a gap, in the pictures and in
+  the lumen labels, and the slab `retina` has it whole: read on the lumen label of the slab
+  `all`, the vessel is missing on either side of the crossing, over about 0.2 mm from end to
+  end. The record of a shot counts the lumen that lies in none of the slabs of the scan
+  (`lumen_outside_slabs`). Where the wide drawn vessels of the capillary model reach below the
+  inner retina is said in [section 10](#10-known-differences-from-real-eyes), in point 6 of its
+  capillary beds.
 - *Pieces without a speed, and pieces at rest.* A network with a solved flow has pieces without
   a speed, where a part of the beds reaches no vein in what is saved (12.12), and pieces whose
   blood is at rest: 283 and 1,400 of the pieces of that field of 3 mm. The instrument gives the

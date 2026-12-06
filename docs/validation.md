@@ -36,7 +36,8 @@ change.
 instrument ([model.md](model.md), section 13): the chain of an acquisition, the labels of a
 shot and a command that writes scans with their labels as a data set, from networks that it is
 given or of eyes that it grows. It can picture a field of the model with its capillary beds,
-and one test pictures one small field, of which nothing is measured. No picture of it has been
+and one test pictures one small field, of which nothing is
+measured but that there are pictures. No picture of it has been
 compared with a real one or shown to a panel, none of its presets is fitted, and no rule of
 its labels is calibrated. Section 7 says how such a picture is measured, how the parts are
 tested, what a bench of straight vessels gives and what was measured on the steps of the
@@ -163,13 +164,16 @@ beside numbers that were measured on hand tracings of the capillaries of OCT ang
 set of Giarratano et al. 2020, 55 regions of interest from 3 x 3 mm angiograms of the
 superficial layer of 11 participants, in each of which one rater marked the vessels by hand,
 pixel by pixel (the article calls them manual segmentations), 30 regions for training and 25
-for testing. The article gives the data at doi:10.7488/ds/2729 and is itself published under
-CC BY 4.0. The terms of the data record are not stated here because they were not read for
-this document: whoever uses the images or the tracings reads them on the record. The
-package holds numbers measured on regions 1 to 30, with the citation
+for testing. The terms: the article (doi:10.1167/tvst.9.13.5) is published under CC BY 4.0,
+and the record of the data (Edinburgh DataShare, doi:10.7488/ds/2729) carries the Creative
+Commons Attribution 4.0 International Public License among its files, beside the depositor
+agreement of the repository; its two licence files were read on 5 December 2026. For the
+capillary beds the package holds numbers measured on regions 1 to 30, with the citation
 (`capillary_anatomy.TARGETS`, B4, which a test requires), and no image and no tracing; it
-does not download the set. Regions 31 to 55 shape no number of the package, like the test
-folders of ROSE-1 and all of OCTA-500 ([model.md](model.md), 12.13).
+does not download the set. Regions 31 to 55 shape no number of the capillary beds, like the
+test folders of ROSE-1 and all of OCTA-500 ([model.md](model.md), 12.13). The label rules of
+the OCTA instrument rest on tracings of this set as well, and one of their start values on
+all 55 regions: the paragraphs that follow say which.
 
 **Real OCTA pictures and labels behind the instrument.** The presets of the OCTA instrument
 ([model.md](model.md), section 13.3), its randomiser and the rules of its labels hold numbers
@@ -197,7 +201,7 @@ how a picture, a profile or encoded data would be written out
 | AROMA (doi:10.5281/zenodo.18258095) | PLEX Elite: 137 scans of 3 mm and 144 of 6 mm with the grades of its graders, 109 and 95 of them graded Good | CC BY 4.0 |
 | The control eyes of a study on Edmond (doi:10.17617/3.06MNJD) | 80 superficial and 79 deep pictures of 400 x 400 pixels, the deep ones exported without removal of projections. The pictures do not name their device: by their form they are taken for exports of AngioVue HD at 6 mm | CC0 1.0 |
 | UT-FSOCTA (doi:10.5281/zenodo.6476639) | a part of the evidence of the noise numbers of `angiovue_3mm` | non-commercial scientific research, by its user agreement |
-| The traced regions of Giarratano et al. (2020; doi:10.1167/tvst.9.13.5) | AngioVue, 3 mm: 55 regions of 91 x 91 pixels of superficial pictures with hand tracings of their vessels, which `policy_all` is to imitate | CC BY 4.0 |
+| The traced regions of Giarratano et al. (2020; doi:10.1167/tvst.9.13.5) | AngioVue, 3 mm: 55 regions of 91 x 91 pixels of superficial pictures with hand tracings of their vessels, which `policy_all` is to imitate | the article (doi:10.1167/tvst.9.13.5) is published under CC BY 4.0, and the record of the data (Edinburgh DataShare, doi:10.7488/ds/2729) carries the Creative Commons Attribution 4.0 International Public License among its files, beside the depositor agreement of the repository; its two licence files were read on 5 December 2026 |
 | OCTA-500 (Li et al. 2024; doi:10.1016/j.media.2024.103092) | 3 mm, projections of the inner retina with labels of the large vessels, which `policy_large` is to imitate: the eyes 10301 to 10440 | the page of the set at its host, IEEE DataPort, names the licence Creative Commons Attribution, with a link to version 4.0 of it, and obliges whoever uses the set to cite one of its papers (read on 5 December 2026) |
 | A raw OCT volume of one research system (Jie et al., figshare 2026; doi:10.6084/m9.figshare.30334420.v1) | the law of one look, read as no exported picture shows it. The forms of a preset are named after it, and no number of a preset is a number of that volume | The registry entry of its record names the MIT License (DataCite, read on 5 December 2026) |
 
@@ -1446,9 +1450,10 @@ vessels and capillaries, as the package builds them and as the exchange format h
 `vnv_capillary_report` grows eyes, builds fields of them and writes what it measured beside
 the value of every quantity, row by row. What stands in this section is diagnostics in the
 sense of section 5: there is no sum of the rows and no count of how many are met, and none
-is to be made. Whether the beds look like those of a retina is not decided here: the
-package makes no image of an instrument, no picture of the beds has been judged by anyone,
-and no panel has seen them.
+is to be made. Whether the beds look like those of a retina is not decided here: no picture
+of the beds has been judged by anyone, no panel has seen them, and no picture that the OCTA
+instrument of the package makes of them (section 7) has been measured or held against a real
+one.
 
     from vivarium_eye_vessels.vnv import capillary_anatomy as ca
 
@@ -1563,8 +1568,8 @@ not have, a choice of pieces that is not one truth value for each piece, what is
 - **One row is held against hand tracings of capillaries** (B4, the direction of the
   superficial capillaries to the radius): regions 1 to 30 of a set of tracings, measured
   twice, each time with other code, and not verified since. Regions 31 to 55 of that set,
-  the test folders of ROSE-1 and all of OCTA-500 were not read for any number here or in
-  the model.
+  the test folders of ROSE-1 and all of OCTA-500 were not read for any number here or of
+  the capillary beds; what the numbers of the OCTA instrument rest on is in section 1.
 - **Values and tolerances are text** in `TARGETS`, and no function of `capillary_anatomy`
   holds a measurement against its target. The report does: `capillary_report.ROWS` has 209
   numbers of the 72 targets, each with a tolerance that is made of the numbers that stand in
@@ -1614,7 +1619,9 @@ can read inside while most single eyes lie outside. The command writes `summary.
 package (a halo of 1.5 mm); the far fields of the eyes 2001 and 2002, under both rules; and,
 as networks of another maker, the networks that the prototype of the pattern saved
 (model.md, 12.13): 3 mm at the fovea of its eyes 6001 to 6008 and 6 mm at the fovea of eye
-6001. The run took 75 minutes (5 December 2026, on four cores shared with other jobs) and
+6001. The seeds 9000 to 9023 are kept for the fit and the calibration of the OCTA
+instrument, and no report, panel or check of the capillary model uses them. The run took
+75 minutes (5 December 2026, on four cores shared with other jobs) and
 measured 45 networks of the package. It is the second run of this section. The first was
 made with a halo of 1.0 mm, which a field had until the reach of the rules was measured
 with kept segments and stems (model.md, 12.11); its far fields under that rule were
@@ -1934,8 +1941,10 @@ from the cache directory of section 1 and is skipped where they are not. The fil
 of a first draft of the format, which the test reads through a small adapter.
 
 **What is not known.** Whether the beds look like those of a retina: no picture of them has
-been judged, and none can be held beside a real one without a model of the instrument,
-which the package does not have. Whether eight eyes are enough for a row: the tolerances
+been judged, and none has been held beside a real one. The package has a
+model of an OCTA instrument that pictures them (section 7); none of its
+presets is fitted, and no picture that it made of an eye of the model has
+been measured. Whether eight eyes are enough for a row: the tolerances
 are said for the mean of eight eyes, and several rows read inside by their mean with half of
 the single eyes outside. What the rows read away from the fovea in more than two eyes. And
 what a network of the package reads on another machine: the numbers of this section are of
@@ -2736,8 +2745,10 @@ The package holds a model of an OCT angiography (OCTA) instrument ([model.md](mo
 their labels as a data set. **Nothing in this section validates it against real eyes.** The
 package makes the network of a field of an eye ([model.md](model.md), section 12), and the
 command of the data sets renders the eyes that it grows; one test renders one small field of
-one eye and measures nothing of its pictures (7.5). Every other network that the instrument
-has run on stood in for that of an eye, and every number of this section is of a stand-in. No
+one eye and holds of its pictures only that they are there (7.5), and what the
+command costs on an eye of the model was timed ([model.md](model.md), section
+13.11). Every picture of which anything else was measured is of a network that
+stood in for that of an eye, and every number of this section is of a stand-in. No
 rendered picture has been compared with a real one. No number of a preset is fitted: where a
 number is to be fitted, the package holds a start value. No rule of a label is calibrated. And
 no panel has seen a picture of the instrument. What exists is the yardstick for such a
@@ -2990,7 +3001,7 @@ that a picture looks like the picture of a device.
 | motion in a picture | scans whose plans the test plants: displaced B-scans, strips, bright and dark lines, blinks | what an A-scan shows is what the eye has at the place that its shift names, to the bit of the whole grid read through the shifts; a line of one of two volumes shows at half weight; the lines of a picture that differ from the scan without motion are those that the record marks |
 | labels against pictures (`tests/test_octa_labels.py`) | a cached test network of 87,000 pieces in a field of 3 mm, in the nominal scan without motion: `visible_<slab>`, made once of the network and the record of the first scan, against the pixels that stand above the noise in half of twenty scans or more | a Dice of 0.90 or more in the superficial and in the deep slab, on `angiovue_3mm` and on `plex_3mm`, before the display; in the deep slab of `angiovue_3mm` it is 0.92, where the label marks 0.50 to 0.55 of the pixels, 0.49 to 0.53 stand above the noise in half of the scans, and 9 % of the labelled pixels do not ([model.md](model.md), section 13.7, among the limits). After what the software of a PLEX Elite takes away, 0.83 or more in the superficial slab: the label ends at the composition of a picture. Of the pixels that the label shows more than half over an artery, 95 of 100 or more have the kind of an artery, and so for the veins |
 | labels through motion | twenty events and five strips of 30 um, planted in a scan | every label that a picture can be asked about fits the picture of its slab best within a fifth of a pixel of where it lies, in the displaced B-scans and in the others |
-| a data set (`tests/test_octa_dataset.py`) | data sets of stand-in networks on a small pattern, and one of an eye that the command grows, on a coarse plexus and the same pattern | two commands with eyes of their own and a closing step give the files of one run, byte for byte but for the seconds; a second run writes nothing; the data dictionary describes every file, column and label and nothing else; the formulas and the lines of code of the README give what they say; the run that grows its eye has the network of the capillary model, a picture of every slab and all labels, and nothing of its pictures is measured |
+| a data set (`tests/test_octa_dataset.py`) | data sets of stand-in networks on a small pattern, and one of an eye that the command grows, on a coarse plexus and the same pattern | two commands with eyes of their own and a closing step give the files of one run, byte for byte but for the seconds; a second run writes nothing; the data dictionary describes every file, column and label and nothing else; the formulas and the lines of code of the README give what they say; the run that grows its eye has the network of the capillary model, a picture of every slab and all labels, and nothing else of its pictures is measured |
 
 The windows and limits of these tests hold the chain where it is. Those of the trunks of a wide
 field were set with networks that stood in for an eye; the test names what real pictures of the
@@ -3124,8 +3135,8 @@ With the smoothing of `angiovue_3mm` in `chip` (its `smooth_px`), the channels r
 line above, on a field without vessels that the test builds.
 
 **A data set of a stand-in, and one of an eye.** The command renders the networks that it is
-given. The tests make stand-ins for that, and so can a reader, with the directory `tests/` of
-the repository on the Python path:
+given, and grows its eyes where it is given none. The tests make stand-ins for the first, and
+so can a reader, with the directory `tests/` of the repository on the Python path:
 
     from pathlib import Path
 
@@ -3144,9 +3155,11 @@ This writes one scan of a tree of vessels in a field of 1 mm, with its 59 labels
 tables, the data dictionary and a README that says what the pictures are not, and that the
 networks of the data set were given to the command, which grew no eye. It is a data set of a
 stand-in. Without `--networks networks` the same command grows eye 3 of the model and makes
-the network of its scene with the capillary model, without a solved flow (17 s here):
-the README of that data set says that its eyes were grown by the growth engine of the package
-and their networks made by its capillary model. Nothing of such a data set has been measured.
+the network of its scene with the capillary model, without a solved flow (17 to 18 s and
+0.34 GB here): the README of that data set says that its eye was grown by the growth engine
+of the package from its number, which is its seed, and the network of its scene made by the
+capillary model, with which parameters, and by which rule the network draws the arterioles
+and venules of the eye. Nothing of such a data set has been measured.
 
 ### 7.7 What a validation of the instrument still needs
 
@@ -3155,7 +3168,8 @@ None of the following is in the package.
 - **The eyes of a fit and of a report.** The package makes the network of a field of an eye
   with its capillary beds and their depths, and the command of the data sets renders it. No
   eye of the model has been rendered for a fit, a calibration or a report, and every number of
-  this section is of a stand-in.
+  this section is of a stand-in. Section 3.9 names the seeds that are kept for a fit and a
+  calibration.
 - **A fit of every preset**, on the development part of each set of real pictures (section 1),
   that sets what is a start value now, decides the forms that the evidence has left open, and
   measures again with the package what the evidence quotes of the whole chain. Numbers that a

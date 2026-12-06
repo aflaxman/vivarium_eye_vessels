@@ -4372,10 +4372,10 @@ def test_a_ring_holds_nothing_where_the_field_holds_no_zone() -> None:
 def test_the_drawn_vessels_are_those_of_the_roles_of_the_format_as_they_stand(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """The roles of the exchange format may change until the capillary beds are
-    written. The labels find the drawn vessels of a network by the roles that the
-    format gives them when the labels are made, under either of two tables, in which
-    a capillary of a bed has another number."""
+    """The roles of the exchange format may change until a release of the package
+    writes networks. The labels find the drawn vessels of a network by the roles that
+    the format gives them when the labels are made, under either of two tables, in
+    which a capillary of a bed has another number."""
     asked = {
         "drawn": Policy(
             slab="superficial", kinds=(1, 2, 3), drawn_only=True, whole=False, seen=False

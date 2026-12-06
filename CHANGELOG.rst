@@ -53,7 +53,7 @@
      of 100 A-scans over 1 mm. It holds that the network is one of the
      format, of that eye and in the field of the scene, that every slab
      has its picture and the scan its 59 labels, and what the data set
-     says of where its eye comes from; it measures nothing of a
+     says of where its eye comes from; it measures nothing else of a
      picture. No preset is fitted, no rule of a label is calibrated, no
      rendered picture has been held against a target or a real picture
      or seen by a panel, and nothing about realism follows
@@ -101,7 +101,22 @@
      README is, and the three commands with which the documents run the
      suite as three processes are collected as they are written: each
      runs the number of tests that is given for it, and together they
-     run every test once
+     run every test once. The documents say what holds of the package
+     with the beds and the instrument in it: what ``octa_dataset`` does
+     without networks; that one test renders one small field of an eye
+     of the model, and that no picture of such an eye has been
+     measured; what the first scenes of eyes of the model showed
+     and is left as built; and what a data set of grown eyes says of
+     itself, with the test that holds its sentences against
+     ``docs/model.md`` and ``docs/validation.md``. What the documents
+     of the beds say of the test parts of real label sets is said of
+     the numbers of the beds, of which it is true; what the numbers of
+     the instrument rest on stands where it stood. The terms of the
+     hand tracings of Giarratano et al. 2020 are given as the article
+     and the record of the data have them (the two licence files of
+     the record were read on 5 December 2026). The seeds 9000 to 9023
+     are kept for the fit and the calibration of the instrument, and no
+     report, panel or check of the capillary model uses them
    - **Tests.** 4444 tests, 1801 of them of the instrument and its
      measures. On a machine where a process may take 2 GB they run as
      three processes, because the tests of the beds keep their fields

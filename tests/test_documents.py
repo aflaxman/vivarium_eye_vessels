@@ -479,6 +479,7 @@ COUNTED_IN_THE_MODEL = {
     for name in (
         "tissue",
         "layers",
+        "hemo",
         "interchange",
         "wiring",
         "drawn_table",

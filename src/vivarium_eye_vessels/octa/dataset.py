@@ -598,6 +598,9 @@ _FINE_PIXELS = FINE_PER_A_SCAN * FINE_PER_A_SCAN
 # order in its last digits. For the sixteen shares of an A-scan, none above 1, that is
 # less than a millionth of a share in whatever order they are added.
 _LEFT_LABEL_WITHIN = "a millionth"
+# What a data dictionary says in the place of the value without a vessel for an array
+# of a truth file that has a value in every voxel, with lumen or without.
+_EVERY_VOXEL = "every voxel has one"
 # The voxel for which the lines of a README give the place of its centre.
 _A_VOXEL = (12, 3, 5)
 _BED_NUMBERS = f"{_BEDS[0]} to {_BEDS[-1]}"
@@ -4717,8 +4720,11 @@ def _of_the_volumes(closed: _Closed) -> list[str]:
         for name, entry in arrays.items():
             codes = "; ".join(f"{code} {meaning}" for code, meaning in entry["codes"])
             unit = ": ".join(part for part in (entry["unit"], codes) if part)
-            none = "" if entry["none"] is None else f"{entry['none']}"
             several = entry["several"]
+            if entry["none"] is not None:
+                none = f"{entry['none']}"
+            else:
+                none = _EVERY_VOXEL if several else ""
             definition = entry["definition"] + (
                 f" Where several pieces claim a voxel: {several}." if several else ""
             )
@@ -5617,11 +5623,39 @@ def _of_the_cells(closed: _Closed) -> str:
     )
 
 
+def _units_in_both(closed: _Closed) -> str:
+    """How many units of lumen of a run lie in an artery and in a vein at once, as a
+    README says it. A unit is a part of a voxel, so units are summed over scenes whose
+    voxels have one size only: a run whose presets have A-scans at several distances
+    gets a count for each distance."""
+    scenes = _scenes_by_preset(closed)
+    by_pitch = _grouped(
+        {name: float(of_preset[0]["pitch_um"]) for name, of_preset in scenes.items()}
+    )
+    counts = [
+        _summed(
+            [scene for name in names for scene in scenes[name]],
+            "lumen_units_artery_and_vein",
+        )
+        for names in by_pitch.values()
+    ]
+    if len(counts) <= 1:
+        return f"{sum(counts):,} units of lumen lie"
+    of_each = [
+        f"{count:,} "
+        + ("" if number else "units of lumen ")
+        + f"on A-scans {pitch_um:g} um apart"
+        for number, (pitch_um, count) in enumerate(zip(by_pitch, counts))
+    ]
+    return f"{_joined(of_each, '')} lie"
+
+
 def _of_the_faults(closed: _Closed) -> list[str]:
     """What a README says of the faults of depth of the eyes: the lumen that lies in
     an artery and in a vein at once, and a table of where the lumen of every bed,
     drawn by itself, lies among the layers, in per cent of the bed. A volume is
-    summed with the voxel of every scene."""
+    summed with the voxel of every scene, and units of lumen are counted for every
+    size of voxel by itself."""
     scenes = closed.scenes
     both = _in_mm3(scenes, "lumen_units_artery_and_vein") / _UNITS
     of_either = sum(
@@ -5650,8 +5684,7 @@ def _of_the_faults(closed: _Closed) -> list[str]:
     return [
         *_wrapped(
             "The eyes have faults of depth, and the truth shows them as they are; none "
-            f"is mended. Here {_summed(scenes, 'lumen_units_artery_and_vein'):,} units "
-            "of lumen lie in an artery and in a vein at once"
+            f"is mended. Here {_units_in_both(closed)} in an artery and in a vein at once"
             + share
             + ", and the lumen of each bed lies among the layers as follows, in per "
             "cent of the bed:"
@@ -5889,8 +5922,10 @@ def _of_the_truth(closed: _Closed) -> list[str]:
             "other: a network holds field and margin, and an index outside a volume "
             "would read the other side of an array without an error. `label` is right "
             "for a scene whose pictures have one pixel an A-scan and `not_shown` for a "
-            "scan that did not move: the lines pick such a scene and such a scan, and "
-            "stop with an `IndexError` where the data set has none. `same` is true "
+            f"scan that did not move: the lines pick the first such scene of `{_SCENES}` "
+            "and a scan of it that did not move, and stop with an `IndexError` where "
+            "the data set has no such scene, or where that scene has no such scan, "
+            "though another scene may have one. `same` is true "
             "where the truth file is the one that the row of its scene describes; the "
             "digest is of the arrays and not of the packed file, so it does not depend "
             "on what packed the file. A network that takes (channel, depth, height, "

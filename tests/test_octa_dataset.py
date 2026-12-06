@@ -52,6 +52,7 @@ import shutil
 import subprocess
 import sys
 import types
+import weakref
 from collections.abc import Iterator, Sequence
 from pathlib import Path
 from typing import Any
@@ -4373,6 +4374,117 @@ def test_a_scene_that_was_stopped_is_written_again_with_the_same_bytes(
         dataset.write_dataset(out, [0, 1], networks=depth_networks, **IN_DEPTH)
 
 
+def test_a_scan_that_is_taken_up_again_lies_on_the_depth_axis_of_its_scene(
+    two_patterns: Path, tmp_path: Path
+) -> None:
+    """A scene whose depth axis grew by a block has its row and lacks a scan. The scan
+    that the same command makes again is laid on the axis that the row of the scene
+    says, not on the standard one: what it could show has the cells of the scene and
+    the bytes that it had. The command reads the networks that the data set holds."""
+    out = a_copy(two_patterns, tmp_path)
+    grown = next(row for row in scene_rows(out) if row["cells"] > truth.CELLS)
+    assert grown["cells"] == truth.CELLS + truth.BLOCK_CELLS
+    scan = f"{grown['scene']}_s000"
+    lost = [path for path in out.rglob(f"{scan}.*") if path.is_file()]
+    assert {path.parent.name for path in lost} >= {"scans", "shown", "labels", "times"}
+    for path in lost:
+        path.unlink()
+    with np.errstate(all="raise"):
+        dataset.write_dataset(out, [0, 1], networks=out / "networks", **TWO_PATTERNS)
+    again = arrays_of(out / "shown" / f"{scan}.npz")
+    assert again["shown"].shape[0] == grown["cells"] and again["shown"].any()
+    assert int(again["first_cell"][0]) == grown["first_cell"]
+    first, second = files_of(two_patterns), files_of(out)
+    differing = sorted(place for place in first if second.get(place) != first[place])
+    assert set(second) == set(first) and differing == [f"times/{scan}.json"]
+
+
+def test_the_truth_of_a_scene_is_written_before_the_cover_of_its_cells_is_made(
+    depth_networks: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The truth of a scene is measured, written and let go before the cover of its
+    cells is made, so that the two never stand side by side in memory: when the cells
+    are asked for, the truth file of the scene is there, its row is not yet, and no
+    array of its truth is alive any more. For an eye that is written as a left eye,
+    whose arrays are written through flipped views, as for a right eye."""
+    out, made, drawn = tmp_path / "out", truth.cells, truth.volume
+    asked, alive = [], []
+    drawn_arrays: list[weakref.ref] = []
+
+    def volume(*given: Any) -> dict[str, np.ndarray]:
+        arrays = drawn(*given)
+        drawn_arrays.extend(weakref.ref(array) for array in arrays.values())
+        return arrays
+
+    def cells(scene: Any, first_cell: int, count: int) -> dict[str, np.ndarray]:
+        there = sorted(
+            path.relative_to(out).as_posix()
+            for folder in ("truth", "cells", "scenes")
+            for path in (out / folder).glob("*")
+        )
+        asked.append(there)
+        alive.append(sum(array() is not None for array in drawn_arrays))
+        return made(scene, first_cell, count)
+
+    monkeypatch.setattr(truth, "volume", volume)
+    monkeypatch.setattr(truth, "cells", cells)
+    small = {"presets": {"plex_3mm": dict(PATTERN)}}
+    written(out, [0, 1], depth_networks, presets=["plex_3mm"], amount=0.0, params=small)
+    left, right = "e00000_ffovea_p4", "e00001_ffovea_p4"
+    assert [row["mirrored"] for row in scene_rows(out)] == [True, False]
+    assert asked == [
+        [f"truth/{left}.npz"],
+        [
+            f"cells/{left}.npz",
+            f"scenes/{left}.json",
+            f"truth/{left}.npz",
+            f"truth/{right}.npz",
+        ],
+    ]
+    assert len(drawn_arrays) == 2 * len(truth.VOLUMES["truth"]) and alive == [0, 0]
+    assert (out / "cells" / f"{right}.npz").is_file()
+
+
+def test_what_a_scan_could_show_is_written_before_the_row_of_the_scan(
+    depth_networks: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A run is stopped where it writes the row of its first scan: the files of the
+    scan are there, what it could show among them, and its row is not. The same
+    command makes the scan again, with the same bytes, and closes the data set."""
+    out, whole = tmp_path / "out", dataset._write_whole
+    scan = "e00001_ffovea_p4_s000"
+    asked = {"presets": ["plex_3mm"], "params": {"presets": {"plex_3mm": dict(PATTERN)}}}
+
+    class Stopped(Exception):
+        """The run is stopped."""
+
+    def stop_at_a_row(path: Path, data: bytes, own: bool = False) -> None:
+        if path.parent.name == "scans":
+            raise Stopped(path.name)
+        whole(path, data, own)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(dataset, "_write_whole", stop_at_a_row)
+        with pytest.raises(Stopped, match=f"{scan}.json"):
+            written(out, [1], depth_networks, **asked)
+    before = files_of(out)
+    of_the_scan = sorted(place for place in before if scan in place)
+    assert f"shown/{scan}.npz" in of_the_scan and f"labels/{scan}.npz" in of_the_scan
+    assert f"times/{scan}.json" in of_the_scan and f"scans/{scan}.json" not in before
+    assert "scenes/e00001_ffovea_p4.json" in before and "README.md" not in before
+    could = arrays_of(out / "shown" / f"{scan}.npz")
+    assert could["shown"].shape == (truth.CELLS, 100, 100) and could["shown"].any()
+
+    written(out, [1], depth_networks, **asked)
+    after = files_of(out)
+    assert f"scans/{scan}.json" in after and "README.md" in after
+    assert after[f"shown/{scan}.npz"] == before[f"shown/{scan}.npz"]
+    assert read_json(out / "scans" / f"{scan}.json")["voxels_shown"] == int(
+        could["shown"].sum()
+    )
+    dataset.check_dictionary(out)
+
+
 def test_the_dictionary_describes_every_array_of_a_volume_file(
     in_depth: Path, tmp_path: Path
 ) -> None:
@@ -4648,7 +4760,9 @@ def test_two_presets_of_one_pattern_give_the_same_truth_and_other_cells(
     else. A second run on the same network, whose preset differs in the inset of its
     lumens, in the cut of a slab and in the width of its beam, writes the truth file
     of the scene with the same bytes and the cells file with others; the rows of the
-    two scenes differ in their run and in where truth and cells part."""
+    two scenes differ in their run and in where truth and cells part. A third run,
+    which differs from the second in the width of the beam alone, writes the truth and
+    the cells of the second, and its scan could have shown flow in fewer voxels."""
     base = PRESETS["plex_3mm"]
     surface, offset = base.slabs["superficial"].bottom
     other = {
@@ -4681,6 +4795,26 @@ def test_two_presets_of_one_pattern_give_the_same_truth_and_other_cells(
     differing = {name for name in rows[0] if rows[0][name] != rows[1][name]}
     assert {"run"} <= differing <= {"run", "voxels_truth_only", "voxels_cells_only"}
     assert rows[0]["truth_sha256"] == rows[1]["truth_sha256"]
+
+    # the width of the beam alone: neither the truth nor the cells read it, and what a
+    # scan could show does, in more voxels under the wider beam
+    narrow = written(
+        tmp_path / "narrow",
+        [1],
+        depth_networks,
+        presets=["plex_3mm"],
+        amount=0.0,
+        params={"presets": {"plex_3mm": {**other, "beam_fwhm_um": base.beam_fwhm_um}}},
+    )
+    third = files_of(narrow)
+    assert third[f"truth/{scene}.npz"] == second[f"truth/{scene}.npz"]
+    assert third[f"cells/{scene}.npz"] == second[f"cells/{scene}.npz"]
+    under_the_wide, under_the_narrow = (
+        arrays_of(of / "shown" / f"{scene}_s000.npz")["shown"] for of in (out, narrow)
+    )
+    assert under_the_wide.sum() > under_the_narrow.sum() > 0
+    of_both = [read_json(of / "scenes" / f"{scene}.json") for of in (out, narrow)]
+    assert {name for name in of_both[0] if of_both[0][name] != of_both[1][name]} == {"run"}
 
 
 def test_a_preset_with_another_export_keeps_its_volumes_on_the_a_scans(
@@ -5375,9 +5509,16 @@ def test_the_readme_counts_the_faults_of_depth_of_the_run(
         units = int(scenes["lumen_units_artery_and_vein"].sum())
         both = float((scenes["lumen_units_artery_and_vein"] * voxel).sum()) / 20480.0
         either = float((scenes["lumen_mm3_artery"] + scenes["lumen_mm3_vein"]).sum()) - both
+        # a unit is a part of a voxel: one count where every voxel has one size, and a
+        # count for the A-scans of each distance where the run has two
+        counted = f"{units:,} units of lumen"
+        if out == two_patterns:
+            counted = (
+                "0 units of lumen on A-scans 10 um apart and 0 on A-scans 15.625 um apart"
+            )
         assert (
             "The eyes have faults of depth, and the truth shows them as they are; none "
-            f"is mended. Here {units:,} units of lumen lie in an artery and in a vein at "
+            f"is mended. Here {counted} lie in an artery and in a vein at "
             f"once ({100.0 * both / either:.2f} % of the lumen of arteries and veins), "
             "and the lumen of each bed lies among the layers as follows, in per cent of "
             "the bed: | Bed | Layer 0 | Layer 1 |"
@@ -5450,6 +5591,87 @@ def test_the_readme_counts_the_faults_of_depth_of_the_run(
     of_one = 0.01 * 0.01 * 0.005
     assert row["lumen_mm3_artery"] == pytest.approx(arteries / 20480.0 * of_one, rel=1e-12)
     assert row["lumen_mm3_vein"] == pytest.approx(veins / 20480.0 * of_one, rel=1e-12)
+
+
+def test_the_readme_counts_the_lumen_of_both_kinds_for_every_size_of_voxel(
+    depth_networks: Path, tmp_path: Path
+) -> None:
+    """The sentence on the lumen that lies in an artery and in a vein at once, built
+    from rows of scenes that are given, so that its numbers are large enough to tell.
+    The share is of the lumen that arteries or veins hold, not of the sum of the two.
+    And where the presets of a run have A-scans at two distances, the units of lumen
+    are counted for each distance: a unit is a part of a voxel, and a unit of a larger
+    voxel is more lumen, so their sum over both would be a number of nothing. With one
+    distance the sentence is the specified one. A run of the eye in depth on two
+    patterns says the same of its files: the lumen that its arteries and veins share
+    is one volume, and so many more units on the smaller voxels."""
+
+    def scene(preset: str, pitch_um: float, both: int, of_each: int) -> dict[str, Any]:
+        """The row of a scene whose arteries and whose veins hold ``of_each`` voxels of
+        lumen each, ``both`` of them together."""
+        side_mm = pitch_um / 1000.0
+        return {
+            "preset": preset,
+            "pitch_um": pitch_um,
+            "step_depth_mm": 0.005,
+            "step_y_mm": -side_mm,
+            "step_x_mm": side_mm,
+            "lumen_units_artery_and_vein": 20480 * both,
+            "lumen_mm3_artery": of_each * 0.005 * side_mm * side_mm,
+            "lumen_mm3_vein": of_each * 0.005 * side_mm * side_mm,
+            "lumen_units_by_bed_and_layer": json.dumps([[0] * 12] * 5),
+        }
+
+    def said(scenes: list[dict[str, Any]]) -> str:
+        """What a README says of the faults of depth of a data set with these scenes."""
+        of_presets = {row["preset"]: {} for row in scenes}
+        closed = types.SimpleNamespace(scenes=scenes, settings={"presets": of_presets})
+        return sentences(" ".join(dataset._of_the_faults(closed)))
+
+    # 20 voxels in both of 60 + 60 - 20 that either holds: a fifth, and a sixth of the sum
+    assert (
+        "none is mended. Here 409,600 units of lumen lie in an artery and in a vein at "
+        "once (20.00 % of the lumen of arteries and veins), and the lumen of each bed "
+        "lies among the layers"
+    ) in said([scene("plex_3mm", 10.0, 20, 60)])
+    # two scenes on A-scans 10 um apart and one on A-scans 15.625 um apart, whose voxel
+    # has 2.44 times the volume
+    rows = [
+        scene("plex_3mm", 10.0, 20, 60),
+        scene("plex_6mm", 15.625, 8, 40),
+        scene("plex_3mm", 10.0, 5, 60),
+    ]
+    small, large = 0.005 * 0.01 * 0.01, 0.005 * 0.015625 * 0.015625
+    in_both = 25 * small + 8 * large
+    in_either = 240 * small + 80 * large - in_both
+    share = f"{100.0 * in_both / in_either:.2f}"
+    assert share == "11.40"
+    text = said(rows)
+    assert (
+        "none is mended. Here 512,000 units of lumen on A-scans 10 um apart and 163,840 "
+        "on A-scans 15.625 um apart lie in an artery and in a vein at once (11.40 % of "
+        "the lumen of arteries and veins), and the lumen of each bed lies among the "
+        "layers"
+    ) in text
+    assert "675,840" not in text
+
+    # the same in the files of a run: one eye on A-scans 10 um and 15.625 um apart
+    out = tmp_path / "out"
+    with np.errstate(all="raise"):
+        dataset.write_dataset(out, [1], networks=depth_networks, **TWO_PATTERNS)
+    scenes = pd.read_parquet(out / "scenes.parquet")
+    assert list(scenes["pitch_um"]) == [10.0, 15.625]
+    on_small, on_large = (int(units) for units in scenes["lumen_units_artery_and_vein"])
+    assert on_small > 100_000 and on_large > 20_000
+    assert on_large * large == pytest.approx(on_small * small, rel=0.01)
+    in_both = (on_small * small + on_large * large) / 20480.0
+    in_either = float((scenes["lumen_mm3_artery"] + scenes["lumen_mm3_vein"]).sum()) - in_both
+    assert (
+        f"none is mended. Here {on_small:,} units of lumen on A-scans 10 um apart and "
+        f"{on_large:,} on A-scans 15.625 um apart lie in an artery and in a vein at once "
+        f"({100.0 * in_both / in_either:.2f} % of the lumen of arteries and veins), and "
+        "the lumen of each bed lies among the layers"
+    ) in of_the_truth(out)
 
 
 def test_the_readme_counts_the_crossings(in_depth: Path, two_patterns: Path) -> None:
@@ -5676,6 +5898,104 @@ def test_the_readme_says_to_split_by_eye(in_depth: Path) -> None:
     assert set(pd.read_parquet(in_depth / "scans.parquet")["eye"]) == {0, 1}
 
 
+def test_the_readme_of_a_field_without_lumen_gives_no_share_of_it(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A field that holds no lumen: the one vessel of its network lies in the margin.
+    The README gives no share of a lumen volume of nothing, says that no voxel holds
+    lumen, counts no unit in an artery and a vein and has no per cent for a bed; and
+    its lines run as they are written."""
+    given = tmp_path / "networks"
+    given.mkdir()
+    saved(given, "e00000_ffovea", network([vessel((0.0, 0.8), 0.0, 8.0, 40.0)]))
+    out = written(
+        tmp_path / "out",
+        [0],
+        given,
+        presets=["plex_3mm"],
+        amount=0.0,
+        fixation=False,
+        params={"presets": {"plex_3mm": dict(PATTERN)}},
+    )
+    (row,) = scene_rows(out)
+    assert row["network_segments"] > 100 and row["voxels_lumen"] == row["lumen_units"] == 0
+    assert row["voxels_vessel"] == row["voxels_centreline"] == 0
+    assert row["first_lumen_cell"] == row["last_lumen_cell"] == -1
+    text = of_the_truth(out)
+    assert (
+        "`vessel` is the hard label of this data set: 1 where a voxel is at least half "
+        "lumen or the centre line of a vessel passes through it. Here no voxel holds "
+        "lumen. A count of `vessel` voxels is not a volume. Any other threshold on "
+        "`lumen` is a rule of your own. Where several vessels have lumen in a voxel"
+    ) in text
+    assert "0 voxels hold two kinds, 0 of them an artery and a vein." in text
+    assert (
+        "none is mended. Here 0 units of lumen lie in an artery and in a vein at once, "
+        "and the lumen of each bed lies among the layers as follows, in per cent of the "
+        "bed: | Bed | Layer 0 |"
+    ) in text
+    readme = (out / "README.md").read_text(encoding="utf-8")
+    of_beds = [
+        line.strip("|").split("|")
+        for line in section(readme, "The truth in depth").splitlines()
+        if re.match(r"\| \d ", line)
+    ]
+    assert len(of_beds) == 5
+    assert all([cell.strip() for cell in cells[1:]] == ["-"] * 12 for cells in of_beds)
+    monkeypatch.chdir(out)
+    names: dict[str, Any] = {}
+    exec("\n".join(lines_on_the_truth(out)), names)
+    assert names["same"] and names["lumen_mm3"] == 0.0
+    assert not names["vessel"].any() and not names["not_shown"].any()
+    assert len(names["voxels"]) == 0 and not names["label"].any()
+
+
+def test_the_readme_of_a_run_in_which_every_scan_moved_on_another_grid_of_pictures(
+    depth_networks: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A run of one preset whose pictures have another number of pixels than its
+    pattern has A-scans, with so much motion that both of its scans moved. The README
+    says that every scan moved and that no pixel of a picture lies over a voxel, with
+    the A-scans that read another place from the rows of the scans; and its lines stop
+    with an IndexError, because no scene has pictures of one pixel an A-scan."""
+    restless = {
+        **PATTERN,
+        "export_pixels": 120,
+        "motion": {"event_rate": 3.0, "offset_um": 45.0},
+    }
+    out = written(
+        tmp_path / "out",
+        [1],
+        depth_networks,
+        presets=["plex_3mm"],
+        scans_per_scene=2,
+        params={"presets": {"plex_3mm": restless}},
+    )
+    scans = pd.read_parquet(out / "scans.parquet")
+    assert len(scans) == 2 and (scans["a_scans_displaced"] > 0).all()
+    assert list(scans["pixels"]) == [120, 120]
+    (row,) = scene_rows(out)
+    assert (row["a_scans"], row["pixels"]) == (100, 120)
+    displaced = int(scans["a_scans_displaced"].sum())
+    beside = int(scans["a_scans_beside_field"].sum())
+    text = of_the_truth(out)
+    assert (
+        "unless a second volume read the place. Every one of the 2 scans moved; for a "
+        "scan that does not, voxel (k, i, j) of `shown` is voxel (k, i, j) of the truth, "
+        "and no pixel (i, j) of a picture lies over it: the pictures of every preset of "
+        "this run have another number of pixels than A-scans, and a pixel and a voxel "
+        "meet in millimetres, by the lines for a pixel and for a voxel. In the scans "
+        f"that moved {displaced:,} A-scans read another place (`shift_px`), {beside:,} "
+        "of them beside the field, which no file holds; the truth as such a scan read "
+        "it is in no file, and `truth.volume` of the package draws it from the shifts. "
+        "`shown` is a mask"
+    ) in text
+    assert "have one pixel an A-scan (0 of 1 scene here)" in text
+    monkeypatch.chdir(out)
+    with pytest.raises(IndexError):
+        exec("\n".join(lines_on_the_truth(out)), {})
+
+
 def lines_on_the_truth(out: Path) -> list[str]:
     """The lines of code of the section of a README on the truth in depth."""
     readme = (out / "README.md").read_text(encoding="utf-8")
@@ -5821,6 +6141,40 @@ def test_the_readme_lines_on_the_truth_run_as_written(
     of_scan = arrays_of(two_patterns / "labels" / f"{names['scan']['id']}.npz")
     assert np.abs(names["label"] - of_scan[f"lumen_{names['slab']}"]).max() < 1e-6
     assert names["label"].max() > 0.9
+
+
+def test_the_readme_lines_stop_where_the_scene_that_they_pick_has_no_still_scan(
+    in_depth: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The lines of the README pick the first scene of the table whose pictures have
+    one pixel an A-scan, and a scan of that scene that did not move. Where that scene
+    has no such scan they stop with an IndexError, also in a data set in which another
+    scene of one pixel an A-scan has one; the README says so, and the lines find the
+    scan of the other scene once that scene is the first of the table."""
+    assert (
+        "`label` is right for a scene whose pictures have one pixel an A-scan and "
+        "`not_shown` for a scan that did not move: the lines pick the first such scene "
+        "of `scenes.parquet` and a scan of it that did not move, and stop with an "
+        "`IndexError` where the data set has no such scene, or where that scene has no "
+        "such scan, though another scene may have one. `same` is true"
+    ) in of_the_truth(in_depth)
+    code = "\n".join(lines_on_the_truth(in_depth))
+    out = a_copy(in_depth, tmp_path)
+    monkeypatch.chdir(out)
+    scenes, scans = pd.read_parquet("scenes.parquet"), pd.read_parquet("scans.parquet")
+    first, second = scenes[scenes["pixels"] == scenes["a_scans"]]["scene"]
+    scans.loc[scans["scene"] == first, "a_scans_displaced"] = 1
+    assert (scans[scans["scene"] == second]["a_scans_displaced"] == 0).any()
+    scans.to_parquet("scans.parquet")
+    with pytest.raises(IndexError):
+        exec(code, {})
+    of_second = scenes["scene"] == second
+    in_order = pd.concat([scenes[of_second], scenes[~of_second]])
+    in_order.reset_index(drop=True).to_parquet("scenes.parquet")
+    names: dict[str, Any] = {}
+    exec(code, names)
+    assert names["scan"]["scene"] == second and names["scan"]["a_scans_displaced"] == 0
+    assert names["same"]
 
 
 def test_the_documents_of_the_truth_name_the_package_and_no_place_of_the_machine(
@@ -5974,7 +6328,10 @@ def test_the_codes_and_divisors_of_the_volumes_are_read_from_their_sentences(
         for name in ("piece", "kind", "bed", "calibre_um", "kinds", "beds"):
             without = float(of_truth[name][4])
             assert np.array_equal(arrays[name] == without, none), name
-        assert float(of_truth["lumen"][4]) == 0 and of_truth["layer"][4] == ""
+        assert float(of_truth["lumen"][4]) == 0
+        # a layer is no value of a vessel: the dictionary says that every voxel has one
+        assert of_truth["layer"][4] == "every voxel has one"
+        assert (arrays["layer"][none] > 0).any() and (arrays["layer"][~none] > 0).any()
         assert int(of_truth["centreline"][4]) == arrays["centreline"].min() == -1
         # rows of the segment table, and what they hold of the widest piece
         has = piece >= 0
@@ -6083,6 +6440,229 @@ def test_the_codes_and_divisors_of_the_volumes_are_read_from_their_sentences(
             )
             assert crossing["artery_above"] == int(depths[0] < depths[1])
     assert sides == {True, False}
+
+
+def test_volumes_json_holds_every_entry_of_the_volumes_under_its_keys(
+    in_depth: Path,
+) -> None:
+    """``volumes.json`` holds every entry of ``truth.VOLUMES`` under the same eight
+    keys, in one order, with what the entry has for each; what it holds of five
+    arrays is stated here a second time, as it is written."""
+    held = read_json(in_depth / "volumes.json")
+    assert list(held) == ["format_version", "volumes"]
+    assert held["format_version"] == dataset.FORMAT_VERSION == 1
+    of_volumes = held["volumes"]
+    assert list(of_volumes) == list(truth.VOLUMES) == ["truth", "cells", "shown"]
+    keys = {
+        "type": "dtype",
+        "axes": "axes",
+        "shape": "shape",
+        "unit": "unit",
+        "codes": "codes",
+        "no_vessel": "none",
+        "several_pieces": "several",
+        "definition": "definition",
+    }
+    for folder, arrays in truth.VOLUMES.items():
+        assert list(of_volumes[folder]) == list(arrays), folder
+        for name, entry in arrays.items():
+            of_array = of_volumes[folder][name]
+            assert list(of_array) == list(keys), (folder, name)
+            for key, of_entry in keys.items():
+                expected = entry[of_entry]
+                if key in ("axes", "shape"):
+                    expected = list(expected)
+                elif key == "codes":
+                    expected = [list(code) for code in expected]
+                assert of_array[key] == expected, (folder, name, key)
+    of_piece, of_layer = of_volumes["truth"]["piece"], of_volumes["truth"]["layer"]
+    assert of_piece["type"] == "int32" and of_piece["no_vessel"] == -1
+    assert of_piece["axes"] == ["depth", "row", "column"]
+    assert of_piece["shape"] == ["cells", "a_scans", "a_scans"]
+    assert of_piece["several_pieces"] == (
+        "the larger lumen radius; among equals the earlier row"
+    )
+    assert of_layer["no_vessel"] is None and of_layer["codes"][0] == [0, "above z_ilm"]
+    assert of_volumes["truth"]["lumen"]["several_pieces"] == "the union: counted once"
+    assert of_volumes["cells"]["cover"]["shape"] == ["cells", "4 a_scans", "4 a_scans"]
+    assert of_volumes["shown"]["shift_px"]["shape"] == ["volumes", "a_scans", "a_scans", 2]
+    assert of_volumes["shown"]["shift_px"]["axes"] == ["volume", "row", "column", "x and y"]
+
+
+def test_a_crossing_names_its_scene_its_eye_and_its_number_in_the_scene(
+    in_depth: Path,
+) -> None:
+    """A row of ``crossings.parquet`` names the scene that it is of, the eye of that
+    scene and the number of the crossing in the scene, counted from 0 in the order of
+    the description of its network; the rows of a scene under ``crossing_rows`` name
+    the same."""
+    scenes = pd.read_parquet(in_depth / "scenes.parquet").set_index("scene")
+    crossings = pd.read_parquet(in_depth / "crossings.parquet")
+    assert len(crossings) == scenes["crossings"].sum() > 0
+    assert list(crossings["eye"]) == list(scenes.loc[crossings["scene"], "eye"])
+    assert set(crossings["eye"]) == {0, 1} == set(scenes["eye"])
+    for name, of_scene in crossings.groupby("scene"):
+        assert list(of_scene["crossing"]) == list(range(len(of_scene))), name
+        assert len(of_scene) == scenes.loc[name, "crossings"], name
+    for row in scene_rows(in_depth):
+        listed = row["crossing_rows"]
+        assert [crossing["scene"] for crossing in listed] == [row["scene"]] * len(listed)
+        assert [crossing["eye"] for crossing in listed] == [row["eye"]] * len(listed)
+        assert [crossing["crossing"] for crossing in listed] == list(range(len(listed)))
+        # in the order of the description, of which a field holds a part
+        _, _, meta, _ = interchange.load(in_depth / "networks" / row["scene"])
+        described = [(crossing["x"], crossing["y"]) for crossing in meta["crossings"]]
+        places = [
+            described.index((crossing["x_mm"], crossing["y_mm"])) for crossing in listed
+        ]
+        assert places == sorted(set(places)) and 0 < len(places) < len(described)
+
+
+# The columns of the two tables of the truth in depth that are whole numbers; of the
+# others, those that are no numbers. Every other column is a number with a fraction.
+WHOLE_NUMBERS = {
+    "scenes.parquet": (
+        "eye",
+        "a_scans",
+        "pixels",
+        "first_cell",
+        "cells",
+        "lines",
+        "network_nodes",
+        "network_segments",
+        "voxels_lumen",
+        "voxels_vessel",
+        "voxels_centreline",
+        "first_lumen_cell",
+        "last_lumen_cell",
+        "voxels_two_kinds",
+        "voxels_two_beds",
+        "voxels_artery_and_vein",
+        "centreline_voxels_below_half",
+        "centreline_voxels_without_lumen",
+        "pieces_without_a_line",
+        "lumen_units",
+        "lumen_units_in_vessel",
+        "lumen_units_artery_and_vein",
+        "voxels_truth_only",
+        "voxels_cells_only",
+        "crossings",
+        "crossings_artery_above",
+        "crossings_order_not_as_planned",
+        "crossings_lumens_overlap",
+        "crossings_without_pieces",
+    ),
+    "crossings.parquet": (
+        "eye",
+        "crossing",
+        "row",
+        "column",
+        "artery_piece",
+        "vein_piece",
+        "artery_above",
+    ),
+}
+NO_NUMBERS = {
+    "scenes.parquet": {
+        "scene": "text",
+        "field": "text",
+        "preset": "text",
+        "run": "text",
+        "truth_sha256": "text",
+        "mirrored": "true or false",
+        "lumen_units_by_bed_and_layer": "JSON text",
+    },
+    "crossings.parquet": {"scene": "text", "artery_on_top": "true or false"},
+}
+
+
+def unit_by_name(column: str) -> str | None:
+    """The unit that the name of a column of the scenes or of the crossings says, or
+    None for a name that says none."""
+    if "_mm3" in column:
+        return "mm^3"
+    if column.endswith("_mm") or "_mm_" in column:
+        return "mm"
+    if column.endswith("_um"):
+        return "um"
+    if column.startswith(("voxels_", "centreline_voxels_")):
+        return "voxels"
+    if column.startswith("lumen_units"):
+        return "units"
+    return None
+
+
+def test_the_columns_of_the_scenes_and_of_the_crossings_have_their_kinds_and_units(
+    in_depth: Path,
+) -> None:
+    """The two tables of the truth in depth against the kinds and the units that the
+    specification of their columns gives, stated here a second time: a count is a
+    whole number in the file and in the dictionary, and never a number with a
+    fraction; the dictionary gives every column the kind in which the file holds it,
+    and the unit that the name of the column says."""
+    types_of = {"text": pa.string(), "JSON text": pa.string(), "whole number": pa.int64()}
+    types_of.update({"number": pa.float64(), "true or false": pa.bool_()})
+    described = rows_of_the_dictionary(in_depth)
+    counted = {}
+    for table, whole in WHOLE_NUMBERS.items():
+        schema = pq.read_schema(in_depth / table)
+        assert set(whole) | set(NO_NUMBERS[table]) <= set(schema.names), table
+        with_a_unit = 0
+        for name, held in zip(schema.names, schema.types):
+            pattern = re.sub(
+                r"^(lumen_mm3|length_mm)_(artery|vein|capillary)$", r"\1_<kind>", name
+            )
+            pattern = re.sub(r"^(lumen_mm3|length_mm)_bed\d$", r"\1_bed<n>", pattern)
+            kind = "whole number" if name in whole else NO_NUMBERS[table].get(name, "number")
+            said_kind, said_unit = described[table][pattern][:2]
+            assert said_kind == kind, (table, name, said_kind)
+            assert held == types_of[kind], (table, name, held)
+            unit = unit_by_name(name)
+            if unit is not None:
+                assert said_unit == unit, (table, name, said_unit)
+                with_a_unit += 1
+        counted[table] = (len(schema.names), with_a_unit)
+        columns = {column.name: column for column in dataset.TABLES[table][1]}
+        assert list(described[table]) == list(columns), table
+        for name, cells in described[table].items():
+            assert cells[0] == columns[name].kind and cells[1] == columns[name].unit, name
+    assert counted == {"scenes.parquet": (63, 41), "crossings.parquet": (16, 7)}
+    of_scenes, of_crossings = described["scenes.parquet"], described["crossings.parquet"]
+    assert of_scenes["first_lumen_cell"][1] == "index along depth"
+    assert of_scenes["last_lumen_cell"][1] == "index along depth"
+    assert of_crossings["artery_piece"][1] == "row of the segment table"
+    assert of_crossings["vein_piece"][1] == "row of the segment table"
+    # a count is a whole number in what pandas reads, too
+    scenes = pd.read_parquet(in_depth / "scenes.parquet")
+    assert all(scenes[name].dtype == np.int64 for name in WHOLE_NUMBERS["scenes.parquet"])
+
+
+def test_the_dictionary_says_the_cells_of_a_slab_and_the_layer_of_a_voxel_as_specified(
+    in_depth: Path,
+) -> None:
+    """Three sentences of the dictionary of the volumes, word for word: which depth
+    cells belong to a slab, with the cell at ``first`` and without the cell at
+    ``end``; and that the layer of a voxel counts the surfaces at or above its
+    centre, of which every voxel has a number, with a vessel or without."""
+    described = rows_of_the_dictionary(in_depth)
+    of_cells, of_truth = described["cells/<prefix>.npz"], described["truth/<prefix>.npz"]
+    assert of_cells["slab_first_<slab>"][5] == (
+        "The first depth cell of the slab at the A-scan: index n belongs when first <= n "
+        "< end; cut to the cells of the file."
+    )
+    assert of_cells["slab_end_<slab>"][5] == (
+        "The first depth cell below the slab at the A-scan: index n belongs when first "
+        "<= n < end; cut to the cells of the file."
+    )
+    assert of_truth["layer"][5] == (
+        "How many of the eleven surfaces of the layer file lie at or above the centre of "
+        "the voxel, at the centre of its A-scan. Where several pieces claim a voxel: does "
+        "not depend on pieces."
+    )
+    assert of_truth["layer"][4] == "every voxel has one"
+    assert [
+        name for name, cells in of_truth.items() if cells[4] == "every voxel has one"
+    ] == ["layer"]
 
 
 # ----------------------------------------------------------------------------

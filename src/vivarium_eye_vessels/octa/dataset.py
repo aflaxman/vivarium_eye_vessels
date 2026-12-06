@@ -181,6 +181,12 @@ written; the command makes a usage error of it. Among it:
 - a preset whose A-scans lie more than 20 um apart, unless the networks are of before
   the exchange format: the truth in depth of every scene is drawn on sample lines at
   most 2.5 um apart, eight to an A-scan at the most;
+- a preset whose A-scans lie less than 0.075 um apart, with the same exception: the
+  README of a data set says for the pitch of every preset how many sample lines lie
+  inside a lumen of 6 um along the beam (``truth.THIN_LUMEN_UM``), and that count is
+  made of 320 lines across a lumen at the most (``tubes.MOST_LINES_ACROSS``, four
+  lines to an A-scan), so that such a run would write its scans and could not be
+  closed;
 - a run of which the chain would refuse a scan. The acquisition is asked whether it
   takes the nominal scan of every preset without motion, and then every scan that
   the command is to make, with the settings that the randomiser draws for it
@@ -2081,18 +2087,43 @@ def _number_of(device: Preset) -> int:
 
 
 def _check_pitch(device: Preset) -> None:
-    """Refuse a preset on whose pattern the truth in depth of a scene cannot be drawn:
-    one whose A-scans lie further apart than the rule of the tubes has sample lines
-    for. The truth of every scene is written, so a run with such a preset would stop
-    at its first scene."""
+    """Refuse a preset on whose pattern the truth in depth of a data set cannot be
+    made: one whose A-scans lie further apart than the rule of the tubes has sample
+    lines for, and one whose A-scans lie so close that a thin lumen is more of their
+    sample lines wide than are counted. The truth of every scene is written, so a run
+    with the first would stop at its first scene; and the README says for the pitch of
+    every preset how many sample lines lie inside a thin lumen along the beam
+    (``tubes.lines_inside`` of ``truth.THIN_LUMEN_UM``), so a run with the second
+    would write its scans and could not be closed. The least pitch follows from the
+    thin lumen and from the most lines across a lumen that the count takes
+    (``tubes.MOST_LINES_ACROSS``), and a pitch is refused exactly where the count
+    refuses it, by its arithmetic."""
+    pitch_um = device.field_mm * 1000.0 / device.a_scans
+    pattern = (
+        f"The pattern of the preset {device.name!r} has {device.a_scans:,} A-scans a "
+        f"side over {device.field_mm:g} mm."
+    )
     try:
-        tubes.lines_per_a_scan(device.field_mm * 1000.0 / device.a_scans)
+        lines = tubes.lines_per_a_scan(pitch_um)
     except ValueError as error:
         raise ValueError(
-            f"The pattern of the preset {device.name!r} has {device.a_scans:,} A-scans a "
-            f"side over {device.field_mm:g} mm. {error}, and on those lines the truth in "
-            "depth of every scene of a data set is drawn."
+            f"{pattern} {error}, and on those lines the truth in depth of every scene of "
+            "a data set is drawn."
         ) from None
+    thin_um, most = truth.THIN_LUMEN_UM, tubes.MOST_LINES_ACROSS
+    if thin_um / (pitch_um / lines) > most:
+        # in six digits where they tell the pitch from the bound, and in all if not
+        least_um = lines * thin_um / most
+        said = f"{pitch_um:g}"
+        if not float(said) < least_um:
+            said = repr(pitch_um)
+        raise ValueError(
+            f"{pattern} A pitch of {said} um is below {least_um:g} um: with {lines} "
+            f"sample lines along a side of an A-scan a lumen of {thin_um:g} um is more "
+            f"than {most} lines wide, and the README of a data set says of every pitch "
+            "how many sample lines lie inside such a lumen, a count that is made of "
+            f"{most} lines across at the most."
+        )
 
 
 # ----------------------------------------------------------------------------
@@ -2595,9 +2626,11 @@ def _run(
     refused is a preset with a number that the chain cannot compute with: the
     acquisition is asked whether it takes the nominal scan of each without motion
     (``acquire.check_scan``). And a preset on whose A-scans no truth in depth can be
-    drawn, unless the networks are of before the exchange format. And of a run that is
-    to grow its eyes: a solved flow, and a name or a value of the params that a model of
-    the eye does not take (:func:`_asked_of_the_eye`)."""
+    drawn, or of whose pitch the README of the data set could not say how a thin lumen
+    is counted, unless the networks are of before the exchange format
+    (:func:`_check_pitch`). And of a run that is to grow its eyes: a solved flow, and a
+    name or a value of the params that a model of the eye does not take
+    (:func:`_asked_of_the_eye`)."""
     names = _names(presets, "preset", list(PRESETS))
     names = [name for name in PRESETS if name in names]
     of_fields = tuple(sorted(_fields(fields), key=lambda field: field.code))
@@ -4046,16 +4079,17 @@ def write_dataset(
     the other way round. And a run that is to grow its eyes with ``flow``, or whose
     ``params`` name, in a section that is for an eye, what the model of that section
     does not take. And so is a preset whose A-scans lie more than 20 um apart, on which
-    no truth in depth is drawn, unless ``legacy_networks`` is set. A network whose
-    tables cannot be read or that does not hold its field, an eye that is not finished,
-    an eye or a field that a model of the eye refuses to build, or cannot compute, with
-    the values that it is given, a scene whose truth cannot be drawn (a field at the
-    edge of its network, lumens beyond the depth axis that a volume may have), a scan
-    whose labels are refused, a scene or a scan that runs out of memory, a file of a
-    scene or of a scan that cannot be written and a data set that does not fit its data
-    dictionary are a ``DatasetError``; what was written before stays, and the same call
-    goes on from there. The same arguments give the same files, but for the seconds
-    under ``times/``.
+    no truth in depth is drawn, and one whose A-scans lie less than 0.075 um apart, of
+    which the README could not say how a thin lumen along the beam is counted, unless
+    ``legacy_networks`` is set. A network whose tables cannot be read or that does not
+    hold its field, an eye that is not finished, an eye or a field that a model of the
+    eye refuses to build, or cannot compute, with the values that it is given, a scene
+    whose truth cannot be drawn (a field at the edge of its network, lumens beyond the
+    depth axis that a volume may have), a scan whose labels are refused, a scene or a
+    scan that runs out of memory, a file of a scene or of a scan that cannot be written
+    and a data set that does not fit its data dictionary are a ``DatasetError``; what
+    was written before stays, and the same call goes on from there. The same arguments
+    give the same files, but for the seconds under ``times/``.
     """
     closing = _switch(finish, "finish")
     job = _prepared(

@@ -175,10 +175,10 @@ that retina. The package has no Vivarium dependency.
   kinds and the beds that are there. ``Tubes`` holds the pieces as arrays in um and
   ``Plane`` the A-scans with their sample lines (``lines_per_a_scan``); ``check_tubes``
   refuses by name what cannot be drawn, and ``lines_inside`` says how many sample lines
-  a lumen along the beam can have inside it (at ``PLACES`` places a side, for a lumen
-  of at most 400 um and 320 lines across). The module knows no scene, no file and no
-  table, computes with sums, differences, products, quotients and square roots of
-  64-bit numbers and imports numpy alone.
+  a lumen along the beam can have inside it (at ``PLACES`` places a side, for a lumen of
+  at most 400 um and of at most ``MOST_LINES_ACROSS`` = 320 lines across). The module
+  knows no scene, no file and no table, computes with sums, differences, products,
+  quotients and square roots of 64-bit numbers and imports numpy alone.
 - :mod:`~vivarium_eye_vessels.octa.truth` makes the truth in depth of a scene: what the
   network has in every voxel of a field, one A-scan wide and 5 um deep. ``volume(nodes,
   segments, meta, layer_grid, centre_mm, field_mm, a_scans)`` gives the arrays of a
@@ -242,13 +242,15 @@ that retina. The package has no Vivarium dependency.
   with a solved flow or with a parameter that a model of the eye does not take, one of
   which the chain would refuse a scan (``acquire.check_scan``), a preset with more than
   512 A-scans a side or with pictures of more than 1,024 pixels, which is what keeps a
-  process within 2 GB, and a preset whose A-scans lie more than 20 um apart, on which no
-  truth in depth is drawn. A data set in which a preset that
-  carries the notice rendered a scan says so: its README holds the notice, those presets
-  and the number of scans of each, and names the folders of the volumes of their scenes
-  and scans; ``dataset.json`` holds their names (``noncommercial_presets``), the scenes
-  of each (``noncommercial_scenes``) and the notice (``notice``), and the folders of the
-  harness of such a preset the notice as well.
+  process within 2 GB, a preset whose A-scans lie more than 20 um apart, on which no
+  truth in depth is drawn, and one whose A-scans lie less than 0.075 um apart, of which
+  the README could not count the sample lines inside a thin lumen
+  (``tubes.MOST_LINES_ACROSS``). A data set in which a preset that carries the notice
+  rendered a scan says so: its README holds the notice, those presets and the number of
+  scans of each, and names the folders of the volumes of their scenes and scans;
+  ``dataset.json`` holds their names (``noncommercial_presets``), the scenes of each
+  (``noncommercial_scenes``) and the notice (``notice``), and the folders of the harness
+  of such a preset the notice as well.
 
 The interface, in the order of its use: ``scene.check_network(nodes, segments, meta)``,
 ``surfaces.from_layer_grid(grid) -> Surfaces`` or ``surfaces.flat(depths_um) ->

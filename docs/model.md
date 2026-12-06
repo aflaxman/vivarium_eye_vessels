@@ -1436,10 +1436,10 @@ the seconds and the memory of fields of several sizes, each in a process of its 
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
 minutes, `vnv_capillary_report` with eight eyes and the far fields of two of them 75 minutes.
-The test suite (4,554 tests) took 60 minutes with the data of every test cached and 51 minutes
+The test suite (4,555 tests) took 60 minutes with the data of every test cached and 51 minutes
 with an empty data directory, in which 143 tests are skipped, on four cores that other jobs
 shared (a load of 1 to 2 in the first run and of 1 to 3 in the second, the tests among it), run
-as the three processes that the README names; the 1,910 tests of the OCTA instrument and its
+as the three processes that the README names; the 1,911 tests of the OCTA instrument and its
 measures take 23 of the 60 minutes. Where the machine is less busy it is faster: the tests of
 the Vivarium components took 269 s in one run at a load of 4 to 7 and 149 s in an earlier one.
 What a scene, a scan, its labels and the truth in depth of a scene cost in the OCTA instrument
@@ -4696,8 +4696,14 @@ params file with a name that its section does not have, more than 1,000 scans of
 preset whose pattern has more than 512 A-scans a side or whose picture more than 1,024 pixels,
 and a preset whose A-scans lie more than 20 um apart, unless the run is of `--legacy-networks`:
 the truth in depth of every scene is drawn on sample lines at most 2.5 um apart, eight to an
-A-scan at the most (13.12). A directory that cannot take the data set is refused in the same
-way. So are two things of a run that is to grow its eyes. A solved flow (`--flow`, `flow=True`)
+A-scan at the most (13.12). With the same exception a preset whose A-scans lie less than 0.075
+um apart is refused: the README of a data set says for the pitch of every preset how many
+sample lines lie inside a lumen of 6 um along the beam, and that count is made of 320 lines
+across a lumen at the most (`tubes.MOST_LINES_ACROSS`; four lines to an A-scan make 0.075 um of
+it), so that such a run would write its scans and could not be closed. The door computes the
+least pitch from the two constants and refuses a pitch exactly where the count would; no
+pattern of a device comes within a hundredth of it. A directory that cannot take the data set
+is refused in the same way. So are two things of a run that is to grow its eyes. A solved flow (`--flow`, `flow=True`)
 is refused in a sentence that says why, and that networks which carry a solved flow can still
 be given. And the sections `plexus`, `geometry`, `layers` and `capillaries` of the params are
 asked of the `parameters` of their modules (`plexus`, `geometry`, `layers`, `bed_params`)
@@ -5371,8 +5377,10 @@ times as many places a side the lumen of 12 um on a pitch of 12 um has 46 lines 
 where the table has 47, and that of 40 um on a pitch of 15 um 364 at the most where it has 363;
 for a lumen of 6 um, which the README of a data set prints, both counts agree on six pitches
 from 9.4 to 18.8 um. The function takes a lumen of up to 400 um, the widest that the instrument
-reads, that is at most 320 of its sample lines wide: its arrays grow with the square of the
-lines across a lumen, and a wider lumen or a finer pitch is refused by name.
+reads, that is at most 320 of its sample lines wide (`tubes.MOST_LINES_ACROSS`): its arrays grow
+with the square of the lines across a lumen, and a wider lumen or a finer pitch is refused by
+name. A data set asks that number at its door, so that no run is begun whose README would need
+the count of a lumen of 6 um on a finer pitch than 0.075 um (13.8).
 
 | Preset: pitch, lines, their distance | Lumen of 4 um | 6 um | 8 um | 12 um | 40 um |
 |---|---|---|---|---|---|

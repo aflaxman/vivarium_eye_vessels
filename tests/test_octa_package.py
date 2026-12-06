@@ -340,6 +340,7 @@ PUBLIC = {
     ),
     "tubes": (
         "PLACES",
+        "MOST_LINES_ACROSS",
         "Tubes",
         "Plane",
         "lines_per_a_scan",

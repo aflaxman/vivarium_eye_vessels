@@ -5764,6 +5764,123 @@ def test_a_pitch_above_20_um_is_a_usage_error_before_an_eye_is_grown(
     assert job.run.settings["truth"] == {"written": False}
 
 
+def test_a_pitch_too_fine_for_the_readme_is_a_usage_error_before_an_eye_is_grown(
+    networks: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The README of a data set says for the pitch of every preset how many sample
+    lines lie inside a thin lumen along the beam, and that count is made of a lumen of
+    320 lines across at the most. A preset whose A-scans lie so close that a lumen of
+    6 um is wider in lines, which only a params file can give, would have its scans
+    written and could then not be closed: it is refused before a run begins, with its
+    name, its field and its A-scans, by the function and by the command. The least
+    pitch follows from the thin lumen and from the bound of the count, and a pitch is
+    refused exactly where the count refuses it. At the least pitch a run is taken, and
+    so is a run of networks of before the exchange format, whose README has no such
+    count."""
+    out = tmp_path / "out"
+    fine = {"presets": {"plex_6mm": {"field_mm": 0.0044, "a_scans": 64, "b_scans": 64}}}
+    said = (
+        "The pattern of the preset 'plex_6mm' has 64 A-scans a side over 0.0044 mm. A "
+        "pitch of 0.06875 um is below 0.075 um: with 4 sample lines along a side of an "
+        "A-scan a lumen of 6 um is more than 320 lines wide, and the README of a data "
+        "set says of every pitch how many sample lines lie inside such a lumen, a count "
+        "that is made of 320 lines across at the most."
+    )
+
+    with pytest.raises(ValueError, match=re.escape(said)):
+        written(out, [3], networks, presets=["plex_6mm"], params=fine, amount=0.0)
+
+    assert not out.exists()
+    asked = ["--eyes", "3", "--presets", "plex_6mm", "--fields", "fovea", "--amount", "0"]
+    asked += ["--networks", str(networks), "--params", str(a_params_file(tmp_path, fine))]
+    result = CliRunner().invoke(dataset.main, [str(out), *asked])
+    assert result.exit_code == 2 and isinstance(result.exception, SystemExit)
+    assert said in sentences(result.output) and not out.exists()
+    # the least pitch is that of the count: the thin lumen over the most lines across
+    # a lumen that are counted, times the sample lines along a side of an A-scan
+    lines = tubes.lines_per_a_scan(0.06875)
+    least_um = lines * truth.THIN_LUMEN_UM / tubes.MOST_LINES_ACROSS
+    assert (lines, truth.THIN_LUMEN_UM, tubes.MOST_LINES_ACROSS, least_um) == (
+        4,
+        6.0,
+        320,
+        0.075,
+    )
+
+    # a pitch is refused by the door exactly where the count refuses it: the count is
+    # asked for the pitch of a scene, and stopped where it makes its first array
+    class ArrayMade(Exception):
+        pass
+
+    def no_array(*asked: object, **named: object) -> None:
+        raise ArrayMade
+
+    at_the_bound = 64 * least_um / 1000.0
+    sides = [at_the_bound]
+    for _ in range(48):
+        sides = [math.nextafter(sides[0], 0.0), *sides, math.nextafter(sides[-1], 1.0)]
+    sides += [0.001, 0.0044, 0.0047, 0.0049, 0.005, 0.064, 1.0]
+    devices = [
+        preset("plex_6mm", field_mm=side, a_scans=64, b_scans=64, export_pixels=64)
+        for side in sides
+    ]
+    verdicts = []
+    with monkeypatch.context() as patch:
+        patch.setattr(np, "arange", no_array)
+        for device in devices:
+            pitch_um = scene.Grid((0.0, 0.0), device.field_mm, device.a_scans, 0, 1).pitch_um
+            try:
+                tubes.lines_inside(truth.THIN_LUMEN_UM, pitch_um)
+            except ArrayMade:
+                counted = True
+            except ValueError as error:
+                assert "is more than 320 of them wide" in str(error), device.field_mm
+                counted = False
+            try:
+                dataset._check_pitch(device)
+            except ValueError as error:
+                assert "um is below 0.075 um" in str(error), device.field_mm
+                taken = False
+            else:
+                taken = True
+            assert taken is counted, (device.field_mm, pitch_um)
+            verdicts.append(taken)
+    assert verdicts[:48] == [False] * 48 and verdicts[48:97] == [True] * 49
+    assert verdicts[97:] == [False, False, False, True, True, True, True]
+    # a pitch a last digit below the bound is said in the digits that tell it from it
+    with pytest.raises(
+        ValueError, match=re.escape("A pitch of 0.07499999999999998 um is below 0.075 um")
+    ):
+        dataset._check_pitch(devices[47])
+
+    # at the least pitch a run is taken
+    least = {"presets": {"plex_6mm": {"field_mm": 0.0048, "a_scans": 64, "b_scans": 64}}}
+    assert 0.0048 * 1000.0 / 64 == least_um
+    job = begun(
+        tmp_path / "taken", [3], networks, presets=["plex_6mm"], params=least, amount=0.0
+    )
+    assert job.run.settings["truth"] == {"written": True}
+    # no pattern of the six presets comes within a hundredth of such a pitch
+    for name, record in PRESETS.items():
+        assert 1000.0 * record.field_mm / record.a_scans > 100.0 * least_um, name
+    # networks of before the exchange format get no truth and no such count, and take
+    # the pattern
+    given = tmp_path / "before_the_format"
+    given.mkdir()
+    saved_as_before_the_format(given, "e00002_ffovea", little_eye())
+    job = begun(
+        tmp_path / "legacy",
+        [2],
+        given,
+        presets=["plex_6mm"],
+        params=fine,
+        amount=0.0,
+        legacy_networks=True,
+        flow=True,
+    )
+    assert job.run.settings["truth"] == {"written": False}
+
+
 def test_a_scene_whose_truth_cannot_be_drawn_stops_the_run_by_name(tmp_path: Path) -> None:
     """What the scene of the instrument takes and the truth in depth does not is found
     when the truth of the scene is drawn: lumens that need a depth axis of more cells

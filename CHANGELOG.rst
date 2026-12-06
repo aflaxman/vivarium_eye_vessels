@@ -46,7 +46,7 @@
      of those places and no bounds. It refuses by name, before an array
      is made, a lumen of more than 400 um, the widest that the
      instrument reads, and one that is more than 320 of its sample
-     lines wide
+     lines wide (``MOST_LINES_ACROSS``)
    - **The truth of a scene** (``octa/truth.py``). ``volume(nodes,
      segments, meta, layer_grid, centre_mm, field_mm, a_scans)`` gives
      the arrays of a truth file from the tables of a network and reads
@@ -135,15 +135,19 @@
      data set has none; the section says so, and what a strand is
    - **What is refused.** A preset whose A-scans lie more than 20 um
      apart is a usage error before a run begins, unless the run is of
-     ``--legacy-networks``. A scene whose truth cannot be drawn ends a
-     run by its name and leaves what was written: a field at the edge
-     of its network (a truth needs the widest lumen radius and half the
-     longest piece of the tables to spare beyond its field), lumens
+     ``--legacy-networks``. So is one whose A-scans lie less than 0.075
+     um apart: the README counts for every pitch the sample lines inside
+     a lumen of 6 um, which ``tubes.lines_inside`` does for 320 lines
+     across a lumen at the most, so that such a run would write its
+     scans and could not be closed. A scene whose truth cannot be drawn
+     ends a run by its name and leaves what was written: a field at the
+     edge of its network (a truth needs the widest lumen radius and half
+     the longest piece of the tables to spare beyond its field), lumens
      that need more than 128 depth cells, and a network that the
-     exchange format refuses. A file of a scene or of a scan that
-     cannot be written, as on a full disk, ends a run the same way, in
-     one sentence that names the file: a part of it may be left, and
-     the same command writes the scene or the scan without a row again
+     exchange format refuses. A file of a scene or of a scan that cannot
+     be written, as on a full disk, ends a run the same way, in one
+     sentence that names the file: a part of it may be left, and the
+     same command writes the scene or the scan without a row again
    - **What it costs, and what is known of its limits.** On stand-in
      networks, on four cores that other jobs shared: a scene of 3 mm on
      300 A-scans with its truth, the numbers of its row and its cells
@@ -169,17 +173,17 @@
      with their sizes and every cost
    - **Tests.** 28 tests of the rule on planted tubes
      (``tests/test_octa_tubes.py``), 35 of the truth of a scene
-     (``tests/test_octa_truth.py``), 46 more of the data set
-     (``tests/test_octa_dataset.py``, 208 now) and one of packaging: the
+     (``tests/test_octa_truth.py``), 47 more of the data set
+     (``tests/test_octa_dataset.py``, 209 now) and one of packaging: the
      truth in depth adds no requirement, no console script and no data
      file. Stored digests hold the arrays of one planted set of tubes
      and of the truth of a stand-in network, on three Python versions
-     with two versions of numpy on one machine. The suite has 4554 tests
-     with them, 1910 of them of the instrument and its measures; eight
+     with two versions of numpy on one machine. The suite has 4555 tests
+     with them, 1911 of them of the instrument and its measures; eight
      tests run a scene, its truth in depth, its scans or its labels in a
      process of their own, and the largest of those processes, a scene
      at the bound of a data set with its truth on the most depth cells,
-     reaches 1.96 to 1.98 GB; and tests hold the 158 names that the
+     reaches 1.96 to 1.98 GB; and tests hold the 159 names that the
      thirteen modules of the instrument give to others
 
  - The capillary beds meet the OCTA instrument: ``octa_dataset`` grows

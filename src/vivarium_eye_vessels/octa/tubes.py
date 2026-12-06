@@ -112,12 +112,15 @@ import numpy as np
 # Places of the axis of a lumen along each side of the square between sample lines, at
 # which :func:`lines_inside` counts.
 PLACES = 256
+# How many sample lines a lumen may be wide for :func:`lines_inside` to count the lines
+# inside it: as many as the widest lumen that the instrument reads is on lines 1.25 um
+# apart, below which eight lines to an A-scan do not go. The count takes memory and time
+# with the square of that number. Whoever is to count the lines of a lumen on a pitch
+# asks this number first whether the count can be made.
+MOST_LINES_ACROSS = 320
 # The widest lumen of which :func:`lines_inside` counts the lines, um, which is the
-# widest that the instrument reads; and how many sample lines a lumen may be wide
-# there: as many as that lumen is on lines 1.25 um apart, below which eight lines to an
-# A-scan do not go. The count takes memory and time with the square of that number.
+# widest that the instrument reads.
 _WIDEST_LUMEN_UM = 400.0
-_MOST_LINES_ACROSS = 320
 
 # Sample lines are at most this far apart, um; their number along a side of an A-scan
 # is one of these, and each has its whole steps of depth to a um.
@@ -461,9 +464,10 @@ def lines_inside(diameter_um: float, pitch_um: float) -> tuple[int, int]:
     The count takes memory and time with the square of the lines across the lumen, so
     ``ValueError`` names, before an array is made, a diameter above 400 um, the widest
     lumen that the instrument reads, a pitch whose sample lines are no distance above
-    0 apart, and a lumen that is more than 320 of its sample lines wide: as many as a
-    lumen of 400 um is on lines 1.25 um apart, below which eight lines to an A-scan do
-    not go.
+    0 apart, and a lumen that is more than ``MOST_LINES_ACROSS`` = 320 of its sample
+    lines wide (``diameter_um`` over the distance of the lines is above that number):
+    as many as a lumen of 400 um is on lines 1.25 um apart, below which eight lines to
+    an A-scan do not go.
     """
     pitch = _positive(pitch_um, "pitch_um")
     apart = pitch / lines_per_a_scan(pitch)
@@ -478,10 +482,10 @@ def lines_inside(diameter_um: float, pitch_um: float) -> tuple[int, int]:
         raise ValueError(
             f"pitch_um must leave the sample lines a distance above 0 apart, not {pitch_um!r}"
         )
-    if diameter / apart > _MOST_LINES_ACROSS:
+    if diameter / apart > MOST_LINES_ACROSS:
         raise ValueError(
             f"pitch_um of {pitch_um!r} leaves the sample lines {apart!r} um apart, and a "
-            f"diameter_um of {diameter_um!r} is more than {_MOST_LINES_ACROSS} of them wide: "
+            f"diameter_um of {diameter_um!r} is more than {MOST_LINES_ACROSS} of them wide: "
             "the count of the sample lines inside a lumen takes memory and time with the "
             "square of that number"
         )

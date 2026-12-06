@@ -96,6 +96,13 @@
      model that made the network, and names the modules that explain
      each name. Of the files of a data set these two documents change,
      and nothing else
+   - **The evidence of a slab that is rendered.** The evidence of the
+     slab ``retina`` of the two PLEX Elite presets was written before
+     there was an acquisition and said that the slab was not rendered
+     yet. The acquisition renders it, and ``dataset.json`` printed those
+     words beside the pictures of the slab: they are gone from the three
+     entries of each of the two presets. No number, form or digest of a
+     preset changes
    - **Documents.** The block of Python with which ``README.rst`` shows
      a scan of the instrument uses ``plex_3mm``, a preset that carries
      no notice, and is run by a test as every block of the page is. The

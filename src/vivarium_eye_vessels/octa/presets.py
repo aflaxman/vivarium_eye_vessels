@@ -1311,7 +1311,7 @@ _row(
 )
 _WHOLE_RETINA = (
     f"P: the slab of the whole retina as {_AROMA} exports it, from the inner surface to "
-    "the surface fitted to the pigment epithelium. Not rendered yet."
+    "the surface fitted to the pigment epithelium."
 )
 _row("slabs.retina.top", (_NO_SLAB, _ILM, _ILM), _WHOLE_RETINA)
 _row("slabs.retina.bottom", (_NO_SLAB, ("RPE", 0.0), ("RPE", 0.0)), _WHOLE_RETINA)
@@ -1319,7 +1319,7 @@ _row("slabs.retina.removal", (_NO_SLAB, False, False), _FROM_THE_TOP)
 _row(
     "slabs.retina.gain",
     (_NO_SLAB, 1.0, 1.0),
-    "A: 1, as the gains of the other slabs of this device; not fitted and not rendered.",
+    "A: 1, as the gains of the other slabs of this device; not fitted.",
 )
 # --- static noise of the inner and of the outer zone -------------------------
 _ZONE_BOUND = (

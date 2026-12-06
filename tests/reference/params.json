@@ -1,0 +1,379 @@
+{
+ "margin": 0.4,
+ "halo": 1.0,
+ "fine_inset": 0.2,
+ "piece": 0.0125,
+ "tree_piece": 0.012,
+ "axis_pitch": 0.02,
+ "step": 0.01,
+ "cell": 0.012,
+ "rounds": 24,
+ "lattice": 0.02,
+ "hard": 0.45,
+ "least_length": 3.0,
+ "drive": [
+  1.3,
+  0.53,
+  0.4
+ ],
+ "response": [
+  0.55,
+  0.55,
+  0.78
+ ],
+ "seed_c": [
+  0.15,
+  0.3,
+  0.3
+ ],
+ "seed_dev_deg": [
+  18.0,
+  45.0,
+  18.0
+ ],
+ "seed_dev_tight": 0.5,
+ "third": [
+  0.1,
+  0.4,
+  0.25
+ ],
+ "third_angle_deg": [
+  70.0,
+  110.0,
+  60.0,
+  120.0,
+  60.0,
+  110.0
+ ],
+ "far": [
+  1.15,
+  1.05,
+  1.0
+ ],
+ "far_even": [
+  0.0,
+  0.5,
+  0.5
+ ],
+ "second_at": 12,
+ "second_dev_deg": 25.0,
+ "branch_least": 4,
+ "branch_mean": [
+  14.0,
+  9.0,
+  9.0
+ ],
+ "branch_angle_deg": [
+  50.0,
+  85.0,
+  50.0,
+  85.0,
+  40.0,
+  70.0
+ ],
+ "branch_until": 14,
+ "room": 0.81,
+ "room_probes": [
+  0.4,
+  0.7,
+  1.0
+ ],
+ "room_least": 0.02,
+ "room_most": 0.08,
+ "dive": [
+  1,
+  1,
+  0
+ ],
+ "life": [
+  12,
+  30
+ ],
+ "reach": 0.024,
+ "cone_deg": [
+  45.0,
+  75.0,
+  55.0
+ ],
+ "tip_reach": 0.011,
+ "own_after": 6,
+ "birth_clear": 0.004,
+ "last_reach": 0.024,
+ "align": [
+  0.35,
+  0.22,
+  0.35
+ ],
+ "align_cross": 0.06,
+ "wobble_deg": [
+  4.0,
+  12.0,
+  12.0
+ ],
+ "wobble_steps": [
+  6,
+  4,
+  6
+ ],
+ "turn_cap_deg": 40.0,
+ "barrier_turn_deg": 38.0,
+ "rim_split": 0.3,
+ "tiny": 0.0006,
+ "gather": 0.8,
+ "gather_power": 0.4,
+ "gather_reach": 0.3,
+ "widest_venous": 1.75,
+ "widest_arterial": 1.3,
+ "lumen_base": 0.95,
+ "lumen_sd": [
+  0.14,
+  0.1,
+  0.1
+ ],
+ "ripple": 0.11,
+ "ripple_lengths": [
+  0.025,
+  0.07
+ ],
+ "ring_depth": 0.08,
+ "ring_warp": 0.15,
+ "density_noise": 0.12,
+ "density_lengths": [
+  0.25,
+  0.7
+ ],
+ "foveal_dip": [
+  0.17,
+  0.03,
+  0.27,
+  0.75
+ ],
+ "vessel_band": 0.012,
+ "ring_spacing": 0.032,
+ "ring_band": 0.004,
+ "ring_shift": 1.0,
+ "ring_offset": 0.0015,
+ "ring_arc_nodes": 6,
+ "ring_warp_reach": [
+  0.004,
+  0.034
+ ],
+ "ring_spoke_every": 0.11,
+ "ring_spoke_lean_deg": [
+  35.0,
+  70.0
+ ],
+ "edge_band": [
+  0.02,
+  0.045
+ ],
+ "edge_shift": 0.15,
+ "edge_rough": [
+  0.02,
+  0.022
+ ],
+ "edge_rough_lengths": [
+  0.06,
+  0.18
+ ],
+ "zone_keep_deep": 0.015,
+ "axis_lengths": [
+  0.4,
+  1.0
+ ],
+ "axis_noise": [
+  0.25,
+  0.35,
+  0.1
+ ],
+ "axis_av": [
+  1.0,
+  0.5
+ ],
+ "axis_av_reach": 0.3,
+ "axis_radial": 0.25,
+ "axis_rim_from": [
+  0.02,
+  0.08
+ ],
+ "axis_rim": [
+  0.08,
+  0.16
+ ],
+ "axis_rim_share": [
+  0.5,
+  0.5
+ ],
+ "axis_rim_lengths": [
+  0.15,
+  0.4
+ ],
+ "axis_around": [
+  0.3,
+  0.6
+ ],
+ "axis_radial_reach": [
+  0.35,
+  0.7
+ ],
+ "axis_vortex": 2.5,
+ "axis_vortex_reach": [
+  0.3,
+  0.5
+ ],
+ "swirl_deg": 30.0,
+ "axis_foot_lean": 0.5,
+ "rise_reach": 0.05,
+ "under_gap_um": 2.0,
+ "under_reach_um": [
+  4.0,
+  20.0
+ ],
+ "icp_levels": [
+  0.8,
+  0.2
+ ],
+ "icp_keep_um": 4.5,
+ "icp_level_run": 0.025,
+ "sleeve_scale": 1.0,
+ "sleeve_ragged": [
+  0.3,
+  0.1,
+  0.3
+ ],
+ "sleeve_kept_um": [
+  12.0,
+  20.0
+ ],
+ "sleeve_twig_um": [
+  15.0,
+  20.0
+ ],
+ "sleeve_from_ring": [
+  0.05,
+  0.15
+ ],
+ "sleeve_least_um": 2.0,
+ "sleeve_band": 0.002,
+ "artery_on_top": [
+  0.77,
+  0.62
+ ],
+ "crossing_cell": 0.02,
+ "crossing_gap_um": 2.0,
+ "warp_um": 4.5,
+ "warp_lengths": [
+  0.045,
+  0.14
+ ],
+ "sinuous": 0.05,
+ "points": 240.0,
+ "twig_reach": 0.3,
+ "apart": 0.1,
+ "vein_strip_from_um": 15.0,
+ "spare_drains": 0.12,
+ "twig_ports_under_um": 15.0,
+ "ring_twig_reach": 0.035,
+ "arms_icp_feed": [
+  3,
+  0.085
+ ],
+ "arms_icp_drain": [
+  2,
+  0.085
+ ],
+ "arms_dcp_feed": [
+  2,
+  0.085
+ ],
+ "arms_dcp_drain": [
+  3,
+  0.085
+ ],
+ "arms_dcp_foot": [
+  3,
+  0.085
+ ],
+ "landings": [
+  1,
+  2
+ ],
+ "flow_per_landing": 0.0006,
+ "collecting_begins": 0.8,
+ "bridges": [
+  9.0,
+  1.7
+ ],
+ "bridges_edge": 8.5,
+ "deep_inlets": [
+  25.0,
+  0.09
+ ],
+ "tip_tie_reach": 0.08,
+ "a1": 1.22,
+ "a2": 1.58,
+ "a3": 2.2,
+ "v1": 1.42,
+ "v2": 1.75,
+ "v3": 2.9,
+ "lumen_clip": [
+  0.62,
+  1.45
+ ],
+ "vessel_lumen_sd": 0.1,
+ "prune_reach": 0.5,
+ "prune_check_shrink": 0.3,
+ "stems": 0,
+ "keep_um": [
+  15.0,
+  23.5
+ ],
+ "keep_radii": [
+  0.8,
+  1.2
+ ],
+ "stem_give": 1.2,
+ "stem_tip_share": 0.5,
+ "stem_piece": 0.025,
+ "stem_least": 0.008,
+ "label_um": 15.0,
+ "artery_fed_straight": 0.21,
+ "venous_kinds": [
+  0.33,
+  0.25,
+  0.155,
+  0.18,
+  0.05,
+  0.025,
+  0.01
+ ],
+ "deep_cover": 0.45,
+ "collecting_apart": 0.4,
+ "collecting_from_terminal": 0.26,
+ "rpc_spacing_um": [
+  46.0,
+  0.065,
+  30.0
+ ],
+ "rpc_full_um": 38.0,
+ "rpc_more": 0.75,
+ "rpc_length": 0.45,
+ "rpc_length_range": [
+  0.25,
+  0.7
+ ],
+ "rpc_depth": [
+  0.25,
+  0.9
+ ],
+ "rpc_join": 0.09,
+ "rpc_reach": 0.3,
+ "demand_kernel": 0.35,
+ "haematocrit": [
+  0.42,
+  0.36
+ ],
+ "artery_pressure": 62.0,
+ "vein_pressure": 18.0,
+ "cell_free_layer": 0.9
+}

@@ -46,6 +46,7 @@ CONSOLE_SCRIPTS = {
     "vnv_contact_sheet": "vivarium_eye_vessels.vnv.contact_sheet:main",
     "vnv_report": "vivarium_eye_vessels.vnv.report:main",
     "vnv_blind_panel": "vivarium_eye_vessels.vnv.panel:main",
+    "vnv_capillary_report": "vivarium_eye_vessels.vnv.capillary_report:main",
 }
 
 # The files of the package that are not Python modules, by the package whose directory

@@ -1,9 +1,9 @@
 """The exchange format of a network: what is saved comes back bit for bit, and what breaks
 a rule of the format is refused with a message that names the rule.
 
-The network of these tests is made by hand: pieces of an artery, of its twig and of a
-vein as the node table would give them, and a vessel or more of every other role, in a
-field of 0.2 mm. The tests put its rows into the order of the format with code of their
+The network of these tests is made by hand: pieces of an artery, of a stem on its twig
+and of a vein as they are drawn of the node table, and a vessel or more of every other
+role, in a field of 0.2 mm. The tests put its rows into the order of the format with code of their
 own, and they hold the names, types and codes of the format as literals, so that the
 rules are stated twice. Each rule is then broken by itself, and the refusal has to say
 which one it was.
@@ -32,17 +32,16 @@ from vivarium_eye_vessels.retina import ARTERY, VEIN, interchange
 CAPILLARY = 3
 # The format as it is written down, so that a change of it is a change of these lines.
 ROLES = [
-    "kept vessel of the node table",
-    "pathway vessel of the node table",
-    "feeding arteriole",
-    "postcapillary venule",
-    "diving arteriole",
-    "terminal arteriole of the deep bed",
-    "venule of the intermediate bed",
+    "kept segment of the node table",
+    "stem",
+    "arteriole of a bed",
+    "venule of a bed",
+    "arteriole between beds",
+    "venule between beds",
     "collecting venule of the deep bed",
-    "converging venule of the deep bed",
     "capillary of a bed",
     "terminal ring",
+    "innermost capillary of a deeper bed",
     "radial capillary of the nerve fibre layer",
     "capillary between beds",
 ]
@@ -52,30 +51,32 @@ KINDS_OF_ROLE = {
     2: {ARTERY},
     3: {VEIN},
     4: {ARTERY},
-    5: {ARTERY},
+    5: {VEIN},
     6: {VEIN},
-    7: {VEIN},
-    8: {VEIN},
+    7: {CAPILLARY},
+    8: {CAPILLARY},
     9: {CAPILLARY},
     10: {CAPILLARY},
     11: {CAPILLARY},
-    12: {CAPILLARY},
 }
 BEDS_OF_ROLE = {
     0: {1},
     1: {1},
-    2: {4},
-    3: {4},
+    2: {0, 1, 2, 3},
+    3: {0, 1, 2, 3},
     4: {4},
-    5: {3},
-    6: {4},
-    7: {4},
-    8: {3},
-    9: {0, 1, 2, 3},
-    10: {1},
-    11: {0},
-    12: {4},
+    5: {4},
+    6: {3},
+    7: {1, 2, 3},
+    8: {1},
+    9: {2, 3},
+    10: {0},
+    11: {4},
 }
+# The drawn pieces, the pieces that can belong to a pathway, and the terminal ring.
+TREE_ROLES = (0, 1)
+PATHWAY_ROLES = (1, 2, 3, 4, 5, 6)
+RING_ROLE = 8
 NODE_TYPES = {
     "x": "float64",
     "y": "float64",
@@ -129,7 +130,7 @@ DESCRIPTION_KEYS = [
 # three of them, and those that are lists of dicts, with the keys of every entry.
 KEYS_OF_DICTS: Dict[str, List[str]] = {
     "field": ["centre", "side", "margin", "built_beyond", "to_fine_edge"],
-    "anat": ["disc", "disc_radius", "fovea"],
+    "anat": ["disc", "disc_radius", "fovea", "eye"],
     "traits": [],
     "avascular_zone": [
         "outline_mm",
@@ -137,15 +138,34 @@ KEYS_OF_DICTS: Dict[str, List[str]] = {
         "smooth_outline_deg_mm",
         "moved_by_vessels",
     ],
-    "flow": [],
+    "flow": ["solved", "note"],
     "parameters": [],
     "provenance": [],
 }
+# What the description of a flow that was solved has beside these two, the keys of each
+# of its roots, and those of what was not solved.
+SOLVED_FLOW_KEYS = [
+    "blood_flow_mm3_s",
+    "haematocrit",
+    "artery_pressure_mmhg",
+    "vein_pressure_mmhg",
+    "cell_free_layer_um",
+    "roots",
+    "roots_below",
+    "veins_giving",
+    "largest_imbalance",
+    "unsolved",
+]
+ROOT_KEYS = ["node", "vessel", "x", "y", "inflow_mm3_s", "tree_mmhg", "solved_mmhg"]
+UNSOLVED_KEYS = ["parts", "pieces", "length_mm"]
 KEYS_OF_ENTRIES: Dict[str, List[str]] = {
     "pathways": ["key", "vessel", "kind", "widened", "x", "y", "flow_mm3_s"],
     "collecting_venules": ["x", "y", "pathway"],
     "crossings": ["x", "y", "artery_on_top"],
 }
+# The traits that the eye of an anatomy has, as numbers above 0: the factor on every
+# lumen of the eye, and the further factor on those of its veins.
+CALIBER_TRAITS = ["caliber", "vein_to_artery"]
 
 Point = Tuple[float, float, float, int]
 Piece = Tuple[str, str, int, int, int, float, float, int, int, int]
@@ -158,7 +178,7 @@ POINTS: Dict[str, Point] = {
     "artery_11": (0.00, 0.05, 0.030, 11),
     "artery_cut_12": (0.06, 0.05, 0.030, -1),
     "artery_12": (0.12, 0.05, 0.030, 12),
-    # its twig, a pathway vessel: row 13, in two pieces
+    # a stem on its twig: row 13, in two pieces
     "twig_cut": (0.00, 0.03, 0.030, -1),
     "twig_13": (0.00, 0.01, 0.030, 13),
     # a vein along y = -0.08 whose parent lies at positive x: row 21, cut where two
@@ -197,21 +217,21 @@ PIECES: List[Piece] = [
     ("vein_root_far", "vein_root", 0, VEIN, 1, 0.025, -2.8e-3, -1, -1, 21),
     ("vein_root", "vein_cut", 0, VEIN, 1, 0.025, -2.5e-3, -1, -1, 21),
     ("vein_cut", "vein_21", 0, VEIN, 1, 0.025, -2.5e-3, -1, -1, 21),
-    ("twig_13", "s1", 2, ARTERY, 4, 0.0055, 5.0e-4, 201, 111, -1),
-    ("s1", "s2", 9, CAPILLARY, 1, 0.0032, 1.2e-4, 301, -1, -1),
-    ("s1", "s3", 9, CAPILLARY, 1, 0.0030, 0.8e-4, 302, -1, -1),
-    ("s3", "s4", 10, CAPILLARY, 1, 0.0031, 0.8e-4, 303, -1, -1),
-    ("n1", "n2", 11, CAPILLARY, 0, 0.0029, float("nan"), 304, -1, -1),
-    ("n2", "s4", 12, CAPILLARY, 4, 0.0033, -0.8e-4, 305, -1, -1),
-    ("s2", "vein_root", 3, VEIN, 4, 0.0049, 1.2e-4, 202, 222, -1),
+    ("twig_13", "s1", 2, ARTERY, 1, 0.0055, 5.0e-4, 201, 111, -1),
+    ("s1", "s2", 7, CAPILLARY, 1, 0.0032, 1.2e-4, 301, -1, -1),
+    ("s1", "s3", 7, CAPILLARY, 1, 0.0030, 0.8e-4, 302, -1, -1),
+    ("s3", "s4", 8, CAPILLARY, 1, 0.0031, 0.8e-4, 303, -1, -1),
+    ("n1", "n2", 10, CAPILLARY, 0, 0.0029, float("nan"), 304, -1, -1),
+    ("n2", "s4", 11, CAPILLARY, 4, 0.0033, -0.8e-4, 305, -1, -1),
+    ("s2", "vein_root", 3, VEIN, 1, 0.0049, 1.2e-4, 202, 222, -1),
     ("s1", "i1", 4, ARTERY, 4, 0.0055, 3.0e-4, 203, 111, -1),
-    ("i1", "i2", 9, CAPILLARY, 2, 0.0034, 1.0e-4, 306, -1, -1),
-    ("i2", "vein_root", 6, VEIN, 4, 0.0060, 1.0e-4, 204, 222, -1),
+    ("i1", "i2", 7, CAPILLARY, 2, 0.0034, 1.0e-4, 306, -1, -1),
+    ("i2", "vein_root", 5, VEIN, 4, 0.0060, 1.0e-4, 204, 222, -1),
     ("i1", "d1", 4, ARTERY, 4, 0.0042, 2.0e-4, 205, 111, -1),
-    ("d1", "d2", 5, ARTERY, 3, 0.0042, 2.0e-4, 206, 111, -1),
+    ("d1", "d2", 2, ARTERY, 3, 0.0042, 2.0e-4, 206, 111, -1),
     ("d2", "d3", 9, CAPILLARY, 3, 0.0035, 2.0e-4, 307, -1, -1),
-    ("d3", "d4", 8, VEIN, 3, 0.0049, 2.0e-4, 207, 333, -1),
-    ("d4", "vein_root_far", 7, VEIN, 4, 0.0094, 2.0e-4, 208, 333, -1),
+    ("d3", "d4", 6, VEIN, 3, 0.0049, 2.0e-4, 207, 333, -1),
+    ("d4", "vein_root_far", 5, VEIN, 4, 0.0094, 2.0e-4, 208, 333, -1),
 ]
 NOT_SOLVED = ("n1", "n2")
 # The largest x of the middle of a piece: that of the piece from vein_20 to vein_root_far.
@@ -307,7 +327,7 @@ def description() -> Dict[str, Any]:
             "disc_radius": 0.9,
             "fovea": [0.0, 0.0],
             "cup_radius": 0.4,
-            "eye": {"caliber": 1.03},
+            "eye": {"caliber": 1.03, "vein_to_artery": 0.97, "faz_radius": 0.28},
         },
         "traits": {"pit_width": 1.02, "t_crit": 67.5},
         "roles": list(ROLES),
@@ -315,7 +335,7 @@ def description() -> Dict[str, Any]:
             "outline_mm": [[-0.03, -0.02], [-0.05, 0.0], [-0.04, 0.03], [-0.01, 0.02]],
             "ring_outline_deg_mm": [[angle, 0.30 + angle / 3600] for angle in directions],
             "smooth_outline_deg_mm": [[angle, 0.31] for angle in directions],
-            "moved_by_vessels": {"share": 0.0, "largest_mm": 0.0},
+            "moved_by_vessels": None,
         },
         "pathways": [
             {
@@ -335,14 +355,45 @@ def description() -> Dict[str, Any]:
         ],
         "collecting_venules": [{"x": 0.09, "y": 0.0, "pathway": 333}],
         "crossings": [{"x": 0.3, "y": -0.2, "artery_on_top": True}],
-        "removed": {"small_parts_mm": [0.0, 0.0, 0.0, 0.0], "without_a_way_mm": [0.0] * 4},
+        "removed": {
+            "reach_mm": 0.5,
+            "strands": 0,
+            "length_by_bed_mm": [0.0, 0.0, 0.0, 0.0, 0.0],
+            "saved_share": 0.0,
+            "left_saved": {"pieces": 0, "length_mm": 0.0, "places": []},
+        },
         "flow": {
-            "total_mm3_s": 2.0e-3,
-            "haematocrits": [0.42, 0.36],
-            "red_cells": "abs(flow) / (pi (radius - 0.0009)^2)",
-            "places_far": [],
-            "repaired": [],
-            "unsolved": [],
+            "solved": True,
+            "note": "red cells: abs(flow) / (pi (radius - 0.0009)^2)",
+            "blood_flow_mm3_s": 2.0e-3,
+            "haematocrit": [0.42, 0.36],
+            "artery_pressure_mmhg": 62.0,
+            "vein_pressure_mmhg": 18.0,
+            "cell_free_layer_um": 0.9,
+            "roots": [
+                {
+                    "node": 3,
+                    "vessel": ARTERY,
+                    "x": 0.0,
+                    "y": 0.01,
+                    "inflow_mm3_s": 5.0e-4,
+                    "tree_mmhg": 41.0,
+                    "solved_mmhg": 47.5,
+                },
+                {
+                    "node": 9,
+                    "vessel": VEIN,
+                    "x": 0.05,
+                    "y": -0.08,
+                    "inflow_mm3_s": None,
+                    "tree_mmhg": 21.0,
+                    "solved_mmhg": 21.0,
+                },
+            ],
+            "roots_below": 1.0,
+            "veins_giving": 0.0,
+            "largest_imbalance": 1.5e-9,
+            "unsolved": {"parts": 0, "pieces": 1, "length_mm": 0.02},
         },
         "parameters": {"margin": 0.05, "halo": 1.1, "length": [21.0, 26.9, 23.6, 21.7]},
         "provenance": {"package_version": "unknown", "note": None},
@@ -428,12 +479,24 @@ def test_the_format_is_the_one_written_down_here() -> None:
     for key in DESCRIPTION_KEYS:
         inner = KEYS_OF_DICTS.get(key, KEYS_OF_ENTRIES.get(key, []))
         assert list(interchange.DESCRIPTION_KEYS[key]) == inner, key
+    assert list(interchange.CALIBER_TRAITS) == CALIBER_TRAITS
+    assert list(interchange.SOLVED_FLOW_KEYS) == SOLVED_FLOW_KEYS
+    assert list(interchange.ROOT_KEYS) == ROOT_KEYS
+    assert list(interchange.UNSOLVED_KEYS) == UNSOLVED_KEYS
     assert (interchange.ARTERY, interchange.VEIN, interchange.CAPILLARY) == (1, 2, 3)
     beds = (interchange.NFL_BED, interchange.SUPERFICIAL, interchange.INTERMEDIATE)
     assert beds + (interchange.DEEP, interchange.CONNECTING) == (0, 1, 2, 3, 4)
+    assert len(ROLES) == len(interchange.ROLE_KINDS) == len(interchange.ROLE_BEDS) == 12
     for role in range(len(ROLES)):
         assert set(interchange.ROLE_KINDS[role]) == KINDS_OF_ROLE[role], role
         assert set(interchange.ROLE_BEDS[role]) == BEDS_OF_ROLE[role], role
+    assert interchange.TREE_ROLES == TREE_ROLES
+    assert interchange.PATHWAY_ROLES == PATHWAY_ROLES
+    assert interchange.RING_ROLE == RING_ROLE == ROLES.index("terminal ring")
+    # a capillary is a piece of the roles 7 to 11, and of no other
+    capillaries = [role for role in range(12) if KINDS_OF_ROLE[role] == {CAPILLARY}]
+    assert capillaries == [7, 8, 9, 10, 11]
+    assert all(CAPILLARY not in KINDS_OF_ROLE[role] for role in range(7))
 
 
 def test_the_network_made_by_hand_is_a_network() -> None:
@@ -444,7 +507,7 @@ def test_the_network_made_by_hand_is_a_network() -> None:
     # table that run against the numbers of their nodes, places that differ in y alone
     # and in depth alone, a flow that is not solved
     segments = net.segments
-    assert sorted(set(segments["role"])) == list(range(13))
+    assert sorted(set(segments["role"])) == list(range(12))
     assert sorted(set(segments["kind"])) == [1, 2, 3]
     assert sorted(set(segments["bed"])) == [0, 1, 2, 3, 4]
     of_table = segments["role"] <= 1
@@ -492,14 +555,14 @@ def one_piece(role: int, kind: int, bed: int) -> Network:
         "flow": flow,
         "speed": flow / (np.pi * radius**2),
         "strand": -1 if of_table else 77,
-        "pathway": 5 if 1 <= role <= 8 else -1,
+        "pathway": 5 if role in PATHWAY_ROLES else -1,
         "tree_segment": 4 if of_table else -1,
     }
     segments = pd.DataFrame([piece]).astype(SEGMENT_TYPES)
     return Network(nodes, segments, description(), layers(), {})
 
 
-@pytest.mark.parametrize("role", range(13))
+@pytest.mark.parametrize("role", range(12))
 def test_kind_and_bed_follow_from_the_role(role: int) -> None:
     for kind in range(0, 5):
         for bed in range(-1, 6):
@@ -614,8 +677,8 @@ breaking(
 )
 breaking(
     "an_infinite_number_in_the_description",
-    r"meta\['flow'\]\['total_mm3_s'\] is inf\.",
-    described(float("inf"), "flow", "total_mm3_s"),
+    r"meta\['flow'\]\['blood_flow_mm3_s'\] is inf\.",
+    described(float("inf"), "flow", "blood_flow_mm3_s"),
 )
 breaking(
     "a_key_that_is_no_text",
@@ -661,6 +724,63 @@ breaking(
     "a_flow_that_is_nothing",
     "'flow' of the description is None, not a dict",
     described(None, "flow"),
+)
+
+# A description says whether the flow of its network was solved, and how; one that
+# was solved has what the format gives the description of a solve.
+for number, no_answer in enumerate(("yes", 1, 0, None, [True])):
+    breaking(
+        f"a_flow_that_does_not_say_whether_it_was_solved_{number}",
+        f"'solved' of 'flow' of the description is {re.escape(repr(no_answer))}; it says "
+        "with True or False whether the flow of the network was solved",
+        described(no_answer, "flow", "solved"),
+    )
+
+for number, no_text in enumerate((None, 7, ["solved by hand"])):
+    breaking(
+        f"a_flow_whose_note_is_no_text_{number}",
+        "'note' of 'flow' of the description is .*; it is text, in which the maker of a "
+        "network says how its flow was solved, or that it was not",
+        described(no_text, "flow", "note"),
+    )
+
+for missing in SOLVED_FLOW_KEYS:
+    breaking(
+        f"a_solved_flow_without_{missing}",
+        f"'flow' of the description says that the flow was solved and lacks "
+        f"\\['{missing}'\\]; format version 1 gives a solved flow",
+        not_described("flow", missing),
+    )
+
+breaking(
+    "a_solved_flow_whose_roots_are_a_dict",
+    "'roots' of 'flow' of the description is of the type dict, not a list",
+    described({}, "flow", "roots"),
+)
+breaking(
+    "a_root_that_is_a_list",
+    "Root 1 of 'flow' of the description is of the type list; a root is a dict with "
+    "the keys \\['node', 'vessel', 'x', 'y', 'inflow_mm3_s', 'tree_mmhg', 'solved_mmhg'\\]",
+    described([9, VEIN], "flow", "roots", 1),
+)
+for missing in ROOT_KEYS:
+    breaking(
+        f"a_root_without_{missing}",
+        f"Root 0 of 'flow' of the description lacks \\['{missing}'\\]; a root is a dict",
+        not_described("flow", "roots", 0, missing),
+    )
+
+for missing in UNSOLVED_KEYS:
+    breaking(
+        f"what_was_not_solved_without_{missing}",
+        f"'unsolved' of 'flow' of the description lacks \\['{missing}'\\]; it is a dict "
+        "with the keys \\['parts', 'pieces', 'length_mm'\\]",
+        not_described("flow", "unsolved", missing),
+    )
+breaking(
+    "what_was_not_solved_as_a_number",
+    "'unsolved' of 'flow' of the description lacks \\['parts', 'pieces', 'length_mm'\\]",
+    described(0, "flow", "unsolved"),
 )
 
 for part, keys in KEYS_OF_ENTRIES.items():
@@ -713,15 +833,69 @@ for number, (length, no_length) in enumerate(
         described(no_length, "field", length),
     )
 
+# A network says whose eye it is: its anatomy holds the traits of the eye, with the two
+# caliber traits as numbers above 0.
+for number, no_eye in enumerate(([], None, "the eye of seed 11", 1.03)):
+    breaking(
+        f"an_anatomy_whose_eye_holds_no_traits_{number}",
+        "'eye' of the anatomy of the description is .*, not a dict: it holds the traits "
+        "of the individual eye, \\['caliber', 'vein_to_artery'\\] among them",
+        described(no_eye, "anat", "eye"),
+    )
+
+for trait in CALIBER_TRAITS:
+    breaking(
+        f"an_eye_without_its_{trait}",
+        f"'eye' of the anatomy of the description lacks \\['{trait}'\\]; format version 1 "
+        "gives it \\['caliber', 'vein_to_artery'\\], the caliber traits of the eye",
+        not_described("anat", "eye", trait),
+    )
+    for number, no_factor in enumerate((0, 0.0, -1.03, "1.03", True, None, [1.03])):
+        breaking(
+            f"an_eye_whose_{trait}_is_no_factor_{number}",
+            f"'{trait}' of the eye of the description is {re.escape(repr(no_factor))}; it "
+            "is a factor on the lumens of the eye, a number above 0",
+            described(no_factor, "anat", "eye", trait),
+        )
+
+breaking(
+    "an_eye_without_a_caliber_trait",
+    "'eye' of the anatomy of the description lacks \\['caliber', 'vein_to_artery'\\]",
+    described({"faz_radius": 0.28}, "anat", "eye"),
+)
+
 breaking(
     "a_role_by_another_name",
     "The roles of the description are .*; format version 1 has .*, in this order",
-    described("capillary", "roles", 9),
+    described("capillary", "roles", 7),
 )
 breaking(
     "roles_in_another_order",
     "The roles of the description are",
     described(ROLES[::-1], "roles"),
+)
+breaking(
+    "the_roles_of_an_earlier_design",
+    "The roles of the description are .*'feeding arteriole'.*; format version 1 has "
+    ".*'stem', 'arteriole of a bed'",
+    described(
+        [
+            "kept vessel of the node table",
+            "pathway vessel of the node table",
+            "feeding arteriole",
+            "postcapillary venule",
+            "diving arteriole",
+            "terminal arteriole of the deep bed",
+            "venule of the intermediate bed",
+            "collecting venule of the deep bed",
+            "converging venule of the deep bed",
+            "capillary of a bed",
+            "terminal ring",
+            "radial capillary of the nerve fibre layer",
+            "capillary between beds",
+        ],
+        "roles",
+    ),
 )
 breaking(
     "a_role_too_many",
@@ -730,8 +904,8 @@ breaking(
 )
 breaking(
     "roles_that_are_their_number",
-    "The roles of the description are 13; format version 1 has",
-    described(13, "roles"),
+    "The roles of the description are 12; format version 1 has",
+    described(12, "roles"),
 )
 
 for number, no_polygon in enumerate(
@@ -961,69 +1135,105 @@ breaking(
     in_cell("segments", 7, "radius", 0.21),
 )
 
-for no_role in (13, -1, 127):
+for no_role in (12, 13, -1, 127):
     breaking(
         f"a_role_that_the_format_does_not_have_{no_role}",
-        f"Segment 6 has the role {no_role}; the roles are 0 to 12",
+        f"Segment 6 has the role {no_role}; the roles are 0 to 11",
         in_cell("segments", 6, "role", no_role),
     )
 
 
 @breaks(
-    r"Segment 5 has the role 9 \(capillary of a bed\) and the kind 1; the kind of that "
-    r"role is 3 \(capillary\) \(4 such segments\)\."
+    r"Segment 5 has the role 7 \(capillary of a bed\) and the kind 1; the kind of that "
+    r"role is 3 \(capillary\) \(3 such segments\)\."
 )
 def capillaries_that_are_called_arteries(net: Network) -> None:
-    net.segments.loc[net.segments["role"] == 9, "kind"] = ARTERY
+    net.segments.loc[net.segments["role"] == 7, "kind"] = ARTERY
 
 
 @breaks(
-    r"has the role 2 \(feeding arteriole\) and the kind 2; the kind of that role is "
+    r"has the role 2 \(arteriole of a bed\) and the kind 2; the kind of that role is "
     r"1 \(artery\)\."
 )
-def a_feeding_arteriole_that_is_called_a_vein(net: Network) -> None:
+def an_arteriole_of_a_bed_that_is_called_a_vein(net: Network) -> None:
     net.segments.loc[net.segment(role=2), "kind"] = VEIN
 
 
 @breaks(
-    r"has the role 0 \(kept vessel of the node table\) and the kind 3; the kind of that "
-    r"role is 1 \(artery\) or 2 \(vein\)\."
+    r"has the role 5 \(venule between beds\) and the kind 1; the kind of that role is "
+    r"2 \(vein\) \(2 such segments\)\."
 )
-def a_kept_vessel_that_is_called_a_capillary(net: Network) -> None:
-    net.segments.loc[net.segment(role=0), "kind"] = CAPILLARY
+def venules_between_beds_that_are_called_arteries(net: Network) -> None:
+    net.segments.loc[net.segments["role"] == 5, "kind"] = ARTERY
 
 
 @breaks(
-    r"has the role 5 \(terminal arteriole of the deep bed\) and the bed 2; the bed of "
+    r"has the role 0 \(kept segment of the node table\) and the kind 3; the kind of that "
+    r"role is 1 \(artery\) or 2 \(vein\)\."
+)
+def a_kept_segment_that_is_called_a_capillary(net: Network) -> None:
+    net.segments.loc[net.segment(role=0), "kind"] = CAPILLARY
+
+
+@breaks(r"has the role 1 \(stem\) and the kind 3; the kind of that role is 1 \(artery\) or")
+def a_stem_that_is_called_a_capillary(net: Network) -> None:
+    net.segments.loc[net.segments["role"] == 1, "kind"] = CAPILLARY
+
+
+@breaks(
+    r"has the role 6 \(collecting venule of the deep bed\) and the bed 4; the bed of "
     r"that role is 3\."
 )
-def a_terminal_arteriole_outside_the_deep_bed(net: Network) -> None:
-    net.segments.loc[net.segment(role=5), "bed"] = 2
+def a_collecting_venule_outside_the_deep_bed(net: Network) -> None:
+    net.segments.loc[net.segment(role=6), "bed"] = 4
 
 
-@breaks(r"has the role 12 \(capillary between beds\) and the bed 1; .* role is 4\.")
+@breaks(r"has the role 11 \(capillary between beds\) and the bed 1; .* role is 4\.")
 def a_capillary_between_beds_with_the_label_of_a_bed(net: Network) -> None:
-    net.segments.loc[net.segment(role=12), "bed"] = 1
-
-
-@breaks(r"has the role 9 \(capillary of a bed\) and the bed 4; .* role is 0 or 1 or 2 or 3\.")
-def a_capillary_of_a_bed_without_its_bed(net: Network) -> None:
-    net.segments.loc[net.segment(role=9), "bed"] = 4
-
-
-@breaks(r"has the role 1 \(pathway vessel of the node table\) and the bed 0; .* role is 1\.")
-def a_drawn_vessel_outside_the_superficial_bed(net: Network) -> None:
-    net.segments.loc[net.segment(role=1), "bed"] = 0
-
-
-@breaks(r"has the role 10 \(terminal ring\) and the bed 2; the bed of that role is 1\.")
-def a_terminal_ring_outside_the_superficial_bed(net: Network) -> None:
-    net.segments.loc[net.segment(role=10), "bed"] = 2
-
-
-@breaks(r"has the role 11 \(radial capillary of the nerve fibre layer\) and the bed 1; ")
-def a_radial_capillary_outside_the_bed_of_the_nerve_fibre_layer(net: Network) -> None:
     net.segments.loc[net.segment(role=11), "bed"] = 1
+
+
+@breaks(r"has the role 4 \(arteriole between beds\) and the bed 2; .* role is 4\.")
+def an_arteriole_between_beds_with_the_label_of_a_bed(net: Network) -> None:
+    net.segments.loc[net.segment(role=4), "bed"] = 2
+
+
+@breaks(r"has the role 7 \(capillary of a bed\) and the bed 4; .* role is 1 or 2 or 3\.")
+def a_capillary_of_a_bed_without_its_bed(net: Network) -> None:
+    net.segments.loc[net.segment(role=7), "bed"] = 4
+
+
+@breaks(r"has the role 7 \(capillary of a bed\) and the bed 0; .* role is 1 or 2 or 3\.")
+def a_capillary_of_a_bed_in_the_bed_of_the_nerve_fibre_layer(net: Network) -> None:
+    net.segments.loc[net.segment(role=7), "bed"] = 0
+
+
+@breaks(r"has the role 3 \(venule of a bed\) and the bed 4; .* role is 0 or 1 or 2 or 3\.")
+def a_venule_of_a_bed_without_its_bed(net: Network) -> None:
+    net.segments.loc[net.segment(role=3), "bed"] = 4
+
+
+@breaks(r"has the role 1 \(stem\) and the bed 0; the bed of that role is 1 \(2 such")
+def a_drawn_vessel_outside_the_superficial_bed(net: Network) -> None:
+    net.segments.loc[net.segments["role"] == 1, "bed"] = 0
+
+
+@breaks(r"has the role 8 \(terminal ring\) and the bed 2; the bed of that role is 1\.")
+def a_terminal_ring_outside_the_superficial_bed(net: Network) -> None:
+    net.segments.loc[net.segment(role=8), "bed"] = 2
+
+
+@breaks(
+    r"has the role 9 \(innermost capillary of a deeper bed\) and the bed 1; the bed of "
+    r"that role is 2 or 3\."
+)
+def an_innermost_capillary_of_the_superficial_bed(net: Network) -> None:
+    net.segments.loc[net.segment(role=9), "bed"] = 1
+
+
+@breaks(r"has the role 10 \(radial capillary of the nerve fibre layer\) and the bed 1; ")
+def a_radial_capillary_outside_the_bed_of_the_nerve_fibre_layer(net: Network) -> None:
+    net.segments.loc[net.segment(role=10), "bed"] = 1
 
 
 breaking(
@@ -1070,58 +1280,87 @@ breaking(
 
 
 @breaks(
-    r"Segment 0 has the role 0 \(kept vessel of the node table\) and the strand 5; a piece "
+    r"Segment 0 has the role 0 \(kept segment of the node table\) and the strand 5; a piece "
     r"that is not of the node table has a strand from 0 up, every other piece -1\."
 )
 def a_drawn_vessel_with_a_strand(net: Network) -> None:
     net.segments.loc[net.segment(role=0), "strand"] = 5
 
 
-@breaks(r"has the role 9 \(capillary of a bed\) and the strand -1; a piece that is not")
+@breaks(r"has the role 1 \(stem\) and the strand 5; a piece that is not of the node table")
+def a_stem_with_a_strand(net: Network) -> None:
+    net.segments.loc[net.segment(role=1), "strand"] = 5
+
+
+@breaks(r"has the role 7 \(capillary of a bed\) and the strand -1; a piece that is not")
 def a_capillary_without_a_strand(net: Network) -> None:
-    net.segments.loc[net.segment(role=9), "strand"] = -1
+    net.segments.loc[net.segment(role=7), "strand"] = -1
 
 
-@breaks(r"has the role 3 \(postcapillary venule\) and the strand -7; a piece that is not")
+@breaks(r"has the role 3 \(venule of a bed\) and the strand -7; a piece that is not")
 def a_strand_below_zero(net: Network) -> None:
     net.segments.loc[net.segment(role=3), "strand"] = -7
 
 
 @breaks(
-    r"has the role 0 \(kept vessel of the node table\) and the pathway 111; a piece of "
-    r"the roles 1 to 8 has a pathway from 0 up, every other piece -1 \(8 such segments\)\."
+    r"has the role 0 \(kept segment of the node table\) and the pathway 111; a piece of "
+    r"the roles 1 to 6 has the name of its pathway, from 0 up, or -1 where it belongs to "
+    r"none, and every other piece -1 \(8 such segments\)\."
 )
-def kept_vessels_with_a_pathway(net: Network) -> None:
+def kept_segments_with_a_pathway(net: Network) -> None:
     net.segments.loc[net.segments["role"] == 0, "pathway"] = 111
 
 
-@breaks(r"has the role 10 \(terminal ring\) and the pathway 111; a piece of the roles 1 to 8")
-def a_capillary_with_a_pathway(net: Network) -> None:
-    net.segments.loc[net.segment(role=10), "pathway"] = 111
+for role_without_pathway in (0, 7, 8, 9, 10, 11):
+    for number, no_pathway in enumerate((0, 111, -2)):
 
+        def with_a_pathway(
+            net: Network, role: int = role_without_pathway, pathway: int = no_pathway
+        ) -> None:
+            net.segments.loc[net.segment(role=role), "pathway"] = pathway
 
-for role_with_pathway in range(1, 9):
+        breaking(
+            f"the_role_{role_without_pathway}_with_the_pathway_{number}",
+            f"has the role {role_without_pathway} \\({ROLES[role_without_pathway]}\\) "
+            f"and the pathway {no_pathway}; a piece of the roles 1 to 6 has the name of "
+            "its pathway, from 0 up, or -1 where it belongs to none, and every other "
+            "piece -1",
+            with_a_pathway,
+        )
 
-    def without_its_pathway(net: Network, role: int = role_with_pathway) -> None:
-        net.segments.loc[net.segments["role"] == role, "pathway"] = -1
+for role_with_pathway in PATHWAY_ROLES:
+    for no_pathway in (-2, -111):
 
-    breaking(
-        f"the_role_{role_with_pathway}_without_a_pathway",
-        f"has the role {role_with_pathway} \\({ROLES[role_with_pathway]}\\) and the "
-        "pathway -1; a piece of the roles 1 to 8 has a pathway from 0 up",
-        without_its_pathway,
-    )
+        def with_no_name(
+            net: Network, role: int = role_with_pathway, pathway: int = no_pathway
+        ) -> None:
+            net.segments.loc[net.segments["role"] == role, "pathway"] = pathway
+
+        breaking(
+            f"the_role_{role_with_pathway}_with_the_pathway_{-no_pathway}_below_zero",
+            f"has the role {role_with_pathway} \\({ROLES[role_with_pathway]}\\) and "
+            f"the pathway {no_pathway}; a piece of the roles 1 to 6 has the name of its "
+            "pathway, from 0 up, or -1",
+            with_no_name,
+        )
 
 
 @breaks(
-    r"has the role 0 \(kept vessel of the node table\) and the tree_segment -1; a piece "
+    r"has the role 0 \(kept segment of the node table\) and the tree_segment -1; a piece "
     r"of the node table has a tree_segment from 0 up, every other piece -1\."
 )
 def a_drawn_vessel_without_its_row(net: Network) -> None:
     net.segments.loc[net.segment(role=0), "tree_segment"] = -1
 
 
-@breaks(r"has the role 4 \(diving arteriole\) and the tree_segment 12; a piece of the node")
+@breaks(r"has the role 1 \(stem\) and the tree_segment -1; a piece of the node table has")
+def a_stem_without_its_row(net: Network) -> None:
+    net.segments.loc[net.segment(role=1), "tree_segment"] = -1
+
+
+@breaks(
+    r"has the role 4 \(arteriole between beds\) and the tree_segment 12; a piece of the node"
+)
 def a_vessel_that_is_not_drawn_with_a_row(net: Network) -> None:
     net.segments.loc[net.segment(role=4), "tree_segment"] = 12
 
@@ -1131,7 +1370,7 @@ def a_vessel_that_is_not_drawn_with_a_row(net: Network) -> None:
 # ----------------------------------------------------------------------------
 @breaks("Segment 5 joins the nodes 6 and 6, which lie at one place; a piece has a length")
 def a_piece_from_a_node_to_itself(net: Network) -> None:
-    row = net.segment(role=9)
+    row = net.segment(role=7)
     net.segments.loc[row, "b"] = net.segments.loc[row, "a"]
 
 
@@ -1154,7 +1393,7 @@ def a_capillary_along_a_piece_of_the_node_table(net: Network) -> None:
     capillary = twig.assign(
         a=twig["b"],
         b=twig["a"],
-        role=9,
+        role=7,
         kind=CAPILLARY,
         strand=9,
         pathway=-1,
@@ -1195,11 +1434,11 @@ def two_nodes_at_one_x_and_y_with_the_deeper_one_first(net: Network) -> None:
 
 
 @breaks(
-    r"Segment 5 of the role 9 \(capillary of a bed\) runs from node 11 to node 6; a piece "
+    r"Segment 5 of the role 7 \(capillary of a bed\) runs from node 11 to node 6; a piece "
     "that is not of the node table has a < b"
 )
 def a_capillary_from_its_higher_node_to_its_lower(net: Network) -> None:
-    row = net.segment(role=9)
+    row = net.segment(role=7)
     net.segments.loc[row, ["a", "b"]] = net.segments.loc[row, ["b", "a"]].to_numpy()
     net.segments.loc[row, "flow"] *= -1
 
@@ -1283,10 +1522,16 @@ def a_row_of_the_node_table_that_is_artery_and_vein(net: Network) -> None:
     "Segments 10 and 20 lie on the segment of row 12 of the node table and have the "
     "role 0 and 1; the pieces of one row have one role"
 )
-def a_row_of_the_node_table_that_is_kept_and_pathway(net: Network) -> None:
-    row = net.piece("artery_cut_12", "artery_12")
-    net.segments.loc[row, "role"] = 1
-    net.segments.loc[row, "pathway"] = 444
+def a_row_of_the_node_table_that_is_kept_segment_and_stem(net: Network) -> None:
+    net.segments.loc[net.piece("artery_cut_12", "artery_12"), "role"] = 1
+
+
+@breaks(
+    "Segments 8 and 9 lie on the segment of row 13 of the node table and have the "
+    "pathway -1 and 111; the pieces of one row have one pathway"
+)
+def a_stem_that_is_on_a_twig_in_one_piece_and_not_in_the_next(net: Network) -> None:
+    net.segments.loc[net.piece("twig_cut", "twig_13"), "pathway"] = -1
 
 
 @breaks(
@@ -1520,7 +1765,24 @@ def entries_of_the_maker_s_own(net: Network) -> None:
     net.meta["field"]["name"] = "fovea"
     net.meta["anat"]["cup_center"] = [4.6, 0.5]
     net.meta["pathways"][0]["note"] = None
-    net.meta["flow"]["cell_free_layer_um"] = 0.9
+    net.meta["flow"]["solver"] = "one sparse direct solve"
+    net.meta["flow"]["roots"][0]["note"] = None
+
+
+@keeps
+def a_description_of_a_flow_that_was_not_solved(net: Network) -> None:
+    # it says so, and needs nothing of what the description of a solve has
+    net.meta["flow"] = {"solved": False, "note": "not solved"}
+
+
+@keeps
+def a_solved_flow_without_a_root(net: Network) -> None:
+    net.meta["flow"]["roots"] = []
+
+
+@keeps
+def an_eye_of_whole_caliber_traits_and_of_no_other_trait(net: Network) -> None:
+    net.meta["anat"]["eye"] = {"caliber": 1, "vein_to_artery": 2}
 
 
 @keeps
@@ -1586,14 +1848,100 @@ def a_grid_that_reaches_far_beyond_the_field(net: Network) -> None:
 
 @keeps
 def a_field_without_the_ring_and_without_its_label(net: Network) -> None:
-    net.segments.loc[net.segments["role"] == 10, "role"] = 9
+    net.segments.loc[net.segments["role"] == RING_ROLE, "role"] = 7
     net.meta["avascular_zone"]["outline_mm"] = None
 
 
 @keeps
 def a_ring_that_lies_beyond_the_margin(net: Network) -> None:
     # the network was built as far as the ring, so it has the label, and holds no piece
-    net.segments.loc[net.segments["role"] == 10, "role"] = 9
+    net.segments.loc[net.segments["role"] == RING_ROLE, "role"] = 7
+
+
+for role_with_pathway in PATHWAY_ROLES:
+
+    def without_a_pathway(net: Network, role: int = role_with_pathway) -> None:
+        net.segments.loc[net.segments["role"] == role, "pathway"] = -1
+
+    KEPT.append(
+        pytest.param(without_a_pathway, id=f"the_role_{role_with_pathway}_without_a_pathway")
+    )
+
+
+@keeps
+def nothing_that_belongs_to_a_pathway(net: Network) -> None:
+    # every stem above the fork of a stem, every vessel grown wide or tying a bare end
+    net.segments["pathway"] = -1
+    net.meta["pathways"], net.meta["collecting_venules"] = [], []
+
+
+@keeps
+def a_stem_in_three_pieces_on_one_segment_of_the_node_table(net: Network) -> None:
+    # the stem on the twig ends inside the segment of row 13: its last node is no row of
+    # the node table, and neither are its two inner nodes
+    net.nodes.loc[net.ids["twig_13"], "tree_node"] = -1
+    first = net.piece("artery_11", "twig_cut")
+    assert net.nodes.loc[net.ids["twig_cut"], "tree_node"] == -1
+    assert net.segments.loc[first, ["role", "tree_segment"]].tolist() == [1, 13]
+    rows = net.segments["tree_segment"] == 13
+    assert rows.sum() == 2 and (net.segments.loc[rows, "role"] == 1).all()
+    # a third piece of the stem, between two points of the segment
+    between = (0.0, 0.02, 0.030)
+    nodes = net.nodes.copy()
+    nodes.loc[len(nodes)] = [*between, 50.0, -1]
+    order = np.lexsort(
+        (
+            np.round(nodes["depth"], 6),
+            np.round(nodes["y"], 6),
+            np.round(nodes["x"], 6),
+        )
+    )
+    new = np.empty(len(order), dtype=np.int64)
+    new[order] = np.arange(len(order))
+    old_cut, old_end, added = net.ids["twig_cut"], net.ids["twig_13"], len(nodes) - 1
+    segments = net.segments.copy()
+    lower = net.piece("twig_cut", "twig_13")
+    third = segments.loc[[lower]].assign(a=added, b=old_end)
+    segments.loc[lower, "b"] = added
+    segments = pd.concat([segments, third], ignore_index=True)
+    segments["a"], segments["b"] = new[segments["a"]], new[segments["b"]]
+    net.nodes = (
+        nodes.iloc[order]
+        .reset_index(drop=True)
+        .rename_axis("node")
+        .astype({"tree_node": np.int64})
+    )
+    net.segments = (
+        segments.sort_values(["a", "b"]).reset_index(drop=True).astype(SEGMENT_TYPES)
+    )
+    net.ids = {name: int(new[old]) for name, old in net.ids.items()}
+    on_the_segment = net.segments[net.segments["tree_segment"] == 13]
+    assert len(on_the_segment) == 3 and (on_the_segment["role"] == 1).all()
+    ends = set(on_the_segment["a"]) | set(on_the_segment["b"])
+    assert (net.nodes.loc[sorted(ends), "tree_node"] == [-1, -1, -1, 11]).all()
+
+
+@keeps
+def the_rule_by_which_the_drawn_vessels_were_taken(net: Network) -> None:
+    net.meta["drawn"] = {
+        "rule": "stems",
+        "rows_of_the_node_table": 14,
+        "rows_kept": 5,
+        "stems": 1,
+        "rows_of_stems": 1,
+    }
+
+
+@keeps
+def an_outline_that_vessels_moved(net: Network) -> None:
+    net.meta["avascular_zone"]["moved_by_vessels"] = {"share": 0.1, "largest_mm": 0.02}
+
+
+@keeps
+def an_arteriole_and_a_venule_of_the_bed_of_the_nerve_fibre_layer(net: Network) -> None:
+    # the ties of a radial capillary to a drawn vessel carry the label of its bed
+    net.segments.loc[net.segment(role=2), "bed"] = 0
+    net.segments.loc[net.segment(role=3), ["bed", "pathway"]] = [0, -1]
 
 
 @keeps
@@ -1687,15 +2035,15 @@ def test_what_is_saved_comes_back_bit_for_bit(tmp_path: Path) -> None:
     n1, n2 = net.ids["n1"], net.ids["n2"]
     net.nodes["pressure"] = with_bits(net.nodes["pressure"], n1, 0xFFF8000000000000)
     net.nodes["pressure"] = with_bits(net.nodes["pressure"], n2, 0x7FF8000000000123)
-    not_solved = net.segment(role=11)
+    not_solved = net.segment(role=10)
     net.segments["flow"] = with_bits(net.segments["flow"], not_solved, 0xFFF8000000000000)
     net.segments["speed"] = with_bits(net.segments["speed"], not_solved, 0x7FF80000DEADBEEF)
-    still, slow = net.segment(role=10), net.segment(role=12)
+    still, slow = net.segment(role=8), net.segment(role=11)
     net.segments.loc[still, ["flow", "speed"]] = [-0.0, 0.0]
     with np.errstate(under="ignore"):
         slowest = 5e-324 / (np.pi * net.segments.loc[slow, "radius"] ** 2)
     net.segments.loc[slow, ["flow", "speed"]] = [5e-324, slowest]
-    net.segments.loc[net.segment(role=9), "strand"] = 2**63 - 1
+    net.segments.loc[net.segment(role=7), "strand"] = 2**63 - 1
     net.segments.loc[net.segment(role=2), "pathway"] = 2**63 - 1
     net.nodes.loc[net.ids["vein_21"], "depth"] = -0.0
     net.meta["seed"] = 2**70 + 1
@@ -1764,8 +2112,8 @@ def random_network(count: int, seed: int) -> Network:
             "b": b,
             "radius": radius,
             "kind": np.full(len(a), CAPILLARY, dtype=np.int8),
-            "bed": rng.integers(0, 4, len(a)).astype(np.int8),
-            "role": np.full(len(a), 9, dtype=np.int8),
+            "bed": rng.integers(1, 4, len(a)).astype(np.int8),
+            "role": np.full(len(a), 7, dtype=np.int8),
             "flow": flow,
             "speed": np.abs(flow) / (np.pi * radius**2),
             "strand": rng.integers(0, 2**63 - 1, len(a), dtype=np.int64),
@@ -1883,7 +2231,7 @@ def test_another_process_writes_the_same_bytes(tmp_path: Path) -> None:
 
 def test_nothing_is_written_of_a_network_that_breaks_a_rule(tmp_path: Path) -> None:
     for change, message in (
-        (in_cell("segments", 5, "kind", ARTERY), "has the role 9 .* and the kind 1"),
+        (in_cell("segments", 5, "kind", ARTERY), "has the role 7 .* and the kind 1"),
         (not_described("seed"), "The description lacks"),
         (in_cell("nodes", 3, "x", np.nan), "Node 3 has x nan"),
         (a_surface_by_another_name, "The layer grid lacks"),
@@ -1997,7 +2345,7 @@ def test_files_that_break_a_rule_are_not_read(tmp_path: Path) -> None:
     other.loc[5, "kind"] = ARTERY
     other.to_parquet(files_of(prefix)["segments"])
     with pytest.raises(
-        ValueError, match=refusal + "Segment 5 has the role 9 .* and the kind 1"
+        ValueError, match=refusal + "Segment 5 has the role 7 .* and the kind 1"
     ):
         interchange.load(prefix)
 

@@ -1693,6 +1693,18 @@ FILES_OF_THE_REPOSITORY = {
         "31 image statistics of the expert vessel masks of the 15 healthy HRF eyes (Budai "
         "et al. 2013; public), made by vnv/structure.py; no pixel of a picture"
     ),
+    "tests/reference/checksums.json": (
+        "the SHA-256 sums of the 62 files of the reference of the capillary beds, which "
+        "lie in the data directory and not here: names and sums, no data"
+    ),
+    "tests/reference/layer_params.json": (
+        "the 77 parameters of the layer model with which the reference networks of the "
+        "capillary beds were made: numbers of the model, none of a picture"
+    ),
+    "tests/reference/params.json": (
+        "the 164 parameters of the capillary beds with which their reference networks "
+        "were made: numbers of the model, none of a picture"
+    ),
 }
 MOST_NUMBERS_OF_AN_ARRAY = 64
 LONGEST_TEXT_WITHOUT_A_BLANK = 512
@@ -2516,11 +2528,21 @@ def test_a_phantom_is_a_network_of_the_exchange_format() -> None:
         "to_fine_edge": 0.0,
     }
     assert meta["avascular_zone"]["outline_mm"] is None
-    # no landmark of an eye lies in the field, and a speed is the speed of the red cells
+    # no landmark of an eye lies in the field, and the eye is one of average caliber
     assert (
         min(np.abs(meta["anat"]["fovea"])) > 50.0 and min(np.abs(meta["anat"]["disc"])) > 50.0
     )
-    assert meta["flow"] == {"cell_free_layer_um": 0.0}
+    assert meta["anat"]["eye"] == {"caliber": 1.0, "vein_to_artery": 1.0}
+    # no flow was solved: a vessel has the speed that it was given, which is the speed
+    # of its red cells, and the description says so
+    assert meta["flow"] == {
+        "solved": False,
+        "note": om.PHANTOM_FLOW_NOTE,
+        "cell_free_layer_um": 0.0,
+    }
+    assert (
+        "no flow was solved" in meta["flow"]["note"] and "was given" in meta["flow"]["note"]
+    )
 
     # pieces of 10 um, which the instrument takes: a piece lies in one or two cells
     place = nodes[["x", "y", "depth"]].to_numpy()

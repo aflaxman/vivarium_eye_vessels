@@ -7,7 +7,10 @@ retina develop: a capillary plexus spreads over the retina from the optic nerve 
 flow through it remodels it into a tree of arterioles and a tree of venules. A random seed gives
 one eye as a table of vessel segments with positions, lumen calibers and flows, which can be
 turned into a voxel volume, written as masks of its vessels in fields of view, or drawn the way
-an expert labels the vessels of a fundus photograph.
+an expert labels the vessels of a fundus photograph. On a finished eye the package also builds
+the capillary beds of a square field, in three dimensions: the arterioles and venules of the
+field at their depths and four capillary beds between them, as a network of straight pieces of
+vessel with their lumens.
 
 .. image:: docs/vnv/contact_sheet.png
    :alt: Four simulated eyes above the expert vessel masks of four real eyes
@@ -91,7 +94,8 @@ command above (``~/vivarium_results/...`` without ``-o``):
   system; a node and its parent are the two ends of a vessel segment), ``radius`` (lumen radius
   of that segment, mm), ``vtype`` (1 artery, 2 vein), ``flow`` (tissue supplied through the
   segment, mm^2), ``site`` (the tissue site of the node, or -1), and ``layer`` and ``link``
-  (0 and -1 throughout: the model has one layer and no anastomoses).
+  (0 and -1 throughout: the node table has one layer and no anastomoses; depth and capillaries
+  are in the network of a field, below).
 - ``results/vessel_network_seed123456.json``: the description of that table: the seed, the step
   and the day of development, whether development was complete, every parameter of the model,
   the version of the installed package (which is that of the code only if the package was
@@ -103,10 +107,18 @@ command above (``~/vivarium_results/...`` without ``-o``):
   with ``-o`` (here ``results/``), ``model_specification.yaml``, the complete specification as
   it was run.
 
-Two options of the specification add files: ``vessel_network_observer.write_volume: true`` writes
-``vessel_volume_seed<seed>.npz``, the lumen of arteries and veins as a voxel volume, and
+Three options of the specification add files: ``vessel_network_observer.write_volume: true``
+writes ``vessel_volume_seed<seed>.npz``, the lumen of arteries and veins as a voxel volume;
 ``vessel_network_observer.snapshot_interval: 50`` writes the growing network every 50 steps
-(``vessel_network_seed<seed>_step0050.parquet`` and so on).
+(``vessel_network_seed<seed>_step0050.parquet`` and so on); and
+``vessel_network_observer.capillary_fields: [0.0, 0.0, 3.0]`` writes the vessels of the field of
+3 x 3 mm at the fovea in depth, with its capillary beds, as the four files
+``capillaries_seed<seed>_field0_nodes.parquet``, ``_segments.parquet``, ``_layers.npz`` and
+``.json`` (`Depth and capillary beds`_). The list takes three numbers per field, x and y of its
+centre and its side in mm, and the fields are counted from 0. For the default eye that field
+has 141,131 nodes and 148,525 pieces of vessel in 9.0 MB, and the run takes about 14 seconds
+longer with it. The fields are written when the simulation ends, of a finished eye only and
+without their blood flow; the two files of the eye are the same bytes with and without them.
 
 From Python
 -----------
@@ -176,38 +188,102 @@ Copy ``model_spec.yaml``, change it and run the copy. Its parameters are comment
 - **Calibers and courses of the vessels**: the section ``retinal_vasculature.geometry``, with 42
   parameters, for example ``twig`` (flow and lumen diameter of the thinnest vessel that a fundus
   photograph shows) and ``q_min`` (the thinnest channel that is output as a vessel).
+- **The capillary beds of a field**: the sections ``retinal_vasculature.layers`` (77
+  parameters of the layers of the retina and of where its capillary beds lie) and
+  ``retinal_vasculature.capillaries`` (164 parameters of the beds: how they grow, where they
+  meet the arterioles and venules, what a field draws of the node table). The growth of the
+  eye reads neither; they take effect where ``vessel_network_observer.capillary_fields`` lists
+  a field.
 - **Files and window**: ``vessel_network_observer`` and ``vessel_visualizer``.
 
 Every parameter, its unit and its meaning are in ``src/vivarium_eye_vessels/retina/plexus.py``
-(``PARAMS``) and ``geometry.py`` (``GEOMETRY_PARAMS``). A name that the model does not have is
-an error: in a specification at the start of the run, in ``generate`` before anything is grown.
+(``PARAMS``), ``geometry.py`` (``GEOMETRY_PARAMS``), ``layers.py`` (``LAYER_PARAMS``) and
+``bed_params.py`` (``PARAMS``). A name that the model does not have is an error: in a
+specification at the start of the run, in ``generate`` before anything is grown.
 `docs/model.md <docs/model.md>`__ describes what the important parameters do, with the
 measured effect of several of them. Two cautions: a change to a growth parameter gives another
 eye, not the same eye with one feature altered; and the rules of growth are calibrated for the
 time step of the shipped specification (the simulation warns when the step is too long for the
 spacing of the tissue sites).
 
-Depth and capillary beds: what is there
----------------------------------------
+Depth and capillary beds
+------------------------
 
-The model has one layer of arterioles and venules. **Capillary beds are not in the package
-yet**, and no vessel has a depth. The package holds the base for both, which no simulation, no
-dataset and no command reads so far, but for the files of a network, in which the OCTA
-instrument of the next section takes its vessels:
+The eye of the node table is one layer of arterioles and venules. On a finished eye the package
+builds the **capillary beds of a square field** and gives every vessel of the field its depth.
+The result is a *network*: the arterioles and venules that the field draws of the node table,
+each at its depth, four capillary beds between them (of the nerve fibre layer, superficial,
+intermediate and deep) and the vessels that tie the beds to each other and to the trees, cut
+into straight pieces. The OCTA instrument of the next section takes its vessels as such a
+network.
 
-- ``retina.tissue``: random numbers that are fixed in the tissue of an eye, so that a place has
-  the same capillaries in every field of view and the eye of a seed stays the eye it is;
-- ``retina.layers``: the layers of the retina of one eye (how thick each is at any place and how
-  deep its boundaries lie, with the foveal pit and the nerve fibre bundles), the outline of the
-  avascular zone of the capillaries, where each of four capillary beds is to lie, how much of
-  it there is to be and how deep, and the depth at which a drawn vessel runs;
-- ``retina.hemo``: the viscosity of blood in a small vessel, Poiseuille's law, and the pressures
-  of a network of vessels;
-- ``retina.interchange``: the files of a network, the three-dimensional vessels of one field of
-  one eye, with the rules that make a network of them;
-- ``vnv.capillary_anatomy``: measurements on such a network, with the value that each of 53
-  quantities has in real eyes or that any network must have; 18 of them name the source of
-  their value.
+.. code-block:: python
+
+   from vivarium_eye_vessels.retina import capillaries, interchange, network, plexus
+
+   seed = 123456
+   state = plexus.run(seed)                        # the eye, about 7 seconds
+   table = network.vessel_network(state, seed)     # its node table
+   nodes, segments, meta, layer_grid = capillaries.network(state, table, (0.0, 0.0), 3.0)
+   interchange.save("eye_fovea", nodes, segments, meta, layer_grid)    # four files, 9.0 MB
+   nodes, segments, meta, layer_grid = interchange.load("eye_fovea")
+
+   len(nodes), len(segments)                       # 141,131 nodes and 148,525 pieces of vessel
+   (segments["kind"] == 3).sum()                   # 133,139 of the pieces are capillaries
+   nodes["depth"].max()                            # 0.170 mm below the inner limiting membrane
+
+``capillaries.network(state, table, centre, side)`` builds the field of ``side`` mm about
+``centre`` (mm; the fovea is the origin) in 10 to 15 seconds, and ``interchange.save`` writes it
+as four files whose names begin alike: the nodes (``x``, ``y`` and ``depth`` in mm, and a
+``pressure``), the segments (one row per straight piece: its two nodes, the ``radius`` of its
+lumen, its ``kind``: 1 artery, 2 vein, 3 capillary; its ``bed``: 0 to 3, or 4 between beds; its
+``role``, one of twelve; ``flow`` and ``speed``), the surfaces of the layers of the retina on a
+grid of 20 um, and a description. The files hold the field and a margin of 0.4 mm about it. A
+simulation writes the same four files for every field that its specification lists
+(``vessel_network_observer.capillary_fields``, under `Running the simulation`_).
+
+What a field is, and what it is not:
+
+- **The beds are grown**, bed by bed, by rules of a growing tip, from the places at which a
+  bed meets the arterioles and venules and from seeds that are fixed in the tissue. Nothing is
+  drawn from a random generator: every choice is a hash of the eye and of a place in its
+  tissue, so the eye of a seed stays the eye it was, and the same place of an eye holds the
+  same capillaries in every field that holds it, as far as that was measured: a field is
+  built with 1.5 mm of tissue about what it saves, and in the fields of eight eyes no rule
+  read as far as that.
+- **The pattern was built and measured outside the package**, with a generator that the tests
+  call the prototype, and was carried in rule for rule: given that generator's random numbers,
+  the package builds its networks of three eyes piece for piece. The bed of a seed is the same
+  on one machine and numerical library, in every field and every process. Another machine
+  that is handed the node table of the eye can build beds that differ in a few nodes of ten
+  thousand; one that grows the eye itself can grow a node table with a node more or fewer,
+  and then the beds differ in a few nodes of a thousand.
+- **What a field draws of the node table** has two rules. By default a field keeps the vessels
+  that a fundus photograph shows and lets the thinner ones end in short stems that hand their
+  blood to the beds (``retinal_vasculature.capillaries.stems: 1``); with ``stems: 0`` it draws
+  every row of the node table, which is what the pattern and its numbers were set on.
+- **Blood** is solved only where it is asked for (``capillaries.network(..., flow=True)``), and
+  what it gives is a diagnostic of a build, not the blood of an eye: the solve forces the
+  demand of the tissue through every arteriole that reaches the beds, whatever its vessels can
+  carry, and the pressures that this needs are such as no eye has. No picture or label is to
+  be made with its speeds.
+- **Not in the package**: a bed of the nerve fibre layer in sheets (the bed that is there is a
+  first rule, long parallel capillaries); a flow that is even; capillaries in the masks of
+  ``vessel_dataset`` and a command that writes a dataset of networks; and any image of an
+  instrument. A field lies on the finely meshed part of the retina, and the largest that was
+  built so far has 12 mm, at the fovea (1,255,670 nodes, in a minute and 1.5 GB).
+
+The modules, all in ``vivarium_eye_vessels.retina``: ``tissue`` (random numbers that are fixed
+in the tissue of an eye), ``layers`` (the layers of the retina of one eye, the avascular zone
+of its capillaries, where each bed lies and how much of it is asked for, and the depth of a
+drawn vessel), ``hemo`` (the viscosity of blood in a small vessel, Poiseuille's law and the
+pressures of a network), ``interchange`` (the files of a network and the rules that make a
+network of them), ``bed_params`` (the 164 parameters of the beds), ``wiring`` (what a field
+draws of the node table, and which beds the end of a tree feeds or drains), ``fields`` (what
+the beds read of an eye in one box), ``beds`` (the growth of one bed), ``places`` (where the
+beds meet the trees), ``nerve_fibre`` (the bed of the nerve fibre layer, behind an interface
+through which it can be exchanged) and ``capillaries`` (one field). ``vnv.capillary_anatomy``
+measures a network: 72 quantities, 24 of which name the source of their value.
 
 The layers of an eye do not need the eye to be grown:
 
@@ -225,9 +301,8 @@ The layers of an eye do not need the eye to be grown:
    model.bed_depth(3, x, y)            # the deep capillary bed: 0.142 and 0.146 mm below the surface
    model.zone_outline()                # (2880, 2): the avascular zone of the capillaries, 0.51 mm^2 here
 
-These are the place and the amount that are asked of a bed, not a bed: nothing turns them into
-vessels, and nothing makes the network of an eye. `docs/model.md <docs/model.md>`__, section 12,
-describes the base, what it was measured against and what it waits for.
+`docs/model.md <docs/model.md>`__, section 12, describes all of this, what it was measured
+against and what is not there.
 
 An OCTA instrument: what is there
 ---------------------------------
@@ -322,14 +397,16 @@ Validation
 ----------
 
 The subpackage ``vivarium_eye_vessels.vnv`` compares simulated eyes with the expert vessel
-labels of the 15 healthy eyes of the public HRF database. Each command takes a model
-specification as an optional argument and uses the shipped one without it::
+labels of the 15 healthy eyes of the public HRF database, and measures the capillary beds of
+fields. Each of the first five commands takes a model specification as an optional argument
+and uses the shipped one without it::
 
   (vivarium_eye_vessels) :~$ vnv_report                # two scorecards for eight seeds, in vnv_report/
   (vivarium_eye_vessels) :~$ vnv_contact_sheet         # the figure at the top of this page, in docs/vnv/
   (vivarium_eye_vessels) :~$ vnv_growth_gif            # the animation at the top of this page, in docs/vnv/
   (vivarium_eye_vessels) :~$ vnv_blind_panel tiles --seeds 21,22,23 --av-seeds 24,25   # tiles for graders
   (vivarium_eye_vessels) :~$ vnv_blind_panel score ratings_*.json --key blind_panel_key
+  (vivarium_eye_vessels) :~$ vnv_capillary_report      # the capillary beds of eight eyes, row by row, in vnv_capillary_report/
 
 ``vnv_report`` needs nothing but the package: the measurements of the real eyes are packaged.
 The commands that show real masks download the expert masks and labels of the HRF eyes on first
@@ -340,6 +417,19 @@ takes seeds that nobody has looked at, which is why ``vnv_blind_panel tiles`` ha
 seeds, and writes its answer key to ``blind_panel_key/``, apart from the tiles. What each step
 measures, what it found and how to run a blind panel with human graders is in
 `docs/validation.md <docs/validation.md>`__.
+
+``vnv_capillary_report`` grows eyes with the defaults of the package (seeds 2001 to 2008
+unless ``--seeds`` names others), builds fields of them with their capillary beds and their
+blood, under both rules for what a field draws of the node table, and measures every field
+with ``vnv.capillary_anatomy``: 72 quantities, each with the value that it has in real eyes
+or that any network must have. It writes ``summary.md``, tables of every row and of every
+number, and pictures of two beds, which are geometry (the lumens of a bed, drawn by the rule
+of the masks of a dataset) and no images of a device. Eight eyes take 75 minutes;
+``vnv_capillary_report --seeds 11,12 --field 0,0,1.2 --no-far-fields`` measures one small
+field of two eyes in three to four minutes. A row is read by itself: the report adds nothing
+up and does not count how many rows are met. Its directory is data and stays out of the
+repository, and the command does not write into a directory that holds an earlier report
+unless ``--resume`` tells it to go on with that one.
 
 How realistic is it?
 --------------------
@@ -384,6 +474,18 @@ had cost about one eye in a hundred a part of its venous tree; none of the eyes 
 was such an eye, and every other eye has the vessels that it had. The evidence, with every
 number that was missed, is in `docs/validation.md <docs/validation.md>`__.
 
+The capillary beds have been measured and not judged. Nobody has looked at a picture of them
+beside a real one, no panel has seen them, and the package makes no image of an instrument in
+which that could be done. Fields of eight eyes were measured row by row, and some rows read
+outside their tolerance: with the default rule a field draws fewer arterioles and venules
+than graders label on angiograms (2.7 mm of labelled vessel per mm^2
+where the graders of ROSE-O drew 4.4, and 8 crossings of an artery and a vein where 17 are
+marked), the meshes are less closed than measured, lumens run through each other in places,
+the bed of the nerve fibre layer is a first rule of long parallel capillaries, and the blood
+that can be solved for a field is not the blood of an eye.
+`docs/model.md <docs/model.md>`__, section 10, lists these differences with their numbers,
+and `docs/validation.md <docs/validation.md>`__, section 3.9, has every row.
+
 Data of real eyes and their terms
 ---------------------------------
 
@@ -401,7 +503,10 @@ Real data from several sources are used with this package, and their terms diffe
 
   - no ROSE image or label goes into this repository, into the package, into a dataset made
     with it, or into anything public, as a file or as part of a figure;
-  - numbers measured on ROSE may be published, with a citation of the dataset;
+  - numbers measured on ROSE may be published, with a citation of the dataset (the package
+    holds two, the crossings of an artery and a vein that are marked on the images of ROSE-O
+    and the length of the vessels that are labelled on them, as values that the capillary beds
+    are measured against);
   - network weights trained or fine-tuned on ROSE are not distributed;
   - commercial use, by anyone, needs the permission of the dataset's authors.
 
@@ -442,11 +547,13 @@ Documentation
 
 - `docs/model.md <docs/model.md>`__: the model for a scientist: the anatomy it aims at with the
   published numbers, each stage of development as the code implements it, the parameters, what
-  is not modelled, known differences from real eyes, performance, the base for depth and
-  capillary beds, and the OCTA instrument as far as it is built.
+  is not modelled, known differences from real eyes, performance, in its section 12 the
+  capillary beds of a field and the depth of its vessels (the layers of the retina, the rules
+  by which a bed grows, the blood of a field, and what is not there), and in its section 13
+  the OCTA instrument as far as it is built.
 - `docs/validation.md <docs/validation.md>`__: the reference data, the model of camera and
-  labeller, the scorecards with every result, the measurements for a network with capillary
-  beds, the blind panels, how to repeat each step, and the measures of an OCTA picture with
+  labeller, the scorecards with every result, the measurements on the capillary beds row by
+  row, the blind panels, how to repeat each step, and the measures of an OCTA picture with
   the tests of the instrument.
 - `docs/comprehensive_review.md <docs/comprehensive_review.md>`__: the review of the earlier
   model that led to its replacement, and what became of each of its findings.
@@ -468,32 +575,42 @@ found the texture of its images close to a retina and its anatomy wrong: trunks 
 doubled back, arteries crossed arteries, a first-order vein ran through the macula and calibers
 were unrelated to the tissue a vessel fed. The score it was tuned against could not see any of
 this: the model already scored inside the range of real eyes. The review concluded that the
-growth core had to be replaced, not tuned further. The three-dimensional layers of that model
-(intermediate and deep capillary plexus) have no counterpart in this one, which has a single
-layer; what it holds towards depth and capillary beds is described above.
+growth core had to be replaced, not tuned further. That model grew its intermediate and deep
+capillary plexus with the eye. In this one the eye itself has a single layer, and the
+capillary beds are built on the finished eye, field by field (`Depth and capillary beds`_).
 
 Development
 -----------
 
 ::
 
-  (vivarium_eye_vessels) :~$ pytest                # all tests, about 34 minutes on four shared cores
+  (vivarium_eye_vessels) :~$ pytest                # all tests, about 49 minutes on four shared cores
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
-The tests need no display and no downloaded data. The 17 tests that need the HRF data are
-skipped until it is in the cache: 14 need the expert masks and labels, which any command that
-shows real masks fetches, and 3 compare the analytic field of view with the dataset's own
-masks of the field, which no command fetches
-(``vivarium_eye_vessels.vnv.reference_data.fetch_hrf_fov_masks()`` does). Three more tests hold
-the measurements on a network to networks that earlier generators of capillary beds made;
-these are not distributed, and the tests are skipped without them. Eighteen tests of the
-OCTA instrument read test networks that are not part of the repository (``octa_gate/`` in the
-cache directory) and are skipped without them, and one more, which looks for copies of cached
-files in the repository, is skipped while the cache directory holds no data set; no test needs
-a real OCTA picture. In one process the tests take 2.0 GB of memory where the HRF data
-are cached, most of it in the tests that measure the real labels. As two processes they take
-1.4 and 1.8 GB::
+The tests need no display and no downloaded data: with nothing in the cache, 143 of the
+4444 tests are skipped and the others pass, in about 40 minutes on four cores that other
+jobs share (49 minutes with the data of every test). The 17 tests that need the HRF data
+are skipped until it is in the cache: 14 need the expert masks and labels, which any command
+that shows real masks fetches, and 3 compare the analytic field of view with the dataset's
+own masks of the field, which no command fetches
+(``vivarium_eye_vessels.vnv.reference_data.fetch_hrf_fov_masks()`` does). One hundred and
+twenty-five more tests read data that is not distributed and are skipped without it: 104
+hold the capillary beds to the generator with which their pattern was built and measured (its
+modules, three of its eyes and its networks, 370 MB), 3 hold the measurements on a network to
+networks that earlier generators of capillary beds made, and 18 tests of the OCTA instrument
+read test networks that are not part of the repository (``octa_gate/`` in the cache
+directory). One more, which looks for copies of cached files in the repository, is skipped
+while the cache directory holds no data set; no test needs a real OCTA picture. The Python
+lines of this page are run by a test as they are written.
+
+As one process the tests of everything but the OCTA instrument take 2.8 GB of memory where
+every data set is cached: the fields of the capillary beds that the tests share stay in the
+process while the tests that measure the real labels take theirs. As three processes the
+tests take 1.5, 1.6 and 1.6 GB, and one process that a test of the first starts 1.9 GB. The
+second command leaves out the two files of the measures of the instrument, which the first
+runs::
 
   (vivarium_eye_vessels) :~$ pytest tests/test_octa_*.py tests/test_vnv_octa_*.py
-  (vivarium_eye_vessels) :~$ pytest tests --ignore-glob='tests/test_octa_*' --ignore-glob='tests/test_vnv_octa_*'
+  (vivarium_eye_vessels) :~$ pytest tests/test_vnv_*.py --deselect tests/test_vnv_octa_continuity.py --deselect tests/test_vnv_octa_measures.py
+  (vivarium_eye_vessels) :~$ pytest tests --ignore-glob='tests/test_octa_*' --ignore-glob='tests/test_vnv_*'

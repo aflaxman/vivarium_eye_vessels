@@ -712,6 +712,12 @@ def test_the_scene_and_the_measures_find_the_roles_that_they_write_alike() -> No
     # hand to the lookup of the scene
     tables = (interchange.TREE_ROLES, interchange.ROLE_KINDS, interchange.ROLE_BEDS)
     assert scene._roles_written(*tables) == om._roles_written(*tables) == roles()
+    # which are the twelve: the format with which the capillary beds are written is the
+    # format of the package, and the thirteen are a table that it no longer has
+    in_force = (interchange.ROLES, interchange.ROLE_KINDS, interchange.ROLE_BEDS)
+    assert tables_of_roles("twelve") == in_force != tables_of_roles("thirteen")
+    for constant in ("TREE_ROLES", "PATHWAY_ROLES", "RING_ROLE"):
+        assert getattr(interchange, constant) == ROLE_TABLES["twelve"][constant], constant
     assert "octa" not in {name.split(".")[-2] for name in imports_of(Path(om.__file__))}
 
 
@@ -728,9 +734,9 @@ def imports_of(source: Path) -> list[str]:
 
 
 def test_no_source_of_the_instrument_finds_a_role_by_its_name() -> None:
-    """A role of the format may be renamed until a generator of capillary beds has
-    written its first network. A source or a test that looked one up by its name in the
-    list of the roles would then fail, or find another role: none does."""
+    """A role of the format may be renamed until a release of the package writes
+    networks. A source or a test that looked one up by its name in the list of the
+    roles would then fail, or find another role: none does."""
     by_name = re.compile(r"roles[\w'\"\])]*\s*\.\s*index\s*\(", flags=re.IGNORECASE)
     sources = instrument_sources()
     # the sources of the checkout, wherever the package that runs was installed
@@ -908,6 +914,14 @@ def test_the_flow_response_of_the_bench_is_that_of_the_angiovue_preset() -> None
     without_speed = np.isnan(pieces.speed_mm_s)
     assert made.counts["segments_without_speed"] == without_speed.sum() > 100
     assert (pieces.weight[without_speed] == 1.0).all()
+    # The description of a phantom says that no flow was solved, because its speeds are
+    # given. The scene reads the speed of every piece all the same, and its note counts
+    # the pieces that have none.
+    assert meta["flow"]["solved"] is False and meta["flow"]["note"] == om.PHANTOM_FLOW_NOTE
+    (of_the_flow,) = [note for note in made.notes if "flow['solved'] is False" in note]
+    counted = f"{without_speed.sum()} of the {len(pieces)} pieces of the scene have no speed"
+    assert counted in of_the_flow and 0 < without_speed.sum() < len(pieces)
+    assert "a piece without a speed is rendered with its full signal" in of_the_flow
     for speed, published in target.published.items():
         of_the_vessel = pieces.weight[pieces.speed_mm_s == float(speed)]
         response = 1.0 - math.exp(-decay_per_mm_s * float(speed))
@@ -1305,7 +1319,11 @@ def test_a_field_of_the_bench_without_vessels_gives_a_scene_without_lumen() -> N
     assert len(segments) == 1 and made.counts["segments_in_field"] == 0
     assert not made.occupied.any() and made.grid.cells == 43
     assert all(not slab.lumen.any() for slab in made.slabs.values())
-    assert [note.split("'")[1] for note in made.notes] == list(device.slabs)
+    # a phantom says that no flow was solved for it, and the scene says that first; the
+    # other notes are of the slabs, each nearly empty
+    of_the_flow, *of_the_slabs = made.notes
+    assert "flow['solved'] is False" in of_the_flow
+    assert [note.split("'")[1] for note in of_the_slabs] == list(device.slabs)
     # and the noise zones of the preset have their thickness everywhere
     inner, outer = made.zones
     assert inner.thickness_um == pytest.approx(FLAT_UM["IPL_INL"] - 9.0)

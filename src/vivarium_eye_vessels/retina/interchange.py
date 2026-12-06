@@ -1,8 +1,8 @@
 """Exchange format, version 1, of the three-dimensional vessels of one field of one eye.
 
-A network is the arterioles and venules that the node table draws in a field, each at
-its depth, and the capillaries between them, all cut into straight pieces. It is four
-files whose names begin alike::
+A network is the arterioles and venules that are drawn of the node table in a field,
+each at its depth, and the capillaries between them, all cut into straight pieces. It is
+four files whose names begin alike::
 
     PREFIX_nodes.parquet     the points at which pieces end
     PREFIX_segments.parquet  the pieces, one row each
@@ -29,7 +29,8 @@ one node of the network. ::
     depth      float64  mm, of the centre of the lumen; negative where a wide vessel in
                         a thin retina rises above the ILM of the layer model
     pressure   float64  mmHg; NaN where it is not solved
-    tree_node  int64    the row of the node table that this node is; -1 for any other
+    tree_node  int64    the row of the node table at whose place this node stands; -1
+                        for any other, a node of a stem inside a segment among them
 
 **Segments.** One row per straight piece, in the order of (a, b). A piece is in the
 files when its middle, rounded to 1 nm, lies in the closed square of field and margin,
@@ -43,8 +44,8 @@ is without length and no two nodes are joined twice. ::
     kind          int8     1 artery, 2 vein, 3 capillary
     bed           int8     the capillary bed in whose plane the vessel lies: 0 of the
                            nerve fibre layer, 1 superficial, 2 intermediate, 3 deep;
-                           4 for a vessel that runs between beds or between a bed and
-                           the drawn vessels
+                           4 for a vessel that runs between beds, or between the end
+                           of a drawn vessel and a bed below it
     role          int8     what the vessel is: its number in ``ROLES``
     flow          float64  mm^3/s, positive from a to b; NaN where it is not solved
     speed         float64  mm/s, the mean over the lumen: abs(flow) / (pi radius^2);
@@ -52,21 +53,51 @@ is without length and no two nodes are joined twice. ::
     strand        int64    the vessel between two junctions that the piece belongs to,
                            by a number that is the same in every field of the eye and
                            not negative; -1 for a piece of the node table
-    pathway       int64    for the roles 1 to 8 the name of the pathway that the vessel
-                           belongs to, not negative; -1 for the other roles
+    pathway       int64    the name of the pathway that the piece belongs to, not
+                           negative; -1 where it belongs to none, which a piece of
+                           the roles 1 to 6 may and every other piece does
     tree_segment  int64    for a piece of the node table the row whose segment (from
                            the parent of the row to the row) it lies on; -1 otherwise
 
-Kind and bed follow from the role, never from the lumen: ``ROLE_KINDS`` and
-``ROLE_BEDS`` list, role by role, what a piece can have. A piece of the node table
-(roles 0 and 1) is an artery or a vein as its row is, and counts with the superficial
-bed; the pieces of one row have one role, one kind and one pathway. The terminal
-arterioles and the converging venules of the deep bed (roles 5 and 8) lie in the deep
-bed, the terminal ring (role 10) in the superficial bed and a radial capillary (role 11)
-in the bed of the nerve fibre layer; a capillary of a bed (role 9) has the label of its
-bed. "Capillary" is a piece of the roles 9 to 12, whatever its lumen. The speed is that
-of the blood; red cells run faster, in a column inside a layer without cells, and the
-description says by which rule (``flow``).
+**Roles.** ``ROLES`` names twelve, and ``ROLE_KINDS`` and ``ROLE_BEDS`` list, role by
+role, the kinds and the bed labels that a piece of it can have: kind and bed follow from
+the role, never from the lumen. ::
+
+     0  kept segment of the node table             artery or vein, as its row  bed 1
+     1  stem                                       artery or vein, as its row  bed 1
+     2  arteriole of a bed                         artery                      bed 0 to 3
+     3  venule of a bed                            vein                        bed 0 to 3
+     4  arteriole between beds                     artery                      bed 4
+     5  venule between beds                        vein                        bed 4
+     6  collecting venule of the deep bed          vein                        bed 3
+     7  capillary of a bed                         capillary                   bed 1 to 3
+     8  terminal ring                              capillary                   bed 1
+     9  innermost capillary of a deeper bed        capillary                   bed 2 or 3
+    10  radial capillary of the nerve fibre layer  capillary                   bed 0
+    11  capillary between beds                     capillary                   bed 4
+
+The pieces of the roles 0 and 1 (``TREE_ROLES``) are the drawn vessels: what a network
+draws of the node table, counted with the superficial bed. A kept segment is a segment
+of the node table as it is. A stem is drawn where a network does not keep a part of a
+tree: a vessel along the course of the node table, never wider than the segment that it
+lies on, which ends at a tip of its own. That tip can lie inside a segment, so a node
+of a stem need not be a row of the node table. The pieces on the segment of one row
+have one role, one kind and one pathway.
+
+An arteriole or a venule of a bed (roles 2 and 3) lies in the plane of its bed and
+carries its label: the first steps of a vessel that a pathway sends into the bed, a
+grown vessel of the bed that is wide enough to be one, or a short tie, of the bare end
+of a drawn vessel to a bed or of a radial capillary to a drawn vessel. A vessel between
+beds (roles 4, 5 and 11) carries the label 4: it runs from one bed to another, or
+between the end of a drawn vessel and a bed below it. "Capillary" is a piece of the
+roles 7 to 11, whatever its lumen; the terminal ring (``RING_ROLE``) is the innermost
+of the superficial bed, and role 9 that of the intermediate and of the deep bed.
+
+Only the pieces of the roles 1 to 6 (``PATHWAY_ROLES``) can belong to a pathway: a stem
+to the one on whose twig it lies, an arteriole or a venule to the one that it was made
+for; the others of these roles have -1. The speed is that of the blood; red cells run
+faster, in a column inside a layer without cells, and the description says by which
+rule (``flow``).
 
 A table that is not in mm is refused: no depth lies outside ``DEPTH_RANGE`` (-0.3 to
 1.5 mm) and no lumen has a radius above ``WIDEST_RADIUS`` (0.2 mm).
@@ -86,7 +117,8 @@ between these surfaces; ``bed`` is a label, not a slab.
 
 **Description.** A dict of what a JSON file holds: dicts with text for keys, lists,
 text, numbers, True, False and None; no number is NaN or infinite. It has the keys of
-``DESCRIPTION_KEYS`` and may have others:
+``DESCRIPTION_KEYS`` and may have others, such as ``drawn``, under which the maker of a
+network says by which rule its drawn vessels were taken from the node table:
 
 ``format_version``
     1.
@@ -100,7 +132,12 @@ text, numbers, True, False and None; no number is NaN or infinite. It has the ke
     the format knows no eye, and whoever makes a network has to see to it.
 ``anat``, ``traits``
     The landmarks of the eye as the node table carries them (``disc``, ``disc_radius``,
-    ``fovea`` and more), and the traits of its layers and capillaries.
+    ``fovea`` and more, with the traits of the individual eye under ``eye``), and the
+    traits of its layers and capillaries. A network says whose eye it is: ``eye`` holds
+    the two traits of ``CALIBER_TRAITS`` as numbers above 0, ``caliber``, the factor on
+    every lumen of the eye, and ``vein_to_artery``, the further factor on those of its
+    veins. What a drawn vessel is to whoever labels the vessels of an image follows
+    from its lumen in an eye of average caliber, which is its lumen over these.
 ``roles``
     The names of ``ROLES``.
 ``avascular_zone``
@@ -110,12 +147,21 @@ text, numbers, True, False and None; no number is NaN or infinite. It has the ke
     ``ring_outline_deg_mm`` and ``smooth_outline_deg_mm``: the outline on which
     the ring was laid and the smooth contour of the zone, as 180 pairs of a direction
     (0, 2, ... 358 degrees) and a radius. ``moved_by_vessels``: how much of the outline
-    the drawn vessels moved, and how far.
+    the drawn vessels moved, and how far; None where nothing moves it.
 ``pathways``, ``collecting_venules``, ``crossings``
     Lists of dicts with the keys that ``DESCRIPTION_KEYS`` gives for each.
-``removed``, ``flow``, ``parameters``, ``provenance``
-    What the maker took out, the flow and how it was solved, the parameters, and how to
-    make the network again.
+``flow``
+    ``solved``, True or False, and ``note``, in which the maker says how the flow was
+    solved or that it was not. Where ``solved`` is True the entry also has the keys of
+    ``SOLVED_FLOW_KEYS``: ``blood_flow_mm3_s``, ``haematocrit``,
+    ``artery_pressure_mmhg``, ``vein_pressure_mmhg`` and ``cell_free_layer_um``, with
+    which it was solved; ``roots``, a list of dicts with the keys of ``ROOT_KEYS``
+    (``node``, ``vessel``, ``x``, ``y``, ``inflow_mm3_s``, which is None on a vein,
+    ``tree_mmhg`` and ``solved_mmhg``); ``roots_below``, ``veins_giving`` and
+    ``largest_imbalance``; and ``unsolved`` with the keys of ``UNSOLVED_KEYS``
+    (``parts``, ``pieces``, ``length_mm``).
+``removed``, ``parameters``, ``provenance``
+    What the maker took out, the parameters, and how to make the network again.
 
 **Files.** A table is written as a parquet file of its columns and nothing else. It has
 no index and no column of row numbers: the id of a node is the number of its row, and
@@ -126,12 +172,15 @@ the two tables, so files that pandas wrote, with its own record of an index, are
 networks as well if their tables are. Nothing that a file holds is run: a layer file
 with anything but arrays of numbers in it is refused.
 
-**What may still change.** No generator of beds has written a network in this format:
-nothing in the package makes the network of an eye. The roles, the labels that follow
-from them and the keys of the description are those of one design of the capillary beds
-and of the vessels that tie them to the drawn ones. Until a generator of beds is in the
-package and has written its first network, they may change without a new version
-number; from then on a change is a new version.
+**What may still change.** The package builds networks of this format
+(:mod:`~vivarium_eye_vessels.retina.capillaries`), and a simulation saves those of the
+fields that its model specification lists (``capillary_fields`` of the observer in
+:mod:`vivarium_eye_vessels.components.vasculature`). The shipped specification lists
+none, and no release of the package has written a network. The roles, the labels that
+follow from them and the keys of the description are those of the capillary beds as they
+are grown and of the vessels that tie them to the drawn ones. Until a release of the
+package writes networks, they may change without a new version number; from then on a
+change is a new version.
 """
 
 from __future__ import annotations
@@ -159,31 +208,31 @@ KIND_NAMES: dict[int, str] = {ARTERY: "artery", VEIN: "vein", CAPILLARY: "capill
 NFL_BED, SUPERFICIAL, INTERMEDIATE, DEEP, CONNECTING = 0, 1, 2, 3, 4
 BEDS = (NFL_BED, SUPERFICIAL, INTERMEDIATE, DEEP)
 
-# Every role with the kinds and the beds that a piece of it can have. A piece of the node
-# table is an artery or a vein as its row is; a capillary of a bed has the label of the
-# bed in whose plane it lies, and the terminal ring is of the superficial bed.
+# Every role with the kinds and the beds that a piece of it can have. A drawn piece is an
+# artery or a vein as its row of the node table is; an arteriole, a venule or a capillary
+# of a bed has the label of the bed in whose plane it lies, and the terminal ring is of
+# the superficial bed.
 _ROLE_TABLE: tuple[tuple[str, tuple[int, ...], tuple[int, ...]], ...] = (
-    ("kept vessel of the node table", (ARTERY, VEIN), (SUPERFICIAL,)),
-    ("pathway vessel of the node table", (ARTERY, VEIN), (SUPERFICIAL,)),
-    ("feeding arteriole", (ARTERY,), (CONNECTING,)),
-    ("postcapillary venule", (VEIN,), (CONNECTING,)),
-    ("diving arteriole", (ARTERY,), (CONNECTING,)),
-    ("terminal arteriole of the deep bed", (ARTERY,), (DEEP,)),
-    ("venule of the intermediate bed", (VEIN,), (CONNECTING,)),
-    ("collecting venule of the deep bed", (VEIN,), (CONNECTING,)),
-    ("converging venule of the deep bed", (VEIN,), (DEEP,)),
-    ("capillary of a bed", (CAPILLARY,), BEDS),
+    ("kept segment of the node table", (ARTERY, VEIN), (SUPERFICIAL,)),
+    ("stem", (ARTERY, VEIN), (SUPERFICIAL,)),
+    ("arteriole of a bed", (ARTERY,), BEDS),
+    ("venule of a bed", (VEIN,), BEDS),
+    ("arteriole between beds", (ARTERY,), (CONNECTING,)),
+    ("venule between beds", (VEIN,), (CONNECTING,)),
+    ("collecting venule of the deep bed", (VEIN,), (DEEP,)),
+    ("capillary of a bed", (CAPILLARY,), (SUPERFICIAL, INTERMEDIATE, DEEP)),
     ("terminal ring", (CAPILLARY,), (SUPERFICIAL,)),
+    ("innermost capillary of a deeper bed", (CAPILLARY,), (INTERMEDIATE, DEEP)),
     ("radial capillary of the nerve fibre layer", (CAPILLARY,), (NFL_BED,)),
     ("capillary between beds", (CAPILLARY,), (CONNECTING,)),
 )
 ROLES: tuple[str, ...] = tuple(name for name, _, _ in _ROLE_TABLE)
 ROLE_KINDS: tuple[tuple[int, ...], ...] = tuple(kinds for _, kinds, _ in _ROLE_TABLE)
 ROLE_BEDS: tuple[tuple[int, ...], ...] = tuple(beds for _, _, beds in _ROLE_TABLE)
-# The roles of the pieces of the node table, of the vessels that belong to a pathway,
-# and of the terminal ring.
+# The roles of the drawn pieces (kept segments and stems), of the pieces that can belong
+# to a pathway, and of the terminal ring.
 TREE_ROLES = (0, 1)
-PATHWAY_ROLES = tuple(range(1, 9))
+PATHWAY_ROLES = (1, 2, 3, 4, 5, 6)
 RING_ROLE = ROLES.index("terminal ring")
 
 NODE_INDEX = "node"
@@ -231,7 +280,7 @@ DESCRIPTION_KEYS: dict[str, tuple[str, ...]] = {
     "format_version": (),
     "seed": (),
     "field": ("centre", "side", "margin", "built_beyond", "to_fine_edge"),
-    "anat": ("disc", "disc_radius", "fovea"),
+    "anat": ("disc", "disc_radius", "fovea", "eye"),
     "traits": (),
     "roles": (),
     "avascular_zone": (
@@ -244,12 +293,41 @@ DESCRIPTION_KEYS: dict[str, tuple[str, ...]] = {
     "collecting_venules": ("x", "y", "pathway"),
     "crossings": ("x", "y", "artery_on_top"),
     "removed": (),
-    "flow": (),
+    "flow": ("solved", "note"),
     "parameters": (),
     "provenance": (),
 }
+# What the entry ``flow`` of a description has beside ``solved`` and ``note`` where the
+# flow was solved, in the order in which a maker writes them; the keys of each of its
+# ``roots``; and those of ``unsolved``.
+SOLVED_FLOW_KEYS: tuple[str, ...] = (
+    "blood_flow_mm3_s",
+    "haematocrit",
+    "artery_pressure_mmhg",
+    "vein_pressure_mmhg",
+    "cell_free_layer_um",
+    "roots",
+    "roots_below",
+    "veins_giving",
+    "largest_imbalance",
+    "unsolved",
+)
+ROOT_KEYS: tuple[str, ...] = (
+    "node",
+    "vessel",
+    "x",
+    "y",
+    "inflow_mm3_s",
+    "tree_mmhg",
+    "solved_mmhg",
+)
+UNSOLVED_KEYS: tuple[str, ...] = ("parts", "pieces", "length_mm")
 _DICTS = ("field", "anat", "traits", "avascular_zone", "flow", "parameters", "provenance")
 _LISTS_OF_DICTS = ("pathways", "collecting_venules", "crossings")
+# The traits that the eye of every description has, under ``eye`` of its anatomy, as
+# numbers above 0: the factor on every lumen of the eye, and the further factor on those
+# of its veins.
+CALIBER_TRAITS: tuple[str, ...] = ("caliber", "vein_to_artery")
 # Degrees between the directions in which the two outlines of the zone are given.
 OUTLINE_STEP_DEGREES = 2
 
@@ -344,14 +422,15 @@ def validate(
 
     The message names the first thing that is wrong, and the first row that has it.
     Checked, in this order: that the description holds only what a JSON file gives
-    back as it is, has its keys, the format version, the field and the roles; the
-    columns, types, index and values of the nodes and of the segments, with kind, bed,
-    strand, pathway and tree_segment as the role of a piece demands and the speed that
-    its flow gives; and the network as a whole: no piece without length or written
-    twice, no node without a piece, nodes and segments in their order, every piece in
-    its direction and with its middle in field and margin, the pieces of one row of the
-    node table alike. With a ``layer_grid`` its arrays are checked as well: their names,
-    types and shapes, the grid over field and margin, and the order of the surfaces.
+    back as it is, has its keys, the format version, the field, the caliber traits of
+    the eye and the roles; the columns, types, index and values of the nodes and of the
+    segments, with kind, bed, strand, pathway and tree_segment as the role of a piece
+    demands and the speed that its flow gives; and the network as a whole: no piece
+    without length or written twice, no node without a piece, nodes and segments in
+    their order, every piece in its direction and with its middle in field and margin,
+    the pieces of one row of the node table alike. With a ``layer_grid`` its arrays are
+    checked as well: their names, types and shapes, the grid over field and margin, and
+    the order of the surfaces.
     """
     # The numbers may be anything, and what numpy would warn of or raise is refused here
     # in words: Vivarium makes numpy raise for the whole process.
@@ -493,6 +572,8 @@ def _check_description(meta: dict[str, Any]) -> None:
                 )
             _check_keys(entry, key, f"Entry {number} of {key!r} of the description")
     _check_field(meta["field"])
+    _check_eye(meta["anat"]["eye"])
+    _check_flow(meta["flow"])
     if meta["roles"] != list(ROLES):
         raise ValueError(
             f"The roles of the description are {meta['roles']!r}; format version "
@@ -527,6 +608,78 @@ def _check_field(field: dict[str, Any]) -> None:
         value = field[name]
         if not _is_number(value) or value < least or (name == "side" and value == 0):
             raise ValueError(f"{name!r} of the field is {value!r}; it is {demand}.")
+
+
+def _check_flow(flow: dict[str, Any]) -> None:
+    """Refuse a flow that does not say whether it was solved, and one that was solved
+    and lacks what the format gives the description of a solve."""
+    name = "'flow' of the description"
+    if not isinstance(flow["solved"], bool):
+        raise ValueError(
+            f"'solved' of {name} is {flow['solved']!r}; it says with True or False whether "
+            "the flow of the network was solved."
+        )
+    if not isinstance(flow["note"], str):
+        raise ValueError(
+            f"'note' of {name} is {_kind(flow['note'])}; it is text, in which the maker "
+            "of a network says how its flow was solved, or that it was not."
+        )
+    if not flow["solved"]:
+        return
+    missing = [key for key in SOLVED_FLOW_KEYS if key not in flow]
+    if missing:
+        raise ValueError(
+            f"{name} says that the flow was solved and lacks {missing}; format version "
+            f"{FORMAT_VERSION} gives a solved flow {list(SOLVED_FLOW_KEYS)}."
+        )
+    roots, unsolved = flow["roots"], flow["unsolved"]
+    if not isinstance(roots, list):
+        raise ValueError(f"'roots' of {name} is {_kind(roots)}, not a list.")
+    for number, root in enumerate(roots):
+        lacks = (
+            [key for key in ROOT_KEYS if key not in root] if isinstance(root, dict) else None
+        )
+        if lacks is None or lacks:
+            what = f"lacks {lacks}" if lacks else f"is {_kind(root)}"
+            raise ValueError(
+                f"Root {number} of {name} {what}; a root is a dict with the keys "
+                f"{list(ROOT_KEYS)}."
+            )
+    lacks = (
+        [key for key in UNSOLVED_KEYS if key not in unsolved]
+        if isinstance(unsolved, dict)
+        else list(UNSOLVED_KEYS)
+    )
+    if lacks:
+        raise ValueError(
+            f"'unsolved' of {name} lacks {lacks}; it is a dict with the keys "
+            f"{list(UNSOLVED_KEYS)}."
+        )
+
+
+def _check_eye(eye: Any) -> None:
+    """Refuse an anatomy that does not say whose eye the network is of: one whose
+    ``eye`` holds no traits, lacks a caliber trait or has one that is no number above
+    0."""
+    if not isinstance(eye, dict):
+        raise ValueError(
+            f"'eye' of the anatomy of the description is {_kind(eye)}, not a dict: it "
+            f"holds the traits of the individual eye, {list(CALIBER_TRAITS)} among them."
+        )
+    missing = [trait for trait in CALIBER_TRAITS if trait not in eye]
+    if missing:
+        raise ValueError(
+            f"'eye' of the anatomy of the description lacks {missing}; format version "
+            f"{FORMAT_VERSION} gives it {list(CALIBER_TRAITS)}, the caliber traits of "
+            "the eye."
+        )
+    for trait in CALIBER_TRAITS:
+        value = eye[trait]
+        if not _is_number(value) or not value > 0:
+            raise ValueError(
+                f"{trait!r} of the eye of the description is {value!r}; it is a factor "
+                "on the lumens of the eye, a number above 0."
+            )
 
 
 def _check_zone(zone: dict[str, Any]) -> None:
@@ -787,10 +940,8 @@ def _check_segments(segments: pd.DataFrame, node_count: int) -> None:
             f"(pi radius^2), here {mean_speed[row]}, and NaN where the flow is NaN{such}."
         )
     of_tree = np.isin(role, TREE_ROLES)
-    on_pathway = np.isin(role, PATHWAY_ROLES)
     for column, named, whose in (
         ("strand", ~of_tree, "a piece that is not of the node table"),
-        ("pathway", on_pathway, "a piece of the roles 1 to 8"),
         ("tree_segment", of_tree, "a piece of the node table"),
     ):
         values = segments[column].to_numpy()
@@ -802,6 +953,16 @@ def _check_segments(segments: pd.DataFrame, node_count: int) -> None:
                 f"{column} {values[row]}; {whose} has a {column} from 0 up, every other "
                 f"piece -1{such}."
             )
+    pathway = segments["pathway"].to_numpy()
+    wrong = np.where(np.isin(role, PATHWAY_ROLES), pathway < -1, pathway != -1)
+    if wrong.any():
+        row, such = _first(wrong, "segments")
+        raise ValueError(
+            f"Segment {row} has the role {role[row]} ({ROLES[role[row]]}) and the pathway "
+            f"{pathway[row]}; a piece of the roles {PATHWAY_ROLES[0]} to "
+            f"{PATHWAY_ROLES[-1]} has the name of its pathway, from 0 up, or -1 where it "
+            f"belongs to none, and every other piece -1{such}."
+        )
 
 
 # ----------------------------------------------------------------------------

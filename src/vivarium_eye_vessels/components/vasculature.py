@@ -4,11 +4,13 @@
 growth engine of :mod:`vivarium_eye_vessels.retina` (a capillary plexus that spreads
 from the optic disc and is remodelled by flow), one developmental step per simulation
 time step, and owns the state table of vessel elements. :class:`VesselNetworkObserver`
-writes the resulting vessel network to files.
+writes the resulting vessel network to files and, for the square fields that it is
+asked for, the network of each field in depth, with its capillary beds.
 """
 
 from __future__ import annotations
 
+import math
 from numbers import Integral
 from pathlib import Path
 from typing import Any
@@ -20,7 +22,18 @@ from vivarium.framework.engine import Builder
 from vivarium.framework.event import Event
 from vivarium.framework.population import SimulantData
 
-from vivarium_eye_vessels.retina import VESSEL_TYPES, geometry, network, plexus
+from vivarium_eye_vessels.retina import (
+    VESSEL_TYPES,
+    bed_params,
+    capillaries,
+    dataset,
+    geometry,
+    interchange,
+    layers,
+    network,
+    plexus,
+    wiring,
+)
 
 NO_PARENT = -1
 
@@ -48,6 +61,12 @@ STEP_LIMIT_PARAMETER = "max_steps"
 EXACT_FLOAT_LIMIT = 2**53
 # Characters of a file name that the file systems in common use hold.
 LONGEST_FILE_NAME = 255
+# The numbers that say one field of the capillary beds: x and y of its centre and its
+# side, in mm.
+NUMBERS_OF_A_FIELD = 3
+# What the names of the four files of a network end in, after the beginning that they
+# share (retina/interchange.py): nodes, segments, layer grid and description.
+NETWORK_FILE_ENDINGS = ("_nodes.parquet", "_segments.parquet", "_layers.npz", ".json")
 
 
 def configuration_defaults_of(parameters: dict[str, Any]) -> dict[str, Any]:
@@ -70,7 +89,10 @@ def _as_configured(value: Any) -> Any:
 
 
 def engine_parameters(
-    configured: dict[str, Any], defaults: dict[str, Any], section: str
+    configured: dict[str, Any],
+    defaults: dict[str, Any],
+    section: str,
+    known: str = "The engine has",
 ) -> dict[str, Any]:
     """Configured values in the form of the engine's own defaults.
 
@@ -79,12 +101,16 @@ def engine_parameters(
     the engine would ignore them without a word. So is a value of another kind than
     its default: a fraction where the engine counts, and true, false or text where it
     takes a number.
+
+    The same holds for a section that is not the engine's: the layer model and the
+    capillary beds have their defaults in dictionaries of the same form, and ``known``
+    begins the sentence that lists the names there are.
     """
     unknown = sorted(set(configured) - set(defaults))
     if unknown:
         raise ValueError(
             f"Unknown parameters in retinal_vasculature.{section}: {unknown}. "
-            f"The engine has: {sorted(defaults)}."
+            f"{known}: {sorted(defaults)}."
         )
     return {
         name: _like_default(configured[name], default, f"{section}.{name}")
@@ -108,6 +134,11 @@ def _like_default(value: Any, default: Any, name: str) -> Any:
             )
         if len(value) == len(default):
             patterns = list(default)
+        elif len({type(item) for item in default}) > 1:
+            # Where the entries of a default differ in kind, a list of another length
+            # has no entry that says what one of its own is to be. It is the length
+            # that is wrong, and whoever takes the parameter says so.
+            patterns = [None] * len(value)
         else:
             patterns = [default[0] if len(default) else None] * len(value)
         return type(default)(
@@ -205,6 +236,36 @@ def named_values(value: Any, defaults: dict[str, Any], section: str) -> dict[str
     return value
 
 
+def listed_fields(value: Any, name: str) -> list[tuple[float, float, float]]:
+    """The fields of the capillary beds that a configuration lists, each as x and y of
+    its centre and its side in mm, or an error that names the entry.
+
+    The fields stand in one flat list, three numbers each. Anything but a list, a list
+    that is not made of whole threes, an entry that is no finite number and a side that
+    is not above 0 are refused.
+    """
+    listed = isinstance(value, (list, tuple))
+    read = [_as_number(entry) for entry in value] if listed else []
+    numbers = [entry for entry in read if entry is not None and math.isfinite(entry)]
+    if not listed or len(numbers) != len(read) or len(numbers) % NUMBERS_OF_A_FIELD:
+        raise ValueError(
+            f"{name} takes the fields of the capillary beds as one flat list of numbers "
+            "in threes, x and y of the centre of a field and its side in mm, like "
+            f"[0.0, 0.0, 3.0]; got {value!r}."
+        )
+    fields = [
+        (numbers[first], numbers[first + 1], numbers[first + 2])
+        for first in range(0, len(numbers), NUMBERS_OF_A_FIELD)
+    ]
+    for number, (_, _, side) in enumerate(fields):
+        if not side > 0.0:
+            raise ValueError(
+                f"{name}: the side of a field is a length above 0 mm, and that of field "
+                f"{number} is {side!r}."
+            )
+    return fields
+
+
 class RetinalVasculature(Component):
     """Grows the arteriole and venule trees of one eye and owns their state.
 
@@ -287,11 +348,25 @@ class RetinalVasculature(Component):
 
     **For other components and tools:** :meth:`vessel_nodes` (the vessels as they are
     now), :attr:`state` (the engine state, to read only), :attr:`development_complete`,
-    :attr:`developmental_day` and :meth:`elements`.
+    :attr:`developmental_day` and :meth:`elements`; and, for whoever builds the vessels
+    of a field in depth, :attr:`layer_params` and :attr:`capillary_params`, the two
+    dictionaries in force: ``capillaries.network(state, vessel_nodes(), centre, side,
+    capillary_params, capillaries.eye_layers(state, layer_params))`` is the network of
+    a field of the finished eye as the observer writes it. The state can be read at any
+    step, but a field is built on a finished eye only: while the eye still develops, or
+    where the step limit of the engine ended its development, that call is refused
+    with ``ValueError`` (``capillaries.unfinished(state)`` says why).
 
     **Configuration** (section ``retinal_vasculature``): ``plexus`` and ``geometry``
     hold every parameter of the growth engine and of the vessel geometry, with the
     engine's defaults (``plexus.PARAMS`` without the step, ``geometry.GEOMETRY_PARAMS``).
+    ``layers`` and ``capillaries`` hold every parameter of the layers of the retina and
+    of its capillary beds, with their defaults (``layers.LAYER_PARAMS``,
+    ``bed_params.PARAMS``). The growth of the eye reads neither of these two, and no
+    column of the state table follows from them: they say how the network of a square
+    field of the finished eye is built in depth, capillary beds and all
+    (:func:`vivarium_eye_vessels.retina.capillaries.network`), which
+    :class:`VesselNetworkObserver` does for the fields that it is asked for.
     ``geometry_interval`` is the number of steps between two computations of the vessel
     geometry while the eye develops, a whole number; with 0 it is not computed on the
     way. On the grown network of the default model the geometry costs as much as some
@@ -302,7 +377,8 @@ class RetinalVasculature(Component):
     are always computed. What the engine could not use is refused when the component
     is set up, with a message that names the entry: a name that the section does not
     have, a list of the wrong length, a value that is not a number, and a fraction for
-    a parameter that the engine counts with or for one of the intervals.
+    a parameter that the engine counts with or for one of the intervals. The same is
+    refused in ``layers`` and ``capillaries``, whether or not a field is asked for.
     """
 
     CONFIGURATION_DEFAULTS = {
@@ -316,6 +392,8 @@ class RetinalVasculature(Component):
                 }
             ),
             "geometry": configuration_defaults_of(geometry.GEOMETRY_PARAMS),
+            "layers": configuration_defaults_of(layers.LAYER_PARAMS),
+            "capillaries": configuration_defaults_of(bed_params.PARAMS),
         }
     }
 
@@ -370,6 +448,19 @@ class RetinalVasculature(Component):
         geometry.parameters(self.geometry_params)
         self.geometry_interval = whole_number(
             settings["geometry_interval"], f"{self.name}.geometry_interval", 0
+        )
+        self.layer_params = layers.parameters(
+            engine_parameters(
+                settings["layers"], layers.LAYER_PARAMS, "layers", "The layer model has"
+            )
+        )
+        self.capillary_params = bed_params.parameters(
+            engine_parameters(
+                settings["capillaries"],
+                bed_params.PARAMS,
+                "capillaries",
+                "The capillary beds have",
+            )
         )
 
         self.state = plexus.init_state(self.seed, self.plexus_params)
@@ -634,15 +725,40 @@ class VesselNetworkObserver(Component):
     growing network after every k-th step of development, as
     ``vessel_network_seed<seed>_step<step>.parquet`` and ``.json``.
 
+    **Fields in depth.** ``capillary_fields`` lists square fields of the retina in one
+    flat list, three numbers each: x and y of the centre of a field and its side, in mm
+    (the fovea is the origin and the optic disc lies at positive x). It is empty by
+    default, and then nothing of this is built or written. For every field that is
+    listed the observer builds, when the simulation ends, the network of that field of
+    the finished eye: its drawn vessels, each at its depth, and its four capillary beds
+    between them (:func:`vivarium_eye_vessels.retina.capillaries.network`, with the
+    parameters of ``retinal_vasculature.layers`` and ``retinal_vasculature.capillaries``).
+    It writes each as the four files of the exchange format
+    (:mod:`vivarium_eye_vessels.retina.interchange`), whose names begin with
+    ``capillaries_seed<seed>_field<k>``, where k counts the fields of the list from 0
+    and the names end as ``NETWORK_FILE_ENDINGS`` says. The network of a field is the
+    same whichever other fields are listed with it, and two fields of the eye hold the
+    same vessels where they overlap. The flow of a network is not solved here: its
+    columns ``flow``, ``speed`` and ``pressure`` are NaN. The capillary beds are those
+    of a finished eye: where the simulation ends before development is complete, or
+    development was ended by the step limit of the growth engine, no field is written
+    and a warning says why.
+
     Files go to ``output_directory`` if it is set and otherwise to the results directory
     that ``simulate run`` provides. With neither, as in an interactive simulation that
     configures no directory, nothing is written. Under an ``InteractiveContext`` the
     final files are written by ``sim.finalize()``.
 
-    The files are named by the seed. A seed so long that one of these names would have
-    more than ``LONGEST_FILE_NAME`` characters, which file systems do not hold, is
-    refused when the model is set up, before a step is taken: a seed can have 228
-    digits, and 219 where the growing network is written too.
+    What cannot be used is refused when the model is set up, before a step is taken. A
+    field has to lie on the finely meshed part of the retina of this eye
+    (:func:`vivarium_eye_vessels.retina.capillaries.check_field`). The files are named
+    by the seed: a seed so long that one of their names would have more than
+    ``LONGEST_FILE_NAME`` characters, which file systems do not hold, is refused. A
+    seed can have 228 digits, 219 where the growing network is written too, and 215
+    where up to ten fields are. What is found only where a field is built is refused
+    there, when the eye has been grown and its network written: a field beside the
+    fovea for which ``retinal_vasculature.capillaries.halo`` is too small, and
+    parameters of the beds with which a rule of the beds says nothing.
     """
 
     CONFIGURATION_DEFAULTS = {
@@ -652,6 +768,7 @@ class VesselNetworkObserver(Component):
             "write_volume": False,
             "volume_shape": list(network.DEFAULT_VOLUME_SHAPE),
             "volume_extent": [list(axis) for axis in network.DEFAULT_VOLUME_EXTENT],
+            "capillary_fields": [],
         }
     }
 
@@ -689,6 +806,9 @@ class VesselNetworkObserver(Component):
             ) from None
         self.volume_shape = shape
         self.volume_extent = tuple((float(low), float(high)) for low, high in extent)
+        self.capillary_fields = listed_fields(
+            settings["capillary_fields"], named("capillary_fields")
+        )
         self.written: list[Path] = []
         self._last_snapshot = 0
         if self.output_directory is None:
@@ -707,14 +827,29 @@ class VesselNetworkObserver(Component):
     ########################
 
     def on_post_setup(self, event: Event) -> None:
-        """Refuses a seed whose result files could not be named, before the first step
-        and not when the eye has been grown."""
+        """Refuses a field that cannot be built on this eye and a seed whose result
+        files could not be named, before the first step and not when the eye has been
+        grown."""
+        vasculature = self.vasculature
+        for number, (x, y, side) in enumerate(self.capillary_fields):
+            try:
+                capillaries.check_field(
+                    vasculature.state, (x, y), side, vasculature.capillary_params
+                )
+            except ValueError as error:
+                raise ValueError(
+                    f"{self.name}.capillary_fields, field {number}: {error}"
+                ) from None
         if self.output_directory is None:
             return
-        name = f"{self._stem('network')}.parquet"
+        names = [f"{self._stem('network')}.parquet"]
         if self.snapshot_interval > 0:
-            last_step = self.vasculature.plexus_params[STEP_LIMIT_PARAMETER]
-            name = f"{self._stem('network')}_step{last_step:04d}.parquet"
+            last_step = vasculature.plexus_params[STEP_LIMIT_PARAMETER]
+            names.append(f"{self._stem('network')}_step{last_step:04d}.parquet")
+        if self.capillary_fields:
+            last_field = self._field_stem(len(self.capillary_fields) - 1)
+            names.extend(f"{last_field}{ending}" for ending in NETWORK_FILE_ENDINGS)
+        name = max(names, key=len)
         if len(name) > LONGEST_FILE_NAME:
             digits = len(str(self.vasculature.seed))
             raise ValueError(
@@ -757,6 +892,16 @@ class VesselNetworkObserver(Component):
             )
             self.written.append(path)
             self.logger.info(f"Wrote the voxel volume {volume.shape} to {path}.")
+        if self.capillary_fields:
+            unfinished = dataset.unfinished(self.vasculature.state)
+            if unfinished:
+                self.logger.warning(
+                    f"No network of the {len(self.capillary_fields)} field(s) of "
+                    f"{self.name}.capillary_fields is written: the capillary beds are "
+                    f"those of a finished eye, and this eye is none: {unfinished}."
+                )
+            else:
+                self._write_fields(nodes)
 
     ##################
     # Helper methods #
@@ -764,6 +909,40 @@ class VesselNetworkObserver(Component):
 
     def _stem(self, kind: str) -> str:
         return f"vessel_{kind}_seed{self.vasculature.seed}"
+
+    def _field_stem(self, number: int) -> str:
+        return f"capillaries_seed{self.vasculature.seed}_field{number}"
+
+    def _write_fields(self, nodes: pd.DataFrame) -> None:
+        """Build the network of every listed field of the finished eye and write its
+        four files. The layer model and the plan of the eye are made once and serve
+        every field."""
+        vasculature = self.vasculature
+        state = vasculature.state
+        plan = wiring.eye_plan(
+            state,
+            nodes,
+            vasculature.capillary_params,
+            capillaries.eye_layers(state, vasculature.layer_params),
+        )
+        for number, (x, y, side) in enumerate(self.capillary_fields):
+            prefix = self.output_directory / self._field_stem(number)
+            try:
+                made = capillaries.network(state, nodes, (x, y), side, plan=plan)
+            except ValueError as error:
+                # what is found only where a field is built, such as a halo that is
+                # too small for a field beside the fovea
+                raise ValueError(
+                    f"{self.name}.capillary_fields, field {number}: {error}"
+                ) from error
+            interchange.save(prefix, *made)
+            paths = [prefix.with_name(prefix.name + end) for end in NETWORK_FILE_ENDINGS]
+            self.written.extend(paths)
+            self.logger.info(
+                f"Wrote the network of field {number}, {side:g} mm at ({x:g}, {y:g}), "
+                f"with its capillary beds: {len(made[1])} pieces of vessel between "
+                f"{len(made[0])} nodes, to {paths[0]} and three files beside it."
+            )
 
     def _write_network(self, stem: str) -> pd.DataFrame:
         nodes = self.vasculature.vessel_nodes()

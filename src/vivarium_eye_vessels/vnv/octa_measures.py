@@ -2234,6 +2234,11 @@ PHANTOM_PIECE_MM = 0.010
 PHANTOM_MARGIN_MM = 0.4
 # The landmarks of a phantom lie far outside its field: no part of it is the macula of an eye.
 PHANTOM_FOVEA_MM = (100.0, 100.0)
+# What the description of a phantom says of its flow, beside that none was solved.
+PHANTOM_FLOW_NOTE = (
+    "A phantom: no flow was solved. A vessel has the speed that it was given, and a "
+    "vessel that was given none has no speed."
+)
 
 # How the pictures of a renderer are read: as exported, before the display, and enlarged.
 _READINGS = ("picture", "linear", "enlarged")
@@ -2287,7 +2292,9 @@ def _phantom(
     its middle lies in field and margin. A capillary is a capillary of a bed and a strand
     of its own; an artery or a vein is a drawn vessel of the node table on a row of its
     own. Both roles are read from the tables of the format (:func:`_roles_written`).
-    ``made_of`` becomes the parameters of the description.
+    ``made_of`` becomes the parameters of the description. The eye of a phantom is one of
+    average caliber, and its description says that no flow was solved: the speed of a
+    vessel is the one that it was given (``PHANTOM_FLOW_NOTE``).
     """
     half = field_mm / 2 + PHANTOM_MARGIN_MM
     low, high = np.rint(interchange.NM_PER_MM * -half), np.rint(interchange.NM_PER_MM * half)
@@ -2362,6 +2369,7 @@ def _phantom(
             "disc": [PHANTOM_FOVEA_MM[0] + 4.5, PHANTOM_FOVEA_MM[1]],
             "disc_radius": 0.9,
             "fovea": list(PHANTOM_FOVEA_MM),
+            "eye": {trait: 1.0 for trait in interchange.CALIBER_TRAITS},
         },
         "traits": {},
         "roles": list(interchange.ROLES),
@@ -2375,7 +2383,7 @@ def _phantom(
         "collecting_venules": [],
         "crossings": [],
         "removed": {},
-        "flow": {"cell_free_layer_um": 0.0},
+        "flow": {"solved": False, "note": PHANTOM_FLOW_NOTE, "cell_free_layer_um": 0.0},
         "parameters": made_of,
         "provenance": {"phantom": True, "piece_mm": PHANTOM_PIECE_MM},
     }

@@ -72,9 +72,13 @@ inside a layer without cells, whose thickness the description of the network giv
 ``meta["flow"]["cell_free_layer_um"]``. Where it does not, the layer is taken to be
 ``CELL_FREE_LAYER_UM`` = 0.9 um, and a note says so where a piece of the scene has a
 speed. A piece without a speed (NaN) gives its full signal, one whose blood is at rest
-(0) gives none. A network that was made without a solve of its flow has no speed on any
-piece and says so in its description (``meta["flow"]["solved"]`` is False): it is
-rendered with the full signal of every vessel, and a note says that.
+(0) gives none. The speed of every piece is read whatever the description says of a
+solve. A network whose description says that its flow was not solved
+(``meta["flow"]["solved"]`` is False) is rendered piece by piece as any other: one that
+was made without a solve has no speed on any piece, and every vessel of it gives its
+full signal; one whose pieces were given their speeds, as those of a phantom of the
+bench are, gives of every piece what its speed leaves. A note says how many pieces of
+the scene have no speed.
 
 **Counts and notes.** ``scene.counts`` holds ``segments_in_field`` (the pieces of the
 scene: those that can reach its fine grid, which lies over the field and eight A-scans
@@ -118,8 +122,8 @@ record of a shot takes what it holds of the eye.
 
 :func:`legacy_network` makes a network of the form that test networks had before the
 exchange format had a version into one that is accepted, with flat surfaces or with the
-surfaces of its old layer file. It is here until the capillary model of the package
-writes networks.
+surfaces of its old layer file. It is here until the tests that read those test networks
+have been measured again on networks of the capillary model of the package.
 
 Lengths are um unless a name ends in ``_mm`` or ``_px``; places are mm in the frame of
 the growth engine (fovea at the origin, disc at positive x, +y superior); depths are um

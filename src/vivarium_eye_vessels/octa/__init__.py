@@ -59,8 +59,8 @@ that retina. The package has no Vivarium dependency.
   a network; and ``legacy_network`` makes a network of before the exchange format had a
   version into one that is read, and refuses a network of the format, which is read as
   it is. The counts of a scene say how many of its pieces are longer than the 15 um that
-  a piece is to be at most (``segments_over_15um``), and its notes that a network was
-  made without a solve of its flow. A role of the exchange format is read by what it is
+  a piece is to be at most (``segments_over_15um``), and its notes that the flow of a
+  network was not solved. A role of the exchange format is read by what it is
   and never by its number or its name: of a piece the instrument asks whether it is a
   drawn vessel, and where it writes a role itself, it finds the role in the tables of
   the format.
@@ -179,14 +179,18 @@ that retina. The package has no Vivarium dependency.
   describe. ``KNOWN_MISSES`` lists what the pictures are known not to show as real ones
   do, ``DATASET_STREAMS`` numbers the streams of random numbers of the command,
   ``FIXATION_SD_MM`` is the spread of the fixation offset of a scene, and
-  ``FORMAT_VERSION`` the version of the layout of a data set. The package has no
-  generator of capillary beds yet: the command reads the networks that it is given and
-  refuses a run without them. Every scan of a data set is rendered as the randomiser
-  draws it, with its motion and its blinks. A run that cannot be made is refused before
-  anything is written: one whose networks do not hold its scenes, as far as their
-  descriptions say, one of which the chain would refuse a scan (``acquire.check_scan``),
-  and a preset with more than 512 A-scans a side or with pictures of more than 1,024
-  pixels, which is what keeps a process within 2 GB. A data set in which a preset that
+  ``FORMAT_VERSION`` the version of the layout of a data set. The command reads the
+  networks that it is given. For a run that is given none it grows its eyes: the eye
+  of a number is the eye of that seed, grown by the growth engine, and the network of
+  every scene is made by the capillary model of the package
+  (:mod:`~vivarium_eye_vessels.retina.capillaries`), without a solved flow. Every scan
+  of a data set is rendered as the randomiser draws it, with its motion and its blinks.
+  A run that cannot be made is refused before anything is written: one whose networks
+  do not hold its scenes, as far as their descriptions say, one that is to grow its
+  eyes with a solved flow or with a parameter that a model of the eye does not take,
+  one of which the chain would refuse a scan (``acquire.check_scan``), and a preset
+  with more than 512 A-scans a side or with pictures of more than 1,024 pixels, which
+  is what keeps a process within 2 GB. A data set in which a preset that
   carries the notice rendered a scan says so: its README holds the notice, those presets
   and the number of scans of each, ``dataset.json`` their names
   (``noncommercial_presets``) and the notice (``notice``), and the folders of the

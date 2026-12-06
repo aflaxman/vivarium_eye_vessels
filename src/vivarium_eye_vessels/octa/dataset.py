@@ -16,16 +16,18 @@ eye, field and preset in memory, as a run builds it.
 
 **Where the vessels come from.** A scene is made of a network of the exchange format
 (:mod:`~vivarium_eye_vessels.retina.interchange`): the vessels of one field of one eye
-with their depths, and the surfaces between its layers. The package has no generator
-of capillary beds yet, so the command cannot grow the network of an eye. It reads the
-networks that it is given (``networks``), from the files whose names begin with
+with their depths, and the surfaces between its layers. A run reads the networks that
+it is given (``networks``), from the files whose names begin with
 ``e<eye>_f<field>_p<number of the preset>`` or, where there are none, with
-``e<eye>_f<field>``, and a run without them is refused with a sentence that says so.
-What a run does with a generator is written here as far as it is decided: the eye is
-grown, its plan is made once (``retina.wiring.eye_plan``) and every scene asks for its
-own network (``retina.capillaries.network``), because the side of a network is the
-field of its preset and its centre holds the fixation offset of its scene. Neither of
-the two modules exists yet; that part has run with stand-ins of them only.
+``e<eye>_f<field>``. A run that is given none grows its eyes: the eye of a number is the
+eye of that seed, grown by the growth engine (``retina.plexus.run``) and drawn by the
+vessel geometry; its plan is made once (``retina.wiring.eye_plan``) and every scene
+asks for its own network (``retina.capillaries.network``), because the side of a
+network is the field of its preset and its centre holds the fixation offset of its
+scene. An eye that is grown is scanned without a solved flow: the solve of the
+capillary model is a diagnostic of a build, and no picture, label or data set is made
+with its speeds. So ``flow`` is for networks that are given, and a run that is to grow
+its eyes with it is refused.
 
 **What is written** (format version 1)::
 
@@ -137,15 +139,22 @@ written; the command makes a usage error of it. Among it:
   names of their files and their descriptions say: no network of an eye in a field,
   more than one, a description that cannot be read, a network of the exchange format
   where the run reads those of before the format had a version, or the other way
-  round, and a flow that is solved where the run asks for none, or the other way round.
+  round, and a flow that is solved where the run asks for none, or the other way round;
+- a run that is to grow its eyes and whose params name, in the section ``plexus``,
+  ``geometry``, ``layers`` or ``capillaries``, what the model of that section does not
+  take: each section is asked of the ``parameters`` of its module;
+- a run that is to grow its eyes with a solved flow (``flow``).
 
 A directory that cannot take the data set is an
 :class:`~vivarium_eye_vessels.retina.dataset.UnusableDirectory`. A network whose
-tables or layer file cannot be read or that does not hold the field of its scene, a
-scan whose labels are refused, a scene or a scan that needs more memory than the
-process may take, and a data set that is not what its documents say, are a
-:class:`~vivarium_eye_vessels.retina.dataset.DatasetError`: the run ends there, by
-the name of the scene or of the scan, and what it wrote before stays.
+tables or layer file cannot be read or that does not hold the field of its scene, an
+eye that is not finished, an eye or a field that a model of the eye refuses to build
+with the values that it is given, or cannot compute with them because one is of
+another kind than the model takes, a scan whose labels are refused, a scene or a scan
+that needs more memory than the process may take, and a data set that is not what its
+documents say, are a :class:`~vivarium_eye_vessels.retina.dataset.DatasetError`: the
+run ends there, by the name of the eye, of the scene or of the scan, and what it wrote
+before stays.
 
 The command reads no real picture and writes none. Lengths are mm in the tables and
 um where a name says so; places are in the frame of the growth engine (the fovea at
@@ -259,8 +268,24 @@ _MOST_EYE = 2**63 - 1
 # the instrument.
 _OF_THE_EYE = ("plexus", "geometry", "layers", "capillaries")
 _SECTIONS = (*_OF_THE_EYE, "presets", "randomise", "labels")
-# The two modules that a generator of capillary beds will bring.
+# The two modules of the generator of capillary beds, and for every section of the
+# params that is for an eye the module of retina/ whose ``parameters`` take it. They are
+# loaded where an eye is grown or its parameters are asked, by their names.
 _GENERATOR = ("capillaries", "wiring")
+_PARAMETERS_OF = {
+    "plexus": "plexus",
+    "geometry": "geometry",
+    "layers": "layers",
+    "capillaries": "bed_params",
+}
+# What is said of a run that is to grow its eyes with a solved flow.
+_NO_FLOW_OF_A_GROWN_EYE = (
+    "An eye that is grown is scanned without a solved flow (flow, --flow): the solve of "
+    "the capillary model is a diagnostic of a build and not the blood of an eye, and no "
+    "picture, label or data set is made with its speeds. Without flow every vessel is "
+    "rendered with its full signal. Networks that carry a solved flow can still be "
+    "given (networks, --networks)."
+)
 
 # The folders of the evaluation harness: the name of the slab as the harness knows it,
 # the slab of the preset whose picture it holds, its label folders with the policy of
@@ -1477,6 +1502,21 @@ def _sections(params: Any) -> dict[str, dict[str, Any]]:
     return made
 
 
+def _asked_of_the_eye(sections: Mapping[str, Mapping[str, Any]]) -> None:
+    """Refuse the parameters of an eye that the growth engine, the vessel geometry, the
+    layer model or the capillary model does not take, before an eye is grown: each
+    section is asked of the ``parameters`` of its module, and a ``ValueError`` names
+    the section."""
+    for section, module in _PARAMETERS_OF.items():
+        if not sections[section]:
+            continue
+        asked = importlib.import_module(f"vivarium_eye_vessels.retina.{module}")
+        try:
+            asked.parameters(dict(sections[section]))
+        except ValueError as error:
+            raise ValueError(f"Section {section!r} of the params: {error}") from None
+
+
 def _not_plain(value: Any, where: str) -> str | None:
     """What a value holds that a JSON file does not, with its place, in words."""
     if value is None or isinstance(value, (str, bool, int)):
@@ -1727,7 +1767,9 @@ def _run(
     taken up again. Every argument but the eyes is given by its name. Among what is
     refused is a preset with a number that the chain cannot compute with: the
     acquisition is asked whether it takes the nominal scan of each without motion
-    (``acquire.check_scan``)."""
+    (``acquire.check_scan``). And of a run that is to grow its eyes: a solved flow,
+    and a name or a value of the params that a model of the eye does not take
+    (:func:`_asked_of_the_eye`)."""
     names = _names(presets, "preset", list(PRESETS))
     names = [name for name in PRESETS if name in names]
     of_fields = tuple(sorted(_fields(fields), key=lambda field: field.code))
@@ -1753,6 +1795,10 @@ def _run(
             "grown and for the networks that are made of it; the networks of this run "
             "are given, so these sections would act on nothing."
         )
+    if with_flow and not given:
+        raise ValueError(_NO_FLOW_OF_A_GROWN_EYE)
+    if not given:
+        _asked_of_the_eye(sections)
 
     unused = sorted(str(name) for name in sections["presets"] if name not in names)
     if unused:
@@ -1936,28 +1982,17 @@ class _Made:
 
 
 def _generator() -> tuple[Any, Any]:
-    """The two modules of the generator of capillary beds, or a ``ValueError`` that
-    says that the package has none yet."""
-    wanted = [f"vivarium_eye_vessels.retina.{name}" for name in _GENERATOR]
-    try:
-        capillaries, wiring = (importlib.import_module(name) for name in wanted)
-    except ModuleNotFoundError as error:
-        if error.name not in wanted:
-            raise
-        raise ValueError(
-            "The package has no generator of capillary beds yet (retina.capillaries, "
-            "retina.wiring), so the network of an eye cannot be grown. A data set is "
-            "made of networks that are given: the files of the exchange format of "
-            "each scene, in a directory (networks, --networks)."
-        ) from None
+    """The two modules of the generator of capillary beds."""
+    capillaries, wiring = (
+        importlib.import_module(f"vivarium_eye_vessels.retina.{name}") for name in _GENERATOR
+    )
     return capillaries, wiring
 
 
 def _networks_directory(networks: Any) -> Path | None:
-    """The directory of the networks that are given, or None after the check that
-    the package can grow one."""
+    """The directory of the networks that are given, or None where none is given and
+    the eyes are grown."""
     if networks is None:
-        _generator()
         return None
     try:
         directory = Path(networks)
@@ -2098,10 +2133,10 @@ class _Source:
 
     ``directory`` holds the networks that are given (None: they are grown), ``legacy``
     says that they are of before the exchange format had a version, ``flow`` whether
-    the data set is asked for with a solved flow, and ``of_the_eye`` holds the
-    parameters of the growth engine, of the vessel geometry, of the layer model and
-    of the capillary model by their sections. One eye is held at a time. ``ahead``
-    takes a scene that was made before its turn, by its eye, its field and its preset.
+    the data set is asked for with a solved flow, which networks that are given carry
+    and an eye that is grown never does, and ``of_the_eye`` holds the parameters of
+    the growth engine, of the vessel geometry, of the layer model and of the capillary
+    model by their sections. One eye is held at a time.
     """
 
     def __init__(
@@ -2113,7 +2148,6 @@ class _Source:
     ) -> None:
         self.directory, self.legacy, self.flow = directory, legacy, flow
         self.of_the_eye = of_the_eye
-        self.ahead: dict[tuple[int, str, str], _Made] = {}
         self._grown: tuple[int, Any, Any, Any] | None = None
         self._given: dict[tuple[int, str], list[Path]] | None = None
         self._checked: dict[Path, bool] = {}
@@ -2123,11 +2157,8 @@ class _Source:
     ) -> _Made:
         """The scene of an eye, a field and a preset: its network, read or grown, the
         centre of its field with the fixation offset of the scene, and the scene that
-        the instrument builds of them. A :class:`DatasetError` names the scene that
-        cannot be made."""
-        ahead = self.ahead.pop((eye, field.name, device.name), None)
-        if ahead is not None:
-            return ahead
+        the instrument builds of them. A :class:`DatasetError` names the eye or the
+        scene that cannot be made."""
         number = _number_of(device)
         where = f"Eye {eye}, field {field.name!r}, preset {device.name!r}"
         started = time.perf_counter()
@@ -2231,27 +2262,36 @@ class _Source:
 
     def _eye(self, eye: int) -> tuple[Any, Any, Any]:
         """The growth state of an eye, its node table and the plan of its capillary
-        beds, which is made once for an eye. An eye whose development is not
-        finished is refused."""
+        beds, which is made once for an eye. The eye of a number is the eye of that
+        seed, and its node table carries how it was made, which a network of the eye
+        hands on as its provenance. An eye whose development is not finished is
+        refused, and so is one that the growth engine, the vessel geometry, the layer
+        model or the capillary model refuses to make, or cannot compute, with the
+        values that it is given: a :class:`DatasetError` names the eye."""
         if self._grown is not None and self._grown[0] == eye:
             return self._grown[1:]
         capillaries, wiring = _generator()
         plexus = importlib.import_module("vivarium_eye_vessels.retina.plexus")
-        geometry = importlib.import_module("vivarium_eye_vessels.retina.geometry")
-        state = plexus.run(eye, dict(self.of_the_eye["plexus"]))
+        try:
+            state = plexus.run(eye, dict(self.of_the_eye["plexus"]))
+        except (ValueError, TypeError) as error:
+            raise self._refused(f"Eye {eye}", error) from None
         reason = unfinished(state)
         if reason:
             raise DatasetError(
                 f"Eye {eye} is not a finished eye: {reason}. A data set holds finished "
                 "eyes: leave the eye out, or give the growth engine more steps."
             )
-        nodes = geometry.vessel_nodes(state, dict(self.of_the_eye["geometry"]))
         bed_params = dict(self.of_the_eye["capillaries"])
-        if self.of_the_eye["layers"]:
-            layers = capillaries.eye_layers(state, dict(self.of_the_eye["layers"]))
-            plan = wiring.eye_plan(state, nodes, bed_params, layers=layers)
-        else:
-            plan = wiring.eye_plan(state, nodes, bed_params)
+        try:
+            nodes = network.vessel_network(state, eye, dict(self.of_the_eye["geometry"]))
+            if self.of_the_eye["layers"]:
+                layers = capillaries.eye_layers(state, dict(self.of_the_eye["layers"]))
+                plan = wiring.eye_plan(state, nodes, bed_params, layers=layers)
+            else:
+                plan = wiring.eye_plan(state, nodes, bed_params)
+        except (ValueError, TypeError) as error:
+            raise self._refused(f"Eye {eye}", error) from None
         self._grown = (eye, state, nodes, plan)
         return state, nodes, plan
 
@@ -2265,21 +2305,43 @@ class _Source:
         device: Preset,
         where: str,
     ) -> _Network:
-        """The network of one scene of a grown eye: its side is the field of the
-        preset and its centre holds the fixation offset. A field that was given by its
-        centre is first asked of the capillary model. A field that cannot be built is
-        a :class:`DatasetError` that names the scene."""
+        """The network of one scene of a grown eye, made without a solve of its flow:
+        its side is the field of the preset and its centre holds the fixation offset.
+        A field that was given by its centre is first asked of the capillary model. A
+        field that cannot be built is a :class:`DatasetError` that names the scene."""
         capillaries, _ = _generator()
         bed_params = dict(self.of_the_eye["capillaries"])
         try:
             if field.centre_mm is not None:
                 capillaries.check_field(state, centre, device.field_mm, bed_params)
             made_nodes, segments, meta, grid = capillaries.network(
-                state, nodes, centre, device.field_mm, bed_params, plan=plan, flow=self.flow
+                state, nodes, centre, device.field_mm, bed_params, plan=plan, flow=False
             )
-        except ValueError as error:
-            raise DatasetError(f"{where}: {error}") from None
+        except (ValueError, TypeError) as error:
+            raise self._refused(where, error) from None
         return _Network(made_nodes, segments, meta, from_layer_grid(grid), grid, "of the eye")
+
+    def _refused(self, where: str, error: Exception) -> Exception:
+        """What a run says of an eye or a field that a model of the eye does not make
+        with the values that it is given: the sentence of the model where it refuses a
+        value, and where it cannot compute with one because the value is of another
+        kind than the model takes, as text where a number stands, a sentence that names
+        the sections of the params that hold values. The growth engine and the vessel
+        geometry ask the names of their parameters and not their kinds, so such a value
+        is found by the build alone. An error of that kind in a run that gives no value
+        for an eye is none of a value, and is handed on as it is."""
+        if isinstance(error, ValueError):
+            return DatasetError(f"{where}: {error}")
+        given = [name for name in _OF_THE_EYE if self.of_the_eye[name]]
+        if not given:
+            return error
+        sections = "sections" if len(given) > 1 else "section"
+        named = _joined(given, mark="'")
+        return DatasetError(
+            f"{where}: a value of the params is of another kind than the models of the "
+            "eye take, as text is where a number stands, and they cannot compute with "
+            f"it ({error}); the values for the eye stand in the {sections} {named}."
+        )
 
 
 def scene_of(
@@ -2300,17 +2362,19 @@ def scene_of(
     ``presets.PRESETS`` or one that was made of it. ``seed`` is the seed of the data
     set, of which the fixation offset of the scene is drawn; ``fixation=False`` leaves
     the field at its centre. ``networks`` is the directory of the networks that are
-    given; without it the eye is grown and its network made, which needs the
-    generator of capillary beds. ``flow`` says whether the network is to carry a
-    solved flow, and ``params`` holds parameters of the growth engine, the vessel
-    geometry, the layer model and the capillary model under ``plexus``, ``geometry``,
-    ``layers`` and ``capillaries``, for an eye that is grown.
+    given; without it the eye of that number is grown by the growth engine and the
+    network of its field made by the capillary model of the package, without a solve
+    of its flow. ``flow`` says that the network that is given carries a solved flow,
+    and ``params`` holds parameters of the growth engine, the vessel geometry, the
+    layer model and the capillary model under ``plexus``, ``geometry``, ``layers`` and
+    ``capillaries``, for an eye that is grown.
 
     The description is a copy that is the caller's own. ``ValueError`` is raised for
     what is no eye, no field, no preset of the package and no seed, for sections of
-    ``params`` that would act on nothing, and where no network can be had; a
-    ``DatasetError`` names a network that cannot be read, that does not agree with
-    ``flow`` or that does not hold the field.
+    ``params`` that would act on nothing or that name what a model of the eye does
+    not take, and for ``flow`` with an eye that is to be grown; a ``DatasetError``
+    names a network that cannot be read, that does not agree with ``flow`` or that
+    does not hold the field, and an eye or a field that cannot be made.
     """
     try:
         (number,) = _eyes([eye])
@@ -2337,6 +2401,11 @@ def scene_of(
             f"The sections {acting_on_nothing} of the params are for an eye that is "
             "grown; the network of this scene is given."
         )
+    with_flow = _switch(flow, "flow")
+    if directory is None:
+        if with_flow:
+            raise ValueError(_NO_FLOW_OF_A_GROWN_EYE)
+        _asked_of_the_eye(sections)
     if of_fields[0].name == "temporal" and preset.field_mm > _TEMPORAL_WIDEST_MM:
         raise ValueError(
             f"The field 'temporal' is offered for a preset with a field of up to "
@@ -2344,10 +2413,7 @@ def scene_of(
             f"{preset.field_mm:g} mm."
         )
     source = _Source(
-        directory,
-        False,
-        _switch(flow, "flow"),
-        {name: sections[name] for name in _OF_THE_EYE},
+        directory, False, with_flow, {name: sections[name] for name in _OF_THE_EYE}
     )
     made = source.scene(of_seed, number, of_fields[0], preset, _switch(fixation, "fixation"))
     return made.scene, copy.deepcopy(dict(made.scene.meta))
@@ -2432,23 +2498,6 @@ class _Job:
     run: _Run
     eyes: tuple[int, ...]
     source: _Source
-
-
-def _made_ahead(source: _Source, run: _Run, eye: int) -> None:
-    """Make the first scene of a run before anything of the run is written. Where the
-    networks are asked for with a solved flow, only the generator of capillary beds
-    can say whether it has a solve, and it says so when it is asked for a network: a
-    generator without one makes the run a ``ValueError``. The scene is kept for its
-    turn."""
-    field, device = run.fields[0], next(iter(run.devices.values()))
-    try:
-        made = source.scene(run.seed, eye, field, device, run.settings["fixation"])
-    except NotImplementedError as error:
-        raise ValueError(
-            "The data set is asked for with a solved flow (flow, --flow), and the "
-            f"generator of capillary beds has no solve of the flow yet. {error}"
-        ) from None
-    source.ahead[(eye, field.name, device.name)] = made
 
 
 def _scans_to_make(
@@ -2576,9 +2625,9 @@ def _prepared(
     ``legacy_networks`` says, or a flow that is solved where the run asks for none, or
     the other way round (:func:`_check_networks`). And a run of which the chain would
     refuse a scan: the settings of every scan that the command is still to make are
-    drawn and held against the acquisition (:func:`_check_scans`). With a solved flow
-    asked of the generator of capillary beds, the first network is made before the
-    directory is made and ``run.json`` written.
+    drawn and held against the acquisition (:func:`_check_scans`). And a run that is
+    to grow its eyes with a solved flow, or with a name or a value of the params that
+    a model of the eye does not take (:func:`_run`).
     """
     directory = _directory(out)
     numbers = _eyes(eyes)
@@ -2624,8 +2673,6 @@ def _prepared(
         _check_networks(source, to_make)
     _check_scans(run, to_make)
     if begun is None:
-        if run.settings["networks"]["flow"] and given is None:
-            _made_ahead(source, run, numbers[0])
         try:
             prepared_directory(directory)
         except UnusableDirectory:
@@ -2905,15 +2952,17 @@ def write_dataset(
     each preset.
 
     ``networks`` is the directory of the networks of the scenes. Without it the eyes
-    are grown and their networks made, for which the package has no generator yet:
-    the call is then refused. ``legacy_networks`` reads networks of before the
-    exchange format had a version, for which no label of a policy and no harness
-    folder is made; ``keep_networks`` writes the network of every scene beside its
-    scans; ``flow`` says that the networks carry a solved flow, which every network
-    of a data set does or none. ``harness`` adds the folders in the layout of the
-    evaluation harness, ``fine_labels`` the labels on the fine grid and ``png_labels``
-    the labels as pictures. ``fixation`` and ``mirror`` are the fixation offset of a
-    scene and the eyes that are written as left eyes, both on by default.
+    are grown and their networks made: the eye of a number is the eye of that seed,
+    grown by the growth engine, and the network of every scene is made by the
+    capillary model of the package, without a solve of its flow. ``legacy_networks``
+    reads networks of before the exchange format had a version, for which no label of
+    a policy and no harness folder is made; ``keep_networks`` writes the network of
+    every scene beside its scans; ``flow`` says that the networks that are given
+    carry a solved flow, which every network of a data set does or none, and is
+    refused for a run that grows its eyes. ``harness`` adds the folders in the layout
+    of the evaluation harness, ``fine_labels`` the labels on the fine grid and
+    ``png_labels`` the labels as pictures. ``fixation`` and ``mirror`` are the fixation
+    offset of a scene and the eyes that are written as left eyes, both on by default.
     ``eye_digits`` is the number of digits of an eye in the names of the files, by
     default those of the largest eye of the command that begins a data set, 5 at the
     least. ``params`` holds overrides in sections: ``plexus``, ``geometry``, ``layers``
@@ -2939,12 +2988,15 @@ def write_dataset(
     made). And so is a run whose ``networks`` do not hold what its scenes need, as far
     as their descriptions say: no network of an eye in a field, one that disagrees
     with ``flow``, or one of the exchange format where ``legacy_networks`` is set, or
-    the other way round. A network whose tables cannot be read or that does not hold its
-    field, an eye that is not finished, a scan whose labels are refused, a scene or a
-    scan that runs out of memory and a data set that does not fit its data dictionary
-    are a ``DatasetError``; what was written before stays, and the same call goes on
-    from there. The same arguments give the same files, but for the seconds under
-    ``times/``.
+    the other way round. And a run that is to grow its eyes with ``flow``, or whose
+    ``params`` name, in a section that is for an eye, what the model of that section
+    does not take. A network whose tables cannot be read or that does not hold its
+    field, an eye that is not finished, an eye or a field that a model of the eye
+    refuses to build, or cannot compute, with the values that it is given, a scan
+    whose labels are refused, a scene or a scan that runs out of memory and a data set
+    that does not fit its data dictionary are a ``DatasetError``; what was written
+    before stays, and the same call goes on from there. The same arguments give the
+    same files, but for the seconds under ``times/``.
     """
     closing = _switch(finish, "finish")
     job = _prepared(
@@ -5109,8 +5161,9 @@ def _params_of(path: Path | None) -> Any:
     default=None,
     help="Directory of the networks of the scenes, in the exchange format: for every "
     "scene the files that begin with e<eye>_f<field>_p<number of the preset>, or with "
-    "e<eye>_f<field>. The package has no generator of capillary beds yet, so a run "
-    "needs this option.",
+    "e<eye>_f<field>. Without it the eyes are grown: the eye of a number is the eye of "
+    "that seed, and the network of every scene is made by the capillary model of the "
+    "package, without a solved flow.",
 )
 @click.option(
     "--legacy-networks",
@@ -5124,8 +5177,9 @@ def _params_of(path: Path | None) -> Any:
 @click.option(
     "--flow",
     is_flag=True,
-    help="The networks carry a solved flow. Without it every vessel is rendered as if "
-    "its blood were fast.",
+    help="The networks that are given carry a solved flow. Without it every vessel is "
+    "rendered as if its blood were fast. An eye that is grown is scanned without one: "
+    "with this option a run needs --networks.",
 )
 @click.option(
     "--fine-labels", is_flag=True, help="Write the labels on the fine grid as well."

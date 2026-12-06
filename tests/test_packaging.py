@@ -12,12 +12,14 @@ import runpy
 import sys
 from fnmatch import fnmatch
 from pathlib import Path
-from typing import Dict, Iterable, List, Set
+from typing import Any, Dict, Iterable, List, Set
 
+import click
 import pytest
 from click.testing import CliRunner
 
 import vivarium_eye_vessels
+from vivarium_eye_vessels.vnv import capillary_report
 
 REPOSITORY = Path(__file__).resolve().parent.parent
 PACKAGE = Path(vivarium_eye_vessels.__file__).parent
@@ -217,6 +219,89 @@ def test_the_command_of_the_octa_data_sets_is_declared() -> None:
     ):
         assert option in result.output, option
     assert "OUTPUT_DIRECTORY" in result.output
+
+
+# The commands that the package installs, as the documents name them, and where each
+# writes when it is not told where: stated here a second time.
+THE_COMMANDS = (
+    "octa_dataset",
+    "vessel_dataset",
+    "vnv_blind_panel",
+    "vnv_capillary_report",
+    "vnv_contact_sheet",
+    "vnv_growth_gif",
+    "vnv_report",
+)
+WRITTEN_BY_DEFAULT = {
+    "vnv_blind_panel tiles": {"tiles_dir": "blind_panel/tiles", "key_dir": "blind_panel_key"},
+    "vnv_capillary_report": {"output_dir": "vnv_capillary_report"},
+    "vnv_contact_sheet": {"output_dir": "docs/vnv"},
+    "vnv_growth_gif": {"output": "docs/vnv/growth.gif"},
+    "vnv_report": {"output_dir": "vnv_report"},
+}
+# The figures of the documents, which the two commands that draw them write over.
+FIGURES = "docs/vnv"
+
+
+def places_written_by_default(command: Any, name: str) -> Dict[str, Dict[str, str]]:
+    """Of a command and of the commands below it: the options that say where it writes
+    and that have a default, each with that default."""
+    found: Dict[str, Dict[str, str]] = {}
+    places = {
+        option.name: option.default
+        for option in command.params
+        if isinstance(option, click.Option)
+        and isinstance(option.default, str)
+        and ("dir" in option.name or "output" in option.name)
+    }
+    if places:
+        found[name] = places
+    for below_name, below in getattr(command, "commands", {}).items():
+        found.update(places_written_by_default(below, f"{name} {below_name}"))
+    return found
+
+
+def test_the_commands_are_those_that_the_documents_name() -> None:
+    """Seven commands, each a line of ``CONSOLE_SCRIPTS`` and each named in the README
+    and in the notes for whoever works on the code: one that is left out of
+    ``setup.py`` is installed for nobody, and no other test would miss it."""
+    assert sorted(SETUP["CONSOLE_SCRIPTS"]) == sorted(THE_COMMANDS)
+    for document in ("README.rst", "CLAUDE.md"):
+        text = (REPOSITORY / document).read_text(encoding="utf-8")
+        for command in THE_COMMANDS:
+            assert re.search(rf"(?<![\w.]){command}(?![\w.])", text), (document, command)
+    for command, target in SETUP["CONSOLE_SCRIPTS"].items():
+        module_name, _, attribute = target.partition(":")
+        assert module_name.startswith("vivarium_eye_vessels.") and attribute == "main"
+        assert (SOURCE / Path(*module_name.split(".")[1:])).with_suffix(".py").is_file()
+
+
+def test_a_command_writes_by_default_where_the_repository_does_not_keep_it() -> None:
+    """Run from the root of the repository without a word on where to write, a command
+    writes into a directory that ``.gitignore`` names, so that a report or the answer
+    key of a panel is not committed by mistake. The two commands that draw the figures
+    of the documents are the exception, and they alone: they write over ``docs/vnv``."""
+    found: Dict[str, Dict[str, str]] = {}
+    for script, target in SETUP["CONSOLE_SCRIPTS"].items():
+        module_name, _, attribute = target.partition(":")
+        command = getattr(importlib.import_module(module_name), attribute)
+        found.update(places_written_by_default(command, script))
+    assert found == WRITTEN_BY_DEFAULT
+
+    ignored = {
+        line.strip()
+        for line in (REPOSITORY / ".gitignore").read_text(encoding="utf-8").splitlines()
+    }
+    of_the_figures = {"vnv_contact_sheet", "vnv_growth_gif"}
+    for command, places in found.items():
+        for place in places.values():
+            if command in of_the_figures:
+                assert place == FIGURES or place.startswith(FIGURES + "/"), command
+            else:
+                assert not place.startswith("docs"), (command, place)
+                assert place.split("/")[0] + "/" in ignored, (command, place)
+    assert capillary_report.DEFAULT_DIRECTORY == "vnv_capillary_report"
+    assert f"{capillary_report.DEFAULT_DIRECTORY}/" in ignored
 
 
 @pytest.mark.parametrize("script", sorted(SETUP["CONSOLE_SCRIPTS"]))

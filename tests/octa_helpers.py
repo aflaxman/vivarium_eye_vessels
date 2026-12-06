@@ -42,6 +42,7 @@ from vivarium_eye_vessels.octa.motion import Plan
 from vivarium_eye_vessels.octa.presets import Preset, preset
 from vivarium_eye_vessels.octa.randomise import Acquisition
 from vivarium_eye_vessels.octa.scene import (
+    CELL_FREE_LAYER_UM,
     FLAT_DEPTHS_UM,
     Scene,
     _roles_written,
@@ -98,10 +99,10 @@ def roles() -> tuple[int, int]:
 # Two tables of roles of the exchange format, each role with the kinds and the beds that
 # a piece of it can have, and with the constants that go with a table: the thirteen
 # roles with which the instrument was built, and the twelve with which the capillary
-# beds are written. The roles of the format may change until a generator of beds has
-# written its first network, and the instrument reads and writes a network under
-# either, because it finds a role by what it is: a capillary of a bed is the tenth role
-# of the one table and the eighth of the other.
+# beds are written, which are the roles of the format as it stands. The roles of the
+# format may change until a release of the package writes networks, and the instrument
+# reads and writes a network under either table, because it finds a role by what it is:
+# a capillary of a bed is the tenth role of the one table and the eighth of the other.
 ROLE_TABLES: dict[str, dict[str, Any]] = {
     "thirteen": {
         "roles": (
@@ -784,8 +785,30 @@ def forked_tree() -> Tables:
 # ----------------------------------------------------------------------------
 # a network of the tests as a network of the exchange format
 # ----------------------------------------------------------------------------
-# The landmarks that a network of the tests is given where it names none, mm.
+# The landmarks that a network of the tests is given where it names none, mm, and the
+# caliber traits of an eye of average caliber, which the format asks of every network.
 STAND_IN_DISC = {"disc": [4.6, 0.4], "disc_radius": 0.9}
+STAND_IN_EYE = {trait: 1.0 for trait in interchange.CALIBER_TRAITS}
+# What the description of a network of the tests says of its flow. Nothing solves the
+# flow of a stand-in. Where no piece has a speed the description says so. Where a test
+# gave the pieces their speeds, it did so to ask what is done with a network that says
+# that its flow is solved: the description then says that, and has the keys that the
+# format gives a solved flow, with nothing in them but the layer without cells, which
+# is the one that the instrument takes where a description names none.
+STAND_IN_WITHOUT_FLOW = (
+    "A network of the tests of the instrument: no flow was solved, and no piece has a "
+    "speed."
+)
+STAND_IN_WITH_FLOW = (
+    "A network of the tests of the instrument, which stands in for one with a solved "
+    "flow: a test gave its pieces their speeds, and nothing was solved."
+)
+STAND_IN_SOLVE: dict[str, Any] = {
+    **{key: None for key in interchange.SOLVED_FLOW_KEYS},
+    "cell_free_layer_um": CELL_FREE_LAYER_UM,
+    "roots": [],
+    "unsolved": {key: 0 for key in interchange.UNSOLVED_KEYS},
+}
 Network = tuple[pd.DataFrame, pd.DataFrame, dict[str, Any], dict[str, np.ndarray]]
 
 
@@ -834,9 +857,13 @@ def as_format(tables: Tables, layer_grid: dict[str, np.ndarray] | None = None) -
     bed without a strand a strand of its own, and for a drawn piece without a row of
     the node table a row of its own; and the keys of the description that a network of
     the tests does not have, with the landmarks ``STAND_IN_DISC`` where it names no
-    disc. The description says that the flow is solved where a piece has a speed.
-    Without a ``layer_grid`` the surfaces are those of the flat retina
-    (:func:`flat_layer_grid`).
+    disc and the caliber traits ``STAND_IN_EYE`` where it names no eye. Of its flow the
+    description says that none is solved, with a note, where no piece has a speed.
+    Where a test gave the pieces their speeds, the network stands in for one with a
+    solved flow: its description says that the flow is solved, in a note that says
+    who gave the speeds, and has the keys that the format gives a solved flow
+    (``STAND_IN_SOLVE``). Without a ``layer_grid`` the surfaces are those of the flat
+    retina (:func:`flat_layer_grid`).
     """
     nodes, segments, meta = tables
     ends = segments[["a", "b"]].to_numpy(dtype=np.int64)
@@ -889,7 +916,12 @@ def as_format(tables: Tables, layer_grid: dict[str, np.ndarray] | None = None) -
 
     field = {"built_beyond": 0.0, "to_fine_edge": 0.0, **meta["field"]}
     field["centre"] = [float(value) for value in field["centre"]]
-    anat = {**STAND_IN_DISC, **meta["anat"]}
+    anat = {**STAND_IN_DISC, "eye": dict(STAND_IN_EYE), **meta["anat"]}
+    solved = bool(np.isfinite(speed).any())
+    if solved:
+        flow = {**STAND_IN_SOLVE, "note": STAND_IN_WITH_FLOW}
+    else:
+        flow = {"note": STAND_IN_WITHOUT_FLOW}
     outline = meta["avascular_zone"]["outline_mm"]
     by_direction = outline_by_direction(outline, anat["fovea"])
     described = {
@@ -909,7 +941,7 @@ def as_format(tables: Tables, layer_grid: dict[str, np.ndarray] | None = None) -
         "collecting_venules": [],
         "crossings": [],
         "removed": {},
-        "flow": {**meta.get("flow", {}), "solved": bool(np.isfinite(speed).any())},
+        "flow": {**flow, **meta.get("flow", {}), "solved": solved},
         "parameters": {"stand_in": "a network of the tests of the instrument"},
         "provenance": {},
     }

@@ -13,6 +13,14 @@
 # the growth engine and of the vessel geometry can be set in the sections
 # retinal_vasculature.plexus and retinal_vasculature.geometry; their defaults and meanings
 # are in vivarium_eye_vessels/retina/plexus.py (PARAMS) and geometry.py (GEOMETRY_PARAMS).
+#
+# The run writes the arterioles and venules of the eye, which lie in one plane. For a square
+# field that vessel_network_observer.capillary_fields lists it also writes the vessels of
+# that field in depth, with the capillary beds between them; this specification lists none.
+# The parameters of the layers of the retina and of the capillary beds can be set in the
+# sections retinal_vasculature.layers and retinal_vasculature.capillaries; their defaults
+# and meanings are in vivarium_eye_vessels/retina/layers.py (LAYER_PARAMS) and
+# bed_params.py (PARAMS).
 
 components:
     vivarium_eye_vessels.components:
@@ -47,6 +55,7 @@ configuration:
         write_volume: false               # also write the voxel volume of the lumen (.npz)
         volume_shape: [500, 500, 50]      # voxels along x, y and z
         volume_extent: [[-9.0, 9.0], [-9.0, 9.0], [-0.9, 0.9]]   # mm covered along x, y and z
+        capillary_fields: []              # square fields whose vessels are also written in depth, with their capillary beds: x and y of the centre and the side (mm), three numbers per field in one list, e.g. [0.0, 0.0, 3.0] for 3 x 3 mm at the fovea; four files per field
 
     vessel_visualizer:
         open_window: true                 # false: no window, the simulation runs unseen

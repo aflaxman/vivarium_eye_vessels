@@ -1848,8 +1848,10 @@ def test_a_network_without_a_solve_gets_one_note(
 ) -> None:
     """A network that was made without a solve has no speed on any piece and says so in
     its description. Its scene says it once: every piece is rendered with its full
-    signal. That the description gives no layer without cells is no matter for a note
-    where no piece has a speed that the layer would be read for."""
+    signal. Where the pieces of such a network were given speeds, as those of a phantom
+    of the bench are, the note counts none without one, and the scene reads the speeds.
+    That the description gives no layer without cells is no matter for a note where no
+    piece has a speed that the layer would be read for."""
     nodes, segments, _ = eye
     if not with_speeds:
         segments = segments.assign(speed=np.nan, flow=np.nan)

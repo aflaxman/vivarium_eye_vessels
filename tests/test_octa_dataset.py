@@ -1,12 +1,14 @@
 """A data set of the OCTA instrument: its files, its tables and what it says of itself.
 
-The package has no generator of capillary beds yet, so every data set of these tests is
-made of networks that are given: stand-ins that ``octa_helpers`` builds and
-``as_format`` makes into networks of the exchange format, saved to a directory as a
-command reads them. Three of them make the eyes of the tests: the synthetic network
-with its avascular zone, a little eye with a deep mesh, and a tree. Their pictures are
-of a small pattern, 100 A-scans over 1 mm, which the params of a run put in the place
-of the pattern of a preset.
+Nearly every data set of these tests is made of networks that are given: stand-ins
+that ``octa_helpers`` builds and ``as_format`` makes into networks of the exchange
+format, saved to a directory as a command reads them. Three of them make the eyes of
+the tests: the synthetic network with its avascular zone, a little eye with a deep
+mesh, and a tree. Their pictures are of a small pattern, 100 A-scans over 1 mm, which
+the params of a run put in the place of the pattern of a preset. A run that is given no
+networks grows its eyes: one test makes such a run with the growth engine and the
+capillary model of the package, on a coarse plexus and the small pattern, and the
+others put a stand-in in the place of both, which counts what a run asks of them.
 
 Four data sets are made once for the whole file (``two_eyes``, ``harness_set``,
 ``six_presets``, ``off_the_fovea``); a test that changes a data set works on a copy.
@@ -24,6 +26,7 @@ What is held:
 - the data dictionary against the files, and the README as it is written: its
   versions, its lines of code, its formulas, and the sentences that follow from a run;
 - the fixation offset of a scene and the side of an eye;
+- a run that grows its eyes, and what it says of where they come from;
 - what is refused, by the name of the argument.
 """
 
@@ -2071,6 +2074,8 @@ def test_the_table_of_the_eyes_holds_what_the_networks_say_of_them(
         "disc_x_mm",
         "disc_y_mm",
         "disc_radius_mm",
+        "anat_eye_caliber",
+        "anat_eye_vein_to_artery",
         "trait_pit_width",
         "scenes",
         "scans",
@@ -2081,6 +2086,8 @@ def test_the_table_of_the_eyes_holds_what_the_networks_say_of_them(
     assert list(eyes["fovea_x_mm"]) == [0.0, 0.0, 0.0, 0.1]
     assert list(eyes["fovea_y_mm"]) == [0.0, 0.0, 0.0, -0.2]
     assert set(eyes["disc_x_mm"]) == {4.6} and set(eyes["disc_radius_mm"]) == {0.9}
+    # the caliber traits, which every network of the format gives of its eye
+    assert set(eyes["anat_eye_caliber"]) == set(eyes["anat_eye_vein_to_artery"]) == {1.0}
     assert eyes["trait_pit_width"].isna().tolist() == [True, False, False, True]
     assert list(eyes["trait_pit_width"][1:3]) == [0.3, 0.35]
     assert list(eyes["scenes"]) == [1] * 4 and list(eyes["scans"]) == [3] * 4
@@ -2109,9 +2116,15 @@ def test_the_table_of_the_eyes_holds_what_the_networks_say_of_them(
     assert "The four files of the network of every scene are in `networks/`." in readme
     # the columns that follow a name of the description, as the data dictionary lists them
     described = sentences((harness_set / "DATA_DICTIONARY.md").read_text(encoding="utf-8"))
-    assert "of the networks: this data set has `trait_pit_width`." in described
+    assert (
+        "of the networks: this data set has `anat_eye_caliber`, `anat_eye_vein_to_artery` "
+        "and `trait_pit_width`." in described
+    )
     described = sentences((six_presets / "DATA_DICTIONARY.md").read_text(encoding="utf-8"))
-    assert "of the networks: this data set has no such column." in described
+    assert (
+        "of the networks: this data set has `anat_eye_caliber` and "
+        "`anat_eye_vein_to_artery`." in described
+    )
 
 
 def test_the_scene_of_an_eye_is_the_scene_of_a_run(two_eyes: Path, networks: Path) -> None:
@@ -2180,27 +2193,203 @@ def test_what_is_no_scene_is_refused_by_name(networks: Path) -> None:
 
 
 # ----------------------------------------------------------------------------
-# what a run is not made with
+# a run that grows its eyes
 # ----------------------------------------------------------------------------
-def test_a_run_without_networks_says_that_no_eye_can_be_grown(tmp_path: Path) -> None:
-    """The package has no generator of capillary beds. A run that is to grow its eyes
-    is refused before anything is made, with a sentence that says so, by the function
-    and by the command; so is the scene of an eye."""
+# The growth engine on a coarse plexus, on which an eye is grown in a few seconds, and
+# the params of a run that grows its eye: an eye of that plexus, and the small pattern
+# in the place of that of a preset that carries no notice.
+COARSE_PLEXUS = {"h": 0.4, "h_macula": 0.3, "h_coarse": 1.0}
+GROWN_EYE = 5
+GROWN: dict[str, Any] = {"plexus": COARSE_PLEXUS, "presets": {"plex_3mm": dict(PATTERN)}}
+ASKED_OF_A_GROWN_EYE = [
+    "--eyes",
+    str(GROWN_EYE),
+    "--presets",
+    "plex_3mm",
+    "--fields",
+    "fovea",
+]
+
+
+def test_a_run_without_networks_grows_its_eye_and_makes_its_network(tmp_path: Path) -> None:
+    """A run that is given no networks grows its eyes. The growth engine of the package
+    grows the eye of the number that is asked for, its capillary model makes the network
+    of the field of the scene, without a solve of the flow, and the instrument scans
+    that network: by the command and by the function, and the scene of an eye that is
+    asked for by itself is the scene of the run. Nothing stands in for the engine or for
+    the generator here: one eye of a coarse plexus, and one scan of 100 A-scans over
+    1 mm. Nothing of the pictures is measured, but that there are pictures."""
     out = tmp_path / "out"
-    said = "has no generator of capillary beds yet"
+    asked = [str(out), *ASKED_OF_A_GROWN_EYE, "--keep-networks"]
+    asked += ["--params", str(a_params_file(tmp_path, GROWN))]
+
+    result = CliRunner().invoke(dataset.main, asked)
+
+    assert result.exit_code == 0, result.output
+    dataset.check_dictionary(out)
+    (scan,) = scan_ids([GROWN_EYE], 1, number=4)
+    row = read_json(out / "scans" / f"{scan}.json")
+    assert (row["eye"], row["field"], row["preset"]) == (GROWN_EYE, "fovea", "plex_3mm")
+    # the network that was scanned is one of the exchange format, of the field of the
+    # scene in the eye of that seed: drawn vessels and capillaries of three beds, and
+    # no flow
+    kept = interchange.load(out / "networks" / scan.removesuffix("_s000"))
+    interchange.validate(*kept)
+    nodes, segments, meta, _ = kept
+    assert meta["seed"] == GROWN_EYE and meta["field"]["side"] == PATTERN["field_mm"]
+    assert meta["field"]["centre"] == [row["centre_x_mm"], row["centre_y_mm"]]
+    assert (row["network_nodes"], row["network_segments"]) == (len(nodes), len(segments))
+    drawn = np.isin(segments["role"], interchange.TREE_ROLES)
+    capillary = segments["kind"].to_numpy() == interchange.CAPILLARY
+    assert 100 < drawn.sum() < 2000 < capillary.sum()
+    assert {1, 2, 3} <= set(segments["bed"].to_numpy()[capillary])
+    assert meta["flow"]["solved"] is False and row["flow_solved"] is False
+    assert bool(np.isnan(segments["speed"]).all())
+    assert row["segments_without_speed"] == row["segments_in_field"] > 5000
+    # the eye is the eye of the growth engine: its landmarks and its traits
+    anat = plexus.eye_anatomy(GROWN_EYE, COARSE_PLEXUS)
+    assert meta["anat"]["disc"] == pytest.approx(list(anat["disc"]))
+    assert meta["anat"]["eye"] == pytest.approx(anat["eye"])
+    eyes = pd.read_parquet(out / "eyes.parquet")
+    assert list(eyes["seed"]) == [str(GROWN_EYE)]
+    assert float(eyes["anat_eye_caliber"][0]) == pytest.approx(anat["eye"]["caliber"])
+    # a network that is kept says how its eye was made
+    made_of = meta["provenance"]
+    assert made_of["seed"] == GROWN_EYE and made_of["development_complete"] is True
+    assert made_of["step"] > 100 and made_of["developmental_time_days"] > 100.0
+    assert {name: made_of["plexus_parameters"][name] for name in COARSE_PLEXUS} == (
+        COARSE_PLEXUS
+    )
+    assert made_of["plexus_parameters"]["max_steps"] == plexus.PARAMS["max_steps"]
+    assert made_of["geometry_parameters"] == from_a_json_file(geometry.parameters())
+    assert made_of["package_version"] == provenance.package_version()
+    # every slab has its picture, none of one grey, and the scan has all its labels
+    for slab in PRESETS["plex_3mm"].slabs:
+        picture = picture_of(out / "images" / slab / f"{scan}.png")
+        assert picture.shape == (100, 100) and len(np.unique(picture)) > 16, slab
+    with np.load(out / "labels" / f"{scan}.npz") as arrays:
+        assert len(arrays.files) == 59
+        assert 0.0 < float(arrays["lumen_superficial"].mean()) < 1.0
+    # the data set says where its eye comes from
+    readme = sentences((out / "README.md").read_text(encoding="utf-8"))
+    assert "were grown by the growth engine of the package" in readme
+    assert "and their 1 network made by its capillary model" in readme
+    assert "The networks of this data set carry no solved flow" in readme
+    said = read_json(out / "dataset.json")
+    assert said["networks"]["given"] is False and said["networks"]["flow"] is False
+    assert said["networks"]["drawn"] == [meta["drawn"]]
+
+    # the function takes the same run without networks, and finds nothing left to make
+    before = files_of(out)
+    dataset.write_dataset(
+        out, [GROWN_EYE], ["plex_3mm"], ["fovea"], keep_networks=True, params=GROWN
+    )
+    assert files_of(out) == before
+    # and the scene of the eye in memory is the scene of the run
+    made, described = dataset.scene_of(
+        GROWN_EYE, "fovea", preset("plex_3mm", **PATTERN), params={"plexus": COARSE_PLEXUS}
+    )
+    assert made.grid.centre_mm == (row["centre_x_mm"], row["centre_y_mm"])
+    assert made.counts["segments_in_field"] == row["segments_in_field"]
+    assert described["seed"] == GROWN_EYE and described["drawn"] == meta["drawn"]
+    assert described["provenance"] == made_of
+
+
+def from_a_json_file(value: Any) -> Any:
+    """A value as a JSON file gives it back: tuples as lists."""
+    return json.loads(json.dumps(value))
+
+
+@pytest.mark.parametrize("section", ["plexus", "geometry", "layers", "capillaries"])
+def test_a_name_that_a_model_of_the_eye_does_not_have_is_refused_before_a_run_begins(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, section: str
+) -> None:
+    """The sections of the params that are for an eye are asked of the growth engine,
+    the vessel geometry, the layer model and the capillary model before a run begins.
+    A name that its model does not have is an error of the arguments, by the function,
+    by the command and for the scene of an eye: no eye is grown, and nothing is made."""
+    generator = Generator(monkeypatch)
+    params = {**GROWN, section: {**GROWN.get(section, {}), "no_such_name": 1.0}}
+    out = tmp_path / "out"
+    said = f"Section '{section}' of the params: Unknown parameters"
 
     with pytest.raises(ValueError, match=said):
-        dataset.write_dataset(out, [0], ["angiovue_3mm"], ["fovea"])
+        dataset.write_dataset(out, [GROWN_EYE], ["plex_3mm"], ["fovea"], params=params)
     with pytest.raises(ValueError, match=said):
-        dataset.scene_of(0, "fovea", PRESETS["angiovue_3mm"])
-    asked = [str(out), "--eyes", "0", "--presets", "angiovue_3mm", "--fields", "fovea"]
+        dataset.scene_of(
+            GROWN_EYE, "fovea", PRESETS["plex_3mm"], params={section: params[section]}
+        )
+    asked = [
+        str(out),
+        *ASKED_OF_A_GROWN_EYE,
+        "--params",
+        str(a_params_file(tmp_path, params)),
+    ]
     result = CliRunner().invoke(dataset.main, asked)
 
     assert result.exit_code == 2 and said in sentences(result.output)
-    assert "(networks, --networks)" in sentences(result.output)
-    assert not out.exists()
+    assert not out.exists() and generator.asked == []
 
 
+OF_ANOTHER_KIND = (
+    "a value of the params is of another kind than the models of the eye take, as text "
+    "is where a number stands, and they cannot compute with it"
+)
+
+
+@pytest.mark.parametrize(
+    "of_the_eye, said",
+    [
+        (
+            {"capillaries": {"stem_piece": 0.0}},
+            r"Eye 5: Parameter 'stem_piece' of the capillary beds is a length above 0 mm",
+        ),
+        (
+            {"capillaries": {"halo": -1.0}},
+            r"Eye 5, field 'fovea', preset 'plex_3mm': Parameter 'halo' of the capillary "
+            r"beds is a distance from 0 mm up",
+        ),
+        (
+            {"plexus": {**COARSE_PLEXUS, "h": "wide"}},
+            rf"Eye 5: {OF_ANOTHER_KIND} \(.*'str'.*\); the values for the eye stand in "
+            r"the section 'plexus'\.",
+        ),
+        (
+            {"geometry": {"q_min": "wide"}},
+            rf"Eye 5: {OF_ANOTHER_KIND} \(.*\); the values for the eye stand in the "
+            r"sections 'plexus' and 'geometry'\.",
+        ),
+    ],
+)
+def test_a_value_that_only_a_build_refuses_ends_a_run_in_one_sentence(
+    tmp_path: Path, of_the_eye: dict[str, dict[str, Any]], said: str
+) -> None:
+    """A value that the parameters of a model take and that the growth of an eye, its
+    geometry, its plan or the build of a field refuses is found when the eye is grown,
+    with the growth engine and the capillary model of the package: the run ends there
+    with a sentence that names the eye or the scene, by the function and by the command,
+    which prints that sentence and no more. So does a value of another kind than a model
+    takes, which the growth engine and the vessel geometry do not ask of their
+    parameters: text where a number stands. What the run wrote before stays."""
+    params = {**GROWN, **of_the_eye}
+    out = tmp_path / "out"
+
+    with pytest.raises(DatasetError, match=said):
+        dataset.write_dataset(out, [GROWN_EYE], ["plex_3mm"], ["fovea"], params=params)
+    assert sorted(path.name for path in out.iterdir()) == ["run.json"]
+    asked = [str(tmp_path / "by_command"), *ASKED_OF_A_GROWN_EYE]
+    result = CliRunner().invoke(
+        dataset.main, [*asked, "--params", str(a_params_file(tmp_path, params))]
+    )
+
+    assert result.exit_code == 1 and isinstance(result.exception, SystemExit)
+    assert re.fullmatch(f"Error: {said}.*", sentences(result.output))
+    assert "Traceback" not in result.output
+
+
+# ----------------------------------------------------------------------------
+# what a run is not made with
+# ----------------------------------------------------------------------------
 def of_preset(**fields: Any) -> dict[str, Any]:
     """Arguments of a run whose params replace fields of its preset."""
     return {"params": {"presets": {"angiovue_3mm": fields}}}
@@ -2719,6 +2908,21 @@ def test_networks_of_before_the_format_give_a_data_set_without_policy_labels(
             legacy_networks=True,
             params={**SMALL, "labels": {"mine": {"slab": "all", "kinds": [1]}}},
         )
+    # the description of such a network need not name a trait of its eye: the table of
+    # the eyes then has no column that follows a name of the description, and the data
+    # dictionary says so
+    bare = tmp_path / "without_traits"
+    bare.mkdir()
+    saved_as_before_the_format(
+        bare, "e00002_ffovea", (nodes, segments, {**meta, "traits": {}})
+    )
+    of_a_bare_eye = written(
+        tmp_path / "bare", [2], bare, flow=True, legacy_networks=True, amount=0.0
+    )
+    eyes = pd.read_parquet(of_a_bare_eye / "eyes.parquet")
+    assert not [name for name in eyes.columns if name.startswith(("anat_", "trait_"))]
+    described = sentences((of_a_bare_eye / "DATA_DICTIONARY.md").read_text(encoding="utf-8"))
+    assert "of the networks: this data set has no such column." in described
 
 
 def test_a_policy_of_ones_own_gives_a_label_under_its_name(
@@ -3510,16 +3714,16 @@ def test_the_largest_pattern_of_a_data_set_stays_within_the_memory_of_the_machin
 
 
 # ----------------------------------------------------------------------------
-# with a generator of capillary beds
+# what a run asks of the growth engine and of the generator of capillary beds
 # ----------------------------------------------------------------------------
 class Generator:
-    """What stands in for the two modules of a generator of capillary beds, and for
-    the growth engine: it gives every scene of an eye a network of two vessels about
-    the centre that it is asked for, and counts what it is asked."""
+    """What stands in for the two modules of the generator of capillary beds of the
+    package, and for the growth engine, for as long as the patch of a test lasts: it
+    gives every scene of an eye a network of two vessels about the centre that it is
+    asked for, and counts what it is asked."""
 
-    def __init__(self, patch: pytest.MonkeyPatch, with_solve: bool = False) -> None:
+    def __init__(self, patch: pytest.MonkeyPatch) -> None:
         self.asked: list[tuple[Any, ...]] = []
-        self.with_solve = with_solve
         capillaries = types.ModuleType("vivarium_eye_vessels.retina.capillaries")
         wiring = types.ModuleType("vivarium_eye_vessels.retina.wiring")
         capillaries.eye_layers = self.eye_layers  # type: ignore[attr-defined]
@@ -3580,11 +3784,9 @@ class Generator:
         flow: bool,
     ) -> Any:
         self.asked.append(("network", state["seed"], centre, side, plan, flow))
-        if flow and not self.with_solve:
-            raise NotImplementedError("The capillary model has no solve of the flow yet.")
         vessels = [
-            vessel((0.0, 0.1), 10.0, 40.0, 40.0, kind=1, speed=5.0 if flow else np.nan),
-            vessel((0.1, 0.0), 80.0, 7.0, 150.0, speed=1.0 if flow else np.nan, bed=3),
+            vessel((0.0, 0.1), 10.0, 40.0, 40.0, kind=1),
+            vessel((0.1, 0.0), 80.0, 7.0, 150.0, bed=3),
         ]
         made = network(vessels, side=side, centre=(float(centre[0]), float(centre[1])))
         made[2]["seed"] = state["seed"]
@@ -3595,19 +3797,20 @@ class Generator:
 def test_a_run_with_a_generator_grows_its_eyes(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """With the two modules of a generator in the package a run needs no networks: an
-    eye is grown and its plan made once, and every scene asks for a network of its
-    own, whose side is the field of its preset and whose centre holds the fixation
-    offset of the scene. A field that was given by its centre is first asked of the
-    capillary model. The parameters of the eye reach the engine, the geometry, the
-    layer model and the capillary model, each its own."""
+    """A run that is given no networks asks the growth engine and the generator of
+    capillary beds for its eyes, which a stand-in in the place of both counts: an eye
+    is grown and its plan made once, and every scene asks for a network of its own,
+    without a solve of its flow, whose side is the field of its preset and whose
+    centre holds the fixation offset of the scene. A field that was given by its
+    centre is first asked of the capillary model. The parameters of the eye reach the
+    engine, the geometry, the layer model and the capillary model, each its own."""
     generator = Generator(monkeypatch)
     small = {"presets": {name: dict(PATTERN) for name in ("angiovue_3mm", "plex_3mm")}}
     of_the_eye = {
         "plexus": {"max_steps": 300},
-        "geometry": {"min_flow": 2.0},
-        "layers": {"pit": 1.0},
-        "capillaries": {"mesh": 3.0},
+        "geometry": {"q_min": 2.0},
+        "layers": {"zone_cap": 1.0},
+        "capillaries": {"margin": 0.5},
     }
 
     out = tmp_path / "out"
@@ -3630,9 +3833,9 @@ def test_a_run_with_a_generator_grows_its_eyes(
         (5, {"max_steps": 300}),
         (6, {"max_steps": 300}),
     ]
-    assert generator.asked[1] == ("vessel_nodes", 5, {"min_flow": 2.0})
-    assert generator.asked[2] == ("eye_layers", 5, {"pit": 1.0})
-    assert generator.asked[3] == ("eye_plan", 5, {"mesh": 3.0}, {"layers": "layers"})
+    assert generator.asked[1] == ("vessel_nodes", 5, {"q_min": 2.0})
+    assert generator.asked[2] == ("eye_layers", 5, {"zone_cap": 1.0})
+    assert generator.asked[3] == ("eye_plan", 5, {"margin": 0.5}, {"layers": "layers"})
     scans = pd.read_parquet(out / "scans.parquet")
     assert sorted(scans["id"]) == sorted(
         f"e0000{eye}_f{field}_p{number}_s000"
@@ -3713,28 +3916,23 @@ def test_the_fields_that_are_named_lie_about_the_landmarks_of_the_eye(
     assert not (tmp_path / "wide").exists()
 
 
-def test_a_generator_without_a_solve_ends_a_run_with_flow_before_anything_is_written(
+def test_a_run_that_is_to_grow_its_eyes_with_a_solved_flow_is_refused_before_it_begins(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Only the generator knows whether it can solve the flow, and it says so when it
-    is asked for a network. So a run with flow asks for its first network before it
-    makes its directory: without a solve it ends as an error of the arguments, by the
-    function and by the command, and leaves nothing behind. With a solve the first
-    network is the one of the first scene, and is made once."""
+    """An eye that is grown is scanned without a solved flow: the solve of the
+    capillary model is a diagnostic of a build, and no picture, label or data set is
+    made with its speeds. A run with flow and without networks is an error of the
+    arguments, by the function, by the command and for the scene of an eye: no eye is
+    grown, and nothing is left behind. Networks that carry a solved flow can still be
+    given, and with them flow is what it was."""
     generator = Generator(monkeypatch)
     out = tmp_path / "out"
+    said = "An eye that is grown is scanned without a solved flow"
 
-    with pytest.raises(
-        ValueError, match="asked for with a solved flow .* has no solve of the flow yet"
-    ):
+    with pytest.raises(ValueError, match=said):
         dataset.write_dataset(out, [5], amount=0.0, flow=True, **ASKED)
-    assert not out.exists()
-    assert [asked[0] for asked in generator.asked] == [
-        "run",
-        "vessel_nodes",
-        "eye_plan",
-        "network",
-    ]
+    with pytest.raises(ValueError, match=said):
+        dataset.scene_of(5, "fovea", SMALL_DEVICE, flow=True)
     asked = [
         str(out),
         "--eyes",
@@ -3746,16 +3944,17 @@ def test_a_generator_without_a_solve_ends_a_run_with_flow_before_anything_is_wri
         "--flow",
     ]
     result = CliRunner().invoke(dataset.main, asked)
-    assert result.exit_code == 2 and "has no solve of the flow yet" in sentences(
-        result.output
-    )
-    assert not out.exists()
+    assert result.exit_code == 2 and said in sentences(result.output)
+    assert "no picture, label or data set is made with its speeds" in sentences(result.output)
+    assert "can still be given (networks, --networks)" in sentences(result.output)
+    assert not out.exists() and generator.asked == []
 
-    solving = Generator(monkeypatch, with_solve=True)
-    dataset.write_dataset(out, [5], amount=0.0, flow=True, **ASKED)
-    assert [asked[0] for asked in solving.asked].count("network") == 1
-    assert solving.asked[-1][-1] is True
+    given = tmp_path / "networks"
+    given.mkdir()
+    saved(given, "e00005_ffovea", with_speed(forked_tree(), 1.0))
+    written(out, [5], given, amount=0.0, flow=True)
     assert list(pd.read_parquet(out / "scans.parquet")["flow_solved"]) == [True]
+    assert generator.asked == []
 
 
 def test_an_eye_or_a_field_that_cannot_be_made_stops_the_run_by_name(
@@ -3781,6 +3980,32 @@ def test_an_eye_or_a_field_that_cannot_be_made_stops_the_run_by_name(
         dataset.write_dataset(
             tmp_path / "far", [5], amount=0.0, **{**ASKED, "fields": [(2.5, 0.0)]}
         )
+
+
+def test_an_error_of_a_build_that_is_none_of_a_value_is_handed_on(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A model of the eye that cannot compute with a value of the params, because the
+    value is of another kind than the model takes, ends a run in one sentence. Where a
+    run gives no value for an eye, an error of that kind is none of a value: it is a
+    fault of the code, and is handed on as it is."""
+    Generator(monkeypatch)
+
+    def eye_plan(*given: Any, **more: Any) -> str:
+        raise TypeError("unsupported operand")
+
+    wiring = sys.modules["vivarium_eye_vessels.retina.wiring"]
+    monkeypatch.setattr(wiring, "eye_plan", eye_plan)
+    device = preset("plex_3mm", **PATTERN)
+
+    with pytest.raises(TypeError, match="^unsupported operand$"):
+        dataset.scene_of(5, "fovea", device)
+    said = (
+        rf"Eye 5: {OF_ANOTHER_KIND} \(unsupported operand\); the values for the eye "
+        r"stand in the section 'capillaries'\."
+    )
+    with pytest.raises(DatasetError, match=said):
+        dataset.scene_of(5, "fovea", device, params={"capillaries": {"margin": 0.5}})
 
 
 # ----------------------------------------------------------------------------

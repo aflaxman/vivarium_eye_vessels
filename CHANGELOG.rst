@@ -1,24 +1,123 @@
 **Unreleased**
 
+ - The capillary beds meet the OCTA instrument: ``octa_dataset`` grows
+   the eyes of the scenes for which it is given no networks, and the
+   instrument reads the exchange format as the beds write it. Nothing
+   is fitted, calibrated or compared by this
+
+   - **A run without networks grows its eyes.** The eye of a number is
+     the eye of that seed: the growth engine grows it, its plan is made
+     once, and the capillary model builds the field of every scene,
+     whose side is the field of the preset and whose centre holds the
+     fixation offset of the scene. ``write_dataset`` and ``scene_of``
+     do the same without ``networks``. The option ``--networks`` stays,
+     and so do ``scene.legacy_network`` and the stand-in networks of
+     the tests, until the tests that read cached test networks have
+     been measured again on networks of the package. A network that
+     the command keeps (``--keep-networks``) says how its eye was made:
+     the node table that the generator is handed carries its
+     provenance. Of the files of a data set that changes the
+     description of a kept network alone
+   - **An eye that is grown is scanned without a solved flow.** The
+     solve of the capillary model is a diagnostic of a build, and no
+     picture, label or data set is made with its speeds: ``octa_dataset
+     --flow`` without ``--networks``, and ``write_dataset`` and
+     ``scene_of`` with ``flow=True`` and without networks, are refused
+     before an eye is grown, the command with a usage error. Networks
+     that carry a solved flow can still be given, and with them
+     ``--flow`` is what it was
+   - **The parameters of an eye are asked before a run begins.** The
+     sections ``plexus``, ``geometry``, ``layers`` and ``capillaries``
+     of the params are asked of the ``parameters`` of their modules: a
+     name that a model does not have is a usage error and leaves
+     nothing behind. A value that only a build refuses, as a halo below
+     0, ends the run with one sentence that names the eye or the scene,
+     and so does a value of another kind than a model takes, as text
+     where a number stands, which the growth engine and the vessel
+     geometry do not ask of their parameters
+   - **The descriptions that the instrument writes are those of the
+     format.** The exchange format is that of the entry of the beds
+     below: twelve roles, and in every description the caliber traits
+     of the eye and whether the flow was solved, with a note. The
+     phantoms of the bench (``vnv/octa_measures.py``) and the stand-in
+     networks of the tests say both. A phantom is of an eye of average
+     caliber and says that no flow was solved, because the speed of its
+     vessels is given (``PHANTOM_FLOW_NOTE``). A scene reads the speed
+     of every piece whatever its description says of a solve, and its
+     note counts the pieces without one. No flow weight, picture, label
+     or stored digest of the instrument changes, no network of the
+     generator, and no eye
+   - **What is rendered, and what follows from it.** One test makes a
+     run with the growth engine and the capillary model of the package:
+     one eye on a coarse plexus, one scan of ``plex_3mm`` on a pattern
+     of 100 A-scans over 1 mm. It holds that the network is one of the
+     format, of that eye and in the field of the scene, that every slab
+     has its picture and the scan its 59 labels, and what the data set
+     says of where its eye comes from; it measures nothing of a
+     picture. No preset is fitted, no rule of a label is calibrated, no
+     rendered picture has been held against a target or a real picture
+     or seen by a panel, and nothing about realism follows
+   - **Known, and left as built.** A piece of a network is to be at
+     most 15 um long for the labels of the instrument, and the
+     capillary model makes longer ones: 4,020 of the 122,240 pieces of
+     a field of 3 mm at the fovea of one eye, up to 22.75 um in the
+     plane and up to 45.9 um where a drawn vessel changes its depth.
+     The instrument draws them as any other and counts them
+     (``segments_over_15um``); which of the two splits a long piece is
+     not settled. At a crossing of two wide vessels in a thin retina
+     the vessel that passes below can leave the slabs of a preset whose
+     cut follows the Zeiss rule, so that pictures and lumen labels show
+     it with a gap, and the record counts lumen outside the slabs. A
+     network with a solved flow has pieces without a speed, where a
+     part of the beds reaches no vein in what is saved, and pieces at
+     rest (283 and 1,400 in that field). The README and the data
+     dictionary of a data set of grown eyes do not yet say all that
+     holds of such eyes: what the model of the vessels is known to
+     miss, the units of the traits in the table of the eyes, and the
+     count of the long pieces
+   - **Documents.** The block of Python with which ``README.rst`` shows
+     a scan of the instrument uses ``plex_3mm``, a preset that carries
+     no notice, and is run by a test as every block of the page is. The
+     counts of tests that ``CLAUDE.md``, ``docs/model.md`` and
+     ``docs/validation.md`` state, the total and file by file, are held
+     against the suite by ``tests/test_documents.py``, as that of the
+     README is, and the three commands with which the documents run the
+     suite as three processes are collected as they are written: each
+     runs the number of tests that is given for it, and together they
+     run every test once
+   - **Tests.** 4444 tests, 1801 of them of the instrument and its
+     measures. On a machine where a process may take 2 GB they run as
+     three processes, because the tests of the beds keep their fields
+     for a whole session (the second names the two files of the measures
+     of the instrument that it leaves out, because pytest runs a file
+     that a command names whatever ``--ignore-glob`` says of it): the
+     instrument and its measures (18 minutes, 1,483 MB), the other tests
+     of ``vnv`` (10 minutes, 1,626 MB) and all others (21 minutes, 1,639
+     MB), on four cores that other jobs shared; as one process the tests
+     outside the instrument reached 2.8 GB. With nothing in the data
+     directory 143 tests are skipped and the others pass. The far fields
+     of ``vnv_capillary_report`` are built by a test under both rules
+     for what a network draws
+
  - A model of an OCT angiography (OCTA) instrument: device presets, the
    scene of a network, the chain of an acquisition, the labels of a
    shot, a command that writes scans with their labels as a data set,
    and the measures of a picture. It is under construction: no preset is
-   fitted, no rule of a label is calibrated, and no eye of the model has
-   been rendered
+   fitted, no rule of a label is calibrated, and no picture of it has
+   been held against a real one
 
    - **What is not there.** The fit of the presets, the calibration of
-     the labels, a report that holds rendered pictures against real
-     ones, and a generator of the capillary beds of an eye. Every number
-     of a preset is therefore published, derived, assumed or a start
-     value, as its entry in ``EVIDENCE`` says, and so is every number of
-     the five rules by which labels imitate the graders of public label
-     sets. The instrument takes a network in the exchange format of
-     ``retina/interchange.py``, and nothing in the package makes such a
-     network of an eye: it has run on networks made by hand and on test
-     networks, ``octa_dataset`` refuses a run without the networks that
-     it is to render, and no data set of eyes of the model can be made.
-     Nothing here says how real a picture looks: no picture of the
+     the labels, and a report that holds rendered pictures against real
+     ones. Every number of a preset is therefore published, derived,
+     assumed or a start value, as its entry in ``EVIDENCE`` says, and so
+     is every number of the five rules by which labels imitate the
+     graders of public label sets. The instrument takes a network in the
+     exchange format of ``retina/interchange.py``. It was built and
+     tested on networks made by hand and on test networks, which stood
+     in for those of an eye; the capillary beds of the entry below make
+     such a network of an eye, and the entry above says what
+     ``octa_dataset`` does with them. Nothing here says how real a
+     picture looks: no picture of the
      instrument has been held against a real one or shown to a panel. No
      component and no model specification reads the new modules, no
      output of the model has changed, and the eye of seed 11 that the
@@ -346,10 +445,9 @@
      two things that follow from the run: that ``visible_<slab>`` is
      wider than what stands above the noise of a picture whose display
      subtracts, and that a label of whole vessels runs through dark
-     lines, blinks and shadows, with the maps that mask them. **The
-     command stops without the networks that it is to render**
-     (``--networks``): the package has no generator of capillary beds,
-     and what a run does with one has run with stand-ins only. What is
+     lines, blinks and shadows, with the maps that mask them. The
+     command reads the networks that it is given (``--networks``); what
+     it does without them is in the entry above. What is
      wrong with an argument is a usage error before a table of a network
      is read or a file written, and so is what a run cannot be made
      with: a preset with more than 512 A-scans a side or a picture of
@@ -433,8 +531,9 @@
      its module and that the command is declared and starts, and fails
      for a file of the package that is no Python module and lies outside
      the data directories that it checks
-   - **Tests.** 3163 tests (1366 before), about 34 minutes on four
-     cores that other jobs shared; 1792 of them are of the instrument
+   - **Tests.** 3163 tests when the instrument came in (1366 before),
+     about 34 minutes on four cores that other jobs shared; 1792 of
+     them are of the instrument
      and its measures and take 20 of those minutes. They run
      with numpy set to raise, as Vivarium sets it for a whole process.
      Eighteen read test networks from the cache directory and are
@@ -443,10 +542,11 @@
      largest pattern that a data set takes among them. What several test
      files share is in ``tests/octa_helpers.py`` and
      ``tests/octa_presets_noncommercial.py``, which are no test files,
-     so that no test file imports another. In one process a run of all
-     tests reaches 2.0 GB where the real data are cached, in the
-     label tests of ``tests/test_vnv_anatomy.py``; as two processes the
-     tests of the instrument reach 1.4 GB and all others 1.8 GB. The
+     so that no test file of the instrument imports another. In one
+     process a run of all those tests reached 2.0 GB where the real
+     data are cached, in the label tests of
+     ``tests/test_vnv_anatomy.py``; as two processes the tests of the
+     instrument reached 1.4 GB and all others 1.8 GB. The
      numbers of the bench stand a second time in the tests, as those of
      the presets, of the randomiser and of the policies do, and tests
      hold the 128 names that the eleven modules give to others, type
@@ -459,19 +559,140 @@
      raise: an ``exp`` of the law is too small for a number there, which
      it now takes for 0 as the law does, and no value changes
 
- - A base for capillary beds and for the depth of the vessels:
-   randomness that is fixed in the tissue, the layers of the retina,
-   blood, a file format for the vessels of a field, and measurements on
-   them. No capillary bed is built yet
+ - The capillary beds of a field, and the depth of its vessels: on a
+   finished eye the package builds the vessels of a square field in
+   three dimensions, saves them in an exchange format and measures them
 
-   - **What is not there.** Nothing in the package draws a capillary,
-     gives a vessel of the node table a depth or makes the network of an
-     eye, and no component or model specification reads the modules
-     below; of the commands only ``octa_dataset`` of the entry above
-     does, which takes its networks in the format of
-     ``retina/interchange.py``. The model is the one it was, one layer
-     of arterioles and venules, and no output of it has changed. What
-     the base waits for is listed in ``docs/model.md``, section 12.5
+   - **What it does.** ``retina.capillaries.network(state, nodes,
+     centre, side)`` builds the *network* of one square field of an
+     eye: the arterioles and venules that the field draws of the node
+     table, each at its depth, four capillary beds between them (of the
+     nerve fibre layer, superficial, intermediate and deep) and the
+     vessels that tie the beds to each other and to the trees, as
+     nodes and straight pieces with lumens, kinds, bed labels and
+     roles. ``retina.interchange.save`` writes it as four files. A
+     field of 3 mm at the fovea of the default eye has 141,131 nodes
+     and 148,525 pieces, 133,139 of them capillaries, takes 10 to 15
+     seconds and fills 9.0 MB; one of 6 mm has 438,854 nodes and one
+     of 12 mm 1,255,670 (58 s and 1.5 GB in a process of its own).
+     A field is built on a finished eye only: one whose development is
+     not complete, or was ended by the step limit of the engine, is
+     refused, and ``capillaries.unfinished(state)`` says why
+   - **What is not there.** A bed of the nerve fibre layer in sheets:
+     the bed that is built is a first rule behind an interface, long
+     parallel capillaries. A flow that is even: the solve forces the
+     demand of the tissue through every arterial root, so its speeds
+     and pressures are numbers of that treatment and not of an eye.
+     Capillaries in the masks of ``vessel_dataset``. Nobody has
+     judged a picture of these beds, and no panel has seen
+     them. ``docs/model.md``, section 12.14, has the list, and its
+     section 10 the known differences from real beds
+   - **No output that the package had has changed.** The eye of a
+     seed, its node table, its volume and a dataset are what they
+     were: nothing that builds a bed draws from the generator of the
+     engine, and a build reads a growth state and a node table without
+     changing them. The two result files of a run of the shipped
+     specification are the same bytes as before (the same SHA-256).
+     The complete specification that Vivarium writes beside a run,
+     ``model_specification.yaml``, lists two new sections and an empty
+     list of fields and has 924 lines where it had 371
+   - **A simulation writes the fields that its specification lists.**
+     ``vessel_network_observer.capillary_fields`` is one flat list of
+     numbers in threes, x and y of the centre of a field and its side
+     in mm; it is empty in the shipped specification. For the k-th
+     field, counted from 0, the observer writes
+     ``capillaries_seed<seed>_field<k>_nodes.parquet``,
+     ``_segments.parquet``, ``_layers.npz`` and ``.json``: once, when
+     the simulation ends, of a finished eye only and without the blood
+     (``flow``, ``speed`` and ``pressure`` are NaN). The sections
+     ``retinal_vasculature.layers`` (77 parameters) and
+     ``retinal_vasculature.capillaries`` (164) set how a field is
+     built; the growth of the eye reads neither. A field that does not
+     lie on the finely meshed part of the eye and a list that is not
+     finite numbers in threes are refused at setup. A halo too small
+     for a field beside the fovea, and parameters of the right form
+     with which a rule of the beds says nothing, are found where the
+     field is built and refused there, when the eye has been written.
+     With one field of 3 mm the run of the default eye takes 35 s
+     where it takes 21 without, and holds 0.65 GB at its peak where it
+     holds 0.41; with one field of 12 mm it takes 83 s and 1.6 GB.
+     Where fields are listed a seed can have 215
+     digits, and 214 with eleven to a hundred fields, where it can
+     have 228 without them and 219 with snapshots: the files of a
+     field have the longest names
+   - **The pattern** was built and measured with a generator outside
+     the package, which the tests call the prototype, and was carried
+     in rule for rule. Fed that generator's random numbers, the package
+     builds its networks of three eyes (147,930, 137,179 and 132,259
+     nodes) at every stage of the build and piece for piece, bit for
+     bit where numpy computes as it did when they were made. The bed
+     of a seed is the same on one machine and numerical library, in
+     every field and every process. Another numerical environment
+     that is handed the node table of the eye builds beds that differ
+     in a few nodes of ten thousand: with numpy's AVX-512 code
+     switched off a field of 140,000 nodes has 2 to 4 nodes more or
+     fewer and 22 to 85 without a partner. One that grows the eye
+     itself can grow a node table with a node more or fewer, and then
+     a few nodes of a thousand have no partner (146 of 46,400 in one
+     field that was measured). Beside the three eyes, the growth of a
+     bed and a whole bed are run side by side with the generator's own
+     functions on made-up tissue, 43 cases, bit for bit
+   - **What is built about a field.** A field is built on its square,
+     a margin of 0.4 mm that is saved with it and a halo of 1.5 mm
+     beyond the margin that is built and not saved, so that the same
+     place of an eye holds the same vessels in every field that saves
+     it. That the halo is wide enough is measured and not proven:
+     built with a halo of 0.6 mm, the fields of eight eyes differ as
+     far as 1.08 mm from the edge of that smaller box, and the
+     fields that were built with a halo of 2.0 mm save what the
+     default saves, piece for piece
+   - **What a field draws of the node table** has two rules
+     (``retina/wiring.py``). ``drawn_table``, the default (``stems``
+     1), keeps a segment whose lumen in an eye of average caliber is
+     at least 23.5 um, the thinnest that a fundus photograph shows (15
+     um within 0.8 mm of the fovea), and lets every thinner vessel
+     that leaves a kept one end in a short stem, which hands its blood
+     to the beds along its course. ``every_row`` (``stems`` 0) draws
+     every row, which is what the pattern and its numbers were set on.
+     Three numbers of the first rule are start values that have not
+     been set on this pattern, and with it a field has fewer labelled
+     vessels than graders label on angiograms
+   - **The modules** of ``retina/``, each standing on those before it:
+     ``tissue`` (randomness that is fixed in the tissue; see below),
+     ``layers``, ``hemo``, ``interchange``, ``bed_params`` (the 164
+     parameters of the beds, with ``parameters(params)``), ``beds``
+     (the growth of one bed in a plane, from what it is told of the
+     tissue: ``grow_bed`` and its steps), ``wiring`` (the plan of an
+     eye: the drawn table, the terminals with their twigs, and a
+     pathway for every terminal with the beds that it feeds or drains
+     and its flow: ``eye_plan``), ``fields`` (what the beds read of an
+     eye in one box: the drawn vessels in depth with their crossings
+     and sleeves, and the length, the axis, the depth and the barriers
+     of a bed: ``drawn``, ``BedFields``), ``nerve_fibre`` (the bed of
+     the nerve fibre layer behind the interface through which it is
+     exchanged: ``NerveFibreRequest``, ``NerveFibreBed``,
+     ``radial_capillaries``), ``places`` (where the pathways meet the
+     beds, the removal of what lies on no way from an artery to a
+     vein, and the ties of bare terminals) and ``capillaries`` (one
+     field: ``network``, ``check_field``, ``eye_layers``). None
+     imports one that stands on it, which a test reads from their
+     syntax trees, and ``plexus``, ``geometry``, ``network`` and
+     ``dataset`` import none of them
+   - **The blood of a field.** ``capillaries.network(..., flow=True)``
+     solves the flow and the speed of every piece and the pressure of
+     every node when the network stands; the network is the same with
+     and without. The kept segments carry the flow and the pressure of
+     their tree (62 mmHg at the arterial root, 18 at the venous); every
+     other piece is solved by one ``hemo.solve``, in which an arterial
+     root is given the demand of the tissue nearest to it and a venous
+     root holds the pressure of its tree. Blood is kept at every node
+     to 1e-7 of what passes through it (1e-5 at the ends of a piece
+     shorter than 0.1 um). The flow is uneven, and the
+     pressure that it needs at an arterial root can lie far above that
+     of the tree: 128 mmHg at the highest root of the 3 mm field of
+     the default eye, where the tree has 56 at most, and 389 mmHg with
+     every row drawn. No picture, label or dataset is to be made with
+     these speeds and pressures
    - **The engine interface** (``retina/plexus.py``).
      ``eye_anatomy(seed, params)`` gives the anatomy of the eye of a
      seed without its tissue and its vessels, in 0.7 ms: entry for entry
@@ -492,14 +713,16 @@
      Nothing is therefore drawn from the generator of the engine, and
      two fields of one eye get the same numbers where they overlap. It
      has ``seed_key``, ``hash_u64``, ``hash01``, ``hash_normal`` and
-     ``trait``; jittered lattices (``lattice``, ``square_lattice``)
-     whose points come back from every box that holds them, to the last
-     digit; and smooth noise (``waves``, ``noise``). ``STREAMS`` numbers
-     the uses: 47 names, of which the layer model reads five. The other
-     42 are the uses of one design of the beds: nothing reads them, and
-     they stand only until a generator of beds is in the package. A
-     stream that ``STREAMS`` does not have is refused unless
-     ``any_stream=True`` says that it is meant
+     ``trait``; names that a hash made as the keys of further hashes
+     (``rehash``, ``normal_of``), and the cell that names a place
+     (``cell_names``); jittered lattices (``lattice``,
+     ``square_lattice``) whose points come back from every box that
+     holds them, to the last digit; and smooth noise, one or several in
+     a stream (``waves``, ``noise``). ``STREAMS`` names the uses: 37,
+     five of the layer model and 32 of the beds, under the numbers with
+     which the pattern was built and measured. A stream that
+     ``STREAMS`` does not have is refused unless ``any_stream=True``
+     says that it is meant
    - **The layers of the retina** (``retina/layers.py``).
      ``Layers.of_seed(seed)`` gives the retina of one eye its depth, in
      two milliseconds and without growing the eye, and
@@ -511,10 +734,14 @@
      pit that is as wide and as oval as the zone which the engine
      planned, the direction of the nerve fibres, the outline of the
      avascular zone of the capillaries, for each of four capillary beds
-     where it is, how much of it there is to be and how deep it lies,
-     and the depth at which a drawn vessel of a given caliber runs. An
-     eye gets eighteen more traits, each a hash of its seed. The 76
-     parameters are ``LAYER_PARAMS``. The mean of forty eyes lies within
+     where it is, how much of it is asked for and how deep it lies,
+     what the growth of a bed reads of that (``inner_edge``, ``fall``,
+     ``filled``, ``single_sheet``, ``blend``), and the depth at which a
+     drawn vessel of a given caliber runs. An eye gets seventeen more
+     traits, each a hash of its seed. The 77 parameters are
+     ``LAYER_PARAMS``; the plateaus of the three grown beds are the
+     lengths measured at 2 mm nasal of the fovea (26.9, 23.6 and 21.7
+     mm per mm^2). The mean of forty eyes lies within
      3.7 um of the thickness measured in eyes under 30 years, in every
      sector of the two rings of the ETDRS grid and for each of the five
      inner layers (Najeeb et al. 2022; 1.5 um in the root mean square).
@@ -525,12 +752,9 @@
      77.4. The outline of the avascular zone has
      0.270 +/- 0.102 mm^2 in 300 eyes, where 350 real eyes have 0.278
      +/- 0.101 (Linderman et al. 2018), and 0.46 of the area of the zone
-     that the engine plans, in the mean. What the model is asked for is
-     not a bed, and its limits are in ``docs/model.md``, section 12.2:
-     among them that it has no edge and answers far outside the retina
-     as well, and that the plateaus of the beds, two traits and the rule
-     by which a bed fills in near its inner edge were set for one design
-     of the beds
+     that the engine plans, in the mean. The limits of the model are in
+     ``docs/model.md``, section 12.2: among them that it has no edge
+     and answers far outside the retina as well
    - **Blood** (``retina/hemo.py``). The viscosity of blood in a living
      microvessel by the in vivo law of Pries et al. (1994)
      (``relative_viscosity``), the conductance of a piece of vessel by
@@ -538,8 +762,9 @@
      (``path_sum``) and the pressures of a network in which inflows and
      pressures are given, by one sparse direct solve (``solve``; 0.9 s
      for a mesh of 87,025 junctions). What blood cannot have (a lumen
-     below 0, a haematocrit of 42 for 0.42) is refused by name. Nothing
-     of the model calls it: the flow of an eye is still tissue supplied
+     below 0, a haematocrit of 42 for 0.42) is refused by name. The
+     solve of a field is its one reader: the flow of an eye is still
+     tissue supplied
    - **The network of a field** (``retina/interchange.py``). The
      exchange format, version 1, of the three-dimensional vessels of one
      field of one eye: nodes and segments as parquet tables, the
@@ -551,32 +776,96 @@
      in field and margin, so a small field holds what a larger one holds
      there. A file that is missing or cannot be read is named, and
      nothing that a file holds is run. This version is not that of a
-     dataset (``dataset.FORMAT_VERSION``). Nothing makes the network of
-     an eye yet: the roles and the keys of the description are those of
-     one design of the beds and may change until a generator has
-     written its first network
+     dataset (``dataset.FORMAT_VERSION``). The format is fixed with the
+     first release of the package that writes networks; until that
+     release a change of it needs no new version number, and each
+     change is listed in the unreleased part of the changelog. The OCTA
+     instrument of the entry above takes its networks in this format
+   - **Changes of the format** since it was first written down here,
+     none with a new version number. The roles are twelve where they
+     were thirteen, and are those of the beds as they are grown: a
+     kept segment of the node table, a stem, an arteriole and a venule
+     of a bed, an arteriole and a venule between beds, a collecting
+     venule of the deep bed (with the label of that bed), a capillary
+     of a bed, the terminal ring, an innermost capillary of a deeper
+     bed, a radial capillary of the nerve fibre layer and a capillary
+     between beds. A capillary is a piece of the roles 7 to 11 (9 to
+     12 before), and the roles that can belong to a pathway are 1 to 6
+     (1 to 8), of which a piece may belong to none. A node of a stem
+     that lies inside a segment has no row of the node table
+     (``tree_node`` -1). The anatomy of a description holds the traits
+     of the eye under ``eye``, with ``caliber`` and ``vein_to_artery``
+     as numbers above 0, and a description without them is refused. A
+     description may say under ``drawn`` by which rule the drawn
+     vessels were taken from the node table. Under ``flow`` a
+     description says whether the flow was solved (``solved``) and has
+     a ``note``; where the flow was solved it has ten further keys
+     (``SOLVED_FLOW_KEYS``), every root of the solve seven
+     (``ROOT_KEYS``) and what was not solved three
+     (``UNSOLVED_KEYS``), and a description that says its flow was
+     solved and lacks one of them is refused
    - **Measurements on a network** (``vnv/capillary_anatomy.py``).
-     ``TARGETS`` lists 53 quantities with the value that each has in
-     real eyes or that any network must have (18 name the source of
+     ``TARGETS`` lists 72 quantities with the value that each has in
+     real eyes or that any network must have (24 name the source of
      their value, and ``kind`` says which of three kinds a value is) and
      the functions that measure it on a network: how much
      of each bed there is and how it is meshed, the beds about the fovea
      and in depth, the avascular zone, how the beds hang on the drawn
-     vessels, flow, crossings, the capillary-free zone, and what cannot
-     be. They are diagnostics, and there is no sum of them. One value
-     was measured on the ROSE-O images and stands with the citation of
-     the dataset. A place that a network does not hold, such as a
-     window outside its field, is refused by name and not answered with
-     0. No network of the model exists to measure: the tests hold every
-     function to networks drawn by hand, three of them hold the
-     functions to networks that earlier generators of beds made, which
-     are not distributed, and ``docs/validation.md``, section 3.9, has
-     no table of results
-   - **Documents.** ``docs/model.md``, section 12, describes the base,
-     what it was measured against and what it waits for;
-     ``docs/validation.md``, section 3.9, the measurements
-   - **Tests.** 1366 tests (682 before), about 15 minutes.
-     The eyes that the new tests grow have a coarse plexus
+     vessels, flow, crossings, the capillary-free zone, the order of the
+     capillaries of a bed, and what cannot be. A network is read by its
+     roles or, as a reader who does not know them, by lumens and
+     labels, and a function says which. They are diagnostics, and there
+     is no sum of them. Two values were measured on the ROSE-O images
+     and stand with the citation of the dataset. A place that a
+     network does not hold, such as a window outside its field, is
+     refused by name and not answered with 0
+   - **A command measures the beds**: ``vnv_capillary_report``
+     (``vnv/capillary_report.py``) grows eyes, builds fields of them
+     under both rules and with their blood, measures every field, and
+     writes what it found beside the value of each quantity, row by
+     row, with pictures of two beds that are geometry and no images of
+     an instrument. A row is read by itself: inside its tolerance, near
+     it, outside, reported or not measured, with the number of single
+     eyes outside. Nothing is added up and nothing is counted. On
+     eight eyes (seeds 2001 to 2008, 75 minutes) the default rule
+     draws fewer labelled vessels than graders label (2.71 mm per
+     mm^2 where 4.4 were drawn), and the rows that read outside are,
+     among others, the pathways per area, the closedness of the
+     meshes, lumens that run through each other and the rows of the
+     flow; ``docs/validation.md``, section 3.9, has every row. The
+     command writes into ``vnv_capillary_report/`` unless it is told
+     otherwise, and refuses before an eye is grown a field that does
+     not lie on the fine mesh, a directory that cannot be written to
+     and a directory that holds an earlier report, unless ``--resume``
+     says to go on with it. A record that ``--resume`` reuses carries
+     the SHA-256 of the source of the measuring modules and of the
+     modules of ``retina/``: one of other code is built and measured
+     again, and the run says so. The summary says where the version
+     that it prints is not that of the code that ran
+   - **Documents.** ``docs/model.md``, section 12, describes the beds
+     rule by rule, what they were measured against and what is not
+     there, and its section 10 the known differences from real beds;
+     ``docs/validation.md``, section 3.9, the measurements and their
+     results. ``README.rst`` has the lines that build, save and read a
+     field, and a test runs them as they are written
+   - **Tests.** 2634 tests when the beds came in (682 before the beds
+     and their base), 48 minutes on four cores that other jobs share;
+     with nothing in the
+     data directory 124 of them were skipped and the others passed, in
+     about 35 minutes. The reference of the beds (the modules of the
+     prototype, three of its eyes, its networks and the records of its
+     builds, 370 MB) is data and is not distributed: 104 tests read
+     it, each file only after its bytes were held against a checksum in
+     ``tests/reference/``. No test fails for want of AVX-512 or for
+     another numpy: a test that asks for the bytes of a reference
+     network is skipped outside the environment in which the reference
+     was made. The reference can be made again from the thirteen
+     source files of the generator, which are kept on a branch of the
+     repository (``python -m reference.remake``, from ``tests``). The
+     documents are held to the code: tests read the table of the
+     parameters of the beds, the numbers of the layer model and the
+     counts of the README and hold them against the dictionaries, the
+     targets and the suite itself
 
  - A command writes eyes as a dataset for testing image-analysis
    algorithms: ``vessel_dataset``

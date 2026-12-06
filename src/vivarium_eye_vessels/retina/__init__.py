@@ -28,22 +28,36 @@ Vivarium dependency:
   testing image-analysis algorithms: the graph of every eye as tables, and masks drawn
   from it in several fields of view (the command ``vessel_dataset``).
 
-Four more modules are the base for the capillary beds of an eye and for the depth of its
-vessels. No capillary bed is made yet: nothing in the package draws one, and nothing
-makes the network of an eye.
+Further modules build the capillary beds of an eye and give its vessels their depth, one
+square field at a time: ``capillaries.network(state, nodes, centre, side)`` is the
+network of a field, its drawn vessels in depth and its four capillary beds between them,
+as the four parts of the exchange format. Two commands build fields: one to measure
+them (``vnv_capillary_report``, :mod:`~vivarium_eye_vessels.vnv.capillary_report`), and
+one to scan them with the model of an OCTA instrument, for every scene of a data set
+for which it is given no network (``octa_dataset``,
+:mod:`~vivarium_eye_vessels.octa.dataset`). A simulation builds the fields that its
+model specification lists and writes the network of each to four files
+(``capillary_fields`` of the observer in
+:mod:`vivarium_eye_vessels.components.vasculature`); the shipped specification lists
+none. The blood of a network is solved where ``flow=True`` asks for it:
+the flow and the speed of every piece and the pressure of every node, by a rule that
+the module states, with a flow that is conserved and uneven.
 
 - :mod:`~vivarium_eye_vessels.retina.tissue` is randomness that is fixed in the tissue of
   an eye: hashes of the eye, of a use and of whole numbers that name something in the
-  tissue (``seed_key``, ``hash_u64``, ``hash01``, ``hash_normal``, ``trait``), jittered
-  lattices at absolute coordinates (``lattice``, ``square_lattice``) and smooth noise
-  (``waves``, ``noise``). It makes no random generator, so what is built on it leaves
-  the eye of a seed as it is.
+  tissue (``seed_key``, ``hash_u64``, ``hash01``, ``hash_normal``, ``trait``), also under
+  a name that a hash made (``rehash``, ``normal_of``), the cell that names a place
+  (``cell_names``), jittered lattices at absolute coordinates (``lattice``,
+  ``square_lattice``) and smooth noise, one or several in a stream (``waves``,
+  ``noise``). It makes no random generator, so what is built on it leaves the eye of a
+  seed as it is.
 - :mod:`~vivarium_eye_vessels.retina.layers` gives the retina of an eye its depth:
   ``Layers.of_seed(seed)`` and ``Layers.of_state(state)`` have the thickness of every
   layer and the depth of every boundary at any place, the outline of the avascular zone
   of the capillaries, where each of the four capillary beds is, how much of it there is
-  and how deep it lies, and the depth of a drawn vessel. Its parameters are
-  ``LAYER_PARAMS``.
+  and how deep it lies, what the growth of a bed reads of that (``inner_edge``,
+  ``fall``, ``filled``, ``single_sheet``, ``blend``), and the depth of a drawn vessel.
+  Its parameters are ``LAYER_PARAMS``.
 - :mod:`~vivarium_eye_vessels.retina.hemo` is blood: its viscosity in a living vessel
   (``relative_viscosity``), the conductance of a piece of vessel (``conductance``), sums
   along a tree (``path_sum``) and the pressures of a network in which inflows and
@@ -51,9 +65,56 @@ makes the network of an eye.
 - :mod:`~vivarium_eye_vessels.retina.interchange` is the exchange format, version 1, of a
   network, the three-dimensional vessels of one field of one eye: ``save``, ``load`` and
   ``validate``, with the names, types and codes of the format as constants.
+- :mod:`~vivarium_eye_vessels.retina.bed_params` holds the parameters of the capillary
+  beds, ``PARAMS``, which every module of the beds reads; ``parameters(params)`` merges
+  overrides.
+- :mod:`~vivarium_eye_vessels.retina.beds` is the growth of one capillary bed in a
+  plane. ``grow_bed`` makes a bed of what it is told of the tissue and of the places at
+  which the bed meets what was laid before it (``Places``): it chooses the seeds and
+  their tips, lets the bed grow, takes out what a bed loses and gives every piece its
+  lumen, kind, role and name and the direction in which blood is meant to run
+  (``Bed``). Its steps are functions of their own: ``seeds``, ``lattice_places`` and
+  ``grow``, and on the graph that growth leaves ``resolve_crossings``,
+  ``split_junctions``, ``chains``, ``faces`` and ``regress``. The module knows nothing
+  of the retina: what a bed is to be like where, it is told by functions of the place,
+  and ``rules(params, bed)`` gives it the rules of a tip in one bed.
+- :mod:`~vivarium_eye_vessels.retina.wiring` is the plan of an eye, made once of a growth
+  state and its node table and before any field: ``eye_plan(state, nodes)`` has the
+  drawn table (what a network draws of the node table, by a rule), the terminals with
+  their twigs, and for every terminal a pathway with its kind, its flow and its name.
+  The package has two rules, and the parameter ``stems`` of the beds says which a plan
+  takes: ``drawn_table`` (1, the default) keeps the wider segments of the node table
+  as they are and lets every thinner vessel that leaves one of them end in a short
+  stem, and ``every_row`` (0) draws every row.
+- :mod:`~vivarium_eye_vessels.retina.fields` is what the beds read of an eye in one box,
+  made of the plan and of the layer model: ``drawn(plan, box, params)`` has the drawn
+  vessels of the box in short pieces, with their depth, their crossings and their
+  sleeves, and ``BedFields(plan, drawn, box, params)`` the length that is asked of the
+  superficial, the intermediate and the deep bed, the axis, the depth, what a bed may
+  not enter and the lines about the fovea, as functions of the place: what ``grow_bed``
+  takes.
+- :mod:`~vivarium_eye_vessels.retina.nerve_fibre` is the capillary bed of the nerve fibre
+  layer behind the interface through which it is exchanged: a generator is given what
+  stands in a field (``NerveFibreRequest``) and returns the nodes, pieces and joins
+  that it adds (``NerveFibreBed``). ``radial_capillaries`` is the one generator of the
+  package.
+- :mod:`~vivarium_eye_vessels.retina.places` is where the pathways of an eye meet its
+  capillary beds in one field. ``superficial_places``, ``intermediate_places`` and
+  ``deep_places`` make, bed after bed, the places from which a bed is grown and say what
+  every pathway of the field has in the beds so far (``PathwayPlaces``). Two rules on
+  the graph of a whole field stand with them: ``dead_branches`` says which vessels lie
+  on no way from a drawn artery to a drawn vein and go, and ``bare_terminal_ties`` ties
+  a terminal at which nothing is left to the nearest node of a bed.
+- :mod:`~vivarium_eye_vessels.retina.capillaries` builds one field of an eye:
+  ``network(state, nodes, centre, side)`` gives the nodes, the segments, the description
+  and the layer grid of its network, which ``interchange.save`` writes as four files.
+  ``check_field`` says whether a field lies on the finely meshed part of the retina,
+  ``eye_layers`` is the layer model that a field has without one of its own, and
+  ``PARAMS`` and ``parameters`` are those of ``bed_params``, given again.
 
 A seed is a whole number from 0 up, and a parameter name that ``PARAMS``,
-``GEOMETRY_PARAMS`` or ``LAYER_PARAMS`` does not have is an error.
+``GEOMETRY_PARAMS``, ``LAYER_PARAMS`` or ``bed_params.PARAMS`` does not have is an
+error.
 
 The growth state is a dict. Code outside the engine relies on these entries, and on
 ``avascular_zone_radius``, ``eye_anatomy`` and ``site_demand``, only:
@@ -107,13 +168,14 @@ The node table has one row per vessel node (index = node id): ``x``, ``y``, ``z`
 (lumen radius of that segment, mm), ``vtype`` (1 artery, 2 vein), ``layer``, ``link``,
 ``flow`` (mm^2 of tissue supplied through the segment) and ``site`` (tissue site, -1 for
 the nodes that the geometry inserts between sites and where a side branch leaves its
-trunk). Arteries come first. Within an eye the radius is a function of the flow and the
-vessel type alone, and no vessel widens downstream. The root of a system is a row at
-every step, with the radius that its flow gives: until a vessel leaves it, it is a node
-without a segment. The ``attrs`` of the table hold the landmarks and the traits of the
-eye under ``"anat"`` (``disc``, ``disc_radius``, ``fovea``, ``cup_radius`` and ``eye``
-as plain numbers and lists) and, under ``"stats"``, what the geometry reports about its
-own work, for each system under its name.
+trunk). Arteries come first; within a tree the rows stand in no order of the tree, and
+about one row in four stands before its parent. Within an eye the radius is a function
+of the flow and the vessel type alone, and no vessel widens downstream. The root of a
+system is a row at every step, with the radius that its flow gives: until a vessel
+leaves it, it is a node without a segment. The ``attrs`` of the table hold the landmarks
+and the traits of the eye under ``"anat"`` (``disc``, ``disc_radius``, ``fovea``,
+``cup_radius`` and ``eye`` as plain numbers and lists) and, under ``"stats"``, what the
+geometry reports about its own work, for each system under its name.
 """
 
 import functools

@@ -219,7 +219,9 @@ that retina. The package has no Vivarium dependency.
   writes from the rows what the scans share: four tables (scans, eyes, scenes and
   crossings), the folders in the layout of
   the evaluation harness with whole eyes on either side of its cut, a data dictionary
-  and a README that is computed from the run. Several commands with eyes of their own
+  and a README that is computed from the run, with a section on the truth in depth:
+  what a truth volume is and what it is not, in numbers of the run, and the lines of
+  code that read one. Several commands with eyes of their own
   may fill one directory, and a run that was stopped is taken up again: a scan or a
   scene without its row is made again. ``TABLES``,
   ``PICTURES``, ``labels.LABELS``, ``truth.VOLUMES`` and ``other_files`` are the one

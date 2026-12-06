@@ -77,13 +77,23 @@ before its first scan, the four files of its network as they are, its truth volu
 A-scans of the preset and on depth cells of 5 um, and from nothing else of the preset)
 and the depth cells of the instrument over the field (``truth.cells``), then the row of
 the scene with the numbers of its truth and its crossings; and for every scan what it
-could show (``truth.shown``). The truth is measured, written and let go before the
-cells are made, and both before the first scan, which is what keeps the largest pattern
-within the memory of a process. No option leaves these files out. A run of networks of
-before the exchange format writes none of them: such a network cannot be saved as one
-of the format and has no layer file of eleven surfaces. A volume has the axes (depth,
-row, column); of an eye that is written as a left eye it is flipped along its columns,
-as the pictures are, and the files of a network never are.
+could show (``truth.shown``). The truth is measured, written and let go before the cells
+are made, and both before the first scan, which is what keeps the largest pattern within
+the memory of a process. No option leaves these files out. A run of networks of before
+the exchange format writes none of them: such a network cannot be saved as one of the
+format and has no layer file of eleven surfaces. A volume has the axes (depth, row,
+column); of an eye that is written as a left eye it is flipped along its columns, as the
+pictures are, and the files of a network never are. The README of such a data set has a
+section on the truth in depth, every number of which is computed from ``run.json``, from
+the rows of the scenes and of the scans or from constants of the truth: the rule and the
+sample lines of every preset of the run, the voxel of each, the hard label and how much
+of the lumen it holds, what the truth is not (no picture of a device, no signal, not
+curved as a retina is, no grading), where the truth and the cells of the instrument
+part, the faults of depth of the eyes with a table of beds by layers, the crossings, and
+what a scan could show, which is a mask and not truth and lies beside the truth at rest
+where a scan moved. It ends with the lines of code that read a truth volume, find the
+voxel of a node, make the lumen label of a slab from the cells and compute the digest of
+a truth file.
 
 **Seeds.** Every random number of the command comes from
 ``numpy.random.SeedSequence([seed, DATASET_STREAMS[name], eye, ...])``: the seed of a
@@ -582,6 +592,14 @@ _COUNTS_OF_SCENE = (
 
 _UNITS, _DEPTH_UM = truth.UNITS, raster.DZ_UM
 _FINE_PIXELS = FINE_PER_A_SCAN * FINE_PER_A_SCAN
+# How near the lines of a README give the lumen label of a slab from the cover of an eye
+# that is written as a left eye: they take the mean of the fine pixels of a row in the
+# other order than the label was made in, and a sum of 32-bit numbers depends on its
+# order in its last digits. For the sixteen shares of an A-scan, none above 1, that is
+# less than a millionth of a share in whatever order they are added.
+_LEFT_LABEL_WITHIN = "a millionth"
+# The voxel for which the lines of a README give the place of its centre.
+_A_VOXEL = (12, 3, 5)
 _BED_NUMBERS = f"{_BEDS[0]} to {_BEDS[-1]}"
 _ORIGIN = (
     "`origin_mm` of the truth file of the scene: the place of the centre of voxel "
@@ -4679,7 +4697,9 @@ def _of_the_volumes(closed: _Closed) -> list[str]:
             "the edge of the smallest x, and for an eye that is written as a left eye "
             "(`mirrored`) every array is flipped along its columns, as its pictures "
             f"are. Index k along depth is the depth cell `first_cell` + k, {_DEPTH_UM:g} "
-            f"um deep. In a shape `cells` and `a_scans` are the columns of `{_SCENES}` "
+            f"um deep. Fine pixel (R, C) of `cover` belongs to the A-scan (R // "
+            f"{FINE_PER_A_SCAN}, C // {FINE_PER_A_SCAN}): an A-scan has {_FINE_PIXELS} "
+            f"fine pixels. In a shape `cells` and `a_scans` are the columns of `{_SCENES}` "
             "under these names, and `volumes` is the number of volumes that the device "
             "of the preset scans. `<slab>` stands for the name of a slab of the "
             "preset, `<prefix>` for the name of a scene and `<id>` for that of a scan. "
@@ -5356,25 +5376,530 @@ def _of_the_labels(closed: _Closed) -> list[str]:
     return lines
 
 
+def _scenes_by_preset(closed: _Closed) -> dict[str, list[dict[str, Any]]]:
+    """The rows of the scenes of a data set by the name of their preset, in the order
+    of the presets of its run; a preset without a scene is left out."""
+    by_preset = {
+        name: [scene for scene in closed.scenes if scene["preset"] == name]
+        for name in closed.settings["presets"]
+    }
+    return {name: scenes for name, scenes in by_preset.items() if scenes}
+
+
+def _grouped(of_presets: Mapping[str, Any]) -> dict[Any, list[str]]:
+    """The names of presets by something that they share, each group in the order of
+    its presets and the groups in the order of their first preset."""
+    groups: dict[Any, list[str]] = {}
+    for name, shared in of_presets.items():
+        groups.setdefault(shared, []).append(name)
+    return groups
+
+
+def _voxel_mm3(scene: Mapping[str, Any]) -> float:
+    """The volume of a voxel of a scene, mm^3: the product of the three steps of its
+    row, as the lines of a README take it from a truth file."""
+    steps = (scene["step_depth_mm"], scene["step_y_mm"], scene["step_x_mm"])
+    return abs(math.prod(float(step) for step in steps))
+
+
+def _summed(scenes: Sequence[Mapping[str, Any]], column: str) -> int:
+    """A count that the rows of the scenes or of the scans hold in a column, over all
+    of them."""
+    return sum(int(scene[column]) for scene in scenes)
+
+
+def _in_mm3(scenes: Sequence[Mapping[str, Any]], column: str) -> float:
+    """What a column of the scenes holds in voxels or in units of lumen as a volume
+    over all scenes, mm^3 times the unit of the column: each scene with the volume of
+    its own voxels, which differs between presets."""
+    return sum(int(scene[column]) * _voxel_mm3(scene) for scene in scenes)
+
+
+def _of_the_rule(closed: _Closed) -> str:
+    """What a README says of the rule that draws a tube: the sample lines of every
+    preset of the run, the step along depth, how near the lumen of a bed is to the
+    volume of its tubes, and how a thin lumen along the beam is counted on every pitch
+    of the run. Its numbers are those of the rows, of constants and of
+    ``tubes.lines_inside``."""
+    scenes = _scenes_by_preset(closed)
+    patterns = {
+        name: (float(of_preset[0]["pitch_um"]), int(of_preset[0]["lines"]))
+        for name, of_preset in scenes.items()
+    }
+    by_lines = _grouped({name: count for name, (_, count) in patterns.items()})
+    lines = "; ".join(
+        f"{count} x {count}"
+        + ("" if number else " lines an A-scan")
+        + f" for {_joined(names)}"
+        for number, (count, names) in enumerate(by_lines.items())
+    )
+    per_um = {count: _UNITS / (count * count * _DEPTH_UM) for count in by_lines}
+    if len(per_um) == 1:
+        step = f"1/{next(iter(per_um.values())):g} um"
+    else:
+        step = " and of ".join(
+            f"1/{steps:g} um with {count} x {count} lines" for count, steps in per_um.items()
+        )
+    thin = truth.THIN_LUMEN_UM
+    area = math.pi * (thin / 2.0) * (thin / 2.0)
+    counted = []
+    for pitch_um, count in _grouped(patterns):
+        least, most = tubes.lines_inside(thin, pitch_um)
+        square = (pitch_um / count) * (pitch_um / count)
+        counted.append((pitch_um, least * square / area, most * square / area))
+    if len(counted) == 1:
+        shares = f"{counted[0][1]:.2f} to {counted[0][2]:.2f} of its volume by"
+    else:
+        shares = (
+            _joined(
+                [
+                    f"{least:.2f} to {most:.2f} "
+                    + ("" if number else "of its volume ")
+                    + f"on A-scans {pitch_um:g} um apart"
+                    for number, (pitch_um, least, most) in enumerate(counted)
+                ],
+                "",
+            )
+            + ", by"
+        )
+    return (
+        "A piece of vessel is every point within its lumen radius of the straight line "
+        "between its two nodes; the lumen is the union of the pieces. `lumen` over "
+        f"{_UNITS} is the part of a voxel's sample lines along the beam that lies in "
+        f"lumen ({lines}): exact along depth to one step of {step}, sampled across. By "
+        "the tests of the package the lumen of a bed is the volume of the union of its "
+        f"tubes within {100.0 * truth.VOLUME_TOLERANCE:g} %. One vessel is not counted "
+        f"so closely: a lumen of {thin:g} um that runs along the beam is counted by "
+        f"whole sample lines, as {shares} where it stands between them. `centreline` "
+        "marks every vessel wherever it stands."
+    )
+
+
+def _of_the_grid(closed: _Closed) -> str:
+    """What a README says of the grid of a volume: its axes, the voxel of every preset
+    of the run, what gives the place of a voxel, and how many scenes have the standard
+    depth axis."""
+    scenes = _scenes_by_preset(closed)
+    by_pitch = _grouped(
+        {name: float(of_preset[0]["pitch_um"]) for name, of_preset in scenes.items()}
+    )
+    voxels = "; ".join(
+        f"{pitch_um:g} x {pitch_um:g} x {_DEPTH_UM:g} um for {_joined(names)}"
+        for pitch_um, names in by_pitch.items()
+    )
+    standard = sum(
+        int(scene["first_cell"]) == truth.FIRST_CELL and int(scene["cells"]) == truth.CELLS
+        for scene in closed.scenes
+    )
+    of_all = len(closed.scenes)
+    axis = (
+        f"{standard:,} of {_counted(of_all, 'scene')} "
+        + ("has" if standard == 1 else "have")
+        + f" the standard depth axis of {truth.CELLS} cells from "
+        f"{-truth.FIRST_CELL * _DEPTH_UM:g} um above the inner limiting membrane."
+    )
+    if standard < of_all:
+        axis += (
+            f" The others have more cells, in blocks of {truth.BLOCK_CELLS} above or "
+            "below it: `first_cell` and `cells` of a file and of the row of its scene "
+            "say its axis."
+        )
+    return (
+        "A volume has the axes (depth, row, column). A voxel is one A-scan wide and "
+        f"{_DEPTH_UM:g} um deep: {voxels}. `origin_mm` and `step_mm` of a file give the "
+        "place of every voxel in the frame of the network, also for an eye that is "
+        "written as a left eye, whose volumes are flipped as its pictures are; the "
+        "files of a network are never flipped. For a place on a face between two "
+        f"voxels the lines below may give either of the two. {axis}"
+    )
+
+
+def _of_the_hard_label(closed: _Closed) -> str:
+    """What a README says of the hard label: its rule, how much of the lumen volume it
+    holds, how much volume its voxels have, and how many voxels on a centre line are
+    less than half lumen. A volume is summed with the voxel of every scene."""
+    scenes = closed.scenes
+    lumen = _in_mm3(scenes, "lumen_units") / _UNITS
+    said = (
+        "`vessel` is the hard label of this data set: 1 where a voxel is at least half "
+        "lumen or the centre line of a vessel passes through it."
+    )
+    if lumen > 0.0:
+        held = _in_mm3(scenes, "lumen_units_in_vessel") / _UNITS
+        said += (
+            f" Here it holds {100.0 * held / lumen:.1f} % of the lumen volume, and its "
+            f"voxels together have {_in_mm3(scenes, 'voxels_vessel') / lumen:.2f} times "
+            "the lumen volume: a count of `vessel` voxels is not a volume."
+        )
+    else:
+        said += " Here no voxel holds lumen. A count of `vessel` voxels is not a volume."
+    on_a_line = _summed(scenes, "voxels_centreline")
+    if on_a_line:
+        below = _summed(scenes, "centreline_voxels_below_half")
+        said += (
+            f" {100.0 * below / on_a_line:.1f} % of the voxels on a centre line are "
+            "less than half lumen."
+        )
+    return said + " Any other threshold on `lumen` is a rule of your own."
+
+
+def _of_the_widest(closed: _Closed) -> str:
+    """What a README says of a voxel that several vessels claim, and of what a sum over
+    the voxels of a bed is not."""
+    two_kinds = _summed(closed.scenes, "voxels_two_kinds")
+    both = _summed(closed.scenes, "voxels_artery_and_vein")
+    return (
+        "Where several vessels have lumen in a voxel the widest has its `piece`, "
+        "`kind`, `bed` and `calibre_um`, and `kinds` and `beds` name them all: "
+        f"{_counted(two_kinds, 'voxel')} {'holds' if two_kinds == 1 else 'hold'} two "
+        f"kinds, {both:,} of them an artery and a vein. A sum of `lumen` over the "
+        "voxels of one bed is therefore not the volume of that bed. The volume and the "
+        "length of every bed and kind, each drawn by itself, are columns of "
+        f"`{_SCENES}`. Bed {interchange.SUPERFICIAL} is not the superficial capillaries "
+        f"alone: every drawn artery and vein has bed {interchange.SUPERFICIAL}, "
+        "wherever it lies."
+    )
+
+
+_NOT_A_PICTURE = (
+    "The truth volume is geometry. It is no picture of a device and no volume that a "
+    "device could deliver: it has no signal, no noise, no tail under a vessel, no blur "
+    "of a beam and no motion, and no scan was read to make it. This data set holds no "
+    "angiography volume; its pictures are en face projections of slabs."
+)
+_FLAT_AT_ITS_TOP = (
+    "It is flat at its top: depth is counted from the inner limiting membrane of the "
+    "model at each A-scan. A real retina is curved, and a real volume is not flattened "
+    "so."
+)
+_LUMEN_AND_NOTHING_ELSE = (
+    "It is lumen and nothing else: no vessel wall, no tissue, no capillary that the "
+    "network does not have and nothing of the nerve head. It is the truth of a "
+    "simulated eye, not a grading: no person labelled a voxel, and nobody has held it "
+    "against a real volume."
+)
+_SHOWN_IS_A_MASK = (
+    "`shown` is a mask to lay on the truth, not a label and not a part of the lumen: "
+    "the beam is wider than a capillary, so it is also 1 beside a vessel. It is "
+    "computed from the instrument's cells. It does not say that a vessel stands out "
+    "from the noise or from a tail, and a dark line or a shadow that only dims a "
+    "vessel does not change it. `bed` is a label of the network and not a slab of a "
+    f"device; `slab_first_<slab>` and `slab_end_<slab>` of `{_CELLS}/` say which depth "
+    "cells a picture reads."
+)
+_SPLIT_BY_EYE = (
+    "Split by eye. Two scenes of one eye show the same vessels, whatever their field "
+    "or preset."
+)
+
+
+def _of_the_cells(closed: _Closed) -> str:
+    """What a README says of the other rule by which the pictures are drawn: where the
+    truth and the cells of the instrument part, in voxels of the run, and what of the
+    cells is the lumen label of a slab."""
+    scenes = closed.scenes
+    truth_only = _summed(scenes, "voxels_truth_only")
+    cells_only = _summed(scenes, "voxels_cells_only")
+    one_pixel = sum(int(scene["pixels"]) == int(scene["a_scans"]) for scene in scenes)
+    return (
+        "The pictures of the same scene are drawn by another rule. The instrument "
+        f"draws every piece as a level tube (`{_CELLS}/`), so a steep vessel is "
+        "shorter in depth in what the pictures are made of than in the truth. Here "
+        f"{_counted(truth_only, 'voxel')} {'holds' if truth_only == 1 else 'hold'} "
+        f"lumen and no cover, and {cells_only:,} cover and no lumen. For a scan that "
+        "did not move, of a scene whose pictures have one pixel an A-scan "
+        f"({one_pixel:,} of {_counted(len(scenes), 'scene')} here), the largest "
+        f"`cover` over the cells of a slab, over {raster.COVER_FULL} and averaged over "
+        f"the {_FINE_PIXELS} fine pixels of each A-scan, is the label `lumen_<slab>` "
+        "(the line `label` below; in an eye that is written as a left eye the line "
+        f"gives the label within {_LEFT_LABEL_WITHIN}, because it takes the mean of "
+        "the fine pixels of a row in the other order). A projection of `lumen` is not."
+    )
+
+
+def _of_the_faults(closed: _Closed) -> list[str]:
+    """What a README says of the faults of depth of the eyes: the lumen that lies in
+    an artery and in a vein at once, and a table of where the lumen of every bed,
+    drawn by itself, lies among the layers, in per cent of the bed. A volume is
+    summed with the voxel of every scene."""
+    scenes = closed.scenes
+    both = _in_mm3(scenes, "lumen_units_artery_and_vein") / _UNITS
+    of_either = sum(
+        float(scene["lumen_mm3_artery"]) + float(scene["lumen_mm3_vein"]) for scene in scenes
+    )
+    share = ""
+    if of_either > both:
+        share = (
+            f" ({100.0 * both / (of_either - both):.2f} % of the lumen of arteries and "
+            "veins)"
+        )
+    layers = truth.VOLUMES[_TRUTHS]["layer"]["codes"]
+    by_bed = [[0.0] * len(layers) for _ in _BEDS]
+    for scene in scenes:
+        for bed, in_layers in enumerate(json.loads(scene["lumen_units_by_bed_and_layer"])):
+            for layer, units in enumerate(in_layers):
+                by_bed[bed][layer] += units * _voxel_mm3(scene)
+    table = [
+        "| Bed | " + " | ".join(f"Layer {layer}" for layer, _ in layers) + " |",
+        "|---|" + "---|" * len(layers),
+    ]
+    for (bed, name), in_layers in zip(truth.VOLUMES[_TRUTHS]["bed"]["codes"], by_bed):
+        of_bed = sum(in_layers)
+        cells = [f"{100.0 * part / of_bed:.1f}" if of_bed else "-" for part in in_layers]
+        table.append(f"| {bed} {name} | " + " | ".join(cells) + " |")
+    return [
+        *_wrapped(
+            "The eyes have faults of depth, and the truth shows them as they are; none "
+            f"is mended. Here {_summed(scenes, 'lumen_units_artery_and_vein'):,} units "
+            "of lumen lie in an artery and in a vein at once"
+            + share
+            + ", and the lumen of each bed lies among the layers as follows, in per "
+            "cent of the bed:"
+        ),
+        "",
+        *table,
+        "",
+        *_wrapped(
+            "A layer is numbered as `layer` of a truth file numbers it: "
+            + "; ".join(f"{layer} {meaning}" for layer, meaning in layers)
+            + f". The row of bed {interchange.SUPERFICIAL} holds every drawn artery "
+            "and vein with the superficial capillaries. Vessels through each other "
+            "away from a crossing of an artery and a vein are not counted."
+        ),
+    ]
+
+
+def _of_the_crossings(closed: _Closed) -> str:
+    """What a README says of the table of the crossings, in counts of its rows."""
+    listed = _summed(closed.scenes, "crossings")
+    if not listed:
+        return (
+            f"`{_CROSSINGS}` lists the places where a drawn artery crosses a drawn vein "
+            "in a field, with which of the two is on top in the volume "
+            "(`artery_above`) and the order that the eye planned (`artery_on_top`); no "
+            "crossing of a capillary is listed. The networks of this data set list no "
+            "such place in a field."
+        )
+    above = _summed(closed.scenes, "crossings_artery_above")
+    other = _summed(closed.scenes, "crossings_order_not_as_planned")
+    overlap = _summed(closed.scenes, "crossings_lumens_overlap")
+    without = _summed(closed.scenes, "crossings_without_pieces")
+    return (
+        f"`{_CROSSINGS}` lists the {_counted(listed, 'place')} where a drawn artery "
+        "crosses a drawn vein in a field; no crossing of a capillary is listed. "
+        "`artery_above` says which of the two is on top in the volume: the artery in "
+        f"{above:,}. `artery_on_top` is the order that the eye planned; the two differ "
+        f"in {_counted(other, 'crossing')}, the lumens lie through each other in "
+        f"{overlap:,}, and for {without:,} no two pieces were found."
+    )
+
+
+def _of_what_was_shown(closed: _Closed) -> str:
+    """What a README says of what a scan could show: what the mask is, how many scans
+    did not move and what holds for them, for how many presets a pixel lies over a
+    voxel, and how many A-scans of the scans that moved read another place."""
+    rows = closed.rows
+    still = sum(int(row["a_scans_displaced"]) == 0 for row in rows)
+    exports = {
+        name: int(of_device["fields"]["export_pixels"]) == int(of_device["fields"]["a_scans"])
+        for name, of_device in closed.settings["presets"].items()
+    }
+    one_pixel, presets = sum(exports.values()), len(exports)
+    in_mm = (
+        "a pixel and a voxel meet in millimetres, by the lines for a pixel and for a voxel"
+    )
+    if one_pixel == presets:
+        over = (
+            "and pixel (i, j) of a picture lies over it, because the pictures of "
+            "every preset of this run have one pixel an A-scan."
+        )
+    elif one_pixel:
+        over = (
+            f"and for the {one_pixel:,} of {presets:,} presets of this run whose "
+            "pictures have one pixel an A-scan, pixel (i, j) of a picture lies over "
+            f"it; for the others {in_mm}."
+        )
+    else:
+        over = (
+            "and no pixel (i, j) of a picture lies over it: the pictures of every "
+            f"preset of this run have another number of pixels than A-scans, and {in_mm}."
+        )
+    of_a_still_scan = f"voxel (k, i, j) of `shown` is voxel (k, i, j) of the truth, {over}"
+    if still:
+        counted = (
+            f"{still:,} of {_counted(len(rows), 'scan')} did not move: for "
+            + ("it" if still == 1 else "them")
+            + f" {of_a_still_scan}"
+        )
+    else:
+        counted = (
+            f"Every one of the {_counted(len(rows), 'scan')} moved; for a scan that "
+            f"does not, {of_a_still_scan}"
+        )
+    not_in_a_file = (
+        "the truth as such a scan read it is in no file, and `truth.volume` of the "
+        "package draws it from the shifts."
+    )
+    if still < len(rows):
+        beside = _summed(rows, "a_scans_beside_field")
+        moved = (
+            f"In the scans that moved {_summed(rows, 'a_scans_displaced'):,} A-scans "
+            f"read another place (`shift_px`), {beside:,} of them beside the field, "
+            f"which no file holds; {not_in_a_file}"
+        )
+    else:
+        moved = (
+            "No scan of this data set moved. Of a scan that moves, `shift_px` says "
+            f"where every A-scan read; {not_in_a_file}"
+        )
+    return (
+        f"`{_SHOWN}/<id>.npz` says for every voxel whether the scan could have shown "
+        "flow there: whether an A-scan read a signal above 0 in that depth cell before "
+        "any noise, in a volume that left some of it. It is 0 in a B-scan that a blink "
+        f"took, unless a second volume read the place. {counted} {moved}"
+    )
+
+
+def _lines_on_the_truth(closed: _Closed) -> list[str]:
+    """The lines of code of a README that read the truth in depth: a truth file with
+    its share, its hard label and its lumen volume, the place of a voxel and the voxel
+    of every node, the strand of a voxel, the lumen label of a slab from the cells of
+    a scene whose pictures have one pixel an A-scan, what a scan that did not move
+    could not have shown, and the digest of a truth file. The slab is the first slab
+    of the preset of the scene that the lines pick."""
+    picked = next(
+        (scene for scene in closed.scenes if int(scene["pixels"]) == int(scene["a_scans"])),
+        closed.scenes[0],
+    )
+    slab = closed.settings["presets"][picked["preset"]]["slabs"][0]
+    kinds = ", ".join(f"{kind} {name}" for kind, name in interchange.KIND_NAMES.items())
+    fine, full = FINE_PER_A_SCAN, raster.COVER_FULL
+    k, i, j = _A_VOXEL
+    code = [
+        "import hashlib",
+        "",
+        "import numpy as np",
+        "import pandas as pd",
+        "",
+        f'scenes = pd.read_parquet("{_SCENES}")',
+        'scene = scenes.iloc[0]["scene"]',
+        f'truth = np.load(f"{_TRUTHS}/{{scene}}.npz")',
+        f'share = truth["lumen"] / {_UNITS}.0',
+        'vessel = truth["vessel"] > 0',
+        f"# 0 none, or a centre line without lumen; {kinds}",
+        'classes = np.where(vessel, truth["kind"], 0)',
+        f'lumen_mm3 = truth["lumen"].sum(dtype=np.int64) / {_UNITS}.0'
+        ' * abs(np.prod(truth["step_mm"]))',
+        "",
+        'origin, step = truth["origin_mm"], truth["step_mm"]'
+        "  # depth, y, x: the order of the axes",
+        f"k, i, j = {k}, {i}, {j}",
+        "depth_mm, y_mm, x_mm = origin + np.array([k, i, j]) * step",
+        f'nodes = pd.read_parquet(f"{_NETWORKS}/{{scene}}_nodes.parquet")',
+        'places = nodes[["depth", "y", "x"]].to_numpy()',
+        "voxels = np.floor((places - origin) / step + 0.5).astype(int)"
+        "  # one (k, i, j) per node",
+        "# a network holds field and margin: keep the nodes that lie in the volume",
+        'in_volume = ((voxels >= 0) & (voxels < truth["lumen"].shape)).all(axis=1)',
+        "voxels = voxels[in_volume]",
+        "",
+        f'segments = pd.read_parquet(f"{_NETWORKS}/{{scene}}_segments.parquet")',
+        'piece = truth["piece"]',
+        'strand = np.where(piece >= 0, segments["strand"].to_numpy()[piece], -1)',
+        "",
+        'one_pixel_an_a_scan = scenes[scenes["pixels"] == scenes["a_scans"]]',
+        'scene = one_pixel_an_a_scan.iloc[0]["scene"]',
+        f'truth = np.load(f"{_TRUTHS}/{{scene}}.npz")',
+        'vessel = truth["vessel"] > 0',
+        f'cells = np.load(f"{_CELLS}/{{scene}}.npz")',
+        'cover = cells["cover"]',
+        f'slab = "{slab}"',
+        "depth = np.arange(cover.shape[0])[:, None, None]",
+        'in_slab = (depth >= cells[f"slab_first_{slab}"]) & (depth < cells[f"slab_end_{slab}"])',
+        f"in_slab = np.repeat(np.repeat(in_slab, {fine}, axis=1), {fine}, axis=2)",
+        "fine = np.where(in_slab, cover, 0).max(axis=0)",
+        f"a = fine.shape[0] // {fine}",
+        f"label = (fine.astype(np.float32) / np.float32({full}))"
+        f".reshape(a, {fine}, a, {fine}).mean(axis=(1, 3))",
+        f"cover_a_scans = cover.reshape(cover.shape[0], a, {fine}, a, {fine})"
+        ".sum(axis=(2, 4), dtype=np.uint16)",
+        "",
+        f'scans = pd.read_parquet("{_SCANS}")',
+        'still = scans[(scans["scene"] == scene) & (scans["a_scans_displaced"] == 0)]',
+        "scan = still.iloc[0]  # a scan that did not move",
+        f'shown = np.load(f"{_SHOWN}/{{scan[\'id\']}}.npz")["shown"] > 0',
+        "not_shown = vessel & ~shown  # vessel that this scan could not have shown",
+        "",
+        "digest = hashlib.sha256()",
+        "for name in sorted(truth.files):",
+        "    array = np.ascontiguousarray(truth[name])",
+        '    digest.update(f"{name} {array.dtype.str} {array.shape}\\n".encode())',
+        "    digest.update(array.tobytes())",
+        'same = digest.hexdigest() == scenes[scenes["scene"] == scene].iloc[0]["truth_sha256"]',
+    ]
+    return [f"    {line}" if line else "" for line in code]
+
+
 def _of_the_truth(closed: _Closed) -> list[str]:
-    """The section of a README on the truth in depth: what a data set holds of it, in
-    numbers of the run, or that it holds none."""
+    """The section of a README on the truth in depth: what a data set holds of it and
+    what that is not, in numbers of the run, with the lines of code that read it; or
+    that it holds none."""
     if not closed.settings["truth"]["written"]:
         said = (
             "This data set was made from networks of before the exchange format. It "
             "holds no network, no truth volume and no crossings."
         )
-    else:
-        said = (
-            "For every scene this data set holds the network of its vessels "
-            f"(`{_NETWORKS}/`) and a truth volume (`{_TRUTHS}/`): for every voxel of the "
-            "field how much of it is lumen, and the kind, the bed, the calibre and the "
-            "piece of the widest vessel in it. The volume is drawn from the network as "
-            "tubes in space, by one rule, and from nothing else. There "
-            + ("is" if len(closed.scenes) == 1 else "are")
-            + f" {_counted(len(closed.scenes), 'scene')}."
-        )
-    return ["## The truth in depth", "", *_wrapped(said), ""]
+        return ["## The truth in depth", "", *_wrapped(said), ""]
+    what_it_is = (
+        "For every scene this data set holds the network of its vessels "
+        f"(`{_NETWORKS}/`) and a truth volume (`{_TRUTHS}/`): for every voxel of the "
+        "field how much of it is lumen, and the kind, the bed, the calibre and the "
+        "piece of the widest vessel in it. The volume is drawn from the network as "
+        "tubes in space, by one rule, and from nothing else. There "
+        + ("is" if len(closed.scenes) == 1 else "are")
+        + f" {_counted(len(closed.scenes), 'scene')}."
+    )
+    lines = ["## The truth in depth", ""]
+    for said in (
+        what_it_is,
+        _of_the_rule(closed),
+        _of_the_grid(closed),
+        _of_the_hard_label(closed),
+        _of_the_widest(closed),
+        _NOT_A_PICTURE,
+        _FLAT_AT_ITS_TOP,
+        _LUMEN_AND_NOTHING_ELSE,
+        _of_the_cells(closed),
+    ):
+        lines += [*_wrapped(said), ""]
+    lines += [*_of_the_faults(closed), ""]
+    for said in (
+        _of_the_crossings(closed),
+        _of_what_was_shown(closed),
+        _SHOWN_IS_A_MASK,
+        _SPLIT_BY_EYE,
+        "Reading it, from the directory of the data set, with numpy, pandas and pyarrow:",
+    ):
+        lines += [*_wrapped(said), ""]
+    lines += [
+        *_lines_on_the_truth(closed),
+        "",
+        *_wrapped(
+            "`voxels` has the voxel of every node that lies in the volume and of no "
+            "other: a network holds field and margin, and an index outside a volume "
+            "would read the other side of an array without an error. `label` is right "
+            "for a scene whose pictures have one pixel an A-scan and `not_shown` for a "
+            "scan that did not move: the lines pick such a scene and such a scan, and "
+            "stop with an `IndexError` where the data set has none. `same` is true "
+            "where the truth file is the one that the row of its scene describes; the "
+            "digest is of the arrays and not of the packed file, so it does not depend "
+            "on what packed the file. A network that takes (channel, depth, height, "
+            "width) gets `share[None]`; a converter to another file format needs the "
+            "order of the axes and `abs(step)` as the three spacings."
+        ),
+        "",
+    ]
+    return lines
 
 
 def _of_the_slabs(closed: _Closed) -> list[str]:

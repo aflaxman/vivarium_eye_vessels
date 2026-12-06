@@ -292,15 +292,15 @@ vessels:
 
    # vessels of 6.5, 20 and 64 um through a field of 3 mm, 62 um deep in a flat retina
    nodes, segments, meta, places = octa_measures.parallel_vessels([6.5, 20.0, 64.0], 3.0, angle_deg=10.0)
-   scene = build_scene(nodes, segments, meta, flat(FLAT_DEPTHS_UM), PRESETS["angiovue_3mm"])
+   scene = build_scene(nodes, segments, meta, flat(FLAT_DEPTHS_UM), PRESETS["plex_3mm"])
    scan = Acquisition(background=0.0, tails=0.0, motion=0.0)   # speckle and nothing else
    shot = acquire(scene, seed=1, acquisition=scan)
-   shot.images["superficial"]   # the picture as the device exports it: 304 x 304 grey levels
+   shot.images["superficial"]   # the picture as the device exports it: 300 x 300 grey levels
    shot.linear["superficial"]   # before the display, in units of V, the plateau of wide vessels:
-                                # along their axes the three vessels read 0.40, 0.80 and 1.00
+                                # along their axes the three vessels read 0.33, 0.73 and 1.00
 
    shot = acquire(scene, seed=1)        # the nominal scan: noise, tails and the motion of the device
-   made = labels(scene, shot)           # 50 arrays on the grid of the pictures
+   made = labels(scene, shot)           # 59 arrays on the grid of the pictures
    made["lumen_superficial"]            # the share of every pixel that lies over lumen
    made["visible_superficial"]          # the most that this scan can show of the slab
    made["displacement_um"]              # how far every A-scan read from its place

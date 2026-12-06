@@ -4448,8 +4448,12 @@ defaults of the package, or with the values that the params of the run give for 
 that the network of a scene is made about the centre that holds its fixation offset. The 21
 known misses are those of the instrument, found on networks that stood in for those of a
 capillary model, and the README says that none was measured on a network of the capillary model
-of the package. What the model of the vessels itself is known to miss it does not print: it
-names [section 10](#10-known-differences-from-real-eyes) of this document, which lists the known
+of the package. The first of them, that the slabs of a 3 mm field hold more vessel than real
+ones where every vessel is rendered as if its blood were fast, it gives as a finding on such
+networks where it says that the networks of the data set carry no solved flow, and says that
+it was not measured on them. What the model of the vessels itself is known to miss it does not
+print: it names
+[section 10](#10-known-differences-from-real-eyes) of this document, which lists the known
 differences of the arterioles and venules and of the capillary beds from real eyes, and
 [validation.md](validation.md), section 3.9, which has what was measured on the beds. Of the
 numbers of the eyes and of their networks it says where the documents have what they rest on,

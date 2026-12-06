@@ -995,7 +995,9 @@ def other_files(
 # What the pictures are known not to show as real ones do. Each sentence stands for a
 # finding of the experiments with which the instrument was designed, on networks that
 # stood in for those of a capillary model: none was measured on a network of the
-# capillary model of the package, and none again for a data set.
+# capillary model of the package, and none again for a data set. The README of a data
+# set of grown eyes names the first by its place, where it says of the flow that no
+# vessel is dimmed for slow blood.
 KNOWN_MISSES: tuple[str, ...] = (
     "The brightness of capillaries against wide vessels and the fullness of a slab are "
     "not met together: with every vessel rendered as if its blood were fast, the slabs "
@@ -4745,7 +4747,11 @@ def _of_the_flow(closed: _Closed) -> list[str]:
     """The section of a README on whether the networks carry a solved flow, with what
     the rows count of the pieces that are rendered otherwise than that says: in
     networks with a solved flow the pieces without a speed and those at rest, and in
-    networks without one the pieces that have a speed all the same."""
+    networks without one the pieces that have a speed all the same. That slabs are
+    fuller than real ones where no vessel is dimmed for slow blood is a finding on
+    networks that stood in for those of a capillary model, the first of the known
+    misses: of the networks of eyes that the command grew the section says where the
+    finding is from, and that it was not measured on them."""
     of_scenes, (pieces, without, at_rest) = _over_the_scenes(
         closed, "segments_in_field", "segments_without_speed", "segments_with_speed_0"
     )
@@ -4764,8 +4770,18 @@ def _of_the_flow(closed: _Closed) -> list[str]:
         text = (
             "The networks of this data set carry no solved flow (`flow_solved` is false "
             "in every row): every vessel is rendered as if its blood were fast, with "
-            "its full signal. The slabs are then fuller than real ones."
+            "its full signal. "
         )
+        if closed.settings["networks"]["given"]:
+            text += "The slabs are then fuller than real ones."
+        else:
+            text += (
+                "On networks that stood in for those of a capillary model the slabs of a "
+                "3 mm field then held more vessel than real ones do (the first of the "
+                f"{_counted(len(KNOWN_MISSES), 'point')} above); on the networks of this "
+                "data set, which the capillary model of the package made, that was not "
+                "measured."
+            )
     else:
         with_speed = pieces - without
         text = (

@@ -2484,11 +2484,12 @@ def test_a_run_without_networks_grows_its_eye_and_makes_its_network(tmp_path: Pa
 
     What such a data set says of itself is held as it is written: that the number of its
     eye is its seed, with which parameters eye and network were made, by which rule the
-    network draws the vessels of the eye, how many of its pieces are longer than a label
-    takes a piece to be, and the units of what the table of the eyes holds. Its README
-    names sections of the documents of the package for what the model of the vessels is
-    known to miss and for what its numbers rest on: each is held against the document,
-    by its heading and by what the README says that it holds."""
+    network draws the vessels of the eye, where the finding is from that slabs without
+    a solved flow are fuller than real ones, how many of its pieces are longer than a
+    label takes a piece to be, and the units of what the table of the eyes holds. Its
+    README names sections of the documents of the package for what the model of the
+    vessels is known to miss and for what its numbers rest on: each is held against the
+    document, by its heading and by what the README says that it holds."""
     out = tmp_path / "out"
     asked = [str(out), *ASKED_OF_A_GROWN_EYE, "--keep-networks"]
     asked += ["--params", str(a_params_file(tmp_path, GROWN))]
@@ -2573,8 +2574,25 @@ def test_a_run_without_networks_grows_its_eye_and_makes_its_network(tmp_path: Pa
         "the vessel geometry, with which its eye was made, under `provenance`." in readme
     )
     assert set(meta["parameters"]) == {"layers", "fields"}
-    assert "The networks of this data set carry no solved flow" in readme
-    assert "every vessel is rendered as if its blood were fast" in readme
+    # no vessel is dimmed for slow blood. That slabs are then fuller than real ones is
+    # the first of the known misses, a finding on networks that stood in for those of a
+    # capillary model: of the networks of this data set the README does not say it as
+    # a fact, but where it is from and that it was not measured on them
+    assert sentences(section(text, "The flow")) == (
+        "The networks of this data set carry no solved flow (`flow_solved` is false in "
+        "every row): every vessel is rendered as if its blood were fast, with its full "
+        "signal. On networks that stood in for those of a capillary model the slabs of a "
+        "3 mm field then held more vessel than real ones do (the first of the 21 points "
+        "above); on the networks of this data set, which the capillary model of the "
+        "package made, that was not measured."
+    )
+    assert "fuller than real ones" not in readme
+    # (the first of the 21 points, which stand above the section on the flow)
+    first = dataset.KNOWN_MISSES[0]
+    assert "the slabs of a 3 mm field hold more vessel than real ones do" in first
+    assert len(dataset.KNOWN_MISSES) == 21
+    assert f"1. {first} 2. " in sentences(section(text, "What the pictures are not"))
+    assert text.index("## What the pictures are not") < text.index("## The flow")
     said = read_json(out / "dataset.json")
     assert said["networks"]["given"] is False and said["networks"]["flow"] is False
     assert said["networks"]["drawn"] == [meta["drawn"]]

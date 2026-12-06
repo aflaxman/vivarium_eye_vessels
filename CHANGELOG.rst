@@ -79,9 +79,13 @@
      fixation offset. It points to the documents of the package for
      what the model of the vessels is known to miss and for what its
      numbers rest on, and says of the numbers of the capillary beds
-     what ``docs/model.md`` says of them and of test parts. Every
-     README says of its 21 known misses that none was measured on a
-     network of the capillary model of the package, counts the pieces
+     what ``docs/model.md`` says of them and of test parts. Where it
+     says that no vessel is dimmed for slow blood, it gives the first
+     of the known misses, slabs that hold more vessel than real ones,
+     as a finding on networks that stood in for those of a capillary
+     model, which was not measured on the networks of the data set.
+     Every README says of its 21 known misses that none was measured on
+     a network of the capillary model of the package, counts the pieces
      of its scenes that are longer than 15 um, says of networks with a
      solved flow how many pieces have no speed and how many are at
      rest, says where the report of the capillary beds measured them,

@@ -111,38 +111,36 @@ only if its settings have the same digest. A scan is finished when its row exist
 the row is written last: a run that was stopped is taken up again by the same command,
 which skips the scans that have their row. A scene is finished when its row exists: a
 scene without one is drawn again and its files are written again, with the same bytes.
-A row holds no time, so two runs of one
-data set give the same rows and tables to the byte. The closing step
-(:func:`finish_dataset`) reads ``run.json`` and the rows, renders nothing, and writes
-what the scans share; it may be run again at any time, by the version of the package
-that made the scans. Other code that records the same version is refused as well,
-where its ``run.json`` holds other entries of a preset than this code records. The
-step refuses a data set in which an eye lacks scans: a run was stopped, or is still at
-work.
+A row holds no time, so two runs of one data set give the same rows and tables to the
+byte. The closing step (:func:`finish_dataset`) reads ``run.json`` and the rows,
+renders nothing, and writes what the scans share; it may be run again at any time, by
+the version of the package that made the scans. Other code that records the same
+version is refused as well, where its ``run.json`` holds other entries of a preset
+than this code records. The step refuses a data set in which an eye lacks scans: a run
+was stopped, or is still at work.
 
 **The data dictionary.** ``TABLES`` (the columns of the four tables), ``PICTURES``
 (every kind of picture file), ``labels.LABELS``, ``truth.VOLUMES`` (every array of a
 volume file) and :func:`other_files` are the one source of ``DATA_DICTIONARY.md``,
-``labels.json`` and ``volumes.json``. :func:`check_dictionary` refuses
-a data set in which a table has a column, a label file or a volume file an array, a
-type or a shape, or a directory a file
-that the dictionary does not describe, or the reverse, and the closing step then
-leaves the data set without a README. Held against the dictionary are the files in
-the folders of a data set that end as its files do, and the files that the scans
-share; anything else under the directory is something else's, and the closing step
-names it in a note. Files of a scan or of a scene without a row are refused: a run
-that was stopped leaves them, and the command that began the data set writes them
-again. The dictionary of a run of networks of before the exchange format describes
-neither the files of the truth nor the tables of the scenes and of the crossings.
+``labels.json`` and ``volumes.json``. :func:`check_dictionary` refuses a data set in
+which a table has a column, a label file or a volume file an array, a type or a shape,
+or a directory a file that the dictionary does not describe, or the reverse, and the
+closing step then leaves the data set without a README. Held against the dictionary
+are the files in the folders of a data set that end as its files do, and the files
+that the scans share; anything else under the directory is something else's, and the
+closing step names it in a note. Files of a scan or of a scene without a row are
+refused: a run that was stopped leaves them, and the command that began the data set
+writes them again. The dictionary of a run of networks of before the exchange format
+describes neither the files of the truth nor the tables of the scenes and of the
+crossings.
 
 **The notice of a preset.** Some presets carry a notice of their own
 (``presets.NONCOMMERCIAL``, ``presets.NOTICE``). A data set says what it was made
 with: where such a preset rendered a scan, the README holds the notice, names those
 presets and counts the scans of each, and names the folders of the volumes of their
 scenes and scans (``truth/``, ``cells/``, ``shown/``) with the scenes of each;
-``dataset.json`` holds their names
-(``noncommercial_presets``), the scenes of each (``noncommercial_scenes``) and the
-notice (``notice``), and ``meta.json`` of every
+``dataset.json`` holds their names (``noncommercial_presets``), the scenes of each
+(``noncommercial_scenes``) and the notice (``notice``), and ``meta.json`` of every
 harness folder of such a preset holds the notice as well (``notice``). In a data set
 of the other presets the lists are empty, the notice is None, there and in the folders
 of the harness, and the README has no such section. The help of the command marks the

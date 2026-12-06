@@ -3507,9 +3507,10 @@ finished, a scene whose truth in depth cannot be drawn (a field at the edge of i
 lumens that need a depth axis of more than 128 cells, a truth that is not of one mind, a network
 that the exchange format refuses), labels that are refused, a data set that is not what its
 documents say, and a scene, its truth or a scan that runs out of memory, which is said in one
-sentence with the preset and its pattern. A scene whose truth is refused is named with its eye,
-its field, its preset and its network, and the files of its network are written by then and
-nothing else of it.
+sentence with the preset and its pattern. A scene whose truth cannot be drawn is named with its
+eye, its field, its preset and its network. Where the exchange format refuses the network,
+nothing of the scene is written; where the truth is refused, the four files of its network are
+written by then and nothing else of it.
 
 **The bound of a pattern.** The six presets have up to 500 A-scans a side. The params of a run
 can give a preset any pattern, and a scene, a scan and its labels take memory with the square of
@@ -3801,7 +3802,10 @@ truth and 2.6 to 3.0 MB of cells a field.
 
 A picture of the instrument is an en face projection, and its labels are maps (13.7). The truth
 in depth is a volume: for every A-scan of a field and every 5 um of depth, how much of that
-voxel is lumen, and of which vessel. It is of a scene and not of a scan.
+voxel is lumen, and of which vessel. It is of a scene and not of a scan. It is an exact label as
+13.7 means the word, geometry of the network that is never detected in a picture; but it is the
+network at rest and as true tubes, where the exact labels of a shot have the lumen as the
+instrument draws it and where the scan read it.
 `truth.volume(nodes, segments, meta, layer_grid, centre_mm, field_mm, a_scans)` draws it from
 the tables of a network as tubes in space, by one rule, and from nothing else: of a preset it
 takes the field and the number of A-scans, and two presets of one pattern that differ in their

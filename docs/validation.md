@@ -2635,11 +2635,12 @@ The second line takes about three minutes and prints the channels of B3, the num
 first check for each network, the trunks of a wide field, and what a scene and a scan cost
 ([model.md](model.md), section 13.11); the third takes half a minute and prints the static noise
 against its law, the tails, and B6 and B7; the fourth prints what the labels of a scan cost, in
-half a minute. The fifth runs the tests of the truth in depth, in one to two minutes (11 to 35 s
-for the tubes and 42 to 62 s for the truth, by the load of a shared machine). The sixth prints
-what the truth of a scene of 3 mm costs and the seventh the peak of a scene at the largest
-pattern of a data set with its truth, its scans and their labels, which takes three to five
-minutes; both need a system that keeps the peak of a process.
+half a minute. The fifth runs the tests of the truth in depth, in three quarters of a minute to
+two minutes (11 to 35 s for the tubes and 35 to 62 s for the truth, by the load of a shared
+machine, from 1.5 to 7 on its four cores). The sixth prints what the truth of a scene of 3 mm
+costs and the seventh the peak of a scene at the largest pattern of a data set with its truth,
+its scans and their labels, which takes three to five minutes; both need a system that keeps the
+peak of a process.
 
 **The cached networks.** Eighteen tests read test networks from `octa_gate/` in the cache
 directory (`~/.cache/vivarium_eye_vessels`, or `$VEV_DATA_DIR`): six networks, each as

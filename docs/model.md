@@ -4026,7 +4026,8 @@ packed it.
   difference of 0, for a scan that did not move and, once each volume reads through its shifts
   and the volumes are averaged, for one that moved (every slab of `plex_3mm` and of
   `angiovue_6mm_hd` on a stand-in network, in one numerical environment);
-- the six numbers of the grid in a file, in the row of its scene and in the rows of its scans.
+- the six numbers of the grid are the same in a file and in the row of its scene, and the
+  centre, the field and the pixels of a scene are those of the rows of its scans.
 
 Within a stated tolerance: the units of all pieces, and of every kind and every bed drawn alone,
 times the volume of a voxel over 20,480, are the volume of the union of the tubes within 1 %

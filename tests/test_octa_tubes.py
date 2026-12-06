@@ -1805,3 +1805,69 @@ def test_what_tubes_cannot_be_is_refused_by_name() -> None:
     assert made["lumen"].shape == (CELLS, 8, 8) and made["pieces_without_a_line"].shape == (
         1,
     )
+
+
+def test_text_is_no_number_also_where_it_spells_one() -> None:
+    """Text is no number for the rule, also where it spells one: a pitch, a diameter,
+    a top and a depth step that are given as text or as bytes are refused by their
+    names, and so are ends and radii that hold text, each of which a conversion would
+    take as the number that it spells. Truth values and objects are no numbers of an
+    array either. What is given as numbers of any kind is drawn as before."""
+    pieces = planted(LEVEL, SLOPE, UPRIGHT)
+    as_given = digest(drawn(pieces))
+    spelt = ("10", "10.0", " 10 ", "1e1", b"10", bytearray(b"10"))
+    spelt += (np.str_("10"), np.bytes_(b"10"), np.array("10"), np.array(b"10"))
+    for text in spelt:
+        # each of them spells ten, which is a pitch
+        assert float(text) == 10.0
+        for refused in (
+            lambda: tubes.lines_per_a_scan(text),
+            lambda: tubes.lines_inside(6.0, text),
+            lambda: tubes.check_tubes(pieces, tubes.Plane(8, 8, text, 4)),
+            lambda: drawn(pieces, tubes.Plane(8, 8, text, 4)),
+        ):
+            with pytest.raises(ValueError, match="pitch_um must be a number, not "):
+                refused()
+        with pytest.raises(ValueError, match="diameter_um must be a number, not "):
+            tubes.lines_inside(text, 10.0)
+        with pytest.raises(ValueError, match="top_um must be a number, not "):
+            drawn(pieces, top_um=text)
+        with pytest.raises(ValueError, match="step_um must be a number, not "):
+            drawn(pieces, step_um=text)
+    # the numbers that they spell are taken, of whatever kind of number they are
+    assert tubes.lines_per_a_scan(10) == tubes.lines_per_a_scan(np.float32(10.0)) == 4
+    assert tubes.lines_inside(6, np.int64(10)) == tubes.lines_inside(6.0, 10.0) == (4, 6)
+    assert digest(drawn(pieces, top_um=0, step_um=np.float64(5.0))) == as_given
+
+    def refused_of(name: str, wrong: Any) -> None:
+        saying = f"{name} must hold numbers: text, also text that spells numbers"
+        for asked in (
+            lambda: tubes.check_tubes(pieces._replace(**{name: wrong}), PLANE),
+            lambda: drawn(pieces._replace(**{name: wrong})),
+        ):
+            with pytest.raises(ValueError, match=saying):
+                asked()
+
+    # ends and radii that hold text: as an array of text or of bytes, as a list, and
+    # as objects among which one is text
+    radius, ends = pieces.radius_um, pieces.ends_um
+    assert np.array_equal(np.asarray(radius.astype(str), dtype=np.float64), radius)
+    refused_of("radius_um", radius.astype(str))
+    refused_of("radius_um", radius.astype(bytes))
+    refused_of("radius_um", [str(value) for value in radius.tolist()])
+    refused_of("radius_um", np.array([3.0, "4.0", 3.0], dtype=object))
+    refused_of("ends_um", ends.astype(str))
+    refused_of(
+        "ends_um", [[[str(value) for value in end] for end in piece] for piece in ends]
+    )
+    # truth values and objects are no numbers of an array either
+    refused_of("radius_um", np.array([True, True, True]))
+    refused_of("radius_um", radius.astype(object))
+    refused_of("ends_um", ends.astype(object))
+    refused_of("ends_um", ends > 30.0)
+    # numbers of any kind are, as a list as well: they are drawn as 64-bit numbers
+    assert digest(drawn(pieces._replace(radius_um=radius.tolist()))) == as_given
+    assert digest(drawn(pieces._replace(radius_um=radius.astype(np.int64)))) == as_given
+    assert digest(drawn(pieces._replace(ends_um=ends.tolist()))) == as_given
+    in_32_bits = pieces._replace(ends_um=ends.astype(np.float32))
+    assert digest(drawn(in_32_bits)) == as_given

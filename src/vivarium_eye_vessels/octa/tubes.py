@@ -92,6 +92,11 @@ pixels, an A-scan reads the sample lines and the fine pixels that lie sx fine pi
 towards greater x and sy towards smaller y of its own: the voxels are then what one
 volume of a scan that moved read. Shifts of 0 are no shifts.
 
+**What is no number.** Text is no number, also where it spells one: a pitch, a diameter,
+a top or a depth step that is given as text is refused by its name, and so are ends or
+radii that hold text, truth values or objects, each of which a conversion would take as
+numbers. A truth value is no pitch and no whole number either.
+
 **The arithmetic.** Up to the rounding the module adds, subtracts, multiplies, divides
 and takes square roots of 64-bit numbers, one operation at a time and in the order
 written above, and compares; a square is a product, and no floating-point numbers are
@@ -272,9 +277,20 @@ def _whole(value: Any, name: str, least: int | None = None) -> int:
     return number
 
 
+def _is_text(value: Any) -> bool:
+    """Whether a value is text or bytes, as Python has them or as one value of numpy.
+    Text is no number, also where it spells one: a conversion would take it as one."""
+    if isinstance(value, np.ndarray):
+        return value.dtype.kind in "SU"
+    return isinstance(value, (str, bytes, bytearray))
+
+
 def _positive(value: Any, name: str) -> float:
-    """``value`` as a float, if it is a finite number above 0."""
+    """``value`` as a float, if it is a finite number above 0. Text is none, also
+    where it spells one, and neither is a truth value."""
     try:
+        if _is_text(value):
+            raise TypeError
         number = float(value)
     except (TypeError, ValueError):
         raise ValueError(f"{name} must be a number, not {value!r}") from None
@@ -284,11 +300,19 @@ def _positive(value: Any, name: str) -> float:
 
 
 def _numbers(values: Any, name: str, shape: tuple[int, ...]) -> np.ndarray:
-    """``values`` as 64-bit numbers of the given shape."""
+    """``values`` as 64-bit numbers of the given shape, if they are numbers: whole
+    numbers or numbers with a fraction. Text is none, also where it spells numbers, and
+    neither are truth values or objects, which a conversion would take as numbers."""
     try:
-        array = np.asarray(values, dtype=np.float64)
+        given = np.asarray(values)
+        if given.dtype.kind not in "fiu":
+            raise TypeError
+        array = np.asarray(given, dtype=np.float64)
     except (TypeError, ValueError):
-        raise ValueError(f"{name} must hold numbers") from None
+        raise ValueError(
+            f"{name} must hold numbers: text, also text that spells numbers, truth "
+            "values and objects are none"
+        ) from None
     if array.shape != shape:
         raise ValueError(f"{name} must have the shape {shape}, not {array.shape}")
     return array
@@ -381,8 +405,11 @@ def _checked(
 
 
 def _steps(value: Any, name: str, steps_per_um: int) -> int:
-    """A depth in um as whole steps, if it is a whole number of them."""
+    """A depth in um as whole steps, if it is a whole number of them. Text is no
+    number, also where it spells one."""
     try:
+        if _is_text(value):
+            raise TypeError
         steps = float(value) * steps_per_um
     except (TypeError, ValueError):
         raise ValueError(f"{name} must be a number, not {value!r}") from None
@@ -431,7 +458,8 @@ def _moved(shifts: Any, plane: Plane) -> np.ndarray | None:
 def lines_per_a_scan(pitch_um: float) -> int:
     """The sample lines along one side of an A-scan for A-scans ``pitch_um`` apart: the
     smallest multiple of 4 for which the lines are at most 2.5 um apart, 4 up to a
-    pitch of 10 um and 8 up to 20 um. ``ValueError`` for a wider pitch."""
+    pitch of 10 um and 8 up to 20 um. ``ValueError`` for a wider pitch, and for what
+    is no number above 0: text is none, also where it spells one."""
     pitch = _positive(pitch_um, "pitch_um")
     for lines in _STEPS_PER_UM:
         if pitch / lines <= _LINES_APART_UM:
@@ -467,7 +495,8 @@ def lines_inside(diameter_um: float, pitch_um: float) -> tuple[int, int]:
     0 apart, and a lumen that is more than ``MOST_LINES_ACROSS`` = 320 of its sample
     lines wide (``diameter_um`` over the distance of the lines is above that number):
     as many as a lumen of 400 um is on lines 1.25 um apart, below which eight lines to
-    an A-scan do not go.
+    an A-scan do not go. A diameter or a pitch that is given as text is refused by its
+    name, also where the text spells a number.
     """
     pitch = _positive(pitch_um, "pitch_um")
     apart = pitch / lines_per_a_scan(pitch)
@@ -879,7 +908,9 @@ def check_tubes(tubes: Tubes, plane: Plane) -> None:
     lies beyond 10^9 um, a radius below 0, a kind or a bed that the exchange format
     does not have; and of the plane a pitch above 20 um, rows, columns or a pitch that
     are not above 0, rows, columns or lines that are no whole numbers, and lines that
-    are not those of :func:`lines_per_a_scan` for its pitch."""
+    are not those of :func:`lines_per_a_scan` for its pitch. Text is no number, also
+    where it spells one: ends or radii that hold text, truth values or objects are
+    refused by name, and so is a pitch that is given as text."""
     _checked(tubes, plane)
 
 
@@ -926,7 +957,8 @@ def shares(
         above and below the cells, and a piece with a radius of 0 among them.
 
     What cannot be drawn is refused with a ``ValueError`` that names it
-    (:func:`check_tubes`), before anything is drawn.
+    (:func:`check_tubes`), before anything is drawn; a top or a depth step that is
+    given as text is among it, also where the text spells a number.
     """
     plane = _check_plane(plane)
     ends, radius, kind, bed, row = _checked(tubes, plane)

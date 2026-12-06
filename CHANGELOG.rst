@@ -46,7 +46,10 @@
      of those places and no bounds. It refuses by name, before an array
      is made, a lumen of more than 400 um, the widest that the
      instrument reads, and one that is more than 320 of its sample
-     lines wide (``MOST_LINES_ACROSS``)
+     lines wide (``MOST_LINES_ACROSS``). Text is no number for the
+     rule, also where it spells one: a pitch, a diameter, a top or a
+     depth step that is given as text is refused by its name, and so
+     are ends or radii that hold text, truth values or objects
    - **The truth of a scene** (``octa/truth.py``). ``volume(nodes,
      segments, meta, layer_grid, centre_mm, field_mm, a_scans)`` gives
      the arrays of a truth file from the tables of a network and reads
@@ -171,15 +174,15 @@
      faults of depth of a network are shown and counted, not mended.
      ``docs/model.md``, sections 13.7, 13.11 and 13.12, has the limits
      with their sizes and every cost
-   - **Tests.** 28 tests of the rule on planted tubes
+   - **Tests.** 29 tests of the rule on planted tubes
      (``tests/test_octa_tubes.py``), 35 of the truth of a scene
      (``tests/test_octa_truth.py``), 47 more of the data set
      (``tests/test_octa_dataset.py``, 209 now) and one of packaging: the
      truth in depth adds no requirement, no console script and no data
      file. Stored digests hold the arrays of one planted set of tubes
      and of the truth of a stand-in network, on three Python versions
-     with two versions of numpy on one machine. The suite has 4555 tests
-     with them, 1911 of them of the instrument and its measures; eight
+     with two versions of numpy on one machine. The suite has 4556 tests
+     with them, 1912 of them of the instrument and its measures; eight
      tests run a scene, its truth in depth, its scans or its labels in a
      process of their own, and the largest of those processes, a scene
      at the bound of a data set with its truth on the most depth cells,

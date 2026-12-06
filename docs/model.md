@@ -1436,10 +1436,10 @@ the seconds and the memory of fields of several sizes, each in a process of its 
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
 minutes, `vnv_capillary_report` with eight eyes and the far fields of two of them 75 minutes.
-The test suite (4,555 tests) took 60 minutes with the data of every test cached and 51 minutes
+The test suite (4,556 tests) took 60 minutes with the data of every test cached and 51 minutes
 with an empty data directory, in which 143 tests are skipped, on four cores that other jobs
 shared (a load of 1 to 2 in the first run and of 1 to 3 in the second, the tests among it), run
-as the three processes that the README names; the 1,911 tests of the OCTA instrument and its
+as the three processes that the README names; the 1,912 tests of the OCTA instrument and its
 measures take 23 of the 60 minutes. Where the machine is less busy it is faster: the tests of
 the Vivarium components took 269 s in one run at a load of 4 to 7 and 149 s in an earlier one.
 What a scene, a scan, its labels and the truth in depth of a scene cost in the OCTA instrument
@@ -5409,12 +5409,15 @@ volume file where `measures`, `crossings` and `flipped` take one (what is no map
 array, an array of another type or of other axes than `VOLUMES` gives it, a `shift_px` of
 another shape than the A-scans of `shown`), a centre or a side of a field that is given as text
 (text is no number, nor a truth value) and a column of places or of radii that holds text, a
-listed crossing whose place is no finite number, and the scene of a network of before the
-exchange format, which has six surfaces and gets no truth. A network holds the pieces whose
-middle lies in its field and margin, so a piece just outside can reach in by half its length
-and its radius, and the tables do not have it: the field of a truth has to lie inside the field
-and margin of its network with the widest lumen radius and half the longest piece of the tables
-to spare on every side, and with the largest shift for a truth that is drawn through shifts.
+pitch, a diameter, a top or a depth step that the tubes are given as text and ends or radii of
+tubes that hold text, truth values or objects (text is no number for either module, also where
+it spells one), a listed crossing whose place is no finite number, and the scene of a network of
+before the exchange format, which has six surfaces and gets no truth. A network holds the pieces
+whose middle lies in its field and margin, so a piece just outside can reach in by half its
+length and its radius, and the tables do not have it: the field of a truth has to lie inside the
+field and margin of its network with the widest lumen radius and half the longest piece of the
+tables to spare on every side, and with the largest shift for a truth that is drawn through
+shifts.
 
 **What waits.** For networks of eyes of the model: every size and every second of a truth of an
 eye, the reach of the depth axis at 6 mm and about the disc, and the 2 um within which the

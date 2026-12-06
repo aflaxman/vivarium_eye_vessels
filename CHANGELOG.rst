@@ -168,19 +168,19 @@
      for beams before each of the others (``Scene.forget_beams``, a new
      method): before it did, the labels of a scan out of focus were made
      beside what the scene kept for the beam of the preset, 348 MB at
-     that pattern, and the same reached 1,956 to 1,981 MB (fifteen
-     runs), and 1,916 to 1,935 MB on the standard axis of 64 cells. The
-     order changes no byte of a file, which a test holds. The closing
-     step reads every truth file for its digest: 0.34 s a scene of 3 mm
-     on about 300 A-scans and 1.2 s for one of 6 mm on 500. A tube along
-     the beam is counted by whole sample lines (a lumen of 6 um as 0.88
-     to 1.33 of its volume on lines 2.5 um apart), while the lumen of a
-     bed is the volume of the union of its tubes within 1 %; a sum of
-     ``lumen`` over the voxels of a bed is not the volume of that bed,
-     because the wider vessel has a voxel; and the faults of depth of a
-     network are shown and counted, not mended. ``docs/model.md``,
-     sections 13.7, 13.11 and 13.12, has the limits with their sizes and
-     every cost
+     that pattern, and the same reached 1,956 to 1,981 MB (ten runs, and
+     1,960 to 1,967 MB in three more), and 1,916 to 1,935 MB on the
+     standard axis of 64 cells. The order changes no byte of a file,
+     which a test holds. The closing step reads every truth file for its
+     digest: 0.34 s a scene of 3 mm on about 300 A-scans and 1.2 s for
+     one of 6 mm on 500. A tube along the beam is counted by whole
+     sample lines (a lumen of 6 um as 0.88 to 1.33 of its volume on
+     lines 2.5 um apart), while the lumen of a bed is the volume of the
+     union of its tubes within 1 %; a sum of ``lumen`` over the voxels
+     of a bed is not the volume of that bed, because the wider vessel
+     has a voxel; and the faults of depth of a network are shown and
+     counted, not mended. ``docs/model.md``, sections 13.7, 13.11 and
+     13.12, has the limits with their sizes and every cost
    - **Tests.** 29 tests of the rule on planted tubes
      (``tests/test_octa_tubes.py``), 35 of the truth of a scene
      (``tests/test_octa_truth.py``), 48 more of the data set

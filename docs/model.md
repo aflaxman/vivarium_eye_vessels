@@ -4776,13 +4776,14 @@ on any pattern whose A-scans lie at most 20 um apart.
 preset and for one other width (13.4): at the largest pattern, on a device of two volumes, 348
 MB a beam. A scan that is out of focus lays a beam of its own, and its labels were made beside
 what the scene kept for the beam of the preset, which was the largest step of a run: 1,956 to
-1,981 MB in fifteen runs of the test of the bound, and 1,916 to 1,935 MB in six on the standard
-axis of 64 cells. A run knows the scans that it is to take. It takes those whose beam is that of
-the preset first, by their numbers, and before each of the others the scene lets go of what it
-keeps for beams (`Scene.forget_beams`), so that a scan out of focus begins with nothing kept for
-another beam. A scan does not depend on what was taken before it, and the order changes no file:
-a test holds a run of eight drawn scans, two of them out of focus, against a run that takes them
-by their numbers and lets go of nothing, file by file.
+1,981 MB in ten runs of the test of the bound and 1,960 to 1,967 MB in three more (13.11), and
+1,916 to 1,935 MB in six on the standard axis of 64 cells. A run knows the scans that it is to
+take. It takes those whose beam is that of the preset first, by their numbers, and before each
+of the others the scene lets go of what it keeps for beams (`Scene.forget_beams`), so that a
+scan out of focus begins with nothing kept for another beam. A scan does not depend on what was
+taken before it, and the order changes no file: a test holds a run of eight drawn scans, two of
+them out of focus, against a run that takes them by their numbers and lets go of nothing, file
+by file.
 
 **The layout is format version 1.** File names, columns, units, pixel values, the names and
 definitions of the labels and the names, types, axes, units and codes of the arrays of the

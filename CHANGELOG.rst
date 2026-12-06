@@ -1,5 +1,141 @@
 **Unreleased**
 
+ - The truth in depth of every scene of an OCTA data set: for every
+   voxel of a field how much of it is lumen, and of which vessel, drawn
+   from the network as tubes in space. It is geometry: no picture in
+   depth is built, and every truth volume so far is of a network that
+   stood in for an eye
+
+   - **What it is, and what is not there.** An OCTA data set (the entry
+     below) now holds, for every scene (an eye, a field and a preset),
+     the four files of its network and one truth volume, on the A-scans
+     of the scene and on depth cells of 5 um: the lumen of every voxel,
+     a hard label, and the piece, kind, bed and calibre of the widest
+     vessel in it, with the crossings of arteries and veins as a table.
+     Beside it, and never called truth, it holds what the depth cells
+     of the instrument hold over the field and, for every scan, what
+     that scan could show. Not there: a volume of signal, which the
+     instrument does not make; and eyes: the package makes no network
+     of an eye, so every number that the documents give for the truth
+     is of planted tubes, of stand-in networks of the tests or of
+     prototype networks, and says which. The pictures and the labels of
+     the instrument are the bytes they were, and no output of the model
+     has changed
+   - **The rule** (``octa/tubes.py``). A piece of vessel is every point
+     within its lumen radius of the straight line between its two
+     nodes, and the lumen of a network is the union of its pieces: a
+     bend has no gap and no double count, a free end is round, and no
+     piece is cut at the border of a field. ``shares(tubes, plane,
+     top_um, step_um, count, use, shifts, band)`` draws that union on
+     sample lines along the beam, at most 2.5 um apart (4 x 4 an A-scan
+     up to a pitch of 10 um, 8 x 8 up to 20 um): the chord of a piece
+     on a line is a closed form, its ends are rounded to whole steps of
+     1/256 or 1/64 um, and the lumen of a voxel is a whole number of
+     units, 20,480 to a voxel of 5 um. With it come the widest piece
+     with lumen in a voxel, the widest piece whose axis passes through
+     it (the centre line) and every kind and bed that is there. Nothing
+     depends on the order of the pieces or on the bands of rows in
+     which they are drawn. The module computes with five operations of
+     64-bit numbers, imports numpy alone and knows no scene, no file
+     and no table; ``check_tubes`` refuses by name, with the row, what
+     cannot be drawn, and ``lines_inside`` says how many sample lines a
+     lumen along the beam can have inside it
+   - **The truth of a scene** (``octa/truth.py``). ``volume(nodes,
+     segments, meta, layer_grid, centre_mm, field_mm, a_scans)`` gives
+     the arrays of a truth file from the tables of a network and reads
+     no preset: ``lumen``, the hard label ``vessel`` (at least half
+     lumen, or on a centre line), ``piece``, ``kind``, ``bed``,
+     ``calibre_um``, ``centreline``, ``kinds``, ``beds`` and ``layer``
+     (among the eleven surfaces of the layer file), on a depth axis of
+     64 cells from 20 um above the inner limiting membrane that grows
+     in blocks of 16 only where a lumen needs it, with the place of
+     every voxel in two arrays (``origin_mm``, ``step_mm``).
+     ``check`` holds that the arrays are of one mind, ``measures``
+     gives the numbers of the row of a scene, with every kind and every
+     bed drawn by itself, and ``crossings`` measures at every listed
+     crossing of a drawn artery and a drawn vein which of the two is on
+     top in the volume, where the description of a network gives the
+     order that the eye planned. ``cells`` gives what the depth cells
+     of the instrument hold, level tubes with the radius that a preset
+     draws, ``against_cells`` counts where the two rasters part,
+     ``shown`` says where a scan could have shown flow (it could not
+     where a blink took its B-scan or the reflectance took the flow to
+     nothing) and ``displaced`` counts the A-scans that read another
+     place. ``flipped`` gives the arrays of a file as an eye is written
+     as a left eye, ``digest`` their SHA-256, and ``VOLUMES`` is the
+     dictionary of the three volume files
+   - **In a data set** (``octa/dataset.py``, format version 1, of which
+     no data set has been passed on). A run of networks of the exchange
+     format writes for every scene, before its first scan,
+     ``networks/<prefix>...``, ``truth/<prefix>.npz``,
+     ``cells/<prefix>.npz`` and ``scenes/<prefix>.json``, and for every
+     scan ``shown/<id>.npz``; the closing step adds ``scenes.parquet``,
+     ``crossings.parquet`` and ``volumes.json``. ``scans.parquet`` gains
+     the columns ``scene``, ``a_scans_displaced``,
+     ``a_scans_beside_field`` and ``voxels_shown``, ``run.json`` says
+     whether a run writes the truth (``settings.truth.written``), and
+     ``dataset.json`` counts the scenes of every preset that carries a
+     notice (``noncommercial_scenes``). **The option
+     ``--keep-networks`` and the argument ``keep_networks`` are gone**:
+     the network of a scene is always written, and a run of
+     ``--legacy-networks`` writes none of the new files. A volume of an
+     eye that is written as a left eye is flipped along its columns, as
+     its pictures are; the files of a network never are. The same run
+     gives the same bytes in every file of the truth, and a scene that
+     was stopped is written again with them. ``TABLES`` (four tables
+     now), ``PICTURES``, ``labels.LABELS``, ``truth.VOLUMES`` and
+     ``other_files`` are the one source of the data dictionary, and
+     ``check_dictionary`` holds every volume file against it by the
+     names, types and shapes of its arrays. A data set that code of
+     before began is not taken up and not closed
+   - **The README of a data set** has a section "The truth in depth",
+     every number of which is computed from the run: the rule and the
+     sample lines of every preset, the voxel of each, how much of the
+     lumen the hard label holds, the voxels of two kinds, what a truth
+     volume is not (a picture or a volume of a device, a signal, curved
+     as a retina is, wall or tissue, a grading, held against a real
+     volume), where the truth and the cells of the instrument part, the
+     faults of depth of the networks with a table of beds by layers,
+     the crossings, and what a scan could show, which is a mask and no
+     label. It ends with the lines of code that read a truth volume,
+     find the voxel of a node, make the lumen label of a slab from the
+     cells and compute the digest of a truth file, which a test runs as
+     they are written, for a left and for a right eye
+   - **What is refused.** A preset whose A-scans lie more than 20 um
+     apart is a usage error before a run begins, unless the run is of
+     ``--legacy-networks``. A scene whose truth cannot be drawn ends a
+     run by its name and leaves what was written: a field at the edge
+     of its network (a truth needs the widest lumen radius and half the
+     longest piece of the tables to spare beyond its field), lumens
+     that need more than 128 depth cells, and a network that the
+     exchange format refuses
+   - **What it costs, and what is known of its limits.** On stand-in
+     networks, on four cores that other jobs shared: a scene of 3 mm on
+     300 A-scans with its truth, the numbers of its row and its cells
+     peaks at 530 to 537 MB, with 1.9 s of work for the truth and 4.1
+     to 4.5 s for the draws by kind and bed; at the largest pattern
+     that a data set takes (512 A-scans, 8 x 8 sample lines, 430,000
+     pieces) the truth takes 14 to 18 s and those draws 29 to 37 s, and
+     the scene with its truth, its files, two scans and their labels
+     reaches 1,916 to 1,935 MB, which a test holds under 2,048 MB. A
+     tube along the beam is counted by whole sample lines (a lumen of 6
+     um as 0.88 to 1.33 of its volume on lines 2.5 um apart), while the
+     lumen of a bed is the volume of the union of its tubes within 1 %;
+     a sum of ``lumen`` over the voxels of a bed is not the volume of
+     that bed, because the wider vessel has a voxel; and the faults of
+     depth of a network are shown and counted, not mended.
+     ``docs/model.md``, sections 13.7, 13.11 and 13.12, has the limits
+     with their sizes and every cost
+   - **Tests.** 27 tests of the rule on planted tubes
+     (``tests/test_octa_tubes.py``), 30 of the truth of a scene
+     (``tests/test_octa_truth.py``), 40 more of the data set
+     (``tests/test_octa_dataset.py``, 193 now) and one of packaging:
+     the truth in depth adds no requirement, no console script and no
+     data file. Stored digests hold the arrays of one planted set of
+     tubes and of the truth of a stand-in network, on three Python
+     versions with two versions of numpy on one machine. The totals of
+     the suite are in the entry below
+
  - A model of an OCT angiography (OCTA) instrument: device presets, the
    scene of a network, the chain of an acquisition, the labels of a
    shot, a command that writes scans with their labels as a data set,
@@ -319,21 +455,24 @@
      the picture before the removal of projections where there is one,
      one file with all labels and a row. The closing step (``--finish``,
      ``finish_dataset``) renders nothing and writes what the scans
-     share: two tables, the data dictionary, folders in the layout of an
+     share: the tables, the data dictionary, folders in the layout of an
      evaluation harness with whole eyes on either side of its cut,
      ``dataset.json`` and, last, a README that is computed from the run.
-     Several commands with eyes of their own may fill one directory, and
-     a run that was stopped is taken up again. The seed of a scan
-     depends on its eye, field, preset and number alone, so a scan does
-     not depend on what else a command names. The centre of a scene lies
-     off the centre of its field by a fixation offset, and half of the
-     eyes are written as left eyes. The layout is format version 1
+     With the pictures and the labels a data set holds the network and
+     the truth in depth of every scene, which the entry above describes
+     with its files, its tables and its part of the README. Several
+     commands with eyes of their own may fill one directory, and a run
+     that was stopped is taken up again. The seed of a scan depends on
+     its eye, field, preset and number alone, so a scan does not depend
+     on what else a command names. The centre of a scene lies off the
+     centre of its field by a fixation offset, and half of the eyes are
+     written as left eyes. The layout is format version 1
      (``dataset.FORMAT_VERSION``); ``TABLES``, ``PICTURES``,
-     ``labels.LABELS`` and ``other_files`` are the one source of its
-     data dictionary, and a data set that they do not describe is
-     refused and left without its README. The README says what the
-     pictures are not, in the sentences of ``KNOWN_MISSES`` and of
-     ``NOT_CLAIMED`` among others, which numbers behind the pictures
+     ``labels.LABELS``, ``truth.VOLUMES`` and ``other_files`` are the
+     one source of its data dictionary, and a data set that they do not
+     describe is refused and left without its README. The README says
+     what the pictures are not, in the sentences of ``KNOWN_MISSES`` and
+     of ``NOT_CLAIMED`` among others, which numbers behind the pictures
      have seen the test part of a label set, what each label rule rests
      on, which numbers of a preset and of the randomiser the params of
      the run replaced, the terms of every real set behind a number, and
@@ -349,11 +488,12 @@
      with: a preset with more than 512 A-scans a side or a picture of
      more than 1,024 pixels, which is what keeps the scene, the scans
      and the labels of a field of 6 mm within 2 GB (1.7 to 1.9 GB at the
-     bound, 2.1 GB with 640 A-scans); a preset or a drawn scan that the
-     chain would refuse, asked of ``acquire.check_scan`` for every scan
-     of the run; and networks that do not hold the scenes of the run, as
-     far as the names of their files and their descriptions say (none or
-     more than one for an eye and a field, the other kind than
+     bound before a scene had its truth in depth and 1.92 to 1.94 GB
+     with it, 2.1 GB with 640 A-scans); a preset or a drawn scan that
+     the chain would refuse, asked of ``acquire.check_scan`` for every
+     scan of the run; and networks that do not hold the scenes of the
+     run, as far as the names of their files and their descriptions say
+     (none or more than one for an eye and a field, the other kind than
      ``--legacy-networks`` says, a flow that is solved or not against
      ``--flow``). The directory is then as it was and takes the
      corrected command. A scene or a scan that runs out of memory all
@@ -425,28 +565,32 @@
      its module and that the command is declared and starts, and fails
      for a file of the package that is no Python module and lies outside
      the data directories that it checks
-   - **Tests.** 3161 tests (1366 before), about 34 minutes on four
-     cores that other jobs shared; 1790 of them are of the instrument
-     and its measures and take 20 of those minutes. They run
-     with numpy set to raise, as Vivarium sets it for a whole process.
+   - **Tests.** 3259 tests (1366 before the instrument), about 34
+     minutes on four cores that other jobs shared; 1887 of them are of
+     the instrument and its measures, those of the truth in depth of the
+     entry above among them, and take 22 of those minutes. They run with
+     numpy set to raise, as Vivarium sets it for a whole process.
      Eighteen read test networks from the cache directory and are
-     skipped without them, and seven run a scene, its scans or its
-     labels in a process of their own to hold time and memory, the
-     largest pattern that a data set takes among them. What several test
-     files share is in ``tests/octa_helpers.py`` and
+     skipped without them, and eight run a scene, its truth in depth,
+     its scans or its labels in a process of their own to hold time and
+     memory, the largest pattern that a data set takes among them. What
+     several test files share is in ``tests/octa_helpers.py`` and
      ``tests/octa_presets_noncommercial.py``, which are no test files,
      so that no test file imports another. In one process a run of all
-     tests reaches 2.0 GB where the real data are cached, in the
-     label tests of ``tests/test_vnv_anatomy.py``; as two processes the
-     tests of the instrument reach 1.4 GB and all others 1.8 GB. The
-     numbers of the bench stand a second time in the tests, as those of
-     the presets, of the randomiser and of the policies do, and tests
-     hold the 128 names that the eleven modules give to others, type
-     hints on every function of the instrument, that no call under
-     ``src/`` leaves the law of a look to a default, and that no test
-     file of the instrument loads another; these rules of the sources
-     are run once more with a copy of the package outside the checkout,
-     as an installed package lies. ``hemo.relative_viscosity`` gives its
+     tests reaches 2.0 GB where the real data are cached, in the label
+     tests of ``tests/test_vnv_anatomy.py``; as two processes the tests
+     of the instrument reached 1.4 GB and all others 1.8 GB, both
+     measured before the tests of the truth in depth were written and
+     not again; the largest process that a test starts by itself, a
+     scene at the bound of a data set, reaches 1.9 GB. The numbers of
+     the bench stand a second time in the tests, as those of the
+     presets, of the randomiser and of the policies do, and tests hold
+     the 156 names that the thirteen modules give to others, type hints
+     on every function of the instrument, that no call under ``src/``
+     leaves the law of a look to a default, and that no test file of the
+     instrument loads another; these rules of the sources are run once
+     more with a copy of the package outside the checkout, as an
+     installed package lies. ``hemo.relative_viscosity`` gives its
      number for a lumen of many millimetres also where numpy is set to
      raise: an ``exp`` of the law is too small for a number there, which
      it now takes for 0 as the law does, and no value changes

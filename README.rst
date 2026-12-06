@@ -266,8 +266,15 @@ against a real one. What is there, in ``vivarium_eye_vessels.octa`` and
   slab (``visible_<slab>``, which is more than a grader draws), a label by each of five rules
   that imitate the graders of public label sets (``POLICIES``: records of words and numbers,
   all start values), and maps of where the scan left its marks.
+- ``octa.truth``, with ``octa.tubes``: the truth in depth of a scene. For every voxel of a
+  field, one A-scan wide and 5 um deep, it says how much of the voxel is lumen and which vessel
+  is the widest in it, with its kind, its bed and its calibre, and where the centre lines run.
+  It is drawn from the network as tubes in space, by one rule and from nothing else, and it is
+  geometry: no picture of a device, no signal and no noise. Beside it, and never called truth,
+  are what the depth cells of the instrument hold and what one scan could show.
 - ``octa.dataset`` and the command ``octa_dataset``: scans with their labels as a data set,
-  from networks that the command is given.
+  with the network and the truth in depth of every scene, from networks that the command is
+  given.
 - ``vnv.octa_measures`` and ``vnv.octa_continuity``: the measurements of such a picture, by one
   code for the export of a device and for a rendering: 123 numbers a scan (118 of its
   superficial picture and 111 of a deeper slab) with the rule by which the two are to be
@@ -275,10 +282,11 @@ against a real one. What is there, in ``vivarium_eye_vessels.octa`` and
   and ten numbers on how open and how broken a capillary bed is, read at equal length of line.
 
 Not there: fitted presets, calibrated label rules, a report that holds rendered pictures
-against real ones, and a generator of the capillary beds of an eye. So ``octa_dataset`` needs
-the networks that it renders, no data set of eyes of the model can be made, and nothing here
-says how real a picture looks. A network can be made by hand; the bench makes one of straight
-vessels:
+against real ones, a picture in depth (the instrument makes no volume of signal), and a
+generator of the capillary beds of an eye. So ``octa_dataset`` needs the networks that it
+renders, no data set of eyes of the model can be made, every truth volume so far is of a
+network that stood in for an eye, and nothing here says how real a picture looks. A network
+can be made by hand; the bench makes one of straight vessels:
 
 .. code-block:: python
 
@@ -310,10 +318,15 @@ A data set is written from networks in the exchange format of the package
 
   (vivarium_eye_vessels) :~$ octa_dataset scans --eyes 0-9 --presets angiovue_3mm,plex_3mm --fields fovea --networks networks
 
-For every scan it holds the picture of every slab, one file with all labels and a row of a
-table, and with them a ``README.md`` that is computed from the run and says what the pictures
-are not, and a ``DATA_DICTIONARY.md``. Without ``--networks`` the command stops with the
-sentence that the package cannot grow the network of an eye yet.
+For every scan it holds the picture of every slab, one file with all labels, what the scan
+could show in depth (``shown/``) and a row of a table. For every scene (an eye, a field and a
+preset) it holds the four files of its network (``networks/``), a truth volume (``truth/``),
+the depth cells of the instrument (``cells/``) and a row, and the places where a drawn artery
+crosses a drawn vein are a table of their own, with which of the two is on top in the volume.
+With them come a ``README.md`` that is computed from the run and says what the pictures and
+the truth volumes are not, with the lines of code that read a volume, and a
+``DATA_DICTIONARY.md``. Without ``--networks`` the command stops with the sentence that the
+package cannot grow the network of an eye yet.
 
 `docs/model.md <docs/model.md>`__, section 13, describes the chain as far as it is built and
 what it assumes, and `docs/validation.md <docs/validation.md>`__, section 7, how it is tested.
@@ -492,8 +505,9 @@ OCTA instrument read test networks that are not part of the repository (``octa_g
 cache directory) and are skipped without them, and one more, which looks for copies of cached
 files in the repository, is skipped while the cache directory holds no data set; no test needs
 a real OCTA picture. In one process the tests take 2.0 GB of memory where the HRF data
-are cached, most of it in the tests that measure the real labels. As two processes they take
-1.4 and 1.8 GB::
+are cached, most of it in the tests that measure the real labels. As two processes they took
+1.4 and 1.8 GB before the tests of the truth in depth were written, which was not measured
+again; the largest process that a test starts by itself takes 1.9 GB::
 
   (vivarium_eye_vessels) :~$ pytest tests/test_octa_*.py tests/test_vnv_octa_*.py
   (vivarium_eye_vessels) :~$ pytest tests --ignore-glob='tests/test_octa_*' --ignore-glob='tests/test_vnv_octa_*'

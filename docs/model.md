@@ -1257,9 +1257,10 @@ the default one.
 
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
-minutes, and the test suite (3161 tests) about 34 minutes on those four cores, of which the
-1790 tests of the OCTA instrument and its measures take 20.
-What a scene, a scan and its labels cost in the OCTA instrument is in
+minutes, and the test suite (3259 tests) about 34 minutes on those four cores, of which the 1887
+tests of the OCTA instrument and its measures take 22 (one run as two processes at a load of 2.7
+to 4.5, before the last eleven of those tests were written, which take half a minute more). What
+a scene, a scan, its labels and the truth in depth of a scene cost in the OCTA instrument is in
 [section 13.11](#1311-what-a-scene-a-scan-and-its-labels-cost).
 
 ## 12. The base for depth and capillary beds
@@ -1887,15 +1888,22 @@ component and no model specification reads the instrument, and it changes nothin
 | `octa/compose.py` | the reflectance of a scan, static noise, the weight of a tail, and the rule by which a slab is composed (13.5) | built |
 | `octa/acquire.py` | one scan of a scene: the pictures of its slabs, and a record of what acted where (13.5) | the whole chain |
 | `octa/labels.py` | the labels of a shot, drawn from the network in the geometry that was acquired (13.7) | built; the five label rules are start values, none calibrated |
-| `octa/dataset.py` | scans with their labels as a data set, and the command `octa_dataset` (13.8) | built; it renders the networks that it is given |
+| `octa/tubes.py` | the rule of the truth in depth: a piece of vessel as a tube in space, drawn into voxels in whole units (13.12) | built |
+| `octa/truth.py` | the truth in depth of a scene: what the network has in every voxel of a field, the crossings of arteries and veins, and beside it what the depth cells of the instrument hold and what a scan could show (13.12) | built; every number that this document gives for it is of a stand-in or of a prototype network |
+| `octa/dataset.py` | scans with their labels as a data set, with the network and the truth in depth of every scene, and the command `octa_dataset` (13.8) | built; it renders the networks that it is given |
 | `vnv/octa_measures.py`, `vnv/octa_continuity.py` | the measures of such a picture, for real and rendered ones alike (validation.md, section 7) | built |
 
 The chain of an acquisition is whole: the beam and the overlap law, the looks that an A-scan
 sees, speckle, the projection of every slab, the tails that vessels leave in the slabs below
 them and their removal, the reflectance of a scan, static noise, what the movement of the eye
-leaves, the merging of two volumes, and the display and export of the device. **What is not
-there yet:**
+leaves, the merging of two volumes, and the display and export of the device. A data set holds,
+beside its pictures and their labels, the truth in depth of every scene: the files of its
+network and one volume that says for every voxel of the field how much of it is lumen, and of
+which vessel, drawn from the network as tubes in space (13.12). **What is not there yet:**
 
+- **a picture in depth.** The truth in depth is geometry. The instrument makes en face pictures
+  of slabs and no volume of signal: no file of a data set holds what a device would show at a
+  voxel (13.10, 13.12);
 - **a fit of the presets.** Every number of a preset is published, derived, assumed or a start
   value, as its entry in `EVIDENCE` says (13.3). The start values come from fits and experiments
   with earlier forms of the chain, and what they give in this chain has been measured only where
@@ -1907,7 +1915,8 @@ there yet:**
   that has seen a picture of the instrument;
 - **eyes.** A generator of the capillary beds of an eye would give the instrument networks of
   the model. Until there is one, `octa_dataset` renders the networks that it is given and
-  refuses a run without them, and no data set of eyes of the model can be made (13.8).
+  refuses a run without them, no data set of eyes of the model can be made (13.8), and every
+  truth volume that was drawn is of a network that stood in for an eye.
 
 So nothing in this section says how real a picture of the instrument looks.
 
@@ -1927,6 +1936,9 @@ The package keeps the three apart.
 - The **labels** of a shot (`labels.labels`) are drawn from the scene and from the record of the
   shot, never from its pictures: what the vessels of the network are, where the scan acquired
   them, and how much of them it can show.
+- The **truth in depth** of a scene (`truth.volume`) is drawn from the network alone, on the
+  A-scans of the preset and on depth cells of 5 um: what the network has in every voxel of the
+  field. It is of a scene, whatever its scans (13.12).
 
 The costly part of a picture is the same for every scan of an eye with a device, which is why
 the scene is apart: for a field of 3 mm with 94,305 pieces of vessel the scene is built in about
@@ -2930,7 +2942,8 @@ A picture of the instrument comes with its truth. `labels(scene, shot, slabs, fi
 gives, for one scan of a scene, a dictionary of arrays on the grid of the exported picture:
 where the lumens of the network lie, where their axes run, where the avascular zone is, how much
 of all that the scan can show, what the graders of a public label set would have marked, and
-where the scan left its marks.
+where the scan left its marks. What the network has in every voxel of a scene is the truth in
+depth (13.12): it is of a scene, not of a scan, and `labels` does not return it.
 
 **The principle.** A label is drawn from the truth of the simulation and never detected in the
 picture. The exact labels are geometry: the lumens and the axes of the network, with the
@@ -2966,6 +2979,10 @@ That is 50 arrays for a preset of three slabs with the five policies of the pack
 PLEX Elite preset, which has a fourth slab (45 and 54 with `policies=False`). `LABELS` is their
 data dictionary: 29 entries, keyed by name patterns with `<slab>`, `<n>` and `<policy>`, each
 with its type, its unit, its definition and whether it has a fine form.
+
+`lumen_<slab>` is the lumen as the instrument draws it: level tubes, with the radius that the
+preset draws. The lumen of the graph, as true tubes in space, is the truth volume of the scene
+(13.12); the two differ at steep vessels.
 
 **Grids.** A label is first a map on the fine grid of the field. A share is reduced to the
 picture by the mean of the sixteen fine pixels of each A-scan, and a truth value is that mean at
@@ -3151,6 +3168,63 @@ not been held against the labels of the public sets.
   agree with a Dice of 0.92 ([validation.md](validation.md), section 7.4, has the bound that a
   test holds).
 
+**Known limits of the truth in depth** (13.12), which is a label of a scene. No network of an
+eye of the model exists, so every size below is of tubes that a test plants, of the stand-in
+networks of the tests, or of six prototype networks of 3 mm fields that are not part of the
+package and were drawn while the rule was designed, and says which.
+
+- *A lumen that passes between the sample lines is not in `lumen`, and is still on the centre
+  line.* With lines 2.5 um apart that can be a lumen thinner than 3.5 um that runs along the
+  beam, or thinner than 2.5 um that is level. A chord of less than one step of depth is none
+  either: in three of the prototype fields 79 to 115 of 337,000 to 407,000 lumen voxels lose
+  their lumen to that rounding, and none gains any. `pieces_without_a_line` of the row of a
+  scene counts the pieces over the field that no line meets (none of the 380,232 pieces of a
+  stand-in of four copies of a prototype field with 8 x 8 lines), and `vessel` marks such a
+  vessel by its centre line.
+- *`piece` follows the sample lines, not the box of a voxel.* A piece whose lumen reaches a voxel
+  between its lines is not named there: in 294 of 2,000 lumen voxels of one prototype field,
+  asked with an earlier form of the rule, another piece was the widest that reaches the box.
+  `kind`, `bed` and `calibre_um` follow `piece`.
+- *A sum of `lumen` over the voxels of a label is not the volume of a bed or of a kind.* The
+  wider vessel has the voxel, so the thinner loses lumen to it. Over the voxels of one bed,
+  against the same bed drawn by itself: 0.90 to 0.93 for the bed of the nerve fibre layer in
+  the six prototype fields, and in the four scenes of a data set of the tests 0.94 for bed 0,
+  1.00 for bed 1, 0.95 for bed 2, 0.97 for bed 3 and 0.85 to 0.89 for the vessels between
+  beds. The row of a scene holds the volume and the length of every bed and kind drawn alone.
+- *The faults of depth of a network are shown and counted, not mended.* An artery and a vein
+  that run through each other are one lumen with both bits in `kinds`
+  (`lumen_units_artery_and_vein`: 0.13 to 0.27 % of the lumen of arteries and veins in
+  prototype fields); a crossing can show the other order than the eye planned, or lumens
+  through each other (of the 475 crossings that the six prototype networks list in their
+  fields, 14 and 5); lumen of a bed outside its layer is counted by layer
+  (`lumen_units_by_bed_and_layer`: 20.6 to 23.0 % of the lumen of the nerve fibre bed below the
+  second surface in the six). Two capillaries, or a capillary and a wide vessel, through each
+  other are one lumen and are not counted: telling that from a junction needs a rule on the
+  graph, which the truth does not have.
+- *A tube along the beam is counted by whole sample lines.* A lumen of 6 um that runs along the
+  beam on lines 2.5 um apart has 4, 5 or 6 lines inside it by where it stands between them: 0.88,
+  1.11 or 1.33 of its volume, and never within a tenth of it (13.12 has the table). A bed is not
+  off so: its voxels hold the volume of the union of its tubes within 1 %.
+- *The centre line may mark a voxel that an axis only touches at an edge.* Where an axis passes
+  through an edge or a corner of a voxel, or within a last digit of one, the voxel beside it may
+  be marked, and one that the axis passes for less than a last digit of its length may not be.
+  Of the 116 voxels that nine planted axes through edges mark, 2 are only touched. In a network
+  it arises by chance only, because coordinates are not round.
+- *The two lines that find the voxel of a place compute in mm* (`origin_mm`, `step_mm`), in
+  which 0.005 and most pitches are no binary fractions. For a place on a face between two
+  voxels, or within a last digit of one, they may give either neighbour: of the 63 faces between
+  the cells of the standard depth axis the second line puts 5 into the cell above. The raster
+  itself decides in um and in whole steps, and nodes do lie on faces.
+- *From the files of an eye that is written as a left eye the lumen label of a slab is had
+  within a millionth, not to the bit.* The line of the README that makes `lumen_<slab>` from the
+  cover of the cells takes the mean of the sixteen fine pixels of an A-scan in the other order
+  along a row there: a largest difference of 1.19e-7, in 230 to 618 of the 10,000 pixels of a
+  slab of a data set of the tests. For an eye that is written as it is, the line gives the
+  label to the bit.
+- *A unit of lumen is a share of a voxel, and a voxel of another pitch has another volume.*
+  Units of two scenes are summed only where their A-scans lie equally far apart; a volume is
+  summed in mm^3, with the voxel of each scene, as the README of a data set does.
+
 **What is refused.** `labels` raises `ValueError`, with a sentence that names the entry, for
 what is no scene and no shot, for a shot that was not made of the scene, for a slab that the
 preset does not have, and for a smoothing of more than 256 pixels of the picture or a beam with
@@ -3171,12 +3245,13 @@ exchange format had a version (`policies=False` gives the other labels).
     octa_dataset OUT --eyes 0-99 --presets angiovue_3mm,plex_3mm --fields fovea --networks DIR
     octa_dataset OUT --finish
 
-For every eye, every field of view and every preset the command builds one scene, draws the
-settings of its scans with the randomiser (13.6), takes the scans and writes, for every scan,
-the exported picture of every slab and the labels of the shot. `write_dataset(out, eyes,
-presets, fields, ...)` is the command from Python, `finish_dataset(out)` its closing step, and
-`scene_of(eye, field, preset, ...)` gives the scene of one eye, field and preset in memory, as a
-run builds it.
+For every eye, every field of view and every preset the command builds one scene and writes the
+files of its network, its truth in depth and the depth cells of the instrument over its field
+(13.12). It then draws the settings of its scans with the randomiser (13.6), takes the scans and
+writes, for every scan, the exported picture of every slab, the labels of the shot and what the
+scan could show in depth. `write_dataset(out, eyes, presets, fields, ...)` is the command from
+Python, `finish_dataset(out)` its closing step, and `scene_of(eye, field, preset, ...)` gives the
+scene of one eye, field and preset in memory, as a run builds it.
 
 **It renders the networks that it is given.** A scene is made of a network of the exchange
 format: the vessels of one field of one eye with their depths, and the surfaces between its
@@ -3191,7 +3266,9 @@ plan is made once, and every scene asks for a network of its own, because the si
 is the field of its preset and its centre holds the fixation offset of its scene); that part has
 run with stand-ins of the two modules that a generator will bring, and with nothing else.
 `--legacy-networks` reads networks of before the exchange format had a version (13.2), of which
-no label of a policy and no harness folder is made. `--flow` says that the networks carry a
+no label of a policy and no harness folder is made, and no network file, no truth in depth and
+no table of scenes or of crossings is written: such a network cannot be saved as one of the
+format and has no layer file of eleven surfaces. `--flow` says that the networks carry a
 solved flow, and without it none may carry one: every vessel is then rendered with its full
 signal. What the description of a network says of its flow decides, and where it says nothing,
 whether a piece has a speed. Every scan of a data set shares that choice.
@@ -3206,30 +3283,75 @@ whether a piece has a speed. Every scan of a data set shares that choice.
     labels/<id>.npz             every label of the scan on the grid of the picture
     labels_fine/<id>.npz        the labels on the fine grid (--fine-labels)
     labels_png/<name>/<id>.png  the labels of truth values and codes as pictures (--png-labels)
-    networks/<prefix>...        the four files of the network of a scene (--keep-networks)
+    networks/<prefix>_nodes.parquet, _segments.parquet, _layers.npz, .json
+                                the four files of the network of a scene, always
+    truth/<prefix>.npz          the truth volume of a scene (13.12)
+    cells/<prefix>.npz          what the depth cells of the instrument hold over the field, and
+                                the cells of every slab
+    scenes/<prefix>.json        the row of one scene, with the rows of its crossings; written
+                                last of the files of a scene
+    shown/<id>.npz              what one scan could show in depth, and where each of its
+                                A-scans read
 
     and by the closing step:
 
     scans.parquet               one row per scan
     eyes.parquet                one row per eye
+    scenes.parquet              one row per scene
+    crossings.parquet           one row per crossing of an artery and a vein in the field of a
+                                scene
     dataset.json                presets with their evidence, policies, counts, the harness split
     labels.json                 the data dictionary of the labels
+    volumes.json                the data dictionary of the volume files, for a program
     harness/<preset>__<slab>/   pictures and labels in the layout of an evaluation harness
-    DATA_DICTIONARY.md          every file, column, picture and label
+    DATA_DICTIONARY.md          every file, column, picture, label and array of a volume
     README.md                   what the data are, and what they are not
 
-`<id>` is `e<eye>_f<field>_p<number of the preset>_s<scan>`: the eye padded with zeros to
-`eye_digits` digits (by default those of the largest eye of the command that begins the data set, 5
-at the least; `--eye-digits` gives another number, and one that an eye of the command does not fit
-in is refused), so that names sort by eye; the field as `fovea`, `disc`, `temporal` (4.24 mm
-temporal and 4.24 mm superior of the fovea, for a preset of 3 mm) or `c<x>_<y>` with the signed
-whole micrometres of a centre given in mm; the number of the preset, its place in `presets.PRESETS`;
-and the scan in three digits. The row of a scan (`scans.parquet`) holds its names and its seed, the
-field and the centre of its picture, its fourteen settings, the events, strips and blinks of its
-motion as they were drawn, `limited` (the A-scans whose displacement the reach cut), the unit V, the
-white and the beam of the scan, the counts of its scene and, for every slab, how much of the field
-lies over lumen and how much of that lumen no A-scan sees. The row of an eye (`eyes.parquet`) holds
-what the description of its networks says of it: its seed, its landmarks and its traits.
+No option leaves the network or a volume out. A run of `--legacy-networks` writes none of the
+files of a scene, no `shown/` and neither of the two tables of the scenes and of the crossings,
+and its data dictionary describes none of them. Among the seconds of `times/<id>.json` are
+`truth`, the time for the files of the scene of the scan (about 0 for a scene that had its
+row), and `shown`. A data set so has about 9 files for every scan of a preset with four slabs
+and 7 for every scene.
+
+`<prefix>` is the name of a scene, `e<eye>_f<field>_p<number of the preset>`, and `<id>` is
+`e<eye>_f<field>_p<number of the preset>_s<scan>`: the eye padded with zeros to `eye_digits` digits
+(by default those of the largest eye of the command that begins the data set, 5 at the least;
+`--eye-digits` gives another number, and one that an eye of the command does not fit in is refused),
+so that names sort by eye; the field as `fovea`, `disc`, `temporal` (4.24 mm temporal and 4.24 mm
+superior of the fovea, for a preset of 3 mm) or `c<x>_<y>` with the signed whole micrometres of a
+centre given in mm; the number of the preset, its place in `presets.PRESETS`; and the scan in three
+digits. The row of a scan (`scans.parquet`) holds its names and its seed, the field and the centre
+of its picture, its fourteen settings, the events, strips and blinks of its motion as they were
+drawn, `limited` (the A-scans whose displacement the reach cut), the unit V, the white and the beam
+of the scan, the counts of its scene and, for every slab, how much of the field lies over lumen and
+how much of that lumen no A-scan sees. With the truth in depth it holds the name of its scene
+(`scene`), the A-scans that read another place than their own in a volume of the scan
+(`a_scans_displaced`), those of which a fine pixel was read beside the field, which no file holds
+(`a_scans_beside_field`), and the voxels in which the scan could have shown flow (`voxels_shown`; -1
+in a run of `--legacy-networks`). The row of an eye (`eyes.parquet`) holds what the description of
+its networks says of it: its seed, its landmarks and its traits.
+
+The row of a scene (`scenes.parquet`, 63 columns; `scenes/<prefix>.json` holds the same and, under
+`crossing_rows`, the rows of its crossings) says what the scene is of and gives the grid of its
+volumes: the centre of the field at full precision, the A-scans, their distance and the pixels of
+the pictures (`pixels` is another number than `a_scans` where a preset exports another grid), the
+depth axis (`first_cell`, `cells`), the sample lines (`lines`) and the six numbers of `origin_mm`
+and `step_mm` of the truth file. It holds the numbers of that truth: the voxels with lumen, of the
+hard label and on a centre line, the first and the last plane with lumen, the voxels of two kinds,
+of two beds and of an artery and a vein, the centre-line voxels below half lumen and without lumen,
+the pieces that no sample line meets, the units of lumen in all and in the hard label, the volume
+and the length of every kind and of every bed drawn by itself, the lumen that arteries and veins
+both hold, the lumen of every bed in every layer (five lists of twelve whole numbers, as JSON text),
+where the truth and the cells of the instrument part (`voxels_truth_only`, `voxels_cells_only`),
+five counts of its crossings, and `truth_sha256`, the SHA-256 of the names, types, shapes and bytes
+of the arrays of the truth file. The row of a crossing (`crossings.parquet`, 16 columns) holds the
+place as the description of the network lists it, the A-scan of the volumes that holds it, the order
+that the eye planned (`artery_on_top`), the two drawn pieces whose axes cross nearest the place, the
+depth of each axis there and the two calibres, the gap between the two lumens along depth (`gap_um`,
+below 0 where they lie through each other) and which of the two is on top in the volume
+(`artery_above`: 1, 0, or -1 where no two pieces were found or the axes have one depth). No column
+of the four tables holds a time, a path or a date.
 
 **Seeds.** Every random number of the command comes from `numpy.random.SeedSequence([seed,
 DATASET_STREAMS[name], eye, ...])`, with three streams, 7101 to 7103: the seed of a scan
@@ -3252,17 +3374,29 @@ several commands with eyes of their own may fill one directory at the same time,
 `--no-finish`. The first writes `run.json`, and a later command is taken only if its settings
 have the same digest. A scan is finished when its row exists, and the row is written last: a run
 that was stopped is taken up again by the same command, which skips the scans that have their
-row. A row holds no time, so two runs of one data set give the same rows and tables to the byte.
-The closing step reads `run.json` and the rows, renders nothing and writes what the scans share;
-it may be run again at any time, by the version of the package that made the scans, and it
-refuses a data set in which an eye lacks scans.
+row. The files of a scene are written before its first scan, in this order: the network, the
+truth, the cells, then the row of the scene. The truth is drawn, checked, measured, written and
+let go before the cover of the cells is made, which is what keeps the largest pattern within the
+memory of a process (13.11). A scene is finished when its row exists: a scene without one is
+drawn again and its files are written again, with the same bytes, and no scan of it that has its
+row is made again. `shown/<id>.npz` is written before the row of its scan. A row holds no time,
+so two runs of one data set give the same rows and tables to the byte, and the same bytes in
+every file of the truth, on one machine with one set of libraries. The closing step reads
+`run.json` and the rows, renders nothing and writes what the scans share; it may be run again at
+any time, by the version of the package that made the scans. It refuses a data set in which an
+eye lacks scans, one whose `run.json` does not say whether its run writes the truth (other code
+began it), a row of a scene of another run, crossings that are not those which the row of their
+scene counts, a scene that has scans and no row, and files of a scene without a row.
 
-**The data dictionary.** `TABLES` (the columns of the two tables), `PICTURES` (five kinds of
-picture file), `labels.LABELS` and `other_files` are the one source of `DATA_DICTIONARY.md` and
-`labels.json`. `check_dictionary(out)` refuses a data set in which a table has a column, a label
-file a key or a directory a file that the dictionary does not describe, or the reverse, and the
-closing step then leaves the data set without a README. What something else puts into the
-directory is named in a note.
+**The data dictionary.** `TABLES` (the columns of the four tables), `PICTURES` (five kinds of
+picture file), `labels.LABELS`, `truth.VOLUMES` (every array of a volume file with its type, its
+axes, its unit or its codes, the value without a vessel and its definition) and `other_files`
+are the one source of `DATA_DICTIONARY.md`, `labels.json` and `volumes.json`.
+`check_dictionary(out)` refuses a data set in which a table has a column, a label file or a
+volume file an array, a type or a shape, or a directory a file that the dictionary does not
+describe, or the reverse, and the closing step then leaves the data set without a README. A
+volume file is held with the depth cells and the A-scans of the row of its scene, read from the
+heads of its members. What something else puts into the directory is named in a note.
 
 **The harness folders.** `harness/<preset>__<slab>/` holds the pictures of one slab of one
 preset with the labels of the policies that belong to it, in the layout of an evaluation harness
@@ -3300,10 +3434,34 @@ carry them, its terms, and says that no picture and no label of a real data set 
 It gives the lines of code that read a scan and the place of a pixel, and the command that makes the
 data set again.
 
+Its section "The truth in depth" is computed from `run.json`, from the rows of the scenes and of the
+scans and from constants of `truth.py` and `tubes.lines_inside`, sentence by sentence: how many
+scenes there are; the rule, with the sample lines and the step of every preset of the run and what a
+lumen of 6 um along the beam is counted as on each distance of A-scans; the voxel of every preset
+and how many scenes have the standard depth axis; how much of the lumen volume the hard label holds,
+and that a count of its voxels is no volume; the voxels of two kinds, and that a sum of `lumen` over
+the voxels of a bed is not the volume of that bed; what a truth volume is not (a picture or a volume
+of a device, a signal, curved as a retina is, wall or tissue, a grading, held against a real
+volume); where the truth and the cells of the instrument part, and for which scenes the largest
+cover over the cells of a slab is the label `lumen_<slab>`; the faults of depth of the networks,
+with a table of beds by layers, the units of lumen in both an artery and a vein being counted for
+every distance of A-scans of the run; the crossings; what a scan could show, how many scans did not
+move and how many A-scans of the others read another place; that `shown` is a mask and no label; and
+that a split is by eye. Then come the lines of code that read a truth volume, find the voxel of
+every node of the network, name the strand of a voxel, make the lumen label of a slab from the
+cells, lay `shown` on the hard label and compute the digest of a truth file. A test runs them as
+they are written, with each scene of a left and of a right eye as the first row of `scenes.parquet`.
+The lines pick the first scene whose pictures have one pixel an A-scan and a scan of it that did not
+move, and stop with an `IndexError` where the data set has no such scene, or where that scene has no
+such scan, though another scene may have one. The README of a run of `--legacy-networks` has one
+sentence in the place of all that: the data set holds no network, no truth volume and no crossings.
+
 **The notice of a preset.** A data set in which a preset that carries the notice (13.3) rendered
 a scan holds the notice in a section of its README, with those presets and the number of scans
-of each, and `dataset.json` holds their names (`noncommercial_presets`) and the notice
-(`notice`). In a data set of the other three presets the list is empty, the notice is null and
+of each, and that section names the folders of the volumes that were made with such a preset
+(`truth/`, `cells/`, `shown/`) with the scenes of each. `dataset.json` holds their names
+(`noncommercial_presets`), the scenes of each (`noncommercial_scenes`) and the notice
+(`notice`). In a data set of the other three presets the lists are empty, the notice is null and
 the README has no such section. No preset is refused: which presets a data set holds is the
 choice of whoever makes it. Where the choice is made, the command says which presets carry the
 notice: the help of `--presets` marks them with a star, and a run that renders with one of them
@@ -3320,7 +3478,10 @@ raised before a table of a network is read or a file written, and the command ma
 error of it (exit code 2): an eye, a preset, a field or a slab that is none, a run without
 networks, a params file with a name that its section does not have, more than 1,000 scans of a
 scene, a preset whose pattern has more than 512 A-scans a side or whose picture more than 1,024
-pixels. A directory that cannot take the data set is refused in the same way.
+pixels, and a preset whose A-scans lie more than 20 um apart, unless the run is of
+`--legacy-networks`: the truth in depth of every scene is drawn on sample lines at most 2.5 um
+apart, eight to an A-scan at the most (13.12). A directory that cannot take the data set is
+refused in the same way.
 
 **A run that the chain would refuse is refused before anything is written.** Every preset of
 the run is held against the acquisition, by its name, and then every scan that the command is
@@ -3342,26 +3503,38 @@ with no `run.json`, and takes the corrected command.
 What only the tables of a network, a scene or a scan can say ends the command with a message
 (exit code 1) and leaves what was written, and the same command goes on from there: a network
 whose tables cannot be read or that does not hold the field of its scene, an eye that is not
-finished, labels that are refused, a data set that is not what its documents say, and a scene
-or a scan that runs out of memory, which is said in one sentence with the preset and its
-pattern.
+finished, a scene whose truth in depth cannot be drawn (a field at the edge of its network,
+lumens that need a depth axis of more than 128 cells, a truth that is not of one mind, a network
+that the exchange format refuses), labels that are refused, a data set that is not what its
+documents say, and a scene, its truth or a scan that runs out of memory, which is said in one
+sentence with the preset and its pattern. A scene whose truth is refused is named with its eye,
+its field, its preset and its network, and the files of its network are written by then and
+nothing else of it.
 
 **The bound of a pattern.** The six presets have up to 500 A-scans a side. The params of a run
-can give a preset any pattern, and a scene, a scan and its labels take memory with the square
-of its side and of the side of the picture. The bounds of 512 A-scans and of 1,024 pixels are
-what keeps a process within the 2 GB of the machine on which the package is built: at them, a
-scene of 6 mm of a dense stand-in network (430,000 pieces), two of its scans and their labels
-took 1.7 GB with a device of one volume (`plex_6mm`) and 1.9 GB with one of two
-(`angiovue_6mm_hd`), which a test holds under 2 GB in a process of its own. Beyond them, in the
-same measurement: 2.1 GB with 640 A-scans and as many pixels, 2.3 GB with 768, 3.7 GB with
+can give a preset any pattern, and a scene, a scan and its labels take memory with the square of
+its side and of the side of the picture. The bounds of 512 A-scans and of 1,024 pixels are what
+keeps a process within the 2 GB of the machine on which the package is built: at them, a scene
+of 6 mm of a dense stand-in network (430,000 pieces), two of its scans and their labels took 1.7
+GB with a device of one volume (`plex_6mm`) and 1.9 GB with one of two (`angiovue_6mm_hd`),
+before a scene had a truth in depth. With it, a test holds the device of two volumes under 2,048
+MB in a process of its own: the scene, the files of its network, its truth drawn, checked,
+measured and written, the cells, the row, and then two scans with their labels and what each
+could show reached 1,916 to 1,935 MB in six runs (13.11). Beyond the bounds, in the measurement
+of before the truth: 2.1 GB with 640 A-scans and as many pixels, 2.3 GB with 768, 3.7 GB with
 1,024; and with pictures of 4,096 pixels the labels of 500 A-scans did not fit into 4 GB. A
-larger pattern is rendered by `acquire` and `labels` from Python, which have no such bound.
+larger pattern is rendered by `acquire` and `labels` from Python, which have no such bound, and
+`truth.volume` draws a truth on any pattern whose A-scans lie at most 20 um apart.
 
-**The layout is format version 1.** File names, columns, units, pixel values and the names and
-definitions of the labels are the format; a change to any of them is a new version, and the data
-dictionary in the code changes with it. This `FORMAT_VERSION` is that of an OCTA data set, not
-that of a data set of `vessel_dataset` ([section 8](#8-outputs)) or of a network
-(`interchange.FORMAT_VERSION`).
+**The layout is format version 1.** File names, columns, units, pixel values, the names and
+definitions of the labels and the names, types, axes, units and codes of the arrays of the
+volume files are the format; a change to any of them is a new version, and the data dictionary
+in the code changes with it. The truth in depth entered version 1 before a data set was passed
+on: the network of every scene, its truth volume and the cells of the instrument, what every
+scan could show, and the crossings as a table. A data set whose `run.json` does not say whether
+its run writes the truth, as code of before the truth in depth wrote it, is not taken up and not
+closed. This `FORMAT_VERSION` is that of an OCTA data set, not that of a data set of
+`vessel_dataset` ([section 8](#8-outputs)) or of a network (`interchange.FORMAT_VERSION`).
 
 ### 13.9 What a picture shows
 
@@ -3479,18 +3652,19 @@ pieces of any length: `check_network` does not look at it, and a piece that is l
 in space is drawn as it is and counted (`segments_over_15um`), because a label takes the slab of
 a piece from the depth cells at its middle (13.7).
 
-**Not modelled:** the axial shape of the signal, and with it any export of a volume (the cells
-exist; a volume would need an axial point-spread function); any shadow of blood beyond "an
-A-scan sees the first `looks_max` looks of blood"; a source of the beading of capillaries other
-than the speckle; the registration of two volumes beyond their mean and the strips of a merged
-picture; errors of a device in finding the surfaces of its slabs, also in a displaced B-scan; a
-loss of capillaries with the signal strength of a scan; disease; the icon of the slab that the
-export of an AngioVue stamps into a picture (the measures leave its place out of every picture
-of such a preset, real or rendered: `octa_measures.valid_mask`). A beam that is far wider than
-any that the randomiser draws reaches beyond the fine grid, finds nothing there and reads less
-at the edge of a picture: from a defocus of 44 to 47 um at 3 mm and of 56 to 89 um at 6 mm,
-where the randomiser draws 20 um at most. It is refused only where its filter would be longer
-than a filter of the chain may be.
+**Not modelled:** the axial shape of the signal, and with it any volume of signal (the cells
+exist; a picture in depth would need an axial point-spread function, and the truth in depth of
+13.12 is geometry and no such picture); any shadow of blood beyond "an A-scan sees the first
+`looks_max` looks of blood"; a source of the beading of capillaries other than the speckle; the
+registration of two volumes beyond their mean and the strips of a merged picture; errors of a
+device in finding the surfaces of its slabs, also in a displaced B-scan; a loss of capillaries
+with the signal strength of a scan; disease; the icon of the slab that the export of an AngioVue
+stamps into a picture (the measures leave its place out of every picture of such a preset, real
+or rendered: `octa_measures.valid_mask`). A beam that is far wider than any that the randomiser
+draws reaches beyond the fine grid, finds nothing there and reads less at the edge of a picture:
+from a defocus of 44 to 47 um at 3 mm and of 56 to 89 um at 6 mm, where the randomiser draws 20
+um at most. It is refused only where its filter would be longer than a filter of the chain may
+be.
 
 **The room beyond the field.** Of the eight A-scans that the fine grid reaches beyond the field,
 six are for the largest displacement of an A-scan and two for the beam, and the border to which
@@ -3532,15 +3706,15 @@ measured once, with a script and not by a test, on the dense network with 455,16
 tables and at a load of about 4.
 
 The tests hold the two processes of the scans under 0.9 and 2 GB, that of the labels at 3 mm under
-1.2 GB, and under 2 GB a scene of 6 mm with two scans and their labels at the largest pattern that a
-data set takes (512 A-scans a side, pictures of 1,024 pixels, two volumes: 1.9 GB as measured,
-13.8). A scan whose beam has another width than the last two, as a scan that is out of focus has,
-lays the beam again and costs as much as a first scan, and its labels cost what the first labels of
-a scene cost (11.2 s against 2.8 s at 3 mm). Thirty scans of one scene with the pattern of
-`angiovue_3mm`, each as the randomiser draws it for a clinic, eight of them out of focus, 21 with
-displaced A-scans and three with a blink, leave a process as large as three do (324 to 325 MB
-resident after the third and 321 to 322 MB after the last, in the two runs), which a test holds: a
-scene keeps what was computed for two beams and no more.
+1.2 GB, and under 2 GB a scene of 6 mm with its truth in depth, two scans and their labels at the
+largest pattern that a data set takes (512 A-scans a side, pictures of 1,024 pixels, two volumes:
+1.92 to 1.94 GB as measured, below). A scan whose beam has another width than the last two, as a
+scan that is out of focus has, lays the beam again and costs as much as a first scan, and its labels
+cost what the first labels of a scene cost (11.2 s against 2.8 s at 3 mm). Thirty scans of one scene
+with the pattern of `angiovue_3mm`, each as the randomiser draws it for a clinic, eight of them out
+of focus, 21 with displaced A-scans and three with a blink, leave a process as large as three do
+(324 to 325 MB resident after the third and 321 to 322 MB after the last, in the two runs), which a
+test holds: a scene keeps what was computed for two beams and no more.
 
 The data set command, on a stand-in network of 135,135 pieces in a field of 3 mm, wrote 8 scans of 2
 eyes with `angiovue_3mm` and `plex_3mm`, two scans of a scene, in 76 s by the clock and 74 s of
@@ -3548,21 +3722,23 @@ work, with a peak of 723 MB and 8.9 MB of files: for a scan about 1 s for its sc
 for the acquisition, 3.3 to 9.8 s for the labels and 0.2 s for writing its files (`times/<id>.json`
 has the seconds of every scan). With `plex_6mm` on the dense network of 6 mm the command wrote 2
 scans with the labels on the fine grid, the labels as pictures and the networks in 57 s, with a peak
-of 1,601 MB (one run). Before its first scan a command checks every scan that it is to make (13.8),
-at about 7 ms a scan. That is the cost with the six presets. With a speckle that is correlated in
-depth (`speckle_depth_um` above 0, which no preset has) the check computes the unit V for the
-speckle setting of every drawn scan: on a copy of `plex_3mm` with 20 um, 0.6 to 0.7 s of work a
-scan in the quickest of four runs and up to 1.0 s in the others, on a machine that other jobs
-shared, so that a thousand such scans are checked for ten minutes or more before the first is
-made.
+of 1,601 MB (one run). Both runs were made before a data set held the truth in depth of its scenes,
+which adds the files and the work of the paragraphs below, and neither was made again. Before its
+first scan a command checks every scan that it is to make (13.8), at about 7 ms a scan. That is the
+cost with the six presets. With a speckle that is correlated in depth (`speckle_depth_um` above 0,
+which no preset has) the check computes the unit V for the speckle setting of every drawn scan: on a
+copy of `plex_3mm` with 20 um, 0.6 to 0.7 s of work a scan in the quickest of four runs and up to
+1.0 s in the others, on a machine that other jobs shared, so that a thousand such scans are checked
+for ten minutes or more before the first is made.
 
-**The truth in depth of a scene** (`truth.py`, which draws with `tubes.py`; no data set holds it
-yet). Measured with a script, each run a process of its own, on the dense network as a network of
-the exchange format, with its four depths as the four beds, on the same machine at a load of 5 to
-7: the scene, then what a data set is to make of it before its first scan, in that order. The
-truth is drawn, checked and measured while the scene is alive, and dropped before the cover of
-the cells is made. The first time is again the work of the processor, the second the time by the
-clock; a peak is that of the whole process up to that step.
+**The truth in depth of a scene** (`truth.py`, which draws with `tubes.py`; 13.12). Every number
+that follows is of a stand-in: the dense network of the tests, or copies of a prototype field.
+Measured with a script, each run a process of its own, on the dense network as a network of the
+exchange format, with its four depths as the four beds, on the same machine at a load of 5 to 7:
+the scene, then what a data set makes of it before its first scan, in that order. The truth is
+drawn, checked and measured while the scene is alive, and dropped before the cover of the cells
+is made. The first time is again the work of the processor, the second the time by the clock; a
+peak is that of the whole process up to that step.
 
 | | `plex_3mm`: 300 A-scans of 10 um, 4 x 4 sample lines, 135,135 pieces in the tables | `angiovue_6mm_hd` at the largest pattern that a data set takes: 512 A-scans of 11.7 um, 8 x 8 sample lines, 431,500 pieces |
 |---|---|---|
@@ -3590,10 +3766,332 @@ truth, measures and cells as above, and then, with the truth dropped, the nomina
 with every setting off its nominal value, each with its labels and with `truth.shown`. The peak of
 the process was 1,853 MB: 1,213 MB up to the cells, 1,450 MB after the labels of the first scan,
 in which no A-scan was displaced, and 1,853 MB after those of the second, in which 18,208 A-scans
-read another place, 64 of them beside the field. `truth.shown` took 0.2 and 0.9 s of work. So a
-scene at the bound stays under the 2 GB that a data set is held to with its truth drawn in the
-same process, in one run on a machine that other jobs shared. The data set command does not write
-a truth yet, and what a truth costs there, packed and written, is not measured.
+read another place, 64 of them beside the field. `truth.shown` took 0.2 and 0.9 s of work.
+
+**The rule alone** (`tubes.shares`, no scene and no file; a script, a process of its own for
+each run, on the same machine). The 95,058 pieces over one prototype field of 3 mm on 300
+A-scans of 10 um with 4 x 4 sample lines: 5.7 s at a load of about 7 and a peak of 175 MB. A
+stand-in for a field of 6 mm, four copies of a prototype field of 3 mm with 380,232 pieces in
+all, on 500 A-scans of 12 um with 8 x 8 lines and 64 cells, all arrays laid on the voxels (192
+MB): 20 s at a load of about 4 and 44 and 49 s at a load of about 7, with a peak of 503 to 507
+MB in bands of 16 rows of A-scans, as a data set draws; 459 MB in bands of 8 rows and 669 MB in
+bands of 32. Every band height gives the same whole number of units.
+
+**In a data set.** The test of the bound of a pattern (13.8) holds the whole of a scene at that
+bound in a process of its own: `angiovue_6mm_hd` on 512 A-scans with pictures of 1,024 pixels
+and the dense network as a network of the exchange format (430,000 pieces, of which 359,572
+reach the grid of the scene), written as a left eye. The four files of the network, the truth
+drawn, checked, counted against the cells, measured and written, then the cells and the row, and
+then two scans with their 50 labels each and what each could show: a peak of 1,916 to 1,935 MB
+in six runs on the shared machine (at a load of 3 to 7 where it was noted), under the 2,048 MB
+of the test, in 180 s of the test in a run of all tests and 316 s alone at a load of about 6.
+Without the files of the scene the same reached 1,853 MB, as above. The files of that scene,
+which is no eye: 7.2 MB for the truth (965,881 voxels with lumen in 64 depth cells), 4.4 MB for
+the cells and 7.7 MB for the four files of the network. On the small pattern of the tests
+(`plex_3mm` on 100 A-scans of 10 um over 1 mm, a stand-in of 20,008 pieces): 0.31 MB for the
+truth, 0.19 MB for the cells, 0.81 MB for the network and 0.02 MB for what a scan could show,
+beside 0.24 MB of labels a scan; the files of a scene take 1.0 to 1.3 s there (`truth` in
+`times/<id>.json`) and what a scan could show 5 ms (`shown`). **Not measured:** the files and
+the seconds of a scene of an eye, at any field: no network of an eye of the model exists. For
+six prototype fields of 3 mm on 300 A-scans, files in the form of a truth file and of a cells
+file were written while the rule was designed, with an earlier form of it: 4.3 to 4.9 MB of
+truth and 2.6 to 3.0 MB of cells a field.
+
+### 13.12 The truth in depth (`tubes.py`, `truth.py`)
+
+A picture of the instrument is an en face projection, and its labels are maps (13.7). The truth
+in depth is a volume: for every A-scan of a field and every 5 um of depth, how much of that
+voxel is lumen, and of which vessel. It is of a scene and not of a scan.
+`truth.volume(nodes, segments, meta, layer_grid, centre_mm, field_mm, a_scans)` draws it from
+the tables of a network as tubes in space, by one rule, and from nothing else: of a preset it
+takes the field and the number of A-scans, and two presets of one pattern that differ in their
+beam, their slabs and the lumen that they draw have the same truth file to the byte, which a
+test holds. A data set holds one truth file for every scene (13.8). Beside it, and never called
+truth, it holds what the depth cells of the instrument hold over the field and, for every scan,
+what that scan could show.
+
+**It is geometry, and every number of it in this document is of a stand-in.** A truth volume is
+no picture of a device and no volume that a device could deliver: it has no signal, no noise, no
+tail under a vessel, no blur of a beam and no motion, and no scan is read to make it. It is flat
+at its top, because depth is counted from the inner limiting membrane of the layer model at each
+A-scan; a real retina is curved. It is lumen and nothing else: no vessel wall, no tissue, nothing
+of the nerve head. And it is the truth of a simulated network, not a grading: nobody has held it
+against a real volume. The package makes no network of an eye, so no truth of an eye of the
+model has been drawn. The numbers of this section are of tubes that a test plants, of the
+stand-in networks of the tests, or of six prototype networks of 3 mm fields about a fovea, which
+are not part of the package, whose flow is not solved and which were drawn while the rule was
+designed, partly with earlier forms of it; each number says which.
+
+**The rule** (`tubes.py`). A piece of vessel is every point within its lumen radius of the
+straight line between its two nodes: a cylinder with a ball of the same radius at either end.
+The lumen of a network is the union of its pieces, every place counted once. The ends of a piece
+are `x`, `y` and `depth` of the node table and its radius is the column `radius` of the segment
+table, also where a preset draws a narrower lumen in its pictures: the truth is the graph's, not
+a device's. So a bend has no gap and no double count, and a vessel in four pieces is the vessel
+in one; where the radius changes, the wider piece reaches into the thinner one with a rounded
+shoulder; a free end is round, one radius beyond its node; and no piece is cut at the border of
+a field. A piece with a radius of 0 has no lumen and is a piece all the same: it has a centre
+line. Each of these is held by a test on planted tubes
+([validation.md](validation.md), section 7.5).
+
+**Sample lines and whole units.** An A-scan is cut into `lines` x `lines` equal squares, and
+through the centre of each runs a sample line along the beam. `lines` is the smallest multiple
+of 4 for which the lines are at most 2.5 um apart (`tubes.lines_per_a_scan`): 4 up to a pitch of
+10 um, where the lines are the centres of the fine pixels of the instrument, and 8 up to 20 um.
+A wider pitch is refused. A piece is convex, so a line meets it in one stretch of depth, its
+chord, which is a closed form: the span of the ball at either node and of the cylinder between
+its two end planes, written out with its brackets in the text of the module, because the order
+of the operations decides last digits. Both ends of a chord are rounded to whole steps of depth,
+1/256 um with 4 lines and 1/64 um with 8, a half upward; a chord that has no length after that
+is none. On every line the chords of all pieces are merged where they overlap or touch, and the
+`lumen` of a voxel is the number of steps of merged chord inside its depths, summed over its
+lines. A voxel of 5 um so has 20,480 units with either number of lines (16 lines of 1,280 steps,
+or 64 of 320), and `lumen / 20480` is the share of the voxel that is lumen: exact along the beam
+to one step, sampled across. After the rounding everything is a whole number, so no sum, no
+largest value and no bitwise "or" depends on the order of the pieces or on the bands of rows in
+which they are drawn (16 rows of A-scans at a time): a test holds bands of 1, of 7 and of all
+rows and a shuffled order of the pieces to the byte.
+
+**Who has a voxel.** `piece` is the widest piece that has a chord of at least one step inside
+the voxel on one of its lines, and among pieces of one radius the one with the smaller row of
+the segment table. `kinds` and `beds` have a bit for every kind and every bed with such a chord.
+The centre line is found without sample lines: `centreline` is the widest piece whose axis
+passes through the voxel. The places at which an axis crosses the faces of the fine pixels (a
+quarter of an A-scan a side) and of the depth cells are computed as quotients and put in order,
+and the fine pixel and the cell that hold the middle of each stretch between two of them are
+marked. All axis length over a field so lies in marked voxels, whether or not a sample line
+meets the lumen. `vessel`, the hard label, is 1 where a voxel is at least half lumen or a centre
+line passes: "at least half lumen" alone keeps a fifth of the voxels that the axis of a
+capillary passes on cells of 5 um (19.4 % in prototype fields), so it is no mask of the
+capillaries.
+
+**The arithmetic.** Up to the rounding the rule adds, subtracts, multiplies, divides and takes
+square roots of 64-bit numbers, one operation at a time and in a fixed order, and compares; a
+square is a product, and no floating-point numbers are summed over an axis. A processor can
+round each of these in one way only. A test reads the syntax tree of `tubes.py` and holds the
+exact set of numpy names that it uses, with no power operator and no matrix product among its
+operators; the module imports numpy alone. So the same tables are meant to give the same arrays
+on every machine. That is argued and held by stored digests, not shown: three digests of the
+arrays of one planted set of 47 tubes (`tests/test_octa_tubes.py`) and one of all arrays of the
+truth of a stand-in network of the tests (`tests/test_octa_truth.py`), which hold on Python
+3.11, 3.12 and 3.13 with two versions of numpy on one machine, those of the tubes also with
+numpy held to its baseline instructions. No second machine has run them. The promise is about
+drawing the arrays from the files of a network: a network that a generator grows would differ in
+its last digits between processors, as a node table does (section 8), and so would its truth.
+
+**The grid.** A volume has the axes (depth, row, column), so `array[k]` is an en face plane.
+Across it has the A-scans of the scene at rest: `a_scans` rows and as many columns at the pitch
+1000 `field_mm` / `a_scans` um, row 0 at the superior edge and column 0 at the smallest x, as in
+every picture. Voxel (k, i, j) so lies under pixel (i, j) of every picture and label of a scan
+that did not move, where a picture has one pixel an A-scan, as the pictures of the six presets
+have; where the params of a run give a preset another number of pixels, the volumes stay on the
+A-scans, and a pixel and a voxel meet in millimetres only. Along depth it has the depth cells of
+the instrument (13.4): cell c holds the depths from 5 c to 5 c + 5 um below the inner limiting
+membrane of the layer model, which is the zero of the column `depth` of a network and not the
+surface `z_ilm` of its layer file, and index k of an array is cell `first_cell` + k. A voxel is
+a half-open box: it has its top, its superior face and its face of smaller x. A volume begins at
+cell `FIRST_CELL` = -4, 20 um above the membrane, and has `CELLS` = 64 cells, to 300 um. Where a
+lumen of a piece that can reach the field lies above or below, the axis grows by blocks of 16
+cells until it holds every lumen (`truth.depth_axis`); more than 128 cells are refused. So index
+k means one depth in every file with the standard axis, such files stack into a batch, and no
+lumen is ever cut or left out. Lumen lay between 0 and 185 um in three of the prototype fields;
+whether the standard axis holds the eyes of the model at 6 mm and about the disc is not known.
+
+A file says its grid in two arrays, in the order of its axes: `origin_mm`, the place of the
+centre of voxel (0, 0, 0) (its depth, its y and its x, in the frame of the node table), and
+`step_mm`, what one step along each axis adds: 0.005 to the depth, a negative number to y,
+because rows run from superior down, and to x a number that is negative in an eye that is
+written as a left eye. So
+
+    depth_mm, y_mm, x_mm = origin_mm + (k, i, j) * step_mm
+    (k, i, j) = floor(((depth_mm, y_mm, x_mm) - origin_mm) / step_mm + 0.5)
+
+without a branch for a left eye. Every array of a volume file of such an eye is flipped along
+its column axis as it is written, as its pictures are (`truth.flipped`), and the x of a shift
+changes its sign; the files of a network are never flipped.
+
+**The arrays of a truth file** (`truth.VOLUMES` is their dictionary, and that of the two other
+volume files):
+
+| Array | Type | Unit or codes | No vessel | What it is | Where several pieces have lumen |
+|---|---|---|---|---|---|
+| `lumen` | uint16 | units; the share is `lumen / 20480` | 0 | the part of the voxel that lies inside the lumen of any piece | the union, counted once |
+| `vessel` | uint8 | 0, 1 | 0 | the hard label: 1 where `lumen >= 10240` or a centre line passes | either makes it 1 |
+| `piece` | int32 | row of the segment table | -1 | the widest piece with lumen in the voxel | the larger lumen radius; among equals the earlier row |
+| `kind` | uint8 | 1 artery, 2 vein, 3 capillary | 0 | the kind of `piece` | as `piece` |
+| `bed` | int8 | 0 nerve fibre layer, 1 superficial, 2 intermediate, 3 deep, 4 between beds | -1 | the bed of `piece`. Every drawn artery and vein has bed 1, wherever it lies, by the role table of the exchange format: bed 1 is not the superficial capillaries alone | as `piece` |
+| `calibre_um` | float32 | um | 0 | the lumen diameter of `piece` | as `piece` |
+| `centreline` | int32 | row of the segment table | -1 | the widest piece whose axis passes through the voxel | the larger lumen radius; among equals the earlier row |
+| `kinds` | uint8 | bits: 1 artery, 2 vein, 4 capillary | 0 | every kind that has lumen in the voxel | all are named |
+| `beds` | uint8 | bit `1 << bed` | 0 | every bed that has lumen in the voxel | all are named |
+| `layer` | uint8 | 0 to 11 | every voxel has one | how many of the eleven surfaces of the layer file lie at or above the centre of the voxel, at the centre of its A-scan: 0 above `z_ilm`, 1 the nerve fibre layer, 2 the ganglion cell layer, 3 the inner plexiform, 4 the inner nuclear, 5 the outer plexiform layer, and so on to 11 below `z_bm` | does not depend on pieces |
+| `origin_mm`, `step_mm` | float64, three numbers each | mm | | the grid, as above | |
+| `first_cell`, `lines` | int64, one number each | | | the number of the first depth cell, and the sample lines along one side of an A-scan | |
+
+`lumen` is a whole number of units and not a floating-point share, so that the lumen of a field
+is one whole number whatever the bands and the order of the pieces, and no voxel that the chords
+reach is stored as 0. One kind a voxel is not the whole truth, which is why a file has `kinds`
+and `beds`: in the prototype fields 12,800 to 18,900 of 337,000 to 407,000 lumen voxels hold two
+kinds and 761 to 1,341 an artery and a vein, and a score of arteries against veins has to be
+able to leave those out. `truth.check(arrays, segments)` holds that the arrays are of one mind:
+`lumen`, `piece`, `kind`, `bed`, `calibre_um`, `kinds` and `beds` say "none" in the same voxels,
+`kinds` has the bit of `kind` and `beds` that of `bed`, `vessel` is the rule above on the stored
+arrays, and `kind`, `bed` and `calibre_um` are those of row `piece` of the segment table. Not in
+a file: a speed (a network of the package's format need not carry a solved flow), a number for a
+whole drawn vessel (the format has none; `strand` of the segment table names the vessel between
+two junctions on every piece of a bed), and the avascular zone.
+
+**Beside the truth, and never called truth.** The instrument draws every piece as a level tube
+with the radius that its preset draws (13.4): its depth cells are another raster than the true
+tubes, and another owner's. `truth.cells(scene, first_cell, cells)` gives what those cells hold
+over the field, on the depth axis of the truth: `cover` (bytes, on the fine pixels of the field:
+the share of a fine pixel that lies over lumen in the cell, times 255, byte for byte what
+`Scene.cell` gives) and, for every slab of the preset, the cells of the slab at every A-scan
+(`slab_first_<slab>`, `slab_end_<slab>`: index n belongs when first <= n < end). The cover stays
+on fine pixels because the lumen label of a slab is the largest cover over its cells on fine
+pixels: averaged over the sixteen fine pixels of an A-scan first, the largest value fell short
+of the label by 0.047 on average and by up to 0.548 in a pixel of one prototype field.
+`truth.against_cells` counts where the two rasters part.
+
+`truth.shown(scene, shot, first_cell, cells)` says for one scan where it could have shown flow:
+`shown` is 1 where, in at least one volume of the scan, the A-scan read a signal above 0 in the
+depth cell before any noise and saw looks there (`acquire.cells_at_a_scans`,
+`acquire.looks_seen`), and the volume left some of that flow: no blink took its B-scan, and the
+reflectance of the scan did not take the flow to nothing, as it does a decade below the median
+scan (`compose.flow_factor`). In a preset of one volume the band of a blink is 0; with two
+volumes it keeps what the second volume read. A dark line or a shadow that only dims a vessel
+does not change it. It depends on the beam of the scan, the looks and the inset of the preset,
+the flow weights, the shifts, the blinks and the reflectance, and not on noise, speckle, tails,
+their removal, the display or the slabs. So it is a mask to lay on the truth and no label: the
+beam is wider than a capillary, so it is also 1 beside a vessel (in three prototype fields
+629,000 to 696,000 voxels were shown that hold no lumen, where 337,000 to 407,000 hold lumen),
+and it does not say that a vessel stands out from the noise or from a tail, which
+`visible_<slab>` says for a slab (13.7) and nothing says in depth. Among 2,400 scans that the
+randomiser drew for three presets no A-scan lay a decade below the median scan (the lowest 0.81
+to 0.87 decades), and 44 of 400 seeds had a blink: with the ranges of the randomiser it is the
+blink that the second condition takes out. The file of a scan also holds `shift_px`, the shift
+of every A-scan in whole fine pixels as the record of the shot has it (13.5): the A-scan at
+(row, column) read `cover` at the fine columns C + sx and the fine rows R - sy of its own fine
+pixels (R, C), in the frame of the picture as written. A shift reaches six A-scans and `cover`
+holds the field and nothing beside it, so an A-scan near the border may have read beside the
+field, which no file holds; `truth.displaced(shift_px)` counts the A-scans that read another
+place and those that read beside the field. **The truth of a scene is the scene at rest.** For
+a scan in which no A-scan was displaced, voxel (k, i, j) of `shown` is voxel (k, i, j) of the
+truth. The truth as a displaced scan read it is in no file: `truth.volume(..., shifts=...)`
+draws it from the shifts of one volume, with the `layer` of the A-scan's own place.
+
+**The crossings** (`truth.crossings`). The description of a network lists the places where a
+drawn artery crosses a drawn vein in the plane, each with the order that the eye planned
+(`artery_on_top`); no capillary is in that list, and it names no piece and no depth. The order
+in the volume is measured, not copied: for every listed place in the field, the pair of a drawn
+artery piece and a drawn vein piece whose axes cross in the plane nearest the place, within
+`CROSSING_REACH_UM` = 2 um, gives the depth of each axis at the crossing point and the two
+radii. `artery_above` is 1 where the axis of the artery is the shallower and 0 where that of the
+vein is; the gap is the distance of the two axes along depth less both radii, and below 0 the
+lumens lie through each other. Where no two pieces are found, or the two axes have one depth,
+`artery_above` is -1. The pieces are found by geometry because a description does not name the
+rows of the two vessels, and the 2 um are assumed: in the lists of the six prototype networks
+all 475 crossings in the fields had two pieces that cross within 2 um of the listed place, 461
+in the listed order and 14 in the other, and in 5 the lumens lay through each other. The A-scan
+of a place is the one whose half-open box holds it in the frame of the eye, counted from the
+other side for the arrays of a left eye.
+
+**The numbers of a scene** (`truth.measures`) are the columns of its row (13.8): counts of
+voxels and sums of units from the arrays, and the volume and the length of every kind and of
+every bed drawn by itself, because a sum of `lumen` over the voxels of a label is not the volume
+of a bed (13.7). `truth.tubes_of` is the one place where the numbers of the tables become those
+of the rule, so that a data set and a recipient who draws the truth again start from the same
+numbers, and `truth.digest(arrays)` is the SHA-256 of the names, types, shapes and bytes of the
+arrays of a file, which the row of a scene holds for its truth file (`truth_sha256`): it is of
+the arrays and not of the packed file, so whoever reads the file gets that digest whatever
+packed it.
+
+**What agrees with what.** To the last bit, each held by a test:
+
+- within a file, the arrays are of one mind (`truth.check`), and `kind`, `bed` and `calibre_um`
+  of a voxel are those of row `piece` of the segment table as the data set holds it;
+- `layer` is the count of the surfaces of the layer file of the network, read one A-scan and one
+  surface at a time;
+- units are conserved: the sum of `lumen` over a file is the number of steps of merged chord
+  over the field between the top and the bottom of the axis, and no lumen lies outside the axis;
+- the truth is drawn again from the files: `truth.volume` on the four files of `networks/` and
+  the numbers of the row of the scene gives the arrays of `truth/`, byte for byte, flipped for a
+  left eye; and a sample of voxels is the rule asked point by point (72 voxels of the files of a
+  data set of the tests, each within 4 units of 20,480 and at least 68 of them exactly);
+- `cover` is `Scene.cell(c).cover` over the field for every cell that the scene holds and 0 for
+  the others, and its largest value over the cells of a slab is the lumen of that slab on the
+  fine grid;
+- for a scene whose pictures have one pixel an A-scan, that largest cover over 255, averaged
+  over the sixteen fine pixels of each A-scan, is the label `lumen_<slab>` with a largest
+  difference of 0, for a scan that did not move and, once each volume reads through its shifts
+  and the volumes are averaged, for one that moved (every slab of `plex_3mm` and of
+  `angiovue_6mm_hd` on a stand-in network, in one numerical environment);
+- the six numbers of the grid in a file, in the row of its scene and in the rows of its scans.
+
+Within a stated tolerance: the units of all pieces, and of every kind and every bed drawn alone,
+times the volume of a voxel over 20,480, are the volume of the union of the tubes within 1 %
+(`VOLUME_TOLERANCE`, an assumed bound), where the union is counted by a second computation on
+lattice points, each once. Measured so: 0.994 to 1.006 for the nine groups of a stand-in network
+of the tests (65 mm of vessel; a group with less than 5 mm of vessel is held within 3 %), and
+0.997 to 1.003 for 90 planted tubes at random on A-scans of 10 um, six draws. The reference is
+not pi r^2 times the length: lumens lie inside one another at every branch and a free end is a
+ball, so a planted vessel with two branches has 1.04 of its union by that formula and four short
+vessels with free ends 0.72.
+
+What cannot hold, and is said and counted: the truth and the cells are two rasters
+(`voxels_truth_only`, `voxels_cells_only` of a row: 4,200 to 5,300 and 18,800 to 21,500 voxels
+of 337,000 to 407,000 in the prototype fields, where the level rule keeps 0.72 to 0.73 of the
+height of the steep pieces between beds); a projection of `lumen` is therefore not the lumen
+label of a slab; a sum over labels is not the volume of a bed; and the faults of depth of a
+network are shown as they are (13.7 has the last two with their sizes).
+
+**How close a share is to the true share of volume.** Along the beam `lumen / 20480` is exact to
+one step; across it is sampled. A tube along the beam is counted by whole sample lines: the
+least and the greatest number of lines inside its lumen over the places where its axis can stand
+between them, and what that is of its true cross-section (`tubes.lines_inside`, 256 x 256 places
+in one square of lines), for the three presets that carry no notice:
+
+| Preset: pitch, lines, their distance | Lumen of 4 um | 6 um | 8 um | 12 um | 40 um |
+|---|---|---|---|---|---|
+| `plex_3mm`: 10 um, 4 x 4, 2.5 um | 1 to 4: 0.50 to 1.99 | 4 to 6: 0.88 to 1.33 | 7 to 12: 0.87 to 1.49 | 16 to 21: 0.88 to 1.16 | 195 to 208: 0.97 to 1.03 |
+| `plex_6mm`: 12 um, 8 x 8, 1.5 um | 4 to 7: 0.72 to 1.25 | 10 to 14: 0.80 to 1.11 | 20 to 24: 0.90 to 1.07 | 47 to 52: 0.94 to 1.03 | 551 to 565: 0.99 to 1.01 |
+| `angiovue_6mm_hd`: 15 um, 8 x 8, 1.875 um | 2 to 5: 0.56 to 1.40 | 7 to 12: 0.87 to 1.49 | 13 to 16: 0.91 to 1.12 | 30 to 37: 0.93 to 1.15 | 353 to 363: 0.99 to 1.02 |
+
+A test plants a lumen of 6 um with its axis on a line, between two lines and between four and
+holds 5, 6 and 4 lines exactly. Level tubes are nearer: single tubes of 6, 12 and 40 um, 60 um
+long, at random places on A-scans of 10 um had 0.93 to 1.11, 0.94 to 1.04 and 0.992 to 1.002 of
+their volume along the rows and 0.989 to 1.007 or nearer at 30 degrees to them (a sample of 4 to
+24 places a case, taken with an earlier form of the rule before its rounding). So no bias shows;
+one thin vessel along the rows, the columns or the beam can be off by a tenth to a third of its
+volume, and a lumen of 4 um along the beam by half; a bed is not. A threshold on `lumen` other
+than that of `vessel` moves with the lines and is the rule of whoever sets it.
+
+**What is refused.** `ValueError` names it, at the doors `tubes.check_tubes` and `tubes.shares`
+and `truth.depth_axis`, `volume`, `check`, `measures`, `crossings`, `cells`, `against_cells`,
+`shown`, `displaced` and `flipped`: tables without a column that is read, a description without
+its field, a layer file without one of the eleven surfaces, a place or a radius that is no
+finite number (by the first row of the segment table that has it), a pitch above 20 um, shifts
+of another shape than the A-scans or beyond 127 fine pixels, a depth axis of more than 128
+cells, a depth step of 16 um or more, arrays that are not on the grid of the centre and the
+field that `measures` is given, a listed crossing whose place is no finite number, and the scene
+of a network of before the exchange format, which has six surfaces and gets no truth. A network
+holds the pieces whose middle lies in its field and margin, so a piece just outside can reach
+in by half its length and its radius, and the tables do not have it: the field of a truth has to
+lie inside the field and margin of its network with the widest lumen radius and half the longest
+piece of the tables to spare on every side, and with the largest shift for a truth that is drawn
+through shifts.
+
+**What waits.** For networks of eyes of the model: every size and every second of a truth of an
+eye, the reach of the depth axis at 6 mm and about the disc, and the 2 um within which the
+pieces of a crossing are looked for; the rows of the two drawn vessels of a crossing in the
+description of a network, with which they would not have to be found by geometry; and a count of
+vessels that run through each other away from a crossing of an artery and a vein. Not built,
+and nothing of it is in a data set: a volume of signal, which would be of a scan and have
+folders of its own (`tubes.shares` already takes another depth step and the shifts of a scan, so
+that the truth on such a grid would be the same code; a test holds a step of 12.5 um); one truth
+for a scan of two volumes that read different places (a share can be averaged, a kind cannot);
+a speed in every voxel; a number for a whole drawn vessel; and the avascular zone as a volume.
+What a truth costs is in 13.11.
 
 ## 14. References
 

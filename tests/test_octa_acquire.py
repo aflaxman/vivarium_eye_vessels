@@ -2702,7 +2702,8 @@ def test_the_unit_of_a_picture_with_a_speckle_that_is_correlated_along_depth() -
     assert plateau_gain(three_pairs) == pytest.approx(
         reference_column(three_pairs), rel=1e-12
     )
-    assert 1.2 < plateau_gain(three_pairs) < looks_gain(0.35, 8, "weibull", 3) - 0.05
+    above = looks_gain(0.35, three_pairs.looks_max, "weibull", 3)
+    assert 1.2 < plateau_gain(three_pairs) < above - 0.05
     # twelve looks are seen in a column of twelve cells by the one rule, of which the
     # last is seen in part, and of twelve by the other
     twelve = dataclasses.replace(eleven, looks_max=12.0)

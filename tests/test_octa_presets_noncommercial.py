@@ -886,8 +886,12 @@ def test_no_number_of_the_two_sets_stands_outside_the_files_under_the_notice() -
     bright line, the speckle of a preset); a field whose name is written as the code
     does not write it, without its underscores or shortened; a number whose preset and
     whose field are named in another line or sentence than it stands in, as on the
-    line before it in a source or in the head of a table; and a preset that reaches a
-    test through a helper that names it, where the test compares no field of it. The
+    line before it in a source or in the head of a table; a preset that reaches a
+    test through a helper that names it, where the test compares no field of it; a
+    preset that is named otherwise than its name is written (``angiovue_3mm`` in
+    capitals, or said by its device and its field; a Triton is read by its word in any
+    case); a number with its unit or a letter written against it; and a number with a
+    decimal comma. The
     numbers of the three presets that rest on no data set, or on ROSE-1 alone, are not
     numbers of the two sets, and this reading does not look for them: that none is
     written out as a value of its preset is held by review. What the tests and the

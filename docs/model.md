@@ -3467,7 +3467,7 @@ picture of this instrument; pictures of two earlier forms of the chain were told
 at once, by judges that were AI vision models, not ophthalmologists or trained graders.
 
 **Assumed, by the evidence of the presets** (each is an `A` entry): the speed `flow_v_ref`; the
-travel of the beam, `scan_duty` 0.85; that the lumen scatters and not the column of red cells
+travel of the beam, `scan_duty`; that the lumen scatters and not the column of red cells
 (`scatter_inset_um` 0); the beam of Triton and of PLEX Elite, carried from AngioVue;
 `flow_coupling`; the cut of Triton; a straight display; the repeats of PLEX Elite at 6 mm, which
 were not found in the publications (repeats are recorded and read by nothing); the steps and

@@ -157,8 +157,10 @@ run ends there, by the name of the eye, of the scene or of the scan, and what it
 before stays.
 
 The command reads no real picture and writes none. Lengths are mm in the tables and
-um where a name says so; places are in the frame of the growth engine (the fovea at
-the origin, the optic disc at positive x, +y superior).
+um where a name says so, but for what a network says of its eye (``anat_<name>`` and
+``trait_<name>`` of the table of the eyes), which is in the units of the model that
+made the network; places are in the frame of the growth engine (the fovea at the
+origin, the optic disc at positive x, +y superior).
 """
 
 from __future__ import annotations
@@ -278,6 +280,21 @@ _PARAMETERS_OF = {
     "layers": "layers",
     "capillaries": "bed_params",
 }
+# What each of those sections gives values for, as a README says it.
+_MODEL_OF = {
+    "plexus": "the growth engine",
+    "geometry": "the vessel geometry",
+    "layers": "the layer model",
+    "capillaries": "the capillary model",
+}
+# What a network of the capillary model draws of the arterioles and venules of its
+# eye, by the name of the rule in its description (``drawn``): the two rules that the
+# package has (``retina.wiring``).
+_DRAWN_BY_THE_RULE = {
+    "stems": "it keeps the wider vessels as they are and lets every thinner vessel that "
+    "leaves one of them end in a short stem",
+    "every row": "it draws every one of them as it is",
+}
 # What is said of a run that is to grow its eyes with a solved flow.
 _NO_FLOW_OF_A_GROWN_EYE = (
     "An eye that is grown is scanned without a solved flow (flow, --flow): the solve of "
@@ -358,6 +375,22 @@ _TEST_PARTS = {
 _NO_REAL_PICTURE = (
     "No picture and no label of a real data set is in this data set, and none was read "
     "to make it: what the real sets gave is numbers, which stand with their citations."
+)
+# Where the documents of the package say what its eyes and their capillary beds are
+# known to miss, what was measured on the beds, on what the numbers of the beds were
+# set, and what the real data and their terms are. The README of a data set points
+# there, and a test holds each of these sections against the documents.
+_IN_THE_REPOSITORY = "in the repository of the package"
+_KNOWN_DIFFERENCES = "`docs/model.md`, section 10,"
+_BEDS_MEASURED = "`docs/validation.md`, section 3.9,"
+_BEDS_SET_ON = "`docs/model.md`, section 12.13"
+_REFERENCE_DATA = "`docs/validation.md`, section 1,"
+# What the document of the model says there of the numbers of the capillary beds and
+# of the test parts of real label sets, with the names of the sets as a README has them.
+_BEDS_AND_TEST_PARTS = (
+    "none leans on a test part of a real label set, not on the test folder of ROSE-1, "
+    "not on the regions 31 to 55 of the traced regions of Giarratano et al. 2020, and "
+    "not on OCTA-500"
 )
 # The policy whose cut is calibrated on pictures (labels.CALIBRATIONS); a calibration
 # is one for pictures whose pixel has its size to this many um, a nanometre.
@@ -507,6 +540,13 @@ _SETTINGS = (
         "(row offsets, a local background).",
     ),
 )
+# What a piece of vessel is that is longer than a label takes a piece to be, and what
+# that costs a label: the data dictionary and the README say it in these words.
+_LONGER_PIECE = "longer than 15 um in space"
+_WHAT_A_LONGER_PIECE_COSTS = (
+    "a label takes the slab of a piece from the depth cells at its middle, which a longer "
+    "piece leaves along its course"
+)
 _COUNTS_OF_SCENE = (
     Column(
         "segments_in_field",
@@ -531,9 +571,7 @@ _COUNTS_OF_SCENE = (
         "segments_over_15um",
         _WHOLE,
         "count",
-        "Of those, pieces that are longer than 15 um in space: a label takes the "
-        "slab of a piece from the depth cells at its middle, which a longer piece "
-        "leaves along its course.",
+        f"Of those, pieces that are {_LONGER_PIECE}: {_WHAT_A_LONGER_PIECE_COSTS}.",
     ),
     Column(
         "segments_without_speed",
@@ -734,7 +772,10 @@ TABLES: dict[str, tuple[str, tuple[Column, ...]]] = {
                 _TRUTH,
                 "",
                 "Whether the network of the scene carries a solved flow. Without one "
-                "every vessel is rendered as if its blood were fast.",
+                "every vessel is rendered as if its blood were fast, with its full "
+                "signal, but for a piece to which the network gives a speed all the "
+                "same, which is rendered by that speed: segments_without_speed counts "
+                "the pieces that have none.",
             ),
             Column(
                 "network_parameters",
@@ -799,14 +840,29 @@ TABLES: dict[str, tuple[str, tuple[Column, ...]]] = {
                 "Every other number that the description of the networks gives among "
                 "the landmarks of the eye, under its name there: a place as two "
                 "columns, <name>_x and <name>_y, and what lies inside an entry under "
-                "the names of both. Lengths are mm.",
+                "the names of both, as the traits of the individual eye under "
+                "anat_eye_<name>. Lengths are mm, and what is no length has no unit. "
+                "Every network of the exchange format gives two such traits, the "
+                "factors on the lumens of the eye and of its veins (anat_eye_caliber, "
+                "anat_eye_vein_to_artery). Of an eye that the package grew the columns "
+                "hold the radius of the optic cup and every trait that the growth "
+                "engine drew for the eye: lengths in mm, ratios in radii of the disc, "
+                "an elongation and a count, which is written as a number. The function "
+                "`anatomy` of the module vivarium_eye_vessels.retina.plexus explains "
+                "each name.",
             ),
             Column(
                 "trait_<name>",
                 _NUMBER,
                 "",
                 "Every number that the description of the networks gives among the "
-                "traits of the eye, under its name there.",
+                "traits of the eye, under its name there, in the unit of the model that "
+                "made the network, which need not be that of the tables. A network of "
+                "the capillary model of the package gives the traits of its layer "
+                "model: lengths in um and not in mm, angles in degrees, a blood flow in "
+                "uL per minute, and factors and a share of a turn without a unit. The "
+                "class `Layers` of the module vivarium_eye_vessels.retina.layers "
+                "explains each name with its unit.",
             ),
             Column(
                 "scenes",
@@ -897,7 +953,9 @@ def other_files(
         "exists for and whether it has a form on the fine grid.",
         "scans/<id>.json": "The row of one scan: the columns of scans.parquet under "
         "their names, and under `network` what the description of its network says of "
-        "the eye (seed, landmarks, traits), of which eyes.parquet is made.",
+        "the eye (seed, landmarks, traits), of which eyes.parquet is made, and under "
+        "`drawn` there, where the description says it, by which rule the network draws "
+        "the arterioles and venules of the eye, with what the rule kept of them.",
         "times/<id>.json": "The seconds that the steps of the scan took. No table "
         "reads them: two runs of one data set differ in these files alone.",
         "labels/<id>.npz": "Every label of the scan on the grid of its pictures, as a "
@@ -936,7 +994,8 @@ def other_files(
 
 # What the pictures are known not to show as real ones do. Each sentence stands for a
 # finding of the experiments with which the instrument was designed, on networks that
-# stood in for those of a capillary model; none was measured again for a data set.
+# stood in for those of a capillary model: none was measured on a network of the
+# capillary model of the package, and none again for a data set.
 KNOWN_MISSES: tuple[str, ...] = (
     "The brightness of capillaries against wide vessels and the fullness of a slab are "
     "not met together: with every vessel rendered as if its blood were fast, the slabs "
@@ -3830,6 +3889,16 @@ def _shown(value: Any) -> str:
     return f"{value:g}" if _is_number(value) else str(value)
 
 
+def _over_the_scenes(closed: _Closed, *columns: str) -> tuple[str, list[int]]:
+    """Counts of a scene (``_COUNTS_OF_SCENE``) summed over the scenes of a data set, in
+    the order of ``columns``, with those scenes in words: "the one scene" or "the 12
+    scenes". What a row counts of its scene is the same in every scan of the scene, so
+    a scene is counted once."""
+    scenes = {(row["eye"], row["field"], row["preset"]): row for row in closed.rows}
+    sums = [sum(int(row[column]) for row in scenes.values()) for column in columns]
+    return ("the one scene" if len(scenes) == 1 else f"the {len(scenes):,} scenes"), sums
+
+
 def _pictures_of(closed: _Closed) -> dict[str, tuple[str, str]]:
     """The kinds of picture file that a data set has, of those of ``PICTURES``."""
     settings = closed.settings
@@ -3869,7 +3938,10 @@ def _dictionary(closed: _Closed) -> str:
         *_wrapped(
             f"Simulated OCTA pictures with labels, format version {FORMAT_VERSION} of the "
             "data set. Lengths are mm in the tables, and um where the name of a column "
-            "or the unit of a label says so. Places are in the frame of the eye: the "
+            "or the unit of a label says so. What a network says of its eye, in the "
+            "columns `anat_<name>` and `trait_<name>` of `eyes.parquet`, is in the "
+            "units of the model that made the network, as those two columns say "
+            "below. Places are in the frame of the eye: the "
             "fovea is the origin, the optic disc lies at positive x and positive y is "
             "superior. A number that is not defined for a row is empty there. "
             "`README.md` says how the data were made and what they are not."
@@ -4050,6 +4122,62 @@ def _of_what_moved(closed: _Closed) -> list[str]:
     ]
 
 
+def _of_grown_eyes(closed: _Closed, scenes: Mapping[Any, Mapping[str, Any]]) -> str:
+    """What a README says of the eyes that a run grew and of the networks that were
+    made of them, one for every scene: that the number of an eye is its seed, with
+    which parameters the models of an eye ran, and by which rule a network draws the
+    arterioles and venules of its eye, as far as the descriptions of the networks say
+    one rule."""
+    one_eye = len(closed.eyes) == 1
+    if one_eye:
+        said = (
+            "The eye of this data set was grown by the growth engine of the package "
+            "from its number, which is its seed, and "
+        )
+    else:
+        said = (
+            f"The {len(closed.eyes):,} eyes of this data set were grown by the growth "
+            "engine of the package, each from its number, which is its seed, and "
+        )
+    if len(scenes) == 1:
+        said += "the network of its one scene was made by the capillary model of the package."
+    else:
+        said += (
+            f"the networks of {'its' if one_eye else 'their'} {len(scenes):,} scenes were "
+            "made by the capillary model of the package, one for every scene."
+        )
+    said += (
+        " The growth engine, the vessel geometry, the layer model and the capillary "
+        "model ran with the defaults of the package"
+    )
+    replaced = [name for name in _OF_THE_EYE if closed.settings["params"].get(name)]
+    if replaced:
+        of_models = [f"{_MODEL_OF[name]} (`{name}`)" for name in replaced]
+        said += (
+            ", but for the values that the params of the run give for "
+            f"{_joined(of_models, mark='')}, which `dataset.json` holds under `params`"
+        )
+    said += "."
+    drawn = (row[_ROW_NETWORK].get("drawn") for row in scenes.values())
+    rules = list(
+        dict.fromkeys(
+            record["rule"]
+            for record in drawn
+            if isinstance(record, Mapping) and isinstance(record.get("rule"), str)
+        )
+    )
+    if len(rules) == 1:
+        does = _DRAWN_BY_THE_RULE.get(rules[0])
+        said += (
+            " A network draws the arterioles and venules of its eye by the rule "
+            f"`{rules[0]}` of the capillary model"
+            + (f": {does}" if does else "")
+            + ". The row of a scan in `scans/` says how much of its eye the rule kept "
+            "(under `network`, and `drawn` there)."
+        )
+    return said
+
+
 def _what_the_pictures_are(closed: _Closed) -> list[str]:
     """The section of a README on the presets, the eyes, the scans, what moved in them
     and the networks."""
@@ -4099,11 +4227,21 @@ def _what_the_pictures_are(closed: _Closed) -> list[str]:
                 "pieces."
             )
     else:
-        source = (
-            f"The eyes of this data set were grown by the growth engine of the package, "
-            f"and their {_counted(len(scenes), 'network')} made by its capillary model."
-        )
-        size = f"Together they have {nodes:,} nodes and {segments:,} pieces."
+        source = _of_grown_eyes(closed, scenes)
+        if len(scenes) == 1:
+            size = f"The network has {nodes:,} nodes and {segments:,} pieces."
+        else:
+            size = f"Together the networks have {nodes:,} nodes and {segments:,} pieces."
+    kept = ""
+    if networks["kept"]:
+        kept = " The four files of the network of every scene are in `networks/`."
+        if not networks["given"]:
+            kept += (
+                " The description of each holds the parameters with which the network "
+                "was made, those of the layer model and of the capillary model under "
+                "`parameters`, and those of the growth engine and of the vessel "
+                "geometry, with which its eye was made, under `provenance`."
+            )
     lines += [
         "",
         *_wrapped(
@@ -4122,12 +4260,7 @@ def _what_the_pictures_are(closed: _Closed) -> list[str]:
         *_wrapped(
             "The vessels of a scene are a network of the exchange format of the "
             "package: nodes, straight pieces of vessel with their depths, and the "
-            f"surfaces between the layers of the retina. {source} {size}"
-            + (
-                " The four files of the network of every scene are in `networks/`."
-                if networks["kept"]
-                else ""
-            )
+            f"surfaces between the layers of the retina. {source} {size}{kept}"
         ),
         "",
     ]
@@ -4177,8 +4310,12 @@ def _what_the_pictures_are_not(closed: _Closed) -> list[str]:
             "  ",
         ),
         *_wrapped(
-            "They are the pictures of one model of the vessels"
-            + (", that of the networks that were given," if given else "")
+            "They are the pictures of one model of the vessels, "
+            + (
+                "that of the networks that were given,"
+                if given
+                else "that of the growth engine and of the capillary model of the package,"
+            )
             + " and of one model of the instrument, and both are known to miss what "
             "real pictures show (below).",
             "- ",
@@ -4200,7 +4337,8 @@ def _what_the_pictures_are_not(closed: _Closed) -> list[str]:
             f"What the pictures are known not to show as real ones do, in "
             f"{_counted(len(KNOWN_MISSES), 'point')}. Each stands for a finding of the "
             "experiments with which the instrument was designed, on networks that stood "
-            "in for those of a capillary model; none was measured again for this data "
+            "in for those of a capillary model: none was measured on a network of the "
+            "capillary model of the package, and none was measured again for this data "
             "set."
         ),
         "",
@@ -4208,6 +4346,18 @@ def _what_the_pictures_are_not(closed: _Closed) -> list[str]:
     for number, miss in enumerate(KNOWN_MISSES, start=1):
         lines += _wrapped(miss, f"{number}. ", " " * (len(str(number)) + 2))
     lines.append("")
+    if not given:
+        lines += [
+            *_wrapped(
+                "What the model of the vessels itself is known to miss is not among "
+                f"these points. {_IN_THE_REPOSITORY.capitalize()}, {_KNOWN_DIFFERENCES} "
+                "lists the known differences from real eyes, those of the arterioles "
+                "and venules that the growth engine grows and those of the capillary "
+                f"beds of a field, and {_BEDS_MEASURED} has what was measured on the "
+                "beds, row by row."
+            ),
+            "",
+        ]
     return lines
 
 
@@ -4339,13 +4489,17 @@ def _subtracting(settings: Mapping[str, Any]) -> list[str]:
 
 def _of_the_labels(closed: _Closed) -> list[str]:
     """The section of a README on the labels and on the policies behind them: what a
-    label file holds, where the display of a preset takes away what the labels do not
+    label file holds, how many pieces of the scenes are longer than a label takes a
+    piece to be, where the display of a preset takes away what the labels do not
     follow, the policies of the run, and which of them draw a whole vessel through
     what a scan took away."""
     settings = closed.settings
     names = {name: len(_labels_of(settings, name)) for name in settings["presets"]}
     counts = sorted(set(names.values()))
     used = _policies_used(settings)
+    of_scenes, (pieces, longer) = _over_the_scenes(
+        closed, "segments_in_field", "segments_over_15um"
+    )
     of_the_scan = (
         "where the scan left its marks (the copies of the vessels above a slab, bright "
         "and dark lines, blinks, displaced B-scans and the reflectance)"
@@ -4377,6 +4531,14 @@ def _of_the_labels(closed: _Closed) -> list[str]:
             "network gives a vessel, whatever its lumen. The label of the large vessels "
             f"(`{_CALIBRATED_POLICY}`) goes by a cut that is to be calibrated on "
             "pictures: where the graders of one label set stop. These are two things."
+        ),
+        "",
+        *_wrapped(
+            (f"{longer:,}" if longer else "None")
+            + f" of the {pieces:,} pieces of {of_scenes} of this data set "
+            + ("are" if longer > 1 else "is")
+            + f" {_LONGER_PIECE} (`segments_over_15um` of a row, among its "
+            f"`segments_in_field`): {_WHAT_A_LONGER_PIECE_COSTS}."
         ),
         "",
     ]
@@ -4482,6 +4644,37 @@ def _of_the_labels(closed: _Closed) -> list[str]:
     return lines
 
 
+def _of_one_picture(closed: _Closed) -> list[str]:
+    """The sentence of a README on slabs of a scan that have one and the same picture:
+    the slabs of a preset that are rendered and whose rules differ in their bottoms
+    alone, by the presets that have them, and what a picture shows of the depth between
+    two bottoms. Nothing for a data set without two such slabs."""
+    presets_with: dict[tuple[str, ...], list[str]] = {}
+    for name, of_device in closed.settings["presets"].items():
+        alike: dict[str, dict[str, str]] = {}
+        for slab in of_device["slabs"]:
+            but_for_the_bottom = dict(of_device["fields"]["slabs"][slab])
+            bottom = _text(but_for_the_bottom.pop("bottom"))
+            alike.setdefault(_text(but_for_the_bottom), {}).setdefault(bottom, slab)
+        for by_bottom in alike.values():
+            if len(by_bottom) > 1:
+                presets_with.setdefault(tuple(by_bottom.values()), []).append(name)
+    if not presets_with:
+        return []
+    such = [f"{_joined(slabs)} of {_joined(names)}" for slabs, names in presets_with.items()]
+    return [
+        "",
+        *_wrapped(
+            "It is no mistake of a file where two slabs of a scan have one and the same "
+            "picture, pixel for pixel: two slabs of a preset that begin at one surface "
+            f"and differ in their bottoms alone, as {_joined(such, mark='')} do, have it "
+            "when nothing that a picture shows lies between their bottoms, neither lumen "
+            "nor a part of a noise zone of the preset nor tissue that a bright line "
+            "raises (`dataset.json` has the bounds of the slabs and of the noise zones)."
+        ),
+    ]
+
+
 def _of_the_slabs(closed: _Closed) -> list[str]:
     """The section of a README on the slab rules, on where they come from and on which
     slab is the picture of which test of the evaluation harness."""
@@ -4505,6 +4698,7 @@ def _of_the_slabs(closed: _Closed) -> list[str]:
             for slab in of_device["slabs"]
         ]
         lines += _wrapped(f"`{name}`: {'; '.join(parts)}.", "- ", "  ")
+    lines += _of_one_picture(closed)
     lines += ["", "Where the cut between the superficial and the deep slab comes from:", ""]
     for name, of_device in settings["presets"].items():
         if _CUT in of_device["replaced"]:
@@ -4548,24 +4742,48 @@ def _of_the_slabs(closed: _Closed) -> list[str]:
 
 
 def _of_the_flow(closed: _Closed) -> list[str]:
-    """The section of a README on whether the networks carry a solved flow."""
+    """The section of a README on whether the networks carry a solved flow, with what
+    the rows count of the pieces that are rendered otherwise than that says: in
+    networks with a solved flow the pieces without a speed and those at rest, and in
+    networks without one the pieces that have a speed all the same."""
+    of_scenes, (pieces, without, at_rest) = _over_the_scenes(
+        closed, "segments_in_field", "segments_without_speed", "segments_with_speed_0"
+    )
+    of_all = f"of the {pieces:,} pieces of {of_scenes} of this data set"
     if closed.settings["networks"]["flow"]:
         text = (
-            "The networks of this data set carry a solved flow: every vessel has the "
-            "speed of its blood, and a slow vessel gives less signal than a fast one "
-            "(`flow_solved` is true in every row)."
+            "The networks of this data set carry a solved flow (`flow_solved` is true in "
+            "every row): a piece of vessel is rendered by the speed of its blood, and a "
+            "slow vessel gives less signal than a fast one. The command solved no flow: "
+            "the speeds are those with which the networks were given. A piece without a "
+            "speed is rendered with its full signal, and a piece whose blood is at rest "
+            f"gives none: {without:,} and {at_rest:,} {of_all} (`segments_without_speed` "
+            "and `segments_with_speed_0` of a row)."
         )
-    else:
+    elif without == pieces:
         text = (
             "The networks of this data set carry no solved flow (`flow_solved` is false "
             "in every row): every vessel is rendered as if its blood were fast, with "
             "its full signal. The slabs are then fuller than real ones."
         )
+    else:
+        with_speed = pieces - without
+        text = (
+            "The networks of this data set carry no solved flow (`flow_solved` is false "
+            f"in every row). {with_speed:,} {of_all} "
+            + ("has" if with_speed == 1 else "have")
+            + " a speed all the same, with which the networks were given: such a piece "
+            "is rendered by its speed, and a piece without one as if its blood were "
+            "fast, with its full signal (`segments_without_speed` of a row counts the "
+            "pieces without a speed)."
+        )
     return ["## The flow", "", *_wrapped(text), ""]
 
 
 def _of_the_fields(closed: _Closed) -> list[str]:
-    """The section of a README on the fields of view and on the fixation offset."""
+    """The section of a README on the fields of view, on what is known of a field away
+    from the fovea, and on the fixation offset of a scene, which a network that is
+    given bounds and a network that is made for the scene does not."""
     settings, rows = closed.settings, closed.rows
     fields = settings["fields"]
     away = [name for name in fields if name != "fovea"]
@@ -4574,9 +4792,13 @@ def _of_the_fields(closed: _Closed) -> list[str]:
         text += (
             f" {_joined(away)} "
             + ("lies" if len(away) == 1 else "lie")
-            + " away from the fovea. The capillary pattern of the model was built and "
-            "measured on fields within 0.5 mm of the fovea only: of a picture away "
-            "from it less is known, and nothing of it was held against a real one."
+            + " away from the fovea. The report of the capillary beds of the package "
+            "(`vnv_capillary_report`) measured them about the fovea in every eye of "
+            "its run and, farther out, in fewer eyes and for fewer quantities: in a "
+            "wider field at the fovea, on the nerve head and in the temporal periphery "
+            f"({_IN_THE_REPOSITORY}, {_BEDS_MEASURED} has what it found). Of a picture "
+            "away from the fovea less is known, and nothing of it was held against a "
+            "real one."
         )
     else:
         text += " Every picture is of a field about the fovea."
@@ -4586,12 +4808,21 @@ def _of_the_fields(closed: _Closed) -> list[str]:
             1000.0 * math.hypot(row["fixation_x_mm"], row["fixation_y_mm"])
             for row in scenes.values()
         )
+        if settings["networks"]["given"]:
+            cut = (
+                f"each cut at {_FIXATION_MOST_MM:g} mm and at what a network that is "
+                "given leaves room for"
+            )
+        else:
+            cut = (
+                f"each cut at {_FIXATION_MOST_MM:g} mm; the network of a scene is made "
+                "about the centre that holds its offset"
+            )
         text += (
             " A real picture is not centred to the pixel: the centre of a scene lies "
             "off the centre of its field by a fixation offset, two normal numbers "
-            f"with a standard deviation of {FIXATION_SD_MM:g} mm along each axis, each "
-            f"cut at {_FIXATION_MOST_MM:g} mm and at what a network that is given "
-            f"leaves room for. In this data set it is {float(np.median(offsets)):.0f} "
+            f"with a standard deviation of {FIXATION_SD_MM:g} mm along each axis, "
+            f"{cut}. In this data set it is {float(np.median(offsets)):.0f} "
             f"um in the median and {offsets[-1]:.0f} um at the most (`fixation_x_mm`, "
             "`fixation_y_mm`)."
         )
@@ -4602,7 +4833,9 @@ def _of_the_fields(closed: _Closed) -> list[str]:
 
 def _of_test_data(closed: _Closed) -> list[str]:
     """The section of a README on what the numbers behind the pictures and the labels
-    have seen of the test parts of real label sets."""
+    have seen of the test parts of real label sets. For eyes that were grown it says
+    where the documents of the package give the numbers of the vessels, and what they
+    say of those of the capillary beds and of test parts."""
     settings = closed.settings
     entries = _evidence_of(closed)
     lines = ["## What the pictures have seen of test data", ""]
@@ -4678,12 +4911,26 @@ def _of_test_data(closed: _Closed) -> list[str]:
             ),
             "",
         ]
+    if not settings["networks"]["given"]:
+        lines += [
+            *_wrapped(
+                "The eyes of this data set and their networks were made with numbers of "
+                "their own: those of the growth engine, of the vessel geometry, of the "
+                "layer model and of the capillary model of the package. What they rest "
+                f"on is said in the documents of the package ({_IN_THE_REPOSITORY}, "
+                f"`docs/model.md`; {_REFERENCE_DATA} has the real data and their terms). "
+                f"Of the numbers of the capillary beds {_BEDS_SET_ON}, says that "
+                f"{_BEDS_AND_TEST_PARTS}."
+            ),
+            "",
+        ]
     return lines
 
 
 def _of_the_real_data(closed: _Closed) -> list[str]:
     """The section of a README on the real data sets that the evidence of the numbers
-    names, each with its citation and its terms."""
+    names, each with its citation and its terms. For eyes that were grown it says that
+    these are the sets of the instrument and of its labels."""
     lines = [
         "## The real data behind the numbers",
         "",
@@ -4707,6 +4954,15 @@ def _of_the_real_data(closed: _Closed) -> list[str]:
             text += f" {_TERMS[name]}"
         lines += _wrapped(text, "- ", "  ")
     lines.append("")
+    if not closed.settings["networks"]["given"]:
+        lines += [
+            *_wrapped(
+                "These are the sets behind the numbers of the instrument and of its "
+                "labels. What the numbers of the eyes and of their networks rest on is "
+                "in the documents of the package, as the section before this one says."
+            ),
+            "",
+        ]
     return lines
 
 
@@ -5178,8 +5434,9 @@ def _params_of(path: Path | None) -> Any:
     "--flow",
     is_flag=True,
     help="The networks that are given carry a solved flow. Without it every vessel is "
-    "rendered as if its blood were fast. An eye that is grown is scanned without one: "
-    "with this option a run needs --networks.",
+    "rendered as if its blood were fast, but for a piece to which a network gives a "
+    "speed all the same. An eye that is grown is scanned without one: with this option "
+    "a run needs --networks.",
 )
 @click.option(
     "--fine-labels", is_flag=True, help="Write the labels on the fine grid as well."

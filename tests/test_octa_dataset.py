@@ -32,6 +32,7 @@ What is held:
 
 import dataclasses
 import hashlib
+import inspect
 import json
 import math
 import os
@@ -53,6 +54,7 @@ import yaml
 from click.testing import CliRunner
 from octa_helpers import (
     PATTERN,
+    REPOSITORY,
     Tables,
     as_format,
     forked_tree,
@@ -66,12 +68,22 @@ from octa_presets_noncommercial import NUMBERS as UNDER_NOTICE
 from octa_presets_noncommercial import SET_OF_THE_NOISE, SET_OF_THE_TRITONS
 from PIL import Image
 
-from vivarium_eye_vessels.octa import acquire, dataset, labels, presets, randomise
+from vivarium_eye_vessels.octa import (
+    acquire,
+    dataset,
+    labels,
+    presets,
+    randomise,
+    scene,
+    surfaces,
+)
 from vivarium_eye_vessels.octa.presets import PRESETS, preset
 from vivarium_eye_vessels.retina import geometry, interchange
+from vivarium_eye_vessels.retina import layers as layer_model
 from vivarium_eye_vessels.retina import network as provenance
-from vivarium_eye_vessels.retina import plexus
+from vivarium_eye_vessels.retina import plexus, wiring
 from vivarium_eye_vessels.retina.dataset import DatasetError, UnusableDirectory
+from vivarium_eye_vessels.vnv import capillary_report
 
 # The small pattern in the place of that of a preset, as the params of a run give it.
 SMALL = {"presets": {"angiovue_3mm": dict(PATTERN)}}
@@ -297,6 +309,19 @@ def section(readme: str, heading: str) -> str:
 def sentences(text: str) -> str:
     """The text of a document as one line, as its sentences read."""
     return " ".join(text.split())
+
+
+def said_in(document: str, heading: str) -> str:
+    """What a document of the repository says under a heading, as one line: as far as
+    the next heading of that level or of one above it. A README of a data set names
+    such sections, and a section that is gone or has another number is found here."""
+    text = (REPOSITORY / "docs" / document).read_text(encoding="utf-8")
+    level = len(heading) - len(heading.lstrip("#"))
+    found = re.search(
+        rf"^{re.escape(heading)}[^\n]*\n(.*?)(?=^#{{1,{level}}} |\Z)", text, re.M | re.S
+    )
+    assert found, f"docs/{document} has no section {heading!r}."
+    return sentences(found.group(1))
 
 
 def a_copy(of: Path, tmp_path: Path) -> Path:
@@ -1661,6 +1686,76 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
     assert "`all` for `octa500_3m` (`harness/<preset>__inner_retina`)" in slabs
     assert "`deep` for `rose1_dvc` (`harness/<preset>__dvc`)" in slabs
     assert "This data set has no folder of the harness." in slabs
+    # a sentence that follows from the slab rules: three slabs of a PLEX Elite begin at
+    # the inner surface and differ in their bottoms alone, and the README says when two
+    # such slabs have one picture. The tree of this run has no lumen below the cut of
+    # the Zeiss rule, the preset no noise zone there and the scans, at the amount 0, no
+    # bright line, so the files of `all` and of `retina` are the same, byte for byte,
+    # and no other two are: between the bottoms of `superficial` and of `all` lies the
+    # outer noise zone
+    alike = {}
+    for name, record in PRESETS.items():
+        but_for_the_bottom: dict[Any, list[str]] = {}
+        for slab, rule in record.slabs.items():
+            begins = (rule.top, rule.removal, rule.gain)
+            but_for_the_bottom.setdefault(begins, []).append(slab)
+        alike[name] = [slabs for slabs in but_for_the_bottom.values() if len(slabs) > 1]
+    begin_at_one_surface = ["superficial", "all", "retina"]
+    assert {name: found for name, found in alike.items() if found} == {
+        "plex_3mm": [begin_at_one_surface],
+        "plex_6mm": [begin_at_one_surface],
+    }
+    assert (
+        "It is no mistake of a file where two slabs of a scan have one and the same "
+        "picture, pixel for pixel: two slabs of a preset that begin at one surface and "
+        "differ in their bottoms alone, as `superficial`, `all` and `retina` of `plex_3mm` "
+        "and `plex_6mm` do, have it when nothing that a picture shows lies between their "
+        "bottoms, neither lumen nor a part of a noise zone of the preset nor tissue that "
+        "a bright line raises (`dataset.json` has the bounds of the slabs and of the "
+        "noise zones)." in slabs
+    )
+    assert slabs.count("begin at one surface") == 1
+    for name in ("plex_3mm", "plex_6mm"):
+        (scan,) = scan_ids([3], 1, number=list(PRESETS).index(name))
+        files = {
+            slab: (six_presets / "images" / slab / f"{scan}.png").read_bytes()
+            for slab in PRESETS[name].slabs
+        }
+        same = [
+            (one, other)
+            for number, one in enumerate(files)
+            for other in list(files)[number + 1 :]
+            if files[one] == files[other]
+        ]
+        assert same == [("all", "retina")], name
+        of_noise = read_json(six_presets / "dataset.json")["presets"][name]["fields"]
+        assert [zone["bottom"] for zone in of_noise["noise"]] == [
+            of_noise["slabs"]["superficial"]["bottom"],
+            of_noise["slabs"]["all"]["bottom"],
+        ]
+        assert of_noise["slabs"]["all"]["bottom"] != of_noise["slabs"]["retina"]["bottom"]
+    # and the third thing that a picture shows of the depth between two bottoms: a
+    # bright line raises a slab by the tissue that it holds, up to a thickness that the
+    # slab `all` does not have in a retina half as thick as the flat one. One vessel
+    # above every bottom, and a device that draws bright lines, which the preset of a
+    # PLEX Elite does not: the two slabs have one picture in a scan without motion, and
+    # two in a scan with a bright line
+    assert PRESETS["plex_3mm"].motion.bright_share == 0.0
+    lined = dataclasses.replace(PRESETS["plex_3mm"].motion, bright_share=0.6)
+    thin = surfaces.flat({name: depth / 2.0 for name, depth in scene.FLAT_DEPTHS_UM.items()})
+    shallow = network([vessel((0.0, 0.0), 20.0, 10.0, 15.0, kind=1)])
+    device = preset("plex_3mm", **PATTERN, motion=lined)
+    made = scene.build_scene(*shallow, thin, device, (0.0, 0.0))
+    held = {
+        slab: float((cut.bottom_um - cut.top_um).min()) for slab, cut in made.slabs.items()
+    }
+    full_rise = acquire._TISSUE_OF_A_FULL_RISE_UM
+    assert 20.0 < held["superficial"] < held["all"] < full_rise < held["retina"]
+    for motion, one_picture in ((0.0, True), (3.0, False)):
+        shot = acquire.acquire(made, 1, randomise.Acquisition(motion=motion))
+        assert bool((shot.record["rise"] > 0).any()) == (motion > 0)
+        same = np.array_equal(shot.images["all"], shot.images["retina"])
+        assert same == one_picture, motion
 
     # what moved in the scans, and what the count of the A-scans whose displacement
     # was cut means: at the amount 0 a scan is drawn without motion, so no scan of
@@ -1677,6 +1772,25 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
     assert (scans["motion"] == 0.0).all() and not scans["limited"].any()
     assert said_of_cut_displacements(scans) in of_pictures
     assert "No scan of this data set has such an A-scan." in of_pictures
+    # the pieces that are longer than a label takes a piece to be, counted over the
+    # scenes of the run, in the words of the data dictionary: the tree of this run has
+    # none
+    pieces = int(scans["segments_in_field"].sum())
+    assert not scans["segments_over_15um"].any() and pieces > 600
+    assert (
+        f"None of the {pieces:,} pieces of the 6 scenes of this data set is longer than "
+        "15 um in space (`segments_over_15um` of a row, among its `segments_in_field`): a "
+        "label takes the slab of a piece from the depth cells at its middle, which a "
+        "longer piece leaves along its course." in of_labels
+    )
+    of_column = {column.name: column.meaning for column in dataset.TABLES["scans.parquet"][1]}
+    assert of_column["segments_over_15um"] == (
+        "Of those, pieces that are longer than 15 um in space: a label takes the slab of "
+        "a piece from the depth cells at its middle, which a longer piece leaves along "
+        "its course."
+    )
+    # the 15 um are the length above which a scene counts a piece
+    assert scene._LONGEST_PIECE_UM == 15.0
 
     # the flow and the fields
     flow = sentences(section(readme, "The flow"))
@@ -1710,6 +1824,10 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
     )
     assert "The consequence is the same for both test parts" in seen
     assert "are no cleaner than their training parts" in seen
+    # the networks of this run were given: of the numbers of the eyes of the package
+    # its README says nothing
+    assert "were made with numbers of their own" not in seen
+    assert "capillary beds" not in seen
 
     # the known misses, each once, and what the data are not
     are_not = section(readme, "What the pictures are not")
@@ -1717,6 +1835,15 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
     assert re.findall(r"^(\d+)\. ", are_not, re.M) == [str(number) for number in range(1, 22)]
     for miss in dataset.KNOWN_MISSES:
         assert miss in sentences(are_not)
+    # each is a finding on a stand-in, and the README says that none was measured on a
+    # network of the capillary model of the package
+    assert (
+        "Each stands for a finding of the experiments with which the instrument was "
+        "designed, on networks that stood in for those of a capillary model: none was "
+        "measured on a network of the capillary model of the package, and none was "
+        "measured again for this data set." in sentences(are_not)
+    )
+    assert "What the model of the vessels itself is known to miss" not in are_not
     for said in (
         "not pictures of a device and not pictures of a person",
         "They show no disease.",
@@ -1742,6 +1869,7 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
         assert cited in real, cited
     assert "released by its authors on request, for academic research use only" in real
     assert "No picture and no label of a real data set is in this data set" in real
+    assert "These are the sets behind the numbers of the instrument" not in real
     # every set stands with a word on its terms: in its citation, or after its numbers
     in_the_citation = r"CC0 1\.0|CC BY(-NC)? 4\.0|for non-commercial research"
     listed = re.findall(r"- ([^()]+?) \(([^()]*)\):", real)
@@ -1827,31 +1955,89 @@ def test_every_citation_of_the_evidence_is_that_of_a_set_that_the_readme_knows()
 
 
 def test_the_sentence_on_the_flow_follows_the_networks(tmp_path: Path) -> None:
-    """Two runs on the same vessels, one on a network with a solved flow: their READMEs
-    differ in the sentence on the flow and in the command, which names the option, and
-    in nothing else."""
-    readmes = {}
-    for flow in (False, True):
-        given = tmp_path / f"networks_{flow}"
+    """Three runs on the same vessels: on a network without a solved flow, on one with
+    a solved flow in which one piece has no speed and the blood of another is at rest,
+    and on one whose description says that no flow was solved and whose pieces have a
+    speed all the same, as those of a phantom of the bench have. Their READMEs differ
+    in the section on the flow and in the command, which names the option, and in
+    nothing else, and the section says what the rows count: not every piece of a
+    network with a solved flow has the speed of its blood, and not every piece of one
+    without is rendered as if its blood were fast."""
+    solved = with_speed(forked_tree(), 1.0)
+    # two pieces of the vessel between the two forks, which lies in the field
+    in_the_field = solved[1].index[solved[1]["between_forks"] == 2][:2]
+    solved[1].loc[in_the_field, "speed"] = [np.nan, 0.0]
+    nodes, segments, meta, layer_grid = as_format(with_speed(forked_tree(), 1.0))
+    not_solved = {"solved": False, "note": "No flow was solved: the speeds are given."}
+    networks = {
+        "without": (as_format(with_speed(forked_tree(), np.nan)), False),
+        "solved": (as_format(solved), True),
+        "given": ((nodes, segments, {**meta, "flow": not_solved}, layer_grid), False),
+    }
+    readmes, counted = {}, {}
+    for name, (of_the_format, flow) in networks.items():
+        given = tmp_path / f"networks_{name}"
         given.mkdir()
-        saved(given, "e00003_ffovea", with_speed(forked_tree(), 1.0 if flow else np.nan))
-        out = written(tmp_path / f"out_{flow}", [3], given, amount=0.0, flow=flow)
-        readmes[flow] = (out / "README.md").read_text(encoding="utf-8")
+        interchange.save(given / "e00003_ffovea", *of_the_format)
+        out = written(tmp_path / f"out_{name}", [3], given, amount=0.0, flow=flow)
+        readmes[name] = (out / "README.md").read_text(encoding="utf-8")
         rows = pd.read_parquet(out / "scans.parquet")
         assert list(rows["flow_solved"]) == [flow]
         assert read_json(out / "run.json")["settings"]["networks"]["flow"] is flow
+        counts = ("segments_in_field", "segments_without_speed", "segments_with_speed_0")
+        counted[name] = tuple(int(rows[column][0]) for column in counts)
 
-    without, with_flow = (readmes[flow].splitlines() for flow in (False, True))
-    differing = {line for line in without if line not in with_flow}
-    differing |= {line for line in with_flow if line not in without}
-    of_the_flow = set(section(readmes[False], "The flow").splitlines())
-    of_the_flow |= set(section(readmes[True], "The flow").splitlines())
-    commands = {line for line in differing if line.startswith("    octa_dataset ")}
-    assert len(commands) == 2 and differing - commands <= of_the_flow
-    assert sum("--flow" in line for line in commands) == 1
-    assert "carry a solved flow" in sentences(section(readmes[True], "The flow"))
-    assert "a slow vessel gives less signal than a fast one" in sentences(readmes[True])
-    assert "carry no solved flow" in sentences(section(readmes[False], "The flow"))
+    of_the_flow = {
+        line
+        for readme in readmes.values()
+        for line in section(readme, "The flow").split("\n")
+    }
+    for name in ("solved", "given"):
+        without, other = readmes["without"].splitlines(), readmes[name].splitlines()
+        differing = {line for line in without if line not in other}
+        differing |= {line for line in other if line not in without}
+        commands = {line for line in differing if line.startswith("    octa_dataset ")}
+        assert differing - commands <= of_the_flow, name
+        assert len(commands) == (2 if name == "solved" else 0)
+        assert sum("--flow" in line for line in commands) == (name == "solved")
+    pieces = counted["without"][0]
+    assert counted == {
+        "without": (pieces, pieces, 0),
+        "solved": (pieces, 1, 1),
+        "given": (pieces, 0, 0),
+    }
+    said = {name: sentences(section(readme, "The flow")) for name, readme in readmes.items()}
+    assert said["without"] == (
+        "The networks of this data set carry no solved flow (`flow_solved` is false in "
+        "every row): every vessel is rendered as if its blood were fast, with its full "
+        "signal. The slabs are then fuller than real ones."
+    )
+    assert said["solved"] == (
+        "The networks of this data set carry a solved flow (`flow_solved` is true in "
+        "every row): a piece of vessel is rendered by the speed of its blood, and a slow "
+        "vessel gives less signal than a fast one. The command solved no flow: the "
+        "speeds are those with which the networks were given. A piece without a speed is "
+        "rendered with its full signal, and a piece whose blood is at rest gives none: 1 "
+        f"and 1 of the {pieces:,} pieces of the one scene of this data set "
+        "(`segments_without_speed` and `segments_with_speed_0` of a row)."
+    )
+    assert "every vessel" not in said["solved"] and "every vessel" not in said["given"]
+    assert said["given"] == (
+        "The networks of this data set carry no solved flow (`flow_solved` is false in "
+        f"every row). {pieces:,} of the {pieces:,} pieces of the one scene of this data "
+        "set have a speed all the same, with which the networks were given: such a piece "
+        "is rendered by its speed, and a piece without one as if its blood were fast, "
+        "with its full signal (`segments_without_speed` of a row counts the pieces "
+        "without a speed)."
+    )
+    # the column of the data dictionary says the same of a network without a solved flow
+    told = {column.name: column.meaning for column in dataset.TABLES["scans.parquet"][1]}
+    assert told["flow_solved"] == (
+        "Whether the network of the scene carries a solved flow. Without one every vessel "
+        "is rendered as if its blood were fast, with its full signal, but for a piece to "
+        "which the network gives a speed all the same, which is rendered by that speed: "
+        "segments_without_speed counts the pieces that have none."
+    )
 
 
 def test_a_field_away_from_the_fovea_is_said_to_be_one(off_the_fovea: Path) -> None:
@@ -1860,7 +2046,33 @@ def test_a_field_away_from_the_fovea_is_said_to_be_one(off_the_fovea: Path) -> N
 
     assert "Fields of view: `c+0100_-0050`;" in fields
     assert "`c+0100_-0050` lies away from the fovea." in fields
-    assert "built and measured on fields within 0.5 mm of the fovea only" in fields
+    assert (
+        "The report of the capillary beds of the package (`vnv_capillary_report`) "
+        "measured them about the fovea in every eye of its run and, farther out, in fewer "
+        "eyes and for fewer quantities: in a wider field at the fovea, on the nerve head "
+        "and in the temporal periphery (in the repository of the package, "
+        "`docs/validation.md`, section 3.9, has what it found). Of a picture away from "
+        "the fovea less is known, and nothing of it was held against a real one." in fields
+    )
+    assert not re.search(r"\bonly\b", fields)
+    # that is where the report builds its fields: two about the fovea, and farther out
+    # a wider one at the fovea, one on the nerve head and one at the place of the field
+    # `temporal` of a data set, which together show fewer of the quantities
+    about, far = capillary_report.FIELDS, capillary_report.FAR_FIELDS
+    assert [named.centre for named in about] == [(0.0, 0.0), (0.5, 0.0)]
+    assert [named.centre for named in far] == [(0.0, 0.0), "disc", dataset._TEMPORAL_MM]
+    assert far[0].side > max(named.side for named in about)
+    shown_about = {target for named in about for target in named.shows}
+    shown_far = {target for named in far for target in named.shows}
+    assert len(shown_far) < len(shown_about) / 2
+    # and what the document of the report says of its run, under the heading that the
+    # README names: every eye about the fovea, and two of the eight farther out
+    of_the_report = said_in("validation.md", "### 3.9 The capillary beds")
+    assert "Eight eyes, the seeds 2001 to 2008" in of_the_report
+    assert "the far fields of the eyes 2001 and 2002" in of_the_report
+    assert len(capillary_report.DEFAULT_SEEDS) == 8
+    # the offset of a scene is cut at what a network that is given leaves room for
+    assert "each cut at 0.3 mm and at what a network that is given leaves room for." in fields
     assert "--fields 0.1,-0.05 " in readme
     # the name of a field in a command is read as the field
     assert dataset._field_as_asked("c+1500_-0250") == "1.5,-0.25"
@@ -2125,6 +2337,56 @@ def test_the_table_of_the_eyes_holds_what_the_networks_say_of_them(
         "of the networks: this data set has `anat_eye_caliber` and "
         "`anat_eye_vein_to_artery`." in described
     )
+    # what a network says of its eye is in the units of the model that made it: the
+    # head of the data dictionary says so, and the two columns say the rule and where
+    # the names of the package are explained
+    assert (
+        "Lengths are mm in the tables, and um where the name of a column or the unit of a "
+        "label says so. What a network says of its eye, in the columns `anat_<name>` and "
+        "`trait_<name>` of `eyes.parquet`, is in the units of the model that made the "
+        "network, as those two columns say below." in described
+    )
+    of_column = {column.name: column.meaning for column in dataset.TABLES["eyes.parquet"][1]}
+    assert f"| `anat_<name>` | number | | {of_column['anat_<name>']} |" in described
+    assert f"| `trait_<name>` | number | | {of_column['trait_<name>']} |" in described
+    assert "Lengths are mm, and what is no length has no unit." in of_column["anat_<name>"]
+    for name in interchange.CALIBER_TRAITS:
+        assert f"anat_eye_{name}" in of_column["anat_<name>"], name
+    assert (
+        "The function `anatomy` of the module vivarium_eye_vessels.retina.plexus explains "
+        "each name." in of_column["anat_<name>"]
+    )
+    # every trait that the growth engine draws for an eye stands in that explanation,
+    # and the units of the lengths and of the ratios with it
+    engine = sentences(plexus.anatomy.__doc__ or "")
+    for name in plexus.eye_anatomy(GROWN_EYE)["eye"]:
+        assert f"``{name}``" in engine, name
+    assert "``faz_radius`` (mm)" in engine and "``h_macula`` (mm," in engine
+    assert "``cup_rel`` (the radius of the cup in disc radii)" in engine
+    assert (
+        "lengths in um and not in mm, angles in degrees, a blood flow in uL per minute, "
+        "and factors and a share of a turn without a unit. The class `Layers` of the "
+        "module vivarium_eye_vessels.retina.layers explains each name with its unit."
+        in of_column["trait_<name>"]
+    )
+    of_layers = sentences(layer_model.Layers.__doc__ or "")
+    for said in (
+        "``t_crit`` (um,",
+        "``pit_floor`` (um ",
+        "``outer_centre`` (um,",
+        "``lumen`` (um,",
+        "``free_zone`` (um,",
+        "``hump_shift_inferior`` (degrees,",
+        "``blood_flow`` (uL per minute)",
+        "``ring_phase`` (0 to 1,",
+    ):
+        assert said in of_layers, said
+    assert set(layer_model.TRAITS) == {
+        *("pit_width", "layer_scale", "nfl_scale", "density"),
+        *(f"density_bed_{bed}" for bed in range(4)),
+        *("t_crit", "pit_floor", "outer_centre", "lumen", "free_zone"),
+        *("hump_shift_superior", "hump_shift_inferior", "blood_flow", "ring_phase"),
+    }
 
 
 def test_the_scene_of_an_eye_is_the_scene_of_a_run(two_eyes: Path, networks: Path) -> None:
@@ -2218,7 +2480,15 @@ def test_a_run_without_networks_grows_its_eye_and_makes_its_network(tmp_path: Pa
     that network: by the command and by the function, and the scene of an eye that is
     asked for by itself is the scene of the run. Nothing stands in for the engine or for
     the generator here: one eye of a coarse plexus, and one scan of 100 A-scans over
-    1 mm. Nothing of the pictures is measured, but that there are pictures."""
+    1 mm. Nothing of the pictures is measured, but that there are pictures.
+
+    What such a data set says of itself is held as it is written: that the number of its
+    eye is its seed, with which parameters eye and network were made, by which rule the
+    network draws the vessels of the eye, how many of its pieces are longer than a label
+    takes a piece to be, and the units of what the table of the eyes holds. Its README
+    names sections of the documents of the package for what the model of the vessels is
+    known to miss and for what its numbers rest on: each is held against the document,
+    by its heading and by what the README says that it holds."""
     out = tmp_path / "out"
     asked = [str(out), *ASKED_OF_A_GROWN_EYE, "--keep-networks"]
     asked += ["--params", str(a_params_file(tmp_path, GROWN))]
@@ -2270,14 +2540,142 @@ def test_a_run_without_networks_grows_its_eye_and_makes_its_network(tmp_path: Pa
     with np.load(out / "labels" / f"{scan}.npz") as arrays:
         assert len(arrays.files) == 59
         assert 0.0 < float(arrays["lumen_superficial"].mean()) < 1.0
-    # the data set says where its eye comes from
-    readme = sentences((out / "README.md").read_text(encoding="utf-8"))
-    assert "were grown by the growth engine of the package" in readme
-    assert "and their 1 network made by its capillary model" in readme
+    # the data set says where its eye comes from: that its number is its seed, with
+    # which parameters eye and network were made, and by which rule the network draws
+    # the vessels of the eye
+    text = (out / "README.md").read_text(encoding="utf-8")
+    readme = sentences(text)
+    assert meta["drawn"]["rule"] == "stems" and meta["drawn"]["rows_kept"] > 1000
+    assert row["network"]["drawn"] == meta["drawn"]
+    assert (
+        "and under `drawn` there, where the description says it, by which rule the network "
+        "draws the arterioles and venules of the eye, with what the rule kept of them."
+        in dataset.other_files()["scans/<id>.json"]
+    )
+    # the rules that the package has are those that a README knows by their names
+    in_the_package = set(re.findall(r'"rule": "([^"]+)"', inspect.getsource(wiring)))
+    assert in_the_package == set(dataset._DRAWN_BY_THE_RULE) == {"stems", "every row"}
+    assert (
+        "The eye of this data set was grown by the growth engine of the package from its "
+        "number, which is its seed, and the network of its one scene was made by the "
+        "capillary model of the package. The growth engine, the vessel geometry, the "
+        "layer model and the capillary model ran with the defaults of the package, but "
+        "for the values that the params of the run give for the growth engine "
+        "(`plexus`), which `dataset.json` holds under `params`. A network draws the "
+        "arterioles and venules of its eye by the rule `stems` of the capillary model: it "
+        "keeps the wider vessels as they are and lets every thinner vessel that leaves "
+        "one of them end in a short stem. The row of a scan in `scans/` says how much of "
+        "its eye the rule kept (under `network`, and `drawn` there). The network has "
+        f"{len(nodes):,} nodes and {len(segments):,} pieces. The four files of the "
+        "network of every scene are in `networks/`. The description of each holds the "
+        "parameters with which the network was made, those of the layer model and of "
+        "the capillary model under `parameters`, and those of the growth engine and of "
+        "the vessel geometry, with which its eye was made, under `provenance`." in readme
+    )
+    assert set(meta["parameters"]) == {"layers", "fields"}
     assert "The networks of this data set carry no solved flow" in readme
+    assert "every vessel is rendered as if its blood were fast" in readme
     said = read_json(out / "dataset.json")
     assert said["networks"]["given"] is False and said["networks"]["flow"] is False
     assert said["networks"]["drawn"] == [meta["drawn"]]
+    assert said["params"] == GROWN
+    assert (
+        "differ in their bottoms alone, as `superficial`, `all` and `retina` of `plex_3mm` "
+        "do, have it when nothing that a picture shows lies between their bottoms" in readme
+    )
+    # the offset of the scene is cut at its bound alone, and the network made about it
+    assert (
+        "each cut at 0.3 mm; the network of a scene is made about the centre that holds "
+        "its offset." in readme
+    )
+    # how many of its pieces are longer than a label takes a piece to be
+    assert 0 < row["segments_over_15um"] < row["segments_in_field"]
+    assert (
+        f"{row['segments_over_15um']:,} of the {row['segments_in_field']:,} pieces of the "
+        "one scene of this data set are longer than 15 um in space (`segments_over_15um` "
+        "of a row, among its `segments_in_field`): a label takes the slab of a piece from "
+        "the depth cells at its middle, which a longer piece leaves along its course."
+        in readme
+    )
+    # what the model of the vessels itself is known to miss stands in the documents of
+    # the package, under the headings that the README names
+    are_not = sentences(section(text, "What the pictures are not"))
+    assert (
+        "one model of the vessels, that of the growth engine and of the capillary model "
+        "of the package, and of one model of the instrument" in are_not
+    )
+    assert "none was measured on a network of the capillary model of the package" in are_not
+    assert are_not.endswith(
+        "What the model of the vessels itself is known to miss is not among these "
+        "points. In the repository of the package, `docs/model.md`, section 10, lists the "
+        "known differences from real eyes, those of the arterioles and venules that the "
+        "growth engine grows and those of the capillary beds of a field, and "
+        "`docs/validation.md`, section 3.9, has what was measured on the beds, row by row."
+    )
+    # (a list of the arterioles and venules, then one of the beds under a heading of
+    # its own; and tables with a row for every number that was measured)
+    known = said_in("model.md", "## 10. Known differences from real eyes")
+    of_the_trees, of_the_beds = known.split("### The capillary beds of a field")
+    assert "1. **The optic disc.**" in of_the_trees and "1. **" in of_the_beds
+    assert "| Row | Number | Tolerance |" in said_in("validation.md", "### 3.9 The capillary")
+    # and what the numbers of the vessels rest on, with what the document of the model
+    # says of the numbers of the capillary beds and of the test parts of real label sets
+    seen = sentences(section(text, "What the pictures have seen of test data"))
+    assert seen.endswith(
+        "The eyes of this data set and their networks were made with numbers of their "
+        "own: those of the growth engine, of the vessel geometry, of the layer model and "
+        "of the capillary model of the package. What they rest on is said in the "
+        "documents of the package (in the repository of the package, `docs/model.md`; "
+        "`docs/validation.md`, section 1, has the real data and their terms). Of the "
+        "numbers of the capillary beds `docs/model.md`, section 12.13, says that none "
+        "leans on a test part of a real label set, not on the test folder of ROSE-1, not "
+        "on the regions 31 to 55 of the traced regions of Giarratano et al. 2020, and "
+        "not on OCTA-500."
+    )
+    set_on = said_in("model.md", "### 12.13 The beds and their prototype")
+    assert (
+        "No number leans on a test part of a real label set: not on the test folders of "
+        "ROSE-1, not on regions 31 to 55 of those tracings, and not on OCTA-500." in set_on
+    )
+    assert "the tracings of Giarratano et al. 2020" in set_on
+    reference = said_in("validation.md", "## 1. The reference data")
+    assert "**Data whose terms restrict it: ROSE.**" in reference
+    # the documents of the package are named by their places in its repository: the
+    # two documents of the data set hold no place of the machine, no address of a
+    # repository and no commit
+    recorded = provenance.package_version()
+    for name in ("README.md", "DATA_DICTIONARY.md"):
+        document = (out / name).read_text(encoding="utf-8")
+        source = Path(dataset.__file__).resolve().parents[2]
+        for place in (tmp_path, source, REPOSITORY, Path.cwd()):
+            assert str(place) not in document, (name, place)
+        assert not re.search(r"https?://|github|gitlab|\.git\b", document), name
+        if "+" in recorded:
+            assert recorded.split("+")[1] not in document, name
+    real = sentences(section(text, "The real data behind the numbers"))
+    assert real.endswith(
+        "These are the sets behind the numbers of the instrument and of its labels. What "
+        "the numbers of the eyes and of their networks rest on is in the documents of "
+        "the package, as the section before this one says."
+    )
+    # the traits of the eye in the table of the eyes are those of the growth engine and
+    # of the layer model, in the units in which the two modules give them: a length of
+    # the layer model is in um, which the data dictionary says of such a column
+    assert [name for name in eyes.columns if name.startswith(("anat_", "trait_"))] == [
+        "anat_cup_radius",
+        *(f"anat_eye_{name}" for name in anat["eye"]),
+        *(f"trait_{name}" for name in layer_model.TRAITS),
+    ]
+    assert float(eyes["anat_cup_radius"][0]) == pytest.approx(anat["cup_radius"])
+    assert (
+        float(eyes["anat_eye_rim_vessels_planned"][0]) == anat["eye"]["rim_vessels_planned"]
+    )
+    of_layers = layer_model.Layers.of_seed(GROWN_EYE, COARSE_PLEXUS).traits
+    for name, trait in of_layers.items():
+        assert float(eyes[f"trait_{name}"][0]) == pytest.approx(trait, rel=1e-9), name
+    assert 4.0 < float(eyes["trait_lumen"][0]) < 10.0
+    assert 30.0 < float(eyes["trait_t_crit"][0]) < 80.0
+    assert 0.1 < float(eyes["anat_eye_faz_radius"][0]) < 1.0
 
     # the function takes the same run without networks, and finds nothing left to make
     before = files_of(out)
@@ -3448,6 +3846,20 @@ def test_the_help_of_the_command_names_the_presets_and_marks_those_under_the_not
     assert "the README of the data set holds the notice" in said
     for option in ("--eyes", "--fields", "--networks", "--finish", "--eye-digits"):
         assert option in said, option
+    # what a run without networks does, and how a vessel is rendered without a solved
+    # flow: the help says both, and nothing of a generator that the package lacks
+    assert (
+        "Without it the eyes are grown: the eye of a number is the eye of that seed, and "
+        "the network of every scene is made by the capillary model of the package, without "
+        "a solved flow." in said
+    )
+    assert (
+        "The networks that are given carry a solved flow. Without it every vessel is "
+        "rendered as if its blood were fast, but for a piece to which a network gives a "
+        "speed all the same. An eye that is grown is scanned without one: with this "
+        "option a run needs --networks." in said
+    )
+    assert "generator" not in said
     # what the notice says, it says: the command names it and repeats none of it
     of_terms = r"commercial|licen[cs]e|\bBSD\b|research"
     assert re.search(of_terms, presets.NOTICE) and not re.search(of_terms, said)
@@ -3871,10 +4283,30 @@ def test_a_run_with_a_generator_grows_its_eyes(
         "octa_dataset OUTPUT_DIRECTORY --eyes 5-6 --presets angiovue_3mm,plex_3mm "
         "--fields fovea,0.2,0.1 --amount 0.0 --keep-networks --params PARAMS_FILE"
     )
+    # the README says it of two eyes and eight scenes, names the four models for which
+    # the params give values, and the rule that the networks say, of which the stand-in
+    # gives the name alone
     readme = sentences((out / "README.md").read_text(encoding="utf-8"))
-    assert "were grown by the growth engine of the package" in readme
-    assert "and their 8 networks made by its capillary model" in readme
-    assert "one model of the vessels and of one model of the instrument" in readme
+    nodes, pieces = int(scans["network_nodes"].sum()), int(scans["network_segments"].sum())
+    assert (
+        "The 2 eyes of this data set were grown by the growth engine of the package, each "
+        "from its number, which is its seed, and the networks of their 8 scenes were made "
+        "by the capillary model of the package, one for every scene. The growth engine, "
+        "the vessel geometry, the layer model and the capillary model ran with the "
+        "defaults of the package, but for the values that the params of the run give for "
+        "the growth engine (`plexus`), the vessel geometry (`geometry`), the layer model "
+        "(`layers`) and the capillary model (`capillaries`), which `dataset.json` holds "
+        "under `params`. A network draws the arterioles and venules of its eye by the "
+        "rule `stems` of the capillary model: it keeps the wider vessels as they are and "
+        "lets every thinner vessel that leaves one of them end in a short stem. The row "
+        "of a scan in `scans/` says how much of its eye the rule kept (under `network`, "
+        f"and `drawn` there). Together the networks have {nodes:,} nodes and {pieces:,} "
+        "pieces. The four files of the network of every scene are in `networks/`." in readme
+    )
+    assert (
+        "one model of the vessels, that of the growth engine and of the capillary model "
+        "of the package, and of one model of the instrument" in readme
+    )
     eyes = pd.read_parquet(out / "eyes.parquet")
     assert list(eyes["seed"]) == ["5", "6"] and list(eyes["scenes"]) == [4, 4]
     # the scene of an eye, in memory, by the same way
@@ -3891,7 +4323,8 @@ def test_the_fields_that_are_named_lie_about_the_landmarks_of_the_eye(
     ``temporal`` about one place of every eye, each with the fixation offset of its
     scene. A field with a name is not asked of the capillary model beforehand: the
     model answers when the network is asked for. The README says that such fields lie
-    away from the fovea."""
+    away from the fovea, what is known of a picture there, and how the fixation offset
+    of a scene of a grown eye is cut."""
     generator = Generator(monkeypatch)
 
     out = tmp_path / "out"
@@ -3910,6 +4343,29 @@ def test_the_fields_that_are_named_lie_about_the_landmarks_of_the_eye(
     fields = sentences(section((out / "README.md").read_text("utf-8"), "The fields"))
     assert "Fields of view: `disc` and `temporal`;" in fields
     assert "`disc` and `temporal` lie away from the fovea." in fields
+    # what is known of such a field, and how the offset of a scene of a grown eye is cut:
+    # at its bound alone, because the network is made about the centre that holds it
+    assert (
+        "farther out, in fewer eyes and for fewer quantities: in a wider field at the "
+        "fovea, on the nerve head and in the temporal periphery" in fields
+    )
+    assert "Of a picture away from the fovea less is known" in fields
+    assert (
+        "each cut at 0.3 mm; the network of a scene is made about the centre that holds "
+        "its offset." in fields
+    )
+    assert "a network that is given" not in fields
+    # one eye in two fields, with no value of the params for an eye: the README says it
+    # of the one eye, of its two scenes and of the defaults
+    readme = sentences((out / "README.md").read_text("utf-8"))
+    assert (
+        "The eye of this data set was grown by the growth engine of the package from its "
+        "number, which is its seed, and the networks of its 2 scenes were made by the "
+        "capillary model of the package, one for every scene. The growth engine, the "
+        "vessel geometry, the layer model and the capillary model ran with the defaults "
+        "of the package. A network draws the arterioles and venules of its eye by the "
+        "rule `stems` of the capillary model:" in readme
+    )
     # the field `temporal` is for a field of 3 mm at the most
     with pytest.raises(ValueError, match="The field 'temporal' is offered for a preset"):
         dataset.write_dataset(tmp_path / "wide", [5], ["plex_6mm"], ["temporal"])

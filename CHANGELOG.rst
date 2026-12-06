@@ -70,11 +70,28 @@
      it with a gap, and the record counts lumen outside the slabs. A
      network with a solved flow has pieces without a speed, where a
      part of the beds reaches no vein in what is saved, and pieces at
-     rest (283 and 1,400 in that field). The README and the data
-     dictionary of a data set of grown eyes do not yet say all that
-     holds of such eyes: what the model of the vessels is known to
-     miss, the units of the traits in the table of the eyes, and the
-     count of the long pieces
+     rest (283 and 1,400 in that field)
+   - **What a data set says of itself.** The README of a data set of
+     grown eyes says that the number of an eye is its seed, with which
+     parameters the eyes and their networks were made, by which rule a
+     network draws the arterioles and venules of its eye, and that the
+     network of a scene is made about the centre that holds its
+     fixation offset. It points to the documents of the package for
+     what the model of the vessels is known to miss and for what its
+     numbers rest on, and says of the numbers of the capillary beds
+     what ``docs/model.md`` says of them and of test parts. Every
+     README says of its 21 known misses that none was measured on a
+     network of the capillary model of the package, counts the pieces
+     of its scenes that are longer than 15 um, says of networks with a
+     solved flow how many pieces have no speed and how many are at
+     rest, says where the report of the capillary beds measured them,
+     for a field away from the fovea, and says when two slabs of a
+     preset that differ in their bottoms alone have one and the same
+     picture. The data dictionary says that what a network says of its
+     eye (``anat_<name>``, ``trait_<name>``) is in the units of the
+     model that made the network, and names the modules that explain
+     each name. Of the files of a data set these two documents change,
+     and nothing else
    - **Documents.** The block of Python with which ``README.rst`` shows
      a scan of the instrument uses ``plex_3mm``, a preset that carries
      no notice, and is run by a test as every block of the page is. The

@@ -62,28 +62,35 @@
      every voxel in two arrays (``origin_mm``, ``step_mm``). ``check``
      holds that the arrays are of one mind, ``measures`` gives the
      numbers of the row of a scene, with every kind and every bed drawn
-     by itself, and ``crossings`` measures at every listed crossing of
-     a drawn artery and a drawn vein which of the two is on top in the
-     volume, where the description of a network gives the order that
-     the eye planned: an end of a piece is part of it, so that a
-     crossing on a node is found whichever way its quotient rounds, and
-     where the two axes have one depth neither vessel is on top, which
-     is counted apart. ``cells`` gives what the depth cells of the
-     instrument hold, level tubes with the radius that a preset draws,
-     ``against_cells`` counts where the two rasters part, ``shown``
-     says where a scan could have shown flow (it could not where a
-     blink took its B-scan or the reflectance took the flow to
-     nothing), ``shown_beyond`` counts the voxels in which it could
-     have shown flow in depth cells that the axis of the truth does not
-     hold, and ``displaced`` counts the A-scans that read another
-     place. ``flipped`` gives the arrays of a file as an eye is written
-     as a left eye and turns those of such a file back, ``digest``
-     gives their SHA-256, and ``VOLUMES`` is the dictionary of the
-     three volume files. ``volume`` takes the shifts of a displaced
-     scan in the frame of the eye: those of the file of a left eye,
-     which stand in the frame of its pictures, are turned back with
-     ``flipped`` first. ``measures``, ``crossings`` and ``flipped``
-     refuse by name what is no set of arrays of a volume file
+     by itself and the voxels with lumen in every layer by the vessel
+     that has each, ``through_each_other`` counts on the graph of the
+     network what a drawing does not tell from a junction (the pairs of
+     pieces without a node in common whose lumens lie through each
+     other where their axes cross, and the length of the vessels that
+     are not drawn inside the lumen of a drawn artery or vein, by the
+     two rules with which the capillary beds are measured), and
+     ``crossings`` measures at every listed crossing of a drawn artery
+     and a drawn vein which of the two is on top in the volume, where
+     the description of a network gives the order that the eye planned:
+     an end of a piece is part of it, so that a crossing on a node is
+     found whichever way its quotient rounds, and where the two axes
+     have one depth neither vessel is on top, which is counted apart.
+     ``cells`` gives what the depth cells of the instrument hold, level
+     tubes with the radius that a preset draws, ``against_cells``
+     counts where the two rasters part, ``shown`` says where a scan
+     could have shown flow (it could not where a blink took its B-scan
+     or the reflectance took the flow to nothing), ``shown_beyond``
+     counts the voxels in which it could have shown flow in depth cells
+     that the axis of the truth does not hold, and ``displaced`` counts
+     the A-scans that read another place. ``flipped`` gives the arrays
+     of a file as an eye is written as a left eye and turns those of
+     such a file back, ``digest`` gives their SHA-256, and ``VOLUMES``
+     is the dictionary of the three volume files. ``volume`` takes the
+     shifts of a displaced scan in the frame of the eye: those of the
+     file of a left eye, which stand in the frame of its pictures, are
+     turned back with ``flipped`` first. ``measures``, ``crossings``
+     and ``flipped`` refuse by name what is no set of arrays of a
+     volume file
    - **In a data set** (``octa/dataset.py``, format version 1, of which
      no data set has been passed on). A run of networks of the exchange
      format writes for every scene, before its first scan,
@@ -123,19 +130,25 @@
      volume is not (a picture or a volume of a device, a signal, curved
      as a retina is, wall or tissue, a grading, held against a real
      volume), where the truth and the cells of the instrument part, the
-     faults of depth of the networks with a table of beds by layers,
-     the crossings, in how many of them neither vessel is on top, and
-     what a scan could show, which is a mask and no label: the truth as
-     a scan that moved read it is in no file and is drawn from the
-     shifts of its file, for an eye that is written as a left eye from
-     the arrays turned back with ``truth.flipped``. It ends with the
-     lines of code that read a truth volume, find the voxel of a node,
-     make the lumen label of a slab from the cells and compute the
-     digest of a truth file, which a test runs as they are written, for
-     a left and for a right eye. Among the scans of the scenes whose
-     pictures have one pixel an A-scan the lines take the first that
-     did not move, whichever scene it is of, and stop only where the
-     data set has none; the section says so, and what a strand is
+     faults of depth of the networks, which the truth shows and does
+     not mend (the lumen that arteries and veins both hold, a table of
+     beds by layers, the voxels that lie in layers in which their
+     vessels do not belong, each with the vessel that has it, and the
+     vessels that lie through each other, in pairs and in mm, each a
+     column of ``scenes.parquet``: ``voxels_drawn_and_beds_by_layer``,
+     ``pairs_through_each_other`` and ``length_mm_in_drawn_lumen`` are
+     new), the crossings, in how many of them neither vessel is on top,
+     and what a scan could show, which is a mask and no label: the
+     truth as a scan that moved read it is in no file and is drawn from
+     the shifts of its file, for an eye that is written as a left eye
+     from the arrays turned back with ``truth.flipped``. It ends with
+     the lines of code that read a truth volume, find the voxel of a
+     node, make the lumen label of a slab from the cells and compute
+     the digest of a truth file, which a test runs as they are written,
+     for a left and for a right eye. Among the scans of the scenes
+     whose pictures have one pixel an A-scan the lines take the first
+     that did not move, whichever scene it is of, and stop only where
+     the data set has none; the section says so, and what a strand is
    - **What is refused.** A preset whose A-scans lie more than 20 um
      apart is a usage error before a run begins, unless the run is of
      ``--legacy-networks``. So is one whose A-scans lie less than 0.075
@@ -146,11 +159,14 @@
      ends a run by its name and leaves what was written: a field at the
      edge of its network (a truth needs the widest lumen radius and half
      the longest piece of the tables to spare beyond its field), lumens
-     that need more than 128 depth cells, and a network that the
-     exchange format refuses. A file of a scene or of a scan that cannot
-     be written, as on a full disk, ends a run the same way, in one
-     sentence that names the file: a part of it may be left, and the
-     same command writes the scene or the scan without a row again
+     that need more than 128 depth cells, a network that the exchange
+     format refuses, and pieces that lie on each other in more places
+     than the count of the vessels through each other looks at (20
+     million pairs of parts near enough to cross). A file of a scene or
+     of a scan that cannot be written, as on a full disk, ends a run the
+     same way, in one sentence that names the file: a part of it may be
+     left, and the same command writes the scene or the scan without a
+     row again
    - **What it costs, and what is known of its limits.** On stand-in
      networks, on four cores that other jobs shared: a scene of 3 mm on
      300 A-scans with its truth, the numbers of its row and its cells
@@ -179,22 +195,26 @@
      union of its tubes within 1 %; a sum of ``lumen`` over the voxels
      of a bed is not the volume of that bed, because the wider vessel
      has a voxel; and the faults of depth of a network are shown and
-     counted, not mended. ``docs/model.md``, sections 13.7, 13.11 and
-     13.12, has the limits with their sizes and every cost
+     counted, not mended. The vessels through each other are counted on
+     the graph of the network before the truth is drawn, in 0.4 to 0.5 s
+     at 3 mm and 2.0 s at the largest pattern, and no peak moves.
+     ``docs/model.md``, sections 13.7, 13.11 and 13.12, has the limits
+     with their sizes and every cost
    - **Tests.** 29 tests of the rule on planted tubes
-     (``tests/test_octa_tubes.py``), 35 of the truth of a scene
-     (``tests/test_octa_truth.py``), 48 more of the data set
-     (``tests/test_octa_dataset.py``, 210 now), one of the scene and one
-     of packaging: the truth in depth adds no requirement, no console
-     script and no data file. Stored digests hold the arrays of one
-     planted set of tubes and of the truth of a stand-in network, on
+     (``tests/test_octa_tubes.py``), 38 of the truth of a scene
+     (``tests/test_octa_truth.py``), 49 more of the data set
+     (``tests/test_octa_dataset.py``, 211 now), one of the scene, one of
+     what the truth and the measures of the capillary beds count alike
+     and one of packaging: the truth in depth adds no requirement, no
+     console script and no data file. Stored digests hold the arrays of
+     one planted set of tubes and of the truth of a stand-in network, on
      three Python versions with two versions of numpy on one machine.
-     The suite has 4558 tests with them, 1914 of them of the instrument
+     The suite has 4563 tests with them, 1919 of them of the instrument
      and its measures; eight tests run a scene, its truth in depth, its
      scans or its labels in a process of their own, and the largest of
      those processes, a scene at the bound of a data set with its truth
      on the most depth cells, reaches 1.66 to 1.69 GB; and tests hold
-     the 159 names that the thirteen modules of the instrument give to
+     the 163 names that the thirteen modules of the instrument give to
      others
 
  - The capillary beds meet the OCTA instrument: ``octa_dataset`` grows

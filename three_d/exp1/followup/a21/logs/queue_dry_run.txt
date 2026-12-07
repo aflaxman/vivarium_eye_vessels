@@ -1,0 +1,102 @@
+dry run of the queue, 2026-12-05T11:11:25Z; cuts in force: 0
+seconds a step by the harness's own timing: 3D 0.3654, 2D 0.0601 (timing.json of 2026-12-05T06:33:59Z, load [5.37353515625, 4.43212890625, 3.28076171875])
+    nice  steps volumes   minutes  job
+  1   15              6       1.0  rules: search on eye 6006: the held scans of eye 6006
+  2    5   2000      30       2.0  train 2D-V_s0: eyes 6001 to 6005, random, the largest value over the samples
+  3    5   2000      30       2.0  train 2D-V_s1: eyes 6001 to 6005, random, the largest value over the samples
+  4    5   2000      30       2.0  train 2D-V_s2: eyes 6001 to 6005, random, the largest value over the samples
+  5    5   2000      30       2.0  train 2D-P_s0: the instrument's pictures of eyes 6001 to 6005
+  6    5   2000      30       2.0  train 2D-P_s1: the instrument's pictures of eyes 6001 to 6005
+  7    5   2000      30       2.0  train 2D-P_s2: the instrument's pictures of eyes 6001 to 6005
+  8    5   2000      30      12.2  train R_s0: eyes 6001 to 6005, random
+  9    5   2000      30      12.2  train H_s0: eyes 6001 to 6005, held
+ 10    5   2000      30      12.2  train N_s0: tube fields 7001 to 7005, random
+ 11    5   2000      30      12.2  train Z_s0: eyes 6001 to 6005, as_built
+ 12    5   2000      30      12.2  train X_s0: eyes 6001 to 6005, fixed
+ 13    5   2000      30      12.2  train R0_s0: eyes 6001 to 6005: 15 random scans (q 0, 2, 4), 15 without tails (q 1, 3, 5)
+ 14    5   4000      30      24.4  train R_s0_4000: eyes 6001 to 6005, random
+ 15    5   4000      30      24.4  train H_s0_4000: eyes 6001 to 6005, held
+ 16    5   4000      30      24.4  train N_s0_4000: tube fields 7001 to 7005, random
+ 17    5   4000      30      24.4  train Z_s0_4000: eyes 6001 to 6005, as_built
+ 18    5   4000      30      24.4  train X_s0_4000: eyes 6001 to 6005, fixed
+ 19    5   4000      30      24.4  train R0_s0_4000: eyes 6001 to 6005: 15 random scans (q 0, 2, 4), 15 without tails (q 1, 3, 5)
+ 20    5   4000      30       4.0  train 2D-V_s0_4000: eyes 6001 to 6005, random, the largest value over the samples
+ 21    5   4000      30       4.0  train 2D-P_s0_4000: the instrument's pictures of eyes 6001 to 6005
+ 22   15                      0.0  the word 'trained out' at 2,000 steps
+ 23    5   2000      30      12.2  train R_s1: eyes 6001 to 6005, random
+ 24    5   2000      30      12.2  train H_s1: eyes 6001 to 6005, held
+ 25    5   2000      30      12.2  train N_s1: tube fields 7001 to 7005, random
+ 26    5   2000      30      12.2  train Z_s1: eyes 6001 to 6005, as_built
+ 27    5   2000      30      12.2  train X_s1: eyes 6001 to 6005, fixed
+ 28    5   2000      30      12.2  train R0_s1: eyes 6001 to 6005: 15 random scans (q 0, 2, 4), 15 without tails (q 1, 3, 5)
+ 29    5   2000      30      12.2  train R_s2: eyes 6001 to 6005, random
+ 30    5   2000      30      12.2  train H_s2: eyes 6001 to 6005, held
+ 31    5   2000      30      12.2  train N_s2: tube fields 7001 to 7005, random
+ 32    5   2000      30      12.2  train Z_s2: eyes 6001 to 6005, as_built
+ 33    5   2000      30      12.2  train X_s2: eyes 6001 to 6005, fixed
+ 34    5   2000      30      12.2  train R0_s2: eyes 6001 to 6005: 15 random scans (q 0, 2, 4), 15 without tails (q 1, 3, 5)
+ 35   15              6       0.5  thresholds 2D-V_s0: eye 6006, random
+ 36   15              6       0.5  thresholds 2D-V_s1: eye 6006, random
+ 37   15              6       0.5  thresholds 2D-V_s2: eye 6006, random
+ 38   15              6       0.5  thresholds 2D-P_s0: the pictures of eye 6006
+ 39   15              6       0.5  thresholds 2D-P_s1: the pictures of eye 6006
+ 40   15              6       0.5  thresholds 2D-P_s2: the pictures of eye 6006
+ 41   15              6       0.5  thresholds R_s0: eye 6006, random
+ 42   15              6       0.5  thresholds R_s1: eye 6006, random
+ 43   15              6       0.5  thresholds R_s2: eye 6006, random
+ 44   15              6       0.5  thresholds H_s0: eye 6006, held
+ 45   15              6       0.5  thresholds H_s1: eye 6006, held
+ 46   15              6       0.5  thresholds H_s2: eye 6006, held
+ 47   15             12       1.0  thresholds N_s0: tube field 7006 and, beside, eye 6006, random
+ 48   15             12       1.0  thresholds N_s1: tube field 7006 and, beside, eye 6006, random
+ 49   15             12       1.0  thresholds N_s2: tube field 7006 and, beside, eye 6006, random
+ 50   15              6       0.5  thresholds Z_s0: eye 6006, as_built
+ 51   15              6       0.5  thresholds Z_s1: eye 6006, as_built
+ 52   15              6       0.5  thresholds Z_s2: eye 6006, as_built
+ 53   15              6       0.5  thresholds X_s0: eye 6006, fixed
+ 54   15              6       0.5  thresholds X_s1: eye 6006, fixed
+ 55   15              6       0.5  thresholds X_s2: eye 6006, fixed
+ 56   15              6       0.5  thresholds R0_s0: eye 6006: random q 0, 2, 4, without tails q 1, 3, 5
+ 57   15              6       0.5  thresholds R0_s1: eye 6006: random q 0, 2, 4, without tails q 1, 3, 5
+ 58   15              6       0.5  thresholds R0_s2: eye 6006: random q 0, 2, 4, without tails q 1, 3, 5
+ 59   15                      5.0  the second scorer on the threshold fields: the saved answers on eye 6006 and tube field 7006, and their truth
+ 60   15                      0.5  the two scorers on the threshold fields: no test eye is read while the two disagree
+ 61   15              6       4.5  the search of the rules against the two scorers: the held scans of eye 6006: the marks of the 28 choices made again; no test eye is read while the search and the scorers differ
+ 62   15             12       3.2  rules: the test eyes: eyes 6007 and 6008, held: 28 choices of the rules
+ 63   15             16       0.6  test eyes 2D-V_s0: eyes 6007 and 6008: 12 held, 4 random (q 0, 1)
+ 64   15             16       0.6  test eyes 2D-V_s1: eyes 6007 and 6008: 12 held, 4 random (q 0, 1)
+ 65   15             16       0.6  test eyes 2D-V_s2: eyes 6007 and 6008: 12 held, 4 random (q 0, 1)
+ 66   15             12       0.5  test eyes 2D-P_s0: the pictures of the 12 scans of eyes 6007 and 6008
+ 67   15             12       0.5  test eyes 2D-P_s1: the pictures of the 12 scans of eyes 6007 and 6008
+ 68   15             12       0.5  test eyes 2D-P_s2: the pictures of the 12 scans of eyes 6007 and 6008
+ 69   15             16       0.6  test eyes R_s0: eyes 6007 and 6008: 12 held, 4 random (q 0, 1)
+ 70   15             16       0.6  test eyes R_s1: eyes 6007 and 6008: 12 held, 4 random (q 0, 1)
+ 71   15             16       0.6  test eyes R_s2: eyes 6007 and 6008: 12 held, 4 random (q 0, 1)
+ 72   15             12       0.5  test eyes H_s0: eyes 6007 and 6008: 12 held
+ 73   15             12       0.5  test eyes H_s1: eyes 6007 and 6008: 12 held
+ 74   15             12       0.5  test eyes H_s2: eyes 6007 and 6008: 12 held
+ 75   15             32       1.2  test eyes N_s0: eyes 6007 and 6008: 12 held, 4 random (q 0, 1), with each of its two sets of thresholds
+ 76   15             32       1.2  test eyes N_s1: eyes 6007 and 6008: 12 held, 4 random (q 0, 1), with each of its two sets of thresholds
+ 77   15             32       1.2  test eyes N_s2: eyes 6007 and 6008: 12 held, 4 random (q 0, 1), with each of its two sets of thresholds
+ 78   15             16       0.6  test eyes Z_s0: eyes 6007 and 6008: 12 held, 4 as_built (q 0, 1)
+ 79   15             16       0.6  test eyes Z_s1: eyes 6007 and 6008: 12 held, 4 as_built (q 0, 1)
+ 80   15             16       0.6  test eyes Z_s2: eyes 6007 and 6008: 12 held, 4 as_built (q 0, 1)
+ 81   15             16       0.6  test eyes X_s0: eyes 6007 and 6008: 12 held, 4 fixed (q 0, 1)
+ 82   15             16       0.6  test eyes X_s1: eyes 6007 and 6008: 12 held, 4 fixed (q 0, 1)
+ 83   15             16       0.6  test eyes X_s2: eyes 6007 and 6008: 12 held, 4 fixed (q 0, 1)
+ 84   15             16       0.6  test eyes R0_s0: eyes 6007 and 6008: 12 held, 4 random (q 0, 1)
+ 85   15             16       0.6  test eyes R0_s1: eyes 6007 and 6008: 12 held, 4 random (q 0, 1)
+ 86   15             16       0.6  test eyes R0_s2: eyes 6007 and 6008: 12 held, 4 random (q 0, 1)
+ 87   15                     10.0  the second scorer: the saved answers on eyes 6007 and 6008, and their truth
+ 88   15                      1.0  the freeze
+88 jobs; 60000 steps of the 3D network and 20000 of the 2D one; 7.3 hours at these seconds a step
+  at 1.6694 s a 3D step and 0.4645 s a 2D step (measured 2026-12-05T04:03:48Z, load [5.869140625, 4.55126953125, 4.23486328125]): 31.3 hours
+  at 1.9409 s a 3D step and 0.4804 s a 2D step (measured 2026-12-05T04:30:16Z, load [6.59033203125, 6.17578125, 5.38427734375]): 35.9 hours
+not in these hours: what follows where an arm is not trained out (step 7b): two more seeds of 4,000 steps and a twin of 8,000 for every arm of its readings, 1.6 hours for each 3D arm and 0.3 for a 2D reference, with their thresholds and test jobs; seeds 3 and 4 (step 11, the command --step-11)
+cut first if hours are written into budget.txt, in this order:
+  1 the own-family test volumes: 0.1 hours less with the cuts up to here
+  2 2D-P: 0.3 hours less with the cuts up to here
+  3 arm X (S3 can then not pass; a fail stands): 1.3 hours less with the cuts up to here
+  4 arm R0: 2.4 hours less with the cuts up to here
+  5 seeds 1 and 2 of Z (S3 is then not decided): 2.8 hours less with the cuts up to here
+  6 seeds 1 and 2 of N (S4 is then not decided): 3.3 hours less with the cuts up to here

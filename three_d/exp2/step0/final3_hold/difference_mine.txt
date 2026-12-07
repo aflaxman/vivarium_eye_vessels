@@ -1,0 +1,455 @@
+--- final2/as_the_two_readers_read_it/text_of_step_0.md	2026-12-06 12:52:14.184991155 +0000
++++ final2/text_of_step_0.md	2026-12-06 14:35:29.298116003 +0000
+@@ -1,6 +1,6 @@
+ # Step 0 of the second 3D experiment: the text that is fixed before the step is built
+ 
+-**Status.** Written 2026-12-06 12:52:14 (UTC; the clock was read in the command that put this
++**Status.** Written 2026-12-06 14:35:29 (UTC; the clock was read in the command that put this
+ time here). This text replaces the draft of the same name (`draft/text_of_step_0.md`, SHA-256
+ `23573aa4043e8fd3cbb111251a4b6b461ec41c3cc0ed2a5ab031e8dc03f43a3b`),
+ the mended text that followed it (kept to the byte as `final/mended_text_of_step_0.md`,
+@@ -10,18 +10,24 @@
+ What two readings of the draft found, and what was changed for each finding, stands in
+ `attack_run/attack.json`, `attack_validity/attack.json` and `mend.json`. What the draft, its
+ readings and the mend had left to the coordinator is decided by the coordinator's rulings, which
+-stand in three files: rulings 1 to 15 in `RULINGS_OF_THE_COORDINATOR_0959.md` (SHA-256
++stand in four files: rulings 1 to 15 in `RULINGS_OF_THE_COORDINATOR_0959.md` (SHA-256
+ `c690e0731ee76158a53f06f8c79800237aec40506fc3a25138dc233b08da423e`), rulings 16 to 21 in
+ `RULINGS_OF_THE_COORDINATOR_1045.md` (SHA-256
+-`611eaa8db625f4c7c82b6347ba12cf9cc2b8eccafff24c309b21855ce7205bbb`) and rulings 22 to 33 in
++`611eaa8db625f4c7c82b6347ba12cf9cc2b8eccafff24c309b21855ce7205bbb`), rulings 22 to 33 in
+ `RULINGS_OF_THE_COORDINATOR_1207.md` (SHA-256
+-`dac092721eb98560a84dde129767922bae3847cca1d020204137a329a7a56fc2`).
++`dac092721eb98560a84dde129767922bae3847cca1d020204137a329a7a56fc2`) and rulings 34 to 38 in
++`RULINGS_OF_THE_COORDINATOR_1402.md` (SHA-256
++`67dc0388ea35418dccb3149ad6f52e1907ed0f0a3a3355bf055a7ee28cf3f683`).
+ Rulings 22 to 33 answer two checks of the text that carried rulings 1 to 21
+ (`final_check_rulings/check.json` and `final_check_builder/check.json`: thirty findings, each
++with words to put instead). Rulings 34 to 38 answer two readings of the text that carried
++rulings 1 to 33 (kept in `final2/as_the_two_readers_read_it/`; the readings are
++`final2_check_carried/check.json` and `final2_check_builder/check.json`: thirty findings, each
+ with words to put instead).
+ This text carries all the rulings, and 0.4 says where. What was changed in the mended text for
+ each ruling stands in `final/apply.json`; what was changed for each finding of the two checks,
+-in `final2/apply.json` and `final2/changed_passages.md`.
++in `final2/apply.json` and `final2/changed_passages.md`; what was changed for each finding of
++the two readings, in `final2/settled.json`.
+ **When this text was written, nothing of the step
+ had been built, grown, made, trained or scored.** It becomes the fixed text when a file with its
+ SHA-256 stands beside it. From then on it is not changed.
+@@ -36,7 +42,8 @@
+ (ruling 26): "Word of the coordinator after the stop of 7.1: the plan ends. <time>"; or "Word
+ of the coordinator after the stop of 7.1 [or 7.4]: the step goes on: <how>. <time>"; or, after
+ a stop of 7.4, "Word of the coordinator after the stop of 7.4: the step does not go on.
+-<time>".
++<time>". Where the owner gave the word after a stop of 7.1, the coordinator writes it in the
++same words with "of the owner" in the place of "of the coordinator" (ruling 37).
+ 
+ **What holds, and in which order.** First the ten rules that were decided for this step before
+ this text (0.3), as the coordinator's rulings changed them (0.4). Then the files. Then the
+@@ -62,7 +69,7 @@
+ | the pilot note | `S/three_d/exp2_options/pilot/what_a_successor_must_see.md` |
+ | the note on the trainings | `S/three_d/exp2_options/dynamics/how_they_trained.md` |
+ | the page that went to the owner | `S/for_the_owner/options_for_a_second_3d_test.md`: the three options and the three questions that the owner was given |
+-| the rulings | `RULINGS_OF_THE_COORDINATOR_0959.md` (rulings 1 to 15), `RULINGS_OF_THE_COORDINATOR_1045.md` (rulings 16 to 21) and `RULINGS_OF_THE_COORDINATOR_1207.md` (rulings 22 to 33), all three in `S/three_d/exp2/step0`; "ruling 5" names one of them |
++| the rulings | `RULINGS_OF_THE_COORDINATOR_0959.md` (rulings 1 to 15), `RULINGS_OF_THE_COORDINATOR_1045.md` (rulings 16 to 21), `RULINGS_OF_THE_COORDINATOR_1207.md` (rulings 22 to 33) and `RULINGS_OF_THE_COORDINATOR_1402.md` (rulings 34 to 38), all four in `S/three_d/exp2/step0`; "ruling 5" names one of them |
+ 
+ The judged design, the page that went to the owner and the rulings are held by digest (2.5).
+ 
+@@ -154,11 +161,12 @@
+ 
+ ### 0.4 The coordinator's rulings
+ 
+-Thirty-three rulings stand in three files (named at the head of this text). Rulings 1 to 15 were
++Thirty-eight rulings stand in four files (named at the head of this text). Rulings 1 to 15 were
+ written after the draft and its two readings. Rulings 16 to 21 were written after the mend; they
+ answer the twenty points that the mend had put to the coordinator (`mend.json`). Rulings 22 to
+ 33 were written after two checks of the text that carried rulings 1 to 21; they answer the
+-thirty findings of those checks. Together they
++thirty findings of those checks. Rulings 34 to 38 were written after two readings of the text
++that carried rulings 1 to 33; they answer the thirty findings of those readings. Together they
+ decide what had been left to the coordinator. Two of them change a rule of 0.3:
+ 
+ - **Ruling 6 changes rule 1.** R is trained twice with the training seed 90, each time from its
+@@ -206,6 +214,11 @@
+ | 31 | one clause in the fixed sentence of the second count: "as far as is known" | 3.3, 5.2 |
+ | 32 | the hours and the disk are worked out again | 10.1, 10.2, 10.4 |
+ | 33 | how this text is read once more before it is fixed | no sentence of the step; what that reading writes is among the files of 9.1 that are older than the digest file |
++| 34 | every finding of the two readings of the text that carried rulings 1 to 33 is taken, with the words that its reader gives; where two findings speak of one sentence, one wording carries both | 6.2, 6.5, 9.2, 11.1, 11.2 and 11.3, and the places that rulings 36 and 37 name below; the fourth file of rulings is named at the head of this text and in 0.1, 0.4, 2.5 and 9.1; finding by finding in `final2/settled.json` |
++| 35 | between rulings 30 and 32, ruling 30 holds for the three sentences of 7.1 and 7.2 that it changed; the two readings of ruling 17 that 14.1 calls decided stand, and this ruling confirms them | no word of this text changes for it; 7.1, 7.2 and 14.1 stand as they were |
++| 36 | a stop of 7.4 that a word of the coordinator lets pass: whatever finds a stop prints one fixed line, which one function makes and the runner writes into `LOG.md`; after a word that the step goes on, the script or the call is run again and goes on past the stop; a point of the gate that fails by such a stop counts as held; every role may read `LOG.md`; the result tells every such stop with its word. No stop is mended in silence, and a word moves no bound, draws nothing again and takes no scan out | 2.3, 7.4, 9.1, 9.2, 11.1, 11.2 |
++| 37 | the other findings, each as its reader words it: a call of the gate that does not hold; what the result, the gate and the records read and hold; who starts a training; one case more of "not read" in 8.2; and the small things | the head of this text, 2.3, 6.2, 8.2, 9.1, 9.4, 10.1, 10.3, 11.1, 11.2, 11.3, section 13 |
++| 38 | the hours and the disk are looked at once more, and the head line of the hours changes only if a row moves; how the changes are held once more before this text is fixed | 10.4 (what the files written before the step add; no row of the hours or of the disk moved); what that holding writes is among the files of 9.1 that are older than the digest file |
+ 
+ ## 1. What the step is for, and what it is not
+ 
+@@ -321,7 +334,7 @@
+ 
+ | original, SHA-256 | new name | may change | may not change |
+ |---|---|---|---|
+-| `places.py`, `9708a0639c1544bedc93d96404af4d8753a4f2f309e94d562d9aa164d669836f` | `places_step0.py` | the folders, which are fixed in the file: the two variables of the environment from which the original took its cache and its runs go out, so that a variable left in a shell cannot point the step at the closed cache of 3D-1; the three lists of eyes (section 3) and, as a fourth list, the eight numbers that are set aside (11.1, point 3); one arm, R, with the number 0 and the family `random`; the 136 volumes (section 4); the closed places, by the paths of 11.1, point 3; the six roles (below); the bounds on the disk (section 10); the guard does not start where no file is named for its list of opened files; everything that belongs to 3D-1's protocol alone goes out (its test eyes, tube fields, its file for the cache, its reading), but for four names that the byte copies read, which stay as names without content: `EYES_TEST = ()` (no test eye exists), `ARMS_2D = ()`, `is_a_job_of_the_queue()` (always false) and `MODELS_2D` (a path that the guard refuses) | the grid (16 samples of 12.5 um, 304 A-scans, pitch 3,000 / 304 um); the thresholds 0.05 to 0.95 in steps of 0.05 and the tie of 0.002; the form of the maker's digest; the names that the byte copies `nets.py` and `data.py` read of it; that every file which Python itself opens is noted (section 13, point 12) and that a refused path raises an error |
++| `places.py`, `9708a0639c1544bedc93d96404af4d8753a4f2f309e94d562d9aa164d669836f` | `places_step0.py` | the folders, which are fixed in the file: the two variables of the environment from which the original took its cache and its runs go out, so that a variable left in a shell cannot point the step at the closed cache of 3D-1; the three lists of eyes (section 3) and, as a fourth list, the eight numbers that are set aside (11.1, point 3); one arm, R, with the number 0 and the family `random`; the 136 volumes (section 4); the closed places, by the paths of 11.1, point 3; the six roles (below); the bounds on the disk (section 10); one function that makes the line of a stop of 7.4 (7.4); the guard does not start where no file is named for its list of opened files; everything that belongs to 3D-1's protocol alone goes out (its test eyes, tube fields, its file for the cache, its reading), but for four names that the byte copies read, which stay as names without content: `EYES_TEST = ()` (no test eye exists), `ARMS_2D = ()`, `is_a_job_of_the_queue()` (always false) and `MODELS_2D` (a path that the guard refuses) | the grid (16 samples of 12.5 um, 304 A-scans, pitch 3,000 / 304 um); the thresholds 0.05 to 0.95 in steps of 0.05 and the tie of 0.002; the form of the maker's digest; the names that the byte copies `nets.py` and `data.py` read of it; that every file which Python itself opens is noted (section 13, point 12) and that a refused path raises an error |
+ | `train.py`, `291da6954b8b257e2fba61b7e2d50ccbe89763bff8ec6503afbbd9268a38c0b3` | `train_step0.py` | the names under which it finds places, loader and network; one option that keeps the weights after every N-th step (6.3): N is 1,000 in the two runs and 100 in the rehearsal, and nothing else of the option differs; with the option a run writes the mark of 9.4 into `kept/` before its first kept file, and one line of its own into the log after every kept file; the record: the digest of this text in the place of 3D-1's protocol and addenda, the niceness, the two thread variables, the SHA-256 of the script as the runner took it (11.1, point 2) and the peak memory of the process, and for the final weights and for every kept file the digest of the weights (6.4) with the SHA-256 of the file beside it | the seeds and their order (`set_seed` before the network is built); the generator of windows `[arm number, seed, steps]`; the draws of a window and their order; the changes of the values; the three losses and their weights 1, 0.5, 0.5; AdamW with weight decay 0.0001 and top rate 0.002; the schedule (5 % warm-up in a line, then a cosine down to 1 %); window 16 x 64 x 64 and batch 2; the lines of the loss in the log, one every 50 steps; the 64 fixed windows with the generator `[arm number, 99]`, and the function that computes their loss (`fixed_windows_loss`), which a look calls as it is; two threads |
+ | `evaluate.py`, `61af31c4879a15cb0e3447cb32ed7fa31c8b6e8d52b310bf3b6d53cd4ef9cfbf` | `looks_step0.py` | thresholds are set on the twelve random scans of the two threshold eyes; the weights are read from a kept file; development volumes are scored in the place of test volumes; the scorer's score of a volume (`scores.score_volume`) is handed the two lumen marks and nothing else (no tail label, no answer on the kind, no projected answer), and the score without a threshold is made once, by `scores.area_under_precision_recall`, from the lumen answer before any cut; of what the scorer gives only the names of 6.2 are written; every score and every mark of a development volume is written into `sealed/` and nowhere else (6.5), and nothing of the threshold search is written at all; the path `test` of the original, its sealed part and its numbers for real volumes go out | `predict` (a whole volume in one pass, standardised with its own mean and standard deviation); `choose` (within 0.002 of the best the cut nearest 0.5, of two equally near the higher); a voxel is marked at or above its cut; every score is computed by `scores.py` as it is |
+ | `make_cache.py`, `0711568bd42a9173ba5c71bd4af43bd5bed204e1f6bc4ff25c30814cb5f65494` | `make_cache_step0.py` | the list of volumes; where the networks lie; no pictures and no tube fields are made; 3D-1's condition for the whole cache gives way to "the 22 eyes stand, each grown twice with the same digests"; the list of digests names this text; it reads `scene.legacy` of every field, stops where it is true and writes it into `cache/digests.json`; the mark of 9.4 is written before the first volume | a volume is written by `volumes.save` and by nothing else; the truth is written with `lumen` as half floats; the columns of the index; the maker's digest in every row; a file that the index holds with its digest and the maker's digest is not made again |
+@@ -333,7 +346,7 @@
+ | role | which processes | what it may open, beside its code and what it writes itself |
+ |---|---|---|
+ | `copy` | the copy script (2.6) | the originals that 2.2 and 2.3 hold by digest, where they lie, to read; it writes `frozen/` |
+-| `make` | growing; the cache; the checks; the counts; `stops_step0.py` | the grower, to read; `frozen/`; the networks; `cache/`; and, to read, `eyes.json`, `checks/` and `counts/` |
++| `make` | growing; the cache; the checks; the counts; `stops_step0.py` | the grower, to read; `frozen/`; the networks, in `networks/` and in `scratch/`; `cache/`; and, to read, `eyes.json`, `checks/` and `counts/` |
+ | `train` | the two runs and the three runs of the rehearsal | the index of the cache; the 96 training volumes and the truth of the 16 training fields; no file of a threshold or development eye |
+ | `look` | `looks_step0.py`, and `second_step0.py`, which calls the second scorer | the kept weights; the index of the cache; the 96 training volumes and their truth, for the loss on the fixed windows; the 12 random volumes of the threshold eyes and the 16 held volumes of the development eyes, with the truth of these six fields; the networks of the development eyes, from which the second scorer makes "the scan could show" itself at every call; `sealed/`, to write scores and marks and, for the second scorer, to read the marks; `looks.json` of its run, to which each of the two scripts adds; never a held volume of a threshold eye |
+ | `moves` | `moves_step0.py`, the one program that forms the differences | `sealed/`, to read; `looks.json` of the two runs and of the rehearsal, for the digests of the sealed files; `record.json` and `log.jsonl` of the same runs, for the three ties of 6.4 |
+@@ -341,7 +354,9 @@
+ 
+ Every role is refused the closed places and every path of the closed range (11.1, point 3). No
+ role but `look` and `moves` may open a path under `sealed/`. Every role may read `eyes.json`:
+-`places_step0.py` looks there for the refusal of a seed (11.1, point 3). The runner has no
++`places_step0.py` looks there for the refusal of a seed (11.1, point 3). Every role may read
++`LOG.md` too, for the stops and the words of the coordinator that stand there (7.1, 7.4;
++ruling 36). The runner has no
+ guard and no role (ruling 28): beside the script that it starts, whose SHA-256 it takes (11.1,
+ point 2), it opens `LOG.md` and `opened/` alone.
+ 
+@@ -349,7 +364,7 @@
+ `tube_fields.py` and `tube_lengths.py` (no tube field); `run_queue.py`, `gate.py`, `freeze.py`,
+ `print_scores.py`, `progress.py` and the two programs that read 3D-1's scores (they are 3D-1's
+ queue and reading). What the queue of 3D-1 set for each of its jobs, the runner of 11.1 sets for
+-every process of the step.
++every process that it starts.
+ 
+ ### 2.4 The two Pythons, and where a process finds its code
+ 
+@@ -404,6 +419,7 @@
+ | `S/three_d/exp2/step0/RULINGS_OF_THE_COORDINATOR_0959.md` | `c690e0731ee76158a53f06f8c79800237aec40506fc3a25138dc233b08da423e` | rulings 1 to 15 (0.4) |
+ | `S/three_d/exp2/step0/RULINGS_OF_THE_COORDINATOR_1045.md` | `611eaa8db625f4c7c82b6347ba12cf9cc2b8eccafff24c309b21855ce7205bbb` | rulings 16 to 21 (0.4) |
+ | `S/three_d/exp2/step0/RULINGS_OF_THE_COORDINATOR_1207.md` | `dac092721eb98560a84dde129767922bae3847cca1d020204137a329a7a56fc2` | rulings 22 to 33 (0.4) |
++| `S/three_d/exp2/step0/RULINGS_OF_THE_COORDINATOR_1402.md` | `67dc0388ea35418dccb3149ad6f52e1907ed0f0a3a3355bf055a7ee28cf3f683` | rulings 34 to 38 (0.4) |
+ | `tests/reference/params.json` of the grower | `5ff9a0844433dcb986b56523dc47723103ff0696942efea589862d3e3876e470` | the 164 parameters of the beds with which the package rebuilds the prototype's networks (3.3) |
+ | `tests/reference/layer_params.json` of the grower | `7728dabd67f6588949771d63a5573653df4a308e31042ac62dcd59561c69acc9` | the 77 parameters of the layers that go with them |
+ | `S/three_d/seeds/register_work/search_range.sh` | `c5d5633e9cdd6ff28b8fbac144be65353c48fb4e29641a6d4c338c04ffaa3111` | the register's own search; the gate takes its pattern (11.2, point 12) |
+@@ -893,7 +909,7 @@
+    in the row "all", at that set's own threshold for U. **These scores are sealed** (6.5). A
+    volume whose U is no number is left out of a mean and counted (addendum 2, 1.5).
+ 
+-Of what a scorer gives, only the names of point 3 are written, and they are written into
++Of what a scorer gives, only the names listed below are written, and they are written into
+ `sealed/`. For a full answer the first scorer would give far more: scores on the kind, on the
+ projected labels and on the tail, and beside each projected score the Dice of marking every
+ pixel, which is the floor of a rule. So each scorer's score of a volume (`scores.score_volume`,
+@@ -934,7 +950,8 @@
+ 
+ A look that is cut is made again whole by the same command. What it had put into `sealed/` is
+ written over by the look itself, unread. `LOG.md` says so, and it is no stop. The same holds
+-for a call of the second scorer (ruling 30).
++for a call of the second scorer (ruling 30); where it had already removed marks of its look,
++the look itself is made again first (ruling 37).
+ 
+ ### 6.3 How a look is made without changing the training
+ 
+@@ -1006,8 +1023,8 @@
+ 
+ **Sealed.** Every score of R on a development eye is written into the folder `sealed/` of the
+ step, and nowhere else: U and L in every row with the recalls, U in every band, the score
+-without a threshold, for every volume and as means, at every look and at both ends, from both
+-scorers, but for the score without a threshold, which the first scorer alone has (6.2).
++without a threshold, for every volume, at every look and at both ends, from both scorers, and
++as means from the first scorer; the score without a threshold the first scorer alone has (6.2).
+ The sealed files hold their numbers at full precision, as the scorers computed them
+ and not rounded (ruling 20). The marks from which the second scorer scores lie there too, as
+ long as they are kept (6.2), and what the rehearsal's two looks wrote. The files of `sealed/`
+@@ -1246,6 +1263,15 @@
+   (11.2, point 12);
+ - the disk below its floor or the step's folder above its bound (section 10).
+ 
++Whatever finds one of these, a script or a call of the gate, prints as its last line "The step
++stopped by 7.4: <the line of 7.4, with its numbers>." and ends with an error; the runner writes
++that line with the time into `LOG.md`. One function of `places_step0.py` makes the line, so
++that a script and the gate write the same line for the same stop. A word of the coordinator
++answers the stops that stand in `LOG.md` before it and after the word before it. After a word
++that the step goes on, the script or the call is run again: where it finds a stop whose line
++stands in `LOG.md` with such a word after it, it goes on past that stop and writes the stop and
++the word into its record (ruling 36).
++
+ ## 8. What calls for the longer form
+ 
+ ### 8.1 The rule
+@@ -1324,8 +1350,10 @@
+ - the spreads of U and of L between eyes and between scans at the two ends (6.5);
+ - the loss on the fixed windows at every look and at both ends (6.2).
+ 
+-If m is no number, because no volume gives a U at both ends, or if the two scorers disagree at
+-an end, the rule is not read and the result says "not read", with the reason.
++If m is no number, because no volume gives a U at both ends, or if the program of the moves
++formed no move (11.1, point 11: a tie that does not hold, two scorers that disagree at a look
++or at an end, a sealed file with another digest), the rule is not read and the result says
++"not read", with the reason (ruling 37).
+ 
+ ### 8.3 Whose choice it is
+ 
+@@ -1346,7 +1374,7 @@
+ | file | holds |
+ |---|---|
+ | `text_of_step_0.md`, `text_of_step_0.sha256` | this text, fixed, and its digest. Every record below names the digest |
+-| `draft/`, `attack_run/`, `attack_validity/`, `RULINGS_OF_THE_COORDINATOR_0959.md`, `RULINGS_OF_THE_COORDINATOR_1045.md`, `RULINGS_OF_THE_COORDINATOR_1207.md`, `mend/`, `mend.json`, `text_of_step_0.sha256.candidate`, `final/`, `COORDINATOR_ON_THE_APPLY_STAGE_1134.md`, `final_check_rulings/`, `final_check_builder/`, `final2/`, and every other file of the step's folder that is older than `text_of_step_0.sha256` | written before the step was built: the draft of this text with its notes, two readings of the draft with their own arithmetic, the coordinator's three files of rulings, what was changed for each finding, in `final/` the mended text as it stood, with what was changed in it for each ruling, and the text that carried rulings 1 to 21, the coordinator's word on the nine points that the applying of the rulings left, two checks of that text, and in `final2/` what was changed for each of their findings. They name the closed range as closed or speak of it, and `attack_validity/drawn_numbers.txt` holds the drawn numbers of 4.3. No process of the step opens them but the gate, which lists them with their digests (11.2, point 12) |
++| `draft/`, `attack_run/`, `attack_validity/`, `RULINGS_OF_THE_COORDINATOR_0959.md`, `RULINGS_OF_THE_COORDINATOR_1045.md`, `RULINGS_OF_THE_COORDINATOR_1207.md`, `RULINGS_OF_THE_COORDINATOR_1402.md`, `mend/`, `mend.json`, `text_of_step_0.sha256.candidate`, `final/`, `COORDINATOR_ON_THE_APPLY_STAGE_1134.md`, `final_check_rulings/`, `final_check_builder/`, `final2/`, and every other file of the step's folder that is older than `text_of_step_0.sha256` | written before the step was built: the draft of this text with its notes, two readings of the draft with their own arithmetic, the coordinator's four files of rulings, what was changed for each finding, in `final/` the mended text as it stood, with what was changed in it for each ruling, and the text that carried rulings 1 to 21, the coordinator's word on the nine points that the applying of the rulings left, two checks of that text, and in `final2/` what was changed for each of their findings. They name the closed range as closed or speak of it, and `attack_validity/drawn_numbers.txt` holds the drawn numbers of 4.3. No process of the step opens them but the gate, which lists them with their digests (11.2, point 12) |
+ | `frozen/`, `frozen/COPIES.json` | the byte copies of section 2, and the digests on both sides |
+ | `harness/`, `harness/CHANGES.md` | the runner, the changed copies and the new scripts; every change with its reason, and a diff of every changed copy against its original |
+ | `harness/READING.md` | the reading of 11.1: which file, when, what was found |
+@@ -1359,7 +1387,7 @@
+ | `counts/counts.json`, `counts/counts_every_row.json` | 5.1 and 5.2 |
+ | `stops.json` | the rules of section 7 as they were read, with their numbers and the fixed sentences |
+ | `gate/design_in_writing.md` | the default lines and the choices of the judged design, written before the first eye is grown (9.3) |
+-| `gate/gate.json`, `gate/report.md` | section 11.2, point by point, for each of the three calls |
++| `gate/gate.json`, `gate/report.md` | section 11.2, point by point, for each of the three calls and for every making of a call, with its time |
+ | `rehearsal/` | the three runs of 6.4, their digests of the weights, their logs, and `started.json` of every start |
+ | `run/R_s90_8000/`, `run/R_s90_16000/` | for each run `started.json` (the processes of the machine when the run was started: 10.3), `log.jsonl` (the loss every 50 steps with the seconds a step, and a line for every kept file: 6.3), `record.json`, `weights.pt` (the last weights), `kept/` (the weights after every 1,000th step, and the mark of 9.4) and `looks.json`: for every look or end the loss on the fixed windows, the two thresholds, the digest of the weights and the SHA-256 of every file that the look put into `sealed/`, and no score |
+ | `sealed/` | every score of R on a development eye, at full precision, and the marks behind it (6.5). Opened by nobody |
+@@ -1367,7 +1395,7 @@
+ | `run/beside.log` | every five minutes while a training runs: the time, the load, and every process that takes more than a fifth of a processor *(proposal)* |
+ | `result/result.json`, `result/result.md` | the result of the step (9.2) |
+ | `torch_processes.log`, `opened/` | a line for every process that loads PyTorch before it computes, as 3D-1 had it; for every process the files that Python opened and its command line (section 13, point 12), and in `opened/<name>.out` what it printed |
+-| `LOG.md`, `DISCLOSURES.md` | what was run, in order, with times and command lines, with the coordinator's two lines (10.3) and every written word of the coordinator, each in its fixed words; what was not as this text says |
++| `LOG.md`, `DISCLOSURES.md` | what was run, in order, with times and command lines, with the coordinator's two lines (10.3), the line of every stop of 7.4 (7.4) and every written word of the coordinator, each in its fixed words; what was not as this text says |
+ 
+ ### 9.2 What the result holds
+ 
+@@ -1380,7 +1408,7 @@
+ - the moves of 6.5 with their spreads, whether the two scorers agreed, and the three ties of 6.4
+   for each of the two runs;
+ - what `result_step0.py` found when it held points 10 and 12 of the gate once more, for every
+-  process that ran after the third call (11.2);
++  process that ran after the third call, and when it searched what they printed (11.2);
+ - the spreads of U and of L between eyes and between scans at the two ends (6.5), under the
+   words "numbers for planning the later experiment";
+ - the number m and the sentences of 8.2;
+@@ -1400,10 +1428,11 @@
+ If the plan ends, by 7.2 or by a word after a stop of 7.1, the result holds the counts, the
+ checks and `stops.json`, and says that no training was run.
+ 
+-If a stop of 7.4 stands when the result is written, the result holds what was made until then
+-and says in these words: "The step stopped by 7.4: <the line of 7.4, with its numbers>. Word of
+-the coordinator: <the word, with its time>." Where no word has been given yet, it says "none
+-yet" in the place of the word. It names every part of 11.3 that was not run (ruling 30).
++For every stop of 7.4 that stands in `LOG.md` (7.4), the result says in these words: "The step
++stopped by 7.4: <the line of 7.4, with its numbers>. Word of the coordinator: <the word, with
++its time>." Where no word has been given yet, it says "none yet" in the place of the word.
++Where the step did not go on, the result holds what was made until then and names every part of
++11.3 that was not run (rulings 30 and 36).
+ 
+ **What the step prints.** What the files outside `sealed/` hold, and nothing else.
+ 
+@@ -1440,7 +1469,7 @@
+ ### 9.4 What the step never writes and never prints
+ 
+ - a score of one of the seven rules of 3D-1 on any eye; of check C4, anything but pass or fail,
+-  the Dice of its one-line rule on the tail label and the lift (4.4);
++  the Dice of its one-line rule on the tail label and the lift, with their two bounds (4.4);
+ - a score of R in its own family: the scores of the threshold search (6.2);
+ - outside `sealed/`: a level of U or L of R on a development eye, or of another score of R
+   there, as a single score or as a mean; a spread of a level, but for the two spreads of U and
+@@ -1501,7 +1530,9 @@
+ 
+ No run of 3D-1 was 16,000 steps long; twice the time of 8,000 is worked out, not measured.
+ No call of the second scorer with `--cells` was timed by itself: a scene is counted with the
+-seconds of the first scan of a field, which hold the building of the scene and one scan.
++seconds of the first scan of a field, as an estimate; those seconds hold one scan and what the
++maker keeps once for a field, and not the building of the scene, which the cache log of 3D-1
++times by no line of its own (ruling 37).
+ 
+ The judged design gives this step 1.7 to 2.2 machine hours, and the page that went to the owner
+ says "about 2 machine hours, after half a day of building". This count differs because it has a
+@@ -1544,7 +1575,9 @@
+   gate holds each line before the trainings that it covers start (11.2, point 14). Each line is
+   written by a command that reads the clock, in these words (ruling 26): "No other training
+   runs on this machine: before the rehearsal. <time>" and "No other training runs on this
+-  machine: before the two runs. <time>".
++  machine: before the two runs. <time>". In these lines and in the words of the coordinator at
++  the head of this text, <time> is in UTC and has the form of `2026-12-06T12:52:14Z` (ruling
++  37).
+ - The record holds the niceness that the process had. If another training starts while a run of
+   the step is under way, `beside.log` shows it and the result says so; the run is not stopped
+   for it, because no weight depends on the pace.
+@@ -1572,7 +1605,7 @@
+ 117 MB, and nothing once the twelve are counted. At its fullest, with the 22 networks, the
+ whole cache and the twelve standing together, the folder holds about 450 to 550 MB: below its
+ bound. The files that were written before the step was built (9.1) add about
+-2 to 3 MB.
++4 MB.
+ 
+ **The bound of the step's folder is 600 MB** *(proposal: the arithmetic with about a quarter of
+ room; a judgement)*. The machine's floor is 8 GB of free disk (rule 7). Before a job that writes
+@@ -1580,7 +1613,7 @@
+ folder must hold less than 600 MB. These three numbers of gigabytes are 3D-1's (`COORDINATOR.md`,
+ A15; addendum 2, section 5). Before it starts a job the runner holds the free disk and the
+ size of the folder by these numbers, and refuses the job otherwise (ruling 25; 11.1, point 2).
+-11.9 GB (of 10^9 bytes, the unit of the floor) were free at 12:52:14 UTC on 6 December 2026
++11.7 GB (of 10^9 bytes, the unit of the floor) were free at 14:35:29 UTC on 6 December 2026
+ (`shutil.disk_usage` on the step's folder, as the guard of 3D-1 reads the disk; read with the
+ clock in one command).
+ 
+@@ -1589,11 +1622,14 @@
+ ### 11.1 To build
+ 
+ Every script runs with `-B`, is started by the runner of point 2 under the guard of
+-`places_step0.py`, and writes a record with the time and the files that Python opened. The
+-runner itself has no guard (2.3). Which Python runs which script stands in 2.4.
++`places_step0.py`, and writes a record with the time, the peak memory of the process and the
++files that Python opened (ruling 37). The
++runner itself has no guard (2.3); `start_run.sh`, which the runner does not start, and the
++watcher have none either (point 12). Which Python runs which script stands in 2.4.
+ 
+ 1. The copy script, in the role `copy` (2.3): `frozen/` with `COPIES.json` (2.6).
+-2. `run_step0.py`, the runner. It starts every process of the step and sets for it what the
++2. `run_step0.py`, the runner. It starts every process of the step that runs under the guard
++   (the two of point 12 have none) and sets for it what the
+    queue of 3D-1 set for each of its jobs (`run_queue.py`, which is not copied):
+    `OMP_NUM_THREADS` and `MKL_NUM_THREADS` at 2; the file under `opened/` for the list of opened
+    files; the path of 2.4; the niceness, 5 for the two runs and for the rehearsal runs A and
+@@ -1624,10 +1660,13 @@
+ 6. `checks_step0.py`: `checks.run` on a scan of a threshold or training eye, of which C4 keeps
+    only what 4.4 names; `checks.c1`, `c2` and `c3` on a scan of a development eye (4.3), and
+    beside `checks.run` on every asked scan (4.4); the asked scans, the printed scans, the
+-   control; `checks.json`.
++   control; `checks.json`; and, where a threshold eye was replaced,
++   `checks/drawn_numbers_of_a_replacing_eye.json`, in a call of its own before the first scan
++   of that eye is made (4.3; ruling 37).
+ 7. `count_step0.py` (5.1, 5.2).
+ 8. `stops_step0.py`: reads `checks.json` and `counts.json`, writes `stops.json` with the fixed
+-   sentences (section 7).
++   sentences (section 7). After a word of the coordinator on a stop of 7.1 it is run once more,
++   reads the word in `LOG.md`, and writes it into `stops.json` with its time (ruling 36).
+ 9. `train_step0.py` (2.3, 6.1, 6.3, 6.4).
+ 10. `looks_step0.py`, which writes its scores and the marks into `sealed/` (6.2, 6.5); and
+     `second_step0.py`, a new script under the instrument's Python (ruling 24). It starts the
+@@ -1645,14 +1684,22 @@
+     run, from the records of the rehearsal and from `looks.json` (the role `moves` may read
+     these), and writes them into `moves/moves.json`. Where a tie does not hold, the scorers
+     disagree or a sealed file has another digest, it forms no move and the result names the
+-    stop of 7.4 (ruling 25).
+-12. `start_run.sh`, which writes `started.json` and starts a training only where
+-    `gate/gate.json` holds the call that covers it (10.3, 11.2), and the watcher that writes
+-    `beside.log` (10.3).
++    stop of 7.4 (ruling 25). After a word that the step goes on it is run again and forms the
++    moves (7.4). The program is called twice: after the two looks of the rehearsal, where it
++    holds no tie, forms no move and writes into `moves/moves.json` what 6.4 asks of those
++    looks, and after the looks of the two runs (ruling 36).
++12. `start_run.sh`, which is not started by the runner and has no guard: it writes
++    `started.json` and, only where `gate/gate.json` holds the call that covers the training
++    (10.3, 11.2), has the runner start `train_step0.py`, so that the SHA-256 which the runner
++    takes is that of `train_step0.py` (6.4); and the watcher that writes `beside.log` (10.3),
++    which has no guard either (ruling 37).
+ 13. `gate_step0.py` (11.2), with its first call before any eye is grown.
+-14. `result_step0.py`: reads the files of the step outside `sealed/` and nothing else; writes
++14. `result_step0.py`: reads the files of the step outside `sealed/` and, to take their
++    digests once more for point 10, the originals of section 2, and nothing else; writes
+     the result with the fixed sentences (9.2, 9.3); and holds points 10 and 12 of the gate once
+-    more for every process that ran after the third call (ruling 25; 11.2).
++    more for every process that ran after the third call, and searches what those processes
++    printed (`opened/<name>.out`) for the names of the scores, by the rule of the test of
++    point 15 (rulings 25 and 34; 11.2).
+ 15. Tests. Each changed copy and each new script has tests. They run under the instrument's
+     Python, but for those of `train_step0.py` and of `looks_step0.py`, which
+     `run_torch_tests_step0.py` runs under the Python that holds PyTorch (ruling 28). Among
+@@ -1684,7 +1731,7 @@
+       the same for one set of weights saved under two names;
+     - the search of the gate (11.2, point 12) on planted files: a count of voxels inside the
+       closed thousand is listed and stops nothing; a file name of each form (`eye<n>_3mm_fovea`
+-      and `field<n>_q0`), a command line, a column `field`
++      and `field<n>_q0`), a command line of a process of the step, a column `field`
+       and a key `seed` with such a number each stop the step;
+     - the counts of section 5 on a planted field whose counts are known by construction.
+ 
+@@ -1706,11 +1753,21 @@
+ rehearsal** it holds point 11, and points 10, 12, 13 and 14 again, with the coordinator's
+ second line. `start_run.sh` starts a training only where `gate/gate.json` holds the call that
+ covers it with every point held: the second call covers the three trainings of the rehearsal,
+-the third the two runs. The gate
++the third the two runs. A point that fails by a stop of 7.4 which a word of the coordinator has
++let pass (7.4) is written with its numbers, the stop and the word, and counts as held (ruling
++36). The gate
+ writes each point with its numbers.
+ 
++A call that does not hold is made again once what kept it from holding has passed or been
++mended; `gate/gate.json` keeps every making of a call with its time, and `start_run.sh` reads
++the last making of the call that covers the training. Where point 14 did not hold, the
++coordinator's line is written anew before the call is made again (ruling 37).
++
+ After the moves, `result_step0.py` holds points 10 and 12 once more for every process that ran
+-after the third call, and the result says what it found. What else can only show after the
++after the third call, and the result says what it found. It also makes the search of point 11
++once more, in what the looks, both scorers included, and the program of the moves printed
++after the third call; a name of a score that stands there otherwise than the test of 11.1,
++point 15, allows is a stop of 7.4 (ruling 34). What else can only show after the
+ third call is held by `moves_step0.py` before it forms a move (11.1, point 11): the three ties
+ of 6.4 for each of the two runs, the digests of the sealed files, and that the two scorers
+ agree.
+@@ -1747,13 +1804,16 @@
+    the step. `stops.json` stands and says that 7.1 did not stop the step, or names the word
+    that let it go on, and that 7.2 did not end the plan; the control failed as asked; both
+    second makings of section 5 agree.
+-9. **The tests** of 11.1 pass.
++9. **The tests** of 11.1 pass: the gate reads what the two runs of the tests printed
++   (`opened/<name>.out`; the last line of each counts the tests that passed and that failed).
+ 10. **The processes** (2.4): every record names the files from which its modules were loaded;
+     none lies outside the step's folder but the package of the grower, for growing; `places`
+     was `places_step0.py` in every process; nothing under `S/three_d/exp1` was written: the
+     guard refuses every open for writing there, a test holds that, and every original of
+     section 2 still has its digest.
+-11. **The rehearsal** (6.4): the three digests of the weights are the same; both looks of run A
++11. **The rehearsal** (6.4): the three digests of the weights are the same, and the weights
++    that run A kept at step 200 have that digest; the lines of the loss in the logs of A and B
++    are the same but for the seconds (ruling 37); both looks of run A
+     were made; the loss on the fixed windows at the end of run A is the loss of its look at 200
+     steps; the program of the moves says that the two scorers agree; no score was printed: the
+     gate searches what the looks, both scorers included, and the program of the moves printed
+@@ -1762,7 +1822,9 @@
+     it (ruling 29). A training of the step holds the 96 volumes and the truth of 16 fields:
+     about 1 GB by arithmetic on the loader; nobody measured it before this step. The two runs
+     start only where that much memory, the peak of run A, is free on the machine when point 14
+-    is held at the third call (the line `MemAvailable` of `/proc/meminfo`).
++    is held at the third call (the line `MemAvailable` of `/proc/meminfo`); `start_run.sh` reads
++    the same line once more before it starts the long run, and refuses while less is free
++    (ruling 37).
+ 12. **No seed of the test range was touched.** Shown by four things.
+     - The lists of `places_step0.py`, and the test that the guard refuses the range.
+     - The lists of opened files and the command lines of every process of the step, searched.
+@@ -1778,7 +1840,9 @@
+       of the range that follows `field` (ruling 30).
+ 
+     What a hit means (ruling 11). A number of the range is a seed where it stands in the name of
+-    a file or of a folder; in a command line; in the column `field` or `instrument_seed` of
++    a file or of a folder; in a command line of a process of the step (the command lines of the
++    other processes of the machine, which `started.json` and `beside.log` hold, are listed as
++    such and stop nothing: ruling 37); in the column `field` or `instrument_seed` of
+     `index.csv`; or in a record under a key that names a seed: `seed`, `field`, `e`, `eye`,
+     `instrument_seed` or `generator_seed`. One such hit stops the step (7.4). Every other hit
+     stops nothing. It is listed with its file, its line and its key, and with what the number
+@@ -1812,10 +1876,12 @@
+ 9. The coordinator's second line; the third call of the gate. Then the short run, then the long
+    run.
+ 10. The sixteen looks of the long run and the end of the short run, by both scorers, into
+-    `sealed/`.
++    `sealed/`: look by look, the first scorer and then the second, so that no more marks stand
++    at once than 10.4 counts (ruling 37).
+ 11. The three ties of 6.4; then the moves, the spreads at the two ends, and the rule of
+     section 8.
+-12. The result, which holds points 10 and 12 of the gate once more (11.2).
++12. The result, which holds points 10 and 12 of the gate once more and searches what was
++    printed after the third call (11.2).
+ 
+ ## 12. How this step answers amendment A10 of 3D-1
+ 
+@@ -1933,8 +1999,9 @@
+     and so can a program that is not the step's: a search over the scratch space, a backup.
+     The kept weights, the development volumes and their truth are not sealed: whoever scores
+     them again has the levels, and the step cannot prevent that. And the moves bound a level
+-    from below: no score lies under 0, so the U of the end of the short run is at least the
+-    largest fall among the sixteen moves, and so for L and for every row. What stands against
++    from both sides: no score lies under 0 or above 1, so the U of the end of the short run is
++    at least the largest fall among the sixteen moves and at most 1 less the largest rise, and
++    so for L and for every row (ruling 37). What stands against
+     this is the coordinator's part and no part of the step (ruling 23). The coordinator names
+     the folder `sealed/` and the kept weights of the step as closed to whoever writes or reads
+     for the second experiment later, beside the three files of 7.1. No search and no backup is

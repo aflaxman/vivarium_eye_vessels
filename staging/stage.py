@@ -6,6 +6,7 @@ and of addresses of persons. Deterministic: the same tree and the same lists giv
 
 Usage: stage.py SOURCE_ROOT STAGE_ROOT [--extra-deny FILE] [--extra-allow FILE] [--reviewed MANIFEST]
                 [--cuts FILE] [--private-patterns FILE] [--private-names FILE] [--overlay DIR]
+                [--prune-names FILE] [--prune-paths FILE] [--only FILE] [--add-paths FILE] [--not-newer FILE]
 
 --extra-deny        paths or patterns (fnmatch, relative to SOURCE_ROOT) that are left out whatever they are
 --extra-allow       paths that someone has opened and found to hold parameters, simulated material or plain
@@ -24,9 +25,22 @@ Usage: stage.py SOURCE_ROOT STAGE_ROOT [--extra-deny FILE] [--extra-allow FILE] 
                     relative path under SOURCE_ROOT, in place of the file of the source if there is one. Every
                     rule and the gate apply to them as to any other file; OVERLAID.tsv names them
 
+Added for the third snapshot, in which a second folder is staged of which whole places are closed:
+--prune-names       names of folders that are never entered, wherever they lie, one per line: nothing inside them
+                    is listed, opened or counted; NOT_ENTERED.tsv names the folders (not what they hold)
+--prune-paths       the same for folders by their path (fnmatch patterns, relative to SOURCE_ROOT)
+--only              patterns (fnmatch, relative to SOURCE_ROOT): a file that matches none of them is no part of the
+                    copy; it is not opened, and it is counted in one row of LEFT_OUT.md
+--add-paths         exact paths of files that are taken although a folder that is not entered holds them: files
+                    that an earlier snapshot has published from such a folder. Each is looked for by its path;
+                    the folder is not listed
+--not-newer         pattern<TAB>path of a reference file (relative to SOURCE_ROOT) per line: of the files that
+                    match the pattern only those are taken that were not written after the reference file
+A file on the allow list that ends in .sha256 is copied as text (the digest by which a text was fixed).
+
 Beside STAGE_ROOT it writes MANIFEST.tsv, LEFT_OUT.md, LEFT_OUT_BY_CONTENT.tsv, GATE.tsv, LISTED.tsv,
-addresses_removed.tsv, names_replaced.tsv, passages_cut.tsv and OVERLAID.tsv. The exit code is 3 when the gate has
-refused a file.
+addresses_removed.tsv, names_replaced.tsv, passages_cut.tsv, OVERLAID.tsv and NOT_ENTERED.tsv. The exit code is 3
+when the gate has refused a file.
 """
 from __future__ import annotations
 
@@ -36,6 +50,7 @@ import fnmatch
 import hashlib
 import io
 import json
+import os
 import re
 import shutil
 from collections import Counter
@@ -382,6 +397,8 @@ def decide(rel: Path, path: Path, extra_deny: set[str], extra_allow: set[str] = 
     kind = KINDS.get(suffix)
     if (suffix == ".out" and rel.as_posix().startswith(OUT_DIRS)) or path.name in CHECKSUM_NAMES:
         kind = "texts"
+    if kind is None and allowed and suffix == ".sha256":
+        kind = "texts"
     if kind is None:
         return False, f"kind of file not copied ({suffix or 'no suffix'})"
     if size > (MAX["allowed"] if allowed else MAX[kind]):
@@ -463,6 +480,11 @@ def main() -> None:
     parser.add_argument("--private-patterns", type=Path)
     parser.add_argument("--private-names", type=Path)
     parser.add_argument("--overlay", type=Path)
+    parser.add_argument("--prune-names", type=Path)
+    parser.add_argument("--prune-paths", type=Path)
+    parser.add_argument("--only", type=Path)
+    parser.add_argument("--add-paths", type=Path)
+    parser.add_argument("--not-newer", type=Path)
     args = parser.parse_args()
     source, stage = args.source.resolve(), args.stage.resolve()
     extra_deny = {line.strip() for line in lines_of(args.extra_deny)}
@@ -496,7 +518,30 @@ def main() -> None:
     names_replaced: Counter[tuple[str, str]] = Counter()
     folder_reasons = ("folder of downloads, third-party code, an environment or restricted data", "named by the review",
                       "a link")
-    entries = {path.relative_to(source): path for path in source.rglob("*") if path.is_file() or path.is_symlink()}
+    prune_names = {line.strip() for line in lines_of(args.prune_names)}
+    prune_paths = [line.strip() for line in lines_of(args.prune_paths)]
+    only = [line.strip() for line in lines_of(args.only)]
+    not_newer = [(pattern, (source / reference).stat().st_mtime_ns) for pattern, reference in
+                 (line.split("\t") for line in lines_of(args.not_newer))]
+    entries: dict[Path, Path] = {}
+    not_entered: list[str] = []
+    for root, folders, names_here in os.walk(source, followlinks=False):
+        here = Path(root)
+        rel_here = here.relative_to(source)
+        for folder in sorted(folders):
+            rel_folder = (rel_here / folder).as_posix()
+            if (here / folder).is_symlink():
+                entries[rel_here / folder] = here / folder
+                folders.remove(folder)
+            elif folder in prune_names or any(fnmatch.fnmatchcase(rel_folder, pattern) for pattern in prune_paths):
+                not_entered.append(rel_folder)
+                folders.remove(folder)
+        for name in names_here:
+            entries[rel_here / name] = here / name
+    for line in lines_of(args.add_paths):
+        rel = Path(line.strip())
+        if (source / rel).is_file() and not (source / rel).is_symlink():
+            entries[rel] = source / rel
     overlaid: list[tuple[str, str]] = []
     if args.overlay is not None:
         overlay = args.overlay.resolve()
@@ -508,6 +553,13 @@ def main() -> None:
     for rel, path in sorted(entries.items()):
         if set(rel.parts[:-1]) & {"venv", "site-packages", ".git", "__pycache__", "node_modules"}:
             why_not["environment, cache or nested repository"] += 1
+            continue
+        if only and not any(fnmatch.fnmatchcase(rel.as_posix(), pattern) for pattern in only):
+            why_not["not one of the places and kinds that this snapshot takes of this folder"] += 1
+            continue
+        if any(fnmatch.fnmatchcase(rel.as_posix(), pattern) and path.lstat().st_mtime_ns > limit
+               for pattern, limit in not_newer):
+            why_not["written after the text of this folder was fixed"] += 1
             continue
         as_reviewed = False
         if rel.as_posix() in reviewed and not path.is_symlink() and path.stat().st_size <= MAX["docs"]:
@@ -574,6 +626,9 @@ def main() -> None:
               f"Passages written for the owner of the project were cut from {len({p for p, _ in cuts_made})} files "
               f"({len(cuts_made)} passages).",
               "", "`LEFT_OUT_BY_CONTENT.tsv` names every file that a rule on names or contents left out."]
+    if not_entered:
+        lines += ["", f"{len(not_entered)} folders were not entered, by their names or their paths: what they hold was "
+                  "not listed, opened or counted (`NOT_ENTERED.tsv`)."]
     (out / "LEFT_OUT.md").write_text("\n".join(lines) + "\n")
     def nameless(text: str) -> str:
         for _, pattern in names:
@@ -589,6 +644,7 @@ def main() -> None:
         print(f"FILES WITH A PASSAGE TO CUT WERE NOT COPIED: {missing}")
     (out / "passages_cut.tsv").write_text("".join(f"{p}\t{n}\n" for p, n in cuts_made))
     (out / "OVERLAID.tsv").write_text("".join(f"{p}\t{how}\n" for p, how in overlaid))
+    (out / "NOT_ENTERED.tsv").write_text("".join(f"{nameless(p)}\n" for p in sorted(not_entered)))
     (out / "names_replaced.tsv").write_text(
         "".join(f"{p}\t{label}\t{count}\n" for (p, label), count in sorted(names_replaced.items())))
     print(f"kept {len(kept)} files, {sum(n for _, n, _ in kept) / 1e6:.1f} MB")

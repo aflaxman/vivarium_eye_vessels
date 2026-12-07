@@ -1,0 +1,84 @@
+--- /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/harness/run_queue.py	2026-12-05 10:55:03.078278184 +0000
++++ /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tree/harness/run_queue.py	2026-12-05 13:50:36.160927130 +0000
+@@ -32,8 +32,8 @@
+ 
+ Step 11 of the protocol (seeds 3 and 4) is a command of this queue: ``--step-11`` with
+ the readings that call for them, which the coordinator starts once the first freeze
+-stands. It trains seeds 3 and 4 of every arm of those readings with the steps of the
+-arm's three seeds, sets their thresholds, holds the two scorers against each other on
++stands. It trains seeds 3 and 4 of every arm of those readings with the steps at which
++each reading is read, sets their thresholds, holds the two scorers against each other on
+ the threshold fields, reads each new run on the test eyes once and ends with the second
+ freeze, which is a second file; no run of the first freeze is scored again.
+ 
+@@ -393,13 +393,31 @@
+     )
+ 
+ 
+-def steps_of_the_three_seeds(arm: str) -> int:
+-    """The steps with which the three seeds of an arm were scored: 4,000 where the arm
+-    was trained again because an arm of its readings was not trained out, else 2,000."""
++def steps_of_the_row(reading: str) -> int:
++    """The steps at which a row of the reading is read (protocol, 4.2; queue, step 7b):
++    4,000 where an arm of the row itself was not trained out at 2,000 steps, else 2,000.
++    An arm that was trained again for another row keeps its runs of 2,000 steps, and a
++    row whose own arms were all trained out reads those."""
+     path = places.runs_root() / "trained_out.json"
+     words = (json.loads(path.read_text()) if path.exists() else {}).get("at_2000", {})
+     late = {name for name, found in words.items() if found["word"] == "not trained out"}
+-    return TWIN if arm in trained_again(late, ORDER_3D + places.ARMS_2D) else STEPS
++    return TWIN if late & set(places.READINGS[reading]) else STEPS
++
++
++def runs_at_the_steps_of_the_rows(
++    readings: list[str], arms: list[str]
++) -> list[tuple[str, int, int]]:
++    """The runs of step 11 as arm, seed and steps, each once: seeds 3 and 4 of every arm
++    at the steps of each row named that reads the arm. Where two rows read an arm at
++    different steps, the arm gets its seeds 3 and 4 at both."""
++    return [
++        (arm, seed, steps)
++        for arm in arms
++        for steps in sorted(
++            {steps_of_the_row(name) for name in readings if arm in places.READINGS[name]}
++        )
++        for seed in SEEDS_OF_STEP_11
++    ]
+ 
+ 
+ def arms_of_step_11(readings: list[str], cut: int) -> tuple[list[str], str | None]:
+@@ -425,18 +443,14 @@
+ 
+ def plan_step_11(readings: list[str], cut: int = 0) -> list[dict[str, Any]]:
+     """The jobs of step 11 for the readings named, in order: seeds 3 and 4 of every arm
+-    of those readings, their thresholds, the two scorers on their threshold fields, the
+-    test eyes once for each new run, the second scorer on the new answers, and the
+-    second freeze."""
++    of those readings at the steps at which each reading is read, their thresholds, the
++    two scorers on their threshold fields, the test eyes once for each new run, the
++    second scorer on the new answers, and the second freeze."""
+     runs = places.runs_root()
+     arms, why = arms_of_step_11(readings, cut)
+     if why:
+         raise ValueError(why)
+-    new = [
+-        (arm, seed, steps_of_the_three_seeds(arm))
+-        for arm in arms
+-        for seed in SEEDS_OF_STEP_11
+-    ]
++    new = runs_at_the_steps_of_the_rows(readings, arms)
+     jobs = [training(arm, seed, steps) for arm, seed, steps in new]
+     for arm, seed, steps in new:
+         run = run_dir(arm, seed, steps)
+@@ -486,9 +500,8 @@
+     if why:
+         raise ValueError(why)
+     names = [
+-        run_dir(arm, seed, steps_of_the_three_seeds(arm)).name
+-        for arm in arms
+-        for seed in SEEDS_OF_STEP_11
++        run_dir(arm, seed, steps).name
++        for arm, seed, steps in runs_at_the_steps_of_the_rows(readings, arms)
+     ]
+     held["readings"] = sorted(set(held.get("readings", [])) | set(readings))
+     held["runs"] = sorted(set(held.get("runs", [])) | set(names))

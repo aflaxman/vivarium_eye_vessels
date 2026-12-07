@@ -1,0 +1,319 @@
+"""Tests of the made-up records: every name against the code of the harness that writes
+the real one, the same bytes twice, every case made, an answer for every case."""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import make_records as made  # noqa: E402
+
+import evaluate_source  # noqa: E402,F401  (see conftest: the text of evaluate.py)
+import freeze  # noqa: E402
+import places  # noqa: E402
+import rules  # noqa: E402
+import run_queue  # noqa: E402
+import scores  # noqa: E402
+
+CASES = made.load_cases()
+ROWS = ("S1", "S2", "S2x", "S3", "S4", "S4-K", "S5")
+
+
+def source(name: str) -> str:
+    return (made.HARNESS / name).read_text()
+
+
+def made_up_field() -> tuple[dict, dict, np.ndarray]:
+    """A small field of made-up arrays (no eye) and an answer of every kind."""
+    rng = np.random.default_rng(1)
+    shape = (16, 12, 12)
+    klass = rng.choice([0, 0, 0, 1, 2, 3], size=shape).astype(np.uint8)
+    k = np.where(klass == 1, 1, np.where(klass == 2, 2, 0)).astype(np.uint8)
+    truth = {
+        "klass": klass,
+        "shown": rng.random(shape) < 0.9,
+        "under": rng.random(shape) < 0.3,
+        "k": k,
+        "calibre_um": rng.uniform(5.0, 30.0, size=shape).astype(np.float32),
+        "label_lumen": rng.random(shape[1:]) < 0.6,
+        "label_large": rng.random(shape[1:]) < 0.2,
+        "label_capillary": rng.random(shape[1:]) < 0.5,
+    }
+    answer = {
+        "lumen_l": rng.random(shape) < 0.4,
+        "lumen_u": rng.random(shape) < 0.4,
+        "artery": rng.random(shape) < 0.5,
+        "tail": rng.random(shape) < 0.3,
+        "artery_2d": rng.random(shape[1:]) < 0.5,
+        "p_lumen": rng.random(shape[1:]) < 0.5,
+        "p_large": rng.random(shape[1:]) < 0.5,
+        "p_capillary": rng.random(shape[1:]) < 0.5,
+    }
+    return truth, answer, rng.random(shape) < 0.4
+
+
+def names_evaluate_adds() -> set[str]:
+    """The names that ``evaluate.run_test`` adds for a 3D arm, read from its text."""
+    text = source("evaluate.py")
+    found = set(re.findall(r'"(R2\.[^"]+)"', text))
+    found |= set(re.findall(r'numbers\["([^"]+)"\]', text))
+    return found
+
+
+def test_the_names_of_a_3d_run_are_those_that_the_harness_writes() -> None:
+    truth, answer, tail = made_up_field()
+    by_the_harness = set(scores.score_volume(answer, truth, tail)) | names_evaluate_adds()
+    planted = set(made.scores_of_a_run("R", 0, {"L.all": 0.5, "U.all": 0.4}))
+    assert planted == by_the_harness
+    assert set(scores.READ_BY_A_TEST) <= planted and set(scores.BESIDE_E) <= planted
+
+
+def test_the_names_of_a_2d_run_are_those_that_the_harness_writes() -> None:
+    truth, answer, _ = made_up_field()
+    flat = {name: value for name, value in answer.items() if value.ndim == 2}
+    assert set(made.scores_of_a_run("2D-V", 0, {})) == set(scores.score_volume(flat, truth))
+
+
+def test_the_names_of_the_rules_are_those_that_the_harness_writes(tmp_path: Path) -> None:
+    truth, answer, tail = made_up_field()
+    record = made.record_of_the_rules({})
+    assert tuple(made.NUMBERS_OF_A_RULE) == tuple(rules.NUMBERS)
+    assert record["best_rule"] == rules.best_rule(record["rules"])
+    main = record["test"]["main"]
+    of_l = set(scores.score_volume({"lumen_l": answer["lumen_l"]}, truth, tail))
+    of_u = set(scores.score_volume({"lumen_u": answer["lumen_u"]}, truth, tail))
+    adds = names_evaluate_adds()
+    r2, once = {n for n in adds if n.startswith("R2.")}, {n for n in adds if "once" in n}
+    assert set(main["rule7_L.all"]) == of_l and set(main["rule7_U.all"]) == of_u
+    assert set(main["rule6_L.capillary"]) == of_l and set(main["rule3_U.capillary"]) == of_u
+    assert set(main["rule1_L.all"]) == of_l | r2 | once
+    assert set(main["rule2_L.all"]) == of_l | once and set(main["rule4_L.all"]) == of_l | r2
+    of_prior = set(scores.score_volume({"lumen_l": answer["lumen_l"]}, truth, None))
+    assert set(main["prior_L.all"]) == of_prior
+    one_kind = {"artery": answer["artery"], "artery_2d": answer["artery_2d"]}
+    assert set(record["test"]["every_voxel_of_the_commoner_kind"]) == set(
+        scores.score_volume(one_kind, truth, None)
+    )
+    text = source("rules.py")
+    for key in list(record["test"]) + [k for k in record if k not in ("made_up", "test")]:
+        assert f'"{key}"' in text, key
+    assert 'f"{rule}_{number}"' in text and 'f"prior_{number}"' in text
+
+
+def test_the_parts_of_a_record_are_those_that_the_harness_writes(tmp_path: Path) -> None:
+    out = made.make("all_pass", tmp_path / "runs")
+    record = json.loads((out / "R_s0" / "record.json").read_text())
+    text = source("evaluate.py")
+    part = record["test"]["by_threshold_set"]["own"]
+    for key in list(record["test"]) + list(part) + list(record["threshold"]["own"]):
+        assert f'"{key}"' in text, key
+    assert set(json.loads((out / "N_s0" / "record.json").read_text())["threshold"]) == {
+        "own",
+        "eye6006",
+        "seconds",
+        "written",
+    }
+    assert [tag for tag, _, _ in sys.modules["evaluate_source"].THRESHOLD_SETS_OF_N] == [
+        "own",
+        "eye6006",
+    ]
+    names = set(part["per_volume"])
+    assert "held_field6007_q0.npz" in names and "random_field6008_q1.npz" in names
+    assert "f\"{'picture' if arm == '2D-P' else family}_field{field}_q{q}.npz\"" in text
+    picture = json.loads((out / "2D-P_s0" / "record.json").read_text())
+    assert (
+        "picture_field6007_q0.npz" in picture["test"]["by_threshold_set"]["own"]["per_volume"]
+    )
+    train = source("train.py")
+    for key in (k for k in record if k not in ("made_up", "threshold", "test")):
+        assert f'"{key}"' in train, key
+
+
+def test_scores_json_is_what_the_freeze_gathers(tmp_path: Path) -> None:
+    out = made.make("S4_five_seeds_pass", tmp_path / "runs")
+    held = json.loads((out / "scores.json").read_text())
+    assert held.pop("made_up") is True
+    gathered = freeze.gathered(out)
+    assert json.dumps(held) == json.dumps(gathered)
+    later = json.loads((out / "scores_step_11.json").read_text())
+    assert (
+        set(later["runs"])
+        == set(freeze.runs_of_step_11(out))
+        == {
+            "R_s3",
+            "R_s4",
+            "N_s3",
+            "N_s4",
+        }
+    )
+    assert not set(later["runs"]) & set(held["runs"]) and later["rules"] == {}
+    step_11 = json.loads((out / freeze.STEP_11).read_text())
+    assert set(step_11) - {"made_up"} == {"starts", "readings", "runs"}
+    for name in ("STEP_11_ENDED", "scores_step_11.json", "freeze_step_11.json"):
+        assert name in freeze.STEP_11_FILES and (out / name).exists()
+    text = source("freeze.py")
+    for key in (k for k in json.loads((out / "freeze.json").read_text()) if k != "made_up"):
+        assert f'"{key}"' in text, key
+    assert (out / "QUEUE_ENDED").exists() and '"QUEUE_ENDED"' in text
+
+
+@pytest.mark.parametrize("cut", range(7))
+def test_the_runs_of_a_cut_are_those_that_the_queue_scores(
+    cut: int, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    name = {0: "all_pass", 1: "cut_1_own_family", 2: "cut_2_2D-P", 3: "cut_3_X"}.get(cut)
+    name = name or {4: "cut_4_R0", 5: "cut_5_Z_seeds", 6: "cut_6_N_seeds"}[cut]
+    out = made.make(name, tmp_path / "runs")
+    three, two = run_queue.arms_of(cut)
+    wanted = {f"{arm}_s{seed}" for arm in two for seed in run_queue.SEEDS}
+    wanted |= {f"{arm}_s{seed}" for arm in three for seed in run_queue.seeds_of(arm, cut)}
+    held = json.loads((out / "scores.json").read_text())
+    assert set(held["runs"]) == wanted
+    begun = json.loads((out / "test_eyes_begun.json").read_text())
+    assert begun["cut"] == cut
+    text = source("run_queue.py")
+    for key in (k for k in begun if k != "made_up"):
+        assert f'"{key}"' in text, key
+    own = held["runs"]["R_s0"]["own"]["own_family"]
+    assert (own == {}) == (cut >= 1)
+    monkeypatch.setenv("EXP3D_RUNS", str(out))
+    words = run_queue.trained_out_words(2000, 4000, run_queue.ORDER_3D + places.ARMS_2D)
+    planted = json.loads((out / "trained_out.json").read_text())
+    assert planted["line"] == run_queue.LINE
+    for arm, entry in words.items():
+        assert set(entry) == set(planted["at_2000"][arm]), arm
+        assert entry["word"] == planted["at_2000"][arm]["word"], arm
+
+
+def test_an_arm_that_is_not_trained_out_is_trained_again_as_the_queue_does(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    out = made.make("not_trained_out_at_4000", tmp_path / "runs")
+    monkeypatch.setenv("EXP3D_RUNS", str(out))
+    planted = json.loads((out / "trained_out.json").read_text())
+    words = run_queue.trained_out_words(2000, 4000, run_queue.ORDER_3D + places.ARMS_2D)
+    assert words["Z"]["word"] == planted["at_2000"]["Z"]["word"] == "not trained out"
+    again = run_queue.trained_again({"Z"}, run_queue.ORDER_3D + places.ARMS_2D)
+    assert again == ["R", "Z", "X"] and set(planted["at_4000"]) == set(again)
+    late = run_queue.trained_out_words(4000, 8000, tuple(again))
+    assert {arm: entry["word"] for arm, entry in late.items()} == {
+        arm: entry["word"] for arm, entry in planted["at_4000"].items()
+    }
+    assert set(late["Z"]) == set(planted["at_4000"]["Z"])
+    held = json.loads((out / "scores.json").read_text())["runs"]
+    for arm in again:
+        assert {f"{arm}_s{seed}_4000" for seed in (0, 1, 2)} <= set(held)
+        assert f"{arm}_s0_8000" not in held and (out / f"{arm}_s0_8000").is_dir()
+    assert "H_s0_4000" not in held and (out / "H_s0_4000" / "record.json").exists()
+    assert run_queue.steps_of_the_three_seeds("Z") == 4000
+
+
+def test_a_score_that_is_no_number_stands_as_the_harness_writes_it(tmp_path: Path) -> None:
+    out = made.make("edge_no_number_one_seed", tmp_path / "runs")
+    text = (out / "scores.json").read_text()
+    assert "NaN" in text
+    main = json.loads(text)["runs"]["Z_s1"]["own"]["main"]
+    assert main["L.all"] != main["L.all"] and main["U.all"] == main["U.all"]
+    assert json.dumps(scores.mean_of([{"x": float("nan")}])) == '{"x": NaN}'
+
+
+def test_main_is_the_mean_of_the_main_volumes(tmp_path: Path) -> None:
+    out = made.make("all_pass", tmp_path / "runs")
+    for run, sets in json.loads((out / "scores.json").read_text())["runs"].items():
+        for part in sets.values():
+            main = [
+                v
+                for n, v in part["per_volume"].items()
+                if n.startswith(("held_", "picture_"))
+            ]
+            assert len(main) == 12
+            for name, value in scores.mean_of(main).items():
+                assert abs(value - part["main"][name]) < 1e-9, (run, name)
+
+
+def test_every_case_is_made_twice_with_the_same_bytes(tmp_path: Path) -> None:
+    listed = json.loads((HERE / "digests_of_the_cases.json").read_text())["cases"]
+    assert set(listed) == set(CASES)
+    for name in CASES:
+        first = made.digest_of(made.make(name, tmp_path / "a"))
+        second = made.digest_of(made.make(name, tmp_path / "b"))
+        assert first == second == listed[name], name
+        for path in (tmp_path / "a").rglob("*.json"):
+            assert json.loads(path.read_text()).get("made_up") is True, path
+
+
+def test_the_cases_file_is_the_one_of_its_writer() -> None:
+    import write_cases
+
+    held = json.loads((HERE / "cases.json").read_text())
+    assert held == {"made_up": True, "cases": json.loads(json.dumps(write_cases.CASES))}
+    for name, case in CASES.items():
+        assert case["for"] and case["planted"], name
+
+
+def test_every_case_has_its_answer_with_a_word_for_every_row() -> None:
+    words = {"pass", "fail", "not decided", "no pass and no fail"}
+    words |= {"not decided: not trained out", "trained out: not checked"}
+    words |= {"not decided: X was cut"}
+    halves = ("pass", "fail", "not decided")
+    words |= {f"wiring: {a}; depth: {b}" for a in halves for b in halves}
+    for name in CASES:
+        answer = json.loads((HERE / "answers" / f"{name}.json").read_text())
+        assert answer["made_up"] is True and tuple(answer["word"]) == ROWS, name
+        assert set(answer["word"].values()) <= words, name
+    said = {
+        json.loads((HERE / "answers" / f"{name}.json").read_text())["word"][row]
+        for name in CASES
+        for row in ("S1", "S2", "S3", "S4", "S5")
+    }
+    assert {"pass", "fail", "not decided"} <= said
+    for row in ("S1", "S2", "S3", "S4", "S5"):
+        of_row = {
+            json.loads((HERE / "answers" / f"{name}.json").read_text())["word"][row]
+            for name in CASES
+        }
+        assert {"pass", "fail", "not decided"} <= of_row, row
+
+
+def test_the_arms_of_a_reading_are_those_of_the_harness() -> None:
+    text = (HERE / "FORMAT.md").read_text()
+    for row, arms in places.READINGS.items():
+        assert f"| {row} | {', '.join(arms)} |" in text, row
+    assert run_queue.READINGS_THAT_CALL_NO_SEEDS == ("S2x",)
+
+
+def test_the_places_that_the_format_names_stand_in_a_made_up_record(tmp_path: Path) -> None:
+    out = made.make("S4_five_seeds_pass", tmp_path / "runs")
+    held = json.loads((out / "scores.json").read_text())
+    best = json.loads((out / "rules" / "rules.json").read_text())["best_rule"]
+    assert "best_rule" not in held["rules"]
+    for number in rules.NUMBERS:
+        assert number in held["rules"]["main"][f"{best[number]}_{number}"]
+    main = held["runs"]["R_s0"]["own"]["main"]
+    for name in ("L.all", "L.wide.recall", "U.capillary", "K2.without_largest", "e.L", "e.U"):
+        assert name in main, name
+    for name in ("largest_run_share.artery", "runs.vein", "P.large.every_pixel_marked"):
+        assert name in main, name
+    assert "area_under_precision_recall.once" in main
+    assert set(held["runs"]["N_s0"]) == {"own", "eye6006"}
+    assert "P.lumen" in held["runs"]["R_s0"]["own"]["own_family"]
+    pictures = held["runs"]["2D-P_s0"]["own"]["per_volume"]
+    for field in (6007, 6008):
+        for q in (0, 1):
+            assert "P.large" in pictures[f"picture_field{field}_q{q}.npz"]
+    words = json.loads((out / "trained_out.json").read_text())
+    assert words["at_2000"]["Z"]["word"] == "trained out" and "at_4000" not in words
+    assert json.loads((out / "test_eyes_begun.json").read_text())["cut"] == 0
+    text = (HERE / "FORMAT.md").read_text()
+    for name in made.CASES:
+        assert (HERE / "answers" / f"{name}.json").exists()
+    for name in ("S1", "S2", "S2x", "S3", "S4", "S4-K", "S5"):
+        assert f"**{name}.**" in text

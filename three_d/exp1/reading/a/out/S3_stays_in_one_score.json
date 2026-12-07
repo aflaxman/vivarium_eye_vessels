@@ -1,0 +1,1588 @@
+{
+ "S1": {
+  "word": "pass",
+  "word_on_three_seeds": "pass",
+  "word_on_five_seeds": null,
+  "two_readings": [],
+  "sentences": [
+   "S1.rules_were_set_in_the_held_family",
+   "S1.pass.a_signal_volume_may_be_written_if_S2_passes_and_the_checks_hold",
+   "U.what_it_is_made_of_and_the_share_of_each_band"
+  ],
+  "cut": 0,
+  "read_at_steps": 2000,
+  "trained_out": {
+   "R": {
+    "at_2000": "trained out",
+    "at_4000": null
+   },
+   "H": {
+    "at_2000": "trained out",
+    "at_4000": null
+   }
+  },
+  "seeds_3_and_4": {
+   "called": false,
+   "arms": [],
+   "trained": false
+  },
+  "extra": {
+   "best_rule": {
+    "L.all": "rule7",
+    "L.capillary": "rule6",
+    "U.all": "rule7",
+    "U.capillary": "rule3"
+   },
+   "fails_in": [],
+   "nothing_to_learn_in": []
+  },
+  "comparisons": {
+   "R-rule.L.all": {
+    "first": "R",
+    "second": "rule7_L.all",
+    "score": "L.all",
+    "margin": 0.05,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     0.12,
+     0.13,
+     0.14
+    ],
+    "mean": 0.13,
+    "sd": 0.01,
+    "counts_at_plus_margin": true,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": false,
+    "within_bound_of_0": false,
+    "not_decided": false,
+    "caught_nine_in_ten": null,
+    "rows": {
+     "all": {
+      "recall_first": 0.67,
+      "recall_second": 0.54
+     },
+     "wide": {
+      "mean": 0.13,
+      "recall_first": 0.74,
+      "recall_second": 0.61
+     },
+     "capillary": {
+      "mean": 0.13,
+      "recall_first": 0.56,
+      "recall_second": 0.43
+     }
+    },
+    "rows_disagree_in_sign": false
+   },
+   "R-rule.L.capillary": {
+    "first": "R",
+    "second": "rule6_L.capillary",
+    "score": "L.capillary",
+    "margin": 0.05,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     0.11,
+     0.12,
+     0.13
+    ],
+    "mean": 0.12,
+    "sd": 0.01,
+    "counts_at_plus_margin": true,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": false,
+    "within_bound_of_0": false,
+    "not_decided": false,
+    "caught_nine_in_ten": null
+   },
+   "R-rule.U.all": {
+    "first": "R",
+    "second": "rule7_U.all",
+    "score": "U.all",
+    "margin": 0.05,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     0.11,
+     0.12,
+     0.13
+    ],
+    "mean": 0.12,
+    "sd": 0.01,
+    "counts_at_plus_margin": true,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": false,
+    "within_bound_of_0": false,
+    "not_decided": false,
+    "caught_nine_in_ten": null,
+    "rows": {
+     "all": {
+      "recall_first": 0.46,
+      "recall_second": 0.34
+     },
+     "wide": {
+      "mean": 0.12,
+      "recall_first": 0.52,
+      "recall_second": 0.4
+     },
+     "capillary": {
+      "mean": 0.12,
+      "recall_first": 0.41,
+      "recall_second": 0.29
+     }
+    },
+    "rows_disagree_in_sign": false
+   },
+   "R-rule.U.capillary": {
+    "first": "R",
+    "second": "rule3_U.capillary",
+    "score": "U.capillary",
+    "margin": 0.05,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     0.11,
+     0.12,
+     0.13
+    ],
+    "mean": 0.12,
+    "sd": 0.01,
+    "counts_at_plus_margin": true,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": false,
+    "within_bound_of_0": false,
+    "not_decided": false,
+    "caught_nine_in_ten": null
+   },
+   "H-rule.L.all": {
+    "first": "H",
+    "second": "rule7_L.all",
+    "score": "L.all",
+    "margin": 0.05,
+    "bound": null,
+    "n": 3,
+    "d": [
+     0.14,
+     0.16,
+     0.16
+    ],
+    "mean": 0.15333333333333332,
+    "sd": 0.011547005383792516,
+    "counts_at_plus_margin": true,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": null,
+    "within_bound_of_0": null,
+    "not_decided": false,
+    "caught_nine_in_ten": null,
+    "rows": {
+     "all": {
+      "recall_first": 0.6933333333333334,
+      "recall_second": 0.54
+     },
+     "wide": {
+      "mean": 0.15333333333333332,
+      "recall_first": 0.7633333333333333,
+      "recall_second": 0.61
+     },
+     "capillary": {
+      "mean": 0.15333333333333332,
+      "recall_first": 0.5833333333333334,
+      "recall_second": 0.43
+     }
+    },
+    "rows_disagree_in_sign": false
+   },
+   "H-rule.U.all": {
+    "first": "H",
+    "second": "rule7_U.all",
+    "score": "U.all",
+    "margin": 0.05,
+    "bound": null,
+    "n": 3,
+    "d": [
+     0.13,
+     0.15,
+     0.15
+    ],
+    "mean": 0.14333333333333334,
+    "sd": 0.011547005383792516,
+    "counts_at_plus_margin": true,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": null,
+    "within_bound_of_0": null,
+    "not_decided": false,
+    "caught_nine_in_ten": null,
+    "rows": {
+     "all": {
+      "recall_first": 0.48333333333333334,
+      "recall_second": 0.34
+     },
+     "wide": {
+      "mean": 0.14333333333333334,
+      "recall_first": 0.5433333333333333,
+      "recall_second": 0.4
+     },
+     "capillary": {
+      "mean": 0.14333333333333334,
+      "recall_first": 0.43333333333333335,
+      "recall_second": 0.29
+     }
+    },
+    "rows_disagree_in_sign": false
+   }
+  },
+  "comparisons_on_five_seeds": null,
+  "comparisons_at_2000_steps": null
+ },
+ "S2": {
+  "word": "pass",
+  "word_on_three_seeds": "pass",
+  "word_on_five_seeds": null,
+  "two_readings": [],
+  "sentences": [
+   "S2.easier_to_pass_than_in_version_2",
+   "S2.rules_were_set_in_the_held_family",
+   "S2.pass.a_volume_with_random_physics_may_be_written",
+   "U.what_it_is_made_of_and_the_share_of_each_band"
+  ],
+  "cut": 0,
+  "read_at_steps": 2000,
+  "trained_out": {
+   "H": {
+    "at_2000": "trained out",
+    "at_4000": null
+   },
+   "R": {
+    "at_2000": "trained out",
+    "at_4000": null
+   }
+  },
+  "seeds_3_and_4": {
+   "called": false,
+   "arms": [],
+   "trained": false
+  },
+  "extra": {
+   "word_of_the_score": {
+    "L": "stays",
+    "U": "stays"
+   }
+  },
+  "comparisons": {
+   "H-R.L.all": {
+    "first": "H",
+    "second": "R",
+    "score": "L.all",
+    "margin": 0.05,
+    "bound": 0.05,
+    "n": 3,
+    "d": [
+     0.02,
+     0.03,
+     0.02
+    ],
+    "mean": 0.023333333333333334,
+    "sd": 0.005773502691896258,
+    "counts_at_plus_margin": false,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": true,
+    "within_bound_of_0": true,
+    "not_decided": false,
+    "caught_nine_in_ten": 0.055,
+    "rows": {
+     "all": {
+      "recall_first": 0.6933333333333334,
+      "recall_second": 0.67
+     },
+     "wide": {
+      "mean": 0.023333333333333334,
+      "recall_first": 0.7633333333333333,
+      "recall_second": 0.74
+     },
+     "capillary": {
+      "mean": 0.023333333333333334,
+      "recall_first": 0.5833333333333334,
+      "recall_second": 0.56
+     }
+    },
+    "rows_disagree_in_sign": false
+   },
+   "H-R.U.all": {
+    "first": "H",
+    "second": "R",
+    "score": "U.all",
+    "margin": 0.05,
+    "bound": 0.05,
+    "n": 3,
+    "d": [
+     0.02,
+     0.03,
+     0.02
+    ],
+    "mean": 0.023333333333333334,
+    "sd": 0.005773502691896258,
+    "counts_at_plus_margin": false,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": true,
+    "within_bound_of_0": true,
+    "not_decided": false,
+    "caught_nine_in_ten": 0.055,
+    "rows": {
+     "all": {
+      "recall_first": 0.48333333333333334,
+      "recall_second": 0.46
+     },
+     "wide": {
+      "mean": 0.023333333333333334,
+      "recall_first": 0.5433333333333333,
+      "recall_second": 0.52
+     },
+     "capillary": {
+      "mean": 0.023333333333333334,
+      "recall_first": 0.43333333333333335,
+      "recall_second": 0.41
+     }
+    },
+    "rows_disagree_in_sign": false
+   },
+   "H-rule.L.all": {
+    "first": "H",
+    "second": "rule7_L.all",
+    "score": "L.all",
+    "margin": 0.05,
+    "bound": null,
+    "n": 3,
+    "d": [
+     0.14,
+     0.16,
+     0.16
+    ],
+    "mean": 0.15333333333333332,
+    "sd": 0.011547005383792516,
+    "counts_at_plus_margin": true,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": null,
+    "within_bound_of_0": null,
+    "not_decided": false,
+    "caught_nine_in_ten": null,
+    "rows": {
+     "all": {
+      "recall_first": 0.6933333333333334,
+      "recall_second": 0.54
+     },
+     "wide": {
+      "mean": 0.15333333333333332,
+      "recall_first": 0.7633333333333333,
+      "recall_second": 0.61
+     },
+     "capillary": {
+      "mean": 0.15333333333333332,
+      "recall_first": 0.5833333333333334,
+      "recall_second": 0.43
+     }
+    },
+    "rows_disagree_in_sign": false
+   },
+   "H-rule.U.all": {
+    "first": "H",
+    "second": "rule7_U.all",
+    "score": "U.all",
+    "margin": 0.05,
+    "bound": null,
+    "n": 3,
+    "d": [
+     0.13,
+     0.15,
+     0.15
+    ],
+    "mean": 0.14333333333333334,
+    "sd": 0.011547005383792516,
+    "counts_at_plus_margin": true,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": null,
+    "within_bound_of_0": null,
+    "not_decided": false,
+    "caught_nine_in_ten": null,
+    "rows": {
+     "all": {
+      "recall_first": 0.48333333333333334,
+      "recall_second": 0.34
+     },
+     "wide": {
+      "mean": 0.14333333333333334,
+      "recall_first": 0.5433333333333333,
+      "recall_second": 0.4
+     },
+     "capillary": {
+      "mean": 0.14333333333333334,
+      "recall_first": 0.43333333333333335,
+      "recall_second": 0.29
+     }
+    },
+    "rows_disagree_in_sign": false
+   }
+  },
+  "comparisons_on_five_seeds": null,
+  "comparisons_at_2000_steps": null
+ },
+ "S2x": {
+  "word": "no pass and no fail",
+  "word_on_three_seeds": "no pass and no fail",
+  "word_on_five_seeds": null,
+  "two_readings": [],
+  "sentences": [
+   "S2x.one_fixed_physics_does_not_carry.said_of_a_physics_with_L_0.43",
+   "U.what_it_is_made_of_and_the_share_of_each_band"
+  ],
+  "cut": 0,
+  "read_at_steps": 2000,
+  "trained_out": {
+   "R": {
+    "at_2000": "trained out",
+    "at_4000": null
+   },
+   "X": {
+    "at_2000": "trained out",
+    "at_4000": null
+   }
+  },
+  "seeds_3_and_4": {
+   "called": false,
+   "arms": [],
+   "trained": false
+  },
+  "extra": {
+   "counts_in": [
+    "L"
+   ],
+   "within_in": [],
+   "x_was_cut": false
+  },
+  "comparisons": {
+   "R-X.L.all": {
+    "first": "R",
+    "second": "X",
+    "score": "L.all",
+    "margin": 0.05,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     0.07,
+     0.07,
+     0.06
+    ],
+    "mean": 0.06666666666666667,
+    "sd": 0.005773502691896258,
+    "counts_at_plus_margin": true,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": false,
+    "within_bound_of_0": false,
+    "not_decided": false,
+    "caught_nine_in_ten": null,
+    "rows": {
+     "all": {
+      "recall_first": 0.67,
+      "recall_second": 0.6033333333333334
+     },
+     "wide": {
+      "mean": 0.06666666666666667,
+      "recall_first": 0.74,
+      "recall_second": 0.6733333333333333
+     },
+     "capillary": {
+      "mean": 0.06666666666666667,
+      "recall_first": 0.56,
+      "recall_second": 0.49333333333333335
+     }
+    },
+    "rows_disagree_in_sign": false
+   },
+   "R-X.U.all": {
+    "first": "R",
+    "second": "X",
+    "score": "U.all",
+    "margin": 0.05,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     0.01,
+     0.01,
+     0.02
+    ],
+    "mean": 0.013333333333333334,
+    "sd": 0.005773502691896258,
+    "counts_at_plus_margin": false,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": false,
+    "within_bound_of_0": false,
+    "not_decided": true,
+    "caught_nine_in_ten": 0.055,
+    "rows": {
+     "all": {
+      "recall_first": 0.46,
+      "recall_second": 0.44666666666666666
+     },
+     "wide": {
+      "mean": 0.013333333333333334,
+      "recall_first": 0.52,
+      "recall_second": 0.5066666666666667
+     },
+     "capillary": {
+      "mean": 0.013333333333333334,
+      "recall_first": 0.41,
+      "recall_second": 0.39666666666666667
+     }
+    },
+    "rows_disagree_in_sign": false
+   }
+  },
+  "comparisons_on_five_seeds": null,
+  "comparisons_at_2000_steps": null
+ },
+ "S3": {
+  "word": "not decided",
+  "word_on_three_seeds": "not decided",
+  "word_on_five_seeds": null,
+  "two_readings": [],
+  "sentences": [
+   "S3.the_stack_as_built_is_not_written",
+   "U.what_it_is_made_of_and_the_share_of_each_band"
+  ],
+  "cut": 0,
+  "read_at_steps": 2000,
+  "trained_out": {
+   "R": {
+    "at_2000": "trained out",
+    "at_4000": null
+   },
+   "Z": {
+    "at_2000": "trained out",
+    "at_4000": null
+   },
+   "X": {
+    "at_2000": "trained out",
+    "at_4000": null
+   }
+  },
+  "seeds_3_and_4": {
+   "called": false,
+   "arms": [],
+   "trained": false
+  },
+  "extra": {
+   "pass_earned_in": [],
+   "shortcut": null,
+   "z_loss_not_told": false,
+   "x_was_cut": false
+  },
+  "comparisons": {
+   "R-Z.L.all": {
+    "first": "R",
+    "second": "Z",
+    "score": "L.all",
+    "margin": 0.05,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     0.03,
+     0.03,
+     0.03
+    ],
+    "mean": 0.03,
+    "sd": 0.0,
+    "counts_at_plus_margin": false,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": false,
+    "within_bound_of_0": false,
+    "not_decided": true,
+    "caught_nine_in_ten": 0.05,
+    "rows": {
+     "all": {
+      "recall_first": 0.67,
+      "recall_second": 0.64
+     },
+     "wide": {
+      "mean": 0.03,
+      "recall_first": 0.74,
+      "recall_second": 0.71
+     },
+     "capillary": {
+      "mean": 0.03,
+      "recall_first": 0.56,
+      "recall_second": 0.53
+     }
+    },
+    "rows_disagree_in_sign": false
+   },
+   "R-Z.U.all": {
+    "first": "R",
+    "second": "Z",
+    "score": "U.all",
+    "margin": 0.05,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     0.01,
+     0.005,
+     0.01
+    ],
+    "mean": 0.008333333333333333,
+    "sd": 0.002886751345948129,
+    "counts_at_plus_margin": false,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": true,
+    "within_bound_of_0": true,
+    "not_decided": false,
+    "caught_nine_in_ten": 0.053,
+    "rows": {
+     "all": {
+      "recall_first": 0.46,
+      "recall_second": 0.45166666666666666
+     },
+     "wide": {
+      "mean": 0.008333333333333333,
+      "recall_first": 0.52,
+      "recall_second": 0.5116666666666667
+     },
+     "capillary": {
+      "mean": 0.008333333333333333,
+      "recall_first": 0.41,
+      "recall_second": 0.40166666666666667
+     }
+    },
+    "rows_disagree_in_sign": false
+   },
+   "X-Z.L.all": {
+    "first": "X",
+    "second": "Z",
+    "score": "L.all",
+    "margin": 0.05,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     -0.04,
+     -0.04,
+     -0.03
+    ],
+    "mean": -0.03666666666666667,
+    "sd": 0.005773502691896258,
+    "counts_at_plus_margin": false,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": true,
+    "within_bound_of_0": false,
+    "not_decided": false,
+    "caught_nine_in_ten": 0.055,
+    "rows": {
+     "all": {
+      "recall_first": 0.6033333333333334,
+      "recall_second": 0.64
+     },
+     "wide": {
+      "mean": -0.03666666666666667,
+      "recall_first": 0.6733333333333333,
+      "recall_second": 0.71
+     },
+     "capillary": {
+      "mean": -0.03666666666666667,
+      "recall_first": 0.49333333333333335,
+      "recall_second": 0.53
+     }
+    },
+    "rows_disagree_in_sign": false
+   },
+   "X-Z.U.all": {
+    "first": "X",
+    "second": "Z",
+    "score": "U.all",
+    "margin": 0.05,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     0.0,
+     -0.005,
+     -0.01
+    ],
+    "mean": -0.005,
+    "sd": 0.005,
+    "counts_at_plus_margin": false,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": true,
+    "within_bound_of_0": true,
+    "not_decided": false,
+    "caught_nine_in_ten": 0.054,
+    "rows": {
+     "all": {
+      "recall_first": 0.44666666666666666,
+      "recall_second": 0.45166666666666666
+     },
+     "wide": {
+      "mean": -0.005,
+      "recall_first": 0.5066666666666667,
+      "recall_second": 0.5116666666666667
+     },
+     "capillary": {
+      "mean": -0.005,
+      "recall_first": 0.39666666666666667,
+      "recall_second": 0.40166666666666667
+     }
+    },
+    "rows_disagree_in_sign": false
+   },
+   "Z-X.e.L": {
+    "first": "Z",
+    "second": "X",
+    "score": "e.L",
+    "margin": 0.0,
+    "bound": null,
+    "n": 3,
+    "d": [
+     0.2,
+     0.19,
+     0.21
+    ],
+    "mean": 0.2,
+    "sd": 0.01,
+    "counts_at_plus_margin": true,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": null,
+    "within_bound_of_0": null,
+    "not_decided": false,
+    "caught_nine_in_ten": null
+   },
+   "Z-R.e.L": {
+    "first": "Z",
+    "second": "R",
+    "score": "e.L",
+    "margin": 0.0,
+    "bound": null,
+    "n": 3,
+    "d": [
+     0.25,
+     0.25,
+     0.28
+    ],
+    "mean": 0.26,
+    "sd": 0.017320508075688773,
+    "counts_at_plus_margin": true,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": null,
+    "within_bound_of_0": null,
+    "not_decided": false,
+    "caught_nine_in_ten": null
+   },
+   "Z-X.e.U": {
+    "first": "Z",
+    "second": "X",
+    "score": "e.U",
+    "margin": 0.0,
+    "bound": null,
+    "n": 3,
+    "d": [
+     0.11,
+     0.13,
+     0.12
+    ],
+    "mean": 0.12,
+    "sd": 0.01,
+    "counts_at_plus_margin": true,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": null,
+    "within_bound_of_0": null,
+    "not_decided": false,
+    "caught_nine_in_ten": null
+   },
+   "Z-R.e.U": {
+    "first": "Z",
+    "second": "R",
+    "score": "e.U",
+    "margin": 0.0,
+    "bound": null,
+    "n": 3,
+    "d": [
+     0.17,
+     0.19,
+     0.18
+    ],
+    "mean": 0.18,
+    "sd": 0.01,
+    "counts_at_plus_margin": true,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": null,
+    "within_bound_of_0": null,
+    "not_decided": false,
+    "caught_nine_in_ten": null
+   }
+  },
+  "comparisons_on_five_seeds": null,
+  "comparisons_at_2000_steps": null
+ },
+ "S4": {
+  "word": "pass",
+  "word_on_three_seeds": "pass",
+  "word_on_five_seeds": null,
+  "two_readings": [],
+  "sentences": [
+   "S4.words_by_the_gate",
+   "S4.against_short_random_tubes",
+   "S4.arm_N_stays_in_stage_R",
+   "S4.pass.the_eye_model_helps_to_find_lumen",
+   "U.what_it_is_made_of_and_the_share_of_each_band"
+  ],
+  "cut": 0,
+  "read_at_steps": 2000,
+  "trained_out": {
+   "R": {
+    "at_2000": "trained out",
+    "at_4000": null
+   },
+   "N": {
+    "at_2000": "trained out",
+    "at_4000": null
+   }
+  },
+  "seeds_3_and_4": {
+   "called": false,
+   "arms": [],
+   "trained": false
+  },
+  "extra": {
+   "word_with_thresholds_from_eye_6006": "pass",
+   "depends_on_where_the_threshold_was_set": false,
+   "tubes_teach_more": false
+  },
+  "comparisons": {
+   "R-N.L.all": {
+    "first": "R",
+    "second": "N",
+    "score": "L.all",
+    "margin": 0.02,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     0.05,
+     0.05,
+     0.04
+    ],
+    "mean": 0.04666666666666667,
+    "sd": 0.005773502691896258,
+    "counts_at_plus_margin": true,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": false,
+    "within_bound_of_0": false,
+    "not_decided": false,
+    "caught_nine_in_ten": null,
+    "rows": {
+     "all": {
+      "recall_first": 0.67,
+      "recall_second": 0.6233333333333333
+     },
+     "wide": {
+      "mean": 0.04666666666666667,
+      "recall_first": 0.74,
+      "recall_second": 0.6933333333333334
+     },
+     "capillary": {
+      "mean": 0.04666666666666667,
+      "recall_first": 0.56,
+      "recall_second": 0.5133333333333333
+     }
+    },
+    "rows_disagree_in_sign": false
+   },
+   "R-N.U.all": {
+    "first": "R",
+    "second": "N",
+    "score": "U.all",
+    "margin": 0.02,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     0.015,
+     0.02,
+     0.01
+    ],
+    "mean": 0.015,
+    "sd": 0.005,
+    "counts_at_plus_margin": false,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": false,
+    "within_bound_of_0": false,
+    "not_decided": true,
+    "caught_nine_in_ten": 0.024,
+    "rows": {
+     "all": {
+      "recall_first": 0.46,
+      "recall_second": 0.445
+     },
+     "wide": {
+      "mean": 0.015,
+      "recall_first": 0.52,
+      "recall_second": 0.505
+     },
+     "capillary": {
+      "mean": 0.015,
+      "recall_first": 0.41,
+      "recall_second": 0.395
+     }
+    },
+    "rows_disagree_in_sign": false
+   },
+   "R-N.L.all.eye6006": {
+    "first": "R",
+    "second": "N",
+    "score": "L.all",
+    "margin": 0.02,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     0.04,
+     0.04,
+     0.03
+    ],
+    "mean": 0.03666666666666667,
+    "sd": 0.005773502691896258,
+    "counts_at_plus_margin": true,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": false,
+    "within_bound_of_0": false,
+    "not_decided": false,
+    "caught_nine_in_ten": null,
+    "rows": {
+     "all": {
+      "recall_first": 0.67,
+      "recall_second": 0.6333333333333333
+     },
+     "wide": {
+      "mean": 0.03666666666666667,
+      "recall_first": 0.74,
+      "recall_second": 0.7033333333333334
+     },
+     "capillary": {
+      "mean": 0.03666666666666667,
+      "recall_first": 0.56,
+      "recall_second": 0.5233333333333333
+     }
+    },
+    "rows_disagree_in_sign": false
+   },
+   "R-N.U.all.eye6006": {
+    "first": "R",
+    "second": "N",
+    "score": "U.all",
+    "margin": 0.02,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     0.01,
+     0.015,
+     0.005
+    ],
+    "mean": 0.01,
+    "sd": 0.005,
+    "counts_at_plus_margin": false,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": true,
+    "within_bound_of_0": true,
+    "not_decided": false,
+    "caught_nine_in_ten": 0.024,
+    "rows": {
+     "all": {
+      "recall_first": 0.46,
+      "recall_second": 0.45
+     },
+     "wide": {
+      "mean": 0.01,
+      "recall_first": 0.52,
+      "recall_second": 0.51
+     },
+     "capillary": {
+      "mean": 0.01,
+      "recall_first": 0.41,
+      "recall_second": 0.4
+     }
+    },
+    "rows_disagree_in_sign": false
+   },
+   "R-N.area_under_precision_recall.once": {
+    "first": "R",
+    "second": "N",
+    "score": "area_under_precision_recall.once",
+    "margin": 0.02,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     0.05,
+     0.05,
+     0.04
+    ],
+    "mean": 0.04666666666666667,
+    "sd": 0.005773502691896258,
+    "counts_at_plus_margin": true,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": false,
+    "within_bound_of_0": false,
+    "not_decided": false,
+    "caught_nine_in_ten": null
+   }
+  },
+  "comparisons_on_five_seeds": null,
+  "comparisons_at_2000_steps": null
+ },
+ "S4-K": {
+  "word": "wiring: pass; depth: pass",
+  "word_on_three_seeds": "wiring: pass; depth: pass",
+  "word_on_five_seeds": null,
+  "two_readings": [],
+  "sentences": [
+   "S4-K.on_about_32_vessels_of_two_eyes",
+   "S4-K.the_references_see_4.5_times_the_A-scans",
+   "S4-K.wiring.words_by_the_gate",
+   "S4-K.wiring.pass.a_cue_for_artery_and_vein",
+   "S4-K.depth.pass.depth_helps"
+  ],
+  "cut": 0,
+  "read_at_steps": 2000,
+  "trained_out": {
+   "R": {
+    "at_2000": "trained out",
+    "at_4000": null
+   },
+   "N": {
+    "at_2000": "trained out",
+    "at_4000": null
+   },
+   "2D-V": {
+    "at_2000": "trained out",
+    "at_4000": null
+   },
+   "2D-P": {
+    "at_2000": "trained out",
+    "at_4000": null
+   }
+  },
+  "seeds_3_and_4": {
+   "called": false,
+   "arms": [],
+   "trained": false
+  },
+  "extra": {
+   "wiring": "pass",
+   "depth": "pass",
+   "runs": {
+    "artery": 17.0,
+    "vein": 15.0
+   },
+   "largest_run_share": {
+    "artery": 0.31,
+    "vein": 0.27
+   },
+   "sign_against_2D-P_differs": []
+  },
+  "comparisons": {
+   "R-N.K2": {
+    "first": "R",
+    "second": "N",
+    "score": "K2",
+    "margin": 0.05,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     0.11,
+     0.11,
+     0.1
+    ],
+    "mean": 0.10666666666666667,
+    "sd": 0.005773502691896258,
+    "counts_at_plus_margin": true,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": false,
+    "within_bound_of_0": false,
+    "not_decided": false,
+    "caught_nine_in_ten": null
+   },
+   "R-N.K2.without_largest": {
+    "first": "R",
+    "second": "N",
+    "score": "K2.without_largest",
+    "margin": 0.05,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     0.1,
+     0.11,
+     0.08
+    ],
+    "mean": 0.09666666666666666,
+    "sd": 0.015275252316519466,
+    "counts_at_plus_margin": true,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": false,
+    "within_bound_of_0": false,
+    "not_decided": false,
+    "caught_nine_in_ten": null
+   },
+   "R-2D-V.K2": {
+    "first": "R",
+    "second": "2D-V",
+    "score": "K2",
+    "margin": 0.02,
+    "bound": null,
+    "n": 3,
+    "d": [
+     0.05,
+     0.05,
+     0.04
+    ],
+    "mean": 0.04666666666666667,
+    "sd": 0.005773502691896258,
+    "counts_at_plus_margin": true,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": null,
+    "within_bound_of_0": null,
+    "not_decided": false,
+    "caught_nine_in_ten": null
+   },
+   "R-2D-V.K2.without_largest": {
+    "first": "R",
+    "second": "2D-V",
+    "score": "K2.without_largest",
+    "margin": 0.02,
+    "bound": null,
+    "n": 3,
+    "d": [
+     0.04,
+     0.05,
+     0.03
+    ],
+    "mean": 0.04,
+    "sd": 0.01,
+    "counts_at_plus_margin": true,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": null,
+    "within_bound_of_0": null,
+    "not_decided": false,
+    "caught_nine_in_ten": null
+   },
+   "R-2D-P.K2": {
+    "first": "R",
+    "second": "2D-P",
+    "score": "K2",
+    "margin": 0.02,
+    "bound": null,
+    "n": 3,
+    "d": [
+     0.03,
+     0.02,
+     0.02
+    ],
+    "mean": 0.023333333333333334,
+    "sd": 0.005773502691896258,
+    "counts_at_plus_margin": true,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": null,
+    "within_bound_of_0": null,
+    "not_decided": false,
+    "caught_nine_in_ten": null
+   },
+   "R-2D-P.K2.without_largest": {
+    "first": "R",
+    "second": "2D-P",
+    "score": "K2.without_largest",
+    "margin": 0.02,
+    "bound": null,
+    "n": 3,
+    "d": [
+     0.02,
+     0.03,
+     0.01
+    ],
+    "mean": 0.02,
+    "sd": 0.01,
+    "counts_at_plus_margin": false,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": null,
+    "within_bound_of_0": null,
+    "not_decided": true,
+    "caught_nine_in_ten": 0.033
+   }
+  },
+  "comparisons_on_five_seeds": null,
+  "comparisons_at_2000_steps": null
+ },
+ "S5": {
+  "word": "pass",
+  "word_on_three_seeds": "pass",
+  "word_on_five_seeds": null,
+  "two_readings": [],
+  "sentences": [
+   "S5.the_references_see_4.5_times_the_A-scans",
+   "S5.on_about_32_vessels_of_two_eyes",
+   "S5.pass.a_projection_can_show_what_a_volume_adds"
+  ],
+  "cut": 0,
+  "read_at_steps": 2000,
+  "trained_out": {
+   "R": {
+    "at_2000": "trained out",
+    "at_4000": null
+   },
+   "2D-V": {
+    "at_2000": "trained out",
+    "at_4000": null
+   },
+   "2D-P": {
+    "at_2000": "trained out",
+    "at_4000": null
+   }
+  },
+  "seeds_3_and_4": {
+   "called": false,
+   "arms": [],
+   "trained": false
+  },
+  "extra": {
+   "passes_on": [
+    "P.large",
+    "K2"
+   ],
+   "stays_on": [
+    "P.lumen",
+    "P.capillary"
+   ],
+   "sign_against_2D-P_differs": [],
+   "every_pixel_marked": {
+    "P.lumen": 0.83,
+    "P.large": 0.16,
+    "P.capillary": 0.72
+   },
+   "runs": {
+    "artery": 17.0,
+    "vein": 15.0
+   },
+   "largest_run_share": {
+    "artery": 0.31,
+    "vein": 0.27
+   }
+  },
+  "comparisons": {
+   "R-2D-V.P.lumen": {
+    "first": "R",
+    "second": "2D-V",
+    "score": "P.lumen",
+    "margin": 0.02,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     0.01,
+     0.005,
+     0.01
+    ],
+    "mean": 0.008333333333333333,
+    "sd": 0.002886751345948129,
+    "counts_at_plus_margin": false,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": true,
+    "within_bound_of_0": true,
+    "not_decided": false,
+    "caught_nine_in_ten": 0.023
+   },
+   "R-2D-V.P.large": {
+    "first": "R",
+    "second": "2D-V",
+    "score": "P.large",
+    "margin": 0.02,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     0.05,
+     0.06,
+     0.04
+    ],
+    "mean": 0.05,
+    "sd": 0.01,
+    "counts_at_plus_margin": true,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": false,
+    "within_bound_of_0": false,
+    "not_decided": false,
+    "caught_nine_in_ten": null
+   },
+   "R-2D-V.P.capillary": {
+    "first": "R",
+    "second": "2D-V",
+    "score": "P.capillary",
+    "margin": 0.02,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     0.005,
+     0.01,
+     0.01
+    ],
+    "mean": 0.008333333333333333,
+    "sd": 0.002886751345948129,
+    "counts_at_plus_margin": false,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": true,
+    "within_bound_of_0": true,
+    "not_decided": false,
+    "caught_nine_in_ten": 0.023
+   },
+   "R-2D-V.K2": {
+    "first": "R",
+    "second": "2D-V",
+    "score": "K2",
+    "margin": 0.02,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     0.05,
+     0.05,
+     0.04
+    ],
+    "mean": 0.04666666666666667,
+    "sd": 0.005773502691896258,
+    "counts_at_plus_margin": true,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": false,
+    "within_bound_of_0": false,
+    "not_decided": false,
+    "caught_nine_in_ten": null
+   },
+   "R-2D-V.K2.without_largest": {
+    "first": "R",
+    "second": "2D-V",
+    "score": "K2.without_largest",
+    "margin": 0.02,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     0.04,
+     0.05,
+     0.03
+    ],
+    "mean": 0.04,
+    "sd": 0.01,
+    "counts_at_plus_margin": true,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": false,
+    "within_bound_of_0": false,
+    "not_decided": false,
+    "caught_nine_in_ten": null
+   },
+   "R-2D-P.P.lumen": {
+    "first": "R",
+    "second": "2D-P",
+    "score": "P.lumen",
+    "margin": 0.02,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     0.015,
+     0.01,
+     0.015
+    ],
+    "mean": 0.013333333333333334,
+    "sd": 0.002886751345948129,
+    "counts_at_plus_margin": false,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": true,
+    "within_bound_of_0": true,
+    "not_decided": false,
+    "caught_nine_in_ten": 0.023
+   },
+   "R-2D-P.P.large": {
+    "first": "R",
+    "second": "2D-P",
+    "score": "P.large",
+    "margin": 0.02,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     0.03,
+     0.04,
+     0.02
+    ],
+    "mean": 0.03,
+    "sd": 0.01,
+    "counts_at_plus_margin": true,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": false,
+    "within_bound_of_0": false,
+    "not_decided": false,
+    "caught_nine_in_ten": null
+   },
+   "R-2D-P.P.capillary": {
+    "first": "R",
+    "second": "2D-P",
+    "score": "P.capillary",
+    "margin": 0.02,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     0.01,
+     0.005,
+     0.015
+    ],
+    "mean": 0.01,
+    "sd": 0.005,
+    "counts_at_plus_margin": false,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": true,
+    "within_bound_of_0": true,
+    "not_decided": false,
+    "caught_nine_in_ten": 0.024
+   },
+   "R-2D-P.K2": {
+    "first": "R",
+    "second": "2D-P",
+    "score": "K2",
+    "margin": 0.02,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     0.03,
+     0.02,
+     0.02
+    ],
+    "mean": 0.023333333333333334,
+    "sd": 0.005773502691896258,
+    "counts_at_plus_margin": true,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": false,
+    "within_bound_of_0": false,
+    "not_decided": false,
+    "caught_nine_in_ten": null
+   },
+   "R-2D-P.K2.without_largest": {
+    "first": "R",
+    "second": "2D-P",
+    "score": "K2.without_largest",
+    "margin": 0.02,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     0.02,
+     0.03,
+     0.01
+    ],
+    "mean": 0.02,
+    "sd": 0.01,
+    "counts_at_plus_margin": false,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": false,
+    "within_bound_of_0": false,
+    "not_decided": true,
+    "caught_nine_in_ten": 0.033
+   },
+   "R.own_family-2D-P.P.lumen": {
+    "first": "R.own_family",
+    "second": "2D-P.four_pictures",
+    "score": "P.lumen",
+    "margin": 0.02,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     -0.027,
+     -0.032,
+     -0.027
+    ],
+    "mean": -0.028666666666666667,
+    "sd": 0.002886751345948129,
+    "counts_at_plus_margin": false,
+    "counts_at_minus_margin": true,
+    "stays_at_or_below_bound": true,
+    "within_bound_of_0": false,
+    "not_decided": false,
+    "caught_nine_in_ten": 0.023
+   },
+   "R.own_family-2D-P.P.large": {
+    "first": "R.own_family",
+    "second": "2D-P.four_pictures",
+    "score": "P.large",
+    "margin": 0.02,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     -0.012,
+     -0.002,
+     -0.022
+    ],
+    "mean": -0.012,
+    "sd": 0.01,
+    "counts_at_plus_margin": false,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": true,
+    "within_bound_of_0": false,
+    "not_decided": false,
+    "caught_nine_in_ten": 0.033
+   },
+   "R.own_family-2D-P.P.capillary": {
+    "first": "R.own_family",
+    "second": "2D-P.four_pictures",
+    "score": "P.capillary",
+    "margin": 0.02,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     -0.032,
+     -0.037,
+     -0.027
+    ],
+    "mean": -0.032,
+    "sd": 0.005,
+    "counts_at_plus_margin": false,
+    "counts_at_minus_margin": true,
+    "stays_at_or_below_bound": true,
+    "within_bound_of_0": false,
+    "not_decided": false,
+    "caught_nine_in_ten": 0.024
+   },
+   "R.own_family-2D-P.K2": {
+    "first": "R.own_family",
+    "second": "2D-P.four_pictures",
+    "score": "K2",
+    "margin": 0.02,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     -0.012,
+     -0.022,
+     -0.022
+    ],
+    "mean": -0.018666666666666668,
+    "sd": 0.005773502691896258,
+    "counts_at_plus_margin": false,
+    "counts_at_minus_margin": false,
+    "stays_at_or_below_bound": true,
+    "within_bound_of_0": false,
+    "not_decided": false,
+    "caught_nine_in_ten": 0.025
+   },
+   "R.own_family-2D-P.K2.without_largest": {
+    "first": "R.own_family",
+    "second": "2D-P.four_pictures",
+    "score": "K2.without_largest",
+    "margin": 0.02,
+    "bound": 0.02,
+    "n": 3,
+    "d": [
+     -0.022,
+     -0.012,
+     -0.032
+    ],
+    "mean": -0.022,
+    "sd": 0.01,
+    "counts_at_plus_margin": false,
+    "counts_at_minus_margin": true,
+    "stays_at_or_below_bound": true,
+    "within_bound_of_0": false,
+    "not_decided": false,
+    "caught_nine_in_ten": 0.033
+   }
+  },
+  "comparisons_on_five_seeds": null,
+  "comparisons_at_2000_steps": null
+ }
+}

@@ -1,0 +1,10 @@
+Sat Dec  5 14:05:54 UTC 2026 (the clock before the run; nice 15, two threads, EXP3D_CACHE a made-up cache)
+passed  test_a_training_does_not_get_a_test_eye (0.0 s)
+passed  test_a_whole_volume_goes_through_the_3d_network (5.2 s)
+passed  test_the_kind_is_taught_at_the_class_voxels_that_the_scan_could_show (0.1 s)
+passed  test_the_loss_and_its_weights (0.2 s)
+passed  test_the_projected_answers_of_a_2d_reference_are_taught_at_every_pixel (0.1 s)
+passed  test_the_threshold_nearest_a_half_among_the_best (0.0 s)
+6 passed, 0 failed, 0 skipped
+exit 0
+Sat Dec  5 14:06:03 UTC 2026 (the clock after the run)

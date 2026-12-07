@@ -1,0 +1,13 @@
+{
+ "cases": 108,
+ "the_two_agree": 108,
+ "a_gives_the_answer": 108,
+ "b_gives_the_answer": 108,
+ "seconds": 5.8,
+ "helper_called_anew_for": 0,
+ "distinct_spread_margin_n": 61,
+ "sha256": {
+  "a/read.py": "46f0c30f4a95a7bde4ae9dd468ed28f1315cb30ea4fd1785696849cb1144b64c",
+  "b/read.py": "2ed43e2add5d2e089e34739a1f25536412229613ceea6d911f9d3389cb318bd3"
+ }
+}

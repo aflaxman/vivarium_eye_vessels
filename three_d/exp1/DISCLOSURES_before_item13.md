@@ -1,0 +1,62 @@
+# Experiment 3D-1: what was not as planned
+
+A list for the report of the experiment. Items are added, none is rewritten. Simulated stage S unless an item
+says otherwise.
+
+1. **The test eyes were read once in a trial, before the trainings** (written 04:07 UTC on 5 December 2026). The
+   builder of the harness tried its code on scan 0 of test eye 6007: a network of 20 steps (03:58:07 UTC) and the
+   rules (03:58:46 UTC), as three_d/exp1/torch_processes.log records. The protocol reads the test eyes once,
+   after all trainings. The outputs (harness/runs_trial/, harness/rules_trial.log) were opened by nobody after
+   that and are kept. Addendum 1 was fixed at 04:02:22 UTC by a writer who did not open them (its head says so).
+   Amendment A14 of the coordinator (04:07 UTC) forbids every further trial on eyes 6007 and 6008; the gate
+   lists every read of a test eye from the record of processes, so a later one would show.
+2. **A wording fault in addendum 1** (same time). B.3, row 'm, random': the weights quoted for m = 0.3 at 17.7 and
+   28.9 um (0.10 to 0.11 and 0.16) hold for c from 37.5 to 100 um; at c = 7.5 um they are 0.17 and 0.18. No range
+   and no rule depends on the sentence.
+3. **The first nine findings of the protocol's first reader reached its author late** (same time). A hand-over cut
+   the reader's text, so version 2 of the protocol answers findings 1 to 8 and addendum 1 answers 8 to 17. Both
+   were fixed before any training and before any volume for training was made.
+4. **The harness and the volume maker were built from version 2** and brought to addendum 1 by a second pass
+   (same time); what that pass changed is listed in volumes/DEPARTURES.md and harness/DEPARTURES.md.
+5. **Item 1 said too much** (written 04:42 UTC on 5 December 2026, from the account of the harness's builder). The
+   outputs of the trial on test eye 6007 were not 'opened by nobody after that' between 03:58 and 04:05 UTC: their
+   builder printed from them the thresholds and the names of the sealed scores (03:58), the rules' chosen numbers,
+   which are set on eye 6006, and six names (03:59), and times and loads (04:04 to 04:05). By its account no score
+   value was printed then or later. From 04:07 UTC the outputs are refused to every process by a guard of the
+   harness, the three files of eye 6007 were moved out of the trial cache unopened, and the maker of a trial cache
+   refuses test eyes. The changes to the four scoring files after 03:58 UTC are listed with their reasons in
+   harness/DEPARTURES.md, part 0a.
+6. **Trainings run at nice 5, where the protocol says nice 15** (same time). The number says how the machine shares
+   its processors, and no result depends on it; other jobs of the experiment run at nice 15.
+7. **The bound on the experiment's disk space was raised from 0.5 GB to 1.0 GB** (same time; amendment A15 of the
+   coordinator). The harness's builder counted 500 to 620 MB for the cache of 222 volumes, the answers and the
+   weights. Nothing is dropped.
+8. **Item 4 was written ahead of the fact** (written 05:11 UTC on 5 December 2026, from the first gate's reading).
+   When item 4 was written the volume maker had not been brought to addendum 1 by anybody: its files were of
+   03:31 UTC and earlier and its table named no addendum. The harness's builder had brought parts of the addendum
+   in while it built. The second pass that item 4 names started after 05:11 UTC. The first gate (05:10 UTC) said
+   that the trainings may not start, for that reason among others, and its faults are mended in that pass.
+9. **That no change to the four scoring files after 03:58 UTC follows a number of the trial rests on their
+   builder's word** (same time, from the first gate): no copy of rules.py, scores.py, scores_second.py and
+   evaluate.py as they were at 03:58 UTC exists. The builder lists every change with its reason
+   (harness/DEPARTURES.md, part 0a), and the first gate found two reads of a test eye in the record of processes,
+   both at 03:58 UTC, and none later.
+10. **A second wording fault in addendum 1** (written 06:16 UTC on 5 December 2026, from the maker's second pass).
+   B.5 gives the count below the outer zone on eye 6006 as '1.38 a full sample (arithmetic; not run)'; by the rule
+   as written it is 1.328 (median thickness 84.53 um). The rule is what is built; no range and no bound depends on
+   the number.
+11. **An amendment of the coordinator was taken back within the hour** (same time). At 05:44 UTC I asked that a
+   zone's largest noise and check C2 (c) read one set of samples; the maker's second pass showed that addendum 1
+   has two sets with a reason each, that the identity of B.5 holds over the first and that C2 (c) reads within
+   its 10 % over the second (0.937 to 1.038 of the chain's mean). At 06:16 UTC I took the request back; neither the
+   rule nor the check was changed, and no volume had been made for training.
+12. **Three more reads of the test eyes before the rule of 04:07 UTC, none of them a score of a method** (written
+   07:51 UTC on 5 December 2026, from the reader of the code). (a) At 03:19 UTC the builder of the volume maker made
+   the stack as built of scan 0 of eyes 6007 and 6008 and read the checks C1 to C3 on them; those numbers stand in
+   the coordinator's amendment A13 and in addendum 1, B.6 (among them that the stack as built passed C1 in eye
+   6007). (b) At 03:46 UTC the builder of the harness made the truth, the held scan 0 and the picture of eye 6007,
+   the inputs of the trial of item 1. (c) Before 04:02 UTC the second reader of addendum 1 ran the noise rule on
+   the zones of eye 6007 (quoted in its B.5). So the sentence of addendum 1, A.17, that no volume of the test eyes
+   existed, was not true from 03:19 UTC on; addendum 2 corrects it. The protocol itself counts class voxels and
+   vessel runs in the truth of all eight eyes and says so. Since 04:07 UTC no trial, check or timing has read a
+   test eye; two readers and two gates have looked for one and found none.

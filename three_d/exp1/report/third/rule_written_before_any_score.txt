@@ -1,0 +1,106 @@
+THE RULE OF READING, IN THE THIRD HAND'S OWN WORDS
+Written at 2026-12-06T03:21:01Z (clock read in the step that wrote this file), from protocol version 2
+(sections 3.6, 4.2, 4.4, 5, 6), addendum 1 (A.9, A.10, A.15, section C, E.4) and addendum 2
+(1.2, 1.5, 1.6, section 3, section 4, 6.3). Written before any file of scores, any record of a
+run, trained_out.json, either making or FORMAT.md was opened. Neither making's code is opened at all.
+
+A. THE NUMBERS A TEST READS
+For two arms and one score: d_i = score of seed i of the first arm less score of seed i of the
+second arm, i = 0, 1, 2. Against a rule: d_i = score of seed i of the arm less the one score of
+the rule. The score of a run is the mean, over the 12 main test volumes (eyes 6007 and 6008, six
+held-family scans each), of the score of each volume; a volume whose score is no number is left
+out of that mean. mean = sum(d_i) / n. sd = sqrt(sum((d_i - mean)^2) / (n - 1)): n - 1 below
+the line. n = 3 (five where seeds 3 and 4 were trained).
+
+B. THE THREE TESTS
+counts at +m     : every d_i > 0  AND  mean > m  AND  mean > 2 sd.
+counts at -m     : every d_i < 0  AND  mean < -m AND  -mean > 2 sd   (the signs turned).
+counts at +0     : every d_i > 0  AND  mean > 2 sd   (the form of the rate e of S3).
+stays at or below b : every d_i <= b  AND  mean + 2 sd <= b.
+within b of 0    : every d_i in [-b, +b]  AND  |mean| + 2 sd <= b.
+                   (I read "the size of the mean plus twice the standard deviation" as
+                   |mean| + 2 sd, the harder of the two readings for the word it earns.)
+not decided      : anything else.
+All comparisons are strict where the text says "above"/"below" and not strict where it says
+"at or below" / "between".
+
+C. THE THREE GUARDS
+(1) Trained out (4.2): no word from arms that were not (section F below).
+(2) The largest vessel: a difference in K2 counts only when it also counts with the largest
+    artery run and the largest vein run of each eye left out (second form: addendum 2, 1.5).
+(3) The rows: L and U are read in the row "all"; where the table names the capillary row (S1
+    only) that row has to pass the test too. Rows "wide" and "capillary" stand beside elsewhere.
+
+D. THE ROWS (which differences decide, with margin and bound)
+S1  R less the best rule, in L all, L capillary, U all, U capillary (the best rule of each of
+    the four numbers is the one with the highest score on eye 6006; of equal rules the lower
+    number). And H less the best rule in L all and in U all.
+    pass : all four R-less-rule differences count at +0.05.
+    fail : in L all, or in U all, R less the rule stays at or below +0.02 AND in that same
+           score (row all) H less the rule counts at +0.05.
+    else not decided; where the row all of a score stays at or below +0.02 and H does not
+    count there: "the held family leaves nothing to learn in this score".
+S2  H less R in L all and in U all (capillary row beside), and H less the best rule in L all
+    and U all.
+    pass : both H-less-R stay at or below 0.05 AND in both H less the best rule counts at +0.05.
+    fail : H less R counts at +0.05 in L all or in U all.
+    else not decided; a score in which H less the rule does not count at +0.05 has the word
+    "not read: H is no ceiling".
+S2x R less X in L all and U all. No pass, no fail. Counts at +0.05 in either: "one fixed
+    physics does not carry to another form". Both within 0.02 of 0: "drawing the physics at
+    random bought nothing here". Calls no seeds 3 and 4.
+S3  R less Z and X less Z, in L all and in U all (addendum 1, A.9).
+    pass : in L or in U, R less Z counts at +0.05 AND X less Z counts at +0.05, both in that
+           one score. The word "shortcut" besides needs e(Z) less e(X) counts at +0 and e(Z)
+           less e(R) counts at +0 on the L marks in every case, and on the U marks too where
+           the pass was earned in U (addendum 2, 6.3).
+    fail : R less Z stays at or below +0.02 in L AND in U (X is not read by the fail).
+    else not decided (among it: R less Z counts and X less Z does not).
+S4  R less N in L all and in U all; N with the thresholds of tube field 7006.
+    pass : either counts at +0.02.
+    fail : both within 0.02 of 0.
+    else not decided; if N counts above R (R less N counts at -0.02) the report says that tubes
+    teach more. The word "anatomy" only if gate.json says the tube fields are matched.
+S4-K wiring: K2 of R less K2 of N, in both forms (all vessels; without the largest run of each
+    kind).  pass: counts at +0.05 in both forms.  fail: stays at or below +0.02 in both forms.
+    depth : K2 of R less K2 of 2D-V in both forms (addendum 1, A.10).
+            pass: counts at +0.02 in both forms.  fail: counts at -0.02 in both forms.
+    else not decided, each half by itself.
+S5  P of R less P of 2D-V on the 2D labels "lumen", "large", "capillary", and K2 of R less K2
+    of 2D-V in both forms.
+    pass : counts at +0.02 on at least one of the four (K2: in both forms).
+    fail : on every one of the four the difference stays at or below +0.02 (for K2 I take both
+           forms: the text does not say; the harder reading for a fail-or-not-decided is taken).
+    else not decided.
+2D-P decides nothing in stage S (printed beside). R0 enters no reading of stage S.
+
+E. SEEDS 3 AND 4 (addendum 1, A.15 point 3; addendum 2, section 4 point 4)
+Called when a reading is "not decided" and, in at least one score that its row names, the test
+is not decided and the sd of that score's d_i is above half the margin. Arms: S1 R, H; S2 H, R;
+S3 R, Z, X; S4 R, N; S4-K R, N, 2D-V; S5 R, 2D-V. S2x and the rate e call none. A word decided
+on three seeds stands. My reading where the word is given by guard (1): the guard takes the word
+from the tests, so no test "is not decided" in the sense of this sentence and more seeds cannot
+mend an arm that is not trained out; seeds 3 and 4 are not called. The text does not say this
+in so many words: it is a silence.
+
+F. THE GUARD "TRAINED OUT" (4.2, amendment A10; addendum 2, 1.6), written before any record
+What is measured: for one run, the lumen loss as the training computes it (cross-entropy plus
+soft Dice over the voxels outside I; for a 2D reference its lumen loss), as the mean over the
+batches, in the order drawn, of a FIXED set of 64 windows of the arm's own training volumes
+(32 batches of two windows for a 3D arm; 16 batches of four for a 2D reference), drawn once
+with the generator seeded [arm, 99], with no changes of the values. It reads the training side
+only: no score on a threshold or test field enters.
+The twin: seed 0 again, the same data, the same schedule stretched to 4,000 steps.
+The line: an arm is trained out at 2,000 steps when the twin's loss on that set is NOT BELOW
+0.95 times the loss of seed 0 at 2,000 steps:  trained out  <=>  loss_4000 >= 0.95 * loss_2000,
+i.e. ratio = loss_4000 / loss_2000 >= 0.95. A ratio below 0.95 says the longer training still
+lowered the loss by more than a twentieth: the arm had not come to rest.
+Asked of R, H, N, Z, X, 2D-V and 2D-P (and of R0 by addendum 1, A.12, for stage R only).
+What follows: where an arm of a reading is not trained out, the reading gets no word from the
+runs of 2,000 steps; both (all) of its arms are trained with 4,000 steps on three seeds, once,
+and section 5 is applied to those; the report gives both sets of numbers. A twin of 8,000 steps
+of seed 0 (generator [arm, seed, 8000]) then says whether 4,000 was enough, by the same line as
+I read it: enough  <=>  loss_8000 >= 0.95 * loss_4000. If it was not, the word of the reading
+is "not decided: not trained out".
+Which rows read which arms: S1 R, H (and the rules, which are not trained); S2 H, R; S2x R, X;
+S3 R, Z, X; S4 R, N; S4-K R, N, 2D-V; S5 R, 2D-V. Every row reads R.

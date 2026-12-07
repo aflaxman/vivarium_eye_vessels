@@ -1,0 +1,21 @@
+{"sets_of_rows": 127, "started": "2026-12-05T14:41:27Z", "ended": "2026-12-05T14:46:11Z"}
+{
+ "combinations": 97536,
+ "refused_whole": 79872,
+ "planned": 17664,
+ "differ": 0,
+ "refusal_is_not_the_print_of_before": 0,
+ "plan_differs_from_before": 5740,
+ "plan_is_the_print_of_before": 11924,
+ "before_and_after_not_as_foretold": 0,
+ "rows_read_on_five_seeds": 44032,
+ "rows_without_their_runs": 0,
+ "format_1_6_not_true_to_the_letter": 5740,
+ "an_arm_at_both_steps": 3840,
+ "runs_planned": 123904
+}
+with records: {"cases": 768, "differ": 0, "examples": []}
+by the command: {"commands": 80, "cases": 40, "same_print_as_the_copy_as_it_stands": 31, "differ": []}
+0 combinations differ; 231.7 s
+exit 0
+Sat Dec  5 14:46:11 UTC 2026

@@ -1,0 +1,15 @@
+build:A-rule 8d190be58e6e6cb2 13665 in the journal
+read:A b65469b5ce88cfff 15208 in the journal
+mend:A 8721be1e2259b8d8 13194 in the journal
+build:B-truth 4cafc6f869cd5369 14108 in the journal
+read:B 36fde5545369c1c4 15288 in the journal
+mend:B c997754bcd4640e3 13194 in the journal
+build:C-data-set e700b3265805009f 13787 in the journal
+build:D-dictionary a151f94391bd6a86 13630 in the journal
+read:CD da32aebb534d1161 15789 in the journal
+mend:CD 1036b6abeae02f54 13321 in the journal
+build:E-documents ba0ab9916232f528 14713 in the journal
+review:specification c5b220cc9e7eadb8 14462 in the journal
+review:use 72762408e3c2cdba 15549 in the journal
+fix edd16c9ca5aa2ed3 13663 TO RUN
+returns: {"lost":"fix","a":{"result_file":"/tmp/claude-0/-home-user-vi

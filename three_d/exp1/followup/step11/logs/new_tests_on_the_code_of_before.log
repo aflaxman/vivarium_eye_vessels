@@ -1,0 +1,126 @@
+Sat Dec  5 14:07:18 UTC 2026
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/vev/bin/python
+rootdir: tmp/code_of_before/harness
+plugins: platformdirs-4.14.9, anyio-4.16.0
+collecting ... collected 22 items
+test_step_11_at_the_steps_of_the_row.py::test_the_example_one_arm_of_another_row_is_late FAILED [  4%]
+test_step_11_at_the_steps_of_the_row.py::test_a_row_at_4000_steps_and_a_row_beside_it_at_2000 FAILED [  9%]
+test_step_11_at_the_steps_of_the_row.py::test_two_rows_that_read_an_arm_at_different_steps_give_it_both_each_once FAILED [ 13%]
+test_step_11_at_the_steps_of_the_row.py::test_every_arm_late_and_no_arm_late_are_planned_as_they_were PASSED [ 18%]
+test_step_11_at_the_steps_of_the_row.py::test_the_plan_gives_every_row_named_seeds_3_and_4_at_the_steps_it_is_read_at FAILED [ 22%]
+test_step_11_at_the_steps_of_the_row.py::test_what_follows_a_run_of_step_11_follows_its_own_steps FAILED [ 27%]
+test_step_11_at_the_steps_of_the_row.py::test_a_cut_changes_no_step_of_a_row_that_step_11_does_not_refuse FAILED [ 31%]
+test_step_11_at_the_steps_of_the_row.py::test_an_arm_that_was_cut_is_refused PASSED [ 36%]
+test_step_11_at_the_steps_of_the_row.py::test_an_arm_whose_seeds_1_and_2_were_cut_is_refused PASSED [ 40%]
+test_step_11_at_the_steps_of_the_row.py::test_s2x_is_refused PASSED      [ 45%]
+test_step_11_at_the_steps_of_the_row.py::test_step_11_is_refused_before_the_first_freeze_has_ended_the_queue PASSED [ 50%]
+test_step_11_at_the_steps_of_the_row.py::test_the_second_freeze_gathers_the_runs_that_the_reading_reads[late0-rows0] FAILED [ 54%]
+test_step_11_at_the_steps_of_the_row.py::test_the_second_freeze_gathers_the_runs_that_the_reading_reads[late1-rows1] FAILED [ 59%]
+test_step_11_at_the_steps_of_the_row.py::test_the_second_freeze_gathers_the_runs_that_the_reading_reads[late2-rows2] FAILED [ 63%]
+test_step_11_at_the_steps_of_the_row.py::test_the_second_freeze_gathers_the_runs_that_the_reading_reads[late3-rows3] PASSED [ 68%]
+test_step_11_at_the_steps_of_the_row.py::test_the_second_freeze_gathers_the_runs_that_the_reading_reads[late4-rows4] PASSED [ 72%]
+test_step_11_at_the_steps_of_the_row.py::test_a_second_call_for_further_rows_does_what_it_did FAILED [ 77%]
+test_step_11_at_the_steps_of_the_row.py::test_progress_counts_the_jobs_of_steps_1_to_10_and_no_run_of_step_11 PASSED [ 81%]
+test_step_11_at_the_steps_of_the_row.py::test_only_the_queue_and_its_text_differ_from_the_harness_as_it_stood SKIPPED [ 86%]
+test_step_11_at_the_steps_of_the_row.py::test_steps_1_to_10_print_the_same_bytes_as_the_harness_as_it_stood SKIPPED [ 90%]
+test_step_11_at_the_steps_of_the_row.py::test_a_dry_run_by_its_plain_command_differs_in_the_reading_of_the_clock_alone SKIPPED [ 95%]
+test_step_11_at_the_steps_of_the_row.py::test_the_list_of_step_11_is_what_it_was_where_the_steps_were_those_of_the_row SKIPPED [100%]
+=================================== FAILURES ===================================
+E   AttributeError: module 'run_queue' has no attribute 'steps_of_the_row'
+tmp/code_of_before/harness/test_step_11_at_the_steps_of_the_row.py:179: AttributeError: module 'run_queue' has no attribute 'steps_of_the_row'
+E   AssertionError: assert ['R_s3_4000',...2D-V_s4_4000'] == ['R_s3', 'R_s...3', '2D-V_s4']
+      
+      At index 0 diff: 'R_s3_4000' != 'R_s3'
+      
+      Full diff: (-: missing in left side, +: extra in left side)
+        [
+      -     'R_s3',
+      +     'R_s3_4000',...
+      
+      ...Full output truncated, use '-vv' to show
+tmp/code_of_before/harness/test_step_11_at_the_steps_of_the_row.py:227: AssertionError: assert ['R_s3_4000',...2D-V_s4_4000'] == ['R_s3', 'R_s...3', '2D-V_s4']
+E   AssertionError: assert ['R_s3_4000',...N_s3', 'N_s4'] == ['R_s3', 'R_s...s4_4000', ...]
+      
+      At index 0 diff: 'R_s3_4000' != 'R_s3'
+      Right contains 2 more items, first extra item: 'N_s3'
+      
+      Full diff: (-: missing in left side, +: extra in left side)
+        [
+      -     'R_s3',...
+      
+      ...Full output truncated, use '-vv' to show
+tmp/code_of_before/harness/test_step_11_at_the_steps_of_the_row.py:243: AssertionError: assert ['R_s3_4000',...N_s3', 'N_s4'] == ['R_s3', 'R_s...s4_4000', ...]
+E   AttributeError: module 'run_queue' has no attribute 'steps_of_the_row'
+tmp/code_of_before/harness/test_step_11_at_the_steps_of_the_row.py:295: AttributeError: module 'run_queue' has no attribute 'steps_of_the_row'
+E   AssertionError: assert ['train', 'tr... 'train', ...] == ['train', 'tr... 'train', ...]
+      
+      At index 6 diff: 'threshold' != 'train'
+      Right contains 6 more items, first extra item: 'test'
+      
+      Full diff: (-: missing in left side, +: extra in left side)
+        [
+      -     'train',...
+      
+      ...Full output truncated, use '-vv' to show
+tmp/code_of_before/harness/test_step_11_at_the_steps_of_the_row.py:329: AssertionError: assert ['train', 'tr... 'train', ...] == ['train', 'tr... 'train', ...]
+E   AssertionError: (('H',), 0)
+    assert ['R_s3_4000',...X_s3', 'X_s4'] == ['R_s3', 'R_s...X_s3', 'X_s4']
+      
+      At index 0 diff: 'R_s3_4000' != 'R_s3'
+      
+      Full diff: (-: missing in left side, +: extra in left side)
+        [
+      -     'R_s3',
+      +     'R_s3_4000',...
+      
+      ...Full output truncated, use '-vv' to show
+tmp/code_of_before/harness/test_step_11_at_the_steps_of_the_row.py:401: AssertionError: (('H',), 0)
+E   AssertionError: assert (['N_s3', 'N_s..., 'R_s4_4000'] == ['N_s3', 'N_s...R_s3', 'R_s4']
+      
+      At index 2 diff: 'R_s3_4000' != 'R_s3'
+      
+      Full diff: (-: missing in left side, +: extra in left side)
+        [
+            'N_s3',
+            'N_s4',...
+      
+      ...Full output truncated, use '-vv' to show)
+tmp/code_of_before/harness/test_step_11_at_the_steps_of_the_row.py:562: AssertionError: assert (['N_s3', 'N_s..., 'R_s4_4000'] == ['N_s3', 'N_s...R_s3', 'R_s4']
+E   AssertionError: assert (['H_s3_4000',..., 'R_s4_4000'] == ['H_s3_4000',...s3_4000', ...]
+      
+      At index 4 diff: 'R_s3_4000' != 'R_s3'
+      Right contains 2 more items, first extra item: 'R_s4'
+      
+      Full diff: (-: missing in left side, +: extra in left side)
+        [
+            'H_s3_4000',...
+      
+      ...Full output truncated, use '-vv' to show)
+tmp/code_of_before/harness/test_step_11_at_the_steps_of_the_row.py:562: AssertionError: assert (['H_s3_4000',..., 'R_s4_4000'] == ['H_s3_4000',...s3_4000', ...]
+E   AssertionError: assert (['2D-V_s3_400..., 'R_s4_4000'] == ['2D-V_s3', '...s4_4000', ...]
+      
+      At index 0 diff: '2D-V_s3_4000' != '2D-V_s3'
+      Right contains 4 more items, first extra item: 'R_s3'
+      
+      Full diff: (-: missing in left side, +: extra in left side)
+        [
+      -     '2D-V_s3',...
+      
+      ...Full output truncated, use '-vv' to show)
+tmp/code_of_before/harness/test_step_11_at_the_steps_of_the_row.py:562: AssertionError: assert (['2D-V_s3_400..., 'R_s4_4000'] == ['2D-V_s3', '...s4_4000', ...]
+E   AssertionError: assert ['H_s3_4000',..., 'R_s4_4000'] == ['H_s3_4000',...s3_4000', ...]
+      
+      At index 4 diff: 'R_s3_4000' != 'R_s3'
+      Right contains 2 more items, first extra item: 'R_s4'
+      
+      Full diff: (-: missing in left side, +: extra in left side)
+        [
+            'H_s3_4000',...
+      
+      ...Full output truncated, use '-vv' to show
+tmp/code_of_before/harness/test_step_11_at_the_steps_of_the_row.py:623: AssertionError: assert ['H_s3_4000',..., 'R_s4_4000'] == ['H_s3_4000',...s3_4000', ...]
+=========================== short test summary info ============================
+SKIPPED [4] test_step_11_at_the_steps_of_the_row.py:681: the files of the harness as they stood are not beside this copy
+=================== 10 failed, 8 passed, 4 skipped in 1.78s ====================
+Sat Dec  5 14:07:21 UTC 2026

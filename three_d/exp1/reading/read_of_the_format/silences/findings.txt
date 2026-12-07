@@ -1,0 +1,366 @@
+THE FINDINGS OF THE READ OF FORMAT.md, PART 2, AND OF SILENCES.md
+
+Held against the three fixed texts. Every sentence in quotation marks was searched
+in its file before it was written here. Every example is made up by hand.
+
+The tie rule (addendum 2, head, 'How a choice was made'): "The tie rule: where two readings are equally the text's, the harder one is taken. **Harder means that a word the project hopes for is harder to earn: a pass of S1, S2, S3, S4, S4-K and S5, the words "shortcut" and "anatomy", a gain of R1. Where two readings give "fail" and "not decided", the word is "not decided" and the report gives both.**"
+
+FINDING 1. A 'not decided' that is a 'fail' by the other reading of a two-way place calls seeds 3 and 4 and can end as a pass
+
+Place: FORMAT.md 2.7 (the rule of `called`) with 2.8; SILENCES.md 5 and 10
+  FORMAT, 2.7: "`seeds_3_and_4.called` is `true` where `word_on_three_seeds` is exactly `not decided` (S4-K: a half is `not decided`), no arm of the row was cut and every arm has seeds 0, 1 and 2, and at least one comparison marked "calls" in 2.4 (S4-K: of a half that is `not decided`) has `not_decided` true and `sd` above half its margin m (exactly: `4*variance > m*m`)."
+  FORMAT, 2.8: "It is `[]` for every other row, and for a word of the guard "trained out". It is worked on the seeds that give `word`."
+  SILENCES, 5: "Taken: |mean| + 2 sd. Place `within_size`."
+  SILENCES, 10: "Taken: both forms. Place `S5_fail_K2_first_form`."
+The texts:
+  addendum 2, head, 'How a choice was made': "The tie rule: where two readings are equally the text's, the harder one is taken. **Harder means that a word the project hopes for is harder to earn: a pass of S1, S2, S3, S4, S4-K and S5, the words "shortcut" and "anatomy", a gain of R1. Where two readings give "fail" and "not decided", the word is "not decided" and the report gives both.**"
+  addendum 1, A.15, point 3: ""if a reading comes out 'not decided' and, in at least one score that its row of the table names, the test is not decided and the standard deviation of that score's d_i is above half the margin". Added: "A reading that was decided on three seeds stands. Where an arm has five seeds for another reading, the five-seed numbers are printed beside and change no word.""
+  protocol, section 5: "**Stays at or below b**: every d_i is at or below b, and the mean plus twice the standard deviation is at or below b. "Within b of 0": every d_i lies between -b and +b, and the size of the mean plus twice the standard deviation is at or below b."
+  addendum 1, A.10, point 1: "Pass: counts at +0.02 on at least one of the four (K2: in both forms). Fail: on every one of the four the difference stays at or below +0.02. Else not decided."
+Kind: a silence taken the easier way
+Which word, and in which direction: S4 and S5: 'pass' where the other reading of the place gives 'fail' on three seeds, which stands. Easier.
+A made-up example: S4. Seeds 0, 1, 2: R-N.L.all d = -0.019, -0.019, +0.002 (mean -0.012, sd 0.012124); R-N.U.all d = 0.015, 0.016, 0.017 (within by both readings). By |mean + 2 sd| L is within (0.012249 at or below 0.02; every d_i between): both within, S4 FAILS on three seeds, the reading is decided and stands, no seeds are called. By the format L is not within (|mean| + 2 sd = 0.036249): 'not decided'; L is `not_decided` with 4*variance = 0.000588 above m*m = 0.0004, so seeds 3 and 4 are called. They give R-N.U.all 0.03 and 0.03, whatever R-N.L.all is there: five d_i with mean 0.0216, sd 0.007701, every d_i above 0, mean above 0.02 and above 2 sd: counts. `word` is 'pass', and `two_readings`, worked on five seeds, is []. S5 the same way: the three R-2D-V.P.* stay (P.lumen d = 0.019, 0.019, 0.019), R-2D-V.K2 d = 0.00, 0.005, 0.01 stays, R-2D-V.K2.without_largest d = -0.02, 0.01, 0.04 does not stay (sd 0.03, above 0.01). K2 in its first form: fail on three seeds. Format: 'not decided', called; seeds 3 and 4 give P.lumen 0.03, 0.03: mean 0.0234, sd 0.006025: counts, 'pass'. (examples.json: the keys that begin with 'U4'.)
+Why: The second sentence of the tie rule is kept on three seeds ('not decided', the fail given beside). But by the other reading, which the format itself calls equally the text's, the row was decided on three seeds and stands. A pass that is reached only because the first of two equal readings was taken is a hoped-for word earned the easier way; the first sentence of the tie rule asks the harder. `within_ends` and `S2_fail_without_ceiling` cannot do this (a d_i at the end needs sd at or below 0.01; three d_i that count at +0.05 cannot stay on five seeds).
+The change proposed: FORMAT.md 2.7, after the sentence that begins '`seeds_3_and_4.called` is `true` where': 'A row does not call where `two_readings`, worked on seeds 0, 1 and 2, is not empty: by the other reading of that place the row was decided on three seeds, and a reading that was decided on three seeds stands (addendum 1, A.15, point 3). `word` is then `word_on_three_seeds`.' FORMAT.md 2.8, for 'It is worked on the seeds that give `word`.': 'It is worked on the seeds that give `word`; for the rule of `called` (2.7) it is worked on seeds 0, 1 and 2.' SILENCES.md, a new number: 'A row that is not decided by the reading taken and a fail by the other reading of a two-way place: it calls no seeds 3 and 4. Else a pass could be earned on five seeds where the other reading has a fail that stands.' A made-up case for S4 (within_size) and one for S5.
+
+FINDING 2. S4-K calls half by half and takes the word of both halves from five seeds
+
+Place: FORMAT.md 2.7 with 2.6 (S4-K); SILENCES.md 11 (d) and its last sentence
+  FORMAT, 2.7: "**`word` is `word_on_five_seeds` where `called` and `trained`; else `word_on_three_seeds`.** A word that was decided on three seeds stands whatever five seeds say."
+  FORMAT, 2.7: "`word_on_five_seeds` is the rule of 2.6 on five seeds; else both are `null`."
+  FORMAT, 2.6, S4-K: "`word` is `wiring: <w>; depth: <w>`."
+  SILENCES, 11 (d): "(d) S4-K: a half that is not decided calls, for all three arms of the row."
+  SILENCES, 11 (e): "(e) No seeds where an arm of the row was cut or lacks three seeds (the queue refuses them too), nor for a word of the guard "trained out". Every choice gives fewer second tries: harder."
+The texts:
+  addendum 1, A.15, point 3: ""if a reading comes out 'not decided' and, in at least one score that its row of the table names, the test is not decided and the standard deviation of that score's d_i is above half the margin". Added: "A reading that was decided on three seeds stands. Where an arm has five seeds for another reading, the five-seed numbers are printed beside and change no word.""
+  addendum 1, A.10, point 1: "**S4-K**, depth: K2 of R less K2 of 2D-V, in both forms of 3.6. Pass: counts at +0.02 in both forms: depth helps. Fail: counts at -0.02 in both forms: depth hurts. Else not decided."
+  addendum 1, A.10, point 1: "The "wiring" half of S4-K is unchanged."
+  protocol, section 5, row S4-K: "wiring: counts at +0.05 in both forms: the simulated wiring carries a cue for artery and vein."
+  addendum 2, section 4, point 4: "The rate e of S3 calls no seeds 3 and 4: it decides a word inside a pass, and a reading that was decided on three seeds stands (addendum 1, A.15, point 3); where seeds 3 and 4 were trained for S3, the tests on e read five d_i too. The arms of a reading, for seeds 3 and 4, are all arms that a test of its row reads: S1: R and H; S2: H and R; S3: R, Z and X; S4: R and N; S4-K: R, N and 2D-V; S5: R and 2D-V. S2x has no pass and no fail and calls none."
+Kind: a silence not listed
+Which word, and in which direction: S4-K: on the example 'wiring: pass' on five seeds where the reading half by half keeps 'wiring: not decided'. The easier one was taken there. In the mirror case (a half that passed on three seeds and is read again on five) the format's reading is the harder one.
+A made-up example: Seeds 0, 1, 2. Wiring: R-N.K2 and R-N.K2.without_largest d = 0.03, 0.035, 0.04: mean 0.035 is not above 0.05, 0.03 is above 0.02: not decided; sd 0.005 is not above 0.025: the wiring half does not call. Depth: R-2D-V.K2 d = 0.00, 0.02, 0.04: not decided, sd 0.02 above 0.01: the depth half calls. `called` is true; seeds 3 and 4 are trained for R, N and 2D-V. They give the wiring differences 0.08 and 0.08: five d_i with mean 0.053, sd 0.0249: every d_i above 0, mean above 0.05 and above 2 sd (0.0498): counts in both forms. Format: `word` is the rule of 2.6 on five seeds, 'wiring: pass; depth: ...'. Half by half: the wiring half was not decided on three seeds with a spread that calls nothing; its five-seed numbers are there for the other half, 'are printed beside and change no word': 'wiring: not decided'. (examples.json: 'U2 wiring three seeds', 'U2 wiring five seeds', 'U2 depth three seeds'.)
+Why: Two readings. (A) The row is the reading (addendum 2 names its three arms as those of one reading): it comes out not decided when a half does, and the same tests, all of them, are applied to the five d_i. (B) Each half is a reading: the table gives each a pass, a fail and a 'not decided' of its own (addendum 1, A.10, words the depth half so and leaves the wiring half unchanged), a half that was decided on three seeds stands, and five seeds that the other half called change no word of it. The format calls by (B) ('a half that is not decided calls') and words by (A). On the example that is the easier of the two; in the mirror case, wiring 'pass' on three seeds and 'not decided' on five, (A) is the harder. SILENCES 11 says 'Every choice gives fewer second tries'; (d) gives more second tries than a call by the whole row, and the file does not treat the word on five seeds at all.
+The change proposed: FORMAT.md 2.7, after '**`word` is `word_on_five_seeds` where `called` and `trained`; else `word_on_three_seeds`.**': 'S4-K: each half has its own call. A half calls where its word on three seeds is `not decided` and a comparison of that half marked "calls" has `not_decided` true and `sd` above half its margin m. `word` joins, for each half, its word on five seeds where that half called and the row has five seeds, and else its word on three seeds. `seeds_3_and_4` has, for S4-K only, the key `halves`: the halves that called, of `wiring`, `depth`, in this order.' If the coordinator wants the harder word in both directions, one sentence more: 'A half that passed on three seeds and did not call keeps `pass` only where it also passes on five seeds, once the row has them; else it is `not decided`.' SILENCES.md 11, for 'Every choice gives fewer second tries: harder.': '(a), (b), (c) and (e) give fewer second tries: harder. (d) gives more second tries than a call by the whole row; it is taken because the table gives each half its own pass, fail and "not decided" (addendum 1, A.10), and for the same reason the word of a half on five seeds is read only where that half called.' A made-up case for each direction.
+
+FINDING 3. A score of S2 that is 'not read: H is no ceiling' calls seeds 3 and 4
+
+Place: FORMAT.md 2.7 with 2.4 (row S2, 'calls: yes') and 2.6 (S2)
+  FORMAT, 2.7: "`seeds_3_and_4.called` is `true` where `word_on_three_seeds` is exactly `not decided` (S4-K: a half is `not decided`), no arm of the row was cut and every arm has seeds 0, 1 and 2, and at least one comparison marked "calls" in 2.4 (S4-K: of a half that is `not decided`) has `not_decided` true and `sd` above half its margin m (exactly: `4*variance > m*m`)."
+  FORMAT, 2.4, row S2: "| S2 | H, R | `H-R.L.all`, `H-R.U.all` | H, R | 0.05 | 0.05 | stays | yes |"
+  FORMAT, 2.6, S2: "`extra`: `word_of_the_score`: `{"L": w, "U": w}` with w `not read: H is no ceiling` where H is no ceiling in s, else `counts`, `stays` or `not decided` by `H-R.s.all`."
+  SILENCES, 11 (a): "Taken: the row's own differences (addendum 2, section 4, settles the rate e the same way)."
+The texts:
+  protocol, section 5, row S2, not decided: "anything else; where H is no ceiling in a score, the word for that score is "not read: H is no ceiling""
+  addendum 1, A.8: "(3) S2 is read only where H beats the best rule."
+  addendum 1, A.15, point 3: ""if a reading comes out 'not decided' and, in at least one score that its row of the table names, the test is not decided and the standard deviation of that score's d_i is above half the margin". Added: "A reading that was decided on three seeds stands. Where an arm has five seeds for another reading, the five-seed numbers are printed beside and change no word.""
+  protocol, section 5, row S2, pass: "both stay at or below 0.05, and in both H less the best rule counts at +0.05 (H is a ceiling worth the name)"
+  addendum 2, head, 'How a choice was made': "The tie rule: where two readings are equally the text's, the harder one is taken. **Harder means that a word the project hopes for is harder to earn: a pass of S1, S2, S3, S4, S4-K and S5, the words "shortcut" and "anatomy", a gain of R1. Where two readings give "fail" and "not decided", the word is "not decided" and the report gives both.**"
+Kind: a silence not listed
+Which word, and in which direction: S2: 'pass' on five seeds where the harder reading leaves 'not decided'. The format took the easier one and does not list the place.
+A made-up example: Seeds 0, 1, 2. L: H-rule.L.all d = 0.03, 0.04, 0.05 (mean 0.04, not above 0.05): H is no ceiling in L, the word of the score is 'not read: H is no ceiling'. H-R.L.all d = -0.012, 0.008, 0.040: mean 0.012, sd 0.02623; it does not count (a d_i below 0) and does not stay (mean + 2 sd = 0.06446): `not_decided`, and sd is above 0.025. U: H is a ceiling, H-R.U.all d = 0.01, 0.02, 0.03 stays. S2 is 'not decided'. Format: H-R.L.all is marked 'calls' and is not decided with a spread above half its margin: called. Seeds 3 and 4: H-rule.L.all 0.09, 0.09 (five d_i: mean 0.06, sd 0.028284: counts, H is a ceiling); H-R.L.all 0.010, 0.010 (mean 0.0112, sd 0.01858, mean + 2 sd = 0.04836: stays); U as before. S2 PASSES on five seeds. Harder reading: in L the test is 'not read', which is not 'not decided'; in U it is decided: no score in which the test is not decided, no call, 'not decided' stands. (examples.json: the keys that begin with 'U3'.)
+Why: A.15, point 3, calls seeds for 'at least one score that its row of the table names' in which 'the test is not decided'. The row gives a score without a ceiling the word 'not read', and A.8 says S2 'is read only where H beats the best rule'. The format's own `word_of_the_score` says 'not read' there, and 2.7 calls all the same.
+The change proposed: FORMAT.md 2.7, after the sentence that begins '`seeds_3_and_4.called` is `true` where': 'S2: `H-R.s.all` calls only where H is a ceiling in s on seeds 0, 1 and 2; the word of a score without a ceiling is `not read`, which is not `not decided`.' SILENCES.md 11, a part (f): 'A score of S2 in which H is no ceiling: its difference H less R calls (the test there is not decided), or it does not (the score is not read). Taken: it does not call. Harder: fewer second tries at a pass of S2.' A made-up case for it.
+
+FINDING 4. The tests run on two seeds where a run is missing
+
+Place: FORMAT.md 2.2
+  FORMAT, 2.2: "A seed whose run is missing is not among the seeds of a comparison."
+  FORMAT, 2.2: "The seeds of a comparison "on three seeds" are those of 0, 1, 2 for which both runs stand in `scores.json`"
+  FORMAT, 2.2: "With fewer than two seeds `sd` is `null` and every test is `false`"
+The texts:
+  protocol, 12.7: "The tests of section 5 take three (or five) runs of an arm."
+  protocol, section 5: "For two arms and a score, d_i is the score of seed i of the first less the score of seed i of the second (against a rule: less the rule's score). With n seeds, mean and standard deviation (n - 1) of the d_i:"
+  protocol, section 6: "Cut first if time runs out, in this order: the own-family test volumes; 2D-P; arm X (it has no pass or fail); seeds 1 and 2 of Z (S3 is then "not decided"); seeds 1 and 2 of N (S4 likewise)."
+Kind: easier than the text
+Which word, and in which direction: Every row: a pass (or a fail) on two d_i. Easier.
+A made-up example: scores.json has no run N_s2 (no record with a test part), and no cut is in force. S4, R-N.L.all: the seeds of the comparison are 0 and 1, d = 0.05, 0.06: mean 0.055, sd 0.007071; every d_i above 0, mean above 0.02 and above 2 sd: counts. S4 is 'pass' on two seeds. By 12.7 the tests take three runs of an arm: no test, no pass. (examples.json: 'U1 two seeds, S4 R-N.L.all'.)
+Why: The format says what happens with fewer than two seeds and leaves two to the tests. In the queue as built the freeze is reached only when every job is done (run_queue.main stops at a job that fails), so a run is missing only by a cut, and then one seed is left: the case does not arise there. The rule of the reading should not rest on that.
+The change proposed: FORMAT.md 2.2, for 'With fewer than two seeds `sd` is `null` and every test is `false`; with one seed `mean` is its d_i, with none it is `null`.': 'Every test of a comparison is `false`, and `caught_nine_in_ten` is `null`, unless the comparison has three d_i that are numbers on three seeds, or five on five seeds: the tests of section 5 take three (or five) runs of an arm (protocol, 12.7). `mean` is given from one d_i on and `sd` from two on; with no d_i both are `null`.' A made-up case with one run of seed 2 missing.
+
+FINDING 5. Seeds 3 and 4 of an arm that was trained again are trained at 4,000 steps only; a row read at 2,000 steps can call them and never read them
+
+Place: FORMAT.md 2.7 and 1.6
+  FORMAT, 2.7: "A row has five seeds where `STEP_11_ENDED` stands and every arm of the row has the runs of seeds 3 and 4 at `read_at_steps` in `scores_step_11.json`."
+  FORMAT, 1.6: "(`{arm}_s3`, `{arm}_s4`, or with `_4000` where the arm's three seeds were scored at 4,000 steps)"
+The texts:
+  protocol, section 5, 'Where the margins come from': "seeds 3 and 4 are trained for the two arms of that reading, once, and the same tests are applied to the five d_i. If it is still not decided, that is the result, and the report prints the mean and the spread. No margin is moved after a score is seen. No third round."
+  harness DEPARTURES, part O, point 66: "A run of step 11 has the steps with which the three seeds of its arm were scored: 4,000 where the arm was trained again because an arm of its readings was not trained out, else 2,000."
+  run_queue.py, steps_of_the_three_seeds: "return TWIN if arm in trained_again(late, ORDER_3D + places.ARMS_2D) else STEPS"
+  run_queue.py, trained_again: "with_them = {arm for arms in places.READINGS.values() if late & set(arms) for arm in arms}"
+  COORDINATOR, A25, point 1: "THE HARNESS STAYS AS IT WAS CHECKED."
+Kind: a silence not listed
+Which word, and in which direction: S1 to S5 (the rows read at 2,000 steps that hold arm R): the word stays 'not decided' with the sentence `seeds_3_and_4_are_called`, though the call cannot be met. Harder than the text, by the queue as built; nothing becomes easier.
+A made-up example: H is 'not trained out' at 2,000 steps, every other arm is trained out. The queue trains R and H again (every arm of every reading that H enters); S1 and S2 are read at 4,000 steps, S3, S4, S4-K and S5 at 2,000. S4: R-N.L.all d = 0.00, 0.03, 0.06 (does not count: a d_i is not above 0; not within; 4*variance = 0.0036 above 0.0004): 'not decided', called. `run_queue.py --step-11 S4` trains R_s3_4000, R_s4_4000 (R was trained again: `steps_of_the_three_seeds`), N_s3 and N_s4. The format asks for R_s3 and R_s4 at `read_at_steps` 2000: they do not exist. `trained` is false for ever, S4 stays 'not decided', and four trainings and their reads of the test eyes were for nothing. R is trained again whenever any of H, N, Z, X or 2D-V is not trained out, so this holds for every row read at 2,000 steps then.
+Why: Section 5 has the seeds trained 'for the two arms of that reading' and 'the same tests' on five d_i: for S4 that is R and N at the steps S4 is read at. The harness gives an arm one number of steps (point 66), and it is not to be changed now (A25). The format rightly refuses to mix steps; it says nothing of the case.
+The change proposed: FORMAT.md 2.7, after 'A row has five seeds where ...': 'A row that is read at 2,000 steps and has an arm that was trained again for another row (the arm has runs `{arm}_s{seed}_4000`) cannot have five seeds: the queue trains that arm's seeds 3 and 4 at 4,000 steps only (`run_queue.steps_of_the_three_seeds`). `seeds_3_and_4` then has `"can_be_trained": false` (else `true`), and the row carries the sentence `seeds_3_and_4_are_called_and_cannot_be_trained_at_the_steps_of_the_row` in the place of `seeds_3_and_4_are_called`.' And a row of 2.9 for that name. The coordinator decides in writing, before the reading is fixed, that step 11 is not started for such a row and that the report says so.
+
+FINDING 6. X less Z and the capillary rows of S1 are given a test 'stays' that their rows do not name; a difference that 'stays' or 'counts at -m' does not call
+
+Place: FORMAT.md 2.4 (rows S1 and S3, columns b and 'no') with 2.3 (`not_decided`) and 2.7; SILENCES.md 11 (c)
+  FORMAT, 2.4, row S3: "| S3 | R, Z, X | `R-Z.L.all`, `R-Z.U.all`, `X-Z.L.all`, `X-Z.U.all` | | 0.05 | 0.02 | stays | yes |"
+  FORMAT, 2.4, row S1: "| S1 | R, H | `R-rule.L.all`, `R-rule.L.capillary`, `R-rule.U.all`, `R-rule.U.capillary` | R, best rule of the number, the number | 0.05 | 0.02 | stays | yes |"
+  FORMAT, 2.3, COMPARISON, `not_decided`: "none of these holds: `counts_at_plus_margin`, `counts_at_minus_margin`, and the "no" of the comparison in 2.4 (`stays` or `within`; none where 2.4 has "-")"
+  SILENCES, 11 (c): "(c) "The test is not decided" for one difference: it neither counts, with either sign, nor stays or is within."
+The texts:
+  addendum 1, A.9: "Pass: in L or in U, R less Z counts at +0.05 and X less Z counts at +0.05, both in that one score."
+  addendum 1, A.9: "Fail: R less Z stays at or below +0.02 in L and in U. Arm X is not read by the fail."
+  protocol, section 5, row S1, fail: "in the row "all" of L, or of U, the difference stays at or below +0.02, and in that score H less the best rule counts at +0.05 (there was something to learn)"
+  addendum 1, A.15, point 3: ""if a reading comes out 'not decided' and, in at least one score that its row of the table names, the test is not decided and the standard deviation of that score's d_i is above half the margin". Added: "A reading that was decided on three seeds stands. Where an arm has five seeds for another reading, the five-seed numbers are printed beside and change no word.""
+Kind: a silence not listed
+Which word, and in which direction: S3 and S1: whether seeds 3 and 4 are called. The format calls less often; a pass on five seeds is harder to reach. Harder than the nearest reading of the text.
+A made-up example: S3, seeds 0, 1, 2. R-Z.L.all counts. X-Z.L.all d = -0.07, -0.04, -0.013: mean -0.041, sd 0.028513. By the format it 'stays at or below +0.02' (every d_i at or below 0.02, mean + 2 sd = 0.016026): decided, it does not call. By the cells of the row X less Z has one test, 'counts at +0.05' (the fail does not read X): it does not count, the test in L is not decided, the spread is above 0.025: seeds 3 and 4 are called, and on five seeds every test of the row is applied again, R less Z and X less Z in U among them. (examples.json: 'U5 X-Z.L.all three'.)
+Why: Fewer second tries is the harder reading, so the choice is the tie rule's. But it is a choice, it decides calls, and SILENCES 11 (c) does not say that the format gave two kinds of difference a bound of its own making.
+The change proposed: SILENCES.md 11 (c), added: 'The format gives X less Z (S3) and R less the best rule in the capillary rows (S1) the test "stays at or below +0.02", though their rows name only "counts" for them (addendum 1, A.9: "Arm X is not read by the fail"; S1 fails in the row "all"). The other reading: such a difference is decided only when it counts. Taken: it is decided when it counts, with either sign, or stays. Harder: fewer second tries.' FORMAT.md 2.4, below the table: 'The bound of `X-Z.*` and of `R-rule.*.capillary` enters no word; it is read by `not_decided` alone (SILENCES 11).'
+
+FINDING 7. Two places that change the word only together are not given
+
+Place: FORMAT.md 2.8
+  FORMAT, 2.8: "`two_readings` lists, in this order, each place where reading that one place the other way (all else as in this file) changes `word`"
+The texts:
+  addendum 2, head, 'How a choice was made': "The tie rule: where two readings are equally the text's, the harder one is taken. **Harder means that a word the project hopes for is harder to earn: a pass of S1, S2, S3, S4, S4-K and S5, the words "shortcut" and "anatomy", a gain of R1. Where two readings give "fail" and "not decided", the word is "not decided" and the report gives both.**"
+  protocol, section 5: "**Stays at or below b**: every d_i is at or below b, and the mean plus twice the standard deviation is at or below b. "Within b of 0": every d_i lies between -b and +b, and the size of the mean plus twice the standard deviation is at or below b."
+Kind: left out
+Which word, and in which direction: S4: the word stays 'not decided'; the other word, 'fail', is not given, which the second sentence of the tie rule asks.
+A made-up example: S4, seeds 0, 1, 2. R-N.L.all d = 0.02, 0.02, 0.02: within only with the ends. R-N.U.all d = -0.019, -0.010, -0.001: within only by |mean + 2 sd|. Reading one place the other way, all else as in the file, leaves one score not within: `word` does not change, `two_readings` is []. Reading both the other way, each as much the text's as the one taken: both within, 'fail'. (examples.json: 'S4 ends', 'S5 size'.)
+Why: 'all else as in this file' looks at one place at a time.
+The change proposed: FORMAT.md 2.8, after the table: 'Where no single place changes `word` and two places together do, the list holds `{"place": "<name>+<name>", "word": the other word}` for each such pair, in the order of the table.' A made-up case with the numbers above.
+
+FINDING 8. S2x reads 'within' too, and its sentence is given by one reading only
+
+Place: FORMAT.md 2.8 and 2.9
+  FORMAT, 2.8: "It is `[]` for every other row, and for a word of the guard "trained out". It is worked on the seeds that give `word`."
+  FORMAT, 2.9: "| `S2x.drawing_the_physics_at_random_bought_nothing` | `within_in` is `["L", "U"]` |"
+  SILENCES, 4: "Taken: without. Fail against not decided: `two_readings`, place `within_ends`."
+The texts:
+  protocol, section 5, row S2x: "Counts at +0.05 in either: one fixed physics does not carry to another form, said in the report. Both within 0.02 of 0: drawing the physics at random bought nothing here."
+  protocol, section 5: "**Stays at or below b**: every d_i is at or below b, and the mean plus twice the standard deviation is at or below b. "Within b of 0": every d_i lies between -b and +b, and the size of the mean plus twice the standard deviation is at or below b."
+Kind: left out
+Which word, and in which direction: No word. The sentence 'drawing the physics at random bought nothing here' of S2x is said by one reading of 'within' and not by the other, and nothing shows it.
+A made-up example: R-X.L.all d = 0.02, 0.02, 0.02; R-X.U.all d = 0.001, 0.002, 0.003. With the ends both are within 0.02 of 0: the sentence is said. By the format L is not within: `within_in` is ['U'], the sentence is not said, and `two_readings` of S2x is [] by rule.
+Why: The sentence is no word the project hopes for, so the tie rule does not choose between the readings; the report still has to be able to say both.
+The change proposed: FORMAT.md 2.6, S2x, `extra`, added: '`within_in_by_the_other_reading`: `{"within_ends": [...], "within_size": [...]}`, the scores that are within by the other reading of that place.' FORMAT.md 2.9, a row: '`S2x.bought_nothing_by_another_reading_of_within` | one of the two lists is `["L", "U"]` and `within_in` is not'.
+
+FINDING 9. Four sentences that the texts attach to a reading have no name
+
+Place: FORMAT.md 2.9 and 1.7, point 1
+  FORMAT, 2.9: "| `S4.words_by_the_gate` | S4, always |"
+  FORMAT, 2.9: "| `S4-K.on_about_32_vessels_of_two_eyes` | S4-K, always |"
+  FORMAT, 2.9: "| `S1.rules_were_set_in_the_held_family` | S1, always |"
+  FORMAT, 1.7, point 1: "A making does not read it and attaches the sentence `S4.words_by_the_gate`; the report takes the word and the percentage from the gate's file."
+The texts:
+  addendum 2, section 3: "Every sentence that holds R against N (S4, S4-K wiring, and in stage R "from the eye model" and (b2)) names N as "tubes with x % more (or fewer) class voxels than the eyes", x being the percentage of the five fields that train N."
+  protocol, section 5, row S4-K, what follows: "Every sentence about K says "on about 32 vessels of two eyes" and gives the share of the largest run."
+  addendum 1, A.13: "Every sentence about U says what it is made of: about a tenth of the class, four fifths of it capillaries (3.4), and the share of each band."
+  protocol, 4.2: "That still favours the rules, and it is said beside every reading against a rule."
+Kind: left out
+Which word, and in which direction: No word. Sentences beside S4-K (wiring), S5, every row that reads U, and S2.
+A made-up example: (1) The gate says 'not matched' and S4-K has 'wiring: pass'. The row carries `S4-K.wiring.pass.a_cue_for_artery_and_vein` and nothing that sends the report to the gate's word, though the wiring half holds R against N and its sentence has to name N as tubes with x % more class voxels. Only S4 has `S4.words_by_the_gate`. (2) S5 passes with `passes_on` ['K2']: a sentence about K, without 'on about 32 vessels of two eyes' and without the share of the largest run; only S4-K has them. (3) S1, S2, S2x, S3 and S4 read U; no name says what U is made of, and no key gives the share of each band (`U.10_15.positives` and its two fellows stand in scores.json). (4) S2 reads H against the best rule; 'said beside every reading against a rule' has a name for S1 only.
+Why: The makings write no prose, so a sentence that has no name is one that the report has to remember by itself.
+The change proposed: FORMAT.md 2.9, four rows: '`S4-K.wiring.words_by_the_gate` | S4-K, always'; '`S5.on_about_32_vessels_of_two_eyes` | S5, always' (and `extra` of S5 gets `largest_run_share` as S4-K has it); '`U.what_it_is_made_of_and_the_share_of_each_band` | S1, S2, S2x, S3, S4, always'; '`S2.rules_were_set_in_the_held_family` | S2, always'. FORMAT.md 1.7, point 1, for '`S4.words_by_the_gate`': '`S4.words_by_the_gate` and `S4-K.wiring.words_by_the_gate`'.
+
+FINDING 10. A comparison with 2D-P reads R at 2,000 steps when the row reads R at 4,000
+
+Place: FORMAT.md 2.4, below the table; SILENCES.md 8
+  FORMAT, 2.4, below the table: "A comparison with 2D-P reads the runs of 2,000 steps on both sides, whatever `read_at_steps` is, on seeds 0, 1, 2 only (SILENCES 8)."
+  SILENCES, 8: "Taken: always 2,000 steps. No word depends on it."
+The texts:
+  addendum 1, A.10, point 1: "Beside both, with no rule reading them: the same differences against 2D-P on the pictures of the twelve main test scans, and R on its four own-family test volumes (eyes 6007 and 6008, q = 0 and 1) less 2D-P on the pictures of the same four scans. Where a sign against 2D-P differs from the sign against 2D-V, the report says so in the sentence of the reading, with the words "2D-P was tested in the physics it was taught in"."
+  addendum 1, A.10, point 3: "Both sides are held to 'trained out' (4.2), so a difference is not how far each has come; the report says the 4.5 beside S5 and S4-K."
+  protocol, 4.2: "This is asked of R, H, N, Z, X, 2D-V and 2D-P."
+  protocol, 4.2: "Where an arm of a reading is not trained out, the reading is not given a word from the runs of 2,000 steps: both of its arms are trained with 4,000 steps on three seeds, once, the rule of section 5 is applied to those, and the report gives both sets of numbers."
+Kind: other than the text
+Which word, and in which direction: No word. The sentences `S4-K.2D-P_was_tested_in_the_physics_it_was_taught_in` and `S5.2D-P_was_tested_in_the_physics_it_was_taught_in`, and the numbers beside.
+A made-up example: R is 'not trained out' at 2,000 steps; S5 is read at 4,000. K2: R (4,000) less 2D-V (4,000) d = +0.03, +0.03, +0.03. R (2,000) less 2D-P (2,000) d = -0.01, -0.01, -0.01. R (4,000) less 2D-P (2,000) d = +0.02, +0.02, +0.02. Format: the sign against 2D-P (below 0) differs from the sign against 2D-V (above 0): the sentence is attached to the word of S5. With 'the same differences' (the R that the row reads): the signs agree, no sentence. And where 2D-P itself is 'not trained out' at 2,000 steps the queue trains it again with 4,000; the format still reads its runs of 2,000 steps, the ones 4.2 gives no word from.
+Why: A.10 has 'the same differences against 2D-P': the R of the reading. It holds both sides to 'trained out'. SILENCES 8 says 'No word depends on it', which is true; a sentence that stands in the sentence of the reading does.
+The change proposed: FORMAT.md 2.4, for 'A comparison with 2D-P reads the runs of 2,000 steps on both sides, whatever `read_at_steps` is, on seeds 0, 1, 2 only (SILENCES 8).': 'A comparison with 2D-P reads R at `read_at_steps`, and 2D-P at 4,000 steps where `trained_out.json` has `not trained out` for 2D-P in `at_2000` (its runs `2D-P_s{seed}_4000` then stand), else at 2,000 steps; on seeds 0, 1, 2 only (SILENCES 8). `trained_out` of the rows S4-K and S5 also has the entry of 2D-P.' SILENCES.md 8, for 'Taken: always 2,000 steps. No word depends on it.': 'Taken: R as the row reads it; 2D-P at 4,000 steps where it was not trained out at 2,000, else at 2,000. No word depends on it; the sentence on the sign against 2D-P does.' A made-up case with R trained again.
+
+FINDING 11. The choice of the scorer can decide a word, and the harder reading is a third one
+
+Place: FORMAT.md 1.1; SILENCES.md 1
+  FORMAT, 1.1: "A reading reads the harness's scorer (`scores.json`), not the second scorer's file (SILENCES 1)."
+  SILENCES, 1: "the freeze has held the two to 1e-6. The tie rule does not choose."
+The texts:
+  protocol, section 6: "Every score that a test of section 5 reads is computed by the harness and again by a second scorer that shares no code with it and reads only the saved answers and the truth files; the two must agree to 1e-6."
+  addendum 2, section 2: "The two scorers disagree when, in any volume, a score that a test reads differs by more than 1e-6"
+  addendum 2, head, 'How a choice was made': "The tie rule: where two readings are equally the text's, the harder one is taken. **Harder means that a word the project hopes for is harder to earn: a pass of S1, S2, S3, S4, S4-K and S5, the words "shortcut" and "anatomy", a gain of R1. Where two readings give "fail" and "not decided", the word is "not decided" and the report gives both.**"
+Kind: a silence taken the easier way
+Which word, and in which direction: Any hoped-for word, where a mean or a d_i lies within the 1e-6 of the two scorers of an edge: 'pass' by one file, 'not decided' by the other.
+A made-up example: S4, R-N.L.all: the three d_i are 0.0200004 by the harness and 0.0199996 by the second scorer (they agree to 1e-6); R-N.U.all d = 0.03, 0.00, -0.03 by both. scores.json: mean above 0.02, sd 0: counts, 'pass'. The second scorer's numbers: not above 0.02: 'not decided'.
+Why: The file says the tie rule does not choose. It does on this example: no pass. No fixed file is the harder one; 'a test holds only where it holds by both scorers' is. It costs the run means made again from the second file. On a real record the case needs a number within 1e-6 of an edge.
+The change proposed: SILENCES.md 1, for 'The tie rule does not choose.': 'A word can depend on it only where a number lies within the 1e-6 of the two scorers of an edge. The harder reading, a test that holds by both scorers, is not built: the makings read `scores.json` alone. The coordinator decides whether the report has to name a comparison that lies so near an edge.'
+
+FINDING 12. The arithmetic has a third reading, and a word can depend on the choice
+
+Place: FORMAT.md 2.2; SILENCES.md 2
+  FORMAT, 2.2: "A score is the decimal number that the file holds: `Fraction(repr(x))` of the float that `json.loads` gives."
+  SILENCES, 2: "The tie rule does not choose; (a) is no reading of the sentence, because its answer changes with the order of a sum."
+The texts:
+  protocol, section 5: "**Counts at +m**: every d_i is above 0, the mean is above m, and the mean is above twice the standard deviation. "Counts at -m" is the same with the signs turned."
+  protocol, section 5: "**Stays at or below b**: every d_i is at or below b, and the mean plus twice the standard deviation is at or below b. "Within b of 0": every d_i lies between -b and +b, and the size of the mean plus twice the standard deviation is at or below b."
+Kind: a silence not listed
+Which word, and in which direction: Any word, at an exact tie only; in either direction.
+A made-up example: S4: L.all of R 0.63 and of N 0.61 in three seeds, U not counting. Binary floats: d = 0.020000000000000018, the mean is above 0.02: counts, 'pass'. Exact decimals (taken): the mean is 0.02: no pass. Exact arithmetic on the binary value of each float, which the file does not name: above 0.02 as well. (examples.json: 'silence 2'.)
+Why: The reading taken is sound and the same on every machine. The file should say that a third exact reading exists and that at a tie the word does depend on the choice.
+The change proposed: SILENCES.md 2, added: '(c) Exact arithmetic on the binary value of each float (`Fraction(x)`), the number that the harness held. Not taken: the record prints decimals, and the planted numbers are decimals. At an exact tie the three can differ (0.63 less 0.61 is above 0.02 by (a) and by (c) and equal to it by (b)); none of them is the harder as a rule.'
+
+FINDING 13. Silence 3 is none: 12.7 gives a comparison without three numbers no test
+
+Place: SILENCES.md 3; FORMAT.md 2.2
+  SILENCES, 3: "Taken: (b), the harder one: no pass, and "not decided" before "fail". The word by (a) is not computed by the makings; the comparison shows the `null`."
+  FORMAT, 2.2: "**A seed whose score is no number gives the d_i `null`; then `mean` and `sd` are `null` and every test of the comparison is `false`** (SILENCES 3)."
+The texts:
+  protocol, 12.7: "The tests of section 5 take three (or five) runs of an arm."
+Kind: a silence that is none
+Which word, and in which direction: None: the reading taken, (b), is the text's.
+A made-up example: S4, R-N.L.all: d = 0.03, no number, 0.04. (a) would count at +0.02 on two d_i (mean 0.035, sd 0.007071). 12.7: the tests take three runs: no test. (examples.json: 'S3 two seeds left of three'.)
+Why: So the second sentence of the tie rule asks nothing here: (a) is no reading, and no 'word by (a)' has to be given.
+The change proposed: SILENCES.md 3, for 'Taken: (b), the harder one: no pass, and "not decided" before "fail". The word by (a) is not computed by the makings; the comparison shows the `null`.': 'Not a silence: the tests of section 5 take three (or five) runs of an arm (protocol, 12.7), so (b) is the text and (a) is no reading. The comparison shows the `null`.'
+
+FINDING 14. S2x with X cut: 'no pass and no fail' where section 6 has 'trained out: not checked'
+
+Place: FORMAT.md 2.5 and 2.6 (S2x); SILENCES.md 12
+  FORMAT, 2.5: "**The arms of a row** are those of 2.4, less the arms that a cut took whole (X from cut 3)."
+  FORMAT, 2.6, S2x: "**S2x.** `word` is always `no pass and no fail`."
+  SILENCES, 12: "Taken: an arm that a cut took whole is no arm of the row for the guard. Else S3 could not keep its fail."
+The texts:
+  protocol, section 6: "A reading whose arm has no twin says "trained out: not checked" and is given no word."
+  protocol, section 6: "Cut first if time runs out, in this order: the own-family test volumes; 2D-P; arm X (it has no pass or fail); seeds 1 and 2 of Z (S3 is then "not decided"); seeds 1 and 2 of N (S4 likewise)."
+  addendum 1, A.9: "If arm X is cut, S3 cannot pass. Where R less Z counts at +0.05 the word is then 'not decided: X was cut'. A fail stands without X."
+Kind: other than the text
+Which word, and in which direction: S2x: 'no pass and no fail' in the place of 'trained out: not checked'. Neither is a word the project hopes for.
+A made-up example: Cut 3, taken before the twin of X was trained: X has no scored run and no twin. Format: the arms of S2x are R alone, the guard reads R, `word` is 'no pass and no fail', `x_was_cut` is true. Section 6: a reading whose arm has no twin says 'trained out: not checked'. (Where the cut came after the twin, X has a twin and no scored run, and the two agree.)
+Why: A.9 takes S3 out of that sentence ('A fail stands without X'); nothing takes S2x out of it. Nothing rests on it.
+The change proposed: SILENCES.md 12, added: 'For S3 this is addendum 1, A.9. For S2x section 6 would say "trained out: not checked"; the format says `no pass and no fail` with `x_was_cut`, since S2x has no word to lose.'
+
+FINDING 15. Three listed places are decided by the texts
+
+Place: SILENCES.md 6 (a), 17 and 20
+  SILENCES, 6: "Given: beside every comparison that does not count at +m, which holds all three. The tie rule does not choose; no word depends on it."
+  SILENCES, 17: "With one seed of Z, R less Z cannot count: the word is "not decided", not "not decided: X was cut"."
+  SILENCES, 20: "Not silent: U is needed whenever U is among the scores of the pass."
+The texts:
+  protocol, section 5, 'What a "no" is worth': "Beside every "stays at or below", every "within" and every "not decided" the report prints the smallest true difference that the test "counts" would have caught nine times in ten at the spread that was measured."
+  protocol, section 6: "Cut first if time runs out, in this order: the own-family test volumes; 2D-P; arm X (it has no pass or fail); seeds 1 and 2 of Z (S3 is then "not decided"); seeds 1 and 2 of N (S4 likewise)."
+  addendum 2, 6.3: "The word "shortcut" needs the tests on e (e of Z less e of X counts at +0, and e of Z less e of R counts at +0) on the L marks in every case, and on the U marks as well where the pass was earned in U."
+Kind: a silence that is none
+Which word, and in which direction: None.
+A made-up example: 6 (a): S1's R-rule.L.all with sd 0.01: the sentence asks what 'the test "counts"' would have caught, so the margin handed over is 0.05 and not the bound 0.02 (0.058 against 0.033 by the protocol's own table). 17: one d_i of R less Z has no standard deviation and cannot count. 20: the pass holds in L and in U, e fails on the U marks: no 'shortcut'.
+Why: The report lists silences (addendum 2, section 4, point 4); a place that the text decides should not stand among them.
+The change proposed: SILENCES.md: in 6, for '(a) The margin handed to': '(a) Not a silence: the sentence names the test "counts". The margin handed to'; in 17, at the end: 'Not a silence: arithmetic, and section 6.'
+
+HELD AND FOUND AS THE TEXT
+
+- 2.2: d_i, mean, standard deviation with n - 1: as the text (protocol, section 5, 'For two arms and a score ...').
+- 2.2: nothing is averaged before the d_i; against a rule, less the rule's one score: as the text (protocol, section 5, '(against a rule: less the rule's score)').
+- 2.3: counts_at_plus_margin and counts_at_minus_margin: as the text (protocol, section 5, 'Counts at +m').
+- 2.3: stays_at_or_below_bound: as the text (protocol, section 5, 'Stays at or below b').
+- 2.3: caught_nine_in_ten(sd, m, n), with n = 5 on five seeds: as the text (protocol, section 5, 'What a "no" is worth' (its table has three and five seeds)).
+- 2.3: rows and their recall beside every comparison in L and U: as the text (protocol, section 5, guard (3)).
+- 2.4, S1: four differences from the best rule, m 0.05; the fail in the row 'all' with b 0.02 and H less the best rule at 0.05: as the text (protocol, section 5, row S1).
+- 1.3 and 2.4: the best rule is that of the search on eye 6006, the lower number of equal rules, never chosen on a test eye: as the text (protocol, 4.4; addendum 2, 1.4).
+- 2.4, S2: H less R, m 0.05, b 0.05; the ceiling H less the best rule at 0.05: as the text (protocol, section 5, row S2).
+- 2.4 and 2.6, S2x: counts at 0.05 in either, both within 0.02; no pass and no fail; calls none: as the text (protocol, section 5, row S2x; addendum 2, section 4, point 4).
+- 2.4 and 2.6, S3: pass needs R less Z and X less Z in one score; the fail reads R less Z alone in L and in U; X cut: as the text (addendum 1, A.9).
+- 2.4 and 2.6, S3: the tests on e at +0, on the L marks always and on the U marks where the pass was earned in U; e calls no seeds; five d_i where S3 was trained: as the text (addendum 2, 6.3 and section 4, point 4).
+- 2.4, S4: R less N, m 0.02, within 0.02; N read with its set `own` (tube field 7006): as the text (protocol, section 5, row S4; 4.2, 'The rule of section 5 reads N ...').
+- 2.4, S4: N with thresholds of eye 6006 and the score without a threshold beside, read by no rule (the m and b written for them are the format's own and enter no word): as the text (protocol, section 5, row S4, 'Beside it stand ...'; addendum 2, 1.5).
+- 2.4 and 2.6, S4-K wiring: counts at 0.05 in both forms; stays at 0.02 in both forms: as the text (protocol, section 5, row S4-K).
+- 2.4 and 2.6, S4-K depth: counts at +0.02 and at -0.02 against 2D-V in both forms: as the text (addendum 1, A.10, point 1).
+- 2.4 and 2.6, S5: against 2D-V on the three labels and K2; a pass on one of the four, K2 in both forms: as the text (addendum 1, A.10, point 1).
+- 2.4: the differences against 2D-P on the twelve main scans, and R in its own family less 2D-P on the four pictures, read by no rule: as the text (addendum 1, A.10, point 1, 'Beside both ...').
+- 2.5: the arms of a row; 2D-P an arm of none: as the text (addendum 2, section 4, point 4 (it speaks 'for seeds 3 and 4'; for the guard of S4-K see SILENCES 16); addendum 1, A.10).
+- 2.5: read at 4,000 steps where an arm of the row is not trained out, else at 2,000; a row without a late arm keeps 2,000 though R has runs of 4,000: as the text (protocol, 4.2, 'Where an arm of a reading is not trained out ...').
+- 2.3: comparisons_at_2000_steps beside: as the text (protocol, 4.2, 'the report gives both sets of numbers').
+- 2.5: 'not decided: not trained out' by the twin of 8,000 steps of any arm of the row: as the text (protocol, 4.2, 'A twin with 8,000 steps ...').
+- 2.5: 'trained out: not checked': as the text (protocol, section 6, 'A reading whose arm has no twin ...').
+- 2.5 and 2.6: a difference in K2 counts only in both forms: as the text (protocol, section 5, guard (2); 3.6).
+- 2.6, S1: nothing_to_learn_in: as the text (protocol, section 5, row S1, not decided).
+- 2.6, S2: word_of_the_score 'not read: H is no ceiling': as the text (protocol, section 5, row S2, not decided).
+- 2.6, S3: z_loss_not_told: as the text (addendum 1, A.9, 'Not decided: anything else, among it ...').
+- 2.6, S4: depends_on_where_the_threshold_was_set: as the text (protocol, 4.2, 'If a reading of R against N holds ...').
+- 2.7: the word on five seeds is the same tests on five d_i: as the text (protocol, section 5, 'the same tests are applied to the five d_i').
+- 2.7: a word decided on three seeds stands; five seeds that another row called change no word: as the text (addendum 1, A.15, point 3).
+- 2.7: the arms that are called: as the text (addendum 2, section 4, point 4).
+- 2.7: sd above half the margin, as 4*variance > m*m: as the text (addendum 1, A.15, point 3 (which margin: SILENCES 11 (b))).
+- 2.2 and 2.9: one seed of Z or of N after cut 5 or 6 leaves S3 and S4 not decided: as the text (protocol, section 6, 'Cut first ...').
+- 2.9: S2.easier_to_pass_than_in_version_2; the 0.43 beside S2x; S3's sentences; 'X was taught a hard physics': as the text (addendum 1, section C and A.9).
+- 2.9: S4.against_short_random_tubes: as the text (addendum 2, 1.1).
+- 2.9: the 4.5 beside S5 and S4-K; every_pixel_marked beside P: as the text (addendum 1, A.10, points 3 and 4).
+- 2.9: the sentences of S1 (rules set in the held family; pass, fail, not decided): as the text (protocol, section 5, row S1, what follows).
+- 2.9: S2 not decided as fail: as the text (protocol, section 5, row S2, what follows).
+- 2.10: the words of each row: as the text (protocol, sections 5 and 6; addendum 1, A.9).
+- Part 1: the names of runs, sets, scores, rules, cuts, the words 'trained out' and step 11: as the text (the code: run_queue.run_dir, trained_out_words, arms_of, seeds_of, trained_again, write_step_11; evaluate.threshold_sets, run_test; rules.best_rule, run_test; scores.score_volume, mean_of; freeze.gathered (read, not run)).
+- 2.1: how a making is called and how the two objects are held against each other: as the text (the code: print_scores.run_making, differences (read, not run)).
+
+WHAT FORMAT.md, PART 2, DECIDES: THE SENTENCE OF THE TEXTS, OR NONE
+
+- the order in which the guards and the word are decided. The sentence: protocol, section 5, guard (1): no word from arms that were not trained out. Between the two words of the guard: no sentence. The readings: 'trained out: not checked' before 'not decided: not trained out', or the reverse. Example: S1 read at 4,000 steps: R has 'not checked' in at_4000 and H 'not trained out'. The harder: Neither: both are no words. Taken: 'not checked' first. As the text as far as it speaks.
+- which threshold set of arm N a row reads. The sentence: protocol, 4.2: 'The rule of section 5 reads N with the thresholds of tube field 7006.' The readings: one Example: none needed The harder: not a tie Taken: the set `own`. As the text.
+- at which steps a row is read when one of its arms is trained again. The sentence: protocol, 4.2: a reading is given no word from the runs of 2,000 steps where an arm of it is not trained out. A row none of whose arms is late: no sentence asks more of it. The readings: Such a row reads 2,000 steps for every arm; or the runs of 4,000 steps of the arm that has them. Example: H is not trained out; S4 (R, N): R has runs of 4,000 steps, N has none. R (4,000) less N (2,000) would be a difference in how far each has come. The harder: Not a tie: the second is no reading of 4.2. Taken: 2,000 steps. As the text. What follows for seeds 3 and 4 is finding 5.
+- what a 2D reference is read at. The sentence: 2D-V is an arm of S4-K and S5 (addendum 2, section 4, point 4) and follows the row. 2D-P: no sentence on the steps; addendum 1, A.10, has 'the same differences against 2D-P'. The readings: finding 10 Example: finding 10 The harder: No hoped-for word. Taken: 2,000 steps on both sides: other than 'the same differences' (finding 10).
+- what a seed is 'of a comparison' when a run is missing. The sentence: protocol, 12.7: 'The tests of section 5 take three (or five) runs of an arm.' The readings: The tests run on the seeds that are there; or there is no test without three (or five). Example: finding 4 The harder: No test. Taken: The tests run on two seeds: easier than the text (finding 4).
+- that a comparison of a cut arm stands with every test false. The sentence: No sentence beyond addendum 1, A.9 ('If arm X is cut, S3 cannot pass'). The readings: one Example: Cut 3: X-Z.L.all has n 0 and no test; S3 cannot pass. The harder: not a tie Taken: As A.9 has it for X; for 2D-P nothing is read by a rule.
+- what `word` is when seeds 3 and 4 were trained for one row and the same arms stand in a row that did not call. The sentence: addendum 1, A.15, point 3: 'Where an arm has five seeds for another reading, the five-seed numbers are printed beside and change no word.' The readings: one Example: S1 calls; S2 (the same arms) was not decided with a small spread: S2 keeps 'not decided', its five-seed numbers stand beside. The harder: not a tie Taken: As the text. For the two halves of S4-K it is not settled (finding 2).
+- that a word decided on three seeds stands whatever five seeds say. The sentence: addendum 1, A.15, point 3: 'A reading that was decided on three seeds stands.' The readings: one Example: none needed The harder: not a tie Taken: As the text. It also means that a row which is a fail by the other reading of a two-way place should not call (finding 1).
+- what happens when step 11 has ended for some rows only. The sentence: No sentence. The readings: A row that called and has no seeds 3 and 4 yet keeps its word of three seeds; or it has no word until they are trained. Example: S1 and S4 call; step 11 was started for S1 alone. S4 is 'not decided' with `seeds_3_and_4_are_called`. The harder: Neither earns a hoped-for word. Taken: The word of three seeds with the sentence. A row that can never be given its seeds is finding 5.
+- that S2x never calls and that the rate e never calls. The sentence: addendum 2, section 4, point 4: 'The rate e of S3 calls no seeds 3 and 4' and 'S2x has no pass and no fail and calls none.' The readings: one Example: none needed The harder: not a tie Taken: As the text.
+- that the five-seed word reads the same rule with n = 5. The sentence: protocol, section 5: 'the same tests are applied to the five d_i'. The readings: one Example: none needed The harder: not a tie Taken: As the text.
+- what 'the best rule' is and from which eye it is chosen. The sentence: protocol, 4.4: 'The best rule for each number is the one with the highest score on eye 6006. No test eye chooses anything.' Addendum 2, 1.4: 'Of equal rules the one with the lower number is the best rule.' The readings: one Example: none needed The harder: not a tie Taken: rules/rules.json -> best_rule. As the text.
+- exact arithmetic on the decimals of the file. The sentence: No sentence. The readings: three (finding 12) Example: finding 12 The harder: None as a rule. Taken: Exact decimals; the third reading is not listed (finding 12).
+- what is written where a number is missing. The sentence: No sentence. The readings: `null`, or the token NaN. Example: A d_i without a number. The harder: No word depends on it; the harness holds null equal to null only. Taken: `null`. A matter of names.
+
+PART 1.7 OF THE FORMAT AND THE LIST FOR THE COORDINATOR IN records.json
+
+- FORMAT 1.7, 1: the word 'anatomy'. Asked of: the report. The text: addendum 2, section 3: the gate writes the word and both percentages into gate/gate.json, and nothing after the gate changes it. What is taken from where: gate/gate.json: 'matched' or 'not matched' and the percentage x of the five fields that train N. The sentence is due beside S4 and beside the wiring half of S4-K; the format names it for S4 only (finding 9).
+- FORMAT 1.7, 2: in how many volumes a score was no number. Asked of: the report. The text: addendum 2, 1.5: 'the report says in how many volumes that happened'. What is taken from where: scores.json and scores_step_11.json: runs -> run -> set -> per_volume, and rules -> per_volume: the count of NaN by score. For e.L and e.U it says on how many volumes the word 'shortcut' rests.
+- FORMAT 1.7, 3: the number of tubes a field and the share at 30 um. Asked of: the report. The text: addendum 2, 1.1 and 8.6. What is taken from where: what the gate printed for every tube field (its step for the tube fields).
+- FORMAT 1.7, 4: the 0.43 of a plain threshold. Asked of: the report. The text: addendum 1, section C: 'the report gives the 0.43 beside it'. What is taken from where: the fixed text itself (addendum 1, B.4 and C); the sentence name of S2x carries it.
+- FORMAT 1.7, 5: a five-seed number of one arm alone. Asked of: the report. The text: addendum 1, A.15, point 3: 'printed beside'. What is taken from where: scores_step_11.json, the runs of seeds 3 and 4 of that arm. A difference from a rule needs one arm; the format gives it only where the whole row has five seeds.
+- records.json, for_the_coordinator: the best rule. Asked of: the reading; it is as the text. The text: protocol, 4.4; addendum 2, 1.4. What is taken from where: rules/rules.json -> best_rule, as FORMAT 1.3 has it.
+- records.json, for_the_coordinator: NaN is written null. Asked of: neither; a matter of names. The text: no sentence. What is taken from where: nothing.
+- records.json, for_the_coordinator: the word of S4-K is one string. Asked of: the reading. The text: addendum 1, A.10 and A.15, point 3. What is taken from where: one string is fine for the harness; each half needs its own call and its own word on five seeds (finding 2).
+- records.json, for_the_coordinator: step 11 is started for the rows with `called` true. Asked of: the coordinator. The text: addendum 2, section 4, point 6; amendment A21, point 4. What is taken from where: seeds_3_and_4.called of each row. The queue refuses the whole command when one named row has a cut arm, and it trains an arm that was trained again at 4,000 steps only (finding 5).
+- records.json, for_the_coordinator: the made-up runs directories are not stored. Asked of: the coordinator, when the reading is fixed. The text: addendum 2, section 4, point 3: 'The SHA-256 of both makings and of the made-up records'. What is taken from where: the records are written on demand by make_records.py with two functions of the harness, and digests_of_the_cases.json holds one digest a case. Whether naming the writer and the digests is 'the made-up records' is the coordinator's to say; the harder reading names the directories themselves, which the bound of 30 MB does not hold.
+- records.json, for_the_coordinator: exact decimals. Asked of: the reading. The text: no sentence (SILENCES 2). What is taken from where: finding 12.
+- not in 1.7: the two parts of e, e itself and the old share for Z, X and R; U in bands; the prior by sample beside the rules; the time and the seconds of each cut. Asked of: the report. The text: addendum 1, A.9 and A.13; addendum 2, section 5. What is taken from where: scores.json (e.L.tail_part, e.L.empty_part, marks_in_tail_without_class and the same with U; U.10_15, U.15_25, U.25_up; rules -> main -> prior_L.all, prior_U.all) and cut.json.
+
+THE FOUR PLACES WITH TWO READINGS (FORMAT.md 2.8)
+
+- within_ends: 'not decided' with the other word 'fail' given: as the second sentence asks. It cannot call seeds.
+- within_size: as the second sentence asks on three seeds; the 'not decided' can call and end as a pass (finding 1).
+- S2_fail_without_ceiling: as the second sentence asks. A pass cannot follow.
+- S5_fail_K2_first_form: as the second sentence asks on three seeds; the 'not decided' can call and end as a pass (finding 1).
+
+Is there a fifth place?
+
+- fail against not decided: two places together (within_ends with within_size) where neither alone changes the word (finding 7).
+- fail against not decided: a half of S4-K that did not call and stays in both forms on five seeds: 'fail' by the format's reading of the row, 'not decided' half by half. Both words can be seen (word_on_three_seeds, word_on_five_seeds); by the second sentence the word is 'not decided', and the format takes 'fail' (finding 2).
+- pass against not decided, with the easier one taken: the half of S4-K that did not call (finding 2); a score of S2 that is 'not read' and calls (finding 3).
+- pass against fail: the two readings of within_size and of S5_fail_K2_first_form once seeds 3 and 4 are trained (finding 1).
+- pass against not decided at an edge: the scorer (finding 11) and the arithmetic (finding 12). Not given beside; both need a number within 1e-6, or exactly, at an edge.
+- fail against not decided that cannot be given: S3 with X cut, where five seeds of R and Z might make a fail and nothing is trained (SILENCES 11 (e)).
+- not a fifth place: a seed without a number (SILENCES 3); 12.7 leaves one reading (finding 13).
+
+FOR THE COORDINATOR
+
+- Decide before the reading is fixed: findings 1, 2, 3 and 4 each let a pass be earned where a reading of the texts that is at least as good does not. Each needs one sentence in FORMAT.md 2.7 or 2.2 and one made-up case; none of the 52 cases plants any of them (only S4 calls in the cases).
+- Finding 1: a row that is a 'fail' by the other reading of within_size or S5_fail_K2_first_form must not call seeds 3 and 4; else S4 or S5 can end as 'pass' with an empty two_readings.
+- Finding 2: S4-K needs the coordinator's word: the row as one reading, or each half as one. The format calls half by half and words the row from five seeds, which is the easiest combination. SILENCES 11 says every choice gives fewer second tries; (d) does not.
+- Finding 3: in S2 a score that is 'not read: H is no ceiling' should call nothing.
+- Finding 4: the tests take three (or five) runs (protocol, 12.7); the format runs them on two. The queue as built leaves no record with two seeds, so this one is a rule to state, not a danger of this run.
+- Finding 5 is the harness's and the coordinator's: where any arm is not trained out, R is trained again and its seeds 3 and 4 are trained at 4,000 steps only, so no row that is read at 2,000 steps can ever be read on five seeds. The format should say so with a key and a sentence, and step 11 should not be started for such a row.
+- Finding 10: the numbers beside against 2D-P should read R as the row reads it. Findings 7, 8 and 9 add names (pairs of places; S2x; four sentences). Findings 11 to 15 change words of SILENCES.md only.
+- Every change of FORMAT.md changes names or rules that both makings share. The makers are at work from the file as it stands (SHA-256 fabc172d...948edf).
+- The twenty: eleven are silences taken as the tie rule asks or without weight (4, 5, 7, 9, 10, 13, 14, 15, 16, 18, 19; 5 and 10 on three seeds only: finding 1); of the five parts of 11 four are taken the harder way and (d) the easier; in 1 and 2 a word can depend on the choice and a third reading exists; 8 is other than A.10; five are decided by the texts in whole or in part (3, 6 (a), 12 for S3, 17, 20).
+- Nothing here leans on a score: no record of the queue, no file of a test eye and neither making was opened, and every number is planted by hand.
+
+NOT CHECKED
+
+- FORMAT.md, part 1: the names were held against the code by reading run_queue.py, evaluate.py, rules.py, scores.py, freeze.py, places.py and print_scores.py in the parts that write them; the line numbers that FORMAT.md cites were not checked, and scores_second.py and train.py were not read.
+- No made-up record was written or opened; make_records.py, write_cases.py and test_records.py were not read. Of cases.json only its two top keys were looked at; of answers/WORKED.md the first 140 lines were read, and of the answer files the head of five (S4_calls_seeds, five_seeds_beside, S4_five_seeds_pass, S4_within_size, S2_fail_without_ceiling), to see how a call and two readings are written there.
+- Whether a record with two seeds of an arm can arise (finding 4) was read off run_queue.main and plan alone: the queue stops at a job that fails. It was not tried.
+- The proposed words were not tried against a making or a made-up case: both makings and their folders were closed to this read.
+- Of the protocol, sections 2, 3.1 to 3.4, 3.7 and 7 were not read for this; of addendum 1, part B. Appendix G of addendum 1 and section 8 of addendum 2 were read once and not held against the format sentence by sentence.
+- The examples are arithmetic on planted d_i (examples.py, my own few lines after FORMAT.md 2.2); caught_nine_in_ten was not called.
+- Whether more than two places of 2.8 can change a word only together (finding 7) was not searched beyond the one pair.

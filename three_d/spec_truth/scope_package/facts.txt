@@ -1,0 +1,58 @@
+== the six presets: pattern (counts and sizes)
+angiovue_3mm: notice=True field_mm=3.0 a_scans=304 b_scans=304 export_pixels=304 volumes=2 slabs=['superficial', 'deep', 'all'] pitch_um=9.868
+angiovue_6mm_hd: notice=False field_mm=6.0 a_scans=400 b_scans=400 export_pixels=400 volumes=2 slabs=['superficial', 'deep', 'all'] pitch_um=15
+triton_3mm: notice=True field_mm=3.0 a_scans=320 b_scans=320 export_pixels=320 volumes=1 slabs=['superficial', 'deep', 'all'] pitch_um=9.375
+triton_6mm: notice=True field_mm=6.0 a_scans=320 b_scans=320 export_pixels=320 volumes=1 slabs=['superficial', 'deep', 'all'] pitch_um=18.75
+plex_3mm: notice=False field_mm=3.0 a_scans=300 b_scans=300 export_pixels=300 volumes=1 slabs=['superficial', 'deep', 'all', 'retina'] pitch_um=10
+plex_6mm: notice=False field_mm=6.0 a_scans=500 b_scans=500 export_pixels=500 volumes=1 slabs=['superficial', 'deep', 'all', 'retina'] pitch_um=12
+== the presets without a notice: inset of the lumen, slab rules, rule of the looks
+angiovue_6mm_hd: scatter_inset_um=0.0 plus_one border_um=131
+   {'superficial': (('ILM', 0.0), ('IPL_INL', -9.0), False), 'deep': (('IPL_INL', -9.0), ('OPL_ONL', 9.0), False), 'all': (('ILM', 0.0), ('OPL_ONL', 9.0), False)}
+plex_3mm: scatter_inset_um=0.0 plus_one border_um=91
+   {'superficial': (('ILM', 0.0), ('ZEISS_IPL', 0.0), False), 'deep': (('ZEISS_IPL', 0.0), ('ZEISS_OPL', 0.0), True), 'all': (('ILM', 0.0), ('ZEISS_OPL', 0.0), False), 'retina': (('ILM', 0.0), ('RPE', 0.0), False)}
+plex_6mm: scatter_inset_um=0.0 plus_one border_um=107
+   {'superficial': (('ILM', 0.0), ('ZEISS_IPL', 0.0), False), 'deep': (('ZEISS_IPL', 0.0), ('ZEISS_OPL', 0.0), True), 'all': (('ILM', 0.0), ('ZEISS_OPL', 0.0), False), 'retina': (('ILM', 0.0), ('RPE', 0.0), False)}
+== the data dictionary of the instrument's data set
+label entries: 29
+scans.parquet: 51 columns
+eyes.parquet: 14 columns
+kinds of picture file: 5
+known misses: 21
+other files with everything: ['DATA_DICTIONARY.md', 'README.md', 'dataset.json', 'harness/<folder>/meta.json', 'labels.json', 'labels/<id>.npz', 'labels_fine/<id>.npz', 'networks/<prefix>.json', 'networks/<prefix>_layers.npz', 'networks/<prefix>_nodes.parquet', 'networks/<prefix>_segments.parquet', 'run.json', 'scans/<id>.json', 'times/<id>.json']
+format version: 1 of a network: 1
+options of write_dataset: ['out', 'eyes', 'presets', 'fields', 'scans_per_scene', 'amount', 'population', 'seed', 'slabs', 'networks', 'legacy_networks', 'keep_networks', 'flow', 'harness', 'fine_labels', 'png_labels', 'fixation', 'mirror', 'eye_digits', 'params', 'finish']
+== the roles of three branches
+port: 12 roles: ['kept segment of the node table', 'stem', 'arteriole of a bed', 'venule of a bed', 'arteriole between beds', 'venule between beds', 'collecting venule of the deep bed', 'capillary of a bed', 'terminal ring', 'innermost capillary of a deeper bed', 'radial capillary of the nerve fibre layer', 'capillary between beds']
+instrument: 13 roles: ['kept vessel of the node table', 'pathway vessel of the node table', 'feeding arteriole', 'postcapillary venule', 'diving arteriole', 'terminal arteriole of the deep bed', 'venule of the intermediate bed', 'collecting venule of the deep bed', 'converging venule of the deep bed', 'capillary of a bed', 'terminal ring', 'radial capillary of the nerve fibre layer', 'capillary between beds']
+development: 13 roles: ['kept vessel of the node table', 'pathway vessel of the node table', 'feeding arteriole', 'postcapillary venule', 'diving arteriole', 'terminal arteriole of the deep bed', 'venule of the intermediate bed', 'collecting venule of the deep bed', 'converging venule of the deep bed', 'capillary of a bed', 'terminal ring', 'radial capillary of the nerve fibre layer', 'capillary between beds']
+== numpy names of the scratch raster that the instrument's raster may not use
+['add', 'array', 'array_equal', 'bitwise_or', 'column_stack', 'concatenate', 'diff', 'divmod', 'errstate', 'float32', 'iinfo', 'inf', 'int32', 'int64', 'int8', 'meshgrid', 'pi', 'uint16']
+== distributions in this environment
+nibabel NOT INSTALLED
+h5py NOT INSTALLED
+zarr NOT INSTALLED
+SimpleITK NOT INSTALLED
+netCDF4 NOT INSTALLED
+numcodecs NOT INSTALLED
+vtk NOT INSTALLED
+pynrrd NOT INSTALLED
+tifffile 2026.3.3
+imageio 2.38.2
+numpy 2.4.6
+scipy 1.16.3
+pandas 3.1.1
+pyarrow 26.0.1
+pillow 13.0.0
+scikit-image 0.26.0
+vivarium 4.1.6
+pytest 9.2.0
+black 26.10.1
+isort 9.0.2
+== one prototype network: files and keys of its description
+eye6001_3mm_fovea_nodes.parquet: 4352775 bytes
+eye6001_3mm_fovea_segments.parquet: 3247110 bytes
+eye6001_3mm_fovea_layers.npz: 1729480 bytes
+eye6001_3mm_fovea.json: 163541 bytes
+together: 9492906 bytes
+keys: ['anat', 'avascular_zone_innermost_mm', 'avascular_zone_outline_deg_mm', 'avascular_zone_outline_mm', 'built', 'columns', 'crossings', 'field', 'growth', 'peak_memory_mb', 'roles', 'seconds', 'seed', 'traits', 'units', 'unsolved_units', 'what']
+field: {'centre': [0.0, 0.0], 'side': 3.0, 'margin': 0.4} format_version: None

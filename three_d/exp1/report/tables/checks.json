@@ -1,0 +1,81 @@
+{
+ "A_numbers_json_against_the_files": {
+  "entries_held_against_their_file": 13567,
+  "of_them_numbers": 12398,
+  "apart": 0,
+  "names_apart": [],
+  "files": [
+   "followup/hold_after_printing/hold.json",
+   "gate/gate.json",
+   "harness/runs/freeze.json",
+   "harness/runs/makings/making_1.json",
+   "harness/runs/queue_start.json",
+   "harness/runs/rules/rules.json",
+   "harness/runs/rules_against_the_scorers.json",
+   "harness/runs/scorers_on_the_threshold_fields.json",
+   "harness/runs/scores.json",
+   "harness/runs/test_eyes_begun.json",
+   "harness/runs/trained_out.json"
+  ]
+ },
+ "B_differences_of_making_1_against_scores_json": {
+  "counted": {
+   "differences": 92,
+   "d_i": 276,
+   "means": 92,
+   "sds": 92,
+   "rows_means": 72,
+   "recalls": 216
+  },
+  "largest_difference": {
+   "d_i": 0.0,
+   "mean": 0.0,
+   "sd": 0.0,
+   "rows_mean": 0.0,
+   "recall": 0.0
+  },
+  "apart": 0,
+  "names_apart": []
+ },
+ "C_the_guard": {
+  "words_of_the_guard_in_making_1": 36,
+  "of_them_other_than_in_trained_out_json": 0,
+  "entries": 14,
+  "largest_difference_of_a_ratio_from_the_second_loss_over_the_first": 0.0,
+  "ratios_apart_by_more_than_1e-15": 0,
+  "words_that_are_not_the_side_of_the_line_of_their_ratio": 0
+ },
+ "D_the_printed_file": {
+  "lines_of_scores_in_the_printed_file": 78,
+  "lines_that_scores_json_gives_at_four_decimals": 78,
+  "lines_apart": 0,
+  "rows_of_table_3.1": 48,
+  "cells_of_table_3.1_held_against_the_printed_file": 432,
+  "cells_apart": 0,
+  "words_printed": [
+   "  S1: not decided: not trained out",
+   "  S2: not decided: not trained out",
+   "  S2x: not decided: not trained out",
+   "  S3: not decided: not trained out",
+   "  S4: not decided: not trained out",
+   "  S4-K: not decided: not trained out",
+   "  S5: not decided: not trained out"
+  ],
+  "makings_printed_as": [
+   "  S1: agree",
+   "  S2: agree",
+   "  S2x: agree",
+   "  S3: agree",
+   "  S4: agree",
+   "  S4-K: agree",
+   "  S5: agree"
+  ]
+ },
+ "E_the_log_of_the_freeze": {
+  "sha256_of_freeze_json": "b53cbca3f4061dc7b3e60b61f786c2af41a2afa3cb08c2c3d2f0f25e249fbd97",
+  "named_by_the_log_of_the_freeze": [
+   "b53cbca3f4061dc7b3e60b61f786c2af41a2afa3cb08c2c3d2f0f25e249fbd97"
+  ],
+  "the_same": true
+ }
+}

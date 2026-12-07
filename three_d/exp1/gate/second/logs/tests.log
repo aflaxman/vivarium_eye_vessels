@@ -1,0 +1,10 @@
+[09:55:06] 1 harness tests under pytest; load 3.58 3.52 3.19
+[09:55:33] 126 passed in 25.80s exit 0 
+[09:55:34] 2 selftest: self-test passed exit 0 
+[09:55:34] 3 the harness gate's planted cases: the gate's planted cases pass exit 0 
+[09:55:35] 4 dry run: 102 lines; list: 36 lines
+[09:55:35] 5 tests with PyTorch; load 3.96 3.62 3.23
+[09:57:52] 15 passed, 0 failed, 0 skipped exit 0 
+[09:57:52] 6 maker tests under pytest; load 4.52 4.04 3.45
+[10:00:46] 109 passed in 173.07s (0:02:53) exit 0 
+[10:00:46] done

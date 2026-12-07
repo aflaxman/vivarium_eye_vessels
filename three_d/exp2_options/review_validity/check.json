@@ -1,0 +1,335 @@
+{
+ "what": "planning arithmetic of a review; pilot parts of 3D-1, which decided nothing; no findings",
+ "smallest_design": {
+  "small_gain_line_0.02, R less rule, U all": {
+   "at_4000": {
+    "sd_between_seeds": 0.005133,
+    "sd_of_the_draw_of_48_test_volumes": 0.0064,
+    "truth_0.010": 0.07,
+    "truth_0.015": 0.23,
+    "truth_0.018": 0.384,
+    "truth_0.020": 0.499,
+    "truth_0.025": 0.77,
+    "truth_0.030": 0.928
+   },
+   "at_2000": {
+    "sd_between_seeds": 0.018677,
+    "sd_of_the_draw_of_48_test_volumes": 0.0059,
+    "truth_0.010": 0.039,
+    "truth_0.015": 0.088,
+    "truth_0.018": 0.13,
+    "truth_0.020": 0.161,
+    "truth_0.025": 0.262,
+    "truth_0.030": 0.38
+   }
+  },
+  "S2 fail line 0.05, H less R, U all": {
+   "at_4000": {
+    "sd_between_seeds": 0.008009,
+    "sd_of_the_draw_of_48_test_volumes": 0.0158,
+    "truth_0.020": 0.033,
+    "truth_0.030": 0.109,
+    "truth_0.040": 0.271,
+    "truth_0.050": 0.501,
+    "truth_0.060": 0.733
+   },
+   "at_2000": {
+    "sd_between_seeds": 0.022234,
+    "sd_of_the_draw_of_48_test_volumes": 0.0143,
+    "truth_0.020": 0.035,
+    "truth_0.030": 0.107,
+    "truth_0.040": 0.246,
+    "truth_0.050": 0.444,
+    "truth_0.060": 0.653
+   }
+  },
+  "S2 fail line 0.05, H less R, L all": {
+   "at_4000": {
+    "sd_between_seeds": 0.007598,
+    "sd_of_the_draw_of_48_test_volumes": 0.0109,
+    "truth_0.020": 0.005,
+    "truth_0.030": 0.041,
+    "truth_0.040": 0.192,
+    "truth_0.050": 0.5,
+    "truth_0.060": 0.808
+   },
+   "at_2000": {
+    "sd_between_seeds": 0.008306,
+    "sd_of_the_draw_of_48_test_volumes": 0.0098,
+    "truth_0.020": 0.002,
+    "truth_0.030": 0.029,
+    "truth_0.040": 0.17,
+    "truth_0.050": 0.5,
+    "truth_0.060": 0.831
+   }
+  },
+  "S1 pass line 0.05, R less rule, L all": {
+   "at_4000": {
+    "sd_between_seeds": 0.007121,
+    "sd_of_the_draw_of_48_test_volumes": 0.0048,
+    "truth_0.040": 0.042,
+    "truth_0.045": 0.194,
+    "truth_0.050": 0.501,
+    "truth_0.055": 0.806
+   },
+   "at_2000": {
+    "sd_between_seeds": 0.007647,
+    "sd_of_the_draw_of_48_test_volumes": 0.0047,
+    "truth_0.040": 0.042,
+    "truth_0.045": 0.195,
+    "truth_0.050": 0.501,
+    "truth_0.055": 0.805
+   }
+  }
+ },
+ "question_design": {
+  "Q1 R less rule, U all, at_4000, eyes differ by the pilot's 0": {
+   "sd_eye": 0.0,
+   "parts": {
+    "seed_same_on_every_volume": 0.0013,
+    "seed_by_volume": 0.0172,
+    "eye": 0.0,
+    "scan": 0.0441
+   },
+   "truth_0.025": {
+    "half_width_median": 0.009,
+    "word_pass_range_above_0.05": 0.0,
+    "word_fail_range_below_0.05": 1.0,
+    "fail_while_the_range_lies_wholly_above_0": 0.998,
+    "no_word": 0.001
+   },
+   "truth_0.035": {
+    "half_width_median": 0.009,
+    "word_pass_range_above_0.05": 0.0,
+    "word_fail_range_below_0.05": 0.867,
+    "fail_while_the_range_lies_wholly_above_0": 0.867,
+    "no_word": 0.133
+   },
+   "truth_0.045": {
+    "half_width_median": 0.009,
+    "word_pass_range_above_0.05": 0.004,
+    "word_fail_range_below_0.05": 0.232,
+    "fail_while_the_range_lies_wholly_above_0": 0.232,
+    "no_word": 0.763
+   },
+   "truth_0.065": {
+    "half_width_median": 0.009,
+    "word_pass_range_above_0.05": 0.865,
+    "word_fail_range_below_0.05": 0.0,
+    "fail_while_the_range_lies_wholly_above_0": 0.0,
+    "no_word": 0.135
+   }
+  },
+  "Q1 R less rule, U all, at_4000, eyes differ by 0.02": {
+   "sd_eye": 0.02,
+   "parts": {
+    "seed_same_on_every_volume": 0.0013,
+    "seed_by_volume": 0.0172,
+    "eye": 0.0,
+    "scan": 0.0441
+   },
+   "truth_0.025": {
+    "half_width_median": 0.0114,
+    "word_pass_range_above_0.05": 0.0,
+    "word_fail_range_below_0.05": 0.973,
+    "fail_while_the_range_lies_wholly_above_0": 0.95,
+    "no_word": 0.027
+   },
+   "truth_0.035": {
+    "half_width_median": 0.0113,
+    "word_pass_range_above_0.05": 0.001,
+    "word_fail_range_below_0.05": 0.705,
+    "fail_while_the_range_lies_wholly_above_0": 0.705,
+    "no_word": 0.294
+   },
+   "truth_0.045": {
+    "half_width_median": 0.0113,
+    "word_pass_range_above_0.05": 0.006,
+    "word_fail_range_below_0.05": 0.182,
+    "fail_while_the_range_lies_wholly_above_0": 0.182,
+    "no_word": 0.812
+   },
+   "truth_0.065": {
+    "half_width_median": 0.0114,
+    "word_pass_range_above_0.05": 0.707,
+    "word_fail_range_below_0.05": 0.0,
+    "fail_while_the_range_lies_wholly_above_0": 0.0,
+    "no_word": 0.293
+   }
+  },
+  "Q1 R less rule, U all, at_4000, eyes differ by 0.04": {
+   "sd_eye": 0.04,
+   "parts": {
+    "seed_same_on_every_volume": 0.0013,
+    "seed_by_volume": 0.0172,
+    "eye": 0.0,
+    "scan": 0.0441
+   },
+   "truth_0.025": {
+    "half_width_median": 0.0165,
+    "word_pass_range_above_0.05": 0.0,
+    "word_fail_range_below_0.05": 0.796,
+    "fail_while_the_range_lies_wholly_above_0": 0.595,
+    "no_word": 0.204
+   },
+   "truth_0.035": {
+    "half_width_median": 0.0164,
+    "word_pass_range_above_0.05": 0.002,
+    "word_fail_range_below_0.05": 0.432,
+    "fail_while_the_range_lies_wholly_above_0": 0.402,
+    "no_word": 0.566
+   },
+   "truth_0.045": {
+    "half_width_median": 0.0165,
+    "word_pass_range_above_0.05": 0.013,
+    "word_fail_range_below_0.05": 0.13,
+    "fail_while_the_range_lies_wholly_above_0": 0.128,
+    "no_word": 0.857
+   },
+   "truth_0.065": {
+    "half_width_median": 0.0165,
+    "word_pass_range_above_0.05": 0.441,
+    "word_fail_range_below_0.05": 0.001,
+    "fail_while_the_range_lies_wholly_above_0": 0.001,
+    "no_word": 0.559
+   }
+  },
+  "Q1 R less rule, U all, at_2000, eyes differ by the pilot's 0": {
+   "sd_eye": 0.0,
+   "parts": {
+    "seed_same_on_every_volume": 0.0182,
+    "seed_by_volume": 0.0141,
+    "eye": 0.0,
+    "scan": 0.0406
+   },
+   "truth_0.025": {
+    "half_width_median": 0.0144,
+    "word_pass_range_above_0.05": 0.0,
+    "word_fail_range_below_0.05": 0.888,
+    "fail_while_the_range_lies_wholly_above_0": 0.784,
+    "no_word": 0.112
+   },
+   "truth_0.035": {
+    "half_width_median": 0.0143,
+    "word_pass_range_above_0.05": 0.0,
+    "word_fail_range_below_0.05": 0.515,
+    "fail_while_the_range_lies_wholly_above_0": 0.507,
+    "no_word": 0.484
+   },
+   "truth_0.045": {
+    "half_width_median": 0.0143,
+    "word_pass_range_above_0.05": 0.011,
+    "word_fail_range_below_0.05": 0.134,
+    "fail_while_the_range_lies_wholly_above_0": 0.134,
+    "no_word": 0.855
+   },
+   "truth_0.065": {
+    "half_width_median": 0.0144,
+    "word_pass_range_above_0.05": 0.536,
+    "word_fail_range_below_0.05": 0.0,
+    "fail_while_the_range_lies_wholly_above_0": 0.0,
+    "no_word": 0.464
+   }
+  },
+  "Q1 R less rule, U all, at_2000, eyes differ by 0.02": {
+   "sd_eye": 0.02,
+   "parts": {
+    "seed_same_on_every_volume": 0.0182,
+    "seed_by_volume": 0.0141,
+    "eye": 0.0,
+    "scan": 0.0406
+   },
+   "truth_0.025": {
+    "half_width_median": 0.016,
+    "word_pass_range_above_0.05": 0.0,
+    "word_fail_range_below_0.05": 0.827,
+    "fail_while_the_range_lies_wholly_above_0": 0.657,
+    "no_word": 0.173
+   },
+   "truth_0.035": {
+    "half_width_median": 0.0159,
+    "word_pass_range_above_0.05": 0.0,
+    "word_fail_range_below_0.05": 0.447,
+    "fail_while_the_range_lies_wholly_above_0": 0.425,
+    "no_word": 0.552
+   },
+   "truth_0.045": {
+    "half_width_median": 0.016,
+    "word_pass_range_above_0.05": 0.011,
+    "word_fail_range_below_0.05": 0.119,
+    "fail_while_the_range_lies_wholly_above_0": 0.119,
+    "no_word": 0.87
+   },
+   "truth_0.065": {
+    "half_width_median": 0.016,
+    "word_pass_range_above_0.05": 0.461,
+    "word_fail_range_below_0.05": 0.0,
+    "fail_while_the_range_lies_wholly_above_0": 0.0,
+    "no_word": 0.539
+   }
+  },
+  "Q1 R less rule, U all, at_2000, eyes differ by 0.04": {
+   "sd_eye": 0.04,
+   "parts": {
+    "seed_same_on_every_volume": 0.0182,
+    "seed_by_volume": 0.0141,
+    "eye": 0.0,
+    "scan": 0.0406
+   },
+   "truth_0.025": {
+    "half_width_median": 0.0201,
+    "word_pass_range_above_0.05": 0.0,
+    "word_fail_range_below_0.05": 0.659,
+    "fail_while_the_range_lies_wholly_above_0": 0.323,
+    "no_word": 0.341
+   },
+   "truth_0.035": {
+    "half_width_median": 0.02,
+    "word_pass_range_above_0.05": 0.002,
+    "word_fail_range_below_0.05": 0.331,
+    "fail_while_the_range_lies_wholly_above_0": 0.226,
+    "no_word": 0.667
+   },
+   "truth_0.045": {
+    "half_width_median": 0.0201,
+    "word_pass_range_above_0.05": 0.015,
+    "word_fail_range_below_0.05": 0.099,
+    "fail_while_the_range_lies_wholly_above_0": 0.084,
+    "no_word": 0.886
+   },
+   "truth_0.065": {
+    "half_width_median": 0.0201,
+    "word_pass_range_above_0.05": 0.334,
+    "word_fail_range_below_0.05": 0.001,
+    "fail_while_the_range_lies_wholly_above_0": 0.001,
+    "no_word": 0.665
+   }
+  }
+ },
+ "a_move_of_this_size_a_doubling_is_not_told_from_0_by_five_paired_moves": {
+  "se_0.006": {
+   "drift_0.005": 0.901,
+   "drift_0.01": 0.679,
+   "drift_0.015": 0.356,
+   "drift_0.02": 0.115
+  },
+  "se_0.007": {
+   "drift_0.005": 0.92,
+   "drift_0.01": 0.759,
+   "drift_0.015": 0.496,
+   "drift_0.02": 0.234
+  },
+  "se_0.0093": {
+   "drift_0.005": 0.941,
+   "drift_0.01": 0.854,
+   "drift_0.015": 0.698,
+   "drift_0.02": 0.493
+  },
+  "se_0.0108": {
+   "drift_0.005": 0.948,
+   "drift_0.01": 0.885,
+   "drift_0.015": 0.771,
+   "drift_0.02": 0.61
+  }
+ }
+}

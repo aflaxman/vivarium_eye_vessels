@@ -1,0 +1,80 @@
+{
+ "made_up": true,
+ "case": "best_rule_with_a_blank_before",
+ "for": "A26 (24 (a)): 'not a word with anything before or after it': rules/rules.json names rule6 with a blank before it as the best rule of L.capillary, and the scores hold an entry under the key that it makes: S1, which reads that number, cannot be read; S2 does not read it and is given",
+ "word": {
+  "S1": null,
+  "S2": "pass",
+  "S2x": "no pass and no fail",
+  "S3": "pass",
+  "S4": "pass",
+  "S4-K": "wiring: pass; depth: pass",
+  "S5": "pass"
+ },
+ "word_on_three_seeds": {
+  "S1": null,
+  "S2": "pass",
+  "S2x": "no pass and no fail",
+  "S3": "pass",
+  "S4": "pass",
+  "S4-K": "wiring: pass; depth: pass",
+  "S5": "pass"
+ },
+ "word_on_five_seeds": {
+  "S1": null,
+  "S2": null,
+  "S2x": null,
+  "S3": null,
+  "S4": null,
+  "S4-K": null,
+  "S5": null
+ },
+ "two_readings": {
+  "S1": [],
+  "S2": [],
+  "S2x": [],
+  "S3": [],
+  "S4": [],
+  "S4-K": [],
+  "S5": []
+ },
+ "seeds_3_and_4_called_for": {
+  "S1": [],
+  "S2": [],
+  "S2x": [],
+  "S3": [],
+  "S4": [],
+  "S4-K": [],
+  "S5": []
+ },
+ "extra": {
+  "S2x.counts_in": [
+   "L"
+  ],
+  "S2x.within_in": [],
+  "S3.pass_earned_in": [
+   "L"
+  ],
+  "S3.shortcut": true,
+  "S4.word_with_thresholds_from_eye_6006": "pass",
+  "S4.depends_on_where_the_threshold_was_set": false,
+  "S4.tubes_teach_more": false,
+  "S5.passes_on": [
+   "P.large",
+   "K2"
+  ],
+  "S4-K.sign_against_2D-P_differs": [],
+  "S5.sign_against_2D-P_differs": []
+ },
+ "not_read_because": {
+  "S1": "a record has a form that the harness does not write",
+  "S2": null,
+  "S2x": null,
+  "S3": null,
+  "S4": null,
+  "S4-K": null,
+  "S5": null
+ },
+ "arithmetic": [],
+ "why": "rules/rules.json names, as the best rule of L.capillary, the word rule6 with a blank before it, and scores.json holds an entry under the key that this word makes with the numbers that rule6_L.capillary has in the base (L.capillary 0.4). A26, point 24 (a): one of seven words, 'spelled exactly so ... not a word with anything before or after it'. The record names no best rule of L.capillary: S1 cannot be read; S2 does not read that number and has the word of the base (A26, point 21 (a)). A reading that took the end of the word for the name, or took the blanks away first, would hold the d_i of the base in S1 and give 'pass'."
+}

@@ -1,0 +1,52 @@
+{
+ "what": "the numbers by which the search of the seven rules chose, held against both scorers on the threshold eye before any test eye is read (amendment A21, point 1; addendum 2, section 2): the search against the first scorer in the mean over the scans, the search made again against the first scorer and the first scorer against the second scan by scan, each to 1e-6; no value of a score",
+ "written": "2026-12-05T11:07:08Z",
+ "agree": false,
+ "verdict": "differ",
+ "field": 6006,
+ "family": "held",
+ "scans": [
+  0
+ ],
+ "rules": [
+  "rule3",
+  "rule7"
+ ],
+ "search_sha256": "3d378799e113b0f45f04cda8215c80288266d1dc670d955568f82b4c68391bad",
+ "numbers_compared": 24,
+ "largest_difference": 1.999999999946489e-06,
+ "held": {
+  "the search against the first scorer": {
+   "numbers_compared": 8,
+   "largest_difference": 1.999999999946489e-06
+  },
+  "the search made again against the first scorer": {
+   "numbers_compared": 8,
+   "largest_difference": 0.0
+  },
+  "the first scorer against the second": {
+   "numbers_compared": 8,
+   "largest_difference": 0.0
+  }
+ },
+ "numbers_apart": [
+  {
+   "held": "the search against the first scorer",
+   "rule": "rule7",
+   "scan": "the mean over the scans 0",
+   "number": "L.capillary",
+   "difference": 1.999999999946489e-06
+  }
+ ],
+ "numbers_that_are_no_number_by_both": 0,
+ "choices_that_the_second_scorer_alone_scored": [],
+ "second_scorer_made_what_the_scan_could_show_itself": true,
+ "masks_of_the_second_scorer_agree_with_the_truth_file": {
+  "under": true,
+  "k": true,
+  "label_lumen": true,
+  "label_large": true,
+  "label_capillary": true,
+  "shown": true
+ }
+}

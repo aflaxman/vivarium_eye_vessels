@@ -1,0 +1,30 @@
+[10:02:17] R a; load 2.42 3.28 3.30
+R steps 30 generator [0, 0, 30] weights bff78e83863450cf10e53712281e436224682fcc0afc5ae60f21beb8a3cec9f2 fixed windows lumen loss 1.166971031576395 median s a step 0.3653 threads 2 load [2.8076171875, 3.3134765625, 3.30517578125] parameters 88869
+exit 0
+[10:02:36] R b; load 2.81 3.31 3.31
+R steps 30 generator [0, 0, 30] weights bff78e83863450cf10e53712281e436224682fcc0afc5ae60f21beb8a3cec9f2 fixed windows lumen loss 1.166971031576395 median s a step 0.3109 threads 2 load [2.9921875, 3.33056640625, 3.31103515625] parameters 88869
+exit 0
+[10:02:53] R0 a; load 2.99 3.33 3.31
+R0 steps 30 generator [7, 0, 30] weights 9cba68b71335bc30bb56cc7c930d12cca7dbdc5b994d7dc895fcee3a793151a2 fixed windows lumen loss 1.1601932495832443 median s a step 0.3 threads 2 load [3.06787109375, 3.330078125, 3.31103515625] parameters 88869
+[10:03:27] R0 b; load 2.76 3.24 3.28
+R0 steps 30 generator [7, 0, 30] weights 9cba68b71335bc30bb56cc7c930d12cca7dbdc5b994d7dc895fcee3a793151a2 fixed windows lumen loss 1.1601932495832443 median s a step 0.3914 threads 2 load [3.2822265625, 3.322265625, 3.30615234375] parameters 88869
+exit 0
+[10:03:54] 2D-V a; load 3.26 3.32 3.30
+2D-V steps 30 generator [5, 0, 30] weights 87d914bcc7c5fd2ffc9f3ac4f3b07d7fad3e888ee55f57bc1c301362884fb7d1 fixed windows lumen loss 0.8332189805805683 median s a step 0.0875 threads 2 load [3.31884765625, 3.32861328125, 3.30810546875] parameters 118356
+exit 0
+[10:04:01] 2D-V b; load 3.32 3.33 3.31
+2D-V steps 30 generator [5, 0, 30] weights 87d914bcc7c5fd2ffc9f3ac4f3b07d7fad3e888ee55f57bc1c301362884fb7d1 fixed windows lumen loss 0.8332189805805683 median s a step 0.1104 threads 2 load [3.37353515625, 3.33984375, 3.31201171875] parameters 118356
+exit 0
+[10:04:09] trace: a training of arm N on tube field 7001 (2 steps)
+N_s0_2: 2 steps, 0.5144 s a step, loss 2.68931 -> 2.68931, 15.9 s
+exit 0
+[10:04:27] trace: a training of arm R on eye 6001 (2 steps)
+R_s0_2: 2 steps, 2.1831 s a step, loss 2.57095 -> 2.57095, 10.9 s
+exit 0
+[10:04:42] trace: thresholds of the 30-step run of arm R on eye 6006, scan 0
+R_thresholds: thresholds set
+exit 0
+[10:04:51] trace: the search of rule 1 on eye 6006, held scan 0
+the numbers of the rules are in /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/gate/second/trial_runs/rules/rules.json
+exit 0
+[10:04:53] done

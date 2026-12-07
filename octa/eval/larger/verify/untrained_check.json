@@ -1,0 +1,320 @@
+{
+ "untrained": [
+  {
+   "net": "unet",
+   "start": "scratch_b",
+   "draw": 0,
+   "seed": 7000,
+   "is_the_network_of_its_seed": true,
+   "convolutions": 11,
+   "convolutions_that_differ_from_the_native_initialisation": 11,
+   "parameters": 118305,
+   "largest_weight_difference_to_native": 0.6383352279663086
+  },
+  {
+   "net": "unet",
+   "start": "scratch_b",
+   "draw": 1,
+   "seed": 7001,
+   "is_the_network_of_its_seed": true,
+   "convolutions": 11,
+   "convolutions_that_differ_from_the_native_initialisation": 11,
+   "parameters": 118305,
+   "largest_weight_difference_to_native": 0.559473991394043
+  },
+  {
+   "net": "unet",
+   "start": "scratch_b",
+   "draw": 2,
+   "seed": 7002,
+   "is_the_network_of_its_seed": true,
+   "convolutions": 11,
+   "convolutions_that_differ_from_the_native_initialisation": 11,
+   "parameters": 118305,
+   "largest_weight_difference_to_native": 0.6210827231407166
+  },
+  {
+   "net": "unet",
+   "start": "scratch_b",
+   "draw": 3,
+   "seed": 7003,
+   "is_the_network_of_its_seed": true,
+   "convolutions": 11,
+   "convolutions_that_differ_from_the_native_initialisation": 11,
+   "parameters": 118305,
+   "largest_weight_difference_to_native": 0.5980302095413208
+  },
+  {
+   "net": "unet",
+   "start": "scratch_b",
+   "draw": 4,
+   "seed": 7004,
+   "is_the_network_of_its_seed": true,
+   "convolutions": 11,
+   "convolutions_that_differ_from_the_native_initialisation": 11,
+   "parameters": 118305,
+   "largest_weight_difference_to_native": 0.6478307247161865
+  },
+  {
+   "net": "unet",
+   "start": "scratch_b",
+   "draw": 5,
+   "seed": 7005,
+   "is_the_network_of_its_seed": true,
+   "convolutions": 11,
+   "convolutions_that_differ_from_the_native_initialisation": 11,
+   "parameters": 118305,
+   "largest_weight_difference_to_native": 0.6251193284988403
+  },
+  {
+   "net": "unet",
+   "start": "scratch_as_file",
+   "draw": 0,
+   "seed": 100,
+   "is_the_network_of_its_seed": true,
+   "convolutions": 11,
+   "convolutions_that_differ_from_the_native_initialisation": 0,
+   "parameters": 118305,
+   "largest_weight_difference_to_native": 0.0
+  },
+  {
+   "net": "unet_w32",
+   "start": "scratch_b",
+   "draw": 0,
+   "seed": 7000,
+   "is_the_network_of_its_seed": true,
+   "convolutions": 11,
+   "convolutions_that_differ_from_the_native_initialisation": 11,
+   "parameters": 471617,
+   "largest_weight_difference_to_native": 0.6383352279663086
+  },
+  {
+   "net": "unet_w32",
+   "start": "scratch_b",
+   "draw": 1,
+   "seed": 7001,
+   "is_the_network_of_its_seed": true,
+   "convolutions": 11,
+   "convolutions_that_differ_from_the_native_initialisation": 11,
+   "parameters": 471617,
+   "largest_weight_difference_to_native": 0.6371816992759705
+  },
+  {
+   "net": "unet_w32",
+   "start": "scratch_b",
+   "draw": 2,
+   "seed": 7002,
+   "is_the_network_of_its_seed": true,
+   "convolutions": 11,
+   "convolutions_that_differ_from_the_native_initialisation": 11,
+   "parameters": 471617,
+   "largest_weight_difference_to_native": 0.6210827231407166
+  },
+  {
+   "net": "unet_w32",
+   "start": "scratch_b",
+   "draw": 3,
+   "seed": 7003,
+   "is_the_network_of_its_seed": true,
+   "convolutions": 11,
+   "convolutions_that_differ_from_the_native_initialisation": 11,
+   "parameters": 471617,
+   "largest_weight_difference_to_native": 0.5980302095413208
+  },
+  {
+   "net": "unet_w32",
+   "start": "scratch_b",
+   "draw": 4,
+   "seed": 7004,
+   "is_the_network_of_its_seed": true,
+   "convolutions": 11,
+   "convolutions_that_differ_from_the_native_initialisation": 11,
+   "parameters": 471617,
+   "largest_weight_difference_to_native": 0.6478307247161865
+  },
+  {
+   "net": "unet_w32",
+   "start": "scratch_b",
+   "draw": 5,
+   "seed": 7005,
+   "is_the_network_of_its_seed": true,
+   "convolutions": 11,
+   "convolutions_that_differ_from_the_native_initialisation": 11,
+   "parameters": 471617,
+   "largest_weight_difference_to_native": 0.6251193284988403
+  }
+ ],
+ "starts": [
+  {
+   "net": "unet",
+   "start": "U_s0",
+   "origin": "saved",
+   "shapes_are_the_networks": true,
+   "parameters": 118305,
+   "parameters_of_the_plan": 118305,
+   "all_finite": true,
+   "sha256": "930f7e7ff830"
+  },
+  {
+   "net": "unet",
+   "start": "U_s1",
+   "origin": "saved",
+   "shapes_are_the_networks": true,
+   "parameters": 118305,
+   "parameters_of_the_plan": 118305,
+   "all_finite": true,
+   "sha256": "7e0a5730f328"
+  },
+  {
+   "net": "unet",
+   "start": "N_s0",
+   "origin": "saved",
+   "shapes_are_the_networks": true,
+   "parameters": 118305,
+   "parameters_of_the_plan": 118305,
+   "all_finite": true,
+   "sha256": "cf0624206231"
+  },
+  {
+   "net": "unet",
+   "start": "N_s1",
+   "origin": "saved",
+   "shapes_are_the_networks": true,
+   "parameters": 118305,
+   "parameters_of_the_plan": 118305,
+   "all_finite": true,
+   "sha256": "918e8beb730e"
+  },
+  {
+   "net": "unet",
+   "start": "C1_s0",
+   "origin": "saved",
+   "shapes_are_the_networks": true,
+   "parameters": 118305,
+   "parameters_of_the_plan": 118305,
+   "all_finite": true,
+   "sha256": "c9d013eb79b6"
+  },
+  {
+   "net": "unet",
+   "start": "C1_s1",
+   "origin": "saved",
+   "shapes_are_the_networks": true,
+   "parameters": 118305,
+   "parameters_of_the_plan": 118305,
+   "all_finite": true,
+   "sha256": "7a794b8c4a77"
+  },
+  {
+   "net": "unet",
+   "start": "C2_s0",
+   "origin": "made",
+   "shapes_are_the_networks": true,
+   "parameters": 118305,
+   "parameters_of_the_plan": 118305,
+   "all_finite": true,
+   "sha256": "e38f5a2fdaf9"
+  },
+  {
+   "net": "unet",
+   "start": "C2_s1",
+   "origin": "made",
+   "shapes_are_the_networks": true,
+   "parameters": 118305,
+   "parameters_of_the_plan": 118305,
+   "all_finite": true,
+   "sha256": "d0237586e5cd"
+  },
+  {
+   "net": "unet_w32",
+   "start": "U_s0",
+   "origin": "made",
+   "shapes_are_the_networks": true,
+   "parameters": 471617,
+   "parameters_of_the_plan": 471617,
+   "all_finite": true,
+   "sha256": "c792de0b4778"
+  },
+  {
+   "net": "unet_w32",
+   "start": "U_s1",
+   "origin": "made",
+   "shapes_are_the_networks": true,
+   "parameters": 471617,
+   "parameters_of_the_plan": 471617,
+   "all_finite": true,
+   "sha256": "5463106325f9"
+  },
+  {
+   "net": "unet_w32",
+   "start": "N_s0",
+   "origin": "made",
+   "shapes_are_the_networks": true,
+   "parameters": 471617,
+   "parameters_of_the_plan": 471617,
+   "all_finite": true,
+   "sha256": "4236d3b11f4a"
+  },
+  {
+   "net": "unet_w32",
+   "start": "N_s1",
+   "origin": "made",
+   "shapes_are_the_networks": true,
+   "parameters": 471617,
+   "parameters_of_the_plan": 471617,
+   "all_finite": true,
+   "sha256": "2f821fb96c4d"
+  },
+  {
+   "net": "unet_w32",
+   "start": "C1_s0",
+   "origin": "made",
+   "shapes_are_the_networks": true,
+   "parameters": 471617,
+   "parameters_of_the_plan": 471617,
+   "all_finite": true,
+   "sha256": "8244c22e7b02"
+  },
+  {
+   "net": "unet_w32",
+   "start": "C1_s1",
+   "origin": "made",
+   "shapes_are_the_networks": true,
+   "parameters": 471617,
+   "parameters_of_the_plan": 471617,
+   "all_finite": true,
+   "sha256": "fe3974b6792a"
+  },
+  {
+   "net": "unet_w32",
+   "start": "C2_s0",
+   "origin": "made",
+   "shapes_are_the_networks": true,
+   "parameters": 471617,
+   "parameters_of_the_plan": 471617,
+   "all_finite": true,
+   "sha256": "8713460eab0f"
+  },
+  {
+   "net": "unet_w32",
+   "start": "C2_s1",
+   "origin": "made",
+   "shapes_are_the_networks": true,
+   "parameters": 471617,
+   "parameters_of_the_plan": 471617,
+   "all_finite": true,
+   "sha256": "ae25bed7b00a"
+  }
+ ],
+ "torch": "2.15.0+cpu",
+ "pairs_of_starts_of_one_size": 56,
+ "pairs_with_a_convolution_in_common": [],
+ "summary": {
+  "untrained_files": 13,
+  "each_is_the_network_of_its_seed": true,
+  "scratch_b_differs_from_native_in_every_convolution": true,
+  "scratch_as_file_is_the_native_initialisation": true,
+  "starts": 16,
+  "every_start_is_a_network_of_its_size_with_the_plans_parameters": true
+ }
+}

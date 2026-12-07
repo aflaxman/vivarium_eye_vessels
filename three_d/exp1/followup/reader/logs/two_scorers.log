@@ -1,0 +1,40 @@
+Sat Dec  5 07:07:28 UTC 2026
+eye 6006 as_built q0, marks from the bytes: 32 numbers by both scorers, largest difference 0
+eye 6006 as_built q0, every voxel marked: 32 numbers by both scorers, largest difference 0
+eye 6006 as_built q0, no voxel marked: 32 numbers by both scorers, largest difference 0
+eye 6005 fixed q0, marks from the bytes: 32 numbers by both scorers, largest difference 0
+eye 6005 fixed q0, every voxel marked: 32 numbers by both scorers, largest difference 0
+eye 6005 fixed q0, no voxel marked: 32 numbers by both scorers, largest difference 0
+eye 6006 fixed q0, marks from the bytes: 32 numbers by both scorers, largest difference 0
+eye 6006 fixed q0, every voxel marked: 32 numbers by both scorers, largest difference 0
+eye 6006 fixed q0, no voxel marked: 32 numbers by both scorers, largest difference 0
+eye 6004 held q0, marks from the bytes: 32 numbers by both scorers, largest difference 0
+eye 6004 held q0, every voxel marked: 32 numbers by both scorers, largest difference 0
+eye 6004 held q0, no voxel marked: 32 numbers by both scorers, largest difference 0
+eye 6006 held q0, marks from the bytes: 32 numbers by both scorers, largest difference 0
+eye 6006 held q0, every voxel marked: 32 numbers by both scorers, largest difference 0
+eye 6006 held q0, no voxel marked: 32 numbers by both scorers, largest difference 0
+eye 6001 random q0, marks from the bytes: 32 numbers by both scorers, largest difference 0
+eye 6001 random q0, every voxel marked: 32 numbers by both scorers, largest difference 0
+eye 6001 random q0, no voxel marked: 32 numbers by both scorers, largest difference 0
+eye 6001 random q1, marks from the bytes: 32 numbers by both scorers, largest difference 0
+eye 6001 random q1, every voxel marked: 32 numbers by both scorers, largest difference 0
+eye 6001 random q1, no voxel marked: 32 numbers by both scorers, largest difference 0
+eye 6002 random q0, marks from the bytes: 32 numbers by both scorers, largest difference 0
+eye 6002 random q0, every voxel marked: 32 numbers by both scorers, largest difference 0
+eye 6002 random q0, no voxel marked: 32 numbers by both scorers, largest difference 0
+eye 6006 random q0, marks from the bytes: 32 numbers by both scorers, largest difference 0
+eye 6006 random q0, every voxel marked: 32 numbers by both scorers, largest difference 0
+eye 6006 random q0, no voxel marked: 32 numbers by both scorers, largest difference 0
+eye 6001 random_notail q1, marks from the bytes: 32 numbers by both scorers, largest difference 0
+eye 6001 random_notail q1, every voxel marked: 32 numbers by both scorers, largest difference 0
+eye 6001 random_notail q1, no voxel marked: 32 numbers by both scorers, largest difference 0
+eye 6003 random_notail q3, marks from the bytes: 32 numbers by both scorers, largest difference 0
+eye 6003 random_notail q3, every voxel marked: 32 numbers by both scorers, largest difference 0
+eye 6003 random_notail q3, no voxel marked: 32 numbers by both scorers, largest difference 0
+eye 6006 random_notail q1, marks from the bytes: 32 numbers by both scorers, largest difference 0
+eye 6006 random_notail q1, every voxel marked: 32 numbers by both scorers, largest difference 0
+eye 6006 random_notail q1, no voxel marked: 32 numbers by both scorers, largest difference 0
+1152 numbers, largest difference 0, agree: True
+exit 0
+Sat Dec  5 07:07:58 UTC 2026

@@ -1,0 +1,139 @@
+--- /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/harness/DEPARTURES.md	2026-12-05 11:24:27.962005897 +0000
++++ /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tree/harness/DEPARTURES.md	2026-12-05 14:19:39.895837486 +0000
+@@ -1195,3 +1195,136 @@
+ choose, so that a better choice was missed, is not seen by it; `test_rules.py` and the
+ second gate's 77 drawn choices on one scan speak to that. `queue_plan.json` and
+ `time_step.py` do not know the new job; the start of the queue writes its own plan.
++
++**Step 11 at the steps of the row (written at 14:15 UTC on 5 December 2026, in a copy
++of this folder).** The coordinator's note of 13:42 UTC
++(`../followup/step11/NOTE_FROM_THE_COORDINATOR_1342.md`) names a fault of step 11 as point
++66 has it and asks for the mend in a copy, because the queue of stage S has been running
++from the folder itself since 13:05 UTC. The copy is `../followup/step11/tree/harness/`: the
++49 files of code and text of this folder, beside links to the protocol, the volume maker,
++the truth code and the instrument. It holds no runs, no cache and no log. The three fixed
++texts stand as they are. Before anything was changed, the SHA-256 of the 49 files was
++written down (`../followup/step11/digests_before.txt`, 13:48 UTC). Three of them differ
++since: `run_queue.py`, `README.md` and this file. One file is new:
++`test_step_11_at_the_steps_of_the_row.py`. `rules.py`, `scores.py`, `scores_second.py`,
++`evaluate.py`, `train.py`, `nets.py`, `data.py`, `places.py`, `freeze.py` and
++`progress.py` have the SHA-256 that they had (`../followup/step11/digests_after.txt`;
++`../followup/step11/the_mend.diff` is the whole change). No queue was started, nothing was
++trained, no run was scored, no volume, truth file or network of an eye and no record of
++the running queue was opened, and no score of any method on any eye was made, printed or
++read: every runs folder that the new code was tried on is made up, with planted numbers.
++The tests of before score planted answers on planted fields, as they did, and two of them
++read the volume maker's rows of checks of eye 6006 (`../volumes/numbers_addendum_1/`).
++
++80. *The steps of seeds 3 and 4: those of the row.* Point 66 is no longer as its first
++    sentence says. A run of step 11 has the steps at which the row that called it is read:
++    4,000 where an arm of that row itself (`places.READINGS`) has "not trained out" at
++    2,000 steps in `runs/trained_out.json`, else 2,000 (`run_queue.steps_of_the_row`).
++    Step 11 trains and scores seeds 3 and 4 of every arm of every row named at the steps
++    of that row. Where two rows named read one arm at different steps, the arm gets its
++    seeds 3 and 4 at both. Every run is planned once
++    (`run_queue.runs_at_the_steps_of_the_rows`; the plan and the names written into
++    `runs/step_11.json` take their runs from this one function).
++    *Why.* A row is read at the steps that follow from its own arms (protocol, 4.2; queue,
++    step 7b), and it is read on five seeds where every arm of it has seeds 3 and 4 at
++    those steps (section 5; addendum 1, A.15, point 3; addendum 2, section 4, point 4). As
++    point 66 had it, a run had 4,000 steps where its arm was trained again for any
++    reading. But an arm that is trained again for one row keeps its runs of 2,000 steps,
++    and a row whose own arms were all trained out reads those. Example: H is not trained
++    out and every other arm is. R and H are trained again; S1 and S2 are read at 4,000
++    steps, every other row at 2,000. S4 calls seeds 3 and 4. As point 66 had it, step 11
++    trained `R_s3_4000`, `R_s4_4000`, `N_s3` and `N_s4`; the row needs `R_s3` and `R_s4`,
++    so it never had five seeds, and the four trainings were for nothing. Now step 11
++    trains `R_s3`, `R_s4`, `N_s3` and `N_s4`. Where no arm, every arm or R is not trained
++    out, the plan of step 11 is what it was.
++    *What follows a run of step 11* follows that run's own steps, by the code that was
++    there: the name of its folder (`run_queue.run_dir`), its thresholds, the two scorers
++    on the threshold fields of step 11, its job on the test eyes with what
++    `run_queue.step_9_refusal` asks of it, the second scorer of step 11, and the second
++    freeze, which takes the runs by the names in `runs/step_11.json` (`freeze.py` is not
++    changed). A training and a scoring of step 11 are the jobs that steps 2 to 10 use,
++    called with the steps of the row. `progress.py` counts the jobs of steps 1 to 10, as
++    before; the runs of step 11 are kept out of them by the same names.
++    *What step 11 refuses* stays: S2x, an arm that was cut, an arm whose seeds 1 and 2
++    were cut, and a start before `QUEUE_ENDED`.
++    *A second call for further rows* does what it did. It adds the rows and the names of
++    their runs to `runs/step_11.json` and plans the rows named in the call. The two jobs
++    that hold the scorers against each other on the threshold fields of step 11, the
++    second scorer of step 11 and the second freeze count as done once their files stand.
++    So a run that an earlier call did not have is trained and given its thresholds, and
++    the queue then stops before its job on the test eyes (exit code 5): its answers on
++    its threshold field were not among those compared. A call that names only rows that
++    `runs/step_11.json` holds already writes no names. This was so before the mend and is
++    not changed here. It means: the rows that call seeds 3 and 4 are named in one call;
++    and a row that was started with the code of before is not given its runs of 2,000
++    steps by naming it again with this code.
++    *Steps 1 to 10* are the code they were. `run_queue.py --list` and `--dry-run` without
++    `--step-11` print the same bytes from the copy as from the 49 files as they stood
++    (`../followup/step11/tree_as_it_stands/harness/`): for every cut 0 to 6 under six
++    made-up files of the word "trained out", and for eight other made-up runs folders
++    (no word yet; R0 late; an arm not checked; a queue under way; a queue that has ended
++    with step 11 under way; cuts by a budget). The dry run prints the time of the clock
++    in its first line: it was held against the files of before with the clock of the
++    process held at one time, and by its plain command, where the two prints differ in
++    that time alone.
++    *Since when.* In the copy since 13:50 UTC on 5 December 2026, when
++    `run_queue.py` was last changed there. In this folder's place step 11 is as point 66
++    has it until the coordinator puts the mended files there (the last paragraph of this
++    part); `run_queue.py` says by its SHA-256 which of the two it is.
++
++**Run in the copy** (5 December 2026; nice 15, two threads, one process at a time, load 4
++to 8 beside the queue and other runs; every runs folder made up):
++
++- The new tests, 14:07 UTC: 22 passed in 241 s
++  (`../followup/step11/logs/tests_step_11.log`). They hold, on made-up runs folders: the
++  example of the note (H late: S4 gets `R_s3`, `R_s4`, `N_s3` and `N_s4` at 2,000 steps,
++  and S1 gets R and H at 4,000); a row at 4,000 steps beside a row at 2,000; two rows that
++  read R at different steps (R gets both, each once); every arm late, R late and no arm
++  late (the plan is what it was); every choice of rows under thirteen sets of late arms
++  (819 plans: the runs are those that the format of the reading reads,
++  `../reading/records/FORMAT.md`, 1.6, 2.5 and 2.7); every row under every cut; what
++  follows a run; the three refusals and the start before `QUEUE_ENDED`; the second freeze
++  in five cases (a row has five seeds at the steps it is read at); a second call; what
++  `progress.py` counts; that 46 of the 49 files have the SHA-256 that they had; and three
++  tests that run both copies: steps 1 to 10 on 50 made-up runs folders (200 processes),
++  the dry run by its plain command under every cut, and the list of step 11 in 14 cases,
++  which differs in the three faulty ones and in no other.
++- The new tests on the code of before (the 49 files as they stood and the new test file,
++  in a folder of their own), 14:07 UTC: 10 fail, each at a row one of whose arms was
++  trained again for another row, or at the function that the code of before does not
++  have. 8 pass: the three refusals, the start before `QUEUE_ENDED`, the plans that are as
++  they were, the two cases of the second freeze in which no step differs, and what
++  `progress.py` counts. 4 are skipped there: they need the files of before beside the
++  copy (`../followup/step11/logs/new_tests_on_the_code_of_before.log`).
++- The tests of before under pytest, 14:13 UTC, with `EXP3D_CACHE` set to a made-up
++  cache of one file that stands as its own list has it: 137 passed and 6 skipped in
++  29 s (`../followup/step11/logs/tests_harness.log`); 3 of the 146 were not run. The
++  6 skip by themselves, because they read volumes, a truth file or a tube field of
++  `cache_few/` or a prototype network, and the copy holds none. Not run:
++  `test_every_read_of_a_test_eye_is_listed` and
++  `test_the_gate_names_the_reads_of_a_test_eye_that_its_record_cannot_hold` (the gate's
++  step reads lines of a log of the volume maker that name the test eyes, and the second
++  the record of processes, to which the copy has no link), and
++  `test_the_numbers_of_all_222_scans_open_no_file_of_an_eye` (it asks that `cache_few/`
++  stands in this folder).
++- The tests with PyTorch, 14:05 UTC: 6 of the 15 were run, and pass (9 s;
++  `../followup/step11/logs/torch_tests.log`). Not run: the two that load the file of the
++  2D network (`octa/eval/code/models.py`) and the seven that read volumes of
++  `cache_few/`. `train.py`, `nets.py` and `data.py` are not changed. The process left its
++  line in `../followup/step11/tree/torch_processes.log`, the copy's own, and none in the
++  experiment's record of processes.
++- Both copies under the Python that holds PyTorch, which the start of the queue uses,
++  14:14 UTC: `--list` and `--dry-run` for H late under every cut 0 to 6, 28 prints
++  compared, none differs
++  (`../followup/step11/logs/both_copies_under_the_python_with_pytorch.log`). The tests
++  above ran both copies under the instrument's Python.
++- black with 94 columns leaves `run_queue.py` and the new test file as they are.
++
++Not built, and not tried: step 11 itself, a training or a scoring at the steps of a row
++(they are the jobs of steps 2 to 10 with other steps: shown by the plan and by reading,
++not by running them); a second call driven through the queue's own loop (what it does is
++shown by its functions on made-up records and by the lines that did not change); the
++mended files in this folder's place. The
++coordinator fixes their SHA-256 in an amendment before any score of a test eye has been
++read by anybody, and puts them in this folder's place only if a row needs them, and only
++when no process of the harness runs.

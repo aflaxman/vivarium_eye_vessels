@@ -1,0 +1,163 @@
+{
+ "prefix": "eye6001_6mm_fovea",
+ "preset": "angiovue_6mm_hd",
+ "read_as": "legacy network (scene.legacy_network)",
+ "grid": {
+  "a_scans": 400,
+  "fine_um": 3.75,
+  "cells": 52,
+  "k_top": -2
+ },
+ "pieces_in_field": 372563,
+ "by_bed": {
+  "all": {
+   "pieces": 372563,
+   "length_in_space_mm": 3955.31,
+   "length_in_plane_mm": 3700.5,
+   "lumen_volume_tubes_mm3": 0.31936,
+   "level_tube_over_tube_volume": 0.9364,
+   "length_share_steeper_than_30deg": 0.129,
+   "length_share_steeper_than_60deg": 0.0403,
+   "length_share_steeper_than_80deg": 0.0117,
+   "pieces_without_length_in_plane": 1475,
+   "piece_length_in_space_um_median": 10.73,
+   "lumen_diameter_um_median": 6.48
+  },
+  "bed_0": {
+   "pieces": 46463,
+   "length_in_space_mm": 552.58,
+   "length_in_plane_mm": 509.74,
+   "lumen_volume_tubes_mm3": 0.01909,
+   "level_tube_over_tube_volume": 0.923,
+   "length_share_steeper_than_30deg": 0.1883,
+   "length_share_steeper_than_60deg": 0.0463,
+   "length_share_steeper_than_80deg": 0.0152,
+   "pieces_without_length_in_plane": 0,
+   "piece_length_in_space_um_median": 12.01,
+   "lumen_diameter_um_median": 6.53
+  },
+  "bed_1": {
+   "pieces": 132421,
+   "length_in_space_mm": 1385.56,
+   "length_in_plane_mm": 1277.84,
+   "lumen_volume_tubes_mm3": 0.22273,
+   "level_tube_over_tube_volume": 0.9439,
+   "length_share_steeper_than_30deg": 0.1411,
+   "length_share_steeper_than_60deg": 0.0549,
+   "length_share_steeper_than_80deg": 0.0079,
+   "pieces_without_length_in_plane": 0,
+   "piece_length_in_space_um_median": 10.44,
+   "lumen_diameter_um_median": 6.59
+  },
+  "bed_2": {
+   "pieces": 93201,
+   "length_in_space_mm": 959.82,
+   "length_in_plane_mm": 914.07,
+   "lumen_volume_tubes_mm3": 0.0324,
+   "level_tube_over_tube_volume": 0.9512,
+   "length_share_steeper_than_30deg": 0.1332,
+   "length_share_steeper_than_60deg": 0.0039,
+   "length_share_steeper_than_80deg": 0.0001,
+   "pieces_without_length_in_plane": 0,
+   "piece_length_in_space_um_median": 10.27,
+   "lumen_diameter_um_median": 6.33
+  },
+  "bed_3": {
+   "pieces": 88488,
+   "length_in_space_mm": 917.08,
+   "length_in_plane_mm": 913.74,
+   "lumen_volume_tubes_mm3": 0.03448,
+   "level_tube_over_tube_volume": 0.9963,
+   "length_share_steeper_than_30deg": 0.0001,
+   "length_share_steeper_than_60deg": 0.0,
+   "length_share_steeper_than_80deg": 0.0,
+   "pieces_without_length_in_plane": 0,
+   "piece_length_in_space_um_median": 10.35,
+   "lumen_diameter_um_median": 6.38
+  },
+  "bed_4": {
+   "pieces": 11990,
+   "length_in_space_mm": 140.28,
+   "length_in_plane_mm": 85.12,
+   "lumen_volume_tubes_mm3": 0.01065,
+   "level_tube_over_tube_volume": 0.565,
+   "length_share_steeper_than_30deg": 0.5891,
+   "length_share_steeper_than_60deg": 0.3861,
+   "length_share_steeper_than_80deg": 0.1908,
+   "pieces_without_length_in_plane": 1475,
+   "piece_length_in_space_um_median": 11.49,
+   "lumen_diameter_um_median": 7.46
+  }
+ },
+ "cells_against_true_tubes": {
+  "bed_4_between_beds": {
+   "pieces_checked": 6000,
+   "of_pieces_in_field": 11990,
+   "voxels_a_true_tube_touches": 144694,
+   "voxels_the_raster_fills": 127257,
+   "share_of_true_voxels_that_the_raster_fills": 0.8651,
+   "share_of_raster_voxels_outside_the_true_tube": 0.0164,
+   "lumen_height_raster_over_true": 0.7406
+  },
+  "bed_1_sample": {
+   "pieces_checked": 3000,
+   "share_of_true_voxels_that_the_raster_fills": 0.9967,
+   "share_of_raster_voxels_outside_the_true_tube": 0.0135,
+   "lumen_height_raster_over_true": 0.9947
+  },
+  "bed_3_sample": {
+   "pieces_checked": 3000,
+   "share_of_true_voxels_that_the_raster_fills": 1.0,
+   "share_of_raster_voxels_outside_the_true_tube": 0.0456,
+   "lumen_height_raster_over_true": 0.9966
+  }
+ },
+ "seconds_after_tubes": 10.2,
+ "voxels_claimed_by_two_kinds": {
+  "voxels_with_lumen_cell_x_fine_pixel": 7218535,
+  "artery_and_vein": 7347,
+  "artery_and_capillary": 55465,
+  "vein_and_capillary": 68460,
+  "share_of_lumen_voxels_with_two_kinds": 0.01796,
+  "share_of_capillary_voxels_inside_a_wide_lumen": 0.03244
+ },
+ "columns_with_artery_and_vein": {
+  "fine_pixels": 38071,
+  "of_them_with_a_shared_cell": 4040
+ },
+ "is_a_bed_a_sheet": {
+  "bed_0": {
+   "tiles_of_100um": 2194,
+   "sd_of_axis_depth_within_a_tile_um_median": 11.48,
+   "range_5_to_95_within_a_tile_um_median": 31.49,
+   "axis_depth_um_median_over_field": 31.4
+  },
+  "bed_1": {
+   "tiles_of_100um": 3150,
+   "sd_of_axis_depth_within_a_tile_um_median": 5.33,
+   "range_5_to_95_within_a_tile_um_median": 16.09,
+   "axis_depth_um_median_over_field": 68.0
+  },
+  "bed_2": {
+   "tiles_of_100um": 3513,
+   "sd_of_axis_depth_within_a_tile_um_median": 4.8,
+   "range_5_to_95_within_a_tile_um_median": 12.94,
+   "axis_depth_um_median_over_field": 109.3
+  },
+  "bed_3": {
+   "tiles_of_100um": 3408,
+   "sd_of_axis_depth_within_a_tile_um_median": 1.66,
+   "range_5_to_95_within_a_tile_um_median": 5.02,
+   "axis_depth_um_median_over_field": 140.0
+  }
+ },
+ "walls_of_wide_vessels": {
+  "wide_pieces_15um_or_more": 13919,
+  "length_share_with_lower_wall_below_GCL_IPL": 0.1211,
+  "length_share_with_lower_wall_below_IPL_INL": 0.0359,
+  "length_share_with_lower_wall_below_INL_OPL": 0.0106,
+  "length_share_with_lower_wall_below_OPL_ONL": 0.0056,
+  "upper_wall_above_ILM_length_share": 0.0
+ },
+ "seconds": 16.2
+}

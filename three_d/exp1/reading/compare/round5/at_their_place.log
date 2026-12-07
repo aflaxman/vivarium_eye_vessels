@@ -1,0 +1,13 @@
+best_rules_are_four_other_rules {"a": {"exit_code": 0, "seconds": 2.2, "wrote_a_reading": true, "differs_from_the_answer_in": []}, "b": {"exit_code": 0, "seconds": 2.7, "wrote_a_reading": true, "differs_from_the_answer_in": []}, "the_two_differ_in": []}
+all_pass {"a": {"exit_code": 0, "seconds": 2.8, "wrote_a_reading": true, "differs_from_the_answer_in": []}, "b": {"exit_code": 0, "seconds": 2.8, "wrote_a_reading": true, "differs_from_the_answer_in": []}, "the_two_differ_in": []}
+S4_five_seeds_pass {"a": {"exit_code": 0, "seconds": 9.1, "wrote_a_reading": true, "differs_from_the_answer_in": []}, "b": {"exit_code": 0, "seconds": 9.2, "wrote_a_reading": true, "differs_from_the_answer_in": []}, "the_two_differ_in": []}
+{
+ "every file of both makings has the bytes it had": true,
+ "every file of the records folder has the bytes it had": true,
+ "nothing was written beside the frozen helper, and it has the bytes it had": true,
+ "sha256": {
+  "reading/a/read.py": "6e0efa6579d1df3cb96ec33bc648b3db3e09b71728f24e02e3b571ef670cfe97",
+  "reading/b/read.py": "f733a3aed8206b1a15c1bbcdf413873ddd2c8bfaeccc90631f2289f0fcc193e9",
+  "protocol/power_of_the_rule.py": "f1b6694ca34946f36c2c6237df4a1899cc91cffe4cc344845f2979b610dc485e"
+ }
+}

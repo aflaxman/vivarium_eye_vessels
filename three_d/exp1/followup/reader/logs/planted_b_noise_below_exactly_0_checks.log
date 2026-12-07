@@ -1,0 +1,6 @@
+Sat Dec  5 07:11:33 UTC 2026
+6006 0 fixed C1+C2+C3-C4+C2a+C2b+C2c+C3i+C3ii- largest difference 2.22e-16 in C1 largest correlation of grain C1 0.5501 C2a 0.5039 b 0.0132 c [(1.0191, 1.028), (0.9583, 0.9943)] C3i 0.339/0.128 ii 1.0 C4 dice 0.154 lift +0.0014
+6006 0 random C1+C2+C3-C4+C2a+C2b+C2c+C3i+C3ii- largest difference 1.11e-16 in C1 largest correlation of grain C1 0.6376 C2a 0.422 b -0.014 c [(1.0169, 1.0292), (0.9592, 0.9943)] C3i 0.333/0.124 ii 1.0 C4 dice 0.111 lift -0.0052
+6006 0 held C1+C2+C3-C4+C2a+C2b+C2c+C3i+C3ii- largest difference 1.11e-16 in C1 largest correlation of grain C1 0.7822 C2a 0.3963 b -0.0484 c [(0.7347, 0.5406), (0.6739, 0.4874)] C3i 0.328/0.122 ii 1.0 C4 dice 0.096 lift +0.0016
+exit 0
+Sat Dec  5 07:11:57 UTC 2026

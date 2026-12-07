@@ -1,0 +1,144 @@
+{
+ "network": "eye6001_3mm_fovea",
+ "preset": "plex_3mm",
+ "a_scans": 300,
+ "scene_cells": [
+  -2,
+  65
+ ],
+ "file_cells": [
+  -4,
+  59
+ ],
+ "draw_seconds": 5.2,
+ "grid_seconds": 2.0,
+ "lumen_outside_the_standard_axis_um3": 0.0,
+ "shares_are_whole_units": true,
+ "calibre_largest_difference_from_the_scratch_array_um": 0.0,
+ "types": {
+  "lumen": "uint16",
+  "vessel": "uint8",
+  "piece": "int32",
+  "kind": "uint8",
+  "bed": "int8",
+  "calibre_um": "float32",
+  "centreline": "int32",
+  "kinds": "uint8",
+  "beds": "uint8",
+  "layer": "uint8",
+  "origin_mm": "float64",
+  "step_mm": "float64",
+  "first_cell": "int64",
+  "lines": "int64"
+ },
+ "one_mind": {
+  "lumen_and_piece": true,
+  "kind": true,
+  "bed": true,
+  "calibre": true,
+  "kinds": true,
+  "beds": true,
+  "kinds_has_the_bit_of_kind": true,
+  "beds_has_the_bit_of_bed": true
+ },
+ "counts": {
+  "voxels": 5760000,
+  "voxels_lumen": 398078,
+  "voxels_vessel": 178499,
+  "voxels_centreline": 148298,
+  "centreline_voxels_below_half": 109122,
+  "centreline_voxels_without_lumen": 0,
+  "voxels_two_kinds": 16486,
+  "voxels_two_beds": 15683,
+  "voxels_artery_and_vein": 893,
+  "lumen_units": 2165414765,
+  "lumen_units_in_vessel": 1696300167,
+  "first_and_last_plane_with_lumen": [
+   4,
+   38
+  ]
+ },
+ "pack_seconds": 1.2,
+ "truth_file_bytes": 4889830,
+ "truth_file_same_bytes_twice": true,
+ "packed_bytes_by_array": {
+  "lumen": 1041797,
+  "vessel": 160588,
+  "piece": 1067657,
+  "kind": 254961,
+  "bed": 253950,
+  "calibre_um": 967492,
+  "centreline": 561801,
+  "kinds": 265877,
+  "beds": 262557,
+  "layer": 52560,
+  "origin_mm": 227,
+  "step_mm": 223,
+  "first_cell": 218,
+  "lines": 208
+ },
+ "fine_pixels_with_cover_outside_the_file": 0,
+ "slabs": {
+  "superficial": {
+   "largest_cover_is_the_slab_s_lumen_byte_for_byte": true,
+   "a_scans_whose_slab_ends_below_the_file": 0,
+   "cells_of_the_slab_in_the_file": [
+    17,
+    32
+   ]
+  },
+  "deep": {
+   "largest_cover_is_the_slab_s_lumen_byte_for_byte": true,
+   "a_scans_whose_slab_ends_below_the_file": 0,
+   "cells_of_the_slab_in_the_file": [
+    6,
+    13
+   ]
+  },
+  "all": {
+   "largest_cover_is_the_slab_s_lumen_byte_for_byte": true,
+   "a_scans_whose_slab_ends_below_the_file": 0,
+   "cells_of_the_slab_in_the_file": [
+    24,
+    45
+   ]
+  },
+  "retina": {
+   "largest_cover_is_the_slab_s_lumen_byte_for_byte": true,
+   "a_scans_whose_slab_ends_below_the_file": 58581,
+   "cells_of_the_slab_in_the_file": [
+    46,
+    62
+   ]
+  }
+ },
+ "cells_file_bytes": 2962029,
+ "truth_against_cells": {
+  "voxels_truth_only": 5045,
+  "voxels_cells_only": 21542
+ },
+ "readme_lines_seconds": 2.2,
+ "readme": {
+  "nodes_in_the_grid": 90553,
+  "of_them_in_a_voxel_whose_centreline_names_a_piece_at_least_as_wide": 90553,
+  "of_them_in_a_voxel_without_a_centreline": 0,
+  "digest_same": true,
+  "lumen_mm3_by_the_readme_line": 0.05286657141113282,
+  "label_shape_and_type": [
+   [
+    300,
+    300
+   ],
+   "float32"
+  ],
+  "label_mean_is_the_mean_of_the_slab_s_lumen": true,
+  "share_largest": 1.0,
+  "classes_found": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "peak_mb_of_the_process": 1252.2
+}

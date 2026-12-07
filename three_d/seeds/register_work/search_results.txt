@@ -1,0 +1,25 @@
+### test eyes 444001 to 444100
+command: three_d/seeds/register_work/search_range.sh '444,?(?:0(?:0[1-9]|[1-9][0-9])|100)'
+run at 2026-12-06T07:59:19Z
+lines found: 0
+
+### development eyes 385001 to 385100
+command: three_d/seeds/register_work/search_range.sh '385,?(?:0(?:0[1-9]|[1-9][0-9])|100)'
+run at 2026-12-06T07:59:25Z
+lines found: 0
+
+### training eyes 558001 to 558200
+command: three_d/seeds/register_work/search_range.sh '558,?(?:0(?:0[1-9]|[1-9][0-9])|1[0-9]{2}|200)'
+run at 2026-12-06T07:59:29Z
+lines found: 0
+
+### tube fields 366001 to 366050
+command: three_d/seeds/register_work/search_range.sh '366,?0(?:0[1-9]|[1-4][0-9]|50)'
+run at 2026-12-06T07:59:33Z
+lines found: 0
+
+### scan seeds 100 e + q of the four ranges, q from 0 to 99 (eight digits)
+command: three_d/seeds/register_work/search_range.sh '(?:444(?:0(?:0[1-9]|[1-9][0-9])|100)|385(?:0(?:0[1-9]|[1-9][0-9])|100)|558(?:0(?:0[1-9]|[1-9][0-9])|1[0-9]{2}|200)|3660(?:0[1-9]|[1-4][0-9]|50))[0-9]{2}'
+run at 2026-12-06T07:59:37Z
+lines found: 0
+

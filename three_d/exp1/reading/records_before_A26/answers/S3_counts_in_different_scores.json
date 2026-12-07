@@ -1,0 +1,103 @@
+{
+ "made_up": true,
+ "case": "S3_counts_in_different_scores",
+ "for": "S3: R less Z counts in L only and X less Z counts in U only: no pass",
+ "word": {
+  "S1": "pass",
+  "S2": "pass",
+  "S2x": "no pass and no fail",
+  "S3": "not decided",
+  "S4": "pass",
+  "S4-K": "wiring: pass; depth: pass",
+  "S5": "pass"
+ },
+ "word_on_three_seeds": {
+  "S1": "pass",
+  "S2": "pass",
+  "S2x": "no pass and no fail",
+  "S3": "not decided",
+  "S4": "pass",
+  "S4-K": "wiring: pass; depth: pass",
+  "S5": "pass"
+ },
+ "word_on_five_seeds": {
+  "S1": null,
+  "S2": null,
+  "S2x": null,
+  "S3": null,
+  "S4": null,
+  "S4-K": null,
+  "S5": null
+ },
+ "two_readings": {
+  "S1": [],
+  "S2": [],
+  "S2x": [],
+  "S3": [],
+  "S4": [],
+  "S4-K": [],
+  "S5": []
+ },
+ "seeds_3_and_4_called_for": {
+  "S1": [],
+  "S2": [],
+  "S2x": [],
+  "S3": [],
+  "S4": [],
+  "S4-K": [],
+  "S5": []
+ },
+ "extra": {
+  "S2x.counts_in": [
+   "L"
+  ],
+  "S2x.within_in": [],
+  "S3.pass_earned_in": [],
+  "S3.shortcut": null,
+  "S4.word_with_thresholds_from_eye_6006": "pass",
+  "S4.depends_on_where_the_threshold_was_set": false,
+  "S4.tubes_teach_more": false,
+  "S5.passes_on": [
+   "P.large",
+   "K2"
+  ],
+  "S4-K.sign_against_2D-P_differs": [],
+  "S5.sign_against_2D-P_differs": []
+ },
+ "arithmetic": [
+  {
+   "comparison": "X-Z.U.all",
+   "d": [
+    0.06,
+    0.06,
+    0.07
+   ],
+   "mean": 0.06333333333333334,
+   "sd": 0.005773502691896258,
+   "mean_plus_2_sd": 0.07488033871712585
+  },
+  {
+   "comparison": "R-Z.U.all",
+   "d": [
+    0.025,
+    0.025,
+    0.04
+   ],
+   "mean": 0.03,
+   "sd": 0.008660254037844387,
+   "mean_plus_2_sd": 0.04732050807568877
+  },
+  {
+   "comparison": "X-Z.L.all",
+   "d": [
+    0.02,
+    0.01,
+    0.01
+   ],
+   "mean": 0.013333333333333334,
+   "sd": 0.005773502691896258,
+   "mean_plus_2_sd": 0.02488033871712585
+  }
+ ],
+ "why": "S3: in L, R less Z counts (0.17, 0.16, 0.18) and X less Z does not (0.02, 0.01, 0.01). In U, X less Z counts (0.06, 0.06, 0.07) and R less Z does not (0.025, 0.025, 0.04: mean 0.03). The pass needs both in one score (addendum 1, A.9): no pass. R less Z does not stay: no fail. Not decided, with 'the loss of Z cannot be told' for L. Spreads 0.0087 and 0.0058, not above 0.025: no seeds."
+}

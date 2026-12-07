@@ -1,0 +1,19 @@
+--- /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/harness/README.md	2026-12-05 11:24:27.964432490 +0000
++++ /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tree/harness/README.md	2026-12-05 14:03:35.032973428 +0000
+@@ -283,7 +283,15 @@
+   `QUEUE_ENDED` stands: seeds 3 and 4 of every arm of the readings named, their thresholds, the
+   two scorers on their threshold fields, the test eyes once for each new run, the second
+   scorer and the second freeze (`freeze_step_11.json`, `scores_step_11.json`, `STEP_11_ENDED`).
+-  The first freeze is not touched, and the second names it by its digest.
++  The first freeze is not touched, and the second names it by its digest. A run of step 11
++  has the steps at which the reading that called it is read: 4,000 where an arm of that
++  reading itself is not trained out at 2,000 steps, else 2,000. An arm that two readings
++  named read at different steps gets its seeds 3 and 4 at both, each run once. So a row
++  whose own arms were all trained out gets its seeds 3 and 4 at 2,000 steps, also where
++  one of its arms was trained again for another row (`DEPARTURES.md`, point 80, which
++  replaces the first sentence of point 66; `test_step_11_at_the_steps_of_the_row.py`). The
++  readings that call seeds 3 and 4 are named in one call: a later call for further
++  readings stops before the test eyes where it brings a new run (point 80).
+ - **The gate** has 16 steps: step 2c holds both scorers against the gate's own planted cases
+   for the three scores, and step 7 prints for every tube field the number of its tubes and
+   the share of them at 30 um.

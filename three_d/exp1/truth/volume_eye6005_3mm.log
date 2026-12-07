@@ -1,0 +1,131 @@
+bed_0 {'pieces': 8174, 'length_in_field_mm': 77.89, 'voxels_mm3': 0.0034981987138480684, 'tubes_pi_r2_length_mm3': 0.0035022615195939664, 'voxels_over_tubes': 0.9988, 'union_by_random_points_mm3': 0.003488411047974941, 'random_points_standard_error': 0.0018, 'voxels_over_random_points': 1.0028, 'random_points_over_tubes': 0.996, 'points_cut_short': 0, 'tubes_whole_pieces_mm3': 0.004324464723072025, 'seconds': 1.2}
+bed_1 {'pieces': 32366, 'length_in_field_mm': 305.32, 'voxels_mm3': 0.0329158077460683, 'tubes_pi_r2_length_mm3': 0.03352014625059354, 'voxels_over_tubes': 0.982, 'union_by_random_points_mm3': 0.03291062370983367, 'random_points_standard_error': 0.0018, 'voxels_over_random_points': 1.0002, 'random_points_over_tubes': 0.9818, 'points_cut_short': 0, 'tubes_whole_pieces_mm3': 0.03965850181394016, 'seconds': 9.8}
+bed_2 {'pieces': 27436, 'length_in_field_mm': 242.29, 'voxels_mm3': 0.01055177782883989, 'tubes_pi_r2_length_mm3': 0.010714336520476351, 'voxels_over_tubes': 0.9848, 'union_by_random_points_mm3': 0.01055780047658435, 'random_points_standard_error': 0.0011, 'voxels_over_random_points': 0.9994, 'random_points_over_tubes': 0.9854, 'points_cut_short': 0, 'tubes_whole_pieces_mm3': 0.012036976443874145, 'seconds': 2.5}
+bed_3 {'pieces': 21657, 'length_in_field_mm': 199.6, 'voxels_mm3': 0.01060643319025939, 'tubes_pi_r2_length_mm3': 0.010753923308852834, 'voxels_over_tubes': 0.9863, 'union_by_random_points_mm3': 0.010614949500439959, 'random_points_standard_error': 0.0016, 'voxels_over_random_points': 0.9992, 'random_points_over_tubes': 0.9871, 'points_cut_short': 0, 'tubes_whole_pieces_mm3': 0.01186736812717854, 'seconds': 5.7}
+bed_4 {'pieces': 4565, 'length_in_field_mm': 48.91, 'voxels_mm3': 0.005693205311059023, 'tubes_pi_r2_length_mm3': 0.005267948233568506, 'voxels_over_tubes': 1.0807, 'union_by_random_points_mm3': 0.005730289005291589, 'random_points_standard_error': 0.0029, 'voxels_over_random_points': 0.9935, 'random_points_over_tubes': 1.0878, 'points_cut_short': 0, 'tubes_whole_pieces_mm3': 0.005720857447610256, 'seconds': 1.0}
+capillaries {'pieces': 76624, 'length_in_field_mm': 705.76, 'voxels_mm3': 0.02862494926833469, 'tubes_pi_r2_length_mm3': 0.02893346242938171, 'voxels_over_tubes': 0.9893, 'union_by_random_points_mm3': 0.028627101779158014, 'random_points_standard_error': 0.0006, 'voxels_over_random_points': 0.9999, 'random_points_over_tubes': 0.9894, 'points_cut_short': 0, 'tubes_whole_pieces_mm3': 0.03289333477652567, 'seconds': 7.6}
+arteries_and_veins {'pieces': 17574, 'length_in_field_mm': 168.25, 'voxels_mm3': 0.034276251817575286, 'tubes_pi_r2_length_mm3': 0.034825153403703485, 'voxels_over_tubes': 0.9842, 'union_by_random_points_mm3': 0.03424176465322384, 'random_points_standard_error': 0.0018, 'voxels_over_random_points': 1.001, 'random_points_over_tubes': 0.9832, 'points_cut_short': 0, 'tubes_whole_pieces_mm3': 0.04071483377914946, 'seconds': 6.7}
+all {'pieces': 94198, 'length_in_field_mm': 874.0, 'voxels_mm3': 0.061918097977767726, 'tubes_pi_r2_length_mm3': 0.0637586158330852, 'voxels_over_tubes': 0.9711, 'union_by_random_points_mm3': 0.06193364083814941, 'random_points_standard_error': 0.0011, 'voxels_over_random_points': 0.9997, 'random_points_over_tubes': 0.9714, 'points_cut_short': 0, 'tubes_whole_pieces_mm3': 0.07360816855567512, 'seconds': 28.1}
+{
+ "mode": "volume",
+ "network": "eye6005_3mm_fovea",
+ "preset": "angiovue_3mm",
+ "pieces": 94198,
+ "fine_um": 2.4671052631578947,
+ "groups": {
+  "bed_0": {
+   "pieces": 8174,
+   "length_in_field_mm": 77.89,
+   "voxels_mm3": 0.0034981987138480684,
+   "tubes_pi_r2_length_mm3": 0.0035022615195939664,
+   "voxels_over_tubes": 0.9988,
+   "union_by_random_points_mm3": 0.003488411047974941,
+   "random_points_standard_error": 0.0018,
+   "voxels_over_random_points": 1.0028,
+   "random_points_over_tubes": 0.996,
+   "points_cut_short": 0,
+   "tubes_whole_pieces_mm3": 0.004324464723072025,
+   "seconds": 1.2
+  },
+  "bed_1": {
+   "pieces": 32366,
+   "length_in_field_mm": 305.32,
+   "voxels_mm3": 0.0329158077460683,
+   "tubes_pi_r2_length_mm3": 0.03352014625059354,
+   "voxels_over_tubes": 0.982,
+   "union_by_random_points_mm3": 0.03291062370983367,
+   "random_points_standard_error": 0.0018,
+   "voxels_over_random_points": 1.0002,
+   "random_points_over_tubes": 0.9818,
+   "points_cut_short": 0,
+   "tubes_whole_pieces_mm3": 0.03965850181394016,
+   "seconds": 9.8
+  },
+  "bed_2": {
+   "pieces": 27436,
+   "length_in_field_mm": 242.29,
+   "voxels_mm3": 0.01055177782883989,
+   "tubes_pi_r2_length_mm3": 0.010714336520476351,
+   "voxels_over_tubes": 0.9848,
+   "union_by_random_points_mm3": 0.01055780047658435,
+   "random_points_standard_error": 0.0011,
+   "voxels_over_random_points": 0.9994,
+   "random_points_over_tubes": 0.9854,
+   "points_cut_short": 0,
+   "tubes_whole_pieces_mm3": 0.012036976443874145,
+   "seconds": 2.5
+  },
+  "bed_3": {
+   "pieces": 21657,
+   "length_in_field_mm": 199.6,
+   "voxels_mm3": 0.01060643319025939,
+   "tubes_pi_r2_length_mm3": 0.010753923308852834,
+   "voxels_over_tubes": 0.9863,
+   "union_by_random_points_mm3": 0.010614949500439959,
+   "random_points_standard_error": 0.0016,
+   "voxels_over_random_points": 0.9992,
+   "random_points_over_tubes": 0.9871,
+   "points_cut_short": 0,
+   "tubes_whole_pieces_mm3": 0.01186736812717854,
+   "seconds": 5.7
+  },
+  "bed_4": {
+   "pieces": 4565,
+   "length_in_field_mm": 48.91,
+   "voxels_mm3": 0.005693205311059023,
+   "tubes_pi_r2_length_mm3": 0.005267948233568506,
+   "voxels_over_tubes": 1.0807,
+   "union_by_random_points_mm3": 0.005730289005291589,
+   "random_points_standard_error": 0.0029,
+   "voxels_over_random_points": 0.9935,
+   "random_points_over_tubes": 1.0878,
+   "points_cut_short": 0,
+   "tubes_whole_pieces_mm3": 0.005720857447610256,
+   "seconds": 1.0
+  },
+  "capillaries": {
+   "pieces": 76624,
+   "length_in_field_mm": 705.76,
+   "voxels_mm3": 0.02862494926833469,
+   "tubes_pi_r2_length_mm3": 0.02893346242938171,
+   "voxels_over_tubes": 0.9893,
+   "union_by_random_points_mm3": 0.028627101779158014,
+   "random_points_standard_error": 0.0006,
+   "voxels_over_random_points": 0.9999,
+   "random_points_over_tubes": 0.9894,
+   "points_cut_short": 0,
+   "tubes_whole_pieces_mm3": 0.03289333477652567,
+   "seconds": 7.6
+  },
+  "arteries_and_veins": {
+   "pieces": 17574,
+   "length_in_field_mm": 168.25,
+   "voxels_mm3": 0.034276251817575286,
+   "tubes_pi_r2_length_mm3": 0.034825153403703485,
+   "voxels_over_tubes": 0.9842,
+   "union_by_random_points_mm3": 0.03424176465322384,
+   "random_points_standard_error": 0.0018,
+   "voxels_over_random_points": 1.001,
+   "random_points_over_tubes": 0.9832,
+   "points_cut_short": 0,
+   "tubes_whole_pieces_mm3": 0.04071483377914946,
+   "seconds": 6.7
+  },
+  "all": {
+   "pieces": 94198,
+   "length_in_field_mm": 874.0,
+   "voxels_mm3": 0.061918097977767726,
+   "tubes_pi_r2_length_mm3": 0.0637586158330852,
+   "voxels_over_tubes": 0.9711,
+   "union_by_random_points_mm3": 0.06193364083814941,
+   "random_points_standard_error": 0.0011,
+   "voxels_over_random_points": 0.9997,
+   "random_points_over_tubes": 0.9714,
+   "points_cut_short": 0,
+   "tubes_whole_pieces_mm3": 0.07360816855567512,
+   "seconds": 28.1
+  }
+ },
+ "model_grid_sum_over_store": 0.9999999999758987,
+ "lumen_outside_the_depth_axis_um3": 0.0
+}

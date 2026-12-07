@@ -1,0 +1,23 @@
+
+==== started 2026-12-04 19:18:03 UTC, load average 4.33, time limit 600 s ====
+== gate (2026-12-04 19:18:03 UTC)
+  ok   the small from-scratch cell (fast, draw 0) has its record, made under this addendum
+  ok   it is the fourth experiment's record of that cell again: 33 fields number for number (the loss of every one of the 600 steps, the threshold, the scores of every validation eye on both grids)
+  ok   the cell's own comparison when it was written says the same (made_again: equal)
+  ok   its kept counts give its Dice again and hold 103 thresholds for 10 scored and 5 trained images
+  ok   the same cell from the untrained file built under the seed 100 has its record
+  ok   it is the record of the harness's own from-scratch training again, number for number, and count for count: handing an untrained network in as a file changes nothing but the weights
+  ok   the small network pre-trained on U with seed 0 by this experiment's route has its record and its file
+  ok   the file is the one its record names, and the saved file it is held against has the plan's SHA-256 (930f7e7f...)
+  ok   the network is the saved network bit for bit: each of the 38 entries of the saved file's archive (the pickled structure, every tensor, the version and byte-order entries) has the same bytes in this file; the two files cannot have one SHA-256, because torch.save writes the name of the file into the path of every entry
+  ok   its record has the saved network's threshold, both mean losses and the scores of the ten validation eyes (to 1e-9)
+  ok   the wider `scratch` cell (fast, draw 0) has its record, made under this addendum, with 471,617 parameters
+  ok   wider `scratch`: every one of its 600 losses is finite
+  ok   wider `scratch`: no ceiling by the record's own check
+  ok   wider `scratch`: the mean loss of its last 50 steps is 0.2508, at most 0.45
+  ok   the wider `scratch_b` cell (fast, draw 0) has its record, made under this addendum, with 471,617 parameters
+  ok   wider `scratch_b`: every one of its 600 losses is finite
+  ok   wider `scratch_b`: no ceiling by the record's own check
+  ok   wider `scratch_b`: the mean loss of its last 50 steps is 0.2482, at most 0.45
+section gate: 18 of 18 checks hold (2026-12-04 19:18:03 UTC)
+==== ended 2026-12-04 19:18:04 UTC, exit 0 ====

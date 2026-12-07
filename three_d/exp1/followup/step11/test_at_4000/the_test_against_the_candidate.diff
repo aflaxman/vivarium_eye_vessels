@@ -1,0 +1,17 @@
+4c4,6
+<     # the file as the queue leaves it: at_4000 names the arms that were trained again
+---
+>     # once an arm was trained again, run_queue.run_job adds the part at_4000 to the file:
+>     # the words at 4,000 steps of the arms that were trained again. Here with each of the
+>     # three words, and empty where no arm was trained again
+9c11
+<         again = run_queue.trained_again(set(late), ARMS)
+---
+>         again = run_queue.trained_again(set(late), run_queue.ORDER_3D + places.ARMS_2D)
+31,33c33,34
+<             assert trainings(run_queue.plan_step_11([row])) == runs_the_reading_reads(
+<                 [row], ()
+<             )
+---
+>             listed = trainings(run_queue.plan_step_11([row]))
+>             assert listed == runs_the_reading_reads([row], ())

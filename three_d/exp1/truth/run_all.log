@@ -1,0 +1,11 @@
+faults 0 01:03:03
+ends eye6001 0 01:03:05
+ends eye6005 0 01:03:08
+cost6 0 01:03:31
+digest1 0 01:03:40
+digest2 0 01:03:50
+label eye6001 0 01:04:22
+label eye6005 0 01:04:55
+finer 0 01:05:30
+digest6a 0 01:05:54
+digest6b 0 01:06:19

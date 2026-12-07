@@ -1,0 +1,20 @@
+--- tree/harness/run_queue.py
++++ run_queue.py with fault t4_not_trained_out_at_4000_read_at_8000
+@@ -399,8 +399,16 @@
+     An arm that was trained again for another row keeps its runs of 2,000 steps, and a
+     row whose own arms were all trained out reads those."""
+     path = places.runs_root() / "trained_out.json"
+-    words = (json.loads(path.read_text()) if path.exists() else {}).get("at_2000", {})
++    held = json.loads(path.read_text()) if path.exists() else {}
++    words = held.get("at_2000", {})
+     late = {name for name, found in words.items() if found["word"] == "not trained out"}
++    still = {
++        name
++        for name, found in held.get("at_4000", {}).items()
++        if found["word"] == "not trained out"
++    }
++    if late & still & set(places.READINGS[reading]):
++        return LONG_TWIN
+     return TWIN if late & set(places.READINGS[reading]) else STEPS
+ 
+ 

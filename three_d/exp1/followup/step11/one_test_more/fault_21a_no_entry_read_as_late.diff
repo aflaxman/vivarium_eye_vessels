@@ -1,0 +1,10 @@
+--- tree/harness/run_queue.py
++++ one_test_more/tree/harness/run_queue.py with fault 21a_no_entry_read_as_late
+@@ -401,6 +401,7 @@
+     path = places.runs_root() / "trained_out.json"
+     words = (json.loads(path.read_text()) if path.exists() else {}).get("at_2000", {})
+     late = {name for name, found in words.items() if found["word"] == "not trained out"}
++    late |= set(places.READINGS[reading]) - set(words) if words else set()
+     return TWIN if late & set(places.READINGS[reading]) else STEPS
+ 
+ 

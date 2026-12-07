@@ -1,0 +1,213 @@
+@@@ CHANGE legacy-who-looks | finding | builder 6 (5); R26 | 4.2, first point | "The step looks at the scene" named no script and no file; the cache maker looks, writes what it read and stops.
+@@@ OLD
+  maker falls back to an adapter for old networks without saying so; the step looks at the scene
+  (`legacy` must be false) and stops at an eye that went through the adapter.
+@@@ NEW
+  maker falls back to an adapter for old networks without saying so; `make_cache_step0.py`
+  looks at the scene of every field (`scene.legacy` must be false), writes what it read into
+  `cache/digests.json`, and stops at an eye that went through the adapter (ruling 26).
+@@@ END
+
+@@@ CHANGE legacy-in-the-list-of-digests | followed through | builder 6 (5); R26 | 4.2, the files | The list of digests of the cache now also holds `legacy` of every field.
+@@@ OLD
+  `cache/digests.json` (the SHA-256 of every file of the cache, the maker's digest, the
+  digest of this text) and the mark `cache/volumes/held/NO_RULE_BEFORE_THE_PROTOCOL.md` (9.4).
+@@@ NEW
+  `cache/digests.json` (the SHA-256 of every file of the cache, the maker's digest, the
+  digest of this text, and `legacy` of every field) and the mark
+  `cache/volumes/held/NO_RULE_BEFORE_THE_PROTOCOL.md` (9.4).
+@@@ END
+
+@@@ CHANGE c4-two-numbers | finding | rulings-check 2 and builder 22; R22, R30 | 4.4, first paragraph | The code returns two numbers of the kind, not one number under two names. One wording carries both findings: the words of rulings-check 2, with the closing sentence of builder 22.
+@@@ OLD
+3D-1. The code returns the number under two names: `l_of_the_best_threshold`, and
+`l_of_the_best_threshold_with_the_rule` inside `forms`.
+@@@ NEW
+3D-1. The code returns two such numbers: `l_of_the_best_threshold`, the L of the best plain
+threshold, and inside `forms`, once for each form of the one-line rule,
+`l_of_the_best_threshold_with_the_rule`, the L of the best threshold with that rule added. Both
+are the L of a threshold on the scan.
+@@@ END
+
+@@@ CHANGE how-a-length-is-counted | finding | builder 23; R30 | 5.1, the table of the numbers | The way of counting a length stood neither in the text nor in the package note, only in a script beside the note.
+@@@ OLD
+| length in the field: capillaries; arteries and veins, mm | pieces whose middle lies in the field, as the package note counted eye 2001 |
+@@@ NEW
+| length in the field: capillaries; arteries and veins, mm | the pieces whose middle, in x and y, lies within 1.5 mm of the centre of the field; the length of a piece is the distance of its two nodes in space, depth included; a lumen ends at the depth of its deeper node plus its radius (the way of `S/three_d/exp2_options/package/contact_a.py`, lines 58 to 97, by which the package note counted eye 2001) |
+@@@ END
+
+@@@ CHANGE refused-by-the-package-or-the-maker | finding | builder 19; R30 | 5.2, How | The package builds each of the twelve networks anew and can refuse one before the maker sees it. The sentence is decided by ruling 30 and loses its mark.
+@@@ OLD
+on such a network. If the maker refuses such a network, its count is not made, the result says
+so with the maker's words, and the step goes on *(proposal)*.
+@@@ NEW
+on such a network. If the package or the maker refuses such a network, its count is not made,
+the result says so with the words of whichever refused, and the step goes on (ruling 30).
+@@@ END
+
+@@@ CHANGE fixed-sentence-as-far-as-is-known | ruling | R31 (rulings-check 6); and followed through for builder 19 | 5.2, the fixed sentence of the second count | The fixed sentence gets "as far as is known (which rule drew the fields of 3D-1 could not be checked)". The sentence on a refused network follows builder 19: the package can refuse too.
+@@@ OLD
+rule alone does. With the parameters with which the package rebuilds the prototype's networks,
+which are the like of the prototype fields, it is C to D times that with the default rule: this
+pair shows the drawing rule together with building 1.0 mm beyond the margin for 1.5 mm. The
+prototype fields had 8,900 to 12,823. No volume was made of the twelve networks with every row
+drawn, and no scan of them was checked." Where the maker refused a network, its pair is left
+out, and the sentence gives the number of the ratios that it has in the place of six
+*(proposal)*.
+@@@ NEW
+rule alone does. With the parameters with which the package rebuilds the prototype's networks,
+which are the like of the prototype fields as far as is known (which rule drew the fields of
+3D-1 could not be checked), it is C to D times that with the default rule: this
+pair shows the drawing rule together with building 1.0 mm beyond the margin for 1.5 mm. The
+prototype fields had 8,900 to 12,823. No volume was made of the twelve networks with every row
+drawn, and no scan of them was checked." Where the package or the maker refused a network, its
+pair is left out, and the sentence gives the number of the ratios that it has in the place of
+six *(proposal)*.
+@@@ END
+
+@@@ CHANGE what-a-scorer-is-handed | finding | builder 2; R24 | 6.2, below the three points | The score without a threshold cannot be made from two marks, and the list of the names was not given. Fitted: one sentence says what else the byte copy of the second scorer writes into its file, so that "nothing else" stays true.
+@@@ OLD
+pixel, which is the floor of a rule. So each scorer is handed the two lumen marks of a volume
+and nothing else, and a test holds the list of the names (11.1).
+@@@ NEW
+pixel, which is the floor of a rule. So each scorer's score of a volume (`scores.score_volume`,
+`scores_second.score`) is handed the two lumen marks and nothing else: no tail label, no answer
+on the kind, no projected answer. The score without a threshold is made once, by
+`scores.area_under_precision_recall` of the first scorer, from the lumen answer before any cut;
+the second scorer has none. Written into `sealed/`, and nothing else of what a scorer gives
+(ruling 24): `L.all`, `L.wide`, `L.capillary`, `U.all`, `U.wide`, `U.capillary`, each with its
+`.recall`; `U.10_15`, `U.15_25`, `U.25_up`, each with its `.positives`; and from the first
+scorer `area_under_precision_recall.once`. The file that the byte copy of the second scorer
+writes also says where it took "the scan could show" from and whether its masks agree with the
+truth file; these are no scores. A test holds the list of the names (11.1).
+@@@ END
+
+@@@ CHANGE second-scorer-called-with-cells | finding | builder 3; R24 | 6.2, Twice | The program that calls the second scorer was named nowhere, and whether it is called with `--cells` was left open: a new script calls it once for every look and end, with `--cells`.
+@@@ OLD
+`sealed/` and scored again by `scores_second.py`. It is called without the volumes, so it reads
+no tail label. The two scorers must agree to 0.000001 in every L and U of every row, in the
+@@@ NEW
+`sealed/` and scored again by the byte copy `scores_second.py`. A new script calls it,
+`second_step0.py` (11.1, point 10), once for every look and for every end (ruling 24): without
+the volumes, so that it reads no tail label, and with `--cells`, so that the second scorer
+makes "the scan could show" itself at every call, from the networks of the development eyes.
+The two scorers must agree to 0.000001 in every L and U of every row, in the
+@@@ END
+
+@@@ CHANGE a-cut-look | finding | builder 9; R30 | 6.2, after Twice | What is done with a look that is cut was not said; it is made again whole, and that is no stop.
+@@@ OLD
+the two ends; for the other looks, those of the rehearsal among them, they are removed once
+both scorers have written, and their digests stay in `looks.json`.
+@@@ NEW
+the two ends; for the other looks, those of the rehearsal among them, they are removed once
+both scorers have written, and their digests stay in `looks.json`.
+
+A look that is cut is made again whole by the same command. What it had put into `sealed/` is
+written over by the look itself, unread. `LOG.md` says so, and it is no stop. The same holds
+for a call of the second scorer (ruling 30).
+@@@ END
+
+@@@ CHANGE kept-weights-renamed-and-marked | finding | builder 18; R30; and the mark of R23 | 6.3, first paragraph | A kept file may stand half written, and its digests had two places; the file is written under another name and renamed, with a line of its own in the log. By ruling 23 a mark lies with the kept weights from the first of them.
+@@@ OLD
+into `kept/weights_<step>.pt` of the run, and into the log the digest of the weights (6.4) with
+the SHA-256 of the file. In the rehearsal N is 100. The option does nothing else: no pass
+@@@ NEW
+under another name, renames the file to `kept/weights_<step>.pt` of the run, and then writes
+one line of its own into `log.jsonl`: the step, the digest of the weights (6.4), the SHA-256 of
+the file. The record holds the same at the end (ruling 30). In the rehearsal N is 100. Before
+its first kept file a run with the option writes a mark into `kept/` (ruling 23; 9.4).
+The option does nothing else: no pass
+@@@ END
+
+@@@ CHANGE run-c-killed-when-the-line-stands | finding | builder 18; R30 | 6.4, the table of the rehearsal, run C | A file that stands may be half written; run C is killed when the line of step 100 stands in its log.
+@@@ OLD
+| C | as A, killed after the weights of step 100 are written, moved aside, started again |
+@@@ NEW
+| C | as A, killed when the line of step 100 for its kept weights stands in its log (6.3), moved aside, started again |
+@@@ END
+
+@@@ CHANGE logs-held-in-the-lines-of-the-loss | finding | builder 18; R30 | 6.4, below the digest of the weights | With a line for every kept file the logs of A and B differ; they are held against each other in the lines that hold a loss.
+@@@ OLD
+kept at step 200 must have it too. The lines of the loss in the logs of A and B must be the same
+but for the seconds. The two looks of A are made as in 6.2, both scorers included, and their
+@@@ NEW
+kept at step 200 must have it too. The logs of A and B are held against each other in the lines
+that hold a loss: these must be the same but for the seconds.
+The two looks of A are made as in 6.2, both scorers included, and their
+@@@ END
+
+@@@ CHANGE ties-held-by-the-moves | finding | builder 5; R25 | 6.4, last paragraph | The three ties of each run were held by no program; the program of the moves holds them before it forms a move.
+@@@ OLD
+that the look at its last step computes. If one of the three does not hold, that is a stop of
+7.4. Of its own training 3D-1 showed that the same run gives the same weights twice with two
+@@@ NEW
+that the look at its last step computes. If one of the three does not hold, that is a stop of
+7.4. `moves_step0.py` holds the three for each of the two runs before it forms a move (ruling
+25; 11.1, point 11).
+Of its own training 3D-1 showed that the same run gives the same weights twice with two
+@@@ END
+
+@@@ CHANGE sealed-from-both-scorers-but-one | finding | builder 2; R24 | 6.5, Sealed | The second scorer has no score without a threshold.
+@@@ OLD
+scorers. The sealed files hold their numbers at full precision, as the scorers computed them
+@@@ NEW
+scorers, but for the score without a threshold, which the first scorer alone has (6.2).
+The sealed files hold their numbers at full precision, as the scorers computed them
+@@@ END
+
+@@@ CHANGE moves-from-the-first-scorer | finding | builder 16 and builder 1; R24, R30 | 6.5, Shown: the moves | From whose scores the moves are formed was not said, and the spread of a move over the scans of an eye had neither n nor n - 1.
+@@@ OLD
+A move is the mean over the 16 volumes of the difference volume by volume. Beside every move
+stands its spread over the four eyes (the standard deviation of the four eyes' mean differences,
+with n - 1) and over the scans of an eye (the standard deviation of the four differences of an
+eye, pooled over the eyes). A volume in which one of the two scores is no number is left out of
+that move and counted.
+@@@ NEW
+A move is the mean over the 16 volumes of the difference volume by volume. The moves, the
+spreads and m are formed from the scores of the first scorer. The second scorer's are held
+against them and enter no number (ruling 24). Beside every move
+stands its spread over the four eyes (the standard deviation of the four eyes' mean differences,
+with n - 1) and over the scans of an eye. That spread is formed from the differences in the
+same way as the spread between the scans of an eye is formed from the scores (below).
+A volume in which one of the two scores is no number is left out of
+that move and counted.
+@@@ END
+
+@@@ CHANGE fifteen-steps-with-n-minus-1 | finding | builder 1 and builder 5; R30, R25 | 6.5, what the program also writes | The standard deviation of the fifteen steps had neither n nor n - 1; the file says its forms in words. The three ties of 6.4 are written by the same program.
+@@@ OLD
+the row "all", with their standard deviation; whether the two scorers agree at every look and
+at both ends; how many scores are no number; and what 6.4 asks of the rehearsal's two looks.
+@@@ NEW
+the row "all", with their standard deviation, taken with n - 1; whether the two scorers agree
+at every look and at both ends; the three ties of 6.4 for each of the two runs; how many scores
+are no number; and what 6.4 asks of the rehearsal's two looks. `moves/moves.json` says the
+forms of its spreads in words (ruling 30).
+@@@ END
+
+@@@ CHANGE spread-between-scans-pooled | finding | builder 1; R30 | 6.5, Shown: the spreads at the two ends | The form of the pooled spread is said: the root of S over D, with n - 1 for every eye. The row and the forms are decided, so the mark of a proposal goes (14.1). Fitted: D is worded as one less than the number of an eye's scans, summed over the eyes, so that it cannot be read as the whole count less one.
+@@@ OLD
+- the spread between the scans of an eye: the standard deviation of the four scores of an eye
+  about the mean of that eye, pooled over the four eyes;
+- beside each, the count that it is of: the eyes, and the scans of each eye.
+
+U and L are here the scores in the row "all", U at that end's threshold for U and L at its
+threshold for L *(proposal: this row and no other, and the two forms above, which are those of
+the spreads of a move)*. A volume whose score is no number is left out and counted. A spread is
+formed of two numbers or more; where there are fewer, the file says so. The file holds no mean,
+no single score and nothing from which a level follows. These are numbers for planning the
+later experiment. No rule of this step reads them.
+@@@ NEW
+- the spread between the scans of an eye: the square root of S over D. S is the sum, over the
+  four eyes, of the squared distances of every score from the mean of its own eye. D is the
+  sum, over the four eyes, of one less than the number of the eye's scans that have a score:
+  twelve where every scan has one;
+- beside each, the count that it is of: the eyes, and the scans of each eye.
+
+U and L are here the scores in the row "all", U at that end's threshold for U and L at its
+threshold for L: this row and no other, and the two forms above, which are those of
+the spreads of a move (decided since: 14.1). A volume whose score is no number is left out and
+counted. A spread is formed of two numbers or more; where there are fewer, the file says so.
+The file says the forms of its spreads in words (ruling 30). It holds no mean,
+no single score and nothing from which a level follows. These are numbers for planning the
+later experiment. No rule of this step reads them.
+@@@ END

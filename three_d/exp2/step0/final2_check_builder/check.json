@@ -1,0 +1,897 @@
+{
+ "written_utc": "2026-12-06T13:33:47Z",
+ "sha256_of_the_text_i_read": "f8149eca02701dcbaafec2dc03563894efdc62fe1984e68a094d38f5ac5b3316",
+ "verdict": "words to settle: the coordinator can settle them",
+ "the_order_i_would_follow": [
+  "The order of 11.3 as an operator would carry it out, with the three calls of the gate and the coordinator's two lines:",
+  "1. The text is fixed: its digest file stands beside it. The coordinator enters the seeds of 3.2 into the register. [11.3, step 1]",
+  "2. Build: the copy script, `frozen/` and `COPIES.json`; the runner; the changed copies; the new scripts, `second_step0.py` and `run_torch_tests_step0.py` among them. The two runs of the tests, through the runner: pytest under the instrument's Python, `run_torch_tests_step0.py` under the Python with PyTorch. The reading, written into `harness/READING.md`. [step 2]",
+  "3. First call of the gate: points 1 to 5 and 9. It writes `gate/design_in_writing.md`. [step 3]",
+  "4. The 22 eyes, each grown twice: the second growth in `scratch/`, compared, removed. Then the twelve networks with every row drawn, each grown twice; their first growths stand in `scratch/` until they are counted. From the first growth on no addendum. [step 4]",
+  "5. The cache: the mark in `cache/volumes/held/`, 22 truth files, 136 volumes, `index.csv`, `digests.json` with `legacy` of every field. [step 5]",
+  "6. The checks of the 136 scans and of the control; the two counts; the twelve networks are removed. [step 6]",
+  "7. `stops_step0.py` writes `stops.json`. A stop of 7.1 goes to the coordinator here; 7.2 ends the plan with the result. [step 7]",
+  "8. The coordinator writes the first line into `LOG.md`, in its fixed words. Second call of the gate: every point but 11. Then the rehearsal, each training through `start_run.sh`: run A at nice 5; run B at nice 15; run C at nice 5, killed when the line of step 100 for its kept weights stands in its log, its folder moved aside, started again by the same command. Then the two looks of run A by `looks_step0.py`, a call of `second_step0.py` for each, and one call of `moves_step0.py` on these two looks. [step 8]",
+  "9. The coordinator writes the second line. Third call of the gate: point 11, and points 10, 12, 13 and 14 again, with the free memory. Then `start_run.sh` for the short run; when it has ended, `start_run.sh` for the long run. [step 9]",
+  "10. For each of the sixteen looks of the long run and for the end of the short run: `looks_step0.py`, then `second_step0.py`. [step 10]",
+  "11. `moves_step0.py`: the three ties of each run, the two scorers, the digests of the sealed files; then the moves, the spreads at the two ends and the rule of section 8. [step 11]",
+  "12. `result_step0.py`: the result, with points 10 and 12 of the gate held once more. [step 12]",
+  "Where the text would let two operators differ:",
+  "a. Step 8. The text does not say that the two looks of run A, the two calls of the second scorer and a call of the program of the moves belong to the rehearsal. Point 11 of the gate needs all of them before the third call. It does not say in which order A, B and C run, nor whether the looks of A wait for C. No number of the step hangs on that but the seconds a step of run B. (finding 5)",
+  "b. Steps 3, 8 and 9. A call of the gate that does not hold: one operator mends or waits and calls again, another takes 'three times' by its letter. The likely case is point 14 on a shared machine: another training runs, or too little memory is free. (finding 7)",
+  "c. Step 9. The free memory is read at the third call alone. The long run starts 0.6 to 0.7 hours later at the pace of 10.1. (finding 20)",
+  "d. Steps 8 and 9. Whether `start_run.sh` is started by hand and has the runner start the training, or the runner starts `start_run.sh`. The digest in the record of a run hangs on it, and with it the first tie of 6.4. (finding 13)",
+  "e. Step 10. One process of `looks_step0.py` for all seventeen and then seventeen calls of the second scorer, or look by look. The scores are the same. The marks that stand in `sealed/` at once are not: up to 122 MB in the place of the 12 to 30 MB of 10.4. (finding 19)",
+  "f. Step 12. Whether the result searches what the looks and the program of the moves printed after the third call. To the letter it does not. (finding 8)",
+  "After a stop of 7.4, as the text has it:",
+  "g. The script, the gate or the runner that finds the stop ends. Where the stop is written is not said. (finding 2)",
+  "h. The coordinator writes the word into `LOG.md` by a command that reads the clock, in the fixed words.",
+  "i. 'The step does not go on': `result_step0.py` writes the result with the sentence of 9.2, the word, and every part of 11.3 that was not run. A result may also be written while no word is given ('none yet'); whether it is written again after the word is not said.",
+  "j. 'The step goes on: <how>': the operator does what <how> says and takes 11.3 up where it stopped. Here two operators differ most. The script that stopped stops again when it is run again. The gate cannot hold the point that the stop concerns, so `start_run.sh` starts no training. `stops_step0.py` and `moves_step0.py` may not read the word. One operator would go round the gate by hand and write that into `DISCLOSURES.md`; another would take the step for stopped. (findings 1 to 6)",
+  "After a look that was cut, as the text has it:",
+  "k. The same command again. What the look had put into `sealed/` is written over, and its entry in `looks.json` with it. With one process for all seventeen looks 'the same command' makes all seventeen again; with one process a look, the cut one alone.",
+  "l. `LOG.md` says so: by the runner's two lines for the same command. Whether a sentence of its own is written, and by whom, is not said.",
+  "m. A cut call of the second scorer: the same command again, while the marks of its look still stand. If it was cut after it began to remove them, the look itself has to be made again first. (finding 18)",
+  "n. A process that was cut leaves no list of opened files. The result, which holds points 10 and 12 once more for every process after the third call, can name it only by its command line in `LOG.md`; section 13, point 12, says so."
+ ],
+ "passages": [
+  {
+   "change": 1,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": "The SHA-256 of the three files of rulings and of the two texts in final/ was not taken: those files are closed to me. The digest of the text that carried rulings 1 to 21 is the one my task names."
+  },
+  {
+   "change": 2,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": false,
+   "what_is_wrong": "The word can be written as worded. But no program that needs it may read `LOG.md` but the gate, and nothing says how the gate or a script goes on after 'the step goes on' (findings 1 to 5). The words cannot say that the owner gave the word (finding 24), and the form of <time> is open (finding 26)."
+  },
+  {
+   "change": 3,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 4,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 5,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 6,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 7,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 8,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 9,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 10,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 11,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 12,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 13,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 14,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": false,
+   "what_is_wrong": "`stops_step0.py`, in the role `make`, has to write the coordinator's word into `stops.json` and may not read `LOG.md` (finding 3). The row does not name `scratch/` (finding 25)."
+  },
+  {
+   "change": 15,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 16,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 17,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": false,
+   "what_is_wrong": "The role cannot read the word that 6.2 has the program wait for (findings 3 and 5)."
+  },
+  {
+   "change": 18,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 19,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 20,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 21,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 22,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 23,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 24,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 25,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 26,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 27,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 28,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 29,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": "A note for the builder, no fault of the text: a refusal of one of the twelve networks is no refusal of a seed; `places_step0.py` must not take it for one when it reads `eyes.json` (11.1, point 3)."
+  },
+  {
+   "change": 30,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 31,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 32,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 33,
+   "can_be_done_to_the_letter": false,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": "A cut look can be made again as worded. A cut call of the second scorer cannot, in one narrow case: where it had begun to remove the marks (finding 18). Who writes the sentence into `LOG.md` is not said; the runner's two lines for the same command would do."
+  },
+  {
+   "change": 34,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 35,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 36,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": false,
+   "what_is_wrong": "No program is named that holds the logs of A and B against each other, and point 11 of the gate does not list it (finding 11)."
+  },
+  {
+   "change": 37,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 38,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": false,
+   "what_is_wrong": "'As means ... from both scorers': the byte copy of the second scorer writes no mean (finding 17)."
+  },
+  {
+   "change": 39,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 40,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 41,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 42,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 43,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 44,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 45,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": false,
+   "what_is_wrong": "`checks_step0.py` can hold the bytes and stop. But no point of the gate reads it, and nothing says where the stop is written (finding 2)."
+  },
+  {
+   "change": 46,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 47,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 48,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 49,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 50,
+   "can_be_done_to_the_letter": false,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": "The file has a row now and no script of 11.1 writes it (finding 16)."
+  },
+  {
+   "change": 51,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": "What `gate/gate.json` keeps of a call that is made again is not said (finding 7)."
+  },
+  {
+   "change": 52,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 53,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 54,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 55,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 56,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 57,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": "The search of point 11 is not among what is held once more (finding 8)."
+  },
+  {
+   "change": 58,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 59,
+   "can_be_done_to_the_letter": false,
+   "agrees_with_the_text_around_it": false,
+   "what_is_wrong": "No file says that a stop of 7.4 stands, which line it is and with which numbers (finding 2). Whether a stop that the step went on after is told is open (finding 6)."
+  },
+  {
+   "change": 60,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": false,
+   "what_is_wrong": "4.4 keeps the two bounds as well; the new line leaves them out (finding 22)."
+  },
+  {
+   "change": 61,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 62,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 63,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 64,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": false,
+   "what_is_wrong": "The seconds of the first scan of a field do not hold the building of the scene (finding 21). The estimate itself is of the right size by 3D-1's logs."
+  },
+  {
+   "change": 65,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 66,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 67,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": "The list holds command lines of processes that are not the step's, and the gate searches the file (finding 15)."
+  },
+  {
+   "change": 68,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": "The form of <time> is open (finding 26)."
+  },
+  {
+   "change": 69,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 70,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 71,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 72,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": "`shutil.disk_usage(path).free / 1e9` is `places.free_gb` of 3D-1 (`harness/places.py`, line 595). It is the queue and the cache maker that call it, not the guard; the unit is right."
+  },
+  {
+   "change": 73,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": false,
+   "what_is_wrong": "`start_run.sh` and the watcher are not started by the runner under the guard either (finding 13)."
+  },
+  {
+   "change": 74,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 75,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 76,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 77,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": "Built as worded it works with the byte copy: `main()` has these options and reads them from `sys.argv`, so the new script has to set `sys.argv` for the call and put its own back, or the list of opened files would hold the made-up command line (3D-1's guard writes `sys.argv` at the end: `harness/places.py`, lines 672 to 679). `--cells networks` gives the prefix `networks/eye<e>_3mm_fovea`, which is the step's (3.3)."
+  },
+  {
+   "change": 78,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": false,
+   "what_is_wrong": "After the coordinator's word the program has no way to form its moves; that it is called twice is said nowhere (finding 5). 8.2 names 'not read' for fewer cases than this point makes (finding 14)."
+  },
+  {
+   "change": 79,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": false,
+   "what_is_wrong": "Whether `start_run.sh` starts the runner or the runner starts `start_run.sh` is not said, and the first tie of 6.4 hangs on it (finding 13)."
+  },
+  {
+   "change": 80,
+   "can_be_done_to_the_letter": false,
+   "agrees_with_the_text_around_it": false,
+   "what_is_wrong": "'Nothing else' and 'holds point 10 once more' cannot both be done: point 10 now takes the digests of the originals (finding 9). The search of point 11 is not held once more (finding 8)."
+  },
+  {
+   "change": 81,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 82,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 83,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 84,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 85,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": "A note for the builder, no fault of the text: a test that plants such names cannot do it by Python's `open` in a process whose guard has started (the guard refuses the name), and numbers of the closed thousand in the source of a test lie in a text file that the gate searches; by 'What a hit means' they are listed and stop nothing."
+  },
+  {
+   "change": 86,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 87,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": false,
+   "what_is_wrong": "A point that a stop of 7.4 concerns cannot be held after the word 'the step goes on' (finding 1). A call that does not hold has no next step (finding 7). The search of point 11 is not made again after the third call (finding 8)."
+  },
+  {
+   "change": 88,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 89,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 90,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": "What it shows: no Python `open` for writing, and the 61 held originals unchanged. It does not show that no other file was made under 3D-1 by other means; the text does not claim that."
+  },
+  {
+   "change": 91,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": false,
+   "what_is_wrong": "The records of the looks are not said to hold the peak memory (finding 12). Point 11 does not list all that 6.4 asks of the rehearsal (finding 11). The memory is read once for both runs (finding 20)."
+  },
+  {
+   "change": 92,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 93,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": "See finding 20: the free memory is that of the third call, also for the long run."
+  },
+  {
+   "change": 94,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 95,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": "'The rehearsal' has to hold the two looks of run A by both scorers and a call of the program of the moves, or point 11 cannot be held at the third call; the step does not say so (finding 5)."
+  },
+  {
+   "change": 96,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 97,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": "The bound from below is right; the same moves bound a level from above (finding 23)."
+  },
+  {
+   "change": 98,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 99,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 100,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 101,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 102,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  },
+  {
+   "change": 103,
+   "can_be_done_to_the_letter": true,
+   "agrees_with_the_text_around_it": true,
+   "what_is_wrong": ""
+  }
+ ],
+ "findings": [
+  {
+   "sentence": "`start_run.sh` starts a training only where `gate/gate.json` holds the call that covers it with every point held: the second call covers the three trainings of the rehearsal, the third the two runs.",
+   "where": "Finding 1. 11.2, first paragraph (lines 1707 to 1709), read with the head, 'An addendum' (lines 32 to 39), 7.4 (lines 1225 to 1247), 3.4 (lines 563 to 566) and 5.1 (lines 767 to 769). Changes 2, 79 and 87. The words are given as running text; the lines are those of final2/text_of_step_0.md.",
+   "what_is_wrong": "Findings 1 to 6 are one gap in six places. After a stop of 7.4 the coordinator may write 'the step goes on: <how>'. Nothing says what the gate then does with the point that the stop concerns. Built to the letter, that point fails again at the next call, and `start_run.sh` starts no training, whatever the word says. For a stop of 7.1 the text has a way (point 8: `stops.json` 'names the word that let it go on'). For 7.4 it has none. The text itself names stops of 7.4 whose cause stays and after which 'goes on' is the likely word: two growths that differ in the recorded version alone (3.4; points 2 and 6 then never hold), a second making that cannot read a package network at all (5.1; point 8, 'both second makings of section 5 agree', then never holds), a control that passes (point 8). If the coordinator means the other way (where the cause of a stop stays, the only word is 'the step does not go on'), 3.4 and 5.1 should say so, and this finding is settled by that sentence in the place of mine.",
+   "how_i_know": "A reading of every sentence on the word (grep for 'word of the coordinator', 'decided in writing', 'decides in writing', `LOG.md`: lines 33 to 39, 554, 566, 632, 709, 929, 1090, 1097, 1225, 1370, 1400, 2008). None speaks of a point of the gate after a word. Points 2, 6, 8 and 10 to 13 of 11.2 have no clause like the one of point 8 for 7.1.",
+   "how_grave": "would stop the step",
+   "words_to_put_instead": "`start_run.sh` starts a training only where `gate/gate.json` holds the call that covers it with every point held: the second call covers the three trainings of the rehearsal, the third the two runs. A point that fails by a stop of 7.4 which a word of the coordinator has let pass (7.4) is written with its numbers, the stop and the word, and counts as held."
+  },
+  {
+   "sentence": "- the disk below its floor or the step's folder above its bound (section 10).",
+   "where": "Finding 2. 7.4, the last line of its list (line 1247); a new paragraph follows it. Read with 9.2 (lines 1403 to 1406) and the head (lines 35 to 39). Changes 2, 45 and 59. The words are given as running text; the lines are those of final2/text_of_step_0.md.",
+   "what_is_wrong": "The word of the coordinator has a place and fixed words since this mend. The stop itself has neither. (a) `result_step0.py` cannot write 'The step stopped by 7.4: <the line of 7.4, with its numbers>' from a file: the fifteen lines show in different files in different forms (a point of `gate/gate.json`, two digests in `eyes.json`, `legacy` in `cache/digests.json`, a tie in `moves/moves.json`), and several show in no file at all (an eye that the maker refuses, a checked scan with other bytes than its cached volume, the three calls that differ from `checks.run`, a module from another place, a job that the runner refuses for the disk): the script ends, and only what it printed says why. (b) A script that stopped has no way to go on after the word 'the step goes on': run again it finds the same stop and stops again (`checks_step0.py` at the same scan, `make_cache_step0.py` at the same eye, `moves_step0.py` at the same look). Two builders would build two ways, or none.",
+   "how_i_know": "9.1 has `stops.json` for the rules of section 7 as `stops_step0.py` reads them from `checks.json` and `counts.json` (11.1, point 8), once, before the second call. Nothing else is named for a stop that another script finds at another time. In 3D-1 the same kind of stop was a refusal of the queue or an exit code of a job (`run_queue.py`, lines 880 to 945); the step copies no queue.",
+   "how_grave": "a builder has to guess",
+   "words_to_put_instead": "- the disk below its floor or the step's folder above its bound (section 10).\n\nWhatever finds one of these, a script or a call of the gate, prints as its last line \"The step stopped by 7.4: <the line of 7.4, with its numbers>.\" and ends with an error; the runner writes that line with the time into `LOG.md`. One function of `places_step0.py` makes the line, so that a script and the gate write the same line for the same stop. A word of the coordinator answers the stops that stand in `LOG.md` before it and after the word before it. After a word that the step goes on, the script or the call is run again: where it finds a stop whose line stands in `LOG.md` with such a word after it, it goes on past that stop and writes the stop and the word into its record."
+  },
+  {
+   "sentence": "Every role may read `eyes.json`: `places_step0.py` looks there for the refusal of a seed (11.1, point 3).",
+   "where": "Finding 3. 2.3, below the table of the roles (lines 343 to 344), read with the row `make` (line 336), the row `moves` (line 339), 7.1 (lines 1095 to 1098), 6.2 (lines 927 to 929) and 11.2, point 8 (lines 1747 to 1748). Changes 2, 14, 17 and 18. The words are given as running text; the lines are those of final2/text_of_step_0.md.",
+   "what_is_wrong": "The word of the coordinator stands in `LOG.md` 'in these words' so that a program can tell it from other lines. But of the six roles only `gate` may read `LOG.md`. `stops_step0.py` runs in the role `make`, which reads `eyes.json`, `checks/` and `counts/` beside its own: it has to write the word into `stops.json` (7.1: 'Then the word that was given, with its time and who gave it'; 11.2, point 8: `stops.json` 'names the word that let it go on') and cannot read it. `moves_step0.py` is to wait 'until the coordinator has decided in writing' (6.2) and its role cannot read the decision. After a stop of 7.1 that the coordinator lets pass, the second call of the gate then cannot hold point 8.",
+   "how_i_know": "The table of 2.3 as changed (lines 335 to 340) and the sentence below it; the role table is read as a list of what may be opened, as this mend read it when it gave `make` the right to read `checks/` and `counts/` (change 14: '`stops_step0.py` reads what another process wrote').",
+   "how_grave": "a builder has to guess",
+   "words_to_put_instead": "Every role may read `eyes.json`: `places_step0.py` looks there for the refusal of a seed (11.1, point 3). Every role may read `LOG.md` too, for the stops and the words of the coordinator that stand there (7.1, 7.4)."
+  },
+  {
+   "sentence": "8. `stops_step0.py`: reads `checks.json` and `counts.json`, writes `stops.json` with the fixed sentences (section 7).",
+   "where": "Finding 4. 11.1, point 8 (lines 1629 to 1630). Follows from change 2. The words are given as running text; the lines are those of final2/text_of_step_0.md.",
+   "what_is_wrong": "The fixed sentence of 7.1 ends with the word that was given, and point 8 of the gate asks that `stops.json` names it. The word is written after the script has run. So the script runs a second time and reads `LOG.md`; point 8 of 11.1 names neither.",
+   "how_i_know": "7.1 (lines 1095 to 1098), 11.2, point 8, and 11.3, step 7 ('If 7.1 stops the step, it goes to the coordinator here').",
+   "how_grave": "a builder has to guess",
+   "words_to_put_instead": "8. `stops_step0.py`: reads `checks.json` and `counts.json`, writes `stops.json` with the fixed sentences (section 7). After a word of the coordinator on a stop of 7.1 it is run once more, reads the word in `LOG.md`, and writes it into `stops.json` with its time."
+  },
+  {
+   "sentence": "Where a tie does not hold, the scorers disagree or a sealed file has another digest, it forms no move and the result names the stop of 7.4 (ruling 25).",
+   "where": "Finding 5. 11.1, point 11 (lines 1646 to 1648), read with 6.2 (lines 927 to 929), 6.4 (lines 982 to 985) and 11.2, point 11 (line 1758). Change 78. The words are given as running text; the lines are those of final2/text_of_step_0.md.",
+   "what_is_wrong": "Two things. (a) By 6.2 the rule of section 8 'is not read until the coordinator has decided in writing'. After the word the program has to form its moves; the passage gives it no way, and its role cannot read the word (finding 3). (b) The program is called twice: once on the two looks of the rehearsal, before the third call of the gate, which reads what it says (11.2, point 11), and once on the looks of the two runs. The text says so nowhere. In the first call the two runs do not exist, so 'it holds for each of the two runs the three ties' cannot be done there; a builder has to guess that the first call holds no tie and forms no move, and into which file it writes.",
+   "how_i_know": "The three places named; 11.3, step 8, names 'the rehearsal' and no call of the program of the moves.",
+   "how_grave": "a builder has to guess",
+   "words_to_put_instead": "Where a tie does not hold, the scorers disagree or a sealed file has another digest, it forms no move and the result names the stop of 7.4 (ruling 25). After a word that the step goes on it is run again and forms the moves (7.4). The program is called twice: after the two looks of the rehearsal, where it holds no tie, forms no move and writes into `moves/moves.json` what 6.4 asks of those looks, and after the looks of the two runs."
+  },
+  {
+   "sentence": "If a stop of 7.4 stands when the result is written, the result holds what was made until then and says in these words: \"The step stopped by 7.4: <the line of 7.4, with its numbers>. Word of the coordinator: <the word, with its time>.\" Where no word has been given yet, it says \"none yet\" in the place of the word. It names every part of 11.3 that was not run (ruling 30).",
+   "where": "Finding 6. 9.2 (lines 1403 to 1406). Change 59. The words are given as running text; the lines are those of final2/text_of_step_0.md.",
+   "what_is_wrong": "'Stands' can be read two ways. A stop after which the step went on by the coordinator's word: is it told in the result or not? 7.4 says 'None is mended in silence', so it should be told; to the letter of 9.2 it need not be. And the result has no file from which to take the stop (finding 2).",
+   "how_i_know": "9.2 against 7.4 (lines 1225 to 1227) and against the fixed sentence of 7.1, which does tell a stop that was let pass ('The step went on').",
+   "how_grave": "a builder has to guess",
+   "words_to_put_instead": "For every stop of 7.4 that stands in `LOG.md` (7.4), the result says in these words: \"The step stopped by 7.4: <the line of 7.4, with its numbers>. Word of the coordinator: <the word, with its time>.\" Where no word has been given yet, it says \"none yet\" in the place of the word. Where the step did not go on, the result holds what was made until then and names every part of 11.3 that was not run (ruling 30)."
+  },
+  {
+   "sentence": "The gate is called three times (ruling 25).",
+   "where": "Finding 7. 11.2, first sentence (line 1703), read with point 14 (lines 1792 to 1796), point 11 (lines 1763 to 1765) and 9.1 (line 1362). Changes 51, 87, 91 and 93. The words are given as running text; the lines are those of final2/text_of_step_0.md.",
+   "what_is_wrong": "Nothing says what is done when a call does not hold for a cause that is no stop of 7.4 and passes by itself: another training runs on the machine (point 14; the machine is shared), less memory is free at the third call than the peak of run A (points 11 and 14), a test fails (point 9). One operator calls the gate again; another takes 'three times' by its letter and stops. Nor is it said what `gate/gate.json` keeps of a call that was made twice, and which making `start_run.sh` reads.",
+   "how_i_know": "A reading of 11.2 and of every sentence with 'call' (grep: lines 1078, 1362, 1383, 1652 to 1655, 1694, 1703 to 1716, 1765, 1794 to 1796, 1804 to 1812, 1999 to 2001). 7.4 has no line for another training or for too little memory.",
+   "how_grave": "a builder has to guess",
+   "words_to_put_instead": "The gate is called three times (ruling 25). A call that does not hold is made again once what kept it from holding has passed or been mended; `gate/gate.json` keeps every making of a call with its time, and `start_run.sh` reads the last making of the call that covers the training. Where point 14 did not hold, the coordinator's line is written anew before the call is made again."
+  },
+  {
+   "sentence": "After the moves, `result_step0.py` holds points 10 and 12 once more for every process that ran after the third call, and the result says what it found.",
+   "where": "Finding 8. 11.2, second paragraph (lines 1712 to 1713), read with point 11 (lines 1758 to 1761), 9.2 (lines 1382 to 1383), 11.1, point 14, and 14.1, point 6. Changes 57, 80, 87 and 91. The words are given as running text; the lines are those of final2/text_of_step_0.md.",
+   "what_is_wrong": "The search for a printed score (point 11) is made once, at the third call, in what the two looks of the rehearsal printed. The seventeen looks of the two runs, the seventeen calls of the second scorer and the second call of the program of the moves run after that call, and nothing searches what they printed. They are the processes that hold the scores of a trained R. 'A level of R outside `sealed/`' (7.4) can then stand in `opened/<name>.out` and no program of the step finds it. The rehearsal does not stand for them: no tie holds that `looks_step0.py`, `second_step0.py` and `moves_step0.py` are the same files then (the first tie of 6.4 is of `train_step0.py` alone), and the program of the moves takes another way in its second call.",
+   "how_i_know": "11.2 names what is held after the third call: points 10 and 12 by the result, and the ties, the sealed digests and the agreement of the scorers by the program of the moves. The search of point 11 is not among them; 14.1, point 6, places it at point 11 alone.",
+   "how_grave": "a builder has to guess",
+   "words_to_put_instead": "After the moves, `result_step0.py` holds points 10 and 12 once more for every process that ran after the third call, and the result says what it found. It also makes the search of point 11 once more, in what the looks, both scorers included, and the program of the moves printed after the third call; a name of a score that stands there otherwise than the test of 11.1, point 15, allows is a stop of 7.4."
+  },
+  {
+   "sentence": "14. `result_step0.py`: reads the files of the step outside `sealed/` and nothing else;",
+   "where": "Finding 9. 11.1, point 14 (lines 1653 to 1655), against 11.2, point 10 (lines 1753 to 1755). Changes 80 and 90. The words are given as running text; the lines are those of final2/text_of_step_0.md.",
+   "what_is_wrong": "The same point says that the script 'holds points 10 and 12 of the gate once more'. Point 10 now ends: 'every original of section 2 still has its digest'. The originals lie under `S/three_d/exp1` and in the grower: they are no files of the step. So the script cannot read 'nothing else' and hold point 10 whole. One builder takes the digests again; another leaves them out and holds only the records.",
+   "how_i_know": "The two sentences side by side. The role `gate` (2.3, line 340) would allow the reading: 'the originals and the texts of this section, to take their digests'.",
+   "how_grave": "a builder has to guess",
+   "words_to_put_instead": "14. `result_step0.py`: reads the files of the step outside `sealed/` and, to take their digests once more for point 10, the originals of section 2, and nothing else;"
+  },
+  {
+   "sentence": "9. **The tests** of 11.1 pass.",
+   "where": "Finding 10. 11.2, point 9 (line 1750). Not changed itself; changes 75 and 81 give it what it needs. The words are given as running text; the lines are those of final2/text_of_step_0.md.",
+   "what_is_wrong": "Every other point has a file to read since this mend. This one has none. The tests are two runs (pytest under the instrument's Python; `run_torch_tests_step0.py` under the Python with PyTorch). The gate runs under the instrument's Python and the runner starts every process, so the gate is not to start them itself as the gate of 3D-1 did; it has to read what they printed, and the text does not say where.",
+   "how_i_know": "In 3D-1 the gate started the tests with PyTorch itself (`harness/gate.py`, `step_torch_tests`, lines 236 to 254) and read their last line. In the step what a process prints goes to `opened/<name>.out` (11.1, point 2).",
+   "how_grave": "a builder has to guess",
+   "words_to_put_instead": "9. **The tests** of 11.1 pass: the gate reads what the two runs of the tests printed (`opened/<name>.out`; the last line of each counts the tests that passed and that failed)."
+  },
+  {
+   "sentence": "11. **The rehearsal** (6.4): the three digests of the weights are the same; both looks of run A were made;",
+   "where": "Finding 11. 11.2, point 11 (lines 1756 to 1757), against 6.4 (lines 978 to 980). Changes 36 and 91. The words are given as running text; the lines are those of final2/text_of_step_0.md.",
+   "what_is_wrong": "6.4 asks two things more of the rehearsal that no program holds: 'the weights that A kept at step 200 must have it too', and 'The logs of A and B are held against each other in the lines that hold a loss'. Change 36 says the logs 'are held'; it does not say by what. Point 11 lists neither, and the ties of the program of the moves are of the two runs alone.",
+   "how_i_know": "Point 11 word by word against 6.4; 11.1, point 11 (the ties 'for each of the two runs').",
+   "how_grave": "a builder has to guess",
+   "words_to_put_instead": "11. **The rehearsal** (6.4): the three digests of the weights are the same, and the weights that run A kept at step 200 have that digest; the lines of the loss in the logs of A and B are the same but for the seconds; both looks of run A were made;"
+  },
+  {
+   "sentence": "Every script runs with `-B`, is started by the runner of point 2 under the guard of `places_step0.py`, and writes a record with the time and the files that Python opened.",
+   "where": "Finding 12. 11.1, first paragraph (lines 1591 to 1592), against 11.2, point 11 (lines 1761 to 1762). Change 91. The words are given as running text; the lines are those of final2/text_of_step_0.md.",
+   "what_is_wrong": "Point 11 has the gate write 'the peak memory of run A and of its looks, as their records hold it'. Only the record of a training is said to hold the peak memory (2.3, the row of `train.py`). For `looks_step0.py` and `second_step0.py` no sentence says that a record holds it, nor which file the record of a look is (`looks.json` holds 'no score' and a fixed list; the list of opened files lies in `opened/`).",
+   "how_i_know": "2.3 (line 325), 2.4 (lines 375 to 383), 9.1 (lines 1364 and 1369) and 11.1, first paragraph, read for what a record holds. The record of 3D-1's training held no peak memory either (`harness/train.py`, lines 351 to 395).",
+   "how_grave": "a builder has to guess",
+   "words_to_put_instead": "Every script runs with `-B`, is started by the runner of point 2 under the guard of `places_step0.py`, and writes a record with the time, the peak memory of the process and the files that Python opened."
+  },
+  {
+   "sentence": "12. `start_run.sh`, which writes `started.json` and starts a training only where `gate/gate.json` holds the call that covers it (10.3, 11.2), and the watcher that writes `beside.log` (10.3).",
+   "where": "Finding 13. 11.1, point 12 (lines 1649 to 1651), against point 2 (lines 1596 to 1607) and the first paragraph (lines 1591 to 1593). Changes 73, 75 and 79. The words are given as running text; the lines are those of final2/text_of_step_0.md.",
+   "what_is_wrong": "Point 2: the runner 'starts every process of the step' and takes 'the SHA-256 of the script that it starts'. Point 12: `start_run.sh` 'starts a training'. Which starts which is not said. It matters for a number that is held: the record of a run holds 'the SHA-256 of the script as the runner took it' (2.3), and the first tie of 6.4 is 'the same file `train_step0.py` by its digest'. If the runner starts `start_run.sh` and that starts the training, the digest in the record is that of `start_run.sh`. Also 'Every script ... is started by the runner ... under the guard' is true neither of `start_run.sh` nor of the watcher, and change 73 names the runner alone as the exception.",
+   "how_i_know": "The three places side by side. In 3D-1 the shell script started the queue and the queue started the jobs (`harness/start_queue.sh`; `run_queue.py`, lines 937 to 945).",
+   "how_grave": "a builder has to guess",
+   "words_to_put_instead": "12. `start_run.sh`, which is not started by the runner and has no guard: it writes `started.json` and, only where `gate/gate.json` holds the call that covers the training (10.3, 11.2), has the runner start `train_step0.py`, so that the SHA-256 which the runner takes is that of `train_step0.py` (6.4); and the watcher that writes `beside.log` (10.3), which has no guard either."
+  },
+  {
+   "sentence": "If m is no number, because no volume gives a U at both ends, or if the two scorers disagree at an end, the rule is not read and the result says \"not read\", with the reason.",
+   "where": "Finding 14. 8.2, last paragraph (lines 1327 to 1328), against 11.1, point 11 (lines 1646 to 1648) and 6.2 (lines 927 to 929). Change 78. The words are given as running text; the lines are those of final2/text_of_step_0.md.",
+   "what_is_wrong": "By the changed point 11 the program forms no move at all where a tie does not hold, where the scorers disagree at any look, or where a sealed file has another digest. Then there is no m. 8.2 says 'not read' for two cases only, and of the scorers only 'at an end'. So for a tie, a digest, or a disagreement at a look inside the long run the result has no words of section 8.",
+   "how_i_know": "The three places side by side.",
+   "how_grave": "a builder has to guess",
+   "words_to_put_instead": "If m is no number, because no volume gives a U at both ends, or if the program of the moves formed no move (11.1, point 11: a tie that does not hold, two scorers that disagree at a look or at an end, a sealed file with another digest), the rule is not read and the result says \"not read\", with the reason."
+  },
+  {
+   "sentence": "A number of the range is a seed where it stands in the name of a file or of a folder; in a command line; in the column `field` or `instrument_seed` of `index.csv`;",
+   "where": "Finding 15. 11.2, point 12, 'What a hit means' (lines 1780 to 1782), against 10.3 (lines 1535 to 1536) and 9.1 (lines 1363 to 1364, 1367). Change 67. The words are given as running text; the lines are those of final2/text_of_step_0.md.",
+   "what_is_wrong": "`started.json` now holds 'every process of the machine with its command line', and `beside.log` holds processes of the machine too. Both are text files of the step outside `sealed/`, so the gate searches them. A number of the closed thousand in the command line of a process that is not the step's (another job on the shared machine) is then 'in a command line', and by the letter one such hit stops the step. The second thing of point 12 speaks of 'the command lines of every process of the step'; 'What a hit means' does not say 'of the step'. A builder has to guess how the gate reads `started.json`.",
+   "how_i_know": "Point 12 against the new place of the list of the machine's processes. Section 13, point 11, says that the step cannot show what was done outside its scripts; so such a hit can only be listed.",
+   "how_grave": "a builder has to guess",
+   "words_to_put_instead": "A number of the range is a seed where it stands in the name of a file or of a folder; in a command line of a process of the step (the command lines of the other processes of the machine, which `started.json` and `beside.log` hold, are listed as such and stop nothing); in the column `field` or `instrument_seed` of `index.csv`;"
+  },
+  {
+   "sentence": "the asked scans, the printed scans, the control; `checks.json`.",
+   "where": "Finding 16. 11.1, point 6 (lines 1626 to 1627), against 4.3 (lines 692 to 694) and 9.1 (line 1358). Change 50. The words are given as running text; the lines are those of final2/text_of_step_0.md.",
+   "what_is_wrong": "`checks/drawn_numbers_of_a_replacing_eye.json` has a row in 9.1 now, and no script of 11.1 writes it. By 4.3 it is written 'before its first scan is made', that is before the cache; `checks_step0.py` runs after the cache (11.3, steps 5 and 6). A builder has to guess the script and the moment. It only matters where a threshold eye is replaced.",
+   "how_i_know": "11.1, points 4 to 7, read for the file. The numbers need no eye: `volumes.scan_numbers(field, q, family)` (`volumes/volumes.py`, lines 548 to 626).",
+   "how_grave": "a builder has to guess",
+   "words_to_put_instead": "the asked scans, the printed scans, the control; `checks.json`; and, where a threshold eye was replaced, `checks/drawn_numbers_of_a_replacing_eye.json`, in a call of its own before the first scan of that eye is made (4.3)."
+  },
+  {
+   "sentence": "for every volume and as means, at every look and at both ends, from both scorers, but for the score without a threshold, which the first scorer alone has (6.2).",
+   "where": "Finding 17. 6.5, 'Sealed' (lines 1009 to 1010), against 6.2 (lines 903 to 908) and 11.1, point 10 (lines 1632 to 1640). Change 38. The words are given as running text; the lines are those of final2/text_of_step_0.md.",
+   "what_is_wrong": "The sentence says that means lie in `sealed/` 'from both scorers'. The second scorer is the byte copy called by `main()`: it writes the scores of every volume and no mean (`out[\"answers\"][str(directory)] = per_volume`), and by 6.2 nothing else of what a scorer gives is written. So one builder has `second_step0.py` form means and write a second file; another does not.",
+   "how_i_know": "`harness/scores_second.py`, lines 434 to 471: the file holds `shown`, `masks_agree_with_the_truth_files` and `answers` by volume. `scores.mean_of` is the first scorer's (`harness/scores.py`, lines 520 to 529).",
+   "how_grave": "a word",
+   "words_to_put_instead": "for every volume, at every look and at both ends, from both scorers, and as means from the first scorer; the score without a threshold the first scorer alone has (6.2)."
+  },
+  {
+   "sentence": "The same holds for a call of the second scorer (ruling 30).",
+   "where": "Finding 18. 6.2, after 'Twice' (lines 936 to 937), against 11.1, point 10 (lines 1638 to 1639). Change 33. The words are given as running text; the lines are those of final2/text_of_step_0.md.",
+   "what_is_wrong": "A call of the second scorer ends by removing the marks of its look. If it is cut after it began to remove them, 'the same command' scores only the marks that are left and writes a file with fewer volumes over the whole one. The case is narrow (the removal takes a moment), but to the letter the sentence cannot be done there.",
+   "how_i_know": "`scores_second.main()` scores whatever `*_field*_q*.npz` it finds in the folder of the answers (`harness/scores_second.py`, lines 440 to 470) and writes the out file anew (line 471).",
+   "how_grave": "a word",
+   "words_to_put_instead": "The same holds for a call of the second scorer (ruling 30); where it had already removed marks of its look, the look itself is made again first."
+  },
+  {
+   "sentence": "10. The sixteen looks of the long run and the end of the short run, by both scorers, into `sealed/`.",
+   "where": "Finding 19. 11.3, step 10 (lines 1814 to 1815), against 10.4 (line 1562), 6.3 (line 952) and 11.1, point 10. Changes 32 and 77. The words are given as running text; the lines are those of final2/text_of_step_0.md.",
+   "what_is_wrong": "The marks of a look are removed by `second_step0.py`. 10.4 counts the marks 'for four looks of 16 volumes'. That holds only if the looks are made look by look, the first scorer and then the second. The order does not say so, and 6.3 speaks of 'another process, `looks_step0.py`', which can be read as one process for all seventeen. Then the marks of seventeen looks stand at once: 17 x 16 x 0.17 to 0.45 MB = 46 to 122 MB in the place of 12 to 30 MB. The folder still stays below 600 MB by the text's own sizes (at most about 576 MB), so nothing stops; the scores are the same either way.",
+   "how_i_know": "Arithmetic on the row of `sealed/` in 10.4 and on the sum of the table (383 to 483 MB).",
+   "how_grave": "a word",
+   "words_to_put_instead": "10. The sixteen looks of the long run and the end of the short run, by both scorers, into `sealed/`: look by look, the first scorer and then the second, so that no more marks stand at once than 10.4 counts."
+  },
+  {
+   "sentence": "The two runs start only where that much memory, the peak of run A, is free on the machine when point 14 is held at the third call (the line `MemAvailable` of `/proc/meminfo`).",
+   "where": "Finding 20. 11.2, point 11 (lines 1763 to 1765), with 11.3, step 9. Changes 91 and 93; 14.1, point 4, leaves the reading to the coordinator. The words are given as running text; the lines are those of final2/text_of_step_0.md.",
+   "what_is_wrong": "The free memory is read once, at the third call. The long run starts when the short run has ended: 0.6 to 0.7 hours later at the pace of 10.1, and 3.7 to 4.3 hours later at the slow pace of 10.2. Nothing reads the memory again then. The passage can be built as it stands; it holds less for the long run than its words suggest.",
+   "how_i_know": "10.1 (0.60 to 0.69 hours for the short run) and 10.2 (8,000 steps at 1.67 to 1.94 s).",
+   "how_grave": "a word",
+   "words_to_put_instead": "The two runs start only where that much memory, the peak of run A, is free on the machine when point 14 is held at the third call (the line `MemAvailable` of `/proc/meminfo`); `start_run.sh` reads the same line once more before it starts the long run, and refuses while less is free."
+  },
+  {
+   "sentence": "No call of the second scorer with `--cells` was timed by itself: a scene is counted with the seconds of the first scan of a field, which hold the building of the scene and one scan.",
+   "where": "Finding 21. 10.1, below the table (lines 1503 to 1504). Change 64. The words are given as running text; the lines are those of final2/text_of_step_0.md.",
+   "what_is_wrong": "The seconds of the first scan of a field do not hold the building of the scene. The cache maker of 3D-1 opens a field before its first scan, and the scene is built there; the cells of both volumes are made with the truth, also before the first scan. The seconds of a scan are counted inside `volumes.scan` alone: they hold one scan and what the maker keeps once for a field after its cells (the calibre map, the zones, the layers), and in 3D-1 the instrument's own picture of the scan. The number of the row can stay as an estimate (nothing else of the numbers moves); its reason is not what the code times.",
+   "how_i_know": "`harness/make_cache.py`, line 264 (`volumes.open_eye`), line 267 (`joined.truth_of`, which calls `volumes.shown`) and lines 281 and 304 to 306 (`made.seconds`); `volumes/volumes.py`, line 253 (`build_scene` in `open_eye`) and lines 1126 and 1187 (the seconds of a scan). In the cache log of 3D-1 (`harness/make_cache.log`) the gap before a 'truth in' line that the truth does not fill is 1.2 to 2.2 s: that is the opening of a field. The truth of a field took 17.9 to 23.9 s. An upper bound from 3D-1's own queue log (`harness/runs/queue.log`, lines 192 and 193): the second scorer, called once with `--cells` on the two threshold fields with the saved answers of the scored runs, took 43 s in all.",
+   "how_grave": "a word",
+   "words_to_put_instead": "No call of the second scorer with `--cells` was timed by itself: a scene is counted with the seconds of the first scan of a field, as an estimate; those seconds hold one scan and what the maker keeps once for a field, and not the building of the scene, which the cache log of 3D-1 times by no line of its own."
+  },
+  {
+   "sentence": "of check C4, anything but pass or fail, the Dice of its one-line rule on the tail label and the lift (4.4);",
+   "where": "Finding 22. 9.4, first point (lines 1442 to 1443), against 4.4 (lines 733 to 735) and the fixed sentence of 7.1 ('the bound is Y'). Change 60. The words are given as running text; the lines are those of final2/text_of_step_0.md.",
+   "what_is_wrong": "4.4 keeps the Dice and the lift 'with their two bounds'. The new line of 9.4 leaves the bounds out, so to its letter `limit_dice` and `limit_lift` of what `checks.c4` returns would not be written, and the fixed sentence of 7.1 needs the bound.",
+   "how_i_know": "`volumes/checks.py`, lines 386 to 396: `c4` returns `limit_dice` and `limit_lift` beside the Dice and the lift.",
+   "how_grave": "a word",
+   "words_to_put_instead": "of check C4, anything but pass or fail, the Dice of its one-line rule on the tail label and the lift, with their two bounds (4.4);"
+  },
+  {
+   "sentence": "And the moves bound a level from below: no score lies under 0, so the U of the end of the short run is at least the largest fall among the sixteen moves, and so for L and for every row.",
+   "where": "Finding 23. Section 13, point 14 (lines 1935 to 1937). Change 97. The words are given as running text; the lines are those of final2/text_of_step_0.md.",
+   "what_is_wrong": "The arithmetic is right, and it is half of what the moves give away. No score lies above 1 either, so the same moves bound the level from above: the U of the end of the short run is at most 1 less the largest rise. The result carries the limits of section 13 word for word (9.2), so the limit should be told whole.",
+   "how_i_know": "A move is the mean of look less short end (6.5). With every score between 0 and 1: the short end is at least minus the move and at most 1 minus the move, for every look.",
+   "how_grave": "a word",
+   "words_to_put_instead": "And the moves bound a level from both sides: no score lies under 0 or above 1, so the U of the end of the short run is at least the largest fall among the sixteen moves and at most 1 less the largest rise, and so for L and for every row."
+  },
+  {
+   "sentence": "or, after a stop of 7.4, \"Word of the coordinator after the stop of 7.4: the step does not go on. <time>\".",
+   "where": "Finding 24. The head, 'An addendum' (lines 37 to 39), against 7.1 (lines 1090 and 1097 to 1098). Change 2. The words are given as running text; the lines are those of final2/text_of_step_0.md.",
+   "what_is_wrong": "By 7.1 the plan ends 'only by the coordinator's or the owner's word', and the fixed sentence of `stops.json` gives the word 'with its time and who gave it'. The fixed words in `LOG.md` begin 'Word of the coordinator' in every case, so a program cannot tell who gave it.",
+   "how_i_know": "The two places side by side.",
+   "how_grave": "a word",
+   "words_to_put_instead": "or, after a stop of 7.4, \"Word of the coordinator after the stop of 7.4: the step does not go on. <time>\". Where the owner gave the word after a stop of 7.1, the coordinator writes it in the same words with \"of the owner\" in the place of \"of the coordinator\"."
+  },
+  {
+   "sentence": "| `make` | growing; the cache; the checks; the counts; `stops_step0.py` | the grower, to read; `frozen/`; the networks; `cache/`; and, to read, `eyes.json`, `checks/` and `counts/` |",
+   "where": "Finding 25. 2.3, the table of the roles, the row `make` (line 336), against 9.1 (lines 1353 to 1354) and 5.2. Changes 14, 22, 24 and 49. The words are given as running text; the lines are those of final2/text_of_step_0.md.",
+   "what_is_wrong": "The scratch place has a name and a row since this mend, and the row of the role does not name it. `count_step0.py` reads the twelve networks with every row drawn there, and another process wrote them (`grow_step0.py`). 'The networks' most likely means them too; `networks/` in 9.1 is the 22 fields alone.",
+   "how_i_know": "9.1: `networks/` holds 'the four files of each of the 22 fields', `scratch/` 'the second growths and the twelve networks'.",
+   "how_grave": "a word",
+   "words_to_put_instead": "| `make` | growing; the cache; the checks; the counts; `stops_step0.py` | the grower, to read; `frozen/`; the networks, in `networks/` and in `scratch/`; `cache/`; and, to read, `eyes.json`, `checks/` and `counts/` |"
+  },
+  {
+   "sentence": "\"No other training runs on this machine: before the rehearsal. <time>\" and \"No other training runs on this machine: before the two runs. <time>\".",
+   "where": "Finding 26. 10.3, second point (lines 1545 to 1547), with the head (lines 36 to 39). Changes 2 and 68. The words are given as running text; the lines are those of final2/text_of_step_0.md.",
+   "what_is_wrong": "A program holds these lines 'in its fixed words', and the form of <time> is not fixed. A line with a time in another form than the gate looks for is not found, and point 14 fails for no cause.",
+   "how_i_know": "3D-1 wrote its times in one form (`harness/places.py`, `utc()`, line 599); the Status line of this text writes its time in another.",
+   "how_grave": "a word",
+   "words_to_put_instead": "\"No other training runs on this machine: before the rehearsal. <time>\" and \"No other training runs on this machine: before the two runs. <time>\". In these lines and in the words of the coordinator at the head of this text, <time> is in UTC and has the form of `2026-12-06T12:52:14Z`."
+  }
+ ],
+ "found_right": [
+  "The text I read has the SHA-256 that `final2/changed_passages.md` names for it. The difference and the list agree: 54 hunks, 382 added and 151 removed lines; every changed line lies in one of the 103 listed changes, and in the eleven long table rows only the listed words differ. Held by two small scripts (`final2_check_builder/work/added_lines.py`, `rows_diff.py`).",
+  "The held inputs have the digests that the text names, taken again where the files are open to me: the eighteen files of 2.2, 2.3 and 2.5 under 3D-1 that are named singly; the 43 files of the frozen instrument by their one digest; the judged design; the page that went to the owner and its twin; the two files of parameters of the grower; the register's search script. The grower stands at the commit, its tree is clean, and its 52 files of source have the digest of 2.1. 49 + 9 + 3 = 61 files of 3D-1 are held by digest, 43 of them the instrument's, as 14.1, point 8, counts.",
+  "The second scorer (`harness/scores_second.py`) has the options that 11.1, point 10, names: `--truth`, `--answers` (one folder or more) and `--out`, all three required, and `--cells`, `--volumes` and `--tubes` (lines 425 to 432). `main()` reads them from `sys.argv`. With `--cells networks` it looks for `networks/eye<e>_3mm_fovea` (line 447), which is the prefix of 3.3, and makes 'the scan could show' itself for every field whose marks it finds (line 450). Without `--volumes` it reads no tail label (lines 460 to 468). Handed marks with `lumen_l` and `lumen_u` alone, `score` gives exactly the names of 6.2 but the score without a threshold: L and U in three rows with their `.recall`, and the three bands of U with their `.positives` (lines 245 to 275). Its file also holds `shown` and `masks_agree_with_the_truth_files` (lines 435 to 459), as 6.2 now says. It has no score without a threshold.",
+  "The first scorer (`harness/scores.py`): `score_volume` and `area_under_precision_recall` exist under these names (lines 466 and 436). Handed the two lumen marks and no tail label, `score_volume` also gives `L.tolerant` and a `.recall` for every band of U (lines 491 and 141), which the list of 6.2 leaves out. So 'of what the scorer gives only the names of 6.2 are written' has work to do, and the new test of 11.1 holds it. `evaluate.py` names the score `area_under_precision_recall.once` (line 290). `data.save_answers` writes marks in the form that the second scorer reads (`harness/data.py`, lines 101 to 106; `scores_second.read_answer`, lines 410 to 420).",
+  "`scene.legacy` exists: the frozen instrument's `Scene` has the entry `legacy` (`src_octa/src/vivarium_eye_vessels/octa/scene.py`, line 751; set at line 1397). `volumes.open_eye` falls back to the adapter without a word (`volumes/volumes.py`, lines 244 to 250) and keeps the scene with the eye. The cache maker opens every field once and writes `digests.json` after every field (`harness/make_cache.py`, lines 264 and 316 to 327). So changes 13, 25, 26 and 89 can be built as worded.",
+  "By a reading of the frozen `scene.py` (lines 1163 to 1205) the adapter `legacy_network` does not refuse a description that has a format version, as today's instrument does. So `shown_by_the_cells`, which every call with `--cells` runs, can open a network of the package as far as a reading shows. Nothing was run; 5.1 already says that this was not tried.",
+  "`volumes/checks.py`: `run` stands at lines 474 to 499, as 11.1 says. `c4` returns `l_of_the_best_threshold` and, inside `forms`, once for each form of the one-line rule, `l_of_the_best_threshold_with_the_rule` (lines 366 to 396): two numbers of the kind, as changes 7 and 27 now say.",
+  "`harness/train.py`: `fixed_windows_loss` exists (line 289); the log is `log.jsonl` with a line every 50 steps (lines 338 to 348); `generator_seed` gives [0, 90, 8000], [0, 90, 16000] and [0, 91, 200] (lines 62 to 65), and `run_name` gives `R_s90_8000` and `R_s90_16000` (line 58). Its record has no peak memory, no kept weights and no digest of a script; 2.3 lists all three among what the copy may change.",
+  "`harness/places.py`: the guard is an audit hook on `open` (lines 657 to 669). Python hands such a hook the mode of an open with the path, so a refusal of every open for writing under 3D-1 can be built and tested (change 82). The guard knew four roles (line 690). It closed `depth_forms`, `~/.cache/vivarium_eye_vessels` and what `VEV_DATA_DIR` names (lines 619 to 622 and 646 to 649), as change 76 says. `free_gb` is `shutil.disk_usage(path).free / 1e9` (line 595): the unit of change 72.",
+  "`harness/run_queue.py` (lines 914 to 945) set for a job: two threads by `OMP_NUM_THREADS` and `MKL_NUM_THREADS`, the file for the list of opened files, `PYTHONPATH` for a job of the instrument, the niceness, the harness as working folder, and what the job printed into a file of its own. That is the list of 11.1, point 2, with what change 75 adds.",
+  "The way of counting a length in change 28 is that of `S/three_d/exp2_options/package/contact_a.py`, lines 58 to 97: the distance of the two nodes in x, y and depth; the middle within 1.5 mm in x and in y, the edge counted in; the lumen ends at the deeper node plus its radius.",
+  "The clause of the judged design that change 43 quotes has a bracket where the text now puts '[...]' (`judgement.md`, line 247).",
+  "Arithmetic of the changed numbers, worked again. X and Y of 7.2 at 5,382 are 0.0231 and 0.0432, so 0.023 and 0.043. The rows of 10.1 add up to 3.34 to 4.73 hours. 19 x 4 x 3.9 to 11.3 s is 296 to 859 s, 0.08 to 0.24 hours. At the slow pace of 10.2 the scenes take 0.21 to 0.67 hours and the whole step about 14 to 17 hours. The rows of 10.4 add up to 383 to 483 MB; `scratch/` holds at most 99.7 to 117 MB; the folder at its fullest 452 to 546 MB; 34 sets of weights take 12.2 to 15.3 MB.",
+  "Counts that the changed passages name hold everywhere in the text: three calls of the gate in every sentence that speaks of a call; six roles; 19 calls of the second scorer (17 and 2); 34 sets of weights (17 of the long run, 9 of the short, 8 of the rehearsal: run C's first start keeps one before it is killed); thirty-three rulings; eight readings in 14.1; sixteen proposals in 14.2. The head's new clause fits: several proposals of 14.2 carry no mark where they stand (a threshold eye that is replaced, the second making of two masks, the loss of run A held against its look, the fixed sentences of 7.1 and 7.2, what else stops the step).",
+  "Every file that a changed passage names has a row in 9.1. Every script stands in 11.1: `second_step0.py` (point 10), `run_torch_tests_step0.py` (point 15), the copy script (point 1). Every role that a changed passage names stands in the table of 2.3. The new stop, a checked scan with other bytes than its cached volume, stands in the list of 7.4.",
+  "Time and room, the second scorer. 19 calls, each with the scenes of the four development eyes, the masks of four fields and the scores of 16 volumes. The text counts 0.08 to 0.24 hours for the scenes and puts the scoring into its last row (0.05 to 0.15 hours with the moves, the gate and the result). 3D-1's logs bear the size: the opening of an eye took 1.2 to 2.2 s (cache log), and one call of the second scorer with `--cells` on two fields, with the saved answers of the scored runs, took 43 s in all (queue log, lines 192 and 193). So a call on four fields takes at most about 86 s, and the 19 calls at most about 0.45 hours; the text's two rows allow 0.13 to 0.39. The upper end of the sum, 4.7 hours, may be about 0.1 hours short. No rule hangs on it.",
+  "Time and room, memory. About 1 GB for a training is right by the loader: 96 volumes and 96 tail labels of 1.48 MB each (284 MB); the 13 arrays of the 16 truth files as `data.py` keeps them (about 20 MB a field, 314 MB); the targets (71 MB); and PyTorch. `MemAvailable` read 15,556,744 kB of 16,473,424 kB a few minutes before this file was written.",
+  "Time and room, disk. The new files (what the processes printed, `harness/READING.md`, six `started.json` of about 0.07 MB, the marks) fit the new row of 1 to 3 MB. The step's folder held 2.4 MB a few minutes before this file was written, all of it written before the step, as 10.4 says (2 to 3 MB); 12.0 GB were free on its disk by `shutil.disk_usage`."
+ ],
+ "not_checked": [
+  "The SHA-256 of the three files of rulings, of `final/mended_text_of_step_0.md`, of `final/text_of_step_0.md` and of the draft, which the head and 2.5 name: those files are closed to me. The gate takes the digests of the rulings at its first call (point 3); one `sha256sum` before the text is fixed settles them.",
+  "Whether each change carries its ruling or its finding as it was worded: I read the text without its history. That is the other reader's question.",
+  "Nothing was run: no eye grown, no scan made, no call of the second scorer timed. The seconds of a call with `--cells`, the peak memory of a training, and whether `shown_by_the_cells` reads a network of the package are read from the code and from 3D-1's logs, not measured.",
+  "G 26.7 um and r 0.79 of scan 0 of eye 2001 (change 42): `volumes.scan_numbers` would give them from the field, the number and the family; I did not run it.",
+  "The Python that holds PyTorch, and everything else under `S/octa/eval`: closed to me. That it has no pytest and holds PyTorch 2.15.0+cpu is taken from 3D-1's own files (`harness/conftest.py`, `harness/timing.json`).",
+  "The register and its entries; the grower's code and its document (`capillaries.network`, `eye_layers`, `stems`, `halo`, `docs/model.md`): no changed passage rests on them beyond what 2.5 holds by digest.",
+  "The sentences that did not change were read once, for the step as a whole, and not checked one by one. Where a finding names an unchanged sentence, a changed passage meets it there.",
+  "The three closed files of 7.1 and the closed folders: not opened, not listed, not searched."
+ ]
+}

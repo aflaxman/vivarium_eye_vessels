@@ -1,0 +1,71 @@
+{
+ "mode": "ends",
+ "network": "eye6001_3mm_fovea",
+ "preset": "angiovue_3mm",
+ "groups": {
+  "bed_0": {
+   "tubes_pi_r2_length_mm3": 0.0033785748729155064,
+   "free_ends_in_field": 247,
+   "half_balls_at_free_ends_mm3": 1.9403794853359388e-05,
+   "tubes_and_free_ends_mm3": 0.003397978667768866,
+   "nodes_in_field": 8399,
+   "nodes_where_three_or_more_pieces_meet": 9
+  },
+  "bed_1": {
+   "tubes_pi_r2_length_mm3": 0.02984665774680614,
+   "free_ends_in_field": 83,
+   "half_balls_at_free_ends_mm3": 2.345904788548298e-05,
+   "tubes_and_free_ends_mm3": 0.02987011679469162,
+   "nodes_in_field": 34486,
+   "nodes_where_three_or_more_pieces_meet": 3782
+  },
+  "bed_2": {
+   "tubes_pi_r2_length_mm3": 0.008778297077453671,
+   "free_ends_in_field": 64,
+   "half_balls_at_free_ends_mm3": 4.160527553650985e-06,
+   "tubes_and_free_ends_mm3": 0.008782457605007322,
+   "nodes_in_field": 24516,
+   "nodes_where_three_or_more_pieces_meet": 2435
+  },
+  "bed_3": {
+   "tubes_pi_r2_length_mm3": 0.008564379537548088,
+   "free_ends_in_field": 57,
+   "half_balls_at_free_ends_mm3": 5.275084984570723e-06,
+   "tubes_and_free_ends_mm3": 0.008569654622532659,
+   "nodes_in_field": 20411,
+   "nodes_where_three_or_more_pieces_meet": 1921
+  },
+  "bed_4": {
+   "tubes_pi_r2_length_mm3": 0.003771078319395614,
+   "free_ends_in_field": 1033,
+   "half_balls_at_free_ends_mm3": 0.00024105576132168655,
+   "tubes_and_free_ends_mm3": 0.0040121340807173006,
+   "nodes_in_field": 4181,
+   "nodes_where_three_or_more_pieces_meet": 15
+  },
+  "capillaries": {
+   "tubes_pi_r2_length_mm3": 0.027473891701638324,
+   "free_ends_in_field": 1477,
+   "half_balls_at_free_ends_mm3": 0.00010532200919045794,
+   "tubes_and_free_ends_mm3": 0.027579213710828783,
+   "nodes_in_field": 78185,
+   "nodes_where_three_or_more_pieces_meet": 7110
+  },
+  "arteries_and_veins": {
+   "tubes_pi_r2_length_mm3": 0.026865095852480703,
+   "free_ends_in_field": 778,
+   "half_balls_at_free_ends_mm3": 0.00012980554235007867,
+   "tubes_and_free_ends_mm3": 0.026994901394830784,
+   "nodes_in_field": 14425,
+   "nodes_where_three_or_more_pieces_meet": 461
+  },
+  "all": {
+   "tubes_pi_r2_length_mm3": 0.05433898755411903,
+   "free_ends_in_field": 0,
+   "half_balls_at_free_ends_mm3": 0.0,
+   "tubes_and_free_ends_mm3": 0.05433898755411903,
+   "nodes_in_field": 90553,
+   "nodes_where_three_or_more_pieces_meet": 9073
+  }
+ }
+}

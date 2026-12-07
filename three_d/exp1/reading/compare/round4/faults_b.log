@@ -1,0 +1,86 @@
+b01 noticed | word in 2 | else in 2 | by the answer in 2 | loose: a mean at its margin counts
+b02 NOT NOTICED | word in 0 | else in 0 | by the answer in 0 | loose: a d_i of exactly 0 counts
+b03 noticed | word in 1 | else in 0 | by the answer in 1 | loose: a mean at twice the standard deviation counts
+b04 noticed | word in 1 | else in 3 | by the answer in 1 | strict: a d_i at b does not stay
+b05 noticed | word in 1 | else in 102 | by the answer in 77 | n for n - 1 in the standard deviation
+b06 noticed | word in 80 | else in 7 | by the answer in 87 | 'both' for 'either' in the pass of S4
+b07 noticed | word in 15 | else in 1 | by the answer in 16 | 'either' for 'both' in the fail of S4
+b08 noticed | word in 1 | else in 0 | by the answer in 1 | 'either' for 'both' in the fail of S3
+b09 noticed | word in 1 | else in 0 | by the answer in 1 | the pass of S3 without 'both in that one score'
+b10 noticed | word in 5 | else in 0 | by the answer in 5 | a guard left out: an arm without its twin is given a word
+b11 noticed | word in 2 | else in 0 | by the answer in 2 | a guard left out: not trained out at 4,000 steps and given a word
+b12 noticed | word in 2 | else in 0 | by the answer in 2 | a guard left out: the wiring half reads K2 with the largest vessel only
+b13 noticed | word in 3 | else in 0 | by the answer in 3 | a guard left out: the depth half reads K2 with the largest vessel only
+b14 noticed | word in 2 | else in 0 | by the answer in 2 | a guard left out: the pass of S5 reads K2 with the largest vessel only
+b15 noticed | word in 80 | else in 23 | by the answer in 88 | a margin of the neighbouring row: S4 counts at +0.05
+b16 noticed | word in 1 | else in 93 | by the answer in 1 | a bound of the neighbouring row: S1 stays at or below 0.05
+b17 noticed | word in 84 | else in 12 | by the answer in 85 | a bound of the neighbouring row: S2 stays at or below 0.02
+b18 noticed | word in 1 | else in 102 | by the answer in 2 | a margin of the neighbouring half: the wiring half counts at +0.02
+b19 noticed | word in 95 | else in 8 | by the answer in 96 | a margin of the neighbouring row: S5 counts at +0.05
+b20 noticed | word in 103 | else in 4 | by the answer in 107 | the wrong scorer: the second scorer's file is read
+b21 noticed | word in 0 | else in 3 | by the answer in 3 | the rate e not read: 'shortcut' with every pass
+b22 noticed | word in 0 | else in 1 | by the answer in 1 | the rate e not read on the U marks where the pass was earned in U
+b23 noticed | word in 0 | else in 1 | by the answer in 1 | the rate e read against X alone
+b24 noticed | word in 1 | else in 22 | by the answer in 23 | seeds called without the spread above half the margin
+b25 noticed | word in 0 | else in 1 | by the answer in 1 | seeds called by the spread of a difference that is decided
+b26 noticed | word in 0 | else in 1 | by the answer in 1 | seeds called by a difference that calls none (the rate e, 2D-P beside)
+b27 noticed | word in 2 | else in 0 | by the answer in 2 | a cut arm given a word: S3 after the cut of seeds 1 and 2 of Z
+b28 noticed | word in 1 | else in 1 | by the answer in 2 | a cut arm given a word: S4 after the cut of seeds 1 and 2 of N
+b29 noticed | word in 2 | else in 0 | by the answer in 2 | a cut arm given a word: the wiring half after the cut of seeds 1 and 2 of N
+b30 noticed | word in 2 | else in 0 | by the answer in 2 | 'not decided: X was cut' not said
+b31 noticed | word in 3 | else in 1 | by the answer in 4 | the capillary row not read in the pass of S1
+b32 noticed | word in 3 | else in 0 | by the answer in 3 | the fail of S1 without 'H counts' (something to learn)
+b33 noticed | word in 3 | else in 0 | by the answer in 3 | the pass of S2 without the ceiling
+b34 noticed | word in 1 | else in 0 | by the answer in 1 | the tie of S2 turned to 'fail': counts without a ceiling fails
+b35 noticed | word in 1 | else in 5 | by the answer in 3 | the tie of 'within' turned: the ends are within
+b36 noticed | word in 2 | else in 4 | by the answer in 4 | the tie of 'within' turned: the size of the sum
+b37 noticed | word in 2 | else in 3 | by the answer in 2 | the tie of S5 turned: the fail reads K2 in its first form
+b38 noticed | word in 1 | else in 0 | by the answer in 1 | 'either' for 'both' in the fail of the depth half
+b39 noticed | word in 3 | else in 1 | by the answer in 4 | A26 (1): a row that fails by the other reading of a place calls seeds
+b40 noticed | word in 1 | else in 0 | by the answer in 1 | A26 (2): a half that did not call takes its word from five seeds
+b41 noticed | word in 1 | else in 0 | by the answer in 1 | A26 (2): a half that did not call keeps its word of three seeds whatever five say
+b42 noticed | word in 1 | else in 1 | by the answer in 2 | A26 (3): a score of S2 that is not read calls seeds
+b43 noticed | word in 1 | else in 1 | by the answer in 2 | A26 (4): a test on two d_i
+b44 noticed | word in 0 | else in 1 | by the answer in 1 | A26 (19 (b)): a test on three d_i where five seeds are asked
+b45 noticed | word in 0 | else in 1 | by the answer in 1 | A26 (8): 'tubes teach more' not said beside a pass
+b46 noticed | word in 0 | else in 3 | by the answer in 3 | A26 (9): 2D-P read at 2,000 steps where it was trained again
+b47 noticed | word in 0 | else in 1 | by the answer in 1 | A26 (13): seeds called after a cut of seeds 1 and 2
+b48 noticed | word in 0 | else in 4 | by the answer in 4 | A26 (14): the halves of S4-K hold a word of the reading under the guard
+b49 noticed | word in 1 | else in 0 | by the answer in 1 | A26 (17): seeds 3 and 4 taken at other steps where the row's are not there
+b50 noticed | word in 3 | else in 0 | by the answer in 3 | A26 (17): seeds 3 and 4 taken at 4,000 steps wherever the arm was trained again
+b51 noticed | word in 1 | else in 0 | by the answer in 1 | A26 (19 (c)): a truth value taken as a number of cuts
+b52 noticed | word in 1 | else in 0 | by the answer in 1 | A26 (19 (c)): a cut written 3.0 taken as cut 3
+b53 noticed | word in 0 | else in 1 | by the answer in 1 | A26 (20 (a)): the runs of 2,000 steps of 2D-P read where those of 4,000 are not there
+b54 noticed | word in 9 | else in 0 | by the answer in 9 | A26 (12, 20 (b)): a row whose best rule is not named is read all the same
+b55 noticed | word in 0 | else in 4 | by the answer in 1 | 'not decided' of a difference that counts at -m
+b56 noticed | word in 0 | else in 103 | by the answer in 0 | what a 'no' would have caught given beside a difference that counts
+b57 noticed | word in 7 | else in 4 | by the answer in 8 | a word from five seeds for a row that did not call
+b58 noticed | word in 0 | else in 5 | by the answer in 5 | the arms of a reading, for seeds 3 and 4, cut to two
+b59 noticed | word in 4 | else in 8 | by the answer in 9 | a guard left out: a row read at 2,000 steps though an arm is not trained out
+b60 noticed | word in 95 | else in 1 | by the answer in 96 | 'all four' for 'at least one of the four' in the pass of S5
+b61 noticed | word in 5 | else in 3 | by the answer in 8 | 'any' for 'every one of the four' in the fail of S5
+b62 noticed | word in 1 | else in 0 | by the answer in 1 | 'either' for 'both' in the fail of the wiring half
+b63 noticed | word in 11 | else in 0 | by the answer in 11 | 'either' for 'both' in the pass of S2
+b64 noticed | word in 0 | else in 89 | by the answer in 0 | 'both' for 'either' in the sentence of S2x on one fixed physics
+b65 noticed | word in 0 | else in 1 | by the answer in 0 | 'either' for 'both' in the sentence of S2x on random physics
+b66 noticed | word in 0 | else in 101 | by the answer in 1 | a fail read off the mean without its spread
+b67 noticed | word in 9 | else in 5 | by the answer in 13 | once the standard deviation for twice
+b68 noticed | word in 0 | else in 1 | by the answer in 0 | the rows: a mean of exactly 0 disagrees
+b69 noticed | word in 0 | else in 4 | by the answer in 0 | a word of the guard carries the sentences of a word
+b70 noticed | word in 0 | else in 6 | by the answer in 6 | the word with the thresholds of eye 6006 read from the row's own thresholds
+b71 noticed | word in 1 | else in 0 | by the answer in 1 | the fail of S1 read in L alone
+b72 noticed | word in 0 | else in 1 | by the answer in 1 | 'nothing to learn' read in L alone
+b73 noticed | word in 2 | else in 0 | by the answer in 2 | A26 (19 (a)): the best rule is asked by its name only, not its entry and its number
+b74 noticed | word in 1 | else in 0 | by the answer in 1 | A26 (19 (a)): the entry of the best rule is asked, its number is not
+b75 noticed | word in 1 | else in 0 | by the answer in 1 | an empty text is taken for the name of a best rule
+b76 noticed | word in 2 | else in 0 | by the answer in 2 | A26 (21 (a)): S2 is not read where a number that S1 alone reads has no score
+b77 noticed | word in 2 | else in 0 | by the answer in 2 | A26 (19 (a)): S1 is read where the best rule of a capillary number has no score
+b78 noticed | word in 4 | else in 90 | by the answer in 29 | the size of a difference taken for the difference (a d_i below 0 read as above 0)
+b79 noticed | word in 0 | else in 103 | by the answer in 93 | a bound of the neighbouring row: S2x within 0.05 of 0
+b80 noticed | word in 1 | else in 0 | by the answer in 1 | the capillary row of U not read in the pass of S1 (the capillary row of L alone)
+b81 noticed | word in 16 | else in 87 | by the answer in 102 | the first side of a difference read from one seed for every seed
+b82 noticed | word in 3 | else in 0 | by the answer in 3 | a word that is no rule's (the prior by sample) is taken for a best rule
+b83 noticed | word in 1 | else in 0 | by the answer in 1 | a zero before the number of a rule is taken for its name
+b84 noticed | word in 2 | else in 0 | by the answer in 2 | the word of a rule is matched at its start only (what comes after it is not read)
+b85 noticed | word in 1 | else in 0 | by the answer in 1 | the word of a rule may end with a line end ('$' for the end of the text)
+exit 0 18:29:02

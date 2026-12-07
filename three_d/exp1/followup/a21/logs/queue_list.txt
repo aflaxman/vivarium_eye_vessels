@@ -1,0 +1,35 @@
+  1      rules: search on eye 6006
+  2      train 2D-V_s0
+  3      train 2D-V_s1
+  4      train 2D-V_s2
+  5      train 2D-P_s0
+  6      train 2D-P_s1
+  7      train 2D-P_s2
+  8      train R_s0
+  9      train H_s0
+ 10      train N_s0
+ 11      train Z_s0
+ 12      train X_s0
+ 13      train R0_s0
+ 14      train R_s0_4000
+ 15      train H_s0_4000
+ 16      train N_s0_4000
+ 17      train Z_s0_4000
+ 18      train X_s0_4000
+ 19      train R0_s0_4000
+ 20      train 2D-V_s0_4000
+ 21      train 2D-P_s0_4000
+ 22      the word 'trained out' at 2,000 steps
+ 23      train R_s1
+ 24      train H_s1
+ 25      train N_s1
+ 26      train Z_s1
+ 27      train X_s1
+ 28      train R0_s1
+ 29      train R_s2
+ 30      train H_s2
+ 31      train N_s2
+ 32      train Z_s2
+ 33      train X_s2
+ 34      train R0_s2
+ 35      (jobs that follow from the word 'trained out')

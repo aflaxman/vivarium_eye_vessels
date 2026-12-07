@@ -1,0 +1,1931 @@
+{
+ "passes": true,
+ "scans": 30,
+ "families_not_made": [],
+ "passes_by_family_and_check": {
+  "as_built": {
+   "C1": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "C2": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "C3": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "C4": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "fixed": {
+   "C1": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "C2": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "C3": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "C4": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "random": {
+   "C1": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "C2": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "C3": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "C4": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "held": {
+   "C1": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "C2": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "C3": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "C4": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "random_notail": {
+   "C1": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "C2": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "C3": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "C4": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ "passes_by_family_and_part": {
+  "as_built": {
+   "C2a": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "C2b": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "C2c": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "C3i": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "C3ii": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "fixed": {
+   "C2a": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "C2b": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "C2c": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "C3i": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "C3ii": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "random": {
+   "C2a": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "C2b": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "C2c": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "C3i": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "C3ii": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "held": {
+   "C2a": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "C2b": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "C2c": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "C3i": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "C3ii": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "random_notail": {
+   "C2a": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "C2b": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "C2c": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "C3i": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "C3ii": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ "fixed_random_held_pass_C1_to_C4": true,
+ "fixed_random_held_read_a_pair_in_every_scan": true,
+ "pairs_of_samples_read_by_family": {
+  "as_built": {
+   "C1": [
+    13,
+    13,
+    13,
+    13,
+    13,
+    13
+   ],
+   "C2a": [
+    18,
+    18,
+    18,
+    18,
+    18,
+    18
+   ],
+   "C2b": [
+    13,
+    13,
+    13,
+    13,
+    13,
+    13
+   ]
+  },
+  "fixed": {
+   "C1": [
+    13,
+    13,
+    13,
+    13,
+    13,
+    13
+   ],
+   "C2a": [
+    18,
+    18,
+    18,
+    18,
+    18,
+    18
+   ],
+   "C2b": [
+    13,
+    13,
+    13,
+    13,
+    13,
+    13
+   ]
+  },
+  "random": {
+   "C1": [
+    13,
+    13,
+    13,
+    14,
+    12,
+    13
+   ],
+   "C2a": [
+    18,
+    18,
+    18,
+    18,
+    18,
+    18
+   ],
+   "C2b": [
+    13,
+    13,
+    13,
+    13,
+    13,
+    13
+   ]
+  },
+  "held": {
+   "C1": [
+    14,
+    14,
+    14,
+    14,
+    14,
+    14
+   ],
+   "C2a": [
+    18,
+    18,
+    18,
+    18,
+    18,
+    18
+   ],
+   "C2b": [
+    13,
+    13,
+    13,
+    13,
+    13,
+    13
+   ]
+  },
+  "random_notail": {
+   "C1": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "C2a": [
+    18,
+    18,
+    18,
+    18,
+    18,
+    18
+   ],
+   "C2b": [
+    13,
+    13,
+    13,
+    13,
+    13,
+    13
+   ]
+  }
+ },
+ "as_built_fails_in_every_scan": {
+  "C1": true,
+  "C2": true,
+  "C3": true,
+  "C4": true,
+  "C3 by its second half": true
+ },
+ "the_first_half_of_C3_alone_would_pass_as_built_in_scans": 6,
+ "scans_without_tails_pass_printed_and_not_asked": {
+  "C1": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "C2": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "C3": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "C4": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "seconds_C1_to_C4": 140.7,
+ "C5": {
+  "passes": true,
+  "scan": 0,
+  "families": [
+   "as_built",
+   "fixed",
+   "held",
+   "random",
+   "random_notail"
+  ],
+  "families_without_a_first_run": [],
+  "passes_a": true,
+  "same_digests_without_the_truth_directory": {
+   "as_built": {
+    "volume": true,
+    "tail_free": true
+   },
+   "fixed": {
+    "volume": true,
+    "tail_free": true
+   },
+   "random": {
+    "volume": true,
+    "tail_free": true
+   },
+   "held": {
+    "volume": true,
+    "tail_free": true
+   },
+   "random_notail": {
+    "volume": true,
+    "tail_free": true
+   }
+  },
+  "imports_of_the_truth_in_volumes_py": [],
+  "imports_by_a_name_made_at_run_time": [],
+  "modules_loaded_from_truth": [],
+  "files_opened_in_truth": [],
+  "files_opened_by_the_second_run": 1131
+ },
+ "by_scan": [
+  {
+   "family": "as_built",
+   "q": 0,
+   "instrument_seed": 600600,
+   "passes": {
+    "C1": false,
+    "C2": false,
+    "C3": false,
+    "C4": false
+   },
+   "passes_by_part": {
+    "C2a": false,
+    "C2b": false,
+    "C2c": false,
+    "C3i": true,
+    "C3ii": false
+   },
+   "pairs_of_samples_read": {
+    "C1": 13,
+    "C2a": 18,
+    "C2b": 13
+   },
+   "C1": 0.9999750348496453,
+   "C2a": 1.0,
+   "C2b": 1.0,
+   "C2c": [
+    [
+     0.315,
+     0.813
+    ],
+    [
+     0.3195,
+     0.777
+    ]
+   ],
+   "C3i": [
+    0.3217516447368421,
+    0.1196789516966759
+   ],
+   "C3ii": 0.9566464631254,
+   "C4_dice_on_the_tail_label": 0.8311916476823139,
+   "C4_lift": 0.20301798002296345,
+   "volume_sha256": "ae121ad25fa368664af364c479ee347c19a2a115ba83734ce82532d298b47c99"
+  },
+  {
+   "family": "fixed",
+   "q": 0,
+   "instrument_seed": 600600,
+   "passes": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true
+   },
+   "passes_by_part": {
+    "C2a": true,
+    "C2b": true,
+    "C2c": true,
+    "C3i": true,
+    "C3ii": true
+   },
+   "pairs_of_samples_read": {
+    "C1": 13,
+    "C2a": 18,
+    "C2b": 13
+   },
+   "C1": 0.55013352323383,
+   "C2a": 0.5038694726581017,
+   "C2b": 0.013236433314758921,
+   "C2c": [
+    [
+     1.0191,
+     1.028
+    ],
+    [
+     0.9583,
+     0.9943
+    ]
+   ],
+   "C3i": [
+    0.47695204293628807,
+    0.13643741343490304
+   ],
+   "C3ii": 0.0,
+   "C4_dice_on_the_tail_label": 0.15187563287930728,
+   "C4_lift": 0.0013851323034490548,
+   "volume_sha256": "9b8d975634c35863e08b82da097ff8ab50690b1c9e92f90c00584501e6d25b97"
+  },
+  {
+   "family": "random",
+   "q": 0,
+   "instrument_seed": 600600,
+   "passes": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true
+   },
+   "passes_by_part": {
+    "C2a": true,
+    "C2b": true,
+    "C2c": true,
+    "C3i": true,
+    "C3ii": true
+   },
+   "pairs_of_samples_read": {
+    "C1": 13,
+    "C2a": 18,
+    "C2b": 13
+   },
+   "C1": 0.6375791745043415,
+   "C2a": 0.42200159018721833,
+   "C2b": -0.01396760322576244,
+   "C2c": [
+    [
+     1.0169,
+     1.0292
+    ],
+    [
+     0.9592,
+     0.9943
+    ]
+   ],
+   "C3i": [
+    0.4693884175900277,
+    0.13223089075484765
+   ],
+   "C3ii": 0.0,
+   "C4_dice_on_the_tail_label": 0.10593755707978257,
+   "C4_lift": -0.005339591640963981,
+   "volume_sha256": "431d4b848d4b84853aaea469ed42d79fd689d14ce5a460303089b5f2f12409f7"
+  },
+  {
+   "family": "held",
+   "q": 0,
+   "instrument_seed": 600600,
+   "passes": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true
+   },
+   "passes_by_part": {
+    "C2a": true,
+    "C2b": true,
+    "C2c": true,
+    "C3i": true,
+    "C3ii": true
+   },
+   "pairs_of_samples_read": {
+    "C1": 14,
+    "C2a": 18,
+    "C2b": 13
+   },
+   "C1": 0.7822137541129689,
+   "C2a": 0.3963085209902336,
+   "C2b": -0.0483577278782885,
+   "C2c": [
+    [
+     0.7347,
+     0.5406
+    ],
+    [
+     0.6739,
+     0.4874
+    ]
+   ],
+   "C3i": [
+    0.46614222645429365,
+    0.13042384435595566
+   ],
+   "C3ii": 0.0,
+   "C4_dice_on_the_tail_label": 0.08397033109348497,
+   "C4_lift": 0.0015888170603596263,
+   "volume_sha256": "a59a8694a4a3f79666a50fff1c1a848a9cca7d21ce6fd6a3590313db50c4c90e"
+  },
+  {
+   "family": "random_notail",
+   "q": 0,
+   "instrument_seed": 600600,
+   "passes": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true
+   },
+   "passes_by_part": {
+    "C2a": true,
+    "C2b": true,
+    "C2c": true,
+    "C3i": true,
+    "C3ii": true
+   },
+   "pairs_of_samples_read": {
+    "C1": 0,
+    "C2a": 18,
+    "C2b": 13
+   },
+   "C1": null,
+   "C2a": 0.42200159018721833,
+   "C2b": -0.01396760322576244,
+   "C2c": [
+    [
+     1.0169,
+     1.0292
+    ],
+    [
+     0.9592,
+     0.9943
+    ]
+   ],
+   "C3i": [
+    0.4693884175900277,
+    0.13223089075484765
+   ],
+   "C3ii": 0.0,
+   "C4_dice_on_the_tail_label": 0.0,
+   "C4_lift": -0.007458474252747371,
+   "volume_sha256": "a8b67c2df0b3f9c00f8693e940d4fd4b87ae0d2f22797a0dd6975f4b1917b55b"
+  },
+  {
+   "family": "as_built",
+   "q": 1,
+   "instrument_seed": 600601,
+   "passes": {
+    "C1": false,
+    "C2": false,
+    "C3": false,
+    "C4": false
+   },
+   "passes_by_part": {
+    "C2a": false,
+    "C2b": false,
+    "C2c": false,
+    "C3i": true,
+    "C3ii": false
+   },
+   "pairs_of_samples_read": {
+    "C1": 13,
+    "C2a": 18,
+    "C2b": 13
+   },
+   "C1": 0.9999869637488474,
+   "C2a": 1.0,
+   "C2b": 1.0,
+   "C2c": [
+    [
+     0.3133,
+     0.8055
+    ],
+    [
+     0.3159,
+     0.7734
+    ]
+   ],
+   "C3i": [
+    0.3160058864265928,
+    0.11974928583795014
+   ],
+   "C3ii": 0.9582050220231149,
+   "C4_dice_on_the_tail_label": 0.8309482936130081,
+   "C4_lift": 0.20307714628788032,
+   "volume_sha256": "1ff3b51ffbf8d5162a08912074d7ef224c10ef937613277530b1d6f94e3ed8ad"
+  },
+  {
+   "family": "fixed",
+   "q": 1,
+   "instrument_seed": 600601,
+   "passes": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true
+   },
+   "passes_by_part": {
+    "C2a": true,
+    "C2b": true,
+    "C2c": true,
+    "C3i": true,
+    "C3ii": true
+   },
+   "pairs_of_samples_read": {
+    "C1": 13,
+    "C2a": 18,
+    "C2b": 13
+   },
+   "C1": 0.5464394554334511,
+   "C2a": 0.49711436537957465,
+   "C2b": 0.018777209793906065,
+   "C2c": [
+    [
+     1.0239,
+     1.0262
+    ],
+    [
+     0.9688,
+     0.9973
+    ]
+   ],
+   "C3i": [
+    0.48291421398891965,
+    0.13590720221606647
+   ],
+   "C3ii": 0.0,
+   "C4_dice_on_the_tail_label": 0.15121840361457384,
+   "C4_lift": 0.0016312510794787016,
+   "volume_sha256": "40e0eec54de84c79f519bb3fccb385fd9fbbafe38ba30d6bbff502102ef831d7"
+  },
+  {
+   "family": "random",
+   "q": 1,
+   "instrument_seed": 600601,
+   "passes": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true
+   },
+   "passes_by_part": {
+    "C2a": true,
+    "C2b": true,
+    "C2c": true,
+    "C3i": true,
+    "C3ii": true
+   },
+   "pairs_of_samples_read": {
+    "C1": 13,
+    "C2a": 18,
+    "C2b": 13
+   },
+   "C1": 0.21898396045395824,
+   "C2a": 0.5987994741347492,
+   "C2b": 0.016485742436195196,
+   "C2c": [
+    [
+     1.0234,
+     1.0272
+    ],
+    [
+     0.9717,
+     1.0044
+    ]
+   ],
+   "C3i": [
+    0.4984093663434903,
+    0.13876926073407203
+   ],
+   "C3ii": 0.0,
+   "C4_dice_on_the_tail_label": 0.06521600713125975,
+   "C4_lift": -0.0039937579440151305,
+   "volume_sha256": "d49d9b5622c36932d09f0688efd6e715ff034089b073cbb487e1963f191a880c"
+  },
+  {
+   "family": "held",
+   "q": 1,
+   "instrument_seed": 600601,
+   "passes": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true
+   },
+   "passes_by_part": {
+    "C2a": true,
+    "C2b": true,
+    "C2c": true,
+    "C3i": true,
+    "C3ii": true
+   },
+   "pairs_of_samples_read": {
+    "C1": 14,
+    "C2a": 18,
+    "C2b": 13
+   },
+   "C1": 0.2493800546409692,
+   "C2a": 0.20831302123625706,
+   "C2b": -0.013113125672809794,
+   "C2c": [
+    [
+     0.7294,
+     0.5374
+    ],
+    [
+     0.6816,
+     0.4892
+    ]
+   ],
+   "C3i": [
+    0.45178324099722994,
+    0.12878722299168974
+   ],
+   "C3ii": 0.0,
+   "C4_dice_on_the_tail_label": 0.05490597954321647,
+   "C4_lift": -0.0014183207674296483,
+   "volume_sha256": "056ee364722e2f39a55f85682032d5fead98425d7e8c59a18e0cb60921a594bb"
+  },
+  {
+   "family": "random_notail",
+   "q": 1,
+   "instrument_seed": 600601,
+   "passes": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true
+   },
+   "passes_by_part": {
+    "C2a": true,
+    "C2b": true,
+    "C2c": true,
+    "C3i": true,
+    "C3ii": true
+   },
+   "pairs_of_samples_read": {
+    "C1": 0,
+    "C2a": 18,
+    "C2b": 13
+   },
+   "C1": null,
+   "C2a": 0.5987994741347492,
+   "C2b": 0.016485742436195196,
+   "C2c": [
+    [
+     1.0234,
+     1.0272
+    ],
+    [
+     0.9717,
+     1.0044
+    ]
+   ],
+   "C3i": [
+    0.4984093663434903,
+    0.13876926073407203
+   ],
+   "C3ii": 0.0,
+   "C4_dice_on_the_tail_label": 0.0,
+   "C4_lift": -0.003181476827084584,
+   "volume_sha256": "a788f67014e09309975e285ff1175684d218f627e671a4f160488fd79b798ebd"
+  },
+  {
+   "family": "as_built",
+   "q": 2,
+   "instrument_seed": 600602,
+   "passes": {
+    "C1": false,
+    "C2": false,
+    "C3": false,
+    "C4": false
+   },
+   "passes_by_part": {
+    "C2a": false,
+    "C2b": false,
+    "C2c": false,
+    "C3i": true,
+    "C3ii": false
+   },
+   "pairs_of_samples_read": {
+    "C1": 13,
+    "C2a": 18,
+    "C2b": 13
+   },
+   "C1": 0.9999633666432877,
+   "C2a": 1.0,
+   "C2b": 1.0,
+   "C2c": [
+    [
+     0.3111,
+     0.8036
+    ],
+    [
+     0.3161,
+     0.7731
+    ]
+   ],
+   "C3i": [
+    0.31755323753462605,
+    0.11926235716759002
+   ],
+   "C3ii": 0.957399390129127,
+   "C4_dice_on_the_tail_label": 0.8313275517619214,
+   "C4_lift": 0.20226155299134946,
+   "volume_sha256": "c83030b31ff8e1d0ff8b7c95856f2477c130bee53da494feae97f708cc9ee1e5"
+  },
+  {
+   "family": "fixed",
+   "q": 2,
+   "instrument_seed": 600602,
+   "passes": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true
+   },
+   "passes_by_part": {
+    "C2a": true,
+    "C2b": true,
+    "C2c": true,
+    "C3i": true,
+    "C3ii": true
+   },
+   "pairs_of_samples_read": {
+    "C1": 13,
+    "C2a": 18,
+    "C2b": 13
+   },
+   "C1": 0.546418099005743,
+   "C2a": 0.5006230724185485,
+   "C2b": 0.007154414241407928,
+   "C2c": [
+    [
+     1.0284,
+     1.0292
+    ],
+    [
+     0.9649,
+     0.9986
+    ]
+   ],
+   "C3i": [
+    0.4788889369806094,
+    0.1359044970567867
+   ],
+   "C3ii": 0.0,
+   "C4_dice_on_the_tail_label": 0.15100674583835638,
+   "C4_lift": 0.0009241218704328369,
+   "volume_sha256": "a95626ce839e80cc59b66d429f27c2f8597a6df9940d6c59d7eb580f51bf5210"
+  },
+  {
+   "family": "random",
+   "q": 2,
+   "instrument_seed": 600602,
+   "passes": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true
+   },
+   "passes_by_part": {
+    "C2a": true,
+    "C2b": true,
+    "C2c": true,
+    "C3i": true,
+    "C3ii": true
+   },
+   "pairs_of_samples_read": {
+    "C1": 13,
+    "C2a": 18,
+    "C2b": 13
+   },
+   "C1": 0.8733935226704528,
+   "C2a": 0.37384353085872013,
+   "C2b": -0.038630199167519176,
+   "C2c": [
+    [
+     1.033,
+     1.0378
+    ],
+    [
+     0.9632,
+     0.991
+    ]
+   ],
+   "C3i": [
+    0.4623117209141274,
+    0.13190627164127425
+   ],
+   "C3ii": 0.0,
+   "C4_dice_on_the_tail_label": 0.09657358985638909,
+   "C4_lift": -0.00605069321766738,
+   "volume_sha256": "a141518a3432bc6398a0f5eefe2cb67366fba648f725549dde73e8794a3050b1"
+  },
+  {
+   "family": "held",
+   "q": 2,
+   "instrument_seed": 600602,
+   "passes": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true
+   },
+   "passes_by_part": {
+    "C2a": true,
+    "C2b": true,
+    "C2c": true,
+    "C3i": true,
+    "C3ii": true
+   },
+   "pairs_of_samples_read": {
+    "C1": 14,
+    "C2a": 18,
+    "C2b": 13
+   },
+   "C1": 0.49554389801939075,
+   "C2a": 0.33822153391041265,
+   "C2b": -0.039628756677997784,
+   "C2c": [
+    [
+     0.7409,
+     0.5427
+    ],
+    [
+     0.6779,
+     0.4881
+    ]
+   ],
+   "C3i": [
+    0.4617165858725762,
+    0.12949867988227146
+   ],
+   "C3ii": 0.0,
+   "C4_dice_on_the_tail_label": 0.060349594436386704,
+   "C4_lift": -0.003928653190211406,
+   "volume_sha256": "ccdc9e42a7143e87587f59dc5b1ebc57b351a8f6f31316ec6b7e0c3c35744c8d"
+  },
+  {
+   "family": "random_notail",
+   "q": 2,
+   "instrument_seed": 600602,
+   "passes": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true
+   },
+   "passes_by_part": {
+    "C2a": true,
+    "C2b": true,
+    "C2c": true,
+    "C3i": true,
+    "C3ii": true
+   },
+   "pairs_of_samples_read": {
+    "C1": 0,
+    "C2a": 18,
+    "C2b": 13
+   },
+   "C1": null,
+   "C2a": 0.37384353085872013,
+   "C2b": -0.038630199167519176,
+   "C2c": [
+    [
+     1.033,
+     1.0378
+    ],
+    [
+     0.9632,
+     0.991
+    ]
+   ],
+   "C3i": [
+    0.4623117209141274,
+    0.13190627164127425
+   ],
+   "C3ii": 0.0,
+   "C4_dice_on_the_tail_label": 0.0,
+   "C4_lift": -0.005843256437599975,
+   "volume_sha256": "5010ef552722f152954891619481facba566ef0f5de91a68dcd5dc84e89feaf1"
+  },
+  {
+   "family": "as_built",
+   "q": 3,
+   "instrument_seed": 600603,
+   "passes": {
+    "C1": false,
+    "C2": false,
+    "C3": false,
+    "C4": false
+   },
+   "passes_by_part": {
+    "C2a": false,
+    "C2b": false,
+    "C2c": false,
+    "C3i": true,
+    "C3ii": false
+   },
+   "pairs_of_samples_read": {
+    "C1": 13,
+    "C2a": 18,
+    "C2b": 13
+   },
+   "C1": 0.999980118555831,
+   "C2a": 1.0,
+   "C2b": 1.0,
+   "C2c": [
+    [
+     0.3082,
+     0.7966
+    ],
+    [
+     0.3145,
+     0.7718
+    ]
+   ],
+   "C3i": [
+    0.31431786703601106,
+    0.11888092970914127
+   ],
+   "C3ii": 0.9574897413695742,
+   "C4_dice_on_the_tail_label": 0.8316999028483762,
+   "C4_lift": 0.20207244307675537,
+   "volume_sha256": "0e34c96372d2d6934a2485cc85bb20eaef6ec860533c419aede7d5b799f66b7c"
+  },
+  {
+   "family": "fixed",
+   "q": 3,
+   "instrument_seed": 600603,
+   "passes": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true
+   },
+   "passes_by_part": {
+    "C2a": true,
+    "C2b": true,
+    "C2c": true,
+    "C3i": true,
+    "C3ii": true
+   },
+   "pairs_of_samples_read": {
+    "C1": 13,
+    "C2a": 18,
+    "C2b": 13
+   },
+   "C1": 0.5405654255329067,
+   "C2a": 0.5040955339370456,
+   "C2b": 0.010675281888934478,
+   "C2c": [
+    [
+     1.0382,
+     1.0391
+    ],
+    [
+     0.9748,
+     1.004
+    ]
+   ],
+   "C3i": [
+    0.4806527008310249,
+    0.13481431786703602
+   ],
+   "C3ii": 0.0,
+   "C4_dice_on_the_tail_label": 0.1514467642338173,
+   "C4_lift": 0.0017400373255493928,
+   "volume_sha256": "02fca613a0fe01ba9e20e92b10cbfe1a1c6de6020473ac91e1b204b8ea1baa18"
+  },
+  {
+   "family": "random",
+   "q": 3,
+   "instrument_seed": 600603,
+   "passes": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true
+   },
+   "passes_by_part": {
+    "C2a": true,
+    "C2b": true,
+    "C2c": true,
+    "C3i": true,
+    "C3ii": true
+   },
+   "pairs_of_samples_read": {
+    "C1": 14,
+    "C2a": 18,
+    "C2b": 13
+   },
+   "C1": 0.2734596670165528,
+   "C2a": 0.49984939025190156,
+   "C2b": 0.03522037796179274,
+   "C2c": [
+    [
+     1.0349,
+     1.0364
+    ],
+    [
+     0.9724,
+     0.9998
+    ]
+   ],
+   "C3i": [
+    0.48416940789473684,
+    0.13574489265927978
+   ],
+   "C3ii": 0.0,
+   "C4_dice_on_the_tail_label": 0.04461863129333735,
+   "C4_lift": -0.002127194018764489,
+   "volume_sha256": "5a46c6ad52b2b4617a322878ca7d223e2dedce8a5dc71141b2e060cee0e3c8ff"
+  },
+  {
+   "family": "held",
+   "q": 3,
+   "instrument_seed": 600603,
+   "passes": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true
+   },
+   "passes_by_part": {
+    "C2a": true,
+    "C2b": true,
+    "C2c": true,
+    "C3i": true,
+    "C3ii": true
+   },
+   "pairs_of_samples_read": {
+    "C1": 14,
+    "C2a": 18,
+    "C2b": 13
+   },
+   "C1": 0.5775483992045458,
+   "C2a": 0.7102933253877318,
+   "C2b": 0.036260065041698465,
+   "C2c": [
+    [
+     0.7442,
+     0.5372
+    ],
+    [
+     0.6806,
+     0.491
+    ]
+   ],
+   "C3i": [
+    0.5216845567867036,
+    0.14428778566481995
+   ],
+   "C3ii": 0.0,
+   "C4_dice_on_the_tail_label": 0.07133347796931087,
+   "C4_lift": -0.003148485996851247,
+   "volume_sha256": "485a200a279e0e77735ef8b91891931a2a7896f21011abf1d53e32d227d487d2"
+  },
+  {
+   "family": "random_notail",
+   "q": 3,
+   "instrument_seed": 600603,
+   "passes": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true
+   },
+   "passes_by_part": {
+    "C2a": true,
+    "C2b": true,
+    "C2c": true,
+    "C3i": true,
+    "C3ii": true
+   },
+   "pairs_of_samples_read": {
+    "C1": 0,
+    "C2a": 18,
+    "C2b": 13
+   },
+   "C1": null,
+   "C2a": 0.49984939025190156,
+   "C2b": 0.03522037796179274,
+   "C2c": [
+    [
+     1.0349,
+     1.0364
+    ],
+    [
+     0.9724,
+     0.9998
+    ]
+   ],
+   "C3i": [
+    0.48416940789473684,
+    0.13574489265927978
+   ],
+   "C3ii": 0.0,
+   "C4_dice_on_the_tail_label": 0.0,
+   "C4_lift": -0.0023680084541805035,
+   "volume_sha256": "67f7d9e1086b0466f3e015454c97fe08286c23f023ea1bfe55554779be7b7905"
+  },
+  {
+   "family": "as_built",
+   "q": 4,
+   "instrument_seed": 600604,
+   "passes": {
+    "C1": false,
+    "C2": false,
+    "C3": false,
+    "C4": false
+   },
+   "passes_by_part": {
+    "C2a": false,
+    "C2b": false,
+    "C2c": false,
+    "C3i": true,
+    "C3ii": false
+   },
+   "pairs_of_samples_read": {
+    "C1": 13,
+    "C2a": 18,
+    "C2b": 13
+   },
+   "C1": 0.9999846702809867,
+   "C2a": 1.0,
+   "C2b": 1.0,
+   "C2c": [
+    [
+     0.3143,
+     0.8126
+    ],
+    [
+     0.3152,
+     0.7713
+    ]
+   ],
+   "C3i": [
+    0.3156704466759003,
+    0.12016858552631579
+   ],
+   "C3ii": 0.9572864510785679,
+   "C4_dice_on_the_tail_label": 0.8314097830932146,
+   "C4_lift": 0.20153380213691036,
+   "volume_sha256": "44590dd544e1bf9f8d9c68b6a5d689815574aa894c2ab15825c6b8b640996759"
+  },
+  {
+   "family": "fixed",
+   "q": 4,
+   "instrument_seed": 600604,
+   "passes": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true
+   },
+   "passes_by_part": {
+    "C2a": true,
+    "C2b": true,
+    "C2c": true,
+    "C3i": true,
+    "C3ii": true
+   },
+   "pairs_of_samples_read": {
+    "C1": 13,
+    "C2a": 18,
+    "C2b": 13
+   },
+   "C1": 0.5522355136427304,
+   "C2a": 0.49466739240564234,
+   "C2b": 0.004384871282228995,
+   "C2c": [
+    [
+     1.0272,
+     1.031
+    ],
+    [
+     0.9661,
+     0.9962
+    ]
+   ],
+   "C3i": [
+    0.4835959141274238,
+    0.1361560768698061
+   ],
+   "C3ii": 0.0,
+   "C4_dice_on_the_tail_label": 0.15103036493615318,
+   "C4_lift": 0.0008481237524720076,
+   "volume_sha256": "50ae3f5fc04371b6eae55d79766954108115660d1e48f4df8d818cedb1c8209c"
+  },
+  {
+   "family": "random",
+   "q": 4,
+   "instrument_seed": 600604,
+   "passes": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true
+   },
+   "passes_by_part": {
+    "C2a": true,
+    "C2b": true,
+    "C2c": true,
+    "C3i": true,
+    "C3ii": true
+   },
+   "pairs_of_samples_read": {
+    "C1": 12,
+    "C2a": 18,
+    "C2b": 13
+   },
+   "C1": 0.5375680838846264,
+   "C2a": 0.20510079200277756,
+   "C2b": -0.02536500886166891,
+   "C2c": [
+    [
+     1.0233,
+     1.0306
+    ],
+    [
+     0.9698,
+     0.994
+    ]
+   ],
+   "C3i": [
+    0.45039819944598336,
+    0.12752120844875348
+   ],
+   "C3ii": 0.0,
+   "C4_dice_on_the_tail_label": 0.030456602491754418,
+   "C4_lift": -0.011860486114913749,
+   "volume_sha256": "52037333678f0af7c5cf66886c837c977b8901ad9c34ecd2e16d6c397b3b5b55"
+  },
+  {
+   "family": "held",
+   "q": 4,
+   "instrument_seed": 600604,
+   "passes": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true
+   },
+   "passes_by_part": {
+    "C2a": true,
+    "C2b": true,
+    "C2c": true,
+    "C3i": true,
+    "C3ii": true
+   },
+   "pairs_of_samples_read": {
+    "C1": 14,
+    "C2a": 18,
+    "C2b": 13
+   },
+   "C1": 0.2688000314103327,
+   "C2a": 0.24236524892986708,
+   "C2b": -0.015592944535768604,
+   "C2c": [
+    [
+     0.7328,
+     0.5374
+    ],
+    [
+     0.6797,
+     0.4881
+    ]
+   ],
+   "C3i": [
+    0.4495217278393352,
+    0.1302453038434903
+   ],
+   "C3ii": 0.0,
+   "C4_dice_on_the_tail_label": 0.05097709404762791,
+   "C4_lift": -0.00416720093924422,
+   "volume_sha256": "f4d349000673f126cd968c7af41ec742190b9c3666bd43223aa0b253a1509c1a"
+  },
+  {
+   "family": "random_notail",
+   "q": 4,
+   "instrument_seed": 600604,
+   "passes": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true
+   },
+   "passes_by_part": {
+    "C2a": true,
+    "C2b": true,
+    "C2c": true,
+    "C3i": true,
+    "C3ii": true
+   },
+   "pairs_of_samples_read": {
+    "C1": 0,
+    "C2a": 18,
+    "C2b": 13
+   },
+   "C1": null,
+   "C2a": 0.20510079200277756,
+   "C2b": -0.02536500886166891,
+   "C2c": [
+    [
+     1.0233,
+     1.0306
+    ],
+    [
+     0.9698,
+     0.994
+    ]
+   ],
+   "C3i": [
+    0.45039819944598336,
+    0.12752120844875348
+   ],
+   "C3ii": 0.0,
+   "C4_dice_on_the_tail_label": 0.0,
+   "C4_lift": -0.009499291832083312,
+   "volume_sha256": "55dce2f49c5fe2e1d421377a2dba9d5221007e56282670243f95726de2171165"
+  },
+  {
+   "family": "as_built",
+   "q": 5,
+   "instrument_seed": 600605,
+   "passes": {
+    "C1": false,
+    "C2": false,
+    "C3": false,
+    "C4": false
+   },
+   "passes_by_part": {
+    "C2a": false,
+    "C2b": false,
+    "C2c": false,
+    "C3i": true,
+    "C3ii": false
+   },
+   "pairs_of_samples_read": {
+    "C1": 13,
+    "C2a": 18,
+    "C2b": 13
+   },
+   "C1": 0.9998418132371989,
+   "C2a": 1.0,
+   "C2b": 1.0,
+   "C2c": [
+    [
+     0.3133,
+     0.813
+    ],
+    [
+     0.3166,
+     0.7733
+    ]
+   ],
+   "C3i": [
+    0.3147290512465374,
+    0.11886199359418283
+   ],
+   "C3ii": 0.957903851221624,
+   "C4_dice_on_the_tail_label": 0.8311901922391297,
+   "C4_lift": 0.20206245240213289,
+   "volume_sha256": "c9ef702abe04fa9a8555a4bab6618516aea3df7b6d686ff6aadff9d6a73fbf45"
+  },
+  {
+   "family": "fixed",
+   "q": 5,
+   "instrument_seed": 600605,
+   "passes": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true
+   },
+   "passes_by_part": {
+    "C2a": true,
+    "C2b": true,
+    "C2c": true,
+    "C3i": true,
+    "C3ii": true
+   },
+   "pairs_of_samples_read": {
+    "C1": 13,
+    "C2a": 18,
+    "C2b": 13
+   },
+   "C1": 0.546514818838234,
+   "C2a": 0.5001394653167076,
+   "C2b": 0.009447479731731049,
+   "C2c": [
+    [
+     1.0335,
+     1.0385
+    ],
+    [
+     0.9644,
+     0.9929
+    ]
+   ],
+   "C3i": [
+    0.48089075484764543,
+    0.1355798779432133
+   ],
+   "C3ii": 0.0,
+   "C4_dice_on_the_tail_label": 0.15101401976380344,
+   "C4_lift": 0.0012687187807378653,
+   "volume_sha256": "ecb327205003eae2baca038240b6fe5483216430a028c765507576f4bc88067b"
+  },
+  {
+   "family": "random",
+   "q": 5,
+   "instrument_seed": 600605,
+   "passes": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true
+   },
+   "passes_by_part": {
+    "C2a": true,
+    "C2b": true,
+    "C2c": true,
+    "C3i": true,
+    "C3ii": true
+   },
+   "pairs_of_samples_read": {
+    "C1": 13,
+    "C2a": 18,
+    "C2b": 13
+   },
+   "C1": 0.21830232568353758,
+   "C2a": 0.32965963345064275,
+   "C2b": -0.006682828881959176,
+   "C2c": [
+    [
+     1.0299,
+     1.0386
+    ],
+    [
+     0.9684,
+     0.9966
+    ]
+   ],
+   "C3i": [
+    0.4616516620498615,
+    0.13227958362188366
+   ],
+   "C3ii": 0.0,
+   "C4_dice_on_the_tail_label": 0.10590940342975577,
+   "C4_lift": 0.0008433189009885433,
+   "volume_sha256": "2e709478e8c8c280e39a2a3ba419e764bd7380922fc72c83b84d6a216005190c"
+  },
+  {
+   "family": "held",
+   "q": 5,
+   "instrument_seed": 600605,
+   "passes": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true
+   },
+   "passes_by_part": {
+    "C2a": true,
+    "C2b": true,
+    "C2c": true,
+    "C3i": true,
+    "C3ii": true
+   },
+   "pairs_of_samples_read": {
+    "C1": 14,
+    "C2a": 18,
+    "C2b": 13
+   },
+   "C1": 0.6669311399058406,
+   "C2a": 0.5616827877594948,
+   "C2b": -0.025936918476843228,
+   "C2c": [
+    [
+     0.7398,
+     0.5437
+    ],
+    [
+     0.6792,
+     0.4887
+    ]
+   ],
+   "C3i": [
+    0.4853488573407202,
+    0.1375194771468144
+   ],
+   "C3ii": 0.0,
+   "C4_dice_on_the_tail_label": 0.07316712112668416,
+   "C4_lift": -0.001420260805225948,
+   "volume_sha256": "3af865057e06942327d4c0dceb617eb0863a078ea9906c37e3408aa650f31f0e"
+  },
+  {
+   "family": "random_notail",
+   "q": 5,
+   "instrument_seed": 600605,
+   "passes": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true
+   },
+   "passes_by_part": {
+    "C2a": true,
+    "C2b": true,
+    "C2c": true,
+    "C3i": true,
+    "C3ii": true
+   },
+   "pairs_of_samples_read": {
+    "C1": 0,
+    "C2a": 18,
+    "C2b": 13
+   },
+   "C1": null,
+   "C2a": 0.32965963345064275,
+   "C2b": -0.006682828881959176,
+   "C2c": [
+    [
+     1.0299,
+     1.0386
+    ],
+    [
+     0.9684,
+     0.9966
+    ]
+   ],
+   "C3i": [
+    0.4616516620498615,
+    0.13227958362188366
+   ],
+   "C3ii": 0.0,
+   "C4_dice_on_the_tail_label": 0.0,
+   "C4_lift": -0.005000484894144952,
+   "volume_sha256": "dcc9403010f7f4cec41390d17a846c3cafa32afc900d13a357bd5358700a0a69"
+  }
+ ],
+ "script": "followup/hold2/checks_eye_6006.py",
+ "written": "2026-12-05T09:20:06Z",
+ "seconds": 160.9
+}

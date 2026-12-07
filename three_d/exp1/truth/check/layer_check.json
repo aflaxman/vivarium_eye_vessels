@@ -1,0 +1,58 @@
+{
+ "script": "check/layer_check.py",
+ "eye": 6001,
+ "preset": "angiovue_3mm",
+ "frame": {
+  "nodes_in_field": 95489,
+  "largest_distance_to_the_a_scan_centre_um": [
+   4.93419691357272,
+   4.934170506373681
+  ],
+  "half_an_a_scan_um": 4.934210526315789,
+  "depth_same_as_node_table": true,
+  "row_0_is_superior": true,
+  "column_0_has_the_smallest_x": true
+ },
+ "model": {
+  "surfaces": [
+   "ILM",
+   "NFL_GCL",
+   "GCL_IPL",
+   "IPL_INL",
+   "INL_OPL",
+   "OPL_ONL",
+   "RPE",
+   "BM"
+  ],
+  "voxels": 4158720,
+  "layers_that_differ": 0,
+  "lumen_voxels_by_layer": {
+   "NFL": 54953,
+   "GCL": 141664,
+   "IPL": 71647,
+   "INL": 104012,
+   "OPL": 33060
+  }
+ },
+ "experiment": {
+  "surfaces": [
+   "ILM",
+   "NFL_GCL",
+   "GCL_IPL",
+   "IPL_INL",
+   "INL_OPL",
+   "OPL_ONL",
+   "RPE",
+   "BM"
+  ],
+  "voxels": 1478656,
+  "layers_that_differ": 0,
+  "lumen_voxels_by_layer": {
+   "NFL": 33953,
+   "GCL": 77587,
+   "IPL": 46680,
+   "INL": 63251,
+   "OPL": 22559
+  }
+ }
+}

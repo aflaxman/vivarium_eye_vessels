@@ -1,0 +1,14 @@
+began Sat Dec  5 16:43:48 UTC 2026
+08_the_freeze_reads_another_name: 7 tests failed (['7 failed, 14 passed, 3 deselected in 6.93s']); quick exit 1 ['quick: 995 of the sweep differ, 462 of the other words']
+09_a_cut_arm_given_seeds: 2 tests failed (['2 failed, 19 passed, 3 deselected in 8.12s']); quick exit 1 ['quick: 192 of the sweep differ, 152 of the other words']
+10_an_arm_of_one_seed_given_seeds: 2 tests failed (['2 failed, 19 passed, 3 deselected in 8.66s']); quick exit 1 ['quick: 0 of the sweep differ, 300 of the other words']
+11_s2x_let_through: 1 tests failed (['1 failed, 20 passed, 3 deselected in 9.94s']); quick exit 1 ['quick: 256 of the sweep differ, 230 of the other words']
+12_the_2d_arm_forgotten: 9 tests failed (['9 failed, 12 passed, 3 deselected in 4.19s']); quick exit 1 ['quick: 384 of the sweep differ, 464 of the other words']
+13_the_threshold_job_with_the_steps_of_the_arm: 5 tests failed (['5 failed, 16 passed, 3 deselected in 7.44s']); quick exit 1 ['quick: 310 of the sweep differ, 420 of the other words']
+14_the_test_job_with_the_steps_of_the_arm: 5 tests failed (['5 failed, 16 passed, 3 deselected in 7.14s']); quick exit 1 ['quick: 310 of the sweep differ, 420 of the other words']
+15_the_scorers_handed_the_answers_of_the_arm: 1 tests failed (['1 failed, 20 passed, 3 deselected in 10.70s']); quick exit 1 ['quick: 310 of the sweep differ, 420 of the other words']
+16_the_training_with_the_steps_of_the_arm: 9 tests failed (['9 failed, 12 passed, 3 deselected in 7.57s']); quick exit 1 ['quick: 310 of the sweep differ, 420 of the other words']
+17_the_first_arm_of_the_row_alone: 12 tests failed (['12 failed, 9 passed, 3 deselected in 6.78s']); quick exit 1 ['quick: 435 of the sweep differ, 266 of the other words']
+18_the_steps_of_rows_that_do_not_read_the_arm: 6 tests failed (['6 failed, 15 passed, 3 deselected in 7.02s']); quick exit 1 ['quick: 108 of the sweep differ, 42 of the other words']
+19_both_steps_where_one_is_asked: 14 tests failed (['14 failed, 7 passed, 3 deselected in 5.37s']); quick exit 1 ['quick: 995 of the sweep differ, 462 of the other words']
+exit 0 Sat Dec  5 16:50:36 UTC 2026

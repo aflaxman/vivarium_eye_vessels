@@ -1,0 +1,32 @@
+6001 0 as_built C1-C2-C3-C4-C2a-C2b-C2c-C3i+C3ii- C1 1.0000 (v2 wording 1.000, T 1.000) C2 a 1.000 b 1.000 c [(0.3015, 0.7813), (0.3256, 0.7803)] C3 i 0.127/0.113 ii 0.951 C4 dice 0.835 lift +0.202 s 3.01
+6001 0 fixed C1+C2+C3+C4+C2a+C2b+C2c+C3i+C3ii+ C1 0.5584 (v2 wording 0.514, T 0.956) C2 a 0.494 b 0.012 c [(1.0232, 1.0231), (0.9508, 0.9947)] C3 i 0.487/0.130 ii 0.000 C4 dice 0.157 lift +0.001 s 2.56
+6001 0 random C1+C2+C3+C4+C2a+C2b+C2c+C3i+C3ii+ C1 0.3871 (v2 wording 0.351, T 0.940) C2 a 0.611 b 0.028 c [(1.0313, 1.0291), (0.9443, 0.9914)] C3 i 0.505/0.134 ii 0.000 C4 dice 0.101 lift -0.001 s 1.45
+6001 0 held C1+C2+C3+C4+C2a+C2b+C2c+C3i+C3ii+ C1 0.4843 (v2 wording 0.460, T 0.914) C2 a 0.426 b -0.032 c [(0.7401, 0.5406), (0.6692, 0.4928)] C3 i 0.477/0.126 ii 0.000 C4 dice 0.064 lift -0.001 s 3.22
+6001 0 random_notail C1+C2+C3+C4+C2a+C2b+C2c+C3i+C3ii+ C1 none (v2 wording none, T none) C2 a 0.611 b 0.028 c [(1.0313, 1.0291), (0.9443, 0.9914)] C3 i 0.505/0.134 ii 0.000 C4 dice 0.000 lift -0.005 s 1.47
+6001 1 as_built C1-C2-C3-C4-C2a-C2b-C2c-C3i+C3ii- C1 1.0000 (v2 wording 1.000, T 1.000) C2 a 1.000 b 1.000 c [(0.304, 0.7931), (0.3269, 0.7811)] C3 i 0.128/0.113 ii 0.950 C4 dice 0.836 lift +0.201 s 2.7
+6001 1 fixed C1+C2+C3+C4+C2a+C2b+C2c+C3i+C3ii+ C1 0.5608 (v2 wording 0.511, T 0.956) C2 a 0.499 b 0.017 c [(1.03, 1.0272), (0.9472, 0.9959)] C3 i 0.482/0.130 ii 0.000 C4 dice 0.156 lift +0.001 s 1.85
+6001 1 random C1+C2+C3+C4+C2a+C2b+C2c+C3i+C3ii+ C1 0.7905 (v2 wording 0.776, T 0.977) C2 a 0.701 b 0.220 c [(1.0353, 1.0263), (0.9462, 0.9972)] C3 i 0.579/0.152 ii 0.000 C4 dice 0.161 lift -0.009 s 1.52
+6001 1 held C1+C2+C3+C4+C2a+C2b+C2c+C3i+C3ii+ C1 0.8221 (v2 wording 0.813, T 0.939) C2 a 0.013 b 0.015 c [(0.7181, 0.5252), (0.6872, 0.4846)] C3 i 0.446/0.114 ii 0.000 C4 dice 0.054 lift -0.004 s 3.05
+6001 1 random_notail C1+C2+C3+C4+C2a+C2b+C2c+C3i+C3ii+ C1 none (v2 wording none, T none) C2 a 0.701 b 0.220 c [(1.0353, 1.0263), (0.9462, 0.9972)] C3 i 0.579/0.152 ii 0.000 C4 dice 0.000 lift -0.009 s 1.53
+6003 0 as_built C1-C2-C3-C4-C2a-C2b-C2c-C3i-C3ii- C1 1.0000 (v2 wording 1.000, T 1.000) C2 a 1.000 b 1.000 c [(0.3215, 0.8076), (0.3225, 0.7768)] C3 i 0.079/0.115 ii 0.952 C4 dice 0.818 lift +0.210 s 3.18
+6003 0 fixed C1+C2+C3+C4+C2a+C2b+C2c+C3i+C3ii+ C1 0.5366 (v2 wording 0.507, T 0.964) C2 a 0.493 b -0.010 c [(1.0295, 1.0289), (0.9459, 0.9963)] C3 i 0.495/0.133 ii 0.000 C4 dice 0.150 lift +0.002 s 2.58
+6003 0 random C1+C2+C3+C4+C2a+C2b+C2c+C3i+C3ii+ C1 0.7002 (v2 wording 0.687, T 0.978) C2 a 0.016 b 0.015 c [(0.9905, 0.9999), (0.9937, 1.0075)] C3 i 0.448/0.116 ii 0.000 C4 dice 0.076 lift +0.003 s 1.37
+6003 0 held C1+C2+C3+C4+C2a+C2b+C2c+C3i+C3ii+ C1 0.7508 (v2 wording 0.739, T 0.963) C2 a 0.447 b -0.053 c [(0.7406, 0.5458), (0.6702, 0.4953)] C3 i 0.483/0.128 ii 0.000 C4 dice 0.068 lift -0.006 s 3.6
+6003 0 random_notail C1+C2+C3+C4+C2a+C2b+C2c+C3i+C3ii+ C1 none (v2 wording none, T none) C2 a 0.016 b 0.015 c [(0.9905, 0.9999), (0.9937, 1.0075)] C3 i 0.448/0.116 ii 0.000 C4 dice 0.000 lift -0.003 s 1.38
+6003 1 as_built C1-C2-C3-C4-C2a-C2b-C2c-C3i-C3ii- C1 1.0000 (v2 wording 1.000, T 1.000) C2 a 1.000 b 1.000 c [(0.3217, 0.8111), (0.3239, 0.7794)] C3 i 0.079/0.116 ii 0.952 C4 dice 0.818 lift +0.210 s 2.78
+6003 1 fixed C1+C2+C3+C4+C2a+C2b+C2c+C3i+C3ii+ C1 0.5263 (v2 wording 0.508, T 0.964) C2 a 0.484 b -0.006 c [(1.0223, 1.0286), (0.9486, 1.0002)] C3 i 0.488/0.133 ii 0.000 C4 dice 0.149 lift +0.002 s 1.79
+6003 1 random C1+C2+C3+C4+C2a+C2b+C2c+C3i+C3ii+ C1 0.9180 (v2 wording 0.915, T 0.993) C2 a 0.019 b 0.014 c [(0.9933, 1.0085), (0.9823, 1.0037)] C3 i 0.449/0.116 ii 0.000 C4 dice 0.089 lift -0.009 s 1.16
+6003 1 held C1+C2+C3+C4+C2a+C2b+C2c+C3i+C3ii+ C1 0.3200 (v2 wording 0.307, T 0.943) C2 a 0.693 b 0.040 c [(0.7378, 0.5425), (0.6635, 0.4979)] C3 i 0.535/0.143 ii 0.000 C4 dice 0.068 lift -0.004 s 3.36
+6003 1 random_notail C1+C2+C3+C4+C2a+C2b+C2c+C3i+C3ii+ C1 none (v2 wording none, T none) C2 a 0.019 b 0.014 c [(0.9933, 1.0085), (0.9823, 1.0037)] C3 i 0.449/0.116 ii 0.000 C4 dice 0.000 lift -0.007 s 0.94
+6005 0 as_built C1-C2-C3-C4-C2a-C2b-C2c-C3i+C3ii- C1 0.9999 (v2 wording 1.000, T 1.000) C2 a 1.000 b 1.000 c [(0.3129, 0.8141), (0.3136, 0.7728)] C3 i 0.316/0.120 ii 0.955 C4 dice 0.828 lift +0.199 s 3.11
+6005 0 fixed C1+C2+C3+C4+C2a+C2b+C2c+C3i+C3ii+ C1 0.5612 (v2 wording 0.512, T 0.957) C2 a 0.498 b 0.003 c [(1.0242, 1.0251), (0.9669, 1.0011)] C3 i 0.480/0.135 ii 0.000 C4 dice 0.155 lift +0.000 s 2.9
+6005 0 random C1+C2+C3+C4+C2a+C2b+C2c+C3i+C3ii+ C1 0.8784 (v2 wording 0.876, T 0.989) C2 a 0.179 b -0.009 c [(1.0216, 1.0335), (0.9687, 0.9943)] C3 i 0.445/0.128 ii 0.000 C4 dice 0.067 lift -0.015 s 1.91
+6005 0 held C1+C2+C3+C4+C2a+C2b+C2c+C3i+C3ii+ C1 0.8460 (v2 wording 0.840, T 0.949) C2 a 0.752 b 0.139 c [(0.7323, 0.531), (0.675, 0.4899)] C3 i 0.542/0.149 ii 0.000 C4 dice 0.093 lift -0.002 s 3.48
+6005 0 random_notail C1+C2+C3+C4+C2a+C2b+C2c+C3i+C3ii+ C1 none (v2 wording none, T none) C2 a 0.179 b -0.009 c [(1.0216, 1.0335), (0.9687, 0.9943)] C3 i 0.445/0.128 ii 0.000 C4 dice 0.000 lift -0.012 s 1.47
+6005 1 as_built C1-C2-C3-C4-C2a-C2b-C2c-C3i+C3ii- C1 1.0000 (v2 wording 1.000, T 1.000) C2 a 1.000 b 1.000 c [(0.3126, 0.8111), (0.3142, 0.772)] C3 i 0.319/0.121 ii 0.954 C4 dice 0.828 lift +0.200 s 2.92
+6005 1 fixed C1+C2+C3+C4+C2a+C2b+C2c+C3i+C3ii+ C1 0.5286 (v2 wording 0.511, T 0.957) C2 a 0.497 b -0.000 c [(1.0282, 1.0341), (0.9653, 0.9937)] C3 i 0.477/0.136 ii 0.000 C4 dice 0.155 lift +0.001 s 1.7
+6005 1 random C1+C2+C3+C4+C2a+C2b+C2c+C3i+C3ii+ C1 0.6971 (v2 wording 0.694, T 0.974) C2 a 0.206 b -0.008 c [(1.0301, 1.0334), (0.9659, 0.9923)] C3 i 0.448/0.128 ii 0.000 C4 dice 0.035 lift -0.014 s 1.7
+6005 1 held C1+C2+C3+C4+C2a+C2b+C2c+C3i+C3ii+ C1 0.3115 (v2 wording 0.290, T 0.931) C2 a 0.220 b -0.022 c [(0.7367, 0.5424), (0.6767, 0.4866)] C3 i 0.445/0.128 ii 0.000 C4 dice 0.065 lift -0.003 s 3.54
+6005 1 random_notail C1+C2+C3+C4+C2a+C2b+C2c+C3i+C3ii+ C1 none (v2 wording none, T none) C2 a 0.206 b -0.008 c [(1.0301, 1.0334), (0.9659, 0.9923)] C3 i 0.448/0.128 ii 0.000 C4 dice 0.000 lift -0.009 s 1.46
+exit 0
+Sat Dec  5 05:43:23 UTC 2026

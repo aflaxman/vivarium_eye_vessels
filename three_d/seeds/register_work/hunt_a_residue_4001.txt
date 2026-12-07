@@ -1,0 +1,609 @@
+numbers in the residue: 176
+
+## 4001: 6 hits in 1 files
+   [seed] $S/three_d/spec_truth/fix/flow_factor_zero.json:11: "seed": 4001,
+
+## 4002: 6 hits in 1 files
+   [seed] $S/three_d/spec_truth/fix/flow_factor_zero.json:18: "seed": 4002,
+
+## 4003: 6 hits in 1 files
+   [seed] $S/three_d/spec_truth/fix/flow_factor_zero.json:25: "seed": 4003,
+
+## 4020: 1 hits in 1 files
+   [eye] $S/wt/merge_port/docs/model.md:4666: one eye 4,020 are longer than 15 um in space: 3,237 of them in the plane already, up to
+
+## 4035: 2 hits in 2 files
+   [eyes] $S/three_d/spec_truth/attack_numbers.json:496: "result": "holds; six eyes: 3,493 to 4,035"
+   [eyes] $S/three_d/spec_truth/attack_numbers/write_result.py:206: ["4.4, 12", "3,493 to 3,976 A-scans", "design_user/probe_crossings_*.json", "holds; six eyes: 3,493 to 4,035"],
+
+## 4052: 1 hits in 1 files
+   [default_rng] $S/wt/merge_port/tests/test_retina_beds.py:5351: draw = np.random.default_rng([4052, number])
+
+## 5900: 1 hits in 1 files
+   [eye] $S/octa/round2/judging/render/LOG.md:715: nerve_fibre_bed False (left out per eye: 5,900 to 6,100 of 15,800 to 16,300 drawn pieces, 64 of 170 mm; 26,000
+
+## 6033: 2 hits in 2 files
+   [seeds] $S/octa/pilot/check/checklib.py:32: SEEDS = tuple(range(6001, 6033))
+   [seeds] $S/octa/pilot/code/common.py:30: SEEDS = tuple(range(6001, 6033))  # 32 eyes that nobody has used
+
+## 6100: 1 hits in 1 files
+   [eye] $S/octa/round2/judging/render/LOG.md:715: nerve_fibre_bed False (left out per eye: 5,900 to 6,100 of 15,800 to 16,300 drawn pieces, 64 of 170 mm; 26,000
+
+## 6265: 5 hits in 5 files
+   [eye] $S/three_d/exp1/protocol/addendum_work/truth_check.json:81: "how_shown": "check/again.py faults: by geometry 6,813 pairs through each other in eye 6001 and 6,265 in eye 6005, against 5,885 and 5,476 (16 % and 14 % more). Of the 8,999 extra overlapping pairs of eye 6001, 7,704 lie over the 
+   [eye] $S/three_d/spec_truth/scope_truth.json:1178: "found": "the fault count by column centres misses shallow overlaps: by geometry (axes nearer than r1 + r2) 6,813 pairs go through each other in eye 6001 and 6,265 in eye 6005; under a column centre 5,885 and 5,476; the pairs miss
+   [eye] $S/three_d/spec_truth/scope_truth.md:311: in eye 6001 and 6,265 in eye 6005; under a column centre 5,885 and 5,476. The pairs missed overlap by 0.44 um in the
+   [eye] $S/three_d/spec_truth/scope_truth/scope_truth_unwrapped.md:177: 5. **The fault count misses shallow overlaps.** By geometry (axes nearer than r1 + r2) 6,813 pairs go through each other in eye 6001 and 6,265 in eye 6005; under a column centre 5,885 and 5,476. The pairs missed overlap by 0.44 um
+
+## 6325: 1 hits in 1 files
+   [seeds] $S/octa/round2/judging/sets/code/common.py:50: SEEDS = tuple(range(6301, 6325))  # 24 eyes that nobody has used
+
+## 6525: 3 hits in 3 files
+   [seeds] $S/octa/macula/transfer_by_trees/build/code/tt_paths.py:50: SEEDS = tuple(range(6501, 6525))  # 24 eyes that no stage has used; the same for U, S and B*
+   [seeds] $S/octa/macula/transfer_by_trees/verify/code/bcopy/tt_paths.py:50: SEEDS = tuple(range(6501, 6525))  # 24 eyes that no stage has used; the same for U, S and B*
+   [seeds] $S/octa/macula/transfer_by_trees/verify/code/bnull/tt_paths.py:50: SEEDS = tuple(range(6501, 6525))  # 24 eyes that no stage has used; the same for U, S and B*
+
+## 7000: 3 hits in 1 files
+   [default_rng] $S/octa/twigs/verify/code/synth_lumens.py:57: rng = np.random.default_rng(7000 + scene)
+
+## 7525: 1 hits in 1 files
+   [seeds] $S/octa/macula/transfer_by_trees/verify/code/bnull2/tt_paths.py:50: SEEDS = tuple(range(7501, 7525))  # THE CHECKER'S CHANGE 2 of 2 (the NULL set): the numbers under which the U eyes 6501 to 6524 lie in the cache, so that the bed generator, which keys every draw by this number, draws ANOTHER BED O
+
+## 7704: 1 hits in 1 files
+   [eye] $S/three_d/exp1/protocol/addendum_work/truth_check.json:81: "how_shown": "check/again.py faults: by geometry 6,813 pairs through each other in eye 6001 and 6,265 in eye 6005, against 5,885 and 5,476 (16 % and 14 % more). Of the 8,999 extra overlapping pairs of eye 6001, 7,704 lie over the 
+
+## 8525: 1 hits in 1 files
+   [seeds] $S/octa/macula/transfer_by_trees/verify/code/bnull3/tt_paths.py:50: SEEDS = tuple(range(8501, 8525))  # THE CHECKER'S CHANGE 2 of 2 (the NULL set): the numbers under which the U eyes 6501 to 6524 lie in the cache, so that the bed generator, which keys every draw by this number, draws ANOTHER BED O
+
+## 8900: 1 hits in 1 files
+   [eyes] $S/three_d/exp2_options/memo/judgement.md:125: eyes 8,900 to 12,823: PKG, 1.5, a count of geometry). Q counts them only at its gate (F, Q-3).
+
+## 9024: 4 hits in 4 files
+   [eyes] $R/tests/test_octa_dataset.py:1889: "eyes": list(range(9000, 9024)),
+   [eyes] $S/wt/merge_port/tests/test_octa_dataset.py:2104: "eyes": list(range(9000, 9024)),
+   [eyes] $S/wt/truth_volume/tests/test_octa_dataset.py:2031: "eyes": list(range(9000, 9024)),
+   [eyes] $S/three_d/exp1/src_octa/tests/test_octa_dataset.py:1734: "eyes": list(range(9000, 9024)),
+
+## 9307: 1 hits in 1 files
+   [eyes] $S/octa/macula/engine_verify/engine_verify.md:189: | held channels keep their parent | 73,867 of 73,867 when the stage ends; 73,866 at the end of development (the vein of seed 103 that the engine's own closing step moves, as in the unchanged eye). The study's two eyes: 9,307 of 9,
+
+## 9964: 3 hits in 3 files
+   [eyes] $S/octa/macula/bounded/verify_counts/report_src.md:480: rightly out: in my sixteen unchanged eyes 9,964 of 196,891 rows of sites (5.1 %) carry another flow in the
+   [eyes] $S/octa/macula/bounded/verify_counts/verify_counts.md:704: rightly out: in my sixteen unchanged eyes 9,964 of 196,891 rows of sites (5.1 %) carry another flow in the
+   [eyes] $S/octa/macula/bounded/verify_counts/work/part4_invariants.md:34: rightly out: in my sixteen unchanged eyes 9,964 of 196,891 rows of sites (5.1 %) carry another flow in the
+
+## 10301: 269 hits in 170 files
+   [eyes] $R/src/vivarium_eye_vessels/octa/labels.py:753: "OCTA-500 (Li et al. 2024, doi:10.1016/j.media.2024.103092), 3 mm, the eyes 10301 "
+   [eyes] $R/tests/test_octa_labels.py:3206: assert "the eyes 10301 to 10440" in text
+   [eyes] $R/docs/validation.md:179: | OCTA-500 (Li et al. 2024; doi:10.1016/j.media.2024.103092) | 3 mm, projections of the inner retina with labels of the large vessels, which `policy_large` is to imitate: the eyes 10301 to 10440 | the page of the set at its host, 
+   [eyes] $R/CLAUDE.md:184: - Numbers measured on ROSE-1 stand in `octa/presets.py`, `octa/presets_noncommercial.py`, `octa/randomise.py` and `octa/labels.py`, each with the citation of the dataset (Ma et al. 2021, doi:10.5281/zenodo.12775880) and the part o
+
+## 10310: 22 hits in 12 files
+   [eyes] $S/three_d/exp1/protocol/addendum_1.md:223: Entries 6 and 9 use labels of eyes 10301 to 10310, which R1 then scores.
+   [eyes] $S/three_d/exp1/protocol/protocol_before_the_reader.md:489: rules 1 and 4 run on the same volumes, their levels set on eyes 10301 to 10310 without labels so
+   [eyes] $S/three_d/exp1/protocol/addendum_work/addendum_1_draft.md:187: Entries 6 and 9 use labels of eyes 10301 to 10310, which R1 then scores.
+   [eyes] $S/three_d/exp1/protocol/addendum_work/addendum_1_draft_of_the_first_writer.md:174: use labels of eyes 10301 to 10310, which R1 then scores.
+
+## 10311: 19 hits in 12 files
+   [eyes] $S/three_d/exp1/protocol/addendum_1.md:283: Replaces, in 7.2, the first sentence: "Eyes 10311 to 10450 for the first reading. Eyes 10301 to
+   [eyes] $S/three_d/exp1/protocol/addendum_work/addendum_1_draft.md:221: Replaces, in 7.2, the first sentence: "Eyes 10311 to 10450 for the first reading. Eyes 10301 to
+   [eyes] $S/three_d/exp1/protocol/addendum_work/addendum_1_draft_of_the_first_writer.md:206: Replaces, in 7.2, the first sentence: "Eyes 10311 to 10450 for the first reading. Eyes 10301 to
+   [eyes] $S/three_d/exp1/protocol/addendum_work/addendum_1_parts_a.txt:146: Replaces, in 7.2, the first sentence: "Eyes 10311 to 10450 for the first reading. Eyes 10301 to
+
+## 10329: 1 hits in 1 files
+   [eyes] $S/octa/grader/verify/log.md:44: - OCTA-500 large (large2, picture form) on five training eyes (10301, 10329, 10357, 10385, 10413), my candidates and my width at half
+
+## 10333: 2 hits in 2 files
+   [eyes] $S/octa/pilot/verify.md:554: - "150 eyes" of OCTA-500: the development part holds 150 images of 149 eyes (10333 and 10388 are one image
+   [eyes] $S/octa/pilot/verify/report_template.txt:409: - "150 eyes" of OCTA-500: the development part holds 150 images of 149 eyes (10333 and 10388 are one image
+
+## 10357: 1 hits in 1 files
+   [eyes] $S/octa/grader/verify/log.md:44: - OCTA-500 large (large2, picture form) on five training eyes (10301, 10329, 10357, 10385, 10413), my candidates and my width at half
+
+## 10385: 1 hits in 1 files
+   [eyes] $S/octa/grader/verify/log.md:44: - OCTA-500 large (large2, picture form) on five training eyes (10301, 10329, 10357, 10385, 10413), my candidates and my width at half
+
+## 10388: 2 hits in 2 files
+   [eyes] $S/octa/pilot/verify.md:554: - "150 eyes" of OCTA-500: the development part holds 150 images of 149 eyes (10333 and 10388 are one image
+   [eyes] $S/octa/pilot/verify/report_template.txt:409: - "150 eyes" of OCTA-500: the development part holds 150 images of 149 eyes (10333 and 10388 are one image
+
+## 10400: 6 hits in 6 files
+   [eyes] $S/three_d/exp1/protocol/addendum_1.md:285: any score, so they enter no score." Replaces, in 7.3, R3, "from eyes 10301 to 10400": "from eyes
+   [eyes] $S/three_d/exp1/protocol/protocol.md:890: volumes for each k, from eyes 10301 to 10400 (a generator seeded with the CRC-32 of
+   [eyes] $S/three_d/exp1/protocol/protocol_before_the_reader.md:499: from R, from N and from nothing. The draws come from eyes 10301 to 10400 (a generator seeded with
+   [eyes] $S/three_d/exp1/protocol/addendum_work/addendum_1_parts_a.txt:148: any score, so they enter no score." Replaces, in 7.3, R3, "from eyes 10301 to 10400": "from eyes
+
+## 10401: 5 hits in 5 files
+   [eyes] $S/three_d/exp1/protocol/addendum_1.md:210: > machine-made capillary label enters no loss. The scores are R1-large and R1-AV on eyes 10401 to
+   [eyes] $S/three_d/exp1/protocol/protocol.md:905: arm from nothing has a number of steps of its own. No score on eyes 10401 to 10450 and no
+   [eyes] $S/three_d/exp1/protocol/addendum_work/addendum_1_draft.md:175: > machine-made capillary label enters no loss. The scores are R1-large and R1-AV on eyes 10401 to
+   [eyes] $S/three_d/exp1/protocol/addendum_work/addendum_1_draft_of_the_first_writer.md:162: > machine-made capillary label enters no loss. The scores are R1-large and R1-AV on eyes 10401 to
+
+## 10413: 1 hits in 1 files
+   [eyes] $S/octa/grader/verify/log.md:44: - OCTA-500 large (large2, picture form) on five training eyes (10301, 10329, 10357, 10385, 10413), my candidates and my width at half
+
+## 10440: 196 hits in 128 files
+   [eyes] $R/tests/test_octa_labels.py:3206: assert "the eyes 10301 to 10440" in text
+   [eyes] $R/docs/validation.md:179: | OCTA-500 (Li et al. 2024; doi:10.1016/j.media.2024.103092) | 3 mm, projections of the inner retina with labels of the large vessels, which `policy_large` is to imitate: the eyes 10301 to 10440 | the page of the set at its host, 
+   [eyes] $R/CLAUDE.md:184: - Numbers measured on ROSE-1 stand in `octa/presets.py`, `octa/presets_noncommercial.py`, `octa/randomise.py` and `octa/labels.py`, each with the citation of the dataset (Ma et al. 2021, doi:10.5281/zenodo.12775880) and the part o
+   [eyes] $S/wt/merge_port/tests/test_octa_labels.py:3206: assert "the eyes 10301 to 10440" in text
+
+## 10441: 26 hits in 25 files
+   [eyes] $S/octa/tools/wf/few-labels-dev.js:28: The few-label test of section 7 in a DEVELOPMENT FORM: the k real labelled images are drawn from the real TRAINING part exactly as section 7 draws them (datasets.few_label_draw), and the network is scored on the real VALIDATION pa
+   [eyes] $S/octa/pilot/verify/v5_reverse_apply.py:7: again on the real VALIDATION part of its set (Giarratano files 22-30, OCTA-500 eyes 10441-10450) by the protocol's
+   [eyes] $S/octa/grader/runs/code/transfer_copy/report.py:48: # the same two readings on the validation part of the real set alone (OCTA-500: eyes 10441 to 10450; ROSE-1: 26 to 30; Giarratano: regions 22 to 30),
+   [eyes] $S/octa/macula/transfer_by_trees/build/addendum.md:23: | OCTA-500 3 mm (`octa500_3m`) | large vessels, as strokes | 10: eyes 10441 to 10450 | Dice, mean over the 10 images |
+
+## 10450: 75 hits in 59 files
+   [eyes] $S/octa/tools/wf/few-labels-dev.js:28: The few-label test of section 7 in a DEVELOPMENT FORM: the k real labelled images are drawn from the real TRAINING part exactly as section 7 draws them (datasets.few_label_draw), and the network is scored on the real VALIDATION pa
+   [eyes] $S/octa/tools/wf/judge-round2-part2-resume.js:22: const ORIGINAL_NOTES = "- RESTART. The session that runs this work was restarted at about 13:17 UTC on 3 December. It cut the colleague who had the task of the first stage (make the training sets) after 44 minutes of work; nothing
+   [eyes] $S/octa/tools/wf/args/call_20261203T123342_judge-round2-part2.json:1: {"timestamp": "2026-12-03T12:33:42.273Z", "scriptPath": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/tools/wf/judge-round2-part2.js", "resumeFromRunId": null, "inline_name": "
+   [eyes] $S/octa/tools/wf/args/call_20261203T132212_judge-round2-part2.json:1: {"timestamp": "2026-12-03T13:22:12.237Z", "scriptPath": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/tools/wf/judge-round2-part2.js", "resumeFromRunId": null, "args": {"scratc
+
+## 10451: 200 hits in 48 files
+   [eyes] $S/octa/tools/wf/few-labels-draws.js:41: - TEST PARTS STAY UNSEEN: OCTA-500 eyes 10451 to 10500, Giarratano regions 31 to 55 and the ROSE-1 test folders are not opened, read, listed or scored by anything here. Use the guards of the first test unchanged (fd_guards.py); th
+   [eyes] $S/octa/tools/wf/few-labels-equal.js:30: - TEST PARTS STAY UNSEEN: Giarratano regions 31 to 55, the ROSE-1 test folders, OCTA-500 eyes 10451 to 10500 are not opened, read, listed or scored by anything here. Use the guards of the first test unchanged (fd_guards.py); score
+   [eyes] $S/octa/tools/wf/few-labels-rate.js:27: - TEST PARTS STAY UNSEEN: Giarratano regions 31 to 55, the ROSE-1 test folders, OCTA-500 eyes 10451 to 10500 are not opened, read, listed or scored by anything here. Use the guards of the first test unchanged (fd_guards.py); score
+   [eyes] $S/octa/tools/wf/instrument-spec-v3.js:38: - Test parts shape nothing: Giarratano regions 31 to 55, the ROSE-1 test folders, OCTA-500 eyes 10451 to 10500. Development parts only, and say for every real number which part it is from.
+
+## 10500: 42 hits in 42 files
+   [eyes] $S/octa/tools/wf/few-labels-draws.js:41: - TEST PARTS STAY UNSEEN: OCTA-500 eyes 10451 to 10500, Giarratano regions 31 to 55 and the ROSE-1 test folders are not opened, read, listed or scored by anything here. Use the guards of the first test unchanged (fd_guards.py); th
+   [eyes] $S/octa/tools/wf/few-labels-equal.js:30: - TEST PARTS STAY UNSEEN: Giarratano regions 31 to 55, the ROSE-1 test folders, OCTA-500 eyes 10451 to 10500 are not opened, read, listed or scored by anything here. Use the guards of the first test unchanged (fd_guards.py); score
+   [eyes] $S/octa/tools/wf/few-labels-rate.js:27: - TEST PARTS STAY UNSEEN: Giarratano regions 31 to 55, the ROSE-1 test folders, OCTA-500 eyes 10451 to 10500 are not opened, read, listed or scored by anything here. Use the guards of the first test unchanged (fd_guards.py); score
+   [eyes] $S/octa/tools/wf/instrument-spec-v3.js:38: - Test parts shape nothing: Giarratano regions 31 to 55, the ROSE-1 test folders, OCTA-500 eyes 10451 to 10500. Development parts only, and say for every real number which part it is from.
+
+## 12345: 5 hits in 5 files
+   [default_rng] $S/three_d/design_u/probe_volume.py:393: rng = np.random.default_rng(12345)
+   [default_rng] $S/three_d/design_u/probe_volume_v2.py:432: rng = np.random.default_rng(12345)
+   [seed] $S/octa/design/judging/engineering/tools/untouched.py:68: np.random.seed(12345)
+   [default_rng] $S/octa/design/judging_instrument/answer_work/scripts/a8_lumen_along.py:31: rng = np.random.default_rng(12345)
+
+## 12823: 1 hits in 1 files
+   [eyes] $S/three_d/exp2_options/memo/judgement.md:125: eyes 8,900 to 12,823: PKG, 1.5, a count of geometry). Q counts them only at its gate (F, Q-3).
+
+## 14169: 1 hits in 1 files
+   [eye] $S/octa/macula/branches_result.json:282: "rules_kept": "**Same tissue in two fields.** Tested with the harness's rule test (each field built in its own process with another hash seed; the judge's same_tissue.compare).\n- Eye 6001, three fields (3 mm at the fovea, 4 mm ab
+
+## 16898: 1 hits in 1 files
+   [eye] $S/octa/macula/bounded/verify_counts/tables/their_summary_recomputed.txt:140: last round with a move: median 37.5 max 40 eyes moving in round 40: 7; taken back/eye 16898
+
+## 24722: 1 hits in 1 files
+   [seed] $S/octa/design/instrument_v3/work/journal_departures.txt:200: [5] The networks of 10.1 that package 5 needs for the first checkpoint are made and read by helpers of one test file, tests/test_octa_scene.py: gate_network() (the synthetic network, with seed 0, 24,722 pieces) and cached(name) (a
+
+## 25389: 1 hits in 1 files
+   [eyes] $S/octa/macula/branches/design.md:197: trait 0.956). In six eyes 25,389 to 26,261 rows of the node table are of 23.5 um and more; every one of them is
+
+## 26261: 1 hits in 1 files
+   [eyes] $S/octa/macula/branches/design.md:197: trait 0.956). In six eyes 25,389 to 26,261 rows of the node table are of 23.5 um and more; every one of them is
+
+## 35689: 3 hits in 3 files
+   [eyes] $S/octa/macula/bounded/build/answer_template.md:182: - **Exactly, or within a bound?** As a set, exactly. As a number: on the eight development eyes 35,689 of
+   [eyes] $S/octa/macula/bounded/build/bounded_answer.md:182: - **Exactly, or within a bound?** As a set, exactly. As a number: on the eight development eyes 35,689 of
+   [eyes] $S/octa/macula/bounded/build/answer_parts/1b_facts_choices.md:21: - **Exactly, or within a bound?** As a set, exactly. As a number: on the eight development eyes 35,689 of
+
+## 49706: 1 hits in 1 files
+   [eye] $S/octa/macula/branches/design.md:296: 0 crossings among about 50,000 arterial and as many venous pieces per eye (49,706 to 50,754) (all branch pieces and kept rows
+
+## 50754: 1 hits in 1 files
+   [eye] $S/octa/macula/branches/design.md:296: 0 crossings among about 50,000 arterial and as many venous pieces per eye (49,706 to 50,754) (all branch pieces and kept rows
+
+## 61700: 1 hits in 1 files
+   [eye] $S/octa/design/judging/spec_attack_log.md:364: by 0 to 2.5 um in the median: harmless. A whole eye: 61,700 rows, 3.4 m of vessel, 317,000
+
+## 71670: 12 hits in 12 files
+   [seed] $S/octa/macula/bounded/verify_counts/work/eyes/bounded_3006_B0.json:1: {"engine": "bounded", "package_file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/verify_counts/eng/bounded/src/vivarium_eye_vessels/__init__.py", "plexus_sha2
+   [seed] $S/octa/macula/bounded/verify_counts/work/eyes/bounded_3006_Bm.json:1: {"engine": "bounded", "package_file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/verify_counts/eng/bounded/src/vivarium_eye_vessels/__init__.py", "plexus_sha2
+   [seed] $S/octa/macula/bounded/verify_counts/work/eyes/bounded_3006_Bs.json:1: {"engine": "bounded", "package_file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/verify_counts/eng/bounded/src/vivarium_eye_vessels/__init__.py", "plexus_sha2
+   [seed] $S/octa/macula/bounded/verify_counts/work/eyes/bounded_3006_S.json:1: {"engine": "bounded", "package_file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/verify_counts/eng/bounded/src/vivarium_eye_vessels/__init__.py", "plexus_sha2
+
+## 73867: 1 hits in 1 files
+   [eyes] $S/octa/macula/engine_verify/work/invariants.md:67: All eyes: 73867 held channels, 73867 with the same parent when the stage ends, 73866 at the end of development.
+
+## 75010: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7501.json:22: "seed": 75010,
+
+## 75011: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7501.json:43: "seed": 75011,
+
+## 75012: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7501.json:64: "seed": 75012,
+
+## 75013: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7501.json:85: "seed": 75013,
+
+## 75020: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7502.json:22: "seed": 75020,
+
+## 75021: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7502.json:43: "seed": 75021,
+
+## 75022: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7502.json:64: "seed": 75022,
+
+## 75023: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7502.json:85: "seed": 75023,
+
+## 75030: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7503.json:22: "seed": 75030,
+
+## 75031: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7503.json:43: "seed": 75031,
+
+## 75032: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7503.json:64: "seed": 75032,
+
+## 75033: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7503.json:85: "seed": 75033,
+
+## 75040: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7504.json:22: "seed": 75040,
+
+## 75041: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7504.json:43: "seed": 75041,
+
+## 75042: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7504.json:64: "seed": 75042,
+
+## 75043: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7504.json:85: "seed": 75043,
+
+## 75050: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7505.json:22: "seed": 75050,
+
+## 75051: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7505.json:43: "seed": 75051,
+
+## 75052: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7505.json:64: "seed": 75052,
+
+## 75053: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7505.json:85: "seed": 75053,
+
+## 75060: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7506.json:22: "seed": 75060,
+
+## 75061: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7506.json:43: "seed": 75061,
+
+## 75062: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7506.json:64: "seed": 75062,
+
+## 75063: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7506.json:85: "seed": 75063,
+
+## 75070: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7507.json:22: "seed": 75070,
+
+## 75071: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7507.json:43: "seed": 75071,
+
+## 75072: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7507.json:64: "seed": 75072,
+
+## 75073: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7507.json:85: "seed": 75073,
+
+## 75080: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7508.json:22: "seed": 75080,
+
+## 75081: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7508.json:43: "seed": 75081,
+
+## 75082: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7508.json:64: "seed": 75082,
+
+## 75083: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7508.json:85: "seed": 75083,
+
+## 75090: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7509.json:22: "seed": 75090,
+
+## 75091: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7509.json:43: "seed": 75091,
+
+## 75092: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7509.json:64: "seed": 75092,
+
+## 75093: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7509.json:85: "seed": 75093,
+
+## 75100: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7510.json:22: "seed": 75100,
+
+## 75101: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7510.json:43: "seed": 75101,
+
+## 75102: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7510.json:64: "seed": 75102,
+
+## 75103: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7510.json:85: "seed": 75103,
+
+## 75110: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7511.json:22: "seed": 75110,
+
+## 75111: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7511.json:43: "seed": 75111,
+
+## 75112: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7511.json:64: "seed": 75112,
+
+## 75113: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7511.json:85: "seed": 75113,
+
+## 75120: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7512.json:22: "seed": 75120,
+
+## 75121: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7512.json:43: "seed": 75121,
+
+## 75122: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7512.json:64: "seed": 75122,
+
+## 75123: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7512.json:85: "seed": 75123,
+
+## 75130: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7513.json:22: "seed": 75130,
+
+## 75131: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7513.json:43: "seed": 75131,
+
+## 75132: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7513.json:64: "seed": 75132,
+
+## 75133: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7513.json:85: "seed": 75133,
+
+## 75140: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7514.json:22: "seed": 75140,
+
+## 75141: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7514.json:43: "seed": 75141,
+
+## 75142: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7514.json:64: "seed": 75142,
+
+## 75143: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7514.json:85: "seed": 75143,
+
+## 75150: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7515.json:22: "seed": 75150,
+
+## 75151: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7515.json:43: "seed": 75151,
+
+## 75152: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7515.json:64: "seed": 75152,
+
+## 75153: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7515.json:85: "seed": 75153,
+
+## 75160: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7516.json:22: "seed": 75160,
+
+## 75161: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7516.json:43: "seed": 75161,
+
+## 75162: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7516.json:64: "seed": 75162,
+
+## 75163: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7516.json:85: "seed": 75163,
+
+## 75170: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7517.json:22: "seed": 75170,
+
+## 75171: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7517.json:43: "seed": 75171,
+
+## 75172: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7517.json:64: "seed": 75172,
+
+## 75173: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7517.json:85: "seed": 75173,
+
+## 75180: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7518.json:22: "seed": 75180,
+
+## 75181: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7518.json:43: "seed": 75181,
+
+## 75182: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7518.json:64: "seed": 75182,
+
+## 75183: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7518.json:85: "seed": 75183,
+
+## 75190: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7519.json:22: "seed": 75190,
+
+## 75191: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7519.json:43: "seed": 75191,
+
+## 75192: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7519.json:64: "seed": 75192,
+
+## 75193: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7519.json:85: "seed": 75193,
+
+## 75200: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7520.json:22: "seed": 75200,
+
+## 75201: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7520.json:43: "seed": 75201,
+
+## 75202: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7520.json:64: "seed": 75202,
+
+## 75203: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7520.json:85: "seed": 75203,
+
+## 75210: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7521.json:22: "seed": 75210,
+
+## 75211: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7521.json:43: "seed": 75211,
+
+## 75212: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7521.json:64: "seed": 75212,
+
+## 75213: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7521.json:85: "seed": 75213,
+
+## 75220: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7522.json:21: "seed": 75220,
+
+## 75221: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7522.json:42: "seed": 75221,
+
+## 75222: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7522.json:63: "seed": 75222,
+
+## 75230: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7523.json:22: "seed": 75230,
+
+## 75231: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7523.json:43: "seed": 75231,
+
+## 75232: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7523.json:64: "seed": 75232,
+
+## 75233: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7523.json:85: "seed": 75233,
+
+## 75240: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7524.json:23: "seed": 75240,
+
+## 75241: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7524.json:44: "seed": 75241,
+
+## 75242: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7524.json:65: "seed": 75242,
+
+## 75243: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7524.json:86: "seed": 75243,
+
+## 75244: 1 hits in 1 files
+   [seed] $S/octa/macula/transfer_by_trees/verify/work/null2/work/records/U/render_units_all_e7524.json:107: "seed": 75244,
+
+## 75728: 1 hits in 1 files
+   [eye] $S/octa/macula/dissolve/design.md:303: 93,733 pieces of the 3 mm field proper in eye 6001, 75,728 in eye 6101, 83,345 in eye 6102; 3 mm in 6 mm:
+
+## 83345: 1 hits in 1 files
+   [eye] $S/octa/macula/dissolve/design.md:303: 93,733 pieces of the 3 mm field proper in eye 6001, 75,728 in eye 6101, 83,345 in eye 6102; 3 mm in 6 mm:
+
+## 98321: 3 hits in 3 files
+   [eyes] $S/octa/macula/bounded/build/answer_template.md:184: relative difference of the others is 4.4e-16; on the judging eyes 98,321 of 103,281 and 5.6e-16
+   [eyes] $S/octa/macula/bounded/build/bounded_answer.md:184: relative difference of the others is 4.4e-16; on the judging eyes 98,321 of 103,281 and 5.6e-16
+   [eyes] $S/octa/macula/bounded/build/answer_parts/1b_facts_choices.md:23: relative difference of the others is 4.4e-16; on the judging eyes 98,321 of 103,281 and 5.6e-16
+
+## 103281: 6 hits in 4 files
+   [eye] $S/octa/macula/bounded/build/answer_template.md:21: 7,946 photographed channels within 2.4 mm keep their parent and their flow (in the whole eye 103,281 of
+   [eye] $S/octa/macula/bounded/build/bounded_answer.md:21: 7,946 photographed channels within 2.4 mm keep their parent and their flow (in the whole eye 103,281 of
+   [eye] $S/octa/macula/bounded/build/answer_parts/0_short.md:21: 7,946 photographed channels within 2.4 mm keep their parent and their flow (in the whole eye 103,281 of
+   [eye] $S/octa/macula/bounded/build/answer_parts/5_judging.md:95: the whole eye 103,281 of 103,281, of which 98,321 and 99,198 are equal to the last bit; largest relative
+
+## 109887: 2 hits in 2 files
+   [eye] $S/three_d/exp1/protocol/protocol.md:393: voxels than the probe in each of the eight eyes (130,672 against 127,401 in eye 6001; 109,887
+   [eyes] $S/three_d/exp1/protocol/addendum_work2/arithmetic_for_the_fixing.py:11: eyes = (130672, 117440, 112210, 109887, 118660)
+
+## 112210: 1 hits in 1 files
+   [eyes] $S/three_d/exp1/protocol/addendum_work2/arithmetic_for_the_fixing.py:11: eyes = (130672, 117440, 112210, 109887, 118660)
+
+## 117440: 1 hits in 1 files
+   [eyes] $S/three_d/exp1/protocol/addendum_work2/arithmetic_for_the_fixing.py:11: eyes = (130672, 117440, 112210, 109887, 118660)
+
+## 117773: 3 hits in 3 files
+   [eyes] $S/three_d/exp1/followup/harness.json:80: "4. THE WORD 'ANATOMY' WILL PROBABLY NOT BE EARNED: both tube fields made so far lie more than 10 % above the mean of the five training eyes (7001: 10.6 %, 7006: 11.4 %; mean of the eyes 117,773.8). The rule by which tube fields a
+   [eyes] $S/three_d/exp1/followup/work/harness_pass/write_result.py:444: "the eyes 117,773.8). The rule by which tube fields are drawn is not changed (A16, point "
+   [eyes] $S/three_d/exp1/gate/second/read_harness.txt:80: 3: 4. THE WORD 'ANATOMY' WILL PROBABLY NOT BE EARNED: both tube fields made so far lie more than 10 % above the mean of the five training eyes (7001: 10.6 %, 7006: 11.4 %; mean of the eyes 117,773.8). The rule by which tube fields
+
+## 117774: 8 hits in 8 files
+   [eyes] $S/three_d/exp1/protocol/protocol.md:319: training eyes (117,774 by the count), the report does not use the word "anatomy" for R against N;
+   [eyes] $S/three_d/exp1/report/obligations.json:2563: "words": "If the mean number of class voxels of the tube fields lies more than 10 % from that of the training eyes (117,774 by the count), the report does not use the word \"anatomy\" for R against N; it says \"tubes with so many 
+   [eyes] $S/three_d/exp1/report/obligations.md:720: - From `protocol/protocol.md`, section 2.8: "If the mean number of class voxels of the tube fields lies more than 10 % from that of the training eyes (117,774 by the count), the report does not use the word "anatomy" for R against
+   [eyes] $S/three_d/exp1/report/obligations/part_2.py:725: 'training eyes (117,774 by the count), the report does not use the word "anatomy" for R '
+
+## 118660: 1 hits in 1 files
+   [eyes] $S/three_d/exp1/protocol/addendum_work2/arithmetic_for_the_fixing.py:11: eyes = (130672, 117440, 112210, 109887, 118660)
+
+## 130300: 1 hits in 1 files
+   [eyes] $S/octa/tools/wf/RUNS.md:3803: and 10.6 % (7001 to 7005) more class voxels than the five training eyes (130,441 and 130,300 against 117,774);
+
+## 130441: 1 hits in 1 files
+   [eyes] $S/octa/tools/wf/RUNS.md:3803: and 10.6 % (7001 to 7005) more class voxels than the five training eyes (130,441 and 130,300 against 117,774);
+
+## 130672: 2 hits in 2 files
+   [eyes] $S/three_d/exp1/protocol/protocol.md:393: voxels than the probe in each of the eight eyes (130,672 against 127,401 in eye 6001; 109,887
+   [eyes] $S/three_d/exp1/protocol/addendum_work2/arithmetic_for_the_fixing.py:11: eyes = (130672, 117440, 112210, 109887, 118660)
+
+## 132000: 2 hits in 2 files
+   [eyes] $S/wt/merge_port/tests/test_retina_capillaries.py:153: # with another lumen, in eyes of 132,000 to 148,000 nodes and 138,000 to 155,000
+   [eyes] $S/wt/merge_port/docs/model.md:2866: away, 107 pieces alone and 17 matched pieces with another lumen, in eyes of 132,000 to
+
+## 132259: 1 hits in 1 files
+   [eyes] $S/wt/merge_port/CHANGELOG.rst:658: builds its networks of three eyes (147,930, 137,179 and 132,259
+
+## 137179: 1 hits in 1 files
+   [eyes] $S/wt/merge_port/CHANGELOG.rst:658: builds its networks of three eyes (147,930, 137,179 and 132,259
+
+## 147930: 1 hits in 1 files
+   [eyes] $S/wt/merge_port/CHANGELOG.rst:658: builds its networks of three eyes (147,930, 137,179 and 132,259
+
+## 148000: 1 hits in 1 files
+   [eyes] $S/wt/merge_port/tests/test_retina_capillaries.py:153: # with another lumen, in eyes of 132,000 to 148,000 nodes and 138,000 to 155,000
+
+## 151563: 2 hits in 2 files
+   [eyes] $S/three_d/spec_truth/scope_truth.md:286: lumen volume (P:384, P:395-396). Cells of 5 um, six eyes: 151,563 to 180,928 voxels a field and 77.0 to 78.2 % of the
+   [eyes] $S/three_d/spec_truth/scope_truth/scope_truth_unwrapped.md:169: - **The class "half, or the centre line".** Experiment grid: 109,887 to 130,672 voxels a field, with 80 to 82 % of the lumen volume (P:384, P:395-396). Cells of 5 um, six eyes: 151,563 to 180,928 voxels a field and 77.0 to 78.2 % 
+
+## 155155: 1 hits in 1 files
+   [eye] $S/octa/macula/harness/start_table.md:44: round 3's combined pattern as delivered at 15:14), built here for the same eye (155,155 pieces; piece
+
+## 180928: 2 hits in 2 files
+   [eyes] $S/three_d/spec_truth/scope_truth.md:286: lumen volume (P:384, P:395-396). Cells of 5 um, six eyes: 151,563 to 180,928 voxels a field and 77.0 to 78.2 % of the
+   [eyes] $S/three_d/spec_truth/scope_truth/scope_truth_unwrapped.md:169: - **The class "half, or the centre line".** Experiment grid: 109,887 to 130,672 voxels a field, with 80 to 82 % of the lumen volume (P:384, P:395-396). Cells of 5 um, six eyes: 151,563 to 180,928 voxels a field and 77.0 to 78.2 % 
+
+## 200000: 4 hits in 4 files
+   [eyes] $R/tests/test_octa_dataset.py:2259: ({"eyes": "0-200000"}, "A command takes 100,000 eyes at the most"),
+   [eyes] $S/wt/merge_port/tests/test_octa_dataset.py:2846: ({"eyes": "0-200000"}, "A command takes 100,000 eyes at the most"),
+   [eyes] $S/wt/truth_volume/tests/test_octa_dataset.py:2402: ({"eyes": "0-200000"}, "A command takes 100,000 eyes at the most"),
+   [eyes] $S/three_d/exp1/src_octa/tests/test_octa_dataset.py:2110: ({"eyes": "0-200000"}, "at most 100,000 eyes"),
+
+## 249648: 3 hits in 3 files
+   [eyes] $S/three_d/exp1/followup/harness.json:47: "CLASS VOXELS BY THE TRUTH RASTER (same run; no seed for an eye; tube fields by generator [n, 0]): eye 6001 130,672; eye 6002 117,440; eye 6003 112,210; eye 6004 109,887; eye 6005 118,660 (mean of the five 117,773.8; the protocol'
+   [eyes] $S/three_d/exp1/followup/work/harness_pass/write_result.py:263: "207,848, 209,373, 242,181 for the eyes 6001 to 6005; 249,648 and 254,127 for the tube "
+   [eyes] $S/three_d/exp1/gate/second/read_harness.txt:47: 2: CLASS VOXELS BY THE TRUTH RASTER (same run; no seed for an eye; tube fields by generator [n, 0]): eye 6001 130,672; eye 6002 117,440; eye 6003 112,210; eye 6004 109,887; eye 6005 118,660 (mean of the five 117,773.8; the protoco
+
+## 254127: 3 hits in 3 files
+   [eyes] $S/three_d/exp1/followup/harness.json:47: "CLASS VOXELS BY THE TRUTH RASTER (same run; no seed for an eye; tube fields by generator [n, 0]): eye 6001 130,672; eye 6002 117,440; eye 6003 112,210; eye 6004 109,887; eye 6005 118,660 (mean of the five 117,773.8; the protocol'
+   [eyes] $S/three_d/exp1/followup/work/harness_pass/write_result.py:263: "207,848, 209,373, 242,181 for the eyes 6001 to 6005; 249,648 and 254,127 for the tube "
+   [eyes] $S/three_d/exp1/gate/second/read_harness.txt:47: 2: CLASS VOXELS BY THE TRUTH RASTER (same run; no seed for an eye; tube fields by generator [n, 0]): eye 6001 130,672; eye 6002 117,440; eye 6003 112,210; eye 6004 109,887; eye 6005 118,660 (mean of the five 117,773.8; the protoco
+
+## 400000: 1 hits in 1 files
+   [seed] $S/three_d/spec_truth/attack_build/lines_in_a_lumen.py:3: line distance over pi r^2 (the two balls aside). Seed 7, 400,000 places a case."""
+
+## 652614: 1 hits in 1 files
+   [eye] $S/three_d/exp1/volumes_before_addendum_1/README.md:237: Voxels in which a scan reads a cell (signal and looks above 0, the mask of 3.3 before it is cut to the class): 667,913 in eye 6001, 652,614 in eye 6005.
+
+## 932503: 23 hits in 23 files
+   [seed] $S/octa/macula/bounded/verify_counts/work/eyes/bounded_2011_B0.json:1: {"engine": "bounded", "package_file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/verify_counts/eng/bounded/src/vivarium_eye_vessels/__init__.py", "plexus_sha2
+   [seed] $S/octa/macula/bounded/verify_counts/work/eyes/bounded_2011_Bm.json:1: {"engine": "bounded", "package_file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/verify_counts/eng/bounded/src/vivarium_eye_vessels/__init__.py", "plexus_sha2
+   [seed] $S/octa/macula/bounded/verify_counts/work/eyes/bounded_2011_Bs.json:1: {"engine": "bounded", "package_file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/verify_counts/eng/bounded/src/vivarium_eye_vessels/__init__.py", "plexus_sha2
+   [seed] $S/octa/macula/bounded/verify_counts/work/eyes/bounded_2011_S.json:1: {"engine": "bounded", "package_file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/verify_counts/eng/bounded/src/vivarium_eye_vessels/__init__.py", "plexus_sha2
+
+## 11202909: 17 hits in 17 files
+   [--seeds] $R/src/vivarium_eye_vessels/vnv/contact_sheet.py:8: vnv_contact_sheet MODEL_SPEC --seeds 11,202,909,4242 --frames 03_h,06_h,09_h,14_h
+   [--seeds] $R/docs/validation.md:2162: vnv_contact_sheet MODEL_SPEC --seeds 11,202,909,4242 --frames 03_h,06_h,09_h,14_h --output-dir out
+   [--seeds] $S/wt/merge_port/src/vivarium_eye_vessels/vnv/contact_sheet.py:8: vnv_contact_sheet MODEL_SPEC --seeds 11,202,909,4242 --frames 03_h,06_h,09_h,14_h
+   [--seeds] $S/wt/merge_port/docs/validation.md:2531: vnv_contact_sheet MODEL_SPEC --seeds 11,202,909,4242 --frames 03_h,06_h,09_h,14_h --output-dir out
+
+## 44352968: 12 hits in 12 files
+   [seed] $S/octa/macula/bounded/verify_counts/work/eyes/bounded_2001_B0.json:1: {"engine": "bounded", "package_file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/verify_counts/eng/bounded/src/vivarium_eye_vessels/__init__.py", "plexus_sha2
+   [seed] $S/octa/macula/bounded/verify_counts/work/eyes/bounded_2001_Bm.json:1: {"engine": "bounded", "package_file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/verify_counts/eng/bounded/src/vivarium_eye_vessels/__init__.py", "plexus_sha2
+   [seed] $S/octa/macula/bounded/verify_counts/work/eyes/bounded_2001_Bs.json:1: {"engine": "bounded", "package_file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/verify_counts/eng/bounded/src/vivarium_eye_vessels/__init__.py", "plexus_sha2
+   [seed] $S/octa/macula/bounded/verify_counts/work/eyes/bounded_2001_S.json:1: {"engine": "bounded", "package_file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/verify_counts/eng/bounded/src/vivarium_eye_vessels/__init__.py", "plexus_sha2
+
+## 199610331879615810: 1 hits in 1 files
+   [eye] $S/three_d/verify/pages/epmc_PMC6071478.txt:276: Eye199610331879615810.1038/eye.1996.69

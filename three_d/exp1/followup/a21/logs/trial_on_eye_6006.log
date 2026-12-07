@@ -1,0 +1,289 @@
+{
+ "what": "trial of the job of amendment A21, point 1, on eye 6006 (held scan 0, instrument seed 600600, harness/cache_few), rules 3 and 7; no value of a score",
+ "began": "2026-12-05T11:05:59Z",
+ "load_average_at_the_start": [
+  3.13720703125,
+  1.96240234375,
+  1.53662109375
+ ],
+ "as_the_search_left_it": {
+  "runs": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/trial_on_eye_6006/runs",
+  "jobs": [
+   {
+    "name": "rules: search on eye 6006 (trial: rules 3 and 7, scan 0)",
+    "kind": "rules",
+    "command": [
+     "python",
+     "-B",
+     "rules.py",
+     "search",
+     "--scans",
+     "0",
+     "--rules",
+     "3,7"
+    ],
+    "exit": 0,
+    "seconds": 6.7
+   },
+   {
+    "name": "the search of the rules against the two scorers",
+    "kind": "rules_compare",
+    "command": [
+     "python",
+     "-B",
+     "rules_against_the_scorers.py"
+    ],
+    "exit": 0,
+    "seconds": 29.6
+   }
+  ],
+  "verdict": {
+   "agree": true,
+   "verdict": "agree",
+   "why": null,
+   "field": 6006,
+   "family": "held",
+   "scans": [
+    0
+   ],
+   "rules": [
+    "rule3",
+    "rule7"
+   ],
+   "numbers_compared": 24,
+   "largest_difference": 0.0,
+   "held": {
+    "the search against the first scorer": {
+     "numbers_compared": 8,
+     "largest_difference": 0.0
+    },
+    "the search made again against the first scorer": {
+     "numbers_compared": 8,
+     "largest_difference": 0.0
+    },
+    "the first scorer against the second": {
+     "numbers_compared": 8,
+     "largest_difference": 0.0
+    }
+   },
+   "numbers_apart": [],
+   "numbers_that_are_no_number_by_both": 0,
+   "choices_that_the_second_scorer_alone_scored": [],
+   "second_scorer_made_what_the_scan_could_show_itself": true,
+   "masks_of_the_second_scorer_agree_with_the_truth_file": {
+    "under": true,
+    "k": true,
+    "label_lumen": true,
+    "label_large": true,
+    "label_capillary": true,
+    "shown": true
+   }
+  },
+  "refusal_of_the_job_before_the_test_eyes": null,
+  "left_in_the_runs_directory": [
+   "logs/rules_search_on_eye_6006_(trial_rules_3_and_7_scan_0).log",
+   "logs/the_search_of_the_rules_against_the_two_scorers.log",
+   "opened/rules_search_on_eye_6006_(trial_rules_3_and_7_scan_0).json",
+   "opened/the_search_of_the_rules_against_the_two_scorers.json",
+   "opened/the_search_of_the_rules_against_the_two_scorers_second_scorer.json",
+   "rules/rules.json",
+   "rules_against_the_scorers.json"
+  ],
+  "what_the_job_printed": [
+   "the search of the rules against the two scorers on eye 6006: 2 rules on the scans [0], 24 numbers compared, largest difference 0.0: they agree",
+   "  the search against the first scorer: 8 numbers, largest difference 0.0",
+   "  the search made again against the first scorer: 8 numbers, largest difference 0.0",
+   "  the first scorer against the second: 8 numbers, largest difference 0.0"
+  ],
+  "opened": {
+   "the job": {
+    "role": "train",
+    "files": 403,
+    "cache": [
+     "truth/field6006.npz",
+     "volumes/held/field6006_q0.npz"
+    ],
+    "networks": [],
+    "runs": [
+     "rules/rules.json",
+     "rules_against_the_scorers.json",
+     "rules_against_the_scorers_work",
+     "rules_against_the_scorers_work/rule3_L.all/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/rule3_L.capillary/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/rule3_U.all/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/rule3_U.capillary/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/rule7_L.all/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/rule7_L.capillary/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/rule7_U.all/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/rule7_U.capillary/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/scores_second.json"
+    ],
+    "others_python_and_the_harness_itself": [
+     "389"
+    ]
+   },
+   "its second scorer": {
+    "role": "train",
+    "files": 1096,
+    "cache": [
+     "truth/field6006.npz"
+    ],
+    "networks": [
+     "eye6006_3mm_fovea.json",
+     "eye6006_3mm_fovea_layers.npz"
+    ],
+    "runs": [
+     "rules_against_the_scorers_work/rule3_L.all/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/rule3_L.capillary/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/rule3_U.all/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/rule3_U.capillary/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/rule7_L.all/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/rule7_L.capillary/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/rule7_U.all/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/rule7_U.capillary/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/scores_second.json"
+    ],
+    "others_python_and_the_harness_itself": [
+     "1084"
+    ]
+   }
+  }
+ },
+ "planted": "L.capillary of rule7 in the record of the search, moved by 2e-06",
+ "with_the_planted_fault": {
+  "runs": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/trial_on_eye_6006/runs_planted",
+  "jobs": [
+   {
+    "name": "the search of the rules against the two scorers",
+    "kind": "rules_compare",
+    "command": [
+     "python",
+     "-B",
+     "rules_against_the_scorers.py"
+    ],
+    "exit": 1,
+    "seconds": 32.8
+   }
+  ],
+  "verdict": {
+   "agree": false,
+   "verdict": "differ",
+   "why": null,
+   "field": 6006,
+   "family": "held",
+   "scans": [
+    0
+   ],
+   "rules": [
+    "rule3",
+    "rule7"
+   ],
+   "numbers_compared": 24,
+   "largest_difference": 1.999999999946489e-06,
+   "held": {
+    "the search against the first scorer": {
+     "numbers_compared": 8,
+     "largest_difference": 1.999999999946489e-06
+    },
+    "the search made again against the first scorer": {
+     "numbers_compared": 8,
+     "largest_difference": 0.0
+    },
+    "the first scorer against the second": {
+     "numbers_compared": 8,
+     "largest_difference": 0.0
+    }
+   },
+   "numbers_apart": [
+    {
+     "held": "the search against the first scorer",
+     "rule": "rule7",
+     "scan": "the mean over the scans 0",
+     "number": "L.capillary",
+     "difference": 1.999999999946489e-06
+    }
+   ],
+   "numbers_that_are_no_number_by_both": 0,
+   "choices_that_the_second_scorer_alone_scored": [],
+   "second_scorer_made_what_the_scan_could_show_itself": true,
+   "masks_of_the_second_scorer_agree_with_the_truth_file": {
+    "under": true,
+    "k": true,
+    "label_lumen": true,
+    "label_large": true,
+    "label_capillary": true,
+    "shown": true
+   }
+  },
+  "refusal_of_the_job_before_the_test_eyes": "the numbers by which the search chose the rules and the two scorers differ on the threshold eye: the test eyes are not read while they do, and the coordinator decides in writing what is mended (amendment A21, point 1; addendum 2, section 2).",
+  "left_in_the_runs_directory": [
+   "logs/the_search_of_the_rules_against_the_two_scorers.log",
+   "opened/the_search_of_the_rules_against_the_two_scorers.json",
+   "opened/the_search_of_the_rules_against_the_two_scorers_second_scorer.json",
+   "rules/rules.json",
+   "rules_against_the_scorers.json"
+  ],
+  "what_the_job_printed": [
+   "the search of the rules against the two scorers on eye 6006: 2 rules on the scans [0], 24 numbers compared, largest difference 1.999999999946489e-06: THEY DO NOT AGREE (differ)",
+   "  the search against the first scorer: 8 numbers, largest difference 1.999999999946489e-06",
+   "  the search made again against the first scorer: 8 numbers, largest difference 0.0",
+   "  the first scorer against the second: 8 numbers, largest difference 0.0",
+   "THE TEST EYES ARE NOT READ: the search of the rules and the two scorers are not known to agree on the threshold eye (amendment A21, point 1; addendum 2, section 2). No score is printed.",
+   "  the search against the first scorer: rule7, the mean over the scans 0, L.capillary: differs by 2e-06"
+  ],
+  "opened": {
+   "the job": {
+    "role": "train",
+    "files": 403,
+    "cache": [
+     "truth/field6006.npz",
+     "volumes/held/field6006_q0.npz"
+    ],
+    "networks": [],
+    "runs": [
+     "rules/rules.json",
+     "rules_against_the_scorers.json",
+     "rules_against_the_scorers_work",
+     "rules_against_the_scorers_work/rule3_L.all/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/rule3_L.capillary/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/rule3_U.all/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/rule3_U.capillary/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/rule7_L.all/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/rule7_L.capillary/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/rule7_U.all/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/rule7_U.capillary/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/scores_second.json"
+    ],
+    "others_python_and_the_harness_itself": [
+     "389"
+    ]
+   },
+   "its second scorer": {
+    "role": "train",
+    "files": 1096,
+    "cache": [
+     "truth/field6006.npz"
+    ],
+    "networks": [
+     "eye6006_3mm_fovea.json",
+     "eye6006_3mm_fovea_layers.npz"
+    ],
+    "runs": [
+     "rules_against_the_scorers_work/rule3_L.all/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/rule3_L.capillary/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/rule3_U.all/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/rule3_U.capillary/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/rule7_L.all/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/rule7_L.capillary/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/rule7_U.all/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/rule7_U.capillary/held_field6006_q0.npz",
+     "rules_against_the_scorers_work/scores_second.json"
+    ],
+    "others_python_and_the_harness_itself": [
+     "1084"
+    ]
+   }
+  }
+ },
+ "ended": "2026-12-05T11:07:08Z"
+}

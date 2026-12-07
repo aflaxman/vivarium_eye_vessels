@@ -1,0 +1,5 @@
+Sat Dec  5 07:12:10 UTC 2026
+{"digests": {"volume": "017c4fe8ebdfe457e449931c23ea61e69711aef3ccc26d60621986f3e11f27a1", "tail_free": "56e02899c906f73c3c13e1a74e3cff910609a2c0d9505ff58cfe34d5b89dda14"}, "voxels_with_tail_label": 670931, "files_opened": 1126}
+C5 (a) passes: False | imports of the truth: [] | files opened in the truth: ['/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/c_tail_by_the_truth_label/three_d/exp1/harness/cache_few/truth/field6006.npz', '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/c_tail_by_the_truth_label/three_d/exp1/harness/cache_few/truth/field6006.npz']
+exit 0
+Sat Dec  5 07:12:23 UTC 2026

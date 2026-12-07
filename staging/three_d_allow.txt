@@ -1,0 +1,56 @@
+# Files of three_d/ that the rules on names and contents would leave out and that are copied all the same
+# (--extra-allow). Relative to three_d/. Each kind was opened: the logs of the runs of the first 3D experiment
+# (the losses of a training on simulated volumes, by step), the record of which runs were trained out (losses and
+# a word for each arm), and the digest by which the text of the first step of the second experiment was fixed.
+exp2/step0/text_of_step_0.sha256
+exp1/harness/runs/trained_out.json
+exp1/harness/runs/2D-P_s0/log.jsonl
+exp1/harness/runs/2D-P_s0_4000/log.jsonl
+exp1/harness/runs/2D-P_s1/log.jsonl
+exp1/harness/runs/2D-P_s2/log.jsonl
+exp1/harness/runs/2D-V_s0/log.jsonl
+exp1/harness/runs/2D-V_s0_4000/log.jsonl
+exp1/harness/runs/2D-V_s0_8000/log.jsonl
+exp1/harness/runs/2D-V_s1/log.jsonl
+exp1/harness/runs/2D-V_s1_4000/log.jsonl
+exp1/harness/runs/2D-V_s2/log.jsonl
+exp1/harness/runs/2D-V_s2_4000/log.jsonl
+exp1/harness/runs/H_s0/log.jsonl
+exp1/harness/runs/H_s0_4000/log.jsonl
+exp1/harness/runs/H_s0_8000/log.jsonl
+exp1/harness/runs/H_s1/log.jsonl
+exp1/harness/runs/H_s1_4000/log.jsonl
+exp1/harness/runs/H_s2/log.jsonl
+exp1/harness/runs/H_s2_4000/log.jsonl
+exp1/harness/runs/N_s0/log.jsonl
+exp1/harness/runs/N_s0_4000/log.jsonl
+exp1/harness/runs/N_s0_8000/log.jsonl
+exp1/harness/runs/N_s1/log.jsonl
+exp1/harness/runs/N_s1_4000/log.jsonl
+exp1/harness/runs/N_s2/log.jsonl
+exp1/harness/runs/N_s2_4000/log.jsonl
+exp1/harness/runs/R0_s0/log.jsonl
+exp1/harness/runs/R0_s0_4000/log.jsonl
+exp1/harness/runs/R0_s1/log.jsonl
+exp1/harness/runs/R0_s2/log.jsonl
+exp1/harness/runs/R_s0/log.jsonl
+exp1/harness/runs/R_s0_4000/log.jsonl
+exp1/harness/runs/R_s0_8000/log.jsonl
+exp1/harness/runs/R_s1/log.jsonl
+exp1/harness/runs/R_s1_4000/log.jsonl
+exp1/harness/runs/R_s2/log.jsonl
+exp1/harness/runs/R_s2_4000/log.jsonl
+exp1/harness/runs/X_s0/log.jsonl
+exp1/harness/runs/X_s0_4000/log.jsonl
+exp1/harness/runs/X_s0_8000/log.jsonl
+exp1/harness/runs/X_s1/log.jsonl
+exp1/harness/runs/X_s1_4000/log.jsonl
+exp1/harness/runs/X_s2/log.jsonl
+exp1/harness/runs/X_s2_4000/log.jsonl
+exp1/harness/runs/Z_s0/log.jsonl
+exp1/harness/runs/Z_s0_4000/log.jsonl
+exp1/harness/runs/Z_s0_8000/log.jsonl
+exp1/harness/runs/Z_s1/log.jsonl
+exp1/harness/runs/Z_s1_4000/log.jsonl
+exp1/harness/runs/Z_s2/log.jsonl
+exp1/harness/runs/Z_s2_4000/log.jsonl

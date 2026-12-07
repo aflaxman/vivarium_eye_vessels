@@ -1,0 +1,12 @@
+Sat Dec  5 01:34:28 UTC 2026
+exit 0 01:34:37 again.py digest digest_first.json 6001
+exit 0 01:34:46 again.py digest digest_second.json 6001
+exit 0 01:35:08 again.py cost cost_6mm.json 6001
+exit 0 01:36:36 piece_and_line.py piece_and_line.json 6001
+exit 0 01:36:41 again.py faults faults_6001.json 6001
+exit 0 01:36:47 again.py faults faults_6005.json 6005
+exit 0 01:37:52 again.py faults faults_6001.json 6001
+exit 0 01:37:59 again.py faults faults_6005.json 6005
+exit 0 01:38:08 line_lengths.py line_lengths.json 6001
+exit 0 01:38:35 bed_by_label.py bed_by_label.json 6001 6005
+exit 0 01:43:45 piece_and_line.py (second run, with the count of wider pieces)

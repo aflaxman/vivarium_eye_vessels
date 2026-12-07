@@ -1,0 +1,159 @@
+{
+ "prefix": "eye6001_6mm_fovea",
+ "preset": "angiovue_6mm_hd",
+ "seed": 1,
+ "with_scan": false,
+ "scene_s": {
+  "wall": 3.48,
+  "cpu": 3.48
+ },
+ "grid": {
+  "a_scans": 400,
+  "cells": 52,
+  "cells_with_lumen": 49,
+  "first": 0,
+  "pitch_um": 15.0
+ },
+ "lumen_share_volume": {
+  "seconds": {
+   "wall": 0.77,
+   "cpu": 0.77
+  },
+  "shape": [
+   49,
+   400,
+   400
+  ],
+  "bytes_raw_uint8": 7840000,
+  "bytes_compressed": 1475466,
+  "voxels_with_any_lumen": 1041982,
+  "share_of_voxels_with_any_lumen": 0.1329,
+  "voxels_at_least_half_lumen": 254976
+ },
+ "owner_on_fine_grid": {
+  "seconds": {
+   "wall": 4.63,
+   "cpu": 4.63
+  },
+  "pairs_of_piece_and_fine_voxel": 25343991,
+  "peak_mb": 1539.7
+ },
+ "label_volume": {
+  "seconds_to_reduce_and_look_up": {
+   "wall": 2.58,
+   "cpu": 2.57
+  },
+  "shape": [
+   49,
+   400,
+   400
+  ],
+  "voxels": 7840000,
+  "voxels_with_an_owner": 1045906,
+  "agree_with_lumen_share": 0.9994994897959184,
+  "owner_without_share": 3924,
+  "share_without_owner": 0,
+  "voxels_by_kind": {
+   "1": 189847,
+   "2": 174085,
+   "3": 681974
+  },
+  "voxels_by_bed": {
+   "0": 116578,
+   "1": 497634,
+   "2": 197304,
+   "3": 185751,
+   "4": 48639
+  },
+  "pieces_that_own_a_voxel": 254213,
+  "bytes_raw": {
+   "piece_int32": 31360000,
+   "kind_uint8": 7840000,
+   "bed_uint8": 7840000,
+   "calibre_uint16": 15680000,
+   "volume_share_uint8": 7840000
+  },
+  "bytes_compressed": {
+   "piece_int32": 2808536,
+   "kind_uint8": 576385,
+   "bed_uint8": 578839,
+   "calibre_uint16": 1272713,
+   "volume_share_uint8": 1388008,
+   "all_five_and_lumen_share": 8099837
+  }
+ },
+ "lumen_volume": {
+  "tubes_pi_r2_l_mm3": 0.3193560968681492,
+  "cover_of_cells_read_as_volume_mm3": 0.4279384533088236,
+  "height_of_lumen_in_cells_mm3": 0.2905843116719386,
+  "cover_over_tubes": 1.34,
+  "height_over_tubes": 0.91,
+  "tubes_as_um_of_blood_per_place": 8.871,
+  "length_of_pieces_in_field_mm": 3955.3
+ },
+ "cover_by_kind_public_code": {
+  "seconds": {
+   "wall": 4.13,
+   "cpu": 4.12
+  },
+  "bytes_raw": 23520000,
+  "bytes_compressed": 1695559,
+  "largest_of_the_three_is_the_lumen_share": 0.9965450255102041,
+  "voxels_with_two_kinds": 49504,
+  "peak_mb": 1879.9
+ },
+ "flow_volume": {
+  "volumes_of_the_device": 2,
+  "per_volume": [],
+  "seconds_all": {
+   "wall": 0.0,
+   "cpu": 0.0
+  },
+  "shape": [
+   1,
+   1,
+   1
+  ],
+  "unit_v": 1.8934065803161193,
+  "share_of_voxels_with_flow": 0.0,
+  "bytes_raw_float32": 4,
+  "bytes_compressed": {
+   "flow_float32": 207,
+   "flow_float16": 207,
+   "flow_uint8_0_to_1p5_v": 206,
+   "clean_signal_float32": 209,
+   "clean_signal_uint8": 208
+  },
+  "peak_mb": 1879.9
+ },
+ "layer_volume": {
+  "seconds": {
+   "wall": 0.11,
+   "cpu": 0.11
+  },
+  "surfaces": [
+   "ILM",
+   "NFL_GCL",
+   "GCL_IPL",
+   "IPL_INL",
+   "INL_OPL",
+   "OPL_ONL",
+   "RPE",
+   "BM"
+  ],
+  "shape": [
+   52,
+   400,
+   400
+  ],
+  "bytes_raw_uint8": 8320000,
+  "bytes_compressed": 83780,
+  "surfaces_at_a_scans_float32_bytes": 5120000
+ },
+ "peak_mb_end": 1879.9,
+ "voxel_um": [
+  15.0,
+  15.0,
+  5.0
+ ]
+}

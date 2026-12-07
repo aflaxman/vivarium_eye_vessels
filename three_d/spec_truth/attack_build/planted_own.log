@@ -1,0 +1,236 @@
+{
+ "along_the_beam_20_to_60_um_radius_5": {
+  "on a line": {
+   "cells_with_lumen": [
+    3,
+    12
+   ],
+   "none_empty_between": true,
+   "volume_over_true": 1.0110957221737573,
+   "sum_voxels_equals_sum_lines": true
+  },
+  "between lines": {
+   "cells_with_lumen": [
+    3,
+    12
+   ],
+   "none_empty_between": true,
+   "volume_over_true": 0.9658537980604698,
+   "sum_voxels_equals_sum_lines": true
+  }
+ },
+ "R3_9_pitch_10um_4x4": {
+  "6 um": {
+   "along_the_beam_least_greatest_2000_places": [
+    0.885057599116714,
+    1.3111804529353466
+   ],
+   "along_the_beam_share_of_places_off_by_more_than_0.10": 0.708,
+   "along_the_beam_ranges_of_ten_draws_of_24": [
+    [
+     0.8877829289188722,
+     1.309318593961595
+    ],
+    [
+     0.8866496234565886,
+     1.3081852884993113
+    ],
+    [
+     0.8861909045789976,
+     1.3084821065965762
+    ],
+    [
+     0.8864067722860992,
+     1.3107487175211432
+    ],
+    [
+     0.8862988384325484,
+     1.3092106601080442
+    ],
+    [
+     0.8866226399932009,
+     1.3041107855277678
+    ],
+    [
+     0.8858940864817328,
+     1.3110185521550204
+    ],
+    [
+     0.8864607392128746,
+     1.3110725190817958
+    ],
+    [
+     0.8876480116019336,
+     1.3098312797659613
+    ],
+    [
+     0.8859750368718959,
+     1.3047853721124605
+    ]
+   ],
+   "level_along_rows_least_greatest_2000_places": [
+    0.9190027960584465,
+    1.1151455914236719
+   ]
+  },
+  "12 um": {
+   "along_the_beam_least_greatest_2000_places": [
+    0.893222477685323,
+    1.1506066241027726
+   ],
+   "along_the_beam_share_of_places_off_by_more_than_0.10": 0.253,
+   "along_the_beam_ranges_of_ten_draws_of_24": [
+    [
+     0.8938764298568369,
+     1.1471908350903997
+    ],
+    [
+     0.8941875333170716,
+     1.047466303459652
+    ],
+    [
+     0.8937494488526594,
+     1.0472250395517149
+    ],
+    [
+     0.8938192884049571,
+     1.14865111663844
+    ],
+    [
+     0.8936732602501529,
+     1.1506002750525637
+    ],
+    [
+     0.8934066001413804,
+     1.149006663450137
+    ],
+    [
+     0.8935653263966021,
+     1.149743153274366
+    ],
+    [
+     0.8936859583505707,
+     1.045631427949288
+    ],
+    [
+     0.8942510238191603,
+     1.1484352489313385
+    ],
+    [
+     0.8933621567899183,
+     1.1494637950651758
+    ]
+   ],
+   "level_along_rows_least_greatest_2000_places": [
+    0.9351770014655473,
+    1.0449869993530876
+   ]
+  },
+  "40 um": {
+   "along_the_beam_least_greatest_2000_places": [
+    0.976680903849139,
+    1.0263086240284736
+   ],
+   "along_the_beam_share_of_places_off_by_more_than_0.10": 0.0,
+   "along_the_beam_ranges_of_ten_draws_of_24": [
+    [
+     0.976811819310892,
+     1.0262225426289648
+    ],
+    [
+     0.9837359918838842,
+     1.011317458635885
+    ],
+    [
+     0.9886663937088773,
+     1.007754944049962
+    ],
+    [
+     0.976680903849139,
+     1.0256863272445242
+    ],
+    [
+     0.988853800089058,
+     1.0261848820166797
+    ],
+    [
+     0.9888887706576084,
+     1.014776406538024
+    ],
+    [
+     0.9838695973893717,
+     1.0256997774631975
+    ],
+    [
+     0.9875563023277112,
+     1.0070716729413607
+    ],
+    [
+     0.9886847756743974,
+     1.0256666002571369
+    ],
+    [
+     0.9766826972116287,
+     1.0184649048388532
+    ]
+   ],
+   "level_along_rows_least_greatest_2000_places": [
+    0.986690556585776,
+    1.0057443605286214
+   ]
+  }
+ },
+ "at_45_degrees": {
+  "lines_with_a_chord": 44,
+  "lines_checked_point_by_point": 44,
+  "worst_end_against_points_every_0.01_um": 0.007663159298651578,
+  "cells_with_lumen": [
+   3,
+   10
+  ],
+  "cells_of_the_level_tube_at_its_mean_depth": [
+   6,
+   7
+  ],
+  "volume_over_true": 1.0155464741312574
+ },
+ "two_that_cross": {
+  "through each other": {
+   "units_both": 397237,
+   "units_wide": 325276,
+   "units_thin": 82580,
+   "units_in_both": 10619,
+   "units_in_both_never_negative": true,
+   "voxels_with_both": 8,
+   "the_wider_has_every_shared_voxel": true,
+   "voxels_of_the_thin_piece_alone": 22
+  },
+  "apart": {
+   "units_both": 407856,
+   "units_wide": 325276,
+   "units_thin": 82580,
+   "units_in_both": 0,
+   "units_in_both_never_negative": true,
+   "voxels_with_both": 0,
+   "the_wider_has_every_shared_voxel": true,
+   "voxels_of_the_thin_piece_alone": 32
+  }
+ },
+ "shoulder": {
+  "by_fine_lines_um3": 293.3485125274841,
+  "by_the_form_of_R3_1_um3": 293.8354970059433
+ },
+ "faces_by_the_lines_of_R1_4": {
+  "right": {
+   "depths_on_a_cell_border_put_in_the_cell_above_of_64": 5,
+   "column_given_to_x_on_the_face_between_right_eye_columns_2_and_3": 3,
+   "row_given_to_y_on_the_face_between_rows_2_and_3": 2
+  },
+  "left": {
+   "depths_on_a_cell_border_put_in_the_cell_above_of_64": 5,
+   "column_given_to_x_on_the_face_between_right_eye_columns_2_and_3": 4,
+   "row_given_to_y_on_the_face_between_rows_2_and_3": 2
+  }
+ }
+}
+Sat Dec  5 11:14:26 UTC 2026

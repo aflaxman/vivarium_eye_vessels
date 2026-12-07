@@ -1,0 +1,28 @@
+{
+ "role": "score",
+ "argv": [
+  "evaluate.py",
+  "test",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/gate_few/trial_few/R_trial",
+  "--scans",
+  "0",
+  "--fields",
+  "6006",
+  "--main-only"
+ ],
+ "opened": {
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/lib/python3.11/site-packages/torch/utils/serialization/__pycache__/__init__.cpython-311.pyc": 1,
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/lib/python3.11/site-packages/torch/utils/serialization/__pycache__/config.cpython-311.pyc": 1,
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/lib/python3.11/site-packages/torch/utils/serialization/config.py": 1,
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/gate_few/trial_few/R_trial/record.json": 1,
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/gate_few/trial_few/R_trial/record.tmp": 1,
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/gate_few/trial_few/R_trial/test_answers_own/held_field6006_q0.npz": 1,
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/gate_few/trial_few/R_trial/weights.pt": 1,
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/harness/cache_few/truth/field6006.npz": 1,
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/harness/cache_few/volumes/held/field6006_q0.npz": 1,
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/protocol/__pycache__/depth_over_width.cpython-311.pyc": 1,
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/protocol/depth_over_width.py": 2,
+  "/usr/lib/python3.11/encodings/__pycache__/cp437.cpython-311.pyc": 1,
+  "/usr/lib/python3.11/encodings/cp437.py": 1
+ }
+}

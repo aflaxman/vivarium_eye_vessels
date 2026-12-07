@@ -1,0 +1,80 @@
+{
+ "made_up": true,
+ "case": "best_rule_without_a_number",
+ "for": "A26 (19 (a)): the entry of the best rule of L.capillary stands and its score is no number: S1, which reads that number, cannot be read; S2 does not read it and is given",
+ "word": {
+  "S1": null,
+  "S2": "pass",
+  "S2x": "no pass and no fail",
+  "S3": "pass",
+  "S4": "pass",
+  "S4-K": "wiring: pass; depth: pass",
+  "S5": "pass"
+ },
+ "word_on_three_seeds": {
+  "S1": null,
+  "S2": "pass",
+  "S2x": "no pass and no fail",
+  "S3": "pass",
+  "S4": "pass",
+  "S4-K": "wiring: pass; depth: pass",
+  "S5": "pass"
+ },
+ "word_on_five_seeds": {
+  "S1": null,
+  "S2": null,
+  "S2x": null,
+  "S3": null,
+  "S4": null,
+  "S4-K": null,
+  "S5": null
+ },
+ "two_readings": {
+  "S1": [],
+  "S2": [],
+  "S2x": [],
+  "S3": [],
+  "S4": [],
+  "S4-K": [],
+  "S5": []
+ },
+ "seeds_3_and_4_called_for": {
+  "S1": [],
+  "S2": [],
+  "S2x": [],
+  "S3": [],
+  "S4": [],
+  "S4-K": [],
+  "S5": []
+ },
+ "extra": {
+  "S2x.counts_in": [
+   "L"
+  ],
+  "S2x.within_in": [],
+  "S3.pass_earned_in": [
+   "L"
+  ],
+  "S3.shortcut": true,
+  "S4.word_with_thresholds_from_eye_6006": "pass",
+  "S4.depends_on_where_the_threshold_was_set": false,
+  "S4.tubes_teach_more": false,
+  "S5.passes_on": [
+   "P.large",
+   "K2"
+  ],
+  "S4-K.sign_against_2D-P_differs": [],
+  "S5.sign_against_2D-P_differs": []
+ },
+ "not_read_because": {
+  "S1": "a record has a form that the harness does not write",
+  "S2": null,
+  "S2x": null,
+  "S3": null,
+  "S4": null,
+  "S4-K": null,
+  "S5": null
+ },
+ "arithmetic": [],
+ "why": "The entry rule6_L.capillary stands under rules -> main and its score L.capillary is no number. A26, point 19 (a): 'no entry for that rule, or no number'. S1 reads the four numbers and cannot be read. S2 reads the best rules of L.all and of U.all alone (FORMAT 2.11): it is read, and passes as in the base."
+}

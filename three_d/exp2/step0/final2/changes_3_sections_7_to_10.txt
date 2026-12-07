@@ -1,0 +1,289 @@
+@@@ CHANGE closed-to-whoever-and-where-g-and-r-come-from | finding | rulings-check 7 (c) and (d); R30 | 7.1, What is already open of a rule | "Brief" is a word of how work is handed out. G and r of the scan are not in the package note: they follow from its field, its number and its family.
+@@@ OLD
+point 3), and the coordinator names them as closed in every later brief of the second
+experiment (ruling 21). No file of the step repeats the number. That scan passed C1 to C4, and
+its C1 read 0.848 at G 26.7 um and r 0.79 (the package note, 3.4). One held scan of that eye
+was made and not checked. The register holds eye 2001 and its scan seed 200100 as seen.
+@@@ NEW
+point 3), and the coordinator names them as closed to whoever writes or reads for the second
+experiment later (ruling 21). No file of the step repeats the number. That scan passed C1 to
+C4, and its C1 read 0.848 (the package note, 3.4); the scan drew G 26.7 um and r 0.79, which
+follow from its field, its number and its family. One held scan of that eye
+was made and not checked. The register holds eye 2001 and its scan seed 200100 as seen.
+@@@ END
+
+@@@ CHANGE quote-with-its-mark-of-omission | finding | rulings-check 7 (b); R30 | 7.2, Where 2,225 comes from | The judged design has a bracket in this place; the quote left it out without a mark.
+@@@ OLD
+  a line, "further if eyes differ, and further again by the shift for the move" (its section 3,
+@@@ NEW
+  a line, "further if eyes differ [...], and further again by the shift for the move" (its section 3,
+@@@ END
+
+@@@ CHANGE x-and-y-as-roots-of-quotients | finding | builder 17; R30, R32 | 7.2, Between the stop and the prototypes | The words could be read as the root of 8,900, divided by B. The form is written out, with its two values at the one count that is known and a test. No number of the rule moves.
+@@@ OLD
+median: X is 0.018 times the square root of 8,900 over B, and Y is 0.028 times the square root
+of 12,823 over B. The sentence sets them beside no line. The sentence of 5.2 on the six eyes
+@@@ NEW
+median: X is 0.018 x sqrt(8,900 / B) and Y is 0.028 x sqrt(12,823 / B); at B = 5,382 they are
+0.023 and 0.043, and a test holds that.
+The sentence sets them beside no line. The sentence of 5.2 on the six eyes
+@@@ END
+
+@@@ CHANGE other-bytes-than-the-cached-volume | finding | builder 13; R30 | 7.4, the list | 4.3 says that the bytes of a checked volume must be those of the cached volume and named no consequence.
+@@@ OLD
+- a volume whose `physics` names another maker;
+@@@ NEW
+- a volume whose `physics` names another maker;
+- a checked scan whose volume has other bytes than its cached volume (4.3);
+@@@ END
+
+@@@ CHANGE m-with-the-form-of-its-spread | finding | builder 1; R30, R32 | 8.2, below the table | The result gives m with a spread; it says in which form. No word of the rule and no number moves.
+@@@ OLD
+Beside the sentence the result gives m with its spread over eyes and over scans (6.5), and in
+every case these two sentences: "One pair of trainings sees a true rise nine times in ten only
+@@@ NEW
+Beside the sentence the result gives m with its spread over eyes and over scans (6.5: the
+first with n - 1, the second pooled within the eyes; the result says both in words), and in
+every case these two sentences: "One pair of trainings sees a true rise nine times in ten only
+@@@ END
+
+@@@ CHANGE files-written-before-the-step | finding | rulings-check 4 and builder 14; R22, R30 | 9.1, the row of what was written before the step was built | The row was a closed list and the folder holds more: the third rulings, the coordinator's word on nine points, two checks, this mend. One wording carries both findings, with "every other file ... older than `text_of_step_0.sha256`" as ruling 30 has it.
+@@@ OLD
+| `draft/`, `attack_run/`, `attack_validity/`, `RULINGS_OF_THE_COORDINATOR_0959.md`, `RULINGS_OF_THE_COORDINATOR_1045.md`, `mend/`, `mend.json`, `text_of_step_0.sha256.candidate`, `final/` | written before the step was built: the draft of this text with its notes, two readings of the draft with their own arithmetic, the coordinator's two files of rulings, what was changed for each finding, and in `final/` the mended text as it stood with what was changed in it for each ruling. They name the closed range as closed or speak of it,
+@@@ NEW
+| `draft/`, `attack_run/`, `attack_validity/`, `RULINGS_OF_THE_COORDINATOR_0959.md`, `RULINGS_OF_THE_COORDINATOR_1045.md`, `RULINGS_OF_THE_COORDINATOR_1207.md`, `mend/`, `mend.json`, `text_of_step_0.sha256.candidate`, `final/`, `COORDINATOR_ON_THE_APPLY_STAGE_1134.md`, `final_check_rulings/`, `final_check_builder/`, `final2/`, and every other file of the step's folder that is older than `text_of_step_0.sha256` | written before the step was built: the draft of this text with its notes, two readings of the draft with their own arithmetic, the coordinator's three files of rulings, what was changed for each finding, in `final/` the mended text as it stood, with what was changed in it for each ruling, and the text that carried rulings 1 to 21, the coordinator's word on the nine points that the applying of the rulings left, two checks of that text, and in `final2/` what was changed for each of their findings. They name the closed range as closed or speak of it,
+@@@ END
+
+@@@ CHANGE file-of-the-reading | finding | builder 6 (1) and builder 14; R26, R30 | 9.1, after the row of `harness/` | The reading of 11.1 had no file.
+@@@ OLD
+| `harness/`, `harness/CHANGES.md` | the runner, the changed copies and the new scripts; every change with its reason, and a diff of every changed copy against its original |
+@@@ NEW
+| `harness/`, `harness/CHANGES.md` | the runner, the changed copies and the new scripts; every change with its reason, and a diff of every changed copy against its original |
+| `harness/READING.md` | the reading of 11.1: which file, when, what was found |
+@@@ END
+
+@@@ CHANGE file-of-the-scratch-place | finding | builder 14; R30 | 9.1, after the row of `networks/` | The scratch place of the second growths and of the twelve networks had no name and no row.
+@@@ OLD
+| `networks/` | the four files of each of the 22 fields |
+@@@ NEW
+| `networks/` | the four files of each of the 22 fields |
+| `scratch/` | the second growths and the twelve networks with every row drawn, while they stand (3.3, 3.4) |
+@@@ END
+
+@@@ CHANGE file-of-a-replacing-eye | finding | builder 14; R30 | 9.1, after the row of the checks | 4.3 names this file and 9.1 did not.
+@@@ OLD
+which scans were asked; the control; the least room of each bound; every scan outside a bound |
+@@@ NEW
+which scans were asked; the control; the least room of each bound; every scan outside a bound |
+| `checks/drawn_numbers_of_a_replacing_eye.json` | 4.3, only where a threshold eye was replaced |
+@@@ END
+
+@@@ CHANGE gate-files-three-calls | followed through | builder 4; R25 | 9.1, the row of the gate | The gate is called three times; a start reads in `gate/gate.json` which call holds.
+@@@ OLD
+| `gate/gate.json`, `gate/report.md` | section 11.2, point by point |
+@@@ NEW
+| `gate/gate.json`, `gate/report.md` | section 11.2, point by point, for each of the three calls |
+@@@ END
+
+@@@ CHANGE rehearsal-files-started | followed through | builder 18; R30 | 9.1, the row of the rehearsal | The list of the machine's processes goes into `started.json` of a run, for the runs of the rehearsal too (10.3).
+@@@ OLD
+| `rehearsal/` | the three runs of 6.4, their digests of the weights, their logs |
+@@@ NEW
+| `rehearsal/` | the three runs of 6.4, their digests of the weights, their logs, and `started.json` of every start |
+@@@ END
+
+@@@ CHANGE run-files-started-line-and-mark | followed through | builder 18; R23, R30 | 9.1, the row of the two runs | A run's folder now also holds `started.json`, a line in the log for every kept file, and the mark with the kept weights.
+@@@ OLD
+for each run `log.jsonl` (the loss every 50 steps with the seconds a step), `record.json`, `weights.pt` (the last weights), `kept/` (the weights after every 1,000th step) and `looks.json`:
+@@@ NEW
+for each run `started.json` (the processes of the machine when the run was started: 10.3), `log.jsonl` (the loss every 50 steps with the seconds a step, and a line for every kept file: 6.3), `record.json`, `weights.pt` (the last weights), `kept/` (the weights after every 1,000th step, and the mark of 9.4) and `looks.json`:
+@@@ END
+
+@@@ CHANGE moves-files-ties-and-forms | followed through | builder 5, builder 1; R25, R30 | 9.1, the row of the moves | The program of the moves writes the three ties of each run, and each file says the forms of its spreads in words.
+@@@ OLD
+their moves, and their spreads between eyes and between scans at the two ends (6.5); the SHA-256 of every file of `sealed/` |
+@@@ NEW
+their moves, and their spreads between eyes and between scans at the two ends, each file with the forms of its spreads in words (6.5); the three ties of each run (6.4); the SHA-256 of every file of `sealed/` |
+@@@ END
+
+@@@ CHANGE opened-files-what-was-printed | finding | builder 6 (3); R25, R26 | 9.1, the row of `opened/` | "No score was printed" needs what a process printed, and no file took that.
+@@@ OLD
+for every process the files that Python opened and its command line (section 13, point 12) |
+@@@ NEW
+for every process the files that Python opened and its command line (section 13, point 12), and in `opened/<name>.out` what it printed |
+@@@ END
+
+@@@ CHANGE log-fixed-words | followed through | builder 6 (2); R26 | 9.1, the row of `LOG.md` | The coordinator's lines and words have fixed words now (10.3; the head of this text).
+@@@ OLD
+with the coordinator's two lines (10.3) and every written word of the coordinator; what was not as this text says |
+@@@ NEW
+with the coordinator's two lines (10.3) and every written word of the coordinator, each in its fixed words; what was not as this text says |
+@@@ END
+
+@@@ CHANGE result-ties-and-what-was-held-again | finding | rulings-check 5 and builder 5; R25 | 9.2, the list of what the result holds | The result holds points 10 and 12 of the gate once more for what ran after the third call, and says what it found; the three ties stand beside the moves.
+@@@ OLD
+- the moves of 6.5 with their spreads, and whether the two scorers agreed;
+@@@ NEW
+- the moves of 6.5 with their spreads, whether the two scorers agreed, and the three ties of 6.4
+  for each of the two runs;
+- what `result_step0.py` found when it held points 10 and 12 of the gate once more, for every
+  process that ran after the third call (11.2);
+@@@ END
+
+@@@ CHANGE result-what-it-can-say-of-the-seal | finding | rulings-check 1 and builder 15; R23 | 9.2, The result holds no level of R | A digest shows that a file was not changed, not that it was not read: the result cannot say that nobody has opened the sealed scores. One wording carries both findings: a program that is not the step's can open them as a person can.
+@@@ OLD
+the two ends it holds no mean of a score (ruling 17). It says where the sealed scores lie and
+that nobody has opened them.
+@@@ NEW
+the two ends it holds no mean of a score (ruling 17). It says where the sealed scores lie, that
+their files have the digests that the looks recorded, and that by the lists of opened files no
+process of the step but the two scorers and the program of the moves opened them. It cannot say
+that no person did, nor a program that is not the step's (section 13, point 14).
+@@@ END
+
+@@@ CHANGE result-for-a-stop-of-7-4 | finding | builder 8; R30 | 9.2, after the paragraph on the end of the plan | A stop of 7.4 had no sentence and no result. Fitted: the result can be written while no word has been given yet, and says so.
+@@@ OLD
+If the plan ends, by 7.2 or by a word after a stop of 7.1, the result holds the counts, the
+checks and `stops.json`, and says that no training was run.
+@@@ NEW
+If the plan ends, by 7.2 or by a word after a stop of 7.1, the result holds the counts, the
+checks and `stops.json`, and says that no training was run.
+
+If a stop of 7.4 stands when the result is written, the result holds what was made until then
+and says in these words: "The step stopped by 7.4: <the line of 7.4, with its numbers>. Word of
+the coordinator: <the word, with its time>." Where no word has been given yet, it says "none
+yet" in the place of the word. It names every part of 11.3 that was not run (ruling 30).
+@@@ END
+
+@@@ CHANGE never-written-of-c4 | finding | rulings-check 2 (with builder 22); R30 | 9.4, first point | The line said more than 4.4 does: the Dice of the one-line rule on the tail label is a score of a hand-written rule on an eye, and 4.4 keeps it, as ruling 4 allows.
+@@@ OLD
+- a score of a rule on any eye; of check C4, the L of a threshold (4.4);
+@@@ NEW
+- a score of one of the seven rules of 3D-1 on any eye; of check C4, anything but pass or fail,
+  the Dice of its one-line rule on the tail label and the lift (4.4);
+@@@ END
+
+@@@ CHANGE mark-with-the-kept-weights | ruling | R23 (rulings-check 1) | 9.4, After the step | Whoever scores the kept weights again has the levels. A written mark lies with the kept weights of each of the two runs, in the form of the mark of the held volumes. Fitted: the text names the file, has the training write it before its first kept file, and says that the rehearsal runs A and C write it too, because the option does not differ between the runs (2.3).
+@@@ OLD
+the held volumes (ruling 20): that folder also holds the 12 held volumes of the threshold eyes.
+The step cannot enforce it.
+@@@ NEW
+the held volumes (ruling 20): that folder also holds the 12 held volumes of the threshold eyes.
+The step cannot enforce it.
+
+A second mark lies with the kept weights of each of the two runs, from the moment the first of
+them is written (ruling 23): "No look is made of these weights outside the step until the
+protocol of the second experiment is fixed." `train_step0.py` writes that sentence, the time
+and the digest of this text into `kept/NO_LOOK_BEFORE_THE_PROTOCOL.md` of the run before its
+first kept file (6.3). The option is the same in the rehearsal, so its runs A and C write the
+mark too. The step cannot enforce this mark either; what the coordinator does beside it stands
+in section 13, point 14.
+@@@ END
+
+@@@ CHANGE hours-counted-again | ruling | R32 (with R24, R25) | 10.1, first paragraph | The hours are counted once more, with the calls of the second scorer and the third call of the gate.
+@@@ OLD
+it; the package note, 1.2 and 3.3; the cache log of 3D-1 as that note quotes it.
+@@@ NEW
+it; the package note, 1.2 and 3.3; the cache log of 3D-1 as that note quotes it. The hours
+were counted once more with the calls of the second scorer and the third call of the gate
+(rulings 24, 25 and 32).
+@@@ END
+
+@@@ CHANGE hours-rows-of-the-second-scorer | ruling | R32 (builder 3; R24, R25) | 10.1, the table | The second scorer builds the scenes of the four development eyes at each of its 19 calls: 19 x 4 x 3.9 to 11.3 s = 296 to 859 s. The third call of the gate, what the result holds again and the three ties add 15 to 65 s to the last row (an estimate). The sum goes from 3.3 to 4.5 to 3.3 to 4.7.
+@@@ OLD
+| the second scorer, the moves, the gate | | seconds to minutes (an estimate) | 0.05 to 0.13 | 15 |
+| **sum** | | | **3.3 to 4.5** | |
+@@@ NEW
+| the scenes of the second scorer | 19 calls of `second_step0.py` with `--cells`: 17 for the looks and the ends, 2 for the looks of the rehearsal; each call builds the scenes of the four development eyes | 3.9 to 11.3 s a scene, taken as the first scan of a field (an estimate) | 0.08 to 0.24 | 15 |
+| the scoring of the second scorer, the moves, the gate in its three calls, the result | | seconds to minutes (an estimate) | 0.05 to 0.15 | 15 |
+| **sum** | | | **3.3 to 4.7** | |
+@@@ END
+
+@@@ CHANGE hours-not-timed | ruling | R32 | 10.1, below the table | What the new row rests on is said beside what the long run rests on.
+@@@ OLD
+No run of 3D-1 was 16,000 steps long; twice the time of 8,000 is worked out, not measured.
+@@@ NEW
+No run of 3D-1 was 16,000 steps long; twice the time of 8,000 is worked out, not measured.
+No call of the second scorer with `--cells` was timed by itself: a scene is counted with the
+seconds of the first scan of a field, which hold the building of the scene and one scan.
+@@@ END
+
+@@@ CHANGE hours-for-the-owner | ruling | R32 (R15) | 10.1, why this count differs | The head line of the hours changes with the sum: 3.3 to 4.7.
+@@@ OLD
+hours that this text counts, 3.3 to 4.5, in the place of "about two"** (ruling 15).
+@@@ NEW
+hours that this text counts, 3.3 to 4.7, in the place of "about two"** (rulings 15 and 32).
+@@@ END
+
+@@@ CHANGE hours-without-priority | ruling | R32 | 10.2 | Without priority the scenes of the second scorer are counted at the pace of the looks: 0.08 to 0.24 h times 2.6 to 2.8 is 0.2 to 0.7 h. The whole step: 13.7 to 17.3 hours by the arithmetic, where the text had 13.5 to 16.7.
+@@@ OLD
+long. The looks then take 1.2 to 1.7 hours. With the two runs, the rehearsal runs A and C and
+the looks at that pace, and every other part as in 10.1, the whole step takes about 13 to 17
+hours of the machine (13.5 to 16.7 by the arithmetic).
+@@@ NEW
+long. The looks then take 1.2 to 1.7 hours, and the scenes of the second scorer, if they slow
+as much, 0.2 to 0.7 hours. With the two runs, the rehearsal runs A and C, the looks and those
+scenes at that pace, and every other part as in 10.1, the whole step takes about 14 to 17
+hours of the machine (13.7 to 17.3 by the arithmetic).
+@@@ END
+
+@@@ CHANGE list-of-processes-into-started-json | finding | builder 18; R30 | 10.3, second point | The record of a run is written by the training at its end and may hold only what 2.3 lists; the list of the machine's processes gets a file of its own.
+@@@ OLD
+  list into the run's record. It takes for a training every process whose memory map names
+@@@ NEW
+  list into `started.json` in the folder of the run.
+  It takes for a training every process whose memory map names
+@@@ END
+
+@@@ CHANGE lines-of-the-coordinator-fixed-words | finding | builder 6 (2); R26 | 10.3, second point | A program is to hold what the coordinator wrote; the two lines get fixed words.
+@@@ OLD
+  gate holds each line before the trainings that it covers start (11.2, point 14).
+@@@ NEW
+  gate holds each line before the trainings that it covers start (11.2, point 14). Each line is
+  written by a command that reads the clock, in these words (ruling 26): "No other training
+  runs on this machine: before the rehearsal. <time>" and "No other training runs on this
+  machine: before the two runs. <time>".
+@@@ END
+
+@@@ CHANGE disk-row-of-the-new-files | ruling | R32 (R25, R26, R30) | 10.4, the table | What the rulings add to the disk: what the processes printed, the file of the reading, the lists of the machine's processes, the marks. The rows now add up to 383 to 483 MB, and the sum stays "about 380 to 480 MB".
+@@@ OLD
+| copies; scripts; records, logs and lists of opened files | 10 to 14 MB | 2.3 MB of copies, by the sizes of the originals; the rest is an estimate |
+@@@ NEW
+| copies; scripts; records, logs and lists of opened files | 10 to 14 MB | 2.3 MB of copies, by the sizes of the originals; the rest is an estimate |
+| what the processes printed (`opened/<name>.out`); `harness/READING.md`; `started.json` of every start of a training; the marks | 1 to 3 MB | an estimate; a list of the machine's processes weighed 0.07 MB when this text was written |
+@@@ END
+
+@@@ CHANGE disk-the-scratch-place | ruling | R32 (builder 14) | 10.4, below the table | The scratch place is counted: the twelve networks while they stand, and one second growth at a time; and the folder at its fullest is held against the bound.
+@@@ OLD
+they take 92 to 108 MB more, if such a network is as large as a network of the defaults, which
+nobody has measured. The files that were written before the step was built (9.1) add about
+1 MB.
+@@@ NEW
+they take 92 to 108 MB more in `scratch/`, if such a network is as large as a network of the
+defaults, which nobody has measured. The second growth of an eye stands there too until its
+digests are taken, one network at a time: 7.7 to 9.0 MB. So `scratch/` holds at most 100 to
+117 MB, and nothing once the twelve are counted. At its fullest, with the 22 networks, the
+whole cache and the twelve standing together, the folder holds about 450 to 550 MB: below its
+bound. The files that were written before the step was built (9.1) add about
+2 to 3 MB.
+@@@ END
+
+@@@ CHANGE disk-held-by-the-runner | finding | builder 5; R25 | 10.4, the bound | 10.4 asks for the disk before every job, and no program was given that work.
+@@@ OLD
+folder must hold less than 600 MB. These three numbers of gigabytes are 3D-1's (`COORDINATOR.md`,
+A15; addendum 2, section 5).
+@@@ NEW
+folder must hold less than 600 MB. These three numbers of gigabytes are 3D-1's (`COORDINATOR.md`,
+A15; addendum 2, section 5). Before it starts a job the runner holds the free disk and the
+size of the folder by these numbers, and refuses the job otherwise (ruling 25; 11.1, point 2).
+@@@ END
+
+@@@ CHANGE free-disk-in-the-unit-of-the-floor | finding | rulings-check 7 (a); R30 | 10.4, last sentence | The number was df's count of MiB over 1,000; the floor is held in GB of 10^9 bytes. The number is read with the clock by the command that writes the text, as the guard of 3D-1 reads it.
+@@@ OLD
+11.5 GB were free at 11:21:42 UTC on 6 December 2026 (`df`, read with the clock in one
+command).
+@@@ NEW
+@@FREE_GB@@ GB (of 10^9 bytes, the unit of the floor) were free at @@FREE_TIME@@
+(`shutil.disk_usage` on the step's folder, as the guard of 3D-1 reads the disk; read with the
+clock in one command).
+@@@ END

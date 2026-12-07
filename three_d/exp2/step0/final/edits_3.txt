@@ -1,0 +1,324 @@
+@@@ EDIT E33 | R20 | 7.1, what the word after a stop can say
+@@@ OLD
+stop.** That word says that the plan ends, or that the step goes on with the failing scan named
+in the result. It moves no bound. An asked scan without a record in `checks.json` is no pass: it
+stops the step too (7.4).
+@@@ NEW
+stop.** That word says that the plan ends, or that the step goes on with the failing scan named
+in the result. It moves no bound, draws nothing again and takes no scan out (ruling 20). An
+asked scan without a record in `checks.json` is no pass: it stops the step too (7.4).
+@@@ END
+
+@@@ EDIT E34 | R21 | 7.1, the three closed files in every later brief
+@@@ OLD
+it, and `S/three_d/exp2_options/package.json`. Those three files are closed from now on to
+whoever writes or reads for the second experiment; the guard of the step refuses them (11.1,
+point 3). No file of the step repeats the number. That scan passed C1 to C4, and its C1 read
+0.848 at G 26.7 um and r 0.79 (the package note, 3.4). One held scan of that eye was made and
+not checked. The register holds eye 2001 and its scan seed 200100 as seen.
+@@@ NEW
+it, and `S/three_d/exp2_options/package.json`. Those three files are closed from now on to
+whoever writes or reads for the second experiment; the guard of the step refuses them (11.1,
+point 3), and the coordinator names them as closed in every later brief of the second
+experiment (ruling 21). No file of the step repeats the number. That scan passed C1 to C4, and
+its C1 read 0.848 at G 26.7 um and r 0.79 (the package note, 3.4). One held scan of that eye
+was made and not checked. The register holds eye 2001 and its scan seed 200100 as seen.
+@@@ END
+
+@@@ EDIT E35 | R17 | 7.3, no rule reads a spread
+@@@ OLD
+- The scores of R, at any look or end, high or low. They are sealed, and no rule but that of
+  section 8 reads a move.
+@@@ NEW
+- The scores of R, at any look or end, high or low. They are sealed, and no rule but that of
+  section 8 reads a move. No rule reads a spread of 6.5.
+@@@ END
+
+@@@ EDIT E36 | R17 | 8.2, the spreads are shown beside
+@@@ OLD
+- the same moves for L, for the rows and for the bands (6.5);
+- the loss on the fixed windows at every look and at both ends (6.2).
+@@@ NEW
+- the same moves for L, for the rows and for the bands (6.5);
+- the spreads of U and of L between eyes and between scans at the two ends (6.5);
+- the loss on the fixed windows at every look and at both ends (6.2).
+@@@ END
+
+@@@ EDIT E37 | R16-R21 | 9.1, the files that were written before the step was built
+@@@ OLD
+| `draft/`, `attack_run/`, `attack_validity/`, `RULINGS_OF_THE_COORDINATOR_0959.md`, `mend/`, `mend.json`, `text_of_step_0.sha256.candidate` | written before the step was built: the draft of this text with its notes, two readings of the draft with their own arithmetic, the coordinator's rulings, and what was changed for each finding. They name
+@@@ NEW
+| `draft/`, `attack_run/`, `attack_validity/`, `RULINGS_OF_THE_COORDINATOR_0959.md`, `RULINGS_OF_THE_COORDINATOR_1045.md`, `mend/`, `mend.json`, `text_of_step_0.sha256.candidate`, `final/` | written before the step was built: the draft of this text with its notes, two readings of the draft with their own arithmetic, the coordinator's two files of rulings, what was changed for each finding, and in `final/` the mended text as it stood with what was changed in it for each ruling. They name
+@@@ END
+
+@@@ EDIT E38 | R20 | 9.1, the sealed folder
+@@@ OLD
+| `sealed/` | every score of R on a development eye and the marks behind it (6.5). Opened by nobody |
+@@@ NEW
+| `sealed/` | every score of R on a development eye, at full precision, and the marks behind it (6.5). Opened by nobody |
+@@@ END
+
+@@@ EDIT E39 | R17 | 9.1, the file of the spreads
+@@@ OLD
+| `moves/moves.json`, `moves/sealed_digests.json` | what is shown of R's scores: their moves (6.5); the SHA-256 of every file of `sealed/` |
+@@@ NEW
+| `moves/moves.json`, `moves/spreads.json`, `moves/sealed_digests.json` | what is shown of R's scores: their moves, and their spreads between eyes and between scans at the two ends (6.5); the SHA-256 of every file of `sealed/` |
+@@@ END
+
+@@@ EDIT E40 | R19 | 9.1, the coordinator's lines in the log
+@@@ OLD
+| `LOG.md`, `DISCLOSURES.md` | what was run, in order, with times and command lines; what was not as this text says |
+@@@ NEW
+| `LOG.md`, `DISCLOSURES.md` | what was run, in order, with times and command lines, with the coordinator's two lines (10.3) and every written word of the coordinator; what was not as this text says |
+@@@ END
+
+@@@ EDIT E41 | R17 | 9.2, the result holds the spreads
+@@@ OLD
+- the moves of 6.5 with their spreads, and whether the two scorers agreed;
+- the number m and the sentences of 8.2;
+@@@ NEW
+- the moves of 6.5 with their spreads, and whether the two scorers agreed;
+- the spreads of U and of L between eyes and between scans at the two ends (6.5), under the
+  words "numbers for planning the later experiment";
+- the number m and the sentences of 8.2;
+@@@ END
+
+@@@ EDIT E42 | R17 | 9.2, no mean beside a spread
+@@@ OLD
+row and no band, at no look and at no end, and no other score of R there. It says where the
+sealed scores lie and that nobody has opened them.
+@@@ NEW
+row and no band, at no look and at no end, and no other score of R there. Beside the spreads at
+the two ends it holds no mean of a score (ruling 17). It says where the sealed scores lie and
+that nobody has opened them.
+@@@ END
+
+@@@ EDIT E43 | R17 | 9.4, what is never written outside the sealed folder
+@@@ OLD
+- outside `sealed/`: a level of U or L of R on a development eye, or of another score of R
+  there (6.5);
+@@@ NEW
+- outside `sealed/`: a level of U or L of R on a development eye, or of another score of R
+  there, as a single score or as a mean; a spread of a level, but for the two spreads of U and
+  of L at the two ends (6.5);
+@@@ END
+
+@@@ EDIT E44 | R20 | 9.4, where the mark lies
+@@@ OLD
+`cache/volumes/held/NO_RULE_BEFORE_THE_PROTOCOL.md` before the first volume. The step cannot
+enforce it.
+@@@ NEW
+`cache/volumes/held/NO_RULE_BEFORE_THE_PROTOCOL.md` before the first volume. The mark lies with
+the held volumes (ruling 20): that folder also holds the 12 held volumes of the threshold eyes.
+The step cannot enforce it.
+@@@ END
+
+@@@ EDIT E45 | R16 | 10.1, counted again
+@@@ OLD
+the second run and the second count (rulings 6 and 9). Sources: the queue log of 3D-1
+(`harness/runs/queue.log`) as `S/three_d/exp2_options/memo/cost.json` reads it; the package
+note, 1.2 and 3.3; the cache log of 3D-1 as that note quotes it.
+@@@ NEW
+the second run and with the second count in its two ways (rulings 6, 9 and 16). Sources: the
+queue log of 3D-1 (`harness/runs/queue.log`) as `S/three_d/exp2_options/memo/cost.json` reads
+it; the package note, 1.2 and 3.3; the cache log of 3D-1 as that note quotes it.
+@@@ END
+
+@@@ EDIT E46 | R16 | 10.1, the row of the growths
+@@@ OLD
+| growing the eyes, twice | 44 growths, and 12 of the six networks with every row drawn | 20 to 30 s (for a network with every row drawn an estimate) | 0.31 to 0.47 | 15 |
+@@@ NEW
+| growing the eyes, twice | 44 growths, and 24 of the twelve networks with every row drawn | 20 to 30 s (for a network with every row drawn an estimate) | 0.38 to 0.57 | 15 |
+@@@ END
+
+@@@ EDIT E47 | R16 | 10.1, the row of the truth
+@@@ OLD
+| the truth of the fields | 22, and 6 for the second count | 14.7 to 23.3 s | 0.11 to 0.18 | 15 |
+@@@ NEW
+| the truth of the fields | 22, and 12 for the second count | 14.7 to 23.3 s | 0.14 to 0.22 | 15 |
+@@@ END
+
+@@@ EDIT E48 | R16 | 10.1, the row of the counts
+@@@ OLD
+| the counts, with the second making of two masks | 22 eyes, and 6 networks with every row drawn | 10 to 20 s (not timed: an estimate) | 0.08 to 0.16 | 15 |
+@@@ NEW
+| the counts, with the second making of two masks | 22 eyes, and 12 networks with every row drawn | 10 to 20 s (not timed: an estimate) | 0.09 to 0.19 | 15 |
+@@@ END
+
+@@@ EDIT E49 | R15, R16 | 10.1, the sum
+@@@ OLD
+| **sum** | | | **3.2 to 4.3** | |
+@@@ NEW
+| **sum** | | | **3.3 to 4.5** | |
+@@@ END
+
+@@@ EDIT E50 | R15, R16 | 10.1, what the owner is told
+@@@ OLD
+second training, every eye grown twice, a second count, the thresholds set at every look, the
+checks on every scan, the rehearsal and the second scorer. **The owner is told the hours that
+this text counts, 3.2 to 4.3, in the place of "about two"** (ruling 15).
+@@@ NEW
+second training, every eye grown twice, a second count in two ways, the thresholds set at every
+look, the checks on every scan, the rehearsal and the second scorer. **The owner is told the
+hours that this text counts, 3.3 to 4.5, in the place of "about two"** (ruling 15).
+@@@ END
+
+@@@ EDIT E51 | R15 | 10.2, the whole step without priority
+@@@ OLD
+took 5.9 to 6.5 s in the two slow measurements and 2.3 s in the third: 2.6 to 2.8 times as
+long. The looks then take 1.2 to 1.7 hours.
+@@@ NEW
+took 5.9 to 6.5 s in the two slow measurements and 2.3 s in the third: 2.6 to 2.8 times as
+long. The looks then take 1.2 to 1.7 hours. With the two runs, the rehearsal runs A and C and
+the looks at that pace, and every other part as in 10.1, the whole step takes about 13 to 17
+hours of the machine (13.5 to 16.7 by the arithmetic).
+@@@ END
+
+@@@ EDIT E52 | R20 | 10.3, rehearsal run B at nice 15
+@@@ OLD
+- The two runs and the rehearsal runs A and C: nice 5, two threads. Everything else: nice 15.
+  One job of the step at a time.
+@@@ NEW
+- The two runs and the rehearsal runs A and C: nice 5, two threads. Everything else: nice 15,
+  rehearsal run B among it (ruling 20). One job of the step at a time.
+@@@ END
+
+@@@ EDIT E53 | R19 | 10.3, the coordinator's line comes twice
+@@@ OLD
+  PyTorch (`libtorch`) or whose command line names a script whose name begins with `train`
+  *(proposal: by what a training is told)*. It refuses while one of them is not the step's own.
+  A command cannot tell every training by these two marks. So the coordinator also confirms in
+  one written line in `LOG.md`, which names the time of that list.
+@@@ NEW
+  PyTorch (`libtorch`) or whose command line names a script whose name begins with `train`;
+  by ruling 19 a training on the machine is told so. It refuses while one of them is not the
+  step's own. A command cannot tell every training by these two marks. So the coordinator also
+  confirms in a written line in `LOG.md`, with its time, that no other training runs on the
+  machine. That line comes twice (ruling 19): one line before the rehearsal, which covers its
+  three trainings, and one before the two runs, which covers both, the short run first. The
+  gate holds each line before the trainings that it covers start (11.2, point 14).
+@@@ END
+
+@@@ EDIT E54 | R1 | 10.4, the sealed folder in the table of the disk
+@@@ OLD
+| weights; marks, counted for four looks (those of the two ends are kept: 6.2); copies; records | 33 to 58 MB | 0.36 to 0.45 MB for one set of weights; 0.17 to 0.45 MB for the marks of a volume |
+@@@ NEW
+| 34 sets of weights: 17 of the long run, 9 of the short run, 8 of the rehearsal | 12 to 15 MB | 0.36 to 0.45 MB for one set of weights |
+| `sealed/`: the scores, and the marks, counted for four looks of 16 volumes (those of the two ends are kept: 6.2) | 12 to 30 MB | 0.17 to 0.45 MB for the marks of a volume; about 1 MB for the scores at full precision (an estimate) |
+| copies; scripts; records, logs and lists of opened files | 10 to 14 MB | 2.3 MB of copies, by the sizes of the originals; the rest is an estimate |
+@@@ END
+
+@@@ EDIT E55 | R16 | 10.4, the twelve networks while they stand
+@@@ OLD
+The six networks with every row drawn are removed once they are counted (3.3). The files that
+were written before the step was built (9.1) add about 1 MB.
+@@@ NEW
+At the end `sealed/` keeps the scores and the marks of the two ends: about 6 to 15 MB. The
+twelve networks with every row drawn are removed once they are counted (3.3); while they stand
+they take 92 to 108 MB more, if such a network is as large as a network of the defaults, which
+nobody has measured. The files that were written before the step was built (9.1) add about
+1 MB.
+@@@ END
+
+@@@ EDIT E56 | R16 | 11.1, the grower's script
+@@@ OLD
+4. `grow_step0.py`: one eye a process (3.3), its entry in `eyes.json` (3.5), the second growth
+   with its comparison (3.4), and the six networks with every row drawn.
+@@@ NEW
+4. `grow_step0.py`: one eye a process (3.3), its entry in `eyes.json` (3.5), the second growth
+   with its comparison (3.4), and the twelve networks with every row drawn, one a process and
+   each grown twice.
+@@@ END
+
+@@@ EDIT E57 | R17 | 11.1, the program of the moves
+@@@ OLD
+11. `moves_step0.py`, the one program that forms the differences: it holds the two scorers
+    against each other, writes the moves, reads the rule of section 8, and writes the digests of
+    the sealed files (6.5).
+@@@ NEW
+11. `moves_step0.py`, the one program that forms the differences: it holds the two scorers
+    against each other, writes the moves and the spreads at the two ends, reads the rule of
+    section 8, and writes the digests of the sealed files (6.5).
+@@@ END
+
+@@@ EDIT E58 | R17, R20 | 11.1, two tests more
+@@@ OLD
+      threshold search reaches any file; every role but `look` and `moves` is refused a path
+      under `sealed/`;
+@@@ NEW
+      threshold search reaches any file; every role but `look` and `moves` is refused a path
+      under `sealed/`;
+    - from made-up scores, the file of the spreads holds the two standard deviations of U and
+      of L at each of the two ends with their counts, and no other number: no mean and no
+      single score; a score that is written into `sealed/` is read back to its last bit;
+@@@ END
+
+@@@ EDIT E59 | R19 | 11.2, when the gate is called
+@@@ OLD
+included, it holds every point but the rehearsal's own, and the two runs start only when that
+point holds too. The gate writes each point with its numbers.
+@@@ NEW
+included, it holds every point but the rehearsal's own, and the two runs start only when that
+point holds too and point 14 holds once more, with the coordinator's second line. The gate
+writes each point with its numbers.
+@@@ END
+
+@@@ EDIT E60 | R18 | 11.2, point 1: the register's search was run
+@@@ OLD
+   with this digest and the commit of the grower. The gate also writes whether the search of the
+   register for these numbers was run in the folders that were closed to the register, and what
+   it found; that line does not stop the step, which has no test eye.
+@@@ NEW
+   with this digest and the commit of the grower. The gate does not ask for the register's
+   search in the closed folders again. It writes this sentence of the coordinator, word for
+   word (ruling 18): "The register's search in the closed folders was run by the coordinator
+   from 08:08 to 08:10 UTC on 6 December 2026 (the closed folders of the project, the backups
+   and the worktree of the published branch, for the four free ranges with the whole thousand
+   of the test eyes and for the eight-digit scan seeds of their fields): no seed was found; what
+   stands there of those digits are counts of rows and sizes of files." The two times in it are
+   the coordinator's and are quoted. The gate adds the time at which it wrote the sentence, read
+   from the clock.
+@@@ END
+
+@@@ EDIT E61 | R16 | 11.2, point 6: the twelve networks
+@@@ OLD
+   door of the format; and the six networks with every row drawn, each grown twice with the
+   same digests.
+@@@ NEW
+   door of the format; and the twelve networks with every row drawn, each grown twice with the
+   same digests.
+@@@ END
+
+@@@ EDIT E62 | R19 | 11.2, point 14: the machine, twice
+@@@ OLD
+14. **The machine** (10.3): the list of processes; no other training; the coordinator's line.
+@@@ NEW
+14. **The machine** (10.3): the list of processes; no other training; the coordinator's line.
+    The point is held twice (ruling 19): before the rehearsal, with the line that covers its
+    three trainings, and before the two runs, with the line that covers both.
+@@@ END
+
+@@@ EDIT E63 | R16 | 11.3, step 4
+@@@ OLD
+4. The 22 eyes, each grown twice, and the six networks with every row drawn. From the first
+   growth on no addendum is written.
+@@@ NEW
+4. The 22 eyes and the twelve networks with every row drawn, each grown twice. From the first
+   growth on no addendum is written.
+@@@ END
+
+@@@ EDIT E64 | R19 | 11.3, steps 8 and 9
+@@@ OLD
+8. The second call of the gate, with the rehearsal inside it.
+9. The short run, then the long run.
+@@@ NEW
+8. The second call of the gate, with the coordinator's first line and the rehearsal inside it.
+9. The coordinator's second line. Then the short run, then the long run.
+@@@ END
+
+@@@ EDIT E65 | R17 | 11.3, step 11
+@@@ OLD
+11. The moves, and the rule of section 8.
+@@@ NEW
+11. The moves, the spreads at the two ends, and the rule of section 8.
+@@@ END

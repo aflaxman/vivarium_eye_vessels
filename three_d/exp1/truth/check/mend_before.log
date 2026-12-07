@@ -1,0 +1,13 @@
+        expected = [0.0, 0.0, 0.0, 25.0, 48.0, 36.0, 36.0 * np.sqrt(3.0)]
+>       assert np.allclose(tb.length_in_field_um(tubes, PLANE), expected, atol=1e-9)
+E       assert False
+E        +  where False = <function allclose at 0x7f3b96da58b0>(array([20.        , 48.        , 50.        , 25.        , 48.        ,\n       36.        , 62.35382907]), [0.0, 0.0, 0.0, 25.0, 48.0, 36.0, ...], atol=1e-09)
+E        +    where <function allclose at 0x7f3b96da58b0> = np.allclose
+E        +    and   array([20.        , 48.        , 50.        , 25.        , 48.        ,\n       36.        , 62.35382907]) = <function length_in_field_um at 0x7f3b963b4040>(Tubes(a_um=array([[ 10.,  51.,  20.],\n       [ 40.,  10.,  30.],\n       [110.,  40.,  30.],\n       [ 53.,  51.,  22.],... dtype=int8), bed=array([2, 2, 2, 2, 2, 2, 2], dtype=int8), row=array([500, 507, 514, 521, 528, 535, 542]), nodes=None), Plane(a_scans=10, pitch_um=8.0, beyond=3, fine=4))
+E        +      where <function length_in_field_um at 0x7f3b963b4040> = tb.length_in_field_um
+
+test_length_in_field.py:31: AssertionError
+=========================== short test summary info ============================
+FAILED test_length_in_field.py::test_pieces_without_extent_along_an_axis - as...
+1 failed in 0.18s
+52ae731bef2a5af90ca0db321bfebb5ac3abe0a7b049d190e80e1b399f1b83f2  ../tubes.py

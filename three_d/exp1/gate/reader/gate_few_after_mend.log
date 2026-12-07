@@ -1,0 +1,16 @@
+Sat Dec  5 04:58:59 UTC 2026
+pass  1 protocol and addenda  (0.0 s)
+FAIL  1b the maker's table names the addenda in force  (0.0 s)
+pass  2 self-test of the scorers  (0.1 s)
+pass  3 digests of the cache  (0.1 s)
+pass  4 a training on one eye  (381.1 s)
+pass  4b thresholds and scoring of the trial run  (15.9 s)
+pass  5a closed places and test eyes are refused  (1.0 s)
+pass  5b every file that was opened  (0.0 s)
+pass  6 the test eyes in the text of the code  (0.1 s)
+pass  6b every read of a test eye in the record of processes  (0.0 s)
+pass  7 tube fields beside the training eyes  (0.0 s)
+pass  9 printed for the report  (0.0 s)
+THE GATE DOES NOT PASS: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/gate/gate_few.json
+exit 1
+Sat Dec  5 05:05:38 UTC 2026

@@ -1,0 +1,289 @@
+{
+ "what": "The tables of the report of stage S of experiment 3D-1: the result of the step that made them, in full.",
+ "written": "2026-12-06T03:49:23Z (UTC; the clock was read in the step that wrote this file)",
+ "result_file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/report/tables.json",
+ "in_three_sentences": "make_tables.py reads making 1, the frozen files of the queue and the gate's file and writes tables.md (1,951 lines) and numbers.json (14,030 entries, 12,826 of them numbers, each with its file and key path and with the digits that the file holds); it computes no test and no word, and three runs wrote the same bytes. Every row has the word 'not decided: not trained out': the tables give the guard's losses, ratios and words of every arm at both steps with six decimals, the differences of both sets of runs as numbers, the scores of every run and rule, the gate and the freeze, each table of scores under the sentence that the guard gives these numbers no word, and nothing in them holds one arm against another in words. A separate check held all 12,398 copied numbers against their files, worked every d_i, mean and standard deviation of making 1 out again from scores.json and held the printed scores against it, with nothing apart; fifteen numbers of tables.md were held against the files by hand.",
+ "files": [
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/report/tables.json",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/report/tables/make_tables.py",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/report/tables/tables.md",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/report/tables/numbers.json",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/report/tables/check_tables.py",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/report/tables/checks.json"
+ ],
+ "count": 12826,
+ "counts_of_numbers_json": {
+  "entries": 14030,
+  "numbers": 12826,
+  "numbers_copied_from_a_file": 12398,
+  "numbers_of_a_fixed_text": 5,
+  "numbers_computed_by_the_script": 423,
+  "words_and_other_texts": 499,
+  "truth_values": 579,
+  "null": 126
+ },
+ "sha256": {
+  "tables.md": "07ac8ce4ddb7d08a2820984a14ba362dfabbb2d41177cb05c7e25aa2292758a9",
+  "numbers.json": "df96b8e18717a87eeede06e364af9d803f62e481f20ab3099bd49fc736c11361",
+  "make_tables.py": "777bc27237acf6c75aaf5eedce0ae2961c19eb59ad443f3392688a5cf5d16ff5",
+  "check_tables.py": "74b56096681899f44c19f05e123fc2c567756bb6527eed9c8bd595a9a515483b",
+  "checks.json": "935d8dcb99bd537750746c725d693bffece0a9fbb5daa76869eddbdcd6759c68"
+ },
+ "how_to_run_it_again": [
+  "cd three_d/exp1/report/tables",
+  "nice -n 15 /opt/vev/bin/python -B make_tables.py            (writes numbers.json and tables.md beside itself; --out DIR writes them elsewhere)",
+  "nice -n 15 /opt/vev/bin/python -B check_tables.py           (reads numbers.json and tables.md, writes checks.json)",
+  "Neither writes into the harness, the reading, the protocol or the gate; neither runs a file of theirs."
+ ],
+ "run_twice": {
+  "runs": 3,
+  "when": "03:47 UTC on 6 December 2026, after the last change to the script (two runs into fresh folders, one in place)",
+  "the_same_bytes": true,
+  "sha256_of_tables_md_in_all_three": "07ac8ce4ddb7d08a2820984a14ba362dfabbb2d41177cb05c7e25aa2292758a9",
+  "sha256_of_numbers_json_in_all_three": "df96b8e18717a87eeede06e364af9d803f62e481f20ab3099bd49fc736c11361",
+  "why": "the script writes nothing of the clock, of the machine or of a random draw"
+ },
+ "the_parts_of_tables_md": {
+  "1": "the guard 'trained out': 1.1 the losses, ratios and words of every arm at both steps (six decimals, with 'ratio less line'); 1.2 the runs whose scores stand",
+  "2": "the rows of the reading as making 1 gives them: 2.0 all seven rows; 2.1 to 2.7 one row each (word, word on three seeds, word on five seeds, steps, cut, two readings, seeds 3 and 4, sentence names, the guard for its arms with losses, the keys of extra that hold the guard's word or no outcome of a test, every difference of the runs of 4,000 steps and of 2,000 steps with first, second, score, n, d_i, mean, sd, m, b and what a 'no' would have caught, and the rows beside with recalls and rows_disagree_in_sign)",
+  "3": "the scores of every run, each table once for the runs of 2,000 steps and once for those of 4,000: 3.1 the nine names of the printing command; 3.2 L in three rows with recall; 3.3 U in three rows with recall and the share of each band; 3.4 U in three bands; 3.5 K2 in both forms, K3, Kv, the share of the largest run, the runs, 'on top', and the reference of K; 3.6 P on the three labels with its floor; 3.7 the rate e with its parts for Z, X and R; 3.8 the score without a threshold, with rules 1 to 3; 3.9 N with both threshold sets and R beside; 3.10 R0 beside R; 3.11 2D-P beside 2D-V; 3.12 L with a tolerance and the tail label; 3.13 the three numbers of R2 with the gates, runs and rules 1 and 4; 3.14 per eye; 3.15 own family",
+  "4": "the seven rules: 4.1 the best rule of each number; 4.2 the score in the search on eye 6006 and on the test eyes; 4.3 the numbers set; 4.4 and 4.5 L and U in three rows with recall, the bands and the prior by sample; 4.6 how the prior was set",
+  "5": "in how many volumes a score was no number",
+  "6": "the gate: 6.1 the word on 'anatomy' with both percentages; 6.2 the class voxels of every eye and tube field; 6.3 the tubes a field and the share at 30 um; 6.4 C2 (c) in the 36 scans of the tube fields; 6.5 the least room of each check and the scan outside a bound; 6.6 the share of signal that throws no tail; 6.7 the commoner kind on eye 6006",
+  "7": "7.1 the two scorers; 7.2 the freeze and its digests; 7.3 the files read with SHA-256 and bytes; 7.4 every file of the freeze held against its digest again, and the coordinator's own hold; 7.5 cuts, the test eyes, step 11; 7.6 the jobs of the queue counted from its log; 7.7 the fixed texts and the reading's digest file; 7.8 the command that printed",
+  "8": "the differences that lie at an edge of a test (A26, point 7)",
+  "annex": "after the line '<!-- END OF THE TABLES FOR THE REPORT ... -->', headed 'Not for the report': A.1 the keys of extra that the making fills from the differences; A.2 the outcome of every test of every difference"
+ },
+ "what_the_script_works_out_itself": [
+  "ratio less line for every entry of the guard (exact decimal arithmetic on the digits of trained_out.json)",
+  "the share of each band of U: the voxels of the band over the voxels of the three bands, from U.10_15.positives, U.15_25.positives and U.25_up.positives of the run R_s0_4000 (main, eye 6007, eye 6008)",
+  "the least distance of every difference from an edge of a test, as amendment A26, point 7, lists the edges, in exact decimal arithmetic on the d_i, mean, sd, margin and bound of making 1; it decides with how many decimals a difference is printed and gives the list of part 8",
+  "counts: runs by arm and steps; sentence names (27, 15 different); numbers of a volume that are no number (0 of 39,984 of the runs, 0 of 6,920 of the rules) and absent keys (0); steps of the gate that pass (16 of 16); files that the freeze names (1,798) and that have its digest now (1,796); jobs in queue.log (143 started, 143 ended, 0 with another exit code than 0); lines of the printed file",
+  "the runs of K in both eyes added (8 + 6 + 10 + 8 = 32); 0.1064 and 0.1076 of the gate written as 10.6 % and 10.8 %",
+  "SHA-256 and sizes of the files read",
+  "No mean over seeds, no mean over arms, no sum of scores and no rank is computed."
+ ],
+ "held_by_hand": {
+  "how": "each value was printed from its file by a one-line look-up with the key path typed by hand (the ordinary JSON reader, none of the script's code) and held by eye against the line of tables.md; after the last run of the script each of the fifteen lines was found again in tables.md",
+  "numbers": [
+   {
+    "file": "harness/runs/trained_out.json",
+    "key": "at_4000 -> Z -> ratio",
+    "in_the_file": "0.9505219084311427",
+    "in_tables_md": "0.950522",
+    "where": "table 1.1, line of Z, 4,000 to 8,000 steps (ratio less line +0.000522)"
+   },
+   {
+    "file": "harness/runs/trained_out.json",
+    "key": "at_2000 -> H -> loss_at_4000",
+    "in_the_file": "0.3464187793433666",
+    "in_tables_md": "0.346419",
+    "where": "table 1.1, line of H, 2,000 to 4,000 steps"
+   },
+   {
+    "file": "harness/runs/makings/making_1.json",
+    "key": "S1 -> comparisons -> R-rule.L.all -> mean; sd",
+    "in_the_file": "0.07372714822027707; 0.0071207347849465575",
+    "in_tables_md": "0.0737; 0.0071",
+    "where": "part 2.1, runs of 4,000 steps"
+   },
+   {
+    "file": "harness/runs/makings/making_1.json",
+    "key": "S3 -> comparisons -> Z-X.e.L -> d -> [1]",
+    "in_the_file": "0.000230032636622621",
+    "in_tables_md": "0.000230",
+    "where": "part 2.4, runs of 4,000 steps (printed with six decimals)"
+   },
+   {
+    "file": "harness/runs/makings/making_1.json",
+    "key": "S4 -> comparisons_at_2000_steps -> R-N.U.all -> caught_nine_in_ten; d -> [2]",
+    "in_the_file": "0.052; 0.02895731889336961",
+    "in_tables_md": "0.052; 0.0290",
+    "where": "part 2.5, runs of 2,000 steps"
+   },
+   {
+    "file": "harness/runs/scores.json",
+    "key": "runs -> R_s0_4000 -> own -> main -> K2",
+    "in_the_file": "0.8698383845457364",
+    "in_tables_md": "0.8698",
+    "where": "table 3.1, runs of 4,000 steps"
+   },
+   {
+    "file": "harness/runs/scores.json",
+    "key": "runs -> N_s2 -> eye6006 -> main -> P.lumen",
+    "in_the_file": "0.9145475702342919",
+    "in_tables_md": "0.9145",
+    "where": "table 3.1, runs of 2,000 steps, thresholds of eye 6006"
+   },
+   {
+    "file": "harness/runs/scores.json",
+    "key": "runs -> H_s1_4000 -> own -> per_eye -> 6008 -> U.capillary",
+    "in_the_file": "0.6862256117502183",
+    "in_tables_md": "0.6862",
+    "where": "table 3.14, runs of 4,000 steps"
+   },
+   {
+    "file": "harness/runs/scores.json",
+    "key": "rules -> main -> rule4_L.capillary -> L.capillary",
+    "in_the_file": "0.6069912097638931",
+    "in_tables_md": "0.6070",
+    "where": "table 4.2, line rule4"
+   },
+   {
+    "file": "harness/runs/rules/rules.json",
+    "key": "rules -> rule7 -> L.all -> mean_score_in_the_search",
+    "in_the_file": "0.545122443262092",
+    "in_tables_md": "0.5451",
+    "where": "table 4.2, line rule7"
+   },
+   {
+    "file": "gate/gate.json",
+    "key": "steps -> 7 tube fields beside the training eyes -> fields -> 7003 -> class_voxels",
+    "in_the_file": "130311",
+    "in_tables_md": "130,311",
+    "where": "table 6.2"
+   },
+   {
+    "file": "gate/gate.json",
+    "key": "steps -> 9 printed for the report -> by_the_maker -> C1_to_C4_of_the_training_scans_printed_and_not_asked -> rows -> (field 7001, q 1) -> C2c",
+    "in_the_file": "zone0 0.9865, 0.9964; zone1 0.8975, 0.993",
+    "in_tables_md": "0.9865 | 0.9964 | 0.8975 | 0.993",
+    "where": "table 6.4"
+   },
+   {
+    "file": "harness/runs/freeze.json",
+    "key": "two_scorers -> numbers_compared; largest_difference",
+    "in_the_file": "23748; 5.551115123125783e-17",
+    "in_tables_md": "23,748; 5.551115123125783e-17",
+    "where": "table 7.1"
+   },
+   {
+    "file": "harness/runs/scores.json",
+    "key": "runs -> Z_s2_4000 -> own -> main -> e.U; e.U.samples",
+    "in_the_file": "0.09077288986395349; 12.0",
+    "in_tables_md": "0.090773; 12.00",
+    "where": "table 3.7, the U marks, runs of 4,000 steps"
+   },
+   {
+    "file": "harness/runs/scores.json",
+    "key": "runs -> X_s1 -> own -> own_family -> Kv",
+    "in_the_file": "1.0",
+    "in_tables_md": "1.0000",
+    "where": "table 3.15, runs of 2,000 steps"
+   }
+  ],
+  "all_agree": true
+ },
+ "checks_json": {
+  "A_every_entry_of_numbers_json_that_names_a_file_looked_up_again": {
+   "entries": 13567,
+   "of_them_numbers_held_by_value_and_by_digits": 12398,
+   "apart": 0
+  },
+  "B_making_1_worked_out_again_from_scores_json": {
+   "differences": 92,
+   "d_i": 276,
+   "means": 92,
+   "sds": 92,
+   "rows_means": 72,
+   "recalls": 216,
+   "apart": 0,
+   "largest_difference": 0.0
+  },
+  "C_the_guard": {
+   "words_of_the_guard_in_making_1": 36,
+   "of_them_other_than_in_trained_out_json": 0,
+   "entries": 14,
+   "largest_difference_of_a_ratio_from_the_second_loss_over_the_first": 0.0,
+   "ratios_apart_by_more_than_1e-15": 0,
+   "words_that_are_not_the_side_of_the_line_of_their_ratio": 0
+  },
+  "D_the_printed_file": {
+   "lines_of_scores_in_the_printed_file": 78,
+   "lines_that_scores_json_gives_at_four_decimals": 78,
+   "lines_apart": 0,
+   "rows_of_table_3.1": 48,
+   "cells_of_table_3.1_held_against_the_printed_file": 432,
+   "cells_apart": 0
+  },
+  "E_the_log_of_the_freeze_names_the_digest_of_freeze_json": true
+ },
+ "where_an_obligation_finds_its_numbers": {
+  "2": "7.7 (digests of the three texts and the times of their digest files); 7.5 (start of the queue)",
+  "12, 41": "3.5 (8 and 6 runs in eye 6007, 10 and 8 in eye 6008, together 32; the share of the largest run); 2.6 and 2.7 (extra: runs, largest_run_share)",
+  "17, 19, 20, 21, 24, 25, 144": "1.1 and 1.2",
+  "22, 29, 30, 32, 45, 67, 68, 75, 78, 103": "2.0 and the first table of 2.1 to 2.7",
+  "31, 47, 55, 58, 65": "the tables of differences of 2.1 to 2.7, both sets of runs",
+  "34, 61": "4.1 and the head of part 4",
+  "38, 79, 80": "6.1 (not matched; 0.1064 and 0.1076; 10.6 % and 10.8 %)",
+  "39, 82": "6.3",
+  "43": "3.3 (the share of each band); 'a tenth of the class, four fifths capillaries' is not held by any file for the test volumes",
+  "44": "the tables 'the rows beside' of 2.1, 2.2, 2.3, 2.4 and 2.5",
+  "48": "3.2, 3.3, 4.4, 4.5",
+  "49, 50, 51": "3.5 and 6.7",
+  "52": "3.7",
+  "53": "3.8",
+  "54": "3.6 and 2.7 (extra: every_pixel_marked)",
+  "57": "3.10",
+  "59": "3.4 and 4.5",
+  "60": "4.4, 4.5, 4.6",
+  "62": "3.14, 3.15, 3.12, 3.7",
+  "63": "3.13",
+  "64": "5",
+  "66": "8",
+  "70": "6.4",
+  "71": "6.5",
+  "72": "6.6 (the six scans of eye 6006 in each family; the ranges that addendum 2 quotes are numbers of the text)",
+  "74, 76, 84, 85": "7.5, 7.6, 7.8",
+  "83, 139": "the head of part 6 and 6.6",
+  "86, 87": "7.1",
+  "88, 89, 90": "7.2, 7.4, 7.5, 7.7",
+  "91, 102": "7.3 (one SHA-256, 69,644 bytes each) and 7.8"
+ },
+ "asked_by_an_obligation_and_not_held_by_any_file": [
+  "Obligation 43: 'about a tenth of the class, four fifths of it capillaries' for the test volumes. scores.json holds the class voxels of U by band, not by row, and not the voxels of P; the two numbers are the protocol's count on the eight eyes (3.4). The share of each band is in table 3.3.",
+  "Obligations 69, 42, 70, 72: the 0.43 of a plain threshold (addendum 1, B.4), the 4.5 times the A-scans (addendum 1, A.10) and the ranges that addendum 2 quotes for C2 (c) and for the signal without a tail are numbers of the fixed texts, not of a record; the tables give the gate's own numbers (6.4, 6.6) and not those of the text.",
+  "Obligation 97: the kilobytes of the reading's folder stand in reading/fixed.json as text; they are not in the tables.",
+  "Obligations 13 and 106: the times of the trial on a test eye stand in the texts and in DISCLOSURES.md; they are not in the tables."
+ ],
+ "for_the_coordinator": [
+  "WHERE 'WHICH TESTS HOLD' AND THE KEYS OF 'extra' STAND. The order for the tables asks for both; A26 (points 14 and 18), obligations 30 and 31 and point 5 of the coordinator's note of 03:39 UTC say that the report carries neither under the guard's word. Parts 1 to 8 of tables.md hold the differences as numbers only and name the keys of 'extra' that are read from the differences without their values. The outcome of every test and those keys with their values stand in an annex after the line '<!-- END OF THE TABLES FOR THE REPORT. What follows is not for the report. -->', under a head that says why. Whoever takes the tables into the report stops at that line. If the annex should not exist, take the call the_annex(page, book) out of main and run the script again; numbers.json holds every value of making_1.json either way.",
+  "'CAUGHT NINE TIMES IN TEN' is printed as making 1 gives it, null included (the note of 03:39 UTC, point 3). A null shows which differences 'count', and so do the notes on six decimals; the tables say nothing about either.",
+  "THE HOLD AGAINST THE FREEZE WAS MADE ONCE MORE, by this script (table 7.4; last run 03:47 UTC on 6 December 2026): of the 1,798 files that freeze.json names 1,796 have its digest; logs/the_freeze.log (191 bytes now) has the freeze's digest for the empty file and queue.log (20,848 bytes now) for its first 20,727 bytes. That is the outcome of followup/hold_after_printing/hold.json (amendment A28), which table 7.4 cites with its time 03:37:43 UTC. scores.json, trained_out.json, test_eyes_begun.json, rules/rules.json, queue_start.json and the two files on the scorers had the digest of the freeze when the script read them. The freeze names neither gate/gate.json nor the makings. The two makings have one SHA-256 (57410f17...fbcbce, 69,644 bytes each), which DISCLOSURES.md, item 25, and hold.json name; I found no file that names a digest of gate/gate.json.",
+  "MAKING 1 WAS HELD AGAINST THE SCORES, which the list of obligations names as not checked. check_tables.py worked every difference out again from scores.json in exact fractions, as FORMAT.md 2.2 to 2.4 says: 92 differences (46 for each set of runs), 276 d_i, 92 means, 92 standard deviations, 72 means of the rows 'wide' and 'capillary' and 216 recalls are the making's to the last digit. The 36 words of the guard in the making are those of trained_out.json; each of its 14 ratios is the second loss over the first, and each word lies on the side of the line that its ratio has.",
+  "NO DIFFERENCE LIES AT AN EDGE (A26, point 7): 0 of 92. The least distance is 0.000152 (S3, runs of 2,000 steps, R-Z.L.all: its first d_i and +b). No mean lies within 0.0005 of its margin or bound (the nearest: 0.00073). Six differences have another number that a test reads within 0.0005 of an edge and are printed with six decimals: S3 Z-X.e.L (4,000 steps); S3 R-Z.L.all (2,000); S4 R-N.area_under_precision_recall.once (4,000); S5 R-2D-V.P.lumen (4,000); S5 R.own_family-2D-P.P.lumen (4,000 and 2,000).",
+  "NO SCORE OF A VOLUME IS NO NUMBER: 0 of 39,984 numbers of a volume of the runs and 0 of 6,920 of the rules, and no volume lacks a key that another volume of its run has. The count takes the own-family volumes with the twelve main ones.",
+  "THE SHARE OF EACH BAND OF U (10 to under 15 um, 15 to under 25 um, 25 um and more), worked out here from the three counts, which are of the truth and the same in every 3D run and rule: 0.4610, 0.2598 and 0.2793 over the twelve main test volumes (5,238.5, 2,952.0 and 3,174.0 voxels a volume); eye 6007: 0.4934, 0.2747, 0.2320; eye 6008: 0.4299, 0.2455, 0.3247.",
+  "WHERE rows_disagree_in_sign IS TRUE in making 1 (the sentence is carried under the guard; the report names the differences and reads nothing from them). Runs of 4,000 steps: S1 R-rule.U.all; S3 X-Z.L.all and X-Z.U.all; S4 R-N.L.all and R-N.L.all.eye6006. Runs of 2,000 steps: S1 R-rule.U.all; S4 R-N.L.all and R-N.L.all.eye6006.",
+  "THE GUARD'S TABLE HAS SIX DECIMALS THROUGHOUT. Z at 4,000 steps: ratio 0.950522, 'ratio less line' +0.000522. R: 0.947398 at 2,000 steps and 0.947412 at 4,000. No ratio lies within 0.0005 of the line.",
+  "THE GATE'S COUNT (table 6.1): the tube fields 7001 to 7005 have 0.1064 more class voxels than the training eyes (written 10.6 %), 7001 to 7006 0.1076 (10.8 %); mean class voxels 117,773.8 (eyes), 130,300.0 and 130,441.0 (tube fields); the gate's word is 'not matched' and the_word_anatomy_may_be_used_for_R_against_N is false.",
+  "C2 (c) IN THE TUBE FIELDS. The gate holds four numbers a scan: for each of two zones the share of the chain's mean and of its standard deviation. Table 6.4 prints all four for the 36 scans. The file calls the zones zone0 and zone1; that zone1 is the outer zone I took from addendum 2, 8.2 (its 0.8975 and 0.993 for field 7001, scan 1, are the numbers of zone1 in that row), not from a key of the file.",
+  "NUMBERS OF THE FIXED TEXTS IN THE TABLES are five: the gates of R2 (0.293; 0.02; 0.7 and 1.5: protocol, 7.3) and the 0.00001 of an edge (COORDINATOR.md, A26, point 7). They are typed into the script, which stops if the words do not stand in the file. The short lines that say what a score is were written by me from the texts, with the section named; they are no quotes, and the report words them itself.",
+  "FILES THAT THE SCRIPT READS BEYOND THOSE NAMED IN ITS ORDER, each for a few lines or its digest: queue_start.json, QUEUE_ENDED, scorers_on_the_threshold_fields.json, rules_against_the_scorers.json and queue.log of harness/runs; the bytes of every file that the freeze names; the three fixed texts with their digest files; harness/reading.sha256; report_printed_0248.*; followup/hold_after_printing/hold.json; COORDINATOR.md for one sentence. It opens nothing of harness/cache, cache_few, runs_trial, kept_for_the_record or exp1_kept.",
+  "THE JOBS OF THE QUEUE, counted from queue.log (table 7.6): 143 started and 143 ended, none with another exit code than 0: 50 trainings, the 2 words 'trained out', 42 threshold jobs, 42 jobs on the test eyes of a run and 1 of the rules, the search of the rules, the second scorer twice, the two scorers on the threshold fields, the search of the rules against the two scorers, the freeze. That is the coordinator's count.",
+  "numbers.json HOLDS MORE THAN tables.md PRINTS: every value of making_1.json, of trained_out.json and of hold.json, and 'main', 'per_eye' and 'own_family' of every run and threshold set (64 names a 3D run). per_volume is counted and not copied. The thresholds of the runs (their record.json) are in neither: no obligation asks for them.",
+  "tables.md HAS 1,951 LINES. The run tables of part 3 give every run twice over (2,000 and 4,000 steps) and N with both threshold sets, so the report will take from them what each obligation asks; every table names its keys.",
+  "I READ THE COORDINATOR'S NOTE OF 03:39 UTC at 03:46 UTC. The tables accord with its points 2 (the hold is cited), 3, 4 (table 6.1 has the 10.6 %), 5 and 6. DISCLOSURES.md and COORDINATOR.md gained text at their ends after this step had begun; the tables read one sentence of COORDINATOR.md (A26, point 7), which stands as it did."
+ ],
+ "not_done": [
+  "No sentence of the report was written, and no sentence of the reading was quoted from the fixed texts: the tables give the sentence names of making 1 alone.",
+  "No mean over the seeds of an arm, no mean over arms, no sum and no rank was made: no obligation asks for one, and obligation 73 forbids the last three.",
+  "Step 11, five seeds and cuts have no table: no row called, no file of step 11 stands and the cut is 0. The script has a path for each (it reads scores_step_11.json where STEP_11_ENDED stands and prints comparisons_on_five_seeds where the making gives them).",
+  "The numbers of the fixed texts other than the gates of R2 and the edge of A26 are not in the tables (the 0.43, the 4.5, the ranges of addendum 2, the counts of the protocol on the eight eyes): the report quotes them from the texts.",
+  "The second scorer's own file (scores_second.json) was not read: what the freeze says of the two scorers is copied.",
+  "The thresholds of the runs, the losses along a training and the times of the jobs are not in the tables.",
+  "No picture and no chart was made."
+ ],
+ "not_checked": [
+  "The paths of make_tables.py for a record with step 11, five seeds, a cut, a score that is no number or a row that cannot be read were written and never run: this record has none of them.",
+  "Of tables.md, table 3.1 (432 cells) was held against the printed file by separate code and fifteen numbers by hand. The other cells were not held one by one by separate code; they are printed from the entries that check A holds against the files.",
+  "The plain lines of tables.md that say what a score is, and which section of a text says so, rest on my one reading of the protocol and the two addenda (sections 1 to 7 of the protocol, A.9 to A.17 of addendum 1, sections 1 to 8 of addendum 2); no second reader has held them.",
+  "Whether gate/gate.json is as the gate wrote it: I found no digest of it in a frozen file. Its key 'written' is 2026-12-05T12:44:27Z.",
+  "That 'zone1' of the gate's rows is the outer zone rests on two numbers of addendum 2, 8.2, not on the code that names the zones.",
+  "The hold against the freeze and the digests of the texts say how the files stood at 03:47 UTC; a file that changes later does not show in tables.md until the script runs again.",
+  "'The same bytes' was tried three times on this machine with /opt/vev/bin/python 3.11; another Python or another machine was not tried.",
+  "The mapping of obligations to tables is mine, from one full reading of obligations.md; nobody has held it against the list.",
+  "check_tables.py was written by me in the same hour as the script. It shares no code with it and reads the files with the ordinary JSON reader, but it is no second maker's work."
+ ],
+ "refused_by_a_safeguard": "Nothing was refused by a tool or a safeguard. No file of the harness, the reading, the protocol or the gate was changed and no Python file of the frozen folders was run; no file of a test eye, of a trial run or of real data was opened; nothing was written outside three_d/exp1/report, and no git command was run that changes anything."
+}

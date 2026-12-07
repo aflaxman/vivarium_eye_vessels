@@ -1,0 +1,584 @@
+R   29 | 'In a draw, a voxel is a class voxel when at least half of its volume i'
+        before: ...'- **Class voxel.** A voxel that counts as vessel: '  after: ' (protocol, 3.1). In plain words: a voxel that is at least h'
+        FOUND protocol line 346 (x1) under: ### 3.1 A class voxel << ## 3. The truth of every score, voxel by voxel
+R   57 | 'Trained out (amendment A10). A difference between two arms after the s'
+        before: ...'> '  after: ''
+        FOUND protocol line 648 (x1) under: ### 4.2 The 3D network and its training << ### 4.1 Five arms, three seeds each
+R   59 | 'The line, fixed now, reads the training side only: the lumen loss on a'
+        before: ...'> '  after: ''
+        FOUND protocol line 650 (x1) under: ### 4.2 The 3D network and its training << ### 4.1 Five arms, three seeds each
+R   61 | 'The loss of "trained out" is the mean, over the batches in the order d'
+        before: ...'ght a fall of the loss of 5 % at most. What the loss is, addendum 2 says (1.6): '  after: ''
+        FOUND addendum_2 line 180 (x1) under: ### 1.6 The training (4.2, 12.6): as built (H 25 to H 28) << ### 1.5 The scores (3.5, 3.6)
+R   63 | 'No score on a threshold or test field enters this decision.'
+        before: ...'The guard reads the training side alone: '  after: ' Nothing of the threshold eye 6006 and nothing of the test e'
+        FOUND protocol line 658 (x1) under: ### 4.2 The 3D network and its training << ### 4.1 Five arms, three seeds each
+R   65 | 'A twin with 8,000 steps of seed 0 then says whether 4,000 was enough; '
+        before: ...'s shortly. It names the line for 2,000 steps. Of 4,000 steps it says only this: '  after: ' The queue held the twin of 8,000 steps to the same line, ag'
+        FOUND protocol line 657 (x1) under: ### 4.2 The 3D network and its training << ### 4.1 Five arms, three seeds each
+R   69 | 'In E35 a comparison of a pre-trained start with training from scratch '
+        before: ..."The coordinator's amendment A10, written on 5 December 2026 at 01:20 UTC, says: "  after: " It therefore asks: “'trained out' is asked of EVERY arm fro"
+        FOUND COORDINATOR line 50 (x1) under: ## Added 01:20 UTC, 5 December 2026, after the last 2D experiment (E35
+R   69 | "'trained out' is asked of EVERY arm from which a difference is read, t"
+        before: ...'ut and its best rate differed with the size of the network.” It therefore asks: '  after: '.'
+        FOUND COORDINATOR line 57 (x1) under: ## Added 01:20 UTC, 5 December 2026, after the last 2D experiment (E35
+R   71 | 'Nothing was trained when this text was fixed: no training had been sta'
+        before: ...'The protocol took this up and fixed the line before anything was trained: '  after: ' (protocol, its head; fixed at 02:23 UTC on 5 December 2026)'
+        FOUND protocol line 3 (x1) under: # Protocol of experiment 3D-1: lumen and vessel kind for every voxel
+R   73 | '"Trained out" by the loss on 64 windows has not been tried; whether a '
+        before: ..."aid beforehand what it did not know about the line (section 11, 'Not checked'): "  after: ' The report quotes this as a limit that was written before a'
+        FOUND protocol line 1110 (x1) under: ## 11. Checked, and not checked
+R   77 | 'This is asked of R, H, N, Z, X, 2D-V and 2D-P.'
+        before: ...'The guard is asked of eight arms. The protocol names seven ('  after: '); addendum 1 adds the eighth: “R0 is held to "trained out" '
+        FOUND protocol line 654 (x1) under: ### 4.2 The 3D network and its training << ### 4.1 Five arms, three seeds each
+R   77 | 'R0 is held to "trained out" like every arm (4.2), by its twin.'
+        before: ...'(“This is asked of R, H, N, Z, X, 2D-V and 2D-P.”); addendum 1 adds the eighth: '  after: ' (A.12).'
+        FOUND addendum_1 line 273 (x1) under: ### A.12 Refutation (a), the grey scale, entry 6 and the labels of ten << ### A.11 Amendment A10, held against the reader's full finding (weaken
+R  130 | 'Where an arm of a reading is not trained out, the reading is not given'
+        before: ...'were not trained out: R, N, Z and X. The protocol says what then follows (4.2): '  after: ''
+        FOUND protocol line 654 (x1) under: ### 4.2 The 3D network and its training << ### 4.1 Five arms, three seeds each
+R  131 | 'Where an arm is not trained out at 2,000 steps, every arm of every rea'
+        before: ...'-V. Each of them is an arm of a row that reads an arm that was not trained out ('  after: ', `reading/records/FORMAT.md`, 1.4). R0 and 2D-P were not tr'
+        FOUND FORMAT line 112 (x1) under: ### 1.4 "Trained out" << ### 1.3 The rules
+R  131 | 'A twin of an arm that was not trained again has no scores.'
+        before: ...'f no row, and both were trained out. Their twins of 4,000 steps have no scores ('  after: ').'
+        FOUND FORMAT line 116 (x1) under: ### 1.4 "Trained out" << ### 1.3 The rules
+R  132 | '`read_at_steps` is 4000 where an arm of the row has `not trained out` '
+        before: ...'3. **Every row is read at 4,000 steps**, because every row reads R ('  after: ', FORMAT, 2.5).'
+        FOUND FORMAT line 330 (x1) under: ### 2.5 The guards, and the steps a row is read at << ### 2.4 The comparisons of each row
+R  134 | 'Else, where the row is read at 4000 and an arm of the row has `not tra'
+        before: ...'5. **So every row has the word of the guard.** FORMAT, 2.5: '  after: ' R is an arm of every row; H is an arm of S1 and S2 as well.'
+        FOUND FORMAT line 334 (x1) under: ### 2.5 The guards, and the steps a row is read at << ### 2.4 The comparisons of each row
+R  148 | 'Three guards hold for every reading. (1) Trained out (4.2): no word fr'
+        before: ..."The protocol's rule for this case, in the section on the reading (5): "  after: ''
+        FOUND protocol line 740 (x1) under: ## 5. The rule of reading
+R  152 | 'The comparisons are given all the same.'
+        before: ...'he numbers of both sets of runs, those of 2,000 steps and those of 4,000 steps ('  after: ', FORMAT, 2.5). Section C and the annex give them. **The gua'
+        FOUND FORMAT line 339 (x1) under: ### 2.5 The guards, and the steps a row is read at << ### 2.4 The comparisons of each row
+R  152 | "UNDER A WORD OF THE GUARD 'trained out' NO KEY OF THE ROW HOLDS A WORD"
+        before: ..."r a word of the guard the coordinator's amendment A26 rules (points 14 and 18): "  after: "; “A row that is given no word shows no 'pass' anywhere.”; a"
+        FOUND COORDINATOR line 694 (x1) under: ## Added 13:55 UTC, 5 December 2026: the format of the reading and its
+R  152 | "A row that is given no word shows no 'pass' anywhere."
+        before: ..."WORD OF THE GUARD 'trained out' NO KEY OF THE ROW HOLDS A WORD OF THE READING”; "  after: '; and “the report gives no summary word of a row under the g'
+        FOUND SILENCES line 170 (x1) under: ## Part 1. The fifty places of the records
+        FOUND COORDINATOR line 696 (x1) under: ## Added 13:55 UTC, 5 December 2026: the format of the reading and its
+R  152 | 'the report gives no summary word of a row under the guard, only its di'
+        before: ..."D OF THE READING”; “A row that is given no word shows no 'pass' anywhere.”; and "  after: '.'
+        FOUND COORDINATOR line 728 (x1) under: ## Added 13:55 UTC, 5 December 2026: the format of the reading and its
+R  158 | 'Does a small 3D network that was taught the exact lumen and vessel kin'
+        before: ..."**The question.** The protocol's own words (section 1): "  after: ' Stage S is the simulated half. The second half of the quest'
+        FOUND protocol line 44 (x1) under: ## 1. The question, and what no result can show
+R  162 | "All four are declared assumptions. None is a device's volume."
+        before: ...' forms that the random family never draws. The protocol says of the four (2.6): '  after: ' The ranges were held against one raw research volume and fi'
+        FOUND protocol line 205 (x1) under: ### 2.6 The four families << ### 2.5 The three parts of a voxel
+R  162 | 'The measured volume is a custom swept-source research system at 1040 n'
+        before: ...'e.” The ranges were held against one raw research volume and fitted to nothing: '  after: ' “Nothing is fitted to them. A range stays a declared assump'
+        FOUND addendum_1 line 42 (x1) under: # Addendum 1 to the protocol of experiment 3D-1
+R  162 | 'Nothing is fitted to them. A range stays a declared assumption that wa'
+        before: ...'ce research system at 1040 nm, one healthy fovea. It is not a clinical device.” '  after: ' (addendum 1, its head).'
+        FOUND addendum_1 line 44 (x1) under: # Addendum 1 to the protocol of experiment 3D-1
+R  164 | 'The eyes are the eight prototype networks 6001 to 6008, read through `'
+        before: ...'**The eyes.** '  after: ' (protocol, its head). Eyes 6001 to 6005 train. Eye 6006 set'
+        FOUND protocol line 36 (x1) under: # Protocol of experiment 3D-1: lumen and vessel kind for every voxel
+R  164 | 'every threshold of a network and every number of a rule'
+        before: ...'o label of speed.” (protocol, its head). Eyes 6001 to 6005 train. Eye 6006 sets '  after: '. Eyes 6007 and 6008 are the test: “scores; read once, after'
+        FOUND protocol line 76 (x2) under: ### 2.1 Eyes and parts << ## 2. Stage S: the data
+R  164 | 'scores; read once, after all trainings are done'
+        before: ...'hold of a network and every number of a rule”. Eyes 6007 and 6008 are the test: '  after: ' (protocol, 2.1). Arm N is taught on six fields of random tu'
+        FOUND protocol line 77 (x1) under: ### 2.1 Eyes and parts << ## 2. Stage S: the data
+R  172 | 'Nothing was trained when this text was fixed: no training had been sta'
+        before: ...'etwork was trained, in three texts with fixed digests. The protocol (its head): '  after: ' “From now on this file does not change. A later need for a '
+        FOUND protocol line 3 (x1) under: # Protocol of experiment 3D-1: lumen and vessel kind for every voxel
+R  172 | 'From now on this file does not change. A later need for a change is an'
+        before: ...'this text was fixed: no training had been started and no volume had been made.” '  after: '. Addendum 1 (its head): “No run of the experiment had been '
+        FOUND protocol line 9 (x1) under: # Protocol of experiment 3D-1: lumen and vessel kind for every voxel
+R  172 | 'No run of the experiment had been trained when this text was fixed, an'
+        before: ...' later need for a change is an addendum file beside it”. Addendum 1 (its head): '  after: '. Addendum 2 (its head): “No training of the experiment had '
+        FOUND addendum_1 line 15 (x1) under: # Addendum 1 to the protocol of experiment 3D-1
+R  172 | 'No training of the experiment had run, no cache of volumes had been ma'
+        before: ...' text was fixed, and no cache of volumes had been made”. Addendum 2 (its head): '  after: ' “Where this text and one of them differ, this text holds.” '
+        FOUND addendum_2 line 15 (x1) under: # Addendum 2 to the protocol of experiment 3D-1
+R  172 | 'Where this text and one of them differ, this text holds.'
+        before: ...'ent had run, no cache of volumes had been made and the whole gate had not run.” '  after: ' The three files had the SHA-256 that their digest files nam'
+        FOUND addendum_2 line 11 (x1) under: # Addendum 2 to the protocol of experiment 3D-1
+R  224 | 'The words `trained out: not checked` and `not decided: not trained out'
+        before: ..." The format of the reading says which sentences the guard's word carries (2.9): "  after: ' Making 1 names them for each row, and the report carries ex'
+        FOUND FORMAT line 523 (x1) under: ### 2.9 The sentences << ### 2.8 `two_readings`
+R  224 | 'THE ANSWERS BY CONSTRUCTION HOLD NO SENTENCES, and none are added'
+        before: ...'ds of the fixed text. That a sentence applies is held by the two makings alone: '  after: ' (amendment A26, point 21 (d)). The worked answers of the ma'
+        FOUND COORDINATOR line 798 (x1) under: ## Added 13:55 UTC, 5 December 2026: the format of the reading and its
+R  228 | 'Beside every "stays at or below", every "within" and every "not decide'
+        before: ..."it, and `null` is the making's own value. The protocol asks for it (section 5): "  after: ' It is found by simulating the test with a normal form that '
+        FOUND protocol line 728 (x1) under: ## 5. The rule of reading
+R  228 | "That is the plan's test and it is kept; the report says what it could "
+        before: ...'d. It says how sharp the test was at the spread that was measured, and no more: '  after: ''
+        FOUND protocol line 738 (x1) under: ## 5. The rule of reading
+R  230 | "It enters no reading of stage S; its scores stand beside R's."
+        before: ...'Arm R0 enters no row. Addendum 1 says (A.12): '  after: ' They stand in Annex 3.10.'
+        FOUND addendum_1 line 257 (x1) under: ### A.12 Refutation (a), the grey scale, entry 6 and the labels of ten << ### A.11 Amendment A10, held against the reader's full finding (weaken
+R  234 | 'S1, truth against rules: R less the best rule, in L and in U, each in '
+        before: ...'an the best rule without learning? The table of the rule (protocol, section 5): '  after: '. A pass would have needed all four differences to count at '
+        FOUND protocol line 748 (x1) under: ## 5. The rule of reading
+R  240 | "Every sentence about S1 says that the rules' numbers were set in the h"
+        before: ...'- *The rules were set in the held family.* '  after: " (protocol, section 5, row S1). And (4.2): “A network's thre"
+        FOUND protocol line 748 (x1) under: ## 5. The rule of reading
+R  240 | "A network's threshold never sees the held family unless the arm is H; "
+        before: ..."d the network's thresholds were not.” (protocol, section 5, row S1). And (4.2): "  after: " In this run the best rule of all four numbers is rule 4 ('s"
+        FOUND protocol line 638 (x1) under: ### 4.2 The 3D network and its training << ### 4.1 Five arms, three seeds each
+R  240 | 'The best rule for each number is the one with the highest score on eye'
+        before: ..." rule 4 ('stands out from the largest value above'). It was chosen on eye 6006: "  after: ' (4.4). So another rule may score higher on the test eyes: “'
+        FOUND protocol line 699 (x1) under: ### 4.4 Seven rules without learning << ### 4.3 The 2D references
+R  240 | 'The best rule is never chosen by a score on the test eyes: another rul'
+        before: ...'ye chooses anything.” (4.4). So another rule may score higher on the test eyes: '  after: ' (FORMAT, 1.3). All seven rules stand in Annex 4.'
+        FOUND FORMAT line 102 (x1) under: ### 1.3 The rules << ### 1.2 The scores of a run
+R  241 | 'Every sentence about U says what it is made of: about a tenth of the c'
+        before: ...'- *What U is made of.* '  after: " (addendum 1, A.13). The protocol's own words (3.4): “U is a"
+        FOUND addendum_1 line 313 (x1) under: ### A.13 U is mostly capillaries under a faint tail (weakens a reading << ### A.12 Refutation (a), the grey scale, entry 6 and the labels of ten
+R  241 | 'U is a score on about a tenth of the class, four fifths of it capillar'
+        before: ..."nd the share of each band.” (addendum 1, A.13). The protocol's own words (3.4): "  after: " The tenth and the four fifths are the protocol's count on t"
+        FOUND protocol line 488 (x1) under: ### 3.4 "Under another vessel", for U << ### 3.3 "The scan could show"
+R  242 | 'elsewhere it reads the row "all", and if the rows disagree in sign the'
+        before: ...'- *The rows disagree in sign.* '  after: ' (section 5). Making 1 says it of `R-rule.U.all`, from the r'
+        FOUND protocol line 758 (x1) under: ## 5. The rule of reading
+R  320 | 'Every reading of L and U is given for the row "all" and, beside it, fo'
+        before: ...'- *The rows.* '  after: " (protocol, section 5). The rows 'wide' and 'capillary' of t"
+        FOUND protocol line 756 (x1) under: ## 5. The rule of reading
+R  321 | 'Beside the rules stands a floor that reads no volume: the prior by sam'
+        before: ...'d a floor.* Every rule stands in Annex 4, with the numbers that the search set. '  after: ' (addendum 1, A.13). It marks whole depth samples by how oft'
+        FOUND addendum_1 line 315 (x1) under: ### A.13 U is mostly capillaries under a faint tail (weakens a reading << ### A.12 Refutation (a), the grey scale, entry 6 and the labels of ten
+R  322 | 'U is printed a second time in three bands, by the calibre of the wides'
+        before: ...'- *U in three bands.* '  after: ' (addendum 1, A.13). Annex 3.4 and 4.5.'
+        FOUND addendum_1 line 311 (x1) under: ### A.13 U is mostly capillaries under a faint tail (weakens a reading << ### A.12 Refutation (a), the grey scale, entry 6 and the labels of ten
+R  323 | 'for every network, and for the rules 1 to 3, a score that needs no thr'
+        before: ...'- *The score without a threshold.* The protocol asks (3.6) '  after: '. It is the one score that the second scorer did not compute'
+        FOUND protocol line 559 (x1) under: ### 3.6 The scores << ### 3.5 The voxels of K, and the tail label
+R  323 | 'No rule reads this number; it stays computed once, by the harness.'
+        before: ...'s outside I”. It is the one score that the second scorer did not compute again: '  after: ' (addendum 2, 1.5). Annex 3.8.'
+        FOUND addendum_2 line 164 (x1) under: ### 1.5 The scores (3.5, 3.6) << ### 1.4 The seven rules (4.4): as built (H 14 to H 19)
+R  324 | 'Reported beside, with no rule reading them: each score per eye; each a'
+        before: ...'- *Printed beside by the protocol (3.6).* '  after: ', the Dice of the tail label and the share of marks in voxel'
+        FOUND protocol line 556 (x1) under: ### 3.6 The scores << ### 3.5 The voxels of K, and the tail label
+R  328 | 'In simulation: S1 fails. If S2 fails the expectation is not refuted. I'
+        before: ...'re. The one refutation that stage S could give is a fail of S1 (protocol, 7.4): '  after: ' S1 has no fail. Nothing was shown in its place either: the '
+        FOUND protocol line 925 (x1) under: ### 7.4 What would refute the owner's expectation << ### 7.3 The readings
+R  332 | 'S2, physics: H less R, in L and in U (row "all"; the capillary row bes'
+        before: ..."arm R that the test's physics is of a form it never saw? The table of the rule: "  after: '. A pass would have needed both differences to stay at or be'
+        FOUND protocol line 749 (x1) under: ## 5. The rule of reading
+R  338 | 'So S2 is easier to pass than in version 2, and the report says so besi'
+        before: ...'- *Easier to pass than in version 2.* '  after: ' (addendum 1, B.7). Addendum 1 moved the tails that R is tau'
+        FOUND addendum_1 line 798 (x1) under: ### B.7 What stays apart, and what moved together << ### B.6 The checks, restated
+R  339 | "A network's threshold never sees the held family unless the arm is H; "
+        before: ...'mily.* S2 holds H against the best rule, so the sentence of S1 stands here too: '  after: ' (protocol, 4.2).'
+        FOUND protocol line 638 (x1) under: ### 4.2 The 3D network and its training << ### 4.1 Five arms, three seeds each
+R  412 | 'S2x, one physics: R less X, in L and in U'
+        before: ...' carry to another? Arm X was taught on one physics only. The table of the rule: '  after: '. This row has no pass and no fail; it would have carried on'
+        FOUND protocol line 750 (x1) under: ## 5. The rule of reading
+R  418 | 'So arm X is taught where a plain threshold finds 0.43.'
+        before: ...'at the one raw research volume gave, and says what that does to the task (B.4): '  after: " In version 2's fixed family a plain threshold had found 0.7"
+        FOUND addendum_1 line 529 (x1) under: ### B.4 What the fixed family is now << ### B.3 The table of ranges and bounds (version 2, sections 2.4 to 2.7
+R  418 | 'The readings S2x and S3 say it beside their word (A.9, section C).'
+        before: ...' is a number of the fixed text (simulated eye 6006, one scan), not of a record. '  after: ' The sentences of the format that carry the 0.43 by name are'
+        FOUND addendum_1 line 532 (x1) under: ### B.4 What the fixed family is now << ### B.3 The table of ranges and bounds (version 2, sections 2.4 to 2.7
+R  481 | 'S3, the shortcut: R less Z and X less Z, in L and in U.'
+        before: ...'n one taught on one fixed physics (X)? The table of the rule (addendum 1, A.9): '  after: " The word 'shortcut' would have needed more: that Z marks em"
+        FOUND addendum_1 line 101 (x1) under: ### A.9 Both outcomes of S3 are confounded (weakens a reading): change << ### A.8 "Held" is close to "random" (weakens a reading): version 2's a
+R  487 | 'The stack as built is not written in any case: the checks of 2.7 are p'
+        before: ...'- *The stack as built is not written.* '  after: ' (protocol, section 5, row S3). Addendum 1 keeps it (A.9): “'
+        FOUND protocol line 751 (x1) under: ## 5. The rule of reading
+R  487 | 'What follows is as in version 2: the stack as built is not written in '
+        before: ...'perties of the data.” (protocol, section 5, row S3). Addendum 1 keeps it (A.9): '  after: ' It holds whatever the word of S3 is.'
+        FOUND addendum_1 line 121 (x1) under: ### A.9 Both outcomes of S3 are confounded (weakens a reading): change << ### A.8 "Held" is close to "random" (weakens a reading): version 2's a
+R  570 | 'Printed in every case, for Z, X and R: the two parts of e, e itself, a'
+        before: ...'a tail, sample by sample (addendum 2, 6.3). Empty means away from every vessel. '  after: ' (addendum 1, A.9). And: “What is printed stands, with two r'
+        FOUND addendum_1 line 129 (x1) under: ### A.9 Both outcomes of S3 are confounded (weakens a reading): change << ### A.8 "Held" is close to "random" (weakens a reading): version 2's a
+R  570 | 'What is printed stands, with two rates more, each under a name of its '
+        before: ...'ail and no class voxel (3.6 has it "reported beside").” (addendum 1, A.9). And: '  after: ' (addendum 2, 6.3). For the U marks the two parts are not co'
+        FOUND addendum_2 line 438 (x1) under: ### 6.3 The rate e of S3 (A.9, E.4) << ### 6.2 When an addendum is in force (the coordinator's choice, A20, p
+R  570 | 'For U the second part lies outside the mask, and the sentence of the w'
+        before: ...'endum 2, 6.3). For the U marks the two parts are not counted in the same place: '  after: ' A volume may have no e: “A volume without such a sample has'
+        FOUND addendum_2 line 435 (x1) under: ### 6.3 The rate e of S3 (A.9, E.4) << ### 6.2 When an addendum is in force (the coordinator's choice, A20, p
+R  570 | 'A volume without such a sample has no e and is left out of the mean ov'
+        before: ...'utside the mask, and the sentence of the word says so.” A volume may have no e: '  after: ' All of it stands in Annex 3.7, for the L marks and for the '
+        FOUND addendum_2 line 431 (x1) under: ### 6.3 The rate e of S3 (A.9, E.4) << ### 6.2 When an addendum is in force (the coordinator's choice, A20, p
+R  582 | 'The fields are matched when the mean over the six tube fields 7001 to '
+        before: ..."e of the training eyes, before any training. The bound is the protocol's, 10 %: "  after: ' (addendum 2, section 3; M_R is the mean of the five trainin'
+        FOUND addendum_2 line 245 (x1) under: ## 3. The word "anatomy" (2.8; section 5, S4)
+R  597 | 'The report does not use the word "anatomy" for R against N anywhere.'
+        before: ..."raining eyes`. The gate's word is 'not matched'. So, by addendum 2 (section 3): "  after: ' Every sentence that holds R against N “names N as "tubes wi'
+        FOUND addendum_2 line 259 (x1) under: ## 3. The word "anatomy" (2.8; section 5, S4)
+R  597 | 'names N as "tubes with x % more (or fewer) class voxels than the eyes"'
+        before: ...'word "anatomy" for R against N anywhere.” Every sentence that holds R against N '  after: '. **In this report arm N is: tubes with 10.6 % more class vo'
+        FOUND addendum_2 line 261 (x1) under: ## 3. The word "anatomy" (2.8; section 5, S4)
+R  597 | 'No tube field is drawn again, and the rule of 2.8 by which tube fields'
+        before: ...'e any training, from two of the six fields, and nothing was drawn again for it: '  after: '; “So the word will probably not be earned.” And: “The gate '
+        FOUND addendum_2 line 251 (x1) under: ## 3. The word "anatomy" (2.8; section 5, S4)
+R  597 | 'So the word will probably not be earned.'
+        before: ...'be fields are drawn does not move, although the count is known to lie outside”; '  after: ' And: “The gate writes both percentages and "matched" or "no'
+        FOUND addendum_2 line 254 (x1) under: ## 3. The word "anatomy" (2.8; section 5, S4)
+R  597 | 'The gate writes both percentages and "matched" or "not matched" into `'
+        before: ...'count is known to lie outside”; “So the word will probably not be earned.” And: '  after: ''
+        FOUND addendum_2 line 248 (x1) under: ## 3. The word "anatomy" (2.8; section 5, S4)
+R  599 | 'What arm N is without, all at once: the wiring (trees, beds as sheets,'
+        before: ...'**What a tube field is.** '  after: ' (protocol, 2.8). Its tubes are short and random: “"Cut to 3'
+        FOUND protocol line 314 (x1) under: ### 2.8 The tube fields of arm N (amendment A7) << ### 2.7 The checks on a family (part of the gate)
+R  599 | '"Cut to 30 to 600 um" is a clip'
+        before: ...'e, the bending of the layers.” (protocol, 2.8). Its tubes are short and random: '  after: ' (addendum 2, 1.1), so a drawn length below 30 um was set to'
+        FOUND addendum_2 line 71 (x1) under: ### 1.1 The tube fields (2.8, 12.5): as built (H 8, H 9) << ## 1. The readings where the text is silent
+R  617 | 'Beside S4 the report gives the number of tubes of every tube field and'
+        before: ...'- *Against short random tubes.* '  after: ' (addendum 2, 1.1). And (section 3): “In both cases the sent'
+        FOUND addendum_2 line 80 (x1) under: ### 1.1 The tube fields (2.8, 12.5): as built (H 8, H 9) << ## 1. The readings where the text is silent
+R  617 | 'In both cases the sentence of 1.1 on short random tubes stands beside.'
+        before: ...'f S4 is a pass against short random tubes.” (addendum 2, 1.1). And (section 3): '  after: ' S4 has no pass. The sentence says what a pass would have be'
+        FOUND addendum_2 line 266 (x1) under: ## 3. The word "anatomy" (2.8; section 5, S4)
+R  618 | 'Arm N stays in stage R either way.'
+        before: ...'- *Arm N stays in stage R.* '  after: ' (protocol, section 5, row S4). It holds whatever the word o'
+        FOUND protocol line 752 (x1) under: ## 5. The rule of reading
+R  694 | 'The rule of section 5 reads N with the thresholds of tube field 7006. '
+        before: ...'**What stands beside S4.** The protocol asks (4.2): '  after: ' Both are in the tables above as differences, and in Annex 3'
+        FOUND protocol line 642 (x1) under: ### 4.2 The 3D network and its training << ### 4.1 Five arms, three seeds each
+R  694 | 'If a reading of R against N holds with the first thresholds and not wi'
+        before: ..."ve as differences, and in Annex 3.9 and 3.8 run by run. The protocol's sentence "  after: " is not said: under the guard's word the report gives no rea"
+        FOUND protocol line 644 (x1) under: ### 4.2 The 3D network and its training << ### 4.1 Five arms, three seeds each
+R  696 | 'The report gives the 36 numbers beside S4 and says what they show: in '
+        before: ...'es for the zone. In a tube field it is printed and not asked. Addendum 2 (8.2): '  after: ' “That is one more thing that parts the tube fields from the'
+        FOUND addendum_2 line 627 (x1) under: ### 8.2 C2 (c) in a tube field (the coordinator's choice, A19, point 8 << ### 8.1 What the checks read on made volumes
+R  696 | 'That is one more thing that parts the tube fields from the eyes, and i'
+        before: ...' 0.94 of its mean in the six scans read so far) than in an eye (0.93 to 0.98).” '  after: ' The 36 numbers, for the outer zone, as a share of the mean:'
+        FOUND addendum_2 line 631 (x1) under: ### 8.2 C2 (c) in a tube field (the coordinator's choice, A19, point 8 << ### 8.1 What the checks read on made volumes
+R  707 | 'This was decided after the number 0.8975 was seen. It moves no rule, n'
+        before: ...'. It is a training scan of arm N. The price is said in the fixed text and here: '  after: ''
+        FOUND addendum_2 line 636 (x1) under: ### 8.2 C2 (c) in a tube field (the coordinator's choice, A19, point 8 << ### 8.1 What the checks read on made volumes
+R  709 | 'The report gives the least room of each check over the training scans '
+        before: ...'**Beside S4: the least room of each check over the training scans.** '  after: ' “No scan is drawn again and no range is moved for a trainin'
+        FOUND addendum_2 line 644 (x1) under: ### 8.3 The checks are printed for every formed training scan and aske << ### 8.2 C2 (c) in a tube field (the coordinator's choice, A19, point 8
+R  709 | 'No scan is drawn again and no range is moved for a training scan.'
+        before: ...'at lies outside a bound, beside the readings of the arm that is trained on it.” '  after: ' (addendum 2, 8.3).'
+        FOUND addendum_2 line 646 (x1) under: ### 8.3 The checks are printed for every formed training scan and aske << ### 8.2 C2 (c) in a tube field (the coordinator's choice, A19, point 8
+R  726 | 'S4-K, wiring: K2 of R less K2 of N.'
+        before: ...'**The question of S4-K.** Artery or vein. The row has two halves. Wiring: '  after: ' Here too N is tubes with 10.6 % more class voxels than the '
+        FOUND protocol line 753 (x1) under: ## 5. The rule of reading
+R  726 | 'S4-K, depth: K2 of R less K2 of 2D-V, in both forms of 3.6.'
+        before: ...'is tubes with 10.6 % more class voxels than the eyes. Depth (addendum 1, A.10): '  after: ' Both forms are: all vessels, and without the largest vessel'
+        FOUND addendum_1 line 151 (x1) under: ### A.10 The 2D references did not see the same (weakens a reading): c << ### A.9 Both outcomes of S3 are confounded (weakens a reading): change
+R  732 | 'Every sentence about K says "on about 32 vessels of two eyes" and give'
+        before: ...'- *On about 32 vessels of two eyes.* '  after: ' (protocol, section 5, row S4-K). And (section 1): “K, the s'
+        FOUND protocol line 753 (x1) under: ## 5. The rule of reading
+R  732 | 'K, the score of artery against vein, is a reading on about 32 vessels '
+        before: ...'he share of the largest run.” (protocol, section 5, row S4-K). And (section 1): '  after: ' “A difference in K says how these vessels were called. It s'
+        FOUND protocol line 59 (x1) under: ## 1. The question, and what no result can show
+R  732 | 'A difference in K says how these vessels were called. It says nothing '
+        before: ...'he score of artery against vein, is a reading on about 32 vessels of two eyes.” '  after: ' By the frozen scores eye 6007 has 8 artery runs and 6 vein '
+        FOUND protocol line 61 (x1) under: ## 1. The question, and what no result can show
+R  733 | 'A 2D reference is taught with the window and batch of its own harness '
+        before: ...'- *The references see 4.5 times the A-scans.* '  after: ' (addendum 1, A.10). The same passage goes on: “Both sides a'
+        FOUND addendum_1 line 172 (x1) under: ### A.10 The 2D references did not see the same (weakens a reading): c << ### A.9 Both outcomes of S3 are confounded (weakens a reading): change
+R  733 | "Both sides are held to 'trained out' (4.2), so a difference is not how"
+        before: ...'ep. This favours the references.” (addendum 1, A.10). The same passage goes on: '  after: ' Its first half does not hold in this run: arm R is not trai'
+        FOUND addendum_1 line 173 (x1) under: ### A.10 The 2D references did not see the same (weakens a reading): c << ### A.9 Both outcomes of S3 are confounded (weakens a reading): change
+R  778 | 'A difference in K counts only when it counts in both forms (section 5)'
+        before: ...'v, the share of the largest run of each kind and the number of runs: Annex 3.5. '  after: ' (protocol, 3.6). The second form, as addendum 2 fixes it (1'
+        FOUND protocol line 539 (x1) under: ### 3.6 The scores << ### 3.5 The voxels of K, and the tail label
+R  778 | 'In the second form a pixel counts when it counts in the first form and'
+        before: ...'ch kind holds.” (protocol, 3.6). The second form, as addendum 2 fixes it (1.5): '  after: ' K3 and Kv are read by no row; of Kv the protocol says: “It '
+        FOUND addendum_2 line 145 (x1) under: ### 1.5 The scores (3.5, 3.6) << ### 1.4 The seven rules (4.4): as built (H 14 to H 19)
+R  778 | 'It is printed with the number of runs; no rule reads it.'
+        before: ...'st vein run of its eye.” K3 and Kv are read by no row; of Kv the protocol says: '  after: " The reference of K: “For K the reference is the rule 'every"
+        FOUND protocol line 543 (x1) under: ### 3.6 The scores << ### 3.5 The voxels of K, and the tail label
+R  778 | "For K the reference is the rule 'every voxel (K2: every pixel) is of t"
+        before: ...' “It is printed with the number of runs; no rule reads it.” The reference of K: '  after: ' (addendum 1, A.15). The commoner kind on eye 6006 is vein ('
+        FOUND addendum_1 line 357 (x1) under: ### A.15 Left open, to be chosen after numbers are known (wording): on << ### A.14 C2 cannot pass, C1 cannot fail, K(s) below the zone (wording)
+R  778 | 'At the pixels with both kinds the 3D networks are asked which is on to'
+        before: ...'6 is vein (Annex 3.5 and 6.7). Which kind is on top where an A-scan holds both: '  after: ' (Annex 3.5). The differences against the second 2D referenc'
+        FOUND protocol line 535 (x1) under: ### 3.6 The scores << ### 3.5 The voxels of K, and the tail label
+R  786 | 'S5, picture against volume: P of R less the same score of 2D-V, on eac'
+        before: ...'h saw the same volumes without depth. The table of the rule (addendum 1, A.10): '  after: ''
+        FOUND addendum_1 line 153 (x1) under: ### A.10 The 2D references did not see the same (weakens a reading): c << ### A.9 Both outcomes of S3 are confounded (weakens a reading): change
+R  792 | 'A 2D reference is taught with the window and batch of its own harness '
+        before: ...'- *The references see 4.5 times the A-scans.* As beside S4-K: '  after: " The half on 'trained out' does not hold in this run."
+        FOUND addendum_1 line 172 (x1) under: ### A.10 The 2D references did not see the same (weakens a reading): c << ### A.9 Both outcomes of S3 are confounded (weakens a reading): change
+R  796 | 'Beside both, with no rule reading them: the same differences against 2'
+        before: ...'** The first five differences are those of the row. The other ten stand beside: '  after: ' (addendum 1, A.10). For these ten the report prints numbers'
+        FOUND addendum_1 line 157 (x1) under: ### A.10 The 2D references did not see the same (weakens a reading): c << ### A.9 Both outcomes of S3 are confounded (weakens a reading): change
+R  796 | 'The margins, bounds and tests of the comparisons that no rule reads (`'
+        before: ...' four scans.” (addendum 1, A.10). For these ten the report prints numbers only: '  after: ' (FORMAT, 2.4).'
+        FOUND FORMAT line 320 (x1) under: ### 2.4 The comparisons of each row << ### 2.3 A ROW
+R  854 | "Beside every P stands the Dice of 'every A-scan marked' on that label"
+        before: ...'at stands beside.** P on the three labels for every run, each beside its floor: '  after: " (addendum 1, A.10). On the label 'lumen' the floor is high,"
+        FOUND addendum_1 line 178 (x1) under: ### A.10 The 2D references did not see the same (weakens a reading): c << ### A.9 Both outcomes of S3 are confounded (weakens a reading): change
+R  854 | 'so a method that marks every pixel has a Dice of 0.80 to 0.85 on it; t'
+        before: ..."abel 'lumen' the floor is high, because the label holds most pixels of a field: "  after: " (protocol, 3.6). For the run of R's seed 0 that the row rea"
+        FOUND protocol line 549 (x1) under: ### 3.6 The scores << ### 3.5 The voxels of K, and the tail label
+R  899 | '(2) The largest vessel: a difference in K counts only when it also cou'
+        before: ...'The other two guards of the protocol (section 5): '  after: ' Both were kept in what is printed: K2 stands in both forms '
+        FOUND protocol line 741 (x1) under: ## 5. The rule of reading
+R  903 | 'No budget of hours is written with this addendum'
+        before: ...'A cut would have dropped trainings if time had run out. Addendum 2 (section 5): '  after: '. No budget of hours stood when the queue started (`harness/'
+        FOUND addendum_2 line 334 (x1) under: ## 5. The machine (section 6, 12.6; amendments A8 and A15)
+R  907 | "if a reading comes out 'not decided' and, in at least one score that i"
+        before: ..."e a row comes out 'not decided' by its tests, two more seeds are trained, once: "  after: ' (addendum 1, A.15, point 3). And then no more (protocol, se'
+        FOUND addendum_1 line 341 (x1) under: ### A.15 Left open, to be chosen after numbers are known (wording): on << ### A.14 C2 cannot pass, C1 cannot fail, K(s) below the zone (wording)
+R  907 | 'No margin is moved after a score is seen. No third round.'
+        before: ...'he margin” (addendum 1, A.15, point 3). And then no more (protocol, section 5): '  after: ''
+        FOUND protocol line 725 (x1) under: ## 5. The rule of reading
+R  909 | '`seeds_3_and_4.called` is then false.'
+        before: ..." called the second try.** A row under the guard's word calls none (FORMAT, 2.5: "  after: '). In making 1 the key `seeds_3_and_4` is `called`: false, `'
+        FOUND FORMAT line 339 (x1) under: ### 2.5 The guards, and the steps a row is read at << ### 2.4 The comparisons of each row
+R  911 | 'If no row needs the mend, the harness stays as it was gated.'
+        before: ...'est (amendment A27; section F, items 19 and 22). The mend was not put in place: '  after: ' (A27, point 3). The harness stayed as the gate had passed i'
+        FOUND COORDINATOR line 838 (x1) under: ## Added 17:07 UTC, 5 December 2026: the mend of step 11 is fixed by d
+R  913 | 'Where an arm has five seeds for another reading, the five-seed numbers'
+        before: ...'**No five-seed numbers.** '  after: ' (addendum 1, A.15). No arm has seeds 3 and 4, so no such nu'
+        FOUND addendum_1 line 344 (x1) under: ### A.15 Left open, to be chosen after numbers are known (wording): on << ### A.14 C2 cannot pass, C1 cannot fail, K(s) below the zone (wording)
+R  917 | 'The gate asks: fixed, random and held pass C1 to C4; as built fails C1'
+        before: ...'cked before any training. What the gate asks of the families (addendum 1, B.6): '  after: ' And (protocol, 2.7): “If a family that must pass fails, or '
+        FOUND protocol line 267 (x1) under: ### 2.7 The checks on a family (part of the gate) << ### 2.6 The four families
+        FOUND addendum_1 line 723 (x1) under: ### B.6 The checks, restated << ### B.5 The noise along depth: the rule
+R  917 | 'If a family that must pass fails, or C5 does not hold, no training sta'
+        before: ...' fails C1, C2, C3 and C4; C5 holds for all four families.” And (protocol, 2.7): '  after: ' The gate passed on 5 December 2026 at 12:44:27 UTC, with al'
+        FOUND protocol line 268 (x1) under: ### 2.7 The checks on a family (part of the gate) << ### 2.6 The four families
+R  921 | '(8) Thresholds on the threshold fields. (9) The test eyes, once. (10) '
+        before: ..."NDED`, `queue_start.json`). Its last steps in the protocol's order (section 6): "  after: ' It ran 143 jobs, none with another exit code than 0: the se'
+        FOUND protocol line 795 (x1) under: ## 6. Freezing, double computation, queue, cuts
+R  923 | 'Until the file `QUEUE_ENDED` stands, no person and no process outside '
+        before: ...'pened a score while the queue ran.** The rule (addendum 2, section 4, point 5): '  after: '. The file `QUEUE_ENDED` holds 02:41:15 UTC; the command tha'
+        FOUND addendum_2 line 295 (x1) under: ## 4. The reading of the scores (section 5, section 6)
+R  925 | 'Each run is read on the test eyes once.'
+        before: ...'**The test eyes were read once, and they are no longer unseen.** '  after: ' (addendum 2, section 7). Every run was scored on eyes 6007 '
+        FOUND addendum_2 line 229 (x2) under: ## 2. When the two scorers disagree (section 6)
+R  929 | 'Every score that a test of section 5 reads is computed by the harness '
+        before: ...''  after: ' (protocol, section 6). Addendum 2 (section 2): “They are he'
+        FOUND protocol line 778 (x1) under: ## 6. Freezing, double computation, queue, cuts
+R  929 | 'They are held against each other twice: on the answers of the threshol'
+        before: ...'es; the two must agree to 1e-6.” (protocol, section 6). Addendum 2 (section 2): '  after: ' And: “The queue does not read the test eyes while they disa'
+        FOUND addendum_2 line 216 (x1) under: ## 2. When the two scorers disagree (section 6)
+R  929 | 'The queue does not read the test eyes while they disagree.'
+        before: ...' before the first job of step 9 starts, and on all answers at the freeze.” And: '  after: ''
+        FOUND addendum_2 line 217 (x2) under: ## 2. When the two scorers disagree (section 6)
+        FOUND COORDINATOR line 340 (x1) under: ## Added 07:21 UTC, 5 December 2026: the reader of the draft of addend
+R  938 | 'THE NUMBERS BY WHICH THE RULES WERE CHOSEN ARE HELD AGAINST BOTH SCORE'
+        before: ...'**The search of the rules was held against both scorers.** '  after: ' (amendment A21, point 1). Before any test eye was read: 364'
+        FOUND COORDINATOR line 391 (x1) under: ## Added 09:54 UTC, 5 December 2026: addendum 2 is in the code; one ch
+R  940 | 'The score without a threshold is computed once, by the harness, and is'
+        before: ...'**One score was computed once.** '  after: ' (protocol, section 6). It is the area under precision again'
+        FOUND protocol line 783 (x1) under: ## 6. Freezing, double computation, queue, cuts
+R  942 | "A reading reads the harness's scorer (`scores.json`), not the second s"
+        before: ...'**Which scorer the words were read from.** '  after: ' (FORMAT, 1.1). The harder way, a test that holds only by th'
+        FOUND FORMAT line 50 (x1) under: ### 1.1 The files, once the queue has ended << ## Part 1. What a reading reads
+R  942 | 'a comparison LIES AT AN EDGE where one of these is at most 0.00001 (1e'
+        before: ...'t. In its place the report lists the differences that lie at an edge of a test: '  after: ' (amendment A26, point 7). Of the 92 differences of the seve'
+        FOUND COORDINATOR line 623 (x1) under: ## Added 13:55 UTC, 5 December 2026: the format of the reading and its
+R  944 | 'A score of a volume whose counts are all 0 is no number. It is left ou'
+        before: ...'**In how many volumes a score was no number: in none.** '  after: ' (addendum 2, 1.5). Counted from the scores of every volume:'
+        FOUND addendum_2 line 159 (x1) under: ### 1.5 The scores (3.5, 3.6) << ### 1.4 The seven rules (4.4): as built (H 14 to H 19)
+R  950 | 'Each gets a SHA-256 in `harness/freeze.json`, and the digest of that f'
+        before: ...''  after: ' (protocol, section 6). The freeze file `harness/runs/freeze'
+        FOUND protocol line 775 (x1) under: ## 6. Freezing, double computation, queue, cuts
+R  956 | 'The SHA-256 of both makings and of the made-up records are written wit'
+        before: ...'**Fixed before any test eye was read.** Addendum 2 (section 4, point 3): '  after: ' “before the first job of step 9 starts. The queue refuses t'
+        FOUND addendum_2 line 279 (x1) under: ## 4. The reading of the scores (section 5, section 6)
+R  956 | 'before the first job of step 9 starts. The queue refuses that job with'
+        before: ...'of the made-up records are written with the time into `harness/reading.sha256`” '  after: '. The digest file `harness/reading.sha256` was written on 5 '
+        FOUND addendum_2 line 281 (x1) under: ## 4. The reading of the scores (section 5, section 6)
+R  958 | 'is made into code twice, by two makers who share no code and do not re'
+        before: ...'**Made twice, and first held against each other blind.** The reading '  after: ' (addendum 2, section 4, point 1). Once the queue had ended '
+        FOUND addendum_2 line 271 (x1) under: ## 4. The reading of the scores (section 5, section 6)
+R  958 | 'both are run on the real records and only this is printed: for each ro'
+        before: ..."other's.” (addendum 2, section 4, point 1). Once the queue had ended (point 5): "  after: ' So it went. The command ran once, from 02:48:06 to 02:51:05'
+        FOUND addendum_2 line 307 (x1) under: ## 4. The reading of the scores (section 5, section 6)
+R  960 | 'So the sameness says that both makings do what that format says on thi'
+        before: ...'**What that sameness shows, and what not.** '  after: ' (section F, item 25). And the two makers are less apart tha'
+        FOUND DISCLOSURES line 191 (x1) under: # Experiment 3D-1: what was not as planned
+R  960 | 'both makings were written by workers of one kind, from one task text a'
+        before: ...'ection F, item 25). And the two makers are less apart than two people would be: '  after: ' (item 24). That the format reads the fixed texts rightly re'
+        FOUND DISCLOSURES line 172 (x1) under: # Experiment 3D-1: what was not as planned
+R  964 | 'A fault found after a score was seen is not mended in silence: the rep'
+        before: ...'t of the reading is known.** The rule for one (addendum 2, section 4, point 3): '  after: ' None was found before this report was written, so there is '
+        FOUND addendum_2 line 284 (x1) under: ## 4. The reading of the scores (section 5, section 6)
+R  966 | 'From then on everything is open, and nothing is changed: no threshold,'
+        before: ...'**Since the printing nothing was changed.** '  after: ' (addendum 2, section 4, point 5).'
+        FOUND addendum_2 line 310 (x1) under: ## 4. The reading of the scores (section 5, section 6)
+R  968 | 'The two makings part here and stay as they are'
+        before: ...'akings still part: a helper file that gives its function only when it is asked ('  after: ', place 50 of the list in section G). No record of the queue'
+        FOUND SILENCES line 271 (x1) under: ## Part 1. The fifty places of the records
+R  968 | "'An exit code that is not 0' of point 19 (d) does not hold in that one"
+        before: ...'0 and without a reading in one state that the frozen helper cannot bring about: '  after: ' (amendment A26, point 24 (c)). The harness refuses a making'
+        FOUND COORDINATOR line 913 (x1) under: ## Added 17:07 UTC, 5 December 2026: the mend of step 11 is fixed by d
+R  976 | 'No real volume has a label for its voxels. So no result can show that '
+        before: ...'**1. No result here can show anything about the voxels of a real eye.** '  after: ' And: “A pass is "not refuted", never "proven".” (protocol, '
+        FOUND protocol line 49 (x1) under: ## 1. The question, and what no result can show
+R  976 | 'A pass is "not refuted", never "proven".'
+        before: ...' a voxel which a network calls lumen under a tail in a real eye is lumen.” And: '  after: ' (protocol, section 1).'
+        FOUND protocol line 51 (x1) under: ## 1. The question, and what no result can show
+R  978 | 'Stage S is simulated on both sides: it says what our volumes teach, no'
+        before: ...'**2. Stage S is simulated on both sides.** '  after: ' “A pass in stage S says nothing about real scans.” (protoco'
+        FOUND protocol line 52 (x1) under: ## 1. The question, and what no result can show
+R  978 | 'A pass in stage S says nothing about real scans.'
+        before: ...'lated on both sides: it says what our volumes teach, not what real scans hold.” '  after: ' (protocol, section 1). The test family is of the same maker'
+        FOUND protocol line 56 (x1) under: ## 1. The question, and what no result can show
+R  978 | 'It shares the model of the looks, the smoothing in the plane, the grid'
+        before: ...'col, section 1). The test family is of the same maker as the training families: '  after: ''
+        FOUND protocol line 54 (x1) under: ## 1. The question, and what no result can show
+R  980 | 'The depth physics of every volume here (axial shape, tail, grain, nois'
+        before: ...'**3. The depth physics is assumed, in training and in the test.** '  after: ' (protocol, section 1). “"Assumed" marks a form or a number '
+        FOUND protocol line 53 (x1) under: ## 1. The question, and what no result can show
+R  980 | '"Assumed" marks a form or a number that nobody has measured on a clini'
+        before: ...') is assumed. The held family is of our own making too.” (protocol, section 1). '  after: ' (its head). What is measured and what is assumed, told apar'
+        FOUND protocol line 24 (x1) under: # Protocol of experiment 3D-1: lumen and vessel kind for every voxel
+R  982 | 'The measured volume is a custom swept-source research system at 1040 n'
+        before: ...'**4. The ranges were held against one research volume, and fitted to nothing.** '  after: ' “Nothing is fitted to them. A range stays a declared assump'
+        FOUND addendum_1 line 42 (x1) under: # Addendum 1 to the protocol of experiment 3D-1
+R  982 | 'Nothing is fitted to them. A range stays a declared assumption that wa'
+        before: ...'ce research system at 1040 nm, one healthy fovea. It is not a clinical device.” '  after: ' (addendum 1, its head). “Nothing here says what a clinical '
+        FOUND addendum_1 line 44 (x1) under: # Addendum 1 to the protocol of experiment 3D-1
+R  982 | 'Nothing here says what a clinical device does.'
+        before: ...' declared assumption that was held against one volume.” (addendum 1, its head). '  after: ' (addendum 1, F). Addendum 1 also says where arm R stands in'
+        FOUND addendum_1 line 1059 (x1) under: ## F. What was checked, and what was not
+R  982 | "What was measured for the split, the first device's kind, lies in a co"
+        before: ...'ddendum 1, F). Addendum 1 also says where arm R stands in its own family (B.3): '  after: '.'
+        FOUND addendum_1 line 464 (x1) under: ### B.3 The table of ranges and bounds (version 2, sections 2.4 to 2.7 << ### B.2 Which kind the first device stands for, and why the range hold
+R  984 | 'The share of the gathered signal in sources without a piece in reach, '
+        before: ...'he signal lies in sources that throw no tail at all. Addendum 2 names it (8.6): '  after: '. By the gate, on the six scans of eye 6006: 0.2337 in the f'
+        FOUND addendum_2 line 709 (x1) under: ### 8.6 Printed by the gate, read by no rule << ### 8.5 The other readings of the checks
+R  986 | 'The eyes are the eight prototype networks 6001 to 6008, read through `'
+        before: ...'**6. Eight prototype eyes, and their flow is not solved.** '  after: " (protocol, its head). The coordinator's amendment A2 adds: "
+        FOUND protocol line 36 (x1) under: # Protocol of experiment 3D-1: lumen and vessel kind for every voxel
+R  986 | 'Every report says so where a number stands.'
+        before: ..." no label of speed.” (protocol, its head). The coordinator's amendment A2 adds: "  after: ' This report says it at the head of section C and of the ann'
+        FOUND COORDINATOR line 19 (x1) under: # Experiment 3D-1: what the coordinator decided of the judge's plan (w
+R  988 | 'The truth of the test eyes 6007 and 6008 was read before any training:'
+        before: ...'**7. The truth of the two test eyes was known when the rules were set.** '  after: ' (addendum 1, A.17). And volumes of them existed before any '
+        FOUND addendum_1 line 377 (x1) under: ### A.17 The truth of the test eyes was seen (wording): said here << ### A.16 The cost table (wording): changed
+R  988 | 'Between 03:19 and 04:02 UTC volumes of them were made and read four ti'
+        before: ...'e counts.” (addendum 1, A.17). And volumes of them existed before any training: '  after: '; “No threshold, no number of a rule and no training was set'
+        FOUND addendum_2 line 509 (x1) under: ### 6.7 A.17: volumes of the test eyes did exist << ### 6.6 C4: of what the 2 % are (2.7, B.6): as built
+R  988 | 'No threshold, no number of a rule and no training was set from a test '
+        before: ...' 04:02 UTC volumes of them were made and read four times, before any training”; '  after: ' (addendum 2, 6.7). Section F has the times (items 1, 5, 9, '
+        FOUND addendum_2 line 516 (x1) under: ### 6.7 A.17: volumes of the test eyes did exist << ### 6.6 C4: of what the 2 % are (2.7, B.6): as built
+R  990 | 'K, the score of artery against vein, is a reading on about 32 vessels '
+        before: ...'**8. The score of artery against vein rests on about 32 vessels.** '  after: ' “A difference in K says how these vessels were called. It s'
+        FOUND protocol line 59 (x1) under: ## 1. The question, and what no result can show
+R  990 | 'A difference in K says how these vessels were called. It says nothing '
+        before: ...'he score of artery against vein, is a reading on about 32 vessels of two eyes.” '  after: ' (protocol, section 1).'
+        FOUND protocol line 61 (x1) under: ## 1. The question, and what no result can show
+R  992 | 'A 2D reference is taught with the window and batch of its own harness '
+        before: ...'**9. The 2D references see 4.5 times the A-scans.** '  after: ' (addendum 1, A.10).'
+        FOUND addendum_1 line 172 (x1) under: ### A.10 The 2D references did not see the same (weakens a reading): c << ### A.9 Both outcomes of S3 are confounded (weakens a reading): change
+R  994 | "A network's threshold never sees the held family unless the arm is H; "
+        before: ...' 6006 in the held family, the thresholds of the networks in their own families. '  after: ' (protocol, 4.2).'
+        FOUND protocol line 638 (x1) under: ### 4.2 The 3D network and its training << ### 4.1 Five arms, three seeds each
+R  996 | 'What arm N is without, all at once: the wiring (trees, beds as sheets,'
+        before: ...'s for calling the fields matched is 10 %. A tube field also lacks much at once ('  after: '), its tubes are short and random, and its layers do not ben'
+        FOUND protocol line 314 (x1) under: ### 2.8 The tube fields of arm N (amendment A7) << ### 2.7 The checks on a family (part of the gate)
+R  998 | '"Trained out" by the loss on 64 windows has not been tried; whether a '
+        before: ...'**12. The line of the guard and the margins were untried.** '  after: ' “The margins were not tested against a 3D training.” (proto'
+        FOUND protocol line 1110 (x1) under: ## 11. Checked, and not checked
+R  998 | 'The margins were not tested against a 3D training.'
+        before: ...'hether a line of 0.95 is too strict or too lax for a 3D training is not known.” '  after: ' (protocol, section 11). “The spread of a 3D training is not'
+        FOUND protocol line 1111 (x1) under: ## 11. Checked, and not checked
+R  998 | 'The spread of a 3D training is not known.'
+        before: ...'.” “The margins were not tested against a 3D training.” (protocol, section 11). '  after: ' (section 5). The guard reads one seed and one twin an arm ('
+        FOUND protocol line 721 (x1) under: ## 5. The rule of reading
+R 1000 | 'Class voxels that the scan could not show are left out of every count:'
+        before: ...'**13. What a scan cannot show is left out.** '  after: ' (protocol, 3.3). The truth also carries the faults of depth'
+        FOUND protocol line 461 (x1) under: ### 3.3 "The scan could show" << ### 3.2 Wide or capillary, artery or vein, and the holder of a voxel
+R 1002 | 'Before the freeze the three numbers are computed for every arm and for'
+        before: ...'**14. The depth numbers for the stage on real volumes.** '  after: ' (protocol, 7.3). They stand in Annex 3.13, beside the three'
+        FOUND protocol line 882 (x1) under: ### 7.3 The readings << ### 7.2 Eyes
+R 1002 | 'the numbers of R2 on simulated volumes are made from the marks at the '
+        before: ...'3; at most 0.02; between 0.7 and 1.5). Of the second only a part could be made: '  after: ' (addendum 2, 1.5). The guard gives these numbers no word ei'
+        FOUND addendum_2 line 172 (x1) under: ### 1.5 The scores (3.5, 3.6) << ### 1.4 The seven rules (4.4): as built (H 14 to H 19)
+R 1004 | 'This text as fixed was read by nobody but its writer.'
+        before: ...'**15. Who read the fixed texts.** Addendum 2 says of itself (section 10): '  after: ' Its draft was read by an independent reader; the changes af'
+        FOUND addendum_2 line 877 (x1) under: ## 10. What was checked, and what was not
+R 1008 | 'Stage S reads nothing real: no picture, array, profile or label of any'
+        before: ...'**17. Nothing real was read, and nothing is claimed about real data.** '  after: ' (protocol, section 2). Stage R has not begun: “Stage R star'
+        FOUND protocol line 69 (x1) under: ## 2. Stage S: the data
+R 1008 | 'Stage R starts only after the freeze of section 6.'
+        before: ...'label of any real data set (A5).” (protocol, section 2). Stage R has not begun: '  after: ' (section 7). This report claims nothing about real OCTA, ab'
+        FOUND protocol line 812 (x1) under: ## 7. Stage R: real volumes, as far as it can be fixed now
+R 1010 | 'The preset `angiovue_3mm` is under a non-commercial notice of its own:'
+        before: ...'**18. No picture.** '  after: ' (protocol, its head). Every volume of this experiment was r'
+        FOUND protocol line 38 (x1) under: # Protocol of experiment 3D-1: lumen and vessel kind for every voxel
+R 1020 | 'no copy of them as they stood at 03:58 UTC exists, so "no change follo'
+        before: ...'r scoring files as they stood at 03:58 exists. Addendum 2 words it (section 7): '  after: '. The first gate found two reads of a test eye in the record'
+        FOUND addendum_2 line 535 (x1) under: ## 7. The test eyes (2.1; section 6, step 9; amendment A14)
+R 1067 | 'Where section 5 is silent and the two makers read it differently, both'
+        before: ...'**The rule for a silence.** Addendum 2 (section 4, point 4): '  after: ' The tie rule is in its head: the harder reading is taken. “'
+        FOUND addendum_2 line 287 (x1) under: ## 4. The reading of the scores (section 5, section 6)
+R 1067 | 'Harder means that a word the project hopes for is harder to earn: a pa'
+        before: ...'ts every such place.” The tie rule is in its head: the harder reading is taken. '  after: ' And: “Where two readings give "fail" and "not decided", the'
+        FOUND addendum_2 line 40 (x1) under: # Addendum 2 to the protocol of experiment 3D-1
+R 1067 | 'Where two readings give "fail" and "not decided", the word is "not dec'
+        before: ...'2, S3, S4, S4-K and S5, the words "shortcut" and "anatomy", a gain of R1.” And: '  after: ''
+        FOUND addendum_2 line 42 (x1) under: # Addendum 2 to the protocol of experiment 3D-1
+        FOUND SILENCES line 17 (x1) under: # Where the texts did not decide: the list for the report of experimen
+        FOUND COORDINATOR line 343 (x1) under: ## Added 07:21 UTC, 5 December 2026: the reader of the draft of addend
+R 1069 | 'Amendment A26 of the coordinator (`COORDINATOR.md`, 24 points, written'
+        before: ...'**Who decided, and when.** '  after: ' (`reading/SILENCES.md`, its head). The reading was fixed by'
+        FOUND SILENCES line 20 (x1) under: # Where the texts did not decide: the list for the report of experimen
+R 1073 | 'Four places where the texts can be read two ways and one reading gives'
+        before: ..."st, because there the two readings give 'fail' and 'not decided' (FORMAT, 2.8): "  after: " They are: whether the ends count in 'within' (place 4); how"
+        FOUND FORMAT line 443 (x1) under: ### 2.8 `two_readings` << ### 2.7 Seeds 3 and 4, and five seeds
+R 1073 | 'It is `[]` for every other row, and for a word of the guard "trained o'
+        before: ...'one form (place 10). The list of other words is empty in every row of making 1: '  after: ' So none of the four changes a word here.'
+        FOUND FORMAT line 458 (x1) under: ### 2.8 `two_readings` << ### 2.7 Seeds 3 and 4, and five seeds
+R 1158 | 'In simulation: S1 fails. If S2 fails the expectation is not refuted. I'
+        before: ...'e gave no pass and no fail. The protocol names what stage S could refute (7.4): '  after: ' S1 has no fail, so that refutation was not given. Nothing w'
+        FOUND protocol line 925 (x1) under: ### 7.4 What would refute the owner's expectation << ### 7.3 The readings
+R 1166 | 'Pass: a signal volume may be written, if S2 passes and the checks of 2'
+        before: ...'| S1 | '  after: ' “Not decided: S1 has not failed, so by step 9 of the plan a'
+        FOUND protocol line 748 (x1) under: ## 5. The rule of reading
+R 1166 | 'Not decided: S1 has not failed, so by step 9 of the plan a signal volu'
+        before: ...'Pass: a signal volume may be written, if S2 passes and the checks of 2.7 hold.” '  after: ' (protocol, section 5) | S1 has no pass and no fail. The sen'
+        FOUND protocol line 748 (x1) under: ## 5. The rule of reading
+R 1167 | 'Pass: a volume with random physics may be written. Fail: the expectati'
+        before: ...'| S2 | '  after: ' (protocol, section 5) | S2 has no pass. So the leave that a'
+        FOUND protocol line 749 (x1) under: ## 5. The rule of reading
+R 1169 | 'The stack as built is not written in any case: the checks of 2.7 are p'
+        before: ...'| S3 | '  after: ' (protocol, section 5) | this holds whatever the word is: th'
+        FOUND protocol line 751 (x1) under: ## 5. The rule of reading
+R 1170 | 'Arm N stays in stage R either way.'
+        before: ...'| S4 | '  after: ' (protocol, section 5) | this holds whatever the word is. |'
+        FOUND protocol line 752 (x1) under: ## 5. The rule of reading
+R 1171 | 'Decides how R1 on arteries and veins may be read: without a cue in sim'
+        before: ...'| S4-K | '  after: ' (protocol, section 5) | S4-K has no word. Stage S did not d'
+        FOUND protocol line 753 (x1) under: ## 5. The rule of reading
+R 1172 | 'Not decided: stage S did not show whether a projection can show what a'
+        before: ...'| S5 | '  after: " (protocol, section 5) | this sentence belongs to a plain 'n"
+        FOUND protocol line 754 (x1) under: ## 5. The rule of reading
+R 1176 | "The owner has answered none of the plan's ten questions yet, so its de"
+        before: ..."The protocol's defaults (section 5, its last paragraph): "  after: ''
+        FOUND protocol line 762 (x1) under: ## 5. The rule of reading
+R 1186 | '(7b) Where an arm is not trained out: three seeds with 4,000 steps of '
+        before: ..."of 8,000 steps, and nothing after them. The queue's step (protocol, section 6): "  after: " The word 'once' stands in 4.2 (quoted in the section on the"
+        FOUND protocol line 793 (x1) under: ## 6. Freezing, double computation, queue, cuts
+R 1186 | 'Never done: fewer steps or a smaller window for some arms only.'
+        before: ...' the section on the guard). What the protocol rules out for a part of the arms: '  after: ' No margin is moved and there is no third round: “No margin '
+        FOUND protocol line 802 (x1) under: ## 6. Freezing, double computation, queue, cuts
+R 1186 | 'No margin is moved after a score is seen. No third round.'
+        before: ...'ler window for some arms only.” No margin is moved and there is no third round: '  after: ' After the word `not decided: not trained out` the fixed tex'
+        FOUND protocol line 725 (x1) under: ## 5. The rule of reading
+R 1188 | 'Nobody trains an arm of this experiment further, nobody scores a netwo'
+        before: ...' that is no fixed text (A28, point 4, written at 03:38 UTC on 6 December 2026): '  after: ''
+        FOUND COORDINATOR line 950 (x1) under: ## Added 03:38 UTC, 6 December 2026: the hold of the frozen files afte
+R 1196 | 'Nobody here has seen a file of OCTA-500.'
+        before: ...'Stage R has not begun, and no real volume has been read: '  after: ' (protocol, section 7). It waits for the real volumes.'
+        FOUND protocol line 807 (x1) under: ## 7. Stage R: real volumes, as far as it can be fixed now
+R 1198 | 'Stage R starts only after the freeze of section 6.'
+        before: ...'What the texts fix for it: '  after: ' The freeze stands (6 December 2026, 02:41:14 UTC). “Frozen '
+        FOUND protocol line 812 (x1) under: ## 7. Stage R: real volumes, as far as it can be fixed now
+R 1198 | 'Frozen before any real volume is read: the weights of every run, the a'
+        before: ...'er the freeze of section 6.” The freeze stands (6 December 2026, 02:41:14 UTC). '  after: ' (protocol, section 6). And (7.2): “Thresholds are those fro'
+        FOUND protocol line 774 (x1) under: ## 6. Freezing, double computation, queue, cuts
+R 1198 | 'Thresholds are those frozen in stage S; no real label is used before s'
+        before: ...'(packed bits), every threshold, every score.” (protocol, section 6). And (7.2): '  after: ''
+        FOUND protocol line 824 (x1) under: ### 7.2 Eyes << ### 7.1 A real volume on the grid
+R 1200 | 'If it is not trained out, its three seeds are trained with 4,000 steps'
+        before: ...'s say which weights of R0 it reads if R0 is not trained out (addendum 1, A.12): '  after: ' And further: “If 4,000 steps were not enough either, nothin'
+        FOUND addendum_1 line 273 (x1) under: ### A.12 Refutation (a), the grey scale, entry 6 and the labels of ten << ### A.11 Amendment A10, held against the reader's full finding (weaken
+R 1200 | 'If 4,000 steps were not enough either, nothing is read from R0: where '
+        before: ...'win with 8,000 (queue, step 7b), and stage R reads those weights.” And further: '  after: ' R0 was trained out at 2,000 steps (ratio 0.956400), so this'
+        FOUND addendum_1 line 275 (x1) under: ### A.12 Refutation (a), the grey scale, entry 6 and the labels of ten << ### A.11 Amendment A10, held against the reader's full finding (weaken
+R 1200 | 'Three guards hold for every reading. (1) Trained out (4.2): no word fr'
+        before: ...'at R is not trained out at either. The first guard is worded for every reading: '  after: ' The report says that the texts are silent here. It does not'
+        FOUND protocol line 740 (x1) under: ## 5. The rule of reading

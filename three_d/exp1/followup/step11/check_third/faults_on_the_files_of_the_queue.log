@@ -1,0 +1,22 @@
+== m2_not_checked_read_from_at_4000, began Sat Dec  5 17:01:08 UTC 2026
+('run_queue.py with fault m2_not_checked_read_from_at_4000', None, True)
+276 files, 275 with at_4000, 1656 rows, 2760 plans, 0 differ
+exit 0 Sat Dec  5 17:01:23 UTC 2026
+== m2x_an_entry_at_4000_read_as_late, began Sat Dec  5 17:01:23 UTC 2026
+('run_queue.py with fault m2x_an_entry_at_4000_read_as_late', None, True)
+276 files, 275 with at_4000, 1656 rows, 2760 plans, 2009 differ
+exit 1 Sat Dec  5 17:01:37 UTC 2026
+== t1_a_loss_at_8000_under_at_4000_read_as_late, began Sat Dec  5 17:01:37 UTC 2026
+('an arm whose entry under at_4000 holds a loss at 8,000 steps, which the queue writes there for an arm that was trained again, counts as not trained out: m2x read from the losses and not from the entry', None, None)
+276 files, 275 with at_4000, 1656 rows, 2760 plans, 2009 differ
+exit 1 Sat Dec  5 17:01:43 UTC 2026
+== t2_no_entry_at_2000_read_from_at_4000, began Sat Dec  5 17:01:43 UTC 2026
+('the word of an arm that has no entry at 2,000 steps is read from at_4000', None, None)
+276 files, 275 with at_4000, 1656 rows, 2760 plans, 0 differ
+exit 0 Sat Dec  5 17:01:48 UTC 2026
+== t5_the_lower_steps_of_two_rows_dropped_where_at_4000_stands, began Sat Dec  5 17:01:48 UTC 2026
+('steps_of_the_row is right, but where the file has a part at_4000, of two rows named that read an arm at different steps only the higher steps are kept', None, None)
+276 files, 275 with at_4000, 1656 rows, 2760 plans, 498 differ
+exit 1 Sat Dec  5 17:01:53 UTC 2026
+('no fault', None, None)
+the copy holds the mended files again: the 50 digests of the digest file

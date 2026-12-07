@@ -1,375 +1,375 @@
-2026-12-04 18:40:57 queue started (pid 4302): 179 jobs, 0 have a record, 179 to run in this call; load average 2.83; addendum SHA-256 0c179ff333b52a3e059f7c7611a88f6d58252c3776559f4eff3515782a502a18
-2026-12-04 18:40:57 made-up: ['guards', 'plan', 'queue']
-2026-12-04 18:40:57 the weight of the queue's scheduling group is left as it is: /autogroup-11327 nice 0; the queue does not lead a session of its own (start it with setsid, so that it outlives the shell that starts it)
-2026-12-04 18:40:57 block  'G0: the gate': 6 jobs without a record planned at 11.2 min; 0.0 min of jobs so far; budget 360 min
-2026-12-04 18:40:57 start  planted_tests_with_pytorch; load average 2.83; time limit 900 s
-2026-12-04 18:40:57 done   planted_tests_with_pytorch: wall 122 s (planned 122), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d0__scratch; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d0__scratch: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d0__scratch_as_file; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d0__scratch_as_file: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  precheck__U__octa500_3m__unet__s0; load average 2.83; time limit 1800 s
-2026-12-04 18:40:57 done   precheck__U__octa500_3m__unet__s0: wall 240 s (planned 240), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d0__scratch; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d0__scratch: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d0__scratch_b; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d0__scratch_b: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  the_gate_holds; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   the_gate_holds: wall 0 s (planned 0), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 block  'P1: the pre-trainings': 10 jobs without a record planned at 92.0 min; 11.2 min of jobs so far; budget 360 min
-2026-12-04 18:40:57 start  pre__U__octa500_3m__unet_w32__s0; load average 2.83; time limit 1800 s
-2026-12-04 18:40:57 done   pre__U__octa500_3m__unet_w32__s0: wall 630 s (planned 630), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  the_first_wide_pretraining_trains; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   the_first_wide_pretraining_trains: wall 0 s (planned 0), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  pre__C1__octa500_3m__unet_w32__s0; load average 2.83; time limit 1800 s
-2026-12-04 18:40:57 done   pre__C1__octa500_3m__unet_w32__s0: wall 630 s (planned 630), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  pre__N__octa500_3m__unet_w32__s0; load average 2.83; time limit 1800 s
-2026-12-04 18:40:57 done   pre__N__octa500_3m__unet_w32__s0: wall 630 s (planned 630), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  pre__C2__octa500_3m__unet_w32__s0; load average 2.83; time limit 1800 s
-2026-12-04 18:40:57 done   pre__C2__octa500_3m__unet_w32__s0: wall 630 s (planned 630), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  pre__U__octa500_3m__unet_w32__s1; load average 2.83; time limit 1800 s
-2026-12-04 18:40:57 done   pre__U__octa500_3m__unet_w32__s1: wall 630 s (planned 630), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  pre__C1__octa500_3m__unet_w32__s1; load average 2.83; time limit 1800 s
-2026-12-04 18:40:57 done   pre__C1__octa500_3m__unet_w32__s1: wall 630 s (planned 630), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  pre__N__octa500_3m__unet_w32__s1; load average 2.83; time limit 1800 s
-2026-12-04 18:40:57 done   pre__N__octa500_3m__unet_w32__s1: wall 630 s (planned 630), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  pre__C2__octa500_3m__unet_w32__s1; load average 2.83; time limit 1800 s
-2026-12-04 18:40:57 done   pre__C2__octa500_3m__unet_w32__s1: wall 630 s (planned 630), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  pre__C2__octa500_3m__unet__s0; load average 2.83; time limit 1800 s
-2026-12-04 18:40:57 done   pre__C2__octa500_3m__unet__s0: wall 240 s (planned 240), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  pre__C2__octa500_3m__unet__s1; load average 2.83; time limit 1800 s
-2026-12-04 18:40:57 done   pre__C2__octa500_3m__unet__s1: wall 240 s (planned 240), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 block  'Z: no label, eight networks of each size': 2 jobs without a record planned at 8.0 min; 103.2 min of jobs so far; budget 360 min
-2026-12-04 18:40:57 start  zero__octa500_3m__unet_w32__8_readings; load average 2.83; time limit 1200 s
-2026-12-04 18:40:57 done   zero__octa500_3m__unet_w32__8_readings: wall 360 s (planned 360), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  zero__octa500_3m__unet__8_readings; load average 2.83; time limit 1200 s
-2026-12-04 18:40:57 done   zero__octa500_3m__unet__8_readings: wall 120 s (planned 120), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 block  'A5: fast, draws 0-2, both sizes: scratch, scratch_b, the eight starts': 57 jobs without a record planned at 72.6 min; 111.2 min of jobs so far; budget 360 min
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d0__scratch_b; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d0__scratch_b: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d0__U_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d0__U_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d0__U_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d0__U_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d0__U_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d0__U_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d0__U_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d0__U_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d0__N_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d0__N_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d0__N_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d0__N_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d0__N_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d0__N_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d0__N_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d0__N_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d0__C1_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d0__C1_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 queue ended (--max-jobs 30 reached): 30 jobs run in this call in 0.0 min, 0 failed , 149 jobs of the plan without a record; waited 0.0 min for the machine in all; 124.0 min of jobs in all calls
-2026-12-04 18:40:57 queue started (pid 4302): 179 jobs, 30 have a record, 149 to run in this call; load average 2.83; addendum SHA-256 0c179ff333b52a3e059f7c7611a88f6d58252c3776559f4eff3515782a502a18
-2026-12-04 18:40:57 made-up: ['counts', 'gate', 'guards', 'plan', 'pregate', 'queue', 'refusals', 'weights']
-2026-12-04 18:40:57 the weight of the queue's scheduling group is left as it is: /autogroup-11327 nice 0; the queue does not lead a session of its own (start it with setsid, so that it outlives the shell that starts it)
-2026-12-04 18:40:57 block  'A5: fast, draws 0-2, both sizes: scratch, scratch_b, the eight starts': 47 jobs without a record planned at 59.8 min; 124.0 min of jobs so far; budget 360 min
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d0__C1_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d0__C1_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d0__C1_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d0__C1_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d0__C1_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d0__C1_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d0__C2_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d0__C2_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d0__C2_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d0__C2_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d0__C2_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d0__C2_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d0__C2_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d0__C2_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d1__scratch; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d1__scratch: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d1__scratch; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d1__scratch: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d1__scratch_b; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d1__scratch_b: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d1__scratch_b; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d1__scratch_b: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d1__U_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d1__U_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d1__U_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d1__U_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d1__U_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d1__U_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d1__U_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d1__U_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d1__N_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d1__N_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d1__N_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d1__N_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d1__N_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d1__N_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d1__N_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d1__N_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d1__C1_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d1__C1_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d1__C1_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d1__C1_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d1__C1_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d1__C1_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d1__C1_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d1__C1_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d1__C2_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d1__C2_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d1__C2_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d1__C2_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d1__C2_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d1__C2_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d1__C2_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d1__C2_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d2__scratch; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d2__scratch: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d2__scratch; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d2__scratch: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d2__scratch_b; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d2__scratch_b: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d2__scratch_b; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d2__scratch_b: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d2__U_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d2__U_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d2__U_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d2__U_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d2__U_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d2__U_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d2__U_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d2__U_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d2__N_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d2__N_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d2__N_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d2__N_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d2__N_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d2__N_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d2__N_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d2__N_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d2__C1_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d2__C1_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d2__C1_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d2__C1_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d2__C1_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d2__C1_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d2__C1_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d2__C1_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d2__C2_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d2__C2_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d2__C2_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d2__C2_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d2__C2_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d2__C2_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d2__C2_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d2__C2_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 block  'L5: fastlong, draws 0-2, both sizes: scratch': 6 jobs without a record planned at 14.2 min; 183.8 min of jobs so far; budget 360 min
-2026-12-04 18:40:57 start  fastlong__octa500_3m__unet_w32__k5__d0__scratch; load average 2.83; time limit 1200 s
-2026-12-04 18:40:57 done   fastlong__octa500_3m__unet_w32__k5__d0__scratch: wall 205 s (planned 205), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fastlong__octa500_3m__unet__k5__d0__scratch; load average 2.83; time limit 1200 s
-2026-12-04 18:40:57 done   fastlong__octa500_3m__unet__k5__d0__scratch: wall 80 s (planned 80), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fastlong__octa500_3m__unet_w32__k5__d1__scratch; load average 2.83; time limit 1200 s
-2026-12-04 18:40:57 done   fastlong__octa500_3m__unet_w32__k5__d1__scratch: wall 205 s (planned 205), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fastlong__octa500_3m__unet__k5__d1__scratch; load average 2.83; time limit 1200 s
-2026-12-04 18:40:57 done   fastlong__octa500_3m__unet__k5__d1__scratch: wall 80 s (planned 80), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fastlong__octa500_3m__unet_w32__k5__d2__scratch; load average 2.83; time limit 1200 s
-2026-12-04 18:40:57 done   fastlong__octa500_3m__unet_w32__k5__d2__scratch: wall 205 s (planned 205), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fastlong__octa500_3m__unet__k5__d2__scratch; load average 2.83; time limit 1200 s
-2026-12-04 18:40:57 done   fastlong__octa500_3m__unet__k5__d2__scratch: wall 80 s (planned 80), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 block  'A5b: fast, draws 3-5, both sizes: scratch, scratch_b, U_s0, U_s1, N_s0, N_s1': 36 jobs without a record planned at 46.2 min; 198.1 min of jobs so far; budget 360 min
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d3__scratch; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d3__scratch: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d3__scratch; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d3__scratch: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d3__scratch_b; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d3__scratch_b: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d3__scratch_b; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d3__scratch_b: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d3__U_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d3__U_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d3__U_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d3__U_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d3__U_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d3__U_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d3__U_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d3__U_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d3__N_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d3__N_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d3__N_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d3__N_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d3__N_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d3__N_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d3__N_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d3__N_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d4__scratch; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d4__scratch: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d4__scratch; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d4__scratch: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d4__scratch_b; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d4__scratch_b: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d4__scratch_b; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d4__scratch_b: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d4__U_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d4__U_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d4__U_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d4__U_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d4__U_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d4__U_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d4__U_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d4__U_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d4__N_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d4__N_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d4__N_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d4__N_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d4__N_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d4__N_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d4__N_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d4__N_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d5__scratch; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d5__scratch: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d5__scratch; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d5__scratch: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d5__scratch_b; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d5__scratch_b: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d5__scratch_b; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d5__scratch_b: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d5__U_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d5__U_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d5__U_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d5__U_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d5__U_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d5__U_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d5__U_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d5__U_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d5__N_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d5__N_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d5__N_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d5__N_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d5__N_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d5__N_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d5__N_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d5__N_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 block  'S5q: slow, draws 0-2, both sizes: the eight starts': 48 jobs without a record planned at 61.6 min; 244.2 min of jobs so far; budget 360 min
-2026-12-04 18:40:57 start  slow__octa500_3m__unet_w32__k5__d0__U_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet_w32__k5__d0__U_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet__k5__d0__U_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet__k5__d0__U_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet_w32__k5__d0__U_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet_w32__k5__d0__U_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet__k5__d0__U_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet__k5__d0__U_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet_w32__k5__d0__N_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet_w32__k5__d0__N_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet__k5__d0__N_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet__k5__d0__N_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet_w32__k5__d0__N_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet_w32__k5__d0__N_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet__k5__d0__N_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet__k5__d0__N_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet_w32__k5__d0__C1_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet_w32__k5__d0__C1_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet__k5__d0__C1_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet__k5__d0__C1_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet_w32__k5__d0__C1_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet_w32__k5__d0__C1_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet__k5__d0__C1_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet__k5__d0__C1_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet_w32__k5__d0__C2_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet_w32__k5__d0__C2_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet__k5__d0__C2_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet__k5__d0__C2_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet_w32__k5__d0__C2_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet_w32__k5__d0__C2_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet__k5__d0__C2_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet__k5__d0__C2_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet_w32__k5__d1__U_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet_w32__k5__d1__U_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet__k5__d1__U_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet__k5__d1__U_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet_w32__k5__d1__U_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet_w32__k5__d1__U_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet__k5__d1__U_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet__k5__d1__U_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet_w32__k5__d1__N_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet_w32__k5__d1__N_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet__k5__d1__N_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet__k5__d1__N_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet_w32__k5__d1__N_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet_w32__k5__d1__N_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet__k5__d1__N_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet__k5__d1__N_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet_w32__k5__d1__C1_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet_w32__k5__d1__C1_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet__k5__d1__C1_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet__k5__d1__C1_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet_w32__k5__d1__C1_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet_w32__k5__d1__C1_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet__k5__d1__C1_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet__k5__d1__C1_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet_w32__k5__d1__C2_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet_w32__k5__d1__C2_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet__k5__d1__C2_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet__k5__d1__C2_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet_w32__k5__d1__C2_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet_w32__k5__d1__C2_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet__k5__d1__C2_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet__k5__d1__C2_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet_w32__k5__d2__U_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet_w32__k5__d2__U_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet__k5__d2__U_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet__k5__d2__U_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet_w32__k5__d2__U_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet_w32__k5__d2__U_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet__k5__d2__U_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet__k5__d2__U_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet_w32__k5__d2__N_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet_w32__k5__d2__N_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet__k5__d2__N_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet__k5__d2__N_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet_w32__k5__d2__N_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet_w32__k5__d2__N_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet__k5__d2__N_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet__k5__d2__N_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet_w32__k5__d2__C1_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet_w32__k5__d2__C1_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet__k5__d2__C1_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet__k5__d2__C1_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet_w32__k5__d2__C1_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet_w32__k5__d2__C1_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet__k5__d2__C1_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet__k5__d2__C1_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet_w32__k5__d2__C2_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet_w32__k5__d2__C2_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet__k5__d2__C2_s0; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet__k5__d2__C2_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet_w32__k5__d2__C2_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet_w32__k5__d2__C2_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet__k5__d2__C2_s1; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet__k5__d2__C2_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 block  'S5s: slow, draws 0-2, both sizes: scratch, scratch_b': 12 jobs without a record planned at 15.4 min; 305.9 min of jobs so far; budget 360 min
-2026-12-04 18:40:57 start  slow__octa500_3m__unet_w32__k5__d0__scratch; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet_w32__k5__d0__scratch: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet__k5__d0__scratch; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet__k5__d0__scratch: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet_w32__k5__d0__scratch_b; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet_w32__k5__d0__scratch_b: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet__k5__d0__scratch_b; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet__k5__d0__scratch_b: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet_w32__k5__d1__scratch; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet_w32__k5__d1__scratch: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet__k5__d1__scratch; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet__k5__d1__scratch: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet_w32__k5__d1__scratch_b; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet_w32__k5__d1__scratch_b: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet__k5__d1__scratch_b; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet__k5__d1__scratch_b: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet_w32__k5__d2__scratch; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet_w32__k5__d2__scratch: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet__k5__d2__scratch; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet__k5__d2__scratch: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet_w32__k5__d2__scratch_b; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet_w32__k5__d2__scratch_b: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 start  slow__octa500_3m__unet__k5__d2__scratch_b; load average 2.83; time limit 600 s
-2026-12-04 18:40:57 done   slow__octa500_3m__unet__k5__d2__scratch_b: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
-2026-12-04 18:40:57 queue ended (every job has a record): 149 jobs run in this call in 0.0 min, 0 failed , 0 jobs of the plan without a record; waited 0.0 min for the machine in all; 321.2 min of jobs in all calls
+2026-12-04 19:08:51 queue started (pid 18995): 179 jobs, 0 have a record, 179 to run in this call; load average 3.37; addendum SHA-256 57f770944a18e30c2d8f92f94cb9c12a718804e15a4ca3db566fe05d07c2c927
+2026-12-04 19:08:51 made-up: ['guards', 'plan', 'queue']
+2026-12-04 19:08:51 the weight of the queue's scheduling group is left as it is: /autogroup-11645 nice 0; the queue does not lead a session of its own (start it with setsid, so that it outlives the shell that starts it)
+2026-12-04 19:08:51 block  'G0: the gate': 6 jobs without a record planned at 11.2 min; 0.0 min of jobs so far; budget 360 min
+2026-12-04 19:08:51 start  planted_tests_with_pytorch; load average 3.37; time limit 900 s
+2026-12-04 19:08:51 done   planted_tests_with_pytorch: wall 122 s (planned 122), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d0__scratch; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d0__scratch: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d0__scratch_as_file; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d0__scratch_as_file: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  precheck__U__octa500_3m__unet__s0; load average 3.37; time limit 1800 s
+2026-12-04 19:08:51 done   precheck__U__octa500_3m__unet__s0: wall 240 s (planned 240), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d0__scratch; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d0__scratch: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d0__scratch_b; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d0__scratch_b: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  the_gate_holds; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   the_gate_holds: wall 0 s (planned 0), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 block  'P1: the pre-trainings': 10 jobs without a record planned at 92.0 min; 11.2 min of jobs so far; budget 360 min
+2026-12-04 19:08:51 start  pre__U__octa500_3m__unet_w32__s0; load average 3.37; time limit 1800 s
+2026-12-04 19:08:51 done   pre__U__octa500_3m__unet_w32__s0: wall 630 s (planned 630), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  the_first_wide_pretraining_trains; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   the_first_wide_pretraining_trains: wall 0 s (planned 0), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  pre__C1__octa500_3m__unet_w32__s0; load average 3.37; time limit 1800 s
+2026-12-04 19:08:51 done   pre__C1__octa500_3m__unet_w32__s0: wall 630 s (planned 630), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  pre__N__octa500_3m__unet_w32__s0; load average 3.37; time limit 1800 s
+2026-12-04 19:08:51 done   pre__N__octa500_3m__unet_w32__s0: wall 630 s (planned 630), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  pre__C2__octa500_3m__unet_w32__s0; load average 3.37; time limit 1800 s
+2026-12-04 19:08:51 done   pre__C2__octa500_3m__unet_w32__s0: wall 630 s (planned 630), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  pre__U__octa500_3m__unet_w32__s1; load average 3.37; time limit 1800 s
+2026-12-04 19:08:51 done   pre__U__octa500_3m__unet_w32__s1: wall 630 s (planned 630), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  pre__C1__octa500_3m__unet_w32__s1; load average 3.37; time limit 1800 s
+2026-12-04 19:08:51 done   pre__C1__octa500_3m__unet_w32__s1: wall 630 s (planned 630), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  pre__N__octa500_3m__unet_w32__s1; load average 3.37; time limit 1800 s
+2026-12-04 19:08:51 done   pre__N__octa500_3m__unet_w32__s1: wall 630 s (planned 630), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  pre__C2__octa500_3m__unet_w32__s1; load average 3.37; time limit 1800 s
+2026-12-04 19:08:51 done   pre__C2__octa500_3m__unet_w32__s1: wall 630 s (planned 630), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  pre__C2__octa500_3m__unet__s0; load average 3.37; time limit 1800 s
+2026-12-04 19:08:51 done   pre__C2__octa500_3m__unet__s0: wall 240 s (planned 240), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  pre__C2__octa500_3m__unet__s1; load average 3.37; time limit 1800 s
+2026-12-04 19:08:51 done   pre__C2__octa500_3m__unet__s1: wall 240 s (planned 240), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 block  'Z: no label, eight networks of each size': 2 jobs without a record planned at 8.0 min; 103.2 min of jobs so far; budget 360 min
+2026-12-04 19:08:51 start  zero__octa500_3m__unet_w32__8_readings; load average 3.37; time limit 1200 s
+2026-12-04 19:08:51 done   zero__octa500_3m__unet_w32__8_readings: wall 360 s (planned 360), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  zero__octa500_3m__unet__8_readings; load average 3.37; time limit 1200 s
+2026-12-04 19:08:51 done   zero__octa500_3m__unet__8_readings: wall 120 s (planned 120), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 block  'A5: fast, draws 0-2, both sizes: scratch, scratch_b, the eight starts': 57 jobs without a record planned at 72.6 min; 111.2 min of jobs so far; budget 360 min
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d0__scratch_b; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d0__scratch_b: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d0__U_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d0__U_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d0__U_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d0__U_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d0__U_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d0__U_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d0__U_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d0__U_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d0__N_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d0__N_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d0__N_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d0__N_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d0__N_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d0__N_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d0__N_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d0__N_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d0__C1_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d0__C1_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 queue ended (--max-jobs 30 reached): 30 jobs run in this call in 0.0 min, 0 failed , 149 jobs of the plan without a record; waited 0.0 min for the machine in all; 124.0 min of jobs in all calls
+2026-12-04 19:08:51 queue started (pid 18995): 179 jobs, 30 have a record, 149 to run in this call; load average 3.37; addendum SHA-256 57f770944a18e30c2d8f92f94cb9c12a718804e15a4ca3db566fe05d07c2c927
+2026-12-04 19:08:51 made-up: ['counts', 'gate', 'guards', 'plan', 'pregate', 'queue', 'refusals', 'weights']
+2026-12-04 19:08:51 the weight of the queue's scheduling group is left as it is: /autogroup-11645 nice 0; the queue does not lead a session of its own (start it with setsid, so that it outlives the shell that starts it)
+2026-12-04 19:08:51 block  'A5: fast, draws 0-2, both sizes: scratch, scratch_b, the eight starts': 47 jobs without a record planned at 59.8 min; 124.0 min of jobs so far; budget 360 min
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d0__C1_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d0__C1_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d0__C1_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d0__C1_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d0__C1_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d0__C1_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d0__C2_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d0__C2_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d0__C2_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d0__C2_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d0__C2_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d0__C2_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d0__C2_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d0__C2_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d1__scratch; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d1__scratch: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d1__scratch; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d1__scratch: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d1__scratch_b; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d1__scratch_b: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d1__scratch_b; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d1__scratch_b: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d1__U_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d1__U_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d1__U_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d1__U_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d1__U_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d1__U_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d1__U_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d1__U_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d1__N_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d1__N_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d1__N_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d1__N_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d1__N_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d1__N_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d1__N_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d1__N_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d1__C1_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d1__C1_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d1__C1_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d1__C1_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d1__C1_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d1__C1_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d1__C1_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d1__C1_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d1__C2_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d1__C2_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d1__C2_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d1__C2_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d1__C2_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d1__C2_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d1__C2_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d1__C2_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d2__scratch; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d2__scratch: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d2__scratch; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d2__scratch: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d2__scratch_b; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d2__scratch_b: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d2__scratch_b; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d2__scratch_b: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d2__U_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d2__U_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d2__U_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d2__U_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d2__U_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d2__U_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d2__U_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d2__U_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d2__N_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d2__N_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d2__N_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d2__N_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d2__N_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d2__N_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d2__N_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d2__N_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d2__C1_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d2__C1_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d2__C1_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d2__C1_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d2__C1_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d2__C1_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d2__C1_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d2__C1_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d2__C2_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d2__C2_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d2__C2_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d2__C2_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d2__C2_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d2__C2_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d2__C2_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d2__C2_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 block  'L5: fastlong, draws 0-2, both sizes: scratch': 6 jobs without a record planned at 14.2 min; 183.8 min of jobs so far; budget 360 min
+2026-12-04 19:08:51 start  fastlong__octa500_3m__unet_w32__k5__d0__scratch; load average 3.37; time limit 1200 s
+2026-12-04 19:08:51 done   fastlong__octa500_3m__unet_w32__k5__d0__scratch: wall 205 s (planned 205), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fastlong__octa500_3m__unet__k5__d0__scratch; load average 3.37; time limit 1200 s
+2026-12-04 19:08:51 done   fastlong__octa500_3m__unet__k5__d0__scratch: wall 80 s (planned 80), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fastlong__octa500_3m__unet_w32__k5__d1__scratch; load average 3.37; time limit 1200 s
+2026-12-04 19:08:51 done   fastlong__octa500_3m__unet_w32__k5__d1__scratch: wall 205 s (planned 205), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fastlong__octa500_3m__unet__k5__d1__scratch; load average 3.37; time limit 1200 s
+2026-12-04 19:08:51 done   fastlong__octa500_3m__unet__k5__d1__scratch: wall 80 s (planned 80), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fastlong__octa500_3m__unet_w32__k5__d2__scratch; load average 3.37; time limit 1200 s
+2026-12-04 19:08:51 done   fastlong__octa500_3m__unet_w32__k5__d2__scratch: wall 205 s (planned 205), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fastlong__octa500_3m__unet__k5__d2__scratch; load average 3.37; time limit 1200 s
+2026-12-04 19:08:51 done   fastlong__octa500_3m__unet__k5__d2__scratch: wall 80 s (planned 80), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 block  'A5b: fast, draws 3-5, both sizes: scratch, scratch_b, U_s0, U_s1, N_s0, N_s1': 36 jobs without a record planned at 46.2 min; 198.1 min of jobs so far; budget 360 min
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d3__scratch; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d3__scratch: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d3__scratch; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d3__scratch: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d3__scratch_b; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d3__scratch_b: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d3__scratch_b; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d3__scratch_b: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d3__U_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d3__U_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d3__U_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d3__U_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d3__U_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d3__U_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d3__U_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d3__U_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d3__N_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d3__N_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d3__N_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d3__N_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d3__N_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d3__N_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d3__N_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d3__N_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d4__scratch; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d4__scratch: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d4__scratch; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d4__scratch: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d4__scratch_b; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d4__scratch_b: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d4__scratch_b; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d4__scratch_b: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d4__U_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d4__U_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d4__U_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d4__U_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d4__U_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d4__U_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d4__U_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d4__U_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d4__N_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d4__N_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d4__N_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d4__N_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d4__N_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d4__N_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d4__N_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d4__N_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d5__scratch; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d5__scratch: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d5__scratch; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d5__scratch: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d5__scratch_b; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d5__scratch_b: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d5__scratch_b; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d5__scratch_b: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d5__U_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d5__U_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d5__U_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d5__U_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d5__U_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d5__U_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d5__U_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d5__U_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d5__N_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d5__N_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d5__N_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d5__N_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet_w32__k5__d5__N_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet_w32__k5__d5__N_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  fast__octa500_3m__unet__k5__d5__N_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   fast__octa500_3m__unet__k5__d5__N_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 block  'S5q: slow, draws 0-2, both sizes: the eight starts': 48 jobs without a record planned at 61.6 min; 244.2 min of jobs so far; budget 360 min
+2026-12-04 19:08:51 start  slow__octa500_3m__unet_w32__k5__d0__U_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet_w32__k5__d0__U_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet__k5__d0__U_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet__k5__d0__U_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet_w32__k5__d0__U_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet_w32__k5__d0__U_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet__k5__d0__U_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet__k5__d0__U_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet_w32__k5__d0__N_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet_w32__k5__d0__N_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet__k5__d0__N_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet__k5__d0__N_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet_w32__k5__d0__N_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet_w32__k5__d0__N_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet__k5__d0__N_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet__k5__d0__N_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet_w32__k5__d0__C1_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet_w32__k5__d0__C1_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet__k5__d0__C1_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet__k5__d0__C1_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet_w32__k5__d0__C1_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet_w32__k5__d0__C1_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet__k5__d0__C1_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet__k5__d0__C1_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet_w32__k5__d0__C2_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet_w32__k5__d0__C2_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet__k5__d0__C2_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet__k5__d0__C2_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet_w32__k5__d0__C2_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet_w32__k5__d0__C2_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet__k5__d0__C2_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet__k5__d0__C2_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet_w32__k5__d1__U_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet_w32__k5__d1__U_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet__k5__d1__U_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet__k5__d1__U_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet_w32__k5__d1__U_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet_w32__k5__d1__U_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet__k5__d1__U_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet__k5__d1__U_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet_w32__k5__d1__N_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet_w32__k5__d1__N_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet__k5__d1__N_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet__k5__d1__N_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet_w32__k5__d1__N_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet_w32__k5__d1__N_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet__k5__d1__N_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet__k5__d1__N_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet_w32__k5__d1__C1_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet_w32__k5__d1__C1_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet__k5__d1__C1_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet__k5__d1__C1_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet_w32__k5__d1__C1_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet_w32__k5__d1__C1_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet__k5__d1__C1_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet__k5__d1__C1_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet_w32__k5__d1__C2_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet_w32__k5__d1__C2_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet__k5__d1__C2_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet__k5__d1__C2_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet_w32__k5__d1__C2_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet_w32__k5__d1__C2_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet__k5__d1__C2_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet__k5__d1__C2_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet_w32__k5__d2__U_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet_w32__k5__d2__U_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet__k5__d2__U_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet__k5__d2__U_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet_w32__k5__d2__U_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet_w32__k5__d2__U_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet__k5__d2__U_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet__k5__d2__U_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet_w32__k5__d2__N_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet_w32__k5__d2__N_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet__k5__d2__N_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet__k5__d2__N_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet_w32__k5__d2__N_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet_w32__k5__d2__N_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet__k5__d2__N_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet__k5__d2__N_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet_w32__k5__d2__C1_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet_w32__k5__d2__C1_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet__k5__d2__C1_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet__k5__d2__C1_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet_w32__k5__d2__C1_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet_w32__k5__d2__C1_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet__k5__d2__C1_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet__k5__d2__C1_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet_w32__k5__d2__C2_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet_w32__k5__d2__C2_s0: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet__k5__d2__C2_s0; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet__k5__d2__C2_s0: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet_w32__k5__d2__C2_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet_w32__k5__d2__C2_s1: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet__k5__d2__C2_s1; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet__k5__d2__C2_s1: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 block  'S5s: slow, draws 0-2, both sizes: scratch, scratch_b': 12 jobs without a record planned at 15.4 min; 305.9 min of jobs so far; budget 360 min
+2026-12-04 19:08:51 start  slow__octa500_3m__unet_w32__k5__d0__scratch; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet_w32__k5__d0__scratch: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet__k5__d0__scratch; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet__k5__d0__scratch: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet_w32__k5__d0__scratch_b; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet_w32__k5__d0__scratch_b: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet__k5__d0__scratch_b; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet__k5__d0__scratch_b: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet_w32__k5__d1__scratch; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet_w32__k5__d1__scratch: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet__k5__d1__scratch; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet__k5__d1__scratch: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet_w32__k5__d1__scratch_b; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet_w32__k5__d1__scratch_b: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet__k5__d1__scratch_b; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet__k5__d1__scratch_b: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet_w32__k5__d2__scratch; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet_w32__k5__d2__scratch: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet__k5__d2__scratch; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet__k5__d2__scratch: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet_w32__k5__d2__scratch_b; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet_w32__k5__d2__scratch_b: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 start  slow__octa500_3m__unet__k5__d2__scratch_b; load average 3.37; time limit 600 s
+2026-12-04 19:08:51 done   slow__octa500_3m__unet__k5__d2__scratch_b: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 19:08:51 queue ended (every job has a record): 149 jobs run in this call in 0.0 min, 0 failed , 0 jobs of the plan without a record; waited 0.0 min for the machine in all; 321.2 min of jobs in all calls

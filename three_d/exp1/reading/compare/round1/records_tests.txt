@@ -1,0 +1,1 @@
+20 passed in 71 s, at 14:12 UTC on 5 December 2026 (/opt/vev/bin/python -B -m pytest -p no:cacheprovider -q test_records.py, in reading/records, on the 65 cases).

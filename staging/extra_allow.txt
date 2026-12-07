@@ -379,3 +379,17 @@ tools/wf/args/wrapped_call_20261204T1126_few-labels-draws.json
 tools/wf/args/wrapped_call_20261204T1251_pattern-both-mends.json
 tools/wf/args/wrapped_call_20261204T1507_pattern-both-mends-check.json
 tools/wf/args/wrapped_prepared_capillary-port_after_checkpoint.json
+
+# Added for the third snapshot: the arguments of the launches since the second snapshot (opened: paths, commits,
+# digests of fixed texts and the notes that the stages were given).
+tools/wf/args/call_20261205T051409_three-d-1-follow-up-addendum-1.js.args.json
+tools/wf/args/call_20261205T091533_three-d-truth-volume-spec.js.args.json
+tools/wf/args/call_20261205T103836_three-d-1-rules-held-to-the-scorers.js.args.json
+tools/wf/args/call_20261205T103913_merge-instrument-into-development.js.args.json
+tools/wf/args/call_20261205T121112_three-d-1-reading.js.args.json
+tools/wf/args/call_20261205T125434_three-d-1-reading-read-of-the-format.js.args.json
+tools/wf/args/call_20261205T134327_three-d-1-step-11-mend-in-a-copy.js.args.json
+tools/wf/args/call_20261205T142114_three-d-1-reading.with_a26.js.args.json
+tools/wf/args/call_20261205T151802_three-d-1-step-11-one-test-more.js.args.json
+tools/wf/args/resume_reading_after_restart_1546.args.json
+tools/wf/three-d-1-reading.args.json

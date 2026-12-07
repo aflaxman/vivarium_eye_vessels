@@ -1,0 +1,21 @@
+Sat Dec  5 07:27:08 UTC 2026
+FAILED  test_a_window_and_its_targets
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/e_kind_loss_over_all_class_voxels/three_d/exp1/harness/run_torch_tests.py", line 28, in main
+    getattr(test_torch, name)()
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/e_kind_loss_over_all_class_voxels/three_d/exp1/harness/test_torch.py", line 183, in test_a_window_and_its_targets
+    assert np.array_equal(targets["kind"] >= 0, (truth["klass"] > 0) & truth["shown"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+FAILED  test_the_kind_is_taught_at_the_class_voxels_that_the_scan_could_show
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/e_kind_loss_over_all_class_voxels/three_d/exp1/harness/run_torch_tests.py", line 28, in main
+    getattr(test_torch, name)()
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/e_kind_loss_over_all_class_voxels/three_d/exp1/harness/test_torch.py", line 139, in test_the_kind_is_taught_at_the_class_voxels_that_the_scan_could_show
+    assert targets["kind"][1, 2, 2] == 2 and targets["kind"][1, 0, 1] == -1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+passed  test_the_loss_and_its_weights (0.1 s)
+1 passed, 2 failed, 0 skipped
+exit 1
+Sat Dec  5 07:27:10 UTC 2026

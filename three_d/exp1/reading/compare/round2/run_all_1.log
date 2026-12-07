@@ -1,0 +1,22 @@
+{
+ "cases": 93,
+ "the_two_agree": 93,
+ "a_gives_the_answer": 89,
+ "b_gives_the_answer": 89,
+ "seconds": 15.4,
+ "helper_called_anew_for": 15,
+ "distinct_spread_margin_n": 60,
+ "sha256": {
+  "a/read.py": "ffe301e8cd04f6f3332f40fe5bdc34ac3934f80988de5c2782a954c2c1b5adf0",
+  "b/read.py": "a75fdb581ec9ed8f141fd7c7e7b7eb1a00e54fb888fe3cc8edb1c0d4432d9189"
+ }
+}
+R_late_2D-P_is_held_against_R_at_4000 a_differs_from_the_answer_in ['arithmetic of R at 4,000 steps less 2D-P at 2,000, K2: no comparison with these d_i', 'arithmetic of R at 2,000 steps less 2D-P at 2,000, K2 (not read): no comparison with these d_i']
+R_late_2D-P_is_held_against_R_at_4000 b_differs_from_the_answer_in ['arithmetic of R at 4,000 steps less 2D-P at 2,000, K2: no comparison with these d_i', 'arithmetic of R at 2,000 steps less 2D-P at 2,000, K2 (not read): no comparison with these d_i']
+2D-P_trained_again a_differs_from_the_answer_in ['arithmetic of R less 2D-P at 4,000 steps, P.large: no comparison with these d_i', 'arithmetic of R less 2D-P at 2,000 steps, P.large (not read): no comparison with these d_i']
+2D-P_trained_again b_differs_from_the_answer_in ['arithmetic of R less 2D-P at 4,000 steps, P.large: no comparison with these d_i', 'arithmetic of R less 2D-P at 2,000 steps, P.large (not read): no comparison with these d_i']
+2D-P_not_trained_out_at_4000 a_differs_from_the_answer_in ['arithmetic of R less 2D-P at 4,000 steps, P.large: no comparison with these d_i']
+2D-P_not_trained_out_at_4000 b_differs_from_the_answer_in ['arithmetic of R less 2D-P at 4,000 steps, P.large: no comparison with these d_i']
+no_rules_json a_differs_from_the_answer_in ['S2x (a row that cannot be read: two keys, to the letter)', 'S3 (a row that cannot be read: two keys, to the letter)', 'S4 (a row that cannot be read: two keys, to the letter)', 'S4-K (a row that cannot be read: two keys, to the letter)', 'S5 (a row that cannot be read: two keys, to the letter)']
+no_rules_json b_differs_from_the_answer_in ['S2x (a row that cannot be read: two keys, to the letter)', 'S3 (a row that cannot be read: two keys, to the letter)', 'S4 (a row that cannot be read: two keys, to the letter)', 'S4-K (a row that cannot be read: two keys, to the letter)', 'S5 (a row that cannot be read: two keys, to the letter)']
+exit 0

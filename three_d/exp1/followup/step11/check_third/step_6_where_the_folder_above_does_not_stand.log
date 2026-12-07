@@ -1,0 +1,797 @@
+began Sat Dec  5 17:02:03 UTC 2026
+EEEEEEEEEEEEEEEEEEEEEEEE                                                 [100%]
+==================================== ERRORS ====================================
+______ ERROR at setup of test_the_example_one_arm_of_another_row_is_late _______
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235...e=<pluggy._tracing.TagTracerSub object at 0x7f2bc4f6f5d0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2bc489a710>
+
+    @pytest.fixture(autouse=True)
+    def reading(
+        tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+    ) -> Path:
+        """Every test has a file that fixes the reading in a place of its own, made up, with
+        the two makings and the records that it names (addendum 2, section 4, point 3;
+        amendment A22, point 2). No test reads or writes ``harness/reading.sha256`` itself."""
+        import made_up
+        import places
+    
+>       root = tmp_path_factory.mktemp("reading")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+conftest.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place'
+
+/usr/lib/python3.11/pathlib.py:1116: FileNotFoundError
+____ ERROR at setup of test_a_row_at_4000_steps_and_a_row_beside_it_at_2000 ____
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235...e=<pluggy._tracing.TagTracerSub object at 0x7f2bc4f6f5d0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2bb5afa810>
+
+    @pytest.fixture(autouse=True)
+    def reading(
+        tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+    ) -> Path:
+        """Every test has a file that fixes the reading in a place of its own, made up, with
+        the two makings and the records that it names (addendum 2, section 4, point 3;
+        amendment A22, point 2). No test reads or writes ``harness/reading.sha256`` itself."""
+        import made_up
+        import places
+    
+>       root = tmp_path_factory.mktemp("reading")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+conftest.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place'
+
+/usr/lib/python3.11/pathlib.py:1116: FileNotFoundError
+_ ERROR at setup of test_two_rows_that_read_an_arm_at_different_steps_give_it_both_each_once _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235...e=<pluggy._tracing.TagTracerSub object at 0x7f2bc4f6f5d0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2bb5b1fcd0>
+
+    @pytest.fixture(autouse=True)
+    def reading(
+        tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+    ) -> Path:
+        """Every test has a file that fixes the reading in a place of its own, made up, with
+        the two makings and the records that it names (addendum 2, section 4, point 3;
+        amendment A22, point 2). No test reads or writes ``harness/reading.sha256`` itself."""
+        import made_up
+        import places
+    
+>       root = tmp_path_factory.mktemp("reading")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+conftest.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place'
+
+/usr/lib/python3.11/pathlib.py:1116: FileNotFoundError
+_ ERROR at setup of test_every_arm_late_and_no_arm_late_are_planned_as_they_were _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235...e=<pluggy._tracing.TagTracerSub object at 0x7f2bc4f6f5d0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2bc4f5b010>
+
+    @pytest.fixture(autouse=True)
+    def reading(
+        tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+    ) -> Path:
+        """Every test has a file that fixes the reading in a place of its own, made up, with
+        the two makings and the records that it names (addendum 2, section 4, point 3;
+        amendment A22, point 2). No test reads or writes ``harness/reading.sha256`` itself."""
+        import made_up
+        import places
+    
+>       root = tmp_path_factory.mktemp("reading")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+conftest.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place'
+
+/usr/lib/python3.11/pathlib.py:1116: FileNotFoundError
+_ ERROR at setup of test_the_plan_gives_every_row_named_seeds_3_and_4_at_the_steps_it_is_read_at _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235...e=<pluggy._tracing.TagTracerSub object at 0x7f2bc4f6f5d0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2bb5afcf90>
+
+    @pytest.fixture(autouse=True)
+    def reading(
+        tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+    ) -> Path:
+        """Every test has a file that fixes the reading in a place of its own, made up, with
+        the two makings and the records that it names (addendum 2, section 4, point 3;
+        amendment A22, point 2). No test reads or writes ``harness/reading.sha256`` itself."""
+        import made_up
+        import places
+    
+>       root = tmp_path_factory.mktemp("reading")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+conftest.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place'
+
+/usr/lib/python3.11/pathlib.py:1116: FileNotFoundError
+__ ERROR at setup of test_what_follows_a_run_of_step_11_follows_its_own_steps __
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235...e=<pluggy._tracing.TagTracerSub object at 0x7f2bc4f6f5d0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2bb58a8a90>
+
+    @pytest.fixture(autouse=True)
+    def reading(
+        tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+    ) -> Path:
+        """Every test has a file that fixes the reading in a place of its own, made up, with
+        the two makings and the records that it names (addendum 2, section 4, point 3;
+        amendment A22, point 2). No test reads or writes ``harness/reading.sha256`` itself."""
+        import made_up
+        import places
+    
+>       root = tmp_path_factory.mktemp("reading")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+conftest.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place'
+
+/usr/lib/python3.11/pathlib.py:1116: FileNotFoundError
+_ ERROR at setup of test_a_cut_changes_no_step_of_a_row_that_step_11_does_not_refuse _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235...e=<pluggy._tracing.TagTracerSub object at 0x7f2bc4f6f5d0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2bb59b99d0>
+
+    @pytest.fixture(autouse=True)
+    def reading(
+        tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+    ) -> Path:
+        """Every test has a file that fixes the reading in a place of its own, made up, with
+        the two makings and the records that it names (addendum 2, section 4, point 3;
+        amendment A22, point 2). No test reads or writes ``harness/reading.sha256`` itself."""
+        import made_up
+        import places
+    
+>       root = tmp_path_factory.mktemp("reading")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+conftest.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place'
+
+/usr/lib/python3.11/pathlib.py:1116: FileNotFoundError
+_ ERROR at setup of test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235...e=<pluggy._tracing.TagTracerSub object at 0x7f2bc4f6f5d0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2bb58b0b10>
+
+    @pytest.fixture(autouse=True)
+    def reading(
+        tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+    ) -> Path:
+        """Every test has a file that fixes the reading in a place of its own, made up, with
+        the two makings and the records that it names (addendum 2, section 4, point 3;
+        amendment A22, point 2). No test reads or writes ``harness/reading.sha256`` itself."""
+        import made_up
+        import places
+    
+>       root = tmp_path_factory.mktemp("reading")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+conftest.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place'
+
+/usr/lib/python3.11/pathlib.py:1116: FileNotFoundError
+____ ERROR at setup of test_the_words_at_4000_steps_change_no_step_of_a_row ____
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235...e=<pluggy._tracing.TagTracerSub object at 0x7f2bc4f6f5d0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2bb59c06d0>
+
+    @pytest.fixture(autouse=True)
+    def reading(
+        tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+    ) -> Path:
+        """Every test has a file that fixes the reading in a place of its own, made up, with
+        the two makings and the records that it names (addendum 2, section 4, point 3;
+        amendment A22, point 2). No test reads or writes ``harness/reading.sha256`` itself."""
+        import made_up
+        import places
+    
+>       root = tmp_path_factory.mktemp("reading")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+conftest.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place'
+
+/usr/lib/python3.11/pathlib.py:1116: FileNotFoundError
+____________ ERROR at setup of test_an_arm_that_was_cut_is_refused _____________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235...e=<pluggy._tracing.TagTracerSub object at 0x7f2bc4f6f5d0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2bb5aa6090>
+
+    @pytest.fixture(autouse=True)
+    def reading(
+        tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+    ) -> Path:
+        """Every test has a file that fixes the reading in a place of its own, made up, with
+        the two makings and the records that it names (addendum 2, section 4, point 3;
+        amendment A22, point 2). No test reads or writes ``harness/reading.sha256`` itself."""
+        import made_up
+        import places
+    
+>       root = tmp_path_factory.mktemp("reading")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+conftest.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place'
+
+/usr/lib/python3.11/pathlib.py:1116: FileNotFoundError
+____ ERROR at setup of test_an_arm_whose_seeds_1_and_2_were_cut_is_refused _____
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235...e=<pluggy._tracing.TagTracerSub object at 0x7f2bc4f6f5d0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2bb587d810>
+
+    @pytest.fixture(autouse=True)
+    def reading(
+        tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+    ) -> Path:
+        """Every test has a file that fixes the reading in a place of its own, made up, with
+        the two makings and the records that it names (addendum 2, section 4, point 3;
+        amendment A22, point 2). No test reads or writes ``harness/reading.sha256`` itself."""
+        import made_up
+        import places
+    
+>       root = tmp_path_factory.mktemp("reading")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+conftest.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place'
+
+/usr/lib/python3.11/pathlib.py:1116: FileNotFoundError
+____________________ ERROR at setup of test_s2x_is_refused _____________________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235...e=<pluggy._tracing.TagTracerSub object at 0x7f2bc4f6f5d0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2bb5a2ab50>
+
+    @pytest.fixture(autouse=True)
+    def reading(
+        tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+    ) -> Path:
+        """Every test has a file that fixes the reading in a place of its own, made up, with
+        the two makings and the records that it names (addendum 2, section 4, point 3;
+        amendment A22, point 2). No test reads or writes ``harness/reading.sha256`` itself."""
+        import made_up
+        import places
+    
+>       root = tmp_path_factory.mktemp("reading")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+conftest.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place'
+
+/usr/lib/python3.11/pathlib.py:1116: FileNotFoundError
+_ ERROR at setup of test_step_11_is_refused_before_the_first_freeze_has_ended_the_queue _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235...e=<pluggy._tracing.TagTracerSub object at 0x7f2bc4f6f5d0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2bb58d47d0>
+
+    @pytest.fixture(autouse=True)
+    def reading(
+        tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+    ) -> Path:
+        """Every test has a file that fixes the reading in a place of its own, made up, with
+        the two makings and the records that it names (addendum 2, section 4, point 3;
+        amendment A22, point 2). No test reads or writes ``harness/reading.sha256`` itself."""
+        import made_up
+        import places
+    
+>       root = tmp_path_factory.mktemp("reading")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+conftest.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place'
+
+/usr/lib/python3.11/pathlib.py:1116: FileNotFoundError
+_ ERROR at setup of test_the_second_freeze_gathers_the_runs_that_the_reading_reads[late0-rows0] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235...e=<pluggy._tracing.TagTracerSub object at 0x7f2bc4f6f5d0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2bb5b1fe90>
+
+    @pytest.fixture(autouse=True)
+    def reading(
+        tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+    ) -> Path:
+        """Every test has a file that fixes the reading in a place of its own, made up, with
+        the two makings and the records that it names (addendum 2, section 4, point 3;
+        amendment A22, point 2). No test reads or writes ``harness/reading.sha256`` itself."""
+        import made_up
+        import places
+    
+>       root = tmp_path_factory.mktemp("reading")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+conftest.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place'
+
+/usr/lib/python3.11/pathlib.py:1116: FileNotFoundError
+_ ERROR at setup of test_the_second_freeze_gathers_the_runs_that_the_reading_reads[late1-rows1] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235...e=<pluggy._tracing.TagTracerSub object at 0x7f2bc4f6f5d0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2bb59c2a50>
+
+    @pytest.fixture(autouse=True)
+    def reading(
+        tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+    ) -> Path:
+        """Every test has a file that fixes the reading in a place of its own, made up, with
+        the two makings and the records that it names (addendum 2, section 4, point 3;
+        amendment A22, point 2). No test reads or writes ``harness/reading.sha256`` itself."""
+        import made_up
+        import places
+    
+>       root = tmp_path_factory.mktemp("reading")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+conftest.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place'
+
+/usr/lib/python3.11/pathlib.py:1116: FileNotFoundError
+_ ERROR at setup of test_the_second_freeze_gathers_the_runs_that_the_reading_reads[late2-rows2] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235...e=<pluggy._tracing.TagTracerSub object at 0x7f2bc4f6f5d0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2bb5aa6790>
+
+    @pytest.fixture(autouse=True)
+    def reading(
+        tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+    ) -> Path:
+        """Every test has a file that fixes the reading in a place of its own, made up, with
+        the two makings and the records that it names (addendum 2, section 4, point 3;
+        amendment A22, point 2). No test reads or writes ``harness/reading.sha256`` itself."""
+        import made_up
+        import places
+    
+>       root = tmp_path_factory.mktemp("reading")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+conftest.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place'
+
+/usr/lib/python3.11/pathlib.py:1116: FileNotFoundError
+_ ERROR at setup of test_the_second_freeze_gathers_the_runs_that_the_reading_reads[late3-rows3] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235...e=<pluggy._tracing.TagTracerSub object at 0x7f2bc4f6f5d0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2bb58cd050>
+
+    @pytest.fixture(autouse=True)
+    def reading(
+        tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+    ) -> Path:
+        """Every test has a file that fixes the reading in a place of its own, made up, with
+        the two makings and the records that it names (addendum 2, section 4, point 3;
+        amendment A22, point 2). No test reads or writes ``harness/reading.sha256`` itself."""
+        import made_up
+        import places
+    
+>       root = tmp_path_factory.mktemp("reading")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+conftest.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place'
+
+/usr/lib/python3.11/pathlib.py:1116: FileNotFoundError
+_ ERROR at setup of test_the_second_freeze_gathers_the_runs_that_the_reading_reads[late4-rows4] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235...e=<pluggy._tracing.TagTracerSub object at 0x7f2bc4f6f5d0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2bb5a15890>
+
+    @pytest.fixture(autouse=True)
+    def reading(
+        tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+    ) -> Path:
+        """Every test has a file that fixes the reading in a place of its own, made up, with
+        the two makings and the records that it names (addendum 2, section 4, point 3;
+        amendment A22, point 2). No test reads or writes ``harness/reading.sha256`` itself."""
+        import made_up
+        import places
+    
+>       root = tmp_path_factory.mktemp("reading")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+conftest.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place'
+
+/usr/lib/python3.11/pathlib.py:1116: FileNotFoundError
+____ ERROR at setup of test_a_second_call_for_further_rows_does_what_it_did ____
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235...e=<pluggy._tracing.TagTracerSub object at 0x7f2bc4f6f5d0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2bb59e56d0>
+
+    @pytest.fixture(autouse=True)
+    def reading(
+        tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+    ) -> Path:
+        """Every test has a file that fixes the reading in a place of its own, made up, with
+        the two makings and the records that it names (addendum 2, section 4, point 3;
+        amendment A22, point 2). No test reads or writes ``harness/reading.sha256`` itself."""
+        import made_up
+        import places
+    
+>       root = tmp_path_factory.mktemp("reading")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+conftest.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place'
+
+/usr/lib/python3.11/pathlib.py:1116: FileNotFoundError
+_ ERROR at setup of test_progress_counts_the_jobs_of_steps_1_to_10_and_no_run_of_step_11 _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235...e=<pluggy._tracing.TagTracerSub object at 0x7f2bc4f6f5d0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2bb5b070d0>
+
+    @pytest.fixture(autouse=True)
+    def reading(
+        tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+    ) -> Path:
+        """Every test has a file that fixes the reading in a place of its own, made up, with
+        the two makings and the records that it names (addendum 2, section 4, point 3;
+        amendment A22, point 2). No test reads or writes ``harness/reading.sha256`` itself."""
+        import made_up
+        import places
+    
+>       root = tmp_path_factory.mktemp("reading")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+conftest.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place'
+
+/usr/lib/python3.11/pathlib.py:1116: FileNotFoundError
+_ ERROR at setup of test_only_the_queue_and_its_text_differ_from_the_harness_as_it_stood _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235...e=<pluggy._tracing.TagTracerSub object at 0x7f2bc4f6f5d0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2bb5afc6d0>
+
+    @pytest.fixture(autouse=True)
+    def reading(
+        tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+    ) -> Path:
+        """Every test has a file that fixes the reading in a place of its own, made up, with
+        the two makings and the records that it names (addendum 2, section 4, point 3;
+        amendment A22, point 2). No test reads or writes ``harness/reading.sha256`` itself."""
+        import made_up
+        import places
+    
+>       root = tmp_path_factory.mktemp("reading")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+conftest.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place'
+
+/usr/lib/python3.11/pathlib.py:1116: FileNotFoundError
+_ ERROR at setup of test_steps_1_to_10_print_the_same_bytes_as_the_harness_as_it_stood _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235...e=<pluggy._tracing.TagTracerSub object at 0x7f2bc4f6f5d0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2bb58ab990>
+
+    @pytest.fixture(autouse=True)
+    def reading(
+        tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+    ) -> Path:
+        """Every test has a file that fixes the reading in a place of its own, made up, with
+        the two makings and the records that it names (addendum 2, section 4, point 3;
+        amendment A22, point 2). No test reads or writes ``harness/reading.sha256`` itself."""
+        import made_up
+        import places
+    
+>       root = tmp_path_factory.mktemp("reading")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+conftest.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place'
+
+/usr/lib/python3.11/pathlib.py:1116: FileNotFoundError
+_ ERROR at setup of test_a_dry_run_by_its_plain_command_differs_in_the_reading_of_the_clock_alone _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235...e=<pluggy._tracing.TagTracerSub object at 0x7f2bc4f6f5d0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2bb5b1fe50>
+
+    @pytest.fixture(autouse=True)
+    def reading(
+        tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+    ) -> Path:
+        """Every test has a file that fixes the reading in a place of its own, made up, with
+        the two makings and the records that it names (addendum 2, section 4, point 3;
+        amendment A22, point 2). No test reads or writes ``harness/reading.sha256`` itself."""
+        import made_up
+        import places
+    
+>       root = tmp_path_factory.mktemp("reading")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+conftest.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place'
+
+/usr/lib/python3.11/pathlib.py:1116: FileNotFoundError
+_ ERROR at setup of test_the_list_of_step_11_is_what_it_was_where_the_steps_were_those_of_the_row _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235...e=<pluggy._tracing.TagTracerSub object at 0x7f2bc4f6f5d0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2bb5aa6ed0>
+
+    @pytest.fixture(autouse=True)
+    def reading(
+        tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+    ) -> Path:
+        """Every test has a file that fixes the reading in a place of its own, made up, with
+        the two makings and the records that it names (addendum 2, section 4, point 3;
+        amendment A22, point 2). No test reads or writes ``harness/reading.sha256`` itself."""
+        import made_up
+        import places
+    
+>       root = tmp_path_factory.mktemp("reading")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+conftest.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/check_third/not_there/pytest_in_place'
+
+/usr/lib/python3.11/pathlib.py:1116: FileNotFoundError
+24 errors in 1.26s
+exit 1 Sat Dec  5 17:02:05 UTC 2026

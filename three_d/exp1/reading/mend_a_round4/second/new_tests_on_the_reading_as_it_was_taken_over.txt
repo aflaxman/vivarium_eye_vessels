@@ -1,0 +1,60 @@
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/mend_a_round4/second/before/scratch_of_the_tests/test_what_is_no_function_of_th0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fc362a02d90>
+
+    def test_what_is_no_function_of_the_file_is_no_helper(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # A26 (22 (c)), (24 (b)); protocol 5 ("function caught_nine_in_ten(spread, margin, n)").
+        # In the process of whoever calls the reading: an error, and never an end of that process
+        runs = plant(tmp_path / "runs")
+        for number, (state, text) in enumerate(NO_HELPER.items()):
+            file = tmp_path / f"state_{number}" / "power_of_the_rule.py"
+            file.parent.mkdir()
+            if text is not None:
+                file.write_text(text)
+            monkeypatch.setattr(read, "POWER_OF_THE_RULE", file)
+            error = ERROR_OF_THE_FILE.get(state, ImportError)
+            # the error of the reading itself names the file that gave no helper
+            names_the_file = "power_of_the_rule.py" if error is ImportError else None
+>           with pytest.raises(error, match=names_the_file):
+E           Failed: DID NOT RAISE ImportError
+
+test_read.py:2493: Failed
+_______ test_only_a_def_of_the_helpers_name_in_the_helpers_file_is_taken _______
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/mend_a_round4/second/before/scratch_of_the_tests/test_only_a_def_of_the_helpers0')
+
+    def test_only_a_def_of_the_helpers_name_in_the_helpers_file_is_taken(tmp_path: Path) -> None:
+        # A26 (24 (b)): "taken only if it is a function of Python defined in that file (a
+        # def); a class, an object that can be called, a built-in or anything else under the
+        # name is a helper that cannot be loaded". Held on the check itself, with the file
+        # of this test in the place of the helper's
+        def caught_nine_in_ten(spread: float, margin: float, n: int) -> float:
+            return 0.125
+    
+        def number(spread: float, margin: float, n: int) -> float:
+            return 0.125
+    
+        class Number:
+            def __call__(self, spread: float, margin: float, n: int) -> float:
+                return 0.125
+    
+            def caught_nine_in_ten(self, spread: float, margin: float, n: int) -> float:
+                return 0.125
+    
+        name, this_file = "caught_nine_in_ten", caught_nine_in_ten.__code__.co_filename
+>       assert read.a_def_of_the_file(caught_nine_in_ten, name, this_file) is True
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'read' has no attribute 'a_def_of_the_file'
+
+test_read.py:2530: AttributeError
+=========================== short test summary info ============================
+FAILED test_read.py::test_the_name_of_a_best_rule_is_one_of_seven_words - Ass...
+FAILED test_read.py::test_what_stands_in_the_helpers_place_and_is_no_helper_ends_the_making_with_an_error[the name is a function of one line]
+FAILED test_read.py::test_what_stands_in_the_helpers_place_and_is_no_helper_ends_the_making_with_an_error[the name is a function of another file]
+FAILED test_read.py::test_what_stands_in_the_helpers_place_and_is_no_helper_ends_the_making_with_an_error[the name is a def of that name under the name of another file]
+FAILED test_read.py::test_what_stands_in_the_helpers_place_and_is_no_helper_ends_the_making_with_an_error[the name is a def of another name]
+FAILED test_read.py::test_what_is_no_function_of_the_file_is_no_helper - Fail...
+FAILED test_read.py::test_only_a_def_of_the_helpers_name_in_the_helpers_file_is_taken
+7 failed, 23 passed, 76 deselected in 7.46s

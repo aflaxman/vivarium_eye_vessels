@@ -1,0 +1,122 @@
+@@@ CHANGE cannot-show-the-seal | finding | rulings-check 1 and builder 15; R23 | section 13, point 14 | Three limits of the seal were not told: a digest does not show that a file was not read; the levels can be made again from files that are not sealed; and the moves bound a level from below. A program that is not the step's can open a sealed file as a person can. The coordinator's part is said as the coordinator's (ruling 23); its one time is the coordinator's and is quoted.
+@@@ OLD
+14. That nobody opens the sealed scores. The guard refuses them to every process of the step
+    but three, and their digests are held; a person can still open a file.
+@@@ NEW
+14. That nobody knows a level before the later protocol is fixed. The guard refuses the sealed
+    scores to every process of the step but three, and their digests are held; a digest shows
+    that a file was not changed, not that it was not read, and a person can still open a file,
+    and so can a program that is not the step's: a search over the scratch space, a backup.
+    The kept weights, the development volumes and their truth are not sealed: whoever scores
+    them again has the levels, and the step cannot prevent that. And the moves bound a level
+    from below: no score lies under 0, so the U of the end of the short run is at least the
+    largest fall among the sixteen moves, and so for L and for every row. What stands against
+    this is the coordinator's part and no part of the step (ruling 23). The coordinator names
+    the folder `sealed/` and the kept weights of the step as closed to whoever writes or reads
+    for the second experiment later, beside the three files of 7.1. No search and no backup is
+    run over the scratch space that does not leave folders named `sealed` out by name. The
+    script of the private notes archive leaves them out since 12:07 UTC on 6 December 2026 (the
+    time is the coordinator's and is quoted). And the register's search script stays as its
+    digest has it (2.5) and is not run again while sealed files stand. A written mark lies with
+    the kept weights (9.4). No point of the gate hangs on any of this.
+@@@ END
+
+@@@ CHANGE after-the-step-second-mark | followed through | R23 | section 13, After the step | The mark with the kept weights stays after the step as the mark with the held volumes does.
+@@@ OLD
+protocol is fixed: no rule without learning is scored on these volumes (9.4).
+@@@ NEW
+protocol is fixed: no rule without learning is scored on these volumes (9.4). A second mark
+stays with the kept weights of the two runs: no look is made of them outside the step (ruling
+23; 9.4).
+@@@ END
+
+@@@ CHANGE readings-of-the-rulings | followed through | R22 to R30; builder 1 | 14.1, the readings | Section 14 lists only what still waits for the coordinator. The two readings of ruling 17 are decided and go from the list. In their place stand the places where the third rulings leave room and this text took one reading.
+@@@ OLD
+In two places the second rulings leave room, and the text had to take one reading. Each stands
+until the coordinator changes it before the text is fixed.
+
+1. **For which scores the spreads at the two ends are written** (ruling 17; 6.5). The ruling
+   says "for U and L". The text takes U and L in the row "all", each at its own threshold of
+   that end: no other row, no band and no other score.
+2. **How the two spreads are formed** (ruling 17; 6.5). Between eyes: the standard deviation of
+   the four eyes' means. Between the scans of an eye: the standard deviation within an eye,
+   pooled over the four eyes. These are the forms of the spreads of a move.
+@@@ NEW
+In two places the second rulings left room, and the text took one reading: for which scores the
+spreads at the two ends are written (U and L in the row "all", each at its own threshold of
+that end), and how the two spreads are formed. Both are decided since and wait no longer: the
+coordinator confirmed them in writing (`COORDINATOR_ON_THE_APPLY_STAGE_1134.md`, point 1, which
+stands beside this text), and ruling 30 has the forms said with n - 1 and with the pooling, as
+6.5 now says them.
+
+The third rulings leave room in eight places, and the text had to take one reading. Each stands
+until the coordinator changes it before the text is fixed.
+
+1. **The mark with the kept weights** (ruling 23; 6.3, 9.4). The ruling gives the sentence of
+   the mark and says "in the form of the mark of 9.4". The text names the file
+   `kept/NO_LOOK_BEFORE_THE_PROTOCOL.md`, has `train_step0.py` write it before its first kept
+   file, and lets the rehearsal runs A and C write it too, because the option does not differ
+   between the runs.
+2. **What the third call of the gate holds** (ruling 25; 11.2). The words that the ruling takes
+   name point 11, and points 12, 13 and 14 again. The text adds point 10, so that the
+   processes of the rehearsal are held by a call of the gate as well.
+3. **What the runner opens** (rulings 25 and 28; 2.3, 11.1). By ruling 28 it opens `LOG.md` and
+   `opened/` alone; by ruling 25 it writes the SHA-256 of the script that it starts. The text
+   lets it read that script for the digest, and has it hand the digest to the process with the
+   other settings, so that every record holds it.
+4. **How much memory must be free** (ruling 29; 11.2). The text reads "that much" as the peak
+   of rehearsal run A, and "free" as the line `MemAvailable` of `/proc/meminfo`.
+5. **The word after a stop of 7.4** (ruling 26; the head of this text). The fixed words that
+   the ruling takes offer "the plan ends" or "the step goes on". By 7.4 none of its stops ends
+   the plan. So the text gives a stop of 7.4 the words "the step goes on: <how>" or "the step
+   does not go on", and lets the result say "none yet" where no word has been given (9.2).
+6. **Where a name of a score may stand outside `sealed/`** (ruling 30; 11.1, point 15). The
+   text adds one place that 6.2 already had: where the program of the moves names what differs
+   between the two scorers. The gate searches what was printed by the same rule, and reads the
+   output of the second scorer's calls as well (11.2, point 11).
+7. **Who may read `eyes.json`, and `looks.json`** (rulings 24 and 30; 2.3). The fourth list of
+   `places_step0.py` is read against `eyes.json`, so every role may read that file. Both
+   scripts of a look add to `looks.json` of their run, so the role `look` names it.
+8. **Which files of 3D-1 stay open to read** (ruling 27; 2.3; 11.1, point 3). The words that
+   the ruling takes say "the files that 2.2, 2.3 and 2.5 name". Those sections also name files
+   that are not copied and not opened. So the text says "hold by digest": 61 files, of which
+   43 are the instrument's, and nothing else of that folder.
+@@@ END
+
+@@@ CHANGE proposals-decided-since | followed through | R24, R30, R31 | 14.2, first paragraph | Three proposals are decided by the third rulings and go from the list.
+@@@ OLD
+tells a training on the machine (ruling 19; 6.1, 10.3); the three calls beside `checks.run` on
+every asked scan, and the digests of the sealed files in `looks.json` (ruling 20; 4.4, 6.2).
+@@@ NEW
+tells a training on the machine (ruling 19; 6.1, 10.3); the three calls beside `checks.run` on
+every asked scan, and the digests of the sealed files in `looks.json` (ruling 20; 4.4, 6.2).
+The third rulings decide three more: that both scorers score every look and end (ruling 24;
+6.2); the words of the fixed sentence of 5.2 (ruling 31); and what is done if a network with
+every row drawn is refused (ruling 30; 5.2).
+@@@ END
+
+@@@ CHANGE proposals-the-roles | followed through | builder 10; R28 | 14.2, point 2 | The roles are six, and ruling 28 has decided a part of them.
+@@@ OLD
+2. The five roles of the step, and what each may open (2.3).
+@@@ NEW
+2. The roles of the step, and what each may open (2.3). Ruling 28 has decided the sixth role,
+   `copy`, what a process of `make` may also read, and that the runner has no guard; the five
+   other roles are still this text's.
+@@@ END
+
+@@@ CHANGE proposals-the-second-count | followed through | builder 19; R30, R31 | 14.2, point 7 | Two parts of this point are decided (above); what still waits stays.
+@@@ OLD
+7. The second making of two masks, and the extra counts of section 5; the words of the fixed
+   sentence of 5.2; what is done if the maker refuses a network with every row drawn, and that
+   its pair is then left out (5.2).
+@@@ NEW
+7. The second making of two masks, and the extra counts of section 5 (5.1); that the pair of a
+   refused network is left out of the fixed sentence of 5.2.
+@@@ END
+
+@@@ CHANGE proposals-the-two-scorers | followed through | builder 3; R24 | 14.2, point 10 | That both scorers score every look and end is decided; what the mark in 6.2 still stands at is in what they must agree.
+@@@ OLD
+10. Both scorers on every look and end (6.2).
+@@@ NEW
+10. In which scores the two scorers must agree, and that they must agree to 0.000001 (6.2).
+@@@ END

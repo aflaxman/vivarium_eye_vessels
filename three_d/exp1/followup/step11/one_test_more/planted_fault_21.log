@@ -1,0 +1,72 @@
+===== 00_no_fault: no fault
+....................                                                     [100%]
+20 passed, 3 deselected in 8.08s
+
+===== 21_not_checked_read_as_late: an arm of the row that is 'not checked' counts as not trained out
+.......F............                                                     [100%]
+=================================== FAILURES ===================================
+_ test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps __
+test_step_11_at_the_steps_of_the_row.py:415: in test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps
+    assert run_queue.steps_of_the_row("S4") == 2000
+E   AssertionError: assert 4000 == 2000
+E    +  where 4000 = <function steps_of_the_row at 0x7f6a53528220>('S4')
+E    +    where <function steps_of_the_row at 0x7f6a53528220> = run_queue.steps_of_the_row
+=========================== short test summary info ============================
+FAILED test_step_11_at_the_steps_of_the_row.py::test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps
+1 failed, 19 passed, 3 deselected in 10.27s
+
+===== 21a_no_entry_read_as_late: an arm of the row without an entry, in a file that has entries, counts as not trained out
+.......F............                                                     [100%]
+=================================== FAILURES ===================================
+_ test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps __
+test_step_11_at_the_steps_of_the_row.py:445: in test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps
+    assert run_queue.steps_of_the_row(row) == steps, case
+E   AssertionError: ((), 'S1', 'R', False)
+E   assert 4000 == 2000
+E    +  where 4000 = <function steps_of_the_row at 0x7f5e7f914220>('S1')
+E    +    where <function steps_of_the_row at 0x7f5e7f914220> = run_queue.steps_of_the_row
+=========================== short test summary info ============================
+FAILED test_step_11_at_the_steps_of_the_row.py::test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps
+1 failed, 19 passed, 3 deselected in 8.01s
+
+===== 21b_not_checked_keeps_2000_steps: a row with an arm that is 'not checked' is read at 2,000 steps also where another arm of it is not trained out
+.......F............                                                     [100%]
+=================================== FAILURES ===================================
+_ test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps __
+test_step_11_at_the_steps_of_the_row.py:423: in test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps
+    assert run_queue.steps_of_the_row("S4") == 4000
+E   AssertionError: assert 2000 == 4000
+E    +  where 2000 = <function steps_of_the_row at 0x7f0bf1f14220>('S4')
+E    +    where <function steps_of_the_row at 0x7f0bf1f14220> = run_queue.steps_of_the_row
+=========================== short test summary info ============================
+FAILED test_step_11_at_the_steps_of_the_row.py::test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps
+1 failed, 19 passed, 3 deselected in 7.51s
+
+===== 21c_no_entry_keeps_2000_steps: a row with an arm without an entry, in a file that has entries, is read at 2,000 steps also where another arm of it is not trained out
+.......F............                                                     [100%]
+=================================== FAILURES ===================================
+_ test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps __
+test_step_11_at_the_steps_of_the_row.py:445: in test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps
+    assert run_queue.steps_of_the_row(row) == steps, case
+E   AssertionError: (('H',), 'S1', 'R', False)
+E   assert 2000 == 4000
+E    +  where 2000 = <function steps_of_the_row at 0x7f6658a5c220>('S1')
+E    +    where <function steps_of_the_row at 0x7f6658a5c220> = run_queue.steps_of_the_row
+=========================== short test summary info ============================
+FAILED test_step_11_at_the_steps_of_the_row.py::test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps
+1 failed, 19 passed, 3 deselected in 10.06s
+
+===== 21d_the_plan_alone: steps_of_the_row is right, but the plan lists the seeds of an arm that is 'not checked' or has no entry, in a file that has entries, at 4,000 steps
+.......F............                                                     [100%]
+=================================== FAILURES ===================================
+_ test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps __
+test_step_11_at_the_steps_of_the_row.py:417: in test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps
+    assert trainings(run_queue.plan_step_11(["S4"])) == ["R_s3", "R_s4", "N_s3", "N_s4"]
+E   AssertionError: assert ['R_s3', 'R_s..., 'N_s4_4000'] == ['R_s3', 'R_s...N_s3', 'N_s4']
+E     
+E     At index 2 diff: 'N_s3_4000' != 'N_s3'
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED test_step_11_at_the_steps_of_the_row.py::test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps
+1 failed, 19 passed, 3 deselected in 9.48s
+

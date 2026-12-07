@@ -1,0 +1,21 @@
+Sat Dec  5 07:20:42 UTC 2026
+..........................................F............................. [ 82%]
+.......F.......                                                          [100%]
+=================================== FAILURES ===================================
+E   AssertionError: volumes.py holds the numbers [12.8]
+    assert not {12.8}
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/f_number_beside_the_table/three_d/exp1/volumes/test_volumes.py:239: AssertionError: volumes.py holds the numbers [12.8]
+E   AssertionError: ('fixed', 0)
+    assert {'volume': '3...ebd03d22d825'} == {'volume': '4...ebd03d22d825'}
+      
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'volume': '3e766e9d83787e27346915a1f75ec62825e0197c9119e84a3d6c74da36616a82'} != {'volume': '4d694cab5d744395aacfcb8ffdfa4c406411f42ea3591dc0a1f3ab9ad2c9e37d'}
+      Use -v to get more diff
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/f_number_beside_the_table/three_d/exp1/volumes/test_volumes.py:1079: AssertionError: ('fixed', 0)
+=========================== short test summary info ============================
+FAILED test_volumes.py::test_no_number_of_a_family_or_of_a_check_stands_in_the_code
+FAILED test_volumes.py::test_a_scan_with_r_0_and_version_2s_numbers_has_the_bytes_of_the_old_maker
+2 failed, 85 passed in 127.96s (0:02:07)
+exit 1
+Sat Dec  5 07:22:51 UTC 2026

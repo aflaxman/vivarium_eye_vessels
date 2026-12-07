@@ -1,0 +1,55 @@
+{
+ "what": "both makings on made-up records that no case holds; the helper stood in",
+ "trials": 900,
+ "trials_in_which_the_two_differ": 9,
+ "words_of_making_a_in_the_trials": {
+  "S1: no word: a record has a form that the harness does not write": 88,
+  "S1: no word: test_eyes_begun.json does not stand or its cut is no number from 0 to 6": 79,
+  "S1: not decided": 88,
+  "S1: pass": 607,
+  "S1: trained out: not checked": 38,
+  "S2: no word: a record has a form that the harness does not write": 56,
+  "S2: no word: test_eyes_begun.json does not stand or its cut is no number from 0 to 6": 79,
+  "S2: not decided": 110,
+  "S2: pass": 613,
+  "S2: trained out: not checked": 42,
+  "S2x: no pass and no fail": 758,
+  "S2x: no word: test_eyes_begun.json does not stand or its cut is no number from 0 to 6": 79,
+  "S2x: trained out: not checked": 63,
+  "S3: fail": 47,
+  "S3: no word: test_eyes_begun.json does not stand or its cut is no number from 0 to 6": 79,
+  "S3: not decided": 158,
+  "S3: not decided: X was cut": 45,
+  "S3: not decided: not trained out": 42,
+  "S3: pass": 443,
+  "S3: trained out: not checked": 86,
+  "S4-K: no word: test_eyes_begun.json does not stand or its cut is no number from 0 to 6": 79,
+  "S4-K: not decided: not trained out": 1,
+  "S4-K: trained out: not checked": 122,
+  "S4-K: wiring: not decided; depth: not decided": 80,
+  "S4-K: wiring: not decided; depth: pass": 64,
+  "S4-K: wiring: pass; depth: not decided": 31,
+  "S4-K: wiring: pass; depth: pass": 523,
+  "S4: no word: test_eyes_begun.json does not stand or its cut is no number from 0 to 6": 79,
+  "S4: not decided": 122,
+  "S4: not decided: not trained out": 1,
+  "S4: pass": 589,
+  "S4: trained out: not checked": 109,
+  "S5: no word: test_eyes_begun.json does not stand or its cut is no number from 0 to 6": 79,
+  "S5: not decided": 29,
+  "S5: not decided: not trained out": 1,
+  "S5: pass": 746,
+  "S5: trained out: not checked": 45
+ },
+ "seconds": 112.9
+}
+{'trial': 36, 'case': 'five_seeds_beside', 'changed': ['scores_step_11.json: R_s4 K2 moved by 0.03', 'scores_step_11.json: N_s3 K2 moved by -0.06', 'scores.json: H_s2 K2 moved by -0.05', "best rule of L.capillary: ''"], 'differs_in': ['S1.comparisons (one alone)', 'S1.comparisons_at_2000_steps (one alone)', 'S1.comparisons_on_five_seeds (one alone)', 'S1.cut (one alone)', 'S1.extra (one alone)', 'S1.not_read_because (one alone)', 'S1.read_at_steps (one alone)', 'S1.seeds_3_and_4 (one alone)', 'S1.sentences (one alone)', 'S1.trained_out (one alone)', 'S1.two_readings (one alone)', 'S1.word'], 'how_many_names': 14}
+{'trial': 61, 'case': 'guard_not_checked_N_five_seeds', 'changed': ["best rule of L.capillary: ''", 'scores_step_11.json: no run N_s3', 'trained_out at_4000 2D-P: trained out'], 'differs_in': ['S1.comparisons (one alone)', 'S1.comparisons_at_2000_steps (one alone)', 'S1.comparisons_on_five_seeds (one alone)', 'S1.cut (one alone)', 'S1.extra (one alone)', 'S1.not_read_because (one alone)', 'S1.read_at_steps (one alone)', 'S1.seeds_3_and_4 (one alone)', 'S1.sentences (one alone)', 'S1.trained_out (one alone)', 'S1.two_readings (one alone)', 'S1.word'], 'how_many_names': 14}
+{'trial': 73, 'case': 'cut_6_N_trained_again_would_pass', 'changed': ['no entry of the rule rule6_U.capillary', "best rule of L.capillary: ''", 'scores.json: R_s0_4000 U.all moved by -0.015', 'scores.json: N_s2_4000 L.wide moved by -0.075', 'trained_out at_4000 N: not trained out', 'rule rule2_L.all moved by 0.025', 'rule rule6_L.all moved by -0.08'], 'differs_in': ['S1.comparisons (one alone)', 'S1.comparisons_at_2000_steps (one alone)', 'S1.comparisons_on_five_seeds (one alone)', 'S1.cut (one alone)', 'S1.extra (one alone)', 'S1.not_read_because (one alone)', 'S1.read_at_steps (one alone)', 'S1.seeds_3_and_4 (one alone)', 'S1.sentences (one alone)', 'S1.trained_out (one alone)', 'S1.two_readings (one alone)', 'S1.word'], 'how_many_names': 14}
+{'trial': 133, 'case': 'S4_five_seeds_pass', 'changed': ['scores.json: R_s2 area_under_precision_recall.once moved by 0.04', 'scores_step_11.json: R_s3 U.wide moved by 0.07', 'cut written 4', 'rule rule1_L.capillary has no number', "best rule of U.capillary: ''"], 'differs_in': ['S1.comparisons (one alone)', 'S1.comparisons_at_2000_steps (one alone)', 'S1.comparisons_on_five_seeds (one alone)', 'S1.cut (one alone)', 'S1.extra (one alone)', 'S1.not_read_because (one alone)', 'S1.read_at_steps (one alone)', 'S1.seeds_3_and_4 (one alone)', 'S1.sentences (one alone)', 'S1.trained_out (one alone)', 'S1.two_readings (one alone)', 'S1.word'], 'how_many_names': 14}
+{'trial': 243, 'case': 'S4_five_seeds_pass', 'changed': ["best rule of U.capillary: ''", 'scores.json: 2D-V_s2 has no K2', 'scores.json: R0_s2 U.capillary moved by 0.055', 'rule rule7_L.all moved by -0.005', 'scores_step_11.json: R_s3 L.capillary moved by 0.045', 'no file scores_step_11.json', 'trained_out at_2000 2D-V: not checked'], 'differs_in': ['S1.comparisons (one alone)', 'S1.comparisons_at_2000_steps (one alone)', 'S1.comparisons_on_five_seeds (one alone)', 'S1.cut (one alone)', 'S1.extra (one alone)', 'S1.not_read_because (one alone)', 'S1.read_at_steps (one alone)', 'S1.seeds_3_and_4 (one alone)', 'S1.sentences (one alone)', 'S1.trained_out (one alone)', 'S1.two_readings (one alone)', 'S1.word'], 'how_many_names': 14}
+{'trial': 309, 'case': 'not_trained_out_at_4000', 'changed': ['scores.json: Z_s0_4000 K2.without_largest moved by -0.055', 'trained_out at_2000 R: not trained out', "best rule of L.capillary: ''"], 'differs_in': ['S1.comparisons (one alone)', 'S1.comparisons_at_2000_steps (one alone)', 'S1.comparisons_on_five_seeds (one alone)', 'S1.cut (one alone)', 'S1.extra (one alone)', 'S1.not_read_because (one alone)', 'S1.read_at_steps (one alone)', 'S1.seeds_3_and_4 (one alone)', 'S1.sentences (one alone)', 'S1.trained_out (one alone)', 'S1.two_readings (one alone)', 'S1.word'], 'how_many_names': 14}
+{'trial': 567, 'case': 'S4_calls_and_R_was_trained_again_step_11_at_2000', 'changed': ['R_s1_4000 own family K2 moved by 0.005', 'scores_step_11.json: R_s3 e.U moved by 0.08', "best rule of L.capillary: ''", 'trained_out at_2000 Z: not trained out'], 'differs_in': ['S1.comparisons (one alone)', 'S1.comparisons_at_2000_steps (one alone)', 'S1.comparisons_on_five_seeds (one alone)', 'S1.cut (one alone)', 'S1.extra (one alone)', 'S1.not_read_because (one alone)', 'S1.read_at_steps (one alone)', 'S1.seeds_3_and_4 (one alone)', 'S1.sentences (one alone)', 'S1.trained_out (one alone)', 'S1.two_readings (one alone)', 'S1.word'], 'how_many_names': 14}
+{'trial': 586, 'case': 'cut_3_X', 'changed': ["best rule of L.all: ''", 'scores.json: R0_s2 L.all moved by -0.05', 'rule rule3_U.capillary has no number', 'trained_out at_2000 N: not checked', 'scores.json: H_s0 P.lumen moved by 0.02'], 'differs_in': ['S1.comparisons (one alone)', 'S1.comparisons_at_2000_steps (one alone)', 'S1.comparisons_on_five_seeds (one alone)', 'S1.cut (one alone)', 'S1.extra (one alone)', 'S1.not_read_because (one alone)', 'S1.read_at_steps (one alone)', 'S1.seeds_3_and_4 (one alone)', 'S1.sentences (one alone)', 'S1.trained_out (one alone)', 'S1.two_readings (one alone)', 'S1.word'], 'how_many_names': 28}
+{'trial': 612, 'case': 'R_late_2D-P_is_held_against_R_at_4000', 'changed': ['rule rule6_U.all moved by -0.06', 'rule rule7_U.capillary moved by -0.07', 'scores.json: R_s2 U.wide moved by 0.015', 'scores.json: Z_s0_4000 P.lumen moved by 0.055', 'R_s1 own family K2.without_largest moved by -0.07', "best rule of U.capillary: ''", 'scores.json: N_s0_4000 K2.without_largest moved by -0.015'], 'differs_in': ['S1.comparisons (one alone)', 'S1.comparisons_at_2000_steps (one alone)', 'S1.comparisons_on_five_seeds (one alone)', 'S1.cut (one alone)', 'S1.extra (one alone)', 'S1.not_read_because (one alone)', 'S1.read_at_steps (one alone)', 'S1.seeds_3_and_4 (one alone)', 'S1.sentences (one alone)', 'S1.trained_out (one alone)', 'S1.two_readings (one alone)', 'S1.word'], 'how_many_names': 14}
+exit 0

@@ -1,0 +1,45 @@
+{
+ "script": "protocol/power_of_the_rule.py",
+ "seed": [
+  20261205,
+  "n"
+ ],
+ "n=3, margin=0.02": {
+  "spread 0.002": 0.022,
+  "spread 0.005": 0.024,
+  "spread 0.01": 0.033,
+  "spread 0.02": 0.065,
+  "spread 0.03": 0.097,
+  "spread 0.05": 0.161
+ },
+ "n=3, margin=0.05": {
+  "spread 0.002": 0.052,
+  "spread 0.005": 0.054,
+  "spread 0.01": 0.058,
+  "spread 0.02": 0.07,
+  "spread 0.03": 0.097,
+  "spread 0.05": 0.161
+ },
+ "n=5, margin=0.02": {
+  "spread 0.002": 0.022,
+  "spread 0.005": 0.023,
+  "spread 0.01": 0.03,
+  "spread 0.02": 0.06,
+  "spread 0.03": 0.089,
+  "spread 0.05": 0.148
+ },
+ "n=5, margin=0.05": {
+  "spread 0.002": 0.052,
+  "spread 0.005": 0.053,
+  "spread 0.01": 0.056,
+  "spread 0.02": 0.065,
+  "spread 0.03": 0.089,
+  "spread 0.05": 0.148
+ },
+ "n=3: share of sets that count at 0.05 when the true difference is 0.05 + spread": {
+  "spread 0.005": 0.958,
+  "spread 0.01": 0.958,
+  "spread 0.02": 0.904,
+  "spread 0.03": 0.783
+ }
+}

@@ -1,0 +1,19 @@
+--- check/tubes_before_mend.py.txt	2026-12-05 01:13:24.833582651 +0000
++++ tubes.py	2026-12-05 01:34:14.737604626 +0000
+@@ -247,10 +247,12 @@
+             first = np.where(moving, (low - start[:, axis]) / along[:, axis], -np.inf)
+             second = np.where(moving, (high - start[:, axis]) / along[:, axis], np.inf)
+             inside = (start[:, axis] >= low) & (start[:, axis] < high)
+-            first = np.where(moving, first, np.where(inside, -np.inf, np.inf))
+-            second = np.where(moving, second, np.where(inside, np.inf, -np.inf))
+-            enter = np.maximum(enter, np.minimum(first, second))
+-            leave = np.minimum(leave, np.maximum(first, second))
++            # a piece without extent along this axis is over the field all along or not
++            # at all
++            still_in = np.where(inside, -np.inf, np.inf)
++            still_out = np.where(inside, np.inf, -np.inf)
++            enter = np.maximum(enter, np.where(moving, np.minimum(first, second), still_in))
++            leave = np.minimum(leave, np.where(moving, np.maximum(first, second), still_out))
+     return length_um(tubes) * np.clip(leave - enter, 0.0, 1.0)
+ 
+ 

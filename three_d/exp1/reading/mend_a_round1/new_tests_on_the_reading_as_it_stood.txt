@@ -1,0 +1,26 @@
+E         comparison failed. Mismatched elements: 3 / 3:
+E         comparison failed. Mismatched elements: 3 / 3:
+FAILED test_read.py::test_s2x_has_no_pass_and_no_fail - AssertionError: asser...
+FAILED test_read.py::test_s3_when_arm_x_was_cut - AssertionError: assert ['S3...
+FAILED test_read.py::test_an_arm_without_its_twin_gives_its_rows_no_word - As...
+FAILED test_read.py::test_a_row_whose_arm_is_not_trained_out_is_read_at_4000_steps
+FAILED test_read.py::test_the_helper_is_called_as_it_stands_and_the_reading_holds_no_digest_of_it
+FAILED test_read.py::test_what_is_written_holds_no_nan_and_every_name_of_the_format
+FAILED test_read.py::test_without_scores_no_row_is_read_and_none_is_given_a_word
+FAILED test_read.py::test_without_the_number_of_the_cuts_no_row_is_read - Ass...
+FAILED test_read.py::test_without_the_best_rules_the_rows_that_read_them_are_not_read
+FAILED test_read.py::test_a_file_that_is_missing_where_a_rule_says_what_follows_follows_that_rule
+FAILED test_read.py::test_a_row_whose_reading_ends_in_an_error_says_so_in_the_fixed_words
+FAILED test_read.py::test_a_row_that_fails_by_the_other_reading_of_a_place_calls_no_seeds
+FAILED test_read.py::test_the_two_places_of_within_are_also_read_the_other_way_together
+FAILED test_read.py::test_s4k_on_five_seeds_takes_the_harder_word_half_by_half
+FAILED test_read.py::test_a_score_of_s2_that_is_not_read_calls_no_seeds - Ass...
+FAILED test_read.py::test_no_test_is_made_on_two_or_four_d - assert (True is ...
+FAILED test_read.py::test_tubes_teach_more_is_said_wherever_n_counts_above_r
+FAILED test_read.py::test_a_difference_against_2d_p_reads_r_as_the_row_does
+FAILED test_read.py::test_2d_p_that_was_trained_again_is_read_at_4000_steps
+FAILED test_read.py::test_the_sentences_are_those_of_the_format_in_its_order
+FAILED test_read.py::test_x_less_z_counts_is_said_with_its_sentence_where_s3_does_not_pass
+FAILED test_read.py::test_after_a_cut_of_seeds_the_rows_of_that_arm_are_not_decided_whatever_runs_stand
+FAILED test_read.py::test_after_a_cut_of_the_seeds_of_z_s3_is_not_decided_whatever_runs_stand
+23 failed, 42 passed in 7.32s

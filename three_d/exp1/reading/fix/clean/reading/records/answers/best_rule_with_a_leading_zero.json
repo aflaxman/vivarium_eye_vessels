@@ -1,0 +1,80 @@
+{
+ "made_up": true,
+ "case": "best_rule_with_a_leading_zero",
+ "for": "what the digits of a rule's word are (A26, 22 (a): 'the word rule and digits, as the harness names its rules'): rules/rules.json names rule07 as the best rule of L.all and the scores hold an entry rule07_L.all; the harness writes rule7 and never a zero before the number: no best rule is named, and S1 and S2 cannot be read",
+ "word": {
+  "S1": null,
+  "S2": null,
+  "S2x": "no pass and no fail",
+  "S3": "pass",
+  "S4": "pass",
+  "S4-K": "wiring: pass; depth: pass",
+  "S5": "pass"
+ },
+ "word_on_three_seeds": {
+  "S1": null,
+  "S2": null,
+  "S2x": "no pass and no fail",
+  "S3": "pass",
+  "S4": "pass",
+  "S4-K": "wiring: pass; depth: pass",
+  "S5": "pass"
+ },
+ "word_on_five_seeds": {
+  "S1": null,
+  "S2": null,
+  "S2x": null,
+  "S3": null,
+  "S4": null,
+  "S4-K": null,
+  "S5": null
+ },
+ "two_readings": {
+  "S1": [],
+  "S2": [],
+  "S2x": [],
+  "S3": [],
+  "S4": [],
+  "S4-K": [],
+  "S5": []
+ },
+ "seeds_3_and_4_called_for": {
+  "S1": [],
+  "S2": [],
+  "S2x": [],
+  "S3": [],
+  "S4": [],
+  "S4-K": [],
+  "S5": []
+ },
+ "extra": {
+  "S2x.counts_in": [
+   "L"
+  ],
+  "S2x.within_in": [],
+  "S3.pass_earned_in": [
+   "L"
+  ],
+  "S3.shortcut": true,
+  "S4.word_with_thresholds_from_eye_6006": "pass",
+  "S4.depends_on_where_the_threshold_was_set": false,
+  "S4.tubes_teach_more": false,
+  "S5.passes_on": [
+   "P.large",
+   "K2"
+  ],
+  "S4-K.sign_against_2D-P_differs": [],
+  "S5.sign_against_2D-P_differs": []
+ },
+ "not_read_because": {
+  "S1": "a record has a form that the harness does not write",
+  "S2": "a record has a form that the harness does not write",
+  "S2x": null,
+  "S3": null,
+  "S4": null,
+  "S4-K": null,
+  "S5": null
+ },
+ "arithmetic": [],
+ "why": "rules/rules.json names rule07 as the best rule of L.all, and scores.json holds an entry rule07_L.all with the numbers that rule7_L.all has in the base (L.all 0.5). A26, point 22 (a): 'THE NAME OF A BEST RULE is the word rule and digits, as the harness names its rules (rules.py: rule1 to rule7). Any other word under best_rule names no best rule'. The harness names rule 7 rule7: the word rule and the digits of the rule's number (FORMAT 1.3), and it never writes a zero before the number. Read by its first words alone, the point would take rule07 for a name; read with 'as the harness names its rules' it does not. The harder reading is taken (addendum 2, the head; section 4, point 4): the record names no best rule of L.all, and S1 and S2, which read it, cannot be read. By the other reading the rows would hold the d_i of the base against an entry that the harness cannot write, and both would pass. A26 does not decide this place (SILENCES 44). The other rows have the words of the base."
+}

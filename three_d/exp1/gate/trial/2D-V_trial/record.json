@@ -1,0 +1,108 @@
+{
+ "run": "2D-V_trial",
+ "arm": "2D-V",
+ "arm_number": 5,
+ "seed": 0,
+ "generator_seed": [
+  5,
+  0,
+  100
+ ],
+ "steps": 100,
+ "network": "SmallUNet 16/32/64 of the 2D harness",
+ "parameters": 118356,
+ "window": [
+  96,
+  96
+ ],
+ "batch": 4,
+ "rate": 0.002,
+ "weight_decay": 0.0001,
+ "loss_weights": {
+  "lumen": 1.0,
+  "kind": 0.5,
+  "large": 0.5,
+  "capillary": 0.5
+ },
+ "family": "random",
+ "scans_without_tails": [],
+ "fields": [
+  6001
+ ],
+ "volumes": 6,
+ "files": [
+  {
+   "file": "volumes/random/field6001_q0.npz",
+   "sha256": "afbe7fcf2f8c166d5b8c6c9f3ca54553427f5e8f14569297ce057a7ed637dceb"
+  },
+  {
+   "file": "volumes/random/field6001_q1.npz",
+   "sha256": "7562882154fedf8a3e8a7ec171e0810b8ae90fa6331152a721651f6a88af9068"
+  },
+  {
+   "file": "volumes/random/field6001_q2.npz",
+   "sha256": "3047405b637c0d4ba9b2be5c67a42caaf015dcc0f802c1808e657a66f3b48491"
+  },
+  {
+   "file": "volumes/random/field6001_q3.npz",
+   "sha256": "0ffac18b56ecbf97adb0bbca6e2aee58e17fc8968fcdabc66604fcba84a6859c"
+  },
+  {
+   "file": "volumes/random/field6001_q4.npz",
+   "sha256": "882077a4cda04767be0ef0c09ea8082683c5b6bc938ad7a7bb428c948d104413"
+  },
+  {
+   "file": "volumes/random/field6001_q5.npz",
+   "sha256": "a7cf701437de4dea04236e6a6654052846283a9408151fc4a7a4806c0eee5fe4"
+  }
+ ],
+ "curve": [
+  {
+   "step": 50,
+   "lumen": 0.81913,
+   "kind": 0.44395,
+   "large": 1.00801,
+   "capillary": 1.08263,
+   "total": 2.08642,
+   "seconds_a_step": 0.0975
+  },
+  {
+   "step": 100,
+   "lumen": 0.6561,
+   "kind": 0.26798,
+   "large": 0.79476,
+   "capillary": 0.82446,
+   "total": 1.5997,
+   "seconds_a_step": 0.0893
+  }
+ ],
+ "loss_first": 2.08642,
+ "loss_last": 1.5997,
+ "fixed_windows_lumen_loss": 0.6355922557413578,
+ "weights_sha256": "83a947a9aa862f99b636995c7d08e63f0742bd65e628a3b4bb34889bf8d45890",
+ "seconds_a_step_median": 0.0888,
+ "seconds": 11.3,
+ "threads": 2,
+ "torch": "2.15.0+cpu",
+ "load_average": [
+  3.88916015625,
+  3.361328125,
+  2.7744140625
+ ],
+ "started": "2026-12-05T12:26:51Z",
+ "finished": "2026-12-05T12:27:02Z",
+ "protocol_sha256": "6350e1276309ecc5f6e6af3c09d350fd52dddf910607eca6fa13faa300df6ba4",
+ "addenda_in_force": [
+  {
+   "file": "addendum_1.md",
+   "sha256": "be3203b755e4ecc4ba641551928ba8ef0b916cd0947114415d1069a1d71b578e",
+   "digest_file_agrees": "True"
+  },
+  {
+   "file": "addendum_2.md",
+   "sha256": "afba01c66815823c2ad83b110c808fabd3af0ae383c7bc6da8fe045ff21c2007",
+   "digest_file_agrees": "True"
+  }
+ ],
+ "trial_on_a_few_volumes": true
+}

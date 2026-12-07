@@ -1,0 +1,35 @@
+== 1. the candidate test on no fault and on two faults of mine, began Sat Dec  5 16:05:16 UTC 2026
+00_no_fault ['1 passed in 1.19s']
+m2_not_checked_read_from_at_4000 ['1 failed in 1.48s']
+m2x_an_entry_at_4000_read_as_late ['1 failed in 0.84s']
+exit 0
+== my work tree gets the mended files again, without a fault
+None
+work/tree/harness: 50 files with the digests of the digest file, 50 entries
+== 2. the mend as it stands on files that hold the words at 4,000 steps, Sat Dec  5 16:05:22 UTC 2026
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/check_again/second/with_a_word_at_4000.py", line 164, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/check_again/second/with_a_word_at_4000.py", line 112, in main
+    at_2000 = {
+              ^
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/check_again/second/with_a_word_at_4000.py", line 113, in <dictcomp>
+    arm: entry("not trained out" if arm in late else "trained out", 2000)
+         ^^^^^
+NameError: cannot access free variable 'entry' where it is not associated with a value in enclosing scope
+exit 1
+== 3. the new test file in a copy that lies beside nothing, Sat Dec  5 16:05:23 UTC 2026
+exit 1
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tmp/pytest_beside_nothing'
+
+/usr/lib/python3.11/pathlib.py:1116: FileNotFoundError
+23 errors in 1.84s
+== 4. black, Sat Dec  5 16:05:25 UTC 2026
+All done! ✨ 🍰 ✨
+2 files would be left unchanged.
+exit 0
+All done! ✨ 🍰 ✨
+4 files would be left unchanged.
+exit 0
+ended Sat Dec  5 16:05:26 UTC 2026

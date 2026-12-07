@@ -1,0 +1,8 @@
+20:38:07 clean_pass call 1: exit 0: 115 of 115 cases are read
+20:38:18 tests of making a: exit 0: 106 passed in 10.58s
+20:39:14 tests of the records: exit 0: 27 passed in 56.39s
+20:39:15 tests of making b: 230 collected
+20:39:16 tests of making b, part 0 of 3 (76 tests): exit 0: 
+20:39:16 tests of making b, part 1 of 3 (77 tests): exit 0: 
+20:39:17 tests of making b, part 2 of 3 (77 tests): exit 0: 
+20:39:17 chain 1 has ended

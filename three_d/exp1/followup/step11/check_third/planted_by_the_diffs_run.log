@@ -1,0 +1,26 @@
+began Sat Dec  5 16:50:45 UTC 2026
+00_no_fault: failed []; ['21 passed, 3 deselected in 6.57s', '1 passed in 31.13s']
+m2_not_checked_read_from_at_4000: failed ['test_the_words_at_4000_steps_change_no_step_of_a_row']; ['1 failed, 20 passed, 3 deselected in 6.97s']
+m2x_an_entry_at_4000_read_as_late: failed ['test_the_words_at_4000_steps_change_no_step_of_a_row']; ['1 failed, 20 passed, 3 deselected in 8.85s']
+21_not_checked_read_as_late: failed ['test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps', 'test_the_words_at_4000_steps_change_no_step_of_a_row']; ['2 failed, 19 passed, 3 deselected in 8.28s']
+21a_no_entry_read_as_late: failed ['test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps']; ['1 failed, 20 passed, 3 deselected in 8.52s']
+21b_not_checked_keeps_2000_steps: failed ['test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps']; ['1 failed, 20 passed, 3 deselected in 8.47s']
+the copy holds the mended files again: True
+exit 0 Sat Dec  5 16:52:14 UTC 2026
+began Sat Dec  5 16:52:14 UTC 2026
+21c_no_entry_keeps_2000_steps: failed ['test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps']; ['1 failed, 20 passed, 3 deselected in 6.60s']
+21d_the_plan_alone: failed ['test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps', 'test_the_words_at_4000_steps_change_no_step_of_a_row']; ['2 failed, 19 passed, 3 deselected in 7.23s']
+m1_no_entry_read_as_late: failed ['test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps']; ['1 failed, 20 passed, 3 deselected in 6.46s']
+m1x_no_entry_read_as_late_also_without_a_file: failed ['test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps', 'test_every_arm_late_and_no_arm_late_are_planned_as_they_were']; ['2 failed, 19 passed, 3 deselected in 6.42s']
+m3_the_word_by_its_first_letters: failed ['test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps', 'test_the_words_at_4000_steps_change_no_step_of_a_row']; ['2 failed, 19 passed, 3 deselected in 7.34s']
+m3x_the_word_in_any_case: failed []; ['21 passed, 3 deselected in 8.74s', '1 passed in 21.59s']
+the copy holds the mended files again: True
+exit 0 Sat Dec  5 16:53:25 UTC 2026
+began Sat Dec  5 16:53:25 UTC 2026
+t1_a_loss_at_8000_under_at_4000_read_as_late: failed []; ['21 passed, 3 deselected in 6.06s', '1 passed in 21.05s']
+t2_no_entry_at_2000_read_from_at_4000: failed []; ['21 passed, 3 deselected in 5.73s', '1 passed in 22.33s']
+t3_a_row_all_of_whose_arms_were_trained_again: failed ['test_the_words_at_4000_steps_change_no_step_of_a_row']; ['1 failed, 20 passed, 3 deselected in 4.07s']
+t4_not_trained_out_at_4000_read_at_8000: failed ['test_the_words_at_4000_steps_change_no_step_of_a_row']; ['1 failed, 20 passed, 3 deselected in 3.16s']
+t5_the_lower_steps_of_two_rows_dropped_where_at_4000_stands: failed []; ['21 passed, 3 deselected in 3.32s', '1 passed in 14.05s']
+the copy holds the mended files again: True
+exit 0 Sat Dec  5 16:54:49 UTC 2026

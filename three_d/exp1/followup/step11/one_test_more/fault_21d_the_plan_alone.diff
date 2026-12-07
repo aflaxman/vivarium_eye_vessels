@@ -1,0 +1,15 @@
+--- tree/harness/run_queue.py
++++ one_test_more/tree/harness/run_queue.py with fault 21d_the_plan_alone
+@@ -410,8 +410,11 @@
+     """The runs of step 11 as arm, seed and steps, each once: seeds 3 and 4 of every arm
+     at the steps of each row named that reads the arm. Where two rows read an arm at
+     different steps, the arm gets its seeds 3 and 4 at both."""
++    path = places.runs_root() / "trained_out.json"
++    words = (json.loads(path.read_text()) if path.exists() else {}).get("at_2000", {})
++    known = {name for name in words if words[name]['word'] != 'not checked'}
+     return [
+-        (arm, seed, steps)
++        (arm, seed, steps if arm in known or not words else TWIN)
+         for arm in arms
+         for steps in sorted(
+             {steps_of_the_row(name) for name in readings if arm in places.READINGS[name]}

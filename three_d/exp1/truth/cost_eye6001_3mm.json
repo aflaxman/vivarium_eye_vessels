@@ -1,0 +1,32 @@
+{
+ "mode": "cost",
+ "network": "eye6001_3mm_fovea",
+ "preset": "angiovue_3mm",
+ "scene_seconds": 1.4,
+ "peak_mb_after_scene": 407.0,
+ "grid": {
+  "a_scans": 304,
+  "cells": 45,
+  "pieces": 108109
+ },
+ "draw_seconds": 3.7,
+ "model_grid_seconds": 1.5,
+ "new_memory_peak_mb_draw_and_grid": 488.6,
+ "peak_mb_of_the_process": 922.3,
+ "store_mb": 98.8,
+ "grid_arrays_mb": 87.3,
+ "counts": {
+  "tubes": 108109,
+  "tubes_with_a_chord": 107589,
+  "chords": 2229833,
+  "runs": 1197923,
+  "fine_voxels_with_lumen": 5171844,
+  "fine_voxels_with_several_tubes": 3247169,
+  "fine_voxels_on_a_centre_line": 614665
+ },
+ "voxels": 4158720,
+ "voxels_with_lumen": 405336,
+ "en_face_seconds": 0.1,
+ "en_face_mb": 70.3,
+ "peak_mb_with_en_face": 922.3
+}

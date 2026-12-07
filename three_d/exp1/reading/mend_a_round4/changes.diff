@@ -1,0 +1,281 @@
+--- a/read.py as it stood
++++ a/read.py
+@@ -53,8 +53,10 @@
+ NO_CUT = "test_eyes_begun.json does not stand or its cut is no number from 0 to 6"
+ NO_SUCH_FORM = "a record has a form that the harness does not write"
+ # protocol 4.4 ("Seven rules ... The best rule for each number is the one with the highest
+-# score on eye 6006"); FORMAT 1.3 ("A key rule{r}_{number} is rule r"): the word of a rule
+-THE_WORD_OF_A_RULE = re.compile("rule[0-9]+")
++# score on eye 6006"); A26 (22 (a)) ("the word 'rule' and digits, as the harness names its
++# rules"); FORMAT 1.3 ("the digits of the rule's number as the harness writes it, without
++# a zero before it"): the word of a rule is "rule" and its number, as a number is written
++THE_WORD_OF_A_RULE = re.compile("rule(0|[1-9][0-9]*)")
+ # protocol 6, cut first ("the own-family test volumes; 2D-P; arm X ...; seeds 1 and 2 of
+ # Z ...; seeds 1 and 2 of N"): the number of the cut from which each holds
+ CUT_OF_THE_OWN_FAMILY, MOST_CUTS = 1, 6
+@@ -1258,10 +1260,12 @@
+ 
+     def best_rule_of(self, number: str) -> str | None:
+         """The word of the best rule of a number; None where the record of the rules
+-        names none: nothing, no text, an empty text, or a word that is no rule's."""
++        names none: nothing, no text, an empty text, or a word that is no rule's (the
++        prior among them, and a rule's number with a zero before it)."""
+         rule = self.best_rule.get(number)
+-        # FORMAT 1.3 ("a word such as rule7"); addendum 1, A.13 ("Beside the rules stands a
+-        # floor ...: the prior by sample"): what stands beside the rules is no best rule
++        # FORMAT 1.3 ("a word such as rule7"; "rule07 names no rule"); addendum 1, A.13
++        # ("Beside the rules stands a floor ...: the prior by sample"): what stands beside
++        # the rules is no best rule, nor is a word that the harness does not write for one
+         named = isinstance(rule, str) and THE_WORD_OF_A_RULE.fullmatch(rule) is not None
+         return rule if named else None
+ 
+--- a/test_read.py as it stood
++++ a/test_read.py
+@@ -2177,6 +2177,68 @@
+     assert found["S1"]["extra"]["best_rule"]["L.all"] == "rule10"
+ 
+ 
++def test_a_zero_before_the_number_of_a_rule_names_no_best_rule(tmp_path: Path) -> None:
++    # A26 (22 (a)) ("the word 'rule' and digits, as the harness names its rules"); FORMAT
++    # 1.3 ("without a zero before it"). The harness writes a rule as "rule" and its number
++    # (rules.py: f"rule{rule}"), never a zero before it: such a word names no best rule,
++    # though the scores hold an entry and a number under the key that it makes
++    base = given(tmp_path / "base")
++    assert words(base) == ALL_PASS
++    for number, word in enumerate(("rule07", "rule00", "rule007")):
++        other = plant(tmp_path / f"zero_{number}", best=dict(BEST, **{"L.all": word}))
++        held = json.loads((other / "scores.json").read_text())
++        assert held["rules"]["main"][f"{word}_L.all"]["L.all"] == 0.5
++        found = read.reading(other, read.Power(quick))
++        assert found["S1"] == found["S2"] == not_read(NO_SUCH_FORM), word
++        assert all(found[row] == base[row] for row in read.ROWS[2:]), word
++    # A26 (21 (a)): a number that S1 alone reads leaves S2 as it reads
++    other = plant(tmp_path / "capillary", best=dict(BEST, **{"U.capillary": "rule03"}))
++    held = json.loads((other / "scores.json").read_text())
++    assert held["rules"]["main"]["rule03_U.capillary"]["U.capillary"] == 0.2
++    found = read.reading(other, read.Power(quick))
++    assert found["S1"] == not_read(NO_SUCH_FORM)
++    assert all(found[row] == base[row] for row in read.ROWS[1:])
++    # the number of a rule as the harness would write it is read as before: no zero
++    # stands before the number of "rule0", and a zero within a number is a digit of it
++    for number, word in enumerate(("rule0", "rule10", "rule70", "rule100", "rule8")):
++        found = given(tmp_path / f"read_{number}", best=dict(BEST, **{"L.all": word}))
++        assert words(found) == ALL_PASS, word
++        assert found["S1"]["comparisons"]["R-rule.L.all"]["second"] == f"{word}_L.all"
++        assert found["S2"]["comparisons"]["H-rule.L.all"]["second"] == f"{word}_L.all"
++        assert found["S1"]["extra"]["best_rule"]["L.all"] == word
++
++
++def test_a_rules_word_with_anything_before_or_after_it_names_no_best_rule(
++    tmp_path: Path,
++) -> None:
++    # A26 (22 (a)) ("Any other word under best_rule names no best rule"): a line end or a
++    # blank, a sign, a point, a digit of another script, and what is no text at all
++    no_rules = (
++        "rule7\n",
++        " rule7",
++        "rule 7",
++        "rule+7",
++        "rule-7",
++        "rule7.0",
++        "rule７",
++        "rule٧",
++        "RULE7",
++        "rule7_L.all",
++        7,
++        None,
++        True,
++        ["rule7"],
++        {"rule": 7},
++    )
++    for number, word in enumerate(no_rules):
++        other = plant(tmp_path / f"word_{number}", best=dict(BEST, **{"U.all": word}))
++        held = json.loads((other / "scores.json").read_text())
++        assert held["rules"]["main"][f"{word}_U.all"]["U.all"] == 0.3
++        found = read.reading(other, read.Power(quick))
++        assert found["S1"] == found["S2"] == not_read(NO_SUCH_FORM), repr(word)
++        assert found["S3"]["word"] == "pass"
++
++
+ def test_a_row_that_cannot_be_read_holds_no_word_of_the_guard(tmp_path: Path) -> None:
+     # A26 (20 (b)): H has no twin, which alone gives S1 and S2 "trained out: not checked"
+     guarded = given(tmp_path / "guarded", words={"H": "not checked"})
+--- a/SILENCES.md as it stood
++++ a/SILENCES.md
+@@ -14,13 +14,15 @@
+ 18 lets the choices stand that the keeper of the records made where it does not speak.
+ Where this file and A26 differ, A26 holds.
+ Part 4 says, point by point, what changed in this making by the first comparison and by A26,
+-part 5 what changed by the second comparison and by points 17, 19 and 20, and part 6 what
+-changed by the third comparison and by points 21 to 23.
++part 5 what changed by the second comparison and by points 17, 19 and 20, part 6 what
++changed by the third comparison and by points 21 to 23, and part 7 what changed by the
++fourth comparison, which found one place that A26 does not decide.
+ 
+ ## Part 1. `FORMAT.md` held against the code of the harness
+ 
+-`reading/records/FORMAT.md` as A26 left it (SHA-256 4cb3a3b1...5cd0f9, as it stood at 17:19
+-UTC on 5 December 2026, with point 21 and with the places 42 and 43 of the records; with
++`reading/records/FORMAT.md` as A26 left it (SHA-256 55575d35...04f672, as it stood at 18:33
++UTC on 5 December 2026, with points 22 and 23 and with the places 44 and 46 of the records;
++with point 21 and with the places 42 and 43: 4cb3a3b1...5cd0f9; with
+ points 17, 19 and 20: 2769df8f...0aa6e9; with points 1 to 16 alone: a4f32516...532132; before
+ A26: fabc172d...948edf) is followed to the letter. Nothing in it was
+ found wrong against the code of the harness. Held against the code, line by line, when this
+@@ -44,19 +46,23 @@
+ runs of both. Until 16:05 UTC it had "or with `_4000` where the arm's three seeds were scored
+ at 4,000 steps"; this making followed A26 then as it does now: for each row it takes the runs
+ of seeds 3 and 4 at the steps that the row is read at, and no others, whatever else stands.
+-What B7 below asks of the name of a best rule stands in its 1.3 and 2.11 now. One place where
+-the records lag behind A26, in no rule: the head of `FORMAT.md` and the places 42 and 43 of
+-`reading/records/SILENCES.md` say that A26 does not decide what names a best rule and what a
+-helper that cannot be loaded covers. They were written between 17:04 and 17:21 UTC; point 22
+-of A26 (17:08 UTC) decides both, each as the records took it, and point 23 (17:40 UTC) says
+-that both choices stand and nothing is turned.
+-
+-## Part 2. The forty-three places of the records
+-
+-`reading/records/SILENCES.md` lists forty-three places with both readings and with what A26
+-decided; places 34 to 41 are those of its points 17, 19 and 20, and places 42 and 43 were
+-listed by the third comparison of the two makings and are decided by points 22 and 23. This
+-making takes each as that file has it; the numbers are its numbers.
++What B7 below asks of the name of a best rule stands in its 1.3 and 2.11 now, and what B8
++asks of the function of the helper's file in its 2.1. The head of `FORMAT.md` and the places
++42 and 43 of `reading/records/SILENCES.md` say since the fourth comparison (18:19 to 18:39
++UTC) what points 22 and 23 of A26 decided; before, they called both places not decided.
++Two sentences of `FORMAT.md` as it stands are not A26's: in 1.3 "without a zero before it:
++`rule07` names no rule", and in 2.1 "A name that can be called and is no function ... is no
++function of that name". The fourth comparison took both by the tie rule (places 44 and 46
++of the records), and the coordinator confirms or turns them. This making follows both.
++
++## Part 2. The forty-seven places of the records
++
++`reading/records/SILENCES.md` lists forty-seven places with both readings and with what A26
++decided; places 34 to 41 are those of its points 17, 19 and 20, places 42 and 43 were
++listed by the third comparison of the two makings and are decided by points 22 and 23, and
++places 44 to 47 were listed by the fourth comparison and are NOT DECIDED BY A26: each says
++what is taken until the coordinator confirms or turns it. This making takes each as that
++file has it; the numbers are its numbers.
+ 
+ 1. Which scorer: `scores.json` of the harness's scorer. `scores_second.json` and `freeze.json`
+    are not opened. A comparison that lies at an edge is the report's to name (A26 (7)).
+@@ -189,7 +195,9 @@
+ 42. What names a best rule: the word `rule` and digits. Any other word under `best_rule`
+     names none, `prior` among them and an empty text, also where the scores hold an entry
+     under the key that the word makes: the rows that read that number cannot be read. By A26
+-    (21 (b)) and (22 (a)); it is B7 below, and the case `best_rule_is_the_prior` shows it.
++    (21 (b)), (22 (a)) and (23); it is B7 below, and the cases `best_rule_is_the_prior` and
++    `best_rule_with_a_line_end` show it. Which digits make a rule's word is place 44, which
++    numbers place 45.
+ 43. What "a helper that cannot be loaded" covers: a file that is not there, is no Python,
+     ends in an error or ends the process while it is loaded (with whatever exit code), or
+     gives no function `caught_nine_in_ten`: no such name, or a name that is no function. In
+@@ -198,6 +206,28 @@
+     By A26 (22 (c)) and (23). Changed by the third comparison (part 6): before, this making
+     went on where the name was no function, and ended with exit code 0 where the file ended
+     the process with it.
++44. The digits of a rule's word: those of the rule's number as the harness writes it
++    (`rules.py`: `f"rule{rule}"`), without a zero before it. `rule07`, `rule00` and `rule007`
++    name no best rule, also where the scores hold an entry under the key that the word
++    makes: the rows that read that number cannot be read. `rule0` is the number 0 as a
++    number is written and has no zero before it; a zero within a number (`rule10`,
++    `rule70`) is a digit of it. NOT DECIDED BY A26: the records take it by the tie rule,
++    and the coordinator confirms or turns it. Changed by the fourth comparison (part 7):
++    before, this making took any digits for a name. The case
++    `best_rule_with_a_leading_zero` shows it.
++45. Which numbers a rule's word may hold: any number, by the form that A26 (22 (a)) gives.
++    `rule10`, `rule8` and `rule0` with an entry of their own are read. The harder reading,
++    `rule1` to `rule7` alone (the rules are seven: protocol, 4.4), is not taken by the
++    records and not by this making. NOT DECIDED BY A26 in words that name the place; the
++    coordinator confirms or turns it. It is B7 below; no case shows it.
++46. What a function of the helper's file is: only a function that `def` or `lambda` makes.
++    A class, a built-in or another object that can be called under the name
++    `caught_nine_in_ten` is a helper that cannot be loaded. NOT DECIDED BY A26; the records
++    take the reading of this making. It is B8 below.
++47. A helper that ends the process and cannot be stopped from it: where the file ends the
++    process past Python while it is loaded, or the function ends the process in a call,
++    the making ends as it is ended and writes no reading. NOT DECIDED BY A26; the tie rule
++    does not choose where no reading is written. It is B9 and B10 below.
+ 
+ ## Part 3. Places found while this making was written
+ 
+@@ -370,6 +400,19 @@
+     decided; it is place 42 of the records, `FORMAT.md` has it in 1.3 and 2.11, and the case
+     `best_rule_is_the_prior` shows it. On the 106 cases that stood before that one (a) and
+     (b) give the same.
++    Two places of the records hang on that sentence, and A26 decides neither. Place 44:
++    `rules.py` writes a rule as `f"rule{rule}"`, the number as a number is written. A zero
++    before the number is not how `rules.py` writes it: `rule07` is no word of a rule and
++    names no best rule. Until the fourth comparison this making held the word against
++    "`rule` and digits" alone and took `rule07` for a name, against its own sentence above;
++    part 7 says what changed. Place 45: `rule10`, `rule8` and `rule0` are read. (a) The
++    form decides, and which rules there are is the harness's. (b) The rules are seven
++    (protocol, 4.4; `rules.py`: `RULES` is 1 to 7): only `rule1` to `rule7` name a best
++    rule. (b) is the harder one: by (a) a pass of S1 and of S2 can be read against an entry
++    that is none of the seven rules'. Taken here: (a), as the records and the list of the
++    fourth comparison have it ("Not asked of you here"); the coordinator confirms or turns
++    it. If it is turned, one line changes (`THE_WORD_OF_A_RULE` of `read.py`), and place 44
++    falls with it: `rule07` is none of `rule1` to `rule7`.
+ 
+ ## Part 6. What the third comparison of the two makings and points 21 to 23 of A26 changed here
+ 
+@@ -404,6 +447,8 @@
+     reading is made with what is no function of the file, and rows are given their words.
+     How the function takes its numbers is not asked when it is loaded: a function that
+     cannot be called with a spread, a margin and a number of seeds fails in its call (B4).
++    It is place 46 of the records, which take this reading, and `FORMAT.md` has it in 2.1.
++    NOT DECIDED BY A26; the coordinator confirms or turns it.
+ B9. **A helper that was loaded and ends the process in a call.** A26 (22 (c)) speaks of a
+     helper that "ends the process while it is loaded" (an error and no reading) and of one
+     that "fails in a call" (the row that asked cannot be read, "the error printed", and the
+@@ -414,9 +459,48 @@
+     function ends it, so with exit code 0 where the function names 0. Whether it should end
+     with an exit code that is not 0, as where the helper cannot be loaded, the tie rule does
+     not choose: no word hangs on it. It is left as it stood: the third comparison found the
+-    two makings to end alike there (`reading/compare/round3/helper_states.json`). NOT
+-    DECIDED BY A26.
++    two makings to end alike there (`reading/compare/round3/helper_states.json`), and so did
++    the fourth. NOT DECIDED BY A26. It is place 47 (b) of the records.
+ B10. **A file in the helper's place that ends the process past Python** (`os._exit`), while
+     it is loaded or in a call. Nothing in the process can hold that: the making ends as the
+     file ends it and writes no reading, with exit code 0 if the file names 0. Only a first
+     load in a process of its own could tell it, and that is not built. No text speaks of it.
++    NOT DECIDED BY A26. It is place 47 (a) of the records.
++
++## Part 7. What the fourth comparison of the two makings changed here
++
++The list of the fourth comparison is `reading/compare/round4/for_a.md` (two points); what
++changed in the records is in `reading/records/CHANGED_BY_A26.md`, part 8. A26 has no point
++after the twenty-third. One line each.
++
++- Point 1 (a silence; place 44 of the records; NOT DECIDED BY A26): a rule's word with a
++  zero before its number (`rule07`, `rule00`, `rule007`) names no best rule, also where the
++  scores hold an entry under the key that it makes: the rows that read that number cannot
++  be read, with "a record has a form that the harness does not write". The sentence is A26
++  (22 (a)): "THE NAME OF A BEST RULE is the word 'rule' and digits, as the harness names its
++  rules (rules.py: rule1 to rule7)." (a) By "digits" alone `rule07` is a name, and the rows
++  are read against its entry. (b) With "as the harness names its rules" it is none:
++  `rules.py` writes `f"rule{rule}"` and never a zero before the number. Taken: (b), the
++  harder one (addendum 2, the head; section 4, point 4): by (a) a pass of S1 and of S2 is
++  read from an entry that the harness cannot write. Before: this making read (a), and in
++  the case `best_rule_with_a_leading_zero` it gave S1 and S2 "pass". The change is one
++  line of `read.py`, the form of the word of a rule (`THE_WORD_OF_A_RULE`).
++- Point 2: this file follows. Part 1 names the two sentences of `FORMAT.md` that are not
++  A26's; part 2 has the forty-seven places of the records; B7 says that a zero before the
++  number is not how `rules.py` writes it; B8, B9 and B10 name their places of the records.
++
++Not changed, because the list asks for no change and the records take the same reading:
++`rule10`, `rule8` and `rule0` name a best rule (place 45; B7 says which reading is the
++harder one); only a function that `def` or `lambda` makes is the helper (place 46; B8); a
++helper that ends the process ends the making (place 47; B9 and B10).
++
++A place found on the way:
++
++B11. **The number 0 in a rule's word.** `FORMAT.md`, 1.3: "The digits are those of the
++    rule's number as the harness writes it, without a zero before it". `rule0`: (a) its
++    one digit is the number 0 as `f"rule{rule}"` writes it, and no zero stands before
++    it: a name by the form. (b) A zero stands where a number begins: no name. Taken: (a),
++    as the list of the fourth comparison has it ("`rule10` and `rule0` are read as
++    before"); `rule00` has a zero before its number and names none. (b) is the harder
++    one. It falls under place 45: by its harder reading no word but `rule1` to `rule7`
++    names a best rule. The queue cannot write this state: the harness has no rule 0.

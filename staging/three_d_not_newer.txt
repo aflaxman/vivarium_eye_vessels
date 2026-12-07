@@ -1,0 +1,3 @@
+# Of the first step of the second experiment only what was not written after the digest of its fixed text
+# (--not-newer: pattern<TAB>reference file, both relative to three_d/).
+exp2/step0/*	exp2/step0/text_of_step_0.sha256

@@ -1,0 +1,1936 @@
+{
+ "what": "The last check of the report of stage S of experiment 3D-1 before it goes to the owner. The checker wrote none of the report and changed none of it.",
+ "written": "2026-12-06T06:05:18Z",
+ "result_file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/report/check.json",
+ "verdict": "the report may go to the owner once the listed points are mended",
+ "in_three_sentences": "Every word of every row in the report and on the page is that of making 1 to the letter, every number that was traced (135 one by one, and 4,842 table cells by script) stands in its file under its key, all 30 items of the disclosures are told, the eight rulings of A29 are met, and no sentence reads a difference between two arms, or an arm and a rule, as a finding, a trend or a hint. One sentence of the page does not hold to the letter by the files: 'the queue scored every trained network on them once', where 42 of the 50 trained networks were scored (the eight twins that only the guard reads have no scores); the words are those that A29, point 1, gives, so the coordinator mends them or rules what they mean. Nothing else holds the report back: of the 53 findings 51 are changed as said, one in part and one not, each with a reason that A29 bears out, and no finding that changes what a reader takes away was left.",
+ "read": [
+  "report/NOTE_FROM_THE_COORDINATOR_0339.md, _0445.md, _0517.md (first)",
+  "report/report.md (2,499 lines, built 05:45 UTC): every line of prose; its tables by script",
+  "report/summary_for_the_owner.md",
+  "report/fix.md, report/attack_claims/for_the_writer.md, report/attack_missing/for_the_writer.md",
+  "COORDINATOR.md, amendments A28 and A29; the times of the points of A26",
+  "DISCLOSURES.md, whole (30 items)",
+  "reading/records/FORMAT.md, 2.5 and 2.9 to 2.11; reading/SILENCES.md (its places counted)",
+  "protocol/protocol.md, section 5; the places of 35 quoted passages in the three fixed texts",
+  "harness/runs: trained_out.json, makings/making_1.json and making_2.json, freeze.json, scores.json, test_eyes_begun.json, queue_start.json, QUEUE_ENDED, queue.log, scorers_on_the_threshold_fields.json, rules_against_the_scorers.json, rules/rules.json, 40 records of trainings (keys that are no score)",
+  "gate/gate.json (steps 7, 8 and 9), harness/README.md (the paragraphs on print_scores.py), harness/reading.sha256, followup/hold_after_printing/hold.json, report/third.json, report/tables/checks.json, report_printed_0248.started and .txt (its lines counted)"
+ ],
+ "1_the_words": {
+  "held": "The table of the seven rows in C ('How to read this section'), the table of rows and arms in THE GUARD, the two tables of the arms (THE GUARD, B), the seven guard tables of the rows, the 14 lines of the guard's own table and 'The word' of each row: 402 cells and words, none apart (report/check/check_words.py).",
+  "word_of_every_row": {
+   "S1": "not decided: not trained out",
+   "S2": "not decided: not trained out",
+   "S2x": "not decided: not trained out",
+   "S3": "not decided: not trained out",
+   "S4": "not decided: not trained out",
+   "S4-K": "not decided: not trained out",
+   "S5": "not decided: not trained out"
+  },
+  "other_keys": "word_on_three_seeds the same word in all seven; word_on_five_seeds null; read_at_steps 4000; cut 0; seeds_3_and_4 called false, arms none, trained false; two_readings empty; comparisons_on_five_seeds null: as the report prints them.",
+  "on_the_page": "The page gives one word, `not decided: not trained out`, for all seven rows, to the letter, and 'No pass, no fail'. It gives no other word of a row.",
+  "keys_of_extra_that_hold_the_guards_word": "S4 -> extra -> word_with_thresholds_from_eye_6006, S4-K -> extra -> wiring and depth hold 'not decided: not trained out' and the report says so; S3 -> extra -> shortcut is null and the report says 'The word shortcut was not given: the making's key for it is null'.",
+  "no_word_that_the_reading_did_not_give": "The words in backticks in both files are: not decided: not trained out; trained out; not trained out; and, inside quotations of the format, fail, not decided and trained out: not checked. No pass, no fail and no plain 'not decided' is given to a row anywhere. None of the making's keys that hold outcomes of tests is printed; the report names them without their values (A29, point 8).",
+  "sentence_names": "27 names in the seven rows (4, 4, 2, 4, 6, 4, 3), 15 different. Each is a name of FORMAT.md 2.9 of a kind that the guard's word carries (marked 'always', or one of the last six: rows_disagree_in_sign and read_at_4000_steps); every 'always' sentence of each row is named; the order is that of 2.9. The report carries exactly these, in the making's order, under 'The sentences that the word carries' of each row.",
+  "rows_disagree_in_sign": "Making 1 has the key true for S1 R-rule.U.all (both sets of runs), S3 X-Z.L.all and X-Z.U.all (runs of 4,000 steps) and S4 R-N.L.all and R-N.L.all.eye6006 (both sets). The report says it of exactly these, in the sentence of the word, and reads nothing from it.",
+  "each_sentence_quoted_from_its_fixed_text": "Yes for 14 of the 15 names: the passages stand word for word in the text and under the section that the report names (protocol, section 5 and 4.2; addendum 1, A.9, A.10, A.13, B.7; addendum 2, 1.1 and section 3). The fifteenth, read_at_4000_steps, is told in the report's own words in each row; the passage of the fixed text that it stands for (protocol, 4.2: 'the report gives both sets of numbers') is quoted once, in THE GUARD, and pointed to in C, 'How to read', point 1.",
+  "quotations": "All 243 passages in quotation marks of the report stand word for word in a text of the experiment (protocol, the two addenda, FORMAT.md, SILENCES.md, COORDINATOR.md, DISCLOSURES.md); the page has none. The section that the report names was looked up for 35 of them and is right."
+ },
+ "2_numbers": {
+  "traced_one_by_one": 135,
+  "by_place": {
+   "page": 15,
+   "brief": 16,
+   "THE GUARD": 25,
+   "B": 17,
+   "C": 19,
+   "D": 17,
+   "E": 2,
+   "F": 4,
+   "G": 2,
+   "ANNEX": 18
+  },
+  "of_the_page": [
+   {
+    "where": "page",
+    "printed": "All seven rows",
+    "file": "harness/runs/makings/making_1.json",
+    "key": "the rows of the file",
+    "value_in_file": 7,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "page",
+    "printed": "`not decided: not trained out`",
+    "file": "harness/runs/makings/making_1.json",
+    "key": "row -> word (all seven)",
+    "value_in_file": "not decided: not trained out",
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "page",
+    "printed": "loss over 5 % lower",
+    "file": "harness/runs/trained_out.json",
+    "key": "line",
+    "value_in_file": 0.95,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "page",
+    "printed": "twice the steps",
+    "file": "harness/runs/trained_out.json",
+    "key": "at_2000 -> R -> loss_at_2000, loss_at_4000; at_4000 -> R -> loss_at_4000, loss_at_8000 (steps 2000, 4000, 8000 in the records R_s0, R_s0_4000, R_s0_8000 -> steps)",
+    "value_in_file": [
+     2000,
+     4000,
+     8000
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "page",
+    "printed": "ended 5.26 % lower",
+    "file": "harness/runs/trained_out.json",
+    "key": "at_2000 -> R -> ratio (1 less the ratio, in %)",
+    "value_in_file": [
+     0.9473983504001829,
+     5.260164959981706
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "page",
+    "printed": "from 2,000 steps and 4,000",
+    "file": "harness/runs/trained_out.json",
+    "key": "at_4000 -> R -> ratio (1 less the ratio, in %)",
+    "value_in_file": [
+     0.9474119908786526,
+     5.258800912134742
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "page",
+    "printed": "which every question reads",
+    "file": "harness/runs/makings/making_1.json",
+    "key": "row -> trained_out (R is a key in all seven rows)",
+    "value_in_file": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "page",
+    "printed": "nothing cut",
+    "file": "harness/runs/test_eyes_begun.json",
+    "key": "cut (and making_1.json -> row -> cut)",
+    "value_in_file": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "page",
+    "printed": "Two scorers agreed on every score that a test reads",
+    "file": "harness/runs/freeze.json",
+    "key": "two_scorers -> agree, disagreements, numbers_compared, largest_difference",
+    "value_in_file": [
+     true,
+     0,
+     23748,
+     5.551115123125783e-17
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "page",
+    "printed": "fixed before the queue's first job on the test eyes",
+    "file": "harness/reading.sha256 (its line \"Written\"); harness/runs/test_eyes_begun.json",
+    "key": "written; first_job",
+    "value_in_file": [
+     true,
+     "2026-12-06T02:09:14Z",
+     "rules: the test eyes"
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "page",
+    "printed": "Both test eyes",
+    "file": "harness/runs/scores.json",
+    "key": "runs -> R_s0_4000 -> own -> per_eye (its keys)",
+    "value_in_file": [
+     "6007",
+     "6008"
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "page",
+    "printed": "A trial read one scan before any training",
+    "file": "DISCLOSURES.md",
+    "key": "item 1 (the held scan 0 of test eye 6007, 03:58 UTC)",
+    "value_in_file": true,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "page",
+    "printed": "both need a pass of S2",
+    "file": "protocol/protocol.md",
+    "key": "section 5, the table: rows S1 (\"if S2 passes\") and S2 (\"Pass: a volume with random physics may be written.\")",
+    "value_in_file": true,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "page",
+    "printed": "eight prototype eyes",
+    "file": "protocol/protocol.md",
+    "key": "its head: \"The eyes are the eight prototype networks 6001 to 6008\"",
+    "value_in_file": true,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "page",
+    "printed": "the texts read two ways",
+    "file": "COORDINATOR.md",
+    "key": "amendment A29, point 3",
+    "value_in_file": true,
+    "stands_in_the_text": true,
+    "traces": true
+   }
+  ],
+  "of_the_brief": [
+   {
+    "where": "brief",
+    "printed": "All seven rows have the same word",
+    "file": "harness/runs/makings/making_1.json",
+    "key": "row -> word",
+    "value_in_file": 7,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "brief",
+    "printed": "more than 5 % lower",
+    "file": "harness/runs/trained_out.json",
+    "key": "line",
+    "value_in_file": 0.95,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "brief",
+    "printed": "(5.26 %)",
+    "file": "harness/runs/trained_out.json",
+    "key": "at_2000 -> R -> ratio and at_4000 -> R -> ratio",
+    "value_in_file": [
+     0.9473983504001829,
+     0.9474119908786526
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "brief",
+    "printed": "from 2,000 to 4,000 steps and again from 4,000 to 8,000",
+    "file": "harness/runs/trained_out.json",
+    "key": "at_2000 -> R -> loss_at_2000, loss_at_4000; at_4000 -> R -> loss_at_4000, loss_at_8000",
+    "value_in_file": [
+     0.33282647375017405,
+     0.31531925220042467,
+     0.31531925220042467,
+     0.2987372404895723
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "brief",
+    "printed": "twice the steps",
+    "file": "harness/runs/R_s0/record.json, R_s0_4000/record.json, R_s0_8000/record.json",
+    "key": "steps",
+    "value_in_file": [
+     2000,
+     4000,
+     8000
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "brief",
+    "printed": "The five questions",
+    "file": "harness/runs/makings/making_1.json",
+    "key": "the seven rows, five named and two \"with\" (S2x with S2, S4-K with S4)",
+    "value_in_file": [
+     "S1",
+     "S2",
+     "S2x",
+     "S3",
+     "S4",
+     "S4-K",
+     "S5"
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "brief",
+    "printed": "tubes with 10.6 % more class voxels than the eyes",
+    "file": "gate/gate.json",
+    "key": "steps -> 7 tube fields beside the training eyes -> mean_class_voxels_of_the_tube_fields_over_the_eyes_less_1 -> 7001_to_7005",
+    "value_in_file": 0.1064,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "brief",
+    "printed": "The training queue ran once, to its end, and nothing was cut",
+    "file": "harness/runs/QUEUE_ENDED; harness/runs/queue.log (last line); harness/runs/test_eyes_begun.json -> cut",
+    "key": "QUEUE_ENDED, \"queue ended: every job is done\", cut",
+    "value_in_file": [
+     "2026-12-06T02:41:15Z",
+     "2026-12-06T02:41:15Z queue ended: every job is done",
+     0
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "brief",
+    "printed": "Two separate scorers agreed on every score that a test reads",
+    "file": "harness/runs/freeze.json",
+    "key": "two_scorers -> agree, disagreements",
+    "value_in_file": [
+     true,
+     0
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "brief",
+    "printed": "it was written twice, and the two wrote the same file",
+    "file": "harness/runs/makings/making_1.json and making_2.json",
+    "key": "SHA-256 of each",
+    "value_in_file": [
+     "57410f177510029f7eb996b4ca3784a12790a6676b2a342b0a04e7af93fbcbce",
+     "57410f177510029f7eb996b4ca3784a12790a6676b2a342b0a04e7af93fbcbce"
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "brief",
+    "printed": "sections D.6 to D.9",
+    "file": "report/report.md",
+    "key": "its headings D.6, D.7, D.8, D.9",
+    "value_in_file": true,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "brief",
+    "printed": "on the two test eyes once",
+    "file": "protocol/addendum_2.md",
+    "key": "section 7: \"Each run is read on the test eyes once.\"; harness/runs/scores.json -> runs (42 runs)",
+    "value_in_file": 42,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "brief",
+    "printed": "had read one scan of a test eye before any training",
+    "file": "DISCLOSURES.md",
+    "key": "item 1",
+    "value_in_file": true,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "brief",
+    "printed": "the rule's table asks a pass of S2 for both",
+    "file": "protocol/protocol.md",
+    "key": "section 5, the table, rows S1 and S2",
+    "value_in_file": true,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "brief",
+    "printed": "can be read two ways",
+    "file": "COORDINATOR.md",
+    "key": "amendment A29, point 3",
+    "value_in_file": true,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "brief",
+    "printed": "eight prototype eyes",
+    "file": "protocol/protocol.md",
+    "key": "its head",
+    "value_in_file": true,
+    "stands_in_the_text": true,
+    "traces": true
+   }
+  ],
+  "more_spread_over_the_report": [
+   {
+    "where": "THE GUARD",
+    "printed": "0.332826",
+    "file": "harness/runs/trained_out.json",
+    "key": "at_2000 -> R -> loss_at_2000",
+    "value_in_file": 0.33282647375017405,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "THE GUARD",
+    "printed": "0.315319",
+    "file": "harness/runs/trained_out.json",
+    "key": "at_2000 -> R -> loss_at_4000",
+    "value_in_file": 0.31531925220042467,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "THE GUARD",
+    "printed": "0.947398",
+    "file": "harness/runs/trained_out.json",
+    "key": "at_2000 -> R -> ratio",
+    "value_in_file": 0.9473983504001829,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "THE GUARD",
+    "printed": "0.298737",
+    "file": "harness/runs/trained_out.json",
+    "key": "at_4000 -> R -> loss_at_8000",
+    "value_in_file": 0.2987372404895723,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "THE GUARD",
+    "printed": "0.947412",
+    "file": "harness/runs/trained_out.json",
+    "key": "at_4000 -> R -> ratio",
+    "value_in_file": 0.9474119908786526,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "THE GUARD",
+    "printed": "0.961908",
+    "file": "harness/runs/trained_out.json",
+    "key": "at_2000 -> H -> ratio",
+    "value_in_file": 0.9619084625042319,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "THE GUARD",
+    "printed": "0.944184",
+    "file": "harness/runs/trained_out.json",
+    "key": "at_4000 -> H -> ratio",
+    "value_in_file": 0.9441836482321644,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "THE GUARD",
+    "printed": "0.945731",
+    "file": "harness/runs/trained_out.json",
+    "key": "at_2000 -> N -> ratio",
+    "value_in_file": 0.9457310608362562,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "THE GUARD",
+    "printed": "0.955473",
+    "file": "harness/runs/trained_out.json",
+    "key": "at_4000 -> N -> ratio",
+    "value_in_file": 0.9554733982478133,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "THE GUARD",
+    "printed": "0.941980",
+    "file": "harness/runs/trained_out.json",
+    "key": "at_2000 -> Z -> ratio",
+    "value_in_file": 0.941979681285174,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "THE GUARD",
+    "printed": "0.950522",
+    "file": "harness/runs/trained_out.json",
+    "key": "at_4000 -> Z -> ratio",
+    "value_in_file": 0.9505219084311427,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "THE GUARD",
+    "printed": "0.944318",
+    "file": "harness/runs/trained_out.json",
+    "key": "at_2000 -> X -> ratio",
+    "value_in_file": 0.9443178037492279,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "THE GUARD",
+    "printed": "0.969864",
+    "file": "harness/runs/trained_out.json",
+    "key": "at_4000 -> X -> ratio",
+    "value_in_file": 0.969863671991911,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "THE GUARD",
+    "printed": "0.956400",
+    "file": "harness/runs/trained_out.json",
+    "key": "at_2000 -> R0 -> ratio",
+    "value_in_file": 0.9564002540322809,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "THE GUARD",
+    "printed": "0.970168",
+    "file": "harness/runs/trained_out.json",
+    "key": "at_2000 -> 2D-V -> ratio",
+    "value_in_file": 0.9701676577960673,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "THE GUARD",
+    "printed": "0.977163",
+    "file": "harness/runs/trained_out.json",
+    "key": "at_4000 -> 2D-V -> ratio",
+    "value_in_file": 0.9771629008623492,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "THE GUARD",
+    "printed": "0.971057",
+    "file": "harness/runs/trained_out.json",
+    "key": "at_2000 -> 2D-P -> ratio",
+    "value_in_file": 0.9710574670784307,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "THE GUARD",
+    "printed": "0.327083",
+    "file": "harness/runs/trained_out.json",
+    "key": "at_4000 -> H -> loss_at_8000",
+    "value_in_file": 0.32708294689655304,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "THE GUARD",
+    "printed": "| R | 2,000 to 4,000 | 0.332826 | 0.315319 | 0.947398 | 0.95 | -0.002602 | 5.26 % | 0.27 % higher | `not trained out` |",
+    "file": "harness/runs/trained_out.json",
+    "key": "at_2000 -> R (ratio less line; 1 less ratio; 0.95 over the ratio less 1)",
+    "value_in_file": [
+     -0.002601649599817013,
+     5.260164959981706,
+     0.2746098933693597
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "THE GUARD",
+    "printed": "| R | 4,000 to 8,000 | 0.315319 | 0.298737 | 0.947412 | 0.95 | -0.002588 | 5.26 % | 0.27 % higher | `not trained out` |",
+    "file": "harness/runs/trained_out.json",
+    "key": "at_4000 -> R",
+    "value_in_file": [
+     -0.002588009121347379,
+     5.258800912134742,
+     0.2731661775725591
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "THE GUARD",
+    "printed": "The nearest ratio lies 0.000522 from the line",
+    "file": "harness/runs/trained_out.json",
+    "key": "at_4000 -> Z -> ratio less line; the least of the 14 distances",
+    "value_in_file": 0.000521908431142748,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "THE GUARD",
+    "printed": "R's two lie 0.0026 from it",
+    "file": "harness/runs/trained_out.json",
+    "key": "at_2000 -> R -> ratio; at_4000 -> R -> ratio",
+    "value_in_file": [
+     0.002601649599817013,
+     0.002588009121347379
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "THE GUARD",
+    "printed": "written 2026-12-06T01:48:27Z",
+    "file": "harness/runs/trained_out.json",
+    "key": "written",
+    "value_in_file": "2026-12-06T01:48:27Z",
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "THE GUARD",
+    "printed": "the same 14 ratios",
+    "file": "harness/runs/trained_out.json",
+    "key": "at_2000 (8 arms) and at_4000 (6 arms); each word on the side of the line that its ratio has",
+    "value_in_file": [
+     8,
+     6
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "THE GUARD",
+    "printed": "`[0, 0, 8000]`",
+    "file": "harness/runs/R_s0_8000/record.json",
+    "key": "generator_seed",
+    "value_in_file": [
+     0,
+     0,
+     8000
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "B",
+    "printed": "88,869 weights",
+    "file": "harness/runs/R_s0/record.json",
+    "key": "parameters",
+    "value_in_file": 88869,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "B",
+    "printed": "118,356 weights",
+    "file": "harness/runs/2D-V_s0/record.json",
+    "key": "parameters",
+    "value_in_file": 118356,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "B",
+    "printed": "1,478,656 voxels",
+    "file": "protocol/protocol.md (2.2: 304 x 304 A-scans, 16 samples)",
+    "key": "computed: 304 * 304 * 16",
+    "value_in_file": 1478656,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "B",
+    "printed": "36,864 A-scans and a step of a 3D arm 8,192",
+    "file": "protocol/addendum_1.md",
+    "key": "A.10 (36,864 and 8,192 stand in the text; 4 * 96 * 96 and 2 * 64 * 64)",
+    "value_in_file": [
+     36864,
+     8192,
+     true,
+     true
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "B",
+    "printed": "143 jobs, none with another exit code than 0",
+    "file": "harness/runs/queue.log",
+    "key": "its lines \"start\" and \"end ... (exit N\"",
+    "value_in_file": [
+     143,
+     143,
+     0
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "B",
+    "printed": "Of them 50 were trainings",
+    "file": "harness/runs/queue.log",
+    "key": "its lines \"end train ...\"",
+    "value_in_file": 50,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "B",
+    "printed": "534 to 695 s (18 runs)",
+    "file": "harness/runs/queue.log",
+    "key": "the seconds of \"end train\" of the 3D runs of 2,000 steps",
+    "value_in_file": [
+     534,
+     695,
+     18
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "B",
+    "printed": "1,113 to 1,369 s (16 runs)",
+    "file": "harness/runs/queue.log",
+    "key": "the 3D runs of 4,000 steps",
+    "value_in_file": [
+     1113,
+     1369,
+     16
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "B",
+    "printed": "2,161 to 2,482 s (5 runs)",
+    "file": "harness/runs/queue.log",
+    "key": "the 3D runs of 8,000 steps",
+    "value_in_file": [
+     2161,
+     2482,
+     5
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "B",
+    "printed": "190 to 342 s (6 runs), 320 to 328 s (4 runs) and 653 s (1 run)",
+    "file": "harness/runs/queue.log",
+    "key": "the 2D runs",
+    "value_in_file": [
+     [
+      190,
+      193,
+      195,
+      199,
+      200,
+      342
+     ],
+     [
+      320,
+      320,
+      325,
+      328
+     ],
+     [
+      653
+     ]
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "B",
+    "printed": "The 50 trainings took 12.7 hours together",
+    "file": "harness/runs/queue.log",
+    "key": "the sum of the seconds of the 50 lines \"end train\"",
+    "value_in_file": 12.703333333333333,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "B",
+    "printed": "the queue ran for 13.6 hours, from 13:05:20 to 02:41:15 UTC",
+    "file": "harness/runs/queue_start.json -> written; harness/runs/QUEUE_ENDED",
+    "key": "written; the file",
+    "value_in_file": [
+     "2026-12-05T13:05:20Z",
+     "2026-12-06T02:41:15Z"
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "B",
+    "printed": "5 December, 12:44 | the gate passes: all 16 steps",
+    "file": "gate/gate.json",
+    "key": "written; passes; steps",
+    "value_in_file": [
+     "2026-12-05T12:44:27Z",
+     true,
+     16
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "B",
+    "printed": "5 December, 21:05 | the two makings of the reading are fixed by digests",
+    "file": "harness/reading.sha256",
+    "key": "its line \"Written 2026-12-05T21:05:08Z\"",
+    "value_in_file": true,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "B",
+    "printed": "5 December, 16:54 | the guard's words for 2,000 steps are written",
+    "file": "harness/runs/queue.log",
+    "key": "the line \"start  the word 'trained out' at 2,000 steps\"",
+    "value_in_file": [
+     "2026-12-05T16:54:34Z"
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "B",
+    "printed": "6 December, 02:48 to 02:51 | the scores and the words are printed, once",
+    "file": "report_printed_0248.started",
+    "key": "the file",
+    "value_in_file": "started 2026-12-06T02:48:06Z as report_printed_0248\nended 2026-12-06T02:51:05Z exit 0",
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "B",
+    "printed": "222 volumes were made",
+    "file": "COORDINATOR.md",
+    "key": "the record of 13:06 UTC",
+    "value_in_file": true,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "C",
+    "printed": "| `R-rule.L.all` | `R` | `rule4_L.all` | `L.all` | 3 | 0.0791 | 0.0656 | 0.0765 | 0.0737 | 0.0071 | 0.05 | 0.02 | null |",
+    "file": "harness/runs/makings/making_1.json",
+    "key": "S1 -> comparisons -> R-rule.L.all -> d, mean, sd, margin, bound, caught_nine_in_ten",
+    "value_in_file": [
+     [
+      0.0790799157820518,
+      0.0656456026980764,
+      0.076455926180703
+     ],
+     0.07372714822027707,
+     0.0071207347849465575,
+     0.05,
+     0.02,
+     null
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "C",
+    "printed": "0.0791 | 0.0656 | 0.0765",
+    "file": "harness/runs/scores.json",
+    "key": "runs -> R_s{0,1,2}_4000 -> own -> main -> L.all less rules -> main -> rule4_L.all -> L.all",
+    "value_in_file": [
+     0.07907991578205187,
+     0.0656456026980764,
+     0.07645592618070307
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "C",
+    "printed": "| `R-rule.U.capillary` | `R` | `rule4_U.capillary` | `U.capillary` | 3 | -0.0272 | -0.0274 | -0.0215 | -0.0254 | 0.0034 | 0.05 | 0.02 | 0.053 |",
+    "file": "harness/runs/makings/making_1.json",
+    "key": "S1 -> comparisons -> R-rule.U.capillary",
+    "value_in_file": [
+     [
+      -0.02719510994376573,
+      -0.027446078148466,
+      -0.0214752959699206
+     ],
+     -0.025372161354050776,
+     0.003377116540255406,
+     0.053
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "C",
+    "printed": "| `R-rule.U.all` | `R` | `rule4_U.all` | `U.all` | 3 | -0.0077 | 0.0271 | 0.0214 | 0.0136 | 0.0187 | 0.05 | 0.02 | 0.068 |",
+    "file": "harness/runs/makings/making_1.json",
+    "key": "S1 -> comparisons_at_2000_steps -> R-rule.U.all",
+    "value_in_file": [
+     [
+      -0.00769039341102395,
+      0.02714342341743742,
+      0.02140635721118772
+     ],
+     0.013619795739200396,
+     0.01867676640581762,
+     0.068
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "C",
+    "printed": "0.0978 | 0.1125 | 0.1017 | 0.1040 | 0.0076",
+    "file": "harness/runs/makings/making_1.json",
+    "key": "S2 -> comparisons -> H-R.L.all -> d, mean, sd",
+    "value_in_file": [
+     [
+      0.0978458588092068,
+      0.112507653620305,
+      0.1017203559770645
+     ],
+     0.1040246228021921,
+     0.007597650358612473
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "C",
+    "printed": "0.0898 | 0.0695 | 0.0611 | 0.0735 | 0.0148",
+    "file": "harness/runs/makings/making_1.json",
+    "key": "S2x -> comparisons -> R-X.U.all -> d, mean, sd",
+    "value_in_file": [
+     [
+      0.08977568752568015,
+      0.0695289282357872,
+      0.06105086668802151
+     ],
+     0.07345182748316295,
+     0.014758749503860169
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "C",
+    "printed": "0.0731 | 0.0714 | 0.0789 | 0.0744 | 0.0039",
+    "file": "harness/runs/makings/making_1.json",
+    "key": "S3 -> comparisons -> R-Z.U.all -> d, mean, sd",
+    "value_in_file": [
+     [
+      0.07306798095327353,
+      0.07136876000398946,
+      0.07889128497028267
+     ],
+     0.07444267530918189,
+     0.003945178563290999
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "C",
+    "printed": "0.0211 | 0.0253 | 0.0190 | 0.0218 | 0.0032",
+    "file": "harness/runs/makings/making_1.json",
+    "key": "S4 -> comparisons -> R-N.U.all -> d, mean, sd",
+    "value_in_file": [
+     [
+      0.02111038333860524,
+      0.02532757439852225,
+      0.0190211598820717
+     ],
+     0.021819705873066395,
+     0.0032124865535509027
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "C",
+    "printed": "0.3722 | 0.1408 | 0.1056 | 0.2062 | 0.1448",
+    "file": "harness/runs/makings/making_1.json",
+    "key": "S4-K -> comparisons -> R-N.K2 -> d, mean, sd",
+    "value_in_file": [
+     [
+      0.37215120227437265,
+      0.1408068167900294,
+      0.1055930555623571
+     ],
+     0.20618369154225305,
+     0.14480646811835463
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "C",
+    "printed": "-0.0766 | -0.0618 | -0.0919 | -0.0767 | 0.0151",
+    "file": "harness/runs/makings/making_1.json",
+    "key": "S5 -> comparisons_at_2000_steps -> R-2D-V.P.large -> d, mean, sd",
+    "value_in_file": [
+     [
+      -0.0765811034312578,
+      -0.0617507578303914,
+      -0.0918880280640435
+     ],
+     -0.07673996310856424,
+     0.01506926313997631
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "C",
+    "printed": "0.3029 | 0.2422 | 0.1992 | 0.2481 | 0.0521",
+    "file": "harness/runs/makings/making_1.json",
+    "key": "S5 -> comparisons -> R-2D-V.K2.without_largest -> d, mean, sd",
+    "value_in_file": [
+     [
+      0.3029275449196368,
+      0.2421968447260027,
+      0.1992170555109309
+     ],
+     0.24811381505219013,
+     0.052107814257835276
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "C",
+    "printed": "The largest artery run holds 0.2070 of the artery voxels of K and the largest vein run 0.3594",
+    "file": "harness/runs/makings/making_1.json",
+    "key": "S4-K -> extra -> largest_run_share",
+    "value_in_file": {
+     "artery": 0.20703867460676487,
+     "vein": 0.35937969886556526
+    },
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "C",
+    "printed": "eye 6007 has 8 artery runs and 6 vein runs, eye 6008 has 10 and 8: together 32",
+    "file": "harness/runs/scores.json",
+    "key": "runs -> R_s0_4000 -> own -> per_eye -> 6007, 6008 -> runs.artery, runs.vein",
+    "value_in_file": [
+     8.0,
+     6.0,
+     10.0,
+     8.0
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "C",
+    "printed": "the floors are 0.8103 (lumen), 0.1647 (large) and 0.7061 (capillary)",
+    "file": "harness/runs/makings/making_1.json",
+    "key": "S5 -> extra -> every_pixel_marked",
+    "value_in_file": {
+     "P.lumen": 0.8103254625319697,
+     "P.large": 0.16467592848384194,
+     "P.capillary": 0.7060888257390351
+    },
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "C",
+    "printed": "46.1 % of the class voxels of U lie under a vessel of 10 to under 15 um, 26.0 % under one of 15 to under 25 um and 27.9 % under one of 25 um and more",
+    "file": "harness/runs/scores.json",
+    "key": "runs -> R_s0_4000 -> own -> main -> U.10_15.positives, U.15_25.positives, U.25_up.positives (shares computed)",
+    "value_in_file": [
+     5238.5,
+     2952.0,
+     3174.0
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "C",
+    "printed": "13,732 to 14,093 tubes a field, and 23.3 % to 23.6 % of them exactly 30 um long",
+    "file": "gate/gate.json",
+    "key": "steps -> 7 ... -> tubes_of_every_tube_field_printed_for_S4 -> fields -> tubes, share_of_tubes_at_30_um",
+    "value_in_file": [
+     13732,
+     14093,
+     0.2329,
+     0.2361
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "C",
+    "printed": "tube field 7001, random family, scan 1, with 0.8975",
+    "file": "gate/gate.json",
+    "key": "steps -> 9 printed for the report -> by_the_maker -> C1_to_C4_of_the_training_scans_printed_and_not_asked -> rows -> (7001, random, q 1) -> C2c -> zone1",
+    "value_in_file": [
+     [
+      "zone0",
+      0.9865,
+      0.9964
+     ],
+     [
+      "zone1",
+      0.8975,
+      0.993
+     ]
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "C",
+    "printed": "126 training scans were printed. One lies outside a bound",
+    "file": "gate/gate.json",
+    "key": "... -> rows (their number); scans_outside_a_bound",
+    "value_in_file": [
+     126,
+     [
+      {
+       "scan": [
+        7001,
+        "random",
+        1
+       ],
+       "instrument_seed": 700101,
+       "checks": [
+        "C2"
+       ],
+       "parts": [
+        "C2c"
+       ]
+      }
+     ]
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "C",
+    "printed": "The sentence names are 27 in the seven rows, 15 of them different",
+    "file": "harness/runs/makings/making_1.json",
+    "key": "row -> sentences",
+    "value_in_file": [
+     4,
+     4,
+     2,
+     4,
+     6,
+     4,
+     3
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "D",
+    "printed": "| R | 1 | 0.340623 | 0.316892 | 0.930330 | no |",
+    "file": "harness/runs/R_s1/record.json and R_s1_4000/record.json",
+    "key": "fixed_windows_lumen_loss (ratio computed)",
+    "value_in_file": [
+     0.34062296710908413,
+     0.3168916227295995,
+     0.9303295823505503
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "D",
+    "printed": "| X | 1 | 0.350232 | 0.334278 | 0.954447 | no |",
+    "file": "harness/runs/X_s1/record.json and X_s1_4000/record.json",
+    "key": "fixed_windows_lumen_loss (ratio computed)",
+    "value_in_file": 0.9544466821703564,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "D",
+    "printed": "the ratio differs by 0.005 to 0.033",
+    "file": "harness/runs/{arm}_s{seed}/record.json and {arm}_s{seed}_4000/record.json",
+    "key": "fixed_windows_lumen_loss (the largest ratio of an arm less its smallest; six arms)",
+    "value_in_file": [
+     0.017068768049632643,
+     0.031194913579979278,
+     0.005487351237049909,
+     0.03305895786159241,
+     0.010128878421128529,
+     0.0052001205781245785
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "D",
+    "printed": "| on all answers, at the freeze (written 2026-12-06T02:41:14Z) | 23,748 | 5.551115123125783e-17 | 0 | true |",
+    "file": "harness/runs/freeze.json",
+    "key": "written; two_scorers -> numbers_compared, largest_difference, disagreements, agree",
+    "value_in_file": [
+     "2026-12-06T02:41:14Z",
+     23748,
+     5.551115123125783e-17,
+     0,
+     true
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "D",
+    "printed": "| 7,974 | 5.204170427930421e-18 | 0 | true |",
+    "file": "harness/runs/scorers_on_the_threshold_fields.json",
+    "key": "numbers_compared, largest_difference, agree; written",
+    "value_in_file": [
+     7974,
+     5.204170427930421e-18,
+     true,
+     "2026-12-06T02:06:52Z"
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "D",
+    "printed": "364 numbers compared, largest difference 1.1102230246251565e-16, agree",
+    "file": "harness/runs/rules_against_the_scorers.json",
+    "key": "numbers_compared, largest_difference, agree, written",
+    "value_in_file": [
+     364,
+     1.1102230246251565e-16,
+     true,
+     "2026-12-06T02:09:14Z"
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "D",
+    "printed": "Its SHA-256 is `b53cbca3f4061dc7b3e60b61f786c2af41a2afa3cb08c2c3d2f0f25e249fbd97`",
+    "file": "harness/runs/freeze.json",
+    "key": "the SHA-256 of its bytes",
+    "value_in_file": "b53cbca3f4061dc7b3e60b61f786c2af41a2afa3cb08c2c3d2f0f25e249fbd97",
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "D",
+    "printed": "It names 1,798 files with their digests",
+    "file": "harness/runs/freeze.json",
+    "key": "files (their number)",
+    "value_in_file": 1798,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "D",
+    "printed": "of the 1,798 files 1,796 have the digest of the freeze and none is missing",
+    "file": "followup/hold_after_printing/hold.json",
+    "key": "files_named_by_the_freeze, with_the_digest_of_the_freeze, missing; held_utc",
+    "value_in_file": [
+     1798,
+     1796,
+     0,
+     "2026-12-06T03:37:43Z"
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "D",
+    "printed": "its own SHA-256: `dd39401ab4b2b8a5ba2b507768cbcb415ba449f2ae4da531256b8c107fdddbb2`",
+    "file": "harness/reading.sha256; harness/runs/test_eyes_begun.json -> reading_sha256; harness/runs/freeze.json -> reading -> sha256",
+    "key": "the SHA-256 of its bytes",
+    "value_in_file": [
+     "dd39401ab4b2b8a5ba2b507768cbcb415ba449f2ae4da531256b8c107fdddbb2",
+     "dd39401ab4b2b8a5ba2b507768cbcb415ba449f2ae4da531256b8c107fdddbb2",
+     "dd39401ab4b2b8a5ba2b507768cbcb415ba449f2ae4da531256b8c107fdddbb2"
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "D",
+    "printed": "one SHA-256, 69,644 bytes each",
+    "file": "harness/runs/makings/making_1.json, making_2.json",
+    "key": "size in bytes",
+    "value_in_file": [
+     69644,
+     69644
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "D",
+    "printed": "`report_printed_0248.txt`, 95 lines",
+    "file": "report_printed_0248.txt",
+    "key": "its lines",
+    "value_in_file": 95,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "D",
+    "printed": "`budget_stood`: false",
+    "file": "harness/runs/queue_start.json",
+    "key": "budget_stood",
+    "value_in_file": false,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "D",
+    "printed": "0 of 39,984 numbers of a volume of the runs",
+    "file": "harness/runs/scores.json",
+    "key": "runs -> run -> set -> per_volume (counted)",
+    "value_in_file": [
+     39984,
+     0
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "D",
+    "printed": "Of the 92 differences of the seven rows in both sets of runs, none lies at an edge. The least distance of all is 0.000152",
+    "file": "harness/runs/makings/making_1.json",
+    "key": "row -> comparisons, comparisons_at_2000_steps -> d, mean, sd, margin, bound (distances computed here in decimal arithmetic)",
+    "value_in_file": [
+     92,
+     "('S3', 'comparisons_at_2000_steps', 'R-Z.L.all')",
+     "0.0001516084808846"
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "D",
+    "printed": "7,932 numbers, largest difference 5.6e-17",
+    "file": "report/third.json (a third hand's file, not a frozen one)",
+    "key": "against_the_second_scorer -> numbers_held, largest_difference",
+    "value_in_file": [
+     7932,
+     5.551115123125783e-17
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "D",
+    "printed": "the 310 numbers that the rows' tests read",
+    "file": "report/third.json (a third hand's file, not a frozen one)",
+    "key": "count; against_the_makings -> deciding -> making_1 -> numbers_held",
+    "value_in_file": [
+     310,
+     310
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "E",
+    "printed": "0.2337 in the fixed family, 0.0229 to 0.2435 in the random family and 0.0311 to 0.1149 in the held family",
+    "file": "gate/gate.json",
+    "key": "steps -> 8 C1 to C5 on eye 6006 -> share_of_gathered_signal_in_sources_without_a_piece",
+    "value_in_file": {
+     "fixed": [
+      0.2337,
+      0.2337,
+      0.2337,
+      0.2337,
+      0.2337,
+      0.2337
+     ],
+     "random": [
+      0.1787,
+      0.0354,
+      0.1021,
+      0.0229,
+      0.2435,
+      0.125
+     ],
+     "held": [
+      0.033,
+      0.0311,
+      0.1149,
+      0.0877,
+      0.0718,
+      0.0544
+     ],
+     "random_notail": [
+      0.1787,
+      0.0354,
+      0.1021,
+      0.0229,
+      0.2435,
+      0.125
+     ]
+    },
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "E",
+    "printed": "564 to 2,067 class voxels a field, 0.5 to 1.7 % of the class",
+    "file": "protocol/protocol.md",
+    "key": "3.3 (a number of the fixed text)",
+    "value_in_file": true,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "F",
+    "printed": "It has 30 items",
+    "file": "DISCLOSURES.md",
+    "key": "its numbered headings",
+    "value_in_file": 30,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "F",
+    "printed": "it stood at 33,144 KB at 20:38",
+    "file": "DISCLOSURES.md",
+    "key": "item 26",
+    "value_in_file": true,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "F",
+    "printed": "printed 3,668 numbers compared and none apart",
+    "file": "DISCLOSURES.md",
+    "key": "item 18",
+    "value_in_file": true,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "F",
+    "printed": "the answers of 115 made-up cases",
+    "file": "DISCLOSURES.md",
+    "key": "item 24",
+    "value_in_file": true,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "G",
+    "printed": "64 places (`reading/SILENCES.md`)",
+    "file": "reading/SILENCES.md",
+    "key": "its numbered places",
+    "value_in_file": [
+     64,
+     "64"
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "G",
+    "printed": "355 in all",
+    "file": "harness/reading.sha256",
+    "key": "its head: \"355 files are named, each once\"; the lines that are no comment",
+    "value_in_file": 355,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "ANNEX",
+    "printed": "0.6451",
+    "file": "harness/runs/scores.json",
+    "key": "runs -> R_s0 -> own -> main -> L.all",
+    "value_in_file": 0.6451383578785751,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "ANNEX",
+    "printed": "0.6701",
+    "file": "harness/runs/scores.json",
+    "key": "runs -> R_s0_4000 -> own -> main -> L.all",
+    "value_in_file": 0.6701419150737294,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "ANNEX",
+    "printed": "0.6456",
+    "file": "harness/runs/scores.json",
+    "key": "runs -> H_s1_4000 -> own -> main -> U.all",
+    "value_in_file": 0.6456317625368878,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "ANNEX",
+    "printed": "0.4894",
+    "file": "harness/runs/scores.json",
+    "key": "runs -> N_s2 -> own -> main -> K2",
+    "value_in_file": 0.48942392521860745,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "ANNEX",
+    "printed": "0.5757",
+    "file": "harness/runs/scores.json",
+    "key": "runs -> Z_s0_4000 -> own -> main -> L.capillary",
+    "value_in_file": 0.5756871552660184,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "ANNEX",
+    "printed": "0.3676",
+    "file": "harness/runs/scores.json",
+    "key": "runs -> X_s1 -> own -> main -> U.capillary",
+    "value_in_file": 0.367587658691479,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "ANNEX",
+    "printed": "0.9143",
+    "file": "harness/runs/scores.json",
+    "key": "runs -> 2D-V_s2_4000 -> own -> main -> P.lumen",
+    "value_in_file": 0.9142665016783712,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "ANNEX",
+    "printed": "0.8536",
+    "file": "harness/runs/scores.json",
+    "key": "runs -> 2D-P_s0 -> own -> main -> P.large",
+    "value_in_file": 0.8535700376742611,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "ANNEX",
+    "printed": "0.7095",
+    "file": "harness/runs/scores.json",
+    "key": "runs -> R0_s1 -> own -> main -> L.wide",
+    "value_in_file": 0.7095336627539938,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "ANNEX",
+    "printed": "0.8823",
+    "file": "harness/runs/scores.json",
+    "key": "runs -> R_s2_4000 -> own -> main -> tail.dice",
+    "value_in_file": 0.88233434778906,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "ANNEX",
+    "printed": "0.3096",
+    "file": "harness/runs/scores.json",
+    "key": "rules -> main -> rule1_L.all -> R2.i.share_below_the_inner_plexiform_surface",
+    "value_in_file": 0.3095945707466233,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "ANNEX",
+    "printed": "1.0333",
+    "file": "harness/runs/scores.json",
+    "key": "rules -> main -> rule4_L.all -> R2.iii.depth_over_width",
+    "value_in_file": 1.033280013867075,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "ANNEX",
+    "printed": "117773.8",
+    "file": "gate/gate.json",
+    "key": "steps -> 7 ... -> mean_class_voxels -> training_eyes_6001_to_6005",
+    "value_in_file": 117773.8,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "ANNEX",
+    "printed": "130300.0",
+    "file": "gate/gate.json",
+    "key": "steps -> 7 ... -> mean_class_voxels -> tube_fields_7001_to_7005",
+    "value_in_file": 130300.0,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "ANNEX",
+    "printed": "10.8 % more class voxels in the tube fields 7001 to 7006",
+    "file": "gate/gate.json",
+    "key": "steps -> 7 ... -> mean_class_voxels_of_the_tube_fields_over_the_eyes_less_1 -> 7001_to_7006",
+    "value_in_file": 0.1076,
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "ANNEX",
+    "printed": "the best rule of all four numbers is rule 4",
+    "file": "harness/runs/makings/making_1.json (and harness/runs/rules/rules.json)",
+    "key": "S1 -> extra -> best_rule",
+    "value_in_file": [
+     {
+      "L.all": "rule4",
+      "L.capillary": "rule4",
+      "U.all": "rule4",
+      "U.capillary": "rule4"
+     },
+     {
+      "L.all": "rule4",
+      "L.capillary": "rule4",
+      "U.all": "rule4",
+      "U.capillary": "rule4"
+     }
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "ANNEX",
+    "printed": "Jobs started: 143. Jobs ended: 143, of which with another exit code than 0: 0.",
+    "file": "harness/runs/queue.log",
+    "key": "its lines",
+    "value_in_file": [
+     143,
+     143
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   },
+   {
+    "where": "ANNEX",
+    "printed": "6,920 numbers of a volume, of which 0 are no number",
+    "file": "harness/runs/scores.json",
+    "key": "rules -> per_volume (counted)",
+    "value_in_file": [
+     6920,
+     0
+    ],
+    "stands_in_the_text": true,
+    "traces": true
+   }
+  ],
+  "cells_held_by_script_besides": {
+   "section C, the 14 tables of differences and the 10 tables of rows, against making_1.json": 1464,
+   "the words and the guard tables, against making_1.json and trained_out.json": 402,
+   "Annex 3, 32 tables of runs (3.1 to 3.5, 3.8 to 3.12, 3.15), against scores.json -> runs -> run -> set -> main or own_family": 2940,
+   "the 36 numbers of the check C2 (c), against gate.json": 36,
+   "apart": 0
+  },
+  "rounding": "For all 92 lines of differences the numbers as printed give the same outcome of 'counts at +m', 'counts at -m' and 'stays at or below b' as the numbers of the file, and no printed d_i, mean or mean plus twice the standard deviation lies on another side of an edge than in the file (report/check/check_rounding.py). No ratio of the guard is rounded across the line: six decimals, the nearest is 0.950522.",
+  "that_did_not_trace": [
+   "'the queue scored every trained network on them once' (the page; the brief: 'The queue scored every trained network on the two test eyes once'; D.6, its head, and 'Every run was scored on eyes 6007 and 6008 once'; F, item 28; H.5). By the files: harness/runs/scores.json -> runs holds 42 runs; harness/runs/freeze.json -> files names 50 files weights.pt; harness/runs/queue.log has 50 lines 'end train' and 42 lines 'end test eyes <run>'. The eight trained networks without scores are the twins that only the guard reads: R0_s0_4000, 2D-P_s0_4000 and the six twins of 8,000 steps (R, H, N, Z, X, 2D-V). 'Once' traces; 'every trained network' is 42 of 50. The report says so itself in B ('A twin of 8,000 steps has no scores') and in THE GUARD ('Their twins of 4,000 steps have no scores'). The words are those of amendment A29, point 1, and of item 28 of DISCLOSURES.md."
+  ],
+  "not_numbers_of_a_frozen_file_and_said_so": "The ratios of seeds 1 and 2 (D.1) are computed from records that the freeze names; the times of the trainings (B) are counted from queue.log; the numbers of the third hand are those of report/third.json; who saw what and when is told as the coordinator's account."
+ },
+ "3_the_fix": {
+  "entries_in_fix_md": 54,
+  "findings": 53,
+  "changed": 51,
+  "changed_in_part": {
+   "finding": "missing 6.3",
+   "what_is_not_changed": "the brief does not say in words how sharp each test was",
+   "reason": "A29, point 4, turns the paragraphs that told it into pointers to the column, and the reader had left the question to the coordinator; no ruling gives the leave.",
+   "borne_out": true
+  },
+  "not_changed": {
+   "finding": "missing 7.3 (with 4.10)",
+   "reason": "A29, point 8: 'of a rule's number outside a gate of R2 it gives the number in its table and no sentence'; the purpose of Annex 3.13 stands in limit 14, which quotes the protocol's sentence whole.",
+   "borne_out": true,
+   "held": "Annex 3.13 gives rule1_L.all 0.3096 and 2.9655 and rule4_L.all 0.0675, 0.002215 and 1.0333 in its table (scores.json -> rules -> main); no sentence of the report says which lies outside a gate."
+  },
+  "the_third_hand_changed_and_counted_apart": 1,
+  "every_finding_of_the_two_lists_has_an_entry": "claims 1 to 14; missing 1.1 to 1.7, 2.1, 2.2, 3.1 to 3.7, 4.4, 4.5, 4.6, 4.7, 4.11, 4.12, 5.1, 5.3, 5.4, 5.5, 6.1 (six), 6.2 (two), 6.3, 7.1 to 7.4: 14 and 39.",
+  "new_sentences_found_in_the_built_files": "101 quoted pieces of the entries 'New' of fix.md, all found in report.md or on the page (report/check/check_fix.py, a script of my own).",
+  "old_wordings_searched": "'before any test eye was read', 'read for the first time', 'the test eyes were first read', 'before any network was trained', 'no word at all', 'has no word' (of a row), 'prints no outcome of a test', 'within 0.0005 of the line', 'could not answer', '5.3 %', 'measured how long', 'the texts are silent' (on the page), 'does not hold in this run', 'Nobody opened a score' (as a fact of the files), 'agreed on every score' (without 'that a test reads'), 'ratio less line' (for seeds 1 and 2): none is left but inside a quoted older sentence with what it means beside it (F, item 28; G, the head of the list).",
+  "changed_as_said": true,
+  "a_finding_that_changes_what_a_reader_takes_away_and_was_not_changed": "none: claims 1 to 5 and missing 1.1 to 1.7 are all changed"
+ },
+ "4_disclosures": {
+  "items_in_DISCLOSURES_md": 30,
+  "items_in_section_F_of_the_report": 30,
+  "each_once": true,
+  "missing": [],
+  "order_in_the_report": [
+   30,
+   29,
+   1,
+   5,
+   9,
+   12,
+   13,
+   15,
+   28,
+   24,
+   25,
+   19,
+   22,
+   20,
+   23,
+   21,
+   17,
+   18,
+   11,
+   3,
+   27,
+   4,
+   8,
+   14,
+   16,
+   6,
+   7,
+   26,
+   2,
+   10
+  ],
+  "note": "The order by gravity is the report's and is said to be. Several items run to more than two sentences (1, 12, 22, 24, 28, 29, 30): the clauses were added at the readers' asking and, for item 1, because addendum 2, section 7, names the sentences that the report says."
+ },
+ "5_the_page_for_the_owner": {
+  "words": 250,
+  "the_same_bytes_as_its_source_build_owner_for_the_owner_md": true,
+  "sentence_by_sentence": [
+   {
+    "sentence": "Stage S did not answer its questions. All seven rows have one word: `not decided: not trained out`. No pass, no fail.",
+    "true_by_the_files": true,
+    "file": "harness/runs/makings/making_1.json -> row -> word"
+   },
+   {
+    "sentence": "A guard, fixed before any training: a network that is still learning is not held against another; the gap might only show how far each has come.",
+    "true_by_the_files": true,
+    "file": "protocol, 4.2 (fixed 02:23 UTC on 5 December; protocol/protocol.sha256)"
+   },
+   {
+    "sentence": "'Still learning' means: a new training from its first step, with twice the steps, its schedule stretched and other windows, ended with a loss over 5 % lower.",
+    "true_by_the_files": true,
+    "file": "protocol, 4.2 and 12.6; addendum 2, 1.6; trained_out.json -> line 0.95; records R_s0, R_s0_4000, R_s0_8000 -> steps, generator_seed"
+   },
+   {
+    "sentence": "The main network, which every question reads, ended 5.26 % lower, from 2,000 steps and 4,000.",
+    "true_by_the_files": true,
+    "file": "trained_out.json -> at_2000 -> R -> ratio 0.9473983504001829 (5.2602 %); at_4000 -> R -> ratio 0.9474119908786526 (5.2588 %); making_1.json -> row -> trained_out holds R in all seven rows"
+   },
+   {
+    "sentence": "How many steps suffice is not known.",
+    "true_by_the_files": true,
+    "file": "no file holds it; trained_out.json ends at the twins of 8,000 steps"
+   },
+   {
+    "sentence": "The queue ran to its end as fixed, nothing cut.",
+    "true_by_the_files": true,
+    "file": "harness/runs/QUEUE_ENDED; queue.log, last line; test_eyes_begun.json -> cut 0; queue_start.json -> budget_stood false"
+   },
+   {
+    "sentence": "Two scorers agreed on every score that a test reads; all is frozen.",
+    "true_by_the_files": true,
+    "file": "freeze.json -> two_scorers (23,748 numbers, largest difference 5.551115123125783e-17, disagreements 0, no directory without a second score); freeze.json -> files (1,798)"
+   },
+   {
+    "sentence": "The rule for the words was fixed before the queue's first job on the test eyes.",
+    "true_by_the_files": true,
+    "file": "harness/reading.sha256 (written 2026-12-05T21:05:08Z); test_eyes_begun.json -> written 2026-12-06T02:09:14Z, reading_sha256"
+   },
+   {
+    "sentence": "Both test eyes are no longer unseen: the queue scored every trained network on them once; the scores are printed.",
+    "true_by_the_files": "in all but two words: 'every trained network' is 42 of the 50 trained networks",
+    "file": "scores.json -> runs (42); freeze.json -> files (50 weights.pt); report_printed_0248.txt"
+   },
+   {
+    "sentence": "(A trial read one scan before any training.)",
+    "true_by_the_files": true,
+    "file": "DISCLOSURES.md, items 1 and 12; addendum 2, section 7 and 6.7"
+   },
+   {
+    "sentence": "The texts name no further training.",
+    "true_by_the_files": true,
+    "file": "protocol, 4.2 ('once') and section 6, step 7b; section 5 ('No third round.')"
+   },
+   {
+    "sentence": "The truth volume is written; the stack as built, never.",
+    "true_by_the_files": "by the text's sentence of defaults (protocol, section 5: 'the truth is written now ... the stack as built never'); as a fact that a truth volume stands, no file of this experiment shows it, and the brief says 'is written in any case'",
+    "file": "protocol, section 5, its last paragraph"
+   },
+   {
+    "sentence": "A volume with random physics and a signal volume are not earned: both need a pass of S2.",
+    "true_by_the_files": true,
+    "file": "protocol, section 5, the table, rows S1 ('if S2 passes', twice) and S2 ('Pass: a volume with random physics may be written.'); making_1.json -> S2 -> word"
+   },
+   {
+    "sentence": "On real volumes the texts read two ways; the coordinator rules for the harder until the owner decides: nothing starts on these weights.",
+    "true_by_the_files": true,
+    "file": "COORDINATOR.md, amendment A29, point 3"
+   },
+   {
+    "sentence": "Simulated volumes, assumed depth physics, eight prototype eyes. Nothing about real volumes.",
+    "true_by_the_files": true,
+    "file": "protocol, its head and section 1"
+   }
+  ],
+  "the_limit_is_in_it": true
+ },
+ "6_the_word_against_the_prose": {
+  "a_sentence_that_compares_two_arms_or_an_arm_and_a_rule_as_a_finding_a_trend_or_a_hint": "none, in the report, on the page, in a heading, in a caption or in the figure",
+  "how_it_was_read": "Every line of the report that is no table line (599 lines of prose, with the headings and the sentences above the tables) was read once for this alone, and the page; then both were searched for 65 words and phrases that could carry a comparison (better, worse, ahead, beat, higher, suggest, trend, hint, as expected, would have, pattern, probably, favours, best, gap, finds more, shows that, evidence and others: report/check/comparative_words.txt and comparative_words_2.txt). Every hit is the question of a row, a quotation of a fixed text, the description of a test, or a sentence about an arm and the line of the guard.",
+  "looked_at_closely_and_found_to_be_none": [
+   "THE GUARD, 'How near each arm lies to the line': each arm beside the line 0.95, and 'Z at 4,000 steps is the nearest of all 14 ratios'. These hold a ratio against the line, which the order for the report asks; no arm is held against another in a score.",
+   "The sentence 'the rows do not have one sign' in the words of S1, S3 and S4: it is the sentence rows_disagree_in_sign of making 1 in the protocol's words, and the report says that it reads nothing from it.",
+   "C, 'How to read this section': 'So an empty cell (null) in that column shows that the difference counted at its margin', with 'Under the guard this is no word and no finding' behind it. This is the one plain sentence that A29, point 4, asks.",
+   "D.9: 'whether five of the 62 differences are decided for the call of seeds 3 and 4'. It is a count of an outcome of a test, names no difference and gives no direction; the mender left it to the coordinator (fix.md, 'For the coordinator', point 7).",
+   "Rows S4-K and S5: 'So in this run a difference may be how far each has come.' A caution, no reading."
+  ],
+  "tables": "No table is ordered by a score: the arms stand in the order of trained_out.json throughout. The figure holds the 14 ratios of the training side in that order, the line, and no score.",
+  "other_things_a_report_of_this_experiment_must_never_do": "No word that the reading did not give; neither 'anatomy' (six lines: keys of the gate, the heading of its table, quotations, the denial) nor 'the eye model' (one line, the denial) of R beside N; arm N is 'tubes with 10.6 % more class voxels than the eyes'; nothing is claimed about real OCTA, a clinical device or pre-training on real data; no score, sum or ranking is added; no word on how the work was organised (searched: agent, workflow, the names of AI products)."
+ },
+ "7_the_rulings_of_A29": [
+  {
+   "point": 1,
+   "ruling": "how the reads of the test eyes are told",
+   "met_in_the_report": true,
+   "met_on_the_page": true,
+   "to_the_letter": "In the report yes: 'the reading was fixed (21:05 on 5 December) before the queue's first job on the test eyes ... and the queue scored every trained network on the test eyes once' (F, item 28), 'Fixed before the queue's first job on the test eyes' (D.9), 'a trial of the scoring code had read one scan of test eye 6007' before any training (D.6; 'the scoring code' is the word of addendum 2, section 7). On the page the second clause is to the letter; the first reads 'The rule for the words was fixed before the queue's first job on the test eyes' ('the rule for the words' for 'the reading'), and the third is cut to '(A trial read one scan before any training.)', without 'of the harness's code' and 'of test eye 6007'. Neither 'before any test eye was read' nor a bare 'read once' is left in either file.",
+   "note": "The words that the ruling gives, 'every trained network', do not hold to the letter by the files (42 of 50): see the point left."
+  },
+  {
+   "point": 2,
+   "ruling": "a signal volume is not earned",
+   "met_in_the_report": true,
+   "met_on_the_page": true,
+   "to_the_letter": "The page: 'A volume with random physics and a signal volume are not earned: both need a pass of S2.' It never says 'the texts are silent'. H.3 says both places (the table's 'if S2 passes'; the sentence of defaults, and that the fixed texts do not say whether the guard's word counts as 'has not failed') and 'Which of the two places is to hold in a later experiment is the owner's to say.'"
+  },
+  {
+   "point": 3,
+   "ruling": "stage R",
+   "met_in_the_report": true,
+   "met_on_the_page": true,
+   "to_the_letter": "H.6 tells what the texts fix, the three cases of entry 6 in the texts' words, the weights named for R0 alone, the line of R3, the two readings, that the tie rule is worded for the reading of section 5, and the ruling as the coordinator's and no fixed text, quoted: 'until the owner decides otherwise the harder reading holds, and no stage R is started on the weights of 3D-1'. The page: 'On real volumes the texts read two ways; the coordinator rules for the harder until the owner decides: nothing starts on these weights.'"
+  },
+  {
+   "point": 4,
+   "ruling": "'caught nine times in ten'",
+   "met_in_the_report": true,
+   "met_on_the_page": "the ruling asks nothing of the page",
+   "to_the_letter": "The column stays in all 14 tables of differences. One plain sentence says what an empty cell is, and 'Under the guard this is no word and no finding: a difference of an arm that is not trained out may count only because one side has come further.' 'It prints no outcome of a test' is gone; the report says 'It gives no word of a test'. The six paragraphs 'How sharp the test was' are pointers to the column; place 6 of G points to C."
+  },
+  {
+   "point": 5,
+   "ruling": "the ratios of seeds 1 and 2",
+   "met_in_the_report": true,
+   "met_on_the_page": "the ruling asks nothing of the page",
+   "to_the_letter": "D.1, under the head 'Beside the guard, and read by no rule: how far a ratio moves from one training to the next'; 0.005 to 0.033 (computed again here from the 36 records: right); 'The report draws nothing from these numbers'; 'At 4,000 steps there is one twin of 8,000 steps an arm, so no such spread can be given there'. The column 'ratio less line' for these seeds was taken out by the mender; the ruling does not speak of it."
+  },
+  {
+   "point": 6,
+   "ruling": "items 29 and 30 of the disclosures",
+   "met_in_the_report": true,
+   "met_on_the_page": "the ruling asks nothing of the page",
+   "to_the_letter": "Item 29: F and D.9. Item 30: F, THE GUARD ('One thing the text says shortly, and every word rests on it'), G ('Two short places of the texts are not in this list') and limit 12."
+  },
+  {
+   "point": 7,
+   "ruling": "what a twin is",
+   "met_in_the_report": true,
+   "met_on_the_page": true,
+   "to_the_letter": "THE GUARD, 'What a twin is'; the brief in one clause, with 'How many steps would be enough is not known; the guard did not measure it.' The page has the clause ('a new training from its first step, with twice the steps, its schedule stretched and other windows, ended with a loss over 5 % lower') and 'How many steps suffice is not known.'; 'the guard did not measure it' is not on the page."
+  },
+  {
+   "point": 8,
+   "ruling": "smaller points",
+   "met_in_the_report": true,
+   "met_on_the_page": "the ruling asks nothing of the page",
+   "to_the_letter": "C names the keys of making 1 that it leaves out, without a value (every key of extra and of a difference in making 1 is either told or named there); of a rule's number outside a gate of R2 the report gives the number in the table of Annex 3.13 and no sentence; items 6 and 7 are told with addendum 2, section 5, 'at 08:56'; A28, point 5, is quoted in D.6."
+  }
+ ],
+ "numbers_traced": 135,
+ "numbers_that_did_not_trace": [
+  "'the queue scored every trained network on them once' (the page; the brief: 'The queue scored every trained network on the two test eyes once'; D.6, its head, and 'Every run was scored on eyes 6007 and 6008 once'; F, item 28; H.5). By the files: harness/runs/scores.json -> runs holds 42 runs; harness/runs/freeze.json -> files names 50 files weights.pt; harness/runs/queue.log has 50 lines 'end train' and 42 lines 'end test eyes <run>'. The eight trained networks without scores are the twins that only the guard reads: R0_s0_4000, 2D-P_s0_4000 and the six twins of 8,000 steps (R, H, N, Z, X, 2D-V). 'Once' traces; 'every trained network' is 42 of 50. The report says so itself in B ('A twin of 8,000 steps has no scores') and in THE GUARD ('Their twins of 4,000 steps have no scores'). The words are those of amendment A29, point 1, and of item 28 of DISCLOSURES.md."
+ ],
+ "words_held_against_the_making": "The table of the seven rows in C ('How to read this section'), the table of rows and arms in THE GUARD, the two tables of the arms (THE GUARD, B), the seven guard tables of the rows, the 14 lines of the guard's own table and 'The word' of each row: 402 cells and words, none apart (report/check/check_words.py). The page gives one word, `not decided: not trained out`, for all seven rows, to the letter, and 'No pass, no fail'. It gives no other word of a row. 27 names in the seven rows (4, 4, 2, 4, 6, 4, 3), 15 different. Each is a name of FORMAT.md 2.9 of a kind that the guard's word carries (marked 'always', or one of the last six: rows_disagree_in_sign and read_at_4000_steps); every 'always' sentence of each row is named; the order is that of 2.9. The report carries exactly these, in the making's order, under 'The sentences that the word carries' of each row.",
+ "points_left": [
+  "THE PAGE, 'Spent', AND FOUR PLACES OF THE REPORT: 'the queue scored every trained network on them once'. By the files 42 of the 50 trained networks were scored on the test eyes (scores.json -> runs: 42; freeze.json -> files: 50 weights.pt; queue.log: 50 trainings, 42 jobs 'test eyes' of a run). The eight without scores are the twins that only the guard reads (R0_s0_4000, 2D-P_s0_4000 and the six twins of 8,000 steps), and the report says of them itself that they have no scores (B; THE GUARD; H.4). The same words stand in the brief, in D.6 (its head, and 'Every run was scored on eyes 6007 and 6008 once'), in F, item 28, and in H.5. They are the words of A29, point 1, and of item 28 of DISCLOSURES.md, so the mend is the coordinator's: either other words (for the page, with the same number of words: 'the queue scored 42 trained networks on them once'; in the report: 'every run that has scores, 42 of the 50 trained networks') or a written line that 'trained network' means the 42 runs with scores. What a reader takes away, that both test eyes are spent, does not change."
+ ],
+ "for_the_coordinator": [
+  "The one point left is in words that A29, point 1, gives to the letter ('the queue scored every trained network on them once'); the mender could not change them without a ruling, and neither can a checker. Item 28 of DISCLOSURES.md holds the same words; items are not rewritten, so a mend there is a new item.",
+  "The page stands at exactly 250 words, and its build refuses more: a mend on the page has to keep the count. 'every trained network' against '42 trained networks' keeps it.",
+  "A29, point 1, on the page: two of its three clauses are shortened ('The rule for the words' for 'the reading'; '(A trial read one scan before any training.)' without 'of the harness's code' and 'of test eye 6007'). I counted the point as met, because every fact of the ruling is on the page and neither forbidden wording is; if the coordinator holds the page to the letter of all three clauses, this is a second point, and by the rule of this check the verdict would then be 'not yet'.",
+  "A29, point 7, on the page: 'the guard did not measure it' is not there (the brief and THE GUARD have it); the page says 'How many steps suffice is not known.' Counted as met.",
+  "The page says 'The truth volume is written'; the brief says 'is written in any case', the protocol 'the truth is written now'. Someone who repeats the page may take it as a fact that a truth volume stands. No file of this experiment shows one; the sentence is the text's default and holds as such.",
+  "The nine points that the mender left for the coordinator stand in report/fix.md and are not decided: among them that the column 'ratio less line' of seeds 1 and 2 was taken out though A29, point 5, does not speak of it; that the brief does not say in words how sharp a test was; and that D.9 tells 'five of the 62 differences' (a count of an outcome of a test, no direction).",
+  "D.1 prints the ratios of seeds 1 and 2 with six decimals, as A29, point 5, rules. A reader can see from them on which side of 0.95 another seed lies (the column for it is gone, the numbers are not). The report draws nothing from it and says so.",
+  "Working files in the report's folder still hold the wordings that were taken out: report/tables/tables.md (lines 1701, 1758 and 1759: 'before any test eye was read', 'the test eyes were first read'), report/write.json (under 'summary_for_the_owner' the page of before the fix: 'could not answer', '5.3 %', 'read once', 'the texts are silent') and report/before_the_fix/. What goes to the owner is report.md with figures/guard_trained_out.png and summary_for_the_owner.md, and nothing else of the folder.",
+  "Section F tells several items in more than the one or two sentences that the order for the report names (items 1, 12, 22, 24, 28, 29, 30). The clauses were added at the readers' asking, and for item 1 addendum 2, section 7, names the sentences. Nothing is hidden by it; whether it is shortened is the coordinator's choice.",
+  "The sentence read_at_4000_steps is told in the report's own words in each row; the passage of the protocol that it stands for (4.2) is quoted once, in THE GUARD."
+ ],
+ "not_checked": [
+  "Annex 3.6 (the floors beside P), 3.7 (the rate e), 3.13 (the numbers of R2, but for four cells) and 3.14 (per eye), Annex 4, 5, 6.2 to 6.7 and 7 were not held cell by cell here beyond the numbers listed; the report's own check (report/tables/checks.json: 13,567 entries against their files, none apart) was read and not run again.",
+  "The 64 places of section G were counted (64, numbered 1 to 64) and read, not held one by one against reading/SILENCES.md.",
+  "All 243 quotations were found word for word in a text by a script; the section that the report names for a passage was looked up for 35 of them, not for all.",
+  "report.md was not built again from report/build/parts (no script of another step was run); the page was held against its source and is the same bytes.",
+  "Who saw which word of the guard when, and that nobody opened a score while the queue ran, cannot be checked from files; the report tells both as the coordinator's account.",
+  "The numbers of the third hand (7,932; 310; 0.0) were read in report/third.json and not computed again; the loss on the 64 fixed windows was not computed again.",
+  "report/met.md and report/obligations.md were not held against the report.",
+  "No file of the test eyes, no output of a trial, no real data and no closed folder was opened. No Python file of reading/a, reading/b, reading/records or protocol/ was run, and none of evaluate.py, rules.py, run_queue.py, freeze.py and print_scores.py. Only scripts of my own under report/check ran, and they read.",
+  "How a browser renders the long table cells and the figure was not looked at; the figure was looked at as a picture."
+ ],
+ "refused_by_a_safeguard": "Nothing was refused. No tool and no safeguard stopped a step of this check.",
+ "scripts_of_this_check": [
+  "check_annex.py",
+  "check_c.py",
+  "check_fix.py",
+  "check_numbers.py",
+  "check_quotes.py",
+  "check_rounding.py",
+  "check_words.py",
+  "where_quotes.py",
+  "write_check.py"
+ ],
+ "disk": "free space was 10,158 MB when the check began (bound 8,300 MB); report/check holds under 1 MB"
+}

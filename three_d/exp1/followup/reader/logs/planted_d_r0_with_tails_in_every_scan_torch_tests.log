@@ -1,0 +1,12 @@
+Sat Dec  5 07:27:10 UTC 2026
+FAILED  test_arm_r0_on_made_volumes_without_tails
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/d_r0_with_tails_in_every_scan/three_d/exp1/harness/run_torch_tests.py", line 28, in main
+    getattr(test_torch, name)()
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/d_r0_with_tails_in_every_scan/three_d/exp1/harness/test_torch.py", line 337, in test_arm_r0_on_made_volumes_without_tails
+    assert [entry["file"] for entry in record["files"]] == [
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+0 passed, 1 failed, 0 skipped
+exit 1
+Sat Dec  5 07:27:49 UTC 2026

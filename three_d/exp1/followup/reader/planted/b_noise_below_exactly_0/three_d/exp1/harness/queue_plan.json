@@ -1,0 +1,115 @@
+{
+ "jobs_in_order": [
+  {
+   "job": "before the queue: the cache (222 volumes, 14 truth files)",
+   "count": 1,
+   "minutes_each": 16.9
+  },
+  {
+   "job": "before the queue: the gate, with C1 to C5 on eye 6006",
+   "count": 1,
+   "minutes_each": "not timed (its trial trainings on a few volumes: gate/gate_few.json)"
+  },
+  {
+   "job": "rules: search on the six held scans of eye 6006",
+   "count": 1,
+   "minutes_each": 1.0
+  },
+  {
+   "job": "2D-V and 2D-P, seeds 0 to 2 (2,000 steps)",
+   "count": 6,
+   "minutes_each": {
+    "clock_under_this_load": 2.0,
+    "from_processor_time": 2.0
+   }
+  },
+  {
+   "job": "seed 0 of R, H, N, Z, X, R0 (2,000 steps)",
+   "count": 6,
+   "minutes_each": {
+    "clock_under_this_load": 12.2,
+    "from_processor_time": 11.0
+   }
+  },
+  {
+   "job": "twins with 4,000 steps of seed 0: R, H, N, Z, X, R0",
+   "count": 6,
+   "minutes_each": {
+    "clock_under_this_load": 24.4,
+    "from_processor_time": 22.0
+   }
+  },
+  {
+   "job": "twins with 4,000 steps of seed 0: 2D-V, 2D-P",
+   "count": 2,
+   "minutes_each": {
+    "clock_under_this_load": 4.0,
+    "from_processor_time": 4.0
+   }
+  },
+  {
+   "job": "seed 1 of R, H, N, Z, X, R0",
+   "count": 6,
+   "minutes_each": {
+    "clock_under_this_load": 12.2,
+    "from_processor_time": 11.0
+   }
+  },
+  {
+   "job": "seed 2 of R, H, N, Z, X, R0",
+   "count": 6,
+   "minutes_each": {
+    "clock_under_this_load": 12.2,
+    "from_processor_time": 11.0
+   }
+  },
+  {
+   "job": "thresholds of a 3D run (6 volumes; arm N twice)",
+   "count": 21,
+   "minutes_each": 0.5
+  },
+  {
+   "job": "rules: 28 choices on the 12 main test volumes",
+   "count": 1,
+   "minutes_each": 3.2
+  },
+  {
+   "job": "test eyes of a 3D run (12 main volumes and 4 of its own family; arm N twice)",
+   "count": 21,
+   "minutes_each": {
+    "clock_under_this_load": 0.6,
+    "from_processor_time": 0.5
+   }
+  },
+  {
+   "job": "thresholds and test eyes of a 2D run",
+   "count": 6,
+   "minutes_each": "under 1 (not timed)"
+  },
+  {
+   "job": "the second scorer (with the instrument's cells for two eyes) and the freeze",
+   "count": 1,
+   "minutes_each": "not timed"
+  }
+ ],
+ "total_minutes": {
+  "clock_under_this_load": 413,
+  "from_processor_time": 375
+ },
+ "not_in_the_total": "the cache, the gate, the second scorer, the freeze, the 2D runs' thresholds and test, and what follows if an arm is not trained out: three seeds with 4,000 steps of every arm of its readings and a twin with 8,000 steps",
+ "cut_first_if_time_runs_out": [
+  "1 the own-family test volumes (4 of the 16 volumes of a test job)",
+  "2 2D-P (3 trainings and its twin; it changes no word of stage S)",
+  "3 arm X (3 trainings and its twin; S3 can then not pass, a fail stands)",
+  "4 arm R0 (3 trainings and its twin; it enters no reading of stage S)",
+  "5 seeds 1 and 2 of Z (S3 is then not decided)",
+  "6 seeds 1 and 2 of N (S4 is then not decided)"
+ ],
+ "never_cut": "three seeds of R and of H, their twins, the rules, 2D-V; never fewer steps or a smaller window for some arms only",
+ "when": "nothing is cut unless harness/budget.txt holds a number of hours before the queue starts; a cut is decided before the first job on the test eyes, never after",
+ "load_average_when_timed": [
+  5.37353515625,
+  4.43212890625,
+  3.28076171875
+ ]
+}

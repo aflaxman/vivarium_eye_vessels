@@ -1,0 +1,7 @@
+Sat Dec  5 15:35:40 UTC 2026
+...................ssss                                                  [100%]
+=========================== short test summary info ============================
+SKIPPED [4] test_step_11_at_the_steps_of_the_row.py:734: the files of the harness as they stood are not beside this copy
+19 passed, 4 skipped in 3.26s
+exit 0
+Sat Dec  5 15:35:44 UTC 2026

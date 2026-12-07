@@ -1,0 +1,23 @@
+== start 19:51:08
+== bundles 1: exit 0 19:53:20
+== run_all: exit 0 19:53:32
+== end of chain 1 19:53:32
+== bundles of the new cases: exit 0 19:55:26
+== run_all on 115: exit 0 19:55:37
+== start of chain 2 19:58:10
+== faults of a done 20:02:41
+== faults of b done 20:09:37
+== form: exit 0 20:09:38
+== no helper: exit 0 20:09:42
+== helper states: exit 0 20:10:02
+== helper faults: exit 0 20:10:12
+== names: exit 0 20:10:18
+== as the harness: exit 0 20:17:06
+== outside: exit 0 20:19:12
+== by hand: exit 0 20:19:16
+== helper again: exit 0 20:22:13
+== end of chain 2 20:22:13
+== start of chain 3 20:22:15
+== at their place: exit 0 20:22:48
+== records tests: exit 0 20:23:54
+== end of chain 3 20:23:54

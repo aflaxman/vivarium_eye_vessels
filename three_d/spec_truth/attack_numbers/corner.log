@@ -1,0 +1,169 @@
+{
+ "fine_um": 2.5,
+ "layer_um": 2.5,
+ "lines": [
+  {
+   "from_um": [
+    0.25,
+    0.5,
+    1.25
+   ],
+   "to_um": [
+    30.25,
+    60.5,
+    1.25
+   ],
+   "voxels_marked": 25,
+   "voxels_by_exact_fractions": 25,
+   "marked_and_not_passed": [],
+   "passed_and_not_marked": []
+  },
+  {
+   "from_um": [
+    0.25,
+    0.75,
+    1.25
+   ],
+   "to_um": [
+    30.25,
+    90.75,
+    1.25
+   ],
+   "voxels_marked": 41,
+   "voxels_by_exact_fractions": 37,
+   "marked_and_not_passed": [
+    [
+     2,
+     9,
+     0
+    ],
+    [
+     3,
+     12,
+     0
+    ],
+    [
+     6,
+     21,
+     0
+    ],
+    [
+     9,
+     30,
+     0
+    ]
+   ],
+   "passed_and_not_marked": []
+  },
+  {
+   "from_um": [
+    0.25,
+    1.25,
+    1.25
+   ],
+   "to_um": [
+    30.25,
+    151.25,
+    1.25
+   ],
+   "voxels_marked": 63,
+   "voxels_by_exact_fractions": 61,
+   "marked_and_not_passed": [
+    [
+     6,
+     35,
+     0
+    ],
+    [
+     9,
+     50,
+     0
+    ]
+   ],
+   "passed_and_not_marked": []
+  },
+  {
+   "from_um": [
+    0.25,
+    1.75,
+    1.25
+   ],
+   "to_um": [
+    30.25,
+    211.75,
+    1.25
+   ],
+   "voxels_marked": 88,
+   "voxels_by_exact_fractions": 85,
+   "marked_and_not_passed": [
+    [
+     2,
+     13,
+     0
+    ],
+    [
+     6,
+     49,
+     0
+    ],
+    [
+     9,
+     70,
+     0
+    ]
+   ],
+   "passed_and_not_marked": []
+  },
+  {
+   "from_um": [
+    0.25,
+    0.375,
+    1.25
+   ],
+   "to_um": [
+    30.25,
+    45.375,
+    1.25
+   ],
+   "voxels_marked": 27,
+   "voxels_by_exact_fractions": 25,
+   "marked_and_not_passed": [
+    [
+     3,
+     6,
+     0
+    ],
+    [
+     9,
+     15,
+     0
+    ]
+   ],
+   "passed_and_not_marked": []
+  },
+  {
+   "from_um": [
+    0.25,
+    0.1875,
+    1.25
+   ],
+   "to_um": [
+    30.25,
+    22.6875,
+    1.25
+   ],
+   "voxels_marked": 20,
+   "voxels_by_exact_fractions": 19,
+   "marked_and_not_passed": [
+    [
+     3,
+     3,
+     0
+    ]
+   ],
+   "passed_and_not_marked": []
+  }
+ ],
+ "script": "attack_numbers/probe_more.py corner",
+ "made_utc": "2026-12-05 11:15:58"
+}

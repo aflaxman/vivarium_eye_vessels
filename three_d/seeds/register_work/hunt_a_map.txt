@@ -1,0 +1,779 @@
+## $R/CHANGELOG.rst
+    eye-words: 1 7-8 29-30 97 2005 2009
+    seed-words: 0-2 4 7-8 11 27 31 33 42 47 50 52 56 74 77 81 90 95 100-103 108 159 193 202-203 221 909 1361 2001-2002 2012 2024 4242 5150 30086 123456
+## $R/CLAUDE.md
+    eye-words: 0 18 99 10301 10440
+    seed-words: 0-2 4-5 11 40 77 103 779 2001 2012
+## $R/README.rst
+    eye-words: 0 9
+    seed-words: 1 8 11 21-25 40 77 202 909 2001 2012 4242 123456
+## $R/docs/comprehensive_review.md
+    eye-words: 0 2 6 9 23
+    seed-words: 11 21 28 47 909 123456
+## $R/docs/model.md
+    eye-words: 0 3-4 7-8 10 12 17 99 146 175 179 200 279 283
+    seed-words: 0-1 4-5 8 11-12 15 31 77 86 101 103-104 107-108 200 202 229 299 909 999 2001 2005 2009 2012 2999 4242 5001 5040 30086 45234 123456
+## $R/docs/validation.md
+    eye-words: 0 3 9-10 175 2001 10301 10440
+    seed-words: 0-8 11 15 21-25 40 100-101 103-104 106-108 202 299 909 1001 1013 1060 4099 4242 6007 31339 123456 161807 8675309
+## $R/docs/vnv
+    seed-words: 11 202 909 4242
+## $R/src/vivarium_eye_vessels
+    eye-words: 0 6 11 81 99 2001 10301
+    seed-words: 0-3 5 7 11 17 40 77 100-101 202 909 2001 2012 4099 4242 6007 123456 271829
+## $R/tests/octa_helpers.py
+    seed-words: 0 3 7
+## $R/tests/test_octa_acquire.py
+    eye-words: 2
+    seed-words: 0-5 7-8 12 31 37 200
+## $R/tests/test_octa_compose.py
+    seed-words: 1-3 9 123
+## $R/tests/test_octa_dataset.py
+    eye-words: 0-9 50 100 9000 9023-9024 100000 200000
+    seed-words: 0-1 5
+## $R/tests/test_octa_labels.py
+    eye-words: 2-3 60 10301 10440
+    seed-words: 5 7
+## $R/tests/test_octa_motion.py
+    seed-words: 5 7 70 200 238
+## $R/tests/test_octa_package.py
+    seed-words: 0-4 7 40
+## $R/tests/test_octa_presets_noncommercial.py
+    eye-words: 3
+## $R/tests/test_octa_randomise.py
+    seed-words: 0-1 5 300 319 779 2000-2001
+## $R/tests/test_octa_raster.py
+    seed-words: 1 5
+## $R/tests/test_octa_scene.py
+    eye-words: 0-2
+    seed-words: 0-3 5 2001
+## $R/tests/test_octa_surfaces.py
+    seed-words: 1 3 5 7
+## $R/tests/test_retina_dataset.py
+    eye-words: 2-5 7-9 2001 2010
+    seed-words: 0-5 7 9 2001 2010
+## $R/tests/test_retina_engine.py
+    seed-words: 4 11
+## $R/tests/test_retina_hemo.py
+    seed-words: 3 5 8
+## $R/tests/test_retina_interchange.py
+    eye-words: 11
+    seed-words: 5 11
+## $R/tests/test_retina_layers.py
+    eye-words: 5-6 12 18 40
+    seed-words: 3 5 8 10-11
+## $R/tests/test_retina_network.py
+    seed-words: 11
+## $R/tests/test_retina_tissue.py
+    seed-words: 1-5 11
+## $R/tests/test_vasculature_component.py
+    seed-words: 1 3 10-11
+## $R/tests/test_vessel_visualizer.py
+    seed-words: 3 11
+## $R/tests/test_vnv_capillary_anatomy.py
+    eye-words: 2001
+    seed-words: 0
+## $R/tests/test_vnv_observation.py
+    eye-words: 24
+    seed-words: 0-1 3 5-6
+## $R/tests/test_vnv_octa_continuity.py
+    eye-words: 40
+    seed-words: 1-5 7 9 11 21 31 2026
+## $R/tests/test_vnv_octa_measures.py
+    eye-words: 100
+    seed-words: 1-6 8 11-12 21 31-32 41 77 2026-2027
+## $R/tests/test_vnv_panel.py
+    eye-words: 1-2
+    seed-words: 1-8
+## $R/tests/test_vnv_pictures.py
+    seed-words: 0 3
+## $R/tests/test_vnv_report.py
+    seed-words: 0 11 101
+## $R/tests/test_vnv_structure.py
+    seed-words: 0 2-6 8 13
+## deck_brief/pics/code
+    eye-words: 6001
+    seed-words: 0
+## deck_brief/project/slides
+    eye-words: 39
+    seed-words: 1-3 6001
+## octa/continuity/model
+    eye-words: 0 3 57 2001 6001-6002 6004
+    seed-words: 1-3 5 7 11 2001 6001-6004
+## octa/continuity/reading
+    eye-words: 0 2-3 6-12 14-20 22 25-26 29 31-32 34 36-37 39 55 65 82 108 133
+## octa/continuity/reading_check
+    eye-words: 0-22 24-29 34 36-37 39-41 47 50 55-56 65 76 82-84 108 133 159 230 251
+## octa/continuity/real
+    eye-words: 0 3 18-19 36 57 2001 6001-6008
+    seed-words: 0-5 7-9 11 18 21 31
+## octa/continuity/verify
+    eye-words: 6001 6006
+    seed-words: 0-3 5 7 9 11 77 100 200 300 2026 6006
+## octa/design/_results_capillary_designs.json
+    eye-words: 0-1 6-8 10 22 28 57 102 138 438 1433 2001
+    seed-words: 1 3-4 6 57 208 2001
+## octa/design/_results_instrument_designs.json
+    eye-words: 2001 2003
+## octa/design/capillaries_spec.md
+    eye-words: 0-1 5-6 8 24
+    seed-words: 1-2 3003
+## octa/design/capillaries_spec_v1.md
+    eye-words: 0-1
+    seed-words: 1-2
+## octa/design/export
+    eye-words: 2001 2003
+    seed-words: 0-5 7-9
+## octa/design/growth
+    eye-words: 0-1 6-8 12 22 26 32-34 49 57 102 138 220 438 1433 2001
+    seed-words: 0-219 2001
+## octa/design/instrument_spec.md
+    eye-words: 0 5-8 50 57 99 2001 10301 10440 100000
+    seed-words: 0-2 5 9000 9007
+## octa/design/instrument_spec_v1.md
+    eye-words: 0 99 10301 10440
+    seed-words: 0 9000 9007
+## octa/design/instrument_v3
+    eye-words: 0-1 3-8 10-11 19 30 39 50 57 99 140 2001 6001 9000 9007 9023 10301 10440 10451 10500 100000
+    seed-words: 0-2 4-5 11 103 779 1999-2002 7009 9000 9007 9023 24722
+## octa/design/judging
+    eye-words: 0-8 10 15-16 18-19 22 24-25 28 30 33 41 49 56-59 63 68-69 71-72 98 100 102 104 138 300 438 1433 2001 2003 2006 3001-3006 3011 4242 5003 61700
+    seed-words: 0-7 11 14 57 208 1010 2001 2003 2020 3001-3006 3011 4242 5001-5016 5040 12345
+## octa/design/judging_instrument
+    eye-words: 0-1 3 5-8 16 23 50 57-58 99 2001 2003 10301 10440 100000
+    seed-words: 0-29 31-32 41 57 100 116 2001 2003 2026 4101-4148 4207 4225-4226 4229-4230 4237-4238 4242 4245 4326 4345 4426 4526 4626 4726 9000 9007 12345
+## octa/design/mesh
+    eye-words: 0 4 7-8 208
+    seed-words: 0-1 11-15 57 208 2001 2003 4000
+## octa/design/physics
+    eye-words: 0-1 16 2001 2003
+    seed-words: 0-5 7 11-12 15 100 116 2026
+## octa/design/standin
+    seed-words: 2001 2003
+## octa/design/units
+    eye-words: 1 28 70 116 158 1000
+    seed-words: 0-3 5 11 14 57 1000 2001
+## octa/design/v3
+    eye-words: 0-4 7-9 11-12 14 17 19 24 44 137 146 196 261 600 2001-2002 2005 6001-6008 6101-6104 6930 31337
+    seed-words: 0-26 28-30 32-51 53-63 65-70 72-85 87-88 90-91 93 95-96 98-99 299 2001 2005 2008 6001 123456
+## octa/forms/code
+    eye-words: 6 6001
+    seed-words: 1-2 11-12
+## octa/forms/content
+    eye-words: 48 6001-6004
+    seed-words: 3 5 3000
+## octa/forms/fit
+    seed-words: 1-3 5
+## octa/forms/log.md
+    eye-words: 0 11 874
+    seed-words: 1-2 11-12
+## octa/forms/out
+    eye-words: 6
+    seed-words: 1-2
+## octa/forms/tool_answer.md
+    eye-words: 3 6001
+    seed-words: 1
+## octa/forms/verify
+    eye-words: 1 3 10 19 600 6001-6004
+    seed-words: 0-4 101
+## octa/grader/code
+    eye-words: 35 6301 6312 6324 10301 10440
+    seed-words: 1 3-7
+## octa/grader/log.md
+    eye-words: 6301 6312 6324
+## octa/grader/out
+    eye-words: 6301-6324 10301 10440
+## octa/grader/rules_answer.md
+    eye-words: 35 10301 10440
+    seed-words: 0
+## octa/grader/runs
+    eye-words: 150 6305 6323-6324 10301 10440-10441 10450
+    seed-words: 0-2
+## octa/grader/sets
+    eye-words: 6322 6324 10301 10440
+    seed-words: 10 6301 6324
+## octa/grader/verify
+    eye-words: 0 21 6301 6306 6313 6324 10301 10329 10357 10385 10413
+    seed-words: 0-5
+## octa/macula/bed_proto_snapshot
+    eye-words: 2 28 6001 6008 6104
+    seed-words: 0-3 11 14 57 2001 6001-6002
+## octa/macula/bounded
+    eye-words: 0-1 3-8 11 16 18 20 22 24 26 30 33 38 40 50 59 64 81 98 101-108 212 281 317 324 385 1029 1628 1851 2001-2012 2119 3001-3006 6001-6008 7008-7009 9964 16898 35689 98321 103281
+    seed-words: 0-3 7 9-11 17 22 51 73 78 100-108 202 403 909 996 2001-2012 3001-3006 4099 4242 6001-6008 71670 123456 271829 932503
+## octa/macula/branches
+    eye-words: 0 2-3 6 8-10 28 33 35 39 134 6001-6004 6008 6101-6102 6104 25389 26261 49706 50754
+    seed-words: 0-3 11 14 57 59 77 2001 4242 6001-6004 6101-6102
+## octa/macula/branches_result.json
+    eye-words: 0-1 3 6 8 11-14 16 19 21 26 28 31 33 39 45 72 92 101 108 124 142 6001-6004 6101-6102 14169
+## octa/macula/dissolve
+    eye-words: 0-3 6 20 28 600 6001-6005 6008 6101-6102 6104 75728 83345
+    seed-words: 0-3 11 14 57 2001 6001-6004 6101-6102
+## octa/macula/dissolve_result.json
+    eye-words: 0-2 4-6 9 17 20 22 614 6001-6005 6008 6101-6102
+## octa/macula/engine
+    eye-words: 2-3 7 11 28 81 600 6001-6003 6008 6104
+    seed-words: 0-4 6 11 14 17 57 100-108 202 909 2001 4099 4242 6001-6002 6007 6009 123456 271829
+## octa/macula/engine_verify
+    eye-words: 0-6 10-11 14 18 35 68 81 101 103-104 171 204 2001 6001-6008 7001 7005 7008-7009 9307 73867
+    seed-words: 0-1 3 10-11 17 68 100-108 202 204 909 2001 2012 4099 4242 6001-6008 7001-7020 123456 271829
+## octa/macula/harness
+    eye-words: 0 2-3 28 6001 6008 6104 155155
+    seed-words: 0-4 11 14 57 2001 6001-6002
+## octa/macula/harness_result.json
+    eye-words: 64 6001
+    seed-words: 1-2 6001
+## octa/macula/judge
+    eye-words: 0-3 6 17 20 28 37 3121 3195 3214 3231 3247 3253 6001-6004 6008 6101-6104
+    seed-words: 0-4 11 14 57 77 97 1234 2001 4242 6001-6004 6101 6103-6104
+## octa/macula/transfer_by_trees
+    eye-words: 0-1 5-6 12 24 45 65 6001 6008 6301-6302 6322-6324 6501-6524 7501-7524 10301 10440-10441 10450-10451 10500
+    seed-words: 0-2 8 10 15 21-24 28 36 6301-6302 6501-6525 7501-7525 8501 8525 63010-63013 63020-63023 65010-65013 65020-65023 65030-65033 65040-65043 65050-65053 65060-65063 65070-65073 65080-65083 65090-65093 65100-65103 65110-65113 65120-65123 65130-65133 65140-65143 65150-65153 65160-65163 65170-65173 65180-65183 65190-65193 65200-65203 65210-65213 65220-65222 65230-65233 65240-65244 75010-75013 75020-75023 75030-75033 75040-75043 75050-75053 75060-75063 75070-75073 75080-75083 75090-75093 75100-75103 75110-75113 75120-75123 75130-75133 75140-75143 75150-75153 75160-75163 75170-75173 75180-75183 75190-75193 75200-75203 75210-75213 75220-75222 75230-75233 75240-75244
+## octa/pilot/check
+    eye-words: 0 12 32 6001-6032 10301 10440
+    seed-words: 0-1 10 6001-6033
+## octa/pilot/check.md
+    eye-words: 0 32 6001 6003 6008 6013 6015-6016 6019 6025 6029-6032 10301 10440
+    seed-words: 10 6001
+## octa/pilot/code
+    eye-words: 0-1 4 7 11 16 33 49 57 81 2001 2003 6030 6032
+    seed-words: 0-5 7-12 14-15 17 57 100-101 116 202 909 2001 2026 4099 4242 6001 6007 6032-6033 123456 271829
+## octa/pilot/log.md
+    eye-words: 0 4 32 60 350 1987 6001 6003 6013 6015-6016 6019 6023 6030 6032
+    seed-words: 10 6001-6002 6032
+## octa/pilot/results.json
+    eye-words: 10301 10450
+    seed-words: 0-1
+## octa/pilot/results.md
+    eye-words: 6001 6030
+    seed-words: 0-1
+## octa/pilot/runs_log.md
+    eye-words: 6001 6030 6032
+    seed-words: 0-2 5 62
+## octa/pilot/runs_work
+    eye-words: 6001-6032
+    seed-words: 0-2
+## octa/pilot/sets
+    seed-words: 10 6001 6032
+## octa/pilot/sets.md
+    eye-words: 25 28 340 6001 6003 6013 6015-6016 6019 6024 6030-6032
+    seed-words: 10 6001 6032
+## octa/pilot/verify
+    eye-words: 6001-6032 10301 10333 10388 10441 10450
+    seed-words: 0-2 100-102
+## octa/pilot/verify.md
+    eye-words: 6030 6032 10333 10388
+    seed-words: 0-1
+## octa/pilot/work
+    eye-words: 0 350 6001-6032
+    seed-words: 0 6001-6032
+## octa/round2/fitted
+    eye-words: 57 2001 3011 6001
+    seed-words: 0-3 11 14 57 2001 6001-6009
+## octa/round2/judging
+    eye-words: 0-6 8 13 18 24 57 77 96 140 150 251 304 425 475 2001 3011 5900 6001-6008 6030-6032 6100-6102 6104 6301-6324 9001-9004 10301 10440-10441 10450-10451 10500
+    seed-words: 0-5 8 10-11 13-14 20 57 77 100-102 2001 6001-6009 6101-6104 6301-6325 9001-9004 12345 63010-63013 63020-63023 63030-63033 63040-63043 63050-63053 63060-63063 63070-63073 63080-63083 63090-63093 63100-63103 63110-63113 63120-63123 63130-63133 63140-63143 63150-63153 63160-63163 63170-63173 63180-63183 63190-63193 63200-63203 63210-63213 63220-63222 63230-63233 63240-63244
+## octa/round2/lobules
+    eye-words: 0-1 3 5 8 11 23 2001 2003 6001-6004 6006 6008
+    seed-words: 0-5 7-9 11 14 57 2001 6001-6009
+## octa/round2/sprouts
+    eye-words: 2-3 6 2001 2003 6001-6008
+    seed-words: 0-5 7-9 11 14 57 940 2001 6001-6009
+## octa/tools/wf
+    eye-words: 0-4 6-8 11-12 14 18 20 46 57 96 100 200 473 600 623 2001 2003-2004 3001 3006 6001-6008 6101 6104 6201 6208 6301 6324 6501 6524 6701-6702 6801-6804 6901 6903 6908 6910-6911 6916 6921-6922 6928-6930 6934-6936 7101 7113-7115 7119 7124 8201 8204 8301 8312 10301 10440-10441 10450-10451 10500 130300 130441
+    seed-words: 0-4 6-7 10-12 14 40 57 77 101 108 1999 2001 2005-2006 2011-2012 3001 3006 3011 4242 6001 6004 6008 6032 6101 6104 6201 6301 6324 6401 6424 7101 7124 9000 9023 600100 600805 700100 700605
+    tube: 50 7001 7005-7006 8401 8430
+## octa/twigs/code
+    eye-words: 8 10 6001-6002 6004 6008
+    seed-words: 1 4 20 100 200 300 401 500 600 6401 6408 6424
+## octa/twigs/key
+    seed-words: 6401-6424
+## octa/twigs/log.md
+    eye-words: 3 8 25 6001-6002 6004 6008 6416
+    seed-words: 6401 6423-6424
+## octa/twigs/verify
+    eye-words: 0 3 8 12 64 2000 6001-6005 6008
+    seed-words: 100 200 300 400 600 700 900 6001 6401-6424 7000
+## octa/twigs/work
+    eye-words: 1-3 3011 6001-6004 6008 9001 9004
+    seed-words: 0-3 5 11 14 57 100 2001 6001 6009 6401-6424
+## octa/twigs/workflow_results.json
+    eye-words: 0-1 6001 6008
+## three_d/design_t/eye6005_variant_removal0_calibre0.json
+    eye-words: 6005
+    seed-words: 1
+## three_d/design_t/eye6005_variant_removal0_calibre37.5.json
+    eye-words: 6005
+    seed-words: 1
+## three_d/design_t/eye6005_variant_removal1_calibre0.json
+    eye-words: 6005
+    seed-words: 1
+## three_d/design_t/thin_stack_angiovue_3mm.json
+    eye-words: 6001
+    seed-words: 1
+## three_d/design_t/two_planes_eye6001.json
+    eye-words: 6001
+    seed-words: 1
+## three_d/design_t/two_planes_eye6005.json
+    eye-words: 6005
+    seed-words: 1
+## three_d/design_t/variant_removal0_calibre0.json
+    eye-words: 6001
+    seed-words: 1
+## three_d/design_t/variant_removal0_calibre37.5.json
+    eye-words: 6001
+    seed-words: 1
+## three_d/design_t/variant_removal1_calibre0.json
+    eye-words: 6001
+    seed-words: 1
+## three_d/design_u/bed_depths_eye6001.json
+    eye-words: 6001
+## three_d/design_u/probe_axial_forms_eye6001.json
+    eye-words: 6001
+    seed-words: 1
+## three_d/design_u/probe_eye6001_angiovue_3mm.json
+    eye-words: 6001
+    seed-words: 1
+## three_d/design_u/probe_eye6002_angiovue_3mm.json
+    eye-words: 6002
+    seed-words: 2
+## three_d/design_u/probe_v2_eye6001_angiovue_3mm.json
+    eye-words: 6001
+    seed-words: 1
+## three_d/design_u/probe_v2_eye6002_angiovue_3mm.json
+    eye-words: 6002
+    seed-words: 2
+## three_d/design_u/probe_volume.py
+    seed-words: 12345
+## three_d/design_u/probe_volume_v2.py
+    seed-words: 12345
+## three_d/exp1/COORDINATOR.md
+    eye-words: 600 6001-6002 6005-6008
+    seed-words: 0-4
+    tube: 7001 7006
+## three_d/exp1/COORDINATOR_before_A13.md
+    eye-words: 600 6001 6008
+## three_d/exp1/COORDINATOR_before_A14.md
+    eye-words: 600 6001 6006-6008
+## three_d/exp1/COORDINATOR_before_A15.md
+    eye-words: 600 6001 6006-6008
+## three_d/exp1/COORDINATOR_before_A16.md
+    eye-words: 600 6001 6006-6008
+## three_d/exp1/COORDINATOR_before_A17.md
+    eye-words: 600 6001 6006-6008
+    tube: 7001
+## three_d/exp1/COORDINATOR_before_A18.md
+    eye-words: 600 6001-6002 6005-6008
+    tube: 7001
+## three_d/exp1/COORDINATOR_before_A19.md
+    eye-words: 600 6001-6002 6005-6008
+    seed-words: 3-4
+    tube: 7001 7006
+## three_d/exp1/COORDINATOR_before_A20.md
+    eye-words: 600 6001-6002 6005-6008
+    seed-words: 3-4
+    tube: 7001 7006
+## three_d/exp1/COORDINATOR_before_A21.md
+    eye-words: 600 6001-6002 6005-6008
+    seed-words: 3-4
+    tube: 7001 7006
+## three_d/exp1/COORDINATOR_before_A22.md
+    eye-words: 600 6001-6002 6005-6008
+    seed-words: 3-4
+    tube: 7001 7006
+## three_d/exp1/COORDINATOR_before_A23.md
+    eye-words: 600 6001-6002 6005-6008
+    seed-words: 3-4
+    tube: 7001 7006
+## three_d/exp1/COORDINATOR_before_A24.md
+    eye-words: 600 6001-6002 6005-6008
+    seed-words: 3-4
+    tube: 7001 7006
+## three_d/exp1/COORDINATOR_before_A25.md
+    eye-words: 600 6001-6002 6005-6008
+    seed-words: 3-4
+    tube: 7001 7006
+## three_d/exp1/COORDINATOR_before_A26.md
+    eye-words: 600 6001-6002 6005-6008
+    seed-words: 3-4
+    tube: 7001 7006
+## three_d/exp1/COORDINATOR_before_A26_continued.md
+    eye-words: 600 6001-6002 6005-6008
+    seed-words: 0-4
+    tube: 7001 7006
+## three_d/exp1/COORDINATOR_before_A26_point_17.md
+    eye-words: 600 6001-6002 6005-6008
+    seed-words: 0-4
+    tube: 7001 7006
+## three_d/exp1/COORDINATOR_before_A26_point_18.md
+    eye-words: 600 6001-6002 6005-6008
+    seed-words: 0-4
+    tube: 7001 7006
+## three_d/exp1/COORDINATOR_before_A26_point_19.md
+    eye-words: 600 6001-6002 6005-6008
+    seed-words: 0-4
+    tube: 7001 7006
+## three_d/exp1/COORDINATOR_before_A26_point_20.md
+    eye-words: 600 6001-6002 6005-6008
+    seed-words: 0-4
+    tube: 7001 7006
+## three_d/exp1/COORDINATOR_before_A26_point_21.md
+    eye-words: 600 6001-6002 6005-6008
+    seed-words: 0-4
+    tube: 7001 7006
+## three_d/exp1/COORDINATOR_before_A26_point_22.md
+    eye-words: 600 6001-6002 6005-6008
+    seed-words: 0-4
+    tube: 7001 7006
+## three_d/exp1/COORDINATOR_before_A26_point_23.md
+    eye-words: 600 6001-6002 6005-6008
+    seed-words: 0-4
+    tube: 7001 7006
+## three_d/exp1/COORDINATOR_before_A26_point_24.md
+    eye-words: 600 6001-6002 6005-6008
+    seed-words: 0-4
+    tube: 7001 7006
+## three_d/exp1/COORDINATOR_before_A27.md
+    eye-words: 600 6001-6002 6005-6008
+    seed-words: 0-4
+    tube: 7001 7006
+## three_d/exp1/COORDINATOR_before_A28.md
+    eye-words: 600 6001-6002 6005-6008
+    seed-words: 0-4
+    tube: 7001 7006
+## three_d/exp1/COORDINATOR_before_A29.md
+    eye-words: 600 6001-6002 6005-6008
+    seed-words: 0-4
+    tube: 7001 7006
+## three_d/exp1/COORDINATOR_before_A30.md
+    eye-words: 600 6001-6002 6005-6008
+    seed-words: 0-4
+    tube: 7001 7006
+## three_d/exp1/COORDINATOR_before_note_of_the_start.md
+    eye-words: 600 6001-6002 6005-6008
+    seed-words: 3-4
+    tube: 7001 7006
+## three_d/exp1/DISCLOSURES.md
+    eye-words: 2 6001 6006-6008
+    seed-words: 0 3-4 6007
+    tube: 7001
+## three_d/exp1/DISCLOSURES_before_item13.md
+    eye-words: 6006-6008
+## three_d/exp1/DISCLOSURES_before_item15.md
+    eye-words: 6001 6006-6008
+    tube: 7001
+## three_d/exp1/DISCLOSURES_before_item16.md
+    eye-words: 6001 6006-6008
+    tube: 7001
+## three_d/exp1/DISCLOSURES_before_item17.md
+    eye-words: 6001 6006-6008
+    tube: 7001
+## three_d/exp1/DISCLOSURES_before_item19.md
+    eye-words: 6001 6006-6008
+    tube: 7001
+## three_d/exp1/DISCLOSURES_before_item21.md
+    eye-words: 6001 6006-6008
+    seed-words: 3-4
+    tube: 7001
+## three_d/exp1/DISCLOSURES_before_item22.md
+    eye-words: 6001 6006-6008
+    seed-words: 3-4
+    tube: 7001
+## three_d/exp1/DISCLOSURES_before_item23.md
+    eye-words: 6001 6006-6008
+    seed-words: 3-4
+    tube: 7001
+## three_d/exp1/DISCLOSURES_before_item_24.md
+    eye-words: 6001 6006-6008
+    seed-words: 3-4
+    tube: 7001
+## three_d/exp1/DISCLOSURES_before_item_25.md
+    eye-words: 6001 6006-6008
+    seed-words: 3-4
+    tube: 7001
+## three_d/exp1/DISCLOSURES_before_item_26.md
+    eye-words: 6001 6006-6008
+    seed-words: 3-4
+    tube: 7001
+## three_d/exp1/DISCLOSURES_before_item_28.md
+    eye-words: 6001 6006-6008
+    seed-words: 3-4
+    tube: 7001
+## three_d/exp1/DISCLOSURES_before_item_31.md
+    eye-words: 2 6001 6006-6008
+    seed-words: 0 3-4
+    tube: 7001
+## three_d/exp1/DISCLOSURES_before_item_32.md
+    eye-words: 2 6001 6006-6008
+    seed-words: 0 3-4
+    tube: 7001
+## three_d/exp1/DISCLOSURES_item20_as_first_written_1359.md
+    eye-words: 6001 6006-6008
+    seed-words: 3-4
+    tube: 7001
+## three_d/exp1/DISCLOSURES_item25_as_first_written_0253.md
+    eye-words: 6001 6006-6008
+    seed-words: 3-4
+    tube: 7001
+## three_d/exp1/followup
+    eye-words: 0-3 7-8 10 34 38 100 241 292 1238 6001-6008 7001 7006 117773 249648 254127
+    seed-words: 0-14 17 21-25 30 43 77 87 99-100 4000 6001 6006 7001 7006 600100-600101 600200 600300-600301 600400 600500-600501 600600-600605 700100-700101 700600 700602
+    tube: 2 6 8 30 7001-7002 7005-7006
+## three_d/exp1/gate
+    eye-words: 0-2 4 7-8 10 34 96 100 241 292 6001-6008 7001 117773 249648 254127
+    seed-words: 0-4 6 12 30 77-78 100 4000 6006 600100-600101 600200-600201 600300-600302 600304 600400 600500-600501 600600-600605 700101 700600 700602
+    tube: 6 8 30 7001-7002 7004-7006
+## three_d/exp1/harness
+    eye-words: 38 100 6001-6008
+    seed-words: 0-5 7 9 11 30 87 99-100 4000 600100-600101 600400 600600-600601 700100 700600
+    tube: 2 6 7001-7002 7005-7006
+## three_d/exp1/harness_result_from_journal.json
+    eye-words: 21 6001-6002 6005-6008
+    seed-words: 0-4
+    tube: 7001-7002 7006
+## three_d/exp1/protocol
+    eye-words: 0 2-4 6-8 10 13 15-16 30 44 72 300 564 600 938 1238 2000 2067 6001-6009 6265 7704 10301 10310-10311 10400-10401 10450 109887 112210 117440 117774 118660 130672
+    seed-words: 0-4 7 9 31-32 41 43 100 4000 6006 600100 600200 600400 600500 600504-600505 600600 600605 700100-700101 700600 700602
+    tube: 0 2 8 30 126 7001-7002 7005-7006
+## three_d/exp1/reading
+    eye-words: 3 38 100 6001-6008
+    seed-words: 0-5 7 9 11 21-22 26 28 30 87 99-100 2000 4000 600100-600101 600400 600600-600601 700100 700600
+    tube: 2 6 7001-7002 7005-7006
+## three_d/exp1/report
+    eye-words: 0-3 5 8 10 17 50 60 364 600 6001 6005-6008 117774
+    seed-words: 0-4 100 700101
+    tube: 0 2 7001-7006
+## three_d/exp1/src_octa
+    eye-words: 0-11 18 23-24 29-30 40 50 60 81 97 99-100 146 179 200 279 283 2001 2005 2009-2010 9000 9023-9024 10301 10440 100000 200000
+    seed-words: 0-13 15 17 21-25 27-28 31-33 37 40-42 47 50 52 56 70 74 77 81 86 90 95 100-104 106-108 123 159 193 200 202-203 221 229 238 300 319 779 909 1001 1013 1060 1361 2000-2002 2005 2009-2010 2012 2024 2026-2027 2999 4099 4242 5150 6007 30086 31339 45234 123456 161807 271829 8675309
+## three_d/exp1/truth
+    eye-words: 0 19 600 6001-6008
+    seed-words: 1-2 5 6001 6008
+## three_d/exp1/volumes
+    eye-words: 0-1 3 292 6001-6008
+    seed-words: 0-14 17 21-25 30 100 6001 600100 600504-600505 600600 600605 700101 700602
+    tube: 8 7001 7006
+## three_d/exp1/volumes_before_addendum_1
+    eye-words: 29 6001-6008 652614
+    seed-words: 0-9 11 100 6001 600100-600101 600600
+## three_d/exp1/volumes_result_from_journal.json
+    eye-words: 1 6001-6008
+    seed-words: 1 9 100 600100-600101 600500-600501 600600 600700
+## three_d/exp2_options/check
+    eye-words: 3-4 6 12 16 6006-6008
+    seed-words: 0
+## three_d/exp2_options/check.json
+    eye-words: 3 6 6007-6008
+    seed-words: 0
+## three_d/exp2_options/design_package
+    eye-words: 3 20 25 30 46 2001 6007-6008 8101 8105 8130
+    seed-words: 0 2-5 10 30 47-48 74 80 100
+    tube: 8401 8430 8451-8452
+## three_d/exp2_options/design_package.json
+    eye-words: 20 25 30 46 2001 6007 8101 8105 8130
+    seed-words: 0 4 100
+    tube: 8401 8430 8451-8452
+## three_d/exp2_options/design_question
+    eye-words: 0 3 16 24 48 72 2001 5382 6007-6008 8101 8108 8111-8112 8121 8124 8201 8224
+    seed-words: 2 8 10 14-15 17 2000 4000
+## three_d/exp2_options/design_question.json
+    eye-words: 0 3 24 48 2001 5382 8101 8108 8111-8112 8121 8124 8201 8224
+    seed-words: 10 14-15 17 2000 4000
+## three_d/exp2_options/design_smallest
+    eye-words: 3 6 23 6001-6008 6201-6208
+    seed-words: 0 2 5 10-14 100
+## three_d/exp2_options/design_smallest.json
+    eye-words: 3 6 23 6001 6004 6006-6008 6201 6208
+    seed-words: 0 2 10 14 100
+## three_d/exp2_options/dynamics
+    eye-words: 2-3 6006
+    seed-words: 0-3 20 40 2000
+    tube: 7006
+## three_d/exp2_options/dynamics.json
+    eye-words: 2-3 6006
+    seed-words: 0-2 20 40
+    tube: 7006
+## three_d/exp2_options/memo
+    eye-words: 3 6006 8900 12823
+    seed-words: 0 4 24 31 8101
+## three_d/exp2_options/memo.json
+    seed-words: 24 31 8101
+## three_d/exp2_options/package
+    eye-words: 0 3 57 1999 2001 6001 6003 6006
+    seed-words: 100 2001 123456
+    tube: 3
+## three_d/exp2_options/package.json
+    eye-words: 0 1999 2001 6001 6006-6008
+    seed-words: 2001
+## three_d/exp2_options/pilot
+    eye-words: 0 2 10 6006-6008
+    seed-words: 0-2
+    tube: 7006
+## three_d/exp2_options/pilot.json
+    eye-words: 0 8 10 6006-6008
+    seed-words: 0
+## three_d/exp2_options/review_feasibility
+    eye-words: 1 3 312 960 1105 1152 1200 6001 6004 6006 6008
+    seed-words: 10 14 16
+    tube: 0 6 214
+## three_d/exp2_options/review_feasibility.json
+    eye-words: 1 3 312 960 1152 1200 6001 6004 6006 6008
+    seed-words: 14 16
+    tube: 0 6 214
+## three_d/exp2_options/review_validity
+    eye-words: 0
+    seed-words: 1-2
+## three_d/exp2_options/review_validity.json
+    eye-words: 0 2-3 96 6001 6004 6007-6008 8101 8105
+    seed-words: 0 4 10 14
+    tube: 8451-8452
+## three_d/exp2_options/texts
+    eye-words: 2-3 7 6001 6005-6008 10301 10310-10311 10450 117774
+    seed-words: 0-4 34 100 2000
+    tube: 7001 7006
+## three_d/exp2_options/texts.json
+    eye-words: 3 7 6001 6005-6008 10301 10310-10311 10450 117774
+    seed-words: 0-4 34 100
+    tube: 7001 7006
+## three_d/judge/check_graph.py
+    seed-words: 7
+## three_d/judge/check_graph_eye6001_3mm.json
+    eye-words: 6001
+## three_d/judge/check_graph_eye6001_6mm_fovea.json
+    eye-words: 6001
+## three_d/judge/check_graph_eye6005_3mm_fovea.json
+    eye-words: 6005
+## three_d/judge/check_probe_eye6001_cal0.json
+    eye-words: 6001
+    seed-words: 1
+## three_d/judge/check_probe_eye6001_cal37.5.json
+    eye-words: 6001
+    seed-words: 1
+## three_d/judge/check_stack_eye6001.json
+    eye-words: 6001
+    seed-words: 1
+## three_d/judge/check_zone_eye6001.json
+    eye-words: 6001
+## three_d/lit_tasks/notes
+    eye-words: 7-8 10
+## three_d/lit_tasks/src
+    eye-words: 0-4 9-10 12-14 18-19 21 24-25 31 34-35 51 148 180 194 237
+    seed-words: 0 3
+## three_d/pictures/compose_families.py
+    eye-words: 6001
+## three_d/scope/cells_3mm.json
+    eye-words: 6001
+## three_d/scope/cells_6mm.json
+    eye-words: 6001
+## three_d/scope/time_plex_3mm.json
+    eye-words: 6001
+    seed-words: 1
+## three_d/scope/voxel_angiovue_6mm_noscan.json
+    eye-words: 6001
+    seed-words: 1
+## three_d/scope/voxel_plex_3mm.json
+    eye-words: 6001
+    seed-words: 1
+## three_d/spec_truth/attack_build
+    eye-words: 3 6001
+    seed-words: 1 7 2026-2031 400000
+## three_d/spec_truth/attack_build.json
+    eye-words: 3 6001
+## three_d/spec_truth/attack_numbers
+    eye-words: 2 77 600 3493 4035 6001-6006
+## three_d/spec_truth/attack_numbers.json
+    eye-words: 2 77 600 3493 4035 6001-6006
+## three_d/spec_truth/design_maintainer
+    eye-words: 6001
+    seed-words: 1
+## three_d/spec_truth/design_maintainer.json
+    eye-words: 44 47 6001
+## three_d/spec_truth/design_maintainer.md
+    eye-words: 44 47 6001
+## three_d/spec_truth/design_rule
+    eye-words: 6001-6006
+## three_d/spec_truth/design_rule.json
+    eye-words: 3 600 6001-6008
+## three_d/spec_truth/design_rule.md
+    eye-words: 600 6001 6006
+    seed-words: 24
+## three_d/spec_truth/design_user
+    eye-words: 6001 6003 6005
+## three_d/spec_truth/design_user.json
+    eye-words: 6001 6003 6005
+## three_d/spec_truth/design_user.md
+    eye-words: 6001
+## three_d/spec_truth/fix
+    eye-words: 7 21 100 600 6001 6003 6005-6006
+    seed-words: 997 2890 3001-3004 4001-4003
+## three_d/spec_truth/fix.json
+    eye-words: 21 100 6001 6005
+    seed-words: 997 2890
+## three_d/spec_truth/inputs
+    eye-words: 3 7 10 18 40 57 68 98 260 500 2001 6001-6002 6005-6008 10301 10440 10450-10451 10500
+## three_d/spec_truth/scope_package
+    eye-words: 3 68 6001 6007-6008
+## three_d/spec_truth/scope_package.json
+    eye-words: 3 68 1332 6001 6007-6008
+    seed-words: 0
+## three_d/spec_truth/scope_package.md
+    eye-words: 1332 6001 6007-6008
+    seed-words: 0
+## three_d/spec_truth/scope_truth
+    eye-words: 0 3 304 600 6001-6008 6265 151563 180928
+    seed-words: 1-2 5
+## three_d/spec_truth/scope_truth.json
+    eye-words: 0 3 600 6001 6003 6005-6008 6265
+    seed-words: 1-2 5
+## three_d/spec_truth/scope_truth.md
+    eye-words: 0 304 600 6001 6003 6005-6008 6265 151563 180928
+    seed-words: 5
+## three_d/spec_truth/truth_volume_spec.md
+    eye-words: 7 100 600 6001 6003 6005-6006
+    seed-words: 997 2890
+## three_d/spec_truth/truth_volume_spec_draft.md
+    eye-words: 600 6001 6005-6006
+## three_d/spec_truth/write
+    eye-words: 3 6001 6005
+    seed-words: 7
+## three_d/spec_truth/write.json
+    eye-words: 4 600 6001 6005
+## three_d/verify/pages
+    eye-words: 0-4 9-10 12-14 18-19 21 25 31 34-35 38 51 180 237
+    seed-words: 0 3
+## wt/merge_port/CHANGELOG.rst
+    eye-words: 1 7-8 29-30 97 2005 2009 132259 137179 147930
+    seed-words: 0-2 4 7-8 11 27 31 33 42 47 50 52 56 74-75 77 81 90 95 100-103 108 159 193 202-203 221 909 1361 2001-2002 2008 2012 2024 4242 5150 9000 9023 30086 123456
+## wt/merge_port/CLAUDE.md
+    eye-words: 0 9 17 99 2001 2005 6001-6003 10301 10440 31337
+    seed-words: 0-2 4-5 11-12 40 77 103 779 2001 2008 2012 9000 9023
+## wt/merge_port/README.rst
+    eye-words: 0 9
+    seed-words: 1 8 11-12 21-25 40 77 202 909 2001 2008 2012 4242 123456
+## wt/merge_port/docs
+    eye-words: 0 2-4 6-12 17 23 99 146 175 179 200 279 283 351 2001-2002 2005 2008 2766 4020 6001-6003 6008 10301 10440 31337 132000
+    seed-words: 0-8 11-12 15 21-25 28 31 40 47 77 86 100-101 103-104 106-108 200 202 229 299 909 999 1001 1013 1060 2001-2002 2004-2005 2008-2009 2012 2999 4099 4242 5001 5040 6001 6004 6007 6103-6104 9000 9023 30086 31339 45234 123456 161807 8675309
+## wt/merge_port/src
+    eye-words: 0-1 6 11 81 99 2001 6001 6006 6008 6104 10301
+    seed-words: 0-3 5 7 11-12 17 40 77 100-101 202 909 2001 2004 2008 2012 4099 4242 6007 123456 271829
+## wt/merge_port/tests
+    eye-words: 0-9 11-12 18 24 40 50 60 100 2001-2002 2005 2010 6001-6009 9000 9023-9024 10301 10440 100000 132000 148000 200000
+    seed-words: 0-23 31-34 37 40-41 70 77 101 123 200 215 238 300 319 779 2000-2001 2008 2010 2026-2027 4052 4242 6001-6002 31337
+## wt/truth_volume/CHANGELOG.rst
+    eye-words: 1 7-8 29-30 97 2005 2009
+    seed-words: 0-2 4 7-8 11 27 31 33 42 47 50 52 56 74 77 81 90 95 100-103 108 159 193 202-203 221 909 1361 2001-2002 2012 2024 4242 5150 30086 123456
+## wt/truth_volume/CLAUDE.md
+    eye-words: 0 18 99 10301 10440
+    seed-words: 0-2 4-5 11 40 77 103 779 2001 2012
+## wt/truth_volume/README.rst
+    eye-words: 0 9
+    seed-words: 1 8 11 21-25 40 77 202 909 2001 2012 4242 123456
+## wt/truth_volume/docs
+    eye-words: 0 2-4 6-10 12-13 17 23 99 146 175 179 200 279 283 2001 10301 10440
+    seed-words: 0-8 11-12 15 21-25 28 31 40 47 77 86 100-101 103-104 106-108 200 202 229 299 909 999 1001 1013 1060 2001 2005 2009 2012 2999 4099 4242 5001 5040 6007 30086 31339 45234 123456 161807 8675309
+## wt/truth_volume/src
+    eye-words: 0 6 11 81 99 2001 10301
+    seed-words: 0-3 5 7 11 17 40 77 100-101 202 909 2001 2012 4099 4242 6007 123456 271829
+## wt/truth_volume/tests
+    eye-words: 0-9 11-12 18 24 40 50 60 100 2001 2010 9000 9023-9024 10301 10440 100000 200000
+    seed-words: 0-13 21 31-32 37 40-41 70 77 101 123 200 238 300 319 779 2000-2001 2010 2026-2027

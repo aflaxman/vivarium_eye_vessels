@@ -1,0 +1,15 @@
+        beside = sorted(
+            PROTOCOL.parent.glob("addendum_*.sha256"),
+            key=lambda path: int(path.stem.split("_")[1]),
+        )
+        named = TABLE["addenda_in_force"]
+>       assert [entry["name"] for entry in named] == [path.stem for path in beside]
+E       AssertionError: assert ['addendum_1'] == ['addendum_1', 'addendum_2']
+E         
+E         Right contains one more item: 'addendum_2'
+E         Use -v to get more diff
+
+test_volumes.py:216: AssertionError
+=========================== short test summary info ============================
+FAILED test_volumes.py::test_the_table_names_exactly_the_addenda_that_have_digest_files
+1 failed, 47 deselected in 1.56s

@@ -1,0 +1,3 @@
+# Files of octa/ that have changed since the second snapshot and whose present form is left out of this one
+# (the deny list names them): each stays as the second snapshot has it (--held of after_stage.py).
+design/instrument_v3/instrument_spec_v3.md

@@ -1,0 +1,216 @@
+{
+ "preset": "plex_3mm on 100 A-scans of 10 um",
+ "volumes": 1,
+ "scans": [
+  {
+   "seed": 2026,
+   "a_scans_that_a_blink_took": 1000,
+   "voxels_shown_by_R5_1_in_the_band_of_the_blink": 3120,
+   "voxels_shown_by_R5_1_elsewhere": 33141,
+   "largest_value_of_the_picture_before_display_in_the_band": {
+    "superficial": 0.20142224431037903,
+    "deep": 0.09981080889701843,
+    "all": 0.20142224431037903,
+    "retina": 0.20142224431037903
+   },
+   "largest_value_of_the_picture_before_display_elsewhere": {
+    "superficial": 1.431862473487854,
+    "deep": 0.778023898601532,
+    "all": 1.431862473487854,
+    "retina": 1.431862473487854
+   },
+   "b_scans_of_the_band": [
+    78,
+    87
+   ],
+   "largest_value_of_the_picture_before_display_on_the_middle_b_scan": {
+    "superficial": 0.0,
+    "deep": 0.0,
+    "all": 0.0,
+    "retina": 0.0
+   },
+   "voxels_shown_by_R5_1_on_the_middle_b_scan": 315,
+   "largest_clean_of_the_shot_in_the_band": {
+    "superficial": 0.9997656345367432,
+    "deep": 0.6604156494140625,
+    "all": 0.9997656345367432,
+    "retina": 0.9997656345367432
+   }
+  },
+  {
+   "seed": 2027,
+   "a_scans_that_a_blink_took": 700,
+   "voxels_shown_by_R5_1_in_the_band_of_the_blink": 2214,
+   "voxels_shown_by_R5_1_elsewhere": 34047,
+   "largest_value_of_the_picture_before_display_in_the_band": {
+    "superficial": 0.156022846698761,
+    "deep": 0.08347032964229584,
+    "all": 0.156022846698761,
+    "retina": 0.156022846698761
+   },
+   "largest_value_of_the_picture_before_display_elsewhere": {
+    "superficial": 1.3921666145324707,
+    "deep": 0.7649795413017273,
+    "all": 1.3923836946487427,
+    "retina": 1.3923836946487427
+   },
+   "b_scans_of_the_band": [
+    93,
+    99
+   ],
+   "largest_value_of_the_picture_before_display_on_the_middle_b_scan": {
+    "superficial": 0.0,
+    "deep": 0.0,
+    "all": 0.0,
+    "retina": 0.0
+   },
+   "voxels_shown_by_R5_1_on_the_middle_b_scan": 309,
+   "largest_clean_of_the_shot_in_the_band": {
+    "superficial": 0.9997954964637756,
+    "deep": 0.6981655359268188,
+    "all": 0.9997954964637756,
+    "retina": 0.9997954964637756
+   }
+  },
+  {
+   "seed": 2028,
+   "a_scans_that_a_blink_took": 1100,
+   "voxels_shown_by_R5_1_in_the_band_of_the_blink": 3508,
+   "voxels_shown_by_R5_1_elsewhere": 32753,
+   "largest_value_of_the_picture_before_display_in_the_band": {
+    "superficial": 0.2010483741760254,
+    "deep": 0.08546657115221024,
+    "all": 0.2010483741760254,
+    "retina": 0.2010483741760254
+   },
+   "largest_value_of_the_picture_before_display_elsewhere": {
+    "superficial": 1.4180203676223755,
+    "deep": 0.819491982460022,
+    "all": 1.4188085794448853,
+    "retina": 1.4188085794448853
+   },
+   "b_scans_of_the_band": [
+    2,
+    12
+   ],
+   "largest_value_of_the_picture_before_display_on_the_middle_b_scan": {
+    "superficial": 0.0,
+    "deep": 0.0,
+    "all": 0.0,
+    "retina": 0.0
+   },
+   "voxels_shown_by_R5_1_on_the_middle_b_scan": 335,
+   "largest_clean_of_the_shot_in_the_band": {
+    "superficial": 0.9998430013656616,
+    "deep": 0.6575969457626343,
+    "all": 0.9998430013656616,
+    "retina": 0.9998430013656616
+   }
+  },
+  {
+   "seed": 2029,
+   "a_scans_that_a_blink_took": 700,
+   "voxels_shown_by_R5_1_in_the_band_of_the_blink": 2217,
+   "voxels_shown_by_R5_1_elsewhere": 34044,
+   "largest_value_of_the_picture_before_display_in_the_band": {
+    "superficial": 0.15443472564220428,
+    "deep": 0.10745123028755188,
+    "all": 0.15446501970291138,
+    "retina": 0.15446501970291138
+   },
+   "largest_value_of_the_picture_before_display_elsewhere": {
+    "superficial": 1.3942703008651733,
+    "deep": 0.6792081594467163,
+    "all": 1.3942703008651733,
+    "retina": 1.3942703008651733
+   },
+   "b_scans_of_the_band": [
+    1,
+    7
+   ],
+   "largest_value_of_the_picture_before_display_on_the_middle_b_scan": {
+    "superficial": 0.0,
+    "deep": 0.0,
+    "all": 0.0,
+    "retina": 0.0
+   },
+   "voxels_shown_by_R5_1_on_the_middle_b_scan": 317,
+   "largest_clean_of_the_shot_in_the_band": {
+    "superficial": 0.9998430013656616,
+    "deep": 0.6389241814613342,
+    "all": 0.9998430013656616,
+    "retina": 0.9998430013656616
+   }
+  },
+  {
+   "seed": 2030,
+   "a_scans_that_a_blink_took": 700,
+   "voxels_shown_by_R5_1_in_the_band_of_the_blink": 3353,
+   "voxels_shown_by_R5_1_elsewhere": 32908,
+   "largest_value_of_the_picture_before_display_in_the_band": {
+    "superficial": 0.18676619231700897,
+    "deep": 0.11241674423217773,
+    "all": 0.18676619231700897,
+    "retina": 0.18676619231700897
+   },
+   "largest_value_of_the_picture_before_display_elsewhere": {
+    "superficial": 1.3460508584976196,
+    "deep": 0.6720730066299438,
+    "all": 1.3460508584976196,
+    "retina": 1.3460508584976196
+   },
+   "b_scans_of_the_band": [
+    18,
+    24
+   ],
+   "largest_value_of_the_picture_before_display_on_the_middle_b_scan": {
+    "superficial": 0.0,
+    "deep": 0.0,
+    "all": 0.0,
+    "retina": 0.0
+   },
+   "voxels_shown_by_R5_1_on_the_middle_b_scan": 494,
+   "largest_clean_of_the_shot_in_the_band": {
+    "superficial": 0.9997596144676208,
+    "deep": 0.6604156494140625,
+    "all": 0.9997596144676208,
+    "retina": 0.9997596144676208
+   }
+  },
+  {
+   "seed": 2031,
+   "a_scans_that_a_blink_took": 800,
+   "voxels_shown_by_R5_1_in_the_band_of_the_blink": 4979,
+   "voxels_shown_by_R5_1_elsewhere": 31282,
+   "largest_value_of_the_picture_before_display_in_the_band": {
+    "superficial": 0.24197418987751007,
+    "deep": 0.11810337007045746,
+    "all": 0.24197418987751007,
+    "retina": 0.24197418987751007
+   },
+   "largest_value_of_the_picture_before_display_elsewhere": {
+    "superficial": 1.3702863454818726,
+    "deep": 0.7417759299278259,
+    "all": 1.3702863454818726,
+    "retina": 1.3702863454818726
+   },
+   "b_scans_of_the_band": [
+    27,
+    34
+   ],
+   "largest_value_of_the_picture_before_display_on_the_middle_b_scan": {
+    "superficial": 0.0,
+    "deep": 0.0,
+    "all": 0.0,
+    "retina": 0.0
+   },
+   "voxels_shown_by_R5_1_on_the_middle_b_scan": 624,
+   "largest_clean_of_the_shot_in_the_band": {
+    "superficial": 0.9999976754188538,
+    "deep": 0.6581505537033081,
+    "all": 0.9999976754188538,
+    "retina": 0.9999976754188538
+   }
+  }
+ ]
+}

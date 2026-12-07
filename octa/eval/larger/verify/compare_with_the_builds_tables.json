@@ -1,0 +1,58 @@
+{
+ "numbers_compared": 1644,
+ "words_flags_and_marks_compared": 253,
+ "largest_difference_of_a_number": 5.551115123125783e-16,
+ "differ": [],
+ "cells_compared": 163,
+ "cells_in_mine": 163,
+ "marks_beside_R6_in_the_builds_tables": {
+  "unet": [
+   "OTHER WORD AT EACH RUN'S BEST THRESHOLD",
+   "THIN"
+  ],
+  "unet_w32": [
+   "THIN"
+  ]
+ },
+ "marks_beside_R6_in_mine": {
+  "unet": [],
+  "unet_w32": []
+ },
+ "E_in_the_readings_without_one_eye": {
+  "unet": [
+   0.01754852649763024,
+   0.017128818934101748,
+   0.018054967091818124,
+   0.017189134798432055,
+   0.017809013690609683,
+   0.017526757611717403,
+   0.01616975307701037,
+   0.01809421202130031,
+   0.018422643465245542,
+   0.01831883622511347
+  ],
+  "unet_w32": [
+   0.02426408594150642,
+   0.02433697558516131,
+   0.024534543485496885,
+   0.025577614731500182,
+   0.02448246728069577,
+   0.024214020079565374,
+   0.021851687314408192,
+   0.024744017550700288,
+   0.024551465280785074,
+   0.024688865916834685
+  ]
+ },
+ "E_at_best_thresholds": {
+  "unet": 0.020061588341536374,
+  "unet_w32": 0.02432497768418222
+ },
+ "E_on_the_wider_grid": {
+  "unet": 0.017626266341297974,
+  "unet_w32": 0.02432457431666542
+ },
+ "table_maker_sha256_in_results_json": "eaae0ac0f91e4a89384cb42a3b9fbbaad64830eec985e05b0a1956f0fee7d39c",
+ "addendum_sha256_in_results_json": "57f770944a18e30c2d8f92f94cb9c12a718804e15a4ca3db566fe05d07c2c927",
+ "made_utc": "2026-12-04 23:46:18"
+}

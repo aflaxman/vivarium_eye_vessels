@@ -1,0 +1,6 @@
+@@@ CHANGE rulings-table-34-where-the-fourth-file-is-named | followed through | R34 to R38 | 0.4, the table of the rulings, row 34 | The fourth file of rulings is not named in 0.4: 0.4 says that the four files are named at the head of this text, and gives no name and no digest of a file. The row said that the file is named in 0.4.
+@@@ OLD
+the fourth file of rulings is named at the head of this text and in 0.1, 0.4, 2.5 and 9.1;
+@@@ NEW
+the fourth file of rulings is named at the head of this text and in 0.1, 2.5 and 9.1, and counted in 0.4;
+@@@ END

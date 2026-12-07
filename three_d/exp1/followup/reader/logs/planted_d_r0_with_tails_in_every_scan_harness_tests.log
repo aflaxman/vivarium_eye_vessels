@@ -1,0 +1,14 @@
+Sat Dec  5 07:25:26 UTC 2026
+......F.....................s........................................... [ 85%]
+............                                                             [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert ['random', 'r...om', 'random'] == ['random', 'r...andom_notail']
+      
+      At index 1 diff: 'random' != 'random_notail'
+      Use -v to get more diff
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/d_r0_with_tails_in_every_scan/three_d/exp1/harness/test_harness.py:37: AssertionError: assert ['random', 'r...om', 'random'] == ['random', 'r...andom_notail']
+=========================== short test summary info ============================
+FAILED test_harness.py::test_the_222_volumes_of_the_protocol_and_its_addendum
+1 failed, 82 passed, 1 skipped in 13.22s
+exit 1
+Sat Dec  5 07:25:40 UTC 2026

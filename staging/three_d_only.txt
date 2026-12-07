@@ -1,0 +1,18 @@
+# The places of three_d/ that this snapshot takes (--only; patterns relative to three_d/). A file that matches none
+# is no part of the copy. Decided by the coordinator of the project.
+# The plan of the 3D work and its designs.
+scope/*
+design_t/*
+design_u/*
+judge/*
+verify/*
+# The specification of the truth in depth.
+spec_truth/*
+# The register of seeds.
+seeds/*
+# The options for a second experiment.
+exp2_options/*
+# The first step of the second experiment, as its text was fixed (see three_d_not_newer.txt).
+exp2/step0/*
+# The first 3D experiment.
+exp1/*

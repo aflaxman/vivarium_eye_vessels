@@ -1,0 +1,92 @@
+{
+ "made_up": true,
+ "case": "S3_stays_in_one_score",
+ "for": "S3: R less Z stays in U only: no fail",
+ "word": {
+  "S1": "pass",
+  "S2": "pass",
+  "S2x": "no pass and no fail",
+  "S3": "not decided",
+  "S4": "pass",
+  "S4-K": "wiring: pass; depth: pass",
+  "S5": "pass"
+ },
+ "word_on_three_seeds": {
+  "S1": "pass",
+  "S2": "pass",
+  "S2x": "no pass and no fail",
+  "S3": "not decided",
+  "S4": "pass",
+  "S4-K": "wiring: pass; depth: pass",
+  "S5": "pass"
+ },
+ "word_on_five_seeds": {
+  "S1": null,
+  "S2": null,
+  "S2x": null,
+  "S3": null,
+  "S4": null,
+  "S4-K": null,
+  "S5": null
+ },
+ "two_readings": {
+  "S1": [],
+  "S2": [],
+  "S2x": [],
+  "S3": [],
+  "S4": [],
+  "S4-K": [],
+  "S5": []
+ },
+ "seeds_3_and_4_called_for": {
+  "S1": [],
+  "S2": [],
+  "S2x": [],
+  "S3": [],
+  "S4": [],
+  "S4-K": [],
+  "S5": []
+ },
+ "extra": {
+  "S2x.counts_in": [
+   "L"
+  ],
+  "S2x.within_in": [],
+  "S3.pass_earned_in": [],
+  "S3.shortcut": null,
+  "S4.word_with_thresholds_from_eye_6006": "pass",
+  "S4.depends_on_where_the_threshold_was_set": false,
+  "S4.tubes_teach_more": false,
+  "S5.passes_on": [
+   "P.large",
+   "K2"
+  ],
+  "S4-K.sign_against_2D-P_differs": [],
+  "S5.sign_against_2D-P_differs": []
+ },
+ "arithmetic": [
+  {
+   "comparison": "R-Z.L.all",
+   "d": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "mean": 0.03,
+   "sd": 0.0,
+   "mean_plus_2_sd": 0.03
+  },
+  {
+   "comparison": "R-Z.U.all",
+   "d": [
+    0.01,
+    0.005,
+    0.01
+   ],
+   "mean": 0.008333333333333333,
+   "sd": 0.002886751345948129,
+   "mean_plus_2_sd": 0.01410683602522959
+  }
+ ],
+ "why": "S3: in U, R less Z is 0.01, 0.005, 0.01 and stays at or below 0.02. In L it is 0.03 in every seed: not above 0.05, and above 0.02: neither. The fail needs L and U (addendum 1, A.9): no fail. Nothing counts: no pass. Not decided. The spread of L is 0: no seeds."
+}

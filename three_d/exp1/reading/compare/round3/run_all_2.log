@@ -1,0 +1,16 @@
+{
+ "cases": 108,
+ "the_two_agree": 107,
+ "a_gives_the_answer": 108,
+ "b_gives_the_answer": 107,
+ "seconds": 6.0,
+ "helper_called_anew_for": 0,
+ "distinct_spread_margin_n": 61,
+ "sha256": {
+  "a/read.py": "6c207ad7cf75409d849d55f26029cea3d0fe1a3801dfd6298b732fba48718d65",
+  "b/read.py": "3668c09fdf0a789ce4fd438d0db2f8f5bd20977a2bab8c236cc19dece2b1a6da"
+ }
+}
+best_rule_is_the_prior the_two_differ_in ['S1.comparisons (one alone)', 'S1.comparisons_at_2000_steps (one alone)', 'S1.comparisons_on_five_seeds (one alone)', 'S1.cut (one alone)', 'S1.extra (one alone)', 'S1.not_read_because (one alone)', 'S1.read_at_steps (one alone)', 'S1.seeds_3_and_4 (one alone)']
+best_rule_is_the_prior b_differs_from_the_answer_in ['S1 (a row that cannot be read: two keys, to the letter)', 'S2 (a row that cannot be read: two keys, to the letter)']
+exit 0 17:10:33

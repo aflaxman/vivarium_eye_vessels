@@ -1,0 +1,14 @@
+Sat Dec  5 07:25:52 UTC 2026
+....FF......................s........................................... [ 85%]
+............                                                             [100%]
+=================================== FAILURES ===================================
+E   assert (not True)
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/h_queue_ended_while_scorers_disagree/three_d/exp1/harness/test_freeze.py:178: assert (not True)
+E   assert (not True)
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/h_queue_ended_while_scorers_disagree/three_d/exp1/harness/test_freeze.py:224: assert (not True)
+=========================== short test summary info ============================
+FAILED test_freeze.py::test_where_the_two_scorers_disagree_the_queue_has_not_ended_and_no_score_is_printed
+FAILED test_freeze.py::test_no_second_scorer_or_one_that_read_the_mask_is_no_agreement
+2 failed, 81 passed, 1 skipped in 11.54s
+exit 1
+Sat Dec  5 07:26:04 UTC 2026

@@ -1,0 +1,24 @@
+Sat Dec  5 07:11:22 UTC 2026
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/run_reader_checks.py", line 234, in <module>
+    main(sys.argv[1], sys.argv[2])
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/run_reader_checks.py", line 152, in main
+    made = volumes.scan(eye, family, q)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/a_r_set_to_1/three_d/exp1/volumes/volumes.py", line 1135, in scan
+    else _formed(eye, found)
+         ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/a_r_set_to_1/three_d/exp1/volumes/volumes.py", line 1016, in _formed
+    "noise": formed_noise(eye, found),
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/a_r_set_to_1/three_d/exp1/volumes/volumes.py", line 931, in formed_noise
+    return noise_by_zone(eye, found)["noise"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/a_r_set_to_1/three_d/exp1/volumes/volumes.py", line 888, in noise_by_zone
+    mixer = noise_mixer(r, float(found["noise_p"]), table)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/a_r_set_to_1/three_d/exp1/volumes/volumes.py", line 808, in noise_mixer
+    raise ValueError(
+ValueError: The noise of a scan is mixed along depth for r above 0 and below 1; got 1.0.
+exit 1
+Sat Dec  5 07:11:33 UTC 2026

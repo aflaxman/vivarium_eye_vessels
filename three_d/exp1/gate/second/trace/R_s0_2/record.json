@@ -1,0 +1,82 @@
+{
+ "run": "R_s0_2",
+ "arm": "R",
+ "arm_number": 0,
+ "seed": 0,
+ "generator_seed": [
+  0,
+  0,
+  2
+ ],
+ "steps": 2,
+ "network": "UNet3D 8/16/32",
+ "parameters": 88869,
+ "window": [
+  16,
+  64,
+  64
+ ],
+ "batch": 2,
+ "rate": 0.002,
+ "weight_decay": 0.0001,
+ "loss_weights": {
+  "lumen": 1.0,
+  "kind": 0.5,
+  "tail": 0.5
+ },
+ "family": "random",
+ "scans_without_tails": [],
+ "fields": [
+  6001
+ ],
+ "volumes": 2,
+ "files": [
+  {
+   "file": "volumes/random/field6001_q0.npz",
+   "sha256": "afbe7fcf2f8c166d5b8c6c9f3ca54553427f5e8f14569297ce057a7ed637dceb"
+  },
+  {
+   "file": "volumes/random/field6001_q1.npz",
+   "sha256": "7562882154fedf8a3e8a7ec171e0810b8ae90fa6331152a721651f6a88af9068"
+  }
+ ],
+ "curve": [
+  {
+   "step": 2,
+   "lumen": 1.50243,
+   "kind": 0.98496,
+   "tail": 1.15208,
+   "total": 2.57095,
+   "seconds_a_step": 2.1831
+  }
+ ],
+ "loss_first": 2.57095,
+ "loss_last": 2.57095,
+ "fixed_windows_lumen_loss": 1.3675102032721043,
+ "weights_sha256": "74b33ef83f6f60d66f6c898ac8cf3b5d67fcf6deb7412b89f6bb3d14919ab4d5",
+ "seconds_a_step_median": 2.1831,
+ "seconds": 10.9,
+ "threads": 2,
+ "torch": "2.15.0+cpu",
+ "load_average": [
+  3.85888671875,
+  3.46240234375,
+  3.35498046875
+ ],
+ "started": "2026-12-05T10:04:30Z",
+ "finished": "2026-12-05T10:04:41Z",
+ "protocol_sha256": "6350e1276309ecc5f6e6af3c09d350fd52dddf910607eca6fa13faa300df6ba4",
+ "addenda_in_force": [
+  {
+   "file": "addendum_1.md",
+   "sha256": "be3203b755e4ecc4ba641551928ba8ef0b916cd0947114415d1069a1d71b578e",
+   "digest_file_agrees": "True"
+  },
+  {
+   "file": "addendum_2.md",
+   "sha256": "afba01c66815823c2ad83b110c808fabd3af0ae383c7bc6da8fe045ff21c2007",
+   "digest_file_agrees": "True"
+  }
+ ],
+ "trial_on_a_few_volumes": true
+}

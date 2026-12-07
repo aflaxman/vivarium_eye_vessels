@@ -1,0 +1,37 @@
+{
+ "script": "check/again.py faults",
+ "eye": 6005,
+ "network": "eye6005_3mm_fovea",
+ "preset": "angiovue_3mm",
+ "nodes": 130189,
+ "nearest_two_nodes_nm": 12.213,
+ "pairs_of_nodes_within_10_nm": 0,
+ "pairs_of_nodes_within_100_nm": 2,
+ "pairs_of_nodes_within_1000_nm": 47,
+ "pairs_without_a_common_node_whose_tubes_meet_by_geometry": 46526,
+ "pairs_under_a_column_centre_by_the_authors_code": 37166,
+ "of_them_not_met_by_geometry": 0,
+ "met_by_geometry_and_under_no_column_centre": 9360,
+ "of_them_between_pieces_over_the_fine_grid": 9129,
+ "of_them_between_pieces_over_the_field": 8176,
+ "of_them_deeper_than_2p5_um": 99,
+ "deeper_than_2p5_um_and_over_the_field": 1,
+ "their_overlap_depth_um_median_and_largest": [
+  0.447,
+  49.016
+ ],
+ "pairs_through_each_other_of_the_authors_pairs": 5476,
+ "pairs_through_each_other_by_geometry": 6265,
+ "mm_of_vessel": {
+  "capillaries_of_bed_0": 76.96,
+  "capillaries_of_bed_0_centre_below_NFL_GCL": 17.287,
+  "drawn_vessels": 74.01,
+  "drawn_vessels_lower_wall_below_GCL_IPL": 0.682,
+  "drawn_vessels_lower_wall_below_IPL_INL": 0.0,
+  "capillaries_of_bed_2": 211.57,
+  "capillaries_of_bed_2_lumen_reaching_outside": 2.781,
+  "between_beds_all_kinds": 48.36,
+  "between_beds_all_kinds_by_tubes_py": 48.36
+ },
+ "seconds": 5.9
+}

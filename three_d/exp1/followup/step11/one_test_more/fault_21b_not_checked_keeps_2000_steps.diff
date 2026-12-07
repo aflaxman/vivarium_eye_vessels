@@ -1,0 +1,11 @@
+--- tree/harness/run_queue.py
++++ one_test_more/tree/harness/run_queue.py with fault 21b_not_checked_keeps_2000_steps
+@@ -401,6 +401,8 @@
+     path = places.runs_root() / "trained_out.json"
+     words = (json.loads(path.read_text()) if path.exists() else {}).get("at_2000", {})
+     late = {name for name, found in words.items() if found["word"] == "not trained out"}
++    if {name for name in words if words[name]['word'] == 'not checked'} & set(places.READINGS[reading]):
++        return STEPS
+     return TWIN if late & set(places.READINGS[reading]) else STEPS
+ 
+ 

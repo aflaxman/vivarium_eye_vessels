@@ -1,0 +1,56 @@
+=== higher: 3
+re the line allows 5 %. For the word to turn, the twin's loss would have had to be 0.27 % higher, at either number of steps.
+hest score on eye 6006. No test eye chooses anything.” (4.4). So another rule may score higher on the test eyes: “The best rule is never chosen by a score on the test eyes: another r
+ule may score higher there.” (FORMAT, 1.3). All seven rules stand in Annex 4.
+est mean score in the search on eye 6006; no test eye chose it, so another rule may score higher on the test eyes (`reading/records/FORMAT.md`, 1.3). The part `test` of `rules.json` hold
+=== improv: 0
+=== a gain: 4
+arder to earn: a pass of S1, S2, S3, S4, S4-K and S5, the words "shortcut" and "anatomy", a gain of R1.” And: “Where two readings give "fail" and "not decided", the word is "not deci
+arder to earn: a pass of S1, S2, S3, S4, S4-K and S5, the words "shortcut" and "anatomy", a gain of R1.” It is worded for the words of the reading. No text says whether it reaches to w
+econd case is said in the text: “with tails removed, stage R can refute and cannot show a gain”.
+e from arm R as it stands; and on arm R0, which was trained out, the texts allow no word 'a gain'.
+=== gains: 58
+44	- **P.** The answers of a method projected to a picture, scored against three 2D labels (lumen, large vessels, capillaries).
+57	A network that is still learning cannot be held fairly against another network. If two networks are compared after the same number of steps, the gap be
+73	- *A twin draws other windows than the run that it is held against.* The protocol's table for the builders (12.6) names the generator of the windows: “`n
+75	So the guard holds two whole trainings against each other. 'Still learning' is short for this: trained anew with twice the steps, the a
+t decided: not trained out".” The queue held the twin of 8,000 steps to the same line, against the run of 4,000 steps of seed 0. That is a reading of a short text. A third hand that c
+nd of differences stands under a sentence that says so. The report does not hold one arm against another, or an arm against a rule, in any sentence, and no table is ordered by a score. 
+“All four are declared assumptions. None is a device's volume.” The ranges were held against one raw research volume and fitted to nothing: “The measured volume is a custom swept-
+vice.” “Nothing is fitted to them. A range stays a declared assumption that was held against one volume.” (addendum 1, its head). That volume is cited there: “Data: Jie T, Ruiz 
+5. Three guards hold for every row: the arms must be trained out; a difference in artery against vein must count with and without the largest vessel; scores of lumen are given for all v
+=== helps: 1
+ot show whether the simulated wiring carries a cue for artery and vein, nor whether depth helps to tell the two apart.
+=== hurts: 0
+=== scores higher: 0
+=== finds more: 2
+15	- S1: whether the network finds more than the best rule is open.
+377	**What the word does not show.** It does not show that the network finds more than a rule. It does not show that it finds no more. The one refutation that stage S coul
+=== did better: 0
+=== does better: 0
+=== came out: 4
+word: a third hand made every test of this record again in exact arithmetic, and 'within' came out the same with the ends and without them in every difference that a test of a row reads, R
+, and the readers who held the format against the texts. One function, the test 'within', came out alike in both makings down to its names; whether the two makers kept apart cannot be sett
+he two makers are less apart than two people would be.** One function, the test 'within', came out alike in both makings down to its names. Both makings were written by workers of one kind
+ch other's'.* No silence, but a thing that cannot be settled from the files: one function came out alike in both makings (section F, item 24).
+=== turned out: 0
+=== in line with: 0
+=== shows that: 4
+ its margin and leaves it out for one that does. So an empty cell (`null`) in that column shows that the difference counted at its margin. Under the guard this is no word and no finding: a d
+er at 02:53). One file of 69,644 bytes, though the two programs are not one program. That shows that both do what the written format says on this record. It does not show by itself that the 
+ence that does not count at +m and has three or five d_i. So an empty cell of that column shows that a difference counted; section C, 'How to read this section', says what that is worth unde
+ints it to its output, the other to its error stream. No output holds it, and the harness shows that log to nobody.
+=== show that: 6
+377	**What the word does not show.** It does not show that the network finds more than a rule. It does not show that it finds no more. The one refut
+526	**What the words of S2 and S2x do not show.** They do not show that unseen physics costs the network, and they do not show that it costs nothing. They do not
+625	**What the word does not show.** It does not show that a network taught on the stack as built learns a shortcut, and it does not show that it le
+831	**What the words of S4 and S4-K do not show.** They do not show that a network taught on eyes finds lumen better than one taught on tubes with 10.6 % more cla
+ss voxels than the eyes, and they do not show that tubes teach as much. They do not show whether the simulated wiring carries a cue for arte
+ scores, begun at 02:48:06 UTC, was the first outside the queue to read them. No file can show that nobody opened a file. What the files show is this: the file `QUEUE_ENDED` holds 02:41:15 
+he voxels of a real eye.** “No real volume has a label for its voxels. So no result can show that a voxel which a network calls lumen under a tail in a real eye is lumen.” And: “A pas
+=== points to: 1
+ut and each was begun again; the queue ran on undisturbed. Amendment A26 grew from twelve points to twenty while the makings were brought to it. The queue had scored no network yet, and nob
+=== indicat: 0
+=== evidence: 2
+of one kind, from one task text and the same documents, so that their agreement is weaker evidence than the agreement of two people who work apart, and a misreading that the documents invi
+apart, as addendum 2 asks, cannot be settled from the files. So their agreement is weaker evidence than that of two people who work apart, and a misreading that the documents invite could 

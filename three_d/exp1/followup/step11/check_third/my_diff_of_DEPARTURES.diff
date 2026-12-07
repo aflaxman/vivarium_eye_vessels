@@ -1,0 +1,35 @@
+--- before_test_at_4000/DEPARTURES.md	2026-12-05 14:19:39.895837486 +0000
++++ tree/harness/DEPARTURES.md	2026-12-05 16:27:28.981486656 +0000
+@@ -1328,3 +1328,32 @@
+ coordinator fixes their SHA-256 in an amendment before any score of a test eye has been
+ read by anybody, and puts them in this folder's place only if a row needs them, and only
+ when no process of the harness runs.
++
++**Two tests more in the new test file (written at 16:27 UTC on 5 December 2026, in the
++copy).** Two tests were added to `test_step_11_at_the_steps_of_the_row.py` after
++`../followup/step11/the_mend.diff` was taken. Each is lines put in at one place: no line
++that stood there was changed or taken away, and no line of `run_queue.py` or of any other
++code changed. The first, added at 15:26 UTC after the check of the mend
++(`../followup/step11/check.json`):
++`test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps`. An arm of a
++row that is "not checked" at 2,000 steps, or has no entry there, leaves the row at 2,000
++steps, unless another arm of the same row is not trained out. The second, added at 16:22
++UTC after the second check (`../followup/step11/check_again.json`):
++`test_the_words_at_4000_steps_change_no_step_of_a_row`. On made-up files of the word
++"trained out" that have the part `at_4000`, which the queue writes once an arm was trained
++again, a row is read at the steps that follow from the words of its own arms at 2,000
++steps, whatever word stands at 4,000: a row one of whose arms was trained again for another
++row stays at 2,000 steps and gets its seeds 3 and 4 there, and a row one of whose own arms
++is not trained out at 2,000 steps is at 4,000. The two changes lie in
++`../followup/step11/one_test_more/the_one_test_more.diff` (53 lines added) and in
++`../followup/step11/test_at_4000/the_test_at_4000.diff` (36 lines added, and this
++paragraph). With these two beside it, `../followup/step11/the_mend.diff` is the whole
++change. The whole file since, on made-up runs folders: 23 passed in 234 s (15:31 to 15:35
++UTC; `../followup/step11/one_test_more/tests_step_11_with_one_test_more.log`); 23 passed in
++202 s (16:06 to 16:10 UTC, in a second copy of the same 50 files;
++`../followup/step11/check_again/second/tests_whole_file.log`); and with both tests in it 24
++passed in 188 s (16:24 to 16:27 UTC;
++`../followup/step11/test_at_4000/tests_whole_file.log`). black with 94 columns leaves the
++file as it is. The counts above this paragraph are those of their dated runs and stand as
++they are. `../followup/step11/digests_after.txt` was taken again after each of the two
++tests.

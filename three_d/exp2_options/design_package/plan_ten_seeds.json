@@ -1,0 +1,126 @@
+{
+ "seeds": 10,
+ "t": 1.833,
+ "comparisons": {
+  "P1 R less the best rule, L all": {
+   "at_4000": {
+    "above_0": 0.026,
+    "above_the_margin": 0.078,
+    "below_the_bound": -0.008
+   },
+   "at_2000": {
+    "above_0": 0.028,
+    "above_the_margin": 0.078,
+    "below_the_bound": -0.006
+   }
+  },
+  "P1 R less the best rule, L capillary": {
+   "at_4000": {
+    "above_0": 0.032,
+    "above_the_margin": 0.082,
+    "below_the_bound": -0.012
+   },
+   "at_2000": {
+    "above_0": 0.03,
+    "above_the_margin": 0.08,
+    "below_the_bound": -0.01
+   }
+  },
+  "P1 R less the best rule, U all": {
+   "at_4000": {
+    "above_0": 0.032,
+    "above_the_margin": 0.082,
+    "below_the_bound": -0.012
+   },
+   "at_2000": {
+    "above_0": 0.038,
+    "above_the_margin": 0.088,
+    "below_the_bound": -0.018
+   }
+  },
+  "P1 R less the best rule, U capillary": {
+   "at_4000": {
+    "above_0": 0.042,
+    "above_the_margin": 0.092,
+    "below_the_bound": -0.022
+   },
+   "at_2000": {
+    "above_0": 0.048,
+    "above_the_margin": 0.098,
+    "below_the_bound": -0.028
+   }
+  },
+  "P1, P2 H less the best rule, L all": {
+   "at_4000": {
+    "above_0": 0.024,
+    "above_the_margin": 0.074,
+    "below_the_bound": -0.002
+   },
+   "at_2000": {
+    "above_0": 0.022,
+    "above_the_margin": 0.072,
+    "below_the_bound": -0.002
+   }
+  },
+  "P1, P2 H less the best rule, U all": {
+   "at_4000": {
+    "above_0": 0.044,
+    "above_the_margin": 0.092,
+    "below_the_bound": -0.022
+   },
+   "at_2000": {
+    "above_0": 0.04,
+    "above_the_margin": 0.09,
+    "below_the_bound": -0.02
+   }
+  },
+  "P2 H less R, L all": {
+   "at_4000": {
+    "above_0": 0.042,
+    "above_the_margin": 0.092,
+    "below_the_bound": 0.008
+   },
+   "at_2000": {
+    "above_0": 0.04,
+    "above_the_margin": 0.088,
+    "below_the_bound": 0.012
+   }
+  },
+  "P2 H less R, U all": {
+   "at_4000": {
+    "above_0": 0.06,
+    "above_the_margin": 0.11,
+    "below_the_bound": -0.01
+   },
+   "at_2000": {
+    "above_0": 0.062,
+    "above_the_margin": 0.112,
+    "below_the_bound": -0.012
+   }
+  },
+  "P3 R less N, L all": {
+   "at_4000": {
+    "above_0": 0.022,
+    "above_the_margin": 0.044,
+    "below_the_bound": -0.004
+   },
+   "at_2000": {
+    "above_0": 0.024,
+    "above_the_margin": 0.044,
+    "below_the_bound": -0.004
+   }
+  },
+  "P3 R less N, U all": {
+   "at_4000": {
+    "above_0": 0.028,
+    "above_the_margin": 0.048,
+    "below_the_bound": -0.008
+   },
+   "at_2000": {
+    "above_0": 0.036,
+    "above_the_margin": 0.056,
+    "below_the_bound": -0.016
+   }
+  }
+ }
+}

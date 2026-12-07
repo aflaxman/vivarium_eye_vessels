@@ -1,0 +1,35 @@
+Sat Dec  5 07:22:51 UTC 2026
+........................................F..FF........................... [ 82%]
+.......F.......                                                          [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert ['G_um', 'W_u...um', 'f', ...] == ['W_um', 'G_u...um', 'f', ...]
+      
+      At index 0 diff: 'G_um' != 'W_um'
+      Use -v to get more diff
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/g_first_seven_draws_in_another_order/three_d/exp1/volumes/test_volumes.py:144: AssertionError: assert ['G_um', 'W_u...um', 'f', ...] == ['W_um', 'G_u...um', 'f', ...]
+E   AssertionError: assert (['G_um', 'W_u...um', 'f', ...] == ['W_um', 'G_u...um', 'f', ...]
+      
+      At index 0 diff: 'G_um' != 'W_um'
+      Use -v to get more diff)
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/g_first_seven_draws_in_another_order/three_d/exp1/volumes/test_volumes.py:249: AssertionError: assert (['G_um', 'W_u...um', 'f', ...] == ['W_um', 'G_u...um', 'f', ...]
+E   assert [15.204794252...78400272, ...] == [14.207942579...78400272, ...]
+      
+      At index 0 diff: 15.204794252389894 != 14.207942579723305
+      Use -v to get more diff
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/g_first_seven_draws_in_another_order/three_d/exp1/volumes/test_volumes.py:316: assert [15.204794252...78400272, ...] == [14.207942579...78400272, ...]
+E   AssertionError: ('random', 0)
+    assert {'volume': '6...add6864921c5'} == {'volume': 'b...1f13fc6192e2'}
+      
+      Differing items:
+      {'volume': '6cc8c210da71e51615df2f5d8dc4b7a28d95af9fee4abaee58fde3427200492f'} != {'volume': 'b1d43c6ffc5012847bf1882d03a6449becff3eaece02687646edc38ecde4c47d'}
+      {'tail_free': '85ef2887a8561823a7d7421f3a44c13302d227ae54ab59cdb190add6864921c5'} != {'tail_free': 'd3b14fede912e1b8d9660f8bc9fbdc9de0cc205f755d63bde9f81f13fc6192e2'}
+      Use -v to get more diff
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/g_first_seven_draws_in_another_order/three_d/exp1/volumes/test_volumes.py:1079: AssertionError: ('random', 0)
+=========================== short test summary info ============================
+FAILED test_volumes.py::test_the_table_holds_the_numbers_of_addendum_1 - Asse...
+FAILED test_volumes.py::test_the_numbers_of_a_scan_are_drawn_in_the_addendums_order
+FAILED test_volumes.py::test_a_scan_draws_the_same_first_seven_uniform_numbers_as_before
+FAILED test_volumes.py::test_a_scan_with_r_0_and_version_2s_numbers_has_the_bytes_of_the_old_maker
+4 failed, 83 passed in 136.02s (0:02:16)
+exit 1
+Sat Dec  5 07:25:07 UTC 2026

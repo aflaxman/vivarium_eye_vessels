@@ -1,0 +1,41 @@
+  **Decided at 10:56 UTC on 5 December 2026, after the two reviews, the stage that fixes and the last check
+  returned** (`wip/octa-instrument` at 772b677, 38 commits on the core's 7315828; 3,064 tests pass, also with the
+  package installed from a built wheel; the last check says 'ready with small fixes', and its five small fixes are
+  made on the branch before the merge). The branch is taken as built. Where the built code and this text differ,
+  the code holds, and these places of the text read from now on as follows:
+  - *3.9 and T-A12.* psi = 1 for a zone without thickness only in a slab whose rule holds the rule of the zone:
+    the slab begins at the upper bound of the zone or further in and ends at its lower bound or further out (two
+    bounds at one surface by their offsets, at different surfaces by the order of the surfaces). The sentence 'also
+    where Z has no thickness there' is gone. The rule compares rules, not depths at a place, so the answer does not
+    depend on the place. T-A12 has a deep slab over a pit.
+  - *6.4.* The level of the labels has a floor of 0.001 V. It acts in a scan without static noise whose black lies
+    a grey level or more below 0, which the black shift of a drawn scan brings about in about 3 scans of 10 on
+    five presets. The built deep label reaches a Dice of 0.92 against the range of A5.
+  - *7.3.* The columns as built: `blink_bands` for the blinks; added `field_mm`, `pixels`, `pixel_um`,
+    `network_nodes`, `network_segments`, `lumen_outside_slabs`, `notes`, and `trait_<name>` and
+    `anat_<name>` for the traits and landmarks of an eye. `meta.json` of a folder of the harness carries the key
+    `notice`.
+  - *T-L7.* Within the reach of the smoothing (2 pixels), not 'exactly'.
+  - *Point 2 of 17:33.* The shares are 13.5 % (`plex_3mm`), 9.1 % (`plex_6mm`) and 5.0 % (`angiovue_6mm_hd`);
+    the number given there for the fourth preset stands.
+  - *6.5, step 3.* More than half of the length of the pieces.
+  - *3.10.* tau on the tissue of the slab, clamped at the inner surface.
+  - *3.5.* `Plan.blinks` and `strips_drawn`; public as well: `acquire.check_scan`, `acquire.ends_of_filter`,
+    `scene.check_preset`.
+  - *3.14 and point 5 of 17:33.* The bound of a pattern is 512 A-scans a side and pictures of 1,024 pixels (measured:
+    640 A-scans took 2,108 MB on `plex_6mm` with a scan whose beam is laid again; at the bound a scene of 6 mm
+    with 430,000 pieces, two scans and their labels took 1.7 to 1.9 GB). What the chain or the networks would
+    refuse is refused before anything is written, as a usage error (exit code 2): no network or more than one for
+    an eye and a field, a description that cannot be read, a network of the other kind than `--legacy-networks`
+    says, a flow that is solved or not against `--flow`, a preset that the chain cannot compute with, a drawn scan
+    that it would refuse. A run that ends later ends with exit code 1 and leaves `run.json`.
+  - *Also as built:* the notice rule holds over `tests/` with two files that may name the two sets; the terms of
+    OCTA-500 are entered by the name of its licence (Creative Commons Attribution 4.0, with the obligation to cite
+    one of its papers; read at its host on 5 December 2026); `--eye-digits` refuses fewer digits than the largest
+    eye of a command has; the tests run as two processes (1.4 and 1.8 GB), because three label tests of the
+    anatomy scorecard hold 2.0 GB in one; the check of a scan takes milliseconds with the six presets and 0.6 to
+    0.7 s a scan with a speckle correlated in depth, which no preset has.
+  - *Not changed by any of it:* no number of a preset, of the randomiser or of a policy; the 1.5 of the three
+    presets under the notice stays 'to be fitted again'; the layout of a data set is still format version 1, of
+    which no data set has left the machine.
+

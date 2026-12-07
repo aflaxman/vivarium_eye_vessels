@@ -1,0 +1,271 @@
+@@@ CHANGE head-status | followed through | R22, R33 | the head, Status | The text has a third file of rulings and stands on the text that the two checks read: the head names both by digest, says what the third rulings answer and where the record of this mend lies. The time is read from the clock by the command that writes the text.
+@@@ OLD
+**Status.** Written 2026-12-06 11:21:42 (UTC; the clock was read in the command that put this
+time here). This text replaces the draft of the same name (`draft/text_of_step_0.md`, SHA-256
+`23573aa4043e8fd3cbb111251a4b6b461ec41c3cc0ed2a5ab031e8dc03f43a3b`)
+and the mended text that followed it (kept to the byte as `final/mended_text_of_step_0.md`,
+SHA-256 `ab8e839b7c8809c6e13bc06890e8f2c99d0c184244f2bc1d6b66723133bde1dc`).
+What two readings of the draft found, and what was changed for each finding, stands in
+`attack_run/attack.json`, `attack_validity/attack.json` and `mend.json`. What the draft, its
+readings and the mend had left to the coordinator is decided by the coordinator's rulings, which
+stand in two files: rulings 1 to 15 in `RULINGS_OF_THE_COORDINATOR_0959.md` (SHA-256
+`c690e0731ee76158a53f06f8c79800237aec40506fc3a25138dc233b08da423e`) and rulings 16 to 21 in
+`RULINGS_OF_THE_COORDINATOR_1045.md` (SHA-256
+`611eaa8db625f4c7c82b6347ba12cf9cc2b8eccafff24c309b21855ce7205bbb`).
+This text carries them, and 0.4 says where; what was changed in the mended text for each ruling
+stands in `final/apply.json`. **When this text was written, nothing of the step
+had been built, grown, made, trained or scored.** It becomes the fixed text when a file with its
+SHA-256 stands beside it. From then on it is not changed.
+@@@ NEW
+**Status.** Written @@WRITTEN@@ (UTC; the clock was read in the command that put this
+time here). This text replaces the draft of the same name (`draft/text_of_step_0.md`, SHA-256
+`23573aa4043e8fd3cbb111251a4b6b461ec41c3cc0ed2a5ab031e8dc03f43a3b`),
+the mended text that followed it (kept to the byte as `final/mended_text_of_step_0.md`,
+SHA-256 `ab8e839b7c8809c6e13bc06890e8f2c99d0c184244f2bc1d6b66723133bde1dc`)
+and the text that carried rulings 1 to 21 (kept to the byte as `final/text_of_step_0.md`,
+SHA-256 `ab5621cad6a14e7f58e21568000c1698e18df04a16a990601843b566d59efa38`).
+What two readings of the draft found, and what was changed for each finding, stands in
+`attack_run/attack.json`, `attack_validity/attack.json` and `mend.json`. What the draft, its
+readings and the mend had left to the coordinator is decided by the coordinator's rulings, which
+stand in three files: rulings 1 to 15 in `RULINGS_OF_THE_COORDINATOR_0959.md` (SHA-256
+`c690e0731ee76158a53f06f8c79800237aec40506fc3a25138dc233b08da423e`), rulings 16 to 21 in
+`RULINGS_OF_THE_COORDINATOR_1045.md` (SHA-256
+`611eaa8db625f4c7c82b6347ba12cf9cc2b8eccafff24c309b21855ce7205bbb`) and rulings 22 to 33 in
+`RULINGS_OF_THE_COORDINATOR_1207.md` (SHA-256
+`dac092721eb98560a84dde129767922bae3847cca1d020204137a329a7a56fc2`).
+Rulings 22 to 33 answer two checks of the text that carried rulings 1 to 21
+(`final_check_rulings/check.json` and `final_check_builder/check.json`: thirty findings, each
+with words to put instead).
+This text carries all the rulings, and 0.4 says where. What was changed in the mended text for
+each ruling stands in `final/apply.json`; what was changed for each finding of the two checks,
+in `final2/apply.json` and `final2/changed_passages.md`.
+**When this text was written, nothing of the step
+had been built, grown, made, trained or scored.** It becomes the fixed text when a file with its
+SHA-256 stands beside it. From then on it is not changed.
+@@@ END
+
+@@@ CHANGE head-word-after-a-stop | finding | builder 6 (2); R26 | the head, An addendum | The gate and the script of the stops have to tell the coordinator's word from other lines: the word gets a place and fixed words. Fitted: by 7.4 none of its stops ends the plan, so a stop of 7.4 has the words "the step goes on" or "the step does not go on".
+@@@ OLD
+7.1, that the plan ends. It changes no seed, no asked scan, no bound and no sentence of sections
+7 and 8.
+@@@ NEW
+7.1, that the plan ends. It changes no seed, no asked scan, no bound and no sentence of sections
+7 and 8. The word stands in `LOG.md`, written by a command that reads the clock, in these words
+(ruling 26): "Word of the coordinator after the stop of 7.1: the plan ends. <time>"; or "Word
+of the coordinator after the stop of 7.1 [or 7.4]: the step goes on: <how>. <time>"; or, after
+a stop of 7.4, "Word of the coordinator after the stop of 7.4: the step does not go on.
+<time>".
+@@@ END
+
+@@@ CHANGE head-proposals-marked | finding | builder 21; R30 | the head, What holds | Five proposals of 14.2 carry no mark where they stand; the sentence now says so.
+@@@ OLD
+neither the rules nor the rulings decide, the text proposes: such a sentence is marked
+*(proposal)*, and section 14 lists every one. A number that is a judgement is called a
+judgement.
+@@@ NEW
+neither the rules nor the rulings decide, the text proposes: such a sentence is marked
+*(proposal)*, or stands in a passage that section 14 names as a proposal; section 14 lists
+every one. A number that is a judgement is called a judgement.
+@@@ END
+
+@@@ CHANGE places-the-rulings | followed through | R22 | 0.1, the row of the rulings | Three files of rulings, not two.
+@@@ OLD
+| the rulings | `RULINGS_OF_THE_COORDINATOR_0959.md` (rulings 1 to 15) and `RULINGS_OF_THE_COORDINATOR_1045.md` (rulings 16 to 21), both in `S/three_d/exp2/step0`; "ruling 5" names one of them |
+@@@ NEW
+| the rulings | `RULINGS_OF_THE_COORDINATOR_0959.md` (rulings 1 to 15), `RULINGS_OF_THE_COORDINATOR_1045.md` (rulings 16 to 21) and `RULINGS_OF_THE_COORDINATOR_1207.md` (rulings 22 to 33), all three in `S/three_d/exp2/step0`; "ruling 5" names one of them |
+@@@ END
+
+@@@ CHANGE rulings-how-many | followed through | R22 | 0.4, first paragraph | Thirty-three rulings in three files; what the third rulings answer.
+@@@ OLD
+Twenty-one rulings stand in two files (named at the head of this text). Rulings 1 to 15 were
+written after the draft and its two readings. Rulings 16 to 21 were written after the mend; they
+answer the twenty points that the mend had put to the coordinator (`mend.json`). Together they
+decide what had been left to the coordinator. Two of them change a rule of 0.3:
+@@@ NEW
+Thirty-three rulings stand in three files (named at the head of this text). Rulings 1 to 15 were
+written after the draft and its two readings. Rulings 16 to 21 were written after the mend; they
+answer the twenty points that the mend had put to the coordinator (`mend.json`). Rulings 22 to
+33 were written after two checks of the text that carried rulings 1 to 21; they answer the
+thirty findings of those checks. Together they
+decide what had been left to the coordinator. Two of them change a rule of 0.3:
+@@@ END
+
+@@@ CHANGE rulings-table | finding | rulings-check 7 (d); R30; and followed through for R22 to R33 | 0.4, the table of the rulings | "Brief" is a word of how work is handed out and goes from row 21. The table gets a row for each of rulings 22 to 33, with where it is carried.
+@@@ OLD
+| 21 | nobody installs the package again in `/opt/vev` while the step runs; the three closed files are named as closed in every later brief | 3.4, 7.1 |
+@@@ NEW
+| 21 | nobody installs the package again in `/opt/vev` while the step runs; the coordinator names the three closed files as closed to whoever writes or reads for the second experiment later | 3.4, 7.1 |
+| 22 | every finding of the two checks of the text that carried rulings 1 to 21 is taken, with the words that its check gives unless a ruling says otherwise | the places that rulings 23 to 32 name below; what the third rulings left to this text stands in 14.1; finding by finding in `final2/apply.json` |
+| 23 | the seal: what the result can say of it, and what the step cannot show; a mark with the kept weights; the coordinator's part | 2.3, 6.3, 9.1, 9.2, 9.4, section 13 |
+| 24 | a new script, `second_step0.py`, calls the second scorer once for every look and end, with `--cells`; what is written into `sealed/`; the moves, the spreads and m are formed from the scores of the first scorer | 2.3, 2.4, 6.2, 6.5, 10.1, 11.1 |
+| 25 | the gate is called three times; what can only show after its third call is held by the program of the moves and by the result; what the runner writes and holds | 2.3, 6.4, 6.5, 9.1, 9.2, 10.4, 11.1, 11.2, 11.3 |
+| 26 | what the gate reads has a file and fixed words: the reading of the changed copies, the coordinator's lines and words, what a process printed, that nothing under 3D-1 was written, and `legacy` of every field | the head of this text, 2.3, 4.2, 9.1, 10.3, 11.1, 11.2, 11.3 |
+| 27 | the closed places are named by path | 2.3, 11.1 |
+| 28 | a sixth role, `copy`; what a process of `make` may also read; the runner has no guard; which Python runs what | 2.3, 2.4, 11.1 |
+| 29 | the memory of a training: measured in the rehearsal, written at the third call of the gate, and held before the two runs | 11.2 |
+| 30 | the small things, each as its check words it | the head of this text, 0.4, section 1, 2.3, 3.3, 3.4, 4.4, 5.1, 5.2, 6.2 to 6.5, 7.1, 7.2, 7.4, 8.2, 9.1, 9.2, 9.4, 10.3, 10.4, 11.1, 11.2 |
+| 31 | one clause in the fixed sentence of the second count: "as far as is known" | 3.3, 5.2 |
+| 32 | the hours and the disk are worked out again | 10.1, 10.2, 10.4 |
+| 33 | how this text is read once more before it is fixed | no sentence of the step; what that reading writes is among the files of 9.1 that are older than the digest file |
+@@@ END
+
+@@@ CHANGE c4-two-numbers-section-1 | finding | rulings-check 2 (with builder 22); R30 | section 1, No rule is scored | C4 returns two numbers of the kind, not one number under two names; both are dropped.
+@@@ OLD
+  against the truth inside itself. By ruling 4 it is run on threshold and training eyes, its
+  inner number is dropped, and it is never computed on a development eye (4.4).
+@@@ NEW
+  against the truth inside itself. By ruling 4 it is run on threshold and training eyes, its
+  inner L of a threshold, with and without the one-line rule, is dropped, and it is never
+  computed on a development eye (4.4).
+@@@ END
+
+@@@ CHANGE table-places-fourth-list | followed through | builder 20; R30 | 2.3, the table of the changed copies, `places.py` | The eight numbers that are set aside stand in the file as a fourth list (11.1, point 3); the table of what may change says so.
+@@@ OLD
+the three lists of eyes (section 3); one arm, R, with the number 0 and the family `random`;
+@@@ NEW
+the three lists of eyes (section 3) and, as a fourth list, the eight numbers that are set aside (11.1, point 3); one arm, R, with the number 0 and the family `random`;
+@@@ END
+
+@@@ CHANGE table-places-closed-and-roles | followed through | builder 7, builder 10; R27, R28 | 2.3, the table of the changed copies, `places.py` | The closed places are named by path in 11.1, and the roles are six.
+@@@ OLD
+the 136 volumes (section 4); the closed places; the roles (below);
+@@@ NEW
+the 136 volumes (section 4); the closed places, by the paths of 11.1, point 3; the six roles (below);
+@@@ END
+
+@@@ CHANGE table-train-option-and-record | followed through | builder 18, builder 5; R23, R25, R30 | 2.3, the table of the changed copies, `train.py` | What 6.3, 9.4 and 11.1 now ask of the copy has to be among what it may change: the mark before the first kept file, a line of its own in the log for every kept file, and in the record the SHA-256 of the script as the runner took it.
+@@@ OLD
+and nothing else of the option differs; the record: the digest of this text in the place of 3D-1's protocol and addenda, the niceness, the two thread variables and the peak memory of the process,
+@@@ NEW
+and nothing else of the option differs; with the option a run writes the mark of 9.4 into `kept/` before its first kept file, and one line of its own into the log after every kept file; the record: the digest of this text in the place of 3D-1's protocol and addenda, the niceness, the two thread variables, the SHA-256 of the script as the runner took it (11.1, point 2) and the peak memory of the process,
+@@@ END
+
+@@@ CHANGE table-train-log-lines | followed through | builder 18; R30 | 2.3, the table of the changed copies, `train.py`, what may not change | The log gets a line of its own for every kept file, so what may not change is said of the lines of the loss.
+@@@ OLD
+window 16 x 64 x 64 and batch 2; the log every 50 steps;
+@@@ NEW
+window 16 x 64 x 64 and batch 2; the lines of the loss in the log, one every 50 steps;
+@@@ END
+
+@@@ CHANGE table-looks-what-a-scorer-is-handed | finding | builder 2; R24 | 2.3, the table of the changed copies, `evaluate.py` | The score without a threshold cannot be made from two marks: the scorer's score of a volume is handed the marks, and that score is made once from the lumen answer.
+@@@ OLD
+a scorer is handed the two lumen marks of a volume and nothing else (no tail label, no answer on the kind, no projected answer); every score and every mark
+@@@ NEW
+the scorer's score of a volume (`scores.score_volume`) is handed the two lumen marks and nothing else (no tail label, no answer on the kind, no projected answer), and the score without a threshold is made once, by `scores.area_under_precision_recall`, from the lumen answer before any cut; of what the scorer gives only the names of 6.2 are written; every score and every mark
+@@@ END
+
+@@@ CHANGE table-cache-legacy | finding | builder 6 (5); R26 | 2.3, the table of the changed copies, `make_cache.py` | No script was given the look at `legacy` that 4.2 asks for, nor a file to write it into.
+@@@ OLD
+the list of digests names this text; the mark of 9.4 is written before the first volume |
+@@@ NEW
+the list of digests names this text; it reads `scene.legacy` of every field, stops where it is true and writes it into `cache/digests.json`; the mark of 9.4 is written before the first volume |
+@@@ END
+
+@@@ CHANGE roles-sixth-role | finding | builder 10; R28 | 2.3, the roles of the step | The copy script fitted no role, and `stops_step0.py` reads what another process wrote. Fitted: the copy script reads the originals that 2.2 and 2.3 hold by digest; those sections also name files that are not copied.
+@@@ OLD
+a file of a test eye. The step has no test eye, so its roles are made anew *(proposal)*:
+
+| role | which processes | what it may open, beside its code and what it writes itself |
+|---|---|---|
+| `make` | growing; the cache; the checks; the counts; `stops_step0.py` | the grower, to read; `frozen/`; the networks; `cache/` |
+@@@ NEW
+a file of a test eye. The step has no test eye, so its roles are made anew *(proposal)*; ruling
+28 adds the role `copy` and what a process of `make` may also read:
+
+| role | which processes | what it may open, beside its code and what it writes itself |
+|---|---|---|
+| `copy` | the copy script (2.6) | the originals that 2.2 and 2.3 hold by digest, where they lie, to read; it writes `frozen/` |
+| `make` | growing; the cache; the checks; the counts; `stops_step0.py` | the grower, to read; `frozen/`; the networks; `cache/`; and, to read, `eyes.json`, `checks/` and `counts/` |
+@@@ END
+
+@@@ CHANGE roles-look | finding | builder 3; R24 | 2.3, the roles of the step, `look` | The second scorer is called by `second_step0.py`, with `--cells` at every call; both scripts of a look add to `looks.json`.
+@@@ OLD
+| `look` | `looks_step0.py` and the second scorer | the kept weights;
+@@@ NEW
+| `look` | `looks_step0.py`, and `second_step0.py`, which calls the second scorer | the kept weights;
+@@@ END
+
+@@@ CHANGE roles-look-cells | finding | builder 3; R24 | 2.3, the roles of the step, `look` | With `--cells` at every call the second scorer always reads the networks of the development eyes. Fitted: `looks.json` is written by two processes of the role, so the row names it.
+@@@ OLD
+the networks of the development eyes, where the second scorer makes "the scan could show" itself; `sealed/`, to write scores and marks and, for the second scorer, to read the marks; never a held volume of a threshold eye |
+@@@ NEW
+the networks of the development eyes, from which the second scorer makes "the scan could show" itself at every call; `sealed/`, to write scores and marks and, for the second scorer, to read the marks; `looks.json` of its run, to which each of the two scripts adds; never a held volume of a threshold eye |
+@@@ END
+
+@@@ CHANGE roles-moves | finding | builder 5; R25 | 2.3, the roles of the step, `moves` | The program of the moves holds the three ties of 6.4 from the records and the logs of the runs; its role has to let it read them.
+@@@ OLD
+| `moves` | `moves_step0.py`, the one program that forms the differences | `sealed/`, to read; `looks.json` of the two runs and of the rehearsal, for the digests of the sealed files |
+@@@ NEW
+| `moves` | `moves_step0.py`, the one program that forms the differences | `sealed/`, to read; `looks.json` of the two runs and of the rehearsal, for the digests of the sealed files; `record.json` and `log.jsonl` of the same runs, for the three ties of 6.4 |
+@@@ END
+
+@@@ CHANGE roles-runner-and-eyes-json | finding | builder 10, builder 20; R28, R30 | 2.3, below the table of the roles | The runner has no role and no guard. Fitted twice: the runner also reads the script whose SHA-256 it takes (ruling 25), and every role may read `eyes.json`, because the fourth list of `places_step0.py` is read against it.
+@@@ OLD
+Every role is refused the closed places and every path of the closed range (11.1, point 3). No
+role but `look` and `moves` may open a path under `sealed/`.
+@@@ NEW
+Every role is refused the closed places and every path of the closed range (11.1, point 3). No
+role but `look` and `moves` may open a path under `sealed/`. Every role may read `eyes.json`:
+`places_step0.py` looks there for the refusal of a seed (11.1, point 3). The runner has no
+guard and no role (ruling 28): beside the script that it starts, whose SHA-256 it takes (11.1,
+point 2), it opens `LOG.md` and `opened/` alone.
+@@@ END
+
+@@@ CHANGE pythons-which-runs-what | finding | builder 10; R28 | 2.4, first point | No Python was named for the runner, the copy script, the gate, three scripts and the tests; the Python that holds PyTorch has no pytest, so its tests need a runner of their own.
+@@@ OLD
+- `/opt/vev/bin/python -B` runs the grower, the maker, the truth, the checks, the counts and the
+  second scorer. The Python that holds PyTorch is `S/octa/eval/venv/bin/python -B`, as in 3D-1
+  (its protocol, "Places"). The records of 3D-1 name PyTorch 2.15.0+cpu. It runs the trainings,
+  the rehearsal and the looks. That Python is run, with the libraries of its own folder
+@@@ NEW
+- `/opt/vev/bin/python -B`, the instrument's Python, runs the grower, the maker, the truth, the
+  checks, the counts and the second scorer. It also runs the runner, the copy script, the gate,
+  `stops_step0.py`, `moves_step0.py`, `result_step0.py`, `second_step0.py` and the tests that
+  need no PyTorch (ruling 28).
+  The Python that holds PyTorch is `S/octa/eval/venv/bin/python -B`, as in 3D-1
+  (its protocol, "Places"). The records of 3D-1 name PyTorch 2.15.0+cpu. It runs the trainings,
+  the rehearsal and the looks, as far as `looks_step0.py` makes them; the tests of
+  `train_step0.py` and of `looks_step0.py` are run by `run_torch_tests_step0.py` under it.
+  That Python is run, with the libraries of its own folder
+@@@ END
+
+@@@ CHANGE texts-third-rulings | followed through | R22 | 2.5, the table of the files held by digest | The third file of rulings is held by digest like the two others.
+@@@ OLD
+| `S/three_d/exp2/step0/RULINGS_OF_THE_COORDINATOR_1045.md` | `611eaa8db625f4c7c82b6347ba12cf9cc2b8eccafff24c309b21855ce7205bbb` | rulings 16 to 21 (0.4) |
+@@@ NEW
+| `S/three_d/exp2/step0/RULINGS_OF_THE_COORDINATOR_1045.md` | `611eaa8db625f4c7c82b6347ba12cf9cc2b8eccafff24c309b21855ce7205bbb` | rulings 16 to 21 (0.4) |
+| `S/three_d/exp2/step0/RULINGS_OF_THE_COORDINATOR_1207.md` | `dac092721eb98560a84dde129767922bae3847cca1d020204137a329a7a56fc2` | rulings 22 to 33 (0.4) |
+@@@ END
+
+@@@ CHANGE like-of-the-prototype-fields | ruling | R31 (rulings-check 6) | 3.3, way (a) | Which rule drew the fields of 3D-1 could not be checked; 3.3 says of "the like of the prototype fields" what the fixed sentence of 5.2 now says.
+@@@ OLD
+of the layers are the defaults. Such a network is the like of the prototype fields. The third
+line then reads:
+@@@ NEW
+of the layers are the defaults. Such a network is the like of the prototype fields as far as is
+known (which rule drew the fields of 3D-1 could not be checked). The third line then reads:
+@@@ END
+
+@@@ CHANGE scratch-named-in-3-3 | followed through | builder 14; R30 | 3.3, the twelve networks | 9.1 now has a row for the scratch place; the text names it where it is first used.
+@@@ OLD
+written to a scratch place in the step's folder, grown twice like every network of the step
+(3.4), counted, and removed; its digests stay in `eyes.json`.
+@@@ NEW
+written to a scratch place in the step's folder, `scratch/`, grown twice like every network of
+the step (3.4), counted, and removed; its digests stay in `eyes.json`.
+@@@ END
+
+@@@ CHANGE refusal-into-eyes-json | followed through | builder 20; R30 | 3.3, a seed that the package refuses | The fourth list of `places_step0.py` is read against the refusal in `eyes.json` (11.1, point 3); 3.3 did not say where the refusal is written.
+@@@ OLD
+refusal is written with the package's own words, and the lowest number that is set aside for
+@@@ NEW
+refusal is written with the package's own words into `eyes.json` (11.1, point 3), and the
+lowest number that is set aside for
+@@@ END
+
+@@@ CHANGE scratch-named-in-3-4 | followed through | builder 14; R30 | 3.4, the second growth | The same name for the place of the second growths.
+@@@ OLD
+second writes into a scratch place inside the step's folder, takes the SHA-256 of its four
+@@@ NEW
+second writes into `scratch/` inside the step's folder, takes the SHA-256 of its four
+@@@ END

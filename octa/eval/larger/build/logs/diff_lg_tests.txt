@@ -1,6 +1,6 @@
 --- e27d_originals/dr_tests.py	2026-12-04 11:43:29.363337898 +0000
-+++ lg_tests.py	2026-12-04 18:22:56.869553992 +0000
-@@ -1,19 +1,23 @@
++++ lg_tests.py	2026-12-04 19:06:52.608732306 +0000
+@@ -1,21 +1,26 @@
 -"""The planted tests of the experiment on two draws that need NO PyTorch. They write tests_out/results.json.
 +"""The planted tests of the experiment with a wider network (E35) that need NO PyTorch. They write tests_out/results.json.
  
@@ -32,8 +32,11 @@
 +import tempfile
  import time
  import types
++import zipfile
  from pathlib import Path
-@@ -24,10 +28,18 @@
+ 
+ sys.dont_write_bytecode = True
+@@ -24,10 +29,18 @@
  import fd_plan  # noqa: E402
  
  RESULTS = fd_paths.TESTS_OUT / "results.json"
@@ -54,7 +57,7 @@
  
  
  def utc() -> str:
-@@ -35,8 +47,9 @@
+@@ -35,8 +48,9 @@
  
  
  def code_state() -> dict:
@@ -66,7 +69,7 @@
  
  
  class Section:
-@@ -61,7 +74,7 @@
+@@ -61,7 +75,7 @@
          fd_paths.TESTS_OUT.mkdir(parents=True, exist_ok=True)
          doc = json.loads(RESULTS.read_text()) if RESULTS.exists() else {"sections": {}}
          doc["sections"][self.name] = {"checks": self.checks, "code_sha256": code_state(), "ended_utc": utc(),
@@ -75,7 +78,7 @@
          tmp = RESULTS.with_suffix(".tmp")
          tmp.write_text(json.dumps(doc, indent=1))
          tmp.replace(RESULTS)
-@@ -77,9 +90,9 @@
+@@ -77,9 +91,9 @@
      import paths
  
      s = Section("guards")
@@ -88,7 +91,7 @@
      refuse, allow = [], []
      for n in range(31, 56):
          refuse += [paths.GIARRATANO / "original_images" / f"{n}.png", paths.GIARRATANO / "segmented_images" / f"{n}.png"]
-@@ -95,8 +108,9 @@
+@@ -95,8 +109,9 @@
      refuse.append(paths.OCTA500_3M / "val" / "image" / "10301.bmp")  # a training eye planted in the validation folder
      for n in (1, 21, 22, 30):
          allow.append(paths.GIARRATANO / "original_images" / f"{n}.png")
@@ -100,7 +103,7 @@
      n_ref = 0
      for p in refuse:
          try:
-@@ -111,7 +125,8 @@
+@@ -111,7 +126,8 @@
              n_ok += 1
          except g.GuardError:
              pass
@@ -110,7 +113,7 @@
      g.install()
      import datasets
  
-@@ -124,10 +139,17 @@
+@@ -124,10 +140,17 @@
      def sample(sid: str, group: str | None = None, image=None):  # noqa: ANN001, ANN202
          return types.SimpleNamespace(sid=sid, group=group or sid, image=rng.random((8, 8)).astype("float32") if image is None else image)
  
@@ -129,7 +132,7 @@
      s.refused("a VALIDATION image among the trained is refused", lambda: g.check_run(split, [sample("10301"), sample("10441")], val), g.GuardError)
      s.refused("a TEST image among the trained is refused", lambda: g.check_run(split, [sample("10451")], val), g.GuardError)
      s.refused("a TEST image among the scored is refused", lambda: g.check_run(split, [sample("10301")], val + [sample("10451")]), g.GuardError)
-@@ -138,6 +160,33 @@
+@@ -138,6 +161,33 @@
      s.refused("a scored picture that is, pixel for pixel, a trained one is refused",
                lambda: g.check_run(split, [sample("10301", image=same)], [sample(split["val"][0], image=same.copy())] + val[1:]), g.GuardError)
      s.refused("check_scored refuses a test eye among the scored", lambda: g.check_scored(split, val[:-1] + [sample("10451")]), g.GuardError)
@@ -163,7 +166,7 @@
      return s.save()
  
  
-@@ -152,133 +201,325 @@
+@@ -152,133 +202,339 @@
  
      g.install()
      import datasets
@@ -524,6 +527,13 @@
 +    return json.loads(path.read_text()) if path.exists() else None
 +
 +
++def archive_entries(path: Path) -> dict[str, str]:
++    """The SHA-256 of every entry of a file that torch.save wrote, under the entry's path WITHOUT its first folder. torch.save names
++    that folder after the file, so one network saved under two file names gives two files of different bytes with the same entries."""
++    with zipfile.ZipFile(path) as z:
++        return {name.split("/", 1)[1]: hashlib.sha256(z.read(name)).hexdigest() for name in z.namelist()}
++
++
 +def gate_section() -> bool:
 +    """THE GATE (design, section 4.8): all on training-side numbers and on records made again; none on a validation score of the wider network."""
 +    s = Section("gate")
@@ -556,7 +566,14 @@
 +    s.check("the small network pre-trained on U with seed 0 by this experiment's route has its record and its file", pre is not None and file.exists() and pre.get("addendum_sha256") == sha)
 +    if pre is not None and file.exists():
 +        got = hashlib.sha256(file.read_bytes()).hexdigest()
-+        s.check(f"the file is the saved network bit for bit (SHA-256 {gt['pretraining_check']['sha256'][:8]}...)", got == gt["pretraining_check"]["sha256"] == pre["weights"]["sha256"], got)
++        saved = Path(plan["starts"][TEST]["unet"]["U_s0"]["file"])
++        s.check(f"the file is the one its record names, and the saved file it is held against has the plan's SHA-256 ({gt['pretraining_check']['sha256'][:8]}...)",
++                got == pre["weights"]["sha256"] and hashlib.sha256(saved.read_bytes()).hexdigest() == gt["pretraining_check"]["sha256"] == plan["starts"][TEST]["unet"]["U_s0"]["sha256"], got)
++        mine, saved_entries = archive_entries(file), archive_entries(saved)
++        other = sorted(k for k in set(mine) | set(saved_entries) if mine.get(k) != saved_entries.get(k))
++        s.check(f"the network is the saved network bit for bit: each of the {len(saved_entries)} entries of the saved file's archive (the pickled structure, every tensor, the version and "
++                "byte-order entries) has the same bytes in this file; the two files cannot have one SHA-256, because torch.save writes the name of the file into the path of every entry",
++                not other and len(mine) == len(saved_entries) > 0, f"entries that differ: {other[:6]}")
 +        old = json.loads(Path(plan["starts"][TEST]["unet"]["U_s0"]["record"]).read_text())
 +        rows = {r["sid"]: r for r in old["per_image"]}
 +        worst = max(abs(v - rows[r["sid"]][k]) for r in pre["per_image"] for k, v in r.items() if k != "sid")
@@ -591,7 +608,7 @@
      return s.save()
  
  
-@@ -287,7 +528,7 @@
+@@ -287,7 +543,7 @@
      ok = True
      for name in which:
          print(f"== {name} ({utc()} UTC)", flush=True)

@@ -1,0 +1,18 @@
+{
+ "scratch": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad",
+ "dev_branch": "claude/vivarium-simulation-modernize-ibx4a5",
+ "dev_head": "3cbe420de3445024dc1ad47d91ab5dae7e116859",
+ "instrument_branch": "wip/octa-instrument",
+ "instrument_head": "772b677282022f7f618f6a46a96b1705e8fe2660",
+ "base": "19c8f284436a3c2891aa9191b1d551cd74377636",
+ "fix_file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa_fix_stage2_result_from_journal.json",
+ "check_file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa_check_stage2_result_from_journal.json",
+ "small_fixes": [
+  "New finding 1 of the check: no test holds that the check of a scan asks the strips (octa/acquire.py, check_scan: motion.strips_drawn). One case more in test_the_check_of_a_scan_refuses_what_the_acquisition_refuses_in_its_words: a device of two volumes with a strip_rate beyond its lines, refused in the words of acquire. With that line of check_scan taken out in a copy, the new case fails.",
+  "New finding 3 of the check: test_importing_the_package_opens_no_file_but_its_own_code (tests/test_octa_presets.py) fails once when that file is run by itself on a tree whose src/ holds no compiled files, because a module is compiled inside the script's process. The line 'sys.dont_write_bytecode = True' in the script before the hook is set; show on a copy of the tree without any __pycache__ that the file passes by itself the first time.",
+  "New finding 4 of the check: docs/model.md, section 12.5, the parenthesis on the deep slab of a pit ('Taken by depths, the deep slab of a pit showed ... then differed') describes in the past tense a state that only this branch had. Put it into the conditional ('would show', 'would differ'), as docs/validation.md 7.4 words the same thing; the numbers stay.",
+  "New finding 2 of the check (it calls it optional; do it): a whole vessel exactly at its level is not held by a test (octa/labels.py, the line 'keep &= over_the_vessel(level) >= record.level': with '>' all tests pass). Ask marked(of_white, whole=True) as well in the test that holds a piece at its level, where the mean over pieces of one level is that level; with '>' in a copy the test fails.",
+  "New finding 5 of the check (it calls it optional; do it): where the documents and the docstring say that the check of a scan takes milliseconds (octa/acquire.py near check_scan; docs/model.md 12.5, 12.8 and 12.11), a clause that this holds for the six presets and that with a speckle correlated in depth (speckle_depth_um above 0, which no preset has) the check computes the unit for every drawn scan, about 0.6 to 0.7 s a scan by the check's own measurement."
+ ],
+ "spec": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/design/instrument_v3/instrument_spec_v3.md"
+}

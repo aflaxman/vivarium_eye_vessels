@@ -1,0 +1,62 @@
+{
+ "made_up": true,
+ "case": "no_test_eyes_begun_json",
+ "for": "A26 (12): test_eyes_begun.json does not stand: no row can be read",
+ "word": {
+  "S1": null,
+  "S2": null,
+  "S2x": null,
+  "S3": null,
+  "S4": null,
+  "S4-K": null,
+  "S5": null
+ },
+ "word_on_three_seeds": {
+  "S1": null,
+  "S2": null,
+  "S2x": null,
+  "S3": null,
+  "S4": null,
+  "S4-K": null,
+  "S5": null
+ },
+ "word_on_five_seeds": {
+  "S1": null,
+  "S2": null,
+  "S2x": null,
+  "S3": null,
+  "S4": null,
+  "S4-K": null,
+  "S5": null
+ },
+ "two_readings": {
+  "S1": [],
+  "S2": [],
+  "S2x": [],
+  "S3": [],
+  "S4": [],
+  "S4-K": [],
+  "S5": []
+ },
+ "seeds_3_and_4_called_for": {
+  "S1": [],
+  "S2": [],
+  "S2x": [],
+  "S3": [],
+  "S4": [],
+  "S4-K": [],
+  "S5": []
+ },
+ "extra": {},
+ "not_read_because": {
+  "S1": "test_eyes_begun.json does not stand or its cut is no number from 0 to 6",
+  "S2": "test_eyes_begun.json does not stand or its cut is no number from 0 to 6",
+  "S2x": "test_eyes_begun.json does not stand or its cut is no number from 0 to 6",
+  "S3": "test_eyes_begun.json does not stand or its cut is no number from 0 to 6",
+  "S4": "test_eyes_begun.json does not stand or its cut is no number from 0 to 6",
+  "S4-K": "test_eyes_begun.json does not stand or its cut is no number from 0 to 6",
+  "S5": "test_eyes_begun.json does not stand or its cut is no number from 0 to 6"
+ },
+ "arithmetic": [],
+ "why": "test_eyes_begun.json does not stand: no cut is known, and a reading whose cut is not known is none. No row can be read (A26, point 12)."
+}

@@ -1,0 +1,1097 @@
+{
+ "eyes": [
+  6001,
+  6002,
+  6003,
+  6004,
+  6005,
+  6006,
+  6007,
+  6008
+ ],
+ "script": "protocol/probes/count_positive_class.py",
+ "definitions": {
+  "half_by_volume (the plan)": {
+   "voxels": {
+    "least": 14518,
+    "mean": 18844.0,
+    "greatest": 27010
+   },
+   "held_by_capillary": {
+    "least": 831,
+    "mean": 1696.0,
+    "greatest": 3428
+   },
+   "held_by_artery_or_vein": {
+    "least": 13565,
+    "mean": 17148.0,
+    "greatest": 23582
+   },
+   "for_score_K": {
+    "least": 9820,
+    "mean": 13118.0,
+    "greatest": 19010
+   },
+   "capillary_held_per_mm": {
+    "least": 1.2,
+    "mean": 2.4,
+    "greatest": 4.9
+   },
+   "capillary_held_with_share_below_0.05": {
+    "least": 0.0,
+    "mean": 0.0,
+    "greatest": 0.0
+   },
+   "share_of_lumen_volume": {
+    "least": 0.304,
+    "mean": 0.349,
+    "greatest": 0.413
+   },
+   "axis_length_share": {
+    "capillaries": {
+     "least": 0.037,
+     "mean": 0.058,
+     "greatest": 0.099
+    },
+    "arteries_and_veins": {
+     "least": 0.561,
+     "mean": 0.614,
+     "greatest": 0.698
+    },
+    "capillaries_bed_0": {
+     "least": 0.051,
+     "mean": 0.072,
+     "greatest": 0.112
+    },
+    "capillaries_bed_1": {
+     "least": 0.06,
+     "mean": 0.082,
+     "greatest": 0.129
+    },
+    "capillaries_bed_2": {
+     "least": 0.022,
+     "mean": 0.04,
+     "greatest": 0.079
+    },
+    "capillaries_bed_3": {
+     "least": 0.018,
+     "mean": 0.032,
+     "greatest": 0.062
+    },
+    "capillaries_bed_4": {
+     "least": 0.07,
+     "mean": 0.112,
+     "greatest": 0.201
+    },
+    "arteries_and_veins_0_to_10um": {
+     "least": 0.249,
+     "mean": 0.284,
+     "greatest": 0.343
+    },
+    "arteries_and_veins_10_to_15um": {
+     "least": 0.613,
+     "mean": 0.655,
+     "greatest": 0.689
+    },
+    "arteries_and_veins_15_to_25um": {
+     "least": 0.982,
+     "mean": 0.987,
+     "greatest": 0.994
+    },
+    "arteries_and_veins_25_to_1000um": {
+     "least": 0.997,
+     "mean": 0.998,
+     "greatest": 1.0
+    }
+   },
+   "under_mask_voxels": {
+    "least": 101021,
+    "mean": 121839.0,
+    "greatest": 153452
+   },
+   "under_mask_kept": {
+    "least": 661,
+    "mean": 1112.0,
+    "greatest": 2066
+   },
+   "under_mask_kept_capillary": {
+    "least": 96,
+    "mean": 232.0,
+    "greatest": 514
+   },
+   "pixels_with_a_kept_voxel": {
+    "least": 10023,
+    "mean": 12318.0,
+    "greatest": 16784
+   },
+   "pixels_artery_or_vein_15um": {
+    "least": 6441,
+    "mean": 7977.0,
+    "greatest": 10666
+   },
+   "pixels_artery_and_vein_15um": {
+    "least": 73,
+    "mean": 143.0,
+    "greatest": 291
+   }
+  },
+  "quarter_by_volume": {
+   "voxels": {
+    "least": 45925,
+    "mean": 56029.0,
+    "greatest": 73376
+   },
+   "held_by_capillary": {
+    "least": 19209,
+    "mean": 24835.0,
+    "greatest": 33597
+   },
+   "held_by_artery_or_vein": {
+    "least": 26167,
+    "mean": 31194.0,
+    "greatest": 39779
+   },
+   "for_score_K": {
+    "least": 15437,
+    "mean": 19947.0,
+    "greatest": 27929
+   },
+   "capillary_held_per_mm": {
+    "least": 26.8,
+    "mean": 34.0,
+    "greatest": 47.6
+   },
+   "capillary_held_with_share_below_0.05": {
+    "least": 0.0,
+    "mean": 0.0,
+    "greatest": 0.0
+   },
+   "share_of_lumen_volume": {
+    "least": 0.602,
+    "mean": 0.649,
+    "greatest": 0.721
+   },
+   "axis_length_share": {
+    "capillaries": {
+     "least": 0.356,
+     "mean": 0.433,
+     "greatest": 0.571
+    },
+    "arteries_and_veins": {
+     "least": 0.911,
+     "mean": 0.928,
+     "greatest": 0.96
+    },
+    "capillaries_bed_0": {
+     "least": 0.362,
+     "mean": 0.453,
+     "greatest": 0.631
+    },
+    "capillaries_bed_1": {
+     "least": 0.38,
+     "mean": 0.454,
+     "greatest": 0.572
+    },
+    "capillaries_bed_2": {
+     "least": 0.341,
+     "mean": 0.416,
+     "greatest": 0.552
+    },
+    "capillaries_bed_3": {
+     "least": 0.311,
+     "mean": 0.392,
+     "greatest": 0.539
+    },
+    "capillaries_bed_4": {
+     "least": 0.566,
+     "mean": 0.634,
+     "greatest": 0.764
+    },
+    "arteries_and_veins_0_to_10um": {
+     "least": 0.815,
+     "mean": 0.833,
+     "greatest": 0.876
+    },
+    "arteries_and_veins_10_to_15um": {
+     "least": 0.962,
+     "mean": 0.971,
+     "greatest": 0.977
+    },
+    "arteries_and_veins_15_to_25um": {
+     "least": 0.998,
+     "mean": 0.999,
+     "greatest": 0.999
+    },
+    "arteries_and_veins_25_to_1000um": {
+     "least": 0.997,
+     "mean": 0.998,
+     "greatest": 1.0
+    }
+   },
+   "under_mask_voxels": {
+    "least": 139111,
+    "mean": 167880.0,
+    "greatest": 209597
+   },
+   "under_mask_kept": {
+    "least": 3773,
+    "mean": 5606.0,
+    "greatest": 8891
+   },
+   "under_mask_kept_capillary": {
+    "least": 2286,
+    "mean": 3241.0,
+    "greatest": 5099
+   },
+   "pixels_with_a_kept_voxel": {
+    "least": 29904,
+    "mean": 34836.0,
+    "greatest": 42725
+   },
+   "pixels_artery_or_vein_15um": {
+    "least": 8063,
+    "mean": 9846.0,
+    "greatest": 12967
+   },
+   "pixels_artery_and_vein_15um": {
+    "least": 128,
+    "mean": 232.0,
+    "greatest": 474
+   }
+  },
+  "tenth_by_volume": {
+   "voxels": {
+    "least": 108198,
+    "mean": 119598.0,
+    "greatest": 136299
+   },
+   "held_by_capillary": {
+    "least": 68985,
+    "mean": 75149.0,
+    "greatest": 83841
+   },
+   "held_by_artery_or_vein": {
+    "least": 38023,
+    "mean": 44449.0,
+    "greatest": 55083
+   },
+   "for_score_K": {
+    "least": 20210,
+    "mean": 25793.0,
+    "greatest": 35723
+   },
+   "capillary_held_per_mm": {
+    "least": 96.1,
+    "mean": 102.6,
+    "greatest": 115.2
+   },
+   "capillary_held_with_share_below_0.05": {
+    "least": 0.0,
+    "mean": 0.0,
+    "greatest": 0.0
+   },
+   "share_of_lumen_volume": {
+    "least": 0.893,
+    "mean": 0.905,
+    "greatest": 0.923
+   },
+   "axis_length_share": {
+    "capillaries": {
+     "least": 0.91,
+     "mean": 0.929,
+     "greatest": 0.959
+    },
+    "arteries_and_veins": {
+     "least": 0.996,
+     "mean": 0.997,
+     "greatest": 0.998
+    },
+    "capillaries_bed_0": {
+     "least": 0.93,
+     "mean": 0.953,
+     "greatest": 0.979
+    },
+    "capillaries_bed_1": {
+     "least": 0.904,
+     "mean": 0.924,
+     "greatest": 0.953
+    },
+    "capillaries_bed_2": {
+     "least": 0.904,
+     "mean": 0.923,
+     "greatest": 0.955
+    },
+    "capillaries_bed_3": {
+     "least": 0.91,
+     "mean": 0.93,
+     "greatest": 0.962
+    },
+    "capillaries_bed_4": {
+     "least": 0.952,
+     "mean": 0.963,
+     "greatest": 0.983
+    },
+    "arteries_and_veins_0_to_10um": {
+     "least": 0.992,
+     "mean": 0.994,
+     "greatest": 0.996
+    },
+    "arteries_and_veins_10_to_15um": {
+     "least": 0.998,
+     "mean": 0.999,
+     "greatest": 0.999
+    },
+    "arteries_and_veins_15_to_25um": {
+     "least": 0.998,
+     "mean": 0.999,
+     "greatest": 0.999
+    },
+    "arteries_and_veins_25_to_1000um": {
+     "least": 0.997,
+     "mean": 0.998,
+     "greatest": 1.0
+    }
+   },
+   "under_mask_voxels": {
+    "least": 163781,
+    "mean": 197757.0,
+    "greatest": 245298
+   },
+   "under_mask_kept": {
+    "least": 11646,
+    "mean": 15101.0,
+    "greatest": 20637
+   },
+   "under_mask_kept_capillary": {
+    "least": 8829,
+    "mean": 10919.0,
+    "greatest": 14166
+   },
+   "pixels_with_a_kept_voxel": {
+    "least": 57453,
+    "mean": 60145.0,
+    "greatest": 63694
+   },
+   "pixels_artery_or_vein_15um": {
+    "least": 9205,
+    "mean": 11174.0,
+    "greatest": 14625
+   },
+   "pixels_artery_and_vein_15um": {
+    "least": 180,
+    "mean": 311.0,
+    "greatest": 608
+   }
+  },
+  "any_lumen_sampled": {
+   "voxels": {
+    "least": 228952,
+    "mean": 244130.0,
+    "greatest": 267127
+   },
+   "held_by_capillary": {
+    "least": 167322,
+    "mean": 176421.0,
+    "greatest": 198747
+   },
+   "held_by_artery_or_vein": {
+    "least": 58515,
+    "mean": 67708.0,
+    "greatest": 82118
+   },
+   "for_score_K": {
+    "least": 26819,
+    "mean": 34432.0,
+    "greatest": 47515
+   },
+   "capillary_held_per_mm": {
+    "least": 233.5,
+    "mean": 240.7,
+    "greatest": 254.0
+   },
+   "capillary_held_with_share_below_0.05": {
+    "least": 0.4032,
+    "mean": 0.4232,
+    "greatest": 0.4335
+   },
+   "share_of_lumen_volume": {
+    "least": 1.0,
+    "mean": 1.0,
+    "greatest": 1.0
+   },
+   "axis_length_share": {
+    "capillaries": {
+     "least": 0.999,
+     "mean": 0.999,
+     "greatest": 0.999
+    },
+    "arteries_and_veins": {
+     "least": 0.999,
+     "mean": 0.999,
+     "greatest": 0.999
+    },
+    "capillaries_bed_0": {
+     "least": 0.997,
+     "mean": 0.998,
+     "greatest": 0.999
+    },
+    "capillaries_bed_1": {
+     "least": 0.999,
+     "mean": 0.999,
+     "greatest": 0.999
+    },
+    "capillaries_bed_2": {
+     "least": 0.999,
+     "mean": 0.999,
+     "greatest": 0.999
+    },
+    "capillaries_bed_3": {
+     "least": 0.999,
+     "mean": 0.999,
+     "greatest": 0.999
+    },
+    "capillaries_bed_4": {
+     "least": 0.999,
+     "mean": 0.999,
+     "greatest": 1.0
+    },
+    "arteries_and_veins_0_to_10um": {
+     "least": 0.999,
+     "mean": 0.999,
+     "greatest": 0.999
+    },
+    "arteries_and_veins_10_to_15um": {
+     "least": 0.999,
+     "mean": 0.999,
+     "greatest": 1.0
+    },
+    "arteries_and_veins_15_to_25um": {
+     "least": 0.998,
+     "mean": 0.999,
+     "greatest": 0.999
+    },
+    "arteries_and_veins_25_to_1000um": {
+     "least": 0.997,
+     "mean": 0.998,
+     "greatest": 1.0
+    }
+   },
+   "under_mask_voxels": {
+    "least": 197160,
+    "mean": 237460.0,
+    "greatest": 292813
+   },
+   "under_mask_kept": {
+    "least": 31574,
+    "mean": 38904.0,
+    "greatest": 49362
+   },
+   "under_mask_kept_capillary": {
+    "least": 26015,
+    "mean": 30591.0,
+    "greatest": 37075
+   },
+   "pixels_with_a_kept_voxel": {
+    "least": 74832,
+    "mean": 76498.0,
+    "greatest": 79561
+   },
+   "pixels_artery_or_vein_15um": {
+    "least": 10728,
+    "mean": 12950.0,
+    "greatest": 16923
+   },
+   "pixels_artery_and_vein_15um": {
+    "least": 265,
+    "mean": 431.0,
+    "greatest": 814
+   }
+  },
+  "half_or_axis": {
+   "voxels": {
+    "least": 107097,
+    "mean": 113497.0,
+    "greatest": 127401
+   },
+   "held_by_capillary": {
+    "least": 83035,
+    "mean": 87347.0,
+    "greatest": 100255
+   },
+   "held_by_artery_or_vein": {
+    "least": 22659,
+    "mean": 26150.0,
+    "greatest": 32092
+   },
+   "for_score_K": {
+    "least": 10241,
+    "mean": 13595.0,
+    "greatest": 19629
+   },
+   "capillary_held_per_mm": {
+    "least": 118.5,
+    "mean": 119.1,
+    "greatest": 119.6
+   },
+   "capillary_held_with_share_below_0.05": {
+    "least": 0.0229,
+    "mean": 0.0432,
+    "greatest": 0.0565
+   },
+   "share_of_lumen_volume": {
+    "least": 0.801,
+    "mean": 0.81,
+    "greatest": 0.821
+   },
+   "axis_length_share": {
+    "capillaries": {
+     "least": 0.999,
+     "mean": 0.999,
+     "greatest": 0.999
+    },
+    "arteries_and_veins": {
+     "least": 0.999,
+     "mean": 0.999,
+     "greatest": 0.999
+    },
+    "capillaries_bed_0": {
+     "least": 0.997,
+     "mean": 0.998,
+     "greatest": 0.999
+    },
+    "capillaries_bed_1": {
+     "least": 0.999,
+     "mean": 0.999,
+     "greatest": 0.999
+    },
+    "capillaries_bed_2": {
+     "least": 0.999,
+     "mean": 0.999,
+     "greatest": 0.999
+    },
+    "capillaries_bed_3": {
+     "least": 0.999,
+     "mean": 0.999,
+     "greatest": 0.999
+    },
+    "capillaries_bed_4": {
+     "least": 0.999,
+     "mean": 0.999,
+     "greatest": 1.0
+    },
+    "arteries_and_veins_0_to_10um": {
+     "least": 0.999,
+     "mean": 0.999,
+     "greatest": 0.999
+    },
+    "arteries_and_veins_10_to_15um": {
+     "least": 0.999,
+     "mean": 0.999,
+     "greatest": 1.0
+    },
+    "arteries_and_veins_15_to_25um": {
+     "least": 0.998,
+     "mean": 0.999,
+     "greatest": 0.999
+    },
+    "arteries_and_veins_25_to_1000um": {
+     "least": 0.997,
+     "mean": 0.998,
+     "greatest": 1.0
+    }
+   },
+   "under_mask_voxels": {
+    "least": 124983,
+    "mean": 151748.0,
+    "greatest": 191663
+   },
+   "under_mask_kept": {
+    "least": 9282,
+    "mean": 11512.0,
+    "greatest": 14104
+   },
+   "under_mask_kept_capillary": {
+    "least": 7730,
+    "mean": 9285.0,
+    "greatest": 10927
+   },
+   "pixels_with_a_kept_voxel": {
+    "least": 61422,
+    "mean": 62862.0,
+    "greatest": 67176
+   },
+   "pixels_artery_or_vein_15um": {
+    "least": 6718,
+    "mean": 8248.0,
+    "greatest": 10956
+   },
+   "pixels_artery_and_vein_15um": {
+    "least": 83,
+    "mean": 157.0,
+    "greatest": 314
+   }
+  },
+  "half_or_axis_2.5um": {
+   "voxels": {
+    "least": 95899,
+    "mean": 101748.0,
+    "greatest": 114105
+   },
+   "held_by_capillary": {
+    "least": 73508,
+    "mean": 77115.0,
+    "greatest": 88506
+   },
+   "held_by_artery_or_vein": {
+    "least": 21177,
+    "mean": 24633.0,
+    "greatest": 30507
+   },
+   "for_score_K": {
+    "least": 10111,
+    "mean": 13440.0,
+    "greatest": 19434
+   },
+   "capillary_held_per_mm": {
+    "least": 104.6,
+    "mean": 105.1,
+    "greatest": 105.6
+   },
+   "capillary_held_with_share_below_0.05": {
+    "least": 0.0035,
+    "mean": 0.01,
+    "greatest": 0.0146
+   },
+   "share_of_lumen_volume": {
+    "least": 0.775,
+    "mean": 0.784,
+    "greatest": 0.795
+   },
+   "axis_length_share": {
+    "capillaries": {
+     "least": 0.978,
+     "mean": 0.979,
+     "greatest": 0.979
+    },
+    "arteries_and_veins": {
+     "least": 0.985,
+     "mean": 0.986,
+     "greatest": 0.987
+    },
+    "capillaries_bed_0": {
+     "least": 0.981,
+     "mean": 0.981,
+     "greatest": 0.982
+    },
+    "capillaries_bed_1": {
+     "least": 0.977,
+     "mean": 0.978,
+     "greatest": 0.978
+    },
+    "capillaries_bed_2": {
+     "least": 0.977,
+     "mean": 0.977,
+     "greatest": 0.978
+    },
+    "capillaries_bed_3": {
+     "least": 0.98,
+     "mean": 0.981,
+     "greatest": 0.981
+    },
+    "capillaries_bed_4": {
+     "least": 0.98,
+     "mean": 0.982,
+     "greatest": 0.984
+    },
+    "arteries_and_veins_0_to_10um": {
+     "least": 0.979,
+     "mean": 0.98,
+     "greatest": 0.981
+    },
+    "arteries_and_veins_10_to_15um": {
+     "least": 0.981,
+     "mean": 0.983,
+     "greatest": 0.984
+    },
+    "arteries_and_veins_15_to_25um": {
+     "least": 0.995,
+     "mean": 0.996,
+     "greatest": 0.997
+    },
+    "arteries_and_veins_25_to_1000um": {
+     "least": 0.997,
+     "mean": 0.998,
+     "greatest": 1.0
+    }
+   },
+   "under_mask_voxels": {
+    "least": 120208,
+    "mean": 146416.0,
+    "greatest": 185502
+   },
+   "under_mask_kept": {
+    "least": 7963,
+    "mean": 9873.0,
+    "greatest": 12189
+   },
+   "under_mask_kept_capillary": {
+    "least": 6613,
+    "mean": 7920.0,
+    "greatest": 9348
+   },
+   "pixels_with_a_kept_voxel": {
+    "least": 58365,
+    "mean": 59741.0,
+    "greatest": 64112
+   },
+   "pixels_artery_or_vein_15um": {
+    "least": 6630,
+    "mean": 8160.0,
+    "greatest": 10863
+   },
+   "pixels_artery_and_vein_15um": {
+    "least": 81,
+    "mean": 153.0,
+    "greatest": 307
+   }
+  },
+  "half_or_axis_5um": {
+   "voxels": {
+    "least": 79881,
+    "mean": 85094.0,
+    "greatest": 95377
+   },
+   "held_by_capillary": {
+    "least": 59540,
+    "mean": 62461.0,
+    "greatest": 71900
+   },
+   "held_by_artery_or_vein": {
+    "least": 19178,
+    "mean": 22633.0,
+    "greatest": 28418
+   },
+   "for_score_K": {
+    "least": 9977,
+    "mean": 13298.0,
+    "greatest": 19248
+   },
+   "capillary_held_per_mm": {
+    "least": 84.9,
+    "mean": 85.2,
+    "greatest": 85.5
+   },
+   "capillary_held_with_share_below_0.05": {
+    "least": 0.0,
+    "mean": 0.0003,
+    "greatest": 0.0005
+   },
+   "share_of_lumen_volume": {
+    "least": 0.722,
+    "mean": 0.733,
+    "greatest": 0.743
+   },
+   "axis_length_share": {
+    "capillaries": {
+     "least": 0.901,
+     "mean": 0.902,
+     "greatest": 0.903
+    },
+    "arteries_and_veins": {
+     "least": 0.935,
+     "mean": 0.939,
+     "greatest": 0.944
+    },
+    "capillaries_bed_0": {
+     "least": 0.912,
+     "mean": 0.917,
+     "greatest": 0.92
+    },
+    "capillaries_bed_1": {
+     "least": 0.895,
+     "mean": 0.898,
+     "greatest": 0.902
+    },
+    "capillaries_bed_2": {
+     "least": 0.891,
+     "mean": 0.893,
+     "greatest": 0.895
+    },
+    "capillaries_bed_3": {
+     "least": 0.906,
+     "mean": 0.909,
+     "greatest": 0.911
+    },
+    "capillaries_bed_4": {
+     "least": 0.913,
+     "mean": 0.92,
+     "greatest": 0.926
+    },
+    "arteries_and_veins_0_to_10um": {
+     "least": 0.906,
+     "mean": 0.91,
+     "greatest": 0.914
+    },
+    "arteries_and_veins_10_to_15um": {
+     "least": 0.919,
+     "mean": 0.925,
+     "greatest": 0.933
+    },
+    "arteries_and_veins_15_to_25um": {
+     "least": 0.987,
+     "mean": 0.99,
+     "greatest": 0.995
+    },
+    "arteries_and_veins_25_to_1000um": {
+     "least": 0.997,
+     "mean": 0.998,
+     "greatest": 1.0
+    }
+   },
+   "under_mask_voxels": {
+    "least": 114203,
+    "mean": 139346.0,
+    "greatest": 176585
+   },
+   "under_mask_kept": {
+    "least": 6249,
+    "mean": 7732.0,
+    "greatest": 9662
+   },
+   "under_mask_kept_capillary": {
+    "least": 5139,
+    "mean": 6117.0,
+    "greatest": 7259
+   },
+   "pixels_with_a_kept_voxel": {
+    "least": 53007,
+    "mean": 54302.0,
+    "greatest": 58647
+   },
+   "pixels_artery_or_vein_15um": {
+    "least": 6542,
+    "mean": 8081.0,
+    "greatest": 10774
+   },
+   "pixels_artery_and_vein_15um": {
+    "least": 81,
+    "mean": 150.0,
+    "greatest": 300
+   }
+  },
+  "quarter_or_axis_5um": {
+   "voxels": {
+    "least": 88565,
+    "mean": 94701.0,
+    "greatest": 104605
+   },
+   "held_by_capillary": {
+    "least": 59811,
+    "mean": 62750.0,
+    "greatest": 72109
+   },
+   "held_by_artery_or_vein": {
+    "least": 27045,
+    "mean": 31951.0,
+    "greatest": 40150
+   },
+   "for_score_K": {
+    "least": 15448,
+    "mean": 19956.0,
+    "greatest": 27936
+   },
+   "capillary_held_per_mm": {
+    "least": 85.2,
+    "mean": 85.6,
+    "greatest": 86.0
+   },
+   "capillary_held_with_share_below_0.05": {
+    "least": 0.0,
+    "mean": 0.0003,
+    "greatest": 0.0005
+   },
+   "share_of_lumen_volume": {
+    "least": 0.806,
+    "mean": 0.814,
+    "greatest": 0.826
+   },
+   "axis_length_share": {
+    "capillaries": {
+     "least": 0.902,
+     "mean": 0.904,
+     "greatest": 0.906
+    },
+    "arteries_and_veins": {
+     "least": 0.961,
+     "mean": 0.965,
+     "greatest": 0.975
+    },
+    "capillaries_bed_0": {
+     "least": 0.914,
+     "mean": 0.919,
+     "greatest": 0.923
+    },
+    "capillaries_bed_1": {
+     "least": 0.898,
+     "mean": 0.901,
+     "greatest": 0.905
+    },
+    "capillaries_bed_2": {
+     "least": 0.893,
+     "mean": 0.895,
+     "greatest": 0.896
+    },
+    "capillaries_bed_3": {
+     "least": 0.906,
+     "mean": 0.91,
+     "greatest": 0.912
+    },
+    "capillaries_bed_4": {
+     "least": 0.914,
+     "mean": 0.922,
+     "greatest": 0.928
+    },
+    "arteries_and_veins_0_to_10um": {
+     "least": 0.92,
+     "mean": 0.927,
+     "greatest": 0.932
+    },
+    "arteries_and_veins_10_to_15um": {
+     "least": 0.974,
+     "mean": 0.978,
+     "greatest": 0.982
+    },
+    "arteries_and_veins_15_to_25um": {
+     "least": 0.998,
+     "mean": 0.999,
+     "greatest": 0.999
+    },
+    "arteries_and_veins_25_to_1000um": {
+     "least": 0.997,
+     "mean": 0.998,
+     "greatest": 1.0
+    }
+   },
+   "under_mask_voxels": {
+    "least": 139545,
+    "mean": 168565.0,
+    "greatest": 210546
+   },
+   "under_mask_kept": {
+    "least": 8075,
+    "mean": 10104.0,
+    "greatest": 12872
+   },
+   "under_mask_kept_capillary": {
+    "least": 6420,
+    "mean": 7619.0,
+    "greatest": 8984
+   },
+   "pixels_with_a_kept_voxel": {
+    "least": 54254,
+    "mean": 55729.0,
+    "greatest": 59943
+   },
+   "pixels_artery_or_vein_15um": {
+    "least": 8067,
+    "mean": 9850.0,
+    "greatest": 12968
+   },
+   "pixels_artery_and_vein_15um": {
+    "least": 129,
+    "mean": 232.0,
+    "greatest": 474
+   }
+  }
+ },
+ "per_eye_half_or_axis": {
+  "6001": {
+   "voxels": 127401,
+   "held_by_capillary": 100255,
+   "held_by_artery_or_vein": 27146,
+   "half_by_volume_alone": 19243,
+   "deepest_sample_with_a_kept_voxel": 13,
+   "lumen_in_grid_mm3": 0.05437,
+   "capillary_axis_mm": 846.23,
+   "artery_and_vein_axis_mm": 152.51,
+   "share_of_axis_outside_the_16_samples": 0.00123
+  },
+  "6002": {
+   "voxels": 114403,
+   "held_by_capillary": 91744,
+   "held_by_artery_or_vein": 22659,
+   "half_by_volume_alone": 14665,
+   "deepest_sample_with_a_kept_voxel": 14,
+   "lumen_in_grid_mm3": 0.04568,
+   "capillary_axis_mm": 769.4,
+   "artery_and_vein_axis_mm": 137.64,
+   "share_of_axis_outside_the_16_samples": 0.00136
+  },
+  "6003": {
+   "voxels": 109235,
+   "held_by_capillary": 85860,
+   "held_by_artery_or_vein": 23375,
+   "half_by_volume_alone": 14518,
+   "deepest_sample_with_a_kept_voxel": 13,
+   "lumen_in_grid_mm3": 0.04422,
+   "capillary_axis_mm": 718.08,
+   "artery_and_vein_axis_mm": 144.48,
+   "share_of_axis_outside_the_16_samples": 0.00112
+  },
+  "6004": {
+   "voxels": 107097,
+   "held_by_capillary": 83785,
+   "held_by_artery_or_vein": 23312,
+   "half_by_volume_alone": 15109,
+   "deepest_sample_with_a_kept_voxel": 13,
+   "lumen_in_grid_mm3": 0.04535,
+   "capillary_axis_mm": 702.37,
+   "artery_and_vein_axis_mm": 141.26,
+   "share_of_axis_outside_the_16_samples": 0.00121
+  },
+  "6005": {
+   "voxels": 115758,
+   "held_by_capillary": 83666,
+   "held_by_artery_or_vein": 32092,
+   "half_by_volume_alone": 27010,
+   "deepest_sample_with_a_kept_voxel": 13,
+   "lumen_in_grid_mm3": 0.06377,
+   "capillary_axis_mm": 705.27,
+   "artery_and_vein_axis_mm": 168.23,
+   "share_of_axis_outside_the_16_samples": 0.00114
+  },
+  "6006": {
+   "voxels": 108998,
+   "held_by_capillary": 83035,
+   "held_by_artery_or_vein": 25963,
+   "half_by_volume_alone": 18638,
+   "deepest_sample_with_a_kept_voxel": 13,
+   "lumen_in_grid_mm3": 0.05062,
+   "capillary_axis_mm": 697.86,
+   "artery_and_vein_axis_mm": 152.13,
+   "share_of_axis_outside_the_16_samples": 0.00116
+  },
+  "6007": {
+   "voxels": 112792,
+   "held_by_capillary": 86186,
+   "held_by_artery_or_vein": 26606,
+   "half_by_volume_alone": 20874,
+   "deepest_sample_with_a_kept_voxel": 15,
+   "lumen_in_grid_mm3": 0.05506,
+   "capillary_axis_mm": 722.26,
+   "artery_and_vein_axis_mm": 147.22,
+   "share_of_axis_outside_the_16_samples": 0.001
+  },
+  "6008": {
+   "voxels": 112291,
+   "held_by_capillary": 84246,
+   "held_by_artery_or_vein": 28045,
+   "half_by_volume_alone": 20697,
+   "deepest_sample_with_a_kept_voxel": 14,
+   "lumen_in_grid_mm3": 0.05303,
+   "capillary_axis_mm": 706.41,
+   "artery_and_vein_axis_mm": 150.46,
+   "share_of_axis_outside_the_16_samples": 0.00105
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "command": [
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/spec_truth/attack_numbers/probe_numbers.py",
+  "check",
+  "eye6005",
+  "plex_3mm",
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/spec_truth/attack_numbers/check_eye6005_plex_3mm.json"
+ ],
+ "exit_status": 0,
+ "wall_seconds": 42.25,
+ "user_seconds": 34.19,
+ "system_seconds": 5.67,
+ "maximum_resident_set_mb": 1281.3,
+ "made_utc": "2026-12-05 11:11:58"
+}

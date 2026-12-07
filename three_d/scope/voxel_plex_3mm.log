@@ -1,0 +1,180 @@
+{
+ "prefix": "eye6001_3mm_fovea",
+ "preset": "plex_3mm",
+ "seed": 1,
+ "scene_s": {
+  "wall": 1.43,
+  "cpu": 1.34
+ },
+ "grid": {
+  "a_scans": 300,
+  "cells": 68,
+  "cells_with_lumen": 35,
+  "first": 0,
+  "pitch_um": 10.0
+ },
+ "lumen_share_volume": {
+  "seconds": {
+   "wall": 0.34,
+   "cpu": 0.32
+  },
+  "shape": [
+   35,
+   300,
+   300
+  ],
+  "bytes_raw_uint8": 3150000,
+  "bytes_compressed": 643236,
+  "voxels_with_any_lumen": 413088,
+  "share_of_voxels_with_any_lumen": 0.1311,
+  "voxels_at_least_half_lumen": 144793
+ },
+ "owner_on_fine_grid": {
+  "seconds": {
+   "wall": 1.68,
+   "cpu": 1.65
+  },
+  "pairs_of_piece_and_fine_voxel": 6821122,
+  "peak_mb": 784.2
+ },
+ "label_volume": {
+  "seconds_to_reduce_and_look_up": {
+   "wall": 0.86,
+   "cpu": 0.8
+  },
+  "shape": [
+   35,
+   300,
+   300
+  ],
+  "voxels": 3150000,
+  "voxels_with_an_owner": 414575,
+  "agree_with_lumen_share": 0.9995279365079365,
+  "owner_without_share": 1487,
+  "share_without_owner": 0,
+  "voxels_by_kind": {
+   "1": 65487,
+   "2": 63014,
+   "3": 286074
+  },
+  "voxels_by_bed": {
+   "0": 33728,
+   "1": 184048,
+   "2": 90863,
+   "3": 79785,
+   "4": 26151
+  },
+  "pieces_that_own_a_voxel": 76111,
+  "bytes_raw": {
+   "piece_int32": 12600000,
+   "kind_uint8": 3150000,
+   "bed_uint8": 3150000,
+   "calibre_uint16": 6300000,
+   "volume_share_uint8": 3150000
+  },
+  "bytes_compressed": {
+   "piece_int32": 1060638,
+   "kind_uint8": 249490,
+   "bed_uint8": 248211,
+   "calibre_uint16": 501419,
+   "volume_share_uint8": 604209,
+   "all_five_and_lumen_share": 3307093
+  }
+ },
+ "lumen_volume": {
+  "tubes_pi_r2_l_mm3": 0.054297526294699534,
+  "cover_of_cells_read_as_volume_mm3": 0.0816502698529412,
+  "height_of_lumen_in_cells_mm3": 0.04879169986536387,
+  "cover_over_tubes": 1.504,
+  "height_over_tubes": 0.899,
+  "tubes_as_um_of_blood_per_place": 6.033,
+  "length_of_pieces_in_field_mm": 998.7
+ },
+ "cover_by_kind_public_code": {
+  "seconds": {
+   "wall": 1.73,
+   "cpu": 1.64
+  },
+  "bytes_raw": 9450000,
+  "bytes_compressed": 727695,
+  "largest_of_the_three_is_the_lumen_share": 0.9972669841269841,
+  "voxels_with_two_kinds": 17497,
+  "peak_mb": 913.7
+ },
+ "flow_volume": {
+  "volumes_of_the_device": 1,
+  "per_volume": [
+   {
+    "cells_under_the_beam_s": {
+     "wall": 2.42,
+     "cpu": 2.41
+    },
+    "per_cell_loop_s": {
+     "wall": 0.19,
+     "cpu": 0.19
+    },
+    "project_one_slab_s": {
+     "wall": 0.24,
+     "cpu": 0.23
+    },
+    "project_all_slabs_s": {
+     "wall": 0.29,
+     "cpu": 0.29
+    },
+    "slab_checked": "retina",
+    "largest_difference_from_project": 1.1893938811624594e-07,
+    "largest_value": 3.3162634686192596
+   }
+  ],
+  "seconds_all": {
+   "wall": 3.18,
+   "cpu": 3.15
+  },
+  "shape": [
+   35,
+   300,
+   300
+  ],
+  "unit_v": 1.4788519932764852,
+  "share_of_voxels_with_flow": 0.3456,
+  "bytes_raw_float32": 12600000,
+  "bytes_compressed": {
+   "flow_float32": 4434107,
+   "flow_float16": 2312817,
+   "flow_uint8_0_to_1p5_v": 812408,
+   "clean_signal_float32": 4766231,
+   "clean_signal_uint8": 949077
+  },
+  "peak_mb": 913.7
+ },
+ "layer_volume": {
+  "seconds": {
+   "wall": 0.06,
+   "cpu": 0.06
+  },
+  "surfaces": [
+   "ILM",
+   "NFL_GCL",
+   "GCL_IPL",
+   "IPL_INL",
+   "INL_OPL",
+   "OPL_ONL",
+   "RPE",
+   "BM"
+  ],
+  "shape": [
+   68,
+   300,
+   300
+  ],
+  "bytes_raw_uint8": 6120000,
+  "bytes_compressed": 62217,
+  "surfaces_at_a_scans_float32_bytes": 2880000
+ },
+ "peak_mb_end": 913.7,
+ "voxel_um": [
+  10.0,
+  10.0,
+  5.0
+ ]
+}

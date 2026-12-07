@@ -1,0 +1,5 @@
+{"eye": 6001, "family": "random", "q": 0, "instrument_seed": 600100, "numbers_compared": 32, "differ_by_more_than_1e-9": {}, "read_by_a_test_and_not_given_by_the_second": [], "masks_agree_with_the_file": {"under": true, "k": true, "label_lumen": true, "label_large": true, "label_capillary": true, "shown": true}}
+{"eye": 6006, "family": "random", "q": 0, "instrument_seed": 600600, "numbers_compared": 32, "differ_by_more_than_1e-9": {}, "read_by_a_test_and_not_given_by_the_second": [], "masks_agree_with_the_file": {"under": true, "k": true, "label_lumen": true, "label_large": true, "label_capillary": true, "shown": true}}
+{"eye": 6006, "family": "held", "q": 0, "instrument_seed": 600600, "numbers_compared": 32, "differ_by_more_than_1e-9": {}, "read_by_a_test_and_not_given_by_the_second": [], "masks_agree_with_the_file": {"under": true, "k": true, "label_lumen": true, "label_large": true, "label_capillary": true, "shown": true}}
+largest difference over the three scans: 0.00e+00
+two scorers on three simulated scans: agree

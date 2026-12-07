@@ -1,0 +1,40 @@
+--- /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/answer/code/lg_tables.py	2026-12-04 18:36:53.016087903 +0000
++++ /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/answer/code_corrected/lg_tables.py	2026-12-05 00:14:15.561647942 +0000
+@@ -20,6 +20,7 @@
+ import hashlib
+ import json
+ import math
++import re
+ import sys
+ import time
+ from pathlib import Path
+@@ -297,6 +298,14 @@
+     return out
+ 
+ 
++def _w(r: dict):  # noqa: ANN202
++    """CORRECTION OF THE ANSWER STAGE (E35, larger/answer): the word of a rule WITHOUT the number that the carried sentence of
++    R6 holds. The marks compare outcomes; with the number inside the word every reading whose E differs in its fourth
++    decimal counted as 'another word'."""
++    w = r.get("word")
++    return re.sub(r"MOVE BY [+-]\d+\.\d+$", "MOVE BY E", w) if isinstance(w, str) else w
++
++
+ def with_marks(fn, R: Records, eyes: list[str]) -> dict:  # noqa: ANN001
+     """A rule's word on the harness's grid, and the marks that stand beside it and decide nothing."""
+     base = fn(R.getter("rule"))
+@@ -305,11 +314,11 @@
+     wide, best = fn(R.getter("wider")), fn(R.getter("best"))
+     loo = [fn(R.getter("rule", sid)) for sid in eyes]
+     marks = []
+-    if wide.get("word") != base.get("word"):
++    if _w(wide) != _w(base):
+         marks.append("OTHER WORD ON THE WIDER GRID")
+-    if best.get("word") != base.get("word"):
++    if _w(best) != _w(base):
+         marks.append("OTHER WORD AT EACH RUN'S BEST THRESHOLD")
+-    if base.get("positive") and any(x.get("word") != base.get("word") for x in loo):
++    if base.get("positive") and any(_w(x) != _w(base) for x in loo):
+         marks.append("THIN")
+     if not base.get("positive") and any(x.get("positive") for x in loo):
+         marks.append("NEAR")

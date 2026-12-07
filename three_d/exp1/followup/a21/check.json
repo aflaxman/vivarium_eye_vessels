@@ -1,0 +1,332 @@
+{
+ "result_file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/check.json",
+ "written_utc": "2026-12-05T12:02:05Z",
+ "began_utc": "2026-12-05T11:28:05Z",
+ "what": "the check of the build for amendments A21 (point 1), A22 (points 2, 3 and 6) and A23 (point 2) of the coordinator of experiment 3D-1, by someone who built none of it",
+ "limits_of_every_number": "Simulated stage S. The one eye read is the prototype eye 6006 (the threshold eye; a prototype network whose flow is not solved): held scan 0 of harness/cache_few and held scans 1 and 2 made for this check (instrument seeds as the maker draws them, preset angiovue_3mm, which is under a non-commercial notice of its own: numbers only). Everything else is planted or made up. No value of a score is in this file: the numbers are counts, seconds and sizes of differences; two sizes of differences come from faults that this check planted in copies.",
+ "verdict": "the job does what the amendment asks and nothing else changed",
+ "in_three_sentences": "The job of amendment A21 (harness/rules_against_the_scorers.py, job 61 of 88, after the comparison of the two scorers on the threshold fields and before 'rules: the test eyes') does what the amendment asks: for every rule of the record and each of its four numbers it makes the marks of the chosen numbers again with rules.marks on every scan of the record, scores them by scores.py and, in a process of its own that makes the mask itself, by scores_second.py, holds the search against the first scorer and the first against the second to 1e-6, prints names and sizes and no score, opens eye 6006 only, and the queue refuses every job on the test eyes (exit 5) without its file, while it says differ, after a run that broke off and for another record of the rules; rules.py, scores.py, scores_second.py and evaluate.py have the SHA-256 they had, the maker's digest is da11a0ae...3a2c, and of the 57 gated files the eleven that the builder names changed and nothing in them is unasked. A22 (2), (3), (6) and A23 (2) are built as worded, with one departure that amendment A24 (written at 11:31 UTC, while this check ran) takes as built (the start of the queue looks for the 38 files of the test eyes by name and does not open them; the freeze takes their digests), and every refusal held on made-up files of my own. My own trial on two held scans of eye 6006 that nobody had held (q 1 and 2, all seven rules) ran and the three agree (140 numbers, largest difference 0); of 16 faults that I planted in copies 14 are noticed by the job or by a test of the harness, one by nothing (a job that skips rule 7 by its name) and one by a test only and not by the job, which says 'agree' although the search with the fault chose other numbers for two of the four names (counts of choices that the search then does not choose: the limit that the builder names and that A24, point 2, answers by a check of the coordinator's own on the whole cache); I mended nothing and list eleven findings, none of which breaks what the amendments ask.",
+ "the_files_against_the_gates_digests": {
+  "of_the_57_files": "46 have the gate's digests, 11 have another",
+  "with_another_digest": [
+   "harness/DEPARTURES.md",
+   "harness/README.md",
+   "harness/conftest.py",
+   "harness/freeze.py",
+   "harness/places.py",
+   "harness/print_scores.py",
+   "harness/progress.py",
+   "harness/run_queue.py",
+   "harness/test_addendum_2.py",
+   "harness/test_freeze.py",
+   "harness/test_harness.py"
+  ],
+  "new_and_not_in_that_list": [
+   "harness/rules_against_the_scorers.py",
+   "harness/made_up.py",
+   "harness/test_amendments_a21_to_a23.py"
+  ],
+  "the_ten_that_the_gate_names": "volumes/volumes.py, volumes/families.json, make_cache.py, train.py, nets.py, data.py, rules.py, scores.py, scores_second.py, evaluate.py: all ten have the digests of gate/second/digests_of_the_code_as_gated.json",
+  "the_copies_of_before": "every file of followup/a21/before has the gate's digest of that file"
+ },
+ "digests": {
+  "the_four_scoring_files_before_the_build": {
+   "rules.py": "12a8e95c18cd69244181646ae2a8044a735dba33059f60ec438738a12a305fca",
+   "scores.py": "f57037c74140ec8f95da742a5c0ad3590febd5c992b0266167e5e1bca67a8120",
+   "scores_second.py": "87cb09ff6432215c19aa74f4aa7b1246f91fdd1a7cfcac9670f47334d1bd7179",
+   "evaluate.py": "61af31c4879a15cb0e3447cb32ed7fa31c8b6e8d52b310bf3b6d53cd4ef9cfbf"
+  },
+  "the_four_scoring_files_now": {
+   "rules.py": "12a8e95c18cd69244181646ae2a8044a735dba33059f60ec438738a12a305fca",
+   "scores.py": "f57037c74140ec8f95da742a5c0ad3590febd5c992b0266167e5e1bca67a8120",
+   "scores_second.py": "87cb09ff6432215c19aa74f4aa7b1246f91fdd1a7cfcac9670f47334d1bd7179",
+   "evaluate.py": "61af31c4879a15cb0e3447cb32ed7fa31c8b6e8d52b310bf3b6d53cd4ef9cfbf"
+  },
+  "the_same": true,
+  "the_maker_now": {
+   "volumes.py": "9ea7325731dfe4b3ca1d4f654d60bd980fe2ce29e27b80fb09dd7be8304168ca",
+   "families.json": "aff170e9e9cdf81ca8571d78ea214aba7e77f535b08ee442022b6124eafb5863",
+   "maker_sha256": "da11a0aee90f98a8e08533f9c7507b0446be797f8a5a3f377f65213bbb7a3a2c"
+  },
+  "the_maker_is_da11a0ae_3a2c": true,
+  "the_fixed_texts": {
+   "protocol.md": "6350e1276309ecc5f6e6af3c09d350fd52dddf910607eca6fa13faa300df6ba4",
+   "addendum_1.md": "be3203b755e4ecc4ba641551928ba8ef0b916cd0947114415d1069a1d71b578e",
+   "addendum_2.md": "afba01c66815823c2ad83b110c808fabd3af0ae383c7bc6da8fe045ff21c2007"
+  },
+  "in_words": "rules.py 12a8e95c..., scores.py f57037c7..., scores_second.py 87cb09ff... and evaluate.py 61af31c4...: computed at 11:28 UTC and again when this file was written, the same as in followup/a21/before/SHA256.txt (10:49 UTC) and in the gate's list. DEPARTURES.md, parts F and N, name rules.py (12a8e95c18cd6924...) and evaluate.py (61af31c4879a15cb...) by these digests; for scores.py and scores_second.py parts F and N name the digests of before addendum 2 (4fa57343..., 3024a7dc...), and the digests since addendum 2 was brought in are those of followup/hold2.json and of the gate's list, which they have. The maker by the harness's own function (places.maker_digest): code 9ea73257..., table aff170e9..., the two together da11a0aee90f98a8e08533f9c7507b0446be797f8a5a3f377f65213bbb7a3a2c, unchanged; nothing under volumes/ was written (the maker's tests wrote their scratch files into my folder)."
+ },
+ "the_diff": "Eleven of the 57 files that the gate listed have another digest, the eleven that the builder names, and three files are new. Read line by line against followup/a21/before. places.py (+225 -14): reading_names, reading_file and reading_refusal for the new form; cache_held and cache_refusal; READING_ROOT and MAKINGS; LEAST_DIGESTS_OF_THE_READING is gone and nothing else used it. run_queue.py (+91 -17): the job in the plan, its refusal in step_9_refusal after the two of the scorers, cache_refusal_at_the_start at the end of gate_allows, the list's SHA-256 in queue_start.json, the volumes, seconds and log line of the new kind. freeze.py (+60 -6): cache_of and cache_stands in both freezes, the key 'cache' in freeze.json, QUEUE_START. print_scores.py (+111 -23): the refusals before a making, run_making, --time-limit, --makings refused. progress.py (+7). conftest.py: the made-up reading of every test names its files. Nine tests changed for the new form of the file, for 88 jobs and for the cache, and 20 are new. README.md and DEPARTURES.md: additions, and the rows and two paragraphs of the README that spoke of the old form. Nothing changes that the amendments do not ask. More than they ask, each named by the builder: a third comparison in the job (the search made again, scan by scan); a file of the cache that the list does not name is refused; the list is held against the queue's first start; made_up.py; --makings stays as an option that is refused. Less than A22, point 3, words: finding 5. black 26.10.1 and isort 9.0.2 leave the twelve code files unchanged, no line of the new files is longer than 94 columns, and no added line holds a word about how the work was organised. The copy and the line that addendum 2, section 7, asks before a file on the path of a score changes are there for freeze.py and print_scores.py (copies of 10:49 UTC with their SHA-256; DEPARTURES points 69 to 71).",
+ "the_job_against_the_amendment": {
+  "which_numbers": "For every key 'ruleN' of runs/rules/rules.json and each of L.all, L.capillary, U.all, U.capillary: (a) 'mean_score_in_the_search' of the record against the mean over the record's scans of the first scorer's number of the marks of the chosen numbers, a score that is no number counted as 0, as rules.search counts it; (b) the number that the search's counts give for the chosen choice, made again on each scan (rules.candidates, rules.four_numbers), against the first scorer's number of that scan; (c) the first scorer's number against the second scorer's, scan by scan. The marks are made by rules.marks; the first scorer is scores.score_volume with the marks as lumen_l or lumen_u, as rules.run_test calls it; the second is scores_second.main with --cells in a process of its own. The record holds one number for a rule and a name, so the amendment's 'held against the four numbers that the search wrote' can only be held in the mean: (a) is that, and (b) names the scan.",
+  "tolerance": "1e-6 in each of the three (AGREE; a test holds it equal to freeze.AGREE); two numbers that are both no number agree; a number against none, or against nothing at all, is a difference",
+  "eye_and_scans": "the record must be of field 6006 in the family 'held' with a scan and a rule, else nothing is opened; the scans are those that the record names (the queue's search names six)",
+  "prints_no_score": "read in hold, compared and lines_of: counts, the largest difference, and for each difference what was held against what, the rule, the scan, the name and the size; the file holds the same and a SHA-256 of what the search wrote. In my trial the file had 17 keys and the job printed four lines, none with a value of the record. A test of the harness looks for every number of the record in the file and in the print, as it stands and rounded",
+  "opens_no_file_of_a_test_eye": "main and second_scorer call places.guard('train') before anything is read; a process of that role is refused every file of a test eye by the hook, and data.allowed refuses a test eye for the purpose 'threshold' (shown on the two functions with made-up paths: nothing was opened). Run under the harness's record of opened files (run_queue.run_job, trial): the job's process opened of the cache truth/field6006.npz and the two held scans of the trial, its second scorer truth/field6006.npz and of the networks two files of eye 6006; neither opened the index or the list; no path with 6007 or 6008; both of the role 'train'. The job loads no PyTorch: the record of processes had 117 lines before and after my trial",
+  "the_queues_refusal": "run_queue.step_9_refusal asks rules_against_the_scorers.refusal right after the two checks of the scorers on the threshold fields, for every job of the kind 'test', step 11 too; the queue then stops with exit 5 and a sentence that names A21 and addendum 2, section 2. Tried on the function in my trial folder: no file, an empty object, {agree: true}, {agree: true, verdict: agree}, agree with the digest of another record and 'differ' with the right digest are refused; {agree: true, search_sha256: the digest of the record} and nothing else passes (finding 2). While the file says differ the job is not done, runs again at the next start, fails, and the queue goes no further",
+  "what_follows_a_disagreement": "nothing is built for it: addendum 2, section 2, as it stands (the coordinator decides in writing)",
+  "the_four_files": "not changed: the job is a script of its own and imports rules, scores and data inside one function; the process of the second scorer imports places and scores_second"
+ },
+ "trial_on_eye_6006": {
+  "in_words": "Mine, on two held scans of eye 6006 that the builder's trials did not read: q 1 and 2, made for this trial at 11:35 UTC with 'make_cache.py --few 6006/held/1 6006/held/2 --root followup/a21/check/trial/cache' (4.0 MB; the truth file of eye 6006 that it made has the bytes of the one in cache_few). The search of all seven rules on both scans (19.8 s) and then the job (63.4 s), each started as the queue starts a job (run_queue.run_job, trial), 11:36:55 to 11:38:18 UTC. It ran. The three agree: 140 numbers (28 of the search against the first scorer, 56 of the search made again, 56 of the two scorers), largest difference 0.0 in each, no number apart, none that is no number, the second scorer made 'the scan could show' itself and its six masks are those of the truth file. Nothing differs, so there are no names and sizes to report.",
+  "jobs": [
+   {
+    "name": "rules: search on eye 6006 (trial of the check: rules 1,2,3,4,5,6,7, scans 1,2)",
+    "command": [
+     "python",
+     "-B",
+     "rules.py",
+     "search",
+     "--scans",
+     "1,2",
+     "--rules",
+     "1,2,3,4,5,6,7"
+    ],
+    "exit": 0,
+    "seconds": 19.8
+   },
+   {
+    "name": "the search of the rules against the two scorers",
+    "command": [
+     "python",
+     "-B",
+     "rules_against_the_scorers.py"
+    ],
+    "exit": 0,
+    "seconds": 63.4
+   }
+  ],
+  "verdict": {
+   "agree": true,
+   "verdict": "agree",
+   "why": null,
+   "field": 6006,
+   "family": "held",
+   "scans": [
+    1,
+    2
+   ],
+   "rules": [
+    "rule1",
+    "rule2",
+    "rule3",
+    "rule4",
+    "rule5",
+    "rule6",
+    "rule7"
+   ],
+   "numbers_compared": 140,
+   "largest_difference": 0.0,
+   "held": {
+    "the search against the first scorer": {
+     "numbers_compared": 28,
+     "largest_difference": 0.0
+    },
+    "the search made again against the first scorer": {
+     "numbers_compared": 56,
+     "largest_difference": 0.0
+    },
+    "the first scorer against the second": {
+     "numbers_compared": 56,
+     "largest_difference": 0.0
+    }
+   },
+   "numbers_apart": [],
+   "numbers_that_are_no_number_by_both": 0,
+   "choices_that_the_second_scorer_alone_scored": [],
+   "second_scorer_made_what_the_scan_could_show_itself": true,
+   "masks_of_the_second_scorer_agree_with_the_truth_file": {
+    "under": true,
+    "k": true,
+    "label_lumen": true,
+    "label_large": true,
+    "label_capillary": true,
+    "shown": true
+   }
+  },
+  "what_the_job_printed": [
+   "the search of the rules against the two scorers on eye 6006: 7 rules on the scans [1, 2], 140 numbers compared, largest difference 0.0: they agree",
+   "  the search against the first scorer: 28 numbers, largest difference 0.0",
+   "  the search made again against the first scorer: 56 numbers, largest difference 0.0",
+   "  the first scorer against the second: 56 numbers, largest difference 0.0"
+  ],
+  "opened": {
+   "the job": {
+    "role": "train",
+    "files_opened": 472,
+    "of_the_cache": [
+     "truth/field6006.npz",
+     "volumes/held/field6006_q1.npz",
+     "volumes/held/field6006_q2.npz"
+    ],
+    "of_the_networks": [],
+    "with_6007_or_6008_in_their_path": [],
+    "under_the_closed_places": []
+   },
+   "its second scorer": {
+    "role": "train",
+    "files_opened": 1144,
+    "of_the_cache": [
+     "truth/field6006.npz"
+    ],
+    "of_the_networks": [
+     "eye6006_3mm_fovea.json",
+     "eye6006_3mm_fovea_layers.npz"
+    ],
+    "with_6007_or_6008_in_their_path": [],
+    "under_the_closed_places": []
+   }
+  },
+  "files_written_by_hand": {
+   "no file": {
+    "refusal_of_the_job": "the numbers by which the search chose the rules were not held against the two scorers on the threshold eye (rules_against_the_scorers.json is missing): no test eye is read before they were (amendment A21, point 1; addendum 2, section 2).",
+    "the_job_counts_as_done": false
+   },
+   "an empty object": {
+    "refusal_of_the_job": "the numbers by which the search chose the rules and the two scorers differ on the threshold eye: the test eyes are not read while they do, and the coordinator decides in writing what is mended (amendment A21, point 1; addendum 2, section 2).",
+    "the_job_counts_as_done": false
+   },
+   "agree alone": {
+    "refusal_of_the_job": "the record of the rules is not the one whose numbers were held against the two scorers on the threshold eye: they are held again before a test eye is read (amendment A21, point 1; addendum 2, section 2).",
+    "the_job_counts_as_done": false
+   },
+   "agree and the word agree": {
+    "refusal_of_the_job": "the record of the rules is not the one whose numbers were held against the two scorers on the threshold eye: they are held again before a test eye is read (amendment A21, point 1; addendum 2, section 2).",
+    "the_job_counts_as_done": false
+   },
+   "agree and the digest of another record": {
+    "refusal_of_the_job": "the record of the rules is not the one whose numbers were held against the two scorers on the threshold eye: they are held again before a test eye is read (amendment A21, point 1; addendum 2, section 2).",
+    "the_job_counts_as_done": false
+   },
+   "differ with the right digest": {
+    "refusal_of_the_job": "the numbers by which the search chose the rules and the two scorers differ on the threshold eye: the test eyes are not read while they do, and the coordinator decides in writing what is mended (amendment A21, point 1; addendum 2, section 2).",
+    "the_job_counts_as_done": false
+   },
+   "agree and the right digest and nothing else": {
+    "refusal_of_the_job": null,
+    "the_job_counts_as_done": true
+   }
+  },
+  "file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/check/trial/out/trial.json"
+ },
+ "planted_faults": {
+  "a fault in rules.four_numbers: the total of the row L.capillary counted without the class voxels under another vessel": "NOTICED by the job on the held scan 1 of eye 6006 (rules 1, 4, 5: 6 numbers apart, L.capillary, in the search against the first scorer and in the search made again) and by 6 tests (test_rules.py and five of the new file)",
+  "a fault in rules.four_numbers: U.all counted over the whole volume, the mask of U left out": "NOTICED by the job (6 numbers apart, U.all, the same two comparisons) and by 13 tests",
+  "a fault in the first scorer's row (scores.lumen_rows: a false mark of 'both' given to neither row)": "NOTICED by the job (18 numbers apart, in all three comparisons) and by 15 tests (test_rules.py 7, test_scores.py 7, the job on the held scan)",
+  "a fault in the second scorer's row (scores_second.score: a false mark of 'both' not given to the capillary row)": "NOTICED by the job (6 numbers apart, the first scorer against the second) and by 8 tests",
+  "the job: the tolerance at 1e-3": "NOTICED by 3 tests (the bound is held against freeze.AGREE and 1e-6; a number moved by 2e-6 must be a difference)",
+  "the job: the last rule of the record skipped": "NOTICED by 5 tests (they count the numbers)",
+  "the job: rule 7 skipped by its name": "NOTICED BY NOTHING: 146 tests pass, the job says agree, the queue's refusal passes (finding 1); a test of mine that is not in the harness notices it",
+  "the job: the last scan skipped in the two comparisons scan by scan": "NOTICED by 4 tests (those on two planted scans)",
+  "rules.candidates: in rule 7 the marks above the high level are not counted (a fault of choices that the search then does not choose)": "NOTICED by 1 test (test_rules.py: the counts of the search against the marks of a choice, rule 7) and NOT by the job: on the held scan 1 of eye 6006 with rule 7 it says agree (12 numbers, largest difference 0), though the search with the fault chose other numbers than the search as it stands for L.all and L.capillary (finding 4)",
+  "places.reading_refusal: the SHA-256 of a named file that is no making is not computed": "NOTICED by 1 test of the harness (and by a test of mine)",
+  "places.reading_refusal: the SHA-256 of the second making is not computed": "NOTICED by 1 test of the harness (and by a test of mine)",
+  "print_scores.main: the second making not run (the first run twice)": "NOTICED by 5 tests",
+  "print_scores.main: both makings run before the refusals are asked (A23)": "NOTICED by 4 tests",
+  "places.cache_held: the last file of the list skipped": "NOTICED by 3 tests",
+  "places.cache_held: the pictures skipped": "NOTICED by 2 tests (and by a test of mine)",
+  "freeze.cache_of: the freeze does not hold the files of the test eyes": "NOTICED by 1 test",
+  "no fault (the copy as the harness stands)": "146 tests pass in the copy; the job says agree (36 numbers, rules 1, 4, 5 on the held scan 1)"
+ },
+ "planted_faults_in_words": "16 faults, each in a copy of the harness's code under followup/a21/check/planted (the harness itself untouched), with the tests of the files that should notice and, for the faults of the search and of the scorers, the job itself on the held scan 1 of eye 6006. Asked by the task: both faults in rules.four_numbers, a fault in each scorer's row, the tolerance at 1e-3, a rule skipped, a scan skipped, the digest of a named file not computed, the second making not run, a cache file skipped: all noticed, but 'one rule skipped' in the form 'rule 7 skipped by its name', which nothing notices (finding 1). Added by me: the makings run before the refusals (noticed), the freeze without the test eyes (noticed), and a fault of choices that the search does not choose (finding 4). In every copy one test failed for the copy's own setup (it compares opened paths with the place of the cache, which in a copy is a link); with the cache named by its real path the unchanged copy passes all 146.",
+ "a22_and_a23": {
+  "the_form_and_who_asks_it": "places.reading_names is the one function that reads the form (searched: no other code reads the file's text); places.reading_refusal asks the form and every named file with its SHA-256 and is what run_queue.step_9_refusal, freeze.reading_of and print_scores.refusal call; print_scores.run_making takes the path of a making from reading_names. On a made-up file of my own (22 tries, followup/a21/check/made_up_tries/refusals.json): the form as A22 words it, upper case digests and Windows line ends are taken; three digests without a path (the old form), one space, the form of 'sha256sum -b', a line of prose, a missing or doubled or third making, a making without its digest or under another spelling, one file or the same bytes as both makings, no file beside the two, a path named twice, a path or a link that leaves three_d/exp1, an empty file, comments only, no file: each refused with a sentence that says which",
+  "every_named_digest_again": "each of the three named files with one byte more, and missing: named by places.reading_refusal, by the queue's refusal and by the freeze; after a made-up freeze the command that prints refuses each of the six cases with exit 2 and runs no making",
+  "the_command_that_prints": "tried with two makings that I wrote from the README's paragraph: before QUEUE_ENDED, with QUEUE_ENDED by hand and no freeze.json, with a freeze.json that says the scorers do not agree, with SCORERS_DISAGREE.json, with a reading.sha256 that has a comment more than the freeze took, and with --makings: exit 2, no making ran, no made-up number printed. Both makings are run by the command (each left its mark; what they printed is in runs/makings/making_N.log and not on the screen). A second making that gives another number, another word or a row more: exit 3, the names of what differs, no value. One that has no 'word', ends with an error, writes a list, writes nothing, or sleeps past --time-limit 2: named, exit 2, nothing else printed. --holds without a decision: exit 3; with a decision: the scores. Only where all rows agree, or by decision, were the made-up numbers printed. Not held: finding 3",
+  "the_bytes_of_the_cache": "places.cache_held on a made-up cache: one bit changed in each of the seven listed files in turn, and each missing in turn: named by the start of the queue and by the freeze, but for a changed file of a test eye, which the start does not open and the freeze names (finding 5). A file that the list does not name (of a test eye too), a list that names nothing, is no JSON, has no table of files or is missing: refused. The counts of a tube field and the index changed: not seen (finding 6). Another list than at the queue's first start: the freeze refuses. A freeze with a changed file of a test eye does not end the queue, names the file, and the command that prints then refuses. On harness/cache_few by the real function: 40 files listed (14 volumes, 8 truth files, 8 pictures, 10 of the tube fields), 44 on disk (the list, the index and two files of counts are not listed), no refusal, 0.06 s. Whether the whole cache is listed the same way is read in make_cache.py and can be seen only on the cache",
+  "the_three_lines": "DEPARTURES.md, points 72, 73 and 74, stand and say what the code does: set_thresholds takes the family from places.family_of ('random' for 2D-P); gaussian_filter with mode 'reflect' and its reach of four sigma (6 and 4, 4 and 2, 10 and 8, as the line says); numpy.rint in volumes.as_bytes. No code changed for them"
+ },
+ "the_readme_for_the_makers": "Yes for the form of the file and the call of a making: from section 9, second paragraph, alone I wrote a reading.sha256 and two makings, and the harness took them at the first try. Not said there and needed by two people who never saw the harness: the layout of what a making reads; how a score that is no number is written; that a making ends with exit code 0; what a making finds around it (finding 8).",
+ "findings": [
+  "1. A PLANTED FAULT THAT NOTHING NOTICES (A21). A job that skips one rule by its name (rule 7 left out in rules_against_the_scorers.rules_of) says 'agree' with fewer numbers. All 146 tests of the harness pass on that copy, the job's file passes the queue's refusal, and nothing else looks. The tests search rules 1 and 5 on planted volumes and rule 1 on the held scan; none asks that all seven rules of a record are held. A test that closes it is written and NOT put into the harness: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/check/test_by_the_check.py, test_the_job_holds_every_one_of_the_seven_rules (seven rules on two planted volumes: 28, 56 and 56 numbers). It passes on the harness and fails on the copy. As the code stands the job holds all seven: my trial compared 140 numbers for 7 rules on 2 scans.",
+  "2. THE QUEUE'S REFUSAL READS TWO ENTRIES OF THE JOB'S FILE (A21). rules_against_the_scorers.refusal asks 'agree' and 'search_sha256' and nothing else that the job writes. Tried in my trial folder: no file, an empty object, {agree: true}, {agree: true, verdict: agree}, agree with the digest of another record, and 'differ' with the right digest are refused; {agree: true, search_sha256: the digest of the record by the job's own function} and nothing else passes, and the job then counts as done. made_up.rules_held writes exactly that file for the tests. So a file by hand must hold the digest of the record, which only the job's function gives, and need hold nothing of what was compared. The refusal for the two scorers on the threshold fields has the same form (agree, directories). Tighter, if the coordinator wants it: the refusal also asks the verdict 'agree', no number apart, the mask made by the second scorer itself, and the three counts that the record calls for (4 x rules; 4 x rules x scans, twice), counted from the record; that would notice the fault of finding 1 too.",
+  "3. THE COMMAND THAT PRINTS HOLDS THE NAMED FILES ONCE, AND PRINTS scores.json AS THE MAKINGS LEFT IT (A22 point 2; A23 point 2). As the amendments word it the command refuses before it runs a making, and it does. After that nothing is held again. Shown on made-up files (/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/check/made_up_tries_2/after_the_freeze.json): a first making that, while it runs, adds a line to the file of the second making and changes one number in runs/scores.json. The command then runs the changed second making, prints the changed number and ends with exit 0, and scores.json no longer has the digest that freeze.json holds for it. A making is code from outside the harness that is handed the runs folder (A23's own reason). The two are fixed by digests and tried on made-up records, so this guards against a slip of a making, not against intent. To close it: ask places.reading_refusal again after each making, and take the SHA-256 of scores.json (and scores_step_11.json) against the 'files' of freeze.json (freeze_step_11.json) right before anything is printed; or hand the makings a copy of the records. print_scores.py is on the path of a score: the coordinator's to decide.",
+  "4. THE JOB HOLDS THE CHOICES THAT THE SEARCH CHOSE AND NO OTHER: AMENDMENT A24, POINT 2, ANSWERS IT, AND A PLANTED FAULT SHOWS WHY (A21; the builder says so too). A21's worry is a fault that leaves the best rule weaker than it is. A fault of the counts that touches every choice is seen: both planted faults in rules.four_numbers are named by the job with rule, scan and number. A fault that lowers only choices that the search then does not choose is not seen by the job. Planted to show it: in rule 7 the marks above the high level are not counted (rules.candidates), so the choices with a high level are counted too low and the others are right. A test of the harness notices it (test_rules.py, the counts of the search against the marks of a choice, rule 7). The job does not: on the held scan 1 of eye 6006 with rule 7 it says 'agree' (12 numbers, largest difference 0), though the search with the fault chose other numbers than the search as it stands for two of the four names (L.all and L.capillary). So the best rule can be weaker than it is while the job agrees. A24, point 2 (11:31 UTC, written while this check ran), has the coordinator hold drawn choices of the search against the second scorer on all six held scans of eye 6006 of the whole cache, once, before the queue starts. That check, and not the job, is what speaks to such a fault at the run. It sees one only where a drawn choice is among those that the fault touches, so the drawn choices should cover every variant of every rule (in rule 7: with and without a high level).",
+  "5. THE START OF THE QUEUE DOES NOT TAKE THE SHA-256 OF THE FILES OF THE TEST EYES: DECIDED BY AMENDMENT A24, POINT 1, AS BUILT (A22 point 3; DEPARTURES point 77). A24 was written at 11:31 UTC, while this check ran: addendum 2, section 7, holds; the start looks for those 38 files by name and the freeze takes their digests. That is what the code does. Tried on a made-up cache: one bit changed in a file of a test eye passes the start and is named by the freeze, which then does not end the queue; a missing file and an unlisted file of a test eye are named at the start. What A24's sentence leaves: such a file would have been read by step 9 before the freeze names it. If the coordinator wants it found before that: the freeze's own check of the cache (freeze.cache_of; the freeze may take digests of bytes) as one job more right before the first job of step 9. Nothing asks for it today.",
+  "6. SMALLER, OF A22 POINT 3. (a) At the freeze nothing holds index.csv: the list does not name it, and only the start holds it, by the gate's digest. For the counts of the tube fields, which nothing holds, A24, point 4, adds nothing. (b) The freeze holds the list against the first start only where runs/queue_start.json holds its SHA-256: without that file, or with one that lacks the entry, the freeze passes (tried). The queue writes the entry at its first start, and no queue has started.",
+  "7. SMALLER, OF A21. (a) The job holds the scans that the record names, not places.SCANS: a record of a search on fewer scans is held on fewer, and nothing says so; the queue's own search names six. (b) With a fault the printed 'largest difference' can be as large as a score (where one side gives 0): that is what 'names and sizes' gives, and the comparison of the two scorers prints sizes the same way. (c) The record of opened files of the job (runs/opened) lists 28 names like harness/rule1_L.all. They are the folders of the marks: shutil.rmtree opens them relative to the folder that it removes, and the hook reads a relative name against the working directory. Nothing was written into the harness folder (looked). Whoever reads that record should know.",
+  "8. THE README FOR THE TWO MAKERS (section 9, second paragraph). The form of the file and the call of a making can be followed to the letter (I did). Not said there, and needed: (a) the layout of what a making reads: scores.json is {runs: {run: {threshold set: {main, per_volume, ...}}}, rules: {main, per_volume, every_voxel_of_the_commoner_kind, ...}} (freeze.gathered), scores_step_11.json the same for seeds 3 and 4, and the word 'trained out', the cuts and the thresholds lie in other files of the runs folder; the README names scores.json and no layout; (b) how a score that is no number is written: NaN and null each agree with themselves and not with each other; (c) a making must end with exit code 0; (d) what a making finds: the instrument's Python without PyTorch, the environment of whoever starts print_scores.py (with 'PY -B print_scores.py' the instrument's source is not on the path), its own folder as the place of its helper files, which must be named too (the harness cannot tell that a helper is not named); (e) 'sha256sum -b' prints a form that is refused. And where a making fails the command names its log; that log can hold scores, since a making reads them, so 'shown to nobody' is a rule for people there.",
+  "9. WORDING, in run_queue.py. For a freeze that failed the queue's log says 'the two scorers do not agree, or the second scorer's file is not whole'. Since this build the freeze also fails for a file that reading.sha256 names and for the bytes of the cache. The freeze's own log says which; the queue's line does not.",
+  "10. NOT OF THIS BUILD: the maker's README. Its command for the maker's tests has a relative PYTHONPATH, and three tests of volumes/test_trial_eyes.py start processes in another folder: my first run gave 106 passed and 3 failed ('No module named vivarium_eye_vessels.octa'). With the absolute path, as volumes/conftest.py writes it, all 109 pass. For whoever runs the maker's tests after the folders move (A23, point 1).",
+  "11. --list does not show the new job before the word 'trained out' is written (35 lines today, the last one '(jobs that follow from the word trained out)'); --dry-run shows it as job 61 of 88. That is how every job after that word is listed, and start_queue.sh writes both at the start."
+ ],
+ "mends_made": [],
+ "tests_run": {
+  "in_words": "All from 11:29 to 11:59 UTC on 5 December 2026, nice 15, two threads, one heavy process at a time, load 1.5 to 3.6; scratch files under followup/a21/check. The maker: 109 passed in 150.22s (0:02:30) (absolute PYTHONPATH; my first run with the relative one: 3 failed, 106 passed in 147.81s (0:02:27), finding 10). The harness under pytest: 146 passed in 42.23s (126 of before, nine of them changed, and 20 new). With PyTorch: 15 passed, 0 failed, 0 skipped (run_torch_tests.py; and once more as step 2b of the gate). The self-test: passed. planted_by_the_gate.py: the planted cases pass. run_queue.py --list: 35 lines, nothing started; --dry-run: 88 jobs, the new job as number 61 with 6 volumes and 4.5 minutes, 7.3 hours at the seconds a step of 06:34 UTC. Why 88: the 87 that the gate counted and the job of A21 (1 + 6 + 6 + 8 + 1 + 12 + 24 + 2 + 1 + 1 + 24 + 1 + 1). Three tests of mine (followup/a21/check/test_by_the_check.py, not in the harness): pass on the harness.",
+  "the_harness_under_pytest": "146 passed in 42.23s",
+  "with_pytorch": "15 passed, 0 failed, 0 skipped",
+  "the_maker": "109 passed in 150.22s (0:02:30)",
+  "the_maker_first_run_with_a_relative_path": "3 failed, 106 passed in 147.81s (0:02:27)",
+  "the_extra_planted_fault": {
+   "tests": "1 failed, 56 passed in 17.72s",
+   "the_job_says_agree": true
+  }
+ },
+ "the_gate_on_a_few_volumes": {
+  "in_words": "harness/gate.py --few, run through followup/a21/check/gate_few_into_the_check_folder.py (places.GATE set to my folder, as the builder did, so that nothing under gate/ is written or removed), 11:47:09 to 11:54:59 UTC (470 s): it passes every step (16 lines 'pass', none failed, 'THE GATE PASSES'): 1, 1b, 2, 2b (the tests with PyTorch), 2c, 3, 4, 4b, 5a, 5b, 6, 6b, 7, 8, 8b, 9. Step 6b names the two reads of 03:58 UTC and no other. gate/gate_few.json is still the file of 09:40 UTC.",
+  "steps_that_pass": 16,
+  "steps_that_fail": 0,
+  "it_said_the_gate_passes": true,
+  "passes_by_its_file": true,
+  "few_volumes_only": true,
+  "file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/check/gate_few/gate_few.json"
+ },
+ "command_to_make_the_cache": "cd /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/harness && df -BM . && OMP_NUM_THREADS=2 PYTHONPATH=../src_octa/src nice -n 15 /opt/vev/bin/python -B make_cache.py > make_cache.log 2>&1   (only once protocol/READY_FOR_THE_CACHE.md stands; it asks for 8.3 GB free, writes harness/cache and goes on from its index if started again; make_cache.py has the gate's digest)",
+ "command_of_the_gate_on_the_cache": "cd /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/harness && OMP_NUM_THREADS=2 nice -n 15 ../../../octa/eval/venv/bin/python -B gate.py > gate.log 2>&1   (the whole gate on harness/cache; it ends with THE GATE PASSES and writes ../gate/gate.json and ../gate/report.md; gate.py has the gate's digest)",
+ "command_to_start_the_queue": "cd /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/harness && ./start_queue.sh   (it asks gate/gate.json first, and now also takes the SHA-256 of every file of the cache but those of the test eyes against digests.json; no harness/budget.txt, so nothing is cut; it stops with exit 5 before the first job on the test eyes until harness/reading.sha256 stands in its new form with every file that it names, the two scorers agree on the threshold fields and the job of A21 says agree; the same command then goes on. To stop after the running job: touch runs/STOP. Progress without a score: ../../../octa/eval/venv/bin/python -B progress.py. start_queue.sh has the gate's digest)",
+ "ready_for_the_cache": "protocol/READY_FOR_THE_CACHE.md (places.ready_refusal; tried on a made-up file in my folder, nine cases). It must hold the SHA-256 of protocol.md 6350e1276309ecc5f6e6af3c09d350fd52dddf910607eca6fa13faa300df6ba4, of addendum_1.md be3203b755e4ecc4ba641551928ba8ef0b916cd0947114415d1069a1d71b578e and of addendum_2.md afba01c66815823c2ad83b110c808fabd3af0ae383c7bc6da8fe045ff21c2007. It may hold the maker's three as they stand: volumes.py 9ea7325731dfe4b3ca1d4f654d60bd980fe2ce29e27b80fb09dd7be8304168ca, families.json aff170e9e9cdf81ca8571d78ea214aba7e77f535b08ee442022b6124eafb5863, the two together da11a0aee90f98a8e08533f9c7507b0446be797f8a5a3f377f65213bbb7a3a2c. It may hold NO other run of 64 hexadecimal digits: not a digest of a file of the harness, of this check or of an amendment (a made-up file with the digest of places.py was refused). It may name addendum 1 and addendum 2 by their numbers and no other addendum. Words about amendments A21 to A23 are fine. The gate takes the file's own digest, and the queue refuses a file that changed after the gate: it is written once.",
+ "for_the_coordinator": [
+  "AMENDMENT A24 (11:31 UTC) was written while this check ran; I read it at 12:00 UTC, after my runs, and nothing in them rests on it. Its points 1, 3 and 4 are what the code does: the start of the queue opens no file of a test eye (finding 5 shows it on a made-up cache), the job stands after the thresholds, and nothing holds the counts of the tube fields. Its point 2 is a check of the coordinator's own; finding 4 shows by a planted fault that the job of A21 does not see what that check is for, and asks that its drawn choices cover every variant of every rule. A file gate/before_start/rules_search_against_the_second_scorer_all_scans.py appeared at 11:54 UTC: it is not of this check, and I did not open it.",
+  "DECIDE (finding 3): is print_scores.py to hold the named files and scores.json again after the makings ran? It is a change to a file on the path of a score.",
+  "DECIDE (findings 1 and 2): is the queue's refusal for the job of A21 to ask more of the job's file than 'agree' and the digest of the record, and is the test that I wrote (all seven rules held) to go into the harness? Neither changes what the job does today.",
+  "DISCLOSE IF YOU SEE FIT: for my trial I made two volumes that did not exist, the held scans 1 and 2 of eye 6006, with make_cache.py --few into followup/a21/check/trial/cache (4.0 MB, 11:35 UTC; the maker was run, not changed; no test eye; the task's 'another rule or scan than the builder's' could not be met otherwise, since the builder's second trial used all seven rules on the one held scan of cache_few). DISCLOSURES.md, item 14, tells a like case.",
+  "READY_FOR_THE_CACHE.md: see ready_for_the_cache. No other SHA-256 goes into it.",
+  "TELL THE TWO MAKERS what finding 8 lists beside the README's paragraph: the layout of scores.json, how no number is written, exit code 0, what a making finds around it, and that every helper file is named.",
+  "THE RECORD OF PROCESSES has seven lines of this check, all of 11:47 to 11:55 UTC: six of the gate on a few volumes (run_torch_tests.py; train.py R, 2D-V and R0 with 100 steps on eye 6001; evaluate.py threshold; and the gate's own step 4b, 'evaluate.py test <its trial run> --scans 0 --fields 6006 --main-only', on the threshold eye, as in every run of that gate) and one of run_torch_tests.py by itself. No line names a test eye but the two of 03:58 UTC. I ran evaluate.py test and rules.py test by hand in no form; the refusal of a test eye is shown on data.allowed and places.refusal with made-up paths.",
+  "ROOM, BEFORE THE QUEUE STARTS: followup/a21/check weighs 114 MB by the queue's own count (places.megabytes; 195 MB by du), 97 MB of it pytest's scratch folders. three_d/exp1 holds 310 MB by that count today (401 MB by du; 12.8 GB of disk are free). The second gate counts 730 to 940 MB for the cache and the runs, so these 114 MB have to be out of three_d/exp1 before the queue starts. Most of it is pytest's scratch (tmp_pytest, tmp_pytest_planted, tmp_pytest_maker, tmp_pytest_maker_2), which nothing needs. I removed nothing, as this run moves and removes no folder. No code reads followup/a21/check and no file of the harness names it: it can move to three_d/exp1_kept with the other kept copies (A23, point 1), and the scratch folders can go. The queue's guard of 950 MB counts everything under three_d/exp1.",
+  "THE ORDER FROM HERE, as A22 to A24 have it: the coordinator's decisions above; the kept copies move (A23, point 1) and the maker's tests are run once after that with the absolute PYTHONPATH (finding 10); READY_FOR_THE_CACHE.md; the cache; the whole gate; the coordinator's check of drawn choices on the six held scans of eye 6006 (A24, point 2); the queue. The two makings are written while steps 1 to 8 run."
+ ],
+ "not_checked": [
+  "The job on six scans and on the whole cache, and its time there: the cache does not exist. Held: scan 0 by the builder, scans 1 and 2 by me, one scan in a test of the harness.",
+  "The whole gate (gate.py without --few), make_cache.py without --few and start_queue.sh were not run: they need READY_FOR_THE_CACHE.md and the cache. The three commands are those of the second gate's result; the three files have the gate's digests, and I read start_queue.sh and the head of make_cache.py.",
+  "The queue from start to end with the new job and the new refusals: shown on the functions, on run_queue.run_job in a trial, and by the harness's tests of run_queue.main with made-up jobs.",
+  "print_scores.py on real makings and real records: neither exists. Tried on two makings of my own and on the harness's made-up ones.",
+  "Whether digests.json of the whole cache names every volume, truth file, picture and tube file: read in make_cache.py and seen on cache_few (40 of 44 files, the four others excepted by name); the whole cache will show it, and the start of the queue refuses a file that the list does not name.",
+  "Step 11 with the new refusals: by reading (the same functions are asked) and by the harness's tests.",
+  "The builder's claim that all 29 new and changed tests fail on the code of before: I read its log (29 failed) and did not run it again. I ran every planted fault of mine instead.",
+  "READ, of the texts named: COORDINATOR.md A15 to A23 and DISCLOSURES.md whole at 11:28 UTC, and A24 with the coordinator's note of 11:31 UTC at 12:00 UTC, after my runs; addendum 2, sections 1.4, 2, 4, 7, 8.7 and 8.8; the protocol's 4.4 and 6; build.json whole; the gate's result: amendments_a21_and_a22 whole, faults 2, 3, 5, 8, 9 and the three commands; rules.py, rules_against_the_scorers.py, print_scores.py, data.py, made_up.py and the conftest whole; of places.py, run_queue.py and freeze.py every changed line and the functions around them; of scores.py and scores_second.py the rows, score_volume and main; of test_amendments_a21_to_a23.py about half, of the other tests their diffs; the diffs of README.md and DEPARTURES.md whole. NOT READ: train.py, nets.py, evaluate.py beyond four functions, gate.py beyond three steps, followup/hold2.json beyond the digests, addendum 1, the rest of the protocol and of addendum 2.",
+  "The second half of test_amendments_a21_to_a23.py was judged by what my planted faults made it do, not line by line.",
+  "This check took about 34 minutes (11:28 to 12:02 UTC). Two short runs on made-up files (a few seconds each) and the checks of black and isort ran beside a test run; every other run had the machine's turn alone."
+ ],
+ "refused_by_a_safeguard": "Nothing was refused by a tool or a safeguard. Two slips of my own, both seen and run again: the maker's tests with a relative PYTHONPATH (finding 10), and a first run of the unchanged copy whose scratch folder had no parent (146 errors at setup; run again, 146 passed).",
+ "test_eyes_and_scores": "No file of eye 6007 or 6008 was opened in any family, and harness/runs_trial, harness/rules_trial.log and harness/kept_for_the_record were not opened (their names stand in listings). Files of made-up bytes named field6007_q0.npz and field6008.npz lie in made-up caches of the tests and of my tries; they hold a sentence, no eye. No score of a method on an eye was printed, read or written into this file: the records of the searches of my trial and of the planted runs were opened by code only, for their keys and their digest. What I saw of numbers: counts, seconds, and the sizes of differences that my planted faults made on the held scan 1 of eye 6006 (the largest of each run stands in the job's line; I report none of them as a score). The made-up numbers 0.1235 and 0.9900 of the tries are planted and stand for no method.",
+ "the_record_of_processes": {
+  "lines_of_this_check": [
+   "2026-12-05T11:47:10Z pid 6315 run_torch_tests.py",
+   "2026-12-05T11:48:10Z pid 6430 train.py R 0 --steps 100 --fields 6001 --scans 0,1 --out three_d/exp1/followup/a21/check/gate_few/trial_few/R_trial",
+   "2026-12-05T11:48:58Z pid 6547 train.py 2D-V 0 --steps 100 --fields 6001 --scans 0,1 --out three_d/exp1/followup/a21/check/gate_few/trial_few/2D-V_trial",
+   "2026-12-05T11:49:11Z pid 6568 train.py R0 0 --steps 100 --fields 6001 --scans 0,1 --out three_d/exp1/followup/a21/check/gate_few/trial_few/R0_trial",
+   "2026-12-05T11:49:56Z pid 6698 evaluate.py threshold three_d/exp1/followup/a21/check/gate_few/trial_few/R_trial --scans 0",
+   "2026-12-05T11:50:05Z pid 6706 evaluate.py test three_d/exp1/followup/a21/check/gate_few/trial_few/R_trial --scans 0 --fields 6006 --main-only",
+   "2026-12-05T11:54:59Z pid 7541 run_torch_tests.py"
+  ],
+  "lines_that_name_a_test_eye": [
+   "2026-12-05T03:58:07Z pid 22429 evaluate.py test runs_trial/R_s0_20 --fields 6007 --scans 0 --main-only",
+   "2026-12-05T03:58:46Z pid 22555 rules.py test --fields 6007 --scans 0"
+  ]
+ },
+ "files_of_this_check": {
+  "followup/a21/check.json": "this result",
+  "followup/a21/check/diff_*.txt": "every changed file against followup/a21/before",
+  "followup/a21/check/trial_of_the_check.py, trial/": "my trial: the cache of two held scans of eye 6006, out/trial.json, out/runs",
+  "followup/a21/check/plant.py, planted/, run_planted.sh, job_in_a_copy.py, planted_runs/": "the 17 copies with one fault each, and the job on the copies",
+  "followup/a21/check/test_by_the_check.py": "three tests that are not in the harness; the first closes finding 1",
+  "followup/a21/check/refusals_on_made_up_files.py, made_up_tries/": "the refusals of A22 and A23 on made-up files",
+  "followup/a21/check/after_the_freeze_on_made_up_files.py, made_up_tries_2/": "the named files after a freeze, and finding 3",
+  "followup/a21/check/made_up_ready/": "what READY_FOR_THE_CACHE.md must hold, tried on a made-up file",
+  "followup/a21/check/gate_few_into_the_check_folder.py, gate_few/": "the gate on a few volumes of this check",
+  "followup/a21/check/run_rest.sh, run_extra.sh, write_check.py, texts.py, after_a24.py": "the runners of the last runs and the writer of this file",
+  "followup/a21/check/logs/": "every log: tests_maker.log and tests_maker_again.log, tests_harness.log, torch_tests.log, selftest.log, planted_by_the_gate.log, queue_list.txt, queue_dry_run.txt, gate_few.log, make_trial_cache.log, trial_of_the_check.log, refusals_on_made_up_files.log, after_the_freeze_on_made_up_files.log, planted/",
+  "followup/a21/check/tmp_pytest*": "pytest's scratch folders"
+ }
+}

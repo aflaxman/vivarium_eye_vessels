@@ -1,0 +1,278 @@
+{
+ "run": "twice_d",
+ "arm": "2D-V",
+ "arm_number": 5,
+ "seed": 0,
+ "generator_seed": [
+  5,
+  0,
+  30
+ ],
+ "steps": 30,
+ "network": "SmallUNet 16/32/64 of the 2D harness",
+ "parameters": 118356,
+ "window": [
+  96,
+  96
+ ],
+ "batch": 4,
+ "rate": 0.002,
+ "weight_decay": 0.0001,
+ "loss_weights": {
+  "lumen": 1.0,
+  "kind": 0.5,
+  "tail": 0.5
+ },
+ "family": "random",
+ "scans_without_tails": [],
+ "fields": [
+  6001
+ ],
+ "volumes": 2,
+ "files": [
+  {
+   "file": "volumes/random/field6001_q0.npz",
+   "sha256": "1f83383e567e32f3f36e50ab656ea406f5a3d80c5df28ada95a8e2cb5022acf8"
+  },
+  {
+   "file": "volumes/random/field6001_q1.npz",
+   "sha256": "bfaeef76a396a1960a94fe927e23523e8bcdfa2faacb71e329f6f894e56bd1f1"
+  }
+ ],
+ "curve": [
+  {
+   "step": 1,
+   "lumen": 1.19845,
+   "kind": 1.12778,
+   "total": 1.76235,
+   "seconds_a_step": 1.1609
+  },
+  {
+   "step": 2,
+   "lumen": 0.98975,
+   "kind": 0.76763,
+   "total": 1.37356,
+   "seconds_a_step": 0.8906
+  },
+  {
+   "step": 3,
+   "lumen": 0.97131,
+   "kind": 0.69653,
+   "total": 1.31957,
+   "seconds_a_step": 0.9616
+  },
+  {
+   "step": 4,
+   "lumen": 1.02129,
+   "kind": 0.64252,
+   "total": 1.34256,
+   "seconds_a_step": 1.7036
+  },
+  {
+   "step": 5,
+   "lumen": 0.90066,
+   "kind": 0.65326,
+   "total": 1.2273,
+   "seconds_a_step": 1.6436
+  },
+  {
+   "step": 6,
+   "lumen": 0.84371,
+   "kind": 0.65459,
+   "total": 1.17101,
+   "seconds_a_step": 2.0316
+  },
+  {
+   "step": 7,
+   "lumen": 0.83522,
+   "kind": 0.65274,
+   "total": 1.1616,
+   "seconds_a_step": 2.0362
+  },
+  {
+   "step": 8,
+   "lumen": 0.83279,
+   "kind": 0.62985,
+   "total": 1.14772,
+   "seconds_a_step": 2.0702
+  },
+  {
+   "step": 9,
+   "lumen": 0.92688,
+   "kind": 0.6154,
+   "total": 1.23458,
+   "seconds_a_step": 2.0356
+  },
+  {
+   "step": 10,
+   "lumen": 0.95137,
+   "kind": 0.56234,
+   "total": 1.23254,
+   "seconds_a_step": 2.0277
+  },
+  {
+   "step": 11,
+   "lumen": 0.84225,
+   "kind": 0.53643,
+   "total": 1.11047,
+   "seconds_a_step": 1.8461
+  },
+  {
+   "step": 12,
+   "lumen": 0.93364,
+   "kind": 0.52343,
+   "total": 1.19536,
+   "seconds_a_step": 1.9609
+  },
+  {
+   "step": 13,
+   "lumen": 0.8572,
+   "kind": 0.49559,
+   "total": 1.105,
+   "seconds_a_step": 2.0316
+  },
+  {
+   "step": 14,
+   "lumen": 0.86641,
+   "kind": 0.48836,
+   "total": 1.11059,
+   "seconds_a_step": 2.0316
+  },
+  {
+   "step": 15,
+   "lumen": 0.9029,
+   "kind": 0.4905,
+   "total": 1.14815,
+   "seconds_a_step": 1.5441
+  },
+  {
+   "step": 16,
+   "lumen": 0.86892,
+   "kind": 0.5262,
+   "total": 1.13202,
+   "seconds_a_step": 0.9465
+  },
+  {
+   "step": 17,
+   "lumen": 0.82009,
+   "kind": 0.51874,
+   "total": 1.07946,
+   "seconds_a_step": 1.2094
+  },
+  {
+   "step": 18,
+   "lumen": 0.92952,
+   "kind": 0.49779,
+   "total": 1.17842,
+   "seconds_a_step": 1.9475
+  },
+  {
+   "step": 19,
+   "lumen": 0.83485,
+   "kind": 0.50051,
+   "total": 1.08511,
+   "seconds_a_step": 2.0956
+  },
+  {
+   "step": 20,
+   "lumen": 0.75549,
+   "kind": 0.5162,
+   "total": 1.01359,
+   "seconds_a_step": 1.7637
+  },
+  {
+   "step": 21,
+   "lumen": 0.88371,
+   "kind": 0.48857,
+   "total": 1.12799,
+   "seconds_a_step": 1.3473
+  },
+  {
+   "step": 22,
+   "lumen": 0.9718,
+   "kind": 0.47123,
+   "total": 1.20741,
+   "seconds_a_step": 1.2916
+  },
+  {
+   "step": 23,
+   "lumen": 0.85077,
+   "kind": 0.50365,
+   "total": 1.1026,
+   "seconds_a_step": 1.5476
+  },
+  {
+   "step": 24,
+   "lumen": 0.78657,
+   "kind": 0.52214,
+   "total": 1.04764,
+   "seconds_a_step": 1.8836
+  },
+  {
+   "step": 25,
+   "lumen": 0.85842,
+   "kind": 0.4959,
+   "total": 1.10637,
+   "seconds_a_step": 1.8396
+  },
+  {
+   "step": 26,
+   "lumen": 0.81591,
+   "kind": 0.45495,
+   "total": 1.04338,
+   "seconds_a_step": 1.7876
+  },
+  {
+   "step": 27,
+   "lumen": 0.82219,
+   "kind": 0.49354,
+   "total": 1.06896,
+   "seconds_a_step": 2.0396
+  },
+  {
+   "step": 28,
+   "lumen": 0.91464,
+   "kind": 0.45819,
+   "total": 1.14374,
+   "seconds_a_step": 2.047
+  },
+  {
+   "step": 29,
+   "lumen": 0.94882,
+   "kind": 0.46516,
+   "total": 1.1814,
+   "seconds_a_step": 1.6354
+  },
+  {
+   "step": 30,
+   "lumen": 0.80859,
+   "kind": 0.46456,
+   "total": 1.04087,
+   "seconds_a_step": 2.0836
+  }
+ ],
+ "loss_first": 1.76235,
+ "loss_last": 1.04087,
+ "fixed_windows_lumen_loss": 0.8387342281639576,
+ "weights_sha256": "abfa7fc2437fdfe160d384b9d88fa0283b237d1295ab36811839538c46e44711",
+ "seconds_a_step_median": 1.8429,
+ "seconds": 61.7,
+ "threads": 2,
+ "torch": "2.15.0+cpu",
+ "load_average": [
+  4.9208984375,
+  4.8408203125,
+  4.9912109375
+ ],
+ "started": "2026-12-05T04:55:14Z",
+ "finished": "2026-12-05T04:56:16Z",
+ "protocol_sha256": "6350e1276309ecc5f6e6af3c09d350fd52dddf910607eca6fa13faa300df6ba4",
+ "addenda_in_force": [
+  {
+   "file": "addendum_1.md",
+   "sha256": "be3203b755e4ecc4ba641551928ba8ef0b916cd0947114415d1069a1d71b578e",
+   "digest_file_agrees": "True"
+  }
+ ],
+ "trial_on_a_few_volumes": true
+}

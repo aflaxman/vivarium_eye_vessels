@@ -1,0 +1,43 @@
+{
+ "tubes": "tubes_eye6001_field.npz",
+ "copies": 4,
+ "pieces": 380232,
+ "a_scans": 500,
+ "pitch_um": 12.0,
+ "lines_to_an_a_scan_side": 8,
+ "step_um": 0.015625,
+ "band_a_scan_rows": 16,
+ "peak_mb_before": 133.4,
+ "seconds_truth_in_bands": 41.7,
+ "peak_mb_after_truth_in_bands": 1304.7,
+ "conserved": {
+  "units_in_the_voxels": 6003225616,
+  "units_on_the_lines_over_the_field": 6003225616,
+  "units_outside_the_axis": 0,
+  "largest_units_in_a_voxel": 20480,
+  "most_fine_voxels_in_a_band": 1886309,
+  "chords": 21155608
+ },
+ "voxels": 16000000,
+ "voxels_lumen": 1369442,
+ "voxels_centreline": 511968,
+ "centreline_voxels_without_lumen": 0,
+ "truth_in_memory_bytes": 320000000,
+ "seconds_pack": 3.2,
+ "truth_file_bytes_layer_all_0": 11533749,
+ "packed_bytes_by_array": {
+  "lumen": 1880368,
+  "vessel": 312363,
+  "piece": 3647363,
+  "kind": 464419,
+  "bed": 462369,
+  "calibre_um": 1835987,
+  "centreline": 1949806,
+  "kinds": 486488,
+  "beds": 479003,
+  "layer": 15781
+ },
+ "peak_mb_of_the_process": 1304.7,
+ "script": "attack_numbers/probe_numbers.py big",
+ "made_utc": "2026-12-05 11:11:16"
+}

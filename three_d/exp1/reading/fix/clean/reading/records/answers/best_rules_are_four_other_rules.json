@@ -1,0 +1,144 @@
+{
+ "made_up": true,
+ "case": "best_rules_are_four_other_rules",
+ "for": "A26 (24 (a)): the name of a best rule is one of seven words, and each of the seven is read: the search chose rule1, rule2, rule4 and rule5, the four that no other case names, as the best rules of the four numbers (a record that the queue can write: rules.best_rule may choose any of the seven). S1 and S2 are read against their entries: S1 is not decided in L, S2 passes",
+ "word": {
+  "S1": "not decided",
+  "S2": "pass",
+  "S2x": "no pass and no fail",
+  "S3": "pass",
+  "S4": "pass",
+  "S4-K": "wiring: pass; depth: pass",
+  "S5": "pass"
+ },
+ "word_on_three_seeds": {
+  "S1": "not decided",
+  "S2": "pass",
+  "S2x": "no pass and no fail",
+  "S3": "pass",
+  "S4": "pass",
+  "S4-K": "wiring: pass; depth: pass",
+  "S5": "pass"
+ },
+ "word_on_five_seeds": {
+  "S1": null,
+  "S2": null,
+  "S2x": null,
+  "S3": null,
+  "S4": null,
+  "S4-K": null,
+  "S5": null
+ },
+ "two_readings": {
+  "S1": [],
+  "S2": [],
+  "S2x": [],
+  "S3": [],
+  "S4": [],
+  "S4-K": [],
+  "S5": []
+ },
+ "seeds_3_and_4_called_for": {
+  "S1": [],
+  "S2": [],
+  "S2x": [],
+  "S3": [],
+  "S4": [],
+  "S4-K": [],
+  "S5": []
+ },
+ "extra": {
+  "S2x.counts_in": [
+   "L"
+  ],
+  "S2x.within_in": [],
+  "S3.pass_earned_in": [
+   "L"
+  ],
+  "S3.shortcut": true,
+  "S4.word_with_thresholds_from_eye_6006": "pass",
+  "S4.depends_on_where_the_threshold_was_set": false,
+  "S4.tubes_teach_more": false,
+  "S5.passes_on": [
+   "P.large",
+   "K2"
+  ],
+  "S4-K.sign_against_2D-P_differs": [],
+  "S5.sign_against_2D-P_differs": [],
+  "S1.best_rule": {
+   "L.all": "rule1",
+   "L.capillary": "rule2",
+   "U.all": "rule4",
+   "U.capillary": "rule5"
+  }
+ },
+ "arithmetic": [
+  {
+   "comparison": "R-rule.L.all",
+   "d": [
+    0.02,
+    0.03,
+    0.04
+   ],
+   "mean": 0.03,
+   "sd": 0.01,
+   "mean_plus_2_sd": 0.05
+  },
+  {
+   "comparison": "R-rule.L.capillary",
+   "d": [
+    0.12,
+    0.13,
+    0.14
+   ],
+   "mean": 0.13,
+   "sd": 0.01,
+   "mean_plus_2_sd": 0.15
+  },
+  {
+   "comparison": "R-rule.U.all",
+   "d": [
+    0.1,
+    0.11,
+    0.12
+   ],
+   "mean": 0.11,
+   "sd": 0.01,
+   "mean_plus_2_sd": 0.13
+  },
+  {
+   "comparison": "R-rule.U.capillary",
+   "d": [
+    0.12,
+    0.13,
+    0.14
+   ],
+   "mean": 0.13,
+   "sd": 0.01,
+   "mean_plus_2_sd": 0.15
+  },
+  {
+   "comparison": "H-rule.L.all",
+   "d": [
+    0.04,
+    0.06,
+    0.06
+   ],
+   "mean": 0.05333333333333334,
+   "sd": 0.011547005383792516,
+   "mean_plus_2_sd": 0.07642734410091837
+  },
+  {
+   "comparison": "H-rule.U.all",
+   "d": [
+    0.12,
+    0.14,
+    0.14
+   ],
+   "mean": 0.13333333333333333,
+   "sd": 0.011547005383792516,
+   "mean_plus_2_sd": 0.15642734410091835
+  }
+ ],
+ "why": "The search chose rule1, rule2, rule4 and rule5 as the best rules of L.all, L.capillary, U.all and U.capillary. A26, point 24 (a): the name of a best rule is one of seven words, rule1 to rule7, and each of the seven is a name (protocol, 4.4: 'The best rule for each number is the one with the highest score on eye 6006'; addendum 2, 1.4). So S1 and S2 are read against the entries of these four rules. S1: R less rule1 in L.all is 0.02, 0.03, 0.04: mean 0.03 is not above 0.05, and 0.03 and 0.04 are above 0.02: neither counts nor stays; the three other differences count (0.12 to 0.14 against rule2, 0.10 to 0.12 against rule4, 0.12 to 0.14 against rule5). The pass asks all four: not decided. Its spread 0.01 is not above 0.025: no seeds. S2: H less rule1 in L.all is 0.04, 0.06, 0.06, mean 0.0533 > 0.05 and > 2 sd = 0.0231, and H less rule4 in U.all is 0.12, 0.14, 0.14: H is a ceiling in both scores, H less R stays in both: pass. A reading that took the entries of rule7 where the record names rule1 would hold 0.329 to 0.349 in L.all and give 'pass' for S1."
+}

@@ -1,0 +1,753 @@
+--- a/read.py as it was taken over
++++ a/read.py
+@@ -25,7 +25,6 @@
+ import importlib.util
+ import json
+ import math
+-import re
+ import sys
+ import types
+ from dataclasses import dataclass
+@@ -53,10 +52,12 @@
+ NO_CUT = "test_eyes_begun.json does not stand or its cut is no number from 0 to 6"
+ NO_SUCH_FORM = "a record has a form that the harness does not write"
+ # protocol 4.4 ("Seven rules ... The best rule for each number is the one with the highest
+-# score on eye 6006"); A26 (22 (a)) ("the word 'rule' and digits, as the harness names its
+-# rules"); FORMAT 1.3 ("the digits of the rule's number as the harness writes it, without
+-# a zero before it"): the word of a rule is "rule" and its number, as a number is written
+-THE_WORD_OF_A_RULE = re.compile("rule(0|[1-9][0-9]*)")
++# score on eye 6006"); A26 (24 (a)) ("THE NAME OF A BEST RULE IS ONE OF SEVEN WORDS: rule1,
++# rule2, rule3, rule4, rule5, rule6, rule7 ..., spelled exactly so. Nothing else under
++# best_rule names a best rule")
++THE_WORDS_OF_THE_RULES = ("rule1", "rule2", "rule3", "rule4", "rule5", "rule6", "rule7")
++# protocol 5, what a "no" is worth ("function caught_nine_in_ten(spread, margin, n)")
++THE_NAME_OF_THE_HELPER = "caught_nine_in_ten"
+ # protocol 6, cut first ("the own-family test volumes; 2D-P; arm X ...; seeds 1 and 2 of
+ # Z ...; seeds 1 and 2 of N"): the number of the cut from which each holds
+ CUT_OF_THE_OWN_FAMILY, MOST_CUTS = 1, 6
+@@ -1130,13 +1131,24 @@
+         return self.held[key]
+ 
+ 
++def a_def_of_the_file(found: Any, name: str, file: str | None) -> bool:
++    """Whether what stands under a name of a file that was loaded is a function of
++    Python that a ``def`` of that name in that file made (A26 (24 (b))). A class, an
++    object that can be called, a built-in, a function of one line (``lambda``), a function
++    of another file and a ``def`` of another name are none."""
++    if not isinstance(found, types.FunctionType):
++        return False
++    return found.__code__.co_name == name and found.__code__.co_filename == file
++
++
+ def frozen_helper() -> Callable[[float, float, int], float]:
+     """``caught_nine_in_ten`` of ``protocol/power_of_the_rule.py``, loaded from its place
+     and called as it stands (addendum 2, 4, point 1; A26 (15)): no digest is held here.
+     Where the helper cannot be loaded an error is raised, and the making ends with it
+-    and writes no reading (A26 (19 (d)), (21 (c)), (22 (c))): the file is not there, is
+-    no Python, ends in an error or ends the process while it is loaded, or gives no
+-    function of that name."""
++    and writes no reading (A26 (19 (d)), (21 (c)), (22 (c)), (24 (b))): the file is not
++    there, is no Python, ends in an error or asks for the end of the process while it is
++    loaded, or what stands under the name is no function that the file defines. A file
++    that ends the process past Python ends the making as it ends it (A26 (24 (c)))."""
+     spec = importlib.util.spec_from_file_location("power_of_the_rule", POWER_OF_THE_RULE)
+     module = importlib.util.module_from_spec(spec)  # type: ignore[arg-type]
+     try:
+@@ -1146,11 +1158,13 @@
+         raise ImportError(
+             f"{POWER_OF_THE_RULE} ended the process while it was loaded: no helper"
+         ) from ended
+-    function = getattr(module, "caught_nine_in_ten", None)
+-    # protocol 5, what a "no" is worth ("function caught_nine_in_ten(spread, margin, n)");
+-    # A26 (22 (c)) ("loads without its function"): a name that is no function is none
+-    if not isinstance(function, types.FunctionType):
+-        raise ImportError(f"{POWER_OF_THE_RULE} gives no function caught_nine_in_ten")
++    function = getattr(module, THE_NAME_OF_THE_HELPER, None)
++    file = spec.origin  # type: ignore[union-attr]
++    # A26 (24 (b)) ("taken only if it is a function of Python defined in that file (a def)")
++    if not a_def_of_the_file(function, THE_NAME_OF_THE_HELPER, file):
++        raise ImportError(
++            f"{POWER_OF_THE_RULE} defines no function {THE_NAME_OF_THE_HELPER}: no helper"
++        )
+     return function
+ 
+ 
+@@ -1260,13 +1274,14 @@
+ 
+     def best_rule_of(self, number: str) -> str | None:
+         """The word of the best rule of a number; None where the record of the rules
+-        names none: nothing, no text, an empty text, or a word that is no rule's (the
+-        prior among them, and a rule's number with a zero before it)."""
++        names none: nothing, no text, or a text that is none of the seven words of the
++        rules (the prior, an empty text, ``rule07``, ``rule0``, ``rule8``, ``rule10``, a
++        rule's word with anything before or after it)."""
+         rule = self.best_rule.get(number)
+-        # FORMAT 1.3 ("a word such as rule7"; "rule07 names no rule"); addendum 1, A.13
+-        # ("Beside the rules stands a floor ...: the prior by sample"): what stands beside
+-        # the rules is no best rule, nor is a word that the harness does not write for one
+-        named = isinstance(rule, str) and THE_WORD_OF_A_RULE.fullmatch(rule) is not None
++        # A26 (24 (a)) ("not rule07, rule0, rule8 or rule10, not the prior, not a word with
++        # anything before or after it"); addendum 1, A.13 ("Beside the rules stands a floor
++        # ...: the prior by sample"): what stands beside the rules is no best rule
++        named = isinstance(rule, str) and rule in THE_WORDS_OF_THE_RULES
+         return rule if named else None
+ 
+     def rule_key(self, number: str) -> str | None:
+@@ -1456,7 +1471,9 @@
+ def reading(runs: Path, power: Power | None = None) -> dict[str, Any]:
+     """The reading of every row from the records of a runs directory. A row that cannot
+     be read at all has no word and says why in one of the three sentences of A26 (12);
+-    it hides no other row. The text of an error is printed and not written into the row."""
++    it hides no other row. The text of an error is printed and not written into the row.
++    A helper that ends the process in a call is no error of a row: the making ends with
++    the exit code that the helper gave and without a reading (A26 (24 (c)))."""
+     records = Records(runs)
+     power = power or Power()
+     found: dict[str, Any] = {}
+@@ -1466,7 +1483,9 @@
+             try:
+                 found[row] = reading_of_a_row(row, records, power)
+                 continue
+-            except Exception as error:  # a record of a form that the harness does not write
++            # a record of a form that the harness does not write, or a helper that fails
++            # in a call (A26 (22 (c))); the end of the process is no Exception and goes on
++            except Exception as error:
+                 print(f"{row} is not read: {type(error).__name__}: {error}")
+                 because = NO_SUCH_FORM
+         found[row] = {"word": None, "not_read_because": because}
+--- a/test_read.py as it was taken over
++++ a/test_read.py
+@@ -2170,18 +2170,18 @@
+         found = read.reading(other, read.Power(quick))
+         assert found["S1"] == found["S2"] == not_read(NO_SUCH_FORM), word
+         assert found["S4"]["word"] == "pass"
+-    # the word of a rule is "rule" and its number, whichever rule the search found best
+-    found = given(tmp_path / "another_rule", best=dict(BEST, **{"L.all": "rule10"}))
++    # another of the seven rules is read against the entry under its key
++    found = given(tmp_path / "another_rule", best=dict(BEST, **{"L.all": "rule2"}))
+     assert words(found) == ALL_PASS
+-    assert found["S1"]["comparisons"]["R-rule.L.all"]["second"] == "rule10_L.all"
+-    assert found["S1"]["extra"]["best_rule"]["L.all"] == "rule10"
++    assert found["S1"]["comparisons"]["R-rule.L.all"]["second"] == "rule2_L.all"
++    assert found["S1"]["extra"]["best_rule"]["L.all"] == "rule2"
+ 
+ 
+ def test_a_zero_before_the_number_of_a_rule_names_no_best_rule(tmp_path: Path) -> None:
+-    # A26 (22 (a)) ("the word 'rule' and digits, as the harness names its rules"); FORMAT
+-    # 1.3 ("without a zero before it"). The harness writes a rule as "rule" and its number
+-    # (rules.py: f"rule{rule}"), never a zero before it: such a word names no best rule,
+-    # though the scores hold an entry and a number under the key that it makes
++    # A26 (24 (a)) ("not rule07"; "the choice of round 4 on a zero before the number is a
++    # part of it"); FORMAT 1.3 ("without a zero before it"). The harness writes a rule as
++    # "rule" and its number (rules.py: f"rule{rule}"), never a zero before it: such a word
++    # names no best rule, though the scores hold an entry and a number under its key
+     base = given(tmp_path / "base")
+     assert words(base) == ALL_PASS
+     for number, word in enumerate(("rule07", "rule00", "rule007")):
+@@ -2198,20 +2198,59 @@
+     found = read.reading(other, read.Power(quick))
+     assert found["S1"] == not_read(NO_SUCH_FORM)
+     assert all(found[row] == base[row] for row in read.ROWS[1:])
+-    # the number of a rule as the harness would write it is read as before: no zero
+-    # stands before the number of "rule0", and a zero within a number is a digit of it
+-    for number, word in enumerate(("rule0", "rule10", "rule70", "rule100", "rule8")):
+-        found = given(tmp_path / f"read_{number}", best=dict(BEST, **{"L.all": word}))
++
++
++def test_the_name_of_a_best_rule_is_one_of_seven_words(tmp_path: Path) -> None:
++    # A26 (24 (a)): "rule1, rule2, rule3, rule4, rule5, rule6, rule7 (protocol, 4.4;
++    # rules.py, RULES), spelled exactly so. Nothing else under best_rule names a best
++    # rule: not rule07, rule0, rule8 or rule10". Each of the seven is read against the
++    # entry under its key, for a number that S1 and S2 read
++    the_seven = ("rule1", "rule2", "rule3", "rule4", "rule5", "rule6", "rule7")
++    base = given(tmp_path / "base")
++    assert words(base) == ALL_PASS
++    for word in the_seven:
++        found = given(tmp_path / word, best=dict(BEST, **{"L.all": word}))
+         assert words(found) == ALL_PASS, word
+         assert found["S1"]["comparisons"]["R-rule.L.all"]["second"] == f"{word}_L.all"
+         assert found["S2"]["comparisons"]["H-rule.L.all"]["second"] == f"{word}_L.all"
+         assert found["S1"]["extra"]["best_rule"]["L.all"] == word
++    # the word "rule" and a number that is none of the seven names no best rule, though
++    # the scores hold an entry and a number under the key that it makes
++    not_of_the_seven = ("rule0", "rule8", "rule9", "rule10", "rule17", "rule70", "rule100")
++    for word in not_of_the_seven:
++        other = plant(tmp_path / word, best=dict(BEST, **{"L.all": word}))
++        held = json.loads((other / "scores.json").read_text())
++        assert held["rules"]["main"][f"{word}_L.all"]["L.all"] == 0.5
++        found = read.reading(other, read.Power(quick))
++        assert found["S1"] == found["S2"] == not_read(NO_SUCH_FORM), word
++        assert all(found[row] == base[row] for row in read.ROWS[2:]), word
++        assert word not in json.dumps(found), word
++    # A26 (21 (a)): a number that S1 alone reads leaves S2 as it reads
++    for word in ("rule0", "rule8", "rule10"):
++        other = plant(
++            tmp_path / f"capillary_{word}", best=dict(BEST, **{"U.capillary": word})
++        )
++        held = json.loads((other / "scores.json").read_text())
++        assert held["rules"]["main"][f"{word}_U.capillary"]["U.capillary"] == 0.2
++        found = read.reading(other, read.Power(quick))
++        assert found["S1"] == not_read(NO_SUCH_FORM), word
++        assert all(found[row] == base[row] for row in read.ROWS[1:]), word
++    # every best rule of the record is held against the seven words, each for itself
++    names = dict(BEST, **{"L.capillary": "rule1", "U.capillary": "rule5"})
++    assert words(given(tmp_path / "others_of_the_seven", best=names)) == ALL_PASS
++    for number in BEST:
++        names_one_wrongly = dict(names, **{number: "rule8"})
++        found = given(tmp_path / f"wrongly_{number}", best=names_one_wrongly)
++        read_by_s2 = number.endswith(".all")
++        assert found["S1"] == not_read(NO_SUCH_FORM), number
++        assert (found["S2"] == not_read(NO_SUCH_FORM)) is read_by_s2, number
++    assert read.THE_WORDS_OF_THE_RULES == the_seven
+ 
+ 
+ def test_a_rules_word_with_anything_before_or_after_it_names_no_best_rule(
+     tmp_path: Path,
+ ) -> None:
+-    # A26 (22 (a)) ("Any other word under best_rule names no best rule"): a line end or a
++    # A26 (24 (a)) ("not a word with anything before or after it"): a line end or a
+     # blank, a sign, a point, a digit of another script, and what is no text at all
+     no_rules = (
+         "rule7\n",
+@@ -2298,18 +2337,43 @@
+ 
+ # ---- what the third comparison of the two makings and points 21 and 22 of A26 changed ------
+ 
+-# A26 (19 (d)), (21 (c)), (22 (c)); FORMAT 2.1: what may stand in the helper's place and
+-# is no helper that can be loaded. None: nothing stands there
++# A26 (19 (d)), (21 (c)), (22 (c)), (24 (b)); FORMAT 2.1: what may stand in the helper's
++# place and is no helper that can be loaded. None: nothing stands there
+ NO_HELPER: dict[str, str | None] = {
+     "the name is no function": "caught_nine_in_ten = 0.1\n",
+     "the name is a class": (
+-        "class caught_nine_in_ten:\n    def __init__(self, spread, margin, n):\n        pass\n"
++        "class caught_nine_in_ten:\n"
++        "    def __init__(self, spread, margin, n):\n        pass\n"
+     ),
+     "the name is an object that can be called": (
+         "import functools\n\n\ndef number(first, spread, margin, n):\n    return 0.125\n\n\n"
+         "caught_nine_in_ten = functools.partial(number, 0)\n"
+     ),
++    "the name is an object with a call": (
++        "class Number:\n    def __call__(self, spread, margin, n):\n"
++        "        return 0.125\n\n\ncaught_nine_in_ten = Number()\n"
++    ),
++    "the name is a method of an object": (
++        "class Number:\n    def caught_nine_in_ten(self, spread, margin, n):\n"
++        "        return 0.125\n\n\ncaught_nine_in_ten = Number().caught_nine_in_ten\n"
++    ),
+     "the name is a built-in": "caught_nine_in_ten = max\n",
++    # A26 (24 (b)) ("(a def)"): a function that the file writes in one line is no def
++    "the name is a function of one line": (
++        "caught_nine_in_ten = lambda spread, margin, n: 0.125\n"
++    ),
++    # A26 (24 (b)) ("defined in that file"): a function of Python that another file defines
++    "the name is a function of another file": (
++        "from json import loads as caught_nine_in_ten\n"
++    ),
++    "the name is a def of that name under the name of another file": (
++        "exec(compile('def caught_nine_in_ten(spread, margin, n):\\n    return 0.125\\n',"
++        " 'another_file.py', 'exec'))\n"
++    ),
++    # SILENCES.md, B12, the harder reading: the def itself has the helper's name
++    "the name is a def of another name": (
++        "def number(spread, margin, n):\n    return 0.125\n\n\ncaught_nine_in_ten = number\n"
++    ),
+     "the file has no such name": "def another(spread, margin, n):\n    return 0.125\n",
+     "the file ends the process with exit code 0": "import sys\n\nsys.exit(0)\n",
+     "the file ends the process and names no exit code": "raise SystemExit\n",
+@@ -2325,6 +2389,28 @@
+     "the file is not there": OSError,
+ }
+ A_HELPER = "def caught_nine_in_ten(spread, margin, n):\n    return 0.125\n"
++# a def of that name in that file, wherever in the file it stands
++A_HELPER_WITHIN = (
++    "def made():\n    def caught_nine_in_ten(spread, margin, n):\n        return 0.125\n\n"
++    "    return caught_nine_in_ten\n\n\ncaught_nine_in_ten = made()\n"
++)
++# A26 (24 (c)): how a file in the helper's place ends the process, while it is loaded or
++# in a call, and the exit code that it gives
++ENDS_THE_PROCESS = {
++    "in a call, with exit code 0": ("import sys\n\n\n{head}\n    sys.exit(0)\n", 0),
++    "in a call, with exit code 3": ("import sys\n\n\n{head}\n    sys.exit(3)\n", 3),
++    "in a call, and names no exit code": ("{head}\n    raise SystemExit\n", 0),
++    "in a call, past Python, with exit code 0": (
++        "import os\n\n\n{head}\n    os._exit(0)\n",
++        0,
++    ),
++    "in a call, past Python, with exit code 5": (
++        "import os\n\n\n{head}\n    os._exit(5)\n",
++        5,
++    ),
++    "while it is loaded, past Python, with exit code 0": ("import os\n\nos._exit(0)\n", 0),
++    "while it is loaded, past Python, with exit code 5": ("import os\n\nos._exit(5)\n", 5),
++}
+ 
+ 
+ def run_from_a_place_of_its_own(
+@@ -2395,8 +2481,8 @@
+ def test_what_is_no_function_of_the_file_is_no_helper(
+     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+ ) -> None:
+-    # A26 (22 (c)); protocol 5 ("function caught_nine_in_ten(spread, margin, n)"). In the
+-    # process of whoever calls the reading: an error, and never an end of that process
++    # A26 (22 (c)), (24 (b)); protocol 5 ("function caught_nine_in_ten(spread, margin, n)").
++    # In the process of whoever calls the reading: an error, and never an end of that process
+     runs = plant(tmp_path / "runs")
+     for number, (state, text) in enumerate(NO_HELPER.items()):
+         file = tmp_path / f"state_{number}" / "power_of_the_rule.py"
+@@ -2414,13 +2500,60 @@
+         # nothing is written beside the file that was loaded
+         left = [path.name for path in file.parent.iterdir()]
+         assert left == ([] if text is None else [file.name]), state
+-    # a function that the file writes in one line is a function
+-    file = tmp_path / "in_one_line" / "power_of_the_rule.py"
+-    file.parent.mkdir()
+-    file.write_text("caught_nine_in_ten = lambda spread, margin, n: 0.125\n")
+-    monkeypatch.setattr(read, "POWER_OF_THE_RULE", file)
+-    assert read.frozen_helper()(0.01, 0.02, 3) == 0.125
+-    assert words(read.reading(runs)) == ALL_PASS
++    # a def of that name in that file is the helper, wherever in the file it stands
++    for number, text in enumerate((A_HELPER, A_HELPER_WITHIN)):
++        file = tmp_path / f"a_def_{number}" / "power_of_the_rule.py"
++        file.parent.mkdir()
++        file.write_text(text)
++        monkeypatch.setattr(read, "POWER_OF_THE_RULE", file)
++        assert read.frozen_helper()(0.01, 0.02, 3) == 0.125
++        assert words(read.reading(runs)) == ALL_PASS
++        assert [path.name for path in file.parent.iterdir()] == [file.name]
++
++
++def test_only_a_def_of_the_helpers_name_in_the_helpers_file_is_taken(tmp_path: Path) -> None:
++    # A26 (24 (b)): "taken only if it is a function of Python defined in that file (a
++    # def); a class, an object that can be called, a built-in or anything else under the
++    # name is a helper that cannot be loaded". Held on the check itself, with the file
++    # of this test in the place of the helper's
++    def caught_nine_in_ten(spread: float, margin: float, n: int) -> float:
++        return 0.125
++
++    def number(spread: float, margin: float, n: int) -> float:
++        return 0.125
++
++    class Number:
++        def __call__(self, spread: float, margin: float, n: int) -> float:
++            return 0.125
++
++        def caught_nine_in_ten(self, spread: float, margin: float, n: int) -> float:
++            return 0.125
++
++    name, this_file = "caught_nine_in_ten", caught_nine_in_ten.__code__.co_filename
++    assert read.a_def_of_the_file(caught_nine_in_ten, name, this_file) is True
++    # the same def is none for another file, and none under another name
++    assert read.a_def_of_the_file(caught_nine_in_ten, name, str(HERE / "read.py")) is False
++    assert read.a_def_of_the_file(caught_nine_in_ten, name, None) is False
++    assert read.a_def_of_the_file(caught_nine_in_ten, "number", this_file) is False
++    none_of_these = (
++        number,
++        lambda spread, margin, n: 0.125,
++        Number,
++        Number(),
++        Number().caught_nine_in_ten,
++        max,
++        json.loads,
++        0.125,
++        None,
++        "caught_nine_in_ten",
++    )
++    for other in none_of_these:
++        assert read.a_def_of_the_file(other, name, this_file) is False, repr(other)
++    # the frozen helper of the protocol is taken, from its place
++    assert read.THE_NAME_OF_THE_HELPER == name
++    frozen = read.frozen_helper()
++    assert frozen.__code__.co_filename == str(read.POWER_OF_THE_RULE)
++    assert frozen.__code__.co_name == frozen.__name__ == name
+ 
+ 
+ def test_a_helper_that_fails_in_a_call_makes_the_row_that_asked_a_row_that_cannot_be_read(
+@@ -2480,9 +2613,36 @@
+     assert "S2 is not read: RuntimeError: made up" in ended.stdout
+ 
+ 
+-def test_a_helper_that_ends_the_process_in_a_call_leaves_no_reading(tmp_path: Path) -> None:
+-    # no text decides it (SILENCES.md, B9): the harder reading, by which no word comes
+-    # from a reading that the helper cut short. With which exit code is not held here
+-    helper = "import sys\n\n\ndef caught_nine_in_ten(spread, margin, n):\n    sys.exit(0)\n"
++@pytest.mark.parametrize("state", list(ENDS_THE_PROCESS))
++def test_a_helper_that_ends_the_process_ends_the_making_with_its_exit_code_and_no_reading(
++    tmp_path: Path, state: str
++) -> None:
++    # A26 (24 (c)): "A HELPER THAT ENDS THE PROCESS, while it is loaded or in a call, ends
++    # the making with the exit code that the helper gave, 0 among them, and without a
++    # reading." No row is given by a reading that the helper cut short
++    text, exit_code = ENDS_THE_PROCESS[state]
++    helper = text.format(head="def caught_nine_in_ten(spread, margin, n):")
+     ended, out, _ = run_from_a_place_of_its_own(tmp_path, helper, plant(tmp_path / "runs"))
+-    assert not out.exists()
++    assert ended.returncode == exit_code, (state, ended.stderr)
++    assert not out.exists(), state
++
++
++def test_a_helper_that_asks_for_the_end_while_it_is_loaded_is_an_error_of_the_making(
++    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
++) -> None:
++    # A26 (22 (c)), (23) ("ends the process while it is loaded ... an error and no
++    # reading"); SILENCES.md, B13: where Python hands the end to the making (sys.exit), it
++    # is an error with an exit code that is not 0, whatever code the file named
++    for number, state in enumerate(
++        (
++            "the file ends the process with exit code 0",
++            "the file ends the process and names no exit code",
++            "the file ends the process with exit code 3",
++        )
++    ):
++        runs = plant(tmp_path / f"runs_{number}")
++        ended, out, _ = run_from_a_place_of_its_own(
++            tmp_path / f"place_{number}", NO_HELPER[state], runs
++        )
++        assert ended.returncode == 1, state
++        assert "ImportError" in ended.stderr and not out.exists(), state
+--- a/SILENCES.md as it was taken over
++++ a/SILENCES.md
+@@ -8,15 +8,16 @@
+ said.
+ 
+ Amendment A26 of the coordinator (`three_d/exp1/COORDINATOR.md`, 13:55, 14:20, 14:23, 15:05,
+-15:39, 15:49, 16:38, 17:08 and 17:40 UTC on 5 December 2026; "A26 (n)" below is its point n,
+-of twenty-three) decided the places of the format, what the comparisons of the two makings
++15:39, 15:49, 16:38, 17:08, 17:40 and 19:09 UTC on 5 December 2026; "A26 (n)" is its point n,
++of twenty-four) decided the places of the format, what the comparisons of the two makings
+ left open, and what the two makers asked when they brought their makings to it; its point
+ 18 lets the choices stand that the keeper of the records made where it does not speak.
+ Where this file and A26 differ, A26 holds.
+ Part 4 says, point by point, what changed in this making by the first comparison and by A26,
+ part 5 what changed by the second comparison and by points 17, 19 and 20, part 6 what
+-changed by the third comparison and by points 21 to 23, and part 7 what changed by the
+-fourth comparison, which found one place that A26 does not decide.
++changed by the third comparison and by points 21 to 23, part 7 what changed by the fourth
++comparison, which found one place that A26 did not decide then, and part 8 what changed by
++point 24, which decided that place and the three others that the fourth comparison listed.
+ 
+ ## Part 1. `FORMAT.md` held against the code of the harness
+ 
+@@ -41,7 +42,11 @@
+ `steps_of_the_three_seeds` (A26 (5) and (18)); this making rests on no function of the
+ harness: it takes a run by its name, at the steps of the row.
+ 
+-No place is known where a rule of `FORMAT.md` as it stands and A26 differ. Its part 1.6 has
++Three sentences of `FORMAT.md` as it stands differ from point 24 of A26, which was written
++after that file (19:09 UTC). A26 holds, and this making follows A26; the end of this part
++names the three. No other place is known where a rule of `FORMAT.md` and A26 differ.
++
++Its part 1.6 has
+ point 17 now: a run of step 11 has the steps of the row that called it, and one arm may have
+ runs of both. Until 16:05 UTC it had "or with `_4000` where the arm's three seeds were scored
+ at 4,000 steps"; this making followed A26 then as it does now: for each row it takes the runs
+@@ -50,19 +55,36 @@
+ asks of the function of the helper's file in its 2.1. The head of `FORMAT.md` and the places
+ 42 and 43 of `reading/records/SILENCES.md` say since the fourth comparison (18:19 to 18:39
+ UTC) what points 22 and 23 of A26 decided; before, they called both places not decided.
+-Two sentences of `FORMAT.md` as it stands are not A26's: in 1.3 "without a zero before it:
+-`rule07` names no rule", and in 2.1 "A name that can be called and is no function ... is no
+-function of that name". The fourth comparison took both by the tie rule (places 44 and 46
+-of the records), and the coordinator confirms or turns them. This making follows both.
++Two sentences of `FORMAT.md` as it stands were not A26's when the fourth comparison wrote
++them: in 1.3 "without a zero before it: `rule07` names no rule", and in 2.1 "A name that can
++be called and is no function ... is no function of that name" (places 44 and 46 of the
++records). Point 24 of A26 has since decided both places, and more narrowly than the file
++has them. Where `FORMAT.md` as it stands and point 24 differ, this making follows point 24:
++
++- 1.3, "its word is `rule` and the digits of the rule's number" and "any other word than
++  `rule` and digits names no best rule". A26 (24 (a)): the name of a best rule is one of the
++  seven words `rule1` to `rule7`; `rule0`, `rule8` and `rule10` name none.
++- 2.1, "A name that can be called and is no function (an object with a call, a class, a
++  built-in) is no function of that name". A26 (24 (b)): the helper is taken only if it is a
++  function that a `def` of its file made; a function of one line (`lambda`) and a function
++  that another file defines are none either.
++- 2.1, "A making that cannot load the helper ends with an error (an exit code that is not
++  0)". A26 (24 (c)): not where the file in the helper's place ends the process itself; the
++  making then ends with the exit code that the file gave, 0 among them.
++
++On the 110 made-up cases of the records the reading is the same, byte for byte, by
++`FORMAT.md` as it stands and by point 24 (part 8).
+ 
+ ## Part 2. The forty-seven places of the records
+ 
+ `reading/records/SILENCES.md` lists forty-seven places with both readings and with what A26
+ decided; places 34 to 41 are those of its points 17, 19 and 20, places 42 and 43 were
+ listed by the third comparison of the two makings and are decided by points 22 and 23, and
+-places 44 to 47 were listed by the fourth comparison and are NOT DECIDED BY A26: each says
+-what is taken until the coordinator confirms or turns it. This making takes each as that
+-file has it; the numbers are its numbers.
++places 44 to 47 were listed by the fourth comparison and are decided by point 24. That
++file does not hold point 24 yet: it calls the four not decided, takes the easier reading
++in place 45 and a wider one in place 46. This making takes each place as that file has it,
++but for the places 42 and 44 to 47, which it takes as point 24 has them; the numbers are
++that file's numbers.
+ 
+ 1. Which scorer: `scores.json` of the harness's scorer. `scores_second.json` and `freeze.json`
+    are not opened. A comparison that lies at an edge is the report's to name (A26 (7)).
+@@ -192,42 +214,45 @@
+     read. It has the two keys and no word of the guard. By A26 (20 (b)).
+ 41. `word_on_five_seeds` under the guard: the guard's word where the row has five seeds, null
+     where it has none. By A26 (18) and (20 (c)).
+-42. What names a best rule: the word `rule` and digits. Any other word under `best_rule`
+-    names none, `prior` among them and an empty text, also where the scores hold an entry
+-    under the key that the word makes: the rows that read that number cannot be read. By A26
+-    (21 (b)), (22 (a)) and (23); it is B7 below, and the cases `best_rule_is_the_prior` and
+-    `best_rule_with_a_line_end` show it. Which digits make a rule's word is place 44, which
+-    numbers place 45.
++42. What names a best rule: one of the seven words `rule1` to `rule7`, spelled exactly so.
++    Anything else under `best_rule` names none: `prior`, an empty text, a rule's word with
++    anything before or after it, what is no text, also where the scores hold an entry under
++    the key that the word makes: the rows that read that number cannot be read. By A26
++    (21 (b)), (22 (a)), (23) and (24 (a)), whose seven words take the place of "the word
++    'rule' and digits" of point 22 (a); it is B7 below, and the cases
++    `best_rule_is_the_prior` and `best_rule_with_a_line_end` show it.
+ 43. What "a helper that cannot be loaded" covers: a file that is not there, is no Python,
+-    ends in an error or ends the process while it is loaded (with whatever exit code), or
+-    gives no function `caught_nine_in_ten`: no such name, or a name that is no function. In
++    ends in an error or asks for the end of the process while it is loaded (`sys.exit`, with
++    whatever exit code; an end past Python is place 47, and B13 tells the two apart), or
++    gives no function `caught_nine_in_ten`: no such name, or a name under which no function
++    of the file stands (place 46). In
+     each the making ends with an exit code that is not 0 and writes no reading. A helper that
+     was loaded and fails in a call is an error of the reading of the row that asked (B4).
+     By A26 (22 (c)) and (23). Changed by the third comparison (part 6): before, this making
+     went on where the name was no function, and ended with exit code 0 where the file ended
+     the process with it.
+-44. The digits of a rule's word: those of the rule's number as the harness writes it
+-    (`rules.py`: `f"rule{rule}"`), without a zero before it. `rule07`, `rule00` and `rule007`
+-    name no best rule, also where the scores hold an entry under the key that the word
+-    makes: the rows that read that number cannot be read. `rule0` is the number 0 as a
+-    number is written and has no zero before it; a zero within a number (`rule10`,
+-    `rule70`) is a digit of it. NOT DECIDED BY A26: the records take it by the tie rule,
+-    and the coordinator confirms or turns it. Changed by the fourth comparison (part 7):
+-    before, this making took any digits for a name. The case
+-    `best_rule_with_a_leading_zero` shows it.
+-45. Which numbers a rule's word may hold: any number, by the form that A26 (22 (a)) gives.
+-    `rule10`, `rule8` and `rule0` with an entry of their own are read. The harder reading,
+-    `rule1` to `rule7` alone (the rules are seven: protocol, 4.4), is not taken by the
+-    records and not by this making. NOT DECIDED BY A26 in words that name the place; the
+-    coordinator confirms or turns it. It is B7 below; no case shows it.
+-46. What a function of the helper's file is: only a function that `def` or `lambda` makes.
+-    A class, a built-in or another object that can be called under the name
+-    `caught_nine_in_ten` is a helper that cannot be loaded. NOT DECIDED BY A26; the records
+-    take the reading of this making. It is B8 below.
++44. The digits of a rule's word: `rule07`, `rule00` and `rule007` name no best rule, also
++    where the scores hold an entry under the key that the word makes: the rows that read
++    that number cannot be read. By A26 (24 (a)): they are none of the seven words, and the
++    choice of the fourth comparison on a zero before the number is a part of that point.
++    Changed by the fourth comparison (part 7): before, this making took any digits for a
++    name. The case `best_rule_with_a_leading_zero` shows it.
++45. Which numbers a rule's word may hold: 1 to 7 and no other. `rule0`, `rule8` and `rule10`
++    name no best rule, also with an entry of their own under `rules` -> `main`. By A26
++    (24 (a)), which turned what the records have here: they took the form of point 22 (a),
++    and so did this making until point 24 (part 8). It is B7 and B11 below; no case shows
++    it.
++46. What a function of the helper's file is: a function of Python that a `def` of that file
++    made. A class, an object that can be called, a built-in, a function of one line
++    (`lambda`) and a function that another file defines are none: under the name
++    `caught_nine_in_ten` each is a helper that cannot be loaded. By A26 (24 (b)), which is
++    narrower than what the records have here ("one that `def` or `lambda` makes"); changed
++    in part 8. It is B8 and B12 below.
+ 47. A helper that ends the process and cannot be stopped from it: where the file ends the
+     process past Python while it is loaded, or the function ends the process in a call,
+-    the making ends as it is ended and writes no reading. NOT DECIDED BY A26; the tie rule
+-    does not choose where no reading is written. It is B9 and B10 below.
++    the making ends with the exit code that the helper gave, 0 among them, and writes no
++    reading. By A26 (24 (c)); "an exit code that is not 0" of point 19 (d) does not hold in
++    that state. It is B9, B10 and B13 below.
+ 
+ ## Part 3. Places found while this making was written
+ 
+@@ -340,7 +365,8 @@
+     without a word. Under the harness it cannot arise: the helper is named in
+     `harness/reading.sha256`. A26 (19 (d)): so decided; it is place 38 of the records. What
+     "cannot be loaded" covers is place 43 of the records, decided by A26 (22 (c)); part 6
+-    says what changed here by it.
++    says what changed here by it. What a function of the file is, is place 46, decided by
++    A26 (24 (b)); part 8 says what changed by that.
+ B4. **An error inside the helper while a row is read** is an error of the reading of that row
+     (FORMAT 2.11): the row has no word, and the error is printed. It cannot arise with the
+     frozen file and a spread that is a number. A26 (22 (c)): so decided: the row that asked
+@@ -394,25 +420,25 @@
+     record names none for that number, and the rows that read it cannot be read (`FORMAT.md`,
+     2.11: a record that "does not have the form of part 1"). Taken: (b), the harder one: by
+     (a) a pass of S1 could be earned against a floor that reads no volume. The word of a rule
+-    is `rule` and the digits of its number, as `rules.py` writes it (`rule7`, and `rule10`
+-    as well: which rules the search holds is the harness's). The queue cannot write this
++    was taken to be `rule` and the digits of its number, as `rules.py` writes it (`rule7`,
++    and `rule10` as well); A26 (24 (a)) names seven words now. The queue cannot write this
+     state: `rules.best_rule` chooses among the rules of the search. A26 (22 (a)): so
+     decided; it is place 42 of the records, `FORMAT.md` has it in 1.3 and 2.11, and the case
+     `best_rule_is_the_prior` shows it. On the 106 cases that stood before that one (a) and
+     (b) give the same.
+-    Two places of the records hang on that sentence, and A26 decides neither. Place 44:
+-    `rules.py` writes a rule as `f"rule{rule}"`, the number as a number is written. A zero
+-    before the number is not how `rules.py` writes it: `rule07` is no word of a rule and
+-    names no best rule. Until the fourth comparison this making held the word against
+-    "`rule` and digits" alone and took `rule07` for a name, against its own sentence above;
+-    part 7 says what changed. Place 45: `rule10`, `rule8` and `rule0` are read. (a) The
+-    form decides, and which rules there are is the harness's. (b) The rules are seven
+-    (protocol, 4.4; `rules.py`: `RULES` is 1 to 7): only `rule1` to `rule7` name a best
+-    rule. (b) is the harder one: by (a) a pass of S1 and of S2 can be read against an entry
+-    that is none of the seven rules'. Taken here: (a), as the records and the list of the
+-    fourth comparison have it ("Not asked of you here"); the coordinator confirms or turns
+-    it. If it is turned, one line changes (`THE_WORD_OF_A_RULE` of `read.py`), and place 44
+-    falls with it: `rule07` is none of `rule1` to `rule7`.
++    Two places of the records hang on that sentence. Place 44: `rules.py` writes a rule as
++    `f"rule{rule}"`, the number as a number is written. A zero before the number is not how
++    `rules.py` writes it: `rule07` is no word of a rule and names no best rule. Until the
++    fourth comparison this making held the word against "`rule` and digits" alone and took
++    `rule07` for a name, against its own sentence above; part 7 says what changed. Place
++    45: `rule10`, `rule8` and `rule0`. (a) The form decides, and which rules there are is
++    the harness's. (b) The rules are seven (protocol, 4.4; `rules.py`: `RULES` is 1 to 7):
++    only `rule1` to `rule7` name a best rule. (b) is the harder one: by (a) a pass of S1
++    and of S2 can be read against an entry that is none of the seven rules'. Until point 24
++    this making took (a), as the records and the list of the fourth comparison had it. A26
++    (24 (a)): (b) is decided, and place 44 with it: "THE NAME OF A BEST RULE IS ONE OF SEVEN
++    WORDS: rule1, rule2, rule3, rule4, rule5, rule6, rule7 ..., spelled exactly so. Nothing
++    else under best_rule names a best rule". Part 8 says what changed.
+ 
+ ## Part 6. What the third comparison of the two makings and points 21 to 23 of A26 changed here
+ 
+@@ -447,8 +473,11 @@
+     reading is made with what is no function of the file, and rows are given their words.
+     How the function takes its numbers is not asked when it is loaded: a function that
+     cannot be called with a spread, a margin and a number of seeds fails in its call (B4).
+-    It is place 46 of the records, which take this reading, and `FORMAT.md` has it in 2.1.
+-    NOT DECIDED BY A26; the coordinator confirms or turns it.
++    It is place 46 of the records, which took this reading, and `FORMAT.md` has it in 2.1.
++    A26 (24 (b)): decided, and more narrowly than (b): "taken only if it is a function of
++    Python defined in that file (a def)". A function of one line (`lambda`) is none now, and
++    neither is a function that another file defines. Part 8 says what changed; B12 has what
++    point 24 (b) leaves open.
+ B9. **A helper that was loaded and ends the process in a call.** A26 (22 (c)) speaks of a
+     helper that "ends the process while it is loaded" (an error and no reading) and of one
+     that "fails in a call" (the row that asked cannot be read, "the error printed", and the
+@@ -460,20 +489,26 @@
+     with an exit code that is not 0, as where the helper cannot be loaded, the tie rule does
+     not choose: no word hangs on it. It is left as it stood: the third comparison found the
+     two makings to end alike there (`reading/compare/round3/helper_states.json`), and so did
+-    the fourth. NOT DECIDED BY A26. It is place 47 (b) of the records.
++    the fourth. It is place 47 (b) of the records. A26 (24 (c)): (b) is decided, with the
++    exit code as it stood: the making ends "with the exit code that the helper gave, 0 among
++    them, and without a reading". A test holds the exit code now.
+ B10. **A file in the helper's place that ends the process past Python** (`os._exit`), while
+     it is loaded or in a call. Nothing in the process can hold that: the making ends as the
+     file ends it and writes no reading, with exit code 0 if the file names 0. Only a first
+     load in a process of its own could tell it, and that is not built. No text speaks of it.
+-    NOT DECIDED BY A26. It is place 47 (a) of the records.
++    It is place 47 (a) of the records. A26 (24 (c)): so decided ("No making can do
++    otherwise"); "an exit code that is not 0" of point 19 (d) does not hold in that state,
++    and the report says so.
+ 
+ ## Part 7. What the fourth comparison of the two makings changed here
+ 
+ The list of the fourth comparison is `reading/compare/round4/for_a.md` (two points); what
+-changed in the records is in `reading/records/CHANGED_BY_A26.md`, part 8. A26 has no point
+-after the twenty-third. One line each.
++changed in the records is in `reading/records/CHANGED_BY_A26.md`, part 8. A26 had no point
++after the twenty-third when this part was written; part 8 has what its point 24 changed
++afterwards. One line each.
+ 
+-- Point 1 (a silence; place 44 of the records; NOT DECIDED BY A26): a rule's word with a
++- Point 1 (a silence; place 44 of the records; not decided by A26 then, and decided the same
++  way by its point 24 (a) since): a rule's word with a
+   zero before its number (`rule07`, `rule00`, `rule007`) names no best rule, also where the
+   scores hold an entry under the key that it makes: the rows that read that number cannot
+   be read, with "a record has a form that the harness does not write". The sentence is A26
+@@ -489,10 +524,11 @@
+   A26's; part 2 has the forty-seven places of the records; B7 says that a zero before the
+   number is not how `rules.py` writes it; B8, B9 and B10 name their places of the records.
+ 
+-Not changed, because the list asks for no change and the records take the same reading:
+-`rule10`, `rule8` and `rule0` name a best rule (place 45; B7 says which reading is the
+-harder one); only a function that `def` or `lambda` makes is the helper (place 46; B8); a
+-helper that ends the process ends the making (place 47; B9 and B10).
++Not changed by that list, because it asks for no change and the records take the same
++reading: `rule10`, `rule8` and `rule0` name a best rule (place 45; B7 says which reading is
++the harder one); only a function that `def` or `lambda` makes is the helper (place 46; B8);
++a helper that ends the process ends the making (place 47; B9 and B10). Point 24 of A26 has
++since turned the first, narrowed the second and confirmed the third (part 8).
+ 
+ A place found on the way:
+ 
+@@ -503,4 +539,76 @@
+     as the list of the fourth comparison has it ("`rule10` and `rule0` are read as
+     before"); `rule00` has a zero before its number and names none. (b) is the harder
+     one. It falls under place 45: by its harder reading no word but `rule1` to `rule7`
+-    names a best rule. The queue cannot write this state: the harness has no rule 0.
++    names a best rule. The queue cannot write this state: the harness has no rule 0. A26
++    (24 (a)): (b) is decided: `rule0` is none of the seven words and names no best rule.
++
++## Part 8. What point 24 of A26 changed here
++
++Point 24 of A26 (19:09 UTC) was written after the list of the fourth comparison and asks
++more than that list: it decides the places 44 to 47 of the records. Point 1 of the list (a
++zero before the number of a rule) stands as part 7 has it and is a part of point 24 (a).
++One line each.
++
++- Point 24 (a) (a silence; places 44 and 45 of the records): the name of a best rule is one
++  of the seven words `rule1` to `rule7`, spelled exactly so. Before: the word `rule` and a
++  number without a zero before it, so that `rule0`, `rule8` and `rule10` with an entry of
++  their own under `rules` -> `main` were read, and S1 and S2 could pass against an entry
++  that is none of the seven rules'. Now the rows that read that number cannot be read, with
++  "a record has a form that the harness does not write". The change is one line of
++  `read.py`, the seven words (`THE_WORDS_OF_THE_RULES`).
++- Point 24 (b) (a silence; place 46): the helper is taken only if what stands under the name
++  `caught_nine_in_ten` of its file is a function of Python that a `def` of that file made.
++  Before: every function of Python was taken, so also a function of one line (`lambda`)
++  and a function that another file defines and the helper's file only names. Now each is a
++  helper that cannot be loaded: the making ends with an error and writes no reading
++  (`a_def_of_the_file` of `read.py`).
++- Point 24 (c) (a silence; place 47) changed no line: a helper that ends the process, past
++  Python while it is loaded or in a call, ended the making with the exit code that it gave
++  and without a reading, and it does. Tests of its own hold that now with the exit code, 0
++  among them.
++- Point 24 (d) says when the two makings are done and asks nothing of this file.
++- This file follows: its head has the twenty-four points of A26; part 1 names the three
++  sentences of `FORMAT.md` that point 24 overtook; part 2 has the places 42 and 44 to 47
++  as point 24 decided them; B3 and B7 to B11 say what was decided.
++
++On the 110 made-up cases of the records the reading has the bytes that it had before point
++24: the cases name `rule3`, `rule6` and `rule7` as best rules and, as words that are none,
++`prior`, an empty text, `rule07` and `rule6` with a line end; no made-up record shows a
++state of the helper.
++
++Places found on the way. None can arise under the harness, which holds the helper by its
++digest before it runs a making (A26 (15)); no record of the queue can reach them, and no
++made-up record shows one.
++
++B12. **Which `def` of the file is the helper.** A26 (24 (b)): "taken only if it is a
++    function of Python defined in that file (a def)". The state: the file defines a
++    function under another name and gives it the name of the helper
++    (`caught_nine_in_ten = number`). (a) It is a function that a `def` of the file made, and
++    it stands under the name: it is taken. (b) The helper is the `def` that has the name
++    itself, as the frozen file has it and as the protocol names it (section 5: "function
++    `caught_nine_in_ten(spread, margin, n)`"): a `def` of another name is none. Taken: (b),
++    the harder one: by (a) a reading is made, and rows are given their words, with a
++    function that the file does not define as its helper. "Only if" of point 24 (b) says
++    what is not taken and leaves open whether every `def` is. What is held when the file
++    was loaded: the kind (a function of Python), the name that its `def` gave it (the name
++    of its code; a `lambda` has none) and the file that its code was made from (the
++    helper's file, as it was loaded). So a `def` of that name which the file makes from a
++    text under another file's name is none either. Where in the file the `def` stands is
++    not asked: a `def` of that name within a `def` is a `def` of the file and is taken
++    (point 24 (b) says "a def" and not where it stands). Nor is it asked how the function
++    takes its numbers (B4). NOT DECIDED BY A26.
++B13. **A file in the helper's place that asks Python for the end of the process while it
++    is loaded** (`sys.exit`, `raise SystemExit`). A26 (22 (c)) and (23): a helper that "ends
++    the process while it is loaded" is a helper that cannot be loaded, "an error and no
++    reading". A26 (24 (c)): a helper that ends the process "while it is loaded or in a
++    call" ends the making "with the exit code that the helper gave, 0 among them ... No
++    making can do otherwise". (a) Point 24 (c) holds for every end while the file is
++    loaded: the making ends with the code that the file named, with 0 where it named 0.
++    (b) Point 24 (c) speaks of what no making can do otherwise, the end past Python
++    (`os._exit`; B10). Where Python hands the end to the making, points 22 (c) and 23 hold
++    as before: an error, and an exit code that is not 0. Taken: (b): it is what the third
++    comparison asked of this making and what the fourth found done, and "an exit code that
++    is not 0" (A26 (19 (d))) is given wherever the making can give it. In a call the end
++    is not held back (B9; A26 (24 (c)); place 47 (b) of the records): there the making
++    ends as the function ends it. The tie rule does not choose: no reading is written by
++    either. NOT DECIDED BY A26 in words that tell the two ends apart.

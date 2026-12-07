@@ -1,0 +1,293 @@
+@@@ EDIT E01 | R16-R21 | the head, Status
+@@@ OLD
+**Status.** Written 2026-12-06 10:43:34 (UTC; the clock was read in the command that put this
+time here). This text replaces the draft of the same name (`draft/text_of_step_0.md`, SHA-256
+`23573aa4043e8fd3cbb111251a4b6b461ec41c3cc0ed2a5ab031e8dc03f43a3b`).
+What two readings of the draft found, and what was changed for each finding, stands in
+`attack_run/attack.json`, `attack_validity/attack.json` and `mend.json`. What the draft and its
+readings had left to the coordinator is decided by the coordinator's rulings
+(`RULINGS_OF_THE_COORDINATOR_0959.md`, SHA-256
+`c690e0731ee76158a53f06f8c79800237aec40506fc3a25138dc233b08da423e`);
+this text carries them, and 0.4 says where. **When this text was written, nothing of the step
+@@@ NEW
+**Status.** Written @@WRITTEN@@ (UTC; the clock was read in the command that put this
+time here). This text replaces the draft of the same name (`draft/text_of_step_0.md`, SHA-256
+`23573aa4043e8fd3cbb111251a4b6b461ec41c3cc0ed2a5ab031e8dc03f43a3b`)
+and the mended text that followed it (kept to the byte as `final/mended_text_of_step_0.md`,
+SHA-256 `@@SHA_MENDED@@`).
+What two readings of the draft found, and what was changed for each finding, stands in
+`attack_run/attack.json`, `attack_validity/attack.json` and `mend.json`. What the draft, its
+readings and the mend had left to the coordinator is decided by the coordinator's rulings, which
+stand in two files: rulings 1 to 15 in `RULINGS_OF_THE_COORDINATOR_0959.md` (SHA-256
+`@@SHA_RULINGS_0959@@`) and rulings 16 to 21 in
+`RULINGS_OF_THE_COORDINATOR_1045.md` (SHA-256
+`@@SHA_RULINGS_1045@@`).
+This text carries them, and 0.4 says where; what was changed in the mended text for each ruling
+stands in `final/apply.json`. **When this text was written, nothing of the step
+@@@ END
+
+@@@ EDIT E02 | R16-R21 | 0.1, the row of the rulings
+@@@ OLD
+| the rulings | `S/three_d/exp2/step0/RULINGS_OF_THE_COORDINATOR_0959.md`; "ruling 5" names one of them |
+@@@ NEW
+| the rulings | `RULINGS_OF_THE_COORDINATOR_0959.md` (rulings 1 to 15) and `RULINGS_OF_THE_COORDINATOR_1045.md` (rulings 16 to 21), both in `S/three_d/exp2/step0`; "ruling 5" names one of them |
+@@@ END
+
+@@@ EDIT E03 | R17 | 0.2, the words level, move and spread
+@@@ OLD
+- *Level* and *move*: a level is the value of a score itself. A move is the difference of the
+  same score between two sets of weights of arm R; it holds no level. *Sealed*: written into
+  the folder `sealed/` of the step and opened by nobody (6.5).
+@@@ NEW
+- *Level*, *move* and *spread*: a level is the value of a score itself. A move is the difference
+  of the same score between two sets of weights of arm R; it holds no level. A spread is a
+  standard deviation: of a score between eyes or between the scans of an eye, or of a move. It
+  holds no level either. *Sealed*: written into the folder `sealed/` of the step and opened by
+  nobody (6.5).
+@@@ END
+
+@@@ EDIT E04 | R6 | 0.3, a note at rule 1
+@@@ OLD
+### 0.3 The ten rules that were decided before this text
+
+1. Only arm R is trained: one run of 16,000 steps, with a training seed of its own that the
+   later test will not use.
+@@@ NEW
+### 0.3 The ten rules that were decided before this text
+
+They are quoted as they were decided. The rulings have since changed two of them. A note in
+brackets marks each place, and 0.4 says what holds now.
+
+1. Only arm R is trained: one run of 16,000 steps, with a training seed of its own that the
+   later test will not use. *(Changed by ruling 6: two runs, of 8,000 and of 16,000 steps.)*
+@@@ END
+
+@@@ EDIT E05 | R1 | 0.3, a note at rule 2
+@@@ OLD
+   between two arms or between an arm and a rule. The step may print the level of R's own
+   scores on development eyes.
+@@@ NEW
+   between two arms or between an arm and a rule. The step may print the level of R's own
+   scores on development eyes. *(The last sentence is replaced by ruling 1: the levels are
+   sealed.)*
+@@@ END
+
+@@@ EDIT E06 | R16-R21 | 0.4, the head of the rulings
+@@@ OLD
+### 0.4 The coordinator's rulings on the draft
+
+Fifteen rulings were written after the draft and its two readings (the file named at the head
+of this text). They decide what had been left to the coordinator. Two of them change a rule of
+0.3:
+@@@ NEW
+### 0.4 The coordinator's rulings
+
+Twenty-one rulings stand in two files (named at the head of this text). Rulings 1 to 15 were
+written after the draft and its two readings. Rulings 16 to 21 were written after the mend; they
+answer the twenty points that the mend had put to the coordinator (`mend.json`). Together they
+decide what had been left to the coordinator. Two of them change a rule of 0.3:
+@@@ END
+
+@@@ EDIT E07 | R17 | 0.4, what ruling 17 adds to ruling 1
+@@@ OLD
+- **Ruling 1 replaces the last sentence of rule 2.** The step shows of R's scores on the
+  development eyes only how they move. The scores themselves are sealed (6.5).
+@@@ NEW
+- **Ruling 1 replaces the last sentence of rule 2.** The step shows of R's scores on the
+  development eyes only how they move. The scores themselves are sealed (6.5). Ruling 17
+  completes it: at the end of each of the two runs the step also shows how far the scores lie
+  apart between eyes and between scans, and no mean of them.
+@@@ END
+
+@@@ EDIT E08 | R16-R21 | 0.4, the table of the rulings
+@@@ OLD
+| 15 | the owner is told the hours that this text counts | 10.1 |
+@@@ NEW
+| 15 | the owner is told the hours that this text counts | 10.1 |
+| 16 | the second count is made in two ways, with the parameters of the prototype's networks and with every row drawn alone: twelve networks, each grown twice, counted and removed | 3.3, 3.4, 5.2, 10.1 |
+| 17 | spreads are shown, means are sealed: at the end of each run the spread of U and of L between the four development eyes and between the scans of an eye | section 1, 6.5, 9.2, 9.4, section 13 |
+| 18 | the register's search in the closed folders was run; the gate writes the sentence and does not ask for the search again | 11.2 |
+| 19 | the coordinator's written line comes twice; the short run is trained first; how a training on the machine is told stays | 6.1, 10.3, 11.2, 11.3 |
+| 20 | eight points are confirmed as the mended text read them; the judged design is not edited before this text is fixed | 2.4, 2.5, 4.4, 6.2, 6.4, 6.5, 7.1, 9.4, 10.3 |
+| 21 | nobody installs the package again in `/opt/vev` while the step runs; the three closed files are named as closed in every later brief | 3.4, 7.1 |
+@@@ END
+
+@@@ EDIT E09 | R16, R17 | section 1, the first paragraph
+@@@ OLD
+which the score U of a later experiment would rest. On six of them it counts a second time, with
+every row of the node table drawn. It runs the checks of the volume maker of 3D-1 on such eyes,
+in the two families of depth physics that the later experiment would use. It trains the main arm
+R twice, for 8,000 and for 16,000 steps. It scores both ends, and the long run after every 1,000
+steps, on four development eyes, and of these scores it shows only how they move. It says what
+one step of training costs on this machine today. And it fixes, before any of this runs, what
+stops the step, what ends the plan and what calls for the longer form of the later experiment.
+@@@ NEW
+which the score U of a later experiment would rest. On six of them it counts again, in two ways,
+with every row of the node table drawn. It runs the checks of the volume maker of 3D-1 on such
+eyes, in the two families of depth physics that the later experiment would use. It trains the
+main arm R twice, for 8,000 and for 16,000 steps. It scores both ends, and the long run after
+every 1,000 steps, on four development eyes. Of these scores it shows how they move and, at the
+two ends, how far they lie apart between eyes and between scans; the scores themselves are
+sealed. It says what one step of training costs on this machine today. And it fixes, before any
+of this runs, what stops the step, what ends the plan and what calls for the longer form of the
+later experiment.
+@@@ END
+
+@@@ EDIT E10 | R17 | section 1, no level of R is shown
+@@@ OLD
+- **No level of R is shown.** The scores of R on the development eyes are sealed (6.5). The step
+  shows their moves.
+@@@ NEW
+- **No level of R is shown.** The scores of R on the development eyes are sealed (6.5). The step
+  shows their moves and, at the two ends, their spreads between eyes and between scans. A
+  spread holds no level, and no mean of a score is shown (ruling 17).
+@@@ END
+
+@@@ EDIT E11 | R20 | 2.4, the Python with PyTorch
+@@@ OLD
+  opened (ruling 14): the guard of `places_step0.py` refuses every other path under
+@@@ NEW
+  opened (rulings 14 and 20): the guard of `places_step0.py` refuses every other path under
+@@@ END
+
+@@@ EDIT E12 | R16-R21 | 2.5, both files of rulings by digest
+@@@ OLD
+| `S/three_d/exp2/step0/RULINGS_OF_THE_COORDINATOR_0959.md` | `c690e0731ee76158a53f06f8c79800237aec40506fc3a25138dc233b08da423e` | the rulings (0.4) |
+@@@ NEW
+| `S/three_d/exp2/step0/RULINGS_OF_THE_COORDINATOR_0959.md` | `@@SHA_RULINGS_0959@@` | rulings 1 to 15 (0.4) |
+| `S/three_d/exp2/step0/RULINGS_OF_THE_COORDINATOR_1045.md` | `@@SHA_RULINGS_1045@@` | rulings 16 to 21 (0.4) |
+@@@ END
+
+@@@ EDIT E13 | R20 | 2.5, the judged design is not edited
+@@@ OLD
+The gate takes these digests again. Another digest of the design, of the page, of the rulings
+or of the two files of parameters stops the step (7.4): section 12 leans on the design as it
+@@@ NEW
+The judged design is not edited before this text is fixed (ruling 20). The gate takes these
+digests again. Another digest of the design, of the page, of a file of the rulings or of the
+two files of parameters stops the step (7.4): section 12 leans on the design as it
+@@@ END
+
+@@@ EDIT E14 | R5, R13 | 3.1, which eyes set thresholds
+@@@ OLD
+By rule 5 the lowest numbers of each range are taken first. Which of the six numbers from 385001
+to 385006 set thresholds and which serve development is this text's choice *(proposal)*: the two
+lowest set thresholds.
+@@@ NEW
+By rule 5 the lowest numbers of each range are taken first. Of the six numbers from 385001 to
+385006 the two lowest set thresholds, and the other four serve development. The draft chose so,
+and rulings 5 and 13 name the eyes so.
+@@@ END
+
+@@@ EDIT E15 | R6 | 3.2, training seed 91
+@@@ OLD
+  `[0, 90, 16000]`, so they are other windows, as with the twins of 3D-1. 91 for the rehearsal
+  *(proposal)*: generator `[0, 91, 200]`. The fixed windows of the loss come from the generator
+@@@ NEW
+  `[0, 90, 16000]`, so they are other windows, as with the twins of 3D-1. 91 for the rehearsal
+  (ruling 6): generator `[0, 91, 200]`. The fixed windows of the loss come from the generator
+@@@ END
+
+@@@ EDIT E16 | R14 | 3.2, the entry of the training eyes
+@@@ OLD
+| eye | 558001 to 558016 | training eyes of step 0: grown; arm R is trained on their 96 random scans, twice |
+@@@ NEW
+| eye | 558001 to 558016 | training eyes of step 0: grown; arm R is trained on their 96 random scans, twice, and three times for 200 steps in the rehearsal |
+@@@ END
+
+@@@ EDIT E17 | R16, R14 | 3.2, the entry of the threshold eyes
+@@@ OLD
+| eye | 385001, 385002 | threshold eyes of step 0: grown, and grown again with every row drawn for a count; the thresholds of every look and end are set on their random scans; the checks are asked of their 24 scans |
+@@@ NEW
+| eye | 385001, 385002 | threshold eyes of step 0: grown, and grown again in two ways with every row drawn for a count; the thresholds of every look and end are set on their random scans; the checks are asked of their 24 scans; six scans of 385001 as built are the control |
+@@@ END
+
+@@@ EDIT E18 | R16, R14 | 3.2, the entry of the development eyes
+@@@ OLD
+| eye | 385003 to 385006 | development eyes of step 0: grown, and grown again with every row drawn for a count; arm R is scored on their 16 held scans at the sixteen looks of the long run and at the end of the short run, and the scores are sealed; the form of the later experiment is chosen with them |
+@@@ NEW
+| eye | 385003 to 385006 | development eyes of step 0: grown, and grown again in two ways with every row drawn for a count; arm R is scored on their 16 held scans at the sixteen looks of the long run, at the end of the short run and at the two looks of the rehearsal, and the scores are sealed; the form of the later experiment is chosen with them |
+@@@ END
+
+@@@ EDIT E19 | R16 | 3.3, the networks with every row drawn
+@@@ OLD
+**Six networks with every row drawn** (ruling 9). For the two threshold eyes and the four
+development eyes the network of the same field is built a second time from the same eye, with
+the parameters with which the package rebuilds the prototype's networks: the two files of
+`tests/reference/` in the grower's checkout (2.5). Looked up for this text: they differ from the
+defaults in two parameters of the beds, `stems` (0, every row drawn, for 1) and `halo` (1.0 mm
+for 1.5 mm: what is built beyond the margin and not saved); the 77 parameters of the layers are
+the defaults. The third line then reads:
+
+    params = json.load(open("tests/reference/params.json"))
+    layers = capillaries.eye_layers(state, json.load(open("tests/reference/layer_params.json")))
+    nodes, segments, meta, layer_grid = capillaries.network(
+        state, table, (0.0, 0.0), 3.0, params=params, layers=layers)
+
+These six networks serve the count of 5.2 and nothing else: no volume is made of them, no check
+is run on them and nothing is trained on them. Each is written to a scratch place in the step's
+folder, grown twice like every network of the step (3.4), counted, and removed; its digests stay
+in `eyes.json` *(proposal: that they are removed)*.
+@@@ NEW
+**Twelve networks with every row drawn** (rulings 9 and 16). For the two threshold eyes and the
+four development eyes the network of the same field is built again from the same eye, in two
+ways.
+
+(a) With the parameters with which the package rebuilds the prototype's networks, as they are:
+the two files of `tests/reference/` in the grower's checkout (2.5). Looked up for this text:
+they differ from the defaults in two parameters of the beds, `stems` (0, every row drawn, for 1)
+and `halo` (1.0 mm for 1.5 mm: what is built beyond the margin and not saved); the 77 parameters
+of the layers are the defaults. Such a network is the like of the prototype fields. The third
+line then reads:
+
+    params = json.load(open("tests/reference/params.json"))
+    layers = capillaries.eye_layers(state, json.load(open("tests/reference/layer_params.json")))
+    nodes, segments, meta, layer_grid = capillaries.network(
+        state, table, (0.0, 0.0), 3.0, params=params, layers=layers)
+
+(b) With the package's defaults and every row drawn alone: `stems` is 0, and every other
+parameter is the default, `halo` among them. The third line then reads:
+
+    nodes, segments, meta, layer_grid = capillaries.network(
+        state, table, (0.0, 0.0), 3.0, params={"stems": 0})
+
+One process makes one of these networks: it grows the eye again and builds the network in one
+way. The twelve networks, two of each of the six eyes, serve the count of 5.2 and nothing else:
+no volume is made of them, no check is run on them and nothing is trained on them. Each is
+written to a scratch place in the step's folder, grown twice like every network of the step
+(3.4), counted, and removed; its digests stay in `eyes.json`.
+@@@ END
+
+@@@ EDIT E20 | R16 | 3.4, the twelve networks are held the same way
+@@@ OLD
+coordinator has decided in writing; it is not grown a third time to see which pair agrees. The
+six networks with every row drawn are held the same way.
+@@@ NEW
+coordinator has decided in writing; it is not grown a third time to see which pair agrees. The
+twelve networks with every row drawn are held the same way.
+@@@ END
+
+@@@ EDIT E21 | R21 | 3.4, nobody installs the package again
+@@@ OLD
+growth to the second (ruling 12). If the package is installed again between two growths, the
+description differs though no vessel does. Where the two growths of an eye differ in the
+description alone, and there in that version alone, the step stops as for any other difference
+(7.4); the record says that the version is what differs, and the coordinator decides in
+writing.
+@@@ NEW
+growth to the second (ruling 12). Nobody installs the package again in `/opt/vev` while the
+step runs; the coordinator sees to that (ruling 21). If it is installed again between two
+growths all the same, the description differs though no vessel does. Where the two growths of
+an eye differ in the description alone, and there in that version alone, the step stops as for
+any other difference (7.4); the record says that the version is what differs, and the
+coordinator decides in writing.
+@@@ END
+
+@@@ EDIT E22 | R16 | 3.5, the entries of the twelve networks
+@@@ OLD
+In `eyes.json`, one entry an eye, and one more for each of the six networks with every row
+drawn:
+@@@ NEW
+In `eyes.json`, one entry an eye, and one more for each of the twelve networks with every row
+drawn, which names its way, (a) or (b):
+@@@ END

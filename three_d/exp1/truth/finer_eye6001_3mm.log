@@ -1,0 +1,25 @@
+{
+ "mode": "finer",
+ "network": "eye6001_3mm_fovea",
+ "preset": "angiovue_3mm",
+ "seconds_at_4": 5.6,
+ "volume_mm3_at_4": 0.052874073077258305,
+ "seconds_at_8": 25.9,
+ "volume_mm3_at_8": 0.052872630659969506,
+ "voxels_with_lumen_in_either": 446432,
+ "mean_share_at_8": 0.24322614441958892,
+ "difference_rms": 0.012839681350483459,
+ "difference_mean_absolute": 0.007804187682680447,
+ "difference_largest": 0.18433931469917297,
+ "dice_of_share_at_least_0.1": 0.9900283433606795,
+ "dice_of_share_at_least_0.25": 0.984973288933193,
+ "dice_of_share_at_least_0.5": 0.9768763816274255,
+ "lumen_in_4_not_in_8": 28,
+ "lumen_in_8_not_in_4": 41096,
+ "same_piece_share": 0.8356412622751057,
+ "centre_line_voxels": [
+  149845,
+  149845
+ ],
+ "centre_line_same": true
+}

@@ -1,0 +1,39 @@
+Sat Dec  5 07:18:30 UTC 2026
+.......................................................................F [ 82%]
+.......F.....FF                                                          [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert False
+     +  where False = <function allclose at 0x7fd60601a070>(array([[[0.0000000e+00, 0.0000000e+00, 0.0000000e+00, ...,\n         0.0000000e+00, 0.0000000e+00, 0.0000000e+00],\n    ...2.9777110e-01, ...,\n         1.4558572e-01, 2.6261503e-01, 2.1290161e-01]]],\n      shape=(16, 304, 304), dtype=float32), array([[[0.00000000e+00, 0.00000000e+00, 0.00000000e+00, ...,\n         0.00000000e+00, 0.00000000e+00, 0.00000000e+00]...41486e-01, 3.40870976e-01, ...,\n         2.99071589e-01, 2.84979637e-01, 2.26369205e-01]]],\n      shape=(16, 304, 304)), rtol=1e-05, atol=1e-07)
+     +    where <function allclose at 0x7fd60601a070> = np.allclose
+     +    and   array([[[0.0000000e+00, 0.0000000e+00, 0.0000000e+00, ...,\n         0.0000000e+00, 0.0000000e+00, 0.0000000e+00],\n    ...2.9777110e-01, ...,\n         1.4558572e-01, 2.6261503e-01, 2.1290161e-01]]],\n      shape=(16, 304, 304), dtype=float32) = Scan(family='fixed', field=6001, q=0, flow=array([[[7.75997592e-07, 3.61719174e-07, 8.81227970e-06, ...,\n         1.36...07447259, 0.16313111, 0.13982018, ..., 0.08036873, 0.10582933,\n        0.06962853]], shape=(304, 304))]}, seconds=1.94).tail_free
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/c_tail_by_the_truth_label/three_d/exp1/volumes/test_volumes.py:853: AssertionError: assert False
+E   AssertionError: ('fixed', 0)
+    assert {'volume': 'd...f25533176e0b'} == {'volume': '4...ebd03d22d825'}
+      
+      Differing items:
+      {'tail_free': 'e4ac6a561ff0c79e031f8b7b61091fb4ebe1d26c06f2af12dec2f25533176e0b'} != {'tail_free': '8f230869b2d0373fd3f47d5f5865bac0283996abcfd60a981347ebd03d22d825'}
+      {'volume': 'db5047c728d9f22ba87106b15e091c5ddca92d98cf1be6d4a42ef150bdcde0ff'} != {'volume': '4d694cab5d744395aacfcb8ffdfa4c406411f42ea3591dc0a1f3ab9ad2c9e37d'}
+      Use -v to get more diff
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/c_tail_by_the_truth_label/three_d/exp1/volumes/test_volumes.py:1079: AssertionError: ('fixed', 0)
+E   assert ('"truth"' not in '"""The scra...exdigest()\n'
+      
+      '"truth"' is contained here:
+        he_few" / "truth"
+      ?           +++++++
+                    / f"field{eye.field}.npz"
+                )
+                if label_file.exists():...
+      
+      ...Full output truncated, use '-vv' to show)
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/c_tail_by_the_truth_label/three_d/exp1/volumes/test_volumes.py:1216: assert ('"truth"' not in '"""The scra...exdigest()\n'
+E   AssertionError: fixed
+    assert (True and False)
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/c_tail_by_the_truth_label/three_d/exp1/volumes/test_volumes.py:1281: AssertionError: fixed
+=========================== short test summary info ============================
+FAILED test_volumes.py::test_the_tail_of_a_formed_family_comes_from_the_signal_above
+FAILED test_volumes.py::test_a_scan_with_r_0_and_version_2s_numbers_has_the_bytes_of_the_old_maker
+FAILED test_volumes.py::test_the_maker_and_the_checks_import_nothing_of_the_truth
+FAILED test_volumes.py::test_a_scan_in_another_process_and_without_the_truth_makes_the_same_bytes
+4 failed, 83 passed in 131.33s (0:02:11)
+exit 1
+Sat Dec  5 07:20:42 UTC 2026

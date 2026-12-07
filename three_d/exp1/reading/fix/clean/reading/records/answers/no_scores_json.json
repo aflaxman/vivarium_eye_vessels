@@ -1,0 +1,62 @@
+{
+ "made_up": true,
+ "case": "no_scores_json",
+ "for": "A26 (12): scores.json does not stand: no row can be read",
+ "word": {
+  "S1": null,
+  "S2": null,
+  "S2x": null,
+  "S3": null,
+  "S4": null,
+  "S4-K": null,
+  "S5": null
+ },
+ "word_on_three_seeds": {
+  "S1": null,
+  "S2": null,
+  "S2x": null,
+  "S3": null,
+  "S4": null,
+  "S4-K": null,
+  "S5": null
+ },
+ "word_on_five_seeds": {
+  "S1": null,
+  "S2": null,
+  "S2x": null,
+  "S3": null,
+  "S4": null,
+  "S4-K": null,
+  "S5": null
+ },
+ "two_readings": {
+  "S1": [],
+  "S2": [],
+  "S2x": [],
+  "S3": [],
+  "S4": [],
+  "S4-K": [],
+  "S5": []
+ },
+ "seeds_3_and_4_called_for": {
+  "S1": [],
+  "S2": [],
+  "S2x": [],
+  "S3": [],
+  "S4": [],
+  "S4-K": [],
+  "S5": []
+ },
+ "extra": {},
+ "not_read_because": {
+  "S1": "scores.json does not stand or holds no runs",
+  "S2": "scores.json does not stand or holds no runs",
+  "S2x": "scores.json does not stand or holds no runs",
+  "S3": "scores.json does not stand or holds no runs",
+  "S4": "scores.json does not stand or holds no runs",
+  "S4-K": "scores.json does not stand or holds no runs",
+  "S5": "scores.json does not stand or holds no runs"
+ },
+ "arithmetic": [],
+ "why": "scores.json does not stand. No row can be read: each has the two keys of A26, point 12, and no word."
+}

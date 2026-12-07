@@ -68,4 +68,48 @@ forms/*rose_o*.md
 eval/e35_design/scout/machine_before.txt
 eval/e35_design/scout/machine_after.txt
 
+# ---------------------------------------------------------------------------------------------------------------
+# Added for the third snapshot (6 December 2026).
+
+# Left out after the checks of the second snapshot and still out (they stood in
+# staging/left_out_after_the_check.txt of the second snapshot): tables of the experiment on the instrument's forms
+# that hold statistics of ROSE-1 under a general name and numbers of a device preset that carries a notice of its
+# own in the package, with the files that hold the same numbers in another form.
+forms/fit/out/presets_fitted.json
+forms/fit/out/fit__angiovue_3mm__A_noedge.json
+forms/fit/out/fit__angiovue_3mm__B_noedge.json
+forms/fit/out/fit__angiovue_3mm__real_l8_d14.json
+forms/fit/out/fit__angiovue_3mm__real_noedge_d14.json
+forms/verify/out/check_cost.json
+forms/fit/out/fit__angiovue_3mm__A_noedge.log
+forms/fit/out/fit__angiovue_3mm__B_noedge.log
+forms/fit/out/fit__angiovue_3mm__real_l8_d14.log
+forms/fit/out/fit__angiovue_3mm__real_noedge_d14.log
+forms/verify/out/check_cost.md
+
+# Numbers of device presets that carry a notice of their own in the package: files that are new since the second
+# snapshot and write such numbers out as a preset's.
+# Dated copies of the third instrument specification.
+design/instrument_v3/instrument_spec_v3_before_D26_2108.md
+design/instrument_v3/instrument_spec_v3_before_as_built_1056.md
+design/instrument_v3/instrument_spec_v3_before_decisions_2011.md
+# (one more dated copy of that specification, of 21:50 UTC on 4 December; its name is in the part of this list that is not published)
+design/instrument_v3/instrument_spec_v3_before_nc_decisions_2356.md
+# (one more dated copy of that specification, of 20:59 UTC on 4 December; its name is in the part of this list that is not published)
+design/instrument_v3/instrument_spec_v3_before_small_fixes_note_1159.md
+# The specification itself has changed since the second snapshot and holds such numbers: its present form is left
+# out, and the file stays as the second snapshot has it (staging/held_as_in_the_second_snapshot.txt).
+design/instrument_v3/instrument_spec_v3.md
+# The scripts of the work that put those presets under their notice in the package.
+tools/wf/*notice*
+tools/wf/*noncommercial*
+
+# Texts of the licences of a data record, as their host gives them, and the note beside them: third-party text.
+licences/*
+
+# What a run that began while this snapshot was being staged had written by then (the scoping of the fit of the
+# device presets): its first files give numbers of presets that carry the notice and of fits on real data sets.
+# Left for a later snapshot.
+fit9/*
+
 # Further paths are named in a list that is not published: files that are no part of this work.

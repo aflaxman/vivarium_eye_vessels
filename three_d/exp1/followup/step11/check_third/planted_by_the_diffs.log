@@ -1,0 +1,230 @@
+===== 00_no_fault: no fault
+.....................                                                    [100%]
+21 passed, 3 deselected in 6.57s
+.                                                                        [100%]
+1 passed in 31.13s
+
+===== m2_not_checked_read_from_at_4000: run_queue.py with fault m2_not_checked_read_from_at_4000
+........F............                                                    [100%]
+=================================== FAILURES ===================================
+_____________ test_the_words_at_4000_steps_change_no_step_of_a_row _____________
+test_step_11_at_the_steps_of_the_row.py:490: in test_the_words_at_4000_steps_change_no_step_of_a_row
+    assert run_queue.steps_of_the_row(row) == 2000, (arm, row)
+E   AssertionError: ('N', 'S4')
+E   assert 4000 == 2000
+E    +  where 4000 = <function steps_of_the_row at 0x7ff88c324220>('S4')
+E    +    where <function steps_of_the_row at 0x7ff88c324220> = run_queue.steps_of_the_row
+=========================== short test summary info ============================
+FAILED test_step_11_at_the_steps_of_the_row.py::test_the_words_at_4000_steps_change_no_step_of_a_row
+1 failed, 20 passed, 3 deselected in 6.97s
+
+===== m2x_an_entry_at_4000_read_as_late: run_queue.py with fault m2x_an_entry_at_4000_read_as_late
+........F............                                                    [100%]
+=================================== FAILURES ===================================
+_____________ test_the_words_at_4000_steps_change_no_step_of_a_row _____________
+test_step_11_at_the_steps_of_the_row.py:477: in test_the_words_at_4000_steps_change_no_step_of_a_row
+    assert run_queue.steps_of_the_row(row) == read_at_steps(row, late), case
+E   AssertionError: (('H',), 'trained out', 'S3')
+E   assert 4000 == 2000
+E    +  where 4000 = <function steps_of_the_row at 0x7f1b0352c220>('S3')
+E    +    where <function steps_of_the_row at 0x7f1b0352c220> = run_queue.steps_of_the_row
+E    +  and   2000 = read_at_steps('S3', ('H',))
+=========================== short test summary info ============================
+FAILED test_step_11_at_the_steps_of_the_row.py::test_the_words_at_4000_steps_change_no_step_of_a_row
+1 failed, 20 passed, 3 deselected in 8.85s
+
+===== 21_not_checked_read_as_late: one_test_more/tree/harness/run_queue.py with fault 21_not_checked_read_as_late
+.......FF............                                                    [100%]
+=================================== FAILURES ===================================
+_ test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps __
+test_step_11_at_the_steps_of_the_row.py:415: in test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps
+    assert run_queue.steps_of_the_row("S4") == 2000
+E   AssertionError: assert 4000 == 2000
+E    +  where 4000 = <function steps_of_the_row at 0x7f5da692c220>('S4')
+E    +    where <function steps_of_the_row at 0x7f5da692c220> = run_queue.steps_of_the_row
+_____________ test_the_words_at_4000_steps_change_no_step_of_a_row _____________
+test_step_11_at_the_steps_of_the_row.py:490: in test_the_words_at_4000_steps_change_no_step_of_a_row
+    assert run_queue.steps_of_the_row(row) == 2000, (arm, row)
+E   AssertionError: ('N', 'S4')
+E   assert 4000 == 2000
+E    +  where 4000 = <function steps_of_the_row at 0x7f5da692c220>('S4')
+E    +    where <function steps_of_the_row at 0x7f5da692c220> = run_queue.steps_of_the_row
+=========================== short test summary info ============================
+FAILED test_step_11_at_the_steps_of_the_row.py::test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps
+FAILED test_step_11_at_the_steps_of_the_row.py::test_the_words_at_4000_steps_change_no_step_of_a_row
+2 failed, 19 passed, 3 deselected in 8.28s
+
+===== 21a_no_entry_read_as_late: one_test_more/tree/harness/run_queue.py with fault 21a_no_entry_read_as_late
+.......F.............                                                    [100%]
+=================================== FAILURES ===================================
+_ test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps __
+test_step_11_at_the_steps_of_the_row.py:445: in test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps
+    assert run_queue.steps_of_the_row(row) == steps, case
+E   AssertionError: ((), 'S1', 'R', False)
+E   assert 4000 == 2000
+E    +  where 4000 = <function steps_of_the_row at 0x7fa794c54220>('S1')
+E    +    where <function steps_of_the_row at 0x7fa794c54220> = run_queue.steps_of_the_row
+=========================== short test summary info ============================
+FAILED test_step_11_at_the_steps_of_the_row.py::test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps
+1 failed, 20 passed, 3 deselected in 8.52s
+
+===== 21b_not_checked_keeps_2000_steps: one_test_more/tree/harness/run_queue.py with fault 21b_not_checked_keeps_2000_steps
+.......F.............                                                    [100%]
+=================================== FAILURES ===================================
+_ test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps __
+test_step_11_at_the_steps_of_the_row.py:423: in test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps
+    assert run_queue.steps_of_the_row("S4") == 4000
+E   AssertionError: assert 2000 == 4000
+E    +  where 2000 = <function steps_of_the_row at 0x7fa8f1460220>('S4')
+E    +    where <function steps_of_the_row at 0x7fa8f1460220> = run_queue.steps_of_the_row
+=========================== short test summary info ============================
+FAILED test_step_11_at_the_steps_of_the_row.py::test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps
+1 failed, 20 passed, 3 deselected in 8.47s
+
+===== 21c_no_entry_keeps_2000_steps: one_test_more/tree/harness/run_queue.py with fault 21c_no_entry_keeps_2000_steps
+.......F.............                                                    [100%]
+=================================== FAILURES ===================================
+_ test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps __
+test_step_11_at_the_steps_of_the_row.py:445: in test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps
+    assert run_queue.steps_of_the_row(row) == steps, case
+E   AssertionError: (('H',), 'S1', 'R', False)
+E   assert 2000 == 4000
+E    +  where 2000 = <function steps_of_the_row at 0x7f6488908220>('S1')
+E    +    where <function steps_of_the_row at 0x7f6488908220> = run_queue.steps_of_the_row
+=========================== short test summary info ============================
+FAILED test_step_11_at_the_steps_of_the_row.py::test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps
+1 failed, 20 passed, 3 deselected in 6.60s
+
+===== 21d_the_plan_alone: one_test_more/tree/harness/run_queue.py with fault 21d_the_plan_alone
+.......FF............                                                    [100%]
+=================================== FAILURES ===================================
+_ test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps __
+test_step_11_at_the_steps_of_the_row.py:417: in test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps
+    assert trainings(run_queue.plan_step_11(["S4"])) == ["R_s3", "R_s4", "N_s3", "N_s4"]
+E   AssertionError: assert ['R_s3', 'R_s..., 'N_s4_4000'] == ['R_s3', 'R_s...N_s3', 'N_s4']
+E     
+E     At index 2 diff: 'N_s3_4000' != 'N_s3'
+E     Use -v to get more diff
+_____________ test_the_words_at_4000_steps_change_no_step_of_a_row _____________
+test_step_11_at_the_steps_of_the_row.py:492: in test_the_words_at_4000_steps_change_no_step_of_a_row
+    assert listed == runs_the_reading_reads([row], ())
+E   AssertionError: assert ['R_s3', 'R_s..., 'N_s4_4000'] == ['R_s3', 'R_s...N_s3', 'N_s4']
+E     
+E     At index 2 diff: 'N_s3_4000' != 'N_s3'
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED test_step_11_at_the_steps_of_the_row.py::test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps
+FAILED test_step_11_at_the_steps_of_the_row.py::test_the_words_at_4000_steps_change_no_step_of_a_row
+2 failed, 19 passed, 3 deselected in 7.23s
+
+===== m1_no_entry_read_as_late: run_queue.py with fault m1_no_entry_read_as_late
+.......F.............                                                    [100%]
+=================================== FAILURES ===================================
+_ test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps __
+test_step_11_at_the_steps_of_the_row.py:445: in test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps
+    assert run_queue.steps_of_the_row(row) == steps, case
+E   AssertionError: ((), 'S1', 'R', False)
+E   assert 4000 == 2000
+E    +  where 4000 = <function steps_of_the_row at 0x7f05d3724220>('S1')
+E    +    where <function steps_of_the_row at 0x7f05d3724220> = run_queue.steps_of_the_row
+=========================== short test summary info ============================
+FAILED test_step_11_at_the_steps_of_the_row.py::test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps
+1 failed, 20 passed, 3 deselected in 6.46s
+
+===== m1x_no_entry_read_as_late_also_without_a_file: run_queue.py with fault m1x_no_entry_read_as_late_also_without_a_file
+...F...F.............                                                    [100%]
+=================================== FAILURES ===================================
+_________ test_every_arm_late_and_no_arm_late_are_planned_as_they_were _________
+test_step_11_at_the_steps_of_the_row.py:268: in test_every_arm_late_and_no_arm_late_are_planned_as_they_were
+    assert trainings(run_queue.plan_step_11(rows)) == wanted
+E   AssertionError: assert ['R_s3_4000',..., 'H_s4_4000'] == ['R_s3', 'R_s...H_s3', 'H_s4']
+E     
+E     At index 0 diff: 'R_s3_4000' != 'R_s3'
+E     Use -v to get more diff
+_ test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps __
+test_step_11_at_the_steps_of_the_row.py:445: in test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps
+    assert run_queue.steps_of_the_row(row) == steps, case
+E   AssertionError: ((), 'S1', 'R', False)
+E   assert 4000 == 2000
+E    +  where 4000 = <function steps_of_the_row at 0x7fd9bf020220>('S1')
+E    +    where <function steps_of_the_row at 0x7fd9bf020220> = run_queue.steps_of_the_row
+=========================== short test summary info ============================
+FAILED test_step_11_at_the_steps_of_the_row.py::test_every_arm_late_and_no_arm_late_are_planned_as_they_were
+FAILED test_step_11_at_the_steps_of_the_row.py::test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps
+2 failed, 19 passed, 3 deselected in 6.42s
+
+===== m3_the_word_by_its_first_letters: run_queue.py with fault m3_the_word_by_its_first_letters
+.......FF............                                                    [100%]
+=================================== FAILURES ===================================
+_ test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps __
+test_step_11_at_the_steps_of_the_row.py:415: in test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps
+    assert run_queue.steps_of_the_row("S4") == 2000
+E   AssertionError: assert 4000 == 2000
+E    +  where 4000 = <function steps_of_the_row at 0x7fc43ee6c220>('S4')
+E    +    where <function steps_of_the_row at 0x7fc43ee6c220> = run_queue.steps_of_the_row
+_____________ test_the_words_at_4000_steps_change_no_step_of_a_row _____________
+test_step_11_at_the_steps_of_the_row.py:490: in test_the_words_at_4000_steps_change_no_step_of_a_row
+    assert run_queue.steps_of_the_row(row) == 2000, (arm, row)
+E   AssertionError: ('N', 'S4')
+E   assert 4000 == 2000
+E    +  where 4000 = <function steps_of_the_row at 0x7fc43ee6c220>('S4')
+E    +    where <function steps_of_the_row at 0x7fc43ee6c220> = run_queue.steps_of_the_row
+=========================== short test summary info ============================
+FAILED test_step_11_at_the_steps_of_the_row.py::test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps
+FAILED test_step_11_at_the_steps_of_the_row.py::test_the_words_at_4000_steps_change_no_step_of_a_row
+2 failed, 19 passed, 3 deselected in 7.34s
+
+===== m3x_the_word_in_any_case: run_queue.py with fault m3x_the_word_in_any_case
+.....................                                                    [100%]
+21 passed, 3 deselected in 8.74s
+.                                                                        [100%]
+1 passed in 21.59s
+
+===== t1_a_loss_at_8000_under_at_4000_read_as_late: an arm whose entry under at_4000 holds a loss at 8,000 steps, which the queue writes there for an arm that was trained again, counts as not trained out: m2x read from the losses and not from the entry
+.....................                                                    [100%]
+21 passed, 3 deselected in 6.06s
+.                                                                        [100%]
+1 passed in 21.05s
+
+===== t2_no_entry_at_2000_read_from_at_4000: the word of an arm that has no entry at 2,000 steps is read from at_4000
+.....................                                                    [100%]
+21 passed, 3 deselected in 5.73s
+.                                                                        [100%]
+1 passed in 22.33s
+
+===== t3_a_row_all_of_whose_arms_were_trained_again: a row every arm of which has an entry under at_4000 (all its arms were trained again) is read at 4,000 steps, also where no arm of it is not trained out
+........F............                                                    [100%]
+=================================== FAILURES ===================================
+_____________ test_the_words_at_4000_steps_change_no_step_of_a_row _____________
+test_step_11_at_the_steps_of_the_row.py:477: in test_the_words_at_4000_steps_change_no_step_of_a_row
+    assert run_queue.steps_of_the_row(row) == read_at_steps(row, late), case
+E   AssertionError: (('N',), 'trained out', 'S5')
+E   assert 4000 == 2000
+E    +  where 4000 = <function steps_of_the_row at 0x7fb47771c220>('S5')
+E    +    where <function steps_of_the_row at 0x7fb47771c220> = run_queue.steps_of_the_row
+E    +  and   2000 = read_at_steps('S5', ('N',))
+=========================== short test summary info ============================
+FAILED test_step_11_at_the_steps_of_the_row.py::test_the_words_at_4000_steps_change_no_step_of_a_row
+1 failed, 20 passed, 3 deselected in 4.07s
+
+===== t4_not_trained_out_at_4000_read_at_8000: a row one of whose own arms is not trained out at 2,000 steps and not at 4,000 steps either is read at 8,000 steps
+........F............                                                    [100%]
+=================================== FAILURES ===================================
+_____________ test_the_words_at_4000_steps_change_no_step_of_a_row _____________
+test_step_11_at_the_steps_of_the_row.py:477: in test_the_words_at_4000_steps_change_no_step_of_a_row
+    assert run_queue.steps_of_the_row(row) == read_at_steps(row, late), case
+E   AssertionError: (('H',), 'not trained out', 'S1')
+E   assert 8000 == 4000
+E    +  where 8000 = <function steps_of_the_row at 0x7f10d9ef0220>('S1')
+E    +    where <function steps_of_the_row at 0x7f10d9ef0220> = run_queue.steps_of_the_row
+E    +  and   4000 = read_at_steps('S1', ('H',))
+=========================== short test summary info ============================
+FAILED test_step_11_at_the_steps_of_the_row.py::test_the_words_at_4000_steps_change_no_step_of_a_row
+1 failed, 20 passed, 3 deselected in 3.16s
+
+===== t5_the_lower_steps_of_two_rows_dropped_where_at_4000_stands: steps_of_the_row is right, but where the file has a part at_4000, of two rows named that read an arm at different steps only the higher steps are kept
+.....................                                                    [100%]
+21 passed, 3 deselected in 3.32s
+.                                                                        [100%]
+1 passed in 14.05s
+

@@ -1,0 +1,10 @@
+== 2. the mend as it stands on files that hold the words at 4,000 steps, Sat Dec  5 16:05:53 UTC 2026
+1410 files, 14100 plans, 0 differ
+exit 0
+== 3. the new test file in a copy that lies beside nothing, Sat Dec  5 16:06:24 UTC 2026
+exit 0
+...................ssss                                                  [100%]
+=========================== short test summary info ============================
+SKIPPED [4] test_step_11_at_the_steps_of_the_row.py:734: the files of the harness as they stood are not beside this copy
+19 passed, 4 skipped in 4.53s
+ended Sat Dec  5 16:06:29 UTC 2026

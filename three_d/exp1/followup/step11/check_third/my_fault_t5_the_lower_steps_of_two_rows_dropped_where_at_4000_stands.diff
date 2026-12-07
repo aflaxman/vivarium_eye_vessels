@@ -1,0 +1,18 @@
+--- tree/harness/run_queue.py
++++ run_queue.py with fault t5_the_lower_steps_of_two_rows_dropped_where_at_4000_stands
+@@ -410,12 +410,14 @@
+     """The runs of step 11 as arm, seed and steps, each once: seeds 3 and 4 of every arm
+     at the steps of each row named that reads the arm. Where two rows read an arm at
+     different steps, the arm gets its seeds 3 and 4 at both."""
++    path = places.runs_root() / "trained_out.json"
++    held = json.loads(path.read_text()) if path.exists() else {}
+     return [
+         (arm, seed, steps)
+         for arm in arms
+         for steps in sorted(
+             {steps_of_the_row(name) for name in readings if arm in places.READINGS[name]}
+-        )
++        )[-int("at_4000" in held) :]
+         for seed in SEEDS_OF_STEP_11
+     ]
+ 

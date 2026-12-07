@@ -1,0 +1,141 @@
+records {'cells': 163, 'pre': 11, 'zero': 16} problems 0
+
+== R6
+  unet: E +0.01763  per draw +0.0100 +0.0208 +0.0221  -> AGAINST A FROM-SCRATCH ARM THAT TWICE THE STEPS MOVE BY E
+  unet_w32: E +0.02432  per draw +0.0251 +0.0176 +0.0304  -> AGAINST A FROM-SCRATCH ARM THAT TWICE THE STEPS MOVE BY E
+
+== R1
+  unet: G m +0.0243  s 0.0059  h 0.0062  [+0.0181, +0.0305]  n 6  per draw +0.0218 +0.0188 +0.0225 +0.0206 +0.0349 +0.0272
+      word before G2: gain;  G2 +0.00345 (+0.0040 +0.0023 +0.0041; h 0.0025)  -> WORD: a gain over training from scratch at the same steps that twice the steps close
+      curves' gain, draws 0-2: m +0.0194  s 0.0033  h 0.0081  [+0.0112, +0.0275]  n 3  per draw +0.0192 +0.0162 +0.0227
+      project gain, draws 0-2: m +0.0210  s 0.0020  h 0.0049  [+0.0161, +0.0260]  n 3  per draw +0.0218 +0.0188 +0.0225
+      P per draw   0.9004 0.9011 0.8948 0.9025 0.9013 0.9023
+      Scr per draw 0.8786 0.8823 0.8722 0.8818 0.8664 0.8751
+      scratch      0.8864 0.8780 0.8686 0.8797 0.8676 0.8724
+      scratch_b    0.8708 0.8867 0.8759 0.8840 0.8652 0.8778
+      fastlong     0.8964 0.8988 0.8907
+  unet_w32: G m +0.0357  s 0.0031  h 0.0033  [+0.0324, +0.0389]  n 6  per draw +0.0375 +0.0324 +0.0386 +0.0393 +0.0325 +0.0338
+      word before G2: gain;  G2 +0.01191 (+0.0167 +0.0071 +0.0119; h 0.0120)  -> WORD: gain
+      curves' gain, draws 0-2: m +0.0335  s 0.0044  h 0.0109  [+0.0226, +0.0445]  n 3  per draw +0.0343 +0.0288 +0.0375
+      project gain, draws 0-2: m +0.0361  s 0.0033  h 0.0082  [+0.0280, +0.0443]  n 3  per draw +0.0375 +0.0324 +0.0386
+      P per draw   0.9031 0.9042 0.8985 0.9053 0.9042 0.9049
+      Scr per draw 0.8657 0.8718 0.8600 0.8660 0.8718 0.8712
+      scratch      0.8613 0.8796 0.8563 0.8633 0.8762 0.8620
+      scratch_b    0.8700 0.8641 0.8637 0.8687 0.8673 0.8803
+      fastlong     0.8864 0.8971 0.8866
+
+== R2
+  DD m +0.0113  s 0.0079  h 0.0083  [+0.0030, +0.0196]  n 6  per draw +0.0157 +0.0136 +0.0160 +0.0186 -0.0025 +0.0066
+  word before R6: worth more with the wider network; E(w)-E(s) +0.00670; half of |m| 0.00567  -> WORD: the gain changes with the size, and so does what twice the steps give training from scratch: not told apart
+  could tell 0.0100; a point or more excluded: False
+  draws 0-2: m +0.0151  s 0.0013  h 0.0033  [+0.0118, +0.0184]  n 3  per draw +0.0157 +0.0136 +0.0160
+  draws 3-5: m +0.0076  s 0.0106  h 0.0263  [-0.0187, +0.0339]  n 3  per draw +0.0186 -0.0025 +0.0066
+  start U_s0: m +0.0112  s 0.0083  h 0.0087  [+0.0024, +0.0199]  n 6  per draw +0.0149 +0.0142 +0.0168 +0.0170 -0.0047 +0.0087
+  start U_s1: m +0.0124  s 0.0081  h 0.0085  [+0.0039, +0.0208]  n 6  per draw +0.0185 +0.0147 +0.0169 +0.0192 -0.0006 +0.0055
+  start N_s0: m +0.0111  s 0.0083  h 0.0087  [+0.0024, +0.0199]  n 6  per draw +0.0142 +0.0131 +0.0176 +0.0187 -0.0036 +0.0068
+  start N_s1: m +0.0107  s 0.0074  h 0.0078  [+0.0029, +0.0185]  n 6  per draw +0.0151 +0.0123 +0.0129 +0.0196 -0.0011 +0.0054
+  init scratch: m +0.0120  s 0.0122  h 0.0128  [-0.0008, +0.0248]  n 6  per draw +0.0278 +0.0016 +0.0161 +0.0192 -0.0057 +0.0130
+  init scratch_b: m +0.0107  s 0.0106  h 0.0112  [-0.0005, +0.0219]  n 6  per draw +0.0036 +0.0257 +0.0159 +0.0181 +0.0008 +0.0002
+  slow: DD m -0.0079  s 0.0056  h 0.0138  [-0.0218, +0.0059]  n 3  per draw -0.0139 -0.0029 -0.0070
+        G small m +0.0256  s 0.0071  h 0.0177  [+0.0078, +0.0433]  n 3  per draw +0.0331 +0.0247 +0.0189
+        G wider m +0.0176  s 0.0051  h 0.0127  [+0.0049, +0.0304]  n 3  per draw +0.0192 +0.0218 +0.0119
+
+== R3
+  unet|fast|project|draws 0-2: m +0.0007  s 0.0007  h 0.0018  [-0.0011, +0.0025]  n 3  per draw +0.0013 +0.0007 -0.0001; by seed -0.0009 +0.0022; excl0 False -> no difference shown between the draws (beside 0.0100)
+  unet|fast|project|draws 0-5: m +0.0003  s 0.0009  h 0.0010  [-0.0006, +0.0013]  n 6  per draw +0.0013 +0.0007 -0.0001 -0.0011 -0.0001 +0.0013; by seed -0.0009 +0.0015; excl0 False -> no difference shown between the draws (beside 0.0100)
+  unet|fast|curves|draws 0-2: m -0.0005  s 0.0006  h 0.0015  [-0.0020, +0.0011]  n 3  per draw -0.0007 -0.0010 +0.0002; by seed -0.0001 -0.0009; excl0 False -> no difference shown between the draws (beside 0.0100)
+  unet|slow|project|draws 0-2: m +0.0005  s 0.0005  h 0.0012  [-0.0007, +0.0017]  n 3  per draw +0.0002 +0.0010 +0.0001; by seed -0.0005 +0.0015; excl0 False -> no difference shown between the draws (beside 0.0100)
+  unet|slow|curves|draws 0-2: m -0.0020  s 0.0006  h 0.0016  [-0.0036, -0.0004]  n 3  per draw -0.0022 -0.0025 -0.0013; by seed -0.0000 -0.0039; excl0 True -> no difference shown between the draws (beside 0.0100)
+  unet_w32|fast|project|draws 0-2: m -0.0011  s 0.0005  h 0.0012  [-0.0023, +0.0000]  n 3  per draw -0.0007 -0.0010 -0.0017; by seed -0.0012 -0.0011; excl0 False -> no difference shown between the draws (beside 0.0100)
+  unet_w32|fast|project|draws 0-5: m -0.0005  s 0.0008  h 0.0008  [-0.0013, +0.0003]  n 6  per draw -0.0007 -0.0010 -0.0017 -0.0000 +0.0002 +0.0002; by seed -0.0009 -0.0001; excl0 False -> no difference shown between the draws (beside 0.0100)
+  unet_w32|fast|curves|draws 0-2: m +0.0006  s 0.0006  h 0.0014  [-0.0008, +0.0021]  n 3  per draw +0.0011 +0.0009 -0.0000; by seed -0.0004 +0.0017; excl0 False -> no difference shown between the draws (beside 0.0100)
+  unet_w32|slow|project|draws 0-2: m -0.0026  s 0.0021  h 0.0053  [-0.0078, +0.0027]  n 3  per draw -0.0011 -0.0017 -0.0050; by seed -0.0034 -0.0018; excl0 False -> no difference shown between the draws (beside 0.0100)
+  unet_w32|slow|curves|draws 0-2: m +0.0012  s 0.0008  h 0.0021  [-0.0009, +0.0033]  n 3  per draw +0.0021 +0.0005 +0.0009; by seed -0.0009 +0.0032; excl0 False -> no difference shown between the draws (beside 0.0100)
+
+== R4
+  unet|fast: m(set) U 0.8984 N 0.8991 C1 0.8973 C2 0.8968
+      w_P +0.0007 w_C -0.0005; across U-C1 +0.0011 U-C2 +0.0016 N-C1 +0.0018 N-C2 +0.0022; D +0.00168; h_K 0.0040; seed0 +0.0031 seed1 +0.0002
+      P-C per draw +0.0026 +0.0026 -0.0002; conditions [True, True, False, False, True] -> no difference shown between the kinds at that rate (beside 0.0100)
+  unet|slow: m(set) U 0.8942 N 0.8947 C1 0.8779 C2 0.8759
+      w_P +0.0005 w_C -0.0020; across U-C1 +0.0163 U-C2 +0.0183 N-C1 +0.0168 N-C2 +0.0188; D +0.01755; h_K 0.0039; seed0 +0.0178 seed1 +0.0173
+      P-C per draw +0.0180 +0.0189 +0.0158; conditions [True, True, True, True, True] -> the kinds differ at that rate (this project's above) (beside 0.0100)
+  unet|after five labels: it depends on the rate (D fast +0.0017, slow +0.0175)
+  unet_w32|fast: m(set) U 0.9025 N 0.9014 C1 0.8990 C2 0.8997
+      w_P -0.0011 w_C +0.0006; across U-C1 +0.0035 U-C2 +0.0028 N-C1 +0.0023 N-C2 +0.0017; D +0.00259; h_K 0.0034; seed0 +0.0022 seed1 +0.0030
+      P-C per draw +0.0032 +0.0036 +0.0010; conditions [True, True, False, False, True] -> no difference shown between the kinds at that rate (beside 0.0100)
+  unet_w32|slow: m(set) U 0.8998 N 0.8972 C1 0.8810 C2 0.8822
+      w_P -0.0026 w_C +0.0012; across U-C1 +0.0188 U-C2 +0.0176 N-C1 +0.0162 N-C2 +0.0150; D +0.01689; h_K 0.0035; seed0 +0.0156 seed1 +0.0182
+      P-C per draw +0.0169 +0.0183 +0.0155; conditions [True, True, True, True, True] -> the kinds differ at that rate (this project's above) (beside 0.0100)
+  unet_w32|after five labels: it depends on the rate (D fast +0.0026, slow +0.0169)
+  sizes|fast: m +0.0009  s 0.0003  h 0.0008  [+0.0001, +0.0017]  n 3  per draw +0.0006 +0.0010 +0.0012; inside 0.0007 0.0005 0.0011 0.0006 -> no change of the difference between the kinds shown with the wider network at that rate (beside 0.0100)
+  sizes|slow: m -0.0007  s 0.0004  h 0.0009  [-0.0016, +0.0002]  n 3  per draw -0.0011 -0.0006 -0.0003; inside 0.0005 0.0020 0.0026 0.0012 -> no change of the difference between the kinds shown with the wider network at that rate (beside 0.0100)
+
+== R5
+  unet: gap own +0.2623, train140 +0.2374 -> stands apart from random curves with no label at that size
+      without one eye own +0.2511 to +0.2672; train140 +0.2210 to +0.2445
+      own      U_s0 0.8663@0.1 U_s1 0.8664@0.1 N_s0 0.8714@0.2 N_s1 0.8715@0.2 C1_s0 0.6040@0.45 C1_s1 0.5873@0.45 C2_s0 0.5720@0.5 C2_s1 0.5685@0.5
+      train140 U_s0 0.8712@0.4 U_s1 0.8680@0.3 N_s0 0.8730@0.5 N_s1 0.8739@0.5 C1_s0 0.6306@0.1 C1_s1 0.6139@0.1 C2_s0 0.5995@0.1 C2_s1 0.5936@0.1
+      best103  U_s0 0.8714 U_s1 0.8688 N_s0 0.8740 N_s1 0.8743 C1_s0 0.6317 C1_s1 0.6143 C2_s0 0.6002 C2_s1 0.5939
+  unet_w32: gap own +0.2822, train140 +0.2605 -> stands apart from random curves with no label at that size
+      without one eye own +0.2702 to +0.2876; train140 +0.2435 to +0.2700
+      own      U_s0 0.8677@0.15 U_s1 0.8692@0.1 N_s0 0.8706@0.2 N_s1 0.8727@0.25 C1_s0 0.5855@0.45 C1_s1 0.5849@0.45 C2_s0 0.5604@0.5 C2_s1 0.5645@0.5
+      train140 U_s0 0.8692@0.45 U_s1 0.8731@0.45 N_s0 0.8714@0.5 N_s1 0.8740@0.5 C1_s0 0.6088@0.1 C1_s1 0.6035@0.15 C2_s0 0.5846@0.1 C2_s1 0.5852@0.15
+      best103  U_s0 0.8700 U_s1 0.8737 N_s0 0.8726 N_s1 0.8743 C1_s0 0.6094 C1_s1 0.6038 C2_s0 0.5875 C2_s1 0.5855
+  size, own: m +0.0012  s 0.0015  h 0.0024  [-0.0012, +0.0035]  n 4  per draw +0.0014 +0.0028 -0.0008 +0.0012
+  size, train140: m +0.0005  s 0.0033  h 0.0052  [-0.0047, +0.0057]  n 4  per draw -0.0019 +0.0052 -0.0015 +0.0001
+  -> no change with size shown with no label
+
+== MARKS (word; marks; word on the wider grid / at best thresholds differs?; LOO readings with another word)
+  R6|unet: not trained out | LOO other: 0
+  R1|unet: a gain over training from scratch at the same steps that twice the steps close | LOO other: 0
+  R6|unet_w32: not trained out | LOO other: 0
+  R1|unet_w32: gain | LOO other: 0
+  R2: the gain changes with the size, and so does what twice the steps give training from scratch: not told apart | LOO other: 0 | best: worth more with the wider network  <<< OTHER WORD AT EACH RUN'S BEST THRESHOLD
+  R3|unet|fast|project|draws 0-2: no difference shown between the draws | LOO other: 0
+  R3|unet|fast|project|draws 0-5: no difference shown between the draws | LOO other: 0
+  R3|unet|fast|curves|draws 0-2: no difference shown between the draws | LOO other: 0
+  R3|unet|slow|project|draws 0-2: no difference shown between the draws | LOO other: 0
+  R3|unet|slow|curves|draws 0-2: no difference shown between the draws | LOO other: 0
+  R3|unet_w32|fast|project|draws 0-2: no difference shown between the draws | LOO other: 0
+  R3|unet_w32|fast|project|draws 0-5: no difference shown between the draws | LOO other: 0
+  R3|unet_w32|fast|curves|draws 0-2: no difference shown between the draws | LOO other: 0
+  R3|unet_w32|slow|project|draws 0-2: no difference shown between the draws | LOO other: 0
+  R3|unet_w32|slow|curves|draws 0-2: no difference shown between the draws | LOO other: 0
+  R4|unet|fast: no difference shown between the kinds at that rate | LOO other: 0
+  R4|unet|slow: the kinds differ at that rate (this project's above) | LOO other: 0
+  R4|unet|after five labels: it depends on the rate | LOO other: 0
+  R4|unet_w32|fast: no difference shown between the kinds at that rate | LOO other: 0
+  R4|unet_w32|slow: the kinds differ at that rate (this project's above) | LOO other: 0
+  R4|unet_w32|after five labels: it depends on the rate | LOO other: 0
+  R4|sizes|fast: no change of the difference between the kinds shown with the wider network at that rate | LOO other: 0
+  R4|sizes|slow: no change of the difference between the kinds shown with the wider network at that rate | LOO other: 0
+
+== initialisations apart (scratch - scratch_b)
+  unet|fast: rms 0.0084; mean -0.0013; per draw +0.0156 -0.0086 -0.0072 -0.0043 +0.0024 -0.0054
+  unet|slow: rms 0.0072; mean -0.0047; per draw +0.0024 -0.0053 -0.0111
+  unet|fast, draws 0-2: rms 0.0111; mean -0.0001; per draw +0.0156 -0.0086 -0.0072
+  unet_w32|fast: rms 0.0116; mean -0.0026; per draw -0.0086 +0.0155 -0.0074 -0.0054 +0.0089 -0.0182
+  unet_w32|slow: rms 0.0035; mean +0.0000; per draw -0.0047 +0.0039 +0.0008
+  unet_w32|fast, draws 0-2: rms 0.0111; mean -0.0002; per draw -0.0086 +0.0155 -0.0074
+
+== seeds of a pre-training apart (s0 - s1)
+  unet|fast|U|draws 0-2: rms 0.0013; per draw +0.0008 +0.0007 -0.0019
+  unet|fast|U|draws 0-5: rms 0.0017; per draw +0.0008 +0.0007 -0.0019 -0.0011 +0.0000 -0.0032
+  unet|fast|N|draws 0-2: rms 0.0035; per draw -0.0023 -0.0019 -0.0053
+  unet|fast|N|draws 0-5: rms 0.0034; per draw -0.0023 -0.0019 -0.0053 -0.0039 -0.0019 -0.0040
+  unet|fast|C1|draws 0-2: rms 0.0050; per draw -0.0062 -0.0044 -0.0043
+  unet|fast|C2|draws 0-2: rms 0.0042; per draw -0.0049 -0.0042 -0.0033
+  unet|slow|U|draws 0-2: rms 0.0026; per draw -0.0020 +0.0010 -0.0038
+  unet|slow|N|draws 0-2: rms 0.0051; per draw -0.0009 -0.0014 -0.0086
+  unet|slow|C1|draws 0-2: rms 0.0051; per draw -0.0056 -0.0049 -0.0048
+  unet|slow|C2|draws 0-2: rms 0.0016; per draw -0.0001 -0.0009 -0.0025
+  unet_w32|fast|U|draws 0-2: rms 0.0020; per draw -0.0028 +0.0002 -0.0020
+  unet_w32|fast|U|draws 0-5: rms 0.0026; per draw -0.0028 +0.0002 -0.0020 -0.0033 -0.0041 +0.0000
+  unet_w32|fast|N|draws 0-2: rms 0.0020; per draw -0.0033 -0.0012 -0.0007
+  unet_w32|fast|N|draws 0-5: rms 0.0032; per draw -0.0033 -0.0012 -0.0007 -0.0048 -0.0044 -0.0025
+  unet_w32|fast|C1|draws 0-2: rms 0.0007; per draw -0.0001 +0.0012 -0.0002
+  unet_w32|fast|C2|draws 0-2: rms 0.0020; per draw -0.0012 -0.0012 -0.0031
+  unet_w32|slow|U|draws 0-2: rms 0.0009; per draw -0.0015 +0.0001 +0.0001
+  unet_w32|slow|N|draws 0-2: rms 0.0022; per draw -0.0031 -0.0014 -0.0018
+  unet_w32|slow|C1|draws 0-2: rms 0.0033; per draw +0.0033 +0.0034 +0.0033
+  unet_w32|slow|C2|draws 0-2: rms 0.0010; per draw -0.0011 +0.0001 -0.0013

@@ -1,0 +1,229 @@
+all_pass 11
+S1_fail 11
+S1_not_decided 11
+S1_nothing_to_learn 11
+S1_capillary_row_decides 11
+S2_fail 11
+S2_not_decided 11
+S2_H_no_ceiling 11
+S2_fail_without_ceiling 11
+S2x_bought_nothing 11
+S2x_neither 11
+S3_fail 11
+S3_not_decided 11
+S3_pass_no_shortcut 11
+S3_pass_in_U_shortcut 11
+S3_pass_in_U_e_U_fails 11
+cut_1_own_family 11
+cut_2_2D-P 11
+cut_3_X 11
+cut_3_X_fail_stands 11
+cut_4_R0 11
+cut_5_Z_seeds 11
+cut_6_N_seeds 11
+S4_fail 11
+S4_calls_seeds 11
+S4_five_seeds_pass 11
+S4_five_seeds_not_decided 11
+five_seeds_beside 11
+S4_not_decided_no_call 11
+S4_tubes_teach_more 11
+S4_depends_on_threshold 11
+S4_within_ends 11
+S4_within_size 11
+S4K_wiring_fail 11
+S4K_largest_vessel_decides 11
+S4K_depth_fail 11
+S4K_depth_forms_disagree 11
+S5_fail 11
+S5_not_decided 11
+S5_passes_against_2D-V_only 11
+S5_counts_against_2D-P_only 11
+S5_fail_K2_first_form 11
+not_trained_out_then_out 11
+not_trained_out_at_4000 11
+trained_out_not_checked 11
+edge_d_exactly_0 11
+edge_mean_at_margin 11
+edge_mean_twice_sd 11
+edge_d_at_b 11
+edge_three_equal_d 11
+edge_no_number_one_seed 11
+edge_rows_disagree_in_sign 11
+guard_not_checked_N 11
+S3_e_not_decided_no_seeds 11
+S3_counts_in_different_scores 11
+S3_stays_in_one_score 11
+S4K_depth_hurts_in_one_form 11
+S5_K2_first_form_counts_alone 11
+S4K_depth_calls_seeds 11
+S3_five_seeds_e_on_five 11
+S1_calls_seeds 11
+S2_calls_seeds 11
+S5_calls_seeds 11
+guard_not_checked_Z_sentences 11
+cut_6_N_trained_again_no_seeds 20
+S4_within_size_does_not_call 17
+S5_fail_K2_first_form_does_not_call 19
+S4_within_both_places 14
+S4_within_both_places_five_seeds 17
+S4K_wiring_did_not_call 13
+S4K_depth_did_not_call 11
+S2_not_read_does_not_call 13
+S2_not_read_does_not_call_five_seeds 16
+edge_run_missing_two_seeds 32
+S4_calls_and_R_was_trained_again 11
+S4_calls_and_R_was_trained_again_step_11_at_4000 11
+S4_calls_and_R_was_trained_again_step_11_at_2000 11
+S4_pass_and_tubes_teach_more 12
+R_late_2D-P_is_held_against_R_at_4000 29
+2D-P_trained_again 26
+2D-P_not_trained_out_at_4000 26
+no_scores_json 98
+scores_json_holds_no_runs 98
+scores_json_is_no_json 98
+no_test_eyes_begun_json 98
+cut_7 98
+no_trained_out_json 11
+no_rules_json 37
+cut_6_N_trained_again_would_pass 17
+cut_5_Z_trained_again_would_fail 13
+cut_5_Z_trained_again_would_count 13
+guard_not_checked_N_five_seeds 11
+guard_not_trained_out_N_at_4000 11
+comparisons (gone)
+    rows ['S1', 'S2', 'S2x', 'S3', 'S4', 'S4-K', 'S5']; 6 cases: cut_7, no_rules_json, no_scores_json, no_test_eyes_begun_json, scores_json_holds_no_runs and 1 more
+comparisons.<a comparison>.5
+    rows ['S5']; 2 cases: 2D-P_not_trained_out_at_4000, 2D-P_trained_again
+comparisons.<a comparison>.caught_nine_in_ten: 0.5 -> None
+    rows ['S4']; 1 cases: edge_run_missing_two_seeds
+comparisons.<a comparison>.counts_at_minus_margin: False -> True
+    rows ['S5']; 2 cases: 2D-P_not_trained_out_at_4000, 2D-P_trained_again
+comparisons.<a comparison>.counts_at_plus_margin: True -> False
+    rows ['S4', 'S4-K', 'S5']; 3 cases: 2D-P_not_trained_out_at_4000, 2D-P_trained_again, edge_run_missing_two_seeds
+comparisons.<a comparison>.d[i]
+    rows ['S4-K', 'S5']; 3 cases: 2D-P_not_trained_out_at_4000, 2D-P_trained_again, R_late_2D-P_is_held_against_R_at_4000
+comparisons.<a comparison>.mean
+    rows ['S4-K', 'S5']; 3 cases: 2D-P_not_trained_out_at_4000, 2D-P_trained_again, R_late_2D-P_is_held_against_R_at_4000
+comparisons.<a comparison>.not_decided: False -> True
+    rows ['S4', 'S4-K']; 1 cases: edge_run_missing_two_seeds
+comparisons.<a comparison>.sd
+    rows ['S5']; 2 cases: 2D-P_not_trained_out_at_4000, 2D-P_trained_again
+comparisons.<a comparison>.stays_at_or_below_bound: False -> True
+    rows ['S5']; 2 cases: 2D-P_not_trained_out_at_4000, 2D-P_trained_again
+comparisons.<a comparison>.stays_at_or_below_bound: True -> False
+    rows ['S4']; 1 cases: edge_run_missing_two_seeds
+comparisons.<a comparison>.within_bound_of_0: True -> False
+    rows ['S4', 'S5']; 2 cases: R_late_2D-P_is_held_against_R_at_4000, edge_run_missing_two_seeds
+comparisons_at_2000_steps (gone)
+    rows ['S1', 'S2', 'S2x', 'S3', 'S4', 'S4-K', 'S5']; 6 cases: cut_7, no_rules_json, no_scores_json, no_test_eyes_begun_json, scores_json_holds_no_runs and 1 more
+comparisons_on_five_seeds (gone)
+    rows ['S1', 'S2', 'S2x', 'S3', 'S4', 'S4-K', 'S5']; 6 cases: cut_7, no_rules_json, no_scores_json, no_test_eyes_begun_json, scores_json_holds_no_runs and 1 more
+cut (gone)
+    rows ['S1', 'S2', 'S2x', 'S3', 'S4', 'S4-K', 'S5']; 6 cases: cut_7, no_rules_json, no_scores_json, no_test_eyes_begun_json, scores_json_holds_no_runs and 1 more
+extra (gone)
+    rows ['S1', 'S2', 'S2x', 'S3', 'S4', 'S4-K', 'S5']; 6 cases: cut_7, no_rules_json, no_scores_json, no_test_eyes_begun_json, scores_json_holds_no_runs and 1 more
+extra.largest_run_share (new)
+    rows ['S5']; 88 cases: 2D-P_not_trained_out_at_4000, 2D-P_trained_again, R_late_2D-P_is_held_against_R_at_4000, S1_calls_seeds, S1_capillary_row_decides and 83 more
+extra.passes_on (another length)
+    rows ['S5']; 1 cases: S5_fail_K2_first_form_does_not_call
+extra.runs (new)
+    rows ['S5']; 88 cases: 2D-P_not_trained_out_at_4000, 2D-P_trained_again, R_late_2D-P_is_held_against_R_at_4000, S1_calls_seeds, S1_capillary_row_decides and 83 more
+extra.sign_against_2D-P_differs (another length)
+    rows ['S4-K', 'S5']; 3 cases: 2D-P_not_trained_out_at_4000, 2D-P_trained_again, R_late_2D-P_is_held_against_R_at_4000
+extra.stays_on (another length)
+    rows ['S5']; 1 cases: S5_fail_K2_first_form_does_not_call
+extra.tubes_teach_more: False -> True
+    rows ['S4']; 1 cases: S4_pass_and_tubes_teach_more
+extra.wiring: 'pass' -> 'not decided'
+    rows ['S4-K']; 4 cases: S4K_wiring_did_not_call, cut_6_N_trained_again_no_seeds, cut_6_N_trained_again_would_pass, edge_run_missing_two_seeds
+extra.word_of_the_score.L: 'stays' -> 'not read: H is no ceiling'
+    rows ['S2']; 1 cases: S2_not_read_does_not_call_five_seeds
+extra.word_with_thresholds_from_eye_6006: 'pass' -> 'not decided'
+    rows ['S4']; 5 cases: S4_within_both_places_five_seeds, S4_within_size_does_not_call, cut_6_N_trained_again_no_seeds, cut_6_N_trained_again_would_pass, edge_run_missing_two_seeds
+not_read_because (new)
+    rows ['S1', 'S2', 'S2x', 'S3', 'S4', 'S4-K', 'S5']; 6 cases: cut_7, no_rules_json, no_scores_json, no_test_eyes_begun_json, scores_json_holds_no_runs and 1 more
+read_at_steps (gone)
+    rows ['S1', 'S2', 'S2x', 'S3', 'S4', 'S4-K', 'S5']; 6 cases: cut_7, no_rules_json, no_scores_json, no_test_eyes_begun_json, scores_json_holds_no_runs and 1 more
+seeds_3_and_4 (gone)
+    rows ['S1', 'S2', 'S2x', 'S3', 'S4', 'S4-K', 'S5']; 6 cases: cut_7, no_rules_json, no_scores_json, no_test_eyes_begun_json, scores_json_holds_no_runs and 1 more
+seeds_3_and_4.arms (another length)
+    rows ['S2', 'S4', 'S5']; 7 cases: S2_not_read_does_not_call, S2_not_read_does_not_call_five_seeds, S4_within_both_places, S4_within_both_places_five_seeds, S4_within_size_does_not_call and 2 more
+seeds_3_and_4.called: True -> False
+    rows ['S2', 'S4', 'S5']; 7 cases: S2_not_read_does_not_call, S2_not_read_does_not_call_five_seeds, S4_within_both_places, S4_within_both_places_five_seeds, S4_within_size_does_not_call and 2 more
+seeds_3_and_4.trained: True -> False
+    rows ['S2', 'S4', 'S5']; 4 cases: S2_not_read_does_not_call_five_seeds, S4_within_both_places_five_seeds, S4_within_size_does_not_call, S5_fail_K2_first_form_does_not_call
+sentences (another length)
+    rows ['S1', 'S2', 'S2x', 'S3', 'S4', 'S4-K', 'S5']; 88 cases: 2D-P_not_trained_out_at_4000, 2D-P_trained_again, R_late_2D-P_is_held_against_R_at_4000, S1_calls_seeds, S1_capillary_row_decides and 83 more
+sentences (gone)
+    rows ['S1', 'S2', 'S2x', 'S3', 'S4', 'S4-K', 'S5']; 6 cases: cut_7, no_rules_json, no_scores_json, no_test_eyes_begun_json, scores_json_holds_no_runs and 1 more
+sentences[i]: 'S3.fail.not_borne_out_in_a_family_whose_tails_do_not_fade' -> 'U.what_it_is_made_of_and_the_share_of_each_band'
+    rows ['S3']; 1 cases: cut_5_Z_trained_again_would_fail
+sentences[i]: 'S3.not_decided.X_was_cut' -> 'U.what_it_is_made_of_and_the_share_of_each_band'
+    rows ['S3']; 1 cases: cut_5_Z_trained_again_would_count
+sentences[i]: 'S4-K.2D-P_was_tested_in_the_physics_it_was_taught_in' -> 'S4-K.depth.pass.depth_helps'
+    rows ['S4-K']; 1 cases: R_late_2D-P_is_held_against_R_at_4000
+sentences[i]: 'S4-K.depth.pass.depth_helps' -> 'S4-K.wiring.pass.a_cue_for_artery_and_vein'
+    rows ['S4-K']; 1 cases: R_late_2D-P_is_held_against_R_at_4000
+sentences[i]: 'S4-K.wiring.pass.a_cue_for_artery_and_vein' -> 'S4-K.wiring.words_by_the_gate'
+    rows ['S4-K']; 2 cases: R_late_2D-P_is_held_against_R_at_4000, edge_run_missing_two_seeds
+sentences[i]: 'S4.pass.the_eye_model_helps_to_find_lumen' -> 'U.what_it_is_made_of_and_the_share_of_each_band'
+    rows ['S4']; 2 cases: cut_6_N_trained_again_would_pass, edge_run_missing_two_seeds
+sentences[i]: 'S5.2D-P_was_tested_in_the_physics_it_was_taught_in' -> 'S5.pass.a_projection_can_show_what_a_volume_adds'
+    rows ['S5']; 1 cases: R_late_2D-P_is_held_against_R_at_4000
+sentences[i]: 'S5.pass.a_projection_can_show_what_a_volume_adds' -> 'S5.on_about_32_vessels_of_two_eyes'
+    rows ['S5']; 2 cases: R_late_2D-P_is_held_against_R_at_4000, S5_fail_K2_first_form_does_not_call
+sentences[i]: 'decided_on_five_seeds' -> 'S5.not_decided.R1_is_read_as_it_falls'
+    rows ['S5']; 1 cases: S5_fail_K2_first_form_does_not_call
+sentences[i]: 'read_at_4000_steps' -> 'seeds_1_and_2_of_N_were_cut'
+    rows ['S4']; 1 cases: cut_6_N_trained_again_no_seeds
+sentences[i]: 'rows_disagree_in_sign' -> 'U.what_it_is_made_of_and_the_share_of_each_band'
+    rows ['S4']; 1 cases: cut_6_N_trained_again_no_seeds
+sentences[i]: 'seeds_1_and_2_of_N_were_cut' -> 'rows_disagree_in_sign'
+    rows ['S4']; 1 cases: cut_6_N_trained_again_no_seeds
+sentences[i]: 'seeds_3_and_4_are_called' -> 'U.what_it_is_made_of_and_the_share_of_each_band'
+    rows ['S4']; 1 cases: S4_within_both_places
+sentences[i]: 'seeds_3_and_4_are_called' -> 'read_at_4000_steps'
+    rows ['S4']; 1 cases: cut_6_N_trained_again_no_seeds
+trained_out (gone)
+    rows ['S1', 'S2', 'S2x', 'S3', 'S4', 'S4-K', 'S5']; 6 cases: cut_7, no_rules_json, no_scores_json, no_test_eyes_begun_json, scores_json_holds_no_runs and 1 more
+trained_out.2D-P (new)
+    rows ['S4-K', 'S5']; 88 cases: 2D-P_not_trained_out_at_4000, 2D-P_trained_again, R_late_2D-P_is_held_against_R_at_4000, S1_calls_seeds, S1_capillary_row_decides and 83 more
+two_readings (another length)
+    rows ['S4', 'S5']; 4 cases: S4_within_both_places, S4_within_both_places_five_seeds, S4_within_size_does_not_call, S5_fail_K2_first_form_does_not_call
+two_readings (gone)
+    rows ['S1', 'S2', 'S2x', 'S3', 'S4', 'S4-K', 'S5']; 6 cases: cut_7, no_rules_json, no_scores_json, no_test_eyes_begun_json, scores_json_holds_no_runs and 1 more
+word: 'fail' -> 'not decided'
+    rows ['S3']; 1 cases: cut_5_Z_trained_again_would_fail
+word: 'no pass and no fail' -> None
+    rows ['S2x']; 5 cases: cut_7, no_scores_json, no_test_eyes_begun_json, scores_json_holds_no_runs, scores_json_is_no_json
+word: 'not decided' -> None
+    rows ['S1', 'S2', 'S3', 'S4', 'S5']; 4 cases: no_rules_json, no_scores_json, scores_json_holds_no_runs, scores_json_is_no_json
+word: 'not decided: X was cut' -> 'not decided'
+    rows ['S3']; 1 cases: cut_5_Z_trained_again_would_count
+word: 'not decided: X was cut' -> None
+    rows ['S3']; 1 cases: cut_7
+word: 'pass' -> 'not decided'
+    rows ['S2', 'S4', 'S5']; 6 cases: S2_not_read_does_not_call_five_seeds, S4_within_both_places_five_seeds, S4_within_size_does_not_call, S5_fail_K2_first_form_does_not_call, cut_6_N_trained_again_would_pass and 1 more
+word: 'pass' -> None
+    rows ['S1', 'S2', 'S3', 'S4', 'S5']; 2 cases: cut_7, no_test_eyes_begun_json
+word: 'wiring: not decided; depth: not decided' -> None
+    rows ['S4-K']; 3 cases: no_scores_json, scores_json_holds_no_runs, scores_json_is_no_json
+word: 'wiring: pass; depth: not decided' -> 'wiring: not decided; depth: not decided'
+    rows ['S4-K']; 1 cases: S4K_wiring_did_not_call
+word: 'wiring: pass; depth: pass' -> 'wiring: not decided; depth: pass'
+    rows ['S4-K']; 3 cases: cut_6_N_trained_again_no_seeds, cut_6_N_trained_again_would_pass, edge_run_missing_two_seeds
+word: 'wiring: pass; depth: pass' -> None
+    rows ['S4-K']; 2 cases: cut_7, no_test_eyes_begun_json
+word_on_five_seeds (gone)
+    rows ['S1', 'S2', 'S2x', 'S3', 'S4', 'S4-K', 'S5']; 6 cases: cut_7, no_rules_json, no_scores_json, no_test_eyes_begun_json, scores_json_holds_no_runs and 1 more
+word_on_three_seeds (gone)
+    rows ['S1', 'S2', 'S2x', 'S3', 'S4', 'S4-K', 'S5']; 6 cases: cut_7, no_rules_json, no_scores_json, no_test_eyes_begun_json, scores_json_holds_no_runs and 1 more
+word_on_three_seeds: 'fail' -> 'not decided'
+    rows ['S3']; 1 cases: cut_5_Z_trained_again_would_fail
+word_on_three_seeds: 'not decided: X was cut' -> 'not decided'
+    rows ['S3']; 1 cases: cut_5_Z_trained_again_would_count
+word_on_three_seeds: 'pass' -> 'not decided'
+    rows ['S4']; 2 cases: cut_6_N_trained_again_would_pass, edge_run_missing_two_seeds
+word_on_three_seeds: 'wiring: pass; depth: pass' -> 'wiring: not decided; depth: pass'
+    rows ['S4-K']; 3 cases: cut_6_N_trained_again_no_seeds, cut_6_N_trained_again_would_pass, edge_run_missing_two_seeds

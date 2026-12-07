@@ -1,0 +1,193 @@
+Sat Dec  5 19:18:11 UTC 2026
+bc2b23ad16b17ee25f4eb997d2a5cd0f495f40dfd106c9993470f3aa3af5daf5  read.py
+2db26a695791d0b1a0d85f77cdfa9a48d559df3cc1c353a8a1f409f84b09742f  test_read.py
+....................FFFFFFFF.FFFF...........................FFFFF......F [ 80%]
+FFFF.............                                                        [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert ({'word': 'pas...ngs': [], ...} == {'word': None...es not write'}
+      
+      Differing items:
+      {'word': 'pass'} != {'word': None}
+      Left contains 12 more items:
+      {'comparisons': {'R-rule.L.all': {'first': 'R', 'second': 'rule0_L.all', 'score': 'L.all', 'margin': 0.05, ...}, 'R-ru...'R-rule.U.capillary': {'first': 'R', 'second': 'rule3_U.capillary', 'score': 'U.capillary', 'margin': 0.05, ...}, ...}}
+      {'comparisons_at_2000_steps': None}
+      {'comparisons_on_five_seeds': None}...
+      
+      ...Full output truncated, use '-vv' to show)
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:1286: AssertionError: assert ({'word': 'pas...ngs': [], ...} == {'word': None...es not write'}
+E   AssertionError: assert ({'word': 'pas...ngs': [], ...} == {'word': None...es not write'}
+      
+      Differing items:
+      {'word': 'pass'} != {'word': None}
+      Left contains 12 more items:
+      {'comparisons': {'R-rule.L.all': {'first': 'R', 'second': 'rule8_L.all', 'score': 'L.all', 'margin': 0.05, ...}, 'R-ru...'R-rule.U.capillary': {'first': 'R', 'second': 'rule3_U.capillary', 'score': 'U.capillary', 'margin': 0.05, ...}, ...}}
+      {'comparisons_at_2000_steps': None}
+      {'comparisons_on_five_seeds': None}...
+      
+      ...Full output truncated, use '-vv' to show)
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:1286: AssertionError: assert ({'word': 'pas...ngs': [], ...} == {'word': None...es not write'}
+E   AssertionError: assert ({'word': 'pas...ngs': [], ...} == {'word': None...es not write'}
+      
+      Differing items:
+      {'word': 'pass'} != {'word': None}
+      Left contains 12 more items:
+      {'comparisons': {'R-rule.L.all': {'first': 'R', 'second': 'rule9_L.all', 'score': 'L.all', 'margin': 0.05, ...}, 'R-ru...'R-rule.U.capillary': {'first': 'R', 'second': 'rule3_U.capillary', 'score': 'U.capillary', 'margin': 0.05, ...}, ...}}
+      {'comparisons_at_2000_steps': None}
+      {'comparisons_on_five_seeds': None}...
+      
+      ...Full output truncated, use '-vv' to show)
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:1286: AssertionError: assert ({'word': 'pas...ngs': [], ...} == {'word': None...es not write'}
+E   AssertionError: assert ({'word': 'pas...ngs': [], ...} == {'word': None...es not write'}
+      
+      Differing items:
+      {'word': 'pass'} != {'word': None}
+      Left contains 12 more items:
+      {'comparisons': {'R-rule.L.all': {'first': 'R', 'second': 'rule10_L.all', 'score': 'L.all', 'margin': 0.05, ...}, 'R-r...'R-rule.U.capillary': {'first': 'R', 'second': 'rule3_U.capillary', 'score': 'U.capillary', 'margin': 0.05, ...}, ...}}
+      {'comparisons_at_2000_steps': None}
+      {'comparisons_on_five_seeds': None}...
+      
+      ...Full output truncated, use '-vv' to show)
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:1286: AssertionError: assert ({'word': 'pas...ngs': [], ...} == {'word': None...es not write'}
+E   AssertionError: assert ({'word': 'pas...ngs': [], ...} == {'word': None...es not write'}
+      
+      Differing items:
+      {'word': 'pass'} != {'word': None}
+      Left contains 12 more items:
+      {'comparisons': {'R-rule.L.all': {'first': 'R', 'second': 'rule17_L.all', 'score': 'L.all', 'margin': 0.05, ...}, 'R-r...'R-rule.U.capillary': {'first': 'R', 'second': 'rule3_U.capillary', 'score': 'U.capillary', 'margin': 0.05, ...}, ...}}
+      {'comparisons_at_2000_steps': None}
+      {'comparisons_on_five_seeds': None}...
+      
+      ...Full output truncated, use '-vv' to show)
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:1286: AssertionError: assert ({'word': 'pas...ngs': [], ...} == {'word': None...es not write'}
+E   AssertionError: assert ({'word': 'pas...ngs': [], ...} == {'word': None...es not write'}
+      
+      Differing items:
+      {'word': 'pass'} != {'word': None}
+      Left contains 12 more items:
+      {'comparisons': {'R-rule.L.all': {'first': 'R', 'second': 'rule70_L.all', 'score': 'L.all', 'margin': 0.05, ...}, 'R-r...'R-rule.U.capillary': {'first': 'R', 'second': 'rule3_U.capillary', 'score': 'U.capillary', 'margin': 0.05, ...}, ...}}
+      {'comparisons_at_2000_steps': None}
+      {'comparisons_on_five_seeds': None}...
+      
+      ...Full output truncated, use '-vv' to show)
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:1286: AssertionError: assert ({'word': 'pas...ngs': [], ...} == {'word': None...es not write'}
+E   AssertionError: assert ({'word': 'pas...ngs': [], ...} == {'word': None...es not write'}
+      
+      Differing items:
+      {'word': 'pass'} != {'word': None}
+      Left contains 12 more items:
+      {'comparisons': {'R-rule.L.all': {'first': 'R', 'second': 'rule77_L.all', 'score': 'L.all', 'margin': 0.05, ...}, 'R-r...'R-rule.U.capillary': {'first': 'R', 'second': 'rule3_U.capillary', 'score': 'U.capillary', 'margin': 0.05, ...}, ...}}
+      {'comparisons_at_2000_steps': None}
+      {'comparisons_on_five_seeds': None}...
+      
+      ...Full output truncated, use '-vv' to show)
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:1286: AssertionError: assert ({'word': 'pas...ngs': [], ...} == {'word': None...es not write'}
+E   AssertionError: assert ({'word': 'pas...ngs': [], ...} == {'word': None...es not write'}
+      
+      Differing items:
+      {'word': 'pass'} != {'word': None}
+      Left contains 12 more items:
+      {'comparisons': {'R-rule.L.all': {'first': 'R', 'second': 'rule123_L.all', 'score': 'L.all', 'margin': 0.05, ...}, 'R-...'R-rule.U.capillary': {'first': 'R', 'second': 'rule3_U.capillary', 'score': 'U.capillary', 'margin': 0.05, ...}, ...}}
+      {'comparisons_at_2000_steps': None}
+      {'comparisons_on_five_seeds': None}...
+      
+      ...Full output truncated, use '-vv' to show)
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:1286: AssertionError: assert ({'word': 'pas...ngs': [], ...} == {'word': None...es not write'}
+E   AttributeError: module 'read' has no attribute 'NAMES_OF_THE_RULES'
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:1296: AttributeError: module 'read' has no attribute 'NAMES_OF_THE_RULES'
+E   AssertionError: ('rule0', 'L.all')
+    assert {'word': 'pas...ngs': [], ...} == {'word': None...es not write'}
+      
+      Differing items:
+      {'word': 'pass'} != {'word': None}
+      Left contains 12 more items:
+      {'comparisons': {'R-rule.L.all': {'first': 'R', 'second': 'rule0_L.all', 'score': 'L.all', 'margin': 0.05, ...}, 'R-ru...'R-rule.U.capillary': {'first': 'R', 'second': 'rule3_U.capillary', 'score': 'U.capillary', 'margin': 0.05, ...}, ...}}
+      {'comparisons_at_2000_steps': None}
+      {'comparisons_on_five_seeds': None}...
+      
+      ...Full output truncated, use '-vv' to show
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:1323: AssertionError: ('rule0', 'L.all')
+E   AssertionError: ('rule8', 'L.all')
+    assert {'word': 'pas...ngs': [], ...} == {'word': None...es not write'}
+      
+      Differing items:
+      {'word': 'pass'} != {'word': None}
+      Left contains 12 more items:
+      {'comparisons': {'R-rule.L.all': {'first': 'R', 'second': 'rule8_L.all', 'score': 'L.all', 'margin': 0.05, ...}, 'R-ru...'R-rule.U.capillary': {'first': 'R', 'second': 'rule3_U.capillary', 'score': 'U.capillary', 'margin': 0.05, ...}, ...}}
+      {'comparisons_at_2000_steps': None}
+      {'comparisons_on_five_seeds': None}...
+      
+      ...Full output truncated, use '-vv' to show
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:1323: AssertionError: ('rule8', 'L.all')
+E   AssertionError: ('rule10', 'L.all')
+    assert {'word': 'pas...ngs': [], ...} == {'word': None...es not write'}
+      
+      Differing items:
+      {'word': 'pass'} != {'word': None}
+      Left contains 12 more items:
+      {'comparisons': {'R-rule.L.all': {'first': 'R', 'second': 'rule10_L.all', 'score': 'L.all', 'margin': 0.05, ...}, 'R-r...'R-rule.U.capillary': {'first': 'R', 'second': 'rule3_U.capillary', 'score': 'U.capillary', 'margin': 0.05, ...}, ...}}
+      {'comparisons_at_2000_steps': None}
+      {'comparisons_on_five_seeds': None}...
+      
+      ...Full output truncated, use '-vv' to show
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:1323: AssertionError: ('rule10', 'L.all')
+E   Failed: DID NOT RAISE HelperNotLoaded
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:2456: Failed: DID NOT RAISE HelperNotLoaded
+E   Failed: DID NOT RAISE HelperNotLoaded
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:2456: Failed: DID NOT RAISE HelperNotLoaded
+E   Failed: DID NOT RAISE HelperNotLoaded
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:2456: Failed: DID NOT RAISE HelperNotLoaded
+E   Failed: DID NOT RAISE HelperNotLoaded
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:2456: Failed: DID NOT RAISE HelperNotLoaded
+E   Failed: DID NOT RAISE HelperNotLoaded
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:2456: Failed: DID NOT RAISE HelperNotLoaded
+E   AssertionError: ('a function that lambda makes', 'all_pass')
+    assert not True
+     +  where True = exists()
+     +    where exists = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/tried/another_helper/all_pass/out.json').exists
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:2295: AssertionError: ('a function that lambda makes', 'all_pass')
+E   AssertionError: ('a def of another name', 'all_pass')
+    assert not True
+     +  where True = exists()
+     +    where exists = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/tried/another_helper/all_pass/out.json').exists
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:2295: AssertionError: ('a def of another name', 'all_pass')
+E   AssertionError: ('a def of another name that was given the name', 'all_pass')
+    assert not True
+     +  where True = exists()
+     +    where exists = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/tried/another_helper/all_pass/out.json').exists
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:2295: AssertionError: ('a def of another name that was given the name', 'all_pass')
+E   AssertionError: ('a def of that name in another file', 'all_pass')
+    assert not True
+     +  where True = exists()
+     +    where exists = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/tried/another_helper/all_pass/out.json').exists
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:2295: AssertionError: ('a def of that name in another file', 'all_pass')
+E   AssertionError: ('a def of that name made from a text', 'all_pass')
+    assert not True
+     +  where True = exists()
+     +    where exists = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/tried/another_helper/all_pass/out.json').exists
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:2295: AssertionError: ('a def of that name made from a text', 'all_pass')
+=========================== short test summary info ============================
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule0]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule8]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule9]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule10]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule17]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule70]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule77]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule123]
+FAILED test_read.py::test_the_names_of_the_rules_are_seven_words_spelled_exactly_so
+FAILED test_read.py::test_none_of_the_seven_words_is_read_though_the_scores_hold_its_entry[rule0]
+FAILED test_read.py::test_none_of_the_seven_words_is_read_though_the_scores_hold_its_entry[rule8]
+FAILED test_read.py::test_none_of_the_seven_words_is_read_though_the_scores_hold_its_entry[rule10]
+FAILED test_read.py::test_a_name_that_can_be_called_and_is_no_def_of_the_file_is_not_the_helper[a function that lambda makes]
+FAILED test_read.py::test_a_name_that_can_be_called_and_is_no_def_of_the_file_is_not_the_helper[a def of another name]
+FAILED test_read.py::test_a_name_that_can_be_called_and_is_no_def_of_the_file_is_not_the_helper[a def of another name that was given the name]
+FAILED test_read.py::test_a_name_that_can_be_called_and_is_no_def_of_the_file_is_not_the_helper[a def of that name in another file]
+FAILED test_read.py::test_a_name_that_can_be_called_and_is_no_def_of_the_file_is_not_the_helper[a def of that name made from a text]
+FAILED test_read.py::test_with_a_name_that_is_no_def_of_the_file_the_command_ends_with_exit_code_1[a function that lambda makes]
+FAILED test_read.py::test_with_a_name_that_is_no_def_of_the_file_the_command_ends_with_exit_code_1[a def of another name]
+FAILED test_read.py::test_with_a_name_that_is_no_def_of_the_file_the_command_ends_with_exit_code_1[a def of another name that was given the name]
+FAILED test_read.py::test_with_a_name_that_is_no_def_of_the_file_the_command_ends_with_exit_code_1[a def of that name in another file]
+FAILED test_read.py::test_with_a_name_that_is_no_def_of_the_file_the_command_ends_with_exit_code_1[a def of that name made from a text]
+22 failed, 67 passed, 140 deselected in 10.70s
+exit code of pytest 1
+Sat Dec  5 19:18:23 UTC 2026

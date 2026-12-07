@@ -1,0 +1,17 @@
+{
+ "network": "eye6001_3mm_fovea",
+ "preset": "plex_3mm",
+ "volumes": 1,
+ "shape": [
+  68,
+  300,
+  300
+ ],
+ "cells_with_lumen": 35,
+ "seconds_cells_at_a_scans": 4.53,
+ "seconds_looks_and_mask": 0.07,
+ "voxels_shown": 1088511,
+ "raw_bytes": 6120128,
+ "deflate_6_bytes": 218602,
+ "peak_mb_of_the_process": 438.6
+}

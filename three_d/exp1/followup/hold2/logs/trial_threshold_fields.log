@@ -1,0 +1,52 @@
+{
+ "what": "trial of the two scorers on the threshold fields, on made-up answers: eye 6006 (random q 0, without tails q 1; seeds 600600, 600601) and tube field 7006 (random q 0; seed 700600), harness/cache_few; script followup/hold2/trial_threshold_fields.py",
+ "began": "2026-12-05T09:40:29Z",
+ "directories_of_answers": 6,
+ "jobs": [
+  {
+   "name": "the second scorer on the threshold fields",
+   "kind": "second_threshold",
+   "exit": 0
+  },
+  {
+   "name": "the two scorers on the threshold fields",
+   "kind": "compare",
+   "exit": 0
+  }
+ ],
+ "shown_in_the_second_scorer": {
+  "6006": "made here from the instrument's cells",
+  "7006": "made here from the instrument's cells"
+ },
+ "masks_agree_with_the_truth_files": {
+  "6006": {
+   "under": true,
+   "k": true,
+   "label_lumen": true,
+   "label_large": true,
+   "label_capillary": true,
+   "shown": true
+  },
+  "7006": {
+   "under": true,
+   "k": true,
+   "label_lumen": true,
+   "label_large": true,
+   "label_capillary": true,
+   "shown": true
+  }
+ },
+ "agree": true,
+ "numbers_compared": 178,
+ "largest_difference": 1.0842021724855044e-19,
+ "disagreements": [],
+ "directories_without_a_second_score": [],
+ "beside_e_read_by_no_rule": {
+  "numbers_compared": 20,
+  "largest_difference": 0.0,
+  "one_scorer_alone": 0
+ },
+ "a_job_on_the_test_eyes_would_be_refused_because": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/harness/reading.sha256 does not stand: the reading of the scores is fixed before the test eyes are read (addendum 2, section 4, point 3).",
+ "ended": "2026-12-05T09:40:46Z"
+}
+exit 0

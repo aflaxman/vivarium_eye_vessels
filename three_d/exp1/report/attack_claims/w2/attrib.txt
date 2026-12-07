@@ -1,0 +1,193 @@
+29 | protocol[3.1 A class voxel] || claimed after: ['protocol, 3.1'] before: [] || In a draw, a voxel is a class voxel when at least 
+57 | protocol[4.2 The 3D network and its training] || claimed after: [] before: [] || Trained out (amendment A10). A difference between 
+59 | protocol[4.2 The 3D network and its training] || claimed after: [] before: [] || The line, fixed now, reads the training side only:
+61 | addendum_2[1.6 The training (4.2, 12.6): as built (H 25 to H 28)] || claimed after: [] before: ['1.6'] || The loss of "trained out" is the mean, over the ba
+63 | protocol[4.2 The 3D network and its training] || claimed after: [] before: [] || No score on a threshold or test field enters this 
+65 | protocol[4.2 The 3D network and its training] || claimed after: [] before: [] || A twin with 8,000 steps of seed 0 then says whethe
+69 | COORDINATOR[Added 01:20 UTC, 5 December 2026, after the last 2D experiment (E35) w] || claimed after: [] before: [] || In E35 a comparison of a pre-trained start with tr
+69 | COORDINATOR[Added 01:20 UTC, 5 December 2026, after the last 2D experiment (E35) w] || claimed after: [] before: [] || 'trained out' is asked of EVERY arm from which a d
+71 | protocol[Protocol of experiment 3D-1: lumen and vessel kind for every voxel] || claimed after: ['protocol, its head; fixed at 02:23 UTC on 5 December 2026'] before: [] || Nothing was trained when this text was fixed: no t
+73 | protocol[11. Checked, and not checked] || claimed after: [] before: ["section 11, 'Not checked'"] || "Trained out" by the loss on 64 windows has not be
+77 | protocol[4.2 The 3D network and its training] || claimed after: [] before: [] || This is asked of R, H, N, Z, X, 2D-V and 2D-P.
+77 | addendum_1[A.12 Refutation (a), the grey scale, entry 6 and the labels of ten eye] || claimed after: ['A.12'] before: [] || R0 is held to "trained out" like every arm (4.2), 
+130 | protocol[4.2 The 3D network and its training] || claimed after: [] before: ['4.2'] || Where an arm of a reading is not trained out, the 
+131 | FORMAT[1.4 "Trained out"] || claimed after: [] before: [] || Where an arm is not trained out at 2,000 steps, ev
+131 | FORMAT[1.4 "Trained out"] || claimed after: [] before: [] || A twin of an arm that was not trained again has no
+132 | FORMAT[2.5 The guards, and the steps a row is read at] || claimed after: [] before: [] || `read_at_steps` is 4000 where an arm of the row ha
+134 | FORMAT[2.5 The guards, and the steps a row is read at] || claimed after: [] before: [] || Else, where the row is read at 4000 and an arm of 
+148 | protocol[5. The rule of reading] || claimed after: [] before: [] || Three guards hold for every reading. (1) Trained o
+152 | FORMAT[2.5 The guards, and the steps a row is read at] || claimed after: [] before: [] || The comparisons are given all the same.
+152 | COORDINATOR[Added 13:55 UTC, 5 December 2026: the format of the reading and its si] || claimed after: [] before: ['points 14 and 18'] || UNDER A WORD OF THE GUARD 'trained out' NO KEY OF 
+152 | COORDINATOR[Added 13:55 UTC, 5 December 2026: the format of the reading and its si] || claimed after: [] before: [] || A row that is given no word shows no 'pass' anywhe
+152 | COORDINATOR[Added 13:55 UTC, 5 December 2026: the format of the reading and its si] || claimed after: [] before: [] || the report gives no summary word of a row under th
+158 | protocol[1. The question, and what no result can show] || claimed after: [] before: ['section 1'] || Does a small 3D network that was taught the exact 
+162 | protocol[2.6 The four families] || claimed after: [] before: ['2.6'] || All four are declared assumptions. None is a devic
+162 | addendum_1[Addendum 1 to the protocol of experiment 3D-1] || claimed after: [] before: [] || The measured volume is a custom swept-source resea
+162 | addendum_1[Addendum 1 to the protocol of experiment 3D-1] || claimed after: ['addendum 1, its head'] before: [] || Nothing is fitted to them. A range stays a declare
+164 | protocol[Protocol of experiment 3D-1: lumen and vessel kind for every voxel] || claimed after: ['protocol, its head'] before: [] || The eyes are the eight prototype networks 6001 to 
+164 | protocol[2.1 Eyes and parts] x2 || claimed after: [] before: [] || every threshold of a network and every number of a
+164 | protocol[2.1 Eyes and parts] || claimed after: ['protocol, 2.1'] before: [] || scores; read once, after all trainings are done
+172 | protocol[Protocol of experiment 3D-1: lumen and vessel kind for every voxel] || claimed after: [] before: ['its head'] || Nothing was trained when this text was fixed: no t
+172 | protocol[Protocol of experiment 3D-1: lumen and vessel kind for every voxel] || claimed after: ['its head'] before: [] || From now on this file does not change. A later nee
+172 | addendum_1[Addendum 1 to the protocol of experiment 3D-1] || claimed after: ['its head'] before: ['its head'] || No run of the experiment had been trained when thi
+172 | addendum_2[Addendum 2 to the protocol of experiment 3D-1] || claimed after: [] before: ['its head'] || No training of the experiment had run, no cache of
+172 | addendum_2[Addendum 2 to the protocol of experiment 3D-1] || claimed after: [] before: [] || Where this text and one of them differ, this text 
+224 | FORMAT[2.9 The sentences] || claimed after: [] before: ['2.9'] || The words `trained out: not checked` and `not deci
+224 | COORDINATOR[Added 13:55 UTC, 5 December 2026: the format of the reading and its si] || claimed after: [] before: [] || THE ANSWERS BY CONSTRUCTION HOLD NO SENTENCES, and
+228 | protocol[5. The rule of reading] || claimed after: [] before: ['section 5'] || Beside every "stays at or below", every "within" a
+228 | protocol[5. The rule of reading] || claimed after: [] before: [] || That is the plan's test and it is kept; the report
+230 | addendum_1[A.12 Refutation (a), the grey scale, entry 6 and the labels of ten eye] || claimed after: [] before: ['A.12'] || It enters no reading of stage S; its scores stand 
+234 | protocol[5. The rule of reading] || claimed after: [] before: ['protocol, section 5'] || S1, truth against rules: R less the best rule, in 
+240 | protocol[5. The rule of reading] || claimed after: ['protocol, section 5, row S1'] before: [] || Every sentence about S1 says that the rules' numbe
+240 | protocol[4.2 The 3D network and its training] || claimed after: [] before: ['4.2'] || A network's threshold never sees the held family u
+240 | protocol[4.4 Seven rules without learning] || claimed after: ['4.4'] before: [] || The best rule for each number is the one with the 
+240 | FORMAT[1.3 The rules] || claimed after: ['FORMAT, 1.3'] before: [] || The best rule is never chosen by a score on the te
+241 | addendum_1[A.13 U is mostly capillaries under a faint tail (weakens a reading): c] || claimed after: ['addendum 1, A.13'] before: [] || Every sentence about U says what it is made of: ab
+241 | protocol[3.4 "Under another vessel", for U] || claimed after: [] before: ['3.4'] || U is a score on about a tenth of the class, four f
+242 | protocol[5. The rule of reading] || claimed after: ['section 5'] before: [] || elsewhere it reads the row "all", and if the rows 
+320 | protocol[5. The rule of reading] || claimed after: ['protocol, section 5'] before: [] || Every reading of L and U is given for the row "all
+321 | addendum_1[A.13 U is mostly capillaries under a faint tail (weakens a reading): c] || claimed after: ['addendum 1, A.13'] before: [] || Beside the rules stands a floor that reads no volu
+322 | addendum_1[A.13 U is mostly capillaries under a faint tail (weakens a reading): c] || claimed after: ['addendum 1, A.13'] before: [] || U is printed a second time in three bands, by the 
+323 | protocol[3.6 The scores] || claimed after: [] before: ['3.6'] || for every network, and for the rules 1 to 3, a sco
+323 | addendum_2[1.5 The scores (3.5, 3.6)] || claimed after: ['addendum 2, 1.5'] before: [] || No rule reads this number; it stays computed once,
+324 | protocol[3.6 The scores] || claimed after: [] before: [] || Reported beside, with no rule reading them: each s
+328 | protocol[7.4 What would refute the owner's expectation] || claimed after: [] before: ['protocol, 7.4'] || In simulation: S1 fails. If S2 fails the expectati
+332 | protocol[5. The rule of reading] || claimed after: [] before: [] || S2, physics: H less R, in L and in U (row "all"; t
+338 | addendum_1[B.7 What stays apart, and what moved together] || claimed after: ['addendum 1, B.7'] before: [] || So S2 is easier to pass than in version 2, and the
+339 | protocol[4.2 The 3D network and its training] || claimed after: ['protocol, 4.2'] before: [] || A network's threshold never sees the held family u
+412 | protocol[5. The rule of reading] || claimed after: [] before: [] || S2x, one physics: R less X, in L and in U
+418 | addendum_1[B.4 What the fixed family is now] || claimed after: [] before: ['B.4'] || So arm X is taught where a plain threshold finds 0
+418 | addendum_1[B.4 What the fixed family is now] || claimed after: [] before: [] || The readings S2x and S3 say it beside their word (
+481 | addendum_1[A.9 Both outcomes of S3 are confounded (weakens a reading): changed] || claimed after: [] before: ['addendum 1, A.9'] || S3, the shortcut: R less Z and X less Z, in L and 
+487 | protocol[5. The rule of reading] || claimed after: ['protocol, section 5, row S3'] before: [] || The stack as built is not written in any case: the
+487 | addendum_1[A.9 Both outcomes of S3 are confounded (weakens a reading): changed] || claimed after: [] before: ['A.9'] || What follows is as in version 2: the stack as buil
+570 | addendum_1[A.9 Both outcomes of S3 are confounded (weakens a reading): changed] || claimed after: ['addendum 1, A.9'] before: [] || Printed in every case, for Z, X and R: the two par
+570 | addendum_2[6.3 The rate e of S3 (A.9, E.4)] || claimed after: ['addendum 2, 6.3'] before: [] || What is printed stands, with two rates more, each 
+570 | addendum_2[6.3 The rate e of S3 (A.9, E.4)] || claimed after: [] before: [] || For U the second part lies outside the mask, and t
+570 | addendum_2[6.3 The rate e of S3 (A.9, E.4)] || claimed after: [] before: [] || A volume without such a sample has no e and is lef
+582 | addendum_2[3. The word "anatomy" (2.8; section 5, S4)] || claimed after: [] before: [] || The fields are matched when the mean over the six 
+597 | addendum_2[3. The word "anatomy" (2.8; section 5, S4)] || claimed after: [] before: ['section 3'] || The report does not use the word "anatomy" for R a
+597 | addendum_2[3. The word "anatomy" (2.8; section 5, S4)] || claimed after: [] before: [] || names N as "tubes with x % more (or fewer) class v
+597 | addendum_2[3. The word "anatomy" (2.8; section 5, S4)] || claimed after: [] before: [] || No tube field is drawn again, and the rule of 2.8 
+597 | addendum_2[3. The word "anatomy" (2.8; section 5, S4)] || claimed after: [] before: [] || So the word will probably not be earned.
+597 | addendum_2[3. The word "anatomy" (2.8; section 5, S4)] || claimed after: [] before: [] || The gate writes both percentages and "matched" or 
+599 | protocol[2.8 The tube fields of arm N (amendment A7)] || claimed after: ['protocol, 2.8'] before: [] || What arm N is without, all at once: the wiring (tr
+599 | addendum_2[1.1 The tube fields (2.8, 12.5): as built (H 8, H 9)] || claimed after: ['addendum 2, 1.1'] before: [] || "Cut to 30 to 600 um" is a clip
+617 | addendum_2[1.1 The tube fields (2.8, 12.5): as built (H 8, H 9)] || claimed after: ['addendum 2, 1.1'] before: [] || Beside S4 the report gives the number of tubes of 
+617 | addendum_2[3. The word "anatomy" (2.8; section 5, S4)] || claimed after: [] before: ['section 3'] || In both cases the sentence of 1.1 on short random 
+618 | protocol[5. The rule of reading] || claimed after: ['protocol, section 5, row S4'] before: [] || Arm N stays in stage R either way.
+694 | protocol[4.2 The 3D network and its training] || claimed after: [] before: ['4.2'] || The rule of section 5 reads N with the thresholds 
+694 | protocol[4.2 The 3D network and its training] || claimed after: [] before: [] || If a reading of R against N holds with the first t
+696 | addendum_2[8.2 C2 (c) in a tube field (the coordinator's choice, A19, point 8)] || claimed after: [] before: ['8.2'] || The report gives the 36 numbers beside S4 and says
+696 | addendum_2[8.2 C2 (c) in a tube field (the coordinator's choice, A19, point 8)] || claimed after: [] before: [] || That is one more thing that parts the tube fields 
+707 | addendum_2[8.2 C2 (c) in a tube field (the coordinator's choice, A19, point 8)] || claimed after: [] before: [] || This was decided after the number 0.8975 was seen.
+709 | addendum_2[8.3 The checks are printed for every formed training scan and asked of] || claimed after: [] before: [] || The report gives the least room of each check over
+709 | addendum_2[8.3 The checks are printed for every formed training scan and asked of] || claimed after: ['addendum 2, 8.3'] before: [] || No scan is drawn again and no range is moved for a
+726 | protocol[5. The rule of reading] || claimed after: [] before: [] || S4-K, wiring: K2 of R less K2 of N.
+726 | addendum_1[A.10 The 2D references did not see the same (weakens a reading): chang] || claimed after: [] before: ['addendum 1, A.10'] || S4-K, depth: K2 of R less K2 of 2D-V, in both form
+732 | protocol[5. The rule of reading] || claimed after: ['protocol, section 5, row S4-K'] before: [] || Every sentence about K says "on about 32 vessels o
+732 | protocol[1. The question, and what no result can show] || claimed after: [] before: ['section 1'] || K, the score of artery against vein, is a reading 
+732 | protocol[1. The question, and what no result can show] || claimed after: [] before: [] || A difference in K says how these vessels were call
+733 | addendum_1[A.10 The 2D references did not see the same (weakens a reading): chang] || claimed after: ['addendum 1, A.10'] before: [] || A 2D reference is taught with the window and batch
+733 | addendum_1[A.10 The 2D references did not see the same (weakens a reading): chang] || claimed after: [] before: [] || Both sides are held to 'trained out' (4.2), so a d
+778 | protocol[3.6 The scores] || claimed after: ['protocol, 3.6'] before: [] || A difference in K counts only when it counts in bo
+778 | addendum_2[1.5 The scores (3.5, 3.6)] || claimed after: [] before: ['1.5'] || In the second form a pixel counts when it counts i
+778 | protocol[3.6 The scores] || claimed after: [] before: [] || It is printed with the number of runs; no rule rea
+778 | addendum_1[A.15 Left open, to be chosen after numbers are known (wording): one se] || claimed after: ['addendum 1, A.15'] before: [] || For K the reference is the rule 'every voxel (K2: 
+778 | protocol[3.6 The scores] || claimed after: ['Annex 3.5'] before: [] || At the pixels with both kinds the 3D networks are 
+786 | addendum_1[A.10 The 2D references did not see the same (weakens a reading): chang] || claimed after: [] before: ['addendum 1, A.10'] || S5, picture against volume: P of R less the same s
+792 | addendum_1[A.10 The 2D references did not see the same (weakens a reading): chang] || claimed after: [] before: [] || A 2D reference is taught with the window and batch
+796 | addendum_1[A.10 The 2D references did not see the same (weakens a reading): chang] || claimed after: ['addendum 1, A.10'] before: [] || Beside both, with no rule reading them: the same d
+796 | FORMAT[2.4 The comparisons of each row] || claimed after: ['FORMAT, 2.4'] before: [] || The margins, bounds and tests of the comparisons t
+854 | addendum_1[A.10 The 2D references did not see the same (weakens a reading): chang] || claimed after: ['addendum 1, A.10'] before: [] || Beside every P stands the Dice of 'every A-scan ma
+854 | protocol[3.6 The scores] || claimed after: ['protocol, 3.6'] before: [] || so a method that marks every pixel has a Dice of 0
+899 | protocol[5. The rule of reading] || claimed after: [] before: ['section 5'] || (2) The largest vessel: a difference in K counts o
+903 | addendum_2[5. The machine (section 6, 12.6; amendments A8 and A15)] || claimed after: [] before: ['section 5'] || No budget of hours is written with this addendum
+907 | addendum_1[A.15 Left open, to be chosen after numbers are known (wording): one se] || claimed after: ['addendum 1, A.15, point 3'] before: [] || if a reading comes out 'not decided' and, in at le
+907 | protocol[5. The rule of reading] || claimed after: [] before: ['protocol, section 5'] || No margin is moved after a score is seen. No third
+909 | FORMAT[2.5 The guards, and the steps a row is read at] || claimed after: [] before: [] || `seeds_3_and_4.called` is then false.
+911 | COORDINATOR[Added 17:07 UTC, 5 December 2026: the mend of step 11 is fixed by dige] || claimed after: ['A27, point 3'] before: [] || If no row needs the mend, the harness stays as it 
+913 | addendum_1[A.15 Left open, to be chosen after numbers are known (wording): one se] || claimed after: ['addendum 1, A.15'] before: [] || Where an arm has five seeds for another reading, t
+917 | protocol[2.7 The checks on a family (part of the gate)] ; addendum_1[B.6 The checks, restated] || claimed after: ['protocol, 2.7'] before: ['addendum 1, B.6'] || The gate asks: fixed, random and held pass C1 to C
+917 | protocol[2.7 The checks on a family (part of the gate)] || claimed after: [] before: ['protocol, 2.7'] || If a family that must pass fails, or C5 does not h
+921 | protocol[6. Freezing, double computation, queue, cuts] || claimed after: [] before: ['section 6'] || (8) Thresholds on the threshold fields. (9) The te
+923 | addendum_2[4. The reading of the scores (section 5, section 6)] || claimed after: [] before: ['addendum 2, section 4, point 5'] || Until the file `QUEUE_ENDED` stands, no person and
+925 | addendum_2[7. The test eyes (2.1; section 6, step 9; amendment A14)] || claimed after: ['addendum 2, section 7'] before: [] || Each run is read on the test eyes once.
+929 | protocol[6. Freezing, double computation, queue, cuts] || claimed after: ['protocol, section 6'] before: [] || Every score that a test of section 5 reads is comp
+929 | addendum_2[2. When the two scorers disagree (section 6)] || claimed after: [] before: ['section 2'] || They are held against each other twice: on the ans
+929 | addendum_2[2. When the two scorers disagree (section 6)] || claimed after: [] before: [] || The queue does not read the test eyes while they d
+938 | COORDINATOR[Added 09:54 UTC, 5 December 2026: addendum 2 is in the code; one check] || claimed after: ['amendment A21, point 1'] before: [] || THE NUMBERS BY WHICH THE RULES WERE CHOSEN ARE HEL
+940 | protocol[6. Freezing, double computation, queue, cuts] || claimed after: ['protocol, section 6'] before: [] || The score without a threshold is computed once, by
+942 | FORMAT[1.1 The files, once the queue has ended] || claimed after: ['FORMAT, 1.1'] before: [] || A reading reads the harness's scorer (`scores.json
+942 | COORDINATOR[Added 13:55 UTC, 5 December 2026: the format of the reading and its si] || claimed after: ['amendment A26, point 7'] before: [] || a comparison LIES AT AN EDGE where one of these is
+944 | addendum_2[1.5 The scores (3.5, 3.6)] || claimed after: ['addendum 2, 1.5'] before: [] || A score of a volume whose counts are all 0 is no n
+950 | protocol[6. Freezing, double computation, queue, cuts] || claimed after: ['protocol, section 6'] before: [] || Each gets a SHA-256 in `harness/freeze.json`, and 
+956 | addendum_2[4. The reading of the scores (section 5, section 6)] || claimed after: [] before: ['section 4, point 3'] || The SHA-256 of both makings and of the made-up rec
+956 | addendum_2[4. The reading of the scores (section 5, section 6)] || claimed after: [] before: [] || before the first job of step 9 starts. The queue r
+958 | addendum_2[4. The reading of the scores (section 5, section 6)] || claimed after: ['addendum 2, section 4, point 1'] before: [] || is made into code twice, by two makers who share n
+958 | addendum_2[4. The reading of the scores (section 5, section 6)] || claimed after: [] before: ['point 5'] || both are run on the real records and only this is 
+960 | DISCLOSURES[Experiment 3D-1: what was not as planned] || claimed after: ['section F, item 25'] before: [] || So the sameness says that both makings do what tha
+960 | DISCLOSURES[Experiment 3D-1: what was not as planned] || claimed after: ['item 24'] before: [] || both makings were written by workers of one kind, 
+964 | addendum_2[4. The reading of the scores (section 5, section 6)] || claimed after: [] before: ['addendum 2, section 4, point 3'] || A fault found after a score was seen is not mended
+966 | addendum_2[4. The reading of the scores (section 5, section 6)] || claimed after: ['addendum 2, section 4, point 5'] before: [] || From then on everything is open, and nothing is ch
+968 | SILENCES[Part 1. The fifty places of the records] || claimed after: [] before: [] || The two makings part here and stay as they are
+968 | COORDINATOR[Added 17:07 UTC, 5 December 2026: the mend of step 11 is fixed by dige] || claimed after: [] before: [] || 'An exit code that is not 0' of point 19 (d) does 
+976 | protocol[1. The question, and what no result can show] || claimed after: ['protocol, section 1'] before: [] || No real volume has a label for its voxels. So no r
+976 | protocol[1. The question, and what no result can show] || claimed after: ['protocol, section 1'] before: [] || A pass is "not refuted", never "proven".
+978 | protocol[1. The question, and what no result can show] || claimed after: ['protocol, section 1'] before: [] || Stage S is simulated on both sides: it says what o
+978 | protocol[1. The question, and what no result can show] || claimed after: ['protocol, section 1'] before: [] || A pass in stage S says nothing about real scans.
+978 | protocol[1. The question, and what no result can show] || claimed after: [] before: [] || It shares the model of the looks, the smoothing in
+980 | protocol[1. The question, and what no result can show] || claimed after: ['protocol, section 1'] before: [] || The depth physics of every volume here (axial shap
+980 | protocol[Protocol of experiment 3D-1: lumen and vessel kind for every voxel] || claimed after: ['its head'] before: [] || "Assumed" marks a form or a number that nobody has
+982 | addendum_1[Addendum 1 to the protocol of experiment 3D-1] || claimed after: [] before: [] || The measured volume is a custom swept-source resea
+982 | addendum_1[Addendum 1 to the protocol of experiment 3D-1] || claimed after: ['addendum 1, its head'] before: [] || Nothing is fitted to them. A range stays a declare
+982 | addendum_1[F. What was checked, and what was not] || claimed after: ['addendum 1, F'] before: [] || Nothing here says what a clinical device does.
+982 | addendum_1[B.3 The table of ranges and bounds (version 2, sections 2.4 to 2.7 and] || claimed after: [] before: ['B.3'] || What was measured for the split, the first device'
+984 | addendum_2[8.6 Printed by the gate, read by no rule] || claimed after: [] before: ['8.6'] || The share of the gathered signal in sources withou
+986 | protocol[Protocol of experiment 3D-1: lumen and vessel kind for every voxel] || claimed after: ['protocol, its head'] before: [] || The eyes are the eight prototype networks 6001 to 
+986 | COORDINATOR[Experiment 3D-1: what the coordinator decided of the judge's plan (wri] || claimed after: [] before: [] || Every report says so where a number stands.
+988 | addendum_1[A.17 The truth of the test eyes was seen (wording): said here] || claimed after: ['addendum 1, A.17'] before: [] || The truth of the test eyes 6007 and 6008 was read 
+988 | addendum_2[6.7 A.17: volumes of the test eyes did exist] || claimed after: [] before: [] || Between 03:19 and 04:02 UTC volumes of them were m
+988 | addendum_2[6.7 A.17: volumes of the test eyes did exist] || claimed after: ['addendum 2, 6.7'] before: [] || No threshold, no number of a rule and no training 
+990 | protocol[1. The question, and what no result can show] || claimed after: [] before: [] || K, the score of artery against vein, is a reading 
+990 | protocol[1. The question, and what no result can show] || claimed after: ['protocol, section 1'] before: [] || A difference in K says how these vessels were call
+992 | addendum_1[A.10 The 2D references did not see the same (weakens a reading): chang] || claimed after: ['addendum 1, A.10'] before: [] || A 2D reference is taught with the window and batch
+994 | protocol[4.2 The 3D network and its training] || claimed after: ['protocol, 4.2'] before: [] || A network's threshold never sees the held family u
+996 | protocol[2.8 The tube fields of arm N (amendment A7)] || claimed after: [] before: [] || What arm N is without, all at once: the wiring (tr
+998 | protocol[11. Checked, and not checked] || claimed after: [] before: [] || "Trained out" by the loss on 64 windows has not be
+998 | protocol[11. Checked, and not checked] || claimed after: ['protocol, section 11'] before: [] || The margins were not tested against a 3D training.
+998 | protocol[5. The rule of reading] || claimed after: ['section 5'] before: [] || The spread of a 3D training is not known.
+1000 | protocol[3.3 "The scan could show"] || claimed after: ['protocol, 3.3'] before: [] || Class voxels that the scan could not show are left
+1002 | protocol[7.3 The readings] || claimed after: ['protocol, 7.3'] before: [] || Before the freeze the three numbers are computed f
+1002 | addendum_2[1.5 The scores (3.5, 3.6)] || claimed after: ['addendum 2, 1.5'] before: [] || the numbers of R2 on simulated volumes are made fr
+1004 | addendum_2[10. What was checked, and what was not] || claimed after: [] before: ['section 10'] || This text as fixed was read by nobody but its writ
+1008 | protocol[2. Stage S: the data] || claimed after: ['protocol, section 2'] before: [] || Stage S reads nothing real: no picture, array, pro
+1008 | protocol[7. Stage R: real volumes, as far as it can be fixed now] || claimed after: ['section 7'] before: [] || Stage R starts only after the freeze of section 6.
+1010 | protocol[Protocol of experiment 3D-1: lumen and vessel kind for every voxel] || claimed after: ['protocol, its head'] before: [] || The preset `angiovue_3mm` is under a non-commercia
+1020 | addendum_2[7. The test eyes (2.1; section 6, step 9; amendment A14)] || claimed after: [] before: ['section 7'] || no copy of them as they stood at 03:58 UTC exists,
+1067 | addendum_2[4. The reading of the scores (section 5, section 6)] || claimed after: [] before: ['section 4, point 4'] || Where section 5 is silent and the two makers read 
+1067 | addendum_2[Addendum 2 to the protocol of experiment 3D-1] || claimed after: [] before: [] || Harder means that a word the project hopes for is 
+1067 | addendum_2[Addendum 2 to the protocol of experiment 3D-1] ; SILENCES[Where the texts did not decide: the list for the report of experiment ] || claimed after: [] before: [] || Where two readings give "fail" and "not decided", 
+1069 | SILENCES[Where the texts did not decide: the list for the report of experiment ] || claimed after: ['`reading/SILENCES.md`, its head'] before: [] || Amendment A26 of the coordinator (`COORDINATOR.md`
+1073 | FORMAT[2.8 `two_readings`] || claimed after: ['place 4'] before: ['FORMAT, 2.8'] || Four places where the texts can be read two ways a
+1073 | FORMAT[2.8 `two_readings`] || claimed after: [] before: [] || It is `[]` for every other row, and for a word of 
+1158 | protocol[7.4 What would refute the owner's expectation] || claimed after: [] before: ['7.4'] || In simulation: S1 fails. If S2 fails the expectati
+1166 | protocol[5. The rule of reading] || claimed after: [] before: [] || Pass: a signal volume may be written, if S2 passes
+1166 | protocol[5. The rule of reading] || claimed after: ['protocol, section 5'] before: [] || Not decided: S1 has not failed, so by step 9 of th
+1167 | protocol[5. The rule of reading] || claimed after: ['protocol, section 5'] before: [] || Pass: a volume with random physics may be written.
+1169 | protocol[5. The rule of reading] || claimed after: ['protocol, section 5'] before: [] || The stack as built is not written in any case: the
+1170 | protocol[5. The rule of reading] || claimed after: ['protocol, section 5'] before: [] || Arm N stays in stage R either way.
+1171 | protocol[5. The rule of reading] || claimed after: ['protocol, section 5'] before: [] || Decides how R1 on arteries and veins may be read: 
+1172 | protocol[5. The rule of reading] || claimed after: ['protocol, section 5'] before: [] || Not decided: stage S did not show whether a projec
+1176 | protocol[5. The rule of reading] || claimed after: [] before: ['section 5, its last paragraph'] || The owner has answered none of the plan's ten ques
+1186 | protocol[6. Freezing, double computation, queue, cuts] || claimed after: ['quoted in the section on the guard'] before: ['protocol, section 6'] || (7b) Where an arm is not trained out: three seeds 
+1186 | protocol[6. Freezing, double computation, queue, cuts] || claimed after: [] before: [] || Never done: fewer steps or a smaller window for so
+1186 | protocol[5. The rule of reading] || claimed after: [] before: [] || No margin is moved after a score is seen. No third
+1188 | COORDINATOR[Added 03:38 UTC, 6 December 2026: the hold of the frozen files after t] || claimed after: [] before: ['A28, point 4, written at 03:38 UTC on 6 December 2026'] || Nobody trains an arm of this experiment further, n
+1196 | protocol[7. Stage R: real volumes, as far as it can be fixed now] || claimed after: ['protocol, section 7'] before: [] || Nobody here has seen a file of OCTA-500.
+1198 | protocol[7. Stage R: real volumes, as far as it can be fixed now] || claimed after: ['6 December 2026, 02:41:14 UTC'] before: [] || Stage R starts only after the freeze of section 6.
+1198 | protocol[6. Freezing, double computation, queue, cuts] || claimed after: ['protocol, section 6'] before: [] || Frozen before any real volume is read: the weights
+1198 | protocol[7.2 Eyes] || claimed after: [] before: ['7.2'] || Thresholds are those frozen in stage S; no real la
+1200 | addendum_1[A.12 Refutation (a), the grey scale, entry 6 and the labels of ten eye] || claimed after: [] before: ['addendum 1, A.12'] || If it is not trained out, its three seeds are trai
+1200 | addendum_1[A.12 Refutation (a), the grey scale, entry 6 and the labels of ten eye] || claimed after: ['ratio 0.956400'] before: [] || If 4,000 steps were not enough either, nothing is 
+1200 | protocol[5. The rule of reading] || claimed after: [] before: [] || Three guards hold for every reading. (1) Trained o

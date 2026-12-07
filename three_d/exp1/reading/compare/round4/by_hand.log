@@ -1,0 +1,20 @@
+the same | the best rule of L.all is written 'prior'
+the same | the best rule of U.all is written 'prior'
+the same | the best rules of L.all and U.all are written 'prior'
+the same | the best rule of L.capillary is written 'prior' (no entry prior_L.capillary)
+the same | the best rule of L.all is a word that is no rule's, with an entry of its own
+the same | the best rule of L.all is written 'rule7 ' (a space after it)
+the same | the best rule of L.all is written 'Rule7'
+the same | the best rule of L.all is the number 7
+the same | the best rule of L.all is null
+the same | the best rule of L.all is a list
+the same | the score of the best rule of L.all is Infinity
+the same | the score of the best rule of L.all is true
+the same | the score of the best rule of L.all is the text '0.5'
+the same | the score of the best rule of L.all is a list
+the same | the score of the best rule of L.all is null
+the same | the score of the best rule of U.all is the whole number 0
+the same | the entry of the best rule of L.all is a list
+the same | the entry of the best rule of L.all is a number
+the same | scores.json has no main under rules
+the same | the recall of the best rule of L.all is a text

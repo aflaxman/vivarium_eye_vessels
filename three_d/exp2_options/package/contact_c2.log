@@ -1,0 +1,90 @@
+{
+ "package_file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/wt/truth_volume/src/vivarium_eye_vessels/__init__.py",
+ "started_utc": "2026-12-06T03:54:40Z",
+ "this_trees_format_takes_the_ports_network": "refused: ValueError: The roles of the description are ['kept segment of the node table', 'stem', 'arteriole of a bed', 'venule of a bed', 'arteriole between beds', 'venule between beds', 'collecting venule of the deep bed', 'capillary of a bed', 'terminal ring', 'innermost capillary of a deeper bed', 'radial capillary of the nerve fibre layer', 'capillary between beds']; format version 1 has ['kept vessel of the node table', 'pathway vessel of the node table', 'feeding arteriole', 'postcapillary venule', 'diving arteriole', 'terminal arteriole of the deep bed', 'venule of the intermediate bed', 'collecting venule of the deep bed', 'converging venule of the deep bed', 'capillary of a bed', 't",
+ "truth_volume_300": {
+  "seconds_by_the_clock": 1.82,
+  "seconds_of_work": 1.74,
+  "peak_mb_after": 377.5,
+  "shape": [
+   64,
+   300,
+   300
+  ],
+  "first_cell": -4,
+  "lines": 4,
+  "megabytes_of_the_arrays": 115.2,
+  "voxels_lumen": 333970,
+  "voxels_vessel": 154331,
+  "voxels_centreline": 114821,
+  "first_and_last_plane_with_lumen": [
+   4,
+   39
+  ],
+  "depth_um_of_those_planes": [
+   0.0,
+   180.0
+  ],
+  "voxels_by_kind_of_the_holder": {
+   "1": 56590,
+   "2": 47459,
+   "3": 229921
+  },
+  "voxels_two_kinds": 7847
+ },
+ "truth_check_300": "passes in 0.24 s",
+ "truth_volume_304": {
+  "seconds_by_the_clock": 1.6,
+  "seconds_of_work": 1.55,
+  "peak_mb_after": 382.1,
+  "shape": [
+   64,
+   304,
+   304
+  ],
+  "first_cell": -4,
+  "lines": 4,
+  "megabytes_of_the_arrays": 118.3,
+  "voxels_lumen": 340761,
+  "voxels_vessel": 156763,
+  "voxels_centreline": 116040,
+  "first_and_last_plane_with_lumen": [
+   4,
+   39
+  ],
+  "depth_um_of_those_planes": [
+   0.0,
+   180.0
+  ],
+  "voxels_by_kind_of_the_holder": {
+   "1": 57952,
+   "2": 48481,
+   "3": 234328
+  },
+  "voxels_two_kinds": 7836
+ },
+ "seconds_shares_on_16_samples_of_12p5um": 1.15,
+ "against_the_scratch_raster_of_3D_1": {
+  "grid": [
+   16,
+   304,
+   304
+  ],
+  "units_of_a_voxel": 51200,
+  "class_voxels_package_rule": 108359,
+  "class_voxels_scratch_raster": 108358,
+  "in_both": 108358,
+  "only_package_rule": 1,
+  "only_scratch_raster": 0,
+  "dice": 0.9999953856873249,
+  "largest_difference_of_the_lumen_share": 0.0001043188571929754,
+  "root_mean_square_difference_of_the_share_where_either_has_lumen": 1.632518717316264e-05,
+  "voxels_where_the_share_differs_by_more_than_0p001": 0,
+  "sum_of_shares_package_over_scratch": 1.0000002388230058,
+  "half_lumen_voxels_package": 18962,
+  "half_lumen_voxels_scratch": 18961,
+  "centre_line_voxels_package": 96320
+ },
+ "peak_mb_of_the_process": 382.1,
+ "ended_utc": "2026-12-06T03:54:45Z"
+}

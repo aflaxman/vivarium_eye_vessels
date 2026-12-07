@@ -1,0 +1,19 @@
+Sat Dec  5 09:25:43 UTC 2026
+passed  test_a_2d_reference_trained_twice_has_the_same_weights (8.4 s)
+passed  test_a_training_does_not_get_a_test_eye (0.0 s)
+passed  test_a_whole_volume_goes_through_the_3d_network (1.7 s)
+passed  test_a_window_and_its_targets (0.0 s)
+passed  test_a_window_of_a_2d_reference_holds_its_two_labels_at_every_pixel (0.0 s)
+passed  test_arm_r0_on_made_volumes_without_tails (16.6 s)
+passed  test_the_2d_targets (0.1 s)
+passed  test_the_kind_is_taught_at_the_class_voxels_that_the_scan_could_show (0.0 s)
+passed  test_the_loss_and_its_weights (0.0 s)
+passed  test_the_networks_have_the_parameters_of_the_protocol (0.2 s)
+passed  test_the_projected_answers_of_a_2d_reference_are_taught_at_every_pixel (0.0 s)
+passed  test_the_rate_and_the_seeds_of_the_protocol (0.0 s)
+passed  test_the_threshold_nearest_a_half_among_the_best (0.0 s)
+passed  test_the_thresholds_of_the_2d_references_are_set_as_a_3d_arms_on_eye_6006 (2.3 s)
+passed  test_three_steps_thresholds_and_two_scorers_on_a_real_field (11.9 s)
+15 passed, 0 failed, 0 skipped
+exit 0
+Sat Dec  5 09:26:27 UTC 2026

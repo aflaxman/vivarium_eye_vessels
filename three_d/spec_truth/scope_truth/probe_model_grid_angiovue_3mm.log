@@ -1,0 +1,63 @@
+6001 {"a_scans": 304, "pitch_um": 9.868421052631579, "k_top": -2, "cells": 45, "cells_with_lumen_by_the_instrument": 35, "pieces_of_the_scene": 108109, "inner_surface_um_least_and_greatest": [0.0, 0.0], "pieces_whose_drawn_radius_is_not_the_lumen_radius": 0, "pieces_too_thin_for_the_instrument": 0, "scene_notes": 1, "scene_is_legacy": true} {"all": 4158720, "with_lumen": 405336, "at_least_half": 71634, "at_least_a_quarter": 162154, "at_least_a_tenth": 257359, "on_a_centre_line": 149845, "half_or_centre_line": 180928, "half_and_not_on_a_centre_line": 31083, "claimed_by_several_pieces": 339190, "in_layer_0_above_the_inner_surface_with_lumen": 0, "first_and_last_cell_with_lumen": [0, 34], "outside_um3": 0.0, "lumen_volume_share_in_half_or_line": 0.7822594283186224, "lumen_volume_share_in_half": 0.49863834246490424}
+6002 {"a_scans": 304, "pitch_um": 9.868421052631579, "k_top": -2, "cells": 47, "cells_with_lumen_by_the_instrument": 36, "pieces_of_the_scene": 98173, "inner_surface_um_least_and_greatest": [0.0, 0.0], "pieces_whose_drawn_radius_is_not_the_lumen_radius": 0, "pieces_too_thin_for_the_instrument": 0, "scene_notes": 1, "scene_is_legacy": true} {"all": 4343552, "with_lumen": 358911, "at_least_half": 57608, "at_least_a_quarter": 137712, "at_least_a_tenth": 224356, "on_a_centre_line": 136266, "half_or_centre_line": 159722, "half_and_not_on_a_centre_line": 23456, "claimed_by_several_pieces": 297426, "in_layer_0_above_the_inner_surface_with_lumen": 0, "first_and_last_cell_with_lumen": [0, 35], "outside_um3": 0.0, "lumen_volume_share_in_half_or_line": 0.7784947697029395, "lumen_volume_share_in_half": 0.4687159788447187}
+6003 {"a_scans": 304, "pitch_um": 9.868421052631579, "k_top": -2, "cells": 44, "cells_with_lumen_by_the_instrument": 35, "pieces_of_the_scene": 94189, "inner_surface_um_least_and_greatest": [0.0, 0.0], "pieces_whose_drawn_radius_is_not_the_lumen_radius": 0, "pieces_too_thin_for_the_instrument": 0, "scene_notes": 1, "scene_is_legacy": true} {"all": 4066304, "with_lumen": 343788, "at_least_half": 56420, "at_least_a_quarter": 133124, "at_least_a_tenth": 215845, "on_a_centre_line": 129219, "half_or_centre_line": 153128, "half_and_not_on_a_centre_line": 23909, "claimed_by_several_pieces": 286214, "in_layer_0_above_the_inner_surface_with_lumen": 0, "first_and_last_cell_with_lumen": [0, 34], "outside_um3": 0.0, "lumen_volume_share_in_half_or_line": 0.7771560924371107, "lumen_volume_share_in_half": 0.4764298952359918}
+6004 {"a_scans": 304, "pitch_um": 9.868421052631579, "k_top": -2, "cells": 46, "cells_with_lumen_by_the_instrument": 36, "pieces_of_the_scene": 91430, "inner_surface_um_least_and_greatest": [0.0, 0.0], "pieces_whose_drawn_radius_is_not_the_lumen_radius": 0, "pieces_too_thin_for_the_instrument": 0, "scene_notes": 1, "scene_is_legacy": true} {"all": 4251136, "with_lumen": 344959, "at_least_half": 59688, "at_least_a_quarter": 136658, "at_least_a_tenth": 218253, "on_a_centre_line": 126311, "half_or_centre_line": 151563, "half_and_not_on_a_centre_line": 25252, "claimed_by_several_pieces": 287883, "in_layer_0_above_the_inner_surface_with_lumen": 0, "first_and_last_cell_with_lumen": [0, 35], "outside_um3": 0.0, "lumen_volume_share_in_half_or_line": 0.7743021377324132, "lumen_volume_share_in_half": 0.49049083587553316}
+6005 {"a_scans": 304, "pitch_um": 9.868421052631579, "k_top": -2, "cells": 47, "cells_with_lumen_by_the_instrument": 37, "pieces_of_the_scene": 94198, "inner_surface_um_least_and_greatest": [0.0, 0.0], "pieces_whose_drawn_radius_is_not_the_lumen_radius": 0, "pieces_too_thin_for_the_instrument": 0, "scene_notes": 1, "scene_is_legacy": true} {"all": 4343552, "with_lumen": 415067, "at_least_half": 96678, "at_least_a_quarter": 185649, "at_least_a_tenth": 276933, "on_a_centre_line": 131814, "half_or_centre_line": 175142, "half_and_not_on_a_centre_line": 43328, "claimed_by_several_pieces": 355906, "in_layer_0_above_the_inner_surface_with_lumen": 0, "first_and_last_cell_with_lumen": [0, 36], "outside_um3": 0.0, "lumen_volume_share_in_half_or_line": 0.7711491769123653, "lumen_volume_share_in_half": 0.582134437749858}
+6006 {"a_scans": 304, "pitch_um": 9.868421052631579, "k_top": -2, "cells": 47, "cells_with_lumen_by_the_instrument": 36, "pieces_of_the_scene": 90982, "inner_surface_um_least_and_greatest": [0.0, 0.0], "pieces_whose_drawn_radius_is_not_the_lumen_radius": 0, "pieces_too_thin_for_the_instrument": 0, "scene_notes": 1, "scene_is_legacy": true} {"all": 4343552, "with_lumen": 365021, "at_least_half": 70056, "at_least_a_quarter": 151252, "at_least_a_tenth": 236031, "on_a_centre_line": 127337, "half_or_centre_line": 157008, "half_and_not_on_a_centre_line": 29671, "claimed_by_several_pieces": 307391, "in_layer_0_above_the_inner_surface_with_lumen": 0, "first_and_last_cell_with_lumen": [0, 35], "outside_um3": 0.0, "lumen_volume_share_in_half_or_line": 0.7699822292314397, "lumen_volume_share_in_half": 0.5203806068618538}
+{
+ "capillaries": [
+  0.1944,
+  0.6629,
+  0.9462
+ ],
+ "capillaries of bed 0": [
+  0.2239,
+  0.7166,
+  0.9677
+ ],
+ "capillaries of bed 1": [
+  0.1895,
+  0.6425,
+  0.9401
+ ],
+ "capillaries of bed 2": [
+  0.1751,
+  0.637,
+  0.9394
+ ],
+ "capillaries of bed 3": [
+  0.2317,
+  0.7142,
+  0.9539
+ ],
+ "capillaries of bed 4": [
+  0.1191,
+  0.6507,
+  0.9651
+ ],
+ "arteries and veins": [
+  0.7795,
+  0.9678,
+  0.9998
+ ],
+ "lumen 0 to 8 um": [
+  0.163,
+  0.6387,
+  0.9415
+ ],
+ "lumen 8 to 15 um": [
+  0.6451,
+  0.9491,
+  1.0
+ ],
+ "lumen 15 to 25 um": [
+  0.9996,
+  1.0,
+  1.0
+ ],
+ "lumen 25 to inf um": [
+  1.0,
+  1.0,
+  1.0
+ ]
+}

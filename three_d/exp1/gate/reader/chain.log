@@ -1,0 +1,7 @@
+== selftest start 2026-12-05T04:45:36Z load 3.19 4.29 4.97
+== twice a start 2026-12-05T04:45:37Z load 3.19 4.29 4.97
+== twice b start 2026-12-05T04:46:20Z load 4.17 4.39 4.97
+== pytest start 2026-12-05T04:47:13Z load 5.03 4.58 5.01
+== torch tests start 2026-12-05T04:47:27Z load 4.94 4.58 5.00
+== gate few under strace start 2026-12-05T04:48:37Z load 5.50 4.81 5.05
+== chain end 2026-12-05T04:52:28Z load 5.07 5.04 5.10

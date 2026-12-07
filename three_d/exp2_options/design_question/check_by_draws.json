@@ -1,0 +1,183 @@
+{
+ "what": "a check by draws of the proposed test; planning numbers, no findings",
+ "sets": 20000,
+ "seeds_eyes_scans": [
+  8,
+  24,
+  3
+ ],
+ "R-rule.U.all": {
+  "at_4000": {
+   "parts": {
+    "seed_same_on_every_volume": 0.0013,
+    "seed_by_volume": 0.0172,
+    "eye": 0.0,
+    "scan": 0.0441
+   },
+   "as_the_pilot": {
+    "share_of_sets_whose_range_holds_the_truth": 0.909,
+    "half_width_median": 0.009,
+    "half_width_5_to_95_percent": [
+     0.007,
+     0.0113
+    ],
+    "sd_of_the_mean_over_sets": 0.0052,
+    "a_true_difference_this_far_from_the_margin_gets_a_word_nine_times_in_ten": 0.0179
+   },
+   "eyes_differ_twice_as_much": {
+    "share_of_sets_whose_range_holds_the_truth": 0.906,
+    "half_width_median": 0.009,
+    "half_width_5_to_95_percent": [
+     0.007,
+     0.0113
+    ],
+    "sd_of_the_mean_over_sets": 0.0053,
+    "a_true_difference_this_far_from_the_margin_gets_a_word_nine_times_in_ten": 0.0179
+   }
+  },
+  "at_2000": {
+   "parts": {
+    "seed_same_on_every_volume": 0.0182,
+    "seed_by_volume": 0.0141,
+    "eye": 0.0,
+    "scan": 0.0406
+   },
+   "as_the_pilot": {
+    "share_of_sets_whose_range_holds_the_truth": 0.918,
+    "half_width_median": 0.0144,
+    "half_width_5_to_95_percent": [
+     0.0104,
+     0.0193
+    ],
+    "sd_of_the_mean_over_sets": 0.008,
+    "a_true_difference_this_far_from_the_margin_gets_a_word_nine_times_in_ten": 0.0284
+   },
+   "eyes_differ_twice_as_much": {
+    "share_of_sets_whose_range_holds_the_truth": 0.915,
+    "half_width_median": 0.0143,
+    "half_width_5_to_95_percent": [
+     0.0104,
+     0.0192
+    ],
+    "sd_of_the_mean_over_sets": 0.008,
+    "a_true_difference_this_far_from_the_margin_gets_a_word_nine_times_in_ten": 0.0285
+   }
+  }
+ },
+ "H-R.U.all": {
+  "at_4000": {
+   "parts": {
+    "seed_same_on_every_volume": 0.0034,
+    "seed_by_volume": 0.0251,
+    "eye": 0.0401,
+    "scan": 0.0484
+   },
+   "as_the_pilot": {
+    "share_of_sets_whose_range_holds_the_truth": 0.906,
+    "half_width_median": 0.0172,
+    "half_width_5_to_95_percent": [
+     0.0133,
+     0.0214
+    ],
+    "sd_of_the_mean_over_sets": 0.01,
+    "a_true_difference_this_far_from_the_margin_gets_a_word_nine_times_in_ten": 0.0342
+   },
+   "eyes_differ_twice_as_much": {
+    "share_of_sets_whose_range_holds_the_truth": 0.901,
+    "half_width_median": 0.0295,
+    "half_width_5_to_95_percent": [
+     0.0227,
+     0.0369
+    ],
+    "sd_of_the_mean_over_sets": 0.0175,
+    "a_true_difference_this_far_from_the_margin_gets_a_word_nine_times_in_ten": 0.0594
+   }
+  },
+  "at_2000": {
+   "parts": {
+    "seed_same_on_every_volume": 0.0222,
+    "seed_by_volume": 0.0066,
+    "eye": 0.0361,
+    "scan": 0.0452
+   },
+   "as_the_pilot": {
+    "share_of_sets_whose_range_holds_the_truth": 0.915,
+    "half_width_median": 0.0211,
+    "half_width_5_to_95_percent": [
+     0.0164,
+     0.0267
+    ],
+    "sd_of_the_mean_over_sets": 0.012,
+    "a_true_difference_this_far_from_the_margin_gets_a_word_nine_times_in_ten": 0.0416
+   },
+   "eyes_differ_twice_as_much": {
+    "share_of_sets_whose_range_holds_the_truth": 0.91,
+    "half_width_median": 0.0304,
+    "half_width_5_to_95_percent": [
+     0.0241,
+     0.0371
+    ],
+    "sd_of_the_mean_over_sets": 0.0175,
+    "a_true_difference_this_far_from_the_margin_gets_a_word_nine_times_in_ten": 0.0599
+   }
+  }
+ },
+ "H-rule.U.all": {
+  "at_4000": {
+   "parts": {
+    "seed_same_on_every_volume": 0.0045,
+    "seed_by_volume": 0.0103,
+    "eye": 0.0359,
+    "scan": 0.0295
+   },
+   "as_the_pilot": {
+    "share_of_sets_whose_range_holds_the_truth": 0.905,
+    "half_width_median": 0.0141,
+    "half_width_5_to_95_percent": [
+     0.011,
+     0.0175
+    ],
+    "sd_of_the_mean_over_sets": 0.0083,
+    "a_true_difference_this_far_from_the_margin_gets_a_word_nine_times_in_ten": 0.0282
+   },
+   "eyes_differ_twice_as_much": {
+    "share_of_sets_whose_range_holds_the_truth": 0.898,
+    "half_width_median": 0.0256,
+    "half_width_5_to_95_percent": [
+     0.0197,
+     0.0322
+    ],
+    "sd_of_the_mean_over_sets": 0.0153,
+    "a_true_difference_this_far_from_the_margin_gets_a_word_nine_times_in_ten": 0.0517
+   }
+  },
+  "at_2000": {
+   "parts": {
+    "seed_same_on_every_volume": 0.0024,
+    "seed_by_volume": 0.0113,
+    "eye": 0.0338,
+    "scan": 0.0289
+   },
+   "as_the_pilot": {
+    "share_of_sets_whose_range_holds_the_truth": 0.902,
+    "half_width_median": 0.0131,
+    "half_width_5_to_95_percent": [
+     0.0101,
+     0.0164
+    ],
+    "sd_of_the_mean_over_sets": 0.0078,
+    "a_true_difference_this_far_from_the_margin_gets_a_word_nine_times_in_ten": 0.0263
+   },
+   "eyes_differ_twice_as_much": {
+    "share_of_sets_whose_range_holds_the_truth": 0.903,
+    "half_width_median": 0.0241,
+    "half_width_5_to_95_percent": [
+     0.0184,
+     0.0302
+    ],
+    "sd_of_the_mean_over_sets": 0.0142,
+    "a_true_difference_this_far_from_the_margin_gets_a_word_nine_times_in_ten": 0.0483
+   }
+  }
+ }
+}

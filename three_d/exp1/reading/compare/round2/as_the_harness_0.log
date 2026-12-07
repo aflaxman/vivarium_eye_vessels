@@ -1,0 +1,28 @@
+{
+ "a": {
+  "exit_code": 1,
+  "seconds": 0.1,
+  "wrote_a_reading": false,
+  "rows_it_wrote": null,
+  "last_of_what_it_printed": [
+   "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/compare/round2/work/protocol/power_of_the_rule.py'"
+  ]
+ },
+ "b": {
+  "exit_code": 0,
+  "seconds": 0.1,
+  "wrote_a_reading": true,
+  "rows_it_wrote": {
+   "S1": "pass",
+   "S2": "a record has a form that the harness does not write",
+   "S2x": "a record has a form that the harness does not write",
+   "S3": "a record has a form that the harness does not write",
+   "S4": "a record has a form that the harness does not write",
+   "S4-K": "a record has a form that the harness does not write",
+   "S5": "a record has a form that the harness does not write"
+  },
+  "last_of_what_it_printed": [
+   "AttributeError: module 'power_of_the_rule' has no attribute 'caught_nine_in_ten'"
+  ]
+ }
+}

@@ -1,0 +1,40 @@
+--- /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/build/code/lg_tests.py	2026-12-04 18:22:56.869553992 +0000
++++ /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/preflight/code/lg_tests.py	2026-12-04 18:59:05.618586429 +0000
+@@ -20,6 +20,7 @@
+ import tempfile
+ import time
+ import types
++import zipfile
+ from pathlib import Path
+ 
+ sys.dont_write_bytecode = True
+@@ -456,6 +457,13 @@
+     return json.loads(path.read_text()) if path.exists() else None
+ 
+ 
++def archive_entries(path: Path) -> dict[str, str]:
++    """The SHA-256 of every entry of a file that torch.save wrote, under the entry's path WITHOUT its first folder. torch.save names
++    that folder after the file, so one network saved under two file names gives two files of different bytes with the same entries."""
++    with zipfile.ZipFile(path) as z:
++        return {name.split("/", 1)[1]: hashlib.sha256(z.read(name)).hexdigest() for name in z.namelist()}
++
++
+ def gate_section() -> bool:
+     """THE GATE (design, section 4.8): all on training-side numbers and on records made again; none on a validation score of the wider network."""
+     s = Section("gate")
+@@ -488,7 +496,14 @@
+     s.check("the small network pre-trained on U with seed 0 by this experiment's route has its record and its file", pre is not None and file.exists() and pre.get("addendum_sha256") == sha)
+     if pre is not None and file.exists():
+         got = hashlib.sha256(file.read_bytes()).hexdigest()
+-        s.check(f"the file is the saved network bit for bit (SHA-256 {gt['pretraining_check']['sha256'][:8]}...)", got == gt["pretraining_check"]["sha256"] == pre["weights"]["sha256"], got)
++        saved = Path(plan["starts"][TEST]["unet"]["U_s0"]["file"])
++        s.check(f"the file is the one its record names, and the saved file it is held against has the plan's SHA-256 ({gt['pretraining_check']['sha256'][:8]}...)",
++                got == pre["weights"]["sha256"] and hashlib.sha256(saved.read_bytes()).hexdigest() == gt["pretraining_check"]["sha256"] == plan["starts"][TEST]["unet"]["U_s0"]["sha256"], got)
++        mine, saved_entries = archive_entries(file), archive_entries(saved)
++        other = sorted(k for k in set(mine) | set(saved_entries) if mine.get(k) != saved_entries.get(k))
++        s.check(f"the network is the saved network bit for bit: each of the {len(saved_entries)} entries of the saved file's archive (the pickled structure, every tensor, the version and "
++                "byte-order entries) has the same bytes in this file; the two files cannot have one SHA-256, because torch.save writes the name of the file into the path of every entry",
++                not other and len(mine) == len(saved_entries) > 0, f"entries that differ: {other[:6]}")
+         old = json.loads(Path(plan["starts"][TEST]["unet"]["U_s0"]["record"]).read_text())
+         rows = {r["sid"]: r for r in old["per_image"]}
+         worst = max(abs(v - rows[r["sid"]][k]) for r in pre["per_image"] for k, v in r.items() if k != "sid")

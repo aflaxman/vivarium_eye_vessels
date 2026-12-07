@@ -1,0 +1,108 @@
+all_pass: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+S1_fail: S1 fail | S2 fail | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+S1_not_decided: S1 not decided | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+S1_nothing_to_learn: S1 not decided | S2 not decided | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+S1_capillary_row_decides: S1 not decided | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+S2_fail: S1 pass | S2 fail | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+S2_not_decided: S1 pass | S2 not decided | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+S2_H_no_ceiling: S1 pass | S2 not decided | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+S2_fail_without_ceiling: S1 not decided | S2 not decided | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+S2x_bought_nothing: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+S2x_neither: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+S3_fail: S1 pass | S2 pass | S2x no pass and no fail | S3 fail | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+S3_not_decided: S1 pass | S2 pass | S2x no pass and no fail | S3 not decided | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+S3_pass_no_shortcut: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+S3_pass_in_U_shortcut: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+S3_pass_in_U_e_U_fails: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+cut_1_own_family: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+cut_2_2D-P: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+cut_3_X: S1 pass | S2 pass | S2x no pass and no fail | S3 not decided: X was cut | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+cut_3_X_fail_stands: S1 pass | S2 pass | S2x no pass and no fail | S3 fail | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+cut_4_R0: S1 pass | S2 pass | S2x no pass and no fail | S3 not decided: X was cut | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+cut_5_Z_seeds: S1 pass | S2 pass | S2x no pass and no fail | S3 not decided | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+cut_6_N_seeds: S1 pass | S2 pass | S2x no pass and no fail | S3 not decided | S4 not decided | S4-K wiring: not decided; depth: pass | S5 pass
+S4_fail: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 fail | S4-K wiring: pass; depth: pass | S5 pass
+S4_calls_seeds: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 not decided | S4-K wiring: pass; depth: pass | S5 pass
+S4_five_seeds_pass: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+S4_five_seeds_not_decided: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 not decided | S4-K wiring: pass; depth: pass | S5 pass
+five_seeds_beside: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+S4_not_decided_no_call: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 not decided | S4-K wiring: pass; depth: pass | S5 pass
+S4_tubes_teach_more: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 not decided | S4-K wiring: pass; depth: pass | S5 pass
+S4_depends_on_threshold: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+S4_within_ends: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 not decided | S4-K wiring: pass; depth: pass | S5 pass
+S4_within_size: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 not decided | S4-K wiring: pass; depth: pass | S5 pass
+S4K_wiring_fail: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: fail; depth: pass | S5 pass
+S4K_largest_vessel_decides: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: not decided; depth: pass | S5 pass
+S4K_depth_fail: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: fail | S5 pass
+S4K_depth_forms_disagree: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: not decided | S5 pass
+S5_fail: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: not decided | S5 fail
+S5_not_decided: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: not decided | S5 not decided
+S5_passes_against_2D-V_only: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+S5_counts_against_2D-P_only: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: not decided | S5 fail
+S5_fail_K2_first_form: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: not decided | S5 not decided
+not_trained_out_then_out: S1 pass | S2 pass | S2x no pass and no fail | S3 fail | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+not_trained_out_at_4000: S1 pass | S2 pass | S2x no pass and no fail | S3 not decided: not trained out | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+trained_out_not_checked: S1 pass | S2 pass | S2x no pass and no fail | S3 trained out: not checked | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+edge_d_exactly_0: S1 not decided | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+edge_mean_at_margin: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 not decided | S4-K wiring: pass; depth: pass | S5 pass
+edge_mean_twice_sd: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 not decided | S4-K wiring: pass; depth: pass | S5 pass
+edge_d_at_b: S1 pass | S2 pass | S2x no pass and no fail | S3 fail | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+edge_three_equal_d: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+edge_no_number_one_seed: S1 pass | S2 pass | S2x no pass and no fail | S3 not decided | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+edge_rows_disagree_in_sign: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+guard_not_checked_N: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 trained out: not checked | S4-K trained out: not checked | S5 pass
+S3_e_not_decided_no_seeds: S1 pass | S2 pass | S2x no pass and no fail | S3 not decided | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+S3_counts_in_different_scores: S1 pass | S2 pass | S2x no pass and no fail | S3 not decided | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+S3_stays_in_one_score: S1 pass | S2 pass | S2x no pass and no fail | S3 not decided | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+S4K_depth_hurts_in_one_form: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: not decided | S5 pass
+S5_K2_first_form_counts_alone: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: not decided | S5 not decided
+S4K_depth_calls_seeds: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: not decided | S5 pass
+S3_five_seeds_e_on_five: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+S1_calls_seeds: S1 not decided | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+S2_calls_seeds: S1 pass | S2 not decided | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+S5_calls_seeds: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: not decided | S5 not decided
+guard_not_checked_Z_sentences: S1 pass | S2 pass | S2x no pass and no fail | S3 trained out: not checked | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+cut_6_N_trained_again_no_seeds: S1 pass | S2 pass | S2x no pass and no fail | S3 not decided | S4 not decided | S4-K wiring: not decided; depth: pass | S5 pass
+S4_within_size_does_not_call: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 not decided | S4-K wiring: pass; depth: pass | S5 pass
+S5_fail_K2_first_form_does_not_call: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: not decided | S5 not decided
+S4_within_both_places: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 not decided | S4-K wiring: pass; depth: pass | S5 pass
+S4_within_both_places_five_seeds: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 not decided | S4-K wiring: pass; depth: pass | S5 pass
+S4K_wiring_did_not_call: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: not decided; depth: not decided | S5 pass
+S2_not_read_does_not_call_five_seeds: S1 not decided | S2 not decided | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+cut_5_Z_trained_again_would_count: S1 pass | S2 pass | S2x no pass and no fail | S3 not decided | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+guard_not_checked_N_five_seeds: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 trained out: not checked | S4-K trained out: not checked | S5 pass
+guard_not_trained_out_N_at_4000: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 not decided: not trained out | S4-K not decided: not trained out | S5 pass
+step_11_two_rows_at_different_steps: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+best_rule_without_an_entry: S1 None | S2 None | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+best_rule_without_a_number: S1 None | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+five_seeds_asked_three_d_i: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 not decided | S4-K wiring: not decided; depth: pass | S5 pass
+cut_written_as_3.0: S1 None | S2 None | S2x None | S3 None | S4 None | S4-K None | S5 None
+cut_written_as_true: S1 None | S2 None | S2x None | S3 None | S4 None | S4-K None | S5 None
+2D-P_not_trained_out_without_runs_of_4000: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+no_rules_json_and_H_without_twin: S1 None | S2 None | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+best_rule_is_an_empty_text: S1 None | S2 None | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+S4K_wiring_stays_in_one_form: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: not decided; depth: pass | S5 pass
+S2x_within_in_one_score: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+S1_fail_in_U: S1 fail | S2 fail | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+S1_nothing_to_learn_in_U: S1 not decided | S2 not decided | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+best_rule_is_the_prior: S1 None | S2 None | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+best_rule_is_an_empty_text_with_an_entry: S1 None | S2 None | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+S4K_depth_did_not_call: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: not decided | S5 pass
+S2_not_read_does_not_call: S1 not decided | S2 not decided | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+edge_run_missing_two_seeds: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 not decided | S4-K wiring: not decided; depth: pass | S5 pass
+S4_calls_and_R_was_trained_again: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 not decided | S4-K wiring: pass; depth: pass | S5 pass
+S4_calls_and_R_was_trained_again_step_11_at_4000: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 not decided | S4-K wiring: pass; depth: pass | S5 pass
+S4_calls_and_R_was_trained_again_step_11_at_2000: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+S4_pass_and_tubes_teach_more: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+R_late_2D-P_is_held_against_R_at_4000: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+2D-P_trained_again: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+2D-P_not_trained_out_at_4000: S1 pass | S2 pass | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+no_scores_json: S1 None | S2 None | S2x None | S3 None | S4 None | S4-K None | S5 None
+scores_json_holds_no_runs: S1 None | S2 None | S2x None | S3 None | S4 None | S4-K None | S5 None
+scores_json_is_no_json: S1 None | S2 None | S2x None | S3 None | S4 None | S4-K None | S5 None
+no_test_eyes_begun_json: S1 None | S2 None | S2x None | S3 None | S4 None | S4-K None | S5 None
+cut_7: S1 None | S2 None | S2x None | S3 None | S4 None | S4-K None | S5 None
+no_trained_out_json: S1 trained out: not checked | S2 trained out: not checked | S2x trained out: not checked | S3 trained out: not checked | S4 trained out: not checked | S4-K trained out: not checked | S5 trained out: not checked
+no_rules_json: S1 None | S2 None | S2x no pass and no fail | S3 pass | S4 pass | S4-K wiring: pass; depth: pass | S5 pass
+cut_6_N_trained_again_would_pass: S1 pass | S2 pass | S2x no pass and no fail | S3 not decided | S4 not decided | S4-K wiring: not decided; depth: pass | S5 pass
+cut_5_Z_trained_again_would_fail: S1 pass | S2 pass | S2x no pass and no fail | S3 not decided | S4 pass | S4-K wiring: pass; depth: pass | S5 pass

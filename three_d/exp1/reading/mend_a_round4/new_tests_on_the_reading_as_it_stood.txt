@@ -1,0 +1,33 @@
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+__________ test_a_zero_before_the_number_of_a_rule_names_no_best_rule __________
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/a/scratch_of_the_tests/test_a_zero_before_the_number_0')
+
+    def test_a_zero_before_the_number_of_a_rule_names_no_best_rule(tmp_path: Path) -> None:
+        # A26 (22 (a)) ("the word 'rule' and digits, as the harness names its rules"); FORMAT
+        # 1.3 ("without a zero before it"). The harness writes a rule as "rule" and its number
+        # (rules.py: f"rule{rule}"), never a zero before it: such a word names no best rule,
+        # though the scores hold an entry and a number under the key that it makes
+        base = given(tmp_path / "base")
+        assert words(base) == ALL_PASS
+        for number, word in enumerate(("rule07", "rule00", "rule007")):
+            other = plant(tmp_path / f"zero_{number}", best=dict(BEST, **{"L.all": word}))
+            held = json.loads((other / "scores.json").read_text())
+            assert held["rules"]["main"][f"{word}_L.all"]["L.all"] == 0.5
+            found = read.reading(other, read.Power(quick))
+>           assert found["S1"] == found["S2"] == not_read(NO_SUCH_FORM), word
+E           AssertionError: rule07
+E           assert {'word': 'pas...ngs': [], ...} == {'word': 'pas...ngs': [], ...}
+E             
+E             Omitting 10 identical items, use -vv to show
+E             Differing items:
+E             {'sentences': ['S1.rules_were_set_in_the_held_family', 'S1.pass.a_signal_volume_may_be_written_if_S2_passes_and_the_checks_hold', 'U.what_it_is_made_of_and_the_share_of_each_band']} != {'sentences': ['S2.easier_to_pass_than_in_version_2', 'S2.rules_were_set_in_the_held_family', 'S2.pass.a_volume_with_random_physics_may_be_written', 'U.what_it_is_made_of_and_the_share_of_each_band']}
+E             {'comparisons': {'R-rule.L.all': {'first': 'R', 'second': 'rule07_L.all', 'score': 'L.all', 'margin': 0.05, ...}, 'R-r...'R-rule.U....
+E             
+E             ...Full output truncated, use '-vv' to show
+
+test_read.py:2192: AssertionError
+=========================== short test summary info ============================
+FAILED test_read.py::test_a_zero_before_the_number_of_a_rule_names_no_best_rule
+1 failed, 1 passed, 89 deselected in 1.55s

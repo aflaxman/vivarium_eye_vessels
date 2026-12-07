@@ -1,0 +1,80 @@
+{
+ "made_up": true,
+ "case": "no_rules_json",
+ "for": "A26 (12): rules/rules.json does not stand: S1 and S2, which read the best rules, cannot be read; the other rows are given",
+ "word": {
+  "S1": null,
+  "S2": null,
+  "S2x": "no pass and no fail",
+  "S3": "pass",
+  "S4": "pass",
+  "S4-K": "wiring: pass; depth: pass",
+  "S5": "pass"
+ },
+ "word_on_three_seeds": {
+  "S1": null,
+  "S2": null,
+  "S2x": "no pass and no fail",
+  "S3": "pass",
+  "S4": "pass",
+  "S4-K": "wiring: pass; depth: pass",
+  "S5": "pass"
+ },
+ "word_on_five_seeds": {
+  "S1": null,
+  "S2": null,
+  "S2x": null,
+  "S3": null,
+  "S4": null,
+  "S4-K": null,
+  "S5": null
+ },
+ "two_readings": {
+  "S1": [],
+  "S2": [],
+  "S2x": [],
+  "S3": [],
+  "S4": [],
+  "S4-K": [],
+  "S5": []
+ },
+ "seeds_3_and_4_called_for": {
+  "S1": [],
+  "S2": [],
+  "S2x": [],
+  "S3": [],
+  "S4": [],
+  "S4-K": [],
+  "S5": []
+ },
+ "extra": {
+  "S2x.counts_in": [
+   "L"
+  ],
+  "S2x.within_in": [],
+  "S3.pass_earned_in": [
+   "L"
+  ],
+  "S3.shortcut": true,
+  "S4.word_with_thresholds_from_eye_6006": "pass",
+  "S4.depends_on_where_the_threshold_was_set": false,
+  "S4.tubes_teach_more": false,
+  "S5.passes_on": [
+   "P.large",
+   "K2"
+  ],
+  "S4-K.sign_against_2D-P_differs": [],
+  "S5.sign_against_2D-P_differs": []
+ },
+ "not_read_because": {
+  "S1": "a record has a form that the harness does not write",
+  "S2": "a record has a form that the harness does not write",
+  "S2x": null,
+  "S3": null,
+  "S4": null,
+  "S4-K": null,
+  "S5": null
+ },
+ "arithmetic": [],
+ "why": "rules/rules.json does not stand: the best rule of no number is known, and no rule of the format says what follows. S1 and S2 read the best rules and cannot be read: a 'not decided' of S1 would say that S1 has not failed, which no score bears out. The other rows read no rule and are given: the words of the base (A26, point 12; SILENCES 27)."
+}

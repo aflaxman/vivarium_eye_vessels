@@ -214,12 +214,12 @@
     },
     "queue": {
      "lg_queue.py": "6f63c55dc82563027d0d4ef0b4a3bee795d52769701f884e191b0c08044fc35e",
-     "lg_tests.py": "b631c01dd3a673ec641b879d9d10566ca96f0bc7909bffbe1273460eb234a201",
-     "lg_tests_torch.py": "809e59248a90a9b6b80d163452541342e8eed31c9d03046c1d77b8437946aab5"
+     "lg_tests.py": "d0a18cddc41c8cc2717d2149c5daeed6f1aceb2e9348c92fc0f91299c749aaeb",
+     "lg_tests_torch.py": "d5aad3dbcdf7069b6ad4cafb8e1c3c5ccec5640fb15cb305d61d66ecc1d336e9"
     }
    },
-   "ended_utc": "2026-12-04 18:40:32",
-   "addendum_sha256": "0c179ff333b52a3e059f7c7611a88f6d58252c3776559f4eff3515782a502a18"
+   "ended_utc": "2026-12-04 19:18:49",
+   "addendum_sha256": "57f770944a18e30c2d8f92f94cb9c12a718804e15a4ca3db566fe05d07c2c927"
   },
   "plan": {
    "checks": [
@@ -660,12 +660,12 @@
     },
     "queue": {
      "lg_queue.py": "6f63c55dc82563027d0d4ef0b4a3bee795d52769701f884e191b0c08044fc35e",
-     "lg_tests.py": "b631c01dd3a673ec641b879d9d10566ca96f0bc7909bffbe1273460eb234a201",
-     "lg_tests_torch.py": "809e59248a90a9b6b80d163452541342e8eed31c9d03046c1d77b8437946aab5"
+     "lg_tests.py": "d0a18cddc41c8cc2717d2149c5daeed6f1aceb2e9348c92fc0f91299c749aaeb",
+     "lg_tests_torch.py": "d5aad3dbcdf7069b6ad4cafb8e1c3c5ccec5640fb15cb305d61d66ecc1d336e9"
     }
    },
-   "ended_utc": "2026-12-04 18:40:35",
-   "addendum_sha256": "0c179ff333b52a3e059f7c7611a88f6d58252c3776559f4eff3515782a502a18"
+   "ended_utc": "2026-12-04 19:18:52",
+   "addendum_sha256": "57f770944a18e30c2d8f92f94cb9c12a718804e15a4ca3db566fe05d07c2c927"
   },
   "queue": {
    "checks": [
@@ -791,12 +791,12 @@
     },
     "queue": {
      "lg_queue.py": "6f63c55dc82563027d0d4ef0b4a3bee795d52769701f884e191b0c08044fc35e",
-     "lg_tests.py": "b631c01dd3a673ec641b879d9d10566ca96f0bc7909bffbe1273460eb234a201",
-     "lg_tests_torch.py": "809e59248a90a9b6b80d163452541342e8eed31c9d03046c1d77b8437946aab5"
+     "lg_tests.py": "d0a18cddc41c8cc2717d2149c5daeed6f1aceb2e9348c92fc0f91299c749aaeb",
+     "lg_tests_torch.py": "d5aad3dbcdf7069b6ad4cafb8e1c3c5ccec5640fb15cb305d61d66ecc1d336e9"
     }
    },
-   "ended_utc": "2026-12-04 18:40:35",
-   "addendum_sha256": "0c179ff333b52a3e059f7c7611a88f6d58252c3776559f4eff3515782a502a18"
+   "ended_utc": "2026-12-04 19:18:52",
+   "addendum_sha256": "57f770944a18e30c2d8f92f94cb9c12a718804e15a4ca3db566fe05d07c2c927"
   },
   "refusals": {
    "checks": [
@@ -1177,12 +1177,12 @@
     },
     "queue": {
      "lg_queue.py": "6f63c55dc82563027d0d4ef0b4a3bee795d52769701f884e191b0c08044fc35e",
-     "lg_tests.py": "b631c01dd3a673ec641b879d9d10566ca96f0bc7909bffbe1273460eb234a201",
-     "lg_tests_torch.py": "809e59248a90a9b6b80d163452541342e8eed31c9d03046c1d77b8437946aab5"
+     "lg_tests.py": "d0a18cddc41c8cc2717d2149c5daeed6f1aceb2e9348c92fc0f91299c749aaeb",
+     "lg_tests_torch.py": "d5aad3dbcdf7069b6ad4cafb8e1c3c5ccec5640fb15cb305d61d66ecc1d336e9"
     }
    },
-   "ended_utc": "2026-12-04 18:40:50",
-   "addendum_sha256": "0c179ff333b52a3e059f7c7611a88f6d58252c3776559f4eff3515782a502a18"
+   "ended_utc": "2026-12-04 19:08:35",
+   "addendum_sha256": "57f770944a18e30c2d8f92f94cb9c12a718804e15a4ca3db566fe05d07c2c927"
   },
   "weights": {
    "checks": [
@@ -1375,6 +1375,16 @@
      "test": "the harness's file models.py was not touched: `unet_w32` is known in this process only, and `unet` is the harness's own class",
      "holds": true,
      "note": ""
+    },
+    {
+     "test": "the saved network `U_s0`, saved again under the gate's file name, is another file by its SHA-256 and the same network entry for entry of its archive: the gate's check takes it",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the same network with ONE weight moved by one step of float32 is refused by the gate's check",
+     "holds": true,
+     "note": ""
     }
    ],
    "code_sha256": {
@@ -1398,12 +1408,12 @@
     },
     "queue": {
      "lg_queue.py": "6f63c55dc82563027d0d4ef0b4a3bee795d52769701f884e191b0c08044fc35e",
-     "lg_tests.py": "b631c01dd3a673ec641b879d9d10566ca96f0bc7909bffbe1273460eb234a201",
-     "lg_tests_torch.py": "809e59248a90a9b6b80d163452541342e8eed31c9d03046c1d77b8437946aab5"
+     "lg_tests.py": "d0a18cddc41c8cc2717d2149c5daeed6f1aceb2e9348c92fc0f91299c749aaeb",
+     "lg_tests_torch.py": "d5aad3dbcdf7069b6ad4cafb8e1c3c5ccec5640fb15cb305d61d66ecc1d336e9"
     }
    },
-   "ended_utc": "2026-12-04 18:40:51",
-   "addendum_sha256": "0c179ff333b52a3e059f7c7611a88f6d58252c3776559f4eff3515782a502a18"
+   "ended_utc": "2026-12-04 19:08:36",
+   "addendum_sha256": "57f770944a18e30c2d8f92f94cb9c12a718804e15a4ca3db566fe05d07c2c927"
   },
   "counts": {
    "checks": [
@@ -1559,12 +1569,12 @@
     },
     "queue": {
      "lg_queue.py": "6f63c55dc82563027d0d4ef0b4a3bee795d52769701f884e191b0c08044fc35e",
-     "lg_tests.py": "b631c01dd3a673ec641b879d9d10566ca96f0bc7909bffbe1273460eb234a201",
-     "lg_tests_torch.py": "809e59248a90a9b6b80d163452541342e8eed31c9d03046c1d77b8437946aab5"
+     "lg_tests.py": "d0a18cddc41c8cc2717d2149c5daeed6f1aceb2e9348c92fc0f91299c749aaeb",
+     "lg_tests_torch.py": "d5aad3dbcdf7069b6ad4cafb8e1c3c5ccec5640fb15cb305d61d66ecc1d336e9"
     }
    },
-   "ended_utc": "2026-12-04 18:40:52",
-   "addendum_sha256": "0c179ff333b52a3e059f7c7611a88f6d58252c3776559f4eff3515782a502a18"
+   "ended_utc": "2026-12-04 19:08:37",
+   "addendum_sha256": "57f770944a18e30c2d8f92f94cb9c12a718804e15a4ca3db566fe05d07c2c927"
   },
   "tables": {
    "checks": [
@@ -1715,12 +1725,12 @@
     },
     "queue": {
      "lg_queue.py": "6f63c55dc82563027d0d4ef0b4a3bee795d52769701f884e191b0c08044fc35e",
-     "lg_tests.py": "b631c01dd3a673ec641b879d9d10566ca96f0bc7909bffbe1273460eb234a201",
-     "lg_tests_torch.py": "809e59248a90a9b6b80d163452541342e8eed31c9d03046c1d77b8437946aab5"
+     "lg_tests.py": "d0a18cddc41c8cc2717d2149c5daeed6f1aceb2e9348c92fc0f91299c749aaeb",
+     "lg_tests_torch.py": "d5aad3dbcdf7069b6ad4cafb8e1c3c5ccec5640fb15cb305d61d66ecc1d336e9"
     }
    },
-   "ended_utc": "2026-12-04 18:40:38",
-   "addendum_sha256": "0c179ff333b52a3e059f7c7611a88f6d58252c3776559f4eff3515782a502a18"
+   "ended_utc": "2026-12-04 19:08:20",
+   "addendum_sha256": "57f770944a18e30c2d8f92f94cb9c12a718804e15a4ca3db566fe05d07c2c927"
   },
   "strict": {
    "checks": [
@@ -1786,12 +1796,12 @@
     },
     "queue": {
      "lg_queue.py": "6f63c55dc82563027d0d4ef0b4a3bee795d52769701f884e191b0c08044fc35e",
-     "lg_tests.py": "b631c01dd3a673ec641b879d9d10566ca96f0bc7909bffbe1273460eb234a201",
-     "lg_tests_torch.py": "809e59248a90a9b6b80d163452541342e8eed31c9d03046c1d77b8437946aab5"
+     "lg_tests.py": "d0a18cddc41c8cc2717d2149c5daeed6f1aceb2e9348c92fc0f91299c749aaeb",
+     "lg_tests_torch.py": "d5aad3dbcdf7069b6ad4cafb8e1c3c5ccec5640fb15cb305d61d66ecc1d336e9"
     }
    },
-   "ended_utc": "2026-12-04 18:40:56",
-   "addendum_sha256": "0c179ff333b52a3e059f7c7611a88f6d58252c3776559f4eff3515782a502a18"
+   "ended_utc": "2026-12-04 19:08:50",
+   "addendum_sha256": "57f770944a18e30c2d8f92f94cb9c12a718804e15a4ca3db566fe05d07c2c927"
   },
   "queue_loop": {
    "checks": [
@@ -1868,12 +1878,12 @@
     {
      "test": "the queue's real run() ends a child that passes the time limit of its kind (a made-up job of 30 s under a limit of 2 s is ended after about 3 s and counts as timed out)",
      "holds": true,
-     "note": "{'wall_s': 2.0, 'cpu_user_s': 0.0, 'cpu_sys_s': 0.0, 'peak_rss_mb': 14.8, 'peak_load_seen': 2.83, 'exit': -15, 'gave_way': False, 'timed_out': True, 'limit_s': 2.0, 'other_pytorch_processes_seen_beside_it': []}"
+     "note": "{'wall_s': 2.0, 'cpu_user_s': 0.0, 'cpu_sys_s': 0.0, 'peak_rss_mb': 14.8, 'peak_load_seen': 3.37, 'exit': -15, 'gave_way': False, 'timed_out': True, 'limit_s': 2.0, 'other_pytorch_processes_seen_beside_it': []}"
     },
     {
      "test": "and lets a child that ends in time end by itself (exit 0, not timed out)",
      "holds": true,
-     "note": "{'wall_s': 1.0, 'cpu_user_s': 0.0, 'cpu_sys_s': 0.0, 'peak_rss_mb': 14.8, 'peak_load_seen': 2.83, 'exit': 0, 'gave_way': False, 'timed_out': False, 'limit_s': 5.0, 'other_pytorch_processes_seen_beside_it': []}"
+     "note": "{'wall_s': 1.0, 'cpu_user_s': 0.0, 'cpu_sys_s': 0.0, 'peak_rss_mb': 14.8, 'peak_load_seen': 3.37, 'exit': 0, 'gave_way': False, 'timed_out': False, 'limit_s': 5.0, 'other_pytorch_processes_seen_beside_it': []}"
     },
     {
      "test": "nothing was written into the real runs/ or weights/, and no queue lock was left in the real logs/",
@@ -1902,12 +1912,179 @@
     },
     "queue": {
      "lg_queue.py": "6f63c55dc82563027d0d4ef0b4a3bee795d52769701f884e191b0c08044fc35e",
-     "lg_tests.py": "b631c01dd3a673ec641b879d9d10566ca96f0bc7909bffbe1273460eb234a201",
-     "lg_tests_torch.py": "809e59248a90a9b6b80d163452541342e8eed31c9d03046c1d77b8437946aab5"
+     "lg_tests.py": "d0a18cddc41c8cc2717d2149c5daeed6f1aceb2e9348c92fc0f91299c749aaeb",
+     "lg_tests_torch.py": "d5aad3dbcdf7069b6ad4cafb8e1c3c5ccec5640fb15cb305d61d66ecc1d336e9"
     }
    },
-   "ended_utc": "2026-12-04 18:41:00",
-   "addendum_sha256": "0c179ff333b52a3e059f7c7611a88f6d58252c3776559f4eff3515782a502a18"
+   "ended_utc": "2026-12-04 19:08:55",
+   "addendum_sha256": "57f770944a18e30c2d8f92f94cb9c12a718804e15a4ca3db566fe05d07c2c927"
+  },
+  "gate": {
+   "checks": [
+    {
+     "test": "the small from-scratch cell (fast, draw 0) has its record, made under this addendum",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "it is the fourth experiment's record of that cell again: 33 fields number for number (the loss of every one of the 600 steps, the threshold, the scores of every validation eye on both grids)",
+     "holds": true,
+     "note": "differ: []"
+    },
+    {
+     "test": "the cell's own comparison when it was written says the same (made_again: equal)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "its kept counts give its Dice again and hold 103 thresholds for 10 scored and 5 trained images",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the same cell from the untrained file built under the seed 100 has its record",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "it is the record of the harness's own from-scratch training again, number for number, and count for count: handing an untrained network in as a file changes nothing but the weights",
+     "holds": true,
+     "note": "differ: []; counts equal: True"
+    },
+    {
+     "test": "the small network pre-trained on U with seed 0 by this experiment's route has its record and its file",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the file is the one its record names, and the saved file it is held against has the plan's SHA-256 (930f7e7f...)",
+     "holds": true,
+     "note": "7eccc42a9c141f9bcb5ae5a5261b8a08127d04facd7a556ad232fd8a16f00331"
+    },
+    {
+     "test": "the network is the saved network bit for bit: each of the 38 entries of the saved file's archive (the pickled structure, every tensor, the version and byte-order entries) has the same bytes in this file; the two files cannot have one SHA-256, because torch.save writes the name of the file into the path of every entry",
+     "holds": true,
+     "note": "entries that differ: []"
+    },
+    {
+     "test": "its record has the saved network's threshold, both mean losses and the scores of the ten validation eyes (to 1e-9)",
+     "holds": true,
+     "note": "largest difference 0.0"
+    },
+    {
+     "test": "the wider `scratch` cell (fast, draw 0) has its record, made under this addendum, with 471,617 parameters",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "wider `scratch`: every one of its 600 losses is finite",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "wider `scratch`: no ceiling by the record's own check",
+     "holds": true,
+     "note": "1.0820637119113574e-06"
+    },
+    {
+     "test": "wider `scratch`: the mean loss of its last 50 steps is 0.2508, at most 0.45",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the wider `scratch_b` cell (fast, draw 0) has its record, made under this addendum, with 471,617 parameters",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "wider `scratch_b`: every one of its 600 losses is finite",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "wider `scratch_b`: no ceiling by the record's own check",
+     "holds": true,
+     "note": "1.0820637119113574e-06"
+    },
+    {
+     "test": "wider `scratch_b`: the mean loss of its last 50 steps is 0.2482, at most 0.45",
+     "holds": true,
+     "note": ""
+    }
+   ],
+   "code_sha256": {
+    "larger": {
+     "fd_core.py": "6cb4e4ebfc3144373c9cfede49e8354a5f58c7b8bbfa69aafdec51ae90a59cea",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "33a35f44d44a945bfefc09bd29b9c24feb1d3e16e3145e1a04ab821048fddcbd",
+     "fd_paths.py": "f5a12883b5c9be1d58aa0d34a3352116459cb60b50837ff5aca84861fbf53605",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "588f5e57d6f2bb7464ab7c3b5f50ba4d646ee081a84b10a5424265d6f3ead6e0",
+     "lg_counts.py": "a8766bda7e771a2e9aa57076b0765c93ac1c321905501417af6323304180b3cb"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d",
+     "simset.py": "6302466e74dda6f8e1931f420925e3fa6af9f3356aef1578847839c4f326096a"
+    },
+    "queue": {
+     "lg_queue.py": "6f63c55dc82563027d0d4ef0b4a3bee795d52769701f884e191b0c08044fc35e",
+     "lg_tests.py": "d0a18cddc41c8cc2717d2149c5daeed6f1aceb2e9348c92fc0f91299c749aaeb",
+     "lg_tests_torch.py": "d5aad3dbcdf7069b6ad4cafb8e1c3c5ccec5640fb15cb305d61d66ecc1d336e9"
+    }
+   },
+   "ended_utc": "2026-12-04 19:18:03",
+   "addendum_sha256": "57f770944a18e30c2d8f92f94cb9c12a718804e15a4ca3db566fe05d07c2c927"
+  },
+  "pregate": {
+   "checks": [
+    {
+     "test": "the wider network's first pre-training (U, seed 0) has its record and its file, made under this addendum, with 471,617 parameters and 2,000 steps",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "every one of its losses is finite",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the mean loss of its last 50 steps is 0.2537, at most 0.31 (the small network ends at 0.256 on U)",
+     "holds": true,
+     "note": ""
+    }
+   ],
+   "code_sha256": {
+    "larger": {
+     "fd_core.py": "6cb4e4ebfc3144373c9cfede49e8354a5f58c7b8bbfa69aafdec51ae90a59cea",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "33a35f44d44a945bfefc09bd29b9c24feb1d3e16e3145e1a04ab821048fddcbd",
+     "fd_paths.py": "f5a12883b5c9be1d58aa0d34a3352116459cb60b50837ff5aca84861fbf53605",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "588f5e57d6f2bb7464ab7c3b5f50ba4d646ee081a84b10a5424265d6f3ead6e0",
+     "lg_counts.py": "a8766bda7e771a2e9aa57076b0765c93ac1c321905501417af6323304180b3cb"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d",
+     "simset.py": "6302466e74dda6f8e1931f420925e3fa6af9f3356aef1578847839c4f326096a"
+    },
+    "queue": {
+     "lg_queue.py": "6f63c55dc82563027d0d4ef0b4a3bee795d52769701f884e191b0c08044fc35e",
+     "lg_tests.py": "d0a18cddc41c8cc2717d2149c5daeed6f1aceb2e9348c92fc0f91299c749aaeb",
+     "lg_tests_torch.py": "d5aad3dbcdf7069b6ad4cafb8e1c3c5ccec5640fb15cb305d61d66ecc1d336e9"
+    }
+   },
+   "ended_utc": "2026-12-04 19:29:52",
+   "addendum_sha256": "57f770944a18e30c2d8f92f94cb9c12a718804e15a4ca3db566fe05d07c2c927"
   }
  }
 }

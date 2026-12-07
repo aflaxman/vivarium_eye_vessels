@@ -1,0 +1,146 @@
+all {"pieces": 94337, "length_over_the_field_mm": 873.4521126478063, "units": 2536320786, "units_outside_the_axis": 0, "voxels_um3": 61921894.189453125, "union_by_lattice_points_um3": 61929903.375, "voxels_over_union": 0.9998706733724679, "voxels_over_pi_r2_length": 0.9715708720794829, "lattice_points": 18349601, "seconds_units": 3.0, "seconds_lattice": 19.1}
+kind1 {"pieces": 9445, "length_over_the_field_mm": 90.75922138869552, "units": 633397419, "units_outside_the_axis": 0, "voxels_um3": 15463804.174804688, "union_by_lattice_points_um3": 15466737.375, "voxels_over_union": 0.9998103543026434, "voxels_over_pi_r2_length": 0.986746568622212, "lattice_points": 4582737, "seconds_units": 0.5, "seconds_lattice": 5.0}
+kind2 {"pieces": 8150, "length_over_the_field_mm": 77.48969028656887, "units": 774429614, "units_outside_the_axis": 0, "voxels_um3": 18906972.998046875, "union_by_lattice_points_um3": 18908977.5, "voxels_over_union": 0.9998939920493783, "voxels_over_pi_r2_length": 0.987121251815835, "lattice_points": 5602660, "seconds_units": 0.7, "seconds_lattice": 5.9}
+kind3 {"pieces": 76742, "length_over_the_field_mm": 705.2032009725419, "units": 1172538673, "units_outside_the_axis": 0, "voxels_um3": 28626432.446289062, "union_by_lattice_points_um3": 28631049.75, "voxels_over_union": 0.9998387308970067, "voxels_over_pi_r2_length": 0.9902380587112353, "lattice_points": 8483274, "seconds_units": 1.6, "seconds_lattice": 7.6}
+bed0 {"pieces": 8196, "length_over_the_field_mm": 77.88733647835696, "units": 143303208, "units_outside_the_axis": 0, "voxels_um3": 3498613.4765625, "union_by_lattice_points_um3": 3501765.0, "voxels_over_union": 0.9991000185799161, "voxels_over_pi_r2_length": 0.9989583750353715, "lattice_points": 1037560, "seconds_units": 0.2, "seconds_lattice": 1.1}
+bed1 {"pieces": 32408, "length_over_the_field_mm": 305.31868513898553, "units": 1348199401, "units_outside_the_axis": 0, "voxels_um3": 32915024.438476562, "union_by_lattice_points_um3": 32922588.375, "voxels_over_union": 0.9997702508552098, "voxels_over_pi_r2_length": 0.9819475187371456, "lattice_points": 9754841, "seconds_units": 1.3, "seconds_lattice": 10.7}
+bed2 {"pieces": 27477, "length_over_the_field_mm": 242.28980579558078, "units": 432168047, "units_outside_the_axis": 0, "voxels_um3": 10550977.709960938, "union_by_lattice_points_um3": 10554782.625, "voxels_over_union": 0.9996395079676913, "voxels_over_pi_r2_length": 0.9847532499839616, "lattice_points": 3127343, "seconds_units": 0.5, "seconds_lattice": 3.4}
+bed3 {"pieces": 21685, "length_over_the_field_mm": 199.59939003084122, "units": 434576094, "units_outside_the_axis": 0, "voxels_um3": 10609767.919921875, "union_by_lattice_points_um3": 10607027.625, "voxels_over_union": 1.000258347108988, "voxels_over_pi_r2_length": 0.9865950886210719, "lattice_points": 3142823, "seconds_units": 0.5, "seconds_lattice": 2.6}
+bed4 {"pieces": 4571, "length_over_the_field_mm": 48.35689520404187, "units": 233287557, "units_outside_the_axis": 0, "voxels_um3": 5695496.9970703125, "union_by_lattice_points_um3": 5691981.375, "voxels_over_union": 1.0006176446897304, "voxels_over_pi_r2_length": 1.0862795626964046, "lattice_points": 1686513, "seconds_units": 0.2, "seconds_lattice": 1.4}
+{
+ "network": "eye6005_3mm_fovea",
+ "preset": "plex_3mm",
+ "lattice_step_um": 1.5,
+ "lattice": [
+  154,
+  2000,
+  2000
+ ],
+ "lattice_tiles_the_field": true,
+ "depths_um": [
+  -20.0,
+  211.0
+ ],
+ "groups": {
+  "all": {
+   "pieces": 94337,
+   "length_over_the_field_mm": 873.4521126478063,
+   "units": 2536320786,
+   "units_outside_the_axis": 0,
+   "voxels_um3": 61921894.189453125,
+   "union_by_lattice_points_um3": 61929903.375,
+   "voxels_over_union": 0.9998706733724679,
+   "voxels_over_pi_r2_length": 0.9715708720794829,
+   "lattice_points": 18349601,
+   "seconds_units": 3.0,
+   "seconds_lattice": 19.1
+  },
+  "kind1": {
+   "pieces": 9445,
+   "length_over_the_field_mm": 90.75922138869552,
+   "units": 633397419,
+   "units_outside_the_axis": 0,
+   "voxels_um3": 15463804.174804688,
+   "union_by_lattice_points_um3": 15466737.375,
+   "voxels_over_union": 0.9998103543026434,
+   "voxels_over_pi_r2_length": 0.986746568622212,
+   "lattice_points": 4582737,
+   "seconds_units": 0.5,
+   "seconds_lattice": 5.0
+  },
+  "kind2": {
+   "pieces": 8150,
+   "length_over_the_field_mm": 77.48969028656887,
+   "units": 774429614,
+   "units_outside_the_axis": 0,
+   "voxels_um3": 18906972.998046875,
+   "union_by_lattice_points_um3": 18908977.5,
+   "voxels_over_union": 0.9998939920493783,
+   "voxels_over_pi_r2_length": 0.987121251815835,
+   "lattice_points": 5602660,
+   "seconds_units": 0.7,
+   "seconds_lattice": 5.9
+  },
+  "kind3": {
+   "pieces": 76742,
+   "length_over_the_field_mm": 705.2032009725419,
+   "units": 1172538673,
+   "units_outside_the_axis": 0,
+   "voxels_um3": 28626432.446289062,
+   "union_by_lattice_points_um3": 28631049.75,
+   "voxels_over_union": 0.9998387308970067,
+   "voxels_over_pi_r2_length": 0.9902380587112353,
+   "lattice_points": 8483274,
+   "seconds_units": 1.6,
+   "seconds_lattice": 7.6
+  },
+  "bed0": {
+   "pieces": 8196,
+   "length_over_the_field_mm": 77.88733647835696,
+   "units": 143303208,
+   "units_outside_the_axis": 0,
+   "voxels_um3": 3498613.4765625,
+   "union_by_lattice_points_um3": 3501765.0,
+   "voxels_over_union": 0.9991000185799161,
+   "voxels_over_pi_r2_length": 0.9989583750353715,
+   "lattice_points": 1037560,
+   "seconds_units": 0.2,
+   "seconds_lattice": 1.1
+  },
+  "bed1": {
+   "pieces": 32408,
+   "length_over_the_field_mm": 305.31868513898553,
+   "units": 1348199401,
+   "units_outside_the_axis": 0,
+   "voxels_um3": 32915024.438476562,
+   "union_by_lattice_points_um3": 32922588.375,
+   "voxels_over_union": 0.9997702508552098,
+   "voxels_over_pi_r2_length": 0.9819475187371456,
+   "lattice_points": 9754841,
+   "seconds_units": 1.3,
+   "seconds_lattice": 10.7
+  },
+  "bed2": {
+   "pieces": 27477,
+   "length_over_the_field_mm": 242.28980579558078,
+   "units": 432168047,
+   "units_outside_the_axis": 0,
+   "voxels_um3": 10550977.709960938,
+   "union_by_lattice_points_um3": 10554782.625,
+   "voxels_over_union": 0.9996395079676913,
+   "voxels_over_pi_r2_length": 0.9847532499839616,
+   "lattice_points": 3127343,
+   "seconds_units": 0.5,
+   "seconds_lattice": 3.4
+  },
+  "bed3": {
+   "pieces": 21685,
+   "length_over_the_field_mm": 199.59939003084122,
+   "units": 434576094,
+   "units_outside_the_axis": 0,
+   "voxels_um3": 10609767.919921875,
+   "union_by_lattice_points_um3": 10607027.625,
+   "voxels_over_union": 1.000258347108988,
+   "voxels_over_pi_r2_length": 0.9865950886210719,
+   "lattice_points": 3142823,
+   "seconds_units": 0.5,
+   "seconds_lattice": 2.6
+  },
+  "bed4": {
+   "pieces": 4571,
+   "length_over_the_field_mm": 48.35689520404187,
+   "units": 233287557,
+   "units_outside_the_axis": 0,
+   "voxels_um3": 5695496.9970703125,
+   "union_by_lattice_points_um3": 5691981.375,
+   "voxels_over_union": 1.0006176446897304,
+   "voxels_over_pi_r2_length": 1.0862795626964046,
+   "lattice_points": 1686513,
+   "seconds_units": 0.2,
+   "seconds_lattice": 1.4
+  }
+ },
+ "peak_mb_of_the_process": 1579.0,
+ "script": "attack_numbers/probe_numbers.py union",
+ "made_utc": "2026-12-05 11:15:45"
+}

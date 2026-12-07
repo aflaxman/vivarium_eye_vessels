@@ -1,0 +1,22 @@
+Sat Dec  5 05:06:20 UTC 2026
+......................F...............................                   [100%]
+=================================== FAILURES ===================================
+_______________ test_the_table_names_the_protocol_that_is_fixed ________________
+
+    def test_the_table_names_the_protocol_that_is_fixed() -> None:
+        if not PROTOCOL.exists():
+            pytest.skip("the protocol is not beside the volume maker")
+        assert hashlib.sha256(PROTOCOL.read_bytes()).hexdigest() == TABLE["protocol_sha256"]
+        in_force = sorted(path.stem for path in PROTOCOL.parent.glob("addendum_*.sha256"))
+>       assert TABLE["addenda_in_force"] == in_force
+E       AssertionError: assert [] == ['addendum_1']
+E         
+E         Right contains one more item: 'addendum_1'
+E         Use -v to get more diff
+
+test_volumes.py:96: AssertionError
+=========================== short test summary info ============================
+FAILED test_volumes.py::test_the_table_names_the_protocol_that_is_fixed - Ass...
+1 failed, 53 passed in 97.22s (0:01:37)
+exit 1
+Sat Dec  5 05:07:58 UTC 2026

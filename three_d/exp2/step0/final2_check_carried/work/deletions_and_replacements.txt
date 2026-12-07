@@ -1,0 +1,238 @@
+#1 (R22, R33) the head, Status
+     REPLACED: [11:21:42]  ->  [12:52:14]
+     REPLACED: [`23573aa4043e8fd3cbb111251a4b6b461ec41c3cc0ed2a5ab031e8dc03f43a3b`) and]  ->  [`23573aa4043e8fd3cbb111251a4b6b461ec41c3cc0ed2a5ab031e8dc03f43a3b`),]
+     REPLACED: [`ab8e839b7c8809c6e13bc06890e8f2c99d0c184244f2bc1d6b66723133bde1dc`).]  ->  [`ab8e839b7c8809c6e13bc06890e8f2c99d0c184244f2bc1d6b66723133bde1dc`) and the text that carried rulings 1 to 21 (kept to the byte as `final/text_of_step_0.md`, SHA-256 `ab5621cad6a14e7f58e21568000c1698e18df04a16a990601843b566d59efa38`).]
+     REPLACED: [two]  ->  [three]
+     REPLACED: [`c690e0731ee76158a53f06f8c79800237aec40506fc3a25138dc233b08da423e`) and]  ->  [`c690e0731ee76158a53f06f8c79800237aec40506fc3a25138dc233b08da423e`),]
+     REPLACED: [`611eaa8db625f4c7c82b6347ba12cf9cc2b8eccafff24c309b21855ce7205bbb`).]  ->  [`611eaa8db625f4c7c82b6347ba12cf9cc2b8eccafff24c309b21855ce7205bbb`) and rulings 22 to 33 in `RULINGS_OF_THE_COORDINATOR_1207.md` (SHA-256 `dac092721eb98560a84dde129767922bae3847cca1d020204137a329a7a56fc2`). Rulings 22 to 33 answer two checks of the text that carried rulings 1 to 21 (`final_check_rulings/check.json` and `final_check_builder/check.json`: thirty findings, each with words to put inste]
+     REPLACED: [them,]  ->  [all the rulings,]
+     REPLACED: [where; what]  ->  [where. What]
+     REPLACED: [`final/apply.json`.]  ->  [`final/apply.json`; what was changed for each finding of the two checks, in `final2/apply.json` and `final2/changed_passages.md`.]
+#3 (builder 21; R30) the head, What holds
+     REPLACED: [and]  ->  [or stands in a passage that section 14 names as a proposal;]
+#4 (R22) 0.1, the row of the rulings
+     REPLACED: [15) and]  ->  [15),]
+     REPLACED: [21), both]  ->  [21) and `RULINGS_OF_THE_COORDINATOR_1207.md` (rulings 22 to 33), all three]
+#5 (R22) 0.4, first paragraph
+     REPLACED: [Twenty-one]  ->  [Thirty-three]
+     REPLACED: [two]  ->  [three]
+#6 (rulings-check 7 (d); R30; and followed through for R22 to R33) 0.4, the table of the rulings
+     DELETED: are named
+     DELETED: brief
+     REPLACED: [in every]  ->  [to whoever writes or reads for the second experiment]
+#7 (rulings-check 2 (with builder 22); R30) section 1, No rule is scored
+     REPLACED: [number]  ->  [L of a threshold, with and without the one-line rule,]
+#9 (builder 7, builder 10; R27, R28) 2.3, the table of the changed copies, `places.py`
+     REPLACED: [places;]  ->  [places, by]
+#10 (builder 18, builder 5; R23, R25, R30) 2.3, the table of the changed copies, `train.py`
+     REPLACED: [variables]  ->  [variables, the SHA-256 of the script as the runner took it (11.1, point 2)]
+#11 (builder 18; R30) 2.3, the table of the changed copies, `train.py`, what may not change
+     REPLACED: [log]  ->  [lines of the loss in the log, one]
+#12 (builder 2; R24) 2.3, the table of the changed copies, `evaluate.py`
+     DELETED: of a volume
+     REPLACED: [scorer]  ->  [volume (`scores.score_volume`)]
+     REPLACED: [answer);]  ->  [answer), and the score without a threshold is made once, by `scores.area_under_precision_recall`, from the lumen answer before any cut; of what the scorer gives only the names of 6.2 are written;]
+#14 (builder 10; R28) 2.3, the roles of the step
+     REPLACED: [*(proposal)*:]  ->  [*(proposal)*; ruling 28 adds the role `copy` and what a process of `make` may also read:]
+     REPLACED: [`cache/`]  ->  [`cache/`; and, to read, `eyes.json`, `checks/` and `counts/`]
+#15 (builder 3; R24) 2.3, the roles of the step, `look`
+     REPLACED: [`looks_step0.py`]  ->  [`looks_step0.py`,]
+#16 (builder 3; R24) 2.3, the roles of the step, `look`
+     REPLACED: [where]  ->  [from which]
+     REPLACED: [itself;]  ->  [itself at every call;]
+#17 (builder 5; R25) 2.3, the roles of the step, `moves`
+     REPLACED: [files]  ->  [files; `record.json` and `log.jsonl` of the same runs, for the three ties of 6.4]
+#19 (builder 10; R28) 2.4, first point
+     REPLACED: [-B`]  ->  [-B`, the instrument's Python,]
+     REPLACED: [looks.]  ->  [looks, as far as `looks_step0.py` makes them; the tests of `train_step0.py` and of `looks_step0.py` are run by `run_torch_tests_step0.py` under it.]
+#21 (R31 (rulings-check 6)) 3.3, way (a)
+     REPLACED: [fields.]  ->  [fields as far as is known (which rule drew the fields of 3D-1 could not be checked).]
+#23 (builder 20; R30) 3.3, a seed that the package refuses
+     REPLACED: [words,]  ->  [words into `eyes.json` (11.1, point 3),]
+#24 (builder 14; R30) 3.4, the second growth
+     REPLACED: [a scratch place]  ->  [`scratch/`]
+#25 (builder 6 (5); R26) 4.2, first point
+     REPLACED: [the step]  ->  [`make_cache_step0.py`]
+     REPLACED: [(`legacy`]  ->  [of every field (`scene.legacy`]
+     REPLACED: [false)]  ->  [false), writes what it read into `cache/digests.json`,]
+     REPLACED: [adapter.]  ->  [adapter (ruling 26).]
+#26 (builder 6 (5); R26) 4.2, the files
+     REPLACED: [text)]  ->  [text, and `legacy` of every field)]
+#27 (rulings-check 2 and builder 22; R22, R30) 4.4, first paragraph
+     DELETED: `l_of_the_best_threshold_with_the_rule`
+     REPLACED: [number under two names: `l_of_the_best_threshold`,]  ->  [L of the best plain threshold,]
+     REPLACED: [`forms`.]  ->  [`forms`, once for each form of the one-line rule, `l_of_the_best_threshold_with_the_rule`, the L of the best threshold with that rule added. Both are the L of a threshold on the scan.]
+#28 (builder 23; R30) 5.1, the table of the numbers
+     REPLACED: [middle]  ->  [middle, in x and y,]
+     REPLACED: [field, as]  ->  [depth of its deeper node plus its radius (the way of `S/three_d/exp2_options/package/contact_a.py`, lines 58 to 97, by which]
+     REPLACED: [2001]  ->  [2001)]
+#29 (builder 19; R30) 5.2, How
+     REPLACED: [maker's words,]  ->  [words of whichever refused,]
+     REPLACED: [*(proposal)*.]  ->  [(ruling 30).]
+#30 (R31 (rulings-check 6); and followed through for builder 19) 5.2, the fixed sentence of the second count
+     REPLACED: [fields,]  ->  [fields as far as is known (which rule drew the fields of 3D-1 could not be checked),]
+#31 (builder 2; R24) 6.2, below the three points
+     DELETED: of a volume
+     REPLACED: [scorer]  ->  [scorer's score of a volume (`scores.score_volume`, `scores_second.score`)]
+     REPLACED: [else,]  ->  [else: no tail label, no answer on the kind, no projected answer. The score without a threshold is made once, by `scores.area_under_precision_recall` of the first scorer, from the lumen answer before any cut; the second scorer has none. Written into `sealed/`,]
+#32 (builder 3; R24) 6.2, Twice
+     REPLACED: [It is called]  ->  [A new script calls it, `second_step0.py` (11.1, point 10), once for every look and for every end (ruling 24):]
+     REPLACED: [label.]  ->  [label, and with `--cells`, so that the second scorer makes "the scan could show" itself at every call, from the networks of the development eyes.]
+#34 (builder 18; R30; and the mark of R23) 6.3, first paragraph
+     REPLACED: [into]  ->  [under another name, renames the file to]
+     REPLACED: [log]  ->  [step,]
+     REPLACED: [(6.4) with]  ->  [(6.4),]
+#35 (builder 18; R30) 6.4, the table of the rehearsal, run C
+     REPLACED: [after]  ->  [when]
+     REPLACED: [weights]  ->  [line]
+     REPLACED: [are written,]  ->  [for its kept weights stands in its log (6.3),]
+#36 (builder 18; R30) 6.4, below the digest of the weights
+     DELETED: lines of the loss in the
+#38 (builder 2; R24) 6.5, Sealed
+     REPLACED: [scorers.]  ->  [scorers, but for the score without a threshold, which the first scorer alone has (6.2).]
+#39 (builder 16 and builder 1; R24, R30) 6.5, Shown: the moves
+     DELETED: four
+     REPLACED: [eye (the standard deviation of]  ->  [eye. That spread is formed from]
+     REPLACED: [eye, pooled over]  ->  [eye is formed from]
+     REPLACED: [eyes).]  ->  [scores (below).]
+#40 (builder 1 and builder 5; R30, R25) 6.5, what the program also writes
+     REPLACED: [deviation;]  ->  [deviation, taken with n - 1;]
+#41 (builder 1; R30) 6.5, Shown: the spreads at the two ends
+     REPLACED: [standard deviation]  ->  [square root of S over D. S is the sum, over the four eyes,]
+     REPLACED: [four scores]  ->  [squared distances]
+     REPLACED: [an eye about]  ->  [every score from]
+     REPLACED: [that eye, pooled]  ->  [its own eye. D is the sum,]
+     REPLACED: [eyes;]  ->  [eyes, of one less than the number of the eye's scans that have a score: twelve where every scan has one;]
+     REPLACED: [L *(proposal:]  ->  [L:]
+     REPLACED: [move)*.]  ->  [move (decided since: 14.1).]
+#42 (rulings-check 7 (c) and (d); R30) 7.1, What is already open of a rule
+     REPLACED: [in every later brief of]  ->  [to whoever writes or reads for]
+     REPLACED: [at]  ->  [(the package note, 3.4); the scan drew]
+     REPLACED: [0.79 (the package note, 3.4).]  ->  [0.79, which follow from its field, its number and its family.]
+#43 (rulings-check 7 (b); R30) 7.2, Where 2,225 comes from
+     REPLACED: [differ,]  ->  [differ [...],]
+#44 (builder 17; R30, R32) 7.2, Between the stop and the prototypes
+     REPLACED: [times the square root of 8,900 over B,]  ->  [x sqrt(8,900 / B)]
+     REPLACED: [times the square root of 12,823 over B.]  ->  [x sqrt(12,823 / B); at B = 5,382 they are 0.023 and 0.043, and a test holds that.]
+#46 (builder 1; R30, R32) 8.2, below the table
+     REPLACED: [(6.5),]  ->  [(6.5: the first with n - 1, the second pooled within the eyes; the result says both in words),]
+#47 (rulings-check 4 and builder 14; R22, R30) 9.1, the row of what was written before the step was built
+     DELETED: and
+     REPLACED: [`final/`]  ->  [`final/`, `COORDINATOR_ON_THE_APPLY_STAGE_1134.md`, `final_check_rulings/`, `final_check_builder/`, `final2/`, and every other file of the step's folder that is older than `text_of_step_0.sha256`]
+     REPLACED: [two]  ->  [three]
+     REPLACED: [stood]  ->  [stood,]
+     REPLACED: [ruling.]  ->  [ruling, and the text that carried rulings 1 to 21, the coordinator's word on the nine points that the applying of the rulings left, two checks of that text, and in `final2/` what was changed for each of their findings.]
+#51 (builder 4; R25) 9.1, the row of the gate
+     REPLACED: [point]  ->  [point, for each of the three calls]
+#52 (builder 18; R30) 9.1, the row of the rehearsal
+     REPLACED: [logs]  ->  [logs, and `started.json` of every start]
+#53 (builder 18; R23, R30) 9.1, the row of the two runs
+     REPLACED: [step),]  ->  [step, and a line for every kept file: 6.3),]
+     REPLACED: [step)]  ->  [step, and the mark of 9.4)]
+#54 (builder 5, builder 1; R25, R30) 9.1, the row of the moves
+     REPLACED: [ends]  ->  [ends, each file with the forms of its spreads in words]
+#55 (builder 6 (3); R25, R26) 9.1, the row of `opened/`
+     REPLACED: [12)]  ->  [12), and in `opened/<name>.out` what it printed]
+#56 (builder 6 (2); R26) 9.1, the row of `LOG.md`
+     REPLACED: [coordinator;]  ->  [coordinator, each in its fixed words;]
+#57 (rulings-check 5 and builder 5; R25) 9.2, the list of what the result holds
+     DELETED: and
+     REPLACED: [agreed;]  ->  [agreed, and the three ties of 6.4 for each of the two runs; - what `result_step0.py` found when it held points 10 and 12 of the gate once more, for every process that ran after the third call (11.2);]
+#58 (rulings-check 1 and builder 15; R23) 9.2, The result holds no level of R
+     REPLACED: [lie]  ->  [lie, that their files have the digests that the looks recorded,]
+     REPLACED: [nobody has]  ->  [by the lists of opened files no process of the step but the two scorers and the program of the moves]
+#60 (rulings-check 2 (with builder 22); R30) 9.4, first point
+     REPLACED: [a rule]  ->  [one of the seven rules of 3D-1]
+     REPLACED: [L]  ->  [Dice]
+     REPLACED: [a threshold]  ->  [its one-line rule on the tail label and the lift]
+#63 (R32 (builder 3; R24, R25)) 10.1, the table
+     REPLACED: [0.13]  ->  [0.15]
+     REPLACED: [4.5**]  ->  [4.7**]
+#65 (R32 (R15)) 10.1, why this count differs
+     REPLACED: [4.5,]  ->  [4.7,]
+     REPLACED: [(ruling 15).]  ->  [(rulings 15 and 32).]
+#66 (R32) 10.2
+     REPLACED: [C and]  ->  [C,]
+     REPLACED: [13]  ->  [14]
+     REPLACED: [(13.5]  ->  [(13.7]
+     REPLACED: [16.7]  ->  [17.3]
+#67 (builder 18; R30) 10.3, second point
+     REPLACED: [run's record.]  ->  [folder of the run.]
+#70 (R32 (builder 14)) 10.4, below the table
+     REPLACED: [more,]  ->  [more in `scratch/`,]
+     REPLACED: [1]  ->  [2 to 3]
+#72 (rulings-check 7 (a); R30) 10.4, last sentence
+     REPLACED: [11.5]  ->  [11.9]
+     REPLACED: [11:21:42]  ->  [12:52:14]
+     REPLACED: [(`df`,]  ->  [(`shutil.disk_usage` on the step's folder, as the guard of 3D-1 reads the disk;]
+#76 (builder 7 and builder 20; R27, R30) 11.1, point 3
+     REPLACED: [place:]  ->  [place, by these paths (ruling 27):]
+     REPLACED: [Python]  ->  [cache]
+     REPLACED: [2.4 with its libraries,]  ->  [real data in]
+     REPLACED: [real data, the sealed folders of 3D-1,]  ->  [home folder (`~/.cache/vivarium_eye_vessels`)]
+     REPLACED: [3).]  ->  [3); and under `S/three_d/exp1` every path but the files that 2.2, 2.3 and 2.5 hold by digest, which are opened to read and for nothing else. The eight numbers that are set aside stand in the file as a fourth list. One of them is a field only where `eyes.json` holds the package's refusal of the seed that it replaces (ruling 30).]
+#77 (builder 3; R24) 11.1, point 10
+     REPLACED: [with the call of the second scorer; both write their]  ->  [which writes its]
+     REPLACED: [6.5).]  ->  [6.5); and `second_step0.py`, a new script under the instrument's Python (ruling 24). It starts the guard in the role `look` and calls `main()` of the byte copy `scores_second.py` with `--truth cache/truth`, with `--answers` and the folder of the look's marks in `sealed/`, with `--out` and a file in `sealed/`, with `--cells networks`, and without `--volumes`; the folders are those of the step's fol]
+#79 (builder 4, builder 18; R25, R30) 11.1, point 12
+     REPLACED: [`start_run.sh`]  ->  [`start_run.sh`, which writes `started.json` and starts a training only where `gate/gate.json` holds the call that covers it (10.3, 11.2),]
+#80 (rulings-check 5; R25) 11.1, point 14
+     REPLACED: [9.3).]  ->  [9.3); and holds points 10 and 12 of the gate once more for every process that ran after the third call (ruling 25; 11.2).]
+#84 (builder 12 and builder 2; R30, R24) 11.1, point 15, the tests
+     REPLACED: [no]  ->  [outside `sealed/` a]
+     REPLACED: [that]  ->  [stands only inside the name of]
+     REPLACED: [scorer gives stands in]  ->  [move, of]
+     REPLACED: [file outside it,]  ->  [spread or of a count (`move.U.all`, `spread_between_eyes.U.all`), or where the program of the moves names what differs between the two scorers (6.2), never as a key whose value is the score or a mean of it;]
+#85 (rulings-check 3; R30) 11.1, point 15, the tests
+     REPLACED: [name,]  ->  [name of each form (`eye<n>_3mm_fovea` and `field<n>_q0`),]
+#87 (builder 4, rulings-check 5 and builder 5; R22, R25) 11.2, first paragraph
+     DELETED: point
+     REPLACED: [twice.]  ->  [three times (ruling 25).]
+     REPLACED: [first training**, the rehearsal included,]  ->  [rehearsal**]
+     REPLACED: [rehearsal's own,]  ->  [coordinator's first line at point 14. **After the rehearsal** it holds point 11,]
+     REPLACED: [the two runs start only when that point holds too]  ->  [points 10, 12, 13]
+     REPLACED: [holds once more,]  ->  [again,]
+#88 (builder 6 (1); R26) 11.2, point 5
+     REPLACED: [written, with]  ->  [written into `harness/READING.md`: which file, when,]
+     REPLACED: [it]  ->  [was]
+#89 (builder 6 (5); R26) 11.2, point 6
+     REPLACED: [format;]  ->  [format, by `legacy` of its field in `cache/digests.json` (4.2);]
+#90 (builder 6 (4); R26) 11.2, point 10
+     REPLACED: [written.]  ->  [written: the guard refuses every open for writing there, a test holds that, and every original of section 2 still has its digest.]
+#91 (builder 6 (3) and builder 11; R26, R29) 11.2, point 11
+     REPLACED: [printed.]  ->  [printed: the gate searches what the looks, both scorers included, and the program of the moves printed (`opened/<name>.out`) for the names of the scores, by the rule of the test of 11.1, point 15. The gate writes the peak memory of run A and of its looks, as their records hold it (ruling 29). A training of the step holds the 96 volumes and the truth of 16 fields: about 1 GB by arithmetic on the lo]
+#93 (builder 4, builder 6 (2), builder 11; R25, R26, R29) 11.2, point 14
+     REPLACED: [line.]  ->  [line, in its fixed words.]
+     REPLACED: [both.]  ->  [both and with the free memory of point 11.]
+#94 (builder 6 (1); R26) 11.3, step 2
+     REPLACED: [reading.]  ->  [reading, written into `harness/READING.md`.]
+#95 (builder 4; R25) 11.3, steps 8 and 9
+     REPLACED: [gate, with]  ->  [gate;]
+     REPLACED: [coordinator's first line and the rehearsal inside it.]  ->  [rehearsal.]
+     REPLACED: [line.]  ->  [line; the third call of the gate.]
+#96 (builder 5, rulings-check 5; R25) 11.3, steps 11 and 12
+     REPLACED: [result.]  ->  [result, which holds points 10 and 12 of the gate once more (11.2).]
+#97 (rulings-check 1 and builder 15; R23) section 13, point 14
+     REPLACED: [opens]  ->  [knows a level before]
+     REPLACED: [sealed scores.]  ->  [later protocol is fixed.]
+     REPLACED: [them]  ->  [the sealed scores]
+     REPLACED: [file.]  ->  [file, and so can a program that is not the step's: a search over the scratch space, a backup. The kept weights, the development volumes and their truth are not sealed: whoever scores them again has the levels, and the step cannot prevent that. And the moves bound a level from below: no score lies under 0, so the U of the end of the short run is at least the largest fall among the sixteen moves, an]
+#99 (R22 to R30; builder 1) 14.1, the readings
+     REPLACED: [room,]  ->  [room in eight places,]
+     REPLACED: [**For which scores]  ->  [**The mark with]
+     REPLACED: [spreads at]  ->  [kept weights** (ruling 23; 6.3, 9.4). The ruling gives the sentence of the mark and says "in the form of the mark of 9.4". The text names the file `kept/NO_LOOK_BEFORE_THE_PROTOCOL.md`, has `train_step0.py` write it before its first kept file, and lets the rehearsal runs A and C write it too, because the option does not differ between the runs. 2. **What the third call of the gate holds** (ruling ]
+     REPLACED: [ends]  ->  [scorers. The gate searches what was printed by the same rule, and reads the output of the second scorer's calls as well (11.2, point 11). 7. **Who may read `eyes.json`, and `looks.json`** (rulings 24 and 30; 2.3). The fourth list of `places_step0.py` is read against `eyes.json`, so every role may read that file. Both scripts of a look add to `looks.json` of their run, so the role `look` names it. ]
+     REPLACED: [written** (ruling 17; 6.5). The ruling]  ->  [not copied and not opened. So the text]
+     REPLACED: ["for U]  ->  ["hold by digest": 61 files, of which 43 are the instrument's,]
+     REPLACED: [L". The text takes U and L in the row "all", each at its own threshold]  ->  [nothing else]
+     REPLACED: [end: no other row, no band and no other score. 2. **How the two spreads are formed** (ruling 17; 6.5). Between eyes: the standard deviation of the four eyes' means. Between the scans of an eye: the standard deviation within an eye, pooled over the four eyes. These are the forms of the spreads of a move.]  ->  [folder.]
+#101 (builder 10; R28) 14.2, point 2
+     DELETED: five
+#102 (builder 19; R30, R31) 14.2, point 7
+     REPLACED: [5;]  ->  [5 (5.1); that]
+     REPLACED: [words]  ->  [pair of a refused network is left out]
+     REPLACED: [5.2; what is done if the maker refuses a network with every row drawn, and that its pair is then left out (5.2).]  ->  [5.2.]
+#103 (builder 3; R24) 14.2, point 10
+     REPLACED: [Both]  ->  [In which scores the two]
+     REPLACED: [on every look]  ->  [must agree,]
+     REPLACED: [end]  ->  [that they must agree to 0.000001]

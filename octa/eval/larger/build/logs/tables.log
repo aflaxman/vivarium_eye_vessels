@@ -1,0 +1,40 @@
+
+==== started 2026-12-04 19:18:04 UTC, load average 4.33, time limit 600 s ====
+2026-12-04 19:18:04 tables written by lg_tables.py eaae0ac0f91e: 4 of 163 cells; Q1: not read: fewer than three whole draws of the labelled images have every cell this number needs
+==== ended 2026-12-04 19:18:05 UTC, exit 0 ====
+
+==== started 2026-12-04 19:18:05 UTC, load average 4.33, time limit 600 s ====
+2026-12-04 19:18:05 tables written by lg_tables.py eaae0ac0f91e: 4 of 163 cells; Q1: not read: fewer than three whole draws of the labelled images have every cell this number needs
+==== ended 2026-12-04 19:18:06 UTC, exit 0 ====
+
+==== started 2026-12-04 20:50:25 UTC, load average 3.05, time limit 600 s ====
+2026-12-04 20:50:25 tables written by lg_tables.py eaae0ac0f91e: 4 of 163 cells; Q1: not read: fewer than three whole draws of the labelled images have every cell this number needs
+==== ended 2026-12-04 20:50:26 UTC, exit 0 ====
+
+==== started 2026-12-04 20:56:44 UTC, load average 3.28, time limit 600 s ====
+2026-12-04 20:56:44 tables written by lg_tables.py eaae0ac0f91e: 4 of 163 cells; Q1: not read: fewer than three whole draws of the labelled images have every cell this number needs
+==== ended 2026-12-04 20:56:45 UTC, exit 0 ====
+
+==== started 2026-12-04 21:56:09 UTC, load average 3.11, time limit 600 s ====
+2026-12-04 21:56:09 tables written by lg_tables.py eaae0ac0f91e: 61 of 163 cells; Q1: worth more with the wider network
+==== ended 2026-12-04 21:56:10 UTC, exit 0 ====
+
+==== started 2026-12-04 22:08:41 UTC, load average 3.28, time limit 600 s ====
+2026-12-04 22:08:42 tables written by lg_tables.py eaae0ac0f91e: 67 of 163 cells; Q1: worth more with the wider network
+==== ended 2026-12-04 22:08:42 UTC, exit 0 ====
+
+==== started 2026-12-04 22:45:52 UTC, load average 2.07, time limit 600 s ====
+2026-12-04 22:45:52 tables written by lg_tables.py eaae0ac0f91e: 103 of 163 cells; Q1: the gain changes with the size, and so does what twice the steps give training from scratch: not told apart
+==== ended 2026-12-04 22:45:53 UTC, exit 0 ====
+
+==== started 2026-12-04 23:34:31 UTC, load average 3.13, time limit 600 s ====
+2026-12-04 23:34:31 tables written by lg_tables.py eaae0ac0f91e: 151 of 163 cells; Q1: the gain changes with the size, and so does what twice the steps give training from scratch: not told apart
+==== ended 2026-12-04 23:34:32 UTC, exit 0 ====
+
+==== started 2026-12-04 23:46:17 UTC, load average 3.60, time limit 600 s ====
+2026-12-04 23:46:17 tables written by lg_tables.py eaae0ac0f91e: 163 of 163 cells; Q1: the gain changes with the size, and so does what twice the steps give training from scratch: not told apart
+==== ended 2026-12-04 23:46:18 UTC, exit 0 ====
+
+==== started 2026-12-04 23:46:18 UTC, load average 3.60, time limit 600 s ====
+2026-12-04 23:46:18 tables written by lg_tables.py eaae0ac0f91e: 163 of 163 cells; Q1: the gain changes with the size, and so does what twice the steps give training from scratch: not told apart
+==== ended 2026-12-04 23:46:19 UTC, exit 0 ====

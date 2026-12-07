@@ -1,0 +1,266 @@
+--- a/read.py (as it stood, SHA-256 6c207ad7cf75409d849d55f26029cea3d0fe1a3801dfd6298b732fba48718d65)
++++ a/read.py (SHA-256 46f0c30f4a95a7bde4ae9dd468ed28f1315cb30ea4fd1785696849cb1144b64c)
+@@ -27,6 +27,7 @@
+ import math
+ import re
+ import sys
++import types
+ from dataclasses import dataclass
+ from fractions import Fraction
+ from pathlib import Path
+@@ -1129,11 +1130,26 @@
+ 
+ def frozen_helper() -> Callable[[float, float, int], float]:
+     """``caught_nine_in_ten`` of ``protocol/power_of_the_rule.py``, loaded from its place
+-    and called as it stands (addendum 2, 4, point 1; A26 (15)): no digest is held here."""
++    and called as it stands (addendum 2, 4, point 1; A26 (15)): no digest is held here.
++    Where the helper cannot be loaded an error is raised, and the making ends with it
++    and writes no reading (A26 (19 (d)), (21 (c)), (22 (c))): the file is not there, is
++    no Python, ends in an error or ends the process while it is loaded, or gives no
++    function of that name."""
+     spec = importlib.util.spec_from_file_location("power_of_the_rule", POWER_OF_THE_RULE)
+     module = importlib.util.module_from_spec(spec)  # type: ignore[arg-type]
+-    spec.loader.exec_module(module)  # type: ignore[union-attr]
+-    return module.caught_nine_in_ten
++    try:
++        spec.loader.exec_module(module)  # type: ignore[union-attr]
++    except SystemExit as ended:
++        # A26 (22 (c)) ("ends the process while it is loaded"), whatever its exit code
++        raise ImportError(
++            f"{POWER_OF_THE_RULE} ended the process while it was loaded: no helper"
++        ) from ended
++    function = getattr(module, "caught_nine_in_ten", None)
++    # protocol 5, what a "no" is worth ("function caught_nine_in_ten(spread, margin, n)");
++    # A26 (22 (c)) ("loads without its function"): a name that is no function is none
++    if not isinstance(function, types.FunctionType):
++        raise ImportError(f"{POWER_OF_THE_RULE} gives no function caught_nine_in_ten")
++    return function
+ 
+ 
+ # ======================================================================================
+--- a/test_read.py (as it stood, SHA-256 b3f7c217514ad8948dec2b1bc99280fe6f35513bfe2831c1d4ecff5ae0e99c64)
++++ a/test_read.py (SHA-256 6ba3f9aabc724b1d61128bb53499d147a27d70aa20fdc542d4398cb89807a8ea)
+@@ -2232,3 +2232,195 @@
+     assert ended.returncode != 0 and "power_of_the_rule.py" in ended.stderr
+     assert not out.exists()
+     assert sorted(path.name for path in place.iterdir()) == ["read.py"]
++
++
++# ---- what the third comparison of the two makings and points 21 and 22 of A26 changed ------
++
++# A26 (19 (d)), (21 (c)), (22 (c)); FORMAT 2.1: what may stand in the helper's place and
++# is no helper that can be loaded. None: nothing stands there
++NO_HELPER: dict[str, str | None] = {
++    "the name is no function": "caught_nine_in_ten = 0.1\n",
++    "the name is a class": (
++        "class caught_nine_in_ten:\n    def __init__(self, spread, margin, n):\n        pass\n"
++    ),
++    "the name is an object that can be called": (
++        "import functools\n\n\ndef number(first, spread, margin, n):\n    return 0.125\n\n\n"
++        "caught_nine_in_ten = functools.partial(number, 0)\n"
++    ),
++    "the name is a built-in": "caught_nine_in_ten = max\n",
++    "the file has no such name": "def another(spread, margin, n):\n    return 0.125\n",
++    "the file ends the process with exit code 0": "import sys\n\nsys.exit(0)\n",
++    "the file ends the process and names no exit code": "raise SystemExit\n",
++    "the file ends the process with exit code 3": "import sys\n\nsys.exit(3)\n",
++    "the file ends in an error": "raise RuntimeError('made up')\n",
++    "the file is no Python": "def caught_nine_in_ten(:\n",
++    "the file is not there": None,
++}
++# the error that ends the making where it is not the one of the reading itself
++ERROR_OF_THE_FILE = {
++    "the file ends in an error": RuntimeError,
++    "the file is no Python": SyntaxError,
++    "the file is not there": OSError,
++}
++A_HELPER = "def caught_nine_in_ten(spread, margin, n):\n    return 0.125\n"
++
++
++def run_from_a_place_of_its_own(
++    tmp_path: Path, helper: str | None, runs: Path
++) -> tuple[subprocess.CompletedProcess, Path, Path]:
++    """A copy of the reading run as the harness runs a making, from a place where
++    ``helper`` stands for ``protocol/power_of_the_rule.py``: how it ended, the file of
++    ``--out`` and the folder of the copy."""
++    place = tmp_path / "exp1" / "reading" / "a"
++    place.mkdir(parents=True)
++    (place / "read.py").write_bytes((HERE / "read.py").read_bytes())
++    protocol = tmp_path / "exp1" / "protocol"
++    protocol.mkdir()
++    if helper is not None:
++        (protocol / "power_of_the_rule.py").write_text(helper)
++    out = tmp_path / "making.json"
++    command = ["/opt/vev/bin/python", "-B", str(place / "read.py")]
++    ended = subprocess.run(
++        command + ["--runs", str(runs), "--out", str(out)],
++        cwd=place,
++        capture_output=True,
++        text=True,
++        timeout=300,
++    )
++    # nothing is written beside the copy or beside the file in the helper's place
++    assert sorted(path.name for path in place.iterdir()) == ["read.py"]
++    assert [path.name for path in protocol.iterdir()] == (
++        [] if helper is None else ["power_of_the_rule.py"]
++    )
++    return ended, out, place
++
++
++@pytest.mark.parametrize("state", list(NO_HELPER))
++def test_what_stands_in_the_helpers_place_and_is_no_helper_ends_the_making_with_an_error(
++    tmp_path: Path, state: str
++) -> None:
++    # A26 (19 (d)), (22 (c)): an exit code that is not 0 and no reading, though the
++    # records are those in which every row passes and S1 asks for no number of the helper
++    runs = plant(tmp_path / "runs")
++    ended, out, _ = run_from_a_place_of_its_own(tmp_path, NO_HELPER[state], runs)
++    assert ended.returncode != 0, state
++    assert not out.exists(), state
++
++
++@pytest.mark.parametrize(
++    "state",
++    [
++        "the name is no function",
++        "the file ends the process with exit code 0",
++        "the file is not there",
++    ],
++)
++def test_the_helper_is_loaded_before_a_row_is_read_whatever_the_records_hold(
++    tmp_path: Path, state: str
++) -> None:
++    # A26 (21 (c)): also where no row can be read and no difference would ask for a number
++    runs = plant(tmp_path / "runs")
++    (runs / "scores.json").unlink()
++    ended, out, _ = run_from_a_place_of_its_own(tmp_path / "none", NO_HELPER[state], runs)
++    assert ended.returncode != 0 and not out.exists(), state
++    # the error is the helper's and not the records': with a helper in its place the
++    # same records give seven rows that cannot be read, and the making ends without one
++    ended, out, _ = run_from_a_place_of_its_own(tmp_path / "one", A_HELPER, runs)
++    assert ended.returncode == 0, ended.stderr
++    assert json.loads(out.read_text()) == {row: not_read(NO_SCORES) for row in read.ROWS}
++
++
++def test_what_is_no_function_of_the_file_is_no_helper(
++    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
++) -> None:
++    # A26 (22 (c)); protocol 5 ("function caught_nine_in_ten(spread, margin, n)"). In the
++    # process of whoever calls the reading: an error, and never an end of that process
++    runs = plant(tmp_path / "runs")
++    for number, (state, text) in enumerate(NO_HELPER.items()):
++        file = tmp_path / f"state_{number}" / "power_of_the_rule.py"
++        file.parent.mkdir()
++        if text is not None:
++            file.write_text(text)
++        monkeypatch.setattr(read, "POWER_OF_THE_RULE", file)
++        error = ERROR_OF_THE_FILE.get(state, ImportError)
++        # the error of the reading itself names the file that gave no helper
++        names_the_file = "power_of_the_rule.py" if error is ImportError else None
++        with pytest.raises(error, match=names_the_file):
++            read.frozen_helper()
++        with pytest.raises(error, match=names_the_file):
++            read.reading(runs)
++        # nothing is written beside the file that was loaded
++        left = [path.name for path in file.parent.iterdir()]
++        assert left == ([] if text is None else [file.name]), state
++    # a function that the file writes in one line is a function
++    file = tmp_path / "in_one_line" / "power_of_the_rule.py"
++    file.parent.mkdir()
++    file.write_text("caught_nine_in_ten = lambda spread, margin, n: 0.125\n")
++    monkeypatch.setattr(read, "POWER_OF_THE_RULE", file)
++    assert read.frozen_helper()(0.01, 0.02, 3) == 0.125
++    assert words(read.reading(runs)) == ALL_PASS
++
++
++def test_a_helper_that_fails_in_a_call_makes_the_row_that_asked_a_row_that_cannot_be_read(
++    tmp_path: Path, capsys: pytest.CaptureFixture
++) -> None:
++    # A26 (22 (c)): "the fixed sentence, the error printed; the making reads the other
++    # rows". A row asked where a difference of it has a number of the helper beside it
++    def fails(spread: float, margin: float, n: int) -> float:
++        raise RuntimeError("made up for the call")
++
++    folder = plant(tmp_path)
++    with_a_helper = read.reading(folder, read.Power(quick))
++    asked = [
++        row
++        for row in read.ROWS
++        if any(
++            c["caught_nine_in_ten"] is not None
++            for c in with_a_helper[row]["comparisons"].values()
++        )
++    ]
++    assert asked and "S1" not in asked and words(with_a_helper) == ALL_PASS
++    capsys.readouterr()
++    for number, function in enumerate((fails, lambda spread, margin, n: "no number")):
++        found = read.reading(folder, read.Power(function))
++        printed = capsys.readouterr().out
++        for row in read.ROWS:
++            if row in asked:
++                assert found[row] == not_read(NO_SUCH_FORM), (number, row)
++                assert f"{row} is not read: " in printed
++            else:
++                assert found[row] == with_a_helper[row], (number, row)
++                assert f"{row} is not read" not in printed
++        assert ("RuntimeError: made up for the call" in printed) is (number == 0)
++        assert "made up" not in json.dumps(found) and "no number" not in json.dumps(found)
++    # a result that is no number is no error: nothing stands beside the difference
++    found = read.reading(folder, read.Power(lambda spread, margin, n: NAN))
++    assert words(found) == ALL_PASS
++    assert not [
++        name
++        for entry in found.values()
++        for name, c in entry["comparisons"].items()
++        if c["caught_nine_in_ten"] is not None
++    ]
++
++
++def test_a_helper_that_fails_in_a_call_leaves_the_making_its_exit_code_and_its_reading(
++    tmp_path: Path,
++) -> None:
++    # A26 (22 (c)), as the harness runs a making: the helper was loaded, so the making
++    # ends without an error and writes its reading; the error of the call is printed
++    helper = "def caught_nine_in_ten(spread, margin, n):\n    raise RuntimeError('made up')\n"
++    ended, out, _ = run_from_a_place_of_its_own(tmp_path, helper, plant(tmp_path / "runs"))
++    assert ended.returncode == 0, ended.stderr
++    found = json.loads(out.read_text())
++    assert list(found) == list(read.ROWS) and found["S1"]["word"] == "pass"
++    assert found["S2"] == found["S4"] == not_read(NO_SUCH_FORM)
++    assert "S2 is not read: RuntimeError: made up" in ended.stdout
++
++
++def test_a_helper_that_ends_the_process_in_a_call_leaves_no_reading(tmp_path: Path) -> None:
++    # no text decides it (SILENCES.md, B9): the harder reading, by which no word comes
++    # from a reading that the helper cut short. With which exit code is not held here
++    helper = "import sys\n\n\ndef caught_nine_in_ten(spread, margin, n):\n    sys.exit(0)\n"
++    ended, out, _ = run_from_a_place_of_its_own(tmp_path, helper, plant(tmp_path / "runs"))
++    assert not out.exists()
+--- a/conftest.py (as it stood, SHA-256 9f5748e1dbac743d5fb0906aea8cf47495c3a845126ef445498ab37d64d9deab)
++++ a/conftest.py (SHA-256 a9c2ccb3eb54813d9900de194c7d43d5ed506124a9c5d2629e0fe3187fd29d00)
+@@ -1,10 +1,11 @@
+ """For the tests of the reading: every folder that a test makes lies below this folder
+-and goes when the tests have ended, and no bytecode is written anywhere."""
++and goes when that test has ended, and no bytecode is written anywhere."""
+ 
+ from __future__ import annotations
+ 
+ import shutil
+ import sys
++from collections.abc import Iterator
+ from pathlib import Path
+ 
+ import pytest
+@@ -18,5 +19,12 @@
+         config.option.basetemp = str(SCRATCH)
+ 
+ 
++@pytest.fixture(autouse=True)
++def the_folder_of_a_test_goes_with_it(tmp_path: Path) -> Iterator[None]:
++    """The planted records of one test at a time lie on the disk, not those of all."""
++    yield
++    shutil.rmtree(tmp_path, ignore_errors=True)
++
++
+ def pytest_sessionfinish(session: pytest.Session) -> None:
+     shutil.rmtree(SCRATCH, ignore_errors=True)

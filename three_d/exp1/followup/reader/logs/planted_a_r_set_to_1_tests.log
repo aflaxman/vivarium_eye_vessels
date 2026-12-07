@@ -1,0 +1,66 @@
+Sat Dec  5 07:14:34 UTC 2026
+................................F.......F....F........................EE [ 82%]
+E....F.F.EEE..F                                                          [100%]
+==================================== ERRORS ====================================
+___ ERROR at setup of test_a_scan_has_the_grid_and_the_parts_of_the_protocol ___
+E   ValueError: The noise of a scan is mixed along depth for r above 0 and below 1; got 1.0.
+_ ERROR at setup of test_the_tail_of_a_formed_family_comes_from_the_signal_above _
+E   ValueError: The noise of a scan is mixed along depth for r above 0 and below 1; got 1.0.
+_ ERROR at setup of test_the_fixed_family_passes_the_checks_as_the_addendum_restates_them _
+E   ValueError: The noise of a scan is mixed along depth for r above 0 and below 1; got 1.0.
+_ ERROR at setup of test_a_scan_carries_the_digests_of_the_makers_code_and_table _
+E   ValueError: The noise of a scan is mixed along depth for r above 0 and below 1; got 1.0.
+___ ERROR at setup of test_the_same_eye_family_and_scan_give_the_same_bytes ____
+E   ValueError: The noise of a scan is mixed along depth for r above 0 and below 1; got 1.0.
+_____ ERROR at setup of test_a_scan_is_the_same_under_a_numpy_that_raises ______
+E   ValueError: The noise of a scan is mixed along depth for r above 0 and below 1; got 1.0.
+=================================== FAILURES ===================================
+E   ValueError: The noise of a scan is mixed along depth for r above 0 and below 1; got 1.0.
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/a_r_set_to_1/three_d/exp1/volumes/volumes.py:808: ValueError: The noise of a scan is mixed along depth for r above 0 and below 1; got 1.0.
+E   AssertionError: assert {'W_um': 30.0...': False, ...} == {'W_um': 30.0...': False, ...}
+      
+      Omitting 10 identical items, use -vv to show
+      Differing items:
+      {'noise_r': 1.0} != {'noise_r': 0.6}
+      Use -v to get more diff
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/a_r_set_to_1/three_d/exp1/volumes/test_volumes.py:162: AssertionError: assert {'W_um': 30.0...': False, ...} == {'W_um': 30.0...': False, ...}
+E   AssertionError: assert (1.0, 1.25, 'max') == (0.6, 1.25, 'max')
+      
+      At index 0 diff: 1.0 != 0.6
+      Use -v to get more diff
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/a_r_set_to_1/three_d/exp1/volumes/test_volumes.py:342: AssertionError: assert (1.0, 1.25, 'max') == (0.6, 1.25, 'max')
+E   ValueError: The noise of a scan is mixed along depth for r above 0 and below 1; got 1.0.
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/a_r_set_to_1/three_d/exp1/volumes/volumes.py:808: ValueError: The noise of a scan is mixed along depth for r above 0 and below 1; got 1.0.
+E   ValueError: The noise of a scan is mixed along depth for r above 0 and below 1; got 1.0.
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/a_r_set_to_1/three_d/exp1/volumes/volumes.py:808: ValueError: The noise of a scan is mixed along depth for r above 0 and below 1; got 1.0.
+E   AssertionError: Traceback (most recent call last):
+        File "<string>", line 15, in <module>
+        File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/pytest_tmp_planted_a_r_set_to_1/test_a_scan_in_another_process0/exp1/volumes/volumes.py", line 1135, in scan
+          else _formed(eye, found)
+               ^^^^^^^^^^^^^^^^^^^
+        File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/pytest_tmp_planted_a_r_set_to_1/test_a_scan_in_another_process0/exp1/volumes/volumes.py", line 1016, in _formed
+          "noise": formed_noise(eye, found),
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/pytest_tmp_planted_a_r_set_to_1/test_a_scan_in_another_process0/exp1/volumes/volumes.py", line 931, in formed_noise
+          return noise_by_zone(eye, found)["noise"]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/pytest_tmp_planted_a_r_set_to_1/test_a_scan_in_another_process0/exp1/volumes/volumes.py", line 888, in noise_by_zone
+          mixer = noise_mixer(r, float(found["noise_p"]), table)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/pytest_tmp_planted_a_r_set_to_1/test_a_scan_in_another_process0/exp1/volumes/volumes.py", line 808, in noise_mixer
+          raise ValueError(
+      ValueError: The noise of a scan is mixed along depth for r above 0 and below 1; got 1.0.
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['/opt/vev/bin/python', '-B', '-c', '\nimport hashlib\nimport json\nimport sys\nopened = []\ndef...er\n    raise ValueError(\nValueError: The noise of a scan is mixed along depth for r above 0 and below 1; got 1.0.\n').returncode
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/a_r_set_to_1/three_d/exp1/volumes/test_volumes.py:1254: AssertionError: Traceback (most recent call last):
+=========================== short test summary info ============================
+FAILED test_joined.py::test_c4_fails_as_built_and_passes_a_formed_family - Va...
+FAILED test_volumes.py::test_the_table_holds_the_numbers_of_addendum_1 - Asse...
+FAILED test_volumes.py::test_every_family_draws_the_same_eleven_numbers_and_uses_its_own
+FAILED test_volumes.py::test_below_the_outer_zone_a_sample_has_a_value_of_its_own
+FAILED test_volumes.py::test_a_scan_with_r_0_and_version_2s_numbers_has_the_bytes_of_the_old_maker
+FAILED test_volumes.py::test_a_scan_in_another_process_and_without_the_truth_makes_the_same_bytes
+6 failed, 75 passed, 6 errors in 101.08s (0:01:41)
+exit 1
+Sat Dec  5 07:16:15 UTC 2026

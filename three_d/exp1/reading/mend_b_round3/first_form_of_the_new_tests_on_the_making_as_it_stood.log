@@ -1,0 +1,62 @@
+        # protocol 4.4: seven rules without learning; a record writes rule r as "rule{r}"
+>       assert read.WORDS_OF_THE_RULES == tuple(f"rule{r}" for r in range(1, 8))
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'read' has no attribute 'WORDS_OF_THE_RULES'
+
+test_read.py:1289: AttributeError
+_____________ test_each_of_the_seven_rules_can_be_the_best_rule[6] _____________
+
+rule = 6
+
+    @pytest.mark.parametrize("rule", [1, 2, 3, 4, 5, 6, 7])
+    def test_each_of_the_seven_rules_can_be_the_best_rule(rule: int) -> None:
+        # protocol 4.4: seven rules without learning; a record writes rule r as "rule{r}"
+>       assert read.WORDS_OF_THE_RULES == tuple(f"rule{r}" for r in range(1, 8))
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'read' has no attribute 'WORDS_OF_THE_RULES'
+
+test_read.py:1289: AttributeError
+_____________ test_each_of_the_seven_rules_can_be_the_best_rule[7] _____________
+
+rule = 7
+
+    @pytest.mark.parametrize("rule", [1, 2, 3, 4, 5, 6, 7])
+    def test_each_of_the_seven_rules_can_be_the_best_rule(rule: int) -> None:
+        # protocol 4.4: seven rules without learning; a record writes rule r as "rule{r}"
+>       assert read.WORDS_OF_THE_RULES == tuple(f"rule{r}" for r in range(1, 8))
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'read' has no attribute 'WORDS_OF_THE_RULES'
+
+test_read.py:1289: AttributeError
+=========================== short test summary info ============================
+FAILED test_read.py::test_the_prior_by_sample_is_the_best_rule_of_no_number
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[floor]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[prior_L.all]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule] - ...
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule0]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule8]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule10]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule07]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule7.0]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule-7]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule+7]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule 7]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule7 ]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[ rule7]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule7\n]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[Rule7]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[RULE7]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule\u0667]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule\uff17]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule7_L.all]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[7] - Ass...
+FAILED test_read.py::test_each_of_the_seven_rules_can_be_the_best_rule[1] - A...
+FAILED test_read.py::test_each_of_the_seven_rules_can_be_the_best_rule[2] - A...
+FAILED test_read.py::test_each_of_the_seven_rules_can_be_the_best_rule[3] - A...
+FAILED test_read.py::test_each_of_the_seven_rules_can_be_the_best_rule[4] - A...
+FAILED test_read.py::test_each_of_the_seven_rules_can_be_the_best_rule[5] - A...
+FAILED test_read.py::test_each_of_the_seven_rules_can_be_the_best_rule[6] - A...
+FAILED test_read.py::test_each_of_the_seven_rules_can_be_the_best_rule[7] - A...
+28 failed, 7 passed, 139 deselected in 3.97s
+exit 0
+Sat Dec  5 17:37:57 UTC 2026

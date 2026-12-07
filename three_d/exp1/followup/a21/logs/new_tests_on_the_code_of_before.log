@@ -1,0 +1,791 @@
+The new and the changed tests on the code of before the build for amendments A21 to A23 (followup/a21/before), Sat Dec  5 11:23:36 UTC 2026
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFF                                            [100%]
+=================================== FAILURES ===================================
+_________ test_the_search_and_the_two_scorers_agree_on_planted_volumes _________
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/tmp_pytest_before/test_the_search_and_the_two_sc0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa6992c92d0>
+
+    def test_the_search_and_the_two_scorers_agree_on_planted_volumes(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+>       job = the_job()
+              ^^^^^^^^^
+
+test_amendments_a21_to_a23.py:155: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def the_job() -> Any:
+        """The script of amendment A21 as a module."""
+>       import rules_against_the_scorers
+E       ModuleNotFoundError: No module named 'rules_against_the_scorers'
+
+test_amendments_a21_to_a23.py:51: ModuleNotFoundError
+________ test_a_score_that_is_no_number_counts_as_the_search_counts_it _________
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/tmp_pytest_before/test_a_score_that_is_no_number0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa698e39f10>
+
+    def test_a_score_that_is_no_number_counts_as_the_search_counts_it(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # addendum 2, 1.4: a score that is no number counts as 0 in the mean of a search.
+        # Without a thick vessel U has no number: the search wrote 0, the mean of the first
+        # scorer's numbers counts each as 0, and scan by scan both sides have no number
+>       job = the_job()
+              ^^^^^^^^^
+
+test_amendments_a21_to_a23.py:199: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def the_job() -> Any:
+        """The script of amendment A21 as a module."""
+>       import rules_against_the_scorers
+E       ModuleNotFoundError: No module named 'rules_against_the_scorers'
+
+test_amendments_a21_to_a23.py:51: ModuleNotFoundError
+____ test_the_numbers_of_the_job_are_those_of_the_search_and_of_the_freeze _____
+
+    def test_the_numbers_of_the_job_are_those_of_the_search_and_of_the_freeze() -> None:
+>       job = the_job()
+              ^^^^^^^^^
+
+test_amendments_a21_to_a23.py:230: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def the_job() -> Any:
+        """The script of amendment A21 as a module."""
+>       import rules_against_the_scorers
+E       ModuleNotFoundError: No module named 'rules_against_the_scorers'
+
+test_amendments_a21_to_a23.py:51: ModuleNotFoundError
+______ test_a_number_of_the_search_that_moved_by_2e_6_stops_the_test_eyes ______
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/tmp_pytest_before/test_a_number_of_the_search_th0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa6898cdad0>
+
+    def test_a_number_of_the_search_that_moved_by_2e_6_stops_the_test_eyes(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+>       job = the_job()
+              ^^^^^^^^^
+
+test_amendments_a21_to_a23.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def the_job() -> Any:
+        """The script of amendment A21 as a module."""
+>       import rules_against_the_scorers
+E       ModuleNotFoundError: No module named 'rules_against_the_scorers'
+
+test_amendments_a21_to_a23.py:51: ModuleNotFoundError
+_____ test_a_number_of_the_second_scorer_that_moved_is_named_with_its_scan _____
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/tmp_pytest_before/test_a_number_of_the_second_sc0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa6898b1810>
+
+    def test_a_number_of_the_second_scorer_that_moved_is_named_with_its_scan(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+>       job = the_job()
+              ^^^^^^^^^
+
+test_amendments_a21_to_a23.py:284: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def the_job() -> Any:
+        """The script of amendment A21 as a module."""
+>       import rules_against_the_scorers
+E       ModuleNotFoundError: No module named 'rules_against_the_scorers'
+
+test_amendments_a21_to_a23.py:51: ModuleNotFoundError
+___________ test_a_rule_that_one_side_does_not_have_is_a_difference ____________
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/tmp_pytest_before/test_a_rule_that_one_side_does0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa6897c32d0>
+
+    def test_a_rule_that_one_side_does_not_have_is_a_difference(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+>       job = the_job()
+              ^^^^^^^^^
+
+test_amendments_a21_to_a23.py:343: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def the_job() -> Any:
+        """The script of amendment A21 as a module."""
+>       import rules_against_the_scorers
+E       ModuleNotFoundError: No module named 'rules_against_the_scorers'
+
+test_amendments_a21_to_a23.py:51: ModuleNotFoundError
+____________ test_the_job_reads_the_threshold_eye_and_nothing_else _____________
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/tmp_pytest_before/test_the_job_reads_the_thresho0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa689710fd0>
+
+    def test_the_job_reads_the_threshold_eye_and_nothing_else(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+>       job = the_job()
+              ^^^^^^^^^
+
+test_amendments_a21_to_a23.py:391: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def the_job() -> Any:
+        """The script of amendment A21 as a module."""
+>       import rules_against_the_scorers
+E       ModuleNotFoundError: No module named 'rules_against_the_scorers'
+
+test_amendments_a21_to_a23.py:51: ModuleNotFoundError
+_ test_the_job_on_the_held_scan_of_eye_6006_with_the_second_scorer_in_its_own_process _
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/tmp_pytest_before/test_the_job_on_the_held_scan_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa689708d90>
+
+    def test_the_job_on_the_held_scan_of_eye_6006_with_the_second_scorer_in_its_own_process(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # the whole job on a made volume of the threshold eye (a simulated prototype eye;
+        # held scan 0, instrument seed 600600), rule 1: the second scorer runs as the job
+        # starts it, with the instrument's cells, held to the role that reads no test eye
+        pytest.importorskip("vivarium_eye_vessels.octa", reason="needs the instrument's Python")
+        scan = places.volume_path(places.EYE_THRESHOLD, places.TEST_FAMILY, 0)
+        if not scan.exists() or not places.truth_path(places.EYE_THRESHOLD).exists():
+            pytest.skip("the held scan 0 of eye 6006 is not in the cache")
+>       job = the_job()
+              ^^^^^^^^^
+
+test_amendments_a21_to_a23.py:437: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def the_job() -> Any:
+        """The script of amendment A21 as a module."""
+>       import rules_against_the_scorers
+E       ModuleNotFoundError: No module named 'rules_against_the_scorers'
+
+test_amendments_a21_to_a23.py:51: ModuleNotFoundError
+___ test_the_queue_plans_the_job_before_the_test_eyes_and_asks_for_its_file ____
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/tmp_pytest_before/test_the_queue_plans_the_job_b0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa68987f1d0>
+capsys = <_pytest.capture.CaptureFixture object at 0x7fa68987edd0>
+
+    def test_the_queue_plans_the_job_before_the_test_eyes_and_asks_for_its_file(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
+    ) -> None:
+>       job = the_job()
+              ^^^^^^^^^
+
+test_amendments_a21_to_a23.py:462: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def the_job() -> Any:
+        """The script of amendment A21 as a module."""
+>       import rules_against_the_scorers
+E       ModuleNotFoundError: No module named 'rules_against_the_scorers'
+
+test_amendments_a21_to_a23.py:51: ModuleNotFoundError
+___ test_the_queue_stops_at_the_job_while_the_search_and_the_scorers_differ ____
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/tmp_pytest_before/test_the_queue_stops_at_the_jo0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa689f97c90>
+capsys = <_pytest.capture.CaptureFixture object at 0x7fa689f94890>
+
+    def test_the_queue_stops_at_the_job_while_the_search_and_the_scorers_differ(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
+    ) -> None:
+>       job = the_job()
+              ^^^^^^^^^
+
+test_amendments_a21_to_a23.py:535: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def the_job() -> Any:
+        """The script of amendment A21 as a module."""
+>       import rules_against_the_scorers
+E       ModuleNotFoundError: No module named 'rules_against_the_scorers'
+
+test_amendments_a21_to_a23.py:51: ModuleNotFoundError
+_ test_the_freeze_takes_the_digest_of_the_jobs_file_as_of_the_scorers_comparison _
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/tmp_pytest_before/test_the_freeze_takes_the_dige0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa6898ded50>
+
+    def test_the_freeze_takes_the_digest_of_the_jobs_file_as_of_the_scorers_comparison(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+>       job = the_job()
+              ^^^^^^^^^
+
+test_amendments_a21_to_a23.py:568: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def the_job() -> Any:
+        """The script of amendment A21 as a module."""
+>       import rules_against_the_scorers
+E       ModuleNotFoundError: No module named 'rules_against_the_scorers'
+
+test_amendments_a21_to_a23.py:51: ModuleNotFoundError
+_______________ test_the_form_of_the_file_that_fixes_the_reading _______________
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/tmp_pytest_before/test_the_form_of_the_file_that0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa689fe9e10>
+
+    def test_the_form_of_the_file_that_fixes_the_reading(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+>       path, root = own_reading(tmp_path, monkeypatch)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_amendments_a21_to_a23.py:595: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/tmp_pytest_before/test_the_form_of_the_file_that0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa689fe9e10>
+
+    def own_reading(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, Path]:
+        """A made-up reading below a folder of the test: the file and its folder."""
+        root = tmp_path / "exp"
+        root.mkdir()
+        path = made_up.reading(root)
+        monkeypatch.setattr(places, "READING", path)
+>       monkeypatch.setattr(places, "READING_ROOT", root)
+E       AttributeError: <module 'places' from '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/on_the_code_of_before/three_d/exp1/harness/places.py'> has no attribute 'READING_ROOT'
+
+test_amendments_a21_to_a23.py:588: AttributeError
+_ test_a_named_file_that_changed_or_went_is_refused_by_queue_freeze_and_print __
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/tmp_pytest_before/test_a_named_file_that_changed0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa689770c10>
+capsys = <_pytest.capture.CaptureFixture object at 0x7fa689773e10>
+
+    def test_a_named_file_that_changed_or_went_is_refused_by_queue_freeze_and_print(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
+    ) -> None:
+        runs = tmp_path / "runs"
+        runs.mkdir()
+        monkeypatch.setenv("EXP3D_RUNS", str(runs))
+        monkeypatch.setattr(sys, "argv", ["print_scores.py"])
+>       _, root = own_reading(tmp_path, monkeypatch)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_amendments_a21_to_a23.py:665: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/tmp_pytest_before/test_a_named_file_that_changed0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa689770c10>
+
+    def own_reading(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, Path]:
+        """A made-up reading below a folder of the test: the file and its folder."""
+        root = tmp_path / "exp"
+        root.mkdir()
+        path = made_up.reading(root)
+        monkeypatch.setattr(places, "READING", path)
+>       monkeypatch.setattr(places, "READING_ROOT", root)
+E       AttributeError: <module 'places' from '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/on_the_code_of_before/three_d/exp1/harness/places.py'> has no attribute 'READING_ROOT'
+
+test_amendments_a21_to_a23.py:588: AttributeError
+_________ test_the_command_that_prints_refuses_before_it_runs_a_making _________
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/tmp_pytest_before/test_the_command_that_prints_r0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa689729ad0>
+capsys = <_pytest.capture.CaptureFixture object at 0x7fa68972a890>
+
+    def test_the_command_that_prints_refuses_before_it_runs_a_making(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
+    ) -> None:
+        monkeypatch.setenv("EXP3D_RUNS", str(tmp_path))
+        monkeypatch.setattr(sys, "argv", ["print_scores.py"])
+        ran = []
+>       monkeypatch.setattr(print_scores, "run_making", lambda *asked: ran.append(asked))
+E       AttributeError: <module 'print_scores' from '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/on_the_code_of_before/three_d/exp1/harness/print_scores.py'> has no attribute 'run_making'
+
+test_amendments_a21_to_a23.py:712: AttributeError
+______ test_a_making_is_run_by_the_command_itself_in_a_process_of_its_own ______
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/tmp_pytest_before/test_a_making_is_run_by_the_co0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa689770410>
+capsys = <_pytest.capture.CaptureFixture object at 0x7fa689770250>
+
+    def test_a_making_is_run_by_the_command_itself_in_a_process_of_its_own(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
+    ) -> None:
+        monkeypatch.setenv("EXP3D_RUNS", str(tmp_path))
+        monkeypatch.setenv("EXP3D_JOB", places.QUEUE_JOB + "made up")
+        monkeypatch.setattr(sys, "argv", ["print_scores.py"])
+        made_up_runs(tmp_path)
+        assert freeze.freeze(tmp_path)[0]
+        calls = []
+        call = subprocess.call
+    
+        def noted(command: list[str], **how: Any) -> int:
+            calls.append((command, how))
+            return call(command, **how)
+    
+>       monkeypatch.setattr(print_scores.subprocess, "call", noted)
+                            ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'print_scores' has no attribute 'subprocess'
+
+test_amendments_a21_to_a23.py:758: AttributeError
+_ test_a_making_that_fails_or_writes_no_rows_is_named_and_no_score_is_printed __
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/tmp_pytest_before/test_a_making_that_fails_or_wr0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa68988b310>
+capsys = <_pytest.capture.CaptureFixture object at 0x7fa68988a0d0>
+
+    def test_a_making_that_fails_or_writes_no_rows_is_named_and_no_score_is_printed(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
+    ) -> None:
+        monkeypatch.setenv("EXP3D_RUNS", str(tmp_path))
+        monkeypatch.setattr(sys, "argv", ["print_scores.py"])
+        made_up_runs(tmp_path)
+        assert freeze.freeze(tmp_path)[0]
+        for planted, said in (
+            ("an error", "making 2 ended with an error (exit 1"),
+            ("nothing", "making 2 wrote no JSON into"),
+            ("this is no JSON", "making 2 wrote no JSON into"),
+            ([1, 2], "making 2 wrote no JSON object with one entry a row"),
+            ({}, "making 2 wrote no JSON object with one entry a row"),
+            ({"S1": {"mean": 0.5}}, "making 2 gives no entry with the key 'word' for ['S1']"),
+            ({"S1": "pass"}, "making 2 gives no entry with the key 'word' for ['S1']"),
+        ):
+            made_up.what_a_making_gives(tmp_path, 2, planted)
+            assert print_scores.main() == 2, planted
+            printed = capsys.readouterr().out
+>           assert said in printed and printed.startswith("No score is printed: "), planted
+E           AssertionError: an error
+E           assert ('making 2 ended with an error (exit 1' in 'The two makings of the reading have not been held against each other on the records (addendum 2, section 4, point 5): no score is printed.\n')
+
+test_amendments_a21_to_a23.py:811: AssertionError
+__ test_two_makings_that_differ_in_one_number_print_its_name_and_nothing_else __
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/tmp_pytest_before/test_two_makings_that_differ_i0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa6898baed0>
+capsys = <_pytest.capture.CaptureFixture object at 0x7fa6898b9f10>
+
+    def test_two_makings_that_differ_in_one_number_print_its_name_and_nothing_else(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
+    ) -> None:
+        monkeypatch.setenv("EXP3D_RUNS", str(tmp_path))
+        monkeypatch.setattr(sys, "argv", ["print_scores.py"])
+        made_up_runs(tmp_path)
+        assert freeze.freeze(tmp_path)[0]
+        rows = {
+            "S1": {"word": "pass", "mean": 0.25, "d": [0.3, 0.2]},
+            "S2": {"word": "not decided", "mean": 0.01},
+        }
+        made_up.what_a_making_gives(tmp_path, 1, rows)
+        other = json.loads(json.dumps(rows))
+        other["S1"]["d"][1] = 0.2 + 2e-9
+        made_up.what_a_making_gives(tmp_path, 2, other)
+>       assert print_scores.main() == 3
+E       assert 2 == 3
+E        +  where 2 = <function main at 0x7fa68a852160>()
+E        +    where <function main at 0x7fa68a852160> = print_scores.main
+
+test_amendments_a21_to_a23.py:843: AssertionError
+----------------------------- Captured stdout call -----------------------------
+The two makings of the reading have not been held against each other on the records (addendum 2, section 4, point 5): no score is printed.
+__________ test_the_bytes_of_the_cache_are_held_against_its_own_list ___________
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/tmp_pytest_before/test_the_bytes_of_the_cache_ar0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa6897c23d0>
+
+    def test_the_bytes_of_the_cache_are_held_against_its_own_list(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        cache = tmp_path / "cache"
+        monkeypatch.setenv("EXP3D_CACHE", str(cache))
+        files = made_up.cache(cache)
+>       held = places.cache_held(with_the_test_eyes=True)
+               ^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'places' has no attribute 'cache_held'
+
+test_amendments_a21_to_a23.py:870: AttributeError
+_ test_the_start_of_the_queue_opens_no_file_of_a_test_eye_and_the_freeze_holds_all _
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/tmp_pytest_before/test_the_start_of_the_queue_op0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa689712850>
+
+    def test_the_start_of_the_queue_opens_no_file_of_a_test_eye_and_the_freeze_holds_all(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        cache, runs = tmp_path / "cache", tmp_path / "runs"
+        runs.mkdir()
+        monkeypatch.setenv("EXP3D_CACHE", str(cache))
+        monkeypatch.setenv("EXP3D_RUNS", str(runs))
+        made_up.cache(cache)
+        of_test_eyes = ["truth/field6008.npz", "volumes/held/field6007_q0.npz"]
+        opened = []
+        digest = places.sha256_of
+    
+        def noted(path: str | Path) -> str:
+            opened.append(Path(path).relative_to(cache).as_posix())
+            return digest(path)
+    
+        monkeypatch.setattr(places, "sha256_of", noted)
+        # addendum 2, section 7: the freeze may take the digest of a file of a test eye;
+        # the start of the queue is none of the processes that may open one
+>       assert run_queue.cache_refusal_at_the_start() is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'run_queue' has no attribute 'cache_refusal_at_the_start'
+
+test_amendments_a21_to_a23.py:934: AttributeError
+_ test_the_freeze_holds_the_list_of_the_cache_against_the_first_start_of_the_queue _
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/tmp_pytest_before/test_the_freeze_holds_the_list0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa6897a4810>
+
+    def test_the_freeze_holds_the_list_of_the_cache_against_the_first_start_of_the_queue(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        cache, runs = tmp_path / "cache", tmp_path / "runs"
+        monkeypatch.setenv("EXP3D_CACHE", str(cache))
+        monkeypatch.setenv("EXP3D_RUNS", str(runs))
+        monkeypatch.setattr(run_queue, "BUDGET", tmp_path / "budget.txt")
+        files = made_up.cache(cache)
+        start = run_queue.write_first_start()
+>       assert start["cache_digests_sha256"] == places.sha256_of(cache / "digests.json")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'cache_digests_sha256'
+
+test_amendments_a21_to_a23.py:973: KeyError
+___________ test_the_reading_is_fixed_by_a_file_that_names_its_files ___________
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/tmp_pytest_before/test_the_reading_is_fixed_by_a0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa6898dfc90>
+
+    def test_the_reading_is_fixed_by_a_file_that_names_its_files(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        path = tmp_path / "reading.sha256"
+        monkeypatch.setattr(places, "READING", path)
+>       monkeypatch.setattr(places, "READING_ROOT", tmp_path)
+E       AttributeError: <module 'places' from '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/on_the_code_of_before/three_d/exp1/harness/places.py'> has no attribute 'READING_ROOT'
+
+test_addendum_2.py:215: AttributeError
+_ test_the_freeze_takes_the_digest_of_the_reading_and_does_not_end_without_it __
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/tmp_pytest_before/test_the_freeze_takes_the_dige1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa6898e9ad0>
+capsys = <_pytest.capture.CaptureFixture object at 0x7fa6898e8790>
+
+    def test_the_freeze_takes_the_digest_of_the_reading_and_does_not_end_without_it(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
+    ) -> None:
+        monkeypatch.setenv("EXP3D_RUNS", str(tmp_path))
+        made_up_runs(tmp_path)
+        reading = places.READING
+        kept = reading.read_text()
+        reading.unlink()
+        ended, lines = freeze.freeze(tmp_path)
+        assert not ended and not (tmp_path / "QUEUE_ENDED").exists()
+        assert "the reading of the scores is not fixed" in "\n".join(lines)
+        assert not (tmp_path / "scores.json").exists()
+        reading.write_text(kept)
+        # the file is another one than when the first job on the test eyes started
+        (tmp_path / "test_eyes_begun.json").write_text(
+            json.dumps({"cut": 0, "reading_sha256": "0" * 64})
+        )
+        ended, lines = freeze.freeze(tmp_path)
+        assert not ended and "is not the file that stood" in "\n".join(lines)
+        (tmp_path / "test_eyes_begun.json").write_text(
+            json.dumps({"cut": 0, "reading_sha256": places.sha256_of(reading)})
+        )
+        ended, _ = freeze.freeze(tmp_path)
+        assert ended
+        frozen = json.loads((tmp_path / "freeze.json").read_text())
+        assert frozen["reading_sha256"] == places.sha256_of(reading)
+        assert frozen["reading"]["as_when_the_test_eyes_were_first_read"] is True
+        # the command that prints scores refuses without the file, and with another one
+        monkeypatch.setattr(sys, "argv", ["print_scores.py"])
+        reading.write_text(kept + "# changed after the freeze\n")
+        assert print_scores.main() == 2
+        printed = capsys.readouterr().out
+        assert "not the file whose digest the freeze took" in printed
+        assert str(SECRET) not in printed and "0.1235" not in printed
+        reading.unlink()
+        assert print_scores.main() == 2
+        assert "The reading of the scores is not fixed" in capsys.readouterr().out
+        reading.write_text(kept)
+>       assert print_scores.main() == 0
+E       assert 2 == 0
+E        +  where 2 = <function main at 0x7fa68a852160>()
+E        +    where <function main at 0x7fa68a852160> = print_scores.main
+
+test_addendum_2.py:265: AssertionError
+----------------------------- Captured stdout call -----------------------------
+The two makings of the reading have not been held against each other on the records (addendum 2, section 4, point 5): no score is printed.
+_ test_the_two_makings_are_held_against_each_other_before_any_score_is_printed _
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/tmp_pytest_before/test_the_two_makings_are_held_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa689ff7710>
+capsys = <_pytest.capture.CaptureFixture object at 0x7fa689ff5e90>
+
+    def test_the_two_makings_are_held_against_each_other_before_any_score_is_printed(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
+    ) -> None:
+        monkeypatch.setenv("EXP3D_RUNS", str(tmp_path))
+        made_up_runs(tmp_path)
+        assert freeze.freeze(tmp_path)[0]
+        # what a making gave is not taken by hand any more (amendment A22, point 2)
+        monkeypatch.setattr(sys, "argv", ["print_scores.py", "--makings", "a.json", "b.json"])
+>       assert print_scores.main() == 2
+               ^^^^^^^^^^^^^^^^^^^
+
+test_addendum_2.py:276: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+print_scores.py:143: in main
+    makings = [json.loads(Path(path).read_text()) for path in args.makings]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+print_scores.py:143: in <listcomp>
+    makings = [json.loads(Path(path).read_text()) for path in args.makings]
+                          ^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('a.json'), mode = 'r', buffering = -1, encoding = 'utf-8'
+errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'a.json'
+
+/usr/lib/python3.11/pathlib.py:1044: FileNotFoundError
+_ test_no_job_on_the_test_eyes_without_the_reading_or_while_the_scorers_disagree _
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/tmp_pytest_before/test_no_job_on_the_test_eyes_w0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa689fa97d0>
+
+    def test_no_job_on_the_test_eyes_without_the_reading_or_while_the_scorers_disagree(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        runs = tmp_path / "runs"
+        runs.mkdir()
+        monkeypatch.setenv("EXP3D_RUNS", str(runs))
+        reading = tmp_path / "reading.sha256"
+        monkeypatch.setattr(places, "READING", reading)
+>       monkeypatch.setattr(places, "READING_ROOT", tmp_path)
+E       AttributeError: <module 'places' from '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/on_the_code_of_before/three_d/exp1/harness/places.py'> has no attribute 'READING_ROOT'
+
+test_addendum_2.py:429: AttributeError
+_ test_the_queue_stops_before_the_first_job_on_the_test_eyes_without_the_reading _
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/tmp_pytest_before/test_the_queue_stops_before_th0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa689868b90>
+
+    def test_the_queue_stops_before_the_first_job_on_the_test_eyes_without_the_reading(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        runs = tmp_path / "runs"
+        monkeypatch.setenv("EXP3D_RUNS", str(runs))
+        monkeypatch.setattr(run_queue, "BUDGET", tmp_path / "budget.txt")
+        reading = tmp_path / "reading.sha256"
+        monkeypatch.setattr(places, "READING", reading)
+>       monkeypatch.setattr(places, "READING_ROOT", tmp_path)
+E       AttributeError: <module 'places' from '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/on_the_code_of_before/three_d/exp1/harness/places.py'> has no attribute 'READING_ROOT'
+
+test_addendum_2.py:481: AttributeError
+__________ test_the_freeze_ends_the_queue_where_the_two_scorers_agree __________
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/tmp_pytest_before/test_the_freeze_ends_the_queue0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa689f58bd0>
+capsys = <_pytest.capture.CaptureFixture object at 0x7fa689f59c50>
+
+    def test_the_freeze_ends_the_queue_where_the_two_scorers_agree(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
+    ) -> None:
+        monkeypatch.setenv("EXP3D_RUNS", str(tmp_path))
+        made_up_runs(tmp_path)
+        ended, lines = freeze.freeze(tmp_path)
+        assert (
+            ended and (tmp_path / "QUEUE_ENDED").exists() and (tmp_path / "scores.json").exists()
+        )
+        assert not (tmp_path / "SCORERS_DISAGREE.json").exists()
+        assert str(SECRET) not in "\n".join(lines)
+        frozen = json.loads((tmp_path / "freeze.json").read_text())
+        assert frozen["queue_ended"] and frozen["two_scorers"]["agree"]
+        assert frozen["two_scorers"]["numbers_compared"] == 8
+        # stage R reads R or R0 by what the real files hold: the freeze holds both alike
+        for arm in ("R", "R0"):
+            for name in (
+                "weights.pt",
+                "record.json",
+                "answers_own/held_field6007_q0.npz",
+                "test_answers_own/held_field6007_q0.npz",
+            ):
+                path = tmp_path / f"{arm}_s0" / name
+                assert frozen["files"][f"{arm}_s0/{name}"] == places.sha256_of(path)
+        monkeypatch.setattr("sys.argv", ["print_scores.py"])
+>       assert print_scores.main() == 0
+E       assert 2 == 0
+E        +  where 2 = <function main at 0x7fa68a852160>()
+E        +    where <function main at 0x7fa68a852160> = print_scores.main
+
+test_freeze.py:206: AssertionError
+----------------------------- Captured stdout call -----------------------------
+The two makings of the reading have not been held against each other on the records (addendum 2, section 4, point 5): no score is printed.
+_ test_where_the_two_scorers_disagree_the_queue_has_not_ended_and_no_score_is_printed _
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/tmp_pytest_before/test_where_the_two_scorers_dis0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa689e049d0>
+capsys = <_pytest.capture.CaptureFixture object at 0x7fa689e06290>
+
+    def test_where_the_two_scorers_disagree_the_queue_has_not_ended_and_no_score_is_printed(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
+    ) -> None:
+        # first gate, fault 8
+        monkeypatch.setenv("EXP3D_RUNS", str(tmp_path))
+        monkeypatch.setattr("sys.argv", ["print_scores.py"])
+        made_up_runs(tmp_path, l_by_the_second=SECRET + 0.001)
+        ended, lines = freeze.freeze(tmp_path)
+        said = "\n".join(lines)
+        assert not ended and not (tmp_path / "QUEUE_ENDED").exists()
+        assert not (tmp_path / "scores.json").exists() and not (tmp_path / "freeze.json").exists()
+        # the disagreement is printed with its run, its volume, its score and its size
+        assert "THE QUEUE HAS NOT ENDED" in said
+        assert (
+            f"run {tmp_path / 'R0_s0' / 'test_answers_own'}, volume held_field6007_q0, L.all"
+            in said
+        )
+        assert "differs by 0.001" in said
+        assert str(SECRET) not in said and "0.124" not in said
+        held = json.loads((tmp_path / "SCORERS_DISAGREE.json").read_text())
+        assert [one["score"] for one in held["numbers_apart"]] == ["L.all"]
+        assert str(SECRET) not in (tmp_path / "SCORERS_DISAGREE.json").read_text()
+        # the digests of weights and answers are kept all the same
+        kept = [path for path in tmp_path.glob("freeze_not_ended_*.json")]
+        assert len(kept) == 1
+        frozen = json.loads(kept[0].read_text())
+        assert not frozen["queue_ended"] and "R0_s0/weights.pt" in frozen["files"]
+        assert freeze.main() == 1
+        # the command that prints scores prints none
+        capsys.readouterr()
+        assert print_scores.main() == 2
+        printed = capsys.readouterr().out
+        assert "has not ended" in printed and str(SECRET) not in printed
+        # ... also if somebody writes the file QUEUE_ENDED by hand
+        (tmp_path / "QUEUE_ENDED").write_text("by hand\n")
+        assert print_scores.main() == 2
+        assert str(SECRET) not in capsys.readouterr().out
+        # and no making of the reading was run on these records (amendment A23, point 2)
+>       assert not (tmp_path / print_scores.MAKINGS_FOLDER).exists()
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'print_scores' has no attribute 'MAKINGS_FOLDER'
+
+test_freeze.py:248: AttributeError
+___ test_the_start_of_the_queue_holds_what_stands_against_what_the_gate_saw ____
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/tmp_pytest_before/test_the_start_of_the_queue_ho0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa689f34cd0>
+
+    def test_the_start_of_the_queue_holds_what_stands_against_what_the_gate_saw(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # first gate, faults 7 and 9: the addenda, the maker, the cache's list and index
+        cache = tmp_path / "cache"
+        (cache / "truth").mkdir(parents=True)
+        (cache / "truth" / "field6001.npz").write_bytes(b"made-up bytes")
+        listed = {"files": {"truth/field6001.npz": hashlib.sha256(b"made-up bytes").hexdigest()}}
+        (cache / "digests.json").write_text(json.dumps(listed))
+        (cache / "index.csv").write_text("file\n")
+        monkeypatch.setattr(places, "GATE", tmp_path)
+        monkeypatch.setenv("EXP3D_CACHE", str(cache))
+        in_force = places.addenda_in_force()
+        assert in_force, "this test needs an addendum with its digest file"
+        ready = tmp_path / "READY_FOR_THE_CACHE.md"
+        ready.write_text(
+            f"protocol.md {places.PROTOCOL_SHA256}\n"
+            + "".join(f"{entry['file']} {entry['sha256']}\n" for entry in in_force)
+        )
+        monkeypatch.setattr(places, "READY", ready)
+        seen = {
+            "passes": True,
+            "few_volumes_only": False,
+            "protocol_sha256": places.sha256_of(places.PROTOCOL),
+            "addenda_in_force": in_force,
+            "ready_for_the_cache_sha256": places.sha256_of(ready),
+            "maker_sha256": places.maker_digest()["maker_sha256"],
+            "cache_digests_sha256": places.sha256_of(cache / "digests.json"),
+            "cache_index_sha256": places.sha256_of(cache / "index.csv"),
+        }
+    
+        def allows(**changed: object) -> str | None:
+            (tmp_path / "gate.json").write_text(json.dumps({**seen, **changed}))
+            return run_queue.gate_allows()
+    
+        assert allows() is None
+        # amendment A22, point 3: the bytes of the cache against the cache's own list
+        (cache / "truth" / "field6001.npz").write_bytes(b"made-up bytez")
+        refused = allows() or ""
+>       assert "another SHA-256 than the list names: truth/field6001.npz" in refused
+E       AssertionError: assert 'another SHA-256 than the list names: truth/field6001.npz' in ''
+
+test_harness.py:462: AssertionError
+______ test_the_dry_run_prints_every_job_with_its_steps_volumes_and_hours ______
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/tmp_pytest_before/test_the_dry_run_prints_every_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa689e34d50>
+capsys = <_pytest.capture.CaptureFixture object at 0x7fa689e34710>
+
+    def test_the_dry_run_prints_every_job_with_its_steps_volumes_and_hours(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
+    ) -> None:
+        monkeypatch.setenv("EXP3D_RUNS", str(tmp_path))
+        assert run_queue.dry_run(0) == 0
+        printed = capsys.readouterr().out
+        lines = printed.splitlines()
+        jobs = run_queue.plan(0, assume_trained_out=True)
+        # addendum 2, section 2: two jobs more, which hold the two scorers against each other
+        # on the threshold fields before the first job on the test eyes; amendment A21, point
+        # 1: one more, which holds the numbers of the search of the rules against both
+>       assert len(jobs) == 1 + 6 + 6 + 8 + 1 + 12 + 24 + 2 + 1 + 1 + 24 + 1 + 1
+E       AssertionError: assert 87 == ((((((((((((1 + 6) + 6) + 8) + 1) + 12) + 24) + 2) + 1) + 1) + 24) + 1) + 1)
+E        +  where 87 = len([{'name': 'rules: search on eye 6006', 'kind': 'rules', 'command': ['/tmp/claude-0/-home-user-vivarium-eye-vessels/28a...he_code_of_before/octa/eval/venv/bin/python', '-B', 'train.py', '2D-P', '1', '--steps', ...], 'done': False, ...}, ...])
+
+test_harness.py:793: AssertionError
+=========================== short test summary info ============================
+FAILED test_amendments_a21_to_a23.py::test_the_search_and_the_two_scorers_agree_on_planted_volumes
+FAILED test_amendments_a21_to_a23.py::test_a_score_that_is_no_number_counts_as_the_search_counts_it
+FAILED test_amendments_a21_to_a23.py::test_the_numbers_of_the_job_are_those_of_the_search_and_of_the_freeze
+FAILED test_amendments_a21_to_a23.py::test_a_number_of_the_search_that_moved_by_2e_6_stops_the_test_eyes
+FAILED test_amendments_a21_to_a23.py::test_a_number_of_the_second_scorer_that_moved_is_named_with_its_scan
+FAILED test_amendments_a21_to_a23.py::test_a_rule_that_one_side_does_not_have_is_a_difference
+FAILED test_amendments_a21_to_a23.py::test_the_job_reads_the_threshold_eye_and_nothing_else
+FAILED test_amendments_a21_to_a23.py::test_the_job_on_the_held_scan_of_eye_6006_with_the_second_scorer_in_its_own_process
+FAILED test_amendments_a21_to_a23.py::test_the_queue_plans_the_job_before_the_test_eyes_and_asks_for_its_file
+FAILED test_amendments_a21_to_a23.py::test_the_queue_stops_at_the_job_while_the_search_and_the_scorers_differ
+FAILED test_amendments_a21_to_a23.py::test_the_freeze_takes_the_digest_of_the_jobs_file_as_of_the_scorers_comparison
+FAILED test_amendments_a21_to_a23.py::test_the_form_of_the_file_that_fixes_the_reading
+FAILED test_amendments_a21_to_a23.py::test_a_named_file_that_changed_or_went_is_refused_by_queue_freeze_and_print
+FAILED test_amendments_a21_to_a23.py::test_the_command_that_prints_refuses_before_it_runs_a_making
+FAILED test_amendments_a21_to_a23.py::test_a_making_is_run_by_the_command_itself_in_a_process_of_its_own
+FAILED test_amendments_a21_to_a23.py::test_a_making_that_fails_or_writes_no_rows_is_named_and_no_score_is_printed
+FAILED test_amendments_a21_to_a23.py::test_two_makings_that_differ_in_one_number_print_its_name_and_nothing_else
+FAILED test_amendments_a21_to_a23.py::test_the_bytes_of_the_cache_are_held_against_its_own_list
+FAILED test_amendments_a21_to_a23.py::test_the_start_of_the_queue_opens_no_file_of_a_test_eye_and_the_freeze_holds_all
+FAILED test_amendments_a21_to_a23.py::test_the_freeze_holds_the_list_of_the_cache_against_the_first_start_of_the_queue
+FAILED test_addendum_2.py::test_the_reading_is_fixed_by_a_file_that_names_its_files
+FAILED test_addendum_2.py::test_the_freeze_takes_the_digest_of_the_reading_and_does_not_end_without_it
+FAILED test_addendum_2.py::test_the_two_makings_are_held_against_each_other_before_any_score_is_printed
+FAILED test_addendum_2.py::test_no_job_on_the_test_eyes_without_the_reading_or_while_the_scorers_disagree
+FAILED test_addendum_2.py::test_the_queue_stops_before_the_first_job_on_the_test_eyes_without_the_reading
+FAILED test_freeze.py::test_the_freeze_ends_the_queue_where_the_two_scorers_agree
+FAILED test_freeze.py::test_where_the_two_scorers_disagree_the_queue_has_not_ended_and_no_score_is_printed
+FAILED test_harness.py::test_the_start_of_the_queue_holds_what_stands_against_what_the_gate_saw
+FAILED test_harness.py::test_the_dry_run_prints_every_job_with_its_steps_volumes_and_hours
+29 failed in 1.80s
+exit 1
+Sat Dec  5 11:23:38 UTC 2026

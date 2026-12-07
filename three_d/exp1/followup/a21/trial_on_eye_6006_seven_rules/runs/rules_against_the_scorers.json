@@ -1,0 +1,49 @@
+{
+ "what": "the numbers by which the search of the seven rules chose, held against both scorers on the threshold eye before any test eye is read (amendment A21, point 1; addendum 2, section 2): the search against the first scorer in the mean over the scans, the search made again against the first scorer and the first scorer against the second scan by scan, each to 1e-6; no value of a score",
+ "written": "2026-12-05T11:22:05Z",
+ "agree": true,
+ "verdict": "agree",
+ "field": 6006,
+ "family": "held",
+ "scans": [
+  0
+ ],
+ "rules": [
+  "rule1",
+  "rule2",
+  "rule3",
+  "rule4",
+  "rule5",
+  "rule6",
+  "rule7"
+ ],
+ "search_sha256": "a7873702462ba908b52473b38be0003baf3cb5475f4f38bba957eb3114253e39",
+ "numbers_compared": 84,
+ "largest_difference": 0.0,
+ "held": {
+  "the search against the first scorer": {
+   "numbers_compared": 28,
+   "largest_difference": 0.0
+  },
+  "the search made again against the first scorer": {
+   "numbers_compared": 28,
+   "largest_difference": 0.0
+  },
+  "the first scorer against the second": {
+   "numbers_compared": 28,
+   "largest_difference": 0.0
+  }
+ },
+ "numbers_apart": [],
+ "numbers_that_are_no_number_by_both": 0,
+ "choices_that_the_second_scorer_alone_scored": [],
+ "second_scorer_made_what_the_scan_could_show_itself": true,
+ "masks_of_the_second_scorer_agree_with_the_truth_file": {
+  "under": true,
+  "k": true,
+  "label_lumen": true,
+  "label_large": true,
+  "label_capillary": true,
+  "shown": true
+ }
+}

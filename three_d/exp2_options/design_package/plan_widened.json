@@ -1,0 +1,175 @@
+{
+ "what_this_is": "the smallest true difference that the widened interval puts above a mark nine times in ten, with a true change of 0 over the doubling; pilot spreads of 3D-1, which decided nothing",
+ "comparisons": {
+  "P1 R less the best rule, L all": {
+   "margin": 0.05,
+   "bound": 0.02,
+   "sd_of_the_move_by_seed": 0.013124,
+   "at_4000": {
+    "least_true_difference_above_0_nine_in_ten": 0.036,
+    "least_true_difference_above_the_margin_nine_in_ten": 0.086,
+    "greatest_true_difference_below_the_bound_nine_in_ten": -0.016,
+    "share_of_a_true_0_shown_inside_plus_minus_the_bound": 0.054
+   },
+   "at_2000": {
+    "least_true_difference_above_0_nine_in_ten": 0.038,
+    "least_true_difference_above_the_margin_nine_in_ten": 0.088,
+    "greatest_true_difference_below_the_bound_nine_in_ten": -0.018,
+    "share_of_a_true_0_shown_inside_plus_minus_the_bound": 0.05
+   }
+  },
+  "P1 R less the best rule, L capillary": {
+   "margin": 0.05,
+   "bound": 0.02,
+   "sd_of_the_move_by_seed": 0.014356,
+   "at_4000": {
+    "least_true_difference_above_0_nine_in_ten": 0.044,
+    "least_true_difference_above_the_margin_nine_in_ten": 0.094,
+    "greatest_true_difference_below_the_bound_nine_in_ten": -0.024,
+    "share_of_a_true_0_shown_inside_plus_minus_the_bound": 0.009
+   },
+   "at_2000": {
+    "least_true_difference_above_0_nine_in_ten": 0.042,
+    "least_true_difference_above_the_margin_nine_in_ten": 0.092,
+    "greatest_true_difference_below_the_bound_nine_in_ten": -0.022,
+    "share_of_a_true_0_shown_inside_plus_minus_the_bound": 0.017
+   }
+  },
+  "P1 R less the best rule, U all": {
+   "margin": 0.05,
+   "bound": 0.02,
+   "sd_of_the_move_by_seed": 0.015594,
+   "at_4000": {
+    "least_true_difference_above_0_nine_in_ten": 0.044,
+    "least_true_difference_above_the_margin_nine_in_ten": 0.092,
+    "greatest_true_difference_below_the_bound_nine_in_ten": -0.022,
+    "share_of_a_true_0_shown_inside_plus_minus_the_bound": 0.015
+   },
+   "at_2000": {
+    "least_true_difference_above_0_nine_in_ten": 0.054,
+    "least_true_difference_above_the_margin_nine_in_ten": 0.104,
+    "greatest_true_difference_below_the_bound_nine_in_ten": -0.034,
+    "share_of_a_true_0_shown_inside_plus_minus_the_bound": 0.001
+   }
+  },
+  "P1 R less the best rule, U capillary": {
+   "margin": 0.05,
+   "bound": 0.02,
+   "sd_of_the_move_by_seed": 0.020787,
+   "at_4000": {
+    "least_true_difference_above_0_nine_in_ten": 0.056,
+    "least_true_difference_above_the_margin_nine_in_ten": 0.106,
+    "greatest_true_difference_below_the_bound_nine_in_ten": -0.036,
+    "share_of_a_true_0_shown_inside_plus_minus_the_bound": 0.001
+   },
+   "at_2000": {
+    "least_true_difference_above_0_nine_in_ten": 0.068,
+    "least_true_difference_above_the_margin_nine_in_ten": 0.118,
+    "greatest_true_difference_below_the_bound_nine_in_ten": -0.048,
+    "share_of_a_true_0_shown_inside_plus_minus_the_bound": 0.0
+   }
+  },
+  "P1, P2 H less the best rule, L all": {
+   "margin": 0.05,
+   "bound": 0.02,
+   "sd_of_the_move_by_seed": 0.001414,
+   "at_4000": {
+    "least_true_difference_above_0_nine_in_ten": 0.026,
+    "least_true_difference_above_the_margin_nine_in_ten": 0.076,
+    "greatest_true_difference_below_the_bound_nine_in_ten": -0.006,
+    "share_of_a_true_0_shown_inside_plus_minus_the_bound": 0.505
+   },
+   "at_2000": {
+    "least_true_difference_above_0_nine_in_ten": 0.024,
+    "least_true_difference_above_the_margin_nine_in_ten": 0.074,
+    "greatest_true_difference_below_the_bound_nine_in_ten": -0.004,
+    "share_of_a_true_0_shown_inside_plus_minus_the_bound": 0.633
+   }
+  },
+  "P1, P2 H less the best rule, U all": {
+   "margin": 0.05,
+   "bound": 0.02,
+   "sd_of_the_move_by_seed": 0.009264,
+   "at_4000": {
+    "least_true_difference_above_0_nine_in_ten": 0.05,
+    "least_true_difference_above_the_margin_nine_in_ten": 0.1,
+    "greatest_true_difference_below_the_bound_nine_in_ten": -0.03,
+    "share_of_a_true_0_shown_inside_plus_minus_the_bound": 0.001
+   },
+   "at_2000": {
+    "least_true_difference_above_0_nine_in_ten": 0.048,
+    "least_true_difference_above_the_margin_nine_in_ten": 0.098,
+    "greatest_true_difference_below_the_bound_nine_in_ten": -0.028,
+    "share_of_a_true_0_shown_inside_plus_minus_the_bound": 0.002
+   }
+  },
+  "P2 H less R, L all": {
+   "margin": 0.05,
+   "bound": 0.05,
+   "sd_of_the_move_by_seed": 0.014513,
+   "at_4000": {
+    "least_true_difference_above_0_nine_in_ten": 0.052,
+    "least_true_difference_above_the_margin_nine_in_ten": 0.102,
+    "greatest_true_difference_below_the_bound_nine_in_ten": -0.002,
+    "share_of_a_true_0_shown_inside_plus_minus_the_bound": 0.782
+   },
+   "at_2000": {
+    "least_true_difference_above_0_nine_in_ten": 0.05,
+    "least_true_difference_above_the_margin_nine_in_ten": 0.1,
+    "greatest_true_difference_below_the_bound_nine_in_ten": -0.0,
+    "share_of_a_true_0_shown_inside_plus_minus_the_bound": 0.824
+   }
+  },
+  "P2 H less R, U all": {
+   "margin": 0.05,
+   "bound": 0.05,
+   "sd_of_the_move_by_seed": 0.024079,
+   "at_4000": {
+    "least_true_difference_above_0_nine_in_ten": 0.076,
+    "least_true_difference_above_the_margin_nine_in_ten": 0.126,
+    "greatest_true_difference_below_the_bound_nine_in_ten": -0.026,
+    "share_of_a_true_0_shown_inside_plus_minus_the_bound": 0.161
+   },
+   "at_2000": {
+    "least_true_difference_above_0_nine_in_ten": 0.084,
+    "least_true_difference_above_the_margin_nine_in_ten": 0.134,
+    "greatest_true_difference_below_the_bound_nine_in_ten": -0.034,
+    "share_of_a_true_0_shown_inside_plus_minus_the_bound": 0.077
+   }
+  },
+  "P3 R less N, L all": {
+   "margin": 0.02,
+   "bound": 0.02,
+   "sd_of_the_move_by_seed": 0.015226,
+   "at_4000": {
+    "least_true_difference_above_0_nine_in_ten": 0.034,
+    "least_true_difference_above_the_margin_nine_in_ten": 0.054,
+    "greatest_true_difference_below_the_bound_nine_in_ten": -0.014,
+    "share_of_a_true_0_shown_inside_plus_minus_the_bound": 0.137
+   },
+   "at_2000": {
+    "least_true_difference_above_0_nine_in_ten": 0.036,
+    "least_true_difference_above_the_margin_nine_in_ten": 0.056,
+    "greatest_true_difference_below_the_bound_nine_in_ten": -0.016,
+    "share_of_a_true_0_shown_inside_plus_minus_the_bound": 0.101
+   }
+  },
+  "P3 R less N, U all": {
+   "margin": 0.02,
+   "bound": 0.02,
+   "sd_of_the_move_by_seed": 0.017689,
+   "at_4000": {
+    "least_true_difference_above_0_nine_in_ten": 0.04,
+    "least_true_difference_above_the_margin_nine_in_ten": 0.058,
+    "greatest_true_difference_below_the_bound_nine_in_ten": -0.02,
+    "share_of_a_true_0_shown_inside_plus_minus_the_bound": 0.066
+   },
+   "at_2000": {
+    "least_true_difference_above_0_nine_in_ten": 0.052,
+    "least_true_difference_above_the_margin_nine_in_ten": 0.072,
+    "greatest_true_difference_below_the_bound_nine_in_ten": -0.032,
+    "share_of_a_true_0_shown_inside_plus_minus_the_bound": 0.002
+   }
+  }
+ }
+}

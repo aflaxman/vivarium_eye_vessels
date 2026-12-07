@@ -1,0 +1,191 @@
+{
+ "package_file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/wt/merge_port/src/vivarium_eye_vessels/__init__.py",
+ "seed": 2001,
+ "field": "3 mm at (0, 0), flow=False, default parameters",
+ "started_utc": "2026-12-06T04:01:24Z",
+ "seconds_growth": 6.03,
+ "peak_mb_after_growth": 155.2,
+ "seconds_node_table": 1.09,
+ "node_table_rows": 59916,
+ "seconds_plan_and_network": 10.94,
+ "peak_mb_after_network": 430.0,
+ "seconds_save": 0.3,
+ "nodes": 116977,
+ "pieces": 122240,
+ "pieces_by_kind": {
+  "1": 8222,
+  "2": 5796,
+  "3": 108222
+ },
+ "pieces_by_role": {
+  "kept segment of the node table": 3129,
+  "stem": 1592,
+  "arteriole of a bed": 3943,
+  "venule of a bed": 2440,
+  "arteriole between beds": 1788,
+  "venule between beds": 585,
+  "collecting venule of the deep bed": 541,
+  "capillary of a bed": 98843,
+  "terminal ring": 210,
+  "innermost capillary of a deeper bed": 270,
+  "radial capillary of the nerve fibre layer": 5585,
+  "capillary between beds": 3314
+ },
+ "pieces_by_bed": {
+  "0": 5703,
+  "1": 37769,
+  "2": 40037,
+  "3": 33044,
+  "4": 5687
+ },
+ "pieces_with_middle_in_the_field": 74603,
+ "in_field_all": {
+  "pieces": 74603,
+  "length_mm": 765.59,
+  "length_mm_per_mm2": 85.07,
+  "share_of_length_with_middle_below_200um": 0.0,
+  "share_of_length_with_middle_above_0um": 0.0,
+  "share_of_length_with_lumen_bottom_below_200um": 0.0,
+  "deepest_lumen_bottom_um": 177.55,
+  "highest_lumen_top_um": 2.88,
+  "calibre_um_percentiles_5_50_95": [
+   5.06,
+   6.65,
+   11.88
+  ],
+  "calibre_um_max": 61.44
+ },
+ "in_field_capillary": {
+  "pieces": 65657,
+  "length_mm": 671.89,
+  "length_mm_per_mm2": 74.65,
+  "share_of_length_with_middle_below_200um": 0.0,
+  "share_of_length_with_middle_above_0um": 0.0,
+  "share_of_length_with_lumen_bottom_below_200um": 0.0,
+  "deepest_lumen_bottom_um": 174.17,
+  "highest_lumen_top_um": 2.99,
+  "calibre_um_percentiles_5_50_95": [
+   5.02,
+   6.48,
+   8.3
+  ],
+  "calibre_um_max": 11.65
+ },
+ "in_field_artery_or_vein": {
+  "pieces": 8946,
+  "length_mm": 93.7,
+  "length_mm_per_mm2": 10.41,
+  "share_of_length_with_middle_below_200um": 0.0,
+  "share_of_length_with_middle_above_0um": 0.0,
+  "share_of_length_with_lumen_bottom_below_200um": 0.0,
+  "deepest_lumen_bottom_um": 177.55,
+  "highest_lumen_top_um": 2.88,
+  "calibre_um_percentiles_5_50_95": [
+   8.28,
+   10.73,
+   39.51
+  ],
+  "calibre_um_max": 61.44
+ },
+ "artery_or_vein_of_10um_or_more_length_mm": {
+  "artery": 30.19,
+  "vein": 22.31
+ },
+ "artery_or_vein_of_15um_or_more_length_mm": {
+  "artery": 14.25,
+  "vein": 17.55
+ },
+ "artery_or_vein_of_25um_or_more_length_mm": {
+  "artery": 9.96,
+  "vein": 7.72
+ },
+ "pieces_longer_than_15um_in_space": 4020,
+ "pieces_longer_than_12p5um_in_the_plane": 19793,
+ "longest_piece_um": 45.91,
+ "shortest_piece_um": 0.12082699067575099,
+ "layer_grid_arrays": [
+  "x",
+  "y",
+  "z_bm",
+  "z_elm",
+  "z_ez",
+  "z_gcl_ipl",
+  "z_hfl_onl",
+  "z_ilm",
+  "z_inl_opl",
+  "z_ipl_inl",
+  "z_nfl_gcl",
+  "z_opl_onl",
+  "z_rpe"
+ ],
+ "z_ilm_min_max_mm": [
+  0.0,
+  0.0
+ ],
+ "z_nfl_gcl_um_min_median_max": [
+  0.0,
+  21.4,
+  45.4
+ ],
+ "z_ipl_inl_um_min_median_max": [
+  3.1,
+  111.5,
+  126.3
+ ],
+ "z_inl_opl_um_min_median_max": [
+  4.5,
+  147.8,
+  167.7
+ ],
+ "z_opl_onl_um_min_median_max": [
+  5.7,
+  176.9,
+  199.5
+ ],
+ "z_rpe_um_min_median_max": [
+  208.3,
+  304.5,
+  334.4
+ ],
+ "z_bm_um_min_median_max": [
+  231.1,
+  324.2,
+  355.2
+ ],
+ "description_keys": [
+  "anat",
+  "avascular_zone",
+  "collecting_venules",
+  "crossings",
+  "drawn",
+  "field",
+  "flow",
+  "format_version",
+  "parameters",
+  "pathways",
+  "provenance",
+  "removed",
+  "roles",
+  "seed",
+  "traits"
+ ],
+ "description_flow": {
+  "solved": false,
+  "note": "The flow of this network was not solved: flow, speed and pressure are NaN."
+ },
+ "description_field": {
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "margin": 0.4,
+  "built_beyond": 1.5,
+  "to_fine_edge": 6.383675839424771
+ },
+ "description_format_version": 1,
+ "crossings_listed": 32,
+ "speed_all_nan": true,
+ "peak_mb_of_the_process": 440.8,
+ "ended_utc": "2026-12-06T04:01:42Z"
+}

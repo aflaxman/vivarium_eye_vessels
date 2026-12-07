@@ -1,0 +1,6 @@
+the search of the rules against the two scorers on eye 6006: 2 rules on the scans [0], 24 numbers compared, largest difference 1.999999999946489e-06: THEY DO NOT AGREE (differ)
+  the search against the first scorer: 8 numbers, largest difference 1.999999999946489e-06
+  the search made again against the first scorer: 8 numbers, largest difference 0.0
+  the first scorer against the second: 8 numbers, largest difference 0.0
+THE TEST EYES ARE NOT READ: the search of the rules and the two scorers are not known to agree on the threshold eye (amendment A21, point 1; addendum 2, section 2). No score is printed.
+  the search against the first scorer: rule7, the mean over the scans 0, L.capillary: differs by 2e-06

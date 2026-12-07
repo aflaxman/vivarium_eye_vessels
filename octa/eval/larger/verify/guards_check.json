@@ -1,0 +1,171 @@
+{
+ "checks": [
+  {
+   "test": "A1 the 100 files of the OCTA-500 test part (image and label, 10451 to 10500) are refused",
+   "holds": true,
+   "detail": "100 of 100"
+  },
+  {
+   "test": "A2 a test number in the training or validation folder is refused",
+   "holds": true,
+   "detail": "200 of 200"
+  },
+  {
+   "test": "A3 a number in the folder of another part is refused",
+   "holds": true,
+   "detail": "300 of 300"
+  },
+  {
+   "test": "A4 the folders of the set and files that are no image or label of a part are refused",
+   "holds": true,
+   "detail": "12 of 12"
+  },
+  {
+   "test": "A5 the 300 files of the training and validation parts are allowed",
+   "holds": true,
+   "detail": "300 of 300"
+  },
+  {
+   "test": "A6 the 6 mm set is refused",
+   "holds": true,
+   "detail": ""
+  },
+  {
+   "test": "A7 Giarratano's regions 31 to 55 are refused",
+   "holds": true,
+   "detail": "52 of 52"
+  },
+  {
+   "test": "A8 the ROSE-1 test folders, ROSE-2, ROSE-O and everything else in the restricted folder are refused",
+   "holds": true,
+   "detail": "114 of 114"
+  },
+  {
+   "test": "A9 a path outside the real sets is not the guard's business (a simulated set)",
+   "holds": true,
+   "detail": ""
+  },
+  {
+   "test": "A10 a path that climbs into the test folder is refused",
+   "holds": true,
+   "detail": ""
+  },
+  {
+   "test": "C1 the loader refuses every test part and every set outside the experiment, before a loader is called",
+   "holds": true,
+   "detail": "11 of 11 refused; loaders called 0"
+  },
+  {
+   "test": "C2 the one function that opens an image file refuses a test file before it opens it",
+   "holds": true,
+   "detail": "3 of 3"
+  },
+  {
+   "test": "C3 the loaders of ROSE-2 and ROSE-O are refused",
+   "holds": true,
+   "detail": ""
+  },
+  {
+   "test": "B1 a link into the test folder is refused like the folder",
+   "holds": true,
+   "detail": ""
+  },
+  {
+   "test": "B2 a link to a training image is allowed",
+   "holds": true,
+   "detail": ""
+  },
+  {
+   "test": "D1 each of the six draws of the plan with the ten validation eyes is accepted",
+   "holds": true,
+   "detail": ""
+  },
+  {
+   "test": "D2 a validation eye among the trained is refused (each draw)",
+   "holds": true,
+   "detail": ""
+  },
+  {
+   "test": "D3 a test eye among the trained is refused (each draw)",
+   "holds": true,
+   "detail": ""
+  },
+  {
+   "test": "D4 an identifier of no part among the trained is refused",
+   "holds": true,
+   "detail": ""
+  },
+  {
+   "test": "D5 an image drawn twice is refused",
+   "holds": true,
+   "detail": ""
+  },
+  {
+   "test": "D6 nine of the ten validation eyes as the scored images are refused",
+   "holds": true,
+   "detail": ""
+  },
+  {
+   "test": "D7 the ten validation eyes in another order are refused",
+   "holds": true,
+   "detail": ""
+  },
+  {
+   "test": "D8 a test eye among the scored is refused",
+   "holds": true,
+   "detail": ""
+  },
+  {
+   "test": "D9 eleven scored images (the ten and a training eye) are refused",
+   "holds": true,
+   "detail": ""
+  },
+  {
+   "test": "D10 a scored picture that is a trained picture pixel for pixel is refused",
+   "holds": true,
+   "detail": ""
+  },
+  {
+   "test": "D11 a scored image of a unit that was trained on is refused",
+   "holds": true,
+   "detail": ""
+  },
+  {
+   "test": "D12 nothing to train on is refused",
+   "holds": true,
+   "detail": ""
+  },
+  {
+   "test": "E1 the splits of the guard, of the harness and of eval/splits.json agree",
+   "holds": true,
+   "detail": ""
+  },
+  {
+   "test": "E2 the guard's validation part of OCTA-500 is 10441 to 10450 and its test part 10451 to 10500",
+   "holds": true,
+   "detail": ""
+  },
+  {
+   "test": "F1 the six draws of the plan are the harness's own draws",
+   "holds": true,
+   "detail": ""
+  },
+  {
+   "test": "F2 every image of the six draws is of the training part, none of the validation or test part",
+   "holds": true,
+   "detail": "26 different eyes of 30"
+  },
+  {
+   "test": "F3 the plan's scored identifiers are the validation part",
+   "holds": true,
+   "detail": ""
+  },
+  {
+   "test": "G1 this process loaded no PyTorch",
+   "holds": true,
+   "detail": ""
+  }
+ ],
+ "hold": 33,
+ "of": 33
+}

@@ -1,0 +1,403 @@
+402 distinct (file, call, argument, value)
+src/vivarium_eye_vessels/octa/acquire.py:1477 [dev/merge_port/truth_volume] reflectance(arg0=(1, 1)) scan?
+src/vivarium_eye_vessels/octa/dataset.py:256 [dev/merge_port/truth_volume] =(_LEAST_EYE_DIGITS=5) const
+src/vivarium_eye_vessels/octa/dataset.py:257 [dev/merge_port/truth_volume] =(_MOST_EYE=2 ** 63 - 1) const
+src/vivarium_eye_vessels/octa/dataset.py:1794 [dev/merge_port/truth_volume] check_scan(arg1=0) scan?
+src/vivarium_eye_vessels/octa/dataset.py:1809 [dev/merge_port/truth_volume] draw(arg1=0) scan?
+src/vivarium_eye_vessels/octa/presets.py:768 [dev/merge_port/truth_volume] speckle_normals(arg0=0) scan?
+src/vivarium_eye_vessels/retina/dataset.py:101 [dev/merge_port/truth_volume] =(MAX_EYES=100000) const
+src/vivarium_eye_vessels/retina/dataset.py:99 [dev/merge_port/truth_volume] =(MAX_SEED_DIGITS=251) const
+src/vivarium_eye_vessels/retina/tissue.py:512 [merge_port] draw(arg0=0) scan?
+src/vivarium_eye_vessels/retina/tissue.py:513 [merge_port] draw(arg0=1) scan?
+src/vivarium_eye_vessels/retina/tissue.py:514 [merge_port] draw(arg0=2) scan?
+src/vivarium_eye_vessels/retina/tissue.py:504 [merge_port] draw(arg0=3) scan?
+src/vivarium_eye_vessels/vnv/octa_measures.py:1722 [dev/merge_port/truth_volume] =(LEAST_EYES=8) const
+src/vivarium_eye_vessels/vnv/octa_measures.py:909 [dev/merge_port/truth_volume] default_rng(arg0=0) draw
+src/vivarium_eye_vessels/vnv/report.py:74 [dev/merge_port/truth_volume] =(DEFAULT_SEEDS=(101, 102, 103, 104, 105, 106, 107, 108)) const
+src/vivarium_eye_vessels/vnv/report.py:78 [dev/merge_port/truth_volume] =(THIRTY_SEEDS=(*(15, 123456, 11, 202, 909, 4242), *DEFAULT_SEEDS, *(0, 41, 42, 97, 2718, 4096,) const
+tests/conftest.py:71 [merge_port] =(CAPILLARY_EYE_SEED=12) const
+tests/conftest.py:30 [dev/merge_port/truth_volume] =(DEFAULT_EYE_SEED=11) const
+tests/octa_helpers.py:546 [dev/merge_port/truth_volume] acquire(arg1=2 ** 70 + 9) scan?
+tests/octa_helpers.py:519 [dev/merge_port/truth_volume] acquire(arg1=2026) scan?
+tests/reference/sources.py:111 [merge_port] =(REFERENCE_EYES=(6001, 6002, 6003)) const
+tests/test_documents.py:206 [merge_port] (seed=1) kw
+tests/test_octa_acquire.py:3941 [dev/merge_port/truth_volume] =(seed=8) const
+tests/test_octa_acquire.py:3771 [dev/merge_port/truth_volume] =(seeds=200) const
+tests/test_octa_acquire.py:1750 [dev/merge_port/truth_volume] SeedSequence(arg0=[5, STREAMS['speckle'], volume, 6 + CELL_KEY]) draw
+tests/test_octa_acquire.py:1779 [dev/merge_port/truth_volume] SeedSequence(arg0=[5, STREAMS['speckle'], volume, 989]) draw
+tests/test_octa_acquire.py:1534 [dev/merge_port/truth_volume] acquire(arg1=0) scan?
+tests/test_octa_acquire.py:349 [dev/merge_port/truth_volume] acquire(arg1=1) scan?
+tests/test_octa_acquire.py:897 [dev/merge_port/truth_volume] acquire(arg1=11) scan?
+tests/test_octa_acquire.py:898 [dev/merge_port/truth_volume] acquire(arg1=12) scan?
+tests/test_octa_acquire.py:4113 [dev/merge_port/truth_volume] acquire(arg1=2) scan?
+tests/test_octa_acquire.py:326 [dev/merge_port/truth_volume] acquire(arg1=2 ** 64 + 5) scan?
+tests/test_octa_acquire.py:1014 [dev/merge_port/truth_volume] acquire(arg1=2 ** 70 + 3) scan?
+tests/test_octa_acquire.py:1107 [dev/merge_port/truth_volume] acquire(arg1=21) scan?
+tests/test_octa_acquire.py:3508 [dev/merge_port/truth_volume] acquire(arg1=3) scan?
+tests/test_octa_acquire.py:1040 [dev/merge_port/truth_volume] acquire(arg1=4) scan?
+tests/test_octa_acquire.py:325 [dev/merge_port/truth_volume] acquire(arg1=5) scan?
+tests/test_octa_acquire.py:1249 [dev/merge_port/truth_volume] acquire(arg1=6) scan?
+tests/test_octa_acquire.py:297 [dev/merge_port/truth_volume] acquire(arg1=7) scan?
+tests/test_octa_acquire.py:4169 [dev/merge_port/truth_volume] acquire(arg1=8) scan?
+tests/test_octa_acquire.py:1089 [dev/merge_port/truth_volume] acquire(arg1=9) scan?
+tests/test_octa_acquire.py:810 [dev/merge_port/truth_volume] check_scan(arg1=1) scan?
+tests/test_octa_acquire.py:853 [dev/merge_port/truth_volume] check_scan(arg1=11) scan?
+tests/test_octa_acquire.py:4324 [dev/merge_port/truth_volume] default_rng(arg0=12) draw
+tests/test_octa_acquire.py:872 [dev/merge_port/truth_volume] default_rng(arg0=3) draw
+tests/test_octa_acquire.py:1607 [dev/merge_port/truth_volume] default_rng(arg0=31) draw
+tests/test_octa_acquire.py:1657 [dev/merge_port/truth_volume] default_rng(arg0=37) draw
+tests/test_octa_acquire.py:318 [dev/merge_port/truth_volume] parametrize('seed'=[-1, 1.5, 3.0, '3', True, None]) param
+tests/test_octa_acquire.py:2643 [dev/merge_port/truth_volume] speckle_normals(arg0=0) scan?
+tests/test_octa_acquire.py:1863 [dev/merge_port/truth_volume] speckle_normals(arg0=13) scan?
+tests/test_octa_acquire.py:1729 [dev/merge_port/truth_volume] speckle_normals(arg0=5) scan?
+tests/test_octa_acquire.py:1821 [dev/merge_port/truth_volume] speckle_normals(arg0=8) scan?
+tests/test_octa_acquire.py:3221 [dev/merge_port/truth_volume] texture(arg0=(100, 100)) scan?
+tests/test_octa_acquire.py:3221 [dev/merge_port/truth_volume] texture(arg1=6) scan?
+tests/test_octa_acquire.py:3266 [dev/merge_port/truth_volume] texture(arg1=9) scan?
+tests/test_octa_compose.py:81 [dev/merge_port/truth_volume] =(SEEDS=range(1, 9)) const
+tests/test_octa_compose.py:420 [dev/merge_port/truth_volume] =(seed=2 ** 64 + 11) const
+tests/test_octa_compose.py:1711 [dev/merge_port/truth_volume] acquire(arg1=12) scan?
+tests/test_octa_compose.py:1596 [dev/merge_port/truth_volume] acquire(arg1=3) scan?
+tests/test_octa_compose.py:929 [dev/merge_port/truth_volume] acquire(arg1=4) scan?
+tests/test_octa_compose.py:1619 [dev/merge_port/truth_volume] acquire(arg1=5) scan?
+tests/test_octa_compose.py:985 [dev/merge_port/truth_volume] acquire(arg1=6) scan?
+tests/test_octa_compose.py:1346 [dev/merge_port/truth_volume] default_rng(arg0=3) draw
+tests/test_octa_compose.py:504 [dev/merge_port/truth_volume] generator(arg0=1) scan?
+tests/test_octa_compose.py:283 [dev/merge_port/truth_volume] parametrize('seed'=[0, 5, 2 ** 64 + 5]) param
+tests/test_octa_compose.py:353 [dev/merge_port/truth_volume] reflectance(arg0=(20, 20)) scan?
+tests/test_octa_compose.py:321 [dev/merge_port/truth_volume] reflectance(arg0=(300, 300)) scan?
+tests/test_octa_compose.py:203 [dev/merge_port/truth_volume] reflectance(arg0=(7, 5)) scan?
+tests/test_octa_compose.py:502 [dev/merge_port/truth_volume] zone_fields(arg1=1) scan?
+tests/test_octa_compose.py:442 [dev/merge_port/truth_volume] zone_fields(arg1=11) scan?
+tests/test_octa_compose.py:733 [dev/merge_port/truth_volume] zone_fields(arg1=2) scan?
+tests/test_octa_compose.py:462 [dev/merge_port/truth_volume] zone_fields(arg1=3) scan?
+tests/test_octa_compose.py:480 [dev/merge_port/truth_volume] zone_fields(arg1=4) scan?
+tests/test_octa_compose.py:606 [dev/merge_port/truth_volume] zone_fields(arg1=7) scan?
+tests/test_octa_dataset.py:2464 [merge_port] =(GROWN_EYE=5) const
+tests/test_octa_dataset.py:1755 [merge_port] acquire(arg1=1) scan?
+tests/test_octa_dataset.py:4269 [truth_volume] default_rng(arg0=5) draw
+tests/test_octa_dataset.py:1673 [dev/merge_port/truth_volume] draw(arg1=5) scan?
+tests/test_octa_dataset.py:811 [dev/merge_port/truth_volume] parametrize('eyes, scans, validation_eyes, written_of_them, training, left_out'=[(25, 2, 3, 4, 44, 2), (7, 3, 1, 2, 18, 1), (10, 1, 1, 1, 9, 0), (100, 1, 10, 10, 90, 0), (4, 3, 1, 1, 9, 2), (14, 5, 1, 5, 54, 11), (13, 4, 1, 4, 45, 3)]) param
+tests/test_octa_dataset.py:2738 [merge_port] parametrize('of_the_eye, said'=[({'capillaries': {'stem_piece': 0.0}}, "Eye 5: Parameter 'stem_piece' of the capillary beds is a length above 0 mm"), ({'capillaries': {'halo': -1.0}}, "Eye 5,) param
+tests/test_octa_dataset.py:2195 [dev/truth_volume] scene_of(arg0=0) eye?
+tests/test_octa_dataset.py:1445 [dev/merge_port/truth_volume] scene_of(arg0=1) eye?
+tests/test_octa_dataset.py:3294 [dev/merge_port/truth_volume] scene_of(arg0=3) eye?
+tests/test_octa_dataset.py:3678 [dev/merge_port/truth_volume] scene_of(arg0=5) eye?
+tests/test_octa_dataset.py:2174 [dev/merge_port/truth_volume] scene_of(arg0=9) eye?
+tests/test_octa_dataset.py:2164 [dev/merge_port/truth_volume] scene_of(seed=-1) eye?
+tests/test_octa_dataset.py:2145 [dev/merge_port/truth_volume] scene_of(seed=1) eye?
+tests/test_octa_dataset.py:3327 [dev/merge_port/truth_volume] write_dataset(arg0=5) eye?
+tests/test_octa_dataset.py:2193 [dev/truth_volume] write_dataset(arg1=(0)) eye?
+tests/test_octa_dataset.py:6549 [truth_volume] write_dataset(arg1=(0, 1)) eye?
+tests/test_octa_dataset.py:5688 [truth_volume] write_dataset(arg1=(1)) eye?
+tests/test_octa_dataset.py:3185 [dev/merge_port/truth_volume] write_dataset(arg1=(2)) eye?
+tests/test_octa_dataset.py:2347 [dev/merge_port/truth_volume] write_dataset(arg1=(3)) eye?
+tests/test_octa_dataset.py:3695 [dev/merge_port/truth_volume] write_dataset(arg1=(5)) eye?
+tests/test_octa_dataset.py:3614 [dev/merge_port/truth_volume] write_dataset(arg1=(5, 6)) eye?
+tests/test_octa_dataset.py:3096 [dev/merge_port/truth_volume] write_dataset(eye_digits=7) eye?
+tests/test_octa_dataset.py:3096 [dev/merge_port/truth_volume] write_dataset(seed=5) eye?
+tests/test_octa_labels.py:944 [dev/merge_port/truth_volume] acquire(arg1=0) scan?
+tests/test_octa_labels.py:399 [dev/merge_port/truth_volume] acquire(arg1=1) scan?
+tests/test_octa_labels.py:2614 [dev/merge_port/truth_volume] acquire(arg1=2) scan?
+tests/test_octa_labels.py:4691 [dev/merge_port/truth_volume] acquire(arg1=2 + number) scan?
+tests/test_octa_labels.py:580 [dev/merge_port/truth_volume] acquire(arg1=2026) scan?
+tests/test_octa_labels.py:4713 [dev/merge_port/truth_volume] acquire(arg1=3) scan?
+tests/test_octa_labels.py:587 [dev/merge_port/truth_volume] acquire(arg1=4) scan?
+tests/test_octa_labels.py:2888 [dev/merge_port/truth_volume] acquire(arg1=5) scan?
+tests/test_octa_labels.py:2977 [dev/merge_port/truth_volume] acquire(arg1=7) scan?
+tests/test_octa_labels.py:3742 [dev/merge_port/truth_volume] default_rng(arg0=5) draw
+tests/test_octa_motion.py:119 [dev/merge_port/truth_volume] =(SEEDS=200) const
+tests/test_octa_motion.py:164 [dev/merge_port/truth_volume] =(THE_STRIPS_OF_THE_SEED=((0, 176, (16.941685534525, -14.367720418192992), 10), (1, 150, (11.041876804936) const
+tests/test_octa_motion.py:648 [dev/merge_port/truth_volume] =(long_seed=2 ** 64 + 5) const
+tests/test_octa_motion.py:2038 [dev/merge_port/truth_volume] parametrize('seed'=[-1, 1.5, 3.0, '7', None, True]) param
+tests/test_octa_motion.py:880 [dev/merge_port/truth_volume] plan(arg1=0) scan?
+tests/test_octa_motion.py:2200 [dev/merge_port/truth_volume] plan(arg1=1) scan?
+tests/test_octa_motion.py:594 [dev/merge_port/truth_volume] plan(arg1=11) scan?
+tests/test_octa_motion.py:2238 [dev/merge_port/truth_volume] plan(arg1=3) scan?
+tests/test_octa_motion.py:2141 [dev/merge_port/truth_volume] plan(arg1=30) scan?
+tests/test_octa_motion.py:737 [dev/merge_port/truth_volume] plan(arg1=4) scan?
+tests/test_octa_motion.py:523 [dev/merge_port/truth_volume] plan(arg1=70) scan?
+tests/test_octa_motion.py:1040 [dev/merge_port/truth_volume] strips(arg1=0) scan?
+tests/test_octa_motion.py:664 [dev/merge_port/truth_volume] strips(arg1=1) scan?
+tests/test_octa_motion.py:596 [dev/merge_port/truth_volume] strips(arg1=11) scan?
+tests/test_octa_motion.py:2239 [dev/merge_port/truth_volume] strips(arg1=3) scan?
+tests/test_octa_motion.py:1069 [dev/merge_port/truth_volume] strips_drawn(arg1=0) scan?
+tests/test_octa_motion.py:2067 [dev/merge_port/truth_volume] strips_drawn(arg1=1) scan?
+tests/test_octa_motion.py:598 [dev/merge_port/truth_volume] strips_drawn(arg1=11) scan?
+tests/test_octa_motion.py:545 [dev/merge_port/truth_volume] strips_drawn(arg1=238) scan?
+tests/test_octa_motion.py:655 [dev/merge_port/truth_volume] strips_drawn(arg1=5) scan?
+tests/test_octa_motion.py:552 [dev/merge_port/truth_volume] texture(arg0=(2, 3)) scan?
+tests/test_octa_motion.py:742 [dev/merge_port/truth_volume] texture(arg0=(3, 5)) scan?
+tests/test_octa_motion.py:1936 [dev/merge_port/truth_volume] texture(arg0=(300, 320)) scan?
+tests/test_octa_motion.py:2226 [dev/merge_port/truth_volume] texture(arg0=(320, 320)) scan?
+tests/test_octa_motion.py:2055 [dev/merge_port/truth_volume] texture(arg0=(4, 4)) scan?
+tests/test_octa_motion.py:599 [dev/merge_port/truth_volume] texture(arg0=(5, 4)) scan?
+tests/test_octa_motion.py:722 [dev/merge_port/truth_volume] texture(arg0=(6, 9)) scan?
+tests/test_octa_motion.py:612 [dev/merge_port/truth_volume] texture(arg0=(7, 5)) scan?
+tests/test_octa_motion.py:1239 [dev/merge_port/truth_volume] texture(arg0=(8, 8)) scan?
+tests/test_octa_motion.py:2055 [dev/merge_port/truth_volume] texture(arg1=1) scan?
+tests/test_octa_motion.py:599 [dev/merge_port/truth_volume] texture(arg1=11) scan?
+tests/test_octa_motion.py:1239 [dev/merge_port/truth_volume] texture(arg1=3) scan?
+tests/test_octa_motion.py:742 [dev/merge_port/truth_volume] texture(arg1=4) scan?
+tests/test_octa_motion.py:1936 [dev/merge_port/truth_volume] texture(arg1=5) scan?
+tests/test_octa_motion.py:552 [dev/merge_port/truth_volume] texture(arg1=7) scan?
+tests/test_octa_package.py:1687 [dev/merge_port/truth_volume] =(seed=2 ** 64 + 5) const
+tests/test_octa_package.py:2134 [dev/merge_port/truth_volume] =(seeds=range(1, 7)) const
+tests/test_octa_package.py:1471 [dev/merge_port/truth_volume] =(seeds=range(40)) const
+tests/test_octa_package.py:1695 [dev/merge_port/truth_volume] SeedSequence(arg0=[seed, STREAMS[stream], volume, 1000 + int(k)]) draw
+tests/test_octa_package.py:2182 [dev/merge_port/truth_volume] acquire(arg1=0) scan?
+tests/test_octa_package.py:2723 [dev/merge_port/truth_volume] acquire(arg1=1) scan?
+tests/test_octa_package.py:2106 [dev/merge_port/truth_volume] acquire(arg1=2) scan?
+tests/test_octa_package.py:1993 [dev/merge_port/truth_volume] acquire(arg1=3) scan?
+tests/test_octa_package.py:2321 [dev/merge_port/truth_volume] acquire(arg1=4) scan?
+tests/test_octa_package.py:2922 [dev/merge_port/truth_volume] acquire(arg1=5) scan?
+tests/test_octa_package.py:1102 [dev/merge_port/truth_volume] default_rng(arg0=4) draw
+tests/test_octa_package.py:2977 [dev/merge_port/truth_volume] draw(arg1=0) scan?
+tests/test_octa_package.py:1874 [dev/merge_port/truth_volume] generator(arg0=0) scan?
+tests/test_octa_package.py:2011 [dev/merge_port/truth_volume] plan(arg1=3) scan?
+tests/test_octa_package.py:1518 [dev/merge_port/truth_volume] plan(arg1=7) scan?
+tests/test_octa_package.py:1904 [dev/merge_port/truth_volume] speckle_normals(arg0=0) scan?
+tests/test_octa_package.py:1515 [dev/merge_port/truth_volume] strips(arg1=7) scan?
+tests/test_octa_presets.py:1575 [dev/merge_port/truth_volume] default_rng(arg0=20261203) draw
+tests/test_octa_presets.py:1695 [dev/merge_port/truth_volume] default_rng(arg0=20261204) draw
+tests/test_octa_presets_noncommercial.py:1206 [dev/merge_port/truth_volume] write_dataset(arg1=(3)) eye?
+tests/test_octa_randomise.py:579 [dev/merge_port/truth_volume] =(NO_SEEDS=[-1, -2 ** 70, 1.5, 3.0, '7', None, True, np.bool_(False), np.float64(2.0), [1]]) const
+tests/test_octa_randomise.py:158 [dev/merge_port/truth_volume] =(SEEDS=2000) const
+tests/test_octa_randomise.py:550 [dev/merge_port/truth_volume] =(seed=2001) const
+tests/test_octa_randomise.py:1132 [dev/merge_port/truth_volume] =(seeds=range(300)) const
+tests/test_octa_randomise.py:621 [dev/merge_port/truth_volume] SeedSequence(arg0=[5, 0, 1, STREAMS['randomise']]) draw
+tests/test_octa_randomise.py:1357 [dev/merge_port/truth_volume] draw(arg1=0) scan?
+tests/test_octa_randomise.py:721 [dev/merge_port/truth_volume] draw(arg1=11) scan?
+tests/test_octa_randomise.py:972 [dev/merge_port/truth_volume] draw(arg1=7) scan?
+tests/test_octa_randomise.py:518 [dev/merge_port/truth_volume] draw(arg1=779) scan?
+tests/test_octa_randomise.py:599 [dev/merge_port/truth_volume] draw(arg1=longest + 1) scan?
+tests/test_octa_randomise.py:620 [dev/merge_port/truth_volume] generator(arg0=2 ** 64 + 5) scan?
+tests/test_octa_randomise.py:572 [dev/merge_port/truth_volume] generator(arg0=7) scan?
+tests/test_octa_randomise.py:563 [dev/merge_port/truth_volume] generator(arg0=seed + 1) scan?
+tests/test_octa_randomise.py:582 [dev/merge_port/truth_volume] parametrize('seed'=NO_SEEDS) param
+tests/test_octa_raster.py:846 [dev/merge_port/truth_volume] default_rng(arg0=1) draw
+tests/test_octa_raster.py:1192 [dev/merge_port/truth_volume] default_rng(arg0=5) draw
+tests/test_octa_raster.py:1174 [dev/merge_port/truth_volume] parametrize('seed'=[0, 1, 2, 3]) param
+tests/test_octa_raster.py:731 [dev/merge_port/truth_volume] parametrize('seed'=[0, 1, 2]) param
+tests/test_octa_scene.py:928 [dev/merge_port/truth_volume] default_rng(arg0=2) draw
+tests/test_octa_scene.py:309 [dev/merge_port/truth_volume] default_rng(arg0=3) draw
+tests/test_octa_scene.py:205 [dev/merge_port/truth_volume] default_rng(arg0=5) draw
+tests/test_octa_scene.py:829 [dev/merge_port/truth_volume] update(seed=1) kw
+tests/test_octa_surfaces.py:673 [dev/merge_port/truth_volume] =(seed=1) const
+tests/test_octa_surfaces.py:686 [dev/merge_port/truth_volume] default_rng(arg0=3) draw
+tests/test_octa_surfaces.py:152 [dev/merge_port/truth_volume] default_rng(arg0=5) draw
+tests/test_octa_surfaces.py:114 [dev/merge_port/truth_volume] default_rng(arg0=7) draw
+tests/test_octa_surfaces.py:720 [dev/merge_port/truth_volume] parametrize('eye, inner_zone_um, zeiss_cut_um, inl_opl_um'=[('2001_fovea3mm', (29, 58), 121, 98), ('57_fovea3mm', (15, 42), 101, 77)]) param
+tests/test_octa_truth.py:144 [truth_volume] acquire(arg1=11) scan?
+tests/test_octa_truth.py:1412 [truth_volume] acquire(arg1=12) scan?
+tests/test_octa_truth.py:1486 [truth_volume] acquire(arg1=5) scan?
+tests/test_octa_tubes.py:1332 [truth_volume] default_rng(arg0=1) draw
+tests/test_octa_tubes.py:525 [truth_volume] draw(arg0=1440) scan?
+tests/test_octa_tubes.py:527 [truth_volume] draw(arg0=160) scan?
+tests/test_octa_tubes.py:525 [truth_volume] draw(arg0=1920) scan?
+tests/test_octa_tubes.py:527 [truth_volume] draw(arg0=3) scan?
+tests/test_octa_tubes.py:527 [truth_volume] draw(arg0=5) scan?
+tests/test_octa_tubes.py:526 [truth_volume] draw(arg0=800) scan?
+tests/test_reference_prototype.py:1346 [merge_port] =(eye=({'params': {}, 'seed': 6001}, NODE_TABLE)) const
+tests/test_reference_prototype.py:1027 [merge_port] default_rng(arg0=11) draw
+tests/test_reference_prototype.py:945 [merge_port] default_rng(arg0=7) draw
+tests/test_reference_prototype.py:2287 [merge_port] parametrize('seed'=sources.REFERENCE_EYES) param
+tests/test_reference_prototype.py:1388 [merge_port] run(arg1=6001) eye?
+tests/test_reference_prototype.py:2074 [merge_port] seed_key(arg0=EYE + 1) eye?
+tests/test_retina_bed_modules.py:58 [merge_port] =(SEED=11) const
+tests/test_retina_beds.py:44 [merge_port] =(SEED=11) const
+tests/test_retina_beds.py:3736 [merge_port] =(is_seed=(there['x'][1:] == seed[0]) & (there['y'][1:] == seed[1])) const
+tests/test_retina_beds.py:1831 [merge_port] =(of_seed=12 + np.r_[np.arange(seeds), np.arange(seeds)]) const
+tests/test_retina_beds.py:3719 [merge_port] =(seed=(in_margin < 0.3) & stands & (to_places.min(axis=1) >= 0.016)) const
+tests/test_retina_beds.py:4953 [merge_port] default_rng(arg0=[2026, number]) draw
+tests/test_retina_beds.py:5351 [merge_port] default_rng(arg0=[4052, number]) draw
+tests/test_retina_beds.py:3142 [merge_port] dict(seeds=0) kw
+tests/test_retina_beds.py:4762 [merge_port] parametrize('seed'=sources.REFERENCE_EYES) param
+tests/test_retina_beds.py:711 [merge_port] seed(arg0=5) draw
+tests/test_retina_beds.py:5452 [merge_port] seed_key(arg0=1000 + number) eye?
+tests/test_retina_beds.py:4960 [merge_port] seed_key(arg0=7000 + number) eye?
+tests/test_retina_capillaries.py:296 [merge_port] parametrize('seed'=sources.REFERENCE_EYES) param
+tests/test_retina_capillaries.py:1546 [merge_port] seed(arg0=20261204) draw
+tests/test_retina_capillaries.py:1547 [merge_port] seed(arg0=4242) draw
+tests/test_retina_capillaries.py:2367 [merge_port] seed_key(arg0=11) eye?
+tests/test_retina_capillaries_flow.py:1440 [merge_port] parametrize('seed'=sources.REFERENCE_EYES) param
+tests/test_retina_dataset.py:46 [dev/merge_port/truth_volume] =(SEEDS=(4, 3)) const
+tests/test_retina_dataset.py:655 [dev/merge_port/truth_volume] default_rng(arg0=5) draw
+tests/test_retina_dataset.py:2685 [dev/merge_port/truth_volume] dict(seeds=(1)) kw
+tests/test_retina_dataset.py:575 [dev/merge_port/truth_volume] parametrize('centre, side_mm, pixels, seed'=[((0.3, -0.2), 3.0, 20, 1), ((4.7, 0.5), 1.7, 13, 2), ((-2.0, 6.0), 0.9, 16, 3)]) param
+tests/test_retina_dataset.py:613 [dev/merge_port/truth_volume] parametrize('seed'=[1, 2, 3]) param
+tests/test_retina_dataset.py:267 [dev/merge_port/truth_volume] parametrize('seeds, named'=[('2001,abc', "'abc'"), ('5-3', "'5-3'"), ('-1', "'-1'"), ('1.5', "'1.5'"), ('1-2-3', "'1-2-3'"), ('4-', "'4-'"), ('1e3', "'1e3'"), ('²', "'²'"), ('7,3,7', 'See) param
+tests/test_retina_dataset.py:2629 [dev/merge_port/truth_volume] run(arg0=3) eye?
+tests/test_retina_dataset.py:2666 [dev/merge_port/truth_volume] write_dataset(arg1=(1)) eye?
+tests/test_retina_dataset.py:2637 [dev/merge_port/truth_volume] write_dataset(arg1=(3)) eye?
+tests/test_retina_dataset.py:2605 [dev/merge_port/truth_volume] write_dataset(arg1=(5, 2, 9)) eye?
+tests/test_retina_drawn_table.py:67 [merge_port] =(SEED=11) const
+tests/test_retina_drawn_table.py:831 [merge_port] =(seeded=(np.random.get_state()[1].tobytes(), random.getstate())) const
+tests/test_retina_drawn_table.py:1649 [merge_port] parametrize('seed'=sources.REFERENCE_EYES) param
+tests/test_retina_drawn_table.py:829 [merge_port] seed(arg0=20261204) draw
+tests/test_retina_drawn_table.py:830 [merge_port] seed(arg0=4242) draw
+tests/test_retina_engine.py:71 [dev/merge_port/truth_volume] =(GROWN_SEEDS=(*range(18), 2 ** 63, 10 ** 30)) const
+tests/test_retina_engine.py:35 [dev/merge_port/truth_volume] =(SEED=11) const
+tests/test_retina_engine.py:67 [dev/merge_port/truth_volume] =(SHARED_EDGE_SEEDS=(204, 68)) const
+tests/test_retina_engine.py:1050 [dev/merge_port/truth_volume] eye_anatomy(arg0=-3) eye?
+tests/test_retina_engine.py:758 [dev/merge_port/truth_volume] generate(arg0=SEED + 1) eye?
+tests/test_retina_engine.py:1048 [dev/merge_port/truth_volume] init_state(arg0=-3) eye?
+tests/test_retina_engine.py:1051 [dev/merge_port/truth_volume] init_state(arg0=0) eye?
+tests/test_retina_engine.py:957 [dev/merge_port/truth_volume] init_state(arg0=SEED + 1) eye?
+tests/test_retina_engine.py:427 [dev/merge_port/truth_volume] parametrize('seed'=SHARED_EDGE_SEEDS) param
+tests/test_retina_engine.py:340 [dev/merge_port/truth_volume] parametrize('seed'=[SEED, 5, 12]) param
+tests/test_retina_engine.py:661 [dev/merge_port/truth_volume] parametrize('seed'=[SEED, 5]) param
+tests/test_retina_fields.py:39 [merge_port] =(SEED=11) const
+tests/test_retina_fields.py:2296 [merge_port] default_rng(arg0=18) draw
+tests/test_retina_fields.py:1546 [merge_port] places_in(seed=1) kw
+tests/test_retina_fields.py:1433 [merge_port] places_in(seed=10 + bed) kw
+tests/test_retina_fields.py:2088 [merge_port] places_in(seed=12) kw
+tests/test_retina_fields.py:2162 [merge_port] places_in(seed=13) kw
+tests/test_retina_fields.py:2211 [merge_port] places_in(seed=14) kw
+tests/test_retina_fields.py:2224 [merge_port] places_in(seed=15) kw
+tests/test_retina_fields.py:2243 [merge_port] places_in(seed=16) kw
+tests/test_retina_fields.py:2294 [merge_port] places_in(seed=17) kw
+tests/test_retina_fields.py:2325 [merge_port] places_in(seed=19) kw
+tests/test_retina_fields.py:2371 [merge_port] places_in(seed=20) kw
+tests/test_retina_fields.py:2513 [merge_port] places_in(seed=21) kw
+tests/test_retina_fields.py:2681 [merge_port] places_in(seed=22) kw
+tests/test_retina_fields.py:2414 [merge_port] places_in(seed=23) kw
+tests/test_retina_fields.py:1617 [merge_port] places_in(seed=3) kw
+tests/test_retina_fields.py:1683 [merge_port] places_in(seed=4) kw
+tests/test_retina_fields.py:1710 [merge_port] places_in(seed=5) kw
+tests/test_retina_fields.py:1767 [merge_port] places_in(seed=6) kw
+tests/test_retina_fields.py:1829 [merge_port] places_in(seed=7) kw
+tests/test_retina_fields.py:1988 [merge_port] places_in(seed=8) kw
+tests/test_retina_fields.py:2050 [merge_port] places_in(seed=9) kw
+tests/test_retina_hemo.py:797 [dev/merge_port/truth_volume] default_rng(arg0=20261203) draw
+tests/test_retina_hemo.py:920 [dev/merge_port/truth_volume] default_rng(arg0=3) draw
+tests/test_retina_hemo.py:361 [dev/merge_port/truth_volume] default_rng(arg0=5) draw
+tests/test_retina_hemo.py:407 [dev/merge_port/truth_volume] default_rng(arg0=8) draw
+tests/test_retina_interchange.py:2017 [dev/merge_port/truth_volume] dict(seed=-1) kw
+tests/test_retina_interchange.py:1780 [dev/merge_port/truth_volume] random_network(seed=5) kw
+tests/test_retina_layers.py:45 [dev/merge_port/truth_volume] =(EYES=(*range(18), 2 ** 63, 10 ** 30)) const
+tests/test_retina_layers.py:52 [dev/merge_port/truth_volume] =(MEAN_EYE_SEEDS=range(5001, 5041)) const
+tests/test_retina_layers.py:41 [dev/merge_port/truth_volume] =(SEED=11) const
+tests/test_retina_layers.py:50 [dev/merge_port/truth_volume] =(THE_CAPPED_EYE=2) const
+tests/test_retina_layers.py:48 [dev/merge_port/truth_volume] =(THIN_EYE=23) const
+tests/test_retina_layers.py:1213 [dev/merge_port/truth_volume] Layers(arg0=-1) eye?
+tests/test_retina_layers.py:1255 [dev/merge_port/truth_volume] Layers(arg0=SEED + 1) eye?
+tests/test_retina_layers.py:661 [dev/merge_port/truth_volume] default_rng(arg0=3) draw
+tests/test_retina_layers.py:1471 [dev/merge_port/truth_volume] default_rng(arg0=5) draw
+tests/test_retina_layers.py:2017 [dev/merge_port/truth_volume] default_rng(arg0=8) draw
+tests/test_retina_layers.py:399 [dev/merge_port/truth_volume] default_rng(arg0=[seed, model.seed % 2 ** 32, count]) draw
+tests/test_retina_layers.py:2484 [merge_port] default_rng(arg0=seed % 2 ** 32) draw
+tests/test_retina_nerve_fibre.py:53 [merge_port] =(SEED=11) const
+tests/test_retina_nerve_fibre.py:1159 [merge_port] default_rng(arg0=2) draw
+tests/test_retina_nerve_fibre.py:1186 [merge_port] default_rng(arg0=3) draw
+tests/test_retina_nerve_fibre.py:1831 [merge_port] default_rng(arg0=4) draw
+tests/test_retina_nerve_fibre.py:1314 [merge_port] default_rng(arg0=5) draw
+tests/test_retina_nerve_fibre.py:1464 [merge_port] default_rng(arg0=8) draw
+tests/test_retina_nerve_fibre.py:2030 [merge_port] of_seed(arg0=SEED + 1) eye?
+tests/test_retina_nerve_fibre.py:1876 [merge_port] seed(arg0=77) draw
+tests/test_retina_nerve_fibre.py:1149 [merge_port] seed_key(arg0=SEED + 1) eye?
+tests/test_retina_network.py:30 [dev/merge_port/truth_volume] =(SEED=11) const
+tests/test_retina_network.py:419 [dev/merge_port/truth_volume] generate(arg0=-1) eye?
+tests/test_retina_places.py:53 [merge_port] =(SEED=11) const
+tests/test_retina_places.py:603 [merge_port] Random(arg0=31) draw
+tests/test_retina_places.py:3806 [merge_port] Random(arg0=5) draw
+tests/test_retina_places.py:677 [merge_port] default_rng(arg0=31) draw
+tests/test_retina_places.py:709 [merge_port] default_rng(arg0=32) draw
+tests/test_retina_places.py:800 [merge_port] default_rng(arg0=33) draw
+tests/test_retina_places.py:3834 [merge_port] default_rng(arg0=34) draw
+tests/test_retina_places.py:3263 [merge_port] draw(arg1=*made.xy[3]) scan?
+tests/test_retina_places.py:2663 [merge_port] parametrize('seed'=sources.REFERENCE_EYES) param
+tests/test_retina_tissue.py:161 [merge_port] =(EYE_OF_THE_PATTERN=6001) const
+tests/test_retina_tissue.py:26 [dev/merge_port/truth_volume] =(SEED=11) const
+tests/test_retina_tissue.py:162 [merge_port] =(THE_KEY_OF_THAT_EYE=15136095514296927893) const
+tests/test_retina_tissue.py:274 [dev/merge_port/truth_volume] =(seeds=(1, 2 ** 63 + 1, 2 ** 64 + 1, 10 ** 30)) const
+tests/test_retina_tissue.py:756 [dev/merge_port/truth_volume] default_rng(arg0=3) draw
+tests/test_retina_tissue.py:786 [dev/merge_port/truth_volume] default_rng(arg0=4) draw
+tests/test_retina_tissue.py:313 [dev/merge_port/truth_volume] default_rng(arg0=5) draw
+tests/test_retina_tissue.py:916 [merge_port] default_rng(arg0=6) draw
+tests/test_retina_tissue.py:982 [merge_port] default_rng(arg0=8) draw
+tests/test_retina_tissue.py:1025 [merge_port] default_rng(arg0=9) draw
+tests/test_retina_tissue.py:490 [dev/merge_port/truth_volume] seed_key(arg0=SEED + 1) eye?
+tests/test_retina_wiring.py:39 [merge_port] =(GROWN_SEEDS=(11, 12, 13)) const
+tests/test_retina_wiring.py:36 [merge_port] =(SEED=11) const
+tests/test_retina_wiring.py:789 [merge_port] by_hand(seed=SEED + 1) kw
+tests/test_retina_wiring.py:1471 [merge_port] eye(arg0=4) eye?
+tests/test_vasculature_component.py:45 [dev/merge_port/truth_volume] =(SEED=11) const
+tests/test_vasculature_component.py:48 [dev/merge_port/truth_volume] =(SHARED_EDGE_SEED=204) const
+tests/test_vasculature_component.py:1703 [merge_port] =(seed=10 ** 214 + 3) const
+tests/test_vasculature_component.py:611 [merge_port] build(seed=10 ** (digits - 1)) eye?
+tests/test_vasculature_component.py:542 [dev/merge_port/truth_volume] build(seed=10 ** 218) eye?
+tests/test_vasculature_component.py:540 [dev/merge_port/truth_volume] build(seed=10 ** 227) eye?
+tests/test_vasculature_component.py:550 [dev/merge_port/truth_volume] build(seed=10 ** 400) eye?
+tests/test_vasculature_component.py:493 [dev/merge_port/truth_volume] build(seed=SEED + 1) eye?
+tests/test_vasculature_component.py:500 [dev/merge_port/truth_volume] parametrize('seed'=[2 ** 53 + 1, 10 ** 30, '10000000000000000000000000000001']) param
+tests/test_vasculature_component.py:1188 [dev/merge_port/truth_volume] parametrize('seed, plexus_parameters'=[(seed, COARSE_PLEXUS) for seed in range(1, 41)] + [(15, {}), (40, {})]) param
+tests/test_vessel_visualizer.py:38 [dev/merge_port/truth_volume] =(SEED=11) const
+tests/test_vessel_visualizer.py:598 [dev/merge_port/truth_volume] default_rng(arg0=3) draw
+tests/test_vnv_capillary_anatomy.py:1817 [dev/merge_port/truth_volume] Layers(arg0=7) eye?
+tests/test_vnv_capillary_anatomy.py:5388 [merge_port] default_rng(arg0=7) draw
+tests/test_vnv_capillary_anatomy.py:1817 [dev/merge_port/truth_volume] eye_anatomy(arg0=7) eye?
+tests/test_vnv_capillary_anatomy.py:6470 [merge_port] seed_key(arg0=11) eye?
+tests/test_vnv_observation.py:899 [dev/merge_port/truth_volume] cup_radius_mm(seed=3) kw
+tests/test_vnv_observation.py:939 [dev/merge_port/truth_volume] default_rng(arg0=0) draw
+tests/test_vnv_observation.py:1649 [dev/merge_port/truth_volume] default_rng(arg0=3) draw
+tests/test_vnv_observation.py:851 [dev/merge_port/truth_volume] drawn_from(seed=1) kw
+tests/test_vnv_observation.py:1348 [dev/merge_port/truth_volume] handovers(seed=1) kw
+tests/test_vnv_observation.py:498 [dev/merge_port/truth_volume] label(seed=0) kw
+tests/test_vnv_observation.py:1031 [dev/merge_port/truth_volume] margins(seed=1) kw
+tests/test_vnv_observation.py:1469 [dev/merge_port/truth_volume] painted(seed=5) kw
+tests/test_vnv_observation.py:1471 [dev/merge_port/truth_volume] painted(seed=6) kw
+tests/test_vnv_observation.py:1086 [dev/merge_port/truth_volume] render(seed=5) scan?
+tests/test_vnv_observation.py:1088 [dev/merge_port/truth_volume] render(seed=6) scan?
+tests/test_vnv_octa_continuity.py:1485 [dev/merge_port/truth_volume] default_rng(arg0=1) draw
+tests/test_vnv_octa_continuity.py:392 [dev/merge_port/truth_volume] default_rng(arg0=11) draw
+tests/test_vnv_octa_continuity.py:633 [dev/merge_port/truth_volume] default_rng(arg0=2) draw
+tests/test_vnv_octa_continuity.py:1187 [dev/merge_port/truth_volume] default_rng(arg0=2026) draw
+tests/test_vnv_octa_continuity.py:339 [dev/merge_port/truth_volume] default_rng(arg0=21) draw
+tests/test_vnv_octa_continuity.py:470 [dev/merge_port/truth_volume] default_rng(arg0=3) draw
+tests/test_vnv_octa_continuity.py:2008 [dev/merge_port/truth_volume] default_rng(arg0=31) draw
+tests/test_vnv_octa_continuity.py:819 [dev/merge_port/truth_volume] default_rng(arg0=4) draw
+tests/test_vnv_octa_continuity.py:277 [dev/merge_port/truth_volume] default_rng(arg0=5) draw
+tests/test_vnv_octa_continuity.py:509 [dev/merge_port/truth_volume] default_rng(arg0=7) draw
+tests/test_vnv_octa_continuity.py:711 [dev/merge_port/truth_volume] default_rng(arg0=9) draw
+tests/test_vnv_octa_continuity.py:1516 [dev/merge_port/truth_volume] eye(arg0=40) eye?
+tests/test_vnv_octa_continuity.py:1095 [dev/merge_port/truth_volume] parametrize('seed'=[0, 1, 2]) param
+tests/test_vnv_octa_measures.py:295 [dev/merge_port/truth_volume] default_rng(arg0=1) draw
+tests/test_vnv_octa_measures.py:602 [dev/merge_port/truth_volume] default_rng(arg0=11) draw
+tests/test_vnv_octa_measures.py:2950 [dev/merge_port/truth_volume] default_rng(arg0=12) draw
+tests/test_vnv_octa_measures.py:345 [dev/merge_port/truth_volume] default_rng(arg0=2) draw
+tests/test_vnv_octa_measures.py:872 [dev/merge_port/truth_volume] default_rng(arg0=2026) draw
+tests/test_vnv_octa_measures.py:881 [dev/merge_port/truth_volume] default_rng(arg0=2027) draw
+tests/test_vnv_octa_measures.py:640 [dev/merge_port/truth_volume] default_rng(arg0=21) draw
+tests/test_vnv_octa_measures.py:2373 [dev/merge_port/truth_volume] default_rng(arg0=3) draw
+tests/test_vnv_octa_measures.py:724 [dev/merge_port/truth_volume] default_rng(arg0=31) draw
+tests/test_vnv_octa_measures.py:731 [dev/merge_port/truth_volume] default_rng(arg0=32) draw
+tests/test_vnv_octa_measures.py:362 [dev/merge_port/truth_volume] default_rng(arg0=4) draw
+tests/test_vnv_octa_measures.py:775 [dev/merge_port/truth_volume] default_rng(arg0=41) draw
+tests/test_vnv_octa_measures.py:404 [dev/merge_port/truth_volume] default_rng(arg0=5) draw
+tests/test_vnv_octa_measures.py:390 [dev/merge_port/truth_volume] default_rng(arg0=6) draw
+tests/test_vnv_octa_measures.py:1198 [dev/merge_port/truth_volume] default_rng(arg0=77) draw
+tests/test_vnv_octa_measures.py:2090 [dev/merge_port/truth_volume] default_rng(arg0=8) draw
+tests/test_vnv_octa_measures.py:585 [dev/merge_port/truth_volume] default_rng(arg0=int(fwhm) + 1) draw
+tests/test_vnv_octa_measures.py:2185 [dev/merge_port/truth_volume] eye(arg0=100) eye?
+tests/test_vnv_octa_measures.py:1153 [dev/merge_port/truth_volume] parametrize('seed'=[101, 102, 103]) param
+tests/test_vnv_octa_measures.py:2704 [dev/merge_port/truth_volume] vessel_tables(seeds=(1, 2)) kw
+tests/test_vnv_panel.py:603 [dev/merge_port/truth_volume] default_rng(arg0=3) draw
+tests/test_vnv_panel.py:483 [dev/merge_port/truth_volume] run(arg0=5) eye?
+tests/test_vnv_panel.py:550 [dev/merge_port/truth_volume] run(arg0=6) eye?
+tests/test_vnv_panel.py:206 [dev/merge_port/truth_volume] write(seed=8) kw
+tests/test_vnv_pictures.py:369 [dev/merge_port/truth_volume] build_vasculature_simulation(seed=3) kw
+tests/test_vnv_pictures.py:93 [dev/merge_port/truth_volume] default_rng(arg0=0) draw
+tests/test_vnv_pictures.py:355 [dev/merge_port/truth_volume] growth_frames(seed=3) kw
+tests/test_vnv_report.py:384 [dev/merge_port/truth_volume] default_rng(arg0=0) draw
+tests/test_vnv_report.py:325 [dev/merge_port/truth_volume] evaluate(seeds=(101)) kw
+tests/test_vnv_report.py:406 [dev/merge_port/truth_volume] evaluate(seeds=(11)) kw
+tests/test_vnv_structure.py:362 [dev/merge_port/truth_volume] default_rng(arg0=13) draw
+tests/test_vnv_structure.py:658 [dev/merge_port/truth_volume] default_rng(arg0=2) draw
+tests/test_vnv_structure.py:115 [dev/merge_port/truth_volume] default_rng(arg0=3) draw
+tests/test_vnv_structure.py:677 [dev/merge_port/truth_volume] default_rng(arg0=4) draw
+tests/test_vnv_structure.py:142 [dev/merge_port/truth_volume] default_rng(arg0=5) draw
+tests/test_vnv_structure.py:771 [dev/merge_port/truth_volume] default_rng(arg0=6) draw
+tests/test_vnv_structure.py:281 [dev/merge_port/truth_volume] default_rng(arg0=8) draw
+tests/test_vnv_structure.py:632 [dev/merge_port/truth_volume] generate(arg0=11) eye?
+tests/test_vnv_structure.py:637 [dev/merge_port/truth_volume] rendered_image(seed=0) kw

@@ -1,0 +1,11 @@
+........................................................................ [ 49%]
+........................................................................ [ 98%]
+..                                                                       [100%]
+============================= slowest 6 durations ==============================
+12.56s call     test_amendments_a21_to_a23.py::test_the_job_on_the_held_scan_of_eye_6006_with_the_second_scorer_in_its_own_process
+7.56s call     test_answers_to_the_reader.py::test_the_count_of_eye_6006_is_the_count_of_the_protocols_section_3_3
+7.28s call     test_second_cells.py::test_the_second_scorer_makes_what_the_scan_could_show_by_itself
+1.19s call     test_amendments_a21_to_a23.py::test_a_making_that_fails_or_writes_no_rows_is_named_and_no_score_is_printed
+0.84s call     test_addendum_2.py::test_the_gate_prints_the_tubes_of_every_tube_field
+0.79s call     test_answers_to_the_reader.py::test_no_cut_is_taken_by_hand
+146 passed in 39.44s

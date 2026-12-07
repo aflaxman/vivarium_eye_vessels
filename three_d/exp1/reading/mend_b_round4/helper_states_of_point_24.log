@@ -1,0 +1,20 @@
+Sat Dec  5 19:45:49 UTC 2026
+an object that can be called True 1
+a class True 1
+a built-in function True 1
+a function with some arguments set True 1
+a function that lambda makes True 1
+a def of another name True 1
+a def of that name in another file True 1
+a def of that name made from a text True 1
+a def of that name in the file True 0
+it ends the process at once while it is loaded, with 0 True 0
+it ends the process at once while it is loaded, with 3 True 3
+it asks for the end in a call, with 0 True 0
+it asks for the end in a call, with 3 True 3
+it ends the process at once in a call, with 0 True 0
+it asks for the end while it is loaded, with 0 True 1
+it asks for the end while it is loaded, with 3 True 1
+as point 24 asks: True
+exit 0
+Sat Dec  5 19:46:01 UTC 2026

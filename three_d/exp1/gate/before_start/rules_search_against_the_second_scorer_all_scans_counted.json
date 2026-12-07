@@ -1,0 +1,238 @@
+{
+ "cache": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/harness/cache",
+ "eye": 6006,
+ "family": "held",
+ "scans": {
+  "scan0": {
+   "rule1": {
+    "choices_of_the_grid": 40,
+    "variants": 1,
+    "choices_held_against_the_second_scorer": 7
+   },
+   "rule2": {
+    "choices_of_the_grid": 360,
+    "variants": 9,
+    "choices_held_against_the_second_scorer": 23
+   },
+   "rule3": {
+    "choices_of_the_grid": 160,
+    "variants": 4,
+    "choices_held_against_the_second_scorer": 13
+   },
+   "rule4": {
+    "choices_of_the_grid": 400,
+    "variants": 10,
+    "choices_held_against_the_second_scorer": 25
+   },
+   "rule5": {
+    "choices_of_the_grid": 160,
+    "variants": 4,
+    "choices_held_against_the_second_scorer": 14
+   },
+   "rule6": {
+    "choices_of_the_grid": 720,
+    "variants": 18,
+    "choices_held_against_the_second_scorer": 42
+   },
+   "rule7": {
+    "choices_of_the_grid": 1722,
+    "variants": 12,
+    "choices_held_against_the_second_scorer": 29
+   }
+  },
+  "scan1": {
+   "rule1": {
+    "choices_of_the_grid": 40,
+    "variants": 1,
+    "choices_held_against_the_second_scorer": 7
+   },
+   "rule2": {
+    "choices_of_the_grid": 360,
+    "variants": 9,
+    "choices_held_against_the_second_scorer": 22
+   },
+   "rule3": {
+    "choices_of_the_grid": 160,
+    "variants": 4,
+    "choices_held_against_the_second_scorer": 13
+   },
+   "rule4": {
+    "choices_of_the_grid": 400,
+    "variants": 10,
+    "choices_held_against_the_second_scorer": 26
+   },
+   "rule5": {
+    "choices_of_the_grid": 160,
+    "variants": 4,
+    "choices_held_against_the_second_scorer": 12
+   },
+   "rule6": {
+    "choices_of_the_grid": 720,
+    "variants": 18,
+    "choices_held_against_the_second_scorer": 42
+   },
+   "rule7": {
+    "choices_of_the_grid": 1722,
+    "variants": 12,
+    "choices_held_against_the_second_scorer": 28
+   }
+  },
+  "scan2": {
+   "rule1": {
+    "choices_of_the_grid": 40,
+    "variants": 1,
+    "choices_held_against_the_second_scorer": 6
+   },
+   "rule2": {
+    "choices_of_the_grid": 360,
+    "variants": 9,
+    "choices_held_against_the_second_scorer": 23
+   },
+   "rule3": {
+    "choices_of_the_grid": 160,
+    "variants": 4,
+    "choices_held_against_the_second_scorer": 14
+   },
+   "rule4": {
+    "choices_of_the_grid": 400,
+    "variants": 10,
+    "choices_held_against_the_second_scorer": 26
+   },
+   "rule5": {
+    "choices_of_the_grid": 160,
+    "variants": 4,
+    "choices_held_against_the_second_scorer": 13
+   },
+   "rule6": {
+    "choices_of_the_grid": 720,
+    "variants": 18,
+    "choices_held_against_the_second_scorer": 42
+   },
+   "rule7": {
+    "choices_of_the_grid": 1722,
+    "variants": 12,
+    "choices_held_against_the_second_scorer": 29
+   }
+  },
+  "scan3": {
+   "rule1": {
+    "choices_of_the_grid": 40,
+    "variants": 1,
+    "choices_held_against_the_second_scorer": 6
+   },
+   "rule2": {
+    "choices_of_the_grid": 360,
+    "variants": 9,
+    "choices_held_against_the_second_scorer": 23
+   },
+   "rule3": {
+    "choices_of_the_grid": 160,
+    "variants": 4,
+    "choices_held_against_the_second_scorer": 13
+   },
+   "rule4": {
+    "choices_of_the_grid": 400,
+    "variants": 10,
+    "choices_held_against_the_second_scorer": 25
+   },
+   "rule5": {
+    "choices_of_the_grid": 160,
+    "variants": 4,
+    "choices_held_against_the_second_scorer": 13
+   },
+   "rule6": {
+    "choices_of_the_grid": 720,
+    "variants": 18,
+    "choices_held_against_the_second_scorer": 42
+   },
+   "rule7": {
+    "choices_of_the_grid": 1722,
+    "variants": 12,
+    "choices_held_against_the_second_scorer": 30
+   }
+  },
+  "scan4": {
+   "rule1": {
+    "choices_of_the_grid": 40,
+    "variants": 1,
+    "choices_held_against_the_second_scorer": 6
+   },
+   "rule2": {
+    "choices_of_the_grid": 360,
+    "variants": 9,
+    "choices_held_against_the_second_scorer": 23
+   },
+   "rule3": {
+    "choices_of_the_grid": 160,
+    "variants": 4,
+    "choices_held_against_the_second_scorer": 13
+   },
+   "rule4": {
+    "choices_of_the_grid": 400,
+    "variants": 10,
+    "choices_held_against_the_second_scorer": 25
+   },
+   "rule5": {
+    "choices_of_the_grid": 160,
+    "variants": 4,
+    "choices_held_against_the_second_scorer": 12
+   },
+   "rule6": {
+    "choices_of_the_grid": 720,
+    "variants": 18,
+    "choices_held_against_the_second_scorer": 42
+   },
+   "rule7": {
+    "choices_of_the_grid": 1722,
+    "variants": 12,
+    "choices_held_against_the_second_scorer": 30
+   }
+  },
+  "scan5": {
+   "rule1": {
+    "choices_of_the_grid": 40,
+    "variants": 1,
+    "choices_held_against_the_second_scorer": 8
+   },
+   "rule2": {
+    "choices_of_the_grid": 360,
+    "variants": 9,
+    "choices_held_against_the_second_scorer": 24
+   },
+   "rule3": {
+    "choices_of_the_grid": 160,
+    "variants": 4,
+    "choices_held_against_the_second_scorer": 14
+   },
+   "rule4": {
+    "choices_of_the_grid": 400,
+    "variants": 10,
+    "choices_held_against_the_second_scorer": 26
+   },
+   "rule5": {
+    "choices_of_the_grid": 160,
+    "variants": 4,
+    "choices_held_against_the_second_scorer": 14
+   },
+   "rule6": {
+    "choices_of_the_grid": 720,
+    "variants": 18,
+    "choices_held_against_the_second_scorer": 42
+   },
+   "rule7": {
+    "choices_of_the_grid": 1722,
+    "variants": 12,
+    "choices_held_against_the_second_scorer": 30
+   }
+  }
+ },
+ "numbers_compared": 3668,
+ "largest_difference": 0.0,
+ "apart": [],
+ "pairs_of_two_numbers": 3668,
+ "pairs_of_two_nan": 0,
+ "pairs_of_two_numbers_above_0": 3668,
+ "planted_shift_tried": 7,
+ "planted_shift_noticed": 7,
+ "what": "The numbers of a rule are set by ``rules.search``, which counts marks by category and makes L and U from the counts (``rules.four_numbers``): code that neither scorer runs. For every rule and every held scan of eye 6006 (simulated prototype eye; instrument seeds 600600 to 600605), two choices of every variant of the rule (in rule 7: of every variant with and of every variant without a high level; amendment A25, point 3) are drawn by numpy.random.default_rng([20261205, 78, rule, scan]); the first and the last choice and the choice with the largest number of each of the four are added. For each the marks are made by ``rules.marks`` and scored by ``scores_second.py``; the four numbers of the search are held against it. Only this is printed and written: how many numbers were compared and the largest difference. No value of a score. No file of a test eye is asked for. "
+}

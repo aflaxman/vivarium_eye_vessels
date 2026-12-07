@@ -1,0 +1,1 @@
+Moved at 12:05 UTC on 5 December 2026 to three_d/exp1_kept/followup/hold2/pytest_tmp_h (152 files, 59036 bytes), to keep the experiment's folder under its bound (amendments A23, point 1, and A25, point 5). Nothing was removed.

@@ -1,0 +1,104 @@
+still superficial {'same_as_the_2d_label': True, 'largest_difference': 0.0, 'dtype': ['float32', 'float32'], 'pixels': 92416, 'fine_cover_same_as_scene_slab_lumen': True, 'a_scan_means_first': {'largest_shortfall': 0.5397059321403503, 'mean_shortfall': 0.023813748732209206, 'never_above_the_label': True, 'mean_label': 0.364023894071579}}
+still deep {'same_as_the_2d_label': True, 'largest_difference': 0.0, 'dtype': ['float32', 'float32'], 'pixels': 92416, 'fine_cover_same_as_scene_slab_lumen': True, 'a_scan_means_first': {'largest_shortfall': 0.5093137621879578, 'mean_shortfall': 0.019023047760128975, 'never_above_the_label': True, 'mean_label': 0.3041319251060486}}
+still all {'same_as_the_2d_label': True, 'largest_difference': 0.0, 'dtype': ['float32', 'float32'], 'pixels': 92416, 'fine_cover_same_as_scene_slab_lumen': True, 'a_scan_means_first': {'largest_shortfall': 0.5495098233222961, 'mean_shortfall': 0.06008245050907135, 'never_above_the_label': True, 'mean_label': 0.5295054912567139}}
+moving superficial {'same_as_the_2d_label': True, 'largest_difference': 0.0, 'dtype': ['float32', 'float32'], 'pixels': 92416, 'fine_cover_same_as_scene_slab_lumen': None}
+moving deep {'same_as_the_2d_label': True, 'largest_difference': 0.0, 'dtype': ['float32', 'float32'], 'pixels': 92416, 'fine_cover_same_as_scene_slab_lumen': None}
+moving all {'same_as_the_2d_label': True, 'largest_difference': 0.0, 'dtype': ['float32', 'float32'], 'pixels': 92416, 'fine_cover_same_as_scene_slab_lumen': None}
+{
+ "mode": "label",
+ "network": "eye6001_3mm_fovea",
+ "preset": "angiovue_3mm",
+ "en_face_shape": [
+  45,
+  1280,
+  1280
+ ],
+ "slabs": {
+  "still:superficial": {
+   "same_as_the_2d_label": true,
+   "largest_difference": 0.0,
+   "dtype": [
+    "float32",
+    "float32"
+   ],
+   "pixels": 92416,
+   "fine_cover_same_as_scene_slab_lumen": true,
+   "a_scan_means_first": {
+    "largest_shortfall": 0.5397059321403503,
+    "mean_shortfall": 0.023813748732209206,
+    "never_above_the_label": true,
+    "mean_label": 0.364023894071579
+   }
+  },
+  "still:deep": {
+   "same_as_the_2d_label": true,
+   "largest_difference": 0.0,
+   "dtype": [
+    "float32",
+    "float32"
+   ],
+   "pixels": 92416,
+   "fine_cover_same_as_scene_slab_lumen": true,
+   "a_scan_means_first": {
+    "largest_shortfall": 0.5093137621879578,
+    "mean_shortfall": 0.019023047760128975,
+    "never_above_the_label": true,
+    "mean_label": 0.3041319251060486
+   }
+  },
+  "still:all": {
+   "same_as_the_2d_label": true,
+   "largest_difference": 0.0,
+   "dtype": [
+    "float32",
+    "float32"
+   ],
+   "pixels": 92416,
+   "fine_cover_same_as_scene_slab_lumen": true,
+   "a_scan_means_first": {
+    "largest_shortfall": 0.5495098233222961,
+    "mean_shortfall": 0.06008245050907135,
+    "never_above_the_label": true,
+    "mean_label": 0.5295054912567139
+   }
+  },
+  "moving:superficial": {
+   "same_as_the_2d_label": true,
+   "largest_difference": 0.0,
+   "dtype": [
+    "float32",
+    "float32"
+   ],
+   "pixels": 92416,
+   "fine_cover_same_as_scene_slab_lumen": null
+  },
+  "moving:deep": {
+   "same_as_the_2d_label": true,
+   "largest_difference": 0.0,
+   "dtype": [
+    "float32",
+    "float32"
+   ],
+   "pixels": 92416,
+   "fine_cover_same_as_scene_slab_lumen": null
+  },
+  "moving:all": {
+   "same_as_the_2d_label": true,
+   "largest_difference": 0.0,
+   "dtype": [
+    "float32",
+    "float32"
+   ],
+   "pixels": 92416,
+   "fine_cover_same_as_scene_slab_lumen": null
+  }
+ },
+ "moving": {
+  "seed": 2,
+  "motion": 3.0,
+  "a_scans_displaced_by_volume": [
+   5096,
+   8208
+  ]
+ }
+}

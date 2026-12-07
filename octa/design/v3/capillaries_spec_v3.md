@@ -766,8 +766,9 @@ removed_share` returns `saved_share`, and target H3 reads `left_saved["pieces"]`
 `cell_free_layer_um`, `roots` (a list of dicts: `node`, `vessel`, `x`, `y`, `inflow_mm3_s`
 (None on a vein), `tree_mmhg`, `solved_mmhg`), `roots_below` (the share of arterial roots
 whose tree pressure lies below the solved one), `veins_giving` (the share of venous roots
-that give blood), `largest_imbalance` (the largest sum of the flows at a node that is no
-root, over its throughput; test 47) and `unsolved`: `parts`, `pieces`, `length_mm`.
+that give blood), `largest_imbalance` (as 5.4, item 5, gives it: over the nodes of the solve
+that are no venous roots and carry blood, with the inflow of an arterial root taken off;
+test 47; reworded by 9.0, entry 14) and `unsolved`: `parts`, `pieces`, `length_mm`.
 
 `parameters`: `layers` (`Layers.describe()`) and `fields` (the second dictionary in force,
 tuples as lists). `provenance`: the provenance that the node table carries
@@ -2169,7 +2170,10 @@ flow the kept segments are the trees and carry this flow; the stems are solved w
      more than the flow of the node table's row there.
    - Its lumen at a point is the eye's own law of lumen against flow at the blood left there
      (step 4 below). It is never wider than the row of the node table it lies on, nor than
-     the piece it hangs on.
+     the piece it hangs on. (The second is a clamp in the code, to the row on which a row of
+     a stem hangs where that row has a parent. The first is none: it holds through the law,
+     because in a node table of the engine the lumen is a function of flow and type, and
+     test 69 holds it; 9.0, entry 14.)
    - At a fork of the node table the blood left, and the amount at which the stem is to end,
      are shared among the children as the node table shares its flow; each child goes on as
      a branch of the stem.
@@ -2743,10 +2747,12 @@ the base of every venous twig, the twigs being part of the solve) was measured b
 is not carried.
 
 1. *The trees of the solve are the kept segments* (role 0; with every row drawn: every drawn
-   piece). The flow of a kept row is the flow of the plan (section 4, "What the plan makes of
-   the drawn table", item 3), in mm3/s: the `flow` of its row of the node table times
+   piece). The flow of a kept row, in mm3/s, is the `flow` of its row of the node table times
    *blood_flow* over the sum of that flow at the arterial roots, which is how the measurers
-   computed it (a kept segment keeps the flow of the node table, and a stem leaves it with
+   computed it. It is NOT the flow of the plan (section 4, "What the plan makes of the drawn
+   table", item 3; `plan.table["flow"]`, what a pathway hands on), as this sentence said until
+   9.0, entry 14: with every row drawn the two differ in 73 % of the rows of eye 6001, by up
+   to 9.9 times (a kept segment keeps the flow of the node table, and a stem leaves it with
    the whole flow of the row with which it begins; the sum of the demands of all sites is
    the flow of the node table at the arterial roots: 570.1635 for both in eye 6001). The
    pressure of the arterial tree falls from `artery_pressure` = 62 mmHg at its root, that of
@@ -2762,13 +2768,17 @@ is not carried.
    measurers ran on the pattern.
 2. *Roots.* A node of a kept segment on which a piece that is no kept segment stands (the foot
    of a stem, or a vessel that is not drawn) is a root: venous when it is a node of a kept
-   vein, arterial when it is a node of a kept artery and of no kept vein. (On the snapshot,
-   with the drawn table: 5.1 arterial roots per mm2 of what is saved, where every row drawn
-   gives 34.7.)
+   vein, arterial when it is a node of a kept artery and of no kept vein. (In a 6 mm field of
+   the package, on the merged tree: 4.6 and 4.3 arterial roots per mm2 of what is saved with
+   the drawn table, where every row drawn gives 22.9; the reference network of eye 6001 has
+   29.1. Amended when the port was fixed, by entry 15 of 9.0: this item had 5.1 and 34.7,
+   from the snapshot of the generator.)
 3. *Demand.* The demands of the tissue sites (`plexus.site_demand` at `state["pts"]`) are
    spread with a quartic kernel of `demand_kernel` = 0.35 mm (weight (1 - (d / 0.35)^2)^2,
-   normalised to 1 over the plane: times 3 / (pi 0.35^2)) and scaled so that their sum over
-   the eye is *blood_flow*. **The reading added:** every arterial root receives the demand
+   normalised to 1 over the plane: times 3 / (pi 0.35^2)) and scaled by *blood_flow* over
+   the flow of the node table at the arterial roots (the scale of item 1; the sum of the
+   demands over the eye is then *blood_flow* to 2e-16, and a test holds the two sums equal
+   to 1e-12). **The reading added:** every arterial root receives the demand
    of the tissue that is nearer to it, in the plane, than to any other arterial root, summed
    over the points of a grid of 20 um over what is saved: the centres of cells of 20 um
    counted from the corner of the least x and y of what is saved, each with the demand per
@@ -2977,7 +2987,9 @@ hash; and the reference test has to feed the prototype's numbers in (8.1).
 - **Per field**: the drawn pieces of the box in depth, the places, the three beds, the vessels
   between them, the bed of the nerve fibre layer, the removal, courses, the solve.
 - **What is built and what is saved.** The network is built on field + margin (0.4 mm) + halo
-  (`halo` = 1.0 mm) and saved on field + margin. A network saved for a small field is, piece
+  (`halo` = 1.5 mm since the port was fixed, by entry 15 of 9.0; 1.0 mm before, which is
+  still the halo of the reference networks and of the pinned parameters with which the
+  package is held against them) and saved on field + margin. A network saved for a small field is, piece
   for piece, the part of the network of a larger field (R1). What stands in the halo is not
   the tissue of a larger box: nothing holds a tip inside the padded box, a node beyond it is
   entered into the border cell of the occupancy, and the length asked and the axis of a
@@ -3014,6 +3026,30 @@ hash; and the reference test has to feed the prototype's numbers in (8.1).
   and 0.85 mm in 17 builds of 11 eyes, and 0.72 mm in their first seven: more builds may find
   more. **The room to spare is 0.13 mm of 1.0 mm, and it is a measurement of at most twenty
   eyes.**
+
+  *Amended when the port was fixed (5 December 2026).* The report of the package measured
+  more once the drawn table of section 4 was the default: built with a halo of 0.6 mm
+  against the default, the bed of the nerve fibre layer differs as far as 1.083 mm from the
+  edge of the smaller box in the 4 mm field at (0.5, 0) of eye 2001 and 0.949 mm in that of
+  eye 2005, the grown beds as far as 0.823 mm (4.5 mm on the nerve head of eye 2001, every
+  row drawn) and 0.813 mm with stems (6 mm at the fovea of eye 2002); 32 fields of eight
+  eyes about the fovea and 12 far fields of two, under both rules. `halo` is therefore 1.5 mm,
+  0.42 mm more than the largest of these. Two things have to be said of that number. It is
+  a reach from a halo of 0.6 mm, how far into what a build with too little tissue saves
+  the rules read what lay beyond it, and no difference between two builds with the default
+  halo: built with 1.0 mm against 1.5 mm, the two 4 mm fields with the largest reach save
+  the same network, node for node and piece for piece, and so do that field of eye 2001
+  with every row drawn, the 3 mm field of the default eye and the small fixture under both
+  rules. The raise put room between the halo and the reach; it mended no difference that
+  anybody saw, and either halo could be defended (a reviewer of the port said so). And with
+  1.5 mm the ten fields of eye 2001 that the report builds a third time, with 2.0 mm, save
+  what the default saves. The cost: 9.8 to 10.9 s and 0.40 GB with 1.0 mm, 11.9 to 14.8 s
+  and 0.48 GB with 1.5 mm, for the 3 mm field of the default eye in a process of its own
+  (9.3). Whoever wants the halo back at 1.0 mm changes one default, `bed_params.PARAMS
+  ["halo"]`, the table of `tests/test_retina_bed_params.py`, `DEFAULT_HALO` and `WIDE_HALO`
+  of `tests/test_retina_capillaries_rules.py`, and the documents; the pair test of 8.2
+  (50) then has to report again what differs of the bed of the nerve fibre layer in a
+  margin.
 - **A reach that grows where a bed thins out** (computed from the rule; no such field has
   been built). A candidate for a seed keeps others away as far as its gap, and its gap grows
   as the length asked for falls (3.1, step 2): 0.54 mm where the intermediate bed is asked
@@ -3027,7 +3063,8 @@ hash; and the reference test has to feed the prototype's numbers in (8.1).
   holds there.
 - **The test that guards it** (8.2, test 51): for the eyes of the test, the field built with
   the default halo and with a halo of 1.5 mm must save the same network to the last bit. It
-  fails as soon as a reach beyond 1.0 mm is met in one of them. The report of work package I
+  fails as soon as a reach beyond 1.0 mm is met in one of them. (Since the port was fixed:
+  the default of 1.5 mm against 2.0 mm, and a reach beyond 1.5 mm.) The report of work package I
   measures the reach itself (halo 0.6 mm against the default) on every eye that it builds,
   and prints the largest; a reach above 0.9 mm in any eye is a reason to raise `halo`, which
   costs time by the area of the built box (10.5 s for 3 mm with 1.0 mm; about 12 s with 1.2
@@ -3076,7 +3113,16 @@ Where an order is used, and why it is harmless:
 3. *The nearest of two nodes at one distance*: the first in the order of the occupancy cells,
    which lie at absolute coordinates.
 4. *Equal nodes, doubled pieces, crossings*: the first in the order of creation.
-5. *Regression*: the longest strand, lengths rounded to 1e-9 mm, then the least hash.
+5. *Regression*: at a junction the candidate is the strand, of those that may go, with the
+   least value of one sum: minus its length in mm, rounded to 1e-9, plus 1e-6 times the least
+   hash of its pieces as a number in [0, 1). That is the longest strand, and of several of
+   one length the one with the least hash. The two are weighed in one sum and not one after
+   the other, a hash of 1 like a length of 1e-6 mm: of two strands whose lengths differ by
+   less than a nanometre the shorter is the candidate where its hash is the smaller by more
+   than their difference over 1e-6 mm. (Amended when the port was fixed, 5 December 2026:
+   this item said 'the longest strand, lengths rounded to 1e-9 mm, then the least hash'. The
+   sum is what the prototype computes and what the package carries, bit for bit; the rule
+   is still a rule on sets, and nothing in the pattern changed.)
 6. *Junctions of four*: in the order of (x, y), places of the tissue. A junction waits when a
    neighbour that shares a piece with it was handled first, so the result at a junction can
    depend on a chain of such neighbours; the chain is as long as junctions of four that touch
@@ -3176,13 +3222,13 @@ package.
 | C7 | Share of the temporal field on which the deep bed is built, and the intermediate bed at 6 mm temporal, in the eyes with the largest *t_crit* | 1; present; at least 0.99 | - | not measured | stands. `bed_present` is built so (2.2); the grown bed there is not |
 | D1 | Zone area over at least 200 eyes that are not grown (outline R_w) | 0.278 ± 0.101 mm2 (Linderman 2018); mean ± 0.025; SD 0.08 to 0.12 | as built, 300 seeds: 0.270 ± 0.102; the eight grown eyes, all vessels projected: 0.282 ± 0.086 | inside | stands |
 | D2 | Acircularity of the polygon through the innermost capillaries at 10 um; axis ratio; interquartile range of the long axis | 1.13 to 1.19; 1.19 ± 0.12; 47.6 degrees; tolerance 1.10 to 1.22; 1.12 to 1.24; 40 to 56 | 1.097 ± 0.022; 1.19 ± 0.085; the third not measured on eight eyes | **near** for the first (the ring is the layer model's line, an even line); inside for the second | stands. As built on R_w of 300 seeds: 1.13 ± 0.04 and 1.16 ± 0.09 |
-| D3 | Deepest point of any vessel, drawn or made, inside the declared outline | 0; at most 3 um | 0.96 ± 0.62 um; at most 2.2 um in eight more eyes | inside | stands. It also counts the case that the pattern has no rule for: a drawn vessel inside the outline (10, risk 7) |
+| D3 | Deepest point of any vessel, drawn or made, inside the declared outline | 0; at most 3 um | 0.96 ± 0.62 um; at most 2.2 um in eight more eyes | inside | stands. It also counts the case that the pattern has no rule for: a drawn vessel inside the outline (10, risk 7). (Amended when the port was fixed, 5 December 2026: the 0.96 um is of the measurer's outline, the outline of the layer model on which the ring was laid. The package measures against the outline that a network declares, and the prototype's networks declare none, so the package cannot measure this number again on them: converted, the row hangs on the polygon that the converter draws. On the package's own builds of the eight eyes 6001 to 6008, which declare the chain of the ring, the row reads 0.25 ± 0.04 um (0.19 to 0.30). The report prints the row and does not carry the 0.96 over: `NOT_CARRIED`.) |
 | D4 | Inner retina at the innermost capillary, over eyes | 68 and 66 ± 9 um (Chui 2014); mean 62 to 72 | - | by construction (*t_crit* 67 ± 9); not measured | stands |
 | D5 | Largest circle that fits the zone of each bed label | 515 / 522 / 740 um (Bonnin 2024, 10 eyes); ± 120 um; weighs lightly | 497 ± 81 / 590 ± 74 / 729 ± 100 | inside | stands |
 | D6 | The laid chain of the ring is one closed chain about the fovea: the pieces of role 8 hold a closed way of such pieces that winds once about the centre; beside it, the pieces of role 8 that are not on it | yes; every eye; the pieces off the chain are reported | 16 of 16 eyes by the measurers' rule (the vessels that touch the zone); by the pieces that carry the role of the ring in the delivered networks 6 of 8: in eyes 6006 and 6007 grown capillaries carry the role too (28 and 19 pieces; 3.1, step 9h) | inside for the chain | reworded (role 8; the chain, not every piece of the role). That the chain is closed is also an invariant: the ring is laid as one chain (test 44). `terminal_ring` of the base says "not closed" for the two eyes; work package L gives it the two numbers of this row (9.2) |
 | E1 | Terminals of drawn vessels in the field with no vessel at them: a terminal is bare when no piece that is not drawn stands on its node | 0; 0 | 0 in sixteen eyes (field proper); no drawn vessel beyond its last junction | inside | reworded: version 2 counted tips "with no root within 30 um" of its plan of places (`bare_tips` of the base, which work package L gives a reach of 0). By the builders' record 0 to 2 terminals stay bare in the built boxes of the 3 mm fields and 23 in that of one 6 mm field, outside what was measured (5.2); a bare terminal is listed in the description. With the drawn table: 7.3 |
 | E2 | Arterial pathways by the first bed that their blood meets, superficial : intermediate : deep | 79 : 21 : 0 (An 2020); ± 7 points | - | not measured | stands. By rule 21 % of the arterial pathways are drawn to feed the intermediate bed straight (4, the plan, item 4). The base's `first_beds` follows roles that are gone; work package L defines it anew, and its definition is a proposal that nobody has measured with (9.2) |
-| E3 | Inlets of the deep bed that do not come from the intermediate bed, as a share of its inlets | 0 where bed 2 exists (An 2020, Cabral 2022, Bonnin 2024); at most 1 % | 44.1 inlets per mm2: 43.9 from the intermediate bed, 0.19 by an arteriole straight from a drawn artery, 0.19 from the superficial bed (0.9 %) | inside by count. By the solve of one eye the deep bed takes 0.31 of its inflow through capillaries between beds and 0.69 through arterioles between beds | changed: version 2 asked that the inflow come "through a diving arteriole", which was its own design. The sources say that the deep bed is fed from the intermediate bed, and the measurers held the pattern against that |
+| E3 | Inlets of the deep bed that do not come from the intermediate bed, as a share of its inlets | 0 where bed 2 exists (An 2020, Cabral 2022, Bonnin 2024); at most 1 % | 44.1 inlets per mm2: 43.9 from the intermediate bed, 0.19 from the superficial bed, 0.023 by an arteriole straight from a drawn artery (one eye of eight has such an inlet); 0.45 % not from the intermediate bed, mean of the eyes (corrected by 9.0, entry 14: the cell had 0.19 and 0.9 %) | inside by count. By the solve of one eye the deep bed takes 0.31 of its inflow through capillaries between beds and 0.69 through arterioles between beds | changed: version 2 asked that the inflow come "through a diving arteriole", which was its own design. The sources say that the deep bed is fed from the intermediate bed, and the measurers held the pattern against that |
 | E4 | Collecting venules per mm2 of the ring 0.5 to 1.4 mm; their lumen | 3.5 to 4.3; 18.8 ± 4.0 um; tolerance 3 to 5; 15 to 21 | 4.33 ± 0.69; 19.2 ± 1.1 | inside | stands |
 | E5 | Venous pathways that carry blood of bed 3 | 35 to 39 %; 28 to 46 % | - | not measured | stands. By rule 37 % are drawn so, and more after the rule of cover (4, the plan, item 4) |
 | E6 | Pathways per mm2: parts thinner than 20 um that leave a vessel of 20 um or more, with something attached; feeding, draining | 9 to 11.6; 10 to 11; tolerance 7 to 13 | - | not measured | stands. A number of the trees: with the drawn table a declared miss (7.3) |
@@ -3218,7 +3264,7 @@ the external limiting membrane to Bruch's membrane above Bruch's membrane, as bu
 | Preset | Superficial slab | Deep slab |
 |---|---|---|
 | Optovue (AngioVue) | `z_ilm` to `z_ipl_inl` - 9 um | to `z_opl_onl` + 9 um |
-| Topcon (Triton) | `z_ilm` + 2.6 um to `z_ipl_inl` + 15.6 um | to `z_ipl_inl` + 70.2 um |
+| [Left out of this copy: a row with numbers of a device preset that carries a notice of its own.] | | |
 | Zeiss | `z_ilm` to 0.7 (`z_rpe` - 110 um) | to `z_rpe` - 110 um |
 
 ### 7.2 Targets that the third round added
@@ -3237,7 +3283,7 @@ and a test (53), and is no entry of `TARGETS`.
 | A9 | Capillary length of the intermediate bed over that of the superficial bed, in the ring 0.5 to 1.4 mm | 0.88 (Chan 2012, at 2 mm); reported | measured | 1.03 (26.3 against 25.6 mm/mm2) | no tolerance; the intermediate bed is longer than the superficial one in the ring |
 | A10 | Enclosed loops under 100 um2 between centrelines, per mm2 (bed 1 with the drawn vessels / bed 2 / bed 3) | 0 | required | 71 ± 21 / 7.6 ± 4.5 / 10.1 ± 2.3 | **outside** for bed 1: the sheet passes under drawn vessels, whose centrelines close slivers with it in projection |
 | B4 | Direction of the superficial capillaries to the radius from the foveal centre (cos^2; 0.5 without order): 30 to 300 um outside the edge of the zone; in bands 10 to 30 / 30 to 60 / 60 to 100 / 100 to 150 um behind the ring | below 0.5; about 0.4 in the bands. Both from hand tracings as two builders measured them, each with his own code (0.30, and 0.39 to 0.46, on regions 1 to 30 of Giarratano's set; 0.40 and 0.41 within 60 um of the border); not repeated by the measurers | measured (on the tracings named, by the builders; unverified) | 0.45 ± 0.03; 0.43 / 0.42 / 0.39 / 0.42 | inside: no spokes and no second ring |
-| D7 | Area of the zone of the graph over that of the declared outline | 1 (the declared outline is the label of the zone); reported | required | 1.008 ± 0.002 | inside |
+| D7 | Area of the zone of the graph over that of the declared outline | 1 (the declared outline is the label of the zone); reported | required | 1.008 ± 0.002 (of the measurer's outline, as D3 of 7.1: the zone of the graph over the outline of the layer model. On the package's own builds of the eight eyes 6001 to 6008 the row reads 0.994 ± 0.001 (0.993 to 0.995), the zone of the graph over the outline that the network declares; the report does not carry the 1.008 over. Amended when the port was fixed, 5 December 2026.) | inside |
 | E7 | Draining places of the intermediate bed per collecting venule of the deep bed; share of the collecting venules with one within 60 um (both by the measurers' reading: 5.1) | 1.53 (An 2020); 0.85 to 0.97 | measured | 1.56 ± 0.23; 0.87 ± 0.11 | inside |
 | E8 | Order of the deep bed: cos^2 of its capillaries to the direction of the nearest foot of a collecting venule, 15 to 50 / 50 to 100 / 100 to 150 / 150 to 250 um from it | above 0.5 (vortices: Xu 2019; no number) | unsourced | 0.67 / 0.64 / 0.63 / 0.62 | inside |
 | H6 | Two vessels of one bed that cross at one depth without a junction, per 3 mm field (the three beds together) | 0; at most 10 | required | 4.5 (0 to 10 by eye); 8, 12, 4, 8 in four more eyes | inside in the mean; one eye over |
@@ -3250,7 +3296,7 @@ and a test (53), and is no entry of `TARGETS`.
 | M1 | The intermediate bed inside the thickness that the layer model gives it (2.2), 1.5 mm and more from the centre: share of its length with the centre outside; with the lumen reaching outside | 0; 0 | required | 0; 0.003 (0 to 0.008) | inside |
 | M2 | Inclination of the capillaries to the plane, mean, by bed, in the ring 0.5 to 1.4 mm | the intermediate bed the most three-dimensional (Chan 2012, An 2020; no number) | unsourced | 22.1 / 17.1 / 4.2 degrees (at 2 mm nasal 16.0 / 13.7 / 3.6) | **near**: twice the inclination of the design before, and not the steepest of the three |
 | M3 | Loops of the intermediate bed at 2 mm nasal: share of the window in closed loops for both levels projected; for either level alone | "few closed loops within the plane" (Chan 2012, An 2020; no number); reported | unsourced | 0.96; 0.002 and 0.001 | no target: closed in projection, open level by level |
-| N1 | Cost of one field on an idle machine: 3 mm; 6 mm | at most 20 s and 1 GB; at most 60 s and 2 GB | a requirement on the build; no `Target` | 10.4 to 11.1 s, 0.37 to 0.46 GB; 25.1 s, 0.68 GB (four cores at a load of 4.5); at a load of 7 to 9: 9.5 to 23.3 s and 21.6 to 59.5 s | inside at that load, with nothing to spare on a fuller machine. A bound of a test at three times the requirement (53) |
+| N1 | Cost of one field on an idle machine: 3 mm; 6 mm | at most 20 s and 1 GB; at most 60 s and 2 GB | a requirement on the build; no `Target` | 10.4 to 11.1 s, 0.37 to 0.46 GB; 25.1 s, 0.68 GB (four cores at a load of 4.5); at a load of 7 to 9: 9.5 to 23.3 s and 21.6 to 59.5 s. With the halo of 1.5 mm (9.3, amended): 11.9 to 14.8 s and 0.48 GB; 24.8 to 28.2 s and 0.76 GB, at a load of 2.6 to 3.8 | inside at that load, with nothing to spare on a fuller machine. A bound of a test at three times the requirement (53); since the port was fixed the test holds the memory alone and prints the seconds, because a time that a full machine can fail holds nothing of the package |
 
 Three findings of the same measurement are **not** targets of the graph and are listed so that
 nobody takes the table for the whole picture. They were made on rendered pictures of
@@ -3570,12 +3616,24 @@ pattern makes of it is measured by work package I).
     nerve fibre layer is part of it; the layer grids are equal on the points they share;
     `outline_mm` is equal; flow is not compared. A failure names the first piece that
     differs in the order of (x, y, depth), with its bed and role.
+    (Amended when the port was fixed, 5 December 2026, by entry 16 of 9.0: while the halo
+    was 1.0 mm the test reported pieces of the bed of the nerve fibre layer that differed in
+    a margin and refused them only in a field proper. With the halo of 1.5 mm nothing
+    differs in field and margin in any of the three pairs, under either rule for what is
+    drawn, nor in the six pairs of the four fields of the design with stems; the test is a
+    refusal again, of any piece in one field alone, and one more test shows that the
+    comparison finds the difference when the small fixture is built with a halo of 0.5 mm:
+    367 pieces, the deepest 0.288 mm inside what both fields save.)
 51. **The reach** (R3). The fovea fixture, the 3 mm field at the fovea of a second eye and
     the temporal fixture, each built with a halo of 1.5 mm, save the network of the default
     halo to the last bit. The test fails as soon as a rule reads beyond 1.0 mm in one of
     them. (Measured for the prototype on two eyes at the fovea; the temporal field has not
     been built, and the seed rule may reach farther there: 6.2. A failure there is a finding
     to report, not a number to tune.)
+    (Amended when the port was fixed, 5 December 2026: the default halo is 1.5 mm, and the
+    test builds with 2.0 mm against it; it fails as soon as a rule reads beyond 1.5 mm in
+    one of the fields. The three fields save the same network, and so does the small fixture
+    under the other rule for what is drawn.)
 52. **The same bytes** (R2). The four files of the small fixture are byte for byte the same
     from two fresh processes started with `PYTHONHASHSEED` 0 and 4242, and from a second
     call in one process.
@@ -3584,6 +3642,10 @@ pattern makes of it is measured by work package I).
     N1); the bound of the test is three times the time so that a busy machine does not fail
     it, and it is there to catch a port that is several times slower than the prototype (10.4
     to 11.1 s, 0.37 to 0.46 GB).
+    (Amended when the port was fixed, 5 December 2026: the test holds the memory, under
+    1.5 GB, and prints the seconds without a bound. A time that a full machine can fail
+    holds nothing of the package; a build that never ends is stopped after fifteen minutes
+    by the process that started it. This departs from the 60 s above and is reported.)
 54. **The removal is bounded.** In every fixture, `meta["removed"]["smaller_box"]` says that
     the rule run on the graph of a box 0.3 mm smaller decides no piece of what is saved
     otherwise (`pieces` 0), and what is left standing on no way in what is saved
@@ -3780,10 +3842,16 @@ that the comparison of section 4 names, 67 to 72, then 73 and 74)
     the default.
 72. The same bytes with the drawn table: test 52 with `stems` = 1 whatever the default.
 73. **The key of a stem's tip.** With a `drawn_rule` that returns the rows of `drawn_table`
-    with its stems written in the reverse order (every row still after its parent): the
-    pathways, matched by the places of their terminals, have the same names, kinds and
-    beginnings. (The prototype of the design keys the kind of such a tip by its row number
-    and fails this: section 4.)
+    in another order (three orders: the stems last to first; all rows of stems reversed and
+    ahead of the kept rows; every row but the terminals reversed; every row still after its
+    parent): the pathways, matched by the places of their terminals, have the same names,
+    the same number drawn for the kind and the kind as that number gives it, and the same
+    share and direction drawn for the beginning, bit for bit; with the terminals in their own
+    order the kinds, the widened and the beginnings as the plan holds them are the same too.
+    (The prototype of the design keys the kind of such a tip by its row number and fails
+    this: section 4. Reworded by 9.0, entry 14: as first worded, 'the same kinds and
+    beginnings' in any order, the test cannot hold, because 6.3, item 9, goes through the
+    venous pathways in the order of the rows of their terminals.)
 74. With the reference files present: `wiring.drawn_table` on the cached eyes 6001 to 6003,
     with the reference layers of 8.1, is the table that the prototype of the design makes
     (`dissolve.apply`, at its defaults), row for row: place within 1e-12 mm, radius within
@@ -3888,12 +3956,28 @@ that the comparison of section 4 names, 67 to 72, then 73 and 74)
     the description lists as not solved; at every node of the solve other than a root the
     flows balance to 1e-7 of the throughput, and the largest imbalance is
     `meta["flow"]["largest_imbalance"]` (F1; 1.5e-9 was measured, and `hemo.solve` documents
-    4e-10 to 1e-7 by the conductances it is given); `speed` is the flow over the lumen;
+    4e-10 to 1e-7 by the conductances it is given; on fields other than the small fixture the
+    ends of a piece shorter than 0.1 um are held to 1e-5, by 9.0, entry 14: the flow of a
+    piece of a few nanometres is the last digits of two pressures); `speed` is the flow over
+    the lumen;
     `meta["flow"]` has the keys of 1.3, the note among them.
+    (Amended when the port was fixed, 5 December 2026: the format holds these keys itself,
+    `interchange.DESCRIPTION_KEYS["flow"]` with `SOLVED_FLOW_KEYS`, `ROOT_KEYS` and
+    `UNSOLVED_KEYS`, and `validate` refuses a description that says its flow was solved and
+    lacks one of them; and the first of the two tests that work package K left unwritten is
+    written: the four files of the small fixture with its blood are byte for byte the same
+    from two processes that hash their text otherwise.)
 48. **Another numerical environment** (version 2's test 48): with `NPY_DISABLE_CPU_FEATURES`
     set to drop AVX-512 where the processor has it, the small fixture has the same rows,
     places within 1e-9 mm and lumens within 1e-12 mm. Skipped, not passed, where the
     processor has no such feature. It has never been run on this pattern (1.2, rule 3).
+    (Amended when the port was fixed, 5 December 2026: the test hands the other process the
+    eye that this one grew, so it holds what one node table gives in two environments: a
+    few nodes of ten thousand. Where the eye is grown in the other environment too, its
+    node table can have a node more or fewer and the beds about it differ in a few nodes of
+    a thousand: for the field of 1.5 mm of eye 31337, 146 and 137 of 46,400 nodes without a
+    partner, the farthest 0.035 mm away, 193 and 184 pieces alone and 34 other lumens. No
+    test holds that case; `python -m reference.other_environment --eye SEED` measures it.)
 49. A plan and a `layers` argument of another model raise `ValueError`; a parameter name
     that `PARAMS` does not have raises; `eye_layers(state)` describes itself as
     `Layers.of_state(state)` does.
@@ -4520,6 +4604,291 @@ sentence elsewhere in this text, they hold).
       fields beyond the reference, and the 187 of 443,786 nodes of the 6 mm field that differ otherwise. No
       field of 6 or 12 mm was built at the checkpoint.
 
+14. *Wave 4: what the builder of the flow (K) found, and what is decided of it* (written at 19:31 UTC on
+    4 December 2026; the builders of M and I had not returned, and their points follow when they have).
+    **K is taken as built** (`wip/port-k` at 65a722c; 36 tests in `tests/test_retina_capillaries_flow.py`; the
+    whole suite at the commit before its last one-line change: 2,358 tests). Run on the prototype's saved
+    networks of the three reference eyes, the package's solve gives the measured flows to 1.0e-10, 1.8e-12 and
+    1.6e-12 of the largest flow (asked: 1e-6), with the same pieces not solved (464, 387, 683). These are the
+    builder's numbers; the integrator of wave 4 runs the tests again.
+    - **The text follows the code in three places, amended in place.** (i) 5.4, item 1: the flow of a kept row
+      is the flow of its row of the node table, scaled, and NOT 'the flow of the plan': with every row drawn
+      the plan's flow (what a pathway hands on) differs from it in 44,704 of 61,108 rows of eye 6001, by up to
+      9.9 times, and the measured flows can only be met with the node table's. (ii) 5.4, item 3: the demand is
+      scaled by *blood_flow* over the flow of the node table at the arterial roots; the sum of the demands is
+      that flow to 2e-16. (iii) 1.3: `largest_imbalance` is what 5.4, item 5, says.
+    - **Taken as built where the text was silent:** the pressure of the tree at a node of a kept piece is read
+      through the columns of the format (`tree_node`, else the share of the length along `tree_segment`), not
+      by a search for the nearest segment (the same bits on all roots of the three reference eyes); tree
+      pressures at every row of the node table; a node at which a kept artery and a kept vein end is a venous
+      root and carries the venous tree's pressure; a node of a kept segment carries its tree's pressure also
+      where it is an arterial root, and the pressure that the solve needs there stands in
+      `meta["flow"]["roots"]`, so along the pieces at an arterial root the pressure column does not give the
+      flow by the law (the documents say so); the order and the None values of `meta["flow"]`; the refusals (a
+      `flow` that is not True or False; with `flow=True` a state without tissue, `demand_kernel` not above 0,
+      a haematocrit outside 0 to below 1); the imports `hemo` and `plexus`.
+    - **Test 47's bound.** On the small fixture every node balances to 1e-7 (1.7e-10 was found). On other
+      fields the test holds a node to 1e-7 and the ends of a piece shorter than 0.1 um to 1e-5: in the temporal
+      field of the test eye four junctions of the deep bed lie within 16 nm of each other, and the flow of a
+      piece of a few nanometres is the last digits of two pressures (1.0048e-7 there). That is arithmetic, not
+      blood: the law holds to 7e-16 in every piece. The text of test 47 is amended; F1 is read with it, and
+      `largest_imbalance` of a field can be 1e-7 where 1.5e-9 was measured.
+    - **Junctions nanometres apart are the pattern's, and are not mended in the port.** The growth of a bed as
+      delivered leaves them (pieces of 1.9 nm in a 6 mm field of seed 12; nothing under 26 nm in the three
+      reference networks, which is why nobody saw them), and the port is the prototype bit for bit. They go on
+      the list of mends after the port, beside decision 11: junctions nearer than a bound are one junction;
+      the bound and the rule are built on a copy and judged on eyes that no rule was shaped on, like the other
+      two mends. Until then the note of 1.3 that no two nodes lie within 1e-6 mm holds for eye 6001 only
+      (1.9e-6 mm was found in a field of the package); the format does not refuse two nodes at one rounded
+      place (`interchange` asks only that no node stands before the one ahead of it); and the documents list
+      the junctions among the known differences.
+    - **The format asks for the keys of the flow** (entry 13 named this change): `DESCRIPTION_KEYS["flow"]`
+      holds `solved` and `note`, and where `solved` is true `validate` asks for the further keys of 1.3 and
+      refuses a description that lacks one. Built by the fix stage after the two reviews, with a test of a
+      description that lacks a key; the builder of K left `interchange` untouched.
+    - **A network for a picture is built without its flow.** The solve forces the demand of the tissue through
+      every arterial root. On a 6 mm field at the fovea of seed 12 it needs, weighted by inflow, 77.8 mmHg at
+      the arterial roots where the tree has 48.0, at most 721.7 mmHg, with 13.5 % of the roots above 100 mmHg;
+      4.2 % of the venous roots give blood (target F8: at most 1 %); 48 parts with 7.1 mm are not solved (the
+      builder's scratch run, one eye, held by no test; in 3 mm fields of the three reference eyes the record
+      of the measurement comes out again: 64.6, 77.5 and 94.6 mmHg beside 46.0, 47.5 and 41.9). The instrument
+      reads `speed` where it is finite (a slow vessel gives less signal) and takes a piece without a speed at
+      its full signal. So until the blood at the roots and at the edge is mended (decision 11, (j)), whatever
+      makes pictures of model eyes asks for `flow=False`, and the README of a data set of pictures says that
+      no vessel is dimmed for slow blood. Work package J and the instrument's data set command on model eyes
+      are held to this; `flow=True` is for measurement. Whether a data set of NETWORKS carries the flow of 5.4
+      with its note stays the owner's (section 11, question 2).
+    - **Not done by K and still owed:** the table of 5.4 (F3 to F8) on eyes of the package (work package I,
+      and again after M); stems in the solve on a real field (with M; a network drawn by hand holds the rule);
+      how far in from the border of what is saved the cut is felt; a build of a field with its flow in a
+      second process compared by bytes; Python 3.12 and 3.13.
+
+    **Added at 20:03 UTC: what the builder of the drawn table (M) found, and what is decided of it.** M is
+    taken as built (`wip/port-m` at ae890f2, three commits, the default last and alone; 65 tests in
+    `tests/test_retina_drawn_table.py`; 1,415 tests of the 14 files that touch the beds pass at the last commit;
+    the whole suite was not run by the builder and is the integrator's). On the three cached eyes
+    `wiring.drawn_table` is the table of the design's code row for row (test 74; bit for bit on this machine:
+    41,229 / 40,336 / 41,181 rows).
+    - **Test 73 is reworded** (amended in place). With the stems written in another order, 268 of 3,395
+      pathways of seed 12 get another kind and about 300 another beginning, and that is the specification's own
+      rule: 6.3, item 9, gives the deep bed a venule by going through the venous pathways in the order of the
+      rows of their terminals. What the test now holds, for three orders, is what it was for: no key of a tip
+      hangs on a row number. The order that 6.3, item 9, reads is the order of the drawn table, which is a
+      function of the eye and not of the field (test 71 holds all six pairs of four fields of one eye: no
+      piece in one field alone, the nerve fibre bed included).
+    - **A second thing that hangs on the order of the rows, left as it is:** where two children make ways of
+      exactly the same length, the first in row order is handed the blood (work package D's rule). In seed 12
+      one pathway's flow differs by a factor of 2.6 between two orders; the sum is the same to 1e-9. It is the
+      same for every field of an eye, and a tie is exact or it is none, so it cannot differ between machines
+      unless the node table does. The documents name both dependences.
+    - **A stem is not clamped to the row it lies on** (section 4, step 3, amended in place): the code of the
+      design has no such clamp and the port has none; it holds through the law of lumen against flow, and the
+      tests hold it to 1e-12 on two grown eyes and in the fields. The clamp to the row on which a row of a stem
+      hangs is ported, folded into the walk (the same numbers, bit for bit on three eyes).
+    - **Taken as built where the text was silent:** `stems` of the record counts the stems begun (under 1 % of
+      them have no row); the node of a stem's last row is set by the walk, not by comparing places (the row can
+      stand 1.4e-17 mm off the node); the refusals of `drawn_table`; test 71 on six pairs; tests 44 and 45 on
+      the 3 mm field at the fovea under both rules, because the small field does not hold the whole ring; the
+      small field pinned for both rules; three counts that only say a test met enough cases lowered to what
+      both rules give.
+    - **The default.** `stems` = 1 since the last commit of M, as section 11, question 1 (a), says this text
+      does; it can be reverted alone, and the tree then passes as before it. The question stays the owner's.
+      What I's report has to print for it, under both rules: the anatomy targets of 7.3, and the capillary-free
+      zone beside the drawn vessels, where one field of seed 12 gives a plateau of 23.7 beside kept arteries
+      of 20 to 70 um with stems and 13.0 with every row (30.0 against 25.1 beside kept veins under 45 um).
+      `keep_radii`, `stem_give` and `stem_tip_share` are start values, and the drive of the superficial bed
+      and the entries of a stem have not been set again for the drawn table: that setting is work after the
+      port, with the mends, and until it is done the documents say that the pattern's numbers were set with
+      every row drawn.
+    - **For the integrator of wave 4:** K built the solve where no stem existed, and M built stems where
+      `flow=True` still raised. The merged tree is the first in which a stem is solved on a real field: the
+      integrator runs K's tests under the default of M (the fields of the fixture eye now have stems), says
+      which of K's expectations moved, and gives the numbers of 11 (j) for a 6 mm field under BOTH rules (with
+      the drawn table a field has 5.1 arterial roots per mm2 where every row drawn gives 34.7, so the
+      pressures that the solve needs at the roots are other numbers than K's).
+
+    **Added at 22:51 UTC: what the builder of the report (I) found, and what is decided of it.** I is taken
+    as built (`wip/port-i` at 7ef4e26: `vnv/capillary_report.py` with the command `vnv_capillary_report`, 19
+    tests; `vnv/capillary_anatomy.py` with boxes as x0, x1, y0, y1, 102 tests of the measuring functions). Its
+    module has 2,528 lines where the entry said about 500: the table of rows (209 numbers of 72 targets), the
+    texts that explain a difference and the records for `--resume` are most of it, and it stays.
+    - **The whole run is the integrator's.** I's numbers are of an overlay (its branch with K's
+      `capillaries.py` and M's `wiring.py` and `bed_params.py` laid over it), not of a merged tree. The
+      integrator runs the report again on the merged tree (about 70 minutes; `--resume` goes on with what it
+      finds), and the numbers of the documents are those of that run.
+    - **A row is read by the definition by which its number was measured.** H5 keeps the measurers' reading:
+      the largest part joined through the field alone (`largest_part(..., in_the_field_alone=True)`: 0.948 +-
+      0.022 on the eight development eyes, the stored numbers to the fourth digit); the reading through the
+      whole network with its margin (0.962 +- 0.026) is printed beside it and is not the row.
+    - **The specification was wrong in E3's measured cell, amended in place:** 0.19 inlets per mm2 'by an
+      arteriole straight from a drawn artery' was the mean over the one eye that has such an inlet. Over the
+      eight eyes it is 0.023 per mm2, the three kinds then add up to the 44.1, and the share that does not
+      come from the intermediate bed is 0.45 % (mean of the eyes), not 0.9 %. The sentence of 5.1 that gives
+      the same count in other words is read by this correction.
+    - **The numbers that replace stored ones** (entry 7: no row keeps a number that the package cannot measure
+      again), by the package's functions on the eight development eyes: L2 with `from_both` 0.0895 +- 0.0129 /
+      -0.0032 +- 0.0065 / 0.0776 +- 0.0107 (the stored 0.087 / -0.018 / 0.066 hung on the order of the rows);
+      H1, length inside a drawn lumen, 0.253 +- 0.078 mm per mm2, crossings 14.2 +- 4.8 as before. The report
+      prints a line 'Not carried' for each old number.
+    - **Taken as built where the text was silent or said otherwise:** the reading of a row is of the mean
+      alone (inside; near when the mean lies outside by less than the SD between eyes; outside), and the
+      number of single eyes outside stands beside every reading; the second clause of section 8 for 'near' is
+      reworded so by the stage that writes the documents. C3 is given as shares of the plateau at three
+      distances, because the intermediate bed does not fall below 26 % of its plateau in the rings that the
+      temporal field holds. F7 is printed in both wordings (the drop between the roots of the trees; the
+      pressure that the solve needs at the arterial roots beside the tree's). D1 is taken over 300 eyes that
+      are not grown. The fields away from the fovea are built with every row drawn.
+    - **Found by I in files that are not I's, for the integrator and the stage that fixes:** (i) `as_format`
+      of the harness carries the generator's link as `strand`, and a link is a strand of growth, not a vessel
+      between two junctions (6 mm network of eye 6001: 103,260 links against 62,056 vessels). I's converter
+      names the strands as the format defines them; `as_format` itself is unchanged, and whatever of L or K
+      reads its `strand` column per vessel on converted networks still reads links: to be checked. (ii)
+      `field_in_a_process` of `tests/conftest.py` reads the memory of a child with `resource.getrusage`, which
+      is never less than what the parent held when it started the child: in a suite whose process has grown,
+      it measures the suite (I read 1.16 GB for a 3 mm field that holds 0.37 GB by `VmHWM`). The bound of
+      test 53 (1.5 GB) is to read `VmHWM` of the child.
+    - **The reach, and the halo.** With every row drawn the reach is 0.70 to 0.82 mm. With kept segments and
+      stems, which is the default since M, the bed of the nerve fibre layer reaches 1.08 mm (seed 2001) and
+      0.95 mm (seed 2005) in the field of 4 mm at (0.5, 0): above the 0.9 mm of 6.2 and, in one eye, above the
+      default halo of 1.0 mm. Decided: the integrator measures the reach again on the merged tree for all
+      eight eyes under the default rule. If a reach above 0.9 mm stands, the stage that fixes raises `halo` to
+      1.5 mm (the value that test 51 already builds beside the default), runs the harness of the checkpoint
+      again (the networks of the prototype must still come out to the last bit: with every row drawn the reach
+      is inside either halo) and test 51, and writes the cost. The rule of that bed is the first round's and is
+      replaced after the port, when its reach is measured anew.
+    - **Measured for the first time and outside, not explained, and not mended in the port** (they go on the
+      list for after the port, with the junctions of K and the pressures at the roots): F2 (blood delivered to
+      the veins of a tile at 1.56 to 2.87 times the nominal with every row drawn; 0.98 to 1.85 with stems);
+      F9 (ring speed 0.21 of the plateau; 0.71 with stems, 4 of 8 eyes under 0.6); H2 away from the fovea
+      (drawn vessel with its wall below the inner retina: 2.4 mm in one 6 mm field, 1.3 and 4.8 mm on the
+      nerve head, 6 and 11 mm in the temporal field); 20 of about 170 terminals bare on the nerve head in each
+      of two eyes; the island of seed 2005 with every row drawn (156 pieces that the removal left standing;
+      none with stems in eight eyes). With stems, the entries of a stem are to be set again before a flow with
+      stems is used (F3 28.4 +- 8.0 pL/s and F6 1.27 read outside where every row drawn reads inside).
+    - **What the eyes of the package show against the pattern's own eyes** (for the documents; no default is
+      changed and no parameter is set on these rows without the owner): the superficial bed varies about twice
+      as much between eyes of the package (A8 0.195 against 0.10); the deep bed is over its target at 2 mm
+      nasal (25.0 for 21.7 mm per mm2); the first maximum of depth is displaced in 3 of 8 eyes (C1); the free
+      zone beside arteries is 29.5 and 31.0 um wide with every row drawn and 37.8 and 39.4 um with stems, which
+      is the published 36 to 39.
+    - **For work in three dimensions** (the owner's steer of 4 December, experiment log D27): H2 away from the
+      fovea, C5 (5.3 % of the bed of the nerve fibre layer below its layer on the nerve head), M1 (0.35 % of
+      the intermediate bed with its lumen outside its thickness) and H7 (5.8 pairs of superficial with
+      intermediate capillaries through each other) are faults of depth. A label for every voxel carries them
+      as truth; they are named in whatever describes such a label until they are mended.
+
+15. *Wave 4 merged: what the integration found, and what is decided of it* (written at 01:26 UTC on 5 December
+    2026). `wip/capillary-port` is at 07a75a6: the solve (K), kept segments and stems as the default (M) and the
+    report (I) are merged; the whole suite passes on the merged and mended tree (2,473 passed; 2,392 with 81
+    skipped where the data directory is empty); test 47 holds under both rules, tests 67 to 74 hold, the report
+    command runs (39 networks, 209 rows, 44 min 40 s with `--far-eyes 2`), and the reference test with
+    `stems = 0` holds to the byte. The integration is taken as built, its three mending commits included (the
+    two measuring functions that took stems for trees of the solve; the report freed of what a package without
+    solve and stems could not do; the memory of a field read from the process's own high-water mark; the row of
+    H5 read as entry 14 decides). Decided:
+    - **The halo is raised to 1.5 mm by the stage that fixes**, as entry 14 said it would be if the reach stood:
+      under the default rule the bed of the nerve fibre layer reaches 1.083 mm (eye 2001) and 0.949 mm (eye
+      2005) in the 4 mm field at (0.5, 0), above the 0.9 mm of 6.2 and above the default halo of 1.0 mm. With it:
+      the checkpoint harness again (the three reference eyes to the byte with `stems = 0` and the pinned
+      parameters, which pin their halo), test 51, the cost of a 3 mm and of a 6 mm field before and after, and
+      the sentence of 6.2 with the measured reach. If the reference comparison cannot hold with the new default
+      because a pinned number moves, the pin wins and the default changes; if the cost of a 3 mm field passes
+      the bound of 9.3, the stage stops and reports.
+    - **The blood: the statement stands and nothing is mended in the port.** The solve gives the inflow at every
+      arterial root and needs pressures there that no eye has (472 mmHg at a root of the reference network of
+      eye 6001 where the tree has at most 57.8; 722 mmHg in a 6 mm field of seed 12 with every row drawn; with
+      stems 200 and 240 mmHg at the highest root, and the tree below the solve at 76 % and 96 % of the roots).
+      A speed of this solve is a number of the treatment and of the rule by which the trees are drawn, not of
+      the eye. So, until the solve is mended after the port: no picture, label or data set is made with its
+      speeds or pressures; a network with flow says so in its description (it does); the documents say it in the
+      same plain words; and for the work in three dimensions there is no label of speed. `flow=False` stays the
+      default of whatever writes a data set.
+    - **F2 is a row that this solve cannot bring to 1**, whatever the beds do: the function counts the label of
+      a kept vein only at the nodes where a vessel of the solve stands on it (284 of 3,527 in one field), and
+      reads 2.24 over a field where the same blood against the label of every node is 1.05. The row is printed
+      with that sentence and is counted neither inside nor outside; its definition is mended with the solve,
+      after the port. The specification's 'F2 0.98 to 1.85 with stems' of entry 14 is wrong by the same cause
+      (the measuring function took stems for trees): the merged tree reads 1.29 to 2.18 per tile with stems.
+    - **Numbers of this specification that the merged tree does not give are replaced by the merged tree's**,
+      in the documents and here: arterial roots per mm2 of a 6 mm field 4.6 and 4.3 with stems and 22.9 with
+      every row drawn (5.4, item 2, had 5.1 and 34.7 from the prototype's snapshot; the reference network of eye
+      6001 has 29.1); the rows of H1 and L2 of 7.1 as the 22:51 part of entry 14 has them.
+    - **For the stage that fixes, from what the integration found and left:** (i) the report says in its summary
+      where the version it prints is not that of the code that ran (`network.runs_as_installed()`), as a data
+      set's README does; (ii) a record that `--resume` reuses carries the SHA-256 of the source of the two
+      modules that measure (`vnv/capillary_anatomy.py`, `vnv/capillary_report.py`), and a record with another
+      digest is measured again and said so, because the recorded version cannot tell two states of an
+      installation in place apart; (iii) the far fields are built under both rules like every other field (the
+      default of the package is kept segments and stems; the report measured them with every row drawn alone);
+      (iv) the keys of the description of the flow move into `interchange.DESCRIPTION_KEYS['flow']`, so that
+      the format holds them and not one test file; (v) K's first unwritten test is written (a field with its
+      blood from two processes, compared by its bytes); the second (how far in from the cut a flow is changed)
+      is a measurement and goes with the mend of the solve; (vi) `tests/reference/convert.as_format` no longer
+      carries the generator's link under the name `strand`, and the helper `honeycomb` of
+      `tests/test_vnv_capillary_anatomy.py` takes its box as the package does (x0, x1, y0, y1); (vii) the whole
+      suite at the last commit, which the integration ran on the tree before its last two commits.
+    - **A reading of a row is of the mean**, as entry 14 took it, and the report says beside a row how many
+      single eyes lie outside: F2.least with stems reads 'inside' by its mean with 8 of 8 eyes outside, and a
+      reader has to see that. The stage that fixes adds the count to the row.
+    - **Not in the port, named for after it:** the order of the removal and the mended bed of the nerve fibre
+      layer (entry 11); the solve at the roots and at the edge, with F2, F3, F6 and the entries of a stem; the
+      faults of depth (entry 14, last bullet), which the plan for three dimensions wants counted or mended
+      before voxel labels are drawn from the package's eyes; Python 3.12 and 3.13 and a processor without
+      AVX-512, which the continuous integration of the repository runs at the merge.
+
+16. *Wave 5: what the builders of the option (J) left, and what is decided of it* (written at 03:42 UTC on 5 December
+    2026). `wip/port-j` is at 4fbfde8. A first builder made the work package in commit 1e601ca (the option
+    `capillary_fields` of the observer, the sections `layers` and `capillaries` of the component with defaults
+    generated from the two dictionaries, 47 tests; the whole suite at that commit: 2,520 passed) and was cut by a
+    restart of the machine before it could report; a second builder took the work over by entry 10, checked it and
+    mended three things (the test that what makes an eye imports nothing of the beds now reads every import of the
+    four modules and of the two package files, and notices seven planted imports where it noticed two; the texts
+    that said a halo too small for a field is 'what only the finished eye can say' say that it is refused where
+    the field is built; three expected messages read the default halo from the parameters, so that they hold when
+    it becomes 1.5 mm). The work is taken as built. Decided:
+    - **The format is fixed with the first release of the package that writes networks.** The docstring of
+      `interchange.py` stands as the builder left it ('until a release of the package writes networks'), and the
+      sentence of entry 13 ('until a command of the package writes a network') is replaced by it: with J a
+      command writes networks on a side branch that nobody holds, while entries 11, 14 and 15 still plan changes
+      (the keys of the flow). Until that release a change of the format needs no new version number, and each is
+      listed in the unreleased part of the changelog; the documents say this once, in the same words everywhere.
+    - **'Two fields of an eye hold the same vessels where they overlap'** stands in the docstring of the observer,
+      because the stage that fixes raises the default halo to 1.5 mm (entry 15). After that it runs the rule test
+      of two overlapping fields again: where nothing differs in field and margin, the report of that test becomes a
+      refusal; where pieces of the nerve fibre bed still differ in a margin, the docstring and
+      `capillaries.network` say 'in the field proper', and the test holds that.
+    - **What is found only where a field is built stays there** (a halo too small for a field beside the fovea;
+      parameters of the right form that a rule of the beds refuses). A run with such a specification grows its
+      eye, writes it and then fails with a message that names the entry and the number of the field; the fields
+      before the refused one are written. No check at setup is built in the port: it needs a function that the
+      bed modules do not have, and with a default halo of 1.5 mm the first case needs a halo set lower on purpose.
+      The documents say it where the option is described, and 9.3 lists it under what is not in the port.
+    - **Fields are written of a finished eye only**, once, at the end of the simulation, counted from 0, with
+      `flow=False` and without a switch for the flow (entry 14); where development is not complete or was ended
+      by `max_steps`, the network of the eye is written as before, no field is written and a warning says why.
+      Taken as built; the documents say each of the four.
+    - **The complete specification that Vivarium writes beside a run** (`model_specification.yaml`) has 553 lines
+      more: the sections of the layers and the beds and the empty list. The two result files are the same bytes
+      as before the port. So the documents do not say that no file of a run has changed: they say that the
+      results have not and name the file that grew. The stage that fixes holds that file in the test that runs
+      the shipped specification: its sections `layers` and `capillaries` have exactly the names of the two
+      dictionaries, and `capillary_fields` is the empty list.
+    - **Taken without change:** the check of a configured list whose default has entries of mixed kinds (passed
+      on, and refused by `bed_params.parameters` by its length); the files changed outside the list of entry J
+      and the two of that list left as they are (`setup.py`, `MANIFEST.in`: nothing to add); the shipped
+      specification that names the option with an empty list and a comment showing one field; the counts of
+      parameters that a test pins (the documents count them again); the length of a seed with fields (215
+      digits with up to ten fields, 214 with eleven to a hundred; 228 without fields, 219 with snapshots).
+    - **For the stage that fixes, after the list of entry 15:** (viii) the rule test of two overlapping fields
+      once the halo is 1.5 mm, as above; (ix) the test of `model_specification.yaml`, as above; (x) the whole
+      suite at the last commit covers 4fbfde8 too, whose own builder ran four files only (186 passed); (xi) one
+      run of the command with a field of 6 mm at the fovea and one with a field of 12 mm, one at a time and
+      under a bound on memory of 6 GB, with time and peak memory written into 9.3 (through the command a field
+      of 12 mm was never built, and one of 6 mm once: 57 s for the run with a 3 mm field beside it, 0.83 GB); a
+      run that the bound stops is reported as stopped and not repeated without it.
+    - **Not in the port, named for after it** (with the list of entry 15): a check at setup of what is found only
+      where a field is built.
+
 ### 9.1 What replaces the prototype's `hashing.py`, `tissue.py` and `layers.py`
 
 These three files are what the base built anew before the pattern stood. Where the package
@@ -5112,6 +5481,34 @@ cores at moderate load; the growth of the eye (about 22 s) and its plan come bef
 eye, and the drawn table adds about a second per eye. A field of 12 mm has a built box of
 14.8 mm, 2.8 times the area of the 6 mm box: about 70 s and 2 GB if the cost goes with the
 area, which nobody has measured.
+
+*Amended when the port was fixed (5 December 2026, 11:43 to 11:53 UTC), with the halo at
+1.5 mm (entry 15 of 9.0).* Measured on the default eye of the package, seed 123456, with kept
+segments and stems, each field at the fovea in a process of its own that makes the plan as
+well, on four cores shared with other jobs at a load of 2.6 to 3.8:
+
+| Field | Halo | Seconds | Peak, GB | Nodes | Pieces | Capillaries | Four files, MB |
+|---|---|---|---|---|---|---|---|
+| 3 mm | 1.0 mm | 9.8; 10.9 | 0.40 | 141,131 | 148,525 | 133,139 | 9.0 |
+| 3 mm | 1.5 mm | 11.9; 14.8 | 0.47; 0.48 | the same | the same | the same | 9.0 |
+| 3 mm, with its blood | 1.5 mm | 14.9 | 0.52 | the same | the same | the same | 13.0 |
+| 6 mm | 1.0 mm | 23.4 | 0.68 | 438,854 | 461,440 | 421,266 | 25.0 |
+| 6 mm | 1.5 mm | 24.8; 28.2 | 0.74; 0.76 | the same | the same | the same | 25.0 |
+| 6 mm, with its blood | 1.5 mm | 30.1 | 0.96 | the same | the same | the same | 36.0 |
+| 9 mm | 1.5 mm | 43.9 | 1.12 | 826,073 | 866,329 | 793,969 | 46.5 |
+| 12 mm | 1.5 mm | 57.9 | 1.48 | 1,255,670 | 1,315,009 | 1,206,386 | 72.7 |
+
+What is saved is the same network with either halo, node for node and piece for piece; the
+description lists the pathways and the crossings of the built box, 476 and 38 with 1.5 mm
+where it listed 368 and 29. The requirement N1 (20 s and 1 GB for 3 mm, 60 s and 2 GB for
+6 mm, on an idle machine) holds at that load, so the stage did not stop. A field of 12 mm
+costs less than the 70 s and 2 GB that its area suggested.
+
+Through the command (`simulate run` of the shipped specification with one field at the fovea
+listed, the viewer drawing to memory, one run at a time, each under a bound on memory of 6 GB
+that none reached): without a field 21.0 s and 0.41 GB at the peak; with a field of 3 mm
+35.0 s and 0.65 GB; of 6 mm 50.1 s and 0.92 GB; of 12 mm 82.7 s and 1.61 GB, with 72.7 MB of
+field files. The two files of the eye are the same bytes in all four runs.
 
 Not in the port, each with the place where it plugs in:
 

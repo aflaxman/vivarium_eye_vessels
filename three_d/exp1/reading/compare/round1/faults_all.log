@@ -1,0 +1,81 @@
+a01 noticed | word in 2 | else in 1 | by the answer in 2 | a comparison turned loose: a mean at its margin counts
+a02 NOT NOTICED | word in 0 | else in 0 | by the answer in 0 | a comparison turned loose: a d_i of exactly 0 counts
+a03 noticed | word in 1 | else in 0 | by the answer in 1 | a comparison turned loose: a mean at twice the sd counts
+a04 noticed | word in 1 | else in 2 | by the answer in 1 | a comparison turned strict: a d_i at b does not stay
+a05 noticed | word in 1 | else in 64 | by the answer in 53 | n for n - 1 in the standard deviation
+a06 noticed | word in 53 | else in 5 | by the answer in 58 | 'both' for 'either' in the pass of S4
+a07 noticed | word in 2 | else in 1 | by the answer in 3 | 'both' for 'either' in the fail of S2
+a08 noticed | word in 3 | else in 0 | by the answer in 3 | the capillary row of S1 not read
+a09 noticed | word in 1 | else in 0 | by the answer in 1 | a guard left out: the wiring of S4-K passes on K2 with the largest vessel alone
+a10 noticed | word in 59 | else in 6 | by the answer in 59 | a margin from the neighbouring row: S5 counts at 0.05
+a11 noticed | word in 0 | else in 1 | by the answer in 1 | the rate e not read on the U marks
+a12 noticed | word in 1 | else in 5 | by the answer in 6 | seeds 3 and 4 called at a spread above the margin, not above half of it
+a13 noticed | word in 0 | else in 1 | by the answer in 1 | seeds 3 and 4 called by a difference that is decided
+a14 noticed | word in 0 | else in 1 | by the answer in 1 | the rate e calls seeds 3 and 4
+a15 noticed | word in 2 | else in 0 | by the answer in 2 | a cut arm: with X cut and R less Z counting the word is plain 'not decided'
+a16 noticed | word in 6 | else in 0 | by the answer in 6 | a cut arm is held to the guard 'trained out'
+a17 noticed | word in 65 | else in 0 | by the answer in 65 | the wrong scorer: the second scorer's file is read
+a18 noticed | word in 1 | else in 0 | by the answer in 1 | a guard left out: not trained out at 4,000 steps is given a word
+a19 noticed | word in 1 | else in 1 | by the answer in 2 | five seeds change a word that three seeds decided
+a20 noticed | word in 2 | else in 0 | by the answer in 2 | a guard left out: K2 passes S5 in its first form alone
+a21 noticed | word in 1 | else in 0 | by the answer in 1 | S3 passes with R less Z in one score and X less Z in the other
+a22 noticed | word in 1 | else in 0 | by the answer in 1 | 'either' for 'both' in the fail of S3
+a23 noticed | word in 2 | else in 0 | by the answer in 2 | the fail of S1 takes H from the other score
+a24 noticed | word in 2 | else in 0 | by the answer in 2 | a condition left out: S2 passes where H is no ceiling
+a25 noticed | word in 3 | else in 0 | by the answer in 3 | a guard left out: an arm without its twin is given a word
+a26 noticed | word in 3 | else in 0 | by the answer in 3 | a guard left out: the word from 2,000 steps where an arm is not trained out
+a27 noticed | word in 1 | else in 0 | by the answer in 1 | 'either' for 'both': depth hurts in one form of K2
+a28 noticed | word in 1 | else in 0 | by the answer in 1 | a seed whose score is no number is left out and the others are tested
+a29 noticed | word in 0 | else in 8 | by the answer in 8 | S5 reads 2D-P as well (the rule before addendum 1)
+a30 noticed | word in 58 | else in 7 | by the answer in 59 | the best rule chosen by its score on the test eyes
+a31 noticed | word in 1 | else in 0 | by the answer in 1 | 'within' by the size of the sum, the easier reading
+a32 noticed | word in 0 | else in 1 | by the answer in 1 | the rate e read on three seeds where five decide
+a33 NOT NOTICED | word in 0 | else in 0 | by the answer in 0 | a half of S4-K that was decided on three seeds calls with the other
+a34 NOT NOTICED | word in 0 | else in 0 | by the answer in 0 | S2x calls seeds 3 and 4
+a35 noticed | word in 0 | else in 1 | by the answer in 1 | seeds 3 and 4: the halves of S4-K not read, so S4-K calls none
+a36 noticed | word in 0 | else in 1 | by the answer in 1 | seeds 3 and 4: the differences of S5 do not call
+a37 noticed | word in 0 | else in 1 | by the answer in 1 | seeds 3 and 4: the differences of S1 do not call
+a38 noticed | word in 0 | else in 1 | by the answer in 1 | seeds 3 and 4: the differences of S2 do not call
+a39 noticed | word in 0 | else in 1 | by the answer in 1 | a word of the reading under the guard: the word with the thresholds of eye 6006
+a40 noticed | word in 0 | else in 65 | by the answer in 1 | seeds 3 and 4 called for the arms of another row (S3 without X)
+a41 noticed | word in 0 | else in 1 | by the answer in 0 | a guard left out: the sentences of a word are said beside the guard's word
+b01 noticed | word in 2 | else in 1 | by the answer in 2 | a comparison turned loose: a mean at its margin counts
+b02 NOT NOTICED | word in 0 | else in 0 | by the answer in 0 | a comparison turned loose: a d_i of exactly 0 counts
+b03 noticed | word in 1 | else in 0 | by the answer in 1 | a comparison turned loose: a mean at twice the sd counts
+b04 noticed | word in 1 | else in 2 | by the answer in 1 | a comparison turned strict: a d_i at b does not stay
+b05 noticed | word in 1 | else in 64 | by the answer in 53 | n for n - 1 in the standard deviation
+b06 noticed | word in 53 | else in 6 | by the answer in 58 | 'both' for 'either' in the pass of S4
+b07 noticed | word in 2 | else in 0 | by the answer in 2 | 'both' for 'either' in the fail of S2
+b08 noticed | word in 3 | else in 0 | by the answer in 3 | the capillary row of S1 not read
+b09 noticed | word in 1 | else in 0 | by the answer in 1 | a guard left out: the wiring of S4-K passes on K2 with the largest vessel alone
+b10 noticed | word in 59 | else in 6 | by the answer in 59 | a margin from the neighbouring row: S5 counts at 0.05
+b11 noticed | word in 0 | else in 1 | by the answer in 1 | the rate e not read on the U marks
+b12 noticed | word in 1 | else in 4 | by the answer in 5 | seeds 3 and 4 called at a spread above the margin, not above half of it
+b13 noticed | word in 0 | else in 1 | by the answer in 1 | seeds 3 and 4 called by a difference that is decided
+b14 noticed | word in 0 | else in 1 | by the answer in 1 | the rate e calls seeds 3 and 4
+b15 noticed | word in 2 | else in 0 | by the answer in 2 | a cut arm: with X cut and R less Z counting the word is plain 'not decided'
+b16 noticed | word in 6 | else in 0 | by the answer in 6 | a cut arm is held to the guard 'trained out'
+b17 noticed | word in 65 | else in 0 | by the answer in 65 | the wrong scorer: the second scorer's file is read
+b18 noticed | word in 1 | else in 0 | by the answer in 1 | a guard left out: not trained out at 4,000 steps is given a word
+b19 noticed | word in 1 | else in 1 | by the answer in 2 | five seeds change a word that three seeds decided
+b20 noticed | word in 2 | else in 0 | by the answer in 2 | a guard left out: K2 passes S5 in its first form alone
+b21 noticed | word in 1 | else in 0 | by the answer in 1 | S3 passes with R less Z in one score and X less Z in the other
+b22 noticed | word in 1 | else in 0 | by the answer in 1 | 'either' for 'both' in the fail of S3
+b23 noticed | word in 2 | else in 0 | by the answer in 2 | the fail of S1 takes H from the other score
+b24 noticed | word in 2 | else in 0 | by the answer in 2 | a condition left out: S2 passes where H is no ceiling
+b25 noticed | word in 3 | else in 0 | by the answer in 3 | a guard left out: an arm without its twin is given a word
+b26 noticed | word in 3 | else in 0 | by the answer in 3 | a guard left out: the word from 2,000 steps where an arm is not trained out
+b27 noticed | word in 1 | else in 0 | by the answer in 1 | 'either' for 'both': depth hurts in one form of K2
+b28 noticed | word in 1 | else in 0 | by the answer in 1 | a seed whose score is no number is left out and the others are tested
+b29 noticed | word in 0 | else in 8 | by the answer in 8 | S5 reads 2D-P as well (the rule before addendum 1)
+b30 noticed | word in 58 | else in 7 | by the answer in 59 | the best rule chosen by its score on the test eyes
+b31 noticed | word in 1 | else in 0 | by the answer in 1 | 'within' by the size of the sum, the easier reading
+b32 noticed | word in 0 | else in 1 | by the answer in 1 | the rate e read on three seeds where five decide
+b33 NOT NOTICED | word in 0 | else in 0 | by the answer in 0 | a half of S4-K that was decided on three seeds calls with the other
+b34 NOT NOTICED | word in 0 | else in 0 | by the answer in 0 | S2x calls seeds 3 and 4
+b35 noticed | word in 0 | else in 1 | by the answer in 1 | seeds 3 and 4: the halves of S4-K not read, so S4-K calls none
+b36 noticed | word in 0 | else in 1 | by the answer in 1 | seeds 3 and 4: the differences of S5 do not call
+b37 noticed | word in 0 | else in 1 | by the answer in 1 | seeds 3 and 4: the differences of S1 do not call
+b38 noticed | word in 0 | else in 1 | by the answer in 1 | seeds 3 and 4: the differences of S2 do not call
+b39 noticed | word in 0 | else in 2 | by the answer in 0 | a guard left out: the sentences of a word are said beside the guard's word
+b40 noticed | word in 0 | else in 65 | by the answer in 1 | seeds 3 and 4 called for the arms of another row (S3 without X)

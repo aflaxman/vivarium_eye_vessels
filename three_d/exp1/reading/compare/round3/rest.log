@@ -1,0 +1,18 @@
+== start 17:11:01
+== faults done 17:11:35
+== form: exit 0 17:11:36
+== helper states: exit 0 17:11:40
+== no helper: exit 0 17:11:41
+== as the harness: exit 0 17:13:02
+== outside: exit 0 17:14:05
+== every case made anew for its digest: exit 0 17:14:44
+== the digests are the bytes they were: cmp exit 0 17:14:44
+== records tests: exit 0 17:16:24
+== end 17:16:24
+== start of the last check of the records 17:20:38
+== every case made anew for its digest, after the last change of the generator: exit 0 17:21:17
+== the digests are the bytes they were: cmp exit 0 17:21:17
+== records tests, after the last change of the records: exit 0 17:23:02
+== bundles: exit 0 17:23:02
+== run_all: exit 0 17:23:15
+== as the harness, sixteen cases more: exit 0 17:28:08

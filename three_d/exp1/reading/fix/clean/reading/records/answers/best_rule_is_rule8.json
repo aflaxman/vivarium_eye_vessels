@@ -1,0 +1,80 @@
+{
+ "made_up": true,
+ "case": "best_rule_is_rule8",
+ "for": "A26 (24 (a)): 'not rule07, rule0, rule8 or rule10': rules/rules.json names rule8 as the best rule of L.all and the scores hold an entry rule8_L.all; the rules are seven, and rule8 is none of the seven words: S1 and S2 cannot be read",
+ "word": {
+  "S1": null,
+  "S2": null,
+  "S2x": "no pass and no fail",
+  "S3": "pass",
+  "S4": "pass",
+  "S4-K": "wiring: pass; depth: pass",
+  "S5": "pass"
+ },
+ "word_on_three_seeds": {
+  "S1": null,
+  "S2": null,
+  "S2x": "no pass and no fail",
+  "S3": "pass",
+  "S4": "pass",
+  "S4-K": "wiring: pass; depth: pass",
+  "S5": "pass"
+ },
+ "word_on_five_seeds": {
+  "S1": null,
+  "S2": null,
+  "S2x": null,
+  "S3": null,
+  "S4": null,
+  "S4-K": null,
+  "S5": null
+ },
+ "two_readings": {
+  "S1": [],
+  "S2": [],
+  "S2x": [],
+  "S3": [],
+  "S4": [],
+  "S4-K": [],
+  "S5": []
+ },
+ "seeds_3_and_4_called_for": {
+  "S1": [],
+  "S2": [],
+  "S2x": [],
+  "S3": [],
+  "S4": [],
+  "S4-K": [],
+  "S5": []
+ },
+ "extra": {
+  "S2x.counts_in": [
+   "L"
+  ],
+  "S2x.within_in": [],
+  "S3.pass_earned_in": [
+   "L"
+  ],
+  "S3.shortcut": true,
+  "S4.word_with_thresholds_from_eye_6006": "pass",
+  "S4.depends_on_where_the_threshold_was_set": false,
+  "S4.tubes_teach_more": false,
+  "S5.passes_on": [
+   "P.large",
+   "K2"
+  ],
+  "S4-K.sign_against_2D-P_differs": [],
+  "S5.sign_against_2D-P_differs": []
+ },
+ "not_read_because": {
+  "S1": "a record has a form that the harness does not write",
+  "S2": "a record has a form that the harness does not write",
+  "S2x": null,
+  "S3": null,
+  "S4": null,
+  "S4-K": null,
+  "S5": null
+ },
+ "arithmetic": [],
+ "why": "rules/rules.json names rule8 as the best rule of L.all, and scores.json holds an entry rule8_L.all with the numbers that rule7_L.all has in the base (L.all 0.5). A26, point 24 (a): 'THE NAME OF A BEST RULE IS ONE OF SEVEN WORDS: rule1, rule2, rule3, rule4, rule5, rule6, rule7 ..., spelled exactly so. Nothing else under best_rule names a best rule: not rule07, rule0, rule8 or rule10'. The rules are seven (protocol, 4.4). So the record names no best rule of L.all, and S1 and S2, which read it, cannot be read. By the form 'the word rule and digits' of point 22 (a), whose place point 24 (a) takes, the rows would hold the d_i of the base against an entry that is none of the seven rules', and both would pass. The other rows have the words of the base."
+}

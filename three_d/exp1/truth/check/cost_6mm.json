@@ -1,0 +1,26 @@
+{
+ "script": "check/again.py cost",
+ "eye": 6001,
+ "preset": "angiovue_6mm_hd",
+ "network": "eye6001_6mm_fovea",
+ "scene_seconds": 3.7,
+ "peak_mb_after_scene": 582.7,
+ "grid": [
+  52,
+  400,
+  400
+ ],
+ "pieces": 401540,
+ "draw_seconds": 14.3,
+ "peak_mb_after_draw": 1731.4,
+ "model_grid_seconds": 3.3,
+ "peak_mb_after_model_grid": 1731.4,
+ "store_mb": 229.8,
+ "grid_arrays_mb": 174.6,
+ "voxels_with_lumen": 998384,
+ "lumen_outside_the_grid_um3": 0.0,
+ "en_face_seconds": 0.2,
+ "en_face_mb": 137.3,
+ "peak_mb_of_the_process": 1731.4,
+ "seconds": 21.4
+}

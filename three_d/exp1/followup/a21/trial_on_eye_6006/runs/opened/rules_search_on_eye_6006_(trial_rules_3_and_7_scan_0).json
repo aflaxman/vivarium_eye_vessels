@@ -1,0 +1,18 @@
+{
+ "role": "train",
+ "argv": [
+  "rules.py",
+  "search",
+  "--scans",
+  "0",
+  "--rules",
+  "3,7"
+ ],
+ "opened": {
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/a21/trial_on_eye_6006/runs/rules/rules.json": 1,
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/harness/cache_few/truth/field6006.npz": 1,
+  "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/harness/cache_few/volumes/held/field6006_q0.npz": 2,
+  "/usr/lib/python3.11/encodings/__pycache__/cp437.cpython-311.pyc": 1,
+  "/usr/lib/python3.11/encodings/cp437.py": 1
+ }
+}

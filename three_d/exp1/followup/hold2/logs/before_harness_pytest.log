@@ -1,0 +1,61 @@
+    ) -> None:
+        # first gate, faults 7 and 9: the addenda, the maker, the cache's list and index
+        cache = tmp_path / "cache"
+        cache.mkdir()
+        (cache / "digests.json").write_text("{}")
+        (cache / "index.csv").write_text("file\n")
+        monkeypatch.setattr(places, "GATE", tmp_path)
+        monkeypatch.setenv("EXP3D_CACHE", str(cache))
+        in_force = places.addenda_in_force()
+        assert in_force, "this test needs an addendum with its digest file"
+        ready = tmp_path / "READY_FOR_THE_CACHE.md"
+        ready.write_text(
+            f"protocol.md {places.PROTOCOL_SHA256}\n"
+            + "".join(f"{entry['file']} {entry['sha256']}\n" for entry in in_force)
+        )
+        monkeypatch.setattr(places, "READY", ready)
+        seen = {
+            "passes": True,
+            "few_volumes_only": False,
+            "protocol_sha256": places.sha256_of(places.PROTOCOL),
+            "addenda_in_force": in_force,
+            "ready_for_the_cache_sha256": places.sha256_of(ready),
+            "maker_sha256": places.maker_digest()["maker_sha256"],
+            "cache_digests_sha256": places.sha256_of(cache / "digests.json"),
+            "cache_index_sha256": places.sha256_of(cache / "index.csv"),
+        }
+    
+        def allows(**changed: object) -> str | None:
+            (tmp_path / "gate.json").write_text(json.dumps({**seen, **changed}))
+            return run_queue.gate_allows()
+    
+>       assert allows() is None
+E       assert "the table of the volume maker does not name ['addendum_2.md']." is None
+E        +  where "the table of the volume maker does not name ['addendum_2.md']." = <function test_the_start_of_the_queue_holds_what_stands_against_what_the_gate_saw.<locals>.allows at 0x7f59c2eeb920>()
+
+test_harness.py:456: AssertionError
+__________ test_the_harness_forms_the_makers_digest_as_the_maker_does __________
+
+    def test_the_harness_forms_the_makers_digest_as_the_maker_does() -> None:
+        pytest.importorskip("vivarium_eye_vessels.octa", reason="needs the instrument's Python")
+        sys.path.insert(0, str(places.VOLUMES_CODE))
+        try:
+            import volumes
+        finally:
+            sys.path.remove(str(places.VOLUMES_CODE))
+        assert places.maker_digest() == volumes.maker_digest()
+        assert set(places.CACHE_FAMILIES) == set(volumes.FAMILIES)
+>       assert not places.addenda_the_table_does_not_name()
+E       AssertionError: assert not ['addendum_2.md']
+E        +  where ['addendum_2.md'] = <function addenda_the_table_does_not_name at 0x7f59c29ac360>()
+E        +    where <function addenda_the_table_does_not_name at 0x7f59c29ac360> = places.addenda_the_table_does_not_name
+
+test_harness.py:574: AssertionError
+=========================== short test summary info ============================
+FAILED test_answers_to_the_reader.py::test_the_ready_file_names_exactly_the_addenda_in_force
+FAILED test_answers_to_the_reader.py::test_the_ready_file_is_held_against_the_makers_table
+FAILED test_answers_to_the_reader.py::test_the_gate_and_the_cache_maker_read_what_the_ready_file_names
+FAILED test_harness.py::test_the_start_of_the_queue_holds_what_stands_against_what_the_gate_saw
+FAILED test_harness.py::test_the_harness_forms_the_makers_digest_as_the_maker_does
+5 failed, 99 passed in 24.87s
+Sat Dec  5 09:02:07 UTC 2026

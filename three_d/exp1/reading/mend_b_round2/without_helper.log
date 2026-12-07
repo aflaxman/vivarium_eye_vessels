@@ -1,0 +1,11 @@
+{
+ "case": "all_pass",
+ "sha256_of_the_making": "3668c09fdf0a789ce4fd438d0db2f8f5bd20977a2bab8c236cc19dece2b1a6da",
+ "exit_code": 1,
+ "a_file_of_out_stands": false,
+ "first_line_printed": "The helper cannot be loaded; no reading is written:",
+ "last_line_printed": "HelperNotLoaded: cannot load <the scratch folder>/protocol/power_of_the_rule.py",
+ "files_beside_the_runs_and_the_copy": []
+}
+exit 0
+Sat Dec  5 16:54:27 UTC 2026

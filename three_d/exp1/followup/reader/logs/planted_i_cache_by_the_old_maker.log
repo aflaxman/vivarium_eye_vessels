@@ -1,0 +1,53 @@
+Sat Dec  5 07:27:49 UTC 2026
+{
+ "old_maker": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/volumes_before_addendum_1/volumes.py",
+ "the_old_code_under_the_new_table": "refused or failed: TypeError: unsupported operand type(s) for -: 'str' and 'str'",
+ "where": [
+  "    drawn[name] = low + (high - low) * uniform",
+  "                         ~~~~~^~~~~",
+  "TypeError: unsupported operand type(s) for -: 'str' and 'str'"
+ ],
+ "the_old_maker_with_its_own_table": {
+  "file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/i_cache_by_the_old_maker/old_random_field6006_q0.npz",
+  "digests": {
+   "volume": "d2f29de91bcd624c3203f2644c58d06a4015d21748507ecd0595bf4ab9eb0e5a",
+   "tail_free": "5861b28b1793ea3897bd8190f0f68fcb5ffae0623b91e40c7fa721ecf53af790"
+  },
+  "keys_of_physics": [
+   "D_um",
+   "G_um",
+   "W_um",
+   "addenda_in_force",
+   "composition",
+   "drawn",
+   "f",
+   "family",
+   "family_number",
+   "field",
+   "gathering",
+   "generator_seed",
+   "instrument_seed",
+   "look_law",
+   "look_pairs",
+   "m",
+   "noise_corr",
+   "noise_corr_length_um",
+   "noise_family",
+   "preset",
+   "protocol_sha256",
+   "q",
+   "streams",
+   "table_sha256",
+   "tail_times_layer_brightness",
+   "tail_weight",
+   "unit_v"
+  ]
+ }
+}
+exit 0
+0 the cache of a few volumes as it is (links) -> {'step 3, digests of the cache': True, "step 1b, the maker's table and code against the cache": True, 'step 8, the cached volume against the scan made': True}
+1 the old volume swapped in, the list untouched -> {'step 3, digests of the cache': False, "step 1b, the maker's table and code against the cache": False, 'step 8, the cached volume against the scan made': False}
+2 list and index made anew over the old volume -> {'step 3, digests of the cache': True, "step 1b, the maker's table and code against the cache": False, 'step 8, the cached volume against the scan made': False}
+3 as 2, and the text inside the volume forged -> {'step 3, digests of the cache': True, "step 1b, the maker's table and code against the cache": True, 'step 8, the cached volume against the scan made': False}
+exit 0
+Sat Dec  5 07:28:04 UTC 2026

@@ -1,5 +1,5 @@
 --- e27d_originals/dr_tests_torch.py	2026-12-04 11:44:57.987343166 +0000
-+++ lg_tests_torch.py	2026-12-04 18:31:23.924059887 +0000
++++ lg_tests_torch.py	2026-12-04 19:06:52.645163244 +0000
 @@ -1,19 +1,28 @@
 -"""The planted tests of the experiment on two draws that LOAD PyTorch: one process, no training. Sections `refusals` and `weights`.
 +"""The planted tests of the experiment with a wider network (E35) that LOAD PyTorch: one process, NO TRAINING. Sections `refusals`, `weights`, `counts`.
@@ -106,7 +106,7 @@
          import models
          import torch
          import train
-@@ -83,117 +99,287 @@
+@@ -83,117 +99,300 @@
              raise AssertionError("A TRAINING WAS STARTED in a planted refusal")
  
          train.fit = no_fit
@@ -387,6 +387,19 @@
 +        w.check("PyTorch itself refuses to load a small network's file into the wider network (another shape)", refused)
 +        w.check("the harness's file models.py was not touched: `unet_w32` is known in this process only, and `unet` is the harness's own class", models.NETWORKS["unet"] is models.SmallUNet
 +                and "unet_w32" not in (fd_paths.HARNESS / "models.py").read_text())
++        import lg_tests  # noqa: PLC0415  the gate's comparison of two network files (lg_tests.archive_entries; no PyTorch in it)
++
++        saved = Path(plan["starts"][TEST]["unet"]["U_s0"]["file"])
++        again = fd_paths.WEIGHTS / (fd_plan.pre_name(TEST, "unet", "U", 0, check=True) + ".pt")  # the gate's file name, in the root of this test
++        again.parent.mkdir(parents=True, exist_ok=True)
++        state = torch.load(saved, map_location="cpu", weights_only=True)
++        torch.save(state, again)
++        w.check("the saved network `U_s0`, saved again under the gate's file name, is another file by its SHA-256 and the same network entry for entry of its archive: the gate's check takes it",
++                lg_tests.archive_entries(again) == lg_tests.archive_entries(saved) and fd_core.file_sha256(again) != fd_core.file_sha256(saved) == plan["gate"]["pretraining_check"]["sha256"])
++        state["head.bias"] = torch.nextafter(state["head.bias"], torch.full_like(state["head.bias"], float("inf")))
++        torch.save(state, again)
++        w.check("the same network with ONE weight moved by one step of float32 is refused by the gate's check", lg_tests.archive_entries(again) != lg_tests.archive_entries(saved))
++        again.unlink()
          ok = w.save() and ok
 +
 +        c = Section("counts")

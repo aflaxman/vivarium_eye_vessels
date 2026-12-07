@@ -1,0 +1,127 @@
+Sat Dec  5 19:23:27 UTC 2026
+f733a3aed8206b1a15c1bbcdf413873ddd2c8bfaeccc90631f2289f0fcc193e9  ../b/read.py
+all_pass 0 3.8
+S1_fail 0 4.6
+S1_not_decided 0 4.1
+S1_nothing_to_learn 0 4.5
+S1_capillary_row_decides 0 3.7
+S2_fail 0 3.7
+S2_not_decided 0 2.6
+S2_H_no_ceiling 0 2.5
+S2_fail_without_ceiling 0 2.6
+S2x_bought_nothing 0 2.6
+S2x_neither 0 2.6
+S3_fail 0 3.0
+S3_not_decided 0 2.8
+S3_pass_no_shortcut 0 26.9
+S3_pass_in_U_shortcut 0 2.9
+S3_pass_in_U_e_U_fails 0 23.6
+cut_1_own_family 0 2.5
+cut_2_2D-P 0 2.2
+cut_3_X 0 1.9
+cut_3_X_fail_stands 0 1.9
+cut_4_R0 0 2.0
+cut_5_Z_seeds 0 1.4
+cut_6_N_seeds 0 1.3
+S4_fail 0 3.6
+S4_calls_seeds 0 6.7
+S4_five_seeds_pass 0 11.3
+S4_five_seeds_not_decided 0 16.3
+five_seeds_beside 0 61.0
+read by this making: 28 of 110; left: 82
+exit 0
+Sat Dec  5 19:27:43 UTC 2026
+S4_not_decided_no_call 0 3.2
+S4_tubes_teach_more 0 4.1
+S4_depends_on_threshold 0 3.5
+S4_within_ends 0 3.9
+S4_within_size 0 3.9
+S4K_wiring_fail 0 3.3
+S4K_largest_vessel_decides 0 3.9
+S4K_depth_fail 0 3.9
+S4K_depth_forms_disagree 0 3.8
+S5_fail 0 3.6
+S5_not_decided 0 3.4
+S5_passes_against_2D-V_only 0 4.0
+S5_counts_against_2D-P_only 0 4.4
+S5_fail_K2_first_form 0 4.3
+not_trained_out_then_out 0 3.5
+not_trained_out_at_4000 0 3.9
+trained_out_not_checked 0 3.6
+edge_d_exactly_0 0 4.2
+edge_mean_at_margin 0 3.7
+edge_mean_twice_sd 0 6.9
+edge_d_at_b 0 3.2
+edge_three_equal_d 0 4.5
+edge_no_number_one_seed 0 4.0
+edge_rows_disagree_in_sign 0 3.9
+guard_not_checked_N 0 3.6
+S3_e_not_decided_no_seeds 0 29.4
+S3_counts_in_different_scores 0 3.6
+S3_stays_in_one_score 0 4.2
+S4K_depth_hurts_in_one_form 0 8.1
+S5_K2_first_form_counts_alone 0 2.9
+read by this making: 58 of 110; left: 52
+exit 0
+Sat Dec  5 19:31:07 UTC 2026
+S4K_depth_calls_seeds 0 6.3
+S3_five_seeds_e_on_five 0 72.6
+S1_calls_seeds 0 13.4
+S2_calls_seeds 0 8.8
+S5_calls_seeds 0 9.8
+guard_not_checked_Z_sentences 0 2.9
+cut_6_N_trained_again_no_seeds 0 2.9
+S4_within_size_does_not_call 0 8.0
+S5_fail_K2_first_form_does_not_call 0 11.6
+S4_within_both_places 0 5.7
+S4_within_both_places_five_seeds 0 12.2
+S4K_wiring_did_not_call 0 10.1
+S4K_depth_did_not_call 0 57.4
+read by this making: 71 of 110; left: 39
+exit 0
+Sat Dec  5 19:35:12 UTC 2026
+S2_not_read_does_not_call 0 7.4
+S2_not_read_does_not_call_five_seeds 0 12.9
+edge_run_missing_two_seeds 0 3.4
+S4_calls_and_R_was_trained_again 0 6.8
+S4_calls_and_R_was_trained_again_step_11_at_4000 0 6.6
+S4_calls_and_R_was_trained_again_step_11_at_2000 0 11.5
+S4_pass_and_tubes_teach_more 0 3.9
+R_late_2D-P_is_held_against_R_at_4000 0 4.0
+2D-P_trained_again 0 3.8
+2D-P_not_trained_out_at_4000 0 3.3
+no_scores_json 0 0.2
+scores_json_holds_no_runs 0 0.6
+scores_json_is_no_json 0 0.5
+no_test_eyes_begun_json 0 0.2
+cut_7 0 0.6
+no_trained_out_json 0 3.6
+no_rules_json 0 4.2
+cut_6_N_trained_again_would_pass 0 1.5
+cut_5_Z_trained_again_would_fail 0 1.6
+cut_5_Z_trained_again_would_count 0 1.6
+guard_not_checked_N_five_seeds 0 57.3
+guard_not_trained_out_N_at_4000 0 2.4
+step_11_two_rows_at_different_steps 0 10.0
+best_rule_without_an_entry 0 2.2
+best_rule_without_a_number 0 2.7
+five_seeds_asked_three_d_i 0 3.6
+read by this making: 97 of 110; left: 13
+exit 0
+Sat Dec  5 19:38:36 UTC 2026
+cut_written_as_3.0 0 0.5
+cut_written_as_true 0 0.3
+2D-P_not_trained_out_without_runs_of_4000 0 1.5
+no_rules_json_and_H_without_twin 0 2.7
+best_rule_is_an_empty_text 0 3.5
+S4K_wiring_stays_in_one_form 0 3.0
+S2x_within_in_one_score 0 2.9
+S1_fail_in_U 0 3.2
+S1_nothing_to_learn_in_U 0 3.6
+best_rule_is_the_prior 0 2.9
+best_rule_is_an_empty_text_with_an_entry 0 2.3
+best_rule_with_a_leading_zero 0 3.1
+best_rule_with_a_line_end 0 3.1
+read by this making: 110 of 110; left: 0
+exit 0
+Sat Dec  5 19:39:28 UTC 2026

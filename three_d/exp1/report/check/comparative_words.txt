@@ -1,0 +1,95 @@
+=== better: prose lines 6; page 0
+work, taught the lumen (the inside of a vessel) and the vessel kind of every voxel of simulated OCTA volumes, find them better than rules without learning, also under depth physics of a form it never saw?
+aining. The loss is the number that training makes small; a lower loss means that the network fits its training volumes better. The rate is the size of a change. It rises over the first 5 % of a training and then falls to 1 % of its top; that cou
+s a small 3D network that was taught the exact lumen and vessel kind of every voxel of simulated OCTA volumes find them better than rules without learning can, also when the depth physics of the test volumes is of a form it never saw?” Stage S 
+283	**The question.** Does the network that was taught on our random physics (arm R) find lumen better than the best rule without learning? The table of the rule (protocol, section 5): “S1, truth against rules: R less th
+e question of S4.** Arm N was taught on fields of random tubes in place of eyes. Does arm R, taught on eyes, find lumen better than arm N, taught on tubes with 10.6 % more class voxels than the eyes? The rule reads R less N, in L and in U, at the
+831	**What the words of S4 and S4-K do not show.** They do not show that a network taught on eyes finds lumen better than one taught on tubes with 10.6 % more class voxels than the eyes, and they do not show that tubes teach as much. Th
+=== worse: prose lines 1; page 0
+em, with a tail that is the same picture in every sample below a vessel. Does a network taught on it (arm Z) find lumen worse in the test than one taught on random physics (R) and than one taught on one fixed physics (X)? The table of the rule (
+=== ahead: prose lines 1; page 0
+1107	- **Item 8. Item 4 was written ahead of the fact.** When it was written, nobody had yet brought the volume maker to addendum 1. The first gate (05:10) said 
+=== behind: prose lines 1; page 0
+w.** One check on the control family was restated because the stack as built had passed it on test eye 6007. The counts behind a second check were taken over all eight eyes. Both are checks that the control family must fail, and the gate asks the
+=== beat: prose lines 0; page 0
+=== outperform: prose lines 0; page 0
+=== exceed: prose lines 0; page 0
+=== suggest: prose lines 0; page 0
+=== trend: prose lines 0; page 0
+=== hint: prose lines 0; page 0
+=== as expected: prose lines 0; page 0
+=== would have: prose lines 16; page 0
+g with twice the steps ended with a loss 5.26 % lower, where the line allows 5 %. For the word to turn, the twin's loss would have had to be 0.27 % higher, at either number of steps.
+or below", every "within" and every "not decided" the report prints the smallest true difference that the test "counts" would have caught nine times in ten at the spread that was measured.” It is found by simulating the test with a normal form that
+ is assumed. A number x in that column says: at the spread that was measured, a true difference of x or more would have been caught nine times in ten by the test 'counts'. It says how sharp the test was, and no more: “That is the plan's 
+, truth against rules: R less the best rule, in L and in U, each in the row "all" and in the row "capillary"”. A pass would have needed all four differences to count at +0.05.
+er saw? The table of the rule: “S2, physics: H less R, in L and in U (row "all"; the capillary row beside)”. A pass would have needed both differences to stay at or below 0.05, and H to count at +0.05 above the best rule in both scores.
+sics only. The table of the rule: “S2x, one physics: R less X, in L and in U”. This row has no pass and no fail; it would have carried one of two sentences.
+. The report does not give that, and this is why: under the guard's word neither reading says a sentence of S2x, and a 'would have said' would tell a sentence that the guard's word does not carry. What can be said without a word: a third hand made ev
+they do not show that it costs nothing. They do not show whether one fixed physics carries. The leave that a pass of S2 would have given was not earned (section H).
+ table of the rule (addendum 1, A.9): “S3, the shortcut: R less Z and X less Z, in L and in U.” The word 'shortcut' would have needed more: that Z marks empty voxels with a tail more than X and R do. That is the rate e.
+In both cases the sentence of 1.1 on short random tubes stands beside.” S4 has no pass. The sentence says what a pass would have been a pass against, and no more. The numbers are in the table above: 13,732 to 14,093 tubes a field, and 23.3 % to 23.
+where the deciding word was given. The report draws nothing from these numbers, and it tells no word that another seed 'would have given': the table has no column for the side of the line.
+952	A cut would have dropped trainings if time had run out. Addendum 2 (section 5): “No budget of hours is written with this addendum”. 
+=== tend: prose lines 0; page 0
+=== pattern: prose lines 0; page 0
+=== advantage: prose lines 0; page 0
+=== stronger: prose lines 0; page 0
+=== promising: prose lines 0; page 0
+=== encourag: prose lines 0; page 0
+=== seem: prose lines 0; page 0
+=== appear: prose lines 0; page 0
+=== likely: prose lines 0; page 0
+=== probably: prose lines 1; page 0
+of 2.8 by which tube fields are drawn does not move, although the count is known to lie outside”; “So the word will probably not be earned.” And: “The gate writes both percentages and "matched" or "not matched" into `gate/gate.json`. Nothin
+=== consistent: prose lines 0; page 0
+=== rank: prose lines 0; page 0
+=== superior: prose lines 0; page 0
+=== inferior: prose lines 0; page 0
+=== higher than: prose lines 0; page 0
+=== lower than: prose lines 0; page 0
+=== larger than: prose lines 0; page 0
+=== smaller than: prose lines 0; page 0
+=== more than N: prose lines 0; page 0
+=== outdo: prose lines 0; page 0
+=== surpass: prose lines 0; page 0
+=== wins: prose lines 6; page 0
+1.4). R0 and 2D-P were not trained again: R0 enters no row, 2D-P is an arm of no row, and both were trained out. Their twins of 4,000 steps have no scores (“A twin of an arm that was not trained again has no scores.”).
+147	4. **At 4,000 steps** the twins of 8,000 steps say that 4,000 steps were not enough for R and for H. N, Z, X and 2D-V are trained out there.
+runs/queue.log`, counted in Annex 7.6). Of them 50 were trainings: 24 runs of 2,000 steps (eight arms, three seeds), 8 twins of 4,000 steps, 12 more runs of 4,000 steps (seeds 1 and 2 of the six arms that were trained again) and 6 twins of 8,00
+computed the guard again from the records of the trainings (`harness/runs/{arm}_s0/record.json` and the records of the twins, key `fixed_windows_lumen_loss`): the 28 losses, 14 ratios and 14 words are those of `trained_out.json`, with a largest
+ difference of 0.0. Each of the 14 twins is the run that the text names: seed 0 again, the same files with the same digests, the same family and fields, the sam
+ix A.9). That reader had proposed another measure, and it was not taken (addendum 1, A.11): “"trained out" is there (twins; the line reads the training side, as A10 asks, not L on the threshold field as the reader proposed)”. So the texts n
+00 steps were not enough by its line, and it measured no more. What the files hold beyond that: the weights of the six twins of 8,000 steps are named in the freeze (`harness/runs/freeze.json`, for example `R_s0_8000/weights.pt`), and they have 
+=== won : prose lines 0; page 0
+=== lead: prose lines 0; page 0
+=== best : prose lines 15; page 0
+15	- S1: whether the network finds more than the best rule is open.
+re-trained start with training from scratch could not be read, because the from-scratch arm was not trained out and its best rate differed with the size of the network.” It therefore asks: “'trained out' is asked of EVERY arm from which a di
+or every voxel, and a threshold cuts it. How a threshold is set (protocol, 12.6): “0.05 to 0.95 in steps of 0.05; the best mean score on the threshold field in the arm's own family; within 0.002 of the best the value nearest 0.5. One for L, on
+283	**The question.** Does the network that was taught on our random physics (arm R) find lumen better than the best rule without learning? The table of the rule (protocol, section 5): “S1, truth against rules: R less the best rule, in
+285	**The word.** `not decided: not trained out`, read from the runs of 4,000 steps; and in the difference R less the best rule in U the rows 'all', 'wide' and 'capillary' do not have one sign, in both sets of runs.
+rule's numbers do. That still favours the rules, and it is said beside every reading against a rule.” In this run the best rule of all four numbers is rule 4 ('stands out from the largest value above'). It was chosen on eye 6006: “The best r
+st score on eye 6006. No test eye chooses anything.” (4.4). So another rule may score higher on the test eyes: “The best rule is never chosen by a score on the test eyes: another rule may score higher there.” (FORMAT, 1.3). All seven rules
+y row beside)”. A pass would have needed both differences to stay at or below 0.05, and H to count at +0.05 above the best rule in both scores.
+388	- *The rules were set in the held family.* S2 holds H against the best rule, so the sentence of S1 stands here too: “A network's threshold never sees the held family unless the arm is H; a 
+en after 17:06 UTC with that knowledge (points 22, 23 and 24, at 17:08, 17:40 and 19:09 UTC); they are on the name of a best rule, on what counts as no number and on the helper, and none of them is on the guard. The reading's last rounds of comp
+he list of silences (section G), in its part on when a difference is decided. It is about eight differences: R less the best rule in the capillary rows of L and of U (row S1) and X less Z in L and in U (row S3), each from both sets of runs. For 
+1176	35. *A best rule that is named and has no score.* The row is 'not decided', or it cannot be read. Holds: it cannot be read (harder).
+=== worst: prose lines 0; page 0
+=== in favour: prose lines 0; page 0
+=== favours: prose lines 6; page 0
+1). And (4.2): “A network's threshold never sees the held family unless the arm is H; a rule's numbers do. That still favours the rules, and it is said beside every reading against a rule.” In this run the best rule of all four numbers is rule
+ands here too: “A network's threshold never sees the held family unless the arm is H; a rule's numbers do. That still favours the rules, and it is said beside every reading against a rule.” (protocol, 4.2).
+eference is taught with the window and batch of its own harness and sees 4.5 times the A-scans of a 3D arm a step. This favours the references.” (addendum 1, A.10). The same passage goes on: “Both sides are held to 'trained out' (4.2), so a di
+eference is taught with the window and batch of its own harness and sees 4.5 times the A-scans of a 3D arm a step. This favours the references.” Both sides were held to the guard, and arm R did not meet it; so in this run a difference may be how
+eference is taught with the window and batch of its own harness and sees 4.5 times the A-scans of a 3D arm a step. This favours the references.” (addendum 1, A.10).
+ own families. “A network's threshold never sees the held family unless the arm is H; a rule's numbers do. That still favours the rules, and it is said beside every reading against a rule.” (protocol, 4.2).
+=== clearly: prose lines 0; page 0
+=== notably: prose lines 0; page 0
+=== interesting: prose lines 0; page 0
+=== striking: prose lines 0; page 0
+=== surpris: prose lines 0; page 0
+=== remarkabl: prose lines 0; page 0
+=== gap: prose lines 1; page 1
+earning cannot be held fairly against another network. If two networks are compared after the same number of steps, the gap between them may only show how far each has come. So the rule asks, before it reads any difference: has each network fi

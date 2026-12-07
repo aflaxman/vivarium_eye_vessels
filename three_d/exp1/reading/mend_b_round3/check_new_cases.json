@@ -1,0 +1,49 @@
+{
+ "as_the_list_has_it": true,
+ "cases": {
+  "best_rule_is_the_prior": {
+   "rows": [
+    "S1",
+    "S2",
+    "S2x",
+    "S3",
+    "S4",
+    "S4-K",
+    "S5"
+   ],
+   "S1_and_S2_cannot_be_read_with_the_third_sentence": true,
+   "the_other_five_rows_are_those_of_the_base": true,
+   "words": {
+    "S1": null,
+    "S2": null,
+    "S2x": "no pass and no fail",
+    "S3": "pass",
+    "S4": "pass",
+    "S4-K": "wiring: pass; depth: pass",
+    "S5": "pass"
+   }
+  },
+  "best_rule_is_an_empty_text_with_an_entry": {
+   "rows": [
+    "S1",
+    "S2",
+    "S2x",
+    "S3",
+    "S4",
+    "S4-K",
+    "S5"
+   ],
+   "S1_and_S2_cannot_be_read_with_the_third_sentence": true,
+   "the_other_five_rows_are_those_of_the_base": true,
+   "words": {
+    "S1": null,
+    "S2": null,
+    "S2x": "no pass and no fail",
+    "S3": "pass",
+    "S4": "pass",
+    "S4-K": "wiring: pass; depth: pass",
+    "S5": "pass"
+   }
+  }
+ }
+}

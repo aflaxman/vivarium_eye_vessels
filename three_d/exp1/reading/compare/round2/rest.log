@@ -1,0 +1,13 @@
+== start 16:12:48
+104 cases
+104 answers
+== records: exit 0 16:13:13
+== bundles: exit 0 16:13:16
+== run_all: exit 0 16:13:27
+digests of the faults brought to the new form: {'a': 70, 'b': 66}
+== faults done 16:14:21
+== outside: exit 1 16:14:34
+== no helper: exit 0 16:14:35
+== as the harness: exit 0 16:15:22
+== records tests: exit 0 16:16:13
+== end 16:16:13

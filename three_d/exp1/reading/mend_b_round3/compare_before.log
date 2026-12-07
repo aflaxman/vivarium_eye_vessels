@@ -1,0 +1,3 @@
+best_rule_is_the_prior ['S1', 'S2']
+best_rule_is_an_empty_text_with_an_entry []
+exit 0

@@ -1,0 +1,13 @@
+Sat Dec  5 16:23:10 UTC 2026
+ 16:23:10 up 1 day, 15:25,  0 user,  load average: 5.01, 4.97, 4.79
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/vev/bin/python
+rootdir: tree/harness
+plugins: platformdirs-4.14.9, anyio-4.16.0
+collecting ... collected 1 item
+
+test_step_11_at_the_steps_of_the_row.py::test_the_words_at_4000_steps_change_no_step_of_a_row PASSED [100%]
+
+============================== 1 passed in 1.72s ===============================
+exit 0
+Sat Dec  5 16:23:13 UTC 2026

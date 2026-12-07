@@ -1,0 +1,7 @@
+2026-12-05T09:25:43Z pid 23748 run_torch_tests.py
+2026-12-05T09:33:07Z pid 25087 run_torch_tests.py
+2026-12-05T09:34:00Z pid 25280 train.py R 0 --steps 100 --fields 6001 --scans 0,1 --out /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-58
+2026-12-05T09:34:38Z pid 25371 train.py 2D-V 0 --steps 100 --fields 6001 --scans 0,1 --out /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e
+2026-12-05T09:34:51Z pid 25397 train.py R0 0 --steps 100 --fields 6001 --scans 0,1 --out /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5
+2026-12-05T09:35:31Z pid 25480 evaluate.py threshold /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/thr
+2026-12-05T09:35:38Z pid 25491 evaluate.py test /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/

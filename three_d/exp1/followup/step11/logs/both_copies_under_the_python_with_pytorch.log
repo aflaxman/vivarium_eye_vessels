@@ -1,0 +1,11 @@
+Sat Dec  5 14:13:59 UTC 2026
+run_queue.py --list (plain command) and --dry-run (the script run as it is, the clock of the process held at one time), without --step-11, in tree/harness and in tree_as_it_stands/harness, under /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python; made-up runs folders: H not trained out, cut 0 to 6
+cut 0: list 2800 bytes, exit 0; dry run 11083 bytes, exit 0; standard error 0 bytes; first line of the dry run: dry run of the queue, 1970-01-01T00:00:00Z; cuts in force: 0
+cut 1: list 2800 bytes, exit 0; dry run 10681 bytes, exit 0; standard error 0 bytes; first line of the dry run: dry run of the queue, 1970-01-01T00:00:00Z; cuts in force: 1
+cut 2: list 2538 bytes, exit 0; dry run 9733 bytes, exit 0; standard error 0 bytes; first line of the dry run: dry run of the queue, 1970-01-01T00:00:00Z; cuts in force: 2
+cut 3: list 2306 bytes, exit 0; dry run 8999 bytes, exit 0; standard error 0 bytes; first line of the dry run: dry run of the queue, 1970-01-01T00:00:00Z; cuts in force: 3
+cut 4: list 2064 bytes, exit 0; dry run 7940 bytes, exit 0; standard error 0 bytes; first line of the dry run: dry run of the queue, 1970-01-01T00:00:00Z; cuts in force: 4
+cut 5: list 1926 bytes, exit 0; dry run 7491 bytes, exit 0; standard error 0 bytes; first line of the dry run: dry run of the queue, 1970-01-01T00:00:00Z; cuts in force: 5
+cut 6: list 1788 bytes, exit 0; dry run 6896 bytes, exit 0; standard error 0 bytes; first line of the dry run: dry run of the queue, 1970-01-01T00:00:00Z; cuts in force: 6
+28 prints compared, 0 differ
+Sat Dec  5 14:14:33 UTC 2026

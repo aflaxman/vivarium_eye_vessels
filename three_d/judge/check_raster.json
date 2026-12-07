@@ -1,0 +1,624 @@
+{
+ "fine_um": 2.4671052631578947,
+ "cell_um": 5.0,
+ "radius_um": 3.0,
+ "cases": {
+  "level_40um_long": {
+   "in_plane_um": 40.0,
+   "descent_um": 0.0,
+   "length_in_space_um": 40.0,
+   "cells_drawn": [
+    7,
+    8
+   ],
+   "cells_a_true_tube_touches": [
+    7,
+    8
+   ],
+   "cells_missing_between_first_and_last": [],
+   "cells_under_each_pixel_of_the_axis_row": {
+    "8": [
+     8
+    ],
+    "9": [
+     7,
+     8
+    ],
+    "10": [
+     7,
+     8
+    ],
+    "11": [
+     7,
+     8
+    ],
+    "12": [
+     7,
+     8
+    ],
+    "13": [
+     7,
+     8
+    ],
+    "14": [
+     7,
+     8
+    ],
+    "15": [
+     7,
+     8
+    ],
+    "16": [
+     7,
+     8
+    ],
+    "17": [
+     7,
+     8
+    ],
+    "18": [
+     7,
+     8
+    ],
+    "19": [
+     7,
+     8
+    ],
+    "20": [
+     7,
+     8
+    ],
+    "21": [
+     7,
+     8
+    ],
+    "22": [
+     7,
+     8
+    ],
+    "23": [
+     7,
+     8
+    ],
+    "24": [
+     7,
+     8
+    ],
+    "25": [
+     7,
+     8
+    ],
+    "26": [
+     7,
+     8
+    ],
+    "27": [
+     8
+    ]
+   },
+   "true_vertical_chord_on_axis_um": 6.0,
+   "drawn_vertical_chord_on_axis_um": 6.0,
+   "tube_volume_um3": 1131.0,
+   "level_tube_volume_um3": 1244.1,
+   "cover_read_as_volume_um3": 2672.9
+  },
+  "slope_45deg_40um_down": {
+   "in_plane_um": 40.0,
+   "descent_um": 40.0,
+   "length_in_space_um": 56.57,
+   "cells_drawn": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "cells_a_true_tube_touches": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "cells_missing_between_first_and_last": [],
+   "cells_under_each_pixel_of_the_axis_row": {
+    "8": [
+     4
+    ],
+    "9": [
+     3,
+     4
+    ],
+    "10": [
+     3,
+     4
+    ],
+    "11": [
+     4,
+     5
+    ],
+    "12": [
+     4,
+     5
+    ],
+    "13": [
+     5,
+     6
+    ],
+    "14": [
+     5,
+     6
+    ],
+    "15": [
+     6,
+     7
+    ],
+    "16": [
+     6,
+     7
+    ],
+    "17": [
+     7,
+     8
+    ],
+    "18": [
+     7,
+     8
+    ],
+    "19": [
+     8,
+     9
+    ],
+    "20": [
+     8,
+     9
+    ],
+    "21": [
+     9,
+     10
+    ],
+    "22": [
+     9,
+     10
+    ],
+    "23": [
+     10,
+     11
+    ],
+    "24": [
+     10,
+     11
+    ],
+    "25": [
+     11,
+     12
+    ],
+    "26": [
+     11,
+     12
+    ],
+    "27": [
+     12
+    ]
+   },
+   "true_vertical_chord_on_axis_um": 8.5,
+   "drawn_vertical_chord_on_axis_um": 6.0,
+   "tube_volume_um3": 1599.4,
+   "level_tube_volume_um3": 1244.1,
+   "cover_read_as_volume_um3": 2629.2
+  },
+  "slope_63deg_20um_in_plane_40um_down": {
+   "in_plane_um": 20.0,
+   "descent_um": 40.0,
+   "length_in_space_um": 44.72,
+   "cells_drawn": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "cells_a_true_tube_touches": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "cells_missing_between_first_and_last": [],
+   "cells_under_each_pixel_of_the_axis_row": {
+    "8": [
+     4
+    ],
+    "9": [
+     3,
+     4
+    ],
+    "10": [
+     3,
+     4,
+     5
+    ],
+    "11": [
+     4,
+     5,
+     6
+    ],
+    "12": [
+     5,
+     6,
+     7
+    ],
+    "13": [
+     6,
+     7,
+     8
+    ],
+    "14": [
+     7,
+     8,
+     9
+    ],
+    "15": [
+     8,
+     9,
+     10
+    ],
+    "16": [
+     9,
+     10,
+     11
+    ],
+    "17": [
+     10,
+     11,
+     12
+    ],
+    "18": [
+     11,
+     12
+    ],
+    "19": [
+     12
+    ]
+   },
+   "true_vertical_chord_on_axis_um": 13.4,
+   "drawn_vertical_chord_on_axis_um": 6.0,
+   "tube_volume_um3": 1264.5,
+   "level_tube_volume_um3": 678.6,
+   "cover_read_as_volume_um3": 1368.8
+  },
+  "slope_76deg_10um_in_plane_40um_down": {
+   "in_plane_um": 10.0,
+   "descent_um": 40.0,
+   "length_in_space_um": 41.23,
+   "cells_drawn": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "cells_a_true_tube_touches": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "cells_missing_between_first_and_last": [],
+   "cells_under_each_pixel_of_the_axis_row": {
+    "8": [
+     4
+    ],
+    "9": [
+     3,
+     4
+    ],
+    "10": [
+     4,
+     5
+    ],
+    "11": [
+     6,
+     7
+    ],
+    "12": [
+     8,
+     9
+    ],
+    "13": [
+     10,
+     11
+    ],
+    "14": [
+     11,
+     12
+    ],
+    "15": [
+     12
+    ]
+   },
+   "true_vertical_chord_on_axis_um": 24.7,
+   "drawn_vertical_chord_on_axis_um": 6.0,
+   "tube_volume_um3": 1165.8,
+   "level_tube_volume_um3": 395.8,
+   "cover_read_as_volume_um3": 877.4
+  },
+  "slope_86deg_3um_in_plane_40um_down": {
+   "in_plane_um": 3.0,
+   "descent_um": 40.0,
+   "length_in_space_um": 40.11,
+   "cells_drawn": [
+    3,
+    4,
+    6,
+    7,
+    11,
+    12
+   ],
+   "cells_a_true_tube_touches": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "cells_missing_between_first_and_last": [
+    5,
+    8,
+    9,
+    10
+   ],
+   "cells_under_each_pixel_of_the_axis_row": {
+    "8": [
+     4
+    ],
+    "9": [
+     3,
+     4
+    ],
+    "10": [
+     6,
+     7
+    ],
+    "11": [
+     11,
+     12
+    ],
+    "12": [
+     12
+    ]
+   },
+   "true_vertical_chord_on_axis_um": 46.0,
+   "drawn_vertical_chord_on_axis_um": 6.0,
+   "tube_volume_um3": 1134.1,
+   "level_tube_volume_um3": 197.9,
+   "cover_read_as_volume_um3": 449.8
+  },
+  "vertical_40um_down": {
+   "in_plane_um": 0.0,
+   "descent_um": 40.0,
+   "length_in_space_um": 40.0,
+   "cells_drawn": [
+    3,
+    4
+   ],
+   "cells_a_true_tube_touches": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "cells_missing_between_first_and_last": [],
+   "cells_under_each_pixel_of_the_axis_row": {
+    "8": [
+     4
+    ],
+    "9": [
+     3,
+     4
+    ],
+    "10": [
+     3,
+     4
+    ],
+    "11": [
+     4
+    ]
+   },
+   "true_vertical_chord_on_axis_um": 46.0,
+   "drawn_vertical_chord_on_axis_um": 6.0,
+   "tube_volume_um3": 1131.0,
+   "level_tube_volume_um3": 113.1,
+   "cover_read_as_volume_um3": 280.0
+  },
+  "chain_of_4_slope_76deg": {
+   "in_plane_um": 10.0,
+   "descent_um": 40.0,
+   "length_in_space_um": 41.23,
+   "cells_drawn": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "cells_a_true_tube_touches": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "cells_missing_between_first_and_last": [],
+   "cells_under_each_pixel_of_the_axis_row": {
+    "8": [
+     4
+    ],
+    "9": [
+     3,
+     4,
+     6
+    ],
+    "10": [
+     4,
+     5,
+     6,
+     8
+    ],
+    "11": [
+     5,
+     6,
+     7,
+     8,
+     10
+    ],
+    "12": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "13": [
+     8,
+     9,
+     10,
+     11
+    ],
+    "14": [
+     10,
+     11,
+     12
+    ],
+    "15": [
+     12
+    ]
+   },
+   "true_vertical_chord_on_axis_um": 24.7,
+   "drawn_vertical_chord_on_axis_um": 6.0,
+   "tube_volume_um3": 1165.8,
+   "level_tube_volume_um3": 395.8,
+   "cover_read_as_volume_um3": 1317.6
+  },
+  "chain_of_4_vertical": {
+   "in_plane_um": 0.0,
+   "descent_um": 40.0,
+   "length_in_space_um": 40.0,
+   "cells_drawn": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "cells_a_true_tube_touches": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "cells_missing_between_first_and_last": [],
+   "cells_under_each_pixel_of_the_axis_row": {
+    "8": [
+     4,
+     6,
+     8,
+     10
+    ],
+    "9": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "10": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "11": [
+     4,
+     6,
+     8,
+     10
+    ]
+   },
+   "true_vertical_chord_on_axis_um": 46.0,
+   "drawn_vertical_chord_on_axis_um": 6.0,
+   "tube_volume_um3": 1131.0,
+   "level_tube_volume_um3": 113.1,
+   "cover_read_as_volume_um3": 1119.9
+  }
+ }
+}

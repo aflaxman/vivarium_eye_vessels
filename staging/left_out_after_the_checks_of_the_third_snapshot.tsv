@@ -1,0 +1,89 @@
+# Files that were in the copy when the two checks of the third snapshot read it and were left out after them.
+path	why	how it came to be left out
+three_d/exp1/volumes/DEPARTURES.md	the two numbers of a noise zone of a device preset that carries a notice of its own, written out as its rule	named by a check
+three_d/exp1/followup/reader/planted/a2_one_pattern_through_a_zone/three_d/exp1/volumes/DEPARTURES.md	the two numbers of a noise zone of a device preset that carries a notice of its own, written out as its rule (a copy)	named by a check
+three_d/exp1/followup/reader/planted/a_r_set_to_1/three_d/exp1/volumes/DEPARTURES.md	the two numbers of a noise zone of a device preset that carries a notice of its own, written out as its rule (a copy)	named by a check
+three_d/exp1/followup/reader/planted/b_noise_below_exactly_0/three_d/exp1/volumes/DEPARTURES.md	the two numbers of a noise zone of a device preset that carries a notice of its own, written out as its rule (a copy)	named by a check
+three_d/exp1/followup/reader/planted/baseline/three_d/exp1/volumes/DEPARTURES.md	the two numbers of a noise zone of a device preset that carries a notice of its own, written out as its rule (a copy)	named by a check
+three_d/exp1/followup/reader/planted/c_tail_by_the_truth_label/three_d/exp1/volumes/DEPARTURES.md	the two numbers of a noise zone of a device preset that carries a notice of its own, written out as its rule (a copy)	named by a check
+three_d/exp1/followup/reader/planted/d_r0_with_tails_in_every_scan/three_d/exp1/volumes/DEPARTURES.md	the two numbers of a noise zone of a device preset that carries a notice of its own, written out as its rule (a copy)	named by a check
+three_d/exp1/followup/reader/planted/e_kind_loss_over_all_class_voxels/three_d/exp1/volumes/DEPARTURES.md	the two numbers of a noise zone of a device preset that carries a notice of its own, written out as its rule (a copy)	named by a check
+three_d/exp1/followup/reader/planted/f2_plain_number_beside_the_table/three_d/exp1/volumes/DEPARTURES.md	the two numbers of a noise zone of a device preset that carries a notice of its own, written out as its rule (a copy)	named by a check
+three_d/exp1/followup/reader/planted/f_number_beside_the_table/three_d/exp1/volumes/DEPARTURES.md	the two numbers of a noise zone of a device preset that carries a notice of its own, written out as its rule (a copy)	named by a check
+three_d/exp1/followup/reader/planted/g_first_seven_draws_in_another_order/three_d/exp1/volumes/DEPARTURES.md	the two numbers of a noise zone of a device preset that carries a notice of its own, written out as its rule (a copy)	named by a check
+three_d/exp1/followup/reader/planted/h_queue_ended_while_scorers_disagree/three_d/exp1/volumes/DEPARTURES.md	the two numbers of a noise zone of a device preset that carries a notice of its own, written out as its rule (a copy)	named by a check
+three_d/exp1/protocol/addendum_work2/arithmetic_for_the_fixing.py	the two numbers of a noise zone of a device preset that carries a notice of its own, written out as its rule, in code	named by a check
+three_d/exp1/protocol/attack/attack_truth.py	in doubt: a number of such a preset rounded to two digits beside the code name of another of its fields	named by a check
+three_d/exp2_options/package/what_it_can_supply.md	it quotes a number of a check whose record the coordinator has closed	left by a check for the owner or the coordinator to decide
+three_d/exp2_options/package/build_json.py	the script that wrote one of the three closed files of the options, with that file's texts	left by a check for the owner or the coordinator to decide
+three_d/exp1/report_printed_0248.txt	the printed scores of every run and rule: what the score file of the folder of the runs holds	left by a check for the owner or the coordinator to decide
+three_d/exp1/torch_processes.log	not on the coordinator's list for this folder	left by a check for the owner or the coordinator to decide
+three_d/exp1/harness_result_from_journal.json	not on the coordinator's list for this folder	left by a check for the owner or the coordinator to decide
+three_d/exp1/harness_before_addendum_1.MOVED.txt	not on the coordinator's list for this folder	left by a check for the owner or the coordinator to decide
+three_d/exp1/gate/second/read_addendum2_fixed.txt	a number measured on the raw OCT volume, without its citation in the file	left by a check for the owner or the coordinator to decide
+three_d/exp1/protocol/addendum_work2/write_fixed_result.py	a number measured on the raw OCT volume, without its citation in the file	left by a check for the owner or the coordinator to decide
+three_d/exp1/protocol/addendum_work2/addendum_2_draft.md	a number measured on the raw OCT volume, without its citation in the file	left by a check for the owner or the coordinator to decide
+three_d/design_t/variant_removal0_calibre0.log	a mean for each of 18 planes of a volume simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/design_t/variant_removal0_calibre37.5.log	a mean for each of 18 planes of a volume simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/design_t/variant_removal1_calibre0.log	a mean for each of 18 planes of a volume simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/design_t/eye6005_variant_removal0_calibre0.log	a mean for each of 18 planes of a volume simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/design_t/eye6005_variant_removal0_calibre37.5.log	a mean for each of 18 planes of a volume simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/design_t/eye6005_variant_removal1_calibre0.log	a mean for each of 18 planes of a volume simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/exp1/followup/a21/gate_few/trial_few/checks_eye6004_held_q0.json	a value for each depth sample of volumes simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/exp1/followup/a21/gate_few/trial_few/checks_eye6006.json	a value for each depth sample of volumes simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/exp1/followup/a21/trial_on_eye_6006/runs/rules/rules.json	a value for each depth sample of volumes simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/exp1/followup/a21/trial_on_eye_6006/runs_planted/rules/rules.json	a value for each depth sample of volumes simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/exp1/followup/a21/trial_on_eye_6006_seven_rules/runs/rules/rules.json	a value for each depth sample of volumes simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/exp1/followup/a21/trial_on_eye_6006_seven_rules/runs_planted/rules/rules.json	a value for each depth sample of volumes simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/exp1/followup/reader/checks_by_the_reader_extra.json	a value for each depth sample of volumes simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/exp1/followup/reader/checks_by_the_reader_tube_fields.json	a value for each depth sample of volumes simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/exp1/followup/reader/planted/a2_one_pattern_through_a_zone/checks_of_the_planted_copy.json	a value for each depth sample of volumes simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/exp1/followup/reader/planted/b_noise_below_exactly_0/checks_of_the_planted_copy.json	a value for each depth sample of volumes simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/exp1/followup/reader/planted/baseline/checks_of_the_planted_copy.json	a value for each depth sample of volumes simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/exp1/followup/reader/planted/c_tail_by_the_truth_label/checks_of_the_planted_copy.json	a value for each depth sample of volumes simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/exp1/followup/work/harness_pass/write_result.py	a value for each depth sample of volumes simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/exp1/gate/checks_eye6001_held_q1.json	a value for each depth sample of volumes simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/exp1/gate/checks_eye6002_random_q1.json	a value for each depth sample of volumes simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/exp1/gate/reader/checks_6003_6006_q2_q4.json	a value for each depth sample of volumes simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/exp1/gate/second/checks_r0_eye6001_q1_held.json	a value for each depth sample of volumes simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/exp1/gate/second/checks_r0_eye6002_q1_random.json	a value for each depth sample of volumes simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/exp1/gate/second/read_harness.txt	a value for each depth sample of volumes simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/exp1/gate/second/trial_runs/rules/rules.json	a value for each depth sample of volumes simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/exp1/gate/trial_few/checks_eye6004_held_q0.json	a value for each depth sample of volumes simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/exp1/gate/trial_few/checks_eye6006.json	a value for each depth sample of volumes simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/exp1/protocol/addendum_work2/attack/write_attack_result.py	a value for each depth sample of volumes simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/exp1/volumes/checks_eye_6006_q0.json	a value for each depth sample of volumes simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/exp1/volumes/checks_eyes_6001_6005.json	a value for each depth sample of volumes simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/exp1/volumes/first_builder/checks_eyes_6001_6005.json	a value for each depth sample of volumes simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/exp1/volumes_before_addendum_1/checks_eye_6006_q0.json	a value for each depth sample of volumes simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/exp1/volumes_before_addendum_1/checks_eyes_6001_6005.json	a value for each depth sample of volumes simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/exp1/volumes_before_addendum_1/first_builder/checks_eyes_6001_6005.json	a value for each depth sample of volumes simulated with such a preset	left by a check for the owner or the coordinator to decide
+three_d/spec_truth/design_maintainer.md	it holds passages on the notice of three device presets that a check left for the owner	left by a check for the owner or the coordinator to decide
+three_d/spec_truth/design_user.md	it holds passages on the notice of three device presets that a check left for the owner	left by a check for the owner or the coordinator to decide
+three_d/spec_truth/design_rule.md	it holds passages on the notice of three device presets that a check left for the owner	left by a check for the owner or the coordinator to decide
+three_d/spec_truth/design_rule.json	it holds passages on the notice of three device presets that a check left for the owner	left by a check for the owner or the coordinator to decide
+three_d/spec_truth/design_maintainer/summary.json	it holds passages on the notice of three device presets that a check left for the owner	left by a check for the owner or the coordinator to decide
+three_d/spec_truth/fix/patch/try1.md	it holds passages on the notice of three device presets that a check left for the owner	left by a check for the owner or the coordinator to decide
+three_d/spec_truth/fix/patch/try2.md	it holds passages on the notice of three device presets that a check left for the owner	left by a check for the owner or the coordinator to decide
+three_d/spec_truth/fix/patch/try3.md	it holds passages on the notice of three device presets that a check left for the owner	left by a check for the owner or the coordinator to decide
+three_d/spec_truth/fix/patch/try4.md	it holds passages on the notice of three device presets that a check left for the owner	left by a check for the owner or the coordinator to decide
+three_d/spec_truth/fix/patch/final.md	it holds passages on the notice of three device presets that a check left for the owner	left by a check for the owner or the coordinator to decide
+three_d/spec_truth/fix/patch/part3.py	it holds passages on the notice of three device presets that a check left for the owner	left by a check for the owner or the coordinator to decide
+three_d/spec_truth/fix/write_result.py	it holds passages on the notice of three device presets that a check left for the owner	left by a check for the owner or the coordinator to decide
+three_d/spec_truth/truth_volume_spec_draft.md	it holds passages on the notice of three device presets that a check left for the owner	left by a check for the owner or the coordinator to decide
+three_d/exp2_options/design_package/write_result.py	it holds passages on the notice of three device presets that a check left for the owner	left by a check for the owner or the coordinator to decide
+three_d/exp2_options/memo/judgement.md	the table of runs says that it was held back from the owner	left by a check for the owner or the coordinator to decide
+three_d/exp2_options/memo/numbers.md	the table of runs says that it was held back from the owner	left by a check for the owner or the coordinator to decide
+three_d/judge/check_stack_eye6001.json	a mean and three shares for each of 18 planes of a volume simulated with such a preset, in a record that names the preset; two of the four series are those of one of the six logs above	left by a check for the owner or the coordinator to decide; named by the last look after the mends
+three_d/exp1/protocol/probes/positive_class_eye6001.log	a count of the voxels of the truth for each of 16 depth samples, in a scene built with such a preset	left by a check for the owner or the coordinator to decide; named by the last look after the mends
+three_d/exp1/protocol/probes/positive_class_eye6002.log	a count of the voxels of the truth for each of 16 depth samples, in a scene built with such a preset	left by a check for the owner or the coordinator to decide; named by the last look after the mends
+three_d/exp1/protocol/probes/positive_class_eye6003.log	a count of the voxels of the truth for each of 16 depth samples, in a scene built with such a preset	left by a check for the owner or the coordinator to decide; named by the last look after the mends
+three_d/exp1/protocol/probes/positive_class_eye6004.log	a count of the voxels of the truth for each of 16 depth samples, in a scene built with such a preset	left by a check for the owner or the coordinator to decide; named by the last look after the mends
+three_d/exp1/protocol/probes/positive_class_eye6005.log	a count of the voxels of the truth for each of 16 depth samples, in a scene built with such a preset	left by a check for the owner or the coordinator to decide; named by the last look after the mends
+three_d/exp1/protocol/probes/positive_class_eye6006.log	a count of the voxels of the truth for each of 16 depth samples, in a scene built with such a preset	left by a check for the owner or the coordinator to decide; named by the last look after the mends
+three_d/exp1/protocol/probes/positive_class_eye6007.log	a count of the voxels of the truth for each of 16 depth samples, in a scene built with such a preset	left by a check for the owner or the coordinator to decide; named by the last look after the mends
+three_d/exp1/protocol/probes/positive_class_eye6008.log	a count of the voxels of the truth for each of 16 depth samples, in a scene built with such a preset	left by a check for the owner or the coordinator to decide; named by the last look after the mends
+three_d/judge/check_zone_eye6001.json	shares and an area of labels at four depth planes and in three slabs of a scan simulated with such a preset, in a record that names the preset	left by a check for the owner or the coordinator to decide; named by the last look after the mends
+three_d/exp1/gate/second/write_gate_result.py	the share of bytes equal to 0 at depth sample 0 and at depth sample 15 of volumes simulated with such a preset, each as a range over three volumes, in a script that names the preset	left by a check for the owner or the coordinator to decide; named by a check of the last step
+three_d/exp1/gate/second/write_gate_result_as_run_at_1024.py	the share of bytes equal to 0 at depth sample 0 and at depth sample 15 of volumes simulated with such a preset, each as a range over three volumes, in a script that names the preset	left by a check for the owner or the coordinator to decide; named by a check of the last step
+# written 2026-12-07 00:55:50 UTC; 86 files

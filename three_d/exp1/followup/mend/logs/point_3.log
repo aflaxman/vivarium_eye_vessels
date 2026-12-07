@@ -1,0 +1,11 @@
+[08:03:22] 1 the maker's tests
+[08:06:07] 109 passed in 164.23s (0:02:44) exit 0 
+[08:06:07] 2 C1 to C5 on the six scans of eye 6006 in every family
+[08:09:11] C1 to C4: as the gate asks | C5: holds | 30 scans, 183.6 s exit 0 
+[08:09:11] 3 the gate on the few volumes (with the tests that load PyTorch as its step 2b)
+[08:16:13] THE GATE PASSES: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/gate/gate_few.json exit 0 
+[08:16:13] 4 the harness's tests, its self-test, the queue's list and dry run
+[08:16:34] 102 passed in 19.62s exit 0 
+[08:16:34] self-test passed exit 0 
+[08:16:34] 100 lines of dry run; exit 0
+[08:16:34] done

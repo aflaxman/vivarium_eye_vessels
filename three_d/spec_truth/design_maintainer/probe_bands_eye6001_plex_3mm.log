@@ -1,0 +1,47 @@
+{
+ "python": "3.11.18",
+ "zlib": "1.3",
+ "levels": {
+  "open_with_ZipInfo_level_None": 34770,
+  "open_with_ZipInfo_level_1": 34770,
+  "open_with_ZipInfo_level_9": 34770,
+  "open_gives_the_same_bytes_whatever_the_level": true,
+  "writestr_level_1": 39563,
+  "writestr_level_6": 34750,
+  "writestr_level_9": 33263,
+  "writestr_level_6_is_the_bytes_of_open": false,
+  "date_of_a_member": [
+   1980,
+   1,
+   1,
+   0,
+   0,
+   0
+  ]
+ },
+ "bands_of_fine_rows": {
+  "16_a_scans": {
+   "bands": 20,
+   "largest_new_memory_mb": 75.8,
+   "largest_store_of_a_band_mb": 7.7,
+   "seconds_all_bands": 2.56
+  },
+  "32_a_scans": {
+   "bands": 10,
+   "largest_new_memory_mb": 128.3,
+   "largest_store_of_a_band_mb": 15.2,
+   "seconds_all_bands": 2.53
+  },
+  "64_a_scans": {
+   "bands": 5,
+   "largest_new_memory_mb": 237.7,
+   "largest_store_of_a_band_mb": 29.5,
+   "seconds_all_bands": 2.68
+  }
+ },
+ "grid": {
+  "a_scans": 300,
+  "cells": 68,
+  "pieces": 108260
+ }
+}

@@ -1,0 +1,289 @@
+{
+ "network": "eye6001_3mm_fovea",
+ "preset": "plex_3mm",
+ "form": "bands of 16 A-scan rows",
+ "a_scans": 300,
+ "pitch_um": 10.0,
+ "scene_cells": [
+  -2,
+  65
+ ],
+ "pieces": 108260,
+ "conserved": {
+  "units_in_the_voxels": 2165414765,
+  "units_on_the_lines_over_the_field": 2165414765,
+  "units_outside_the_axis": 0,
+  "largest_units_in_a_voxel": 20480
+ },
+ "one_mind": {
+  "piece": true,
+  "kind": true,
+  "bed": true,
+  "calibre": true,
+  "kinds": true,
+  "beds": true,
+  "kinds_has_the_bit_of_kind": true,
+  "beds_has_the_bit_of_bed": true
+ },
+ "seconds": {
+  "scene": 1.83,
+  "truth_in_bands": 4.67,
+  "arrays_and_layer": 0.29,
+  "pack_truth": 1.37,
+  "cells": 0.11,
+  "pack_cells": 1.0,
+  "all_of_the_scene": 9.38,
+  "a_still_scan_and_its_labels": 13.47,
+  "scratch_form_all_at_once": 6.97,
+  "nine_draws_by_kind_and_bed": 7.61
+ },
+ "peak_mb": {
+  "start": 105.6,
+  "after_scene": 387.9,
+  "after_truth_in_bands": 682.9,
+  "after_truth_packed": 682.9,
+  "after_cells_packed": 682.9
+ },
+ "bytes": {
+  "truth_file": 4889830,
+  "cells_file": 2962029,
+  "truth_file_sha256": "077079fc724175476d6d4347937664240032bf0a37de0adaa077217f83318197",
+  "cells_file_sha256": "b77cc159d16bbd3e1a99612c40dc3ae212b329d1da3931fe58d6a0f9abe2366c",
+  "truth_arrays_digest": "37edc263f1b831d4af96388057ae25a21a320d1eef9f63fe406c2d2f88c0917f",
+  "cells_arrays_digest": "d0de1b983bc3457742423a45aad0691bfdad254b4ae74e0f176021aceea535f5",
+  "truth_in_memory": 115200064,
+  "cover_in_memory": 92160000
+ },
+ "counts": {
+  "voxels_lumen": 398078,
+  "voxels_vessel": 178499,
+  "voxels_centreline": 148298,
+  "centreline_voxels_below_half": 109122,
+  "centreline_voxels_without_lumen": 0,
+  "voxels_two_kinds": 16486,
+  "voxels_artery_and_vein": 893,
+  "first_and_last_plane_with_lumen": [
+   4,
+   38
+  ],
+  "lumen_units_in_vessel": 1696300167,
+  "share_of_the_lumen_in_vessel": 0.7833603956237918,
+  "volume_of_the_vessel_voxels_over_the_lumen": 1.688202915712547,
+  "voxels_truth_only": 5045,
+  "voxels_cells_only": 21542,
+  "voxels_with_cover": 414575,
+  "a_scans_with_cover_and_no_lumen": 3493,
+  "fine_pixels_with_cover_outside_the_file": 0
+ },
+ "slabs": {
+  "superficial": {
+   "largest_cover_is_the_slab_s_lumen_byte_for_byte": true,
+   "label_by_the_readme_line_equals_lumen_label": true,
+   "largest_difference": 0.0,
+   "types": [
+    "float32",
+    "float32"
+   ],
+   "label_mean": 0.47312265634536743,
+   "a_scans_whose_slab_ends_below_the_file": 0,
+   "a_scan_means_first": {
+    "never_above_the_label": true,
+    "mean_shortfall": 0.04694648429472359,
+    "largest_shortfall": 0.5477941092322854,
+    "pixels_short_by_more_than_0p05": 23983
+   }
+  },
+  "deep": {
+   "largest_cover_is_the_slab_s_lumen_byte_for_byte": true,
+   "label_by_the_readme_line_equals_lumen_label": true,
+   "largest_difference": 0.0,
+   "types": [
+    "float32",
+    "float32"
+   ],
+   "label_mean": 0.13365568220615387,
+   "a_scans_whose_slab_ends_below_the_file": 0,
+   "a_scan_means_first": {
+    "never_above_the_label": true,
+    "mean_shortfall": 0.0007297532673935928,
+    "largest_shortfall": 0.38921567669101786,
+    "pixels_short_by_more_than_0p05": 296
+   }
+  },
+  "all": {
+   "largest_cover_is_the_slab_s_lumen_byte_for_byte": true,
+   "label_by_the_readme_line_equals_lumen_label": true,
+   "largest_difference": 0.0,
+   "types": [
+    "float32",
+    "float32"
+   ],
+   "label_mean": 0.5293264985084534,
+   "a_scans_whose_slab_ends_below_the_file": 0,
+   "a_scan_means_first": {
+    "never_above_the_label": true,
+    "mean_shortfall": 0.06120354605299636,
+    "largest_shortfall": 0.5477941092322854,
+    "pixels_short_by_more_than_0p05": 30515
+   }
+  },
+  "retina": {
+   "largest_cover_is_the_slab_s_lumen_byte_for_byte": true,
+   "label_by_the_readme_line_equals_lumen_label": true,
+   "largest_difference": 0.0,
+   "types": [
+    "float32",
+    "float32"
+   ],
+   "label_mean": 0.5293264985084534,
+   "a_scans_whose_slab_ends_below_the_file": 58581,
+   "a_scan_means_first": {
+    "never_above_the_label": true,
+    "mean_shortfall": 0.06120354605299636,
+    "largest_shortfall": 0.5477941092322854,
+    "pixels_short_by_more_than_0p05": 30515
+   }
+  }
+ },
+ "bands_against_all_at_once": {
+  "lumen": true,
+  "piece": true,
+  "centreline": true,
+  "classes": true,
+  "layer": true,
+  "kind": true,
+  "bed": true
+ },
+ "drawn_alone": {
+  "kind1": {
+   "pieces": 9331,
+   "units": 519665387,
+   "seconds": 0.47
+  },
+  "kind2": {
+   "pieces": 7117,
+   "units": 568748262,
+   "seconds": 0.6
+  },
+  "kind3": {
+   "pieces": 91812,
+   "units": 1110003705,
+   "seconds": 1.81
+  },
+  "bed0": {
+   "pieces": 10149,
+   "units": 138203461,
+   "seconds": 0.24,
+   "units_by_layer": [
+    0,
+    107966679,
+    29367625,
+    869157,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "units_summed_over_the_voxels_labelled_with_it": 127624519,
+   "labelled_over_alone": 0.9234538561953959
+  },
+  "bed1": {
+   "pieces": 41055,
+   "units": 1201574165,
+   "seconds": 1.36,
+   "units_by_layer": [
+    0,
+    297850294,
+    811431917,
+    87724361,
+    4567593,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "units_summed_over_the_voxels_labelled_with_it": 1190088245,
+   "labelled_over_alone": 0.9904409396152422
+  },
+  "bed2": {
+   "pieces": 28835,
+   "units": 353333434,
+   "seconds": 0.47,
+   "units_by_layer": [
+    0,
+    0,
+    0,
+    168541126,
+    184792308,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "units_summed_over_the_voxels_labelled_with_it": 339102630,
+   "labelled_over_alone": 0.9597241510974588
+  },
+  "bed3": {
+   "pieces": 24096,
+   "units": 346201059,
+   "seconds": 0.55,
+   "units_by_layer": [
+    0,
+    0,
+    0,
+    0,
+    212466794,
+    133734265,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "units_summed_over_the_voxels_labelled_with_it": 339529206,
+   "labelled_over_alone": 0.9807283865067553
+  },
+  "bed4": {
+   "pieces": 4125,
+   "units": 164227485,
+   "seconds": 0.18,
+   "units_by_layer": [
+    0,
+    4653132,
+    39841450,
+    41999786,
+    72800567,
+    4932550,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "units_summed_over_the_voxels_labelled_with_it": 169070165,
+   "labelled_over_alone": 1.0294876341801131
+  },
+  "arteries_and_veins": {
+   "pieces": 16448,
+   "units": 1086368512,
+   "seconds": 1.16
+  },
+  "units_that_arteries_and_veins_both_hold": 2045137,
+  "of_the_lumen_of_arteries_and_veins": 0.0018825444381068365
+ },
+ "peak_mb_of_the_process": 1247.5,
+ "script": "attack_numbers/probe_numbers.py check",
+ "made_utc": "2026-12-05 11:09:25"
+}

@@ -1,14 +1,37 @@
 link to a chat session	tools/wf/before_restart_1317/build-packages.js	1
 link to a chat session	tools/wf/before_restart_1317/capillaries-base-packages-wf_964a4cf6-8a1.js	1
 link to a chat session	tools/wf/build-packages.js	1
+link to a chat session	tools/wf/build-truth-volume.DRAFT.js	1
+link to a chat session	tools/wf/build-truth-volume.before_restart_0443.js	1
+link to a chat session	tools/wf/build-truth-volume.before_rulings_0617.js	1
+link to a chat session	tools/wf/build-truth-volume.js	1
 link to a chat session	tools/wf/capillary-port.js	1
 link to a chat session	tools/wf/from_session/capillaries-base-packages-wf_964a4cf6-8a1.js	1
 link to a chat session	tools/wf/from_session/capillary-base-small-fixes-wf_c6a242d0-bf3.js	1
+link to a chat session	tools/wf/from_session/merge-port-into-development-wf_e2cf7564-e98.js	1
 link to a chat session	tools/wf/instrument-stage2.js	1
+link to a chat session	tools/wf/merge-instrument-into-development.js	1
+link to a chat session	tools/wf/merge-instrument-into-development.resume_1546.js	1
+link to a chat session	tools/wf/merge-port-into-development.go.before_0055.js	1
+link to a chat session	tools/wf/merge-port-into-development.go.before_restart_0443.js	1
+link to a chat session	tools/wf/merge-port-into-development.go.js	1
+link to a chat session	tools/wf/merge-port-into-development.js	1
 link to a chat session	tools/wf/resume-capillary-port-after-checkpoint.js	1
+link to a chat session	tools/wf/resume-capillary-port-after-checkpoint.resume_1546.js	1
 link to a chat session	tools/wf/resume-instrument-core.js	1
+link to a chat session	tools/wf/syntax_check/build-truth-volume.check.js	1
+link to a chat session	tools/wf/syntax_check/merge-instrument.check.js	1
+link to a chat session	tools/wf/syntax_check/merge-instrument.resume_1546.check.js	1
+link to a chat session	tools/wf/syntax_check/merge_port_check.js	1
+link to a chat session	tools/wf/syntax_check/merge_port_go.check.js	1
+link to a chat session	tools/wf/syntax_check/merge_port_go_check.js	1
+link to a chat session	tools/wf/syntax_check/port.resume_1546.check.js	1
+link to a chat session	tools/wf/syntax_check/truth-merge.check.js	1
+link to a chat session	tools/wf/syntax_check/truth-volume-onto-merged-tree.check.js	1
+link to a chat session	tools/wf/truth-volume-onto-merged-tree.before_T12.js	1
+link to a chat session	tools/wf/truth-volume-onto-merged-tree.js	1
 path of a transcript	tools/journal_state.py	1
-path of a transcript	tools/wf/RUNS.md	1
+path of a transcript	tools/wf/RUNS.md	2
 path of a transcript	tools/wf/args/call_20261203T132158_why-real-beds-look-open-wf_52d287a1-17f.json	1
 path of a transcript	tools/wf/args/call_20261203T132354_thin-twigs-in-the-picture-wf_10eb32b2-d37.json	1
 path of a transcript	tools/wf/args/call_20261203T163500_capillaries-base-packages-wf_964a4cf6-8a1.json	1

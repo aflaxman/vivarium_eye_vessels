@@ -1,0 +1,11 @@
+--- tree/harness/run_queue.py
++++ run_queue.py with fault m3x_the_word_in_any_case
+@@ -400,7 +400,7 @@
+     row whose own arms were all trained out reads those."""
+     path = places.runs_root() / "trained_out.json"
+     words = (json.loads(path.read_text()) if path.exists() else {}).get("at_2000", {})
+-    late = {name for name, found in words.items() if found["word"] == "not trained out"}
++    late = {name for name, found in words.items() if "not trained out" in found["word"].lower()}
+     return TWIN if late & set(places.READINGS[reading]) else STEPS
+ 
+ 

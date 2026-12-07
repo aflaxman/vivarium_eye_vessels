@@ -1,0 +1,42 @@
+Sat Dec  5 15:31:31 UTC 2026
+ 15:31:31 up 1 day, 14:34,  0 user,  load average: 8.56, 7.19, 5.79
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/vev/bin/python
+rootdir: tree/harness
+plugins: platformdirs-4.14.9, anyio-4.16.0
+collecting ... collected 23 items
+
+test_step_11_at_the_steps_of_the_row.py::test_the_example_one_arm_of_another_row_is_late PASSED [  4%]
+test_step_11_at_the_steps_of_the_row.py::test_a_row_at_4000_steps_and_a_row_beside_it_at_2000 PASSED [  8%]
+test_step_11_at_the_steps_of_the_row.py::test_two_rows_that_read_an_arm_at_different_steps_give_it_both_each_once PASSED [ 13%]
+test_step_11_at_the_steps_of_the_row.py::test_every_arm_late_and_no_arm_late_are_planned_as_they_were PASSED [ 17%]
+test_step_11_at_the_steps_of_the_row.py::test_the_plan_gives_every_row_named_seeds_3_and_4_at_the_steps_it_is_read_at PASSED [ 21%]
+test_step_11_at_the_steps_of_the_row.py::test_what_follows_a_run_of_step_11_follows_its_own_steps PASSED [ 26%]
+test_step_11_at_the_steps_of_the_row.py::test_a_cut_changes_no_step_of_a_row_that_step_11_does_not_refuse PASSED [ 30%]
+test_step_11_at_the_steps_of_the_row.py::test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps PASSED [ 34%]
+test_step_11_at_the_steps_of_the_row.py::test_an_arm_that_was_cut_is_refused PASSED [ 39%]
+test_step_11_at_the_steps_of_the_row.py::test_an_arm_whose_seeds_1_and_2_were_cut_is_refused PASSED [ 43%]
+test_step_11_at_the_steps_of_the_row.py::test_s2x_is_refused PASSED      [ 47%]
+test_step_11_at_the_steps_of_the_row.py::test_step_11_is_refused_before_the_first_freeze_has_ended_the_queue PASSED [ 52%]
+test_step_11_at_the_steps_of_the_row.py::test_the_second_freeze_gathers_the_runs_that_the_reading_reads[late0-rows0] PASSED [ 56%]
+test_step_11_at_the_steps_of_the_row.py::test_the_second_freeze_gathers_the_runs_that_the_reading_reads[late1-rows1] PASSED [ 60%]
+test_step_11_at_the_steps_of_the_row.py::test_the_second_freeze_gathers_the_runs_that_the_reading_reads[late2-rows2] PASSED [ 65%]
+test_step_11_at_the_steps_of_the_row.py::test_the_second_freeze_gathers_the_runs_that_the_reading_reads[late3-rows3] PASSED [ 69%]
+test_step_11_at_the_steps_of_the_row.py::test_the_second_freeze_gathers_the_runs_that_the_reading_reads[late4-rows4] PASSED [ 73%]
+test_step_11_at_the_steps_of_the_row.py::test_a_second_call_for_further_rows_does_what_it_did PASSED [ 78%]
+test_step_11_at_the_steps_of_the_row.py::test_progress_counts_the_jobs_of_steps_1_to_10_and_no_run_of_step_11 PASSED [ 82%]
+test_step_11_at_the_steps_of_the_row.py::test_only_the_queue_and_its_text_differ_from_the_harness_as_it_stood PASSED [ 86%]
+test_step_11_at_the_steps_of_the_row.py::test_steps_1_to_10_print_the_same_bytes_as_the_harness_as_it_stood PASSED [ 91%]
+test_step_11_at_the_steps_of_the_row.py::test_a_dry_run_by_its_plain_command_differs_in_the_reading_of_the_clock_alone PASSED [ 95%]
+test_step_11_at_the_steps_of_the_row.py::test_the_list_of_step_11_is_what_it_was_where_the_steps_were_those_of_the_row PASSED [100%]
+
+============================= slowest 5 durations ==============================
+193.34s call     test_step_11_at_the_steps_of_the_row.py::test_steps_1_to_10_print_the_same_bytes_as_the_harness_as_it_stood
+20.54s call     test_step_11_at_the_steps_of_the_row.py::test_the_list_of_step_11_is_what_it_was_where_the_steps_were_those_of_the_row
+11.58s call     test_step_11_at_the_steps_of_the_row.py::test_a_dry_run_by_its_plain_command_differs_in_the_reading_of_the_clock_alone
+3.20s call     test_step_11_at_the_steps_of_the_row.py::test_the_plan_gives_every_row_named_seeds_3_and_4_at_the_steps_it_is_read_at
+1.58s call     test_step_11_at_the_steps_of_the_row.py::test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps
+======================== 23 passed in 233.89s (0:03:53) ========================
+exit 0
+Sat Dec  5 15:35:26 UTC 2026
+ 15:35:26 up 1 day, 14:37,  0 user,  load average: 6.24, 7.10, 6.10

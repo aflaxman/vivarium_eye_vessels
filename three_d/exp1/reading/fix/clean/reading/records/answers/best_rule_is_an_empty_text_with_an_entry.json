@@ -1,0 +1,80 @@
+{
+ "made_up": true,
+ "case": "best_rule_is_an_empty_text_with_an_entry",
+ "for": "A26 (21 (b)): an empty text as a best rule names no rule, also where the scores hold an entry under the key that an empty text makes (_L.all): S1 and S2 cannot be read",
+ "word": {
+  "S1": null,
+  "S2": null,
+  "S2x": "no pass and no fail",
+  "S3": "pass",
+  "S4": "pass",
+  "S4-K": "wiring: pass; depth: pass",
+  "S5": "pass"
+ },
+ "word_on_three_seeds": {
+  "S1": null,
+  "S2": null,
+  "S2x": "no pass and no fail",
+  "S3": "pass",
+  "S4": "pass",
+  "S4-K": "wiring: pass; depth: pass",
+  "S5": "pass"
+ },
+ "word_on_five_seeds": {
+  "S1": null,
+  "S2": null,
+  "S2x": null,
+  "S3": null,
+  "S4": null,
+  "S4-K": null,
+  "S5": null
+ },
+ "two_readings": {
+  "S1": [],
+  "S2": [],
+  "S2x": [],
+  "S3": [],
+  "S4": [],
+  "S4-K": [],
+  "S5": []
+ },
+ "seeds_3_and_4_called_for": {
+  "S1": [],
+  "S2": [],
+  "S2x": [],
+  "S3": [],
+  "S4": [],
+  "S4-K": [],
+  "S5": []
+ },
+ "extra": {
+  "S2x.counts_in": [
+   "L"
+  ],
+  "S2x.within_in": [],
+  "S3.pass_earned_in": [
+   "L"
+  ],
+  "S3.shortcut": true,
+  "S4.word_with_thresholds_from_eye_6006": "pass",
+  "S4.depends_on_where_the_threshold_was_set": false,
+  "S4.tubes_teach_more": false,
+  "S5.passes_on": [
+   "P.large",
+   "K2"
+  ],
+  "S4-K.sign_against_2D-P_differs": [],
+  "S5.sign_against_2D-P_differs": []
+ },
+ "not_read_because": {
+  "S1": "a record has a form that the harness does not write",
+  "S2": "a record has a form that the harness does not write",
+  "S2x": null,
+  "S3": null,
+  "S4": null,
+  "S4-K": null,
+  "S5": null
+ },
+ "arithmetic": [],
+ "why": "rules/rules.json names the empty text as the best rule of L.all, and scores.json holds an entry under the key '_L.all' with the numbers that rule7_L.all has in the base (L.all 0.5). A26, point 21 (b): an empty text as a best rule names no rule, and the rows that read that number cannot be read. The entry does not make the text a name: point 19 (a) speaks of a best rule that is named. So S1 and S2 cannot be read. A reading that took the key '_L.all' would hold the d_i of the base and give 'pass' for both. The other rows have the words of the base."
+}

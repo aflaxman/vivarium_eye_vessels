@@ -1,0 +1,62 @@
+--- /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/before_one_test_more/test_step_11_at_the_steps_of_the_row.py	2026-12-05 14:07:07.962628347 +0000
++++ /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/tree/harness/test_step_11_at_the_steps_of_the_row.py	2026-12-05 15:26:03.337267570 +0000
+@@ -403,6 +403,59 @@
+                 assert all(("--main-only" in one["command"]) == (cut >= 1) for one in tests)
+ 
+ 
++def test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps(
++    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
++) -> None:
++    # run_queue.trained_out_words gives three words: trained out, not trained out, not checked
++    monkeypatch.setenv("EXP3D_RUNS", str(tmp_path))
++    path = tmp_path / "trained_out.json"
++    # N is not checked and H is not trained out: S4 stays at 2,000 steps beside S1 at 4,000
++    words(tmp_path, ("H",), N="not checked")
++    assert json.loads(path.read_text())["at_2000"]["N"] == {"word": "not checked"}
++    assert run_queue.steps_of_the_row("S4") == 2000
++    assert run_queue.steps_of_the_row("S1") == 4000
++    assert trainings(run_queue.plan_step_11(["S4"])) == ["R_s3", "R_s4", "N_s3", "N_s4"]
++    wanted = ["R_s3", "R_s4", "R_s3_4000", "R_s4_4000"]
++    wanted += ["H_s3_4000", "H_s4_4000", "N_s3", "N_s4"]
++    assert trainings(run_queue.plan_step_11(["S1", "S4"])) == wanted
++    # R, the other arm of S4, is not trained out: S4 is read at 4,000 steps
++    words(tmp_path, ("R",), N="not checked")
++    assert run_queue.steps_of_the_row("S4") == 4000
++    assert trainings(run_queue.plan_step_11(["S4"])) == [
++        f"{arm}_s{seed}_4000" for arm in "RN" for seed in (3, 4)
++    ]
++    # every arm of every row, not checked and then without an entry at 2,000 steps, while
++    # other arms are not trained out: the row is read at 2,000 steps, unless another arm
++    # of the same row is not trained out
++    seen = set()
++    for late in LATE:
++        for row, arms in ROWS.items():
++            for arm in arms:
++                if arm in late:
++                    continue
++                words(tmp_path, late, **{arm: "not checked"})
++                held = json.loads(path.read_text())
++                assert held["at_2000"][arm] == {"word": "not checked"}
++                steps = read_at_steps(row, late)
++                for entry in (True, False):
++                    if not entry:
++                        del held["at_2000"][arm]
++                        path.write_text(json.dumps(held))
++                    case = (late, row, arm, entry)
++                    assert run_queue.steps_of_the_row(row) == steps, case
++                    listed = trainings(run_queue.plan_step_11([row]))
++                    assert listed == runs_the_reading_reads([row], late), case
++                seen.add(steps)
++    assert seen == {2000, 4000}
++    # every arm not checked, then no arm with an entry: every row is read at 2,000 steps
++    for found in ({arm: {"word": "not checked"} for arm in ARMS}, {}):
++        path.write_text(json.dumps({"at_2000": found, "line": 0.95}))
++        for row in ROWS:
++            assert run_queue.steps_of_the_row(row) == 2000
++            listed = trainings(run_queue.plan_step_11([row]))
++            assert listed == runs_the_reading_reads([row], ())
++
++
+ # ----------------------------------------------------------------------------
+ # what step 11 refuses stays
+ # ----------------------------------------------------------------------------

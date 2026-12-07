@@ -1,0 +1,128 @@
+The new tests and the numbers worked again by hand, on the code as it stood at 09:01 UTC (followup/hold2/before).
+Sat Dec  5 09:26:37 UTC 2026
+== selftest.py (new numbers) on scores.py and scores_second.py of before
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/hold2/on_the_code_of_before/three_d/exp1/harness/selftest.py", line 598, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/hold2/on_the_code_of_before/three_d/exp1/harness/selftest.py", line 588, in main
+    failures = run()
+               ^^^^^
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/hold2/on_the_code_of_before/three_d/exp1/harness/selftest.py", line 569, in run
+    for name in scores.READ_BY_A_TEST + scores.BESIDE_E:
+                                        ^^^^^^^^^^^^^^^
+AttributeError: module 'scores' has no attribute 'BESIDE_E'
+== planted_by_the_gate.py on the scorers of before
+K2 without the largest vessel: 6 numbers held against two scorers
+the rate e of S3: 6 numbers held against two scorers
+the score without a threshold, equal answers in two steps: 1 number held against the one scorer that gives it
+the score without a threshold, one answer for every voxel: 1 number held against the one scorer that gives it
+FAILED K2 without the largest vessel: K2.without_largest is 0.6666666666666666 by scores.py, 0.6190476190476191 by hand
+FAILED K2 without the largest vessel: K2.without_largest is 0.6666666666666666 by scores_second.py, 0.6190476190476191 by hand
+FAILED K2 without the largest vessel: scores.py gives no runs.artery
+FAILED K2 without the largest vessel: scores.py gives no runs.vein
+FAILED K2 without the largest vessel: scores.py gives no largest_run_share.artery
+FAILED K2 without the largest vessel: scores.py gives no largest_run_share.vein
+FAILED the rate e of S3: e.L is 0.25297619047619047 by scores.py, 0.09829059829059826 by hand
+FAILED the rate e of S3: e.L is 0.25297619047619047 by scores_second.py, 0.09829059829059826 by hand
+FAILED the rate e of S3: e.U is 0.45454545454545453 by scores.py, 0.33333333333333337 by hand
+FAILED the rate e of S3: e.U is 0.45454545454545453 by scores_second.py, 0.33333333333333337 by hand
+FAILED the rate e of S3: scores.py gives no e_pooled.L
+FAILED the rate e of S3: scores_second.py gives no e_pooled.L
+FAILED the rate e of S3: scores.py gives no e_pooled.U
+FAILED the rate e of S3: scores_second.py gives no e_pooled.U
+FAILED the rate e of S3: scores.py gives no e_as_addendum_1.L
+FAILED the rate e of S3: scores_second.py gives no e_as_addendum_1.L
+FAILED the rate e of S3: scores.py gives no e_as_addendum_1.U
+FAILED the rate e of S3: scores_second.py gives no e_as_addendum_1.U
+FAILED the score without a threshold, equal answers in two steps: 0.7555555555555555 by scores.py, 0.5666666666666668 by hand
+FAILED the score without a threshold, one answer for every voxel: 1.0 by scores.py, 0.5 by hand
+the gate's planted cases FAILED in 20 places
+== pytest test_addendum_2.py test_freeze.py test_scores.py on the code of before
+ERROR test_addendum_2.py::test_the_rate_e_by_its_words_on_a_random_field[2]
+ERROR test_addendum_2.py::test_the_rate_e_does_not_count_the_rims_of_the_vessels
+ERROR test_addendum_2.py::test_the_reading_is_fixed_by_a_file_with_three_digests_or_more
+ERROR test_addendum_2.py::test_the_freeze_takes_the_digest_of_the_reading_and_does_not_end_without_it
+ERROR test_addendum_2.py::test_the_two_makings_are_held_against_each_other_before_any_score_is_printed
+ERROR test_addendum_2.py::test_what_differs_between_two_makings_is_named_and_never_shown
+ERROR test_addendum_2.py::test_the_two_scorers_are_held_against_each_other_on_the_threshold_fields
+ERROR test_addendum_2.py::test_the_queue_holds_the_scorers_against_each_other_before_the_test_eyes
+ERROR test_addendum_2.py::test_no_job_on_the_test_eyes_without_the_reading_or_while_the_scorers_disagree
+ERROR test_addendum_2.py::test_the_queue_stops_before_the_first_job_on_the_test_eyes_without_the_reading
+ERROR test_addendum_2.py::test_the_arms_of_a_reading_get_seeds_3_and_4 - Attr...
+ERROR test_addendum_2.py::test_step_11_does_not_start_before_the_first_freeze
+ERROR test_addendum_2.py::test_the_second_freeze_is_a_second_file_and_scores_no_run_of_the_first_again
+ERROR test_addendum_2.py::test_the_gate_prints_the_tubes_of_every_tube_field
+ERROR test_freeze.py::test_two_scorers_that_agree - AttributeError: <module '...
+ERROR test_freeze.py::test_two_scorers_that_differ_or_a_missing_directory - A...
+ERROR test_freeze.py::test_a_score_that_one_scorer_does_not_give_is_a_disagreement
+ERROR test_freeze.py::test_the_rates_beside_e_are_counted_and_are_no_disagreement
+ERROR test_freeze.py::test_the_freeze_ends_the_queue_where_the_two_scorers_agree
+ERROR test_freeze.py::test_where_the_two_scorers_disagree_the_queue_has_not_ended_and_no_score_is_printed
+ERROR test_freeze.py::test_no_second_scorer_or_one_that_read_the_mask_is_no_agreement
+ERROR test_scores.py::test_the_planted_volumes - AttributeError: <module 'pla...
+ERROR test_scores.py::test_the_self_test_can_fail - AttributeError: <module '...
+ERROR test_scores.py::test_two_scorers_agree_on_a_random_field[0] - Attribute...
+ERROR test_scores.py::test_two_scorers_agree_on_a_random_field[1] - Attribute...
+ERROR test_scores.py::test_two_scorers_agree_on_a_random_field[2] - Attribute...
+ERROR test_scores.py::test_two_scorers_agree_on_a_random_field[3] - Attribute...
+ERROR test_scores.py::test_two_scorers_agree_on_a_random_field[4] - Attribute...
+ERROR test_scores.py::test_two_scorers_agree_on_a_random_field[5] - Attribute...
+ERROR test_scores.py::test_the_rows_of_false_marks_by_their_words[0] - Attrib...
+ERROR test_scores.py::test_the_rows_of_false_marks_by_their_words[1] - Attrib...
+ERROR test_scores.py::test_the_rows_of_false_marks_by_their_words[2] - Attrib...
+ERROR test_scores.py::test_the_rows_of_false_marks_by_their_words[3] - Attrib...
+ERROR test_scores.py::test_the_rows_without_any_wide_or_any_capillary_voxel
+ERROR test_scores.py::test_under_another_vessel_by_its_words[0] - AttributeEr...
+ERROR test_scores.py::test_under_another_vessel_by_its_words[1] - AttributeEr...
+ERROR test_scores.py::test_under_another_vessel_by_its_words[2] - AttributeEr...
+ERROR test_scores.py::test_under_another_vessel_by_its_words[3] - AttributeEr...
+ERROR test_scores.py::test_runs_touch_by_26_neighbours_and_the_first_of_two_equal_runs_is_left_out
+ERROR test_scores.py::test_marks_in_voxels_that_the_scan_could_not_show_change_nothing
+ERROR test_scores.py::test_the_area_under_precision_against_recall - Attribut...
+ERROR test_scores.py::test_a_mean_over_volumes_leaves_out_what_says_nothing
+ERROR test_scores.py::test_a_forced_choice_needs_no_lumen_mark - AttributeErr...
+ERROR test_scores.py::test_the_old_share_stands_beside_the_rate_e_for_the_l_and_for_the_u_marks
+51 errors in 0.66s
+Sat Dec  5 09:26:39 UTC 2026
+== pytest again, with the fixture of conftest.py set so that it does not ask places.py of before for READING
+FFFFFFFFFFFFFFFF
+Sat Dec  5 09:28:57 UTC 2026
+(that run was stopped by hand at 09:28 UTC: on the queue of before, test_the_queue_stops_before_the_first_job_on_the_test_eyes_without_the_reading does not end, because that queue starts the made-up job on the test eyes without asking for the reading, again and again)
+== pytest a third time, without that one test
+E         comparison failed
+        construction. Returns what failed; an empty list is a pass."""
+        construction. Returns what failed; an empty list is a pass."""
+        # addendum 1, A.9: printed for the marks of the score in which S3 passed; the planted
+FAILED test_addendum_2.py::test_the_gates_planted_cases_pass - AssertionError...
+FAILED test_addendum_2.py::test_k2_without_the_largest_vessel_takes_pixels_away_and_adds_none
+FAILED test_addendum_2.py::test_the_gates_planted_cases_can_fail - AttributeE...
+FAILED test_addendum_2.py::test_the_harness_gives_the_runs_of_k_beside_a_2d_answer
+FAILED test_addendum_2.py::test_equal_answers_are_one_step_whatever_the_order_of_the_array
+FAILED test_addendum_2.py::test_the_rate_e_by_its_words_on_a_random_field[0]
+FAILED test_addendum_2.py::test_the_rate_e_by_its_words_on_a_random_field[1]
+FAILED test_addendum_2.py::test_the_rate_e_by_its_words_on_a_random_field[2]
+FAILED test_addendum_2.py::test_the_rate_e_does_not_count_the_rims_of_the_vessels
+FAILED test_addendum_2.py::test_the_reading_is_fixed_by_a_file_with_three_digests_or_more
+FAILED test_addendum_2.py::test_the_freeze_takes_the_digest_of_the_reading_and_does_not_end_without_it
+FAILED test_addendum_2.py::test_the_two_makings_are_held_against_each_other_before_any_score_is_printed
+FAILED test_addendum_2.py::test_what_differs_between_two_makings_is_named_and_never_shown
+FAILED test_addendum_2.py::test_the_two_scorers_are_held_against_each_other_on_the_threshold_fields
+FAILED test_addendum_2.py::test_the_queue_holds_the_scorers_against_each_other_before_the_test_eyes
+FAILED test_addendum_2.py::test_no_job_on_the_test_eyes_without_the_reading_or_while_the_scorers_disagree
+FAILED test_addendum_2.py::test_the_arms_of_a_reading_get_seeds_3_and_4 - Att...
+FAILED test_addendum_2.py::test_step_11_does_not_start_before_the_first_freeze
+FAILED test_addendum_2.py::test_the_second_freeze_is_a_second_file_and_scores_no_run_of_the_first_again
+FAILED test_freeze.py::test_a_score_that_one_scorer_does_not_give_is_a_disagreement
+FAILED test_freeze.py::test_the_rates_beside_e_are_counted_and_are_no_disagreement
+FAILED test_scores.py::test_the_planted_volumes - AttributeError: module 'sco...
+FAILED test_scores.py::test_the_self_test_can_fail - AttributeError: module '...
+FAILED test_scores.py::test_two_scorers_agree_on_a_random_field[0] - Attribut...
+FAILED test_scores.py::test_two_scorers_agree_on_a_random_field[1] - Attribut...
+FAILED test_scores.py::test_two_scorers_agree_on_a_random_field[2] - Attribut...
+FAILED test_scores.py::test_two_scorers_agree_on_a_random_field[3] - Attribut...
+FAILED test_scores.py::test_two_scorers_agree_on_a_random_field[4] - Attribut...
+FAILED test_scores.py::test_two_scorers_agree_on_a_random_field[5] - Attribut...
+FAILED test_scores.py::test_the_old_share_stands_beside_the_rate_e_for_the_l_and_for_the_u_marks
+30 failed, 19 passed, 1 skipped, 1 deselected in 1.49s
+Sat Dec  5 09:29:10 UTC 2026

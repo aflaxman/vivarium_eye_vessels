@@ -1,0 +1,376 @@
+##### FOLLOWED THROUGH
+=== ft 1  change=1  where=the head, Status  follows=R22, R33
+    OLD: **Status.** Written 2026-12-06 11:21:42 (UTC; the clock was read in the command that put this time here). This text replaces the draft of the same name (`draft/text_of_step_0.md`, SHA-256 `23573aa4043e8fd3cbb111251a4b6b461ec41c3cc0ed2a5ab031e8dc03f43a3b`) and the mended text that followed it (kept to the byte as `final/mended_text_of_step_0.md`, SHA-256 `ab8e839b7c8809c6e13bc06890e8f2c99d0c184244f2bc1d6b66723133bde1dc`). What two readings of the draft found, and what was changed for each finding, stands in `attack_run/attack.json`, `attack_validity/attack.json` and `mend.json`. What the draft, its readings and the mend had left to the coordinator is decided by the coordinator's rulings, which stand in two files: rulings 1 to 15 in `RULINGS_OF_THE_COORDINATOR_0959.md` (SHA-256 `c690e0731ee76158a53f06f8c79800237aec40506fc3a25138dc233b08da423e`) and rulings 16 to 21 in `RULINGS_OF_THE_COORDINATOR_1045.md` (SHA-256 `611eaa8db625f4c7c82b6347ba12cf9cc2b8eccafff24c309b21855ce7205bbb`). This text carries them, and 0.4 says where; what was changed in the mended text for each ruling stands in `final/apply.json`. **When this text was written, nothing of the step had been built, grown, made, trained or scored.** It becomes the fixed text when a file with its SHA-256 stands beside it. From then on it is not changed.
+    WHY: The text has a third file of rulings and stands on the text that the two checks read: the head names both by digest, says what the third rulings answer and where the record of this mend lies. The time is read from the clock by the command that writes the text.
+
+=== ft 2  change=4  where=0.1, the row of the rulings  follows=R22
+    OLD: | the rulings | `RULINGS_OF_THE_COORDINATOR_0959.md` (rulings 1 to 15) and `RULINGS_OF_THE_COORDINATOR_1045.md` (rulings 16 to 21), both in `S/three_d/exp2/step0`; "ruling 5" names one of them |
+    WHY: Three files of rulings, not two.
+
+=== ft 3  change=5  where=0.4, first paragraph  follows=R22
+    OLD: Twenty-one rulings stand in two files (named at the head of this text). Rulings 1 to 15 were written after the draft and its two readings. Rulings 16 to 21 were written after the mend; they answer the twenty points that the mend had put to the coordinator (`mend.json`). Together they decide what had been left to the coordinator. Two of them change a rule of 0.3:
+    WHY: Thirty-three rulings in three files; what the third rulings answer.
+
+=== ft 4  change=8  where=2.3, the table of the changed copies, `places.py`  follows=builder 20; R30
+    OLD: the three lists of eyes (section 3); one arm, R, with the number 0 and the family `random`;
+    WHY: The eight numbers that are set aside stand in the file as a fourth list (11.1, point 3); the table of what may change says so.
+
+=== ft 5  change=9  where=2.3, the table of the changed copies, `places.py`  follows=builder 7, builder 10; R27, R28
+    OLD: the 136 volumes (section 4); the closed places; the roles (below);
+    WHY: The closed places are named by path in 11.1, and the roles are six.
+
+=== ft 6  change=10  where=2.3, the table of the changed copies, `train.py`  follows=builder 18, builder 5; R23, R25, R30
+    OLD: and nothing else of the option differs; the record: the digest of this text in the place of 3D-1's protocol and addenda, the niceness, the two thread variables and the peak memory of the process,
+    WHY: What 6.3, 9.4 and 11.1 now ask of the copy has to be among what it may change: the mark before the first kept file, a line of its own in the log for every kept file, and in the record the SHA-256 of the script as the runner took it.
+
+=== ft 7  change=11  where=2.3, the table of the changed copies, `train.py`, what may not change  follows=builder 18; R30
+    OLD: window 16 x 64 x 64 and batch 2; the log every 50 steps;
+    WHY: The log gets a line of its own for every kept file, so what may not change is said of the lines of the loss.
+
+=== ft 8  change=20  where=2.5, the table of the files held by digest  follows=R22
+    OLD: | `S/three_d/exp2/step0/RULINGS_OF_THE_COORDINATOR_1045.md` | `611eaa8db625f4c7c82b6347ba12cf9cc2b8eccafff24c309b21855ce7205bbb` | rulings 16 to 21 (0.4) |
+    WHY: The third file of rulings is held by digest like the two others.
+
+=== ft 9  change=22  where=3.3, the twelve networks  follows=builder 14; R30
+    OLD: written to a scratch place in the step's folder, grown twice like every network of the step (3.4), counted, and removed; its digests stay in `eyes.json`.
+    WHY: 9.1 now has a row for the scratch place; the text names it where it is first used.
+
+=== ft 10  change=23  where=3.3, a seed that the package refuses  follows=builder 20; R30
+    OLD: refusal is written with the package's own words, and the lowest number that is set aside for
+    WHY: The fourth list of `places_step0.py` is read against the refusal in `eyes.json` (11.1, point 3); 3.3 did not say where the refusal is written.
+
+=== ft 11  change=24  where=3.4, the second growth  follows=builder 14; R30
+    OLD: second writes into a scratch place inside the step's folder, takes the SHA-256 of its four
+    WHY: The same name for the place of the second growths.
+
+=== ft 12  change=26  where=4.2, the files  follows=builder 6 (5); R26
+    OLD: `cache/digests.json` (the SHA-256 of every file of the cache, the maker's digest, the digest of this text) and the mark `cache/volumes/held/NO_RULE_BEFORE_THE_PROTOCOL.md` (9.4).
+    WHY: The list of digests of the cache now also holds `legacy` of every field.
+
+=== ft 13  change=51  where=9.1, the row of the gate  follows=builder 4; R25
+    OLD: | `gate/gate.json`, `gate/report.md` | section 11.2, point by point |
+    WHY: The gate is called three times; a start reads in `gate/gate.json` which call holds.
+
+=== ft 14  change=52  where=9.1, the row of the rehearsal  follows=builder 18; R30
+    OLD: | `rehearsal/` | the three runs of 6.4, their digests of the weights, their logs |
+    WHY: The list of the machine's processes goes into `started.json` of a run, for the runs of the rehearsal too (10.3).
+
+=== ft 15  change=53  where=9.1, the row of the two runs  follows=builder 18; R23, R30
+    OLD: for each run `log.jsonl` (the loss every 50 steps with the seconds a step), `record.json`, `weights.pt` (the last weights), `kept/` (the weights after every 1,000th step) and `looks.json`:
+    WHY: A run's folder now also holds `started.json`, a line in the log for every kept file, and the mark with the kept weights.
+
+=== ft 16  change=54  where=9.1, the row of the moves  follows=builder 5, builder 1; R25, R30
+    OLD: their moves, and their spreads between eyes and between scans at the two ends (6.5); the SHA-256 of every file of `sealed/` |
+    WHY: The program of the moves writes the three ties of each run, and each file says the forms of its spreads in words.
+
+=== ft 17  change=56  where=9.1, the row of `LOG.md`  follows=builder 6 (2); R26
+    OLD: with the coordinator's two lines (10.3) and every written word of the coordinator; what was not as this text says |
+    WHY: The coordinator's lines and words have fixed words now (10.3; the head of this text).
+
+=== ft 18  change=73  where=11.1, first paragraph  follows=builder 10; R28
+    OLD: Every script runs with `-B`, is started by the runner of point 2 under the guard of `places_step0.py`, and writes a record with the time and the files that Python opened.
+    WHY: "Every script ... under the guard" is not true of the runner, which starts the others and has no guard (2.3); and 2.4 now says which Python runs which script.
+
+=== ft 19  change=74  where=11.1, point 1  follows=builder 10; R28
+    OLD: 1. `frozen/` with `COPIES.json` (2.6).
+    WHY: The copy script has a role of its own.
+
+=== ft 20  change=79  where=11.1, point 12  follows=builder 4, builder 18; R25, R30
+    OLD: 12. `start_run.sh` and the watcher that writes `beside.log` (10.3).
+    WHY: What the command that starts a training now also does: it writes `started.json`, and it starts only where the gate holds the call that covers the training.
+
+=== ft 21  change=93  where=11.2, point 14  follows=builder 4, builder 6 (2), builder 11; R25, R26, R29
+    OLD: 14. **The machine** (10.3): the list of processes; no other training; the coordinator's line. The point is held twice (ruling 19): before the rehearsal, with the line that covers its three trainings, and before the two runs, with the line that covers both.
+    WHY: With three calls the point says at which two it is held; the line has fixed words; the third call also holds the memory of point 11.
+
+=== ft 22  change=94  where=11.3, step 2  follows=builder 6 (1); R26
+    OLD: 2. The copies; the runner, the changed copies and the new scripts; their tests; their reading.
+    WHY: The reading has a file.
+
+=== ft 23  change=96  where=11.3, steps 11 and 12  follows=builder 5, rulings-check 5; R25
+    OLD: 11. The moves, the spreads at the two ends, and the rule of section 8. 12. The result.
+    WHY: The order names what is held after the third call.
+
+=== ft 24  change=98  where=section 13, After the step  follows=R23
+    OLD: protocol is fixed: no rule without learning is scored on these volumes (9.4).
+    WHY: The mark with the kept weights stays after the step as the mark with the held volumes does.
+
+=== ft 25  change=99  where=14.1, the readings  follows=R22 to R30; builder 1
+    OLD: In two places the second rulings leave room, and the text had to take one reading. Each stands until the coordinator changes it before the text is fixed. 1. **For which scores the spreads at the two ends are written** (ruling 17; 6.5). The ruling says "for U and L". The text takes U and L in the row "all", each at its own threshold of that end: no other row, no band and no other score. 2. **How the two spreads are formed** (ruling 17; 6.5). Between eyes: the standard deviation of the four eyes' means. Between the scans of an eye: the standard deviation within an eye, pooled over the four eyes. These are the forms of the spreads of a move.
+    WHY: Section 14 lists only what still waits for the coordinator. The two readings of ruling 17 are decided and go from the list. In their place stand the places where the third rulings leave room and this text took one reading.
+
+=== ft 26  change=100  where=14.2, first paragraph  follows=R24, R30, R31
+    OLD: tells a training on the machine (ruling 19; 6.1, 10.3); the three calls beside `checks.run` on every asked scan, and the digests of the sealed files in `looks.json` (ruling 20; 4.4, 6.2).
+    WHY: Three proposals are decided by the third rulings and go from the list.
+
+=== ft 27  change=101  where=14.2, point 2  follows=builder 10; R28
+    OLD: 2. The five roles of the step, and what each may open (2.3).
+    WHY: The roles are six, and ruling 28 has decided a part of them.
+
+=== ft 28  change=102  where=14.2, point 7  follows=builder 19; R30, R31
+    OLD: 7. The second making of two masks, and the extra counts of section 5; the words of the fixed sentence of 5.2; what is done if the maker refuses a network with every row drawn, and that its pair is then left out (5.2).
+    WHY: Two parts of this point are decided (above); what still waits stays.
+
+=== ft 29  change=103  where=14.2, point 10  follows=builder 3; R24
+    OLD: 10. Both scorers on every look and end (6.2).
+    WHY: That both scorers score every look and end is decided; what the mark in 6.2 still stands at is in what they must agree.
+
+=== ft 30  change=6  where=0.4, the table of the rulings  follows=R22 to R33
+    OLD: The table of 0.4 ended with ruling 21.
+    WHY: Twelve rows, 22 to 33, say where each of the third rulings is carried; the change also carries rulings-check 7 (d) in row 21.
+
+=== ft 31  change=30  where=5.2, after the fixed sentence  follows=builder 19; R30
+    OLD: Where the maker refused a network, its pair is left out, and the sentence gives the number of the ratios that it has in the place of six (proposal).
+    WHY: The package can refuse a network too (builder 19).
+
+=== ft 32  change=41  where=6.5, Shown: the spreads at the two ends  follows=builder 1; R30
+    OLD: ... threshold for L (proposal: this row and no other, and the two forms above, which are those of the spreads of a move).
+    WHY: The row and the forms are decided, so the mark of a proposal goes, and 14.1 no longer lists them.
+
+##### QUESTIONS
+1. EIGHT READINGS OF THE THIRD RULINGS stand in 14.1 of the text, each until you change it: (1) the mark with the kept weights is the file kept/NO_LOOK_BEFORE_THE_PROTOCOL.md, written by train_step0.py before its first kept file, and the rehearsal runs A and C write it too, because the option does not differ between the runs; (2) the third call of the gate also holds point 10 again, so that the processes of the rehearsal are held by a call of the gate (builder 4's words name 11, 12, 13 and 14); (3) the runner reads the script whose SHA-256 it takes, beside LOG.md and opened/, and hands the digest to the process so that every record holds it; (4) 'that much memory' is the peak of rehearsal run A, and 'free' is the line MemAvailable; (5) after a stop of 7.4 the word says 'the step goes on: <how>' or 'the step does not go on', never 'the plan ends', and the result says 'none yet' where no word has been given; (6) a name of a score may also stand where the program of the moves names what differs between the two scorers, as 6.2 already had it, and the gate reads the output of the second scorer's calls too; (7) every role may read eyes.json, and the role look names looks.json; (8) of 3D-1 the files that 2.2, 2.3 and 2.5 hold by digest stay open to read, where builder 7 has 'name'.
+
+2. THREE CHANGES OF WORDS LIE IN 7.1 AND 7.2, where ruling 32 lets nothing of the numbers move but two forms. They are the small things of rulings-check 7 that ruling 30 takes: the mark of omission in the quote (7.2), where G and r of the scan come from, and 'brief' replaced (7.1). No rule, no number and no fixed sentence of sections 7.1 to 7.3 and 8 moved. The two forms of ruling 32 stand in 7.2 (X and Y) and 8.2 (the spread of m). 7.4 has one line more (builder 13).
+
+3. THE HOURS. 3.3 to 4.7 machine hours with priority (3.34 to 4.73 by the rows of 10.1; 3.32 to 4.65 by the plain count), where the text had 3.3 to 4.5. The difference is the 19 calls of the second scorer with --cells: 19 x 4 scenes x 3.9 to 11.3 s, which is 0.08 to 0.24 hours; the third call of the gate and what the result holds again add under a minute. Without priority: about 14 to 17 hours (13.7 to 17.3). I counted the scenes at the slow pace of the looks (2.6 to 2.8 times); with the scenes as in 10.1 it is 13.6 to 16.9, and the head line is the same. Nobody has timed a call with --cells by itself.
+
+4. SECTION 14 now lists only what waits. Taken out as decided: the two readings of ruling 17 (point 1 of your word on the nine points, and ruling 30 for the forms), both scorers on every look and end (ruling 24), the words of the fixed sentence of 5.2 (ruling 31) and a refused network with every row drawn (ruling 30). 14.1 names COORDINATOR_ON_THE_APPLY_STAGE_1134.md for the first of these; the text does not hold that file by digest, because the file says of itself that it is no ruling. Say if it is to be held by digest, or not named. I left the sixteen points of 14.2 that no third ruling decides as they were, point 3 among them (point 8 of the same word confirms the entries of the register; what the gate looks for in it was not put to you).
+
+5. NOT IN EITHER LIST, AND NOT CHANGED: the gate searches what the looks of the rehearsal printed for the names of the scores (11.2, point 11). Nothing searches what the looks of the two runs print after the third call; the result holds points 10 and 12 for them, and the test of 11.1 holds what a look may write. Say if result_step0.py is to make that search too.
+
+6. THE SECOND SCORER'S FILE says whether its masks agree with the truth file. With --cells at every call that is known for every look. No sentence says who reads it; the two scorers are held against each other anyway, and the count holds both masks on every eye (5.1). I added nothing.
+
+7. THE PAGE FOR THE OWNER has the new hours and five words on the seal ('Sealed by rule, not by lock'); two of its sentences lost four words to stay within 250.
+
+8. THE TEXT GREW from 24,580 to about 28,500 words. Most of it is the words of the two checks, the table of 0.4 with twelve new rows, and 14.1.
+
+##### TO FIX
+1. The two readers of ruling 33 read final2/difference.txt (the unified diff against final/text_of_step_0.md, three lines of context) and final2/changed_passages.md (every named change with its old words, its new words and what it is for).
+
+2. If a word is to change: change it in a file changes_*.txt of final2 (or add a named change), then run, each with /opt/vev/bin/python -I -B and in this order, apply.py (it stops where old words do not stand exactly once; it reads the clock, so the text takes a new time and a new digest), hold.py (every digest in the text against its file) and make_record.py (the difference, the changed passages and this file). apply.py --again makes the text once more from the copy, the changes and filled_in.json and stops if the bytes differ.
+
+3. To fix the text: run hold.py once more, so that the three files of rulings, the judged design, the page for the owner and the other files that the text holds by digest are still as it says. Copy final2/text_of_step_0.md over step0/text_of_step_0.md, byte for byte (the mended text stands at that place now and stays as final/mended_text_of_step_0.md). Then write its SHA-256 into step0/text_of_step_0.sha256, as the last file: 9.1 takes every other file of the folder that is older than the digest file as written before the step was built, the folders of the two readers of ruling 33 among them.
+
+4. After fixing: the six entries of the register (3.2; seeds_for_the_register here), with the digest of the fixed text and the commit of the grower. The gate stops without them. The coordinator's part of ruling 23 (section 13, point 14) starts with the first sealed file and needs no point of the gate.
+
+##### WHAT WAS READ AND RUN
+Read whole: the third rulings; both checks (in the builder's also the steps it would take and what it did not check; in the other also its verdict in words and what it did not check); the text as the two checks read it; the first and second rulings and the coordinator's word on the nine points; final/apply.py and final/apply.json.
+
+Read in parts, each by its path and none of them closed: of 3D-1 harness/scores_second.py (its head, score, shown_by_the_cells and main), harness/scores.py (the bands, the area under precision and recall, score_volume), harness/evaluate.py (lines 270 to 300), harness/run_queue.py (how the queue called the second scorer), harness/train.py (lines 300 to 425), harness/places.py (the bounds of the disk, free_gb, the closed places and the guard), volumes/checks.py (C4), and harness/runs/queue.log (two pairs of lines of the second scorer; nothing else under runs); the package note (1.2 and 3.3); memo/cost.json (its first 130 lines); the judged design (the quoted line); package/contact_a.py (lines 50 to 100); the register's search script.
+
+Ran, all read only or inside final2: sha256sum on the files that the text holds by digest; the digest command of 2.1 in the frozen instrument's source and, through hold.py, in the grower's; git --no-optional-locks rev-parse and status in the grower; a look-up of the version that /opt/vev has installed; ps, nproc, free, df and du; shutil.disk_usage with the clock; diff; arithmetic; and the three scripts of final2.
+
+Not done: nothing of the step was built; no eye was grown; no number of a scan was drawn; no volume was made; nothing was trained or scored. No closed folder was opened, listed or searched, and none of the three closed files was opened. No file outside three_d/exp2/step0/final2 was written or changed.
+
+The tool that writes files refused no file name. The text, the difference, the changed passages and this file are written by the scripts of final2 so that they can be made again and carry times from the clock.
+
+##### NOT KNOWN
+Whether a call of the second scorer with --cells takes the seconds of a first scan of a field; nobody has timed one by itself.
+
+The memory of a training that holds 96 volumes: about 1 GB by builder 11's arithmetic, which I did not work out again; the rehearsal measures it.
+
+What the processes of the step print, and so the size of opened/<name>.out; the 1 to 3 MB of 10.4 are an estimate.
+
+Everything that the earlier stages listed as not known and that no finding touched: whether the Python with PyTorch still stands in its closed folder; whether the second making of 'the scan could show' runs on a network of the package; whether a network with every row drawn is read by the frozen maker; whether scan 5 of eye 385001 passes C1.
+
+##### PAGE FOR THE OWNER
+What it does. The first step of the second 3D test grows 22 eyes with the package's capillary code and counts the places where one vessel lies under another: the places the later test would score. On six eyes it counts twice more with every vessel drawn, to show what the drawing rule costs. It runs the volume maker's checks, then trains the main network twice: 8,000 and 16,000 steps. It answers none of the test's questions and reads no test eye.
+
+What it shows and seals. Shown: the counts, the checks, what a training step costs, how the network's score moves between the two trainings, and how far scores lie apart between eyes and between scans. Sealed by rule, not by lock, until the later test's rules are fixed, or you say otherwise: the scores themselves. No hand-written method is scored.
+
+What can stop it. A failed check stops it before any training, and the coordinator decides. Far too few such places end the plan; by the one eye counted so far that is unlikely.
+
+Cost. 3.3 to 4.7 machine hours with its trainings ahead of other work, after half a day of building. Without that priority, about 14 to 17 hours.
+
+What it cannot show. Whether the network beats a hand-written method. A rise in score below about 0.05. That either training length is enough. Anything about real scans. If the score rises by more than 0.03, the step calls for the longer test; the choice is yours.
+
+words_of_the_page_for_the_owner: 250
+what_changed_in_the_page_for_the_owner: Two things that the mend changed: the hours (3.3 to 4.7 where the page had 3.3 to 4.5; about 14 to 17 without priority where it had about 13 to 17), and five words on the seal ('Sealed by rule, not by lock, until ...'), because the text now says that whoever scores the kept weights again has the scores, and that the step cannot prevent it. To stay within 250 words two sentences lost four words and no meaning: 'the package's drawing rule' is 'the drawing rule', and 'It runs the volume maker's checks on them. Then it trains' is 'It runs the volume maker's checks, then trains'. Everything else is the page as it was.
+
+##### seeds_for_the_register_which_changed
+None of the six entries changed in its numbers, its runs or its words. Each names the SHA-256 of the text under `use`: that is now the digest of this text, and when the text is fixed, the digest of the fixed text. No change of this mend touched a seed, a list of eyes or what is done on an eye; the eight numbers that are set aside are the same eight, and they now also stand in places_step0.py as a fourth list (11.1, point 3).
+##### seeds_for_the_register
+[
+ {
+  "kind": "eye",
+  "numbers": "558001 to 558016",
+  "runs": [
+   [
+    558001,
+    558016
+   ]
+  ],
+  "what_the_entry_says": "training eyes of step 0: grown; arm R is trained on their 96 random scans, twice, and three times for 200 steps in the rehearsal",
+  "more_exactly": "each grown twice with the same bytes; six random scans of each made into volumes; C1 to C4 printed and not asked; the base of U counted",
+  "for_a_new_test": "seen: grown and trained on",
+  "use": "step 0 of the second 3D experiment; text_of_step_0.md with the SHA-256 f8149eca02701dcbaafec2dc03563894efdc62fe1984e68a094d38f5ac5b3316 (if the text is changed before it is fixed, the digest of the fixed text)",
+  "maker": "the package at commit 8afc4d219422b5534d9229383d21939077735e21 (the grower, wt/eyes_8afc4d2), 3 mm at the fovea, with its defaults; volumes by the unchanged maker of 3D-1"
+ },
+ {
+  "kind": "eye",
+  "numbers": "385001, 385002",
+  "runs": [
+   [
+    385001,
+    385002
+   ]
+  ],
+  "what_the_entry_says": "threshold eyes of step 0: grown, and grown again in two ways with every row drawn for a count; the thresholds of every look and end are set on their random scans; the checks are asked of their 24 scans; six scans of 385001 as built are the control",
+  "more_exactly": "each grown twice; four networks with every row drawn, each grown twice, counted and removed; six random and six held scans of each made into volumes; C1 to C4 asked of all 24",
+  "for_a_new_test": "seen: grown, and a network's cuts were set on them",
+  "use": "step 0 of the second 3D experiment; text_of_step_0.md with the SHA-256 f8149eca02701dcbaafec2dc03563894efdc62fe1984e68a094d38f5ac5b3316 (if the text is changed before it is fixed, the digest of the fixed text)",
+  "maker": "the package at commit 8afc4d219422b5534d9229383d21939077735e21 (the grower, wt/eyes_8afc4d2), 3 mm at the fovea, with its defaults; volumes by the unchanged maker of 3D-1; the networks of the second count with every row drawn"
+ },
+ {
+  "kind": "eye",
+  "numbers": "385003 to 385006",
+  "runs": [
+   [
+    385003,
+    385006
+   ]
+  ],
+  "what_the_entry_says": "development eyes of step 0: grown, and grown again in two ways with every row drawn for a count; arm R is scored on their 16 held scans at the sixteen looks of the long run, at the end of the short run and at the two looks of the rehearsal, and the scores are sealed; the form of the later experiment is chosen with them",
+  "more_exactly": "each grown twice; eight networks with every row drawn, each grown twice, counted and removed; four held scans of each made into volumes; C1 to C3 printed, never C4; moves and, at the two ends, spreads are shown; the later protocol takes other eyes for its own check on the length (ruling 13); no rule without learning is scored on their volumes until the later protocol is fixed",
+  "for_a_new_test": "seen: grown and scored; they served the choice of the form",
+  "use": "step 0 of the second 3D experiment; text_of_step_0.md with the SHA-256 f8149eca02701dcbaafec2dc03563894efdc62fe1984e68a094d38f5ac5b3316 (if the text is changed before it is fixed, the digest of the fixed text)",
+  "maker": "the package at commit 8afc4d219422b5534d9229383d21939077735e21 (the grower, wt/eyes_8afc4d2), 3 mm at the fovea, with its defaults; volumes by the unchanged maker of 3D-1; the networks of the second count with every row drawn"
+ },
+ {
+  "kind": "eye",
+  "numbers": "558017 to 558020, 385007 to 385010",
+  "runs": [
+   [
+    558017,
+    558020
+   ],
+   [
+    385007,
+    385010
+   ]
+  ],
+  "what_the_entry_says": "set aside by step 0 for a seed that the package refuses (3.3)",
+  "more_exactly": "not grown unless the package refuses a seed of that part; the lowest is taken first and entered when it is taken",
+  "for_a_new_test": "reserved",
+  "use": "step 0 of the second 3D experiment; text_of_step_0.md with the SHA-256 f8149eca02701dcbaafec2dc03563894efdc62fe1984e68a094d38f5ac5b3316 (if the text is changed before it is fixed, the digest of the fixed text)",
+  "maker": "the package at commit 8afc4d219422b5534d9229383d21939077735e21 (the grower, wt/eyes_8afc4d2), 3 mm at the fovea, with its defaults; volumes by the unchanged maker of 3D-1"
+ },
+ {
+  "kind": "scan",
+  "numbers": "the 124 seeds 100 e + q: 55800100 to 55800105, 55800200 to 55800205, and so on to 55801600 to 55801605 (96); 38500100 to 38500105 and 38500200 to 38500205 (12); 38500300 to 38500303, 38500400 to 38500403, 38500500 to 38500503 and 38500600 to 38500603 (16)",
+  "runs": [
+   [
+    55800100,
+    55800105
+   ],
+   [
+    55800200,
+    55800205
+   ],
+   [
+    55800300,
+    55800305
+   ],
+   [
+    55800400,
+    55800405
+   ],
+   [
+    55800500,
+    55800505
+   ],
+   [
+    55800600,
+    55800605
+   ],
+   [
+    55800700,
+    55800705
+   ],
+   [
+    55800800,
+    55800805
+   ],
+   [
+    55800900,
+    55800905
+   ],
+   [
+    55801000,
+    55801005
+   ],
+   [
+    55801100,
+    55801105
+   ],
+   [
+    55801200,
+    55801205
+   ],
+   [
+    55801300,
+    55801305
+   ],
+   [
+    55801400,
+    55801405
+   ],
+   [
+    55801500,
+    55801505
+   ],
+   [
+    55801600,
+    55801605
+   ],
+   [
+    38500100,
+    38500105
+   ],
+   [
+    38500200,
+    38500205
+   ],
+   [
+    38500300,
+    38500303
+   ],
+   [
+    38500400,
+    38500403
+   ],
+   [
+    38500500,
+    38500503
+   ],
+   [
+    38500600,
+    38500603
+   ]
+  ],
+  "what_the_entry_says": "the scans of step 0",
+  "more_exactly": "the instrument's seeds of the scans; a seed of a threshold eye serves the scan of the random and of the held family, and the six of eye 385001 also the control as built, which is made in memory and never written; every other random field of a scan comes from default_rng([e, q, family, stream])",
+  "for_a_new_test": "seen",
+  "use": "step 0 of the second 3D experiment; text_of_step_0.md with the SHA-256 f8149eca02701dcbaafec2dc03563894efdc62fe1984e68a094d38f5ac5b3316 (if the text is changed before it is fixed, the digest of the fixed text)",
+  "maker": "the unchanged volume maker of 3D-1 (maker's digest da11a0ae...3a2c) on its frozen copy of the instrument, preset angiovue_3mm"
+ },
+ {
+  "kind": "training",
+  "numbers": "90, 91",
+  "runs": [
+   [
+    90,
+    91
+   ]
+  ],
+  "what_the_entry_says": "the two runs and the rehearsal of step 0; the later test uses neither",
+  "more_exactly": "90: both runs of arm R, 8,000 and 16,000 steps, the same first weights, windows from the generators [0, 90, 8000] and [0, 90, 16000]. 91: the three trainings of the rehearsal, 200 steps each, generator [0, 91, 200]. The fixed windows of the loss come from the generator [0, 99], as in 3D-1",
+  "for_a_new_test": "used by this step; the later test uses neither",
+  "use": "step 0 of the second 3D experiment; text_of_step_0.md with the SHA-256 f8149eca02701dcbaafec2dc03563894efdc62fe1984e68a094d38f5ac5b3316 (if the text is changed before it is fixed, the digest of the fixed text)",
+  "maker": "train_step0.py, the changed copy of 3D-1's train.py"
+ },
+ {
+  "kind": "not an entry",
+  "numbers": "what the step does not touch, said as a sentence so that no number of it stands as a seed: the thousand that the register keeps for the test eyes of the later experiment and the scan seeds of its fields; the tube fields; and the two numbers that rule 5 leaves out of the development range"
+ }
+]

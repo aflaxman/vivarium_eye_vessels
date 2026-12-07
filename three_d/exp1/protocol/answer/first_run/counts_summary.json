@@ -1,0 +1,3171 @@
+{
+ "script": "protocol/answer/summarise_counts.py",
+ "eyes": [
+  6001,
+  6002,
+  6003,
+  6004,
+  6005,
+  6006,
+  6007,
+  6008
+ ],
+ "least_mean_greatest": {
+  "/voxels": [
+   1478656.0,
+   1478656.0,
+   1478656.0
+  ],
+  "/by_share/any lumen": [
+   207848.0,
+   223369.75,
+   244030.0
+  ],
+  "/by_share/a tenth": [
+   108608.0,
+   120250.125,
+   137308.0
+  ],
+  "/by_share/a quarter": [
+   45597.0,
+   55864.125,
+   73414.0
+  ],
+  "/by_share/half": [
+   13553.0,
+   17602.0,
+   25340.0
+  ],
+  "/by_share/half, or a centre line (chosen)": [
+   109887.0,
+   116474.0,
+   130672.0
+  ],
+  "/class/all": [
+   109887.0,
+   116474.0,
+   130672.0
+  ],
+  "/class/wide (class of the draw of arteries and veins)": [
+   22786.0,
+   26422.375,
+   32445.0
+  ],
+  "/class/capillary (class and not wide)": [
+   85574.0,
+   90051.625,
+   103300.0
+  ],
+  "/class/artery": [
+   12087.0,
+   13835.375,
+   15641.0
+  ],
+  "/class/vein": [
+   9934.0,
+   12586.125,
+   16790.0
+  ],
+  "/class/artery and vein both": [
+   41.0,
+   68.0,
+   81.0
+  ],
+  "/class/wide and neither artery nor vein": [
+   44.0,
+   68.875,
+   95.0
+  ],
+  "/class/capillary class without a class voxel of the capillary draw": [
+   8.0,
+   16.25,
+   24.0
+  ],
+  "/class/class voxels of the capillary draw taken by wide": [
+   2706.0,
+   3030.0,
+   3468.0
+  ],
+  "/class/lumen_volume_share_in_class": [
+   0.8022,
+   0.8108,
+   0.8221
+  ],
+  "/centre_lines/capillaries/centre_line_voxels": [
+   88536.0,
+   93065.375,
+   106747.0
+  ],
+  "/centre_lines/capillaries/half": [
+   0.0161,
+   0.0248,
+   0.0452
+  ],
+  "/centre_lines/capillaries/a quarter": [
+   0.2329,
+   0.2937,
+   0.407
+  ],
+  "/centre_lines/capillaries/a tenth": [
+   0.7559,
+   0.793,
+   0.8576
+  ],
+  "/centre_lines/capillaries/chosen": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "/centre_lines/capillaries/chosen, and in the capillary row": [
+   0.9621,
+   0.9674,
+   0.9702
+  ],
+  "/centre_lines/capillaries/chosen, and in the wide row": [
+   0.0298,
+   0.0326,
+   0.0379
+  ],
+  "/centre_lines/capillaries of bed 0/centre_line_voxels": [
+   3734.0,
+   8052.0,
+   12276.0
+  ],
+  "/centre_lines/capillaries of bed 0/half": [
+   0.0342,
+   0.0439,
+   0.0639
+  ],
+  "/centre_lines/capillaries of bed 0/a quarter": [
+   0.2663,
+   0.3408,
+   0.4873
+  ],
+  "/centre_lines/capillaries of bed 0/a tenth": [
+   0.8099,
+   0.8481,
+   0.9051
+  ],
+  "/centre_lines/capillaries of bed 0/chosen": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "/centre_lines/capillaries of bed 0/chosen, and in the capillary row": [
+   0.9602,
+   0.9663,
+   0.9716
+  ],
+  "/centre_lines/capillaries of bed 0/chosen, and in the wide row": [
+   0.0284,
+   0.0338,
+   0.0398
+  ],
+  "/centre_lines/capillaries of bed 1/centre_line_voxels": [
+   29063.0,
+   31849.125,
+   38584.0
+  ],
+  "/centre_lines/capillaries of bed 1/half": [
+   0.0255,
+   0.037,
+   0.0606
+  ],
+  "/centre_lines/capillaries of bed 1/a quarter": [
+   0.2454,
+   0.3008,
+   0.3964
+  ],
+  "/centre_lines/capillaries of bed 1/a tenth": [
+   0.7458,
+   0.7827,
+   0.8433
+  ],
+  "/centre_lines/capillaries of bed 1/chosen": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "/centre_lines/capillaries of bed 1/chosen, and in the capillary row": [
+   0.9651,
+   0.9691,
+   0.9729
+  ],
+  "/centre_lines/capillaries of bed 1/chosen, and in the wide row": [
+   0.0271,
+   0.0309,
+   0.0349
+  ],
+  "/centre_lines/capillaries of bed 2/centre_line_voxels": [
+   26652.0,
+   28474.375,
+   30682.0
+  ],
+  "/centre_lines/capillaries of bed 2/half": [
+   0.006,
+   0.0129,
+   0.0294
+  ],
+  "/centre_lines/capillaries of bed 2/a quarter": [
+   0.2118,
+   0.2699,
+   0.3787
+  ],
+  "/centre_lines/capillaries of bed 2/a tenth": [
+   0.7352,
+   0.7744,
+   0.8419
+  ],
+  "/centre_lines/capillaries of bed 2/chosen": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "/centre_lines/capillaries of bed 2/chosen, and in the capillary row": [
+   0.967,
+   0.9728,
+   0.9752
+  ],
+  "/centre_lines/capillaries of bed 2/chosen, and in the wide row": [
+   0.0248,
+   0.0272,
+   0.033
+  ],
+  "/centre_lines/capillaries of bed 3/centre_line_voxels": [
+   20237.0,
+   22201.75,
+   24006.0
+  ],
+  "/centre_lines/capillaries of bed 3/half": [
+   0.0076,
+   0.0141,
+   0.0309
+  ],
+  "/centre_lines/capillaries of bed 3/a quarter": [
+   0.2154,
+   0.2803,
+   0.403
+  ],
+  "/centre_lines/capillaries of bed 3/a tenth": [
+   0.7688,
+   0.8067,
+   0.8702
+  ],
+  "/centre_lines/capillaries of bed 3/chosen": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "/centre_lines/capillaries of bed 3/chosen, and in the capillary row": [
+   0.952,
+   0.961,
+   0.966
+  ],
+  "/centre_lines/capillaries of bed 3/chosen, and in the wide row": [
+   0.034,
+   0.039,
+   0.048
+  ],
+  "/centre_lines/capillaries of bed 4/centre_line_voxels": [
+   2196.0,
+   2488.125,
+   2742.0
+  ],
+  "/centre_lines/capillaries of bed 4/half": [
+   0.0149,
+   0.0359,
+   0.0831
+  ],
+  "/centre_lines/capillaries of bed 4/a quarter": [
+   0.3658,
+   0.4333,
+   0.5543
+  ],
+  "/centre_lines/capillaries of bed 4/a tenth": [
+   0.8113,
+   0.8427,
+   0.9045
+  ],
+  "/centre_lines/capillaries of bed 4/chosen": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "/centre_lines/capillaries of bed 4/chosen, and in the capillary row": [
+   0.928,
+   0.9441,
+   0.9589
+  ],
+  "/centre_lines/capillaries of bed 4/chosen, and in the wide row": [
+   0.0411,
+   0.0559,
+   0.072
+  ],
+  "/centre_lines/arteries and veins/centre_line_voxels": [
+   17688.0,
+   19214.625,
+   21767.0
+  ],
+  "/centre_lines/arteries and veins/half": [
+   0.4406,
+   0.4884,
+   0.571
+  ],
+  "/centre_lines/arteries and veins/a quarter": [
+   0.8079,
+   0.8344,
+   0.8892
+  ],
+  "/centre_lines/arteries and veins/a tenth": [
+   0.9809,
+   0.9859,
+   0.9949
+  ],
+  "/centre_lines/arteries and veins/chosen": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "/centre_lines/arteries and veins/chosen, and in the capillary row": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "/centre_lines/arteries and veins/chosen, and in the wide row": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "/could_show/all/voxels": [
+   109887.0,
+   116474.0,
+   130672.0
+  ],
+  "/could_show/all/not_shown": [
+   564.0,
+   1152.625,
+   2067.0
+  ],
+  "/could_show/all/share_not_shown": [
+   0.0051,
+   0.0098,
+   0.0174
+  ],
+  "/could_show/all/of_them_no_signal_in_any_cell": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "/could_show/all/of_them_signal_but_no_looks_left": [
+   564.0,
+   1152.625,
+   2067.0
+  ],
+  "/could_show/wide/voxels": [
+   22786.0,
+   26422.375,
+   32445.0
+  ],
+  "/could_show/wide/not_shown": [
+   301.0,
+   550.625,
+   977.0
+  ],
+  "/could_show/wide/share_not_shown": [
+   0.0127,
+   0.0203,
+   0.0363
+  ],
+  "/could_show/wide/of_them_no_signal_in_any_cell": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "/could_show/wide/of_them_signal_but_no_looks_left": [
+   301.0,
+   550.625,
+   977.0
+  ],
+  "/could_show/capillary/voxels": [
+   85574.0,
+   90051.625,
+   103300.0
+  ],
+  "/could_show/capillary/not_shown": [
+   254.0,
+   602.0,
+   1143.0
+  ],
+  "/could_show/capillary/share_not_shown": [
+   0.0029,
+   0.0067,
+   0.0133
+  ],
+  "/could_show/capillary/of_them_no_signal_in_any_cell": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "/could_show/capillary/of_them_signal_but_no_looks_left": [
+   254.0,
+   602.0,
+   1143.0
+  ],
+  "/could_show/capillary, holder of bed 0/voxels": [
+   3593.0,
+   7786.75,
+   11863.0
+  ],
+  "/could_show/capillary, holder of bed 0/not_shown": [
+   0.0,
+   10.25,
+   23.0
+  ],
+  "/could_show/capillary, holder of bed 0/share_not_shown": [
+   0.0,
+   0.0014,
+   0.0039
+  ],
+  "/could_show/capillary, holder of bed 0/of_them_no_signal_in_any_cell": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "/could_show/capillary, holder of bed 0/of_them_signal_but_no_looks_left": [
+   0.0,
+   10.25,
+   23.0
+  ],
+  "/could_show/capillary, holder of bed 1/voxels": [
+   28058.0,
+   30873.125,
+   37400.0
+  ],
+  "/could_show/capillary, holder of bed 1/not_shown": [
+   7.0,
+   100.125,
+   212.0
+  ],
+  "/could_show/capillary, holder of bed 1/share_not_shown": [
+   0.0002,
+   0.0032,
+   0.0067
+  ],
+  "/could_show/capillary, holder of bed 1/of_them_no_signal_in_any_cell": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "/could_show/capillary, holder of bed 1/of_them_signal_but_no_looks_left": [
+   7.0,
+   100.125,
+   212.0
+  ],
+  "/could_show/capillary, holder of bed 2/voxels": [
+   25880.0,
+   27701.25,
+   29894.0
+  ],
+  "/could_show/capillary, holder of bed 2/not_shown": [
+   77.0,
+   203.375,
+   404.0
+  ],
+  "/could_show/capillary, holder of bed 2/share_not_shown": [
+   0.0028,
+   0.0073,
+   0.0152
+  ],
+  "/could_show/capillary, holder of bed 2/of_them_no_signal_in_any_cell": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "/could_show/capillary, holder of bed 2/of_them_signal_but_no_looks_left": [
+   77.0,
+   203.375,
+   404.0
+  ],
+  "/could_show/capillary, holder of bed 3/voxels": [
+   19381.0,
+   21340.125,
+   23101.0
+  ],
+  "/could_show/capillary, holder of bed 3/not_shown": [
+   133.0,
+   260.25,
+   477.0
+  ],
+  "/could_show/capillary, holder of bed 3/share_not_shown": [
+   0.0064,
+   0.0123,
+   0.0242
+  ],
+  "/could_show/capillary, holder of bed 3/of_them_no_signal_in_any_cell": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "/could_show/capillary, holder of bed 3/of_them_signal_but_no_looks_left": [
+   133.0,
+   260.25,
+   477.0
+  ],
+  "/could_show/capillary, holder of bed 4/voxels": [
+   2055.0,
+   2350.375,
+   2616.0
+  ],
+  "/could_show/capillary, holder of bed 4/not_shown": [
+   4.0,
+   28.0,
+   53.0
+  ],
+  "/could_show/capillary, holder of bed 4/share_not_shown": [
+   0.0018,
+   0.0119,
+   0.021
+  ],
+  "/could_show/capillary, holder of bed 4/of_them_no_signal_in_any_cell": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "/could_show/capillary, holder of bed 4/of_them_signal_but_no_looks_left": [
+   4.0,
+   28.0,
+   53.0
+  ],
+  "/could_show/share_of_all_voxels_shown": [
+   0.3997,
+   0.4246,
+   0.4517
+  ],
+  "/signal_of_half_free_flow_or_more/voxels": [
+   161443.0,
+   176695.875,
+   196291.0
+  ],
+  "/signal_of_half_free_flow_or_more/in_class": [
+   99902.0,
+   106417.25,
+   118849.0
+  ],
+  "/signal_of_half_free_flow_or_more/not_class_a_tenth_lumen_or_more": [
+   17996.0,
+   21919.375,
+   29514.0
+  ],
+  "/signal_of_half_free_flow_or_more/not_class_less_than_a_tenth": [
+   34521.0,
+   39088.125,
+   44966.0
+  ],
+  "/signal_of_half_free_flow_or_more/no_lumen_at_all": [
+   7796.0,
+   9271.125,
+   10453.0
+  ],
+  "/signal_of_half_free_flow_or_more/class_voxels_shown_with_less_signal": [
+   5235.0,
+   8904.125,
+   10812.0
+  ],
+  "/under_another_vessel/thick_voxels": [
+   15112.0,
+   20107.375,
+   29260.0
+  ],
+  "/under_another_vessel/thick_voxels_held_by_capillaries": [
+   78.0,
+   381.75,
+   1283.0
+  ],
+  "/under_another_vessel/voxels_in_mask": [
+   120469.0,
+   148553.5,
+   189348.0
+  ],
+  "/under_another_vessel/share_of_the_volume": [
+   0.0815,
+   0.1005,
+   0.1281
+  ],
+  "/under_another_vessel/class_voxels_in_mask": [
+   9345.0,
+   11788.0,
+   14514.0
+  ],
+  "/under_another_vessel/of_them_shown": [
+   8909.0,
+   10858.375,
+   12824.0
+  ],
+  "/under_another_vessel/shown_wide": [
+   1284.0,
+   1970.625,
+   2759.0
+  ],
+  "/under_another_vessel/shown_capillary": [
+   7602.0,
+   8887.75,
+   10336.0
+  ],
+  "/k/artery_before_shown/voxels": [
+   4257.0,
+   5491.625,
+   7437.0
+  ],
+  "/k/artery_before_shown/runs": [
+   17.0,
+   53.5,
+   117.0
+  ],
+  "/k/artery_before_shown/runs_of_200_voxels_or_more": [
+   3.0,
+   7.625,
+   10.0
+  ],
+  "/k/artery_before_shown/share_of_the_largest_three[0]": [
+   0.1368,
+   0.2157,
+   0.4075
+  ],
+  "/k/artery_before_shown/share_of_the_largest_three[1]": [
+   0.1179,
+   0.1533,
+   0.2078
+  ],
+  "/k/artery_before_shown/share_of_the_largest_three[2]": [
+   0.0872,
+   0.1228,
+   0.1731
+  ],
+  "/k/artery_before_shown/voxels_in_runs_below_200": [
+   534.0,
+   1247.75,
+   2148.0
+  ],
+  "/k/vein_before_shown/voxels": [
+   4624.0,
+   7177.25,
+   10778.0
+  ],
+  "/k/vein_before_shown/runs": [
+   51.0,
+   56.875,
+   66.0
+  ],
+  "/k/vein_before_shown/runs_of_200_voxels_or_more": [
+   5.0,
+   7.375,
+   9.0
+  ],
+  "/k/vein_before_shown/share_of_the_largest_three[0]": [
+   0.1313,
+   0.2178,
+   0.4553
+  ],
+  "/k/vein_before_shown/share_of_the_largest_three[1]": [
+   0.0802,
+   0.1248,
+   0.1471
+  ],
+  "/k/vein_before_shown/share_of_the_largest_three[2]": [
+   0.0543,
+   0.102,
+   0.1297
+  ],
+  "/k/vein_before_shown/voxels_in_runs_below_200": [
+   1610.0,
+   1931.125,
+   2523.0
+  ],
+  "/k/artery_shown/voxels": [
+   4257.0,
+   5421.5,
+   7228.0
+  ],
+  "/k/artery_shown/runs": [
+   17.0,
+   58.875,
+   134.0
+  ],
+  "/k/artery_shown/runs_of_200_voxels_or_more": [
+   3.0,
+   7.625,
+   10.0
+  ],
+  "/k/artery_shown/share_of_the_largest_three[0]": [
+   0.1398,
+   0.2171,
+   0.4075
+  ],
+  "/k/artery_shown/share_of_the_largest_three[1]": [
+   0.1219,
+   0.1547,
+   0.2076
+  ],
+  "/k/artery_shown/share_of_the_largest_three[2]": [
+   0.0872,
+   0.124,
+   0.1733
+  ],
+  "/k/artery_shown/voxels_in_runs_below_200": [
+   534.0,
+   1186.875,
+   1966.0
+  ],
+  "/k/vein_shown/voxels": [
+   4487.0,
+   6969.5,
+   10426.0
+  ],
+  "/k/vein_shown/runs": [
+   61.0,
+   68.0,
+   79.0
+  ],
+  "/k/vein_shown/runs_of_200_voxels_or_more": [
+   5.0,
+   7.375,
+   9.0
+  ],
+  "/k/vein_shown/share_of_the_largest_three[0]": [
+   0.1343,
+   0.2203,
+   0.4578
+  ],
+  "/k/vein_shown/share_of_the_largest_three[1]": [
+   0.0848,
+   0.128,
+   0.1503
+  ],
+  "/k/vein_shown/share_of_the_largest_three[2]": [
+   0.0574,
+   0.1048,
+   0.1326
+  ],
+  "/k/vein_shown/voxels_in_runs_below_200": [
+   1492.0,
+   1771.125,
+   2256.0
+  ],
+  "/k/voxels_of_both_kinds_left_out": [
+   22.0,
+   45.5,
+   68.0
+  ],
+  "/k/pixels_artery_only": [
+   2942.0,
+   3431.625,
+   4164.0
+  ],
+  "/k/pixels_vein_only": [
+   3051.0,
+   4254.0,
+   5927.0
+  ],
+  "/k/pixels_with_both": [
+   74.0,
+   114.0,
+   216.0
+  ],
+  "/k/groups_of_pixels_with_both": [
+   22.0,
+   33.375,
+   62.0
+  ],
+  "/k/pixels_of_the_label_large": [
+   6373.0,
+   7810.125,
+   10318.0
+  ],
+  "/labels_2d/lumen": [
+   62163.0,
+   63586.5,
+   67893.0
+  ],
+  "/labels_2d/large": [
+   6373.0,
+   7810.125,
+   10318.0
+  ],
+  "/labels_2d/capillary": [
+   48780.0,
+   51497.75,
+   56178.0
+  ],
+  "/labels_2d/pixels": [
+   92416.0,
+   92416.0,
+   92416.0
+  ],
+  "/gates_on_the_truth/i_share_of_shown_class_voxels_under_the_label_large_below_IPL_INL": [
+   0.189,
+   0.2138,
+   0.2431
+  ],
+  "/gates_on_the_truth/i_shown_class_voxels_under_the_label_large": [
+   15810.0,
+   19769.625,
+   26769.0
+  ],
+  "/gates_on_the_truth/i_share_of_wide_class_voxels_below_IPL_INL": [
+   0.2721,
+   0.2857,
+   0.308
+  ],
+  "/gates_on_the_truth/i_share_of_wide_class_voxels_of_15um_or_more_below_IPL_INL": [
+   0.0616,
+   0.0835,
+   0.1025
+  ],
+  "/gates_on_the_truth/share_of_the_volume_below_IPL_INL": [
+   0.4046,
+   0.4632,
+   0.4939
+  ],
+  "/gates_on_the_truth/ii_share_of_shown_class_voxels_below_OPL_ONL": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "/gates_on_the_truth/share_of_the_volume_below_OPL_ONL": [
+   0.0648,
+   0.1363,
+   0.1831
+  ],
+  "/gates_on_the_truth/iii_truth_the_scan_could_show/places": [
+   189.0,
+   401.25,
+   681.0
+  ],
+  "/gates_on_the_truth/iii_truth_the_scan_could_show/depth_over_width": [
+   0.96,
+   1.0417,
+   1.1088
+  ],
+  "/gates_on_the_truth/iii_truth_the_scan_could_show/median": [
+   0.8444,
+   1.0125,
+   1.2667
+  ],
+  "/gates_on_the_truth/iii_truth_whole/places": [
+   189.0,
+   401.25,
+   681.0
+  ],
+  "/gates_on_the_truth/iii_truth_whole/depth_over_width": [
+   0.9752,
+   1.0781,
+   1.1629
+  ],
+  "/gates_on_the_truth/iii_truth_whole/median": [
+   0.8444,
+   1.0125,
+   1.2667
+  ],
+  "/surfaces_um_least_median_greatest/ILM[0]": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "/surfaces_um_least_median_greatest/ILM[1]": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "/surfaces_um_least_median_greatest/ILM[2]": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "/surfaces_um_least_median_greatest/NFL_GCL[0]": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "/surfaces_um_least_median_greatest/NFL_GCL[1]": [
+   18.9,
+   22.8375,
+   25.5
+  ],
+  "/surfaces_um_least_median_greatest/NFL_GCL[2]": [
+   40.2,
+   48.3125,
+   57.6
+  ],
+  "/surfaces_um_least_median_greatest/GCL_IPL[0]": [
+   0.5,
+   3.025,
+   5.3
+  ],
+  "/surfaces_um_least_median_greatest/GCL_IPL[1]": [
+   68.5,
+   72.7875,
+   79.0
+  ],
+  "/surfaces_um_least_median_greatest/GCL_IPL[2]": [
+   80.8,
+   89.475,
+   96.8
+  ],
+  "/surfaces_um_least_median_greatest/IPL_INL[0]": [
+   0.9,
+   5.5625,
+   9.7
+  ],
+  "/surfaces_um_least_median_greatest/IPL_INL[1]": [
+   109.6,
+   115.625,
+   126.4
+  ],
+  "/surfaces_um_least_median_greatest/IPL_INL[2]": [
+   122.1,
+   130.5375,
+   141.4
+  ],
+  "/surfaces_um_least_median_greatest/INL_OPL[0]": [
+   1.3,
+   8.0875,
+   14.1
+  ],
+  "/surfaces_um_least_median_greatest/INL_OPL[1]": [
+   145.2,
+   153.7875,
+   168.8
+  ],
+  "/surfaces_um_least_median_greatest/INL_OPL[2]": [
+   159.4,
+   169.7875,
+   184.8
+  ],
+  "/surfaces_um_least_median_greatest/OPL_ONL[0]": [
+   1.6,
+   10.1375,
+   17.6
+  ],
+  "/surfaces_um_least_median_greatest/OPL_ONL[1]": [
+   174.0,
+   184.725,
+   202.9
+  ],
+  "/surfaces_um_least_median_greatest/OPL_ONL[2]": [
+   188.1,
+   200.5875,
+   219.2
+  ],
+  "/surfaces_um_least_median_greatest/RPE[0]": [
+   191.7,
+   210.4375,
+   224.6
+  ],
+  "/surfaces_um_least_median_greatest/RPE[1]": [
+   306.0,
+   316.3125,
+   333.8
+  ],
+  "/surfaces_um_least_median_greatest/RPE[2]": [
+   322.8,
+   334.675,
+   353.6
+  ],
+  "/surfaces_um_least_median_greatest/BM[0]": [
+   213.9,
+   232.7,
+   246.9
+  ],
+  "/surfaces_um_least_median_greatest/BM[1]": [
+   326.1,
+   336.3875,
+   353.8
+  ],
+  "/surfaces_um_least_median_greatest/BM[2]": [
+   342.9,
+   354.7,
+   373.6
+  ],
+  "/length_in_field_mm_by_slope/capillaries/mm": [
+   697.92,
+   733.5162,
+   846.25
+  ],
+  "/length_in_field_mm_by_slope/capillaries/0 to 10 degrees": [
+   0.5871,
+   0.6147,
+   0.6303
+  ],
+  "/length_in_field_mm_by_slope/capillaries/10 to 30 degrees": [
+   0.1811,
+   0.1934,
+   0.2018
+  ],
+  "/length_in_field_mm_by_slope/capillaries/30 to 60 degrees": [
+   0.1181,
+   0.1318,
+   0.1499
+  ],
+  "/length_in_field_mm_by_slope/capillaries/60 to 90 degrees": [
+   0.0516,
+   0.0601,
+   0.0755
+  ],
+  "/length_in_field_mm_by_slope/arteries and veins/mm": [
+   137.66,
+   149.2563,
+   168.25
+  ],
+  "/length_in_field_mm_by_slope/arteries and veins/0 to 10 degrees": [
+   0.6783,
+   0.7108,
+   0.7337
+  ],
+  "/length_in_field_mm_by_slope/arteries and veins/10 to 30 degrees": [
+   0.11,
+   0.1195,
+   0.1382
+  ],
+  "/length_in_field_mm_by_slope/arteries and veins/30 to 60 degrees": [
+   0.0743,
+   0.0831,
+   0.0903
+  ],
+  "/length_in_field_mm_by_slope/arteries and veins/60 to 90 degrees": [
+   0.0781,
+   0.0865,
+   0.1014
+  ]
+ },
+ "per_eye": {
+  "/voxels": [
+   1478656.0,
+   1478656.0,
+   1478656.0,
+   1478656.0,
+   1478656.0,
+   1478656.0,
+   1478656.0,
+   1478656.0
+  ],
+  "/by_share/any lumen": [
+   244030.0,
+   217541.0,
+   207848.0,
+   209373.0,
+   242181.0,
+   218637.0,
+   227401.0,
+   219947.0
+  ],
+  "/by_share/a tenth": [
+   129168.0,
+   113155.0,
+   108608.0,
+   110619.0,
+   137308.0,
+   117912.0,
+   125427.0,
+   119804.0
+  ],
+  "/by_share/a quarter": [
+   57238.0,
+   47393.0,
+   45597.0,
+   47695.0,
+   73414.0,
+   55696.0,
+   62591.0,
+   57289.0
+  ],
+  "/by_share/half": [
+   17908.0,
+   13553.0,
+   13636.0,
+   14040.0,
+   25340.0,
+   17430.0,
+   19439.0,
+   19470.0
+  ],
+  "/by_share/half, or a centre line (chosen)": [
+   130672.0,
+   117440.0,
+   112210.0,
+   109887.0,
+   118660.0,
+   111901.0,
+   115854.0,
+   115168.0
+  ],
+  "/class/all": [
+   130672.0,
+   117440.0,
+   112210.0,
+   109887.0,
+   118660.0,
+   111901.0,
+   115854.0,
+   115168.0
+  ],
+  "/class/wide (class of the draw of arteries and veins)": [
+   27372.0,
+   22786.0,
+   23684.0,
+   23522.0,
+   32445.0,
+   26327.0,
+   26895.0,
+   28348.0
+  ],
+  "/class/capillary (class and not wide)": [
+   103300.0,
+   94654.0,
+   88526.0,
+   86365.0,
+   86215.0,
+   85574.0,
+   88959.0,
+   86820.0
+  ],
+  "/class/artery": [
+   14291.0,
+   12887.0,
+   12737.0,
+   12087.0,
+   15641.0,
+   14213.0,
+   14198.0,
+   14629.0
+  ],
+  "/class/vein": [
+   13072.0,
+   9934.0,
+   10939.0,
+   11397.0,
+   16790.0,
+   12142.0,
+   12697.0,
+   13718.0
+  ],
+  "/class/artery and vein both": [
+   53.0,
+   79.0,
+   69.0,
+   41.0,
+   81.0,
+   73.0,
+   69.0,
+   79.0
+  ],
+  "/class/wide and neither artery nor vein": [
+   62.0,
+   44.0,
+   77.0,
+   79.0,
+   95.0,
+   45.0,
+   69.0,
+   80.0
+  ],
+  "/class/capillary class without a class voxel of the capillary draw": [
+   21.0,
+   13.0,
+   8.0,
+   12.0,
+   24.0,
+   17.0,
+   22.0,
+   13.0
+  ],
+  "/class/class voxels of the capillary draw taken by wide": [
+   3468.0,
+   2902.0,
+   2891.0,
+   2706.0,
+   3394.0,
+   2979.0,
+   2874.0,
+   3026.0
+  ],
+  "/class/lumen_volume_share_in_class": [
+   0.8221,
+   0.817,
+   0.8151,
+   0.8022,
+   0.8048,
+   0.8069,
+   0.811,
+   0.8069
+  ],
+  "/centre_lines/capillaries/centre_line_voxels": [
+   106747.0,
+   97543.0,
+   91409.0,
+   89059.0,
+   89585.0,
+   88536.0,
+   91811.0,
+   89833.0
+  ],
+  "/centre_lines/capillaries/half": [
+   0.0223,
+   0.0176,
+   0.0161,
+   0.0172,
+   0.0452,
+   0.0248,
+   0.0324,
+   0.0224
+  ],
+  "/centre_lines/capillaries/a quarter": [
+   0.2683,
+   0.2436,
+   0.2329,
+   0.2525,
+   0.407,
+   0.3076,
+   0.3561,
+   0.2816
+  ],
+  "/centre_lines/capillaries/a tenth": [
+   0.7803,
+   0.7637,
+   0.7559,
+   0.7725,
+   0.8576,
+   0.8046,
+   0.8268,
+   0.7826
+  ],
+  "/centre_lines/capillaries/chosen": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "/centre_lines/capillaries/chosen, and in the capillary row": [
+   0.9675,
+   0.9702,
+   0.9684,
+   0.9696,
+   0.9621,
+   0.9664,
+   0.9687,
+   0.9663
+  ],
+  "/centre_lines/capillaries/chosen, and in the wide row": [
+   0.0325,
+   0.0298,
+   0.0316,
+   0.0304,
+   0.0379,
+   0.0336,
+   0.0313,
+   0.0337
+  ],
+  "/centre_lines/capillaries of bed 0/centre_line_voxels": [
+   12276.0,
+   9782.0,
+   6526.0,
+   4889.0,
+   9636.0,
+   9260.0,
+   8313.0,
+   3734.0
+  ],
+  "/centre_lines/capillaries of bed 0/half": [
+   0.0427,
+   0.0433,
+   0.0342,
+   0.038,
+   0.0639,
+   0.0368,
+   0.0488,
+   0.0434
+  ],
+  "/centre_lines/capillaries of bed 0/a quarter": [
+   0.3008,
+   0.2711,
+   0.2663,
+   0.3158,
+   0.4873,
+   0.3571,
+   0.4272,
+   0.3005
+  ],
+  "/centre_lines/capillaries of bed 0/a tenth": [
+   0.8328,
+   0.8099,
+   0.8245,
+   0.84,
+   0.9051,
+   0.8487,
+   0.887,
+   0.8372
+  ],
+  "/centre_lines/capillaries of bed 0/chosen": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "/centre_lines/capillaries of bed 0/chosen, and in the capillary row": [
+   0.9655,
+   0.9602,
+   0.9674,
+   0.9716,
+   0.9651,
+   0.9693,
+   0.9692,
+   0.9617
+  ],
+  "/centre_lines/capillaries of bed 0/chosen, and in the wide row": [
+   0.0345,
+   0.0398,
+   0.0326,
+   0.0284,
+   0.0349,
+   0.0307,
+   0.0308,
+   0.0383
+  ],
+  "/centre_lines/capillaries of bed 1/centre_line_voxels": [
+   38584.0,
+   32244.0,
+   30238.0,
+   32082.0,
+   29063.0,
+   29645.0,
+   32406.0,
+   30531.0
+  ],
+  "/centre_lines/capillaries of bed 1/half": [
+   0.0327,
+   0.0255,
+   0.027,
+   0.0282,
+   0.0606,
+   0.037,
+   0.0468,
+   0.0382
+  ],
+  "/centre_lines/capillaries of bed 1/a quarter": [
+   0.2809,
+   0.2549,
+   0.2454,
+   0.277,
+   0.3964,
+   0.3026,
+   0.3571,
+   0.2925
+  ],
+  "/centre_lines/capillaries of bed 1/a tenth": [
+   0.7695,
+   0.7525,
+   0.7458,
+   0.7722,
+   0.8433,
+   0.7917,
+   0.8146,
+   0.7721
+  ],
+  "/centre_lines/capillaries of bed 1/chosen": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "/centre_lines/capillaries of bed 1/chosen, and in the capillary row": [
+   0.9691,
+   0.9729,
+   0.9681,
+   0.9701,
+   0.9651,
+   0.9694,
+   0.97,
+   0.9679
+  ],
+  "/centre_lines/capillaries of bed 1/chosen, and in the wide row": [
+   0.0309,
+   0.0271,
+   0.0319,
+   0.0299,
+   0.0349,
+   0.0306,
+   0.03,
+   0.0321
+  ],
+  "/centre_lines/capillaries of bed 2/centre_line_voxels": [
+   29685.0,
+   29241.0,
+   28334.0,
+   28260.0,
+   27560.0,
+   26652.0,
+   27381.0,
+   30682.0
+  ],
+  "/centre_lines/capillaries of bed 2/half": [
+   0.0096,
+   0.0075,
+   0.006,
+   0.0072,
+   0.0294,
+   0.0135,
+   0.0191,
+   0.0111
+  ],
+  "/centre_lines/capillaries of bed 2/a quarter": [
+   0.2432,
+   0.2233,
+   0.2118,
+   0.2292,
+   0.3787,
+   0.2879,
+   0.3192,
+   0.2662
+  ],
+  "/centre_lines/capillaries of bed 2/a tenth": [
+   0.761,
+   0.743,
+   0.7352,
+   0.754,
+   0.8419,
+   0.7901,
+   0.8046,
+   0.7658
+  ],
+  "/centre_lines/capillaries of bed 2/chosen": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "/centre_lines/capillaries of bed 2/chosen, and in the capillary row": [
+   0.9729,
+   0.9752,
+   0.9741,
+   0.9749,
+   0.967,
+   0.971,
+   0.9727,
+   0.9743
+  ],
+  "/centre_lines/capillaries of bed 2/chosen, and in the wide row": [
+   0.0271,
+   0.0248,
+   0.0259,
+   0.0251,
+   0.033,
+   0.029,
+   0.0273,
+   0.0257
+  ],
+  "/centre_lines/capillaries of bed 3/centre_line_voxels": [
+   24006.0,
+   23722.0,
+   23927.0,
+   21453.0,
+   20665.0,
+   20237.0,
+   20983.0,
+   22621.0
+  ],
+  "/centre_lines/capillaries of bed 3/half": [
+   0.0109,
+   0.0088,
+   0.009,
+   0.0076,
+   0.0309,
+   0.0146,
+   0.0194,
+   0.0118
+  ],
+  "/centre_lines/capillaries of bed 3/a quarter": [
+   0.2499,
+   0.2282,
+   0.2197,
+   0.2154,
+   0.403,
+   0.2985,
+   0.3582,
+   0.2695
+  ],
+  "/centre_lines/capillaries of bed 3/a tenth": [
+   0.7898,
+   0.7803,
+   0.7688,
+   0.7753,
+   0.8702,
+   0.8184,
+   0.8467,
+   0.804
+  ],
+  "/centre_lines/capillaries of bed 3/chosen": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "/centre_lines/capillaries of bed 3/chosen, and in the capillary row": [
+   0.9623,
+   0.966,
+   0.9641,
+   0.966,
+   0.952,
+   0.9577,
+   0.9625,
+   0.9573
+  ],
+  "/centre_lines/capillaries of bed 3/chosen, and in the wide row": [
+   0.0377,
+   0.034,
+   0.0359,
+   0.034,
+   0.048,
+   0.0423,
+   0.0375,
+   0.0427
+  ],
+  "/centre_lines/capillaries of bed 4/centre_line_voxels": [
+   2196.0,
+   2554.0,
+   2384.0,
+   2375.0,
+   2661.0,
+   2742.0,
+   2728.0,
+   2265.0
+  ],
+  "/centre_lines/capillaries of bed 4/half": [
+   0.0228,
+   0.0149,
+   0.0201,
+   0.0303,
+   0.0831,
+   0.0379,
+   0.0436,
+   0.0344
+  ],
+  "/centre_lines/capillaries of bed 4/a quarter": [
+   0.4048,
+   0.3716,
+   0.3658,
+   0.4025,
+   0.5543,
+   0.4522,
+   0.4809,
+   0.434
+  ],
+  "/centre_lines/capillaries of bed 4/a tenth": [
+   0.8352,
+   0.8113,
+   0.8117,
+   0.8341,
+   0.9045,
+   0.8363,
+   0.8592,
+   0.8494
+  ],
+  "/centre_lines/capillaries of bed 4/chosen": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "/centre_lines/capillaries of bed 4/chosen, and in the capillary row": [
+   0.9358,
+   0.9581,
+   0.9497,
+   0.928,
+   0.9466,
+   0.9413,
+   0.9589,
+   0.9347
+  ],
+  "/centre_lines/capillaries of bed 4/chosen, and in the wide row": [
+   0.0642,
+   0.0419,
+   0.0503,
+   0.072,
+   0.0534,
+   0.0587,
+   0.0411,
+   0.0653
+  ],
+  "/centre_lines/arteries and veins/centre_line_voxels": [
+   19622.0,
+   17688.0,
+   18671.0,
+   18221.0,
+   21767.0,
+   19508.0,
+   18871.0,
+   19369.0
+  ],
+  "/centre_lines/arteries and veins/half": [
+   0.4752,
+   0.4493,
+   0.4406,
+   0.4476,
+   0.571,
+   0.4992,
+   0.5208,
+   0.5032
+  ],
+  "/centre_lines/arteries and veins/a quarter": [
+   0.8224,
+   0.8121,
+   0.8079,
+   0.8093,
+   0.8892,
+   0.8418,
+   0.8582,
+   0.8347
+  ],
+  "/centre_lines/arteries and veins/a tenth": [
+   0.9825,
+   0.9812,
+   0.9809,
+   0.9825,
+   0.9949,
+   0.9877,
+   0.9906,
+   0.9865
+  ],
+  "/centre_lines/arteries and veins/chosen": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "/centre_lines/arteries and veins/chosen, and in the capillary row": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "/centre_lines/arteries and veins/chosen, and in the wide row": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "/could_show/all/voxels": [
+   130672.0,
+   117440.0,
+   112210.0,
+   109887.0,
+   118660.0,
+   111901.0,
+   115854.0,
+   115168.0
+  ],
+  "/could_show/all/not_shown": [
+   1249.0,
+   645.0,
+   584.0,
+   564.0,
+   2067.0,
+   817.0,
+   1810.0,
+   1485.0
+  ],
+  "/could_show/all/share_not_shown": [
+   0.0096,
+   0.0055,
+   0.0052,
+   0.0051,
+   0.0174,
+   0.0073,
+   0.0156,
+   0.0129
+  ],
+  "/could_show/all/of_them_no_signal_in_any_cell": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "/could_show/all/of_them_signal_but_no_looks_left": [
+   1249.0,
+   645.0,
+   584.0,
+   564.0,
+   2067.0,
+   817.0,
+   1810.0,
+   1485.0
+  ],
+  "/could_show/wide/voxels": [
+   27372.0,
+   22786.0,
+   23684.0,
+   23522.0,
+   32445.0,
+   26327.0,
+   26895.0,
+   28348.0
+  ],
+  "/could_show/wide/not_shown": [
+   479.0,
+   324.0,
+   301.0,
+   310.0,
+   924.0,
+   496.0,
+   977.0,
+   594.0
+  ],
+  "/could_show/wide/share_not_shown": [
+   0.0175,
+   0.0142,
+   0.0127,
+   0.0132,
+   0.0285,
+   0.0188,
+   0.0363,
+   0.021
+  ],
+  "/could_show/wide/of_them_no_signal_in_any_cell": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "/could_show/wide/of_them_signal_but_no_looks_left": [
+   479.0,
+   324.0,
+   301.0,
+   310.0,
+   924.0,
+   496.0,
+   977.0,
+   594.0
+  ],
+  "/could_show/capillary/voxels": [
+   103300.0,
+   94654.0,
+   88526.0,
+   86365.0,
+   86215.0,
+   85574.0,
+   88959.0,
+   86820.0
+  ],
+  "/could_show/capillary/not_shown": [
+   770.0,
+   321.0,
+   283.0,
+   254.0,
+   1143.0,
+   321.0,
+   833.0,
+   891.0
+  ],
+  "/could_show/capillary/share_not_shown": [
+   0.0075,
+   0.0034,
+   0.0032,
+   0.0029,
+   0.0133,
+   0.0038,
+   0.0094,
+   0.0103
+  ],
+  "/could_show/capillary/of_them_no_signal_in_any_cell": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "/could_show/capillary/of_them_signal_but_no_looks_left": [
+   770.0,
+   321.0,
+   283.0,
+   254.0,
+   1143.0,
+   321.0,
+   833.0,
+   891.0
+  ],
+  "/could_show/capillary, holder of bed 0/voxels": [
+   11863.0,
+   9399.0,
+   6316.0,
+   4754.0,
+   9312.0,
+   8985.0,
+   8072.0,
+   3593.0
+  ],
+  "/could_show/capillary, holder of bed 0/not_shown": [
+   8.0,
+   3.0,
+   0.0,
+   1.0,
+   23.0,
+   11.0,
+   22.0,
+   14.0
+  ],
+  "/could_show/capillary, holder of bed 0/share_not_shown": [
+   0.0007,
+   0.0003,
+   0.0,
+   0.0002,
+   0.0025,
+   0.0012,
+   0.0027,
+   0.0039
+  ],
+  "/could_show/capillary, holder of bed 0/of_them_no_signal_in_any_cell": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "/could_show/capillary, holder of bed 0/of_them_signal_but_no_looks_left": [
+   8.0,
+   3.0,
+   0.0,
+   1.0,
+   23.0,
+   11.0,
+   22.0,
+   14.0
+  ],
+  "/could_show/capillary, holder of bed 1/voxels": [
+   37400.0,
+   31372.0,
+   29277.0,
+   31132.0,
+   28058.0,
+   28747.0,
+   31438.0,
+   29561.0
+  ],
+  "/could_show/capillary, holder of bed 1/not_shown": [
+   153.0,
+   7.0,
+   32.0,
+   29.0,
+   186.0,
+   17.0,
+   212.0,
+   165.0
+  ],
+  "/could_show/capillary, holder of bed 1/share_not_shown": [
+   0.0041,
+   0.0002,
+   0.0011,
+   0.0009,
+   0.0066,
+   0.0006,
+   0.0067,
+   0.0056
+  ],
+  "/could_show/capillary, holder of bed 1/of_them_no_signal_in_any_cell": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "/could_show/capillary, holder of bed 1/of_them_signal_but_no_looks_left": [
+   153.0,
+   7.0,
+   32.0,
+   29.0,
+   186.0,
+   17.0,
+   212.0,
+   165.0
+  ],
+  "/could_show/capillary, holder of bed 2/voxels": [
+   28881.0,
+   28518.0,
+   27601.0,
+   27551.0,
+   26651.0,
+   25880.0,
+   26634.0,
+   29894.0
+  ],
+  "/could_show/capillary, holder of bed 2/not_shown": [
+   257.0,
+   112.0,
+   79.0,
+   77.0,
+   404.0,
+   106.0,
+   266.0,
+   326.0
+  ],
+  "/could_show/capillary, holder of bed 2/share_not_shown": [
+   0.0089,
+   0.0039,
+   0.0029,
+   0.0028,
+   0.0152,
+   0.0041,
+   0.01,
+   0.0109
+  ],
+  "/could_show/capillary, holder of bed 2/of_them_no_signal_in_any_cell": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "/could_show/capillary, holder of bed 2/of_them_signal_but_no_looks_left": [
+   257.0,
+   112.0,
+   79.0,
+   77.0,
+   404.0,
+   106.0,
+   266.0,
+   326.0
+  ],
+  "/could_show/capillary, holder of bed 3/voxels": [
+   23101.0,
+   22918.0,
+   23068.0,
+   20724.0,
+   19675.0,
+   19381.0,
+   20199.0,
+   21655.0
+  ],
+  "/could_show/capillary, holder of bed 3/not_shown": [
+   327.0,
+   167.0,
+   168.0,
+   133.0,
+   477.0,
+   164.0,
+   304.0,
+   342.0
+  ],
+  "/could_show/capillary, holder of bed 3/share_not_shown": [
+   0.0142,
+   0.0073,
+   0.0073,
+   0.0064,
+   0.0242,
+   0.0085,
+   0.0151,
+   0.0158
+  ],
+  "/could_show/capillary, holder of bed 3/of_them_no_signal_in_any_cell": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "/could_show/capillary, holder of bed 3/of_them_signal_but_no_looks_left": [
+   327.0,
+   167.0,
+   168.0,
+   133.0,
+   477.0,
+   164.0,
+   304.0,
+   342.0
+  ],
+  "/could_show/capillary, holder of bed 4/voxels": [
+   2055.0,
+   2447.0,
+   2264.0,
+   2204.0,
+   2519.0,
+   2581.0,
+   2616.0,
+   2117.0
+  ],
+  "/could_show/capillary, holder of bed 4/not_shown": [
+   25.0,
+   32.0,
+   4.0,
+   14.0,
+   53.0,
+   23.0,
+   29.0,
+   44.0
+  ],
+  "/could_show/capillary, holder of bed 4/share_not_shown": [
+   0.0122,
+   0.0131,
+   0.0018,
+   0.0064,
+   0.021,
+   0.0089,
+   0.0111,
+   0.0208
+  ],
+  "/could_show/capillary, holder of bed 4/of_them_no_signal_in_any_cell": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "/could_show/capillary, holder of bed 4/of_them_signal_but_no_looks_left": [
+   25.0,
+   32.0,
+   4.0,
+   14.0,
+   53.0,
+   23.0,
+   29.0,
+   44.0
+  ],
+  "/could_show/share_of_all_voxels_shown": [
+   0.4517,
+   0.4211,
+   0.3997,
+   0.4058,
+   0.4414,
+   0.4187,
+   0.438,
+   0.4202
+  ],
+  "/signal_of_half_free_flow_or_more/voxels": [
+   192225.0,
+   170241.0,
+   161443.0,
+   165041.0,
+   196291.0,
+   175590.0,
+   178680.0,
+   174056.0
+  ],
+  "/signal_of_half_free_flow_or_more/in_class": [
+   118849.0,
+   105983.0,
+   101130.0,
+   99902.0,
+   111358.0,
+   103425.0,
+   106426.0,
+   104265.0
+  ],
+  "/signal_of_half_free_flow_or_more/not_class_a_tenth_lumen_or_more": [
+   21045.0,
+   18058.0,
+   17996.0,
+   20097.0,
+   29514.0,
+   22231.0,
+   23569.0,
+   22845.0
+  ],
+  "/signal_of_half_free_flow_or_more/not_class_less_than_a_tenth": [
+   42620.0,
+   36927.0,
+   34521.0,
+   36306.0,
+   44966.0,
+   40488.0,
+   39544.0,
+   37333.0
+  ],
+  "/signal_of_half_free_flow_or_more/no_lumen_at_all": [
+   9711.0,
+   9273.0,
+   7796.0,
+   8736.0,
+   10453.0,
+   9446.0,
+   9141.0,
+   9613.0
+  ],
+  "/signal_of_half_free_flow_or_more/class_voxels_shown_with_less_signal": [
+   10574.0,
+   10812.0,
+   10496.0,
+   9421.0,
+   5235.0,
+   7659.0,
+   7618.0,
+   9418.0
+  ],
+  "/under_another_vessel/thick_voxels": [
+   20611.0,
+   15112.0,
+   15645.0,
+   15644.0,
+   29260.0,
+   19498.0,
+   23305.0,
+   21784.0
+  ],
+  "/under_another_vessel/thick_voxels_held_by_capillaries": [
+   195.0,
+   87.0,
+   78.0,
+   142.0,
+   1283.0,
+   282.0,
+   712.0,
+   275.0
+  ],
+  "/under_another_vessel/voxels_in_mask": [
+   155584.0,
+   120469.0,
+   126692.0,
+   126912.0,
+   189348.0,
+   150456.0,
+   157639.0,
+   161328.0
+  ],
+  "/under_another_vessel/share_of_the_volume": [
+   0.1052,
+   0.0815,
+   0.0857,
+   0.0858,
+   0.1281,
+   0.1018,
+   0.1066,
+   0.1091
+  ],
+  "/under_another_vessel/class_voxels_in_mask": [
+   13620.0,
+   9707.0,
+   10267.0,
+   9345.0,
+   14514.0,
+   11525.0,
+   12459.0,
+   12867.0
+  ],
+  "/under_another_vessel/of_them_shown": [
+   12535.0,
+   9176.0,
+   9792.0,
+   8909.0,
+   12824.0,
+   10900.0,
+   11132.0,
+   11599.0
+  ],
+  "/under_another_vessel/shown_wide": [
+   2199.0,
+   1284.0,
+   1672.0,
+   1307.0,
+   2759.0,
+   2254.0,
+   1998.0,
+   2292.0
+  ],
+  "/under_another_vessel/shown_capillary": [
+   10336.0,
+   7892.0,
+   8120.0,
+   7602.0,
+   10065.0,
+   8646.0,
+   9134.0,
+   9307.0
+  ],
+  "/k/artery_before_shown/voxels": [
+   4991.0,
+   4888.0,
+   4400.0,
+   4257.0,
+   7437.0,
+   6132.0,
+   6072.0,
+   5756.0
+  ],
+  "/k/artery_before_shown/runs": [
+   19.0,
+   19.0,
+   17.0,
+   19.0,
+   117.0,
+   108.0,
+   108.0,
+   21.0
+  ],
+  "/k/artery_before_shown/runs_of_200_voxels_or_more": [
+   7.0,
+   3.0,
+   7.0,
+   10.0,
+   8.0,
+   8.0,
+   8.0,
+   10.0
+  ],
+  "/k/artery_before_shown/share_of_the_largest_three[0]": [
+   0.2218,
+   0.4075,
+   0.2152,
+   0.1609,
+   0.1725,
+   0.1368,
+   0.1863,
+   0.2243
+  ],
+  "/k/artery_before_shown/share_of_the_largest_three[1]": [
+   0.2078,
+   0.1753,
+   0.1973,
+   0.1358,
+   0.1331,
+   0.1262,
+   0.1179,
+   0.1333
+  ],
+  "/k/artery_before_shown/share_of_the_largest_three[2]": [
+   0.1731,
+   0.1487,
+   0.13,
+   0.0872,
+   0.1303,
+   0.1047,
+   0.0949,
+   0.1138
+  ],
+  "/k/artery_before_shown/voxels_in_runs_below_200": [
+   803.0,
+   1312.0,
+   606.0,
+   534.0,
+   2050.0,
+   1757.0,
+   2148.0,
+   772.0
+  ],
+  "/k/vein_before_shown/voxels": [
+   7771.0,
+   4624.0,
+   5280.0,
+   5837.0,
+   10778.0,
+   6755.0,
+   7643.0,
+   8730.0
+  ],
+  "/k/vein_before_shown/runs": [
+   54.0,
+   51.0,
+   58.0,
+   52.0,
+   66.0,
+   60.0,
+   54.0,
+   60.0
+  ],
+  "/k/vein_before_shown/runs_of_200_voxels_or_more": [
+   8.0,
+   5.0,
+   7.0,
+   8.0,
+   8.0,
+   9.0,
+   6.0,
+   8.0
+  ],
+  "/k/vein_before_shown/share_of_the_largest_three[0]": [
+   0.2297,
+   0.1594,
+   0.1881,
+   0.1439,
+   0.1799,
+   0.1313,
+   0.4553,
+   0.2549
+  ],
+  "/k/vein_before_shown/share_of_the_largest_three[1]": [
+   0.1455,
+   0.1399,
+   0.1278,
+   0.1348,
+   0.1249,
+   0.0983,
+   0.0802,
+   0.1471
+  ],
+  "/k/vein_before_shown/share_of_the_largest_three[2]": [
+   0.1065,
+   0.1287,
+   0.0883,
+   0.1297,
+   0.1244,
+   0.0922,
+   0.0543,
+   0.0916
+  ],
+  "/k/vein_before_shown/voxels_in_runs_below_200": [
+   1616.0,
+   1610.0,
+   1679.0,
+   1622.0,
+   2523.0,
+   2388.0,
+   2167.0,
+   1844.0
+  ],
+  "/k/artery_shown/voxels": [
+   4985.0,
+   4888.0,
+   4400.0,
+   4257.0,
+   7228.0,
+   6001.0,
+   5875.0,
+   5738.0
+  ],
+  "/k/artery_shown/runs": [
+   19.0,
+   19.0,
+   17.0,
+   19.0,
+   134.0,
+   117.0,
+   125.0,
+   21.0
+  ],
+  "/k/artery_shown/runs_of_200_voxels_or_more": [
+   7.0,
+   3.0,
+   7.0,
+   10.0,
+   8.0,
+   8.0,
+   8.0,
+   10.0
+  ],
+  "/k/artery_shown/share_of_the_largest_three[0]": [
+   0.2219,
+   0.4075,
+   0.2152,
+   0.1609,
+   0.177,
+   0.1398,
+   0.19,
+   0.2241
+  ],
+  "/k/artery_shown/share_of_the_largest_three[1]": [
+   0.2076,
+   0.1753,
+   0.1973,
+   0.1358,
+   0.137,
+   0.129,
+   0.1219,
+   0.1337
+  ],
+  "/k/artery_shown/share_of_the_largest_three[2]": [
+   0.1733,
+   0.1487,
+   0.13,
+   0.0872,
+   0.1341,
+   0.107,
+   0.098,
+   0.114
+  ],
+  "/k/artery_shown/voxels_in_runs_below_200": [
+   803.0,
+   1312.0,
+   606.0,
+   534.0,
+   1860.0,
+   1645.0,
+   1966.0,
+   769.0
+  ],
+  "/k/vein_shown/voxels": [
+   7611.0,
+   4487.0,
+   5160.0,
+   5728.0,
+   10426.0,
+   6605.0,
+   7228.0,
+   8511.0
+  ],
+  "/k/vein_shown/runs": [
+   63.0,
+   63.0,
+   70.0,
+   61.0,
+   79.0,
+   65.0,
+   67.0,
+   76.0
+  ],
+  "/k/vein_shown/runs_of_200_voxels_or_more": [
+   8.0,
+   5.0,
+   7.0,
+   8.0,
+   8.0,
+   9.0,
+   6.0,
+   8.0
+  ],
+  "/k/vein_shown/share_of_the_largest_three[0]": [
+   0.2309,
+   0.1558,
+   0.1911,
+   0.1466,
+   0.185,
+   0.1343,
+   0.4578,
+   0.261
+  ],
+  "/k/vein_shown/share_of_the_largest_three[1]": [
+   0.1477,
+   0.1442,
+   0.1308,
+   0.1374,
+   0.1286,
+   0.1005,
+   0.0848,
+   0.1503
+  ],
+  "/k/vein_shown/share_of_the_largest_three[2]": [
+   0.1088,
+   0.1326,
+   0.0903,
+   0.1322,
+   0.1284,
+   0.0943,
+   0.0574,
+   0.094
+  ],
+  "/k/vein_shown/voxels_in_runs_below_200": [
+   1492.0,
+   1513.0,
+   1572.0,
+   1514.0,
+   2256.0,
+   2240.0,
+   1926.0,
+   1656.0
+  ],
+  "/k/voxels_of_both_kinds_left_out": [
+   27.0,
+   41.0,
+   42.0,
+   22.0,
+   68.0,
+   61.0,
+   50.0,
+   53.0
+  ],
+  "/k/pixels_artery_only": [
+   3092.0,
+   3234.0,
+   2942.0,
+   3146.0,
+   4164.0,
+   3593.0,
+   3591.0,
+   3691.0
+  ],
+  "/k/pixels_vein_only": [
+   4548.0,
+   3051.0,
+   3513.0,
+   3709.0,
+   5927.0,
+   4239.0,
+   4219.0,
+   4826.0
+  ],
+  "/k/pixels_with_both": [
+   84.0,
+   82.0,
+   92.0,
+   74.0,
+   216.0,
+   122.0,
+   102.0,
+   140.0
+  ],
+  "/k/groups_of_pixels_with_both": [
+   27.0,
+   27.0,
+   22.0,
+   24.0,
+   62.0,
+   37.0,
+   38.0,
+   30.0
+  ],
+  "/k/pixels_of_the_label_large": [
+   7736.0,
+   6373.0,
+   6561.0,
+   6940.0,
+   10318.0,
+   7964.0,
+   7918.0,
+   8671.0
+  ],
+  "/labels_2d/lumen": [
+   67893.0,
+   64041.0,
+   62561.0,
+   62467.0,
+   63672.0,
+   62163.0,
+   62948.0,
+   62947.0
+  ],
+  "/labels_2d/large": [
+   7736.0,
+   6373.0,
+   6561.0,
+   6940.0,
+   10318.0,
+   7964.0,
+   7918.0,
+   8671.0
+  ],
+  "/labels_2d/capillary": [
+   56178.0,
+   53851.0,
+   51573.0,
+   51052.0,
+   48780.0,
+   49683.0,
+   50807.0,
+   50058.0
+  ],
+  "/labels_2d/pixels": [
+   92416.0,
+   92416.0,
+   92416.0,
+   92416.0,
+   92416.0,
+   92416.0,
+   92416.0,
+   92416.0
+  ],
+  "/gates_on_the_truth/i_share_of_shown_class_voxels_under_the_label_large_below_IPL_INL": [
+   0.2022,
+   0.2323,
+   0.2431,
+   0.2245,
+   0.2039,
+   0.215,
+   0.189,
+   0.2003
+  ],
+  "/gates_on_the_truth/i_shown_class_voxels_under_the_label_large": [
+   20576.0,
+   15810.0,
+   16336.0,
+   16698.0,
+   26769.0,
+   20097.0,
+   20122.0,
+   21749.0
+  ],
+  "/gates_on_the_truth/i_share_of_wide_class_voxels_below_IPL_INL": [
+   0.279,
+   0.2882,
+   0.2915,
+   0.2859,
+   0.2861,
+   0.308,
+   0.2744,
+   0.2721
+  ],
+  "/gates_on_the_truth/i_share_of_wide_class_voxels_of_15um_or_more_below_IPL_INL": [
+   0.0682,
+   0.0768,
+   0.0931,
+   0.0941,
+   0.1025,
+   0.0929,
+   0.079,
+   0.0616
+  ],
+  "/gates_on_the_truth/share_of_the_volume_below_IPL_INL": [
+   0.4764,
+   0.4833,
+   0.4939,
+   0.4757,
+   0.4544,
+   0.4579,
+   0.4046,
+   0.4596
+  ],
+  "/gates_on_the_truth/ii_share_of_shown_class_voxels_below_OPL_ONL": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "/gates_on_the_truth/share_of_the_volume_below_OPL_ONL": [
+   0.1701,
+   0.1617,
+   0.1831,
+   0.1492,
+   0.122,
+   0.1281,
+   0.0648,
+   0.1115
+  ],
+  "/gates_on_the_truth/iii_truth_the_scan_could_show/places": [
+   426.0,
+   239.0,
+   189.0,
+   275.0,
+   681.0,
+   361.0,
+   438.0,
+   601.0
+  ],
+  "/gates_on_the_truth/iii_truth_the_scan_could_show/depth_over_width": [
+   1.1088,
+   1.1056,
+   0.9694,
+   0.96,
+   1.1075,
+   1.0474,
+   0.9682,
+   1.0669
+  ],
+  "/gates_on_the_truth/iii_truth_the_scan_could_show/median": [
+   1.0944,
+   1.2667,
+   0.8444,
+   0.8444,
+   1.2667,
+   0.8444,
+   0.8444,
+   1.0944
+  ],
+  "/gates_on_the_truth/iii_truth_whole/places": [
+   426.0,
+   239.0,
+   189.0,
+   275.0,
+   681.0,
+   361.0,
+   438.0,
+   601.0
+  ],
+  "/gates_on_the_truth/iii_truth_whole/depth_over_width": [
+   1.1629,
+   1.1261,
+   1.0017,
+   0.9752,
+   1.1524,
+   1.0765,
+   1.036,
+   1.0941
+  ],
+  "/gates_on_the_truth/iii_truth_whole/median": [
+   1.0944,
+   1.2667,
+   0.8444,
+   0.8444,
+   1.2667,
+   0.8444,
+   0.8444,
+   1.0944
+  ],
+  "/surfaces_um_least_median_greatest/ILM[0]": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "/surfaces_um_least_median_greatest/ILM[1]": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "/surfaces_um_least_median_greatest/ILM[2]": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "/surfaces_um_least_median_greatest/NFL_GCL[0]": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "/surfaces_um_least_median_greatest/NFL_GCL[1]": [
+   25.5,
+   23.9,
+   22.1,
+   18.9,
+   24.4,
+   24.5,
+   23.8,
+   19.6
+  ],
+  "/surfaces_um_least_median_greatest/NFL_GCL[2]": [
+   52.4,
+   44.8,
+   40.2,
+   45.9,
+   54.5,
+   57.6,
+   50.9,
+   40.2
+  ],
+  "/surfaces_um_least_median_greatest/GCL_IPL[0]": [
+   3.1,
+   0.5,
+   2.7,
+   5.3,
+   5.2,
+   2.0,
+   4.3,
+   1.1
+  ],
+  "/surfaces_um_least_median_greatest/GCL_IPL[1]": [
+   72.0,
+   73.3,
+   69.0,
+   68.5,
+   74.0,
+   73.7,
+   79.0,
+   72.8
+  ],
+  "/surfaces_um_least_median_greatest/GCL_IPL[2]": [
+   89.2,
+   88.8,
+   80.8,
+   85.0,
+   93.8,
+   96.8,
+   95.7,
+   85.7
+  ],
+  "/surfaces_um_least_median_greatest/IPL_INL[0]": [
+   5.7,
+   0.9,
+   5.0,
+   9.7,
+   9.5,
+   3.8,
+   7.9,
+   2.0
+  ],
+  "/surfaces_um_least_median_greatest/IPL_INL[1]": [
+   111.7,
+   115.2,
+   109.6,
+   111.3,
+   116.5,
+   116.1,
+   126.4,
+   118.2
+  ],
+  "/surfaces_um_least_median_greatest/IPL_INL[2]": [
+   125.9,
+   131.9,
+   122.1,
+   125.9,
+   131.8,
+   133.8,
+   141.4,
+   131.5
+  ],
+  "/surfaces_um_least_median_greatest/INL_OPL[0]": [
+   8.3,
+   1.3,
+   7.2,
+   14.1,
+   13.8,
+   5.5,
+   11.6,
+   2.9
+  ],
+  "/surfaces_um_least_median_greatest/INL_OPL[1]": [
+   147.4,
+   152.1,
+   145.2,
+   149.5,
+   154.6,
+   154.3,
+   168.8,
+   158.4
+  ],
+  "/surfaces_um_least_median_greatest/INL_OPL[2]": [
+   162.3,
+   170.6,
+   159.4,
+   165.3,
+   169.8,
+   171.7,
+   184.8,
+   174.4
+  ],
+  "/surfaces_um_least_median_greatest/OPL_ONL[0]": [
+   10.4,
+   1.6,
+   9.1,
+   17.6,
+   17.3,
+   6.9,
+   14.5,
+   3.7
+  ],
+  "/surfaces_um_least_median_greatest/OPL_ONL[1]": [
+   176.4,
+   182.3,
+   174.0,
+   179.9,
+   185.6,
+   185.6,
+   202.9,
+   191.1
+  ],
+  "/surfaces_um_least_median_greatest/OPL_ONL[2]": [
+   190.4,
+   200.5,
+   188.1,
+   196.0,
+   200.7,
+   202.4,
+   219.2,
+   207.4
+  ],
+  "/surfaces_um_least_median_greatest/RPE[0]": [
+   220.2,
+   191.7,
+   212.1,
+   219.1,
+   224.6,
+   211.6,
+   212.1,
+   192.1
+  ],
+  "/surfaces_um_least_median_greatest/RPE[1]": [
+   308.8,
+   313.2,
+   306.0,
+   311.4,
+   317.6,
+   317.8,
+   333.8,
+   321.9
+  ],
+  "/surfaces_um_least_median_greatest/RPE[2]": [
+   325.3,
+   332.5,
+   322.8,
+   330.9,
+   335.3,
+   336.2,
+   353.6,
+   340.8
+  ],
+  "/surfaces_um_least_median_greatest/BM[0]": [
+   242.5,
+   213.9,
+   234.4,
+   241.4,
+   246.9,
+   233.9,
+   234.3,
+   214.3
+  ],
+  "/surfaces_um_least_median_greatest/BM[1]": [
+   328.9,
+   333.3,
+   326.1,
+   331.5,
+   337.7,
+   337.9,
+   353.8,
+   341.9
+  ],
+  "/surfaces_um_least_median_greatest/BM[2]": [
+   345.3,
+   352.5,
+   342.9,
+   351.0,
+   355.3,
+   356.2,
+   373.6,
+   360.8
+  ],
+  "/length_in_field_mm_by_slope/capillaries/mm": [
+   846.25,
+   769.35,
+   718.18,
+   702.32,
+   705.2,
+   697.92,
+   722.31,
+   706.6
+  ],
+  "/length_in_field_mm_by_slope/capillaries/0 to 10 degrees": [
+   0.6133,
+   0.6177,
+   0.6303,
+   0.6297,
+   0.6188,
+   0.6286,
+   0.5871,
+   0.5919
+  ],
+  "/length_in_field_mm_by_slope/capillaries/10 to 30 degrees": [
+   0.2018,
+   0.1982,
+   0.1948,
+   0.1921,
+   0.1811,
+   0.1906,
+   0.1874,
+   0.2014
+  ],
+  "/length_in_field_mm_by_slope/capillaries/30 to 60 degrees": [
+   0.1333,
+   0.1316,
+   0.1182,
+   0.1181,
+   0.137,
+   0.1188,
+   0.1499,
+   0.1471
+  ],
+  "/length_in_field_mm_by_slope/capillaries/60 to 90 degrees": [
+   0.0516,
+   0.0525,
+   0.0567,
+   0.06,
+   0.063,
+   0.062,
+   0.0755,
+   0.0597
+  ],
+  "/length_in_field_mm_by_slope/arteries and veins/mm": [
+   152.54,
+   137.66,
+   144.46,
+   141.3,
+   168.25,
+   152.12,
+   147.2,
+   150.52
+  ],
+  "/length_in_field_mm_by_slope/arteries and veins/0 to 10 degrees": [
+   0.7128,
+   0.7189,
+   0.7337,
+   0.7227,
+   0.7053,
+   0.7206,
+   0.6945,
+   0.6783
+  ],
+  "/length_in_field_mm_by_slope/arteries and veins/10 to 30 degrees": [
+   0.124,
+   0.1171,
+   0.1131,
+   0.11,
+   0.1158,
+   0.1206,
+   0.117,
+   0.1382
+  ],
+  "/length_in_field_mm_by_slope/arteries and veins/30 to 60 degrees": [
+   0.0812,
+   0.0834,
+   0.0743,
+   0.0807,
+   0.0903,
+   0.0807,
+   0.087,
+   0.0874
+  ],
+  "/length_in_field_mm_by_slope/arteries and veins/60 to 90 degrees": [
+   0.082,
+   0.0806,
+   0.0788,
+   0.0866,
+   0.0887,
+   0.0781,
+   0.1014,
+   0.0961
+  ]
+ },
+ "mean_of_training_eyes": {
+  "/by_share/any lumen": 224194.6,
+  "/surfaces_um_least_median_greatest/ILM[0]": 0.0,
+  "/surfaces_um_least_median_greatest/ILM[1]": 0.0,
+  "/surfaces_um_least_median_greatest/ILM[2]": 0.0,
+  "/surfaces_um_least_median_greatest/NFL_GCL[0]": 0.0,
+  "/surfaces_um_least_median_greatest/NFL_GCL[1]": 22.96,
+  "/surfaces_um_least_median_greatest/NFL_GCL[2]": 47.56,
+  "/surfaces_um_least_median_greatest/GCL_IPL[0]": 3.36,
+  "/surfaces_um_least_median_greatest/GCL_IPL[1]": 71.36,
+  "/surfaces_um_least_median_greatest/GCL_IPL[2]": 87.52,
+  "/surfaces_um_least_median_greatest/IPL_INL[0]": 6.16,
+  "/surfaces_um_least_median_greatest/IPL_INL[1]": 112.86,
+  "/surfaces_um_least_median_greatest/IPL_INL[2]": 127.52,
+  "/surfaces_um_least_median_greatest/INL_OPL[0]": 8.94,
+  "/surfaces_um_least_median_greatest/INL_OPL[1]": 149.76,
+  "/surfaces_um_least_median_greatest/INL_OPL[2]": 165.48,
+  "/surfaces_um_least_median_greatest/OPL_ONL[0]": 11.2,
+  "/surfaces_um_least_median_greatest/OPL_ONL[1]": 179.64,
+  "/surfaces_um_least_median_greatest/OPL_ONL[2]": 195.14,
+  "/surfaces_um_least_median_greatest/RPE[0]": 213.54,
+  "/surfaces_um_least_median_greatest/RPE[1]": 311.4,
+  "/surfaces_um_least_median_greatest/RPE[2]": 329.36,
+  "/surfaces_um_least_median_greatest/BM[0]": 235.82,
+  "/surfaces_um_least_median_greatest/BM[1]": 331.5,
+  "/surfaces_um_least_median_greatest/BM[2]": 349.4,
+  "/length_in_field_mm_by_slope/capillaries/mm": 748.26,
+  "/length_in_field_mm_by_slope/capillaries/0 to 10 degrees": 0.622,
+  "/length_in_field_mm_by_slope/capillaries/10 to 30 degrees": 0.1936,
+  "/length_in_field_mm_by_slope/capillaries/30 to 60 degrees": 0.1276,
+  "/length_in_field_mm_by_slope/capillaries/60 to 90 degrees": 0.0568,
+  "/length_in_field_mm_by_slope/arteries and veins/mm": 148.842,
+  "/length_in_field_mm_by_slope/arteries and veins/0 to 10 degrees": 0.7187,
+  "/length_in_field_mm_by_slope/arteries and veins/10 to 30 degrees": 0.116,
+  "/length_in_field_mm_by_slope/arteries and veins/30 to 60 degrees": 0.082,
+  "/length_in_field_mm_by_slope/arteries and veins/60 to 90 degrees": 0.0833
+ },
+ "class_voxels_raster_over_probe": {
+  "6001": [
+   130672,
+   127401,
+   1.0257
+  ],
+  "6002": [
+   117440,
+   114403,
+   1.0265
+  ],
+  "6003": [
+   112210,
+   109235,
+   1.0272
+  ],
+  "6004": [
+   109887,
+   107097,
+   1.0261
+  ],
+  "6005": [
+   118660,
+   115758,
+   1.0251
+  ],
+  "6006": [
+   111901,
+   108998,
+   1.0266
+  ],
+  "6007": [
+   115854,
+   112792,
+   1.0271
+  ],
+  "6008": [
+   115168,
+   112291,
+   1.0256
+  ]
+ }
+}

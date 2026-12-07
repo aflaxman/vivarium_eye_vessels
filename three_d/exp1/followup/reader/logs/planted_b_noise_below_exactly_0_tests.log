@@ -1,0 +1,28 @@
+Sat Dec  5 07:16:15 UTC 2026
+................................F....................................... [ 82%]
+F......F.......                                                          [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert {'C1': True, ...e, 'C4': True} == {'C1': True, ...e, 'C4': True}
+      
+      Omitting 3 identical items, use -vv to show
+      Differing items:
+      {'C3': False} != {'C3': True}
+      Use -v to get more diff
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/b_noise_below_exactly_0/three_d/exp1/volumes/test_joined.py:130: AssertionError: assert {'C1': True, ...e, 'C4': True} == {'C1': True, ...e, 'C4': True}
+E   assert (False)
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/b_noise_below_exactly_0/three_d/exp1/volumes/test_volumes.py:880: assert (False)
+E   AssertionError: ('fixed', 0)
+    assert {'volume': '6...ebd03d22d825'} == {'volume': '4...ebd03d22d825'}
+      
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'volume': '69e211c3920143673eefd9bc96e43446f2d561590fb285903622060da4c08be2'} != {'volume': '4d694cab5d744395aacfcb8ffdfa4c406411f42ea3591dc0a1f3ab9ad2c9e37d'}
+      Use -v to get more diff
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/reader/planted/b_noise_below_exactly_0/three_d/exp1/volumes/test_volumes.py:1079: AssertionError: ('fixed', 0)
+=========================== short test summary info ============================
+FAILED test_joined.py::test_c4_fails_as_built_and_passes_a_formed_family - As...
+FAILED test_volumes.py::test_the_fixed_family_passes_the_checks_as_the_addendum_restates_them
+FAILED test_volumes.py::test_a_scan_with_r_0_and_version_2s_numbers_has_the_bytes_of_the_old_maker
+3 failed, 84 passed in 134.52s (0:02:14)
+exit 1
+Sat Dec  5 07:18:30 UTC 2026

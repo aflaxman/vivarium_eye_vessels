@@ -1,0 +1,44 @@
+Sat Dec  5 18:02:17 UTC 2026
+3668c09fdf0a789ce4fd438d0db2f8f5bd20977a2bab8c236cc19dece2b1a6da  read.py
+5b1994ffb84b97722d503c7e09bdb73372661ba465e840f2a55561274ce31111  test_read.py
+>           assert found["S1"] == NOT_READ_AT_ALL and found["S2"] == NOT_READ_AT_ALL
+word = 'rule7 '
+>           assert found["S1"] == NOT_READ_AT_ALL and found["S2"] == NOT_READ_AT_ALL
+word = ' rule7'
+>           assert found["S1"] == NOT_READ_AT_ALL and found["S2"] == NOT_READ_AT_ALL
+word = 'rule7\n'
+>           assert found["S1"] == NOT_READ_AT_ALL and found["S2"] == NOT_READ_AT_ALL
+word = 'Rule7'
+>           assert found["S1"] == NOT_READ_AT_ALL and found["S2"] == NOT_READ_AT_ALL
+word = 'RULE7'
+>           assert found["S1"] == NOT_READ_AT_ALL and found["S2"] == NOT_READ_AT_ALL
+word = 'rule٧'
+>           assert found["S1"] == NOT_READ_AT_ALL and found["S2"] == NOT_READ_AT_ALL
+word = 'rule７'
+>           assert found["S1"] == NOT_READ_AT_ALL and found["S2"] == NOT_READ_AT_ALL
+word = 'rule7_L.all'
+>           assert found["S1"] == NOT_READ_AT_ALL and found["S2"] == NOT_READ_AT_ALL
+word = '7'
+>           assert found["S1"] == NOT_READ_AT_ALL and found["S2"] == NOT_READ_AT_ALL
+=========================== short test summary info ============================
+FAILED test_read.py::test_the_prior_by_sample_is_the_best_rule_of_no_number
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[floor]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[prior_L.all]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule] - ...
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule07]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule00]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule7.0]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule-7]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule+7]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule 7]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule7 ]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[ rule7]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule7\n]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[Rule7]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[RULE7]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule\u0667]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule\uff17]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[rule7_L.all]
+FAILED test_read.py::test_a_word_that_is_no_rules_names_no_best_rule[7] - Ass...
+19 failed, 18 passed, 139 deselected in 2.91s
+Sat Dec  5 18:02:20 UTC 2026

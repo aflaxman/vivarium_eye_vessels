@@ -1,0 +1,180 @@
+{
+ "what": "hours and megabytes of the design that the judge would run; planning numbers from the seconds of 3D-1's queue, where trainings ran at nice 5 with two threads, one at a time",
+ "queue_log": {
+  "first_line": "2026-12-05T13:05:20Z",
+  "last_line": "2026-12-06T02:41:15Z",
+  "jobs_ended": 143
+ },
+ "seconds_from_the_log": {
+  "training_3D_4000_least_median_most": [
+   1113.0,
+   1196.5,
+   1369.0
+  ],
+  "training_3D_8000_least_median_most": [
+   2161.0,
+   2353.0,
+   2482.0
+  ],
+  "training_3D_16000_worked_out_as_twice_8000": [
+   4322.0,
+   4706.0,
+   4964.0
+  ],
+  "thresholds_3D_six_scans_least_median_most": [
+   25.0,
+   27.0,
+   30.0
+  ],
+  "test_3D_twelve_volumes_least_median_most": [
+   30.0,
+   40.0,
+   47.0
+  ],
+  "a_volume_scored_least_most": [
+   2.5,
+   3.92
+  ],
+  "rules_a_test_volume": 22.0
+ },
+ "the_first_step": {
+  "eyes": {
+   "train": 16,
+   "threshold": 2,
+   "development": 4
+  },
+  "volumes": 136,
+  "hours_making": [
+   0.29,
+   0.5
+  ],
+  "hours_one_run_of_16000_steps": [
+   1.2,
+   1.38
+  ],
+  "hours_scoring_it_16_times_on_16_volumes": [
+   0.18,
+   0.28
+  ],
+  "hours": [
+   1.67,
+   2.15
+  ]
+ },
+ "the_queue": {
+  "trainings": {
+   "of_4000_steps": 16,
+   "of_8000_steps": 16
+  },
+  "steps": 192000,
+  "hours_trainings_least_median_most": [
+   14.55,
+   15.78,
+   17.12
+  ],
+  "fields": 46,
+  "volumes": 304,
+  "hours_making": [
+   0.63,
+   1.09
+  ],
+  "hours_gate": [
+   0.32,
+   0.44
+  ],
+  "hours_check_before_the_start": 0.27,
+  "hours_thresholds": [
+   0.44,
+   0.53
+  ],
+  "hours_development_eyes": [
+   0.36,
+   0.56
+  ],
+  "hours_test_eyes": [
+   0.8,
+   1.25
+  ],
+  "hours_rules": 0.65,
+  "hours_second_scorer": [
+   0.11,
+   0.22
+  ],
+  "hours_everything_but_trainings": [
+   3.63,
+   5.06
+  ],
+  "hours": [
+   18.18,
+   22.18
+  ],
+  "longest_job_minutes": 41.4
+ },
+ "the_longer_form_8000_and_16000_steps": {
+  "hours_trainings_least_median_most": [
+   28.81,
+   31.37,
+   33.09
+  ],
+  "hours": [
+   32.44,
+   38.15
+  ],
+  "longest_job_minutes": 82.7
+ },
+ "with_six_seeds": {
+  "hours_trainings_least_median_most": [
+   10.91,
+   11.83,
+   12.84
+  ],
+  "hours": [
+   13.82,
+   16.88
+  ]
+ },
+ "megabytes_kept": {
+  "volumes": [
+   334,
+   426
+  ],
+  "truth_of_the_fields": [
+   60,
+   69
+  ],
+  "answers_on_the_threshold_eyes": [
+   65,
+   138
+  ],
+  "answers_on_the_test_eyes": [
+   196,
+   415
+  ],
+  "answers_of_the_rules_on_the_test_volumes": [
+   144,
+   144
+  ],
+  "weights_and_records": [
+   14,
+   14
+  ],
+  "protocol_gate_reading_as_in_3D_1": [
+   100,
+   140
+  ]
+ },
+ "megabytes_kept_sum": [
+  914,
+  1346
+ ],
+ "if_trainings_lose_their_priority": {
+  "seconds_a_step_measured_at_nice_15_under_load": [
+   1.67,
+   1.94
+  ],
+  "hours_of_the_trainings": [
+   89,
+   103
+  ]
+ }
+}

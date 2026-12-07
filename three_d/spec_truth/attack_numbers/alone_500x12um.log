@@ -1,0 +1,58 @@
+{
+ "tubes": "tubes_eye6001_field.npz",
+ "pieces": 380232,
+ "a_scans": 500,
+ "pitch_um": 12.0,
+ "lines_to_an_a_scan_side": 8,
+ "groups": {
+  "kind1": {
+   "pieces": 32372,
+   "units": 1444061120,
+   "seconds": 5.9
+  },
+  "kind2": {
+   "pieces": 24980,
+   "units": 1576938956,
+   "seconds": 5.6
+  },
+  "kind3": {
+   "pieces": 322880,
+   "units": 3074039950,
+   "seconds": 19.2
+  },
+  "bed0": {
+   "pieces": 32880,
+   "units": 382215452,
+   "seconds": 1.6
+  },
+  "bed1": {
+   "pieces": 145220,
+   "units": 3333074276,
+   "seconds": 15.5
+  },
+  "bed2": {
+   "pieces": 102396,
+   "units": 978679384,
+   "seconds": 4.9
+  },
+  "bed3": {
+   "pieces": 85088,
+   "units": 958715476,
+   "seconds": 4.6
+  },
+  "bed4": {
+   "pieces": 14648,
+   "units": 455889242,
+   "seconds": 1.5
+  },
+  "arteries_and_veins": {
+   "pieces": 57352,
+   "units": 3015059642,
+   "seconds": 11.3
+  }
+ },
+ "seconds_nine_draws": 70.0,
+ "peak_mb_of_the_process": 694.1,
+ "script": "attack_numbers/probe_more.py alone",
+ "made_utc": "2026-12-05 11:17:09"
+}

@@ -1,0 +1,56 @@
+HELD AGAINST THE FIXED TEXTS OF 3D-1
+  G of eye 6006, random: [15.7, 7.7, 31.0, 6.2, 12.7, 5.2]  addendum 1, B.6: [15.7, 7.7, 31.0, 6.2, 12.7, 5.2]  same: True
+  G of eye 6006, held: [22.1, 7.2, 11.8, 14.1, 7.3, 16.8]  addendum 1, B.6: [22.1, 7.2, 11.8, 14.1, 7.3, 16.8]  same: True
+  r of those twelve scans: 0.25 to 0.82  (addendum 2, 8.4: 0.25 to 0.82)
+  first scan with r = 0 among 6001 to 6005: {'random': (6002, 1), 'held': (6001, 1)}  (8.4: random 6002 q1, held 6001 q1)
+  eye 6005 q4 random: G 35.7, D 16.2  (6.1: 35.7 and 16.2)
+  tube field 7001 q1 random: r 0.877, p 1.325  (8.2: 0.877, 1.325)
+  tube field 7006 q2 random: r 0.882, p 1.497  (8.2: 0.882, 1.497)
+  ALL OF THESE AGREE: True
+
+THE 24 SCANS OF WHICH THE DRAFT ASKS C1 TO C4 (4.3): eyes 385001, 385002
+  random field 385001 q0: W  35.4  G  13.9  m 1.69  D    none  f 0.79  r 0.549  p 1.29
+  random field 385001 q1: W  23.4  G  32.8  m 1.11  D  1549.8  f 0.67  r 0.000  p 1.21
+  random field 385001 q2: W  29.5  G  14.7  m 1.77  D   912.4  f 1.39  r 0.000  p 1.72
+  random field 385001 q3: W  28.6  G   5.1  m 1.68  D    none  f 0.70  r 0.439  p 1.48
+  random field 385001 q4: W  34.6  G   6.4  m 0.79  D   451.5  f 1.06  r 0.836  p 1.20
+  random field 385001 q5: W  35.8  G  39.4  m 1.80  D  1463.4  f 1.21  r 0.519  p 1.72
+  random field 385002 q0: W  21.6  G  22.5  m 0.41  D   202.5  f 1.98  r 0.514  p 1.47
+  random field 385002 q1: W  27.3  G   9.4  m 1.33  D  2224.7  f 0.57  r 0.793  p 1.04
+  random field 385002 q2: W  10.5  G  15.1  m 0.72  D  1585.4  f 1.58  r 0.807  p 1.65
+  random field 385002 q3: W  39.8  G   9.2  m 1.70  D   122.0  f 1.10  r 0.129  p 1.43
+  random field 385002 q4: W  15.3  G   5.6  m 0.67  D    98.7  f 0.61  r 0.841  p 1.34
+  random field 385002 q5: W  22.4  G  14.5  m 1.66  D   245.3  f 1.10  r 0.730  p 1.67
+  held   field 385001 q0: W  17.7  G   6.5  m 0.69  D    none  f 1.55  r 0.042  p 1.29
+  held   field 385001 q1: W  14.5  G  20.9  m 0.77  D    none  f 1.03  r 0.308  p 1.50
+  held   field 385001 q2: W  19.9  G   6.0  m 0.87  D    none  f 0.62  r 0.506  p 1.20
+  held   field 385001 q3: W  15.6  G  24.8  m 1.25  D    none  f 0.71  r 0.102  p 1.46
+  held   field 385001 q4: W  24.5  G   8.1  m 0.71  D    none  f 0.61  r 0.812  p 1.00
+  held   field 385001 q5: W  16.5  G   7.5  m 1.28  D    none  f 1.30  r 0.487  p 1.05
+  held   field 385002 q0: W  17.9  G  26.6  m 0.66  D    none  f 1.77  r 0.860  p 1.46
+  held   field 385002 q1: W  14.7  G   6.3  m 1.34  D    none  f 0.53  r 0.574  p 1.22
+  held   field 385002 q2: W  24.3  G  19.9  m 1.39  D    none  f 0.68  r 0.534  p 1.13
+  held   field 385002 q3: W  16.9  G   5.4  m 0.83  D    none  f 0.89  r 0.000  p 1.46
+  held   field 385002 q4: W  24.9  G  15.3  m 1.03  D    none  f 0.64  r 0.190  p 1.44
+  held   field 385002 q5: W  16.0  G   9.3  m 1.36  D    none  f 1.30  r 0.424  p 1.40
+  random: G 5.1 to 39.4 um; above 37 um: 1; above 30 um: 2; r = 0 in 2 scans; largest r 0.841; r above 0.85: 0
+  held: G 5.4 to 26.6 um; above 37 um: 0; above 30 um: 0; r = 0 in 1 scans; largest r 0.860; r above 0.85: 1
+
+THE SCANS THAT 4.3 WOULD ADD IF A FAMILY HAD NO ASKED SCAN WITH r = 0
+  first with r = 0: random field 558003 q1: W  24.8  G  15.0  m 0.59  D    none  f 1.02  r 0.000  p 1.39
+  first with r = 0: held   field 385003 q3: W  25.7  G  13.7  m 1.10  D    none  f 1.89  r 0.000  p 1.59
+
+PRINTED AND NOT ASKED (4.3): the long end of G and the top of r among them
+  random, 96 scans: G above 37 um in 4, largest G 39.8; r above 0.85 in 5, largest r 0.898; r = 0 in 19
+    random field 558001 q5: W  25.5  G   7.5  m 0.48  D    none  f 1.24  r 0.898  p 1.74
+    random field 558004 q2: W  23.7  G  17.6  m 0.83  D   127.2  f 1.32  r 0.869  p 1.29
+    random field 558008 q0: W  25.1  G  20.3  m 1.14  D    none  f 1.55  r 0.855  p 1.50
+    random field 558009 q0: W  32.7  G  39.8  m 1.71  D    32.2  f 1.18  r 0.111  p 1.55
+    random field 558011 q5: W  28.6  G  16.4  m 0.64  D   413.1  f 1.71  r 0.862  p 1.48
+    random field 558012 q4: W  28.2  G  38.8  m 1.72  D   786.4  f 1.64  r 0.000  p 1.59
+    random field 558013 q5: W  28.7  G  39.0  m 1.68  D    25.6  f 0.65  r 0.000  p 1.64
+    random field 558014 q5: W  12.6  G  39.3  m 1.38  D    90.6  f 1.45  r 0.000  p 1.52
+    random field 558015 q3: W  28.4  G  21.5  m 0.32  D    67.7  f 0.60  r 0.853  p 1.52
+  held, 16 scans: G above 37 um in 0, largest G 33.3; r above 0.85 in 2, largest r 0.882; r = 0 in 2
+    held   field 385004 q0: W  14.7  G  29.1  m 1.28  D    none  f 0.52  r 0.882  p 1.02
+    held   field 385004 q3: W  17.6  G  30.4  m 0.80  D    none  f 0.89  r 0.874  p 1.33

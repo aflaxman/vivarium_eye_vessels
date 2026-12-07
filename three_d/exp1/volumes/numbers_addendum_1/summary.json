@@ -1,0 +1,2060 @@
+{
+ "script": "volumes/write_numbers_addendum_1.py",
+ "sets": {
+  "checks_eyes_6001_6003_6005_q0_q1.json": {
+   "what": "eyes 6001, 6003 and 6005, scans 0 and 1 (instrument seeds 100 e + q)",
+   "by_family": {
+    "as_built": {
+     "scans": 6,
+     "scans_that_pass": {
+      "C1": 0,
+      "C2": 0,
+      "C3": 0,
+      "C4": 0
+     },
+     "scans_that_pass_a_part": {
+      "C2a": 0,
+      "C2b": 0,
+      "C2c": 0,
+      "C3i": 4,
+      "C3ii": 0
+     },
+     "ranges": {
+      "c1": [
+       0.9999222871653117,
+       1.0
+      ],
+      "c1_pairs": [
+       13,
+       13
+      ],
+      "c1_v2": [
+       0.9998600039695766,
+       1.0
+      ],
+      "c1_tail": [
+       0.9999646908621384,
+       1.0
+      ],
+      "c2a": [
+       1.0,
+       1.0
+      ],
+      "c2a_pairs": [
+       16,
+       17
+      ],
+      "c2b": [
+       1.0,
+       1.0
+      ],
+      "c2b_pairs": [
+       11,
+       12
+      ],
+      "c2a_by_centre": [
+       0.9989829327221884,
+       0.999246431826833
+      ],
+      "c2c_mean": [
+       0.3015,
+       0.3269
+      ],
+      "c2c_sd": [
+       0.772,
+       0.8141
+      ],
+      "c2c_asked": null,
+      "c3i": [
+       0.07918542243767313,
+       0.31901402354570635
+      ],
+      "c3i_asked": [
+       0.11261037049861496,
+       0.12080159279778394
+      ],
+      "c3ii": [
+       0.9502480788188071,
+       0.9548658679353377
+      ],
+      "c3_voxels_below": [
+       120441,
+       205953
+      ],
+      "c4_dice": [
+       0.8181366426932749,
+       0.8355360681764489
+      ],
+      "c4_lift": [
+       0.19865224903054257,
+       0.20955732245177922
+      ],
+      "tail_label": [
+       0.6562513525796398,
+       0.6702485229830333
+      ],
+      "byte_0": [
+       0.10739888114612188,
+       0.13266574510907203
+      ],
+      "no_piece": null
+     }
+    },
+    "fixed": {
+     "scans": 6,
+     "scans_that_pass": {
+      "C1": 6,
+      "C2": 6,
+      "C3": 6,
+      "C4": 6
+     },
+     "scans_that_pass_a_part": {
+      "C2a": 6,
+      "C2b": 6,
+      "C2c": 6,
+      "C3i": 6,
+      "C3ii": 6
+     },
+     "ranges": {
+      "c1": [
+       0.5262775898597108,
+       0.5612129026752425
+      ],
+      "c1_pairs": [
+       13,
+       13
+      ],
+      "c1_v2": [
+       0.5067697327244418,
+       0.5139914456755769
+      ],
+      "c1_tail": [
+       0.9557320893742668,
+       0.9640148044973111
+      ],
+      "c2a": [
+       0.4843241208323545,
+       0.49909592266845354
+      ],
+      "c2a_pairs": [
+       16,
+       17
+      ],
+      "c2b": [
+       -0.009803774829564372,
+       0.01745452786536998
+      ],
+      "c2b_pairs": [
+       11,
+       12
+      ],
+      "c2a_by_centre": [
+       0.47371257086194063,
+       0.48366963245132394
+      ],
+      "c2c_mean": [
+       0.9459,
+       1.03
+      ],
+      "c2c_sd": [
+       0.9937,
+       1.0341
+      ],
+      "c2c_asked": null,
+      "c3i": [
+       0.4768654778393352,
+       0.4953687673130194
+      ],
+      "c3i_asked": [
+       0.12952302631578946,
+       0.13590720221606647
+      ],
+      "c3ii": [
+       0.0,
+       0.0
+      ],
+      "c3_voxels_below": [
+       120441,
+       205953
+      ],
+      "c4_dice": [
+       0.14948619267309954,
+       0.15738288559230193
+      ],
+      "c4_lift": [
+       0.00041548133581698066,
+       0.002026461585050876
+      ],
+      "tail_label": [
+       0.5158684643351801,
+       0.5372378700657895
+      ],
+      "byte_0": [
+       0.04749921550380887,
+       0.0668627456284626
+      ],
+      "no_piece": [
+       0.21879470449224678,
+       0.2424392855754729
+      ]
+     }
+    },
+    "random": {
+     "scans": 6,
+     "scans_that_pass": {
+      "C1": 6,
+      "C2": 6,
+      "C3": 6,
+      "C4": 6
+     },
+     "scans_that_pass_a_part": {
+      "C2a": 6,
+      "C2b": 6,
+      "C2c": 6,
+      "C3i": 6,
+      "C3ii": 6
+     },
+     "ranges": {
+      "c1": [
+       0.38705652106177685,
+       0.9180174503098399
+      ],
+      "c1_pairs": [
+       12,
+       13
+      ],
+      "c1_v2": [
+       0.3506278464274427,
+       0.9152505916181486
+      ],
+      "c1_tail": [
+       0.9403641315430156,
+       0.9927224374917843
+      ],
+      "c2a": [
+       0.01646707950406799,
+       0.7013660791785854
+      ],
+      "c2a_pairs": [
+       16,
+       17
+      ],
+      "c2b": [
+       -0.009284172954026487,
+       0.21987292608473943
+      ],
+      "c2b_pairs": [
+       11,
+       12
+      ],
+      "c2a_by_centre": [
+       0.03066174801843592,
+       0.6922446231003165
+      ],
+      "c2c_mean": [
+       0.9443,
+       1.0353
+      ],
+      "c2c_sd": [
+       0.9914,
+       1.0335
+      ],
+      "c2c_asked": null,
+      "c3i": [
+       0.444739006232687,
+       0.5794018351800554
+      ],
+      "c3i_asked": [
+       0.1155481734764543,
+       0.1520299515235457
+      ],
+      "c3ii": [
+       0.0,
+       0.0
+      ],
+      "c3_voxels_below": [
+       120441,
+       205953
+      ],
+      "c4_dice": [
+       0.03497278648914573,
+       0.1609197904421902
+      ],
+      "c4_lift": [
+       -0.015151663336764098,
+       0.003033744107233338
+      ],
+      "tail_label": [
+       0.3591315356648199,
+       0.5845774811720914
+      ],
+      "byte_0": [
+       0.04534996645602493,
+       0.1182337203514543
+      ],
+      "no_piece": [
+       0.028979800078954693,
+       0.22017109541200536
+      ]
+     }
+    },
+    "held": {
+     "scans": 6,
+     "scans_that_pass": {
+      "C1": 6,
+      "C2": 6,
+      "C3": 6,
+      "C4": 6
+     },
+     "scans_that_pass_a_part": {
+      "C2a": 6,
+      "C2b": 6,
+      "C2c": 6,
+      "C3i": 6,
+      "C3ii": 6
+     },
+     "ranges": {
+      "c1": [
+       0.31151639242219115,
+       0.8459664524627983
+      ],
+      "c1_pairs": [
+       14,
+       14
+      ],
+      "c1_v2": [
+       0.2898925836271776,
+       0.8401155787196912
+      ],
+      "c1_tail": [
+       0.9143045665771379,
+       0.9634914777722327
+      ],
+      "c2a": [
+       0.013139811998720208,
+       0.7523456654444898
+      ],
+      "c2a_pairs": [
+       16,
+       17
+      ],
+      "c2b": [
+       -0.05296869515443054,
+       0.13869905981201536
+      ],
+      "c2b_pairs": [
+       11,
+       12
+      ],
+      "c2a_by_centre": [
+       0.009316186498826769,
+       0.7450709220645139
+      ],
+      "c2c_mean": [
+       0.6635,
+       0.7406
+      ],
+      "c2c_sd": [
+       0.4846,
+       0.5458
+      ],
+      "c2c_asked": null,
+      "c3i": [
+       0.4449121364265928,
+       0.5419407894736842
+      ],
+      "c3i_asked": [
+       0.1144823407202216,
+       0.14948439664127425
+      ],
+      "c3ii": [
+       0.0,
+       0.0
+      ],
+      "c3_voxels_below": [
+       120441,
+       205953
+      ],
+      "c4_dice": [
+       0.053867749759678125,
+       0.09259418664565211
+      ],
+      "c4_lift": [
+       -0.006015872967649216,
+       -0.0012207703754797405
+      ],
+      "tail_label": [
+       0.52771029908241,
+       0.610449624523892
+      ],
+      "byte_0": [
+       0.07361144174168975,
+       0.0904307695637119
+      ],
+      "no_piece": [
+       0.03445489954147414,
+       0.16130508664464308
+      ]
+     }
+    },
+    "random_notail": {
+     "scans": 6,
+     "scans_that_pass": {
+      "C1": 6,
+      "C2": 6,
+      "C3": 6,
+      "C4": 6
+     },
+     "scans_that_pass_a_part": {
+      "C2a": 6,
+      "C2b": 6,
+      "C2c": 6,
+      "C3i": 6,
+      "C3ii": 6
+     },
+     "ranges": {
+      "c1": null,
+      "c1_pairs": [
+       0,
+       0
+      ],
+      "c1_v2": null,
+      "c1_tail": null,
+      "c2a": [
+       0.01646707950406799,
+       0.7013660791785854
+      ],
+      "c2a_pairs": [
+       16,
+       17
+      ],
+      "c2b": [
+       -0.009284172954026487,
+       0.21987292608473943
+      ],
+      "c2b_pairs": [
+       11,
+       12
+      ],
+      "c2a_by_centre": [
+       0.03066174801843592,
+       0.6922446231003165
+      ],
+      "c2c_mean": [
+       0.9443,
+       1.0353
+      ],
+      "c2c_sd": [
+       0.9914,
+       1.0335
+      ],
+      "c2c_asked": null,
+      "c3i": [
+       0.444739006232687,
+       0.5794018351800554
+      ],
+      "c3i_asked": [
+       0.1155481734764543,
+       0.1520299515235457
+      ],
+      "c3ii": [
+       0.0,
+       0.0
+      ],
+      "c3_voxels_below": [
+       120441,
+       205953
+      ],
+      "c4_dice": [
+       0.0,
+       0.0
+      ],
+      "c4_lift": [
+       -0.011947547342307074,
+       -0.0032841536630698887
+      ],
+      "tail_label": [
+       0.0,
+       0.0
+      ],
+      "byte_0": [
+       0.11220053886772853,
+       0.3058946773286011
+      ],
+      "no_piece": [
+       0.028979800078954693,
+       0.22017109541200536
+      ]
+     }
+    }
+   }
+  },
+  "checks_eye_6006_q0_to_q5.json": {
+   "what": "eye 6006, scans 0 to 5 (seeds 600600 to 600605)",
+   "by_family": {
+    "as_built": {
+     "scans": 6,
+     "scans_that_pass": {
+      "C1": 0,
+      "C2": 0,
+      "C3": 0,
+      "C4": 0
+     },
+     "scans_that_pass_a_part": {
+      "C2a": 0,
+      "C2b": 0,
+      "C2c": 0,
+      "C3i": 6,
+      "C3ii": 0
+     },
+     "ranges": {
+      "c1": [
+       0.9998418132371989,
+       0.9999869637488474
+      ],
+      "c1_pairs": [
+       13,
+       13
+      ],
+      "c1_v2": [
+       0.9998412573155079,
+       0.9999800115577049
+      ],
+      "c1_tail": [
+       0.9999799014360167,
+       0.9999963935115767
+      ],
+      "c2a": [
+       1.0,
+       1.0
+      ],
+      "c2a_pairs": [
+       18,
+       18
+      ],
+      "c2b": [
+       1.0,
+       1.0
+      ],
+      "c2b_pairs": [
+       13,
+       13
+      ],
+      "c2a_by_centre": [
+       0.9991022937776439,
+       0.9992501804566932
+      ],
+      "c2c_mean": [
+       0.3082,
+       0.3195
+      ],
+      "c2c_sd": [
+       0.7713,
+       0.813
+      ],
+      "c2c_asked": null,
+      "c3i": [
+       0.31431786703601106,
+       0.3217516447368421
+      ],
+      "c3i_asked": [
+       0.11886199359418283,
+       0.12016858552631579
+      ],
+      "c3ii": [
+       0.9566464631254,
+       0.9582050220231149
+      ],
+      "c3_voxels_below": [
+       132815,
+       132815
+      ],
+      "c4_dice": [
+       0.8309482936130081,
+       0.8316999028483762
+      ],
+      "c4_lift": [
+       0.20153380213691036,
+       0.20307714628788032
+      ],
+      "tail_label": [
+       0.6708226930401662,
+       0.6712724257704293
+      ],
+      "byte_0": [
+       0.11884982037742382,
+       0.12106331695810249
+      ],
+      "no_piece": null
+     }
+    },
+    "fixed": {
+     "scans": 6,
+     "scans_that_pass": {
+      "C1": 6,
+      "C2": 6,
+      "C3": 6,
+      "C4": 6
+     },
+     "scans_that_pass_a_part": {
+      "C2a": 6,
+      "C2b": 6,
+      "C2c": 6,
+      "C3i": 6,
+      "C3ii": 6
+     },
+     "ranges": {
+      "c1": [
+       0.5405654255329067,
+       0.5522355136427304
+      ],
+      "c1_pairs": [
+       13,
+       13
+      ],
+      "c1_v2": [
+       0.5100802293195861,
+       0.5160362099317706
+      ],
+      "c1_tail": [
+       0.9577714206969624,
+       0.9585461659040854
+      ],
+      "c2a": [
+       0.49466739240564234,
+       0.5040955339370456
+      ],
+      "c2a_pairs": [
+       18,
+       18
+      ],
+      "c2b": [
+       0.004384871282228995,
+       0.018777209793906065
+      ],
+      "c2b_pairs": [
+       13,
+       13
+      ],
+      "c2a_by_centre": [
+       0.48072265136705905,
+       0.4851693199662386
+      ],
+      "c2c_mean": [
+       0.9583,
+       1.0382
+      ],
+      "c2c_sd": [
+       0.9929,
+       1.0391
+      ],
+      "c2c_asked": null,
+      "c3i": [
+       0.47695204293628807,
+       0.4835959141274238
+      ],
+      "c3i_asked": [
+       0.13481431786703602,
+       0.13643741343490304
+      ],
+      "c3ii": [
+       0.0,
+       0.0
+      ],
+      "c3_voxels_below": [
+       132815,
+       132815
+      ],
+      "c4_dice": [
+       0.15100674583835638,
+       0.15187563287930728
+      ],
+      "c4_lift": [
+       0.0008481237524720076,
+       0.0017400373255493928
+      ],
+      "tail_label": [
+       0.5355261805315097,
+       0.5360239298389889
+      ],
+      "byte_0": [
+       0.061378711478531855,
+       0.06188457626385042
+      ],
+      "no_piece": [
+       0.23373885733234662,
+       0.23373885733234662
+      ]
+     }
+    },
+    "random": {
+     "scans": 6,
+     "scans_that_pass": {
+      "C1": 6,
+      "C2": 6,
+      "C3": 6,
+      "C4": 6
+     },
+     "scans_that_pass_a_part": {
+      "C2a": 6,
+      "C2b": 6,
+      "C2c": 6,
+      "C3i": 6,
+      "C3ii": 6
+     },
+     "ranges": {
+      "c1": [
+       0.21830232568353758,
+       0.8733935226704528
+      ],
+      "c1_pairs": [
+       12,
+       14
+      ],
+      "c1_v2": [
+       0.20652039869364675,
+       0.8660617988522721
+      ],
+      "c1_tail": [
+       0.9269431992166752,
+       0.9877080708198329
+      ],
+      "c2a": [
+       0.20510079200277756,
+       0.5987994741347492
+      ],
+      "c2a_pairs": [
+       18,
+       18
+      ],
+      "c2b": [
+       -0.038630199167519176,
+       0.03522037796179274
+      ],
+      "c2b_pairs": [
+       13,
+       13
+      ],
+      "c2a_by_centre": [
+       0.21047102683242938,
+       0.5758214805768451
+      ],
+      "c2c_mean": [
+       0.9592,
+       1.0349
+      ],
+      "c2c_sd": [
+       0.991,
+       1.0386
+      ],
+      "c2c_asked": null,
+      "c3i": [
+       0.45039819944598336,
+       0.4984093663434903
+      ],
+      "c3i_asked": [
+       0.12752120844875348,
+       0.13876926073407203
+      ],
+      "c3ii": [
+       0.0,
+       0.0
+      ],
+      "c3_voxels_below": [
+       132815,
+       132815
+      ],
+      "c4_dice": [
+       0.030456602491754418,
+       0.10593755707978257
+      ],
+      "c4_lift": [
+       -0.011860486114913749,
+       0.0008433189009885433
+      ],
+      "tail_label": [
+       0.2880845849203601,
+       0.5963435714594876
+      ],
+      "byte_0": [
+       0.07259430185249308,
+       0.1073143449186288
+      ],
+      "no_piece": [
+       0.022937852393810656,
+       0.2434624610477134
+      ]
+     }
+    },
+    "held": {
+     "scans": 6,
+     "scans_that_pass": {
+      "C1": 6,
+      "C2": 6,
+      "C3": 6,
+      "C4": 6
+     },
+     "scans_that_pass_a_part": {
+      "C2a": 6,
+      "C2b": 6,
+      "C2c": 6,
+      "C3i": 6,
+      "C3ii": 6
+     },
+     "ranges": {
+      "c1": [
+       0.2493800546409692,
+       0.7822137541129689
+      ],
+      "c1_pairs": [
+       14,
+       14
+      ],
+      "c1_v2": [
+       0.2149344493474122,
+       0.7667973076770188
+      ],
+      "c1_tail": [
+       0.9008552414885546,
+       0.9330571782743511
+      ],
+      "c2a": [
+       0.20831302123625706,
+       0.7102933253877318
+      ],
+      "c2a_pairs": [
+       18,
+       18
+      ],
+      "c2b": [
+       -0.0483577278782885,
+       0.036260065041698465
+      ],
+      "c2b_pairs": [
+       13,
+       13
+      ],
+      "c2a_by_centre": [
+       0.2091293828353943,
+       0.7019607207029341
+      ],
+      "c2c_mean": [
+       0.6739,
+       0.7442
+      ],
+      "c2c_sd": [
+       0.4874,
+       0.5437
+      ],
+      "c2c_asked": null,
+      "c3i": [
+       0.4495217278393352,
+       0.5216845567867036
+      ],
+      "c3i_asked": [
+       0.12878722299168974,
+       0.14428778566481995
+      ],
+      "c3ii": [
+       0.0,
+       0.0
+      ],
+      "c3_voxels_below": [
+       132815,
+       132815
+      ],
+      "c4_dice": [
+       0.05097709404762791,
+       0.08397033109348497
+      ],
+      "c4_lift": [
+       -0.00416720093924422,
+       0.0015888170603596263
+      ],
+      "tail_label": [
+       0.5683586987101801,
+       0.6483685184383656
+      ],
+      "byte_0": [
+       0.08312345805921052,
+       0.10458416291551247
+      ],
+      "no_piece": [
+       0.031078272315795925,
+       0.11485785111111636
+      ]
+     }
+    },
+    "random_notail": {
+     "scans": 6,
+     "scans_that_pass": {
+      "C1": 6,
+      "C2": 6,
+      "C3": 6,
+      "C4": 6
+     },
+     "scans_that_pass_a_part": {
+      "C2a": 6,
+      "C2b": 6,
+      "C2c": 6,
+      "C3i": 6,
+      "C3ii": 6
+     },
+     "ranges": {
+      "c1": null,
+      "c1_pairs": [
+       0,
+       0
+      ],
+      "c1_v2": null,
+      "c1_tail": null,
+      "c2a": [
+       0.20510079200277756,
+       0.5987994741347492
+      ],
+      "c2a_pairs": [
+       18,
+       18
+      ],
+      "c2b": [
+       -0.038630199167519176,
+       0.03522037796179274
+      ],
+      "c2b_pairs": [
+       13,
+       13
+      ],
+      "c2a_by_centre": [
+       0.21047102683242938,
+       0.5758214805768451
+      ],
+      "c2c_mean": [
+       0.9592,
+       1.0349
+      ],
+      "c2c_sd": [
+       0.991,
+       1.0386
+      ],
+      "c2c_asked": null,
+      "c3i": [
+       0.45039819944598336,
+       0.4984093663434903
+      ],
+      "c3i_asked": [
+       0.12752120844875348,
+       0.13876926073407203
+      ],
+      "c3ii": [
+       0.0,
+       0.0
+      ],
+      "c3_voxels_below": [
+       132815,
+       132815
+      ],
+      "c4_dice": [
+       0.0,
+       0.0
+      ],
+      "c4_lift": [
+       -0.009499291832083312,
+       -0.0023680084541805035
+      ],
+      "tail_label": [
+       0.0,
+       0.0
+      ],
+      "byte_0": [
+       0.14877970264889195,
+       0.2764152040772161
+      ],
+      "no_piece": [
+       0.022937852393810656,
+       0.2434624610477134
+      ]
+     }
+    }
+   }
+  }
+ },
+ "formed_scans_that_fail_a_check": [],
+ "scans_without_tails_that_fail_a_check": [],
+ "as_built_scans_that_pass_a_check": [],
+ "as_built_scans_that_pass_C3_ii": [],
+ "digests_of_the_volumes": {
+  "as_built/field6001_q0": "279421918331aab289c2b1b553a4db67185536e7c946ab1690e518a09d704ccb",
+  "fixed/field6001_q0": "3b54fcd7e18867d9bbb2654df7cc47ccb09d6ea4572bd35f0c25a69e1b9917db",
+  "random/field6001_q0": "ae98029dd3e1e7772d5be9b494fc8abe93e03c61131bd9a463d10447512813ce",
+  "held/field6001_q0": "d24da105660ea48d8ac40c9a0fb8d687a346a1ae6c2f9d836ae076f69a65b71e",
+  "random_notail/field6001_q0": "ba49e0ffe8a8ec7e6f4b035238b540f43533b78ba364155ac6ab4c8b1850aa05",
+  "as_built/field6001_q1": "08c83d63d7854dc6808f93d5f20a103e5f1b5443be7f2ed0233d7f8574f04ad8",
+  "fixed/field6001_q1": "03192b7d3517a3a6b9592afbfb2b95a1ad4041bf12462b598bd4664fbd722d0f",
+  "random/field6001_q1": "88651ee7091951e63f1aa3aa2b25985ffde8b9df921e6e89834277e7112fcbad",
+  "held/field6001_q1": "a29f958a88734cfd9e9f05431f76f193817a05b8f691d92765e17ccea1e652de",
+  "random_notail/field6001_q1": "6894dff0afd056bb6c38192faf1e38f9e6a41d4ef3ce92e56b23ce99b2439150",
+  "as_built/field6003_q0": "945df206499f84de02ad28553086e981616e69d653102200acbb7e8ef9bb3173",
+  "fixed/field6003_q0": "780c1e21792ae8d0066e219431977831d9d3c04c943dd02ebcb89c98aa96b710",
+  "random/field6003_q0": "35a530f1a2e0a2109991aaa62567fabdc7659d7718640d1cb185be29c59e3602",
+  "held/field6003_q0": "66d40b0e819c5c319040fe1dde44c3e6d8bd50de26b3bd74e5ac5748044ee08b",
+  "random_notail/field6003_q0": "e77f8df49e548a249ebe29ce604fd7ff6eb95febf77cd387065f1cd03073e9cd",
+  "as_built/field6003_q1": "9f7825ffb8cf16503b9d93e68b3763b1b1f689ecf1871d2afef0caea725f3637",
+  "fixed/field6003_q1": "6787feaffb90e908199413d0a0a35a84e88ba841ead47725266039274206714a",
+  "random/field6003_q1": "f99fb191f98ba8ed4143bb558bc1333cc316369eebef98cd2c5e40e8bbd5dfbf",
+  "held/field6003_q1": "2bf149aa41c1b62cc4f5378b39b12488f4738877af0434ea2073d347343bffa0",
+  "random_notail/field6003_q1": "046eafe4ca004343fcea6bfb9b156c41bd24da1bc821e9853d7907c82f2f009c",
+  "as_built/field6005_q0": "d80cf0559796634f5d904624c0744b3e17f6b2c7df8b0a22ab6beb5fca30fd4c",
+  "fixed/field6005_q0": "80bfb869b3e8269237692b1206bcd5b56f30e263ec1ecbd3f211823422c7c7ff",
+  "random/field6005_q0": "c61686d6d8957fe47c5be5fa52c8f0ee3f1a05fe6979e7b13298c1747a325388",
+  "held/field6005_q0": "5a90dc6d902e4e5a4473f3aa0ad9545e248c451ab86fe1419e2e96537b9c4140",
+  "random_notail/field6005_q0": "509cff031dc74328fcc5d9be05a7d1a0a07c7d59e21db5a21cffe3e406c92f6f",
+  "as_built/field6005_q1": "f5e37d94570115c525906890713011534e31aa65029339cc126c80bfd3717885",
+  "fixed/field6005_q1": "266bec7fc4590eaf038a69e5ba55873cc0802e20e3e4b7f3ae90d83ded95ae74",
+  "random/field6005_q1": "6aa66bd02a2ab8a088f2ad34f240a0ac57abce1a030fe80e6629d9375ad079d5",
+  "held/field6005_q1": "b5f40be3f8e33de325533f48f22b25259b68f91cd3aced70482f0efeaefde9b0",
+  "random_notail/field6005_q1": "9caeafd47870e8216c09924c04bb2544df130872b204d405cde4a002806d1f05",
+  "as_built/field6006_q0": "ae121ad25fa368664af364c479ee347c19a2a115ba83734ce82532d298b47c99",
+  "fixed/field6006_q0": "9b8d975634c35863e08b82da097ff8ab50690b1c9e92f90c00584501e6d25b97",
+  "random/field6006_q0": "431d4b848d4b84853aaea469ed42d79fd689d14ce5a460303089b5f2f12409f7",
+  "held/field6006_q0": "a59a8694a4a3f79666a50fff1c1a848a9cca7d21ce6fd6a3590313db50c4c90e",
+  "random_notail/field6006_q0": "a8b67c2df0b3f9c00f8693e940d4fd4b87ae0d2f22797a0dd6975f4b1917b55b",
+  "as_built/field6006_q1": "1ff3b51ffbf8d5162a08912074d7ef224c10ef937613277530b1d6f94e3ed8ad",
+  "fixed/field6006_q1": "40e0eec54de84c79f519bb3fccb385fd9fbbafe38ba30d6bbff502102ef831d7",
+  "random/field6006_q1": "d49d9b5622c36932d09f0688efd6e715ff034089b073cbb487e1963f191a880c",
+  "held/field6006_q1": "056ee364722e2f39a55f85682032d5fead98425d7e8c59a18e0cb60921a594bb",
+  "random_notail/field6006_q1": "a788f67014e09309975e285ff1175684d218f627e671a4f160488fd79b798ebd",
+  "as_built/field6006_q2": "c83030b31ff8e1d0ff8b7c95856f2477c130bee53da494feae97f708cc9ee1e5",
+  "fixed/field6006_q2": "a95626ce839e80cc59b66d429f27c2f8597a6df9940d6c59d7eb580f51bf5210",
+  "random/field6006_q2": "a141518a3432bc6398a0f5eefe2cb67366fba648f725549dde73e8794a3050b1",
+  "held/field6006_q2": "ccdc9e42a7143e87587f59dc5b1ebc57b351a8f6f31316ec6b7e0c3c35744c8d",
+  "random_notail/field6006_q2": "5010ef552722f152954891619481facba566ef0f5de91a68dcd5dc84e89feaf1",
+  "as_built/field6006_q3": "0e34c96372d2d6934a2485cc85bb20eaef6ec860533c419aede7d5b799f66b7c",
+  "fixed/field6006_q3": "02fca613a0fe01ba9e20e92b10cbfe1a1c6de6020473ac91e1b204b8ea1baa18",
+  "random/field6006_q3": "5a46c6ad52b2b4617a322878ca7d223e2dedce8a5dc71141b2e060cee0e3c8ff",
+  "held/field6006_q3": "485a200a279e0e77735ef8b91891931a2a7896f21011abf1d53e32d227d487d2",
+  "random_notail/field6006_q3": "67f7d9e1086b0466f3e015454c97fe08286c23f023ea1bfe55554779be7b7905",
+  "as_built/field6006_q4": "44590dd544e1bf9f8d9c68b6a5d689815574aa894c2ab15825c6b8b640996759",
+  "fixed/field6006_q4": "50ae3f5fc04371b6eae55d79766954108115660d1e48f4df8d818cedb1c8209c",
+  "random/field6006_q4": "52037333678f0af7c5cf66886c837c977b8901ad9c34ecd2e16d6c397b3b5b55",
+  "held/field6006_q4": "f4d349000673f126cd968c7af41ec742190b9c3666bd43223aa0b253a1509c1a",
+  "random_notail/field6006_q4": "55dce2f49c5fe2e1d421377a2dba9d5221007e56282670243f95726de2171165",
+  "as_built/field6006_q5": "c9ef702abe04fa9a8555a4bab6618516aea3df7b6d686ff6aadff9d6a73fbf45",
+  "fixed/field6006_q5": "ecb327205003eae2baca038240b6fe5483216430a028c765507576f4bc88067b",
+  "random/field6006_q5": "2e709478e8c8c280e39a2a3ba419e764bd7380922fc72c83b84d6a216005190c",
+  "held/field6006_q5": "3af865057e06942327d4c0dceb617eb0863a078ea9906c37e3408aa650f31f0e",
+  "random_notail/field6006_q5": "dcc9403010f7f4cec41390d17a846c3cafa32afc900d13a357bd5358700a0a69"
+ },
+ "maker_sha256_of_the_scans": [
+  "6c91b717d94f667e91f680545d45e337bcfd1e0483f12f8d3c9df64ae1cfc1f0"
+ ],
+ "corners": {
+  "volumes": 12,
+  "volumes_that_fail_a_check": [],
+  "C1_range": [
+   0.23578815038836357,
+   0.9374311253437105
+  ],
+  "C1_at_G_40": [
+   0.919,
+   0.923,
+   0.9269,
+   0.9279,
+   0.9279,
+   0.9313,
+   0.9326,
+   0.935,
+   0.9374
+  ],
+  "C2a_range": [
+   0.008804349399477877,
+   0.7950931628176718
+  ],
+  "C2b_range": [
+   0.01116685922462024,
+   0.31713669485671653
+  ],
+  "C4_dice_range": [
+   0.02236872909067567,
+   0.3653399934186657
+  ],
+  "C4_lift_range": [
+   -0.015993675753542158,
+   0.024859703764932684
+  ],
+  "rows": [
+   {
+    "script": "volumes/corners.py",
+    "eye": 6001,
+    "q": 0,
+    "instrument_seed": 600100,
+    "generator_seed": [
+     6001,
+     0,
+     2
+    ],
+    "family": "random",
+    "corner": "wide, long grain, strong tail under small vessels, no fading, weak noise alike with p 1, sum",
+    "numbers": {
+     "W_um": 40.0,
+     "G_um": 40.0,
+     "m": 1.8,
+     "c_um": 7.5,
+     "D_um": "none",
+     "f": 0.5,
+     "composition": "sum",
+     "noise_r": 0.9,
+     "noise_p": 1.0
+    },
+    "passes": {
+     "C1": true,
+     "C2": true,
+     "C3": true,
+     "C4": true
+    },
+    "passes_by_part": {
+     "C2a": true,
+     "C2b": true,
+     "C2c": true,
+     "C3i": true,
+     "C3ii": true
+    },
+    "C1_largest_correlation_of_grain": 0.9278837580455976,
+    "C1_in_the_wording_of_version_2": 0.925726041690117,
+    "C1_largest_correlation_of_tail": 0.9903493991346609,
+    "C2a_largest_rank_correlation_of_neighbours": 0.6813231626197405,
+    "C2b_largest_rank_correlation_three_apart": 0.31713669485671653,
+    "C2_pairs_read": [
+     17,
+     12
+    ],
+    "C2c_zone_noise_mean_and_sd_over_the_chains": [
+     [
+      1.0278,
+      1.0109
+     ],
+     [
+      0.9474,
+      0.9891
+     ]
+    ],
+    "C2c_asked": true,
+    "C3i_least_share": 0.6034452908587258,
+    "C3i_asked": 0.1573537049861496,
+    "C3ii_share_below_the_zones_with_noise_exactly_0": 0.0,
+    "C4_dice_on_tail": 0.1809791778634097,
+    "C4_lift_of_l": -0.015993675753542158,
+    "share_of_voxels_with_the_tail_label": 0.5694306180747922,
+    "share_of_bytes_0": 0.030577091629155125,
+    "digests": {
+     "volume": "8c24dc82190cc3ec7ace540bcd29af6afd27f517fe1f759d4d82cf51f4e6d6be",
+     "tail_free": "3744181ce9c56afe9ef94220714d29753fc4e3973e232deb552bba1b38f89155"
+    }
+   },
+   {
+    "script": "volumes/corners.py",
+    "eye": 6001,
+    "q": 0,
+    "instrument_seed": 600100,
+    "generator_seed": [
+     6001,
+     0,
+     2
+    ],
+    "family": "random",
+    "corner": "wide, long grain, strong tail under small vessels, no fading, weak noise alike with p 1.75, largest value",
+    "numbers": {
+     "W_um": 40.0,
+     "G_um": 40.0,
+     "m": 1.8,
+     "c_um": 7.5,
+     "D_um": "none",
+     "f": 0.5,
+     "composition": "max",
+     "noise_r": 0.9,
+     "noise_p": 1.75
+    },
+    "passes": {
+     "C1": true,
+     "C2": true,
+     "C3": true,
+     "C4": true
+    },
+    "passes_by_part": {
+     "C2a": true,
+     "C2b": true,
+     "C2c": true,
+     "C3i": true,
+     "C3ii": true
+    },
+    "C1_largest_correlation_of_grain": 0.9278837580455976,
+    "C1_in_the_wording_of_version_2": 0.925726041690117,
+    "C1_largest_correlation_of_tail": 0.9903493991346609,
+    "C2a_largest_rank_correlation_of_neighbours": 0.7950931628176718,
+    "C2b_largest_rank_correlation_three_apart": 0.18373812597265135,
+    "C2_pairs_read": [
+     17,
+     12
+    ],
+    "C2c_zone_noise_mean_and_sd_over_the_chains": [
+     [
+      1.0301,
+      1.0151
+     ],
+     [
+      0.9372,
+      0.9894
+     ]
+    ],
+    "C2c_asked": true,
+    "C3i_least_share": 0.5685703774238227,
+    "C3i_asked": 0.14995779951523547,
+    "C3ii_share_below_the_zones_with_noise_exactly_0": 0.0,
+    "C4_dice_on_tail": 0.3653399934186657,
+    "C4_lift_of_l": 0.006938537888618979,
+    "share_of_voxels_with_the_tail_label": 0.5694306180747922,
+    "share_of_bytes_0": 0.03332350458795014,
+    "digests": {
+     "volume": "20cc766e2aaa462717aac1dfc06cf405c407ed91babbbd07987a32562299a1b2",
+     "tail_free": "3744181ce9c56afe9ef94220714d29753fc4e3973e232deb552bba1b38f89155"
+    }
+   },
+   {
+    "script": "volumes/corners.py",
+    "eye": 6001,
+    "q": 0,
+    "instrument_seed": 600100,
+    "generator_seed": [
+     6001,
+     0,
+     2
+    ],
+    "family": "random",
+    "corner": "narrow, long grain, strong tail under small vessels, no fading, weak noise anew, sum",
+    "numbers": {
+     "W_um": 9.0,
+     "G_um": 40.0,
+     "m": 1.8,
+     "c_um": 7.5,
+     "D_um": "none",
+     "f": 0.5,
+     "composition": "sum",
+     "noise_r": 0.0,
+     "noise_p": 1.4946935402024584
+    },
+    "passes": {
+     "C1": true,
+     "C2": true,
+     "C3": true,
+     "C4": true
+    },
+    "passes_by_part": {
+     "C2a": true,
+     "C2b": true,
+     "C2c": true,
+     "C3i": true,
+     "C3ii": true
+    },
+    "C1_largest_correlation_of_grain": 0.9190438161011405,
+    "C1_in_the_wording_of_version_2": 0.9132363565174982,
+    "C1_largest_correlation_of_tail": 0.9873987155555827,
+    "C2a_largest_rank_correlation_of_neighbours": 0.008804349399477877,
+    "C2b_largest_rank_correlation_three_apart": 0.0164715160827063,
+    "C2_pairs_read": [
+     17,
+     12
+    ],
+    "C2c_zone_noise_mean_and_sd_over_the_chains": [
+     [
+      0.9953,
+      1.0078
+     ],
+     [
+      0.9892,
+      1.0011
+     ]
+    ],
+    "C2c_asked": true,
+    "C3i_least_share": 0.4432890408587258,
+    "C3i_asked": 0.11423617122576177,
+    "C3ii_share_below_the_zones_with_noise_exactly_0": 0.0,
+    "C4_dice_on_tail": 0.15737681381555588,
+    "C4_lift_of_l": 0.012065500202534496,
+    "share_of_voxels_with_the_tail_label": 0.6966441146554709,
+    "share_of_bytes_0": 0.09183880496883656,
+    "digests": {
+     "volume": "010fec1e507289e85e0c8bb163ca87b762994e075e4562241c28afdcd5dd2105",
+     "tail_free": "d4249a73a7c3ee4d2a57498b444292bbf94093a97a02b807ec56f80eee334956"
+    }
+   },
+   {
+    "script": "volumes/corners.py",
+    "eye": 6001,
+    "q": 0,
+    "instrument_seed": 600100,
+    "generator_seed": [
+     6001,
+     0,
+     2
+    ],
+    "family": "random",
+    "corner": "narrow, long grain, strong tail by calibre, longest fading, weak noise anew, largest value",
+    "numbers": {
+     "W_um": 9.0,
+     "G_um": 40.0,
+     "m": 1.8,
+     "c_um": 100.0,
+     "D_um": 3000.0,
+     "f": 0.5,
+     "composition": "max",
+     "noise_r": 0.0,
+     "noise_p": 1.4946935402024584
+    },
+    "passes": {
+     "C1": true,
+     "C2": true,
+     "C3": true,
+     "C4": true
+    },
+    "passes_by_part": {
+     "C2a": true,
+     "C2b": true,
+     "C2c": true,
+     "C3i": true,
+     "C3ii": true
+    },
+    "C1_largest_correlation_of_grain": 0.9230465936572928,
+    "C1_in_the_wording_of_version_2": 0.9134560662273881,
+    "C1_largest_correlation_of_tail": 0.9934057212368973,
+    "C2a_largest_rank_correlation_of_neighbours": 0.008804349399477877,
+    "C2b_largest_rank_correlation_three_apart": 0.0164715160827063,
+    "C2_pairs_read": [
+     17,
+     12
+    ],
+    "C2c_zone_noise_mean_and_sd_over_the_chains": [
+     [
+      0.9953,
+      1.0078
+     ],
+     [
+      0.9892,
+      1.0011
+     ]
+    ],
+    "C2c_asked": true,
+    "C3i_least_share": 0.4432890408587258,
+    "C3i_asked": 0.11423617122576177,
+    "C3ii_share_below_the_zones_with_noise_exactly_0": 0.0,
+    "C4_dice_on_tail": 0.2767991021369261,
+    "C4_lift_of_l": 0.024859703764932684,
+    "share_of_voxels_with_the_tail_label": 0.6367343046658587,
+    "share_of_bytes_0": 0.09786657613400276,
+    "digests": {
+     "volume": "100b72c4319ce67473c8ec40f58241e59e82b01d04b8f5867bd791cc2c22848e",
+     "tail_free": "dadd097a24c399e72af6fb5bdd52726d9185ea262fbd2aef1c38605212ac3bcf"
+    }
+   },
+   {
+    "script": "volumes/corners.py",
+    "eye": 6001,
+    "q": 0,
+    "instrument_seed": 600100,
+    "generator_seed": [
+     6001,
+     0,
+     2
+    ],
+    "family": "random",
+    "corner": "wide, long grain, weak tail by calibre, longest fading, strong noise alike with p 1.75, largest value",
+    "numbers": {
+     "W_um": 40.0,
+     "G_um": 40.0,
+     "m": 0.3,
+     "c_um": 100.0,
+     "D_um": 3000.0,
+     "f": 2.0,
+     "composition": "max",
+     "noise_r": 0.9,
+     "noise_p": 1.75
+    },
+    "passes": {
+     "C1": true,
+     "C2": true,
+     "C3": true,
+     "C4": true
+    },
+    "passes_by_part": {
+     "C2a": true,
+     "C2b": true,
+     "C2c": true,
+     "C3i": true,
+     "C3ii": true
+    },
+    "C1_largest_correlation_of_grain": 0.9374311253437105,
+    "C1_in_the_wording_of_version_2": 0.9261835400304252,
+    "C1_largest_correlation_of_tail": 0.9955893382667534,
+    "C2a_largest_rank_correlation_of_neighbours": 0.7950931628176718,
+    "C2b_largest_rank_correlation_three_apart": 0.18373812597265135,
+    "C2_pairs_read": [
+     17,
+     12
+    ],
+    "C2c_zone_noise_mean_and_sd_over_the_chains": [
+     [
+      1.0301,
+      1.0151
+     ],
+     [
+      0.9372,
+      0.9894
+     ]
+    ],
+    "C2c_asked": true,
+    "C3i_least_share": 0.5685703774238227,
+    "C3i_asked": 0.14995779951523547,
+    "C3ii_share_below_the_zones_with_noise_exactly_0": 0.0,
+    "C4_dice_on_tail": 0.17654285139934334,
+    "C4_lift_of_l": -0.015792976070191256,
+    "share_of_voxels_with_the_tail_label": 0.22638531206717452,
+    "share_of_bytes_0": 0.033978153133656507,
+    "digests": {
+     "volume": "8d6ca5574e558d8271c569a888a7e33823684978c7c231804f6e6568a4dfb3b8",
+     "tail_free": "62563b81b884d31bde0ff74c02a0c11460ad9e96f11556242afcd0331ab97ea7"
+    }
+   },
+   {
+    "script": "volumes/corners.py",
+    "eye": 6001,
+    "q": 0,
+    "instrument_seed": 600100,
+    "generator_seed": [
+     6001,
+     0,
+     2
+    ],
+    "family": "random",
+    "corner": "wide, long grain, weak tail under small vessels, longest fading, noise anew, largest value",
+    "numbers": {
+     "W_um": 40.0,
+     "G_um": 40.0,
+     "m": 0.3,
+     "c_um": 7.5,
+     "D_um": 3000.0,
+     "f": 1.0,
+     "composition": "max",
+     "noise_r": 0.0,
+     "noise_p": 1.4946935402024584
+    },
+    "passes": {
+     "C1": true,
+     "C2": true,
+     "C3": true,
+     "C4": true
+    },
+    "passes_by_part": {
+     "C2a": true,
+     "C2b": true,
+     "C2c": true,
+     "C3i": true,
+     "C3ii": true
+    },
+    "C1_largest_correlation_of_grain": 0.9349573554776279,
+    "C1_in_the_wording_of_version_2": 0.9255444332150478,
+    "C1_largest_correlation_of_tail": 0.990700117685643,
+    "C2a_largest_rank_correlation_of_neighbours": 0.008804349399477877,
+    "C2b_largest_rank_correlation_three_apart": 0.0164715160827063,
+    "C2_pairs_read": [
+     17,
+     12
+    ],
+    "C2c_zone_noise_mean_and_sd_over_the_chains": [
+     [
+      0.9953,
+      1.0078
+     ],
+     [
+      0.9892,
+      1.0011
+     ]
+    ],
+    "C2c_asked": true,
+    "C3i_least_share": 0.4432890408587258,
+    "C3i_asked": 0.11423617122576177,
+    "C3ii_share_below_the_zones_with_noise_exactly_0": 0.0,
+    "C4_dice_on_tail": 0.2425176144689564,
+    "C4_lift_of_l": -0.01591460065979322,
+    "share_of_voxels_with_the_tail_label": 0.27844407353704986,
+    "share_of_bytes_0": 0.040789744200138506,
+    "digests": {
+     "volume": "1c5111a6646e5c1c2599e27ec50a142071c20158409a5f2954169f08fcfc915a",
+     "tail_free": "2013d230548220d59992bf30f73eb56fcd867f6f4327a02e331f77ce14f38422"
+    }
+   },
+   {
+    "script": "volumes/corners.py",
+    "eye": 6001,
+    "q": 0,
+    "instrument_seed": 600100,
+    "generator_seed": [
+     6001,
+     0,
+     2
+    ],
+    "family": "random",
+    "corner": "wide, short grain, weak tail under small vessels, shortest fading, strong noise alike with p 1, sum",
+    "numbers": {
+     "W_um": 40.0,
+     "G_um": 5.0,
+     "m": 0.3,
+     "c_um": 7.5,
+     "D_um": 15.0,
+     "f": 2.0,
+     "composition": "sum",
+     "noise_r": 0.9,
+     "noise_p": 1.0
+    },
+    "passes": {
+     "C1": true,
+     "C2": true,
+     "C3": true,
+     "C4": true
+    },
+    "passes_by_part": {
+     "C2a": true,
+     "C2b": true,
+     "C2c": true,
+     "C3i": true,
+     "C3ii": true
+    },
+    "C1_largest_correlation_of_grain": 0.31488382827192146,
+    "C1_in_the_wording_of_version_2": 0.315786774983059,
+    "C1_largest_correlation_of_tail": 0.9559144130306251,
+    "C2a_largest_rank_correlation_of_neighbours": 0.6813231626197405,
+    "C2b_largest_rank_correlation_three_apart": 0.31713669485671653,
+    "C2_pairs_read": [
+     17,
+     12
+    ],
+    "C2c_zone_noise_mean_and_sd_over_the_chains": [
+     [
+      1.0278,
+      1.0109
+     ],
+     [
+      0.9474,
+      0.9891
+     ]
+    ],
+    "C2c_asked": true,
+    "C3i_least_share": 0.6034452908587258,
+    "C3i_asked": 0.1573537049861496,
+    "C3ii_share_below_the_zones_with_noise_exactly_0": 0.0,
+    "C4_dice_on_tail": 0.02236872909067567,
+    "C4_lift_of_l": -0.012071378317953574,
+    "share_of_voxels_with_the_tail_label": 0.10988086478531855,
+    "share_of_bytes_0": 0.0642651164300554,
+    "digests": {
+     "volume": "44849d36b5f61d5f743a966d428ccf5c8c030bdf371054dd408a2e7ac915e15e",
+     "tail_free": "322c045b17e7a5023bf6503a90a2ef2d5c2b2c7f9ed87a7bf50bbdad848b6722"
+    }
+   },
+   {
+    "script": "volumes/corners.py",
+    "eye": 6001,
+    "q": 0,
+    "instrument_seed": 600100,
+    "generator_seed": [
+     6001,
+     0,
+     2
+    ],
+    "family": "random",
+    "corner": "narrow, short grain, strong tail by calibre, no fading, strong noise alike with p 1.75, sum",
+    "numbers": {
+     "W_um": 9.0,
+     "G_um": 5.0,
+     "m": 1.8,
+     "c_um": 100.0,
+     "D_um": "none",
+     "f": 2.0,
+     "composition": "sum",
+     "noise_r": 0.9,
+     "noise_p": 1.75
+    },
+    "passes": {
+     "C1": true,
+     "C2": true,
+     "C3": true,
+     "C4": true
+    },
+    "passes_by_part": {
+     "C2a": true,
+     "C2b": true,
+     "C2c": true,
+     "C3i": true,
+     "C3ii": true
+    },
+    "C1_largest_correlation_of_grain": 0.23578815038836357,
+    "C1_in_the_wording_of_version_2": 0.16127087025354653,
+    "C1_largest_correlation_of_tail": 0.9458627042701021,
+    "C2a_largest_rank_correlation_of_neighbours": 0.7950931628176718,
+    "C2b_largest_rank_correlation_three_apart": 0.18373812597265135,
+    "C2_pairs_read": [
+     17,
+     12
+    ],
+    "C2c_zone_noise_mean_and_sd_over_the_chains": [
+     [
+      1.0301,
+      1.0151
+     ],
+     [
+      0.9372,
+      0.9894
+     ]
+    ],
+    "C2c_asked": true,
+    "C3i_least_share": 0.5685703774238227,
+    "C3i_asked": 0.14995779951523547,
+    "C3ii_share_below_the_zones_with_noise_exactly_0": 0.0,
+    "C4_dice_on_tail": 0.07300035819280087,
+    "C4_lift_of_l": 0.002659888636257546,
+    "share_of_voxels_with_the_tail_label": 0.6377974322628116,
+    "share_of_bytes_0": 0.06999802523372577,
+    "digests": {
+     "volume": "30cc65d436393114ed69ebdc038567ec15d39f89e95bc68d945f876905afeee3",
+     "tail_free": "02ba8c69782ac2cd277155b443b7b1365a9248bc932d8129a0d0ada64aebbdd4"
+    }
+   },
+   {
+    "script": "volumes/corners.py",
+    "eye": 6001,
+    "q": 0,
+    "instrument_seed": 600100,
+    "generator_seed": [
+     6001,
+     0,
+     3
+    ],
+    "family": "held",
+    "corner": "wide, long grain, strong tail, weak noise alike with p 1",
+    "numbers": {
+     "W_um": 27.0,
+     "G_um": 40.0,
+     "m": 1.4,
+     "c_um": null,
+     "D_um": "none",
+     "f": 0.5,
+     "composition": "sum",
+     "noise_r": 0.9,
+     "noise_p": 1.0
+    },
+    "passes": {
+     "C1": true,
+     "C2": true,
+     "C3": true,
+     "C4": true
+    },
+    "passes_by_part": {
+     "C2a": true,
+     "C2b": true,
+     "C2c": true,
+     "C3i": true,
+     "C3ii": true
+    },
+    "C1_largest_correlation_of_grain": 0.931329623324056,
+    "C1_in_the_wording_of_version_2": 0.9298994947339793,
+    "C1_largest_correlation_of_tail": 0.958815648090478,
+    "C2a_largest_rank_correlation_of_neighbours": 0.6701286963489758,
+    "C2b_largest_rank_correlation_three_apart": 0.294311191355712,
+    "C2_pairs_read": [
+     17,
+     12
+    ],
+    "C2c_zone_noise_mean_and_sd_over_the_chains": [
+     [
+      0.7411,
+      0.5287
+     ],
+     [
+      0.6685,
+      0.4931
+     ]
+    ],
+    "C2c_asked": false,
+    "C3i_least_share": 0.6071784106648199,
+    "C3i_asked": 0.15785956977146814,
+    "C3ii_share_below_the_zones_with_noise_exactly_0": 0.0,
+    "C4_dice_on_tail": 0.11335506936684217,
+    "C4_lift_of_l": -0.0030499721569283156,
+    "share_of_voxels_with_the_tail_label": 0.5729405622403048,
+    "share_of_bytes_0": 0.05115591456024931,
+    "digests": {
+     "volume": "3d00f6d7453bdfe0e62ab99b804bbd2b0e01f01dfb337f355b5e85f397de2bae",
+     "tail_free": "a12f7501d646c253a00b86f0821062095f4d46086850781603dec7f43cf637a5"
+    }
+   },
+   {
+    "script": "volumes/corners.py",
+    "eye": 6001,
+    "q": 0,
+    "instrument_seed": 600100,
+    "generator_seed": [
+     6001,
+     0,
+     3
+    ],
+    "family": "held",
+    "corner": "narrow, long grain, strong tail, weak noise alike with p 1.75",
+    "numbers": {
+     "W_um": 9.0,
+     "G_um": 40.0,
+     "m": 1.4,
+     "c_um": null,
+     "D_um": "none",
+     "f": 0.5,
+     "composition": "sum",
+     "noise_r": 0.9,
+     "noise_p": 1.75
+    },
+    "passes": {
+     "C1": true,
+     "C2": true,
+     "C3": true,
+     "C4": true
+    },
+    "passes_by_part": {
+     "C2a": true,
+     "C2b": true,
+     "C2c": true,
+     "C3i": true,
+     "C3ii": true
+    },
+    "C1_largest_correlation_of_grain": 0.9269318773658268,
+    "C1_in_the_wording_of_version_2": 0.9201127703363794,
+    "C1_largest_correlation_of_tail": 0.91796918940989,
+    "C2a_largest_rank_correlation_of_neighbours": 0.7894186092506422,
+    "C2b_largest_rank_correlation_three_apart": 0.1628104113133582,
+    "C2_pairs_read": [
+     17,
+     12
+    ],
+    "C2c_zone_noise_mean_and_sd_over_the_chains": [
+     [
+      0.7427,
+      0.5319
+     ],
+     [
+      0.6621,
+      0.4961
+     ]
+    ],
+    "C2c_asked": false,
+    "C3i_least_share": 0.5713729224376731,
+    "C3i_asked": 0.14987123441828254,
+    "C3ii_share_below_the_zones_with_noise_exactly_0": 0.0,
+    "C4_dice_on_tail": 0.13242917475220428,
+    "C4_lift_of_l": 0.006134552436684759,
+    "share_of_voxels_with_the_tail_label": 0.6716051603618421,
+    "share_of_bytes_0": 0.07548070680401663,
+    "digests": {
+     "volume": "99eb454f00fecd4f2ea6bfa8bd51da7e1e8bc267bfde2c5d650b4fe88cac30b9",
+     "tail_free": "9450ebfe38b54e097208d5d08f9bdc6cd7788f1dcc4fa8b3fc2ed0e74ae00083"
+    }
+   },
+   {
+    "script": "volumes/corners.py",
+    "eye": 6001,
+    "q": 0,
+    "instrument_seed": 600100,
+    "generator_seed": [
+     6001,
+     0,
+     3
+    ],
+    "family": "held",
+    "corner": "wide, long grain, weak tail, strong noise anew",
+    "numbers": {
+     "W_um": 27.0,
+     "G_um": 40.0,
+     "m": 0.6,
+     "c_um": null,
+     "D_um": "none",
+     "f": 2.0,
+     "composition": "sum",
+     "noise_r": 0.0,
+     "noise_p": 1.3226915787785312
+    },
+    "passes": {
+     "C1": true,
+     "C2": true,
+     "C3": true,
+     "C4": true
+    },
+    "passes_by_part": {
+     "C2a": true,
+     "C2b": true,
+     "C2c": true,
+     "C3i": true,
+     "C3ii": true
+    },
+    "C1_largest_correlation_of_grain": 0.9325968719779056,
+    "C1_in_the_wording_of_version_2": 0.929899493973659,
+    "C1_largest_correlation_of_tail": 0.9588156481752576,
+    "C2a_largest_rank_correlation_of_neighbours": 0.02099597155717605,
+    "C2b_largest_rank_correlation_three_apart": 0.01116685922462024,
+    "C2_pairs_read": [
+     17,
+     12
+    ],
+    "C2c_zone_noise_mean_and_sd_over_the_chains": [
+     [
+      0.7188,
+      0.5259
+     ],
+     [
+      0.6906,
+      0.4863
+     ]
+    ],
+    "C2c_asked": false,
+    "C3i_least_share": 0.44494459833795014,
+    "C3i_asked": 0.11410632358033242,
+    "C3ii_share_below_the_zones_with_noise_exactly_0": 0.0,
+    "C4_dice_on_tail": 0.05716792917887239,
+    "C4_lift_of_l": -0.007302338310988699,
+    "share_of_voxels_with_the_tail_label": 0.4560742999047784,
+    "share_of_bytes_0": 0.06828024909106649,
+    "digests": {
+     "volume": "2cf43427ee24c998c5bca63bccb5b61e3b21e03d0ba7c5dac5b949a303d02508",
+     "tail_free": "8beb078f7a2d0d9a1a293a863c8b0a87291c03d49c646d476f3c52cc9da02527"
+    }
+   },
+   {
+    "script": "volumes/corners.py",
+    "eye": 6001,
+    "q": 0,
+    "instrument_seed": 600100,
+    "generator_seed": [
+     6001,
+     0,
+     3
+    ],
+    "family": "held",
+    "corner": "narrow, short grain, weak tail, strong noise alike with p 1.75",
+    "numbers": {
+     "W_um": 9.0,
+     "G_um": 5.0,
+     "m": 0.6,
+     "c_um": null,
+     "D_um": "none",
+     "f": 2.0,
+     "composition": "sum",
+     "noise_r": 0.9,
+     "noise_p": 1.75
+    },
+    "passes": {
+     "C1": true,
+     "C2": true,
+     "C3": true,
+     "C4": true
+    },
+    "passes_by_part": {
+     "C2a": true,
+     "C2b": true,
+     "C2c": true,
+     "C3i": true,
+     "C3ii": true
+    },
+    "C1_largest_correlation_of_grain": 0.25381174321859623,
+    "C1_in_the_wording_of_version_2": 0.1887968075489729,
+    "C1_largest_correlation_of_tail": 0.8811776630979495,
+    "C2a_largest_rank_correlation_of_neighbours": 0.7894186092506422,
+    "C2b_largest_rank_correlation_three_apart": 0.1628104113133582,
+    "C2_pairs_read": [
+     17,
+     12
+    ],
+    "C2c_zone_noise_mean_and_sd_over_the_chains": [
+     [
+      0.7427,
+      0.5319
+     ],
+     [
+      0.6621,
+      0.4961
+     ]
+    ],
+    "C2c_asked": false,
+    "C3i_least_share": 0.5713729224376731,
+    "C3i_asked": 0.14987123441828254,
+    "C3ii_share_below_the_zones_with_noise_exactly_0": 0.0,
+    "C4_dice_on_tail": 0.060989984032515605,
+    "C4_lift_of_l": -0.0021589577375668023,
+    "share_of_voxels_with_the_tail_label": 0.614587165642313,
+    "share_of_bytes_0": 0.0737122089248615,
+    "digests": {
+     "volume": "731d51f067d8b50dcab55726be76b240203204ce97cd0dd06f727916216026ab",
+     "tail_free": "a64f4d746623b123c9f951e0810ecaeba05e14c3847f555cceae9d5c2654eff4"
+    }
+   }
+  ]
+ },
+ "time_memory_bytes": {
+  "as_built": {
+   "processes": 2,
+   "seconds_open_eye": [
+    1.4,
+    1.44
+   ],
+   "seconds_first_scan": [
+    7.14,
+    8.89
+   ],
+   "seconds_further_scan": [
+    1.69,
+    1.7
+   ],
+   "peak_mb": [
+    720.3,
+    724.0
+   ],
+   "file_bytes": [
+    1240499,
+    1240816
+   ],
+   "same_bytes_from_two_processes": true,
+   "file_sha256_q0_q1": [
+    "d272992a52193ab69c983ffa5c07339f7955749d7e99d7c2c137fc59561045ef",
+    "90b91ce8749a28bb22ce12912b6d8b8b92ecebf856d39e7d8141d1b4549d07ef"
+   ],
+   "maker_sha256": [
+    "6c91b717d94f667e91f680545d45e337bcfd1e0483f12f8d3c9df64ae1cfc1f0"
+   ]
+  },
+  "fixed": {
+   "processes": 2,
+   "seconds_open_eye": [
+    1.44,
+    1.94
+   ],
+   "seconds_first_scan": [
+    8.87,
+    9.99
+   ],
+   "seconds_further_scan": [
+    1.21,
+    1.47
+   ],
+   "peak_mb": [
+    900.6,
+    907.1
+   ],
+   "file_bytes": [
+    1357394,
+    1357507
+   ],
+   "same_bytes_from_two_processes": true,
+   "file_sha256_q0_q1": [
+    "b1e7dc89af43203b35ebf8d480ca6f62a8d65ca58e6e5024c5340f82bf65e697",
+    "0e9c80d863a2c9b37ad82e5f29985b59628c18678c24dca825f8bc0031224dd3"
+   ],
+   "maker_sha256": [
+    "6c91b717d94f667e91f680545d45e337bcfd1e0483f12f8d3c9df64ae1cfc1f0"
+   ]
+  },
+  "random": {
+   "processes": 2,
+   "seconds_open_eye": [
+    1.47,
+    1.75
+   ],
+   "seconds_first_scan": [
+    7.83,
+    9.25
+   ],
+   "seconds_further_scan": [
+    1.19,
+    1.3
+   ],
+   "peak_mb": [
+    902.4,
+    904.8
+   ],
+   "file_bytes": [
+    1263200,
+    1264046
+   ],
+   "same_bytes_from_two_processes": true,
+   "file_sha256_q0_q1": [
+    "6f748ecbd46035df60c34c8b987873320acbb60913bb67a2f16803bbb7c027f4",
+    "1ce65301f73c4c7cb4cc1642b3c1dbc227e87de8da428371636a0554a811473f"
+   ],
+   "maker_sha256": [
+    "6c91b717d94f667e91f680545d45e337bcfd1e0483f12f8d3c9df64ae1cfc1f0"
+   ]
+  },
+  "held": {
+   "processes": 2,
+   "seconds_open_eye": [
+    1.39,
+    1.52
+   ],
+   "seconds_first_scan": [
+    10.02,
+    10.06
+   ],
+   "seconds_further_scan": [
+    2.76,
+    2.88
+   ],
+   "peak_mb": [
+    859.9,
+    862.6
+   ],
+   "file_bytes": [
+    1176556,
+    1220415
+   ],
+   "same_bytes_from_two_processes": true,
+   "file_sha256_q0_q1": [
+    "e560fc9dbef5dcee19f7370697c602d71647669aa0008705dc9765f6e5321af4",
+    "88881fd1f429ccaee7bb438a8a47bdab48f38cf9f6b6c4ff06fec5bfd0607aac"
+   ],
+   "maker_sha256": [
+    "6c91b717d94f667e91f680545d45e337bcfd1e0483f12f8d3c9df64ae1cfc1f0"
+   ]
+  },
+  "random_notail": {
+   "processes": 2,
+   "seconds_open_eye": [
+    1.37,
+    1.6
+   ],
+   "seconds_first_scan": [
+    8.67,
+    8.68
+   ],
+   "seconds_further_scan": [
+    1.22,
+    1.23
+   ],
+   "peak_mb": [
+    890.4,
+    913.0
+   ],
+   "file_bytes": [
+    1115314,
+    1164578
+   ],
+   "same_bytes_from_two_processes": true,
+   "file_sha256_q0_q1": [
+    "291c4ac24392dd910e0a0304912342ce544fc34e566ad4abfa489d8f02a4cfc2",
+    "5093afd37d41fa7f9a953d65aa4f8ab34f4e19db60f7c2f3339426f241b5be2d"
+   ],
+   "maker_sha256": [
+    "6c91b717d94f667e91f680545d45e337bcfd1e0483f12f8d3c9df64ae1cfc1f0"
+   ]
+  }
+ }
+}

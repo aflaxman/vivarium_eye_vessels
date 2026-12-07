@@ -1,0 +1,7 @@
+Sat Dec  5 07:28:20 UTC 2026
+6003 2 random C1+C2+C3+C4+C2a+C2b+C2c+C3i+C3ii+ largest difference 7.77e-16 in C1 in the wording of version 2 C1 0.9209 C2a 0.4794 b 0.0323 c [(1.0282, 1.0328), (0.9515, 0.9961)] C3i 0.498/0.134 ii 0.0 C4 dice 0.223 lift -0.0111
+6002 4 random C1+C2+C3+C4+C2a+C2b+C2c+C3i+C3ii+ largest difference 6.66e-16 in C1 in the wording of version 2 C1 0.9134 C2a 0.1266 b -0.0025 c [(1.0215, 1.0284), (0.9673, 0.9944)] C3i 0.454/0.120 ii 0.0 C4 dice 0.073 lift -0.0045
+6005 4 random C1+C2+C3+C4+C2a+C2b+C2c+C3i+C3ii+ largest difference 8.88e-16 in C1 in the wording of version 2 C1 0.9317 C2a 0.1486 b 0.0042 c [(1.0172, 1.0332), (0.9736, 0.9981)] C3i 0.442/0.127 ii 0.0 C4 dice 0.010 lift -0.0066
+6001 4 random C1+C2+C3+C4+C2a+C2b+C2c+C3i+C3ii+ largest difference 5.55e-17 in C1 in the wording of version 2 C1 0.3562 C2a 0.7036 b 0.2385 c [(1.0238, 1.0106), (0.9491, 1.0003)] C3i 0.573/0.151 ii 0.0 C4 dice 0.038 lift -0.0128
+exit 0
+Sat Dec  5 07:29:17 UTC 2026

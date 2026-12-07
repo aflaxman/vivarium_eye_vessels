@@ -1,0 +1,783 @@
+{
+ "harness": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/check/tree/harness",
+ "before": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/check/tree_as_it_stands/harness",
+ "started": "2026-12-05T14:46:32Z",
+ "by_the_command": {
+  "kinds": 18,
+  "cuts": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "folders": 69,
+  "prints_compared": 146,
+  "processes": 292,
+  "dry_runs_compared_with_the_one_time_masked": 69,
+  "different_prints_among_them": 117,
+  "differ": [
+   {
+    "kind": "no file yet",
+    "cut": 0,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "no file yet",
+    "cut": 1,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "no file yet",
+    "cut": 2,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "no file yet",
+    "cut": 3,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "no arm late",
+    "cut": 0,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "no arm late",
+    "cut": 1,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "no arm late",
+    "cut": 2,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "no arm late",
+    "cut": 3,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "R late alone",
+    "cut": 0,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "R late alone",
+    "cut": 1,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "R late alone",
+    "cut": 2,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "R late alone",
+    "cut": 3,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "H late alone",
+    "cut": 0,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "H late alone",
+    "cut": 1,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "H late alone",
+    "cut": 2,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "H late alone",
+    "cut": 3,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "N late alone",
+    "cut": 0,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "N late alone",
+    "cut": 1,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "N late alone",
+    "cut": 2,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "N late alone",
+    "cut": 3,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "Z late alone",
+    "cut": 0,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "Z late alone",
+    "cut": 1,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "Z late alone",
+    "cut": 2,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "Z late alone",
+    "cut": 3,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "X late alone",
+    "cut": 0,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "X late alone",
+    "cut": 1,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "X late alone",
+    "cut": 2,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "X late alone",
+    "cut": 3,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "R0 late alone",
+    "cut": 0,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "R0 late alone",
+    "cut": 1,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "R0 late alone",
+    "cut": 2,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "R0 late alone",
+    "cut": 3,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "2D-V late alone",
+    "cut": 0,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "2D-V late alone",
+    "cut": 1,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "2D-V late alone",
+    "cut": 2,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "2D-V late alone",
+    "cut": 3,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "2D-P late alone",
+    "cut": 0,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "2D-P late alone",
+    "cut": 1,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "2D-P late alone",
+    "cut": 2,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "2D-P late alone",
+    "cut": 3,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "H and N late",
+    "cut": 0,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "H and N late",
+    "cut": 1,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "H and N late",
+    "cut": 2,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "H and N late",
+    "cut": 3,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "X and 2D-V late",
+    "cut": 0,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "X and 2D-V late",
+    "cut": 1,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "X and 2D-V late",
+    "cut": 2,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "X and 2D-V late",
+    "cut": 3,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "N, Z and R0 late",
+    "cut": 0,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "N, Z and R0 late",
+    "cut": 1,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "N, Z and R0 late",
+    "cut": 2,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "N, Z and R0 late",
+    "cut": 3,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "every arm late",
+    "cut": 0,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "every arm late",
+    "cut": 1,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "every arm late",
+    "cut": 2,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "every arm late",
+    "cut": 3,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "Z not checked, 2D-P late",
+    "cut": 0,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "Z not checked, 2D-P late",
+    "cut": 1,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "Z not checked, 2D-P late",
+    "cut": 2,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "Z not checked, 2D-P late",
+    "cut": 3,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "R late, the word at 4,000 steps written",
+    "cut": 0,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "R late, the word at 4,000 steps written",
+    "cut": 1,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "R late, the word at 4,000 steps written",
+    "cut": 2,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "R late, the word at 4,000 steps written",
+    "cut": 3,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "ended, with records and step 11 written down",
+    "cut": 0,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "ended, with records and step 11 written down",
+    "cut": 1,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "ended, with records and step 11 written down",
+    "cut": 2,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "ended, with records and step 11 written down",
+    "cut": 3,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   },
+   {
+    "kind": "two cuts by a budget",
+    "cut": 0,
+    "option": "--dry-run",
+    "clock_held": false,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stderr": ""
+   }
+  ]
+ },
+ "seconds": 203.0
+}
+exit 1
+Sat Dec  5 14:49:55 UTC 2026

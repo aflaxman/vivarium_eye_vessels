@@ -1,0 +1,15 @@
+--- tree/harness/run_queue.py
++++ run_queue.py with fault m2_not_checked_read_from_at_4000
+@@ -399,7 +399,11 @@
+     An arm that was trained again for another row keeps its runs of 2,000 steps, and a
+     row whose own arms were all trained out reads those."""
+     path = places.runs_root() / "trained_out.json"
+-    words = (json.loads(path.read_text()) if path.exists() else {}).get("at_2000", {})
++    held = json.loads(path.read_text()) if path.exists() else {}
++    words = dict(held.get("at_2000", {}))
++    for name, found in held.get("at_4000", {}).items():
++        if words.get(name, {}).get("word") == "not checked":
++            words[name] = found
+     late = {name for name, found in words.items() if found["word"] == "not trained out"}
+     return TWIN if late & set(places.READINGS[reading]) else STEPS
+ 

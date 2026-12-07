@@ -1,0 +1,975 @@
+{
+ "experiment": "E35",
+ "design": {
+  "file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/e35_design/judge/design.md",
+  "sha256": "b2ee8f9c2059639549d698fcd0c3aa264a816c1ce660b73086b49b3f5e56c5cd",
+  "facts": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/e35_design/scout/facts.md",
+  "facts_sha256": "917c7276bcad933f7fd462ee4d3283d574a1a33a507d239d8d51790dbb0cf7fa"
+ },
+ "first_addendum_sha256": "83fdcc91976573661a42b2820d7e011448468e20cfe5a6aaf0f288628fb4c20b",
+ "second_addendum_sha256": "0df52a6dc423f4b83f8d86eceacc6ae8dd3231bbbc20908c554cf5177daf6794",
+ "third_addendum_sha256": "0bbb0227df0e2b64f8dcc6e97d91eaeacb7d30609126f7e50f2cd8149d365c3d",
+ "fourth_addendum_sha256": "a1f381caf6b2a68a956889b0ffd339c536c01fb4ca31c0e5db9772c6551881f0",
+ "tests": [
+  "octa500_3m"
+ ],
+ "k": 5,
+ "nets": {
+  "unet": {
+   "channels": [
+    16,
+    32,
+    64
+   ],
+   "parameters": 118305,
+   "what": "the harness's small U-Net, models.SmallUNet((16, 32, 64))"
+  },
+  "unet_w32": {
+   "channels": [
+    32,
+    64,
+    128
+   ],
+   "parameters": 471617,
+   "what": "the same class with twice the widths, models.SmallUNet((32, 64, 128)); registered by name in the experiment's process"
+  }
+ },
+ "net_order": [
+  "unet_w32",
+  "unet"
+ ],
+ "inits": [
+  "scratch",
+  "scratch_b",
+  "U_s0",
+  "U_s1",
+  "N_s0",
+  "N_s1",
+  "C1_s0",
+  "C1_s1",
+  "C2_s0",
+  "C2_s1"
+ ],
+ "sim_sets": {
+  "U": {
+   "kind": "project",
+   "draw_of_its_kind": 1,
+   "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/sets/U/g1lumen_units_inner",
+   "fingerprint": "c2d8ab1401a39b90cbe8a239f6cc761a",
+   "n_train": 87,
+   "n_select": 9,
+   "what": "this project's set U of the tree experiment (engine as it is, 24 eyes 6501 to 6524, large-vessel label cut by lumen)"
+  },
+  "N": {
+   "kind": "project",
+   "draw_of_its_kind": 2,
+   "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/verify/work/null2/sets/U/g1lumen_units_inner",
+   "fingerprint": "2b2e93b027b02dcaf248d7402cd27f41",
+   "n_train": 87,
+   "n_select": 9,
+   "what": "this project's null set: the same eyes and trees as U; capillary bed, added traits and noise drawn again (the tree experiment's check)"
+  },
+  "C1": {
+   "kind": "curves",
+   "draw_of_its_kind": 1,
+   "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/simsets/null_curves",
+   "fingerprint": "28e5347a35c0a5c411b57ba482437c3c",
+   "n_train": 270,
+   "n_select": 30,
+   "what": "random curves, seed 20261203 (the harness's null set, make_null_set.py)"
+  },
+  "C2": {
+   "kind": "curves",
+   "draw_of_its_kind": 2,
+   "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/build/sets/null_curves_b",
+   "fingerprint": "cd197f011a37e12ce63b9c7237c84c29",
+   "n_train": 270,
+   "n_select": 30,
+   "what": "random curves, second draw, seed 20261204, made by this experiment with the same function"
+  }
+ },
+ "starts": {
+  "octa500_3m": {
+   "unet": {
+    "U_s0": {
+     "origin": "saved",
+     "set": "U",
+     "seed": 0,
+     "file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/weights/tbt__tbt_U_g1lumen_units_inner__octa500_3m__unet__s0.pt",
+     "sha256": "930f7e7ff8309e8f6742cbb902296e80a9c3b5f285d9ad5ef03004b36530d01c",
+     "record": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/runs/tbt__tbt_U_g1lumen_units_inner__octa500_3m__unet__s0.json",
+     "record_kind": "tree_builder",
+     "zero_threshold": 0.1
+    },
+    "U_s1": {
+     "origin": "saved",
+     "set": "U",
+     "seed": 1,
+     "file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/weights/tbt__tbt_U_g1lumen_units_inner__octa500_3m__unet__s1.pt",
+     "sha256": "7e0a5730f328da9ae17a9b47142719fde271b5967cfa0fc16acaf472f7a94709",
+     "record": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/runs/tbt__tbt_U_g1lumen_units_inner__octa500_3m__unet__s1.json",
+     "record_kind": "tree_builder",
+     "zero_threshold": 0.1
+    },
+    "N_s0": {
+     "origin": "saved",
+     "set": "N",
+     "seed": 0,
+     "file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/verify/work/trainings/null2_octa500_3m_s0.pt",
+     "sha256": "cf06242062317491bfc9d1e7794295d56a4a765d4d2df7d8e1ce1edd1a35bf5b",
+     "record": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/verify/work/trainings/null2_octa500_3m_s0.json",
+     "record_kind": "tree_check",
+     "zero_threshold": 0.2
+    },
+    "N_s1": {
+     "origin": "saved",
+     "set": "N",
+     "seed": 1,
+     "file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/verify/work/trainings/null2_octa500_3m_s1.pt",
+     "sha256": "918e8beb730e8735a38a69edad356edb34e2b4a3454e55133ec0fd48a30e5080",
+     "record": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/verify/work/trainings/null2_octa500_3m_s1.json",
+     "record_kind": "tree_check",
+     "zero_threshold": 0.2
+    },
+    "C1_s0": {
+     "origin": "saved",
+     "set": "C1",
+     "seed": 0,
+     "file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/weights/nullcurves__octa500_3m__unet__s0.pt",
+     "sha256": "c9d013eb79b65d70d31870cdb7c5375c695b4b60908d500490a11e5379acf951",
+     "record": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/runs_dev/dev__sim__nullcurves__octa500_3m__unet__s0.json",
+     "record_kind": "harness_dev",
+     "zero_threshold": 0.45
+    },
+    "C1_s1": {
+     "origin": "saved",
+     "set": "C1",
+     "seed": 1,
+     "file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/weights/nullcurves__octa500_3m__unet__s1.pt",
+     "sha256": "7a794b8c4a77cb64ca06eb80c1d55187fc339eb4b5f62d7a63c92deee373e627",
+     "record": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/runs_dev/dev__sim__nullcurves__octa500_3m__unet__s1.json",
+     "record_kind": "harness_dev",
+     "zero_threshold": 0.45
+    },
+    "C2_s0": {
+     "origin": "made",
+     "set": "C2",
+     "seed": 0
+    },
+    "C2_s1": {
+     "origin": "made",
+     "set": "C2",
+     "seed": 1
+    }
+   },
+   "unet_w32": {
+    "U_s0": {
+     "origin": "made",
+     "set": "U",
+     "seed": 0
+    },
+    "U_s1": {
+     "origin": "made",
+     "set": "U",
+     "seed": 1
+    },
+    "N_s0": {
+     "origin": "made",
+     "set": "N",
+     "seed": 0
+    },
+    "N_s1": {
+     "origin": "made",
+     "set": "N",
+     "seed": 1
+    },
+    "C1_s0": {
+     "origin": "made",
+     "set": "C1",
+     "seed": 0
+    },
+    "C1_s1": {
+     "origin": "made",
+     "set": "C1",
+     "seed": 1
+    },
+    "C2_s0": {
+     "origin": "made",
+     "set": "C2",
+     "seed": 0
+    },
+    "C2_s1": {
+     "origin": "made",
+     "set": "C2",
+     "seed": 1
+    }
+   }
+  }
+ },
+ "untrained": {
+  "unet": {
+   "scratch_b": {
+    "0": {
+     "seed": 7000,
+     "file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/build/untrained/untrained__unet__seed7000.pt",
+     "sha256": "bf0174387b94ed49bf153752e014fcafa14d30bef9fd00047c6de84f44368a1f"
+    },
+    "1": {
+     "seed": 7001,
+     "file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/build/untrained/untrained__unet__seed7001.pt",
+     "sha256": "34b0caa5bec84d104d04ce6c4e87a5cc06630eaf38a8d23453c0e3df9f3bfeb3"
+    },
+    "2": {
+     "seed": 7002,
+     "file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/build/untrained/untrained__unet__seed7002.pt",
+     "sha256": "ee658ff44b112b38e60cebc7aad6e4a6dd8392bd5429151dbd698fbaf4fc8540"
+    },
+    "3": {
+     "seed": 7003,
+     "file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/build/untrained/untrained__unet__seed7003.pt",
+     "sha256": "fb48446a1175a6aa4256187819c6799b5b9017d267c6ea4802cafec7197873b1"
+    },
+    "4": {
+     "seed": 7004,
+     "file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/build/untrained/untrained__unet__seed7004.pt",
+     "sha256": "f534f19e2fa1d0d523c1db3105f3b69e4b32bd93d98b42319e079a5e0f9c41e7"
+    },
+    "5": {
+     "seed": 7005,
+     "file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/build/untrained/untrained__unet__seed7005.pt",
+     "sha256": "7a357f9d95995f776b1d7cb1ef78fe0c0acb4b89e487b352ffef45ba786a8aa0"
+    }
+   },
+   "scratch_as_file": {
+    "0": {
+     "seed": 100,
+     "file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/build/untrained/untrained__unet__seed100.pt",
+     "sha256": "903d865144c2344c7499a215faadf43c98d2112ac6250e1ac2dc8aa9425d6539"
+    }
+   }
+  },
+  "unet_w32": {
+   "scratch_b": {
+    "0": {
+     "seed": 7000,
+     "file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/build/untrained/untrained__unet_w32__seed7000.pt",
+     "sha256": "c0df6ffa2805a3897dfa5ef25b32e607f047b7e9508f76713884661cc6926042"
+    },
+    "1": {
+     "seed": 7001,
+     "file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/build/untrained/untrained__unet_w32__seed7001.pt",
+     "sha256": "ed3220553941a5e58adafe94ee84d50a4b7e4b2cb180decea317b6e0be824268"
+    },
+    "2": {
+     "seed": 7002,
+     "file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/build/untrained/untrained__unet_w32__seed7002.pt",
+     "sha256": "9c7608a300d2bafb5884cd91ff2a9558699bd16d6c065569ccb6b3b8d722b9d2"
+    },
+    "3": {
+     "seed": 7003,
+     "file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/build/untrained/untrained__unet_w32__seed7003.pt",
+     "sha256": "79a19fb66208ea39d9ecf7e8c19d32bc286d48f8477d5915dbf50cee287ed768"
+    },
+    "4": {
+     "seed": 7004,
+     "file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/build/untrained/untrained__unet_w32__seed7004.pt",
+     "sha256": "c06e8fd2003aa96682c0dea28dd3fb92dc3cf1e6e88250ea39d4a214d0ca749f"
+    },
+    "5": {
+     "seed": 7005,
+     "file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/build/untrained/untrained__unet_w32__seed7005.pt",
+     "sha256": "d54818d836c8839f7c0b23b0bb7992f61184991f68df1b3350663343a034463c"
+    }
+   }
+  }
+ },
+ "draws": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "steps": {
+  "5": 600
+ },
+ "window_px": 64,
+ "batch": 4,
+ "lr_scratch": 0.002,
+ "lr_finetune": 0.0003,
+ "seed_base": 100,
+ "threads": 1,
+ "pretraining": {
+  "steps": 2000,
+  "lr": 0.002,
+  "window_px": 96,
+  "batch": 4,
+  "seeds": [
+   0,
+   1
+  ],
+  "threshold_from": "the last tenth of the set's sorted pictures",
+  "scored": "the ten validation eyes"
+ },
+ "variants": {
+  "fast": {
+   "what": "every arm at 0.002, the harness's rate of training from scratch; 600 steps",
+   "steps_factor": 1,
+   "lr_scratch": 0.002,
+   "lr_pretrained": 0.002,
+   "inits": "all"
+  },
+  "slow": {
+   "what": "every arm at 0.0003, the harness's rate of training further; 600 steps",
+   "steps_factor": 1,
+   "lr_scratch": 0.0003,
+   "lr_pretrained": 0.0003,
+   "inits": "all"
+  },
+  "fastlong": {
+   "what": "training from scratch at 0.002 with twice the steps: the harness's schedule over 1,200 steps",
+   "steps_factor": 2,
+   "lr_scratch": 0.002,
+   "lr_pretrained": 0.002,
+   "inits": [
+    "scratch"
+   ]
+  }
+ },
+ "blocks": [
+  {
+   "name": "G0: the gate",
+   "group": "G0",
+   "kind": "gate",
+   "test": "octa500_3m",
+   "jobs": [
+    {
+     "kind": "few",
+     "variant": "fast",
+     "draw": 0,
+     "init": "scratch",
+     "net": "unet"
+    },
+    {
+     "kind": "few",
+     "variant": "fast",
+     "draw": 0,
+     "init": "scratch_as_file",
+     "net": "unet"
+    },
+    {
+     "kind": "pre",
+     "set": "U",
+     "seed": 0,
+     "net": "unet"
+    },
+    {
+     "kind": "few",
+     "variant": "fast",
+     "draw": 0,
+     "init": "scratch",
+     "net": "unet_w32"
+    },
+    {
+     "kind": "few",
+     "variant": "fast",
+     "draw": 0,
+     "init": "scratch_b",
+     "net": "unet_w32"
+    }
+   ]
+  },
+  {
+   "name": "P1: the pre-trainings",
+   "group": "P1",
+   "kind": "pre",
+   "test": "octa500_3m",
+   "jobs": [
+    [
+     "U",
+     0,
+     "unet_w32"
+    ],
+    [
+     "C1",
+     0,
+     "unet_w32"
+    ],
+    [
+     "N",
+     0,
+     "unet_w32"
+    ],
+    [
+     "C2",
+     0,
+     "unet_w32"
+    ],
+    [
+     "U",
+     1,
+     "unet_w32"
+    ],
+    [
+     "C1",
+     1,
+     "unet_w32"
+    ],
+    [
+     "N",
+     1,
+     "unet_w32"
+    ],
+    [
+     "C2",
+     1,
+     "unet_w32"
+    ],
+    [
+     "C2",
+     0,
+     "unet"
+    ],
+    [
+     "C2",
+     1,
+     "unet"
+    ]
+   ]
+  },
+  {
+   "name": "Z: no label, eight networks of each size",
+   "group": "Z",
+   "kind": "zero",
+   "test": "octa500_3m",
+   "nets": [
+    "unet_w32",
+    "unet"
+   ],
+   "inits": [
+    "U_s0",
+    "U_s1",
+    "N_s0",
+    "N_s1",
+    "C1_s0",
+    "C1_s1",
+    "C2_s0",
+    "C2_s1"
+   ]
+  },
+  {
+   "name": "A5: fast, draws 0-2, both sizes: scratch, scratch_b, the eight starts",
+   "group": "A5",
+   "test": "octa500_3m",
+   "k": 5,
+   "draws": [
+    0,
+    1,
+    2
+   ],
+   "nets": [
+    "unet_w32",
+    "unet"
+   ],
+   "cells": [
+    [
+     "fast",
+     "scratch"
+    ],
+    [
+     "fast",
+     "scratch_b"
+    ],
+    [
+     "fast",
+     "U_s0"
+    ],
+    [
+     "fast",
+     "U_s1"
+    ],
+    [
+     "fast",
+     "N_s0"
+    ],
+    [
+     "fast",
+     "N_s1"
+    ],
+    [
+     "fast",
+     "C1_s0"
+    ],
+    [
+     "fast",
+     "C1_s1"
+    ],
+    [
+     "fast",
+     "C2_s0"
+    ],
+    [
+     "fast",
+     "C2_s1"
+    ]
+   ]
+  },
+  {
+   "name": "L5: fastlong, draws 0-2, both sizes: scratch",
+   "group": "L5",
+   "test": "octa500_3m",
+   "k": 5,
+   "draws": [
+    0,
+    1,
+    2
+   ],
+   "nets": [
+    "unet_w32",
+    "unet"
+   ],
+   "cells": [
+    [
+     "fastlong",
+     "scratch"
+    ]
+   ]
+  },
+  {
+   "name": "A5b: fast, draws 3-5, both sizes: scratch, scratch_b, U_s0, U_s1, N_s0, N_s1",
+   "group": "A5b",
+   "test": "octa500_3m",
+   "k": 5,
+   "draws": [
+    3,
+    4,
+    5
+   ],
+   "nets": [
+    "unet_w32",
+    "unet"
+   ],
+   "cells": [
+    [
+     "fast",
+     "scratch"
+    ],
+    [
+     "fast",
+     "scratch_b"
+    ],
+    [
+     "fast",
+     "U_s0"
+    ],
+    [
+     "fast",
+     "U_s1"
+    ],
+    [
+     "fast",
+     "N_s0"
+    ],
+    [
+     "fast",
+     "N_s1"
+    ]
+   ]
+  },
+  {
+   "name": "S5q: slow, draws 0-2, both sizes: the eight starts",
+   "group": "S5q",
+   "test": "octa500_3m",
+   "k": 5,
+   "draws": [
+    0,
+    1,
+    2
+   ],
+   "nets": [
+    "unet_w32",
+    "unet"
+   ],
+   "cells": [
+    [
+     "slow",
+     "U_s0"
+    ],
+    [
+     "slow",
+     "U_s1"
+    ],
+    [
+     "slow",
+     "N_s0"
+    ],
+    [
+     "slow",
+     "N_s1"
+    ],
+    [
+     "slow",
+     "C1_s0"
+    ],
+    [
+     "slow",
+     "C1_s1"
+    ],
+    [
+     "slow",
+     "C2_s0"
+    ],
+    [
+     "slow",
+     "C2_s1"
+    ]
+   ]
+  },
+  {
+   "name": "S5s: slow, draws 0-2, both sizes: scratch, scratch_b",
+   "group": "S5s",
+   "test": "octa500_3m",
+   "k": 5,
+   "draws": [
+    0,
+    1,
+    2
+   ],
+   "nets": [
+    "unet_w32",
+    "unet"
+   ],
+   "cells": [
+    [
+     "slow",
+     "scratch"
+    ],
+    [
+     "slow",
+     "scratch_b"
+    ]
+   ]
+  }
+ ],
+ "gate": {
+  "scratch_loss_last_max": 0.45,
+  "pretraining_loss_last_max": 0.31,
+  "first_wide_pretraining": [
+   "U",
+   0,
+   "unet_w32"
+  ],
+  "pretraining_check": {
+   "set": "U",
+   "seed": 0,
+   "net": "unet",
+   "sha256": "930f7e7ff8309e8f6742cbb902296e80a9c3b5f285d9ad5ef03004b36530d01c"
+  },
+  "planted_cell_record": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/runs/draws__fast__octa500_3m__unet__k5__d0__scratch.json"
+ },
+ "made_again": {
+  "net": "unet",
+  "draws": [
+   0,
+   1,
+   2
+  ],
+  "variants": [
+   "fast",
+   "slow"
+  ],
+  "records": {
+   "octa500_3m": {
+    "scratch": {
+     "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/runs",
+     "name": "draws__{variant}__octa500_3m__unet__k5__d{draw}__scratch"
+    },
+    "U_s0": {
+     "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/runs",
+     "name": "draws__{variant}__octa500_3m__unet__k5__d{draw}__U_s0"
+    },
+    "U_s1": {
+     "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/runs",
+     "name": "draws__{variant}__octa500_3m__unet__k5__d{draw}__U_s1"
+    },
+    "N_s0": {
+     "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/runs",
+     "name": "draws__{variant}__octa500_3m__unet__k5__d{draw}__null_s0"
+    },
+    "N_s1": {
+     "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/runs",
+     "name": "draws__{variant}__octa500_3m__unet__k5__d{draw}__null_s1"
+    },
+    "C1_s0": {
+     "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/runs",
+     "name": "fewequal__{variant}__octa500_3m__unet__k5__d{draw}__nullcurves"
+    },
+    "C1_s1": {
+     "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/runs",
+     "name": "fewequal__{variant}__octa500_3m__unet__k5__d{draw}__nullcurves_t2"
+    }
+   }
+  }
+ },
+ "primary": {
+  "octa500_3m": "dice"
+ },
+ "scored_ids": {
+  "octa500_3m": [
+   "10441",
+   "10442",
+   "10443",
+   "10444",
+   "10445",
+   "10446",
+   "10447",
+   "10448",
+   "10449",
+   "10450"
+  ]
+ },
+ "draw_ids": {
+  "octa500_3m": {
+   "5": [
+    [
+     "10304",
+     "10314",
+     "10360",
+     "10375",
+     "10405"
+    ],
+    [
+     "10301",
+     "10313",
+     "10357",
+     "10395",
+     "10435"
+    ],
+    [
+     "10348",
+     "10353",
+     "10370",
+     "10390",
+     "10405"
+    ],
+    [
+     "10314",
+     "10357",
+     "10363",
+     "10382",
+     "10431"
+    ],
+    [
+     "10400",
+     "10407",
+     "10409",
+     "10416",
+     "10440"
+    ],
+    [
+     "10306",
+     "10353",
+     "10384",
+     "10421",
+     "10434"
+    ]
+   ]
+  }
+ },
+ "floors": {
+  "octa500_3m": 0.01
+ },
+ "budget_minutes": 360,
+ "planned_seconds": {
+  "cell": {
+   "unet": 46,
+   "unet_w32": 108
+  },
+  "cell_fastlong": {
+   "unet": 80,
+   "unet_w32": 205
+  },
+  "pre": {
+   "unet": 240,
+   "unet_w32": 630
+  },
+  "zero": {
+   "unet": 120,
+   "unet_w32": 360
+  },
+  "tests": 122
+ },
+ "time_limit_s": {
+  "cell": 600,
+  "cell_fastlong": 1200,
+  "pre": 1800,
+  "zero": 1200,
+  "tests": 900
+ },
+ "reading": {
+  "t": {
+   "6": 2.571,
+   "5": 2.776,
+   "4": 3.182,
+   "3": 4.303
+  },
+  "floor": 0.01,
+  "trained_out_below": 0.005,
+  "small": "unet",
+  "wider": "unet_w32",
+  "scratch_starts": [
+   "scratch",
+   "scratch_b"
+  ],
+  "project_starts": [
+   "U_s0",
+   "U_s1",
+   "N_s0",
+   "N_s1"
+  ],
+  "curve_starts": [
+   "C1_s0",
+   "C1_s1",
+   "C2_s0",
+   "C2_s1"
+  ],
+  "kinds": {
+   "project": [
+    "U",
+    "N"
+   ],
+   "curves": [
+    "C1",
+    "C2"
+   ]
+  },
+  "q1_draws": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "q2_draws": [
+   0,
+   1,
+   2
+  ],
+  "every_sentence": "five labels, OCTA-500 validation part, large-vessel label, 0.12 and 0.47 million parameters"
+ },
+ "thresholds_kept": {
+  "harness_grid": [
+   0.05,
+   0.1,
+   0.15,
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.45,
+   0.5,
+   0.55,
+   0.6,
+   0.65,
+   0.7,
+   0.75,
+   0.8,
+   0.85,
+   0.9,
+   0.95
+  ],
+  "wider_grid_adds": [
+   0.002,
+   0.005,
+   0.01,
+   0.02,
+   0.03,
+   0.04,
+   0.96,
+   0.97,
+   0.98,
+   0.99,
+   0.995,
+   0.998
+  ],
+  "fine_grid": "0.01 to 0.99 in steps of 0.01",
+  "number": 103
+ },
+ "known_before": {
+  "what": "numbers that were known when this text was fixed (the design quotes them from the validation-part records of E27c and E27d); nothing of it is a result of this experiment",
+  "small_network_gain_per_draw_fast_k5": [
+   0.014,
+   0.0231,
+   0.0261
+  ],
+  "small_network_gain_mean_and_sd_fast_k5": [
+   0.0211,
+   0.0063
+  ],
+  "small_network_scratch_per_draw_fast_k5": [
+   0.8864,
+   0.878,
+   0.8686
+  ],
+  "small_network_four_project_starts_per_draw_fast_k5": [
+   0.9004,
+   0.9011,
+   0.8948
+  ],
+  "small_network_project_minus_C1_k5": {
+   "fast": 0.0015,
+   "slow": 0.0165
+  },
+  "third_experiment_project_minus_curves_slow_k5": [
+   0.0136,
+   0.0194
+  ],
+  "small_network_two_draws_of_the_project_set_after_labels_at_most": 0.0016,
+  "small_network_two_seeds_of_the_curves_after_labels": [
+   0.0024,
+   0.0058
+  ],
+  "small_network_end_loss": {
+   "scratch_fast_k5": [
+    0.23,
+    0.27
+   ],
+   "scratch_slow": [
+    0.64,
+    0.83
+   ],
+   "pretraining_on_U_s0": 0.2563,
+   "pretraining_on_C1_s0": 0.5884,
+   "pretraining_on_C1_s1": 0.5785
+  },
+  "zero_label_small_network": {
+   "U_s0": {
+    "threshold": 0.1,
+    "dice": 0.8662933887468542,
+    "reading_2_threshold": 0.4,
+    "reading_2_dice": 0.8711717101698799
+   },
+   "U_s1": {
+    "threshold": 0.1,
+    "dice": 0.8664228448982259,
+    "reading_2_threshold": 0.3,
+    "reading_2_dice": 0.867951667879382
+   },
+   "N_s0": {
+    "threshold": 0.2,
+    "dice": 0.8713833117316128,
+    "reading_2_threshold": 0.5,
+    "reading_2_dice": 0.8729516396036617
+   },
+   "N_s1": {
+    "threshold": 0.2,
+    "dice": 0.8714751313137364,
+    "reading_2_threshold": 0.5,
+    "reading_2_dice": 0.8738585906739103
+   }
+  }
+ }
+}

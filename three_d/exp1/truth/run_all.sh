@@ -1,0 +1,19 @@
+#!/bin/bash
+# The measurements of the truth, one after the other (one process at a time).
+cd /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/truth
+export OMP_NUM_THREADS=2 PYTHONPATH=/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/src_octa/src
+ulimit -v 6000000
+P="timeout 600 nice -n 15 /opt/vev/bin/python -B"
+$P faults.py faults_of_depth.json angiovue_3mm /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/networks/eye6001_3mm_fovea /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/networks/eye6002_3mm_fovea /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/networks/eye6003_3mm_fovea /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/networks/eye6004_3mm_fovea /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/networks/eye6005_3mm_fovea /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/networks/eye6006_3mm_fovea /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/networks/eye6007_3mm_fovea /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/networks/eye6008_3mm_fovea > faults_of_depth.log 2>&1; echo faults $? $(date -u +%H:%M:%S)
+for E in eye6001 eye6005; do
+  $P measure.py ends /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/networks/${E}_3mm_fovea angiovue_3mm ends_${E}_3mm.json > ends_${E}_3mm.log 2>&1; echo ends $E $? $(date -u +%H:%M:%S)
+done
+$P measure.py cost /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/networks/eye6001_6mm_fovea angiovue_6mm_hd cost_eye6001_6mm.json > cost_eye6001_6mm.log 2>&1; echo cost6 $? $(date -u +%H:%M:%S)
+$P measure.py digest /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/networks/eye6001_3mm_fovea angiovue_3mm digest_eye6001_3mm_first.json > /dev/null 2>&1; echo digest1 $? $(date -u +%H:%M:%S)
+$P measure.py digest /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/networks/eye6001_3mm_fovea angiovue_3mm digest_eye6001_3mm_second.json > /dev/null 2>&1; echo digest2 $? $(date -u +%H:%M:%S)
+for E in eye6001 eye6005; do
+  $P measure.py label /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/networks/${E}_3mm_fovea angiovue_3mm label_${E}_3mm.json > label_${E}_3mm.log 2>&1; echo label $E $? $(date -u +%H:%M:%S)
+done
+$P measure.py finer /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/networks/eye6001_3mm_fovea angiovue_3mm finer_eye6001_3mm.json > finer_eye6001_3mm.log 2>&1; echo finer $? $(date -u +%H:%M:%S)
+$P measure.py digest /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/networks/eye6001_6mm_fovea angiovue_6mm_hd digest_eye6001_6mm_first.json > /dev/null 2>&1; echo digest6a $? $(date -u +%H:%M:%S)
+$P measure.py digest /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/combined/networks/eye6001_6mm_fovea angiovue_6mm_hd digest_eye6001_6mm_second.json > /dev/null 2>&1; echo digest6b $? $(date -u +%H:%M:%S)

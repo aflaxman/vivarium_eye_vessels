@@ -1,0 +1,63 @@
+Sat Dec  5 18:48:28 UTC 2026
+2ed43e2add5d2e089e34739a1f25536412229613ceea6d911f9d3389cb318bd3  read.py
+26be932dc2f11664df80ce711a7a01d0073f64a0d97ef4ab7e47509f923fff15  test_read.py
+......FFFFFFFFFFFF........                                               [100%]
+=================================== FAILURES ===================================
+E   Failed: DID NOT RAISE HelperNotLoaded
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:2339: Failed: DID NOT RAISE HelperNotLoaded
+E   Failed: DID NOT RAISE HelperNotLoaded
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:2339: Failed: DID NOT RAISE HelperNotLoaded
+E   Failed: DID NOT RAISE HelperNotLoaded
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:2339: Failed: DID NOT RAISE HelperNotLoaded
+E   Failed: DID NOT RAISE HelperNotLoaded
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:2339: Failed: DID NOT RAISE HelperNotLoaded
+E   Failed: DID NOT RAISE HelperNotLoaded
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:2339: Failed: DID NOT RAISE HelperNotLoaded
+E   Failed: DID NOT RAISE HelperNotLoaded
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:2339: Failed: DID NOT RAISE HelperNotLoaded
+E   AssertionError: ('an object that can be called', 'all_pass')
+    assert not True
+     +  where True = exists()
+     +    where exists = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/tried/another_helper/all_pass/out.json').exists
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:2245: AssertionError: ('an object that can be called', 'all_pass')
+E   AssertionError: ('a class', 'all_pass')
+    assert not True
+     +  where True = exists()
+     +    where exists = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/tried/another_helper/all_pass/out.json').exists
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:2245: AssertionError: ('a class', 'all_pass')
+E   AssertionError: ('a built-in function', 'all_pass')
+    assert not True
+     +  where True = exists()
+     +    where exists = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/tried/another_helper/all_pass/out.json').exists
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:2245: AssertionError: ('a built-in function', 'all_pass')
+E   AssertionError: ('a function with some arguments set', 'all_pass')
+    assert not True
+     +  where True = exists()
+     +    where exists = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/tried/another_helper/all_pass/out.json').exists
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:2245: AssertionError: ('a function with some arguments set', 'all_pass')
+E   AssertionError: ('a method of an object', 'all_pass')
+    assert not True
+     +  where True = exists()
+     +    where exists = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/tried/another_helper/all_pass/out.json').exists
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:2245: AssertionError: ('a method of an object', 'all_pass')
+E   AssertionError: ('a function behind a cache', 'all_pass')
+    assert not True
+     +  where True = exists()
+     +    where exists = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/tried/another_helper/all_pass/out.json').exists
+/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/b/test_read.py:2245: AssertionError: ('a function behind a cache', 'all_pass')
+=========================== short test summary info ============================
+FAILED test_read.py::test_a_name_that_can_be_called_and_is_no_function_is_not_the_helper[an object that can be called]
+FAILED test_read.py::test_a_name_that_can_be_called_and_is_no_function_is_not_the_helper[a class]
+FAILED test_read.py::test_a_name_that_can_be_called_and_is_no_function_is_not_the_helper[a built-in function]
+FAILED test_read.py::test_a_name_that_can_be_called_and_is_no_function_is_not_the_helper[a function with some arguments set]
+FAILED test_read.py::test_a_name_that_can_be_called_and_is_no_function_is_not_the_helper[a method of an object]
+FAILED test_read.py::test_a_name_that_can_be_called_and_is_no_function_is_not_the_helper[a function behind a cache]
+FAILED test_read.py::test_with_a_name_that_is_no_function_the_command_ends_with_exit_code_1_and_no_reading[an object that can be called]
+FAILED test_read.py::test_with_a_name_that_is_no_function_the_command_ends_with_exit_code_1_and_no_reading[a class]
+FAILED test_read.py::test_with_a_name_that_is_no_function_the_command_ends_with_exit_code_1_and_no_reading[a built-in function]
+FAILED test_read.py::test_with_a_name_that_is_no_function_the_command_ends_with_exit_code_1_and_no_reading[a function with some arguments set]
+FAILED test_read.py::test_with_a_name_that_is_no_function_the_command_ends_with_exit_code_1_and_no_reading[a method of an object]
+FAILED test_read.py::test_with_a_name_that_is_no_function_the_command_ends_with_exit_code_1_and_no_reading[a function behind a cache]
+12 failed, 14 passed, 170 deselected in 8.67s
+exit code of pytest 1
+Sat Dec  5 18:48:38 UTC 2026

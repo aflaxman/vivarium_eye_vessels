@@ -1,0 +1,52 @@
+"""One door for a scan with its truth: the signal volume of ``volumes.py`` and the truth
+arrays of ``field_truth.py`` on the same grid.
+
+    made, truth = scan(prefix, "random", 0)
+    save(made, truth, path)                 # one compact .npz for the harness
+
+The volume maker itself imports nothing of the truth (check C5 of the protocol), so the
+two are joined here and nowhere else. The truth of a field is drawn once and kept with
+the opened eye.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+
+import field_truth
+import volumes
+
+
+def truth_of(eye: volumes.Eye) -> dict[str, np.ndarray]:
+    """The truth arrays of an opened field (protocol, 12.4), drawn on first use."""
+    return eye.once("truth", lambda: field_truth.arrays(eye.scene, volumes.shown(eye)))
+
+
+def scan(
+    eye: volumes.Eye | str | Path, family: str, q: int, field: int | None = None
+) -> tuple[volumes.Scan, dict[str, np.ndarray]]:
+    """Scan ``q`` of an eye in a family, and the truth of its field."""
+    if not isinstance(eye, volumes.Eye):
+        eye = volumes.open_eye(eye, field)
+    return volumes.scan(eye, family, q), truth_of(eye)
+
+
+def save(made: volumes.Scan, truth: dict[str, np.ndarray], path: str | Path) -> str:
+    """Write a scan with its truth as one compact .npz file: the arrays of the volume
+    file (``volume``, ``tail_bits``, ``physics``), ``shown_bits`` and the truth arrays
+    under their names with ``truth_`` before them. Returns the SHA-256 of the file."""
+    arrays: dict[str, np.ndarray] = {
+        "volume": made.volume,
+        "tail_bits": np.packbits(made.tail_label),
+        "physics": np.array(json.dumps(made.physics, sort_keys=True)),
+        "shown_bits": np.packbits(made.shown),
+    }
+    for name, array in truth.items():
+        arrays["truth_" + name] = array
+    data = volumes.npz_bytes(arrays)
+    Path(path).write_bytes(data)
+    return hashlib.sha256(data).hexdigest()

@@ -1,0 +1,199 @@
+{
+ "step_11_two_rows_at_different_steps": {
+  "words": {
+   "S1": "pass",
+   "S2": "pass",
+   "S2x": "no pass and no fail",
+   "S3": "pass",
+   "S4": "pass",
+   "S4-K": "wiring: pass; depth: pass",
+   "S5": "pass"
+  },
+  "held": {
+   "S1 and S2 are read at 4,000 steps, S4 at 2,000": true,
+   "S1 and S4 are not decided on three seeds and call": true,
+   "S1 pass on five seeds, S4 pass on five seeds, both trained": true,
+   "S2 has five seeds beside (pass) and did not call": true
+  }
+ },
+ "best_rule_without_an_entry": {
+  "words": {
+   "S1": null,
+   "S2": null,
+   "S2x": "no pass and no fail",
+   "S3": "pass",
+   "S4": "pass",
+   "S4-K": "wiring: pass; depth: pass",
+   "S5": "pass"
+  },
+  "held": {
+   "S1 and S2 cannot be read": true,
+   "the other rows as the base": true
+  }
+ },
+ "best_rule_without_a_number": {
+  "words": {
+   "S1": null,
+   "S2": "pass",
+   "S2x": "no pass and no fail",
+   "S3": "pass",
+   "S4": "pass",
+   "S4-K": "wiring: pass; depth: pass",
+   "S5": "pass"
+  },
+  "held": {
+   "S1 cannot be read": true,
+   "S2 passes; the other rows as the base": true
+  }
+ },
+ "best_rule_is_an_empty_text": {
+  "words": {
+   "S1": null,
+   "S2": null,
+   "S2x": "no pass and no fail",
+   "S3": "pass",
+   "S4": "pass",
+   "S4-K": "wiring: pass; depth: pass",
+   "S5": "pass"
+  },
+  "held": {
+   "S1 and S2 cannot be read": true,
+   "the other rows as the base": true
+  }
+ },
+ "five_seeds_asked_three_d_i": {
+  "words": {
+   "S1": "pass",
+   "S2": "pass",
+   "S2x": "no pass and no fail",
+   "S3": "pass",
+   "S4": "not decided",
+   "S4-K": "wiring: not decided; depth: pass",
+   "S5": "pass"
+  },
+  "held": {
+   "S4 is not decided on three seeds and on five, and does not call": true,
+   "three d_i of five seeds: no test": true,
+   "S4-K: wiring not decided, depth pass": true
+  }
+ },
+ "cut_written_as_3.0": {
+  "words": {
+   "S1": null,
+   "S2": null,
+   "S2x": null,
+   "S3": null,
+   "S4": null,
+   "S4-K": null,
+   "S5": null
+  },
+  "held": {
+   "no row is read": true
+  }
+ },
+ "cut_written_as_true": {
+  "words": {
+   "S1": null,
+   "S2": null,
+   "S2x": null,
+   "S3": null,
+   "S4": null,
+   "S4-K": null,
+   "S5": null
+  },
+  "held": {
+   "no row is read": true
+  }
+ },
+ "2D-P_not_trained_out_without_runs_of_4000": {
+  "words": {
+   "S1": "pass",
+   "S2": "pass",
+   "S2x": "no pass and no fail",
+   "S3": "pass",
+   "S4": "pass",
+   "S4-K": "wiring: pass; depth: pass",
+   "S5": "pass"
+  },
+  "held": {
+   "every word as the base": true,
+   "the differences against 2D-P have no seeds": true,
+   "no sign against 2D-P is said": true,
+   "S4-K and S5 say that 2D-P is not trained out": true
+  }
+ },
+ "no_rules_json_and_H_without_twin": {
+  "words": {
+   "S1": null,
+   "S2": null,
+   "S2x": "no pass and no fail",
+   "S3": "pass",
+   "S4": "pass",
+   "S4-K": "wiring: pass; depth: pass",
+   "S5": "pass"
+  },
+  "held": {
+   "S1 and S2 cannot be read and hold no word of the guard": true,
+   "the other rows as the base": true
+  }
+ },
+ "S4K_wiring_stays_in_one_form": {
+  "words": {
+   "S1": "pass",
+   "S2": "pass",
+   "S2x": "no pass and no fail",
+   "S3": "pass",
+   "S4": "pass",
+   "S4-K": "wiring: not decided; depth: pass",
+   "S5": "pass"
+  },
+  "held": {
+   "wiring not decided, depth pass, no call": true
+  }
+ },
+ "S2x_within_in_one_score": {
+  "words": {
+   "S1": "pass",
+   "S2": "pass",
+   "S2x": "no pass and no fail",
+   "S3": "pass",
+   "S4": "pass",
+   "S4-K": "wiring: pass; depth: pass",
+   "S5": "pass"
+  },
+  "held": {
+   "within_in is L alone, counts_in is empty": true,
+   "neither sentence of S2x is said": true
+  }
+ },
+ "S1_fail_in_U": {
+  "words": {
+   "S1": "fail",
+   "S2": "fail",
+   "S2x": "no pass and no fail",
+   "S3": "pass",
+   "S4": "pass",
+   "S4-K": "wiring: pass; depth: pass",
+   "S5": "pass"
+  },
+  "held": {
+   "S1 fail with fails_in U; S2 fail": true,
+   "the sentence of the fail in U is said, that in L is not": true
+  }
+ },
+ "S1_nothing_to_learn_in_U": {
+  "words": {
+   "S1": "not decided",
+   "S2": "not decided",
+   "S2x": "no pass and no fail",
+   "S3": "pass",
+   "S4": "pass",
+   "S4-K": "wiring: pass; depth: pass",
+   "S5": "pass"
+  },
+  "held": {
+   "S1 not decided with nothing_to_learn_in U": true,
+   "S2 not decided, and U is not read: H is no ceiling": true
+  }
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "network": "eye6001_3mm_fovea",
+ "preset": "plex_3mm",
+ "form": "bands of 16 A-scan rows",
+ "a_scans": 300,
+ "pitch_um": 10.0,
+ "scene_cells": [
+  -2,
+  65
+ ],
+ "pieces": 108260,
+ "conserved": {
+  "units_in_the_voxels": 2165414765,
+  "units_on_the_lines_over_the_field": 2165414765,
+  "units_outside_the_axis": 0,
+  "largest_units_in_a_voxel": 20480
+ },
+ "one_mind": {
+  "piece": true,
+  "kind": true,
+  "bed": true,
+  "calibre": true,
+  "kinds": true,
+  "beds": true,
+  "kinds_has_the_bit_of_kind": true,
+  "beds_has_the_bit_of_bed": true
+ },
+ "seconds": {
+  "scene": 1.51,
+  "truth_in_bands": 3.72,
+  "arrays_and_layer": 0.29,
+  "pack_truth": 1.28,
+  "cells": 0.06,
+  "pack_cells": 0.9,
+  "all_of_the_scene": 7.84
+ },
+ "peak_mb": {
+  "start": 105.4,
+  "after_scene": 381.0,
+  "after_truth_in_bands": 677.2,
+  "after_truth_packed": 677.2,
+  "after_cells_packed": 677.2
+ },
+ "bytes": {
+  "truth_file": 4889830,
+  "cells_file": 2962029,
+  "truth_file_sha256": "077079fc724175476d6d4347937664240032bf0a37de0adaa077217f83318197",
+  "cells_file_sha256": "b77cc159d16bbd3e1a99612c40dc3ae212b329d1da3931fe58d6a0f9abe2366c",
+  "truth_arrays_digest": "37edc263f1b831d4af96388057ae25a21a320d1eef9f63fe406c2d2f88c0917f",
+  "cells_arrays_digest": "d0de1b983bc3457742423a45aad0691bfdad254b4ae74e0f176021aceea535f5",
+  "truth_in_memory": 115200064,
+  "cover_in_memory": 92160000
+ },
+ "counts": {
+  "voxels_lumen": 398078,
+  "voxels_vessel": 178499,
+  "voxels_centreline": 148298,
+  "centreline_voxels_below_half": 109122,
+  "centreline_voxels_without_lumen": 0,
+  "voxels_two_kinds": 16486,
+  "voxels_artery_and_vein": 893,
+  "first_and_last_plane_with_lumen": [
+   4,
+   38
+  ],
+  "lumen_units_in_vessel": 1696300167,
+  "share_of_the_lumen_in_vessel": 0.7833603956237918,
+  "volume_of_the_vessel_voxels_over_the_lumen": 1.688202915712547,
+  "voxels_truth_only": 5045,
+  "voxels_cells_only": 21542,
+  "voxels_with_cover": 414575,
+  "a_scans_with_cover_and_no_lumen": 3493,
+  "fine_pixels_with_cover_outside_the_file": 0
+ },
+ "peak_mb_of_the_process": 708.5,
+ "script": "attack_numbers/probe_numbers.py cost",
+ "made_utc": "2026-12-05 11:15:54"
+}

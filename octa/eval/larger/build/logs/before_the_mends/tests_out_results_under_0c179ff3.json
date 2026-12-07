@@ -1,0 +1,1913 @@
+{
+ "sections": {
+  "guards": {
+   "checks": [
+    {
+     "test": "fd_guards.py is the first test's file, byte for byte (and the fourth experiment's)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "fd_machine.py is the first test's file, byte for byte",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "check_path refuses 282 planted paths of test parts and of sets outside the experiment (constructed as text, none opened)",
+     "holds": true,
+     "note": "282 refused"
+    },
+    {
+     "test": "check_path allows 24 paths: training and validation parts (the 15 images of the draws 3 to 5 among them), the second curve set, an untrained file, a saved network",
+     "holds": true,
+     "note": "24 allowed"
+    },
+    {
+     "test": "datasets.load('octa500_3m', 'test') is refused after install()",
+     "holds": true,
+     "note": "refused to load the part 'test' of octa500_3m: this experiment reads the training and validation parts only; the TEST parts are kept for one final comparison"
+    },
+    {
+     "test": "guards.load_part('octa500_3m', 'test') is refused",
+     "holds": true,
+     "note": "refused to load the part 'test' of octa500_3m: only the training and validation parts are read"
+    },
+    {
+     "test": "datasets.load('rose1_svc', 'test') is refused after install()",
+     "holds": true,
+     "note": "refused to load the part 'test' of rose1_svc: this experiment reads the training and validation parts only; the TEST parts are kept for one final comparison"
+    },
+    {
+     "test": "guards.load_part('rose1_svc', 'test') is refused",
+     "holds": true,
+     "note": "refused to load the part 'test' of rose1_svc: only the training and validation parts are read"
+    },
+    {
+     "test": "datasets.load('giarratano', 'test') is refused after install()",
+     "holds": true,
+     "note": "refused to load the part 'test' of giarratano: this experiment reads the training and validation parts only; the TEST parts are kept for one final comparison"
+    },
+    {
+     "test": "guards.load_part('giarratano', 'test') is refused",
+     "holds": true,
+     "note": "refused to load the part 'test' of giarratano: only the training and validation parts are read"
+    },
+    {
+     "test": "datasets.load('rose1_dvc', 'test') is refused after install()",
+     "holds": true,
+     "note": "refused to load the part 'test' of rose1_dvc: this experiment reads the training and validation parts only; the TEST parts are kept for one final comparison"
+    },
+    {
+     "test": "guards.load_part('rose1_dvc', 'test') is refused",
+     "holds": true,
+     "note": "refused to load the part 'test' of rose1_dvc: only the training and validation parts are read"
+    },
+    {
+     "test": "a set outside the experiment (octa500_6m) is refused",
+     "holds": true,
+     "note": "refused to load 'octa500_6m': the tests of this experiment are ('giarratano', 'octa500_3m', 'rose1_svc', 'rose1_dvc')"
+    },
+    {
+     "test": "check_run accepts a training image trained on and exactly the validation part scored",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "draw 3 of the labelled images (10314, 10357, 10363, 10382, 10431): check_run accepts its five images with the validation part scored",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "draw 3 with a VALIDATION eye (10441) in the place of its last image is refused",
+     "holds": true,
+     "note": "refused: a VALIDATION image would be trained on: ['10441']"
+    },
+    {
+     "test": "draw 3 with a TEST eye (10451) in the place of its first image is refused",
+     "holds": true,
+     "note": "refused: a TEST image would be trained on: ['10451']"
+    },
+    {
+     "test": "draw 3 with one of its images twice is refused",
+     "holds": true,
+     "note": "nothing to train on, or an image is drawn twice"
+    },
+    {
+     "test": "draw 4 of the labelled images (10400, 10407, 10409, 10416, 10440): check_run accepts its five images with the validation part scored",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "draw 4 with a VALIDATION eye (10441) in the place of its last image is refused",
+     "holds": true,
+     "note": "refused: a VALIDATION image would be trained on: ['10441']"
+    },
+    {
+     "test": "draw 4 with a TEST eye (10451) in the place of its first image is refused",
+     "holds": true,
+     "note": "refused: a TEST image would be trained on: ['10451']"
+    },
+    {
+     "test": "draw 4 with one of its images twice is refused",
+     "holds": true,
+     "note": "nothing to train on, or an image is drawn twice"
+    },
+    {
+     "test": "draw 5 of the labelled images (10306, 10353, 10384, 10421, 10434): check_run accepts its five images with the validation part scored",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "draw 5 with a VALIDATION eye (10441) in the place of its last image is refused",
+     "holds": true,
+     "note": "refused: a VALIDATION image would be trained on: ['10441']"
+    },
+    {
+     "test": "draw 5 with a TEST eye (10451) in the place of its first image is refused",
+     "holds": true,
+     "note": "refused: a TEST image would be trained on: ['10451']"
+    },
+    {
+     "test": "draw 5 with one of its images twice is refused",
+     "holds": true,
+     "note": "nothing to train on, or an image is drawn twice"
+    },
+    {
+     "test": "a VALIDATION image among the trained is refused",
+     "holds": true,
+     "note": "refused: a VALIDATION image would be trained on: ['10441']"
+    },
+    {
+     "test": "a TEST image among the trained is refused",
+     "holds": true,
+     "note": "refused: a TEST image would be trained on: ['10451']"
+    },
+    {
+     "test": "a TEST image among the scored is refused",
+     "holds": true,
+     "note": "refused: a TEST image would be scored: ['10451']"
+    },
+    {
+     "test": "a subset of the validation part as the scored images is refused",
+     "holds": true,
+     "note": "refused: the scored images are not exactly the validation part (scored ['10441', '10442', '10443', '10444', '10445', '10446', '10447', '10448', '10449'], valida"
+    },
+    {
+     "test": "the validation part in another order is refused",
+     "holds": true,
+     "note": "refused: the scored images are not exactly the validation part (scored ['10450', '10449', '10448', '10447', '10446', '10445', '10444', '10443', '10442', '10441'"
+    },
+    {
+     "test": "a scored image of a unit that was trained on is refused",
+     "holds": true,
+     "note": "refused: a scored image is of a unit (scan, subject, eye) that was trained on: ['e']"
+    },
+    {
+     "test": "a scored picture that is, pixel for pixel, a trained one is refused",
+     "holds": true,
+     "note": "refused: the scored image 10441 is, pixel for pixel, the trained image 10301"
+    },
+    {
+     "test": "check_scored refuses a test eye among the scored",
+     "holds": true,
+     "note": "refused: a TEST image would be scored: ['10451']"
+    },
+    {
+     "test": "check_splits holds on the splits as they are (the guard's table, datasets.SPLITS, eval/splits.json)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "a split that moved in the harness's datasets.SPLITS (test eye 10451 into the validation part) is refused by check_splits",
+     "holds": true,
+     "note": "the split of octa500_3m (val) in the harness's datasets.py is not the one this stage was written for"
+    },
+    {
+     "test": "a split that moved in splits.json (validation eye 10441 into the training part; a planted copy of the file) is refused by check_splits",
+     "holds": true,
+     "note": "the split of octa500_3m (train) in eval/splits.json is not the one this stage was written for"
+    },
+    {
+     "test": "after the planted moves the splits are as before (check_splits holds again)",
+     "holds": true,
+     "note": ""
+    }
+   ],
+   "code_sha256": {
+    "larger": {
+     "fd_core.py": "6cb4e4ebfc3144373c9cfede49e8354a5f58c7b8bbfa69aafdec51ae90a59cea",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "33a35f44d44a945bfefc09bd29b9c24feb1d3e16e3145e1a04ab821048fddcbd",
+     "fd_paths.py": "f5a12883b5c9be1d58aa0d34a3352116459cb60b50837ff5aca84861fbf53605",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "588f5e57d6f2bb7464ab7c3b5f50ba4d646ee081a84b10a5424265d6f3ead6e0",
+     "lg_counts.py": "a8766bda7e771a2e9aa57076b0765c93ac1c321905501417af6323304180b3cb"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d",
+     "simset.py": "6302466e74dda6f8e1931f420925e3fa6af9f3356aef1578847839c4f326096a"
+    },
+    "queue": {
+     "lg_queue.py": "6f63c55dc82563027d0d4ef0b4a3bee795d52769701f884e191b0c08044fc35e",
+     "lg_tests.py": "b631c01dd3a673ec641b879d9d10566ca96f0bc7909bffbe1273460eb234a201",
+     "lg_tests_torch.py": "809e59248a90a9b6b80d163452541342e8eed31c9d03046c1d77b8437946aab5"
+    }
+   },
+   "ended_utc": "2026-12-04 18:40:32",
+   "addendum_sha256": "0c179ff333b52a3e059f7c7611a88f6d58252c3776559f4eff3515782a502a18"
+  },
+  "plan": {
+   "checks": [
+    {
+     "test": "the addendum names the four earlier addenda by their present SHA-256",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "two networks: unet with the widths 16, 32, 64 (118,305 parameters) and unet_w32 with 32, 64, 128 (471,617); both counts are 459 c^2 + 50 c + 1",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "five labels and no other; 600 steps, windows of 64 px, batch 4, the two rates, seed base 100, one thread: the fourth experiment's numbers (which are the first test's)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "three variants: fast (every arm at 0.002, 600 steps), slow (every arm at 0.0003, 600 steps), fastlong (0.002, 1,200 steps, training from scratch only)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "one test, OCTA-500 3 mm; its floor is 0.010, the earlier addenda's",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the scored images are the validation part (the fourth plan's, the guard's, the harness's split): 10441 to 10450",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "six draws of the labelled images, 0 to 5, each with five images",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the images of every draw are the harness's own draw (datasets.few_label_draw) and the design's table",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the draws 0 to 2 are those of eval/splits.json and of the fourth experiment's plan",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "every drawn image is of the training part (10301 to 10440), none of the validation or the test part",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "four eyes stand in two draws (26 different of 30), as the design says: 10314, 10353, 10357, 10405",
+     "holds": true,
+     "note": "['10314', '10353', '10357', '10405']"
+    },
+    {
+     "test": "the starts: scratch, scratch_b and eight networks (U, N, C1, C2 with the seeds 0 and 1), the same names for both networks",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "small network: six saved networks (U, N, C1) and two to make (C2); wider network: all eight to make",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`U_s0` (small network): the saved file is there with the plan's SHA-256 (930f7e7f..., the digits the design prints); its record is there, outside eval/runs, of that seed, with the plan's threshold 0.1 and names the file by the same SHA-256",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`U_s0`: SHA-256 and threshold are those of the earlier addendum that used it (the fourth)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`U_s0`: its record says 2,000 steps at 0.002, batch 4, windows of 96 px, 87 training and 9 threshold pictures, one thread",
+     "holds": true,
+     "note": "(2000, 0.002, 4, 96, 87, 9, 1)"
+    },
+    {
+     "test": "`U_s0`: its record's fingerprint of the simulated set is the plan's for the set U",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`U_s1` (small network): the saved file is there with the plan's SHA-256 (7e0a5730..., the digits the design prints); its record is there, outside eval/runs, of that seed, with the plan's threshold 0.1 and names the file by the same SHA-256",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`U_s1`: SHA-256 and threshold are those of the earlier addendum that used it (the fourth)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`U_s1`: its record says 2,000 steps at 0.002, batch 4, windows of 96 px, 87 training and 9 threshold pictures, one thread",
+     "holds": true,
+     "note": "(2000, 0.002, 4, 96, 87, 9, 1)"
+    },
+    {
+     "test": "`U_s1`: its record's fingerprint of the simulated set is the plan's for the set U",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`N_s0` (small network): the saved file is there with the plan's SHA-256 (cf062420..., the digits the design prints); its record is there, outside eval/runs, of that seed, with the plan's threshold 0.2 and names the file by the same SHA-256",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`N_s0`: SHA-256 and threshold are those of the earlier addendum that used it (the fourth)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`N_s0`: its record says 2,000 steps at 0.002, batch 4, windows of 96 px, 87 training and 9 threshold pictures, one thread",
+     "holds": true,
+     "note": "(2000, 0.002, 4, 96, 87, 9, 1)"
+    },
+    {
+     "test": "`N_s0`: its record's fingerprint of the simulated set is the plan's for the set N",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`N_s1` (small network): the saved file is there with the plan's SHA-256 (918e8beb..., the digits the design prints); its record is there, outside eval/runs, of that seed, with the plan's threshold 0.2 and names the file by the same SHA-256",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`N_s1`: SHA-256 and threshold are those of the earlier addendum that used it (the fourth)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`N_s1`: its record says 2,000 steps at 0.002, batch 4, windows of 96 px, 87 training and 9 threshold pictures, one thread",
+     "holds": true,
+     "note": "(2000, 0.002, 4, 96, 87, 9, 1)"
+    },
+    {
+     "test": "`N_s1`: its record's fingerprint of the simulated set is the plan's for the set N",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`C1_s0` (small network): the saved file is there with the plan's SHA-256 (c9d013eb..., the digits the design prints); its record is there, outside eval/runs, of that seed, with the plan's threshold 0.45 (the record names no SHA-256)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`C1_s0`: SHA-256 and threshold are those of the earlier addendum that used it (the third)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`C1_s0`: its record says 2,000 steps at 0.002, batch 4, windows of 96 px, 270 training and 30 threshold pictures, one thread",
+     "holds": true,
+     "note": "(2000, 0.002, 4, 96, 270, 30, 1)"
+    },
+    {
+     "test": "`C1_s0`: its record is a DEVELOPMENT record of the harness (eval/runs_dev, name dev__...; it says no test image was scored)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`C1_s1` (small network): the saved file is there with the plan's SHA-256 (7a794b8c..., the digits the design prints); its record is there, outside eval/runs, of that seed, with the plan's threshold 0.45 (the record names no SHA-256)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`C1_s1`: SHA-256 and threshold are those of the earlier addendum that used it (the third)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`C1_s1`: its record says 2,000 steps at 0.002, batch 4, windows of 96 px, 270 training and 30 threshold pictures, one thread",
+     "holds": true,
+     "note": "(2000, 0.002, 4, 96, 270, 30, 1)"
+    },
+    {
+     "test": "`C1_s1`: its record is a DEVELOPMENT record of the harness (eval/runs_dev, name dev__...; it says no test image was scored)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "six saved networks, no two with the same SHA-256",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "four simulated sets: U and N of this project (87 + 9 pictures), C1 and C2 random curves (270 + 30), each the first or second draw of its kind",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the folders of the four sets are the design's (U, N: the tree experiment's and its check's; C1: eval/simsets/null_curves; C2: this experiment's sets/null_curves_b)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the fingerprint of every set (pictures and large-vessel labels, the harness's simset.fingerprint) is the plan's now; four different sets",
+     "holds": true,
+     "note": "{'U': 'c2d8ab1401a39b90cbe8a239f6cc761a', 'N': '2b2e93b027b02dcaf248d7402cd27f41', 'C1': '28e5347a35c0a5c411b57ba482437c3c', 'C2': 'cd197f011a37e12ce63b9c7237c84c29'}"
+    },
+    {
+     "test": "the second curve set: seed 20261204, 300 pictures; its check found no file of pictures or labels shared with the first set (seed 20261203)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the first curve set on disk is what make_null_set makes now for its seed (the harness's own check of its first five pictures); its saved networks' records carry no fingerprint",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the addendum names the design by its present SHA-256",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "THE RULES OF READING: section 4.9 of the design stands in the addendum word for word (6958 characters)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the questions: section 4.1 of the design stands in the addendum word for word (753 characters)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "what is kept: section 4.10 of the design stands in the addendum word for word (825 characters)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "what it should resolve: section 4.12 of the design stands in the addendum word for word (1277 characters)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the items of FOR_THE_FINAL_COMPARISON: section 4.13 of the design stands in the addendum word for word (1075 characters)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "what it cannot say: section 4.14 of the design stands in the addendum word for word (1163 characters)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the pre-trainings: 2,000 steps at 0.002, batch 4, windows of 96 px, seeds 0 and 1",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "block P1 in the design's order: the wider network on U_s0, C1_s0, N_s0, C2_s0, U_s1, C1_s1, N_s1, C2_s1, then the small network on C2_s0, C2_s1",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "every start that is to be made has its pre-training in block P1, and P1 makes nothing else",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "13 untrained files, each there with the plan's SHA-256: scratch_b for both networks and the six draws, and the gate's file for the small network",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the seed of every scratch_b file is 7000 + draw; the gate's file has the seed 100 (= 100 + draw 0, the harness's own seed of that cell)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "by the manifest of their making every scratch_b file differs from the native initialisation of its draw in all 11 convolutions, and the gate's file in none",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "174 trainings: 11 pre-trainings and 163 on real labels, each once",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the blocks in the design's order: G0, P1, Z, A5, L5, A5b, S5q, S5s",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "block G0: 1 pre-trainings, 1 cells, 0 readings, 6.8 planned minutes, as the design's table",
+     "holds": true,
+     "note": "{'name': 'G0: the gate', 'group': 'G0', 'pretrainings': 1, 'cells': 1, 'readings': 0, 'planned_s': 408.0, 'run_here_counted_later': 3}"
+    },
+    {
+     "test": "block P1: 10 pre-trainings, 0 cells, 0 readings, 92.0 planned minutes, as the design's table",
+     "holds": true,
+     "note": "{'name': 'P1: the pre-trainings', 'group': 'P1', 'pretrainings': 10, 'cells': 0, 'readings': 0, 'planned_s': 5520.0, 'run_here_counted_later': 0}"
+    },
+    {
+     "test": "block Z: 0 pre-trainings, 0 cells, 16 readings, 8.0 planned minutes, as the design's table",
+     "holds": true,
+     "note": "{'name': 'Z: no label, eight networks of each size', 'group': 'Z', 'pretrainings': 0, 'cells': 0, 'readings': 16, 'planned_s': 480.0, 'run_here_counted_later': 0}"
+    },
+    {
+     "test": "block A5: 0 pre-trainings, 60 cells, 0 readings, 77.0 planned minutes, as the design's table",
+     "holds": true,
+     "note": "{'name': 'A5: fast, draws 0-2, both sizes: scratch, scratch_b, the eight starts', 'group': 'A5', 'pretrainings': 0, 'cells': 60, 'readings': 0, 'planned_s': 4620.0, 'run_here_counted_later': 0}"
+    },
+    {
+     "test": "block L5: 0 pre-trainings, 6 cells, 0 readings, 14.3 planned minutes, as the design's table",
+     "holds": true,
+     "note": "{'name': 'L5: fastlong, draws 0-2, both sizes: scratch', 'group': 'L5', 'pretrainings': 0, 'cells': 6, 'readings': 0, 'planned_s': 855.0, 'run_here_counted_later': 0}"
+    },
+    {
+     "test": "block A5b: 0 pre-trainings, 36 cells, 0 readings, 46.2 planned minutes, as the design's table",
+     "holds": true,
+     "note": "{'name': 'A5b: fast, draws 3-5, both sizes: scratch, scratch_b, U_s0, U_s1, N_s0, N_s1', 'group': 'A5b', 'pretrainings': 0, 'cells': 36, 'readings': 0, 'planned_s': 2772.0, 'run_here_counted_later': 0}"
+    },
+    {
+     "test": "block S5q: 0 pre-trainings, 48 cells, 0 readings, 61.6 planned minutes, as the design's table",
+     "holds": true,
+     "note": "{'name': 'S5q: slow, draws 0-2, both sizes: the eight starts', 'group': 'S5q', 'pretrainings': 0, 'cells': 48, 'readings': 0, 'planned_s': 3696.0, 'run_here_counted_later': 0}"
+    },
+    {
+     "test": "block S5s: 0 pre-trainings, 12 cells, 0 readings, 15.4 planned minutes, as the design's table",
+     "holds": true,
+     "note": "{'name': 'S5s: slow, draws 0-2, both sizes: scratch, scratch_b', 'group': 'S5s', 'pretrainings': 0, 'cells': 12, 'readings': 0, 'planned_s': 924.0, 'run_here_counted_later': 0}"
+    },
+    {
+     "test": "the planned minutes of all blocks are 321.3 (321.25) of a budget of 360",
+     "holds": true,
+     "note": "321.25"
+    },
+    {
+     "test": "planned seconds per job: small cell 46, with twice the steps 80, small pre-training 240; wider cell 108, with twice the steps 205, wider pre-training 630",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "time limits per kind of job: a cell 600 s, a cell with twice the steps 1,200 s, a pre-training 1,800 s, the readings of one network 1,200 s, the planted tests 900 s; each at least twice the planned seconds of its kind",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the gate (G0): small scratch, fast, draw 0; the same cell from the untrained file; the small network on U with seed 0 again; wider scratch and scratch_b, fast, draw 0",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the gate's limits: 0.45 for the end loss of a wide from-scratch cell, 0.31 for the end loss of the first wide pre-training (U, seed 0); the small pre-training must be the file 930f7e7f...",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "A5: fast, draws 0 to 2, both networks: scratch, scratch_b and the eight starts",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "L5: fastlong, draws 0 to 2, both networks: scratch",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "A5b: fast, draws 3 to 5, both networks: scratch, scratch_b, U_s0, U_s1, N_s0, N_s1",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "S5q: slow, draws 0 to 2, both networks: the eight starts",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "S5s: slow, draws 0 to 2, both networks: scratch, scratch_b",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "every cell has 600 steps (1,200 with twice the steps) and the rate of its variant; the draws 3 to 5 stand in block A5b alone",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "within a block draw by draw, the cells of one draw together, and the wider and the small network of a cell side by side (the wider first); the gate's cells are not run twice",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "block Z reads the eight networks of each size and nothing else (16 readings, two jobs)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "42 cells of the small network are cells that the third or fourth experiment holds (scratch, U_s0, U_s1, N_s0, N_s1, C1_s0, C1_s1; fast and slow; draws 0 to 2); every one of those records is there, none of them in eval/runs",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the numbers of the rules of reading: t = 2.571, 2.776, 3.182, 4.303 for six, five, four, three draws; floor 0.010; trained out below 0.005",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the queue's order: the planted tests with PyTorch, the gate's five trainings, the gate's check; the first wide pre-training, its stop rule, nine pre-trainings; two jobs of readings; 159 cells",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the plan block repeats what was known before (the small network's gain per draw at five labels and 0.002: +0.0140, +0.0231, +0.0261)",
+     "holds": true,
+     "note": ""
+    }
+   ],
+   "code_sha256": {
+    "larger": {
+     "fd_core.py": "6cb4e4ebfc3144373c9cfede49e8354a5f58c7b8bbfa69aafdec51ae90a59cea",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "33a35f44d44a945bfefc09bd29b9c24feb1d3e16e3145e1a04ab821048fddcbd",
+     "fd_paths.py": "f5a12883b5c9be1d58aa0d34a3352116459cb60b50837ff5aca84861fbf53605",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "588f5e57d6f2bb7464ab7c3b5f50ba4d646ee081a84b10a5424265d6f3ead6e0",
+     "lg_counts.py": "a8766bda7e771a2e9aa57076b0765c93ac1c321905501417af6323304180b3cb"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d",
+     "simset.py": "6302466e74dda6f8e1931f420925e3fa6af9f3356aef1578847839c4f326096a"
+    },
+    "queue": {
+     "lg_queue.py": "6f63c55dc82563027d0d4ef0b4a3bee795d52769701f884e191b0c08044fc35e",
+     "lg_tests.py": "b631c01dd3a673ec641b879d9d10566ca96f0bc7909bffbe1273460eb234a201",
+     "lg_tests_torch.py": "809e59248a90a9b6b80d163452541342e8eed31c9d03046c1d77b8437946aab5"
+    }
+   },
+   "ended_utc": "2026-12-04 18:40:35",
+   "addendum_sha256": "0c179ff333b52a3e059f7c7611a88f6d58252c3776559f4eff3515782a502a18"
+  },
+  "queue": {
+   "checks": [
+    {
+     "test": "the third experiment's queue is a queue with priority (its own script is fd_queue.py)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the same command with --dry-run is none",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "a shell whose command text names a queue's script, python and a queue's log is NO queue with priority and no other queue",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "python -c with the name in its text is none",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "a Python script of another name that is GIVEN a queue's script as an argument, or lies in a folder named queue, is none",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "a job of a queue (fd_run_one.py) is no queue",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "dr_queue.py, tt_queue.py and fe_turns.py are other queues without priority",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "options with a value before the script are passed over (-X dev, -W ignore)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "this queue's own command line is another queue to every queue that looks as this one does (its script ends in queue.py), with and without --gate",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "a cell runs at nice 5 with python -I -B fd_run_one.py few --net ...; its command line holds no queue.py",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "a pre-training runs at nice 5 as fd_run_one.py pre --net ... --set ... --seed ... (--check for the gate's)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the checks without PyTorch (the gate's, the stop rule of the first wide pre-training) and the tables run at nice 15",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the queue writes nothing into /proc/self/autogroup: the one line of its code that opens the file reads it",
+     "holds": true,
+     "note": "['        say(f\"the weight of the queue\\'s scheduling group is left as it is: {Path(\\'/proc/self/autogroup\\').read_text().strip()}\"']"
+    },
+    {
+     "test": "a job is ended after the time limit of its kind: the queue hands run() the job's own limit (600, 1,200 or 1,800 s)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the cut on the edge: 300 min spent and 60 min planned are not over a budget of 360; one second more is",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "made-up minutes, every job as planned: nothing is cut and 321.25 minutes are spent",
+     "holds": true,
+     "note": "{'run': ['G0: the gate', 'P1: the pre-trainings', 'Z: no label, eight networks of each size', 'A5: fast, draws 0-2, both sizes: scratch, scratch_b, the eight starts', 'L5: fastlong, draws 0-2, both sizes: scratch', 'A5b: fast, draws 3-5, both sizes: scratch, scratch_b, U_s0, U_s1, N_s0, N_s1', 'S5q: slow, draws 0-2, both sizes: the eight starts', 'S5s: slow, draws 0-2, both sizes: scratch, scratch_b'], 'cut': [], 'spent_min': 321.25, 'planned_min_of_the_first_cut_block': None}"
+    },
+    {
+     "test": "made-up minutes, every job 15 % over its plan (the fourth experiment's history): the last block alone is cut (S5s, training from scratch at 0.0003)",
+     "holds": true,
+     "note": "['S5s: slow, draws 0-2, both sizes: scratch, scratch_b']"
+    },
+    {
+     "test": "made-up minutes, every job 40 % over: the last two blocks are cut (S5q and S5s: everything at 0.0003); Q1 (to A5b) is whole",
+     "holds": true,
+     "note": "['S5q: slow, draws 0-2, both sizes: the eight starts', 'S5s: slow, draws 0-2, both sizes: scratch, scratch_b']"
+    },
+    {
+     "test": "made-up minutes, twice and five times the plan: more is cut, and what is cut is always whole blocks from the end of the order",
+     "holds": true,
+     "note": "{1.0: 0, 1.15: 1, 1.4: 2, 2.0: 4, 5.0: 6}"
+    },
+    {
+     "test": "made-up minutes, one job that eats the whole budget: every block after it is cut, none is run out of order",
+     "holds": true,
+     "note": ""
+    }
+   ],
+   "code_sha256": {
+    "larger": {
+     "fd_core.py": "6cb4e4ebfc3144373c9cfede49e8354a5f58c7b8bbfa69aafdec51ae90a59cea",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "33a35f44d44a945bfefc09bd29b9c24feb1d3e16e3145e1a04ab821048fddcbd",
+     "fd_paths.py": "f5a12883b5c9be1d58aa0d34a3352116459cb60b50837ff5aca84861fbf53605",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "588f5e57d6f2bb7464ab7c3b5f50ba4d646ee081a84b10a5424265d6f3ead6e0",
+     "lg_counts.py": "a8766bda7e771a2e9aa57076b0765c93ac1c321905501417af6323304180b3cb"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d",
+     "simset.py": "6302466e74dda6f8e1931f420925e3fa6af9f3356aef1578847839c4f326096a"
+    },
+    "queue": {
+     "lg_queue.py": "6f63c55dc82563027d0d4ef0b4a3bee795d52769701f884e191b0c08044fc35e",
+     "lg_tests.py": "b631c01dd3a673ec641b879d9d10566ca96f0bc7909bffbe1273460eb234a201",
+     "lg_tests_torch.py": "809e59248a90a9b6b80d163452541342e8eed31c9d03046c1d77b8437946aab5"
+    }
+   },
+   "ended_utc": "2026-12-04 18:40:35",
+   "addendum_sha256": "0c179ff333b52a3e059f7c7611a88f6d58252c3776559f4eff3515782a502a18"
+  },
+  "refusals": {
+   "checks": [
+    {
+     "test": "the planted addendum has another SHA-256 than the one of the planted records",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "a record made under another addendum is refused, not used: larger__fast__octa500_3m__unet_w32__k5__d0__scratch",
+     "holds": true,
+     "note": "the record /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/build/tests_out/refusals/runs/larger__"
+    },
+    {
+     "test": "a record made under another addendum is refused, not used: larger__zero__octa500_3m__unet__N_s1",
+     "holds": true,
+     "note": "the record /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/build/tests_out/refusals/runs/larger__"
+    },
+    {
+     "test": "a record made under another addendum is refused, not used: larger__pre__C2__octa500_3m__unet_w32__s1",
+     "holds": true,
+     "note": "the record /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/build/tests_out/refusals/runs/larger__"
+    },
+    {
+     "test": "a draw of the labelled images that the plan does not have (6) is refused",
+     "holds": true,
+     "note": "the cell (fast, octa500_3m, k = 5, draw 6, scratch, unet) is no cell of the plan: this experiment runs the cells that its addendum lists and no other"
+    },
+    {
+     "test": "a k that the plan does not have (1) is refused",
+     "holds": true,
+     "note": "the cell (fast, octa500_3m, k = 1, draw 0, scratch, unet) is no cell of the plan: this experiment runs the cells that its addendum lists and no other"
+    },
+    {
+     "test": "a k that the plan does not have (20) is refused",
+     "holds": true,
+     "note": "the cell (fast, octa500_3m, k = 20, draw 0, U_s0, unet) is no cell of the plan: this experiment runs the cells that its addendum lists and no other"
+    },
+    {
+     "test": "a test that the plan does not have (ROSE-1 superficial) is refused",
+     "holds": true,
+     "note": "rose1_svc is no test of the plan (['octa500_3m'])"
+    },
+    {
+     "test": "a test that the plan does not have (Giarratano) is refused",
+     "holds": true,
+     "note": "giarratano is no test of the plan (['octa500_3m'])"
+    },
+    {
+     "test": "a variant of the second experiment ('base') is refused",
+     "holds": true,
+     "note": "'base' is no variant of the plan (['fast', 'fastlong', 'slow'])"
+    },
+    {
+     "test": "a start that the plan does not have (the earlier simulator's network, `kreitner`) is refused",
+     "holds": true,
+     "note": "the cell (slow, octa500_3m, k = 5, draw 0, kreitner, unet) is no cell of the plan: this experiment runs the cells that its addendum lists and no other"
+    },
+    {
+     "test": "a network that the plan does not have (`unet_w48`, the nine-times network) is refused",
+     "holds": true,
+     "note": "'unet_w48' is no network of the plan (['unet', 'unet_w32'])"
+    },
+    {
+     "test": "the harness's other network (`frnet`) is refused",
+     "holds": true,
+     "note": "'frnet' is no network of the plan (['unet', 'unet_w32'])"
+    },
+    {
+     "test": "twice the steps from a pre-trained start is no cell of the plan",
+     "holds": true,
+     "note": "the cell (fastlong, octa500_3m, k = 5, draw 0, U_s0, unet) is no cell of the plan: this experiment runs the cells that its addendum lists and no other"
+    },
+    {
+     "test": "twice the steps from the second initialisation is no cell of the plan",
+     "holds": true,
+     "note": "the cell (fastlong, octa500_3m, k = 5, draw 1, scratch_b, unet_w32) is no cell of the plan: this experiment runs the cells that its addendum lists and no other"
+    },
+    {
+     "test": "twice the steps on a new draw (3) is no cell of the plan",
+     "holds": true,
+     "note": "the cell (fastlong, octa500_3m, k = 5, draw 3, scratch, unet) is no cell of the plan: this experiment runs the cells that its addendum lists and no other"
+    },
+    {
+     "test": "a curve start on a new draw (C1_s0, draw 3) is no cell of the plan",
+     "holds": true,
+     "note": "the cell (fast, octa500_3m, k = 5, draw 3, C1_s0, unet) is no cell of the plan: this experiment runs the cells that its addendum lists and no other"
+    },
+    {
+     "test": "the low rate on a new draw (slow, draw 4) is no cell of the plan",
+     "holds": true,
+     "note": "the cell (slow, octa500_3m, k = 5, draw 4, U_s0, unet_w32) is no cell of the plan: this experiment runs the cells that its addendum lists and no other"
+    },
+    {
+     "test": "the gate's cell from the untrained file for the wider network is no cell of the plan",
+     "holds": true,
+     "note": "the cell (fast, octa500_3m, k = 5, draw 0, scratch_as_file, unet_w32) is no cell of the plan: this experiment runs the cells that its addendum lists and no othe"
+    },
+    {
+     "test": "the gate's cell from the untrained file on another draw (1) is no cell of the plan",
+     "holds": true,
+     "note": "the cell (fast, octa500_3m, k = 5, draw 1, scratch_as_file, unet) is no cell of the plan: this experiment runs the cells that its addendum lists and no other"
+    },
+    {
+     "test": "a reading with no label of a network from scratch is refused",
+     "holds": true,
+     "note": "a network that has seen no picture has no zero-shot reading"
+    },
+    {
+     "test": "a reading with no label of the second initialisation is refused",
+     "holds": true,
+     "note": "a network that has seen no picture has no zero-shot reading"
+    },
+    {
+     "test": "a reading with no label on a test that the plan does not have is refused",
+     "holds": true,
+     "note": "giarratano is no test of the plan (['octa500_3m'])"
+    },
+    {
+     "test": "a pre-training with a seed that the plan does not have (U, seed 2) is refused",
+     "holds": true,
+     "note": "the pre-training of unet_w32 on the set U with seed 2 is no pre-training of the plan"
+    },
+    {
+     "test": "a pre-training of the small network that the plan does not have (C1, seed 0: it is a saved network) is refused",
+     "holds": true,
+     "note": "the pre-training of unet on the set C1 with seed 0 is no pre-training of the plan"
+    },
+    {
+     "test": "the small network on U with seed 0 as a start (not as the gate's check) is no pre-training of the plan",
+     "holds": true,
+     "note": "the pre-training of unet on the set U with seed 0 is no pre-training of the plan"
+    },
+    {
+     "test": "a gate check for the wider network is no pre-training of the plan",
+     "holds": true,
+     "note": "the pre-training of unet_w32 on the set U with seed 0 (the check of the gate) is no pre-training of the plan"
+    },
+    {
+     "test": "a pre-training on a set that the plan does not have (the earlier simulator) is refused",
+     "holds": true,
+     "note": "the pre-training of unet_w32 on the set kreitner with seed 0 is no pre-training of the plan"
+    },
+    {
+     "test": "draw 3: a VALIDATION image planted as its fifth image is refused before any training (scratch, unet_w32)",
+     "holds": true,
+     "note": "refused: a VALIDATION image would be trained on: ['10441']"
+    },
+    {
+     "test": "draw 3: a VALIDATION image planted as its fifth image is refused before any training (scratch_b, unet)",
+     "holds": true,
+     "note": "refused: a VALIDATION image would be trained on: ['10441']"
+    },
+    {
+     "test": "draw 3: a VALIDATION image planted as its fifth image is refused before any training (U_s0, unet)",
+     "holds": true,
+     "note": "refused: a VALIDATION image would be trained on: ['10441']"
+    },
+    {
+     "test": "draw 3: a TEST identifier planted as its fifth image is refused before any training (scratch, unet_w32)",
+     "holds": true,
+     "note": "refused: a TEST image would be trained on: ['10451']"
+    },
+    {
+     "test": "draw 3: a TEST identifier planted as its fifth image is refused before any training (scratch_b, unet)",
+     "holds": true,
+     "note": "refused: a TEST image would be trained on: ['10451']"
+    },
+    {
+     "test": "draw 3: a TEST identifier planted as its fifth image is refused before any training (U_s0, unet)",
+     "holds": true,
+     "note": "refused: a TEST image would be trained on: ['10451']"
+    },
+    {
+     "test": "draw 4: a VALIDATION image planted as its fifth image is refused before any training (scratch, unet_w32)",
+     "holds": true,
+     "note": "refused: a VALIDATION image would be trained on: ['10441']"
+    },
+    {
+     "test": "draw 4: a VALIDATION image planted as its fifth image is refused before any training (scratch_b, unet)",
+     "holds": true,
+     "note": "refused: a VALIDATION image would be trained on: ['10441']"
+    },
+    {
+     "test": "draw 4: a VALIDATION image planted as its fifth image is refused before any training (U_s0, unet)",
+     "holds": true,
+     "note": "refused: a VALIDATION image would be trained on: ['10441']"
+    },
+    {
+     "test": "draw 4: a TEST identifier planted as its fifth image is refused before any training (scratch, unet_w32)",
+     "holds": true,
+     "note": "refused: a TEST image would be trained on: ['10451']"
+    },
+    {
+     "test": "draw 4: a TEST identifier planted as its fifth image is refused before any training (scratch_b, unet)",
+     "holds": true,
+     "note": "refused: a TEST image would be trained on: ['10451']"
+    },
+    {
+     "test": "draw 4: a TEST identifier planted as its fifth image is refused before any training (U_s0, unet)",
+     "holds": true,
+     "note": "refused: a TEST image would be trained on: ['10451']"
+    },
+    {
+     "test": "draw 5: a VALIDATION image planted as its fifth image is refused before any training (scratch, unet_w32)",
+     "holds": true,
+     "note": "refused: a VALIDATION image would be trained on: ['10441']"
+    },
+    {
+     "test": "draw 5: a VALIDATION image planted as its fifth image is refused before any training (scratch_b, unet)",
+     "holds": true,
+     "note": "refused: a VALIDATION image would be trained on: ['10441']"
+    },
+    {
+     "test": "draw 5: a VALIDATION image planted as its fifth image is refused before any training (U_s0, unet)",
+     "holds": true,
+     "note": "refused: a VALIDATION image would be trained on: ['10441']"
+    },
+    {
+     "test": "draw 5: a TEST identifier planted as its fifth image is refused before any training (scratch, unet_w32)",
+     "holds": true,
+     "note": "refused: a TEST image would be trained on: ['10451']"
+    },
+    {
+     "test": "draw 5: a TEST identifier planted as its fifth image is refused before any training (scratch_b, unet)",
+     "holds": true,
+     "note": "refused: a TEST image would be trained on: ['10451']"
+    },
+    {
+     "test": "draw 5: a TEST identifier planted as its fifth image is refused before any training (U_s0, unet)",
+     "holds": true,
+     "note": "refused: a TEST image would be trained on: ['10451']"
+    },
+    {
+     "test": "images that are not the draw the addendum lists are refused (draw 3 with another training image)",
+     "holds": true,
+     "note": "the images of draw 3 (k = 5, octa500_3m) are not those the addendum lists"
+    },
+    {
+     "test": "a saved network with another SHA-256 than the addendum's is refused",
+     "holds": true,
+     "note": "the saved network /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/weights/tbt_"
+    },
+    {
+     "test": "a start of the null set whose FILE is a network of U is refused (the SHA-256 is not the addendum's)",
+     "holds": true,
+     "note": "the saved network /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/weights/tbt_"
+    },
+    {
+     "test": "an untrained file with another SHA-256 than the addendum's is refused",
+     "holds": true,
+     "note": "the untrained network /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/build/untrained/untrained__"
+    },
+    {
+     "test": "A START FILE OF ANOTHER SIZE is refused by its shape: the small network's untrained file handed to the wider network",
+     "holds": true,
+     "note": "the file /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/build/untrained/untrained__unet__seed700"
+    },
+    {
+     "test": "a start file of another size is refused by its shape: the wider network's untrained file handed to the small network",
+     "holds": true,
+     "note": "the file /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/build/untrained/untrained__unet_w32__see"
+    },
+    {
+     "test": "a start file of another size is refused by its shape: the small saved network of U handed to the wider network",
+     "holds": true,
+     "note": "the file /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/weights/tbt__tbt_U_g1"
+    },
+    {
+     "test": "a start that this experiment has not pre-trained yet (the wider network on U) is refused: no cell before its pre-training",
+     "holds": true,
+     "note": "no pre-trained network /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/build/tests_out/refusals/w"
+    },
+    {
+     "test": "a reading with no label of a network that is not pre-trained yet is refused",
+     "holds": true,
+     "note": "no pre-trained network /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/build/tests_out/refusals/w"
+    },
+    {
+     "test": "a pre-trained start whose record was made under another addendum is refused",
+     "holds": true,
+     "note": "the pre-training record /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/build/tests_out/refusals/"
+    },
+    {
+     "test": "a pre-trained start whose file is not the one its record names is refused",
+     "holds": true,
+     "note": "the network /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/build/tests_out/refusals/weights/larg"
+    },
+    {
+     "test": "a pre-trained start whose record is of another simulated set is refused",
+     "holds": true,
+     "note": "the pre-training record /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/build/tests_out/refusals/"
+    },
+    {
+     "test": "a pre-trained start whose record is of another seed is refused",
+     "holds": true,
+     "note": "the pre-training record /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/build/tests_out/refusals/"
+    },
+    {
+     "test": "a pre-trained start whose record is of another recipe (1,000 steps) is refused",
+     "holds": true,
+     "note": "the pre-training record /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/build/tests_out/refusals/"
+    },
+    {
+     "test": "a reading with no label at another threshold than its record's is refused",
+     "holds": true,
+     "note": "the threshold of the record /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/verify/w"
+    },
+    {
+     "test": "a reading with no label held against the record of ANOTHER training of the same set is refused (the record names another file)",
+     "holds": true,
+     "note": "the record /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/runs/tbt__tbt_U_g1l"
+    },
+    {
+     "test": "a reading with no label against a record in eval/runs is refused by its path; the record is not opened",
+     "holds": true,
+     "note": "refused: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/runs/sim__nullcurves__octa500_3m__unet__s0.json"
+    },
+    {
+     "test": "a reading with no label that does not give the scores of its record again is refused (the first curve network against the second one's development record)",
+     "holds": true,
+     "note": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/weights/nullcurves__octa500_3m__unet__s0.pt does not giv"
+    },
+    {
+     "test": "a pre-training on a set whose fingerprint is not the addendum's is refused before the set is loaded",
+     "holds": true,
+     "note": "the set in /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/build/sets/null_curves_b is not the se"
+    },
+    {
+     "test": "a pre-training on a set with another number of pictures than the addendum says is refused",
+     "holds": true,
+     "note": "the set U has 87 + 9 pictures, the plan says 86 + 9"
+    },
+    {
+     "test": "the harness's own loader of the test part of octa500_3m is refused",
+     "holds": true,
+     "note": "refused to load the part 'test' of octa500_3m: this experiment reads the training and validation parts only; the TEST parts are kept for one final comparison"
+    },
+    {
+     "test": "the harness's own loader of the test part of rose1_svc is refused",
+     "holds": true,
+     "note": "refused to load the part 'test' of rose1_svc: this experiment reads the training and validation parts only; the TEST parts are kept for one final comparison"
+    },
+    {
+     "test": "the harness's own loader of the test part of giarratano is refused",
+     "holds": true,
+     "note": "refused to load the part 'test' of giarratano: this experiment reads the training and validation parts only; the TEST parts are kept for one final comparison"
+    },
+    {
+     "test": "no training was started by any refusal",
+     "holds": true,
+     "note": "0"
+    },
+    {
+     "test": "no record and no network was written by any refusal",
+     "holds": true,
+     "note": ""
+    }
+   ],
+   "code_sha256": {
+    "larger": {
+     "fd_core.py": "6cb4e4ebfc3144373c9cfede49e8354a5f58c7b8bbfa69aafdec51ae90a59cea",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "33a35f44d44a945bfefc09bd29b9c24feb1d3e16e3145e1a04ab821048fddcbd",
+     "fd_paths.py": "f5a12883b5c9be1d58aa0d34a3352116459cb60b50837ff5aca84861fbf53605",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "588f5e57d6f2bb7464ab7c3b5f50ba4d646ee081a84b10a5424265d6f3ead6e0",
+     "lg_counts.py": "a8766bda7e771a2e9aa57076b0765c93ac1c321905501417af6323304180b3cb"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d",
+     "simset.py": "6302466e74dda6f8e1931f420925e3fa6af9f3356aef1578847839c4f326096a"
+    },
+    "queue": {
+     "lg_queue.py": "6f63c55dc82563027d0d4ef0b4a3bee795d52769701f884e191b0c08044fc35e",
+     "lg_tests.py": "b631c01dd3a673ec641b879d9d10566ca96f0bc7909bffbe1273460eb234a201",
+     "lg_tests_torch.py": "809e59248a90a9b6b80d163452541342e8eed31c9d03046c1d77b8437946aab5"
+    }
+   },
+   "ended_utc": "2026-12-04 18:40:50",
+   "addendum_sha256": "0c179ff333b52a3e059f7c7611a88f6d58252c3776559f4eff3515782a502a18"
+  },
+  "weights": {
+   "checks": [
+    {
+     "test": "`U_s0`: the file loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256; set U, seed 0",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`U_s1`: the file loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256; set U, seed 1",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`N_s0`: the file loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256; set N, seed 0",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`N_s1`: the file loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256; set N, seed 1",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`C1_s0`: the file loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256; set C1, seed 0",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`C1_s1`: the file loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256; set C1, seed 1",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`U_s0` and `U_s1` are two files and two networks (32 of 32 tensors differ; outputs on a made-up picture differ by up to 0.996)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`U_s0` and `N_s0` are two files and two networks (32 of 32 tensors differ; outputs on a made-up picture differ by up to 0.950)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`U_s0` and `N_s1` are two files and two networks (32 of 32 tensors differ; outputs on a made-up picture differ by up to 0.945)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`U_s0` and `C1_s0` are two files and two networks (32 of 32 tensors differ; outputs on a made-up picture differ by up to 0.990)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`U_s0` and `C1_s1` are two files and two networks (32 of 32 tensors differ; outputs on a made-up picture differ by up to 0.992)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`U_s1` and `N_s0` are two files and two networks (32 of 32 tensors differ; outputs on a made-up picture differ by up to 0.998)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`U_s1` and `N_s1` are two files and two networks (32 of 32 tensors differ; outputs on a made-up picture differ by up to 0.988)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`U_s1` and `C1_s0` are two files and two networks (32 of 32 tensors differ; outputs on a made-up picture differ by up to 0.998)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`U_s1` and `C1_s1` are two files and two networks (32 of 32 tensors differ; outputs on a made-up picture differ by up to 1.000)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`N_s0` and `N_s1` are two files and two networks (32 of 32 tensors differ; outputs on a made-up picture differ by up to 0.965)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`N_s0` and `C1_s0` are two files and two networks (32 of 32 tensors differ; outputs on a made-up picture differ by up to 0.963)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`N_s0` and `C1_s1` are two files and two networks (32 of 32 tensors differ; outputs on a made-up picture differ by up to 0.991)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`N_s1` and `C1_s0` are two files and two networks (32 of 32 tensors differ; outputs on a made-up picture differ by up to 0.996)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`N_s1` and `C1_s1` are two files and two networks (32 of 32 tensors differ; outputs on a made-up picture differ by up to 0.998)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`C1_s0` and `C1_s1` are two files and two networks (32 of 32 tensors differ; outputs on a made-up picture differ by up to 0.944)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "15 pairs of the six saved networks compared; the two that are nearest on that picture: C1_s0 and C1_s1 (0.944)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "untrained `scratch_b`, unet, draw 0: loads with every key (118305 parameters), has the addendum's SHA-256, is the network of its seed 7000; 11 of 11 convolutions differ from the native initialisation of the draw (seed 100)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "untrained `scratch_b`, unet, draw 1: loads with every key (118305 parameters), has the addendum's SHA-256, is the network of its seed 7001; 11 of 11 convolutions differ from the native initialisation of the draw (seed 101)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "untrained `scratch_b`, unet, draw 2: loads with every key (118305 parameters), has the addendum's SHA-256, is the network of its seed 7002; 11 of 11 convolutions differ from the native initialisation of the draw (seed 102)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "untrained `scratch_b`, unet, draw 3: loads with every key (118305 parameters), has the addendum's SHA-256, is the network of its seed 7003; 11 of 11 convolutions differ from the native initialisation of the draw (seed 103)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "untrained `scratch_b`, unet, draw 4: loads with every key (118305 parameters), has the addendum's SHA-256, is the network of its seed 7004; 11 of 11 convolutions differ from the native initialisation of the draw (seed 104)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "untrained `scratch_b`, unet, draw 5: loads with every key (118305 parameters), has the addendum's SHA-256, is the network of its seed 7005; 11 of 11 convolutions differ from the native initialisation of the draw (seed 105)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "untrained `scratch_as_file`, unet, draw 0: loads with every key (118305 parameters), has the addendum's SHA-256, is the network of its seed 100; 0 of 11 convolutions differ from the native initialisation of the draw (seed 100): it IS that initialisation",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "untrained `scratch_b`, unet_w32, draw 0: loads with every key (471617 parameters), has the addendum's SHA-256, is the network of its seed 7000; 11 of 11 convolutions differ from the native initialisation of the draw (seed 100)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "untrained `scratch_b`, unet_w32, draw 1: loads with every key (471617 parameters), has the addendum's SHA-256, is the network of its seed 7001; 11 of 11 convolutions differ from the native initialisation of the draw (seed 101)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "untrained `scratch_b`, unet_w32, draw 2: loads with every key (471617 parameters), has the addendum's SHA-256, is the network of its seed 7002; 11 of 11 convolutions differ from the native initialisation of the draw (seed 102)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "untrained `scratch_b`, unet_w32, draw 3: loads with every key (471617 parameters), has the addendum's SHA-256, is the network of its seed 7003; 11 of 11 convolutions differ from the native initialisation of the draw (seed 103)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "untrained `scratch_b`, unet_w32, draw 4: loads with every key (471617 parameters), has the addendum's SHA-256, is the network of its seed 7004; 11 of 11 convolutions differ from the native initialisation of the draw (seed 104)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "untrained `scratch_b`, unet_w32, draw 5: loads with every key (471617 parameters), has the addendum's SHA-256, is the network of its seed 7005; 11 of 11 convolutions differ from the native initialisation of the draw (seed 105)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the wider network is built by its name `unet_w32` with 471,617 parameters (3.99 times the small one's 118,305) and gives one finite output per pixel of a made-up 304 px picture (0.33 s)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "PyTorch itself refuses to load a small network's file into the wider network (another shape)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the harness's file models.py was not touched: `unet_w32` is known in this process only, and `unet` is the harness's own class",
+     "holds": true,
+     "note": ""
+    }
+   ],
+   "code_sha256": {
+    "larger": {
+     "fd_core.py": "6cb4e4ebfc3144373c9cfede49e8354a5f58c7b8bbfa69aafdec51ae90a59cea",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "33a35f44d44a945bfefc09bd29b9c24feb1d3e16e3145e1a04ab821048fddcbd",
+     "fd_paths.py": "f5a12883b5c9be1d58aa0d34a3352116459cb60b50837ff5aca84861fbf53605",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "588f5e57d6f2bb7464ab7c3b5f50ba4d646ee081a84b10a5424265d6f3ead6e0",
+     "lg_counts.py": "a8766bda7e771a2e9aa57076b0765c93ac1c321905501417af6323304180b3cb"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d",
+     "simset.py": "6302466e74dda6f8e1931f420925e3fa6af9f3356aef1578847839c4f326096a"
+    },
+    "queue": {
+     "lg_queue.py": "6f63c55dc82563027d0d4ef0b4a3bee795d52769701f884e191b0c08044fc35e",
+     "lg_tests.py": "b631c01dd3a673ec641b879d9d10566ca96f0bc7909bffbe1273460eb234a201",
+     "lg_tests_torch.py": "809e59248a90a9b6b80d163452541342e8eed31c9d03046c1d77b8437946aab5"
+    }
+   },
+   "ended_utc": "2026-12-04 18:40:51",
+   "addendum_sha256": "0c179ff333b52a3e059f7c7611a88f6d58252c3776559f4eff3515782a502a18"
+  },
+  "counts": {
+   "checks": [
+    {
+     "test": "103 thresholds: the harness's 19, the wider grid's 12 more, and 0.01 to 0.99 in steps of 0.01",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "made-up outputs `plain`: the counts give the harness's reading on its own grid again (threshold 0.6, score on the five 0.839718, Dice of the ten scored pictures), exactly",
+     "holds": true,
+     "note": "counts (0.6, 0.8397182686384493), harness (0.6, 0.8397182686384493), Dice equal 10 of 10"
+    },
+    {
+     "test": "made-up outputs `plain`: and the reading on the wider grid (threshold 0.6), exactly",
+     "holds": true,
+     "note": "counts (0.6, 0.8397182686384493), harness (0.6, 0.8397182686384493), Dice equal 10 of 10"
+    },
+    {
+     "test": "made-up outputs `plain`: the cell's own check of the kept counts passes; best threshold of the 103 on the scored pictures is not below the rule's",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "a record whose threshold is not the one the counts give is refused by the cell's check (planted: the next threshold of the grid)",
+     "holds": true,
+     "note": "the kept counts do not give the record's Dice or shares of the scored images again ({'largest_difference_of_dice_to_the_record_at_its_threshold': 0.008814039864"
+    },
+    {
+     "test": "a record whose Dice of one scored picture is not what the counts give is refused (planted: one part in a million)",
+     "holds": true,
+     "note": "the kept counts do not give the record's Dice or shares of the scored images again ({'largest_difference_of_dice_to_the_record_at_its_threshold': 1.000000000028"
+    },
+    {
+     "test": "the mean without one scored picture, ten times, averages to the mean of all ten",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "made-up outputs `steps`: the counts give the harness's reading on its own grid again (threshold 0.55, score on the five 0.841086, Dice of the ten scored pictures), exactly",
+     "holds": true,
+     "note": "counts (0.55, 0.841085784749566), harness (0.55, 0.841085784749566), Dice equal 10 of 10"
+    },
+    {
+     "test": "made-up outputs `steps`: and the reading on the wider grid (threshold 0.55), exactly",
+     "holds": true,
+     "note": "counts (0.55, 0.841085784749566), harness (0.55, 0.841085784749566), Dice equal 10 of 10"
+    },
+    {
+     "test": "made-up outputs `steps`: the cell's own check of the kept counts passes; best threshold of the 103 on the scored pictures is not below the rule's",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "made-up outputs `nothing`: the counts give the harness's reading on its own grid again (threshold 0.5, score on the five 0.000000, Dice of the ten scored pictures), exactly",
+     "holds": true,
+     "note": "counts (0.5, 0.0), harness (0.5, 0.0), Dice equal 10 of 10"
+    },
+    {
+     "test": "made-up outputs `nothing`: and the reading on the wider grid (threshold 0.5), exactly",
+     "holds": true,
+     "note": "counts (0.5, 0.0), harness (0.5, 0.0), Dice equal 10 of 10"
+    },
+    {
+     "test": "made-up outputs `nothing`: the cell's own check of the kept counts passes; best threshold of the 103 on the scored pictures is not below the rule's",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "made-up outputs `all`: the counts give the harness's reading on its own grid again (threshold 0.5, score on the five 0.181890, Dice of the ten scored pictures), exactly",
+     "holds": true,
+     "note": "counts (0.5, 0.18188991911619648), harness (0.5, 0.18188991911619648), Dice equal 10 of 10"
+    },
+    {
+     "test": "made-up outputs `all`: and the reading on the wider grid (threshold 0.5), exactly",
+     "holds": true,
+     "note": "counts (0.5, 0.18188991911619648), harness (0.5, 0.18188991911619648), Dice equal 10 of 10"
+    },
+    {
+     "test": "made-up outputs `all`: the cell's own check of the kept counts passes; best threshold of the 103 on the scored pictures is not below the rule's",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "made-up outputs `perfect`: the counts give the harness's reading on its own grid again (threshold 0.5, score on the five 1.000000, Dice of the ten scored pictures), exactly",
+     "holds": true,
+     "note": "counts (0.5, 1.0), harness (0.5, 1.0), Dice equal 10 of 10"
+    },
+    {
+     "test": "made-up outputs `perfect`: and the reading on the wider grid (threshold 0.5), exactly",
+     "holds": true,
+     "note": "counts (0.5, 1.0), harness (0.5, 1.0), Dice equal 10 of 10"
+    },
+    {
+     "test": "made-up outputs `perfect`: the cell's own check of the kept counts passes; best threshold of the 103 on the scored pictures is not below the rule's",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "made-up outputs `perfect`: every threshold between the two outputs ties at a Dice of 1 and the rule takes 0.5, on both grids",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "made-up outputs `empty_label`: the counts give the harness's reading on its own grid again (threshold 0.5, score on the five 0.000000, Dice of the ten scored pictures), exactly",
+     "holds": true,
+     "note": "counts (0.5, 0.0), harness (0.5, 0.0), Dice equal 10 of 10"
+    },
+    {
+     "test": "made-up outputs `empty_label`: and the reading on the wider grid (threshold 0.5), exactly",
+     "holds": true,
+     "note": "counts (0.5, 0.0), harness (0.5, 0.0), Dice equal 10 of 10"
+    },
+    {
+     "test": "made-up outputs `empty_label`: the cell's own check of the kept counts passes; best threshold of the 103 on the scored pictures is not below the rule's",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "made-up outputs `valid`: the counts give the harness's reading on its own grid again (threshold 0.5, score on the five 0.837890, Dice of the ten scored pictures), exactly",
+     "holds": true,
+     "note": "counts (0.5, 0.8378900704800994), harness (0.5, 0.8378900704800994), Dice equal 10 of 10"
+    },
+    {
+     "test": "made-up outputs `valid`: and the reading on the wider grid (threshold 0.5), exactly",
+     "holds": true,
+     "note": "counts (0.5, 0.8378900704800994), harness (0.5, 0.8378900704800994), Dice equal 10 of 10"
+    },
+    {
+     "test": "made-up outputs `valid`: the cell's own check of the kept counts passes; best threshold of the 103 on the scored pictures is not below the rule's",
+     "holds": true,
+     "note": ""
+    }
+   ],
+   "code_sha256": {
+    "larger": {
+     "fd_core.py": "6cb4e4ebfc3144373c9cfede49e8354a5f58c7b8bbfa69aafdec51ae90a59cea",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "33a35f44d44a945bfefc09bd29b9c24feb1d3e16e3145e1a04ab821048fddcbd",
+     "fd_paths.py": "f5a12883b5c9be1d58aa0d34a3352116459cb60b50837ff5aca84861fbf53605",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "588f5e57d6f2bb7464ab7c3b5f50ba4d646ee081a84b10a5424265d6f3ead6e0",
+     "lg_counts.py": "a8766bda7e771a2e9aa57076b0765c93ac1c321905501417af6323304180b3cb"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d",
+     "simset.py": "6302466e74dda6f8e1931f420925e3fa6af9f3356aef1578847839c4f326096a"
+    },
+    "queue": {
+     "lg_queue.py": "6f63c55dc82563027d0d4ef0b4a3bee795d52769701f884e191b0c08044fc35e",
+     "lg_tests.py": "b631c01dd3a673ec641b879d9d10566ca96f0bc7909bffbe1273460eb234a201",
+     "lg_tests_torch.py": "809e59248a90a9b6b80d163452541342e8eed31c9d03046c1d77b8437946aab5"
+    }
+   },
+   "ended_utc": "2026-12-04 18:40:52",
+   "addendum_sha256": "0c179ff333b52a3e059f7c7611a88f6d58252c3776559f4eff3515782a502a18"
+  },
+  "tables": {
+   "checks": [
+    {
+     "test": "the table maker writes its own SHA-256 into its output (eaae0ac0f91e...), with the addendum's",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "case A: 163 cells read, every S is its record's own mean",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "case A, R6: trained out to within half a point at both sizes (E = +0.0010)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "case A, R1: `gain` for the small network (+0.0205 on six draws; against scratch with twice the steps +0.0195), `no gain or cost shown` for the wider (+0.0065, under the floor)",
+     "holds": true,
+     "note": "gain, no gain or cost shown"
+    },
+    {
+     "test": "case A, R2: `worth less with the wider network` (DD = -0.0140 on every one of six draws), no mark",
+     "holds": true,
+     "note": "worth less with the wider network []"
+    },
+    {
+     "test": "case A, R2 beside: draws 0 to 2 alone and 3 to 5 alone both -0.0140; each start and each initialisation by itself -0.0140",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "case A, R4, small network: no difference shown at 0.002 (D = +0.0010), `the kinds differ at that rate (this project's above)` at 0.0003 (D = +0.0155): `it depends on the rate`",
+     "holds": true,
+     "note": "{'word': 'it depends on the rate', 'D_at_0.002': 0.001000000000000112, 'D_at_0.0003': 0.01550000000000007, 'sentence': \"one second draw of each kind; this project's second draw keeps eyes and trees, the curves' is all new pictures; 87 pictures against 270\"}"
+    },
+    {
+     "test": "case A, R4, small network at 0.0003: w_P +0.0010, w_C +0.0020, the four across +0.0140 to +0.0170, all five conditions hold",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "case A, R4, small network at 0.002: the resolution beside 'no difference shown' is the floor 0.010; conditions (2) and (3) fail",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "case A, R4, wider network: `no difference shown between the kinds` (neither rate)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "case A: the difference between the kinds is `smaller with the wider network` at 0.0003 (-0.0145); at 0.002 `no change of the difference between the kinds shown`, with the floor as what it resolves",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "case A, R3: `no difference shown between the draws` in all ten readings, each with the floor as its resolution; this project's kind at 0.002 is read on three and on six draws",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "case A, R5: this project's four stand apart from the curves' four with no label at both sizes; the wider network `scores higher with no label` (+0.0120 in both readings)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "case A: the tables as text name the table maker's SHA-256, print the sentence every reading carries and one row per cell",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "case B: R2 is `worth less with the wider network` (-0.0105) and carries THIN (without the first validation eye the word is another)",
+     "holds": true,
+     "note": "worth less with the wider network -0.010500000000000065 ['OTHER WORD ON THE WIDER GRID', \"OTHER WORD AT EACH RUN'S BEST THRESHOLD\", 'THIN']"
+    },
+    {
+     "test": "case B: R2 carries OTHER WORD ON THE WIDER GRID and OTHER WORD AT EACH RUN'S BEST THRESHOLD (there the loss is not in the counts)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "case B: the sentence beside 'no change of the gain shown' gives what the design could tell (here on the wider grid: the floor)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "case C: twice the steps move the wider from-scratch arm by +0.0120 and the small one by +0.0010; R6 says so for the wider network",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "case C: R2 is replaced by `the gain changes with the size, and so does what twice the steps give training from scratch: not told apart`",
+     "holds": true,
+     "note": "the gain changes with the size, and so does what twice the steps give training from scratch: not told apart"
+    },
+    {
+     "test": "case E: twice the steps give training from scratch +0.0120 at both sizes; R1 of the small network is `a gain over training from scratch at the same steps that twice the steps close` (+0.0205 against +0.0085) and carries the sentence of R6; R2 stays `worth less with the wider network`",
+     "holds": true,
+     "note": "a gain over training from scratch at the same steps that twice the steps close"
+    },
+    {
+     "test": "a draw with a missing cell does not count for either size: without one cell of draw 4 the rules R1 and R2 read five draws (0, 1, 2, 3, 5) with t = 2.776",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "with the gate's four cells alone (the state after the gate) the table maker writes its tables, lists the four cells and gives no word for any rule",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "a record of another addendum in runs/ is refused by the table maker, not pooled",
+     "holds": true,
+     "note": "the record larger__planted.json was made under another addendum (0000000000000000000000000000000000000000000000000000000000000000): records of two sets of rules"
+    },
+    {
+     "test": "with no record at all the table maker gives no word for any rule and says why",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "no word of the table maker says 'does not': where a rule gives nothing the words are 'no ... shown' or 'not shown'",
+     "holds": true,
+     "note": ""
+    }
+   ],
+   "code_sha256": {
+    "larger": {
+     "fd_core.py": "6cb4e4ebfc3144373c9cfede49e8354a5f58c7b8bbfa69aafdec51ae90a59cea",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "33a35f44d44a945bfefc09bd29b9c24feb1d3e16e3145e1a04ab821048fddcbd",
+     "fd_paths.py": "f5a12883b5c9be1d58aa0d34a3352116459cb60b50837ff5aca84861fbf53605",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "588f5e57d6f2bb7464ab7c3b5f50ba4d646ee081a84b10a5424265d6f3ead6e0",
+     "lg_counts.py": "a8766bda7e771a2e9aa57076b0765c93ac1c321905501417af6323304180b3cb"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d",
+     "simset.py": "6302466e74dda6f8e1931f420925e3fa6af9f3356aef1578847839c4f326096a"
+    },
+    "queue": {
+     "lg_queue.py": "6f63c55dc82563027d0d4ef0b4a3bee795d52769701f884e191b0c08044fc35e",
+     "lg_tests.py": "b631c01dd3a673ec641b879d9d10566ca96f0bc7909bffbe1273460eb234a201",
+     "lg_tests_torch.py": "809e59248a90a9b6b80d163452541342e8eed31c9d03046c1d77b8437946aab5"
+    }
+   },
+   "ended_utc": "2026-12-04 18:40:38",
+   "addendum_sha256": "0c179ff333b52a3e059f7c7611a88f6d58252c3776559f4eff3515782a502a18"
+  },
+  "strict": {
+   "checks": [
+    {
+     "test": "in the real folder every one of the 176 jobs of the plan passes the strict checks of the cell (the harness's numbers, the draws and identifiers of the plan block, the variants, the networks)",
+     "holds": true,
+     "note": "[]"
+    },
+    {
+     "test": "every start file that exists before the pre-trainings is taken by the cell for every job that uses it (73 uses: the saved networks and the untrained files; SHA-256 and shapes), and the six records for the readings with no label are read with the plan's thresholds",
+     "holds": true,
+     "note": "[]"
+    },
+    {
+     "test": "gate job fast__octa500_3m__unet__k5__d0__scratch: every check passes and the harness's training is reached with 118305 parameters, 600 steps at 0.002, windows of 64 px, seed 100, 5 pictures to train on; it is stopped before its first step",
+     "holds": true,
+     "note": "reached; {'steps': 600, 'crop': 64, 'lr': 0.002, 'seed': 100, 'n_items': 5, 'parameters': 118305}"
+    },
+    {
+     "test": "gate job fast__octa500_3m__unet__k5__d0__scratch_as_file: every check passes and the harness's training is reached with 118305 parameters, 600 steps at 0.002, windows of 64 px, seed 100, 5 pictures to train on; it is stopped before its first step",
+     "holds": true,
+     "note": "reached; {'steps': 600, 'crop': 64, 'lr': 0.002, 'seed': 100, 'n_items': 5, 'parameters': 118305}"
+    },
+    {
+     "test": "gate job precheck__U__octa500_3m__unet__s0: every check passes and the harness's training is reached with 118305 parameters, 2000 steps at 0.002, windows of 96 px, seed 0, 87 pictures to train on; it is stopped before its first step",
+     "holds": true,
+     "note": "reached; {'steps': 2000, 'crop': 96, 'lr': 0.002, 'seed': 0, 'n_items': 87, 'parameters': 118305}"
+    },
+    {
+     "test": "gate job fast__octa500_3m__unet_w32__k5__d0__scratch: every check passes and the harness's training is reached with 471617 parameters, 600 steps at 0.002, windows of 64 px, seed 100, 5 pictures to train on; it is stopped before its first step",
+     "holds": true,
+     "note": "reached; {'steps': 600, 'crop': 64, 'lr': 0.002, 'seed': 100, 'n_items': 5, 'parameters': 471617}"
+    },
+    {
+     "test": "gate job fast__octa500_3m__unet_w32__k5__d0__scratch_b: every check passes and the harness's training is reached with 471617 parameters, 600 steps at 0.002, windows of 64 px, seed 100, 5 pictures to train on; it is stopped before its first step",
+     "holds": true,
+     "note": "reached; {'steps': 600, 'crop': 64, 'lr': 0.002, 'seed': 100, 'n_items': 5, 'parameters': 471617}"
+    },
+    {
+     "test": "nothing was written into runs/ or weights/ of the real folder by this test",
+     "holds": true,
+     "note": "set()"
+    }
+   ],
+   "code_sha256": {
+    "larger": {
+     "fd_core.py": "6cb4e4ebfc3144373c9cfede49e8354a5f58c7b8bbfa69aafdec51ae90a59cea",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "33a35f44d44a945bfefc09bd29b9c24feb1d3e16e3145e1a04ab821048fddcbd",
+     "fd_paths.py": "f5a12883b5c9be1d58aa0d34a3352116459cb60b50837ff5aca84861fbf53605",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "588f5e57d6f2bb7464ab7c3b5f50ba4d646ee081a84b10a5424265d6f3ead6e0",
+     "lg_counts.py": "a8766bda7e771a2e9aa57076b0765c93ac1c321905501417af6323304180b3cb"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d",
+     "simset.py": "6302466e74dda6f8e1931f420925e3fa6af9f3356aef1578847839c4f326096a"
+    },
+    "queue": {
+     "lg_queue.py": "6f63c55dc82563027d0d4ef0b4a3bee795d52769701f884e191b0c08044fc35e",
+     "lg_tests.py": "b631c01dd3a673ec641b879d9d10566ca96f0bc7909bffbe1273460eb234a201",
+     "lg_tests_torch.py": "809e59248a90a9b6b80d163452541342e8eed31c9d03046c1d77b8437946aab5"
+    }
+   },
+   "ended_utc": "2026-12-04 18:40:56",
+   "addendum_sha256": "0c179ff333b52a3e059f7c7611a88f6d58252c3776559f4eff3515782a502a18"
+  },
+  "queue_loop": {
+   "checks": [
+    {
+     "test": "`--gate` runs the planted tests with PyTorch, the gate's five trainings and the gate's check, in that order, and ends; nothing of a later block is started",
+     "holds": true,
+     "note": "['planted_tests_with_pytorch', 'fast__octa500_3m__unet__k5__d0__scratch', 'fast__octa500_3m__unet__k5__d0__scratch_as_file', 'precheck__U__octa500_3m__unet__s0', 'fast__octa500_3m__unet_w32__k5__d0__scratch', 'fast__octa500_3m__unet_w32__k5__d0__scratch_b', 'the_gate_holds'] | , 0 failed , 172 jobs of the plan without a record; waited 0.0 min for the machine in all; 11.2 min of jobs in all calls"
+    },
+    {
+     "test": "`--gate` a second time runs nothing (every job of the gate has its record)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the whole queue after the gate runs every other job once, in the order of the plan (the stop rule of the first wide pre-training right after it), and ends with every job done; 321.25 minutes of jobs are counted",
+     "holds": true,
+     "note": "179 of 179 | rd): 172 jobs run in this call in 0.0 min, 0 failed , 0 jobs of the plan without a record; waited 0.0 min for the machine in all; 321.2 min of jobs in all calls"
+    },
+    {
+     "test": "the whole queue started without a gate before it runs the gate first and then everything, in the same order",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "every job 15 % over its plan: the queue ends by THE BUDGET before the last block (S5s) and runs none of its twelve cells; everything before it was run, in order",
+     "holds": true,
+     "note": "12 not run | this block and those after it are not run): 167 jobs run in this call in 0.0 min, 0 failed , 12 jobs of the plan without a record; waited 0.0 min for the machine in all; 351.7 min of jobs in all calls"
+    },
+    {
+     "test": "started again after the cut it runs nothing more: the cut holds (the same sum, the same end)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "every job 40 % over its plan: the last two blocks are not run (S5q and S5s, 60 cells), whole blocks from the end",
+     "holds": true,
+     "note": "60 not run"
+    },
+    {
+     "test": "a gate that does not hold ends the queue: the seven jobs of G0 were run and nothing after them",
+     "holds": true,
+     "note": "n this call in 0.0 min, 1 failed ['the_gate_holds'], 173 jobs of the plan without a record; waited 0.0 min for the machine in all; 11.2 min of jobs in all calls"
+    },
+    {
+     "test": "started again, the gate's check is made again, fails again, and nothing after G0 is run",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "a first wide pre-training that breaks its stop rule ends the queue right after it: no second pre-training is started",
+     "holds": true,
+     "note": "['the_gate_holds', 'pre__U__octa500_3m__unet_w32__s0', 'the_first_wide_pretraining_trains']"
+    },
+    {
+     "test": "a cell that an earlier experiment holds and that does not come out as its record (exit 4) ends the queue at that cell; its record is kept",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "and the queue does not start again while that record lies there",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "a queue that was stopped after 30 jobs and started again goes on where it stopped: no job is run twice, the order is the plan's",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "a record of another addendum in runs/ keeps the queue from starting",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the queue's real run() ends a child that passes the time limit of its kind (a made-up job of 30 s under a limit of 2 s is ended after about 3 s and counts as timed out)",
+     "holds": true,
+     "note": "{'wall_s': 2.0, 'cpu_user_s': 0.0, 'cpu_sys_s': 0.0, 'peak_rss_mb': 14.8, 'peak_load_seen': 2.83, 'exit': -15, 'gave_way': False, 'timed_out': True, 'limit_s': 2.0, 'other_pytorch_processes_seen_beside_it': []}"
+    },
+    {
+     "test": "and lets a child that ends in time end by itself (exit 0, not timed out)",
+     "holds": true,
+     "note": "{'wall_s': 1.0, 'cpu_user_s': 0.0, 'cpu_sys_s': 0.0, 'peak_rss_mb': 14.8, 'peak_load_seen': 2.83, 'exit': 0, 'gave_way': False, 'timed_out': False, 'limit_s': 5.0, 'other_pytorch_processes_seen_beside_it': []}"
+    },
+    {
+     "test": "nothing was written into the real runs/ or weights/, and no queue lock was left in the real logs/",
+     "holds": true,
+     "note": "[]"
+    }
+   ],
+   "code_sha256": {
+    "larger": {
+     "fd_core.py": "6cb4e4ebfc3144373c9cfede49e8354a5f58c7b8bbfa69aafdec51ae90a59cea",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "33a35f44d44a945bfefc09bd29b9c24feb1d3e16e3145e1a04ab821048fddcbd",
+     "fd_paths.py": "f5a12883b5c9be1d58aa0d34a3352116459cb60b50837ff5aca84861fbf53605",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "588f5e57d6f2bb7464ab7c3b5f50ba4d646ee081a84b10a5424265d6f3ead6e0",
+     "lg_counts.py": "a8766bda7e771a2e9aa57076b0765c93ac1c321905501417af6323304180b3cb"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d",
+     "simset.py": "6302466e74dda6f8e1931f420925e3fa6af9f3356aef1578847839c4f326096a"
+    },
+    "queue": {
+     "lg_queue.py": "6f63c55dc82563027d0d4ef0b4a3bee795d52769701f884e191b0c08044fc35e",
+     "lg_tests.py": "b631c01dd3a673ec641b879d9d10566ca96f0bc7909bffbe1273460eb234a201",
+     "lg_tests_torch.py": "809e59248a90a9b6b80d163452541342e8eed31c9d03046c1d77b8437946aab5"
+    }
+   },
+   "ended_utc": "2026-12-04 18:41:00",
+   "addendum_sha256": "0c179ff333b52a3e059f7c7611a88f6d58252c3776559f4eff3515782a502a18"
+  }
+ }
+}

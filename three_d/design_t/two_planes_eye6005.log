@@ -1,0 +1,74 @@
+{
+ "prefix": "eye6005_3mm_fovea",
+ "seed": 1,
+ "tail_by_calibre_0": {
+  "grid": [
+   200,
+   15.0
+  ],
+  "slabs": [
+   "all",
+   "deep",
+   "superficial"
+  ],
+  "raw_pictures": [],
+  "scene_s": 0.71,
+  "scan_s": 2.46,
+  "labels_s": 6.35,
+  "labels": 45,
+  "deep_slab_share_copy": 0.2288,
+  "deep_slab_share_shown_vessel_not_copy": 0.632,
+  "deep_slab_share_neither": 0.1391,
+  "of_the_copies_on_superficial_lumen": 0.6519,
+  "of_the_copies_on_wide_vessels": 0.1807,
+  "share_of_wide_vessel_pixels_that_are_copy": 0.7322,
+  "share_of_picture_on_wide_vessels": 0.0565,
+  "true_deep_lumen_hidden_by_a_copy": 0.0347,
+  "mean_deep_v_on_wide_and_beside": [
+   0.5032,
+   0.3723
+  ],
+  "mean_truth_deep_v_on_wide_and_beside": [
+   0.3392,
+   0.3506
+  ],
+  "correlation_deep_superficial": 0.2995,
+  "correlation_truth_deep_superficial": 0.0856,
+  "share_of_pixels_changed_by_the_tails": 0.2039
+ },
+ "tail_by_calibre_37.5": {
+  "grid": [
+   200,
+   15.0
+  ],
+  "slabs": [
+   "all",
+   "deep",
+   "superficial"
+  ],
+  "raw_pictures": [],
+  "scene_s": 0.66,
+  "scan_s": 2.5,
+  "labels_s": 4.89,
+  "labels": 45,
+  "deep_slab_share_copy": 0.0804,
+  "deep_slab_share_shown_vessel_not_copy": 0.6878,
+  "deep_slab_share_neither": 0.2318,
+  "of_the_copies_on_superficial_lumen": 0.8974,
+  "of_the_copies_on_wide_vessels": 0.4723,
+  "share_of_wide_vessel_pixels_that_are_copy": 0.6724,
+  "share_of_picture_on_wide_vessels": 0.0565,
+  "true_deep_lumen_hidden_by_a_copy": 0.0161,
+  "mean_deep_v_on_wide_and_beside": [
+   0.4835,
+   0.354
+  ],
+  "mean_truth_deep_v_on_wide_and_beside": [
+   0.3392,
+   0.3506
+  ],
+  "correlation_deep_superficial": 0.2056,
+  "correlation_truth_deep_superficial": 0.0856,
+  "share_of_pixels_changed_by_the_tails": 0.0688
+ }
+}

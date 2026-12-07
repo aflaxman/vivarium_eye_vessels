@@ -1124,19 +1124,6 @@ design/physics/work/selected_rows.jsonl	table whose name does not say it is a su
 design/standin/eye2001_3mm.json	table whose name does not say it is a summary
 design/standin/eye2001_6mm.json	table whose name does not say it is a summary
 design/standin/eye2003_3mm.json	table whose name does not say it is a summary
-design/units/cache/measure_chan.json	table whose name does not say it is a summary
-design/units/cache/measure_cross.json	table whose name does not say it is a summary
-design/units/cache/measure_depth.json	table whose name does not say it is a summary
-design/units/cache/measure_depthpop.json	table whose name does not say it is a summary
-design/units/cache/measure_fall.json	table whose name does not say it is a summary
-design/units/cache/measure_flow.json	table whose name does not say it is a summary
-design/units/cache/measure_fovea.json	table whose name does not say it is a summary
-design/units/cache/measure_free.json	table whose name does not say it is a summary
-design/units/cache/measure_rpc.json	table whose name does not say it is a summary
-design/units/cache/measure_units.json	table whose name does not say it is a summary
-design/units/cache/measure_zone.json	table whose name does not say it is a summary
-design/units/cache/overlap.json	table whose name does not say it is a summary
-design/units/cache/tmp_2001_3mm.json	table whose name does not say it is a summary
 design/units/networks/2001_fovea3mm.build.json	table whose name does not say it is a summary
 design/units/networks/2001_fovea3mm.json	table whose name does not say it is a summary
 design/units/networks/2001_fovea6mm.build.json	table whose name does not say it is a summary
@@ -3258,6 +3245,568 @@ eval/few_rate/verify/out/retrain__own__rate__rose1_svc__k20__d1__g1s_units_svc.j
 eval/few_rate/verify/out/retrain__theirs__slow__giarratano__k20__d1__scratch.json	a data file named after a real data set
 eval/few_rate/verify/out/their_root/runs/fewrate__slow__giarratano__unet__k20__d1__scratch.json	a data file named after a real data set
 eval/few_rate/verify/queue_jobs.json	table whose name does not say it is a summary
+eval/larger/answer/compare.json	table whose name does not say it is a summary
+eval/larger/answer/first_written/second.json	table whose name does not say it is a summary
+eval/larger/answer/runs/larger__pre__C1__octa500_3m__unet_w32__s0.json	a data file named after a real data set
+eval/larger/answer/runs/larger__slow__octa500_3m__unet_w32__k5__d2__C1_s0.json	a data file named after a real data set
+eval/larger/answer/second.json	tables file over the size limit
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d0__C1_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d0__C1_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d0__C2_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d0__C2_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d0__N_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d0__N_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d0__U_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d0__U_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d0__scratch.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d0__scratch_as_file.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d0__scratch_b.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d1__C1_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d1__C1_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d1__C2_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d1__C2_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d1__N_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d1__N_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d1__U_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d1__U_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d1__scratch.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d1__scratch_b.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d2__C1_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d2__C1_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d2__C2_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d2__C2_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d2__N_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d2__N_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d2__U_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d2__U_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d2__scratch.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d2__scratch_b.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d3__N_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d3__N_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d3__U_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d3__U_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d3__scratch.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d3__scratch_b.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d4__N_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d4__N_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d4__U_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d4__U_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d4__scratch.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d4__scratch_b.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d5__N_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d5__N_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d5__U_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d5__U_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d5__scratch.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet__k5__d5__scratch_b.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d0__C1_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d0__C1_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d0__C2_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d0__C2_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d0__N_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d0__N_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d0__U_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d0__U_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d0__scratch.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d0__scratch_b.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d1__C1_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d1__C1_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d1__C2_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d1__C2_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d1__N_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d1__N_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d1__U_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d1__U_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d1__scratch.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d1__scratch_b.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d2__C1_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d2__C1_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d2__C2_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d2__C2_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d2__N_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d2__N_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d2__U_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d2__U_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d2__scratch.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d2__scratch_b.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d3__N_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d3__N_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d3__U_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d3__U_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d3__scratch.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d3__scratch_b.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d4__N_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d4__N_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d4__U_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d4__U_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d4__scratch.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d4__scratch_b.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d5__N_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d5__N_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d5__U_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d5__U_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d5__scratch.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fast__octa500_3m__unet_w32__k5__d5__scratch_b.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fastlong__octa500_3m__unet__k5__d0__scratch.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fastlong__octa500_3m__unet__k5__d1__scratch.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fastlong__octa500_3m__unet__k5__d2__scratch.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fastlong__octa500_3m__unet_w32__k5__d0__scratch.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fastlong__octa500_3m__unet_w32__k5__d1__scratch.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__fastlong__octa500_3m__unet_w32__k5__d2__scratch.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__pre__C1__octa500_3m__unet_w32__s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__pre__C1__octa500_3m__unet_w32__s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__pre__C2__octa500_3m__unet__s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__pre__C2__octa500_3m__unet__s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__pre__C2__octa500_3m__unet_w32__s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__pre__C2__octa500_3m__unet_w32__s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__pre__N__octa500_3m__unet_w32__s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__pre__N__octa500_3m__unet_w32__s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__pre__U__octa500_3m__unet_w32__s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__pre__U__octa500_3m__unet_w32__s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__precheck__U__octa500_3m__unet__s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet__k5__d0__C1_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet__k5__d0__C1_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet__k5__d0__C2_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet__k5__d0__C2_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet__k5__d0__N_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet__k5__d0__N_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet__k5__d0__U_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet__k5__d0__U_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet__k5__d0__scratch.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet__k5__d0__scratch_b.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet__k5__d1__C1_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet__k5__d1__C1_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet__k5__d1__C2_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet__k5__d1__C2_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet__k5__d1__N_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet__k5__d1__N_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet__k5__d1__U_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet__k5__d1__U_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet__k5__d1__scratch.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet__k5__d1__scratch_b.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet__k5__d2__C1_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet__k5__d2__C1_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet__k5__d2__C2_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet__k5__d2__C2_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet__k5__d2__N_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet__k5__d2__N_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet__k5__d2__U_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet__k5__d2__U_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet__k5__d2__scratch.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet__k5__d2__scratch_b.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet_w32__k5__d0__C1_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet_w32__k5__d0__C1_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet_w32__k5__d0__C2_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet_w32__k5__d0__C2_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet_w32__k5__d0__N_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet_w32__k5__d0__N_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet_w32__k5__d0__U_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet_w32__k5__d0__U_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet_w32__k5__d0__scratch.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet_w32__k5__d0__scratch_b.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet_w32__k5__d1__C1_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet_w32__k5__d1__C1_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet_w32__k5__d1__C2_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet_w32__k5__d1__C2_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet_w32__k5__d1__N_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet_w32__k5__d1__N_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet_w32__k5__d1__U_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet_w32__k5__d1__U_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet_w32__k5__d1__scratch.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet_w32__k5__d1__scratch_b.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet_w32__k5__d2__C1_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet_w32__k5__d2__C1_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet_w32__k5__d2__C2_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet_w32__k5__d2__C2_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet_w32__k5__d2__N_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet_w32__k5__d2__N_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet_w32__k5__d2__U_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet_w32__k5__d2__U_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet_w32__k5__d2__scratch.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__slow__octa500_3m__unet_w32__k5__d2__scratch_b.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__zero__octa500_3m__unet__C1_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__zero__octa500_3m__unet__C1_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__zero__octa500_3m__unet__C2_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__zero__octa500_3m__unet__C2_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__zero__octa500_3m__unet__N_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__zero__octa500_3m__unet__N_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__zero__octa500_3m__unet__U_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__zero__octa500_3m__unet__U_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__zero__octa500_3m__unet_w32__C1_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__zero__octa500_3m__unet_w32__C1_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__zero__octa500_3m__unet_w32__C2_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__zero__octa500_3m__unet_w32__C2_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__zero__octa500_3m__unet_w32__N_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__zero__octa500_3m__unet_w32__N_s1.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__zero__octa500_3m__unet_w32__U_s0.json	a data file named after a real data set
+eval/larger/answer/table_maker_again/runs/larger__zero__octa500_3m__unet_w32__U_s1.json	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d0__C1_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d0__C1_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d0__C2_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d0__C2_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d0__N_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d0__N_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d0__U_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d0__U_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d0__scratch.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d0__scratch_as_file.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d0__scratch_b.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d1__C1_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d1__C1_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d1__C2_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d1__C2_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d1__N_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d1__N_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d1__U_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d1__U_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d1__scratch.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d1__scratch_b.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d2__C1_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d2__C1_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d2__C2_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d2__C2_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d2__N_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d2__N_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d2__U_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d2__U_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d2__scratch.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d2__scratch_b.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d3__N_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d3__N_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d3__U_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d3__U_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d3__scratch.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d3__scratch_b.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d4__N_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d4__N_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d4__U_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d4__U_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d4__scratch.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d4__scratch_b.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d5__N_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d5__N_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d5__U_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d5__U_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d5__scratch.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet__k5__d5__scratch_b.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d0__C1_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d0__C1_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d0__C2_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d0__C2_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d0__N_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d0__N_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d0__U_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d0__U_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d0__scratch.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d0__scratch_b.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d1__C1_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d1__C1_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d1__C2_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d1__C2_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d1__N_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d1__N_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d1__U_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d1__U_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d1__scratch.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d1__scratch_b.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d2__C1_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d2__C1_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d2__C2_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d2__C2_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d2__N_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d2__N_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d2__U_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d2__U_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d2__scratch.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d2__scratch_b.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d3__N_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d3__N_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d3__U_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d3__U_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d3__scratch.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d3__scratch_b.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d4__N_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d4__N_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d4__U_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d4__U_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d4__scratch.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d4__scratch_b.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d5__N_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d5__N_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d5__U_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d5__U_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d5__scratch.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fast__octa500_3m__unet_w32__k5__d5__scratch_b.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fastlong__octa500_3m__unet__k5__d0__scratch.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fastlong__octa500_3m__unet__k5__d1__scratch.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fastlong__octa500_3m__unet__k5__d2__scratch.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fastlong__octa500_3m__unet_w32__k5__d0__scratch.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fastlong__octa500_3m__unet_w32__k5__d1__scratch.log	a data file named after a real data set
+eval/larger/build/logs/jobs/fastlong__octa500_3m__unet_w32__k5__d2__scratch.log	a data file named after a real data set
+eval/larger/build/logs/jobs/pre__C1__octa500_3m__unet_w32__s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/pre__C1__octa500_3m__unet_w32__s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/pre__C2__octa500_3m__unet__s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/pre__C2__octa500_3m__unet__s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/pre__C2__octa500_3m__unet_w32__s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/pre__C2__octa500_3m__unet_w32__s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/pre__N__octa500_3m__unet_w32__s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/pre__N__octa500_3m__unet_w32__s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/pre__U__octa500_3m__unet_w32__s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/pre__U__octa500_3m__unet_w32__s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/precheck__U__octa500_3m__unet__s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet__k5__d0__C1_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet__k5__d0__C1_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet__k5__d0__C2_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet__k5__d0__C2_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet__k5__d0__N_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet__k5__d0__N_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet__k5__d0__U_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet__k5__d0__U_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet__k5__d0__scratch.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet__k5__d0__scratch_b.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet__k5__d1__C1_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet__k5__d1__C1_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet__k5__d1__C2_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet__k5__d1__C2_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet__k5__d1__N_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet__k5__d1__N_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet__k5__d1__U_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet__k5__d1__U_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet__k5__d1__scratch.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet__k5__d1__scratch_b.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet__k5__d2__C1_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet__k5__d2__C1_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet__k5__d2__C2_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet__k5__d2__C2_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet__k5__d2__N_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet__k5__d2__N_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet__k5__d2__U_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet__k5__d2__U_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet__k5__d2__scratch.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet__k5__d2__scratch_b.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet_w32__k5__d0__C1_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet_w32__k5__d0__C1_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet_w32__k5__d0__C2_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet_w32__k5__d0__C2_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet_w32__k5__d0__N_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet_w32__k5__d0__N_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet_w32__k5__d0__U_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet_w32__k5__d0__U_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet_w32__k5__d0__scratch.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet_w32__k5__d0__scratch_b.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet_w32__k5__d1__C1_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet_w32__k5__d1__C1_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet_w32__k5__d1__C2_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet_w32__k5__d1__C2_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet_w32__k5__d1__N_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet_w32__k5__d1__N_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet_w32__k5__d1__U_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet_w32__k5__d1__U_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet_w32__k5__d1__scratch.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet_w32__k5__d1__scratch_b.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet_w32__k5__d2__C1_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet_w32__k5__d2__C1_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet_w32__k5__d2__C2_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet_w32__k5__d2__C2_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet_w32__k5__d2__N_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet_w32__k5__d2__N_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet_w32__k5__d2__U_s0.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet_w32__k5__d2__U_s1.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet_w32__k5__d2__scratch.log	a data file named after a real data set
+eval/larger/build/logs/jobs/slow__octa500_3m__unet_w32__k5__d2__scratch_b.log	a data file named after a real data set
+eval/larger/build/logs/jobs/zero__octa500_3m__unet__8_readings.log	a data file named after a real data set
+eval/larger/build/logs/jobs/zero__octa500_3m__unet_w32__8_readings.log	a data file named after a real data set
+eval/larger/build/logs/queue_jobs.jsonl	table whose name does not say it is a summary
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d0__C1_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d0__C1_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d0__C2_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d0__C2_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d0__N_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d0__N_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d0__U_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d0__U_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d0__scratch.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d0__scratch_as_file.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d0__scratch_b.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d1__C1_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d1__C1_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d1__C2_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d1__C2_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d1__N_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d1__N_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d1__U_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d1__U_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d1__scratch.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d1__scratch_b.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d2__C1_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d2__C1_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d2__C2_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d2__C2_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d2__N_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d2__N_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d2__U_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d2__U_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d2__scratch.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d2__scratch_b.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d3__N_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d3__N_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d3__U_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d3__U_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d3__scratch.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d3__scratch_b.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d4__N_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d4__N_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d4__U_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d4__U_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d4__scratch.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d4__scratch_b.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d5__N_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d5__N_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d5__U_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d5__U_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d5__scratch.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet__k5__d5__scratch_b.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d0__C1_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d0__C1_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d0__C2_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d0__C2_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d0__N_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d0__N_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d0__U_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d0__U_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d0__scratch.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d0__scratch_b.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d1__C1_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d1__C1_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d1__C2_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d1__C2_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d1__N_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d1__N_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d1__U_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d1__U_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d1__scratch.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d1__scratch_b.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d2__C1_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d2__C1_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d2__C2_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d2__C2_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d2__N_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d2__N_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d2__U_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d2__U_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d2__scratch.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d2__scratch_b.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d3__N_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d3__N_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d3__U_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d3__U_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d3__scratch.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d3__scratch_b.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d4__N_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d4__N_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d4__U_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d4__U_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d4__scratch.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d4__scratch_b.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d5__N_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d5__N_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d5__U_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d5__U_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d5__scratch.json	a data file named after a real data set
+eval/larger/build/runs/larger__fast__octa500_3m__unet_w32__k5__d5__scratch_b.json	a data file named after a real data set
+eval/larger/build/runs/larger__fastlong__octa500_3m__unet__k5__d0__scratch.json	a data file named after a real data set
+eval/larger/build/runs/larger__fastlong__octa500_3m__unet__k5__d1__scratch.json	a data file named after a real data set
+eval/larger/build/runs/larger__fastlong__octa500_3m__unet__k5__d2__scratch.json	a data file named after a real data set
+eval/larger/build/runs/larger__fastlong__octa500_3m__unet_w32__k5__d0__scratch.json	a data file named after a real data set
+eval/larger/build/runs/larger__fastlong__octa500_3m__unet_w32__k5__d1__scratch.json	a data file named after a real data set
+eval/larger/build/runs/larger__fastlong__octa500_3m__unet_w32__k5__d2__scratch.json	a data file named after a real data set
+eval/larger/build/runs/larger__pre__C1__octa500_3m__unet_w32__s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__pre__C1__octa500_3m__unet_w32__s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__pre__C2__octa500_3m__unet__s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__pre__C2__octa500_3m__unet__s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__pre__C2__octa500_3m__unet_w32__s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__pre__C2__octa500_3m__unet_w32__s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__pre__N__octa500_3m__unet_w32__s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__pre__N__octa500_3m__unet_w32__s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__pre__U__octa500_3m__unet_w32__s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__pre__U__octa500_3m__unet_w32__s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__precheck__U__octa500_3m__unet__s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet__k5__d0__C1_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet__k5__d0__C1_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet__k5__d0__C2_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet__k5__d0__C2_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet__k5__d0__N_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet__k5__d0__N_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet__k5__d0__U_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet__k5__d0__U_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet__k5__d0__scratch.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet__k5__d0__scratch_b.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet__k5__d1__C1_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet__k5__d1__C1_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet__k5__d1__C2_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet__k5__d1__C2_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet__k5__d1__N_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet__k5__d1__N_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet__k5__d1__U_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet__k5__d1__U_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet__k5__d1__scratch.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet__k5__d1__scratch_b.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet__k5__d2__C1_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet__k5__d2__C1_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet__k5__d2__C2_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet__k5__d2__C2_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet__k5__d2__N_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet__k5__d2__N_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet__k5__d2__U_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet__k5__d2__U_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet__k5__d2__scratch.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet__k5__d2__scratch_b.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet_w32__k5__d0__C1_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet_w32__k5__d0__C1_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet_w32__k5__d0__C2_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet_w32__k5__d0__C2_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet_w32__k5__d0__N_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet_w32__k5__d0__N_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet_w32__k5__d0__U_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet_w32__k5__d0__U_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet_w32__k5__d0__scratch.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet_w32__k5__d0__scratch_b.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet_w32__k5__d1__C1_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet_w32__k5__d1__C1_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet_w32__k5__d1__C2_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet_w32__k5__d1__C2_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet_w32__k5__d1__N_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet_w32__k5__d1__N_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet_w32__k5__d1__U_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet_w32__k5__d1__U_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet_w32__k5__d1__scratch.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet_w32__k5__d1__scratch_b.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet_w32__k5__d2__C1_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet_w32__k5__d2__C1_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet_w32__k5__d2__C2_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet_w32__k5__d2__C2_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet_w32__k5__d2__N_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet_w32__k5__d2__N_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet_w32__k5__d2__U_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet_w32__k5__d2__U_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet_w32__k5__d2__scratch.json	a data file named after a real data set
+eval/larger/build/runs/larger__slow__octa500_3m__unet_w32__k5__d2__scratch_b.json	a data file named after a real data set
+eval/larger/build/runs/larger__zero__octa500_3m__unet__C1_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__zero__octa500_3m__unet__C1_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__zero__octa500_3m__unet__C2_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__zero__octa500_3m__unet__C2_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__zero__octa500_3m__unet__N_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__zero__octa500_3m__unet__N_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__zero__octa500_3m__unet__U_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__zero__octa500_3m__unet__U_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__zero__octa500_3m__unet_w32__C1_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__zero__octa500_3m__unet_w32__C1_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__zero__octa500_3m__unet_w32__C2_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__zero__octa500_3m__unet_w32__C2_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__zero__octa500_3m__unet_w32__N_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__zero__octa500_3m__unet_w32__N_s1.json	a data file named after a real data set
+eval/larger/build/runs/larger__zero__octa500_3m__unet_w32__U_s0.json	a data file named after a real data set
+eval/larger/build/runs/larger__zero__octa500_3m__unet_w32__U_s1.json	a data file named after a real data set
 eval/larger/build/sets/null_curves_b/meta.json	table whose name does not say it is a summary
 eval/larger/build/tests_out/loop/foreign/runs/larger__planted.json	table whose name does not say it is a summary
 eval/larger/build/tests_out/loop/gate/logs/queue_jobs.jsonl	table whose name does not say it is a summary
@@ -4191,6 +4740,39 @@ eval/larger/build/tests_out/loop/whole/runs/larger__zero__octa500_3m__unet_w32__
 eval/larger/build/tests_out/loop/whole/runs/larger__zero__octa500_3m__unet_w32__N_s1.json	a data file named after a real data set
 eval/larger/build/tests_out/loop/whole/runs/larger__zero__octa500_3m__unet_w32__U_s0.json	a data file named after a real data set
 eval/larger/build/tests_out/loop/whole/runs/larger__zero__octa500_3m__unet_w32__U_s1.json	a data file named after a real data set
+eval/larger/preflight/made_up_gate/larger__fast__octa500_3m__unet__k5__d0__scratch.json	a data file named after a real data set
+eval/larger/preflight/made_up_gate/larger__fast__octa500_3m__unet__k5__d0__scratch_as_file.json	a data file named after a real data set
+eval/larger/preflight/made_up_gate/larger__fast__octa500_3m__unet_w32__k5__d0__scratch.json	a data file named after a real data set
+eval/larger/preflight/made_up_gate/larger__fast__octa500_3m__unet_w32__k5__d0__scratch_b.json	a data file named after a real data set
+eval/larger/preflight/made_up_gate/larger__precheck__U__octa500_3m__unet__s0.json	a data file named after a real data set
+eval/larger/verify/break.json	table whose name does not say it is a summary
+eval/larger/verify/logs/job__fast__octa500_3m__unet__k5__d4__scratch_b.log	a data file named after a real data set
+eval/larger/verify/logs/job__fast__octa500_3m__unet_w32__k5__d4__N_s0.log	a data file named after a real data set
+eval/larger/verify/logs/job__fastlong__octa500_3m__unet_w32__k5__d2__scratch.log	a data file named after a real data set
+eval/larger/verify/logs/job__slow__octa500_3m__unet__k5__d1__C2_s1.log	a data file named after a real data set
+eval/larger/verify/logs/job__watched__pre__C2__octa500_3m__unet__s0.log	a data file named after a real data set
+eval/larger/verify/logs/job__watched__slow__octa500_3m__unet__k5__d0__C1_s0.log	a data file named after a real data set
+eval/larger/verify/logs/job__watched__zero__octa500_3m__unet__C1_s0.log	a data file named after a real data set
+eval/larger/verify/logs/job__zero__octa500_3m__unet_w32__U_s1.log	a data file named after a real data set
+eval/larger/verify/logs/jobs_four.json	table whose name does not say it is a summary
+eval/larger/verify/logs/jobs_watch.json	table whose name does not say it is a summary
+eval/larger/verify/logs/runner_jobs.jsonl	table whose name does not say it is a summary
+eval/larger/verify/logs/strace__watched__pre__C2__octa500_3m__unet__s0.txt	texts file over the size limit
+eval/larger/verify/logs/strace__watched__slow__octa500_3m__unet__k5__d0__C1_s0.txt	texts file over the size limit
+eval/larger/verify/logs/strace__watched__zero__octa500_3m__unet__C1_s0.txt	texts file over the size limit
+eval/larger/verify/remake_C1_s0_small.json	table whose name does not say it is a summary
+eval/larger/verify/runs/larger__fast__octa500_3m__unet__k5__d4__scratch_b.json	a data file named after a real data set
+eval/larger/verify/runs/larger__fast__octa500_3m__unet_w32__k5__d4__N_s0.json	a data file named after a real data set
+eval/larger/verify/runs/larger__fastlong__octa500_3m__unet_w32__k5__d2__scratch.json	a data file named after a real data set
+eval/larger/verify/runs/larger__pre__C2__octa500_3m__unet__s0.json	a data file named after a real data set
+eval/larger/verify/runs/larger__pre__C2__octa500_3m__unet__s1.json	a data file named after a real data set
+eval/larger/verify/runs/larger__pre__N__octa500_3m__unet_w32__s0.json	a data file named after a real data set
+eval/larger/verify/runs/larger__pre__U__octa500_3m__unet_w32__s1.json	a data file named after a real data set
+eval/larger/verify/runs/larger__slow__octa500_3m__unet__k5__d0__C1_s0.json	a data file named after a real data set
+eval/larger/verify/runs/larger__slow__octa500_3m__unet__k5__d1__C2_s1.json	a data file named after a real data set
+eval/larger/verify/runs/larger__zero__octa500_3m__unet__C1_s0.json	a data file named after a real data set
+eval/larger/verify/runs/larger__zero__octa500_3m__unet_w32__U_s1.json	a data file named after a real data set
+eval/larger/verify/third.json	tables file over the size limit
 eval/logs/answer_rows.json	table whose name does not say it is a summary
 eval/logs/answer_rows_with_notes.json	table whose name does not say it is a summary
 eval/logs/before_revision_0335/_not_run.json	table whose name does not say it is a summary
@@ -9783,90 +10365,6 @@ rawlaw/verify/out/vscale.json	measured on the raw volume: only code and prose ar
 rawlaw/verify/out/vtest_synth.json	measured on the raw volume: only code and prose are copied
 rawlaw/verify_result.json	measured on the raw volume: only code and prose are copied
 recount/shared_edges_1000_1499.jsonl	table whose name does not say it is a summary
-research/_scripts/cache/aggregate_second.json	tables file over the size limit
-research/_scripts/cache/aggregate_six.json	tables file over the size limit
-research/_scripts/cache/aggregate_twelve.json	tables file over the size limit
-research/_scripts/cache/all_channels_2001.json	table whose name does not say it is a summary
-research/_scripts/cache/all_channels_2002.json	table whose name does not say it is a summary
-research/_scripts/cache/all_channels_2003.json	table whose name does not say it is a summary
-research/_scripts/cache/all_channels_2004.json	table whose name does not say it is a summary
-research/_scripts/cache/all_channels_2005.json	table whose name does not say it is a summary
-research/_scripts/cache/all_channels_2006.json	table whose name does not say it is a summary
-research/_scripts/cache/all_channels_2007.json	table whose name does not say it is a summary
-research/_scripts/cache/all_channels_2008.json	table whose name does not say it is a summary
-research/_scripts/cache/all_channels_2009.json	table whose name does not say it is a summary
-research/_scripts/cache/all_channels_2010.json	table whose name does not say it is a summary
-research/_scripts/cache/all_channels_2011.json	table whose name does not say it is a summary
-research/_scripts/cache/all_channels_2012.json	table whose name does not say it is a summary
-research/_scripts/cache/cost_2001_2006.jsonl	not valid JSON
-research/_scripts/cache/cost_2007_2012.jsonl	not valid JSON
-research/_scripts/cache/crossings_2001.json	table whose name does not say it is a summary
-research/_scripts/cache/crossings_2002.json	table whose name does not say it is a summary
-research/_scripts/cache/crossings_2003.json	table whose name does not say it is a summary
-research/_scripts/cache/crossings_2004.json	table whose name does not say it is a summary
-research/_scripts/cache/crossings_2005.json	table whose name does not say it is a summary
-research/_scripts/cache/crossings_2006.json	table whose name does not say it is a summary
-research/_scripts/cache/crossings_2007.json	table whose name does not say it is a summary
-research/_scripts/cache/crossings_2008.json	table whose name does not say it is a summary
-research/_scripts/cache/crossings_2009.json	table whose name does not say it is a summary
-research/_scripts/cache/crossings_2010.json	table whose name does not say it is a summary
-research/_scripts/cache/crossings_2011.json	table whose name does not say it is a summary
-research/_scripts/cache/crossings_2012.json	table whose name does not say it is a summary
-research/_scripts/cache/experiment_render_order.json	table whose name does not say it is a summary
-research/_scripts/cache/experiment_seeding.json	table whose name does not say it is a summary
-research/_scripts/cache/faz_2001.json	table whose name does not say it is a summary
-research/_scripts/cache/faz_2002.json	table whose name does not say it is a summary
-research/_scripts/cache/faz_2003.json	table whose name does not say it is a summary
-research/_scripts/cache/faz_2004.json	table whose name does not say it is a summary
-research/_scripts/cache/faz_2005.json	table whose name does not say it is a summary
-research/_scripts/cache/faz_2006.json	table whose name does not say it is a summary
-research/_scripts/cache/faz_2007.json	table whose name does not say it is a summary
-research/_scripts/cache/faz_2008.json	table whose name does not say it is a summary
-research/_scripts/cache/faz_2009.json	table whose name does not say it is a summary
-research/_scripts/cache/faz_2010.json	table whose name does not say it is a summary
-research/_scripts/cache/faz_2011.json	table whose name does not say it is a summary
-research/_scripts/cache/faz_2012.json	table whose name does not say it is a summary
-research/_scripts/cache/fields_2001.json	table whose name does not say it is a summary
-research/_scripts/cache/fields_2002.json	table whose name does not say it is a summary
-research/_scripts/cache/fields_2003.json	table whose name does not say it is a summary
-research/_scripts/cache/fields_2004.json	table whose name does not say it is a summary
-research/_scripts/cache/fields_2005.json	table whose name does not say it is a summary
-research/_scripts/cache/fields_2006.json	table whose name does not say it is a summary
-research/_scripts/cache/fields_2007.json	table whose name does not say it is a summary
-research/_scripts/cache/fields_2008.json	table whose name does not say it is a summary
-research/_scripts/cache/fields_2009.json	table whose name does not say it is a summary
-research/_scripts/cache/fields_2010.json	table whose name does not say it is a summary
-research/_scripts/cache/fields_2011.json	table whose name does not say it is a summary
-research/_scripts/cache/fields_2012.json	table whose name does not say it is a summary
-research/_scripts/cache/nodes_2001.json	table whose name does not say it is a summary
-research/_scripts/cache/nodes_2002.json	table whose name does not say it is a summary
-research/_scripts/cache/nodes_2003.json	table whose name does not say it is a summary
-research/_scripts/cache/nodes_2004.json	table whose name does not say it is a summary
-research/_scripts/cache/nodes_2005.json	table whose name does not say it is a summary
-research/_scripts/cache/nodes_2006.json	table whose name does not say it is a summary
-research/_scripts/cache/nodes_2007.json	table whose name does not say it is a summary
-research/_scripts/cache/nodes_2008.json	table whose name does not say it is a summary
-research/_scripts/cache/nodes_2009.json	table whose name does not say it is a summary
-research/_scripts/cache/nodes_2010.json	table whose name does not say it is a summary
-research/_scripts/cache/nodes_2011.json	table whose name does not say it is a summary
-research/_scripts/cache/nodes_2012.json	table whose name does not say it is a summary
-research/_scripts/cache/population_traits.json	table whose name does not say it is a summary
-research/_scripts/cache/roundtrip/extended.json	table whose name does not say it is a summary
-research/_scripts/cache/shared_sites.json	table whose name does not say it is a summary
-research/_scripts/cache/state_measure_2001.json	table whose name does not say it is a summary
-research/_scripts/cache/state_measure_2002.json	table whose name does not say it is a summary
-research/_scripts/cache/state_measure_2003.json	table whose name does not say it is a summary
-research/_scripts/cache/state_measure_2004.json	table whose name does not say it is a summary
-research/_scripts/cache/state_measure_2005.json	table whose name does not say it is a summary
-research/_scripts/cache/state_measure_2006.json	table whose name does not say it is a summary
-research/_scripts/cache/state_measure_2007.json	table whose name does not say it is a summary
-research/_scripts/cache/state_measure_2008.json	table whose name does not say it is a summary
-research/_scripts/cache/state_measure_2009.json	table whose name does not say it is a summary
-research/_scripts/cache/state_measure_2010.json	table whose name does not say it is a summary
-research/_scripts/cache/state_measure_2011.json	table whose name does not say it is a summary
-research/_scripts/cache/state_measure_2012.json	table whose name does not say it is a summary
-research/_scripts/cache/template_2001.json	table whose name does not say it is a summary
-research/_scripts/cache/terminal_pins.json	table whose name does not say it is a summary
 research/_scripts/check/out/caliber_dependence.json	table whose name does not say it is a summary
 research/_scripts/check/out/caliber_dependence_sites.json	table whose name does not say it is a summary
 research/_scripts/check/out/code_measurements.as_received.json	tables file over the size limit

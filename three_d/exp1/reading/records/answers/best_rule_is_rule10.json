@@ -1,0 +1,80 @@
+{
+ "made_up": true,
+ "case": "best_rule_is_rule10",
+ "for": "A26 (24 (a)): rule10 is none of the seven words, though it begins with one: rules/rules.json names rule10 as the best rule of U.capillary and the scores hold an entry rule10_U.capillary: S1, which reads that number, cannot be read; S2 does not read it and is given",
+ "word": {
+  "S1": null,
+  "S2": "pass",
+  "S2x": "no pass and no fail",
+  "S3": "pass",
+  "S4": "pass",
+  "S4-K": "wiring: pass; depth: pass",
+  "S5": "pass"
+ },
+ "word_on_three_seeds": {
+  "S1": null,
+  "S2": "pass",
+  "S2x": "no pass and no fail",
+  "S3": "pass",
+  "S4": "pass",
+  "S4-K": "wiring: pass; depth: pass",
+  "S5": "pass"
+ },
+ "word_on_five_seeds": {
+  "S1": null,
+  "S2": null,
+  "S2x": null,
+  "S3": null,
+  "S4": null,
+  "S4-K": null,
+  "S5": null
+ },
+ "two_readings": {
+  "S1": [],
+  "S2": [],
+  "S2x": [],
+  "S3": [],
+  "S4": [],
+  "S4-K": [],
+  "S5": []
+ },
+ "seeds_3_and_4_called_for": {
+  "S1": [],
+  "S2": [],
+  "S2x": [],
+  "S3": [],
+  "S4": [],
+  "S4-K": [],
+  "S5": []
+ },
+ "extra": {
+  "S2x.counts_in": [
+   "L"
+  ],
+  "S2x.within_in": [],
+  "S3.pass_earned_in": [
+   "L"
+  ],
+  "S3.shortcut": true,
+  "S4.word_with_thresholds_from_eye_6006": "pass",
+  "S4.depends_on_where_the_threshold_was_set": false,
+  "S4.tubes_teach_more": false,
+  "S5.passes_on": [
+   "P.large",
+   "K2"
+  ],
+  "S4-K.sign_against_2D-P_differs": [],
+  "S5.sign_against_2D-P_differs": []
+ },
+ "not_read_because": {
+  "S1": "a record has a form that the harness does not write",
+  "S2": null,
+  "S2x": null,
+  "S3": null,
+  "S4": null,
+  "S4-K": null,
+  "S5": null
+ },
+ "arithmetic": [],
+ "why": "rules/rules.json names rule10 as the best rule of U.capillary, and scores.json holds an entry rule10_U.capillary with the numbers that rule3_U.capillary has in the base (U.capillary 0.25). A26, point 24 (a): rule10 is none of the seven words, and a word with anything after one of them is none either. The record names no best rule of U.capillary: S1, which reads the four numbers, cannot be read. S2 reads L.all and U.all, whose best rules are named and scored: it is read (A26, point 21 (a)) and has the word of the base. A reading that took the word by its form, or by its first five letters, would hold the d_i of the base in S1 and give 'pass'."
+}

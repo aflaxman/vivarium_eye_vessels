@@ -178,3 +178,49 @@ test part was opened).
     are read with five labels alone. Its numbers are validation-part numbers of prototype pictures and are quoted in no
     README. The final comparison fixes its network, its rate and its number of labels before it opens a test part, and
     says that these choices were made in view of this validation part.
+
+## Added 01:20 UTC, 5 December: what the independent check of the experiment with a larger network (E35) asks of the final comparison
+
+The check's verdict: the reading stands with limits. E35's tables are cited from
+`larger/answer/table_maker_corrected/results.md` (maker SHA-256 d12c04c4...), not from `larger/build/results.md`,
+whose two lines beside rule R6 carry marks that the rule does not give (item 25).
+
+19. **A from-scratch arm with its own rate and steps for every size of network.** The rate and the number of steps
+    of the from-scratch arm are fixed per network size on training-side evidence or by a rule fixed first, and every
+    gain is read against it. In E35 the wider network trained from scratch ends higher at 0.0003 than at 0.002 with
+    the same 600 steps on each of three draws (0.8809 against 0.8658), the small network lower (0.8689 against 0.8777),
+    and the gain of the wider minus the gain of the small follows the rate (+0.0151 at 0.002, -0.0079 at 0.0003 on the
+    same three draws).
+20. **A change of a gain with the size of the network** is read at each equal rate and stated only where the rates
+    agree; otherwise 'it depends on the rate', with both numbers (item 7, extended to sizes).
+21. **Beside every word that rests on draws of the labelled images: the word without each draw**, as well as without
+    each validation eye. In E35 the word of its first question is the same in all ten readings without one eye and
+    another in four of the six readings without one draw.
+22. **A rule that holds one mean against a fraction of another gives the second its own interval.** The replacement
+    in E35's rule R2 turned on 0.0010 where the compared number (E of the wider network minus E of the small, +0.0067)
+    had a three-draw interval of -0.016 to +0.030.
+23. **'Trained out' is asked of every arm that a difference is read from, at every rate, the pre-trained arms too:**
+    a pre-trained arm with twice the steps beside the from-scratch one. At 0.0003 the arms started from random curves
+    end at a training loss of 0.21 to 0.24 and those started from this project's pictures at 0.18 to 0.20, and neither
+    was given more steps; the gain against twice the steps held a 600-step pre-trained arm against a 1,200-step
+    from-scratch arm of one initialisation.
+24. **The number beside 'no difference shown'** says what would have been caught nine times in ten by the spread that
+    was measured (in E35 about 1.2 points of Dice), not the floor alone.
+25. **A table maker's marks compare outcomes, not sentences with a number in them**, and its planted tests hold a case
+    in which the number of a carried sentence differs and the outcome does not.
+26. **Kinds of pictures that are compared are matched** in the number of pictures, the label rule and the declared
+    device and slab before a difference is called a difference of anatomy, and their second draws are re-draws of one
+    sort. In E35 the project's second draw keeps eyes and trees and changes the label a little (Dice of the two labels
+    0.89 to 1.00), while the curves' second draw is all new pictures. The gap with no label of 0.24 to 0.28 is a gap
+    between two prototype sets, not a measure of anatomy.
+27. **Every start's record carries the fingerprint of its set.** The two saved small networks pre-trained on random
+    curves have none (the check made one of them again from the set as it lies, bit for bit).
+28. **Every process that loads PyTorch on the shared machine leaves its name and time where a queue can read it.** A
+    neighbour seen beside one cell at 23:27 UTC on 4 December could be traced by nobody (the cell was trained again
+    alone and is the same record).
+29. **E35 read the ten validation eyes of OCTA-500 a fifth time**, and its rate, steps and number of labels were the
+    earlier experiments'; item 18 stands as written. Its numbers are validation-part numbers of prototype pictures and
+    go into no README.
+30. **For the experiments in three dimensions nothing of E35 carries over as a number.** What carries over is method:
+    a from-scratch arm with its own rate, enough steps and more than one initialisation, and the rule for 'trained
+    out' fixed before the first training.

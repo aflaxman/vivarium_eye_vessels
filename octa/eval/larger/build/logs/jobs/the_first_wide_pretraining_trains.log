@@ -1,0 +1,8 @@
+
+==== started 2026-12-04 19:29:52 UTC, load average 3.01, time limit 600 s ====
+== pregate (2026-12-04 19:29:52 UTC)
+  ok   the wider network's first pre-training (U, seed 0) has its record and its file, made under this addendum, with 471,617 parameters and 2,000 steps
+  ok   every one of its losses is finite
+  ok   the mean loss of its last 50 steps is 0.2537, at most 0.31 (the small network ends at 0.256 on U)
+section pregate: 3 of 3 checks hold (2026-12-04 19:29:52 UTC)
+==== ended 2026-12-04 19:29:53 UTC, exit 0 ====

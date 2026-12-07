@@ -1,0 +1,93 @@
+{
+ "network": "eye6001_3mm_fovea",
+ "preset": "plex_3mm",
+ "zlib": "1.3",
+ "numpy": "2.4.6",
+ "scene_seconds": 2.01,
+ "peak_mb_after_scene": 382.4,
+ "truth_seconds": 7.74,
+ "peak_mb_after_truth": 860.3,
+ "shape": [
+  68,
+  300,
+  300
+ ],
+ "k_top": -2,
+ "voxels": 6120000,
+ "voxels_with_lumen": 398193,
+ "lumen_codes": {
+  "sum_of_shares": 105733.1094705466,
+  "uint16_over_65535": {
+   "sum": 105733.12686350805,
+   "lumen_voxels_with_code_0": 38,
+   "largest_error": 7.629510948348184e-06
+  },
+  "uint16_over_10000": {
+   "sum": 105733.1175,
+   "lumen_voxels_with_code_0": 231,
+   "largest_error": 4.9999952316304164e-05
+  },
+  "uint8_over_255": {
+   "sum": 105734.90588235293,
+   "lumen_voxels_with_code_0": 7347,
+   "largest_error": 0.0019607843137254832
+  }
+ },
+ "cells_seconds": 0.66,
+ "files": {
+  "npz_level_6": {
+   "bytes": 4759808,
+   "seconds": 1.09,
+   "same_bytes_twice": true,
+   "sha256": "2adfeb7535e69be8f676e644e183eefc6f2d143812ab4dc12fdcf3f54ccb8362"
+  },
+  "npz_level_9": {
+   "bytes": 4759808,
+   "seconds": 1.01,
+   "same_bytes_twice": true,
+   "sha256": "2adfeb7535e69be8f676e644e183eefc6f2d143812ab4dc12fdcf3f54ccb8362"
+  },
+  "npz_read_seconds": 1.26,
+  "npz_comes_back_the_same": true,
+  "nifti_gz_level_6": {
+   "one_file_an_array": {
+    "lumen": {
+     "bytes": 1100592,
+     "same_bytes_twice": true
+    },
+    "kind": {
+     "bytes": 254659,
+     "same_bytes_twice": true
+    },
+    "bed": {
+     "bytes": 253602,
+     "same_bytes_twice": true
+    },
+    "calibre": {
+     "bytes": 506210,
+     "same_bytes_twice": true
+    },
+    "piece": {
+     "bytes": 1069566,
+     "same_bytes_twice": true
+    },
+    "axis": {
+     "bytes": 563328,
+     "same_bytes_twice": true
+    },
+    "layer": {
+     "bytes": 62034,
+     "same_bytes_twice": true
+    },
+    "cells": {
+     "bytes": 948718,
+     "same_bytes_twice": true
+    }
+   },
+   "bytes": 4758709,
+   "seconds_for_two_writes": 2.5
+  }
+ },
+ "sha256_of_the_arrays": "f5456078d8833869399888eb72d56ba818ff70a1e0309f5d3bef029ebd05ed4a",
+ "peak_mb_of_the_process": 1174.3
+}

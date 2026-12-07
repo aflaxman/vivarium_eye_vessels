@@ -1,0 +1,14 @@
+# Names of folders that the staging script never enters, wherever they lie (--prune-names): closed and sealed
+# folders of the experiments, the answers and caches of test eyes, copies of the instrument's source, what was made
+# of the raw volume. Nothing inside them is listed, opened or counted.
+sealed
+cache
+cache_few
+answers_own
+test_answers_own
+runs_trial
+kept_for_the_record
+exp1_kept
+exp1_moved_out
+depth_forms
+src_octa

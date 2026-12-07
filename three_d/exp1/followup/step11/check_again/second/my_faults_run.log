@@ -1,0 +1,8 @@
+began Sat Dec  5 16:02:07 UTC 2026
+m1_no_entry_read_as_late: 1 tests failed (['1 failed, 19 passed, 3 deselected in 2.56s']); quick exit 1 ['quick: 0 of the sweep differ, 111 of the other words']
+m1x_no_entry_read_as_late_also_without_a_file: 2 tests failed (['2 failed, 18 passed, 3 deselected in 5.34s']); quick exit 1 ['quick: 0 of the sweep differ, 189 of the other words']
+m2_not_checked_read_from_at_4000: 0 tests failed (['20 passed, 3 deselected in 3.46s', '1 passed in 14.19s']); quick exit 0 ['quick: 0 of the sweep differ, 0 of the other words']
+m2x_an_entry_at_4000_read_as_late: 0 tests failed (['20 passed, 3 deselected in 3.00s', '1 passed in 15.20s']); quick exit 0 ['quick: 0 of the sweep differ, 0 of the other words']
+m3_the_word_by_its_first_letters: 1 tests failed (['1 failed, 19 passed, 3 deselected in 2.98s']); quick exit 1 ['quick: 0 of the sweep differ, 111 of the other words']
+m3x_the_word_in_any_case: 0 tests failed (['20 passed, 3 deselected in 3.44s', '1 passed in 15.81s']); quick exit 0 ['quick: 0 of the sweep differ, 0 of the other words']
+exit 0 Sat Dec  5 16:04:33 UTC 2026

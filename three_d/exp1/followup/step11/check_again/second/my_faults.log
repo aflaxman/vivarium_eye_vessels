@@ -1,0 +1,240 @@
+$ test_step_11_at_the_steps_of_the_row.py --deselect=test_step_11_at_the_steps_of_the_row.py::test_steps_1_to_10_print_the_same_bytes_as_the_harness_as_it_stood --deselect=test_step_11_at_the_steps_of_the_row.py::test_a_dry_run_by_its_plain_command_differs_in_the_reading_of_the_clock_alone --deselect=test_step_11_at_the_steps_of_the_row.py::test_the_list_of_step_11_is_what_it_was_where_the_steps_were_those_of_the_row
+.......F............                                                     [100%]
+=================================== FAILURES ===================================
+_ test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps __
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/check_again/second/work/pytest/test_an_arm_that_is_not_checke0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fcd4866acd0>
+
+    def test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # run_queue.trained_out_words gives three words: trained out, not trained out, not checked
+        monkeypatch.setenv("EXP3D_RUNS", str(tmp_path))
+        path = tmp_path / "trained_out.json"
+        # N is not checked and H is not trained out: S4 stays at 2,000 steps beside S1 at 4,000
+        words(tmp_path, ("H",), N="not checked")
+        assert json.loads(path.read_text())["at_2000"]["N"] == {"word": "not checked"}
+        assert run_queue.steps_of_the_row("S4") == 2000
+        assert run_queue.steps_of_the_row("S1") == 4000
+        assert trainings(run_queue.plan_step_11(["S4"])) == ["R_s3", "R_s4", "N_s3", "N_s4"]
+        wanted = ["R_s3", "R_s4", "R_s3_4000", "R_s4_4000"]
+        wanted += ["H_s3_4000", "H_s4_4000", "N_s3", "N_s4"]
+        assert trainings(run_queue.plan_step_11(["S1", "S4"])) == wanted
+        # R, the other arm of S4, is not trained out: S4 is read at 4,000 steps
+        words(tmp_path, ("R",), N="not checked")
+        assert run_queue.steps_of_the_row("S4") == 4000
+        assert trainings(run_queue.plan_step_11(["S4"])) == [
+            f"{arm}_s{seed}_4000" for arm in "RN" for seed in (3, 4)
+        ]
+        # every arm of every row, not checked and then without an entry at 2,000 steps, while
+        # other arms are not trained out: the row is read at 2,000 steps, unless another arm
+        # of the same row is not trained out
+        seen = set()
+        for late in LATE:
+            for row, arms in ROWS.items():
+                for arm in arms:
+                    if arm in late:
+                        continue
+                    words(tmp_path, late, **{arm: "not checked"})
+                    held = json.loads(path.read_text())
+                    assert held["at_2000"][arm] == {"word": "not checked"}
+                    steps = read_at_steps(row, late)
+                    for entry in (True, False):
+                        if not entry:
+                            del held["at_2000"][arm]
+                            path.write_text(json.dumps(held))
+                        case = (late, row, arm, entry)
+>                       assert run_queue.steps_of_the_row(row) == steps, case
+E                       AssertionError: ((), 'S1', 'R', False)
+E                       assert 4000 == 2000
+E                        +  where 4000 = <function steps_of_the_row at 0x7fcd48654220>('S1')
+E                        +    where <function steps_of_the_row at 0x7fcd48654220> = run_queue.steps_of_the_row
+
+test_step_11_at_the_steps_of_the_row.py:445: AssertionError
+=========================== short test summary info ============================
+FAILED test_step_11_at_the_steps_of_the_row.py::test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps
+1 failed, 19 passed, 3 deselected in 2.56s
+
+(exit 1)
+
+$ --work /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/check_again/second/work/quick --out /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/check_again/second/work/quick.json
+quick: 0 of the sweep differ, 111 of the other words
+
+(exit 1)
+
+$ test_step_11_at_the_steps_of_the_row.py --deselect=test_step_11_at_the_steps_of_the_row.py::test_steps_1_to_10_print_the_same_bytes_as_the_harness_as_it_stood --deselect=test_step_11_at_the_steps_of_the_row.py::test_a_dry_run_by_its_plain_command_differs_in_the_reading_of_the_clock_alone --deselect=test_step_11_at_the_steps_of_the_row.py::test_the_list_of_step_11_is_what_it_was_where_the_steps_were_those_of_the_row
+...F...F............                                                     [100%]
+=================================== FAILURES ===================================
+_________ test_every_arm_late_and_no_arm_late_are_planned_as_they_were _________
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/check_again/second/work/pytest/test_every_arm_late_and_no_arm0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ff3dba37590>
+
+    def test_every_arm_late_and_no_arm_late_are_planned_as_they_were(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        monkeypatch.setenv("EXP3D_RUNS", str(tmp_path))
+        several = [["S1", "S4"], ["S3", "S5"], list(ROWS)]
+        # before the word "trained out" is written, and with every arm trained out
+        for write in (False, True):
+            if write:
+                words(tmp_path)
+            for rows in [[row] for row in ROWS] + several:
+                arms = [arm for arm in ORDER if any(arm in ROWS[row] for row in rows)]
+                wanted = [f"{arm}_s{seed}" for arm in arms for seed in (3, 4)]
+>               assert trainings(run_queue.plan_step_11(rows)) == wanted
+E               AssertionError: assert ['R_s3_4000',..., 'H_s4_4000'] == ['R_s3', 'R_s...H_s3', 'H_s4']
+E                 
+E                 At index 0 diff: 'R_s3_4000' != 'R_s3'
+E                 Use -v to get more diff
+
+test_step_11_at_the_steps_of_the_row.py:268: AssertionError
+_ test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps __
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/check_again/second/work/pytest/test_an_arm_that_is_not_checke0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ff3dad69e50>
+
+    def test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # run_queue.trained_out_words gives three words: trained out, not trained out, not checked
+        monkeypatch.setenv("EXP3D_RUNS", str(tmp_path))
+        path = tmp_path / "trained_out.json"
+        # N is not checked and H is not trained out: S4 stays at 2,000 steps beside S1 at 4,000
+        words(tmp_path, ("H",), N="not checked")
+        assert json.loads(path.read_text())["at_2000"]["N"] == {"word": "not checked"}
+        assert run_queue.steps_of_the_row("S4") == 2000
+        assert run_queue.steps_of_the_row("S1") == 4000
+        assert trainings(run_queue.plan_step_11(["S4"])) == ["R_s3", "R_s4", "N_s3", "N_s4"]
+        wanted = ["R_s3", "R_s4", "R_s3_4000", "R_s4_4000"]
+        wanted += ["H_s3_4000", "H_s4_4000", "N_s3", "N_s4"]
+        assert trainings(run_queue.plan_step_11(["S1", "S4"])) == wanted
+        # R, the other arm of S4, is not trained out: S4 is read at 4,000 steps
+        words(tmp_path, ("R",), N="not checked")
+        assert run_queue.steps_of_the_row("S4") == 4000
+        assert trainings(run_queue.plan_step_11(["S4"])) == [
+            f"{arm}_s{seed}_4000" for arm in "RN" for seed in (3, 4)
+        ]
+        # every arm of every row, not checked and then without an entry at 2,000 steps, while
+        # other arms are not trained out: the row is read at 2,000 steps, unless another arm
+        # of the same row is not trained out
+        seen = set()
+        for late in LATE:
+            for row, arms in ROWS.items():
+                for arm in arms:
+                    if arm in late:
+                        continue
+                    words(tmp_path, late, **{arm: "not checked"})
+                    held = json.loads(path.read_text())
+                    assert held["at_2000"][arm] == {"word": "not checked"}
+                    steps = read_at_steps(row, late)
+                    for entry in (True, False):
+                        if not entry:
+                            del held["at_2000"][arm]
+                            path.write_text(json.dumps(held))
+                        case = (late, row, arm, entry)
+>                       assert run_queue.steps_of_the_row(row) == steps, case
+E                       AssertionError: ((), 'S1', 'R', False)
+E                       assert 4000 == 2000
+E                        +  where 4000 = <function steps_of_the_row at 0x7ff3dad04220>('S1')
+E                        +    where <function steps_of_the_row at 0x7ff3dad04220> = run_queue.steps_of_the_row
+
+test_step_11_at_the_steps_of_the_row.py:445: AssertionError
+=========================== short test summary info ============================
+FAILED test_step_11_at_the_steps_of_the_row.py::test_every_arm_late_and_no_arm_late_are_planned_as_they_were
+FAILED test_step_11_at_the_steps_of_the_row.py::test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps
+2 failed, 18 passed, 3 deselected in 5.34s
+
+(exit 1)
+
+$ --work /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/check_again/second/work/quick --out /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/check_again/second/work/quick.json
+quick: 0 of the sweep differ, 189 of the other words
+
+(exit 1)
+
+$ test_step_11_at_the_steps_of_the_row.py --deselect=test_step_11_at_the_steps_of_the_row.py::test_steps_1_to_10_print_the_same_bytes_as_the_harness_as_it_stood --deselect=test_step_11_at_the_steps_of_the_row.py::test_a_dry_run_by_its_plain_command_differs_in_the_reading_of_the_clock_alone --deselect=test_step_11_at_the_steps_of_the_row.py::test_the_list_of_step_11_is_what_it_was_where_the_steps_were_those_of_the_row
+....................                                                     [100%]
+20 passed, 3 deselected in 3.46s
+
+(exit 0)
+
+$ -q -rf --basetemp=/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/check_again/second/work/pytest test_step_11_at_the_steps_of_the_row.py::test_the_list_of_step_11_is_what_it_was_where_the_steps_were_those_of_the_row
+.                                                                        [100%]
+1 passed in 14.19s
+
+(exit 0)
+
+$ --work /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/check_again/second/work/quick --out /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/check_again/second/work/quick.json
+quick: 0 of the sweep differ, 0 of the other words
+
+(exit 0)
+
+$ test_step_11_at_the_steps_of_the_row.py --deselect=test_step_11_at_the_steps_of_the_row.py::test_steps_1_to_10_print_the_same_bytes_as_the_harness_as_it_stood --deselect=test_step_11_at_the_steps_of_the_row.py::test_a_dry_run_by_its_plain_command_differs_in_the_reading_of_the_clock_alone --deselect=test_step_11_at_the_steps_of_the_row.py::test_the_list_of_step_11_is_what_it_was_where_the_steps_were_those_of_the_row
+....................                                                     [100%]
+20 passed, 3 deselected in 3.00s
+
+(exit 0)
+
+$ -q -rf --basetemp=/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/check_again/second/work/pytest test_step_11_at_the_steps_of_the_row.py::test_the_list_of_step_11_is_what_it_was_where_the_steps_were_those_of_the_row
+.                                                                        [100%]
+1 passed in 15.20s
+
+(exit 0)
+
+$ --work /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/check_again/second/work/quick --out /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/check_again/second/work/quick.json
+quick: 0 of the sweep differ, 0 of the other words
+
+(exit 0)
+
+$ test_step_11_at_the_steps_of_the_row.py --deselect=test_step_11_at_the_steps_of_the_row.py::test_steps_1_to_10_print_the_same_bytes_as_the_harness_as_it_stood --deselect=test_step_11_at_the_steps_of_the_row.py::test_a_dry_run_by_its_plain_command_differs_in_the_reading_of_the_clock_alone --deselect=test_step_11_at_the_steps_of_the_row.py::test_the_list_of_step_11_is_what_it_was_where_the_steps_were_those_of_the_row
+.......F............                                                     [100%]
+=================================== FAILURES ===================================
+_ test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps __
+
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/check_again/second/work/pytest/test_an_arm_that_is_not_checke0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fc1ee47d150>
+
+    def test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # run_queue.trained_out_words gives three words: trained out, not trained out, not checked
+        monkeypatch.setenv("EXP3D_RUNS", str(tmp_path))
+        path = tmp_path / "trained_out.json"
+        # N is not checked and H is not trained out: S4 stays at 2,000 steps beside S1 at 4,000
+        words(tmp_path, ("H",), N="not checked")
+        assert json.loads(path.read_text())["at_2000"]["N"] == {"word": "not checked"}
+>       assert run_queue.steps_of_the_row("S4") == 2000
+E       AssertionError: assert 4000 == 2000
+E        +  where 4000 = <function steps_of_the_row at 0x7fc1ee468220>('S4')
+E        +    where <function steps_of_the_row at 0x7fc1ee468220> = run_queue.steps_of_the_row
+
+test_step_11_at_the_steps_of_the_row.py:415: AssertionError
+=========================== short test summary info ============================
+FAILED test_step_11_at_the_steps_of_the_row.py::test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps
+1 failed, 19 passed, 3 deselected in 2.98s
+
+(exit 1)
+
+$ --work /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/check_again/second/work/quick --out /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/check_again/second/work/quick.json
+quick: 0 of the sweep differ, 111 of the other words
+
+(exit 1)
+
+$ test_step_11_at_the_steps_of_the_row.py --deselect=test_step_11_at_the_steps_of_the_row.py::test_steps_1_to_10_print_the_same_bytes_as_the_harness_as_it_stood --deselect=test_step_11_at_the_steps_of_the_row.py::test_a_dry_run_by_its_plain_command_differs_in_the_reading_of_the_clock_alone --deselect=test_step_11_at_the_steps_of_the_row.py::test_the_list_of_step_11_is_what_it_was_where_the_steps_were_those_of_the_row
+....................                                                     [100%]
+20 passed, 3 deselected in 3.44s
+
+(exit 0)
+
+$ -q -rf --basetemp=/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/check_again/second/work/pytest test_step_11_at_the_steps_of_the_row.py::test_the_list_of_step_11_is_what_it_was_where_the_steps_were_those_of_the_row
+.                                                                        [100%]
+1 passed in 15.81s
+
+(exit 0)
+
+$ --work /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/check_again/second/work/quick --out /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/step11/check_again/second/work/quick.json
+quick: 0 of the sweep differ, 0 of the other words
+
+(exit 0)
+

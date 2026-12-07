@@ -1,0 +1,20 @@
+2026-12-05 00:48:00 runner started (pid 13221): 4 jobs
+2026-12-05 00:48:00 start  fastlong__octa500_3m__unet_w32__k5__d2__scratch (try 1); waited 0 s for the machine; load average 1.93
+2026-12-05 00:50:51 done   fastlong__octa500_3m__unet_w32__k5__d2__scratch: wall 171 s, exit 0
+2026-12-05 00:50:51 start  fast__octa500_3m__unet_w32__k5__d4__N_s0 (try 1); waited 0 s for the machine; load average 2.65
+2026-12-05 00:52:15 done   fast__octa500_3m__unet_w32__k5__d4__N_s0: wall 84 s, exit 0
+2026-12-05 00:52:15 start  fast__octa500_3m__unet__k5__d4__scratch_b (try 1); waited 0 s for the machine; load average 1.75
+2026-12-05 00:52:47 done   fast__octa500_3m__unet__k5__d4__scratch_b: wall 32 s, exit 0
+2026-12-05 00:52:47 start  slow__octa500_3m__unet__k5__d1__C2_s1 (try 1); waited 0 s for the machine; load average 1.45
+2026-12-05 00:53:19 done   slow__octa500_3m__unet__k5__d1__C2_s1: wall 32 s, exit 0
+2026-12-05 00:53:19 runner ended
+2026-12-05 00:54:16 runner started (pid 14110): 4 jobs
+2026-12-05 00:54:16 start  watched__slow__octa500_3m__unet__k5__d0__C1_s0 (try 1); waited 0 s for the machine; load average 0.57
+2026-12-05 00:54:55 done   watched__slow__octa500_3m__unet__k5__d0__C1_s0: wall 39 s, exit 0
+2026-12-05 00:54:55 start  watched__zero__octa500_3m__unet__C1_s0 (try 1); waited 0 s for the machine; load average 0.78
+2026-12-05 00:55:13 done   watched__zero__octa500_3m__unet__C1_s0: wall 18 s, exit 0
+2026-12-05 00:55:13 start  watched__pre__C2__octa500_3m__unet__s0 (try 1); waited 0 s for the machine; load average 0.83
+2026-12-05 00:58:54 done   watched__pre__C2__octa500_3m__unet__s0: wall 221 s, exit 0
+2026-12-05 00:58:54 start  zero__octa500_3m__unet_w32__U_s1 (try 1); waited 0 s for the machine; load average 2.96
+2026-12-05 00:59:33 done   zero__octa500_3m__unet_w32__U_s1: wall 39 s, exit 0
+2026-12-05 00:59:33 runner ended

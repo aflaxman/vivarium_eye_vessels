@@ -1,0 +1,12 @@
+{
+ "instrument_file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/wt/merge_port/src/vivarium_eye_vessels/__init__.py",
+ "started_utc": "2026-12-06T04:02:10Z",
+ "maker_digest": "da11a0aee90f98a8e08533f9c7507b0446be797f8a5a3f377f65213bbb7a3a2c",
+ "seconds_open_eye": 1.32,
+ "scene_legacy": false,
+ "scene_pieces": 83723,
+ "scans": {},
+ "FAILED": "KeyError: 'zone0'",
+ "peak_mb": 851.1,
+ "ended_utc": "2026-12-06T04:02:23Z"
+}

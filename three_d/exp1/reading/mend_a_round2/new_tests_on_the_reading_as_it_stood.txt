@@ -1,0 +1,28 @@
+E       AssertionError: assert {'word': 'not...ngs': [], ...} == {'word': 'not...ngs': [], ...}
+E         
+E         Omitting 10 identical items, use -vv to show
+E         Differing items:
+E         {'comparisons': {'R-rule.L.all': {'first': 'R', 'second': 'rule7_L.all', 'score': 'L.all', 'margin': 0.05, ...}, 'R-ru...'R-rule.U.capillary': {'first': 'R', 'second': 'rule3_U.capillary', 'score': 'U.capillary', 'margin': 0.05, ...}, ...}} != {'comparisons': {'H-R.L.all': {'first': 'H', 'second': 'R', 'score': 'L.all', 'margin': 0.05, ...}, 'H-R.U.all': {'fir... 'margin': 0.05, ...}, 'H-rule.U.all': {'first': 'H', 'second': 'rule7_U.all', 'score': 'U.all', 'margin': 0.05, ...}}}
+E         {'extra': {'best_rule': {'L.all'...
+E         
+E         ...Full output truncated, use '-vv' to show
+E       AssertionError: assert {'word': 'pas...ngs': [], ...} == {'word': 'pas...ngs': [], ...}
+E         
+E         Omitting 10 identical items, use -vv to show
+E         Differing items:
+E         {'comparisons': {'R-rule.L.all': {'first': 'R', 'second': '_L.all', 'score': 'L.all', 'margin': 0.05, ...}, 'R-rule.L....'R-rule.U.capillary': {'first': 'R', 'second': 'rule3_U.capillary', 'score': 'U.capillary', 'margin': 0.05, ...}, ...}} != {'comparisons': {'H-R.L.all': {'first': 'H', 'second': 'R', 'score': 'L.all', 'margin': 0.05, ...}, 'H-R.U.all': {'fir... 'margin': 0.05, ...}, 'H-rule.U.all': {'first': 'H', 'second': 'rule7_U.all', 'score': 'U.all', 'margin': 0.05, ...}}}
+E         {'extra': {'best_rule': {'L.all'...
+E         
+E         ...Full output truncated, use '-vv' to show
+E           AssertionError: assert {'word': 'tra...ngs': [], ...} == {'word': 'tra...ngs': [], ...}
+E             
+E             Omitting 10 identical items, use -vv to show
+E             Differing items:
+E             {'comparisons': {'R-rule.L.all': {'first': 'R', 'second': 'rule7_L.all', 'score': 'L.all', 'margin': 0.05, ...}, 'R-ru...'R-rule.U.capillary': {'first': 'R', 'second': 'rule3_U.capillary', 'score': 'U.capillary', 'margin': 0.05, ...}, ...}} != {'comparisons': {'H-R.L.all': {'first': 'H', 'second': 'R', 'score': 'L.all', 'margin': 0.05, ...}, 'H-R.U.all': {'fir... 'margin': 0.05, ...}, 'H-rule.U.all': {'first': 'H', 'second': 'rule7_U.all', 'score': 'U.all', 'margin': 0.05, ...}}}
+E             {'extra': {'best_rule': {'L.all'...
+E             
+E             ...Full output truncated, use '-vv' to show
+FAILED test_read.py::test_a_best_rule_without_a_score_is_read_as_no_best_rule
+FAILED test_read.py::test_what_names_no_rule_is_no_best_rule - AssertionError...
+FAILED test_read.py::test_a_row_that_cannot_be_read_holds_no_word_of_the_guard
+3 failed, 68 passed in 13.83s

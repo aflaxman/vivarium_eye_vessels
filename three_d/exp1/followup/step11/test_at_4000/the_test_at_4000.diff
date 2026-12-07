@@ -1,0 +1,80 @@
+--- before_test_at_4000/DEPARTURES.md	2026-12-05 14:19:39.895837486 +0000
++++ tree/harness/DEPARTURES.md	2026-12-05 16:27:28.981486656 +0000
+@@ -1328,3 +1328,32 @@
+ coordinator fixes their SHA-256 in an amendment before any score of a test eye has been
+ read by anybody, and puts them in this folder's place only if a row needs them, and only
+ when no process of the harness runs.
++
++**Two tests more in the new test file (written at 16:27 UTC on 5 December 2026, in the
++copy).** Two tests were added to `test_step_11_at_the_steps_of_the_row.py` after
++`../followup/step11/the_mend.diff` was taken. Each is lines put in at one place: no line
++that stood there was changed or taken away, and no line of `run_queue.py` or of any other
++code changed. The first, added at 15:26 UTC after the check of the mend
++(`../followup/step11/check.json`):
++`test_an_arm_that_is_not_checked_or_has_no_word_leaves_its_row_at_2000_steps`. An arm of a
++row that is "not checked" at 2,000 steps, or has no entry there, leaves the row at 2,000
++steps, unless another arm of the same row is not trained out. The second, added at 16:22
++UTC after the second check (`../followup/step11/check_again.json`):
++`test_the_words_at_4000_steps_change_no_step_of_a_row`. On made-up files of the word
++"trained out" that have the part `at_4000`, which the queue writes once an arm was trained
++again, a row is read at the steps that follow from the words of its own arms at 2,000
++steps, whatever word stands at 4,000: a row one of whose arms was trained again for another
++row stays at 2,000 steps and gets its seeds 3 and 4 there, and a row one of whose own arms
++is not trained out at 2,000 steps is at 4,000. The two changes lie in
++`../followup/step11/one_test_more/the_one_test_more.diff` (53 lines added) and in
++`../followup/step11/test_at_4000/the_test_at_4000.diff` (36 lines added, and this
++paragraph). With these two beside it, `../followup/step11/the_mend.diff` is the whole
++change. The whole file since, on made-up runs folders: 23 passed in 234 s (15:31 to 15:35
++UTC; `../followup/step11/one_test_more/tests_step_11_with_one_test_more.log`); 23 passed in
++202 s (16:06 to 16:10 UTC, in a second copy of the same 50 files;
++`../followup/step11/check_again/second/tests_whole_file.log`); and with both tests in it 24
++passed in 188 s (16:24 to 16:27 UTC;
++`../followup/step11/test_at_4000/tests_whole_file.log`). black with 94 columns leaves the
++file as it is. The counts above this paragraph are those of their dated runs and stand as
++they are. `../followup/step11/digests_after.txt` was taken again after each of the two
++tests.
+--- before_test_at_4000/test_step_11_at_the_steps_of_the_row.py	2026-12-05 15:26:03.337267570 +0000
++++ tree/harness/test_step_11_at_the_steps_of_the_row.py	2026-12-05 16:22:31.941468999 +0000
+@@ -456,6 +456,42 @@
+             assert listed == runs_the_reading_reads([row], ())
+ 
+ 
++def test_the_words_at_4000_steps_change_no_step_of_a_row(
++    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
++) -> None:
++    # once an arm was trained again, run_queue.run_job adds the part at_4000 to the file:
++    # the words at 4,000 steps of the arms that were trained again. Here with each of the
++    # three words, and empty where no arm was trained again
++    monkeypatch.setenv("EXP3D_RUNS", str(tmp_path))
++    path = tmp_path / "trained_out.json"
++    seen = set()
++    for late in LATE:
++        again = run_queue.trained_again(set(late), run_queue.ORDER_3D + places.ARMS_2D)
++        for word in ("trained out", "not trained out", "not checked"):
++            words(tmp_path, late)
++            held = json.loads(path.read_text())
++            held["at_4000"] = {arm: {"word": word} for arm in again}
++            path.write_text(json.dumps(held))
++            for row in ROWS:
++                case = (late, word, row)
++                assert run_queue.steps_of_the_row(row) == read_at_steps(row, late), case
++                listed = trainings(run_queue.plan_step_11([row]))
++                assert listed == runs_the_reading_reads([row], late), case
++                seen.add((bool(set(ROWS[row]) & set(again)), read_at_steps(row, late)))
++    # a row one of whose arms was trained again for another row is read at 2,000 steps
++    assert seen == {(False, 2000), (True, 2000), (True, 4000)}
++    # an arm that is not checked at 2,000 steps and not trained out at 4,000
++    for arm in ("N", "Z", "X", "2D-V"):
++        words(tmp_path, (), **{arm: "not checked"})
++        held = json.loads(path.read_text())
++        held["at_4000"] = {arm: {"word": "not trained out"}}
++        path.write_text(json.dumps(held))
++        for row in ROWS:
++            assert run_queue.steps_of_the_row(row) == 2000, (arm, row)
++            listed = trainings(run_queue.plan_step_11([row]))
++            assert listed == runs_the_reading_reads([row], ())
++
++
+ # ----------------------------------------------------------------------------
+ # what step 11 refuses stays
+ # ----------------------------------------------------------------------------

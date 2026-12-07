@@ -1,0 +1,23 @@
+# Folders of three_d/ that are not entered (--prune-paths; relative to three_d/). Nothing inside them is listed,
+# opened or counted. Decided by the coordinator of the project.
+# Made of the raw OCT volume.
+depth_forms
+# Closed folders of the first experiment, and a copy of the instrument's source.
+exp1_kept
+exp1_moved_out
+exp1/src_octa
+exp1/harness/cache
+exp1/harness/cache_few
+exp1/harness/runs_trial
+exp1/harness/kept_for_the_record
+# The folder of the runs: of it only the log of the queue, the record of which runs were trained out and the log of
+# each run are taken, each by its path (three_d_add_paths.txt).
+exp1/harness/runs
+# The build of the first step of the second experiment.
+exp2/step0_build
+# The work on the literature log, which is a private document, and what was fetched for it.
+litlog
+lit_tasks
+lit_data
+# Pictures.
+pictures

@@ -1,0 +1,38 @@
+== the new tests in the copy, Sat Dec  5 14:57:15 UTC 2026
+......................                                                   [100%]
+22 passed in 150.71s (0:02:30)
+exit 0 Sat Dec  5 14:59:47 UTC 2026
+== the tests of before in the copy, Sat Dec  5 14:59:47 UTC 2026
+....................s.......s..........................s..s............. [ 50%]
+...................s........................................s..........  [100%]
+=========================== short test summary info ============================
+SKIPPED [1] test_addendum_2.py:651: the cache of a few volumes holds no tube field
+SKIPPED [1] test_amendments_a21_to_a23.py:436: the held scan 0 of eye 6006 is not in the cache
+SKIPPED [1] test_answers_to_the_reader.py:339: the count of the protocol, the truth or the network is not there
+SKIPPED [1] test_answers_to_the_reader.py:476: the cache holds no scan of a training eye or of a tube field
+SKIPPED [1] test_harness.py:765: the truth of eye 6006 is not in the cache
+SKIPPED [1] test_second_cells.py:20: the truth of eye 6006 is not in the cache
+137 passed, 6 skipped, 3 deselected in 9.77s
+exit 0 Sat Dec  5 14:59:57 UTC 2026
+== five tests with PyTorch in the copy, Sat Dec  5 14:59:57 UTC 2026
+passed  test_a_whole_volume_goes_through_the_3d_network (3.2 s)
+passed  test_the_kind_is_taught_at_the_class_voxels_that_the_scan_could_show (0.0 s)
+passed  test_the_loss_and_its_weights (0.1 s)
+passed  test_the_projected_answers_of_a_2d_reference_are_taught_at_every_pixel (0.1 s)
+passed  test_the_threshold_nearest_a_half_among_the_best (0.0 s)
+5 passed, 0 failed, 0 skipped
+exit 0 Sat Dec  5 15:00:02 UTC 2026
+== black, Sat Dec  5 15:00:02 UTC 2026
+All done! ✨ 🍰 ✨
+2 files would be left unchanged.
+exit 0
+All done! ✨ 🍰 ✨
+35 files would be left unchanged.
+all files: exit 0
+== the new tests where nothing lies beside the copy, as in the harness's place, Sat Dec  5 15:00:05 UTC 2026
+..................ssss                                                   [100%]
+=========================== short test summary info ============================
+SKIPPED [4] test_step_11_at_the_steps_of_the_row.py:681: the files of the harness as they stood are not beside this copy
+18 passed, 4 skipped in 1.85s
+exit 0 Sat Dec  5 15:00:07 UTC 2026
+ALL DONE

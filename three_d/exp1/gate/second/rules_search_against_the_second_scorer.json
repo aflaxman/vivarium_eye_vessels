@@ -1,0 +1,36 @@
+{
+ "rules": {
+  "rule1": {
+   "choices_of_the_grid": 40,
+   "choices_held_against_the_second_scorer": 9
+  },
+  "rule2": {
+   "choices_of_the_grid": 360,
+   "choices_held_against_the_second_scorer": 11
+  },
+  "rule3": {
+   "choices_of_the_grid": 160,
+   "choices_held_against_the_second_scorer": 10
+  },
+  "rule4": {
+   "choices_of_the_grid": 400,
+   "choices_held_against_the_second_scorer": 11
+  },
+  "rule5": {
+   "choices_of_the_grid": 160,
+   "choices_held_against_the_second_scorer": 12
+  },
+  "rule6": {
+   "choices_of_the_grid": 720,
+   "choices_held_against_the_second_scorer": 12
+  },
+  "rule7": {
+   "choices_of_the_grid": 1722,
+   "choices_held_against_the_second_scorer": 12
+  }
+ },
+ "numbers_compared": 308,
+ "largest_difference": 0.0,
+ "apart": [],
+ "what": "The numbers of a rule are set by ``rules.search``, which counts marks by category and makes L and U from the counts (``rules.four_numbers``): code that neither scorer runs. For every rule, on the held scan 0 of eye 6006 (simulated prototype eye; instrument seed 600600; the cache of a few volumes), choices of its grid are drawn by numpy.random.default_rng([20261205, 78, rule]) and the first and the last choice are added. For each the marks are made by ``rules.marks`` and scored by ``scores_second.py``; the four numbers of the search are held against it. Only this is printed and written: how many numbers were compared and the largest difference. No value of a score. "
+}

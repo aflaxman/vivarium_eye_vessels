@@ -1,0 +1,14 @@
+began Sat Dec  5 16:36:32 UTC 2026
+00_no_fault: 0 tests failed (['21 passed, 3 deselected in 9.51s', '1 passed in 32.15s']); quick exit 0 ['quick: 0 of the sweep differ, 0 of the other words']
+21_not_checked_read_as_late: 2 tests failed (['2 failed, 19 passed, 3 deselected in 7.98s']); quick exit 1 ['quick: 0 of the sweep differ, 111 of the other words']
+22_the_word_at_4000_read: 14 tests failed (['14 failed, 7 passed, 3 deselected in 5.72s']); quick exit 1 ['quick: 995 of the sweep differ, 462 of the other words']
+20_before_queue_ended: 1 tests failed (['1 failed, 20 passed, 3 deselected in 8.50s']); quick exit 0 ['quick: 0 of the sweep differ, 0 of the other words']
+23_steps_1_to_10_changed: 1 tests failed (['1 failed in 5.08s']); quick exit 0 ['quick: 0 of the sweep differ, 0 of the other words']
+01_steps_of_the_arm_again: 12 tests failed (['12 failed, 9 passed, 3 deselected in 3.20s']); quick exit 1 ['quick: 310 of the sweep differ, 420 of the other words']
+02_any_arm_late: 12 tests failed (['12 failed, 9 passed, 3 deselected in 4.42s']); quick exit 1 ['quick: 310 of the sweep differ, 420 of the other words']
+03_the_lower_steps_of_two_rows_dropped: 6 tests failed (['6 failed, 15 passed, 3 deselected in 5.77s']); quick exit 1 ['quick: 108 of the sweep differ, 42 of the other words']
+04_the_higher_steps_of_two_rows_dropped: 6 tests failed (['6 failed, 15 passed, 3 deselected in 6.21s']); quick exit 1 ['quick: 108 of the sweep differ, 42 of the other words']
+05_a_run_listed_twice: 4 tests failed (['4 failed, 17 passed, 3 deselected in 7.16s']); quick exit 1 ['quick: 464 of the sweep differ, 78 of the other words']
+06_seed_3_without_seed_4: 16 tests failed (['16 failed, 5 passed, 3 deselected in 5.26s']); quick exit 1 ['quick: 1216 of the sweep differ, 1158 of the other words']
+07_the_freeze_gathers_the_names_of_the_arm: 6 tests failed (['6 failed, 15 passed, 3 deselected in 9.01s']); quick exit 1 ['quick: 310 of the sweep differ, 420 of the other words']
+exit 0 Sat Dec  5 16:43:31 UTC 2026

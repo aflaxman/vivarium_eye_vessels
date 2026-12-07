@@ -1,0 +1,121 @@
+{
+ "eye": "6005",
+ "preset": "plex_3mm",
+ "grid": [
+  -20.0,
+  5.0,
+  64
+ ],
+ "scene_s": 2.6,
+ "a_scans": 300,
+ "pitch_um": 10.0,
+ "scene_k_top": -2,
+ "scene_cells": 70,
+ "draw_s": 6.33,
+ "grid_s": 2.34,
+ "shape": [
+  64,
+  300,
+  300
+ ],
+ "outside_um3": 0.0,
+ "cells_with_lumen": [
+  4,
+  40
+ ],
+ "depth_of_lumen_um": [
+  0.0,
+  185.0
+ ],
+ "counts": {
+  "voxels": 5760000,
+  "lumen_above_0": 407308,
+  "lumen_at_least_half": 93488,
+  "line": 130429,
+  "vessel_half_or_line": 172380,
+  "rim_lumen_but_no_vessel": 234928,
+  "share_of_lumen_volume_in_vessel": 0.7712,
+  "share_of_lumen_volume_in_rim": 0.2288,
+  "lumen_mm3": 0.061922
+ },
+ "kinds_of_vessel_voxels": [
+  32593,
+  38242,
+  101545
+ ],
+ "line_and_piece_of_two_kinds": 4237,
+ "vessel_voxels_with_two_kinds": 11708,
+ "vessel_voxels_with_artery_and_vein": 750,
+ "half_voxels_with_two_kinds": 8771,
+ "pieces": {
+  "of_the_scene": 94337,
+  "holding_a_voxel_in_piece": 64890,
+  "holding_a_voxel_in_line": 70362
+ },
+ "shown_s": 3.28,
+ "shown": {
+  "voxels_shown": 1079986,
+  "vessel_voxels_not_shown": 4358,
+  "share_of_vessel_voxels_not_shown": 0.0253,
+  "shown_without_any_lumen": 682185,
+  "shown_and_vessel": 168022,
+  "vessel_not_shown_that_lies_below_the_last_shown_cell": 4352
+ },
+ "file_bytes": {
+  "whole": 3809101,
+  "by_array": {
+   "lumen": 1035786,
+   "kind": 262031,
+   "bed": 258916,
+   "calibre_um": 641021,
+   "piece": 1048993,
+   "line": 506716,
+   "layer": 55173,
+   "depth_top_um": 223,
+   "depth_step_um": 225,
+   "pitch_um": 215
+  }
+ },
+ "other_encodings_bytes": {
+  "lumen_float32": 1798479,
+  "lumen_uint8_255": 640986,
+  "calibre_float32": 926706,
+  "calibre_uint16_tenths": 505447,
+  "vessel_bool": 159924,
+  "shown_bytes": 234563,
+  "shown_packed_bits": 187565,
+  "classes_uint16": 344228,
+  "several": 221905,
+  "nifti_gz_lumen_float32": 1776724,
+  "nifti_gz_kind_uint8": 235331,
+  "nifti_gz_piece_int32": 1019763,
+  "scene_own_cells_lumen_float16": 1036651
+ },
+ "raw_bytes_in_memory": 86400024,
+ "float16_largest_error_of_a_share": 0.000244140625,
+ "calibre_float16_largest_error_um": 0.015625,
+ "byte_rounds_to_0": 6726,
+ "same_bytes_twice": true,
+ "load_all_s": 0.179,
+ "load_lumen_s": 0.047,
+ "loaded_not_equal": [],
+ "nan_in": [],
+ "first_line_voxel": [
+  6,
+  0,
+  57,
+  123734
+ ],
+ "tubes_fields": [
+  "a_um",
+  "b_um",
+  "radius_um",
+  "kind",
+  "bed",
+  "row",
+  "nodes"
+ ],
+ "voxels_of_that_piece": 4,
+ "piece_to_voxels_index_s": 0.26,
+ "peak_mb": 1140.9
+}

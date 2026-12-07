@@ -1,0 +1,269 @@
+hold2:
+  result_file: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/hold2.json
+  written_utc: 2026-12-05T09:45:02Z
+  limits_of_every_number: Every number is of the simulated prototype eyes 6001 to 6006 (networks of octa/round3/combined, read through scene.legacy_network; not the package's networks; their flow is not solved) or of the tube fields 7001 and 7006, with the protocol's seeds (instrument seed 100 e + q; numpy.random.default_rng([e, q, family number, stream])), preset angiovue_3mm (under its notice: numbers only), or it is arithmetic on planted fields. No test eye was opened, nothing real was read, and no score of any method on any eye was printed or read.
+  in_three_sentences: Addendum 2 is brought in: the maker's table and the gate's file name both addenda with their digests (the maker's digest is now da11a0ae...7a3a2c), and every row of its section 9 that says 'change' is built with a test that fails on the code of before and passes now, but for two things: the two makings of the reading with their made-up records, which are written by two separate makers while the queue runs, and the removal of harness/cache_few_version_2, which a safeguard of the system refused and which I did not try another way. K2 without the largest vessel, the score without a threshold and the rate e are as ruled, in both scorers where both give them, with numbers worked by hand before the code was run; the 2D references are taught their two projected labels at every pixel; the queue holds the two scorers against each other on the threshold fields and reads no test eye without harness/reading.sha256; step 11 and the second freeze are commands of the queue. All tests pass (maker 109; harness 126 under pytest and 15 with PyTorch), C1 to C5 on the six scans of eye 6006 in the five families read digit for digit what they read at 08:06 UTC, the dry run lists 87 jobs, and the gate on the few volumes passes its 16 steps; no queue was started, no cache for training was made, no test eye was read and no score was printed.
+  changed: [
+    0: POINT 1, MAKER: volumes/families.json, addenda_in_force, names addendum_2 (addendum_2.md, SHA-256 afba01c66815823c2ad83b110c808fabd3af0ae383c7bc6da8fe045ff21c2007) after addendum 1; no other line of the table, volumes.py or checks.py changed. Test: volumes/test_volumes.py::test_the_table_names_exactly_the_addenda_that_have_digest_files (its last line names both): 1 failed at 09:01 UTC, 1 passed at 09:02 UTC. Table SHA-256 aff170e9...fb5863 (was 0586aada...), maker's digest da11a0ae...7a3a2c (was 6c91b717...).
+    1: POINT 1, HARNESS: the gate's file names both addenda (places.addenda_in_force finds every addendum with a digest file; no code changed for it). The tests that hold the coordinator's file and the start of the queue against the addenda in force failed since 08:56 UTC as they must (5 failed, 99 passed at 09:02 UTC) and pass now; three of them (harness/test_answers_to_the_reader.py) ask for both addenda by their digests and plant a file and a table that name the first alone.
+    2: K2 WITHOUT THE LARGEST VESSEL (addendum 2, 1.5): harness/scores.py (one_kind_without_largest, k_scores) and harness/scores_second.py: the pixels of the first form less every pixel whose A-scan holds a voxel of the largest artery run or the largest vein run; no pixel is added. Tests: selftest.py (numbers worked again by hand: 1 where 0.8333 stood, 1/3 where 0.3684 stood), planted_by_the_gate.k2_case (13/21 by the rule, 2/3 as first built), test_addendum_2.py::test_k2_without_the_largest_vessel_takes_pixels_away_and_adds_none.
+    3: THE SCORE WITHOUT A THRESHOLD (1.5): harness/scores.py (area_under_precision_recall): equal answers are one step. Tests: planted_by_the_gate.no_threshold_cases (17/30 where the order of the array gave 0.7556; 1/2 where it gave 1), test_addendum_2.py::test_equal_answers_are_one_step_whatever_the_order_of_the_array.
+    4: THE RATE e OF S3 (6.3): harness/scores.py (away_from_every_vessel, tail_rates, rate_as_addendum_1_worded_it) and harness/scores_second.py (rates_of_the_tail; 'away' made in derive): voxels with no class voxel within 2 voxels; for U the first part inside the mask of 3.4, the second in the whole volume; sample by sample over the samples with 500 voxels or more of each part, weighted by the voxels of the first part. e.L and e.U are this rate; e_pooled.L/U and e_as_addendum_1.L/U stand beside under names of their own. Tests: selftest.py (a second planted field, selftest.field_for_the_rate, six numbers by hand), planted_by_the_gate.rate_case (six numbers by hand, a sample with exactly 500 voxels), test_addendum_2.py::test_the_rate_e_by_its_words_on_a_random_field (a third computation voxel by voxel), ::test_the_rate_e_does_not_count_the_rims_of_the_vessels.
+    5: THE 2D REFERENCES (1.3): harness/train.py (targets_2d, window, batch, losses, cross_entropy_and_dice_of_an_answer): the answers p(lumen)(p(artery)+p(vein)) and p(lumen)p(capillary) each against its 2D label at every pixel, cross-entropy plus soft Dice on the answer, weight 0.5 each; a 3D arm as before. Tests (harness/test_torch.py): test_the_projected_answers_of_a_2d_reference_are_taught_at_every_pixel (the loss of two made-up pixels by hand), test_a_window_of_a_2d_reference_holds_its_two_labels_at_every_pixel, test_a_2d_reference_trained_twice_has_the_same_weights ('twice the same' shown again).
+    6: THE TWO SCORERS (section 2): harness/freeze.py (compared: a missing number counts both ways, and a volume or a directory that one scorer alone scored; hold_on_the_threshold_fields, --threshold-fields), harness/scores.py (run_counts: the runs of K beside a 2D answer), harness/scores_second.py (--tubes), harness/run_queue.py (two jobs after the last threshold job; step_9_refusal: the queue stops with exit code 5 before a job on the test eyes while they disagree). Tests: test_freeze.py::test_a_score_that_one_scorer_does_not_give_is_a_disagreement (a planted case each way), test_addendum_2.py::test_the_two_scorers_are_held_against_each_other_on_the_threshold_fields, ::test_the_queue_holds_the_scorers_against_each_other_before_the_test_eyes, ::test_no_job_on_the_test_eyes_without_the_reading_or_while_the_scorers_disagree, ::test_the_harness_gives_the_runs_of_k_beside_a_2d_answer.
+    7: THE READING (section 4), the harness's side: harness/places.py (READING, reading_refusal, reading_sha256), harness/run_queue.py (no job on the test eyes without harness/reading.sha256; its digest written into runs/test_eyes_begun.json at the first such job; another file later stops the queue), harness/freeze.py (the digest in freeze.json; no QUEUE_ENDED without the file), harness/print_scores.py (refuses without it; --makings: first only whether the two makings agree, row by row, names of what differs and no value; --holds and --decision for the coordinator's written decision). Tests: test_addendum_2.py::test_the_reading_is_fixed_by_a_file_with_three_digests_or_more, ::test_the_freeze_takes_the_digest_of_the_reading_and_does_not_end_without_it, ::test_the_two_makings_are_held_against_each_other_before_any_score_is_printed, ::test_what_differs_between_two_makings_is_named_and_never_shown, ::test_the_queue_stops_before_the_first_job_on_the_test_eyes_without_the_reading.
+    8: STEP 11 (section 4, points 4 and 6): harness/run_queue.py (--step-11 READING ...; arms_of_step_11, plan_step_11, write_step_11) and harness/freeze.py (--step-11: freeze_step_11, a second file that names freeze.json by its digest and asks that every file of a run of the first freeze stayed). Tests on made-up records: test_addendum_2.py::test_the_arms_of_a_reading_get_seeds_3_and_4, ::test_step_11_does_not_start_before_the_first_freeze, ::test_the_second_freeze_is_a_second_file_and_scores_no_run_of_the_first_again.
+    9: THE GATE (8.8; 1.1 and 8.6): harness/gate.py step 2c with the new harness/planted_by_the_gate.py (the gate's own planted cases for the three scores, 12 numbers by two scorers and 2 by one), and step 7 with the new harness/tube_lengths.py (for every tube field the number of tubes and the share at 30 um). Tests: test_addendum_2.py::test_the_gates_planted_cases_pass, ::test_the_gates_planted_cases_can_fail, ::test_the_gate_prints_the_tubes_of_every_tube_field. The gate has 16 steps.
+    10: TESTS BROUGHT ALONG: harness/conftest.py (every test has a made-up file for the reading in a place of its own), harness/test_freeze.py, harness/test_scores.py, harness/test_harness.py (87 jobs in the dry run).
+    11: THE FEW VOLUMES FOR BUILDING: the 14 volumes of harness/cache_few were made again at 09:31 to 09:32 UTC by the maker as it stands (make_cache.py --few; eyes 6001 to 6006 and tube fields 7001, 7006). Their arrays volume and tail_bits are the same to the byte (0 of 14 differ), the files differ because physics names the new maker's digest and both addenda. The volumes, index and list as they were are kept in followup/hold2/cache_few_by_the_maker_of_before.
+    12: DOCUMENTS: volumes/DEPARTURES.md part L and volumes/README.md section 9; harness/DEPARTURES.md part O (points 51 to 67, the confirmations, what was run) and harness/README.md section 8, each under a heading 'Addendum 2' inside or after 'Second pass: addendum 1'. Confirmed readings got one line each that names the sentence of addendum 2.
+    13: COPIES BEFORE ANY CHANGE (addendum 2, section 7 and 8.8): every file of harness/ and the maker's files as they stood at 09:01 UTC, with SHA-256, in followup/hold2/before (SHA256SUMS). Of the files on the path of a score, scores.py, scores_second.py, freeze.py and print_scores.py changed; rules.py (12a8e95c...) and evaluate.py (61af31c4...) did not.
+  ]
+  first_gate_faults: [
+    0: 1 (no cache, no whole gate): left. The cache waits for the coordinator's READY_FOR_THE_CACHE.md, which no stage of this run writes; it does not stand.
+    1: 2 (the maker holds nothing of addendum 1): mended by the second pass; today the table names both addenda (test_the_table_names_exactly_the_addenda_that_have_digest_files).
+    2: 3 (the stack as built does not fail C3): mended by the second pass (the second half of C3). Read again today on eye 6006, scans 0 to 5 (seeds 600600 to 600605, followup/hold2/checks_eye_6006.py): as built fails C3 by its second half in all six (0.957 to 0.958 against 0.10) and C1, C2 and C4 too.
+    3: 4 (the gate did not hold the maker's table against the addenda): mended by the first gate (step 1b). It did its work today: the table without addendum 2 was refused (harness tests failed at 09:02 UTC) until the table named it; gate.py --few, step 1b, passes at 09:33 UTC.
+    4: 5 (start_queue.sh): mended by the first gate; not touched.
+    5: 6 (the bound of 0.5 GB): no longer applies: amendment A15 and addendum 2, section 5, have 1.0 GB, as built. The experiment holds 167 MB.
+    6: 7 (the cache was not tied to the maker's code): mended by the second pass. It did its work today: the few volumes made by the maker of before are by another maker for the gate, so they were made again; steps 1b and 8 of gate.py --few pass.
+    7: 8 (QUEUE_ENDED was written while the scorers disagree): mended by the second pass. Widened today by addendum 2: a missing number counts both ways (test_freeze.py), the scorers are compared on the threshold fields before step 9, and no QUEUE_ENDED without the file of the reading (test_addendum_2.py).
+    8: 9 (the start of the queue did not hold the addenda against the gate's): mended by the second pass (test_the_start_of_the_queue_holds_what_stands_against_what_the_gate_saw); it failed with the new addendum until the table named it, and passes.
+    9: 10 (named departures that fill a silence): settled by addendum 2, section 1. The four that it rules otherwise than built are built today (K2 without the largest vessel, the score without a threshold, the rate e, the labels of the 2D references); the others are confirmed with a line each in harness/DEPARTURES.md, part O.
+    10: 11 (tube field 7001 has 10.6 % more class voxels): no longer a fault of the code: addendum 2, section 3, says which count decides and that no field is drawn again; as built. The gate now also prints the tubes of every tube field.
+    11: 12 (the reading is not built): partly mended. Built today: the file that fixes it, the three refusals without it, the blind comparison of two makings in print_scores.py, step 11 and the second freeze. Left: the two makings and their made-up records, which two separate makers write while steps 1 to 8 run (amendments A15, point 5, and A19, point 3).
+    12: 13 (two sentences of DISCLOSURES.md): not of these folders; the coordinator added items 5 and 8.
+    13: 14 (a step's time is set by the neighbours; the walk over the folder): mended earlier; addendum 2, section 5, confirms as built (no budget, no cut by hand).
+  ]
+  numbers: [
+    0: Maker's tests: 109 passed in 147 s (09:14 to 09:17 UTC; followup/hold2/run_maker_side.sh; the eye that the tests open is 6001, volumes/conftest.py, with the scans and seeds that each test names).
+    1: C1 to C5, eye 6006, scans 0 to 5, instrument seeds 600600 to 600605, five families (30 scans, 161 s, 09:17 to 09:20 UTC; followup/hold2/checks_eye_6006.py by the gate's functions on volumes/run_checks.py and checks.c5): fixed, random and held pass C1 to C4 in all 18 scans; as built fails C1, C2, C3 and C4 in all six; the six scans without tails pass C2 to C4 and read no pair for C1; C5 holds for the five families on scan 0.
+    2: Same run, C1 (at most 0.95): fixed 0.5406 to 0.5522; random 0.2183 to 0.8734; held 0.2494 to 0.7822; as built 0.9998 to 1.0000.
+    3: Same run, C2 (a) (at most 0.85): fixed 0.4947 to 0.5041; random 0.2051 to 0.5988; held 0.2083 to 0.7103; as built 1.0000. C2 (b) (at most 0.5): fixed 0.0044 to 0.0188; random -0.0386 to 0.0352; held -0.0484 to 0.0363; as built 1.0000.
+    4: Same run, C2 (c) (0.90 to 1.10 of the chain's mean): outer zone fixed 0.9583 to 0.9748, random 0.9592 to 0.9724; inner zone fixed 1.0191 to 1.0382, random 1.0169 to 1.0349; held printed and not asked: outer 0.6739 to 0.6816, inner 0.7294 to 0.7442; as built 0.3082 to 0.3195.
+    5: Same run, C3 (ii) (at most 0.10): 0.0000 in fixed, random and held; as built 0.9566 to 0.9582. C4, Dice on the tail label (below 0.5): fixed 0.1510 to 0.1519; random 0.0305 to 0.1059; held 0.0510 to 0.0840; as built 0.8309 to 0.8317; largest lift fixed 0.0017, random 0.0008, held 0.0016, as built 0.2031.
+    6: Same run, pairs of samples read: C1 12 to 14, C2 (a) 18, C2 (b) 13 in every formed scan. All 30 volumes have the SHA-256 that they had in the run of 08:06 UTC (followup/mend), and all numbers of C1 to C4 are the same.
+    7: The 14 volumes of harness/cache_few made again (eyes 6001 to 6006, tube fields 7001 and 7006; seeds 100 e + q; followup/hold2/arrays_of_the_few.py): 0 volume arrays and 0 tail labels with another SHA-256, 14 files with another one; maker's digest in physics 6c91b717... before, da11a0ae... after; 92 s.
+    8: Harness tests: 126 passed in 21 s under pytest (09:41 UTC, final code; 104 before this pass, 5 of them failing since 08:56 UTC); self-test: six cases pass; the gate's planted cases pass; 15 tests with PyTorch pass in 44 s (09:25 UTC; 12 before).
+    9: On the code of before (followup/hold2/on_the_code_of_before, 09:26 to 09:29 UTC): the gate's planted cases fail in 20 places (K2 without the largest vessel 0.6667 by both scorers against 13/21 by hand; e.L 0.2530 against 0.0983 and e.U 0.4545 against 0.3333 on the planted field; the score without a threshold 0.7556 against 17/30 and 1.0 against 0.5); 30 of the tests of test_addendum_2.py, test_freeze.py and test_scores.py fail, 19 pass, 1 is skipped, and 1 does not end (stopped by hand: the queue of before starts a made-up job on the test eyes without the reading, again and again).
+    10: Self-test, planted fields, by hand before the code ran (no eye, no seed; harness/selftest.py): K2 without the largest vessel 1.0 (shifted answer) and 1/3 (empty answer); field for the rate e (16 x 40 x 40 voxels): e.L = (90 + 40 - 1048 x 54/539 - 60 + 50)/7869 = 0.001907, e.U = (90 - 900 x 54/539 - 60 + 50)/7100 = -0.001432, e_pooled.L = 679/8368 - 154/12207, e_pooled.U = 639/7599 - 154/12207, e_as_addendum_1.L = 709/10198 - 156/14501, e_as_addendum_1.U = 639/9399; nine samples read. Both scorers gave each at the first run.
+    11: The gate's planted cases, by hand before the code ran (no eye, no seed; harness/planted_by_the_gate.py): K2 = (8/19 + 30/41)/2, K2 without the largest vessel = 13/21; e.L = (100 - 500 x 250/900 + 300 - 800 x 200/1200)/1300 = 0.09829, e.U = 1/3, e_pooled.L = 400/1300 - 450/4748, e_pooled.U = 1/2 - 450/4748, e_as_addendum_1.L = 600/1800 - 450/5600, e_as_addendum_1.U = 500/1100; the score without a threshold 17/30 and 1/2.
+    12: Loss of a 2D reference on two made-up pixels, by hand (harness/test_torch.py): large = -(log 3/8 + log 5/8)/2 + 1 - 1.75/2.75 = 1.0891; capillary = -(log 7/8 + log 1/8)/2 + 1 - 1.25/2.25 = 1.5509; total = lumen + 0.5 kind + 0.5 large + 0.5 capillary = 2.7830.
+    13: 'Twice the same' for a reference: arm 2D-V, seed 0, generator [5, 0, 30], eye 6001, random scans 0 and 1 (seeds 600100, 600101), 30 steps, trained twice (8.4 s for both; harness/test_torch.py): the same SHA-256 of the weights and the same loss curve.
+    14: gate.py --few, 09:33 to 09:40 UTC (422 s; gate/gate_few.json): passes its 16 steps. Step 4 (100 steps, seed 0, eye 6001, random scans 0 and 1): 0.301 s a step for R, 0.081 for 2D-V, 0.312 for R0; the loss falls in the three. Step 2b: 15 tests with PyTorch pass in 52 s. Step 4b scored the trial run on eye 6006, scan 0 (sealed, not read).
+    15: Tubes, printed by the gate's step 7 (harness/tube_lengths.py; network files of harness/cache_few/tubes): tube field 7001 (generator [7001, 0]) 14,063 tubes, 23.57 % at 30 um, none shorter, mean length 102.9 um; tube field 7006 (generator [7006, 0]) 13,994 tubes, 23.37 % at 30 um, none shorter, mean 104.1 um. Both numbers of tubes are those that the maker of the field counted.
+    16: Class voxels counted by the gate's step 7 (truth files of harness/cache_few, no seed): eyes 6001 to 6005: 130,672, 117,440, 112,210, 109,887, 118,660 (mean 117,773.8); tube fields 7001: 130,237; 7006: 131,146. The word 'anatomy' is not said on a few volumes (four tube fields are not made).
+    17: Trial of the two scorers on the threshold fields, as the queue runs the two jobs (09:40 UTC, 17 s; followup/hold2/trial_threshold_fields.py), on made-up answers (the truth moved by one place; no method's) for eye 6006 (random scan 0, seed 600600; scan 1 without tails, seed 600601) and tube field 7006 (random scan 0, seed 700600): 6 directories of answers, 178 numbers compared, largest difference 1.1e-19, agree; in the rates beside e 20 numbers, largest difference 0; the second scorer made 'the scan could show' itself for both fields and its six masks agree with the truth files of both.
+    18: The queue's dry run, 09:33 UTC (run_queue.py --dry-run; followup/hold2/queue_dry_run.txt): 87 jobs when every arm is trained out, 60,000 steps of the 3D network and 20,000 of the 2D one, 7.3 hours at 0.3654 and 0.0601 s a step (timing.json of 06:34 UTC), 31.2 and 35.8 hours at the seconds of 04:03 and 04:30 UTC; no cut in force; nothing started.
+    19: Disk at 09:41 UTC: 13.5 GB free; the experiment holds 167 MB (followup/hold2: 27 MB, 17 MB of it the copy of the few volumes of before).
+  ]
+  readings_chosen: [
+    0: The two rates beside e (6.3, 'each under a name of its own and read by no rule'): both scorers give them, so that the hand-worked numbers hold both; the freeze counts how far the scorers lie apart in them and calls no difference there a disagreement, because section 2 speaks of the scores that a test reads (harness/DEPARTURES.md, point 61).
+    1: The 500 voxels of the first part, for the U marks: counted inside the mask of 3.4, where 6.3 counts the first part for U; the 500 of the second part in the whole volume (point 62).
+    2: What harness/reading.sha256 has to hold: the queue, the freeze and the command that prints ask that it stands and holds three SHA-256 or more ('both makings and the made-up records'); the harness does not know the files of the makings and cannot hold the digests against them (point 63).
+    3: 'Neither is changed afterwards' (section 4, point 3): the digest of reading.sha256 is written down when the first job on the test eyes starts; a file that is another one later stops the queue, keeps the freeze from ending and makes print_scores.py refuse (point 57).
+    4: How the two makings hand over what they gave: print_scores.py --makings takes two JSON files with one entry a row and compares every word and number by its name, numbers to 1e-9. Section 4 says what is printed first, not the form; the form is mine (point 64).
+    5: The comparison of the scorers before step 9 holds the saved answers of every run on its threshold field. The search of the rules saves no answers on eye 6006, so a rule's answers are first compared at the freeze (point 65).
+    6: Step 11: the readings are named on the command line by the coordinator; seeds 3 and 4 get the steps with which the arm's three seeds were scored (4,000 where the arm was trained again); S2x, an arm that was cut and an arm whose seeds 1 and 2 were cut are refused; it starts only once QUEUE_ENDED stands (point 66).
+    7: The second freeze asks that the files of the runs and the two files of scores of the first freeze kept their digests, not the queue's own log, the logs of its jobs and their lists of opened files, which go on changing after the first freeze (point 58; freeze.of_a_run).
+    8: 'One scorer has a number where the other has none' also covers a volume or a whole directory of answers that one scorer alone scored (point 56).
+    9: 'Thresholds set again from the saved weights' (section 2) is the coordinator's written decision and no command: whoever does it removes the threshold part of the records and the two files of the comparison (point 67).
+    10: The heading: the task asks for a heading 'Addendum 2', addendum 2 for an entry under 'Second pass: addendum 1'. Both: the parts L (maker) and O (harness) are headed 'Addendum 2' and stand inside 'Second pass: addendum 1'; the READMEs have a section 'Addendum 2'.
+    11: The maker: no reading was open; addendum 2 asks one change there and I made no other.
+  ]
+  for_the_coordinator: [
+    0: THE COORDINATOR'S FILE: READY_FOR_THE_CACHE.md has to hold the SHA-256 of the protocol (6350e127...df6ba4), of addendum 1 (be3203b7...1b578e) and of addendum 2 (afba01c6...1c2007); it may hold the maker's three as they stand now: code 9ea7325731dfe4b3ca1d4f654d60bd980fe2ce29e27b80fb09dd7be8304168ca, table aff170e9e9cdf81ca8571d78ea214aba7e77f535b08ee442022b6124eafb5863, the two together da11a0aee90f98a8e08533f9c7507b0446be797f8a5a3f377f65213bbb7a3a2c. A file that names the maker's digest of before (6c91b717...) is refused.
+    1: THE READING IS NOT WRITTEN: the two makings and their made-up records do not exist, and harness/reading.sha256 does not stand. As built, the queue trains and sets thresholds and then stops (exit code 5) before the first job on the test eyes until that file stands with three SHA-256 or more. Whoever writes the makings should know that print_scores.py --makings expects from each a JSON object with one entry a row; that form is this builder's choice and can be changed before reading.sha256 is written, not after.
+    2: THE RULES ON THE THRESHOLD EYE: before step 9 the two scorers are held against each other on the runs' saved answers; the rules save none on eye 6006, so a rule's answers are first compared at the freeze, after the test eyes were read. If that is not wanted, rules.py has to save the marks of its chosen rules on eye 6006 (a change to a file on the path of a score).
+    3: A SAFEGUARD REFUSED the removal of harness/cache_few_version_2 (22 MB, version 2's five volumes, read by nothing). I tried no other way. It may still go by hand (addendum 2, 8.9).
+    4: THE FEW VOLUMES WERE MADE AGAIN by this pass, because the gate on a few volumes refuses volumes of another maker's digest. The task says that no cache of volumes is made; I read that of the cache for training (222 volumes, harness/cache, which does not exist). The 14 files as they were are kept in followup/hold2/cache_few_by_the_maker_of_before. If this is to be disclosed, it is a line for DISCLOSURES.md.
+    5: STEP 11 needs the readings named by hand (run_queue.py --step-11 S1 ...): the queue cannot know which readings call for seeds 3 and 4, since the makings that say so are not part of the harness.
+    6: THIS PASS TOOK about 45 minutes, not 30.
+  ]
+  tests_run: Maker (PYTHONPATH=src_octa/src /opt/vev/bin/python -B -m pytest, 09:14 to 09:17 UTC): 109 passed in 147 s. Harness under pytest: 126 passed in 21 s at 09:41 UTC on the final code (104 before this pass; 22 new in test_addendum_2.py). selftest.py: passes on six cases. planted_by_the_gate.py: passes. run_torch_tests.py (the Python with PyTorch, 09:25 UTC): 15 passed in 44 s, and again as step 2b of the gate. C1 to C5 on the six scans of eye 6006 in the five families (09:17 to 09:20 UTC): as the gate asks, C5 holds. run_queue.py --list and --dry-run (09:33 UTC): 87 jobs, nothing started. gate.py --few (09:33 to 09:40 UTC): passes its 16 steps. The two jobs of the queue on the threshold fields, on made-up answers (09:40 UTC): both end with exit 0 and the two scorers agree. The new tests on the code of before: 30 fail, 19 pass, 1 skipped, 1 does not end; the gate's planted cases fail there in 20 places. No test eye was read and no score was printed: logs under followup/hold2/logs.
+  not_done: [
+    0: The two makings of the reading and their made-up records, and harness/reading.sha256 (section 4): not this pass's to write; two makers who share no code write them while steps 1 to 8 run.
+    1: The removal of harness/cache_few_version_2: refused by a safeguard, not tried another way.
+    2: The whole cache, the whole gate (gate.py without --few), the start of the queue: not part of this run; READY_FOR_THE_CACHE.md does not stand.
+    3: time_step.py was not run again: harness/queue_plan.json is the file of 06:35 UTC with 85 jobs, and timing.json is of 06:34 UTC.
+    4: No line was added to DISCLOSURES.md (only the coordinator adds).
+  ]
+  not_checked: [
+    0: READ FIRST, as far as I got: COORDINATOR.md (A1 to A20), DISCLOSURES.md and addendum 2 whole; of addendum 1 the sections A.9, A.10 and E; of version 2 section 6 and the lines of 3.6 and 4.3 that the changes touch; of the earlier results the fourteen faults of the first gate, the mend's account of its files and A20, the maker's digests and addendum 2's list of code. NOT READ: the rest of version 2 (sections 2 to 5 and 12 reached me through the addenda and the code), parts B, C, D, F and G of addendum 1, and maker.json, harness.json and reader.json beyond those keys.
+    1: The three new tests with PyTorch were not run on the code of before (two of them call what did not exist there).
+    2: Step 11 and the second freeze on anything but made-up records: no first freeze exists.
+    3: The queue from start to end, and the stop before a job on the test eyes on a running queue: shown on run_queue.main with a made-up job and on step_9_refusal.
+    4: Whether the new loss makes a 2D reference stronger: no reference was trained beyond 100 steps, and no score was read.
+    5: How many samples of a test eye's volumes hold 500 voxels of each part of e: no file of a test eye was opened and no number of a scan of one was drawn.
+    6: The corners of the ranges, the scans of eyes 6001 to 6005 and the tube fields 7002 to 7005: not made again; no number of the table moved.
+    7: The time that the distance transform of the rate e adds to the scoring of the rules on the whole queue (one per volume scored): not timed; the trial scored seven volumes with it in a few seconds.
+    8: The four documents were written once and not read through again by a second pair of eyes; the point numbers of harness/DEPARTURES.md that the confirmations cite are those that addendum 2 cites, not checked point by point.
+    9: Some lines of text in the changed files are longer than 94 columns where a string is left as it is.
+    10: No git command was run; nothing was written into the repository.
+  ]
+  refused_by_a_safeguard: One: the command that would have listed and then removed harness/cache_few_version_2 was denied by the system's check for destructive actions. Nothing of it ran; the folder stands as it was. I tried no other way.
+  test_eyes: [
+    0: Nothing that I ran opened a file of eye 6007 or 6008, and no number of a scan of them was drawn. harness/runs_trial, harness/rules_trial.log and harness/kept_for_the_record were not opened.
+    1: Lines that this pass added to torch_processes.log: 7 (09:25 to 09:35 UTC): run_torch_tests.py twice (mine and the gate's step 2b), three trainings of 100 steps on eye 6001 and evaluate.py threshold and evaluate.py test --fields 6006 --scans 0 --main-only (the gate's steps 4 and 4b). None names a test eye.
+    2: Names like held_field6007_q0 in the tests are names of made-up records in temporary folders; no such file of the cache exists or was opened.
+  ]
+  own_process_stopped: At 09:28 UTC I stopped one process of my own: a run of the new tests on the code of before that did not end (see numbers).
+  digests:
+    protocol.md: 6350e1276309ecc5f6e6af3c09d350fd52dddf910607eca6fa13faa300df6ba4
+    addendum_1.md: be3203b755e4ecc4ba641551928ba8ef0b916cd0947114415d1069a1d71b578e
+    addendum_2.md: afba01c66815823c2ad83b110c808fabd3af0ae383c7bc6da8fe045ff21c2007
+    all_three_as_at_the_start: True
+    maker:
+      code_sha256: 9ea7325731dfe4b3ca1d4f654d60bd980fe2ce29e27b80fb09dd7be8304168ca
+      table_sha256: aff170e9e9cdf81ca8571d78ea214aba7e77f535b08ee442022b6124eafb5863
+      maker_sha256: da11a0aee90f98a8e08533f9c7507b0446be797f8a5a3f377f65213bbb7a3a2c
+    files_changed:
+      harness/conftest.py: 4fd9b94882d248a9fce5cf0feda93e8f539d98faf247e987aca6159ad077882d
+      harness/freeze.py: baa0f444d5b9cbb5211d8790a9b12d38257f06e6d328ad1639d74feeab033b82
+      harness/gate.py: 329b3cfe27d201d9eb953321aff1432e5c0ca046c60fc157af0d59daa4601116
+      harness/places.py: 4a05332d1a3eb0c2a1a72f36b92b8312ff7af3f0407873b550525235028ed3f5
+      harness/print_scores.py: 38a2aa93a930adb2c75fe67d389833db8981831b52d0ea7a0661466d186d2d61
+      harness/run_queue.py: 8f07ba3ab40b15de224e2517c2042464a7b7f1eb875e3c5d22b623b8db1ab2d1
+      harness/scores.py: f57037c74140ec8f95da742a5c0ad3590febd5c992b0266167e5e1bca67a8120
+      harness/scores_second.py: 87cb09ff6432215c19aa74f4aa7b1246f91fdd1a7cfcac9670f47334d1bd7179
+      harness/selftest.py: 42a1fedb187d1ef64320321d385a6438a485db0525f3da114de5b002f815318f
+      harness/test_answers_to_the_reader.py: 7b4cf704bc50fb19b3cdf6fdb1cb9b2d29793eeabdd77a18103f7b2a583ba70c
+      harness/test_freeze.py: c65ae4a9299bb89d9e2c7e6f6b7eb7e3ddaa6f17d0174da4f022751cf57e3a72
+      harness/test_harness.py: 56ee33c71c92d22fce96366820d29f20eff7e8278e3cd491afff8c758ee6059e
+      harness/test_scores.py: 9c2842847226a4250c987d711ce88f7225afafabe1c87464fcaa8b94b1e293ce
+      harness/test_torch.py: 9d26960911e308e10b5e159aad1f15709cf87da31291c932cd56026460aee96d
+      harness/train.py: 291da6954b8b257e2fba61b7e2d50ccbe89763bff8ec6503afbbd9268a38c0b3
+      harness/README.md: 5d11c6290cd90187c85013be4148a4f12d2f02355b3f0968cdda5e465492604a
+      harness/DEPARTURES.md: 9630b6f74f74bc0e326eb9ebda199338e229f5153eeeaa1e0d14d1fc608f3a27
+      volumes/families.json: aff170e9e9cdf81ca8571d78ea214aba7e77f535b08ee442022b6124eafb5863
+      volumes/test_volumes.py: a50793796441744963852a08d0087ce8d40d03c5bb502ab6c99289f1fdfb2679
+      volumes/README.md: c68c97d9b9fcce4f2c93825b3bc9f00bb5cadbfb0717410bc63a70d4539e2d68
+      volumes/DEPARTURES.md: 9cb5cc5ce209bce87bcbd9564868aee1918461d527a8be029cf1220d6427d69b
+    files_new:
+      harness/planted_by_the_gate.py: a92715917f610764dd50a7fe4899c963efa9d8c47dce60ca81ba5c08cb43957d
+      harness/test_addendum_2.py: d30982760137e71cc9228f03aff107d7c7a1586aa1a7b5b3c4d09e9210f1d201
+      harness/tube_lengths.py: 67e435cc9ce3e08921f76428457d6b2188994181b36cddced2e098304ab60755
+    files_as_before:
+      harness/data.py: 2ffeb5f083d49f5f2d3228e3532088c2dcbbb2435fc950a5b7e0d5b165595462
+      harness/evaluate.py: 61af31c4879a15cb0e3447cb32ed7fa31c8b6e8d52b310bf3b6d53cd4ef9cfbf
+      harness/make_cache.py: 0711568bd42a9173ba5c71bd4af43bd5bed204e1f6bc4ff25c30814cb5f65494
+      harness/nets.py: f65dcccfdb30d71a697fa0629a5bc2d8a1503e7fe26efd3490bcda581ecde62c
+      harness/printed_by_the_maker.py: 2ec901fbe37cc0ad4148bec0ef5d68c1db48737d69a742dc0e694704ff220271
+      harness/progress.py: 801f0333c4769f6801792efc322c30f40297c5e8487eafa5022b897c2e66d78b
+      harness/rules.py: 12a8e95c18cd69244181646ae2a8044a735dba33059f60ec438738a12a305fca
+      harness/run_torch_tests.py: 5ca59804454d8872a2cfcb391f9d29cdf744796c32039f400490b547b6df9fc4
+      harness/test_rules.py: afbd0632c67e0b26b4943c28c3bc3241f6f1d8462ddb29cc6325657a370b9793
+      harness/test_second_cells.py: 259d6dac3f61d7f59f6b718a1630f59f697bbcd9a35df5819335d8e956eab460
+      harness/test_tubes.py: 32d7fc21df9f4d5c1b2fbaffe69b8fa3bcc1367d12ddafef6936a81081142022
+      harness/time_step.py: 77e7c78090f3330b844d4ed193db14c41d4348d48296300298866c7ecade34fc
+      harness/tube_fields.py: 8ace2040eef44b1215ec43d8f518ccd76b72e0249ede05bf78bad507f66d42b6
+      harness/start_queue.sh: dc6edff90be83ae2c6ba12cd8fe39c98c3060e08598ca1acb75dffcf204db68e
+      volumes/volumes.py: 9ea7325731dfe4b3ca1d4f654d60bd980fe2ce29e27b80fb09dd7be8304168ca
+      volumes/checks.py: 8957e670bb2bafcb66d4cdb21d651148c6cf82279978b431e2505ca1fa16b653
+      volumes/test_after_the_reader.py: ddc07702f1ba464f172cdf372b6dfa178e1ec8bd8b6d5ef804265627bcf80739
+    gate_few_json: 1814d3280f204de259e6126c531c36290bb1dafd70f522037b751b7917e83397
+  gate_on_the_few_volumes:
+    file: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/gate/gate_few.json
+    passes: True
+    written: 2026-12-05T09:40:08Z
+    seconds: 421.6
+    steps:
+      1 protocol and addenda: True
+      1b the maker's table names the addenda in force: True
+      2 self-test of the scorers: True
+      2b the tests with PyTorch: True
+      2c the gate's own planted cases for three scores: True
+      3 digests of the cache: True
+      4 a training on one eye: True
+      4b thresholds and scoring of the trial run: True
+      5a closed places and test eyes are refused: True
+      5b every file that was opened: True
+      6 the test eyes in the text of the code: True
+      6b every read of a test eye in the record of processes: True
+      7 tube fields beside the training eyes: True
+      8 C1 to C5 on eye 6006 (the scans that the few volumes hold): True
+      8b C1 to C4 on the first random and held scan with r = 0: True
+      9 printed for the report: True
+    addenda_in_force: [
+      0:
+        file: addendum_1.md
+        sha256: be3203b755e4ecc4ba641551928ba8ef0b916cd0947114415d1069a1d71b578e
+      1:
+        file: addendum_2.md
+        sha256: afba01c66815823c2ad83b110c808fabd3af0ae383c7bc6da8fe045ff21c2007
+    ]
+    the_file_of_08_30_utc_is_kept_as: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/hold2/gate_few_of_0830_before_addendum_2.json
+  trial_of_the_scorers_on_the_threshold_fields:
+    began: 2026-12-05T09:40:29Z
+    directories_of_answers: 6
+    jobs: [
+      0:
+        name: the second scorer on the threshold fields
+        kind: second_threshold
+        exit: 0
+      1:
+        name: the two scorers on the threshold fields
+        kind: compare
+        exit: 0
+    ]
+    shown_in_the_second_scorer:
+      6006: made here from the instrument's cells
+      7006: made here from the instrument's cells
+    masks_agree_with_the_truth_files:
+      6006:
+        under: True
+        k: True
+        label_lumen: True
+        label_large: True
+        label_capillary: True
+        shown: True
+      7006:
+        under: True
+        k: True
+        label_lumen: True
+        label_large: True
+        label_capillary: True
+        shown: True
+    agree: True
+    numbers_compared: 178
+    largest_difference: 1.0842021724855044e-19
+    disagreements: [
+    ]
+    directories_without_a_second_score: [
+    ]
+    beside_e_read_by_no_rule:
+      numbers_compared: 20
+      largest_difference: 0.0
+      one_scorer_alone: 0
+    a_job_on_the_test_eyes_would_be_refused_because: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/harness/reading.sha256 does not stand: the reading of the scores is fixed before the test eyes are read (addendum 2, section 4, point 3).
+    ended: 2026-12-05T09:40:46Z
+  the_few_volumes_before_and_after:
+    what: the 14 volumes of harness/cache_few before and after they were made again by the maker whose table names addendum 2 (eyes 6001 to 6006, tube fields 7001 and 7006; instrument seeds 100 e + q; script followup/hold2/arrays_of_the_few.py)
+    volumes: 14
+    volume_arrays_with_another_sha256: [
+    ]
+    tail_bits_with_another_sha256: [
+    ]
+    files_with_another_sha256: 14
+    maker_sha256_before: [
+      0: 6c91b717d94f667e91f680545d45e337bcfd1e0483f12f8d3c9df64ae1cfc1f0
+    ]
+    maker_sha256_after: [
+      0: da11a0aee90f98a8e08533f9c7507b0446be797f8a5a3f377f65213bbb7a3a2c
+    ]
+    addenda_named_before: [
+      0: [
+        0: addendum_1
+      ]
+    ]
+    addenda_named_after: [
+      0: [
+        0: addendum_1
+        1: addendum_2
+      ]
+    ]
+  files_of_this_pass: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/followup/hold2
+  disk:
+    free_mb: 14174
+    the_experiment_holds_mb: 166
+    bound_mb: 1000

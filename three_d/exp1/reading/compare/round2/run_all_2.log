@@ -1,0 +1,18 @@
+{
+ "cases": 101,
+ "the_two_agree": 101,
+ "a_gives_the_answer": 99,
+ "b_gives_the_answer": 99,
+ "seconds": 9.3,
+ "helper_called_anew_for": 1,
+ "distinct_spread_margin_n": 61,
+ "sha256": {
+  "a/read.py": "ffe301e8cd04f6f3332f40fe5bdc34ac3934f80988de5c2782a954c2c1b5adf0",
+  "b/read.py": "a75fdb581ec9ed8f141fd7c7e7b7eb1a00e54fb888fe3cc8edb1c0d4432d9189"
+ }
+}
+best_rule_without_an_entry a_differs_from_the_answer_in ['S1 (a row that cannot be read: two keys, to the letter)', 'S2 (a row that cannot be read: two keys, to the letter)']
+best_rule_without_an_entry b_differs_from_the_answer_in ['S1 (a row that cannot be read: two keys, to the letter)', 'S2 (a row that cannot be read: two keys, to the letter)']
+best_rule_without_a_number a_differs_from_the_answer_in ['S1 (a row that cannot be read: two keys, to the letter)']
+best_rule_without_a_number b_differs_from_the_answer_in ['S1 (a row that cannot be read: two keys, to the letter)']
+exit 0

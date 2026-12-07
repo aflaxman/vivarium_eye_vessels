@@ -1,0 +1,160 @@
+{
+ "sections": {
+  "tables": {
+   "checks": [
+    {
+     "test": "the table maker writes its own SHA-256 into its output (d12c04c4f7b7...), with the addendum's",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "case A: 163 cells read, every S is its record's own mean",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "case A, R6: trained out to within half a point at both sizes (E = +0.0010)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "case A, R1: `gain` for the small network (+0.0205 on six draws; against scratch with twice the steps +0.0195), `no gain or cost shown` for the wider (+0.0065, under the floor)",
+     "holds": true,
+     "note": "gain, no gain or cost shown"
+    },
+    {
+     "test": "case A, R2: `worth less with the wider network` (DD = -0.0140 on every one of six draws), no mark",
+     "holds": true,
+     "note": "worth less with the wider network []"
+    },
+    {
+     "test": "case A, R2 beside: draws 0 to 2 alone and 3 to 5 alone both -0.0140; each start and each initialisation by itself -0.0140",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "case A, R4, small network: no difference shown at 0.002 (D = +0.0010), `the kinds differ at that rate (this project's above)` at 0.0003 (D = +0.0155): `it depends on the rate`",
+     "holds": true,
+     "note": "{'word': 'it depends on the rate', 'D_at_0.002': 0.001000000000000112, 'D_at_0.0003': 0.01550000000000007, 'sentence': \"one second draw of each kind; this project's second draw keeps eyes and trees, the curves' is all new pictures; 87 pictures against 270\"}"
+    },
+    {
+     "test": "case A, R4, small network at 0.0003: w_P +0.0010, w_C +0.0020, the four across +0.0140 to +0.0170, all five conditions hold",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "case A, R4, small network at 0.002: the resolution beside 'no difference shown' is the floor 0.010; conditions (2) and (3) fail",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "case A, R4, wider network: `no difference shown between the kinds` (neither rate)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "case A: the difference between the kinds is `smaller with the wider network` at 0.0003 (-0.0145); at 0.002 `no change of the difference between the kinds shown`, with the floor as what it resolves",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "case A, R3: `no difference shown between the draws` in all ten readings, each with the floor as its resolution; this project's kind at 0.002 is read on three and on six draws",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "case A, R5: this project's four stand apart from the curves' four with no label at both sizes; the wider network `scores higher with no label` (+0.0120 in both readings)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "case A: the tables as text name the table maker's SHA-256, print the sentence every reading carries and one row per cell",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "case B: R2 is `worth less with the wider network` (-0.0105) and carries THIN (without the first validation eye the word is another)",
+     "holds": true,
+     "note": "worth less with the wider network -0.010500000000000065 ['OTHER WORD ON THE WIDER GRID', \"OTHER WORD AT EACH RUN'S BEST THRESHOLD\", 'THIN']"
+    },
+    {
+     "test": "case B: R2 carries OTHER WORD ON THE WIDER GRID and OTHER WORD AT EACH RUN'S BEST THRESHOLD (there the loss is not in the counts)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "case B: the sentence beside 'no change of the gain shown' gives what the design could tell (here on the wider grid: the floor)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "case C: twice the steps move the wider from-scratch arm by +0.0120 and the small one by +0.0010; R6 says so for the wider network",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "case C: R2 is replaced by `the gain changes with the size, and so does what twice the steps give training from scratch: not told apart`",
+     "holds": true,
+     "note": "the gain changes with the size, and so does what twice the steps give training from scratch: not told apart"
+    },
+    {
+     "test": "case E: twice the steps give training from scratch +0.0120 at both sizes; R1 of the small network is `a gain over training from scratch at the same steps that twice the steps close` (+0.0205 against +0.0085) and carries the sentence of R6; R2 stays `worth less with the wider network`",
+     "holds": true,
+     "note": "a gain over training from scratch at the same steps that twice the steps close"
+    },
+    {
+     "test": "a draw with a missing cell does not count for either size: without one cell of draw 4 the rules R1 and R2 read five draws (0, 1, 2, 3, 5) with t = 2.776",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "with the gate's four cells alone (the state after the gate) the table maker writes its tables, lists the four cells and gives no word for any rule",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "a record of another addendum in runs/ is refused by the table maker, not pooled",
+     "holds": true,
+     "note": "the record larger__planted.json was made under another addendum (0000000000000000000000000000000000000000000000000000000000000000): records of two sets of rules"
+    },
+    {
+     "test": "with no record at all the table maker gives no word for any rule and says why",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "no word of the table maker says 'does not': where a rule gives nothing the words are 'no ... shown' or 'not shown'",
+     "holds": true,
+     "note": ""
+    }
+   ],
+   "code_sha256": {
+    "larger": {
+     "fd_core.py": "6cb4e4ebfc3144373c9cfede49e8354a5f58c7b8bbfa69aafdec51ae90a59cea",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "33a35f44d44a945bfefc09bd29b9c24feb1d3e16e3145e1a04ab821048fddcbd",
+     "fd_paths.py": "f5a12883b5c9be1d58aa0d34a3352116459cb60b50837ff5aca84861fbf53605",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "588f5e57d6f2bb7464ab7c3b5f50ba4d646ee081a84b10a5424265d6f3ead6e0",
+     "lg_counts.py": "a8766bda7e771a2e9aa57076b0765c93ac1c321905501417af6323304180b3cb"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d",
+     "simset.py": "6302466e74dda6f8e1931f420925e3fa6af9f3356aef1578847839c4f326096a"
+    },
+    "queue": {
+     "lg_queue.py": "6f63c55dc82563027d0d4ef0b4a3bee795d52769701f884e191b0c08044fc35e",
+     "lg_tests.py": "d0a18cddc41c8cc2717d2149c5daeed6f1aceb2e9348c92fc0f91299c749aaeb",
+     "lg_tests_torch.py": "d5aad3dbcdf7069b6ad4cafb8e1c3c5ccec5640fb15cb305d61d66ecc1d336e9"
+    }
+   },
+   "ended_utc": "2026-12-05 00:37:14",
+   "addendum_sha256": "57f770944a18e30c2d8f92f94cb9c12a718804e15a4ca3db566fe05d07c2c927"
+  }
+ }
+}

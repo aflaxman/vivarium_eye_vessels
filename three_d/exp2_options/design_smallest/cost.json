@@ -1,0 +1,259 @@
+{
+ "trainings_3d": {
+  "runs_at_4000": 10,
+  "runs_at_8000": 10,
+  "seconds_one_run_4000": {
+   "lowest": 1113,
+   "median": 1196.5,
+   "highest": 1369
+  },
+  "seconds_one_run_8000": {
+   "lowest": 2161,
+   "median": 2353.0,
+   "highest": 2482
+  },
+  "hours": {
+   "lowest": 9.094444444444445,
+   "median": 9.859722222222222,
+   "highest": 10.697222222222223
+  }
+ },
+ "added_arm_2d_v": {
+  "runs_at_4000": 5,
+  "runs_at_8000": 5,
+  "seconds_one_run_4000": {
+   "lowest": 320,
+   "median": 322.5,
+   "highest": 328
+  },
+  "seconds_one_run_8000": {
+   "lowest": 653,
+   "median": 653.0,
+   "highest": 653
+  },
+  "hours": {
+   "lowest": 1.351388888888889,
+   "median": 1.354861111111111,
+   "highest": 1.3625
+  }
+ },
+ "one_3d_arm_more_hours": {
+  "lowest": 4.5472222222222225,
+  "median": 4.929861111111111,
+  "highest": 5.348611111111111
+ },
+ "variant_8000_and_16000_hours_3d": {
+  "lowest": 17.738097777777778,
+  "median": 19.816491111111112,
+  "highest": 22.189204444444442
+ },
+ "jobs_that_are_no_training": {
+  "parts": [
+   {
+    "job": "thresholds on eye 6006, every run",
+    "jobs": 20,
+    "seconds_each": [
+     25,
+     30
+    ]
+   },
+   {
+    "job": "development eyes 6007 and 6008, every run (twelve volumes)",
+    "jobs": 20,
+    "seconds_each": [
+     30,
+     47
+    ]
+   },
+   {
+    "job": "second scorer on threshold and development volumes",
+    "jobs": 2,
+    "seconds_each": [
+     43,
+     43
+    ]
+   },
+   {
+    "job": "rules on the 48 test volumes",
+    "jobs": 1,
+    "seconds_each": [
+     1056.0,
+     1056.0
+    ]
+   },
+   {
+    "job": "test eyes, the runs of 8,000 steps (48 volumes)",
+    "jobs": 10,
+    "seconds_each": [
+     120.0,
+     188.0
+    ]
+   },
+   {
+    "job": "second scorer on the test volumes",
+    "jobs": 1,
+    "seconds_each": [
+     102,
+     204
+    ]
+   },
+   {
+    "job": "the freeze",
+    "jobs": 1,
+    "seconds_each": [
+     2,
+     2
+    ]
+   }
+  ],
+  "seconds": [
+   3546.0,
+   4768.0
+  ],
+  "hours": [
+   0.985,
+   1.3244444444444445
+  ]
+ },
+ "making_the_test_eyes": {
+  "networks_seconds_each": [
+   25,
+   30
+  ],
+  "truth_seconds_a_field": [
+   17.9,
+   23.9
+  ],
+  "first_scan_median_seconds": 3.9,
+  "further_scan_median_seconds": 1.8,
+  "volumes_and_truth_seconds_an_eye": [
+   30.799999999999997,
+   36.8
+  ],
+  "seconds_in_all": [
+   476.4,
+   564.4
+  ]
+ },
+ "sum_hours": {
+  "lowest": 10.211777777777778,
+  "median": 11.159,
+  "highest": 12.178444444444446
+ },
+ "disk_megabytes": {
+  "networks_8": [
+   72.0,
+   76.0
+  ],
+  "volumes_48": [
+   52.800000000000004,
+   67.19999999999999
+  ],
+  "truth_8": [
+   10.4,
+   12.0
+  ],
+  "runs_20_weights_threshold_and_development_answers": [
+   80.0,
+   120.0
+  ],
+  "test_answers_10_runs_48_volumes": [
+   120.0,
+   192.0
+  ],
+  "sum": [
+   335.20000000000005,
+   467.2
+  ]
+ },
+ "the_guard_by_the_pilots_moves": {
+  "R-rule.L.all": {
+   "size_of_the_move_2000_to_4000": 0.0109,
+   "sd_of_the_three_paired_moves": 0.0131,
+   "se_with_five_seeds_same_sd": 0.0059,
+   "largest_shift_against_a_word_five_seeds": 0.0226,
+   "margin": 0.05,
+   "size_of_the_difference_at_4000_steps": 0.074
+  },
+  "R-rule.L.capillary": {
+   "size_of_the_move_2000_to_4000": 0.012,
+   "sd_of_the_three_paired_moves": 0.0144,
+   "se_with_five_seeds_same_sd": 0.0064,
+   "largest_shift_against_a_word_five_seeds": 0.0249,
+   "margin": 0.05,
+   "size_of_the_difference_at_4000_steps": 0.024
+  },
+  "R-rule.U.all": {
+   "size_of_the_move_2000_to_4000": 0.0118,
+   "sd_of_the_three_paired_moves": 0.0156,
+   "se_with_five_seeds_same_sd": 0.007,
+   "largest_shift_against_a_word_five_seeds": 0.0258,
+   "margin": 0.05,
+   "size_of_the_difference_at_4000_steps": 0.025
+  },
+  "R-rule.U.capillary": {
+   "size_of_the_move_2000_to_4000": 0.009,
+   "sd_of_the_three_paired_moves": 0.0208,
+   "se_with_five_seeds_same_sd": 0.0093,
+   "largest_shift_against_a_word_five_seeds": 0.0276,
+   "margin": 0.05,
+   "size_of_the_difference_at_4000_steps": 0.025
+  },
+  "H-rule.L.all": {
+   "size_of_the_move_2000_to_4000": 0.0081,
+   "sd_of_the_three_paired_moves": 0.0014,
+   "se_with_five_seeds_same_sd": 0.0006,
+   "largest_shift_against_a_word_five_seeds": 0.0093,
+   "margin": 0.05,
+   "size_of_the_difference_at_4000_steps": 0.178
+  },
+  "H-rule.U.all": {
+   "size_of_the_move_2000_to_4000": 0.0172,
+   "sd_of_the_three_paired_moves": 0.0093,
+   "se_with_five_seeds_same_sd": 0.0041,
+   "largest_shift_against_a_word_five_seeds": 0.0255,
+   "margin": 0.05,
+   "size_of_the_difference_at_4000_steps": 0.229
+  },
+  "H-R.L.all": {
+   "size_of_the_move_2000_to_4000": 0.0028,
+   "sd_of_the_three_paired_moves": 0.0145,
+   "se_with_five_seeds_same_sd": 0.0065,
+   "largest_shift_against_a_word_five_seeds": 0.0158,
+   "margin": 0.05,
+   "size_of_the_difference_at_4000_steps": 0.104
+  },
+  "H-R.U.all": {
+   "size_of_the_move_2000_to_4000": 0.0054,
+   "sd_of_the_three_paired_moves": 0.0241,
+   "se_with_five_seeds_same_sd": 0.0108,
+   "largest_shift_against_a_word_five_seeds": 0.027,
+   "margin": 0.05,
+   "size_of_the_difference_at_4000_steps": 0.204
+  },
+  "R-2D-V.P.lumen": {
+   "size_of_the_move_2000_to_4000": 0.004,
+   "sd_of_the_three_paired_moves": 0.0056,
+   "se_with_five_seeds_same_sd": 0.0025,
+   "largest_shift_against_a_word_five_seeds": 0.009,
+   "margin": 0.02,
+   "size_of_the_difference_at_4000_steps": 0.008
+  },
+  "R-2D-V.P.large": {
+   "size_of_the_move_2000_to_4000": 0.0117,
+   "sd_of_the_three_paired_moves": 0.0183,
+   "se_with_five_seeds_same_sd": 0.0082,
+   "largest_shift_against_a_word_five_seeds": 0.0281,
+   "margin": 0.02,
+   "size_of_the_difference_at_4000_steps": 0.088
+  },
+  "R-2D-V.P.capillary": {
+   "size_of_the_move_2000_to_4000": 0.0047,
+   "sd_of_the_three_paired_moves": 0.0035,
+   "se_with_five_seeds_same_sd": 0.0016,
+   "largest_shift_against_a_word_five_seeds": 0.0079,
+   "margin": 0.02,
+   "size_of_the_difference_at_4000_steps": 0.037
+  }
+ }
+}

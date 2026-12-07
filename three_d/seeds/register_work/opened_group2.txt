@@ -1,0 +1,443 @@
+##### list T: 29 entries: [6, 7, 21, 24, 28, 33, 41, 51, 52, 53, 58, 59, 61, 62, 63, 64, 65, 66, 78, 80, 81, 83, 86, 87, 97, 98, 102, 103, 112]
+=== T006 | scan | 100 e + q for e in 6001..6008, q in 0..5 (600100 to 600805; 48 numbers) | used as the instrument's seed of scan q of eye e in every family of 3D-1 (training eyes and 6006: six scans in four or five families; test eyes 6007
+   $S/three_d/exp1/protocol/protocol.md:97
+        
+     >> Six scans an eye, q = 0 to 5. The instrument's seed of scan q of eye e is 100 e + q (600100 to
+        600105 for eye 6001). The same seed serves every family, so families differ in depth physics and
+   $S/three_d/exp1/protocol/protocol.md:113
+        | threshold of N | 7006 | random | 6 | 6 |
+     >> | test, main | 6007, 6008 | held | 6 | 12 |
+        | test, own family | 6007, 6008 | random, fixed, as built | 2 (q = 0, 1) | 12 |
+=== T007 | scan | 100 e + q for e in 7001..7006, q in 0..5 (700100 to 700605; 36 numbers) | used as the instrument's seed of scan q of tube field e (3D-1, random family; training scans of arm N and the threshold field)
+   $S/three_d/exp1/report/report.md:2295
+     >> | 7001 | 0 | 700100 | 0.4657 | 1.5812 | 0.9843 | 1.0021 | 0.9316 | 0.9892 | true |
+   $S/three_d/exp1/report/report.md:2330
+     >> | 7006 | 5 | 700605 | 0.5334 | 1.0113 | 0.9848 | 1.0019 | 0.939 | 1.0003 | true |
+=== T021 | eye | 8101 to 8130 | proposed as training eyes of package eyes (design 'on the package's own eyes': R and H all 30, R5 the first five, 8101 to 8105); not grown
+   $S/three_d/exp2_options/design_package/design.md:39
+        |---|---|---|---|
+     >> | train | 8101 to 8130 | random: one scan each, six for 8101 to 8105 (55); held: one each (30) | R and H: all 30. R5: 8101 to 8105 |
+        | tubes | 8401 to 8430; 8451, 8452 | random: 30; 6 | N; its thresholds |
+   $S/octa/tools/wf/RUNS.md:5206
+     >> seeds, 4,000 and 8,000 steps), 30 package eyes to train (8101 to 8130), 4 development eyes (8201 to 8204), 12 test
+=== T024 | tube field | 8401 to 8430; 8451, 8452 | proposed (design 'on the package's own eyes': 8401 to 8430 train arm N, 8451 and 8452 set its thresholds); not made
+   $S/three_d/exp2_options/design_package/design.md:40
+        | train | 8101 to 8130 | random: one scan each, six for 8101 to 8105 (55); held: one each (30) | R and H: all 30. R5: 8101 to 8105 |
+     >> | tubes | 8401 to 8430; 8451, 8452 | random: 30; 6 | N; its thresholds |
+        | development | 8201 to 8204 | held 3, random 3 each (24) | thresholds, the rules' numbers, the check of section 4, every trial |
+=== T028 | eye | 8201 to 8224 | proposed as test eyes (design 'question first': 24 eyes that are not grown until the rule is fixed); not grown
+   $S/three_d/exp2_options/design_question/design.md:47
+        | development | 4: 8121 to 8124 | 4; held | 16 | the length stage; never a threshold |
+     >> | test | 24: 8201 to 8224 | 3; held | 72 | scores, once |
+        
+   $S/three_d/exp2_options/design_question/design.md:51
+        
+     >> *Why unseen.* The seeds are named in part 1 and were never grown. The eyes are grown after part 2 is fixed, so nothing is defined with their truth in view and no trial can read them (in 3D-1 both happened: T, 2.4; `three_d/exp1/DI
+        
+=== T033 | eye | 0 to 1999 | anatomy drawn (capillaries.check_field for the named fields with the worst fixation offset); NOT grown
+   $S/merge_port/contact.json:284
+        {
+     >> "what": "3c: capillaries.check_field for the named fields over the eyes 0 to 1999, with the fixation offset that lies worst (0.3 mm along each axis); anatomy alone, no eye grown",
+        "outcome": "fovea and disc at 3 and 6 mm and temporal at 3 mm: no eye refused",
+   $S/three_d/exp2_options/package/what_it_can_supply.md:596
+        eyes, PORT section 10); 11 and 101 to 108 (the project notes). 2001 to 2012 are also the default
+     >> seeds of the command that writes vessel data sets. The anatomy of the eyes 0 to 1999 was read
+        for the named fields, without growing them (SCOUTS, `runs[24]`). This list is what I met, not a
+=== T041 | eye | 1 to 4000 | anatomy drawn for the designed outline of the avascular zone and the pit; NOT grown
+   $S/octa/design/mesh/design.md:158
+        
+     >> Each quantity by the definition of its source (`measure.py`, `measured.json`). At 2 mm nasal: windows of 0.64 mm in eight eyes (seeds 2001, 57, 2003, 11 to 15), vessels under 10 um that are not in the node table. Avascular zone: 2
+        
+   $S/octa/design/mesh/proto/measure.py:504
+        rows = []
+     >> for seed in range(1, count + 1):
+        L = layer_model.Layers(seed, plexus.anatomy(np.random.default_rng(seed), p))
+=== T051 | scan | 4101 + i for tile i in 0..47, raised by 100 for each refused rendering (4101 to 4148; 4207; 4226 to  | used as noise seeds of the 48 rendered tiles of the panel of the instrument designs; a rendering that was no good scan 
+   $S/octa/design/judging_instrument/panel_work/LOG.md:96
+     >> Tile i gets the noise seed 4101 + i; a rendering that is not a good scan (blink, band of changed gain, a line
+   $S/octa/design/judging_instrument/panel_work/LOG.md:136
+     >> seed 4107 drew a blink; seed 4207 kept.
+=== T052 | eye | 6001 to 6032 | grown (plexus.run and network.vessel_network of the package at commit c632059); capillary networks of the three first prototypes built on 3 mm at the 
+   $S/octa/pilot/sets.md:63
+        
+     >> 1. **Eyes.** Seeds 6001 to 6032 with `plexus.run` and `network.vessel_network` of the package at commit
+        c632059 (the commit of the working tree when the pilot began). 59,800 to 62,000 node-table rows per
+   $S/octa/pilot/sets.md:38
+        superficial set and `--tests rose1_dvc` for a deep one.
+     >> - Names: `e<seed>_a<acquisition>.png`, seeds 6001 to 6032, acquisitions 0 to 3. Sorted by name an eye
+        stays together, and the last tenth (12 names) are the eyes 6030, 6031 and 6032: the harness's
+=== T053 | scan | 10 x seed + a for seed in 6001..6032, a in 0..3 (60010 to 60323; 128 numbers) | used as the acquisition seed of every picture of the pilot's sets (the same for every network and both instrument prototypes; the sampler of p
+   $S/octa/pilot/sets.md:464
+        0.6 mm, growth 0.4 mm kept).
+     >> 2. Acquisition seed 10 x seed + acquisition, the same for every network and both instruments, so that
+        sets differ by network and instrument and not by the draw. Sampler of physics seeded
+   $S/octa/pilot/sets.md:466
+        sets differ by network and instrument and not by the draw. Sampler of physics seeded
+     >> `[acquisition seed, 31]`; export's sampler with its defaults.
+        3. Names `e<seed>_a<acquisition>`; the validation part is the eyes 6030 to 6032.
+=== T058 | eye | 6301 to 6324 | grown; round 2's training sets built on them (the same eyes in every design: units, lobules, sprouts, fitted; 96 pictures a set); trained on (6301 to 
+   $S/octa/round2/judging/sets/README.md:101
+        another `labels/large`: the second rule (section 4). Made for units and sprouts, form "loss".
+     >> - Samples: `e<seed>_a<acquisition>.png`, seeds 6301 to 6324, the same eyes in every design. **Four acquisitions
+        per eye, but three of eye 6322 (a0 to a2) and five of eye 6324 (a0 to a4).** The harness takes the last
+   $S/octa/round2/judging/sets/README.md:105
+        one picture of a third, whose other three pictures would be trained on. With three and five the validation
+     >> part is exactly the eyes 6323 and 6324 (9 pictures), the training part the eyes 6301 to 6322 (87 pictures),
+        and a set still holds 96 pictures.
+=== T059 | scan | 10 x seed + a for seed in 6301..6324, a in 0..4 (63010 to 63244) | used as the noise seed of every acquisition of round 2's training sets (four acquisitions an eye, three of eye 6322 and five of eye 6324)
+   $S/octa/round2/judging/sets/README.md:107
+        and a set still holds 96 pictures.
+     >> - Noise seed of an acquisition: 10 x seed + acquisition, the same in every design, form and slab, so two sets
+        differ by what they are named for and not by the draw. The renderer has no motion: **the labels do not depend
+   $S/octa/round2/judging/sets/README.md:102
+        - Samples: `e<seed>_a<acquisition>.png`, seeds 6301 to 6324, the same eyes in every design. **Four acquisitions
+     >> per eye, but three of eye 6322 (a0 to a2) and five of eye 6324 (a0 to a4).** The harness takes the last
+        `96 // 10 = 9` sorted names for the threshold; with four pictures of every eye those would be two eyes and
+=== T061 | eye | 6401 to 6424 | grown; networks of round 2's lobules (odd seeds) and fitted (even seeds) built and rendered as the 24 simulated tiles of a blind panel (8 as specified
+   $S/octa/twigs/log.md:198
+     >> seeds 6401 to 6424, odd lobules, even fitted).
+   $S/octa/twigs/log.md:632
+     >> 32 tiles: 8 real (OCTAGON, Triton 3 mm, superficial, the right eyes of 8 persons), 8 as specified (seeds 6401
+=== T062 | scan | 6401 to 6424 | used as noise seeds of the panel's tiles (noise seed = seed of the eye)
+   $S/octa/twigs/log.md:635
+     >> 3 mm, judging mode, the renderer's loss with its calibrated number (0.2859), no motion, noise seed = seed of
+=== T063 | eye | 6501 to 6524 | grown (developed once, closed under three variants of the engine's closing stage U, S, B*); beds of the round 1 design 'units' built; twelve training 
+   $S/octa/macula/transfer_by_trees/build/addendum.md:43
+        - **Renderer**: round 2's renderer in the version the copied sets were made with, BY CHECKSUM (`octa/round3/render_v1/octa_render.py`, SHA-256 `07332c435e196d844f56576be59e9b77aa7d3f240ebcdabe7640368cc72d0b51`, the checksum in eve
+     >> - **Eyes**: seeds 6501 to 6524, 24 eyes that no stage has used and no rule of a stage was shaped on (not 6001 to 6008, on which S's numbers and the slack of B\* were chosen; not 6301 to 6324, on whose pictures the lumen cut and th
+        - **Pictures**: 96 per set: four acquisitions per eye, three of eye 6522 and five of eye 6524 (round 2's rule, so that the last nine sorted names, which the harness takes for the threshold, are the last two eyes, whole); noise see
+   $S/octa/macula/transfer_by_trees/build/addendum.md:72
+        
+     >> The harness's own training of a simulated set, unchanged: what `experiments.simulated(folder, tag, test, "unet", seed, part="dev")` does, call for call: the small U-Net (118,305 parameters), 2000 steps of batch 4 with windows of 9
+        
+=== T064 | scan | 10 x seed + a for seed in 6501..6524, a in 0..4 (65010 to 65244) | used as noise seeds of E33's pictures (four acquisitions an eye, three of eye 6522 and five of eye 6524; the same in the three roots)
+   $S/octa/macula/transfer_by_trees/build/addendum.md:44
+        - **Eyes**: seeds 6501 to 6524, 24 eyes that no stage has used and no rule of a stage was shaped on (not 6001 to 6008, on which S's numbers and the slack of B\* were chosen; not 6301 to 6324, on whose pictures the lumen cut and th
+     >> - **Pictures**: 96 per set: four acquisitions per eye, three of eye 6522 and five of eye 6524 (round 2's rule, so that the last nine sorted names, which the harness takes for the threshold, are the last two eyes, whole); noise see
+        - **Shown before this text was fixed** (`build/log.md`; `work/identity_with_the_copied_sets.json`): two eyes of the copied sets (6301, 6302) grown again by the patched copy at its defaults and taken through this pipeline give the 
+=== T065 | eye | 7501 to 7524 | used as the numbers under which the 24 eyes of E33 (trees of 6501 to 6524 under U) were laid into the bed generator's cache, so that it drew another b
+   $S/octa/macula/transfer_by_trees/verify/log.md:267
+     >> - NULL SET (the trees of U, another draw of bed and noise; numbers 7501 to 7524): built 10:12:00 to 10:42:32 (24 eyes
+   $S/octa/macula/transfer_by_trees/verify/report.md:126
+     >> - **The set.** The 24 eyes of the experiment grown under `U.json` as whole runs (all 24 have the builder's U digests in every leaf), laid into the bed generator's cache under the numbers 7501 to 7524. The generator keys every draw
+=== T066 | eye | 8501 to 8524 | used as the numbers of a SECOND draw of the null set of E33's verifier (another bed and noise on the trees of 6501 to 6524): begun to be built, not tr
+   $S/octa/macula/transfer_by_trees/verify/log.md:277
+     >> - The second draw (numbers 8501 to 8524) is being built (code/v_null3.sh).
+   $S/octa/macula/transfer_by_trees/verify/report.md:236
+     >> - **A null for Giarratano and ROSE-1 superficial** was not trained (both read nothing; the null sets exist in `work/null2/sets/U/`). **A second draw of the null** was begun and not trained: the yardstick of section 6.6 is ONE draw
+=== T078 | eye | 7101 to 7124 | 7113 to 7118 grown and measured by the judge of E37 (taken as fresh eyes); 7119 to 7124 grown by the two checkers of E37's copy (fresh eyes); 7101 to 
+   $S/octa/tools/wf/RUNS.md:1377
+     >> orders on judging eyes (it took 7113 to 7124 as fresh eyes). I LET IT RUN: that measurement is what my decision
+   $S/octa/tools/wf/RUNS.md:1438
+     >> mends (octa/round3/both/judge/proto) and measures both orders on twelve eyes (queue 1 since 13:15: 7113-7118,
+=== T080 | eye | 0 to 99 | the rule of the avascular zone written out on the built layer model; eyes NOT grown
+   $S/octa/design/v3/capillaries_spec_v3.md:1026
+        18 um, and the edge of the deep bed inside that of the intermediate bed in about one eye
+     >> of eight (the rule written out on the built model for the seeds 0 to 99, eyes not grown:
+        89 and 13 of 100). The smooth lines `zone_radius(theta, 0)`, `(theta, 2)` and `(theta,
+=== T081 | eye | 0 to 299 | statistics of the zone and the layers as built; eyes NOT grown
+   $S/octa/design/v3/capillaries_spec_v3.md:1041
+        of 24) is therefore a risk and not a rule (10, risk 7); target D3 counts it.
+     >> 7. Statistics, as built (seeds 0 to 299, not grown): area of R_w 0.270 +- 0.102 mm2 (0.278 +-
+        0.101 measured in 350 eyes, Linderman 2018), perimeter over that of the circle of its area
+=== T083 | eye | 9000 to 9023 | reserved in writing: seeds of the capillary model kept for the fit (9000 to 9007) and the calibration (9000 to 9023) of the instrument, which no repor
+   $S/octa/design/instrument_v3/instrument_spec_v3.md:2384
+        
+     >> - **Fit eyes**: seeds 9000 to 9007 of the capillary model (which no panel and no report of section 8
+        uses, and which the capillary specification is asked to keep out of its own reports, panels and
+   $S/octa/design/instrument_v3/instrument_spec_v3.md:3227
+        
+     >> *Calibration eyes*: seeds 9000 to 9023 of the capillary model, which no panel and no report uses (the
+        first eight are the fit eyes of 4.3); with 48 pictures the cut was known to 0.15 um.
+=== T086 | scan | 0 to 1999 | used in a test of the package: the settings of the scans of the seeds 0 to 1,999 are drawn and their rates held against the randomiser's table (no pic
+   $S/octa/design/instrument_v3/instrument_spec_v3.md:4380
+        `only`, raise.
+     >> - T-D4 Over the seeds 0 to 1,999 the rates of defocus, tilt, floaters, blinks and vignette are those of
+        the table within three standard errors, at `amount` 1 and at 0.5.
+   $R/tests/test_octa_randomise.py:158
+        GREATEST = 1.0 - 2.0**-53
+     >> SEEDS = 2000
+        ROSE_DOI = "doi:10.5281/zenodo.12775880"
+=== T087 | scan | 1 to 200 | used: the settings of 200 scans drawn for healthy eyes (counts published in the model document); the nominal scans of the seeds 1 to 12 of a phantom w
+   $R/docs/model.md:3414
+        the seeds 1 to 12, ten of `angiovue_3mm` have an event or a strip, and nine of `plex_3mm` an
+     >> event. Of the 200 scans that the randomiser draws for healthy eyes under the seeds 1 to 200, 4
+        are out of focus, 8 tilted, 10 have a shadow and 22 a blink; the median of their motion
+   $R/docs/model.md:2461
+        the shot counts such A-scans, in every volume (`limited`), and its maps hold where each A-scan
+     >> did read. In the nominal scans of the seeds 1 to 12 of a phantom no shift was cut on
+        `angiovue_3mm` or on `plex_3mm`.
+=== T097 | eye | 5001 to 5040 | anatomy made for the mean eye of the layer model ('forty eyes'); NOT grown by the package's documents and tests (5001 to 5016 were grown at the design
+   $R/docs/model.md:1403
+        engine; thicknesses and depths come back in mm, and the parameters and the traits are written
+     >> in um where anatomy is. Numbers "of forty eyes" below are means over the seeds 5001 to 5040,
+        whose anatomy was made and which were not grown.
+   $R/tests/test_retina_layers.py:52
+        # the forty eyes over which the mean eye was compared with the measured one
+     >> MEAN_EYE_SEEDS = range(5001, 5041)
+        
+=== T098 | eye | 0 to 2999 | anatomy drawn for statistics that the documents publish (the cup beyond the rim over seeds 0 to 2,999; ranges of the layer traits over seeds 0 to 999;
+   $R/docs/model.md:224
+        temporal of the disc centre (`cup_offset`); the centre is `state["anat"]["cup_center"]`.
+     >> Nothing keeps the circle on the disc: in 2.8 % of eyes (seeds 0 to 2,999) it reaches beyond
+        the rim, by 0.085 mm at most. The central vessels surface just outside its nasal edge:
+   $R/docs/model.md:1506
+        package: they are kept for whatever builds the beds and solves their flow. The ranges given
+     >> for 1,000 eyes are those of the seeds 0 to 999; the others follow from the cut at two
+        standard deviations.
+=== T102 | eye | 1001 to 1060 | grown and drawn: the 60 eyes on which the spread of the caliber trait was calibrated to 0.055 (each drawn in the frame that vnv_report would give it);
+   $R/docs/validation.md:1229
+        spread of the trait has to supply the rest and no more. It was calibrated to 0.055 on 60 eyes
+     >> whose seeds (1001 to 1060) are not among those of the scorecards (one of them, 1013, is an eye
+        of the fourth panel), each drawn in the frame that `vnv_report` would give it, so that every
+=== T103 | eye | 30000 to 30599; 40000 to 40399 | screened (development followed where an early shared edge appeared; eleven eyes found, seven looked at closely; seed 30086 is one) for eyes that keep 
+   $R/docs/model.md:514
+        It is 0 in every eye of the scorecards, of the figures and of the panels, and 1, seldom 2, in
+     >> about one default eye in a hundred. Two screens of 1,000 seeds in all (30000 to 30599 and 40000
+        to 40399; seed 30086 is one) found 11 such eyes, every one with the edge on its nerve head: in
+   $R/docs/model.md:515
+        about one default eye in a hundred. Two screens of 1,000 seeds in all (30000 to 30599 and 40000
+     >> to 40399; seed 30086 is one) found 11 such eyes, every one with the edge on its nerve head: in
+        the seven that were looked at closely, an edge of 0.07 to 0.13 mm there holds an artery and a
+=== T112 | eye | 1-40,77; 21, 22, 23 and 24, 25; 0-99; 0-9; 3; 2001-2004; 11,12 | published as EXAMPLES of command lines in the documents (vessel_dataset --seeds 1-40,77; vnv_blind_panel tiles --seeds 21,22,23 --av-seeds 24,25 --pan
+   $R/README.rst:142
+        (vivarium_eye_vessels) :~$ vessel_dataset eyes        # seeds 2001 to 2012, four fields, in eyes/
+     >> (vivarium_eye_vessels) :~$ vessel_dataset eyes --seeds 1-40,77 --fields macula_3x3mm --no-previews
+        
+   $R/docs/validation.md:2176
+        
+     >> vnv_blind_panel tiles --seeds 21,22,23 --av-seeds 24,25 --panel-seed 1 \
+        --tiles-dir panel/tiles --key-dir panel_key
+##### list C: 28 entries: [1, 3, 13, 15, 16, 17, 18, 20, 25, 36, 37, 38, 41, 42, 58, 59, 77, 79, 80, 85, 86, 91, 92, 96, 97, 98, 105, 111]
+=== C001 | eye | 2001 to 2012 | published (the defaults of the command vessel_dataset; README and docs/model.md name them); grown whenever the command runs with its defaults
+   $R/src/vivarium_eye_vessels/retina/dataset.py:96
+        DIAMETER_DECIMALS = 3
+     >> DEFAULT_SEEDS = "2001-2012"
+        # The directory of an eye is named eye_<seed>, and file systems hold names of 255
+   $R/README.rst:141
+        
+     >> (vivarium_eye_vessels) :~$ vessel_dataset eyes        # seeds 2001 to 2012, four fields, in eyes/
+        (vivarium_eye_vessels) :~$ vessel_dataset eyes --seeds 1-40,77 --fields macula_3x3mm --no-previews
+=== C003 | eye | 1 to 40 and 77 (written as '--seeds 1-40,77') | published (an example of a command line in the module text and the README); no source found that says the command was run with these seeds
+   $R/src/vivarium_eye_vessels/retina/dataset.py:9
+        vessel_dataset OUTPUT_DIRECTORY                        # seeds 2001 to 2012, four fields
+     >> vessel_dataset OUTPUT_DIRECTORY --seeds 1-40,77 --fields macula_3x3mm --no-previews
+        
+   $R/README.rst:142
+        (vivarium_eye_vessels) :~$ vessel_dataset eyes        # seeds 2001 to 2012, four fields, in eyes/
+     >> (vivarium_eye_vessels) :~$ vessel_dataset eyes --seeds 1-40,77 --fields macula_3x3mm --no-previews
+        
+=== C013 | eye | 1001 to 1060 | grown; used for development or validation (the calibration of the spread of the caliber trait, eye_caliber_sd 0.055, on drawings of 60 eyes); publishe
+   $R/docs/validation.md:1229
+        spread of the trait has to supply the rest and no more. It was calibrated to 0.055 on 60 eyes
+     >> whose seeds (1001 to 1060) are not among those of the scorecards (one of them, 1013, is an eye
+        of the fourth panel), each drawn in the frame that `vnv_report` would give it, so that every
+   $R/docs/validation.md:1331
+        above the real maximum (41 %). The two sparse tiles of the fourth panel, drawn again by the
+     >> package in the frames of the panel, cover 8.5 % of the field (seed 1013 as 02_h; 8.2 % at
+        0.07) and 8.2 % (seed 161807 as 03_h; 7.9 %), against a real minimum of 8.9 %. What makes
+=== C015 | eye | 30000 to 30599 and 40000 to 40399 | grown at least until development showed whether a shared plexus edge stays (the screens 'followed only eyes that had such an edge early in development
+   $R/docs/model.md:514
+        It is 0 in every eye of the scorecards, of the figures and of the panels, and 1, seldom 2, in
+     >> about one default eye in a hundred. Two screens of 1,000 seeds in all (30000 to 30599 and 40000
+        to 40399; seed 30086 is one) found 11 such eyes, every one with the edge on its nerve head: in
+   $R/docs/model.md:515
+        about one default eye in a hundred. Two screens of 1,000 seeds in all (30000 to 30599 and 40000
+     >> to 40399; seed 30086 is one) found 11 such eyes, every one with the edge on its nerve head: in
+        the seven that were looked at closely, an edge of 0.07 to 0.13 mm there holds an artery and a
+=== C016 | eye | 0 to 2999 | anatomy drawn, not grown (plexus.eye_anatomy; a statistic of the cup reaching beyond the rim of the disc); used for development or validation; publish
+   $R/docs/model.md:224
+        temporal of the disc centre (`cup_offset`); the centre is `state["anat"]["cup_center"]`.
+     >> Nothing keeps the circle on the disc: in 2.8 % of eyes (seeds 0 to 2,999) it reaches beyond
+        the rim, by 0.085 mm at most. The central vessels surface just outside its nasal edge:
+=== C017 | eye | 0 to 999 | anatomy and layer traits drawn, not grown; held in a test of the package; used for development or validation; published (docs/model.md)
+   $R/tests/test_retina_layers.py:870
+        engine = plexus.parameters()
+     >> anatomies = [plexus.eye_anatomy(seed) for seed in range(1000)]
+        traits = pd.DataFrame(
+   $R/docs/model.md:1506
+        package: they are kept for whatever builds the beds and solves their flow. The ranges given
+     >> for 1,000 eyes are those of the seeds 0 to 999; the others follow from the cut at two
+        standard deviations.
+=== C018 | eye | 0 to 299 | anatomy and layers drawn, not grown (the outline of the avascular zone of the layer model, quantity D1); used for development or validation; published
+   $R/docs/validation.md:1546
+        least 200 eyes that are not grown: the outline on which the layer model lays the innermost
+     >> ring of capillaries ([model.md](model.md), section 12.2). Over the seeds 0 to 299,
+        `outline_measures` gives 0.270 ± 0.102 mm^2, against 0.278 ± 0.101 mm^2 in 350 eyes of 175
+   $R/docs/validation.md:2300
+        ca.outline_measures(layers.Layers.of_seed(seed).zone_outline())["area_mm2"]
+     >> for seed in range(300)
+        ]
+=== C020 | eye | 5001 to 5040 | anatomy and layers drawn, not grown; held in a test of the package as a fixed example; used for development or validation (the mean eye against measur
+   $R/tests/test_retina_layers.py:52
+        # the forty eyes over which the mean eye was compared with the measured one
+     >> MEAN_EYE_SEEDS = range(5001, 5041)
+        
+   $R/docs/model.md:1403
+        engine; thicknesses and depths come back in mm, and the parameters and the traits are written
+     >> in um where anatomy is. Numbers "of forty eyes" below are means over the seeds 5001 to 5040,
+        whose anatomy was made and which were not grown.
+=== C025 | eye | 23, 2, 100 to 159, 3, 5, 57, 2001 | anatomy and layers drawn, not grown; held in tests of the package (a thin eye, an eye with a capped zone, sixty eyes, and five eyes named one by one)
+   $R/tests/test_retina_layers.py:48
+        # trait layer_scale is exp(-0.1), two standard deviations below the median
+     >> THIN_EYE = 23
+        # the eye of this seed would have a zone larger than the engine planned, in every direction
+   $R/tests/test_retina_layers.py:50
+        # the eye of this seed would have a zone larger than the engine planned, in every direction
+     >> THE_CAPPED_EYE = 2
+        # the forty eyes over which the mean eye was compared with the measured one
+=== C036 | scan | 0 to 1999 (and 2001, 2^64 + 5) | drawn by the randomiser (settings only, statistics over 2,000 scan seeds); held in a test of the package
+   $R/tests/test_octa_randomise.py:158
+        GREATEST = 1.0 - 2.0**-53
+     >> SEEDS = 2000
+        ROSE_DOI = "doi:10.5281/zenodo.12775880"
+   $R/tests/test_octa_randomise.py:311
+        """The scans of the first seeds with a preset."""
+     >> return tuple(draw(PRESETS[name], seed, amount, population) for seed in range(SEEDS))
+        
+=== C037 | scan | 70 (triton_6mm), 238 (angiovue_3mm), 7; 0 to 299 | plans of the motion drawn (no eye, no picture); held in a test of the package as the fixed example THE_PLAN_OF_THE_SEED
+   $R/tests/test_octa_motion.py:676
+        B-scan, a blink two: each by a call of a fixed size."""
+     >> device, seed = T6, 70
+        one = plan(device, seed, 0, 1.0, 2)
+   $R/tests/test_octa_motion.py:708
+        ) -> None:
+     >> device, seed = A3, 238
+        drawn = strips_drawn(device, seed, 1.0)
+=== C038 | scan | 1 to 4 (the first check of the core), 1 to 8, 0 to 39, 0 to 199, 5, 6, 2^64 + 5 | scans acquired on stand-in networks that the tests build or read from the cache; held in tests of the package
+   $R/tests/test_octa_acquire.py:4727
+        measured = []
+     >> for seed in (1, 2, 3, 4):
+        picture = acquire(made, seed, CORE, ["superficial"]).images["superficial"]
+   $R/tests/test_octa_acquire.py:4725
+        """The measures of the superficial picture of a scene, each as the mean over the
+     >> scans of the seeds 1 to 4 with speckle and without static noise, tails or motion."""
+        measured = []
+=== C041 | scan | 1 to 12 (nominal scans of a phantom); 1 to 200 (drawn scans of healthy eyes) | scans acquired on a phantom (1 to 12) and settings drawn (1 to 200); used for development or validation; published (docs/model.md)
+   $R/docs/model.md:2461
+        the shot counts such A-scans, in every volume (`limited`), and its maps hold where each A-scan
+     >> did read. In the nominal scans of the seeds 1 to 12 of a phantom no shift was cut on
+        `angiovue_3mm` or on `plex_3mm`.
+   $R/docs/model.md:3414
+        the seeds 1 to 12, ten of `angiovue_3mm` have an event or a strip, and nine of `plex_3mm` an
+     >> event. Of the 200 scans that the randomiser draws for healthy eyes under the seeds 1 to 200, 4
+        are out of focus, 8 tilted, 10 have a shadow and 22 a blink; the median of their motion
+=== C042 | eye | 9000 to 9023 | held in a test of the package as a made-up example: the eyes that the record of a calibration of the large-vessel label names; no eye is grown by the 
+   $R/tests/test_octa_dataset.py:1889
+        "network": row["network_parameters"],
+     >> "eyes": list(range(9000, 9024)),
+        "cut_um": 18.2,
+   $R/tests/test_octa_dataset.py:1926
+        assert "not calibrated for these pictures" not in readme
+     >> assert "read on the eyes 9000-9023, with version 0.1.dev1 of the package" in readme
+        assert "The label is calibrated for these pictures" in in_folder
+=== C058 | scan | 100 e + q for e in 6001..6008, q in 0..5 (600100 to 600805; 48 seeds, six after every hundred) | scans acquired by the instrument (acquire.acquire(scene, seed, NO_MOTION) and the chain's speckle of the seed) for the volume
+   $S/three_d/exp1/protocol/protocol.md:97
+        
+     >> Six scans an eye, q = 0 to 5. The instrument's seed of scan q of eye e is 100 e + q (600100 to
+        600105 for eye 6001). The same seed serves every family, so families differ in depth physics and
+   $S/three_d/exp1/protocol/protocol.md:1147
+        | scans a field | q = 0, 1, 2, 3, 4, 5 |
+     >> | the instrument's seed of scan q of field e | 100 e + q |
+        | every other random field | `numpy.random.default_rng([e, q, family, stream])` |
+=== C059 | scan | 100 n + q for n in 7001..7006, q in 0..5 (700100 to 700605; 36 seeds) | scans acquired by the instrument on the tube fields of 3D-1
+   $S/three_d/exp1/protocol/protocol.md:1147
+        | scans a field | q = 0, 1, 2, 3, 4, 5 |
+     >> | the instrument's seed of scan q of field e | 100 e + q |
+        | every other random field | `numpy.random.default_rng([e, q, family, stream])` |
+   $S/three_d/exp2_options/texts/summary.py:208
+        "drawn from the generator [n, 0]) and the instrument's scan seeds 100 e + q of every field (600100 to "
+     >> "600805 and 700100 to 700605). A successor names other numbers for tube fields and scans as well."
+        ),
+=== C077 | scan | 4101 + i for the 48 tiles (4101 to 4148), raised by 100 for a rendering that was not kept (as far as | scans rendered by the two instrument prototypes of round 1 for the instrument's blind panel (eyes 2001 and 57); the kep
+   $S/octa/design/judging_instrument/panel_work/scripts/run_renders.py:31
+        ORDER = [(p, d, e, v, s) for p in PROTOTYPES for d in DESIGNS for e in EYES for v in DEVICES for s in SLABS]
+     >> FIRST_SEED, SEED_STEP, MAX_ATTEMPTS = 4101, 100, 12
+        ENV_PHYSICS = {
+   $S/octa/design/judging_instrument/panel_work/scripts/run_renders.py:5
+        
+     >> Tile i of the fixed order below gets the noise seed 4101 + i. A rendering is kept if it is a good scan: no
+        blink, no band of changed gain (export), and no line whose background stands out by more than
+=== C079 | eye | 6001 to 6032 | grown (fundus engine) and given capillary beds by the three designs of round 1; rendered by both instrument prototypes, four acquisitions an eye; trai
+   $S/octa/pilot/code/common.py:30
+        
+     >> SEEDS = tuple(range(6001, 6033))  # 32 eyes that nobody has used
+        ACQUISITIONS = 4  # randomised acquisitions per eye
+   $S/octa/pilot/code/common.py:55
+        def sample_id(seed: int, acquisition: int) -> str:
+     >> """Sorting by name keeps an eye together; the last tenth of 128 names (12) are eyes 6030 to 6032."""
+        return f"e{seed}_a{acquisition}"
+=== C080 | scan | 10 e + a for e in 6001..6032, a in 0..3 (60010 to 60323) | scans rendered (the seed of the sampler and of the noise of one acquisition, the same for every design and both instruments)
+   $S/octa/pilot/code/common.py:62
+        both instruments, different for every eye and acquisition."""
+     >> return 10 * seed + acquisition
+        
+=== C085 | eye | 6301 to 6324 | grown ('24 eyes that nobody has used'); given beds by the designs units, lobules, sprouts, fitted; rendered four times each (three of 6322, five of 63
+   $S/octa/round2/judging/sets/code/common.py:50
+        }
+     >> SEEDS = tuple(range(6301, 6325))  # 24 eyes that nobody has used
+        CENTRE = (0.0, 0.0)  # the fovea
+   $S/octa/grader/sets/g1_units_svc/meta.json:11
+        "images_show": "the superficial slab of the renderer's AngioVue: bed-coded depths above 100 um (nerve fibre layer and superficial bed)",
+     >> "eyes": "seeds 6301 to 6324 on the pinned engine (24 eyes), field 3 x 3 mm at the fovea; the same eyes in every design",
+        "samples": "e<seed>_a<acquisition>: four acquisitions per eye, three of eye 6322 and five of eye 6324; noise seed = 10 * seed + acquisition, the same in every design, form and slab. Every acquisition has a label of its own, made f
+=== C086 | eye | 6401 to 6424 | grown; given beds by the prototypes lobules (odd seeds) and fitted (even seeds); rendered as tiles of the small blind panel of the twigs experiment an
+   $S/octa/twigs/code/make_panel.py:8
+        can be moved that far inside the margin of its network); nothing else is looked at in choosing them.
+     >> Simulated: seeds 6401 to 6424, every tile an eye of its own; odd seeds built with the prototype "lobules",
+        even seeds with "fitted" (work/nets/panel); seeds 6401 to 6408 as specified (T0), 6409 to 6416 under
+   $S/octa/twigs/code/make_panel.py:78
+        entries.append({"group": "real", "source": "OCTAGON healthy, 3 mm, superficial, " + item["key"], "image": img, "zone_offset_um": [item["dx_um"], item["dy_um"]]})
+     >> for seed in range(6401, 6425):
+        design = "lobules" if seed % 2 == 1 else "fitted"
+=== C091 | eye | 6501 to 6524 | grown under three kinds of trees (U, S, B*) ('24 eyes that no stage has used'); given beds by the design units; rendered; trained on (the simulated se
+   $S/octa/macula/transfer_by_trees/build/code/tt_paths.py:50
+        LABEL = {"U": "U (the engine as it is)", "S": "S (the studied closing stage)", "Bs": "B* (the bound with a slack of 0.3, 40 rounds)"}
+     >> SEEDS = tuple(range(6501, 6525))  # 24 eyes that no stage has used; the same for U, S and B*
+        CHECK_SEEDS = (6301, 6302)  # two eyes of the copied sets (an odd and an even seed), for the identity check only
+   $S/octa/macula/transfer_by_trees/build/code/tt_render.py:10
+        the network, device angiovue_3mm, form "all", per acquisition the superficial slab, the deep slab and the
+     >> slab of both; noise seed 10 x SEED + acquisition; even seeds mirrored. The renderer is the one the copied
+        sets were made with BY CHECKSUM (octa/round3/render_v1/octa_render.py, 07332c43...), see tt_paths.py.
+=== C092 | other | 7501 to 7524; 8501 to 8524 | used by the checker of E33 as the numbers under which the trees of the eyes 6501 to 6524 were put into the cache, so that the bed generator, which key
+   $S/octa/macula/transfer_by_trees/verify/code/bnull2/tt_paths.py:50
+        LABEL = {"U": "U (the engine as it is)", "S": "S (the studied closing stage)", "Bs": "B* (the bound with a slack of 0.3, 40 rounds)"}
+     >> SEEDS = tuple(range(7501, 7525))  # THE CHECKER'S CHANGE 2 of 2 (the NULL set): the numbers under which the U eyes 6501 to 6524 lie in the cache, so that the bed generator, which keys every draw by this number, draws ANOTHER BED O
+        CHECK_SEEDS = (6301, 6302)  # two eyes of the copied sets (an odd and an even seed), for the identity check only
+   $S/octa/macula/transfer_by_trees/verify/code/bnull3/tt_paths.py:50
+        LABEL = {"U": "U (the engine as it is)", "S": "S (the studied closing stage)", "Bs": "B* (the bound with a slack of 0.3, 40 rounds)"}
+     >> SEEDS = tuple(range(8501, 8525))  # THE CHECKER'S CHANGE 2 of 2 (the NULL set): the numbers under which the U eyes 6501 to 6524 lie in the cache, so that the bed generator, which keys every draw by this number, draws ANOTHER BED O
+        CHECK_SEEDS = (6301, 6302)  # two eyes of the copied sets (an odd and an even seed), for the identity check only
+=== C096 | eye | 9000 to 9023 (9000 to 9007 the fit eyes) | reserved in writing: the fit eyes (9000 to 9007) and the calibration eyes (9000 to 9023) of the instrument, 'of the capillary model, which no panel an
+   $S/octa/design/instrument_v3/instrument_spec_v3.md:2384
+        
+     >> - **Fit eyes**: seeds 9000 to 9007 of the capillary model (which no panel and no report of section 8
+        uses, and which the capillary specification is asked to keep out of its own reports, panels and
+   $S/octa/design/instrument_v3/instrument_spec_v3.md:3227
+        
+     >> *Calibration eyes*: seeds 9000 to 9023 of the capillary model, which no panel and no report uses (the
+        first eight are the fit eyes of 4.3); with 48 pictures the cut was known to 0.15 um.
+=== C097 | eye | 0 to 1999 | anatomy drawn, not grown (capillaries.check_field for the named fields of octa_dataset over 2,000 eyes, with the worst fixation offset)
+   $S/merge_port/contact.json:284
+        {
+     >> "what": "3c: capillaries.check_field for the named fields over the eyes 0 to 1999, with the fixation offset that lies worst (0.3 mm along each axis); anatomy alone, no eye grown",
+        "outcome": "fovea and disc at 3 and 6 mm and temporal at 3 mm: no eye refused",
+=== C098 | eye | 0 to 99 | anatomy and layers drawn, not grown (a rule of the nested edges of the beds written out on the built model)
+   $S/octa/design/v3/capillaries_spec_v3.md:1026
+        18 um, and the edge of the deep bed inside that of the intermediate bed in about one eye
+     >> of eight (the rule written out on the built model for the seeds 0 to 99, eyes not grown:
+        89 and 13 of 100). The smooth lines `zone_radius(theta, 0)`, `(theta, 2)` and `(theta,
+=== C105 | eye | 7101 to 7124 | grown by the prototype; used as judging eyes of E37 (the two mends together): the probe took 7113 to 7124 'as fresh eyes' (7113 to 7118 measured in bo
+   $S/octa/tools/wf/RUNS.md:1377
+     >> orders on judging eyes (it took 7113 to 7124 as fresh eyes). I LET IT RUN: that measurement is what my decision
+   $S/octa/tools/wf/RUNS.md:1379
+     >> or judge a half-built copy; the builder's copy is complete when build/design.md exists; leave 7101 to 7112).
+=== C111 | eye | 1001 to 1060 | grown; drawn; used for development or validation (the first calibration set); the records of the run list them one by one
+   $S/closing/work/scripts/reread_calibration.py:79
+        if which == 1:
+     >> seeds = list(range(1001, 1061))
+        frames = report.frames_for(len(seeds))
+   $S/closing/finish/out/calibration/set1_sd0.055.jsonl:60
+        {"set": 1, "sd": 0.055, "k": 58, "seed": 1059, "frame": "02_h", "stored": {"crae_um": 175.772252011937, "crve_um": 245.12602329068437, "avr": 0.7170689168464839, "widest_artery_um": 124.13560399446109, "widest_vein_um": 175.476882
+     >> {"set": 1, "sd": 0.055, "k": 59, "seed": 1060, "frame": "09_h", "stored": {"crae_um": 170.64328821312893, "crve_um": 258.0224121885404, "avr": 0.6613506430148309, "widest_artery_um": 122.3920213476876, "widest_vein_um": 165.870943
+        

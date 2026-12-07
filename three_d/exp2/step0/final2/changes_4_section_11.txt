@@ -1,0 +1,276 @@
+@@@ CHANGE build-the-runner-has-no-guard | followed through | builder 10; R28 | 11.1, first paragraph | "Every script ... under the guard" is not true of the runner, which starts the others and has no guard (2.3); and 2.4 now says which Python runs which script.
+@@@ OLD
+Every script runs with `-B`, is started by the runner of point 2 under the guard of
+`places_step0.py`, and writes a record with the time and the files that Python opened.
+@@@ NEW
+Every script runs with `-B`, is started by the runner of point 2 under the guard of
+`places_step0.py`, and writes a record with the time and the files that Python opened. The
+runner itself has no guard (2.3). Which Python runs which script stands in 2.4.
+@@@ END
+
+@@@ CHANGE build-the-copy-script | followed through | builder 10; R28 | 11.1, point 1 | The copy script has a role of its own.
+@@@ OLD
+1. `frozen/` with `COPIES.json` (2.6).
+@@@ NEW
+1. The copy script, in the role `copy` (2.3): `frozen/` with `COPIES.json` (2.6).
+@@@ END
+
+@@@ CHANGE build-what-the-runner-writes-and-holds | finding | builder 5 and builder 6 (3); R25, R26 | 11.1, point 2 | Nobody wrote the digest of a script as it was when a process started, nobody held the disk before every job, and no file took what a process printed. Fitted: how the digest reaches "the record of the process" is said (the runner hands it over with the settings, so that every record holds it).
+@@@ OLD
+   folder. Every record holds these settings. The guard does not start without the file for
+   its list (2.3), so a script that is started by hand without these settings stops at once.
+@@@ NEW
+   folder. Every record holds these settings. The guard does not start without the file for
+   its list (2.3), so a script that is started by hand without these settings stops at once.
+   Three things more (ruling 25). It writes the SHA-256 of the script that it starts into the
+   record of the process: it takes the digest before the start, writes it into its line of
+   `LOG.md`, and hands it to the process with the settings above, so that every record holds
+   it. Before every job it holds the disk by 10.4 and refuses the job otherwise. And it writes
+   what every process prints into `opened/<name>.out`.
+@@@ END
+
+@@@ CHANGE build-the-closed-places-by-path | finding | builder 7 and builder 20; R27, R30 | 11.1, point 3 | "The real data" and "the sealed folders of 3D-1" were named by no path, and a replacing number stood in no list. Fitted twice: the cache of real data in the home folder is named as the guard of 3D-1 has it; and the files of 3D-1 that stay open to read are those that 2.2, 2.3 and 2.5 hold by digest, because those sections also name files that are not copied and not opened.
+@@@ OLD
+   grower, and every closed place: every path under `S/octa` but the Python of 2.4 with its
+   libraries, the real data, the sealed folders of 3D-1, and the three files of 7.1 that hold
+   a number of C4 (ruling 3).
+@@@ NEW
+   grower, and every closed place, by these paths (ruling 27): every path under `S/octa` but
+   `S/octa/eval/venv`; `S/three_d/depth_forms`; `S/three_d/exp1_kept`; the cache of real data
+   in the home folder (`~/.cache/vivarium_eye_vessels`) and what `VEV_DATA_DIR` names; the
+   three files of 7.1 that hold a number of C4 (ruling 3); and under `S/three_d/exp1` every
+   path but the files that 2.2, 2.3 and 2.5 hold by digest, which are opened to read and for
+   nothing else. The eight numbers that are set aside stand in the file as a fourth list. One
+   of them is a field only where `eyes.json` holds the package's refusal of the seed that it
+   replaces (ruling 30).
+@@@ END
+
+@@@ CHANGE build-the-second-scorer-script | finding | builder 3; R24 | 11.1, point 10 | The byte copy of the second scorer has no guard, no role and no record, and cannot write its digest into `looks.json`: a new script gives it these. Fitted: the working folder of a process is `harness/`, so the text says that `cache/truth`, `sealed/` and `networks` are the folders of the step's folder.
+@@@ OLD
+10. `looks_step0.py`, with the call of the second scorer; both write their scores and marks into
+    `sealed/` (6.2, 6.5).
+@@@ NEW
+10. `looks_step0.py`, which writes its scores and the marks into `sealed/` (6.2, 6.5); and
+    `second_step0.py`, a new script under the instrument's Python (ruling 24). It starts the
+    guard in the role `look` and calls `main()` of the byte copy `scores_second.py` with
+    `--truth cache/truth`, with `--answers` and the folder of the look's marks in `sealed/`,
+    with `--out` and a file in `sealed/`, with `--cells networks`, and without `--volumes`;
+    the folders are those of the step's folder (9.1).
+    Then it writes the SHA-256 of that file into `looks.json` and removes the marks that 6.2
+    does not keep. It is called once for every look and end, and the line of 10.1 counts its 19
+    calls.
+@@@ END
+
+@@@ CHANGE build-the-moves-hold-the-ties | finding | builder 5; R25 | 11.1, point 11 | The three ties of each run were held by no program and written into no file. Fitted: the first tie is read against the records of the rehearsal.
+@@@ OLD
+    against each other, writes the moves and the spreads at the two ends, reads the rule of
+    section 8, and writes the digests of the sealed files (6.5).
+@@@ NEW
+    against each other, writes the moves and the spreads at the two ends, reads the rule of
+    section 8, and writes the digests of the sealed files (6.5). Before it forms a move it
+    holds for each of the two runs the three ties of 6.4, from the record and the log of the
+    run, from the records of the rehearsal and from `looks.json` (the role `moves` may read
+    these), and writes them into `moves/moves.json`. Where a tie does not hold, the scorers
+    disagree or a sealed file has another digest, it forms no move and the result names the
+    stop of 7.4 (ruling 25).
+@@@ END
+
+@@@ CHANGE build-the-start-of-a-training | followed through | builder 4, builder 18; R25, R30 | 11.1, point 12 | What the command that starts a training now also does: it writes `started.json`, and it starts only where the gate holds the call that covers the training.
+@@@ OLD
+12. `start_run.sh` and the watcher that writes `beside.log` (10.3).
+@@@ NEW
+12. `start_run.sh`, which writes `started.json` and starts a training only where
+    `gate/gate.json` holds the call that covers it (10.3, 11.2), and the watcher that writes
+    `beside.log` (10.3).
+@@@ END
+
+@@@ CHANGE build-the-result-holds-again | finding | rulings-check 5; R25 | 11.1, point 14 | Both calls of the gate came before the two runs; the result holds points 10 and 12 once more for what ran after the last call.
+@@@ OLD
+14. `result_step0.py`: reads the files of the step outside `sealed/` and nothing else; writes
+    the result with the fixed sentences (9.2, 9.3).
+@@@ NEW
+14. `result_step0.py`: reads the files of the step outside `sealed/` and nothing else; writes
+    the result with the fixed sentences (9.2, 9.3); and holds points 10 and 12 of the gate once
+    more for every process that ran after the third call (ruling 25; 11.2).
+@@@ END
+
+@@@ CHANGE tests-who-runs-them | finding | builder 10; R28 | 11.1, point 15, first line | The Python that holds PyTorch has no pytest; its tests need a runner of their own.
+@@@ OLD
+15. Tests. Each changed copy and each new script has tests. Among them, on made-up input:
+@@@ NEW
+15. Tests. Each changed copy and each new script has tests. They run under the instrument's
+    Python, but for those of `train_step0.py` and of `looks_step0.py`, which
+    `run_torch_tests_step0.py` runs under the Python that holds PyTorch (ruling 28). Among
+    them, on made-up input:
+@@@ END
+
+@@@ CHANGE tests-no-write-under-3d-1 | finding | builder 6 (4); R26 | 11.1, point 15, the tests | "Nothing under `S/three_d/exp1` was written" had no way said; the guard refuses every open for writing there, and a test holds that.
+@@@ OLD
+    - a field of the closed range is refused before any file is opened;
+@@@ NEW
+    - a field of the closed range is refused before any file is opened;
+    - every open for writing under `S/three_d/exp1` is refused, whatever the role;
+@@@ END
+
+@@@ CHANGE tests-x-and-y | finding | builder 17; R30 | 11.1, point 15, the tests | No test held X and Y of 7.2 to a number.
+@@@ OLD
+    - a median of the base on either side of 2,225, and three eyes below 500;
+@@@ NEW
+    - a median of the base on either side of 2,225, and three eyes below 500; X and Y of 7.2 at
+      B = 5,382, which are 0.023 and 0.043;
+@@@ END
+
+@@@ CHANGE tests-names-of-scores | finding | builder 12 and builder 2; R30, R24 | 11.1, point 15, the tests | The files of the moves and of the spreads lie outside `sealed/` and name their numbers after scores; what the test asks is said. The list of the names that go into `sealed/` (6.2) gets its test. Fitted: one place more where a name may stand, which 6.2 already had: where the program of the moves names what differs between the two scorers.
+@@@ OLD
+    - the list of what a look and the program of the moves may write outside `sealed/`: no
+      name of a score that a scorer gives stands in a file outside it, and no score of the
+      threshold search reaches any file; every role but `look` and `moves` is refused a path
+      under `sealed/`;
+@@@ NEW
+    - of what a scorer gives, only the names of 6.2 are written into `sealed/`;
+    - the list of what a look and the program of the moves may write outside `sealed/`: outside
+      `sealed/` a name of a score stands only inside the name of a move, of a spread or of a
+      count (`move.U.all`, `spread_between_eyes.U.all`), or where the program of the moves
+      names what differs between the two scorers (6.2), never as a key whose value is the
+      score or a mean of it; and no score of the
+      threshold search reaches any file; every role but `look` and `moves` is refused a path
+      under `sealed/`;
+@@@ END
+
+@@@ CHANGE tests-a-file-name-of-each-form | finding | rulings-check 3; R30 | 11.1, point 15, the tests | The register's pattern does not take a number that follows `field`; the test plants a file name of each form.
+@@@ OLD
+      closed thousand is listed and stops nothing; a file name, a command line, a column `field`
+      and a key `seed` with such a number each stop the step;
+@@@ NEW
+      closed thousand is listed and stops nothing; a file name of each form (`eye<n>_3mm_fovea`
+      and `field<n>_q0`), a command line, a column `field`
+      and a key `seed` with such a number each stop the step;
+@@@ END
+
+@@@ CHANGE the-reading-is-written | finding | builder 6 (1); R26 | 11.1, last paragraph | No file was named for the reading.
+@@@ OLD
+lines 474 to 499 of `checks.py`. A doubt about this text is raised then, while an addendum can
+still be written.
+@@@ NEW
+lines 474 to 499 of `checks.py`. The reading is written into `harness/READING.md`: which file,
+when, what was found (ruling 26). A doubt about this text is raised then, while an addendum can
+still be written.
+@@@ END
+
+@@@ CHANGE gate-called-three-times | finding | builder 4, rulings-check 5 and builder 5; R22, R25 | 11.2, first paragraph | The text held its points at three times and said "twice". One wording carries the three findings: three calls; what lets a training start; and what is held after the third call, by the program of the moves and by the result. Fitted: the third call also holds point 10 again, so that the processes of the rehearsal are held by a call of the gate.
+@@@ OLD
+The gate is called twice. **Before the first eye is grown** it holds points 1 to 5 and point 9,
+and writes `gate/design_in_writing.md` (9.3). **Before the first training**, the rehearsal
+included, it holds every point but the rehearsal's own, and the two runs start only when that
+point holds too and point 14 holds once more, with the coordinator's second line. The gate
+writes each point with its numbers.
+@@@ NEW
+The gate is called three times (ruling 25). **Before the first eye is grown** it holds points
+1 to 5 and point 9, and writes `gate/design_in_writing.md` (9.3). **Before the rehearsal** it
+holds every point but point 11, with the coordinator's first line at point 14. **After the
+rehearsal** it holds point 11, and points 10, 12, 13 and 14 again, with the coordinator's
+second line. `start_run.sh` starts a training only where `gate/gate.json` holds the call that
+covers it with every point held: the second call covers the three trainings of the rehearsal,
+the third the two runs. The gate
+writes each point with its numbers.
+
+After the moves, `result_step0.py` holds points 10 and 12 once more for every process that ran
+after the third call, and the result says what it found. What else can only show after the
+third call is held by `moves_step0.py` before it forms a move (11.1, point 11): the three ties
+of 6.4 for each of the two runs, the digests of the sealed files, and that the two scorers
+agree.
+@@@ END
+
+@@@ CHANGE gate-point-5-the-reading | finding | builder 6 (1); R26 | 11.2, point 5 | The gate reads the reading from its file.
+@@@ OLD
+5. **The changed copies**: the diffs stand in `CHANGES.md`; the reading of 11.1 is written, with
+   what it found.
+@@@ NEW
+5. **The changed copies**: the diffs stand in `CHANGES.md`; the reading of 11.1 is written into
+   `harness/READING.md`: which file, when, what was found.
+@@@ END
+
+@@@ CHANGE gate-point-6-legacy | finding | builder 6 (5); R26 | 11.2, point 6 | "Each read through the door of the format" is known only when the maker opens an eye; the gate reads it where the cache maker wrote it.
+@@@ OLD
+6. **The eyes**: 22 entries; each grown twice with the same four digests; each read through the
+   door of the format; and the twelve networks with every row drawn, each grown twice with the
+   same digests.
+@@@ NEW
+6. **The eyes**: 22 entries; each grown twice with the same four digests; each read through the
+   door of the format, by `legacy` of its field in `cache/digests.json` (4.2); and the twelve
+   networks with every row drawn, each grown twice with the same digests.
+@@@ END
+
+@@@ CHANGE gate-point-10-nothing-written | finding | builder 6 (4); R26 | 11.2, point 10 | A list of opened files does not say whether a file was opened to write; the point says by what it is shown.
+@@@ OLD
+    was `places_step0.py` in every process; nothing under `S/three_d/exp1` was written.
+@@@ NEW
+    was `places_step0.py` in every process; nothing under `S/three_d/exp1` was written: the
+    guard refuses every open for writing there, a test holds that, and every original of
+    section 2 still has its digest.
+@@@ END
+
+@@@ CHANGE gate-point-11-printed-and-memory | finding | builder 6 (3) and builder 11; R26, R29 | 11.2, point 11 | "No score was printed" gets a file to search, and the memory of a training is measured in the rehearsal and held before the two runs. Fitted four times: the search follows the rule of the test of 11.1 and reads the output of the second scorer's calls as well; the peak memory is read from the records of the processes; "that much memory" is the peak of run A; and "free" is the line `MemAvailable`.
+@@@ OLD
+    steps; the program of the moves says that the two scorers agree; no score was printed.
+@@@ NEW
+    steps; the program of the moves says that the two scorers agree; no score was printed: the
+    gate searches what the looks, both scorers included, and the program of the moves printed
+    (`opened/<name>.out`) for the names of the scores, by the rule of the test of 11.1,
+    point 15. The gate writes the peak memory of run A and of its looks, as their records hold
+    it (ruling 29). A training of the step holds the 96 volumes and the truth of 16 fields:
+    about 1 GB by arithmetic on the loader; nobody measured it before this step. The two runs
+    start only where that much memory, the peak of run A, is free on the machine when point 14
+    is held at the third call (the line `MemAvailable` of `/proc/meminfo`).
+@@@ END
+
+@@@ CHANGE gate-point-12-a-number-after-field | finding | rulings-check 3; R30 | 11.2, point 12, the fourth thing | The search of the file names was blind for the very names that the cache gives a field.
+@@@ OLD
+      `_`, and not one that follows a point, a digit or another letter.
+@@@ NEW
+      `_`, and not one that follows a point, a digit or another letter. The step names its
+      cache and its checks `field<e>_q<q>`, and the register's pattern does not take a number
+      that follows `field`. So for the names of files and folders the gate also takes a number
+      of the range that follows `field` (ruling 30).
+@@@ END
+
+@@@ CHANGE gate-point-14-at-which-calls | followed through | builder 4, builder 6 (2), builder 11; R25, R26, R29 | 11.2, point 14 | With three calls the point says at which two it is held; the line has fixed words; the third call also holds the memory of point 11.
+@@@ OLD
+14. **The machine** (10.3): the list of processes; no other training; the coordinator's line.
+    The point is held twice (ruling 19): before the rehearsal, with the line that covers its
+    three trainings, and before the two runs, with the line that covers both.
+@@@ NEW
+14. **The machine** (10.3): the list of processes; no other training; the coordinator's line,
+    in its fixed words.
+    The point is held twice (ruling 19): at the second call, before the rehearsal, with the line
+    that covers its three trainings, and at the third call, before the two runs, with the line
+    that covers both and with the free memory of point 11.
+@@@ END
+
+@@@ CHANGE order-the-reading | followed through | builder 6 (1); R26 | 11.3, step 2 | The reading has a file.
+@@@ OLD
+2. The copies; the runner, the changed copies and the new scripts; their tests; their reading.
+@@@ NEW
+2. The copies; the runner, the changed copies and the new scripts; their tests; their reading,
+   written into `harness/READING.md`.
+@@@ END
+
+@@@ CHANGE order-three-calls | finding | builder 4; R25 | 11.3, steps 8 and 9 | One call cannot hold its points before the rehearsal, wait for it, and then hold a line that is written after it.
+@@@ OLD
+8. The second call of the gate, with the coordinator's first line and the rehearsal inside it.
+9. The coordinator's second line. Then the short run, then the long run.
+@@@ NEW
+8. The coordinator's first line; the second call of the gate; the rehearsal.
+9. The coordinator's second line; the third call of the gate. Then the short run, then the long
+   run.
+@@@ END
+
+@@@ CHANGE order-ties-and-result | followed through | builder 5, rulings-check 5; R25 | 11.3, steps 11 and 12 | The order names what is held after the third call.
+@@@ OLD
+11. The moves, the spreads at the two ends, and the rule of section 8.
+12. The result.
+@@@ NEW
+11. The three ties of 6.4; then the moves, the spreads at the two ends, and the rule of
+    section 8.
+12. The result, which holds points 10 and 12 of the gate once more (11.2).
+@@@ END

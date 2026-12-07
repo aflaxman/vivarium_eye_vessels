@@ -1,0 +1,45 @@
+# Paths and patterns of three_d/ that the staging script leaves out whatever they are (--extra-deny). Relative to
+# three_d/. Lines that start with # are ignored.
+
+# Decided by the coordinator of the project.
+exp1/harness/rules_trial.log
+exp2_options/package/contact_b.json
+exp2_options/package/contact_b.log
+exp2_options/package.json
+# Pages, records and licence texts that a check of sources fetched: third-party text.
+verify/pages/*
+
+# Numbers of a device preset that carries a notice of its own in the package, written out as that preset's: the
+# files of the plan and of the first experiment in which such a number stands (the searches that found them are
+# staging/scans/notice_*.py).
+# Printed output of four probes of a volume made with that preset.
+design_u/probe_*angiovue_3mm.log
+# The protocol of the first experiment, its first addendum and the working parts of that addendum.
+exp1/protocol/protocol.md
+exp1/protocol/protocol_before_the_reader.md
+exp1/protocol/addendum_1.md
+exp1/protocol/addendum_work/*
+# The description of the maker of the volumes, the test of its constants and the script that wrote its numbers out,
+# as they stand now, as they stood before the first addendum, and in the copies with one planted fault each.
+exp1/volumes/README.md
+exp1/volumes/scratch/readme_parts/part1.md
+exp1/volumes/test_volumes.py
+exp1/volumes/write_numbers.py
+exp1/volumes_before_addendum_1/README.md
+exp1/volumes_before_addendum_1/test_volumes.py
+exp1/volumes_before_addendum_1/write_numbers.py
+exp1/volumes_result_from_journal.json
+exp1/followup/reader/planted/*/three_d/exp1/volumes/README.md
+exp1/followup/reader/planted/*/three_d/exp1/volumes/test_volumes.py
+exp1/followup/reader/planted/*/three_d/exp1/volumes/write_numbers.py
+exp1/followup/reader/reader_checks.py
+exp1/followup/work/write_maker_result.py
+# Three records of the gate, which quote the protocol's numbers.
+exp1/gate/gate_result.json
+exp1/gate/second_gate_result_as_read_at_1024.json
+exp1/gate/second_gate_result_final_1033.json
+# A reading of the package for the specification of the truth in depth: it holds such numbers and the words of
+# the notice.
+spec_truth/scope_package.md
+
+# Further paths are named in a list that is not published: files that are no part of this work.

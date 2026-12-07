@@ -1,0 +1,81 @@
+{
+ "step_3d": {
+  "arm": "R",
+  "seed": 0,
+  "fields": [
+   6001
+  ],
+  "scans": [
+   0,
+   1
+  ],
+  "window": [
+   16,
+   64,
+   64
+  ],
+  "batch": 2,
+  "parameters": 88869,
+  "steps_timed": 30,
+  "step_s_median": 1.9409,
+  "step_s_least_greatest": [
+   1.2494,
+   2.8081
+  ],
+  "step_processor_s_median": 1.3256,
+  "loader_s_median": 0.0116
+ },
+ "step_2d": {
+  "arm": "2D-V",
+  "seed": 0,
+  "fields": [
+   6001
+  ],
+  "scans": [
+   0,
+   1
+  ],
+  "window": [
+   96,
+   96
+  ],
+  "batch": 4,
+  "parameters": 118356,
+  "steps_timed": 30,
+  "step_s_median": 0.4804,
+  "step_s_least_greatest": [
+   0.1785,
+   0.9288
+  ],
+  "step_processor_s_median": 0.3228,
+  "loader_s_median": 0.0014
+ },
+ "evaluation": {
+  "eye": 6006,
+  "family": "held",
+  "q": 0,
+  "network": "arm R, seed 0, not trained",
+  "forward_s": 5.054,
+  "marks_and_answers_file_s": 0.124,
+  "scores_s": 0.728,
+  "one_volume_s": 5.906,
+  "one_volume_processor_s": 3.705,
+  "rows_and_runs_once_a_field_s": 0.948,
+  "search_of_two_thresholds_on_one_volume_s": 0.413,
+  "bytes_of_the_answers_file": 449399
+ },
+ "rules": {
+  "eye": 6006,
+  "family": "held",
+  "q": 0,
+  "search_one_scan_s": 12.5,
+  "marks_and_scores_of_28_choices_on_one_volume_s": 21.3,
+  "choices_searched": 3562
+ },
+ "load_average": [
+  6.59033203125,
+  6.17578125,
+  5.38427734375
+ ]
+}
+exit 0

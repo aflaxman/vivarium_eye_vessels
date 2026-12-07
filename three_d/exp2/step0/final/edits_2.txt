@@ -1,0 +1,188 @@
+@@@ EDIT E23 | R20 | 4.4, both forms of the test stay
+@@@ OLD
+  `checks_step0.py` makes the three calls beside `checks.run`, and a difference stops the
+  step (7.4).
+@@@ NEW
+  `checks_step0.py` makes the three calls beside `checks.run`, and a difference stops the
+  step (7.4). Both forms of this test stay (ruling 20).
+@@@ END
+
+@@@ EDIT E24 | R16 | 5.2, the head and the eyes of the second count
+@@@ OLD
+### 5.2 The second count, with every row drawn (ruling 9)
+
+**On which eyes.** The two threshold eyes and the four development eyes, each as its network
+with every row drawn (3.3).
+@@@ NEW
+### 5.2 The second count, with every row drawn (rulings 9 and 16)
+
+**On which eyes.** The two threshold eyes and the four development eyes, each as its two
+networks with every row drawn (3.3): (a) with the parameters with which the package rebuilds
+the prototype's networks, as they are, and (b) with the package's defaults and every row drawn
+alone. That is twelve networks.
+@@@ END
+
+@@@ EDIT E25 | R16 | 5.2, a network that the maker refuses
+@@@ OLD
+on such a network. If the maker refuses such a network, its second count is not made, the result
+says so with the maker's words, and the step goes on *(proposal)*.
+@@@ NEW
+on such a network. If the maker refuses such a network, its count is not made, the result says
+so with the maker's words, and the step goes on *(proposal)*.
+
+**Which difference each pair shows** (ruling 16). Each of the twelve networks is paired with
+the network of the same eye with the defaults (5.1): six pairs of each way.
+
+| pair | what differs between its two networks | what the pair shows |
+|---|---|---|
+| (b) against the defaults | the rule for which vessels are drawn (`stems` 0 for 1), and nothing else | what the drawing rule alone does to a count |
+| (a) against the defaults | the drawing rule, and how far beyond the margin a network is built (`halo` 1.0 mm for 1.5 mm) | how far the like of the prototype fields lies from the networks of which the step makes its volumes |
+
+The two ways differ from each other in that distance alone.
+@@@ END
+
+@@@ EDIT E26 | R16 | 5.2, what is written, and the fixed sentence
+@@@ OLD
+**What is written.** `counts/counts_every_row.json`: the numbers of 5.1 for the six networks,
+and beside each the number of the same eye with the defaults. For the base of U the result gives
+the six pairs and says in these words: "With every row of the node table drawn, the base of U
+of the same six eyes is A to B times that with the package's default rule (the least and the
+greatest of the six ratios). The two networks of an eye also differ in how far beyond the margin
+they were built: 1.0 mm for 1.5 mm. The prototype fields had 8,900 to 12,823. No volume was made
+of the networks with every row drawn, and no scan of them was checked."
+@@@ NEW
+**What is written.** `counts/counts_every_row.json`: the numbers of 5.1 for the twelve networks,
+and beside each the number of the same eye with the defaults. For the base of U the result gives
+the twelve pairs and says in these words: "With every row of the node table drawn and nothing
+else changed, the base of U of the same six eyes is A to B times that with the package's
+default rule (the least and the greatest of the six ratios): this pair shows what the drawing
+rule alone does. With the parameters with which the package rebuilds the prototype's networks,
+which are the like of the prototype fields, it is C to D times that with the default rule: this
+pair shows the drawing rule together with building 1.0 mm beyond the margin for 1.5 mm. The
+prototype fields had 8,900 to 12,823. No volume was made of the twelve networks with every row
+drawn, and no scan of them was checked." Where the maker refused a network, its pair is left
+out, and the sentence gives the number of the ratios that it has in the place of six
+*(proposal)*.
+@@@ END
+
+@@@ EDIT E27 | R19 | 6.1, the short run first
+@@@ OLD
+| pace | nice 5, two threads, one training at a time (rule 7; section 10); the short run first *(proposal)* |
+@@@ NEW
+| pace | nice 5, two threads, one training at a time (rule 7; section 10); the short run first (ruling 19) |
+@@@ END
+
+@@@ EDIT E28 | R20 | 6.2, the weights that the short run keeps
+@@@ OLD
+is. So seventeen sets of weights are scored. The weights that the short run keeps before its end
+are not scored *(proposal)*.
+@@@ NEW
+is. So seventeen sets of weights are scored. The weights that the short run keeps before its end
+are not scored (ruling 20).
+@@@ END
+
+@@@ EDIT E29 | R20 | 6.2, the digests of the sealed files stand outside
+@@@ OLD
+of section 8 is not read until the coordinator has decided in writing. A look writes the
+SHA-256 of every file that it puts into `sealed/` into `looks.json` of its run; a digest
+holds no score. The saved marks are kept for the two ends; for the other looks, those of
+the rehearsal among them, they are removed once both scorers have written, and their
+digests stay in `looks.json`.
+@@@ NEW
+of section 8 is not read until the coordinator has decided in writing. A look writes the
+SHA-256 of every file that it puts into `sealed/` into `looks.json` of its run, which lies
+outside the sealed folder (ruling 20); a digest holds no score. The saved marks are kept for
+the two ends; for the other looks, those of the rehearsal among them, they are removed once
+both scorers have written, and their digests stay in `looks.json`.
+@@@ END
+
+@@@ EDIT E30 | R20 | 6.4, rehearsal run B at nice 15
+@@@ OLD
+| B | the option off; nice 15 | the same weights as A at the end: keeping weights changes nothing.
+@@@ NEW
+| B | the option off; nice 15 (ruling 20) | the same weights as A at the end: keeping weights changes nothing.
+@@@ END
+
+@@@ EDIT E31 | R17, R20 | 6.5, the head, and what is sealed
+@@@ OLD
+### 6.5 What is sealed, and what is shown (ruling 1)
+
+**Sealed.** Every score of R on a development eye is written into the folder `sealed/` of the
+step, and nowhere else: U and L in every row with the recalls, U in every band, the score
+without a threshold, for every volume and as means, at every look and at both ends, from both
+scorers. The marks from which the second scorer scores lie there too, as long as they are kept
+(6.2), and what the rehearsal's two looks wrote. The files of `sealed/` are held by digest: a
+look writes the SHA-256 of each file that it puts there into `looks.json` (6.2), and the
+program that forms the differences takes the digests again when it reads the files, holds
+them against those of the looks, and writes them into `moves/sealed_digests.json`. The files
+are opened by nobody: no person, and no program but the two scorers that write them and the
+one program that forms the differences (`moves_step0.py`). The guard refuses every other role
+(2.3). They stay sealed until the protocol of the second experiment is fixed, or the owner
+says otherwise.
+
+**Shown.** Of R's scores on the development eyes the step shows only how they move.
+`moves_step0.py` writes into `moves/moves.json`, for U and for L in the rows "all", "wide" and
+"capillary", for U in its three bands, and for the score without a threshold:
+
+- the move between the two ends: the end of the long run less the end of the short run;
+- for every look of the long run, the look less the end of the short run. The end of the short
+  run is the look that the rule of section 8 starts from. The move of the sixteenth look is the
+  move between the two ends *(proposal: that the looks are held against this end)*.
+@@@ NEW
+### 6.5 What is sealed, and what is shown (rulings 1 and 17)
+
+**Sealed.** Every score of R on a development eye is written into the folder `sealed/` of the
+step, and nowhere else: U and L in every row with the recalls, U in every band, the score
+without a threshold, for every volume and as means, at every look and at both ends, from both
+scorers. The sealed files hold their numbers at full precision, as the scorers computed them
+and not rounded (ruling 20). The marks from which the second scorer scores lie there too, as
+long as they are kept (6.2), and what the rehearsal's two looks wrote. The files of `sealed/`
+are held by digest, and the digests stand outside the sealed folder (ruling 20): a look writes
+the SHA-256 of each file that it puts there into `looks.json` (6.2), and the program that forms
+the differences takes the digests again when it reads the files, holds them against those of
+the looks, and writes them into `moves/sealed_digests.json`. The files are opened by nobody: no
+person, and no program but the two scorers that write them and the one program that forms the
+differences (`moves_step0.py`). The guard refuses every other role (2.3). They stay sealed
+until the protocol of the second experiment is fixed, or the owner says otherwise.
+
+**Shown: the moves.** Of R's scores on the development eyes the step shows how they move.
+`moves_step0.py` writes into `moves/moves.json`, for U and for L in the rows "all", "wide" and
+"capillary", for U in its three bands, and for the score without a threshold:
+
+- the move between the two ends: the end of the long run less the end of the short run;
+- for every look of the long run, the look less the end of the short run (ruling 20). The end
+  of the short run is the look that the rule of section 8 starts from. The move of the
+  sixteenth look is the move between the two ends, and for U in the row "all" it is the m of
+  the rule.
+@@@ END
+
+@@@ EDIT E32 | R17 | 6.5, the spreads at the two ends, and nothing else
+@@@ OLD
+**Nothing else.** Nothing that the step prints, logs or writes outside `sealed/` holds a level
+of U or L of R on a development eye, nor of another score of R there. That holds for the spread
+of a level between eyes as well: it is not shown. A test holds the list of what a look and the
+program of the moves may write outside `sealed/` (11.1).
+@@@ NEW
+**Shown: the spreads at the two ends** (ruling 17). For the end of each of the two runs
+`moves_step0.py` writes into `moves/spreads.json`, for U and for L:
+
+- the spread between the four development eyes: the standard deviation, with n - 1, of the four
+  eyes' mean scores, where the mean of an eye is taken over its four scans;
+- the spread between the scans of an eye: the standard deviation of the four scores of an eye
+  about the mean of that eye, pooled over the four eyes;
+- beside each, the count that it is of: the eyes, and the scans of each eye.
+
+U and L are here the scores in the row "all", U at that end's threshold for U and L at its
+threshold for L *(proposal: this row and no other, and the two forms above, which are those of
+the spreads of a move)*. A volume whose score is no number is left out and counted. A spread is
+formed of two numbers or more; where there are fewer, the file says so. The file holds no mean,
+no single score and nothing from which a level follows. These are numbers for planning the
+later experiment. No rule of this step reads them.
+
+**Nothing else.** Nothing that the step prints, logs or writes outside `sealed/` holds a level
+of U or L of R on a development eye, nor of another score of R there. No mean of a score is
+shown; a move is a mean of differences and holds no level. Of the spread of a level nothing is
+shown but the two spreads of U and of L at the two ends: none at another look, in another row
+or band, or of another score. A test holds the list of what a look and the program of the moves
+may write outside `sealed/` (11.1).
+@@@ END

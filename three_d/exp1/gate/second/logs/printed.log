@@ -1,0 +1,18 @@
+strong: 8 fields
+drawn: 198 scans
+{
+ "7001": {
+  "tubes": 14063,
+  "pieces": 144768,
+  "share_of_tubes_at_30_um": 0.2357,
+  "share_of_tubes_shorter_than_30_um": 0.0,
+  "mean_length_um": 102.9
+ },
+ "7006": {
+  "tubes": 13994,
+  "pieces": 145721,
+  "share_of_tubes_at_30_um": 0.2337,
+  "share_of_tubes_shorter_than_30_um": 0.0,
+  "mean_length_um": 104.1
+ }
+}

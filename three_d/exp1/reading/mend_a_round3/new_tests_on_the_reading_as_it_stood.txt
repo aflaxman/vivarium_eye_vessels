@@ -1,0 +1,152 @@
+.......................................................................F [ 80%]
+FFF.FF....FF.F...                                                        [100%]
+=================================== FAILURES ===================================
+_ test_what_stands_in_the_helpers_place_and_is_no_helper_ends_the_making_with_an_error[the name is no function] _
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/a_as_it_stood_before_round_3/scratch_of_the_tests/test_what_stands_in_the_helper0')
+state = 'the name is no function'
+    @pytest.mark.parametrize("state", list(NO_HELPER))
+    def test_what_stands_in_the_helpers_place_and_is_no_helper_ends_the_making_with_an_error(
+        tmp_path: Path, state: str
+    ) -> None:
+        # A26 (19 (d)), (22 (c)): an exit code that is not 0 and no reading, though the
+        # records are those in which every row passes and S1 asks for no number of the helper
+        runs = plant(tmp_path / "runs")
+        ended, out, _ = run_from_a_place_of_its_own(tmp_path, NO_HELPER[state], runs)
+>       assert ended.returncode != 0, state
+test_read.py:2306: AssertionError
+_ test_what_stands_in_the_helpers_place_and_is_no_helper_ends_the_making_with_an_error[the name is a class] _
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/a_as_it_stood_before_round_3/scratch_of_the_tests/test_what_stands_in_the_helper1')
+state = 'the name is a class'
+    @pytest.mark.parametrize("state", list(NO_HELPER))
+    def test_what_stands_in_the_helpers_place_and_is_no_helper_ends_the_making_with_an_error(
+        tmp_path: Path, state: str
+    ) -> None:
+        # A26 (19 (d)), (22 (c)): an exit code that is not 0 and no reading, though the
+        # records are those in which every row passes and S1 asks for no number of the helper
+        runs = plant(tmp_path / "runs")
+        ended, out, _ = run_from_a_place_of_its_own(tmp_path, NO_HELPER[state], runs)
+>       assert ended.returncode != 0, state
+test_read.py:2306: AssertionError
+_ test_what_stands_in_the_helpers_place_and_is_no_helper_ends_the_making_with_an_error[the name is an object that can be called] _
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/a_as_it_stood_before_round_3/scratch_of_the_tests/test_what_stands_in_the_helper2')
+state = 'the name is an object that can be called'
+    @pytest.mark.parametrize("state", list(NO_HELPER))
+    def test_what_stands_in_the_helpers_place_and_is_no_helper_ends_the_making_with_an_error(
+        tmp_path: Path, state: str
+    ) -> None:
+        # A26 (19 (d)), (22 (c)): an exit code that is not 0 and no reading, though the
+        # records are those in which every row passes and S1 asks for no number of the helper
+        runs = plant(tmp_path / "runs")
+        ended, out, _ = run_from_a_place_of_its_own(tmp_path, NO_HELPER[state], runs)
+>       assert ended.returncode != 0, state
+test_read.py:2306: AssertionError
+_ test_what_stands_in_the_helpers_place_and_is_no_helper_ends_the_making_with_an_error[the name is a built-in] _
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/a_as_it_stood_before_round_3/scratch_of_the_tests/test_what_stands_in_the_helper3')
+state = 'the name is a built-in'
+    @pytest.mark.parametrize("state", list(NO_HELPER))
+    def test_what_stands_in_the_helpers_place_and_is_no_helper_ends_the_making_with_an_error(
+        tmp_path: Path, state: str
+    ) -> None:
+        # A26 (19 (d)), (22 (c)): an exit code that is not 0 and no reading, though the
+        # records are those in which every row passes and S1 asks for no number of the helper
+        runs = plant(tmp_path / "runs")
+        ended, out, _ = run_from_a_place_of_its_own(tmp_path, NO_HELPER[state], runs)
+>       assert ended.returncode != 0, state
+test_read.py:2306: AssertionError
+_ test_what_stands_in_the_helpers_place_and_is_no_helper_ends_the_making_with_an_error[the file ends the process with exit code 0] _
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/a_as_it_stood_before_round_3/scratch_of_the_tests/test_what_stands_in_the_helper5')
+state = 'the file ends the process with exit code 0'
+    @pytest.mark.parametrize("state", list(NO_HELPER))
+    def test_what_stands_in_the_helpers_place_and_is_no_helper_ends_the_making_with_an_error(
+        tmp_path: Path, state: str
+    ) -> None:
+        # A26 (19 (d)), (22 (c)): an exit code that is not 0 and no reading, though the
+        # records are those in which every row passes and S1 asks for no number of the helper
+        runs = plant(tmp_path / "runs")
+        ended, out, _ = run_from_a_place_of_its_own(tmp_path, NO_HELPER[state], runs)
+>       assert ended.returncode != 0, state
+test_read.py:2306: AssertionError
+_ test_what_stands_in_the_helpers_place_and_is_no_helper_ends_the_making_with_an_error[the file ends the process and names no exit code] _
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/a_as_it_stood_before_round_3/scratch_of_the_tests/test_what_stands_in_the_helper6')
+state = 'the file ends the process and names no exit code'
+    @pytest.mark.parametrize("state", list(NO_HELPER))
+    def test_what_stands_in_the_helpers_place_and_is_no_helper_ends_the_making_with_an_error(
+        tmp_path: Path, state: str
+    ) -> None:
+        # A26 (19 (d)), (22 (c)): an exit code that is not 0 and no reading, though the
+        # records are those in which every row passes and S1 asks for no number of the helper
+        runs = plant(tmp_path / "runs")
+        ended, out, _ = run_from_a_place_of_its_own(tmp_path, NO_HELPER[state], runs)
+>       assert ended.returncode != 0, state
+test_read.py:2306: AssertionError
+_ test_the_helper_is_loaded_before_a_row_is_read_whatever_the_records_hold[the name is no function] _
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/a_as_it_stood_before_round_3/scratch_of_the_tests/test_the_helper_is_loaded_befo0')
+state = 'the name is no function'
+    @pytest.mark.parametrize(
+        "state",
+        [
+            "the name is no function",
+            "the file ends the process with exit code 0",
+            "the file is not there",
+        ],
+    )
+    def test_the_helper_is_loaded_before_a_row_is_read_whatever_the_records_hold(
+        tmp_path: Path, state: str
+    ) -> None:
+        # A26 (21 (c)): also where no row can be read and no difference would ask for a number
+        runs = plant(tmp_path / "runs")
+        (runs / "scores.json").unlink()
+        ended, out, _ = run_from_a_place_of_its_own(tmp_path / "none", NO_HELPER[state], runs)
+>       assert ended.returncode != 0 and not out.exists(), state
+test_read.py:2325: AssertionError
+_ test_the_helper_is_loaded_before_a_row_is_read_whatever_the_records_hold[the file ends the process with exit code 0] _
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/a_as_it_stood_before_round_3/scratch_of_the_tests/test_the_helper_is_loaded_befo1')
+state = 'the file ends the process with exit code 0'
+    @pytest.mark.parametrize(
+        "state",
+        [
+            "the name is no function",
+            "the file ends the process with exit code 0",
+            "the file is not there",
+        ],
+    )
+    def test_the_helper_is_loaded_before_a_row_is_read_whatever_the_records_hold(
+        tmp_path: Path, state: str
+    ) -> None:
+        # A26 (21 (c)): also where no row can be read and no difference would ask for a number
+        runs = plant(tmp_path / "runs")
+        (runs / "scores.json").unlink()
+        ended, out, _ = run_from_a_place_of_its_own(tmp_path / "none", NO_HELPER[state], runs)
+>       assert ended.returncode != 0 and not out.exists(), state
+test_read.py:2325: AssertionError
+______________ test_what_is_no_function_of_the_file_is_no_helper _______________
+tmp_path = PosixPath('/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/reading/a_as_it_stood_before_round_3/scratch_of_the_tests/test_what_is_no_function_of_th0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7563062f50>
+    def test_what_is_no_function_of_the_file_is_no_helper(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # A26 (22 (c)); protocol 5 ("function caught_nine_in_ten(spread, margin, n)"). In the
+        # process of whoever calls the reading: an error, and never an end of that process
+        runs = plant(tmp_path / "runs")
+        for number, (state, text) in enumerate(NO_HELPER.items()):
+            file = tmp_path / f"state_{number}" / "power_of_the_rule.py"
+            file.parent.mkdir()
+            if text is not None:
+                file.write_text(text)
+            monkeypatch.setattr(read, "POWER_OF_THE_RULE", file)
+            error = ERROR_OF_THE_FILE.get(state, ImportError)
+            # the error of the reading itself names the file that gave no helper
+            names_the_file = "power_of_the_rule.py" if error is ImportError else None
+>           with pytest.raises(error, match=names_the_file):
+test_read.py:2348: Failed
+=========================== short test summary info ============================
+FAILED test_read.py::test_what_stands_in_the_helpers_place_and_is_no_helper_ends_the_making_with_an_error[the name is no function]
+FAILED test_read.py::test_what_stands_in_the_helpers_place_and_is_no_helper_ends_the_making_with_an_error[the name is a class]
+FAILED test_read.py::test_what_stands_in_the_helpers_place_and_is_no_helper_ends_the_making_with_an_error[the name is an object that can be called]
+FAILED test_read.py::test_what_stands_in_the_helpers_place_and_is_no_helper_ends_the_making_with_an_error[the name is a built-in]
+FAILED test_read.py::test_what_stands_in_the_helpers_place_and_is_no_helper_ends_the_making_with_an_error[the file ends the process with exit code 0]
+FAILED test_read.py::test_what_stands_in_the_helpers_place_and_is_no_helper_ends_the_making_with_an_error[the file ends the process and names no exit code]
+FAILED test_read.py::test_the_helper_is_loaded_before_a_row_is_read_whatever_the_records_hold[the name is no function]
+FAILED test_read.py::test_the_helper_is_loaded_before_a_row_is_read_whatever_the_records_hold[the file ends the process with exit code 0]
+FAILED test_read.py::test_what_is_no_function_of_the_file_is_no_helper - Fail...
+9 failed, 80 passed in 22.41s

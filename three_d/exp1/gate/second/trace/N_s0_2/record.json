@@ -1,0 +1,78 @@
+{
+ "run": "N_s0_2",
+ "arm": "N",
+ "arm_number": 1,
+ "seed": 0,
+ "generator_seed": [
+  1,
+  0,
+  2
+ ],
+ "steps": 2,
+ "network": "UNet3D 8/16/32",
+ "parameters": 88869,
+ "window": [
+  16,
+  64,
+  64
+ ],
+ "batch": 2,
+ "rate": 0.002,
+ "weight_decay": 0.0001,
+ "loss_weights": {
+  "lumen": 1.0,
+  "kind": 0.5,
+  "tail": 0.5
+ },
+ "family": "random",
+ "scans_without_tails": [],
+ "fields": [
+  7001
+ ],
+ "volumes": 1,
+ "files": [
+  {
+   "file": "volumes/random/field7001_q0.npz",
+   "sha256": "96d178b8058fa6832da6f76eecdd54a79a1ae0822ce4489cc10a5fe356de4df0"
+  }
+ ],
+ "curve": [
+  {
+   "step": 2,
+   "lumen": 1.49879,
+   "kind": 1.02248,
+   "tail": 1.35855,
+   "total": 2.68931,
+   "seconds_a_step": 0.5144
+  }
+ ],
+ "loss_first": 2.68931,
+ "loss_last": 2.68931,
+ "fixed_windows_lumen_loss": 1.4135771244764328,
+ "weights_sha256": "30e594acb4ebd2eb08c6f2a6fd781a77915844516f3e55320cda7e9925371e65",
+ "seconds_a_step_median": 0.5144,
+ "seconds": 15.9,
+ "threads": 2,
+ "torch": "2.15.0+cpu",
+ "load_average": [
+  3.72314453125,
+  3.4169921875,
+  3.337890625
+ ],
+ "started": "2026-12-05T10:04:11Z",
+ "finished": "2026-12-05T10:04:26Z",
+ "protocol_sha256": "6350e1276309ecc5f6e6af3c09d350fd52dddf910607eca6fa13faa300df6ba4",
+ "addenda_in_force": [
+  {
+   "file": "addendum_1.md",
+   "sha256": "be3203b755e4ecc4ba641551928ba8ef0b916cd0947114415d1069a1d71b578e",
+   "digest_file_agrees": "True"
+  },
+  {
+   "file": "addendum_2.md",
+   "sha256": "afba01c66815823c2ad83b110c808fabd3af0ae383c7bc6da8fe045ff21c2007",
+   "digest_file_agrees": "True"
+  }
+ ],
+ "trial_on_a_few_volumes": true
+}

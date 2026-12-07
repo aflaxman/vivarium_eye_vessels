@@ -1,0 +1,105 @@
+{
+ "made_up": true,
+ "case": "S2x_within_in_one_score",
+ "for": "S2x: 'both within 0.02 of 0': R less X is within in L and not in U, and the sentence that drawing the physics at random bought nothing is not said",
+ "word": {
+  "S1": "pass",
+  "S2": "pass",
+  "S2x": "no pass and no fail",
+  "S3": "pass",
+  "S4": "pass",
+  "S4-K": "wiring: pass; depth: pass",
+  "S5": "pass"
+ },
+ "word_on_three_seeds": {
+  "S1": "pass",
+  "S2": "pass",
+  "S2x": "no pass and no fail",
+  "S3": "pass",
+  "S4": "pass",
+  "S4-K": "wiring: pass; depth: pass",
+  "S5": "pass"
+ },
+ "word_on_five_seeds": {
+  "S1": null,
+  "S2": null,
+  "S2x": null,
+  "S3": null,
+  "S4": null,
+  "S4-K": null,
+  "S5": null
+ },
+ "two_readings": {
+  "S1": [],
+  "S2": [],
+  "S2x": [],
+  "S3": [],
+  "S4": [],
+  "S4-K": [],
+  "S5": []
+ },
+ "seeds_3_and_4_called_for": {
+  "S1": [],
+  "S2": [],
+  "S2x": [],
+  "S3": [],
+  "S4": [],
+  "S4-K": [],
+  "S5": []
+ },
+ "extra": {
+  "S2x.counts_in": [],
+  "S2x.within_in": [
+   "L"
+  ],
+  "S3.pass_earned_in": [
+   "L"
+  ],
+  "S3.shortcut": true,
+  "S4.word_with_thresholds_from_eye_6006": "pass",
+  "S4.depends_on_where_the_threshold_was_set": false,
+  "S4.tubes_teach_more": false,
+  "S5.passes_on": [
+   "P.large",
+   "K2"
+  ],
+  "S4-K.sign_against_2D-P_differs": [],
+  "S5.sign_against_2D-P_differs": []
+ },
+ "arithmetic": [
+  {
+   "comparison": "R-X.L.all",
+   "d": [
+    0.005,
+    0.005,
+    0.01
+   ],
+   "mean": 0.006666666666666667,
+   "sd": 0.002886751345948129,
+   "mean_plus_2_sd": 0.012440169358562925
+  },
+  {
+   "comparison": "R-X.U.all",
+   "d": [
+    0.01,
+    0.01,
+    0.02
+   ],
+   "mean": 0.013333333333333334,
+   "sd": 0.005773502691896258,
+   "mean_plus_2_sd": 0.02488033871712585
+  },
+  {
+   "comparison": "X-Z.L.all",
+   "d": [
+    0.165,
+    0.155,
+    0.17
+   ],
+   "mean": 0.16333333333333333,
+   "sd": 0.007637626158259733,
+   "mean_plus_2_sd": 0.1786085856498528
+  }
+ ],
+ "why": "S2x: R less X in L is 0.005, 0.005, 0.01: every d_i strictly between -0.02 and +0.02, |mean| + 2 sd = 0.0067 + 0.0058 = 0.0124 <= 0.02: within. In U it is 0.01, 0.01, 0.02 as in the base: 0.02 is not strictly between, not within. 'Both within 0.02 of 0' (protocol, section 5, row S2x) does not hold, and nothing counts: neither sentence of S2x is said. S3: X less Z in L is 0.165, 0.155, 0.17 and still counts: pass, as in the base."
+}

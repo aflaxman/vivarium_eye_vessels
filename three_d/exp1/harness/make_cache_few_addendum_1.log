@@ -1,0 +1,31 @@
+[2026-12-05T06:12:27Z    22.1 s] field 6001: truth in 20.3 s, 130672 class voxels, 1478413 bytes
+[2026-12-05T06:12:31Z    26.1 s] field 6001 random q0: 3.92 s, 1264046 bytes
+[2026-12-05T06:12:33Z    28.4 s] field 6001 random q1: 2.23 s, 1263200 bytes
+[2026-12-05T06:12:34Z    29.7 s] field 6001 random_notail q1: 1.23 s, 1164578 bytes
+[2026-12-05T06:12:53Z    48.4 s] field 6006: truth in 17.6 s, 111901 class voxels, 1364570 bytes
+[2026-12-05T06:12:56Z    52.0 s] field 6006 random q0: 3.49 s, 1359162 bytes
+[2026-12-05T06:12:59Z    54.4 s] field 6006 random_notail q1: 2.24 s, 951319 bytes
+[2026-12-05T06:13:02Z    57.5 s] field 6006 held q0: 3.08 s, 1227159 bytes
+[2026-12-05T06:13:04Z    59.5 s] field 6006 as_built q0: 1.84 s, 1235489 bytes
+[2026-12-05T06:13:05Z    60.9 s] field 6006 fixed q0: 1.28 s, 1346221 bytes
+[2026-12-05T06:13:07Z    62.1 s] opened eye 6001 for the tube table
+[2026-12-05T06:13:08Z    63.2 s] opened eye 6002 for the tube table
+[2026-12-05T06:13:09Z    64.3 s] opened eye 6003 for the tube table
+[2026-12-05T06:13:10Z    65.4 s] opened eye 6004 for the tube table
+[2026-12-05T06:13:11Z    66.5 s] opened eye 6005 for the tube table
+[2026-12-05T06:13:20Z    75.8 s] tube field 7001: 144768 pieces in 14063 tubes
+[2026-12-05T06:13:41Z    96.4 s] field 7001: truth in 19.5 s, 130237 class voxels, 1455747 bytes
+[2026-12-05T06:13:44Z    99.6 s] field 7001 random q0: 3.04 s, 1315166 bytes
+[2026-12-05T06:13:47Z   102.8 s] tube field 7006: 145721 pieces in 13994 tubes
+[2026-12-05T06:14:09Z   124.5 s] field 7006: truth in 20.6 s, 131146 class voxels, 1465733 bytes
+[2026-12-05T06:14:12Z   127.4 s] field 7006 random q0: 2.78 s, 1402491 bytes
+[2026-12-05T06:14:32Z   147.2 s] field 6002: truth in 18.4 s, 117440 class voxels, 1366081 bytes
+[2026-12-05T06:14:36Z   151.1 s] field 6002 random q0: 3.86 s, 1306777 bytes
+[2026-12-05T06:14:54Z   169.5 s] field 6003: truth in 17.2 s, 112210 class voxels, 1323601 bytes
+[2026-12-05T06:14:57Z   173.0 s] field 6003 random_notail q3: 3.35 s, 1114460 bytes
+[2026-12-05T06:15:16Z   191.9 s] field 6004: truth in 17.8 s, 109887 class voxels, 1325289 bytes
+[2026-12-05T06:15:22Z   197.3 s] field 6004 held q0: 5.33 s, 1247994 bytes
+[2026-12-05T06:15:44Z   219.8 s] field 6005: truth in 21.2 s, 118660 class voxels, 1459704 bytes
+[2026-12-05T06:15:48Z   223.9 s] field 6005 fixed q0: 4.0 s, 1370670 bytes
+[2026-12-05T06:15:48Z   223.9 s] done: 14 volumes in the index, 48.0 MB under /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/harness/cache_few; first scan of a field: median 3.7 s of 8; a further scan: median 2.0 s of 6
+exit 0

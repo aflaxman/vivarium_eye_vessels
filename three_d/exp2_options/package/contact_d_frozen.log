@@ -1,0 +1,42 @@
+{
+ "instrument_file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/three_d/exp1/src_octa/src/vivarium_eye_vessels/__init__.py",
+ "started_utc": "2026-12-06T04:01:51Z",
+ "maker_digest": "da11a0aee90f98a8e08533f9c7507b0446be797f8a5a3f377f65213bbb7a3a2c",
+ "seconds_open_eye": 1.79,
+ "scene_legacy": false,
+ "scene_pieces": 83723,
+ "scans": {
+  "random": {
+   "seconds": 10.52,
+   "volume_sha256": "1bef6e403ca089f1ac045dda3d0fbcad158ef55c1f1a16361ee17cfb8134611c",
+   "flow_sha256": "e81ab6f8037aa1d8af6e36a49e8ed6e985e0d166eb5d3cd5bdcd3b2dee7c2422",
+   "tail_sha256": "a53bd244f61a80781dc837fd93552b08776ab9cc008608935d0335699a8c87d0",
+   "noise_sha256": "0f2aa09c6a56905a0f7aa7e8fe34dc63d596245b02f9478bdb3764cf0e24acb0",
+   "shown_sha256": "34c96e714ea6d02aa56bf1301a5819c067c39e7ecc8ad021720071f042136401",
+   "tail_label_sha256": "054c76d56a7a5ca5688cdaa216b72fc1b29531cff71b0c8c1a2afbc289fc2c4a",
+   "mean_byte": 28.350669121147853
+  },
+  "held": {
+   "seconds": 3.33,
+   "volume_sha256": "c74f08f27d9ca70f2e5e822ae809edd15f1ba509c1d683f3754992c37892087d",
+   "flow_sha256": "353f0784cd6b3ee5f8dbacd2dfc2f7f1b92dee99952e65d838cb17272c30d99c",
+   "tail_sha256": "fd29a9ccfb7a149eeeeb9629ce28a386b7e61a06a1724ba4604777835b71e14c",
+   "noise_sha256": "ffd2f0ac14f953cc0eb615dc3cc7d3f0142ae86bcb3159b581cd56b46010646f",
+   "shown_sha256": "34c96e714ea6d02aa56bf1301a5819c067c39e7ecc8ad021720071f042136401",
+   "tail_label_sha256": "7cf651ddd3c87d2e9f11a24a9318501511dba79f6841a1fa21dc1f4acf67205b",
+   "mean_byte": 26.74084235954813
+  },
+  "as_built": {
+   "seconds": 1.86,
+   "volume_sha256": "48a8167f9619a6871ea223c0d5b326b4cd1c34e29a49403e86c6babbf8c05c15",
+   "flow_sha256": "cb005bb586d382509e6fe5850565ebbf95d5b1940c9470e9714f611bd70c7b16",
+   "tail_sha256": "625800a970409a06f35da7873fae79076093b5eff817811315068693e34fc99d",
+   "noise_sha256": "285b195cc760f4555d4e7308c33a14631118886614214ce3bbf1113c5633e819",
+   "shown_sha256": "34c96e714ea6d02aa56bf1301a5819c067c39e7ecc8ad021720071f042136401",
+   "tail_label_sha256": "46352e2765b6602996a74f39fa8279175decd214ccc42d92956e6eb01f81df86",
+   "mean_byte": 37.90791434924688
+  }
+ },
+ "peak_mb": 885.4,
+ "ended_utc": "2026-12-06T04:02:10Z"
+}

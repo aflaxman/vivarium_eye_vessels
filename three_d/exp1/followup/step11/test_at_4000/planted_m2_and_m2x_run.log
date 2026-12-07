@@ -1,0 +1,5 @@
+began Sat Dec  5 16:23:20 UTC 2026
+00_no_fault ['21 passed, 3 deselected in 6.62s'] []
+m2_not_checked_read_from_at_4000 ['1 failed, 20 passed, 3 deselected in 9.96s'] ['test_the_words_at_4000_steps_change_no_step_of_a_row']
+m2x_an_entry_at_4000_read_as_late ['1 failed, 20 passed, 3 deselected in 8.41s'] ['test_the_words_at_4000_steps_change_no_step_of_a_row']
+exit 0 Sat Dec  5 16:23:50 UTC 2026

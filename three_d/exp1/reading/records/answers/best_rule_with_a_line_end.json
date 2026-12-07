@@ -1,0 +1,80 @@
+{
+ "made_up": true,
+ "case": "best_rule_with_a_line_end",
+ "for": "A26 (22 (a)): any other word than rule and digits names no best rule, also a rule's word with something after it: rules/rules.json names rule6 with a line end after it as the best rule of L.capillary, and the scores hold an entry under the key that it makes: S1, which reads that number, cannot be read; S2 does not read it and is given",
+ "word": {
+  "S1": null,
+  "S2": "pass",
+  "S2x": "no pass and no fail",
+  "S3": "pass",
+  "S4": "pass",
+  "S4-K": "wiring: pass; depth: pass",
+  "S5": "pass"
+ },
+ "word_on_three_seeds": {
+  "S1": null,
+  "S2": "pass",
+  "S2x": "no pass and no fail",
+  "S3": "pass",
+  "S4": "pass",
+  "S4-K": "wiring: pass; depth: pass",
+  "S5": "pass"
+ },
+ "word_on_five_seeds": {
+  "S1": null,
+  "S2": null,
+  "S2x": null,
+  "S3": null,
+  "S4": null,
+  "S4-K": null,
+  "S5": null
+ },
+ "two_readings": {
+  "S1": [],
+  "S2": [],
+  "S2x": [],
+  "S3": [],
+  "S4": [],
+  "S4-K": [],
+  "S5": []
+ },
+ "seeds_3_and_4_called_for": {
+  "S1": [],
+  "S2": [],
+  "S2x": [],
+  "S3": [],
+  "S4": [],
+  "S4-K": [],
+  "S5": []
+ },
+ "extra": {
+  "S2x.counts_in": [
+   "L"
+  ],
+  "S2x.within_in": [],
+  "S3.pass_earned_in": [
+   "L"
+  ],
+  "S3.shortcut": true,
+  "S4.word_with_thresholds_from_eye_6006": "pass",
+  "S4.depends_on_where_the_threshold_was_set": false,
+  "S4.tubes_teach_more": false,
+  "S5.passes_on": [
+   "P.large",
+   "K2"
+  ],
+  "S4-K.sign_against_2D-P_differs": [],
+  "S5.sign_against_2D-P_differs": []
+ },
+ "not_read_because": {
+  "S1": "a record has a form that the harness does not write",
+  "S2": null,
+  "S2x": null,
+  "S3": null,
+  "S4": null,
+  "S4-K": null,
+  "S5": null
+ },
+ "arithmetic": [],
+ "why": "rules/rules.json names, as the best rule of L.capillary, the word rule6 with a line end after it, and scores.json holds an entry under the key that this word makes with the numbers that rule6_L.capillary has in the base (L.capillary 0.4). A26, point 22 (a): the name of a best rule is the word rule and digits, and any other word names no best rule. A rule's word with something after it is another word. So the record names no best rule of L.capillary, and S1, which reads the four numbers, cannot be read (FORMAT 2.11). S2 reads L.all and U.all, whose best rules are named and scored: it is read row by row (A26, point 21 (a)) and has the word of the base. A reading that took the start of the word for the name would hold the d_i of the base in S1 and give 'pass'."
+}

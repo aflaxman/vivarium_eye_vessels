@@ -24,7 +24,7 @@ import os
 import subprocess
 import sys
 import warnings
-from collections.abc import Iterator, Mapping
+from collections.abc import Iterator, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -39,6 +39,7 @@ from octa_helpers import (
     PATTERN,
     VEIN,
     Network,
+    capillaries_by_their_beds,
     crossing_of,
     event,
     eye_in_depth,
@@ -46,6 +47,7 @@ from octa_helpers import (
     little_eye,
     network,
     planted,
+    roles,
     scan_with,
     sloped_layer_grid,
     strip,
@@ -1267,6 +1269,17 @@ def test_the_numbers_of_a_row_are_those_of_the_arrays() -> None:
         expected[f"length_mm_bed{code}"] = length_over_the_field(nodes, segments, bed == code)
         by_layer.append([int(of_bed[arrays["layer"] == layer].sum()) for layer in range(12)])
     expected["lumen_units_by_bed_and_layer"] = by_layer
+    # the voxels with lumen by the vessel that has them and by layer, counted plainly:
+    # those of the drawn pieces first, then those of the other pieces by their bed
+    drawn = np.isin(segments["role"].to_numpy(), interchange.TREE_ROLES)
+    owner = np.maximum(arrays["piece"], 0)
+    by_vessel = []
+    for of_group in (drawn, *(~drawn & (bed == code) for code in range(5))):
+        theirs = (lumen > 0) & of_group[owner]
+        by_vessel.append(
+            [int((theirs & (arrays["layer"] == layer)).sum()) for layer in range(12)]
+        )
+    expected["voxels_drawn_and_beds_by_layer"] = by_vessel
     rows = truth.crossings(nodes, segments, meta, arrays)
     expected.update(
         crossings=len(rows),
@@ -1295,6 +1308,11 @@ def test_the_numbers_of_a_row_are_those_of_the_arrays() -> None:
     assert sum(sum(of_bed) for of_bed in by_layer) > measured["lumen_units"]
     assert by_layer[1][0] > 0 and by_layer[0][2] == 0 and by_layer[3][5] > by_layer[3][4]
     assert [type(value) for value in by_layer[0]] == [int] * 12
+    # every voxel with lumen has one vessel, and the widest artery, which rises above
+    # the inner surface, has the voxels with lumen there
+    assert sum(sum(of_group) for of_group in by_vessel) == measured["voxels_lumen"]
+    assert by_vessel[0][0] > 0 and not any(of_group[0] for of_group in by_vessel[1:])
+    assert all(sum(of_group) > 0 for of_group in by_vessel)
     # the arrays of a left eye give the same numbers, and measures no array of its own
     assert (
         truth.measures(nodes, segments, meta, grid, truth.flipped(arrays), CENTRE, FIELD_MM)
@@ -1355,6 +1373,325 @@ def test_the_numbers_of_a_row_are_those_of_the_arrays() -> None:
     counted = truth.measures(*hairs, of_hairs, beside, FIELD_MM)
     assert counted["pieces_without_a_line"] == 2 * 101 and counted["lumen_units"] == 0
     assert counted["voxels_centreline"] == 2 * 100
+
+
+# ----------------------------------------------------------------------------
+# the faults of depth of an eye, planted
+# ----------------------------------------------------------------------------
+# Vessels that lie in layers in which they do not belong, and others in their place,
+# under the flat surfaces: each level along x through the field, with its y (mm), its
+# depth (um), its lumen (um), its kind and its bed. A thin one lies in the middle of a
+# row of A-scans and of a depth cell, so that it has lumen in one voxel of every A-scan
+# along its course; the artery lies whole in the outer plexiform layer, and the vein
+# reaches through the surface of the pigment epithelium.
+OUT_OF_PLACE = {
+    "fibre bed in its layer": (0.455, 12.5, 4.0, CAPILLARY, 0),
+    "fibre bed below its layer": (0.405, 42.5, 4.0, CAPILLARY, 0),
+    "superficial in its place": (0.355, 47.5, 4.0, CAPILLARY, 1),
+    "superficial in the inner nuclear layer": (0.305, 117.5, 4.0, CAPILLARY, 1),
+    "artery in the outer plexiform layer": (0.1055, 150.0, 40.0, ARTERY, 1),
+    "vein at the pigment epithelium": (-0.105, 315.0, 30.0, VEIN, 1),
+    "between beds below the outer plexiform layer": (-0.305, 202.5, 4.0, CAPILLARY, 4),
+    "intermediate in its place": (-0.355, 97.5, 4.0, CAPILLARY, 2),
+    "deep in its place": (-0.405, 122.5, 4.0, CAPILLARY, 3),
+}
+# One capillary more, of the superficial bed: level along y at x = 0.203 mm and at the
+# depth of the axis of the artery, through whose lumen it passes without a junction.
+ACROSS_THE_ARTERY = vessel((0.203, 0.0), 90.0, 4.0, 150.0)
+
+
+def out_of_place(names: Sequence[str] = tuple(OUT_OF_PLACE), across: bool = False) -> Network:
+    """The planted vessels of these names, with the capillary across the artery where
+    it is asked for: a network with a flat layer grid and a description that lists no
+    crossing. A capillary has the role that the format gives one in its bed."""
+    vessels = [
+        vessel((0.0, y_mm), 0.0, lumen_um, depth_um, kind=kind, bed=bed)
+        for y_mm, depth_um, lumen_um, kind, bed in (OUT_OF_PLACE[name] for name in names)
+    ]
+    if across:
+        vessels.append(ACROSS_THE_ARTERY)
+    nodes, segments, meta = network(vessels)
+    capillaries_by_their_beds(segments)
+    return nodes, segments, {**meta, "crossings": []}, flat_layer_grid(meta["field"])
+
+
+def test_lumen_in_a_layer_in_which_its_vessel_does_not_belong_is_counted() -> None:
+    """The faults of depth of an eye that a layer tells, planted and counted: the bed of
+    the nerve fibre layer below that layer, a capillary of the superficial bed in the
+    inner nuclear layer, a drawn artery in the outer plexiform layer, a vessel between
+    beds below it, and a drawn vein through the surface of the pigment epithelium. The
+    row of a scene has the voxels with lumen by the vessel that has them and by layer:
+    one voxel an A-scan for a thin vessel, in the layer of its depth, and for a wide
+    one the voxels of that vessel drawn by itself. Every voxel is counted once, with
+    its widest vessel: a capillary through the lumen of the artery has the voxels that
+    it does not share with it. The lumen of every bed drawn by itself in every layer,
+    which the row has had before, tells the first and the fourth of these faults in
+    units of lumen."""
+    planted = out_of_place(across=True)
+    arrays = truth.volume(*planted, CENTRE, FIELD_MM, A_SCANS)
+    truth.check(arrays, planted[1])
+
+    counted = truth.measures(*planted, arrays, CENTRE, FIELD_MM)
+
+    # the surface of the pigment epithelium lies at 310 um: the axis grows for the vein
+    assert axis_of(arrays) == (truth.FIRST_CELL, truth.CELLS + truth.BLOCK_CELLS)
+    by_vessel = np.array(counted["voxels_drawn_and_beds_by_layer"])
+    assert by_vessel.shape == (6, 12) and by_vessel.sum() == counted["voxels_lumen"]
+    assert [type(voxels) for voxels in counted["voxels_drawn_and_beds_by_layer"][0]] == (
+        [int] * 12
+    )
+
+    def alone(*names: str, across: bool = False) -> dict[str, np.ndarray]:
+        """The truth of some of the planted vessels by themselves, on the same axis."""
+        held = out_of_place([*names, "vein at the pigment epithelium"], across)
+        if "vein at the pigment epithelium" not in names:
+            held = (held[0], held[1][held[1]["kind"] != VEIN], *held[2:])
+        return truth.volume(*held, CENTRE, FIELD_MM, A_SCANS)
+
+    def in_layers(of: dict[str, np.ndarray]) -> list[int]:
+        counts: list[int] = np.bincount(of["layer"][of["lumen"] > 0], minlength=12).tolist()
+        return counts
+
+    expected = np.zeros((6, 12), dtype=np.int64)
+    # the thin vessels: 100 voxels each, one of every A-scan along the field. Of the bed
+    # of the nerve fibre layer one lies in its layer and one in the ganglion cell layer;
+    # of the superficial bed one lies there and one in the inner nuclear layer; the
+    # intermediate and the deep one lie in their places, and the one between beds below
+    # the outer plexiform layer
+    for group, layer in ((1, 1), (1, 2), (2, 2), (2, 4), (3, 3), (4, 4), (5, 6)):
+        expected[group, layer] += A_SCANS
+    for name in OUT_OF_PLACE:
+        if OUT_OF_PLACE[name][2] < 10.0:
+            assert sum(in_layers(alone(name))) == A_SCANS, name
+    # the two drawn vessels, each as it is drawn by itself: the artery whole in the
+    # outer plexiform layer, the vein on either side of the surface at 310 um
+    of_artery = alone("artery in the outer plexiform layer")
+    of_vein = alone("vein at the pigment epithelium")
+    expected[0] = np.add(in_layers(of_artery), in_layers(of_vein))
+    assert in_layers(of_artery) == [0, 0, 0, 0, 0, 3600, 0, 0, 0, 0, 0, 0]
+    assert in_layers(of_vein) == [0, 0, 0, 0, 0, 0, 0, 0, 0, 600, 1200, 0]
+    # the capillary across the artery: 200 voxels by itself, two depth cells of every
+    # A-scan along it, all in the outer plexiform layer; the artery has the ten of them
+    # in which it has lumen too, and none of its own voxels goes to the capillary
+    across = alone(across=True)
+    shared = int(((across["lumen"] > 0) & (of_artery["lumen"] > 0)).sum())
+    assert (in_layers(across)[5], shared) == (2 * A_SCANS, 10)
+    expected[2, 5] = 2 * A_SCANS - shared
+    assert by_vessel.tolist() == expected.tolist()
+
+    # what a README says of it: the voxels of a vessel below the layers in which it
+    # belongs, and the lumen below the outer plexiform layer and at the pigment epithelium
+    assert by_vessel[1, 2:].sum() == 100 and by_vessel[2, 4:].sum() == 100 + 190
+    assert by_vessel[0, 5:].sum() == 3600 + 600 + 1200 == by_vessel[0].sum()
+    assert by_vessel[5, 0] + by_vessel[5, 6:].sum() == 100
+    assert by_vessel[:, 6:].sum() == 100 + 600 + 1200 and by_vessel[:, 10:].sum() == 1200
+    assert by_vessel[:, 0].sum() == 0
+    # and in units of lumen, by the beds drawn alone: the bed of the nerve fibre layer
+    # has half of its lumen below its layer, and the vessel between beds all of it
+    # below the outer plexiform layer
+    by_bed = np.array(counted["lumen_units_by_bed_and_layer"])
+    thin = int(alone("fibre bed below its layer")["lumen"].sum(dtype=np.int64))
+    assert by_bed[0].tolist() == [0, thin, thin, 0, 0, 0, 0, 0, 0, 0, 0, 0] and thin > 0
+    assert by_bed[4].tolist() == [0, 0, 0, 0, 0, 0, thin, 0, 0, 0, 0, 0]
+    # the arrays of a left eye give the same numbers
+    as_left_eye = truth.measures(*planted, truth.flipped(arrays), CENTRE, FIELD_MM)
+    assert as_left_eye == counted
+
+    # arrays in which a voxel with lumen names no piece are not counted without a word
+    for row in (-1, len(planted[1])):
+        astray = arrays["piece"].copy()
+        astray[tuple(np.argwhere(arrays["lumen"])[0])] = row
+        with pytest.raises(ValueError, match="'piece' names no row of the segment table"):
+            truth.measures(*planted, {**arrays, "piece": astray}, CENTRE, FIELD_MM)
+    astray = arrays["layer"].copy()
+    astray[tuple(np.argwhere(arrays["lumen"])[0])] = 12
+    with pytest.raises(ValueError, match="'layer' is above 11 in a voxel with lumen"):
+        truth.measures(*planted, {**arrays, "layer": astray}, CENTRE, FIELD_MM)
+
+
+# A graph that is planted by hand, every coordinate a whole number of 64ths of a mm.
+# A vessel is the places that it passes (x and y in mm, the depth in um), its lumen
+# (um), its kind and whether it is drawn; a place that two vessels have is one node.
+EIGHTH = 0.125
+DRAWN_ARTERY = ([(EIGHTH * n, 0.0, 100.0) for n in range(-3, 4)], 40.0, ARTERY, True)
+# A capillary that leaves the artery at a node of its axis, turns and comes back
+# through its lumen at the next node, 250 um further along its own way.
+LEAVES_AND_COMES_BACK = (
+    [
+        (-0.25, 0.0, 100.0),
+        (-0.25, 0.0625, 100.0),
+        (-0.125, 0.0625, 100.0),
+        (-0.125, 0.015625, 100.0),
+        (-0.125, -0.0625, 100.0),
+    ],
+    6.0,
+    CAPILLARY,
+    False,
+)
+# Two capillaries that meet at a node; two that cross 20 um apart in depth; two that
+# cross 2 um apart in depth without a node, their lumens of 6 um through each other;
+# and two that do so beside the field.
+A_JUNCTION = (
+    ([(0.125, 0.25, 60.0), (0.25, 0.25, 60.0), (0.375, 0.25, 60.0)], 6.0, CAPILLARY, False),
+    ([(0.25, 0.125, 60.0), (0.25, 0.25, 60.0), (0.25, 0.375, 60.0)], 6.0, CAPILLARY, False),
+)
+APART_IN_DEPTH = (
+    ([(0.125, -0.25, 60.0), (0.375, -0.25, 60.0)], 6.0, CAPILLARY, False),
+    ([(0.25, -0.375, 80.0), (0.25, -0.125, 80.0)], 6.0, CAPILLARY, False),
+)
+THROUGH_EACH_OTHER = (
+    ([(-0.375, -0.25, 60.0), (-0.125, -0.25, 60.0)], 6.0, CAPILLARY, False),
+    ([(-0.25, -0.375, 62.0), (-0.25, -0.125, 62.0)], 6.0, CAPILLARY, False),
+)
+BESIDE_THE_FIELD = (
+    ([(0.5625, 0.3125, 60.0), (0.8125, 0.3125, 60.0)], 6.0, CAPILLARY, False),
+    ([(0.6875, 0.1875, 62.0), (0.6875, 0.4375, 62.0)], 6.0, CAPILLARY, False),
+)
+Planted = tuple[list[tuple[float, float, float]], float, int, bool]
+
+
+def graph(vessels: Sequence[Planted]) -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
+    """Planted vessels as the nodes and the segments of a network, with the description
+    of a field of 1 mm about the origin and a margin of 0.4 mm."""
+    drawn_role, capillary_role = roles()
+    places: dict[tuple[float, float, float], int] = {}
+    pieces = []
+    for points, lumen_um, kind, drawn in vessels:
+        ids = [places.setdefault(point, len(places)) for point in points]
+        for a, b in zip(ids, ids[1:]):
+            role = drawn_role if drawn else capillary_role
+            pieces.append((a, b, lumen_um / 2000.0, kind, 1, role))
+    nodes = pd.DataFrame(
+        [(x, y, depth_um / 1000.0) for x, y, depth_um in places], columns=["x", "y", "depth"]
+    )
+    segments = pd.DataFrame(pieces, columns=["a", "b", "radius", "kind", "bed", "role"])
+    return nodes, segments, {"field": {"centre": [0.0, 0.0], "side": 1.0, "margin": 0.4}}
+
+
+def test_vessels_through_each_other_are_counted_on_the_graph() -> None:
+    """Two lumens through each other are one lumen in a drawing, as at a junction, so
+    the two faults of this kind are counted on the graph. A pair of pieces without a
+    node in common whose axes cross in the plane over the field, nearer to each other
+    along depth than their two radii together, is counted once: not where the two
+    vessels meet at a node, not where they cross further apart in depth, and not
+    beside the field. And the length of a vessel that is not drawn inside the lumen of
+    a drawn one is counted without the first stretch of a vessel that leaves it, which
+    begins on its axis."""
+    assert (truth.INSIDE_PART_UM, truth.FIRST_STRETCH_RADII, truth.FIRST_STRETCH_UM) == (
+        2.0,
+        1.2,
+        5.0,
+    )
+
+    def counted(*vessels: Planted) -> tuple[int, float]:
+        found = truth.through_each_other(*graph(vessels), CENTRE, FIELD_MM)
+        assert list(found) == ["pairs_through_each_other", "length_mm_in_drawn_lumen"]
+        pairs, inside_mm = found.values()
+        assert type(pairs) is int and type(inside_mm) is float
+        return pairs, inside_mm
+
+    assert counted(DRAWN_ARTERY) == (0, 0.0)
+    assert counted(*A_JUNCTION) == counted(*APART_IN_DEPTH) == (0, 0.0)
+    assert counted(*THROUGH_EACH_OTHER) == (1, 0.0)
+    assert counted(*BESIDE_THE_FIELD) == (0, 0.0)
+    # the capillary that leaves the artery and comes back through its lumen. It crosses
+    # the axis at a node of the artery, and is counted there with the piece of the
+    # artery that begins at the node, once. Of its first piece, 62.5 um from the node
+    # at which it leaves, the first 20 um lie inside the lumen and are not counted: a
+    # piece begins 0 um from the artery, and the first stretch is 1.2 x 20 + 5 = 29 um.
+    # On its way back it is asked in parts of 1.953 um, 24 in the piece of 46.875 um
+    # and 40 in the piece of 78.125 um, and 2 and 18 of them have their middle nearer
+    # than 20 um to the middle of a part of the artery, which lies 0.992 um beside it
+    pairs, inside_mm = counted(DRAWN_ARTERY, LEAVES_AND_COMES_BACK)
+    assert pairs == 1 and inside_mm == pytest.approx(20 * 0.125 / 64.0, rel=1e-12)
+    assert inside_mm == pytest.approx(0.0390625, rel=1e-12)
+    # with a lumen of 60 um in the place of 40, the first stretch is 41 um, as before
+    # all of the first piece; with one of 160 um it is 101 um, and of the way back the
+    # piece that begins 62.5 um from the artery is not counted either
+    wide = (DRAWN_ARTERY[0], 60.0, ARTERY, True)
+    assert counted(wide, LEAVES_AND_COMES_BACK)[1] > inside_mm
+    wider = (DRAWN_ARTERY[0], 160.0, ARTERY, True)
+    way_back = counted(wider, LEAVES_AND_COMES_BACK)[1]
+    assert way_back == pytest.approx((24 + 40) * 0.125 / 64.0, rel=1e-12)
+    # all of them together: every pair and every length is counted once
+    everything = (
+        DRAWN_ARTERY,
+        LEAVES_AND_COMES_BACK,
+        *A_JUNCTION,
+        *APART_IN_DEPTH,
+        *THROUGH_EACH_OTHER,
+        *BESIDE_THE_FIELD,
+    )
+    assert counted(*everything) == (2, inside_mm)
+    # in a field that holds the crossing beside it, that pair is counted
+    nodes, segments, meta = graph(BESIDE_THE_FIELD)
+    beside = truth.through_each_other(nodes, segments, meta, (0.5, 0.25), FIELD_MM / 2)
+    assert beside == {"pairs_through_each_other": 1, "length_mm_in_drawn_lumen": 0.0}
+    # the planted eye of the layers: the capillary across the artery crosses its axis at
+    # one depth, and 20 of its parts of 2 um lie inside the lumen of 40 um
+    nodes, segments, meta, _ = out_of_place(across=True)
+    of_eye = truth.through_each_other(nodes, segments, meta, CENTRE, FIELD_MM)
+    assert of_eye["pairs_through_each_other"] == 1
+    assert of_eye["length_mm_in_drawn_lumen"] == pytest.approx(0.040, rel=1e-9)
+    nodes, segments, meta, _ = out_of_place()
+    assert truth.through_each_other(nodes, segments, meta, CENTRE, FIELD_MM) == {
+        "pairs_through_each_other": 0,
+        "length_mm_in_drawn_lumen": 0.0,
+    }
+
+
+def test_what_cannot_be_counted_on_a_graph_is_refused_by_name() -> None:
+    """The door of the count on the graph: what the truth refuses of the tables and of
+    a field at the edge of its network, because a piece that the tables lack could
+    cross one that they have; and tables with which the count would take memory
+    without bound, before an array of parts or of pairs is made: more than 40 m of
+    vessel about a field, and pieces that lie on each other in millions of pairs."""
+    nodes, segments, meta = graph(THROUGH_EACH_OTHER)
+    assert truth.through_each_other(nodes, segments, meta, CENTRE, FIELD_MM) == {
+        "pairs_through_each_other": 1,
+        "length_mm_in_drawn_lumen": 0.0,
+    }
+    with pytest.raises(ValueError, match="lack the column 'role'"):
+        truth.through_each_other(nodes, segments.drop(columns="role"), meta, CENTRE, FIELD_MM)
+    with pytest.raises(ValueError, match="lacks its 'field'"):
+        truth.through_each_other(nodes, segments, {}, CENTRE, FIELD_MM)
+    with pytest.raises(ValueError, match="edge of its network on the side of greater x"):
+        truth.through_each_other(nodes, segments, meta, (0.35, 0.0), FIELD_MM)
+    with pytest.raises(ValueError, match="centre_mm is the centre of a field"):
+        truth.through_each_other(nodes, segments, meta, ("0", 0.0), FIELD_MM)
+    not_finite = nodes.assign(depth=[0.06, math.nan, 0.062, 0.062])
+    with pytest.raises(ValueError, match="row 0"):
+        truth.through_each_other(not_finite, segments, meta, CENTRE, FIELD_MM)
+
+    _, capillary_role = roles()
+
+    def lines(count: int, from_x: float, to_x: float, spread_mm: float) -> list[pd.DataFrame]:
+        """So many capillaries of one piece each, level along x between two places, side
+        by side over a width of the field: their nodes and their segments."""
+        y = np.linspace(-spread_mm / 2.0, spread_mm / 2.0, count)
+        ends = pd.DataFrame(
+            {"x": np.repeat([from_x, to_x], count), "y": np.tile(y, 2), "depth": 0.05}
+        )
+        pieces = pd.DataFrame({"a": np.arange(count), "b": count + np.arange(count)})
+        pieces = pieces.assign(radius=0.003, kind=CAPILLARY, bed=1, role=capillary_role)
+        return [ends, pieces]
+
+    # 55,000 capillaries of 0.78 mm side by side: 42.9 m of vessel, which is 21 million
+    # parts of 2 um where 20 million are looked at
+    with pytest.raises(ValueError, match="42,900 mm long in the plane") as refused:
+        truth.through_each_other(*lines(55_000, -0.39, 0.39, 0.8), meta, CENTRE, FIELD_MM)
+    assert "in parts of 2 um, 20,000,000 at the most" in str(refused.value)
+    assert "Places of the network that are not in mm?" in str(refused.value)
+    # 7,000 capillaries of 10 um on one and the same line: every two of them lie within
+    # 12 um of each other, 24 million pairs where 20 million are looked at
+    with pytest.raises(ValueError, match="24,496,500 pairs of parts of pieces") as refused:
+        truth.through_each_other(*lines(7_000, 0.0, 0.01, 0.0), meta, CENTRE, FIELD_MM)
+    assert "among 20,000,000 such pairs at the most" in str(refused.value)
+    # a tenth of them are counted: no two cross, because they run side by side
+    assert truth.through_each_other(*lines(700, 0.0, 0.01, 0.0), meta, CENTRE, FIELD_MM) == {
+        "pairs_through_each_other": 0,
+        "length_mm_in_drawn_lumen": 0.0,
+    }
 
 
 # ----------------------------------------------------------------------------
@@ -2287,11 +2624,12 @@ def test_a_legacy_network_is_refused_before_an_array_is_made(
 # ----------------------------------------------------------------------------
 # Makes, in a process of its own, a dense network of 3 mm as a network of the exchange
 # format, its scene for a preset, and of the scene what a data set makes before its
-# first scan, in that order: the truth, its check, its measures and the counts against
-# the cells, and with the truth dropped the cells. Prints the pieces of the network, the
-# voxels with lumen, and the seconds that the processor worked for the scene, for the
-# truth, for its measures and for the rest, then the same by the clock, and the peak of
-# the process in MB (nan where the system does not keep it).
+# first scan, in that order: the count of the vessels that lie through each other on the
+# graph, the truth, its check, its measures and the counts against the cells, and with
+# the truth dropped the cells. Prints the pieces of the network, the voxels with lumen,
+# and the seconds that the processor worked for the scene, for the count on the graph,
+# for the truth, for its measures and for the rest, then the same by the clock, and the
+# peak of the process in MB (nan where the system does not keep it).
 COST_SCRIPT = """
 import sys, time
 import numpy as np
@@ -2319,6 +2657,8 @@ def done():
 made = build_scene(nodes, segments, meta, from_layer_grid(grid), device)
 done()
 at = made.grid
+through = truth.through_each_other(nodes, segments, meta, at.centre_mm, at.field_mm)
+done()
 arrays = truth.volume(nodes, segments, meta, grid, at.centre_mm, at.field_mm, at.a_scans)
 truth.check(arrays, segments)
 done()
@@ -2337,18 +2677,22 @@ try:
     peak = float(marks[0]) / 1024.0
 except (OSError, IndexError):
     pass
-print(len(segments), measured["voxels_lumen"], *np.diff(worked), *np.diff(clock), peak)
+pairs = through["pairs_through_each_other"]
+print(len(segments), measured["voxels_lumen"], pairs, *np.diff(worked), *np.diff(clock), peak)
 """
 
 
 def test_the_truth_of_a_3mm_scene_in_a_process_of_its_own(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    """A scene of 3 mm on 300 A-scans, of a network of 135,000 pieces, with its truth,
-    its measures and its cells stays under 1.0 GB, the whole process, and the work of
-    the processor for all of it under 60 s. The measures draw every kind and every bed
-    by itself: eight drawings here. The seconds are printed, as the time that the
-    processor worked for the process and, in brackets, by the clock."""
+    """A scene of 3 mm on 300 A-scans, of a network of 135,000 pieces, with the count
+    of its vessels that lie through each other, its truth, its measures and its cells
+    stays under 1.0 GB, the whole process, and the work of the processor for all of it
+    under 60 s. The measures draw every kind and every bed by itself: eight drawings
+    here. The capillaries of the network are lines that cross without a node, so every
+    crossing of two lines of one depth is a pair of pieces through each other. The
+    seconds are printed, as the time that the processor worked for the process and, in
+    brackets, by the clock."""
     ran = subprocess.run(
         [sys.executable, "-c", COST_SCRIPT, "plex_3mm", str(Path(__file__).parent)],
         check=True,
@@ -2357,19 +2701,23 @@ def test_the_truth_of_a_3mm_scene_in_a_process_of_its_own(
         env=os.environ,
     )
 
-    pieces, voxels, *seconds, peak_mb = (float(number) for number in ran.stdout.split())
-    work, by_clock = seconds[:4], seconds[4:]
+    pieces, voxels, pairs, *seconds, peak_mb = (
+        float(number) for number in ran.stdout.split()
+    )
+    work, by_clock = seconds[:5], seconds[5:]
 
     with capsys.disabled():
         print(
             f"\nplex_3mm, {pieces:,.0f} pieces, {voxels:,.0f} voxels with lumen: scene "
-            f"built in {work[0]:.1f} s ({by_clock[0]:.1f} s by the clock), the truth "
-            f"drawn and checked in {work[1]:.1f} s ({by_clock[1]:.1f} s), its measures "
-            f"in {work[2]:.1f} s ({by_clock[2]:.1f} s), the counts against the cells, "
-            f"the digest and the cells in {work[3]:.1f} s ({by_clock[3]:.1f} s), peak "
-            f"of the process {peak_mb:.0f} MB"
+            f"built in {work[0]:.1f} s ({by_clock[0]:.1f} s by the clock), the vessels "
+            f"through each other counted in {work[1]:.1f} s ({by_clock[1]:.1f} s; "
+            f"{pairs:,.0f} pairs), the truth drawn and checked in {work[2]:.1f} s "
+            f"({by_clock[2]:.1f} s), its measures in {work[3]:.1f} s ({by_clock[3]:.1f} "
+            f"s), the counts against the cells, the digest and the cells in "
+            f"{work[4]:.1f} s ({by_clock[4]:.1f} s), peak of the process {peak_mb:.0f} MB"
         )
-    assert pieces > 130_000 and voxels > 300_000 and len(by_clock) == 4
+    assert pieces > 130_000 and voxels > 300_000 and len(by_clock) == 5
+    assert pairs > 4_000
     assert sum(work) < 60.0
     if sum(by_clock) > 60.0:
         warnings.warn(

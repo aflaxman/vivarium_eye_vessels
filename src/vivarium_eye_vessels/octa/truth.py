@@ -11,6 +11,7 @@ and from nothing else: of a preset it takes the field and the number of A-scans.
     arrays["lumen"][k, i, j] / UNITS            # the share of the voxel that is lumen
     arrays["piece"][k, i, j]                    # row of the widest piece with lumen in it
     numbers = measures(nodes, segments, meta, layer_grid, arrays, centre_mm, field_mm)
+    through = through_each_other(nodes, segments, meta, centre_mm, field_mm)
     rows = crossings(nodes, segments, meta, arrays)
     written = flipped(arrays)                   # as an eye is written as a left eye
     digest(written)
@@ -83,6 +84,23 @@ side for the arrays of a left eye.
 the arrays, and the lumen and the length of every kind and every bed drawn by itself.
 "The wider has it" gives a voxel to one piece, so a sum of ``lumen`` over the voxels
 of a bed is not the volume of that bed; the volume of a bed is the bed drawn alone.
+One table is of the voxels as the wider has them and needs no drawing: the voxels with
+lumen in every layer, of the drawn arteries and veins and of the vessels of every bed
+that are not drawn (``voxels_drawn_and_beds_by_layer``). It says where a network has
+lumen in a layer in which that vessel does not belong.
+
+**Vessels through each other** (:func:`through_each_other`). A network of an eye can
+have vessels whose lumens lie through each other; the truth shows them as they are, and
+in a drawing two such lumens are one lumen, as at a junction. Two counts tell them on
+the graph of the network, without a volume, by the rules with which the capillary beds
+are measured: the pairs of pieces without a node in common whose axes cross in the plane
+over the field with their lumens through each other at that point, whatever their kinds;
+and the length of the vessels that are not drawn that lies inside the lumen of a drawn
+artery or vein, asked in parts of ``INSIDE_PART_UM`` = 2 um, without the first stretch
+of a vessel that leaves a drawn one (``FIRST_STRETCH_RADII`` = 1.2 radii of the drawn
+vessel and ``FIRST_STRETCH_UM`` = 5 um along the vessels that are not drawn). Neither
+counts two vessels that run inside each other without their axes crossing where neither
+is drawn.
 
 **What is refused.** ``ValueError`` names it: tables without a column that is read, a
 description without its field, a layer file without one of the eleven surfaces, shifts
@@ -91,6 +109,9 @@ more than ``MOST_CELLS`` cells, and what
 :func:`~vivarium_eye_vessels.octa.tubes.check_tubes` refuses, which has no depth axis
 either. :func:`measures` refuses arrays that are not on the grid of the centre and the
 field that it is given, and :func:`crossings` a listed place that is no finite number.
+:func:`through_each_other` refuses a field at the edge of its network as a volume does,
+tables without the role of a piece, and pieces about a field that it would have to ask
+in more than 20 million parts or pairs of parts.
 The three functions that take the arrays of a volume file from whoever read one,
 :func:`measures`, :func:`crossings` and :func:`flipped`, refuse what is no such set of
 arrays, by the name of the first array: what is no mapping, a missing array, an array of
@@ -117,6 +138,9 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
+from scipy import sparse
+from scipy.sparse import csgraph
+from scipy.spatial import cKDTree
 
 from vivarium_eye_vessels.octa import acquire, compose, raster, tubes
 from vivarium_eye_vessels.octa.acquire import Shot
@@ -147,7 +171,38 @@ VOLUME_TOLERANCE = 0.01
 # have inside it, um: about that of a capillary.
 THIN_LUMEN_UM = 6.0
 
+# Whether a vessel that is not drawn lies inside the lumen of a drawn one is asked in
+# parts of its axis of at most this length in the plane, um. And the first stretch of a
+# vessel that leaves a drawn one, which begins on its axis and is no fault: so many radii
+# of the drawn vessel and so many um along the vessels that are not drawn.
+INSIDE_PART_UM = 2.0
+FIRST_STRETCH_RADII = 1.2
+FIRST_STRETCH_UM = 5.0
+
 _UM_PER_MM = 1000.0
+# The two rules by which vessels that lie through each other are counted on the graph of
+# a network (``through_each_other``) compute in mm. Two axes are asked whether they cross
+# in parts of at most the first length in the plane, and a piece that is shorter in the
+# plane than the second crosses nothing.
+_CROSSING_PART_MM = 0.012
+_LEAST_IN_THE_PLANE_MM = 1e-7
+_PART_MM = INSIDE_PART_UM / _UM_PER_MM
+_FIRST_STRETCH_MM = FIRST_STRETCH_UM / _UM_PER_MM
+# The lumens at which the drawn vessels are sorted into classes, um: a part of an axis
+# is held against the nearest part of a drawn vessel of each class.
+_HOST_LUMENS_UM = (15.0, 25.0, 40.0, 70.0, 120.0)
+# How far the way along the vessels that are not drawn is followed from a drawn vessel,
+# mm; and no vessel between two nodes is taken to have no length: so many mm are added
+# to each.
+_FOLLOWED_MM = 0.5
+_NO_VESSEL_OF_NO_LENGTH_MM = 1e-9
+# What the two rules look at at the most: the parts of 2 um of all pieces about a
+# field, which is 40 m of vessel, and the pairs of parts of 12 um that lie near enough
+# to cross. A field of 6 mm of an eye has less than a tenth of either. And how many
+# parts, or pairs, are looked at at a time.
+_MOST_PARTS = 20_000_000
+_MOST_PAIRS = 20_000_000
+_AT_A_TIME = 1_000_000
 # The largest shift of an A-scan that a file of a scan holds, fine pixels.
 _MOST_SHIFT_PX = 127
 # A plane of one A-scan: the door of the tubes asks for one, and the pieces of a
@@ -1119,6 +1174,37 @@ def _counts_of_crossings(rows: list[dict[str, Any]]) -> dict[str, int]:
     }
 
 
+def _by_drawn_and_beds(
+    arrays: Mapping[str, np.ndarray], segments: pd.DataFrame
+) -> list[list[int]]:
+    """The voxels with lumen in every layer, by the vessel that has the voxel: six lists
+    of twelve whole numbers. The first is of the voxels whose ``piece`` is a piece of a
+    drawn artery or vein, the five others of those whose piece is not drawn, by its bed.
+    Every voxel with lumen is in one list. Arrays in which ``piece`` names no row of the
+    segment table in a voxel with lumen, or ``layer`` none of the twelve, are refused:
+    they would be counted without a word."""
+    drawn = np.isin(segments["role"].to_numpy(), interchange.TREE_ROLES)
+    group = np.where(drawn, 0, 1 + segments["bed"].to_numpy().astype(np.int64))
+    layers = len(_SURFACES) + 1
+    counted = np.zeros((1 + len(_BEDS)) * layers, dtype=np.int64)
+    for lumen, piece, layer in zip(arrays["lumen"], arrays["piece"], arrays["layer"]):
+        has = lumen > 0
+        if not has.any():
+            continue
+        rows = piece[has]
+        if int(rows.min()) < 0 or int(rows.max()) >= len(group):
+            _refuse(
+                "piece",
+                f"names no row of the segment table of {len(group)} rows in a voxel with "
+                "lumen",
+            )
+        in_layer = layer[has]
+        if int(in_layer.max()) >= layers:
+            _refuse("layer", f"is above {len(_SURFACES)} in a voxel with lumen")
+        counted += np.bincount(group[rows] * layers + in_layer, minlength=len(counted))
+    return [[int(voxels) for voxels in of_group] for of_group in counted.reshape(-1, layers)]
+
+
 def measures(
     nodes: pd.DataFrame,
     segments: pd.DataFrame,
@@ -1140,6 +1226,15 @@ def measures(
     ``centreline_voxels_below_half`` and ``centreline_voxels_without_lumen``;
     ``lumen_units``, ``lumen_units_in_vessel`` and ``lumen_mm3`` (units times the
     volume of a voxel over ``UNITS``).
+
+    From the arrays and the roles of the segment table, without a drawing:
+    ``voxels_drawn_and_beds_by_layer`` (six lists of twelve whole numbers: the voxels
+    with lumen in each ``layer``, by the vessel that has the voxel, which is its
+    ``piece``: first those of the drawn arteries and veins, the pieces of the roles
+    ``interchange.TREE_ROLES``, then those of the pieces that are not drawn, by their
+    bed 0 to 4). Every voxel with lumen is in one list, so the six add up to
+    ``voxels_lumen``: it is where the labels of the volume lie among the layers, and a
+    thin vessel does not have the voxels that it shares with a wider one.
 
     From the pieces drawn again, each kind and each bed by itself, on the grid of the
     truth: ``lumen_mm3_artery``, ``lumen_mm3_vein``, ``lumen_mm3_capillary`` and
@@ -1226,6 +1321,7 @@ def measures(
     # the two maps of truth values are let go before the tubes are drawn again: every
     # drawing lays arrays of its own on the voxels
     del has, on_line
+    made["voxels_drawn_and_beds_by_layer"] = _by_drawn_and_beds(arrays, segments)
 
     top_um = raster.DZ_UM * first_cell
 
@@ -1759,6 +1855,275 @@ def crossings(
             )
         made.append(crossing)
     return made
+
+
+# ----------------------------------------------------------------------------
+# vessels through each other, on the graph of a network
+# ----------------------------------------------------------------------------
+def _cut(length_mm: np.ndarray, step_mm: float) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Pieces of these lengths in the plane, cut into parts of at most ``step_mm``: for
+    every part the place of its piece among the lengths, its number among the parts of
+    its piece, and the number of those parts."""
+    count = np.maximum(1, np.ceil(length_mm / step_mm).astype(np.int64))
+    owner = np.repeat(np.arange(len(count)), count)
+    number = np.arange(int(count.sum())) - np.repeat(np.cumsum(count) - count, count)
+    return owner, number, np.repeat(count, count)
+
+
+def _pairs_through(
+    ends_mm: np.ndarray,
+    radius_mm: np.ndarray,
+    joined: np.ndarray,
+    rows: np.ndarray,
+    field: tuple[float, float, float],
+) -> int:
+    """The pairs of the pieces ``rows`` without a node in common whose axes cross in the
+    plane over a field, its border included, with the two axes nearer to each other
+    along depth at that point than the two radii together. ``field`` is the centre of
+    the field and half its side, mm. More than ``_MOST_PAIRS`` pairs of parts near
+    enough to cross are refused before they are listed."""
+    if len(rows) < 2:
+        return 0
+    centre_x, centre_y, half = field
+    start = ends_mm[rows, 0, :]
+    along = ends_mm[rows, 1, :] - start
+    with np.errstate(under="ignore"):
+        owner, number, of = _cut(np.hypot(along[:, 0], along[:, 1]), _CROSSING_PART_MM)
+        first = start[owner] + (number / of)[:, None] * along[owner]
+        second = start[owner] + ((number + 1) / of)[:, None] * along[owner]
+        tree = cKDTree((first[:, :2] + second[:, :2]) / 2.0)
+    # two parts of at most that length which cross have their middles this near
+    reach = _CROSSING_PART_MM * 1.0001
+    near = (int(tree.count_neighbors(tree, reach)) - len(owner)) // 2
+    if near > _MOST_PAIRS:
+        raise ValueError(
+            f"Over the field of {2.0 * half:g} mm about ({centre_x:g}, {centre_y:g}), "
+            f"{near:,} pairs of parts of pieces lie within "
+            f"{_UM_PER_MM * _CROSSING_PART_MM:g} um of each other in the plane; vessels "
+            f"through each other are looked for among {_MOST_PAIRS:,} such pairs at the "
+            "most. Pieces of the network that lie on each other?"
+        )
+    pairs = tree.query_pairs(reach, output_type="ndarray")
+    piece = rows[owner]
+    found = 0
+    for begin in range(0, len(pairs), _AT_A_TIME):
+        i, j = pairs[begin : begin + _AT_A_TIME].T
+        one, other = piece[i], piece[j]
+        apart = one != other
+        for end in (0, 1):
+            apart &= (joined[one, end] != joined[other, 0]) & (
+                joined[one, end] != joined[other, 1]
+            )
+        i, j, one, other = i[apart], j[apart], one[apart], other[apart]
+        with np.errstate(divide="ignore", invalid="ignore", under="ignore"):
+            rx, ry = second[i, 0] - first[i, 0], second[i, 1] - first[i, 1]
+            sx, sy = second[j, 0] - first[j, 0], second[j, 1] - first[j, 1]
+            across = rx * sy - ry * sx
+            qx, qy = first[j, 0] - first[i, 0], first[j, 1] - first[i, 1]
+            t = (qx * sy - qy * sx) / across
+            u = (qx * ry - qy * rx) / across
+            # a crossing at the very end of a part is that of the part that begins there
+            hit = (across != 0.0) & (t >= 0.0) & (t < 1.0) & (u >= 0.0) & (u < 1.0)
+            i, j, one, other, t, u = i[hit], j[hit], one[hit], other[hit], t[hit], u[hit]
+            x, y = first[i, 0] + t * rx[hit], first[i, 1] + t * ry[hit]
+            depth_one = first[i, 2] + t * (second[i, 2] - first[i, 2])
+            depth_other = first[j, 2] + u * (second[j, 2] - first[j, 2])
+            gap = np.abs(depth_one - depth_other) - radius_mm[one] - radius_mm[other]
+        over_field = (np.abs(x - centre_x) <= half) & (np.abs(y - centre_y) <= half)
+        found += int((over_field & (gap < 0.0)).sum())
+    return found
+
+
+def _length_in_drawn_lumen(
+    ends_mm: np.ndarray,
+    radius_mm: np.ndarray,
+    joined: np.ndarray,
+    nodes: int,
+    drawn: np.ndarray,
+    of_field: np.ndarray,
+    hosts: list[tuple[np.ndarray, float]],
+    field: tuple[float, float, float],
+) -> float:
+    """The length of axis in space, mm, of the pieces that are not drawn that lies over
+    a field, its border included, and inside the lumen of a drawn piece, without the
+    first stretch of a vessel that leaves a drawn one. ``of_field`` are the rows of the
+    pieces that are not drawn and reach the field, ``hosts`` for every class of lumen
+    the rows of its drawn pieces that can be the nearest to a place of the field within
+    the widest radius of the class, with that radius, and ``field`` the centre of the
+    field and half its side, mm."""
+    if not len(of_field) or not hosts:
+        return 0.0
+    centre_x, centre_y, half = field
+    along = ends_mm[:, 1, :] - ends_mm[:, 0, :]
+    with np.errstate(under="ignore"):
+        plane = np.hypot(along[:, 0], along[:, 1])
+        in_space = np.sqrt(plane * plane + along[:, 2] * along[:, 2])
+    # how far every node lies, along the vessels that are not drawn, from the nearest
+    # node at which one of them meets a drawn piece
+    made = ~drawn
+    ways = sparse.coo_matrix(
+        (in_space[made] + _NO_VESSEL_OF_NO_LENGTH_MM, (joined[made, 0], joined[made, 1])),
+        shape=(nodes, nodes),
+    ).tocsr()
+    at_drawn = np.bincount(joined[drawn].reshape(-1), minlength=nodes) > 0
+    at_made = np.bincount(joined[made].reshape(-1), minlength=nodes) > 0
+    leaves = np.flatnonzero(at_drawn & at_made)
+    from_drawn = np.full(nodes, np.inf)
+    if len(leaves):
+        from_drawn = csgraph.dijkstra(
+            ways, directed=False, indices=leaves, min_only=True, limit=_FOLLOWED_MM
+        )
+    # the drawn pieces of every class in parts: the middles of the parts as a tree, with
+    # the radius of each part and the widest of the class
+    classes = []
+    for of_class, widest in hosts:
+        owner, number, of = _cut(plane[of_class], _PART_MM)
+        piece = of_class[owner]
+        with np.errstate(under="ignore"):
+            middle = ends_mm[piece, 0, :] + ((number + 0.5) / of)[:, None] * along[piece]
+        classes.append((cKDTree(middle), radius_mm[piece], widest))
+    # the pieces that are not drawn, so many parts at a time: how many parts of each
+    # lie over the field and inside a drawn lumen
+    parts = np.maximum(1, np.ceil(plane[of_field] / _PART_MM).astype(np.int64))
+    inside = np.zeros(len(radius_mm), dtype=np.int64)
+    ends_at = np.cumsum(parts)
+    begin = 0
+    while begin < len(of_field):
+        budget = (int(ends_at[begin - 1]) if begin else 0) + _AT_A_TIME
+        end = max(begin + 1, int(np.searchsorted(ends_at, budget, side="right")))
+        some = of_field[begin:end]
+        begin = end
+        owner, number, of = _cut(plane[some], _PART_MM)
+        piece = some[owner]
+        with np.errstate(under="ignore"):
+            point = ends_mm[piece, 0, :] + ((number + 0.5) / of)[:, None] * along[piece]
+        over = np.abs(point[:, 0] - centre_x) <= half
+        over &= np.abs(point[:, 1] - centre_y) <= half
+        piece, point = piece[over], point[over]
+        from_a_drawn = np.minimum(from_drawn[joined[piece, 0]], from_drawn[joined[piece, 1]])
+        within = np.zeros(len(piece), dtype=bool)
+        for tree, of_part, widest in classes:
+            distance, nearest = tree.query(point, distance_upper_bound=widest)
+            there = np.flatnonzero(np.isfinite(distance))
+            host = of_part[nearest[there]]
+            beyond = from_a_drawn[there] > FIRST_STRETCH_RADII * host + _FIRST_STRETCH_MM
+            within[there[(distance[there] < host) & beyond]] = True
+        inside += np.bincount(piece[within], minlength=len(inside))
+    counted = np.flatnonzero(inside)
+    of_each = in_space[counted] / np.maximum(1, np.ceil(plane[counted] / _PART_MM))
+    return float((of_each * inside[counted]).sum())
+
+
+def through_each_other(
+    nodes: pd.DataFrame,
+    segments: pd.DataFrame,
+    meta: Mapping[str, Any],
+    centre_mm: tuple[float, float],
+    field_mm: float,
+) -> dict[str, Any]:
+    """Vessels of a network that lie through each other over a field, by two rules on
+    its graph: two numbers of the row of a scene that no drawing gives, because in a
+    drawing two lumens through each other are one lumen, as at a junction.
+
+    ``pairs_through_each_other`` is the number of pairs of pieces without a node in
+    common whose axes cross in the plane over the field, its border included, and whose
+    lumens lie through each other there: at the point where the axes cross, the two axes
+    are nearer to each other along depth than the two lumen radii together. Every two
+    pieces are such a pair, whatever their kinds. A crossing at the very end of a piece
+    is counted with the piece that begins there, so that a vessel of several pieces is
+    crossed once, and a piece that runs along the beam, shorter in the plane than a
+    tenth of a nanometre, crosses nothing.
+
+    ``length_mm_in_drawn_lumen`` is the length of axis, in space and in mm, of the
+    pieces that are not drawn that lies over the field and inside the lumen of a drawn
+    artery or vein, which is a piece of the roles ``interchange.TREE_ROLES``. Both are
+    asked in parts of at most 2 um of their length in the plane. A part of a piece
+    that is not drawn is inside where its middle lies nearer in space to the middle of
+    a part of a drawn piece than the lumen radius of that piece: of the nearest such
+    part among the drawn pieces of a like lumen (under 15 um, and from 15, 25, 40, 70
+    and 120 um). A vessel that leaves a drawn vessel begins on its axis, which is no
+    fault: a part counts only where it lies further along the vessels that are not
+    drawn, from the nearest node at which one of them meets a drawn piece, than 1.2
+    radii of the drawn piece and 5 um.
+
+    These are the rules by which the measures of the capillary beds count lumens that
+    run through lumens (``crossings_without_a_junction`` and ``inside_drawn_lumens``
+    of ``vnv.capillary_anatomy``), on the field of a truth and with every piece of the
+    tables that can reach it; tests hold the two against each other. Neither counts two
+    vessels that run inside each other without their axes crossing in the plane where
+    neither is drawn. The lumen that an artery and a vein both hold is a number of
+    :func:`measures`, which draws them.
+
+    ``ValueError`` names what is refused: tables without a column that is read, pieces
+    that cannot be drawn as tubes, a description without its field and a field at the
+    edge of its network, as :func:`volume` refuses them, because a piece that the tables
+    lack could cross one that they have; and pieces that would have to be asked in more
+    than 20 million parts of 2 um, which is 40 m of vessel about a field, or in more
+    than 20 million pairs of parts near enough to cross.
+    """
+    centre_x, centre_y, side, _ = _pattern(centre_mm, field_mm, 1)
+    joined = _joined(nodes, segments, (*_SEGMENT_COLUMNS, "role"))
+    pieces = _tubes(nodes, segments, centre_x, centre_y, side)
+    tubes.check_tubes(pieces, _ONE_A_SCAN)
+    _check_edge(meta, (centre_x, centre_y, side, 1), pieces.ends_um, pieces.radius_um, 0.0)
+    ends_mm = nodes[list(_NODE_COLUMNS)].to_numpy(dtype=np.float64)[joined]
+    radius_mm = segments["radius"].to_numpy(dtype=np.float64)
+    drawn = np.isin(segments["role"].to_numpy(), interchange.TREE_ROLES)
+    half = side / 2.0
+    low, high = ends_mm[:, :, :2].min(axis=1), ends_mm[:, :, :2].max(axis=1)
+    middle = np.array([centre_x, centre_y])
+
+    def reaching(beyond: np.ndarray | float) -> np.ndarray:
+        """Whether the axis of every piece can come within so many mm of the field."""
+        grown = np.asarray(beyond, dtype=np.float64).reshape(-1, 1)
+        met: np.ndarray = (high + grown >= middle - half) & (low - grown <= middle + half)
+        return met.all(axis=1)
+
+    reaches = reaching(0.0)
+    # the drawn pieces by the classes of their lumen: of each class those whose own
+    # lumen reaches the field say how wide the class is there, and every piece of the
+    # class within that distance of the field can be the nearest to a place of it
+    lumen_um = 2.0 * _UM_PER_MM * radius_mm
+    with_lumen = drawn & reaching(radius_mm)
+    edges = (0.0, *_HOST_LUMENS_UM, math.inf)
+    hosts = []
+    for least, under in zip(edges, edges[1:]):
+        of_class = drawn & (lumen_um >= least) & (lumen_um < under)
+        if (of_class & with_lumen).any():
+            widest = float(radius_mm[of_class & with_lumen].max())
+            hosts.append((np.flatnonzero(of_class & reaching(widest)), widest))
+    looked_at = reaches.copy()
+    for of_class, _ in hosts:
+        looked_at[of_class] = True
+    with np.errstate(under="ignore"):
+        along = ends_mm[:, 1, :2] - ends_mm[:, 0, :2]
+        plane = np.hypot(along[:, 0], along[:, 1])
+    parts = float(np.maximum(1.0, np.ceil(plane[looked_at] / _PART_MM)).sum())
+    if parts > _MOST_PARTS:
+        raise ValueError(
+            f"The pieces of the network about the field of {side:g} mm at ({centre_x:g}, "
+            f"{centre_y:g}) are {float(plane[looked_at].sum()):,.0f} mm long in the "
+            f"plane; vessels through each other are looked for in parts of "
+            f"{_UM_PER_MM * _PART_MM:g} um, {_MOST_PARTS:,} at the most. Places of the "
+            "network that are not in mm?"
+        )
+    field = (centre_x, centre_y, half)
+    crossing = np.flatnonzero(reaches & (plane > _LEAST_IN_THE_PLANE_MM))
+    return {
+        "pairs_through_each_other": _pairs_through(
+            ends_mm, radius_mm, joined, crossing, field
+        ),
+        "length_mm_in_drawn_lumen": _length_in_drawn_lumen(
+            ends_mm,
+            radius_mm,
+            joined,
+            len(nodes),
+            drawn,
+            np.flatnonzero(reaches & ~drawn),
+            hosts,
+            field,
+        ),
+    }
 
 
 # ----------------------------------------------------------------------------

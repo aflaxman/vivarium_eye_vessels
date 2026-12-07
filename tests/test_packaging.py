@@ -226,13 +226,19 @@ def test_the_command_of_the_octa_data_sets_is_declared() -> None:
 def test_the_truth_in_depth_adds_no_requirement_no_script_and_no_data_file() -> None:
     """The two modules of the truth in depth of an OCTA data set compute with what the
     package required before them, and the command of the data sets writes it: the
-    package has no requirement, no console script and no data file more for it."""
+    package has no requirement, no console script and no data file more for it. The
+    rule of the tubes computes with numpy alone; the truth of a scene reads tables with
+    pandas and counts the vessels that lie through each other on the graph of a network
+    with the search trees and the shortest ways of scipy, with which the instrument
+    computed before."""
     rule, of_a_scene = SOURCE / "octa" / "tubes.py", SOURCE / "octa" / "truth.py"
     assert rule.is_file() and of_a_scene.is_file()
     assert third_party_imports(rule) == {"numpy"}
-    assert third_party_imports(of_a_scene) == {"numpy", "pandas"}
+    assert third_party_imports(of_a_scene) == {"numpy", "pandas", "scipy"}
     declared = distribution_names(SETUP["INSTALL_REQUIREMENTS"])
-    assert {"numpy", "pandas"} <= declared
+    assert {"numpy", "pandas", "scipy"} <= declared
+    before = [SOURCE / "octa" / f"{module}.py" for module in ("acquire", "randomise")]
+    assert all("scipy" in third_party_imports(module) for module in before)
     writing = (SOURCE / "octa" / "dataset.py").read_text(encoding="utf-8")
     assert "truth.volume(" in writing and "truth.shown(" in writing
     of_the_instrument = [

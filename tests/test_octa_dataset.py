@@ -104,7 +104,7 @@ from vivarium_eye_vessels.retina import layers as layer_model
 from vivarium_eye_vessels.retina import network as provenance
 from vivarium_eye_vessels.retina import plexus, wiring
 from vivarium_eye_vessels.retina.dataset import DatasetError, UnusableDirectory
-from vivarium_eye_vessels.vnv import capillary_report
+from vivarium_eye_vessels.vnv import capillary_anatomy, capillary_report
 
 # The small pattern in the place of that of a preset, as the params of a run give it.
 SMALL = {"presets": {"angiovue_3mm": dict(PATTERN)}}
@@ -2698,9 +2698,22 @@ def test_a_run_without_networks_grows_its_eye_and_makes_its_network(
     assert (of_scene["a_scans"], of_scene["pitch_um"], of_scene["lines"]) == (100, 10.0, 4)
     for name, value in truth.measures(*kept, in_truth, centre, of_scene["field_mm"]).items():
         in_row = of_scene[name]
-        if name == "lumen_units_by_bed_and_layer":
+        if name in ("lumen_units_by_bed_and_layer", "voxels_drawn_and_beds_by_layer"):
             in_row = json.loads(in_row)
         assert in_row == value or (in_row is None and math.isnan(value)), name
+    # the vessels of the grown eye that lie through each other are counted on the graph
+    # of the network of the files, by the rules with which the capillary beds are
+    # measured. The network of a grown eye is of the field of its scene, so the two
+    # numbers of the row are those that the measures of the beds give of the network
+    through = truth.through_each_other(nodes, segments, meta, centre, of_scene["field_mm"])
+    assert through == {name: of_scene[name] for name in through}
+    of_the_beds = capillary_anatomy.network(*kept)
+    crossed = capillary_anatomy.crossings_without_a_junction(of_the_beds)
+    assert of_scene["pairs_through_each_other"] == int(crossed["at_one_depth"].sum())
+    assert of_scene["length_mm_in_drawn_lumen"] == pytest.approx(
+        capillary_anatomy.inside_drawn_lumens(of_the_beds)["made_mm"], rel=1e-9
+    )
+    assert of_scene["pairs_through_each_other"] > 0
     listed = truth.crossings(nodes, segments, meta, in_truth)
     assert len(listed) == of_scene["crossings"] == len(of_scene["crossing_rows"])
     assert len(pd.read_parquet(out / "crossings.parquet")) == len(listed)
@@ -2748,6 +2761,12 @@ def test_a_run_without_networks_grows_its_eye_and_makes_its_network(
         "The eyes have faults of depth, and the truth shows them as they are; none is "
         "mended." in of_depth
     )
+    # and it says which faults the grown eye has, in the numbers of the row of its scene:
+    # the superficial capillaries of this eye reach below the inner plexiform layer, and
+    # vessels of it cross with their lumens through each other
+    assert said_of_voxels_and_vessels([of_scene]) in of_depth
+    by_vessel = np.array(json.loads(of_scene["voxels_drawn_and_beds_by_layer"]))
+    assert by_vessel.sum() == of_scene["voxels_lumen"] and by_vessel[2, 4:].sum() > 100
     # what the data dictionary says of the pathway of a piece is read from its sentence
     # and holds of the network of a grown eye: only a piece of the roles that the
     # sentence names belongs to a pathway, and not every piece of those roles does
@@ -5946,13 +5965,17 @@ def test_a_pitch_too_fine_for_the_readme_is_a_usage_error_before_an_eye_is_grown
     assert job.run.settings["truth"] == {"written": False}
 
 
-def test_a_scene_whose_truth_cannot_be_drawn_stops_the_run_by_name(tmp_path: Path) -> None:
+def test_a_scene_whose_truth_cannot_be_drawn_stops_the_run_by_name(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     """What the scene of the instrument takes and the truth in depth does not is found
     when the truth of the scene is drawn: lumens that need a depth axis of more cells
-    than a volume may have, and a field at the edge of its network, where a piece whose
-    middle lies outside field and margin could reach in. The run stops as an error of
-    the run, with a sentence that names the scene, its network and what asks too much.
-    What was written stays, and with the network mended the same command goes on."""
+    than a volume may have, a field at the edge of its network, where a piece whose
+    middle lies outside field and margin could reach in, and pieces that lie on each
+    other in more places than the count of the vessels through each other looks at.
+    The run stops as an error of the run, with a sentence that names the scene, its
+    network and what asks too much. What was written stays, and with the network
+    mended the same command goes on."""
     given = tmp_path / "networks"
     given.mkdir()
     level = vessel((0.0, 0.1), 10.0, 40.0, 40.0, kind=1)
@@ -6006,6 +6029,20 @@ def test_a_scene_whose_truth_cannot_be_drawn_stops_the_run_by_name(tmp_path: Pat
     assert result.exit_code == 1 and isinstance(result.exception, SystemExit)
     assert "lies at the edge of its network" in sentences(result.output)
     assert "Traceback" not in result.output
+    assert sorted(path.name for path in out.iterdir()) == ["networks", "run.json"]
+
+    # two vessels that cross, with the bound of the count on the graph lowered to three
+    # pairs of parts that lie near enough to cross: more than the count looks at
+    saved(given, "e00003_ffovea", network([level, vessel((0.1, 0.0), 80.0, 8.0, 150.0)]))
+    on_each_other = (
+        r"Over the field of 1 mm about \(0, 0\), \d+ pairs of parts of pieces lie within "
+        r"12 um of each other in the plane; vessels through each other are looked for "
+        r"among 3 such pairs at the most"
+    )
+    with monkeypatch.context() as patch:
+        patch.setattr(truth, "_MOST_PAIRS", 3)
+        with pytest.raises(DatasetError, match=of_the_scene + on_each_other):
+            written(out, [3], given, **asked)
     assert sorted(path.name for path in out.iterdir()) == ["networks", "run.json"]
 
     # the network mended, the same command goes on from there
@@ -6508,15 +6545,57 @@ def test_the_readme_counts_where_truth_and_cells_part(in_depth: Path) -> None:
     ) in of_the_truth(in_depth)
 
 
+def said_of_voxels_and_vessels(rows: Sequence[Any]) -> str:
+    """The two paragraphs of a README on the voxels that lie in layers in which their
+    vessels do not belong and on the vessels that lie through each other, as their
+    sentences read, with the numbers of the rows of some scenes: stated here a second
+    time. A count is the sum over the scenes; of the six lists of a scene the first is
+    of the drawn arteries and veins and the others of the vessels of the beds 0 to 4
+    that are not drawn."""
+    held = np.zeros((6, 12), dtype=np.int64)
+    for row in rows:
+        held += np.array(json.loads(row["voxels_drawn_and_beds_by_layer"]), dtype=np.int64)
+    drawn, fibres, superficial, between = held[0], held[1], held[2], held[5]
+    in_layer = held.sum(axis=0)
+    pairs = sum(int(row["pairs_through_each_other"]) for row in rows)
+    inside = sum(float(row["length_mm_in_drawn_lumen"]) for row in rows)
+    return (
+        "Counted in voxels, each with the vessel that has it (`piece`; "
+        "`voxels_drawn_and_beds_by_layer` of `scenes.parquet`): below the nerve fibre "
+        f"layer (`layer` 2 and more), {fibres[2:].sum():,} of the {fibres.sum():,} voxels "
+        "of the bed of that layer; below the inner plexiform layer (`layer` 4 and more), "
+        f"{superficial[4:].sum():,} of the {superficial.sum():,} voxels of the vessels of "
+        "bed 1 that are not drawn; below the inner nuclear layer (`layer` 5 and more), "
+        f"{drawn[5:].sum():,} of the {drawn.sum():,} voxels of the drawn arteries and "
+        "veins; outside the inner retina (`layer` 0, or 6 and more), "
+        f"{between[0] + between[6:].sum():,} of the {between.sum():,} voxels of the "
+        "vessels between beds; and below the outer plexiform layer (`layer` 6 and more), "
+        f"where a retina has no vessel, {in_layer[6:].sum():,} of the {in_layer.sum():,} "
+        f"voxels with lumen, {in_layer[10:].sum():,} of them at or below `z_rpe`, the "
+        "surface of the pigment epithelium (`layer` 10 and more). Vessels lie through "
+        "each other as well: pieces without a node in common cross in a field with their "
+        "lumens through each other where their axes cross, whatever their kinds, in "
+        f"{pairs:,} pair{'' if pairs == 1 else 's'} (`pairs_through_each_other`), and the "
+        "vessels that are not drawn lie inside the lumen of a drawn artery or vein over "
+        f"{inside:,.2f} mm (`length_mm_in_drawn_lumen`), not counting the first stretch "
+        "of a vessel that leaves a drawn one. Two vessels that run inside each other "
+        "without their axes crossing are not counted where neither is drawn and they are "
+        "not an artery and a vein."
+    )
+
+
 def test_the_readme_counts_the_faults_of_depth_of_the_run(
     in_depth: Path, two_patterns: Path
 ) -> None:
-    """The paragraph on the faults of depth, with its numbers computed from the rows of
-    the scenes: the units of lumen that lie in an artery and in a vein at once, their
-    share of the lumen of arteries and veins, and the table of where the lumen of each
-    bed lies among the layers, in per cent of the bed. One scene is drawn again from
-    its files, each bed by itself and the arteries and the veins by themselves and
-    together, and gives the numbers of its row."""
+    """The paragraphs on the faults of depth, with their numbers computed from the rows
+    of the scenes: the units of lumen that lie in an artery and in a vein at once, their
+    share of the lumen of arteries and veins, the table of where the lumen of each bed
+    lies among the layers, in per cent of the bed, the voxels that lie in layers in
+    which their vessels do not belong, and the vessels that lie through each other. One
+    scene is drawn again from its files, each bed by itself and the arteries and the
+    veins by themselves and together, and gives the numbers of its row; its voxels are
+    counted again by the vessel that has each, and its vessels through each other on
+    the graph of its network."""
     for out in (in_depth, two_patterns):
         readme = (out / "README.md").read_text(encoding="utf-8")
         of_section = section(readme, "The truth in depth")
@@ -6546,8 +6625,12 @@ def test_the_readme_counts_the_faults_of_depth_of_the_run(
             "inner nuclear layer; 5 to z_opl_onl: the outer plexiform layer; 6 to "
             "z_hfl_onl; 7 to z_elm; 8 to z_ez; 9 to z_rpe; 10 to z_bm; 11 below z_bm. The "
             "row of bed 1 holds every drawn artery and vein with the superficial "
-            "capillaries. Vessels through each other away from a crossing of an artery "
-            "and a vein are not counted. `crossings.parquet` lists"
+            "capillaries. Counted in voxels, each with the vessel that has it"
+        ) in sentences(of_section)
+        of_the_rows = [scene for _, scene in scenes.iterrows()]
+        assert (
+            f"superficial capillaries. {said_of_voxels_and_vessels(of_the_rows)} "
+            "`crossings.parquet` lists"
         ) in sentences(of_section)
         # the table: a row for every bed, a column for every layer
         table = [
@@ -6573,10 +6656,31 @@ def test_the_readme_counts_the_faults_of_depth_of_the_run(
             share = 100.0 * in_layers / in_layers.sum()
             assert said[1:] == [f"{part:.1f}" for part in share]
             assert sum(float(cell) for cell in said[1:]) == pytest.approx(100.0, abs=0.6)
-    # the run on two patterns: no artery lies in a vein, and one bed has lumen
+    # the run on two patterns: no artery lies in a vein, and one bed has lumen. Its
+    # vein lies below the retina, which the count of the voxels says, and nothing lies
+    # through anything
     assert units == 0 and "at once (0.00 % of the lumen" in sentences(of_section)
     with_lumen = [said[0] for said in table[1:] if said[1] != "-"]
     assert with_lumen == ["1 superficial"]
+    below = read(
+        r"where a retina has no vessel, ([\d,]+) of the ([\d,]+) voxels with lumen, "
+        r"([\d,]+) of them at or below `z_rpe`",
+        sentences(of_section),
+    )
+    assert 1000 < below[2] <= below[0] < below[1] == scenes["voxels_lumen"].sum()
+    assert "in 0 pairs (`pairs_through_each_other`)" in sentences(of_section)
+    assert "over 0.00 mm (`length_mm_in_drawn_lumen`)" in sentences(of_section)
+    # the data set in depth has faults of both kinds, in numbers large enough to tell:
+    # drawn vessels of it lie below the inner nuclear layer, none of its lumen lies
+    # below the outer plexiform layer, the lines of its meshes cross without a node, and
+    # they pass through its drawn vessels
+    rows = scene_rows(in_depth)
+    by_vessel = sum(
+        np.array(json.loads(row["voxels_drawn_and_beds_by_layer"])) for row in rows
+    )
+    assert by_vessel[0, 5:].sum() > 5000 and by_vessel[:, 6:].sum() == 0
+    assert sum(row["pairs_through_each_other"] for row in rows) > 400
+    assert sum(row["length_mm_in_drawn_lumen"] for row in rows) > 5.0
 
     # the first scene of plex_3mm of the data set in depth, an eye that is written as a
     # left eye, drawn again from its files
@@ -6607,6 +6711,23 @@ def test_the_readme_counts_the_faults_of_depth_of_the_run(
     of_one = 0.01 * 0.01 * 0.005
     assert row["lumen_mm3_artery"] == pytest.approx(arteries / 20480.0 * of_one, rel=1e-12)
     assert row["lumen_mm3_vein"] == pytest.approx(veins / 20480.0 * of_one, rel=1e-12)
+    # the voxels of the scene by the vessel that has each, which is its `piece`, and by
+    # its layer: counted plainly from the arrays of the file and the roles of the table
+    in_file = arrays_of(in_depth / "truth" / f"{row['scene']}.npz")
+    has = in_file["lumen"] > 0
+    widest = in_file["piece"][has]
+    is_drawn = np.isin(segments["role"].to_numpy(), interchange.TREE_ROLES)
+    of_list = np.where(is_drawn[widest], 0, 1 + bed[widest])
+    by_vessel = np.zeros((6, 12), dtype=np.int64)
+    np.add.at(by_vessel, (of_list, in_file["layer"][has]), 1)
+    assert by_vessel.tolist() == json.loads(row["voxels_drawn_and_beds_by_layer"])
+    assert by_vessel.sum() == row["voxels_lumen"] and (by_vessel.sum(axis=1) > 0).all()
+    # and the vessels of its network that lie through each other, counted on its graph
+    _, _, meta, _ = interchange.load(in_depth / "networks" / row["scene"])
+    through = truth.through_each_other(nodes, segments, meta, centre, row["field_mm"])
+    assert through == {name: row[name] for name in through}
+    assert through["pairs_through_each_other"] > 100
+    assert through["length_mm_in_drawn_lumen"] > 1.0
 
 
 def test_the_readme_counts_the_lumen_of_both_kinds_for_every_size_of_voxel(
@@ -6636,6 +6757,9 @@ def test_the_readme_counts_the_lumen_of_both_kinds_for_every_size_of_voxel(
             "lumen_mm3_artery": of_each * 0.005 * side_mm * side_mm,
             "lumen_mm3_vein": of_each * 0.005 * side_mm * side_mm,
             "lumen_units_by_bed_and_layer": json.dumps([[0] * 12] * 5),
+            "voxels_drawn_and_beds_by_layer": json.dumps([[0] * 12] * 6),
+            "pairs_through_each_other": 0,
+            "length_mm_in_drawn_lumen": 0.0,
         }
 
     def said(scenes: list[dict[str, Any]]) -> str:
@@ -6688,6 +6812,65 @@ def test_the_readme_counts_the_lumen_of_both_kinds_for_every_size_of_voxel(
         f"({100.0 * in_both / in_either:.2f} % of the lumen of arteries and veins), and "
         "the lumen of each bed lies among the layers"
     ) in of_the_truth(out)
+
+
+def test_the_readme_counts_voxels_out_of_place_and_vessels_through_each_other() -> None:
+    """The two paragraphs on the voxels that lie in layers in which their vessels do not
+    belong and on the vessels that lie through each other, built from rows of scenes
+    that are given, in which every list and every layer has a number of its own: each
+    count of the first paragraph is the sum, over the scenes, of the lists and of the
+    layers that its words name, and of no other. The pairs and the length are sums over
+    the scenes, one pair is one pair, and a length is given to a hundredth of a mm."""
+
+    def scene(by_vessel: list[list[int]], pairs: int, inside_mm: float) -> dict[str, Any]:
+        return {
+            "voxels_drawn_and_beds_by_layer": json.dumps(by_vessel),
+            "pairs_through_each_other": pairs,
+            "length_mm_in_drawn_lumen": inside_mm,
+        }
+
+    def said(scenes: list[dict[str, Any]]) -> str:
+        closed = types.SimpleNamespace(scenes=scenes)
+        return " ".join(
+            [dataset._of_the_layers(closed), dataset._of_vessels_through_each_other(closed)]
+        )
+
+    # list g has 100 g + layer + 1 voxels in each layer: 1 to 12 for the drawn vessels,
+    # 101 to 112 for bed 0, and so on to 501 to 512 for the vessels between beds
+    every = [[100 * of_list + layer + 1 for layer in range(12)] for of_list in range(6)]
+    one = said([scene(every, 1, 0.004)])
+    assert one == said_of_voxels_and_vessels([scene(every, 1, 0.004)])
+    assert (
+        "below the nerve fibre layer (`layer` 2 and more), 1,075 of the 1,278 voxels of "
+        "the bed of that layer; below the inner plexiform layer (`layer` 4 and more), "
+        "1,668 of the 2,478 voxels of the vessels of bed 1 that are not drawn; below the "
+        "inner nuclear layer (`layer` 5 and more), 63 of the 78 voxels of the drawn "
+        "arteries and veins; outside the inner retina (`layer` 0, or 6 and more), 3,558 "
+        "of the 6,078 voxels of the vessels between beds; and below the outer plexiform "
+        "layer (`layer` 6 and more), where a retina has no vessel, 9,342 of the 18,468 "
+        "voxels with lumen, 3,138 of them at or below `z_rpe`"
+    ) in one
+    assert "whatever their kinds, in 1 pair (`pairs_through_each_other`)" in one
+    assert "a drawn artery or vein over 0.00 mm (`length_mm_in_drawn_lumen`)" in one
+    # a second scene: seven voxels of bed 0 in the outer plexiform layer and a thousand
+    # of the drawn vessels in the inner plexiform layer, 1,233 pairs and 1,234.5 mm
+    few = [[0] * 12 for _ in range(6)]
+    few[1][5], few[0][3] = 7, 1000
+    two = said([scene(every, 1, 0.004), scene(few, 1233, 1234.5)])
+    assert two == said_of_voxels_and_vessels(
+        [scene(every, 1, 0.004), scene(few, 1233, 1234.5)]
+    )
+    assert (
+        "(`layer` 2 and more), 1,082 of the 1,285 voxels of the bed of that layer; "
+    ) in two
+    assert "(`layer` 5 and more), 63 of the 1,078 voxels of the drawn arteries" in two
+    assert "has no vessel, 9,342 of the 19,475 voxels with lumen, 3,138 of them" in two
+    assert "in 1,234 pairs (`pairs_through_each_other`)" in two
+    assert "over 1,234.50 mm (`length_mm_in_drawn_lumen`)" in two
+    # a run without a fault of these kinds says so in numbers
+    none = said([scene([[0] * 12 for _ in range(6)], 0, 0.0)])
+    assert "0 of the 0 voxels with lumen, 0 of them at or below" in none
+    assert "in 0 pairs" in none and "over 0.00 mm" in none
 
 
 def test_the_readme_counts_the_crossings(in_depth: Path, two_patterns: Path) -> None:
@@ -7871,6 +8054,30 @@ def test_the_codes_and_divisors_of_the_volumes_are_read_from_their_sentences(
             beds_and_layers
         )
         assert beds_and_layers == [len(beds), len(layers)]
+        # the voxels by the vessel that has each: one list more than there are beds, of
+        # the drawn vessels, and every voxel with lumen in one of them
+        of_lists = of_scenes["voxels_drawn_and_beds_by_layer"][2]
+        lists_and_layers = read(r"(\d+) lists of (\d+) whole numbers", of_lists)
+        by_vessel = np.array(json.loads(row["voxels_drawn_and_beds_by_layer"]))
+        assert by_vessel.shape == tuple(lists_and_layers) == (1 + len(beds), len(layers))
+        assert "The first list is of the voxels of the drawn arteries and veins" in of_lists
+        assert "Every voxel with lumen is in one list" in of_lists
+        is_drawn = np.isin(segments["role"].to_numpy(), interchange.TREE_ROLES)
+        assert by_vessel[0].sum() == int(is_drawn[piece[has]].sum()) > 0
+        assert by_vessel.sum() == row["voxels_lumen"] == int(has.sum())
+        # the parts in which a vessel is asked whether it lies inside a drawn lumen,
+        # and the first stretch of a vessel that leaves a drawn one
+        part_um, radii, stretch_um = read(
+            r"asked in parts of at most ([\d.]+) um: .* its first stretch is not counted: "
+            r"([\d.]+) radii of the drawn vessel and ([\d.]+) um along the vessels",
+            of_scenes["length_mm_in_drawn_lumen"][2],
+        )
+        assert (part_um, radii, stretch_um) == (
+            truth.INSIDE_PART_UM,
+            truth.FIRST_STRETCH_RADII,
+            truth.FIRST_STRETCH_UM,
+        )
+        assert (part_um, radii, stretch_um) == (2.0, 1.2, 5.0)
 
         # what a scan could show, and where its A-scans read beside the field
         for _, scan in scans[scans["scene"] == prefix].iterrows():
@@ -8014,6 +8221,7 @@ WHOLE_NUMBERS = {
         "lumen_units",
         "lumen_units_in_vessel",
         "lumen_units_artery_and_vein",
+        "pairs_through_each_other",
         "voxels_truth_only",
         "voxels_cells_only",
         "crossings",
@@ -8042,6 +8250,7 @@ NO_NUMBERS = {
         "truth_sha256": "text",
         "mirrored": "true or false",
         "lumen_units_by_bed_and_layer": "JSON text",
+        "voxels_drawn_and_beds_by_layer": "JSON text",
     },
     "crossings.parquet": {"scene": "text", "artery_on_top": "true or false"},
 }
@@ -8097,7 +8306,7 @@ def test_the_columns_of_the_scenes_and_of_the_crossings_have_their_kinds_and_uni
         assert list(described[table]) == list(columns), table
         for name, cells in described[table].items():
             assert cells[0] == columns[name].kind and cells[1] == columns[name].unit, name
-    assert counted == {"scenes.parquet": (64, 41), "crossings.parquet": (16, 7)}
+    assert counted == {"scenes.parquet": (67, 43), "crossings.parquet": (16, 7)}
     of_scenes, of_crossings = described["scenes.parquet"], described["crossings.parquet"]
     assert of_scenes["first_lumen_cell"][1] == "index along depth"
     assert of_scenes["last_lumen_cell"][1] == "index along depth"

@@ -18,10 +18,10 @@ Read `docs/model.md` (the model stage by stage, parameters, what is not modelled
 
 ### Testing
 ```bash
-pytest                                # all tests (4558): 60 minutes as the three processes below, on four cores that other jobs shared
+pytest                                # all tests (4563): 60 minutes as the three processes below, on four cores that other jobs shared
 pytest tests/test_retina_engine.py    # one file
 pytest tests/test_vnv_anatomy.py -k crossing
-pytest tests/test_octa_*.py tests/test_vnv_octa_*.py   # the OCTA instrument and its measures (1914), 23 minutes
+pytest tests/test_octa_*.py tests/test_vnv_octa_*.py   # the OCTA instrument and its measures (1919), 23 minutes
 ```
 `tests/conftest.py` forces `SDL_VIDEODRIVER=dummy` and `MPLBACKEND=Agg`, so no test opens a window. It also holds what the tests of a field share for the whole session: one more grown eye (seed 12), its plans under both rules for what a network draws, and four fields of it.
 

@@ -78,12 +78,13 @@ before its first scan, the four files of its network as they are, its truth volu
 (``truth.volume``: drawn from the tables of the network as tubes in space, on the
 A-scans of the preset and on depth cells of 5 um, and from nothing else of the preset)
 and the depth cells of the instrument over the field (``truth.cells``), then the row of
-the scene with the numbers of its truth and its crossings; and for every scan what it
-could show (``truth.shown``). The truth is measured, written and let go before the cells
-are made, and both before the first scan, which is what keeps the largest pattern within
-the memory of a process. For the same reason the scans of a scene whose beam is that of
-the preset are taken first, by their numbers, and before each of the others, which lays
-its beam again, the scene lets go of what it keeps for beams: what was kept for one beam
+the scene with the numbers of its truth, of its crossings and of the vessels of its
+network that lie through each other; and for every scan what it could show
+(``truth.shown``). The truth is measured, written and let go before the cells are made,
+and both before the first scan, which is what keeps the largest pattern within the
+memory of a process. For the same reason the scans of a scene whose beam is that of the
+preset are taken first, by their numbers, and before each of the others, which lays its
+beam again, the scene lets go of what it keeps for beams: what was kept for one beam
 does not stand beside the scan of another, and no file depends on the order in which
 scans are taken. No option leaves these files out. A run of networks of before the
 exchange format writes none of them: such a network cannot be saved as one of the format
@@ -95,11 +96,13 @@ rows of the scenes and of the scans or from constants of the truth: the rule and
 sample lines of every preset of the run, the voxel of each, the hard label and how much
 of the lumen it holds, what the truth is not (no picture of a device, no signal, not
 curved as a retina is, no grading), where the truth and the cells of the instrument
-part, the faults of depth of the eyes with a table of beds by layers, the crossings, and
-what a scan could show, which is a mask and not truth and lies beside the truth at rest
-where a scan moved. It ends with the lines of code that read a truth volume, find the
-voxel of a node, make the lumen label of a slab from the cells and compute the digest of
-a truth file.
+part, the faults of depth of the eyes (the lumen that an artery and a vein both hold, a
+table of beds by layers, the voxels that lie in layers in which their vessels do not
+belong, and the vessels that lie through each other), the crossings, and what a scan
+could show, which is a mask and not truth and lies beside the truth at rest where a scan
+moved. It ends with the lines of code that read a truth volume, find the voxel of a
+node, make the lumen label of a slab from the cells and compute the digest of a truth
+file.
 
 **Seeds.** Every random number of the command comes from
 ``numpy.random.SeedSequence([seed, DATASET_STREAMS[name], eye, ...])``: the seed of a
@@ -214,13 +217,15 @@ eye that is not finished, an eye or a field that a model of the eye refuses to b
 with the values that it is given, or cannot compute with them because one is of
 another kind than the model takes, a scene whose truth cannot be drawn (a field at the
 edge of its network, lumens that need a depth axis of more cells than a volume may
-have, a truth that is not of one mind), a scan whose labels are refused, a scene or a
-scan that needs more memory than the process may take, a file of a scene or of a scan
-that cannot be written, as on a disk that is full, and a data set that is not what its
-documents say, are a :class:`~vivarium_eye_vessels.retina.dataset.DatasetError`: the
-run ends there, by the name of the eye, of the scene or of the scan, and what it wrote
-before stays. Where a write failed, a part of that file may stay as well: its scene or
-its scan has no row, and the same command writes it again.
+have, a truth that is not of one mind, pieces that lie on each other in more places
+than the count of the vessels through each other looks at), a scan whose labels are
+refused, a scene or a scan that needs more memory than the process may take, a file of
+a scene or of a scan that cannot be written, as on a disk that is full, and a data set
+that is not what its documents say, are a
+:class:`~vivarium_eye_vessels.retina.dataset.DatasetError`: the run ends there, by the
+name of the eye, of the scene or of the scan, and what it wrote before stays. Where a
+write failed, a part of that file may stay as well: its scene or its scan has no row,
+and the same command writes it again.
 
 The command reads no real picture and writes none. Lengths are mm in the tables and
 um where a name says so, but for what a network says of its eye (``anat_<name>`` and
@@ -1249,6 +1254,43 @@ TABLES: dict[str, tuple[str, tuple[Column, ...]]] = {
                 "units",
                 f"{len(_BEDS)} lists of {len(interchange.SURFACES) + 1} whole numbers: "
                 "for each bed drawn alone, its lumen in each `layer`.",
+            ),
+            Column(
+                "voxels_drawn_and_beds_by_layer",
+                _JSON,
+                "voxels",
+                f"{1 + len(_BEDS)} lists of {len(interchange.SURFACES) + 1} whole "
+                "numbers: the voxels with `lumen > 0` in each `layer`, by the vessel "
+                "that has the voxel, which is its `piece`. The first list is of the "
+                "voxels of the drawn arteries and veins, the others of those of the "
+                f"vessels that are not drawn, by their `bed`, {_BED_NUMBERS}. Every "
+                "voxel with lumen is in one list: a thin vessel does not have the "
+                "voxels that it shares with a wider one.",
+            ),
+            Column(
+                "pairs_through_each_other",
+                _WHOLE,
+                "count",
+                "Pairs of pieces of the network without a node in common whose axes "
+                "cross in the plane over the field and whose lumens lie through each "
+                "other there: at the point where the axes cross, the two axes are nearer "
+                "to each other along depth than the two lumen radii together. Whatever "
+                "the kinds of the two pieces; a crossing at the very end of a piece is "
+                "counted with the piece that begins there.",
+            ),
+            Column(
+                "length_mm_in_drawn_lumen",
+                _NUMBER,
+                "mm",
+                "Length of axis over the field, in space, of the vessels that are not "
+                "drawn that lies inside the lumen of a drawn artery or vein. Both are "
+                f"asked in parts of at most {truth.INSIDE_PART_UM:g} um: a part is inside "
+                "where its middle lies nearer in space to the middle of the nearest part "
+                "of a drawn vessel of a like lumen than the lumen radius of that vessel. "
+                "A vessel that leaves a drawn one begins on its axis, so its first "
+                f"stretch is not counted: {truth.FIRST_STRETCH_RADII:g} radii of the "
+                f"drawn vessel and {truth.FIRST_STRETCH_UM:g} um along the vessels that "
+                "are not drawn.",
             ),
             Column(
                 "voxels_truth_only",
@@ -3724,8 +3766,9 @@ def _scene_row(
     in their order, and under ``crossing_rows`` the rows of its crossings, each with
     the columns of ``crossings.parquet``. ``written`` are the arrays of its truth file
     as they are written, ``measured`` the numbers that follow from them and from the
-    network (``truth.measures``), ``parted`` the counts of where the truth and the
-    cells of the instrument part, and ``crossings`` what ``truth.crossings`` gives."""
+    network (``truth.measures``, with those of ``truth.through_each_other``),
+    ``parted`` the counts of where the truth and the cells of the instrument part, and
+    ``crossings`` what ``truth.crossings`` gives."""
     prefix = _scene_prefix(eye, field.name, _number_of(device), run.digits)
     grid = made.scene.grid
     origin, step = written["origin_mm"], written["step_mm"]
@@ -3744,6 +3787,7 @@ def _scene_row(
         "pitch_um": float(grid.pitch_um),
         "pixels": int(device.export_pixels),
         "lumen_units_by_bed_and_layer": _text(measured["lumen_units_by_bed_and_layer"]),
+        "voxels_drawn_and_beds_by_layer": _text(measured["voxels_drawn_and_beds_by_layer"]),
         "voxels_truth_only": int(parted[0]),
         "voxels_cells_only": int(parted[1]),
         "truth_sha256": truth.digest(written),
@@ -3796,13 +3840,16 @@ def _write_scene(
     network, as they are; its truth in depth; what the depth cells of the instrument
     hold over its field; and, last, its row with the rows of its crossings.
 
-    The truth is drawn from the tables of the network on the A-scans of the scene
+    The vessels that lie through each other are counted on the graph of the network
+    first (``truth.through_each_other``), while no volume stands in memory. The truth
+    is then drawn from the tables of the network on the A-scans of the scene
     (``truth.volume``), held to be of one mind, measured and written, and only then is
     the cover of the cells made: the two never stand side by side in memory, and
     neither stands beside a scan. For an eye that is written as a left eye the volumes
     are flipped along their columns as they are written, and the network is not. A
     scene whose truth cannot be drawn is a :class:`DatasetError` that names it: a
-    network that the format refuses, a field at the edge of its network, lumens that
+    network that the format refuses, a field at the edge of its network, pieces that
+    lie on each other in more places than the count on the graph looks at, lumens that
     need a depth axis of more cells than a volume may have, a truth that is not of one
     mind."""
     prefix = _scene_prefix(eye, field.name, _number_of(device), run.digits)
@@ -3821,6 +3868,7 @@ def _write_scene(
         except OSError as error:
             # the format does not say which of its four files it could not write
             raise _not_written(out / _NETWORKS / f"{prefix}{_NETWORK_FILES[0]}", error)
+        through = truth.through_each_other(net.nodes, net.segments, net.meta, *of_field)
         arrays = truth.volume(
             net.nodes, net.segments, net.meta, net.layer_grid, *of_field, grid.a_scans
         )
@@ -3838,7 +3886,16 @@ def _write_scene(
             f"{net.name}: {error}"
         ) from error
     row = _scene_row(
-        run, made, eye, field, device, left, written, measured, parted, crossings
+        run,
+        made,
+        eye,
+        field,
+        device,
+        left,
+        written,
+        {**measured, **through},
+        parted,
+        crossings,
     )
     _write(out / _TRUTHS / f"{prefix}.npz", _npz(written))
     del arrays, written
@@ -6242,12 +6299,80 @@ def _units_in_both(closed: _Closed) -> str:
     return f"{_joined(of_each, '')} lie"
 
 
+def _first_layer_below(surface: str) -> int:
+    """The first ``layer`` of a truth file below a surface of the layer file: a voxel is
+    in layer n when n of the surfaces lie at or above its centre."""
+    return interchange.SURFACES.index(surface) + 1
+
+
+def _of_the_layers(closed: _Closed) -> str:
+    """What a README says of the voxels with lumen that lie in layers in which their
+    vessels do not belong, each voxel with the vessel that has it: the bed of the nerve
+    fibre layer below that layer, the vessels of the superficial bed that are not drawn
+    below the inner plexiform layer, the drawn arteries and veins below the inner
+    nuclear layer, the vessels between beds outside the inner retina, and all lumen
+    below the outer plexiform layer and at or below the surface of the pigment
+    epithelium. The counts are those of the rows of the scenes, over all of them."""
+    layers = len(interchange.SURFACES) + 1
+    held = [[0] * layers for _ in range(1 + len(_BEDS))]
+    for scene in closed.scenes:
+        of_scene = json.loads(scene["voxels_drawn_and_beds_by_layer"])
+        for group, in_layers in enumerate(of_scene):
+            for layer, voxels in enumerate(in_layers):
+                held[group][layer] += int(voxels)
+    drawn, of_bed = held[0], held[1:]
+    fibres, superficial = of_bed[interchange.NFL_BED], of_bed[interchange.SUPERFICIAL]
+    between = of_bed[interchange.CONNECTING]
+    nfl, ipl, inl, opl, rpe = (
+        _first_layer_below(surface)
+        for surface in ("z_nfl_gcl", "z_ipl_inl", "z_inl_opl", "z_opl_onl", "z_rpe")
+    )
+    by_layer = [sum(group[layer] for group in held) for layer in range(layers)]
+    return (
+        "Counted in voxels, each with the vessel that has it (`piece`; "
+        f"`voxels_drawn_and_beds_by_layer` of `{_SCENES}`): below the nerve fibre layer "
+        f"(`layer` {nfl} and more), {sum(fibres[nfl:]):,} of the {sum(fibres):,} voxels "
+        "of the bed of that layer; below the inner plexiform layer (`layer` "
+        f"{ipl} and more), {sum(superficial[ipl:]):,} of the {sum(superficial):,} voxels "
+        f"of the vessels of bed {interchange.SUPERFICIAL} that are not drawn; below the "
+        f"inner nuclear layer (`layer` {inl} and more), {sum(drawn[inl:]):,} of the "
+        f"{sum(drawn):,} voxels of the drawn arteries and veins; outside the inner "
+        f"retina (`layer` 0, or {opl} and more), {between[0] + sum(between[opl:]):,} of "
+        f"the {sum(between):,} voxels of the vessels between beds; and below the outer "
+        f"plexiform layer (`layer` {opl} and more), where a retina has no vessel, "
+        f"{sum(by_layer[opl:]):,} of the {sum(by_layer):,} voxels with lumen, "
+        f"{sum(by_layer[rpe:]):,} of them at or below `z_rpe`, the surface of the "
+        f"pigment epithelium (`layer` {rpe} and more)."
+    )
+
+
+def _of_vessels_through_each_other(closed: _Closed) -> str:
+    """What a README says of the vessels that lie through each other and are no artery
+    with a vein: the pairs of pieces that cross with their lumens through each other
+    and the length of the vessels that are not drawn inside the lumen of a drawn one,
+    over the rows of the scenes, and what neither counts."""
+    pairs = _summed(closed.scenes, "pairs_through_each_other")
+    inside = sum(float(scene["length_mm_in_drawn_lumen"]) for scene in closed.scenes)
+    return (
+        "Vessels lie through each other as well: pieces without a node in common cross "
+        "in a field with their lumens through each other where their axes cross, "
+        f"whatever their kinds, in {_counted(pairs, 'pair')} "
+        "(`pairs_through_each_other`), and the vessels that are not drawn lie inside "
+        f"the lumen of a drawn artery or vein over {inside:,.2f} mm "
+        "(`length_mm_in_drawn_lumen`), not counting the first stretch of a vessel that "
+        "leaves a drawn one. Two vessels that run inside each other without their axes "
+        "crossing are not counted where neither is drawn and they are not an artery "
+        "and a vein."
+    )
+
+
 def _of_the_faults(closed: _Closed) -> list[str]:
     """What a README says of the faults of depth of the eyes: the lumen that lies in
-    an artery and in a vein at once, and a table of where the lumen of every bed,
-    drawn by itself, lies among the layers, in per cent of the bed. A volume is
-    summed with the voxel of every scene, and units of lumen are counted for every
-    size of voxel by itself."""
+    an artery and in a vein at once, a table of where the lumen of every bed, drawn by
+    itself, lies among the layers, in per cent of the bed, the voxels that lie in
+    layers in which their vessels do not belong, and the vessels that lie through each
+    other. A volume is summed with the voxel of every scene, and units of lumen are
+    counted for every size of voxel by itself."""
     scenes = closed.scenes
     both = _in_mm3(scenes, "lumen_units_artery_and_vein") / _UNITS
     of_either = sum(
@@ -6288,9 +6413,12 @@ def _of_the_faults(closed: _Closed) -> list[str]:
             "A layer is numbered as `layer` of a truth file numbers it: "
             + "; ".join(f"{layer} {meaning}" for layer, meaning in layers)
             + f". The row of bed {interchange.SUPERFICIAL} holds every drawn artery "
-            "and vein with the superficial capillaries. Vessels through each other "
-            "away from a crossing of an artery and a vein are not counted."
+            "and vein with the superficial capillaries."
         ),
+        "",
+        *_wrapped(_of_the_layers(closed)),
+        "",
+        *_wrapped(_of_vessels_through_each_other(closed)),
     ]
 
 

@@ -66,6 +66,13 @@ into the picture: a vessel leaves a label at the background at which the noise o
 pictures reaches its ridge, and at the tails setting from which the record of a shot
 marks its flow as removed.
 
+The truth in depth counts what an eye cannot have and its network has. Two of its
+counts are made on the graph of a network, where the measures of the capillary beds
+make them for a report: the pairs of pieces whose lumens lie through each other where
+their axes cross, and the length of the vessels that are not drawn inside the lumen of
+a drawn one. The instrument loads nothing of the validation package, so each has the
+rule as code of its own, and the two have to be one rule.
+
 A data set is the last seam. It writes the labels of a shot as the arrays of one file
 and describes them from the table of the labels: the names and the types that the
 table gives for the slabs and the policies of a shot are those of the arrays that the
@@ -98,6 +105,7 @@ from octa_helpers import (
     REPOSITORY,
     ROLE_TABLES,
     SOURCE,
+    eye_in_depth,
     gate_network,
     instrument_sources,
     little_eye,
@@ -117,7 +125,7 @@ from vivarium_eye_vessels.octa import acquire as chain
 from vivarium_eye_vessels.octa import compose
 from vivarium_eye_vessels.octa import dataset as ds
 from vivarium_eye_vessels.octa import labels as lb
-from vivarium_eye_vessels.octa import motion, raster, scene
+from vivarium_eye_vessels.octa import motion, raster, scene, truth
 from vivarium_eye_vessels.octa.acquire import (
     CELL_KEY,
     acquire,
@@ -153,6 +161,7 @@ from vivarium_eye_vessels.octa.surfaces import (
     slab_bounds,
 )
 from vivarium_eye_vessels.retina import interchange
+from vivarium_eye_vessels.vnv import capillary_anatomy
 from vivarium_eye_vessels.vnv import octa_continuity as oc
 from vivarium_eye_vessels.vnv import octa_measures as om
 
@@ -357,6 +366,9 @@ PUBLIC = {
         "CROSSING_REACH_UM",
         "VOLUME_TOLERANCE",
         "THIN_LUMEN_UM",
+        "INSIDE_PART_UM",
+        "FIRST_STRETCH_RADII",
+        "FIRST_STRETCH_UM",
         "VOLUMES",
         "depth_axis",
         "tubes_of",
@@ -369,6 +381,7 @@ PUBLIC = {
         "shown_beyond",
         "displaced",
         "crossings",
+        "through_each_other",
         "flipped",
         "digest",
     ),
@@ -2953,6 +2966,56 @@ def test_the_labels_are_made_without_vivarium_and_without_the_growth_engine() ->
         f"{package}.retina",
         f"{package}.retina.interchange",
     }
+
+
+# ----------------------------------------------------------------------------
+# the truth in depth and the measures of the capillary beds: one rule in two places
+# ----------------------------------------------------------------------------
+def test_the_truth_and_the_measures_of_the_beds_count_lumens_through_lumens_alike() -> None:
+    """Where two lumens lie through each other, a drawing has one lumen, as at a
+    junction, so the truth in depth counts them on the graph of a network: the pairs of
+    pieces without a node in common that cross at one depth, and the length of the
+    vessels that are not drawn inside the lumen of a drawn one. Those are the two counts
+    with which the measures of the capillary beds read a network for their report. The
+    truth has the rule as code of its own, because the instrument loads nothing of the
+    validation package, and counts over the field that it is given, where the measures
+    count over the field of the network. On a network whose field is that of the truth
+    the two give the same numbers, and they hold the lengths and the lumens of the
+    rule alike. The eye is that of the helpers: meshes of four beds whose lines cross
+    without a node, and five drawn vessels through which they pass."""
+    assert truth._PART_MM == capillary_anatomy._PART == truth.INSIDE_PART_UM / 1000.0
+    assert truth._CROSSING_PART_MM == capillary_anatomy._CROSSING_PART
+    of_the_measures = capillary_anatomy._HOST_CLASSES
+    assert [low for low, _ in of_the_measures[1:]] == list(truth._HOST_LUMENS_UM)
+    assert [high for _, high in of_the_measures[:-1]] == list(truth._HOST_LUMENS_UM)
+    assert (truth.FIRST_STRETCH_RADII, truth.FIRST_STRETCH_UM) == (1.2, 5.0)
+    of_the_rule = inspect.getsource(capillary_anatomy.inside_drawn_lumens)
+    assert "(along > 1.2 * radius + 0.005)" in of_the_rule and "limit=0.5" in of_the_rule
+    assert truth._FIRST_STRETCH_MM == 0.005 and truth._FOLLOWED_MM == 0.5
+
+    nodes, segments, meta, grid = eye_in_depth()
+    held = meta["field"]["side"] / 2 + meta["field"]["margin"]
+    counted = []
+    for centre, side in (((0.0, 0.0), 1.0), ((0.0, 0.0), 0.5), ((0.125, -0.0625), 0.5)):
+        of_truth = truth.through_each_other(nodes, segments, meta, centre, side)
+
+        # the same network as one of that field, for the measures
+        margin = held - side / 2 - max(abs(centre[0]), abs(centre[1]))
+        field = {**meta["field"], "centre": list(centre), "side": side, "margin": margin}
+        net = capillary_anatomy.network(nodes, segments, {**meta, "field": field}, grid)
+        pairs = capillary_anatomy.crossings_without_a_junction(net)["at_one_depth"]
+        inside = capillary_anatomy.inside_drawn_lumens(net)
+
+        assert of_truth["pairs_through_each_other"] == int(pairs.sum()), (centre, side)
+        assert of_truth["length_mm_in_drawn_lumen"] == pytest.approx(
+            inside["made_mm"], rel=1e-9
+        ), (centre, side)
+        counted.append(tuple(of_truth.values()))
+    # the eye has faults of both kinds, and a smaller field has fewer of them
+    assert counted[0][0] > counted[1][0] > 50 and counted[0][1] > counted[1][1] > 0.5
+    assert counted[2] != counted[1]
+    # and the truth loads nothing of the measures: the rule stands in it a second time
+    assert not [name for name in imports_of(Path(truth.__file__)) if ".vnv" in name]
 
 
 # ----------------------------------------------------------------------------

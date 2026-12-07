@@ -194,20 +194,23 @@ that retina. The package has no Vivarium dependency.
   (``depth_axis``), with the place of every voxel in two arrays. ``check`` holds that
   the arrays are of one mind, ``tubes_of`` is the one place where the numbers of the
   tables become those of the rule, ``measures`` gives the numbers of the row of a
-  scene, with every kind and every bed drawn by itself, and ``crossings`` measures at
-  every listed crossing of a drawn artery and a drawn vein which of the two is on top
-  in the volume. Beside the truth, and never truth: ``cells`` gives what the depth
-  cells of the instrument hold over the field, level tubes with the radius that a
-  preset draws, with the cells of every slab; ``against_cells`` counts where the two
-  rasters part; ``shown`` says for one scan where an A-scan could have shown flow,
-  which it could not where a blink took its B-scan or the reflectance took the flow to
-  nothing; ``shown_beyond`` counts the voxels that a scan could have shown in depth
-  cells of the scene outside the axis of the truth; and ``displaced`` counts the
-  A-scans of a scan that read another place. ``flipped`` gives the arrays of any of
-  these files as an eye is written as a left eye, and turns those of such a file back,
-  the shifts of its scan among them, ``digest`` the SHA-256 of the arrays of a file,
-  and ``VOLUMES`` describes every array of the three files. The command that writes
-  data sets writes all three for every data set of networks of the exchange format.
+  scene, with every kind and every bed drawn by itself, ``crossings`` measures at every
+  listed crossing of a drawn artery and a drawn vein which of the two is on top in the
+  volume, and ``through_each_other`` counts on the graph of the network what no drawing
+  tells from a junction: the pairs of pieces whose lumens lie through each other where
+  their axes cross, and the length of the vessels that are not drawn inside the lumen of
+  a drawn one. Beside the truth, and never truth: ``cells`` gives what the depth cells
+  of the instrument hold over the field, level tubes with the radius that a preset
+  draws, with the cells of every slab; ``against_cells`` counts where the two rasters
+  part; ``shown`` says for one scan where an A-scan could have shown flow, which it
+  could not where a blink took its B-scan or the reflectance took the flow to nothing;
+  ``shown_beyond`` counts the voxels that a scan could have shown in depth cells of the
+  scene outside the axis of the truth; and ``displaced`` counts the A-scans of a scan
+  that read another place. ``flipped`` gives the arrays of any of these files as an eye
+  is written as a left eye, and turns those of such a file back, the shifts of its scan
+  among them, ``digest`` the SHA-256 of the arrays of a file, and ``VOLUMES`` describes
+  every array of the three files. The command that writes data sets writes all three for
+  every data set of networks of the exchange format.
 - :mod:`~vivarium_eye_vessels.octa.dataset` writes scans with their labels as a data
   set, with the truth in depth of every scene, and is the command ``octa_dataset``.
   ``write_dataset(out, eyes, presets, fields, ...)`` builds one scene for every eye,

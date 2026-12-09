@@ -1792,10 +1792,11 @@ def crossings(
     ``vein_piece`` are their rows, ``artery_depth_um`` and ``vein_depth_um`` the depth
     of each axis at the crossing point, ``artery_calibre_um`` and ``vein_calibre_um``
     the two lumen diameters, and ``gap_um`` the distance of the two axes along depth
-    less both radii: below 0 the lumens lie through each other. ``artery_above`` is 1
-    where the axis of the artery is the shallower and 0 where that of the vein is. It is
-    -1 where the two axes have one depth, and where no two pieces cross within the
-    reach: then the rows are -1 and the measured numbers NaN.
+    at that point less both radii: below 0 the two lumens lie through each other there,
+    and lumens that lie through each other beside the crossing point are not told by
+    it. ``artery_above`` is 1 where the axis of the artery is the shallower and 0 where
+    that of the vein is. It is -1 where the two axes have one depth, and where no two
+    pieces cross within the reach: then the rows are -1 and the measured numbers NaN.
     """
     _held(arrays, "truth", ("lumen", "origin_mm", "step_mm"))
     joined = _joined(nodes, segments, (*_SEGMENT_COLUMNS, "role"))

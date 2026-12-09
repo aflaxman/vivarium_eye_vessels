@@ -217,6 +217,135 @@
      the 163 names that the thirteen modules of the instrument give to
      others
 
+ - The truth in depth meets the capillary beds: a data set of eyes that
+   ``octa_dataset`` grows holds the truth in depth of every scene, and
+   that truth was measured once on eight eyes of the package. Nothing is
+   fitted, calibrated or compared by this, and no fault of depth is
+   mended
+
+   - **A data set of grown eyes holds the truth in depth.** A run
+     without ``--networks`` grows its eye, has the capillary model build
+     the network of every scene and writes what the entry above
+     describes for networks that are given: the four files of the
+     network, its truth volume, the cells of the instrument, the row of
+     the scene with its crossings and, for every scan, what that scan
+     could show. The test that makes a run with the growth engine and
+     the capillary model, one eye on a coarse plexus in a field of 1 mm,
+     holds what such a data set has in depth: the files of its scene,
+     the truth volume drawn again from the files of its network, the
+     numbers of its row and the lines of code of its README. No second
+     eye is grown for that. An eye that is grown is scanned without a
+     solved flow, as before, and a truth volume holds no speed
+   - **The truth reads a network of the format in force.** The exchange
+     format has twelve roles (the entry of the beds below), and the
+     truth reads a role through the tables of the format alone: a drawn
+     vessel of the truth is a piece whose role is in
+     ``interchange.TREE_ROLES``, a kept segment of the node table or a
+     stem, and no code of the truth finds a role by its number or by its
+     name. The data dictionary of a data set describes the two tables
+     and the description of a network in the words of that format: the
+     column ``pathway``, which a piece of the roles 1 to 6 may lack;
+     ``bed``, ``tree_node`` and ``tree_segment``, because a short tie
+     carries the label of its bed and a stem ends at a tip of its own;
+     and the keys ``anat`` and ``flow``, which hold the caliber traits
+     of the eye and a note on the flow. The stand-in eye in depth of the
+     tests gives its capillaries the roles that the format has for them.
+     No stored digest of a truth moved
+   - **Three sentences of a README, made true of eyes that are grown.**
+     The section on the truth said that a truth volume has nothing of
+     the nerve head. A network of the package has the vessels of the
+     nerve head, as tubes like any others, and the truth draws them
+     where they lie, through each other in places: the section says that
+     the truth is no model of the nerve head and that a label about the
+     disc is not to be used as the truth of an eye there. It said that
+     the row of bed 1 of its table of beds by layers holds every drawn
+     artery and vein with the superficial capillaries: every row holds
+     the capillaries, the arterioles and the venules that carry the
+     label of its bed, and the row of bed 1 every drawn artery and vein
+     as well, which the test of a grown eye holds of its network. And
+     where the section counts the crossings at which two lumens lie
+     through each other, it says what that count is: of the two lumens
+     at the crossing point, along depth (``crossings_lumens_overlap``
+     and ``gap_um``, whose meanings in the data dictionary say the same,
+     and the docstring of ``truth.crossings``). Lumens that lie through
+     each other beside a crossing point are not counted there, which a
+     test holds on a vein that sinks steeply under an artery; the lumen
+     that an artery and a vein both hold is counted wherever it lies. Of
+     the files of a data set the README and the data dictionary change
+     in these sentences, and no number
+   - **Measured once on eyes of the package.** One run of the command
+     without networks wrote eight scenes of the eyes 2001 to 2008 on one
+     machine: 3 mm at the fovea of two eyes, on the nerve head of one
+     and temporal of the fovea of one with ``plex_3mm``, and 6 mm at the
+     fovea of two eyes with ``plex_6mm`` and of two with
+     ``angiovue_6mm_hd``; 33 scans as the randomiser draws them, 15 of
+     which moved and 5 of which hold a blink; six of the eyes written as
+     left eyes. The lines of code of every README ran as they are
+     written. A computation that asks every sample line point by point,
+     and uses nothing of the code of the truth, met the files to the
+     unit in 2,880 of 2,880 voxels. A scene with one scan is 12 to 20 MB
+     at 3 mm and 44 to 55 MB at 6 mm, of which the network is the
+     largest part, and the process of the command for a scene with its
+     four or five scans peaked at 638 to 869 MB at 3 mm and at 1,171 to
+     1,506 MB at 6 mm. The depth axis of 64 cells held every lumen of
+     the 24 fields away from the nerve head that were drawn of these
+     eyes, and no lumen rose above the inner limiting membrane; the
+     eight fields of 3 mm on a nerve head need 96 or 112 cells. Of the
+     566 crossings that the networks of the 32 fields list, 521 show the
+     order that the eye planned and 45 the other, 37 of these on the
+     nerve head. ``docs/model.md`` has the numbers (sections 10, 13.7,
+     13.11 and 13.12), each as what it is: one run, eight eyes, one
+     machine. Until then every number of a truth volume was of a network
+     that stood in for an eye, as the entry above says, and the numbers
+     of stand-ins that the tests hold stay beside the new ones, each
+     named as what it is
+   - **Known from it, counted and not mended.** The truth is no model of
+     the nerve head: in fields of 3 mm on the nerve heads of the eight
+     eyes 1.3 to 5.6 % of the voxels with lumen name an artery and a
+     vein, and the lumens reach 433 to 510 um below the inner limiting
+     membrane. In the temporal field of eye 2001 the lower wall of a
+     drawn artery lies up to 3.55 um below the surface of the pigment
+     epithelium of the layer model, in 94 voxels, where it passes under
+     a vein in a thin retina; no other field that was drawn has lumen
+     there, and no depth of a vessel is changed for it. In the six
+     scenes at the fovea 14.5 to 22.6 % of the lumen of the bed of the
+     nerve fibre layer lies below that layer. ``shown`` laid on the
+     truth as a mask takes the lower part of every wide vessel, because
+     an A-scan sees the first looks of blood and no more: of the voxels
+     of the hard label a scan that did not move could not have shown 0.8
+     to 13.6 % at the fovea, a third in the temporal field and half on
+     the nerve head. A field of 6 mm on the nerve head of the eye whose
+     lumens reach deepest (2006, 112 depth cells) took 1,823 MB on 500
+     A-scans a side and 1,892 MB on 512, with one scan: the bound of 2
+     GB is held by a test on a stand-in and was measured on these eight
+     eyes, and an eye that needs more depth cells was not measured. Two
+     presets of one field of one eye have other centres, because the
+     fixation offset of a scene is drawn with the number of its preset:
+     each has a network and a truth of its own. Not shown by any of
+     this: what holds of another eye, or on a second machine. Nothing
+     was held against a real volume
+   - **Documents.** The documents say what holds of the package with the
+     truth and the beds in it: that a data set of grown eyes holds the
+     truth in depth, what was measured of it and within which limits,
+     and, as before, that no preset is fitted, no rule of a label
+     calibrated, no picture of an eye of the model measured or held
+     against a real one and nothing seen by a panel; that the truth
+     shows and counts the faults of depth and mends none; and that a
+     truth volume is no picture of a device and no signal. Section 10 of
+     ``docs/model.md`` names the lumen below the pigment epithelium and
+     the nerve head among the known differences from real eyes. Three
+     sentences that named ``--keep-networks``, which is gone, say what
+     the command does. The counts that the documents state of the code
+     were taken again from the tree, and ``tests/test_documents.py``
+     holds those that it reads
+   - **Tests.** 4564 tests, 1920 of them of the instrument and its
+     measures (212 in ``tests/test_octa_dataset.py``). As the three
+     processes of the entry below they took 27 minutes and 1,398 MB
+     (the instrument and its measures), 11 minutes and 1,621 MB (the
+     other tests of ``vnv``) and 25 minutes and 1,620 MB (all others),
+     in one run on four cores that other jobs shared. With nothing in
+     the data directory 143 tests are skipped and the others pass
+
  - The capillary beds meet the OCTA instrument: ``octa_dataset`` grows
    the eyes of the scenes for which it is given no networks, and the
    instrument reads the exchange format as the beds write it. Nothing

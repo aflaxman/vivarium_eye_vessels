@@ -2767,6 +2767,17 @@ def test_a_run_without_networks_grows_its_eye_and_makes_its_network(
     assert said_of_voxels_and_vessels([of_scene]) in of_depth
     by_vessel = np.array(json.loads(of_scene["voxels_drawn_and_beds_by_layer"]))
     assert by_vessel.sum() == of_scene["voxels_lumen"] and by_vessel[2, 4:].sum() > 100
+    # a row of the table of beds by layers is the bed drawn by itself: its capillaries
+    # with the arterioles and venules that carry its label, which a grown eye has and
+    # which are no drawn vessels, and for bed 1 every drawn artery and vein as well
+    assert (
+        "Every row holds the capillaries, the arterioles and the venules that carry the "
+        "label of its bed, and the row of bed 1 holds every drawn artery and vein as well."
+    ) in of_depth
+    wide_and_not_drawn = segments[~drawn & ~capillary]
+    assert len(wide_and_not_drawn) > 0 and set(wide_and_not_drawn["kind"]) == {1, 2}
+    assert set(wide_and_not_drawn["bed"]) <= {0, 1, 2, 3, 4}
+    assert set(segments["bed"].to_numpy()[drawn]) == {1}
     # what the data dictionary says of the pathway of a piece is read from its sentence
     # and holds of the network of a grown eye: only a piece of the roles that the
     # sentence names belongs to a pathway, and not every piece of those roles does
@@ -6473,8 +6484,11 @@ def test_the_readme_says_what_the_truth_volume_is_not(
             "projections of slabs. It is flat at its top: depth is counted from the inner "
             "limiting membrane of the model at each A-scan. A real retina is curved, and "
             "a real volume is not flattened so. It is lumen and nothing else: no vessel "
-            "wall, no tissue, no capillary that the network does not have and nothing of "
-            "the nerve head. It is the truth of a simulated eye, not a grading: no person "
+            "wall, no tissue and no capillary that the network does not have. It is no "
+            "model of the nerve head: the vessels that a network has there are tubes as "
+            "any others, and the truth draws them where they lie, also where they lie "
+            "through each other; a label about the disc is not to be used as the truth of "
+            "an eye there. It is the truth of a simulated eye, not a grading: no person "
             "labelled a voxel, and nobody has held it against a real volume. The pictures "
             "of the same scene are drawn by another rule."
         ) in text
@@ -6623,13 +6637,14 @@ def test_the_readme_counts_the_faults_of_depth_of_the_run(
             "1 z_ilm to z_nfl_gcl: the nerve fibre layer; 2 to z_gcl_ipl: the ganglion "
             "cell layer; 3 to z_ipl_inl: the inner plexiform layer; 4 to z_inl_opl: the "
             "inner nuclear layer; 5 to z_opl_onl: the outer plexiform layer; 6 to "
-            "z_hfl_onl; 7 to z_elm; 8 to z_ez; 9 to z_rpe; 10 to z_bm; 11 below z_bm. The "
-            "row of bed 1 holds every drawn artery and vein with the superficial "
-            "capillaries. Counted in voxels, each with the vessel that has it"
+            "z_hfl_onl; 7 to z_elm; 8 to z_ez; 9 to z_rpe; 10 to z_bm; 11 below z_bm. "
+            "Every row holds the capillaries, the arterioles and the venules that carry "
+            "the label of its bed, and the row of bed 1 holds every drawn artery and vein "
+            "as well. Counted in voxels, each with the vessel that has it"
         ) in sentences(of_section)
         of_the_rows = [scene for _, scene in scenes.iterrows()]
         assert (
-            f"superficial capillaries. {said_of_voxels_and_vessels(of_the_rows)} "
+            f"vein as well. {said_of_voxels_and_vessels(of_the_rows)} "
             "`crossings.parquet` lists"
         ) in sentences(of_section)
         # the table: a row for every bed, a column for every layer
@@ -6892,8 +6907,11 @@ def test_the_readme_counts_the_crossings(in_depth: Path, two_patterns: Path) -> 
         "crosses a drawn vein in a field; no crossing of a capillary is listed. "
         "`artery_above` says which of the two is on top in the volume: the artery in "
         f"{above}. `artery_on_top` is the order that the eye planned; the two differ in "
-        f"{other} crossings, the lumens lie through each other in {overlap}, and for "
-        f"{without} no two pieces were found. `shown/<id>.npz` says"
+        f"{other} crossings, at the crossing point the two lumens lie through each other "
+        f"along depth in {overlap} (`gap_um` below 0), and for {without} no two pieces "
+        "were found. Lumens that lie through each other beside a crossing point are not "
+        "counted here: the lumen that an artery and a vein both hold is counted above, "
+        "wherever it lies. `shown/<id>.npz` says"
     ) in of_the_truth(in_depth)
     apart = 0
     for row, arrays in volumes_of(in_depth):
@@ -7819,14 +7837,75 @@ def test_a_crossing_at_one_depth_is_counted_in_the_row_of_its_scene_and_in_the_r
     assert (
         "`artery_above` says which of the two is on top in the volume: the artery in 1. "
         "`artery_on_top` is the order that the eye planned; the two differ in 1 "
-        "crossing, the lumens lie through each other in 1, and for 0 no two pieces were "
-        "found. In 1 of the crossings with pieces the two axes have one depth and "
-        "neither vessel is on top (`artery_above` -1); where it is 0, the vein is. "
-        "`shown/<id>.npz` says"
+        "crossing, at the crossing point the two lumens lie through each other along "
+        "depth in 1 (`gap_um` below 0), and for 0 no two pieces were found. In 1 of the "
+        "crossings with pieces the two axes have one depth and neither vessel is on top "
+        "(`artery_above` -1); where it is 0, the vein is. Lumens that lie through each "
+        "other beside a crossing point are not counted here: the lumen that an artery "
+        "and a vein both hold is counted above, wherever it lies. `shown/<id>.npz` says"
     ) in of_the_truth(out)
     of_scenes = rows_of_the_dictionary(out)["scenes.parquet"]
     assert of_scenes["crossings_at_one_depth"][:2] == ["whole number", "count"]
     assert "so that neither vessel is on top" in of_scenes["crossings_at_one_depth"][2]
+    dataset.check_dictionary(out)
+
+
+def test_lumens_through_each_other_beside_a_crossing_point_are_not_counted_at_the_crossing(
+    tmp_path: Path,
+) -> None:
+    """A level artery and a vein that sinks along its course. Where their axes cross in
+    the plane, the two axes lie further apart along depth than the two radii together;
+    a little beside that point the two lumens lie through each other, because the vein
+    is steep. The count of the crossings whose lumens lie through each other is made at
+    the crossing point and along depth, so it does not hold this one, and the lumen that
+    the two vessels share is counted with the faults of depth: the README and the data
+    dictionary say both."""
+    given = tmp_path / "networks"
+    given.mkdir()
+    lumen_um, apart_um, sinks = 80.0, 81.0, 0.3
+    # nearer in space than the two radii together, and further apart along depth
+    assert apart_um / math.hypot(1.0, sinks) < lumen_um - 2.0 and apart_um > lumen_um
+    vessels = [
+        vessel((0.0, 0.0), 0.0, lumen_um, 120.0, kind=1),
+        vessel(
+            (0.0, 0.0),
+            90.0,
+            lumen_um,
+            120.0 + apart_um,
+            kind=2,
+            sinks_um_per_mm=1000.0 * sinks,
+        ),
+    ]
+    nodes, segments, meta, grid = as_format(network(vessels))
+    meta["crossings"] = [{"x": 0.0, "y": 0.0, "artery_on_top": True}]
+    interchange.save(given / "e00001_ffovea", nodes, segments, meta, grid)
+
+    out = written(tmp_path / "out", [1], given, fixation=False, **PLEX_SMALL)
+
+    (row,) = scene_rows(out)
+    (crossing,) = pd.read_parquet(out / "crossings.parquet").to_dict("records")
+    assert crossing["artery_piece"] >= 0 and crossing["artery_above"] == 1
+    assert crossing["gap_um"] == pytest.approx(apart_um - lumen_um, abs=1e-6)
+    assert row["crossings"] == 1 and row["crossings_lumens_overlap"] == 0
+    assert row["crossings_order_not_as_planned"] == 0
+    shared = int(row["lumen_units_artery_and_vein"])
+    assert shared > 0
+    text = of_the_truth(out)
+    assert f"Here {shared:,} units of lumen lie in an artery and in a vein at once" in text
+    assert (
+        "`artery_on_top` is the order that the eye planned; the two differ in 0 "
+        "crossings, at the crossing point the two lumens lie through each other along "
+        "depth in 0 (`gap_um` below 0), and for 0 no two pieces were found. Lumens that "
+        "lie through each other beside a crossing point are not counted here: the lumen "
+        "that an artery and a vein both hold is counted above, wherever it lies. "
+        "`shown/<id>.npz` says"
+    ) in text
+    dictionary = rows_of_the_dictionary(out)
+    of_the_count = dictionary["scenes.parquet"]["crossings_lumens_overlap"][2]
+    assert "at the crossing point, along depth" in of_the_count
+    assert "beside that point are not counted here" in of_the_count
+    of_the_gap = dictionary["crossings.parquet"]["gap_um"][2]
+    assert "along depth at the crossing point less both radii" in of_the_gap
     dataset.check_dictionary(out)
 
 

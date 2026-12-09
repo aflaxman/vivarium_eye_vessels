@@ -336,7 +336,15 @@ _MOST_SCANS = 1000
 # first scan, and before a run had a scene let go of what it keeps for beams ahead of a
 # scan out of focus. With both, the same scene on the most depth cells that a volume
 # may have takes 1.7 GB on a device with two volumes, in a drawing of the measures of
-# its truth, and its scans stay below that.
+# its truth, and its scans stay below that. That scene is a stand-in, and a test holds
+# it under 2,048 MB. On grown eyes the bound was measured, not held by a test: of the
+# eyes 2001 to 2008 a field on the nerve head needs 96 or 112 of the 128 depth cells
+# that a volume may have, and a field of 6 mm on the nerve head of the eye that reaches
+# deepest (2006, 112 cells) with one scan took 1.8 GB (1,823 MB) on 500 A-scans a side
+# and 1.9 GB (1,892 MB) on 512, in the measures of its truth (one run each, on one
+# machine). An eye that needs more of the 128 cells was not measured, and a process
+# that runs out of memory ends the command with one sentence that names the preset and
+# its pattern.
 _MOST_A_SCANS = 512
 _MOST_PIXELS = 1024
 # The name of an eye has at least so many digits, and an eye is at most this number,
@@ -1323,7 +1331,9 @@ TABLES: dict[str, tuple[str, tuple[Column, ...]]] = {
                 "crossings_lumens_overlap",
                 _WHOLE,
                 "count",
-                f"{_COUNT_OF_CROSSINGS} with `gap_um` below 0.",
+                f"{_COUNT_OF_CROSSINGS} with `gap_um` below 0: the two lumens lie "
+                "through each other at the crossing point, along depth. Lumens that lie "
+                "through each other beside that point are not counted here.",
             ),
             Column(
                 "crossings_without_pieces",
@@ -1435,8 +1445,9 @@ TABLES: dict[str, tuple[str, tuple[Column, ...]]] = {
                 "gap_um",
                 _NUMBER,
                 "um",
-                "The distance of the two axes along depth less both radii; below 0 the "
-                "lumens lie through each other. Empty without pieces.",
+                "The distance of the two axes along depth at the crossing point less "
+                "both radii; below 0 the two lumens lie through each other there, along "
+                "depth. Empty without pieces.",
             ),
             Column(
                 "artery_above",
@@ -6228,10 +6239,12 @@ _FLAT_AT_ITS_TOP = (
     "so."
 )
 _LUMEN_AND_NOTHING_ELSE = (
-    "It is lumen and nothing else: no vessel wall, no tissue, no capillary that the "
-    "network does not have and nothing of the nerve head. It is the truth of a "
-    "simulated eye, not a grading: no person labelled a voxel, and nobody has held it "
-    "against a real volume."
+    "It is lumen and nothing else: no vessel wall, no tissue and no capillary that the "
+    "network does not have. It is no model of the nerve head: the vessels that a "
+    "network has there are tubes as any others, and the truth draws them where they "
+    "lie, also where they lie through each other; a label about the disc is not to be "
+    "used as the truth of an eye there. It is the truth of a simulated eye, not a "
+    "grading: no person labelled a voxel, and nobody has held it against a real volume."
 )
 _SHOWN_IS_A_MASK = (
     "`shown` is a mask to lay on the truth, not a label and not a part of the lumen: "
@@ -6412,8 +6425,9 @@ def _of_the_faults(closed: _Closed) -> list[str]:
         *_wrapped(
             "A layer is numbered as `layer` of a truth file numbers it: "
             + "; ".join(f"{layer} {meaning}" for layer, meaning in layers)
-            + f". The row of bed {interchange.SUPERFICIAL} holds every drawn artery "
-            "and vein with the superficial capillaries."
+            + ". Every row holds the capillaries, the arterioles and the venules that "
+            f"carry the label of its bed, and the row of bed {interchange.SUPERFICIAL} "
+            "holds every drawn artery and vein as well."
         ),
         "",
         *_wrapped(_of_the_layers(closed)),
@@ -6451,8 +6465,11 @@ def _of_the_crossings(closed: _Closed) -> str:
         "crosses a drawn vein in a field; no crossing of a capillary is listed. "
         "`artery_above` says which of the two is on top in the volume: the artery in "
         f"{above:,}. `artery_on_top` is the order that the eye planned; the two differ "
-        f"in {_counted(other, 'crossing')}, the lumens lie through each other in "
-        f"{overlap:,}, and for {without:,} no two pieces were found.{at_one_depth}"
+        f"in {_counted(other, 'crossing')}, at the crossing point the two lumens lie "
+        f"through each other along depth in {overlap:,} (`gap_um` below 0), and for "
+        f"{without:,} no two pieces were found.{at_one_depth} Lumens that lie through "
+        "each other beside a crossing point are not counted here: the lumen that an "
+        "artery and a vein both hold is counted above, wherever it lies."
     )
 
 

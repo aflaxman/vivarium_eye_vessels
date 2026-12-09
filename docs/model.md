@@ -1353,9 +1353,26 @@ named with its eyes.
    is asked. Away from the fovea a wide drawn vessel reaches below the inner retina: none in
    the 3 mm fields at the fovea, 2.4 mm of drawn vessel in the 6 mm field of one eye and none
    in that of the other, 2.8 and 0.5 mm in the fields on the nerve head and 9.9 and 5.6 mm in
-   3 mm fields at (-4.24, 4.24), where the retina is thin (seeds 2001 and 2002). In every one
-   of the eight eyes about 0.3 % of the length of the intermediate bed at 1.5 mm and more
-   from the fovea has its lumen partly outside the thickness in which the bed belongs.
+   3 mm fields at (-4.24, 4.24), where the retina is thin (seeds 2001 and 2002). One such
+   vessel reaches below the pigment epithelium of the layer model: in the field of 3 mm about
+   (-3.96, 4.33) mm of eye 2001 the lower wall of a drawn artery of 94 um, where it passes
+   under a vein near (-4.15, 3.99) mm, lies up to 3.55 um below the surface `z_rpe` and above
+   `z_bm`, in 94 voxels of the truth in depth of that field (13.12), 0.026 % of its voxels with
+   lumen. That was counted in one run of `octa_dataset` on eight scenes of the eyes 2001 to
+   2008, on one machine, in which the seven other scenes, and 24 other fields of those eyes
+   that were drawn, have no lumen there: a limit that is known, counted in the row of a scene
+   and not mended. On the nerve head, which has no relief (12.2), the vessels are tubes as
+   anywhere else and lie through each other: in fields of 3 mm on the nerve heads of the same
+   eight eyes 1.3 to 5.6 % of the voxels with lumen name an artery and a vein (in the one of
+   eye 2003 the two share 1.7 % of the lumen of its arteries and veins, in 9,851 voxels of
+   which 9,813 lie within the disc, where the seven scenes away from the nerve head have 0.01
+   to 0.05 %), the lumens reach 433 to 510 um below the inner limiting membrane, and 2 to 11 of
+   the 12 to 27 crossings that such a field lists show the other order than the eye planned,
+   every one of them on the disc. That is known, counted and not mended as well: the package
+   has no model of the nerve head in depth, and a label about the disc is not the truth of an
+   eye there. In every one of the eight eyes about 0.3 % of the length of the intermediate bed
+   at 1.5 mm and more from the fovea has its lumen partly outside the thickness in which the
+   bed belongs.
 7. **The bed of the nerve fibre layer is a first rule** (12.10): parallel lines that stripe
    a superficial slab, 56 to 59 um apart across the fibres on circles 0.25 to 1.0 mm beyond
    the disc in the mean of two eyes, where 30 to 42 um are measured. On the nerve head 24 and
@@ -1436,11 +1453,11 @@ the seconds and the memory of fields of several sizes, each in a process of its 
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
 minutes, `vnv_capillary_report` with eight eyes and the far fields of two of them 75 minutes.
-The test suite (4,563 tests) took 60 minutes with the data of every test cached and 51 minutes
+The test suite (4,564 tests) took 62 minutes with the data of every test cached and 44 minutes
 with an empty data directory, in which 143 tests are skipped, on four cores that other jobs
-shared (a load of 1 to 2 in the first run and of 1 to 3 in the second, the tests among it), run
-as the three processes that the README names; the 1,919 tests of the OCTA instrument and its
-measures take 23 of the 60 minutes. Where the machine is less busy it is faster: the tests of
+shared (a load of 1 to 3 in the first run and of 2 to 4 in the second, the tests among it), run
+as the three processes that the README names; the 1,920 tests of the OCTA instrument and its
+measures take 27 of the 62 minutes. Where the machine is less busy it is faster: the tests of
 the Vivarium components took 269 s in one run at a load of 4 to 7 and 149 s in an earlier one.
 What a scene, a scan, its labels and the truth in depth of a scene cost in the OCTA instrument
 is in [section 13.11](#1311-what-a-scene-a-scan-and-its-labels-cost).
@@ -2173,7 +2190,7 @@ change is listed in the unreleased part of the changelog. Until then the format 
 whoever builds a network and whoever reads its vessels, as the OCTA instrument does (13.2),
 agree on. The package builds networks of
 this format; a simulation saves those of the fields that its specification lists (the
-shipped specification lists none) and `octa_dataset --keep-networks` those of its scenes
+shipped specification lists none) and `octa_dataset` those of its scenes
 (13.8), and no release has written a network. `load` reads files
 of this version and of no other. **This format version is not that of a dataset**:
 `dataset.FORMAT_VERSION` (section 8) and `interchange.FORMAT_VERSION` are both 1 and number
@@ -2933,8 +2950,8 @@ on OCTA-500.
 - **The whole eye.** Fields lie on the fine mesh (12.11), and the largest that was built
   for this document has 12 mm, at the fovea; the node table, a dataset and the voxel volume
   know no depth and no capillary (section 8). No command writes the networks of a whole
-  eye: `octa_dataset --keep-networks` writes the network of every scene beside its scans
-  (13.8), and a simulation those of the fields that its specification lists.
+  eye: `octa_dataset` writes the network of every scene beside its scans (13.8), and a
+  simulation those of the fields that its specification lists.
 - **A judged picture.** A network is geometry. What an OCT angiography device would show
   of it (its slabs, its resolution, its noise, the shadows of the vessels above) is what the
   instrument of [section 13](#13-the-octa-instrument-as-far-as-it-is-built) models, with
@@ -2975,7 +2992,7 @@ the networks of the capillary model as they were.
 | `octa/acquire.py` | one scan of a scene: the pictures of its slabs, and a record of what acted where (13.5) | the whole chain |
 | `octa/labels.py` | the labels of a shot, drawn from the network in the geometry that was acquired (13.7) | built; the five label rules are start values, none calibrated |
 | `octa/tubes.py` | the rule of the truth in depth: a piece of vessel as a tube in space, drawn into voxels in whole units (13.12) | built |
-| `octa/truth.py` | the truth in depth of a scene: what the network has in every voxel of a field, the crossings of arteries and veins, and beside it what the depth cells of the instrument hold and what a scan could show (13.12) | built; every number that this document gives for it is of a stand-in or of a prototype network |
+| `octa/truth.py` | the truth in depth of a scene: what the network has in every voxel of a field, the crossings of arteries and veins, and beside it what the depth cells of the instrument hold and what a scan could show (13.12) | built; measured once on eyes of the model, in eight scenes of the eyes 2001 to 2008 (13.7, 13.11, 13.12), and its other numbers are of stand-ins and of prototype networks |
 | `octa/dataset.py` | scans with their labels as a data set, with the network and the truth in depth of every scene, and the command `octa_dataset` (13.8) | built; it renders the networks that it is given and, where it is given none, the eyes that it grows, and writes the truth in depth of both |
 | `vnv/octa_measures.py`, `vnv/octa_continuity.py` | the measures of such a picture, for real and rendered ones alike (validation.md, section 7) | built |
 
@@ -2999,10 +3016,14 @@ which vessel, drawn from the network as tubes in space (13.12). **What is not th
   pictures of this chain (13.7);
 - **a report** that holds rendered pictures against real ones, number by number, and a panel
   that has seen a picture of the instrument;
-- **eyes of a fit, of a calibration and of a report.** The command renders eyes of the model
-  and writes the truth in depth of their scenes (13.8), and no picture of one has been
-  measured: none has been rendered for a fit, a calibration or a report. Every number that this
-  document gives for a truth volume is of a network that stood in for an eye.
+- **eyes of a fit, of a calibration and of a report.** The command renders eyes of the model and
+  writes the truth in depth of their scenes (13.8), and no picture of one has been measured:
+  none has been rendered for a fit, a calibration or a report. The truth in depth of such eyes
+  was measured once, in eight scenes of the eyes 2001 to 2008 that one run wrote on one machine:
+  its sizes and seconds, its reach in depth, its crossings and the faults of depth of those
+  eyes, which the truth shows and counts and does not mend (13.7, 13.11, 13.12). Nothing was
+  held against a real volume. Every other number that this document gives for a truth volume is
+  of a network that stood in for an eye, and says so.
 
 So nothing in this section says how real a picture of the instrument looks.
 
@@ -4282,19 +4303,28 @@ not been held against the labels of the public sets.
   agree with a Dice of 0.92 ([validation.md](validation.md), section 7.4, has the bound that a
   test holds).
 
-**Known limits of the truth in depth** (13.12), which is a label of a scene. No network of an
-eye of the model exists, so every size below is of tubes that a test plants, of the stand-in
-networks of the tests, or of six prototype networks of 3 mm fields that are not part of the
-package and were drawn while the rule was designed, and says which.
+**Known limits of the truth in depth** (13.12), which is a label of a scene. A size below is of
+the eyes of the model where it was measured on them: on the eight scenes of the eyes 2001 to
+2008 that one run of `octa_dataset` wrote on one machine (3 mm at the fovea of two eyes, 3 mm on
+the nerve head of one and 3 mm temporal of the fovea of one, with `plex_3mm`; 6 mm at the fovea
+of two eyes with `plex_6mm` and of two with `angiovue_6mm_hd`; 33 scans as the randomiser draws
+them), and for the reach in depth and the crossings also on the 24 other fields of these kinds
+of the same eight eyes, drawn without a data set. What holds for these eight eyes is not shown
+for another. Every other size is of tubes that a test plants, of the stand-in networks of the
+tests, or of six prototype networks of 3 mm fields that are not part of the package and were
+drawn while the rule was designed, and says which.
 
 - *A lumen that passes between the sample lines is not in `lumen`, and is still on the centre
   line.* With lines 2.5 um apart that can be a lumen thinner than 3.5 um that runs along the
   beam, or thinner than 2.5 um that is level. A chord of less than one step of depth is none
   either: in three of the prototype fields 79 to 115 of 337,000 to 407,000 lumen voxels lose
   their lumen to that rounding, and none gains any. `pieces_without_a_line` of the row of a
-  scene counts the pieces over the field that no line meets (none of the 380,232 pieces of a
-  stand-in of four copies of a prototype field with 8 x 8 lines), and `vessel` marks such a
-  vessel by its centre line.
+  scene counts the pieces over the field that no line meets: none in the eight scenes of the
+  eyes 2001 to 2008, whose thinnest capillary lumen is 3.1 um. A thin vessel is still missed in
+  single voxels there: in samples of four of those scenes, held against a lattice of points 0.5
+  um apart, 0.06 to 0.61 % of the lumen of the capillaries lies in voxels in which the file has
+  no lumen, because no sample line meets it there. `vessel` marks such a vessel by its centre
+  line.
 - *`piece` follows the sample lines, not the box of a voxel.* A piece whose lumen reaches a voxel
   between its lines is not named there: in 294 of 2,000 lumen voxels of one prototype field,
   asked with an earlier form of the rule, another piece was the widest that reaches the box.
@@ -4307,32 +4337,45 @@ package and were drawn while the rule was designed, and says which.
   beds. The row of a scene holds the volume and the length of every bed and kind drawn alone.
 - *The faults of depth of a network are shown and counted, not mended.* An artery and a vein
   that run through each other are one lumen with both bits in `kinds`
-  (`lumen_units_artery_and_vein`: 0.13 to 0.27 % of the lumen of arteries and veins in
-  prototype fields); a crossing can show the other order than the eye planned, or lumens
-  through each other (of the 475 crossings that the six prototype networks list in their
-  fields, 14 and 5); lumen of a bed outside its layer is counted by layer
-  (`lumen_units_by_bed_and_layer`: 20.6 to 23.0 % of the lumen of the nerve fibre bed below the
-  second surface in the six); and the voxels with lumen are counted in every layer with the
-  vessel that has each, the drawn arteries and veins apart from the vessels of every bed that
-  are not drawn (`voxels_drawn_and_beds_by_layer`), which tells a drawn vessel below the inner
-  nuclear layer, a superficial capillary below the inner plexiform layer and lumen below the
-  outer plexiform layer, where a retina has no vessel (in the four scenes of a data set of the
-  tests 7,540 of the 61,306 voxels of the drawn vessels lie below the inner nuclear layer, and
-  no lumen below the outer plexiform layer). Two capillaries, or a capillary and a wide vessel,
+  (`lumen_units_artery_and_vein`: 0.01 to 0.05 % of the lumen of arteries and veins in the seven
+  of the eight scenes that lie away from the nerve head and 1.7 % in the one on it, where the
+  trunks of the two trees lie through each other; 0.13 to 0.27 % in prototype fields); a
+  crossing can show the other order than the eye planned, or lumens through each other at the
+  crossing point (of the 566 crossings that the networks of the 32 fields of the eight eyes
+  list, 45 and 4, and 37 of the 45 on the nerve head); lumen of a bed outside its layer is
+  counted by layer (`lumen_units_by_bed_and_layer`: 14.5 to 22.6 % of the lumen of the nerve
+  fibre bed below the second surface in the six scenes at the fovea and 3.6 % on the nerve head,
+  where the six prototype fields had 20.6 to 23.0 %); and the voxels with lumen are counted in
+  every layer with the vessel that has each, the drawn arteries and veins apart from the vessels
+  of every bed that are not drawn (`voxels_drawn_and_beds_by_layer`), which tells a drawn vessel
+  below the inner nuclear layer, a superficial capillary below the inner plexiform layer and
+  lumen below the outer plexiform layer, where a retina has no vessel. In the eight scenes
+  53,197 of the 1,813,627 voxels of the drawn vessels lie below the inner nuclear layer, 47,731
+  of them in the temporal field of eye 2001, and 18,413 of the 6,231,665 voxels with lumen below
+  the outer plexiform layer, 94 of those at or below the surface of the pigment epithelium, all
+  94 in that field ([section 10](#10-known-differences-from-real-eyes), point 6 of its capillary
+  beds); no voxel with lumen lies above the inner surface, none of the intermediate or of the
+  deep bed outside its two layers, and in the six scenes at the fovea none more than 15 um
+  inside the outline of the avascular zone. Two capillaries, or a capillary and a wide vessel,
   through each other are one lumen in a drawing, as at a junction, so they are counted on the
   graph of the network (`truth.through_each_other`, 13.12): the pairs of pieces without a node
   in common whose axes cross in the plane over the field with their lumens through each other
   there (`pairs_through_each_other`), and the length of the vessels that are not drawn inside
   the lumen of a drawn artery or vein, without the first stretch of a vessel that leaves a drawn
-  one (`length_mm_in_drawn_lumen`): 585 pairs and 7.21 mm in those four scenes. The two counts
-  say how many and how long, not where. Not counted: two vessels that run inside each other
-  without their axes crossing in the plane, where neither is drawn and they are not an artery
-  and a vein.
+  one (`length_mm_in_drawn_lumen`): 160 to 748 pairs a scene and 3,720 in the eight, and 0.6 to
+  37.6 mm a scene and 100.0 mm in the eight, of which the temporal field of eye 2001 has 37.6.
+  The two counts say how many and how long, not where. Not counted: two vessels that run inside
+  each other without their axes crossing in the plane, where neither is drawn and they are not
+  an artery and a vein.
 - *A tube along the beam is counted by whole sample lines.* A lumen of 6 um that runs along the
   beam on lines 2.5 um apart has 4, 5 or 6 lines inside it by where it stands between them: 0.88,
   1.11 or 1.33 of its volume, and never within a tenth of it (13.12 has the table, whose least
   and greatest numbers are those of 256 places a side between the lines and no bounds). A bed is
-  not off so: its voxels hold the volume of the union of its tubes within 1 %.
+  not off so: its voxels hold the volume of the union of its tubes within 1 %. The capillaries
+  of an eye are not all as wide as those 6 um: in the eight scenes of the eyes 2001 to 2008 the
+  median capillary lumen is 6.1 to 6.9 um, 18 to 46 % of the capillary length of a field is
+  thinner than 6 um, and the thinnest lumen has 3.1 um, for which the 0.88 to 1.33 are not the
+  worst case (13.12 has a lumen of 4 um).
 - *The centre line may mark a voxel that an axis only touches at an edge.* Where an axis passes
   through an edge or a corner of a voxel, or within a last digit of one, the voxel beside it may
   be marked, and one that the axis passes for less than a last digit of its length may not be.
@@ -4347,8 +4390,9 @@ package and were drawn while the rule was designed, and says which.
   within a millionth, not to the bit.* The line of the README that makes `lumen_<slab>` from the
   cover of the cells takes the mean of the sixteen fine pixels of an A-scan in the other order
   along a row there: a largest difference of 1.19e-7, in 230 to 618 of the 10,000 pixels of a
-  slab of a data set of the tests. For an eye that is written as it is, the line gives the
-  label to the bit.
+  slab of a data set of the tests, and of 1.8e-7 in the scans that did not move of the six of
+  the eyes 2001 to 2008 that were written as left eyes. For an eye that is written as it is, the
+  line gives the label to the bit, as it did for the two others.
 - *A unit of lumen is a share of a voxel, and a voxel of another pitch has another volume.*
   Units of two scenes are summed only where their A-scans lie equally far apart; a volume is
   summed in mm^3, with the voxel of each scene, as the README of a data set does.
@@ -4358,9 +4402,10 @@ package and were drawn while the rule was designed, and says which.
   reads a vessel beside the field: where that vessel lies above or below the axis, `shown` leaves
   its depth cells out. `voxels_shown_outside_axis` of the row of a scan counts those voxels
   (`truth.shown_beyond`): a planted capillary 12 um beside the border of a field of 100 A-scans,
-  at 330 um or at -45 um, costs 200 of 1,000 shown voxels, and at 30 um beside the field none. In
-  an eye it needs lumen above -20 um or below 300 um beside the field and none over it; how often
-  that arises is not known.
+  at 330 um or at -45 um, costs 200 of 1,000 shown voxels, and at 30 um beside the field none.
+  In an eye it needs lumen above -20 um or below 300 um beside the field and none over it: none
+  of the 33 scans of the eight scenes of the eyes 2001 to 2008 has such a voxel, and how often
+  it arises in other eyes is not known.
 - *The shifts of a scan stand in two frames.* `truth.volume` takes the shifts of a volume of a
   scan in the frame of the eye, and the file of a scan of an eye that is written as a left eye
   holds them turned: its columns the other way round, the x of a shift with the other sign. Given
@@ -4368,6 +4413,24 @@ package and were drawn while the rule was designed, and says which.
   are shifts of one shape: in the displaced A-scans of a scan of a data set of the tests more
   than half of the voxels with lumen then part from what the scan read. `truth.flipped` of the
   arrays of the file gives the shifts of the eye (13.12).
+- *The truth is no model of the nerve head.* The vessels that a network has on the nerve head
+  are tubes as any others, and the truth draws them where they lie, also where they lie through
+  each other: section 10 has the sizes on the eyes 2001 to 2008 (the lumen that arteries and
+  veins share there, and the crossings in another order than the eye planned). A field on the
+  nerve head needs more depth cells than the standard axis has, 96 in five of the eight eyes and
+  112 in three at 3 mm, for lumens that reach 433 to 510 um below the membrane, and the measures
+  of its truth are the largest step of its scene (13.11). A label about the disc is not to be
+  used as the truth of an eye there, which the README of a data set says. Known, counted and not
+  mended.
+- *`shown` laid on the truth as a mask takes the lower part of every wide vessel.* By the rule
+  of the instrument an A-scan sees the first `looks_max` looks of blood and no more (13.5), so a
+  scan shows the upper part of a long column of lumen. Of the voxels of the hard label, a scan
+  that did not move could not have shown 0.8 and 3.3 % in the two scenes of 3 mm at the fovea of
+  the eyes 2001 to 2008, 1.5 to 13.6 % in the four of 6 mm, 33 % in the temporal field and 49 %
+  on the nerve head, where the vessels are wide (one scan a scene, by the line of the README;
+  prototype fields of 3 mm at the fovea had 0.9 to 2.5 %). Every such voxel lies under a shown
+  voxel of its own A-scan, with 11 to 17 voxels with lumen above it in the median where a shown
+  voxel has 2 to 4.
 
 **What is refused.** `labels` raises `ValueError`, with a sentence that names the entry, for
 what is no scene and no shot, for a shot that was not made of the scene, for a slab that the
@@ -4415,7 +4478,8 @@ act on nothing. `--legacy-networks` reads networks of before the exchange format
 truth in depth and no table of scenes or of crossings is written: such a network cannot be
 saved as one of the format and has no layer file of eleven surfaces. Nearly every data set of
 the tests is of networks that stood in for those of an eye, and so are the data sets whose cost
-13.11 gives, but for those of its paragraph on eyes that the command grows. One test makes a
+13.11 gives, but for those of its paragraph on eyes that the command grows and of its table of
+eight scenes of eyes of the model. One test makes a
 run with the growth engine and the capillary model themselves, one eye of a coarse plexus with
 one scan on a pattern of 100 A-scans over 1 mm: it holds that the network of its scene, as the
 run writes it, is one of the format, of that eye and in the field of its scene, that every slab
@@ -4539,7 +4603,11 @@ pictures are of left eyes. The centre of a scene is the centre of its field plus
 two normal numbers with a standard deviation of 0.12 mm per axis (`FIXATION_SD_MM`), each cut at
 0.3 mm and, for a network that is given, at what the margin of the network leaves beyond the
 border that the preset reads; the network of an eye that is grown is built about the centre
-that holds the offset. With probability one half an eye is written as a left eye: every
+that holds the offset. The offset is drawn with the number of the preset as well as with the
+eye and the field, so the scenes of two presets of one field of one eye have other centres
+(18 to 358 um apart for the three presets without a notice, at the fovea and on the nerve
+head of the eyes 2001 to 2008), and each has a network and a truth of its own. With
+probability one half an eye is written as a left eye: every
 picture and every label of it is flipped left to right as it is written, and the places of a row
 stay in the frame of the eye before the flip. `--no-fixation` and `--no-mirror` switch each off.
 Neither the spread of the offset nor the share of left eyes has an entry of evidence: both are
@@ -4641,17 +4709,22 @@ lumen of 6 um along the beam is counted as on each distance of A-scans; the voxe
 and how many scenes have the standard depth axis; how much of the lumen volume the hard label holds,
 and that a count of its voxels is no volume; the voxels of two kinds, and that a sum of `lumen` over
 the voxels of a bed is not the volume of that bed; what a truth volume is not (a picture or a volume
-of a device, a signal, curved as a retina is, wall or tissue, a grading, held against a real
-volume); where the truth and the cells of the instrument part, and for which scenes the largest
+of a device, a signal, curved as a retina is, wall or tissue, a model of the nerve head, a grading,
+held against a real volume); where the truth and the cells of the instrument part, and for which
+scenes the largest
 cover over the cells of a slab is the label `lumen_<slab>`; the faults of depth of the networks,
 which the truth shows and does not mend: the units of lumen in both an artery and a vein, counted
-for every distance of A-scans of the run, a table of beds by layers, the voxels that lie in layers
+for every distance of A-scans of the run, a table of beds by layers (a row of it is the bed drawn by
+itself: its capillaries, arterioles and venules, and for bed 1 every drawn artery and vein as
+well), the voxels that lie in layers
 in which their vessels do not belong, each with the vessel that has it (the bed of the nerve fibre
 layer below that layer, the vessels of the superficial bed that are not drawn below the inner
 plexiform layer, the drawn arteries and veins below the inner nuclear layer, the vessels between
 beds outside the inner retina, and all lumen below the outer plexiform layer and at or below
 `z_rpe`), and the vessels that lie through each other, in pairs and in mm, with what neither count
-holds; the crossings, with those in which neither vessel is on top where there are some; what a scan
+holds; the crossings, with those whose two lumens lie through each other at the crossing point,
+along depth, that lumens through each other beside that point are counted with the faults and not
+there, and those in which neither vessel is on top where there are some; what a scan
 could show, how many scans did not move and how many A-scans of the others read another place, and
 that the truth as such a scan read it is drawn by `truth.volume` from the shifts of its file, for an
 eye that is written as a left eye from the arrays of the file turned back with `truth.flipped`; that
@@ -4789,7 +4862,15 @@ of the network is sunk to 615 um, so that the truth, the cells and what a scan c
 128 depth cells. The scene, the files of its network, its truth drawn, checked, measured and
 written, the cells, the row, and then two scans with their labels and what each could show reach
 1,658 to 1,689 MB in three runs so, and the largest step is a drawing of the measures of the
-truth (13.11). Beyond the bounds, in the measurement of before the truth: 2.1 GB with 640
+truth (13.11). That scene is a stand-in. On eyes of the model the bound was measured and is
+held by no test. A depth axis grows on the nerve head alone: to 96 or 112 cells in fields of 3
+mm on the nerve heads of the eyes 2001 to 2008. A field of 6 mm on the nerve head of the eye
+whose lumens reach deepest of the eight (2006, 112 cells), with one scan, took 1,823 MB on the
+500 A-scans a side of `plex_6mm` and 1,892 MB on 512, in the measures of its truth both times
+(one run each, on one machine). An eye whose nerve head needs more of the 128 cells was not
+measured, and a process that runs out of memory all the same ends the command with one
+sentence that names the preset and its pattern. Beyond the bounds, in the measurement of
+before the truth: 2.1 GB with 640
 A-scans and as many pixels, 2.3 GB with 768, 3.7 GB with 1,024; and with pictures of 4,096
 pixels the labels of 500 A-scans did not fit into 4 GB. A larger pattern is rendered by
 `acquire` and `labels` from Python, which have no such bound, and `truth.volume` draws a truth
@@ -5049,18 +5130,28 @@ for ten minutes or more before the first is made.
 
 Where the command grows its eyes, the eye and the network of its field come first. One eye with
 one scene of 3 mm at the fovea and two scans (`octa_dataset OUT --eyes 2001 --presets plex_3mm
---fields fovea --scans-per-scene 2`) took 40 s in one run and 59 to 65 s in three earlier ones,
-on a machine that other jobs shared, with a peak of 0.64 to 0.67 GB and 5.1 MB of files (12.9 MB
-with the network kept). Built once from Python (`scene_of`), that scene took about 6 s for the
-growth of the eye, 1 s for its node table, 1 s for its plan and 9 s for the network of the field
-(117,314 nodes and 122,577 pieces, of which 84,111 reach the fine grid of the scene); a scene of
-6 mm at the fovea of the same eye took 21 s for its network of 380,979 pieces, and the process
-that built it, scanned it once and made its labels 1.2 GB at its peak, where one of 6 mm on the
-nerve head took 1.4 GB. The run that the tests make, an eye of a coarse plexus with one scan on
-100 A-scans over 1 mm, took 17 to 20 s, and 0.34 GB as a process of its own.
+--fields fovea --scans-per-scene 2`) took 56 s in each of two runs, on a machine that other jobs
+shared (a load of about 3), with a peak of 662 and 665 MB and 20.0 MB of files: 7.8 MB for the
+four files of the network of its scene, 4.2 MB for the truth and 2.4 MB for the cells of the
+instrument, 4.2 MB for the labels of the two scans, 0.75 MB for their pictures and 0.43 MB for
+what they could show. Before a run wrote the truth of every scene, the same command took 40 to
+65 s in four runs and 0.64 to 0.67 GB, and wrote 5.1 MB, or 12.9 MB with the network of its
+scene, which a run kept on request then. Built once from Python (`scene_of`), that scene took
+about 6 s for the growth of the eye, 1 s for its node table, 1 s for its plan and 9 s for the
+network of the field (117,314 nodes and 122,577 pieces, of which 84,111 reach the fine grid of
+the scene); a scene of 6 mm at the fovea of the same eye took 21 s for its network of 380,979
+pieces. The process that built that scene, scanned it once and made its labels took 1.2 GB at
+its peak, and one of 6 mm on the nerve head 1.4 GB, both before a scene had a truth. With it,
+the processes of the four scenes of 6 mm at the fovea in the table of eyes of the model below
+took 1,171 to 1,506 MB, each with four scans, and a field of 6 mm on the nerve head of the eye
+whose lumens reach deepest took 1,823 MB with one scan (below, and 13.8). The run that the tests
+make, an eye of a coarse plexus with one scan on 100 A-scans over 1 mm, took 13 and 14 s as a
+command, and 0.34 GB as a process of its own.
 
-**The truth in depth of a scene** (`truth.py`, which draws with `tubes.py`; 13.12). Every number
-that follows is of a stand-in: the dense network of the tests, or copies of a prototype field.
+**The truth in depth of a scene** (`truth.py`, which draws with `tubes.py`; 13.12). The numbers
+of the table that follows, and of the paragraphs on the rule alone and on the data set of the
+tests after it, are of stand-ins: the dense network of the tests, or copies of a prototype
+field. What the truth of an eye of the model costs comes after them.
 Measured with a script, each run a process of its own, on the dense network as a network of the
 exchange format, with its four depths as the four beds, on the same machine at a load of 5 to 7:
 the scene, then what a data set makes of it before its first scan, in that order. The truth is
@@ -5158,10 +5249,62 @@ the four files of the network. On the small pattern of the tests (`plex_3mm` on 
 10 um over 1 mm, a stand-in of 20,008 pieces): 0.31 MB for the truth, 0.19 MB for the cells,
 0.81 MB for the network and 0.02 MB for what a scan could show, beside 0.24 MB of labels a scan;
 the files of a scene take 1.0 to 1.3 s there (`truth` in `times/<id>.json`) and what a scan
-could show 5 ms (`shown`). **Not measured:** the files and the seconds of a scene of an eye, at
-any field: no network of an eye of the model exists. For six prototype fields of 3 mm on 300
-A-scans, files in the form of a truth file and of a cells file were written while the rule was
-designed, with an earlier form of it: 4.3 to 4.9 MB of truth and 2.6 to 3.0 MB of cells a field.
+could show 5 ms (`shown`).
+
+**On eyes of the model.** The eight scenes of the eyes 2001 to 2008 that one run of the command
+wrote without networks, one process an eye, on a machine of four cores that other jobs shared,
+at a load of 2 to 5 (13.7 says which scenes, and what their truth shows). A megabyte is 10^6
+bytes here. The seconds are those of `times/<id>.json`, by the clock of a loaded machine, and a
+peak is that of the process of the command for a scene with its four scans, five in the temporal
+field.
+
+| | 3 mm at the fovea, `plex_3mm` (two eyes) | 3 mm temporal, `plex_3mm` (one eye) | 3 mm on the nerve head, `plex_3mm`, 112 depth cells (one eye) | 6 mm at the fovea, `plex_6mm`, 500 A-scans (two eyes) | 6 mm at the fovea, `angiovue_6mm_hd`, 400 A-scans (two eyes) |
+|---|---|---|---|---|---|
+| pieces of the network | 129,237 and 161,293 | 80,578 | 123,177 | 376,318 and 409,878 | 383,615 and 390,708 |
+| the four files of the network | 8.1 and 9.5 MB | 5.4 MB | 7.7 MB | 21.4 and 22.9 MB | 21.7 and 22.0 MB |
+| the truth file; its arrays unpacked | 4.4 and 4.8 MB; 115 MB | 3.0 MB; 115 MB | 5.6 MB; 202 MB | 13.7 and 15.4 MB; 320 MB | 11.1 and 11.3 MB; 205 MB |
+| the cells file; `cover` unpacked | 2.6 and 2.9 MB; 92 MB | 1.7 MB; 92 MB | 3.1 MB; 161 MB | 7.8 and 8.7 MB; 256 MB | 6.1 and 6.2 MB; 164 MB |
+| a scan: its pictures, its labels and what it could show | 0.36, 2.2 to 2.3 and 0.2 MB | 0.36, 1.8 and 0.13 MB | 0.37, 1.9 and 0.30 MB | 1.1, 6.4 to 6.6 and 0.6 to 0.7 MB | 0.36, 3.9 and 0.5 MB |
+| a scene with one scan | 18 and 20 MB | 12 MB | 19 MB | 51 and 55 MB | 44 MB |
+| the network, with the growth of its eye | 22 s | 17 s | 20 s | 31 and 35 s | 30 and 36 s |
+| the truth with its checks, its measures and its files | 9 and 10 s | 13 s | 30 s | 68 and 102 s | 44 and 47 s |
+| the first scan, and its labels | 4 s, and 10 s | 3 s, and 9 s | 6 s, and 16 s | 11 and 14 s, and 35 and 36 s | 13 s, and 31 and 35 s |
+| the process of the command for the scene with its scans: seconds; peak | 72 and 74 s; 696 and 733 MB | 73 s; 638 MB | 103 s; 869 MB | 216 and 302 s; 1,450 and 1,506 MB | 179 s; 1,171 and 1,206 MB |
+
+The network is the largest part of every scene (41 to 50 % of a scene with one scan), and the
+tables and documents of a data set take 0.26 to 0.27 MB. A later scan of a scene took 0.6 to 1.9
+s and its labels 4 to 7 s at 3 mm, and 1.9 to 16 s and 10 to 44 s at 6 mm, the most for a scan
+that moved, for which the beam is laid again where its A-scans read. The truth is 25 to 34 % of
+the seconds of a scene of 6 mm with four scans, and the closing step of a data set took 2.3 to
+4.0 s.
+
+By step, in runs of the command with its steps wrapped, where a peak is what the process held at
+the most during a step: at 3 mm at the fovea the volume of the truth took 1.5 s and its measures
+5.2 s, and the largest step was the labels of a scan (726 MB, where the measures held 651 MB).
+On the nerve head, on 112 cells, the volume took 6.4 s and the measures 19.5 s, and the measures
+were the largest step (861 MB). At 6 mm with `plex_6mm` the volume took 27 s and the measures 61
+s, three fifths of everything of the truth of the scene, and the labels of a scan were the
+largest step again (1,511 MB, the measures 1,392 MB). A field of 6 mm on the nerve head, which
+the command takes, was written apart from the eight scenes for the eye whose lumens reach
+deepest (2006, 112 depth cells), with one scan: the largest step held 1,823 MB on the 500
+A-scans a side of `plex_6mm` and 1,892 MB on 512, the largest pattern that a data set takes.
+Both times it was the measures of the truth (100 and 151 s), where the labels of the scan held
+1,621 and 1,662 MB. That lies under the 2,048 MB which a test holds on a stand-in, and it is
+measured on one eye: a nerve head that needs more of the 128 depth cells was not met (13.8). The
+measures draw every piece three times; the one drawing that would give the same numbers is not
+built.
+
+The lines of code of the section "The truth in depth" of a README, run alone in a process, took
+2.6 to 6.0 s and 588 MB for the data set of 3 mm at the fovea, 876 MB for the nerve head, 956 MB
+for `angiovue_6mm_hd` and 1,353 MB for `plex_6mm`: the lines that make the label of a slab hold
+`cover` unpacked and several arrays of its size. A truth drawn again from the four files of its
+network in a fresh process (`interchange.load`, `truth.volume`) took 2.1 to 4.0 s and 400 to 461
+MB at 3 mm away from the nerve head, 6.3 to 8.0 s and 540 to 554 MB on it, and 11.8 to 28.4 s
+and 696 to 914 MB at 6 mm, and had the digest of its row every time (13.12).
+
+**Not measured:** an eye other than these eight; a second machine; a data set of the population
+`clinic`, or with more than five scans a scene; a network with a solved flow; and a field
+`temporal` of 6 mm, which the command does not offer.
 
 ### 13.12 The truth in depth (`tubes.py`, `truth.py`)
 
@@ -5179,17 +5322,22 @@ test holds. A data set holds one truth file for every scene (13.8). Beside it, a
 truth, it holds what the depth cells of the instrument hold over the field and, for every scan,
 what that scan could show.
 
-**It is geometry, and every number of it in this document is of a stand-in.** A truth volume is
-no picture of a device and no volume that a device could deliver: it has no signal, no noise, no
-tail under a vessel, no blur of a beam and no motion, and no scan is read to make it. It is flat
-at its top, because depth is counted from the inner limiting membrane of the layer model at each
-A-scan; a real retina is curved. It is lumen and nothing else: no vessel wall, no tissue, nothing
-of the nerve head. And it is the truth of a simulated network, not a grading: nobody has held it
-against a real volume. The package makes no network of an eye, so no truth of an eye of the
-model has been drawn. The numbers of this section are of tubes that a test plants, of the
-stand-in networks of the tests, or of six prototype networks of 3 mm fields about a fovea, which
-are not part of the package, whose flow is not solved and which were drawn while the rule was
-designed, partly with earlier forms of it; each number says which.
+**It is geometry, and nobody has held it against a real volume.** A truth volume is no picture
+of a device and no volume that a device could deliver: it has no signal, no noise, no tail under
+a vessel, no blur of a beam and no motion, and no scan is read to make it. It is flat at its
+top, because depth is counted from the inner limiting membrane of the layer model at each
+A-scan; a real retina is curved. It is lumen and nothing else: no vessel wall and no tissue. It
+is no model of the nerve head: the vessels that a network has there are tubes as any others, and
+the truth draws them where they lie, also where they lie through each other ([section
+10](#10-known-differences-from-real-eyes)). And it is the truth of a simulated network, not a
+grading. The command draws the truth of the eyes that it grows (13.8), and it was measured once
+on such eyes: on eight scenes of the eyes 2001 to 2008 that one run wrote on one machine, and
+for the reach in depth and the crossings on 24 more fields of the same eyes (13.7 says which
+scenes). A number of this section that is of those eyes says so, and what holds for eight eyes
+is not shown for another. The other numbers are of tubes that a test plants, of the stand-in
+networks of the tests, or of six prototype networks of 3 mm fields about a fovea, which are not
+part of the package, whose flow is not solved and which were drawn while the rule was designed,
+partly with earlier forms of it; each number says which.
 
 **The rule** (`tubes.py`). A piece of vessel is every point within its lumen radius of the
 straight line between its two nodes: a cylinder with a ball of the same radius at either end.
@@ -5231,8 +5379,9 @@ and the fine pixel and the cell that hold the middle of each stretch between two
 marked. All axis length over a field so lies in marked voxels, whether or not a sample line
 meets the lumen. `vessel`, the hard label, is 1 where a voxel is at least half lumen or a centre
 line passes: "at least half lumen" alone keeps a fifth of the voxels that the axis of a
-capillary passes on cells of 5 um (19.4 % in prototype fields), so it is no mask of the
-capillaries.
+capillary passes on cells of 5 um (19.4 % in prototype fields; of all voxels on a centre line,
+wide vessels among them, 8 to 33 % are at least half lumen in the eight scenes of the eyes 2001
+to 2008), so it is no mask of the capillaries.
 
 **The arithmetic.** Up to the rounding the rule adds, subtracts, multiplies, divides and takes
 square roots of 64-bit numbers, one operation at a time and in a fixed order, and compares; a
@@ -5244,7 +5393,11 @@ on every machine. That is argued and held by stored digests, not shown: three di
 arrays of one planted set of 47 tubes (`tests/test_octa_tubes.py`) and one of all arrays of the
 truth of a stand-in network of the tests (`tests/test_octa_truth.py`), which hold on Python
 3.11, 3.12 and 3.13 with two versions of numpy on one machine, those of the tubes also with
-numpy held to its baseline instructions. No second machine has run them. The promise is about
+numpy held to its baseline instructions. On the one machine that wrote the eight scenes of the
+eyes 2001 to 2008, every truth drawn again from the four files of its network in a fresh
+process had the digest of the row of its scene, also with the groups of instructions that
+this numpy can switch off switched off, down to its baseline. No second machine has run any
+of them. The promise is about
 drawing the arrays from the files of a network: a network that a generator grows would differ in
 its last digits between processors, as a node table does (section 8), and so would its truth.
 
@@ -5263,8 +5416,15 @@ cell `FIRST_CELL` = -4, 20 um above the membrane, and has `CELLS` = 64 cells, to
 lumen of a piece that can reach the field lies above or below, the axis grows by blocks of 16
 cells until it holds every lumen (`truth.depth_axis`); more than 128 cells are refused. So index
 k means one depth in every file with the standard axis, such files stack into a batch, and no
-lumen is ever cut or left out. Lumen lay between 0 and 185 um in three of the prototype fields;
-whether the standard axis holds the eyes of the model at 6 mm and about the disc is not known.
+lumen is ever cut or left out. In the eyes 2001 to 2008 the standard axis holds every field
+away from the nerve head that was drawn (3 mm and 6 mm at the fovea and 3 mm temporal of it, 24
+fields): the deepest lower wall of a lumen lies 110 to 213 um below the membrane there, 175 to
+207 um at 6 mm, and the deepest cell with lumen is cell 42 of the 60 below the membrane. No
+field on the nerve head has the standard axis: at 3 mm it grows below, to 96 cells in five of
+the eight eyes and to 112 in three, for lumens that reach 433 to 510 um, which leaves 21 of the
+128 cells below the deepest lumen that was met. The top never grows: the highest upper wall of
+a lumen lies 2.2 to 6.0 um below the membrane, and no voxel with lumen has the layer 0. That
+128 cells are enough is so measured on eight eyes and assumed of another.
 
 A file says its grid in two arrays, in the order of its axes: `origin_mm`, the place of the
 centre of voxel (0, 0, 0) (its depth, its y and its x, in the frame of the node table), and
@@ -5301,9 +5461,11 @@ volume files):
 is one whole number whatever the bands and the order of the pieces, and no voxel that the
 rounded chords reach is stored as 0 (a chord of less than one step on every line is none, 13.7).
 One kind a voxel is not the whole truth, which is why a file has `kinds` and `beds`: in the
-prototype fields 12,800 to 18,900 of 337,000 to 407,000 lumen voxels hold two kinds and 761 to
-1,341 an artery and a vein, and a score of arteries against veins has to be able to leave those
-out. `truth.check(arrays, segments)` holds that the arrays are of one mind: `lumen`, `piece`,
+three scenes of 3 mm away from the nerve head of the eyes 2001 to 2008, 7,700 to 18,700 of
+360,000 to 367,000 lumen voxels hold two kinds and 103 to 248 an artery and a vein, on the
+nerve head 16,900 and 10,300 of 732,000, and in the four scenes of 6 mm 31,900 to 43,700 and
+537 to 857 of 0.9 to 1.4 million; a score of arteries against veins has to be able to leave
+those out. `truth.check(arrays, segments)` holds that the arrays are of one mind: `lumen`, `piece`,
 `kind`, `bed`, `calibre_um`, `kinds` and `beds` say "none" in the same voxels, `kinds` has the
 bit of `kind` and `beds` that of `bed`, `vessel` is the rule above on the stored arrays, and
 `kind`, `bed` and `calibre_um` are those of row `piece` of the segment table. Not in a file: a
@@ -5333,10 +5495,15 @@ volumes it keeps what the second volume read. A dark line or a shadow that only 
 does not change it. It depends on the beam of the scan, the looks and the inset of the preset,
 the flow weights, the shifts, the blinks and the reflectance, and not on noise, speckle, tails,
 their removal, the display or the slabs. So it is a mask to lay on the truth and no label: the
-beam is wider than a capillary, so it is also 1 beside a vessel (in three prototype fields
-629,000 to 696,000 voxels were shown that hold no lumen, where 337,000 to 407,000 hold lumen),
-and it does not say that a vessel stands out from the noise or from a tail, which
-`visible_<slab>` says for a slab (13.7) and nothing says in depth. Among 2,400 scans that the
+beam is wider than a capillary, so it is also 1 beside a vessel (in the two scenes of 3 mm at
+the fovea of the eyes 2001 to 2008 a scan that did not move showed 604,000 and 699,000 voxels
+that hold no lumen, where 360,000 and 366,000 hold lumen), it leaves out the lower part of a
+wide vessel, of which an A-scan sees the first looks alone (a third of the voxels of the hard
+label in a temporal field and half on a nerve head, 13.7), and it does not say that a vessel
+stands out from the noise or from a tail, which `visible_<slab>` says for a slab (13.7) and
+nothing says in depth. In the five of the 33 scans of those eight scenes that hold a blink,
+the blink takes 3,100 to 40,400 voxels, 0.15 to 4.1 % of what a scan of the same scene without
+one shows, the least on the device of two volumes. Among 2,400 scans that the
 randomiser drew for three presets no A-scan lay a decade below the median scan (the lowest 0.81
 to 0.87 decades), and 44 of 400 seeds had a blink: with the ranges of the randomiser it is the
 blink that the second condition takes out. It lies on the depth axis of the truth: a depth cell
@@ -5352,7 +5519,12 @@ other sign. A shift reaches six A-scans and `cover` holds the field and nothing 
 an A-scan near the border may have read beside the field, which no file holds;
 `truth.displaced(shift_px)` counts the A-scans that read another place and those that read
 beside the field. **The truth of a scene is the scene at rest.** For a scan in which no A-scan
-was displaced, voxel (k, i, j) of `shown` is voxel (k, i, j) of the truth. The truth as a
+was displaced, voxel (k, i, j) of `shown` is voxel (k, i, j) of the truth. Of the 33 scans of
+the eight scenes of the eyes 2001 to 2008, 15 moved, each with 0.7 to 5.0 % of its A-scans
+displaced and at most 80 of them beside the field; as the randomiser draws them for the three
+presets without a notice (the plans of 1,000 scans each), 46.5 to 52.0 % of the scans move and
+1.1 to 2.0 % of all A-scans are displaced, so that the truth at rest lies under the whole
+picture of about every second scan and under 98 to 99 % of all A-scans. The truth as a
 displaced scan read it is in no file: `truth.volume(..., shifts=...)` draws it from the shifts
 of one volume, with the `layer` of the A-scan's own place. It takes the shifts in the frame of
 the eye and gives its arrays in that frame. Of the file of an eye that is written as a left
@@ -5365,13 +5537,19 @@ from it by more than 32 of 20,480 units, and not turned back more than half of t
 
 **The crossings** (`truth.crossings`). The description of a network lists the places where a
 drawn artery crosses a drawn vein in the plane, each with the order that the eye planned
-(`artery_on_top`); no capillary is in that list, and it names no piece and no depth. The order
+(`artery_on_top`); no capillary is in that list, and it names no piece and no depth. A drawn
+vessel of the truth is a piece whose role is in `interchange.TREE_ROLES` of the format: a kept
+segment of the node table or a stem (12.4, 12.6). The crossings follow that, and so do the
+measures and the counts on the graph wherever they say drawn. The order
 in the volume is measured, not copied: for every listed place in the field, the pair of a drawn
 artery piece and a drawn vein piece whose axes cross in the plane nearest the place, within
 `CROSSING_REACH_UM` = 2 um, gives the depth of each axis at the crossing point and the two
 radii. `artery_above` is 1 where the axis of the artery is the shallower and 0 where that of the
-vein is; the gap is the distance of the two axes along depth less both radii, and below 0 the
-lumens lie through each other. Where no two pieces are found, or the two axes have one depth,
+vein is; the gap is the distance of the two axes along depth at the crossing point less both
+radii, and below 0 the two lumens lie through each other there. Lumens that lie through each
+other beside the crossing point, as a steep vessel can, are not told by the gap: the lumen that
+an artery and a vein both hold is a number of the measures, wherever it lies. Where no two
+pieces are found, or the two axes have one depth,
 `artery_above` is -1; the row of a scene counts both (`crossings_without_pieces`,
 `crossings_at_one_depth`), so that the crossings with the vein above are those that are left. An
 end of a piece is part of it, and a listed place can lie on a node: the crossing point is then
@@ -5382,9 +5560,17 @@ distance, of which the pair with the smaller rows is taken. Without the first, a
 node of one of the two vessels was lost where both quotients rounded outward (178 and 233 of
 40,000 planted nodes), and without the second the rows followed the last digits of the place.
 The pieces are found by geometry because a description does not name the rows of the two
-vessels, and the 2 um are assumed: in the lists of the six prototype networks all 475 crossings
-in the fields had two pieces that cross within 2 um of the listed place, 461 in the listed order
-and 14 in the other, and in 5 the lumens lay through each other. The A-scan of a place is the
+vessels, and the 2 um were set before a network of an eye of the model was read. On the eyes
+2001 to 2008 they found every pair: all 566 crossings that the networks of 32 fields list (3
+mm and 6 mm at the fovea, 3 mm on the nerve head and temporal) had two pieces that cross
+within 2 um of the listed place, in the eight scenes within 3.4e-12 um of it, none on a node
+of one of its pieces and none with its two axes at one depth. The artery is above in 360 of
+them. The order is another than the listed one in 45, of which 37 on the nerve head, and in 4
+the lumens lie through each other at the crossing point. A field lists 5 to 21 crossings at 3
+mm at the fovea (11 in the median of the eight eyes), 26 to 47 at 6 mm (33.5), 12 to 27 at 3
+mm on the nerve head and 2 to 5 temporal, with the rule that draws kept segments and stems;
+the thinner of the two vessels has 20 um in the median of the eight scenes. The A-scan of a
+place is the
 one whose half-open box holds it in the frame of the eye, counted from the other side for the
 arrays of a left eye.
 
@@ -5461,15 +5647,25 @@ times the volume of a voxel over 20,480, are the volume of the union of the tube
 (`VOLUME_TOLERANCE`, an assumed bound), where the union is counted by a second computation on
 lattice points, each once. Measured so: 0.994 to 1.006 for the nine groups of a stand-in network
 of the tests (65 mm of vessel; a group with less than 5 mm of vessel is held within 3 %), and
-0.997 to 1.003 for 90 planted tubes at random on A-scans of 10 um, six draws. The reference is
+0.997 to 1.003 for 90 planted tubes at random on A-scans of 10 um, six draws. On samples of
+four of the eight scenes of the eyes 2001 to 2008 (4,000 to 16,000 voxels each, against a
+lattice of points 0.5 um apart across and 1/8 um apart along depth) the lumen of the file was
+0.9996 to 1.0005 of that of the lattice for all pieces, 0.9968 to 1.0012 for the capillaries
+alone and 0.9998 to 1.0005 for the arteries and veins alone, each with a standard error of
+0.002 or less; a sample is not a field, and its classes are by the pieces that reach a voxel,
+not a kind or a bed drawn alone. The reference is
 not pi r^2 times the length: lumens lie inside one another at every branch and a free end is a
 ball, so a planted vessel with two branches has 1.04 of its union by that formula and four short
 vessels with free ends 0.72.
 
 What cannot hold, and is said and counted: the truth and the cells are two rasters
-(`voxels_truth_only`, `voxels_cells_only` of a row: 4,200 to 5,300 and 18,800 to 21,500 voxels
-of 337,000 to 407,000 in the prototype fields, where the level rule keeps 0.72 to 0.73 of the
-height of the steep pieces between beds); a projection of `lumen` is therefore not the lumen
+(`voxels_truth_only`, `voxels_cells_only` of a row: in the eight scenes of the eyes 2001 to
+2008, 1,700 to 7,700 and 11,200 to 22,500 voxels at 3 mm, which is 0.5 to 1.4 % and 2.5 to
+6.2 % of the voxels with lumen, and 68,000 to 93,000 and 16,700 to 21,900 at 6 mm, 6.6 to
+7.6 % and 1.6 to 1.9 %; why the first share is several times larger at 6 mm was not looked
+for. In prototype fields of 3 mm the level rule kept 0.72 to 0.73 of the height of the steep
+pieces between beds, and 5.1 to 6.9 % of the pieces of the eight networks are steeper than 45
+degrees); a projection of `lumen` is therefore not the lumen
 label of a slab; a sum over labels is not the volume of a bed; and the faults of depth of a
 network are shown as they are (13.7 has the last two with their sizes).
 
@@ -5527,18 +5723,20 @@ has to lie inside the field and margin of its network with the widest lumen radi
 longest piece of the tables to spare on every side, and with the largest shift for a truth that
 is drawn through shifts.
 
-**What waits.** For networks of eyes of the model: every size and every second of a truth of an
-eye, the reach of the depth axis at 6 mm and about the disc, and the 2 um within which the
-pieces of a crossing are looked for; the rows of the two drawn vessels of a crossing in the
-description of a network, with which they would not have to be found by geometry; and a count of
-vessels that run inside each other without their axes crossing in the plane where neither is
-drawn, with the place of every fault, which no count gives. Not built, and nothing of it is in a
+**What waits.** For eyes of the model: what was measured on the eight scenes of the eyes 2001 to
+2008 on other eyes, on a second machine, with the population `clinic` and for networks with a
+solved flow; a truth of an eye whose nerve head needs more than 112 depth cells, and its memory
+at the largest pattern; the rows of the two drawn vessels of a crossing in the description of a
+network, with which they would not have to be found by geometry; a count of vessels that run
+inside each other without their axes crossing in the plane where neither is drawn, with the
+place of every fault, which no count gives; and measures of the truth that hold less memory, as
+one drawing that unites the chords by group would (13.11). Not built, and nothing of it is in a
 data set: a volume of signal, which would be of a scan and have folders of its own
 (`tubes.shares` already takes another depth step and the shifts of a scan, so that the truth on
 such a grid would be the same code; a test holds a step of 12.5 um); one truth for a scan of two
-volumes that read different places (a share can be averaged, a kind cannot); a speed in every
-voxel; a number for a whole drawn vessel; and the avascular zone as a volume. What a truth costs
-is in 13.11.
+volumes that read different places (a share can be averaged, a kind cannot; `truth.volume` draws
+one truth a volume); a speed in every voxel; a number for a whole drawn vessel; and the
+avascular zone as a volume. What a truth costs is in 13.11.
 
 ## 14. References
 

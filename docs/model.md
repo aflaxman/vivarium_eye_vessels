@@ -1487,10 +1487,10 @@ the seconds and the memory of fields of several sizes, each in a process of its 
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
 minutes, `vnv_capillary_report` with eight eyes and the far fields of two of them 75 minutes.
-The test suite (4,566 tests) took 62 minutes with the data of every test cached and 44 minutes
+The test suite (4,585 tests) took 62 minutes with the data of every test cached and 44 minutes
 with an empty data directory, in which 143 tests are skipped, on four cores that other jobs
 shared (a load of 1 to 3 in the first run and of 2 to 4 in the second, the tests among it), run
-as the three processes that the README names; the 1,922 tests of the OCTA instrument and its
+as the three processes that the README names; the 1,933 tests of the OCTA instrument and its
 measures take 27 of the 62 minutes. Where the machine is less busy it is faster: the tests of
 the Vivarium components took 269 s in one run at a load of 4 to 7 and 149 s in an earlier one.
 What a scene, a scan, its labels and the truth in depth of a scene cost in the OCTA instrument
@@ -2173,7 +2173,7 @@ engine, the traits and the parameters), in the plain values of a description fil
   thicker than theirs by about as much ("Near the fovea" above, and item 13 of the
   capillary beds in section 10).
 
-The 80 tests of the module hold what follows from the model for any eye (boundaries in their
+The 84 tests of the module hold what follows from the model for any eye (boundaries in their
 order, the critical thickness on the contour, beds that end where the model says and nowhere
 else, depths between the borders named for them, a length that is the plateau times the
 fall times the power of the fill-in), the comparison with the measured table, the whole
@@ -2819,7 +2819,7 @@ the defaults, does not bound what it reads: a capillary stands only when both it
 joined or tied, so what stands near one end hangs on what stands at the other, a whole
 capillary and a tie away (12.11 has what was measured). In the 3 mm field at the fovea of
 the default eye the bed has 10,784 pieces of radial capillary. One bed and the candidates
-of one tile are held as they are (`tests/test_retina_nerve_fibre.py`, 115 tests), and the
+of one tile are held as they are (`tests/test_retina_nerve_fibre.py`, 116 tests), and the
 last sentence of item 6 is held on made-up tissue: the same short capillary is none over
 one node half way between its ends and stands over two nodes of one lean.
 
@@ -3004,7 +3004,7 @@ took 10.1 s and 0.46 GB at its peak for 3 mm at the fovea, 14.0 s and 0.53 GB fo
 (0.5, 0), 23.3 s and 0.66 GB for 6 mm at the fovea, 14.6 s and 0.54 GB for 4.5 mm on the
 nerve head and 8.9 s and 0.34 GB for 3 mm at (-4.24, 4.24).
 
-The tests of a field (`tests/test_retina_capillaries.py`, 76 tests; `_rules.py`, 21;
+The tests of a field (`tests/test_retina_capillaries.py`, 79 tests; `_rules.py`, 21;
 `_flow.py`, 46) build four fields of one eye once for the session, seed 12: 3 mm at the
 fovea, 1.5 mm at (0.6137, -0.4051), 1.5 mm at the edge of the nerve head and 1.5 mm at
 (-4.24, 4.24), under the default rule and, the first two, under the other rule as well.
@@ -3577,7 +3577,10 @@ behind the two presets. **Which rule cut those pictures is not established.** Th
 the PLEX Elite 9000 itself was not seen. The pictures of the AROMA data set are slabs of the
 cloud algorithm Macular Density v0.7.3 of the maker, of which print says both: that it uses
 this rule (Garg et al. 2022) and, in an article with an author of the maker, that it has a
-multilayer segmentation (Aweidah et al. 2024). The record of the set prints no rule. And how
+multilayer segmentation (Aweidah et al. 2024). The record of the set gives its slabs by names
+of layers ("superficial, from the top of internal limiting membrane to the bottom of the inner
+plexiform layer", "deep, from the top of inner plexiform layer to the bottom of outer plexiform
+layer") and prints neither number of the rule, nor how those layers are found. And how
 far the surface fitted to the pigment epithelium lies above Bruch's membrane is a share that
 the layer model assumes (12.2). The slab `retina` begins at the inner surface, as the record of
 the set has its slab of the retina begin; that it ends at the surface fitted to the pigment

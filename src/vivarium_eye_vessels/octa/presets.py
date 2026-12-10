@@ -1284,9 +1284,12 @@ _CUT = _by_device(
     "algorithm Macular Density v0.7.3 of the maker, of which print says both, that it "
     "uses this rule, Garg et al. 2022, doi:10.1016/j.xops.2022.100144, and, in an "
     "article with an author of the maker, that it has a multilayer segmentation, "
-    "Aweidah et al. 2024, doi:10.3390/jcm13226879; the record of the set prints no "
-    "rule; and how far the surface fitted to the pigment epithelium lies above Bruch's "
-    "membrane is the share that the layer model assumes.",
+    "Aweidah et al. 2024, doi:10.3390/jcm13226879; the record of the set gives its slabs "
+    "by names of layers ('superficial, from the top of internal limiting membrane to the "
+    "bottom of the inner plexiform layer'; 'deep, from the top of inner plexiform layer to "
+    "the bottom of outer plexiform layer') and prints neither number of the rule, nor how "
+    "those layers are found; and how far the surface fitted to the pigment epithelium "
+    "lies above Bruch's membrane is the share that the layer model assumes.",
 )
 _FROM_THE_TOP = "A: not read: no vessel lies above a slab that begins at the inner surface."
 _row("slabs.superficial.top", _all(_ILM), _CUT)

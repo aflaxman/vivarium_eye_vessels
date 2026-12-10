@@ -629,7 +629,7 @@ Development
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
-The tests need no display and no downloaded data: with nothing in the cache, 143 of the 4566
+The tests need no display and no downloaded data: with nothing in the cache, 143 of the 4585
 tests are skipped and the others pass, in 44 minutes as the three processes named below, on
 four cores that other jobs shared (62 minutes with the data of every test; one run each). The
 17 tests that need the HRF data are skipped until it is in the cache: 14 need the expert masks

@@ -1287,7 +1287,10 @@ NOT_ESTABLISHED = (
     "the manual of the PLEX Elite 9000 was not seen;",
     f"the pictures of {AROMA} are slabs of the cloud algorithm Macular Density v0.7.3 of "
     "the maker, of which print says both,",
-    "the record of the set prints no rule;",
+    "the record of the set gives its slabs by names of layers ('superficial, from the top "
+    "of internal limiting membrane to the bottom of the inner plexiform layer'; 'deep, "
+    "from the top of inner plexiform layer to the bottom of outer plexiform layer') and "
+    "prints neither number of the rule, nor how those layers are found;",
     "how far the surface fitted to the pigment epithelium lies above Bruch's membrane is "
     "the share that the layer model assumes.",
 )

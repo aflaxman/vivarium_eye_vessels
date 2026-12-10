@@ -240,17 +240,19 @@
      real pictures behind the presets are slabs of a cloud algorithm of
      the maker, of which print says both, that it uses this rule (Garg
      et al. 2022) and that it has a multilayer segmentation (Aweidah et
-     al. 2024); the record of the set prints no rule; and how far the
-     surface fitted to the pigment epithelium lies above Bruch's
-     membrane is a share that the layer model assumes. The letter ``P``
-     of these entries holds for the two numbers of the rule, not for
-     their use on those pictures. The bottom of the slab ``retina`` is
-     an assumption now (``A``): no page that was seen ends a slab at the
-     surface fitted to the pigment epithelium. The entries of the grid
-     of ``plex_3mm`` say what was read on the files of the set (300 x
-     300 pixels) beside what its record and its data paper print (216 x
-     216 and 256 x 256). Of the 84 numbers of ``plex_3mm`` 14 are
-     published and 33 assumed, where 15 and 32 were
+     al. 2024); the record of the set gives its slabs by names of
+     layers and prints neither number of the rule, nor how those layers
+     are found; and how far the surface fitted to the pigment epithelium
+     lies above Bruch's membrane is a share that the layer model
+     assumes. The letter ``P`` of these entries holds for the two
+     numbers of the rule, not for their use on those pictures. The
+     bottom of the slab ``retina`` is an assumption now (``A``): no page
+     that was seen ends a slab at the surface fitted to the pigment
+     epithelium. The entries of the grid of ``plex_3mm`` say what was
+     read on the files of the set (300 x 300 pixels) beside what its
+     record and its data paper print (216 x 216 and 256 x 256). Of the
+     84 numbers of ``plex_3mm`` 14 are published and 33 assumed, where
+     15 and 32 were
    - **The 70 % are counted from the inner surface**
      (``octa/surfaces.py``). ``ZEISS_IPL`` lies below the inner surface
      by 0.7 of the thickness from ``ILM`` to ``ZEISS_OPL``, as the

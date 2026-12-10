@@ -1143,33 +1143,33 @@ def _seen(
         key: (int(first.min()), int(first.max()), int(end.min()), int(end.max()))
         for key, (first, end) in runs.items()
     }
-    fine = {
-        key: (_on_fine_grid(first), _on_fine_grid(end))
-        for key, (first, end) in runs.items()
-        if bounds[key][0] != bounds[key][1] or bounds[key][2] != bounds[key][3]
-    }
     signal = {key: np.zeros(grid.shape, dtype=np.float32) for key in runs}
     looks = {key: np.zeros(grid.shape, dtype=np.float32) for key in runs}
     above = np.zeros(grid.shape)
+    # Every map of a cell is let go when it was read for the last time, so that nothing
+    # of a cell stands in memory beside the next one under the beam.
     for k in (grid.k_top + np.flatnonzero(scene.occupied)).tolist():
         of_cell, lumen, weighted = cell_under_beam(scene.cell(k), sigma_px, preset.overlap_b)
         of_lumen = np.zeros_like(weighted)
         np.divide(weighted, lumen, out=of_lumen, where=lumen > _LEAST_LUMEN)
+        del weighted
         are_seen = looks_seen(lumen, of_lumen, above, preset.looks_max)
         above += lumen.astype(np.float64) * of_lumen
+        del lumen, of_lumen
         seen = are_seen > 0
-        if not seen.any():
-            continue
-        for key in runs:
-            least_first, most_first, least_end, most_end = bounds[key]
-            if k < least_first or k >= most_end:
-                continue
-            picked = seen
-            if not (most_first <= k < least_end):
-                first, end = fine[key]
-                picked = seen & (first <= k) & (k < end)
-            np.maximum(signal[key], np.where(picked, of_cell, 0.0), out=signal[key])
-            looks[key] += np.where(picked, are_seen, 0.0)
+        if seen.any():
+            for key, (first, end) in runs.items():
+                least_first, most_first, least_end, most_end = bounds[key]
+                if k < least_first or k >= most_end:
+                    continue
+                picked = seen
+                if not (most_first <= k < least_end):
+                    # the run holds the cell at some A-scans and not at others
+                    picked = seen & _on_fine_grid((first <= k) & (k < end))
+                np.maximum(signal[key], np.where(picked, of_cell, 0.0), out=signal[key])
+                looks[key] += np.where(picked, are_seen, 0.0)
+                del picked
+        del of_cell, are_seen, seen
     if math.isfinite(preset.looks_max):
         for key in runs:
             np.minimum(looks[key], preset.looks_max, out=looks[key])
@@ -1387,16 +1387,16 @@ def _read_displaced(
 # one shot of a scene, as the labels read it
 # ----------------------------------------------------------------------------
 class _OfSlab(NamedTuple):
-    """One slab of one shot on the fine pixels of the field.
+    """One slab of one shot as the labels read it.
 
     ``gain`` is the flow gain of the slab. ``expected`` is the picture value that its
-    flow is expected to have, in units of V and before that gain, and ``level`` the
-    level that hides a vessel. ``removed`` is the level that the removal of
-    projections compares a vessel with, None for a slab without removal. ``nearest``
-    holds for every pixel the place, in the flattened map, of the nearest pixel of a
-    centre line of the slab, lines that are not thinned; None where the slab has no
-    line. ``owner`` is the piece that every pixel belongs to, -1 where the slab has no
-    piece.
+    flow is expected to have on the fine pixels of the field, in units of V and before
+    that gain. ``level`` is the level that hides a vessel, at the A-scans of the field:
+    a fine pixel has the level of its A-scan. ``removed`` is the level that the removal
+    of projections compares a vessel with on the fine pixels, None for a slab without
+    removal. ``nearest`` holds for every fine pixel the place, in the flattened map, of
+    the nearest pixel of a centre line of the slab, lines that are not thinned; None
+    where the slab has no line.
     """
 
     gain: float
@@ -1404,7 +1404,6 @@ class _OfSlab(NamedTuple):
     level: np.ndarray
     removed: np.ndarray | None
     nearest: np.ndarray | None
-    owner: np.ndarray
 
 
 class _Drawn(NamedTuple):
@@ -1700,6 +1699,21 @@ def _expected(scan: _Scan, part: Any) -> np.ndarray:
     return ndimage.gaussian_filter(total, sigma, mode="nearest").astype(np.float32)
 
 
+def _nearest_line(scan: _Scan, slab: str) -> np.ndarray | None:
+    """For every fine pixel of the field the place, in the flattened map, of the
+    nearest pixel of a centre line of a slab, the lines as the scan acquired them and
+    not thinned; None where the slab has no line. Of the drawing nothing else stays:
+    the lines and the index maps of the distance transform are let go here."""
+    on_line = _lines_on(scan, slab, scan.side)
+    if not (on_line >= 0).any():
+        return None
+    rows, columns = ndimage.distance_transform_edt(
+        on_line < 0, return_distances=False, return_indices=True
+    )
+    del on_line
+    return (rows.astype(np.int64) * scan.side + columns).astype(np.int32)
+
+
 def _of_slab(scan: _Scan, name: str) -> _OfSlab:
     """One slab of a shot as the labels read it, worked out once for a call."""
 
@@ -1715,23 +1729,38 @@ def _of_slab(scan: _Scan, name: str) -> _OfSlab:
             removed = (preset.removal_residue * acquisition.tails * weight) * _expected(
                 scan, ("above", name)
             )
-        drawn = _drawn_on(scan, name, scan.side)
-        nearest = None
-        if (drawn.on_line >= 0).any():
-            rows, columns = ndimage.distance_transform_edt(
-                drawn.on_line < 0, return_distances=False, return_indices=True
-            )
-            nearest = (rows.astype(np.int64) * scan.side + columns).astype(np.int32)
+        # drawn before the slab's own cells are laid under the beam: of the drawing only
+        # the nearest line of every pixel stands beside them
+        nearest = _nearest_line(scan, name)
         return _OfSlab(
             gain=float(rule.gain),
             expected=_expected(scan, name),
-            level=_per_fine_pixel(_level(scan, name)).astype(np.float32),
+            level=_level(scan, name).astype(np.float32),
             removed=removed,
             nearest=nearest,
-            owner=drawn.owner,
         )
 
     return scan.once(("slab", name), read)
+
+
+def _owner(scan: _Scan, slab: str) -> np.ndarray:
+    """The piece that every fine pixel of the field belongs to in a slab, -1 everywhere
+    where the slab has no piece (:func:`_drawn_on`): worked out where a policy reads
+    it, once for a call."""
+    return scan.once(("owner", slab), lambda: _drawn_on(scan, slab, scan.side).owner)
+
+
+def _in_blocks(fine_map: np.ndarray) -> np.ndarray:
+    """A map of the fine pixels of the field as the blocks of the sixteen fine pixels
+    of each A-scan: a view of the shape (A-scans, 4, A-scans, 4)."""
+    scans = fine_map.shape[0] // FINE_PER_A_SCAN
+    return fine_map.reshape(scans, FINE_PER_A_SCAN, scans, FINE_PER_A_SCAN)
+
+
+def _at_or_above(fine_map: np.ndarray, a_scan_map: np.ndarray) -> np.ndarray:
+    """Where a map of the fine pixels of the field stands at the value of its A-scan or
+    above it."""
+    return (_in_blocks(fine_map) >= a_scan_map[:, None, :, None]).reshape(fine_map.shape)
 
 
 def _seen_pixels(of_slab: _OfSlab) -> tuple[np.ndarray, np.ndarray]:
@@ -1743,7 +1772,7 @@ def _seen_pixels(of_slab: _OfSlab) -> tuple[np.ndarray, np.ndarray]:
         nothing = np.zeros(of_slab.expected.shape, dtype=np.float32)
         return nothing, np.zeros(of_slab.expected.shape, dtype=bool)
     ridge = of_slab.expected.reshape(-1)[of_slab.nearest]
-    seen = of_slab.gain * ridge >= of_slab.level
+    seen = _at_or_above(of_slab.gain * ridge, of_slab.level)
     if of_slab.removed is not None:
         seen &= ridge > of_slab.removed.reshape(-1)[of_slab.nearest]
     return ridge, seen
@@ -1755,7 +1784,13 @@ def _visible(of_slab: _OfSlab, share: float = _HALF_HEIGHT) -> np.ndarray:
     and at ``share`` of the ridge of that vessel or more."""
     ridge, seen = _seen_pixels(of_slab)
     flow = of_slab.gain * of_slab.expected
-    return seen & (flow >= np.maximum(of_slab.level, share * of_slab.gain * ridge))
+    least = share * of_slab.gain * ridge
+    del ridge
+    # the greater of the level and that share of the ridge, written into the map of the
+    # share through the blocks of its A-scans
+    blocks = _in_blocks(least)
+    np.maximum(of_slab.level[:, None, :, None], blocks, out=blocks)
+    return seen & (flow >= least)
 
 
 # ----------------------------------------------------------------------------
@@ -2040,8 +2075,9 @@ def _chosen(scan: _Scan, name: str, record: Policy) -> np.ndarray:
     if record.drawn_only:
         candidates &= vessels.drawn
     place = (vessels.row, vessels.column)
+    of_scan = (vessels.row // FINE_PER_A_SCAN, vessels.column // FINE_PER_A_SCAN)
     before_gain = of_slab.expected[place].astype(np.float64)
-    in_noise = of_slab.gain * before_gain / of_slab.level[place]
+    in_noise = of_slab.gain * before_gain / of_slab.level[of_scan]
     clause = None
     if record.seen and of_slab.removed is not None:
         clause = before_gain > of_slab.removed[place]
@@ -2166,8 +2202,10 @@ def _policy_label(
             else:
                 _, seen = _seen_pixels(of_slab)
                 flow = of_slab.gain * of_slab.expected
-                marked = seen & (flow >= of_slab.level) & (scan.grey(flow) >= record.grey)
-            label = _share(scan, marked & np.append(chosen, False)[of_slab.owner]) >= 0.5
+                above = _at_or_above(flow, of_slab.level)
+                marked = seen & above & (scan.grey(flow) >= record.grey)
+            owner = _owner(scan, record.slab)
+            label = _share(scan, marked & np.append(chosen, False)[owner]) >= 0.5
     if record.ring_um > 0:
         if not zone_visible.any():
             return np.zeros(shape, dtype=bool)
@@ -2549,31 +2587,38 @@ def labels(
             ("labels: the pieces", tree_roles), lambda: _vessels(scene, tree_roles)
         )
         scan = _scan_of(scene, shot, acquisition, vessels)
+        # the record is held to say what happened in its scan before anything is drawn;
+        # its maps are laid on the grid of the picture where they are entered
         of_record = _of_the_record(scan, names)
         out: dict[str, np.ndarray] = {}
         free = _exact(out, scan, names, bool(fine))
         kind_of = np.append(scene.pieces.kind, 0).astype(np.uint8)
         drawn = {name: _drawn_on(scan, name, scan.pixels) for name in names}
         lines = {name: (drawn[name].on_line, _thinned(drawn[name].on_line)) for name in names}
+        # from here on a map that is read no more is let go
         for name in names:
             on_line, thinned = lines[name]
             lumen_um = np.append(vessels.lumen_um, 0.0)[on_line]
             out[f"centreline_{name}"] = np.where(thinned, lumen_um, 0.0).astype(np.float32)
+            del lumen_um
         of_all = _lines_on(scan, None, scan.pixels)
         out["centreline_kind"] = np.where(_thinned(of_all), kind_of[of_all], 0).astype(
             np.uint8
         )
+        del of_all
 
         fovea = _fovea(scan)
         zone_visible = {}
         for name in names:
             erosion = max(1, round(_ZONE_EROSION_UM / scene.grid.fine_um))
             _put(out, scan, f"zone_{name}", _zone(free[name], fovea, erosion), bool(fine))
+        del free
         outline = scene.meta["avascular_zone"]["outline_mm"]
         inside = np.zeros((scan.side, scan.side), dtype=bool)
         if outline is not None:
             inside = _outline(scan, outline)
         _put_truth(out, scan, "zone_outline", inside, bool(fine))
+        del inside
 
         for name in names:
             visible = _visible(_of_slab(scan, name))
@@ -2586,8 +2631,10 @@ def labels(
                 out, scan, f"zone_visible_{name}", _zone(~visible, fovea, erosion), bool(fine)
             )
             zone_visible[name] = out[f"zone_visible_{name}"]
+            del visible
 
-        out.update(of_record)
+        for name, a_scan_map in of_record.items():
+            out[name] = _on_picture(a_scan_map, scan.pixels)
         for name, record in asked.items():
             out[name] = _policy_label(scan, name, known, lines, zone_visible[record.slab])
     return out
@@ -2614,17 +2661,24 @@ def _exact(
     """Enter the labels that are geometry alone: the lumen of every slab asked for, of
     every kind and of every bed, the vessels without flow, and the calibre. Returns
     for every slab the fine pixels of the field that are free of its lumen."""
-    scene, vessels = scan.scene, scan.vessels
-    full = np.float32(raster.COVER_FULL)
     free = {}
     for name in names:
         of_volumes = scan.lumen(name)
         _put(out, scan, f"lumen_{name}", _merged_cover(of_volumes), fine)
         over_lumen = np.sum(of_volumes, axis=0, dtype=np.int32)
         free[name] = over_lumen < _FREE_BELOW * raster.COVER_FULL * len(of_volumes)
-    cover = scene.kept(
-        "labels: the cover of every kind and bed", lambda: _cover_by_group(scene)
-    )
+    _put_groups(out, scan, fine)
+    widest = _lumens_on(scan, None, scan.pixels, scan.pixel_um)
+    out["calibre"] = raster.values_of(widest, scan.vessels.lumen_um.astype(np.float32))
+    return free
+
+
+def _put_groups(out: dict[str, np.ndarray], scan: _Scan, fine: bool) -> None:
+    """Enter the lumen of every kind and of every bed and that of the vessels without
+    flow, at every depth. Their cover on the fine grid, nine maps, is drawn for the
+    call and stands no longer than these labels take: it is not kept with the scene."""
+    full = np.float32(raster.COVER_FULL)
+    cover = _cover_by_group(scan.scene)
     by_name = {
         **{
             f"lumen_{interchange.KIND_NAMES[kind]}": cover["kind"][number]
@@ -2642,27 +2696,18 @@ def _exact(
             )
         _put(out, scan, name, acquired, fine)
 
-    widest = _lumens_on(scan, None, scan.pixels, scan.pixel_um)
-    out["calibre"] = raster.values_of(widest, vessels.lumen_um.astype(np.float32))
-    return free
-
 
 def _of_the_record(scan: _Scan, names: Sequence[str]) -> dict[str, np.ndarray]:
-    """The labels that say where the scan left its marks, each a map of the A-scans
-    from the record of the shot on the grid of the exported picture: for every slab
-    asked for of which the shot has a picture the three masks of where a tail acted,
-    and for the whole scan its bright and dark lines, its blinks, how far its A-scans
-    read from their places and from each other, and its reflectance. ``ValueError``
-    for a record that does not hold them."""
+    """The maps of the A-scans by which the record of a shot says where its scan left
+    its marks, by the names of their labels and as the record holds them: for every
+    slab asked for of which the shot has a picture the three masks of where a tail
+    acted, and for the whole scan its bright and dark lines, its blinks, how far its
+    A-scans read from their places and from each other, and its reflectance.
+    ``ValueError`` for a record that does not hold them. A label is such a map on the
+    grid of the exported picture (:func:`_on_picture`)."""
     record, grid = scan.shot.record, scan.scene.grid
     shape = (grid.a_scans, grid.a_scans)
-    out: dict[str, np.ndarray] = {}
-
-    def on_picture(a_scan_map: np.ndarray) -> np.ndarray:
-        if a_scan_map.dtype == bool:
-            return _on_export_grid(a_scan_map, scan.pixels) >= 0.5
-        return np.array(_on_export_grid(a_scan_map, scan.pixels))
-
+    held: dict[str, np.ndarray] = {}
     for mask in ("replica", "replica_left", "removed_flow"):
         by_slab = record.get(mask)
         if not isinstance(by_slab, Mapping):
@@ -2674,7 +2719,7 @@ def _of_the_record(scan: _Scan, names: Sequence[str]) -> dict[str, np.ndarray]:
                     raise ValueError(
                         _not_said(f"{mask!r} of the slab {name!r} is no mask of the A-scans")
                     )
-                out[f"{mask}_{name}"] = on_picture(found)
+                held[f"{mask}_{name}"] = found
     of_the_scan = {
         "bright_lines": "rise",
         "dark_lines": "line_gain",
@@ -2684,5 +2729,14 @@ def _of_the_record(scan: _Scan, names: Sequence[str]) -> dict[str, np.ndarray]:
         "reflectance_log10": "reflectance_log10",
     }
     for name, of_record in of_the_scan.items():
-        out[name] = on_picture(_a_scan_map(record, of_record, shape))
-    return out
+        held[name] = _a_scan_map(record, of_record, shape)
+    return held
+
+
+def _on_picture(a_scan_map: np.ndarray, pixels: int) -> np.ndarray:
+    """A map of the A-scans from the record of a shot on the grid of the exported
+    picture, ``pixels`` a side: a mask as the pixels of which one half or more is
+    marked, any other map as 32-bit numbers. The array is the caller's own."""
+    if a_scan_map.dtype == bool:
+        return _on_export_grid(a_scan_map, pixels) >= 0.5
+    return np.array(_on_export_grid(a_scan_map, pixels))

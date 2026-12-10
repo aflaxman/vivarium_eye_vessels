@@ -88,6 +88,7 @@ from octa_helpers import (
     digest,
     digests,
     event,
+    eye_in_depth,
     fingerprint,
     forked_tree,
     gate_network,
@@ -1596,6 +1597,89 @@ def test_a_slab_between_layers_that_sink_has_its_labels_where_its_picture_has_a_
     assert upper[:, 20:].any(axis=0).all() and not upper[:, :16].any()
     assert lower[:, :65].any(axis=0).all() and not lower[:, 70:].any()
     assert (found["centreline_all"][65:75] == 30.0).any(axis=0).all()
+
+
+def seen_on_the_whole_grid(
+    made: Scene, beam_um: float, volume: int
+) -> tuple[dict[Any, np.ndarray], dict[Any, np.ndarray], int, int]:
+    """What the A-scans of one volume of a scan without a displacement see at every
+    fine pixel of the grid of a scene, worked out the long way: for every run of depth
+    cells two maps of the whole fine grid say where the run begins and where it ends,
+    each fine pixel with the numbers of its A-scan and, beyond the field, with those
+    of the nearest one, and a cell is asked of them fine pixel by fine pixel.
+
+    For every slab, and under ("above", slab) for the cells above a slab that does
+    not begin at the inner surface, the largest noise-free signal over the cells that
+    are seen and the looks that are seen in them. With them two counts: the pairs of a
+    cell and a run in which the run holds the cell at some fine pixels and not at
+    others, and the fine pixels at which something is seen in such a cell where the
+    run does not hold it."""
+    grid, device = made.grid, made.preset
+    across, along = beam_sigmas_px(device, beam_um)
+    sigma = (across, along) if FAST_AXES[volume] == "x" else (along, across)
+    of_a_scan = np.ones((FINE_PER_A_SCAN, FINE_PER_A_SCAN), dtype=np.int64)
+
+    def on_the_grid(a_scan_map: np.ndarray) -> np.ndarray:
+        return np.kron(np.pad(a_scan_map, A_SCANS_BEYOND, mode="edge"), of_a_scan)
+
+    runs: dict[Any, tuple[np.ndarray, np.ndarray]] = {}
+    for name, slab in made.slabs.items():
+        runs[name] = (on_the_grid(slab.first), on_the_grid(slab.end))
+        if device.slabs[name].top[0] != "ILM":
+            runs["above", name] = (np.full(grid.shape, grid.k_top), on_the_grid(slab.first))
+    signal = {part: np.zeros(grid.shape, dtype=np.float32) for part in runs}
+    looks = {part: np.zeros(grid.shape, dtype=np.float32) for part in runs}
+    above = np.zeros(grid.shape)
+    cut, cut_away = 0, 0
+    for k in (grid.k_top + np.flatnonzero(made.occupied)).tolist():
+        of_cell, under_beam, weighted = cell_under_beam(made.cell(k), sigma, device.overlap_b)
+        of_lumen = np.zeros_like(weighted)
+        np.divide(weighted, under_beam, out=of_lumen, where=under_beam > 1e-6)
+        seen = looks_seen(under_beam, of_lumen, above, device.looks_max)
+        above += under_beam.astype(np.float64) * of_lumen
+        for part, (first, end) in runs.items():
+            inside = (first <= k) & (k < end)
+            if inside.any() and not inside.all():
+                cut += 1
+                cut_away += int(((seen > 0) & ~inside).sum())
+            picked = (seen > 0) & inside
+            signal[part] = np.maximum(signal[part], np.where(picked, of_cell, 0.0))
+            looks[part] += np.where(picked, seen, 0.0)
+    for part in runs:
+        np.minimum(looks[part], device.looks_max, out=looks[part])
+    return signal, looks, cut, cut_away
+
+
+@pytest.mark.parametrize("name", ["plex_3mm", "angiovue_6mm_hd"])
+def test_under_surfaces_that_are_not_level_an_a_scan_sees_a_cell_in_the_slabs_of_its_place(
+    name: str,
+) -> None:
+    """Under surfaces that are not level a slab holds a depth cell at some A-scans and
+    not at others, and what the A-scans of a volume see of the slab is cut there by
+    the cells that the slab has at each of them. The labels ask that of the A-scans
+    and lay the answer on the fine grid for the cell at hand. Held on the eye in
+    depth, whose eleven surfaces are sloped and warped, for every volume of a device
+    and under two beams: the two maps of every slab and of the cells above it are, to
+    the last bit, those of the long way round, in which every fine pixel is asked
+    where a run of cells begins and ends. The cut is no formality there: six pairs of
+    a cell with lumen and a run or more are cut, and an A-scan sees lumen on the far
+    side of a cut at more than a hundred thousand fine pixels."""
+    nodes, segments, meta, layer_grid = eye_in_depth()
+    made = build_scene(nodes, segments, meta, from_layer_grid(layer_grid), small(name))
+    device = made.preset
+    assert any(np.ptp(slab.first) > 0 or np.ptp(slab.end) > 0 for slab in made.slabs.values())
+    for beam_um in (device.beam_fwhm_um, math.hypot(device.beam_fwhm_um, 12.0)):
+        for volume in range(device.volumes):
+            with np.errstate(under="ignore"):
+                found = lb._seen(made, beam_um, volume)
+                signal, looks, cut, cut_away = seen_on_the_whole_grid(made, beam_um, volume)
+            assert set(found) == set(signal) and ("above", "deep") in found
+            assert cut >= 6 and cut_away > 100_000, (beam_um, volume, cut, cut_away)
+            for part, (of_signal, of_looks) in found.items():
+                assert of_signal.shape == made.grid.shape and of_signal.dtype == np.float32
+                assert np.array_equal(of_signal, signal[part]), (beam_um, volume, part)
+                assert np.array_equal(of_looks, looks[part]), (beam_um, volume, part)
+                assert of_signal.any() and of_looks.any(), (beam_um, volume, part)
 
 
 @pytest.mark.parametrize(
@@ -4171,6 +4255,52 @@ def test_a_policy_marks_no_pixel_that_no_vessel_of_the_network_explains(
     inside, inside_or_on_edge = within_strokes(start[wide], end[wide], width, marked.shape)
     assert marked[inside].all() and not (marked & ~inside_or_on_edge).any()
     assert marked.sum() > 700
+
+
+def test_the_piece_of_a_fine_pixel_is_found_only_for_the_slab_of_a_policy_that_reads_it(
+    scene_of_eye: Scene,
+    shot_of_eye: Shot,
+    labels_of_eye: dict[str, np.ndarray],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Which piece a fine pixel of the field belongs to is read by a policy that draws
+    what its slab is expected to show, and by nothing else: the lumens of a slab are
+    drawn on the fine grid for the slab of such a policy, once however many of them
+    read it, and for no other slab. On the grid of the picture every slab is drawn,
+    for the kind of a pixel that is visible. The labels are those of before."""
+    device = scene_of_eye.preset
+    side = FINE_PER_A_SCAN * device.a_scans
+    on_picture = [(slab, device.export_pixels) for slab in device.slabs]
+    assert side == 4 * device.export_pixels
+    drawn_on = lb._drawn_on
+    asked: list[tuple[str, int]] = []
+
+    def recorded(scan: Any, slab: str, pixels: int) -> Any:
+        asked.append((slab, pixels))
+        return drawn_on(scan, slab, pixels)
+
+    monkeypatch.setattr(lb, "_drawn_on", recorded)
+    without = labels(scene_of_eye, shot_of_eye, policies=False)
+    assert asked == on_picture and not set(POLICIES) & set(without)
+
+    # two policies of the table draw what the superficial slab is expected to show
+    asked.clear()
+    reading = [name for name, record in POLICIES.items() if record.draw == "expected"]
+    assert {POLICIES[name].slab for name in reading} == {"superficial"} and len(reading) == 2
+    found = labels(scene_of_eye, shot_of_eye)
+    assert asked == [*on_picture, ("superficial", side)]
+    for name, array in found.items():
+        assert np.array_equal(array, labels_of_eye[name]), name
+
+    asked.clear()
+    own = {
+        "lines": Policy(slab="superficial", kinds=(1, 2, 3), draw="line"),
+        "from_a_grey": Policy(slab="deep", kinds=(1, 2, 3), draw="expected", grey=20.0),
+        "at_half_height": Policy(slab="deep", kinds=(1, 2, 3), whole=False, draw="expected"),
+    }
+    of_own = labels(scene_of_eye, shot_of_eye, policies=own)
+    assert asked == [*on_picture, ("deep", side)]
+    assert of_own["from_a_grey"].sum() > of_own["at_half_height"].sum() > 2000
 
 
 def test_the_large_vessels_of_a_phantom_are_marked_from_the_cut_on_as_wide_as_the_record_says() -> (

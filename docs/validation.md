@@ -3356,16 +3356,19 @@ them say one thing more than once, and *near* says no more than that one median 
 pictures of eight eyes of the model lies within two standard deviations between real scans,
 or within 10 %.
 
-**Which rows are given.** The tables give a choice of rows: for each group that a heading
-names, the measures by which the group is read here, each in every slab in which both kinds
-of picture have it (the plateau V is one number of a scan, a pair is of a deeper slab
-against the superficial one, and the fixed rule finds no zone in a rendered deep slab). They
-do not give every row of the table of the measurement, which is not in the repository. That
-table holds further rows for every slab, of these groups and of others, among them the same
-reading in another unit, further percentiles of grey, further widths of a ridge and bands of
-the spectrum, the autocorrelations of a picture and of its zone, and counts of pixels. Of
-the rows that are not given some are near and some are not, so a row that is not here is not
-thereby near.
+**Which rows are given.** The tables of the groups give a choice of rows: for each group that a
+heading names, the measures by which the group is read here, each in every slab in which both
+kinds of picture have it (the plateau V is one number of a scan, a pair is of a deeper slab
+against the superficial one, and the fixed rule finds no zone in a rendered deep slab). They do
+not give every row of the table of the measurement, which is not in the repository. That table
+holds further rows for every slab, of these groups and of others, among them the same reading in
+another unit, further percentiles of grey, further widths of a ridge and bands of the spectrum,
+the autocorrelations of a picture and of its zone, and counts of pixels. Of the rows that the
+tables of the groups do not give some are near and some are not. Those that are not near are
+said in a sentence beside those tables (the other widths of a ridge in the deep slab, the zone
+that the fixed rule does not find there, the breaks between rows of the deep slab, which are its
+line events) or are named in a table of their own after the groups, so a row that this section
+neither gives nor says is near by the median of the pictures or was not measured.
 
 **Brightness and width of capillary ridges.**
 
@@ -3576,7 +3579,9 @@ changed for it. The README of a data set gives this as the last of its known mis
 | | deep | 30.3 | 30.3 | 0.0 | near |
 
 **The spectrum.** The rendered pictures have less of their power between 10 and 25 cycles
-per mm, and more below 2:
+per mm, and more below 2; in the superficial slab and in the whole retina they also have
+more of it from 2 to 6 cycles per mm, where the deep slab is near (those two bands are in
+the table of the rows that are in no table of a group, below):
 
 | What is read | Slab | Rendered | Real | Distance | By the rule |
 |---|---|---|---|---|---|
@@ -3617,6 +3622,46 @@ real spread. The last row is 4.3 standard deviations of a narrow real spread fro
 median and near by the 10 % of the rule alone, as is the copy of the wide vessels in the
 whole retina at 2.1: such a row is said with both numbers.
 
+**Not near, and in no table above.** The rows that follow are not near by the median of the
+pictures and stand in none of the tables above and in no sentence beside them. They are named so
+that no row of the measurement that is not near goes unsaid; several say once more, in another
+unit, at another lag or by another percentile, what a table above says.
+
+| What is read | Slab | Rendered | Real | Distance | By the rule |
+|---|---|---|---|---|---|
+| share of the ring between one and two inscribed radii of the zone at grey 0 (`ring_black_share`) | superficial | 0.065 | 0.231 | -4.4 | not near |
+| | whole retina | 0.049 | 0.158 | -3.0 | not near |
+| 5th percentile of grey, grey levels (`grey_p05`) | whole retina | 1 | 0 | none: the real scans have no spread | not near |
+| the same over V (`grey_p05_rel`) | whole retina | 0.005 | 0.000 | none: the real scans have no spread | not near |
+| 10th percentile of grey, grey levels (`grey_p10`) | superficial | 6 | 0 | none: the real scans have no spread | not near |
+| | whole retina | 10 | 0 | +28.8 | not near |
+| 25th percentile of grey over V (`grey_p25_rel`) | superficial | 0.117 | 0.036 | +5.3 | not near |
+| | whole retina | 0.160 | 0.082 | +3.6 | not near |
+| | deep | 0.036 | 0.010 | +3.1 | not near |
+| capillary ridges that were found (`ridges`) | deep | 543.5 | 432.0 | +2.1 | not near |
+| beading: autocorrelation at 1 px along a ridge (`ridge_beading_r1`) | superficial | 0.031 | 0.136 | -3.9 | not near |
+| | whole retina | 0.020 | 0.107 | -3.1 | not near |
+| beading along strands at equal length of line (`strand_beading_cv`) | whole retina | 0.173 | 0.197 | -2.3 | not near |
+| | deep | 0.254 | 0.327 | -3.6 | not near |
+| autocorrelation of the picture at 3 px along rows (`acf_x3`) | superficial | 0.217 | 0.096 | +2.6 | not near |
+| | whole retina | 0.224 | 0.086 | +2.9 | not near |
+| | deep | 0.111 | 0.041 | +3.4 | not near |
+| at 2 px along columns (`acf_y2`) | deep | 0.261 | 0.183 | +2.3 | not near |
+| at 3 px along columns (`acf_y3`) | deep | 0.126 | 0.015 | +4.9 | not near |
+| share of the power from 2 to 4 cycles per mm (`spectrum_band_2_4`) | superficial | 0.045 | 0.027 | +3.6 | not near |
+| | whole retina | 0.041 | 0.022 | +4.0 | not near |
+| from 4 to 6 cycles per mm (`spectrum_band_4_6`) | superficial | 0.059 | 0.039 | +2.4 | not near |
+| | whole retina | 0.054 | 0.033 | +2.5 | not near |
+| from 40 to 60 cycles per mm (`spectrum_band_40_60`) | superficial | 0.034 | 0.025 | +2.4 | not near |
+| centroid of the radial power spectrum, cycles per mm (`spectrum_centroid_cyc_per_mm`) | whole retina | 12.5 | 15.4 | -2.2 | not near |
+| | deep | 12.1 | 15.2 | -3.2 | not near |
+
+A low percentile of grey is 0 in a picture as long as that share of its pixels is black, so the
+rows of the 5th and of the 10th percentile say the share of black pixels once more: the real
+median is 0 in each, where the real scans have no spread a row has no distance, and the distance
+of the 10th percentile of the whole retina is counted in a real spread of 0.35 grey levels. The
+25th percentile over V is that of the table of the ground in another unit.
+
 **Wide vessels: no word of the rule.** The width, the edge, the plateau and the grain of wide
 vessels carry none. In a field of 3 mm only seven of the eight eyes have a piece of a wide
 vessel to measure, and six a piece that is long enough for the grain: fewer than the eight
@@ -3635,8 +3680,10 @@ eyes that the rule asks for.
   grey, its density, the length of its skeleton and its beading along ridges are near. Of
   the rows that are given here, not near are those that say its dark middle, with the rows
   at equal length of line, the widths of its ridges, its share of black pixels and the 25th
-  percentile of its grey, the share of its variance in whole rows, its line events along
-  rows, its correlation with the superficial slab and bands of its spectrum.
+  percentile of its grey, the share of its variance in whole rows, its line events along rows,
+  its correlation with the superficial slab, bands of its spectrum and its centroid, the beading
+  along its strands, the number of its ridges and the autocorrelation of the picture at 2 and 3
+  px.
 - That the capillary bed of the model is too full, or that the instrument leaves the ground
   too bright. The floor, the gap beside a ridge, the share of black pixels, the closed share
   and the median grey move the same way under both, and this measurement cannot part them.

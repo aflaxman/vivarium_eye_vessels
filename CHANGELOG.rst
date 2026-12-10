@@ -4,7 +4,8 @@
    voxel of a field how much of it is lumen, and of which vessel, drawn
    from the network as tubes in space. It is geometry: no picture in
    depth is built, and every number that the documents give for a truth
-   volume so far is of a network that stood in for an eye
+   volume so far is of a network that stood in for an eye, until the
+   count on eight eyes of the entry that follows
 
    - **What it is, and what is not there.** An OCTA data set (the entry
      of the instrument below) now holds, for every scene (an eye, a
@@ -20,9 +21,10 @@
      grows as of the networks that it is given, and one test holds such
      a run of one small field, but every number that the documents give
      for the truth is of planted tubes, of stand-in networks of the
-     tests or of prototype networks, and says which. The pictures and
-     the labels of the instrument are the bytes they were, and no output
-     of the model has changed
+     tests or of prototype networks, and says which, until the count on
+     eight eyes of the entry that follows. The pictures and the labels
+     of the instrument are the bytes they were, and no output of the
+     model has changed
    - **The rule** (``octa/tubes.py``). A piece of vessel is every point
      within its lumen radius of the straight line between its two
      nodes, and the lumen of a network is the union of its pieces: a
@@ -377,13 +379,17 @@
      the command does. The counts that the documents state of the code
      were taken again from the tree, and ``tests/test_documents.py``
      holds those that it reads
-   - **Tests.** 4564 tests, 1920 of them of the instrument and its
-     measures (212 in ``tests/test_octa_dataset.py``). As the three
-     processes of the entry below they took 27 minutes and 1,398 MB
-     (the instrument and its measures), 11 minutes and 1,621 MB (the
-     other tests of ``vnv``) and 25 minutes and 1,620 MB (all others),
-     in one run on four cores that other jobs shared. With nothing in
-     the data directory 143 tests are skipped and the others pass
+   - **Tests.** 4566 tests, 1922 of them of the instrument and its
+     measures (213 in ``tests/test_octa_dataset.py``, 39 in
+     ``tests/test_octa_truth.py``). As the three processes of the entry
+     below the 4564 tests that the suite had before the last two took 27
+     minutes and 1,398 MB (the instrument and its measures), 11 minutes
+     and 1,621 MB (the other tests of ``vnv``) and 25 minutes and 1,620
+     MB (all others), in one run on four cores that other jobs shared.
+     With nothing in the data directory 143 tests are skipped and the
+     others pass; as one process, which is how the build on GitHub runs
+     them, those 4564 tests held 2.4 GB at the peak in one run, in 44
+     minutes
 
  - The capillary beds meet the OCTA instrument: ``octa_dataset`` grows
    the eyes of the scenes for which it is given no networks, and the

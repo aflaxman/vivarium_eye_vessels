@@ -640,11 +640,14 @@ are run by a test as they are written.
 
 As one process the tests of everything but the OCTA instrument take 2.8 GB of memory where
 every data set is cached: the fields of the capillary beds that the tests share stay in the
-process while the tests that measure the real labels take theirs. As three processes the tests
-took 1.4, 1.6 and 1.6 GB in the run of 62 minutes, and one process that a test of the first
-starts 1,658 to 1,689 MB in three runs of that test alone, with the truth of its scene on the
-most depth cells that a volume may have, which the test holds under 2,048 MB. The second
-command leaves out the two files of the measures of the instrument, which the first runs::
+process while the tests that measure the real labels take theirs. With nothing in the cache,
+as the build on GitHub runs them, all tests as one process held 2.4 GB at the peak in one run
+on the same machine (4,421 passed and 143 skipped of the 4,564 tests that the suite then had,
+in 44 minutes). As three processes the tests took 1.4, 1.6 and 1.6 GB in the run of 62
+minutes, and one process that a test of the first starts 1,658 to 1,689 MB in three runs of
+that test alone, with the truth of its scene on the most depth cells that a volume may have,
+which the test holds under 2,048 MB. The second command leaves out the two files of the
+measures of the instrument, which the first runs::
 
   (vivarium_eye_vessels) :~$ pytest tests/test_octa_*.py tests/test_vnv_octa_*.py
   (vivarium_eye_vessels) :~$ pytest tests/test_vnv_*.py --deselect tests/test_vnv_octa_continuity.py --deselect tests/test_vnv_octa_measures.py

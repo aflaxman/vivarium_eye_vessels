@@ -1010,22 +1010,43 @@ _row(
     (6.0, 3.0, 6.0),
     f"P: the side of the square field of the scan pattern ({_PATTERNS}).",
 )
+# What the files of the real pictures of plex_3mm have, and what the documents of their
+# set print: the three do not agree. An article is cited without brackets: in brackets
+# after a name stands the citation of a data set (the README of an OCTA data set lists
+# the real sets behind its numbers by that).
+_AROMA_PAPER = "Szwarcberg et al. 2026, doi:10.1159/000551126"
+_PLEX_3MM_GRID = (
+    f"Read on the files of {_AROMA}: the pictures of 79 scans of 3 mm graded Good are "
+    "300 x 300 pixels. The record of the set prints 216 x 216 pixels for a scan of 3 "
+    f"mm, and the title of Table 4 of its data paper, {_AROMA_PAPER}, 256 x 256"
+)
 _row(
     "a_scans",
     (400, 300, 500),
-    f"P: the A-scans of a B-scan of the scan pattern ({_PATTERNS}); the real pictures "
-    "of the pattern have this grid.",
+    (
+        f"P: the A-scans of a B-scan of the scan pattern ({_PATTERNS}); the real "
+        "pictures of the pattern have this grid.",
+        f"P: the A-scans of a B-scan of the scan pattern ({_PATTERNS}); the real "
+        f"pictures of the pattern have this grid. {_PLEX_3MM_GRID}.",
+        f"P: the A-scans of a B-scan of the scan pattern ({_PATTERNS}); the real "
+        "pictures of the pattern have this grid.",
+    ),
 )
 _row(
     "b_scans",
     (400, 300, 500),
     "P: the B-scans of a volume: the pattern is square, as a_scans has it.",
 )
+_ANOTHER_GRID = "A device that exports another grid is preset(name, export_pixels=...)."
 _row(
     "export_pixels",
     (400, 300, 500),
-    "D: the real pictures of the pattern have the grid of the acquisition. A device "
-    "that exports another grid is preset(name, export_pixels=...).",
+    (
+        f"D: the real pictures of the pattern have the grid of the acquisition. {_ANOTHER_GRID}",
+        "D: the real pictures of the pattern have the grid of the acquisition. "
+        f"{_PLEX_3MM_GRID}. {_ANOTHER_GRID}",
+        f"D: the real pictures of the pattern have the grid of the acquisition. {_ANOTHER_GRID}",
+    ),
 )
 _row(
     "volumes",
@@ -1239,6 +1260,9 @@ _row(
     ),
 )
 # --- slabs -------------------------------------------------------------------
+# The manual in which the maker of the PLEX Elite 9000 prints the older slab rule of its
+# software, for the sister device. The manual of the PLEX Elite 9000 itself was not seen.
+_CIRRUS_MANUAL = "CIRRUS HD-OCT User Manual, Models 500, 5000, 2660021159751 Rev. A 2015-08"
 _ILM = ("ILM", 0.0)
 _ANGIOVUE_CUT, _ANGIOVUE_END = ("IPL_INL", -9.0), ("OPL_ONL", 9.0)
 _ZEISS_CUT, _ZEISS_END = ("ZEISS_IPL", 0.0), ("ZEISS_OPL", 0.0)
@@ -1247,10 +1271,25 @@ _CUT = _by_device(
     "and the deep one begins, 9 um above the border of inner plexiform and inner "
     "nuclear layer; the deep slab ends 9 um below the border of outer plexiform and "
     "outer nuclear layer.",
-    f"P: the rule of the Zeiss software, as the record of {_AROMA} gives it: the deep slab "
-    "ends 110 um above the surface fitted to the pigment epithelium (ZEISS_OPL), and "
-    "the superficial slab ends, and the deep one begins, at 0.7 of that depth "
-    "(ZEISS_IPL).",
+    "P: the older rule of the Zeiss software, which its maker prints for the sister "
+    f"device ({_CIRRUS_MANUAL}, pages 7-25 to 7-28) and which print gives for the PLEX "
+    "Elite 9000 under its Review Software v1.6.0.21130, Hong et al. 2020, "
+    "doi:10.1111/aos.14327, and under 'v1.7 (Native seg)', Kleerekooper et al. 2020, "
+    "doi:10.3389/fneur.2020.604049: the deep slab ends 110 um above the surface fitted "
+    "to the pigment epithelium (ZEISS_OPL), and the superficial slab ends, and the deep "
+    "one begins, below the inner surface by 70 % of the thickness from the inner "
+    "surface to there (ZEISS_IPL). The letter holds for these two numbers, not for "
+    "their use on the real pictures behind this preset. Not established: the manual of "
+    f"the PLEX Elite 9000 was not seen; the pictures of {_AROMA} are slabs of the cloud "
+    "algorithm Macular Density v0.7.3 of the maker, of which print says both, that it "
+    "uses this rule, Garg et al. 2022, doi:10.1016/j.xops.2022.100144, and, in an "
+    "article with an author of the maker, that it has a multilayer segmentation, "
+    "Aweidah et al. 2024, doi:10.3390/jcm13226879; the record of the set gives its slabs "
+    "by names of layers ('superficial, from the top of internal limiting membrane to the "
+    "bottom of the inner plexiform layer'; 'deep, from the top of inner plexiform layer to "
+    "the bottom of outer plexiform layer') and prints neither number of the rule, nor how "
+    "those layers are found; and how far the surface fitted to the pigment epithelium "
+    "lies above Bruch's membrane is the share that the layer model assumes.",
 )
 _FROM_THE_TOP = "A: not read: no vessel lies above a slab that begins at the inner surface."
 _row("slabs.superficial.top", _all(_ILM), _CUT)
@@ -1309,12 +1348,19 @@ _row(
         f"was measured; {_AROMA} exports the whole retina instead.",
     ),
 )
-_WHOLE_RETINA = (
-    f"P: the slab of the whole retina as {_AROMA} exports it, from the inner surface to "
-    "the surface fitted to the pigment epithelium."
+_WHOLE_RETINA_BEGINS = (
+    f"P: the slab of the whole retina begins at the inner surface: the record of {_AROMA} "
+    "has its slab of the retina from the top of the internal limiting membrane."
 )
-_row("slabs.retina.top", (_NO_SLAB, _ILM, _ILM), _WHOLE_RETINA)
-_row("slabs.retina.bottom", (_NO_SLAB, ("RPE", 0.0), ("RPE", 0.0)), _WHOLE_RETINA)
+_WHOLE_RETINA_ENDS = (
+    "A: assumed: the surface fitted to the pigment epithelium. No page that was seen "
+    f"ends the slab there: the record of {_AROMA} has its slab of the retina reach to "
+    "the bottom of Bruch's membrane minus 41 microns, and the older preset of the maker "
+    "ends its slab of the whole retina 70 um above the surface fitted to the pigment "
+    f"epithelium ({_CIRRUS_MANUAL}, page 7-27)."
+)
+_row("slabs.retina.top", (_NO_SLAB, _ILM, _ILM), _WHOLE_RETINA_BEGINS)
+_row("slabs.retina.bottom", (_NO_SLAB, ("RPE", 0.0), ("RPE", 0.0)), _WHOLE_RETINA_ENDS)
 _row("slabs.retina.removal", (_NO_SLAB, False, False), _FROM_THE_TOP)
 _row(
     "slabs.retina.gain",

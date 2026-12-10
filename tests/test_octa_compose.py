@@ -837,8 +837,8 @@ def test_the_noise_of_a_field_without_vessels_follows_the_law_of_its_place(
     flat_um = FLAT_DEPTHS_UM
     if name == "plex_3mm":
         # the rule of the Zeiss software cuts from the pigment epithelium, which lies
-        # 129 um deep in the pit and 310 um in the tissue: 110 um above it, and at 0.7
-        # of that depth
+        # 129 um deep in the pit and 310 um in the tissue: 110 um above it, and 0.7 of
+        # the way down to there from the inner surface, which lies at 0 in this grid
         cuts = {"pit": (0.7 * 19.0, 19.0), "tissue": (0.7 * 200.0, 200.0)}
     else:
         cuts = {

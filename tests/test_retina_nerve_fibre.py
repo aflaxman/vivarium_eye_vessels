@@ -574,9 +574,12 @@ def stated_again(request: NerveFibreRequest) -> tuple[list[dict[str, Any]], dict
         if len(points) < FEWEST_POINTS:
             counted["too_short"] += 1
             continue
-        # item 6: its two ends
+        # item 6: its two ends; one that lacks an end is none, and so is one whose two
+        # ends are joined to one node
         became = two_ends(request, (points[0], points[-1]))
-        if LOOSE in (became[0][0], became[1][0]):
+        lacks_an_end = LOOSE in (became[0][0], became[1][0])
+        on_one_node = became[0][0] == became[1][0] == JOINED and became[0][1] == became[1][1]
+        if lacks_an_end or on_one_node:
             counted["without_an_end"] += 1
             continue
         # item 7: depth
@@ -1556,6 +1559,86 @@ def test_the_bed_at_the_fovea_is_the_rule_stated_a_second_time(
     assert counted["capillaries"] >= 5
 
 
+def test_a_capillary_whose_two_ends_are_joined_to_one_node_is_none(
+    beside_the_disc: tuple[NerveFibreRequest, NerveFibreBed],
+) -> None:
+    """Where every node of the bed below in reach of the two ends has one lean, each
+    end takes its nearest node, and a short capillary can have one node nearest to
+    both its ends. Joined to that node twice it would begin and end there, and no
+    blood runs through such a vessel: it is none, and the record counts it with the
+    capillaries that lack an end.
+
+    Held on the shortest capillary of the made-up tissue beside the disc. Over a bed
+    below of one node half way between its two ends, the rule of the two ends gives
+    both ends that node, the capillary is none, no capillary of the bed has its two
+    joins on one node, and the bed is the rule stated a second time. Over two nodes
+    of the same lean, each in reach of one end alone, the same capillary stands. In
+    the bed below of the other tests the lean varies from node to node, and none of
+    their capillaries shows the case."""
+    request, bed = beside_the_disc
+    found = capillaries_of(bed)
+    apart = [
+        math.hypot(
+            capillary["x"][0] - capillary["x"][-1], capillary["y"][0] - capillary["y"][-1]
+        )
+        for capillary in found
+    ]
+    shortest = found[int(np.argmin(apart))]
+    name = int(shortest["names"][0])
+    assert JOIN < min(apart) < 2 * JOIN and len(shortest["nodes"]) >= FEWEST_POINTS
+    ends = np.array(
+        [[shortest["x"][0], shortest["y"][0]], [shortest["x"][-1], shortest["y"][-1]]]
+    )
+    numbers = [10**6, 10**6 + 1]
+    assert not set(numbers) & (set(request.feeding["node"]) | set(request.draining["node"]))
+
+    def bed_of_one_lean(shares: list[float]) -> pd.DataFrame:
+        """Nodes of the lean 0 at shares of the way from end 0 to end 1."""
+        places = np.array([ends[0] + share * (ends[1] - ends[0]) for share in shares])
+        return pd.DataFrame(
+            {
+                "node": numbers[: len(shares)],
+                "x": places[:, 0],
+                "y": places[:, 1],
+                "depth": 0.08,
+                "lean": 0.0,
+            }
+        )
+
+    # one node half way: the rule of the two ends gives it to both ends
+    one_node = bed_of_one_lean([0.5])
+    below = {column: one_node[column].to_numpy() for column in ("node", "x", "y", "lean")}
+    became, row = nerve_fibre._ends(RULES, below, NOBODY, NOBODY, ends[None])
+    assert became.tolist() == [[JOINED, JOINED]] and row.tolist() == [[0, 0]]
+
+    over_one_node = request_for(BESIDE_THE_DISC, nodes=one_node)
+    lone = radial_capillaries(over_one_node)
+    made = capillaries_of(lone)
+    assert len(made) >= 10 and name not in {int(capillary["names"][0]) for capillary in made}
+    for capillary in made:
+        first, second = capillary["joins"]["node"].tolist()
+        assert first != second
+    counted = held_to_the_statement(over_one_node, lone)
+    record = lone.record
+    assert record["without_an_end"] == counted["without_an_end"] > 100
+    assert (
+        record["standing"]
+        == record["too_short"] + record["without_an_end"] + record["capillaries"]
+    )
+
+    # two nodes of that lean, each in reach of one end alone: the capillary stands
+    two_nodes = bed_of_one_lean([0.25, 0.75])
+    assert 0.25 * min(apart) < JOIN < 0.75 * min(apart)
+    over_two_nodes = request_for(BESIDE_THE_DISC, nodes=two_nodes)
+    stands = [
+        capillary
+        for capillary in capillaries_of(radial_capillaries(over_two_nodes))
+        if int(capillary["names"][0]) == name
+    ]
+    assert len(stands) == 1 and stands[0]["joins"]["node"].tolist() == numbers
+    assert stands[0]["x"].tobytes() == shortest["x"].tobytes()
+
+
 def test_a_capillary_has_eight_points_two_ends_and_one_lumen(
     beside_the_disc: tuple[NerveFibreRequest, NerveFibreBed],
 ) -> None:
@@ -1743,8 +1826,10 @@ def test_what_the_bed_counts_adds_up(
     beside_the_disc: tuple[NerveFibreRequest, NerveFibreBed],
 ) -> None:
     """The record of the rule: of the candidates of the box some are asked for, of
-    those some stay, and every one that stays is a capillary, too short or without an
-    end; a capillary has a node more than pieces and two ends."""
+    those some stay, and every one that stays is a capillary, too short or none for its
+    ends, which is one that lacks an end or one whose two ends are joined to one node
+    (``without_an_end`` counts both); a capillary has a node more than pieces and two
+    ends."""
     record = beside_the_disc[1].record
     assert list(record) == [
         "rule",

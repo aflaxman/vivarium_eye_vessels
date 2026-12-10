@@ -484,6 +484,22 @@ _KNOWN_DIFFERENCES = "`docs/model.md`, section 10,"
 _BEDS_MEASURED = "`docs/validation.md`, section 3.9,"
 _BEDS_SET_ON = "`docs/model.md`, section 12.13"
 _REFERENCE_DATA = "`docs/validation.md`, section 1,"
+# Where the documents report the one measurement that has held pictures of eyes of the
+# model against real ones, and what a README says of it: of what it was made and when,
+# the real scans with the citation of their set, and the share of vessel pixels by the
+# fixed rule of the measures that it read, for every slab the median of the rendered
+# pictures and that of the real scans. A test holds each against the document.
+_FIRST_MEASUREMENT = "`docs/validation.md`, section 7.8,"
+_MEASURED_ONCE = (
+    "24 scans of eight eyes under `plex_3mm`, in a field of 3 mm at the fovea, on 6 "
+    "December 2026"
+)
+_REAL_SCANS_MEASURED = "79 real scans of AROMA (doi:10.5281/zenodo.18258095, CC BY 4.0)"
+_DENSITY_MEASURED = (
+    ("the superficial slab", 0.32, 0.29),
+    ("the slab of the whole retina", 0.41, 0.32),
+    ("the deep slab", 0.09, 0.07),
+)
 # What the document of the model says there of the numbers of the capillary beds and
 # of the test parts of real label sets, with the names of the sets as a README has them.
 _BEDS_AND_TEST_PARTS = (
@@ -1806,12 +1822,15 @@ def other_files(
     return files
 
 
-# What the pictures are known not to show as real ones do. Each sentence stands for a
-# finding of the experiments with which the instrument was designed, on networks that
-# stood in for those of a capillary model: none was measured on a network of the
-# capillary model of the package, and none again for a data set. The README of a data
-# set of grown eyes names the first by its place, where it says of the flow that no
-# vessel is dimmed for slow blood.
+# What the pictures are known not to show as real ones do. All but the last of these
+# sentences stand for findings of the experiments with which the instrument was
+# designed, on networks that stood in for those of a capillary model, and are given as
+# they were found there. The last stands for a finding on eyes that the package grew,
+# of the one measurement that has held pictures of such eyes against real ones
+# (docs/validation.md, section 7.8). None was measured again for a data set. The README
+# of a data set of grown eyes names the first by its place, where it says of the flow
+# that no vessel is dimmed for slow blood, and the last is the last of the list: a new
+# sentence of a stand-in goes before it.
 KNOWN_MISSES: tuple[str, ...] = (
     "The brightness of capillaries against wide vessels and the fullness of a slab are "
     "not met together: with every vessel rendered as if its blood were fast, the slabs "
@@ -1874,6 +1893,14 @@ KNOWN_MISSES: tuple[str, ...] = (
     "floor of a preset and the density of the bed have to be set together, is open.",
     "What differs between two scans of one eye beyond noise, motion and settings is "
     "not modelled: real pairs of scans differ in more.",
+    "Under plex_3mm the deep slab of an eye that the package grows has a wider dark "
+    "middle than the real pictures of a PLEX Elite that it was held against: the vessel "
+    "nearest to the centre of that middle lies 801 um from it in the median of 24 "
+    f"rendered pictures of eight eyes, and 528 um in {_REAL_SCANS_MEASURED}. By geometry "
+    "alone, that is where the top of the deep slab by the rule of the preset lies "
+    "against the deep bed of the model. Which rule cut the real pictures is not "
+    "established, and plex_6mm, which cuts its deep slab by the same rule, was not "
+    "measured.",
 )
 
 
@@ -5747,11 +5774,14 @@ def _what_the_pictures_are_not(closed: _Closed) -> list[str]:
         "",
         *_wrapped(
             f"What the pictures are known not to show as real ones do, in "
-            f"{_counted(len(KNOWN_MISSES), 'point')}. Each stands for a finding of the "
-            "experiments with which the instrument was designed, on networks that stood "
-            "in for those of a capillary model: none was measured on a network of the "
-            "capillary model of the package, and none was measured again for this data "
-            "set."
+            f"{_counted(len(KNOWN_MISSES), 'point')}. All but the last stand for findings "
+            "of the experiments with which the instrument was designed, on networks that "
+            "stood in for those of a capillary model, and are given as they were found "
+            "there. The last was found on eyes that the package grew, in the one "
+            "measurement that has held pictures of eyes of the model against real ones: "
+            f"{_MEASURED_ONCE}, against {_REAL_SCANS_MEASURED} "
+            f"({_IN_THE_REPOSITORY}, {_FIRST_MEASUREMENT} has it row by row). None of the "
+            "points was measured again for this data set."
         ),
         "",
     ]
@@ -6988,7 +7018,9 @@ def _of_the_flow(closed: _Closed) -> list[str]:
     fuller than real ones where no vessel is dimmed for slow blood is a finding on
     networks that stood in for those of a capillary model, the first of the known
     misses: of the networks of eyes that the command grew the section says where the
-    finding is from, and that it was not measured on them."""
+    finding is from, and what the one measurement on networks of the capillary model
+    read of the share of vessel pixels, which was not made on the networks of the data
+    set."""
     of_scenes, (pieces, without, at_rest) = _over_the_scenes(
         closed, "segments_in_field", "segments_without_speed", "segments_with_speed_0"
     )
@@ -7012,12 +7044,20 @@ def _of_the_flow(closed: _Closed) -> list[str]:
         if closed.settings["networks"]["given"]:
             text += "The slabs are then fuller than real ones."
         else:
+            slabs = _joined([slab for slab, _, _ in _DENSITY_MEASURED], "")
+            rendered = _joined([f"{share:.2f}" for _, share, _ in _DENSITY_MEASURED], "")
+            real = _joined([f"{share:.2f}" for _, _, share in _DENSITY_MEASURED], "")
             text += (
                 "On networks that stood in for those of a capillary model the slabs of a "
                 "3 mm field then held more vessel than real ones do (the first of the "
-                f"{_counted(len(KNOWN_MISSES), 'point')} above); on the networks of this "
-                "data set, which the capillary model of the package made, that was not "
-                "measured."
+                f"{_counted(len(KNOWN_MISSES), 'point')} above). On networks of the "
+                "capillary model of the package that was measured once, and not on those "
+                f"of this data set: in {_MEASURED_ONCE}, the share of vessel pixels by "
+                f"the fixed rule of the measures was {rendered} in {slabs}, in the median "
+                f"of the pictures, against {real} in {_REAL_SCANS_MEASURED}. That is "
+                "higher in every slab, and in each within two of the robust standard "
+                f"deviations of the real scans ({_IN_THE_REPOSITORY}, {_FIRST_MEASUREMENT} "
+                "has the measurement row by row)."
             )
     else:
         with_speed = pieces - without

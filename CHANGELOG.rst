@@ -1,5 +1,312 @@
 **Unreleased**
 
+ - What the documents and the tests say of the retina near the fovea.
+   No number of the layer model changes and no output of the package:
+   two comments, a passage of ``docs/model.md`` and four tests say what
+   the retina of the model is there, and what it is not
+
+   - **The two levels are assumed.** The comments of ``pit_floor`` and
+     ``outer_centre`` in ``retina/layers.py`` named Shiihara et al. 2018
+     for their numbers. That article stands for the relation alone, that
+     a thick centre goes with a small avascular zone; it prints no
+     thickness at the centre of the pit, and no article is known to
+     print the first number of either parameter, 8 um of inner layers
+     and 222 um of outer retina. The comments, the table of the traits
+     in ``docs/model.md`` (12.2) and the text under it now say so
+   - **What the retina of the model is near the fovea** (12.2, "Near the
+     fovea"). On the eyes of the seeds 0 to 999, which were not grown,
+     the whole retina is that of young white adults. It has 230.0 um at
+     the centre point, where 76 white adults have 229 um with a standard
+     deviation of 20 um (Ctori and Huntjens 2017, Table 2): an agreement
+     that was found after the numbers were set. On the nasal meridian
+     out to 1.09 mm it lies within 4.2 um of that group, whose means
+     there are not printed: they were computed from the table of single
+     subjects that the article publishes, with 0.288 mm taken for a
+     degree and the nasal side assumed, and the document says so with
+     every number of that table. At the last of these places the model
+     lies 2.5 standard errors below the mean of the group, and the
+     group is volunteers of one study, two thirds of them women: with
+     its women and its men weighted alike, the model is up to 5.1 um
+     from its means. In the central sector it has 280.3 um, where a
+     cohort of white Spanish adults has 278.2 um in its 297 subjects of
+     18 to 87 years and 277 um in the 56 of 18 to 33 years
+     (Nieves-Moreno et al. 2017 and 2018), and in the means of the two
+     rings it lies within 3.6 um of those 56; of their printed sectors
+     it is 6 um thinner in the superior one of the inner ring and 12 um
+     thicker in the inferior one of the outer ring
+   - **What it is not** (section 10, item 13 of the capillary beds). The
+     two parts of that whole are those of no measured group. In the
+     central sector the model has 82.0 um of inner and 198.3 um of outer
+     retina, where seven groups of three populations have 72.9 to
+     99.3 um and 174.6 to 183.4 um by the map of the device of the
+     source of the layers: the whole agrees with white eyes because the
+     inner retina is thinner by about what the outer retina is thicker
+     (against the white cohort 17.3 um thinner and 17.5 um thicker). At
+     the centre point the nuclear layer has 131 um against 96 to 106 um
+     in the three groups of the table of single subjects; at 1.09 mm
+     the outer retina is 4.7 um thinner than in that of the three groups
+     that has least; and the outer retina differs too little from eye to
+     eye (a standard deviation of 4.55 um at 0.52 mm against 12.43 um in
+     the white group). What this point gives of the groups of that table
+     is computed from it as above, with the same scale and side assumed,
+     and is not printed. None of this is mended. The beds do not read
+     the outer retina; a slab that is cut at a distance from the surface
+     of the pigment epithelium does
+   - **Another eye, documented and not built.** ``outer_centre`` (213,
+     9, 8) with ``outer_reach`` (0.39, 3.0) gives the central sector of
+     the men of the source of the layers in its parts and the whole
+     retina of South Asian eyes. The document has it as a setting of
+     two parameters, with three faults that the defaults do not have:
+     eyes that are thinner beside their centre than at it (34 of the
+     19,976 eyes of the seeds 0 to 19,999 without the seeds 9000 to
+     9023, which are kept for the instrument, by more than 0.5 um, and
+     none with the defaults), a relation between the thickness at the
+     centre and the rise beside it that is reversed (-0.48 where the
+     model has +0.13 and the single subjects +0.20), and a deep bed
+     that enters the deep slab of ``plex_3mm`` 0.169 and 0.186 mm
+     nearer to the fovea
+   - **Tests.** Four, in ``tests/test_retina_layers.py``, on the eyes of
+     the seeds 0 to 999. No eye is thinner beside the centre of its pit
+     than at it, where with a shorter reach of the outer retina more
+     than four hundred are. The mean whole retina lies within 6 um of
+     the white group at five places of the nasal meridian, and the test
+     says that the numbers of the group are computed and their scale
+     assumed. The central sector lies within 6 um of the two printed
+     means of the Spanish cohort. And the mean deep bed enters the deep
+     slab of ``plex_3mm`` 0.8583 mm from the fovea on the nasal and
+     0.9235 mm on the temporal meridian, held to 0.002 mm, which pins
+     the layer model and that slab rule together. No test holds the
+     inner or the outer retina alone against a group
+
+ - A capillary of the nerve fibre layer that closes on one node is none:
+   the generator of that bed lays no capillary whose two ends are joined
+   to one node, and the last step of a field takes closed strands of
+   that bed. This alters the network of a field that held such a
+   capillary or such a strand, and of no other; of eleven eyes of which
+   fields were looked at, three held one, the second eye of the tests
+   among them
+
+   - **What was found.** A field of 6 mm about the fovea of eye 2006
+     held one vessel on no way from a drawn artery to a drawn vein
+     (``capillary_anatomy.without_a_way``, row H9): a radial capillary
+     of the nerve fibre layer, 23 pieces and 0.26 mm, whose two ends
+     were both joined to one node of the superficial bed. The rule of
+     the two ends gives one end its node of the largest lean and the
+     other its node of the least. Where every node in reach has one
+     lean, each end takes its nearest node, and this capillary, cut
+     short on both sides by the walls of two branches of an artery, had
+     one node nearest to both its ends. The removal of dead branches
+     takes no piece of that bed and lists none, and the last step of a
+     field took blind ends only, so the network held it. The measure is
+     right and is as it was
+   - **The rule** (``retina/nerve_fibre.py``). A capillary whose two
+     ends are joined to one and the same node is none, like one that
+     lacks an end, and the record of the generator counts it with those
+     (``without_an_end``). The rule of the two ends is as it was
+   - **A second line in the field** (``retina/capillaries.py``). With
+     what ends blind, the last step of a field takes a closed strand of
+     pieces of the bed of the nerve fibre layer alone, one that begins
+     and ends at one node or a ring without a junction, whatever
+     generator laid it, and then looks for blind ends again. What it
+     takes lies on no way whatever stands about it. It is no rule by
+     which every vessel of that bed lies on a way: what is left of that
+     bed on no way when no blind end and no such strand remains stays
+     in the network and is listed nowhere. A test states two such forms
+     as limits: a part of that bed with a junction of its own that hangs
+     on one node, which no generator of the package lays, and a
+     capillary of that bed on a dead branch that the removal leaves
+     standing. The capillaries of the generator of the package have no
+     junction of their own and can still meet in one, three or more at
+     a node at which the removal takes every vessel of the bed below.
+     The removal of dead branches is as it was: with that bed among
+     what may go, the reach of the rules would have to be measured
+     again
+   - **What changes.** A field that held such a capillary or such a
+     strand loses it and nothing else. Of the field of 0.2 mm at (1.953,
+     -1.548) of eye 2006, 23 of 8,680 pieces and 22 of 8,430 nodes go,
+     10 pieces get another strand number, because the two vessels that
+     met at the node are one, and ``without_a_way`` reads 0 there where
+     it read 1. Either of the two rules alone gives those bytes. The
+     seven fields of the eye of the tests (seed 12), the pinned small
+     field under both rules among them, are the bytes that they were,
+     and so are the pinned bed of the nerve fibre layer and the
+     candidates of its tile; the three builds of the reference hold no
+     such capillary, and the reference test stands as it was. In three
+     builds of tests that stood before, the rule of the generator acts:
+     the second eye of the tests (seed 11) has such a capillary in what
+     they build beyond what they save, and what they save is as it was
+     (the next point)
+   - **How rarely, as far as it was counted.** Before this change the
+     capillary of eye 2006 was one of the 2,648 of that bed in a field
+     of 12 mm at the fovea of that eye, under the default rule for what
+     a network draws, and it stood in one of the eight scenes of 3 and
+     6 mm of the eyes 2001 to 2008 that one run of ``octa_dataset``
+     wrote (the entry below on the truth in depth of eyes that the
+     command grows). For this change 49 fields of nine eyes were built
+     before and after it, without their blood: the default eye as 3 mm
+     at the fovea under both rules and as 6, 9 and 12 mm under the
+     default one, and the 44 fields of the eyes 2001 to 2008 on which
+     the reach of the rules was measured (3 mm at the fovea and 4 mm at
+     (0.5, 0) of each, the three far fields of the eyes 2001 and 2002,
+     under both rules). Their built boxes hold two capillaries
+     with both ends on one node, that of eye 2006 under the default rule
+     and one on the nerve head of eye 2003 with every row drawn, and
+     one ring without a junction, in eye 2003 with every row drawn: two
+     capillaries that were joined to the same two nodes of the
+     superficial bed, at each of which the removal had taken its two
+     vessels of that bed, 61 pieces and 0.75 mm. The rule of the
+     generator lets such a ring be laid, and the last step takes it. 47
+     of the 49 networks are the bytes that they were, every field of the
+     default eye and every field of 3 mm at the fovea among them. Two
+     fields of 4 mm at (0.5, 0) lose pieces: that of eye 2006 under the
+     default rule 23 of 200,970, in the field proper, and that of eye
+     2003 with every row drawn 31 of 250,844, the part of the ring that
+     lay in its margin. On these two fields and on the two of 3 mm of
+     the same eyes the reach of the rules from a halo of 0.6 mm is with
+     the two rules what it was without them, and a halo of 2.0 mm saves
+     what the default saves. With the two rules no piece of that bed
+     lies on no way in what the 49 networks save, by the search of the
+     measure run over field and margin, which does not find a dead
+     branch that reaches the edge of what is saved. The two eyes of the
+     tests are a tenth and an eleventh. Of the first (seed 12) the
+     fields that the tests build hold no such capillary and no such
+     ring. The second (seed 11 with the defaults) holds a capillary with
+     both ends on one node under the default rule, 3.08 mm nasal and
+     0.79 mm superior of its fovea: 9 points, its two ends 0.10 mm
+     apart, the lean 0 at every node in reach of them and one node
+     nearest to both. It lies in what three builds of the tests hold
+     beyond what they save: the field of 3 mm at the fovea of that eye,
+     built with a halo of 1.5 and of 2.0 mm
+     (``tests/test_retina_capillaries_rules.py``), and its field of
+     1.2 mm, built with a halo of 2.0 mm
+     (``tests/test_vnv_capillary_report.py``). There the rule of the
+     generator makes it none, and built before and after, without their
+     blood, these three networks are the bytes that they were. A field
+     of 6 mm at the fovea of that eye saved the capillary in its margin
+     and loses 25 of 359,598 pieces and 24 of 344,891 nodes, and nothing
+     else of it changes; with every row drawn the fields of 3 mm and of
+     1.2 mm of that eye hold none. That is three eyes of eleven, two of
+     them under the default rule and one with every row drawn: no more
+     is known of how often a field holds one
+   - **Not measured again.** The tables of ``docs/validation.md``,
+     section 3.9, are of a run before this change; the pieces that the
+     two fields of 4 mm lose lie outside the window in which the rows of
+     that field are read. What the documents give of the eight scenes of
+     the eyes 2001 to 2008 was counted with the capillary in the scene
+     of 6 mm of eye 2006
+   - **Documents.** ``CLAUDE.md`` and ``docs/model.md`` (12.9 to 12.11
+     and 12.13) say what tests hold of vessels on no way, in which
+     fields, and what a field does with the bed of the nerve fibre
+     layer: the sentence that every vessel of a field lies on a way from
+     a drawn artery to a drawn vein or is listed as left standing was
+     not true of that bed, and is not made true by this. 12.9 gives the
+     reason why that bed never goes at the removal, which is the
+     prototype's, and 12.10 names a fault of the rule of the two ends
+     that is not mended: under the default rule for what a network draws
+     the lean is 0 at most nodes of the superficial bed, so that the
+     rule decides nothing for most capillaries that are joined at both
+     ends. ``docs/validation.md`` (3.9) says on which fields the row of
+     vessels on no way was read
+   - **Tests.** One test of the generator on made-up tissue, which fails
+     without the rule: the same short capillary is none over one node
+     half way between its ends and stands over two nodes of one lean;
+     the rule as the tests state it a second time has the new sentence.
+     Three tests of the field: graphs drawn by hand on which the last
+     step takes a loop on a node of a way, two capillaries between such
+     a node and a node of a dead branch, and a ring without a junction,
+     and three on which it has to go on when a closed strand is gone,
+     until nothing goes (a loop on a tail, a loop on a loop, a loop on a
+     tail on a loop); a made-up generator behind the interface whose
+     capillary on one node is not in the network of a field of seed 12,
+     which is the network of that field with a bed of nothing; and the
+     limits, as what they are
+
+ - The slab rule of the PLEX Elite presets says where it comes from and
+   what is not established of it, and the documents report the one
+   measurement of pictures of eyes of the model against real pictures.
+   No number of a preset changes: the six presets have the digests that
+   they had
+
+   - **The evidence of the rule** (``octa/presets.py``). The entries of
+     the tops and the bottoms of the slabs ``superficial``, ``deep`` and
+     ``all`` of ``plex_3mm`` and ``plex_6mm`` named the record of the
+     AROMA data set for a rule that the record does not print. They now
+     name what was held: the manual of the sister device, in which the
+     maker prints the rule (CIRRUS HD-OCT User Manual, Models 500, 5000,
+     2660021159751 Rev. A 2015-08, pages 7-25 to 7-28), and two articles
+     that give it for the PLEX Elite 9000 under earlier software (Hong
+     et al. 2020, Kleerekooper et al. 2020). And they say what is not
+     established: the manual of the PLEX Elite 9000 was not seen; the
+     real pictures behind the presets are slabs of a cloud algorithm of
+     the maker, of which print says both, that it uses this rule (Garg
+     et al. 2022) and that it has a multilayer segmentation (Aweidah et
+     al. 2024); the record of the set gives its slabs by names of
+     layers and prints neither number of the rule, nor how those layers
+     are found; and how far the surface fitted to the pigment epithelium
+     lies above Bruch's membrane is a share that the layer model
+     assumes. The letter ``P`` of these entries holds for the two
+     numbers of the rule, not for their use on those pictures. The
+     bottom of the slab ``retina`` is an assumption now (``A``): no page
+     that was seen ends a slab at the surface fitted to the pigment
+     epithelium. The entries of the grid of ``plex_3mm`` say what was
+     read on the files of the set (300 x 300 pixels) beside what its
+     record and its data paper print (216 x 216 and 256 x 256). Of the
+     84 numbers of ``plex_3mm`` 14 are published and 33 assumed, where
+     15 and 32 were
+   - **The 70 % are counted from the inner surface**
+     (``octa/surfaces.py``). ``ZEISS_IPL`` lies below the inner surface
+     by 0.7 of the thickness from ``ILM`` to ``ZEISS_OPL``, as the
+     manual writes the rule, where the code had 0.7 of the depth of
+     ``ZEISS_OPL``. It is a change of form that moves no picture of a
+     network of the package: the layer grid of every field that the
+     package builds has its inner surface at depth 0, and there the
+     surface is the number that it was, to the last bit, which a test
+     holds with the bounds of every slab and of every noise zone of the
+     two presets. Where a network of another maker has an inner surface
+     above depth 0, the cut lies higher than before by three tenths of
+     that rise. Flat surfaces have ``ZEISS_IPL`` when they are given
+     ``ILM`` and ``RPE``; given ``RPE`` alone they have ``ZEISS_OPL``,
+     and no ``ZEISS_IPL`` any more
+   - **One known miss more** (``octa/dataset.py``). ``KNOWN_MISSES`` has
+     22 sentences, and the last is the first of eyes that the package
+     grew: under ``plex_3mm`` the deep slab of such an eye has a wider
+     dark middle than the real pictures that it was held against (the
+     vessel nearest to the centre of that middle lies 801 um from it in
+     the median of 24 rendered pictures of eight eyes, and 528 um in 79
+     real scans of AROMA). By geometry alone, that is where the top of
+     the deep slab by the rule of the preset lies against the deep bed
+     of the model. Which rule cut the real pictures is not established,
+     no number of a preset or of the model was changed for it, and no
+     document says that the rule is right or wrong for those pictures.
+     The README of every data set prints the sentence, and says that
+     all its other points are findings on networks that stood in for
+     those of a capillary model
+   - **The first measurement against real pictures**
+     (``docs/validation.md``, section 7.8). On 6 December 2026, outside
+     the package, 24 nominal scans of eight eyes of the model under
+     ``plex_3mm`` as it stands, in a field of 3 mm at the fovea, were
+     measured by ``octa_measures.measure_scan`` and
+     ``octa_continuity.continuity`` exactly as 79 real scans of the
+     AROMA data set (doi:10.5281/zenodo.18258095, CC BY 4.0). Nothing
+     was fitted on it, and the section says that many start values of
+     the preset had been set before on statistics of pictures of the
+     same set. The section reports it row by row, each row with both
+     numbers, their distance in robust standard deviations of the real
+     scans and the word of the rule of nearness; it says that its
+     tables give a choice of the rows of the measurement, tells five
+     rows at the border of the rule as such, makes no sum and no count
+     of its rows, and lists what may not be said of the measurement. The
+     documents that said that no picture of an eye of the model had
+     been measured or held against a real one now say what was measured
+     once, and what still holds: no preset is fitted, the package has
+     no command and no test that makes the measurement, and no panel
+     has seen a picture. The README of a data set of grown eyes said of
+     its first known miss, slabs that hold more vessel than real ones,
+     that it was not measured on networks of the capillary model: it
+     now gives the share of vessel pixels that the measurement read in
+     three slabs, for the rendered and for the real scans, and says
+     that this was not measured on the networks of the data set
+
  - The truth in depth of every scene of an OCTA data set: for every
    voxel of a field how much of it is lumen, and of which vessel, drawn
    from the network as tubes in space. It is geometry: no picture in
@@ -370,7 +677,9 @@
      truth in depth, what was measured of it and within which limits,
      and, as before, that no preset is fitted, no rule of a label
      calibrated, no picture of an eye of the model measured or held
-     against a real one and nothing seen by a panel; that the truth
+     against a real one (which the entry above on the slab rule of the
+     PLEX Elite presets brings up) and nothing seen by a panel; that the
+     truth
      shows and counts the faults of depth and mends none; and that a
      truth volume is no picture of a device and no signal. Section 10 of
      ``docs/model.md`` names the lumen below the pigment epithelium and
@@ -446,8 +755,10 @@
      has its picture and the scan its 59 labels, and what the data set
      says of where its eye comes from; it measures nothing else of a
      picture. No preset is fitted, no rule of a label is calibrated, no
-     rendered picture has been held against a target or a real picture
-     or seen by a panel, and nothing about realism follows
+     rendered picture has been seen by a panel, none was held against a
+     target or a real picture until the one measurement of the entry
+     above on the slab rule of the PLEX Elite presets, and nothing
+     about realism follows
    - **Known, and left as built.** A piece of a network is to be at
      most 15 um long for the labels of the instrument, and the
      capillary model makes longer ones: 4,020 of the 122,240 pieces of
@@ -475,8 +786,11 @@
      of the known misses, slabs that hold more vessel than real ones,
      as a finding on networks that stood in for those of a capillary
      model, which was not measured on the networks of the data set.
-     Every README says of its 21 known misses that none was measured on
-     a network of the capillary model of the package, counts the pieces
+     Every README said of its 21 known misses that none was measured on
+     a network of the capillary model of the package, until the entry
+     above on the slab rule of the PLEX Elite presets, with which a
+     README has 22 and says what was measured once on such networks.
+     Every README counts the pieces
      of its scenes that are longer than 15 um, says of networks with a
      solved flow how many pieces have no speed and how many are at
      rest, says where the report of the capillary beds measured them,
@@ -507,7 +821,9 @@
      with the beds and the instrument in it: what ``octa_dataset`` does
      without networks; that one test renders one small field of an eye
      of the model, and that no picture of such an eye has been
-     measured; what the first scenes of eyes of the model showed
+     measured (which held until the measurement of the entry above on
+     the slab rule of the PLEX Elite presets); what the first scenes of
+     eyes of the model showed
      and is left as built; and what a data set of grown eyes says of
      itself, with the test that holds its sentences against
      ``docs/model.md`` and ``docs/validation.md``. What the documents
@@ -552,8 +868,9 @@
    scene of a network, the chain of an acquisition, the labels of a
    shot, a command that writes scans with their labels as a data set,
    and the measures of a picture. It is under construction: no preset is
-   fitted, no rule of a label is calibrated, and no picture of it has
-   been held against a real one
+   fitted, no rule of a label is calibrated, and no picture of it was
+   held against a real one until the one measurement of the entry above
+   on the slab rule of the PLEX Elite presets
 
    - **What is not there.** The fit of the presets, the calibration of
      the labels, and a report that holds rendered pictures against real
@@ -567,7 +884,9 @@
      such a network of an eye, and the entry above says what
      ``octa_dataset`` does with them. Nothing here says how real a
      picture looks: no picture of the
-     instrument has been held against a real one or shown to a panel. No
+     instrument has been shown to a panel, and none was held against a
+     real one until the one measurement of the entry above on the slab
+     rule of the PLEX Elite presets. No
      component and no model specification reads the new modules, no
      output of the model has changed, and the eye of seed 11 that the
      tests hold is the eye it was

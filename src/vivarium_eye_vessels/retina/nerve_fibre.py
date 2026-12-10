@@ -38,6 +38,14 @@ own, and joins that tie them to what stands.
 The field gives the nodes of the bed their share of the waviness of the tissue, writes
 every piece along a smooth curve through the nodes that the piece names ``before`` and
 ``after`` it, and removes what is left as a blind end; a generator leaves that to it.
+With the blind ends the field takes a strand that begins and ends at one node, or that
+is a ring without a junction, where all its pieces carry the label of this bed (every
+piece of a generator does, and every join but a capillary between beds). Beside the
+second of two vessels between the same two nodes, of which a field keeps the one made
+first whatever the two are, it takes nothing else with that label: its removal of what
+lies on no way from a drawn artery to a drawn vein neither takes nor lists such a
+piece. So what a generator lays on no such way in another form, as a part with a
+junction of its own that hangs on one node does, stays in the network of the field.
 
 **The generator of this module**, :func:`radial_capillaries`, lays long single
 capillaries along the fibres, each on one level of the layer and tied at its two ends:
@@ -833,6 +841,11 @@ def _ends(
     drawn vessel within ``rpc_reach``: of the two ends, the feeding one is that for
     which the way to the nearest feeding node and the way of the other end to the
     nearest draining node are shorter together.
+
+    Of nodes of one lean an end takes the nearest. So where every node within reach
+    of the two ends has the same lean, each end takes its nearest node, and the two
+    ends of a short capillary can be given one and the same node. This rule says so
+    as it is; what becomes of such a capillary is decided by whoever reads the ends.
     """
     count = len(ends)
     became = np.full((count, 2), _LOOSE, dtype=np.int64)
@@ -919,7 +932,8 @@ def radial_capillaries(request: NerveFibreRequest) -> NerveFibreBed:
        node by a venule of ``v1`` lumens, which runs from the end and belongs to no
        pathway, each within ``rpc_reach``. A request without feeding nodes or without
        draining nodes ties no end. A capillary one of whose ends is neither joined
-       nor tied is none.
+       nor tied is none, and so is one whose two ends are joined to one and the same
+       node: it would begin and end at that node, where no blood runs through it.
     7. *Depth*: its level times the thickness of the layer at each node, and at least
        10 um.
 
@@ -938,8 +952,9 @@ def radial_capillaries(request: NerveFibreRequest) -> NerveFibreBed:
     other end, up to its whole length and a join or a tie away; and which end is the
     feeding one follows from the nearest feeding and the nearest draining node of the
     request, wherever they are. The record counts the candidates in the box, those
-    that are asked for and those that stay, the capillaries that are too short or
-    lack an end, and what was made.
+    that are asked for and those that stay, the capillaries that are too short, those
+    that are none for their ends (``without_an_end``: one that lacks an end, and one
+    whose two ends are joined to one node), and what was made.
     """
     if not isinstance(request, NerveFibreRequest):
         raise TypeError(
@@ -1034,6 +1049,8 @@ def radial_capillaries(request: NerveFibreRequest) -> NerveFibreBed:
     draining = _columns(request.draining, _DRAINING, "The draining nodes of a request")
     became, row = _ends(params, nodes, feeding, draining, ends)
     whole = (became != _LOOSE).all(axis=1)
+    # two ends that are joined to one node would close the capillary on that node
+    whole &= ~((became == _JOINED).all(axis=1) & (row[:, 0] == row[:, 1]))
     record["without_an_end"] = int((~whole).sum())
     made, became, row = long_enough[whole], became[whole], row[whole]
     record["capillaries"] = len(made)

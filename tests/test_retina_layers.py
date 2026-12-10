@@ -2,9 +2,17 @@
 
 Most of what is asserted here holds for the layers of any eye: boundaries in their order,
 the critical thickness on the contour of the zone, beds that end where the model says
-and nowhere else, depths between the borders that are named for them. Two tests hold
+and nowhere else, depths between the borders that are named for them. Six tests hold
 numbers. One compares the mean eye with the thicknesses measured in young eyes, sector by
-sector, as the model was fitted. The other,
+sector, as the model was fitted. Four read the retina near the fovea in the eyes of the
+seeds 0 to 999: no eye is thinner beside the centre of its pit than at it; the whole
+retina of the mean eye lies within 6 um of two measured groups of white adults, of which
+the numbers of one are computed from a published table of single subjects with a scale
+that is assumed and those of the other are printed means of a group (the comments at the
+numbers say which); and the mean deep bed enters the deep slab of a PLEX Elite preset
+where it did, which pins the layer model and that slab rule together. None of them holds
+the inner or the outer retina alone against a group: near the fovea their split in the
+model is that of no measured group. The sixth,
 ``test_the_layers_of_a_seed_are_the_layers_they_were``, holds the eye of one seed as this
 version of the model computes it, so that a change which was not meant to alter the
 layers is seen to have altered them. Of its numbers the lengths of the superficial, the
@@ -30,6 +38,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from vivarium_eye_vessels.octa.presets import PRESETS
+from vivarium_eye_vessels.octa.surfaces import from_layer_grid, slab_bounds
 from vivarium_eye_vessels.retina import (
     ARTERY,
     VEIN,
@@ -76,6 +86,44 @@ SECTORS = ("centre", *(f"{ring} {side}" for ring in ("inner", "outer") for side 
 # limiting membrane: from that membrane to Bruch's membrane, um, in the centre, the inner
 # and the outer ring (the means of its sectors).
 ELM_TO_BRUCH = {"centre": 89.2, "inner": 81.6, "outer": 77.4}
+
+# The thousand eyes in which the retina near the fovea is read; none of them is grown.
+NEAR_THE_FOVEA_SEEDS = range(1000)
+# Thickness of the whole retina (um), from the inner limiting membrane to Bruch's membrane,
+# of the 76 white adults of 18 to 39 years of Ctori I, Huntjens B. The association between
+# foveal morphology and macular pigment spatial distribution: an ethnicity study. PLoS One
+# 2017;12(1):e0169520, doi:10.1371/journal.pone.0169520, by the degrees from the centre of
+# the fovea at which the article measured. The article prints one of the five, the mean at
+# the centre, as 229 +- 20 um (its Table 2). The five numbers here are not printed: they
+# are means COMPUTED from the table of single subjects that the article publishes as its
+# supporting file S1 (75 of the 76 subjects at 2.8 degrees). Two things are ASSUMED that
+# neither the article nor the file says: that a degree is 0.288 mm on these retinas, and
+# that the places lie on the nasal side. The group is volunteers who were examined at one
+# division of optometry, 52 women and 24 men as the article has it and 51 and 25 in its
+# file: with women and men weighted alike the five means, computed likewise, are 0.9 to
+# 3.5 um higher.
+WHOLE_RETINA_OF_A_WHITE_GROUP = {0.0: 229.5, 0.8: 254.9, 1.8: 312.3, 2.8: 345.3, 3.8: 358.2}
+MM_IN_A_DEGREE = 0.288
+# Mean thickness of the whole retina (um) in the central sector of the ETDRS grid, the
+# circle of 1 mm about the fovea, of white Spanish adults: PRINTED means of a group, by
+# the map of the software of the device. Of all 297 subjects of 18 to 87 years, as
+# 278.2 +- 21.12 um in Nieves-Moreno M, Martinez-de-la-Casa JM, Cifuentes-Canorea P, et
+# al. Normative database for separate inner retinal layers thickness using spectral domain
+# optical coherence tomography in Caucasian population. PLoS One 2017;12(7):e0180450,
+# doi:10.1371/journal.pone.0180450, and as 278.20 +- 21.13 um in Table 2 of Nieves-Moreno
+# M, Martinez-de-la-Casa JM, Morales-Fernandez L, et al. Impacts of age and sex on retinal
+# layer thicknesses measured by spectral domain optical coherence tomography with
+# Spectralis. PLoS One 2018;13(3):e0194169, doi:10.1371/journal.pone.0194169, whose 297
+# subjects are those of the first article by every count that the two give. And of the 56
+# subjects of 18 to 33 years, as 277 um in Table 2 of the first article.
+CENTRAL_SECTOR_OF_WHITE_ADULTS = {
+    "all 297, of 18 to 87 years": 278.2,
+    "18 to 33 years": 277.0,
+}
+# Where the mean deep bed of the thousand eyes enters the deep slab of the preset plex_3mm
+# of the OCTA instrument: mm from the fovea on the nasal and on the temporal meridian, as
+# this version of the layer model and of the slab rule give it.
+WHERE_THE_DEEP_BED_ENTERS_THE_DEEP_SLAB = {"nasal": 0.8583, "temporal": 0.9235}
 
 TRAIT_NAMES = """
     pit_width t_crit pit_floor outer_centre layer_scale nfl_scale hump_shift_superior
@@ -521,6 +569,30 @@ def sector_of(x: np.ndarray, y: np.ndarray) -> np.ndarray:
     )
 
 
+def whole_retina(
+    model: layers.Layers, x: np.ndarray | float, y: np.ndarray | float
+) -> np.ndarray:
+    """Thickness of the whole retina of an eye at places, um: from the inner limiting
+    membrane to Bruch's membrane."""
+    return model.boundaries(x, y)["z_bm"] / UM
+
+
+def rays_about_the_fovea(radii: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Places in sixteen directions about the fovea at some distances from it, mm: one
+    row for every direction."""
+    angles = 2.0 * np.pi * np.arange(16) / 16
+    return np.outer(np.cos(angles), radii), np.outer(np.sin(angles), radii)
+
+
+def least_rise_beside_the_centre(model: layers.Layers) -> float:
+    """By how much the whole retina of an eye is thicker than at the centre of its pit
+    at the thinnest place beside it, um: in sixteen directions at places 5 um apart, out
+    to 0.5 mm from the fovea. Below 0 for an eye that is thinner beside its centre than
+    at it."""
+    x, y = rays_about_the_fovea(0.005 * np.arange(1, 101))
+    return float((whole_retina(model, x, y) - whole_retina(model, 0.0, 0.0)).min())
+
+
 def as_grown(steps: int, asked: bool) -> dict:
     """An eye of the coarse plexus after some steps; with ``asked`` its layers are made
     and every question the layer model answers is put to them at every step."""
@@ -708,6 +780,151 @@ def test_the_mean_eye_has_the_layers_measured_in_young_eyes() -> None:
     for part, measured in ELM_TO_BRUCH.items():
         assert elm_to_bruch[part] / eyes == pytest.approx(measured, abs=3.0), part
         assert elm_to_bruch[part] / eyes == pytest.approx(measured, abs=0.25), part
+
+
+def test_no_eye_is_thinner_beside_the_centre_of_its_pit_than_at_it() -> None:
+    """Beside the centre of its pit the whole retina of an eye is nowhere thinner than at
+    it. In none of the eyes of the seeds 0 to 999 is it thinner at a place within 0.5 mm
+    of the fovea than at the fovea itself, in sixteen directions at places 5 um apart:
+    out of the pit the inner retina gains at least what the outer retina loses.
+
+    That is no property of the form. With an excess of the outer retina that reaches
+    0.29 mm in the place of 0.62, more than four hundred of the same eyes are thinner
+    beside their centre than at it by more than half a um, and one of them by 15 um: the
+    check sees what it looks for."""
+    rises = [least_rise_beside_the_centre(layers_of(seed)) for seed in NEAR_THE_FOVEA_SEEDS]
+    assert len(rises) == 1000 and min(rises) >= 0.0
+
+    short = {"outer_reach": (0.29, 3.0)}
+    with_a_short_reach = (layers_of(seed, short) for seed in NEAR_THE_FOVEA_SEEDS)
+    dips = -np.array([least_rise_beside_the_centre(model) for model in with_a_short_reach])
+    assert 400 < (dips > 0.5).sum() < 500
+    assert dips.max() == pytest.approx(15.0, abs=0.5)
+
+
+def test_near_the_fovea_the_mean_eye_has_the_whole_retina_of_a_white_group() -> None:
+    """On the nasal meridian the mean of the eyes of the seeds 0 to 999 has 230.0, 258.4,
+    314.0, 348.6 and 354.0 um of retina at the centre of the fovea and at four places out
+    to 1.09 mm from it: at each within 6 um of the 76 white adults of a published study,
+    and in fact within 4.2 um.
+
+    The numbers of that group are COMPUTED and not printed: they are means over a
+    published table of single subjects, with a scale that is assumed (0.288 mm for a
+    degree) and on a side that is assumed (nasal); the comment at
+    ``WHOLE_RETINA_OF_A_WHITE_GROUP`` says what the article prints. The model was not
+    fitted to them. The bound is no closer than they can bear: twice the standard error
+    of the means of the group is 3.4 to 5.4 um, with its women and its men weighted
+    alike (two thirds of the group are women) its means are 0.9 to 3.5 um higher, with
+    0.30 mm for a degree the model differs by up to 5.3 um, and on its temporal meridian
+    it is 15.7 um thinner than the group at the last place.
+
+    Nothing is held here of the inner or of the outer retina alone, at any place: near
+    the fovea their split in the model is that of no measured group, and the whole
+    agrees because two differences of opposite sign cancel."""
+    degrees = np.array(list(WHOLE_RETINA_OF_A_WHITE_GROUP))
+    of_the_group = np.array(list(WHOLE_RETINA_OF_A_WHITE_GROUP.values()))
+    x = MM_IN_A_DEGREE * degrees
+    assert x == pytest.approx([0.0, 0.2304, 0.5184, 0.8064, 1.0944], abs=1e-12)
+    read = {"as assumed": x, "0.30 mm for a degree": 0.30 * degrees, "temporal": -x}
+    of_eyes: dict[str, list[np.ndarray]] = {how: [] for how in read}
+    for seed in NEAR_THE_FOVEA_SEEDS:
+        model = layers_of(seed)
+        for how, places in read.items():
+            of_eyes[how].append(whole_retina(model, places, 0.0))
+    mean_eye = {how: np.mean(of_eyes[how], axis=0) for how in read}
+    assert mean_eye["as assumed"] == pytest.approx(
+        [230.0, 258.4, 314.0, 348.6, 354.0], abs=0.05
+    )
+
+    apart = mean_eye["as assumed"] - of_the_group
+    assert (np.abs(apart) < 6.0).all(), dict(zip(degrees, apart.round(2)))
+    assert np.abs(apart).max() == pytest.approx(4.2, abs=0.05)
+    # what is assumed bears on that: another scale, and the other side
+    other_scale = mean_eye["0.30 mm for a degree"] - of_the_group
+    assert np.abs(other_scale).max() == pytest.approx(5.3, abs=0.1)
+    assert (mean_eye["temporal"] - of_the_group)[-1] == pytest.approx(-15.7, abs=0.1)
+    # at the centre the eyes of the model differ about as much as those of the group,
+    # of which the article prints a standard deviation of 20 um
+    assert np.std(of_eyes["as assumed"], axis=0, ddof=1)[0] == pytest.approx(17.4, abs=0.05)
+
+
+def test_the_central_sector_of_the_mean_eye_is_that_of_white_adults() -> None:
+    """Within 0.5 mm of the fovea, the central sector of the ETDRS grid, the mean of the
+    eyes of the seeds 0 to 999 has 280.3 um of retina: within 6 um of the two means that
+    are printed for a cohort of white Spanish adults, 278.2 um for its 297 subjects of
+    18 to 87 years and 277 um for the 56 of them of 18 to 33 years.
+
+    Both are PRINTED means of a group, by the map of the software of the device (the
+    comment at ``CENTRAL_SECTOR_OF_WHITE_ADULTS``); nothing of them is computed from
+    single subjects. The mean of the model is one over the area, in rings 10 um wide
+    and sixteen directions, which more directions do not change by a hundredth of a
+    um. As in the test before, nothing is held of the inner or of the outer retina
+    alone: by the same map that cohort has more inner and less outer retina in this
+    sector than the model has."""
+    rings = 0.01 * (np.arange(50) + 0.5)
+    x, y = rays_about_the_fovea(rings)
+    share = np.broadcast_to(rings, x.shape) / (len(x) * rings.sum())
+    assert share.sum() == pytest.approx(1.0, abs=1e-12)
+    of_eyes = (whole_retina(layers_of(seed), x, y) for seed in NEAR_THE_FOVEA_SEEDS)
+    sector = float(np.mean([(whole * share).sum() for whole in of_eyes]))
+    assert sector == pytest.approx(280.3, abs=0.05)
+    for group, printed in CENTRAL_SECTOR_OF_WHITE_ADULTS.items():
+        assert sector == pytest.approx(printed, abs=6.0), group
+
+
+def test_the_mean_deep_bed_enters_the_deep_slab_of_a_plex_elite_preset_where_it_did() -> None:
+    """A pin of the layer model and of a slab rule of the OCTA instrument together. The
+    deep slab of ``plex_3mm`` begins at the surface ``ZEISS_IPL``, which follows from
+    the surface that the layer model gives a device for the pigment epithelium. Near
+    the fovea the deep bed lies above that surface, and so in the superficial slab of
+    the preset. In the mean of the eyes of the seeds 0 to 999 it enters the deep slab
+    0.8583 mm from the fovea on the nasal and 0.9235 mm on the temporal meridian, and
+    stays in it, below its top and above its bottom, to the edge of the field of 3 mm.
+
+    How the two distances are computed: the boundaries of the layer model on the grid of
+    a layer file, as a build of the package makes it (20 um, 32-bit numbers, the inner
+    surface at 0), here the three rows of such a grid about the horizontal meridian;
+    the top of the slab by ``octa.surfaces.slab_bounds``; the bed by ``bed_depth``,
+    with its noise of depth. The top less the bed is averaged over the eyes at places
+    0.01 mm apart, and a distance is where that mean passes 0, on a straight line
+    between two places. With places 0.005 mm apart the two come out less than
+    0.0001 mm nearer. They are held to 0.002 mm, which a fifth of a um more or less of
+    outer retina at these places would exceed."""
+    rule = PRESETS["plex_3mm"].slabs["deep"]
+    assert rule.top == ("ZEISS_IPL", 0.0)
+    grid_x = interchange.GRID_STEP * np.arange(-76, 77, dtype=float)
+    grid_y = interchange.GRID_STEP * np.arange(-1, 2, dtype=float)
+    xx, yy = np.meshgrid(grid_x, grid_y)
+    step = 0.01
+    distance = step * np.arange(151)
+    on_the_meridian = np.zeros(distance.size)
+    above = {"nasal": np.zeros(distance.size), "temporal": np.zeros(distance.size)}
+    room = {"nasal": np.zeros(distance.size), "temporal": np.zeros(distance.size)}
+    for seed in NEAR_THE_FOVEA_SEEDS:
+        model = layers_of(seed)
+        grid = {"x": grid_x, "y": grid_y, "z_ilm": np.zeros(xx.shape, np.float32)}
+        for name, depth in model.boundaries(xx, yy).items():
+            grid[name] = depth.astype(np.float32)
+        assert list(grid) == list(interchange.GRID_ARRAYS)
+        made = from_layer_grid(grid)
+        for side, towards in (("nasal", 1.0), ("temporal", -1.0)):
+            x = towards * distance
+            top, bottom = slab_bounds(made, rule, x, on_the_meridian)
+            bed = model.bed_depth(3, x, on_the_meridian) / UM
+            above[side] += top - bed
+            room[side] += bottom - bed
+
+    assert distance[-1] == pytest.approx(1.5) and grid_x[-1] > distance[-1]
+    for side, pinned in WHERE_THE_DEEP_BED_ENTERS_THE_DEEP_SLAB.items():
+        gap = above[side] / len(NEAR_THE_FOVEA_SEEDS)
+        outside = gap > 0.0
+        first = int(np.argmin(outside))
+        # above the top from the fovea to that place; from there on below it, and above
+        # the bottom of the slab
+        assert 0 < first and outside[:first].all() and not outside[first:].any(), side
+        assert (room[side][first:] > 0.0).all(), side
+        entered = distance[first - 1] + step * gap[first - 1] / (gap[first - 1] - gap[first])
+        assert entered == pytest.approx(pinned, abs=0.002), (side, entered)
 
 
 def test_the_nerve_fibre_layer_is_thickest_in_its_two_bundles(the_eye: layers.Layers) -> None:

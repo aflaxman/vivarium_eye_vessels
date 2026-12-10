@@ -39,8 +39,9 @@ place of an eye holds the same vessels in every field that holds it. In this ord
    small; then a terminal at which nothing is left is tied to the nearest bed;
 9. every vessel that is not drawn is cut into pieces of at most ``piece`` along its
    course, and every node is displaced by the waviness of the tissue;
-10. what still ends blind goes, and the pieces whose middle lies in field and margin
-    are the network;
+10. what still ends blind goes, and with it a strand of pieces of the bed of the nerve
+    fibre layer alone that begins and ends at one node or is a ring without a
+    junction; the pieces whose middle lies in field and margin are the network;
 11. where it is asked for, the blood of the network is solved.
 
 A bed reads of the bed that was built before it where its own tips may leave their
@@ -1434,9 +1435,9 @@ def _removal(build: _Build) -> _Build:
     """What lies on no way from a drawn artery to a drawn vein goes, where its dead
     branch is at most ``prune_reach`` across (``places.dead_branches``). The graph is
     every vessel that is not drawn, as grown; the bed of the nerve fibre layer is part
-    of it and never goes. The record says what went and what was left, and what the
-    same rule decides otherwise, in what is saved, on a box that is
-    ``prune_check_shrink`` smaller on every side."""
+    of it, and this step takes no piece of that bed and lists none as left. The record
+    says what went and what was left, and what the same rule decides otherwise, in
+    what is saved, on a box that is ``prune_check_shrink`` smaller on every side."""
     graph, drawn, p = build.graph, _made(build.drawn), build.params
     count = len(graph.x)
     not_drawn = ~np.isin(graph.role, interchange.TREE_ROLES)
@@ -1819,17 +1820,62 @@ def _description(build: _Build, saves_the_ring: bool) -> dict[str, Any]:
     }
 
 
+def _strands_that_stay(
+    points: int,
+    a: np.ndarray,
+    b: np.ndarray,
+    of_tree: np.ndarray,
+    of_nerve_fibre: np.ndarray,
+) -> tuple[np.ndarray, np.ndarray, int]:
+    """What is left of a built box when its network is made, in strands. The box has
+    ``points`` points and the pieces from ``a`` to ``b``; ``of_tree`` says of every
+    piece whether it is drawn, and ``of_nerve_fibre`` whether it carries the label of
+    the bed of the nerve fibre layer.
+
+    What ends blind goes: a piece that is not drawn and ends at a point with no other
+    piece, where that point is no node of a drawn vessel, again and again. A strand is
+    the chain of pieces that are not drawn between two junctions of what is left, a
+    junction being a node of a drawn vessel or a point at which other than two such
+    pieces meet. Then a closed strand of pieces of the bed of the nerve fibre layer
+    alone goes, one whose two ends are one junction or which is a ring without a
+    junction, and blind ends are looked for again, until nothing goes. No blood runs
+    through such a strand, whatever stands about it; the removal of dead branches
+    takes no piece of that bed, and such a strand has no blind end.
+
+    Returns the pieces that are not drawn and stay, by their numbers, the strand of
+    each of them and the number of strands.
+    """
+    on_tree = np.zeros(points, dtype=bool)
+    on_tree[a[of_tree]] = True
+    on_tree[b[of_tree]] = True
+    stay = np.ones(len(a), dtype=bool)
+    while True:
+        while True:
+            ends = np.bincount(np.r_[a[stay], b[stay]], minlength=points)
+            loose = (ends == 1) & ~on_tree
+            blind = stay & ~of_tree & (loose[a] | loose[b])
+            if not blind.any():
+                break
+            stay &= ~blind
+        free = np.flatnonzero(stay & ~of_tree)
+        of_strand, strands, _, end_a, end_b = beds.chains(points, a[free], b[free], on_tree)
+        alone = np.ones(strands, dtype=bool)
+        alone[of_strand[~of_nerve_fibre[free]]] = False
+        closed = alone & (end_a == end_b)
+        if not closed.any():
+            return free, of_strand, strands
+        stay[free[closed[of_strand]]] = False
+
+
 def _network(build: _Build) -> _Build:
     """The network of the field, as the four parts of the exchange format.
 
-    What still ends blind goes: a piece that is not drawn and ends at a point with no
-    other piece, where that point is no node of a drawn vessel, again and again. A
-    strand is the chain of pieces that are not drawn between two junctions of what is
-    left in the built box, a junction being a node of a drawn vessel or a point at
-    which other than two such pieces meet; its number is the least name of its
-    pieces, shifted right by one bit. Then the pieces whose middle, rounded to 1 nm,
-    lies in the closed square of field and margin are saved, with the points that they
-    use, in the order of the format.
+    What still ends blind goes, and with it a closed strand of pieces of the bed of
+    the nerve fibre layer alone (:func:`_strands_that_stay`). The number of a strand
+    of what is left in the built box is the least name of its pieces, shifted right by
+    one bit. Then the pieces whose middle, rounded to 1 nm, lies in the closed square
+    of field and margin are saved, with the points that they use, in the order of the
+    format.
     """
     course, graph = _made(build.courses), build.graph
     plan, drawn = _made(build.plan), _made(build.drawn)
@@ -1837,21 +1883,12 @@ def _network(build: _Build) -> _Build:
     points = len(course.x)
     role = graph.role[vessel]
     of_tree = np.isin(role, interchange.TREE_ROLES)
-    on_tree = np.zeros(points, dtype=bool)
-    on_tree[a[of_tree]] = True
-    on_tree[b[of_tree]] = True
 
-    stay = np.ones(len(a), dtype=bool)
-    while True:
-        ends = np.bincount(np.r_[a[stay], b[stay]], minlength=points)
-        loose = (ends == 1) & ~on_tree
-        blind = stay & ~of_tree & (loose[a] | loose[b])
-        if not blind.any():
-            break
-        stay &= ~blind
-
-    free = np.flatnonzero(stay & ~of_tree)
-    of_strand, strands, _, _, _ = beds.chains(points, a[free], b[free], on_tree)
+    free, of_strand, strands = _strands_that_stay(
+        points, a, b, of_tree, graph.bed[vessel] == _NERVE_FIBRE
+    )
+    stay = of_tree.copy()
+    stay[free] = True
     least = np.full(strands, np.iinfo(np.uint64).max, dtype=np.uint64)
     np.minimum.at(least, of_strand, graph.name[vessel[free]])
     strand = np.full(len(a), -1, dtype=np.int64)

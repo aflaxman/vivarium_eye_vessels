@@ -1487,10 +1487,10 @@ the seconds and the memory of fields of several sizes, each in a process of its 
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
 minutes, `vnv_capillary_report` with eight eyes and the far fields of two of them 75 minutes.
-The test suite (4,585 tests) took 62 minutes with the data of every test cached and 44 minutes
+The test suite (4,588 tests) took 62 minutes with the data of every test cached and 44 minutes
 with an empty data directory, in which 143 tests are skipped, on four cores that other jobs
 shared (a load of 1 to 3 in the first run and of 2 to 4 in the second, the tests among it), run
-as the three processes that the README names; the 1,933 tests of the OCTA instrument and its
+as the three processes that the README names; the 1,936 tests of the OCTA instrument and its
 measures take 27 of the 62 minutes. Where the machine is less busy it is faster: the tests of
 the Vivarium components took 269 s in one run at a load of 4 to 7 and 149 s in an earlier one.
 What a scene, a scan, its labels and the truth in depth of a scene cost in the OCTA instrument

@@ -1560,6 +1560,9 @@ def _flow_by_cell(
             index = int(k) - first_cell
             if (0 <= index < cells) == on_the_axis:
                 yield index, (read.signal[nth] > 0) & (seen > 0) & left
+        # with displaced A-scans the cells of a volume are a copy of what the scene
+        # keeps, which does not stand beside that of the next volume
+        del read
 
 
 def shown(scene: Scene, shot: Shot, first_cell: int, cells: int) -> dict[str, np.ndarray]:

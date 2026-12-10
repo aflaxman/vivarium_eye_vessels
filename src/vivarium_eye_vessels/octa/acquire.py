@@ -1552,6 +1552,9 @@ def acquire(
             for name in with_tail:
                 weight = weights[name][volume] * acquisition.tails
                 tails[name].append(_dimmed(weight * above.flow[name] * of_flow, left))
+        # with displaced A-scans the cells of a volume are a copy of what the scene
+        # keeps: it stands neither beside that of the next volume nor beside the pictures
+        del sampled
 
     noise = {name: np.zeros(shape) for name in computed}
     if acquisition.background > 0:

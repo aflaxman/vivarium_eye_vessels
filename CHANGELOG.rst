@@ -221,6 +221,90 @@
      which is the network of that field with a bed of nothing; and the
      limits, as what they are
 
+ - The slab rule of the PLEX Elite presets says where it comes from and
+   what is not established of it, and the documents report the one
+   measurement of pictures of eyes of the model against real pictures.
+   No number of a preset changes: the six presets have the digests that
+   they had
+
+   - **The evidence of the rule** (``octa/presets.py``). The entries of
+     the tops and the bottoms of the slabs ``superficial``, ``deep`` and
+     ``all`` of ``plex_3mm`` and ``plex_6mm`` named the record of the
+     AROMA data set for a rule that the record does not print. They now
+     name what was held: the manual of the sister device, in which the
+     maker prints the rule (CIRRUS HD-OCT User Manual, Models 500, 5000,
+     2660021159751 Rev. A 2015-08, pages 7-25 to 7-28), and two articles
+     that give it for the PLEX Elite 9000 under earlier software (Hong
+     et al. 2020, Kleerekooper et al. 2020). And they say what is not
+     established: the manual of the PLEX Elite 9000 was not seen; the
+     real pictures behind the presets are slabs of a cloud algorithm of
+     the maker, of which print says both, that it uses this rule (Garg
+     et al. 2022) and that it has a multilayer segmentation (Aweidah et
+     al. 2024); the record of the set prints no rule; and how far the
+     surface fitted to the pigment epithelium lies above Bruch's
+     membrane is a share that the layer model assumes. The letter ``P``
+     of these entries holds for the two numbers of the rule, not for
+     their use on those pictures. The bottom of the slab ``retina`` is
+     an assumption now (``A``): no page that was seen ends a slab at the
+     surface fitted to the pigment epithelium. The entries of the grid
+     of ``plex_3mm`` say what was read on the files of the set (300 x
+     300 pixels) beside what its record and its data paper print (216 x
+     216 and 256 x 256). Of the 84 numbers of ``plex_3mm`` 14 are
+     published and 33 assumed, where 15 and 32 were
+   - **The 70 % are counted from the inner surface**
+     (``octa/surfaces.py``). ``ZEISS_IPL`` lies below the inner surface
+     by 0.7 of the thickness from ``ILM`` to ``ZEISS_OPL``, as the
+     manual writes the rule, where the code had 0.7 of the depth of
+     ``ZEISS_OPL``. It is a change of form that moves no picture of a
+     network of the package: the layer grid of every field that the
+     package builds has its inner surface at depth 0, and there the
+     surface is the number that it was, to the last bit, which a test
+     holds with the bounds of every slab and of every noise zone of the
+     two presets. Where a network of another maker has an inner surface
+     above depth 0, the cut lies higher than before by three tenths of
+     that rise. Flat surfaces have ``ZEISS_IPL`` when they are given
+     ``ILM`` and ``RPE``; given ``RPE`` alone they have ``ZEISS_OPL``,
+     and no ``ZEISS_IPL`` any more
+   - **One known miss more** (``octa/dataset.py``). ``KNOWN_MISSES`` has
+     22 sentences, and the last is the first of eyes that the package
+     grew: under ``plex_3mm`` the deep slab of such an eye has a wider
+     dark middle than the real pictures that it was held against (the
+     vessel nearest to the centre of that middle lies 801 um from it in
+     the median of 24 rendered pictures of eight eyes, and 528 um in 79
+     real scans of AROMA). By geometry alone, that is where the top of
+     the deep slab by the rule of the preset lies against the deep bed
+     of the model. Which rule cut the real pictures is not established,
+     no number of a preset or of the model was changed for it, and no
+     document says that the rule is right or wrong for those pictures.
+     The README of every data set prints the sentence, and says that
+     all its other points are findings on networks that stood in for
+     those of a capillary model
+   - **The first measurement against real pictures**
+     (``docs/validation.md``, section 7.8). On 6 December 2026, outside
+     the package, 24 nominal scans of eight eyes of the model under
+     ``plex_3mm`` as it stands, in a field of 3 mm at the fovea, were
+     measured by ``octa_measures.measure_scan`` and
+     ``octa_continuity.continuity`` exactly as 79 real scans of the
+     AROMA data set (doi:10.5281/zenodo.18258095, CC BY 4.0). Nothing
+     was fitted on it, and the section says that many start values of
+     the preset had been set before on statistics of pictures of the
+     same set. The section reports it row by row, each row with both
+     numbers, their distance in robust standard deviations of the real
+     scans and the word of the rule of nearness; it says that its
+     tables give a choice of the rows of the measurement, tells five
+     rows at the border of the rule as such, makes no sum and no count
+     of its rows, and lists what may not be said of the measurement. The
+     documents that said that no picture of an eye of the model had
+     been measured or held against a real one now say what was measured
+     once, and what still holds: no preset is fitted, the package has
+     no command and no test that makes the measurement, and no panel
+     has seen a picture. The README of a data set of grown eyes said of
+     its first known miss, slabs that hold more vessel than real ones,
+     that it was not measured on networks of the capillary model: it
+     now gives the share of vessel pixels that the measurement read in
+     three slabs, for the rendered and for the real scans, and says
+     that this was not measured on the networks of the data set
+
  - The truth in depth of every scene of an OCTA data set: for every
    voxel of a field how much of it is lumen, and of which vessel, drawn
    from the network as tubes in space. It is geometry: no picture in
@@ -591,7 +675,9 @@
      truth in depth, what was measured of it and within which limits,
      and, as before, that no preset is fitted, no rule of a label
      calibrated, no picture of an eye of the model measured or held
-     against a real one and nothing seen by a panel; that the truth
+     against a real one (which the entry above on the slab rule of the
+     PLEX Elite presets brings up) and nothing seen by a panel; that the
+     truth
      shows and counts the faults of depth and mends none; and that a
      truth volume is no picture of a device and no signal. Section 10 of
      ``docs/model.md`` names the lumen below the pigment epithelium and
@@ -667,8 +753,10 @@
      has its picture and the scan its 59 labels, and what the data set
      says of where its eye comes from; it measures nothing else of a
      picture. No preset is fitted, no rule of a label is calibrated, no
-     rendered picture has been held against a target or a real picture
-     or seen by a panel, and nothing about realism follows
+     rendered picture has been seen by a panel, none was held against a
+     target or a real picture until the one measurement of the entry
+     above on the slab rule of the PLEX Elite presets, and nothing
+     about realism follows
    - **Known, and left as built.** A piece of a network is to be at
      most 15 um long for the labels of the instrument, and the
      capillary model makes longer ones: 4,020 of the 122,240 pieces of
@@ -696,8 +784,11 @@
      of the known misses, slabs that hold more vessel than real ones,
      as a finding on networks that stood in for those of a capillary
      model, which was not measured on the networks of the data set.
-     Every README says of its 21 known misses that none was measured on
-     a network of the capillary model of the package, counts the pieces
+     Every README said of its 21 known misses that none was measured on
+     a network of the capillary model of the package, until the entry
+     above on the slab rule of the PLEX Elite presets, with which a
+     README has 22 and says what was measured once on such networks.
+     Every README counts the pieces
      of its scenes that are longer than 15 um, says of networks with a
      solved flow how many pieces have no speed and how many are at
      rest, says where the report of the capillary beds measured them,
@@ -728,7 +819,9 @@
      with the beds and the instrument in it: what ``octa_dataset`` does
      without networks; that one test renders one small field of an eye
      of the model, and that no picture of such an eye has been
-     measured; what the first scenes of eyes of the model showed
+     measured (which held until the measurement of the entry above on
+     the slab rule of the PLEX Elite presets); what the first scenes of
+     eyes of the model showed
      and is left as built; and what a data set of grown eyes says of
      itself, with the test that holds its sentences against
      ``docs/model.md`` and ``docs/validation.md``. What the documents
@@ -773,8 +866,9 @@
    scene of a network, the chain of an acquisition, the labels of a
    shot, a command that writes scans with their labels as a data set,
    and the measures of a picture. It is under construction: no preset is
-   fitted, no rule of a label is calibrated, and no picture of it has
-   been held against a real one
+   fitted, no rule of a label is calibrated, and no picture of it was
+   held against a real one until the one measurement of the entry above
+   on the slab rule of the PLEX Elite presets
 
    - **What is not there.** The fit of the presets, the calibration of
      the labels, and a report that holds rendered pictures against real
@@ -788,7 +882,9 @@
      such a network of an eye, and the entry above says what
      ``octa_dataset`` does with them. Nothing here says how real a
      picture looks: no picture of the
-     instrument has been held against a real one or shown to a panel. No
+     instrument has been shown to a panel, and none was held against a
+     real one until the one measurement of the entry above on the slab
+     rule of the PLEX Elite presets. No
      component and no model specification reads the new modules, no
      output of the model has changed, and the eye of seed 11 that the
      tests hold is the eye it was

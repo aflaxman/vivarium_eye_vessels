@@ -28,21 +28,26 @@ graders; no human has graded these images.
 **The capillary beds.** On a finished eye the package builds the capillary beds of a square
 field, in three dimensions ([model.md](model.md), section 12). They have been measured, row
 by row, on fields of eight eyes (section 3.9), and they have not been judged: no panel has
-seen them, and no picture of them, drawn or rendered, has been held beside a real one.
-Everything above is said of the arterioles and venules of the eye, which the beds do not
-change.
+seen them. Rendered pictures of them were measured against real pictures once, row by row,
+under one preset of the OCTA instrument (section 7.8), which is no judgement of how they
+look. Everything above is said of the arterioles and venules of the eye, which the beds do
+not change.
 
 **The OCTA instrument is not validated.** The package also holds a model of an OCT angiography
 instrument ([model.md](model.md), section 13): the chain of an acquisition, the labels of a
 shot and a command that writes scans with their labels as a data set, from networks that it is
 given or of eyes that it grows. It can picture a field of the model with its capillary beds,
 and one test pictures one small field, of which nothing is
-measured but that there are pictures. No picture of it has been
-compared with a real one or shown to a panel, none of its presets is fitted, and no rule of
-its labels is calibrated. Section 7 says how such a picture is measured, how the parts are
-tested, what a bench of straight vessels gives and what was measured on the steps of the
-chain; section 1 names the real pictures and labels on which the start values of its presets
-and of its label rules rest, and their terms.
+measured but that there are pictures. Pictures of it were measured against real ones once:
+outside the package, with one preset as it stands, on eight eyes of the model, against one
+set of real scans of one device at one site (section 7.8). Nothing was fitted on that, the
+package has no command and no test that makes it, and nothing about realism follows from
+it. No picture of the instrument has been shown to a panel, none of its presets is fitted,
+and no rule of its labels is calibrated. Section 7 says how such a picture is measured, how
+the parts are tested, what a bench of straight vessels gives, what was measured on the steps
+of the chain and what that one measurement read; section 1 names the real pictures and
+labels on which the start values of its presets and of its label rules rest, and their
+terms.
 
 Contents: [1. The reference data](#1-the-reference-data) ·
 [2. The observation model](#2-the-observation-model) ·
@@ -198,7 +203,7 @@ how a picture, a profile or encoded data would be written out
 |---|---|---|
 | ROSE-1 (Ma et al. 2021; doi:10.5281/zenodo.12775880) | AngioVue, 3 mm, 304 x 304 pixels: 39 scans, 30 in its training folder and 9 in its test folder, with the thick and the thin labels of their superficial pictures and the labels of their deep pictures | on request, for academic research use only (above) |
 | OCTAGON (Díaz et al. 2019; doi:10.5281/zenodo.24341401) | Triton, 3 mm and 6 mm: superficial and deep pictures | CC BY-NC 4.0 |
-| AROMA (doi:10.5281/zenodo.18258095) | PLEX Elite: 137 scans of 3 mm and 144 of 6 mm with the grades of its graders, 109 and 95 of them graded Good | CC BY 4.0 |
+| AROMA (doi:10.5281/zenodo.18258095) | PLEX Elite: 137 scans of 3 mm and 144 of 6 mm with the grades of its graders, 109 and 95 of them graded Good. Beside the evidence: 79 of the scans of 3 mm graded Good are the real scans of the one measurement of pictures of eyes of the model (section 7.8) | CC BY 4.0 |
 | The control eyes of a study on Edmond (doi:10.17617/3.06MNJD) | 80 superficial and 79 deep pictures of 400 x 400 pixels, the deep ones exported without removal of projections. The pictures do not name their device: by their form they are taken for exports of AngioVue HD at 6 mm | CC0 1.0 |
 | UT-FSOCTA (doi:10.5281/zenodo.6476639) | a part of the evidence of the noise numbers of `angiovue_3mm` | non-commercial scientific research, by its user agreement |
 | The traced regions of Giarratano et al. (2020; doi:10.1167/tvst.9.13.5) | AngioVue, 3 mm: 55 regions of 91 x 91 pixels of superficial pictures with hand tracings of their vessels, which `policy_all` is to imitate | the article (doi:10.1167/tvst.9.13.5) is published under CC BY 4.0, and the record of the data (Edinburgh DataShare, doi:10.7488/ds/2729) carries the Creative Commons Attribution 4.0 International Public License among its files, beside the depositor agreement of the repository; its two licence files were read on 5 December 2026 |
@@ -1451,9 +1456,9 @@ vessels and capillaries, as the package builds them and as the exchange format h
 the value of every quantity, row by row. What stands in this section is diagnostics in the
 sense of section 5: there is no sum of the rows and no count of how many are met, and none
 is to be made. Whether the beds look like those of a retina is not decided here: no picture
-of the beds has been judged by anyone, no panel has seen them, and no picture that the OCTA
-instrument of the package makes of them (section 7) has been measured or held against a real
-one.
+of the beds has been judged by anyone and no panel has seen them. The pictures that the OCTA
+instrument of the package makes of them were measured against real ones once, for one preset
+on eight eyes (section 7.8), which decides nothing about how the beds look.
 
     from vivarium_eye_vessels.vnv import capillary_anatomy as ca
 
@@ -1952,10 +1957,13 @@ from the cache directory of section 1 and is skipped where they are not. The fil
 of a first draft of the format, which the test reads through a small adapter.
 
 **What is not known.** Whether the beds look like those of a retina: no picture of them has
-been judged, and none has been held beside a real one. The package has a
+been judged. The package has a
 model of an OCTA instrument that pictures them (section 7); none of its
-presets is fitted, and no picture that it made of an eye of the model has
-been measured. Whether eight eyes are enough for a row: the tolerances
+presets is fitted, and the pictures that it made of eyes of the model were
+measured against real ones once, under one preset, on eight eyes and against
+one set (section 7.8). The rows of that measurement are of the beds and of the
+instrument together: it cannot say of a row that reads far whether the beds or
+the instrument are off. Whether eight eyes are enough for a row: the tolerances
 are said for the mean of eight eyes, and several rows read inside by their mean with half of
 the single eyes outside. What the rows read away from the fovea in more than two eyes. And
 what a network of the package reads on another machine: the numbers of this section are of
@@ -2763,16 +2771,22 @@ network of its files (7.5), and what the command costs on an eye of the model wa
 ([model.md](model.md), section 13.11). The truth in depth of eyes of the model was counted
 once, on eight scenes of the eyes 2001 to 2008: what it holds, and which faults of depth those
 eyes have, which the truth shows and counts and does not mend (7.7). That is a count on the
-model's own eyes and no validation: nothing of it was held against a real volume. Every
-picture of which anything else was measured is of a network that stood in for that of an
-eye, and every other number of this section is of a stand-in.
-No rendered picture has been compared with a real one. No number of a preset is fitted: where a
+model's own eyes and no validation: nothing of it was held against a real volume. Pictures
+of eyes of the model were measured against real pictures once: outside the package, with one
+preset as it stands, on eight eyes, against one set of real scans of one device at one site,
+row by row, with nothing fitted on it (7.8). That is a first reading and no validation
+either: nothing about realism as a whole follows from it, the package has no command and no
+test that makes it, and it says nothing of another preset, device or field. Outside 7.8,
+every picture of which anything else was measured is of a network that stood in for that of
+an eye, and every other number of this section is of a stand-in.
+No number of a preset is fitted: where a
 number is to be fitted, the package holds a start value. No rule of a label is calibrated. And
 no panel has seen a picture of the instrument. What exists is the yardstick for such a
 comparison and the tests of the parts: the measures of a picture (7.1) and how they are held
 (7.2), a bench of straight vessels against published numbers (7.3), a first check of the chain
 and what was measured on its steps (7.4), the tests of each module and of what one module hands
-another (7.5), how to repeat all of it (7.6), and what a validation still needs (7.7).
+another (7.5), how to repeat all of it (7.6), what a validation still needs (7.7), and what
+the one measurement against real pictures read (7.8).
 
 ### 7.1 The measures of a picture (`vnv/octa_measures.py`, `vnv/octa_continuity.py`)
 
@@ -2811,9 +2825,10 @@ within 10 % of the real median, which is two standard deviations where one is ta
 least 5 % of the median. The rule is meant for the median over the rendered pictures of at least
 eight eyes (`LEAST_EYES`). The eight counts of line events (`RATES`) are rates: their centre is
 the mean, and a rendered rate is near when it lies within two standard errors of the difference
-of the two means. **No number has been compared by this rule yet.** The numbers are
-diagnostics, each with its own definition, and no score is made of them, for the reason of
-section 5.
+of the two means. **The rule has been applied once**, to pictures of eight eyes of the model
+under one preset, with the median taken over the rendered pictures, three of each eye (7.8).
+The numbers are diagnostics, each with its own definition, and no score is made of them, for
+the reason of section 5.
 
 **What the module does not know.** No function takes an argument that says whether a picture is
 the export of a device or a rendering, none opens a file, and the mask of a picture is chosen
@@ -2836,7 +2851,10 @@ their width over the pictures of a set. `LumenLookup`, `in_situ_rows` and `in_si
 what a rendering shows beside the lumen that the network has under it, which exists for a
 rendering only: the study of Mo et al. (2016) done inside a simulated eye. `measure_regions`
 measures five cut-outs of 91 x 91 pixels as small pictures without a zone and without wide
-vessels. None of these has been applied to an eye of the model.
+vessels. No test and no command of the package applies one of these to an eye of the model.
+The measurement of 7.8 read one of them beside its rows, the plateau of wide vessels against
+their width, which was not checked a second time and decides nothing there; the others have
+not been applied to an eye of the model.
 
 **A capillary bed at equal length of line** (`vnv/octa_continuity.py`). How many closed cells a
 capillary bed shows at a fixed share of the white of a picture is a switch on brightness: a
@@ -2872,12 +2890,14 @@ that a filter would take memory without bound; what a picture does not have is N
 Their known biases are the same for a real and for a rendered picture: a run is longer and a gap
 shorter than the axis by one width of a line, a crest on a grid of pixels is up to 8 % longer
 than the line it follows, two parallel lines nearer than about 30 um give one crest, and noise
-breaks crests where the picture does not dip. **No picture has been compared by these measures
-with this package**, and no number of the instrument is fitted on them: they depend on the
-network and on the instrument together. What earlier experiments found with them, on networks
-that stood in for those of a capillary model, is among the sentences that every data set prints
-of itself: rendered capillary beds were too closed where real ones are open
-([model.md](model.md), section 13.10).
+breaks crests where the picture does not dip. **Pictures of eyes of the model have been read
+by these measures once, beside real ones** (7.8), and no number of the instrument is fitted on
+them: they depend on the network and on the instrument together. What earlier experiments
+found with them, on networks that stood in for those of a capillary model, is among the
+sentences that every data set prints of itself: rendered capillary beds were too closed where
+real ones are open ([model.md](model.md), section 13.10). On eight eyes of the model under
+`plex_3mm` the closed share of the superficial bed at equal length of line was larger than in
+the real scans as well (7.8).
 
 ### 7.2 How the measures are held (`tests/test_vnv_octa_measures.py`, `tests/test_vnv_octa_continuity.py`)
 
@@ -3220,7 +3240,8 @@ and the network of its scene made by the capillary model, with which parameters,
 rule the network draws the arterioles and venules of the eye, and the data set holds the
 network of that scene, its truth volume and the cells of the instrument as any other does.
 Nothing of the pictures of such a data set has been measured; what the truth in depth of
-eight other eyes of the model holds was counted once (7.7).
+eight other eyes of the model holds was counted once (7.7), and pictures of eight more were
+measured against real ones once (7.8).
 
 ### 7.7 What a validation of the instrument still needs
 
@@ -3228,9 +3249,10 @@ None of the following is in the package.
 
 - **The eyes of a fit and of a report.** The package makes the network of a field of an eye
   with its capillary beds and their depths, and the command of the data sets renders it. No
-  eye of the model has been rendered for a fit, a calibration or a report, and every number of
-  a picture in this section is of a stand-in. Section 3.9 names the seeds that are kept for a
-  fit and a calibration.
+  eye of the model has been rendered for a fit, a calibration or a report: the one measurement
+  of 7.8 rendered eight of the eyes that are kept for the fit, fitted nothing on them and is no
+  report, and but for its rows every number of a picture in this section is of a stand-in.
+  Section 3.9 names the seeds that are kept for a fit and a calibration.
 - **The truth in depth on more eyes, and against a real volume.** The rule that draws it is held
   on planted tubes and on stand-ins (7.5). What a truth volume shows of an eye of the model was
   counted once: on eight scenes of the eyes 2001 to 2008 that one run of the command wrote on
@@ -3264,10 +3286,378 @@ None of the following is in the package.
 - **The comparison**: the medians of rendered pictures of at least eight eyes against the real
   pictures of each device, number by number, by the rule of 7.1, with what is not met listed
   beside what is; and the spread between rendered scans against the spread between real ones,
-  which the randomiser is to give.
+  which the randomiser is to give. 7.8 is a first reading of that kind for one preset with its
+  start values, nominal scans and one set of real scans; it is not this comparison.
 - **A blind panel.** The scorecards of the fundus model were passed by eyes that no judge took
   for real (section 5): numbers that are met will not say that a picture of the instrument
   passes for the picture of a device.
+
+### 7.8 A first measurement of pictures of eyes of the model against real pictures
+
+**What was measured, and what it is not.** Pictures of eyes of the model have been measured
+against real pictures once. On 6 December 2026, with scripts that are not in the repository
+and with the package as it then stood (commit c761c9f of the development branch), eight eyes
+of the model were grown (the seeds 9000 to 9007, which are kept for the fit of the
+instrument: 3.9), the field of 3 mm at the fovea of each was built with its capillary beds,
+without a solved flow, so that every vessel gives its full signal, and scanned three times
+as the nominal scan of `plex_3mm` as it stands: 24 nominal scans, each with the pictures of
+the slabs `superficial`, `deep` and `retina`. They were measured by
+`octa_measures.measure_scan` and `octa_continuity.continuity`, with the same functions, the
+same mask and the same region as 79 real scans of 3 mm of one PLEX Elite 9000 at one site:
+the scans of the AROMA data set (Szwarcberg et al., Zenodo 2026,
+doi:10.5281/zenodo.18258095, CC BY 4.0; section 1) that its graders call Good and that
+belong to the part of the set which is open for a fit of the preset. No other scan of the
+set was read, and nothing here is of another scan. The real scans are one
+scan each of 79 eyes, of either side and centred as the device centred them; the rendered
+ones are all centred on the fovea, and none is written as a left eye. For one statement on
+the beading, one scan more of each eye was taken with the speckle off.
+
+**Nothing was fitted on this measurement**, before it or after it: every number of
+`plex_3mm` is what it was. Its start values come from fits and experiments that were made
+before it, with other forms of the chain and on other networks
+([model.md](model.md), section 13.3), and many of them were set on, or held against,
+statistics of pictures of this same set that rows below read again, as their entries in
+`presets.EVIDENCE` say: the brightness, the beading and the width of capillary ridges, the
+noise of the avascular zone, the share of the variance in whole rows and the breaks along
+rows among them. So a row that is near here is no reading on pictures that the preset had
+not seen.
+The package has no command and no test that makes this
+measurement, so nothing here is repeated by the package; no panel has seen one of the
+pictures; and what follows is a first reading, row by row, of one preset against one set of
+one device and one site. It is no validation, and nothing about the realism of a picture as
+a whole follows from it.
+
+The numbers are of that day and of that commit. The networks were those that the package
+built then: before the mend of the capillary of the nerve fibre bed that closes on one
+node, and before the 70 % of the slab rule of the PLEX Elite presets were counted from the
+inner surface, which moves no slab of these networks ([model.md](model.md), section 13.2).
+A later measurement that differs in a number does not contradict this one.
+
+**How a row is read.** A row is one number of 7.1 in one slab, or, in two rows of the last
+table, the quotient of two: the median over the 24
+rendered pictures beside the median of the 79 real scans, their distance in robust standard
+deviations of the real scans (the quartile range over 1.349), with its sign, and the word of
+the rule of 7.1, *near* where the rendered median lies within two of those standard
+deviations or within 10 % of the real median. The rule asks for the median over the rendered
+pictures of at least eight eyes: it is taken over the 24 pictures, three of each eye. Five
+rows have the other word when the median of the eight eye medians is taken instead, each
+within 0.2 standard deviations of the bound. They are told as *at the border*, with both
+numbers, and carry no word of the rule. A count of line events is a rate, and is held by the
+standard error of the difference of the two means. **No sum of the rows is made, and no
+count of how many are near**: the rows are diagnostics in the sense of section 5, several of
+them say one thing more than once, and *near* says no more than that one median of the
+pictures of eight eyes of the model lies within two standard deviations between real scans,
+or within 10 %.
+
+**Which rows are given.** The tables give a choice of rows: for each group that a heading
+names, the measures by which the group is read here, each in every slab in which both kinds
+of picture have it (the plateau V is one number of a scan, a pair is of a deeper slab
+against the superficial one, and the fixed rule finds no zone in a rendered deep slab). They
+do not give every row of the table of the measurement, which is not in the repository. That
+table holds further rows for every slab, of these groups and of others, among them the same
+reading in another unit, further percentiles of grey, further widths of a ridge and bands of
+the spectrum, the autocorrelations of a picture and of its zone, and counts of pixels. Of
+the rows that are not given some are near and some are not, so a row that is not here is not
+thereby near.
+
+**Brightness and width of capillary ridges.**
+
+| What is read | Slab | Rendered | Real | Distance | By the rule |
+|---|---|---|---|---|---|
+| brightness of capillary ridges over the plateau V (`ridge_brightness_rel`) | superficial | 0.47 | 0.51 | -1.3 | near |
+| | whole retina | 0.51 | 0.52 | -0.3 | near |
+| | deep | 0.40 | 0.38 | +0.6 | near |
+| width of capillary ridges at half height, um (`ridge_fwhm_um`) | superficial | 22.2 | 22.5 | -0.3 | near |
+| | whole retina | 23.3 | 22.7 | +0.8 | near |
+| | deep | 17.8 | 21.3 | -5.0 | not near |
+
+The brightness of a ridge is a number of the instrument only as far as the lumens and the
+full signal of the network are right. In the deep slab the other widths of a ridge are
+narrower than real as well: its narrowest tenth, its width between the steepest points and
+its width as Mo et al. read exports, by 3.9 to 6.5 standard deviations.
+
+**The plateau.**
+
+| What is read | Slab | Rendered | Real | Distance | By the rule |
+|---|---|---|---|---|---|
+| the plateau V of wide vessels, grey levels (`V`) | superficial | 189.5 | 206.0 | -1.1 | near |
+
+In the rendered pictures the plateau rests on fewer pixels in the cores of wide vessels, 325
+against 431 in the median.
+
+**The noise of the avascular zone**, which is tissue without a vessel:
+
+| What is read | Slab | Rendered | Real | Distance | By the rule |
+|---|---|---|---|---|---|
+| mean grey of the background of the zone, grey levels (`zone_mean`) | superficial | 21.4 | 22.2 | -0.2 | near |
+| | whole retina | 22.4 | 24.5 | -0.5 | near |
+| | deep | 12.4 | 13.0 | -0.2 | near |
+| standard deviation of that background over V (`zone_sd_rel`) | superficial | 0.066 | 0.048 | +3.1 | not near |
+| | whole retina | 0.060 | 0.042 | +3.5 | not near |
+| | deep | 0.047 | 0.043 | +0.6 | near |
+| share of that background at grey 0 (`zone_black_share`) | superficial | 0.057 | 0.008 | +4.4 | not near |
+| | whole retina | 0.019 | 0.000 | +8.4 | not near |
+| | deep | 0.118 | 0.090 | +0.7 | near |
+| standard deviation of that background, grey levels (`zone_sd`) | superficial | 12.55 | 9.92 | +1.6 | near |
+| | whole retina | 11.39 | 8.59 | +2.00 | at the border: not near by the median of the pictures, near by the median of the eight eye medians (11.36, +1.98) |
+| | deep | 8.83 | 8.75 | +0.1 | near |
+
+**The ground between the capillaries.**
+
+| What is read | Slab | Rendered | Real | Distance | By the rule |
+|---|---|---|---|---|---|
+| the floor between the lines at equal length of line, over W (`floor_level`) | superficial | 0.165 | 0.073 | +6.1 | not near |
+| | whole retina | 0.208 | 0.116 | +4.3 | not near |
+| | deep | 0.075 | 0.052 | +1.8 | near |
+| the gap beside a ridge over V (`ridge_gap_rel`) | superficial | 0.132 | 0.073 | +6.7 | not near |
+| | whole retina | 0.165 | 0.102 | +5.1 | not near |
+| | deep | 0.047 | 0.037 | +1.7 | near |
+| contrast of ridges, (ridge - gap) / ridge (`ridge_contrast`) | superficial | 0.73 | 0.86 | -8.2 | not near |
+| | whole retina | 0.68 | 0.81 | -5.6 | not near |
+| | deep | 0.88 | 0.90 | -1.3 | near |
+| share of the picture at grey 0 (`grey_black_share`) | superficial | 0.063 | 0.200 | -5.9 | not near |
+| | whole retina | 0.046 | 0.138 | -4.9 | not near |
+| | deep | 0.102 | 0.230 | -4.9 | not near |
+| 25th percentile of grey, grey levels (`grey_p25`) | superficial | 22.5 | 7.0 | +4.2 | not near |
+| | whole retina | 30.0 | 17.0 | +3.5 | not near |
+| | deep | 7.0 | 2.0 | +3.4 | not near |
+
+In the superficial slab and in the whole retina the ground between the capillaries is
+brighter in the rendered pictures than in the real ones. That is a property of the network
+and of the instrument together, and this measurement cannot part the two (below).
+
+**Density and length.**
+
+| What is read | Slab | Rendered | Real | Distance | By the rule |
+|---|---|---|---|---|---|
+| vessel pixels by the fixed rule, share of the picture (`density`) | superficial | 0.323 | 0.286 | +0.9 | near |
+| | whole retina | 0.407 | 0.323 | +1.8 | near |
+| | deep | 0.089 | 0.068 | +0.8 | near |
+| length of the skeleton of that mask, mm per mm2 (`skeleton_mm_per_mm2`) | superficial | 14.9 | 12.1 | +1.2 | near |
+| | whole retina | 18.9 | 13.7 | +1.99 | near |
+| | deep | 4.8 | 2.9 | +1.6 | near |
+| length of the capillary ridges, mm per mm2 (`ridge_mm_per_mm2`) | superficial | 7.08 | 7.50 | -0.7 | near |
+| | whole retina | 6.69 | 7.42 | -1.5 | near |
+| | deep | 6.85 | 5.38 | +1.97 | at the border: near by the median of the pictures, not near by the median of the eight eye medians (6.89, +2.03) |
+
+The density by the fixed rule and the length of the skeleton lie on the high side in every
+slab, and near in each. They are of the network and of the instrument together.
+
+**Beading.**
+
+| What is read | Slab | Rendered | Real | Distance | By the rule |
+|---|---|---|---|---|---|
+| beading along capillary ridges, coefficient of variation (`ridge_beading_cv`) | superficial | 0.151 | 0.171 | -3.3 | not near |
+| | whole retina | 0.142 | 0.159 | -2.3 | not near |
+| | deep | 0.206 | 0.216 | -1.1 | near |
+
+With the speckle switched off and static noise, motion and display left on, a scan keeps
+0.66 of the beading of its superficial ridges in the median of the eight eyes (0.61 to
+0.70). More ridges are found without speckle (569 to 654 against 514 to 567), so the two
+numbers are of different sets of ridges.
+
+**Rows, and the lines that motion leaves.**
+
+| What is read | Slab | Rendered | Real | Distance | By the rule |
+|---|---|---|---|---|---|
+| share of the variance that sits in whole rows (`rows_variance_share`) | superficial | 0.00079 | 0.00028 | +6.3 | not near |
+| | whole retina | 0.00078 | 0.00016 | +11.3 | not near |
+| | deep | 0.00099 | 0.00036 | +6.6 | not near |
+| share of the variance that sits in whole columns (`cols_variance_share`) | superficial | 0.0048 | 0.0065 | -1.3 | near |
+| | whole retina | 0.0050 | 0.0065 | -0.9 | near |
+| | deep | 0.0057 | 0.0056 | +0.1 | near |
+
+| What is read | Slab | Rendered, a picture | Real, a picture | Standard errors apart | By the rule |
+|---|---|---|---|---|---|
+| line events along rows (`lines_rows_events`) | superficial | 0.750 | 0.608 | +0.7 | near |
+| | whole retina | 0.625 | 0.405 | +1.2 | near |
+| | deep | 0.375 | 0.076 | +2.3 | not near |
+| line events along columns (`lines_cols_events`) | superficial | 0.125 | 0.063 | +0.8 | near |
+| | whole retina | 0.000 | 0.076 | -1.5 | near |
+| | deep | 0.000 | 0.025 | -0.6 | near |
+
+Every event that was found along rows, in the rendered and in the real pictures, is a break
+between two rows; none is a bright or a dark line. The share of the variance in whole rows
+also moves with what a picture holds.
+
+**The capillary bed at equal length of line** (15 mm of centre line per mm2, in the region
+of `parafovea`):
+
+| What is read | Slab | Rendered | Real | Distance | By the rule |
+|---|---|---|---|---|---|
+| closed share of the dark ground (`closed_share`) | superficial | 0.163 | 0.073 | +3.0 | not near |
+| | whole retina | 0.164 | 0.074 | +3.5 | not near |
+| | deep | 0.383 | 0.046 | +12.1 | not near |
+| free ends per mm of line (`ends_per_mm`) | superficial | 22.3 | 19.4 | +2.2 | not near |
+| | whole retina | 22.3 | 21.0 | +0.9 | near |
+| | deep | 8.8 | 17.0 | -4.8 | not near |
+| brightness of a gap along a strand over that of its two runs (`gap_depth`) | superficial | 0.67 | 0.56 | +4.6 | not near |
+| | whole retina | 0.70 | 0.61 | +3.6 | not near |
+| | deep | 0.53 | 0.40 | +3.5 | not near |
+| run along a strand, um (`run_weighted_um`) | superficial | 165 | 192 | -1.5 | near |
+| | whole retina | 158 | 178 | -1.1 | near |
+| | deep | 223 | 131 | +6.9 | not near |
+| share of the largest piece (`largest_piece_share`) | superficial | 0.122 | 0.098 | +0.6 | near |
+| | whole retina | 0.100 | 0.086 | +0.3 | near |
+| | deep | 0.491 | 0.056 | +22.5 | not near |
+
+How open a bed is can be said in this form only, at equal length of line, and it is a
+property of the network and of the instrument together. The rows of the deep slab are read
+in a region whose inner part is empty in the rendered deep slab: they say its dark middle
+once more, and little of the deep bed outside it.
+
+**The dark middle.**
+
+| What is read | Slab | Rendered | Real | Distance | By the rule |
+|---|---|---|---|---|---|
+| the dark middle: distance from its centre to the nearest vessel, um (`zone_inscribed_radius_um`) | superficial | 305 | 233 | +1.1 | near |
+| | whole retina | 305 | 234 | +1.1 | near |
+| | deep | 801 | 528 | +5.4 | not near |
+| area of the avascular zone by the fixed rule, mm2 (`zone_area_mm2`) | superficial | 0.43 | 0.27 | +1.8 | near |
+| | whole retina | 0.43 | 0.28 | +1.6 | near |
+| distance of the background pixels to the nearest vessel, mean, um (`gap_distance_mean_um`) | superficial | 18.5 | 19.5 | -0.4 | near |
+| | whole retina | 15.8 | 17.9 | -1.0 | near |
+| | deep | 108 | 41 | +6.2 | not near |
+| the same, 90th percentile, um (`gap_distance_p90_um`) | superficial | 31.6 | 31.6 | 0.0 | near |
+| | whole retina | 28.3 | 30.0 | -0.7 | near |
+| | deep | 357 | 76 | +13.6 | not near |
+
+A real deep slab of this device has a dark middle more than twice as wide as the zone of its
+superficial picture, so a wide dark middle of a deep slab is in itself no fault; the
+rendered one is wider still. The fixed rule of 7.1 finds an avascular zone in 68 of the 79
+real deep slabs (1.31 mm2 in their median) and in none of the 24 rendered ones; it finds a
+zone only where the inscribed radius is below 600 um.
+
+By geometry alone, the dark middle of the rendered deep slab is where the top of that slab
+lies against the deep bed of the model. This was computed on the networks of the eight eyes
+themselves, with nothing rendered (medians over the eight eyes, with the least and the
+most). The deep bed begins 363 um (246 to 419) from the centre of the avascular zone, and
+out to about 0.9 mm its lumens lie above the top of the deep slab of `plex_3mm`: by 36 um at
+0.35 to 0.40 mm, by 19 um at 0.6 mm, by 4 um at 0.8 mm and by 0.3 um at 0.85 to 0.90 mm.
+Farther out they lie below it, by 5.9 um at 1.0 mm and by 13.5 um at 1.45 to 1.5 mm. A lumen
+above that top is in the superficial slab. So the first lumen that the deep slab holds lies
+761 um (677 to 819) from that centre, and half of the length of the capillaries of the deep
+bed in a ring of 50 um lies in the slab from 880 um (834 to 934) on. The bed meets the top
+at a flat angle: a micrometre of the depth of the top moves that radius by about 20 um
+(19.5; 15.9 to 21.7). For two of the eyes a second code, which shares nothing with the
+first, gave the same tops, to 0.001 um, and the largest circle without a lumen within 0.8
+um. These are numbers of the networks of the model, where its vessels lie; nothing of them
+was read from a picture. They do not say whether it is the top of the slab or the depth of
+the bed that differs from real eyes. The cut of the preset is the older rule of the Zeiss
+software, and which rule cut the real pictures is not established
+([model.md](model.md), section 13.3); how far the surface fitted to the pigment epithelium
+lies above Bruch's membrane is a share that the layer model assumes
+([model.md](model.md), section 12.2); and no number of the preset or of the model was
+changed for it. The README of a data set gives this as the last of its known misses
+([model.md](model.md), section 13.10).
+
+**Grey levels.**
+
+| What is read | Slab | Rendered | Real | Distance | By the rule |
+|---|---|---|---|---|---|
+| mean grey of the picture over V (`grey_mean_rel`) | superficial | 0.295 | 0.264 | +1.5 | near |
+| | whole retina | 0.3279 | 0.2846 | +2.00 | at the border: not near by the median of the pictures, near by the median of the eight eye medians (0.3241, +1.83) |
+| | deep | 0.142 | 0.138 | +0.2 | near |
+| median grey of the picture over V (`grey_p50_rel`) | superficial | 0.269 | 0.209 | +2.4 | not near |
+| | whole retina | 0.3128 | 0.2489 | +2.09 | at the border: not near by the median of the pictures, near by the median of the eight eye medians (0.3087, +1.95) |
+| | deep | 0.084 | 0.093 | -0.6 | near |
+| 95th percentile of grey, grey levels (`grey_p95`) | superficial | 140.5 | 162.0 | -1.8 | near |
+| | whole retina | 141.5 | 157.0 | -1.4 | near |
+| | deep | 91.5 | 91.0 | +0.1 | near |
+| standard deviation of the grey of the picture, grey levels (`grey_sd`) | superficial | 42.9 | 53.1 | -2.5 | not near |
+| | whole retina | 41.8 | 50.5 | -2.2 | not near |
+| | deep | 30.3 | 30.3 | 0.0 | near |
+
+**The spectrum.** The rendered pictures have less of their power between 10 and 25 cycles
+per mm, and more below 2:
+
+| What is read | Slab | Rendered | Real | Distance | By the rule |
+|---|---|---|---|---|---|
+| share of the power from 0 to 2 cycles per mm (`spectrum_band_0_2`) | superficial | 0.218 | 0.110 | +2.7 | not near |
+| | whole retina | 0.265 | 0.144 | +2.9 | not near |
+| | deep | 0.393 | 0.189 | +4.6 | not near |
+| from 10 to 12.5 cycles per mm (`spectrum_band_10_12.5`) | superficial | 0.083 | 0.114 | -2.8 | not near |
+| | whole retina | 0.077 | 0.108 | -3.2 | not near |
+| | deep | 0.055 | 0.095 | -4.5 | not near |
+| from 12.5 to 15 cycles per mm (`spectrum_band_12.5_15`) | superficial | 0.075 | 0.116 | -4.4 | not near |
+| | whole retina | 0.070 | 0.112 | -4.5 | not near |
+| | deep | 0.052 | 0.098 | -4.7 | not near |
+| from 15 to 20 cycles per mm (`spectrum_band_15_20`) | superficial | 0.127 | 0.185 | -4.9 | not near |
+| | whole retina | 0.118 | 0.178 | -4.7 | not near |
+| | deep | 0.098 | 0.173 | -4.8 | not near |
+| from 20 to 25 cycles per mm (`spectrum_band_20_25`) | superficial | 0.092 | 0.120 | -2.3 | not near |
+| | whole retina | 0.087 | 0.120 | -2.9 | not near |
+| | deep | 0.078 | 0.118 | -3.9 | not near |
+
+**The deep slab and the whole retina against the superficial slab.**
+
+| What is read | Slab | Rendered | Real | Distance | By the rule |
+|---|---|---|---|---|---|
+| correlation of the slab with the superficial picture, outside the zone (`pair_correlation`) | whole retina | 0.910 | 0.909 | 0.0 | near |
+| | deep | 0.042 | -0.016 | +7.9 | not near |
+| grey of the slab on the cores of the wide superficial vessels, grey levels (`pair_deep_on_wide`) | whole retina | 188.7 | 202.7 | -1.0 | near |
+| | deep | 21.4 | 27.5 | -1.3 | near |
+| grey of the slab beside those vessels, grey levels (`pair_deep_beside_wide`) | whole retina | 59.6 | 57.3 | +0.4 | near |
+| | deep | 29.9 | 31.0 | -0.3 | near |
+| copy of the wide superficial vessels in the slab (`pair_copy_of_wide_vessels`) | whole retina | 0.921 | 0.944 | -2.1 | near, by the 10 % of the rule alone |
+| | deep | -0.062 | -0.018 | -1.97 | at the border: near by the median of the pictures, not near by the median of the eight eye medians (-0.065, -2.12) |
+| brightness of the capillary ridges of the slab over that of the superficial slab of the same scan | deep | 0.82 | 0.75 | +1.6 | near |
+| | whole retina | 1.07 | 1.01 | +4.3 | near, by the 10 % of the rule alone |
+
+The correlation of the deep with the superficial slab is weakly positive in the rendered
+scans and weakly negative in the real ones, which is 7.9 standard deviations of a narrow
+real spread. The last row is 4.3 standard deviations of a narrow real spread from the real
+median and near by the 10 % of the rule alone, as is the copy of the wide vessels in the
+whole retina at 2.1: such a row is said with both numbers.
+
+**Wide vessels: no word of the rule.** The width, the edge, the plateau and the grain of wide
+vessels carry none. In a field of 3 mm only seven of the eight eyes have a piece of a wide
+vessel to measure, and six a piece that is long enough for the grain: fewer than the eight
+eyes that the rule asks for.
+
+**What may not be said of this measurement.**
+
+- How many rows are near, or what share of them. No sum and no count is made. The table of
+  the measurement also holds rows that are no statistic of a picture (the size of a pixel,
+  the place of the zone, the V of a scan again in every slab) and rows that say one thing
+  several times.
+- Anything about realism as a whole, or that the preset matches real pictures, is validated
+  or is fitted.
+- That the rendered deep slab stands far from the real one in nearly every row: its
+  brightness of ridges, the noise of its zone, the mean and the standard deviation of its
+  grey, its density, the length of its skeleton and its beading along ridges are near. Of
+  the rows that are given here, not near are those that say its dark middle, with the rows
+  at equal length of line, the widths of its ridges, its share of black pixels and the 25th
+  percentile of its grey, the share of its variance in whole rows, its line events along
+  rows, its correlation with the superficial slab and bands of its spectrum.
+- That the capillary bed of the model is too full, or that the instrument leaves the ground
+  too bright. The floor, the gap beside a ridge, the share of black pixels, the closed share
+  and the median grey move the same way under both, and this measurement cannot part them.
+  That the density by the fixed rule is near while those rows are not is a hint and no
+  more.
+- Where the vessels of the model lie along depth, or anything about a volume, from this
+  measurement: only en face pictures were measured. The geometry above is of the networks.
+- That the rule of the deep slab of the preset is the rule of the real pictures, or that it
+  is not.
+- A word of the rule for the five rows at the border.
+- That the rates of line events are equal. With 24 rendered pictures the standard error is
+  about 0.2 events a picture, and the detector found 0.75 events a picture along rows where
+  1.29 a scan were drawn.
+- That the speckle of the preset is right or wrong, or that the beading without speckle is
+  that of the network alone: static noise, motion and display stayed on, and the ridges that
+  are found are others.
+- Anything about wide vessels. Fewer than eight eyes carry them, and the plateau of wide
+  vessels against their width, which was read beside the rows and not checked a second time,
+  differs between rendered and real pictures by 1.6 joint standard errors, which decides
+  nothing.
+- Anything about the scans of the set that were not read, about scans of 6 mm, about another
+  preset or another device, about eyes with disease, or about what a fit would reach.
+- That a row whose real standard deviation is 0 is far by so many standard deviations, or
+  that a row which is near by the 10 % of the rule is close in standard deviations.
+- That the spread between the rendered eyes can be held against the spread between the real
+  scans: the real spread mixes people, eyes and acquisitions, and the rendered scans are
+  nominal scans.
+- That the grades of the real scans are right: they were taken as the set gives them.
 
 ## 8. References
 

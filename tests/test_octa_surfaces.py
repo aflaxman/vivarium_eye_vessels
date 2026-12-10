@@ -4,10 +4,10 @@ The layer grid of these tests is made by hand, in the form of the layer file of 
 network: eleven surfaces in mm as float32 on a grid of 20 um, with a pit in which the
 inner layers thin to nearly nothing and a place where the inner surface rises above the
 layer model. What the surfaces have to return is computed here a second time from the
-arrays, with code of the tests' own. Two tests use more: one makes its grid from the
-layer model of the package, and one reads the layer files of two test eyes from the
-cache directory, where they are, and holds numbers that were measured on them with
-other code.
+arrays, with code of the tests' own. Three tests use more: two make their grid from the
+layer model of the package, as a build of the package makes the layer grid of a network,
+and one reads the layer files of two test eyes from the cache directory, where they
+are, and holds numbers that were measured on them with other code.
 """
 
 import json
@@ -404,12 +404,25 @@ def test_flat_surfaces_have_the_surfaces_that_they_are_given() -> None:
     for name in ("RPE", "BM", "NFL_GCL"):
         with pytest.raises(ValueError, match=f"These surfaces have no '{name}'; they have"):
             made.boundary(name, 0.0, 0.0)
-    for name in ("ZEISS_OPL", "ZEISS_IPL"):
+    for name, needed in (("ZEISS_OPL", "'RPE'"), ("ZEISS_IPL", "'ILM' and 'RPE'")):
         with pytest.raises(
-            ValueError, match=f"have no '{name}', which follows from 'RPE'; they have"
+            ValueError, match=f"have no '{name}', which follows from {needed}; they have"
         ):
             made.boundary(name, 0.0, 0.0)
-    assert flat({"RPE": 310.0}).describe()["surfaces"] == ["RPE", "ZEISS_OPL", "ZEISS_IPL"]
+    # the outer plexiform surface of the Zeiss rule follows from the pigment epithelium
+    # alone, and the inner plexiform one is counted from the inner surface: without an
+    # inner surface there is none
+    outer_alone = flat({"RPE": 310.0})
+    assert outer_alone.describe()["surfaces"] == ["RPE", "ZEISS_OPL"]
+    assert float(outer_alone.boundary("ZEISS_OPL", 0.0, 0.0)) == 200.0
+    with pytest.raises(
+        ValueError,
+        match=r"have no 'ZEISS_IPL', which follows from 'ILM' and 'RPE'; they have: "
+        r"\['RPE', 'ZEISS_OPL'\]",
+    ):
+        outer_alone.boundary("ZEISS_IPL", 0.0, 0.0)
+    both = flat({"RPE": 310.0, "ILM": 0.0})
+    assert both.describe()["surfaces"] == ["ILM", "RPE", "ZEISS_OPL", "ZEISS_IPL"]
 
 
 @pytest.mark.parametrize(
@@ -419,7 +432,14 @@ def test_flat_surfaces_have_the_surfaces_that_they_are_given() -> None:
         ({"ilm": 0.0}, r"cannot be given \['ilm'\]"),
         ({"z_ilm": 0.0}, r"cannot be given \['z_ilm'\]"),
         ({"RPE": 310.0, "ZEISS_OPL": 200.0}, r"\['ZEISS_OPL'\] follow from 'RPE'"),
-        ({"ZEISS_IPL": 140.0}, r"cannot be given \['ZEISS_IPL'\].*follow from 'RPE'"),
+        (
+            {"ZEISS_IPL": 140.0},
+            r"cannot be given \['ZEISS_IPL'\].*\['ZEISS_IPL'\] follow from 'ILM' and 'RPE'",
+        ),
+        (
+            {"ZEISS_IPL": 140.0, "ZEISS_OPL": 200.0},
+            r"\['ZEISS_IPL', 'ZEISS_OPL'\] follow from 'ILM' and 'RPE' and are not given",
+        ),
         ({0: 0.0}, r"cannot be given \[0\]"),
         ({"ILM": "0"}, "depth of the surface 'ILM' is a finite number of um; got '0'"),
         ({"ILM": None}, "depth of the surface 'ILM' is a finite number of um; got None"),
@@ -456,19 +476,73 @@ def test_a_name_that_is_no_surface_is_refused(name: Any) -> None:
 # ----------------------------------------------------------------------------
 # the surfaces of the Zeiss rule, and the bounds of a slab
 # ----------------------------------------------------------------------------
-def test_the_two_surfaces_of_the_zeiss_rule_follow_from_the_pigment_epithelium() -> None:
+def test_the_two_surfaces_of_the_zeiss_rule_follow_from_two_surfaces_of_the_file() -> None:
+    """The outer plexiform surface of the rule lies 110 um above the surface fitted to
+    the pigment epithelium, and the inner plexiform one below the inner surface by 0.7
+    of the thickness from the inner surface to the outer plexiform one."""
     grid = hand_made_grid()
     x, y = places_inside(grid, 200)
 
-    for made in (from_layer_grid(grid), flat(FLAT_UM), flat({"RPE": 287.5})):
+    for made in (from_layer_grid(grid), flat(FLAT_UM), flat({"RPE": 287.5, "ILM": -12.5})):
+        inner = made.boundary("ILM", x, y)
         rpe = made.boundary("RPE", x, y)
         zeiss_opl = made.boundary("ZEISS_OPL", x, y)
         zeiss_ipl = made.boundary("ZEISS_IPL", x, y)
         assert np.array_equal(zeiss_opl, rpe - 110.0)
-        assert np.array_equal(zeiss_ipl, 0.7 * zeiss_opl)
+        assert np.array_equal(zeiss_ipl, inner + 0.7 * (zeiss_opl - inner))
         assert zeiss_ipl.shape == rpe.shape == (200,)
     assert float(flat(FLAT_UM).boundary("ZEISS_OPL", 0.0, 0.0)) == 200.0
     assert float(flat(FLAT_UM).boundary("ZEISS_IPL", 0.0, 0.0)) == pytest.approx(140.0)
+
+
+def test_the_share_of_the_zeiss_rule_is_counted_from_the_inner_surface() -> None:
+    """Where the inner surface does not lie at depth 0, the cut between the superficial
+    and the deep slab of a PLEX Elite preset is not 0.7 of the depth of the outer
+    plexiform surface of the rule: it parts the tissue between the inner surface and that
+    surface 7 to 3, wherever the inner surface lies."""
+    # worked out by hand: the inner surface 20 um above the layer model and the surface
+    # of the pigment epithelium at 310 um put the outer plexiform surface at 200 um, 220
+    # um below the inner surface, and the cut 154 um below the inner surface
+    lifted = flat({"ILM": -20.0, "RPE": 310.0})
+    assert float(lifted.boundary("ZEISS_OPL", 0.0, 0.0)) == 200.0
+    assert float(lifted.boundary("ZEISS_IPL", 0.0, 0.0)) == pytest.approx(134.0, abs=1e-9)
+    for name in ("plex_3mm", "plex_6mm"):
+        slabs = PRESETS[name].slabs
+        top, cut = (float(bound) for bound in slab_bounds(lifted, slabs["superficial"], 0, 0))
+        again, bottom = (float(bound) for bound in slab_bounds(lifted, slabs["deep"], 0, 0))
+        assert (top, bottom) == (-20.0, 200.0) and cut == again
+        assert cut - top == pytest.approx(154.0, abs=1e-9)
+        assert bottom - cut == pytest.approx(66.0, abs=1e-9)
+        # the noise zones of the preset are cut where its slabs are
+        assert (
+            PRESETS[name].noise[0].bottom == PRESETS[name].noise[1].top == ("ZEISS_IPL", 0.0)
+        )
+    # 0.7 of the depth of the outer plexiform surface, which the cut is where the inner
+    # surface lies at 0, is 6 um deeper here: three tenths of the 20 um
+    assert 0.7 * 200.0 - float(lifted.boundary("ZEISS_IPL", 0.0, 0.0)) == pytest.approx(6.0)
+
+    # on a layer grid: at the grid point of the hand-made grid where the inner surface
+    # rises most above the layer model, and at every place between its points
+    grid = hand_made_grid()
+    made = from_layer_grid(grid)
+    highest = np.unravel_index(np.argmin(grid["z_ilm"]), grid["z_ilm"].shape)
+    at = (grid["x"][highest[1]], grid["y"][highest[0]])
+    inner = in_um(grid, "z_ilm")[highest]
+    outer = in_um(grid, "z_rpe")[highest] - 110.0
+    assert inner < -7.0
+    assert float(made.boundary("ZEISS_IPL", *at)) == inner + 0.7 * (outer - inner)
+    assert float(made.boundary("ZEISS_IPL", *at)) < 0.7 * outer - 2.0
+    x, y = places_inside(grid, 500)
+    inner, outer = made.boundary("ILM", x, y), made.boundary("ZEISS_OPL", x, y)
+    cut = made.boundary("ZEISS_IPL", x, y)
+    assert np.allclose(cut - inner, 0.7 * (outer - inner), rtol=0, atol=1e-9)
+    # at the places where the inner surface is lifted the cut lies higher than 0.7 of
+    # the depth of the outer plexiform surface, by three tenths of the lift, and at the
+    # others it is that number
+    assert np.allclose(0.7 * outer - cut, -0.3 * inner, rtol=0, atol=1e-9)
+    lifted_here = inner < -0.01
+    assert 0 < lifted_here.sum() < 500
+    assert (cut[lifted_here] < 0.7 * outer[lifted_here]).all()
 
 
 @pytest.mark.parametrize("name", list(PRESETS))
@@ -594,8 +668,14 @@ def test_a_slab_between_surfaces_that_are_not_there_is_refused() -> None:
 
     top, bottom = slab_bounds(only_inner, PRESETS["angiovue_3mm"].slabs["deep"], 0.0, 0.0)
     assert (float(top), float(bottom)) == (102.0, 190.0)
-    with pytest.raises(ValueError, match="have no 'ZEISS_IPL', which follows from 'RPE'"):
+    with pytest.raises(
+        ValueError, match="have no 'ZEISS_IPL', which follows from 'ILM' and 'RPE'; they"
+    ):
         slab_bounds(only_inner, PRESETS["plex_3mm"].slabs["superficial"], 0.0, 0.0)
+    with pytest.raises(
+        ValueError, match="have no 'ZEISS_OPL', which follows from 'RPE'; they"
+    ):
+        slab_bounds(only_inner, PRESETS["plex_3mm"].slabs["all"], 0.0, 0.0)
     with pytest.raises(ValueError, match="These surfaces have no 'RPE'"):
         slab_bounds(only_inner, PRESETS["plex_3mm"].slabs["retina"], 0.0, 0.0)
 
@@ -669,16 +749,62 @@ def test_equal_surfaces_have_one_digest_and_others_another() -> None:
 # ----------------------------------------------------------------------------
 # the layer model of the package, and the layer files of two test eyes
 # ----------------------------------------------------------------------------
-def test_the_surfaces_of_an_eye_of_the_layer_model_on_the_grid_of_a_layer_file() -> None:
-    seed = 1
+def grid_of_the_layer_model(seed: int) -> Tuple[layers.Layers, Dict[str, np.ndarray]]:
+    """The layer model of an eye, and its surfaces over field and margin of a scan of 3
+    mm at the fovea in steps of 20 um, as a build of the package makes the layer grid of
+    a network: the boundaries of the layer model as 32-bit numbers, and the inner
+    surface at 0 at every point."""
     model = layers.Layers(seed, plexus.eye_anatomy(seed), plexus.parameters())
-    # field and margin of a scan of 3 mm at the fovea, in steps of 20 um
     x = y = np.round(-1.9 + STEP * np.arange(191), 6)
     xx, yy = np.meshgrid(x, y)
     grid: Dict[str, np.ndarray] = {"x": x, "y": y, "z_ilm": np.zeros(xx.shape, np.float32)}
     for array, depth_mm in model.boundaries(xx, yy).items():
         grid[array] = depth_mm.astype(np.float32)
     assert list(grid) == list(interchange.GRID_ARRAYS)
+    return model, grid
+
+
+@pytest.mark.parametrize("seed", [1, 11])
+def test_where_the_inner_surface_lies_at_0_the_cut_of_the_zeiss_rule_is_what_it_was(
+    seed: int,
+) -> None:
+    """The inner plexiform surface of the Zeiss rule is counted from the inner surface.
+    The layer grid of a field that the package builds has its inner surface at depth 0
+    at every point, and there the surface is, to the last bit, the 0.7 of the depth of
+    the outer plexiform surface that it was while the share was counted from depth 0:
+    at the points of the grid and between them, and with it the bounds of every slab
+    and of every noise zone of the two PLEX Elite presets."""
+    _, grid = grid_of_the_layer_model(seed)
+    assert not grid["z_ilm"].any()
+    made = from_layer_grid(grid)
+    xx, yy = np.meshgrid(grid["x"], grid["y"])
+    px, py = np.random.default_rng(seed).uniform(-1.9, 1.9, (2, 20_000))
+
+    for x, y in ((xx, yy), (px, py)):
+        inner = made.boundary("ILM", x, y)
+        assert inner.tobytes() == np.zeros(inner.shape).tobytes()
+        outer = made.boundary("ZEISS_OPL", x, y)
+        as_it_was = 0.7 * outer
+        assert made.boundary("ZEISS_IPL", x, y).tobytes() == as_it_was.tobytes()
+        for name in ("plex_3mm", "plex_6mm"):
+            rules = {**PRESETS[name].slabs, **dict(enumerate(PRESETS[name].noise))}
+            assert len(rules) == 6
+            for rule in rules.values():
+                depths = {"ILM": inner, "ZEISS_IPL": as_it_was, "ZEISS_OPL": outer}
+                depths["RPE"] = made.boundary("RPE", x, y)
+                (upper, upper_offset), (lower, lower_offset) = rule.top, rule.bottom
+                top = depths[upper] + upper_offset
+                bottom = np.maximum(depths[lower] + lower_offset, top)
+                bounds = slab_bounds(made, rule, x, y)
+                assert bounds[0].tobytes() == top.tobytes()
+                assert bounds[1].tobytes() == bottom.tobytes()
+    # a slab of this rule has a thickness wherever the outer plexiform surface of the
+    # rule lies below the inner surface, which in this field is everywhere
+    assert (made.boundary("ZEISS_OPL", xx, yy) > 0.0).all()
+
+
+def test_the_surfaces_of_an_eye_of_the_layer_model_on_the_grid_of_a_layer_file() -> None:
+    model, grid = grid_of_the_layer_model(1)
 
     made = from_layer_grid(grid)
 
@@ -702,7 +828,8 @@ def test_the_surfaces_of_an_eye_of_the_layer_model_on_the_grid_of_a_layer_file()
     assert bottom == pytest.approx(np.maximum(inner_plexiform - 9.0, 0.0), abs=0.5)
     outside_the_pit = np.hypot(px, py) > 1.0
     assert (bottom - top)[outside_the_pit].min() > 60.0
-    # the cut of the Zeiss rule, from the surface that the model gives a device
+    # the cut of the Zeiss rule, from the surface that the model gives a device: 0.7 of
+    # the way down from the inner surface, which lies at 0 in this grid
     zeiss_cut = 0.7 * (1000.0 * model.boundaries(px, py)["z_rpe"] - 110.0)
     assert made.boundary("ZEISS_IPL", px, py) == pytest.approx(zeiss_cut, abs=0.5)
 

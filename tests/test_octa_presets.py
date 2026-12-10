@@ -42,7 +42,7 @@ from typing import Any, Dict, List, Set
 import numpy as np
 import octa_presets_noncommercial as under_notice
 import pytest
-from octa_helpers import SOURCE
+from octa_helpers import REPOSITORY, SOURCE
 from octa_presets_noncommercial import (
     RECORD_OF_THE_TRITON_SET,
     SET_OF_THE_TRITONS,
@@ -51,7 +51,7 @@ from octa_presets_noncommercial import (
 from scipy.optimize import brentq
 from scipy.special import gamma, ndtri
 
-from vivarium_eye_vessels.octa import presets
+from vivarium_eye_vessels.octa import presets, surfaces
 from vivarium_eye_vessels.octa.presets import (
     EVIDENCE,
     LOOK_LAWS,
@@ -1264,6 +1264,174 @@ def test_no_number_of_a_plex_elite_preset_is_given_as_supported_by_a_fit(name: s
         if entry.startswith("F: ") and "start value" not in entry
     ]
     assert read == ["display_gain_sd"] and "display_gain_sd" not in with_a_fit
+
+
+# ----------------------------------------------------------------------------
+# the evidence of the slabs and of the grid of the PLEX Elite presets
+# ----------------------------------------------------------------------------
+# What the entries of the slab rule name: the manual in which the maker prints the rule,
+# for the sister device; the two articles that give it in print for the PLEX Elite 9000;
+# and the two that say of the algorithm behind the real pictures the one thing and the
+# other. The entries stand at the six bounds that are cut by the rule.
+AROMA = "AROMA (doi:10.5281/zenodo.18258095, CC BY 4.0)"
+CIRRUS_MANUAL = "CIRRUS HD-OCT User Manual, Models 500, 5000, 2660021159751 Rev. A 2015-08"
+THE_RULE_IN_PRINT = (
+    "under its Review Software v1.6.0.21130, Hong et al. 2020, doi:10.1111/aos.14327,",
+    "under 'v1.7 (Native seg)', Kleerekooper et al. 2020, doi:10.3389/fneur.2020.604049:",
+)
+THE_ALGORITHM_IN_PRINT = (
+    "that it uses this rule, Garg et al. 2022, doi:10.1016/j.xops.2022.100144,",
+    "that it has a multilayer segmentation, Aweidah et al. 2024, doi:10.3390/jcm13226879;",
+)
+NOT_ESTABLISHED = (
+    "the manual of the PLEX Elite 9000 was not seen;",
+    f"the pictures of {AROMA} are slabs of the cloud algorithm Macular Density v0.7.3 of "
+    "the maker, of which print says both,",
+    "the record of the set prints no rule;",
+    "how far the surface fitted to the pigment epithelium lies above Bruch's membrane is "
+    "the share that the layer model assumes.",
+)
+CUT_BY_THE_RULE = (
+    "slabs.superficial.top",
+    "slabs.superficial.bottom",
+    "slabs.deep.top",
+    "slabs.deep.bottom",
+    "slabs.all.top",
+    "slabs.all.bottom",
+)
+# The citation of a data set as the README of an OCTA data set finds it in an entry: in
+# brackets, after the name of the set.
+IN_BRACKETS = r"\(([^()]*doi:[^()]*)\)"
+
+
+@pytest.mark.parametrize("name", ["plex_3mm", "plex_6mm"])
+def test_the_evidence_of_the_zeiss_slab_rule_names_what_was_seen_and_what_was_not(
+    name: str,
+) -> None:
+    """The slabs of a PLEX Elite preset are cut by the older rule of the Zeiss software.
+    Its entry names the sources that were held, the manual of the sister device with
+    its number, its revision and its pages and two articles with their DOIs, gives the
+    two numbers of the rule as the surfaces have them, and says what is not established,
+    the use of the rule on the real pictures behind the preset among it."""
+    entries = EVIDENCE[name]
+    rule = entries["slabs.superficial.bottom"]
+    assert [place for place, entry in entries.items() if entry == rule] == list(
+        CUT_BY_THE_RULE
+    )
+    assert rule.startswith("P: the older rule of the Zeiss software, which its maker prints")
+    assert f"for the sister device ({CIRRUS_MANUAL}, pages 7-25 to 7-28)" in rule
+    for said in (*THE_RULE_IN_PRINT, *THE_ALGORITHM_IN_PRINT):
+        assert said in rule, said
+    # the letter of the entry is that of the two numbers and of nothing more
+    assert (
+        "The letter holds for these two numbers, not for their use on the real pictures "
+        "behind this preset. Not established: " in rule
+    )
+    not_established = rule.split("Not established: ")[1]
+    for said in NOT_ESTABLISHED:
+        assert said in not_established, said
+    assert not_established.endswith(NOT_ESTABLISHED[-1])
+    # the two numbers of the entry are those of the surfaces: 110 um above the surface
+    # fitted to the pigment epithelium, and 70 % of the thickness from the inner surface
+    (above_um,) = re.findall(
+        r"(\d+) um above the surface fitted to the pigment epithelium \(ZEISS_OPL\)", rule
+    )
+    (share,) = re.findall(
+        r"below the inner surface by (\d+) % of the thickness from the inner surface to "
+        r"there \(ZEISS_IPL\)",
+        rule,
+    )
+    assert (above_um, share) == ("110", "70")
+    made = surfaces.flat({"ILM": -30.0, "RPE": 290.0})
+    outer = float(made.boundary("ZEISS_OPL", 0.0, 0.0))
+    assert outer == 290.0 - float(above_um)
+    cut = float(made.boundary("ZEISS_IPL", 0.0, 0.0))
+    assert cut - -30.0 == pytest.approx(float(share) / 100.0 * (outer - -30.0), abs=1e-9)
+    # no entry of the preset names the record of the set for a rule that it does not print
+    assert not [
+        place for place, entry in entries.items() if "as the record of" in entry
+    ], name
+    # an article is cited without brackets: in brackets stands the citation of a data
+    # set, by which the README of a data set lists the real sets behind its numbers
+    assert re.findall(IN_BRACKETS, rule) == [AROMA.split("(")[1].rstrip(")")]
+
+
+@pytest.mark.parametrize("name", ["plex_3mm", "plex_6mm"])
+def test_the_bottom_of_the_retina_slab_of_a_plex_elite_preset_is_assumed(name: str) -> None:
+    """The slab of the whole retina begins at the inner surface, as the record of the
+    real pictures has it, and ends at the surface fitted to the pigment epithelium,
+    where no page that was seen ends it: the entry of its bottom is of the kind A, and
+    says what the record and the manual of the sister device do say."""
+    entries = EVIDENCE[name]
+    rule = PRESETS[name].slabs["retina"]
+    assert (rule.top, rule.bottom) == (("ILM", 0.0), ("RPE", 0.0))
+    top, bottom = entries["slabs.retina.top"], entries["slabs.retina.bottom"]
+
+    assert top == (
+        "P: the slab of the whole retina begins at the inner surface: the record of "
+        f"{AROMA} has its slab of the retina from the top of the internal limiting membrane."
+    )
+    assert bottom.startswith("A: assumed: the surface fitted to the pigment epithelium. No ")
+    assert (
+        f"the record of {AROMA} has its slab of the retina reach to the bottom of Bruch's "
+        "membrane minus 41 microns" in bottom
+    )
+    assert bottom.endswith(
+        "the older preset of the maker ends its slab of the whole retina 70 um above the "
+        f"surface fitted to the pigment epithelium ({CIRRUS_MANUAL}, page 7-27)."
+    )
+    kinds = "".join(
+        entries[f"slabs.retina.{number}"][0]
+        for number in ("top", "bottom", "removal", "gain")
+    )
+    assert kinds == "PAAA"
+    for entry in (top, bottom):
+        assert re.findall(IN_BRACKETS, entry) == [AROMA.split("(")[1].rstrip(")")]
+
+
+def test_the_evidence_of_the_grid_of_plex_3mm_says_what_was_read_and_what_is_printed() -> (
+    None
+):
+    """The pattern of ``plex_3mm`` has 300 A-scans a side, and its pictures as many
+    pixels. That is what the files of the real pictures of the pattern have; the record
+    of their set and the paper on it print two other numbers, and the entries say all
+    three."""
+    record = PRESETS["plex_3mm"]
+    assert (record.a_scans, record.b_scans, record.export_pixels) == (300, 300, 300)
+    read = (
+        f"Read on the files of {AROMA}: the pictures of 79 scans of 3 mm graded Good are "
+        "300 x 300 pixels. The record of the set prints 216 x 216 pixels for a scan of 3 "
+        "mm, and the title of Table 4 of its data paper, Szwarcberg et al. 2026, "
+        "doi:10.1159/000551126, 256 x 256."
+    )
+    for place, kind in (("a_scans", "P"), ("export_pixels", "D")):
+        entry = EVIDENCE["plex_3mm"][place]
+        assert entry.startswith(f"{kind}: ") and read in entry, place
+        (on_the_files,) = re.findall(r"are (\d+) x (\d+) pixels", entry)
+        assert on_the_files == (str(record.export_pixels),) * 2
+        assert re.findall(IN_BRACKETS, entry.split("Read on the files")[1]) == [
+            AROMA.split("(")[1].rstrip(")")
+        ]
+        # the two other presets of that module say what they said, and the entry of
+        # plex_3mm says it as well
+        for other in ("angiovue_6mm_hd", "plex_6mm"):
+            without = EVIDENCE[other][place]
+            assert "AROMA" not in without and "Read on the files" not in without
+            assert entry.replace(f" {read}", "") == without, (place, other)
+
+
+def test_the_kinds_of_the_numbers_of_plex_3mm_are_those_that_the_document_counts() -> None:
+    """``docs/model.md`` counts the entries of ``plex_3mm`` by their kinds, in the order
+    published, derived, fitted or read, start values of experiments and assumed. The
+    bottom of its slab of the whole retina is among the assumed."""
+    kinds = [entry[0] for entry in EVIDENCE["plex_3mm"].values()]
+    counted = [kinds.count(letter) for letter in "PDFEA"]
+    assert counted == [14, 8, 18, 11, 33] and sum(counted) == len(kinds) == 84
+    model = " ".join((REPOSITORY / "docs" / "model.md").read_text(encoding="utf-8").split())
+    (stated,) = re.findall(
+        r"of the 84 of `plex_3mm`, (\d+), (\d+), (\d+), (\d+) and (\d+)\.", model
+    )
+    assert [int(count) for count in stated] == counted
 
 
 def test_what_a_preset_must_not_be_taken_to_claim() -> None:

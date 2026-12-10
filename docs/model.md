@@ -1184,8 +1184,10 @@ section 2), and not an image. The README of a dataset says what else they are no
   and binary: they are no image of an angiography or of any other device. The network of a
   field with its capillary beds is geometry as well. A model of an OCT angiography
   instrument, which is under construction, pictures such a network
-  ([section 13](#13-the-octa-instrument-as-far-as-it-is-built)): no preset of it is fitted,
-  and no picture of it has been held against a real one or judged.
+  ([section 13](#13-the-octa-instrument-as-far-as-it-is-built)): no preset of it is fitted
+  and no picture of it has been judged. Pictures of it have been measured against real ones
+  once, for one preset as it stands and with nothing fitted
+  ([validation.md](validation.md), section 7.8).
 - **A calibrated clock.** See section 3.
 
 ## 10. Known differences from real eyes
@@ -1291,11 +1293,14 @@ eyes).
 
 ### The capillary beds of a field
 
-Nobody has judged the capillary beds: no panel has seen a picture of them, and none has been
-held beside a real one. The OCTA instrument of
-[section 13](#13-the-octa-instrument-as-far-as-it-is-built) can picture a field with its
-beds; its presets are not fitted, and no picture that it made of an eye of the model has
-been measured or compared. What stands here comes from measurements on networks, each read
+Nobody has judged the capillary beds: no panel has seen a picture of them. The OCTA
+instrument of [section 13](#13-the-octa-instrument-as-far-as-it-is-built) can picture a
+field with its beds; its presets are not fitted. Pictures that it made of eyes of the model
+have been measured beside real ones once: 24 scans of eight eyes under one preset as it
+stands, against the scans of one set of one device and one site, row by row and with
+nothing fitted ([validation.md](validation.md), section 7.8). A row of that measurement is
+of the network and of the instrument together, and it is no judgement of the beds. What
+stands here comes from measurements on networks, each read
 by itself ([validation.md](validation.md), section 3.9, which has every row). "Eight eyes" are the
 3 mm fields at the fovea of the seeds 2001 to 2008, built with the defaults: a mean and its
 standard deviation between the eyes. "With every row drawn" is the same eye under the other
@@ -3223,8 +3228,11 @@ on OCTA-500.
 - **A judged picture.** A network is geometry. What an OCT angiography device would show
   of it (its slabs, its resolution, its noise, the shadows of the vessels above) is what the
   instrument of [section 13](#13-the-octa-instrument-as-far-as-it-is-built) models, with
-  presets that are not fitted. No picture of the beds, drawn or rendered, has been held
-  against a real one or judged by anyone.
+  presets that are not fitted. No picture of the beds, drawn or rendered, has been judged by
+  anyone. Rendered pictures of the beds of eight eyes have been measured against real ones
+  once, under one preset as it stands and with nothing fitted
+  ([validation.md](validation.md), section 7.8); no drawn picture has been held against a
+  real one.
 
 ## 13. The OCTA instrument, as far as it is built
 
@@ -3243,10 +3251,14 @@ not part of the repository ([validation.md](validation.md), section 7). Every on
 stood in for the network of an eye, and nothing that was found on one is a result about eyes of
 the model. Of eyes of the model one test renders one small field, an eye of a coarse plexus on
 a pattern of 100 A-scans over 1 mm, and measures nothing of its pictures but that there are
-pictures; no picture of an eye of the model has been measured against a target or held against
-a real one. No component and no model specification reads the instrument, and it changes
-nothing that sections 1 to 12 describe: the tests still hold the eye of seed 11 as it was, and
-the networks of the capillary model as they were.
+pictures. Pictures of eyes of the model have been measured against real pictures once, outside
+the package: 24 nominal scans of eight eyes under `plex_3mm` as it stands, in a field of 3 mm
+at the fovea, against 79 real scans of one set of one device and one site, with nothing fitted
+([validation.md](validation.md), section 7.8, has it row by row). No command and no test of the
+package makes that measurement, no panel has seen a picture of the instrument, and nothing about
+the realism of a picture follows from it. No component and no model specification reads the
+instrument, and it changes nothing that sections 1 to 12 describe: the tests still hold the eye
+of seed 11 as it was, and the networks of the capillary model as they were.
 
 | Module | What it gives | State |
 |---|---|---|
@@ -3283,10 +3295,15 @@ which vessel, drawn from the network as tubes in space (13.12). **What is not th
   public label set are start values, and the cut of the large-vessel label has not been set for
   pictures of this chain (13.7);
 - **a report** that holds rendered pictures against real ones, number by number, and a panel
-  that has seen a picture of the instrument;
+  that has seen a picture of the instrument. Pictures of eight eyes of the model have been
+  measured against real ones once, for one preset with its start values and one set of real
+  scans ([validation.md](validation.md), section 7.8): a first reading that was made outside
+  the package and that no command of it repeats, and not that report;
 - **eyes of a fit, of a calibration and of a report.** The command renders eyes of the model and
-  writes the truth in depth of their scenes (13.8), and no picture of one has been measured:
-  none has been rendered for a fit, a calibration or a report. The truth in depth of such eyes
+  writes the truth in depth of their scenes (13.8). No eye has been rendered for a fit, a
+  calibration or a report: the one measurement of pictures of eyes of the model rendered eight
+  of the eyes that are kept for the fit and fitted nothing on them
+  ([validation.md](validation.md), section 7.8). The truth in depth of such eyes
   was measured once, in eight scenes of the eyes 2001 to 2008 that one run wrote on one machine:
   its sizes and seconds, its reach in depth, its crossings and the faults of depth of those
   eyes, which the truth shows and counts and does not mend (13.7, 13.11, 13.12). Nothing was
@@ -3377,7 +3394,7 @@ places in um below the inner limiting membrane of the layer model. `SURFACES` na
 
 | Name | What it is | Read by |
 |---|---|---|
-| `ILM` | the inner surface: the inner limiting membrane of the layer model (depth 0), and above it where a wide vessel rises out of a thin retina | the top of every slab that begins at the inner surface; the top of the depth axis |
+| `ILM` | the inner surface: the inner limiting membrane of the layer model (depth 0), and above it where a wide vessel rises out of a thin retina | the top of every slab that begins at the inner surface; the top of the depth axis; the Zeiss rule |
 | `NFL_GCL`, `GCL_IPL` | borders of the inner layers | nothing in the chain |
 | `IPL_INL` | border of inner plexiform and inner nuclear layer | the slabs of AngioVue and Triton |
 | `INL_OPL` | border of inner nuclear and outer plexiform layer | nothing in the chain: no slab and no noise zone of the six presets is cut at it |
@@ -3386,7 +3403,21 @@ places in um below the inner limiting membrane of the layer model. `SURFACES` na
 | `RPE` | the surface that a device fits to the pigment epithelium | the Zeiss rule; the slab `retina` of PLEX Elite |
 | `BM` | Bruch's membrane | nothing in the chain |
 | `ZEISS_OPL` | `RPE` less 110 um | the slabs of PLEX Elite |
-| `ZEISS_IPL` | 0.7 of the depth of `ZEISS_OPL` | the slabs of PLEX Elite |
+| `ZEISS_IPL` | below `ILM` by 0.7 of the thickness from `ILM` to `ZEISS_OPL` | the slabs of PLEX Elite |
+
+**The two surfaces of the Zeiss rule** follow from two surfaces of a layer file. `ZEISS_OPL`
+lies 110 um above `RPE`, and `ZEISS_IPL` lies below the inner surface by 0.7 of the thickness
+from the inner surface to `ZEISS_OPL`: `ILM` + 0.7 (`ZEISS_OPL` - `ILM`), wherever the inner
+surface lies. The layer grid of a field that the package builds has its inner surface at depth
+0 at every point (a test of the fields holds that), and there `ZEISS_IPL` is 0.7 of the depth
+of `ZEISS_OPL`, which is what it was while the share was counted from depth 0: to the last
+bit, at the points of a grid and between them, and with it the bounds of every slab and of
+every noise zone of the two PLEX Elite presets, which a test holds on the layer grids of two
+eyes of the layer model. So the count from the inner surface moves no slab and no picture of a
+network that the package builds. Where an inner surface lies above depth 0, as the format
+allows where a wide vessel rises out of a thin retina (12.4), the cut lies higher than 0.7 of
+the depth of `ZEISS_OPL` by three tenths of that rise. Where the rule comes from, and what is
+not established of it, is in 13.3.
 
 `from_layer_grid(grid)` takes the arrays of the layer file of a network (`PREFIX_layers.npz`:
 the coordinates `x` and `y` of a grid over field and margin and the eleven surfaces in mm). At a
@@ -3394,9 +3425,10 @@ grid point a surface has the depth of the file, and between grid points it is bi
 without one of `z_ilm`, `z_ipl_inl`, `z_inl_opl`, `z_opl_onl`, `z_rpe` and `z_bm` is refused by
 the name of the array; the other five may be missing. A place outside the grid has no depth: it
 raises, and is not extrapolated. `flat(depths_um)` gives surfaces that lie at one depth
-everywhere, for tests and for a network that comes without a layer file. Nothing else makes
-surfaces: the inner surface of an eye depends on the vessels of the field, and only the layer
-file of a network has it. **No reflectance of a layer is read anywhere in the chain.**
+everywhere, for tests and for a network that comes without a layer file; they have `ZEISS_OPL`
+when they are given `RPE`, and `ZEISS_IPL` when they are given `ILM` and `RPE`. Nothing else
+makes surfaces: the inner surface of an eye depends on the vessels of the field, and only the
+layer file of a network has it. **No reflectance of a layer is read anywhere in the chain.**
 
 `slab_bounds(surfaces, rule, x_mm, y_mm)` gives the top and the bottom of a slab by the rule of
 a preset: each a surface and an offset in um that is added downward. Where a rule would put the
@@ -3447,6 +3479,12 @@ documents give it:
 | `volumes` | 2 | 2 | 1 | 1 | 1 | 1 |
 | `interscan_ms` | 5.0 | 5.0 | 3.7 | 3.7 | 3.5 | 3.5 |
 | `beam_fwhm_um` | 8.6 | 8.6 | 8.6 | 8.6 | 8.6 | 8.6 |
+
+The grid of `plex_3mm` was also read on files, and what is printed of it does not agree with
+them: the pictures of 79 scans of 3 mm of the AROMA data set are 300 x 300 pixels, where the
+record of that set prints 216 x 216 pixels for a scan of 3 mm and the title of Table 4 of its
+data paper 256 x 256 (Szwarcberg et al. 2026). The entries of evidence of `a_scans` and of
+`export_pixels` of that preset say all three.
 
 The other numbers of a preset are published, derived, fitted on real pictures or read from them,
 start values of experiments, or assumed (below, and 13.10). The table shows them for the three
@@ -3520,13 +3558,33 @@ The notice says what it says in one place, and this document does not repeat it.
 
 The cut of AngioVue is the default of its software (Lavia et al. 2019). The Triton presets have
 the cut of AngioVue and not the one that is published for the Topcon software; `EVIDENCE` gives
-the reason and calls the decision open (13.10). The cut of PLEX Elite is the rule of the Zeiss
-software as the record of the AROMA data set gives it. `angiovue_6mm_hd` has the removal of its
+the reason and calls the decision open (13.10). `angiovue_6mm_hd` has the removal of its
 deep slab off because the only real pictures of that pattern and slab were exported without it;
 `preset("angiovue_6mm_hd", slabs={...})` with the rule replaced gives the other. In a flat
 retina at the depths of `FLAT_DEPTHS_UM` the slabs of AngioVue and Triton are cut at 102 and 190
 um and those of PLEX Elite at 140 and 200 um. The two zones of the static noise of a preset are
 cut as its superficial and its deep slab are.
+
+**The cut of PLEX Elite is the older rule of the Zeiss software**: the deep slab ends 110 um
+above the surface fitted to the pigment epithelium, and the superficial slab ends, and the deep
+one begins, below the inner surface by 70 % of the thickness from the inner surface to there
+(13.2). The maker prints that rule for the sister device (CIRRUS HD-OCT User Manual, Models 500,
+5000, 2660021159751 Rev. A 2015-08, pages 7-25 to 7-28), and print gives it for the PLEX Elite
+9000 under its Review Software v1.6.0.21130 (Hong et al. 2020) and under "v1.7 (Native seg)"
+(Kleerekooper et al. 2020). So the two numbers are published, and their entries of evidence
+carry that letter; the letter holds for the numbers, not for their use on the real pictures
+behind the two presets. **Which rule cut those pictures is not established.** The manual of
+the PLEX Elite 9000 itself was not seen. The pictures of the AROMA data set are slabs of the
+cloud algorithm Macular Density v0.7.3 of the maker, of which print says both: that it uses
+this rule (Garg et al. 2022) and, in an article with an author of the maker, that it has a
+multilayer segmentation (Aweidah et al. 2024). The record of the set prints no rule. And how
+far the surface fitted to the pigment epithelium lies above Bruch's membrane is a share that
+the layer model assumes (12.2). The slab `retina` begins at the inner surface, as the record of
+the set has its slab of the retina begin; that it ends at the surface fitted to the pigment
+epithelium is assumed. No page that was seen ends a slab there: the record has its slab of the
+retina reach to the bottom of Bruch's membrane minus 41 microns, and the older preset of the
+maker ends its slab of the whole retina 70 um above the surface fitted to the pigment
+epithelium (page 7-27 of the manual).
 
 **The forms.** Where the evidence has not decided between two rules of the instrument, a preset
 says which of them it holds, as a word or as a number whose 0 means that the rule is off. Both
@@ -3561,7 +3619,7 @@ number: `P` published; `D` derived, from published numbers or from other numbers
 fitted; `A` assumed; and `R` read on a raw volume of a research system, which no entry has. An
 `F` or `E` entry names its data set or its experiment and the statistic that was matched. Of the
 80 numbers of `angiovue_3mm`, 15 are published, 8 derived, 18 fitted or read, 10 start values of
-experiments and 29 assumed; of the 84 of `plex_3mm`, 15, 8, 18, 11 and 32.
+experiments and 29 assumed; of the 84 of `plex_3mm`, 14, 8, 18, 11 and 33.
 
 **No preset is fitted.** Every number that a fit of the instrument is to set is a start value,
 and its entry says so (35 of the 80 entries of `angiovue_3mm`, 33 of the 84 of `plex_3mm`). The
@@ -3571,7 +3629,11 @@ ridges, their beading and the grain of wide vessels on test networks without sta
 package gives again, and a test holds it ([validation.md](validation.md), section 7.4). What an
 entry quotes of the whole chain (a rendered statistic of the background, of a deep slab, of the
 lines of motion beside the real one) has not been measured again with the chain as it is built
-here, and is to be measured again with it before anything rests on it. Twenty-three entries of
+here, and is to be measured again with it before anything rests on it. For `plex_3mm` such
+statistics were read once with the chain as it is built here, on networks of the capillary
+model, which are other networks than those of the entries, beside the real scans
+([validation.md](validation.md), section 7.8): nothing was fitted on that reading, and no
+number of an entry was changed for it. Twenty-three entries of
 `angiovue_3mm` rest on pictures of all 39 scans of ROSE-1 (Ma et al. 2021), nine of which are
 the test folder of that set, and so do four entries of `angiovue_6mm_hd` and one of each Triton
 preset, which carry such numbers: they stand as start values until they are measured again on
@@ -4941,7 +5003,7 @@ carries one (13.3), and null otherwise. The harness itself is not part of the pa
 **What a data set says of itself.** Its README is computed from the run. It says what the pictures
 are (presets, fields, scans, how the scans were drawn, what moved and how many scans had a
 displacement cut) and what they are not: pictures of a device or of a person, pictures of disease,
-gradings, anything that an ophthalmologist or a trained grader has validated. It prints the 21
+gradings, anything that an ophthalmologist or a trained grader has validated. It prints the 22
 sentences of `KNOWN_MISSES`, what the pictures are known not to show as real ones do, and for every
 preset of the run its forms, the kinds of its evidence, the numbers that the params of the run
 replaced, and the lines of `NOT_CLAIMED`; it lists the numbers of the randomiser that the params
@@ -5041,13 +5103,20 @@ growth engine, the vessel geometry, the layer model and the capillary model ran 
 defaults of the package, or with the values that the params of the run give for them, which
 `dataset.json` holds; by which rule a network draws the arterioles and venules of its eye
 (12.6), with the place in the row of a scan that says how much of the eye the rule kept; and
-that the network of a scene is made about the centre that holds its fixation offset. The 21
-known misses are those of the instrument, found on networks that stood in for those of a
-capillary model, and the README says that none was measured on a network of the capillary model
-of the package. The first of them, that the slabs of a 3 mm field hold more vessel than real
-ones where every vessel is rendered as if its blood were fast, it gives as a finding on such
-networks where it says that the networks of the data set carry no solved flow, and says that
-it was not measured on them. What the model of the vessels itself is known to miss it does not
+that the network of a scene is made about the centre that holds its fixation offset. Of the 22
+known misses, 21 are those of the instrument, found on networks that stood in for those of a
+capillary model, and the README of every data set gives them as they were found there. The last
+was found on eyes that the package grew, in the one measurement that has held pictures of eyes
+of the model against real ones ([validation.md](validation.md), section 7.8): the dark middle of
+the deep slab under `plex_3mm` (13.10). The README says of what that measurement was made, and
+that none of the points was measured again for the data set. The first point, that the slabs
+of a 3 mm field hold more vessel than real ones where every vessel is rendered as if its blood
+were fast, it gives as a finding on stand-in networks where it says that the networks of the
+data set carry no solved flow. It then says what was measured once on networks of the capillary
+model, and not on those of the data set: the share of vessel pixels by the fixed rule of the
+measures in the three slabs of `plex_3mm`, with the numbers of the rendered and of the real
+scans, that it is higher in every slab, and in each within two robust standard deviations of
+the real scans. What the model of the vessels itself is known to miss it does not
 print: it names
 [section 10](#10-known-differences-from-real-eyes) of this document, which lists the known
 differences of the arterioles and venules and of the capillary beds from real eyes, and
@@ -5057,7 +5126,10 @@ and of those of the capillary beds what 12.13 says of them and of the test parts
 sets. A test holds each of these sections, and the sentence of 12.13, against the two
 documents (`tests/test_octa_dataset.py`): a heading that moves, a section that gets another
 number or such a sentence in other words fails it until the constants at the head of
-`octa/dataset.py` say what the documents say. The data dictionary says that what a network says
+`octa/dataset.py` say what the documents say. Another test holds the numbers that a README
+gives of the one measurement, those of the dark middle and the shares of vessel pixels, against
+the rows of [validation.md](validation.md), section 7.8. The data dictionary says that what a
+network says
 of its eye, the columns `anat_<name>` and `trait_<name>` of `eyes.parquet`, is in the units of
 the model that made the network: a network of the capillary model gives the traits that the
 growth engine drew for the eye (lengths in mm, ratios in radii of the disc) and those of its
@@ -5210,8 +5282,10 @@ across each vessel):
 
 - A picture is no longer black where no vessel is seen: tissue shows the static noise of its two
   zones, and every statistic that depends on the background (the black pixels, the level of the
-  avascular zone, the gap beside a capillary) can be read. None of them has been held against a
-  real picture with this chain, and the levels are start values of the presets.
+  avascular zone, the gap beside a capillary) can be read. For `plex_3mm` they have been held
+  against real pictures once with this chain, on pictures of eight eyes of the model
+  ([validation.md](validation.md), section 7.8, has each row), and for no other preset. The
+  levels are start values of the presets.
 - A deeper slab shows the copies of the vessels above it. The phantom has no vessel in its deep
   slab: what the deep picture shows under a vessel is what the removal of projections leaves of
   its tail, the tail weight times the residue of the preset (0.61 and 0.26 on `plex_3mm`), times
@@ -5260,12 +5334,19 @@ and what else was measured on it, with what is met and what is not, are in
 | Labels from the truth | every label is drawn from the network and the record of a shot; `visible` is the most that a scan can show; a grader is a policy | a label that is detected in a picture has the errors of the detector, and a label that is called what a grader draws needs a model of the grader, which is a record that can be fitted and is not fitted yet |
 | Fits on development parts only | a number that was measured on all scans of a set whose test part is used for testing is marked as a start value | a method that is trained on pictures of a preset fitted on test pictures has seen the test part |
 
-**Known not to show what real pictures show.** `dataset.KNOWN_MISSES` lists 21 points, which the
-README of every data set prints. Each stands for a finding of the experiments with which the
-instrument was designed, on networks that stood in for those of a capillary model: none was
-measured on a network of the capillary model of the package, and but for the bench (points 8
-and 15, [validation.md](validation.md), section 7.3) none was measured again with this
-package. In short: the brightness of capillaries against wide vessels and the fullness
+**Known not to show what real pictures show.** `dataset.KNOWN_MISSES` lists 22 points, which the
+README of every data set prints. All but the last stand for findings of the experiments with
+which the instrument was designed, on networks that stood in for those of a capillary model,
+and are given as they were found there. With this package the bench measured two of them again
+(points 8 and 15, [validation.md](validation.md), section 7.3), and the one measurement of
+pictures of eyes of the model against real ones read rows that belong to several others, for
+`plex_3mm` alone and on networks of the capillary model: the share of vessel pixels of a slab,
+its black pixels, the closed share and the beading of the capillary bed, the width of capillary
+ridges and the lines that motion leaves ([validation.md](validation.md), section 7.8, has each
+with its numbers). No point was reworded for that reading, which is of one preset as it stands
+and fitted nothing. The last point is of eyes that the package grew, and has a paragraph of its
+own below. In short, of the first 21: the brightness of capillaries against wide vessels and
+the fullness
 of a slab are not met together, nor the beading of capillaries and the grain of wide vessels,
 nor the slab of both complexes with the two single slabs; the deep slabs of the AngioVue and
 Triton presets are too full; the share of black pixels is far off on three presets; the mix of
@@ -5278,17 +5359,43 @@ scans of one eye beyond noise, motion and settings is not modelled. No panel has
 picture of this instrument; pictures of two earlier forms of the chain were told from real ones
 at once, by judges that were AI vision models, not ophthalmologists or trained graders.
 
+**The dark middle of the deep slab of a PLEX Elite preset.** The last of the known misses is of
+eyes that the package grew. Under `plex_3mm` the deep slab of such an eye has a wider dark
+middle than the real pictures that it was held against: the vessel nearest to the centre of
+that middle lies 801 um from it in the median of 24 rendered pictures of eight eyes, and 528 um
+in the median of 79 real scans of 3 mm of the AROMA data set, which are of one PLEX Elite 9000
+([validation.md](validation.md), section 7.8, has the measurement, its scope and the other rows
+that say the same). The cause, as far as it is known, is geometry. It was computed on the
+networks of the same eight eyes, with nothing rendered (medians over the eight eyes, with the
+least and the most). The deep bed of the model begins 363 um (246 to 419) from the centre of the
+avascular zone, and out to about 0.9 mm its lumens lie above the top of the deep slab, which the
+rule of the preset puts at `ZEISS_IPL` (13.3): by 36 um at 0.35 to 0.40 mm, by 19 um at 0.6 mm,
+by 4 um at 0.8 mm and by 0.3 um at 0.85 to 0.90 mm. Farther out they lie below it, by 5.9 um at
+1.0 mm and by 13.5 um at 1.45 to 1.5 mm. A lumen above that top is in the superficial slab. So
+the first lumen that the deep slab holds lies 761 um (677 to 819) from that centre, and half of
+the length of the capillaries of the deep bed in a ring of 50 um lies in the slab from 880 um
+(834 to 934) on. The bed meets the top at a flat angle: a micrometre of the depth of the top
+moves that radius by about 20 um (19.5; 15.9 to 21.7). These are numbers of the networks of the
+model, and they do not say whether it is the top of the slab or the depth of the bed that
+differs from real eyes: which rule cut the real pictures is not established (13.3), how far the
+surface fitted to the pigment epithelium lies above Bruch's membrane is a share that the layer
+model assumes (12.2), and no number of a preset or of the model was changed for it. `plex_6mm`
+cuts its deep slab by the same rule and was not measured.
+
 **Assumed, by the evidence of the presets** (each is an `A` entry): the speed `flow_v_ref`; the
 travel of the beam, `scan_duty`; that the lumen scatters and not the column of red cells
 (`scatter_inset_um` 0); the beam of Triton and of PLEX Elite, carried from AngioVue;
-`flow_coupling`; the cut of Triton; a straight display; the repeats of PLEX Elite at 6 mm, which
+`flow_coupling`; the cut of Triton; the bottom of the slab `retina` of PLEX Elite (13.3); a
+straight display; the repeats of PLEX Elite at 6 mm, which
 were not found in the publications (repeats are recorded and read by nothing); the steps and
 holds of an event of motion; the sizes of every artifact that the randomiser draws. **Known not
 to be right, by the same evidence:** `interscan_ms` of `angiovue_6mm_hd` and of `plex_6mm` is
 the value of the 3 mm pattern and is not derived from their A-scans; `removal_residue` of
 `plex_6mm` is carried from `plex_3mm` and is too small there; the motion numbers of the Triton
-presets give too many bright lines. The slab `retina` of PLEX Elite, its slab `all` and the slab
-`all` of Triton have not been held against a real picture.
+presets give too many bright lines. The slab `retina` of `plex_3mm` was held against real
+pictures once, on pictures of eight eyes of the model ([validation.md](validation.md), section
+7.8); that of `plex_6mm`, the slab `all` of PLEX Elite and the slab `all` of Triton have not
+been held against a real picture.
 
 **Constants of the chain that no preset holds**, and that have no entry of evidence: the
 reflectance at which flow is lost (one decade below the median scan, from half a decade on) and
@@ -6047,6 +6154,10 @@ are cited for their label sets.
 
 - Abu-Yaghi NE et al. 2022. Biomed Res Int 2022:7286252. doi:10.1155/2022/7286252
 - Arthur E et al. 2019. Invest Ophthalmol Vis Sci 60:1833-44. doi:10.1167/iovs.18-25294
+- Aweidah H et al. 2024. J Clin Med 13(22):6879. doi:10.3390/jcm13226879
+- Carl Zeiss Meditec. CIRRUS HD-OCT User Manual, Models 500, 5000. 2660021159751 Rev. A,
+  2015-08 (the manual of the sister device of the PLEX Elite 9000; pages 7-25 to 7-28 have
+  the slab rule of 13.3)
 - Chan G et al. 2012. Invest Ophthalmol Vis Sci 53:5502-14. doi:10.1167/iovs.12-10265
 - Chan-Ling T et al. 2004. Invest Ophthalmol Vis Sci 45:2020-32. doi:10.1167/iovs.03-1169
 - Chui TY et al. 2012. Optom Vis Sci 89:602-10. doi:10.1097/OPX.0b013e3182504227
@@ -6061,6 +6172,7 @@ are cited for their label sets.
 - Feist RM et al. 1992. Am J Ophthalmol 113:664-8. doi:10.1016/s0002-9394(14)74791-9
 - Gabriele ML et al. 2007. Invest Ophthalmol Vis Sci 48:3154-60. doi:10.1167/iovs.06-1416
 - Gao SS et al. 2016. Invest Ophthalmol Vis Sci 57:4485-92. doi:10.1167/iovs.16-20080
+- Garg I et al. 2022. Ophthalmol Sci 2(2):100144. doi:10.1016/j.xops.2022.100144
 - Gariano RF, Iruela-Arispe ML, Hendrickson AE. 1994. Invest Ophthalmol Vis Sci 35:3442-55.
 - Garrity ST et al. 2017. Invest Ophthalmol Vis Sci 58:5548-55. doi:10.1167/iovs.17-22036
 - Giarratano Y et al. 2020. Transl Vis Sci Technol 9(13):5. doi:10.1167/tvst.9.13.5 (55
@@ -6070,6 +6182,7 @@ are cited for their label sets.
   [validation.md](validation.md), section 1, says what is known of the terms of the data)
 - Hao J et al. 2022. IEEE Trans Med Imaging 41:3969-80. doi:10.1109/TMI.2022.3202183 (the
   ROSE-O dataset; [validation.md](validation.md), section 1, has the terms of its use)
+- Hong J et al. 2020. Acta Ophthalmol 98(5):e570-e578. doi:10.1111/aos.14327
 - Hood DC et al. 2008. J Glaucoma 17:519-28. doi:10.1097/IJG.0b013e3181629a02
 - Huang G, Gast TJ, Burns SA. 2014. Invest Ophthalmol Vis Sci 55:5952-61. doi:10.1167/iovs.14-14893
 - Hwang Y et al. 2023. Biomed Opt Express 14:2658-77. doi:10.1364/BOE.488103
@@ -6079,6 +6192,7 @@ are cited for their label sets.
 - Jonas RA et al. 2015a. PLoS One 10(9):e0138701. doi:10.1371/journal.pone.0138701
 - Jonas RA et al. 2015b. PLoS One 10(11):e0141771. doi:10.1371/journal.pone.0141771
 - Justice J, Lehmann RP. 1976. Arch Ophthalmol 94:1355-8. doi:10.1001/archopht.1976.03910040227015
+- Kleerekooper I et al. 2020. Front Neurol 11:604049. doi:10.3389/fneur.2020.604049
 - Knudtson MD et al. 2003. Curr Eye Res 27:143-9. doi:10.1076/ceyr.27.3.143.16049
 - Kolb H. Simple Anatomy of the Retina. Webvision (webvision.pitt.edu).
 - Lavia C et al. 2019. Retina 39:247-58. doi:10.1097/IAE.0000000000002413
@@ -6102,6 +6216,9 @@ are cited for their label sets.
 - Shiihara H et al. 2018. Sci Rep 8:10143. doi:10.1038/s41598-018-28530-7
 - Stanton AV et al. 1995. J Hypertens 13:1724-8.
 - Su JP et al. 2016. J Biomed Opt 21(8):086015. doi:10.1117/1.JBO.21.8.086015
+- Szwarcberg L et al. 2026. Ophthalmic Res 69(1):105-119. doi:10.1159/000551126 (the data
+  paper of the AROMA data set, doi:10.5281/zenodo.18258095;
+  [validation.md](validation.md), section 1, has the terms of the set)
 - Tam J, Martin JA, Roorda A. 2010. Invest Ophthalmol Vis Sci 51:1691-8. doi:10.1167/iovs.09-4483
 - Wang Q et al. 2020. BMC Ophthalmol 20:49. doi:10.1186/s12886-019-1296-6
 - Weinberg D, Dodwell DG, Fern SA. 1990. Am J Ophthalmol 109:298-302. doi:10.1016/s0002-9394(14)74554-4

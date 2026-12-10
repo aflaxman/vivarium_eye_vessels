@@ -5886,10 +5886,13 @@ truth of a stand-in network of the tests (`tests/test_octa_truth.py`), which hol
 numpy held to its baseline instructions. On the one machine that wrote the eight scenes of the
 eyes 2001 to 2008, every truth drawn again from the four files of its network in a fresh
 process had the digest of the row of its scene, also with the groups of instructions that
-this numpy can switch off switched off, down to its baseline. No second machine has run any
-of them. The promise is about
-drawing the arrays from the files of a network: a network that a generator grows would differ in
-its last digits between processors, as a node table does (section 8), and so would its truth.
+this numpy can switch off switched off, down to its baseline. The four stored digests have since
+held on other machines as well: the three test jobs of the build on GitHub at commit 5aefbd0,
+each on a hosted machine of its own, passed every test of the two files, on Python 3.11 with
+numpy 2.4.6 and on Python 3.12 and 3.13 with numpy 2.5.5. The truths of the eight scenes were
+drawn again on no second machine. The promise is about drawing the arrays from the files of a
+network: a network that a generator grows would differ in its last digits between processors, as
+a node table does (section 8), and so would its truth.
 
 **The grid.** A volume has the axes (depth, row, column), so `array[k]` is an en face plane.
 Across it has the A-scans of the scene at rest: `a_scans` rows and as many columns at the pitch

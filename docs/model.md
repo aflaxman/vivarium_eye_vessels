@@ -4751,10 +4751,11 @@ drawn while the rule was designed, and says which.
   each other: section 10 has the sizes on the eyes 2001 to 2008 (the lumen that arteries and
   veins share there, and the crossings in another order than the eye planned). A field on the
   nerve head needs more depth cells than the standard axis has, 96 in five of the eight eyes and
-  112 in three at 3 mm, for lumens that reach 433 to 510 um below the membrane, and the measures
-  of its truth are the largest step of its scene (13.11). A label about the disc is not to be
-  used as the truth of an eye there, which the README of a data set says. Known, counted and not
-  mended.
+  112 in three at 3 mm, for lumens that reach 433 to 510 um below the membrane. The measures of
+  its truth were the largest step of its scene while a drawing of theirs named the piece of
+  every voxel, and are not since they draw the lumen alone (13.11, which says by device which
+  step is the largest then). A label about the disc is not to be used as the truth of an eye
+  there, which the README of a data set says. Known, counted and not mended.
 - *`shown` laid on the truth as a mask takes the lower part of every wide vessel.* By the rule
   of the instrument an A-scan sees the first `looks_max` looks of blood and no more (13.5), so a
   scan shows the upper part of a long column of lumen. Of the voxels of the hard label, a scan
@@ -5200,10 +5201,11 @@ What only the tables of a network, a scene or a scan can say ends the command wi
 whose tables cannot be read or that does not hold the field of its scene, an eye that is not
 finished, a scene whose truth in depth cannot be drawn (a field at the edge of its network,
 lumens that need a depth axis of more than 128 cells, a truth that is not of one mind, a network
-that the exchange format refuses, pieces that lie on each other in more places than the count of
-the vessels through each other looks at), labels that are refused, a data set that is not what
-its documents say, and a scene, its truth or a scan that runs out of memory, which is said in
-one sentence with the preset and its pattern. So does what only a build of an eye or of a field
+that the exchange format refuses, more vessel about a field than the count of the vessels
+through each other asks in parts of 2 um, pieces that lie on each other in more places than that
+count looks at), labels that are refused, a data set that is not what its documents say, and a
+scene, its truth or a scan that runs out of memory, which is said in one sentence with the
+preset and its pattern. So does what only a build of an eye or of a field
 can refuse: a value with which a model of the eye makes no eye or no field (a halo below 0, a
 field that was given by its centre and does not lie on the finely meshed part of its eye), and a
 value of another kind than a model takes, as text where a number stands, which the growth engine
@@ -5220,25 +5222,40 @@ directory takes files, and until then the closing step refuses them as files wit
 
 **The bound of a pattern.** The six presets have up to 500 A-scans a side. The params of a run
 can give a preset any pattern, and a scene, a scan and its labels take memory with the square of
-its side and of the side of the picture. The bounds of 512 A-scans and of 1,024 pixels are what
-keeps a process within the 2 GB of the machine on which the package is built: at them, a scene
-of 6 mm of a dense stand-in network (430,000 pieces), two of its scans and their labels took 1.7
-GB with a device of one volume (`plex_6mm`) and 1.9 GB with one of two (`angiovue_6mm_hd`),
-before a scene had a truth in depth. With it, a test holds the device of two volumes under 2,048
-MB in a process of its own, on the longest depth axis that a volume may have: one capillary line
-of the network is sunk to 615 um, so that the truth, the cells and what a scan could show have
-128 depth cells. The scene, the files of its network, its truth drawn, checked, measured and
-written, the cells, the row, and then two scans with their labels and what each could show reach
-1,658 to 1,689 MB in three runs so, and the largest step is a drawing of the measures of the
-truth (13.11). That scene is a stand-in. On eyes of the model the bound was measured and is
-held by no test. A depth axis grows on the nerve head alone: to 96 or 112 cells in fields of 3
-mm on the nerve heads of the eyes 2001 to 2008. A field of 6 mm on the nerve head of the eye
-whose lumens reach deepest of the eight (2006, 112 cells), with one scan, took 1,823 MB on the
-500 A-scans a side of `plex_6mm` and 1,892 MB on 512, in the measures of its truth both times
-(one run each, on one machine). An eye whose nerve head needs more of the 128 cells was not
-measured, and a process that runs out of memory all the same ends the command with one
-sentence that names the preset and its pattern. Beyond the bounds, in the measurement of
-before the truth: 2.1 GB with 640
+its side and of the side of the picture. The bounds of 512 A-scans and of 1,024 pixels were set
+on a stand-in, which a test holds under the 2 GB that a process may take on the machine on which
+the package is built; they do not keep every scene of an eye of the model under 2 GB (below). At
+them, a scene of 6 mm of a dense stand-in network (430,000 pieces), two of its scans and their
+labels took 1.7 GB with a device of one volume (`plex_6mm`) and 1.9 GB with one of two
+(`angiovue_6mm_hd`), before a scene had a truth in depth. With it, a test holds the device of
+two volumes under 2,048 MB in a process of its own, on the longest depth axis that a volume may
+have: one capillary line of the network is sunk to 615 um, so that the truth, the cells and what
+a scan could show have 128 depth cells. The scene, the files of its network, its truth drawn,
+checked, measured and written, the cells, the row, and then two scans with their labels and what
+each could show reach 1,621 to 1,664 MB in eight runs of that test alone so, and the largest
+step is the labels of the scan out of focus; while a drawing of the measures of the truth named
+the piece of every voxel, that drawing was the largest step, and the test reached 1,657 to 1,722
+MB in eight runs made beside those (13.11). That scene is a stand-in. On eyes of the model the
+bound was measured and is held by no test. A depth axis grows on the nerve head alone: to 96 or
+112 cells in fields of 3 mm on the nerve heads of the eyes 2001 to 2008. A field of 6 mm on the
+nerve head of the eye whose lumens reach deepest of the eight (2006, 112 cells) was written with
+one scan, on one machine. With `plex_6mm`, a device of one volume, it took 1,631 and 1,654 MB on
+the 500 A-scans a side of that preset (two runs) and 1,669 to 1,700 MB on 512 A-scans with
+pictures of 512 pixels (four runs), in the labels of its scan, where the measures of its truth
+held 1,424 and 1,462 MB and 1,423 to 1,476 MB; while a drawing of the measures named the piece
+of every voxel, the measures were the largest step, with 1,827 and 1,860 MB and 1,898 to 1,927
+MB in runs made beside those (1,823 and 1,892 MB in one run each before them). With
+`angiovue_6mm_hd`, a device of two volumes, on 512 A-scans with pictures of 1,024 pixels, which
+is the pattern that the test holds on its stand-in, the same field with one scan took 2,113 to
+2,129 MB (four runs: one with the measures of before and three with those of now), in the labels
+of its scan, which was in focus and in which no A-scan was displaced: above the 2,048 MB of the
+test. So on that nerve head `plex_6mm`, on 512 A-scans with pictures of 512 pixels, stays under
+2 GB, and `angiovue_6mm_hd` at both bounds does not. In each of these scenes, the stand-in at
+the bounds and the nerve head with either device, the labels of a scan are the largest step;
+making them hold less is not done, and no bound, no label and no test was changed for what was
+measured. An eye whose nerve head needs more of the 128 cells was not measured, and a process
+that needs more memory than it may take ends the command with one sentence that names the preset
+and its pattern. Beyond the bounds, in the measurement of before the truth: 2.1 GB with 640
 A-scans and as many pixels, 2.3 GB with 768, 3.7 GB with 1,024; and with pictures of 4,096
 pixels the labels of 500 A-scans did not fit into 4 GB. A larger pattern is rendered by
 `acquire` and `labels` from Python, which have no such bound, and `truth.volume` draws a truth
@@ -5506,7 +5523,7 @@ tables and at a load of about 4.
 The tests hold the two processes of the scans under 0.9 and 2 GB, that of the labels at 3 mm under
 1.2 GB, and under 2 GB a scene of 6 mm with its truth in depth, two scans and their labels at the
 largest pattern that a data set takes (512 A-scans a side, pictures of 1,024 pixels, two volumes, on
-the 128 depth cells that a volume may have at the most: 1.66 to 1.69 GB as measured, below). A scan
+the 128 depth cells that a volume may have at the most: 1.62 to 1.66 GB as measured, below). A scan
 whose beam has another width than the last two, as a scan that is out of focus has, lays the beam
 again and costs as much as a first scan, and its labels cost what the first labels of a scene cost
 (11.2 s against 2.8 s at 3 mm). Thirty scans of one scene
@@ -5547,7 +5564,9 @@ pieces. The process that built that scene, scanned it once and made its labels t
 its peak, and one of 6 mm on the nerve head 1.4 GB, both before a scene had a truth. With it,
 the processes of the four scenes of 6 mm at the fovea in the table of eyes of the model below
 took 1,171 to 1,506 MB, each with four scans, and a field of 6 mm on the nerve head of the eye
-whose lumens reach deepest took 1,823 MB with one scan (below, and 13.8). The run that the tests
+whose lumens reach deepest took 1,631 and 1,654 MB with one scan of `plex_6mm` on its 500
+A-scans (two runs) and 2,113 to 2,129 MB with one scan of `angiovue_6mm_hd` on 512 A-scans and
+pictures of 1,024 pixels (four runs; below, and 13.8). The run that the tests
 make, an eye of a coarse plexus with one scan on 100 A-scans over 1 mm, took 13 and 14 s as a
 command, and 0.34 GB as a process of its own.
 
@@ -5568,28 +5587,41 @@ peak is that of the whole process up to that step.
 | `truth.through_each_other`: the vessels through each other, counted on the graph before a volume is drawn | 0.4 to 0.5 s (0.4 to 0.5 s) | 2.0 s (2.0 to 2.1 s) |
 | `truth.volume`: the tubes on 64 depth cells, the labels of a voxel and its layer | 1.9 s (3.0 s) | 13.9 to 18.3 s (19.8 to 35.1 s) |
 | `truth.check` | 0.2 s (0.3 s) | 0.7 to 0.9 s (1.0 to 1.8 s) |
-| `truth.measures`: every kind and every bed drawn by itself, eight drawings here | 4.1 to 4.5 s (6.1 to 9.8 s) | 29.0 to 37.4 s (49 to 104 s) |
+| `truth.measures`: every kind and every bed drawn by itself, eight drawings here, each of which then named the piece of every voxel (below) | 4.1 to 4.5 s (6.1 to 9.8 s) | 29.0 to 37.4 s (49 to 104 s) |
 | `truth.against_cells`, `truth.flipped`, `truth.digest` and, with the truth dropped, `truth.cells` | 0.4 to 0.5 s (0.5 to 1.4 s) | 1.3 to 1.5 s (2.6 to 3.2 s) |
 | the arrays of the truth; the cover of all cells | 115 MB; 92 MB | 336 MB; 268 MB |
 | peak after `truth.volume` | 461 MB | 900 to 908 MB |
-| peak after the measures, which is that of all the steps above | 530 to 537 MB | 1,204 to 1,213 MB |
+| peak after the measures, which was then that of all the steps above | 530 to 537 MB | 1,204 to 1,213 MB |
 | peak after one scan without motion more, with its labels and `truth.shown` (0.03 and 0.2 s) | 581 MB | 1,279 MB |
 
 The 3 mm scene was measured six times, five of them by the test that holds its process under 1.0
 GB and 60 s of work (`tests/test_octa_truth.py`), and the largest pattern twice. The measures
 draw the pieces of every kind, of every bed and of arteries and veins together, each group by
-itself: every piece is drawn three times in all, which is why they take two to three times as
-long as the truth (2.0 to 2.4 times in the two columns above). The numbers are those that one
-drawing would give which computes the chords of a band once and unites them by group, the three
-kinds, the five beds and arteries and veins together: that is a way to a faster truth, and it is
-not built. The count on the graph was measured after the other rows, at a load of 1 to 3: three
-times at 3 mm and twice at the largest pattern in a process that held the tables alone, where it
-found 5,041 and 19,823 pairs (the lines of the dense network cross without a node) and took 61
-to 62 MB and 136 to 144 MB above the tables, less than the arrays of a truth; and three times by
-the test of the 3 mm scene, whose process peaked at 519 to 520 MB with the count and at 523 MB
-before there was one. It is made before the truth is drawn and moves no peak of this table. The
-measures count the voxels by vessel and layer from the arrays, without a drawing, and took 4.0
-to 4.1 s in those three runs, as before. One band of 16 rows of A-scans with 8 x 8 sample lines
+itself, so every piece is drawn three times in all. In the runs of the table each of those
+drawings named the piece, the centre line, the kinds and the beds of every voxel, as a drawing
+of the truth does: the measures took two to three times as long as the truth (2.0 to 2.4 times
+in the two columns above) and set the peak of the steps. A drawing of the measures now makes the
+lumen alone (`tubes._lumen_alone`): it lays no chord on the voxels for the piece, the kinds and
+the beds of a voxel and marks no centre line, which was most of the work of a drawing. The test
+of the 3 mm scene then gave 1.7 s for the measures in each of three runs, beside 1.2 s for the
+truth drawn and checked, and a peak of its process of 475 to 476 MB, where three runs with the
+measures of before gave 2.7 to 3.6 s and 519 to 535 MB in the same hour (at a load of 1.1 to
+1.3). At the largest pattern a script that takes the steps of the test of the bound (13.8) gave
+14 to 18 s for the measures on 64 cells (three runs; 27 to 30 s before) and 15 and 21 s on 128
+cells (two runs; 36 and 32 s before), where the volume of the truth took 11 to 16 s; the
+megabytes of those runs are in the paragraphs on a data set below. These are other scripts and
+another load than those of the table, whose rows they do not continue. The numbers are those
+that one drawing would give which computes the chords of a band once and unites them by group,
+the three kinds, the five beds and arteries and veins together: that is a way to faster measures
+still, and it is not built. The count on the graph was measured after the other rows, at a load
+of 1 to 3: three times at 3 mm and twice at the largest pattern in a process that held the
+tables alone, where it found 5,041 and 19,823 pairs (the lines of the dense network cross
+without a node) and took 61 to 62 MB and 136 to 144 MB above the tables, less than the arrays of
+a truth; and three times by the test of the 3 mm scene, whose process peaked at 519 to 520 MB
+with the count and at 523 MB before there was one. It is made before the truth is drawn and
+moves no peak of this table. The measures count the voxels by vessel and layer from the arrays,
+without a drawing, and took 4.0 to 4.1 s in those three runs, as before; they take 1.7 s since
+their drawings make the lumen alone. One band of 16 rows of A-scans with 8 x 8 sample lines
 is what stands beside the arrays while they are drawn. No file was packed or written in these
 runs, and the network lists no crossing.
 
@@ -5636,7 +5668,7 @@ the beam of the preset. A run now takes the scans of a scene that are in focus f
 scene let go of what it keeps for beams before each of the others (13.8), and the measures of a
 truth let go of two maps of truth values before the tubes are drawn again, and of the lumen of a
 bed before the next bed is drawn. With both the same script gave 1,679 MB in that drawing of the
-measures, which is now the largest step, 1,538 MB in the labels of the first scan and 1,605 MB
+measures, which was then the largest step, 1,538 MB in the labels of the first scan and 1,605 MB
 in those of the second; and on the standard axis of 64 cells 1,244 MB in the drawing and 1,586
 MB in the labels of the second scan, the largest step there. The test alone reached 1,960, 1,963
 and 1,967 MB in three runs before and 1,658, 1,688 and 1,689 MB in three runs after (191 to 217
@@ -5646,13 +5678,37 @@ before and 1,617 MB after, one run each. No byte of a file changed by it: not in
 that run but the seconds of its steps, not in the seven files of the scene as the script writes
 them, and not in the files of two small data sets of eight drawn scans a scene, on a device of
 one volume and on one of two, in which three scenes of four had a scan out of focus that was
-taken later than its number says. The files of the scene of the test, which is no eye: 7.2 MB
-for the truth (965,881 voxels with lumen in 64 depth cells), 4.4 MB for the cells and 7.7 MB for
-the four files of the network. On the small pattern of the tests (`plex_3mm` on 100 A-scans of
-10 um over 1 mm, a stand-in of 20,008 pieces): 0.31 MB for the truth, 0.19 MB for the cells,
-0.81 MB for the network and 0.02 MB for what a scan could show, beside 0.24 MB of labels a scan;
-the files of a scene take 1.0 to 1.3 s there (`truth` in `times/<id>.json`) and what a scan
-could show 5 ms (`shown`).
+taken later than its number says.
+
+The measures then drew every kind and every bed as its lumen alone (`tubes._lumen_alone`). A
+drawing that names the piece, the centre line, the kinds and the beds of every voxel lays 13
+bytes on a voxel at its return (416 MB for this scene, 364 MB for the nerve head of eye 2006 on
+512 A-scans and 112 cells) and, while a band of rows is drawn, the chords of every piece on the
+cells for those names: such a call asked for up to 592 MB at one time for the capillaries of
+this scene and for up to 656 MB for the bed of the drawn vessels of that nerve head (megabytes
+of 2^20 bytes, as tracemalloc counts what is asked for). The lumen alone is 2 bytes a voxel, and
+no chord is laid for a name: beside the arrays that they are given, the measures of a small
+network on 128 cells asked for 15.4 bytes a voxel at one time before and for 4.1 after. Two runs
+each of a script that takes the steps of the test gave 1,685 and 1,723 MB in the measures before
+and 1,368 and 1,397 MB after, and the labels of the second scan are the largest step again
+(1,622 and 1,674 MB); on the standard axis the measures held 1,273 to 1,283 MB before and 1,079
+to 1,114 MB after, under the labels of the second scan (1,621 to 1,623 MB and 1,622 to 1,648 MB,
+three runs each). The test alone reached 1,657 to 1,722 MB in eight runs before and 1,621 to
+1,664 MB in eight runs after (112 to 169 s and 113 to 142 s of the test, at a load of 0.9 to
+1.5). No number of a row and no byte of a file changed by it but the seconds of the steps: not
+in the seven files of the scene of the test, on 128 and on 64 cells, and not in the files of
+seven scenes of eye 2006 (3 mm at the fovea with `plex_3mm` as a left and as a right eye, 3 mm
+on the nerve head, 6 mm at the fovea with `plex_6mm`, and 6 mm on the nerve head with `plex_6mm`
+on 500 and on 512 A-scans and with `angiovue_6mm_hd` on 512 A-scans and pictures of 1,024
+pixels) and of one of eye 2003 (6 mm on the nerve head with `angiovue_6mm_hd`, from the files of
+its network).
+
+The files of the scene of the test, which is no eye: 7.2 MB for the truth (965,881 voxels with
+lumen in 64 depth cells), 4.4 MB for the cells and 7.7 MB for the four files of the network. On
+the small pattern of the tests (`plex_3mm` on 100 A-scans of 10 um over 1 mm, a stand-in of
+20,008 pieces): 0.31 MB for the truth, 0.19 MB for the cells, 0.81 MB for the network and 0.02
+MB for what a scan could show, beside 0.24 MB of labels a scan; the files of a scene take 1.0 to
+1.3 s there (`truth` in `times/<id>.json`) and what a scan could show 5 ms (`shown`).
 
 **On eyes of the model.** The eight scenes of the eyes 2001 to 2008 that one run of the command
 wrote without networks, one process an eye, on a machine of four cores that other jobs shared,
@@ -5679,7 +5735,13 @@ tables and documents of a data set take 0.26 to 0.27 MB. A later scan of a scene
 s and its labels 4 to 7 s at 3 mm, and 1.9 to 16 s and 10 to 44 s at 6 mm, the most for a scan
 that moved, for which the beam is laid again where its A-scans read. The truth is 25 to 34 % of
 the seconds of a scene of 6 mm with four scans, and the closing step of a data set took 2.3 to
-4.0 s.
+4.0 s. The seconds of the truth in this table, and the peak of the scene on the nerve head, are
+of measures whose drawings named the piece of every voxel; the eight scenes were not written
+again since the measures draw the lumen alone. On eye 2006 with one scan, everything of the
+truth of a scene then took 5.5 to 7.2 s at 3 mm at the fovea (four runs; 6.6 to 7.9 s before),
+14 s at 3 mm on the nerve head (18 s before), 40 s at 6 mm at the fovea with `plex_6mm` (56 s
+before) and 74 and 75 s at 6 mm on the nerve head with `plex_6mm` on its 500 A-scans (111 and
+115 s before).
 
 By step, in runs of the command with its steps wrapped, where a peak is what the process held at
 the most during a step: at 3 mm at the fovea the volume of the truth took 1.5 s and its measures
@@ -5687,15 +5749,38 @@ the most during a step: at 3 mm at the fovea the volume of the truth took 1.5 s 
 On the nerve head, on 112 cells, the volume took 6.4 s and the measures 19.5 s, and the measures
 were the largest step (861 MB). At 6 mm with `plex_6mm` the volume took 27 s and the measures 61
 s, three fifths of everything of the truth of the scene, and the labels of a scan were the
-largest step again (1,511 MB, the measures 1,392 MB). A field of 6 mm on the nerve head, which
-the command takes, was written apart from the eight scenes for the eye whose lumens reach
-deepest (2006, 112 depth cells), with one scan: the largest step held 1,823 MB on the 500
-A-scans a side of `plex_6mm` and 1,892 MB on 512, the largest pattern that a data set takes.
-Both times it was the measures of the truth (100 and 151 s), where the labels of the scan held
-1,621 and 1,662 MB. That lies under the 2,048 MB which a test holds on a stand-in, and it is
-measured on one eye: a nerve head that needs more of the 128 depth cells was not met (13.8). The
-measures draw every piece three times; the one drawing that would give the same numbers is not
-built.
+largest step again (1,511 MB, the measures 1,392 MB). Those runs were made while a drawing of
+the measures named the piece of every voxel, with four scans and at the load of the table. Since
+the measures draw the lumen alone, the same was measured on eye 2006 with one scan, at a load of
+1 to 2 where it was noted, each time with the measures of before beside it; a megabyte of those
+runs is 2^20 bytes. At 3 mm at the fovea with `plex_3mm` the measures take 2.0 to 2.7 s and hold
+534 to 558 MB (four runs; 3.1 to 3.5 s and 571 to 593 MB before), and the largest step is the
+labels of the scan (660 to 680 MB). On the nerve head at 3 mm, on 112 cells, the measures take
+5.2 s and hold 675 MB, and the largest steps are the packing of a file (785 MB) and the labels
+of the scan (779 MB); before, the measures were the largest step, with 885 MB in 10.2 s (one run
+each). At 6 mm at the fovea with `plex_6mm` the measures take 18 s and hold 1,084 MB (33 s and
+1,286 MB before), under the labels of the scan (1,468 MB, and 1,457 MB before; one run each). A
+field of 6 mm on the nerve head, which the command takes, was written for that eye, whose lumens
+reach deepest of the eight (112 depth cells). With `plex_6mm`, a device of one volume, the
+largest step is the labels of the scan, with 1,631 and 1,654 MB on the 500 A-scans a side of
+that preset (two runs) and 1,669 to 1,700 MB on 512 A-scans with pictures of 512 pixels (four
+runs), where the measures of the truth hold 1,424 and 1,462 MB and take 36 and 33 s on 500
+A-scans, and 1,423 to 1,476 MB and 40 to 42 s on 512; while a drawing of theirs named the piece
+of every voxel the measures were the largest step both times (1,827 and 1,860 MB and 72 and 77 s
+on 500 A-scans, 1,898 to 1,927 MB and 136 to 146 s on 512; 1,823 and 1,892 MB, in 100 and 151 s,
+in one run each before those). That lies under the 2,048 MB which a test holds on a stand-in.
+With `angiovue_6mm_hd`, a device of two volumes, on 512 A-scans with pictures of 1,024 pixels,
+which is the pattern that the test holds on its stand-in, the same field with one scan took
+2,113 to 2,129 MB (four runs: one with the measures of before and three with those of now), in
+the labels of its scan, which was in focus and in which no A-scan was displaced: above the 2,048
+MB of the test, with the measures of before as with those of now (they hold 1,437 to 1,455 MB
+and take 43 to 51 s there, where they held 1,904 MB and took 148 s). And with `angiovue_6mm_hd`
+on the 400 A-scans of that preset, on the nerve head of eye 2003 (112 cells), the largest step
+is what a scan could show (`truth.shown`: 1,533 and 1,598 MB in two runs, the measures 1,103 and
+1,161 MB; 1,512 MB in one run before, when the measures held 1,427 MB). All of this is measured
+on two eyes, on one machine: a nerve head that needs more of the 128 depth cells was not met
+(13.8). The measures draw every piece three times, each time as its lumen alone; the one drawing
+that would give the same numbers is not built.
 
 The lines of code of the section "The truth in depth" of a README, run alone in a process, took
 2.6 to 6.0 s and 588 MB for the data set of 3 mm at the fovea, 876 MB for the nerve head, 956 MB
@@ -6137,7 +6222,7 @@ solved flow; a truth of an eye whose nerve head needs more than 112 depth cells,
 at the largest pattern; the rows of the two drawn vessels of a crossing in the description of a
 network, with which they would not have to be found by geometry; a count of vessels that run
 inside each other without their axes crossing in the plane where neither is drawn, with the
-place of every fault, which no count gives; and measures of the truth that hold less memory, as
+place of every fault, which no count gives; and measures of the truth that take less time, as
 one drawing that unites the chords by group would (13.11). Not built, and nothing of it is in a
 data set: a volume of signal, which would be of a scan and have folders of its own
 (`tubes.shares` already takes another depth step and the shifts of a scan, so that the truth on

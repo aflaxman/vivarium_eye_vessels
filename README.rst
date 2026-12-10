@@ -651,7 +651,7 @@ process while the tests that measure the real labels take theirs. With nothing i
 as the build on GitHub runs them, all tests as one process held 2.4 GB at the peak in one run
 on the same machine (4,421 passed and 143 skipped of the 4,564 tests that the suite then had,
 in 44 minutes). As three processes the tests took 1.4, 1.6 and 1.6 GB in the run of 62
-minutes, and one process that a test of the first starts 1,658 to 1,689 MB in three runs of
+minutes, and one process that a test of the first starts 1,621 to 1,664 MB in eight runs of
 that test alone, with the truth of its scene on the most depth cells that a volume may have,
 which the test holds under 2,048 MB. The second command leaves out the two files of the
 measures of the instrument, which the first runs::

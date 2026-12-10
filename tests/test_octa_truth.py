@@ -26,6 +26,7 @@ import math
 import os
 import subprocess
 import sys
+import tracemalloc
 import warnings
 from collections.abc import Iterator, Mapping, Sequence
 from pathlib import Path
@@ -1743,7 +1744,8 @@ def test_every_number_of_a_row_is_that_of_nine_drawings_over_the_whole_axis() ->
     the last bit and of the same type: for the shared eye; with lumen in the first and
     in the last cell of an axis that has grown at both ends, and with pieces of every
     kind that no sample line meets; without a kind and without two beds; on axes of 80
-    and of 96 cells; and for the arrays of an eye that is written as a left eye, whose
+    and of 96 cells; with more units of lumen in a group, in a layer and in the truth
+    than 32 bits hold; and for the arrays of an eye that is written as a left eye, whose
     layers are turned back before a drawing in the frame of the eye is laid on them."""
     eye = the_eye()
     nodes, segments, meta, grid = eye
@@ -1809,17 +1811,41 @@ def test_every_number_of_a_row_is_that_of_nine_drawings_over_the_whole_axis() ->
     assert axis_of(arrays) == (truth.FIRST_CELL, truth.CELLS + 2 * truth.BLOCK_CELLS)
     assert expected["last_lumen_cell"] == 95 and expected["pieces_without_a_line"] == 0
 
+    # more units than 32 bits hold: ten level veins of 120 um in pieces of 200 um, five
+    # side by side on each of two levels below the last surface. The veins, arteries and
+    # veins together, the bed of the drawn vessels and its lowest layer hold 4.6
+    # thousand million units each, as the truth does, where 2^32 is 4.3. A field on
+    # the nerve head of a grown eye has two to three times as many in that bed
+    wide: list[Planted] = [
+        ([(0.2 * n, 0.2 * across, depth_um) for n in range(-4, 5)], 120.0, VEIN, True)
+        for depth_um in (400.0, 530.0)
+        for across in range(-2, 3)
+    ]
+    nodes, segments, meta = graph(wide)
+    veins = (nodes, segments, {**meta, "crossings": []}, flat_layer_grid(meta["field"]))
+    arrays, drawn, expected = held_to_nine_drawings(veins, True)
+    assert axis_of(arrays) == (truth.FIRST_CELL, truth.MOST_CELLS)
+    of_veins = drawn["vein"][0]
+    assert of_veins == drawn["artery and vein"][0] == drawn["bed1"][0] > 2**32
+    assert expected["lumen_units_by_bed_and_layer"][1] == [0] * 11 + [of_veins]
+    assert expected["lumen_units"] == of_veins > expected["lumen_units_in_vessel"] > 2**32
 
-def test_a_drawing_of_the_measures_lays_the_lumen_alone_on_the_voxels() -> None:
+
+def test_a_drawing_of_the_measures_lays_the_lumen_alone_on_the_voxels(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     """The numbers of a row draw the pieces of nine groups again, each on every voxel
     of the truth. A drawing that names the piece, the centre line, the kinds and the
     beds of every voxel lays 12 bytes and more on each; the numbers ask the rule for
     the lumen alone, 2 bytes a voxel, and let a drawing go before the next. Beside the
     arrays that they are given they so ask for less than 8 bytes a voxel at any one
     time (about 4, most of it for the maps of truth values of their counts), for an
-    eye as it is and as a left eye is written. That is held on the most depth cells
-    that a volume may have, with thin vessels of every kind and bed, so that the
-    voxels are what counts and not the pieces."""
+    eye as it is and as a left eye is written. And when one of their nine drawings
+    begins, less than 1 byte a voxel stands of what they have asked for till then
+    (about 0.08): neither the lumen of a drawing before it nor a map of truth values
+    of the counts. That is held on the most depth cells that a volume may have, with
+    thin vessels of every kind and bed, so that the voxels are what counts and not the
+    pieces."""
     thin = [
         vessel((0.0, 0.33), 0.0, 10.0, -95.0, bed=0),
         vessel((0.0, 0.2), 0.0, 10.0, 40.0, kind=ARTERY),
@@ -1839,9 +1865,28 @@ def test_a_drawing_of_the_measures_lays_the_lumen_alone_on_the_voxels() -> None:
     groups = groups_drawn_alone(segments)
     assert all(use.any() for use in groups.values()) and len(groups) == 9
 
+    # the drawing that the numbers ask of the rule is watched: what stands of the memory
+    # that was asked for when the numbers begin, and then when each drawing begins
+    draw = tubes._lumen_alone
+    standing: list[int] = []
+
+    def watched(*asked: Any) -> tuple[np.ndarray, int]:
+        standing.append(tracemalloc.get_traced_memory()[0])
+        return draw(*asked)
+
+    def numbers_of(given: Mapping[str, np.ndarray]) -> None:
+        standing[:] = [tracemalloc.get_traced_memory()[0]]
+        truth.measures(*eye, given, CENTRE, FIELD_MM)
+
+    monkeypatch.setattr(tubes, "_lumen_alone", watched)
     for given in (arrays, truth.flipped(arrays)):
-        asked = traced_peak(lambda: truth.measures(*eye, given, CENTRE, FIELD_MM))
+        asked = traced_peak(lambda: numbers_of(given))
         assert asked < 8 * voxels, asked / voxels
+        at_the_start, *at_a_drawing = standing
+        assert len(at_a_drawing) == len(groups)
+        assert max(at_a_drawing) - at_the_start < voxels, (
+            np.subtract(at_a_drawing, at_the_start) / voxels
+        )
     # one drawing of the rule with its five arrays asks for more than that
     pieces, plane = truth.tubes_of(nodes, segments, CENTRE, FIELD_MM, A_SCANS)
     with_names = traced_peak(

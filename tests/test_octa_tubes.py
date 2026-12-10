@@ -9,7 +9,10 @@ sample line, an end is then narrowed by halving, and the chords are rounded, mer
 laid on the voxels one line at a time. The volume that the voxels hold against the
 union of the tubes counted on lattice points, which knows no sample line. And the chords
 of the module before their rounding against the closed form of a chord written out with
-Python's own numbers, to the last bit.
+Python's own numbers, to the last bit. Beside them the drawing that gives the lumen
+alone (``_lumen_alone``) is held to the lumen of the shares and to their count of the
+pieces that no sample line meets, to the byte, with what each of the two drawings asks
+for at one time, in bytes a voxel.
 
 The plane of most tests has 8 x 8 A-scans of 10 um with 4 x 4 sample lines each: line n
 of a side lies at 2.5 n + 1.25 um, and A-scan j holds the lines 4 j to 4 j + 3. A depth

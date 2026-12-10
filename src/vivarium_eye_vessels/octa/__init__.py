@@ -38,7 +38,11 @@ that retina. The package has no Vivarium dependency.
 - :mod:`~vivarium_eye_vessels.octa.surfaces` gives the depth of the surfaces between the
   layers at any place, from the layer file of a network (``from_layer_grid``) or as
   constants (``flat``), and the top and the bottom of a slab by the rule of a preset
-  (``slab_bounds``).
+  (``slab_bounds``). Two of its surfaces follow from others by the older slab rule of
+  the Zeiss software, by which the PLEX Elite presets cut: ``ZEISS_OPL`` lies 110 um
+  above the surface fitted to the pigment epithelium (``RPE``), and ``ZEISS_IPL`` below
+  the inner surface by 0.7 of the thickness from ``ILM`` to ``ZEISS_OPL``, which is 0.7
+  of the depth of ``ZEISS_OPL`` where the inner surface lies at depth 0.
 - :mod:`~vivarium_eye_vessels.octa.raster` draws the straight pieces of a network on a
   grid, with numpy alone: how much of every pixel lies over lumen in every depth cell of
   5 um, how much of that is moving blood, and the looks that the lumen has there by

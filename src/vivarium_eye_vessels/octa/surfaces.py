@@ -26,8 +26,11 @@ where a wide vessel rises out of a thin retina; the borders of the inner layers
 ``NFL_GCL``, ``GCL_IPL``, ``IPL_INL``, ``INL_OPL`` and ``OPL_ONL``; ``HFL_ONL`` between
 Henle's fibres and the outer nuclear layer; the external limiting membrane ``ELM``; the
 ellipsoid zone ``EZ``; ``RPE``, the surface that a device fits to the pigment epithelium;
-Bruch's membrane ``BM``. Two more follow from ``RPE`` by the rule of the Zeiss software:
-``ZEISS_OPL`` lies 110 um above it, and ``ZEISS_IPL`` at 0.7 of the depth of ``ZEISS_OPL``.
+Bruch's membrane ``BM``. Two more follow from these by the older rule of the Zeiss
+software: ``ZEISS_OPL`` lies 110 um above ``RPE``, and ``ZEISS_IPL`` lies below the inner
+surface by 0.7 of the thickness from ``ILM`` to ``ZEISS_OPL``. Where the inner surface
+lies at depth 0, as in the layer file of every field that the package builds, that is
+0.7 of the depth of ``ZEISS_OPL``.
 
 Places are mm in the frame of the growth engine (fovea at the origin, disc at positive
 x, +y superior). Depths are um below the inner limiting membrane of the layer model at
@@ -61,14 +64,25 @@ _ARRAYS: dict[str, str] = {
     "RPE": "z_rpe",
     "BM": "z_bm",
 }
-# The rule of the Zeiss software, as the record of the AROMA data set gives it: its outer
-# plexiform surface lies this far above the surface fitted to the pigment epithelium, and
-# its inner plexiform surface at this share of the depth of that one.
+# The older rule of the Zeiss software, which its maker prints for the sister device of
+# the PLEX Elite 9000 (CIRRUS HD-OCT User Manual, Models 500, 5000, 2660021159751 Rev. A
+# 2015-08, pages 7-25 to 7-28) and which print gives for the PLEX Elite 9000 itself under
+# its Review Software v1.6.0.21130 (Hong et al. 2020, doi:10.1111/aos.14327) and under
+# "v1.7 (Native seg)" (Kleerekooper et al. 2020, doi:10.3389/fneur.2020.604049): the
+# outer plexiform surface lies this far above the surface fitted to the pigment
+# epithelium, and the inner plexiform surface below the inner surface by this share of
+# the thickness from the inner surface to that one. The manual of the PLEX Elite 9000
+# was not seen. Whether the real pictures behind the PLEX Elite presets were cut by this
+# rule is not established: the evidence of the presets says what is known of it.
 _ZEISS_OPL_ABOVE_RPE_UM = 110.0
 _ZEISS_IPL_SHARE = 0.7
-_FROM_RPE = ("ZEISS_OPL", "ZEISS_IPL")
+# The surfaces of the rule, each with the surfaces of a layer file that it follows from.
+_FOLLOWS_FROM: dict[str, tuple[str, ...]] = {
+    "ZEISS_OPL": ("RPE",),
+    "ZEISS_IPL": ("ILM", "RPE"),
+}
 
-SURFACES: tuple[str, ...] = (*_ARRAYS, *_FROM_RPE)
+SURFACES: tuple[str, ...] = (*_ARRAYS, *_FOLLOWS_FROM)
 
 # The surfaces without which the slabs of the presets and the depth axis of a scene
 # cannot be made. A layer file from before the exchange format had ``z_ilm`` and ``z_bm``
@@ -117,19 +131,22 @@ class Surfaces:
             raise ValueError(
                 f"Unknown surface {name!r}. surfaces.SURFACES has: {list(SURFACES)}."
             )
-        of_file = "RPE" if name in _FROM_RPE else name
-        if of_file not in self._depths:
-            reason = "" if of_file == name else f", which follows from {of_file!r}"
+        of_file = _FOLLOWS_FROM.get(name, (name,))
+        if any(needed not in self._depths for needed in of_file):
+            reason = "" if of_file == (name,) else f", which follows from {_listed(of_file)}"
             raise ValueError(
                 f"These surfaces have no {name!r}{reason}; they have: {self._names()}."
             )
         x, y = np.broadcast_arrays(
             np.asarray(x_mm, dtype=float), np.asarray(y_mm, dtype=float)
         )
-        depth = self._interpolated(self._depths[of_file], x, y)
-        if name in _FROM_RPE:
-            depth = depth - _ZEISS_OPL_ABOVE_RPE_UM
-        return _ZEISS_IPL_SHARE * depth if name == "ZEISS_IPL" else depth
+        if name not in _FOLLOWS_FROM:
+            return self._interpolated(self._depths[name], x, y)
+        outer = self._interpolated(self._depths["RPE"], x, y) - _ZEISS_OPL_ABOVE_RPE_UM
+        if name == "ZEISS_OPL":
+            return outer
+        inner = self._interpolated(self._depths["ILM"], x, y)
+        return inner + _ZEISS_IPL_SHARE * (outer - inner)
 
     def describe(self) -> dict[str, Any]:
         """What tells these surfaces from others, in the plain values that a JSON file
@@ -173,7 +190,7 @@ class Surfaces:
         return [
             name
             for name in SURFACES
-            if ("RPE" if name in _FROM_RPE else name) in self._depths
+            if all(needed in self._depths for needed in _FOLLOWS_FROM.get(name, (name,)))
         ]
 
     def _interpolated(
@@ -189,6 +206,11 @@ class Surfaces:
         here = (1.0 - across) * depth[row, column] + across * depth[row, beyond]
         there = (1.0 - across) * depth[above, column] + across * depth[above, beyond]
         return np.asarray((1.0 - along) * here + along * there)
+
+
+def _listed(names: tuple[str, ...]) -> str:
+    """Names of surfaces as a message gives them: 'ILM' and 'RPE'."""
+    return " and ".join(repr(name) for name in names)
 
 
 def _grid_step(
@@ -289,9 +311,10 @@ def flat(depths_um: Mapping[str, float]) -> Surfaces:
     in um below the inner limiting membrane, by its name.
 
     For tests, and for a network that comes without a layer file. The surfaces have the
-    names that they are given and, with ``RPE``, the two of the Zeiss rule, which follow
-    from it and cannot be given. A name that ``SURFACES`` does not have and a depth that
-    is no finite number raise ``ValueError``.
+    names that they are given and the two of the Zeiss rule, which follow from them and
+    cannot be given: ``ZEISS_OPL`` with ``RPE``, and ``ZEISS_IPL`` with ``RPE`` and
+    ``ILM``, the inner surface that its share is counted from. A name that ``SURFACES``
+    does not have and a depth that is no finite number raise ``ValueError``.
     """
     if not isinstance(depths_um, Mapping) or not depths_um:
         raise ValueError(
@@ -300,8 +323,11 @@ def flat(depths_um: Mapping[str, float]) -> Surfaces:
         )
     unknown = [name for name in depths_um if name not in _ARRAYS]
     if unknown:
-        follow = [name for name in unknown if name in _FROM_RPE]
-        hint = f" {follow} follow from 'RPE' and are not given." if follow else ""
+        follow = [name for name in unknown if name in _FOLLOWS_FROM]
+        needed = tuple(
+            name for name in _ARRAYS if any(name in _FOLLOWS_FROM[made] for made in follow)
+        )
+        hint = f" {follow} follow from {_listed(needed)} and are not given." if follow else ""
         raise ValueError(
             f"Flat surfaces cannot be given {unknown}; a depth is given for: "
             f"{list(_ARRAYS)}.{hint}"

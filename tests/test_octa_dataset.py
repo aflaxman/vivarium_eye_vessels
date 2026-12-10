@@ -1694,9 +1694,81 @@ def test_an_eye_that_is_written_as_a_left_eye_is_the_eye_flipped(
 # what the README says of a run
 # ----------------------------------------------------------------------------
 def test_the_known_misses_are_as_many_as_the_list_of_what_is_not_met() -> None:
-    assert len(dataset.KNOWN_MISSES) == 21 == len(set(dataset.KNOWN_MISSES))
+    assert len(dataset.KNOWN_MISSES) == 22 == len(set(dataset.KNOWN_MISSES))
     for miss in dataset.KNOWN_MISSES:
         assert miss[0].isupper() and miss.endswith(".") and "  " not in miss, miss
+
+
+# What the document of the validation says of the one measurement that has held pictures
+# of eyes of the model against real ones, as far as a data set says it again.
+THE_FIRST_MEASUREMENT = "### 7.8 A first measurement of pictures of eyes of the model"
+AROMA = "AROMA (doi:10.5281/zenodo.18258095, CC BY 4.0)"
+
+
+def test_the_last_known_miss_is_of_eyes_of_the_model_and_says_what_was_measured() -> None:
+    """Twenty-one of the known misses are findings on networks that stood in for those of
+    a capillary model. The last is of eyes that the package grew: the dark middle of the
+    deep slab under ``plex_3mm``, with the two numbers of the one measurement that held
+    such pictures against real ones, the citation of the real set, the cause as far as
+    geometry gives it, and what is not established. The other PLEX Elite preset cuts
+    its deep slab by the same rule, as the sentence says, and the numbers are those of
+    the document that reports the measurement."""
+    *of_stand_ins, last = dataset.KNOWN_MISSES
+    assert len(of_stand_ins) == 21
+    assert last.startswith(
+        "Under plex_3mm the deep slab of an eye that the package grows has a wider dark "
+        "middle than the real pictures of a PLEX Elite that it was held against: "
+    )
+    assert (
+        "lies 801 um from it in the median of 24 rendered pictures of eight eyes, and 528 "
+        f"um in 79 real scans of {AROMA}." in last
+    )
+    assert (
+        "By geometry alone, that is where the top of the deep slab by the rule of the "
+        "preset lies against the deep bed of the model." in last
+    )
+    assert last.endswith(
+        "Which rule cut the real pictures is not established, and plex_6mm, which cuts "
+        "its deep slab by the same rule, was not measured."
+    )
+    # none of the others speaks of an eye that the package grows or names a real set
+    for miss in of_stand_ins:
+        assert "grows" not in miss and "AROMA" not in miss and "doi:" not in miss, miss
+    assert PRESETS["plex_6mm"].slabs["deep"] == PRESETS["plex_3mm"].slabs["deep"]
+    assert PRESETS["plex_3mm"].slabs["deep"].top == ("ZEISS_IPL", 0.0)
+    # the numbers are those of the row of the document, and the document names the set
+    # with its citation and its licence
+    reported = said_in("validation.md", THE_FIRST_MEASUREMENT)
+    assert dataset._FIRST_MEASUREMENT == "`docs/validation.md`, section 7.8,"
+    of_the_middle = reported[reported.index("**The dark middle.**") :]
+    assert (
+        "| the dark middle: distance from its centre to the nearest vessel, um "
+        "(`zone_inscribed_radius_um`) | superficial |" in of_the_middle
+    )
+    assert "| | deep | 801 | 528 | +5.4 | not near |" in of_the_middle
+    assert "doi:10.5281/zenodo.18258095, CC BY 4.0" in reported
+    assert "24 nominal scans" in reported and "79 real scans" in reported
+    assert "6 December 2026" in reported and "6 December 2026" in dataset._MEASURED_ONCE
+    assert dataset._REAL_SCANS_MEASURED == f"79 real scans of {AROMA}"
+    # and the three shares of vessel pixels that a README of grown eyes gives of it, each
+    # the number of its row of the document to two digits
+    of_density = reported[reported.index("**Density and length.**") :]
+    rows = re.search(
+        r"\(`density`\) \| superficial \| ([\d.]+) \| ([\d.]+) \| \+0\.9 \| near \| "
+        r"\| \| whole retina \| ([\d.]+) \| ([\d.]+) \| \+1\.8 \| near \| "
+        r"\| \| deep \| ([\d.]+) \| ([\d.]+) \| \+0\.8 \| near \|",
+        of_density,
+    )
+    assert rows, of_density[:400]
+    in_the_document = [float(number) for number in rows.groups()]
+    assert in_the_document == [0.323, 0.286, 0.407, 0.323, 0.089, 0.068]
+    in_a_readme = [share for _, *shares in dataset._DENSITY_MEASURED for share in shares]
+    assert in_a_readme == [round(number, 2) for number in in_the_document]
+    assert [slab for slab, _, _ in dataset._DENSITY_MEASURED] == [
+        "the superficial slab",
+        "the slab of the whole retina",
+        "the deep slab",
+    ]
 
 
 def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
@@ -1970,17 +2042,22 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
 
     # the known misses, each once, and what the data are not
     are_not = section(readme, "What the pictures are not")
-    assert "in 21 points" in sentences(are_not)
-    assert re.findall(r"^(\d+)\. ", are_not, re.M) == [str(number) for number in range(1, 22)]
+    assert "in 22 points" in sentences(are_not)
+    assert re.findall(r"^(\d+)\. ", are_not, re.M) == [str(number) for number in range(1, 23)]
     for miss in dataset.KNOWN_MISSES:
         assert miss in sentences(are_not)
-    # each is a finding on a stand-in, and the README says that none was measured on a
-    # network of the capillary model of the package
+    # all but the last are findings on stand-ins, and the README says where the last is
+    # from, of what the one measurement on eyes of the model was made, and that none of
+    # the points was measured again for the data set
     assert (
-        "Each stands for a finding of the experiments with which the instrument was "
-        "designed, on networks that stood in for those of a capillary model: none was "
-        "measured on a network of the capillary model of the package, and none was "
-        "measured again for this data set." in sentences(are_not)
+        "All but the last stand for findings of the experiments with which the instrument "
+        "was designed, on networks that stood in for those of a capillary model, and are "
+        "given as they were found there. The last was found on eyes that the package "
+        "grew, in the one measurement that has held pictures of eyes of the model against "
+        "real ones: 24 scans of eight eyes under `plex_3mm`, in a field of 3 mm at the "
+        f"fovea, on 6 December 2026, against 79 real scans of {AROMA} (in the repository "
+        "of the package, `docs/validation.md`, section 7.8, has every row of it). None of "
+        "the points was measured again for this data set." in sentences(are_not)
     )
     assert "What the model of the vessels itself is known to miss" not in are_not
     for said in (
@@ -2870,20 +2947,29 @@ def test_a_run_without_networks_grows_its_eye_and_makes_its_network(
     # no vessel is dimmed for slow blood. That slabs are then fuller than real ones is
     # the first of the known misses, a finding on networks that stood in for those of a
     # capillary model: of the networks of this data set the README does not say it as
-    # a fact, but where it is from and that it was not measured on them
+    # a fact, but where it is from, and what was measured once on networks of the
+    # capillary model of the package, which are not those of this data set: the share of
+    # vessel pixels under one preset, with its numbers, the real scans and their set
     assert sentences(section(text, "The flow")) == (
         "The networks of this data set carry no solved flow (`flow_solved` is false in "
         "every row): every vessel is rendered as if its blood were fast, with its full "
         "signal. On networks that stood in for those of a capillary model the slabs of a "
-        "3 mm field then held more vessel than real ones do (the first of the 21 points "
-        "above); on the networks of this data set, which the capillary model of the "
-        "package made, that was not measured."
+        "3 mm field then held more vessel than real ones do (the first of the 22 points "
+        "above). On networks of the capillary model of the package that was measured "
+        "once, and not on those of this data set: in 24 scans of eight eyes under "
+        "`plex_3mm`, in a field of 3 mm at the fovea, on 6 December 2026, the share of "
+        "vessel pixels by the fixed rule of the measures was 0.32, 0.41 and 0.09 in the "
+        "superficial slab, the slab of the whole retina and the deep slab, in the median "
+        f"of the pictures, against 0.29, 0.32 and 0.07 in 79 real scans of {AROMA}. That "
+        "is higher in every slab, and in each within two of the robust standard "
+        "deviations of the real scans (in the repository of the package, "
+        "`docs/validation.md`, section 7.8, has the measurement row by row)."
     )
     assert "fuller than real ones" not in readme
-    # (the first of the 21 points, which stand above the section on the flow)
+    # (the first of the 22 points, which stand above the section on the flow)
     first = dataset.KNOWN_MISSES[0]
     assert "the slabs of a 3 mm field hold more vessel than real ones do" in first
-    assert len(dataset.KNOWN_MISSES) == 21
+    assert len(dataset.KNOWN_MISSES) == 22
     assert f"1. {first} 2. " in sentences(section(text, "What the pictures are not"))
     assert text.index("## What the pictures are not") < text.index("## The flow")
     said = read_json(out / "dataset.json")
@@ -2915,7 +3001,11 @@ def test_a_run_without_networks_grows_its_eye_and_makes_its_network(
         "one model of the vessels, that of the growth engine and of the capillary model "
         "of the package, and of one model of the instrument" in are_not
     )
-    assert "none was measured on a network of the capillary model of the package" in are_not
+    assert (
+        "The last was found on eyes that the package grew, in the one measurement" in are_not
+    )
+    assert "None of the points was measured again for this data set." in are_not
+    assert "none was measured on a network of the capillary model" not in are_not
     assert are_not.endswith(
         "What the model of the vessels itself is known to miss is not among these "
         "points. In the repository of the package, `docs/model.md`, section 10, lists the "

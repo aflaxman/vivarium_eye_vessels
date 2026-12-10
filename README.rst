@@ -316,7 +316,11 @@ under construction, and nothing here says how real its pictures look.** The inst
 the vessels of a field with their depths, as the network of the section above, and its
 command renders eyes of the model: it grows an eye, builds the field of every scene with its
 capillary beds and scans it. No device preset is fitted, no rule of a label is calibrated,
-and no picture of the instrument has been held against a real one or shown to a panel. It
+and no picture of the instrument has been shown to a panel. Pictures of eyes of the model
+have been measured against real pictures once, outside the package: 24 scans of eight eyes
+under one preset as it stands, against the scans of one set of one device and one site, with
+nothing fitted (`docs/validation.md <docs/validation.md>`__, section 7.8, reports it row by
+row). The package has no command and no test that makes that measurement. The instrument
 was built and is tested on networks made by hand and on test networks; one test renders one
 small field of an eye of the model and measures nothing of its pictures but that there are
 pictures. What is there, in ``vivarium_eye_vessels.octa`` and ``vivarium_eye_vessels.vnv``:
@@ -506,10 +510,13 @@ had cost about one eye in a hundred a part of its venous tree; none of the eyes 
 was such an eye, and every other eye has the vessels that it had. The evidence, with every
 number that was missed, is in `docs/validation.md <docs/validation.md>`__.
 
-The capillary beds have been measured and not judged. Nobody has looked at a picture of them
-beside a real one, and no panel has seen them: the OCTA instrument of the package can picture
-them, with presets that are not fitted, and no such picture has been measured or held
-against a real one. Fields of eight eyes were measured row by row, and some rows read
+The capillary beds have been measured and not judged: no panel has seen a picture of them.
+The OCTA instrument of the package can picture them, with presets that are not fitted. Such
+pictures have been measured against real ones once, by the numbers of the measures and with
+nothing fitted: 24 scans of eight eyes under one preset as it stands, against the scans of
+one set of one device and one site (`docs/validation.md <docs/validation.md>`__, section
+7.8), which is no judgement of how they look. Fields of eight eyes were measured
+row by row, and some rows read
 outside their tolerance: with the default rule a field draws fewer arterioles and venules
 than graders label on angiograms (2.7 mm of labelled vessel per mm^2
 where the graders of ROSE-O drew 4.4, and 8 crossings of an artery and a vein where 17 are

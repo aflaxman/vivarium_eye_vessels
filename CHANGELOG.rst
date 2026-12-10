@@ -1,5 +1,73 @@
 **Unreleased**
 
+ - What the documents and the tests say of the retina near the fovea.
+   No number of the layer model changes and no output of the package:
+   two comments, a passage of ``docs/model.md`` and four tests say what
+   the retina of the model is there, and what it is not
+
+   - **The two levels are assumed.** The comments of ``pit_floor`` and
+     ``outer_centre`` in ``retina/layers.py`` named Shiihara et al. 2018
+     for their numbers. That article stands for the relation alone, that
+     a thick centre goes with a small avascular zone; it prints no
+     thickness at the centre of the pit, and no article is known to
+     print the first number of either parameter, 8 um of inner layers
+     and 222 um of outer retina. The comments, the table of the traits
+     in ``docs/model.md`` (12.2) and the text under it now say so
+   - **What the retina of the model is near the fovea** (12.2, "Near the
+     fovea"). On the eyes of the seeds 0 to 999, which were not grown,
+     the whole retina is that of young white adults. It has 230.0 um at
+     the centre point, where 76 white adults have 229 um with a standard
+     deviation of 20 um (Ctori and Huntjens 2017, Table 2): an agreement
+     that was found after the numbers were set. On the nasal meridian
+     out to 1.09 mm it lies within 4.2 um of that group, whose means
+     there are not printed: they were computed from the table of single
+     subjects that the article publishes, with 0.288 mm taken for a
+     degree and the nasal side assumed, and the document says so with
+     every number of that table. In the central sector it has 280.3 um,
+     where a cohort of white Spanish adults has 278.2 um in its 297
+     subjects of 18 to 87 years and 277 um in the 56 of 18 to 33 years
+     (Nieves-Moreno et al. 2017 and 2018), and in the two rings it lies
+     within 3.6 um of those 56
+   - **What it is not** (section 10, item 13 of the capillary beds). The
+     two parts of that whole are those of no measured group. In the
+     central sector the model has 82.0 um of inner and 198.3 um of outer
+     retina, where seven groups of three populations have 72.9 to
+     99.3 um and 174.6 to 183.4 um by the map of the device of the
+     source of the layers: the whole agrees with white eyes because the
+     inner retina is thinner by about what the outer retina is thicker
+     (against the white cohort 17.3 um thinner and 17.5 um thicker). At
+     the centre point the nuclear layer has 131 um against 96 to 106 um
+     in the three groups of the table of single subjects; at 1.09 mm
+     the outer retina is 4.7 um thinner than in that of the three groups
+     that has least; and the outer retina differs too little from eye to
+     eye (a standard deviation of 4.55 um at 0.52 mm against 12.43 um in
+     the white group). None of this is mended. The beds do not read the
+     outer retina; a slab that is cut at a distance from the surface of
+     the pigment epithelium does
+   - **Another eye, documented and not built.** ``outer_centre`` (213,
+     9, 8) with ``outer_reach`` (0.39, 3.0) gives the central sector of
+     the men of the source of the layers in its parts and the whole
+     retina of South Asian eyes. The document has it as a setting of
+     two parameters, with three faults that the defaults do not have:
+     eyes that are thinner beside their centre than at it (34 of the
+     eyes of the seeds 0 to 19,999 by more than 0.5 um, and none with
+     the defaults), a relation between the thickness at the centre and
+     the rise beside it that is reversed (-0.48 where the model has
+     +0.13 and the single subjects +0.20), and a deep bed that enters
+     the deep slab of ``plex_3mm`` 0.17 and 0.19 mm nearer to the fovea
+   - **Tests.** Four, in ``tests/test_retina_layers.py``, on the eyes of
+     the seeds 0 to 999. No eye is thinner beside the centre of its pit
+     than at it, where with a shorter reach of the outer retina more
+     than four hundred are. The mean whole retina lies within 6 um of
+     the white group at five places of the nasal meridian, and the test
+     says that the numbers of the group are computed and their scale
+     assumed. The central sector lies within 6 um of the two printed
+     means of the Spanish cohort. And the mean deep bed enters the deep
+     slab of ``plex_3mm`` 0.8583 mm from the fovea on the nasal and
+     0.9235 mm on the temporal meridian, held to 0.002 mm, which pins
+     the layer model and that slab rule together. No test holds the
+     inner or the outer retina alone against a group
+
  - A capillary of the nerve fibre layer that closes on one node is none:
    the generator of that bed lays no capillary whose two ends are joined
    to one node, and the last step of a field takes closed strands of

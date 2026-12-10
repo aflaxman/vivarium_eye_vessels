@@ -284,11 +284,14 @@ LAYER_PARAMS: dict[str, Any] = dict(
     # beside what the zone of the engine gives it (Dubis 2012)
     pit_width_sd=0.085,
     # um: inner layers that a pit keeps at its centre: in an eye of average pit size,
-    # how much less per standard deviation of size, standard deviation, least and most
-    # (Shiihara 2018)
+    # how much less per standard deviation of size, standard deviation, least and most.
+    # The first number is assumed: no article is known to print it. That a small zone
+    # goes with a thick centre is after Shiihara 2018, which gives the relation alone
     pit_floor=(8.0, 8.0, 4.0, 0.0, 40.0),
     # um: outer retina at the centre: in an eye of average pit size, how much less per
-    # standard deviation of size, standard deviation (Shiihara 2018)
+    # standard deviation of size (the same relation), standard deviation. The first number
+    # is assumed as well. With the 8 um of pit_floor the centre has 230 um, where 76 white
+    # adults have 229 +- 20 um (Ctori and Huntjens 2017, Table 2): found after both were set
     outer_centre=(222.0, 9.0, 8.0),
     # relative: between-eye standard deviation of the logarithm of the thickness of the
     # four layers of cells and synapses (Najeeb 2022)

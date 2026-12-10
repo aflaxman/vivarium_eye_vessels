@@ -5739,10 +5739,10 @@ the seconds of a scene of 6 mm with four scans, and the closing step of a data s
 4.0 s. The seconds of the truth in this table, and the peak of the scene on the nerve head, are
 of measures whose drawings named the piece of every voxel; the eight scenes were not written
 again since the measures draw the lumen alone. On eye 2006 with one scan, everything of the
-truth of a scene then took 5.5 to 7.2 s at 3 mm at the fovea (four runs; 6.6 to 7.9 s before),
-14 s at 3 mm on the nerve head (18 s before), 40 s at 6 mm at the fovea with `plex_6mm` (56 s
-before) and 74 and 75 s at 6 mm on the nerve head with `plex_6mm` on its 500 A-scans (111 and
-115 s before).
+truth of a scene then took 5.5 to 7.2 s at 3 mm at the fovea (five runs, one of them with the
+eye written as a right eye; 6.4 to 7.9 s before), 14 s at 3 mm on the nerve head (18 s before),
+40 s at 6 mm at the fovea with `plex_6mm` (56 s before) and 74 and 75 s at 6 mm on the nerve
+head with `plex_6mm` on its 500 A-scans (111 and 115 s before).
 
 By step, in runs of the command with its steps wrapped, where a peak is what the process held at
 the most during a step: at 3 mm at the fovea the volume of the truth took 1.5 s and its measures
@@ -5755,8 +5755,8 @@ the measures named the piece of every voxel, with four scans and at the load of 
 the measures draw the lumen alone, the same was measured on eye 2006 with one scan, at a load of
 1 to 2 where it was noted, each time with the measures of before beside it; a megabyte of those
 runs is 2^20 bytes. At 3 mm at the fovea with `plex_3mm` the measures take 2.0 to 2.7 s and hold
-534 to 558 MB (four runs; 3.1 to 3.5 s and 571 to 593 MB before), and the largest step is the
-labels of the scan (660 to 680 MB). On the nerve head at 3 mm, on 112 cells, the measures take
+526 to 558 MB (five runs; 3.0 to 3.5 s and 566 to 593 MB before), and the largest step is the
+labels of the scan (644 to 680 MB). On the nerve head at 3 mm, on 112 cells, the measures take
 5.2 s and hold 675 MB, and the largest steps are the packing of a file (785 MB) and the labels
 of the scan (779 MB); before, the measures were the largest step, with 885 MB in 10.2 s (one run
 each). At 6 mm at the fovea with `plex_6mm` the measures take 18 s and hold 1,084 MB (33 s and

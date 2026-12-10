@@ -46,8 +46,8 @@
      measures, which hold 1,423 to 1,476 MB and take 40 to 42 s where they
      took 136 to 146 s. On the standard axis of 64 cells the measures were
      not the largest step before: a scene of 3 mm at the fovea of that eye
-     with ``plex_3mm`` takes 660 to 680 MB, as it did (652 to 689 MB; four
-     runs each), and its measures take 2.0 to 2.7 s where they took 3.1 to
+     with ``plex_3mm`` takes 644 to 680 MB, as it did (642 to 689 MB; five
+     runs each), and its measures take 2.0 to 2.7 s where they took 3.0 to
      3.5 s. One drawing that unites the chords by group would give the
      same numbers in less time still, and is not built
    - **Nothing in a data set changes.** Every file but the seconds of the

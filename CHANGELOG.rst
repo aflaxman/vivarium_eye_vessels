@@ -91,13 +91,14 @@
      measure run over field and margin, which does not find a dead
      branch that reaches the edge of what is saved. The two eyes of the
      tests are a tenth and an eleventh. Of the first (seed 12) the
-     fields that the tests build hold neither. The second (seed 11 with
-     the defaults) holds a capillary with both ends on one node under
-     the default rule, 3.08 mm nasal and 0.79 mm superior of its fovea:
-     9 points, its two ends 0.10 mm apart, the lean 0 at every node in
-     reach of them and one node nearest to both. It lies in what three
-     builds of the tests hold beyond what they save: the field of 3 mm
-     at the fovea of that eye, built with a halo of 1.5 and of 2.0 mm
+     fields that the tests build hold no such capillary and no such
+     ring. The second (seed 11 with the defaults) holds a capillary with
+     both ends on one node under the default rule, 3.08 mm nasal and
+     0.79 mm superior of its fovea: 9 points, its two ends 0.10 mm
+     apart, the lean 0 at every node in reach of them and one node
+     nearest to both. It lies in what three builds of the tests hold
+     beyond what they save: the field of 3 mm at the fovea of that eye,
+     built with a halo of 1.5 and of 2.0 mm
      (``tests/test_retina_capillaries_rules.py``), and its field of
      1.2 mm, built with a halo of 2.0 mm
      (``tests/test_vnv_capillary_report.py``). There the rule of the

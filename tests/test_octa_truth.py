@@ -7,12 +7,15 @@ each of the four beds, steep capillaries between the beds, a layer grid of eleve
 sloped surfaces and a list of crossings. Its truth is drawn once, on 100 A-scans of
 10 um and the standard depth axis, and held against the tables, against the layer file
 read plainly, against the union of the tubes counted on lattice points, and against a
-second computation of every number of the row of a scene. Two presets that are free of
-the notice see the eye, one of one volume and one of two, each in a scan that did not
-move and in one that did: the cells of their scenes are held against the scene, the
-largest cover over a slab against the lumen label of the scan, and what a scan could
-show against the two functions of the acquisition, with a blink and with a reflectance
-that takes the flow to nothing.
+second computation of every number of the row of a scene. The numbers that need the
+pieces drawn again are held, to the last bit, against the nine drawings of the rule
+that define them, on depth axes that have grown as well, and what the numbers ask of
+memory against the voxels of the truth. Two presets that are free of the notice see
+the eye, one of one volume and one of two, each in a scan that did not move and in one
+that did: the cells of their scenes are held against the scene, the largest cover over
+a slab against the lumen label of the scan, and what a scan could show against the two
+functions of the acquisition, with a blink and with a reflectance that takes the flow
+to nothing.
 
 Arrays have the order (depth, row, column). Nothing is read from outside the package.
 """

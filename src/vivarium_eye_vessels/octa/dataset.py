@@ -337,20 +337,21 @@ _MOST_SCANS = 1000
 # before a scene had a truth in depth, which is drawn, measured and let go before its
 # first scan, and before a run had a scene let go of what it keeps for beams ahead of a
 # scan out of focus. With both, the same scene on the most depth cells that a volume
-# may have takes 1.6 GB on a device with two volumes (1,621 to 1,623 MB in three runs),
-# in the labels of its scan out of focus, and its truth stays below that (1.4 GB, in
-# the digest of its arrays): the measures of the truth draw every kind and every bed as
-# its lumen alone, and were the largest step of the scene, with 1.7 GB, while a drawing
-# of theirs named the piece of every voxel. That scene is a stand-in, and a test holds
-# it under 2,048 MB. On grown eyes the bound was measured, not held by a test: of the
-# eyes 2001 to 2008 a field on the nerve head needs 96 or 112 of the 128 depth cells
-# that a volume may have, and a field of 6 mm on the nerve head of the eye that reaches
-# deepest (2006, 112 cells) with one scan took 1.6 GB (1,631 MB) on 500 A-scans a side
-# and 1.7 GB (1,669 MB) on 512, in the labels of its scan, where the measures of its
-# truth held 1.4 GB (one run each, on one machine; 1,827 and 1,898 MB, in the measures,
-# while those named the piece of every voxel). An eye that needs more of the 128 cells
-# was not measured, and a process that runs out of memory ends the command with one
-# sentence that names the preset and its pattern.
+# may have takes 1.6 to 1.7 GB on a device with two volumes (1,621 to 1,664 MB in six
+# runs), in the labels of its scan out of focus, and its truth stays below that (1.4
+# GB, in the digest of its arrays): the measures of the truth draw every kind and every
+# bed as its lumen alone, and were the largest step of the scene, with 1.7 GB, while a
+# drawing of theirs named the piece of every voxel. That scene is a stand-in, and a
+# test holds it under 2,048 MB. On grown eyes the bound was measured, not held by a
+# test: of the eyes 2001 to 2008 a field on the nerve head needs 96 or 112 of the 128
+# depth cells that a volume may have, and a field of 6 mm on the nerve head of the eye
+# that reaches deepest (2006, 112 cells) with one scan took 1.6 to 1.7 GB on 500
+# A-scans a side (1,631 and 1,654 MB in two runs) and 1.7 GB on 512 (1,669 and 1,700
+# MB), in the labels of its scan, where the measures of its truth held 1.4 to 1.5 GB
+# (1,423 to 1,467 MB in those four runs, on one machine; 1,827 to 1,927 MB, as the
+# largest step, while they named the piece of every voxel). An eye that needs more of
+# the 128 cells was not measured, and a process that runs out of memory ends the
+# command with one sentence that names the preset and its pattern.
 _MOST_A_SCANS = 512
 _MOST_PIXELS = 1024
 # The name of an eye has at least so many digits, and an eye is at most this number,

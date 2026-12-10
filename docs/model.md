@@ -4955,20 +4955,20 @@ have the same digest. A scan is finished when its row exists, and the row is wri
 that was stopped is taken up again by the same command, which skips the scans that have their
 row. The files of a scene are written before its first scan, in this order: the network, the
 truth, the cells, then the row of the scene. The truth is drawn, checked, measured, written and
-let go before the cover of the cells is made, which is what keeps the largest pattern within the
-memory of a process (13.11). A scene is finished when its row exists: a scene without one is
-drawn again and its files are written again, with the same bytes, and no scan of it that has its
-row is made again. `shown/<id>.npz` is written before the row of its scan. A row holds no time,
-so two runs of one data set give the same rows and tables to the byte, and the same bytes in
-every file of the truth, on one machine with one set of libraries. The closing step reads
-`run.json`, the rows and the truth files, renders nothing and writes what the scans share; it
-may be run again at any time, by the version of the package that made the scans. It refuses a
-data set in which an eye lacks scans, one whose `run.json` does not say whether its run writes
-the truth (other code began it), a row of a scene of another run, crossings that are not those
-which the row of their scene counts, a scene that has scans and no row, and files of a scene
-without a row. And it computes the digest of the arrays of every truth file and holds it against
-`truth_sha256` of the row of its scene: a file that cannot be read, or that holds other arrays
-than the row describes, is refused in one sentence that names the file and says how it is
+let go before the cover of the cells is made, which is what keeps the stand-in of the test at
+the largest pattern within 2 GB (13.11). A scene is finished when its row exists: a scene
+without one is drawn again and its files are written again, with the same bytes, and no scan of
+it that has its row is made again. `shown/<id>.npz` is written before the row of its scan. A row
+holds no time, so two runs of one data set give the same rows and tables to the byte, and the
+same bytes in every file of the truth, on one machine with one set of libraries. The closing
+step reads `run.json`, the rows and the truth files, renders nothing and writes what the scans
+share; it may be run again at any time, by the version of the package that made the scans. It
+refuses a data set in which an eye lacks scans, one whose `run.json` does not say whether its
+run writes the truth (other code began it), a row of a scene of another run, crossings that are
+not those which the row of their scene counts, a scene that has scans and no row, and files of a
+scene without a row. And it computes the digest of the arrays of every truth file and holds it
+against `truth_sha256` of the row of its scene: a file that cannot be read, or that holds other
+arrays than the row describes, is refused in one sentence that names the file and says how it is
 written again, which is to remove the row of its scene, `scenes/<prefix>.json`, and to run the
 command that made the data set again. The check of the data dictionary, which reads the heads of
 the arrays alone, says the same way out for a truth file, a cells file or a file of a scan that

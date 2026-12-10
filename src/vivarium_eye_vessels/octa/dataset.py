@@ -81,12 +81,12 @@ and the depth cells of the instrument over the field (``truth.cells``), then the
 the scene with the numbers of its truth, of its crossings and of the vessels of its
 network that lie through each other; and for every scan what it could show
 (``truth.shown``). The truth is measured, written and let go before the cells are made,
-and both before the first scan, which is what keeps the largest pattern within the
-memory of a process. For the same reason the scans of a scene whose beam is that of the
-preset are taken first, by their numbers, and before each of the others, which lays its
-beam again, the scene lets go of what it keeps for beams: what was kept for one beam
-does not stand beside the scan of another, and no file depends on the order in which
-scans are taken. No option leaves these files out. A run of networks of before the
+and both before the first scan, which is what keeps the stand-in of a test at the
+largest pattern within 2 GB. For the same reason the scans of a scene whose beam is that
+of the preset are taken first, by their numbers, and before each of the others, which
+lays its beam again, the scene lets go of what it keeps for beams: what was kept for one
+beam does not stand beside the scan of another, and no file depends on the order in
+which scans are taken. No option leaves these files out. A run of networks of before the
 exchange format writes none of them: such a network cannot be saved as one of the format
 and has no layer file of eleven surfaces. A volume has the axes (depth, row, column); of
 an eye that is written as a left eye it is flipped along its columns, as the pictures

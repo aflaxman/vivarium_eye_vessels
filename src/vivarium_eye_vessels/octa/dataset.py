@@ -219,11 +219,12 @@ eye that is not finished, an eye or a field that a model of the eye refuses to b
 with the values that it is given, or cannot compute with them because one is of
 another kind than the model takes, a scene whose truth cannot be drawn (a field at the
 edge of its network, lumens that need a depth axis of more cells than a volume may
-have, a truth that is not of one mind, pieces that lie on each other in more places
-than the count of the vessels through each other looks at), a scan whose labels are
-refused, a scene or a scan that needs more memory than the process may take, a file of
-a scene or of a scan that cannot be written, as on a disk that is full, and a data set
-that is not what its documents say, are a
+have, a truth that is not of one mind, more vessel about a field than the count of the
+vessels through each other asks in parts of 2 um, pieces that lie on each other in
+more places than that count looks at), a scan whose labels are refused, a scene or a
+scan that needs more memory than the process may take, a file of a scene or of a scan
+that cannot be written, as on a disk that is full, and a data set that is not what its
+documents say, are a
 :class:`~vivarium_eye_vessels.retina.dataset.DatasetError`: the run ends there, by the
 name of the eye, of the scene or of the scan, and what it wrote before stays. Where a
 write failed, a part of that file may stay as well: its scene or its scan has no row,
@@ -337,19 +338,25 @@ _MOST_SCANS = 1000
 # before a scene had a truth in depth, which is drawn, measured and let go before its
 # first scan, and before a run had a scene let go of what it keeps for beams ahead of a
 # scan out of focus. With both, the same scene on the most depth cells that a volume
-# may have takes 1.6 to 1.7 GB on a device with two volumes (1,621 to 1,664 MB in six
-# runs), in the labels of its scan out of focus, and its truth stays below that (1.4
-# GB, in the digest of its arrays): the measures of the truth draw every kind and every
-# bed as its lumen alone, and were the largest step of the scene, with 1.7 GB, while a
-# drawing of theirs named the piece of every voxel. That scene is a stand-in, and a
-# test holds it under 2,048 MB. On grown eyes the bound was measured, not held by a
-# test: of the eyes 2001 to 2008 a field on the nerve head needs 96 or 112 of the 128
-# depth cells that a volume may have, and a field of 6 mm on the nerve head of the eye
-# that reaches deepest (2006, 112 cells) with one scan took 1.6 to 1.7 GB on 500
-# A-scans a side (1,631 and 1,654 MB in two runs) and 1.7 GB on 512 (1,669 and 1,700
-# MB), in the labels of its scan, where the measures of its truth held 1.4 to 1.5 GB
-# (1,423 to 1,467 MB in those four runs, on one machine; 1,827 to 1,927 MB, as the
-# largest step, while they named the piece of every voxel). An eye that needs more of
+# may have takes 1.6 to 1.7 GB on a device with two volumes (1,621 to 1,664 MB in
+# eight runs), in the labels of its scan out of focus, and its truth stays below that
+# (1.4 to 1.5 GB, in the digest of its arrays: 1,416 and 1,543 MB in two runs): the
+# measures of the truth draw every kind and every bed as its lumen alone, and were the
+# largest step of the scene, with 1.7 GB, while a drawing of theirs named the piece of
+# every voxel. That scene is a stand-in, and a test holds it under 2,048 MB. On grown
+# eyes the bound was measured, not held by a test: of the eyes 2001 to 2008 a field on
+# the nerve head needs 96 or 112 of the 128 depth cells that a volume may have, and a
+# field of 6 mm on the nerve head of the eye that reaches deepest (2006, 112 cells) was
+# written with one scan. With `plex_6mm`, a device of one volume, it took 1.6 to 1.7 GB
+# on the 500 A-scans a side of that preset (1,631 and 1,654 MB in two runs) and 1.7 GB
+# on 512 A-scans with pictures of 512 pixels (1,669 to 1,700 MB in four runs), in the
+# labels of its scan, where the measures of its truth held 1.4 to 1.5 GB (1,423 to
+# 1,476 MB in those six runs, on one machine; 1,827 to 1,927 MB, as the largest step,
+# while they named the piece of every voxel). With `angiovue_6mm_hd`, a device of two
+# volumes, on 512 A-scans with pictures of 1,024 pixels, which is the pattern of the
+# test, it took 2.1 GB (2,113 to 2,129 MB in four runs), in the labels of its scan,
+# which was in focus and in which no A-scan was displaced: more than the bounds are
+# meant to allow, and what follows from it is not settled. An eye that needs more of
 # the 128 cells was not measured, and a process that runs out of memory ends the
 # command with one sentence that names the preset and its pattern.
 _MOST_A_SCANS = 512
@@ -3866,10 +3873,10 @@ def _write_scene(
     neither stands beside a scan. For an eye that is written as a left eye the volumes
     are flipped along their columns as they are written, and the network is not. A
     scene whose truth cannot be drawn is a :class:`DatasetError` that names it: a
-    network that the format refuses, a field at the edge of its network, pieces that
-    lie on each other in more places than the count on the graph looks at, lumens that
-    need a depth axis of more cells than a volume may have, a truth that is not of one
-    mind."""
+    network that the format refuses, a field at the edge of its network, more vessel
+    about a field than the count on the graph asks in parts of 2 um, pieces that lie
+    on each other in more places than it looks at, lumens that need a depth axis of
+    more cells than a volume may have, a truth that is not of one mind."""
     prefix = _scene_prefix(eye, field.name, _number_of(device), run.digits)
     net, grid = made.network, made.scene.grid
     of_field = (grid.centre_mm, grid.field_mm)

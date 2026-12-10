@@ -185,8 +185,8 @@ written; the command makes a usage error of it. Among it:
 
 - a preset whose pattern has more than 512 A-scans a side or whose picture more than
   1,024 pixels: a scene and a picture take memory with the square of them, a params
-  file can give any number, and at these bounds a scene of 6 mm with its truth, its
-  scans and their labels stays within 2 GB;
+  file can give any number, and at these bounds the stand-in of a test, a scene of
+  6 mm with its truth, its scans and their labels, stays under 2 GB;
 - a preset whose A-scans lie more than 20 um apart, unless the networks are of before
   the exchange format: the truth in depth of every scene is drawn on sample lines at
   most 2.5 um apart, eight to an A-scan at the most;
@@ -330,8 +330,10 @@ _TEMPORAL_WIDEST_MM = 3.0
 _MOST_SCANS = 1000
 # The pattern of a preset of a data set has at most so many A-scans a side, and its
 # picture so many pixels: a scene and a picture take memory with the square of them.
-# The densest pattern of the six presets has 500 A-scans. The bounds are what 2 GB
-# allow a process. At them a scene of 6 mm with 430,000 pieces of vessel, two of its
+# The densest pattern of the six presets has 500 A-scans. The bounds were set on a
+# stand-in: at them it stays under 2 GB, which a test holds, and at the next pattern
+# that was measured, 640 A-scans and as many pixels, it did not on a device with one
+# volume. At them a scene of 6 mm with 430,000 pieces of vessel, two of its
 # scans and their labels take 1.9 GB on a device with two volumes and 1.7 GB on one
 # with one; with 640 A-scans and as many pixels a device with one volume takes 2.1 GB,
 # and with pictures of 4,096 pixels the labels of 500 A-scans more than 4 GB. That was
@@ -355,8 +357,9 @@ _MOST_SCANS = 1000
 # while they named the piece of every voxel). With `angiovue_6mm_hd`, a device of two
 # volumes, on 512 A-scans with pictures of 1,024 pixels, which is the pattern of the
 # test, it took 2.1 GB (2,113 to 2,129 MB in four runs), in the labels of its scan,
-# which was in focus and in which no A-scan was displaced: more than the bounds are
-# meant to allow, and what follows from it is not settled. An eye that needs more of
+# which was in focus and in which no A-scan was displaced: more than the 2,048 MB
+# under which the test holds its stand-in. So the bounds do not keep every scene of a
+# grown eye under 2 GB, and no bound was changed for it. An eye that needs more of
 # the 128 cells was not measured, and a process that runs out of memory ends the
 # command with one sentence that names the preset and its pattern.
 _MOST_A_SCANS = 512

@@ -3295,9 +3295,9 @@ def test_a_pattern_that_would_take_memory_without_a_bound_is_refused(
 ) -> None:
     """A scene and a picture take memory with the square of the side of the pattern
     and of the picture, and a params file can give any. A data set takes a pattern of
-    512 A-scans a side and a picture of 1,024 pixels at the most, with which a process
-    stays within 2 GB, and refuses more by the name of the field, before an array is
-    made. The pattern of every preset lies within the bound."""
+    512 A-scans a side and a picture of 1,024 pixels at the most, at which the stand-in
+    of a test stays under 2 GB, and refuses more by the name of the field, before an
+    array is made. The pattern of every preset lies within the bound."""
     out = tmp_path / "out"
     for fields, said in (
         ({"a_scans": 1_000_000, "b_scans": 1_000_000}, "Field 'a_scans' .* is 1,000,000"),
@@ -4552,8 +4552,8 @@ LINE_THROUGH_THE_FIELD = 689
 def test_the_largest_pattern_of_a_data_set_stays_within_the_memory_of_the_machine(
     capsys: pytest.CaptureFixture[str], tmp_path: Path
 ) -> None:
-    """The bound on the pattern of a preset of a data set is what keeps a process within
-    2 GB. It is held where it costs the most: a field of 6 mm of a dense network of
+    """At the bounds on the pattern of a preset of a data set a stand-in stays under
+    2 GB. That is held where it costs much: a field of 6 mm of a dense network of
     430,000 pieces, a device with two volumes, the most A-scans and the most pixels
     that a data set takes, and the longest depth axis that a volume may have: one
     capillary line through the middle of the field lies at 615 um, so that the truth,
@@ -4564,7 +4564,9 @@ def test_the_largest_pattern_of_a_data_set_stays_within_the_memory_of_the_machin
     labels and with what each could show, the second with every setting away from its
     nominal value, so that its beam is laid again, after the scene has let go of what
     it kept for the beam of the first, as a run has it do. That is also the cost of
-    the truth and of the labels at 6 mm, which no other test holds."""
+    the truth and of the labels at 6 mm, which no other test holds. It is no bound on
+    every scene: a field on the nerve head of a grown eye took more with this device
+    at these bounds (docs/model.md, 13.8)."""
     # the lumen of the sunk line ends in the last cell of an axis of the most cells
     deepest_um = 5.0 * (truth.FIRST_CELL + truth.MOST_CELLS) - 5.0
     ran = subprocess.run(

@@ -251,8 +251,8 @@ that retina. The package has no Vivarium dependency.
   do not hold its scenes, as far as their descriptions say, one that is to grow its eyes
   with a solved flow or with a parameter that a model of the eye does not take, one of
   which the chain would refuse a scan (``acquire.check_scan``), a preset with more than
-  512 A-scans a side or with pictures of more than 1,024 pixels, which is what keeps a
-  process within 2 GB, a preset whose A-scans lie more than 20 um apart, on which no
+  512 A-scans a side or with pictures of more than 1,024 pixels, the bounds at which a
+  stand-in stays under 2 GB, a preset whose A-scans lie more than 20 um apart, on which no
   truth in depth is drawn, and one whose A-scans lie less than 0.075 um apart, of which
   the README could not count the sample lines inside a thin lumen
   (``tubes.MOST_LINES_ACROSS``). A data set in which a preset that carries the notice

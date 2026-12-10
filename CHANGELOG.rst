@@ -1,5 +1,107 @@
 **Unreleased**
 
+ - The numbers of the row of a scene of an OCTA data set are made with
+   less memory and in less time: the measures of the truth in depth
+   (``truth.measures``) draw every kind and every bed as its lumen alone.
+   No number of a row, no array of ``tubes.shares`` and no byte of a data
+   set changes. What was measured beside it at the bound of a pattern is
+   said as well: the bounds were set on a stand-in, and one scene of a
+   grown eye takes more than 2 GB at them
+
+   - **The measures draw the lumen alone** (``octa/truth.py``,
+     ``octa/tubes.py``). The numbers of the row of a scene draw the pieces
+     of every kind, of every bed and of arteries and veins together again,
+     each group by itself over the whole depth axis: nine drawings at the
+     most. Each was a drawing of ``tubes.shares``, which lays five arrays
+     on the voxels, the piece, the centre line, the kinds and the beds of
+     a voxel beside its lumen (13 bytes a voxel at its return, 416 MB on
+     128 depth cells of 512 x 512 A-scans), and the chords of every piece
+     for those names. The measures read the lumen and the count of the
+     pieces that no sample line meets, and nothing else of a drawing. They
+     ask the rule for those two by ``tubes._lumen_alone``, a name of the
+     rule's own that gives them for the arguments of ``shares``, to the
+     byte, refuses what ``shares`` refuses and makes no other array over
+     the voxels: 2 bytes a voxel, let go before the next drawing.
+     ``tubes.shares`` gives what it gave, and its stored digests stand; no
+     public name is added (163, as before) and no public function has a
+     new argument. One name with an underscore more is taken by another
+     module of the instrument, ``truth`` of ``tubes``, which the list of
+     such names in ``tests/test_octa_package.py`` has
+   - **What it takes.** A megabyte is 2^20 bytes, a number of megabytes is
+     the most that a process held, and the runs with the measures of
+     before were made beside those with the measures of now. On the
+     stand-in of the tests at the largest pattern that a data set takes
+     (``angiovue_6mm_hd`` on 512 A-scans with pictures of 1,024 pixels,
+     430,000 pieces, 128 depth cells), the test that holds that scene with
+     two scans under 2,048 MB reaches 1,621 to 1,664 MB in eight runs,
+     where it reached 1,657 to 1,722 MB in eight runs before. In two runs
+     of a script that takes the steps of that test the measures hold 1,368
+     and 1,397 MB and take 15 and 21 s, where they were the largest step
+     with 1,685 and 1,723 MB and took 36 and 32 s; the largest step is now
+     the labels of the scan out of focus, with 1,622 and 1,674 MB. On a
+     grown eye, a field of 6 mm on the nerve head of eye 2006 (112 depth
+     cells) with one scan of ``plex_6mm`` on 512 A-scans and pictures of
+     512 pixels takes 1,669 to 1,700 MB where it took 1,898 to 1,927 MB
+     (four runs each), in the labels of its scan and no longer in the
+     measures, which hold 1,423 to 1,476 MB and take 40 to 42 s where they
+     took 136 to 146 s. On the standard axis of 64 cells the measures were
+     not the largest step before: a scene of 3 mm at the fovea of that eye
+     with ``plex_3mm`` takes 660 to 680 MB, as it did (652 to 689 MB; four
+     runs each), and its measures take 2.0 to 2.7 s where they took 3.1 to
+     3.5 s. One drawing that unites the chords by group would give the
+     same numbers in less time still, and is not built
+   - **Nothing in a data set changes.** Every file but the seconds of the
+     steps (``times/``) is the same bytes with the measures of before and
+     with those of now: in runs of the command on seven scenes of eye 2006
+     (3 mm at the fovea as a left and as a right eye, 3 mm on the nerve
+     head, 6 mm at the fovea, and 6 mm on the nerve head on three patterns
+     of two presets) and on one of eye 2003, and in the seven files of the
+     stand-in scene on 128 and on 64 depth cells
+   - **A run of the command is held to the most parts of the count on the
+     graph.** The count of the vessels through each other
+     (``truth.through_each_other``) refuses more vessel about a field than
+     20 million parts of 2 um, which is 40 m. A run of the command that
+     meets such a network ends in one sentence that names the scene, its
+     network and the bound, and leaves what a run leaves that a scene
+     stops; a test now holds that, with 4,100 capillaries of 9.9 mm about
+     a field of 1 mm. The two lists of ``octa/dataset.py`` of what stops a
+     scene name that bound
+   - **What was measured at the bound of a pattern.** A data set takes a
+     preset with at most 512 A-scans a side and pictures of at most 1,024
+     pixels. The bounds were set on a stand-in, which a test holds under
+     2,048 MB at them, and the documents said that the bounds keep a
+     process within 2 GB. One scene of a grown eye takes more: the field
+     of 6 mm on the nerve head of eye 2006 with one scan of
+     ``angiovue_6mm_hd``, a device of two volumes, on 512 A-scans with
+     pictures of 1,024 pixels took 2,113 to 2,129 MB in four runs, one
+     with the measures of before and three with those of now, in the
+     labels of its scan, which was in focus and in which no A-scan was
+     displaced. With ``plex_6mm``, a device of one volume, on 512 A-scans
+     and pictures of 512 pixels the same field stays under 2 GB (above).
+     No bound, no label and no test is changed for it. The documents, the
+     comment at the bound and the docstrings that said it now say what the
+     bounds were set on and what was measured, and a run that needs more
+     memory than a process may take ends with one sentence that names the
+     preset and its pattern, as before. An eye whose nerve head needs more
+     than 112 of the 128 depth cells was not measured
+   - **Documents.** ``CLAUDE.md``, ``README.rst``, ``docs/model.md``
+     (13.7, 13.8, 13.11 and 13.12) and ``docs/validation.md`` (7.5 and
+     7.6) give these megabytes and seconds with their presets and the
+     number of their runs, say by device which step of a scene is the
+     largest, and say of the bound what was measured
+   - **Tests.** Three more (4588; 1936 of them of the instrument and its
+     measures). One holds every number of a row to the last bit against
+     nine drawings of ``tubes.shares`` over the whole depth axis, on axes
+     of 64, 80, 96 and 128 cells, with more units of lumen in a group, in
+     a layer and in the truth than 32 bits hold, and for the arrays of a
+     left eye. One holds that the numbers of a row ask for less than 8
+     bytes a voxel at one time beside the arrays that they are given, and
+     that less than 1 byte a voxel of it stands when one of their nine
+     drawings begins. And one holds the drawing of the lumen alone to the
+     lumen of the shares and to their count of the pieces that no sample
+     line meets, to the byte. ``tests/test_octa_dataset.py`` keeps its 214
+     tests, with one case more in the test of the scenes that stop a run
+
  - What the documents and the tests say of the retina near the fovea.
    No number of the layer model changes and no output of the package:
    two comments, a passage of ``docs/model.md`` and four tests say what
@@ -1223,8 +1325,8 @@
      wrong with an argument is a usage error before a table of a network
      is read or a file written, and so is what a run cannot be made
      with: a preset with more than 512 A-scans a side or a picture of
-     more than 1,024 pixels, which is what keeps the scene, the scans
-     and the labels of a field of 6 mm within 2 GB (1.7 to 1.9 GB at the
+     more than 1,024 pixels, at which the scene, the scans and the labels
+     of a stand-in field of 6 mm stay within 2 GB (1.7 to 1.9 GB at the
      bound before a scene had its truth in depth, 1.66 to 1.69 GB with
      it on the most depth cells, as the entry of the truth says, 2.1 GB
      with 640 A-scans); a preset or a drawn scan that the chain would

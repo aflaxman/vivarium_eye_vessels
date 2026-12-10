@@ -334,6 +334,35 @@
      each has a network and a truth of its own. Not shown by any of
      this: what holds of another eye, or on a second machine. Nothing
      was held against a real volume
+   - **The README of a data set, read by its lines alone.** The lines of
+     code of the section on the truth stand in the order of what they
+     need. Those that need no scan come first, the digest of the truth
+     file among them, and with them new lines that read the crossings of
+     a scene and what the volume holds in the A-scan of each: the lines
+     stop with an ``IndexError`` only at the line that picks a scan that
+     did not move, so a data set in which every scan moved checks its
+     truth by its README as any other does. Where a scan of the data set
+     moved, the section has two blocks of lines more, each with what it
+     gives in words: lines of numpy and pandas that read where the
+     A-scans of the first scan that moved read (``shift_px``), and lines
+     that draw the truth as that scan read it with the package, from the
+     four files of the network of its scene, with the arrays of the file
+     of a left eye turned back with ``truth.flipped`` and what is drawn
+     turned with it; they stop with the ``ValueError`` of
+     ``truth.volume`` where the shifts reach beyond what the network
+     holds beside the field, and the section says so. A data set in
+     which no scan moved has neither block. The section gives the depth
+     cells of the scenes that leave the standard axis and names no
+     others where there are none, says of a data set of one scan that
+     its one scan moved, says that ``shown`` laid on the truth as a mask
+     takes the lower part of every wide vessel, because an A-scan sees
+     no more looks of blood than ``looks_max`` of its preset, and gives
+     the size of the largest array of a scene when it is unpacked, from
+     its rows. A test runs every line as it is written, for a scan of a
+     left eye and for one of a right eye, on data sets that the tests
+     wrote before: no eye is grown for it. Of the files of a data set
+     the README changes in these sentences and lines; no row, no array
+     and no entry of the data dictionary does
    - **Documents.** The documents say what holds of the package with the
      truth and the beds in it: that a data set of grown eyes holds the
      truth in depth, what was measured of it and within which limits,

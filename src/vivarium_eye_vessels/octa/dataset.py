@@ -100,9 +100,11 @@ part, the faults of depth of the eyes (the lumen that an artery and a vein both 
 table of beds by layers, the voxels that lie in layers in which their vessels do not
 belong, and the vessels that lie through each other), the crossings, and what a scan
 could show, which is a mask and not truth and lies beside the truth at rest where a scan
-moved. It ends with the lines of code that read a truth volume, find the voxel of a
-node, make the lumen label of a slab from the cells and compute the digest of a truth
-file.
+moved. It ends with the lines of code that read it, those that need no scan first: a
+truth volume, the digest of its file, the voxel of a node and the crossings of the
+scene, then the lumen label of a slab from the cells and what a scan that did not move
+could not have shown; and, where a scan of the data set moved, with the lines that read
+where its A-scans read and that draw the truth as it read it.
 
 **Seeds.** Every random number of the command comes from
 ``numpy.random.SeedSequence([seed, DATASET_STREAMS[name], eye, ...])``: the seed of a
@@ -6141,10 +6143,55 @@ def _of_the_rule(closed: _Closed) -> str:
     )
 
 
+def _of_the_depth_axes(closed: _Closed) -> str:
+    """What a README says of the depth axes of its scenes: how many have the standard
+    axis, and for those that leave it the cells of each axis and where it begins, from
+    the rows of the scenes. A data set of one scene is said to have one, and no others
+    are named where there are none."""
+    standard_axis = (truth.FIRST_CELL, truth.CELLS)
+    axes = [(int(scene["first_cell"]), int(scene["cells"])) for scene in closed.scenes]
+    standard, of_all = axes.count(standard_axis), len(axes)
+    the_standard = (
+        f"the standard depth axis of {truth.CELLS} cells from "
+        f"{-truth.FIRST_CELL * _DEPTH_UM:g} um above the inner limiting membrane"
+    )
+    counted = (
+        f"{standard:,} of {_counted(of_all, 'scene')} "
+        + ("has" if standard == 1 else "have")
+        + f" {the_standard}."
+    )
+    if standard == of_all:
+        return counted
+    others = sorted(set(axes) - {standard_axis}, key=lambda axis: (axis[1], axis[0]))
+    grown = _joined(
+        [
+            f"{cells} cells from {-first * _DEPTH_UM:g} um above that membrane"
+            + (f" ({_counted(axes.count((first, cells)), 'scene')})" if others[1:] else "")
+            for first, cells in others
+        ],
+        "",
+    )
+    in_blocks = f"in blocks of {truth.BLOCK_CELLS} above or below it: {grown}."
+    if of_all == 1:
+        said = (
+            f"The one scene of this data set has more cells than {the_standard}, {in_blocks}"
+        )
+    elif not standard:
+        said = (
+            f"None of the {_counted(of_all, 'scene')} has {the_standard}. They have more "
+            f"cells, {in_blocks}"
+        )
+    else:
+        rest = "The other has" if of_all - standard == 1 else "The others have"
+        said = f"{counted} {rest} more cells, {in_blocks}"
+    return (
+        f"{said} `first_cell` and `cells` of a file and of the row of its scene say its axis."
+    )
+
+
 def _of_the_grid(closed: _Closed) -> str:
     """What a README says of the grid of a volume: its axes, the voxel of every preset
-    of the run, what gives the place of a voxel, and how many scenes have the standard
-    depth axis."""
+    of the run, what gives the place of a voxel, and the depth axes of the scenes."""
     scenes = _scenes_by_preset(closed)
     by_pitch = _grouped(
         {name: float(of_preset[0]["pitch_um"]) for name, of_preset in scenes.items()}
@@ -6153,23 +6200,7 @@ def _of_the_grid(closed: _Closed) -> str:
         f"{pitch_um:g} x {pitch_um:g} x {_DEPTH_UM:g} um for {_joined(names)}"
         for pitch_um, names in by_pitch.items()
     )
-    standard = sum(
-        int(scene["first_cell"]) == truth.FIRST_CELL and int(scene["cells"]) == truth.CELLS
-        for scene in closed.scenes
-    )
-    of_all = len(closed.scenes)
-    axis = (
-        f"{standard:,} of {_counted(of_all, 'scene')} "
-        + ("has" if standard == 1 else "have")
-        + f" the standard depth axis of {truth.CELLS} cells from "
-        f"{-truth.FIRST_CELL * _DEPTH_UM:g} um above the inner limiting membrane."
-    )
-    if standard < of_all:
-        axis += (
-            f" The others have more cells, in blocks of {truth.BLOCK_CELLS} above or "
-            "below it: `first_cell` and `cells` of a file and of the row of its scene "
-            "say its axis."
-        )
+    axis = _of_the_depth_axes(closed)
     return (
         "A volume has the axes (depth, row, column). A voxel is one A-scan wide and "
         f"{_DEPTH_UM:g} um deep: {voxels}. `origin_mm` and `step_mm` of a file give the "
@@ -6249,11 +6280,14 @@ _LUMEN_AND_NOTHING_ELSE = (
 _SHOWN_IS_A_MASK = (
     "`shown` is a mask to lay on the truth, not a label and not a part of the lumen: "
     "the beam is wider than a capillary, so it is also 1 beside a vessel. It is "
-    "computed from the instrument's cells. It does not say that a vessel stands out "
-    "from the noise or from a tail, and a dark line or a shadow that only dims a "
-    "vessel does not change it. `bed` is a label of the network and not a slab of a "
-    f"device; `slab_first_<slab>` and `slab_end_<slab>` of `{_CELLS}/` say which depth "
-    "cells a picture reads."
+    "computed from the instrument's cells. By the rule of the instrument an A-scan "
+    "sees no more looks of blood than `looks_max` of its preset, so a scan shows the "
+    "upper part of a column of lumen that holds more: laid on the truth as a mask, "
+    "`shown` takes the lower part of every wide vessel. It does not say that a vessel "
+    "stands out from the noise or from a tail, and a dark line or a shadow that only "
+    "dims a vessel does not change it. `bed` is a label of the network and not a slab "
+    f"of a device; `slab_first_<slab>` and `slab_end_<slab>` of `{_CELLS}/` say which "
+    "depth cells a picture reads."
 )
 _SPLIT_BY_EYE = (
     "Split by eye. Two scenes of one eye show the same vessels, whatever their field "
@@ -6511,10 +6545,12 @@ def _of_what_was_shown(closed: _Closed) -> str:
             + f" {of_a_still_scan}"
         )
     else:
-        counted = (
-            f"Every one of the {_counted(len(rows), 'scan')} moved; for a scan that "
-            f"does not, {of_a_still_scan}"
+        every_one = (
+            "The one scan of this data set"
+            if len(rows) == 1
+            else f"Every one of the {_counted(len(rows), 'scan')}"
         )
+        counted = f"{every_one} moved; for a scan that does not, {of_a_still_scan}"
     not_in_a_file = (
         "the truth as such a scan read it is in no file, and `truth.volume` of the "
         "package draws it from the shifts; for an eye that is written as a left eye the "
@@ -6523,8 +6559,9 @@ def _of_what_was_shown(closed: _Closed) -> str:
     )
     if still < len(rows):
         beside = _summed(rows, "a_scans_beside_field")
+        those = "the scan" if len(rows) - still == 1 else "the scans"
         moved = (
-            f"In the scans that moved {_summed(rows, 'a_scans_displaced'):,} A-scans "
+            f"In {those} that moved {_summed(rows, 'a_scans_displaced'):,} A-scans "
             f"read another place (`shift_px`), {beside:,} of them beside the field, "
             f"which no file holds; {not_in_a_file}"
         )
@@ -6542,13 +6579,15 @@ def _of_what_was_shown(closed: _Closed) -> str:
 
 
 def _lines_on_the_truth(closed: _Closed) -> list[str]:
-    """The lines of code of a README that read the truth in depth: a truth file with
-    its share, its hard label and its lumen volume, the place of a voxel and the voxel
-    of every node, the strand of a voxel, the first scan of the table that did not
-    move among the scenes whose pictures have one pixel an A-scan, the lumen label of
-    a slab from the cells of its scene, what that scan could not have shown, and the
-    digest of a truth file. The slab is the first slab of the preset of the scan that
-    the lines pick, or of the first preset where the data set has no such scan."""
+    """The lines of code of a README that read the truth in depth with numpy and
+    pandas. First what needs no scan: a truth file with its share, its hard label and
+    its lumen volume, the digest of the file, the place of a voxel and the voxel of
+    every node, the strand of a voxel, and the crossings of the scene with what the
+    volume holds in the A-scan of each. Then what needs a scan that did not move: the
+    first such scan of the table among the scenes whose pictures have one pixel an
+    A-scan, the lumen label of a slab from the cells of its scene, and what that scan
+    could not have shown. The slab is the first slab of the preset of the scan that the
+    lines pick, or of the first preset where the data set has no such scan."""
     one_pixel = {
         scene["scene"]
         for scene in closed.scenes
@@ -6564,6 +6603,9 @@ def _lines_on_the_truth(closed: _Closed) -> list[str]:
     )
     slab = closed.settings["presets"][picked]["slabs"][0]
     kinds = ", ".join(f"{kind} {name}" for kind, name in interchange.KIND_NAMES.items())
+    bits = ", ".join(
+        f"{bit} {name}" for bit, name in truth.VOLUMES[_TRUTHS]["kinds"]["codes"]
+    )
     fine, full = FINE_PER_A_SCAN, raster.COVER_FULL
     k, i, j = _A_VOXEL
     code = [
@@ -6582,6 +6624,13 @@ def _lines_on_the_truth(closed: _Closed) -> list[str]:
         f'lumen_mm3 = truth["lumen"].sum(dtype=np.int64) / {_UNITS}.0'
         ' * abs(np.prod(truth["step_mm"]))',
         "",
+        "digest = hashlib.sha256()",
+        "for name in sorted(truth.files):",
+        "    array = np.ascontiguousarray(truth[name])",
+        '    digest.update(f"{name} {array.dtype.str} {array.shape}\\n".encode())',
+        "    digest.update(array.tobytes())",
+        'same = digest.hexdigest() == scenes.iloc[0]["truth_sha256"]',
+        "",
         'origin, step = truth["origin_mm"], truth["step_mm"]'
         "  # depth, y, x: the order of the axes",
         f"k, i, j = {k}, {i}, {j}",
@@ -6597,6 +6646,11 @@ def _lines_on_the_truth(closed: _Closed) -> list[str]:
         f'segments = pd.read_parquet(f"{_NETWORKS}/{{scene}}_segments.parquet")',
         'piece = truth["piece"]',
         'strand = np.where(piece >= 0, segments["strand"].to_numpy()[piece], -1)',
+        "",
+        f'crossings = pd.read_parquet("{_CROSSINGS}")',
+        'here = crossings[crossings["scene"] == scene]  # the crossings of this scene',
+        f"# the kinds with lumen along depth in the A-scan of each: bits {bits}",
+        'kinds_there = truth["kinds"][:, here["row"].to_numpy(), here["column"].to_numpy()]',
         "",
         f'scans = pd.read_parquet("{_SCANS}")',
         'one_pixel_an_a_scan = scenes[scenes["pixels"] == scenes["a_scans"]]["scene"]',
@@ -6621,21 +6675,131 @@ def _lines_on_the_truth(closed: _Closed) -> list[str]:
         "",
         f'shown = np.load(f"{_SHOWN}/{{scan[\'id\']}}.npz")["shown"] > 0',
         "not_shown = vessel & ~shown  # vessel that this scan could not have shown",
-        "",
-        "digest = hashlib.sha256()",
-        "for name in sorted(truth.files):",
-        "    array = np.ascontiguousarray(truth[name])",
-        '    digest.update(f"{name} {array.dtype.str} {array.shape}\\n".encode())',
-        "    digest.update(array.tobytes())",
-        'same = digest.hexdigest() == scenes[scenes["scene"] == scene].iloc[0]["truth_sha256"]',
     ]
     return [f"    {line}" if line else "" for line in code]
 
 
+def _lines_on_a_scan_that_moved() -> list[str]:
+    """The lines of code of a README that read where the A-scans of a scan that moved
+    read, with numpy and pandas, and run by themselves: the first scan of the table that
+    moved, the arrays of its file, the first fine column and the first fine row that
+    every A-scan read in every volume, and the A-scans that read another place, and
+    beside the field, in a volume. A README has them where a scan of its data set
+    moved."""
+    code = [
+        "import numpy as np",
+        "import pandas as pd",
+        "",
+        f'scans = pd.read_parquet("{_SCANS}")',
+        'moved = scans[scans["a_scans_displaced"] > 0].iloc[0]  # the first scan that moved',
+        f"of_scan = dict(np.load(f\"{_SHOWN}/{{moved['id']}}.npz\"))",
+        'shift_px = of_scan["shift_px"]  # (volume, row, column, 2): x and y, fine pixels',
+        f"own = {FINE_PER_A_SCAN} * np.arange(shift_px.shape[1])"
+        "  # the first fine pixel of every A-scan",
+        "fine_columns = own[None, None, :] + shift_px[..., 0]  # the first that each read",
+        "fine_rows = own[None, :, None] - shift_px[..., 1]",
+        "displaced = (shift_px != 0).any(axis=(0, 3))  # read another place in a volume",
+        "off = (fine_columns < 0) | (fine_columns > own[-1]) | (fine_rows < 0)"
+        " | (fine_rows > own[-1])",
+        "beside = off.any(axis=0)  # read beside the field in a volume",
+    ]
+    return [f"    {line}" if line else "" for line in code]
+
+
+def _lines_on_the_truth_as_read() -> list[str]:
+    """The lines of code of a README that draw the truth as a scan that moved read it,
+    with the package, from the four files of the network of its scene. They go on from
+    the lines on a scan that moved: the row of the scene of that scan, its network, the
+    arrays of the file of the scan in the frame of the eye, turned back with
+    ``truth.flipped`` for an eye that is written as a left eye, the truth as the first
+    volume of the scan read it, and that truth turned to lie under the arrays of the
+    file. The two functions of the package are imported by their names: the lines that
+    read a truth file call that file ``truth``, and whoever runs the blocks one after
+    the other keeps it."""
+    code = [
+        "from vivarium_eye_vessels.octa.truth import flipped, volume",
+        "from vivarium_eye_vessels.retina import interchange",
+        "",
+        f'scenes = pd.read_parquet("{_SCENES}")',
+        'row = scenes[scenes["scene"] == moved["scene"]].iloc[0]  # the row of its scene',
+        f"network = interchange.load(f\"{_NETWORKS}/{{row['scene']}}\")  # its four files",
+        'centre = (row["centre_x_mm"], row["centre_y_mm"])',
+        "# the shifts in the frame of the eye: turned back where it is written as a left eye",
+        'of_eye = flipped(of_scan) if row["mirrored"] else of_scan',
+        'shifts = of_eye["shift_px"][0]  # of the first volume',
+        'as_read = volume(*network, centre, row["field_mm"], row["a_scans"], shifts)',
+        'if row["mirrored"]:',
+        "    as_read = flipped(as_read)  # turned to lie under the arrays of the file",
+    ]
+    return [f"    {line}" if line else "" for line in code]
+
+
+def _of_the_largest_array(closed: _Closed) -> str:
+    """What a README says of the largest array of a scene when it is unpacked: the
+    cover of its cells, with its size for the scene of the run that has the most fine
+    pixels in depth, from the rows of the scenes, and how many arrays of that size the
+    lines that make the label of a slab hold."""
+    cells, a_scans = max(
+        ((int(scene["cells"]), int(scene["a_scans"])) for scene in closed.scenes),
+        key=lambda axes: axes[0] * axes[1] * axes[1],
+    )
+    megabytes = cells * _FINE_PIXELS * a_scans * a_scans / 1e6
+    return (
+        "Unpacked, the largest array of a scene is `cover` of its cells file, a byte "
+        f"for each of the {_FINE_PIXELS} fine pixels of a voxel: {megabytes:,.1f} MB "
+        f"(millions of bytes) at the most here, for {cells} depth cells on "
+        f"{a_scans:,} A-scans a side, and the lines that make `label` hold it with two "
+        "more arrays of that size."
+    )
+
+
+def _of_a_scan_that_moved() -> list[str]:
+    """What a README gives for a scan that moved, where its data set has one: the lines
+    that read where its A-scans read, what they give, and the lines that draw the truth
+    as the scan read it, with what that truth is."""
+    fine = FINE_PER_A_SCAN
+    return [
+        *_wrapped(
+            "Where the A-scans of a scan that moved read, with numpy and pandas; these "
+            "lines run by themselves:"
+        ),
+        "",
+        *_lines_on_a_scan_that_moved(),
+        "",
+        *_wrapped(
+            "`shift_px` says for every volume of the scan how far each A-scan read from "
+            f"its own place, x and y in fine pixels, {fine} to an A-scan: from the fine "
+            "column `fine_columns` and the fine row `fine_rows` on, it read "
+            f"{fine} x {fine} fine pixels of `cover` of the cells of its scene, in the "
+            "frame of the picture as it is written. `displaced` and `beside` are the "
+            "A-scans that `a_scans_displaced` and `a_scans_beside_field` of the row of "
+            "the scan count. The truth as that scan read it is drawn with `truth.volume` "
+            "of the package (`vivarium_eye_vessels`) from the four files of the network "
+            f"of its scene in `{_NETWORKS}/`; these lines go on from those before them:"
+        ),
+        "",
+        *_lines_on_the_truth_as_read(),
+        "",
+        *_wrapped(
+            "`as_read` has the arrays of a truth file: the voxels of every A-scan hold "
+            "what lies where the A-scan read in the first volume of the scan, and a "
+            "device of two volumes has a second truth, of `shift_px[1]`. `layer` and "
+            "the grid numbers stay those of the A-scan's own place. The depth axis "
+            "holds the lumen of every place that a displaced A-scan can read, so it can "
+            "have more cells than the truth file of the scene: `first_cell` of the "
+            "arrays says where it begins. Where field and margin of the network end too "
+            "near the field for the largest shift of the scan, `truth.volume` raises a "
+            "`ValueError` that names the side and the room that it needs."
+        ),
+        "",
+    ]
+
+
 def _of_the_truth(closed: _Closed) -> list[str]:
     """The section of a README on the truth in depth: what a data set holds of it and
-    what that is not, in numbers of the run, with the lines of code that read it; or
-    that it holds none."""
+    what that is not, in numbers of the run, with the lines of code that read it, and,
+    where a scan of the data set moved, those that read where its A-scans read and
+    draw the truth as it read it; or that it holds none."""
     if not closed.settings["truth"]["written"]:
         said = (
             "This data set was made from networks of before the exchange format. It "
@@ -6684,19 +6848,26 @@ def _of_the_truth(closed: _Closed) -> list[str]:
             "piece of a drawn artery or vein has no strand (-1) and names its stretch of "
             "the drawn vessel in the column `tree_segment` of the segments, and "
             f"`{_DICTIONARY}` describes every column of the two tables of a network. "
-            "`label` is right "
+            "`same` is true where the truth file is the one that the row of its scene "
+            "describes; the digest is of the arrays and not of the packed file, so it "
+            "does not depend on what packed the file. `kinds_there` has a column for "
+            f"every crossing of the scene: `row` and `column` of `{_CROSSINGS}` index "
+            "the volumes as they are written, so it holds what the truth has along "
+            "depth in the A-scan of the crossing. The lines as far as that one need no "
+            "scan. `label` is right "
             "for a scene whose pictures have one pixel an A-scan and `not_shown` for a "
             f"scan that did not move: among the scans of such scenes the lines pick the "
             f"first of `{_SCANS}` that did not move, whichever scene it is of, and stop "
-            "with an `IndexError` only where the data set has no such scan. `same` is true "
-            "where the truth file is the one that the row of its scene describes; the "
-            "digest is of the arrays and not of the packed file, so it does not depend "
-            "on what packed the file. A network that takes (channel, depth, height, "
+            "with an `IndexError` only where the data set has no such scan, when the "
+            f"lines that need no scan have run. {_of_the_largest_array(closed)} A "
+            "network that takes (channel, depth, height, "
             "width) gets `share[None]`; a converter to another file format needs the "
             "order of the axes and `abs(step)` as the three spacings."
         ),
         "",
     ]
+    if any(int(row["a_scans_displaced"]) > 0 for row in closed.rows):
+        lines += _of_a_scan_that_moved()
     return lines
 
 

@@ -1453,10 +1453,10 @@ the seconds and the memory of fields of several sizes, each in a process of its 
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
 minutes, `vnv_capillary_report` with eight eyes and the far fields of two of them 75 minutes.
-The test suite (4,565 tests) took 62 minutes with the data of every test cached and 44 minutes
+The test suite (4,566 tests) took 62 minutes with the data of every test cached and 44 minutes
 with an empty data directory, in which 143 tests are skipped, on four cores that other jobs
 shared (a load of 1 to 3 in the first run and of 2 to 4 in the second, the tests among it), run
-as the three processes that the README names; the 1,921 tests of the OCTA instrument and its
+as the three processes that the README names; the 1,922 tests of the OCTA instrument and its
 measures take 27 of the 62 minutes. Where the machine is less busy it is faster: the tests of
 the Vivarium components took 269 s in one run at a load of 4 to 7 and 149 s in an earlier one.
 What a scene, a scan, its labels and the truth in depth of a scene cost in the OCTA instrument
@@ -4705,8 +4705,10 @@ data set again.
 Its section "The truth in depth" is computed from `run.json`, from the rows of the scenes and of the
 scans and from constants of `truth.py` and `tubes.lines_inside`, sentence by sentence: how many
 scenes there are; the rule, with the sample lines and the step of every preset of the run and what a
-lumen of 6 um along the beam is counted as on each distance of A-scans; the voxel of every preset
-and how many scenes have the standard depth axis; how much of the lumen volume the hard label holds,
+lumen of 6 um along the beam is counted as on each distance of A-scans; the voxel of every preset,
+how many scenes have the standard depth axis and, of those that leave it, the cells of each axis and
+where it begins (of a data set of one scene it says that the one scene has more cells, and names
+no others where there are none); how much of the lumen volume the hard label holds,
 and that a count of its voxels is no volume; the voxels of two kinds, and that a sum of `lumen` over
 the voxels of a bed is not the volume of that bed; what a truth volume is not (a picture or a volume
 of a device, a signal, curved as a retina is, wall or tissue, a model of the nerve head, a grading,
@@ -4725,22 +4727,45 @@ beds outside the inner retina, and all lumen below the outer plexiform layer and
 holds; the crossings, with those whose two lumens lie through each other at the crossing point,
 along depth, that lumens through each other beside that point are counted with the faults and not
 there, and those in which neither vessel is on top where there are some; what a scan
-could show, how many scans did not move and how many A-scans of the others read another place, and
+could show, how many scans did not move (of a data set of one scan, that its one scan moved) and how
+many A-scans of the others read another place, and
 that the truth as such a scan read it is drawn by `truth.volume` from the shifts of its file, for an
 eye that is written as a left eye from the arrays of the file turned back with `truth.flipped`; that
-`shown` is a mask and no label; and that a split is by eye. Then come the lines of code that read a
-truth volume, find the voxel of every node of the network, name the strand of a voxel, make the
-lumen label of a slab from the cells, lay `shown` on the hard label and compute the digest of a
-truth file. A test runs them as they are written, with each scene of a left and of a right eye as
+`shown` is a mask and no label, which takes the lower part of every wide vessel when it is laid on
+the truth, because an A-scan sees no more looks of blood than `looks_max` of its preset; and that a
+split is by eye. Then come the lines of code, with numpy and pandas, those that need no scan first:
+they read a truth volume, compute the digest of the truth file and hold it against the row of its
+scene, find the voxel of every node of the network, name the strand of a voxel and read the
+crossings of the scene with what the volume holds in the A-scan of each. The lines after them need a
+scan that did not move: they make the lumen label of a slab from the cells and lay `shown` on the
+hard label. A test runs them as they are written, with each scene of a left and of a right eye as
 the first row of `scenes.parquet` and its scans as the first rows of `scans.parquet`. Among the
 scans of the scenes whose pictures have one pixel an A-scan the lines pick the first of
 `scans.parquet` that did not move, whichever scene it is of, and stop with an `IndexError` only
-where the data set has no such scan: at amount 1 about every second drawn scan moves (185 to 202 of
+where the data set has no such scan, when the lines that need no scan have run: at amount 1 about
+every second drawn scan moves (185 to 202 of
 400 seeds on the three presets without a notice, counted from the plans of the motion), so lines
-that ask one scene alone stop in about every second data set of one scan a scene. The paragraph
+that ask one scene alone stop in about every second data set of one scan a scene, and a data set in
+which every scan moved still checks its truth by the lines of its README. The paragraph
 after the lines says what a strand is, that a piece of a drawn artery or vein has none (-1) and
-names its stretch of the drawn vessel in `tree_segment`, and that the data dictionary describes
-every column of the two tables of a network. The README of a run of `--legacy-networks` has one
+names its stretch of the drawn vessel in `tree_segment`, that the data dictionary describes
+every column of the two tables of a network, what the digest is of, that `row` and `column` of a
+crossing index the volumes as they are written, and how large the largest array of a scene is when
+it is unpacked, computed from the rows of the scenes: `cover` of its cells file, a byte for each of
+the 16 fine pixels of a voxel, which the lines that make the label hold with two more arrays of
+that size. Where a scan of the data set moved, two blocks of lines more follow, each with a
+paragraph on what it gives: lines of numpy and pandas that read where the A-scans of the first scan
+that moved read (`shift_px`: the first fine column and the first fine row of every A-scan in every
+volume, and the A-scans that read another place and beside the field, which are those that the row
+of the scan counts), and lines that draw the truth as that scan read it with the package, from the
+four files of the network of its scene and the shifts of its first volume, for an eye that is
+written as a left eye with the arrays of the file turned back with `truth.flipped` and what is
+drawn turned with it. The test runs both blocks as they are written, for a scan of a left eye on the
+device of one volume and for one of a right eye on the device of two, holds the label of the scan
+against the cover of the cells at the fine pixels that the lines name, and holds that the lines
+stop with the `ValueError` of `truth.volume` where the shifts of a scan reach beyond what the
+network of its scene holds beside the field, as the last paragraph says. A data set in which no
+scan moved has neither block. The README of a run of `--legacy-networks` has one
 sentence in the place of all that: the data set holds no network, no truth volume and no crossings.
 
 **What it says of eyes that the command grew.** That the number of an eye is its seed; that the
@@ -5296,8 +5321,10 @@ built.
 
 The lines of code of the section "The truth in depth" of a README, run alone in a process, took
 2.6 to 6.0 s and 588 MB for the data set of 3 mm at the fovea, 876 MB for the nerve head, 956 MB
-for `angiovue_6mm_hd` and 1,353 MB for `plex_6mm`: the lines that make the label of a slab hold
-`cover` unpacked and several arrays of its size. A truth drawn again from the four files of its
+for `angiovue_6mm_hd` and 1,353 MB for `plex_6mm` (the lines as they stood in that run, before
+those that read the crossings were added): the lines that make the label of a slab hold
+`cover` unpacked and two more arrays of its size, and the README of a data set says how large
+`cover` is, from its rows. A truth drawn again from the four files of its
 network in a fresh process (`interchange.load`, `truth.volume`) took 2.1 to 4.0 s and 400 to 461
 MB at 3 mm away from the nerve head, 6.3 to 8.0 s and 540 to 554 MB on it, and 11.8 to 28.4 s
 and 696 to 914 MB at 6 mm, and had the digest of its row every time (13.12).

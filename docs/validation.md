@@ -1624,12 +1624,14 @@ can read inside while most single eyes lie outside. The command writes `summary.
 package (a halo of 1.5 mm); the far fields of the eyes 2001 and 2002, under both rules; and,
 as networks of another maker, the networks that the prototype of the pattern saved
 (model.md, 12.13): 3 mm at the fovea of its eyes 6001 to 6008 and 6 mm at the fovea of eye
-6001. The seeds 9000 to 9023 are kept for the fit and the calibration of the OCTA
-instrument, and no report, panel or check of the capillary model uses them. The run took
-75 minutes (5 December 2026, on four cores shared with other jobs) and
-measured 45 networks of the package. It is the second run of this section. The first was
-made with a halo of 1.0 mm, which a field had until the reach of the rules was measured
-with kept segments and stems (model.md, 12.11); its far fields under that rule were
+6001. The seeds 9000 to 9023 are kept for the fit and the calibration of the OCTA instrument,
+and no report, panel or check of the capillary model uses them; the networks of the eyes 9000 to
+9007 were read once for the instrument, for where their deep bed lies against the top of the
+deep slab of `plex_3mm` (section 7.8; model.md, 13.10), and nothing of the model or of a preset
+was set on that reading. The run took 75 minutes (5 December 2026, on four cores shared with
+other jobs) and measured 45 networks of the package. It is the second run of this section. The
+first was made with a halo of 1.0 mm, which a field had until the reach of the rules was
+measured with kept segments and stems (model.md, 12.11); its far fields under that rule were
 measured beside the command. All 907 rows of the second run are the rows of the first,
 number for number: the wider halo changes no network in what it saves, so the tables below
 stand as they were. A cell of the tables is the mean ± the standard deviation between the

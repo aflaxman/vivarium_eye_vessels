@@ -4601,14 +4601,16 @@ def test_the_largest_pattern_of_a_data_set_stays_within_the_memory_of_the_machin
     instrument, each let go before the next is made; and then three scans, each with
     what it could show and then with all its labels, in the order of a run. The second
     is in focus and has A-scans displaced in both volumes: it reads the cells of each
-    volume through a copy, beside what the first scan had the scene keep for the beam
-    of the preset. The third has every setting away from its nominal value, so that
-    its beam is laid again, after the scene has let go of what it kept for the beam
-    of the first two, as a run has it do. What a scene keeps for beams goes by its
-    size, and this one keeps: its vessels lie on a few depths, so that the cells of an
-    acquisition take a quarter of what they take on the nerve head of a grown eye. A
+    volume through a copy, beside what the scene keeps for the beam of the preset. The
+    third has every setting away from its nominal value, so that its beam is laid
+    again, after the scene has let go of what it kept for the beam of the first two,
+    as a run has it do. What a scene keeps for beams from one step of a scan to the
+    next goes by its size (``dataset._keeps_nothing``): the test takes the steps of a
+    run by the answer for this scene, holds the answer against the size and prints
+    it. The vessels of this scene lie on a few depths, so that the cells of an
+    acquisition take a quarter of what they take on the nerve head of a grown eye; a
     grown scene at these bounds, which keeps nothing, is held by the test below. That
-    is also the cost of the truth and of the labels at 6 mm, which no other test
+    is also the cost of a truth of 6 mm on the longest depth axis, which no other test
     holds."""
     # the lumen of the sunk line ends in the last cell of an axis of the most cells
     deepest_um = 5.0 * (truth.FIRST_CELL + truth.MOST_CELLS) - 5.0

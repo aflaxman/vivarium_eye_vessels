@@ -1873,10 +1873,10 @@ at the fovea and 284 um in the central sector where a thousand eyes have 230.0 a
 - **The centre point.** A thousand eyes have 230.0 um of retina at the fovea itself (standard
   deviation between eyes 17.4 um): 8.4 um of inner retina, which is the trait `pit_floor`,
   and 221.6 um of outer retina, the trait `outer_centre`. On the device of the source of the
-  layers, 76 white adults of 18 to 39 years have 229 ± 20 um there, 80 South Asian adults
-  220 ± 14 um and 70 black adults 215 ± 14 um (Ctori and Huntjens 2017, Table 2). The levels
-  of the two traits were not taken from that table: that their sum agrees with its white
-  group was found after the numbers were set.
+  layers, 76 white adults of 18 to 39 years (52 women and 24 men) have 229 ± 20 um there,
+  80 South Asian adults 220 ± 14 um and 70 black adults 215 ± 14 um (Ctori and Huntjens
+  2017, Table 2). The levels of the two traits were not taken from that table: that their
+  sum agrees with its white group was found after the numbers were set.
 - **Along the nasal meridian.** The same article publishes the thicknesses of its single
   subjects as a file (its supporting file S1). The means of a group that follow are not
   printed in the article: they were computed from that file, with two things assumed that
@@ -1890,11 +1890,11 @@ at the fovea and 284 um in the central sector where a thousand eyes have 230.0 a
   at these places: the model lies inside it from the centre out to 0.81 mm, and 2.5
   standard errors below the group at 1.09 mm. What is assumed bears on that: with 0.30 mm
   for a degree the model differs by up to 5.3 um, and on its temporal meridian it is
-  15.7 um thinner than the group at the last place. So does the make-up of the group, 76
-  volunteers who were examined at one division of optometry of a university: 52 women and
-  24 men as the article has it, 51 and 25 in its file. With women and men weighted alike
-  its means, computed likewise, are 0.9 to 3.5 um higher, and the model differs from them
-  by up to 5.1 um.
+  15.7 um thinner than the group at the last place. So does the make-up of the group: its
+  76 are volunteers who were examined at one division of optometry of a university, and
+  two thirds of them are women (51 women and 25 men in the file, where the article has 52
+  and 24). With women and men weighted alike its means, computed likewise, are 0.9 to
+  3.5 um higher, and the model differs from them by up to 5.1 um.
 - **The central sector and the rings.** Within 0.5 mm of the fovea a thousand eyes have
   280.3 um of retina. By the map of the software of the same device, 297 white Spanish
   adults of 18 to 87 years have 278.2 ± 21.1 um there, and the 56 of them of 18 to 33 years

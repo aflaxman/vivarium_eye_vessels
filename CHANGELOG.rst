@@ -63,8 +63,8 @@
      none with the defaults), a relation between the thickness at the
      centre and the rise beside it that is reversed (-0.48 where the
      model has +0.13 and the single subjects +0.20), and a deep bed
-     that enters the deep slab of ``plex_3mm`` 0.17 and 0.19 mm nearer
-     to the fovea
+     that enters the deep slab of ``plex_3mm`` 0.169 and 0.186 mm
+     nearer to the fovea
    - **Tests.** Four, in ``tests/test_retina_layers.py``, on the eyes of
      the seeds 0 to 999. No eye is thinner beside the centre of its pit
      than at it, where with a shorter reach of the outer retina more

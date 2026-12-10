@@ -4606,8 +4606,9 @@ def test_the_largest_pattern_of_a_data_set_stays_within_the_memory_of_the_machin
     its beam is laid again, after the scene has let go of what it kept for the beam
     of the first two, as a run has it do. What a scene keeps for beams goes by its
     size, and this one keeps: its vessels lie on a few depths, so that the cells of an
-    acquisition take a quarter of what they take on the nerve head of a grown eye.
-    That is also the cost of the truth and of the labels at 6 mm, which no other test
+    acquisition take a quarter of what they take on the nerve head of a grown eye. A
+    grown scene at these bounds, which keeps nothing, is held by the test below. That
+    is also the cost of the truth and of the labels at 6 mm, which no other test
     holds."""
     # the lumen of the sunk line ends in the last cell of an axis of the most cells
     deepest_um = 5.0 * (truth.FIRST_CELL + truth.MOST_CELLS) - 5.0
@@ -4664,6 +4665,130 @@ def test_the_largest_pattern_of_a_data_set_stays_within_the_memory_of_the_machin
     assert kept_mb > 100.0 and nothing_kept == (kept_mb > dataset._MOST_KEPT_MB)
     written_of_it = sorted(path.parent.name for path in (tmp_path / "out").rglob("*.*"))
     assert written_of_it == ["cells", *["networks"] * 4, "scenes", "truth"]
+    if math.isnan(peak_mb):
+        pytest.skip("This system does not keep the peak of the memory of a process.")
+    assert peak_mb < 2048.0
+
+
+# Writes the data set of one scene of an eye that the package grows, with the largest
+# pattern that a data set takes, as the command writes it: the eye, the network of its
+# field, the scene with its truth in depth and the cells of the instrument, one scan of
+# the clinic population with its labels on the grid of the picture and on the fine
+# grid, and the closing step. A rate of the randomiser is set so that the scan is out
+# of focus; nothing else of it is set. Prints the pieces in the field, the depth cells
+# of the truth, the defocus of the scan in um, the A-scans that it displaced in each
+# volume, the labels on the fine grid, whether the eye is written as a left eye, the
+# megabytes that the acquisition had the scene keep for its beam, whether the scene is
+# to keep nothing (1 or 0), the seconds of the run and the peak of the process in MB.
+GROWN_AT_THE_BOUND_SCRIPT = """
+import json
+import sys
+import time
+from pathlib import Path
+import numpy as np
+from vivarium_eye_vessels.octa import dataset
+
+most, pixels = dataset._MOST_A_SCANS, dataset._MOST_PIXELS
+out, eye, seed = Path(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
+params = {
+    "presets": {sys.argv[4]: {"a_scans": most, "b_scans": most, "export_pixels": pixels}},
+    "randomise": {"defocus_rate_clinic": [1.0, 1.0]},
+}
+asked, keeps_nothing = [], dataset._keeps_nothing
+
+def recorded(scene):
+    asked.append((scene.cached_nbytes / 2**20, keeps_nothing(scene)))
+    return asked[-1][1]
+
+dataset._keeps_nothing = recorded
+began = time.perf_counter()
+dataset.write_dataset(
+    out, [eye], [sys.argv[4]], [sys.argv[5]], scans_per_scene=1, population="clinic",
+    seed=seed, fine_labels=True, params=params,
+)
+seconds = time.perf_counter() - began
+scan = json.loads(next((out / "scans").glob("*.json")).read_text(encoding="utf-8"))
+scene = json.loads(next((out / "scenes").glob("*.json")).read_text(encoding="utf-8"))
+with np.load(next((out / "shown").glob("*.npz"))) as could:
+    displaced = [int(of_volume.any(axis=-1).sum()) for of_volume in could["shift_px"]]
+with np.load(next((out / "labels_fine").glob("*.npz"))) as fine:
+    on_fine_grid = len(fine.files)
+(kept_mb, nothing_kept), = asked
+peak = float("nan")
+try:
+    with open("/proc/self/status") as status:
+        marks = [line.split()[1] for line in status if line.startswith("VmHWM:")]
+    peak = float(marks[0]) / 1024.0
+except (OSError, IndexError):
+    pass
+print(scan["segments_in_field"], scene["cells"], scan["defocus_um"], *displaced,
+      on_fine_grid, int(scan["mirrored"]), kept_mb, int(nothing_kept), seconds, peak)
+"""
+
+
+def test_a_grown_scene_at_the_largest_pattern_stays_within_the_memory_of_the_machine(
+    capsys: pytest.CaptureFixture[str], tmp_path: Path
+) -> None:
+    """At the bounds on the pattern of a preset of a data set the scene of a grown eye
+    stays under 2 GB, where it costs the most that was found: the nerve head of eye
+    2003 in a field of 6 mm, under a device with two volumes with the most A-scans and
+    the most pixels that a data set takes. Its vessels hold lumen in four times as many
+    depth cells as those of the stand-in above, and the truth needs more than the
+    standard depth axis. The run is that of the command, the closing step with it: one
+    scan of the clinic population, which is out of focus and has A-scans displaced in
+    both volumes, so that its acquisition and what it could show each read the cells
+    of a volume through a copy, with its labels on the grid of the picture and on the
+    fine grid. The cells that an acquisition has this scene keep for its beam take
+    more than the bound up to which a scene keeps, so it keeps nothing: it lets go
+    once what the scan could show is read, and again once the labels are made. It is
+    the bound of one eye and one field, and takes three to four minutes."""
+    if not Path("/proc/self/status").is_file():
+        pytest.skip("This system does not keep the peak of the memory of a process.")
+    ran = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            GROWN_AT_THE_BOUND_SCRIPT,
+            str(tmp_path / "out"),
+            "2003",
+            "1",
+            "angiovue_6mm_hd",
+            "disc",
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+        env=os.environ,
+    )
+
+    (
+        in_field,
+        cells,
+        defocus_um,
+        *displaced,
+        fine,
+        left,
+        kept_mb,
+        nothing_kept,
+        seconds,
+        peak_mb,
+    ) = (float(number) for number in ran.stdout.split()[-11:])
+
+    with capsys.disabled():
+        print(
+            f"\nangiovue_6mm_hd at the bound of a data set on the nerve head of eye 2003, "
+            f"written as a {'left' if left else 'right'} eye: {in_field:,.0f} segments, a "
+            f"truth on {cells:.0f} depth cells, one scan out of focus by {defocus_um:.1f} "
+            f"um with {displaced[0]:,.0f} and {displaced[1]:,.0f} A-scans displaced in its "
+            f"two volumes and {fine:.0f} labels on the fine grid; an acquisition has the "
+            f"scene keep {kept_mb:.0f} MB for its beam, and the scene keeps "
+            f"{'nothing' if nothing_kept else 'them'}; the whole command in {seconds:.0f} "
+            f"s, peak of the process {peak_mb:.0f} MB"
+        )
+    assert in_field > 300_000 and truth.CELLS < cells <= truth.MOST_CELLS
+    assert defocus_um > 0 and len(displaced) == 2 and min(displaced) > 1000
+    assert fine == 22 and (tmp_path / "out" / "README.md").is_file()
+    assert nothing_kept == 1 and kept_mb > dataset._MOST_KEPT_MB
     if math.isnan(peak_mb):
         pytest.skip("This system does not keep the peak of the memory of a process.")
     assert peak_mb < 2048.0

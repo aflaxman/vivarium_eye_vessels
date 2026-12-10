@@ -5999,11 +5999,12 @@ def test_a_scene_whose_truth_cannot_be_drawn_stops_the_run_by_name(
     """What the scene of the instrument takes and the truth in depth does not is found
     when the truth of the scene is drawn: lumens that need a depth axis of more cells
     than a volume may have, a field at the edge of its network, where a piece whose
-    middle lies outside field and margin could reach in, and pieces that lie on each
-    other in more places than the count of the vessels through each other looks at.
-    The run stops as an error of the run, with a sentence that names the scene, its
-    network and what asks too much. What was written stays, and with the network
-    mended the same command goes on."""
+    middle lies outside field and margin could reach in, pieces that lie on each
+    other in more places than the count of the vessels through each other looks at,
+    and more vessel about a field than that count asks in parts of 2 um. The run stops
+    as an error of the run, with a sentence that names the scene, its network and what
+    asks too much. What was written stays, and with the network mended the same
+    command goes on."""
     given = tmp_path / "networks"
     given.mkdir()
     level = vessel((0.0, 0.1), 10.0, 40.0, 40.0, kind=1)
@@ -6071,6 +6072,53 @@ def test_a_scene_whose_truth_cannot_be_drawn_stops_the_run_by_name(
         patch.setattr(truth, "_MOST_PAIRS", 3)
         with pytest.raises(DatasetError, match=of_the_scene + on_each_other):
             written(out, [3], given, **asked)
+    assert sorted(path.name for path in out.iterdir()) == ["networks", "run.json"]
+
+    # 4,100 capillaries of one piece of 9.9 mm each, side by side through the field, in
+    # a network whose margin of 5 mm holds them: 40.6 m of vessel about the field,
+    # which is 20.3 million parts of 2 um where 20 million are looked at. The format,
+    # the door of the scene and the edge of the field take such a network; the count of
+    # the vessels through each other refuses it before it makes its parts
+    count = 4_100
+    nodes, segments, meta = network([level, vessel((0.1, 0.0), 80.0, 8.0, 150.0)], margin=5.0)
+    ends = pd.DataFrame(
+        {
+            "x": np.repeat([-4.95, 4.95], count),
+            "y": np.tile(np.linspace(-0.4, 0.4, count), 2),
+            "depth": 0.05,
+            "pressure": np.nan,
+        }
+    )
+    long_pieces = (
+        segments[segments["kind"] == 3]
+        .iloc[[0] * count]
+        .assign(a=len(nodes) + np.arange(count), b=len(nodes) + count + np.arange(count))
+        .assign(strand=-1)
+    )
+    with_long_pieces = (
+        pd.concat([nodes, ends], ignore_index=True),
+        pd.concat([segments, long_pieces], ignore_index=True),
+        meta,
+    )
+    assert count * math.ceil(9.9 / 0.002) > truth._MOST_PARTS == 20_000_000
+    saved(given, "e00003_ffovea", with_long_pieces)
+    too_much_vessel = (
+        r"The pieces of the network about the field of 1 mm at \(0, 0\) are 40,592 mm "
+        r"long in the plane; vessels through each other are looked for in parts of 2 um, "
+        r"20,000,000 at the most\. Places of the network that are not in mm\?"
+    )
+    with pytest.raises(DatasetError, match=of_the_scene + too_much_vessel) as stopped:
+        written(out, [3], given, **asked)
+    assert isinstance(stopped.value.__cause__, ValueError)
+    result = CliRunner().invoke(
+        dataset.main,
+        [str(out), "--eyes", "3", "--presets", "plex_3mm", "--fields", "fovea"]
+        + ["--networks", str(given), "--amount", "0", "--no-fixation"]
+        + ["--params", str(a_params_file(tmp_path, small))],
+    )
+    assert result.exit_code == 1 and isinstance(result.exception, SystemExit)
+    assert "are 40,592 mm long in the plane" in sentences(result.output)
+    assert result.output.count(of_the_scene) == 1 and "Traceback" not in result.output
     assert sorted(path.name for path in out.iterdir()) == ["networks", "run.json"]
 
     # the network mended, the same command goes on from there

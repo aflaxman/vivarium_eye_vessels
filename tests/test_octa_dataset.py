@@ -1886,6 +1886,24 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
 
     # the slabs: the rule of every preset, and which slab is for which test
     slabs = sentences(section(readme, "The slabs"))
+    # no cut is said to be that of the software of its device: the evidence of a
+    # preset says where each bound comes from, and the data set has it for each
+    assert (
+        "Every preset cuts its slabs between two surfaces of the layers. A cut is not "
+        "everywhere the one that the software of the device of its preset makes: the "
+        "evidence of a preset (`presets.<name>.evidence` in `dataset.json`, under "
+        "`slabs.<slab>.top` and `slabs.<slab>.bottom`) says of every bound whether it "
+        "is the rule of that device, the rule of another device or an assumption, and "
+        "what is not established about it. The slabs:" in slabs
+    )
+    assert "as the software of its device does" not in sentences(readme)
+    in_the_data_set = read_json(six_presets / "dataset.json")["presets"]
+    for name, record in PRESETS.items():
+        evidence = in_the_data_set[name]["evidence"]
+        assert evidence == presets.EVIDENCE[name]
+        for slab in record.slabs:
+            for bound in ("top", "bottom"):
+                assert evidence[f"slabs.{slab}.{bound}"][:2] in ("P:", "A:"), (name, slab)
     assert "`angiovue_3mm`: `superficial` from `ILM` to 9 um above `IPL_INL`;" in slabs
     assert (
         "`deep` from 9 um above `IPL_INL` to 9 um below `OPL_ONL`, with the removal" in slabs

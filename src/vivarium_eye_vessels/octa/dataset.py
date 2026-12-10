@@ -6956,8 +6956,12 @@ def _of_the_slabs(closed: _Closed) -> list[str]:
         "",
         *_wrapped(
             "A slab is the part of the depth of the retina whose flow a picture shows. "
-            "Every preset cuts its slabs between two surfaces of the layers, as the "
-            "software of its device does:"
+            "Every preset cuts its slabs between two surfaces of the layers. A cut is "
+            "not everywhere the one that the software of the device of its preset "
+            "makes: the evidence of a preset (`presets.<name>.evidence` in "
+            "`dataset.json`, under `slabs.<slab>.top` and `slabs.<slab>.bottom`) says "
+            "of every bound whether it is the rule of that device, the rule of another "
+            "device or an assumption, and what is not established about it. The slabs:"
         ),
         "",
     ]

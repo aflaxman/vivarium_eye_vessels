@@ -106,6 +106,8 @@ something was kept: ``Scene.without_cache`` gives the same scene keeping nothing
 the test of that. ``Scene.forget_beams`` lets go of what is kept for the widths of
 beams, for whoever takes many scans of a scene and knows that no scan still to come has
 a beam of those widths: at the largest pattern that is hundreds of megabytes a beam.
+``Scene.cached_nbytes`` says how many bytes are kept for beams at the moment, for
+whoever decides by their size whether a scene goes on keeping them.
 
 **What is refused.** :func:`check_network` raises ``ValueError``, with a message that
 names the entry, for a network that the instrument cannot read: a column or a key that
@@ -138,7 +140,7 @@ import copy
 import dataclasses
 import math
 import operator
-from collections.abc import Callable, Hashable, Mapping, Sequence
+from collections.abc import Callable, Hashable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from numbers import Real
 from types import MappingProxyType
@@ -704,6 +706,25 @@ class _Store:
         made: _Made = of_width[name]
         return made
 
+    @property
+    def beams_nbytes(self) -> int:
+        """Bytes of the arrays that are kept for beams, every width together: each
+        array once, under however many names it is kept."""
+        kept = {id(array): array.nbytes for array in _arrays_in(self.beams)}
+        return sum(kept.values())
+
+
+def _arrays_in(value: Any) -> Iterator[np.ndarray]:
+    """The arrays of what a scene keeps: an array, or those in tuples, lists and dicts."""
+    if isinstance(value, np.ndarray):
+        yield value
+    elif isinstance(value, Mapping):
+        for part in value.values():
+            yield from _arrays_in(part)
+    elif isinstance(value, (tuple, list)):
+        for part in value:
+            yield from _arrays_in(part)
+
 
 def _locked(value: _Made) -> _Made:
     """A value whose arrays cannot be written to: an array, or tuples, lists and dicts
@@ -831,6 +852,18 @@ class Scene:
         """The widths of the beams, um, for which something is kept now."""
         return tuple(self._store.beams)
 
+    @property
+    def cached_nbytes(self) -> int:
+        """Bytes of the arrays that :meth:`cached` keeps now, for every width of a beam
+        together; an array that is kept under two names is counted once. 0 for a scene
+        of :meth:`without_cache`, which keeps nothing.
+
+        It is for whoever takes many scans of a scene and decides by the size of what
+        one of them had the scene keep whether the scene goes on keeping it
+        (:meth:`forget_beams`).
+        """
+        return self._store.beams_nbytes
+
     def forget_beams(self) -> None:
         """Let go of everything that :meth:`cached` keeps, for every width of a beam,
         that of the preset among them: what is asked for again is made again, and no
@@ -840,7 +873,10 @@ class Scene:
         come has a beam of a width that is kept: what was kept for one beam would
         otherwise stand in memory beside the scan of another. A data set takes the
         scans whose beam is that of the preset first, and has the scene let go before
-        each of the others.
+        each of the others. And it is for whoever finds that a scene keeps more for a
+        beam than is to stand in memory beside the next step (:attr:`cached_nbytes`): a
+        data set has such a scene let go once what a scan could show is read, and again
+        once the labels of the scan are made.
         """
         self._store.beams.clear()
 

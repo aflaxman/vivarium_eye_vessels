@@ -2070,6 +2070,43 @@ def test_a_scene_lets_go_of_what_it_keeps_for_beams_and_of_nothing_else(
     assert plain.cached_beams == ()
 
 
+def test_a_scene_says_how_many_bytes_it_keeps_for_beams(eye: Tables) -> None:
+    """Whoever decides by its size whether a scene goes on keeping what was computed
+    for a beam asks the scene: the bytes of the arrays that it keeps for beams now,
+    every width together and every array once. What it keeps for itself is not
+    counted, and what it has let go of is not."""
+    made = build_scene(*eye, FLAT, small())
+    nominal = made.preset.beam_fwhm_um
+    assert made.cached_nbytes == 0
+    made.kept("lumen by kind", Maker())
+    assert made.cached_nbytes == 0
+    # what a maker of these tests gives: three arrays in a dict, a tuple and a list
+    of_a_maker = np.full((2, 3), 1.0).nbytes + np.arange(4).nbytes + np.ones(2).nbytes
+    first = made.cached(nominal, "signal", Maker())
+    assert made.cached_nbytes == of_a_maker > 0
+    made.cached(nominal, "signal", Maker())
+    assert made.cached_nbytes == of_a_maker
+    made.cached(nominal, ("signal", 1), Maker())
+    made.cached(11.0, "signal", Maker())
+    assert made.cached_nbytes == 3 * of_a_maker
+    # an array that is kept under a second name is counted once, and so is one that a
+    # value holds twice
+    made.cached(nominal, "the same arrays", lambda: first)
+    made.cached(11.0, "one array twice", lambda: (first["signal"], [first["signal"]]))
+    assert made.cached_nbytes == 3 * of_a_maker
+    lone = np.zeros((5, 7), dtype=np.float32)
+    made.cached(11.0, "an array by itself", lambda: lone)
+    assert made.cached_nbytes == 3 * of_a_maker + 5 * 7 * 4
+    # another width takes the place of the one that was kept beside that of the preset
+    made.cached(12.5, "signal", lambda: np.zeros(3, dtype=np.uint8))
+    assert made.cached_beams == (nominal, 12.5) and made.cached_nbytes == 2 * of_a_maker + 3
+    made.forget_beams()
+    assert made.cached_nbytes == 0
+    plain = made.without_cache()
+    plain.cached(nominal, "signal", Maker())
+    assert plain.cached_nbytes == 0
+
+
 def test_what_fails_to_be_made_is_not_kept(eye: Tables) -> None:
     made = build_scene(*eye, FLAT, small())
 

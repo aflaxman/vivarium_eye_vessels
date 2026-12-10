@@ -3,10 +3,10 @@
  - The numbers of the row of a scene of an OCTA data set are made with
    less memory and in less time: the measures of the truth in depth
    (``truth.measures``) draw every kind and every bed as its lumen alone.
-   No number of a row, no array of ``tubes.shares`` and no byte of a data
-   set changes. What was measured beside it at the bound of a pattern is
-   said as well: the bounds were set on a stand-in, and one scene of a
-   grown eye takes more than 2 GB at them
+   By the measures no number of a row, no array of ``tubes.shares`` and no
+   byte of a data set changes. What was measured beside it at the bound of
+   a pattern is said as well: the bounds were set on a stand-in, and one
+   scene of a grown eye takes more than 2 GB at them
 
    - **The measures draw the lumen alone** (``octa/truth.py``,
      ``octa/tubes.py``). The numbers of the row of a scene draw the pieces
@@ -50,13 +50,25 @@
      runs each), and its measures take 2.0 to 2.7 s where they took 3.0 to
      3.5 s. One drawing that unites the chords by group would give the
      same numbers in less time still, and is not built
-   - **Nothing in a data set changes.** Every file but the seconds of the
-     steps (``times/``) is the same bytes with the measures of before and
-     with those of now: in runs of the command on seven scenes of eye 2006
-     (3 mm at the fovea as a left and as a right eye, 3 mm on the nerve
-     head, 6 mm at the fovea, and 6 mm on the nerve head on three patterns
-     of two presets) and on one of eye 2003, and in the seven files of the
-     stand-in scene on 128 and on 64 depth cells
+   - **By the measures nothing in a data set changes.** Every file but the
+     seconds of the steps (``times/``) is the same bytes with the measures
+     of before and with those of now: in runs of the command on seven
+     scenes of eye 2006 (3 mm at the fovea as a left and as a right eye, 3
+     mm on the nerve head, 6 mm at the fovea, and 6 mm on the nerve head
+     on three patterns of two presets) and on one of eye 2003, and in the
+     seven files of the stand-in scene on 128 and on 64 depth cells
+   - **A sentence of the README of a data set** (``octa/dataset.py``). The
+     section on the slabs said that every preset cuts its slabs between
+     two surfaces of the layers "as the software of its device does". It
+     now says that a cut is not everywhere the one that the software of
+     the device of its preset makes, and that the evidence of a preset
+     (``presets.<name>.evidence`` in ``dataset.json``, under
+     ``slabs.<slab>.top`` and ``slabs.<slab>.bottom``) says of every bound
+     whether it is the rule of that device, the rule of another device or
+     an assumption, and what is not established about it; a test holds the
+     sentence in the README of a run with every preset. No slab is cut
+     otherwise and no entry of evidence changes: that sentence is the one
+     thing in a data set that differs
    - **A run of the command is held to the most parts of the count on the
      graph.** The count of the vessels through each other
      (``truth.through_each_other``) refuses more vessel about a field than
@@ -89,6 +101,21 @@
      7.6) give these megabytes and seconds with their presets and the
      number of their runs, say by device which step of a scene is the
      largest, and say of the bound what was measured
+   - **What else the documents say.** Section 7.8 of
+     ``docs/validation.md`` names the rows of the one measurement of
+     pictures of eyes of the model against real ones that are not near and
+     stood in no table of the section, completes its sentence on the
+     spectrum by what the measurement shows from 2 to 6 cycles per mm, and
+     names the commit of that measurement by itself. Section 1 of that
+     document gives the counts of the scans of AROMA, the real set of the
+     PLEX Elite, by the folders of the set as it is downloaded and by
+     Table 4 of its data paper, and says which is which. ``CLAUDE.md`` and
+     ``docs/model.md`` (13.12) say that the stored digests of the truth in
+     depth have since held on the machines of the build on GitHub, on
+     three Python versions. And where ``CLAUDE.md`` and
+     ``docs/validation.md`` (3.9) say that the seeds 9000 to 9023 are kept
+     for the instrument, a clause names the one reading of the networks of
+     the eyes 9000 to 9007, on which nothing was set
    - **Tests.** Three more (4588; 1936 of them of the instrument and its
      measures). One holds every number of a row to the last bit against
      nine drawings of ``tubes.shares`` over the whole depth axis, on axes

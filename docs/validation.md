@@ -1892,6 +1892,17 @@ networks read there.
   have no vessel at them (E1), and wide drawn vessels reach below the inner retina there and
   in the temporal field (H2), where the removal also takes out more than half a per cent
   (H3) and the deep bed does not cover quite all of the field (C7).
+- *Vessels on no way* (H9) were read in the field proper of the 3 mm fields of the eight
+  eyes and of the 6 mm fields of two of them, the eyes 2001 and 2002. What reads 0 there is
+  of those fields: a field of 6 mm about the fovea of a third eye, 2006, held a capillary
+  of the nerve fibre layer that closed on one node, 0.26 mm on no way, until such a
+  capillary was made none and the last step of a field took closed strands of that bed
+  (model.md, 12.9 and 12.10). The tables of this section are of the run before that
+  change, and no row was measured again. Of the 45 networks of that run, 44 were built
+  again for the change, without their blood, before and after it: 42 are the bytes that
+  they were, and two fields of 4 mm at (0.5, 0), that of eye 2006 under the default rule
+  and that of eye 2003 with every row drawn, lose 23 and 31 pieces, which lie outside the
+  window in which the rows of that field are read.
 - *The flow* is that of a treatment (model.md, 12.12). The solve gives every arterial root
   its inflow whatever its vessels can carry, and the pressure that this needs lies above
   that of the tree at 94 % of the arterial roots with stems and at 58 % with every row

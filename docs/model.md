@@ -2538,13 +2538,57 @@ on that part like the branches of a tree. A branch goes when the box that holds 
 is at most 0.5 mm across its diagonal (`prune_reach`); a wider one is left standing and is
 listed in the description. The rule has that bound so that what it decides of a vessel
 depends on the tissue within 0.5 mm of it and on nothing farther, which lets two fields
-decide alike. The capillaries of the nerve fibre layer are part of the graph and never go.
-In the 3 mm field at the fovea of the default eye 351 strands go, the widest branch among
-them 0.47 mm across, which is 0.46 % of the length that is not drawn in what is saved, and
-in what is saved nothing is left standing. **A terminal at which nothing stands** after
-that is tied to the nearest node of the superficial bed within 0.08 mm, then of the
-intermediate, then of the deep bed (`bare_terminal_ties`); one with no node in reach stays
-bare. Of the 66 bare terminals of the built box of that field 64 are tied.
+decide alike. In the 3 mm field at the fovea of the default eye 351 strands go, the widest
+branch among them 0.47 mm across, which is 0.46 % of the length that is not drawn in what
+is saved, and in what is saved nothing is left standing.
+
+**The bed of the nerve fibre layer is part of that graph, and the rule takes no piece of it
+and lists none as left standing.** The reason is the prototype's, which gives it where it
+marks what may go (the module `wire` of the reference, 12.13): a rule on ways through
+capillaries that run along the fibres for millimetres has no reach. With such capillaries
+among what may go, 19 to 102 of their pieces in what was saved were decided otherwise when
+the box was 0.3 to 0.6 mm smaller. The package keeps the rule as it is. The capillaries of
+the rule that the package has are 0.25 to 0.70 mm long (12.10), and with them that count
+was not made in the package: the reach of the rules (12.11) was measured with the bed left
+as it is, and whoever lets it go at the removal, or decides on it by the blocks of the graph
+at another step, measures the reach again.
+
+So the sentence at the head of this rule, that a vessel belongs to a network when it lies
+on a way, is no rule of that bed: a piece of it that lies on no way is not taken here and
+stands in no list. Two narrower rules take what can be decided without the blocks of the
+graph. The generator of the package lays no capillary whose two ends are joined to one node
+(12.10), and the last step of a field takes, with the blind ends, a closed strand of pieces
+of that bed alone (12.11). What these take lies on no way whatever stands about it. Both
+were found in grown eyes before the two rules stood, in the built boxes of 49 fields of
+nine eyes: the default eye as 3 mm at the fovea under both rules for what a network draws
+and as 6, 9 and 12 mm under the default one, and the 44 fields of the eyes 2001 to 2008 of
+the table of the reach in 12.11. In eye 2006, under the default rule, a capillary had both
+its ends on one node, 1.95 mm nasal and 1.54 mm inferior of the fovea (23 pieces, 0.26 mm;
+12.10). In eye 2003, with every row drawn, a second capillary had both its ends on one
+node, on the nerve head; and two capillaries of that eye were joined to the same two nodes
+of the superficial bed, at each of which the removal had taken its two vessels of that bed,
+so that a ring without a junction was left, 61 pieces and 0.75 mm: the rule of the
+generator lets such a ring be laid, and the last step takes it. The built boxes of the
+other 45 fields, those of the seven other eyes and those of these two eyes under the other
+rule, held neither.
+
+The last step takes what ends blind and, of that bed alone, closed strands, again and
+again, and nothing else: what is then left of that bed on no way stays in the network and
+is listed nowhere. A test states two such forms as the limits that they are
+(`tests/test_retina_capillaries.py`): a part of that bed with a junction of its own that
+hangs on one node, and a capillary of that bed on a dead branch that the removal leaves
+standing because it is wider than the reach. No generator of the package lays a junction
+of its own. Its capillaries can still meet in one: three of them or more that are joined to
+one node at which the removal then takes every vessel of the bed below, as it took them at
+the two nodes of the ring of eye 2003, where two capillaries met. With the two rules no
+piece of that bed lies on no way in what the 49 fields save, by the search of
+`capillary_anatomy.without_a_way` run over field and margin, which does not find a dead
+branch that reaches the edge of what is saved.
+
+**A terminal at which nothing stands** after the removal is tied to the nearest node of
+the superficial bed within 0.08 mm, then of the intermediate, then of the deep bed
+(`bare_terminal_ties`); one with no node in reach stays bare. Of the 66 bare terminals of
+the built box of the 3 mm field at the fovea of the default eye 64 are tied.
 
 The places of one seed are held as they are (`THE_PLACES_OF_THE_SEED`,
 `tests/test_retina_places.py`, 94 tests).
@@ -2581,8 +2625,12 @@ given, and names every piece and every join in the tissue.
    nerve head and 4 um before the wall of a drawn vessel of 30 um or more.
 6. Each end joins a node of the superficial bed within 0.09 mm; where there is none, as on
    the nerve head, it is tied to the nearest drawn artery by an arteriole or to the nearest
-   drawn vein by a venule, within 0.30 mm. A capillary one of whose ends is neither joined
-   nor tied is none.
+   drawn vein by a venule, within 0.30 mm. Where both ends have nodes of that bed in reach,
+   one end takes its node of the largest lean and the other its node of the least (the lean
+   of a node is the way along the bed to where it is drained less the way from where it is
+   fed), and of nodes of one lean an end takes the nearest. A capillary one of whose ends is
+   neither joined nor tied is none, and so is one whose two ends are joined to one and the
+   same node: it would begin and end at that node, where no blood runs through it.
 
 It is a **first rule with known faults**, meant to be replaced by a rule in sheets behind
 the same interface: its capillaries are parallel lines that stripe a superficial slab, they
@@ -2592,7 +2640,22 @@ the defaults, does not bound what it reads: a capillary stands only when both it
 joined or tied, so what stands near one end hangs on what stands at the other, a whole
 capillary and a tie away (12.11 has what was measured). In the 3 mm field at the fovea of
 the default eye the bed has 10,784 pieces of radial capillary. One bed and the candidates
-of one tile are held as they are (`tests/test_retina_nerve_fibre.py`, 115 tests).
+of one tile are held as they are (`tests/test_retina_nerve_fibre.py`, 115 tests), and the
+last sentence of item 6 is held on made-up tissue: the same short capillary is none over
+one node half way between its ends and stands over two nodes of one lean.
+
+One more fault is of item 6. The rule of the largest and the least lean decides little
+under the default rule for what a network draws (12.6), because there the lean is 0 at
+most nodes of the superficial bed. Counted in the built box of one field, 6 mm of eye 2006
+at (-0.080, 0.042), a centre as a scene of `octa_dataset` has it about the fovea (13.8):
+the lean was 0 at 91 % of the nodes of that bed, and for 1,232 of the 1,649 capillaries
+that were joined at both ends every node in reach of the two ends had one lean, so that
+each end took its nearest node. One of those capillaries, cut short on both sides by the
+walls of two branches of an artery, had one node nearest to both its ends, and both ends
+were joined to it: 23 pieces, 0.26 mm of vessel, on no way from an artery to a vein. That
+is the capillary that the last sentence of item 6 makes none, and the two numbers were
+counted before it did. The fault itself is named here and not mended: where the leans say
+nothing, an end still takes its nearest node.
 
 ### 12.11 One field (`capillaries.py`)
 
@@ -2634,8 +2697,10 @@ what is saved does not depend on where the field ends. In this order:
    smooth curve through its nodes, with a bow for a vessel between beds and a swing for
    every vessel; and every node that is not drawn is displaced by the waviness of the
    tissue, 4.5 um in amplitude;
-10. what still ends blind goes, and the pieces whose middle lies in field and margin are
-    the network, in the order of the format;
+10. what still ends blind goes, and with it a closed strand of pieces of the bed of the
+    nerve fibre layer alone: one that begins and ends at one node, or a ring without a
+    junction (12.9); the pieces whose middle lies in field and margin are the network, in
+    the order of the format;
 11. where it is asked for, the blood of the network is solved (12.12).
 
 Every vessel that is not drawn has a name in the tissue, an unsigned 64-bit number: a piece
@@ -2720,8 +2785,15 @@ network, node for node and piece for piece: the two 4 mm fields with the largest
 that of eye 2001 under either rule, the 3 mm field of the default eye and the small field
 of the tests under both rules. And the ten fields of eye 2001 that the report builds a
 third time, with a halo of 2.0 mm, save what the default saves: no piece differs in any of
-them. An eye or a field that was not measured can still reach farther than the halo, and
-then two fields of it differ near their edges without a word.
+them. The table is of builds from before a capillary of the nerve fibre layer on one node
+was none and before the last step took closed strands of that bed (12.9). The two rules
+were looked at where they act, on the four fields of 3 and of 4 mm whose built boxes hold
+such a capillary or such a strand (eye 2006 under the default rule, eye 2003 with every
+row drawn): their reach from a halo of 0.6 mm is with the two rules what it was without
+them, 0.65 to 0.69 mm in three of the fields and nothing in the fourth, and built with a
+halo of 2.0 mm each saves what the default saves. An eye or a field that was not
+measured can still reach farther than the halo, and then two fields of it differ near
+their edges without a word.
 
 **Cost** (four cores shared with other jobs, at a load of 3 to 4). The plan of the default
 eye takes about 1 s, its 3 mm field at the fovea 10 to 13 s and its 6 mm field 24 to 30 s,
@@ -2762,6 +2834,11 @@ capillary between two beds is laid by one of four rules, in their order and with
 (a tip that left its bed, a tip that joined the bed above, a node that the tissue chooses,
 an inlet of the deep bed), and the rules lay no other; and every point between the two
 nodes of a vessel lies where its course puts it, with its pieces, bow, swing and waviness.
+What the last step takes of the bed of the nerve fibre layer is held on graphs drawn by
+hand and behind the interface of that bed, on a field of 0.5 mm of the same eye: a
+capillary that a made-up generator closes on one node is not in the network, which is the
+network of the field with a bed of nothing; and a part with a junction of its own that
+hangs on one node is in it, on no way and unlisted, which a test states as a limit (12.9).
 The pin of the small field is the one guard of the defaults of fourteen parameters where
 the data directory is empty, and its test names them (`THE_PIN_ALONE_GUARDS`).
 
@@ -2924,9 +3001,16 @@ sides compute in one process.
 
 **What the package does otherwise than the prototype**, each named where it stands: the
 reach of the rules of the fovea follows the eye (12.7), a thin drawn vessel sinks to its
-border over 0.3 mm outside the rim of the disc where the prototype had a step (12.2), and
-the life of a tip is one pair for all beds (12.5). The first two act outside the three
-fields of the reference; the third changes nothing. The rule of kept segments and stems
+border over 0.3 mm outside the rim of the disc where the prototype had a step (12.2), the
+life of a tip is one pair for all beds (12.5), and a capillary of the nerve fibre layer
+that closes on one node is none (12.9 to 12.11): the generator lays none whose two ends
+are joined to one node, where the prototype's rule of the two ends gave both ends their
+nearest node when every node in reach had one lean, and the last step of a field takes a
+closed strand of that bed alone, where the last step of the prototype took blind ends
+only. The first two act outside the three fields of the reference; the third changes
+nothing; the fourth acts in none of the three builds of the reference, whose beds of the
+nerve fibre layer have 988, 944 and 829 capillaries, each with its two joins on two
+places, so that the reference test stands as it was. The rule of kept segments and stems
 (12.6) was a design beside the prototype and is held by tests of its own, not by the
 reference.
 

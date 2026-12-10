@@ -1865,6 +1865,337 @@ def test_of_two_vessels_between_two_nodes_the_first_stays(
     assert standing_little_field.doubles is None
 
 
+# A way by hand, for the tests of what a field takes of a bed of the nerve fibre layer
+# that lies on no way: a drawn artery from point 0 to point 1, a drawn vein from point 2
+# to point 3, and four pieces of the superficial bed from the artery to the vein through
+# the points 4, 5 and 6. A piece is its two points and what it is: a drawn artery or
+# vein, or a piece that is not drawn with the label of its bed. Point 5 stands on the
+# way, and the four pieces of the way are the pieces 2 to 5.
+A_WAY: list[tuple[int, int, Any]] = [
+    (0, 1, "artery"),
+    (2, 3, "vein"),
+    (1, 4, SUPERFICIAL),
+    (4, 5, SUPERFICIAL),
+    (5, 6, SUPERFICIAL),
+    (6, 2, SUPERFICIAL),
+]
+THE_WAY = [2, 3, 4, 5]
+# mm: the radius of the vessels of a made-up bed of the nerve fibre layer, by which a
+# test finds them again; no vessel of a field has it.
+MARKED = 0.004
+
+
+def left_by_a_field(
+    pieces: list[tuple[int, int, Any]], far: tuple[int, ...] = ()
+) -> dict[str, Any]:
+    """What a field makes of a graph by hand in the two steps in which it takes vessels
+    out: the removal of dead branches as a field calls it, with the pieces of the bed of
+    the nerve fibre layer as the part of the graph that never goes there, and then the
+    last step on what the removal left. The points lie 10 um apart in a row, but for
+    the points ``far``, which lie 1 mm beside it, so that a branch which holds one of
+    them is wider than the reach of the removal.
+
+    Given, by the numbers of the pieces: ``on_no_way``, the pieces that the removal
+    finds on no way from the artery to the vein; ``removed``, those that it takes;
+    ``listed``, those that it lists as left standing; ``blind``, the pieces that end
+    blind when it is done; ``left``, the pieces that are not drawn and are left at the
+    end; and ``strands``, the number of their strands."""
+    first, second = (np.array([piece[end] for piece in pieces]) for end in (0, 1))
+    type_of = {"artery": ARTERY, "vein": VEIN}
+    drawn = np.array([piece[2] in type_of for piece in pieces])
+    of_nerve_fibre = np.array([piece[2] == NERVE_FIBRE for piece in pieces])
+    count = int(max(first.max(), second.max())) + 1
+    vtype = np.zeros(count, dtype=np.int64)
+    for a, b, what in pieces:
+        if what in type_of:
+            vtype[[a, b]] = type_of[what]
+    x, y = 0.01 * np.arange(count), np.zeros(count)
+    y[list(far)] = 1.0
+    goes, found = places.dead_branches(
+        count,
+        first,
+        second,
+        ~drawn & ~of_nerve_fibre,
+        of_nerve_fibre,
+        vtype > 0,
+        vtype,
+        x,
+        y,
+        bed_params.PARAMS["prune_reach"],
+    )
+    kept = np.flatnonzero(~goes)
+    a, b = first[kept], second[kept]
+    alone = (np.bincount(np.r_[a, b], minlength=count) == 1) & (vtype == 0)
+    free, _, strands = capillaries._strands_that_stay(
+        count, a, b, drawn[kept], of_nerve_fibre[kept]
+    )
+    return {
+        "on_no_way": np.flatnonzero(np.isfinite(found["branch_mm"])).tolist(),
+        "removed": np.flatnonzero(goes).tolist(),
+        "listed": np.flatnonzero(found["left"]).tolist(),
+        "blind": kept[~drawn[kept] & (alone[a] | alone[b])].tolist(),
+        "left": kept[free].tolist(),
+        "strands": strands,
+    }
+
+
+def test_a_closed_strand_of_the_nerve_fibre_bed_goes_at_the_last_step() -> None:
+    """The removal of dead branches takes no piece of the bed of the nerve fibre layer,
+    and the last step of a field takes what ends blind. A capillary of that bed that
+    closes on one node, or on none, is on no way from a drawn artery to a drawn vein
+    and has no blind end. The last step takes it: a strand of pieces of that bed alone
+    whose two ends are one junction, or which is a ring without a junction. Held on
+    three graphs by hand, on each of which the removal finds the pieces of that bed on
+    no way and neither takes nor lists them, none of them ends blind, and at the end
+    the way from the artery to the vein is what is left, as one strand:
+
+    - a capillary with both its joins on a node that stands on a way;
+    - two capillaries between a node on a way and a node of a dead branch of the
+      superficial bed: the removal takes the branch, and the two close on the node of
+      the way;
+    - a capillary with both its joins on a node of such a branch: the removal takes
+      the branch, and a ring without a junction is left.
+
+    A closed strand that holds a piece of another bed is not taken here: the removal
+    decides on a piece that may go."""
+    loop = [(5, 7, NERVE_FIBRE), (7, 8, NERVE_FIBRE), (8, 5, NERVE_FIBRE)]
+    branch = [(5, 9, SUPERFICIAL), (9, 10, SUPERFICIAL)]
+    two = [
+        (5, 11, NERVE_FIBRE),
+        (11, 10, NERVE_FIBRE),
+        (5, 12, NERVE_FIBRE),
+        (12, 10, NERVE_FIBRE),
+    ]
+    ring = [(10, 11, NERVE_FIBRE), (11, 12, NERVE_FIBRE), (12, 10, NERVE_FIBRE)]
+    forms = {
+        "a loop on a node of the way": (A_WAY + loop, [6, 7, 8], []),
+        "two capillaries to a node of a dead branch": (
+            A_WAY + branch + two,
+            [6, 7, 8, 9, 10, 11],
+            [6, 7],
+        ),
+        "a ring on a node of a dead branch": (
+            A_WAY + branch + ring,
+            [6, 7, 8, 9, 10],
+            [6, 7],
+        ),
+    }
+    for form, (pieces, on_no_way, of_the_branch) in forms.items():
+        found = left_by_a_field(pieces)
+        assert found["on_no_way"] == on_no_way, form
+        assert found["removed"] == of_the_branch and found["listed"] == [], form
+        assert found["blind"] == [], form
+        assert found["left"] == THE_WAY and found["strands"] == 1, form
+
+    # the same loop with one piece of the superficial bed is no strand of the nerve
+    # fibre bed alone: the removal takes that piece, and the two others end blind
+    mixed = A_WAY + [(5, 7, NERVE_FIBRE), (7, 8, SUPERFICIAL), (8, 5, NERVE_FIBRE)]
+    found = left_by_a_field(mixed)
+    assert found["removed"] == [7] and found["blind"] == [6, 8]
+    assert found["left"] == THE_WAY and found["strands"] == 1
+    # with nothing taken before it, the last step leaves such a strand as it stands
+    first, second = (np.array([piece[end] for piece in mixed]) for end in (0, 1))
+    drawn = np.array([piece[2] in ("artery", "vein") for piece in mixed])
+    of_nerve_fibre = np.array([piece[2] == NERVE_FIBRE for piece in mixed])
+    free, of_strand, strands = capillaries._strands_that_stay(
+        9, first, second, drawn, of_nerve_fibre
+    )
+    assert free.tolist() == [2, 3, 4, 5, 6, 7, 8] and strands == 3
+    assert of_strand[4] == of_strand[5] == of_strand[6] != of_strand[0]
+
+
+def bed_by_hand(
+    own: list[tuple[float, float]],
+    pieces: list[tuple[int, int]],
+    joins: list[tuple[int, int]],
+) -> Callable[[nerve_fibre.NerveFibreRequest], nerve_fibre.NerveFibreBed]:
+    """A generator that is made up for a test: a bed with nodes of its own at the
+    places ``own``, straight pieces between them and joins, each from a node of its own
+    to a node of the graph of the field, all of them radial capillaries with the
+    marked lumen."""
+
+    def generator(request: nerve_fibre.NerveFibreRequest) -> nerve_fibre.NerveFibreBed:
+        at = np.array(own, dtype=float)
+        return nerve_fibre.NerveFibreBed(
+            x=at[:, 0],
+            y=at[:, 1],
+            depth=np.full(len(at), 0.02),
+            a=np.array([first for first, _ in pieces]),
+            b=np.array([second for _, second in pieces]),
+            radius=np.full(len(pieces), MARKED),
+            name=np.arange(101, 101 + len(pieces), dtype=np.uint64),
+            before=np.full(len(pieces), -1),
+            after=np.full(len(pieces), -1),
+            joins=pd.DataFrame(
+                {
+                    "own": [node for node, _ in joins],
+                    "node": [node for _, node in joins],
+                    "piece": -1,
+                    "share": np.nan,
+                    "first": "own",
+                    "radius": MARKED,
+                    "role": RADIAL,
+                    "pathway": -1,
+                    "name": np.arange(901, 901 + len(joins), dtype=np.uint64),
+                }
+            ),
+            record={"rule": "made up"},
+        )
+
+    return generator
+
+
+def node_on_a_way(build: Any) -> int:
+    """A node of the superficial bed of a build that stands before its bed of the nerve
+    fibre layer, at which three vessels meet that all lie on a way from a drawn artery
+    to a drawn vein, as the removal of dead branches finds it without a bound: of such
+    nodes the one nearest the centre of the field."""
+    graph, drawn = build.graph, build.drawn
+    count = len(graph.x)
+    not_drawn = ~np.isin(graph.role, (KEPT, STEM))
+    vtype = np.zeros(count, dtype=np.int64)
+    vtype[: len(drawn.x)] = drawn.vtype
+    _, found = places.dead_branches(
+        count,
+        graph.a,
+        graph.b,
+        not_drawn,
+        np.zeros(len(graph.a), dtype=bool),
+        np.arange(count) < len(drawn.x),
+        vtype,
+        graph.x,
+        graph.y,
+        math.inf,
+    )
+    on_a_way = not_drawn & np.isnan(found["branch_mm"])
+    meet = np.bincount(np.r_[graph.a, graph.b], minlength=count)
+    live = np.bincount(np.r_[graph.a[on_a_way], graph.b[on_a_way]], minlength=count)
+    nodes = build.beds[SUPERFICIAL].nodes
+    fit = nodes[(meet[nodes] == 3) & (live[nodes] == 3)]
+    assert len(fit) > 100
+    (centre_x, centre_y), _ = LITTLE_FIELD
+    return int(fit[np.argmin(np.hypot(graph.x[fit] - centre_x, graph.y[fit] - centre_y))])
+
+
+def test_a_capillary_that_its_generator_closes_on_one_node_is_not_in_the_network(
+    standing_little_field: Any,
+) -> None:
+    """A generator that is made up for this test lays one capillary of two nodes whose
+    two joins name one node of the superficial bed, a node at which three vessels meet
+    that lie on a way from a drawn artery to a drawn vein. The removal of dead
+    branches leaves the capillary standing, as it leaves all of this bed, and it has
+    no blind end. The last step takes it: the network holds no piece of it and is, node
+    for node and piece for piece, the network that the field has with a bed of nothing,
+    and no vessel of the field lies on no way."""
+    build = standing_little_field
+    graph = build.graph
+    assert not (graph.radius == MARKED).any()
+    node = node_on_a_way(build)
+    x, y = float(graph.x[node]), float(graph.y[node])
+    closed = bed_by_hand(
+        [(x + 0.03, y - 0.02), (x + 0.03, y + 0.02)], [(0, 1)], [(0, node), (1, node)]
+    )
+    finished = gone_on(build, closed)
+    laid = finished.nerve_fibre.vessels
+    assert laid["a"].tolist()[1:] == [len(graph.x), len(graph.x) + 1]
+    assert laid["b"].tolist()[1:] == [node, node]
+    # the removal left the capillary and its two joins, and lists nothing as left
+    assert (finished.graph.radius == MARKED).sum() == 3
+    assert not (finished.removed.vessels["radius"] == MARKED).any()
+    nodes, segments, meta, layer_grid = finished.result
+    assert meta["removed"]["left_saved"]["pieces"] == 0
+    interchange.validate(nodes, segments, meta, layer_grid)
+    assert not (segments["radius"] == MARKED).any()
+    assert not (segments["bed"] == NERVE_FIBRE).any()
+    without = gone_on(build, lambda _: nerve_fibre.NerveFibreBed())
+    assert_the_same_network(finished.result, without.result)
+    found = capillary_anatomy.without_a_way(network_of(finished))
+    assert found["vessels"] > 200
+    assert found["on_no_way"] == 0 and found["blind_ends"] == 0 and found["islands"] == 0
+
+
+def test_a_part_of_the_nerve_fibre_bed_that_hangs_on_one_node_is_left_on_no_way(
+    standing_little_field: Any,
+) -> None:
+    """What a field does not take of the bed of the nerve fibre layer, stated as it
+    is: this test asks for nothing that a network should have. The last step takes
+    blind ends and closed strands of that bed. It is no rule by which every vessel of
+    that bed lies on a way from a drawn artery to a drawn vein, and the removal of
+    dead branches neither takes nor lists a piece of that bed. So what is left of that
+    bed on no way when no blind end and no closed strand remains stays in a network
+    and is listed nowhere. Two such forms:
+
+    - a part with a junction of its own that hangs on one node: three ways between
+      two of its nodes, one of which is joined to a node of the way. No generator of
+      the package lays a junction of its own;
+    - a capillary between two nodes of a dead branch that the removal leaves standing
+      because it is wider than its reach: the branch is listed, the capillary is not.
+
+    Held on graphs by hand, and the first form behind the interface as well: laid by a
+    made-up generator on a node of the little field that stands on a way, the part is
+    in the network with every piece, four vessels of the field lie on no way, and the
+    description lists nothing as left standing."""
+    part = [
+        (5, 7, NERVE_FIBRE),
+        (7, 9, NERVE_FIBRE),
+        (9, 8, NERVE_FIBRE),
+        (7, 10, NERVE_FIBRE),
+        (10, 8, NERVE_FIBRE),
+        (7, 11, NERVE_FIBRE),
+        (11, 8, NERVE_FIBRE),
+    ]
+    found = left_by_a_field(A_WAY + part)
+    assert found["on_no_way"] == [6, 7, 8, 9, 10, 11, 12]
+    assert found["removed"] == found["listed"] == found["blind"] == []
+    assert found["left"] == [*THE_WAY, 6, 7, 8, 9, 10, 11, 12] and found["strands"] == 6
+
+    wide_branch = [
+        (5, 9, SUPERFICIAL),
+        (9, 10, SUPERFICIAL),
+        (10, 11, SUPERFICIAL),
+        (11, 9, SUPERFICIAL),
+    ]
+    capillary = [(10, 12, NERVE_FIBRE), (12, 11, NERVE_FIBRE)]
+    found = left_by_a_field(A_WAY + wide_branch + capillary, far=(10,))
+    assert found["on_no_way"] == [6, 7, 8, 9, 10, 11]
+    assert found["removed"] == found["blind"] == [] and found["listed"] == [6, 7, 8, 9]
+    assert found["left"] == [*THE_WAY, 6, 7, 8, 9, 10, 11] and found["strands"] == 7
+    # within the reach of the removal the branch goes, and the capillary ends blind
+    found = left_by_a_field(A_WAY + wide_branch + capillary)
+    assert found["removed"] == [6, 7, 8, 9] and found["left"] == THE_WAY
+
+    # the first form on the little field, behind the interface
+    build = standing_little_field
+    graph = build.graph
+    node = node_on_a_way(build)
+    x, y = float(graph.x[node]), float(graph.y[node])
+    own = [
+        (x + 0.02, y),
+        (x + 0.08, y),
+        (x + 0.05, y + 0.02),
+        (x + 0.05, y),
+        (x + 0.05, y - 0.02),
+    ]
+    between = [(0, 2), (2, 1), (0, 3), (3, 1), (0, 4), (4, 1)]
+    finished = gone_on(build, bed_by_hand(own, between, [(0, node)]))
+    nodes, segments, meta, layer_grid = finished.result
+    interchange.validate(nodes, segments, meta, layer_grid)
+    assert (finished.graph.radius == MARKED).sum() == 7
+    of_the_part = segments[segments["radius"] == MARKED]
+    assert (
+        len(of_the_part) >= 7 and len(of_the_part) == (segments["bed"] == NERVE_FIBRE).sum()
+    )
+    assert (of_the_part["role"] == RADIAL).all() and of_the_part["strand"].nunique() == 4
+    net = network_of(finished)
+    reads = capillary_anatomy.without_a_way(net)
+    assert reads["on_no_way"] == 4 and reads["blind_ends"] == 0 and reads["islands"] == 0
+    assert reads["on_no_way_mm"] == pytest.approx(
+        net.length_in_space[net.radius == MARKED].sum(), rel=1e-9
+    )
+    left = meta["removed"]["left_saved"]
+    assert left["pieces"] == 0 and left["by_bed_mm"][NERVE_FIBRE] == 0.0
+
+
 @pytest.mark.parametrize("fixture", ("fovea_field", "small_field"))
 def test_the_vessels_between_the_beds_run_from_an_upper_bed_to_a_lower(
     fixture: str, request: pytest.FixtureRequest

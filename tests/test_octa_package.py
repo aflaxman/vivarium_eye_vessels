@@ -412,13 +412,17 @@ PUBLIC = {
 # is also where the labels refuse the smoothing and the beam of a shot. And the tissue
 # that a slab holds at an A-scan, by which a bright line of the acquisition raises it,
 # is counted as the composition counts it for the static noise of the slab: between
-# its bounds and not above the inner surface. How far the filter of a beam reaches,
-# which the labels ask of the step that lays the beam, is no name of this list: it is a
-# public name of the acquisition (ends_of_filter).
+# its bounds and not above the inner surface. And the numbers of a scene count the lumen
+# of every kind and of every bed drawn by itself: the truth takes of the rule a drawing
+# that makes the lumen and no other array over the voxels, where the one drawing of the
+# interface lays five arrays on them. How far the filter of a beam reaches, which the
+# labels ask of the step that lays the beam, is no name of this list: it is a public
+# name of the acquisition (ends_of_filter).
 TAKEN_FROM_ANOTHER_MODULE = {
     ("acquire", "compose"): ("_MOST_SIGMA_PX", "_inner_surface", "_tissue_between"),
     ("acquire", "presets"): ("_MOST_SPECKLE_DEPTH_UM", "_weibull_quantile"),
     ("labels", "compose"): ("_MOST_SIGMA_PX",),
+    ("truth", "tubes"): ("_lumen_alone",),
 }
 
 
@@ -608,9 +612,10 @@ def test_a_name_that_is_a_modules_own_is_taken_by_no_other_but_for_those_of_a_li
     correlated; the filters of the acquisition, of the composition and of the labels
     have one width beyond which a filter is refused; the bright lines of the
     acquisition and the static noise of the composition count the tissue of a slab
-    alike; and a data set leaves out of a scan the settings that the labels cannot
-    follow, by the table in which the labels hold them. A name more is a decision, as a
-    public name is, and it is made here."""
+    alike; a data set leaves out of a scan the settings that the labels cannot follow,
+    by the table in which the labels hold them; and the truth in depth counts the lumen
+    of a kind or of a bed in a drawing of the rule that makes the lumen alone. A name
+    more is a decision, as a public name is, and it is made here."""
     sources = {
         source.stem: source
         for source in (

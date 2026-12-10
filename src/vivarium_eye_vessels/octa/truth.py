@@ -1244,7 +1244,9 @@ def measures(
     twelve whole numbers: the lumen of each bed drawn alone in each ``layer``); and
     ``pieces_without_a_line`` (the pieces whose axis passes over an A-scan and whose
     lumen no sample line meets). That is nine drawings beside the truth's own, each of
-    the pieces of one group. And without a drawing ``length_mm_artery`` to
+    the pieces of one group over the whole depth axis, one after the other: a drawing
+    makes the lumen of its group and no other array over the voxels, 2 bytes a voxel,
+    and is let go before the next. And without a drawing ``length_mm_artery`` to
     ``length_mm_bed4``: the length of the axes over the field, in space.
 
     From :func:`crossings`: ``crossings``, ``crossings_artery_above``,
@@ -1319,20 +1321,30 @@ def measures(
         "lumen_mm3": units / float(UNITS) * voxel_mm3,
     }
     # the two maps of truth values are let go before the tubes are drawn again: every
-    # drawing lays arrays of its own on the voxels
+    # drawing lays the lumen of its pieces on the voxels
     del has, on_line
     made["voxels_drawn_and_beds_by_layer"] = _by_drawn_and_beds(arrays, segments)
 
     top_um = raster.DZ_UM * first_cell
 
-    def alone(use: np.ndarray) -> tuple[int, int, np.ndarray | None]:
-        """The pieces ``use`` drawn by themselves: their units, those of them that no
-        sample line meets, and their lumen in every voxel (None without a piece)."""
+    def alone(use: np.ndarray, by_layer: bool = False) -> tuple[int, int, list[int]]:
+        """The pieces ``use`` drawn by themselves, over the whole depth axis: their
+        units, those of them that no sample line meets, and with ``by_layer`` their
+        units in every layer (0 in every layer without). A drawing makes the lumen and
+        no other array over the voxels, and the lumen is let go when this returns: no
+        drawing stands in memory beside the next."""
+        in_layers = np.zeros(len(_SURFACES) + 1)
         if not use.any():
-            return 0, 0, None
-        drawn = tubes.shares(pieces, plane, top_um, raster.DZ_UM, cells, use=use)
-        units_alone = int(drawn["lumen"].sum(dtype=np.int64))
-        return units_alone, int(drawn["pieces_without_a_line"][0]), drawn["lumen"]
+            return 0, 0, [int(value) for value in in_layers]
+        drawn, unmet = tubes._lumen_alone(pieces, plane, top_um, raster.DZ_UM, cells, use)
+        if by_layer:
+            # whole numbers far below 2^53: their sums as 64-bit numbers are exact
+            for of_cell, layers in zip(drawn, layer):
+                in_layers += np.bincount(
+                    layers.reshape(-1), weights=of_cell.reshape(-1), minlength=len(in_layers)
+                )
+        units_alone = int(drawn.sum(dtype=np.int64))
+        return units_alone, unmet, [int(value) for value in in_layers]
 
     over_field_um = _length_over_field(pieces.ends_um, side * _UM_PER_MM)
     of_kind, without_a_line = {}, 0
@@ -1348,19 +1360,10 @@ def measures(
     by_layer = []
     for bed in _BEDS:
         use = pieces.bed == bed
-        of_bed, _, drawn = alone(use)
+        of_bed, _, in_layers = alone(use, by_layer=True)
         made[f"lumen_mm3_bed{bed}"] = of_bed / float(UNITS) * voxel_mm3
         made[f"length_mm_bed{bed}"] = float(over_field_um[use].sum()) / _UM_PER_MM
-        in_layers = np.zeros(len(_SURFACES) + 1)
-        if drawn is not None:
-            # whole numbers far below 2^53: their sums as 64-bit numbers are exact
-            for of_cell, layers in zip(drawn, layer):
-                in_layers += np.bincount(
-                    layers.reshape(-1), weights=of_cell.reshape(-1), minlength=len(in_layers)
-                )
-        by_layer.append([int(value) for value in in_layers])
-        # the lumen of a bed is let go before the next bed is drawn
-        del drawn
+        by_layer.append(in_layers)
     made["lumen_units_by_bed_and_layer"] = by_layer
     made.update(of_crossings)
     return made

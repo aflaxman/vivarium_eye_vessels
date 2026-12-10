@@ -51,6 +51,7 @@ from octa_helpers import (
     scan_with,
     sloped_layer_grid,
     strip,
+    traced_peak,
     vessel,
 )
 
@@ -1507,6 +1508,343 @@ def test_lumen_in_a_layer_in_which_its_vessel_does_not_belong_is_counted() -> No
     astray[tuple(np.argwhere(arrays["lumen"])[0])] = 12
     with pytest.raises(ValueError, match="'layer' is above 11 in a voxel with lumen"):
         truth.measures(*planted, {**arrays, "layer": astray}, CENTRE, FIELD_MM)
+
+
+# ----------------------------------------------------------------------------
+# the numbers of a row, to the last bit
+# ----------------------------------------------------------------------------
+Drawings = dict[str, tuple[int, int, np.ndarray | None]]
+
+
+def with_vessels(eye: Network, vessels: Sequence[dict[str, Any]]) -> Network:
+    """A network with planted vessels more: straight vessels in pieces of 10 um, whose
+    nodes and pieces stand after its own. A capillary has the role that the format
+    gives one in its bed."""
+    nodes, segments, meta, grid = eye
+    more_nodes, more, _ = network(list(vessels))
+    capillaries_by_their_beds(more)
+    more = more.assign(a=more["a"] + len(nodes), b=more["b"] + len(nodes))
+    places = pd.concat(
+        [nodes[["x", "y", "depth"]], more_nodes[["x", "y", "depth"]]], ignore_index=True
+    )
+    pieces = pd.concat([segments, more[list(segments.columns)]], ignore_index=True)
+    return places, pieces, meta, grid
+
+
+def hair(y_mm: float, kind: int = CAPILLARY, bed: int = 1) -> dict[str, Any]:
+    """A level vessel of 1 um along x, 52.5 um deep, at a y that is a whole number of
+    tenths of a mm: it runs between two sample lines of the shared pattern, 1.25 um
+    from either, so that no line meets its lumen. Its nodes stand 3 um beside the
+    faces of the A-scans: 99 of its pieces lie over the field, and one more at either
+    edge reaches over it."""
+    assert (y_mm * 10.0).is_integer()
+    return vessel((0.003, y_mm), 0.0, 1.0, 52.5, kind=kind, bed=bed)
+
+
+def groups_drawn_alone(segments: pd.DataFrame) -> dict[str, np.ndarray]:
+    """The groups of pieces that the numbers of a row draw by themselves, each by the
+    rows of the segment table that belong to it: the three kinds, arteries and veins
+    together, and the five beds."""
+    kind, bed = segments["kind"].to_numpy(), segments["bed"].to_numpy()
+    return {
+        **{named: kind == code for code, named in interchange.KIND_NAMES.items()},
+        "artery and vein": (kind == ARTERY) | (kind == VEIN),
+        **{f"bed{code}": bed == code for code in range(5)},
+    }
+
+
+def nine_drawings(eye: Network, axis: tuple[int, int]) -> Drawings:
+    """The nine drawings of the row of a scene, each of the pieces of one group over
+    the whole depth axis and each by one call of the rule (``tubes.shares``): of every
+    group the units of its lumen, the pieces of it that no sample line meets, and its
+    lumen in every voxel. A group without a piece is not drawn, and has no lumen."""
+    nodes, segments, _, _ = eye
+    pieces, plane = truth.tubes_of(nodes, segments, CENTRE, FIELD_MM, A_SCANS)
+    first_cell, cells = axis
+    drawn: Drawings = {}
+    for named, use in groups_drawn_alone(segments).items():
+        if not use.any():
+            drawn[named] = (0, 0, None)
+            continue
+        made = tubes.shares(pieces, plane, 5.0 * first_cell, 5.0, cells, use=use)
+        units = int(made["lumen"].sum(dtype=np.int64))
+        drawn[named] = (units, int(made["pieces_without_a_line"][0]), made["lumen"])
+    return drawn
+
+
+def lengths_over_the_field_um(ends: np.ndarray, field_um: float) -> np.ndarray:
+    """The length of the axis of every piece over the closed square of a field, um, in
+    space: the length of the piece times the share of it that lies over the field, by
+    the two places at which its axis enters and leaves the square along x and along y,
+    one operation at a time."""
+    with np.errstate(under="ignore"):
+        along = ends[:, 1, :] - ends[:, 0, :]
+        length = np.sqrt(
+            (along[:, 0] * along[:, 0] + along[:, 1] * along[:, 1])
+            + along[:, 2] * along[:, 2]
+        )
+        enter, leave = np.zeros(len(ends)), np.ones(len(ends))
+        for axis in (0, 1):
+            start, step = ends[:, 0, axis], along[:, axis]
+            moves = step != 0.0
+            divisor = np.where(moves, step, 1.0)
+            first, second = (0.0 - start) / divisor, (field_um - start) / divisor
+            inside = (start >= 0.0) & (start <= field_um)
+            low = np.where(moves, np.minimum(first, second), np.where(inside, 0.0, 2.0))
+            high = np.where(moves, np.maximum(first, second), np.where(inside, 1.0, -1.0))
+            enter, leave = np.maximum(enter, low), np.minimum(leave, high)
+        shares: np.ndarray = length * np.maximum(leave - enter, 0.0)
+    return shares
+
+
+def numbers_by_nine_drawings(
+    eye: Network, arrays: Mapping[str, np.ndarray], drawn: Drawings
+) -> dict[str, Any]:
+    """Every number of the row of a scene that follows from its network and its truth,
+    as it is defined: from the arrays of a truth file, as they are or as an eye is
+    written as a left eye, from the two tables, and from the nine drawings of the
+    groups, each over the whole depth axis in the frame of the eye. Whole numbers are
+    Python's own, and a volume and a length are computed from them one operation at a
+    time."""
+    nodes, segments, meta, _ = eye
+    lumen = arrays["lumen"]
+    cells = int(lumen.shape[0])
+    has, on_line, hard = lumen > 0, arrays["centreline"] >= 0, arrays["vessel"] > 0
+    kinds, beds = arrays["kinds"], arrays["beds"]
+    with_lumen = [k for k in range(cells) if has[k].any()]
+    units = int(lumen.sum(dtype=np.int64))
+    voxel_mm3 = abs(float(np.prod(arrays["step_mm"])))
+
+    def bits(of: np.ndarray) -> np.ndarray:
+        counted: np.ndarray = np.unpackbits(of[..., None], axis=-1).sum(axis=-1)
+        return counted
+
+    made: dict[str, Any] = {
+        "network_nodes": len(nodes),
+        "network_segments": len(segments),
+        "first_cell": int(arrays["first_cell"][0]),
+        "cells": cells,
+        "lines": int(arrays["lines"][0]),
+        "voxels_lumen": int(np.count_nonzero(has)),
+        "voxels_vessel": int(np.count_nonzero(hard)),
+        "voxels_centreline": int(np.count_nonzero(on_line)),
+        "first_lumen_cell": with_lumen[0] if with_lumen else -1,
+        "last_lumen_cell": with_lumen[-1] if with_lumen else -1,
+        "voxels_two_kinds": int((bits(kinds) >= 2).sum()),
+        "voxels_two_beds": int((bits(beds) >= 2).sum()),
+        "voxels_artery_and_vein": int(((kinds & 1 > 0) & (kinds & 2 > 0)).sum()),
+        "centreline_voxels_below_half": int((on_line & (lumen < 10240)).sum()),
+        "centreline_voxels_without_lumen": int((on_line & ~has).sum()),
+        "lumen_units": units,
+        "lumen_units_in_vessel": int(lumen[hard].sum(dtype=np.int64)),
+        "lumen_mm3": units / 20480.0 * voxel_mm3,
+    }
+    # the voxels with lumen by the vessel that has them and by layer: those of the drawn
+    # pieces first, then those of the other pieces by their bed
+    of_tree = np.isin(segments["role"].to_numpy(), interchange.TREE_ROLES)
+    bed = segments["bed"].to_numpy()
+    owner = np.maximum(arrays["piece"], 0)
+    made["voxels_drawn_and_beds_by_layer"] = [
+        np.bincount(arrays["layer"][has & of_group[owner]], minlength=12).tolist()
+        for of_group in (of_tree, *(~of_tree & (bed == code) for code in range(5)))
+    ]
+    # the groups drawn alone: the volume of each from its units, the pieces without a
+    # line from the three kinds, which hold every piece once, and the lumen that the
+    # arteries and the veins both hold
+    pieces, _ = truth.tubes_of(nodes, segments, CENTRE, FIELD_MM, int(lumen.shape[1]))
+    over_field_um = lengths_over_the_field_um(pieces.ends_um, 1000.0 * FIELD_MM)
+    groups = groups_drawn_alone(segments)
+    for named in interchange.KIND_NAMES.values():
+        made[f"lumen_mm3_{named}"] = drawn[named][0] / 20480.0 * voxel_mm3
+        made[f"length_mm_{named}"] = float(over_field_um[groups[named]].sum()) / 1000.0
+    made["pieces_without_a_line"] = sum(
+        drawn[named][1] for named in interchange.KIND_NAMES.values()
+    )
+    made["lumen_units_artery_and_vein"] = (
+        drawn["artery"][0] + drawn["vein"][0] - drawn["artery and vein"][0]
+    )
+    # the lumen of every bed in every layer: the drawings stand in the frame of the
+    # eye, so the layers of a left eye are turned back along their columns
+    as_left_eye = float(arrays["step_mm"][2]) < 0.0
+    layer = np.flip(arrays["layer"], axis=2) if as_left_eye else arrays["layer"]
+    by_layer = []
+    for code in range(5):
+        of_bed, _, in_voxels = drawn[f"bed{code}"]
+        made[f"lumen_mm3_bed{code}"] = of_bed / 20480.0 * voxel_mm3
+        made[f"length_mm_bed{code}"] = (
+            float(over_field_um[groups[f"bed{code}"]].sum()) / 1000.0
+        )
+        by_layer.append(
+            [0] * 12
+            if in_voxels is None
+            else [int(in_voxels[layer == n].sum(dtype=np.int64)) for n in range(12)]
+        )
+    made["lumen_units_by_bed_and_layer"] = by_layer
+    rows = truth.crossings(nodes, segments, meta, arrays)
+    found = [row for row in rows if row["artery_piece"] >= 0]
+    in_order = [row for row in found if row["artery_above"] >= 0]
+    made.update(
+        crossings=len(rows),
+        crossings_artery_above=sum(row["artery_above"] == 1 for row in rows),
+        crossings_order_not_as_planned=sum(
+            (row["artery_above"] == 1) != row["artery_on_top"] for row in in_order
+        ),
+        crossings_lumens_overlap=sum(row["gap_um"] < 0.0 for row in found),
+        crossings_without_pieces=len(rows) - len(found),
+        crossings_at_one_depth=len(found) - len(in_order),
+    )
+    return made
+
+
+def same_to_the_last_bit(measured: Mapping[str, Any], expected: Mapping[str, Any]) -> None:
+    """Hold the numbers of a row against others: the same names, and under each the
+    same value of the same type, a float to its last bit and a table whole number by
+    whole number."""
+    assert sorted(measured) == sorted(expected)
+    for name, value in expected.items():
+        assert type(measured[name]) is type(value), name
+        assert measured[name] == value, name
+        if isinstance(value, list):
+            for of_group, counted in zip(measured[name], value):
+                assert [type(number) for number in of_group] == [int] * len(counted), name
+
+
+def held_to_nine_drawings(
+    eye: Network,
+    as_left_eye: bool,
+    arrays: Mapping[str, np.ndarray] | None = None,
+    measured: Mapping[str, Any] | None = None,
+) -> tuple[Mapping[str, np.ndarray], Drawings, dict[str, Any]]:
+    """Hold the numbers of the row of a network against those of its nine drawings, to
+    the last bit, and with ``as_left_eye`` those of its arrays as a left eye is written
+    as well. Returned are the arrays of its truth, the nine drawings and the numbers."""
+    if arrays is None:
+        arrays = truth.volume(*eye, CENTRE, FIELD_MM, A_SCANS)
+    drawn = nine_drawings(eye, axis_of(arrays))
+    expected = numbers_by_nine_drawings(eye, arrays, drawn)
+    if measured is None:
+        measured = truth.measures(*eye, arrays, CENTRE, FIELD_MM)
+    same_to_the_last_bit(measured, expected)
+    if as_left_eye:
+        written = truth.flipped(arrays)
+        same_to_the_last_bit(numbers_by_nine_drawings(eye, written, drawn), expected)
+        same_to_the_last_bit(truth.measures(*eye, written, CENTRE, FIELD_MM), expected)
+    return arrays, drawn, expected
+
+
+def test_every_number_of_a_row_is_that_of_nine_drawings_over_the_whole_axis() -> None:
+    """The numbers of a row that need the pieces drawn again are defined by nine
+    drawings: every kind, arteries and veins together and every bed, each by itself
+    over the whole depth axis of the truth, by one call of the rule. However the
+    module makes its drawings, it gives the numbers of that definition, every one to
+    the last bit and of the same type: for the shared eye; with lumen in the first and
+    in the last cell of an axis that has grown at both ends, and with pieces of every
+    kind that no sample line meets; without a kind and without two beds; on axes of 80
+    and of 96 cells; and for the arrays of an eye that is written as a left eye, whose
+    layers are turned back before a drawing in the frame of the eye is laid on them."""
+    eye = the_eye()
+    nodes, segments, meta, grid = eye
+
+    # the shared eye, and its arrays as a left eye is written
+    arrays, drawn, expected = held_to_nine_drawings(eye, True, the_truth(), the_measures())
+    assert axis_of(arrays) == (truth.FIRST_CELL, truth.CELLS)
+    # its layers slope along x: read as the file of a left eye has them, without turning
+    # them back, the drawings of four beds give other numbers by layer (the bed of the
+    # nerve fibre layer lies whole in its layer either way)
+    unturned = truth.flipped(arrays)["layer"]
+    for code in range(5):
+        in_voxels = drawn[f"bed{code}"][2]
+        assert in_voxels is not None
+        astray = [int(in_voxels[unturned == n].sum(dtype=np.int64)) for n in range(12)]
+        as_it_is = expected["lumen_units_by_bed_and_layer"][code]
+        assert (astray != as_it_is) == (code > 0) and sum(astray) == sum(as_it_is), code
+
+    # lumen in the first and in the last cell of an axis that has grown at both ends to
+    # the most cells that a volume may have, and hairs of every kind between the lines
+    grown = with_vessels(
+        eye,
+        [
+            vessel((0.0, 0.33), 0.0, 10.0, -95.0, bed=0),
+            vessel((-0.41, 0.0), 90.0, 10.0, 535.0, bed=3),
+            hair(0.0, kind=ARTERY),
+            hair(0.2, kind=VEIN),
+            hair(-0.1),
+            hair(-0.3, bed=3),
+        ],
+    )
+    arrays, drawn, expected = held_to_nine_drawings(grown, True)
+    assert axis_of(arrays) == (truth.FIRST_CELL - truth.BLOCK_CELLS, truth.MOST_CELLS)
+    assert (expected["first_lumen_cell"], expected["last_lumen_cell"]) == (0, 127)
+    # 101 pieces of every hair reach over the field. One drawing of a kind does not
+    # have the count of the three, and two drawings that share a piece count it twice
+    unmet = {named: of_group[1] for named, of_group in drawn.items()}
+    assert (unmet["artery"], unmet["vein"], unmet["capillary"]) == (101, 101, 202)
+    assert (unmet["artery and vein"], unmet["bed1"], unmet["bed3"]) == (202, 303, 101)
+    assert expected["pieces_without_a_line"] == 404
+
+    # no vein, no intermediate bed and no vessel between the beds: three groups without
+    # a piece, which are not drawn
+    gone = (segments["bed"].isin([2, 4]) | (segments["kind"] == VEIN)).to_numpy()
+    assert 3_000 < gone.sum() < len(segments) / 2
+    _, drawn, expected = held_to_nine_drawings((nodes, segments[~gone], meta, grid), False)
+    by_bed = expected["lumen_units_by_bed_and_layer"]
+    assert drawn["vein"] == drawn["bed2"] == drawn["bed4"] == (0, 0, None)
+    assert expected["lumen_mm3_vein"] == expected["length_mm_bed2"] == 0.0
+    assert by_bed[2] == by_bed[4] == [0] * 12 and min(map(sum, by_bed[:2])) > 0
+    assert expected["lumen_units_artery_and_vein"] == 0 < expected["voxels_two_beds"]
+    assert expected["crossings_without_pieces"] == expected["crossings"] > 0
+
+    # the planted eye of the layers, whose axis has 80 cells for its deepest vein, with
+    # a hair; and with a capillary whose lumen ends at the bottom of an axis of 96
+    planted = out_of_place(across=True)
+    arrays, _, expected = held_to_nine_drawings(with_vessels(planted, [hair(0.2)]), True)
+    assert axis_of(arrays) == (truth.FIRST_CELL, truth.CELLS + truth.BLOCK_CELLS)
+    assert expected["pieces_without_a_line"] == 101
+    assert all(sum(of_bed) > 0 for of_bed in expected["lumen_units_by_bed_and_layer"])
+    deeper = with_vessels(planted, [vessel((0.0, 0.25), 0.0, 10.0, 455.0, bed=3)])
+    arrays, _, expected = held_to_nine_drawings(deeper, False)
+    assert axis_of(arrays) == (truth.FIRST_CELL, truth.CELLS + 2 * truth.BLOCK_CELLS)
+    assert expected["last_lumen_cell"] == 95 and expected["pieces_without_a_line"] == 0
+
+
+def test_a_drawing_of_the_measures_lays_the_lumen_alone_on_the_voxels() -> None:
+    """The numbers of a row draw the pieces of nine groups again, each on every voxel
+    of the truth. A drawing that names the piece, the centre line, the kinds and the
+    beds of every voxel lays 12 bytes and more on each; the numbers ask the rule for
+    the lumen alone, 2 bytes a voxel, and let a drawing go before the next. Beside the
+    arrays that they are given they so ask for less than 8 bytes a voxel at any one
+    time (about 4, most of it for the maps of truth values of their counts), for an
+    eye as it is and as a left eye is written. That is held on the most depth cells
+    that a volume may have, with thin vessels of every kind and bed, so that the
+    voxels are what counts and not the pieces."""
+    thin = [
+        vessel((0.0, 0.33), 0.0, 10.0, -95.0, bed=0),
+        vessel((0.0, 0.2), 0.0, 10.0, 40.0, kind=ARTERY),
+        vessel((0.0, 0.1), 0.0, 10.0, 60.0, kind=VEIN),
+        vessel((0.0, 0.0), 0.0, 10.0, 80.0, bed=2),
+        vessel((0.0, -0.1), 0.0, 10.0, 200.0, bed=4),
+        vessel((0.0, -0.2), 0.0, 10.0, 535.0, bed=3),
+    ]
+    nodes, segments, meta = network(thin)
+    capillaries_by_their_beds(segments)
+    meta = {**meta, "crossings": []}
+    eye: Network = (nodes, segments, meta, flat_layer_grid(meta["field"]))
+    arrays = truth.volume(*eye, CENTRE, FIELD_MM, A_SCANS)
+    first_cell, cells = axis_of(arrays)
+    voxels = cells * A_SCANS * A_SCANS
+    assert cells == truth.MOST_CELLS and len(segments) < 2_000
+    groups = groups_drawn_alone(segments)
+    assert all(use.any() for use in groups.values()) and len(groups) == 9
+
+    for given in (arrays, truth.flipped(arrays)):
+        asked = traced_peak(lambda: truth.measures(*eye, given, CENTRE, FIELD_MM))
+        assert asked < 8 * voxels, asked / voxels
+    # one drawing of the rule with its five arrays asks for more than that
+    pieces, plane = truth.tubes_of(nodes, segments, CENTRE, FIELD_MM, A_SCANS)
+    with_names = traced_peak(
+        lambda: tubes.shares(pieces, plane, 5.0 * first_cell, 5.0, cells, use=groups["bed3"])
+    )
+    assert with_names > 12 * voxels
 
 
 # A graph that is planted by hand, every coordinate a whole number of 64ths of a mm.

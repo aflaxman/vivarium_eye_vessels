@@ -25,13 +25,17 @@ and a reflectance, each put in the place of what a scan draws (``scan_with``). A
 made from the lists of its events and its blinks (``planted``), as the labels need it,
 or from its arrays alone (``plan_of``), which the acquisition takes and the labels
 refuse.
+
+And the memory that a call asks for at one time is counted here (``traced_peak``), for
+the tests that hold how many bytes a drawing of the tubes lays on a voxel.
 """
 
 import dataclasses
 import hashlib
 import json
 import math
-from collections.abc import Sequence
+import tracemalloc
+from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -566,6 +570,29 @@ def a_busy_shot(name: str = "angiovue_3mm") -> Shot:
         tails=0.9,
     )
     return acquire(build_scene(*tables, FLAT, device), 2**70 + 9, scan)
+
+
+# ----------------------------------------------------------------------------
+# the memory that a call asks for
+# ----------------------------------------------------------------------------
+def traced_peak(call: Callable[[], Any]) -> int:
+    """The most memory that a call holds at one time beside what stood before it, in
+    bytes, as ``tracemalloc`` counts it. numpy reports the memory of every array there
+    when the array is made, whether or not a page of it is written to: the count is of
+    what was asked for, the same on every machine for the same arrays, and not of what
+    the system keeps resident."""
+    already = tracemalloc.is_tracing()
+    if not already:
+        tracemalloc.start()
+    try:
+        tracemalloc.reset_peak()
+        before, _ = tracemalloc.get_traced_memory()
+        call()
+        _, peak = tracemalloc.get_traced_memory()
+    finally:
+        if not already:
+            tracemalloc.stop()
+    return peak - before
 
 
 # ----------------------------------------------------------------------------

@@ -194,12 +194,14 @@ that retina. The package has no Vivarium dependency.
   (``depth_axis``), with the place of every voxel in two arrays. ``check`` holds that
   the arrays are of one mind, ``tubes_of`` is the one place where the numbers of the
   tables become those of the rule, ``measures`` gives the numbers of the row of a
-  scene, with every kind and every bed drawn by itself, ``crossings`` measures at every
-  listed crossing of a drawn artery and a drawn vein which of the two is on top in the
-  volume, and ``through_each_other`` counts on the graph of the network what no drawing
-  tells from a junction: the pairs of pieces whose lumens lie through each other where
-  their axes cross, and the length of the vessels that are not drawn inside the lumen of
-  a drawn one. Beside the truth, and never truth: ``cells`` gives what the depth cells
+  scene, with every kind and every bed drawn by itself (a drawing of the rule that
+  makes the lumen of its group and no other array over the voxels, and is let go
+  before the next), ``crossings`` measures at every listed crossing of a drawn artery
+  and a drawn vein which of the two is on top in the volume, and
+  ``through_each_other`` counts on the graph of the network what no drawing tells from
+  a junction: the pairs of pieces whose lumens lie through each other where their axes
+  cross, and the length of the vessels that are not drawn inside the lumen of a drawn
+  one. Beside the truth, and never truth: ``cells`` gives what the depth cells
   of the instrument hold over the field, level tubes with the radius that a preset
   draws, with the cells of every slab; ``against_cells`` counts where the two rasters
   part; ``shown`` says for one scan where an A-scan could have shown flow, which it

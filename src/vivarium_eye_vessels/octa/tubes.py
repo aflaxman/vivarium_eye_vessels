@@ -724,16 +724,18 @@ def _lay_lumens(
     standing: np.ndarray,
     bits: np.ndarray,
     met: np.ndarray,
-    made: tuple[np.ndarray, np.ndarray, np.ndarray],
+    made: tuple[np.ndarray, np.ndarray | None, np.ndarray | None],
 ) -> None:
     """Draw the chords on the sample lines of a window and lay them on the voxels of the
     A-scans that read them: the units of their union into ``lumen``, the best standing
     of a piece with a step in a voxel into ``best`` and the bits of all such pieces
-    into ``named`` (the three arrays of ``made``). ``depths`` are the top of the grid,
-    the height of a cell and the number of cells, in whole steps; ``met`` is set for
-    every piece with a chord on a line that is read."""
+    into ``named`` (the three arrays of ``made``; the two last are None where the lumen
+    alone is drawn, and then no piece is laid on a voxel). ``depths`` are the top of
+    the grid, the height of a cell and the number of cells, in whole steps; ``met`` is
+    set for every piece with a chord on a line that is read."""
     top, step, count = depths
-    lumen, best, named = (array.reshape(-1) for array in made)
+    lumen = made[0].reshape(-1)
+    best, named = (None if array is None else array.reshape(-1) for array in made[1:])
     area = plane.rows * plane.columns
     per_fine = plane.lines // _FINE_PER_A_SCAN
     rows = (reading.row_low * per_fine, (reading.row_low + reading.rows) * per_fine)
@@ -756,12 +758,13 @@ def _lay_lumens(
         lo, hi = np.maximum(lo, top), np.minimum(hi, bottom)
         held = np.flatnonzero(read & (hi > lo))
         lo, hi = lo[held].astype(np.int64) - top, hi[held].astype(np.int64) - top
-        reader, a_scan = _read(reading, fine[held])
-        of, cell = _cells(lo[reader], hi[reader], step)
-        voxel = cell * area + a_scan[of]
-        holder = piece[held][reader][of]
-        np.maximum.at(best, voxel, standing[holder])
-        np.bitwise_or.at(named, voxel, bits[holder])
+        if best is not None and named is not None:
+            reader, a_scan = _read(reading, fine[held])
+            of, cell = _cells(lo[reader], hi[reader], step)
+            voxel = cell * area + a_scan[of]
+            holder = piece[held][reader][of]
+            np.maximum.at(best, voxel, standing[holder])
+            np.bitwise_or.at(named, voxel, bits[holder])
         keys.append((row[held] * across + column[held]) * span + lo)
         bottoms.append(hi)
     if not keys:
@@ -828,12 +831,13 @@ def _lay_axes(
     count: int,
     standing: np.ndarray,
     over: np.ndarray,
-    on_axis: np.ndarray,
+    on_axis: np.ndarray | None,
 ) -> None:
     """Mark the voxels that the axes pass, for the A-scans that read the fine pixels of
-    a window: the best standing of a piece whose axis passes a voxel into ``on_axis``.
-    ``over`` is set for every piece whose axis passes a fine pixel that is read."""
-    marked = on_axis.reshape(-1)
+    a window: the best standing of a piece whose axis passes a voxel into ``on_axis``
+    (None where the lumen alone is drawn, and then no voxel is marked). ``over`` is set
+    for every piece whose axis passes a fine pixel that is read."""
+    marked = None if on_axis is None else on_axis.reshape(-1)
     area = plane.rows * plane.columns
     row_high, col_high = reading.row_low + reading.rows, reading.col_low + reading.columns
     near = np.flatnonzero(
@@ -879,10 +883,11 @@ def _lay_axes(
         mark = inside[reader]
         piece = axes.piece[of[mark]]
         over[piece] = True
-        cell = at[mark, 2]
-        held = np.flatnonzero((cell >= 0.0) & (cell < count))
-        voxel = cell[held].astype(np.int64) * area + a_scan[held]
-        np.maximum.at(marked, voxel, standing[piece[held]])
+        if marked is not None:
+            cell = at[mark, 2]
+            held = np.flatnonzero((cell >= 0.0) & (cell < count))
+            voxel = cell[held].astype(np.int64) * area + a_scan[held]
+            np.maximum.at(marked, voxel, standing[piece[held]])
         begin = stop
 
 
@@ -960,6 +965,47 @@ def shares(
     (:func:`check_tubes`), before anything is drawn; a top or a depth step that is
     given as text is among it, also where the text spells a number.
     """
+    return _drawing(tubes, plane, top_um, step_um, count, use, shifts, band, False)
+
+
+def _lumen_alone(
+    tubes: Tubes,
+    plane: Plane,
+    top_um: float,
+    step_um: float,
+    count: int,
+    use: np.ndarray | None = None,
+    shifts: np.ndarray | None = None,
+    band: int = 16,
+) -> tuple[np.ndarray, int]:
+    """``lumen`` and ``pieces_without_a_line`` of :func:`shares` for the same arguments,
+    and nothing else: the array, and the count as a whole number.
+
+    Both are computed as :func:`shares` computes them, on the same grid and by the same
+    operations in the same order. Not made are the arrays that say which piece has a
+    voxel, which axis passes through it and which kinds and beds have lumen in it, and
+    no chord is laid on the voxels for them: a drawing then lays 2 bytes on a voxel
+    where :func:`shares` lays 13. It is for whoever draws pieces to count their lumen,
+    as the numbers of a scene do for every kind and every bed. What :func:`shares`
+    refuses is refused.
+    """
+    made = _drawing(tubes, plane, top_um, step_um, count, use, shifts, band, True)
+    return made["lumen"], int(made["pieces_without_a_line"][0])
+
+
+def _drawing(
+    tubes: Tubes,
+    plane: Plane,
+    top_um: float,
+    step_um: float,
+    count: int,
+    use: np.ndarray | None,
+    shifts: np.ndarray | None,
+    band: int,
+    lumen_alone: bool,
+) -> dict[str, np.ndarray]:
+    """What :func:`shares` returns for these arguments, or with ``lumen_alone`` its
+    ``lumen`` and its ``pieces_without_a_line`` and no other array over the voxels."""
     plane = _check_plane(plane)
     ends, radius, kind, bed, row = _checked(tubes, plane)
     pieces = len(radius)
@@ -990,9 +1036,11 @@ def shares(
 
     shape = (count, plane.rows, plane.columns)
     lumen = np.zeros(shape, dtype=np.uint16)
-    best = np.full(shape, -1, dtype=np.int32)
-    on_axis = np.full(shape, -1, dtype=np.int32)
-    named = np.zeros(shape, dtype=np.uint8)
+    best = on_axis = named = None
+    if not lumen_alone:
+        best = np.full(shape, -1, dtype=np.int32)
+        on_axis = np.full(shape, -1, dtype=np.int32)
+        named = np.zeros(shape, dtype=np.uint8)
     met = np.zeros(pieces, dtype=np.bool_)
     over = np.zeros(pieces, dtype=np.bool_)
     for first in range(0, plane.rows, band):
@@ -1009,6 +1057,9 @@ def shares(
         )
         _lay_axes(axes, plane, reading, count, standing, over, on_axis)
 
+    without_a_line = np.array([int((over & ~met).sum())], dtype=np.int64)
+    if best is None or on_axis is None or named is None:
+        return {"lumen": lumen, "pieces_without_a_line": without_a_line}
     # from the standing of the piece that has a voxel to its row, a cell at a time
     row_by_standing = row[by_standing].astype(np.int32)
     for holders in (best, on_axis) if pieces else ():
@@ -1020,5 +1071,5 @@ def shares(
         "centreline": on_axis,
         "kinds": named & np.uint8((1 << len(_KINDS)) - 1),
         "beds": named >> np.uint8(len(_KINDS)),
-        "pieces_without_a_line": np.array([int((over & ~met).sum())], dtype=np.int64),
+        "pieces_without_a_line": without_a_line,
     }

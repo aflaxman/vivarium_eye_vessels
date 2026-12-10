@@ -34,6 +34,7 @@ from typing import Any
 
 import numpy as np
 import pytest
+from octa_helpers import traced_peak
 
 from vivarium_eye_vessels.octa import tubes
 from vivarium_eye_vessels.octa.presets import PRESETS
@@ -1457,6 +1458,99 @@ def test_a_depth_step_of_12_5_um_is_3200_steps() -> None:
         == [8] * 3
     )
     assert drawn(pieces, step_um=15.0, count=5)["lumen"].max() < 61440
+
+
+def test_the_lumen_drawn_alone_is_the_lumen_of_the_shares() -> None:
+    """Whoever draws pieces to count their lumen asks the rule for the lumen alone
+    (``_lumen_alone``). It gives the array ``lumen`` of the shares and their count of
+    the pieces that no sample line meets, for the same arguments and to the byte: on
+    both numbers of sample lines, on two depth grids, through shifts, in bands, for a
+    choice of pieces and for none. What the shares refuse is refused. And the arrays
+    that name a piece, a centre line, the kinds and the beds in every voxel are not
+    made: such a drawing asks for the 2 bytes a voxel of its lumen and for what a band
+    of rows takes while it is drawn, where the shares return 12 bytes a voxel."""
+    pieces = planted_network()
+    shifts = np.zeros((8, 8, 2), dtype=np.int8)
+    shifts[2, :, 0], shifts[:, 5, 1], shifts[6, 1] = 3, -9, (24, -24)
+    wide = pieces._replace(ends_um=pieces.ends_um * [0.9, 0.9, 1.0])
+    some = np.arange(len(pieces.row)) % 3 > 0
+    hairs = planted(
+        ((10.0, 30.0, 41.0), (70.0, 30.0, 41.0), 1.0),
+        ((10.0, 50.0, 41.0), (70.0, 50.0, 41.0), 0.0),
+        ((30.0, 30.0, 20.0), (30.0, 30.0, 60.0), 1.7, 1),
+        LEVEL,
+    )
+    whole_numbers = np.zeros(0, dtype=np.int64)
+    none = tubes.Tubes(np.zeros((0, 2, 3)), np.zeros(0), *[whole_numbers] * 3)
+    asked: list[tuple[tubes.Tubes, tubes.Plane, float, float, int, dict[str, Any]]] = [
+        (pieces, PLANE, -20.0, CELL_UM, 24, {}),
+        (pieces, PLANE, -20.0, CELL_UM, 24, {"shifts": shifts}),
+        (pieces, PLANE, -20.0, CELL_UM, 24, {"shifts": shifts, "band": 3, "use": some}),
+        (wide, WIDE_PLANE, 0.0, 12.5, 7, {}),
+        (wide, WIDE_PLANE, 15.0, CELL_UM, 9, {"band": 1, "use": ~some}),
+        (pieces, PLANE, 0.0, CELL_UM, CELLS, {"use": np.zeros(len(pieces.row), dtype=bool)}),
+        (hairs, PLANE, 0.0, CELL_UM, CELLS, {}),
+        (hairs, PLANE, 0.0, CELL_UM, CELLS, {"use": np.array([True, False, True, True])}),
+        (none, PLANE, 0.0, CELL_UM, CELLS, {}),
+    ]
+    with_lumen, counted = 0, []
+
+    for of_pieces, plane, top_um, step_um, count, more in asked:
+        whole = tubes.shares(of_pieces, plane, top_um, step_um, count, **more)
+        made = tubes._lumen_alone(of_pieces, plane, top_um, step_um, count, **more)
+
+        lumen, without_a_line = made
+        assert len(made) == 2 and type(without_a_line) is int
+        assert lumen.dtype == np.uint16 and lumen.shape == whole["lumen"].shape
+        assert lumen.tobytes() == whole["lumen"].tobytes()
+        assert [without_a_line] == whole["pieces_without_a_line"].tolist()
+        with_lumen += bool(lumen.any())
+        counted.append(without_a_line)
+    # the hair of the planted network on lines 2.5 um apart, which lines 1.5 um apart
+    # meet; and three of the four planted last: a hair, a piece without a lumen and a
+    # thin one along the beam between four lines
+    assert (with_lumen, counted) == (7, [1, 1, 1, 0, 0, 0, 3, 2, 0])
+    # it has the arguments of the shares, and their door
+    assert inspect.signature(tubes._lumen_alone).parameters.keys() == (
+        inspect.signature(tubes.shares).parameters.keys()
+    )
+    for wrong, named in (
+        ({"top_um": 0.001}, "top_um"),
+        ({"step_um": 16.0}, "step_um"),
+        ({"count": 0}, "count"),
+        ({"use": np.ones(3, dtype=bool)}, "use must hold a truth value"),
+        ({"shifts": np.zeros((8, 8), dtype=np.int8)}, "shifts must hold"),
+        ({"plane": tubes.Plane(8, 8, 10.0, 8)}, "lines of plane"),
+        ({"tubes": pieces._replace(radius_um=-pieces.radius_um)}, "radius_um of row 0"),
+    ):
+        given: dict[str, Any] = {
+            "tubes": pieces,
+            "plane": PLANE,
+            "top_um": 0.0,
+            "step_um": CELL_UM,
+            "count": 4,
+            **wrong,
+        }
+        for door in (tubes.shares, tubes._lumen_alone):
+            with pytest.raises(ValueError, match=named):
+                door(**given)
+
+    # what a drawing asks for, on a plane with many voxels to a piece: the lumen alone
+    # is 2 bytes a voxel and stays below 4 with what a band takes, the shares return
+    # five arrays of 12 bytes a voxel together
+    large, cells = tubes.Plane(128, 128, 10.0, 4), 128
+    voxels = cells * large.rows * large.columns
+    kept: dict[str, Any] = {}
+
+    def draw(name: str) -> None:
+        kept[name] = getattr(tubes, name)(pieces, large, -20.0, CELL_UM, cells)
+
+    alone = traced_peak(lambda: draw("_lumen_alone"))
+    shared = traced_peak(lambda: draw("shares"))
+    assert sum(array.nbytes for array in kept["shares"].values()) == 12 * voxels + 8
+    assert kept["_lumen_alone"][0].nbytes == 2 * voxels
+    assert 2 * voxels <= alone < 4 * voxels and 12 * voxels <= shared < 15 * voxels
+    assert np.array_equal(kept["_lumen_alone"][0], kept["shares"]["lumen"])
 
 
 # ---------------------------------------------------------------------------------------

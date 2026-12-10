@@ -1695,6 +1695,70 @@ def test_what_cannot_be_counted_on_a_graph_is_refused_by_name() -> None:
 
 
 # ----------------------------------------------------------------------------
+# a stem is a drawn vessel
+# ----------------------------------------------------------------------------
+def test_a_stem_is_a_drawn_vessel_of_the_truth() -> None:
+    """A drawn vessel of the truth is a piece of one of the roles
+    ``interchange.TREE_ROLES``: a kept segment of the node table or a stem, of which
+    the network of a grown eye has hundreds. The networks of the other tests draw every
+    artery and vein with the first of the two roles. Here vessels of the shared eye are
+    stems, and the truth has to take them for drawn in each of the three places where
+    it asks: a crossing of which a vessel is a stem has its two pieces and its order;
+    the voxels of a stem stand with the drawn arteries and veins in the table of the
+    voxels by vessel and by layer, and not with the superficial bed, whose label a stem
+    carries; and a capillary inside the lumen of a stem is one inside a drawn lumen.
+    Every number of a row is the number that it is where every drawn piece is a kept
+    segment."""
+    kept, _ = roles()
+    (stem,) = (role for role in interchange.TREE_ROLES if role != kept)
+    nodes, segments, meta, grid = the_eye()
+    arrays = the_truth()
+    role, kind = segments["role"].to_numpy(), segments["kind"].to_numpy()
+    # in the shared eye every artery and every vein is a kept piece, and no other piece
+    assert np.array_equal(role == kept, kind != CAPILLARY) and not (role == stem).any()
+    rows = truth.crossings(nodes, segments, meta, arrays)
+    through = truth.through_each_other(nodes, segments, meta, CENTRE, FIELD_MM)
+    assert through["pairs_through_each_other"] > 100
+    assert through["length_mm_in_drawn_lumen"] > 1.0
+    # the voxels of the drawn vessels by layer, counted without a role: those whose
+    # widest piece is an artery or a vein
+    has = arrays["lumen"] > 0
+    of_the_drawn = np.bincount(
+        arrays["layer"][has & (arrays["kind"] != CAPILLARY)], minlength=12
+    ).tolist()
+    assert the_measures()["voxels_drawn_and_beds_by_layer"][0] == of_the_drawn
+    assert min(of_the_drawn[:6]) > 0
+
+    for as_stems in (kind == VEIN, kind == ARTERY, kind != CAPILLARY):
+        with_stems = segments.assign(role=np.where(as_stems, stem, role).astype(role.dtype))
+        # with stems it is a network of the exchange format still
+        interchange.validate(nodes, with_stems, meta, grid)
+        # the crossings: the two pieces, the depths and the order of every row
+        found = truth.crossings(nodes, with_stems, meta, arrays)
+        np.testing.assert_equal(found, rows)
+        assert [row["artery_above"] for row in found] == [1, 0, 1, 1, -1]
+        for row in found[:4]:
+            assert as_stems[row["artery_piece"]] or as_stems[row["vein_piece"]]
+        # the table of the voxels by vessel and by layer, and every other number of a row
+        counted = truth.measures(nodes, with_stems, meta, grid, arrays, CENTRE, FIELD_MM)
+        assert counted["voxels_drawn_and_beds_by_layer"][0] == of_the_drawn
+        assert counted == the_measures()
+        # the vessels that are not drawn inside the lumen of a drawn one
+        assert truth.through_each_other(nodes, with_stems, meta, CENTRE, FIELD_MM) == through
+
+    # and to the number, in the planted eye of the layers: the capillary across the
+    # artery lies with 20 parts of 2 um inside its lumen, also where that artery is a stem
+    nodes, segments, meta, _ = out_of_place(across=True)
+    is_artery = segments["kind"].to_numpy() == ARTERY
+    of_a_stem = segments.assign(
+        role=np.where(is_artery, stem, segments["role"]).astype(segments["role"].dtype)
+    )
+    inside = truth.through_each_other(nodes, of_a_stem, meta, CENTRE, FIELD_MM)
+    assert inside["pairs_through_each_other"] == 1
+    assert inside["length_mm_in_drawn_lumen"] == pytest.approx(0.040, rel=1e-9)
+
+
+# ----------------------------------------------------------------------------
 # what a scan could show
 # ----------------------------------------------------------------------------
 @pytest.mark.parametrize("name", DEVICES)

@@ -250,7 +250,17 @@
      and the keys ``anat`` and ``flow``, which hold the caliber traits
      of the eye and a note on the flow. The stand-in eye in depth of the
      tests gives its capillaries the roles that the format has for them.
-     No stored digest of a truth moved
+     No stored digest of a truth moved. A test holds that a stem is a
+     drawn vessel of the truth as a kept segment is, on a network of the
+     tests whose drawn vessels are stems, in each of the three places
+     where the truth asks the role of a piece: the two pieces and the
+     order of a crossing, the voxels of the drawn vessels by layer, and
+     a capillary inside the lumen of a drawn vessel. The networks of the
+     other tests draw every artery and vein with the first of the two
+     roles, so that a truth which took a stem for no drawn vessel passed
+     them all; the test of the run that grows its eye, whose network has
+     both roles, now counts the voxels of the drawn vessels again from
+     the roles of the files
    - **Three sentences of a README, made true of eyes that are grown.**
      The section on the truth said that a truth volume has nothing of
      the nerve head. A network of the package has the vessels of the

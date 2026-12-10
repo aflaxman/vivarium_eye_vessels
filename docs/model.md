@@ -1453,10 +1453,10 @@ the seconds and the memory of fields of several sizes, each in a process of its 
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
 minutes, `vnv_capillary_report` with eight eyes and the far fields of two of them 75 minutes.
-The test suite (4,564 tests) took 62 minutes with the data of every test cached and 44 minutes
+The test suite (4,565 tests) took 62 minutes with the data of every test cached and 44 minutes
 with an empty data directory, in which 143 tests are skipped, on four cores that other jobs
 shared (a load of 1 to 3 in the first run and of 2 to 4 in the second, the tests among it), run
-as the three processes that the README names; the 1,920 tests of the OCTA instrument and its
+as the three processes that the README names; the 1,921 tests of the OCTA instrument and its
 measures take 27 of the 62 minutes. Where the machine is less busy it is faster: the tests of
 the Vivarium components took 269 s in one run at a load of 4 to 7 and 149 s in an earlier one.
 What a scene, a scan, its labels and the truth in depth of a scene cost in the OCTA instrument
@@ -5540,7 +5540,10 @@ drawn artery crosses a drawn vein in the plane, each with the order that the eye
 (`artery_on_top`); no capillary is in that list, and it names no piece and no depth. A drawn
 vessel of the truth is a piece whose role is in `interchange.TREE_ROLES` of the format: a kept
 segment of the node table or a stem (12.4, 12.6). The crossings follow that, and so do the
-measures and the counts on the graph wherever they say drawn. The order
+measures and the counts on the graph wherever they say drawn. A test holds it in each of the three
+places on a network whose drawn vessels are stems (the crossings, the voxels of the drawn vessels
+by layer, the vessels inside a drawn lumen): the networks of the other tests draw every artery and
+vein with the first of the two roles, and the network of a grown eye has both. The order
 in the volume is measured, not copied: for every listed place in the field, the pair of a drawn
 artery piece and a drawn vein piece whose axes cross in the plane nearest the place, within
 `CROSSING_REACH_UM` = 2 um, gives the depth of each axis at the crossing point and the two

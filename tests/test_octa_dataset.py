@@ -2767,6 +2767,18 @@ def test_a_run_without_networks_grows_its_eye_and_makes_its_network(
     assert said_of_voxels_and_vessels([of_scene]) in of_depth
     by_vessel = np.array(json.loads(of_scene["voxels_drawn_and_beds_by_layer"]))
     assert by_vessel.sum() == of_scene["voxels_lumen"] and by_vessel[2, 4:].sum() > 100
+    # a drawn vessel of the truth is a kept segment of the node table or a stem, and
+    # the network of a grown eye has both: the first row of that table holds the voxels
+    # whose piece is of either role, counted here from the files, and pieces of each
+    # role have some of them
+    role = segments["role"].to_numpy()
+    assert set(role[drawn]) == set(interchange.TREE_ROLES) and len(set(role[drawn])) == 2
+    with_lumen = in_truth["lumen"] > 0
+    of_voxel = in_truth["piece"][with_lumen]
+    in_layers = np.bincount(in_truth["layer"][with_lumen][drawn[of_voxel]], minlength=12)
+    assert by_vessel[0].tolist() == in_layers.tolist()
+    for of_the_tree in interchange.TREE_ROLES:
+        assert (role[of_voxel] == of_the_tree).any(), of_the_tree
     # a row of the table of beds by layers is the bed drawn by itself: its capillaries
     # with the arterioles and venules that carry its label, which a grown eye has and
     # which are no drawn vessels, and for bed 1 every drawn artery and vein as well

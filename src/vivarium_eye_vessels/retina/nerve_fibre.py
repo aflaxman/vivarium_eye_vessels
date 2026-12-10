@@ -40,11 +40,12 @@ every piece along a smooth curve through the nodes that the piece names ``before
 ``after`` it, and removes what is left as a blind end; a generator leaves that to it.
 With the blind ends the field takes a strand that begins and ends at one node, or that
 is a ring without a junction, where all its pieces carry the label of this bed (every
-piece of a generator does, and every join but a capillary between beds). It takes
-nothing else with that label: its removal of what lies on no way from a drawn artery
-to a drawn vein neither takes nor lists such a piece. So what a generator lays on no
-such way in another form, as a part with a junction of its own that hangs on one node
-does, stays in the network of the field.
+piece of a generator does, and every join but a capillary between beds). Beside the
+second of two vessels between the same two nodes, of which a field keeps the one made
+first whatever the two are, it takes nothing else with that label: its removal of what
+lies on no way from a drawn artery to a drawn vein neither takes nor lists such a
+piece. So what a generator lays on no such way in another form, as a part with a
+junction of its own that hangs on one node does, stays in the network of the field.
 
 **The generator of this module**, :func:`radial_capillaries`, lays long single
 capillaries along the fibres, each on one level of the layer and tied at its two ends:

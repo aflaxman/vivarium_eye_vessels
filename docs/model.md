@@ -2572,6 +2572,22 @@ generator lets such a ring be laid, and the last step takes it. The built boxes 
 other 45 fields, those of the seven other eyes and those of these two eyes under the other
 rule, held neither.
 
+The two eyes that the tests grow with the defaults are a tenth and an eleventh. The fields
+that the tests build of the first (seed 12) held neither. The second (seed 11) held a third
+capillary with both its ends on one node, under the default rule, 3.08 mm nasal and 0.79 mm
+superior of the fovea: 9 points, its two ends 0.10 mm apart, with the lean 0 at every node
+in reach of them and one node nearest to both. It lay in what tests that stood before the
+two rules build beyond what they save: the field of 3 mm at the fovea of that eye,
+built with a halo of 1.5 and of 2.0 mm (`tests/test_retina_capillaries_rules.py`), and its
+field of 1.2 mm, built with a halo of 2.0 mm (`tests/test_vnv_capillary_report.py`). In
+those three builds the rule of the generator now makes it none, and the networks of those
+fields, built before and after without their blood, are the bytes that they were. A field
+of 6 mm at the fovea of that eye saved it in its margin, 25 pieces and 0.31 mm, and loses
+those pieces and nothing else; with every row drawn the fields of 3 mm and of 1.2 mm of
+that eye held none. So three of eleven eyes held a capillary on one node, two of them under
+the default rule, and one of the three a ring as well; how often a field holds either is
+not known beyond these.
+
 The last step takes what ends blind and, of that bed alone, closed strands, again and
 again, and nothing else: what is then left of that bed on no way stays in the network and
 is listed nowhere. A test states two such forms as the limits that they are
@@ -2787,13 +2803,15 @@ of the tests under both rules. And the ten fields of eye 2001 that the report bu
 third time, with a halo of 2.0 mm, save what the default saves: no piece differs in any of
 them. The table is of builds from before a capillary of the nerve fibre layer on one node
 was none and before the last step took closed strands of that bed (12.9). The two rules
-were looked at where they act, on the four fields of 3 and of 4 mm whose built boxes hold
-such a capillary or such a strand (eye 2006 under the default rule, eye 2003 with every
-row drawn): their reach from a halo of 0.6 mm is with the two rules what it was without
-them, 0.65 to 0.69 mm in three of the fields and nothing in the fourth, and built with a
-halo of 2.0 mm each saves what the default saves. An eye or a field that was not
-measured can still reach farther than the halo, and then two fields of it differ near
-their edges without a word.
+were looked at where they act, on the four fields of 3 and of 4 mm of that table whose
+built boxes hold such a capillary or such a strand (eye 2006 under the default rule, eye
+2003 with every row drawn): their reach from a halo of 0.6 mm is with the two rules what
+it was without them, 0.65 to 0.69 mm in three of the fields and nothing in the fourth, and
+built with a halo of 2.0 mm each saves what the default saves. The 3 mm field at the fovea
+of the second eye of the tests, which is not of the table, has such a capillary in its
+built box as well (12.9), and a test holds that it saves with a halo of 2.0 mm what it
+saves with the default. An eye or a field that was not measured can still reach farther
+than the halo, and then two fields of it differ near their edges without a word.
 
 **Cost** (four cores shared with other jobs, at a load of 3 to 4). The plan of the default
 eye takes about 1 s, its 3 mm field at the fovea 10 to 13 s and its 6 mm field 24 to 30 s,

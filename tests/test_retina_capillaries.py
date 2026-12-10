@@ -1888,12 +1888,14 @@ MARKED = 0.004
 def left_by_a_field(
     pieces: list[tuple[int, int, Any]], far: tuple[int, ...] = ()
 ) -> dict[str, Any]:
-    """What a field makes of a graph by hand in the two steps in which it takes vessels
-    out: the removal of dead branches as a field calls it, with the pieces of the bed of
-    the nerve fibre layer as the part of the graph that never goes there, and then the
-    last step on what the removal left. The points lie 10 um apart in a row, but for
-    the points ``far``, which lie 1 mm beside it, so that a branch which holds one of
-    them is wider than the reach of the removal.
+    """What a field makes of a graph by hand in two of the three steps in which it
+    takes vessels out: the removal of dead branches as a field calls it, with the
+    pieces of the bed of the nerve fibre layer as the part of the graph that never goes
+    there, and then the last step on what the removal left. The step before the two, in
+    which the first of two vessels between the same two nodes stays, is not taken: no
+    graph of these tests has two such vessels. The points lie 10 um apart in a row, but
+    for the points ``far``, which lie 1 mm beside it, so that a branch which holds one
+    of them is wider than the reach of the removal.
 
     Given, by the numbers of the pieces: ``on_no_way``, the pieces that the removal
     finds on no way from the artery to the vein; ``removed``, those that it takes;
@@ -1945,9 +1947,10 @@ def test_a_closed_strand_of_the_nerve_fibre_bed_goes_at_the_last_step() -> None:
     closes on one node, or on none, is on no way from a drawn artery to a drawn vein
     and has no blind end. The last step takes it: a strand of pieces of that bed alone
     whose two ends are one junction, or which is a ring without a junction. Held on
-    three graphs by hand, on each of which the removal finds the pieces of that bed on
-    no way and neither takes nor lists them, none of them ends blind, and at the end
-    the way from the artery to the vein is what is left, as one strand:
+    six graphs by hand, on each of which the removal finds the pieces of that bed on
+    no way and neither takes nor lists them, none of them ends blind when the removal
+    is done, and at the end the way from the artery to the vein is what is left, as
+    one strand. On three of them one closed strand goes:
 
     - a capillary with both its joins on a node that stands on a way;
     - two capillaries between a node on a way and a node of a dead branch of the
@@ -1955,6 +1958,17 @@ def test_a_closed_strand_of_the_nerve_fibre_bed_goes_at_the_last_step() -> None:
       the way;
     - a capillary with both its joins on a node of such a branch: the removal takes
       the branch, and a ring without a junction is left.
+
+    On the three others, pieces of that bed alone on a node of the way, the step has
+    to go on when it has taken a closed strand, until nothing goes; a step that
+    stopped earlier would leave a blind end or a closed strand:
+
+    - a loop on a tail, a vessel that leaves the way and ends in the loop: when the
+      loop is gone the tail ends blind, so blind ends are looked for again;
+    - a loop on a loop: when the one is gone the other is a closed strand, so closed
+      strands are looked for again;
+    - a loop on a tail on a loop: the far loop goes, then the tail, which ends blind
+      without it, and only then is the near loop a closed strand.
 
     A closed strand that holds a piece of another bed is not taken here: the removal
     decides on a piece that may go."""
@@ -1967,6 +1981,19 @@ def test_a_closed_strand_of_the_nerve_fibre_bed_goes_at_the_last_step() -> None:
         (12, 10, NERVE_FIBRE),
     ]
     ring = [(10, 11, NERVE_FIBRE), (11, 12, NERVE_FIBRE), (12, 10, NERVE_FIBRE)]
+    on_a_tail = [
+        (5, 7, NERVE_FIBRE),
+        (7, 8, NERVE_FIBRE),
+        (8, 9, NERVE_FIBRE),
+        (9, 7, NERVE_FIBRE),
+    ]
+    second_loop = [(7, 9, NERVE_FIBRE), (9, 10, NERVE_FIBRE), (10, 7, NERVE_FIBRE)]
+    tail_and_loop = [
+        (7, 9, NERVE_FIBRE),
+        (9, 10, NERVE_FIBRE),
+        (10, 11, NERVE_FIBRE),
+        (11, 9, NERVE_FIBRE),
+    ]
     forms = {
         "a loop on a node of the way": (A_WAY + loop, [6, 7, 8], []),
         "two capillaries to a node of a dead branch": (
@@ -1978,6 +2005,13 @@ def test_a_closed_strand_of_the_nerve_fibre_bed_goes_at_the_last_step() -> None:
             A_WAY + branch + ring,
             [6, 7, 8, 9, 10],
             [6, 7],
+        ),
+        "a loop on a tail": (A_WAY + on_a_tail, [6, 7, 8, 9], []),
+        "a loop on a loop": (A_WAY + loop + second_loop, [6, 7, 8, 9, 10, 11], []),
+        "a loop on a tail on a loop": (
+            A_WAY + loop + tail_and_loop,
+            [6, 7, 8, 9, 10, 11, 12],
+            [],
         ),
     }
     for form, (pieces, on_no_way, of_the_branch) in forms.items():

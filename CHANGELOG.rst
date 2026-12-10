@@ -4,8 +4,9 @@
    the generator of that bed lays no capillary whose two ends are joined
    to one node, and the last step of a field takes closed strands of
    that bed. This alters the network of a field that held such a
-   capillary or such a strand, and of no other; of nine eyes that were
-   looked at, two held one
+   capillary or such a strand, and of no other; of eleven eyes of which
+   fields were looked at, three held one, the second eye of the tests
+   among them
 
    - **What was found.** A field of 6 mm about the fovea of eye 2006
      held one vessel on no way from a drawn artery to a drawn vein
@@ -52,7 +53,11 @@
      field under both rules among them, are the bytes that they were,
      and so are the pinned bed of the nerve fibre layer and the
      candidates of its tile; the three builds of the reference hold no
-     such capillary, and the reference test stands as it was
+     such capillary, and the reference test stands as it was. In three
+     builds of tests that stood before, the rule of the generator acts:
+     the second eye of the tests (seed 11) has such a capillary in what
+     they build beyond what they save, and what they save is as it was
+     (the next point)
    - **How rarely, as far as it was counted.** Before this change the
      capillary of eye 2006 was one of the 2,648 of that bed in a field
      of 12 mm at the fovea of that eye, under the default rule for what
@@ -84,9 +89,26 @@
      what the default saves. With the two rules no piece of that bed
      lies on no way in what the 49 networks save, by the search of the
      measure run over field and margin, which does not find a dead
-     branch that reaches the edge of what is saved. That is two eyes of
-     nine, under one rule each: no more is known of how often a field
-     holds one
+     branch that reaches the edge of what is saved. The two eyes of the
+     tests are a tenth and an eleventh. Of the first (seed 12) the
+     fields that the tests build hold neither. The second (seed 11 with
+     the defaults) holds a capillary with both ends on one node under
+     the default rule, 3.08 mm nasal and 0.79 mm superior of its fovea:
+     9 points, its two ends 0.10 mm apart, the lean 0 at every node in
+     reach of them and one node nearest to both. It lies in what three
+     builds of the tests hold beyond what they save: the field of 3 mm
+     at the fovea of that eye, built with a halo of 1.5 and of 2.0 mm
+     (``tests/test_retina_capillaries_rules.py``), and its field of
+     1.2 mm, built with a halo of 2.0 mm
+     (``tests/test_vnv_capillary_report.py``). There the rule of the
+     generator makes it none, and built before and after, without their
+     blood, these three networks are the bytes that they were. A field
+     of 6 mm at the fovea of that eye saved the capillary in its margin
+     and loses 25 of 359,598 pieces and 24 of 344,891 nodes, and nothing
+     else of it changes; with every row drawn the fields of 3 mm and of
+     1.2 mm of that eye hold none. That is three eyes of eleven, two of
+     them under the default rule and one with every row drawn: no more
+     is known of how often a field holds one
    - **Not measured again.** The tables of ``docs/validation.md``,
      section 3.9, are of a run before this change; the pieces that the
      two fields of 4 mm lose lie outside the window in which the rows of
@@ -112,11 +134,13 @@
      the rule as the tests state it a second time has the new sentence.
      Three tests of the field: graphs drawn by hand on which the last
      step takes a loop on a node of a way, two capillaries between such
-     a node and a node of a dead branch, and a ring without a junction;
-     a made-up generator behind the interface whose capillary on one
-     node is not in the network of a field of seed 12, which is the
-     network of that field with a bed of nothing; and the limits, as
-     what they are
+     a node and a node of a dead branch, and a ring without a junction,
+     and three on which it has to go on when a closed strand is gone,
+     until nothing goes (a loop on a tail, a loop on a loop, a loop on a
+     tail on a loop); a made-up generator behind the interface whose
+     capillary on one node is not in the network of a field of seed 12,
+     which is the network of that field with a bed of nothing; and the
+     limits, as what they are
 
  - The truth in depth of every scene of an OCTA data set: for every
    voxel of a field how much of it is lumen, and of which vessel, drawn

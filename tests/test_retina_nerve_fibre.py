@@ -1826,8 +1826,10 @@ def test_what_the_bed_counts_adds_up(
     beside_the_disc: tuple[NerveFibreRequest, NerveFibreBed],
 ) -> None:
     """The record of the rule: of the candidates of the box some are asked for, of
-    those some stay, and every one that stays is a capillary, too short or without an
-    end; a capillary has a node more than pieces and two ends."""
+    those some stay, and every one that stays is a capillary, too short or none for its
+    ends, which is one that lacks an end or one whose two ends are joined to one node
+    (``without_an_end`` counts both); a capillary has a node more than pieces and two
+    ends."""
     record = beside_the_disc[1].record
     assert list(record) == [
         "rule",

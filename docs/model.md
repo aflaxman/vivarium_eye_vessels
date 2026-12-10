@@ -1415,7 +1415,9 @@ named with its eyes.
 13. **The layers near the fovea.** This item is read on the layer model itself and on no
     network: means over the eyes of the seeds 0 to 999, which were not grown. 12.2 ("Near
     the fovea") has the sources and what agrees with measured eyes, the whole retina of
-    young white adults from the centre point to the outer ring. What does not agree follows.
+    young white adults from the centre point to the outer ring, the rings in their means
+    (their sectors differ by more, which is said there). What does not agree in the parts of
+    the retina follows.
     *The split of the central sector*: within 0.5 mm of the fovea the model has 82.0 um of
     inner and 198.3 um of outer retina, where seven groups have 72.9 to 99.3 um and 174.6 to
     183.4 um by the map of the device of the source (each made of the printed means of the
@@ -1883,10 +1885,16 @@ at the fovea and 284 um in the central sector where a thousand eyes have 230.0 a
   229.5, 254.9, 312.3, 345.3 and 358.2 um of retina at 0, 0.23, 0.52, 0.81 and 1.09 mm from
   the centre (0, 0.8, 1.8, 2.8 and 3.8 degrees). A thousand eyes of the model have 230.0,
   258.4, 314.0, 348.6 and 354.0 um at these places on the nasal meridian: no more than
-  4.2 um from the group at any of them, where twice the standard error of the group's
-  means, computed likewise, is 3.4 to 5.4 um, and a test holds each within 6 um. What is
-  assumed bears on that: with 0.30 mm for a degree the model differs by up to 5.3 um, and
-  on its temporal meridian it is 15.7 um thinner than the group at the last place.
+  4.2 um from the group at any of them, and a test holds each within 6 um. Twice the
+  standard error of the group's means, computed likewise, is 4.6, 5.4, 4.6, 3.5 and 3.4 um
+  at the five places: the model lies inside it at the first four, and 2.5 standard errors
+  below the group at the last. What is assumed bears on that: with 0.30 mm for a degree
+  the model differs by up to 5.3 um, and on its temporal meridian it is 15.7 um thinner
+  than the group at the last place. So does the make-up of the group, 76 volunteers who
+  were examined at one division of optometry of a university: 52 women and 24 men as the
+  article has it, 51 and 25 in its file. With women and men weighted alike its means,
+  computed likewise, are 0.9 to 3.5 um higher, and the model differs from them by up to
+  5.1 um.
 - **The central sector and the rings.** Within 0.5 mm of the fovea a thousand eyes have
   280.3 um of retina. By the map of the software of the same device, 297 white Spanish
   adults of 18 to 87 years have 278.2 ± 21.1 um there, and the 56 of them of 18 to 33 years
@@ -1900,10 +1908,14 @@ at the fovea and 284 um in the central sector where a thousand eyes have 230.0 a
   246.55 um in the central sector (Najeeb et al. 2022, Table 2). From the centre point to
   the outer ring the whole retina of the model thus lies within 4.2 um of young white
   adults: of the white group of the per-subject file at the centre point and along the
-  meridian, and of the 56 young Spanish subjects in the central sector and in the two
-  rings. Of the 297 of all ages it lies within 2.2 um in the central sector and in the
-  inner ring, and it is 9.0 um thicker in the outer ring. The young Indian eyes of its
-  source it exceeds by 34 um in the central sector and by 7 to 8 um in the rings.
+  meridian, and of the 56 young Spanish subjects in the central sector and in the means of
+  the two rings. Sector by sector the rings are not as close. Against the sectors that the
+  first article prints for those 56, in whole um, the model is 6 um thinner in the
+  superior and 4 um thicker in the temporal sector of the inner ring, and 3 um thinner in
+  the nasal and 12 um thicker in the inferior sector of the outer ring; the other four
+  sectors lie between. Of the 297 of all ages it lies within 2.2 um in the central sector
+  and in the inner ring, and it is 9.0 um thicker in the outer ring. The young Indian eyes
+  of its source it exceeds by 34 um in the central sector and by 7 to 8 um in the rings.
 - **The parts.** That agreement is one of the whole and not of its parts. In the central
   sector a thousand eyes have 82.0 um of inner and 198.3 um of outer retina, where the
   white Spanish cohort has 99.3 and 180.8 um by the map (sums of the printed means of its
@@ -1931,12 +1943,13 @@ beds are the same under both settings: the two parameters move the outer retina 
 else. This is not the eye of the defaults, and it has three faults that the model as it
 stands does not have.
 
-- **Eyes that are thinner beside their centre than at it.** As the model stands, the whole
-  retina of an eye is thinnest at its fovea: of the eyes of the seeds 0 to 19,999 none is
-  thinner at a place within 0.5 mm of the fovea than at the fovea itself (sixteen
-  directions, places 5 um apart), and a test holds that for the seeds 0 to 999. With the
-  other setting 34 of these 20,000 eyes are thinner there by more than 0.5 um, about two in
-  a thousand, and by up to 4.3 um; of the seeds 0 to 999 seven are thinner at all, by
+- **Eyes that are thinner beside their centre than at it.** As the model stands, no eye is
+  thinner beside its fovea than at it: of the 19,976 eyes of the seeds 0 to 19,999 without
+  the seeds 9000 to 9023, which are kept for the OCTA instrument (validation.md, section
+  3.9), none is thinner at a place within 0.5 mm of the fovea than at the fovea itself
+  (sixteen directions, places 5 um apart), and a test holds that for the seeds 0 to 999.
+  With the other setting 34 of these eyes are thinner there by more than 0.5 um, about two
+  in a thousand, and by up to 4.3 um; of the seeds 0 to 999 seven are thinner at all, by
   0.05 um at the most. In 200,000 draws of the traits by the laws of the model, which are
   an estimate and no eyes of seeds and were read within 0.8 mm of the fovea, 262 were
   thinner by more than 0.5 um, and the most was 7.8 um.
@@ -1950,8 +1963,9 @@ stands does not have.
   surface `ZEISS_IPL` (13.2, 13.3), out to 0.86 mm from the fovea on the nasal and 0.92 mm
   on the temporal meridian, and so in the superficial slab of that preset; a test holds the
   two distances. With the other setting it enters the deep slab at 0.69 and 0.74 mm, 0.17
-  and 0.19 mm nearer to the fovea: that surface follows from the surface of the pigment
-  epithelium, and rises by 0.7 um for every um that the outer retina loses.
+  and 0.19 mm nearer to the fovea (0.169 and 0.186 mm, of the distances before they are
+  rounded): that surface follows from the surface of the pigment epithelium, and rises by
+  0.7 um for every um that the outer retina loses.
 
 What is printed of measured eyes does not choose between the two. The model as it stands has
 the whole retina of young white adults, with parts that are those of no group; the other
@@ -2140,8 +2154,9 @@ engine, the traits and the parameters), in the plain values of a description fil
   faster than the thickness of the layer: the second sheet by up to 1.5 um per um, at
   125 um of layer, where the third is added. A test holds every sheet under 2 um per um;
   moved to their new levels over 10 um instead of 20, the second sheet would move by 3.65.
-- **What is assumed.** The three shares inside the outer retina, and the spread of the
-  density of one bed beside the others (`density_bed_sd`).
+- **What is assumed.** The two levels at the centre of the pit (the first numbers of
+  `pit_floor` and `outer_centre`), the three shares inside the outer retina, and the spread
+  of the density of one bed beside the others (`density_bed_sd`).
 - **What an eye does not vary in.** Age, sex and axial length; the slope of the pit as a trait
   of its own; and any likeness of the two eyes of a person. The traits are drawn
   independently of one another, but for two things: the floor of the pit and the outer retina

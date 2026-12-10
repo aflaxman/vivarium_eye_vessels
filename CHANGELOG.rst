@@ -23,11 +23,17 @@
      there are not printed: they were computed from the table of single
      subjects that the article publishes, with 0.288 mm taken for a
      degree and the nasal side assumed, and the document says so with
-     every number of that table. In the central sector it has 280.3 um,
-     where a cohort of white Spanish adults has 278.2 um in its 297
-     subjects of 18 to 87 years and 277 um in the 56 of 18 to 33 years
-     (Nieves-Moreno et al. 2017 and 2018), and in the two rings it lies
-     within 3.6 um of those 56
+     every number of that table. At the last of these places the model
+     lies 2.5 standard errors below the mean of the group, and the
+     group is volunteers of one study, two thirds of them women: with
+     its women and its men weighted alike, the model is up to 5.1 um
+     from its means. In the central sector it has 280.3 um, where a
+     cohort of white Spanish adults has 278.2 um in its 297 subjects of
+     18 to 87 years and 277 um in the 56 of 18 to 33 years
+     (Nieves-Moreno et al. 2017 and 2018), and in the means of the two
+     rings it lies within 3.6 um of those 56; of their printed sectors
+     it is 6 um thinner in the superior one of the inner ring and 12 um
+     thicker in the inferior one of the outer ring
    - **What it is not** (section 10, item 13 of the capillary beds). The
      two parts of that whole are those of no measured group. In the
      central sector the model has 82.0 um of inner and 198.3 um of outer
@@ -41,20 +47,24 @@
      the outer retina is 4.7 um thinner than in that of the three groups
      that has least; and the outer retina differs too little from eye to
      eye (a standard deviation of 4.55 um at 0.52 mm against 12.43 um in
-     the white group). None of this is mended. The beds do not read the
-     outer retina; a slab that is cut at a distance from the surface of
-     the pigment epithelium does
+     the white group). What this point gives of the groups of that table
+     is computed from it as above, with the same scale and side assumed,
+     and is not printed. None of this is mended. The beds do not read
+     the outer retina; a slab that is cut at a distance from the surface
+     of the pigment epithelium does
    - **Another eye, documented and not built.** ``outer_centre`` (213,
      9, 8) with ``outer_reach`` (0.39, 3.0) gives the central sector of
      the men of the source of the layers in its parts and the whole
      retina of South Asian eyes. The document has it as a setting of
      two parameters, with three faults that the defaults do not have:
      eyes that are thinner beside their centre than at it (34 of the
-     eyes of the seeds 0 to 19,999 by more than 0.5 um, and none with
-     the defaults), a relation between the thickness at the centre and
-     the rise beside it that is reversed (-0.48 where the model has
-     +0.13 and the single subjects +0.20), and a deep bed that enters
-     the deep slab of ``plex_3mm`` 0.17 and 0.19 mm nearer to the fovea
+     19,976 eyes of the seeds 0 to 19,999 without the seeds 9000 to
+     9023, which are kept for the instrument, by more than 0.5 um, and
+     none with the defaults), a relation between the thickness at the
+     centre and the rise beside it that is reversed (-0.48 where the
+     model has +0.13 and the single subjects +0.20), and a deep bed
+     that enters the deep slab of ``plex_3mm`` 0.17 and 0.19 mm nearer
+     to the fovea
    - **Tests.** Four, in ``tests/test_retina_layers.py``, on the eyes of
      the seeds 0 to 999. No eye is thinner beside the centre of its pit
      than at it, where with a shorter reach of the outer retina more

@@ -98,7 +98,10 @@ NEAR_THE_FOVEA_SEEDS = range(1000)
 # are means COMPUTED from the table of single subjects that the article publishes as its
 # supporting file S1 (75 of the 76 subjects at 2.8 degrees). Two things are ASSUMED that
 # neither the article nor the file says: that a degree is 0.288 mm on these retinas, and
-# that the places lie on the nasal side.
+# that the places lie on the nasal side. The group is volunteers who were examined at one
+# division of optometry, 52 women and 24 men as the article has it and 51 and 25 in its
+# file: with women and men weighted alike the five means, computed likewise, are 0.9 to
+# 3.5 um higher.
 WHOLE_RETINA_OF_A_WHITE_GROUP = {0.0: 229.5, 0.8: 254.9, 1.8: 312.3, 2.8: 345.3, 3.8: 358.2}
 MM_IN_A_DEGREE = 0.288
 # Mean thickness of the whole retina (um) in the central sector of the ETDRS grid, the
@@ -780,10 +783,10 @@ def test_the_mean_eye_has_the_layers_measured_in_young_eyes() -> None:
 
 
 def test_no_eye_is_thinner_beside_the_centre_of_its_pit_than_at_it() -> None:
-    """The whole retina of an eye is thinnest at the centre of its pit. In none of the
-    eyes of the seeds 0 to 999 is it thinner at a place within 0.5 mm of the fovea than
-    at the fovea itself, in sixteen directions at places 5 um apart: out of the pit the
-    inner retina gains at least what the outer retina loses.
+    """Beside the centre of its pit the whole retina of an eye is nowhere thinner than at
+    it. In none of the eyes of the seeds 0 to 999 is it thinner at a place within 0.5 mm
+    of the fovea than at the fovea itself, in sixteen directions at places 5 um apart:
+    out of the pit the inner retina gains at least what the outer retina loses.
 
     That is no property of the form. With an excess of the outer retina that reaches
     0.29 mm in the place of 0.62, more than four hundred of the same eyes are thinner
@@ -810,9 +813,10 @@ def test_near_the_fovea_the_mean_eye_has_the_whole_retina_of_a_white_group() -> 
     degree) and on a side that is assumed (nasal); the comment at
     ``WHOLE_RETINA_OF_A_WHITE_GROUP`` says what the article prints. The model was not
     fitted to them. The bound is no closer than they can bear: twice the standard error
-    of the means of the group is 3.4 to 5.4 um, with 0.30 mm for a degree the model
-    differs by up to 5.3 um, and on its temporal meridian it is 15.7 um thinner than
-    the group at the last place.
+    of the means of the group is 3.4 to 5.4 um, with its women and its men weighted
+    alike (two thirds of the group are women) its means are 0.9 to 3.5 um higher, with
+    0.30 mm for a degree the model differs by up to 5.3 um, and on its temporal meridian
+    it is 15.7 um thinner than the group at the last place.
 
     Nothing is held here of the inner or of the outer retina alone, at any place: near
     the fovea their split in the model is that of no measured group, and the whole

@@ -100,7 +100,14 @@
      drawings begins. And one holds the drawing of the lumen alone to the
      lumen of the shares and to their count of the pieces that no sample
      line meets, to the byte. ``tests/test_octa_dataset.py`` keeps its 214
-     tests, with one case more in the test of the scenes that stop a run
+     tests, with one case more in the test of the scenes that stop a run.
+     As the three processes of the documents the 4588 tests took 19.4
+     minutes and 1,306 MB (the instrument and its measures), 7.5 minutes
+     and 1,619 MB (the other tests of ``vnv``) and 17.9 minutes and 1,639
+     MB (all others), 45 minutes together, in one run at ``nice -n 15`` on
+     four cores that other jobs shared, at a load of 1 to 2, with the data
+     of every test cached; the documents give these in the place of the
+     minutes and megabytes of an earlier run
 
  - What the documents and the tests say of the retina near the fovea.
    No number of the layer model changes and no output of the package:

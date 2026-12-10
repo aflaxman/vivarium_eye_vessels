@@ -65,11 +65,14 @@
      measured by ``octa_measures.measure_scan`` and
      ``octa_continuity.continuity`` exactly as 79 real scans of the
      AROMA data set (doi:10.5281/zenodo.18258095, CC BY 4.0). Nothing
-     was fitted. The section reports it row by row, each row with both
+     was fitted on it, and the section says that many start values of
+     the preset had been set before on statistics of pictures of the
+     same set. The section reports it row by row, each row with both
      numbers, their distance in robust standard deviations of the real
-     scans and the word of the rule of nearness; it tells five rows at
-     the border of the rule as such, makes no sum and no count of its
-     rows, and lists what may not be said of the measurement. The
+     scans and the word of the rule of nearness; it says that its
+     tables give a choice of the rows of the measurement, tells five
+     rows at the border of the rule as such, makes no sum and no count
+     of its rows, and lists what may not be said of the measurement. The
      documents that said that no picture of an eye of the model had
      been measured or held against a real one now say what was measured
      once, and what still holds: no preset is fitted, the package has

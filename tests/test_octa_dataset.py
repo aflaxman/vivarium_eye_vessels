@@ -2056,8 +2056,8 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
         "grew, in the one measurement that has held pictures of eyes of the model against "
         "real ones: 24 scans of eight eyes under `plex_3mm`, in a field of 3 mm at the "
         f"fovea, on 6 December 2026, against 79 real scans of {AROMA} (in the repository "
-        "of the package, `docs/validation.md`, section 7.8, has every row of it). None of "
-        "the points was measured again for this data set." in sentences(are_not)
+        "of the package, `docs/validation.md`, section 7.8, has it row by row). None of the "
+        "points was measured again for this data set." in sentences(are_not)
     )
     assert "What the model of the vessels itself is known to miss" not in are_not
     for said in (

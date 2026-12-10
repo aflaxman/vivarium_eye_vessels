@@ -3301,8 +3301,16 @@ scan each of 79 eyes, of either side and centred as the device centred them; the
 ones are all centred on the fovea, and none is written as a left eye. For one statement on
 the beading, one scan more of each eye was taken with the speckle off.
 
-**Nothing was fitted**, before the measurement or after it: every number of `plex_3mm` is
-the start value that it was. The package has no command and no test that makes this
+**Nothing was fitted on this measurement**, before it or after it: every number of
+`plex_3mm` is what it was. Its start values come from fits and experiments that were made
+before it, with other forms of the chain and on other networks
+([model.md](model.md), section 13.3), and many of them were set on, or held against,
+statistics of pictures of this same set that rows below read again, as their entries in
+`presets.EVIDENCE` say: the brightness, the beading and the width of capillary ridges, the
+noise of the avascular zone, the share of the variance in whole rows and the breaks along
+rows among them. So a row that is near here is no reading on pictures that the preset had
+not seen.
+The package has no command and no test that makes this
 measurement, so nothing here is repeated by the package; no panel has seen one of the
 pictures; and what follows is a first reading, row by row, of one preset against one set of
 one device and one site. It is no validation, and nothing about the realism of a picture as
@@ -3314,7 +3322,8 @@ node, and before the 70 % of the slab rule of the PLEX Elite presets were counte
 inner surface, which moves no slab of these networks ([model.md](model.md), section 13.2).
 A later measurement that differs in a number does not contradict this one.
 
-**How a row is read.** A row is one number of 7.1 in one slab: the median over the 24
+**How a row is read.** A row is one number of 7.1 in one slab, or, in two rows of the last
+table, the quotient of two: the median over the 24
 rendered pictures beside the median of the 79 real scans, their distance in robust standard
 deviations of the real scans (the quartile range over 1.349), with its sign, and the word of
 the rule of 7.1, *near* where the rendered median lies within two of those standard
@@ -3328,6 +3337,17 @@ count of how many are near**: the rows are diagnostics in the sense of section 5
 them say one thing more than once, and *near* says no more than that one median of the
 pictures of eight eyes of the model lies within two standard deviations between real scans,
 or within 10 %.
+
+**Which rows are given.** The tables give a choice of rows: for each group that a heading
+names, the measures by which the group is read here, each in every slab in which both kinds
+of picture have it (the plateau V is one number of a scan, a pair is of a deeper slab
+against the superficial one, and the fixed rule finds no zone in a rendered deep slab). They
+do not give every row of the table of the measurement, which is not in the repository. That
+table holds further rows for every slab, of these groups and of others, among them the same
+reading in another unit, further percentiles of grey, further widths of a ridge and bands of
+the spectrum, the autocorrelations of a picture and of its zone, and counts of pixels. Of
+the rows that are not given some are near and some are not, so a row that is not here is not
+thereby near.
 
 **Brightness and width of capillary ridges.**
 
@@ -3367,7 +3387,9 @@ against 431 in the median.
 | share of that background at grey 0 (`zone_black_share`) | superficial | 0.057 | 0.008 | +4.4 | not near |
 | | whole retina | 0.019 | 0.000 | +8.4 | not near |
 | | deep | 0.118 | 0.090 | +0.7 | near |
-| standard deviation of that background, grey levels (`zone_sd`) | whole retina | 11.39 | 8.59 | +2.00 | at the border: not near by the median of the pictures, near by the median of the eight eye medians (11.36, +1.98) |
+| standard deviation of that background, grey levels (`zone_sd`) | superficial | 12.55 | 9.92 | +1.6 | near |
+| | whole retina | 11.39 | 8.59 | +2.00 | at the border: not near by the median of the pictures, near by the median of the eight eye medians (11.36, +1.98) |
+| | deep | 8.83 | 8.75 | +0.1 | near |
 
 **The ground between the capillaries.**
 
@@ -3403,7 +3425,9 @@ and of the instrument together, and this measurement cannot part the two (below)
 | length of the skeleton of that mask, mm per mm2 (`skeleton_mm_per_mm2`) | superficial | 14.9 | 12.1 | +1.2 | near |
 | | whole retina | 18.9 | 13.7 | +1.99 | near |
 | | deep | 4.8 | 2.9 | +1.6 | near |
-| length of the capillary ridges, mm per mm2 (`ridge_mm_per_mm2`) | deep | 6.85 | 5.38 | +1.97 | at the border: near by the median of the pictures, not near by the median of the eight eye medians (6.89, +2.03) |
+| length of the capillary ridges, mm per mm2 (`ridge_mm_per_mm2`) | superficial | 7.08 | 7.50 | -0.7 | near |
+| | whole retina | 6.69 | 7.42 | -1.5 | near |
+| | deep | 6.85 | 5.38 | +1.97 | at the border: near by the median of the pictures, not near by the median of the eight eye medians (6.89, +2.03) |
 
 The density by the fixed rule and the length of the skeleton lie on the high side in every
 slab, and near in each. They are of the network and of the instrument together.
@@ -3480,8 +3504,12 @@ once more, and little of the deep bed outside it.
 | | deep | 801 | 528 | +5.4 | not near |
 | area of the avascular zone by the fixed rule, mm2 (`zone_area_mm2`) | superficial | 0.43 | 0.27 | +1.8 | near |
 | | whole retina | 0.43 | 0.28 | +1.6 | near |
-| distance of the background pixels to the nearest vessel, mean, um (`gap_distance_mean_um`) | deep | 108 | 41 | +6.2 | not near |
-| the same, 90th percentile, um (`gap_distance_p90_um`) | deep | 357 | 76 | +13.6 | not near |
+| distance of the background pixels to the nearest vessel, mean, um (`gap_distance_mean_um`) | superficial | 18.5 | 19.5 | -0.4 | near |
+| | whole retina | 15.8 | 17.9 | -1.0 | near |
+| | deep | 108 | 41 | +6.2 | not near |
+| the same, 90th percentile, um (`gap_distance_p90_um`) | superficial | 31.6 | 31.6 | 0.0 | near |
+| | whole retina | 28.3 | 30.0 | -0.7 | near |
+| | deep | 357 | 76 | +13.6 | not near |
 
 A real deep slab of this device has a dark middle more than twice as wide as the zone of its
 superficial picture, so a wide dark middle of a deep slab is in itself no fault; the
@@ -3554,17 +3582,22 @@ per mm, and more below 2:
 
 | What is read | Slab | Rendered | Real | Distance | By the rule |
 |---|---|---|---|---|---|
-| correlation of the slab with the superficial picture, outside the zone (`pair_correlation`) | deep | 0.042 | -0.016 | +7.9 | not near |
-| grey of the slab on the cores of the wide superficial vessels, grey levels (`pair_deep_on_wide`) | deep | 21.4 | 27.5 | -1.3 | near |
-| grey of the slab beside those vessels, grey levels (`pair_deep_beside_wide`) | deep | 29.9 | 31.0 | -0.3 | near |
-| copy of the wide superficial vessels in the slab (`pair_copy_of_wide_vessels`) | deep | -0.062 | -0.018 | -1.97 | at the border: near by the median of the pictures, not near by the median of the eight eye medians (-0.065, -2.12) |
+| correlation of the slab with the superficial picture, outside the zone (`pair_correlation`) | whole retina | 0.910 | 0.909 | 0.0 | near |
+| | deep | 0.042 | -0.016 | +7.9 | not near |
+| grey of the slab on the cores of the wide superficial vessels, grey levels (`pair_deep_on_wide`) | whole retina | 188.7 | 202.7 | -1.0 | near |
+| | deep | 21.4 | 27.5 | -1.3 | near |
+| grey of the slab beside those vessels, grey levels (`pair_deep_beside_wide`) | whole retina | 59.6 | 57.3 | +0.4 | near |
+| | deep | 29.9 | 31.0 | -0.3 | near |
+| copy of the wide superficial vessels in the slab (`pair_copy_of_wide_vessels`) | whole retina | 0.921 | 0.944 | -2.1 | near, by the 10 % of the rule alone |
+| | deep | -0.062 | -0.018 | -1.97 | at the border: near by the median of the pictures, not near by the median of the eight eye medians (-0.065, -2.12) |
 | brightness of the capillary ridges of the slab over that of the superficial slab of the same scan | deep | 0.82 | 0.75 | +1.6 | near |
 | | whole retina | 1.07 | 1.01 | +4.3 | near, by the 10 % of the rule alone |
 
 The correlation of the deep with the superficial slab is weakly positive in the rendered
 scans and weakly negative in the real ones, which is 7.9 standard deviations of a narrow
 real spread. The last row is 4.3 standard deviations of a narrow real spread from the real
-median and near by the 10 % of the rule alone: such a row is said with both numbers.
+median and near by the 10 % of the rule alone, as is the copy of the wide vessels in the
+whole retina at 2.1: such a row is said with both numbers.
 
 **Wide vessels: no word of the rule.** The width, the edge, the plateau and the grain of wide
 vessels carry none. In a field of 3 mm only seven of the eight eyes have a piece of a wide
@@ -3581,9 +3614,11 @@ eyes that the rule asks for.
   or is fitted.
 - That the rendered deep slab stands far from the real one in nearly every row: its
   brightness of ridges, the noise of its zone, the mean and the standard deviation of its
-  grey, its density, the length of its skeleton and its beading are near. Not near are the
-  rows that say its dark middle, the widths of its ridges, the share of its variance in
-  whole rows, its correlation with the superficial slab and bands of its spectrum.
+  grey, its density, the length of its skeleton and its beading along ridges are near. Of
+  the rows that are given here, not near are those that say its dark middle, with the rows
+  at equal length of line, the widths of its ridges, its share of black pixels and the 25th
+  percentile of its grey, the share of its variance in whole rows, its line events along
+  rows, its correlation with the superficial slab and bands of its spectrum.
 - That the capillary bed of the model is too full, or that the instrument leaves the ground
   too bright. The floor, the gap beside a ridge, the share of black pixels, the closed share
   and the median grey move the same way under both, and this measurement cannot part them.

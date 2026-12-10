@@ -5768,8 +5768,8 @@ def _what_the_pictures_are_not(closed: _Closed) -> list[str]:
             "there. The last was found on eyes that the package grew, in the one "
             "measurement that has held pictures of eyes of the model against real ones: "
             f"{_MEASURED_ONCE}, against {_REAL_SCANS_MEASURED} "
-            f"({_IN_THE_REPOSITORY}, {_FIRST_MEASUREMENT} has every row of it). None of "
-            "the points was measured again for this data set."
+            f"({_IN_THE_REPOSITORY}, {_FIRST_MEASUREMENT} has it row by row). None of the "
+            "points was measured again for this data set."
         ),
         "",
     ]

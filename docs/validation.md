@@ -3303,7 +3303,7 @@ None of the following is in the package.
 
 **What was measured, and what it is not.** Pictures of eyes of the model have been measured
 against real pictures once. On 6 December 2026, with scripts that are not in the repository
-and with the package as it then stood (commit c761c9f of the development branch), eight eyes
+and with the package as it then stood (commit c761c9f), eight eyes
 of the model were grown (the seeds 9000 to 9007, which are kept for the fit of the
 instrument: 3.9), the field of 3 mm at the fovea of each was built with its capillary beds,
 without a solved flow, so that every vessel gives its full signal, and scanned three times

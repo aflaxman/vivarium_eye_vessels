@@ -4484,20 +4484,26 @@ def test_every_entry_of_evidence_that_names_a_real_set_cites_it() -> None:
 # Makes a scene of 6 mm of the dense network with the largest pattern that a data set
 # takes, as a run makes it: the files of the scene first, by the function of the run
 # that writes them (the network, the truth in depth with its measures, written as that
-# of a left eye, and then the cells of the instrument), and of the scene two scans with
-# their labels and with what each could show: the nominal scan, and a scan with every
-# setting away from its nominal value. They are taken in the order of a run, which has
-# the scene let go of what it keeps for the beam of the first before the second lays
-# its own (``dataset._in_order``). The four depths of the dense network are its
-# four beds, so that every bed is drawn by itself, and one capillary line of the
-# deepest bed is sunk to the depth that it is given, through the middle of the field:
-# the depth axis of the truth grows for it. Prints the volumes of the device, the
-# pieces in the field, the labels of each scan, the voxels with lumen, the depth cells
-# of the truth, the voxels that the second scan could show and the peak of the process
-# in MB.
+# of a left eye, and then the cells of the instrument), and of the scene three scans
+# with what each could show and with their labels: the nominal scan, a scan in focus
+# with three times the motion of the device, and a scan with every setting away from
+# its nominal value. They are taken in the order of a run, which has the scene let go
+# of what it keeps for the beam of the first two before the third lays its own
+# (``dataset._in_order``), and by the steps of a run: of a scan the acquisition, then
+# what it could show, then its labels, and a scene that is to keep nothing for beams
+# lets go after each of the last two (``dataset._keeps_nothing``). The four depths of
+# the dense network are its four beds, so that every bed is drawn by itself, and one
+# capillary line of the deepest bed is sunk to the depth that it is given, through the
+# middle of the field: the depth axis of the truth grows for it. Prints the volumes of
+# the device, the pieces in the field, the labels of each scan, the voxels with lumen,
+# the depth cells of the truth, the voxels that the last scan could show, the A-scans
+# that the second and the third scan displaced in each volume, the megabytes that the
+# first acquisition had the scene keep for its beam, whether the scene is to keep
+# nothing (1 or 0), the seconds of the scans and the peak of the process in MB.
 BOUND_SCRIPT = """
 import json
 import sys
+import time
 import types
 from pathlib import Path
 import numpy as np
@@ -4540,15 +4546,28 @@ busy = Acquisition(
     defocus_um=12.0, tilt=0.2, tilt_angle=0.7, vignette=0.15, floaters=3, blinks=1,
     motion=3.0, tails=1.1, processing=1.0,
 )
-counts = []
-scans = {0: (1, Acquisition()), 1: (2, busy)}
+counts, displaced, kept_mb = [], [], None
+scans = {0: (1, Acquisition()), 1: (3, Acquisition(motion=3.0)), 2: (2, busy)}
 beams = {number: beam_um(device, scan) for number, (_, scan) in scans.items()}
+began = time.perf_counter()
 for number in dataset._in_order(made, beams):
     seed, scan = scans[number]
     shot = acquire(made, seed, scan)
+    if kept_mb is None:
+        kept_mb = made.cached_nbytes / 2**20
+    nothing_kept = dataset._keeps_nothing(made)
+    could = truth.shown(made, shot, *axis)
+    truth.shown_beyond(made, shot, *axis)
+    if nothing_kept:
+        made.forget_beams()
     counts.append(len(labels(made, shot)))
-    shown = int(truth.shown(made, shot, *axis)["shown"].sum())
-    del shot
+    if nothing_kept:
+        made.forget_beams()
+    shown = int(could["shown"].sum())
+    moved = [volume["shift_px"].any(axis=-1) for volume in shot.record["volumes"]]
+    displaced += [int(of_volume.sum()) for of_volume in moved] if number else []
+    del shot, could
+seconds = time.perf_counter() - began
 peak = float("nan")
 try:
     with open("/proc/self/status") as status:
@@ -4558,7 +4577,8 @@ except (OSError, IndexError):
     pass
 in_field = made.counts["segments_in_field"]
 print(device.volumes, device.a_scans, device.export_pixels, in_field, *counts,
-      row["voxels_lumen"], row["cells"], shown, peak)
+      row["voxels_lumen"], row["cells"], shown, *displaced, kept_mb, int(nothing_kept),
+      seconds, peak)
 """
 
 
@@ -4578,13 +4598,17 @@ def test_the_largest_pattern_of_a_data_set_stays_within_the_memory_of_the_machin
     the cells and what a scan could show have 128 depth cells in the place of 64. Of
     the scene the run writes its network, its truth in depth, on eight by eight sample
     lines an A-scan and with every kind and bed drawn by itself, and the cells of the
-    instrument, each let go before the next is made; and then two scans with all their
-    labels and with what each could show, the second with every setting away from its
-    nominal value, so that its beam is laid again, after the scene has let go of what
-    it kept for the beam of the first, as a run has it do. That is also the cost of
-    the truth and of the labels at 6 mm, which no other test holds. It is no bound on
-    every scene: a field on the nerve head of a grown eye took more with this device
-    at these bounds (docs/model.md, 13.8)."""
+    instrument, each let go before the next is made; and then three scans, each with
+    what it could show and then with all its labels, in the order of a run. The second
+    is in focus and has A-scans displaced in both volumes: it reads the cells of each
+    volume through a copy, beside what the first scan had the scene keep for the beam
+    of the preset. The third has every setting away from its nominal value, so that
+    its beam is laid again, after the scene has let go of what it kept for the beam
+    of the first two, as a run has it do. What a scene keeps for beams goes by its
+    size, and this one keeps: its vessels lie on a few depths, so that the cells of an
+    acquisition take a quarter of what they take on the nerve head of a grown eye.
+    That is also the cost of the truth and of the labels at 6 mm, which no other test
+    holds."""
     # the lumen of the sunk line ends in the last cell of an axis of the most cells
     deepest_um = 5.0 * (truth.FIRST_CELL + truth.MOST_CELLS) - 5.0
     ran = subprocess.run(
@@ -4605,8 +4629,13 @@ def test_the_largest_pattern_of_a_data_set_stays_within_the_memory_of_the_machin
         env=os.environ,
     )
 
-    volumes, a_scans, pixels, in_field, first, second, lumen, cells, shown, peak_mb = (
+    volumes, a_scans, pixels, in_field, *of_scans, kept_mb, nothing_kept, seconds, peak_mb = (
         float(number) for number in ran.stdout.split()
+    )
+    labels_of_each, (lumen, cells, shown), displaced = (
+        of_scans[:3],
+        of_scans[3:6],
+        of_scans[6:],
     )
 
     with capsys.disabled():
@@ -4614,16 +4643,25 @@ def test_the_largest_pattern_of_a_data_set_stays_within_the_memory_of_the_machin
             f"\nangiovue_6mm_hd at the bound of a data set, {a_scans:.0f} A-scans a side and "
             f"pictures of {pixels:.0f} pixels, {in_field:,.0f} segments: a scene with its "
             f"truth in depth ({lumen:,.0f} voxels with lumen in {cells:.0f} depth cells) "
-            f"and the cells of the instrument, two scans and their {first:.0f} labels "
-            f"each, peak of the process {peak_mb:.0f} MB"
+            f"and the cells of the instrument, three scans and their "
+            f"{labels_of_each[0]:.0f} labels each in {seconds:.0f} s, the second in focus "
+            f"with {displaced[0]:,.0f} and {displaced[1]:,.0f} A-scans displaced in its two "
+            f"volumes, the third out of focus with {displaced[2]:,.0f} and "
+            f"{displaced[3]:,.0f}; an acquisition has the scene keep {kept_mb:.0f} MB for "
+            f"its beam, and the scene keeps {'nothing' if nothing_kept else 'them'} from "
+            f"scan to scan; peak of the process {peak_mb:.0f} MB"
         )
     assert (volumes, a_scans, pixels) == (2, dataset._MOST_A_SCANS, dataset._MOST_PIXELS)
-    assert in_field > 340_000 and first == second == 50
+    assert in_field > 340_000 and labels_of_each == [50, 50, 50]
     # the truth of the scene, its cells and its network were written, on the most
-    # depth cells that a volume may have, and the second scan could show more voxels
+    # depth cells that a volume may have, and the last scan could show more voxels
     # than hold lumen: its beam is wider than a capillary
     assert deepest_um == 615.0 and cells == truth.MOST_CELLS == 2 * truth.CELLS
     assert lumen > 500_000 and shown > lumen
+    # the second and the third scan moved in both volumes, and the scene keeps for
+    # beams or does not by what the first acquisition had it keep
+    assert len(displaced) == 4 and min(displaced) > 1000
+    assert kept_mb > 100.0 and nothing_kept == (kept_mb > dataset._MOST_KEPT_MB)
     written_of_it = sorted(path.parent.name for path in (tmp_path / "out").rglob("*.*"))
     assert written_of_it == ["cells", *["networks"] * 4, "scenes", "truth"]
     if math.isnan(peak_mb):
@@ -4688,6 +4726,124 @@ def test_the_scans_in_focus_are_taken_first_and_the_order_changes_no_file(
     assert [scan for scan, _, _ in taken] == list(range(8))
     assert {scan: beams for scan, _, beams in taken}[others[0]] == (of_preset,)
     same_data_set(in_order, by_number)
+
+
+def test_what_a_scene_keeps_for_beams_is_decided_once_by_the_cells_of_an_acquisition(
+    networks: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """What a scene keeps for beams from one scan to the next goes by its size. A run
+    asks when the first scan of a scene is acquired: all that the scene keeps for
+    beams then is what the acquisition had it keep, the cells of every volume at the
+    A-scans. Where they take more than a bound, in megabytes of 2**20 bytes, the scene
+    is to keep nothing; at the bound and below it keeps. The answer is given once for
+    a scene: the labels have the scene keep more, a later bound is another, and the
+    answer stays what it was."""
+    device = preset("angiovue_6mm_hd", **PATTERN)
+
+    def scanned() -> tuple[scene.Scene, acquire.Shot]:
+        made, _ = dataset.scene_of(1, "fovea", device, networks=networks)
+        assert made.cached_nbytes == 0
+        return made, acquire.acquire(made, 3)
+
+    assert isinstance(dataset._MOST_KEPT_MB, (int, float)) and dataset._MOST_KEPT_MB > 0
+    below, shot = scanned()
+    cells = below.cached_nbytes
+    assert 0 < cells < dataset._MOST_KEPT_MB * 2**20 and not dataset._keeps_nothing(below)
+
+    at_the_bound, shot = scanned()
+    monkeypatch.setattr(dataset, "_MOST_KEPT_MB", cells / 2**20)
+    assert at_the_bound.cached_nbytes == cells and not dataset._keeps_nothing(at_the_bound)
+    # its labels have the scene keep more than the bound, and a lower bound comes after
+    # the answer: the scene keeps as it was told
+    labels.labels(at_the_bound, shot)
+    assert at_the_bound.cached_nbytes > cells and not dataset._keeps_nothing(at_the_bound)
+    monkeypatch.setattr(dataset, "_MOST_KEPT_MB", (cells - 1) / 2**20)
+    assert not dataset._keeps_nothing(at_the_bound) and not dataset._keeps_nothing(below)
+
+    above, shot = scanned()
+    assert above.cached_nbytes == cells and dataset._keeps_nothing(above)
+    above.forget_beams()
+    monkeypatch.setattr(dataset, "_MOST_KEPT_MB", 1e9)
+    assert above.cached_nbytes == 0 and dataset._keeps_nothing(above)
+
+
+def test_a_scene_that_keeps_nothing_for_beams_gives_the_files_of_one_that_keeps(
+    depth_networks: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """No file depends on what a scene keeps for beams. One scene of the eye in depth,
+    under a device of two volumes, with five scans of the clinic population and the
+    labels on the fine grid: four in focus, two of them with displaced A-scans, and one
+    out of focus that moved. A run reads what each scan could show before its labels.
+    As the scene is small, it keeps: every scan in focus after the first begins with
+    what the scans before it had the scene keep for the beam of the preset. With the
+    bound just below what an acquisition has the scene keep, the same scene keeps
+    nothing: it has let go when the labels of a scan are made and again when the scan
+    is done, so that every scan begins with nothing kept. The two runs write the same
+    bytes in every file but the seconds of the scans."""
+    asked = {
+        "presets": ["angiovue_6mm_hd"],
+        "fields": ["fovea"],
+        "scans_per_scene": 5,
+        "population": "clinic",
+        "amount": 1.0,
+        "fine_labels": True,
+        "params": {"presets": {"angiovue_6mm_hd": {**PATTERN, "export_pixels": 120}}},
+    }
+    of_preset = PRESETS["angiovue_6mm_hd"].beam_fwhm_um
+    begun_with: list[tuple[int, tuple[float, ...], int]] = []
+    decided: list[tuple[int, bool]] = []
+    at_the_labels: list[int] = []
+    done_with: list[int] = []
+    write_scan, keeps_nothing = dataset._write_scan, dataset._keeps_nothing
+    labels_of = labels.labels
+
+    def recorded(out: Path, run: Any, made: Any, eye: int, *more: Any) -> None:
+        scan = more[2]
+        begun_with.append((scan, made.scene.cached_beams, made.scene.cached_nbytes))
+        write_scan(out, run, made, eye, *more)
+        done_with.append(made.scene.cached_nbytes)
+
+    def asked_of(made: Any) -> bool:
+        kept = made.cached_nbytes
+        decided.append((kept, keeps_nothing(made)))
+        return decided[-1][1]
+
+    def labelled(made: Any, *more: Any, **named: Any) -> dict[str, np.ndarray]:
+        at_the_labels.append(made.cached_nbytes)
+        return labels_of(made, *more, **named)
+
+    monkeypatch.setattr(dataset, "_write_scan", recorded)
+    monkeypatch.setattr(dataset, "_keeps_nothing", asked_of)
+    monkeypatch.setattr(labels, "labels", labelled)
+
+    keeping = written(tmp_path / "keeping", [1], depth_networks, **asked)
+
+    rows = [read_json(path) for path in sorted((keeping / "scans").glob("*.json"))]
+    in_focus = [row["scan"] for row in rows if row["defocus_um"] == 0]
+    out_of_focus = [row for row in rows if row["defocus_um"] > 0]
+    assert len(in_focus) == 4 and len(out_of_focus) == 1
+    assert out_of_focus[0]["a_scans_displaced"] > 0 and out_of_focus[0]["blinks"] == 1
+    assert sum(row["a_scans_displaced"] > 0 for row in rows) == 3
+    assert [scan for scan, _, _ in begun_with] == [*in_focus, out_of_focus[0]["scan"]]
+    # the scene keeps: the cells of the first acquisition are all that it keeps when it
+    # is asked, and they stay through the labels, which have it keep more
+    cells = decided[0][0]
+    assert cells > 0 and not any(answer for _, answer in decided) and len(decided) == 5
+    assert [beams for _, beams, _ in begun_with] == [(), *[(of_preset,)] * 3, ()]
+    assert [kept for _, _, kept in begun_with[1:4]] == done_with[:3]
+    assert all(kept > cells for kept in done_with) and at_the_labels[0] == cells
+    assert all(kept > cells for kept in at_the_labels[1:4])
+
+    # the bound just below what an acquisition has the scene keep: nothing is kept
+    for record in (begun_with, decided, at_the_labels, done_with):
+        record.clear()
+    monkeypatch.setattr(dataset, "_MOST_KEPT_MB", (cells - 1) / 2**20)
+    nothing_kept = written(tmp_path / "nothing_kept", [1], depth_networks, **asked)
+    assert decided == [(cells, True)] * 5
+    assert [(beams, kept) for _, beams, kept in begun_with] == [((), 0)] * 5
+    assert at_the_labels == [0] * 5 and done_with == [0] * 5
+    same_data_set(keeping, nothing_kept)
+    assert len(files_of(keeping)) > 40 and (keeping / "labels_fine").is_dir()
 
 
 # ----------------------------------------------------------------------------

@@ -86,7 +86,14 @@ largest pattern within 2 GB. For the same reason the scans of a scene whose beam
 of the preset are taken first, by their numbers, and before each of the others, which
 lays its beam again, the scene lets go of what it keeps for beams: what was kept for one
 beam does not stand beside the scan of another, and no file depends on the order in
-which scans are taken. No option leaves these files out. A run of networks of before the
+which scans are taken. Within a scan, what it could show is read before its labels are
+made, from the cells that the acquisition had the scene keep for its beam, which the
+labels do not read. What a scene keeps for beams from one scan to the next goes by its
+size: where those cells take more than ``_MOST_KEPT_MB`` megabytes, the scene lets go of
+all that it keeps for beams once what a scan could show is read, and again once its
+labels are made, for every scan, so that no step stands in memory on what another kept;
+a smaller scene keeps what the scans of one beam share. No file depends on which of the
+two a scene takes. No option leaves these files out. A run of networks of before the
 exchange format writes none of them: such a network cannot be saved as one of the format
 and has no layer file of eleven surfaces. A volume has the axes (depth, row, column); of
 an eye that is written as a left eye it is flipped along its columns, as the pictures
@@ -364,6 +371,12 @@ _MOST_SCANS = 1000
 # command with one sentence that names the preset and its pattern.
 _MOST_A_SCANS = 512
 _MOST_PIXELS = 1024
+# What a scene keeps for beams from one scan to the next goes by its size. Where the
+# cells that the acquisition of a scan has the scene keep for its beam, those of every
+# volume at the A-scans, take more than this many megabytes (of 2**20 bytes), a run has
+# the scene keep nothing for beams beyond the step that asked for it; a scene at or
+# below the bound keeps what the scans of one beam share.
+_MOST_KEPT_MB = 448
 # The name of an eye has at least so many digits, and an eye is at most this number,
 # the largest that a column of whole numbers holds.
 _LEAST_EYE_DIGITS = 5
@@ -3972,12 +3985,20 @@ def _write_scan(
     left: bool,
     axis: tuple[int, int] | None,
 ) -> None:
-    """Draw one scan of a scene, render it, make its labels and write its files: the
-    pictures, the labels, what the scan could show in depth, the seconds that it took
-    and, last, its row. ``axis`` is the depth axis of the volumes of the scene, on
-    which what the scan could show is laid (``truth.shown``); None in a run that
-    writes no truth, which writes no such file. A scan that the acquisition or the
-    labels refuse is a :class:`DatasetError` that names it."""
+    """Draw one scan of a scene, render it, read what it could show in depth, make its
+    labels and write its files: the pictures, the labels, what the scan could show, the
+    seconds that it took and, last, its row. ``axis`` is the depth axis of the volumes
+    of the scene, on which what the scan could show is laid (``truth.shown``); None in
+    a run that writes no truth, which writes no such file.
+
+    What the scan could show is read before its labels are made: it is read from the
+    cells that the acquisition had the scene keep for its beam, which the labels never
+    read. Where the scene is to keep nothing for beams (:func:`_keeps_nothing`), it
+    lets go of all that it keeps for them once that is read, and again once the labels
+    are made, so that neither step stands in memory on what another kept. The files are
+    written when both are done, in the order above. A scan that the acquisition or the
+    labels refuse, or whose record does not say how it read, is a
+    :class:`DatasetError` that names it, and none of its files is written."""
     settings = run.settings
     number = _number_of(device)
     scan_id = _scan_id(eye, field.name, number, scan, run.digits)
@@ -3987,13 +4008,7 @@ def _write_scan(
     try:
         shot = acquire.acquire(made.scene, scan_seed, drawn, list(run.slabs[device.name]))
         scanned = time.perf_counter()
-        arrays = labels.labels(
-            made.scene,
-            shot,
-            fine=settings["labels"]["fine"],
-            policies=dict(run.policies[device.name]),
-        )
-        labelled = time.perf_counter()
+        nothing_kept = _keeps_nothing(made.scene)
         if axis is None:
             shifts = np.stack([volume["shift_px"] for volume in shot.record["volumes"]])
             voxels_shown = outside_axis = -1
@@ -4003,11 +4018,22 @@ def _write_scan(
             voxels_shown = int(could["shown"].sum(dtype=np.int64))
             outside_axis = truth.shown_beyond(made.scene, shot, *axis)
         in_depth = (*truth.displaced(shifts), voxels_shown, outside_axis)
+        if nothing_kept:
+            made.scene.forget_beams()
+        read = time.perf_counter()
+        arrays = labels.labels(
+            made.scene,
+            shot,
+            fine=settings["labels"]["fine"],
+            policies=dict(run.policies[device.name]),
+        )
+        if nothing_kept:
+            made.scene.forget_beams()
+        labelled = time.perf_counter()
     except ValueError as error:
         raise DatasetError(
             f"Eye {eye}, field {field.name!r}, preset {device.name!r}, scan {scan}: {error}"
         ) from error
-    read = time.perf_counter()
 
     for slab, picture in shot.images.items():
         _write(out / "images" / slab / f"{scan_id}.png", _png(_as_written(picture, left)))
@@ -4034,11 +4060,11 @@ def _write_scan(
     seconds = {
         **made.seconds,
         "acquisition": scanned - started,
-        "labels": labelled - scanned,
+        "labels": labelled - read,
     }
     if could is not None:
-        seconds["shown"] = read - labelled
-    seconds["files"] = time.perf_counter() - read
+        seconds["shown"] = read - scanned
+    seconds["files"] = time.perf_counter() - labelled
     _write(out / _TIMES / f"{scan_id}.json", _json(seconds))
     row = _row(run, made, shot, eye, field, device, scan, scan_seed, left, in_depth)
     _write_whole(out / _ROWS / f"{scan_id}.json", _json(row))
@@ -4053,13 +4079,34 @@ def _in_order(scene: Scene, beams: Mapping[int, float]) -> Iterator[int]:
     what was kept for one beam would stand in memory beside the scan of another, which
     at the largest pattern of a data set is a third of a gigabyte. ``beams`` holds the
     width of the beam of every scan, um. A scan does not depend on what was taken
-    before it, so the order changes no file."""
+    before it, so the order changes no file. A scene that keeps nothing for beams
+    (:func:`_keeps_nothing`) is taken in the same order, and has nothing to let go."""
     of_preset = scene.preset.beam_fwhm_um
     yield from (scan for scan in sorted(beams) if beams[scan] == of_preset)
     for scan in sorted(beams):
         if beams[scan] != of_preset:
             scene.forget_beams()
             yield scan
+
+
+def _keeps_nothing(scene: Scene) -> bool:
+    """Whether a run has a scene keep nothing for beams from one step of a scan to the
+    next, and so from one scan to the next: decided once for a scene, when the first of
+    its scans is acquired, and kept with the scene from then on.
+
+    All that a scene keeps for beams at that moment is what the acquisition had it
+    keep: the cells of every volume at the A-scans (``acquire.cells_at_a_scans``),
+    whose size is that of the scene and not of the scan. Where they take more than
+    ``_MOST_KEPT_MB`` megabytes (``Scene.cached_nbytes``), the answer is yes: every
+    scan of the scene then has the scene let go of what it keeps for beams once what
+    the scan could show is read, and again once its labels are made
+    (:func:`_write_scan`). A scene at or below the bound keeps what the scans of one
+    beam share (:func:`_in_order`), and is as fast as that makes it. No file depends on
+    the answer: what a scene has let go of is made again where it is asked for."""
+    return scene.kept(
+        "data set: nothing is kept for beams",
+        lambda: scene.cached_nbytes > _MOST_KEPT_MB * 2**20,
+    )
 
 
 def _out_of_memory(eye: int, field: _Field, device: Preset) -> DatasetError:
@@ -4107,10 +4154,12 @@ def _fill(job: _Job) -> int:
     has its row and whose scans all have theirs is not built, and an eye whose scenes
     are all done is not grown. Of the scans of a scene those whose beam is that of the
     preset are taken first, and the scene lets go of what it keeps for beams before
-    each of the others (:func:`_in_order`); a scene is let go before the next is
-    built. A scene or a scan that runs out of memory is a :class:`DatasetError` that
-    names the preset and its pattern, and a file of a scene or of a scan that cannot be
-    written one that names the file."""
+    each of the others (:func:`_in_order`); a scene whose cells take more for a beam
+    than a bound keeps nothing for beams from one step of a scan to the next
+    (:func:`_keeps_nothing`); a scene is let go before the next is built. A scene or a
+    scan that runs out of memory is a :class:`DatasetError` that names the preset and
+    its pattern, and a file of a scene or of a scan that cannot be written one that
+    names the file."""
     run, out, settings = job.run, job.out, job.run.settings
     written = 0
     mirrored = bool(settings["mirror"])

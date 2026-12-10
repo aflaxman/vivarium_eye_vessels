@@ -78,7 +78,11 @@ and describes them from the table of the labels: the names and the types that th
 table gives for the slabs and the policies of a shot are those of the arrays that the
 labels return. And it holds every scan as the randomiser draws it: the acquisition
 takes every scan and the labels follow it, so a data set leaves no setting out of a
-scan and has no rule by which it would.
+scan and has no rule by which it would. A run reads what a scan could show before the
+labels of the scan are made, and has a scene that keeps much for a beam let go between
+the two: that rests on what each of the three steps asks a scene to keep, the
+acquisition the cells at its A-scans, what a scan could show nothing of its own, and
+the labels their own maps and never those cells.
 
 What a module gives to others is a list of names (``PUBLIC``). A name that a module
 marks as its own with an underscore is taken by no other module of the instrument, but
@@ -3105,3 +3109,78 @@ def test_a_data_set_renders_every_scan_as_the_randomiser_draws_it() -> None:
         assert found["visible_superficial"].sum() > 300
         assert found["blink"].any() == (scan.blinks > 0)
         assert np.array_equal(found["displacement_um"], as_drawn.record["displacement_um"])
+
+
+def test_each_step_of_a_scan_asks_a_scene_to_keep_its_own_and_nothing_else(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A run of a data set takes a scan in three steps that ask a scene to keep
+    something for the beam of the scan: the acquisition, what the scan could show in
+    depth, and the labels. It reads what the scan could show before the labels, and
+    has a scene that keeps much let go of everything between the two and after them.
+    That makes nothing twice only as long as each step asks for its own: the
+    acquisition has the scene keep the cells of every volume at the A-scans, and they
+    are all that the scene keeps for beams when the acquisition is done, which is the
+    size by which a run decides; what the scan could show reads those cells and has
+    nothing kept; and the labels have their own maps kept and never ask for the
+    cells, so they are made of a scene that has let go as of one that has not."""
+    device = small_pattern("angiovue_6mm_hd")
+    tables = network(
+        [
+            vessel((0.0, a_row_of_a_scans(device, 30)), 0.0, 6.5, 55.0),
+            vessel((0.1, 0.0), 80.0, 40.0, 45.0, kind=interchange.ARTERY),
+            vessel((0.0, a_row_of_a_scans(device, 70)), 0.0, 6.5, 150.0, bed=3),
+        ]
+    )
+    made = scene.build_scene(*tables, flat(FLAT_UM), device)
+    asked: list[Any] = []
+    ask = scene.Scene.cached
+
+    def recorded(self: scene.Scene, width_um: float, name: Any, make: Any) -> Any:
+        asked.append((width_um, name))
+        return ask(self, width_um, name, make)
+
+    monkeypatch.setattr(scene.Scene, "cached", recorded)
+    volumes = range(device.volumes)
+    in_focus = Acquisition(motion=3.0, blinks=1)
+    # a scan in which B-scans of both volumes are displaced: both read through a copy
+    seed = next(
+        seed
+        for seed in range(100)
+        if all(
+            motion.plan(device, seed, volume, 3.0, 1).offset_um.any() for volume in volumes
+        )
+    )
+    for scan in (in_focus, dataclasses.replace(in_focus, defocus_um=9.0)):
+        made.forget_beams()
+        asked.clear()
+        width = beam_um(device, scan)
+        of_the_acquisition = [(width, ("cells at the A-scans", volume)) for volume in volumes]
+        shot = acquire(made, seed, scan)
+        assert asked == of_the_acquisition and device.volumes == 2
+        # all that the scene keeps for beams now: three maps of the A-scans for every
+        # depth cell with lumen and every volume, and the numbers of those cells
+        kept = [
+            array for volume in volumes for array in cells_at_a_scans(made, width, volume)
+        ]
+        cells = int(np.count_nonzero(made.occupied))
+        by_shape = device.volumes * (3 * 4 * cells * device.a_scans**2 + 8 * cells)
+        assert made.cached_nbytes == sum(array.nbytes for array in kept) == by_shape > 0
+        assert all(shift.any() for shift in (v["shift_px"] for v in shot.record["volumes"]))
+
+        asked.clear()
+        could = truth.shown(made, shot, truth.FIRST_CELL, truth.CELLS)
+        assert truth.shown_beyond(made, shot, truth.FIRST_CELL, truth.CELLS) == 0
+        assert could["shown"].any() and asked == of_the_acquisition
+        assert made.cached_nbytes == by_shape
+
+        made.forget_beams()
+        asked.clear()
+        found = lb.labels(made, shot, fine=True)
+        assert set(asked) == {(width, ("labels: what the A-scans see", v)) for v in volumes}
+        assert made.cached_beams == (width,) and made.cached_nbytes > 0
+        # and they are the labels of the scene that had let go of nothing
+        acquire(made, seed, scan)
+        again = lb.labels(made, shot, fine=True)
+        assert list(again) == list(found)
+        assert all(np.array_equal(again[name], found[name]) for name in found)

@@ -629,7 +629,7 @@ Development
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
-The tests need no display and no downloaded data: with nothing in the cache, 143 of the 4588
+The tests need no display and no downloaded data: with nothing in the cache, 143 of the 4596
 tests are skipped and the others pass. As the three processes named below, one after the
 other, the tests took 45 minutes with the data of every test, in one run at ``nice -n 15`` on
 four cores that other jobs shared (a load of 1 to 2, the tests among it); with nothing in the

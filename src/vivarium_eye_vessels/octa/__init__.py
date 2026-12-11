@@ -58,7 +58,8 @@ that retina. The package has no Vivarium dependency.
   changed afterwards: it has the cells (``Scene.cell``), the slabs, the pieces, each
   with the numbers of its two nodes, counts and notes, and it keeps for later scans what
   was computed for the width of a beam, until it is told to let go of it
-  (``Scene.forget_beams``). ``check_network`` refuses, by the name of the
+  (``Scene.forget_beams``), and says how many bytes that is (``Scene.cached_nbytes``).
+  ``check_network`` refuses, by the name of the
   entry, a network that the instrument cannot read, and ``check_preset`` a preset whose
   pattern cannot be laid out; ``border_um`` says how far beyond its field a preset reads
   a network; and ``legacy_network`` makes a network of before the exchange format had a
@@ -225,7 +226,11 @@ that retina. The package has no Vivarium dependency.
   instrument over its field and, last, its row with the rows of its crossings: the truth
   is drawn, measured, written and let go before the cells are made. It then draws and
   takes the scans of the scene, and writes for every scan the pictures of its slabs, one
-  file with all its labels, what the scan could show in depth and, last, its row. No
+  file with all its labels, what the scan could show in depth and, last, its row. Of a
+  scan it takes the acquisition, then what the scan could show, then the labels; of the
+  scans of a scene those in focus first; and a scene whose cells take more for a beam
+  than a bound keeps nothing for beams from one step of a scan to the next, which
+  changes no file. No
   option leaves the network or a volume out; a run of networks of before the exchange
   format writes none of them. ``finish_dataset(out)`` writes from the rows what the
   scans share: four tables (scans, eyes, scenes and crossings), the folders in the
@@ -251,8 +256,9 @@ that retina. The package has no Vivarium dependency.
   do not hold its scenes, as far as their descriptions say, one that is to grow its eyes
   with a solved flow or with a parameter that a model of the eye does not take, one of
   which the chain would refuse a scan (``acquire.check_scan``), a preset with more than
-  512 A-scans a side or with pictures of more than 1,024 pixels, the bounds at which a
-  stand-in stays under 2 GB, a preset whose A-scans lie more than 20 um apart, on which no
+  512 A-scans a side or with pictures of more than 1,024 pixels, the bounds at which
+  tests hold a stand-in and the scene of a grown eye under 2 GB, a preset whose A-scans
+  lie more than 20 um apart, on which no
   truth in depth is drawn, and one whose A-scans lie less than 0.075 um apart, of which
   the README could not count the sample lines inside a thin lumen
   (``tubes.MOST_LINES_ACROSS``). A data set in which a preset that carries the notice

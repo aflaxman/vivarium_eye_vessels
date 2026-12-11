@@ -192,8 +192,9 @@ written; the command makes a usage error of it. Among it:
 
 - a preset whose pattern has more than 512 A-scans a side or whose picture more than
   1,024 pixels: a scene and a picture take memory with the square of them, a params
-  file can give any number, and at these bounds the stand-in of a test, a scene of
-  6 mm with its truth, its scans and their labels, stays under 2 GB;
+  file can give any number, and at these bounds tests hold two scenes of 6 mm under
+  2 GB, each with its truth, its scans and their labels: a stand-in, and the nerve
+  head of a grown eye;
 - a preset whose A-scans lie more than 20 um apart, unless the networks are of before
   the exchange format: the truth in depth of every scene is drawn on sample lines at
   most 2.5 um apart, eight to an A-scan at the most;
@@ -336,46 +337,49 @@ _TEMPORAL_WIDEST_MM = 3.0
 # A scene has at most so many scans: the number of a scan has three digits in a name.
 _MOST_SCANS = 1000
 # The pattern of a preset of a data set has at most so many A-scans a side, and its
-# picture so many pixels: a scene and a picture take memory with the square of them.
-# The densest pattern of the six presets has 500 A-scans. The bounds were set on a
-# stand-in: at them it stays under 2 GB, which a test holds, and at the next pattern
-# that was measured, 640 A-scans and as many pixels, it did not on a device with one
-# volume. At them a scene of 6 mm with 430,000 pieces of vessel, two of its
-# scans and their labels take 1.9 GB on a device with two volumes and 1.7 GB on one
-# with one; with 640 A-scans and as many pixels a device with one volume takes 2.1 GB,
-# and with pictures of 4,096 pixels the labels of 500 A-scans more than 4 GB. That was
-# before a scene had a truth in depth, which is drawn, measured and let go before its
-# first scan, and before a run had a scene let go of what it keeps for beams ahead of a
-# scan out of focus. With both, the same scene on the most depth cells that a volume
-# may have takes 1.6 to 1.7 GB on a device with two volumes (1,621 to 1,664 MB in
-# eight runs), in the labels of its scan out of focus, and its truth stays below that
-# (1.4 to 1.5 GB, in the digest of its arrays: 1,416 and 1,543 MB in two runs): the
-# measures of the truth draw every kind and every bed as its lumen alone, and were the
-# largest step of the scene, with 1.7 GB, while a drawing of theirs named the piece of
-# every voxel. That scene is a stand-in, and a test holds it under 2,048 MB. On grown
-# eyes the bound was measured, not held by a test: of the eyes 2001 to 2008 a field on
-# the nerve head needs 96 or 112 of the 128 depth cells that a volume may have, and a
-# field of 6 mm on the nerve head of the eye that reaches deepest (2006, 112 cells) was
-# written with one scan. With `plex_6mm`, a device of one volume, it took 1.6 to 1.7 GB
-# on the 500 A-scans a side of that preset (1,631 and 1,654 MB in two runs) and 1.7 GB
-# on 512 A-scans with pictures of 512 pixels (1,669 to 1,700 MB in four runs), in the
-# labels of its scan, where the measures of its truth held 1.4 to 1.5 GB (1,423 to
-# 1,476 MB in those six runs, on one machine; 1,827 to 1,927 MB, as the largest step,
-# while they named the piece of every voxel). With `angiovue_6mm_hd`, a device of two
-# volumes, on 512 A-scans with pictures of 1,024 pixels, which is the pattern of the
-# test, it took 2.1 GB (2,113 to 2,129 MB in four runs), in the labels of its scan,
-# which was in focus and in which no A-scan was displaced: more than the 2,048 MB
-# under which the test holds its stand-in. So the bounds do not keep every scene of a
-# grown eye under 2 GB, and no bound was changed for it. An eye that needs more of
-# the 128 cells was not measured, and a process that runs out of memory ends the
-# command with one sentence that names the preset and its pattern.
+# picture so many pixels: a scene and a picture take memory with the square of them. The
+# densest pattern of the six presets has 500 A-scans. The bounds were set on a stand-in,
+# under the 2 GB that a process may take on the machine of the build: at the next
+# pattern that was measured, 640 A-scans and as many pixels, it took 2.1 GB on a device
+# with one volume, and with pictures of 4,096 pixels the labels of 500 A-scans more than
+# 4 GB. Megabytes are of 2**20 bytes, the most that a process held. Two tests hold a
+# scene at the bounds under 2,048 MB, on a device with two volumes. One holds the
+# stand-in, a scene of 6 mm with 430,000 pieces of vessel and its truth on the most
+# depth cells that a volume may have, with three scans and their labels: 1,495 to 1,540
+# MB in thirteen runs (with two scans, before the labels of a scan stood on less memory,
+# 1,621 to 1,664 MB in eight runs, in the labels of its scan out of focus). The other
+# holds the scene of a grown eye as the command writes it, the nerve head of eye 2003
+# with one scan out of focus in which A-scans are displaced in both volumes and with its
+# labels on both grids: 1,761 to 1,784 MB in eight runs. Three things hold a grown scene
+# there: the labels of a scan let go of what they read no more, what a scan could show
+# is read before its labels, and a scene whose cells take more than `_MOST_KEPT_MB` for
+# a beam keeps nothing for beams from one step of a scan to the next. Before them the
+# field of 6 mm on the nerve head of eye 2006, with one scan in focus in which no A-scan
+# was displaced, took 2.1 GB at the bounds (2,113 to 2,129 MB in four runs), in the
+# labels of its scan; it takes 1,525.4 and 1,534.5 MB. Measured at the bounds with a
+# device of two volumes and held by no test: scenes of 6 mm of the eyes 2003 and 2006,
+# on the nerve heads, at the fovea and far temporal of it, with one to four scans, took
+# 1,499.6 to 1,822.3 MB (fifteen runs of eight commands), the most in what a scan with
+# A-scans displaced in both volumes could show. With `plex_6mm`, a device of one volume,
+# on 512 A-scans with pictures of 512 pixels the nerve head of eye 2006 took 1,550.0 and
+# 1,601.6 MB with four scans. Not measured: another eye, and a nerve head with lumen in
+# more than 102 depth cells or a truth on more than 112. So the bounds are not shown to
+# keep every scene of every eye under 2 GB, and a process that runs out of memory ends
+# the command with one sentence that names the preset and its pattern.
 _MOST_A_SCANS = 512
 _MOST_PIXELS = 1024
 # What a scene keeps for beams from one scan to the next goes by its size. Where the
 # cells that the acquisition of a scan has the scene keep for its beam, those of every
 # volume at the A-scans, take more than this many megabytes (of 2**20 bytes), a run has
 # the scene keep nothing for beams beyond the step that asked for it; a scene at or
-# below the bound keeps what the scans of one beam share.
+# below the bound keeps what the scans of one beam share. The number is the largest of
+# 448, 384, 320, 256, 192 and 128 with which every scene that was measured and then
+# keeps stayed at or below 1,900 MB, in two runs each: with 448 the field of 6 mm at the
+# fovea of eye 2003 at the largest pattern keeps (234 MB) and took 1,931.0 and 1,951.8
+# MB, in the labels of a scan with A-scans displaced in both volumes; with 192 it keeps
+# nothing and takes 1,686.6 and 1,691.9 MB. Keeping nothing costs seconds, where a later
+# scan in focus would have found the cells and what the A-scans see of them kept, and no
+# file.
 _MOST_KEPT_MB = 192
 # The name of an eye has at least so many digits, and an eye is at most this number,
 # the largest that a column of whole numbers holds.
@@ -4077,10 +4081,11 @@ def _in_order(scene: Scene, beams: Mapping[int, float]) -> Iterator[int]:
     again. Before each of the others the scene lets go of what it keeps for beams
     (``Scene.forget_beams``): no scan still to come has a beam of those widths, and
     what was kept for one beam would stand in memory beside the scan of another, which
-    at the largest pattern of a data set is a third of a gigabyte. ``beams`` holds the
-    width of the beam of every scan, um. A scan does not depend on what was taken
-    before it, so the order changes no file. A scene that keeps nothing for beams
-    (:func:`_keeps_nothing`) is taken in the same order, and has nothing to let go."""
+    at the largest pattern of a data set is a third of a gigabyte for a scene that keeps
+    (348 and 354 MB in two that were measured). ``beams`` holds the width of the beam of
+    every scan, um. A scan does not depend on what was taken before it, so the order
+    changes no file. A scene that keeps nothing for beams (:func:`_keeps_nothing`) is
+    taken in the same order, and has nothing to let go."""
     of_preset = scene.preset.beam_fwhm_um
     yield from (scan for scan in sorted(beams) if beams[scan] == of_preset)
     for scan in sorted(beams):

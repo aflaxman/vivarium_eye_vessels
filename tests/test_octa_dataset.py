@@ -4761,7 +4761,7 @@ def test_a_grown_scene_at_the_largest_pattern_stays_within_the_memory_of_the_mac
     this scene keep for its beam take more than the bound up to which a scene keeps, so
     it keeps nothing: it lets go once what the scan could show is read, and again once
     the labels are made. It is the bound of one eye and one field, which no measurement
-    makes the scene that costs the most, and takes three to four minutes."""
+    makes the scene that costs the most, and takes about three minutes."""
     if not Path("/proc/self/status").is_file():
         pytest.skip("This system does not keep the peak of the memory of a process.")
     ran = subprocess.run(
@@ -4818,12 +4818,13 @@ def test_the_scans_in_focus_are_taken_first_and_the_order_changes_no_file(
     networks: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """A scene keeps what was computed for the beam of its preset and for one other
-    width, which at the largest pattern of a data set is a third of a gigabyte a beam.
-    A run knows the scans that it is to take: those whose beam is that of the preset
-    are taken first, by their numbers, and before each of the others, which lays its
-    beam again, the scene lets go of what it keeps for beams. So a scan out of focus
-    begins with nothing kept for another beam. No file depends on that: a run that
-    takes the scans by their numbers and lets go of nothing writes the same bytes."""
+    width, which at the largest pattern of a data set is a third of a gigabyte a beam
+    for a scene that keeps. A run knows the scans that it is to take: those whose beam
+    is that of the preset are taken first, by their numbers, and before each of the
+    others, which lays its beam again, the scene lets go of what it keeps for beams. So
+    a scan out of focus begins with nothing kept for another beam. No file depends on
+    that: a run that takes the scans by their numbers and lets go of nothing writes the
+    same bytes."""
     asked = {**PLEX_SMALL, "amount": 1.0, "population": "clinic", "scans_per_scene": 8}
     of_preset = preset("plex_3mm", **PATTERN).beam_fwhm_um
     taken: list[tuple[int, float, tuple[float, ...]]] = []

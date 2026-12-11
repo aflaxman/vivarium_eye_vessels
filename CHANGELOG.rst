@@ -66,11 +66,14 @@
      pattern takes 1,686.6 and 1,691.9 MB with four scans out of focus,
      and the nerve head of eye 2006 under ``plex_6mm`` on 512 A-scans
      with pictures of 512 pixels 1,550.0 and 1,601.6 MB with four scans,
-     where it took 1,986.3 MB (one run). No run of the code as it is
-     lies above 1,822.3 MB. The stand-in of the test at the largest
-     pattern, which has three scans now, reaches 1,495 to 1,540 MB in
-     thirteen runs of its test, eleven of them 1,495 to 1,501 MB, where
-     it reached 1,621 to 1,664 MB with two scans (eight runs)
+     where it took 1,986.3 MB (one run). No run of the code as it is on
+     the machine of these measurements lies above 1,822.3 MB; on three
+     machines of the build on GitHub the test of a grown scene reached
+     1,739 to 1,861 MB (the last part of this entry). The stand-in of
+     the test at the largest pattern, which has three scans now, reaches
+     1,495 to 1,540 MB in thirteen runs of its test, eleven of them
+     1,495 to 1,501 MB, where it reached 1,621 to 1,664 MB with two
+     scans (eight runs)
    - **What it costs.** A scene that keeps nothing lays the cells of
      every scan again, and its labels work out again what the A-scans
      see. That costs seconds where a later scan would have found them
@@ -117,10 +120,13 @@
      largest pattern; a nerve head that holds lumen in more than 102
      depth cells or whose truth needs more than 112 of the 128 (by a
      reckoning of about 9 MB a cell from the two nerve heads, one with
-     lumen in 120 to 128 cells would reach 2,048 MB, and the reckoning
-     was held against no eye); a second machine, and another Python or
-     numpy. So the bounds of 512 A-scans and of 1,024 pixels are not
-     shown to keep every scene of every eye under 2 GB
+     lumen in 120 to 128 cells would reach 2,048 MB on the machine of
+     these measurements, and the reckoning was held against no eye and
+     on no other machine); a second machine, and another Python or
+     numpy, but for what the two tests at the largest pattern took on
+     the machines of the build on GitHub (the last part of this entry).
+     So the bounds of 512 A-scans and of 1,024 pixels are not shown to
+     keep every scene of every eye under 2 GB
    - **Tests.** Eight more (4596; 1944 of them of the instrument and its
      measures). One writes the scene of a grown eye at the largest
      pattern as the command does, in a process of its own, and holds it
@@ -180,6 +186,23 @@
      minutes and the megabytes that the documents give for the three
      processes are those of the one run above; what they keep of earlier
      runs is said to be of earlier runs
+   - **On other machines, and of two scenes of before.** The two tests
+     at the largest pattern print what they measure, and the build on
+     GitHub runs them on three hosted machines, under Python 3.11, 3.12
+     and 3.13. One run on each, at commit 7121f62, gave 1,556 to 1,560
+     MB for the stand-in and 1,739, 1,861 and 1,815 MB for the grown
+     scene, which is of another network there, because the eye and its
+     beds are built in another numerical environment: 344,302 pieces can
+     reach its fine grid, where 344,292 do on the machine of the other
+     measurements, and how many of its pieces are others was not
+     counted. And rows of scenes that were kept of runs of before show
+     that the field of 6 mm on the nerve head of eye 2006 held a
+     capillary on one node when the megabytes of the entry below were
+     measured, the 2,113 to 2,129 MB that this entry takes from it among
+     them: 23 pieces of 337,600 under ``angiovue_6mm_hd`` and of 334,958
+     under ``plex_6mm``, which its networks no longer have.
+     ``docs/model.md`` says the first in 13.8 and both in 13.11, and
+     ``CLAUDE.md`` and ``docs/validation.md`` (7.6) the first
 
  - The numbers of the row of a scene of an OCTA data set are made with
    less memory and in less time: the measures of the truth in depth

@@ -3148,8 +3148,10 @@ of each: of a stand-in with its truth on the most depth cells, three scans and t
 which takes about two minutes at a load of 1.7 or less (112 to 137 s in nine runs, and 1,495 to
 1,540 MB in thirteen; with two scans, before, 113 to 142 s in eight runs, and three to five
 minutes on a busier machine), and of the nerve head of a grown eye as the command writes it,
-which takes about three minutes (172 to 193 s and 1,761 to 1,784 MB in eight runs). The sixth
-and the seventh need a system that keeps the peak of a process.
+which takes about three minutes (172 to 193 s and 1,761 to 1,784 MB in eight runs). On another
+machine the megabytes are others: on three hosted machines of the build on GitHub the two tests
+printed 1,556 to 1,560 MB and 1,739 to 1,861 MB, one run on each (model.md, 13.8). The sixth and
+the seventh need a system that keeps the peak of a process.
 
 **The cached networks.** Eighteen tests read test networks from `octa_gate/` in the cache
 directory (`~/.cache/vivarium_eye_vessels`, or `$VEV_DATA_DIR`): six networks, each as
@@ -3288,8 +3290,8 @@ None of the following is in the package.
   epithelium. Read back by the lines of code of their README alone, the truth files gave what a
   second, plain computation gave in every voxel that was asked (2,880 of 2,880). None of this is
   a validation. What holds for eight eyes is not shown for another, no second machine has drawn
-  them, and no truth volume has been held against a real volume: the instrument makes no picture
-  in depth to hold one against.
+  the eight scenes, and no truth volume has been held against a real volume: the instrument
+  makes no picture in depth to hold one against.
 - **A fit of every preset**, on the development part of each set of real pictures (section 1),
   that sets what is a start value now, decides the forms that the evidence has left open, and
   measures again with the package what the evidence quotes of the whole chain. Numbers that a

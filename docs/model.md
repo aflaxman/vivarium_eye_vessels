@@ -5248,8 +5248,9 @@ on a stand-in, under the 2 GB that a process may take on the machine on which th
 built. Two tests hold a scene at them under 2,048 MB, each in a process of its own: a stand-in
 and, since the labels of a scan stand on less memory, the scene of a grown eye. Of eyes of the
 model, scenes of two were measured at the bounds since then, the eyes 2003 and 2006, and with
-the code as it is no run of them lies above 1,822.3 MB; that is shown for no other eye, and the
-bounds are not shown to keep every scene of every eye under 2 GB.
+the code as it is no run of them on that machine lies above 1,822.3 MB, and the one of them that
+a test holds reached 1,861 MB on a machine of the build on GitHub (below); that is shown for no
+other eye, and the bounds are not shown to keep every scene of every eye under 2 GB.
 
 *The stand-in.* At the bounds, a scene of 6 mm of a dense stand-in network (430,000 pieces), two
 of its scans and their labels took 1.7 GB with a device of one volume (`plex_6mm`) and 1.9 GB
@@ -5315,6 +5316,20 @@ and 12,288 A-scans displaced in its two volumes, and with its labels on both gri
 reaches 1,761 to 1,784 MB in eight runs of the test. The other scenes were measured and are held
 by no test.
 
+The two tests at the bounds print what they measure, and the build on GitHub runs them on three
+hosted machines. What follows is of its run at commit 7121f62, with the code as it is, under
+Python 3.11 with numpy 2.4.6 and under Python 3.12 and 3.13 with numpy 2.5.5: one run of each
+test on each machine. By every number that its test prints, the stand-in is there the scene that
+it is on the machine of these measurements (359,572 pieces that can reach the fine grid, 966,331
+voxels with lumen on 128 depth cells, as many A-scans displaced), and its process reached 1,560,
+1,558 and 1,556 MB, in the order of the three Pythons. The grown scene is of another network
+there, because the eye and its beds are built in another numerical environment (12.13): 344,302
+pieces can reach its fine grid, where 344,292 do on the machine of these measurements, and how
+many of its pieces are others was not counted. Its truth stands on 112 depth cells and its scan
+has as many A-scans displaced (13,147 and 12,288), and its process reached 1,739, 1,861 and
+1,815 MB, in the same order. So with the code as it is the most that the test of a grown scene
+has taken on record is 1,861 MB, 187 MB under its bound; its three runs there lie 122 MB apart.
+
 *What was not measured.* An eye other than these two at the bounds. Where a scene keeps nothing,
 its largest step is what a scan with A-scans displaced in both volumes could show: the cells of
 both volumes then stand for the beam of the scan, with a copy of the cells of one volume beside
@@ -5322,12 +5337,15 @@ them, which at the bounds on two volumes is about 9 MB for every depth cell in w
 holds lumen. The two nerve heads hold lumen in 95 to 102 cells and reach 1,741.9 to 1,822.3 MB
 with such a scan. By that reckoning a nerve head with lumen in 104 to 111 cells would reach
 1,900 MB and one with 120 to 128 cells the 2,048 MB of the machine; no such eye was grown, and
-the reckoning was held against none. A process that needs more memory than it may take ends the
-command with one sentence that names the preset and its pattern. Beyond the bounds, in the
-measurement of before the truth: 2.1 GB with 640 A-scans and as many pixels, 2.3 GB with 768,
-3.7 GB with 1,024; and with pictures of 4,096 pixels the labels of 500 A-scans did not fit into
-4 GB. A larger pattern is rendered by `acquire` and `labels` from Python, which have no such
-bound, and `truth.volume` draws a truth on any pattern whose A-scans lie at most 20 um apart.
+the reckoning was held against none, nor on another machine: on a machine of the build on GitHub
+the scene of the test, with lumen in 95 cells, reached 1,861 MB (above), where with the code as
+it is no run of that scene on the machine of the reckoning lies above 1,822.3 MB. A process that
+needs more memory than it may take ends the command with one sentence that names the preset and
+its pattern. Beyond the bounds, in the measurement of before the truth: 2.1 GB with 640 A-scans
+and as many pixels, 2.3 GB with 768, 3.7 GB with 1,024; and with pictures of 4,096 pixels the
+labels of 500 A-scans did not fit into 4 GB. A larger pattern is rendered by `acquire` and
+`labels` from Python, which have no such bound, and `truth.volume` draws a truth on any pattern
+whose A-scans lie at most 20 um apart.
 
 **The order of the scans of a scene.** A scene keeps what was computed for the beam of its
 preset and for one other width (13.4): for the stand-in at the largest pattern, on a device of
@@ -5661,10 +5679,11 @@ The tests hold the two processes of the scans under 0.9 and 2 GB, that of the la
 1.2 GB, and under 2 GB two scenes at the largest pattern that a data set takes (512 A-scans a side,
 pictures of 1,024 pixels, two volumes): a stand-in scene of 6 mm with its truth in depth on the 128
 depth cells that a volume may have at the most, three scans and their labels (1,495 to 1,540 MB as
-measured, below), and the scene of a grown eye as the command writes it (1,761 to 1,784 MB). A scan
-whose beam has another width than the last two, as a scan that is out of focus has, lays the beam
-again and costs as much as a first scan, and its labels cost what the first labels of a scene cost
-(11.2 s against 2.8 s at 3 mm). Thirty scans of one scene
+measured, below), and the scene of a grown eye as the command writes it (1,761 to 1,784 MB in eight
+runs, and up to 1,861 MB on the machines of the build on GitHub; below). A scan whose beam has
+another width than the last two, as a scan that is out of focus has, lays the beam again and costs
+as much as a first scan, and its labels cost what the first labels of a scene cost (11.2 s against
+2.8 s at 3 mm). Thirty scans of one scene
 with the pattern of `angiovue_3mm`, each as the randomiser draws it for a clinic, eight of them out
 of focus, 21 with displaced A-scans and three with a blink, leave a process as large as three do
 (324 to 325 MB resident after the third and 321 to 322 MB after the last, in the two runs), which a
@@ -5892,8 +5911,21 @@ at the fovea (five runs, one of them with the eye written as a right eye; 6.4 to
 measures of before), 14 s at 3 mm on the nerve head (18 s before), 40 s at 6 mm at the fovea
 with `plex_6mm` (56 s before) and 74 and 75 s at 6 mm on the nerve head with `plex_6mm` on its
 500 A-scans (111 and 115 s before). Those runs were made before a capillary on one node was
-none, each pair of before and after on one network; whether one of those networks held such a
-capillary was not looked at.
+none, each pair of before and after on one network. The field of 6 mm on the nerve head held
+such a capillary then, by rows of its scenes that were kept of runs of that time (those of the
+megabytes of the next paragraph among them): the network of its scene under `angiovue_6mm_hd` at
+the largest pattern had 337,600 pieces and that of its scene under `plex_6mm`, on its 500
+A-scans as on 512, 334,958, and they have 337,577 and 334,935 in the runs of the last part of
+this section, each at the centre that it had. In each that is 23 pieces and 0.26 mm of the bed
+of the nerve fibre layer fewer, with the length of the arteries, of the veins and of every other
+bed and the two counts of `truth.through_each_other` the same: the pieces and the length of the
+capillary on one node of this eye (12.9), whose place the field holds at both centres. A network
+of then that was kept, that of the scene under `plex_6mm` on 512 A-scans, holds the capillary
+itself: a strand of 23 pieces of that bed that begins and ends at one node. So the megabytes
+that were measured of these scenes then, the 2,113 to 2,129 MB of the first among them, are of
+networks with 23 pieces more than those of the last part of this section. Of the other networks
+of those runs no row was kept of a run that was made since such a capillary is none, so the rows
+do not say whether one of them held one.
 
 By step, in runs of the command with its steps wrapped, where a peak is what the process held at
 the most during a step: at 3 mm at the fovea the volume of the truth took 1.5 s and its measures
@@ -6082,17 +6114,22 @@ one scan differed by up to a quarter.
 *The test of a grown scene* (13.8) writes the scene of the row of 1,779.8 and 1,822.3 MB with
 one scan in the place of four, its scan out of focus with 13,147 and 12,288 A-scans displaced,
 with the labels on both grids and the closing step of the command. Its process reached 1,761 to
-1,784 MB in eight runs of the test, and the test took 172 to 193 s.
+1,784 MB in eight runs of the test, and the test took 172 to 193 s. On three hosted machines of
+the build on GitHub, under Python 3.11, 3.12 and 3.13, where the scene is of another network
+(ten pieces more can reach its fine grid), it reached 1,739, 1,861 and 1,815 MB, one run on each
+(13.8): the only megabytes of this part that are not of the machine that its head names.
 
 **Not measured:** an eye other than these eight, and at the largest pattern an eye other than
 2003 and 2006; a nerve head that holds lumen in more than 102 depth cells or whose truth needs
 more than 112 (13.8 has a reckoning for it); at the largest pattern, a scene of a grown eye on
 two volumes that keeps and has a scan with A-scans displaced in both volumes (the stand-in of
 the test is such a scene, and no eye), and a scene of one volume that keeps by the bound as it
-is; a second machine, and another Python or numpy; the sizes and the seconds of the table of the
-eight scenes for a data set of the population `clinic`, or with more than five scans a scene; a
-network with a solved flow, networks that are given, and a data set of more than one scene, for
-what this part measures; and a field `temporal` of 6 mm, which the command does not offer.
+is; a second machine, and another Python or numpy, but for the megabytes of the two tests at the
+largest pattern on the machines of the build on GitHub (13.8); the sizes and the seconds of the
+table of the eight scenes for a data set of the population `clinic`, or with more than five
+scans a scene; a network with a solved flow, networks that are given, and a data set of more
+than one scene, for what this part measures; and a field `temporal` of 6 mm, which the command
+does not offer.
 
 ### 13.12 The truth in depth (`tubes.py`, `truth.py`)
 

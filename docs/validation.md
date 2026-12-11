@@ -3133,8 +3133,9 @@ rules give the numbers of 7.3 and 7.4, and that the measures read what is in a p
     pytest tests/test_octa_truth.py -k "process_of_its_own"
     pytest tests/test_octa_dataset.py -k "largest_pattern"
 
-The first line took 19 minutes in one run at `nice -n 15` on four cores that other jobs shared,
-at a load of 1.4 in its mean and 2.6 at the most, the tests among it.
+The first line took 19 minutes with the data of every test cached, in one run at `nice -n 15` on
+four cores that other jobs shared, at a load of 1.4 in its mean and 2.6 at the most, the tests
+among it.
 The second line takes about three minutes and prints the channels of B3, the numbers of the
 first check for each network, the trunks of a wide field, and what a scene and a scan cost
 ([model.md](model.md), section 13.11); the third takes half a minute and prints the static noise

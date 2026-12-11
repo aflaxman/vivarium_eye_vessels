@@ -152,8 +152,11 @@
      MB (the other tests of ``vnv``) and 16.4 minutes and 1,619 MB (all
      others), 42 minutes together, in one run at ``nice -n 15`` on four
      cores that other jobs shared, at a load of 1.4 to 1.7 in the mean
-     of a process; the two tests at the largest pattern held 1,774 MB
-     (the grown scene) and 1,506 MB (the stand-in) in it
+     of a process, with the data of every test cached, and none failed
+     or was skipped; the two tests at the largest pattern held 1,774 MB
+     (the grown scene) and 1,506 MB (the stand-in) in it, and 1,712 and
+     1,786 MB (the grown scene) and 1,501 and 1,496 MB (the stand-in) in
+     two runs of the tests of the data set alone after it
    - **Documents.** ``CLAUDE.md``, ``README.rst``, ``docs/model.md``
      (11, 13.4, 13.5, 13.7, 13.8 and 13.11) and ``docs/validation.md``
      (7.5 and 7.6) say what a scene keeps, the order within a scan, the
@@ -174,7 +177,9 @@
      nerve fibre layer on one node is none (the entry below on that
      capillary); and in ``docs/validation.md``, 7.5, that the scene of 6
      mm which a test holds at the largest pattern is a stand-in. The
-     times and the memory of the tests are those of the one run above
+     minutes and the megabytes that the documents give for the three
+     processes are those of the one run above; what they keep of earlier
+     runs is said to be of earlier runs
 
  - The numbers of the row of a scene of an OCTA data set are made with
    less memory and in less time: the measures of the truth in depth

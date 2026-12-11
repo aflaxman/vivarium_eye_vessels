@@ -1491,7 +1491,7 @@ minutes, `vnv_capillary_report` with eight eyes and the far fields of two of the
 The test suite (4,596 tests) took 42 minutes with the data of every test cached, run as the
 three processes that the README names, one after the other at `nice -n 15`, on four cores that
 other jobs shared (one run, at a load of 1.4 to 1.7 in the mean of a process, the tests among
-it); the 1,944 tests of the OCTA instrument and its measures take 19 of the 42 minutes, three of
+it); the 1,944 tests of the OCTA instrument and its measures took 19 of the 42 minutes, three of
 them the test that writes the scene of a grown eye at the largest pattern of a data set (191 s
 in that run, 172 to 193 s in eight runs before it; 13.11). With an empty data directory, in
 which 143 tests are skipped, the three processes took 44 minutes in an earlier run, at a load of
@@ -4657,7 +4657,7 @@ of two eyes with `plex_6mm` and of two with `angiovue_6mm_hd`; 33 scans as the r
 them), and for the reach in depth and the crossings also on the 24 other fields of these kinds
 of the same eight eyes, drawn without a data set. What holds for these eight eyes is not shown
 for another. The eight scenes were counted once, and one of them is another network when it is
-built now: the scene of 6 mm at the fovea of eye 2006, of `angiovue_6mm_hd`, held the capillary
+built now: the scene of 6 mm at the fovea of eye 2006, with `angiovue_6mm_hd`, held a capillary
 of the nerve fibre layer whose two ends were joined to one node (23 pieces, 0.26 mm), which is
 none since (12.9), and the sizes below were counted with it. Every other size is of tubes that a
 test plants, of the stand-in networks of the tests, or of six prototype networks of 3 mm fields
@@ -5858,10 +5858,11 @@ MB for what a scan could show, beside 0.24 MB of labels a scan; the files of a s
 **On eyes of the model.** The eight scenes of the eyes 2001 to 2008 that one run of the command
 wrote without networks, one process an eye, on a machine of four cores that other jobs shared,
 at a load of 2 to 5 (13.7 says which scenes, what their truth shows, and that one of them is
-another network since). A megabyte of a file is 10^6 bytes here; a megabyte of what a process
-held, in the table and in the paragraphs after it, is 2^20 bytes. The seconds are those of
-`times/<id>.json`, by the clock of a loaded machine, and a peak is that of the process of the
-command for a scene with its four scans, five in the temporal field.
+another network since). A megabyte of a file, and of its arrays unpacked, is 10^6 bytes here; a
+megabyte of what a process held, in the last row of the table and in the paragraphs after it, is
+2^20 bytes. The seconds are those of `times/<id>.json`, by the clock of a loaded machine, and a
+peak is that of the process of the command for a scene with its four scans, five in the temporal
+field.
 
 | | 3 mm at the fovea, `plex_3mm` (two eyes) | 3 mm temporal, `plex_3mm` (one eye) | 3 mm on the nerve head, `plex_3mm`, 112 depth cells (one eye) | 6 mm at the fovea, `plex_6mm`, 500 A-scans (two eyes) | 6 mm at the fovea, `angiovue_6mm_hd`, 400 A-scans (two eyes) |
 |---|---|---|---|---|---|
@@ -5885,11 +5886,14 @@ the seconds of a scene of 6 mm with four scans, and the closing step of a data s
 of measures whose drawings named the piece of every voxel; the eight scenes were not written
 again since the measures draw the lumen alone, nor since a capillary of the nerve fibre layer
 on one node is none: of the two scenes of `angiovue_6mm_hd`, that of eye 2006 held one, of 23
-pieces, and is another network when it is built now (13.7). On eye 2006 with one scan,
-everything of the truth of a scene then took 5.5 to 7.2 s at 3 mm at the fovea (five runs, one
-of them with the eye written as a right eye; 6.4 to 7.9 s before), 14 s at 3 mm on the nerve
-head (18 s before), 40 s at 6 mm at the fovea with `plex_6mm` (56 s before) and 74 and 75 s at 6
-mm on the nerve head with `plex_6mm` on its 500 A-scans (111 and 115 s before).
+pieces, and is another network when it is built now (13.7). On eye 2006 with one scan, with the
+measures that draw the lumen alone, everything of the truth of a scene took 5.5 to 7.2 s at 3 mm
+at the fovea (five runs, one of them with the eye written as a right eye; 6.4 to 7.9 s with the
+measures of before), 14 s at 3 mm on the nerve head (18 s before), 40 s at 6 mm at the fovea
+with `plex_6mm` (56 s before) and 74 and 75 s at 6 mm on the nerve head with `plex_6mm` on its
+500 A-scans (111 and 115 s before). Those runs were made before a capillary on one node was
+none, each pair of before and after on one network; whether one of those networks held such a
+capillary was not looked at.
 
 By step, in runs of the command with its steps wrapped, where a peak is what the process held at
 the most during a step: at 3 mm at the fovea the volume of the truth took 1.5 s and its measures

@@ -425,7 +425,8 @@ pictures and the truth volumes are not, with the lines of code that read a volum
 every vessel gives its full signal, and ``--flow`` is for networks that are given. One eye with
 one scene of 3 mm at the fovea and two scans of ``plex_3mm`` took 56 seconds and 0.66 to
 0.67 GB in two runs, on four cores that other jobs shared, and wrote 20 MB, of which the
-network of the scene is 7.8 MB and its truth volume 4.2 MB. ``--params`` takes a file with
+network of the scene is 7.8 MB and its truth volume 4.2 MB; the runs were made before the
+labels of a scan took less memory, and not again. ``--params`` takes a file with
 other parameters of the eye, of its beds, of a preset, of the randomiser or of the label rules.
 
 `docs/model.md <docs/model.md>`__, section 13, describes the chain as far as it is built and
@@ -627,15 +628,17 @@ Development
 
 ::
 
-  (vivarium_eye_vessels) :~$ pytest                # all tests: 45 minutes as the three processes below, on four shared cores
+  (vivarium_eye_vessels) :~$ pytest                # all tests: 45 minutes as the three processes below, on four shared cores, before the last eight tests
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
 The tests need no display and no downloaded data: with nothing in the cache, 143 of the 4596
 tests are skipped and the others pass. As the three processes named below, one after the
 other, the tests took 45 minutes with the data of every test, in one run at ``nice -n 15`` on
-four cores that other jobs shared (a load of 1 to 2, the tests among it); with nothing in the
-cache the three took 44 minutes in an earlier run, at a load of 2 to 4. The
+four cores that other jobs shared (a load of 1 to 2, the tests among it), when there were 4588
+of them: the eight tests of the OCTA instrument that were added since take three to four
+minutes more by their own times. With nothing in the cache the three took 44 minutes in an
+earlier run, at a load of 2 to 4. The
 17 tests that need the HRF data are skipped until it is in the cache: 14 need the expert masks
 and labels, which any command that shows real masks fetches, and 3 compare the analytic field
 of view with the dataset's own masks of the field, which no command fetches
@@ -655,9 +658,11 @@ process while the tests that measure the real labels take theirs. With nothing i
 as the build on GitHub runs them, all tests as one process held 2.4 GB at the peak in one run
 on the same machine (4,421 passed and 143 skipped of the 4,564 tests that the suite then had,
 in 44 minutes). As three processes the tests took 1.3, 1.6 and 1.6 GB in the run of 45
-minutes, and one process that a test of the first starts 1,610 MB in that run and 1,621 to
-1,664 MB in eight runs of that test alone, with the truth of its scene on the most depth cells
-that a volume may have, which the test holds under 2,048 MB. The second command leaves out the
+minutes. Two tests of the first start a process each that holds a scene of the OCTA instrument
+at the largest pattern that its data set command takes, under 2,048 MB: a stand-in scene with
+its truth on the most depth cells that a volume may have, which takes 1,495 to 1,540 MB in
+thirteen runs of its test, and the scene of a grown eye as the command writes it, which takes
+1,761 to 1,784 MB in eight. The second command leaves out the
 two files of the measures of the instrument, which the first runs::
 
   (vivarium_eye_vessels) :~$ pytest tests/test_octa_*.py tests/test_vnv_octa_*.py

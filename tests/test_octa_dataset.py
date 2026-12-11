@@ -4748,18 +4748,18 @@ def test_a_grown_scene_at_the_largest_pattern_stays_within_the_memory_of_the_mac
     capsys: pytest.CaptureFixture[str], tmp_path: Path
 ) -> None:
     """At the bounds on the pattern of a preset of a data set the scene of a grown eye
-    stays under 2 GB, where it costs the most that was found: the nerve head of eye
-    2003 in a field of 6 mm, under a device with two volumes with the most A-scans and
-    the most pixels that a data set takes. Its vessels hold lumen in four times as many
-    depth cells as those of the stand-in above, and the truth needs more than the
-    standard depth axis. The run is that of the command, the closing step with it: one
-    scan of the clinic population, which is out of focus and has A-scans displaced in
-    both volumes, so that its acquisition and what it could show each read the cells
-    of a volume through a copy, with its labels on the grid of the picture and on the
-    fine grid. The cells that an acquisition has this scene keep for its beam take
-    more than the bound up to which a scene keeps, so it keeps nothing: it lets go
-    once what the scan could show is read, and again once the labels are made. It is
-    the bound of one eye and one field, and takes three to four minutes."""
+    stays under 2 GB: the nerve head of eye 2003 in a field of 6 mm, under a device
+    with two volumes with the most A-scans and the most pixels that a data set takes.
+    Its vessels hold lumen in four times as many depth cells as those of the stand-in
+    above, and the truth needs more than the standard depth axis. The run is that of
+    the command, the closing step with it: one scan of the clinic population, which is
+    out of focus and has A-scans displaced in both volumes, so that its acquisition and
+    what it could show each read the cells of a volume through a copy, with its labels
+    on the grid of the picture and on the fine grid. The cells that an acquisition has
+    this scene keep for its beam take more than the bound up to which a scene keeps, so
+    it keeps nothing: it lets go once what the scan could show is read, and again once
+    the labels are made. It is the bound of one eye and one field, which no measurement
+    makes the scene that costs the most, and takes three to four minutes."""
     if not Path("/proc/self/status").is_file():
         pytest.skip("This system does not keep the peak of the memory of a process.")
     ran = subprocess.run(

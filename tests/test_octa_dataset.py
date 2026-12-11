@@ -5798,10 +5798,20 @@ def test_the_truth_of_a_scene_is_written_before_the_cover_of_its_cells_is_made(
     cells is made, so that the two never stand side by side in memory: when the cells
     are asked for, the truth file of the scene is there, its row is not yet, and no
     array of its truth is alive any more. For an eye that is written as a left eye,
-    whose arrays are written through flipped views, as for a right eye."""
+    whose arrays are written through flipped views, as for a right eye. And the vessels
+    of a scene that lie through each other are counted on the graph of its network
+    before its truth is drawn, while no array of a truth stands in memory."""
     out, made, drawn = tmp_path / "out", truth.cells, truth.volume
+    on_the_graph = truth.through_each_other
     asked, alive = [], []
+    counted: list[tuple[int, int]] = []
     drawn_arrays: list[weakref.ref] = []
+
+    def through_each_other(*given: Any) -> dict[str, Any]:
+        # the arrays of a truth that were drawn so far, and those of them still alive
+        still = sum(array() is not None for array in drawn_arrays)
+        counted.append((len(drawn_arrays), still))
+        return on_the_graph(*given)
 
     def volume(*given: Any) -> dict[str, np.ndarray]:
         arrays = drawn(*given)
@@ -5818,6 +5828,7 @@ def test_the_truth_of_a_scene_is_written_before_the_cover_of_its_cells_is_made(
         alive.append(sum(array() is not None for array in drawn_arrays))
         return made(scene, first_cell, count)
 
+    monkeypatch.setattr(truth, "through_each_other", through_each_other)
     monkeypatch.setattr(truth, "volume", volume)
     monkeypatch.setattr(truth, "cells", cells)
     small = {"presets": {"plex_3mm": dict(PATTERN)}}
@@ -5833,7 +5844,12 @@ def test_the_truth_of_a_scene_is_written_before_the_cover_of_its_cells_is_made(
             f"truth/{right}.npz",
         ],
     ]
-    assert len(drawn_arrays) == 2 * len(truth.VOLUMES["truth"]) and alive == [0, 0]
+    of_a_truth = len(truth.VOLUMES["truth"])
+    assert len(drawn_arrays) == 2 * of_a_truth and alive == [0, 0]
+    # the count on the graph of a scene comes before its truth: nothing was drawn when
+    # the first scene was counted, and the truth of the first alone, with no array of
+    # it left, when the second was
+    assert counted == [(0, 0), (of_a_truth, 0)]
     assert (out / "cells" / f"{right}.npz").is_file()
 
 

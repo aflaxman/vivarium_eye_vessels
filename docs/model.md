@@ -1364,9 +1364,10 @@ named with its eyes.
    under a vein near (-4.15, 3.99) mm, lies up to 3.55 um below the surface `z_rpe` and above
    `z_bm`, in 94 voxels of the truth in depth of that field (13.12), 0.026 % of its voxels with
    lumen. That was counted in one run of `octa_dataset` on eight scenes of the eyes 2001 to
-   2008, on one machine, in which the seven other scenes, and 24 other fields of those eyes
-   that were drawn, have no lumen there: a limit that is known, counted in the row of a scene
-   and not mended. On the nerve head, which has no relief (12.2), the vessels are tubes as
+   2008, on one machine (13.7 says which scenes, and that one of them is another network
+   since), in which the seven other scenes, and 24 other fields of those eyes that were
+   drawn, have no lumen there: a limit that is known, counted in the row of a scene and not
+   mended. On the nerve head, which has no relief (12.2), the vessels are tubes as
    anywhere else and lie through each other: in fields of 3 mm on the nerve heads of the same
    eight eyes 1.3 to 5.6 % of the voxels with lumen name an artery and a vein (in the one of
    eye 2003 the two share 1.7 % of the lumen of its arteries and veins, in 9,851 voxels of
@@ -4657,9 +4658,12 @@ the nerve head of one and 3 mm temporal of the fovea of one, with `plex_3mm`; 6 
 of two eyes with `plex_6mm` and of two with `angiovue_6mm_hd`; 33 scans as the randomiser draws
 them), and for the reach in depth and the crossings also on the 24 other fields of these kinds
 of the same eight eyes, drawn without a data set. What holds for these eight eyes is not shown
-for another. Every other size is of tubes that a test plants, of the stand-in networks of the
-tests, or of six prototype networks of 3 mm fields that are not part of the package and were
-drawn while the rule was designed, and says which.
+for another. The eight scenes were counted once, and one of them is another network when it is
+built now: the scene of 6 mm at the fovea of eye 2006, of `angiovue_6mm_hd`, held the capillary
+of the nerve fibre layer whose two ends were joined to one node (23 pieces, 0.26 mm), which is
+none since (12.9), and the sizes below were counted with it. Every other size is of tubes that a
+test plants, of the stand-in networks of the tests, or of six prototype networks of 3 mm fields
+that are not part of the package and were drawn while the rule was designed, and says which.
 
 - *A lumen that passes between the sample lines is not in `lumen`, and is still on the centre
   line.* With lines 2.5 um apart that can be a lumen thinner than 3.5 um that runs along the
@@ -5855,10 +5859,11 @@ MB for what a scan could show, beside 0.24 MB of labels a scan; the files of a s
 
 **On eyes of the model.** The eight scenes of the eyes 2001 to 2008 that one run of the command
 wrote without networks, one process an eye, on a machine of four cores that other jobs shared,
-at a load of 2 to 5 (13.7 says which scenes, and what their truth shows). A megabyte is 10^6
-bytes here. The seconds are those of `times/<id>.json`, by the clock of a loaded machine, and a
-peak is that of the process of the command for a scene with its four scans, five in the temporal
-field.
+at a load of 2 to 5 (13.7 says which scenes, what their truth shows, and that one of them is
+another network since). A megabyte of a file is 10^6 bytes here; a megabyte of what a process
+held, in the table and in the paragraphs after it, is 2^20 bytes. The seconds are those of
+`times/<id>.json`, by the clock of a loaded machine, and a peak is that of the process of the
+command for a scene with its four scans, five in the temporal field.
 
 | | 3 mm at the fovea, `plex_3mm` (two eyes) | 3 mm temporal, `plex_3mm` (one eye) | 3 mm on the nerve head, `plex_3mm`, 112 depth cells (one eye) | 6 mm at the fovea, `plex_6mm`, 500 A-scans (two eyes) | 6 mm at the fovea, `angiovue_6mm_hd`, 400 A-scans (two eyes) |
 |---|---|---|---|---|---|
@@ -5880,11 +5885,13 @@ that moved, for which the beam is laid again where its A-scans read. The truth i
 the seconds of a scene of 6 mm with four scans, and the closing step of a data set took 2.3 to
 4.0 s. The seconds of the truth in this table, and the peak of the scene on the nerve head, are
 of measures whose drawings named the piece of every voxel; the eight scenes were not written
-again since the measures draw the lumen alone. On eye 2006 with one scan, everything of the
-truth of a scene then took 5.5 to 7.2 s at 3 mm at the fovea (five runs, one of them with the
-eye written as a right eye; 6.4 to 7.9 s before), 14 s at 3 mm on the nerve head (18 s before),
-40 s at 6 mm at the fovea with `plex_6mm` (56 s before) and 74 and 75 s at 6 mm on the nerve
-head with `plex_6mm` on its 500 A-scans (111 and 115 s before).
+again since the measures draw the lumen alone, nor since a capillary of the nerve fibre layer
+on one node is none: of the two scenes of `angiovue_6mm_hd`, that of eye 2006 held one, of 23
+pieces, and is another network when it is built now (13.7). On eye 2006 with one scan,
+everything of the truth of a scene then took 5.5 to 7.2 s at 3 mm at the fovea (five runs, one
+of them with the eye written as a right eye; 6.4 to 7.9 s before), 14 s at 3 mm on the nerve
+head (18 s before), 40 s at 6 mm at the fovea with `plex_6mm` (56 s before) and 74 and 75 s at 6
+mm on the nerve head with `plex_6mm` on its 500 A-scans (111 and 115 s before).
 
 By step, in runs of the command with its steps wrapped, where a peak is what the process held at
 the most during a step: at 3 mm at the fovea the volume of the truth took 1.5 s and its measures
@@ -6112,11 +6119,12 @@ the truth draws them where they lie, also where they lie through each other ([se
 grading. The command draws the truth of the eyes that it grows (13.8), and it was measured once
 on such eyes: on eight scenes of the eyes 2001 to 2008 that one run wrote on one machine, and
 for the reach in depth and the crossings on 24 more fields of the same eyes (13.7 says which
-scenes). A number of this section that is of those eyes says so, and what holds for eight eyes
-is not shown for another. The other numbers are of tubes that a test plants, of the stand-in
-networks of the tests, or of six prototype networks of 3 mm fields about a fovea, which are not
-part of the package, whose flow is not solved and which were drawn while the rule was designed,
-partly with earlier forms of it; each number says which.
+scenes, and that one of them is another network since). A number of this section that is of
+those eyes says so, and what holds for eight eyes is not shown for another. The other numbers
+are of tubes that a test plants, of the stand-in networks of the tests, or of six prototype
+networks of 3 mm fields about a fovea, which are not part of the package, whose flow is not
+solved and which were drawn while the rule was designed, partly with earlier forms of it; each
+number says which.
 
 **The rule** (`tubes.py`). A piece of vessel is every point within its lumen radius of the
 straight line between its two nodes: a cylinder with a ball of the same radius at either end.
